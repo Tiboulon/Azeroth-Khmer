@@ -22,6 +22,18 @@ export function loadLocal() { try { const s = JSON.parse(localStorage.getItem(KE
 export function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } }
 export const me = () => S.chars.find(c => c.id === S.cur) || null;
 
+// Mise à niveau des anciennes sauvegardes : l'ancienne zone d'écriture comptait par chapitre,
+// la nouvelle compte par leçon. Un chapitre validé valide toutes ses leçons.
+export function migrate(c) {
+  if (!c || !c.script || !D.script?.lessons) return c;
+  for (const [ch, lessons] of Object.entries(D.script.lessons)) {
+    const st = c.script[ch];
+    if (typeof st === 'number' && st > 0) { lessons.forEach(([id]) => { c.script[id] = Math.max(c.script[id] || 0, st); }); delete c.script[ch]; }
+  }
+  c.tips = c.tips || {};
+  return c;
+}
+
 export function newChar(name, faction, cls) {
   const c = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
