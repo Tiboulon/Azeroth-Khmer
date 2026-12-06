@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioManifest, setTranslit, encodeHearth, decodeHearth, isKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf } from './game.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
 import { icon } from './icons.js';
@@ -20,7 +20,7 @@ async function boot() {
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {});
   await loadAudioManifest();
-  loadLocal();
+  loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   me() ? hub() : select();
 }
@@ -72,7 +72,7 @@ async function restore() {
   $('[data-x]', bg).onclick = () => bg.remove();
   $('[data-ok]', bg).onclick = async () => {
     try {
-      const c = await decodeHearth($('#rc', bg).value);
+      const c = migrate(await decodeHearth($('#rc', bg).value));
       if (!c || !c.id || !c.cls) throw new Error('Code illisible.');
       const i = S.chars.findIndex(x => x.id === c.id);
       if (i >= 0) S.chars[i] = c; else S.chars.push(c);
