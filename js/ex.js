@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, isKm, translit, speak, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, hasAudio } from './core.js';
 import { icon } from './icons.js';
 
 const KINDS = {
@@ -154,7 +154,7 @@ const renderers = {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) chk.click(); });
     chk.onclick = () => {
       chk.disabled = true; inp.disabled = true;
-      const ok = it.a.some(a => normKm(a) === normKm(inp.value));
+      const ok = it.a.some(a => normKm(a) === normKm(inp.value) || (/[ឣ-ឳ]/.test(a) && looseKm(a) === looseKm(inp.value)));
       ctx.done(ok, { answer: it.a[0] });
     };
     setTimeout(() => inp.focus(), 50);

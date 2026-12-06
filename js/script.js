@@ -127,7 +127,7 @@ function markLesson(withCards = true) {
   const M = D.script.marks;
   const cards = !withCards ? [] : M.map(([m, name, role, w1, f1, e1, t1, w2, f2, e2, t2]) => ({ t: 'card', big: dot(m), bigTr: name, title: role,
     lines: [{ km: w1, tr: t1, fr: f1, emo: e1 }, { km: w2, tr: t2, fr: f2, emo: e2 }], note: '' }));
-  const words = M.flatMap(x => [[x[3], x[4], x[5], x[6], x[0]], [x[7], x[8], x[9], x[10], x[0]]]);
+  const words = M.flatMap(x => [[x[3], x[4], x[5], x[6], x[0]], [x[7], x[8], x[9], x[10], x[0]], ...(D.script.markWords?.[x[0]] || []).map(w => [...w, x[0]])]);
   const ex = [];
   M.forEach(([m, name, role]) => {
     const good = pick(words.filter(w => w[4] === m)), bad = others(words.filter(w => w[4] !== m), [], 2);

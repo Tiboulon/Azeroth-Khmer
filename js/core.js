@@ -19,6 +19,13 @@ export function normKm(s) {
     .toLowerCase();
 }
 
+// Comparaison tolérante pour les voyelles indépendantes, que les claviers composent de façons différentes
+// (ex. ឪ tapé ឧ + signe) : on ramène chaque voyelle indépendante à sa forme de base et on ignore les signes.
+const IND = { 'ឦ': 'ឥ', 'ឪ': 'ឧ', 'ឩ': 'ឧ', 'ឨ': 'ឧ', 'ឳ': 'ឱ', 'ឲ': 'ឱ', 'ឰ': 'ឯ', 'ឤ': 'អា', 'ឣ': 'អ' };
+export function looseKm(s) {
+  return normKm(s).replace(/[ឣ-ឳ]/g, c => IND[c] || c).replace(/[៉-៑]/g, '');
+}
+
 let TR = {};
 let TR_KEYS = [];
 export function setTranslit(map) { TR = map; TR_KEYS = Object.keys(map).sort((a, b) => b.length - a.length); }

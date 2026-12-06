@@ -99,7 +99,9 @@ function studioSets() {
     va: { label: 'Voyelles · a', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè », កើ « kaeu »…',
       rows: V.map(([v, x]) => ({ k: x[2], tr: 'k' + x[0], v })) },
     vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »…',
-      rows: V.map(([v, x]) => ({ k: x[3], tr: 'k' + x[1], v })) }
+      rows: V.map(([v, x]) => ({ k: x[3], tr: 'k' + x[1], v })) },
+    ind: { label: 'Indépendantes', hint: 'Les mots des voyelles indépendantes. Certains, comme ឮ « lue » ou ឬ « rue », s\'écrivent avec la seule voyelle : la synthèse les prononce mal.',
+      rows: D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })) }
   };
 }
 async function studioView(keepScroll) {
@@ -333,7 +335,7 @@ function chapterView(chId) {
   $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
   $('[data-dummy]')?.addEventListener('click', async () => {
     if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
-    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: chapterTest(chId).slice(0, 6), onEnd: async res => {
+    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).slice(0, 6), onEnd: async res => {
       const first = !c.tut?.dummy; c.tut = c.tut || {}; c.tut.dummy = 1;
       await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: first ? 12 : 2, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
       chapterView(chId);
