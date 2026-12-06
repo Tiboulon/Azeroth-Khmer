@@ -125,8 +125,16 @@ function charView(c) {
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
     <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
     <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : à partir du niveau 10.</p></div>
+    ${carnetHTML(c)}
     <div class="panel"><h3>Équipement</h3><div class="list">${D.classes.slots.map(s => { const it = item(c.eq[s]); return `<div class="item"><span class="slot">${s}</span>${it ? `<b class="q${it.q}">${esc(it.name)}</b>` : '<span class="muted">—</span>'}</div>`; }).join('')}</div></div>`;
 }
+
+function carnetHTML(c) {
+  const tips = [];
+  D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); }));
+  return `<div class="panel"><h3>${c.faction === 'A' ? '🦁 Carnet de l\'Alliance' : '🐺 Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
+}
+wire.char = () => wireSpeak();
 
 /* ---- Sac ---- */
 function bagView(c) {
@@ -206,12 +214,29 @@ function scriptView() {
   scrollTo(0, 0);
 }
 
+/* ============ Encadrés de race ============ */
+const RACE_HEAD = { A: '🦁 Conseil de Hurlevent · registre poli', H: '🐺 Parler d\'Orgrimmar · registre familier' };
+function raceBox(c, tip) {
+  if (!tip) return '';
+  return `<div class="race-box ${c.faction}"><div class="race-head">${RACE_HEAD[c.faction]}</div><b>${esc(tip.title)}</b>
+    <div class="list" style="margin:8px 0">${tip.lines.map(([km, fr]) => `<div class="row"><button class="say" style="width:36px;height:36px;font-size:1rem" data-sp="${esc(km)}">🔊</button><div class="grow">${kmHTML(km, { translit: c.opts.translit })}<div class="small muted">${esc(fr)}</div></div></div>`).join('')}</div>
+    <div class="small">${esc(tip.note)}</div></div>`;
+}
+function wireSpeak(root = document) { $$('[data-sp]', root).forEach(b => b.onclick = () => { if (!speak(b.dataset.sp)) toast('Audio pas encore généré.'); }); }
+const raceItem = (c, u, q) => { const tip = q.race?.[c.faction]; return tip?.item ? { ...tip.item, key: `${u.id}.${q.id}.r${c.faction}` } : null; };
+
 /* ============ Lancement des sessions ============ */
 function startQuest(u, q) {
   const c = me();
-  modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]).then(r => {
+  const tip = q.race?.[c.faction];
+  if (tip) { c.tips = c.tips || {}; c.tips[`${u.id}.${q.id}`] = 1; saveLocal(); }
+  const p = modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  wireSpeak($('.modal-bg'));
+  p.then(r => {
     if (r !== 1) return;
-    runSession({ title: q.title, mode: 'quest', items: q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` })), onEnd: res => finishQuest(u, q, res) });
+    const items = q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` }));
+    const ri = raceItem(c, u, q); if (ri) items.splice(Math.min(items.length, 3 + (Math.random() * 5 | 0)), 0, ri);
+    runSession({ title: q.title, mode: 'quest', items, onEnd: res => finishQuest(u, q, res) });
   });
 }
 function startElite(u) {
@@ -230,7 +255,7 @@ function startBoss(u, b) {
 function review() {
   const c = me();
   const all = [];
-  D.units.forEach(u => u.quests.forEach(q => q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); })));
+  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
   runSession({ title: 'Révision', mode: 'review', items: shuffle(all).slice(0, 12), onEnd: res => finishReview(res) });
 }

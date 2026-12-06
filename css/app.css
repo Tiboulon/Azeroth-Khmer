@@ -107,3 +107,9 @@ textarea.code{width:100%;min-height:110px;font-family:ui-monospace,monospace;fon
 .switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
 .mech{border:1px solid #ff6b2a88;background:#3a1a0a88;border-radius:8px;padding:6px 10px;font-size:.85rem;margin:6px 0}
 .hidden{display:none!important}
+
+.race-box{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:12px;background:#0006}
+.race-box.A{border-left-color:var(--A);background:linear-gradient(90deg,#1b2f5a55,#0006)}
+.race-box.H{border-left-color:var(--H);background:linear-gradient(90deg,#5a1b1b55,#0006)}
+.race-head{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+details summary{cursor:pointer}

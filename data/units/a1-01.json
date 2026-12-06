@@ -335,7 +335,65 @@
           "t": "d",
           "say": "អ្នកឈ្មោះអ្វី"
         }
-      ]
+      ],
+      "race": {
+        "A": {
+          "title": "Se présenter dans les règles",
+          "lines": [
+            [
+              "លោកឈ្មោះអ្វីដែរ?",
+              "Comment vous appelez-vous, monsieur ?"
+            ],
+            [
+              "លោកស្រី",
+              "madame"
+            ],
+            [
+              "អ្នកនាង",
+              "mademoiselle"
+            ]
+          ],
+          "note": "ដែរ en fin de question adoucit la demande. Avec un inconnu, on remplace អ្នក par លោក, លោកស្រី ou អ្នកនាង.",
+          "item": {
+            "t": "c",
+            "q": "Tu demandes poliment son nom à une dame âgée :",
+            "opts": [
+              "លោកស្រីឈ្មោះអ្វីដែរ?",
+              "ឯងឈ្មោះអី?",
+              "អូនឈ្មោះអី?"
+            ],
+            "a": "លោកស្រីឈ្មោះអ្វីដែរ?"
+          }
+        },
+        "H": {
+          "title": "Les pronoms rustres",
+          "lines": [
+            [
+              "អញ",
+              "moi (très familier, rustre)"
+            ],
+            [
+              "ឯង",
+              "toi (familier)"
+            ],
+            [
+              "ឯងឈ្មោះអី?",
+              "C'est quoi ton nom, toi ?"
+            ]
+          ],
+          "note": "អញ et ឯង s'emploient entre amis très proches, ou pour être brusque. Face à un inconnu ou à un aîné, c'est une insulte : écoute-les, mais choisis bien ta cible.",
+          "item": {
+            "t": "c",
+            "q": "Entre deux vieux amis orcs, « Moi, je m'appelle Grûk » se dit :",
+            "opts": [
+              "អញឈ្មោះគ្រូក",
+              "លោកឈ្មោះគ្រូក",
+              "នាងខ្ញុំឈ្មោះគ្រូក"
+            ],
+            "a": "អញឈ្មោះគ្រូក"
+          }
+        }
+      }
     },
     {
       "id": "q2",
@@ -487,7 +545,65 @@
           "bad": 0,
           "fix": "អូន សុំទឹកមួយកែវ"
         }
-      ]
+      ],
+      "race": {
+        "A": {
+          "title": "Les titres de respect",
+          "lines": [
+            [
+              "លោកគ្រូ",
+              "maître, professeur"
+            ],
+            [
+              "លោកតា",
+              "vénérable grand-père"
+            ],
+            [
+              "លោកយាយ",
+              "vénérable grand-mère"
+            ]
+          ],
+          "note": "Placer លោក devant un terme de parenté ou un métier le rend respectueux : គ្រូ (prof) devient លោកគ្រូ.",
+          "item": {
+            "t": "c",
+            "q": "Tu t'adresses à ton professeur :",
+            "opts": [
+              "លោកគ្រូ",
+              "ឯង",
+              "អាគ្រូ"
+            ],
+            "a": "លោកគ្រូ"
+          }
+        },
+        "H": {
+          "title": "អា, មី et វា",
+          "lines": [
+            [
+              "អា…",
+              "devant un prénom d'homme : familier"
+            ],
+            [
+              "មី…",
+              "devant un prénom de femme : familier"
+            ],
+            [
+              "វា",
+              "il, elle, ça (pour un animal ; méprisant pour une personne)"
+            ]
+          ],
+          "note": "អា et មី devant un prénom marquent la familiarité entre amis… ou le mépris. Et វា, employé pour une personne, est franchement insultant.",
+          "item": {
+            "t": "c",
+            "q": "Le mot qui désigne un animal, mais devient méprisant pour une personne :",
+            "opts": [
+              "វា",
+              "គាត់",
+              "លោក"
+            ],
+            "a": "វា"
+          }
+        }
+      }
     },
     {
       "id": "q3",
@@ -619,7 +735,65 @@
           "t": "d",
           "say": "ខ្ញុំមកពីប្រទេសបារាំង"
         }
-      ]
+      ],
+      "race": {
+        "A": {
+          "title": "Accueillir un étranger",
+          "lines": [
+            [
+              "លោកមកពីប្រទេសណាដែរ?",
+              "De quel pays venez-vous ?"
+            ],
+            [
+              "ជនបរទេស",
+              "étranger (terme neutre)"
+            ],
+            [
+              "សូមស្វាគមន៍",
+              "Bienvenue"
+            ]
+          ],
+          "note": "ជនបរទេស reste neutre et poli pour parler d'un étranger. សូមស្វាគមន៍ s'affiche à l'entrée des villes et des boutiques.",
+          "item": {
+            "t": "c",
+            "q": "On t'accueille officiellement à Hurlevent :",
+            "opts": [
+              "សូមស្វាគមន៍",
+              "ទៅណា?",
+              "អត់ទេ"
+            ],
+            "a": "សូមស្វាគមន៍"
+          }
+        },
+        "H": {
+          "title": "Ce qu'on dit dans la rue",
+          "lines": [
+            [
+              "បារាំង",
+              "Français… et souvent n'importe quel Occidental"
+            ],
+            [
+              "បរទេស",
+              "étranger (raccourci familier)"
+            ],
+            [
+              "អ្នកស្រុក",
+              "les gens du coin"
+            ]
+          ],
+          "note": "Dans la rue, on dit souvent បារាំង pour tout Occidental, même s'il n'est pas français. អ្នកស្រុក désigne les gens du coin.",
+          "item": {
+            "t": "c",
+            "q": "Dans un village, on appelle « បារាំង » un voyageur américain. C'est parce que…",
+            "opts": [
+              "le mot sert souvent pour tout Occidental",
+              "il a un accent français",
+              "c'est une insulte"
+            ],
+            "a": "le mot sert souvent pour tout Occidental"
+          }
+        }
+      }
     },
     {
       "id": "q4",
@@ -751,7 +925,65 @@
           "t": "d",
           "say": "ភាសាខ្មែរ"
         }
-      ]
+      ],
+      "race": {
+        "A": {
+          "title": "Recevoir un compliment",
+          "lines": [
+            [
+              "លោកនិយាយខ្មែរពូកែណាស់",
+              "Vous parlez très bien khmer"
+            ],
+            [
+              "អត់ទេ ខ្ញុំនៅរៀននៅឡើយ",
+              "Mais non, j'apprends encore"
+            ],
+            [
+              "សូមអភ័យទោស",
+              "Je vous prie de m'excuser (très formel)"
+            ]
+          ],
+          "note": "Quand on te complimente, l'usage est de minimiser ton niveau plutôt que de remercier.",
+          "item": {
+            "t": "c",
+            "q": "On te dit លោកនិយាយខ្មែរពូកែណាស់. La réponse modeste attendue :",
+            "opts": [
+              "អត់ទេ ខ្ញុំនៅរៀននៅឡើយ",
+              "បាទ ខ្ញុំពូកែណាស់",
+              "ថាម៉េច?"
+            ],
+            "a": "អត់ទេ ខ្ញុំនៅរៀននៅឡើយ"
+          }
+        },
+        "H": {
+          "title": "Le khmer de la rue",
+          "lines": [
+            [
+              "ចេះខ្លះៗ",
+              "Je me débrouille"
+            ],
+            [
+              "អត់ចេះទេ!",
+              "Je sais pas !"
+            ],
+            [
+              "និយាយលឿនម្ល៉េះ!",
+              "Tu parles trop vite !"
+            ]
+          ],
+          "note": "ម្ល៉េះ en fin de phrase exprime l'agacement ou la surprise : « si vite ! ».",
+          "item": {
+            "t": "c",
+            "q": "Le marchand parle trop vite. À la manière orc, tu lui dis :",
+            "opts": [
+              "និយាយលឿនម្ល៉េះ!",
+              "សូមនិយាយយឺតៗ",
+              "អរគុណច្រើន"
+            ],
+            "a": "និយាយលឿនម្ល៉េះ!"
+          }
+        }
+      }
     },
     {
       "id": "q5",
@@ -898,7 +1130,61 @@
             "ឆ្នាំ"
           ]
         }
-      ]
+      ],
+      "race": {
+        "A": {
+          "title": "L'âge d'un aîné, avec tact",
+          "lines": [
+            [
+              "លោកមានអាយុប៉ុន្មានហើយ?",
+              "Quel âge avez-vous ? (poli)"
+            ],
+            [
+              "កើតឆ្នាំអ្វី?",
+              "Né l'année de quel animal ?"
+            ]
+          ],
+          "note": "Demander directement l'âge d'un aîné peut gêner. Demander son animal du zodiaque permet de le deviner avec tact.",
+          "item": {
+            "t": "c",
+            "q": "Façon délicate de deviner l'âge d'un aîné :",
+            "opts": [
+              "កើតឆ្នាំអ្វី?",
+              "ឯងប៉ុន្មានហើយ?",
+              "អាយុប៉ុន្មាន?"
+            ],
+            "a": "កើតឆ្នាំអ្វី?"
+          }
+        },
+        "H": {
+          "title": "Les nombres avalés",
+          "lines": [
+            [
+              "សាមប្រាំ",
+              "35 à l'oral rapide (pour សាមសិបប្រាំ)"
+            ],
+            [
+              "សែប្រាំបី",
+              "48 à l'oral rapide (pour សែសិបប្រាំបី)"
+            ],
+            [
+              "ឯងប៉ុន្មានហើយ?",
+              "T'as quel âge, toi ?"
+            ]
+          ],
+          "note": "À l'oral rapide, on avale souvent សិប dans les dizaines. Pratique au marché, mais ne l'écris pas ainsi !",
+          "item": {
+            "t": "c",
+            "q": "À l'oral, « សាមប្រាំ » veut dire :",
+            "opts": [
+              "35",
+              "5",
+              "53"
+            ],
+            "a": "35"
+          }
+        }
+      }
     }
   ],
   "elite": {
