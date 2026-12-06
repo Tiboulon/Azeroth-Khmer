@@ -88,21 +88,40 @@ async function refreshCustom() {
   try { const clips = await allClips(); setCustomAudio(Object.fromEntries(Object.entries(clips).map(([k, v]) => [k, URL.createObjectURL(v.blob)]))); return clips; }
   catch { return {}; }
 }
-async function studioView() {
+// Trois séries à enregistrer : les consonnes, puis chaque voyelle avec ក (série a) et avec គ (série o),
+// c'est-à-dire exactement les syllabes que la zone d'écriture fait entendre.
+let studioTab = 'cons';
+function studioSets() {
+  const V = Object.entries(D.script.vowelInfo);
+  return {
+    cons: { label: 'Consonnes', hint: 'Enregistre chaque consonne telle qu\'on la nomme : ក « kâ », គ « kô ».',
+      rows: D.script.consonants.map(([l, s, tr]) => ({ k: l, tr, sub: `série ${s}` })) },
+    va: { label: 'Voyelles · a', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè », កើ « kaeu »…',
+      rows: V.map(([v, x]) => ({ k: x[2], tr: 'k' + x[0], v })) },
+    vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »…',
+      rows: V.map(([v, x]) => ({ k: x[3], tr: 'k' + x[1], v })) }
+  };
+}
+async function studioView(keepScroll) {
+  const y = scrollY;
   const c = me(), clips = await refreshCustom();
-  const cons = D.script.consonants;
-  const n = cons.filter(x => clips[x[0]]).length;
+  const sets = studioSets(), cur = sets[studioTab] || sets.cons;
+  const count = set => set.rows.filter(r => clips[r.k]).length;
+  const total = Object.keys(clips).length;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Options</button><h2>Studio : la voix des lettres</h2>
-    <div class="panel small">La voix de synthèse prononce mal les lettres isolées. Enregistre chaque consonne telle qu'on la nomme (ក « kâ », គ « kô »). Tes enregistrements remplacent aussitôt la synthèse sur cet appareil. Exporte-les ensuite pour qu'ils servent à tout le monde.</div>
-    <p class="small muted">${n}/${cons.length} consonnes enregistrées. Touche ● pour commencer, ■ pour arrêter.</p>
-    <div class="list">${cons.map(([l, s, tr]) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;width:48px;text-align:center">${l}</span><div><b>${esc(tr)}</b><div class="small muted">série ${s}</div></div></div>
-      <div class="row"><button class="say sm" data-play="${l}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[l] ? 'ghost' : ''}" data-rec="${l}" style="min-width:48px">●</button>${clips[l] ? `<button class="btn ghost small" data-del="${l}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
-    <button class="btn block" data-export style="margin-top:14px" ${n ? '' : 'disabled'}>Exporter mes enregistrements (.zip)</button>
+    <div class="panel small">La voix de synthèse prononce mal les lettres et les syllabes isolées. Tes enregistrements remplacent aussitôt la synthèse sur cet appareil. Exporte-les ensuite pour qu'ils servent à tout le monde.</div>
+    <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap">${Object.entries(sets).map(([id, set]) => `<button class="btn small ${id === studioTab ? '' : 'ghost'}" data-set="${id}">${esc(set.label)} · ${count(set)}/${set.rows.length}</button>`).join('')}</div>
+    <p class="small">${esc(cur.hint)}</p>
+    <p class="small muted">Touche ● pour commencer, ■ pour arrêter (arrêt automatique après 4 secondes).</p>
+    <div class="list">${cur.rows.map(({ k, tr, sub, v }) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;min-width:56px;text-align:center">${esc(k)}</span><div><b>${esc(tr)}</b><div class="small muted">${v ? `voyelle <span class="km">${esc(v)}</span>` : esc(sub)}</div></div></div>
+      <div class="row"><button class="say sm" data-play="${esc(k)}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[k] ? 'ghost' : ''}" data-rec="${esc(k)}" style="min-width:48px">●</button>${clips[k] ? `<button class="btn ghost small" data-del="${esc(k)}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
+    <button class="btn block" data-export style="margin-top:14px" ${total ? '' : 'disabled'}>Exporter mes enregistrements (${total}, .zip)</button>
     <p class="small muted">Confie le fichier exporté à Medivh, l'archimage qui veille sur cette app : il l'ajoutera au dépôt.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'opt'; hub(); };
-  $$('[data-play]').forEach(b => b.onclick = () => { if (!speak(b.dataset.play)) toast('Pas encore d\'audio pour cette lettre.'); });
-  $$('[data-del]').forEach(b => b.onclick = async () => { await delClip(b.dataset.del); studioView(); });
+  $$('[data-set]').forEach(b => b.onclick = () => { studioTab = b.dataset.set; studioView(); });
+  $$('[data-play]').forEach(b => b.onclick = () => { if (!speak(b.dataset.play)) toast('Pas encore d\'audio pour ce son.'); });
+  $$('[data-del]').forEach(b => b.onclick = async () => { await delClip(b.dataset.del); studioView(true); });
   let busy = null;
   $$('[data-rec]').forEach(b => b.onclick = async () => {
     const l = b.dataset.rec;
@@ -113,11 +132,11 @@ async function studioView() {
     } else {
       busy = null; const blob = await stopRec();
       if (blob && blob.size > 500) { await putClip(l, blob); await refreshCustom(); speak(l); toast(`${l} enregistré.`); }
-      studioView();
+      studioView(true);
     }
   });
   $('[data-export]').onclick = async () => { try { await shareOrDownload(await exportZip()); } catch (e) { toast(esc(e.message)); } };
-  scrollTo(0, 0);
+  scrollTo(0, keepScroll ? y : 0);
 }
 
 /* ============ Écran principal ============ */
@@ -191,7 +210,7 @@ function optView(c) {
   return `<h2>Options</h2>
   <div class="panel"><div class="switch"><div><b>Translittération</b><div class="small muted">Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.</div></div><button class="btn small ${c.opts.translit ? '' : 'ghost'}" data-tr>${c.opts.translit ? 'Activée' : 'Désactivée'}</button></div>
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
-  <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des lettres pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
+  <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
   <p class="small muted center">Azeroth Khmer · version 0.2<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
