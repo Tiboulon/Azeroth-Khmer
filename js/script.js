@@ -8,7 +8,7 @@ export const CHAPTERS = [
   { id: 'ch1', title: 'Consonnes de la série a', glyph: 'ក',
     intro: 'Le khmer compte 33 consonnes, réparties en deux séries. Les 15 consonnes de la série a portent un « â » qui sonne comme le « o » ouvert de « corps » : ក se dit « kâ », presque « ko ». Tu vas les découvrir 5 par 5, chacune avec un mot qui commence par elle.' },
   { id: 'ch2', title: 'Consonnes de la série o', glyph: 'គ',
-    intro: 'Les 18 consonnes de la série o portent un « ô » plus fermé et plus grave, proche du « o » de « côte » : គ se dit « kô ». Beaucoup ont une jumelle dans la série a : ក kâ et គ kô, ត tâ et ទ tô, ប bâ et ព pô. Retenir la série de chaque consonne est essentiel pour lire les voyelles.' },
+    intro: 'Les 18 consonnes de la série o portent un « ô » fermé, comme le « o » de « côte » : គ se dit « kô ». Beaucoup ont une jumelle dans la série a : ក kâ et គ kô, ត tâ et ទ tô, ប bâ et ព pô. Retenir la série de chaque consonne est essentiel pour lire les voyelles.' },
   { id: 'ch3', title: 'Les voyelles', glyph: 'ា',
     intro: 'Une voyelle s\'écrit autour d\'une consonne : après (កា), au-dessus (កិ), en dessous (កុ) ou avant (កេ). Chaque voyelle a deux prononciations, selon la série de la consonne. Avec ក (série a), ◌ា se lit « a » : កា = ka. Avec គ (série o), elle se lit « ea » (proche de « ir » à l\'anglaise) : គា = kea.' },
   { id: 'ch4', title: 'Les signes', glyph: '់',
