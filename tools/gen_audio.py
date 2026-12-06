@@ -38,7 +38,7 @@ def collect():
     texts = {}  # texte -> voix
 
     def add(s, v="f"):
-        if isinstance(s, str) and KM.search(s) and not LATIN.search(s):
+        if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s:
             t = clean(s)
             if t and not re.match(r"[\u17B6-\u17D3]", t):
                 texts.setdefault(t, set()).add(v)
@@ -113,29 +113,52 @@ def main():
         return
     if use_azure and not key:
         sys.exit("Définis AZURE_SPEECH_KEY (et AZURE_SPEECH_REGION) avant de lancer le script.")
+    failed = []
+
+    def save():
+        json.dump(manifest, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+
+    def attempt(text, voice):
+        if use_azure:
+            return synth(text, voice, key, region)
+        return synth_edge(text, voice)
+
     for n, (t, v) in enumerate(todo, 1):
         name = hashlib.sha1(f"{v}|{t}".encode("utf-8")).hexdigest()[:12] + ".mp3"
-        for attempt in range(4):
-            try:
-                audio = synth(t, v, key, region) if use_azure else synth_edge(t, v)
-                if audio:
-                    break
-            except urllib.error.HTTPError as e:
-                if e.code != 429:
-                    sys.exit(f"Erreur Azure {e.code} sur « {t} » : {e.read()[:200]!r}")
-            except Exception as e:  # coupure réseau, limite de débit : on réessaie
-                print(f"  nouvel essai ({type(e).__name__})")
-            time.sleep(2 + attempt * 3)
-        else:
-            json.dump(manifest, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
-            sys.exit(f"Échec répété sur « {t} » : relance le script un peu plus tard (les fichiers déjà faits sont gardés).")
+        # Variante de secours : ្ដ et ្ត se ressemblent, certains moteurs n'acceptent que l'un des deux
+        variants = [t] + ([t.replace("\u17d2\u178a", "\u17d2\u178f")] if "\u17d2\u178a" in t else [])
+        audio = None
+        for text in variants:
+            for wait in (3, 8, 20):
+                try:
+                    audio = attempt(text, v)
+                    if audio:
+                        break
+                except urllib.error.HTTPError as e:
+                    if e.code not in (429, 500, 502, 503):
+                        sys.exit(f"Erreur Azure {e.code} sur « {t} » : {e.read()[:200]!r}")
+                except Exception as e:  # coupure réseau, limite de débit
+                    print(f"  nouvel essai dans {wait} s ({type(e).__name__})")
+                time.sleep(wait)
+            if audio:
+                break
+        if not audio:
+            print(f"  ✗ abandon pour « {t} », on continue")
+            failed.append(t)
+            continue
         with open(os.path.join(AUDIO, name), "wb") as fh:
             fh.write(audio)
         manifest[f"{v}|{t}"] = name
-        if n % 25 == 0 or n == len(todo):
-            json.dump(manifest, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        if n % 10 == 0 or n == len(todo):
+            save()
             print(f"  {n}/{len(todo)}")
-        time.sleep(0.12)
+        time.sleep(0.8)
+    save()
+    if failed:
+        print(f"\n{len(failed)} texte(s) sans audio. Relance le script plus tard pour les reprendre :")
+        for t in failed:
+            print("   ", t)
+        return
     print("Terminé. Pense à changer VERSION dans sw.js avant de publier.")
 
 
