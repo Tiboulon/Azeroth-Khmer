@@ -171,3 +171,11 @@ export function easyItem(it) {
   if (pool.length < 4) pool = D.units.flatMap(sentencesOf);
   return { ...it, t: 'l', q: 'Quelle phrase entends-tu ?', opts: [it.say, ...nearest(pool, it.say, 2)], a: it.say, easy: 1 };
 }
+
+/* ---------- Prénom du héros selon la faction ----------
+   Les données écrivent ធីបូ / Thibault ; à l'affichage, on met un prénom de WoW selon la race. */
+export const HERO = { A: { km: 'អាថាស', fr: 'Arthas' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
+export function heroize(it, f) {
+  const h = HERO[f] || HERO.A;
+  return JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));
+}

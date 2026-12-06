@@ -38,6 +38,11 @@ def collect():
     texts = {}  # texte -> voix
 
     def add(s, v="f"):
+        # prénom du héros : une version Alliance et une version Horde (voir HERO dans js/game.js)
+        if isinstance(s, str) and "ធីបូ" in s:
+            for h in ("អាថាស", "ធ្រល"):
+                add(s.replace("ធីបូ", h), v)
+            return
         if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s:
             t = clean(s)
             if t and not re.match(r"[\u17B6-\u17D3]", t):
