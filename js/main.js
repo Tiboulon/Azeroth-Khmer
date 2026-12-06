@@ -27,7 +27,7 @@ async function boot() {
 
 /* ============ Sélection et création de personnage ============ */
 function select() {
-  S.cur = null; saveLocal();
+  S.cur = null; saveLocal(); delete document.body.dataset.f;
   app.innerHTML = `
     <div class="center" style="padding-top:20px"><div class="row" style="justify-content:center;gap:14px">${icon('alliance', { size: 64, color: '#e8c66a', bg: '#1b2f5a' })}${icon('horde', { size: 64, color: '#e8c66a', bg: '#5a1b1b' })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     <div class="panel"><h3>Personnages</h3><div class="list">
@@ -92,6 +92,7 @@ function tabsHTML() {
 }
 function hub() {
   const c = me(); if (!c) return select();
+  document.body.dataset.f = c.faction;
   const body = { map: mapView, char: charView, bag: bagView, opt: optView }[tab](c);
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });

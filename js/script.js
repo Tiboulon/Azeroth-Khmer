@@ -10,7 +10,7 @@ export const CHAPTERS = [
   { id: 'ch2', title: 'Consonnes de la série o', glyph: 'គ',
     intro: 'Les 18 consonnes de la série o se prononcent avec un « ô » (comme dans « côte ») : គ se dit « kô ». Beaucoup ont une jumelle dans la série a : ក kâ et គ kô, ត tâ et ទ tô, ប bâ et ព pô. Retenir la série de chaque consonne est essentiel pour lire les voyelles.' },
   { id: 'ch3', title: 'Les voyelles', glyph: 'ា',
-    intro: 'Une voyelle s\'écrit autour d\'une consonne : après (កា), au-dessus (កិ), en dessous (កុ) ou avant (កេ). Chaque voyelle a deux prononciations, selon la série de la consonne. Avec ក (série a), ◌ា se lit « a » : កា = ka. Avec គ (série o), elle se lit « éa » : គា = kéa.' },
+    intro: 'Une voyelle s\'écrit autour d\'une consonne : après (កា), au-dessus (កិ), en dessous (កុ) ou avant (កេ). Chaque voyelle a deux prononciations, selon la série de la consonne. Avec ក (série a), ◌ា se lit « a » : កា = ka. Avec គ (série o), elle se lit « ea » (proche de « ir » à l\'anglaise) : គា = kea.' },
   { id: 'ch4', title: 'Les signes', glyph: '់',
     intro: 'Trois petits signes changent la lecture. ◌់ raccourcit la voyelle. ◌៉ fait passer une consonne de la série o à la série a. ◌៊ fait l\'inverse.' },
   { id: 'ch5', title: 'Les consonnes souscrites', glyph: '្រ',
