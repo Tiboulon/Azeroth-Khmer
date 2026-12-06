@@ -38,6 +38,8 @@ export function translit(s) {
 
 /* ---------- Audio ---------- */
 let MANIFEST = null;
+let CUSTOM = {};   // enregistrements faits sur l'appareil (studio) : texte → URL
+export function setCustomAudio(map) { CUSTOM = map || {}; }
 let player = null;
 export async function loadAudioManifest() {
   try { const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); MANIFEST = r.ok ? await r.json() : {}; }
@@ -45,11 +47,17 @@ export async function loadAudioManifest() {
 }
 // Même nettoyage que tools/gen_audio.py : seuls le khmer et les espaces comptent
 const cleanKm = s => String(s ?? '').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
-export function hasAudio(text, voice = 'f') { text = cleanKm(text); return !!(MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text])); }
+export function hasAudio(text, voice = 'f') { text = cleanKm(text); return !!CUSTOM[text] || !!(MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text])); }
 // Joue un texte khmer. Renvoie false si aucun audio n'existe encore.
 export function speak(text, { voice = 'f', slow = false } = {}) {
   text = cleanKm(text);
   if (!text) return false;
+  if (CUSTOM[text]) {
+    if (!player) player = new Audio();
+    player.pause(); player.src = CUSTOM[text]; player.playbackRate = slow ? 0.8 : 1;
+    player.play().catch(() => {});
+    return true;
+  }
   const f = MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text]);
   if (f) {
     if (!player) player = new Audio();
