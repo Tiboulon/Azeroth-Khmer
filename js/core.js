@@ -16,7 +16,19 @@ export function normKm(s) {
     .replace(/[​-‍﻿\s]/g, '')
     .replace(/[?!.។៕,，、:;«»"']/g, '')
     .replace(/ឱ្យ/g, 'ឲ្យ')
+    // ្ដ (da souscrit) et ្ត (ta souscrit) ont le même dessin : les claviers tapent l'un ou l'autre
+    .replace(/្ដ/g, '្ត')
+    // formes obsolètes
+    .replace(/ឣ/g, 'អ').replace(/ឤ/g, 'អា')
+    // ordre des signes après une consonne : les claviers ne les tapent pas toujours dans le même ordre
+    .replace(/(?:្[ក-ឳ]|[ា-៑])+/g, canonMarks)
     .toLowerCase();
+}
+// Ordre canonique : souscrites (្រ en dernier), puis ៉ ៊, puis voyelle, puis signes finaux (ំ ះ ់ …)
+function canonMarks(seq) {
+  const parts = seq.match(/្[ក-ឳ]|[ា-៑]/g);
+  const rank = p => p[0] === '្' ? (p === '្រ' ? 1 : 0) : /[៉៊]/.test(p) ? 2 : /[ា-ៅ]/.test(p) ? 3 : 4;
+  return parts.map((p, i) => [rank(p), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join('');
 }
 
 // Comparaison tolérante pour les voyelles indépendantes, que les claviers composent de façons différentes

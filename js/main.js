@@ -335,7 +335,7 @@ function chapterView(chId) {
   $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
   $('[data-dummy]')?.addEventListener('click', async () => {
     if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
-    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).slice(0, 6), onEnd: async res => {
+    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: (() => { const seen = new Set(); return shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).filter(it => { const k = String(it.say || it.a || it.big || it.q); return !seen.has(k) && seen.add(k); }).slice(0, 6); })(), onEnd: async res => {
       const first = !c.tut?.dummy; c.tut = c.tut || {}; c.tut.dummy = 1;
       await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: first ? 12 : 2, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
       chapterView(chId);
@@ -474,7 +474,7 @@ function runSession(cfg) {
     } else {
       R.combo = 0; R.missed.add(it.key); sfx('ko');
       if (it.key && !it.key.startsWith('script.')) c.errors[it.key] = 2;
-      if (!R.requeued.has(it.key) && !['p', 's'].includes(it.t)) { R.requeued.add(it.key); R.q.push(it); }
+      // pas de seconde chance dans la même série : la question ratée part dans la révision
       if (combat) { hurt(cfg.boss.mechanic?.id === 'weakness' ? 40 : 20); }
       $('#ex .ex')?.classList.add('shake');
     }

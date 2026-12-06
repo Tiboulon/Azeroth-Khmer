@@ -209,5 +209,10 @@ export function lessonItems(chId, lessonId) {
 // Épreuve du chapitre : sans cartes de découverte, pour valider d'un coup un chapitre déjà connu
 export function chapterTest(chId) {
   const items = lessonsOf(chId).flatMap(L => build(chId, L.id, L.set, false));
-  return shuffle(items.filter(i => i.t !== 'p' && i.t !== 's')).slice(0, 12).map((it, i) => ({ ...it, key: `script.${chId}.test.${i}` }));
+  // une seule question par son ou par mot : deux questions sur la même lettre font doublon
+  const seen = new Set();
+  const uniq = shuffle(items.filter(i => i.t !== 'p' && i.t !== 's')).filter(it => {
+    const k = String(it.say || it.a || it.big || it.q); if (seen.has(k)) return false; seen.add(k); return true;
+  });
+  return uniq.slice(0, 12).map((it, i) => ({ ...it, key: `script.${chId}.test.${i}` }));
 }
