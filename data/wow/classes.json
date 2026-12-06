@@ -1,0 +1,46 @@
+{
+  "factions": {
+    "A": { "name": "Alliance", "race": "Humain", "capital": "Hurlevent", "classes": ["warrior", "paladin", "mage"] },
+    "H": { "name": "Horde", "race": "Orc", "capital": "Orgrimmar", "classes": ["warrior", "shaman", "warlock"] }
+  },
+  "classes": {
+    "warrior": {
+      "name": "Guerrier", "color": "#C79C6E", "icon": "⚔️", "main": "str",
+      "power": "Rage",
+      "ability": { "id": "heroic", "name": "Frappe héroïque", "desc": "Chaque bonne réponse donne 25 points de rage. À 100, élimine deux mauvaises réponses.", "kind": "rage" },
+      "passive": "Points de vie +20 %.",
+      "start": ["worn_shortsword", "recruit_shirt"]
+    },
+    "paladin": {
+      "name": "Paladin", "color": "#F58CBA", "icon": "🛡️", "main": "str",
+      "power": "Mana",
+      "ability": { "id": "layhands", "name": "Imposition des mains", "desc": "Une fois par combat, annule ta prochaine erreur.", "kind": "charges", "charges": 1 },
+      "passive": "+10 % d'XP sur les dialogues (registre poli).",
+      "start": ["worn_shortsword", "recruit_shirt"]
+    },
+    "mage": {
+      "name": "Mage", "color": "#69CCF0", "icon": "🔮", "main": "int",
+      "power": "Mana",
+      "ability": { "id": "polymorph", "name": "Métamorphose", "desc": "Une fois par combat, transforme la question en mouton : elle est remplacée par une autre, sans pénalité.", "kind": "charges", "charges": 1 },
+      "passive": "+15 % d'XP en dictée, saisie et zone d'écriture.",
+      "start": ["recruit_shirt"]
+    },
+    "shaman": {
+      "name": "Chaman", "color": "#0070DE", "icon": "🌩️", "main": "int",
+      "power": "Mana",
+      "ability": { "id": "reincarnation", "name": "Réincarnation", "desc": "Une fois par donjon, si tu tombes à 0 PV, tu reviens avec la moitié de tes points de vie.", "kind": "passive" },
+      "passive": "Totem de l'eau : +15 % d'XP sur les exercices d'écoute.",
+      "start": ["worn_shortsword", "recruit_shirt"]
+    },
+    "warlock": {
+      "name": "Démoniste", "color": "#9482C9", "icon": "😈", "main": "int",
+      "power": "Mana",
+      "ability": { "id": "imp", "name": "Diablotin", "desc": "Deux fois par combat, ton diablotin élimine une mauvaise réponse.", "kind": "charges", "charges": 2 },
+      "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme.",
+      "start": ["recruit_shirt"]
+    }
+  },
+  "slots": ["tête", "cou", "dos", "torse", "poignets", "mains", "taille", "jambes", "pieds", "doigt", "arme", "distance"],
+  "stats": { "sta": "Endurance", "int": "Intelligence", "str": "Force", "agi": "Agilité", "spi": "Esprit" },
+  "quality": ["Médiocre", "Commun", "Inhabituel", "Rare", "Épique", "Légendaire"]
+}

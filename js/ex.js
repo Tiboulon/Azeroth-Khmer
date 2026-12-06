@@ -1,0 +1,202 @@
+// Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
+import { $, $$, esc, shuffle, normKm, isKm, translit, speak, hasAudio } from './core.js';
+
+const KINDS = {
+  c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
+  p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
+  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe'
+};
+
+// Affiche du texte : khmer en grand, avec translittération si l'option est active
+export function kmHTML(s, ctx) {
+  if (!isKm(s)) return esc(s);
+  const tr = ctx?.translit ? translit(s) : '';
+  return `<span class="km">${esc(s)}</span>${tr ? `<span class="tr">${esc(tr)}</span>` : ''}`;
+}
+const spk = '🔊';
+
+// Texte à faire entendre après la réponse
+export function sayOf(it) {
+  if (it.say) return it.say;
+  if (it.t === 'dlg') return it.a;
+  if (it.t === 'o') return it.words.join('');
+  if (it.t === 'sy') return it.target;
+  if (it.t === 'e') return it.fix;
+  if (['c', 'g', 'num'].includes(it.t) && isKm(it.a)) return it.t === 'g' ? it.q.replace('___', it.a) : it.a;
+  return '';
+}
+export function answerText(it) {
+  if (it.t === 'o') return it.words.join(' ');
+  if (it.t === 't') return it.a[0];
+  if (it.t === 'd') return it.say;
+  if (it.t === 'e') return it.fix;
+  if (it.t === 'sy') return it.target;
+  if (it.t === 'g') return it.q.replace('___', it.a);
+  return it.a ?? '';
+}
+
+export function renderItem(el, it, ctx) {
+  const api = { elim: () => false, kind: it.t };
+  const head = `<div class="kind">${esc(KINDS[it.t] || '')}</div>`;
+  const R = renderers[it.t] || renderers.c;
+  R(el, it, ctx, api, head);
+  return api;
+}
+
+function playBtn(text, voice, big) {
+  return `<button class="say ${big ? 'big' : ''}" data-say="${esc(text)}" data-voice="${voice || 'f'}" aria-label="Écouter">${spk}</button>`;
+}
+function wireSay(el) {
+  $$('[data-say]', el).forEach(b => b.addEventListener('click', () => {
+    const ok = speak(b.dataset.say, { voice: b.dataset.voice, slow: b.dataset.slow === '1' });
+    if (!ok) b.closest('.ex')?.querySelector('.noaudio')?.classList.remove('hidden');
+  }));
+}
+function noAudioNote(text, ctx) {
+  if (hasAudio(text)) return '';
+  return `<div class="noaudio ctx small">🔇 Audio pas encore généré. Lis à la place : ${kmHTML(text, ctx)}</div>`;
+}
+
+const renderers = {
+  // Choix multiples : c, g, l, num, dlg
+  c(el, it, ctx, api, head) {
+    let top = '';
+    if (it.t === 'l') {
+      top = `${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
+    } else if (it.t === 'dlg') {
+      top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}<div class="small" style="margin-top:4px"><a href="#" data-tr>Traduire</a><span class="hidden" data-trtxt> — ${esc(it.fr || '')}</span></div></div></div><p class="prompt">Que réponds-tu ?</p>`;
+    } else if (it.t === 'g') {
+      const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
+      top = `<p class="prompt"><span class="km">${q}</span>${it.fr ? `<span class="tr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
+    } else {
+      top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
+    }
+    const opts = shuffle(it.opts);
+    el.innerHTML = `<div class="ex">${head}${top}<div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx)}</button>`).join('')}</div></div>`;
+    wireSay(el);
+    $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
+    if (it.t === 'l' || it.t === 'dlg') setTimeout(() => speak(it.t === 'l' ? it.say : it.line, { voice: it.v || 'f' }), 250);
+    let answered = false;
+    $$('.opt', el).forEach(b => b.addEventListener('click', () => {
+      if (answered) return; answered = true;
+      const ok = b.dataset.v === it.a;
+      $$('.opt', el).forEach(x => { x.disabled = true; if (x.dataset.v === it.a) x.classList.add('ok'); else if (x === b) x.classList.add('ko'); });
+      ctx.done(ok, { answer: it.a });
+    }));
+    api.elim = n => {
+      const wrong = shuffle($$('.opt:not(.gone)', el).filter(x => x.dataset.v !== it.a));
+      const k = Math.min(n, wrong.length - 1);
+      if (answered || k <= 0) return false;
+      wrong.slice(0, k).forEach(x => x.classList.add('gone'));
+      return true;
+    };
+  },
+
+  // Paires
+  p(el, it, ctx, api, head) {
+    const L = shuffle(it.pairs.map((p, i) => ({ s: p[0], i }))), Rt = shuffle(it.pairs.map((p, i) => ({ s: p[1], i })));
+    el.innerHTML = `<div class="ex">${head}<div class="pairs"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx)}</button>`).join('')}</div></div></div>`;
+    let sel = null, left = it.pairs.length, miss = 0;
+    $$('.opt', el).forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      if (!sel || sel.dataset.side === b.dataset.side) { $$('.opt', el).forEach(x => x.style.outline = ''); sel = b; b.style.outline = '2px solid var(--gold)'; if (isKm(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1])) speak(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1]); return; }
+      if (sel.dataset.i === b.dataset.i) {
+        [sel, b].forEach(x => { x.classList.add('ok'); x.disabled = true; x.style.outline = ''; });
+        sel = null; left--;
+        if (left === 0) ctx.done(miss === 0, { answer: '', note: miss ? `${miss} erreur(s) d'association` : '' });
+      } else {
+        miss++; ctx.onMiss?.(); [sel, b].forEach(x => { x.classList.add('ko'); x.style.outline = ''; const y = x; setTimeout(() => y.classList.remove('ko'), 400); }); sel = null;
+      }
+    }));
+  },
+
+  // Ordre des mots
+  o(el, it, ctx, api, head) {
+    const tiles = shuffle(it.words.map((w, k) => ({ w, k })));
+    let ans = [];
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.fr)} ${playBtn(it.words.join(''), it.v)}</p>${noAudioNote(it.words.join(''), ctx).replace(/class="noaudio[^"]*"/, 'class="noaudio hidden ctx small"')}<div class="tiles" data-ans></div><div class="tiles" style="border-style:solid" data-bank>${tiles.map(t => `<button class="tile" data-k="${t.k}">${kmHTML(t.w, ctx)}</button>`).join('')}</div><button class="btn block" data-check disabled>Vérifier</button></div>`;
+    wireSay(el);
+    const A = $('[data-ans]', el), B = $('[data-bank]', el), chk = $('[data-check]', el);
+    const draw = () => {
+      A.innerHTML = ans.map(k => `<button class="tile" data-a="${k}">${kmHTML(it.words[k], ctx)}</button>`).join('');
+      $$('[data-k]', B).forEach(b => b.classList.toggle('used', ans.includes(+b.dataset.k)));
+      chk.disabled = ans.length !== it.words.length;
+      $$('[data-a]', A).forEach(b => b.onclick = () => { ans = ans.filter(x => x !== +b.dataset.a); draw(); });
+    };
+    $$('[data-k]', B).forEach(b => b.onclick = () => { if (!ans.includes(+b.dataset.k)) { ans.push(+b.dataset.k); draw(); } });
+    chk.onclick = () => {
+      chk.disabled = true; $$('button', el).forEach(b => b.disabled = true);
+      const ok = normKm(ans.map(k => it.words[k]).join('')) === normKm(it.words.join(''));
+      ctx.done(ok, { answer: it.words.join(' ') });
+    };
+  },
+
+  // Saisie libre
+  t(el, it, ctx, api, head) {
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.q)}</p><input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ជាភាសាខ្មែរ…"><p class="small muted">Utilise le clavier khmer de ton iPhone.</p><button class="btn block" data-check disabled>Vérifier</button></div>`;
+    const inp = $('.inp', el), chk = $('[data-check]', el);
+    inp.addEventListener('input', () => chk.disabled = !inp.value.trim());
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) chk.click(); });
+    chk.onclick = () => {
+      chk.disabled = true; inp.disabled = true;
+      const ok = it.a.some(a => normKm(a) === normKm(inp.value));
+      ctx.done(ok, { answer: it.a[0] });
+    };
+    setTimeout(() => inp.focus(), 50);
+  },
+
+  // Dictée
+  d(el, it, ctx, api, head) {
+    el.innerHTML = `<div class="ex">${head}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx).replace(/<span class="km">.*<\/span>/, '<i>(texte masqué : dictée impossible sans audio, réponse affichée après)</i>')}<input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn block" data-check disabled style="margin-top:10px">Vérifier</button></div>`;
+    wireSay(el);
+    setTimeout(() => speak(it.say, { voice: it.v || 'f' }), 250);
+    const inp = $('.inp', el), chk = $('[data-check]', el);
+    inp.addEventListener('input', () => chk.disabled = !inp.value.trim());
+    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(normKm(inp.value) === normKm(it.say), { answer: it.say }); };
+    if (!hasAudio(it.say)) { chk.disabled = false; chk.textContent = 'Passer (pas d\'audio)'; chk.onclick = () => ctx.done(true, { answer: it.say, note: 'Exercice passé faute d\'audio : il ne compte pas.', skipped: true }); }
+  },
+
+  // Tri en catégories
+  s(el, it, ctx, api, head) {
+    const items = shuffle(it.items.map((x, i) => ({ w: x[0], c: x[1], i })));
+    el.innerHTML = `<div class="ex">${head}<p class="prompt small muted">Touche un mot, puis sa catégorie.</p><div class="tiles" data-bank>${items.map(x => `<button class="tile" data-i="${x.i}">${kmHTML(x.w, ctx)}</button>`).join('')}</div><div class="cats">${it.cats.map((c, k) => `<div class="cat" data-c="${k}"><h4>${esc(c)}</h4><div class="row wrap" data-in></div></div>`).join('')}</div></div>`;
+    let sel = null, left = items.length, miss = 0;
+    $$('[data-i]', el).forEach(b => b.onclick = () => { $$('[data-i]', el).forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); });
+    $$('.cat', el).forEach(c => c.onclick = () => {
+      if (!sel) return;
+      const x = it.items[+sel.dataset.i];
+      if (x[1] === +c.dataset.c) {
+        const t = sel.cloneNode(true); t.classList.remove('sel'); t.classList.add('ok'); t.disabled = true; t.style.pointerEvents = 'none'; $('[data-in]', c).append(t);
+        sel.remove(); sel = null; left--;
+        if (left === 0) ctx.done(miss === 0, { note: miss ? `${miss} erreur(s) de classement` : '' });
+      } else { miss++; ctx.onMiss?.(); c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 350); }
+    });
+  },
+
+  // Mot fautif
+  e(el, it, ctx, api, head) {
+    el.innerHTML = `<div class="ex">${head}${it.ctx ? `<div class="ctx">${esc(it.ctx)}</div>` : ''}<p class="prompt small muted">Touche le mot qui ne va pas.</p><div class="tiles" style="border-style:solid">${it.toks.map((w, k) => `<button class="tile" data-k="${k}">${kmHTML(w, ctx)}</button>`).join('')}</div></div>`;
+    let done = false;
+    $$('[data-k]', el).forEach(b => b.onclick = () => {
+      if (done) return; done = true;
+      const ok = +b.dataset.k === it.bad;
+      $$('[data-k]', el).forEach(x => { x.disabled = true; if (+x.dataset.k === it.bad) x.classList.add(ok ? 'ok' : 'ko'); });
+      if (!ok) b.classList.add('ko');
+      ctx.done(ok, { answer: it.fix });
+    });
+  },
+
+  // Assemblage de syllabe (zone d'écriture)
+  sy(el, it, ctx, api, head) {
+    const parts = shuffle([...it.parts.map((p, k) => ({ v: p, k })), ...(it.extra || []).map((p, k) => ({ v: p, k: 100 + k }))]);
+    const show = v => /^[ា-៓]/.test(v) ? '◌' + v : v;
+    let ans = [];
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.fr)} ${it.emoji || ''}</p><div class="syl" data-syl></div><div class="tiles" style="border-style:solid">${parts.map(p => `<button class="tile km" data-k="${p.k}" data-v="${esc(p.v)}">${esc(show(p.v))}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-undo>Effacer</button><button class="btn grow" data-check disabled>Vérifier</button></div></div>`;
+    const syl = $('[data-syl]', el), chk = $('[data-check]', el);
+    const draw = () => { syl.textContent = ans.map(a => a.v).join(''); $$('[data-k]', el).forEach(b => b.classList.toggle('used', ans.some(a => a.k === +b.dataset.k))); chk.disabled = !ans.length; };
+    $$('[data-k]', el).forEach(b => b.onclick = () => { ans.push({ k: +b.dataset.k, v: b.dataset.v }); draw(); });
+    $('[data-undo]', el).onclick = () => { ans.pop(); draw(); };
+    chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
+  }
+};
+['g', 'l', 'num', 'dlg'].forEach(k => renderers[k] = renderers.c);

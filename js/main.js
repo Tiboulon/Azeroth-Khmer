@@ -1,0 +1,421 @@
+// Azeroth Khmer — écrans et déroulement des sessions
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioManifest, setTranslit, encodeHearth, decodeHearth, isKm } from './core.js';
+import { D, S, loadData, loadLocal, saveLocal, me, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot } from './game.js';
+import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
+import { CHAPTERS, chapterItems } from './script.js';
+
+const app = $('#app');
+let tab = 'map';
+const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring' };
+const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
+const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
+const clsOf = c => D.classes.classes[c.cls];
+
+/* ============ Démarrage ============ */
+async function boot() {
+  try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
+  setTranslit(D.translit || {});
+  await loadAudioManifest();
+  loadLocal();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  me() ? hub() : select();
+}
+
+/* ============ Sélection et création de personnage ============ */
+function select() {
+  S.cur = null; saveLocal();
+  app.innerHTML = `
+    <div class="center" style="padding-top:20px"><div style="font-size:3rem">⚔️</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
+    <div class="panel"><h3>Personnages</h3><div class="list">
+      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="card" data-pick="${c.id}"><div class="ico">${k.icon}</div><div class="grow"><b style="color:${k.color}">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted">Aucun personnage sur cet appareil.</p>'}
+    </div></div>
+    <button class="btn block" data-new>Créer un personnage</button>
+    <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
+  $$('[data-pick]').forEach(b => b.onclick = () => { S.cur = b.dataset.pick; saveLocal(); tab = 'map'; hub(); });
+  $('[data-new]').onclick = create;
+  $('[data-restore]').onclick = restore;
+}
+
+function create() {
+  let f = null, cls = null;
+  const draw = () => {
+    app.innerHTML = `<h2>Nouveau personnage</h2>
+      <div class="panel"><h3>Faction</h3><div class="faction">
+        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">🦁</span><b>Alliance</b><div class="small muted">Humain</div></button>
+        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">🐺</span><b>Horde</b><div class="small muted">Orc</div></button></div></div>
+      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${C.icon}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small"><b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
+      ${cls ? `<div class="panel"><h3>Nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off"></div><button class="btn block" data-go disabled>Entrer dans Azeroth</button>` : ''}
+      <button class="btn ghost block" style="margin-top:10px" data-back>Retour</button>`;
+    $$('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; cls = null; draw(); });
+    $$('[data-c]').forEach(b => b.onclick = () => { cls = b.dataset.c; draw(); $('#nm')?.focus(); });
+    $('[data-back]').onclick = select;
+    const nm = $('#nm'), go = $('[data-go]');
+    if (nm) { nm.oninput = () => go.disabled = nm.value.trim().length < 2; go.onclick = async () => {
+      const c = newChar(nm.value.trim(), f, cls);
+      const r = await modal(`<h2>Apprendre à lire ?</h2><p>La zone de départ enseigne l'écriture khmère en 7 chapitres. Tu peux la passer et y revenir quand tu veux.</p>`, [{ t: 'Passer', c: 'ghost' }, { t: 'Oui, commencer par l\'écriture' }]);
+      c.scriptSkip = r === 0;
+      S.chars.push(c); S.cur = c.id; saveLocal(); tab = 'map'; hub();
+    }; }
+  };
+  draw();
+}
+
+async function restore() {
+  const html = `<h2>Pierre de foyer</h2><p class="small">Colle ici le code copié depuis un autre appareil.</p><textarea class="code" id="rc"></textarea><p class="small" id="rerr" style="color:var(--ko)"></p>`;
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal panel gold">${html}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-x>Annuler</button><button class="btn" data-ok>Restaurer</button></div></div>`;
+  document.body.append(bg);
+  $('[data-x]', bg).onclick = () => bg.remove();
+  $('[data-ok]', bg).onclick = async () => {
+    try {
+      const c = await decodeHearth($('#rc', bg).value);
+      if (!c || !c.id || !c.cls) throw new Error('Code illisible.');
+      const i = S.chars.findIndex(x => x.id === c.id);
+      if (i >= 0) S.chars[i] = c; else S.chars.push(c);
+      S.cur = c.id; saveLocal(); bg.remove(); toast(`${esc(c.name)} est de retour en Azeroth.`); tab = 'map'; hub();
+    } catch (e) { $('#rerr', bg).textContent = e.message; }
+  };
+}
+
+/* ============ Écran principal ============ */
+function hudHTML(c) {
+  const lv = levelOf(c.xp), k = clsOf(c);
+  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">niv. ${lv.level} · ${k.name}</span></div><div class="small">${money(c.copper)}</div></div><div class="bar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i></div></div>`;
+}
+function tabsHTML() {
+  const T = [['map', '🗺️', 'Carte'], ['char', '🛡️', 'Personnage'], ['bag', '🎒', 'Sac'], ['opt', '⚙️', 'Options']];
+  return `<nav class="tabs">${T.map(([k, i, n]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${i}</b>${n}</button>`).join('')}</nav>`;
+}
+function hub() {
+  const c = me(); if (!c) return select();
+  const body = { map: mapView, char: charView, bag: bagView, opt: optView }[tab](c);
+  app.innerHTML = hudHTML(c) + body + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
+  wire[tab]?.(c);
+}
+const wire = {};
+
+/* ---- Carte ---- */
+function mapView(c) {
+  const errs = Object.keys(c.errors).length;
+  const scriptDone = CHAPTERS.filter(ch => c.script[ch.id]).length;
+  let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
+  if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script><div class="ico km">ក</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
+  if (errs) h += `<button class="card" data-review style="margin-top:8px"><div class="ico">📜</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point(s) à retravailler</div></div></button>`;
+  h += `<div class="list" style="margin-top:10px">`;
+  D.units.forEach((u, i) => {
+    const open = unitUnlocked(c, i), done = unitDone(c, u);
+    const qd = u.quests.filter(q => questDone(c, u, q)).length;
+    h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? '✅' : open ? '❗' : '🔒'}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
+  });
+  h += `<div class="card locked"><div class="ico">🔒</div><div class="grow"><b>A1-2 · Près de moi</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  return h;
+}
+wire.map = c => {
+  $('[data-script]')?.addEventListener('click', scriptView);
+  $('[data-review]')?.addEventListener('click', review);
+  $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+};
+
+/* ---- Personnage ---- */
+function charView(c) {
+  const k = clsOf(c), st = stats(c), lv = levelOf(c.xp);
+  return `<div class="panel"><div class="row"><div style="font-size:2.6rem">${k.icon}</div><div><h2 style="color:${k.color};margin:0">${esc(c.name)}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
+    <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
+    <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
+    <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : à partir du niveau 10.</p></div>
+    <div class="panel"><h3>Équipement</h3><div class="list">${D.classes.slots.map(s => { const it = item(c.eq[s]); return `<div class="item"><span class="slot">${s}</span>${it ? `<b class="q${it.q}">${esc(it.name)}</b>` : '<span class="muted">—</span>'}</div>`; }).join('')}</div></div>`;
+}
+
+/* ---- Sac ---- */
+function bagView(c) {
+  const inv = [...new Set(c.inv)];
+  return `<h2>Sac</h2><p class="small muted">Touche un objet pour l'équiper.</p><div class="list">${inv.length ? inv.map(k => { const it = item(k); if (!it) return ''; const on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">${it.slot} · ${Object.entries(it.stats || {}).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique'}</div></div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : ''}</button>`; }).join('') : '<p class="muted">Ton sac est vide.</p>'}</div>`;
+}
+wire.bag = c => $$('[data-eq]').forEach(b => b.onclick = () => { const it = item(b.dataset.eq); c.eq[it.slot] = b.dataset.eq; saveLocal(); hub(); });
+
+/* ---- Options ---- */
+function optView(c) {
+  return `<h2>Options</h2>
+  <div class="panel"><div class="switch"><div><b>Translittération</b><div class="small muted">Affiche la prononciation sous le khmer.</div></div><button class="btn small ${c.opts.translit ? '' : 'ghost'}" data-tr>${c.opts.translit ? 'Activée' : 'Désactivée'}</button></div>
+  <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
+  <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
+  <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
+  <p class="small muted center">Azeroth Khmer · version 0.1 · audio : ${navigator.onLine ? 'en ligne' : 'hors ligne'}</p>`;
+}
+wire.opt = c => {
+  $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
+  $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
+  $('[data-code]').onclick = async () => {
+    c.lastBackup = new Date().toLocaleDateString('fr-FR'); saveLocal();
+    const code = await encodeHearth(c); const t = $('#cd'); t.value = code; t.classList.remove('hidden'); t.select();
+    try { await navigator.clipboard.writeText(code); toast('Code copié dans le presse-papiers.'); } catch { toast('Sélectionne le code et copie-le.'); }
+  };
+  $('[data-sw]').onclick = select;
+  $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
+};
+
+/* ============ Unité ============ */
+function unitView(id) {
+  const c = me(), u = D.unitById[id], dung = u.dungeon && D.dungeons[u.dungeon];
+  const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u);
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
+    <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
+    <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>📖 Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
+    <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? '✔️' : '❗'}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
+    <h3>Élite</h3><button class="card ${qAll ? '' : 'locked'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">💀</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
+    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">🏰</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, u.dungeon, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $('[data-lex]').onclick = () => {
+    const box = $('[data-lexbox]'); box.classList.toggle('hidden');
+    box.innerHTML = `<div class="list" style="margin-top:10px">${u.lexicon.map(([km, fr]) => `<div class="item"><span>${kmHTML(km, { translit: c.opts.translit })}</span><span class="small muted" style="text-align:right">${esc(fr)} <button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
+    $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!speak(b.dataset.sp)) toast('Audio pas encore généré.'); });
+  };
+  $$('[data-q]').forEach(b => b.onclick = () => startQuest(u, u.quests.find(q => q.id === b.dataset.q)));
+  $('[data-elite]')?.addEventListener('click', () => startElite(u));
+  $('[data-dung]')?.addEventListener('click', () => dungeonView(u));
+  scrollTo(0, 0);
+}
+
+function dungeonView(u) {
+  const c = me(), d = D.dungeons[u.dungeon];
+  let prevDone = true;
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><h2>🏰 ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><div class="panel"><p>${esc(d.story)}</p></div>
+  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, u.dungeon, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? '☠️' : open ? '👹' : '🔒'}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => unitView(u.id);
+  $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
+  scrollTo(0, 0);
+}
+
+/* ============ Zone d'écriture ============ */
+function scriptView() {
+  const c = me();
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
+  <div class="list">${CHAPTERS.map((ch, i) => `<button class="card" data-ch="${i}"><div class="ico km">${ch.icon}</div><div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${c.script[ch.id] ? 'Validé · rejouable' : 'Leçon et épreuve'}</div></div>${starsHTML(c.script[ch.id] || 0)}</button>`).join('')}</div>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $$('[data-ch]').forEach(b => b.onclick = async () => {
+    const ch = CHAPTERS[+b.dataset.ch];
+    const r = await modal(`<h2 class="km-title" style="font-size:2rem">${ch.icon}</h2><h3>${esc(ch.title)}</h3><p>${esc(ch.lesson)}</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer l\'épreuve' }]);
+    if (r !== 1) return;
+    runSession({ title: ch.title, mode: 'script', items: chapterItems(ch.id), onEnd: res => finishScript(ch, res) });
+  });
+  scrollTo(0, 0);
+}
+
+/* ============ Lancement des sessions ============ */
+function startQuest(u, q) {
+  const c = me();
+  modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]).then(r => {
+    if (r !== 1) return;
+    runSession({ title: q.title, mode: 'quest', items: q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` })), onEnd: res => finishQuest(u, q, res) });
+  });
+}
+function startElite(u) {
+  const c = me(), e = u.elite;
+  modal(`<h2>💀 ${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }]).then(r => {
+    if (r !== 1) return;
+    runSession({ title: fac(c, e.name), mode: 'combat', boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
+  });
+}
+function startBoss(u, b) {
+  modal(`<h2>👹 ${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }]).then(r => {
+    if (r !== 1) return;
+    runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n, b.prefer), onEnd: res => finishBoss(u, b, res) });
+  });
+}
+function review() {
+  const c = me();
+  const all = [];
+  D.units.forEach(u => u.quests.forEach(q => q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); })));
+  if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
+  runSession({ title: 'Révision', mode: 'review', items: shuffle(all).slice(0, 12), onEnd: res => finishReview(res) });
+}
+
+/* ============ Session : quête ou combat ============ */
+function runSession(cfg) {
+  const c = me(), k = clsOf(c), combat = cfg.mode === 'combat';
+  const R = {
+    q: [...cfg.items], i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
+    hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
+    rage: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
+  };
+  const fctx = { translit: c.opts.translit, fac: v => fac(c, v) };
+  document.body.classList.add('in-run');
+
+  const hud = () => {
+    if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div><div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
+    const ab = k.ability;
+    let abBtn = '';
+    if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>⚔️ ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${k.icon} ${esc(ab.name)} (${R.charges})</button>`;
+    else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : '🌩️ Réincarnation prête'}</span>`;
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small"><b>👹 ${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
+      <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
+      ${cfg.boss.mechanic ? `<div class="mech small"><b>${esc(cfg.boss.mechanic.name)}</b> : ${esc(cfg.boss.mechanic.desc)}</div>` : ''}${cfg.boss.mechanic?.id === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+  };
+
+  const show = () => {
+    clearTimeout(R.timer);
+    const it = R.q[R.i]; window.__azkItem = it;
+    if (combat && cfg.boss.mechanic?.id === 'poison' && R.i > 0) { R.hp = Math.max(0, R.hp - 3); if (R.hp <= 0) return death(); }
+    app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
+    R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
+    $('[data-quit]').onclick = quit;
+    $('[data-ab]')?.addEventListener('click', useAbility);
+    if (combat && cfg.boss.mechanic?.id === 'nova') {
+      const bar = $('[data-timer]'); const T = 20000, t0 = Date.now();
+      const tick = () => { const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: 'Temps écoulé : la Nova de feu t\'a touché.' }); } else R.timer = setTimeout(tick, 100); };
+      tick();
+    }
+    scrollTo(0, 0);
+  };
+
+  function hurt(n, soft) {
+    if (R.shield && !soft) { R.shield = false; floatText('🛡️ Protégé'); return; }
+    R.hp = Math.max(0, R.hp - n); sfx('hit');
+    const hb = $('.bar.hp i'); if (hb) hb.style.width = R.hp / R.hpMax * 100 + '%';
+  }
+
+  function useAbility() {
+    const ab = k.ability;
+    if (ab.id === 'heroic' && R.rage >= 100) { if (R.api.elim(2)) { R.rage = 0; floatText('Frappe héroïque !'); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
+    else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
+    else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = true; floatText('🛡️ Imposition des mains'); }
+    else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; floatText('🐑 Métamorphose !'); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
+    rehud();
+  }
+  function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-quit]').onclick = quit; }
+  async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }]) === 1) leave(); }
+
+  function answer(ok, info) {
+    clearTimeout(R.timer);
+    const it = R.q[R.i];
+    if (info.skipped) { R.skipped++; }
+    let crit = false;
+    if (ok) {
+      if (!R.requeued.has(it.key) && !info.skipped) R.first++;
+      R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
+      if (combat) {
+        crit = Math.random() < critChance(c) && R.bossHP > 1;
+        R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1));
+        if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
+      }
+      if (cfg.mode === 'review' && c.errors[it.key]) { c.errors[it.key]--; if (c.errors[it.key] <= 0) delete c.errors[it.key]; }
+    } else {
+      R.combo = 0; R.missed.add(it.key); sfx('ko');
+      if (it.key && !it.key.startsWith('script.')) c.errors[it.key] = 2;
+      if (!R.requeued.has(it.key) && !['p', 's'].includes(it.t)) { R.requeued.add(it.key); R.q.push(it); }
+      if (combat) { hurt(cfg.boss.mechanic?.id === 'weakness' ? 40 : 20); }
+      $('#ex .ex')?.classList.add('shake');
+    }
+    const say = sayOf(it);
+    if (say && ok) speak(say, { voice: it.t === 'dlg' ? 'f' : 'f' });
+    const ans = !ok ? answerText(it) : '';
+    const foot = document.createElement('div');
+    foot.className = 'foot ' + (ok ? 'good' : 'bad');
+    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? 'Coup critique !' : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+    document.body.append(foot);
+    $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
+    if (combat) { rehud(); if (ok) floatText(crit ? '−2 💥' : '−1'); }
+    $('[data-next]', foot).onclick = () => {
+      foot.remove();
+      if (combat && R.hp <= 0) return death();
+      if (combat && R.bossHP <= 0) return end(true);
+      R.i++;
+      if (R.i >= R.q.length) return combat ? (R.bossHP <= 0 ? end(true) : refill()) : end(true);
+      show();
+    };
+  }
+
+  // En combat, s'il reste des PV au boss mais plus de questions, on rejoue les questions ratées
+  function refill() { const missed = cfg.items.filter(x => R.missed.has(x.key)); R.q.push(...(missed.length ? missed : cfg.items).slice(0, R.bossHP)); show(); }
+
+  async function death() {
+    if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }
+    sfx('ko');
+    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>`, [{ t: 'Libérer l\'esprit' }]);
+    saveLocal(); leave(false);
+  }
+
+  function end(win) {
+    clearTimeout(R.timer);
+    const counted = cfg.items.length - R.skipped;
+    const pct = counted > 0 ? R.first / counted : 1;
+    const st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
+    saveLocal();
+    document.body.classList.remove('in-run');
+    cfg.onEnd({ win, stars: st, pct, combo: R.bestCombo, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length });
+  }
+  function leave() { clearTimeout(R.timer); $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); tab = 'map'; hub(); }
+
+  show();
+}
+
+/* ============ Récompenses ============ */
+function classBonus(c, res, mode) {
+  let b = 1;
+  if (c.cls === 'paladin' && res.hasDlg) b += .10;
+  if (c.cls === 'shaman' && res.listen >= 2) b += .15;
+  if (c.cls === 'mage' && mode === 'script') b += .15;
+  return b;
+}
+async function results({ title, stars, xp, copper, loot = [], msg = '' }) {
+  const c = me();
+  const lvUp = addXP(c, xp); c.copper += copper;
+  loot.forEach(k => giveItem(c, k));
+  saveLocal(); sfx(loot.length ? 'loot' : 'win');
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xp} XP · ${money(copper)}</p>${msg ? `<p class="small">${msg}</p>` : ''}
+    ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
+    <button class="btn block" data-ok style="margin-top:12px">Continuer</button></div>`;
+  return new Promise(res => $('[data-ok]').onclick = async () => {
+    if (lvUp) { sfx('lvl'); await modal(`<div class="center"><div style="font-size:3rem">✨</div><h2>Niveau ${lvUp} !</h2><p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p></div>`, [{ t: 'En avant !' }]); }
+    res();
+  });
+}
+
+async function finishQuest(u, q, res) {
+  const c = me(), key = `${u.id}.${q.id}`, old = c.stars[key] || 0, base = rewardXP(u, 'quest');
+  let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
+  xp = Math.round(xp * classBonus(c, res, 'quest'));
+  const copper = old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1);
+  c.stars[key] = Math.max(old, res.stars);
+  const loot = !old && REWARD[key] ? [REWARD[key]] : [];
+  await results({ title: q.title, stars: res.stars, xp, copper, loot, msg: !old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.' });
+  unitView(u.id);
+}
+async function finishElite(u, res) {
+  const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
+  c.kills[key] = (c.kills[key] || 0) + 1;
+  const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
+  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: first && u.dungeon ? 'Le donjon de l\'unité est maintenant ouvert.' : '' });
+  unitView(u.id);
+}
+async function finishBoss(u, b, res) {
+  const c = me(), key = `${u.dungeon}.${b.id}`, first = !c.kills[key];
+  c.kills[key] = (c.kills[key] || 0) + 1;
+  const xp = Math.round(rewardXP(u, 'boss') * (first ? 1 : .15));
+  const drops = [rollBossLoot(b)];
+  if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
+  const d = D.dungeons[u.dungeon];
+  const cleared = d.bosses.every(x => bossDone(c, u.dungeon, x));
+  if (cleared && first) c.dungeonsDone++;
+  await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante arrive dans la prochaine version.` : '' });
+  dungeonView(u);
+}
+async function finishScript(ch, res) {
+  const c = me(), old = c.script[ch.id] || 0;
+  c.script[ch.id] = Math.max(old, res.stars);
+  const xp = Math.round((old ? 4 : 15) * classBonus(c, res, 'script'));
+  await results({ title: ch.title, stars: res.stars, xp, copper: old ? 5 : 20 * res.stars, msg: old ? '' : 'Chapitre validé.' });
+  scriptView();
+}
+async function finishReview(res) {
+  await results({ title: 'Révision', stars: res.stars, xp: 8 * res.stars, copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' });
+  tab = 'map'; hub();
+}
+
+boot();

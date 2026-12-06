@@ -1,0 +1,94 @@
+{
+  "id": "a1-00",
+  "code": "A1-0",
+  "title": "Bienvenue !",
+  "levels": [1, 2],
+  "zone": { "A": "Comté du Nord", "H": "Vallée des Épreuves" },
+  "intro": {
+    "A": "L'abbaye de Comté-du-Nord accueille les nouvelles recrues. Le frère Sammuel t'attend : avant de manier l'épée, il faut savoir saluer, remercier et compter.",
+    "H": "Dans la Vallée des Épreuves, chaque jeune orc doit prouver sa valeur. Le chef Kaltunk t'attend : un guerrier de la Horde sait saluer, remercier et compter."
+  },
+  "lexicon": [
+    ["សួស្តី", "salut, bonjour (courant)"],
+    ["ជំរាបសួរ", "bonjour (poli)"],
+    ["អរគុណ", "merci"],
+    ["អរគុណច្រើន", "merci beaucoup"],
+    ["សុំទោស", "pardon, excusez-moi"],
+    ["បាទ", "oui (homme)"],
+    ["ចាស", "oui (femme)"],
+    ["ទេ", "non"],
+    ["លាហើយ", "au revoir"],
+    ["ជួបគ្នាពេលក្រោយ", "à plus tard"],
+    ["មិនយល់ទេ", "je ne comprends pas"],
+    ["អត់យល់ទេ", "je ne comprends pas (familier)"],
+    ["យល់ហើយ", "j'ai compris"],
+    ["សូមនិយាយយឺតៗ", "parlez lentement, s'il vous plaît"],
+    ["និយាយម្ដងទៀត", "répéter, redire"],
+    ["សូន្យ", "zéro"],
+    ["មួយ", "un"], ["ពីរ", "deux"], ["បី", "trois"], ["បួន", "quatre"], ["ប្រាំ", "cinq"],
+    ["ប្រាំមួយ", "six"], ["ប្រាំពីរ", "sept"], ["ប្រាំបី", "huit"], ["ប្រាំបួន", "neuf"], ["ដប់", "dix"]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Premiers mots",
+      "giver": { "A": "Frère Sammuel", "H": "Chef Kaltunk" },
+      "story": "Un étranger qui ne sait pas saluer n'ira pas loin. Apprends les formules de base.",
+      "items": [
+        { "t": "p", "pairs": [["សួស្តី", "Salut"], ["អរគុណ", "Merci"], ["សុំទោស", "Pardon"], ["លាហើយ", "Au revoir"], ["ជំរាបសួរ", "Bonjour (poli)"]] },
+        { "t": "c", "q": "Tu croises un ami. Tu lui dis :", "opts": ["សួស្តី", "អរគុណ", "លាហើយ", "សុំទោស"], "a": "សួស្តី" },
+        { "t": "c", "q": "Un vieux moine arrive. Tu le salues poliment :", "opts": ["ជំរាបសួរ", "លាហើយ", "សុំទោស"], "a": "ជំរាបសួរ" },
+        { "t": "l", "say": "អរគុណ", "q": "Quel mot entends-tu ?", "opts": ["អរគុណ", "សុំទោស", "លាហើយ"], "a": "អរគុណ" },
+        { "t": "c", "q": "Un homme répond « oui » poliment :", "opts": ["បាទ", "ចាស", "ទេ"], "a": "បាទ" },
+        { "t": "c", "q": "Une femme répond « oui » poliment :", "opts": ["បាទ", "ចាស", "ទេ"], "a": "ចាស" },
+        { "t": "g", "q": "___ច្រើន !", "fr": "Merci beaucoup !", "opts": ["អរគុណ", "សុំទោស", "សួស្តី"], "a": "អរគុណ" },
+        { "t": "t", "q": "Écris « merci » en khmer.", "a": ["អរគុណ"] },
+        { "t": "o", "fr": "À plus tard !", "words": ["ជួប", "គ្នា", "ពេល", "ក្រោយ"] },
+        { "t": "d", "say": "សួស្តី" }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "La langue de l'entraînement",
+      "giver": { "A": "Frère Sammuel", "H": "Chef Kaltunk" },
+      "story": "Ton instructeur parle vite. Apprends à lui demander de répéter ou de ralentir.",
+      "items": [
+        { "t": "p", "pairs": [["មិនយល់ទេ", "Je ne comprends pas"], ["និយាយម្ដងទៀត", "Redire"], ["យល់ហើយ", "J'ai compris"], ["សូមនិយាយយឺតៗ", "Parlez lentement"]] },
+        { "t": "c", "q": "L'instructeur parle trop vite. Tu dis :", "opts": ["សូមនិយាយយឺតៗ", "អរគុណច្រើន", "ជួបគ្នាពេលក្រោយ"], "a": "សូមនិយាយយឺតៗ" },
+        { "t": "c", "q": "Tu n'as pas compris. Tu dis :", "opts": ["ខ្ញុំមិនយល់ទេ", "ខ្ញុំយល់ហើយ", "ខ្ញុំលាហើយ"], "a": "ខ្ញុំមិនយល់ទេ" },
+        { "t": "dlg", "npc": { "A": "Frère Sammuel", "H": "Chef Kaltunk" }, "v": "m", "line": "យល់ទេ?", "fr": "Tu comprends ?", "opts": ["បាទ យល់ហើយ", "អរគុណ", "លាហើយ"], "a": "បាទ យល់ហើយ" },
+        { "t": "g", "q": "ពាក្យនេះមានន័យថា___?", "fr": "Que veut dire ce mot ?", "opts": ["ម៉េច", "ណា", "ប៉ុន្មាន"], "a": "ម៉េច" },
+        { "t": "c", "q": "Pour demander comment se dit « épée » en khmer :", "opts": ["« épée » ភាសាខ្មែរថាម៉េច?", "« épée » មកពីណា?", "« épée » អាយុប៉ុន្មាន?"], "a": "« épée » ភាសាខ្មែរថាម៉េច?" },
+        { "t": "o", "fr": "Je ne comprends pas.", "words": ["ខ្ញុំ", "មិន", "យល់", "ទេ"] },
+        { "t": "l", "say": "និយាយម្ដងទៀត", "q": "Que demande l'instructeur ?", "opts": ["de répéter", "de partir", "de compter"], "a": "de répéter" },
+        { "t": "t", "q": "Écris « je ne comprends pas » en version familière (avec អត់).", "a": ["អត់យល់ទេ", "ខ្ញុំអត់យល់ទេ"] },
+        { "t": "e", "ctx": "« Je ne comprends pas. »", "toks": ["ខ្ញុំ", "មិន", "យល់", "ហើយ"], "bad": 3, "fix": "ខ្ញុំមិនយល់ទេ" }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Compter les recrues",
+      "giver": { "A": "Maréchal McBride", "H": "Chef Kaltunk" },
+      "story": "Les chiffres khmers se construisent à partir de cinq : six, c'est « cinq-un ». Compte les recrues jusqu'à dix.",
+      "items": [
+        { "t": "p", "pairs": [["១", "មួយ"], ["២", "ពីរ"], ["៣", "បី"], ["៤", "បួន"], ["៥", "ប្រាំ"]] },
+        { "t": "p", "pairs": [["៦", "ប្រាំមួយ"], ["៧", "ប្រាំពីរ"], ["៨", "ប្រាំបី"], ["៩", "ប្រាំបួន"], ["១០", "ដប់"]] },
+        { "t": "num", "q": "ប្រាំ + បី = ?", "opts": ["៨", "៧", "៣", "៩"], "a": "៨" },
+        { "t": "c", "q": "Comment se forme « sept » ?", "opts": ["ប្រាំ + ពីរ", "បួន + បី", "ដប់ − បី"], "a": "ប្រាំ + ពីរ" },
+        { "t": "l", "say": "ប្រាំបួន", "q": "Quel chiffre entends-tu ?", "opts": ["៩", "៥", "៨", "៤"], "a": "៩" },
+        { "t": "l", "say": "បួន", "q": "Quel chiffre entends-tu ?", "opts": ["៤", "៥", "៩", "៣"], "a": "៤" },
+        { "t": "t", "q": "Écris « trois » en lettres khmères.", "a": ["បី"] },
+        { "t": "s", "cats": ["De 1 à 5", "De 6 à 10"], "items": [["មួយ", 0], ["បី", 0], ["ប្រាំ", 0], ["ប្រាំមួយ", 1], ["ប្រាំបី", 1], ["ដប់", 1]] },
+        { "t": "num", "q": "Quel chiffre correspond à សូន្យ ?", "opts": ["០", "១", "៩"], "a": "០" },
+        { "t": "d", "say": "ប្រាំពីរ" }
+      ]
+    }
+  ],
+  "elite": {
+    "name": { "A": "Garde Thomas", "H": "Instructeur Grakk" },
+    "story": "L'instructeur te met à l'épreuve : salue, comprends, compte. Sans hésiter.",
+    "n": 10,
+    "pool": ["q1", "q2", "q3"],
+    "mechanic": null
+  }
+}

@@ -1,0 +1,117 @@
+// Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
+import { pick } from './core.js';
+
+export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
+export const UNIT_IDS = ['a1-00', 'a1-01'];
+
+export async function loadData() {
+  const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+  const [classes, items, dungeons, script, ...units] = await Promise.all([
+    j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
+    ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
+  ]);
+  Object.assign(D, { classes, items, dungeons, script, units });
+  units.forEach(u => D.unitById[u.id] = u);
+  D.translit = await j('data/translit.json').catch(() => ({}));
+}
+
+/* ---------- Stockage local ---------- */
+const KEY = 'azk1';
+export let S = { v: 1, chars: [], cur: null };
+export function loadLocal() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.chars) S = s; } catch { } return S; }
+export function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } }
+export const me = () => S.chars.find(c => c.id === S.cur) || null;
+
+export function newChar(name, faction, cls) {
+  const c = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    name, faction, cls, xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
+    stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
+    opts: { translit: false }, dungeonsDone: 0, lastBackup: null
+  };
+  D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
+  return c;
+}
+
+/* ---------- Niveaux et XP ---------- */
+export const MAX_LEVEL = 60;
+export const xpToNext = L => 100 + (L - 1) * 40;
+export function levelOf(xp) { let L = 1; while (L < MAX_LEVEL && xp >= xpToNext(L)) { xp -= xpToNext(L); L++; } return { level: L, into: xp, need: xpToNext(L) }; }
+export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[1]; L++) t += xpToNext(L); return t; }
+// Part de XP : 60 % pour les quêtes, 15 % pour l'élite, 25 % pour le donjon
+export function rewardXP(u, kind) {
+  const b = xpBudget(u);
+  if (kind === 'quest') return Math.round(b * .60 / u.quests.length);
+  if (kind === 'elite') return Math.round(b * (u.dungeon ? .15 : .40));
+  if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[u.dungeon]?.bosses.length || 1));
+  return 10;
+}
+export const starMult = st => [0, .7, .85, 1][st] || 0;
+
+export function addXP(c, n) {
+  const before = levelOf(c.xp).level;
+  c.xp += Math.round(n * (1 + intBonus(c)));
+  const after = levelOf(c.xp).level;
+  return after > before ? after : 0;
+}
+
+/* ---------- Monnaie ---------- */
+export function money(cp) {
+  const g = Math.floor(cp / 10000), s = Math.floor(cp % 10000 / 100), c = cp % 100;
+  return [g && `<span class="gold-c">${g} po</span>`, (g || s) && `<span class="silver-c">${s} pa</span>`, `<span class="copper-c">${c} pc</span>`].filter(Boolean).join(' ');
+}
+
+/* ---------- Équipement et statistiques ---------- */
+export function item(k) { return D.items[k]; }
+export function giveItem(c, k, equip = false) {
+  const it = item(k); if (!it) return;
+  c.inv.push(k);
+  const cur = c.eq[it.slot];
+  if (equip || !cur || score(c, k) > score(c, cur)) c.eq[it.slot] = k;
+}
+export function score(c, k) {
+  const it = item(k); if (!it) return 0;
+  const main = D.classes.classes[c.cls].main;
+  return Object.entries(it.stats || {}).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : 1), 0) + it.q;
+}
+export function stats(c) {
+  const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0 };
+  Object.values(c.eq).forEach(k => Object.entries(item(k)?.stats || {}).forEach(([s, v]) => t[s] += v));
+  const L = levelOf(c.xp).level;
+  t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L;
+  return t;
+}
+export function maxHP(c) { const s = stats(c); return Math.round((100 + s.sta * 5) * (c.cls === 'warrior' ? 1.2 : 1)); }
+export function intBonus(c) { return Math.min(.5, stats(c).int / 200); }
+export function critChance(c) { const s = stats(c); return Math.min(.35, (s.str + s.agi) / 150); }
+
+/* ---------- Loot ---------- */
+export function rollBossLoot(boss) { return pick(boss.loot); }
+
+/* ---------- Pool d'items pour élites et boss ---------- */
+export function poolItems(u, pool, n, prefer) {
+  let all = [];
+  u.quests.filter(q => pool.includes(q.id)).forEach(q => q.items.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.${i}` })));
+  // pas de paires dans les combats : trop longues
+  all = all.filter(it => it.t !== 'p');
+  if (prefer) { const pref = all.filter(it => prefer.includes(it.t)); const rest = all.filter(it => !prefer.includes(it.t)); all = [...shuf(pref), ...shuf(rest)]; }
+  else all = shuf(all);
+  return all.slice(0, n);
+}
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Progression ---------- */
+export const questDone = (c, u, q) => (c.stars[`${u.id}.${q.id}`] || 0) > 0;
+export const unitQuestsDone = (c, u) => u.quests.every(q => questDone(c, u, q));
+export const eliteDone = (c, u) => !!c.kills[`${u.id}.elite`];
+export const bossDone = (c, dId, b) => !!c.kills[`${dId}.${b.id}`];
+export function unitDone(c, u) {
+  if (!unitQuestsDone(c, u) || !eliteDone(c, u)) return false;
+  if (!u.dungeon) return true;
+  return D.dungeons[u.dungeon].bosses.every(b => bossDone(c, u.dungeon, b));
+}
+export function unitUnlocked(c, idx) {
+  if (idx === 0) return true;
+  return unitDone(c, D.units[idx - 1]);
+}
+export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;

@@ -1,0 +1,36 @@
+{
+  "rfc": {
+    "name": "Gouffre de Ragefeu",
+    "where": "Sous Orgrimmar, Durotar",
+    "story": "Sous Orgrimmar, des troggs et des cultistes de la Lame ardente ont envahi les cavernes de lave. Chaque gardien teste une partie de ce que tu as appris dans l'unité « Je suis… ».",
+    "bosses": [
+      {
+        "id": "oggleflint", "name": "Lorgnesilex", "skill": "Lexique",
+        "story": "Le chef trogg ne répond qu'à ceux qui savent se nommer.",
+        "pool": ["q1", "q2"], "n": 8, "mechanic": null,
+        "loot": ["trogg_scepter", "bone_knuckles", "barbaric_crossbow"]
+      },
+      {
+        "id": "jergosh", "name": "Jergosh l'Invocateur", "skill": "Grammaire",
+        "story": "Ce démoniste de la Lame ardente maudit ceux qui se trompent de mot.",
+        "pool": ["q3", "q4"], "n": 8,
+        "mechanic": { "id": "weakness", "name": "Malédiction de faiblesse", "desc": "Chaque erreur coûte le double de points de vie." },
+        "loot": ["robe_of_evocation", "cavedweller_bracers", "chanting_blade"]
+      },
+      {
+        "id": "bazzalan", "name": "Bazzalan", "skill": "Compréhension orale",
+        "story": "Le satyre chuchote des nombres dans l'obscurité. Écoute bien.",
+        "pool": ["q5"], "n": 8, "prefer": ["l", "num", "dlg"],
+        "mechanic": { "id": "poison", "name": "Poison", "desc": "Tu perds 3 points de vie à chaque question." },
+        "loot": ["searing_dagger", "chasm_walkers", "satyrskin_cloak"]
+      },
+      {
+        "id": "taragaman", "name": "Taragaman l'Affameur", "skill": "Bilan de l'unité",
+        "story": "Le grand démon garde le fond du gouffre. Il faut tout savoir, et vite.",
+        "pool": ["q1", "q2", "q3", "q4", "q5"], "n": 12,
+        "mechanic": { "id": "nova", "name": "Nova de feu", "desc": "20 secondes par question. Le temps écoulé compte comme une erreur." },
+        "loot": ["subterranean_cape", "crystalline_cuffs", "cursed_felblade"]
+      }
+    ]
+  }
+}

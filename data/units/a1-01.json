@@ -1,0 +1,121 @@
+{
+  "id": "a1-01",
+  "code": "A1-1",
+  "title": "Je suis…",
+  "levels": [2, 5],
+  "zone": { "A": "Forêt d'Elwynn", "H": "Durotar" },
+  "intro": {
+    "A": "Dans la forêt d'Elwynn, des voyageurs de tous les royaumes traversent Comté-de-l'Or. Présente-toi, apprends à qui tu parles et d'où il vient.",
+    "H": "Durotar est une terre jeune, et Thrall y accueille des orcs, des trolls et des taurens. Présente-toi, apprends à qui tu parles et d'où il vient."
+  },
+  "lexicon": [
+    ["ខ្ញុំ", "je, moi"], ["អ្នក", "tu, vous"], ["គាត់", "il, elle (respect)"], ["យើង", "nous"], ["គេ", "ils, on"],
+    ["ឈ្មោះ", "nom, s'appeler"], ["អ្វី", "quoi"], ["អី", "quoi (familier)"], ["រីករាយដែលបានស្គាល់", "enchanté"],
+    ["បង", "aîné(e), grand frère, grande sœur"], ["អូន", "cadet(te), petit frère, petite sœur"], ["ពូ", "oncle, monsieur plus âgé"], ["មីង", "tante, madame plus âgée"], ["យាយ", "grand-mère"], ["តា", "grand-père"], ["ក្មួយ", "neveu, nièce"],
+    ["មកពី", "venir de"], ["ណា", "où, quel"], ["ប្រទេស", "pays"], ["ជនជាតិ", "nationalité"], ["ជា", "être (+ nom)"], ["មែនទេ", "n'est-ce pas ?"],
+    ["បារាំង", "France, français"], ["ខ្មែរ", "khmer, cambodgien"], ["កម្ពុជា", "Cambodge"], ["ចិន", "Chine, chinois"], ["ជប៉ុន", "Japon, japonais"], ["វៀតណាម", "Vietnam, vietnamien"], ["ថៃ", "Thaïlande, thaïlandais"], ["អាមេរិក", "États-Unis, américain"],
+    ["ភាសា", "langue"], ["ចេះ", "savoir (faire)"], ["និយាយ", "parler"], ["បន្តិចបន្តួច", "un petit peu"], ["ច្រើន", "beaucoup"], ["អង់គ្លេស", "anglais"],
+    ["អាយុ", "âge"], ["ប៉ុន្មាន", "combien"], ["ឆ្នាំ", "an, année"],
+    ["ដប់មួយ", "onze"], ["ម្ភៃ", "vingt"], ["សាមសិប", "trente"], ["សែសិប", "quarante"], ["ហាសិប", "cinquante"], ["ហុកសិប", "soixante"], ["ចិតសិប", "soixante-dix"], ["ប៉ែតសិប", "quatre-vingts"], ["កៅសិប", "quatre-vingt-dix"], ["មួយរយ", "cent"]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Comment tu t'appelles ?",
+      "giver": { "A": "Adjoint Willem", "H": "Gornek" },
+      "story": "Un messager doit enregistrer les nouveaux arrivants. Donne ton nom et demande le leur.",
+      "items": [
+        { "t": "p", "pairs": [["ខ្ញុំ", "je"], ["អ្នក", "tu, vous"], ["គាត់", "il, elle"], ["យើង", "nous"], ["គេ", "ils, on"]] },
+        { "t": "c", "q": "« Je m'appelle Thibault. »", "opts": ["ខ្ញុំឈ្មោះធីបូ", "អ្នកឈ្មោះធីបូ", "ខ្ញុំមកពីធីបូ"], "a": "ខ្ញុំឈ្មោះធីបូ" },
+        { "t": "dlg", "npc": { "A": "Adjoint Willem", "H": "Gornek" }, "v": "m", "line": "អ្នកឈ្មោះអ្វី?", "fr": "Comment tu t'appelles ?", "opts": ["ខ្ញុំឈ្មោះធីបូ", "ខ្ញុំមកពីបារាំង", "អរគុណ"], "a": "ខ្ញុំឈ្មោះធីបូ" },
+        { "t": "g", "q": "ខ្ញុំ___ធីបូ", "fr": "Je m'appelle Thibault.", "opts": ["ឈ្មោះ", "មកពី", "អាយុ"], "a": "ឈ្មោះ" },
+        { "t": "c", "q": "« Enchanté ! »", "opts": ["រីករាយដែលបានស្គាល់", "ជួបគ្នាពេលក្រោយ", "សុំទោស"], "a": "រីករាយដែលបានស្គាល់" },
+        { "t": "o", "fr": "Comment tu t'appelles ?", "words": ["អ្នក", "ឈ្មោះ", "អ្វី"] },
+        { "t": "c", "q": "Tu demandes son nom à quelqu'un de plus jeune, familièrement :", "opts": ["ប្អូនឈ្មោះអី?", "ពូឈ្មោះអី?", "ប្អូនមកពីណា?"], "a": "ប្អូនឈ្មោះអី?" },
+        { "t": "l", "say": "ខ្ញុំឈ្មោះសុខា", "q": "Comment s'appelle la personne ?", "opts": ["Sokha", "Dara", "Vanna"], "a": "Sokha" },
+        { "t": "t", "q": "Écris « je » en khmer.", "a": ["ខ្ញុំ"] },
+        { "t": "d", "say": "អ្នកឈ្មោះអ្វី" }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Grand frère, petite sœur",
+      "giver": { "A": "Marchande Kira", "H": "Marchande Zlagk" },
+      "story": "En khmer, on s'adresse aux gens selon leur âge, comme dans une famille. Une marchande t'explique qui appeler comment.",
+      "items": [
+        { "t": "p", "pairs": [["បង", "aîné(e)"], ["អូន", "cadet(te)"], ["ពូ", "oncle, monsieur"], ["មីង", "tante, madame"], ["តា", "grand-père"]] },
+        { "t": "c", "q": "Au marché, une vendeuse a l'âge de ta mère. Tu l'appelles :", "opts": ["មីង", "អូន", "តា"], "a": "មីង" },
+        { "t": "c", "q": "Le chauffeur de tuk-tuk est un peu plus âgé que toi. Tu l'appelles :", "opts": ["បង", "អូន", "យាយ"], "a": "បង" },
+        { "t": "c", "q": "Le serveur est plus jeune que toi. Tu l'appelles :", "opts": ["អូន", "ពូ", "មីង"], "a": "អូន" },
+        { "t": "g", "q": "___ទៅណា?", "fr": "Tu vas où, grand frère ?", "opts": ["បង", "ក្មួយ", "យាយ"], "a": "បង" },
+        { "t": "s", "cats": ["Plus âgé que moi", "Plus jeune que moi"], "items": [["បង", 0], ["ពូ", 0], ["មីង", 0], ["យាយ", 0], ["អូន", 1], ["ក្មួយ", 1]] },
+        { "t": "c", "ctx": "អូនចង់ទិញអី?", "q": "La vendeuse t'appelle អូន. Elle est…", "opts": ["plus âgée que toi", "plus jeune que toi", "ta sœur"], "a": "plus âgée que toi" },
+        { "t": "l", "say": "ពូ", "q": "Quel mot entends-tu ?", "opts": ["ពូ", "បង", "តា"], "a": "ពូ" },
+        { "t": "t", "q": "Écris « grand-mère » en khmer.", "a": ["យាយ"] },
+        { "t": "e", "ctx": "Tu parles à un serveur de 18 ans : « Un verre d'eau, s'il te plaît. »", "toks": ["ពូ", "សុំ", "ទឹក", "មួយ", "កែវ"], "bad": 0, "fix": "អូន សុំទឹកមួយកែវ" }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "D'où viens-tu ?",
+      "giver": { "A": "Capitaine du guet Kurtz", "H": "Messager de Thrall" },
+      "story": "Des voyageurs de nombreux pays sont arrivés. Apprends à demander et à dire d'où l'on vient.",
+      "items": [
+        { "t": "p", "pairs": [["បារាំង", "France"], ["ខ្មែរ", "khmer"], ["ចិន", "Chine"], ["ជប៉ុន", "Japon"], ["វៀតណាម", "Vietnam"]] },
+        { "t": "dlg", "npc": { "A": "Capitaine du guet Kurtz", "H": "Messager de Thrall" }, "v": "m", "line": "អ្នកមកពីណា?", "fr": "Tu viens d'où ?", "opts": ["ខ្ញុំមកពីប្រទេសបារាំង", "ខ្ញុំឈ្មោះធីបូ", "បាទ អរគុណ"], "a": "ខ្ញុំមកពីប្រទេសបារាំង" },
+        { "t": "g", "q": "ខ្ញុំ___ប្រទេសបារាំង", "fr": "Je viens de France.", "opts": ["មកពី", "ឈ្មោះ", "អាយុ"], "a": "មកពី" },
+        { "t": "c", "q": "« Je suis français. »", "opts": ["ខ្ញុំជាជនជាតិបារាំង", "ខ្ញុំមកពីជនជាតិ", "ខ្ញុំឈ្មោះបារាំង"], "a": "ខ្ញុំជាជនជាតិបារាំង" },
+        { "t": "o", "fr": "Il est cambodgien.", "words": ["គាត់", "ជា", "ជនជាតិ", "ខ្មែរ"] },
+        { "t": "c", "q": "« Tu es japonais, c'est ça ? »", "opts": ["អ្នកជាជនជាតិជប៉ុនមែនទេ?", "អ្នកមកពីណា?", "អ្នកឈ្មោះជប៉ុនទេ?"], "a": "អ្នកជាជនជាតិជប៉ុនមែនទេ?" },
+        { "t": "l", "say": "ខ្ញុំមកពីប្រទេសថៃ", "q": "De quel pays vient la personne ?", "opts": ["Thaïlande", "Chine", "Vietnam"], "a": "Thaïlande" },
+        { "t": "dlg", "npc": { "A": "Capitaine du guet Kurtz", "H": "Messager de Thrall" }, "v": "m", "line": "អ្នកជាជនជាតិអាមេរិកមែនទេ?", "fr": "Tu es américain, c'est ça ?", "opts": ["អត់ទេ ខ្ញុំជាជនជាតិបារាំង", "បាទ ខ្ញុំមកពីប្រទេសចិន", "អរគុណច្រើន"], "a": "អត់ទេ ខ្ញុំជាជនជាតិបារាំង" },
+        { "t": "t", "q": "Écris « Cambodge » en khmer.", "a": ["កម្ពុជា", "ប្រទេសកម្ពុជា"] },
+        { "t": "d", "say": "ខ្ញុំមកពីប្រទេសបារាំង" }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Les langues du royaume",
+      "giver": { "A": "Érudit Ramsey", "H": "Érudit Ka'jin" },
+      "story": "Un érudit recense les langues que parlent les voyageurs. Dis-lui lesquelles tu sais parler, et à quel point.",
+      "items": [
+        { "t": "p", "pairs": [["ភាសាខ្មែរ", "le khmer"], ["ភាសាបារាំង", "le français"], ["ភាសាអង់គ្លេស", "l'anglais"], ["បន្តិចបន្តួច", "un petit peu"], ["ច្រើន", "beaucoup"]] },
+        { "t": "c", "q": "« Je parle un peu khmer. »", "opts": ["ខ្ញុំចេះនិយាយភាសាខ្មែរបន្តិចបន្តួច", "ខ្ញុំជាជនជាតិខ្មែរ", "ខ្ញុំមកពីភាសាខ្មែរ"], "a": "ខ្ញុំចេះនិយាយភាសាខ្មែរបន្តិចបន្តួច" },
+        { "t": "dlg", "npc": { "A": "Érudit Ramsey", "H": "Érudit Ka'jin" }, "v": "m", "line": "បងចេះនិយាយខ្មែរទេ?", "fr": "Tu sais parler khmer ?", "opts": ["ចេះបន្តិចបន្តួច", "ខ្ញុំមកពីបារាំង", "លាហើយ"], "a": "ចេះបន្តិចបន្តួច" },
+        { "t": "g", "q": "ខ្ញុំ___និយាយភាសាអង់គ្លេស", "fr": "Je sais parler anglais.", "opts": ["ចេះ", "ជា", "មកពី"], "a": "ចេះ" },
+        { "t": "e", "ctx": "« Je sais parler français. »", "toks": ["ខ្ញុំ", "ចេះ", "និយាយ", "ភាសា", "ជា", "បារាំង"], "bad": 4, "fix": "ខ្ញុំចេះនិយាយភាសាបារាំង" },
+        { "t": "o", "fr": "Tu sais parler français ?", "words": ["អ្នក", "ចេះ", "និយាយ", "ភាសា", "បារាំង", "ទេ"] },
+        { "t": "l", "say": "ខ្ញុំចេះនិយាយភាសាអង់គ្លេស", "q": "Quelle langue la personne parle-t-elle ?", "opts": ["l'anglais", "le chinois", "le français"], "a": "l'anglais" },
+        { "t": "c", "q": "« Je ne parle pas chinois. »", "opts": ["ខ្ញុំមិនចេះនិយាយភាសាចិនទេ", "ខ្ញុំចេះនិយាយភាសាចិន", "ខ្ញុំទេចេះនិយាយភាសាចិន"], "a": "ខ្ញុំមិនចេះនិយាយភាសាចិនទេ" },
+        { "t": "t", "q": "Écris « un petit peu » en khmer.", "a": ["បន្តិចបន្តួច", "បន្តិច"] },
+        { "t": "d", "say": "ភាសាខ្មែរ" }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "L'âge des vétérans",
+      "giver": { "A": "Vétéran Bramwell", "H": "Vétéran Grûk" },
+      "story": "Les dizaines khmères ont chacune leur nom. Note l'âge des vétérans qui ont combattu pendant la Troisième Guerre.",
+      "items": [
+        { "t": "p", "pairs": [["ម្ភៃ", "20"], ["សាមសិប", "30"], ["សែសិប", "40"], ["ហាសិប", "50"], ["មួយរយ", "100"]] },
+        { "t": "p", "pairs": [["ហុកសិប", "60"], ["ចិតសិប", "70"], ["ប៉ែតសិប", "80"], ["កៅសិប", "90"], ["ដប់មួយ", "11"]] },
+        { "t": "c", "q": "35 se dit :", "opts": ["សាមសិបប្រាំ", "ហាសិបបី", "សាមសិបបី"], "a": "សាមសិបប្រាំ" },
+        { "t": "dlg", "npc": { "A": "Vétéran Bramwell", "H": "Vétéran Grûk" }, "v": "m", "line": "អ្នកអាយុប៉ុន្មាន?", "fr": "Tu as quel âge ?", "opts": ["ខ្ញុំអាយុសាមសិបឆ្នាំ", "ខ្ញុំឈ្មោះសុខា", "ខ្ញុំមកពីបារាំង"], "a": "ខ្ញុំអាយុសាមសិបឆ្នាំ" },
+        { "t": "g", "q": "ខ្ញុំអាយុម្ភៃប្រាំ___", "fr": "J'ai 25 ans.", "opts": ["ឆ្នាំ", "នាក់", "ភាសា"], "a": "ឆ្នាំ" },
+        { "t": "l", "say": "កៅសិបប្រាំបី", "q": "Quel nombre entends-tu ?", "opts": ["៩៨", "៨៩", "៥៨"], "a": "៩៨" },
+        { "t": "num", "q": "៤៧ s'écrit :", "opts": ["សែសិបប្រាំពីរ", "ហាសិបពីរ", "សែសិបពីរ"], "a": "សែសិបប្រាំពីរ" },
+        { "t": "l", "say": "ហុកសិបបួន", "q": "Quel nombre entends-tu ?", "opts": ["៦៤", "៤៦", "៧៤"], "a": "៦៤" },
+        { "t": "t", "q": "Écris 50 en lettres khmères.", "a": ["ហាសិប"] },
+        { "t": "o", "fr": "Il a 70 ans.", "words": ["គាត់", "អាយុ", "ចិតសិប", "ឆ្នាំ"] }
+      ]
+    }
+  ],
+  "elite": {
+    "name": { "A": "Lardeur", "H": "Gazz'uz" },
+    "story": { "A": "Lardeur, le gnoll géant, terrorise la forêt. Seul un aventurier capable de se présenter sans faute peut l'affronter.", "H": "Gazz'uz, démoniste de la Lame ardente, se cache au Rocher du Crâne. Prouve que tu maîtrises les présentations pour le défier." },
+    "n": 10,
+    "pool": ["q1", "q2", "q3", "q4", "q5"],
+    "mechanic": null
+  },
+  "dungeon": "rfc"
+}

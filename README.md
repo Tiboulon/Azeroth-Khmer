@@ -1,0 +1,48 @@
+# Azeroth Khmer
+
+Apprendre le khmer du niveau A1 au niveau A2 en faisant monter un personnage de WoW Classic du niveau 1 au niveau 60. Les leçons sont des quêtes, les évaluations des combats d'élite, de donjon et de raid.
+
+Version 0.1 (tranche jouable) : création de personnage (Alliance ou Horde, 5 classes), zone d'écriture en 7 chapitres, unités A1-0 et A1-1, élites, Gouffre de Ragefeu (4 boss), équipement et loot, révision des erreurs, sauvegarde par code de pierre de foyer, fonctionnement hors ligne.
+
+## Mettre en ligne (GitHub Pages)
+
+1. Crée le dépôt `Azeroth-Khmer` et dépose-y tout le contenu de ce dossier.
+2. Dans *Settings → Pages*, choisis la branche `main` et le dossier `/ (root)`.
+3. Ouvre l'adresse `https://<compte>.github.io/Azeroth-Khmer/` dans Safari, puis *Partager → Sur l'écran d'accueil*.
+
+L'app doit être servie par un serveur web (GitHub Pages ou `python -m http.server`) : ouverte comme simple fichier, elle ne peut pas charger ses données.
+
+## Générer l'audio (Azure)
+
+1. Crée une ressource *Speech* dans le portail Azure (l'offre gratuite F0 suffit), et note sa clé et sa région.
+2. Dans le dossier du dépôt :
+   ```
+   set AZURE_SPEECH_KEY=ta_cle
+   set AZURE_SPEECH_REGION=southeastasia
+   python tools/gen_audio.py
+   ```
+   (sous macOS ou Linux, remplace `set` par `export`).
+3. Le script crée les fichiers `audio/*.mp3` et met à jour `audio/manifest.json`. Il ne régénère que ce qui manque : relance-le après chaque nouvelle unité.
+4. Change `VERSION` dans `sw.js`, puis publie.
+
+Un mot mal prononcé se régénère avec `python tools/gen_audio.py --force "texte khmer"`.
+
+## Structure
+
+```
+index.html, css/, js/       moteur (aucune compilation, modifiable à la main)
+data/units/a1-XX.json       une unité = lexique, quêtes, élite, donjon
+data/wow/                   classes, objets, donjons
+data/script.json            zone d'écriture (exercices générés)
+data/translit.json          translittération (option désactivée par défaut)
+audio/                      fichiers MP3 générés et leur manifeste
+tools/gen_audio.py          génération de l'audio
+```
+
+## Types d'exercices
+
+`c` QCM · `g` phrase à trou · `l` écoute · `num` nombres · `dlg` dialogue de PNJ · `p` paires · `o` ordre des mots · `t` saisie · `d` dictée · `s` tri · `e` mot fautif · `sy` assemblage de syllabe.
+
+## Droits
+
+Seuls les noms de lieux, de personnages et de boss viennent de World of Warcraft (© Blizzard Entertainment). Textes, icônes et visuels sont originaux. Polices sous licence SIL OFL (Kantumruy Pro, Moul, Cinzel). Le référentiel suit la progression d'Édito A1 et A2 (Didier) sans en reproduire le contenu.

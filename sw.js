@@ -1,0 +1,25 @@
+// Hors ligne : le moteur et les données sont mis en cache à l'installation,
+// l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
+const VERSION = 'azk-0.1.0';
+const SHELL = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/main.js', 'js/core.js', 'js/game.js', 'js/ex.js', 'js/script.js',
+  'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/script.json', 'data/translit.json',
+  'data/units/a1-00.json', 'data/units/a1-01.json', 'audio/manifest.json',
+  'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
+  'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
+  'fonts/moul-khmer-400-normal.woff2', 'fonts/cinzel-latin-700-normal.woff2',
+  'icons/icon-192.png', 'icons/icon-512.png'
+];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'azk-audio').map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/audio/') && !url.pathname.endsWith('manifest.json')) {
+    e.respondWith(caches.open('azk-audio').then(async c => (await c.match(e.request)) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
+    return;
+  }
+  // Réseau d'abord pour avoir les mises à jour, cache en secours hors ligne
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+});

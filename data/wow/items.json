@@ -1,0 +1,221 @@
+{
+ "_note": "Noms français provisoires, à remplacer par l'export AzerothKhmerExport. id = identifiant d'objet WoW.",
+ "trogg_scepter": {
+  "id": 272996,
+  "en": "Trogg Scepter",
+  "name": "Sceptre trogg",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 2
+  }
+ },
+ "bone_knuckles": {
+  "id": 272998,
+  "en": "Bone Knuckles",
+  "name": "Jointures en os",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "agi": 2
+  }
+ },
+ "barbaric_crossbow": {
+  "id": 272999,
+  "en": "Barbaric Crossbow",
+  "name": "Arbalète barbare",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 3
+  }
+ },
+ "robe_of_evocation": {
+  "id": 14150,
+  "en": "Robe of Evocation",
+  "name": "Robe d'évocation",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 2
+  }
+ },
+ "cavedweller_bracers": {
+  "id": 14147,
+  "en": "Cavedweller Bracers",
+  "name": "Brassards du cavernicole",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "str": 1
+  }
+ },
+ "chanting_blade": {
+  "id": 14151,
+  "en": "Chanting Blade",
+  "name": "Lame psalmodiante",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 1
+  }
+ },
+ "searing_dagger": {
+  "id": 273003,
+  "en": "Searing Dagger",
+  "name": "Dague incendiaire",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 1
+  }
+ },
+ "chasm_walkers": {
+  "id": 273007,
+  "en": "Chasm Walkers",
+  "name": "Bottes du gouffre",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 2,
+   "sta": 2
+  }
+ },
+ "satyrskin_cloak": {
+  "id": 273005,
+  "en": "Satyrskin Cloak",
+  "name": "Cape en peau de satyre",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 2,
+   "spi": 2
+  }
+ },
+ "subterranean_cape": {
+  "id": 14149,
+  "en": "Subterranean Cape",
+  "name": "Cape souterraine",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "int": 1
+  }
+ },
+ "crystalline_cuffs": {
+  "id": 14148,
+  "en": "Crystalline Cuffs",
+  "name": "Manchettes cristallines",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 1
+  }
+ },
+ "cursed_felblade": {
+  "id": 14145,
+  "en": "Cursed Felblade",
+  "name": "Gangrelame maudite",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 2
+  }
+ },
+ "worn_shortsword": {
+  "en": "Worn Shortsword",
+  "name": "Épée courte usée",
+  "slot": "arme",
+  "q": 1,
+  "stats": {
+   "str": 1
+  }
+ },
+ "recruit_shirt": {
+  "en": "Recruit's Shirt",
+  "name": "Chemise de recrue",
+  "slot": "torse",
+  "q": 1,
+  "stats": {
+   "sta": 1
+  }
+ },
+ "frayed_belt": {
+  "en": "Frayed Belt",
+  "name": "Ceinture effilochée",
+  "slot": "taille",
+  "q": 0,
+  "stats": {}
+ },
+ "q_gloves": {
+  "name": "Gants du messager",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 1,
+   "int": 1
+  }
+ },
+ "q_boots": {
+  "name": "Bottes du voyageur",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "agi": 1,
+   "sta": 1
+  }
+ },
+ "q_cloak": {
+  "name": "Cape de l'érudit",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "int": 2
+  }
+ },
+ "q_belt": {
+  "name": "Ceinture de la garde",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 2
+  }
+ },
+ "q_helm": {
+  "name": "Casque du vétéran",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "str": 1
+  }
+ },
+ "elite_ring": {
+  "name": "Anneau du vainqueur",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 1,
+   "int": 1,
+   "str": 1
+  }
+ },
+ "elite_neck": {
+  "name": "Pendentif de l'épreuve",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "int": 2,
+   "sta": 1
+  }
+ }
+}
