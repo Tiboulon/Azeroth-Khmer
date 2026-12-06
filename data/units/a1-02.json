@@ -1,0 +1,1190 @@
+{
+  "id": "a1-02",
+  "code": "A1-2",
+  "title": "Près de moi",
+  "levels": [
+    5,
+    8
+  ],
+  "zone": {
+    "A": "Loch Modan",
+    "H": "Les Tarides"
+  },
+  "intro": {
+    "A": "À Thelsamar, au bord du Loch Modan, les nains accueillent les familles venues de Hurlevent. Apprends à parler de chez toi, de ta famille, de ton métier et de ce que tu aimes.",
+    "H": "À la Croisée, au cœur des Tarides, caravanes et familles se croisent sans cesse. Apprends à parler de chez toi, de ta famille, de ton métier et de ce que tu aimes."
+  },
+  "lexicon": [
+    [
+      "រស់នៅ",
+      "habiter, vivre"
+    ],
+    [
+      "ផ្ទះ",
+      "maison"
+    ],
+    [
+      "ផ្ទះល្វែង",
+      "compartiment (maison-boutique)"
+    ],
+    [
+      "ទីក្រុង",
+      "ville"
+    ],
+    [
+      "ជនបទ",
+      "campagne"
+    ],
+    [
+      "ភូមិ",
+      "village"
+    ],
+    [
+      "ជិត",
+      "près"
+    ],
+    [
+      "ឆ្ងាយ",
+      "loin"
+    ],
+    [
+      "ឯណា",
+      "où"
+    ],
+    [
+      "គ្រួសារ",
+      "famille"
+    ],
+    [
+      "ឪពុកម្ដាយ",
+      "parents"
+    ],
+    [
+      "ប្ដី",
+      "mari"
+    ],
+    [
+      "ប្រពន្ធ",
+      "épouse"
+    ],
+    [
+      "កូន",
+      "enfant (fils ou fille)"
+    ],
+    [
+      "កូនប្រុស",
+      "fils"
+    ],
+    [
+      "កូនស្រី",
+      "fille"
+    ],
+    [
+      "បងប្អូន",
+      "frères et sœurs"
+    ],
+    [
+      "ចៅ",
+      "petit-enfant"
+    ],
+    [
+      "រៀបការ",
+      "se marier"
+    ],
+    [
+      "នៅលីវ",
+      "célibataire"
+    ],
+    [
+      "លែងលះ",
+      "divorcer, divorcé"
+    ],
+    [
+      "របស់",
+      "de, à (possession)"
+    ],
+    [
+      "ហើយឬនៅ",
+      "déjà… ou pas encore ?"
+    ],
+    [
+      "ធ្វើការ",
+      "travailler"
+    ],
+    [
+      "គ្រូបង្រៀន",
+      "enseignant"
+    ],
+    [
+      "គ្រូពេទ្យ",
+      "médecin"
+    ],
+    [
+      "និស្សិត",
+      "étudiant"
+    ],
+    [
+      "សិស្ស",
+      "élève"
+    ],
+    [
+      "កសិករ",
+      "agriculteur"
+    ],
+    [
+      "អ្នកលក់",
+      "vendeur"
+    ],
+    [
+      "ចុងភៅ",
+      "cuisinier"
+    ],
+    [
+      "ទាហាន",
+      "soldat"
+    ],
+    [
+      "ប៉ូលិស",
+      "policier"
+    ],
+    [
+      "ចូលចិត្ត",
+      "aimer"
+    ],
+    [
+      "ស្អប់",
+      "détester"
+    ],
+    [
+      "ស្ដាប់តន្ត្រី",
+      "écouter de la musique"
+    ],
+    [
+      "មើលកុន",
+      "regarder un film"
+    ],
+    [
+      "លេងបាល់ទាត់",
+      "jouer au foot"
+    ],
+    [
+      "ហែលទឹក",
+      "nager"
+    ],
+    [
+      "អានសៀវភៅ",
+      "lire un livre"
+    ],
+    [
+      "ច្រៀង",
+      "chanter"
+    ],
+    [
+      "រាំ",
+      "danser"
+    ],
+    [
+      "លេងហ្គេម",
+      "jouer aux jeux vidéo"
+    ]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Où habites-tu ?",
+      "giver": {
+        "A": "Montagnard Kadrell",
+        "H": "Thork"
+      },
+      "story": "Un messager doit livrer des lettres aux familles de la région. Aide-le à savoir qui habite où.",
+      "items": [
+        {
+          "t": "p",
+          "pairs": [
+            [
+              "ផ្ទះ",
+              "maison"
+            ],
+            [
+              "ទីក្រុង",
+              "ville"
+            ],
+            [
+              "ជនបទ",
+              "campagne"
+            ],
+            [
+              "ភូមិ",
+              "village"
+            ],
+            [
+              "ឆ្ងាយ",
+              "loin"
+            ]
+          ]
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Montagnard Kadrell",
+            "H": "Thork"
+          },
+          "v": "m",
+          "line": "អ្នករស់នៅឯណា?",
+          "fr": "Tu habites où ?",
+          "opts": [
+            "ខ្ញុំរស់នៅភ្នំពេញ",
+            "ខ្ញុំឈ្មោះធីបូ",
+            "ខ្ញុំអាយុសាមសិបឆ្នាំ"
+          ],
+          "a": "ខ្ញុំរស់នៅភ្នំពេញ"
+        },
+        {
+          "t": "g",
+          "q": "ខ្ញុំ___នៅសៀមរាប",
+          "fr": "J'habite à Siem Reap.",
+          "opts": [
+            "រស់",
+            "ឈ្មោះ",
+            "មកពី"
+          ],
+          "a": "រស់"
+        },
+        {
+          "t": "c",
+          "q": "« Ma maison est loin de la ville. »",
+          "opts": [
+            "ផ្ទះខ្ញុំឆ្ងាយពីទីក្រុង",
+            "ផ្ទះខ្ញុំជិតទីក្រុង",
+            "ទីក្រុងខ្ញុំឆ្ងាយពីផ្ទះ"
+          ],
+          "a": "ផ្ទះខ្ញុំឆ្ងាយពីទីក្រុង"
+        },
+        {
+          "t": "o",
+          "fr": "Il habite à la campagne.",
+          "words": [
+            "គាត់",
+            "រស់នៅ",
+            "ជនបទ"
+          ]
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំរស់នៅបាត់ដំបង",
+          "q": "Où habite la personne ?",
+          "opts": [
+            "Battambang",
+            "Phnom Penh",
+            "Siem Reap"
+          ],
+          "a": "Battambang"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "Près",
+            "Loin"
+          ],
+          "items": [
+            [
+              "ជិត",
+              0
+            ],
+            [
+              "ក្បែរ",
+              0
+            ],
+            [
+              "ឆ្ងាយ",
+              1
+            ],
+            [
+              "ឆ្ងាយណាស់",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "c",
+          "q": "Le contraire de ជិត :",
+          "opts": [
+            "ឆ្ងាយ",
+            "ធំ",
+            "តូច"
+          ],
+          "a": "ឆ្ងាយ"
+        },
+        {
+          "t": "t",
+          "q": "Écris « maison » en khmer.",
+          "a": [
+            "ផ្ទះ"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំរស់នៅទីក្រុង"
+        }
+      ],
+      "race": {
+        "A": {
+          "title": "Demander l'adresse avec égards",
+          "lines": [
+            [
+              "លោកស្នាក់នៅឯណាដែរ?",
+              "Où logez-vous ? (poli)"
+            ],
+            [
+              "អាសយដ្ឋាន",
+              "adresse"
+            ],
+            [
+              "គេហដ្ឋាន",
+              "domicile (très soutenu)"
+            ]
+          ],
+          "note": "ស្នាក់នៅ (séjourner) est plus délicat que រស់នៅ quand on parle à un aîné ou à un inconnu. គេហដ្ឋាន ne se voit guère que sur les documents officiels.",
+          "item": {
+            "t": "c",
+            "q": "Tu demandes poliment à un vieux monsieur où il loge :",
+            "opts": [
+              "លោកស្នាក់នៅឯណាដែរ?",
+              "ឯងនៅណា?",
+              "ផ្ទះឯងនៅណា?"
+            ],
+            "a": "លោកស្នាក់នៅឯណាដែរ?"
+          }
+        },
+        "H": {
+          "title": "Entre voisins",
+          "lines": [
+            [
+              "នៅណា?",
+              "T'habites où ?"
+            ],
+            [
+              "ផ្ទះឯង",
+              "chez toi"
+            ],
+            [
+              "មកលេងផ្ទះអញ!",
+              "Viens traîner chez moi !"
+            ]
+          ],
+          "note": "Entre proches, on supprime le verbe : នៅណា? suffit. មកលេង (venir jouer) veut dire passer voir quelqu'un sans raison précise.",
+          "item": {
+            "t": "c",
+            "q": "Tu invites un vieux pote orc à passer chez toi :",
+            "opts": [
+              "មកលេងផ្ទះអញ!",
+              "សូមស្វាគមន៍",
+              "លោកស្នាក់នៅឯណាដែរ?"
+            ],
+            "a": "មកលេងផ្ទះអញ!"
+          }
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "title": "La grande famille",
+      "giver": {
+        "A": "Aubergiste Hearthstove",
+        "H": "Aubergiste Boorand Plainswind"
+      },
+      "story": "L'aubergiste tient le registre des familles qui passent. Aide-le à noter qui est le père, la mère, les enfants…",
+      "items": [
+        {
+          "t": "p",
+          "pairs": [
+            [
+              "ឪពុក",
+              "père"
+            ],
+            [
+              "ម្ដាយ",
+              "mère"
+            ],
+            [
+              "កូនប្រុស",
+              "fils"
+            ],
+            [
+              "កូនស្រី",
+              "fille"
+            ],
+            [
+              "ចៅ",
+              "petit-enfant"
+            ]
+          ]
+        },
+        {
+          "t": "c",
+          "q": "« mes parents »",
+          "opts": [
+            "ឪពុកម្ដាយខ្ញុំ",
+            "បងប្អូនខ្ញុំ",
+            "កូនខ្ញុំ"
+          ],
+          "a": "ឪពុកម្ដាយខ្ញុំ"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Aubergiste Hearthstove",
+            "H": "Aubergiste Boorand Plainswind"
+          },
+          "v": "m",
+          "line": "អ្នកមានបងប្អូនប៉ុន្មាននាក់?",
+          "fr": "Tu as combien de frères et sœurs ?",
+          "opts": [
+            "ខ្ញុំមានបងប្អូនបីនាក់",
+            "ខ្ញុំអាយុបីឆ្នាំ",
+            "ខ្ញុំមានផ្ទះបី"
+          ],
+          "a": "ខ្ញុំមានបងប្អូនបីនាក់"
+        },
+        {
+          "t": "g",
+          "q": "ខ្ញុំ___កូនពីរនាក់",
+          "fr": "J'ai deux enfants.",
+          "opts": [
+            "មាន",
+            "ជា",
+            "រស់"
+          ],
+          "a": "មាន"
+        },
+        {
+          "t": "g",
+          "q": "គាត់មានកូនប្រុសម្នាក់ និងកូនស្រីពីរ___",
+          "fr": "Il a un fils et deux filles.",
+          "opts": [
+            "នាក់",
+            "ឆ្នាំ",
+            "ផ្ទះ"
+          ],
+          "a": "នាក់"
+        },
+        {
+          "t": "o",
+          "fr": "Mon grand frère est médecin.",
+          "words": [
+            "បងប្រុស",
+            "ខ្ញុំ",
+            "ជា",
+            "គ្រូពេទ្យ"
+          ]
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំមានប្អូនស្រីម្នាក់",
+          "q": "Qui la personne a-t-elle ?",
+          "opts": [
+            "une petite sœur",
+            "un grand frère",
+            "une fille"
+          ],
+          "a": "une petite sœur"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "Hommes",
+            "Femmes"
+          ],
+          "items": [
+            [
+              "ឪពុក",
+              0
+            ],
+            [
+              "កូនប្រុស",
+              0
+            ],
+            [
+              "បងប្រុស",
+              0
+            ],
+            [
+              "ម្ដាយ",
+              1
+            ],
+            [
+              "កូនស្រី",
+              1
+            ],
+            [
+              "ប្អូនស្រី",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "t",
+          "q": "Écris « famille » en khmer.",
+          "a": [
+            "គ្រួសារ"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "គ្រួសារខ្ញុំ"
+        }
+      ],
+      "race": {
+        "A": {
+          "title": "La famille en langage soutenu",
+          "lines": [
+            [
+              "មាតាបិតា",
+              "les parents (soutenu)"
+            ],
+            [
+              "ភរិយា",
+              "épouse (soutenu)"
+            ],
+            [
+              "ស្វាមី",
+              "époux (soutenu)"
+            ]
+          ],
+          "note": "Ces mots d'origine pali s'entendent dans les discours, les invitations de mariage et à la télévision. À la maison, on dit ឪពុកម្ដាយ, ប្រពន្ធ et ប្ដី.",
+          "item": {
+            "t": "c",
+            "q": "Sur un faire-part de mariage, « l'épouse » s'écrit plutôt :",
+            "opts": [
+              "ភរិយា",
+              "ប្រពន្ធ",
+              "សង្សារ"
+            ],
+            "a": "ភរិយា"
+          }
+        },
+        "H": {
+          "title": "La famille à la bonne franquette",
+          "lines": [
+            [
+              "ពុក",
+              "papa"
+            ],
+            [
+              "ម៉ែ",
+              "maman"
+            ],
+            [
+              "ពុកម៉ែ",
+              "les parents"
+            ],
+            [
+              "ក្មេងៗ",
+              "les gosses"
+            ]
+          ],
+          "note": "ពុក et ម៉ែ sont les mots du quotidien, affectueux et familiers. Devant des inconnus, on revient à ឪពុក et ម្ដាយ.",
+          "item": {
+            "t": "c",
+            "q": "Un jeune orc parle de ses parents, familièrement :",
+            "opts": [
+              "ពុកម៉ែខ្ញុំ",
+              "មាតាបិតាខ្ញុំ",
+              "ស្វាមីខ្ញុំ"
+            ],
+            "a": "ពុកម៉ែខ្ញុំ"
+          }
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "title": "Marié ou célibataire ?",
+      "giver": {
+        "A": "Dame Elsinor",
+        "H": "Mangletooth"
+      },
+      "story": "Au Cambodge comme en Azeroth, on te demandera très vite si tu es marié. Apprends à répondre, et à dire à qui sont les choses.",
+      "items": [
+        {
+          "t": "p",
+          "pairs": [
+            [
+              "រៀបការ",
+              "se marier"
+            ],
+            [
+              "នៅលីវ",
+              "célibataire"
+            ],
+            [
+              "លែងលះ",
+              "divorcé"
+            ],
+            [
+              "ប្ដី",
+              "mari"
+            ],
+            [
+              "ប្រពន្ធ",
+              "épouse"
+            ]
+          ]
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Dame Elsinor",
+            "H": "Mangletooth"
+          },
+          "v": "f",
+          "line": "អ្នករៀបការហើយឬនៅ?",
+          "fr": "Tu es marié ?",
+          "opts": [
+            "បាទ ខ្ញុំរៀបការហើយ",
+            "បាទ ខ្ញុំរស់នៅភ្នំពេញ",
+            "ខ្ញុំធ្វើការជាគ្រូ"
+          ],
+          "a": "បាទ ខ្ញុំរៀបការហើយ"
+        },
+        {
+          "t": "c",
+          "q": "On te demande រៀបការហើយឬនៅ? et tu ne l'es pas. La réponse naturelle :",
+          "opts": [
+            "នៅទេ",
+            "ទេ ខ្ញុំស្អប់",
+            "អរគុណ"
+          ],
+          "a": "នៅទេ"
+        },
+        {
+          "t": "g",
+          "q": "ផ្ទះ___ខ្ញុំ",
+          "fr": "ma maison (la maison qui est à moi)",
+          "opts": [
+            "របស់",
+            "ជា",
+            "នៅ"
+          ],
+          "a": "របស់"
+        },
+        {
+          "t": "c",
+          "q": "« la femme de mon frère »",
+          "opts": [
+            "ប្រពន្ធបងប្រុសខ្ញុំ",
+            "បងប្រុសប្រពន្ធខ្ញុំ",
+            "ខ្ញុំប្រពន្ធបងប្រុស"
+          ],
+          "a": "ប្រពន្ធបងប្រុសខ្ញុំ"
+        },
+        {
+          "t": "o",
+          "fr": "Ma sœur est encore célibataire.",
+          "words": [
+            "បងស្រី",
+            "ខ្ញុំ",
+            "នៅ",
+            "លីវ"
+          ]
+        },
+        {
+          "t": "l",
+          "say": "គាត់លែងលះហើយ",
+          "q": "Quelle est sa situation ?",
+          "opts": [
+            "divorcé",
+            "marié",
+            "célibataire"
+          ],
+          "a": "divorcé"
+        },
+        {
+          "t": "e",
+          "ctx": "« C'est la maison de mes parents. »",
+          "toks": [
+            "នេះ",
+            "ជា",
+            "ផ្ទះ",
+            "ឪពុកម្ដាយ",
+            "ឈ្មោះ"
+          ],
+          "bad": 4,
+          "fix": "នេះជាផ្ទះឪពុកម្ដាយខ្ញុំ"
+        },
+        {
+          "t": "t",
+          "q": "Écris « célibataire » en khmer.",
+          "a": [
+            "នៅលីវ"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំរៀបការហើយ"
+        }
+      ],
+      "race": {
+        "A": {
+          "title": "« Pas encore » plutôt que « non »",
+          "lines": [
+            [
+              "រៀបការហើយឬនៅ?",
+              "Marié ou pas encore ?"
+            ],
+            [
+              "នៅទេ",
+              "Pas encore"
+            ],
+            [
+              "បាទ រៀបការហើយ",
+              "Oui, je suis marié"
+            ]
+          ],
+          "note": "La question elle-même dit « déjà ou pas encore ». Répondre ទេ tout court paraît sec : នៅទេ (pas encore) est la réponse courtoise, même si tu n'as aucun projet.",
+          "item": {
+            "t": "c",
+            "q": "Une grand-mère te demande si tu es marié. Tu ne l'es pas. Réponse courtoise :",
+            "opts": [
+              "នៅទេ",
+              "ទេ!",
+              "ថាម៉េច?"
+            ],
+            "a": "នៅទេ"
+          }
+        },
+        "H": {
+          "title": "Ragots de taverne",
+          "lines": [
+            [
+              "សង្សារ",
+              "petit(e) ami(e)"
+            ],
+            [
+              "មានសង្សារហើយឬនៅ?",
+              "T'as quelqu'un ?"
+            ],
+            [
+              "ឡូយ",
+              "stylé, classe (argot)"
+            ]
+          ],
+          "note": "សង្សារ est le mot de tous les jours pour un petit ami ou une petite amie. ឡូយ, très courant chez les jeunes, veut dire « classe, cool ».",
+          "item": {
+            "t": "c",
+            "q": "Un orc te taquine : « T'as une copine ? »",
+            "opts": [
+              "មានសង្សារហើយឬនៅ?",
+              "លោករៀបការហើយឬនៅ?",
+              "ឡូយណាស់"
+            ],
+            "a": "មានសង្សារហើយឬនៅ?"
+          }
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "title": "Chacun son métier",
+      "giver": {
+        "A": "Sergent de Thelsamar",
+        "H": "Sergent de la Croisée"
+      },
+      "story": "La garnison recense les métiers de chacun : soldats, cuisiniers, marchands… Présente le tien et ceux des autres.",
+      "items": [
+        {
+          "t": "p",
+          "pairs": [
+            [
+              "គ្រូបង្រៀន",
+              "enseignant"
+            ],
+            [
+              "គ្រូពេទ្យ",
+              "médecin"
+            ],
+            [
+              "ចុងភៅ",
+              "cuisinier"
+            ],
+            [
+              "ទាហាន",
+              "soldat"
+            ],
+            [
+              "កសិករ",
+              "agriculteur"
+            ]
+          ]
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Sergent de Thelsamar",
+            "H": "Sergent de la Croisée"
+          },
+          "v": "m",
+          "line": "អ្នកធ្វើការអ្វី?",
+          "fr": "Tu fais quoi comme travail ?",
+          "opts": [
+            "ខ្ញុំធ្វើការជាទាហាន",
+            "ខ្ញុំរស់នៅជនបទ",
+            "ខ្ញុំមានកូនពីរនាក់"
+          ],
+          "a": "ខ្ញុំធ្វើការជាទាហាន"
+        },
+        {
+          "t": "g",
+          "q": "ប្រពន្ធខ្ញុំធ្វើការ___គ្រូបង្រៀន",
+          "fr": "Ma femme est enseignante.",
+          "opts": [
+            "ជា",
+            "នៅ",
+            "មាន"
+          ],
+          "a": "ជា"
+        },
+        {
+          "t": "g",
+          "q": "គាត់ធ្វើការ___ភ្នំពេញ",
+          "fr": "Il travaille à Phnom Penh.",
+          "opts": [
+            "នៅ",
+            "ជា",
+            "របស់"
+          ],
+          "a": "នៅ"
+        },
+        {
+          "t": "c",
+          "q": "Celui qui étudie à l'université :",
+          "opts": [
+            "និស្សិត",
+            "សិស្ស",
+            "គ្រូ"
+          ],
+          "a": "និស្សិត"
+        },
+        {
+          "t": "o",
+          "fr": "Je travaille à l'Institut français.",
+          "words": [
+            "ខ្ញុំ",
+            "ធ្វើការ",
+            "នៅ",
+            "វិទ្យាស្ថាន",
+            "បារាំង"
+          ]
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំធ្វើការជាចុងភៅ",
+          "q": "Quel est son métier ?",
+          "opts": [
+            "cuisinier",
+            "policier",
+            "vendeur"
+          ],
+          "a": "cuisinier"
+        },
+        {
+          "t": "c",
+          "q": "« Je ne suis pas médecin. »",
+          "opts": [
+            "ខ្ញុំមិនមែនជាគ្រូពេទ្យទេ",
+            "ខ្ញុំជាគ្រូពេទ្យទេ",
+            "ខ្ញុំមិនគ្រូពេទ្យ"
+          ],
+          "a": "ខ្ញុំមិនមែនជាគ្រូពេទ្យទេ"
+        },
+        {
+          "t": "t",
+          "q": "Écris « soldat » en khmer.",
+          "a": [
+            "ទាហាន"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "គាត់ជាអ្នកលក់"
+        }
+      ],
+      "race": {
+        "A": {
+          "title": "Le travail en termes choisis",
+          "lines": [
+            [
+              "លោកបម្រើការងារនៅឯណា?",
+              "Où exercez-vous ? (formel)"
+            ],
+            [
+              "មន្ត្រី",
+              "fonctionnaire"
+            ],
+            [
+              "លោកវេជ្ជបណ្ឌិត",
+              "docteur (titre)"
+            ]
+          ],
+          "note": "បម្រើការងារ (« servir dans un travail ») s'emploie dans les entretiens et les présentations officielles. Pour un médecin, វេជ្ជបណ្ឌិត est le titre soutenu de គ្រូពេទ្យ.",
+          "item": {
+            "t": "c",
+            "q": "Lors d'une réception, tu demandes poliment à quelqu'un où il travaille :",
+            "opts": [
+              "លោកបម្រើការងារនៅឯណា?",
+              "ធ្វើការអីគេ?",
+              "រកស៊ីអី?"
+            ],
+            "a": "លោកបម្រើការងារនៅឯណា?"
+          }
+        },
+        "H": {
+          "title": "Le boulot, version orc",
+          "lines": [
+            [
+              "ធ្វើការអីគេ?",
+              "Tu bosses dans quoi ?"
+            ],
+            [
+              "រកស៊ី",
+              "faire du commerce, se débrouiller"
+            ],
+            [
+              "ធ្វើការស៊ីឈ្នួល",
+              "bosser pour un patron (salarié, journalier)"
+            ]
+          ],
+          "note": "អីគេ est une manière très familière de dire « quoi ». រកស៊ី (« chercher à manger ») désigne le commerce ou toute activité pour gagner sa vie.",
+          "item": {
+            "t": "c",
+            "q": "Un orc t'explique qu'il fait du commerce pour gagner sa vie :",
+            "opts": [
+              "ខ្ញុំរកស៊ី",
+              "ខ្ញុំជាមន្ត្រី",
+              "ខ្ញុំបម្រើការងារ"
+            ],
+            "a": "ខ្ញុំរកស៊ី"
+          }
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "title": "Ce que j'aime, ce que je déteste",
+      "giver": {
+        "A": "Barde de Thelsamar",
+        "H": "Barde de la Croisée"
+      },
+      "story": "Le soir, à l'auberge, chacun raconte ce qu'il aime et ce qu'il déteste. À ton tour !",
+      "items": [
+        {
+          "t": "p",
+          "pairs": [
+            [
+              "ស្ដាប់តន្ត្រី",
+              "écouter de la musique"
+            ],
+            [
+              "មើលកុន",
+              "regarder un film"
+            ],
+            [
+              "ហែលទឹក",
+              "nager"
+            ],
+            [
+              "រាំ",
+              "danser"
+            ],
+            [
+              "លេងហ្គេម",
+              "jouer aux jeux vidéo"
+            ]
+          ]
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Barde de Thelsamar",
+            "H": "Barde de la Croisée"
+          },
+          "v": "f",
+          "line": "អ្នកចូលចិត្តធ្វើអ្វីពេលទំនេរ?",
+          "fr": "Qu'est-ce que tu aimes faire pendant ton temps libre ?",
+          "opts": [
+            "ខ្ញុំចូលចិត្តលេងហ្គេម",
+            "ខ្ញុំធ្វើការជាទាហាន",
+            "ខ្ញុំរស់នៅឆ្ងាយ"
+          ],
+          "a": "ខ្ញុំចូលចិត្តលេងហ្គេម"
+        },
+        {
+          "t": "c",
+          "q": "« Je n'aime pas le foot. »",
+          "opts": [
+            "ខ្ញុំមិនចូលចិត្តលេងបាល់ទាត់ទេ",
+            "ខ្ញុំចូលចិត្តលេងបាល់ទាត់ទេ",
+            "ខ្ញុំទេចូលចិត្តលេងបាល់ទាត់"
+          ],
+          "a": "ខ្ញុំមិនចូលចិត្តលេងបាល់ទាត់ទេ"
+        },
+        {
+          "t": "c",
+          "q": "La même phrase en version familière :",
+          "opts": [
+            "ខ្ញុំអត់ចូលចិត្តលេងបាល់ទាត់ទេ",
+            "ខ្ញុំមិនមែនលេងបាល់ទាត់",
+            "ខ្ញុំស្អប់ចូលចិត្ត"
+          ],
+          "a": "ខ្ញុំអត់ចូលចិត្តលេងបាល់ទាត់ទេ"
+        },
+        {
+          "t": "g",
+          "q": "ខ្ញុំ___មើលកុនណាស់",
+          "fr": "J'adore regarder des films.",
+          "opts": [
+            "ចូលចិត្ត",
+            "ធ្វើការ",
+            "រស់នៅ"
+          ],
+          "a": "ចូលចិត្ត"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "J'aime",
+            "Je n'aime pas"
+          ],
+          "items": [
+            [
+              "ចូលចិត្ត",
+              0
+            ],
+            [
+              "ចូលចិត្តណាស់",
+              0
+            ],
+            [
+              "ស្អប់",
+              1
+            ],
+            [
+              "មិនចូលចិត្តទេ",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "o",
+          "fr": "Ma femme aime chanter.",
+          "words": [
+            "ប្រពន្ធ",
+            "ខ្ញុំ",
+            "ចូលចិត្ត",
+            "ច្រៀង"
+          ]
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំស្អប់ហែលទឹក",
+          "q": "Qu'est-ce que la personne déteste ?",
+          "opts": [
+            "nager",
+            "danser",
+            "lire"
+          ],
+          "a": "nager"
+        },
+        {
+          "t": "t",
+          "q": "Écris « lire un livre » en khmer.",
+          "a": [
+            "អានសៀវភៅ"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំចូលចិត្តស្ដាប់តន្ត្រី"
+        }
+      ],
+      "race": {
+        "A": {
+          "title": "Exprimer ses goûts avec retenue",
+          "lines": [
+            [
+              "ខ្ញុំពេញចិត្ត…",
+              "J'apprécie…"
+            ],
+            [
+              "មិនសូវចូលចិត្តទេ",
+              "Je n'aime pas trop"
+            ],
+            [
+              "សូមអញ្ជើញ",
+              "Je vous en prie, faites"
+            ]
+          ],
+          "note": "Plutôt que ស្អប់ (détester), trop brutal, l'usage poli préfère មិនសូវចូលចិត្តទេ : « je n'aime pas trop ».",
+          "item": {
+            "t": "c",
+            "q": "Ton hôte te sert un plat que tu n'aimes pas. Tu le dis avec tact :",
+            "opts": [
+              "ខ្ញុំមិនសូវចូលចិត្តទេ",
+              "ខ្ញុំស្អប់",
+              "អត់ចូលចិត្តសោះ"
+            ],
+            "a": "ខ្ញុំមិនសូវចូលចិត្តទេ"
+          }
+        },
+        "H": {
+          "title": "Râler comme un orc",
+          "lines": [
+            [
+              "សប្បាយណាស់!",
+              "Trop bien !"
+            ],
+            [
+              "ធុញណាស់",
+              "Trop chiant, ennuyeux à mourir"
+            ],
+            [
+              "អត់ចូលចិត្តសោះ",
+              "J'aime pas du tout"
+            ]
+          ],
+          "note": "សោះ après une négation renforce : « pas du tout ». ធុញ veut dire s'ennuyer, en avoir marre.",
+          "item": {
+            "t": "c",
+            "q": "La réunion n'en finit pas. Tu soupires à ton voisin orc :",
+            "opts": [
+              "ធុញណាស់",
+              "សប្បាយណាស់!",
+              "សូមអញ្ជើញ"
+            ],
+            "a": "ធុញណាស់"
+          }
+        }
+      }
+    }
+  ],
+  "elite": {
+    "name": {
+      "A": "Contremaître ogre de Mo'grosh",
+      "H": "Chef Tranchecrin"
+    },
+    "story": {
+      "A": "Les ogres du fort de Mo'grosh menacent Thelsamar. Leur contremaître ne recule que devant un adversaire capable de parler de sa propre famille.",
+      "H": "Les hommes-sangliers Tranchecrin pillent les caravanes de la Croisée. Leur chef défie quiconque se dit voyageur : prouve que tu sais parler de toi et des tiens."
+    },
+    "n": 10,
+    "pool": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+    ],
+    "mechanic": null
+  },
+  "dungeon": "wc"
+}

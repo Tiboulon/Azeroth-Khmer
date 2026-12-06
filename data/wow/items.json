@@ -348,5 +348,173 @@
    "int": 2,
    "sta": 2
   }
+ },
+ "belt_of_the_fang": {
+  "id": 10412,
+  "en": "Belt of the Fang",
+  "name": "Ceinture du Croc",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "agi": 2,
+   "sta": 2
+  }
+ },
+ "serpents_shoulders": {
+  "id": 5404,
+  "en": "Serpent's Shoulders",
+  "name": "Épaulières du serpent",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "agi": 2,
+   "spi": 2
+  }
+ },
+ "snake_eye_kaleidoscope": {
+  "id": 273088,
+  "en": "Snake Eye Kaleidoscope",
+  "name": "Kaléidoscope œil-de-serpent",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 1
+  }
+ },
+ "stinging_viper": {
+  "id": 6472,
+  "en": "Stinging Viper",
+  "name": "Vipère piquante",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 2
+  }
+ },
+ "armor_of_the_fang": {
+  "id": 6473,
+  "en": "Armor of the Fang",
+  "name": "Armure du Croc",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 3
+  }
+ },
+ "slither_cord": {
+  "id": 273089,
+  "en": "Slither Cord",
+  "name": "Cordelière rampante",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 1
+  }
+ },
+ "cobrahns_grasp": {
+  "id": 6460,
+  "en": "Cobrahn's Grasp",
+  "name": "Étreinte de Cobrahn",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 2
+  }
+ },
+ "leggings_of_the_fang": {
+  "id": 10410,
+  "en": "Leggings of the Fang",
+  "name": "Jambières du Croc",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 3
+  }
+ },
+ "robe_of_the_moccasin": {
+  "id": 6465,
+  "en": "Robe of the Moccasin",
+  "name": "Robe du mocassin",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 2
+  }
+ },
+ "slime_encrusted_pads": {
+  "id": 6461,
+  "en": "Slime-encrusted Pads",
+  "name": "Épaulettes incrustées de vase",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 2
+  }
+ },
+ "mutant_scale_breastplate": {
+  "id": 6627,
+  "en": "Mutant Scale Breastplate",
+  "name": "Cuirasse en écailles de mutant",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 4
+  }
+ },
+ "deep_fathom_ring": {
+  "id": 6463,
+  "en": "Deep Fathom Ring",
+  "name": "Anneau des grands fonds",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "spi": 2
+  }
+ },
+ "q2_bracers": {
+  "name": "Brassards du messager",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "int": 1
+  }
+ },
+ "q2_legs": {
+  "name": "Jambières de l'aubergiste",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "str": 1
+  }
+ },
+ "q2_shoulders": {
+  "name": "Épaulières du sergent",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "str": 2,
+   "sta": 1
+  }
+ },
+ "elite2_trinket": {
+  "name": "Talisman du vainqueur",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "int": 2
+  }
  }
 }

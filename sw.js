@@ -1,11 +1,11 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.1.2';
+const VERSION = 'azk-0.2.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core.js', 'js/game.js', 'js/ex.js', 'js/script.js',
   'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/script.json', 'data/translit.json',
-  'data/units/a1-00.json', 'data/units/a1-01.json', 'audio/manifest.json',
+  'data/units/a1-00.json', 'data/units/a1-01.json', 'data/units/a1-02.json', 'audio/manifest.json',
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
   'fonts/moul-khmer-400-normal.woff2', 'fonts/cinzel-latin-700-normal.woff2',
