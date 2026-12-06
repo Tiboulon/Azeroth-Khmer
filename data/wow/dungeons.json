@@ -283,5 +283,200 @@
     ]
    }
   ]
+ },
+ "dm": {
+  "name": "Les Mortemines",
+  "where": "Ruisselune, Marche de l'Ouest",
+  "faction": "A",
+  "story": "Sous les ruines de Ruisselune, Edwin VanCleef et sa Confrérie défias construisent en secret un navire de guerre. Pour nourrir leurs ouvriers, ils volent les récoltes de toute la Marche. Chaque lieutenant garde une partie de ce que tu as appris dans l'unité « Qu'est-ce qu'on mange ? ».",
+  "bosses": [
+   {
+    "id": "rhahkzor",
+    "name": "Rhahk'Zor",
+    "skill": "Lexique",
+    "story": "L'ogre contremaître garde le garde-manger des mineurs. Il ne laisse passer que ceux qui connaissent le nom de chaque aliment.",
+    "pool": [
+     "q1",
+     "q3"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "rockslicer",
+     "rhahkzors_hammer",
+     "ogre_loincloth"
+    ]
+   },
+   {
+    "id": "gilnid",
+    "name": "Gilnid",
+    "skill": "Grammaire",
+    "story": "Le gobelin fondeur coule ses phrases dans le métal : classificateurs, ពេក, តិច, សុំ… Une erreur et le métal brûle.",
+    "pool": [
+     "q2",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Métal en fusion",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "lavishly_jeweled_ring",
+     "smelting_pants",
+     "goblin_hammer"
+    ]
+   },
+   {
+    "id": "cookie",
+    "name": "Macaron",
+    "skill": "Compréhension orale",
+    "story": "Le cuisinier murloc des pirates crie ses commandes au milieu des marmites. Tends l'oreille.",
+    "pool": [
+     "q4",
+     "q5",
+     "q2"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Ragoût avarié",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "cookies_stirring_rod",
+     "cookies_tenderizer",
+     "lookies_spyglass"
+    ]
+   },
+   {
+    "id": "vancleef",
+    "name": "Edwin VanCleef",
+    "skill": "Bilan de l'unité",
+    "story": "Sur le pont de son navire, le chef de la Confrérie défias t'attend, lames tirées. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Lames de la Confrérie",
+     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+    },
+    "loot": [
+     "cape_of_the_brotherhood",
+     "corsairs_overshirt",
+     "blackened_defias_armor",
+     "cruel_barb"
+    ]
+   }
+  ]
+ },
+ "rfk": {
+  "name": "Kraal de Tranchebauge",
+  "where": "Sud des Tarides",
+  "faction": "H",
+  "story": "Dans le dédale de ronces géantes né du sang du demi-dieu Agamaggan, les hommes-sangliers entassent les provisions volées aux caravanes de la Horde. Chaque chef garde une partie de ce que tu as appris dans l'unité « Qu'est-ce qu'on mange ? ».",
+  "bosses": [
+   {
+    "id": "aggem",
+    "name": "Aggem Mantépine",
+    "skill": "Lexique",
+    "story": "Le chamane des ronces compte les sacs de vivres volés. Nomme chaque aliment pour les reprendre.",
+    "pool": [
+     "q1",
+     "q3"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "thornspike",
+     "death_prophet_spine",
+     "thorncursed_grips"
+    ]
+   },
+   {
+    "id": "jargba",
+    "name": "Nécrorateur Jargba",
+    "skill": "Grammaire",
+    "story": "Le nécrorateur déforme les phrases comme il déforme les morts : classificateurs, ពេក, តិច, សុំ…",
+    "pool": [
+     "q2",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Parole de mort",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "death_speaker_scepter",
+     "death_speaker_mantle",
+     "death_speaker_robes"
+    ]
+   },
+   {
+    "id": "ramtusk",
+    "name": "Seigneur Brusquebroche",
+    "skill": "Compréhension orale",
+    "story": "Le seigneur de guerre hurle ses ordres et ses menus de festin à travers le kraal. Tends l'oreille.",
+    "pool": [
+     "q4",
+     "q5",
+     "q2"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Épines empoisonnées",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "corpsemaker",
+     "tusken_helm",
+     "quillord_mail_leggings"
+    ]
+   },
+   {
+    "id": "charlga",
+    "name": "Charlga Trancheflanc",
+    "skill": "Bilan de l'unité",
+    "story": "La grande prêtresse des hommes-sangliers puise sa magie dans le cœur d'Agamaggan. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Nova de ronces",
+     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+    },
+    "loot": [
+     "agamaggans_clutch",
+     "heart_of_agamaggan",
+     "pronged_reaver"
+    ]
+   }
+  ]
  }
 }

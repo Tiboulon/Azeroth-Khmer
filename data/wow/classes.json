@@ -175,6 +175,7 @@
   "slots": [
     "tête",
     "cou",
+    "épaules",
     "dos",
     "torse",
     "poignets",
@@ -184,6 +185,7 @@
     "pieds",
     "doigt",
     "arme",
+    "main gauche",
     "distance"
   ],
   "stats": {

@@ -2,7 +2,7 @@
 
 Apprendre le khmer du niveau A1 au niveau A2 en faisant monter un personnage de WoW Classic du niveau 1 au niveau 60. Les leçons sont des quêtes, les évaluations des combats d'élite, de donjon et de raid.
 
-Version 0.1 (tranche jouable) : création de personnage (Alliance ou Horde, 5 classes), zone d'écriture en 7 chapitres, unités A1-0 et A1-1, élites, Gouffre de Ragefeu (4 boss), équipement et loot, révision des erreurs, sauvegarde par code de pierre de foyer, fonctionnement hors ligne.
+Version 0.4 : création de personnage (Alliance ou Horde, 8 classes), zone d'écriture en 7 chapitres (tutoriel du jeu), unités A1-0 à A1-3, élites, donjons de faction (Prison, Mortemines / Gouffre de Ragefeu, Kraal de Tranchebauge) et Cavernes des Lamentations, encadrés Humain / Orc, équipement et loot, révision des erreurs, studio d'enregistrement, sauvegarde par code de pierre de foyer, fonctionnement hors ligne.
 
 ## Mettre en ligne (GitHub Pages)
 

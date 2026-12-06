@@ -10,8 +10,8 @@ const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 
 const app = $('#app');
 let tab = 'map';
-const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders' };
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket' };
+const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -152,7 +152,7 @@ function mapView(c) {
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
     h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-3 · Qu'est-ce qu'on mange ?</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-4 · C'est où ?</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -167,7 +167,7 @@ function charView(c) {
   return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(c.name)}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
     <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
-    <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : à partir du niveau 10.</p></div>
+    <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
     ${carnetHTML(c)}
     <div class="panel"><h3>Équipement</h3><div class="list">${D.classes.slots.map(s => { const it = item(c.eq[s]); return `<div class="item"><span class="slot">${s}</span>${it ? `<b class="q${it.q}">${esc(it.name)}</b>` : '<span class="muted">—</span>'}</div>`; }).join('')}</div></div>`;
 }

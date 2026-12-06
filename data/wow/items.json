@@ -552,5 +552,316 @@
   "stats": {
    "agi": 1
   }
+ },
+ "rockslicer": {
+  "id": 872,
+  "en": "Rockslicer",
+  "name": "Tranchepierre",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 2
+  }
+ },
+ "rhahkzors_hammer": {
+  "id": 5187,
+  "en": "Rhahk'Zor's Hammer",
+  "name": "Marteau de Rhahk'Zor",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 3
+  }
+ },
+ "ogre_loincloth": {
+  "id": 273289,
+  "en": "Ogre Loincloth",
+  "name": "Pagne d'ogre",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 2
+  }
+ },
+ "lavishly_jeweled_ring": {
+  "id": 1156,
+  "en": "Lavishly Jeweled Ring",
+  "name": "Anneau richement orné",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "smelting_pants": {
+  "id": 5199,
+  "en": "Smelting Pants",
+  "name": "Pantalon de fondeur",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 2
+  }
+ },
+ "goblin_hammer": {
+  "id": 273297,
+  "en": "Goblin Hammer",
+  "name": "Marteau gobelin",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 3
+  }
+ },
+ "cookies_stirring_rod": {
+  "id": 5198,
+  "en": "Cookie's Stirring Rod",
+  "name": "Baguette à touiller de Macaron",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 1
+  }
+ },
+ "cookies_tenderizer": {
+  "id": 5197,
+  "en": "Cookie's Tenderizer",
+  "name": "Attendrisseur de Macaron",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 2
+  }
+ },
+ "lookies_spyglass": {
+  "id": 273298,
+  "en": "Lookie's Spyglass",
+  "name": "Longue-vue de Lookie",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "agi": 2,
+   "sta": 2
+  }
+ },
+ "cape_of_the_brotherhood": {
+  "id": 5193,
+  "en": "Cape of the Brotherhood",
+  "name": "Cape de la Confrérie",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 2
+  }
+ },
+ "corsairs_overshirt": {
+  "id": 5202,
+  "en": "Corsair's Overshirt",
+  "name": "Chemise de corsaire",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 3
+  }
+ },
+ "blackened_defias_armor": {
+  "id": 10399,
+  "en": "Blackened Defias Armor",
+  "name": "Armure défias noircie",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 4,
+   "sta": 3
+  }
+ },
+ "cruel_barb": {
+  "id": 5191,
+  "en": "Cruel Barb",
+  "name": "Barbelure cruelle",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 3
+  }
+ },
+ "thornspike": {
+  "id": 6681,
+  "en": "Thornspike",
+  "name": "Pique-épine",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "agi": 4,
+   "sta": 2
+  }
+ },
+ "death_prophet_spine": {
+  "id": 274158,
+  "en": "Death Prophet Spine",
+  "name": "Échine du prophète de mort",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 2
+  }
+ },
+ "thorncursed_grips": {
+  "id": 274159,
+  "en": "Thorncursed Grips",
+  "name": "Poignes maudites des ronces",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 2
+  }
+ },
+ "death_speaker_scepter": {
+  "id": 2816,
+  "en": "Death Speaker Scepter",
+  "name": "Sceptre du nécrorateur",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 3
+  }
+ },
+ "death_speaker_mantle": {
+  "id": 6685,
+  "en": "Death Speaker Mantle",
+  "name": "Mantelet du nécrorateur",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "death_speaker_robes": {
+  "id": 6682,
+  "en": "Death Speaker Robes",
+  "name": "Robe du nécrorateur",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 3
+  }
+ },
+ "corpsemaker": {
+  "id": 6687,
+  "en": "Corpsemaker",
+  "name": "Fabricant de cadavres",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 3
+  }
+ },
+ "tusken_helm": {
+  "id": 6686,
+  "en": "Tusken Helm",
+  "name": "Heaume à défenses",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 3
+  }
+ },
+ "quillord_mail_leggings": {
+  "id": 274161,
+  "en": "Quillord Mail Leggings",
+  "name": "Jambières de mailles du seigneur-épine",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 3
+  }
+ },
+ "agamaggans_clutch": {
+  "id": 6693,
+  "en": "Agamaggan's Clutch",
+  "name": "Étreinte d'Agamaggan",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "spi": 2
+  }
+ },
+ "heart_of_agamaggan": {
+  "id": 6694,
+  "en": "Heart of Agamaggan",
+  "name": "Cœur d'Agamaggan",
+  "slot": "main gauche",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "str": 2
+  }
+ },
+ "pronged_reaver": {
+  "id": 6692,
+  "en": "Pronged Reaver",
+  "name": "Saccageuse fourchue",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "agi": 3
+  }
+ },
+ "q3_gloves": {
+  "name": "Gants de la cantinière",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "int": 2
+  }
+ },
+ "q3_belt": {
+  "name": "Ceinture du marchand",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "agi": 2
+  }
+ },
+ "q3_feet": {
+  "name": "Bottes du fermier",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 1
+  }
+ },
+ "elite3_ring": {
+  "name": "Chevalière de la moisson",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 2
+  }
  }
 }

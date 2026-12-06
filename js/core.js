@@ -28,6 +28,8 @@ export function translit(s) {
   let out = [], i = 0, unk = '';
   const t = s.replace(/[​\s]/g, '');
   while (i < t.length) {
+    // Chiffres khmers : ៨០០០ → 8000
+    if (/[០-៩]/.test(t[i])) { if (unk) { out.push('…'); unk = ''; } let n = ''; while (i < t.length && /[០-៩]/.test(t[i])) n += t.charCodeAt(i++) - 0x17E0; out.push(n); continue; }
     const k = TR_KEYS.find(k => t.startsWith(k, i));
     if (k) { if (unk) { out.push('…'); unk = ''; } out.push(TR[k]); i += k.length; }
     else { const ch = t[i]; if (/[ក-៿]/.test(ch)) unk += ch; else { if (unk) { out.push('…'); unk = ''; } if (ch.trim()) out.push(ch); } i++; }
