@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioManifest, setTranslit, encodeHearth, decodeHearth, isKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf } from './game.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, chapterItems } from './script.js';
 
@@ -158,14 +158,14 @@ wire.opt = c => {
 
 /* ============ Unité ============ */
 function unitView(id) {
-  const c = me(), u = D.unitById[id], dung = u.dungeon && D.dungeons[u.dungeon];
+  const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
     <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
     <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>📖 Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
     <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? '✔️' : '❗'}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
     <h3>Élite</h3><button class="card ${qAll ? '' : 'locked'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">💀</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
-    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">🏰</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, u.dungeon, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
+    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">🏰</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $('[data-lex]').onclick = () => {
@@ -180,10 +180,10 @@ function unitView(id) {
 }
 
 function dungeonView(u) {
-  const c = me(), d = D.dungeons[u.dungeon];
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did];
   let prevDone = true;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><h2>🏰 ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><div class="panel"><p>${esc(d.story)}</p></div>
-  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, u.dungeon, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? '☠️' : open ? '👹' : '🔒'}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? '☠️' : open ? '👹' : '🔒'}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
@@ -391,17 +391,17 @@ async function finishElite(u, res) {
   const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
   c.kills[key] = (c.kills[key] || 0) + 1;
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
-  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: first && u.dungeon ? 'Le donjon de l\'unité est maintenant ouvert.' : '' });
+  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '' });
   unitView(u.id);
 }
 async function finishBoss(u, b, res) {
-  const c = me(), key = `${u.dungeon}.${b.id}`, first = !c.kills[key];
+  const c = me(), did = dungeonOf(c, u), key = `${did}.${b.id}`, first = !c.kills[key];
   c.kills[key] = (c.kills[key] || 0) + 1;
-  const xp = Math.round(rewardXP(u, 'boss') * (first ? 1 : .15));
+  const xp = Math.round(rewardXP(u, 'boss', c) * (first ? 1 : .15));
   const drops = [rollBossLoot(b)];
   if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
-  const d = D.dungeons[u.dungeon];
-  const cleared = d.bosses.every(x => bossDone(c, u.dungeon, x));
+  const d = D.dungeons[did];
+  const cleared = d.bosses.every(x => bossDone(c, did, x));
   if (cleared && first) c.dungeonsDone++;
   await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante arrive dans la prochaine version.` : '' });
   dungeonView(u);

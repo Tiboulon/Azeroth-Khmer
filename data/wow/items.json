@@ -217,5 +217,136 @@
    "int": 2,
    "sta": 1
   }
+ },
+ "blackrock_harness": {
+  "id": 273805,
+  "en": "Blackrock Harness",
+  "name": "Harnais rochenoire",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "agi": 2
+  }
+ },
+ "executioner_mantle": {
+  "id": 273804,
+  "en": "Executioner Mantle",
+  "name": "Mantelet de bourreau",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 2
+  }
+ },
+ "dark_horde_band": {
+  "id": 273806,
+  "en": "Dark Horde Band",
+  "name": "Anneau de la Horde noire",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 1
+  }
+ },
+ "kams_walking_stick": {
+  "id": 2280,
+  "en": "Kam's Walking Stick",
+  "name": "Canne de Kam",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "demolition_girdle": {
+  "id": 273807,
+  "en": "Demolition Girdle",
+  "name": "Ceinture de démolition",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 2
+  }
+ },
+ "bridgebreaker_bindings": {
+  "id": 273808,
+  "en": "Bridgebreaker Bindings",
+  "name": "Brassards brise-pont",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 2,
+   "sta": 1
+  }
+ },
+ "hamhocks_cleaver": {
+  "id": 273809,
+  "en": "Hamhock's Cleaver",
+  "name": "Couperet de Hamhock",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 2
+  }
+ },
+ "ogre_grips": {
+  "id": 273810,
+  "en": "Ogre Grips",
+  "name": "Poignes d'ogre",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 2
+  }
+ },
+ "repurposed_rack": {
+  "id": 273811,
+  "en": "Repurposed Rack",
+  "name": "Râtelier reconverti",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "sta": 4
+  }
+ },
+ "debt_collector": {
+  "id": 273827,
+  "en": "Debt Collector",
+  "name": "Recouvreur de dettes",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 2
+  }
+ },
+ "defias_jailbreakers": {
+  "id": 273824,
+  "en": "Defias Jailbreakers",
+  "name": "Gants d'évadé défias",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "agi": 3,
+   "sta": 1
+  }
+ },
+ "red_wool_cloak": {
+  "id": 273825,
+  "en": "Red Wool Cloak",
+  "name": "Cape en laine rouge",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 2,
+   "sta": 2
+  }
  }
 }

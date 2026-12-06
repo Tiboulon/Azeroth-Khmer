@@ -39,11 +39,12 @@ export const xpToNext = L => 100 + (L - 1) * 40;
 export function levelOf(xp) { let L = 1; while (L < MAX_LEVEL && xp >= xpToNext(L)) { xp -= xpToNext(L); L++; } return { level: L, into: xp, need: xpToNext(L) }; }
 export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[1]; L++) t += xpToNext(L); return t; }
 // Part de XP : 60 % pour les quêtes, 15 % pour l'élite, 25 % pour le donjon
-export function rewardXP(u, kind) {
+export const dungeonOf = (c, u) => fac(c, u.dungeon) || null;
+export function rewardXP(u, kind, c) {
   const b = xpBudget(u);
   if (kind === 'quest') return Math.round(b * .60 / u.quests.length);
   if (kind === 'elite') return Math.round(b * (u.dungeon ? .15 : .40));
-  if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[u.dungeon]?.bosses.length || 1));
+  if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length || 4));
   return 10;
 }
 export const starMult = st => [0, .7, .85, 1][st] || 0;
@@ -107,8 +108,9 @@ export const eliteDone = (c, u) => !!c.kills[`${u.id}.elite`];
 export const bossDone = (c, dId, b) => !!c.kills[`${dId}.${b.id}`];
 export function unitDone(c, u) {
   if (!unitQuestsDone(c, u) || !eliteDone(c, u)) return false;
-  if (!u.dungeon) return true;
-  return D.dungeons[u.dungeon].bosses.every(b => bossDone(c, u.dungeon, b));
+  const did = dungeonOf(c, u);
+  if (!did) return true;
+  return D.dungeons[did].bosses.every(b => bossDone(c, did, b));
 }
 export function unitUnlocked(c, idx) {
   if (idx === 0) return true;

@@ -1,36 +1,192 @@
 {
-  "rfc": {
-    "name": "Gouffre de Ragefeu",
-    "where": "Sous Orgrimmar, Durotar",
-    "story": "Sous Orgrimmar, des troggs et des cultistes de la Lame ardente ont envahi les cavernes de lave. Chaque gardien teste une partie de ce que tu as appris dans l'unité « Je suis… ».",
-    "bosses": [
-      {
-        "id": "oggleflint", "name": "Lorgnesilex", "skill": "Lexique",
-        "story": "Le chef trogg ne répond qu'à ceux qui savent se nommer.",
-        "pool": ["q1", "q2"], "n": 8, "mechanic": null,
-        "loot": ["trogg_scepter", "bone_knuckles", "barbaric_crossbow"]
-      },
-      {
-        "id": "jergosh", "name": "Jergosh l'Invocateur", "skill": "Grammaire",
-        "story": "Ce démoniste de la Lame ardente maudit ceux qui se trompent de mot.",
-        "pool": ["q3", "q4"], "n": 8,
-        "mechanic": { "id": "weakness", "name": "Malédiction de faiblesse", "desc": "Chaque erreur coûte le double de points de vie." },
-        "loot": ["robe_of_evocation", "cavedweller_bracers", "chanting_blade"]
-      },
-      {
-        "id": "bazzalan", "name": "Bazzalan", "skill": "Compréhension orale",
-        "story": "Le satyre chuchote des nombres dans l'obscurité. Écoute bien.",
-        "pool": ["q5"], "n": 8, "prefer": ["l", "num", "dlg"],
-        "mechanic": { "id": "poison", "name": "Poison", "desc": "Tu perds 3 points de vie à chaque question." },
-        "loot": ["searing_dagger", "chasm_walkers", "satyrskin_cloak"]
-      },
-      {
-        "id": "taragaman", "name": "Taragaman l'Affameur", "skill": "Bilan de l'unité",
-        "story": "Le grand démon garde le fond du gouffre. Il faut tout savoir, et vite.",
-        "pool": ["q1", "q2", "q3", "q4", "q5"], "n": 12,
-        "mechanic": { "id": "nova", "name": "Nova de feu", "desc": "20 secondes par question. Le temps écoulé compte comme une erreur." },
-        "loot": ["subterranean_cape", "crystalline_cuffs", "cursed_felblade"]
-      }
+ "rfc": {
+  "name": "Gouffre de Ragefeu",
+  "where": "Sous Orgrimmar, Durotar",
+  "story": "Sous Orgrimmar, des troggs et des cultistes de la Lame ardente ont envahi les cavernes de lave. Chaque gardien teste une partie de ce que tu as appris dans l'unité « Je suis… ».",
+  "bosses": [
+   {
+    "id": "oggleflint",
+    "name": "Lorgnesilex",
+    "skill": "Lexique",
+    "story": "Le chef trogg ne répond qu'à ceux qui savent se nommer.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "trogg_scepter",
+     "bone_knuckles",
+     "barbaric_crossbow"
     ]
-  }
+   },
+   {
+    "id": "jergosh",
+    "name": "Jergosh l'Invocateur",
+    "skill": "Grammaire",
+    "story": "Ce démoniste de la Lame ardente maudit ceux qui se trompent de mot.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Malédiction de faiblesse",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "robe_of_evocation",
+     "cavedweller_bracers",
+     "chanting_blade"
+    ]
+   },
+   {
+    "id": "bazzalan",
+    "name": "Bazzalan",
+    "skill": "Compréhension orale",
+    "story": "Le satyre chuchote des nombres dans l'obscurité. Écoute bien.",
+    "pool": [
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "num",
+     "dlg"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Poison",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "searing_dagger",
+     "chasm_walkers",
+     "satyrskin_cloak"
+    ]
+   },
+   {
+    "id": "taragaman",
+    "name": "Taragaman l'Affameur",
+    "skill": "Bilan de l'unité",
+    "story": "Le grand démon garde le fond du gouffre. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Nova de feu",
+     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+    },
+    "loot": [
+     "subterranean_cape",
+     "crystalline_cuffs",
+     "cursed_felblade"
+    ]
+   }
+  ],
+  "faction": "H"
+ },
+ "stockade": {
+  "name": "La Prison",
+  "faction": "A",
+  "where": "Hurlevent, quartier du Canal",
+  "story": "Les prisonniers de Hurlevent se sont mutinés, menés par Bazil Thredd, un lieutenant de la Confrérie défias. Pour les identifier, il faut savoir demander qui ils sont, d'où ils viennent et quel âge ils ont.",
+  "bosses": [
+   {
+    "id": "targorr",
+    "name": "Targorr le Terrifiant",
+    "skill": "Lexique",
+    "story": "Cet orc brutal refuse de dire son nom. Fais-le parler.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "blackrock_harness",
+     "executioner_mantle",
+     "dark_horde_band"
+    ]
+   },
+   {
+    "id": "kam",
+    "name": "Kam Furie-du-fond",
+    "skill": "Grammaire",
+    "story": "Le nain sombrefer se moque de ceux qui se trompent de mot.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Rage du fond",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "kams_walking_stick",
+     "demolition_girdle",
+     "bridgebreaker_bindings"
+    ]
+   },
+   {
+    "id": "hamhock",
+    "name": "Hamhock",
+    "skill": "Compréhension orale",
+    "story": "L'ogre marmonne des nombres en khmer. Écoute bien avant qu'il ne frappe.",
+    "pool": [
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "num",
+     "dlg"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Chaîne de foudre",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "hamhocks_cleaver",
+     "ogre_grips",
+     "repurposed_rack"
+    ]
+   },
+   {
+    "id": "bazil",
+    "name": "Bazil Thredd",
+    "skill": "Bilan de l'unité",
+    "story": "Le meneur de la mutinerie sait tout sur tout le monde. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Évasion",
+     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+    },
+    "loot": [
+     "debt_collector",
+     "defias_jailbreakers",
+     "red_wool_cloak"
+    ]
+   }
+  ]
+ }
 }
