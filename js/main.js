@@ -98,7 +98,7 @@ async function studioView() {
     <div class="list">${cons.map(([l, s, tr]) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;width:48px;text-align:center">${l}</span><div><b>${esc(tr)}</b><div class="small muted">série ${s}</div></div></div>
       <div class="row"><button class="say sm" data-play="${l}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[l] ? 'ghost' : ''}" data-rec="${l}" style="min-width:48px">●</button>${clips[l] ? `<button class="btn ghost small" data-del="${l}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
     <button class="btn block" data-export style="margin-top:14px" ${n ? '' : 'disabled'}>Exporter mes enregistrements (.zip)</button>
-    <p class="small muted">Envoie le fichier exporté dans la conversation avec Claude : il l'ajoutera au dépôt.</p>` + tabsHTML();
+    <p class="small muted">Confie le fichier exporté à Medivh, l'archimage qui veille sur cette app : il l'ajoutera au dépôt.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'opt'; hub(); };
   $$('[data-play]').forEach(b => b.onclick = () => { if (!speak(b.dataset.play)) toast('Pas encore d\'audio pour cette lettre.'); });
@@ -380,7 +380,7 @@ function runSession(cfg) {
   const R = {
     q: [...cfg.items], i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
-    rage: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
+    seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
   };
   const fctx = { translit: c.opts.translit || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
   document.body.classList.add('in-run');
@@ -390,6 +390,7 @@ function runSession(cfg) {
     const ab = k.ability;
     let abBtn = '';
     if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${icon('energy', { frame: false, size: 16, color: k.color })} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
     else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
     else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: '#e05b4b' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
@@ -423,6 +424,8 @@ function runSession(cfg) {
     const ab = k.ability;
     if (ab.id === 'heroic' && R.rage >= 100) { if (R.api.elim(2)) { R.rage = 0; floatText('Frappe héroïque !'); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
     else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
+    else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .35)); sfx('lvl'); floatText('✨ Soins rapides'); }
+    else if (ab.id === 'eviscerate' && R.energy >= 60) { R.energy -= 60; R.bossHP = Math.max(0, R.bossHP - 3); sfx('hit'); floatText('Éviscération ! −3'); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } }
     else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = true; floatText('🛡️ Imposition des mains'); }
     else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; floatText('🐑 Métamorphose !'); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
     rehud();
@@ -434,7 +437,8 @@ function runSession(cfg) {
     clearTimeout(R.timer);
     const it = R.q[R.i];
     if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
-    if (info.skipped) { R.skipped++; }
+    R.seen.add(it.key);
+    if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false;
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
@@ -443,6 +447,7 @@ function runSession(cfg) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
         R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1));
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
+        if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20);
       }
       if (cfg.mode === 'review' && c.errors[it.key]) { c.errors[it.key]--; if (c.errors[it.key] <= 0) delete c.errors[it.key]; }
     } else {
@@ -483,7 +488,7 @@ function runSession(cfg) {
 
   function end(win) {
     clearTimeout(R.timer);
-    const counted = cfg.items.length - R.skipped;
+    const counted = R.seen.size - R.skipAudio;
     const pct = counted > 0 ? R.first / counted : 1;
     const st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
     saveLocal();
@@ -501,6 +506,7 @@ function classBonus(c, res, mode) {
   if (c.cls === 'paladin' && res.hasDlg) b += .10;
   if (c.cls === 'shaman' && res.listen >= 2) b += .15;
   if (c.cls === 'mage' && mode === 'script') b += .15;
+  if (c.cls === 'priest' && mode === 'review') b += .15;
   return b;
 }
 async function results({ title, stars, xp, copper, loot = [], msg = '' }) {
@@ -557,7 +563,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
   chapterView(chId);
 }
 async function finishReview(res) {
-  await results({ title: 'Révision', stars: res.stars, xp: 8 * res.stars, copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' });
+  await results({ title: 'Révision', stars: res.stars, xp: Math.round(8 * res.stars * classBonus(me(), res, 'review')), copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' });
   tab = 'map'; hub();
 }
 

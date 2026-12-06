@@ -543,5 +543,14 @@
    "int": 3,
    "sta": 2
   }
+ },
+ "worn_dagger": {
+  "en": "Worn Dagger",
+  "name": "Dague usée",
+  "slot": "arme",
+  "q": 1,
+  "stats": {
+   "agi": 1
+  }
  }
 }

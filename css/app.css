@@ -151,3 +151,5 @@ details summary{cursor:pointer}
 .banners svg{animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
 .banners svg:last-child{animation-delay:-3s}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+
+.bar.energy>i{background:#e8d23a}

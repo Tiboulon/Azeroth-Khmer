@@ -25,7 +25,7 @@ def main():
             out = f"rec-{name.rsplit('.', 1)[0]}.mp3"
             filt = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
                     "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
-                    "loudnorm=I=-18:TP=-2:LRA=7")
+                    "loudnorm=I=-18:TP=-2:LRA=7,adelay=80,apad=pad_dur=0.12")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", filt, "-ac", "1", "-ar", "24000",
                             "-b:a", "48k", os.path.join(AUDIO, out)], check=True)
             for v in ("f", "m"):

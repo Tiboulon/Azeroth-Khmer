@@ -7,7 +7,8 @@
       "classes": [
         "warrior",
         "paladin",
-        "mage"
+        "mage",
+        "priest"
       ],
       "gi": "alliance",
       "raceGi": "human",
@@ -20,7 +21,8 @@
       "classes": [
         "warrior",
         "shaman",
-        "warlock"
+        "warlock",
+        "rogue"
       ],
       "gi": "horde",
       "raceGi": "orc",
@@ -128,6 +130,46 @@
       ],
       "gi": "warlock",
       "bg": "#33264f"
+    },
+    "priest": {
+      "name": "Prêtre",
+      "color": "#FFFFFF",
+      "icon": "✨",
+      "main": "int",
+      "power": "Mana",
+      "ability": {
+        "id": "flashheal",
+        "name": "Soins rapides",
+        "desc": "Deux fois par combat, tu récupères 35 % de tes points de vie.",
+        "kind": "charges",
+        "charges": 2
+      },
+      "passive": "+15 % d'XP en révision : soigner ses erreurs est ta vocation.",
+      "start": [
+        "recruit_shirt"
+      ],
+      "gi": "priest",
+      "bg": "#45454f"
+    },
+    "rogue": {
+      "name": "Voleur",
+      "color": "#FFF569",
+      "icon": "🗡️",
+      "main": "agi",
+      "power": "Énergie",
+      "ability": {
+        "id": "eviscerate",
+        "name": "Éviscération",
+        "desc": "Chaque bonne réponse donne 20 points d'énergie. À 60, porte un coup qui retire 3 points de vie au boss.",
+        "kind": "energy"
+      },
+      "passive": "Coups critiques +10 % : tu frappes là où ça fait mal.",
+      "start": [
+        "worn_dagger",
+        "recruit_shirt"
+      ],
+      "gi": "rogue",
+      "bg": "#47410f"
     }
   },
   "slots": [

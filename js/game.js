@@ -98,7 +98,7 @@ export function stats(c) {
 }
 export function maxHP(c) { const s = stats(c); return Math.round((100 + s.sta * 5) * (c.cls === 'warrior' ? 1.2 : 1)); }
 export function intBonus(c) { return Math.min(.5, stats(c).int / 200); }
-export function critChance(c) { const s = stats(c); return Math.min(.35, (s.str + s.agi) / 150); }
+export function critChance(c) { const s = stats(c); return Math.min(.45, (s.str + s.agi) / 150 + (c.cls === 'rogue' ? .10 : 0)); }
 
 /* ---------- Loot ---------- */
 export function rollBossLoot(boss) { return pick(boss.loot); }
