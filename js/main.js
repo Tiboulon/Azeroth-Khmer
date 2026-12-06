@@ -3,7 +3,7 @@ import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioMani
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf } from './game.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
-import { icon } from './icons.js';
+import { icon, banner } from './icons.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 
@@ -29,7 +29,7 @@ async function boot() {
 function select() {
   S.cur = null; saveLocal(); delete document.body.dataset.f;
   app.innerHTML = `
-    <div class="center" style="padding-top:20px"><div class="row" style="justify-content:center;gap:14px">${icon('alliance', { size: 64, color: '#e8c66a', bg: '#1b2f5a' })}${icon('horde', { size: 64, color: '#e8c66a', bg: '#5a1b1b' })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
+    <div class="center" style="padding-top:20px"><div class="row banners" style="justify-content:center;gap:26px">${banner('A', { width: 92 })}${banner('H', { width: 92 })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     <div class="panel"><h3>Personnages</h3><div class="list">
       ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="card" data-pick="${c.id}"><div class="ico">${clsIcon(k)}</div><div class="grow"><b style="color:${k.color}">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted">Aucun personnage sur cet appareil.</p>'}
     </div></div>
@@ -45,8 +45,8 @@ function create() {
   const draw = () => {
     app.innerHTML = `<h2>Nouveau personnage</h2>
       <div class="panel"><h3>Faction</h3><div class="faction">
-        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">${icon('alliance', { size: 72, color: '#e8c66a', bg: '#1b2f5a' })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
-        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">${icon('horde', { size: 72, color: '#e8c66a', bg: '#5a1b1b' })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div></div>
+        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">${banner('A', { width: 84 })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
+        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">${banner('H', { width: 84 })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div></div>
       ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${clsIcon(C, 52)}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small"><b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
       ${cls ? `<div class="panel"><h3>Nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off"></div><button class="btn block" data-go disabled>Entrer dans Azeroth</button>` : ''}
       <button class="btn ghost block" style="margin-top:10px" data-back>Retour</button>`;
@@ -136,7 +136,7 @@ function charView(c) {
 function carnetHTML(c) {
   const tips = [];
   D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); }));
-  return `<div class="panel"><h3 class="row">${icon(c.faction === 'A' ? 'alliance' : 'horde', { frame: false, size: 26 })} ${c.faction === 'A' ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
+  return `<div class="panel"><h3 class="row">${c.faction === 'A' ? icon('alliance', { frame: false, size: 26 }) : icon('horde', { frame: false, size: 26, color: '#d8453a' })} ${c.faction === 'A' ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
 }
 wire.char = () => wireSpeak();
 

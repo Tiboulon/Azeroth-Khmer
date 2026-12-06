@@ -146,3 +146,8 @@ details summary{cursor:pointer}
 .disc .item{align-items:center}
 .tile .tr{font-size:.7rem}
 .syl.km{font-size:2.8rem}
+
+.banners svg,.faction .emb svg{filter:drop-shadow(0 6px 8px #000c)}
+.banners svg{animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+.banners svg:last-child{animation-delay:-3s}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
