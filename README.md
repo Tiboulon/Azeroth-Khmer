@@ -12,20 +12,20 @@ Version 0.1 (tranche jouable) : création de personnage (Alliance ou Horde, 5 cl
 
 L'app doit être servie par un serveur web (GitHub Pages ou `python -m http.server`) : ouverte comme simple fichier, elle ne peut pas charger ses données.
 
-## Générer l'audio (Azure)
+## Générer l'audio
 
-1. Crée une ressource *Speech* dans le portail Azure (l'offre gratuite F0 suffit), et note sa clé et sa région.
+Les voix neuronales khmères de Microsoft (Sreymom et Piseth) sont utilisées sans compte, via le module `edge-tts`.
+
+1. Installe Python depuis python.org (coche « Add Python to PATH »).
 2. Dans le dossier du dépôt :
    ```
-   set AZURE_SPEECH_KEY=ta_cle
-   set AZURE_SPEECH_REGION=southeastasia
+   pip install edge-tts
    python tools/gen_audio.py
    ```
-   (sous macOS ou Linux, remplace `set` par `export`).
-3. Le script crée les fichiers `audio/*.mp3` et met à jour `audio/manifest.json`. Il ne régénère que ce qui manque : relance-le après chaque nouvelle unité.
-4. Change `VERSION` dans `sw.js`, puis publie.
+3. Le script crée les fichiers `audio/*.mp3` et met à jour `audio/manifest.json`. Il ne génère que ce qui manque : relance-le après chaque nouvelle unité.
+4. Publie (commit + push).
 
-Un mot mal prononcé se régénère avec `python tools/gen_audio.py --force "texte khmer"`.
+Un mot mal prononcé se régénère avec `python tools/gen_audio.py --force "texte khmer"`. Avec une clé Azure Speech, ajoute `--azure` (voir l'en-tête du script).
 
 ## Structure
 

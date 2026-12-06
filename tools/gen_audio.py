@@ -2,10 +2,16 @@
 """
 Génère l'audio khmer de l'app avec les voix neuronales d'Azure.
 
-Usage (sur ton ordinateur, dans le dossier du dépôt) :
-    set AZURE_SPEECH_KEY=ta_cle          (Windows)   ou   export AZURE_SPEECH_KEY=ta_cle
-    set AZURE_SPEECH_REGION=southeastasia             ou   export AZURE_SPEECH_REGION=southeastasia
-    python tools/gen_audio.py
+Deux moteurs, avec les mêmes voix khmères (Sreymom et Piseth) :
+
+1. Sans compte, par défaut : le service de lecture à voix haute de Microsoft Edge.
+       pip install edge-tts
+       python tools/gen_audio.py
+
+2. Avec une clé Azure Speech, si tu en as une :
+       set AZURE_SPEECH_KEY=ta_cle          (Windows)   ou   export AZURE_SPEECH_KEY=ta_cle
+       set AZURE_SPEECH_REGION=southeastasia
+       python tools/gen_audio.py --azure
 
 - Parcourt tous les fichiers JSON de data/ et repère chaque texte khmer.
 - Crée audio/<empreinte>.mp3 pour chaque texte absent, puis met à jour audio/manifest.json.
@@ -76,8 +82,25 @@ def synth(text, voice, key, region):
         return r.read()
 
 
+def synth_edge(text, voice):
+    import asyncio
+    try:
+        import edge_tts
+    except ImportError:
+        sys.exit("Installe d'abord le module : pip install edge-tts")
+
+    async def run():
+        out = b""
+        async for chunk in edge_tts.Communicate(text, VOICES[voice], rate="-8%").stream():
+            if chunk["type"] == "audio":
+                out += chunk["data"]
+        return out
+    return asyncio.run(run())
+
+
 def main():
     dry = "--dry-run" in sys.argv
+    use_azure = "--azure" in sys.argv
     force = sys.argv[sys.argv.index("--force") + 1] if "--force" in sys.argv else None
     key, region = os.environ.get("AZURE_SPEECH_KEY"), os.environ.get("AZURE_SPEECH_REGION", "southeastasia")
     os.makedirs(AUDIO, exist_ok=True)
@@ -88,21 +111,24 @@ def main():
     print(f"{len(texts)} textes khmers, {len(todo)} fichiers à générer.")
     if dry or not todo:
         return
-    if not key:
+    if use_azure and not key:
         sys.exit("Définis AZURE_SPEECH_KEY (et AZURE_SPEECH_REGION) avant de lancer le script.")
     for n, (t, v) in enumerate(todo, 1):
         name = hashlib.sha1(f"{v}|{t}".encode("utf-8")).hexdigest()[:12] + ".mp3"
         for attempt in range(4):
             try:
-                audio = synth(t, v, key, region)
-                break
+                audio = synth(t, v, key, region) if use_azure else synth_edge(t, v)
+                if audio:
+                    break
             except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    time.sleep(2 + attempt * 3)
-                    continue
-                sys.exit(f"Erreur Azure {e.code} sur « {t} » : {e.read()[:200]!r}")
+                if e.code != 429:
+                    sys.exit(f"Erreur Azure {e.code} sur « {t} » : {e.read()[:200]!r}")
+            except Exception as e:  # coupure réseau, limite de débit : on réessaie
+                print(f"  nouvel essai ({type(e).__name__})")
+            time.sleep(2 + attempt * 3)
         else:
-            sys.exit("Trop de requêtes refusées : relance le script un peu plus tard.")
+            json.dump(manifest, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+            sys.exit(f"Échec répété sur « {t} » : relance le script un peu plus tard (les fichiers déjà faits sont gardés).")
         with open(os.path.join(AUDIO, name), "wb") as fh:
             fh.write(audio)
         manifest[f"{v}|{t}"] = name
