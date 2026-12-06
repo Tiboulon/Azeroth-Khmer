@@ -516,5 +516,32 @@
    "sta": 2,
    "int": 2
   }
+ },
+ "tut_bracers": {
+  "name": "Brassards de l'apprenti scribe",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "int": 2
+  }
+ },
+ "tut_boots": {
+  "name": "Sandales du copiste",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "agi": 1,
+   "sta": 2
+  }
+ },
+ "tut_ring": {
+  "name": "Anneau du scribe",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 2
+  }
  }
 }

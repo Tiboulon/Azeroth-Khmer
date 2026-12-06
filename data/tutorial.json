@@ -1,0 +1,274 @@
+{
+ "zone": {
+  "A": "L'abbaye de Comté-du-Nord forme les nouvelles recrues de Hurlevent. Dans sa bibliothèque, les moines conservent des tablettes gravées dans une écriture inconnue, rapportées par des marins venus d'un royaume lointain. Le maréchal McBride a une idée : un soldat qui sait lire ces signes pourra parler aux voyageurs de ce royaume. Il te confie à ses meilleurs maîtres.",
+  "H": "Dans la Vallée des Épreuves, chaque jeune orc doit prouver sa valeur avant de rejoindre Orgrimmar. Gornek a reçu des tablettes gravées dans une écriture inconnue, échangées par des marchands venus d'un royaume lointain. Thrall veut des guerriers capables de parler à ces voyageurs. Gornek t'envoie auprès des maîtres de la Vallée."
+ },
+ "chapters": {
+  "ch1": {
+   "mentor": {
+    "A": "Maréchal McBride",
+    "H": "Gornek"
+   },
+   "title": "Premiers pas en Azeroth",
+   "km": [
+    "សួស្តី",
+    "suosdei",
+    "salut"
+   ],
+   "lore": {
+    "A": "« Bienvenue à l'abbaye, recrue. Avant de tenir une épée, tu vas apprendre à tenir une plume. Chaque signe que tu sauras lire te rendra plus fort, crois-moi. »",
+    "H": "« Lok'tar, jeune orc ! Ici, on ne te jugera pas seulement à ta hache. Celui qui sait lire les signes des étrangers vaut deux guerriers. Montre-moi ce que tu vaux. »"
+   },
+   "game": [
+    [
+     "XP et niveaux",
+     "Chaque leçon, chaque quête et chaque combat rapporte de l'expérience (XP). La barre violette sous ton nom se remplit ; quand elle est pleine, tu gagnes un niveau. Le niveau 60 correspond à la fin du niveau A2."
+    ],
+    [
+     "Les étoiles",
+     "Une leçon réussie sans faute dès le premier essai donne 3 étoiles. Les étoiles augmentent l'XP et l'or gagnés. Tu peux rejouer une leçon pour améliorer ton score."
+    ],
+    [
+     "La carte",
+     "L'onglet Carte rassemble tout ce qui t'attend : cette zone d'écriture, puis les unités du cours. Chaque unité contient des quêtes, un élite et un donjon."
+    ]
+   ],
+   "reward": {
+    "copper": 50,
+    "text": "50 pièces de cuivre pour tes premiers pas."
+   }
+  },
+  "ch2": {
+   "mentor": {
+    "class": {
+     "warrior": {
+      "A": "Llane Beshere",
+      "H": "Frang"
+     },
+     "paladin": {
+      "A": "Frère Sammuel"
+     },
+     "mage": {
+      "A": "Khelden Bremen"
+     },
+     "shaman": {
+      "H": "Shikrik"
+     },
+     "warlock": {
+      "H": "Nartok"
+     }
+    }
+   },
+   "title": "Ton entraîneur de classe",
+   "km": [
+    "រៀន",
+    "rien",
+    "apprendre"
+   ],
+   "lore": {
+    "A": "« Je serai ton maître d'armes. Ta classe te donne un pouvoir que les autres n'ont pas. Apprends à t'en servir au bon moment, et aucun ennemi ne te résistera. »",
+    "H": "« Chaque orc suit sa voie. La tienne te donne un pouvoir unique en combat. Utilise-le avec sagesse : un pouvoir gaspillé ne revient pas. »"
+   },
+   "game": [
+    [
+     "Ta capacité de classe",
+     "{ability}"
+    ],
+    [
+     "Ton talent naturel",
+     "{passive}"
+    ],
+    [
+     "Quand l'utiliser",
+     "La capacité apparaît en haut de l'écran pendant les combats d'élite et de donjon. Elle ne sert pas dans les leçons et les quêtes, où l'on peut se tromper sans danger."
+    ]
+   ],
+   "reward": {
+    "xp": 15,
+    "text": "Ton entraîneur t'offre 15 points d'expérience."
+   }
+  },
+  "ch3": {
+   "mentor": {
+    "A": "Frère Paxton",
+    "H": "Kaltunk"
+   },
+   "title": "Les caractéristiques",
+   "km": [
+    "កម្លាំង",
+    "kâmlang",
+    "la force"
+   ],
+   "lore": {
+    "A": "« Le corps et l'esprit se renforcent ensemble. Chaque pièce d'équipement que tu portes améliore tes caractéristiques. Tiens, enfile ces brassards et regarde la différence. »",
+    "H": "« Un guerrier sans armure ne voit pas l'aube. Ce que tu portes te rend plus robuste ou plus malin. Prends ces brassards : ils ont appartenu à un scribe de la Vallée. »"
+   },
+   "game": [
+    [
+     "Endurance",
+     "Augmente tes points de vie. En combat, chaque erreur te coûte des PV : plus tu en as, plus tu as droit à l'erreur."
+    ],
+    [
+     "Intelligence",
+     "Augmente l'XP gagnée à chaque leçon, quête et combat (jusqu'à +50 %)."
+    ],
+    [
+     "Force et Agilité",
+     "Augmentent tes chances de coup critique : une bonne réponse inflige alors le double de dégâts au boss."
+    ],
+    [
+     "Esprit",
+     "Servira plus tard à régénérer tes PV entre deux combats."
+    ]
+   ],
+   "show": "stats",
+   "reward": {
+    "item": "tut_bracers",
+    "equip": true,
+    "text": "Brassards de l'apprenti scribe, équipés automatiquement. Regarde tes caractéristiques dans l'onglet Personnage."
+   }
+  },
+  "ch4": {
+   "mentor": {
+    "A": "Godric Rothgar",
+    "H": "Marchand de la Vallée"
+   },
+   "title": "Équipement et butin",
+   "km": [
+    "អាវ",
+    "av",
+    "la chemise, le vêtement"
+   ],
+   "lore": {
+    "A": "« Le butin, c'est la récompense du courage. Les boss des donjons laissent tomber des objets rares. Celui-ci, je te le laisse dans ton sac : à toi de l'équiper. »",
+    "H": "« Ce que tu prends à l'ennemi t'appartient. Garde l'œil sur la couleur des objets : elle dit ce qu'ils valent. Je mets ces sandales dans ton sac. Équipe-les toi-même. »"
+   },
+   "game": [
+    [
+     "La couleur des objets",
+     "Gris : médiocre. Blanc : commun. Vert : inhabituel. Bleu : rare. Violet : épique. Orange : légendaire."
+    ],
+    [
+     "Le sac",
+     "Tout ce que tu gagnes arrive dans l'onglet Sac. Touche un objet pour l'équiper ; il remplace celui du même emplacement."
+    ],
+    [
+     "D'où vient le butin",
+     "Les quêtes donnent des objets verts. Les élites et les boss de donjon laissent tomber des objets bleus, puis violets dans les raids."
+    ]
+   ],
+   "show": "quality",
+   "reward": {
+    "item": "tut_boots",
+    "equip": false,
+    "text": "Sandales du copiste, rangées dans ton sac. Va dans l'onglet Sac et touche-les pour les équiper."
+   }
+  },
+  "ch5": {
+   "mentor": {
+    "A": "Llane Beshere",
+    "H": "Frang"
+   },
+   "title": "Le combat",
+   "km": [
+    "ប្រយុទ្ធ",
+    "prâyut",
+    "combattre"
+   ],
+   "lore": {
+    "A": "« Les lettres, c'est bien. Mais saurais-tu les lire sous les coups ? Ce mannequin d'entraînement va te montrer comment se passe un vrai combat. »",
+    "H": "« Assez de grimoires ! Le mannequin t'attend. Chaque bonne réponse est un coup porté, chaque erreur un coup reçu. Tiens bon jusqu'au bout. »"
+   },
+   "game": [
+    [
+     "La barre du boss",
+     "En combat, chaque bonne réponse retire des points de vie au boss. Quand sa barre est vide, il tombe."
+    ],
+    [
+     "Tes points de vie",
+     "Chaque erreur te fait perdre des PV. À zéro, tu meurs et tu dois recommencer le combat. Ta progression de quêtes, elle, est conservée."
+    ],
+    [
+     "Les mécaniques",
+     "Les boss ont des pouvoirs : temps limité, dégâts doublés, poison… Lis bien l'encadré orange avant d'attaquer."
+    ]
+   ],
+   "dummy": true,
+   "reward": {
+    "copper": 100,
+    "text": "1 pièce d'argent pour ta première victoire."
+   }
+  },
+  "ch6": {
+   "mentor": {
+    "A": "Frère Sammuel",
+    "H": "Gornek"
+   },
+   "title": "La pierre de foyer",
+   "km": [
+    "ផ្ទះ",
+    "phteah",
+    "la maison"
+   ],
+   "lore": {
+    "A": "« Chaque aventurier porte une pierre de foyer. Elle te ramène chez toi, où que tu sois. Ici, elle garde aussi la mémoire de ton voyage : ne la perds jamais. »",
+    "H": "« La pierre de foyer te ramène toujours à la maison. Elle garde la trace de tes exploits. Si ton téléphone se brise, c'est elle qui te sauvera. »"
+   },
+   "game": [
+    [
+     "Sauvegarder",
+     "Dans Options → Pierre de foyer, crée ton code après chaque session et colle-le dans tes Notes. C'est ta seule sauvegarde."
+    ],
+    [
+     "Restaurer",
+     "Sur un autre appareil, ou après une réinstallation, choisis « Restaurer avec un code » sur l'écran d'accueil."
+    ],
+    [
+     "La révision",
+     "Chaque erreur faite en quête est notée. La carte propose alors une « Révision » : réussis deux fois un point pour qu'il disparaisse."
+    ]
+   ],
+   "show": "hearth",
+   "reward": {
+    "xp": 15,
+    "text": "15 points d'expérience pour un aventurier prévoyant."
+   }
+  },
+  "ch7": {
+   "mentor": {
+    "A": "Maréchal McBride",
+    "H": "Gornek"
+   },
+   "title": "L'or et la fin de l'apprentissage",
+   "km": [
+    "លុយ",
+    "luy",
+    "l'argent (familier)"
+   ],
+   "lore": {
+    "A": "« Tu sais maintenant lire l'écriture de ce royaume lointain. L'abbaye t'a appris ce qu'elle pouvait. La forêt d'Elwynn t'attend, soldat. Porte cet anneau : il prouve que tu es un scribe de Comté-du-Nord. »",
+    "H": "« Tu as appris plus vite que bien des orcs. La Vallée n'a plus rien à t'apprendre. Va à Durotar, et montre-leur ce que vaut un guerrier qui sait lire. Garde cet anneau : la Horde reconnaîtra les siens. »"
+   },
+   "game": [
+    [
+     "L'or",
+     "Les pièces s'affichent en or (po), argent (pa) et cuivre (pc) : 100 pc = 1 pa, 100 pa = 1 po. Elles serviront chez les marchands et pour les montures."
+    ],
+    [
+     "Les riels et les dollars",
+     "Au Cambodge, on paie en riels (រៀល) et en dollars (ដុល្លារ). Les chiffres khmers que tu viens d'apprendre sont sur toutes les étiquettes."
+    ],
+    [
+     "La suite",
+     "Tu peux maintenant commencer l'unité A1-0 sur la carte, où tu apprendras à saluer, à te présenter et à compter."
+    ]
+   ],
+   "reward": {
+    "item": "tut_ring",
+    "equip": true,
+    "copper": 200,
+    "text": "Anneau du scribe et 2 pièces d'argent : ton apprentissage est terminé !"
+   }
+  }
+ }
+}

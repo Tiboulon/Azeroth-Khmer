@@ -13,6 +13,7 @@ export async function loadData() {
   Object.assign(D, { classes, items, dungeons, script, units });
   units.forEach(u => D.unitById[u.id] = u);
   D.translit = await j('data/translit.json').catch(() => ({}));
+  D.tutorial = await j('data/tutorial.json').catch(() => null);
 }
 
 /* ---------- Stockage local ---------- */
@@ -76,9 +77,10 @@ export function money(cp) {
 
 /* ---------- Équipement et statistiques ---------- */
 export function item(k) { return D.items[k]; }
-export function giveItem(c, k, equip = false) {
+export function giveItem(c, k, equip = false, noEquip = false) {
   const it = item(k); if (!it) return;
   c.inv.push(k);
+  if (noEquip) return;
   const cur = c.eq[it.slot];
   if (equip || !cur || score(c, k) > score(c, cur)) c.eq[it.slot] = k;
 }

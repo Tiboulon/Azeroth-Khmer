@@ -246,26 +246,80 @@ function dungeonView(u) {
 /* ============ Zone d'écriture ============ */
 const chapterDone = (c, chId) => lessonsOf(chId).every(L => c.script[L.id]);
 const glyphBox = (g, size = 44) => `<span class="gi" style="width:${size}px;height:${size}px"><span class="km" style="color:var(--gold);font-size:${size * .5}px;line-height:1">${esc(g)}</span></span>`;
+/* ---- Tutoriel de jeu intégré à la zone d'écriture ---- */
+function mentorOf(c, chId) {
+  const m = D.tutorial?.chapters[chId]?.mentor; if (!m) return '';
+  if (m.class) return m.class[c.cls]?.[c.faction] || Object.values(m.class[c.cls] || {})[0] || '';
+  return fac(c, m);
+}
+function tutGameText(c, s) {
+  const k = clsOf(c);
+  return s.replace('{ability}', `${k.ability.name} : ${k.ability.desc}`).replace('{passive}', k.passive);
+}
+function tutShow(c, kind) {
+  if (kind === 'stats') { const st = stats(c); return `<div class="row wrap small" style="margin-top:8px">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}<span class="item" style="flex:1 0 40%"><span>Points de vie</span><b>${maxHP(c)}</b></span></div>`; }
+  if (kind === 'quality') return `<div class="row wrap" style="gap:6px;margin-top:8px">${D.classes.quality.map((q, i) => `<span class="item q${i}" style="flex:1 0 28%;justify-content:center"><b>${q}</b></span>`).join('')}</div>`;
+  if (kind === 'hearth') return `<button class="btn ghost small" data-gohearth style="margin-top:8px">Aller à la pierre de foyer</button>`;
+  return '';
+}
+function mentorPanel(c, chId) {
+  const T = D.tutorial?.chapters[chId]; if (!T) return '';
+  const k = clsOf(c), done = c.tut?.[chId];
+  return `<div class="panel gold mentor"><div class="row" style="gap:12px">${icon(chId === 'ch2' ? k.gi : c.faction === 'A' ? 'human' : 'orc', { size: 52, color: chId === 'ch2' ? k.color : 'var(--gold)', bg: chId === 'ch2' ? k.bg : (c.faction === 'A' ? '#1b2f5a' : '#5a1b1b') })}<div><div class="small muted">${esc(mentorOf(c, chId))}</div><h3 style="margin:0">${esc(T.title)}</h3></div></div>
+    <p style="font-style:italic">${esc(fac(c, T.lore))}</p>
+    <div class="row" style="gap:10px;margin:6px 0 10px"><button class="say sm" data-sp="${esc(T.km[0])}">${icon('speaker', { frame: false, size: 20 })}</button><div><span class="km">${esc(T.km[0])}</span><span class="tr">${esc(T.km[1])}</span></div><span class="small muted">· ${esc(T.km[2])}</span></div>
+    <details ${done ? '' : 'open'}><summary class="small" style="color:var(--gold)">Leçon de jeu</summary>${T.game.map(([h, t]) => `<p class="small" style="margin:.5em 0"><b>${esc(h)}</b> : ${esc(tutGameText(c, t))}</p>`).join('')}${T.show ? tutShow(c, T.show) : ''}</details>
+    <p class="small muted" style="margin-bottom:0">${done ? 'Récompense obtenue.' : `Récompense en terminant le chapitre : ${esc(T.reward.text.split(/[.:!]/)[0])}.`}</p></div>`;
+}
+async function grantTutorial(c, chId) {
+  const T = D.tutorial?.chapters[chId]; c.tut = c.tut || {};
+  if (!T || c.tut[chId] || !chapterDone(c, chId)) return false;
+  c.tut[chId] = 1; const R = T.reward;
+  if (R.copper) c.copper += R.copper;
+  let lv = 0; if (R.xp) lv = addXP(c, R.xp);
+  if (R.item) giveItem(c, R.item, !!R.equip, R.equip === false);
+  saveLocal(); sfx('loot');
+  const it = R.item && item(R.item);
+  await modal(`<div class="center">${icon('trophy', { size: 64 })}</div><h2>${esc(mentorOf(c, chId))}</h2><p>« Beau travail. »</p>${it ? `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>` : ''}<p class="small">${esc(R.text)}</p>`, [{ t: 'Merci !' }]);
+  if (lv) { sfx('lvl'); await modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2></div>`, [{ t: 'En avant !' }]); }
+  return true;
+}
+
 function scriptView() {
   const c = me();
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
+  ${D.tutorial ? `<div class="panel gold"><p style="font-style:italic;margin:0">${esc(fac(c, D.tutorial.zone))}</p></div>` : ''}
   <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
-  <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
+  <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
   scrollTo(0, 0);
+  // chapitres terminés avant l'arrivée du tutoriel : on remet leurs récompenses
+  (async () => { let any = false; for (const ch of CHAPTERS) any = (await grantTutorial(c, ch.id)) || any; if (any) scriptView(); })();
 }
 function chapterView(chId) {
   const c = me(), ch = CHAPTERS.find(x => x.id === chId), Ls = lessonsOf(chId);
   let prev = true;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Zone d'écriture</button>
     <div class="row" style="margin:10px 0">${glyphBox(ch.glyph, 56)}<h2 style="margin:0">${esc(ch.title)}</h2></div>
-    <div class="panel"><p>${esc(ch.intro)}</p></div>
+    ${mentorPanel(c, chId)}
+    <div class="panel"><h3 style="margin-top:0">La leçon de khmer</h3><p>${esc(ch.intro)}</p></div>
     <div class="list">${Ls.map(L => { const st = c.script[L.id] || 0, open = prev || st; prev = !!st; return `<button class="card ${open ? '' : 'locked'}" data-l="${L.id}" ${open ? '' : 'disabled'}>${st ? ico('done', { color: '#7fd17f' }) : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}<div class="grow"><b class="km-inline">${esc(L.title)}</b><div class="small muted">Découverte puis exercices</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
+    ${D.tutorial?.chapters[chId]?.dummy ? `<button class="card" data-dummy style="margin-top:10px">${ico('elite', { color: '#e0b34a', bg: '#3a2a12' })}<div class="grow"><b>Combat d'entraînement</b><div class="small muted">Le mannequin de l'abbaye · ${c.tut?.dummy ? 'vaincu · rejouable' : 'ton premier combat'}</div></div></button>` : ''}
     ${Ls.length > 1 ? `<button class="btn ghost block" data-test style="margin-top:14px">Je connais déjà : passer l'épreuve du chapitre</button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = scriptView;
+  wireSpeak(app);
+  $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
+  $('[data-dummy]')?.addEventListener('click', async () => {
+    if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
+    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: chapterTest(chId).slice(0, 6), onEnd: async res => {
+      const first = !c.tut?.dummy; c.tut = c.tut || {}; c.tut.dummy = 1;
+      await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: first ? 12 : 2, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
+      chapterView(chId);
+    } });
+  });
   $$('[data-l]').forEach(b => b.onclick = () => { const L = Ls.find(x => x.id === b.dataset.l); runSession({ title: `${ch.title} · ${L.title}`, mode: 'script', items: lessonItems(chId, L.id), onEnd: res => finishScript(chId, [L.id], res, false) }); });
   $('[data-test]')?.addEventListener('click', async () => {
     if (await modal(`<h3>Épreuve : ${esc(ch.title)}</h3><p>12 questions, sans cartes de découverte. Avec au moins 2 étoiles, toutes les leçons du chapitre sont validées.</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer' }]) !== 1) return;
@@ -328,7 +382,7 @@ function runSession(cfg) {
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     rage: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
   };
-  const fctx = { translit: c.opts.translit || cfg.mode === 'script', fac: v => fac(c, v) };
+  const fctx = { translit: c.opts.translit || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
   document.body.classList.add('in-run');
 
   const hud = () => {
@@ -499,6 +553,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
   const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * classBonus(c, res, 'script'));
   const msg = isTest ? (lessonIds.length ? 'Chapitre validé !' : 'Il faut au moins 2 étoiles pour valider le chapitre. Suis les leçons une par une.') : (fresh.length ? 'Leçon validée.' : '');
   await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg });
+  await grantTutorial(c, chId);
   chapterView(chId);
 }
 async function finishReview(res) {
