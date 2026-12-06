@@ -102,7 +102,8 @@ function vowelLesson(set, withCards = true) {
   const ex = [];
   set.forEach(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
-    const near = others(all, [v], 2);
+    // distracteurs qui ne se lisent pareil dans aucune des deux séries (ex. ◌ិះ et ◌េះ : « ih » toutes deux en série o)
+    const near = others(all.filter(x => V[x][0] !== ta && V[x][1] !== to), [v], 2);
     const kinds = shuffle(['ear', 'read', 'word', 'series']).slice(0, 2);
     kinds.forEach(k => {
       if (k === 'ear') { const syl = pick([sa, so]); const opts = shuffle([syl, ...near.map(x => syl === sa ? V[x][2] : V[x][3])]); ex.push({ t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries(opts.map(o => [o, sylTr(o)])) }); }
