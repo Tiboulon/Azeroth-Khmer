@@ -77,7 +77,8 @@ const renderers = {
       top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}<div class="small" style="margin-top:4px"><a href="#" data-tr>Traduire</a><span class="hidden" data-trtxt> — ${esc(it.fr || '')}</span></div></div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
-      top = `<p class="prompt"><span class="km">${q}</span>${it.fr ? `<span class="tr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
+      const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';
+      top = `<p class="prompt"><span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}${it.fr ? `<span class="tr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
     } else {
       top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}${bigBlock(it)}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
     }

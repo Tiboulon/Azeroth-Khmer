@@ -1,5 +1,5 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
-import { pick } from './core.js';
+import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03'];
@@ -131,3 +131,43 @@ export function unitUnlocked(c, idx) {
   return unitDone(c, D.units[idx - 1]);
 }
 export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;
+
+/* ---------- Mode sans écriture ----------
+   Quand la translittération est activée, les exercices qui obligent à taper du khmer
+   deviennent des choix parmi des propositions affichées avec leur prononciation :
+   « Écris X en khmer » → « Quel mot veut dire X ? » ; dictée → « Quelle phrase entends-tu ? ».
+   La zone d'écriture garde ses exercices d'écriture. */
+const isPureKm = s => typeof s === 'string' && isKm(s) && !/[A-Za-zÀ-ÿ_]/.test(s);
+function nearest(pool, ref, n) {
+  const seen = new Set([normKm(ref)]), uniq = [];
+  pool.forEach(w => { const k = normKm(w); if (!seen.has(k)) { seen.add(k); uniq.push(w); } });
+  const L = normKm(ref).length;
+  const ranked = shuffle(uniq).sort((a, b) => Math.abs(normKm(a).length - L) - Math.abs(normKm(b).length - L));
+  return shuffle(ranked.slice(0, Math.max(n, 6))).slice(0, n);
+}
+function sentencesOf(u) {
+  const out = [];
+  u.quests.forEach(q => q.items.forEach(it => {
+    [it.say, it.line].forEach(x => isPureKm(x) && out.push(x));
+    if (['c', 'dlg'].includes(it.t)) (it.opts || []).forEach(o => isPureKm(o) && normKm(o).length >= 6 && out.push(o));
+    if (it.t === 'o') out.push(it.words.join(''));
+  }));
+  return out;
+}
+export function easyItem(it) {
+  if ((it.t !== 't' && it.t !== 'd') || !it.key || it.key.startsWith('script.')) return it;
+  const u = D.units.find(x => it.key.startsWith(x.id + '.'));
+  const units = u ? [u] : D.units;
+  if (it.t === 't') {
+    const a = it.a[0], bad = new Set(it.a.map(normKm));
+    let pool = units.flatMap(x => x.lexicon.map(l => l[0])).filter(w => !bad.has(normKm(w)));
+    if (pool.length < 2) pool = D.units.flatMap(x => x.lexicon.map(l => l[0])).filter(w => !bad.has(normKm(w)));
+    const m = /«\s*(.+?)\s*»/.exec(it.q);
+    return { ...it, t: 'c', q: m ? `Quel mot veut dire « ${m[1]} » ?` : it.q, opts: [a, ...nearest(pool, a, 2)], a, easy: 1 };
+  }
+  // Dictée : sans audio, on garde l'exercice d'origine (il propose déjà de passer)
+  if (!hasAudio(it.say, it.v || 'f')) return it;
+  let pool = units.flatMap(sentencesOf);
+  if (pool.length < 4) pool = D.units.flatMap(sentencesOf);
+  return { ...it, t: 'l', q: 'Quelle phrase entends-tu ?', opts: [it.say, ...nearest(pool, it.say, 2)], a: it.say, easy: 1 };
+}
