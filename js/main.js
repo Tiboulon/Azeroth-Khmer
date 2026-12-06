@@ -2,12 +2,15 @@
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioManifest, setTranslit, encodeHearth, decodeHearth, isKm } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf } from './game.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
-import { CHAPTERS, chapterItems } from './script.js';
+import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
+import { icon } from './icons.js';
+const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
+const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 
 const app = $('#app');
 let tab = 'map';
-const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm' };
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring' };
+const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -24,11 +27,11 @@ async function boot() {
 
 /* ============ Sélection et création de personnage ============ */
 function select() {
-  S.cur = null; saveLocal();
+  S.cur = null; saveLocal(); delete document.body.dataset.f;
   app.innerHTML = `
-    <div class="center" style="padding-top:20px"><div style="font-size:3rem">⚔️</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
+    <div class="center" style="padding-top:20px"><div class="row" style="justify-content:center;gap:14px">${icon('alliance', { size: 64, color: '#e8c66a', bg: '#1b2f5a' })}${icon('horde', { size: 64, color: '#e8c66a', bg: '#5a1b1b' })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     <div class="panel"><h3>Personnages</h3><div class="list">
-      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="card" data-pick="${c.id}"><div class="ico">${k.icon}</div><div class="grow"><b style="color:${k.color}">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted">Aucun personnage sur cet appareil.</p>'}
+      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="card" data-pick="${c.id}"><div class="ico">${clsIcon(k)}</div><div class="grow"><b style="color:${k.color}">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted">Aucun personnage sur cet appareil.</p>'}
     </div></div>
     <button class="btn block" data-new>Créer un personnage</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
@@ -42,9 +45,9 @@ function create() {
   const draw = () => {
     app.innerHTML = `<h2>Nouveau personnage</h2>
       <div class="panel"><h3>Faction</h3><div class="faction">
-        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">🦁</span><b>Alliance</b><div class="small muted">Humain</div></button>
-        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">🐺</span><b>Horde</b><div class="small muted">Orc</div></button></div></div>
-      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${C.icon}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small"><b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
+        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">${icon('alliance', { size: 72, color: '#e8c66a', bg: '#1b2f5a' })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
+        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">${icon('horde', { size: 72, color: '#e8c66a', bg: '#5a1b1b' })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div></div>
+      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${clsIcon(C, 52)}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small"><b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
       ${cls ? `<div class="panel"><h3>Nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off"></div><button class="btn block" data-go disabled>Entrer dans Azeroth</button>` : ''}
       <button class="btn ghost block" style="margin-top:10px" data-back>Retour</button>`;
     $$('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; cls = null; draw(); });
@@ -84,11 +87,12 @@ function hudHTML(c) {
   return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">niv. ${lv.level} · ${k.name}</span></div><div class="small">${money(c.copper)}</div></div><div class="bar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i></div></div>`;
 }
 function tabsHTML() {
-  const T = [['map', '🗺️', 'Carte'], ['char', '🛡️', 'Personnage'], ['bag', '🎒', 'Sac'], ['opt', '⚙️', 'Options']];
-  return `<nav class="tabs">${T.map(([k, i, n]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${i}</b>${n}</button>`).join('')}</nav>`;
+  const T = [['map', 'map', 'Carte'], ['char', 'char', 'Personnage'], ['bag', 'bag', 'Sac'], ['opt', 'opt', 'Options']];
+  return `<nav class="tabs">${T.map(([k, i, n]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${icon(i, { frame: false, size: 26, color: tab === k ? 'var(--gold)' : 'var(--muted)' })}</b>${n}</button>`).join('')}</nav>`;
 }
 function hub() {
   const c = me(); if (!c) return select();
+  document.body.dataset.f = c.faction;
   const body = { map: mapView, char: charView, bag: bagView, opt: optView }[tab](c);
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
@@ -99,17 +103,17 @@ const wire = {};
 /* ---- Carte ---- */
 function mapView(c) {
   const errs = Object.keys(c.errors).length;
-  const scriptDone = CHAPTERS.filter(ch => c.script[ch.id]).length;
+  const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
-  if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script><div class="ico km">ក</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
-  if (errs) h += `<button class="card" data-review style="margin-top:8px"><div class="ico">📜</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point(s) à retravailler</div></div></button>`;
+  if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
+  if (errs) h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point(s) à retravailler</div></div></button>`;
   h += `<div class="list" style="margin-top:10px">`;
   D.units.forEach((u, i) => {
     const open = unitUnlocked(c, i), done = unitDone(c, u);
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
-    h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? '✅' : open ? '❗' : '🔒'}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
+    h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">🔒</div><div class="grow"><b>A1-2 · Près de moi</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-3 · Qu'est-ce qu'on mange ?</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -121,7 +125,7 @@ wire.map = c => {
 /* ---- Personnage ---- */
 function charView(c) {
   const k = clsOf(c), st = stats(c), lv = levelOf(c.xp);
-  return `<div class="panel"><div class="row"><div style="font-size:2.6rem">${k.icon}</div><div><h2 style="color:${k.color};margin:0">${esc(c.name)}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
+  return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(c.name)}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
     <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
     <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : à partir du niveau 10.</p></div>
@@ -132,7 +136,7 @@ function charView(c) {
 function carnetHTML(c) {
   const tips = [];
   D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); }));
-  return `<div class="panel"><h3>${c.faction === 'A' ? '🦁 Carnet de l\'Alliance' : '🐺 Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
+  return `<div class="panel"><h3 class="row">${icon(c.faction === 'A' ? 'alliance' : 'horde', { frame: false, size: 26 })} ${c.faction === 'A' ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
 }
 wire.char = () => wireSpeak();
 
@@ -150,7 +154,7 @@ function optView(c) {
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
-  <p class="small muted center">Azeroth Khmer · version 0.1 · audio : ${navigator.onLine ? 'en ligne' : 'hors ligne'}</p>`;
+  <p class="small muted center">Azeroth Khmer · version 0.2<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
 }
 wire.opt = c => {
   $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
@@ -170,10 +174,10 @@ function unitView(id) {
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
     <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
-    <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>📖 Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
-    <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? '✔️' : '❗'}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
-    <h3>Élite</h3><button class="card ${qAll ? '' : 'locked'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">💀</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
-    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">🏰</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
+    <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>${icon('lexicon', { frame: false, size: 18 })} Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
+    <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? ico('done', { color: '#7fd17f' }) : ico('quest', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
+    <h3>Élite</h3><button class="card ${qAll ? '' : 'locked'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: '#e05b4b', bg: '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
+    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { bg: '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $('[data-lex]').onclick = () => {
@@ -190,8 +194,8 @@ function unitView(id) {
 function dungeonView(u) {
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did];
   let prevDone = true;
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><h2>🏰 ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><div class="panel"><p>${esc(d.story)}</p></div>
-  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? '☠️' : open ? '👹' : '🔒'}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><h2 class="row">${icon('dungeon', { frame: false, size: 30 })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><div class="panel"><p>${esc(d.story)}</p></div>
+  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: '#e05b4b', bg: '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
@@ -199,23 +203,38 @@ function dungeonView(u) {
 }
 
 /* ============ Zone d'écriture ============ */
+const chapterDone = (c, chId) => lessonsOf(chId).every(L => c.script[L.id]);
+const glyphBox = (g, size = 44) => `<span class="gi" style="width:${size}px;height:${size}px"><span class="km" style="color:var(--gold);font-size:${size * .5}px;line-height:1">${esc(g)}</span></span>`;
 function scriptView() {
   const c = me();
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
-  <div class="list">${CHAPTERS.map((ch, i) => `<button class="card" data-ch="${i}"><div class="ico km">${ch.icon}</div><div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${c.script[ch.id] ? 'Validé · rejouable' : 'Leçon et épreuve'}</div></div>${starsHTML(c.script[ch.id] || 0)}</button>`).join('')}</div>` + tabsHTML();
+  <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
+  <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
-  $$('[data-ch]').forEach(b => b.onclick = async () => {
-    const ch = CHAPTERS[+b.dataset.ch];
-    const r = await modal(`<h2 class="km-title" style="font-size:2rem">${ch.icon}</h2><h3>${esc(ch.title)}</h3><p>${esc(ch.lesson)}</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer l\'épreuve' }]);
-    if (r !== 1) return;
-    runSession({ title: ch.title, mode: 'script', items: chapterItems(ch.id), onEnd: res => finishScript(ch, res) });
+  $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
+  scrollTo(0, 0);
+}
+function chapterView(chId) {
+  const c = me(), ch = CHAPTERS.find(x => x.id === chId), Ls = lessonsOf(chId);
+  let prev = true;
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Zone d'écriture</button>
+    <div class="row" style="margin:10px 0">${glyphBox(ch.glyph, 56)}<h2 style="margin:0">${esc(ch.title)}</h2></div>
+    <div class="panel"><p>${esc(ch.intro)}</p></div>
+    <div class="list">${Ls.map(L => { const st = c.script[L.id] || 0, open = prev || st; prev = !!st; return `<button class="card ${open ? '' : 'locked'}" data-l="${L.id}" ${open ? '' : 'disabled'}>${st ? ico('done', { color: '#7fd17f' }) : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}<div class="grow"><b class="km-inline">${esc(L.title)}</b><div class="small muted">Découverte puis exercices</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
+    ${Ls.length > 1 ? `<button class="btn ghost block" data-test style="margin-top:14px">Je connais déjà : passer l'épreuve du chapitre</button>` : ''}` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = scriptView;
+  $$('[data-l]').forEach(b => b.onclick = () => { const L = Ls.find(x => x.id === b.dataset.l); runSession({ title: `${ch.title} · ${L.title}`, mode: 'script', items: lessonItems(chId, L.id), onEnd: res => finishScript(chId, [L.id], res, false) }); });
+  $('[data-test]')?.addEventListener('click', async () => {
+    if (await modal(`<h3>Épreuve : ${esc(ch.title)}</h3><p>12 questions, sans cartes de découverte. Avec au moins 2 étoiles, toutes les leçons du chapitre sont validées.</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer' }]) !== 1) return;
+    runSession({ title: `Épreuve · ${ch.title}`, mode: 'script', items: chapterTest(chId), onEnd: res => finishScript(chId, res.stars >= 2 ? Ls.map(L => L.id) : [], res, true) });
   });
   scrollTo(0, 0);
 }
 
 /* ============ Encadrés de race ============ */
-const RACE_HEAD = { A: '🦁 Conseil de Hurlevent · registre poli', H: '🐺 Parler d\'Orgrimmar · registre familier' };
+const RACE_HEAD = { A: icon('human', { frame: false, size: 18, color: '#8fb0ff' }) + ' Conseil de Hurlevent · registre poli', H: icon('orc', { frame: false, size: 18, color: '#ff8f8f' }) + ' Parler d\'Orgrimmar · registre familier' };
 function raceBox(c, tip) {
   if (!tip) return '';
   return `<div class="race-box ${c.faction}"><div class="race-head">${RACE_HEAD[c.faction]}</div><b>${esc(tip.title)}</b>
@@ -241,13 +260,13 @@ function startQuest(u, q) {
 }
 function startElite(u) {
   const c = me(), e = u.elite;
-  modal(`<h2>💀 ${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }]).then(r => {
+  modal(`<div class="center">${icon('elite', { size: 64, color: '#e05b4b', bg: '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }]).then(r => {
     if (r !== 1) return;
     runSession({ title: fac(c, e.name), mode: 'combat', boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
   });
 }
 function startBoss(u, b) {
-  modal(`<h2>👹 ${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }]).then(r => {
+  modal(`<div class="center">${icon('boss', { size: 64, color: '#e05b4b', bg: '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }]).then(r => {
     if (r !== 1) return;
     runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n, b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
@@ -268,17 +287,17 @@ function runSession(cfg) {
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     rage: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
   };
-  const fctx = { translit: c.opts.translit, fac: v => fac(c, v) };
+  const fctx = { translit: c.opts.translit || cfg.mode === 'script', fac: v => fac(c, v) };
   document.body.classList.add('in-run');
 
   const hud = () => {
     if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div><div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
     const ab = k.ability;
     let abBtn = '';
-    if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>⚔️ ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
-    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${k.icon} ${esc(ab.name)} (${R.charges})</button>`;
-    else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : '🌩️ Réincarnation prête'}</span>`;
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small"><b>👹 ${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
+    if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
+    else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: '#e05b4b' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
       ${cfg.boss.mechanic ? `<div class="mech small"><b>${esc(cfg.boss.mechanic.name)}</b> : ${esc(cfg.boss.mechanic.desc)}</div>` : ''}${cfg.boss.mechanic?.id === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
@@ -319,6 +338,7 @@ function runSession(cfg) {
   function answer(ok, info) {
     clearTimeout(R.timer);
     const it = R.q[R.i];
+    if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
     if (info.skipped) { R.skipped++; }
     let crit = false;
     if (ok) {
@@ -342,7 +362,7 @@ function runSession(cfg) {
     const ans = !ok ? answerText(it) : '';
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad');
-    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? 'Coup critique !' : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? 'Coup critique !' : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
     $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
     if (combat) { rehud(); if (ok) floatText(crit ? '−2 💥' : '−1'); }
@@ -397,7 +417,7 @@ async function results({ title, stars, xp, copper, loot = [], msg = '' }) {
     ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
     <button class="btn block" data-ok style="margin-top:12px">Continuer</button></div>`;
   return new Promise(res => $('[data-ok]').onclick = async () => {
-    if (lvUp) { sfx('lvl'); await modal(`<div class="center"><div style="font-size:3rem">✨</div><h2>Niveau ${lvUp} !</h2><p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p></div>`, [{ t: 'En avant !' }]); }
+    if (lvUp) { sfx('lvl'); await modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lvUp} !</h2><p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p></div>`, [{ t: 'En avant !' }]); }
     res();
   });
 }
@@ -428,15 +448,17 @@ async function finishBoss(u, b, res) {
   const d = D.dungeons[did];
   const cleared = d.bosses.every(x => bossDone(c, did, x));
   if (cleared && first) c.dungeonsDone++;
-  await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante arrive dans la prochaine version.` : '' });
+  await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '' });
   dungeonView(u);
 }
-async function finishScript(ch, res) {
-  const c = me(), old = c.script[ch.id] || 0;
-  c.script[ch.id] = Math.max(old, res.stars);
-  const xp = Math.round((old ? 4 : 15) * classBonus(c, res, 'script'));
-  await results({ title: ch.title, stars: res.stars, xp, copper: old ? 5 : 20 * res.stars, msg: old ? '' : 'Chapitre validé.' });
-  scriptView();
+async function finishScript(chId, lessonIds, res, isTest) {
+  const c = me();
+  const fresh = lessonIds.filter(id => !c.script[id]);
+  lessonIds.forEach(id => c.script[id] = Math.max(c.script[id] || 0, res.stars));
+  const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * classBonus(c, res, 'script'));
+  const msg = isTest ? (lessonIds.length ? 'Chapitre validé !' : 'Il faut au moins 2 étoiles pour valider le chapitre. Suis les leçons une par une.') : (fresh.length ? 'Leçon validée.' : '');
+  await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg });
+  chapterView(chId);
 }
 async function finishReview(res) {
   await results({ title: 'Révision', stars: res.stars, xp: 8 * res.stars, copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' });

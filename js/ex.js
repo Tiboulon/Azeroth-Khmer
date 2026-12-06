@@ -1,19 +1,23 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
 import { $, $$, esc, shuffle, normKm, isKm, translit, speak, hasAudio } from './core.js';
+import { icon } from './icons.js';
 
 const KINDS = {
+  card: 'Découverte',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
   p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
   s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe'
 };
 
-// Affiche du texte : khmer en grand, avec translittération si l'option est active
-export function kmHTML(s, ctx) {
+// Affiche du texte khmer, avec sa translittération : celle de l'item si elle existe,
+// sinon la translittération générale quand l'option est active. Jamais sur une phrase mêlée de français.
+export function kmHTML(s, ctx, it, isOpt) {
   if (!isKm(s)) return esc(s);
-  const tr = ctx?.translit ? translit(s) : '';
+  let tr = '';
+  if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? ((ctx?.translit && !/[A-Za-zÀ-ÿ]/.test(s)) ? translit(s) : '');
   return `<span class="km">${esc(s)}</span>${tr ? `<span class="tr">${esc(tr)}</span>` : ''}`;
 }
-const spk = '🔊';
+const spk = icon('speaker', { frame: false, size: 26 });
 
 // Texte à faire entendre après la réponse
 export function sayOf(it) {
@@ -46,6 +50,12 @@ export function renderItem(el, it, ctx) {
 function playBtn(text, voice, big) {
   return `<button class="say ${big ? 'big' : ''}" data-say="${esc(text)}" data-voice="${voice || 'f'}" aria-label="Écouter">${spk}</button>`;
 }
+const playSm = text => `<button class="say sm" data-say="${esc(text)}" aria-label="Écouter">${spk}</button>`;
+// Grande lettre ou syllabe en tête de question
+function bigBlock(it) {
+  if (!it.big) return it.qsay ? `<div class="center">${playBtn(it.qsay)}</div>` : '';
+  return `<div class="bigq"><div class="big-letter km">${esc(it.big)}</div>${it.bigTr ? `<div class="tr big">${esc(it.bigTr)}</div>` : ''}${it.qsay ? playBtn(it.qsay) : ''}</div>`;
+}
 function wireSay(el) {
   $$('[data-say]', el).forEach(b => b.addEventListener('click', () => {
     const ok = speak(b.dataset.say, { voice: b.dataset.voice, slow: b.dataset.slow === '1' });
@@ -69,13 +79,17 @@ const renderers = {
       const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
       top = `<p class="prompt"><span class="km">${q}</span>${it.fr ? `<span class="tr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
     } else {
-      top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
+      top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}${bigBlock(it)}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
     }
     const opts = shuffle(it.opts);
-    el.innerHTML = `<div class="ex">${head}${top}<div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx)}</button>`).join('')}</div></div>`;
+    const sayOpt = o => it.optSay === true ? o : (it.optSay && it.optSay[o]);
+    el.innerHTML = `<div class="ex">${head}${top}<div class="opts">${opts.map(o => {
+      const b = `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
+      return sayOpt(o) ? `<div class="optrow">${playSm(sayOpt(o))}${b}</div>` : b;
+    }).join('')}</div></div>`;
     wireSay(el);
     $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
-    if (it.t === 'l' || it.t === 'dlg') setTimeout(() => speak(it.t === 'l' ? it.say : it.line, { voice: it.v || 'f' }), 250);
+    if (it.t === 'l' || it.t === 'dlg' || it.qsay) setTimeout(() => speak(it.t === 'l' ? it.say : it.t === 'dlg' ? it.line : it.qsay, { voice: it.v || 'f' }), 250);
     let answered = false;
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
       if (answered) return; answered = true;
@@ -87,7 +101,7 @@ const renderers = {
       const wrong = shuffle($$('.opt:not(.gone)', el).filter(x => x.dataset.v !== it.a));
       const k = Math.min(n, wrong.length - 1);
       if (answered || k <= 0) return false;
-      wrong.slice(0, k).forEach(x => x.classList.add('gone'));
+      wrong.slice(0, k).forEach(x => { x.classList.add('gone'); x.closest('.optrow')?.classList.add('gone'); });
       return true;
     };
   },
@@ -95,7 +109,7 @@ const renderers = {
   // Paires
   p(el, it, ctx, api, head) {
     const L = shuffle(it.pairs.map((p, i) => ({ s: p[0], i }))), Rt = shuffle(it.pairs.map((p, i) => ({ s: p[1], i })));
-    el.innerHTML = `<div class="ex">${head}<div class="pairs"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx)}</button>`).join('')}</div></div></div>`;
+    el.innerHTML = `<div class="ex">${head}<div class="pairs"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div></div></div>`;
     let sel = null, left = it.pairs.length, miss = 0;
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
       if (b.disabled) return;
@@ -159,7 +173,7 @@ const renderers = {
   // Tri en catégories
   s(el, it, ctx, api, head) {
     const items = shuffle(it.items.map((x, i) => ({ w: x[0], c: x[1], i })));
-    el.innerHTML = `<div class="ex">${head}<p class="prompt small muted">Touche un mot, puis sa catégorie.</p><div class="tiles" data-bank>${items.map(x => `<button class="tile" data-i="${x.i}">${kmHTML(x.w, ctx)}</button>`).join('')}</div><div class="cats">${it.cats.map((c, k) => `<div class="cat" data-c="${k}"><h4>${esc(c)}</h4><div class="row wrap" data-in></div></div>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="ex">${head}<p class="prompt small muted">Touche un mot, puis sa catégorie.</p><div class="tiles" data-bank>${items.map(x => `<button class="tile" data-i="${x.i}">${kmHTML(x.w, ctx, it)}</button>`).join('')}</div><div class="cats">${it.cats.map((c, k) => `<div class="cat" data-c="${k}"><h4>${esc(c)}</h4><div class="row wrap" data-in></div></div>`).join('')}</div></div>`;
     let sel = null, left = items.length, miss = 0;
     $$('[data-i]', el).forEach(b => b.onclick = () => { $$('[data-i]', el).forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); });
     $$('.cat', el).forEach(c => c.onclick = () => {
@@ -186,12 +200,24 @@ const renderers = {
     });
   },
 
+  // Carte de découverte (non notée)
+  card(el, it, ctx, api) {
+    el.innerHTML = `<div class="ex disc"><div class="kind">Découverte</div><div class="big-letter km">${esc(it.big)}</div>${it.bigTr ? `<div class="tr big center">${esc(it.bigTr)}</div>` : ''}${it.say ? `<div class="center">${playBtn(it.say)}</div>` : ''}
+      <p class="center small" style="color:var(--gold)">${esc(it.title || '')}</p>
+      <div class="list">${(it.lines || []).map(l => `<div class="item"><div class="row">${playSm(l.km)}<div>${l.emo ? `<span style="font-size:1.5rem">${l.emo}</span> ` : ''}<span class="km">${esc(l.km)}</span><span class="tr">${esc(l.tr || '')}</span></div></div><span class="small muted" style="text-align:right">${esc(l.fr || '')}</span></div>`).join('')}</div>
+      ${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}<button class="btn block" data-gotit style="margin-top:12px">J'ai compris</button></div>`;
+    wireSay(el);
+    if (it.say) setTimeout(() => speak(it.say), 250);
+    $('[data-gotit]', el).onclick = () => ctx.done(true, { silent: true, skipped: true });
+  },
+
   // Assemblage de syllabe (zone d'écriture)
   sy(el, it, ctx, api, head) {
     const parts = shuffle([...it.parts.map((p, k) => ({ v: p, k })), ...(it.extra || []).map((p, k) => ({ v: p, k: 100 + k }))]);
     const show = v => /^[ា-៓]/.test(v) ? '◌' + v : v;
     let ans = [];
-    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.fr)} ${it.emoji || ''}</p><div class="syl" data-syl></div><div class="tiles" style="border-style:solid">${parts.map(p => `<button class="tile km" data-k="${p.k}" data-v="${esc(p.v)}">${esc(show(p.v))}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-undo>Effacer</button><button class="btn grow" data-check disabled>Vérifier</button></div></div>`;
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${it.emoji ? `<span style="font-size:1.8rem">${it.emoji}</span> ` : ''}${esc(it.fr)} ${it.say ? playSm(it.say) : ''}</p><div class="syl km" data-syl></div><div class="tiles" style="border-style:solid">${parts.map(p => `<button class="tile" data-k="${p.k}" data-v="${esc(p.v)}"><span class="km">${esc(show(p.v))}</span>${it.labels?.[p.v] ? `<span class="tr">${esc(it.labels[p.v])}</span>` : ''}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-undo>Effacer</button><button class="btn grow" data-check disabled>Vérifier</button></div></div>`;
+    wireSay(el); if (it.say) setTimeout(() => speak(it.say), 250);
     const syl = $('[data-syl]', el), chk = $('[data-check]', el);
     const draw = () => { syl.textContent = ans.map(a => a.v).join(''); $$('[data-k]', el).forEach(b => b.classList.toggle('used', ans.some(a => a.k === +b.dataset.k))); chk.disabled = !ans.length; };
     $$('[data-k]', el).forEach(b => b.onclick = () => { ans.push({ k: +b.dataset.k, v: b.dataset.v }); draw(); });

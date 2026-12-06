@@ -2,7 +2,7 @@
 import { pick } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
-export const UNIT_IDS = ['a1-00', 'a1-01'];
+export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02'];
 
 export async function loadData() {
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });

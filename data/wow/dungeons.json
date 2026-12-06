@@ -188,5 +188,100 @@
     ]
    }
   ]
+ },
+ "wc": {
+  "name": "Cavernes des Lamentations",
+  "where": "Les Tarides",
+  "story": "Sous les Tarides, l'archidruide Naralex est prisonnier d'un cauchemar. Ses disciples, les druides du Croc, sont devenus fous. Comme une famille qui se déchire, chacun d'eux garde une partie de ce que tu as appris dans l'unité « Près de moi ».",
+  "bosses": [
+   {
+    "id": "anacondra",
+    "name": "Dame Anacondra",
+    "skill": "Lexique",
+    "story": "La druidesse du Croc récite la liste de ses proches. Retrouve chacun d'eux.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "belt_of_the_fang",
+     "serpents_shoulders",
+     "snake_eye_kaleidoscope"
+    ]
+   },
+   {
+    "id": "pythas",
+    "name": "Seigneur Pythas",
+    "skill": "Grammaire",
+    "story": "Pythas tord les phrases comme il tord les lianes : មិន…ទេ, ជា, នៅ, របស់.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Morsure de vipère",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "stinging_viper",
+     "armor_of_the_fang",
+     "slither_cord"
+    ]
+   },
+   {
+    "id": "cobrahn",
+    "name": "Seigneur Cobrahn",
+    "skill": "Compréhension orale",
+    "story": "Cobrahn siffle ses goûts et ses dégoûts dans l'ombre. Tends l'oreille.",
+    "pool": [
+     "q5",
+     "q2"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Venin",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "cobrahns_grasp",
+     "leggings_of_the_fang",
+     "robe_of_the_moccasin"
+    ]
+   },
+   {
+    "id": "mutanus",
+    "name": "Mutanus le Dévoreur",
+    "skill": "Bilan de l'unité",
+    "story": "Le murloc géant surgit du cauchemar de Naralex. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Terreur nocturne",
+     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+    },
+    "loot": [
+     "slime_encrusted_pads",
+     "mutant_scale_breastplate",
+     "deep_fathom_ring"
+    ]
+   }
+  ]
  }
 }
