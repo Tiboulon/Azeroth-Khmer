@@ -787,7 +787,7 @@ function startBoss(u, b) {
 function review() {
   const c = me();
   const all = [];
-  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); }));
+  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
   runSession({ title: 'Révision', mode: 'review', items: shuffle(all).slice(0, 12), onEnd: res => finishReview(res) });
 }
