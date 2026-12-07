@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
@@ -778,6 +778,8 @@ function startElite(u) {
     runSession({ title: fac(c, e.name), mode: 'combat', boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
   });
 }
+// accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
+window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 function startBoss(u, b) {
   modal(`<div class="center">${icon('boss', { size: 64, color: '#e05b4b', bg: '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }]).then(r => {
     if (r !== 1) return;
@@ -795,12 +797,31 @@ function review() {
 /* ============ Session : quête ou combat ============ */
 function runSession(cfg) {
   const c = me(), k = clsOf(c), combat = cfg.mode === 'combat';
+  // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
+  const M = combat ? cfg.boss.mechanic || null : null, mid = M?.id;
+  const trOn = c.opts.translit && !M?.noTranslit;
   const R = {
-    q: cfg.items.map(it => heroize(it, c.faction)).map(it => c.opts.translit ? easyItem(it) : it), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
+    q: cfg.items.map(it => heroize(it, c.faction)).map(it => trOn ? easyItem(it) : it), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
-    seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
+    seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null,
+    errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: []
   };
-  const fctx = { translit: c.opts.translit || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
+  if (M?.extra) { R.bossHP += M.extra; R.bossMax += M.extra; }
+  const fctx = { translit: trOn || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
+  const later = (f, ms) => R.tm.push(setTimeout(f, ms));
+  const every = (f, ms) => R.tm.push(setInterval(f, ms));
+  const stopAll = () => { clearTimeout(R.timer); R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
+  // dégâts subis pendant la question (poison, gaz, noyade…) : la mort peut tomber avant la réponse
+  const bleed = (n, label) => { if (R.dead) return; hurt(n, true); if (label) floatText(label); rehud(); if (R.hp <= 0) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } };
+  const mechStatus = () => {
+    if (mid === 'deathword') return ` · 💀 ${R.errs} / ${M.max}`;
+    if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${R.stacks * M.n} PV par question)`;
+    if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${M.steps[Math.min(R.chain, M.steps.length - 1)]}`;
+    if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${20 + M.step * R.errs}`;
+    if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) return ' · 😡 ENRAGÉ';
+    if (mid === 'nova' && M.half && R.bossHP <= R.bossMax / 2) return ` · ${M.half} s par question !`;
+    return '';
+  };
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
   document.body.classList.add('in-run');
 
@@ -812,24 +833,56 @@ function runSession(cfg) {
     else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${icon('energy', { frame: false, size: 16, color: k.color })} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
     else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
     else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
-    if ((c.bag?.potion || 0) > 0 && !R.potUsed) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
+    if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: '#e05b4b' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
-      ${cfg.boss.mechanic ? `<div class="mech small"><b>${esc(cfg.boss.mechanic.name)}</b> : ${esc(cfg.boss.mechanic.desc)}</div>` : ''}${cfg.boss.mechanic?.id === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(M.desc)}<b>${esc(mechStatus())}</b></div>` : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   const show = () => {
-    clearTimeout(R.timer);
+    stopAll();
+    if (R.dead) return;
     const it = R.q[R.i]; window.__azkItem = it;
-    if (combat && cfg.boss.mechanic?.id === 'poison' && R.i > 0) { R.hp = Math.max(0, R.hp - 3); if (R.hp <= 0) return death(); }
+    if (R.i > 0) {
+      if (mid === 'poison') { R.hp = Math.max(0, R.hp - M.n); if (R.hp <= 0) return death(); }
+      if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - M.n * R.stacks); if (R.hp <= 0) return death(); }
+      if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - M.dmg); later(() => floatText(`⚡ Surcharge ! −${M.dmg}`), 50); if (R.hp <= 0) return death(); }
+    }
+    R.flag = mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
     R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
     $('[data-quit]').onclick = quit;
     $('[data-ab]')?.addEventListener('click', useAbility);
     $('[data-pot]')?.addEventListener('click', drink);
-    if (combat && cfg.boss.mechanic?.id === 'nova') {
-      const bar = $('[data-timer]'); const T = (cfg.boss.mechanic.seconds || 15) * 1000, t0 = Date.now();
-      const tick = () => { const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: 'Temps écoulé : la Nova de feu t\'a touché.' }); } else R.timer = setTimeout(tick, 100); };
+    const ex = $('#ex');
+    if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${M.dmg} PV</div>`); }
+    if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${M.bomb.dmg} PV si tu te trompes</div>`); }
+    if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
+    if (mid === 'net') {
+      let taps = M.taps; ex.style.position = 'relative';
+      ex.insertAdjacentHTML('beforeend', `<button class="netov" data-net>🕸️ Filet naga !<br><small>Tape ${taps} fois pour te dégager</small></button>`);
+      const nb = $('[data-net]', ex); nb.onclick = () => { taps--; sfx('hit'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
+    }
+    if (mid === 'shuffle') later(() => { if (!$('#ex')) return; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); }); ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
+    if (mid === 'gas') every(() => bleed(M.perSec), 1000);
+    if (mid === 'sleep') later(() => { floatText('💤 Tu t\'endors…'); bleed(M.dmg); }, M.after * 1000);
+    if (mid === 'whisper' && (it.t === 'l' || it.t === 'dlg')) {
+      ex.classList.add('whisper');
+      $$('[data-slow]', ex).forEach(b => b.remove()); $('[data-tr]', ex)?.parentElement.remove();
+      if (hasAudio(it.t === 'l' ? it.say : it.line)) $$('.bubble .km, .bubble .tr', ex).forEach(x => x.remove());
+      let rep = M.replays; $$('[data-say]', ex).forEach(b => b.addEventListener('click', () => { if (--rep < 0) { b.disabled = true; toast('Le murmure s\'est tu : plus de réécoute.'); } }, true));
+    }
+    if (mid === 'nova') {
+      let sec = M.seconds || 15;
+      if (M.alt && R.i % 2 === 1) sec = M.alt;
+      if (M.half && R.bossHP <= R.bossMax / 2) sec = M.half;
+      if (R.flag === 'bomb') sec = M.bomb.seconds;
+      if (R.shrink) { sec = Math.max(5, sec - R.shrink); R.shrink = 0; }
+      const bar = $('[data-timer]'), T = sec * 1000, t0 = Date.now();
+      ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ ${sec} s</div>`);
+      if (M.fade) later(() => $('#ex')?.classList.add('faded'), M.fade * 1000);
+      if (M.drown) every(() => bleed(M.drown), 1000);
+      const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: `Temps écoulé : ${M.name} t'a touché.` }); } else R.timer = setTimeout(tick, 100); };
       tick();
     }
     scrollTo(0, 0);
@@ -860,8 +913,11 @@ function runSession(cfg) {
   async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }]) === 1) leave(); }
 
   function answer(ok, info) {
-    clearTimeout(R.timer);
+    stopAll();
+    if (R.dead) return;
+    $('#ex')?.classList.remove('faded', 'rooted');
     const it = R.q[R.i];
+    R.last.push(ok || !!info.silent);
     if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
@@ -869,6 +925,8 @@ function runSession(cfg) {
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
+      if (mid === 'chain') R.chain = 0;
+      if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${M.n}`), 80); }
       if (combat) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
         R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1));
@@ -880,7 +938,23 @@ function runSession(cfg) {
       R.combo = 0; R.missed.add(it.key); sfx('ko');
       if (it.key && !it.key.startsWith('script.')) c.errors[it.key] = 2;
       // pas de seconde chance dans la même série : la question ratée part dans la révision
-      if (combat) { hurt(cfg.boss.mechanic?.id === 'weakness' ? 40 : 20); }
+      if (combat) {
+        R.errs++;
+        let dmg = 20, tag = '';
+        if (mid === 'weakness') dmg *= M.mult || 2;
+        if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) { dmg *= 2; tag = '😡'; }
+        if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
+        if (mid === 'frenzy') { dmg = 20 + M.step * (R.errs - 1); tag = '🐺'; }
+        if (mid === 'stackpoison') { R.stacks++; tag = '🐍'; }
+        if (R.flag === 'molten') { dmg = M.dmg; tag = '🔥'; }
+        if (R.flag === 'bomb') { dmg = M.bomb.dmg; tag = '💣'; }
+        if (mid === 'nova' && M.critEvery && R.errs % M.critEvery === 0) { dmg *= 3; tag = '🗡️ Critique !'; }
+        if (mid === 'nova' && M.healOnErr) { R.bossHP = Math.min(R.bossMax, R.bossHP + M.healOnErr); tag = '🩸 Le boss se soigne'; }
+        if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
+        hurt(dmg);
+        if (tag) later(() => floatText(`${tag} −${dmg}`), 80);
+        if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
+      }
       $('#ex .ex')?.classList.add('shake');
     }
     const say = sayOf(it);
@@ -906,14 +980,14 @@ function runSession(cfg) {
   function refill() { const missed = cfg.items.filter(x => R.missed.has(x.key)); R.q.push(...(missed.length ? missed : cfg.items).slice(0, R.bossHP)); show(); }
 
   async function death() {
-    if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }
+    if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.dead = false; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>`, [{ t: 'Libérer l\'esprit' }]);
     saveLocal(); leave(false);
   }
 
   function end(win) {
-    clearTimeout(R.timer);
+    stopAll();
     const counted = R.seen.size - R.skipAudio;
     const pct = counted > 0 ? R.first / counted : 1;
     const st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
@@ -921,7 +995,7 @@ function runSession(cfg) {
     document.body.classList.remove('in-run');
     cfg.onEnd({ win, stars: st, pct, combo: R.bestCombo, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length });
   }
-  function leave() { clearTimeout(R.timer); $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); tab = 'map'; hub(); }
+  function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); tab = 'map'; hub(); }
 
   show();
 }
