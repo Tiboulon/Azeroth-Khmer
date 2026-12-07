@@ -441,13 +441,13 @@
         },
         {
           "t": "c",
-          "q": "Le chauffeur de tuk-tuk est un peu plus âgé que toi. Tu l'appelles :",
+          "q": "Tu veux héler un chauffeur de tuk-tuk que tu ne connais pas encore. L'usage est de l'appeler :",
           "opts": [
-            "បង",
+            "ពូ",
             "អូន",
             "យាយ"
           ],
-          "a": "បង"
+          "a": "ពូ"
         },
         {
           "t": "c",
