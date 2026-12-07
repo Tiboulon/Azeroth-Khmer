@@ -250,7 +250,7 @@ function cityView(c) {
     <div class="small muted">${c.pvp.honor} points d'honneur${next ? ` · prochain rang : ${esc(next[c.faction])} (${next.honor})` : ' · rang suprême atteint'}</div></div></div>
     ${next ? `<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100, (c.pvp.honor - prev) / (next.honor - prev) * 100)}%"></i></div>` : ''}${gate ? `<p class="small" style="color:var(--gold)">${gate}</p>` : ''}
     <div class="item" style="margin-top:10px"><span class="row" style="gap:8px">${icon('token', { frame: false, size: 22, color: '#ffd24a' })}<b>Jetons de bataille</b></span><span>${c.pvp.tokens} / ${P.tokenCap}</span></div>
-    <p class="small muted">Une bataille coûte un jeton. Les jetons se gagnent en apprenant : quête terminée ou rejouée avec 2 étoiles, élite, boss, leçon d'écriture, révision. Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
+    <p class="small muted">Une bataille coûte un jeton. À partir du niveau 10, les jetons se gagnent en apprenant : quête terminée ou rejouée avec 2 étoiles, élite, boss, leçon d'écriture, révision. Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
     <details><summary class="small">Les 14 rangs</summary><div class="list small">${P.ranks.map((R, i) => `<div class="item ${i < r ? '' : 'muted'}"><span>${i + 1}. ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div></details></div>
   <h3>${icon('pvp', { frame: false, size: 22 })} Maître de guerre</h3><div class="list">`;
   P.bgs.forEach(b => {

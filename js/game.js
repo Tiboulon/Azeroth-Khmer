@@ -201,6 +201,8 @@ export function heroize(it, f) {
 // Les jetons ne viennent que de l'apprentissage ; une bataille en coûte un.
 export function giveTokens(c, n) {
   if (!D.pvp || n <= 0) return 0;
+  // pas de jetons avant le niveau du premier champ de bataille : ils s'accumuleraient pour rien
+  if (levelOf(c.xp).level < Math.min(...D.pvp.bgs.map(b => b.lvl))) return 0;
   const before = c.pvp.tokens;
   c.pvp.tokens = Math.min(D.pvp.tokenCap, c.pvp.tokens + n);
   return c.pvp.tokens - before;
