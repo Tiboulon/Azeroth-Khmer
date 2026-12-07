@@ -204,7 +204,11 @@ wire.char = () => wireSpeak();
 /* ---- Sac ---- */
 const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
 function bagView(c) {
-  const inv = [...new Set(c.inv)];
+  // tri : par emplacement (ordre de la fiche du héros), l'objet équipé d'abord, puis par qualité et par puissance
+  const slotIdx = k => { const i = D.classes.slots.indexOf(item(k)?.slot); return i < 0 ? 99 : i; };
+  const inv = [...new Set(c.inv)].filter(k => item(k)).sort((a, b) => slotIdx(a) - slotIdx(b)
+    || (c.eq[item(b).slot] === b) - (c.eq[item(a).slot] === a)
+    || item(b).q - item(a).q || score(c, b) - score(c, a) || item(a).name.localeCompare(item(b).name, 'fr'));
   const cons = (D.pvp?.shop || []).filter(x => c.bag[x.id] > 0);
   return `<h2>Sac</h2>${cons.length ? `<div class="panel"><h3>Consommables</h3><div class="list">${cons.map(x => `<div class="item"><span class="row" style="gap:8px">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<b>${esc(x.name)}</b></span><span>× ${c.bag[x.id]}</span></div>`).join('')}</div></div>` : ''}
   <p class="small muted">Touche un objet pour l'équiper.</p><div class="list">${inv.length ? inv.map(k => { const it = item(k); if (!it) return ''; const on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">${it.slot} · ${statLine(c, k)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : ''}</button>`; }).join('') : '<p class="muted">Ton sac est vide.</p>'}</div>`;
