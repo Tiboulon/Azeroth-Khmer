@@ -34,7 +34,8 @@
     "mechanic": {
      "id": "weakness",
      "name": "Malédiction de faiblesse",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Chaque erreur coûte le double de points de vie.",
+     "mult": 2
     },
     "loot": [
      "robe_of_evocation",
@@ -59,7 +60,8 @@
     "mechanic": {
      "id": "poison",
      "name": "Poison",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Tu perds 3 points de vie à chaque question.",
+     "n": 3
     },
     "loot": [
      "searing_dagger",
@@ -129,9 +131,9 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "enrage",
      "name": "Rage du fond",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "À la moitié du combat, le boss enrage : tes erreurs coûtent alors le double."
     },
     "loot": [
      "kams_walking_stick",
@@ -154,9 +156,14 @@
      "dlg"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "chain",
      "name": "Chaîne de foudre",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+     "steps": [
+      20,
+      35,
+      50
+     ]
     },
     "loot": [
      "hamhocks_cleaver",
@@ -180,8 +187,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Évasion",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, mais une question sur deux ne t'en laisse que 10.",
+     "seconds": 15,
+     "alt": 10
     },
     "loot": [
      "debt_collector",
@@ -224,9 +232,10 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "stackpoison",
      "name": "Morsure de vipère",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Chaque erreur ajoute un poison qui se cumule : −2 PV par question et par morsure.",
+     "n": 2
     },
     "loot": [
      "stinging_viper",
@@ -250,9 +259,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "root",
      "name": "Venin",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Paralysie : les réponses sont bloquées pendant 2 secondes au début de chaque question.",
+     "sec": 2
     },
     "loot": [
      "cobrahns_grasp",
@@ -276,8 +286,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Terreur nocturne",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, et la question s'efface au bout de 4 secondes : mémorise-la !",
+     "seconds": 15,
+     "fade": 4
     },
     "loot": [
      "slime_encrusted_pads",
@@ -321,9 +332,11 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "molten",
      "name": "Métal en fusion",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Une question sur trois est en fusion (encadrée en rouge) : une erreur dessus coûte 60 PV.",
+     "every": 3,
+     "dmg": 60
     },
     "loot": [
      "lavishly_jeweled_ring",
@@ -348,9 +361,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "shuffle",
      "name": "Ragoût avarié",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Nausée : les réponses changent de place une fois pendant la question.",
+     "after": 2.5
     },
     "loot": [
      "cookies_stirring_rod",
@@ -374,8 +388,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Lames de la Confrérie",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, et une erreur sur deux est un coup critique qui coûte le triple.",
+     "seconds": 15,
+     "critEvery": 2
     },
     "loot": [
      "cape_of_the_brotherhood",
@@ -420,9 +435,10 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "deathword",
      "name": "Parole de mort",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "3 erreurs et tu meurs, quelle que soit ta vie.",
+     "max": 3
     },
     "loot": [
      "death_speaker_scepter",
@@ -447,9 +463,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "thorns",
      "name": "Épines empoisonnées",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Frapper fait mal : chaque bonne réponse te coûte 2 PV.",
+     "n": 2
     },
     "loot": [
      "corpsemaker",
@@ -473,8 +490,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de ronces",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, et chaque erreur retire 3 secondes au chrono suivant.",
+     "seconds": 15,
+     "shrink": 3
     },
     "loot": [
      "agamaggans_clutch",
@@ -517,9 +535,10 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "armor",
      "name": "Os d'acier",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Armure : le boss encaisse 4 coups de plus avant de tomber.",
+     "extra": 4
     },
     "loot": [
      "smgy_7688",
@@ -544,9 +563,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "whisper",
      "name": "Murmure du tombeau",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "En écoute, aucun texte affiché, pas de version lente, et une seule réécoute.",
+     "replays": 1
     },
     "loot": [
      "smgy_7709",
@@ -570,8 +590,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de sang",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, et chaque erreur soigne le boss d'un coup.",
+     "seconds": 15,
+     "healOnErr": 1
     },
     "loot": [
      "smgy_7685",
@@ -614,9 +635,11 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "surge",
      "name": "Surcharge",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Toutes les 3 questions, une décharge te coûte 25 PV… sauf si tes 3 dernières réponses étaient justes.",
+     "every": 3,
+     "dmg": 25
     },
     "loot": [
      "gnomer_9446",
@@ -641,9 +664,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "gas",
      "name": "Fuite de gaz",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Pas de limite de temps, mais tu perds 1 PV par seconde de réflexion.",
+     "perSec": 1
     },
     "loot": [
      "gnomer_9449",
@@ -667,8 +691,13 @@
     "mechanic": {
      "id": "nova",
      "name": "Bombe à retardement",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question. Toutes les 4 questions, une bombe : 8 secondes seulement, et 50 PV si tu te trompes.",
+     "seconds": 15,
+     "bomb": {
+      "every": 4,
+      "seconds": 8,
+      "dmg": 50
+     }
     },
     "loot": [
      "gnomer_9458",
@@ -712,9 +741,10 @@
     ],
     "n": 8,
     "mechanic": {
-     "id": "weakness",
+     "id": "net",
      "name": "Filet naga",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "Un filet couvre chaque question : tape-le 3 fois pour te dégager avant de répondre.",
+     "taps": 3
     },
     "loot": [
      "bfd_888",
@@ -739,9 +769,11 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "sleep",
      "name": "Sommeil",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Si tu réfléchis plus de 8 secondes, tu t'endors et perds 15 PV.",
+     "after": 8,
+     "dmg": 15
     },
     "loot": [
      "bfd_1155",
@@ -765,8 +797,10 @@
     "mechanic": {
      "id": "nova",
      "name": "Souffle des abysses",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question, et tu te noies : −1 PV par seconde écoulée. Potion interdite.",
+     "seconds": 15,
+     "drown": 1,
+     "noPotion": true
     },
     "loot": [
      "bfd_6911",
@@ -811,7 +845,9 @@
     "mechanic": {
      "id": "weakness",
      "name": "Malédiction du baron",
-     "desc": "Chaque erreur coûte le double de points de vie."
+     "desc": "La translittération est coupée pendant le combat, et chaque erreur coûte le double.",
+     "mult": 2,
+     "noTranslit": true
     },
     "loot": [
      "sfk_6321",
@@ -836,9 +872,10 @@
      "d"
     ],
     "mechanic": {
-     "id": "poison",
+     "id": "frenzy",
      "name": "Morsure de worgen",
-     "desc": "Tu perds 3 points de vie à chaque question."
+     "desc": "Frénésie : chaque erreur rend la morsure suivante plus forte (20, 30, 40 PV…).",
+     "step": 10
     },
     "loot": [
      "sfk_6340",
@@ -862,8 +899,9 @@
     "mechanic": {
      "id": "nova",
      "name": "Malédiction d'Arugal",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
-     "seconds": 15
+     "desc": "15 secondes par question… puis seulement 10 quand le boss passe sous la moitié de sa vie.",
+     "seconds": 15,
+     "half": 10
     },
     "loot": [
      "sfk_6324",

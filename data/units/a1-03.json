@@ -483,7 +483,7 @@
         {
           "t": "l",
           "say": "ខ្ញុំចង់ទិញអង្ករប្រាំគីឡូ",
-          "q": "Qu'est-ce qu'il achète ?",
+          "q": "Qu'est-ce que la personne achète ?",
           "opts": [
             "cinq kilos de riz",
             "cinq mangues",
@@ -1130,7 +1130,7 @@
         {
           "t": "l",
           "say": "ពេលព្រឹក ខ្ញុំផឹកកាហ្វេ",
-          "q": "Que boit-il le matin ?",
+          "q": "Que boit la personne le matin ?",
           "opts": [
             "du café",
             "du thé",
@@ -1141,7 +1141,7 @@
         {
           "t": "l",
           "say": "ខ្ញុំស្រេកទឹក សុំទឹកមួយកែវ",
-          "q": "Que veut-il ?",
+          "q": "Que veut la personne ?",
           "opts": [
             "un verre d'eau",
             "un café",
@@ -1718,20 +1718,20 @@
               "Ce plat est exceptionnel"
             ],
             [
-              "ដៃឆ្ងាញ់",
-              "Il a de l'or dans les mains (« main délicieuse »)"
+              "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់",
+              "Vous cuisinez vraiment bien"
             ]
           ],
-          "note": "ដៃឆ្ងាញ់ (« la main délicieuse ») est le plus beau compliment pour quelqu'un qui cuisine bien.",
+          "note": "Pour complimenter la personne et pas seulement le plat : ធ្វើម្ហូប = cuisiner (« faire les plats »), ឆ្ងាញ់ណាស់ = très bon. អ្នក reste poli avec quelqu'un qu'on connaît peu.",
           "item": {
             "t": "c",
             "q": "Tu complimentes la cuisinière sur son talent :",
             "opts": [
-              "ដៃឆ្ងាញ់",
+              "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់",
               "ឆ្ងាញ់ស្លាប់!",
               "ហឹរឆេះមាត់!"
             ],
-            "a": "ដៃឆ្ងាញ់"
+            "a": "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់"
           }
         },
         "H": {
