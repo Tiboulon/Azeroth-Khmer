@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer } from './game.js';
 import { heroUnit, squads, fight, honorFor } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
@@ -213,11 +213,11 @@ function bagView(c) {
   const order = (a, b) => (c.eq[item(b).slot] === b) - (c.eq[item(a).slot] === a) || item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
   const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))];
   const cons = (D.pvp?.shop || []).filter(x => c.bag[x.id] > 0);
-  const sections = slots.map(sl => { const ks = inv.filter(k => item(k).slot === sl).sort(order); return ks.length ? `<h3 class="slot-h">${esc(sl[0].toUpperCase() + sl.slice(1))}</h3><div class="list">${ks.map(k => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : ''}</button>`; }).join('')}</div>` : ''; }).join('');
+  const sections = slots.map(sl => { const ks = inv.filter(k => item(k).slot === sl).sort(order); return ks.length ? `<h3 class="slot-h">${esc(sl[0].toUpperCase() + sl.slice(1))}</h3><div class="list">${ks.map(k => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : (() => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; })()}</button>`; }).join('')}</div>` : ''; }).join('');
   return `<h2>Sac</h2>${cons.length ? `<div class="panel"><h3>Consommables</h3><div class="list">${cons.map(x => `<div class="item"><span class="row" style="gap:8px">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<b>${esc(x.name)}</b></span><span>× ${c.bag[x.id]}</span></div>`).join('')}</div></div>` : ''}
   <p class="small muted">Touche un objet pour l'équiper.</p>${sections || '<p class="muted">Ton sac est vide.</p>'}`;
 }
-wire.bag = c => $$('[data-eq]').forEach(b => b.onclick = () => { const it = item(b.dataset.eq); c.eq[it.slot] = b.dataset.eq; saveLocal(); hub(); });
+wire.bag = c => $$('[data-eq]').forEach(b => b.onclick = () => { const k = b.dataset.eq, it = item(k); c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); hub(); });
 
 /* ---- Options ---- */
 function optView(c) {
@@ -241,6 +241,85 @@ wire.opt = c => {
   $('[data-studio]').onclick = studioView;
   $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
 };
+
+/* ---- Caserne : recrues, escouade et équipement des recrues ---- */
+const CLS_COLOR = { warrior: '#c79c6e', rogue: '#fff569', mage: '#69ccf0', warlock: '#9482c9', hunter: '#abd473', shaman: '#0070de', paladin: '#f58cba', priest: '#ffffff', druid: '#ff7d0a' };
+const QCOL = { 2: 'var(--q2)', 3: 'var(--q3)', 4: 'var(--q4)' };
+function recruitLine(r) {
+  const { K, S, RA } = recruitInfo(r), R = D.recruits;
+  return `<b style="color:${QCOL[r.q]}">${esc(r.name)}</b> <span class="small muted">${esc(R.quality[r.q].name)}</span><div class="small"><span style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span> <span class="muted">· ${esc(R.roles[S.role])} · ${esc(r.sex === 'f' ? RA.nameF || RA.name : RA.name)}</span></div>`;
+}
+const roleIco = (r, o = {}) => { const { S } = recruitInfo(r); return ico({ tank: 'tank', heal: 'heal', dps: 'dps', control: 'control', support: 'support' }[S.role], { color: CLS_COLOR[r.cls], ...o }); };
+function barracksRecruitsHTML(c) {
+  const R = D.recruits, max = rosterMax(c);
+  if (!c.board || c.board.lvl < levelOf(c.xp).level) { newBoard(c); saveLocal(); } // nouveau tirage gratuit à chaque niveau gagné
+  const party = c.party.map(id => c.recruits.find(r => r.id === id)).filter(Boolean);
+  const bgAllies = D.pvp.bgs[0].allies[c.faction];
+  let h = `<div class="panel"><h3>${icon('recruit', { frame: false, size: 22 })} Ton escouade de champ de bataille</h3><p class="small muted">Ton héros et deux compagnons. Une place vide est tenue par un allié du champ de bataille.</p><div class="list">`;
+  for (let i = 0; i < 2; i++) {
+    const r = party[i];
+    h += r ? `<button class="card" data-rview="${r.id}"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}</div></button>`
+      : `<div class="card locked"><div class="ico">${ico('char', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(bgAllies[i]?.[0] || 'Allié')}</b><div class="small muted">Allié par défaut · choisis une recrue ci-dessous</div></div></div>`;
+  }
+  h += `</div></div><div class="panel"><h3>Tes recrues (${c.recruits.length}/${max})</h3>`;
+  h += c.recruits.length ? `<div class="list">${c.recruits.map(r => { const on = c.party.includes(r.id); return `<div class="card"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}<div class="small muted">${Object.keys(r.eq).length} objet(s) porté(s)</div></div><div class="col-btn"><button class="btn small ${on ? '' : 'ghost'}" data-party="${r.id}">${on ? 'Dans l\'escouade' : 'Prendre'}</button><button class="btn ghost small" data-rview="${r.id}">Équiper</button></div></div>`; }).join('')}</div>` : '<p class="muted small">Aucune recrue pour l\'instant.</p>';
+  h += `<p class="small muted">Améliore la Caserne pour accueillir plus de recrues (${R.roster.join(' / ')}).</p></div>`;
+  h += `<div class="panel"><h3>Tableau de recrutement</h3><p class="small muted">${c.board.items.length} candidat(s). Plus ton niveau monte, plus il y en a, et plus les vétérans et les champions sont fréquents. Nouveau tirage gratuit à chaque niveau gagné.</p><div class="list">`;
+  c.board.items.forEach((r, i) => {
+    const { S } = recruitInfo(r), price = R.quality[r.q].price;
+    h += `<div class="card cand"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}<div class="small" style="margin-top:4px">Origine : ${esc(r.origin)}</div><div class="small muted">${esc(S.desc)}</div><div class="small">${money(price)}</div></div><button class="btn small" data-hire="${i}" ${c.copper >= price && c.recruits.length < max ? '' : 'disabled'}>Recruter</button></div>`;
+  });
+  h += `</div><button class="btn ghost block" data-reroll style="margin-top:8px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button></div>`;
+  return h;
+}
+function wireRecruits(c) {
+  $$('[data-party]').forEach(b => b.onclick = () => {
+    const id = b.dataset.party;
+    if (c.party.includes(id)) c.party = c.party.filter(x => x !== id);
+    else { c.party.push(id); if (c.party.length > 2) c.party.shift(); }
+    saveLocal(); rerender();
+  });
+  $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview));
+  $$('[data-hire]').forEach(b => b.onclick = async () => {
+    const r = c.board.items[+b.dataset.hire], price = D.recruits.quality[r.q].price;
+    if (c.copper < price || c.recruits.length >= rosterMax(c)) return;
+    c.copper -= price; c.recruits.push(r); c.board.items.splice(+b.dataset.hire, 1);
+    if (c.party.length < 2) c.party.push(r.id);
+    saveLocal(); sfx('loot');
+    const { K, S } = recruitInfo(r);
+    await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2>${esc(r.name)} te rejoint !</h2><p>${esc(K.name)} · ${esc(S.name)}</p><p class="small muted">${esc(S.desc)}</p></div>`, [{ t: 'Bienvenue !' }]);
+    rerender();
+  });
+  $('[data-reroll]')?.addEventListener('click', () => { if ((c.mats.scroll || 0) < D.recruits.refresh.scroll) return; c.mats.scroll -= D.recruits.refresh.scroll; newBoard(c); saveLocal(); rerender(); });
+  function rerender() { const y = scrollY; buildingView('barracks'); scrollTo(0, y); }
+}
+
+function recruitView(id) {
+  const c = me(), r = c.recruits.find(x => x.id === id); if (!r) return buildingView('barracks');
+  const { K, S } = recruitInfo(r), st = recruitStats(c, r);
+  const free = [...new Set(c.inv)].filter(k => item(k) && item(k).slot !== 'tabard' && !wearer(c, k));
+  const slots = D.classes.slots.filter(s => s !== 'tabard');
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Caserne</button>
+    <div class="row" style="gap:12px;margin-top:8px">${roleIco(r, { size: 64 })}<div>${recruitLine(r)}</div></div>
+    <div class="panel small"><p>Origine : ${esc(r.origin)}</p><p class="muted">${esc(S.desc)}</p>
+    <div class="row wrap">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s] || 0}</b></span>`).join('')}</div>
+    <p class="muted">Caractéristique principale : ${D.classes.stats[K.main]}. Les objets « principale » de l'intendant s'adaptent à sa classe.</p></div>
+    <h3>Équipement</h3><div class="list">${slots.map(sl => { const k = r.eq[sl]; return `<div class="item"><span class="small muted" style="min-width:70px">${esc(sl)}</span><span class="grow">${k ? `<b class="q${item(k).q}">${esc(item(k).name)}</b><div class="small muted">${statLineFor(c, k, K.main)}</div>` : '<span class="muted small">vide</span>'}</span>${k ? `<button class="btn ghost small" data-unequip="${sl}">Retirer</button>` : ''}</div>`; }).join('')}</div>
+    <h3>Objets disponibles</h3><p class="small muted">Les objets de ton sac que ni ton héros ni une autre recrue ne portent.</p>
+    <div class="list">${free.length ? free.sort((a, b) => item(b).q - item(a).q || ilvl(b) - ilvl(a)).map(k => `<button class="card" data-give="${k}"><div class="grow"><b class="q${item(k).q}">${esc(item(k).name)}</b><div class="small muted">${esc(item(k).slot)} · niv. d'objet ${ilvl(k)} · ${statLineFor(c, k, K.main)}</div></div><span class="small">Donner</span></button>`).join('') : '<p class="muted small">Aucun objet libre : les donjons en rapporteront.</p>'}</div>
+    <button class="btn ghost block" data-dismiss style="margin-top:16px">Renvoyer ${esc(r.name)}</button>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => buildingView('barracks');
+  $$('[data-unequip]').forEach(b => b.onclick = () => { delete r.eq[b.dataset.unequip]; saveLocal(); recruitView(id); });
+  $$('[data-give]').forEach(b => b.onclick = () => { const k = b.dataset.give; r.eq[item(k).slot] = k; saveLocal(); sfx('loot'); recruitView(id); });
+  $('[data-dismiss]').onclick = async () => {
+    const ok = await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]);
+    if (ok !== 1) return;
+    c.recruits = c.recruits.filter(x => x.id !== id); c.party = c.party.filter(x => x !== id); saveLocal(); buildingView('barracks');
+  };
+  scrollTo(0, 0);
+}
+const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
 
 /* ---- Bastion : bâtiments cosmétiques, trophées, révision ---- */
 const TIER = ['#6b6157', '#b07a3c', '#c9d1d9', '#ffd24a']; // ruine, bronze, argent, or
@@ -306,7 +385,7 @@ function featureHTML(c, b) {
   }
   if (f === 'barracks') {
     const r = rankOf(c);
-    return `<div class="panel"><h3>Honneur</h3><p>${r ? `Rang ${r} · ${esc(rankName(c, r))}` : 'Pas encore de rang'} · ${c.pvp.honor} points</p><p class="small">${c.pvp.won} victoire(s) sur ${c.pvp.played} bataille(s)</p>
+    return barracksRecruitsHTML(c) + `<div class="panel"><h3>Honneur</h3><p>${r ? `Rang ${r} · ${esc(rankName(c, r))}` : 'Pas encore de rang'} · ${c.pvp.honor} points</p><p class="small">${c.pvp.won} victoire(s) sur ${c.pvp.played} bataille(s)</p>
       <div class="list small">${D.pvp.bgs.map(bg => `<div class="item"><span>${esc(bg.name)}</span><span class="muted">${c.pvp.wins[bg.id] || 0} victoire(s)</span></div>`).join('')}</div>
       <div class="banners-row">${D.pvp.ranks.slice(0, Math.max(r, 0)).map((R, i) => `<span class="rk" title="${esc(R[c.faction])}">${i + 1}</span>`).join('')}</div>
       <button class="btn block" data-tocity style="margin-top:10px">${icon('pvp', { frame: false, size: 18 })} Maître de guerre</button></div>`;
@@ -340,7 +419,7 @@ function wireFeature(c, b) {
     $('[data-libq]').oninput = e => draw(e.target.value);
     draw('');
   }
-  if (b.feature === 'barracks') $('[data-tocity]').onclick = () => { tab = 'city'; hub(); };
+  if (b.feature === 'barracks') { $('[data-tocity]').onclick = () => { tab = 'city'; hub(); }; wireRecruits(c); }
   if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); buildingView('stable'); });
 }
 
@@ -380,7 +459,8 @@ function bgView(id) {
   const has = k => (c.bag[k] || 0) > 0;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${c.faction === 'H' ? 'Orgrimmar' : 'Hurlevent'}</button>
     <h2>${esc(b.name)}</h2><div class="panel small">${esc(fac(c, b.story))}</div>
-    <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small"><div class="item"><b>${esc(c.name)}</b><span>${clsOf(c).name}</span></div>${b.allies[c.faction].map(([n, role]) => `<div class="item"><span>${esc(n)}</span><span class="muted">${role === 'heal' ? 'soigneur' : 'combattant'}</span></div>`).join('')}</div>
+    <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small"><div class="item"><b>${esc(c.name)}</b><span>${clsOf(c).name}</span></div>${(() => { const party = c.party.map(id => c.recruits.find(r => r.id === id)).filter(Boolean).slice(0, 2); const rows = party.map(r => { const { K, S } = recruitInfo(r); return `<div class="item"><span>${esc(r.name)}</span><span class="muted">${esc(K.name)} · ${esc(S.name)}</span></div>`; }); b.allies[c.faction].slice(0, 2 - party.length).forEach(([n, role]) => rows.push(`<div class="item"><span>${esc(n)}</span><span class="muted">${role === 'heal' ? 'soigneur' : 'combattant'}</span></div>`)); return rows.join(''); })()}</div>
+    ${bastionOpen(c) ? `<p class="small muted">Recrute et équipe tes compagnons à la Caserne de ton Bastion.</p>` : ''}
     <p class="small muted">${sp ? `Sort de rang ${P.spellRank} : <b>${esc(sp.name)}</b>. ${esc(sp.desc)}` : `Au rang ${P.spellRank}, tu apprendras un sort de champ de bataille : ${esc(P.spells[c.cls].name)}.`}</p></div>
     <div class="panel"><h3>Consommables</h3>
       ${['potion', 'elixir', 'whet'].map(k => { const x = P.shop.find(s => s.id === k); return `<label class="item"><span><input type="checkbox" data-use="${k}" ${has(k) ? 'checked' : 'disabled'}> ${esc(x.name)}</span><span class="small muted">× ${c.bag[k] || 0}</span></label>`; }).join('')}

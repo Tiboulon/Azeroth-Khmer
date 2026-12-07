@@ -16,6 +16,7 @@ export async function loadData() {
   D.tutorial = await j('data/tutorial.json').catch(() => null);
   D.pvp = await j('data/wow/pvp.json').catch(() => null);
   D.bastion = await j('data/wow/bastion.json').catch(() => null);
+  D.recruits = await j('data/wow/recruits.json').catch(() => null);
 }
 
 /* ---------- Stockage local ---------- */
@@ -43,6 +44,7 @@ export function migrate(c) {
       iron: 2 * n(k => !k.endsWith('.elite')), scroll: 2 * Object.values(c.script || {}).filter(v => v > 0).length };
   }
   c.bastion = c.bastion || {};
+  c.recruits = c.recruits || []; c.party = c.party || []; c.board = c.board || null;
   return c;
 }
 
@@ -98,8 +100,8 @@ export function giveItem(c, k, equip = false, noEquip = false) {
   if (equip || !cur || score(c, k) > score(c, cur)) c.eq[it.slot] = k;
 }
 // Stats d'un objet pour ce personnage : « main » = la caractéristique principale de sa classe (objets JcJ)
-export function itemStats(c, k) {
-  const it = item(k), main = D.classes.classes[c.cls].main, out = {};
+export function itemStats(c, k, mainOverride) {
+  const it = item(k), main = mainOverride || D.classes.classes[c.cls].main, out = {};
   Object.entries(it?.stats || {}).forEach(([s, v]) => { const key = s === 'main' ? main : s; out[key] = (out[key] || 0) + v; });
   return out;
 }
@@ -247,4 +249,37 @@ export function mountOwned(c, m) {
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
   return false;
+}
+
+/* ---------- Recrues de la Caserne ---------- */
+// Tirage au hasard : plus le héros monte de niveau (et la Caserne), plus il y a de candidats et de vétérans
+const RND = a => a[Math.floor(Math.random() * a.length)];
+export function boardSize(c) { const L = levelOf(c.xp).level; let n = 2; D.recruits.candidates.forEach(([lv, k]) => { if (L >= lv) n = k; }); return n; }
+export const rosterMax = c => D.recruits.roster[Math.max(0, bLevel(c, 'barracks') - 1)] || 0;
+export function rollCandidate(c) {
+  const R = D.recruits, L = levelOf(c.xp).level, cb = bLevel(c, 'barracks');
+  const okCls = Object.entries(R.classes).filter(([, k]) => k.races.some(r => R.races[r].fac === c.faction));
+  const [cls, K] = RND(okCls);
+  const spec = RND(K.specs);
+  const race = RND(K.races.filter(r => R.races[r].fac === c.faction));
+  const sex = Math.random() < .5 ? 'm' : 'f', RA = R.races[race];
+  const epic = Math.max(0, (L - 20) * .006 + (cb - 1) * .02), rare = .1 + L * .008 + (cb - 1) * .05;
+  const x = Math.random(), q = x < epic ? 4 : x < epic + rare ? 3 : 2;
+  return { id: 'r' + Math.random().toString(36).slice(2, 9), name: RND(RA[sex]), sex, race, cls, spec: spec.id, q, origin: RND(RA.origin), eq: {} };
+}
+export function newBoard(c) {
+  const taken = new Set(c.recruits.map(r => r.name)), items = [];
+  for (let i = 0, tries = 0; i < boardSize(c) && tries < 50; tries++) { const r = rollCandidate(c); if (taken.has(r.name)) continue; taken.add(r.name); items.push(r); i++; }
+  c.board = { items, lvl: levelOf(c.xp).level }; return c.board;
+}
+export const recruitInfo = r => { const K = D.recruits.classes[r.cls]; return { K, S: K.specs.find(s => s.id === r.spec), RA: D.recruits.races[r.race] }; };
+// Objet porté par qui ? (héros ou une recrue) — un objet ne peut être porté qu'une fois
+export function wearer(c, k) {
+  if (Object.values(c.eq).includes(k)) return 'hero';
+  const r = c.recruits.find(r => Object.values(r.eq).includes(k)); return r ? r.id : null;
+}
+export function recruitStats(c, r) {
+  const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 }, main = recruitInfo(r).K.main;
+  Object.values(r.eq).forEach(k => Object.entries(itemStats(c, k, main)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
+  return t;
 }

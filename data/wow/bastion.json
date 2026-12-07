@@ -45,7 +45,7 @@
      { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une galerie entière, et un barde qui chante tes exploits.", "H": "Un cercle de piques où les grunts viennent se recueillir." } }
     ] },
   { "id": "barracks", "name": { "A": "Caserne", "H": "Caserne" }, "icon": "barracks", "feature": "barracks", "req": "hall",
-    "desc": "Ton rang d'honneur, tes victoires en champ de bataille et les bannières de tes campagnes.",
+    "desc": "Recrute des compagnons, constitue ton escouade de champ de bataille et équipe-la avec les objets que ton héros ne porte pas. Chaque niveau accueille plus de recrues.",
     "levels": [
      { "cost": { "wood": 6, "iron": 2, "copper": 500 }, "look": { "A": "Une tente et un mannequin d'entraînement.", "H": "Une arène de terre battue." } },
      { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des dortoirs et un râtelier d'armes.", "H": "Des baraques de rondins et un maître d'armes." } },

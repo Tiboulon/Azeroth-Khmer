@@ -170,3 +170,5 @@ details summary{cursor:pointer}
 .cost span{white-space:nowrap}.cost .miss{color:#e0584a}
 .banners-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.rk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:34px;background:linear-gradient(180deg,#8f1d14,#5e110b);color:#ffd24a;font-weight:700;font-size:.8rem;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
 body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
+.col-btn{display:flex;flex-direction:column;gap:6px}.col-btn .btn{white-space:nowrap}
+.cand{align-items:flex-start}

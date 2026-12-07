@@ -1,0 +1,635 @@
+{
+ "_note": "Recrues de la Caserne : compagnons de champ de bataille. Ils prennent le niveau du héros, portent l'équipement qu'il n'utilise pas, et n'interviennent qu'en champ de bataille.",
+ "candidates": [
+  [
+   1,
+   2
+  ],
+  [
+   15,
+   3
+  ],
+  [
+   25,
+   4
+  ],
+  [
+   40,
+   5
+  ]
+ ],
+ "roster": [
+  3,
+  5,
+  8
+ ],
+ "quality": {
+  "2": {
+   "name": "Recrue",
+   "mult": 1.0,
+   "price": 3000
+  },
+  "3": {
+   "name": "Vétéran",
+   "mult": 1.05,
+   "price": 8000
+  },
+  "4": {
+   "name": "Champion",
+   "mult": 1.1,
+   "price": 20000
+  }
+ },
+ "refresh": {
+  "scroll": 1
+ },
+ "races": {
+  "human": {
+   "name": "Humain",
+   "fac": "A",
+   "origin": [
+    "Milice populaire de la Marche de l'Ouest",
+    "Garde de Hurlevent",
+    "Rescapés de Lordaeron",
+    "Abbaye de Comté-du-Nord"
+   ],
+   "m": [
+    "Aldric",
+    "Gareth",
+    "Tobias",
+    "Edwyn",
+    "Marcus",
+    "Roland",
+    "Corwin",
+    "Halford"
+   ],
+   "f": [
+    "Elisa",
+    "Maren",
+    "Johanna",
+    "Celia",
+    "Bryndis",
+    "Ysolde",
+    "Ada",
+    "Lenna"
+   ],
+   "nameF": "Humaine"
+  },
+  "dwarf": {
+   "name": "Nain",
+   "fac": "A",
+   "origin": [
+    "Fusiliers de Forgefer",
+    "Mines de Dun Morogh",
+    "Ligue des explorateurs",
+    "Garnison de Thelsamar"
+   ],
+   "m": [
+    "Dorgrim",
+    "Thorvald",
+    "Brokk",
+    "Hargan",
+    "Durin",
+    "Ragnar",
+    "Gromli",
+    "Baelor"
+   ],
+   "f": [
+    "Hilda",
+    "Brenna",
+    "Dagna",
+    "Kelda",
+    "Moira",
+    "Thora",
+    "Ingrid",
+    "Veska"
+   ],
+   "nameF": "Naine"
+  },
+  "nightelf": {
+   "name": "Elfe de la nuit",
+   "fac": "A",
+   "origin": [
+    "Sentinelles de Darnassus",
+    "Cercle cénarien de Reflet-de-Lune",
+    "Temple d'Elune",
+    "Sombrivage"
+   ],
+   "m": [
+    "Aeldorin",
+    "Faelan",
+    "Ilthar",
+    "Sylvaris",
+    "Thalion",
+    "Erevan",
+    "Lorien",
+    "Daelas"
+   ],
+   "f": [
+    "Shaylia",
+    "Elandra",
+    "Ysoria",
+    "Naelia",
+    "Ilyra",
+    "Sariel",
+    "Lunara",
+    "Aeliss"
+   ],
+   "nameF": "Elfe de la nuit"
+  },
+  "gnome": {
+   "name": "Gnome",
+   "fac": "A",
+   "origin": [
+    "Rescapés de Gnomeregan",
+    "Ateliers de Brikabrok",
+    "Cercle des magiciens de Hurlevent",
+    "Laboratoires de la Ville basse"
+   ],
+   "m": [
+    "Fizzwick",
+    "Tinkerton",
+    "Gizbo",
+    "Nim",
+    "Sprocket",
+    "Wizzle",
+    "Bolt",
+    "Kexi"
+   ],
+   "f": [
+    "Fizzle",
+    "Tilla",
+    "Pipsy",
+    "Nixie",
+    "Gadgeta",
+    "Wren",
+    "Zippa",
+    "Bix"
+   ],
+   "nameF": "Gnome"
+  },
+  "orc": {
+   "name": "Orc",
+   "fac": "H",
+   "origin": [
+    "Horde de Thrall",
+    "Clan Chanteguerre",
+    "Anciens camps d'internement",
+    "Clan Loup-de-givre"
+   ],
+   "m": [
+    "Grommak",
+    "Durgash",
+    "Karg",
+    "Thrakk",
+    "Morgok",
+    "Zugrim",
+    "Rokhar",
+    "Gorlak"
+   ],
+   "f": [
+    "Grisha",
+    "Zarga",
+    "Morka",
+    "Thura",
+    "Ragna",
+    "Ushka",
+    "Dakra",
+    "Gruna"
+   ],
+   "nameF": "Orque"
+  },
+  "troll": {
+   "name": "Troll",
+   "fac": "H",
+   "origin": [
+    "Tribu Sombrelance",
+    "Îles de l'Écho",
+    "Féticheurs de Sen'jin",
+    "Éclaireurs des Tarides"
+   ],
+   "m": [
+    "Zal'tik",
+    "Vol'tak",
+    "Rakjin",
+    "Ziraz",
+    "Mozar",
+    "Tazgo",
+    "Jin'ka",
+    "Zalaz"
+   ],
+   "f": [
+    "Zan'ja",
+    "Vash'ka",
+    "Lizara",
+    "Mezi",
+    "Yenna",
+    "Zilla",
+    "Tarza",
+    "Rokka"
+   ],
+   "nameF": "Trollesse"
+  },
+  "tauren": {
+   "name": "Tauren",
+   "fac": "H",
+   "origin": [
+    "Braves de Mulgore",
+    "Pitons-du-Tonnerre",
+    "Marcheurs du soleil",
+    "Clan Totem-Sinistre"
+   ],
+   "m": [
+    "Haukka",
+    "Taruk",
+    "Mahka",
+    "Orgo",
+    "Kodar",
+    "Brakka",
+    "Tauruk",
+    "Tahru"
+   ],
+   "f": [
+    "Mahra",
+    "Shanna",
+    "Kira",
+    "Lakota",
+    "Teka",
+    "Yonna",
+    "Hesta",
+    "Nara"
+   ],
+   "nameF": "Taurène"
+  },
+  "undead": {
+   "name": "Mort-vivant",
+   "fac": "H",
+   "origin": [
+    "Réprouvés de Fossoyeuse",
+    "Société royale des apothicaires",
+    "Clairière de Tirisfal",
+    "Ancienne noblesse de Lordaeron"
+   ],
+   "m": [
+    "Mordecai",
+    "Ambrose",
+    "Belmont",
+    "Silas",
+    "Horace",
+    "Edric",
+    "Lucien",
+    "Gideon"
+   ],
+   "f": [
+    "Morwen",
+    "Isolde",
+    "Vesper",
+    "Lenore",
+    "Agatha",
+    "Sibyl",
+    "Rowena",
+    "Clarisse"
+   ],
+   "nameF": "Morte-vivante"
+  }
+ },
+ "classes": {
+  "warrior": {
+   "name": "Guerrier",
+   "main": "str",
+   "races": [
+    "human",
+    "dwarf",
+    "nightelf",
+    "gnome",
+    "orc",
+    "troll",
+    "tauren",
+    "undead"
+   ],
+   "icon": "warrior",
+   "specs": [
+    {
+     "id": "prot",
+     "name": "Protection",
+     "role": "tank",
+     "fx": [
+      "taunt"
+     ],
+     "desc": "Bouclier levé, il provoque l'ennemi pour qu'il le frappe, lui."
+    },
+    {
+     "id": "arms",
+     "name": "Armes",
+     "role": "dps",
+     "fx": [
+      "bleed"
+     ],
+     "desc": "Ses coups de taille font saigner : les blessures continuent de coûter de la vie."
+    }
+   ]
+  },
+  "rogue": {
+   "name": "Voleur",
+   "main": "agi",
+   "races": [
+    "human",
+    "dwarf",
+    "nightelf",
+    "gnome",
+    "orc",
+    "troll",
+    "undead"
+   ],
+   "icon": "rogue",
+   "specs": [
+    {
+     "id": "combat",
+     "name": "Combat",
+     "role": "dps",
+     "fx": [
+      "daggers"
+     ],
+     "desc": "Deux dagues, des coups rapides et des critiques fréquents."
+    },
+    {
+     "id": "assa",
+     "name": "Assassinat",
+     "role": "dps",
+     "fx": [
+      "poison"
+     ],
+     "desc": "Ses lames sont enduites de poison : des dégâts magiques qui rongent la cible."
+    }
+   ]
+  },
+  "mage": {
+   "name": "Mage",
+   "main": "int",
+   "races": [
+    "human",
+    "gnome",
+    "troll",
+    "undead"
+   ],
+   "icon": "mage",
+   "specs": [
+    {
+     "id": "fire",
+     "name": "Feu",
+     "role": "dps",
+     "fx": [
+      "ignite"
+     ],
+     "desc": "Boules de feu et embrasement : les critiques mettent le feu à la cible."
+    },
+    {
+     "id": "frost",
+     "name": "Givre",
+     "role": "control",
+     "fx": [
+      "freeze"
+     ],
+     "desc": "Gèle un ennemi au début de chaque manche, puis le ralentit."
+    }
+   ]
+  },
+  "warlock": {
+   "name": "Démoniste",
+   "main": "int",
+   "races": [
+    "human",
+    "gnome",
+    "orc",
+    "undead"
+   ],
+   "icon": "warlock",
+   "specs": [
+    {
+     "id": "destro",
+     "name": "Destruction",
+     "role": "dps",
+     "fx": [
+      "burst"
+     ],
+     "desc": "Traits de l'ombre et Brûlure de l'ombre : de gros dégâts magiques."
+    },
+    {
+     "id": "affli",
+     "name": "Affliction",
+     "role": "control",
+     "fx": [
+      "fear",
+      "dot"
+     ],
+     "desc": "Fait fuir un ennemi au début de chaque manche et l'accable de malédictions."
+    }
+   ]
+  },
+  "hunter": {
+   "name": "Chasseur",
+   "main": "agi",
+   "races": [
+    "dwarf",
+    "nightelf",
+    "orc",
+    "troll",
+    "tauren"
+   ],
+   "icon": "hunter",
+   "specs": [
+    {
+     "id": "mm",
+     "name": "Précision",
+     "role": "dps",
+     "fx": [
+      "first",
+      "sharp"
+     ],
+     "desc": "Tire de loin : il frappe le premier, et vise juste."
+    },
+    {
+     "id": "bm",
+     "name": "Maîtrise des bêtes",
+     "role": "dps",
+     "fx": [
+      "pet"
+     ],
+     "desc": "Son familier se bat à ses côtés et frappe à chaque tour."
+    }
+   ]
+  },
+  "shaman": {
+   "name": "Chaman",
+   "main": "int",
+   "races": [
+    "orc",
+    "troll",
+    "tauren"
+   ],
+   "icon": "shaman",
+   "specs": [
+    {
+     "id": "totems",
+     "name": "Gardien des totems",
+     "role": "support",
+     "fx": [
+      "aura_dmg"
+     ],
+     "desc": "Ses totems de Force de la terre et de Furie-des-vents : toute l'escouade frappe plus fort."
+    },
+    {
+     "id": "ele",
+     "name": "Élémentaire",
+     "role": "dps",
+     "fx": [
+      "chain"
+     ],
+     "desc": "Chaîne d'éclairs : chaque sort touche deux ennemis."
+    },
+    {
+     "id": "resto",
+     "name": "Restauration",
+     "role": "heal",
+     "fx": [
+      "heal"
+     ],
+     "desc": "Vague de soins et totem guérisseur."
+    }
+   ]
+  },
+  "paladin": {
+   "name": "Paladin",
+   "main": "str",
+   "races": [
+    "human",
+    "dwarf"
+   ],
+   "icon": "paladin",
+   "specs": [
+    {
+     "id": "bless",
+     "name": "Bénédictions",
+     "role": "support",
+     "fx": [
+      "aura_def"
+     ],
+     "desc": "Bénédiction de sanctuaire et aura de dévotion : toute l'escouade encaisse moins."
+    },
+    {
+     "id": "holy",
+     "name": "Sacré",
+     "role": "heal",
+     "fx": [
+      "heal"
+     ],
+     "desc": "Lumière sacrée : de grands soins, au bon moment."
+    },
+    {
+     "id": "prot",
+     "name": "Protection",
+     "role": "tank",
+     "fx": [
+      "taunt"
+     ],
+     "desc": "Défenseur de la Lumière : il attire les coups sur lui."
+    },
+    {
+     "id": "ret",
+     "name": "Vindicte",
+     "role": "dps",
+     "fx": [
+      "burst"
+     ],
+     "desc": "Sceau d'autorité et Jugement : la Lumière comme une masse."
+    }
+   ]
+  },
+  "priest": {
+   "name": "Prêtre",
+   "main": "int",
+   "races": [
+    "human",
+    "dwarf",
+    "nightelf",
+    "troll",
+    "undead"
+   ],
+   "icon": "priest",
+   "specs": [
+    {
+     "id": "holy",
+     "name": "Sacré",
+     "role": "heal",
+     "fx": [
+      "heal"
+     ],
+     "desc": "Soins et prières : personne ne tombe tant qu'il est debout."
+    },
+    {
+     "id": "shadow",
+     "name": "Ombre",
+     "role": "dps",
+     "fx": [
+      "dot"
+     ],
+     "desc": "Mot de l'ombre : Douleur, et la folie qui ronge l'esprit."
+    }
+   ]
+  },
+  "druid": {
+   "name": "Druide",
+   "main": "int",
+   "races": [
+    "nightelf",
+    "tauren"
+   ],
+   "icon": "druid",
+   "specs": [
+    {
+     "id": "cat",
+     "name": "Félin",
+     "role": "dps",
+     "fx": [
+      "bleed"
+     ],
+     "desc": "Forme de félin : griffes, lacérations et saignements."
+    },
+    {
+     "id": "bear",
+     "name": "Ours",
+     "role": "tank",
+     "fx": [
+      "taunt"
+     ],
+     "desc": "Forme d'ours : une montagne de fourrure qui attire les coups."
+    },
+    {
+     "id": "moon",
+     "name": "Sélénien",
+     "role": "dps",
+     "fx": [
+      "chain"
+     ],
+     "desc": "Forme de sélénien : Feu lunaire et Colère touchent plusieurs ennemis."
+    },
+    {
+     "id": "tree",
+     "name": "Tréant",
+     "role": "heal",
+     "fx": [
+      "hot"
+     ],
+     "desc": "Forme d'arbre de vie : soins qui durent dans le temps sur toute l'escouade."
+    }
+   ]
+  }
+ },
+ "roles": {
+  "tank": "Tank",
+  "heal": "Soigneur",
+  "dps": "Dégâts",
+  "control": "Contrôle",
+  "support": "Soutien"
+ }
+}
