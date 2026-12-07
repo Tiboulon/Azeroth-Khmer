@@ -33,6 +33,17 @@
         { "t": "t", "q": "Écris « banque » en khmer.", "a": ["ធនាគារ"] },
         { "t": "d", "say": "ផ្សារនៅឯណា?" }
       ],
+      "exam": [
+        { "t": "c", "q": "Tu veux retirer de l'argent. Tu cherches…", "opts": ["ធនាគារ", "សាលារៀន", "សណ្ឋាគារ"], "a": "ធនាគារ" },
+        { "t": "c", "q": "Tu cherches un endroit où dormir ce soir :", "opts": ["សណ្ឋាគារ", "ប៉ុស្តិ៍ប៉ូលិស", "ហាងកាហ្វេ"], "a": "សណ្ឋាគារ" },
+        { "t": "l", "say": "ប៉ុស្តិ៍ប៉ូលិសនៅទល់មុខសាលារៀន", "q": "Où est le poste de police ?", "opts": ["en face de l'école", "à côté de l'école", "derrière la banque"], "a": "en face de l'école" },
+        { "t": "l", "say": "ខ្ញុំរកសណ្ឋាគារ", "q": "Que cherche la personne ?", "opts": ["un hôtel", "un hôpital", "une école"], "a": "un hôtel" },
+        { "t": "dlg", "line": "បងរកអី?", "fr": "Tu cherches quoi ?", "opts": ["ខ្ញុំរកធនាគារ", "ខ្ញុំជិះម៉ូតូ", "ខ្ញុំអាយុសាមសិបឆ្នាំ"], "a": "ខ្ញុំរកធនាគារ", "npc": { "A": "Garde de Hurlevent", "H": "Grunt Korak" }, "v": "m" },
+        { "t": "g", "q": "ខ្ញុំ___ហាងកាហ្វេ", "fr": "Je cherche un café.", "opts": ["រក", "ជិះ", "បត់"], "a": "រក" },
+        { "t": "e", "ctx": "« L'hôpital est à côté de l'hôtel. »", "toks": ["មន្ទីរពេទ្យ", "នៅ", "ឆ្ងាយ", "សណ្ឋាគារ"], "bad": 2, "fix": "មន្ទីរពេទ្យនៅក្បែរសណ្ឋាគារ" },
+        { "t": "o", "fr": "Où est le poste de police ?", "words": ["ប៉ុស្តិ៍ប៉ូលិស", "នៅ", "ឯណា"]},
+        { "t": "d", "say": "ខ្ញុំរកមន្ទីរពេទ្យ" }
+      ],
       "race": {
         "A": { "title": "Demander poliment son chemin", "lines": [["សុំទោស តើធនាគារនៅឯណា?", "Excusez-moi, où est la banque ?"], ["សូមជួយប្រាប់ផ្លូវបន្តិចបានទេ?", "Pourriez-vous m'indiquer le chemin ?"]],
                "note": "On commence par សុំទោស (« excusez-moi ») avant d'arrêter un inconnu. តើ en début de question rend la phrase plus soignée.",
@@ -58,6 +69,17 @@
         { "t": "s", "cats": ["Aller (direction)", "Se trouver (position)"], "items": [["បត់ឆ្វេង", 0], ["ទៅត្រង់", 0], ["ឈប់", 0], ["ក្បែរ", 1], ["ខាងមុខ", 1], ["ទល់មុខ", 1]] },
         { "t": "t", "q": "Écris « à droite » en khmer.", "a": ["ខាងស្ដាំ", "ស្ដាំ"] },
         { "t": "d", "say": "បត់ឆ្វេង" }
+      ],
+      "exam": [
+        { "t": "c", "q": "« Tourne à gauche au feu. »", "opts": ["បត់ឆ្វេងនៅភ្លើងស្តុប", "បត់ស្ដាំនៅភ្លើងស្តុប", "ឈប់នៅភ្លើងស្តុប"], "a": "បត់ឆ្វេងនៅភ្លើងស្តុប" },
+        { "t": "c", "q": "« Arrête-toi devant la banque. »", "opts": ["ឈប់នៅខាងមុខធនាគារ", "ឈប់នៅខាងក្រោយធនាគារ", "បត់នៅខាងមុខធនាគារ"], "a": "ឈប់នៅខាងមុខធនាគារ" },
+        { "t": "l", "say": "បត់ស្ដាំ រួចទៅត្រង់", "q": "Que faut-il faire ?", "opts": ["tourner à droite, puis aller tout droit", "aller tout droit, puis tourner à droite", "tourner à gauche, puis aller tout droit"], "a": "tourner à droite, puis aller tout droit" },
+        { "t": "l", "say": "សាលារៀននៅចន្លោះធនាគារ និងផ្សារ", "q": "Où est l'école ?", "opts": ["entre la banque et le marché", "derrière la banque", "en face du marché"], "a": "entre la banque et le marché" },
+        { "t": "dlg", "line": "សុំទោស ហាងកាហ្វេនៅឯណា?", "fr": "Excusez-moi, où est le café ?", "opts": ["បត់ឆ្វេង នៅទល់មុខសណ្ឋាគារ", "ខ្ញុំចូលចិត្តកាហ្វេ", "ពីរកែវ"], "a": "បត់ឆ្វេង នៅទល់មុខសណ្ឋាគារ", "npc": { "A": "Baros Alexston", "H": "Thrakka l'éclaireuse" }, "v": "m" },
+        { "t": "g", "q": "ឡានក្រុងឈប់នៅ___សណ្ឋាគារ", "fr": "Le bus s'arrête derrière l'hôtel.", "opts": ["ខាងក្រោយ", "ខាងស្ដាំ", "ទៅត្រង់"], "a": "ខាងក្រោយ" },
+        { "t": "e", "ctx": "« Tourne à droite, puis arrête-toi. »", "toks": ["បត់", "ឆ្វេង", "រួច", "ឈប់"], "bad": 1, "fix": "បត់ស្ដាំ រួចឈប់" },
+        { "t": "o", "fr": "Le marché est à droite de la banque.", "words": ["ផ្សារ", "នៅ", "ខាងស្ដាំ", "ធនាគារ"]},
+        { "t": "d", "say": "ទៅត្រង់" }
       ],
       "race": {
         "A": { "title": "Remercier pour l'indication", "lines": [["អរគុណច្រើនសម្រាប់ជំនួយ", "Merci beaucoup pour votre aide"], ["ខ្ញុំយល់ហើយ អរគុណ", "J'ai compris, merci"]],
@@ -85,6 +107,18 @@
         { "t": "t", "q": "Écris « voiture » en khmer.", "a": ["ឡាន"] },
         { "t": "d", "say": "ខ្ញុំជិះតុកតុក" }
       ],
+      "exam": [
+        { "t": "c", "q": "« Je vais à Siem Reap en bus. »", "opts": ["ខ្ញុំជិះឡានក្រុងទៅសៀមរាប", "ខ្ញុំជិះយន្តហោះទៅសៀមរាប", "ខ្ញុំដើរទៅសៀមរាប"], "a": "ខ្ញុំជិះឡានក្រុងទៅសៀមរាប" },
+        { "t": "c", "q": "« Je vais à l'école à pied. »", "opts": ["ខ្ញុំដើរទៅសាលារៀន", "ខ្ញុំជិះកង់ទៅសាលារៀន", "ខ្ញុំរកសាលារៀន"], "a": "ខ្ញុំដើរទៅសាលារៀន" },
+        { "t": "l", "say": "ពូ ទៅមន្ទីរពេទ្យ ប៉ុន្មាន?", "q": "Que demande le passager ?", "opts": ["le prix pour aller à l'hôpital", "où se trouve l'hôpital", "de s'arrêter à l'hôpital"], "a": "le prix pour aller à l'hôpital" },
+        { "t": "l", "say": "សណ្ឋាគារនៅជិតទីនេះ", "q": "L'hôtel est…", "opts": ["près d'ici", "loin d'ici", "en face d'ici"], "a": "près d'ici" },
+        { "t": "dlg", "line": "បងជិះតុកតុកទេ?", "fr": "Tu prends un tuk-tuk ?", "opts": ["អត់ទេ ខ្ញុំដើរ", "ខ្ញុំរកធនាគារ", "បត់ស្ដាំ"], "a": "អត់ទេ ខ្ញុំដើរ", "npc": { "A": "Maître des griffons Dungar", "H": "Doras" }, "v": "m" },
+        { "t": "dlg", "line": "ទៅសណ្ឋាគារ ពីរម៉ឺនរៀល", "fr": "Pour l'hôtel, vingt mille riels.", "opts": ["ថ្លៃពេក! មួយម៉ឺនបានទេ?", "ខ្ញុំជិះកង់", "នៅខាងឆ្វេង"], "a": "ថ្លៃពេក! មួយម៉ឺនបានទេ?", "npc": { "A": "Maître des griffons Dungar", "H": "Doras" }, "v": "m" },
+        { "t": "e", "ctx": "« Je vais au marché en voiture. »", "toks": ["ខ្ញុំ", "ដើរ", "ឡាន", "ទៅផ្សារ"], "bad": 1, "fix": "ខ្ញុំជិះឡានទៅផ្សារ" },
+        { "t": "s", "cats": ["Deux roues", "Plus de deux roues"], "items": [["កង់", 0], ["ម៉ូតូ", 0], ["ឡាន", 1], ["ឡានក្រុង", 1], ["តុកតុក", 1]]},
+        { "t": "o", "fr": "Arrêtez-vous devant l'hôtel, s'il vous plaît.", "words": ["សូម", "ឈប់", "នៅ", "ខាងមុខ", "សណ្ឋាគារ"]},
+        { "t": "d", "say": "ខ្ញុំដើរទៅផ្សារ" }
+      ],
       "race": {
         "A": { "title": "Prendre un taxi avec courtoisie", "lines": [["ពូ សូមជួយជូនខ្ញុំទៅសណ្ឋាគារ", "Monsieur, pourriez-vous me conduire à l'hôtel ?"], ["សូមបើកយឺតៗបន្តិច", "Conduisez un peu plus doucement, s'il vous plaît"]],
                "note": "ជូន = « accompagner, conduire quelqu'un » : plus poli que ទៅ. On appelle le chauffeur ពូ, même avant de le connaître.",
@@ -110,6 +144,17 @@
         { "t": "c", "q": "Le contraire de ញឹកញាប់ :", "opts": ["កម្រ", "ឆ្ងាយ", "ថ្លៃ"], "a": "កម្រ" },
         { "t": "t", "q": "Écris « tous les jours » en khmer.", "a": ["រាល់ថ្ងៃ"] },
         { "t": "d", "say": "ខ្ញុំមិនដែលជិះយន្តហោះទេ" }
+      ],
+      "exam": [
+        { "t": "c", "q": "« Je bois souvent du café. »", "opts": ["ខ្ញុំផឹកកាហ្វេញឹកញាប់", "ខ្ញុំកម្រផឹកកាហ្វេ", "ខ្ញុំមិនដែលផឹកកាហ្វេទេ"], "a": "ខ្ញុំផឹកកាហ្វេញឹកញាប់" },
+        { "t": "c", "q": "« Je ne vais jamais à l'hôpital. »", "opts": ["ខ្ញុំមិនដែលទៅមន្ទីរពេទ្យទេ", "ខ្ញុំទៅមន្ទីរពេទ្យរាល់ថ្ងៃ", "ជួនកាលខ្ញុំទៅមន្ទីរពេទ្យ"], "a": "ខ្ញុំមិនដែលទៅមន្ទីរពេទ្យទេ" },
+        { "t": "l", "say": "ខ្ញុំកម្រជិះឡានក្រុង", "q": "Que dit la personne ?", "opts": ["Elle prend rarement le bus", "Elle prend souvent le bus", "Elle ne prend jamais le bus"], "a": "Elle prend rarement le bus" },
+        { "t": "l", "say": "រាល់ព្រឹក ខ្ញុំផឹកតែ", "q": "Que fait la personne tous les matins ?", "opts": ["Elle boit du thé", "Elle boit du café", "Elle marche"], "a": "Elle boit du thé" },
+        { "t": "dlg", "line": "បងទៅហាងកាហ្វេញឹកញាប់ទេ?", "fr": "Tu vas souvent au café ?", "opts": ["ម្ដងម្កាល", "ខ្ញុំជិះម៉ូតូ", "នៅខាងស្ដាំ"], "a": "ម្ដងម្កាល", "npc": { "A": "Aubergiste Allison", "H": "Aubergiste Gryshka" }, "v": "f" },
+        { "t": "g", "q": "___ ខ្ញុំញ៉ាំបាយនៅផ្ទះ", "fr": "D'habitude, je mange à la maison.", "opts": ["ជាធម្មតា", "មិនដែល", "កម្រ"], "a": "ជាធម្មតា" },
+        { "t": "e", "ctx": "« Je ne marche jamais. »", "toks": ["ខ្ញុំ", "រាល់ថ្ងៃ", "ដើរ", "ទេ"], "bad": 1, "fix": "ខ្ញុំមិនដែលដើរទេ" },
+        { "t": "o", "fr": "Tous les matins, je vais à l'école à pied.", "words": ["រាល់ព្រឹក", "ខ្ញុំ", "ដើរ", "ទៅ", "សាលារៀន"]},
+        { "t": "d", "say": "ជួនកាលខ្ញុំជិះតុកតុក" }
       ],
       "race": {
         "A": { "title": "Raconter ses habitudes", "lines": [["ជាធម្មតា ខ្ញុំជិះឡានក្រុង", "D'habitude, je prends le bus"], ["ខ្ញុំកម្រទៅទីនោះណាស់", "J'y vais très rarement"]],
@@ -137,6 +182,19 @@
         { "t": "o", "fr": "Environ deux mille personnes", "words": ["ប្រហែល", "ពីរ", "ពាន់", "នាក់"] },
         { "t": "t", "q": "Écris « million » en khmer.", "a": ["លាន"] },
         { "t": "d", "say": "មួយលាន" }
+      ],
+      "exam": [
+        { "t": "l", "say": "ប្រាំរយ", "q": "Quel nombre ?", "opts": ["500", "5 000", "50"], "a": "500" },
+        { "t": "l", "say": "ពីរពាន់ប្រាំបីរយ", "q": "Quel nombre ?", "opts": ["2 800", "2 080", "8 200"], "a": "2 800" },
+        { "t": "l", "say": "បីលាន", "q": "Quel nombre ?", "opts": ["3 000 000", "300 000", "30 000"], "a": "3 000 000" },
+        { "t": "c", "q": "« Huit cents »", "opts": ["ប្រាំបីរយ", "ប្រាំបីពាន់", "ប្រាំបីម៉ឺន"], "a": "ប្រាំបីរយ" },
+        { "t": "c", "q": "200 000", "opts": ["ពីរសែន", "ពីរម៉ឺន", "ពីរលាន"], "a": "ពីរសែន" },
+        { "t": "num", "q": "៧០០ + ៣០០ = ?", "opts": ["មួយពាន់", "មួយរយ", "មួយម៉ឺន"], "a": "មួយពាន់" },
+        { "t": "dlg", "line": "ពីទីនេះទៅសណ្ឋាគារ ប៉ុន្មានម៉ែត្រ?", "fr": "D'ici à l'hôtel, il y a combien de mètres ?", "opts": ["ប្រហែលបីរយម៉ែត្រ", "បីពាន់រៀល", "ខ្ញុំជិះឡាន"], "a": "ប្រហែលបីរយម៉ែត្រ", "npc": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" }, "v": "f" },
+        { "t": "g", "q": "ភ្នំពេញមានមនុស្សប្រហែលពីរ___នាក់", "fr": "Phnom Penh compte environ deux millions d'habitants.", "opts": ["លាន", "រយ", "ម៉ែត្រ"], "a": "លាន" },
+        { "t": "e", "ctx": "« environ quatre kilomètres »", "toks": ["ប្រហែល", "បួន", "ម៉ែត្រ"], "bad": 2, "fix": "ប្រហែលបួនគីឡូម៉ែត្រ" },
+        { "t": "o", "fr": "trois cent mille riels", "words": ["បី", "សែន", "រៀល"]},
+        { "t": "d", "say": "ពីររយម៉ែត្រ" }
       ],
       "race": {
         "A": { "title": "Vérifier un nombre poliment", "lines": [["សូមនិយាយម្ដងទៀតបានទេ?", "Pourriez-vous répéter ?"], ["ពីរម៉ឺនរៀល មែនទេ?", "Vingt mille riels, c'est bien ça ?"]],

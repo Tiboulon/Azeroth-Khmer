@@ -483,7 +483,7 @@
         {
           "t": "l",
           "say": "ខ្ញុំចង់ទិញអង្ករប្រាំគីឡូ",
-          "q": "Qu'est-ce qu'il achète ?",
+          "q": "Qu'est-ce que la personne achète ?",
           "opts": [
             "cinq kilos de riz",
             "cinq mangues",
@@ -1130,7 +1130,7 @@
         {
           "t": "l",
           "say": "ពេលព្រឹក ខ្ញុំផឹកកាហ្វេ",
-          "q": "Que boit-il le matin ?",
+          "q": "Que boit la personne le matin ?",
           "opts": [
             "du café",
             "du thé",
@@ -1141,7 +1141,7 @@
         {
           "t": "l",
           "say": "ខ្ញុំស្រេកទឹក សុំទឹកមួយកែវ",
-          "q": "Que veut-il ?",
+          "q": "Que veut la personne ?",
           "opts": [
             "un verre d'eau",
             "un café",

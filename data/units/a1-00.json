@@ -305,7 +305,106 @@
             "a": "ញ៉ាំហើយ"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "c",
+          "q": "Tu quittes tes amis le soir. Tu leur dis :",
+          "opts": [
+            "លាហើយ",
+            "សួស្តី",
+            "អរគុណ"
+          ],
+          "a": "លាហើយ"
+        },
+        {
+          "t": "c",
+          "q": "Tu bouscules quelqu'un sans le faire exprès. Tu dis :",
+          "opts": [
+            "សុំទោស",
+            "អរគុណ",
+            "ជំរាបសួរ"
+          ],
+          "a": "សុំទោស"
+        },
+        {
+          "t": "c",
+          "q": "Un garde te propose du thé. Tu refuses : « non ».",
+          "opts": [
+            "ទេ",
+            "បាទ",
+            "ចាស"
+          ],
+          "a": "ទេ"
+        },
+        {
+          "t": "l",
+          "say": "អរគុណច្រើន",
+          "q": "Que dit la personne ?",
+          "opts": [
+            "Merci beaucoup",
+            "Pardon",
+            "À plus tard"
+          ],
+          "a": "Merci beaucoup"
+        },
+        {
+          "t": "l",
+          "say": "ជំរាបសួរ លោកតា",
+          "q": "À qui parle-t-on, poliment ?",
+          "opts": [
+            "à un vieil homme",
+            "à un enfant",
+            "à une jeune fille"
+          ],
+          "a": "à un vieil homme"
+        },
+        {
+          "t": "dlg",
+          "line": "លាហើយ!",
+          "fr": "Au revoir !",
+          "opts": [
+            "ជួបគ្នាពេលក្រោយ",
+            "ជំរាបសួរ",
+            "សុំទោស"
+          ],
+          "a": "ជួបគ្នាពេលក្រោយ",
+          "npc": {
+            "A": "Frère Sammuel",
+            "H": "Chef Kaltunk"
+          },
+          "v": "m"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "On arrive",
+            "On s'en va"
+          ],
+          "items": [
+            [
+              "សួស្តី",
+              0
+            ],
+            [
+              "ជំរាបសួរ",
+              0
+            ],
+            [
+              "លាហើយ",
+              1
+            ],
+            [
+              "ជួបគ្នាពេលក្រោយ",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "d",
+          "say": "លាហើយ"
+        }
+      ]
     },
     {
       "id": "q2",
@@ -493,7 +592,101 @@
             "a": "ថាម៉េច?"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "c",
+          "q": "Tu as enfin compris l'explication. Tu dis :",
+          "opts": [
+            "យល់ហើយ",
+            "មិនយល់ទេ",
+            "និយាយម្ដងទៀត"
+          ],
+          "a": "យល់ហើយ"
+        },
+        {
+          "t": "l",
+          "say": "និយាយយឺតៗបានទេ?",
+          "q": "Que demande la personne ?",
+          "opts": [
+            "de parler lentement",
+            "de répéter",
+            "de partir"
+          ],
+          "a": "de parler lentement"
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំអត់យល់ទេ",
+          "q": "Que dit la personne ?",
+          "opts": [
+            "Je ne comprends pas",
+            "J'ai compris",
+            "Merci beaucoup"
+          ],
+          "a": "Je ne comprends pas"
+        },
+        {
+          "t": "g",
+          "q": "« bouclier » ភាសាខ្មែរថា___?",
+          "fr": "Comment dit-on « bouclier » en khmer ?",
+          "opts": [
+            "ម៉េច",
+            "ណា",
+            "ប៉ុន្មាន"
+          ],
+          "a": "ម៉េច"
+        },
+        {
+          "t": "e",
+          "ctx": "« J'ai compris, merci. »",
+          "toks": [
+            "ខ្ញុំ",
+            "មិនយល់",
+            "អរគុណ"
+          ],
+          "bad": 1,
+          "fix": "ខ្ញុំយល់ហើយ អរគុណ"
+        },
+        {
+          "t": "o",
+          "fr": "Répétez, s'il vous plaît.",
+          "words": [
+            "សូម",
+            "និយាយ",
+            "ម្ដងទៀត"
+          ]
+        },
+        {
+          "t": "s",
+          "cats": [
+            "Je comprends",
+            "Je ne comprends pas"
+          ],
+          "items": [
+            [
+              "យល់ហើយ",
+              0
+            ],
+            [
+              "ខ្ញុំយល់ហើយ",
+              0
+            ],
+            [
+              "មិនយល់ទេ",
+              1
+            ],
+            [
+              "អត់យល់ទេ",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំយល់ហើយ"
+        }
+      ]
     },
     {
       "id": "q3",
@@ -711,7 +904,129 @@
             "a": "ប៉ុណ្ណឹងបានហើយ"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "num",
+          "q": "បួន + ប្រាំ = ?",
+          "opts": [
+            "៩",
+            "៨",
+            "៤"
+          ],
+          "a": "៩"
+        },
+        {
+          "t": "num",
+          "q": "ដប់ − បី = ?",
+          "opts": [
+            "៧",
+            "៣",
+            "៦"
+          ],
+          "a": "៧"
+        },
+        {
+          "t": "l",
+          "say": "ប្រាំបី",
+          "q": "Quel chiffre entends-tu ?",
+          "opts": [
+            "៨",
+            "៣",
+            "៥",
+            "៩"
+          ],
+          "a": "៨"
+        },
+        {
+          "t": "l",
+          "say": "ពីរ",
+          "q": "Quel chiffre entends-tu ?",
+          "opts": [
+            "២",
+            "៧",
+            "៥"
+          ],
+          "a": "២"
+        },
+        {
+          "t": "l",
+          "say": "ប្រាំមួយ",
+          "q": "Quel chiffre entends-tu ?",
+          "opts": [
+            "៦",
+            "១",
+            "៥"
+          ],
+          "a": "៦"
+        },
+        {
+          "t": "c",
+          "q": "Le chiffre ៣ se lit :",
+          "opts": [
+            "បី",
+            "ប្រាំបី",
+            "បួន"
+          ],
+          "a": "បី"
+        },
+        {
+          "t": "c",
+          "q": "Combien de doigts sur une main ?",
+          "opts": [
+            "ប្រាំ",
+            "ដប់",
+            "បួន"
+          ],
+          "a": "ប្រាំ"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "Pairs",
+            "Impairs"
+          ],
+          "items": [
+            [
+              "ពីរ",
+              0
+            ],
+            [
+              "បួន",
+              0
+            ],
+            [
+              "ប្រាំបី",
+              0
+            ],
+            [
+              "បី",
+              1
+            ],
+            [
+              "ប្រាំពីរ",
+              1
+            ],
+            [
+              "ប្រាំបួន",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "o",
+          "fr": "Compte : six, sept, huit.",
+          "words": [
+            "ប្រាំមួយ",
+            "ប្រាំពីរ",
+            "ប្រាំបី"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "ដប់"
+        }
+      ]
     }
   ],
   "elite": {

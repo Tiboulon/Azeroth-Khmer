@@ -1120,13 +1120,13 @@
     {
      "t": "l",
      "say": "ខ្ញុំមិនទាន់ស្គាល់អ្នកជិតខាងទេ",
-     "q": "Que dit-il ?",
+     "q": "Que dit la personne ?",
      "opts": [
-      "Il ne connaît pas encore ses voisins",
-      "Il connaît bien ses voisins",
-      "Il n'aime pas ses voisins"
+      "Elle ne connaît pas encore ses voisins",
+      "Elle connaît bien ses voisins",
+      "Elle n'aime pas ses voisins"
      ],
-     "a": "Il ne connaît pas encore ses voisins"
+     "a": "Elle ne connaît pas encore ses voisins"
     },
     {
      "t": "dlg",
@@ -1797,7 +1797,7 @@
     {
      "t": "l",
      "say": "ខ្ញុំនឹងហៅជាងភ្លើងថ្ងៃស្អែក",
-     "q": "Qui va-t-il appeler, et quand ?",
+     "q": "Qui la personne va-t-elle appeler, et quand ?",
      "opts": [
       "L'électricien, demain",
       "Le plombier, demain",
