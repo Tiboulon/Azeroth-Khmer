@@ -457,7 +457,138 @@
             "a": "ប៉ុន្មាន?"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "c",
+          "q": "« Je voudrais un demi-kilo de porc. »",
+          "opts": [
+            "ខ្ញុំចង់ទិញសាច់ជ្រូកកន្លះគីឡូ",
+            "ខ្ញុំចង់ទិញសាច់គោកន្លះគីឡូ",
+            "ខ្ញុំចង់ទិញសាច់ជ្រូកពីរគីឡូ"
+          ],
+          "a": "ខ្ញុំចង់ទិញសាច់ជ្រូកកន្លះគីឡូ"
+        },
+        {
+          "t": "l",
+          "say": "មីងលក់ចេក និងស្វាយ",
+          "q": "Que vend la marchande ?",
+          "opts": [
+            "des bananes et des mangues",
+            "du poisson et du riz",
+            "des œufs et du lait"
+          ],
+          "a": "des bananes et des mangues"
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំចង់ទិញអង្ករប្រាំគីឡូ",
+          "q": "Qu'est-ce qu'il achète ?",
+          "opts": [
+            "cinq kilos de riz",
+            "cinq mangues",
+            "un demi-kilo de riz"
+          ],
+          "a": "cinq kilos de riz"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Salma Saldean",
+            "H": "Zargh"
+          },
+          "v": "f",
+          "line": "បងយកប៉ុន្មានគីឡូ?",
+          "fr": "Tu en prends combien de kilos ?",
+          "opts": [
+            "ពីរគីឡូ",
+            "ពីរនាក់",
+            "ពីរកែវ"
+          ],
+          "a": "ពីរគីឡូ"
+        },
+        {
+          "t": "g",
+          "q": "ពងមាន់ប្រាំមួយ___",
+          "fr": "six œufs",
+          "opts": [
+            "គ្រាប់",
+            "ផ្លែ",
+            "នាក់"
+          ],
+          "a": "គ្រាប់"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "Au kilo (គីឡូ)",
+            "Au fruit (ផ្លែ)"
+          ],
+          "items": [
+            [
+              "អង្ករ",
+              0
+            ],
+            [
+              "សាច់គោ",
+              0
+            ],
+            [
+              "ត្រី",
+              0
+            ],
+            [
+              "ស្វាយ",
+              1
+            ],
+            [
+              "ក្រូច",
+              1
+            ],
+            [
+              "ម្នាស់",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "e",
+          "ctx": "« Le vendeur vend du poisson. »",
+          "toks": [
+            "ពូ",
+            "ទិញ",
+            "ត្រី"
+          ],
+          "bad": 1,
+          "fix": "ពូលក់ត្រី"
+        },
+        {
+          "t": "o",
+          "fr": "Je veux acheter deux kilos de bœuf.",
+          "words": [
+            "ខ្ញុំ",
+            "ចង់",
+            "ទិញ",
+            "សាច់គោ",
+            "ពីរ",
+            "គីឡូ"
+          ]
+        },
+        {
+          "t": "c",
+          "q": "« Vous vendez des œufs ? » (à une marchande)",
+          "opts": [
+            "មីងលក់ពងមាន់ទេ?",
+            "មីងទិញពងមាន់ទេ?",
+            "មីងញ៉ាំពងមាន់ទេ?"
+          ],
+          "a": "មីងលក់ពងមាន់ទេ?"
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំចង់ទិញត្រី"
+        }
+      ]
     },
     {
       "id": "q2",
@@ -664,7 +795,121 @@
             "a": "ពីរពាន់បានអត់?"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "l",
+          "say": "បីពាន់រៀល",
+          "q": "Combien ça coûte ?",
+          "opts": [
+            "3 000 riels",
+            "300 riels",
+            "30 000 riels"
+          ],
+          "a": "3 000 riels"
+        },
+        {
+          "t": "l",
+          "say": "មួយម៉ឺនប្រាំពាន់រៀល",
+          "q": "Combien ça coûte ?",
+          "opts": [
+            "15 000 riels",
+            "10 500 riels",
+            "5 000 riels"
+          ],
+          "a": "15 000 riels"
+        },
+        {
+          "t": "l",
+          "say": "ដប់ដុល្លារកន្លះ",
+          "q": "Combien ça coûte ?",
+          "opts": [
+            "10,50 $",
+            "10 $",
+            "1,50 $"
+          ],
+          "a": "10,50 $"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Verna Furlbrow",
+            "H": "Tonga Runetotem"
+          },
+          "v": "f",
+          "line": "ស្វាយមួយគីឡូ ប្រាំពាន់រៀល",
+          "fr": "Cinq mille riels le kilo de mangues.",
+          "opts": [
+            "បួនពាន់បានទេ?",
+            "ខ្ញុំស្រេកទឹក",
+            "ខ្ញុំឈ្មោះធីបូ"
+          ],
+          "a": "បួនពាន់បានទេ?"
+        },
+        {
+          "t": "c",
+          "q": "« 50 000 riels »",
+          "opts": [
+            "ប្រាំម៉ឺនរៀល",
+            "ប្រាំពាន់រៀល",
+            "ប្រាំសែនរៀល"
+          ],
+          "a": "ប្រាំម៉ឺនរៀល"
+        },
+        {
+          "t": "g",
+          "q": "ត្រីនេះ___ប៉ុន្មាន?",
+          "fr": "Ce poisson coûte combien ?",
+          "opts": [
+            "ថ្លៃ",
+            "ថោក",
+            "ឆ្ងាញ់"
+          ],
+          "a": "ថ្លៃ"
+        },
+        {
+          "t": "num",
+          "q": "Un kilo de porc coûte ២ម៉ឺន riels. Combien pour un demi-kilo ?",
+          "opts": [
+            "១ម៉ឺន",
+            "២ម៉ឺន",
+            "៥ពាន់"
+          ],
+          "a": "១ម៉ឺន"
+        },
+        {
+          "t": "c",
+          "q": "« Ce n'est pas cher du tout ! »",
+          "opts": [
+            "ថោកណាស់!",
+            "ថ្លៃណាស់!",
+            "ឆ្ងាញ់ណាស់!"
+          ],
+          "a": "ថោកណាស់!"
+        },
+        {
+          "t": "e",
+          "ctx": "« C'est trop cher, vous pouvez baisser le prix ? »",
+          "toks": [
+            "ថោក",
+            "ពេក",
+            "ចុះថ្លៃ",
+            "បានទេ?"
+          ],
+          "bad": 0,
+          "fix": "ថ្លៃពេក ចុះថ្លៃបានទេ?"
+        },
+        {
+          "t": "o",
+          "fr": "Ces fruits coûtent combien ?",
+          "words": [
+            "ផ្លែឈើ",
+            "នេះ",
+            "ថ្លៃ",
+            "ប៉ុន្មាន"
+          ]
+        }
+      ]
     },
     {
       "id": "q3",
@@ -870,7 +1115,136 @@
             "a": "ស៊ីបាយ!"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "c",
+          "q": "« Je n'ai pas faim. »",
+          "opts": [
+            "ខ្ញុំមិនឃ្លានទេ",
+            "ខ្ញុំឃ្លានណាស់",
+            "ខ្ញុំមិនស្រេកទឹកទេ"
+          ],
+          "a": "ខ្ញុំមិនឃ្លានទេ"
+        },
+        {
+          "t": "l",
+          "say": "ពេលព្រឹក ខ្ញុំផឹកកាហ្វេ",
+          "q": "Que boit-il le matin ?",
+          "opts": [
+            "du café",
+            "du thé",
+            "du jus d'orange"
+          ],
+          "a": "du café"
+        },
+        {
+          "t": "l",
+          "say": "ខ្ញុំស្រេកទឹក សុំទឹកមួយកែវ",
+          "q": "Que veut-il ?",
+          "opts": [
+            "un verre d'eau",
+            "un café",
+            "une assiette de riz"
+          ],
+          "a": "un verre d'eau"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Gryan Stoutmantle",
+            "H": "Sergra Darkthorn"
+          },
+          "v": "m",
+          "line": "ឃ្លានបាយទេ?",
+          "fr": "Tu as faim ?",
+          "opts": [
+            "ឃ្លានណាស់",
+            "ថ្លៃណាស់",
+            "ពីរគីឡូ"
+          ],
+          "a": "ឃ្លានណាស់"
+        },
+        {
+          "t": "g",
+          "q": "ខ្ញុំ___ ខ្ញុំចង់ផឹកទឹក",
+          "fr": "J'ai soif, je veux boire de l'eau.",
+          "opts": [
+            "ស្រេកទឹក",
+            "ឃ្លាន",
+            "ឆ្អែត"
+          ],
+          "a": "ស្រេកទឹក"
+        },
+        {
+          "t": "s",
+          "cats": [
+            "On mange (ញ៉ាំ)",
+            "On boit (ផឹក)"
+          ],
+          "items": [
+            [
+              "ពងមាន់",
+              0
+            ],
+            [
+              "ត្រី",
+              0
+            ],
+            [
+              "បន្លែ",
+              0
+            ],
+            [
+              "ទឹកដោះគោ",
+              1
+            ],
+            [
+              "កាហ្វេ",
+              1
+            ],
+            [
+              "ទឹក",
+              1
+            ]
+          ]
+        },
+        {
+          "t": "c",
+          "q": "« le dîner »",
+          "opts": [
+            "អាហារពេលល្ងាច",
+            "អាហារថ្ងៃត្រង់",
+            "អាហារពេលព្រឹក"
+          ],
+          "a": "អាហារពេលល្ងាច"
+        },
+        {
+          "t": "o",
+          "fr": "Le soir, je bois du thé.",
+          "words": [
+            "ពេលល្ងាច",
+            "ខ្ញុំ",
+            "ផឹក",
+            "តែ"
+          ]
+        },
+        {
+          "t": "e",
+          "ctx": "« Je bois du lait. »",
+          "toks": [
+            "ខ្ញុំ",
+            "ញ៉ាំ",
+            "ទឹកដោះគោ"
+          ],
+          "bad": 1,
+          "fix": "ខ្ញុំផឹកទឹកដោះគោ"
+        },
+        {
+          "t": "d",
+          "say": "ខ្ញុំស្រេកទឹក"
+        }
+      ]
     },
     {
       "id": "q4",
@@ -1066,7 +1440,128 @@
             "a": "ជល់មួយ!"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Aubergiste Heather",
+            "H": "Aubergiste Boorand Plainswind"
+          },
+          "v": "f",
+          "line": "បងចង់ផឹកអ្វី?",
+          "fr": "Qu'est-ce que tu veux boire ?",
+          "opts": [
+            "សុំតែទឹកកកមួយកែវ",
+            "សុំបាយមួយចាន",
+            "សុំគិតលុយ"
+          ],
+          "a": "សុំតែទឹកកកមួយកែវ"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Aubergiste Heather",
+            "H": "Aubergiste Boorand Plainswind"
+          },
+          "v": "f",
+          "line": "ដាក់ម្ទេសទេ?",
+          "fr": "Je mets du piment ?",
+          "opts": [
+            "ដាក់តិចៗ",
+            "ពីរដុល្លារ",
+            "ខ្ចប់"
+          ],
+          "a": "ដាក់តិចៗ"
+        },
+        {
+          "t": "l",
+          "say": "សុំគុយទាវពីរចាន និងកាហ្វេមួយកែវ",
+          "q": "Qu'est-ce qu'il commande ?",
+          "opts": [
+            "deux soupes de nouilles et un café",
+            "une soupe de nouilles et deux cafés",
+            "deux cafés"
+          ],
+          "a": "deux soupes de nouilles et un café"
+        },
+        {
+          "t": "l",
+          "say": "សុំស្លាបព្រា និងសម",
+          "q": "Que demande-t-il ?",
+          "opts": [
+            "une cuillère et une fourchette",
+            "des baguettes",
+            "une assiette et un verre"
+          ],
+          "a": "une cuillère et une fourchette"
+        },
+        {
+          "t": "c",
+          "q": "« Le menu, s'il vous plaît. »",
+          "opts": [
+            "សុំម៉ឺនុយ",
+            "សុំគិតលុយ",
+            "សុំចង្កឹះ"
+          ],
+          "a": "សុំម៉ឺនុយ"
+        },
+        {
+          "t": "c",
+          "q": "« À emporter, s'il vous plaît. »",
+          "opts": [
+            "សុំខ្ចប់",
+            "ញ៉ាំនៅទីនេះ",
+            "សុំកែវមួយ"
+          ],
+          "a": "សុំខ្ចប់"
+        },
+        {
+          "t": "g",
+          "q": "សុំទឹកក្រូចពីរ___",
+          "fr": "Deux verres de jus d'orange, s'il vous plaît.",
+          "opts": [
+            "កែវ",
+            "គ្រាប់",
+            "គីឡូ"
+          ],
+          "a": "កែវ"
+        },
+        {
+          "t": "g",
+          "q": "___ដាក់ស្ករ",
+          "fr": "Ne mets pas de sucre.",
+          "opts": [
+            "កុំ",
+            "សុំ",
+            "ចង់"
+          ],
+          "a": "កុំ"
+        },
+        {
+          "t": "e",
+          "ctx": "« Une bouteille d'eau, s'il vous plaît. »",
+          "toks": [
+            "សុំ",
+            "ទឹក",
+            "មួយ",
+            "ចាន"
+          ],
+          "bad": 3,
+          "fix": "សុំទឹកមួយដប"
+        },
+        {
+          "t": "o",
+          "fr": "Une assiette de riz au poulet, s'il vous plaît.",
+          "words": [
+            "សុំ",
+            "បាយ",
+            "សាច់មាន់",
+            "មួយ",
+            "ចាន"
+          ]
+        }
+      ]
     },
     {
       "id": "q5",
@@ -1267,7 +1762,115 @@
             "a": "ឆ្ងាញ់ស្លាប់!"
           }
         }
-      }
+      },
+      "exam": [
+        {
+          "t": "c",
+          "q": "« Ce n'est pas épicé. »",
+          "opts": [
+            "មិនហឹរទេ",
+            "ហឹរណាស់",
+            "មិនផ្អែមទេ"
+          ],
+          "a": "មិនហឹរទេ"
+        },
+        {
+          "t": "c",
+          "q": "Le citron vert (ក្រូចឆ្មារ), c'est…",
+          "opts": [
+            "ជូរ",
+            "ផ្អែម",
+            "ប្រៃ"
+          ],
+          "a": "ជូរ"
+        },
+        {
+          "t": "l",
+          "say": "គុយទាវនេះប្រៃពេក",
+          "q": "Que pense-t-il de la soupe ?",
+          "opts": [
+            "trop salée",
+            "trop sucrée",
+            "trop épicée"
+          ],
+          "a": "trop salée"
+        },
+        {
+          "t": "l",
+          "say": "កាហ្វេនេះល្វីងណាស់",
+          "q": "Comment est le café ?",
+          "opts": [
+            "très amer",
+            "très sucré",
+            "pas bon"
+          ],
+          "a": "très amer"
+        },
+        {
+          "t": "dlg",
+          "npc": {
+            "A": "Fermier Saldean",
+            "H": "Helbrim"
+          },
+          "v": "m",
+          "line": "ម្ហូបខ្មែរ ហឹរទេ?",
+          "fr": "La cuisine khmère, c'est épicé ?",
+          "opts": [
+            "ហឹរតិចៗ",
+            "ពីរចាន",
+            "ខ្ញុំស្រេកទឹក"
+          ],
+          "a": "ហឹរតិចៗ"
+        },
+        {
+          "t": "g",
+          "q": "នំនេះ___ណាស់",
+          "fr": "Ce gâteau est très sucré.",
+          "opts": [
+            "ផ្អែម",
+            "ប្រៃ",
+            "ល្វីង"
+          ],
+          "a": "ផ្អែម"
+        },
+        {
+          "t": "e",
+          "ctx": "« Ce plat n'est pas salé. »",
+          "toks": [
+            "ម្ហូប",
+            "នេះ",
+            "មិន",
+            "ផ្អែម",
+            "ទេ"
+          ],
+          "bad": 3,
+          "fix": "ម្ហូបនេះមិនប្រៃទេ"
+        },
+        {
+          "t": "c",
+          "q": "« Je n'ai plus faim, merci. »",
+          "opts": [
+            "ខ្ញុំឆ្អែតហើយ អរគុណ",
+            "ខ្ញុំឃ្លានហើយ អរគុណ",
+            "ខ្ញុំស្រេកទឹក អរគុណ"
+          ],
+          "a": "ខ្ញុំឆ្អែតហើយ អរគុណ"
+        },
+        {
+          "t": "o",
+          "fr": "Cette soupe est trop acide.",
+          "words": [
+            "សម្ល",
+            "នេះ",
+            "ជូរ",
+            "ពេក"
+          ]
+        },
+        {
+          "t": "d",
+          "say": "មិនហឹរទេ"
+        }
+      ]
     }
   ],
   "elite": {
