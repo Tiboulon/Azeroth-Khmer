@@ -45,6 +45,8 @@ export function migrate(c) {
   }
   c.bastion = c.bastion || {};
   c.recruits = c.recruits || []; c.party = c.party || []; c.board = c.board || null;
+  // insignes de vaillance : les anciens personnages reçoivent ceux de leurs exploits passés
+  if (c.insignia == null) c.insignia = Object.keys(c.kills || {}).length + Object.values(c.stars || {}).filter(v => v >= 3).length;
   return c;
 }
 
@@ -55,7 +57,7 @@ export function newChar(name, faction, cls) {
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
-    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null
+    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   return c;
@@ -282,4 +284,19 @@ export function recruitStats(c, r) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 }, main = recruitInfo(r).K.main;
   Object.values(r.eq).forEach(k => Object.entries(itemStats(c, k, main)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
   return t;
+}
+
+// Talents d'une recrue : le 1er au palier bleu (Vétéran), le 2e au palier violet (Champion)
+export function recruitTalents(r) {
+  const { S } = recruitInfo(r), fx = D.recruits.talentFx[S.role];
+  return S.talents.map(([name, desc], i) => ({ name, desc, fx: fx[i], on: r.q >= 3 + i }));
+}
+export function promoteCost(c, r) { const p = D.recruits.promote[r.q + 1]; return p || null; }
+export function canPromote(c, r) {
+  const p = promoteCost(c, r); if (!p) return false;
+  return c.insignia >= p.insignia && c.copper >= p.copper && (!p.lvl || levelOf(c.xp).level >= p.lvl);
+}
+export function promote(c, r) {
+  if (!canPromote(c, r)) return false;
+  const p = promoteCost(c, r); c.insignia -= p.insignia; c.copper -= p.copper; r.q++; return true;
 }

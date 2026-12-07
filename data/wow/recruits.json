@@ -38,6 +38,11 @@
    "name": "Champion",
    "mult": 1.1,
    "price": 20000
+  },
+  "5": {
+   "name": "Héros",
+   "mult": 1.15,
+   "price": 0
   }
  },
  "refresh": {
@@ -316,7 +321,17 @@
      "fx": [
       "taunt"
      ],
-     "desc": "Bouclier levé, il provoque l'ennemi pour qu'il le frappe, lui."
+     "desc": "Bouclier levé, il provoque l'ennemi pour qu'il le frappe, lui.",
+     "talents": [
+      [
+       "Mur protecteur",
+       "Encaisse 10 % de dégâts en moins."
+      ],
+      [
+       "Dernier rempart",
+       "Sous 25 % de vie, récupère 20 % de sa vie (une fois)."
+      ]
+     ]
     },
     {
      "id": "arms",
@@ -325,7 +340,17 @@
      "fx": [
       "bleed"
      ],
-     "desc": "Ses coups de taille font saigner : les blessures continuent de coûter de la vie."
+     "desc": "Ses coups de taille font saigner : les blessures continuent de coûter de la vie.",
+     "talents": [
+      [
+       "Coups mortels",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Exécution",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     }
    ]
   },
@@ -350,7 +375,17 @@
      "fx": [
       "daggers"
      ],
-     "desc": "Deux dagues, des coups rapides et des critiques fréquents."
+     "desc": "Deux dagues, des coups rapides et des critiques fréquents.",
+     "talents": [
+      [
+       "Lames dansantes",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Coup mortel",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "assa",
@@ -359,7 +394,17 @@
      "fx": [
       "poison"
      ],
-     "desc": "Ses lames sont enduites de poison : des dégâts magiques qui rongent la cible."
+     "desc": "Ses lames sont enduites de poison : des dégâts magiques qui rongent la cible.",
+     "talents": [
+      [
+       "Poison mortel",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Ciblage des points faibles",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     }
    ]
   },
@@ -381,7 +426,17 @@
      "fx": [
       "ignite"
      ],
-     "desc": "Boules de feu et embrasement : les critiques mettent le feu à la cible."
+     "desc": "Boules de feu et embrasement : les critiques mettent le feu à la cible.",
+     "talents": [
+      [
+       "Pyroblast",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Brûlure",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "frost",
@@ -390,7 +445,17 @@
      "fx": [
       "freeze"
      ],
-     "desc": "Gèle un ennemi au début de chaque manche, puis le ralentit."
+     "desc": "Gèle un ennemi au début de chaque manche, puis le ralentit.",
+     "talents": [
+      [
+       "Gel prolongé",
+       "Le gel dure 2 tours."
+      ],
+      [
+       "Cône de froid",
+       "Gèle aussi un deuxième ennemi pendant 1 tour."
+      ]
+     ]
     }
    ]
   },
@@ -412,7 +477,17 @@
      "fx": [
       "burst"
      ],
-     "desc": "Traits de l'ombre et Brûlure de l'ombre : de gros dégâts magiques."
+     "desc": "Traits de l'ombre et Brûlure de l'ombre : de gros dégâts magiques.",
+     "talents": [
+      [
+       "Ruine",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Brûlure de l'ombre",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "affli",
@@ -422,7 +497,17 @@
       "fear",
       "dot"
      ],
-     "desc": "Fait fuir un ennemi au début de chaque manche et l'accable de malédictions."
+     "desc": "Fait fuir un ennemi au début de chaque manche et l'accable de malédictions.",
+     "talents": [
+      [
+       "Peur prolongée",
+       "La peur dure 2 tours."
+      ],
+      [
+       "Hurlement de terreur",
+       "Fait fuir aussi un deuxième ennemi pendant 1 tour."
+      ]
+     ]
     }
    ]
   },
@@ -446,7 +531,17 @@
       "first",
       "sharp"
      ],
-     "desc": "Tire de loin : il frappe le premier, et vise juste."
+     "desc": "Tire de loin : il frappe le premier, et vise juste.",
+     "talents": [
+      [
+       "Visée",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Tir mortel",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "bm",
@@ -455,7 +550,17 @@
      "fx": [
       "pet"
      ],
-     "desc": "Son familier se bat à ses côtés et frappe à chaque tour."
+     "desc": "Son familier se bat à ses côtés et frappe à chaque tour.",
+     "talents": [
+      [
+       "Courroux bestial",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Tuer",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     }
    ]
   },
@@ -476,7 +581,17 @@
      "fx": [
       "aura_dmg"
      ],
-     "desc": "Ses totems de Force de la terre et de Furie-des-vents : toute l'escouade frappe plus fort."
+     "desc": "Ses totems de Force de la terre et de Furie-des-vents : toute l'escouade frappe plus fort.",
+     "talents": [
+      [
+       "Totems améliorés",
+       "Ses totems donnent 50 % de puissance en plus à l'escouade."
+      ],
+      [
+       "Totem de grâce aérienne",
+       "Toute l'escouade commence la manche avec 5 % de vie en plus."
+      ]
+     ]
     },
     {
      "id": "ele",
@@ -485,7 +600,17 @@
      "fx": [
       "chain"
      ],
-     "desc": "Chaîne d'éclairs : chaque sort touche deux ennemis."
+     "desc": "Chaîne d'éclairs : chaque sort touche deux ennemis.",
+     "talents": [
+      [
+       "Fureur élémentaire",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Horion de terre",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "resto",
@@ -494,7 +619,17 @@
      "fx": [
       "heal"
      ],
-     "desc": "Vague de soins et totem guérisseur."
+     "desc": "Vague de soins et totem guérisseur.",
+     "talents": [
+      [
+       "Vague de soins supérieure",
+       "Ses soins rendent 26 % de vie au lieu de 22 %."
+      ],
+      [
+       "Salve de guérison",
+       "Tous les 3 tours, soigne toute l'escouade de 6 %."
+      ]
+     ]
     }
    ]
   },
@@ -514,7 +649,17 @@
      "fx": [
       "aura_def"
      ],
-     "desc": "Bénédiction de sanctuaire et aura de dévotion : toute l'escouade encaisse moins."
+     "desc": "Bénédiction de sanctuaire et aura de dévotion : toute l'escouade encaisse moins.",
+     "talents": [
+      [
+       "Aura de dévotion améliorée",
+       "Sa bénédiction protège 50 % de plus."
+      ],
+      [
+       "Bénédiction des rois",
+       "Toute l'escouade commence la manche avec 5 % de vie en plus."
+      ]
+     ]
     },
     {
      "id": "holy",
@@ -523,7 +668,17 @@
      "fx": [
       "heal"
      ],
-     "desc": "Lumière sacrée : de grands soins, au bon moment."
+     "desc": "Lumière sacrée : de grands soins, au bon moment.",
+     "talents": [
+      [
+       "Lumière sacrée supérieure",
+       "Ses soins rendent 26 % de vie au lieu de 22 %."
+      ],
+      [
+       "Illumination",
+       "Tous les 3 tours, soigne toute l'escouade de 6 %."
+      ]
+     ]
     },
     {
      "id": "prot",
@@ -532,7 +687,17 @@
      "fx": [
       "taunt"
      ],
-     "desc": "Défenseur de la Lumière : il attire les coups sur lui."
+     "desc": "Défenseur de la Lumière : il attire les coups sur lui.",
+     "talents": [
+      [
+       "Bouclier divin",
+       "Encaisse 10 % de dégâts en moins."
+      ],
+      [
+       "Imposition des mains",
+       "Sous 25 % de vie, récupère 20 % de sa vie (une fois)."
+      ]
+     ]
     },
     {
      "id": "ret",
@@ -541,7 +706,17 @@
      "fx": [
       "burst"
      ],
-     "desc": "Sceau d'autorité et Jugement : la Lumière comme une masse."
+     "desc": "Sceau d'autorité et Jugement : la Lumière comme une masse.",
+     "talents": [
+      [
+       "Croisé",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Marteau de courroux",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     }
    ]
   },
@@ -564,7 +739,17 @@
      "fx": [
       "heal"
      ],
-     "desc": "Soins et prières : personne ne tombe tant qu'il est debout."
+     "desc": "Soins et prières : personne ne tombe tant qu'il est debout.",
+     "talents": [
+      [
+       "Soins supérieurs",
+       "Ses soins rendent 26 % de vie au lieu de 22 %."
+      ],
+      [
+       "Prière de soins",
+       "Tous les 3 tours, soigne toute l'escouade de 6 %."
+      ]
+     ]
     },
     {
      "id": "shadow",
@@ -573,7 +758,17 @@
      "fx": [
       "dot"
      ],
-     "desc": "Mot de l'ombre : Douleur, et la folie qui ronge l'esprit."
+     "desc": "Mot de l'ombre : Douleur, et la folie qui ronge l'esprit.",
+     "talents": [
+      [
+       "Forme d'Ombre",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Mot de l'ombre : Mort",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     }
    ]
   },
@@ -593,7 +788,17 @@
      "fx": [
       "bleed"
      ],
-     "desc": "Forme de félin : griffes, lacérations et saignements."
+     "desc": "Forme de félin : griffes, lacérations et saignements.",
+     "talents": [
+      [
+       "Instinct du prédateur",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Morsure féroce",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "bear",
@@ -602,7 +807,17 @@
      "fx": [
       "taunt"
      ],
-     "desc": "Forme d'ours : une montagne de fourrure qui attire les coups."
+     "desc": "Forme d'ours : une montagne de fourrure qui attire les coups.",
+     "talents": [
+      [
+       "Peau épaisse",
+       "Encaisse 10 % de dégâts en moins."
+      ],
+      [
+       "Régénération frénétique",
+       "Sous 25 % de vie, récupère 20 % de sa vie (une fois)."
+      ]
+     ]
     },
     {
      "id": "moon",
@@ -611,7 +826,17 @@
      "fx": [
       "chain"
      ],
-     "desc": "Forme de sélénien : Feu lunaire et Colère touchent plusieurs ennemis."
+     "desc": "Forme de sélénien : Feu lunaire et Colère touchent plusieurs ennemis.",
+     "talents": [
+      [
+       "Courroux de la nature",
+       "+5 % de chances de coup critique."
+      ],
+      [
+       "Typhon",
+       "+30 % de dégâts contre une cible sous 30 % de vie."
+      ]
+     ]
     },
     {
      "id": "tree",
@@ -620,7 +845,17 @@
      "fx": [
       "hot"
      ],
-     "desc": "Forme d'arbre de vie : soins qui durent dans le temps sur toute l'escouade."
+     "desc": "Forme d'arbre de vie : soins qui durent dans le temps sur toute l'escouade.",
+     "talents": [
+      [
+       "Récupération rapide",
+       "Ses soins rendent 26 % de vie au lieu de 22 %."
+      ],
+      [
+       "Tranquillité",
+       "Tous les 3 tours, soigne toute l'escouade de 6 %."
+      ]
+     ]
     }
    ]
   }
@@ -631,5 +866,42 @@
   "dps": "Dégâts",
   "control": "Contrôle",
   "support": "Soutien"
+ },
+ "promote": {
+  "3": {
+   "insignia": 3,
+   "copper": 10000
+  },
+  "4": {
+   "insignia": 6,
+   "copper": 30000
+  },
+  "5": {
+   "insignia": 12,
+   "copper": 100000,
+   "lvl": 50
+  }
+ },
+ "talentFx": {
+  "tank": [
+   "wall",
+   "laststand"
+  ],
+  "heal": [
+   "bigheal",
+   "groupheal"
+  ],
+  "dps": [
+   "crit",
+   "execute"
+  ],
+  "control": [
+   "cc2",
+   "cc_all"
+  ],
+  "support": [
+   "aura+",
+   "rally"
+  ]
  }
 }

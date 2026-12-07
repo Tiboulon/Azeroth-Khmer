@@ -1,10 +1,10 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes (mesuré par simulation)
-const CLASS_POW = { warrior: 1.05, paladin: 1.2, mage: 1.12, priest: .82, shaman: 1.2, warlock: 1.08, rogue: 1.05 };
+const CLASS_POW = { warrior: 1.05, paladin: 1.2, mage: 1.12, priest: 1.15, shaman: 1.2, warlock: 1, rogue: 1.05 };
 
 /* ---------- Combattants ---------- */
 // Héros : ses vraies stats. En champ de bataille, tout le monde a +15 % de critique de base.
@@ -31,16 +31,16 @@ export function recruitUnit(c, r) {
   const L = levelOf(c.xp).level, { K, S } = recruitInfo(r), st = recruitStats(c, r), q = D.recruits.quality[r.q].mult;
   const pw = SPEC_POW[`${r.cls}.${r.spec}`] || 1;
   const hp = Math.round(((95 + L * 11) * ROLE_HP[S.role] * q + st.sta * 2) * Math.sqrt(pw));
-  const fx = S.fx;
-  return { id: r.id, name: r.name, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, recruit: true,
+  const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
+  return { id: r.id, name: r.name, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
     max: hp, hp, atk: ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
-    crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0), res: st.res || 0 };
+    crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0 };
 }
 
 /* ---------- Une manche ---------- */
 // stance : 'atk' (+15 % de dégâts, −10 % de défense) ou 'def' (−15 % de dégâts subis, −10 % de dégâts)
 export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) {
-  const units = [hero, ...allies, ...foes].map(u => ({ fx: [], ...u, hp: u.max, stun: 0, shield: 0, acts: 0, dots: [] }));
+  const units = [hero, ...allies, ...foes].map(u => ({ fx: [], tal: [], ...u, hp: u.max, stun: 0, shield: 0, acts: 0, dots: [] }));
   const H = units[0];
   const log = [];
   const side = s => units.filter(u => u.side === s && u.hp > 0);
@@ -48,7 +48,9 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
   const st = { potion, bop: false, revived: false, layhands: false, sheep: null };
   if (spell === 'earthbind') mod[1].out *= .9;
   // auras des recrues de soutien
-  units.forEach(u => { if (u.fx.includes('aura_dmg')) mod[u.side].out *= 1.1; if (u.fx.includes('aura_def')) mod[u.side].inn *= .9; });
+  units.forEach(u => { const k = u.tal.includes('aura+') ? 1.5 : 1; if (u.fx.includes('aura_dmg')) mod[u.side].out *= 1 + .1 * k; if (u.fx.includes('aura_def')) mod[u.side].inn *= 1 - .1 * k; });
+  // Bénédiction des rois / Totem de grâce aérienne : +10 % de vie pour l'escouade
+  [0, 1].forEach(sd => { if (units.some(u => u.side === sd && u.tal.includes('rally'))) units.filter(u => u.side === sd).forEach(u => { u.max = Math.round(u.max * 1.05); u.hp = u.max; }); });
 
   // Ouverture : sorts JcJ et Métamorphose
   const foesAlive = () => side(1);
@@ -58,9 +60,11 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
   if (spell === 'cheap') { const f = strongest(); f.stun = 2; log.push({ t: `Coup bas : ${f.name} est étourdi.`, k: 'spell' }); }
   if (spell === 'fear') { const f = strongest(); f.stun = 1; log.push({ t: `Peur : ${f.name} s'enfuit.`, k: 'spell' }); }
   if (spell === 'pws') { H.shield = Math.round(H.max * .25); log.push({ t: 'Mot de pouvoir : Bouclier.', k: 'spell' }); }
-  units.filter(u => u.side === 0 && (u.fx.includes('freeze') || u.fx.includes('fear'))).forEach(u => {
-    const f = foesAlive().filter(x => !x.stun).sort((a, b) => b.atk - a.atk)[0]; if (!f) return;
-    f.stun = 1; log.push({ t: u.fx.includes('freeze') ? `${u.name} gèle ${f.name}.` : `${u.name} fait fuir ${f.name}.`, k: 'spell' });
+  units.filter(u => u.fx.includes('freeze') || u.fx.includes('fear')).forEach(u => {
+    const targets = side(1 - u.side).filter(x => !x.stun).sort((a, b) => b.atk - a.atk);
+    const f = targets[0]; if (!f) return;
+    f.stun = u.tal.includes('cc2') ? 2 : 1; log.push({ t: u.fx.includes('freeze') ? `${u.name} gèle ${f.name}.` : `${u.name} fait fuir ${f.name}.`, k: 'spell' });
+    if (u.tal.includes('cc_all') && targets[1]) { targets[1].stun = 1; log.push({ t: `${u.name} contrôle aussi ${targets[1].name}.`, k: 'spell' }); }
   });
   if (H.cls === 'mage') { const f = strongest(); f.stun = Math.max(f.stun, 2); log.push({ t: `Métamorphose : ${f.name} est changé en mouton.`, k: 'spell' }); }
 
@@ -69,7 +73,8 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
     const critP = Math.max(.02, a.crit - d.res * .01);
     const crit = forceCrit || Math.random() < critP;
     const critMult = Math.max(1.5, 2 - d.res * .02);
-    let dmg = Math.round(a.atk * rnd(.75, 1.25) * mult * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1));
+    let dmg = Math.round(a.atk * rnd(.75, 1.25) * mult * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1)
+      * (d.tal?.includes('wall') ? .9 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
     if (d.shield) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; }
     d.hp = Math.max(0, d.hp - dmg);
     log.push({ t: `${a.name} ${crit ? 'inflige un coup critique à' : 'frappe'} ${d.name} : −${dmg}`, k: crit ? 'crit' : 'hit', side: a.side, tgt: d.id, hp: d.hp });
@@ -78,6 +83,7 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
     if (d === H && H.hp > 0 && H.hp < H.max * .25 && H.cls === 'paladin' && !st.layhands) { st.layhands = true; H.hp = H.max; log.push({ t: 'Imposition des mains : vie entièrement rendue.', k: 'heal', tgt: H.id, hp: H.hp }); }
     if (d === H && H.hp > 0 && H.hp < H.max * .35 && st.potion) { st.potion = false; st.potionUsed = true; H.hp = Math.min(H.max, H.hp + Math.round(H.max * .35)); log.push({ t: 'Tu bois une potion de soins.', k: 'heal', tgt: H.id, hp: H.hp }); }
     if (d === H && H.hp <= 0 && H.cls === 'shaman' && !st.revived) { st.revived = true; H.hp = Math.round(H.max * .4); log.push({ t: 'Réincarnation ! Tu reviens au combat.', k: 'heal', tgt: H.id, hp: H.hp }); }
+    if (d.hp > 0 && d.hp < d.max * .25 && d.tal?.includes('laststand') && !d.ls) { d.ls = 1; d.hp = Math.min(d.max, d.hp + Math.round(d.max * .2)); log.push({ t: `${d.name} : dernier rempart !`, k: 'heal', tgt: d.id, hp: d.hp }); }
     if (d.hp > 0 && a.fx) {
       if (a.fx.includes('bleed')) d.dots.push({ n: a.atk * .08, t: 3, from: a.name, kind: 'saignement', side: a.side });
       if (a.fx.includes('poison') || a.fx.includes('dot')) d.dots.push({ n: a.atk * .09, t: 3, from: a.name, kind: a.fx.includes('poison') ? 'poison' : 'ombre', side: a.side });
@@ -109,8 +115,9 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
       if (u.stun > 0) { u.stun--; continue; }
       u.acts++;
       const mates = side(u.side), enemies = side(1 - u.side);
-      if (u.role === 'heal' && !u.hero && heal(u, mates, .22)) continue;
-      if (u.hero && u.cls === 'priest' && u.acts % 3 === 0 && heal(u, mates, .22)) continue;
+      if (u.tal.includes('groupheal') && u.acts % 3 === 0) { mates.forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * .06)); log.push({ t: `${u.name} soigne ${m.name}`, k: 'heal', side: u.side, tgt: m.id, hp: m.hp }); }); } // en plus de son action
+      if (u.role === 'heal' && !u.hero && heal(u, mates, u.tal.includes('bigheal') ? .26 : .22)) continue;
+      if (u.hero && u.cls === 'priest' && heal(u, mates, .2)) continue;
       // cible : le soigneur d'abord pour l'IA ennemie, sinon le plus faible
       const taunter = enemies.filter(e => e.fx.includes('taunt'));
       const tgt = (taunter.length && Math.random() < .4 ? taunter[0] : null) || (u.side === 1 ? enemies.find(e => e.role === 'heal') : null) || enemies.sort((a, b) => a.hp - b.hp)[0];
@@ -131,12 +138,26 @@ export function fight({ hero, allies, foes, stance, foeStance, spell, potion }) 
 export function squads(c, bg) {
   const L = levelOf(c.xp).level, r = rankOf(c);
   const tier = r <= 5 ? 0 : r <= 9 ? 1 : r <= 13 ? 2 : 3;
-  const mult = 1.3 + tier * .05;
+  const mult = 1 + tier * .05;
   const party = (c.party || []).map(id => c.recruits.find(r => r.id === id)).filter(Boolean).slice(0, 2);
-  const def = bg.allies[c.faction].map(([n, role]) => npc(n, role, 0, L, 1, 0));
+  // un héros prêtre soigne déjà : ses alliés par défaut sont alors deux combattants
+  const def = bg.allies[c.faction].map(([n, role]) => c.cls === 'priest' && role === 'heal' ? npc(bg.allies[c.faction][0][0], 'dps', 0, L, 1, 0) : npc(n, role, 0, L, 1, 0));
   const allies = [...party.map(r => recruitUnit(c, r)), ...def].slice(0, 2);
   const luck = .88 + Math.random() * .24; // chaque manche, l'escouade adverse est plus ou moins en forme
-  const foes = bg.foes[c.faction].map(([n, role]) => npc(n, role, 1, L, mult * luck, tier * 3));
+  // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.
+  // Elle se renforce avec ton rang et avec la qualité de tes propres recrues (appariement).
+  const other = { faction: c.faction === 'A' ? 'H' : 'A', xp: c.xp, recruits: [], bastion: {} };
+  const ours = party.reduce((a, r) => a + (r.q - 2), 0);
+  const foeQ = Math.min(5, 2 + tier);
+  const roles = ['tank', 'dps', 'heal'];
+  const foes = roles.map(role => {
+    let r; for (let i = 0; i < 40; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role || (role === 'dps' && recruitInfo(r).S.role === 'control')) break; }
+    r.q = foeQ; r.id = 'f' + Math.random().toString(36).slice(2, 9);
+    const u = recruitUnit(c, r); const k = FOE_BASE * mult * luck * (1 + ours * .035);
+    return { ...u, side: 1, name: `${r.name} (${recruitInfo(r).K.name})`, max: Math.round(u.max * k), hp: Math.round(u.max * k), atk: u.atk * k, res: tier * 3 };
+  });
   return { allies, foes };
 }
+// calibré par simulation : ~55 % de victoires au niveau 10 avec les alliés par défaut
+const FOE_BASE = globalThis.__foeBase ?? 1.17;
 export const honorFor = (win, caps) => (win ? 40 : 15) + 5 * caps;
