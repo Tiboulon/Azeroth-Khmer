@@ -186,14 +186,16 @@
     "doigt",
     "arme",
     "main gauche",
-    "distance"
+    "distance",
+    "tabard"
   ],
   "stats": {
     "sta": "Endurance",
     "int": "Intelligence",
     "str": "Force",
     "agi": "Agilité",
-    "spi": "Esprit"
+    "spi": "Esprit",
+    "res": "Résilience"
   },
   "quality": [
     "Médiocre",

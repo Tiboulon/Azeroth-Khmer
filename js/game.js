@@ -14,6 +14,7 @@ export async function loadData() {
   units.forEach(u => D.unitById[u.id] = u);
   D.translit = await j('data/translit.json').catch(() => ({}));
   D.tutorial = await j('data/tutorial.json').catch(() => null);
+  D.pvp = await j('data/wow/pvp.json').catch(() => null);
 }
 
 /* ---------- Stockage local ---------- */
@@ -32,6 +33,8 @@ export function migrate(c) {
     if (typeof st === 'number' && st > 0) { lessons.forEach(([id]) => { c.script[id] = Math.max(c.script[id] || 0, st); }); delete c.script[ch]; }
   }
   c.tips = c.tips || {};
+  c.pvp = c.pvp || { honor: 0, tokens: 5, wins: {}, played: 0, won: 0 }; // cadeau de bienvenue pour les personnages déjà avancés
+  c.bag = c.bag || {};
   return c;
 }
 
@@ -40,7 +43,8 @@ export function newChar(name, faction, cls) {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     name, faction, cls, xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
-    opts: { translit: false }, dungeonsDone: 0, lastBackup: null
+    opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
+    pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {}
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   return c;
@@ -84,14 +88,21 @@ export function giveItem(c, k, equip = false, noEquip = false) {
   const cur = c.eq[it.slot];
   if (equip || !cur || score(c, k) > score(c, cur)) c.eq[it.slot] = k;
 }
+// Stats d'un objet pour ce personnage : « main » = la caractéristique principale de sa classe (objets JcJ)
+export function itemStats(c, k) {
+  const it = item(k), main = D.classes.classes[c.cls].main, out = {};
+  Object.entries(it?.stats || {}).forEach(([s, v]) => { const key = s === 'main' ? main : s; out[key] = (out[key] || 0) + v; });
+  return out;
+}
 export function score(c, k) {
   const it = item(k); if (!it) return 0;
   const main = D.classes.classes[c.cls].main;
-  return Object.entries(it.stats || {}).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : 1), 0) + it.q;
+  // la Résilience ne sert qu'en champ de bataille : elle pèse peu dans le choix automatique
+  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : 1), 0) + it.q;
 }
 export function stats(c) {
-  const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0 };
-  Object.values(c.eq).forEach(k => Object.entries(item(k)?.stats || {}).forEach(([s, v]) => t[s] += v));
+  const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };
+  Object.values(c.eq).forEach(k => Object.entries(itemStats(c, k)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
   const L = levelOf(c.xp).level;
   t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L;
   return t;
@@ -179,3 +190,24 @@ export function heroize(it, f) {
   const h = HERO[f] || HERO.A;
   return JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));
 }
+
+/* ---------- Honneur et jetons de bataille ---------- */
+// Les jetons ne viennent que de l'apprentissage ; une bataille en coûte un.
+export function giveTokens(c, n) {
+  if (!D.pvp || n <= 0) return 0;
+  const before = c.pvp.tokens;
+  c.pvp.tokens = Math.min(D.pvp.tokenCap, c.pvp.tokens + n);
+  return c.pvp.tokens - before;
+}
+// Rang atteint : l'honneur cumulé, plafonné par le niveau (et toutes les batailles gagnées pour le rang 14)
+export function rankOf(c) {
+  if (!D.pvp) return 0;
+  const L = levelOf(c.xp).level;
+  let r = 0;
+  D.pvp.ranks.forEach((R, i) => {
+    if (c.pvp.honor >= R.honor && L >= R.lvl && (!R.allBg || D.pvp.bgs.every(b => c.pvp.wins[b.id]))) r = i + 1;
+  });
+  return r;
+}
+export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
+export const titled = c => { const r = rankOf(c); return r ? `${rankName(c, r)} ${c.name}` : c.name; };

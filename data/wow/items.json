@@ -850,5 +850,107 @@
    "sta": 3,
    "str": 2
   }
+ },
+ "pvp_tabard_A": {
+  "name": "Tabard de Hurlevent",
+  "slot": "tabard",
+  "q": 1,
+  "stats": {},
+  "pvp": true
+ },
+ "pvp_tabard_H": {
+  "name": "Tabard d'Orgrimmar",
+  "slot": "tabard",
+  "q": 1,
+  "stats": {},
+  "pvp": true
+ },
+ "pvp_cloak_A": {
+  "name": "Cape de caporal",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 2,
+   "main": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_cloak_H": {
+  "name": "Cape de grunt",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 2,
+   "main": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_insignia_A": {
+  "name": "Insigne de l'Alliance",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 2,
+   "main": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_insignia_H": {
+  "name": "Insigne de la Horde",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 2,
+   "main": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_bracers_A": {
+  "name": "Brassards de sergent-chef",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_bracers_H": {
+  "name": "Brassards de sergent-chef",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_boots_A": {
+  "name": "Bottes de sergent-major",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_boots_H": {
+  "name": "Bottes d'adjudant",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 4
+  },
+  "pvp": true
  }
 }

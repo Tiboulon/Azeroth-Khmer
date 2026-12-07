@@ -1,0 +1,53 @@
+{
+ "_note": "Champs de bataille et rangs d'honneur. Rien ici ne donne d'XP : l'honneur se gagne avec des jetons de bataille, et les jetons uniquement en apprenant.",
+ "tokenCap": 10,
+ "ranks": [
+  { "A": "Soldat", "H": "Éclaireur", "honor": 1, "lvl": 10 },
+  { "A": "Caporal", "H": "Grunt", "honor": 150, "lvl": 10 },
+  { "A": "Sergent", "H": "Sergent", "honor": 400, "lvl": 10 },
+  { "A": "Sergent-chef", "H": "Sergent-chef", "honor": 750, "lvl": 10 },
+  { "A": "Sergent-major", "H": "Adjudant", "honor": 1200, "lvl": 10 },
+  { "A": "Chevalier", "H": "Garde de pierre", "honor": 1800, "lvl": 30 },
+  { "A": "Chevalier-lieutenant", "H": "Garde de sang", "honor": 2500, "lvl": 30 },
+  { "A": "Chevalier-capitaine", "H": "Légionnaire", "honor": 3300, "lvl": 30 },
+  { "A": "Chevalier-champion", "H": "Centurion", "honor": 4200, "lvl": 30 },
+  { "A": "Lieutenant-commandant", "H": "Champion", "honor": 5200, "lvl": 50 },
+  { "A": "Commandant", "H": "Lieutenant-général", "honor": 6300, "lvl": 50 },
+  { "A": "Maréchal", "H": "Général", "honor": 7500, "lvl": 50 },
+  { "A": "Grand maréchal", "H": "Seigneur de guerre", "honor": 8800, "lvl": 50 },
+  { "A": "Connétable", "H": "Grand seigneur de guerre", "honor": 10200, "lvl": 60, "allBg": true }
+ ],
+ "bgs": [
+  { "id": "wsg", "name": "Goulet des Chanteguerres", "lvl": 10, "icon": "flag",
+    "side": { "A": "Sentinelles d'Aile-argent", "H": "Voltigeurs chanteguerres" },
+    "story": { "A": "Dans la forêt d'Orneval, les orcs du clan Chanteguerre abattent les arbres sacrés. Les Sentinelles d'Aile-argent ont besoin de toi : vole leur drapeau, défends le tien. Première équipe à 3 captures.",
+               "H": "Les elfes de la nuit d'Orneval harcèlent les bûcherons du clan Chanteguerre. Les Voltigeurs ont besoin de toi : vole leur drapeau, défends le tien. Première équipe à 3 captures." },
+    "allies": { "A": [["Sentinelle d'Aile-argent", "dps"], ["Prêtresse de la lune", "heal"]], "H": [["Voltigeur chanteguerre", "dps"], ["Chaman chanteguerre", "heal"]] },
+    "foes": { "A": [["Voltigeur chanteguerre", "dps"], ["Grunt chanteguerre", "tank"], ["Chaman chanteguerre", "heal"]], "H": [["Sentinelle d'Aile-argent", "dps"], ["Druidesse d'Aile-argent", "tank"], ["Prêtresse de la lune", "heal"]] } },
+  { "id": "ab", "name": "Bassin d'Arathi", "lvl": 20, "icon": "tower", "soon": true },
+  { "id": "angkor", "name": "Bataille d'Angkor", "lvl": 40, "icon": "temple", "soon": true },
+  { "id": "av", "name": "Vallée d'Alterac", "lvl": 51, "icon": "snow", "soon": true }
+ ],
+ "spells": {
+  "warrior": { "id": "charge", "name": "Charge", "icon": "charge", "desc": "Au début de chaque manche, étourdit un ennemi pendant 1 tour." },
+  "paladin": { "id": "bop", "name": "Bénédiction de protection", "icon": "bubble", "desc": "Une fois par manche, quand tu tombes sous 30 % de vie, tu es immunisé pendant 1 tour." },
+  "mage": { "id": "nova", "name": "Nova de givre", "icon": "frost", "desc": "Au début de chaque manche, gèle tous les ennemis pendant 1 tour." },
+  "priest": { "id": "pws", "name": "Mot de pouvoir : Bouclier", "icon": "bubble", "desc": "Au début de chaque manche, un bouclier absorbe 25 % de tes points de vie en dégâts." },
+  "shaman": { "id": "earthbind", "name": "Totem de lien terrestre", "icon": "totem", "desc": "Les ennemis infligent 10 % de dégâts en moins." },
+  "warlock": { "id": "fear", "name": "Peur", "icon": "fear", "desc": "Au début de chaque manche, l'ennemi le plus dangereux fuit pendant 1 tour." },
+  "rogue": { "id": "cheap", "name": "Coup bas", "icon": "stun", "desc": "Au début de chaque manche, étourdit l'ennemi le plus dangereux pendant 2 tours." }
+ },
+ "spellRank": 3,
+ "shop": [
+  { "id": "potion", "name": "Potion de soins mineure", "icon": "potion", "price": 500, "desc": "Combat de boss ou d'élite : rend 40 % de tes points de vie (une par combat). Champ de bataille : bue automatiquement sous 35 % de vie, une par match." },
+  { "id": "elixir", "name": "Élixir de défense mineur", "icon": "potion", "price": 800, "desc": "Champ de bataille : +15 % de points de vie pendant tout le match suivant." },
+  { "id": "whet", "name": "Pierre à aiguiser grossière", "icon": "whet", "price": 400, "desc": "Champ de bataille : +5 % de chances de coup critique pendant tout le match suivant." }
+ ],
+ "gear": [
+  { "item": "pvp_tabard", "rank": 1, "price": 2000 },
+  { "item": "pvp_cloak", "rank": 2, "price": 4000 },
+  { "item": "pvp_insignia", "rank": 3, "price": 6000 },
+  { "item": "pvp_bracers", "rank": 4, "price": 8000 },
+  { "item": "pvp_boots", "rank": 5, "price": 10000 }
+ ]
+}
