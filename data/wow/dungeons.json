@@ -179,7 +179,8 @@
     "mechanic": {
      "id": "nova",
      "name": "Évasion",
-     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
     },
     "loot": [
      "debt_collector",

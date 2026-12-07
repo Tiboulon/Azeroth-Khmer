@@ -428,7 +428,7 @@ function runSession(cfg) {
     $('[data-quit]').onclick = quit;
     $('[data-ab]')?.addEventListener('click', useAbility);
     if (combat && cfg.boss.mechanic?.id === 'nova') {
-      const bar = $('[data-timer]'); const T = 20000, t0 = Date.now();
+      const bar = $('[data-timer]'); const T = (cfg.boss.mechanic.seconds || 20) * 1000, t0 = Date.now();
       const tick = () => { const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: 'Temps écoulé : la Nova de feu t\'a touché.' }); } else R.timer = setTimeout(tick, 100); };
       tick();
     }
