@@ -203,6 +203,9 @@ export function squads(c, bg) {
   // un héros prêtre soigne déjà : ses alliés par défaut sont alors deux combattants
   const def = bg.allies[c.faction].map(([n, role]) => c.cls === 'priest' && role === 'heal' ? npc(bg.allies[c.faction][0][0], 'dps', 0, L, 1, 0) : npc(n, role, 0, L, 1, 0));
   const allies = [...party.map(r => recruitUnit(c, r)), ...def].slice(0, 2);
+  // appariement sur l'équipement : plus ton héros est équipé, plus l'escouade d'en face l'est aussi (en partie seulement)
+  const st = stats(c), gear = st.sta + st[D.classes.classes[c.cls].main] + (st.res || 0) - 2 * (2 + L);
+  const gearK = 1 + GEAR_K * Math.max(0, gear - 20);
   const luck = .82 + Math.random() * .36; // chaque manche, l'escouade adverse est plus ou moins en forme
   // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.
   // Elle se renforce avec ton rang et avec la qualité de tes propres recrues (appariement).
@@ -213,13 +216,13 @@ export function squads(c, bg) {
   const foes = roles.map(role => {
     let r; for (let i = 0; i < 40; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role || (role === 'dps' && recruitInfo(r).S.role === 'control')) break; }
     r.q = foeQ; r.id = 'f' + Math.random().toString(36).slice(2, 9);
-    const u = recruitUnit(c, r); const k = FOE_BASE * mult * luck * (1 + ours * .015);
+    const u = recruitUnit(c, r); const k = FOE_BASE * mult * gearK * luck * (1 + ours * .015);
     return { ...u, side: 1, name: `${r.name} (${recruitInfo(r).K.name})`, max: Math.round(u.max * k), hp: Math.round(u.max * k), atk: u.atk * k, res: tier * 3 };
   });
   return { allies, foes };
 }
 // calibré par simulation : ~45 % de victoires avec les alliés par défaut, ~60 % avec deux recrues vertes, ~70 % en violet
-const FOE_BASE = globalThis.__foeBase ?? 1.4;
+const FOE_BASE = globalThis.__foeBase ?? 1.4, GEAR_K = globalThis.__gearK ?? .0025;
 // une victoire ~160 d'honneur ; chaque scène gagnée compte, même dans la défaite
 export const honorFor = (win, scenes) => (win ? 120 : 30) + 20 * scenes;
 
