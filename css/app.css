@@ -160,3 +160,4 @@ details summary{cursor:pointer}
 .bgu{margin:6px 0}.bgu.down{opacity:.35}.bgu .bar{height:8px}
 .bglog{max-height:220px;overflow:auto;line-height:1.45}
 .bglog .l-crit{color:#ffb347;font-weight:700}.bglog .l-heal{color:#7ddc8a}.bglog .l-spell{color:#b9a6ff;font-weight:700}.bglog .l-down{color:#e0584a}
+.slot-h{font-size:.95rem;margin:16px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}

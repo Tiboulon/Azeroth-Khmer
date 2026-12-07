@@ -94,6 +94,12 @@ export function itemStats(c, k) {
   Object.entries(it?.stats || {}).forEach(([s, v]) => { const key = s === 'main' ? main : s; out[key] = (out[key] || 0) + v; });
   return out;
 }
+// Niveau d'objet propre à l'app : calculé sur le budget de caractéristiques (la Résilience compte moitié) et la qualité
+export function ilvl(k) {
+  const it = item(k); if (!it) return 0;
+  const b = Object.entries(it.stats || {}).reduce((a, [s, v]) => a + (s === 'res' ? v / 2 : v), 0);
+  return Math.max(1, Math.round(b * 2.5 + it.q * 2));
+}
 export function score(c, k) {
   const it = item(k); if (!it) return 0;
   const main = D.classes.classes[c.cls].main;
