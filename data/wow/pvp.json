@@ -1,53 +1,908 @@
 {
  "_note": "Champs de bataille et rangs d'honneur. Rien ici ne donne d'XP : l'honneur se gagne avec des jetons de bataille, et les jetons uniquement en apprenant.",
- "tokenCap": 10,
+ "tokenCap": 3,
  "ranks": [
-  { "A": "Soldat", "H": "Éclaireur", "honor": 1, "lvl": 10 },
-  { "A": "Caporal", "H": "Grunt", "honor": 150, "lvl": 10 },
-  { "A": "Sergent", "H": "Sergent", "honor": 400, "lvl": 10 },
-  { "A": "Sergent-chef", "H": "Sergent-chef", "honor": 750, "lvl": 10 },
-  { "A": "Sergent-major", "H": "Adjudant", "honor": 1200, "lvl": 10 },
-  { "A": "Chevalier", "H": "Garde de pierre", "honor": 1800, "lvl": 30 },
-  { "A": "Chevalier-lieutenant", "H": "Garde de sang", "honor": 2500, "lvl": 30 },
-  { "A": "Chevalier-capitaine", "H": "Légionnaire", "honor": 3300, "lvl": 30 },
-  { "A": "Chevalier-champion", "H": "Centurion", "honor": 4200, "lvl": 30 },
-  { "A": "Lieutenant-commandant", "H": "Champion", "honor": 5200, "lvl": 50 },
-  { "A": "Commandant", "H": "Lieutenant-général", "honor": 6300, "lvl": 50 },
-  { "A": "Maréchal", "H": "Général", "honor": 7500, "lvl": 50 },
-  { "A": "Grand maréchal", "H": "Seigneur de guerre", "honor": 8800, "lvl": 50 },
-  { "A": "Connétable", "H": "Grand seigneur de guerre", "honor": 10200, "lvl": 60, "allBg": true }
+  {
+   "A": "Soldat",
+   "H": "Éclaireur",
+   "honor": 1,
+   "lvl": 10
+  },
+  {
+   "A": "Caporal",
+   "H": "Grunt",
+   "honor": 150,
+   "lvl": 10
+  },
+  {
+   "A": "Sergent",
+   "H": "Sergent",
+   "honor": 400,
+   "lvl": 10
+  },
+  {
+   "A": "Sergent-chef",
+   "H": "Sergent-chef",
+   "honor": 750,
+   "lvl": 10
+  },
+  {
+   "A": "Sergent-major",
+   "H": "Adjudant",
+   "honor": 1200,
+   "lvl": 10
+  },
+  {
+   "A": "Chevalier",
+   "H": "Garde de pierre",
+   "honor": 1800,
+   "lvl": 30
+  },
+  {
+   "A": "Chevalier-lieutenant",
+   "H": "Garde de sang",
+   "honor": 2500,
+   "lvl": 30
+  },
+  {
+   "A": "Chevalier-capitaine",
+   "H": "Légionnaire",
+   "honor": 3300,
+   "lvl": 30
+  },
+  {
+   "A": "Chevalier-champion",
+   "H": "Centurion",
+   "honor": 4200,
+   "lvl": 30
+  },
+  {
+   "A": "Lieutenant-commandant",
+   "H": "Champion",
+   "honor": 5200,
+   "lvl": 50
+  },
+  {
+   "A": "Commandant",
+   "H": "Lieutenant-général",
+   "honor": 6300,
+   "lvl": 50
+  },
+  {
+   "A": "Maréchal",
+   "H": "Général",
+   "honor": 7500,
+   "lvl": 50
+  },
+  {
+   "A": "Grand maréchal",
+   "H": "Seigneur de guerre",
+   "honor": 8800,
+   "lvl": 50
+  },
+  {
+   "A": "Connétable",
+   "H": "Grand seigneur de guerre",
+   "honor": 10200,
+   "lvl": 60,
+   "allBg": true
+  }
  ],
  "bgs": [
-  { "id": "wsg", "name": "Goulet des Chanteguerres", "lvl": 10, "icon": "flag",
-    "side": { "A": "Sentinelles d'Aile-argent", "H": "Voltigeurs chanteguerres" },
-    "story": { "A": "Dans la forêt d'Orneval, les orcs du clan Chanteguerre abattent les arbres sacrés. Les Sentinelles d'Aile-argent ont besoin de toi : vole leur drapeau, défends le tien. Première équipe à 3 captures.",
-               "H": "Les elfes de la nuit d'Orneval harcèlent les bûcherons du clan Chanteguerre. Les Voltigeurs ont besoin de toi : vole leur drapeau, défends le tien. Première équipe à 3 captures." },
-    "allies": { "A": [["Sentinelle d'Aile-argent", "dps"], ["Prêtresse de la lune", "heal"]], "H": [["Voltigeur chanteguerre", "dps"], ["Chaman chanteguerre", "heal"]] },
-    "foes": { "A": [["Voltigeur chanteguerre", "dps"], ["Grunt chanteguerre", "tank"], ["Chaman chanteguerre", "heal"]], "H": [["Sentinelle d'Aile-argent", "dps"], ["Druidesse d'Aile-argent", "tank"], ["Prêtresse de la lune", "heal"]] } },
-  { "id": "ab", "name": "Bassin d'Arathi", "lvl": 20, "icon": "tower", "soon": true },
-  { "id": "angkor", "name": "Bataille d'Angkor", "lvl": 40, "icon": "temple", "soon": true },
-  { "id": "av", "name": "Vallée d'Alterac", "lvl": 51, "icon": "snow", "soon": true }
+  {
+   "id": "wsg",
+   "name": "Goulet des Chanteguerres",
+   "lvl": 10,
+   "icon": "flag",
+   "side": {
+    "A": "Sentinelles d'Aile-argent",
+    "H": "Voltigeurs chanteguerres"
+   },
+   "story": {
+    "A": "Dans la forêt d'Orneval, les orcs du clan Chanteguerre abattent les arbres sacrés. Les Sentinelles d'Aile-argent ont besoin de toi. La bataille se joue en 3 scènes : gagnes-en 2 pour l'emporter.",
+    "H": "Les elfes de la nuit d'Orneval harcèlent les bûcherons du clan Chanteguerre. Les Voltigeurs ont besoin de toi. La bataille se joue en 3 scènes : gagnes-en 2 pour l'emporter."
+   },
+   "allies": {
+    "A": [
+     [
+      "Sentinelle d'Aile-argent",
+      "dps"
+     ],
+     [
+      "Prêtresse de la lune",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Voltigeur chanteguerre",
+      "dps"
+     ],
+     [
+      "Chaman chanteguerre",
+      "heal"
+     ]
+    ]
+   },
+   "foes": {
+    "A": [
+     [
+      "Voltigeur chanteguerre",
+      "dps"
+     ],
+     [
+      "Grunt chanteguerre",
+      "tank"
+     ],
+     [
+      "Chaman chanteguerre",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Sentinelle d'Aile-argent",
+      "dps"
+     ],
+     [
+      "Druidesse d'Aile-argent",
+      "tank"
+     ],
+     [
+      "Prêtresse de la lune",
+      "heal"
+     ]
+    ]
+   },
+   "scenes": {
+    "A": [
+     {
+      "id": "camp",
+      "stage": 1,
+      "title": "Le camp des bûcherons",
+      "text": "Fumée noire au-dessus d'Orneval. Les Chanteguerre ont dressé un camp de bûcherons au bord de la rivière : chaque coup de hache fait trembler un arbre millénaire. {a1} serre son arme : « On ne les laisse pas finir la journée. »",
+      "choices": [
+       {
+        "id": "charge",
+        "label": "Charger le camp",
+        "desc": "Frapper fort avant qu'ils s'organisent : +15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} ouvre la marche et prend les coups."
+       },
+       {
+        "id": "fire",
+        "label": "Brûler leurs réserves",
+        "desc": "Les orcs paniquent en voyant leur bois partir en fumée : ils commencent affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} profite de la confusion pour neutraliser leur meilleur guerrier."
+       },
+       {
+        "id": "silent",
+        "label": "Encercler en silence",
+        "desc": "Ton escouade frappe la première, et leur soigneur est surpris.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} choisit sa cible depuis les fougères."
+       }
+      ],
+      "win": "Le camp est à vous. Les haches gisent dans la boue, et la forêt respire.",
+      "lose": "Les orcs tiennent leur camp. Tu recules sous les arbres, la fumée dans les yeux."
+     },
+     {
+      "id": "scouts",
+      "stage": 1,
+      "title": "Les éclaireurs",
+      "text": "Un cri de chouette, puis le silence. Des Voltigeurs chanteguerres ont passé la rivière : ils traquent les prêtresses qui soignent les blessés. Leurs traces sont encore fraîches dans la mousse.",
+      "choices": [
+       {
+        "id": "ambush",
+        "label": "Tendre une embuscade",
+        "desc": "Ils ne te voient pas venir : leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} attend le signal, l'arme prête."
+       },
+       {
+        "id": "protect",
+        "label": "Protéger les prêtresses",
+        "desc": "Tenir la clairière : moins de dégâts subis, et des soins à chaque tour.",
+        "mods": {
+         "inn": 0.88,
+         "hot": 0.03
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} unit sa magie à celle des prêtresses."
+       },
+       {
+        "id": "chase",
+        "label": "Les poursuivre",
+        "desc": "Courir dans les fougères pour les rattraper : +20 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.2,
+         "foeOut": 1.08
+        },
+        "role": "support",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} garde l'escouade groupée pendant la course."
+       }
+      ],
+      "win": "Les éclaireurs fuient vers la rivière. Les prêtresses te saluent d'un signe de tête.",
+      "lose": "Les voltigeurs disparaissent entre les arbres. Une prêtresse est blessée : tu as perdu du temps."
+     },
+     {
+      "id": "flag",
+      "stage": 2,
+      "title": "Le drapeau de la Horde",
+      "text": "Tu es dans leur base. Le drapeau de la Horde claque au vent, juste devant toi. Tu l'arraches… et des cors de guerre résonnent partout. Il faut maintenant le ramener.",
+      "choices": [
+       {
+        "id": "carry",
+        "label": "Le porter toi-même",
+        "desc": "Tu cours avec le drapeau, ton escouade te couvre : +10 % de dégâts.",
+        "mods": {
+         "out": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.88
+        },
+        "roleTxt": "{r} court derrière toi et bloque les poursuivants."
+       },
+       {
+        "id": "tunnel",
+        "label": "Passer par le tunnel",
+        "desc": "Un passage étroit : ils ne peuvent venir qu'un par un. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} bloque l'entrée du tunnel : tous les ennemis perdent un tour."
+       },
+       {
+        "id": "decoy",
+        "label": "Envoyer un leurre",
+        "desc": "Un faux porteur attire une partie de leurs forces : l'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.88
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} protège l'escouade pendant que le leurre file."
+       }
+      ],
+      "win": "Tu plantes le drapeau de la Horde dans ta base. Les Sentinelles crient ton nom.",
+      "lose": "Une hache te frappe dans le dos : le drapeau tombe, et les orcs le reprennent."
+     },
+     {
+      "id": "champion",
+      "stage": 2,
+      "title": "Le champion de la Horde",
+      "text": "Au milieu de la clairière, un orc immense t'attend, couvert de cicatrices et de peintures de guerre. Derrière lui, ses compagnons ricanent. « Viens, petit humain. Viens voir ce que vaut ta Lumière. »",
+      "choices": [
+       {
+        "id": "duel",
+        "label": "Accepter le défi",
+        "desc": "Pour l'honneur : tu frappes plus fort, mais lui aussi.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.88
+        },
+        "roleTxt": "{r} se place à tes côtés : « Pas de duel loyal avec la Horde. »"
+       },
+       {
+        "id": "around",
+        "label": "Le contourner",
+        "desc": "Pas de folie : tu frappes le premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} vise les jambes du champion."
+       },
+       {
+        "id": "healer",
+        "label": "Viser son soigneur",
+        "desc": "Sans soins, même un champion tombe. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal",
+         "out": 1.05
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} jette un sort sur le soigneur avant même le premier coup."
+       }
+      ],
+      "win": "Le champion pose un genou à terre. « Tu… frappes bien, humain. » Il s'enfuit vers son camp.",
+      "lose": "Le champion rit en levant sa hache. Ton escouade doit fuir à travers la clairière."
+     },
+     {
+      "id": "charge",
+      "stage": 3,
+      "title": "La dernière charge",
+      "text": "Le soleil se couche sur Orneval. La Horde rassemble ses derniers guerriers pour un assaut sur ta base. Les Sentinelles te regardent : c'est à toi de décider.",
+      "choices": [
+       {
+        "id": "hold",
+        "label": "Tenir la base",
+        "desc": "Derrière les remparts : −15 % de dégâts subis et un bouclier pour tous.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se plante devant la porte comme un arbre."
+       },
+       {
+        "id": "counter",
+        "label": "Contre-attaquer",
+        "desc": "Les surprendre au milieu de leur charge : tu frappes en premier, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} est déjà au milieu de leurs rangs."
+       },
+       {
+        "id": "moon",
+        "label": "Appeler les prêtresses",
+        "desc": "La lumière d'Élune soigne ton escouade à chaque tour.",
+        "mods": {
+         "hot": 0.05
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} chante avec les prêtresses de la lune."
+       }
+      ],
+      "win": "La charge de la Horde se brise sur vos lames. Orneval est sauvée, au moins pour cette nuit.",
+      "lose": "Les orcs franchissent les remparts. Le drapeau d'Aile-argent disparaît dans la nuit."
+     },
+     {
+      "id": "river",
+      "stage": 3,
+      "title": "La rivière en feu",
+      "text": "Les Chanteguerre ont mis le feu à la rive. Entre les flammes, leurs derniers combattants gardent la route de leur camp. Si tu passes, la bataille est finie.",
+      "choices": [
+       {
+        "id": "through",
+        "label": "Traverser les flammes",
+        "desc": "Le chemin le plus court : +20 % de dégâts, mais le feu te brûle et tu encaisses plus.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} t'entoure d'une protection contre le feu."
+       },
+       {
+        "id": "water",
+        "label": "Passer par la rivière",
+        "desc": "L'eau te protège du feu, et leur soigneur ne te voit pas sortir de l'eau.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} fait jaillir l'eau : tous les ennemis perdent un tour."
+       },
+       {
+        "id": "wait",
+        "label": "Attendre que le feu baisse",
+        "desc": "Ton escouade se soigne avant l'assaut.",
+        "mods": {
+         "hot": 0.04,
+         "inn": 0.9
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne les brûlures de chacun."
+       }
+      ],
+      "win": "Tu sors des flammes, l'arme haute. Les derniers orcs jettent leurs haches.",
+      "lose": "La fumée t'étouffe. Quand elle se dissipe, la Horde est partie avec la victoire."
+     }
+    ],
+    "H": [
+     {
+      "id": "sawmill",
+      "stage": 1,
+      "title": "La scierie attaquée",
+      "text": "Des flèches sifflent au-dessus de la scierie. Les elfes de la nuit attaquent les bûcherons du clan ! Un péon court vers toi, une flèche dans l'épaule : « Chef ! Ils vont tout brûler ! »",
+      "choices": [
+       {
+        "id": "smash",
+        "label": "Foncer dans le tas",
+        "desc": "Pas de plan, on frappe : +15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} entre le premier dans la mêlée."
+       },
+       {
+        "id": "peons",
+        "label": "Armer les péons",
+        "desc": "Les bûcherons se battent avec toi : l'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} organise la défense des péons."
+       },
+       {
+        "id": "flank",
+        "label": "Prendre les archers à revers",
+        "desc": "Tu frappes en premier, et leur soigneuse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} grimpe sur les rondins pour frapper d'en haut."
+       }
+      ],
+      "win": "Les elfes reculent dans la forêt. La scierie tourne encore, et le clan a vu ton courage.",
+      "lose": "Les flèches pleuvent. Tu dois abandonner la scierie aux elfes."
+     },
+     {
+      "id": "eyes",
+      "stage": 1,
+      "title": "Les arbres ont des yeux",
+      "text": "La forêt est trop calme. Un vieux chaman murmure : « Ici, les arbres ont des yeux. » Une branche bouge… Ce n'est pas une branche. Les druides d'Aile-argent sont partout.",
+      "choices": [
+       {
+        "id": "burn",
+        "label": "Brûler les buissons",
+        "desc": "Le feu force les druides à sortir : leur meilleur combattant perd un tour.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} enflamme toute la lisière."
+       },
+       {
+        "id": "circle",
+        "label": "Former un cercle",
+        "desc": "Dos à dos : −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} tient le côté le plus exposé."
+       },
+       {
+        "id": "totems",
+        "label": "Planter des totems",
+        "desc": "Les esprits soignent ton escouade à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} appelle les esprits de l'eau."
+       }
+      ],
+      "win": "Les druides s'enfuient sous forme de bêtes. Les arbres n'ont plus d'yeux, juste des branches.",
+      "lose": "Des racines t'attrapent les pieds. Ton escouade doit fuir la forêt."
+     },
+     {
+      "id": "flag",
+      "stage": 2,
+      "title": "Le drapeau d'Aile-argent",
+      "text": "Tu entres dans la base des elfes. Leur drapeau, bleu et argent, flotte au-dessus de toi. Tu le prends. Un cri résonne dans les arbres : « Arrêtez l'orc ! »",
+      "choices": [
+       {
+        "id": "run",
+        "label": "Courir avec le drapeau",
+        "desc": "Ton escouade te couvre : +10 % de dégâts.",
+        "mods": {
+         "out": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.88
+        },
+        "roleTxt": "{r} court derrière toi et bloque les poursuivantes."
+       },
+       {
+        "id": "wolves",
+        "label": "Siffler les loups",
+        "desc": "Les loups de la Horde arrivent : tu frappes en premier.",
+        "mods": {
+         "first": true,
+         "out": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} saute sur un loup et charge avec toi."
+       },
+       {
+        "id": "roof",
+        "label": "Passer par les toits",
+        "desc": "Un passage difficile : l'ennemi ne peut pas te suivre à plusieurs. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} bloque le passage : tous les ennemis perdent un tour."
+       }
+      ],
+      "win": "Tu jettes le drapeau d'Aile-argent aux pieds du chef de guerre. « Lok'tar ogar ! » crient les tiens.",
+      "lose": "Une flèche te traverse la main. Le drapeau tombe dans l'herbe, et une Sentinelle le reprend."
+     },
+     {
+      "id": "huntress",
+      "stage": 2,
+      "title": "La chasseresse",
+      "text": "Sur un grand tigre blanc, une chasseresse elfe te barre la route. Son glaive brille sous la lune. « Orc, cette forêt a dix mille ans. Tu n'y couperas plus un arbre. »",
+      "choices": [
+       {
+        "id": "duel",
+        "label": "Accepter le combat",
+        "desc": "Pour l'honneur : tu frappes plus fort, mais elle aussi.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.88
+        },
+        "roleTxt": "{r} se place à tes côtés : pas de combat loyal avec l'Alliance."
+       },
+       {
+        "id": "tiger",
+        "label": "Faire fuir le tigre",
+        "desc": "Sans sa monture, elle est moins dangereuse : tu frappes en premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} effraie le tigre, qui part dans la forêt."
+       },
+       {
+        "id": "priestess",
+        "label": "Viser la prêtresse",
+        "desc": "La prêtresse de la lune est derrière elle. Sans ses soins…",
+        "mods": {
+         "stun": "heal",
+         "out": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} se glisse derrière la prêtresse."
+       }
+      ],
+      "win": "La chasseresse saute de son tigre et disparaît entre les arbres. Le chemin est libre.",
+      "lose": "Le glaive tourne et te frappe. Tu tombes dans la mousse ; ton escouade te tire en arrière."
+     },
+     {
+      "id": "ford",
+      "stage": 3,
+      "title": "Le gué",
+      "text": "La rivière sépare les deux camps. Au milieu du gué, les dernières Sentinelles t'attendent, l'eau jusqu'aux genoux. Si tu passes, Orneval est à la Horde.",
+      "choices": [
+       {
+        "id": "charge",
+        "label": "Charger dans l'eau",
+        "desc": "+20 % de dégâts, mais l'eau te ralentit et tu encaisses plus.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} t'entoure d'un bouclier d'esprits."
+       },
+       {
+        "id": "rocks",
+        "label": "Passer par les rochers",
+        "desc": "Tu arrives sur leur côté : tu frappes en premier, leur soigneuse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} fait trembler les rochers : tous les ennemis perdent un tour."
+       },
+       {
+        "id": "turtle",
+        "label": "Avancer en tortue",
+        "desc": "Boucliers levés : −15 % de dégâts subis et une protection pour tous.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} marche devant, le bouclier haut."
+       }
+      ],
+      "win": "Tu sors de l'eau sur l'autre rive. Les elfes reculent : Orneval entend la Horde chanter.",
+      "lose": "Le courant t'emporte. Sur l'autre rive, les Sentinelles lèvent leurs armes vers la lune."
+     },
+     {
+      "id": "palisade",
+      "stage": 3,
+      "title": "La palissade",
+      "text": "La nuit tombe. Les elfes lancent une dernière attaque contre ta palissade. Les bûcherons tiennent des torches, le cœur battant. Le chef de guerre te regarde : « À toi de jouer. »",
+      "choices": [
+       {
+        "id": "hold",
+        "label": "Tenir la palissade",
+        "desc": "Derrière les pieux : −15 % de dégâts subis et une protection pour tous.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se plante devant la porte comme un rocher."
+       },
+       {
+        "id": "sortie",
+        "label": "Sortir les attaquer",
+        "desc": "Les surprendre en pleine course : tu frappes en premier, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} est déjà au milieu de leurs rangs."
+       },
+       {
+        "id": "spirits",
+        "label": "Appeler les esprits",
+        "desc": "Les ancêtres soignent ton escouade à chaque tour.",
+        "mods": {
+         "hot": 0.05
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} frappe le tambour des ancêtres."
+       }
+      ],
+      "win": "La dernière attaque se brise sur tes pieux. Le clan Chanteguerre fera la fête jusqu'à l'aube.",
+      "lose": "Les elfes passent la palissade. Les torches s'éteignent une par une."
+     }
+    ]
+   },
+   "stakes": {
+    "lead": "Deux scènes gagnées : la victoire est déjà à toi. Reste l'honneur, et chaque scène compte.",
+    "tie": "Une scène partout. Tout se joue maintenant.",
+    "behind": "La bataille est perdue… mais pas ton honneur. Montre-leur."
+   },
+   "finale": {
+    "A": {
+     "win": "Le Goulet des Chanteguerres reste aux Sentinelles. Les elfes de la nuit t'offrent une plume d'hippogriffe : ici, tu es chez toi.",
+     "lose": "Ce soir, les haches chantent dans Orneval. Mais les Sentinelles n'oublient rien, et toi non plus : tu reviendras."
+    },
+    "H": {
+     "win": "Le bois d'Orneval part vers Orgrimmar. Ton nom est chanté autour des feux du clan.",
+     "lose": "Les elfes reprennent la forêt. Le chef de guerre crache par terre : « La prochaine fois, on sera prêts. »"
+    }
+   }
+  },
+  {
+   "id": "ab",
+   "name": "Bassin d'Arathi",
+   "lvl": 20,
+   "icon": "tower",
+   "soon": true
+  },
+  {
+   "id": "angkor",
+   "name": "Bataille d'Angkor",
+   "lvl": 40,
+   "icon": "temple",
+   "soon": true
+  },
+  {
+   "id": "av",
+   "name": "Vallée d'Alterac",
+   "lvl": 51,
+   "icon": "snow",
+   "soon": true
+  }
  ],
  "spells": {
-  "warrior": { "id": "charge", "name": "Charge", "icon": "charge", "desc": "Au début de chaque manche, étourdit un ennemi pendant 1 tour." },
-  "paladin": { "id": "bop", "name": "Bénédiction de protection", "icon": "bubble", "desc": "Une fois par manche, quand tu tombes sous 30 % de vie, tu es immunisé pendant 1 tour." },
-  "mage": { "id": "nova", "name": "Nova de givre", "icon": "frost", "desc": "Au début de chaque manche, gèle tous les ennemis pendant 1 tour." },
-  "priest": { "id": "pws", "name": "Mot de pouvoir : Bouclier", "icon": "bubble", "desc": "Au début de chaque manche, un bouclier absorbe 25 % de tes points de vie en dégâts." },
-  "shaman": { "id": "earthbind", "name": "Totem de lien terrestre", "icon": "totem", "desc": "Les ennemis infligent 10 % de dégâts en moins." },
-  "warlock": { "id": "fear", "name": "Peur", "icon": "fear", "desc": "Au début de chaque manche, l'ennemi le plus dangereux fuit pendant 1 tour." },
-  "rogue": { "id": "cheap", "name": "Coup bas", "icon": "stun", "desc": "Au début de chaque manche, étourdit l'ennemi le plus dangereux pendant 2 tours." }
+  "warrior": {
+   "id": "charge",
+   "name": "Charge",
+   "icon": "charge",
+   "desc": "Au début de chaque scène, étourdit un ennemi pendant 1 tour."
+  },
+  "paladin": {
+   "id": "bop",
+   "name": "Bénédiction de protection",
+   "icon": "bubble",
+   "desc": "Une fois par scène, quand tu tombes sous 30 % de vie, tu es immunisé pendant 1 tour."
+  },
+  "mage": {
+   "id": "nova",
+   "name": "Nova de givre",
+   "icon": "frost",
+   "desc": "Au début de chaque scène, gèle tous les ennemis pendant 1 tour."
+  },
+  "priest": {
+   "id": "pws",
+   "name": "Mot de pouvoir : Bouclier",
+   "icon": "bubble",
+   "desc": "Au début de chaque scène, un bouclier absorbe 25 % de tes points de vie en dégâts."
+  },
+  "shaman": {
+   "id": "earthbind",
+   "name": "Totem de lien terrestre",
+   "icon": "totem",
+   "desc": "Les ennemis infligent 10 % de dégâts en moins."
+  },
+  "warlock": {
+   "id": "fear",
+   "name": "Peur",
+   "icon": "fear",
+   "desc": "Au début de chaque scène, l'ennemi le plus dangereux fuit pendant 1 tour."
+  },
+  "rogue": {
+   "id": "cheap",
+   "name": "Coup bas",
+   "icon": "stun",
+   "desc": "Au début de chaque scène, étourdit l'ennemi le plus dangereux pendant 2 tours."
+  }
  },
  "spellRank": 3,
  "shop": [
-  { "id": "potion", "name": "Potion de soins mineure", "icon": "potion", "price": 500, "desc": "Combat de boss ou d'élite : rend 40 % de tes points de vie (une par combat). Champ de bataille : bue automatiquement sous 35 % de vie, une par match." },
-  { "id": "elixir", "name": "Élixir de défense mineur", "icon": "potion", "price": 800, "desc": "Champ de bataille : +15 % de points de vie pendant tout le match suivant." },
-  { "id": "whet", "name": "Pierre à aiguiser grossière", "icon": "whet", "price": 400, "desc": "Champ de bataille : +5 % de chances de coup critique pendant tout le match suivant." }
+  {
+   "id": "potion",
+   "name": "Potion de soins mineure",
+   "icon": "potion",
+   "price": 500,
+   "desc": "Combat de boss ou d'élite : rend 40 % de tes points de vie (une par combat). Champ de bataille : à boire au moment clé d'une scène (une par match)."
+  },
+  {
+   "id": "elixir",
+   "name": "Élixir de défense mineur",
+   "icon": "potion",
+   "price": 800,
+   "desc": "Champ de bataille : +15 % de points de vie pendant tout le match suivant."
+  },
+  {
+   "id": "whet",
+   "name": "Pierre à aiguiser grossière",
+   "icon": "whet",
+   "price": 400,
+   "desc": "Champ de bataille : +5 % de chances de coup critique pendant tout le match suivant."
+  }
  ],
  "gear": [
-  { "item": "pvp_tabard", "rank": 1, "price": 2000 },
-  { "item": "pvp_cloak", "rank": 2, "price": 4000 },
-  { "item": "pvp_insignia", "rank": 3, "price": 6000 },
-  { "item": "pvp_bracers", "rank": 4, "price": 8000 },
-  { "item": "pvp_boots", "rank": 5, "price": 10000 }
+  {
+   "item": "pvp_tabard",
+   "rank": 1,
+   "price": 2000
+  },
+  {
+   "item": "pvp_cloak",
+   "rank": 2,
+   "price": 4000
+  },
+  {
+   "item": "pvp_insignia",
+   "rank": 3,
+   "price": 6000
+  },
+  {
+   "item": "pvp_bracers",
+   "rank": 4,
+   "price": 8000
+  },
+  {
+   "item": "pvp_boots",
+   "rank": 5,
+   "price": 10000
+  }
  ]
 }

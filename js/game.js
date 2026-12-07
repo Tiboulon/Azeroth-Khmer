@@ -36,6 +36,7 @@ export function migrate(c) {
   }
   c.tips = c.tips || {};
   c.pvp = c.pvp || { honor: 0, tokens: 5, wins: {}, played: 0, won: 0 }; // cadeau de bienvenue pour les personnages déjà avancés
+  if (D.pvp) c.pvp.tokens = Math.min(c.pvp.tokens, D.pvp.tokenCap); // plafond passé de 10 à 3
   c.bag = c.bag || {};
   // Bastion : les anciens personnages reçoivent les matériaux de ce qu'ils ont déjà accompli
   if (!c.mats) {
