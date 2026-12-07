@@ -12,10 +12,11 @@ const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 const app = $('#app');
 let tab = 'map';
 const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
-  'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders' };
+  'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
+  'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -179,7 +180,7 @@ function mapView(c) {
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
     h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-7 · Chez moi !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-8 · En forme !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
