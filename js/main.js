@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned } from './game.js';
 import { heroUnit, squads, fight, honorFor } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
@@ -167,6 +167,8 @@ function mapView(c) {
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
   if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
+  if (bastionOpen(c)) h += `<button class="card" data-bastion style="margin-top:8px"><div class="ico">${ico('bastion', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(fac(c, D.bastion.name))}</b><div class="small muted">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</div></div></button>`;
+  else if (D.bastion) h += `<div class="card locked" style="margin-top:8px"><div class="ico">${ico('bastion', { color: 'var(--muted)' })}</div><div class="grow"><b>Bastion</b><div class="small muted">S'ouvre au niveau ${D.bastion.unlockLevel}</div></div></div>`;
   if (errs) h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point(s) à retravailler</div></div></button>`;
   h += `<div class="list" style="margin-top:10px">`;
   D.units.forEach((u, i) => {
@@ -180,6 +182,7 @@ function mapView(c) {
 wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-review]')?.addEventListener('click', review);
+  $('[data-bastion]')?.addEventListener('click', bastionView);
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
 };
 
@@ -188,6 +191,7 @@ function charView(c) {
   const k = clsOf(c), st = stats(c), lv = levelOf(c.xp);
   return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(titled(c))}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
+    ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
     <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
     <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
     ${carnetHTML(c)}
@@ -237,6 +241,108 @@ wire.opt = c => {
   $('[data-studio]').onclick = studioView;
   $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
 };
+
+/* ---- Bastion : bâtiments cosmétiques, trophées, révision ---- */
+const TIER = ['#6b6157', '#b07a3c', '#c9d1d9', '#ffd24a']; // ruine, bronze, argent, or
+const costHTML = (c, cost) => Object.entries(cost).map(([k, v]) => {
+  if (k === 'copper') return `<span class="${c.copper >= v ? '' : 'miss'}">${money(v)}</span>`;
+  const M = D.bastion.materials[k];
+  return `<span class="${(c.mats[k] || 0) >= v ? '' : 'miss'}">${icon(M.icon, { frame: false, size: 16, color: M.color })} ${v}</span>`;
+}).join(' · ');
+const matsHTML = c => `<div class="row wrap mats">${Object.entries(D.bastion.materials).map(([k, M]) => `<span class="item">${icon(M.icon, { frame: false, size: 20, color: M.color })} <b>${c.mats[k] || 0}</b> <span class="small muted">${M.name}</span></span>`).join('')}</div>`;
+
+function bastionView() {
+  const c = me(), B = D.bastion;
+  const tile = b => {
+    const L = bLevel(c, b.id), max = b.levels.length;
+    const locked = (b.req && !bLevel(c, b.req)) || (b.rank && rankOf(c) < b.rank);
+    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
+  };
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
+    <h2>${esc(fac(c, B.name))}</h2><p class="small muted">${esc(bastionTitle(c))} · niveau du Bastion ${bastionLevel(c)}</p>
+    <div class="panel small">${esc(fac(c, B.story))}</div>
+    ${matsHTML(c)}
+    <div class="bgrid">${B.buildings.map(tile).join('')}</div>
+    <details class="panel small"><summary>D'où viennent les matériaux ?</summary>${Object.values(B.materials).map(M => `<p>${icon(M.icon, { frame: false, size: 16, color: M.color })} <b>${M.name}</b> : ${esc(M.how)}</p>`).join('')}<p class="muted">Le Bastion est purement cosmétique : il ne rend pas ton héros plus fort, il raconte ton parcours.</p></details>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $$('[data-bld]').forEach(b => b.onclick = () => buildingView(b.dataset.bld));
+  scrollTo(0, 0);
+}
+
+function buildingView(id) {
+  const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), next = b.levels[L];
+  const reqMissing = b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
+  let h = hudHTML(c) + `<button class="btn ghost small" data-back>← Bastion</button>
+    <div class="row" style="gap:12px;margin-top:8px">${icon(fac(c, b.icon), { size: 64, color: TIER[Math.min(L, 3)] })}<div><h2 style="margin:0">${esc(fac(c, b.name))}</h2><div class="small muted">${L ? `Niveau ${L} / ${b.levels.length}` : 'En ruine'}</div></div></div>
+    <div class="panel"><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}</div>`;
+  if (next) h += `<div class="panel"><h3>${L ? 'Améliorer' : 'Construire'} (niveau ${L + 1})</h3><p class="small muted">${esc(fac(c, next.look))}</p><p class="cost">${costHTML(c, next.cost)}</p>
+      ${reqMissing ? `<p class="small" style="color:var(--gold)">${esc(reqMissing)}</p>` : ''}<button class="btn block" data-build ${!reqMissing && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>`;
+  if (L) h += featureHTML(c, b);
+  app.innerHTML = h + tabsHTML();
+  $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });
+  $('[data-back]').onclick = bastionView;
+  $('[data-build]')?.addEventListener('click', async () => {
+    if (!canAfford(c, next.cost)) return;
+    Object.entries(next.cost).forEach(([k, v]) => { if (k === 'copper') c.copper -= v; else c.mats[k] -= v; });
+    c.bastion[id] = L + 1; saveLocal(); sfx('lvl');
+    await modal(`<div class="center">${icon(fac(c, b.icon), { size: 72, color: TIER[Math.min(L + 1, 3)] })}<h2>${esc(fac(c, b.name))} · niveau ${L + 1}</h2><p>${esc(fac(c, next.look))}</p></div>`, [{ t: 'Magnifique !' }]);
+    buildingView(id);
+  });
+  if (L) wireFeature(c, b);
+  scrollTo(0, 0);
+}
+
+function featureHTML(c, b) {
+  const f = b.feature;
+  if (f === 'hall') return `<div class="panel"><h3>Ton Bastion</h3><p>${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</p><p class="small muted">Chaque niveau de bâtiment fait grandir le Bastion.</p></div>`;
+  if (f === 'inn') return `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
+  if (f === 'library') return `<div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
+  if (f === 'trophies') {
+    const rows = [];
+    D.units.forEach(u => { if (c.kills[`${u.id}.elite`]) rows.push(['elite', fac(c, u.elite.name), u.code]); });
+    Object.entries(D.dungeons).forEach(([did, d]) => d.bosses.forEach(bs => { if (c.kills[`${did}.${bs.id}`]) rows.push(['boss', bs.name, d.name]); }));
+    return `<div class="panel"><h3>Trophées (${rows.length})</h3>${rows.length ? `<div class="list small">${rows.map(([t, n, w]) => `<div class="item"><span class="row" style="gap:8px">${icon(t === 'boss' ? 'boss' : 'elite', { frame: false, size: 18, color: t === 'boss' ? '#e0584a' : '#ffd24a' })} ${esc(n)}</span><span class="muted">${esc(w)}</span></div>`).join('')}</div>` : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
+  }
+  if (f === 'barracks') {
+    const r = rankOf(c);
+    return `<div class="panel"><h3>Honneur</h3><p>${r ? `Rang ${r} · ${esc(rankName(c, r))}` : 'Pas encore de rang'} · ${c.pvp.honor} points</p><p class="small">${c.pvp.won} victoire(s) sur ${c.pvp.played} bataille(s)</p>
+      <div class="list small">${D.pvp.bgs.map(bg => `<div class="item"><span>${esc(bg.name)}</span><span class="muted">${c.pvp.wins[bg.id] || 0} victoire(s)</span></div>`).join('')}</div>
+      <div class="banners-row">${D.pvp.ranks.slice(0, Math.max(r, 0)).map((R, i) => `<span class="rk" title="${esc(R[c.faction])}">${i + 1}</span>`).join('')}</div>
+      <button class="btn block" data-tocity style="margin-top:10px">${icon('pvp', { frame: false, size: 18 })} Maître de guerre</button></div>`;
+  }
+  if (f === 'stable') return `<div class="panel"><h3>Montures</h3><div class="list">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="card ${own ? '' : 'locked'}" ${own ? `data-mount="${m.id}"` : 'disabled'}><div class="ico">${ico(fac(c, m.icon), own ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(fac(c, m.name))}</b><div class="small muted">${esc(m.how)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Montée</span>' : ''}</button>`; }).join('')}</div></div>`;
+  if (f === 'statue') return `<div class="panel center"><h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
+  return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
+}
+
+function wireFeature(c, b) {
+  if (b.feature === 'inn') $('[data-inn]').onclick = () => {
+    const lines = [];
+    D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f']); }); }));
+    const box = $('[data-innbox]');
+    if (!lines.length) { box.innerHTML = '<p class="muted">L\'auberge est encore vide : termine des quêtes pour la remplir.</p>'; return; }
+    const [who, km, fr, v] = lines[Math.floor(Math.random() * lines.length)];
+    box.innerHTML = `<div class="item" style="margin:8px 0"><div><div class="small muted">${esc(who)} :</div>${kmHTML(km, { translit: c.opts.translit })}<div class="small hidden" data-fr>${esc(fr)}</div></div><button class="say sm" data-say>${icon('speaker', { frame: false, size: 20 })}</button></div><button class="btn ghost small" data-showfr>Traduction</button>`;
+    speak(km, { voice: v });
+    $('[data-say]', box).onclick = () => speak(km, { voice: v });
+    $('[data-showfr]', box).onclick = () => $('[data-fr]', box).classList.remove('hidden');
+  };
+  if (b.feature === 'library') {
+    const words = [];
+    D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => words.push([km, fr, u.code])); });
+    const draw = q => {
+      q = (q || '').trim().toLowerCase();
+      const list = words.filter(([km, fr]) => !q || fr.toLowerCase().includes(q) || km.includes(q)).slice(0, 80);
+      $('[data-libbox]').innerHTML = `<p class="small muted">${words.length} mots · ${list.length} affiché(s)</p><div class="list">${list.map(([km, fr, code]) => `<div class="item"><span>${kmHTML(km, { translit: c.opts.translit })}</span><span class="small muted" style="text-align:right">${esc(fr)} · ${code} <button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
+      $$('[data-sp]').forEach(x => x.onclick = () => { if (!speak(x.dataset.sp)) toast('Audio pas encore généré.'); });
+    };
+    $('[data-libq]').oninput = e => draw(e.target.value);
+    draw('');
+  }
+  if (b.feature === 'barracks') $('[data-tocity]').onclick = () => { tab = 'city'; hub(); };
+  if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); buildingView('stable'); });
+}
 
 /* ---- Capitale : champs de bataille, marchand, intendant ---- */
 function cityView(c) {
@@ -670,7 +776,9 @@ function classBonus(c, res, mode) {
   if (c.cls === 'priest' && mode === 'review') b += .15;
   return b;
 }
-const tokMsg = n => n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '';
+// tk = jetons gagnés ; mats = matériaux du Bastion gagnés
+const tokMsg = (n, mats = {}) => (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
+  + (D.bastion ? Object.entries(mats).map(([k, v]) => { const M = D.bastion.materials[k]; return `<br>${icon(M.icon, { frame: false, size: 16, color: M.color })} +${v} ${M.name.toLowerCase()}`; }).join('') : '');
 async function results({ title, stars, xp, copper, loot = [], msg = '' }) {
   const c = me();
   const lvUp = addXP(c, xp); c.copper += copper;
@@ -693,7 +801,8 @@ async function finishQuest(u, q, res) {
   c.stars[key] = Math.max(old, res.stars);
   const loot = !old && REWARD[key] ? [REWARD[key]] : [];
   const tk = (!old || res.stars >= 2) ? giveTokens(c, 1) : 0; // rejouer une quête, c'est réviser : ça compte aussi
-  await results({ title: q.title, stars: res.stars, xp, copper, loot, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk) });
+  const mats = giveMats(c, { wood: !old ? 3 : res.stars >= 2 ? 1 : 0 });
+  await results({ title: q.title, stars: res.stars, xp, copper, loot, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats) });
   unitView(u.id);
 }
 async function finishElite(u, res) {
@@ -701,7 +810,8 @@ async function finishElite(u, res) {
   c.kills[key] = (c.kills[key] || 0) + 1;
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
   const tk = first ? giveTokens(c, 2) : 0;
-  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk) });
+  const mats = giveMats(c, { stone: first ? 4 : 0 });
+  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats) });
   unitView(u.id);
 }
 async function finishBoss(u, b, res) {
@@ -714,7 +824,8 @@ async function finishBoss(u, b, res) {
   const cleared = d.bosses.every(x => bossDone(c, did, x));
   if (cleared && first) c.dungeonsDone++;
   const tk = first ? giveTokens(c, 1) : 0;
-  await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk) });
+  const mats = giveMats(c, { iron: first ? 2 : 0 });
+  await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk, mats) });
   dungeonView(u);
 }
 async function finishScript(chId, lessonIds, res, isTest) {
@@ -724,13 +835,15 @@ async function finishScript(chId, lessonIds, res, isTest) {
   const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * classBonus(c, res, 'script'));
   const msg = isTest ? (lessonIds.length ? 'Chapitre validé !' : 'Il faut au moins 2 étoiles pour valider le chapitre. Suis les leçons une par une.') : (fresh.length ? 'Leçon validée.' : '');
   const tk = fresh.length ? giveTokens(c, 1) : 0;
-  await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg: msg + tokMsg(tk) });
+  const mats = giveMats(c, { scroll: fresh.length ? 2 : 0 });
+  await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg: msg + tokMsg(tk, mats) });
   await grantTutorial(c, chId);
   chapterView(chId);
 }
 async function finishReview(res) {
   const tk = giveTokens(me(), 1);
-  await results({ title: 'Révision', stars: res.stars, xp: Math.round(8 * res.stars * classBonus(me(), res, 'review')), copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' + tokMsg(tk) });
+  const mats = giveMats(me(), { scroll: 1 });
+  await results({ title: 'Révision', stars: res.stars, xp: Math.round(8 * res.stars * classBonus(me(), res, 'review')), copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' + tokMsg(tk, mats) });
   tab = 'map'; hub();
 }
 

@@ -161,3 +161,12 @@ details summary{cursor:pointer}
 .bglog{max-height:220px;overflow:auto;line-height:1.45}
 .bglog .l-crit{color:#ffb347;font-weight:700}.bglog .l-heal{color:#7ddc8a}.bglog .l-spell{color:#b9a6ff;font-weight:700}.bglog .l-down{color:#e0584a}
 .slot-h{font-size:.95rem;margin:16px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+/* Bastion */
+.mats{gap:6px;margin:10px 0}.mats .item{flex:1 0 45%;gap:6px;justify-content:flex-start}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.btile{appearance:none;font:inherit;color:var(--text);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;min-height:118px}
+.btile b{font-size:.78rem;line-height:1.15}.btile .small{color:var(--gold);letter-spacing:.05em}
+.btile.ruin{opacity:.7;border-style:dashed}.btile.locked{opacity:.45}
+.cost span{white-space:nowrap}.cost .miss{color:#e0584a}
+.banners-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.rk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:34px;background:linear-gradient(180deg,#8f1d14,#5e110b);color:#ffd24a;font-weight:700;font-size:.8rem;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}

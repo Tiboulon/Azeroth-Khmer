@@ -15,6 +15,7 @@ export async function loadData() {
   D.translit = await j('data/translit.json').catch(() => ({}));
   D.tutorial = await j('data/tutorial.json').catch(() => null);
   D.pvp = await j('data/wow/pvp.json').catch(() => null);
+  D.bastion = await j('data/wow/bastion.json').catch(() => null);
 }
 
 /* ---------- Stockage local ---------- */
@@ -35,6 +36,13 @@ export function migrate(c) {
   c.tips = c.tips || {};
   c.pvp = c.pvp || { honor: 0, tokens: 5, wins: {}, played: 0, won: 0 }; // cadeau de bienvenue pour les personnages déjà avancés
   c.bag = c.bag || {};
+  // Bastion : les anciens personnages reçoivent les matériaux de ce qu'ils ont déjà accompli
+  if (!c.mats) {
+    const n = pre => Object.keys(c.kills || {}).filter(k => pre(k)).length;
+    c.mats = { wood: 3 * Object.values(c.stars || {}).filter(v => v > 0).length, stone: 4 * n(k => k.endsWith('.elite')),
+      iron: 2 * n(k => !k.endsWith('.elite')), scroll: 2 * Object.values(c.script || {}).filter(v => v > 0).length };
+  }
+  c.bastion = c.bastion || {};
   return c;
 }
 
@@ -44,7 +52,8 @@ export function newChar(name, faction, cls) {
     name, faction, cls, xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
-    pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {}
+    pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
+    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   return c;
@@ -219,3 +228,23 @@ export function rankOf(c) {
 }
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
 export const titled = c => { const r = rankOf(c); return r ? `${rankName(c, r)} ${c.name}` : c.name; };
+
+/* ---------- Bastion ---------- */
+// Matériaux : uniquement gagnés en apprenant ; pas de plafond (ils ne se perdent pas)
+export function giveMats(c, m) {
+  const out = {};
+  Object.entries(m).forEach(([k, v]) => { if (v > 0) { c.mats[k] = (c.mats[k] || 0) + v; out[k] = v; } });
+  return out;
+}
+export const bLevel = (c, id) => c.bastion[id] || 0;
+export const bastionLevel = c => Object.values(c.bastion).reduce((a, v) => a + v, 0);
+export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return t; }
+export const bastionOpen = c => !!D.bastion && levelOf(c.xp).level >= D.bastion.unlockLevel;
+export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
+export function mountOwned(c, m) {
+  const n = m.need;
+  if (n.building) return bLevel(c, n.building) >= n.level;
+  if (n.rank) return rankOf(c) >= n.rank;
+  if (n.win) return !!c.pvp.wins[n.win];
+  return false;
+}
