@@ -83,7 +83,8 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de feu",
-     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
     },
     "loot": [
      "subterranean_cape",
@@ -275,7 +276,8 @@
     "mechanic": {
      "id": "nova",
      "name": "Terreur nocturne",
-     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
     },
     "loot": [
      "slime_encrusted_pads",
@@ -372,7 +374,8 @@
     "mechanic": {
      "id": "nova",
      "name": "Lames de la Confrérie",
-     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
     },
     "loot": [
      "cape_of_the_brotherhood",
@@ -470,7 +473,8 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de ronces",
-     "desc": "20 secondes par question. Le temps écoulé compte comme une erreur."
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
     },
     "loot": [
      "agamaggans_clutch",
