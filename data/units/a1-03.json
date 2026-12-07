@@ -1718,20 +1718,20 @@
               "Ce plat est exceptionnel"
             ],
             [
-              "ដៃឆ្ងាញ់",
-              "Il a de l'or dans les mains (« main délicieuse »)"
+              "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់",
+              "Vous cuisinez vraiment bien"
             ]
           ],
-          "note": "ដៃឆ្ងាញ់ (« la main délicieuse ») est le plus beau compliment pour quelqu'un qui cuisine bien.",
+          "note": "Pour complimenter la personne et pas seulement le plat : ធ្វើម្ហូប = cuisiner (« faire les plats »), ឆ្ងាញ់ណាស់ = très bon. អ្នក reste poli avec quelqu'un qu'on connaît peu.",
           "item": {
             "t": "c",
             "q": "Tu complimentes la cuisinière sur son talent :",
             "opts": [
-              "ដៃឆ្ងាញ់",
+              "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់",
               "ឆ្ងាញ់ស្លាប់!",
               "ហឹរឆេះមាត់!"
             ],
-            "a": "ដៃឆ្ងាញ់"
+            "a": "អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់"
           }
         },
         "H": {
