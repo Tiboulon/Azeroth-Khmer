@@ -1,6 +1,6 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.5.0';
+const VERSION = 'azk-0.5.1';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js',
@@ -9,7 +9,7 @@ const SHELL = [
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
   'fonts/moul-khmer-400-normal.woff2', 'fonts/cinzel-latin-700-normal.woff2',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/bg-map.svg'
+  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/bg-map.webp'
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'azk-audio').map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, giveTokens, rankOf, rankName, titled } from './game.js';
 import { heroUnit, squads, fight, honorFor } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
@@ -532,6 +532,7 @@ function runSession(cfg) {
     seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null
   };
   const fctx = { translit: c.opts.translit || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
+  prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
   document.body.classList.add('in-run');
 
   const hud = () => {

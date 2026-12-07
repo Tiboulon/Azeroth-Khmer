@@ -70,6 +70,15 @@ export async function loadAudioManifest() {
 const cleanKm = s => String(s ?? '').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
 export function hasAudio(text, voice = 'f') { text = cleanKm(text); return !!CUSTOM[text] || !!(MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text])); }
 // Joue un texte khmer. Renvoie false si aucun audio n'existe encore.
+// Précharge les sons d'une session : le service worker les met en cache, la lecture devient instantanée
+const PREF = new Set();
+export function prefetchAudio(texts) {
+  if (!MANIFEST) return;
+  const urls = [];
+  texts.forEach(t => { t = cleanKm(t); if (!t || CUSTOM[t]) return; const f = MANIFEST['f|' + t] || MANIFEST['m|' + t]; if (f && !PREF.has(f)) { PREF.add(f); urls.push('audio/' + f); } });
+  let i = 0; const next = () => { if (i >= urls.length) return; fetch(urls[i++]).catch(() => {}).finally(next); };
+  next(); next(); // deux à la fois, pour ne pas encombrer le réseau
+}
 export function speak(text, { voice = 'f', slow = false } = {}) {
   text = cleanKm(text);
   if (!text) return false;
