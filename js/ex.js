@@ -190,7 +190,7 @@ const renderers = {
 
   // Mot fautif
   e(el, it, ctx, api, head) {
-    el.innerHTML = `<div class="ex">${head}${it.ctx ? `<div class="ctx">${esc(it.ctx)}</div>` : ''}<p class="prompt small muted">Touche le mot qui ne va pas.</p><div class="tiles" style="border-style:solid">${it.toks.map((w, k) => `<button class="tile" data-k="${k}">${kmHTML(w, ctx)}</button>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="ex">${head}${it.ctx ? `<div class="ctx">${esc(it.ctx)}</div>` : ''}<p class="prompt neg-q">❌ Touche le mot <u>FAUX</u>, celui qui <b>ne va pas</b>.</p><div class="tiles" style="border-style:solid">${it.toks.map((w, k) => `<button class="tile" data-k="${k}">${kmHTML(w, ctx)}</button>`).join('')}</div></div>`;
     let done = false;
     $$('[data-k]', el).forEach(b => b.onclick = () => {
       if (done) return; done = true;

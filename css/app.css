@@ -153,3 +153,7 @@ details summary{cursor:pointer}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 
 .bar.energy>i{background:#e8d23a}
+
+/* consigne « mot faux » : bien visible pour ne pas la confondre avec « trouve le bon mot » */
+.neg-q{font-size:1.15rem;font-weight:700;color:#ff8a7a;margin:12px 0}
+.neg-q b,.neg-q u{color:#ff5a47}
