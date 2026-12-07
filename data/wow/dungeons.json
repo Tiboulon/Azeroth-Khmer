@@ -483,5 +483,297 @@
     ]
    }
   ]
+ },
+ "smgy": {
+  "name": "Monastère écarlate : Cimetière",
+  "where": "Clairières de Tirisfal",
+  "story": "Dans les Clairières de Tirisfal, la Croisade écarlate a fait d'un vieux monastère sa forteresse. Au cimetière, ses fanatiques interrogent les prisonniers et réveillent les morts. Chaque gardien du cimetière garde une partie de ce que tu as appris dans l'unité « C'est où ? ».",
+  "bosses": [
+   {
+    "id": "vishas",
+    "name": "Interrogateur Vishas",
+    "skill": "Lexique",
+    "story": "L'interrogateur veut savoir où se cachent tes alliés. Nomme chaque lieu de la ville sans te tromper.",
+    "pool": [
+     "q1",
+     "q3"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "smgy_7682",
+     "smgy_7683",
+     "smgy_274290"
+    ]
+   },
+   {
+    "id": "ironspine",
+    "name": "Échine-de-fer",
+    "skill": "Grammaire",
+    "story": "Ce squelette géant n'obéit qu'aux itinéraires parfaits : gauche, droite, tout droit, et rien d'autre.",
+    "pool": [
+     "q2",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Os d'acier",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "smgy_7688",
+     "smgy_7687",
+     "smgy_7686"
+    ]
+   },
+   {
+    "id": "azshir",
+    "name": "Azshir le Sans-sommeil",
+    "skill": "Compréhension orale",
+    "story": "Le spectre murmure des directions et des nombres dans l'obscurité. Tends l'oreille.",
+    "pool": [
+     "q5",
+     "q2",
+     "q3"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Murmure du tombeau",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "smgy_7709",
+     "smgy_7708",
+     "smgy_7731"
+    ]
+   },
+   {
+    "id": "thalnos",
+    "name": "Mage de sang Thalnos",
+    "skill": "Bilan de l'unité",
+    "story": "Le mage de sang déchaîne ses sorts dans la crypte. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Nova de sang",
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
+    },
+    "loot": [
+     "smgy_7685",
+     "smgy_7684",
+     "smgy_274291"
+    ]
+   }
+  ]
+ },
+ "gnomer": {
+  "name": "Gnomeregan",
+  "where": "Dun Morogh",
+  "story": "L'ancienne cité des gnomes est envahie par les troggs et empoisonnée par les radiations. Le Mekgénieur Thermojoncteur, traître à son peuple, règne sur les machines folles. Chaque gardien de la cité garde une partie de ce que tu as appris dans l'unité « C'est tendance ! ».",
+  "bosses": [
+   {
+    "id": "viscous",
+    "name": "Retombée visqueuse",
+    "skill": "Lexique",
+    "story": "Une flaque de boue radioactive qui engloutit tout ce qui porte un nom : vêtements, couleurs, tissus.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "gnomer_9452",
+     "gnomer_9453",
+     "gnomer_9454"
+    ]
+   },
+   {
+    "id": "electro",
+    "name": "Électrocuteur 6000",
+    "skill": "Grammaire",
+    "story": "Le robot électrocute quiconque place la couleur avant le nom. Respecte l'ordre des mots.",
+    "pool": [
+     "q2",
+     "q3"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Surcharge",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "gnomer_9446",
+     "gnomer_9447",
+     "gnomer_9448"
+    ]
+   },
+   {
+    "id": "pummeler",
+    "name": "Faucheur de foule 9-60",
+    "skill": "Compréhension orale",
+    "story": "La machine de combat annonce la météo à plein volume avant chaque coup. Tends l'oreille.",
+    "pool": [
+     "q4",
+     "q5",
+     "q3"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Fuite de gaz",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "gnomer_9449",
+     "gnomer_9450",
+     "gnomer_274068"
+    ]
+   },
+   {
+    "id": "thermaplugg",
+    "name": "Mekgénieur Thermojoncteur",
+    "skill": "Bilan de l'unité",
+    "story": "Le traître de Gnomeregan active toutes ses bombes. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Bombe à retardement",
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
+    },
+    "loot": [
+     "gnomer_9458",
+     "gnomer_9459",
+     "gnomer_9461",
+     "gnomer_9492"
+    ]
+   }
+  ]
+ },
+ "bfd": {
+  "name": "Profondeurs de Brassenoire",
+  "where": "Orneval",
+  "story": "Sous un temple englouti au bord d'Orneval, le Marteau du crépuscule vénère les Anciens Dieux et nourrit Aku'mai, une hydre gigantesque. Chaque gardien des profondeurs garde une partie de ce que tu as appris dans l'unité « Qu'est-ce qu'on fait aujourd'hui ? ».",
+  "bosses": [
+   {
+    "id": "ghamoo",
+    "name": "Ghamoo-ra",
+    "skill": "Lexique",
+    "story": "La tortue géante ne lâche sa proie qu'à qui sait nommer chaque heure et chaque geste de la journée.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "bfd_6907",
+     "bfd_6908",
+     "bfd_273839"
+    ]
+   },
+   {
+    "id": "sarevess",
+    "name": "Dame Sarevess",
+    "skill": "Grammaire",
+    "story": "La naga tisse ses phrases comme des filets : កំពុង, ទើបតែ, អាច… Un mot de travers et tu es pris.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Filet naga",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "bfd_888",
+     "bfd_3078",
+     "bfd_11121"
+    ]
+   },
+   {
+    "id": "kelris",
+    "name": "Seigneur du crépuscule Kelris",
+    "skill": "Compréhension orale",
+    "story": "Kelris parle dans ton sommeil : invitations, descriptions, rendez-vous. Écoute bien, ou tu ne te réveilleras pas.",
+    "pool": [
+     "q4",
+     "q5",
+     "q1"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Sommeil",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "bfd_1155",
+     "bfd_6903",
+     "bfd_273846"
+    ]
+   },
+   {
+    "id": "akumai",
+    "name": "Aku'mai",
+    "skill": "Bilan de l'unité",
+    "story": "L'hydre des Anciens Dieux se dresse hors de l'eau noire. Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Souffle des abysses",
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
+    },
+    "loot": [
+     "bfd_6911",
+     "bfd_6910",
+     "bfd_6909"
+    ]
+   }
+  ]
  }
 }

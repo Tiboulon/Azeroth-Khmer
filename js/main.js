@@ -11,8 +11,11 @@ const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 
 const app = $('#app');
 let tab = 'map';
-const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet' };
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring' };
+const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
+  'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders' };
+// objets propres à une faction : clé + _A / _H
+const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -176,7 +179,7 @@ function mapView(c) {
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
     h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-4 · C'est où ?</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-7 · Chez moi !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -886,7 +889,7 @@ async function finishQuest(u, q, res) {
   xp = Math.round(xp * classBonus(c, res, 'quest'));
   const copper = old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1);
   c.stars[key] = Math.max(old, res.stars);
-  const loot = !old && REWARD[key] ? [REWARD[key]] : [];
+  const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
   const tk = (!old || res.stars >= 2) ? giveTokens(c, 1) : 0; // rejouer une quête, c'est réviser : ça compte aussi
   const mats = giveMats(c, { wood: !old ? 3 : res.stars >= 2 ? 1 : 0 });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
@@ -900,7 +903,7 @@ async function finishElite(u, res) {
   const tk = first ? giveTokens(c, 2) : 0;
   const mats = giveMats(c, { stone: first ? 4 : 0 });
   const ins = first ? 1 : 0; c.insignia += ins;
-  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [ELITE_REWARD[u.id]] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) });
+  await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) });
   unitView(u.id);
 }
 async function finishBoss(u, b, res) {

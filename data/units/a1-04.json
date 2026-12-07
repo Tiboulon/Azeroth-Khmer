@@ -1,0 +1,159 @@
+{
+  "id": "a1-04",
+  "code": "A1-4",
+  "title": "C'est où ?",
+  "levels": [11, 14],
+  "zone": { "A": "Hurlevent", "H": "Orgrimmar" },
+  "intro": {
+    "A": "Hurlevent est immense : ses canaux, son quartier des Mages, sa vieille ville, son port… Pour t'y retrouver et y circuler, il faut savoir demander où sont les choses, comprendre un itinéraire et choisir son moyen de transport.",
+    "H": "Orgrimmar est une forteresse taillée dans la roche rouge : la vallée de l'Honneur, la vallée des Esprits, la Faille de l'ombre… Pour t'y retrouver et y circuler, il faut savoir demander où sont les choses, comprendre un itinéraire et choisir son moyen de transport."
+  },
+  "lexicon": [
+    ["ធនាគារ", "banque"], ["សាលារៀន", "école"], ["មន្ទីរពេទ្យ", "hôpital"], ["សណ្ឋាគារ", "hôtel"], ["ហាងកាហ្វេ", "café (lieu)"], ["ប៉ុស្តិ៍ប៉ូលិស", "poste de police"], ["ផ្លូវ", "rue, route, chemin"], ["នៅឯណា", "où (se trouve)"], ["រក", "chercher"],
+    ["ខាងឆ្វេង", "à gauche"], ["ខាងស្ដាំ", "à droite"], ["ខាងមុខ", "devant"], ["ខាងក្រោយ", "derrière"], ["ក្បែរ", "à côté de"], ["ទល់មុខ", "en face de"], ["ចន្លោះ", "entre"], ["បត់", "tourner"], ["ទៅត្រង់", "aller tout droit"], ["ឈប់", "s'arrêter"], ["ភ្លើងស្តុប", "feu de circulation"], ["រួច", "puis, ensuite"],
+    ["ជិះ", "monter (dans un véhicule), aller en…"], ["កង់", "vélo"], ["ម៉ូតូ", "moto"], ["ឡាន", "voiture"], ["តុកតុក", "tuk-tuk"], ["ឡានក្រុង", "bus"], ["យន្តហោះ", "avion"], ["ដើរ", "marcher"], ["ជិត", "près"], ["ឆ្ងាយ", "loin"], ["ពីទីនេះ", "d'ici"],
+    ["រាល់ថ្ងៃ", "tous les jours"], ["រាល់ព្រឹក", "tous les matins"], ["ញឹកញាប់", "souvent"], ["ជួនកាល", "parfois"], ["ម្ដងម្កាល", "de temps en temps"], ["កម្រ", "rarement"], ["មិនដែល", "jamais"], ["ជាធម្មតា", "d'habitude"],
+    ["រយ", "cent"], ["លាន", "million"], ["ម៉ែត្រ", "mètre"], ["គីឡូម៉ែត្រ", "kilomètre"], ["ប្រហែល", "environ"], ["មែនទេ?", "c'est bien ça ?"]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Où est la banque ?",
+      "giver": { "A": "Garde de Hurlevent", "H": "Grunt Korak" },
+      "story": "Tu débarques en ville avec ton butin de donjon. Avant de le déposer, il faut trouver la banque, l'auberge et le reste. Les gardes connaissent tout.",
+      "items": [
+        { "t": "p", "pairs": [["ធនាគារ", "banque"], ["សាលារៀន", "école"], ["មន្ទីរពេទ្យ", "hôpital"], ["សណ្ឋាគារ", "hôtel"], ["ហាងកាហ្វេ", "café"]] },
+        { "t": "c", "q": "« Où est la banque ? »", "opts": ["ធនាគារនៅឯណា?", "ធនាគារថ្លៃប៉ុន្មាន?", "ធនាគារឆ្ងាញ់ទេ?"], "a": "ធនាគារនៅឯណា?" },
+        { "t": "dlg", "npc": { "A": "Garde de Hurlevent", "H": "Grunt Korak" }, "v": "m", "line": "បងចង់ទៅណា?", "fr": "Tu veux aller où ?", "opts": ["ខ្ញុំចង់ទៅមន្ទីរពេទ្យ", "ខ្ញុំចង់ញ៉ាំបាយ", "ខ្ញុំឆ្អែតហើយ"], "a": "ខ្ញុំចង់ទៅមន្ទីរពេទ្យ" },
+        { "t": "g", "q": "សណ្ឋាគារ___ឯណា?", "fr": "Où est l'hôtel ?", "opts": ["នៅ", "មាន", "ជា"], "a": "នៅ" },
+        { "t": "l", "say": "ហាងកាហ្វេនៅក្បែរធនាគារ", "q": "Où est le café ?", "opts": ["à côté de la banque", "devant l'école", "derrière l'hôpital"], "a": "à côté de la banque" },
+        { "t": "s", "cats": ["Lieux", "Transports"], "items": [["ធនាគារ", 0], ["សាលារៀន", 0], ["ផ្សារ", 0], ["ឡាន", 1], ["កង់", 1], ["ម៉ូតូ", 1]] },
+        { "t": "o", "fr": "L'école est près du marché.", "words": ["សាលារៀន", "នៅ", "ជិត", "ផ្សារ"] },
+        { "t": "c", "q": "Tu es blessé. Tu cherches…", "opts": ["មន្ទីរពេទ្យ", "ធនាគារ", "ហាងកាហ្វេ"], "a": "មន្ទីរពេទ្យ" },
+        { "t": "t", "q": "Écris « banque » en khmer.", "a": ["ធនាគារ"] },
+        { "t": "d", "say": "ផ្សារនៅឯណា?" }
+      ],
+      "race": {
+        "A": { "title": "Demander poliment son chemin", "lines": [["សុំទោស តើធនាគារនៅឯណា?", "Excusez-moi, où est la banque ?"], ["សូមជួយប្រាប់ផ្លូវបន្តិចបានទេ?", "Pourriez-vous m'indiquer le chemin ?"]],
+               "note": "On commence par សុំទោស (« excusez-moi ») avant d'arrêter un inconnu. តើ en début de question rend la phrase plus soignée.",
+               "item": { "t": "c", "q": "Tu arrêtes poliment un passant pour demander ton chemin :", "opts": ["សុំទោស សូមជួយប្រាប់ផ្លូវបន្តិចបានទេ?", "ធនាគារនៅណា?", "ទៅណា?"], "a": "សុំទោស សូមជួយប្រាប់ផ្លូវបន្តិចបានទេ?" } },
+        "H": { "title": "Demander son chemin sans détour", "lines": [["ធនាគារនៅណា?", "La banque, c'est où ?"], ["ទៅណា?", "Tu vas où ? (salutation familière)"]],
+               "note": "À l'oral, on laisse souvent tomber ឯ : នៅណា? suffit. ទៅណា? est aussi une salutation entre amis, comme « ça va ? » : pas besoin d'une vraie réponse.",
+               "item": { "t": "c", "q": "Un orc de ta connaissance te croise et te lance « ទៅណា? ». C'est…", "opts": ["une simple salutation", "une insulte", "une question sur ton métier"], "a": "une simple salutation" } }
+      }
+    },
+    {
+      "id": "q2",
+      "title": "Gauche, droite, tout droit",
+      "giver": { "A": "Baros Alexston", "H": "Thrakka l'éclaireuse" },
+      "story": "L'architecte de la ville te charge de porter des plans à l'autre bout des remparts. Les rues sont un labyrinthe : apprends à comprendre un itinéraire.",
+      "items": [
+        { "t": "p", "pairs": [["ខាងឆ្វេង", "à gauche"], ["ខាងស្ដាំ", "à droite"], ["ខាងមុខ", "devant"], ["ខាងក្រោយ", "derrière"], ["ទល់មុខ", "en face"]] },
+        { "t": "c", "q": "« Tourne à droite. »", "opts": ["បត់ស្ដាំ", "បត់ឆ្វេង", "ទៅត្រង់"], "a": "បត់ស្ដាំ" },
+        { "t": "c", "q": "« Va tout droit, puis tourne à gauche. »", "opts": ["ទៅត្រង់ រួចបត់ឆ្វេង", "ទៅត្រង់ រួចបត់ស្ដាំ", "បត់ឆ្វេង រួចទៅត្រង់"], "a": "ទៅត្រង់ រួចបត់ឆ្វេង" },
+        { "t": "dlg", "npc": { "A": "Baros Alexston", "H": "Thrakka l'éclaireuse" }, "v": "m", "line": "សុំទោស ធនាគារនៅឯណា?", "fr": "Excusez-moi, où est la banque ?", "opts": ["ទៅត្រង់ ធនាគារនៅខាងឆ្វេង", "ខ្ញុំមិនឃ្លានទេ", "មួយម៉ឺនរៀល"], "a": "ទៅត្រង់ ធនាគារនៅខាងឆ្វេង" },
+        { "t": "g", "q": "មន្ទីរពេទ្យនៅ___ផ្សារ", "fr": "L'hôpital est en face du marché.", "opts": ["ទល់មុខ", "ជិះ", "រាល់ថ្ងៃ"], "a": "ទល់មុខ" },
+        { "t": "l", "say": "បត់ស្ដាំនៅភ្លើងស្តុប", "q": "Que faut-il faire ?", "opts": ["tourner à droite au feu", "tourner à gauche au feu", "s'arrêter au feu"], "a": "tourner à droite au feu" },
+        { "t": "o", "fr": "La banque est entre le café et l'hôtel.", "words": ["ធនាគារ", "នៅ", "ចន្លោះ", "ហាងកាហ្វេ", "និង", "សណ្ឋាគារ"] },
+        { "t": "s", "cats": ["Aller (direction)", "Se trouver (position)"], "items": [["បត់ឆ្វេង", 0], ["ទៅត្រង់", 0], ["ឈប់", 0], ["ក្បែរ", 1], ["ខាងមុខ", 1], ["ទល់មុខ", 1]] },
+        { "t": "t", "q": "Écris « à droite » en khmer.", "a": ["ខាងស្ដាំ", "ស្ដាំ"] },
+        { "t": "d", "say": "បត់ឆ្វេង" }
+      ],
+      "race": {
+        "A": { "title": "Remercier pour l'indication", "lines": [["អរគុណច្រើនសម្រាប់ជំនួយ", "Merci beaucoup pour votre aide"], ["ខ្ញុំយល់ហើយ អរគុណ", "J'ai compris, merci"]],
+               "note": "ជំនួយ = « l'aide ». Remercier pour le temps qu'on t'a donné, c'est la moindre des politesses.",
+               "item": { "t": "c", "q": "Le garde t'a indiqué le chemin. Tu le remercies poliment :", "opts": ["អរគុណច្រើនសម្រាប់ជំនួយ", "ឆាប់ឡើង!", "អត់យកទេ"], "a": "អរគុណច្រើនសម្រាប់ជំនួយ" } },
+        "H": { "title": "Guider à la manière orc", "lines": [["ទៅត្រង់ៗ!", "Tout droit, tout droit !"], ["នៅហ្នឹង!", "C'est là !"]],
+               "note": "ហ្នឹង (« ça, là ») remplace très souvent នេះ à l'oral : នៅហ្នឹង = « c'est là ». Répéter un mot (ទៅត្រង់ៗ) insiste.",
+               "item": { "t": "c", "q": "Tu montres l'endroit du doigt à ton compagnon : « c'est là ! »", "opts": ["នៅហ្នឹង!", "នៅឯណា?", "ទល់មុខ"], "a": "នៅហ្នឹង!" } }
+      }
+    },
+    {
+      "id": "q3",
+      "title": "En tuk-tuk",
+      "giver": { "A": "Maître des griffons Dungar", "H": "Doras" },
+      "story": "Griffons, coursiers du vent… et depuis peu, des tuk-tuks gobelins qui sillonnent la ville. Apprends à dire comment tu te déplaces et à négocier ta course.",
+      "items": [
+        { "t": "p", "pairs": [["កង់", "vélo"], ["ម៉ូតូ", "moto"], ["ឡាន", "voiture"], ["ឡានក្រុង", "bus"], ["យន្តហោះ", "avion"]] },
+        { "t": "c", "q": "« Je vais au travail à moto. »", "opts": ["ខ្ញុំជិះម៉ូតូទៅធ្វើការ", "ខ្ញុំដើរទៅធ្វើការ", "ខ្ញុំជិះយន្តហោះទៅផ្សារ"], "a": "ខ្ញុំជិះម៉ូតូទៅធ្វើការ" },
+        { "t": "dlg", "npc": { "A": "Chauffeur de tuk-tuk gobelin", "H": "Chauffeur de tuk-tuk gobelin" }, "v": "m", "line": "ទៅណាបង?", "fr": "Tu vas où ?", "opts": ["ទៅផ្សារ ប៉ុន្មាន?", "ខ្ញុំសុំមើលសិន", "ឆ្ងាញ់ណាស់"], "a": "ទៅផ្សារ ប៉ុន្មាន?" },
+        { "t": "dlg", "npc": { "A": "Chauffeur de tuk-tuk gobelin", "H": "Chauffeur de tuk-tuk gobelin" }, "v": "m", "line": "ប្រាំពាន់រៀល", "fr": "Cinq mille riels.", "opts": ["បាន ទៅ!", "ខ្ញុំស្រេកទឹក", "បត់ឆ្វេង"], "a": "បាន ទៅ!" },
+        { "t": "g", "q": "ខ្ញុំ___កង់ទៅសាលារៀន", "fr": "Je vais à l'école à vélo.", "opts": ["ជិះ", "ដើរ", "ញ៉ាំ"], "a": "ជិះ" },
+        { "t": "l", "say": "ពូ ឈប់នៅទីនេះ", "q": "Que dit le passager ?", "opts": ["Arrêtez-vous ici", "Allez tout droit", "C'est trop cher"], "a": "Arrêtez-vous ici" },
+        { "t": "c", "q": "Le contraire de ជិត :", "opts": ["ឆ្ងាយ", "ថោក", "ធំ"], "a": "ឆ្ងាយ" },
+        { "t": "o", "fr": "La banque est loin d'ici ?", "words": ["ធនាគារ", "នៅ", "ឆ្ងាយ", "ពីទីនេះ", "ទេ"] },
+        { "t": "t", "q": "Écris « voiture » en khmer.", "a": ["ឡាន"] },
+        { "t": "d", "say": "ខ្ញុំជិះតុកតុក" }
+      ],
+      "race": {
+        "A": { "title": "Prendre un taxi avec courtoisie", "lines": [["ពូ សូមជួយជូនខ្ញុំទៅសណ្ឋាគារ", "Monsieur, pourriez-vous me conduire à l'hôtel ?"], ["សូមបើកយឺតៗបន្តិច", "Conduisez un peu plus doucement, s'il vous plaît"]],
+               "note": "ជូន = « accompagner, conduire quelqu'un » : plus poli que ទៅ. On appelle le chauffeur ពូ, même avant de le connaître.",
+               "item": { "t": "c", "q": "Le chauffeur roule trop vite. Tu lui demandes poliment de ralentir :", "opts": ["សូមបើកយឺតៗបន្តិច", "ឆាប់ឡើង!", "ឈប់ៗ!"], "a": "សូមបើកយឺតៗបន្តិច" } },
+        "H": { "title": "Le tuk-tuk à la mode orc", "lines": [["ពូ! ផ្សារ! ប៉ុន្មាន?", "Chef ! Le marché ! Combien ?"], ["ឆាប់ឡើង!", "Plus vite !"], ["ឈប់ៗ!", "Stop, stop !"]],
+               "note": "Avec un chauffeur de tuk-tuk, trois mots suffisent : la destination, puis ប៉ុន្មាន?. ឆាប់ឡើង! presse le conducteur, ce n'est pas très poli.",
+               "item": { "t": "c", "q": "Tu es en retard et tu presses le chauffeur :", "opts": ["ឆាប់ឡើង!", "សូមបើកយឺតៗបន្តិច", "អរគុណច្រើន"], "a": "ឆាប់ឡើង!" } }
+      }
+    },
+    {
+      "id": "q4",
+      "title": "Tous les jours",
+      "giver": { "A": "Aubergiste Allison", "H": "Aubergiste Gryshka" },
+      "story": "À l'auberge, les habitués parlent de leurs habitudes : qui vient chaque soir, qui ne prend jamais le griffon… Apprends à dire à quelle fréquence tu fais les choses.",
+      "items": [
+        { "t": "p", "pairs": [["រាល់ថ្ងៃ", "tous les jours"], ["ញឹកញាប់", "souvent"], ["ជួនកាល", "parfois"], ["កម្រ", "rarement"], ["មិនដែល", "jamais"]] },
+        { "t": "c", "q": "« Je vais au marché tous les jours. »", "opts": ["ខ្ញុំទៅផ្សាររាល់ថ្ងៃ", "ខ្ញុំមិនដែលទៅផ្សារទេ", "ជួនកាលខ្ញុំទៅផ្សារ"], "a": "ខ្ញុំទៅផ្សាររាល់ថ្ងៃ" },
+        { "t": "g", "q": "ខ្ញុំ___ជិះយន្តហោះទេ", "fr": "Je ne prends jamais l'avion.", "opts": ["មិនដែល", "រាល់ថ្ងៃ", "ញឹកញាប់"], "a": "មិនដែល" },
+        { "t": "dlg", "npc": { "A": "Aubergiste Allison", "H": "Aubergiste Gryshka" }, "v": "f", "line": "បងជិះអីទៅធ្វើការ?", "fr": "Tu vas au travail en quoi ?", "opts": ["ខ្ញុំជិះកង់ទៅរាល់ថ្ងៃ", "ខ្ញុំឃ្លានណាស់", "នៅខាងស្ដាំ"], "a": "ខ្ញុំជិះកង់ទៅរាល់ថ្ងៃ" },
+        { "t": "l", "say": "ជួនកាលខ្ញុំដើរ", "q": "Que dit la personne ?", "opts": ["Parfois, je marche", "Je marche tous les jours", "Je ne marche jamais"], "a": "Parfois, je marche" },
+        { "t": "s", "cats": ["Souvent", "Pas souvent"], "items": [["រាល់ថ្ងៃ", 0], ["ញឹកញាប់", 0], ["រាល់ព្រឹក", 0], ["កម្រ", 1], ["មិនដែល", 1], ["ម្ដងម្កាល", 1]] },
+        { "t": "o", "fr": "Parfois, je prends le bus.", "words": ["ជួនកាល", "ខ្ញុំ", "ជិះ", "ឡានក្រុង"] },
+        { "t": "c", "q": "Le contraire de ញឹកញាប់ :", "opts": ["កម្រ", "ឆ្ងាយ", "ថ្លៃ"], "a": "កម្រ" },
+        { "t": "t", "q": "Écris « tous les jours » en khmer.", "a": ["រាល់ថ្ងៃ"] },
+        { "t": "d", "say": "ខ្ញុំមិនដែលជិះយន្តហោះទេ" }
+      ],
+      "race": {
+        "A": { "title": "Raconter ses habitudes", "lines": [["ជាធម្មតា ខ្ញុំជិះឡានក្រុង", "D'habitude, je prends le bus"], ["ខ្ញុំកម្រទៅទីនោះណាស់", "J'y vais très rarement"]],
+               "note": "ជាធម្មតា = « d'habitude » : très utile pour décrire sa routine de façon posée.",
+               "item": { "t": "c", "q": "Tu expliques à l'aubergiste comment tu viens d'habitude :", "opts": ["ជាធម្មតា ខ្ញុំជិះឡានក្រុង", "អត់ដែលទេ!", "ជិះអីគេ?"], "a": "ជាធម្មតា ខ្ញុំជិះឡានក្រុង" } },
+        "H": { "title": "Jamais !", "lines": [["ជិះអីគេ?", "Tu prends quoi ? (familier)"], ["អត់ដែលទេ!", "Jamais !"]],
+               "note": "អត់ដែល est la forme orale de មិនដែល, et អីគេ celle de អ្វី.",
+               "item": { "t": "c", "q": "On te demande si tu as déjà pris un griffon de l'Alliance. Tu réponds « jamais ! » à la manière orc :", "opts": ["អត់ដែលទេ!", "ជាធម្មតា", "រាល់ថ្ងៃ"], "a": "អត់ដែលទេ!" } }
+      }
+    },
+    {
+      "id": "q5",
+      "title": "Les grands nombres",
+      "giver": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" },
+      "story": "La banque compte les pièces par milliers et les distances se mesurent en kilomètres. Apprends les grands nombres : ils servent au marché comme sur la route.",
+      "items": [
+        { "t": "p", "pairs": [["រយ", "cent"], ["ពាន់", "mille"], ["ម៉ឺន", "dix mille"], ["សែន", "cent mille"], ["លាន", "million"]] },
+        { "t": "l", "say": "ពីររយ", "q": "Quel nombre ?", "opts": ["200", "2 000", "20"], "a": "200" },
+        { "t": "l", "say": "បីពាន់ប្រាំរយ", "q": "Quel nombre ?", "opts": ["3 500", "3 050", "35 000"], "a": "3 500" },
+        { "t": "c", "q": "1 000 000", "opts": ["មួយលាន", "មួយសែន", "មួយម៉ឺន"], "a": "មួយលាន" },
+        { "t": "c", "q": "« Cinquante mille riels »", "opts": ["ប្រាំម៉ឺនរៀល", "ប្រាំពាន់រៀល", "ប្រាំសែនរៀល"], "a": "ប្រាំម៉ឺនរៀល" },
+        { "t": "num", "q": "D'ici au port, il y a ៣០០ mètres. Aller et retour, ça fait :", "opts": ["៦០០", "៣០០", "៩០០"], "a": "៦០០" },
+        { "t": "dlg", "npc": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" }, "v": "f", "line": "ពីទីនេះទៅផ្សារ ឆ្ងាយទេ?", "fr": "D'ici au marché, c'est loin ?", "opts": ["អត់ឆ្ងាយទេ ប្រហែលប្រាំរយម៉ែត្រ", "ខ្ញុំជិះកង់", "ពីរដុល្លារ"], "a": "អត់ឆ្ងាយទេ ប្រហែលប្រាំរយម៉ែត្រ" },
+        { "t": "g", "q": "ពីទីនេះទៅសៀមរាប ប្រហែលបី___គីឡូម៉ែត្រ", "fr": "D'ici à Siem Reap, il y a environ 300 km.", "opts": ["រយ", "ពាន់", "លាន"], "a": "រយ" },
+        { "t": "o", "fr": "Environ deux mille personnes", "words": ["ប្រហែល", "ពីរ", "ពាន់", "នាក់"] },
+        { "t": "t", "q": "Écris « million » en khmer.", "a": ["លាន"] },
+        { "t": "d", "say": "មួយលាន" }
+      ],
+      "race": {
+        "A": { "title": "Vérifier un nombre poliment", "lines": [["សូមនិយាយម្ដងទៀតបានទេ?", "Pourriez-vous répéter ?"], ["ពីរម៉ឺនរៀល មែនទេ?", "Vingt mille riels, c'est bien ça ?"]],
+               "note": "មែនទេ? en fin de phrase demande une confirmation : « c'est bien ça ? ».",
+               "item": { "t": "c", "q": "Tu veux vérifier poliment le prix annoncé par la banquière :", "opts": ["ពីរម៉ឺនរៀល មែនទេ?", "ថ្លៃម្ល៉េះ!", "អត់ដែលទេ!"], "a": "ពីរម៉ឺនរៀល មែនទេ?" } },
+        "H": { "title": "Compter comme au marché", "lines": [["ម៉ឺនកន្លះ", "quinze mille (« dix mille et demi »)"], ["ពីរម៉ឺនបានអត់?", "Vingt mille, ça passe ?"]],
+               "note": "Au marché, on dit souvent ម៉ឺនកន្លះ (« dix mille et demi ») pour 15 000, plutôt que មួយម៉ឺនប្រាំពាន់.",
+               "item": { "t": "c", "q": "Le marchand gobelin annonce « ម៉ឺនកន្លះ ». Ça fait :", "opts": ["15 000 riels", "10 500 riels", "1 500 riels"], "a": "15 000 riels" } }
+      }
+    }
+  ],
+  "elite": {
+    "name": { "A": "Agent défias des canaux", "H": "Cultiste de la Lame ardente" },
+    "story": { "A": "Un agent de la Confrérie défias se cache dans les canaux de Hurlevent. Pour le coincer, il faut connaître chaque rue, chaque pont et chaque raccourci.", "H": "Dans la Faille de l'ombre, sous Orgrimmar, un cultiste de la Lame ardente prépare un rituel. Pour l'atteindre, il faut connaître chaque tunnel de la ville." },
+    "n": 10,
+    "pool": ["q1", "q2", "q3", "q4", "q5"],
+    "mechanic": null
+  },
+  "dungeon": "smgy"
+}

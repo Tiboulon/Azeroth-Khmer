@@ -952,5 +952,569 @@
    "res": 4
   },
   "pvp": true
+ },
+ "smgy_7682": {
+  "id": 7682,
+  "name": "Tisonnier de torture",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 3
+  }
+ },
+ "smgy_7683": {
+  "id": 7683,
+  "name": "Coup de poing sanglant en laiton",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 3
+  }
+ },
+ "smgy_274290": {
+  "id": 274290,
+  "name": "Targe de douleur vagabonde",
+  "slot": "main gauche",
+  "q": 3,
+  "stats": {
+   "sta": 8
+  }
+ },
+ "smgy_7688": {
+  "id": 7688,
+  "name": "Thorax d'Echine-de-fer",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "sta": 5,
+   "str": 2,
+   "agi": 1
+  }
+ },
+ "smgy_7687": {
+  "id": 7687,
+  "name": "Poing d'Echine-de-fer",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 8
+  }
+ },
+ "smgy_7686": {
+  "id": 7686,
+  "name": "Oeil d'Echine-de-fer",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "agi": 6,
+   "str": 2
+  }
+ },
+ "smgy_7709": {
+  "id": 7709,
+  "name": "Jambières flétries",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "spi": 8
+  }
+ },
+ "smgy_7708": {
+  "id": 7708,
+  "name": "Baguette de nécromancie",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 5,
+   "sta": 3
+  }
+ },
+ "smgy_7731": {
+  "id": 7731,
+  "name": "Talisman de Ghostshard",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 8
+  }
+ },
+ "smgy_7685": {
+  "id": 7685,
+  "name": "Orbe du Prophète oublié",
+  "slot": "main gauche",
+  "q": 3,
+  "stats": {
+   "sta": 5,
+   "int": 3
+  }
+ },
+ "smgy_7684": {
+  "id": 7684,
+  "name": "Mantelet de mage de sang",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 8
+  }
+ },
+ "smgy_274291": {
+  "id": 274291,
+  "name": "Calot poli",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "str": 4
+  }
+ },
+ "gnomer_9452": {
+  "id": 9452,
+  "name": "Hydrocane",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 3
+  }
+ },
+ "gnomer_9453": {
+  "id": 9453,
+  "name": "Vengeresse empoisonnée",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 6,
+   "sta": 3
+  }
+ },
+ "gnomer_9454": {
+  "id": 9454,
+  "name": "Botillons acides",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "gnomer_9446": {
+  "id": 9446,
+  "name": "Jambe de l'électrocuteur",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 6,
+   "sta": 3
+  }
+ },
+ "gnomer_9447": {
+  "id": 9447,
+  "name": "Boulon de l'électrocuteur",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "spi": 6,
+   "sta": 3
+  }
+ },
+ "gnomer_9448": {
+  "id": 9448,
+  "name": "Chiffon graisseux de mécano-tank",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "str": 6,
+   "sta": 3
+  }
+ },
+ "gnomer_9449": {
+  "id": 9449,
+  "name": "Roueur manuel",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "agi": 2
+  }
+ },
+ "gnomer_9450": {
+  "id": 9450,
+  "name": "Bottes d'opération gnomebot",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "sta": 9
+  }
+ },
+ "gnomer_274068": {
+  "id": 274068,
+  "name": "Médaille d’honneur de Thermojoncteur",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "spi": 4
+  }
+ },
+ "gnomer_9458": {
+  "id": 9458,
+  "name": "Noyau central de Thermaplugg",
+  "slot": "main gauche",
+  "q": 3,
+  "stats": {
+   "spi": 9
+  }
+ },
+ "gnomer_9459": {
+  "id": 9459,
+  "name": "Bras gauche de Thermojoncteur",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 2,
+   "int": 2
+  }
+ },
+ "gnomer_9461": {
+  "id": 9461,
+  "name": "Boulon chargé",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "str": 6,
+   "sta": 3
+  }
+ },
+ "gnomer_9492": {
+  "id": 9492,
+  "name": "Réactivateur de gigaflux électromagnétique",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "spi": 5,
+   "int": 4
+  }
+ },
+ "bfd_6907": {
+  "id": 6907,
+  "name": "Armure de la tortue",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 3
+  }
+ },
+ "bfd_6908": {
+  "id": 6908,
+  "name": "Lien de Ghamoo-ra",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 10
+  }
+ },
+ "bfd_273839": {
+  "id": 273839,
+  "name": "Bague à carapace d’épines",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 10
+  }
+ },
+ "bfd_888": {
+  "id": 888,
+  "name": "Gants de bataille nagas",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 5,
+   "sta": 5
+  }
+ },
+ "bfd_3078": {
+  "id": 3078,
+  "name": "Perce-coeur naga",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 7,
+   "sta": 3
+  }
+ },
+ "bfd_11121": {
+  "id": 11121,
+  "name": "Tulwar des eaux sombres",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 3
+  }
+ },
+ "bfd_1155": {
+  "id": 1155,
+  "name": "Bâtonnet du somnanbule",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "spi": 11
+  }
+ },
+ "bfd_6903": {
+  "id": 6903,
+  "name": "Pantalon du rêveur",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "spi": 10
+  }
+ },
+ "bfd_273846": {
+  "id": 273846,
+  "name": "Ceinturon de seigneur du Crépuscule",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 10
+  }
+ },
+ "bfd_6911": {
+  "id": 6911,
+  "name": "Cordelière de mousse",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 10
+  }
+ },
+ "bfd_6910": {
+  "id": 6910,
+  "name": "Pantalon de sangsue",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "sta": 10
+  }
+ },
+ "bfd_6909": {
+  "id": 6909,
+  "name": "Frappe de l'Hydre",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 4
+  }
+ },
+ "q4_boots_A": {
+  "name": "Bottes de coursier de Hurlevent",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "agi": 2
+  }
+ },
+ "q4_boots_H": {
+  "name": "Bottes de coursier d'Orgrimmar",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "agi": 2
+  }
+ },
+ "q4_cloak": {
+  "name": "Cape du guide",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "int": 2
+  }
+ },
+ "q4_gloves": {
+  "name": "Gants de banquier",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 2,
+   "str": 3
+  }
+ },
+ "elite4_ring_A": {
+  "name": "Chevalière des canaux",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 2,
+   "agi": 1
+  }
+ },
+ "elite4_ring_H": {
+  "name": "Anneau de la Faille de l'ombre",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 2,
+   "agi": 1
+  }
+ },
+ "q5_hat_A": {
+  "name": "Bonnet en laine de Kharanos",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "int": 2,
+   "spi": 1
+  }
+ },
+ "q5_hat_H": {
+  "name": "Tricorne de la Baie",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "int": 2,
+   "spi": 1
+  }
+ },
+ "q5_coat_A": {
+  "name": "Manteau fourré",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 2
+  }
+ },
+ "q5_coat_H": {
+  "name": "Veste de flibustier",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 2
+  }
+ },
+ "q5_belt_A": {
+  "name": "Ceinture à boucle gnome",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 2
+  }
+ },
+ "q5_belt_H": {
+  "name": "Ceinture de contrebandier",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "str": 2
+  }
+ },
+ "elite5_neck_A": {
+  "name": "Pendentif irradié",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "int": 2,
+   "agi": 1
+  }
+ },
+ "elite5_neck_H": {
+  "name": "Amulette des Voiles-Sanglantes",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "int": 2,
+   "agi": 1
+  }
+ },
+ "q6_bracers_A": {
+  "name": "Brassards de sentinelle",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "agi": 3
+  }
+ },
+ "q6_bracers_H": {
+  "name": "Brassards de bûcheron",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 3,
+   "agi": 3
+  }
+ },
+ "q6_legs_A": {
+  "name": "Jambières d'Astranaar",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3
+  }
+ },
+ "q6_legs_H": {
+  "name": "Jambières de Bois-Brisé",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3
+  }
+ },
+ "q6_shoulders_A": {
+  "name": "Épaulières du crépuscule",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "int": 2
+  }
+ },
+ "q6_shoulders_H": {
+  "name": "Épaulières de garde-forêt",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "int": 2
+  }
+ },
+ "elite6_trinket_A": {
+  "name": "Croc d'Ursangous",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 2,
+   "str": 1
+  }
+ },
+ "elite6_trinket_H": {
+  "name": "Insigne de la capitaine",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 2,
+   "str": 1
+  }
  }
 }

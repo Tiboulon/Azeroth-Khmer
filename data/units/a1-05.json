@@ -1,0 +1,162 @@
+{
+  "id": "a1-05",
+  "code": "A1-5",
+  "title": "C'est tendance !",
+  "levels": [14, 17],
+  "zone": { "A": "Dun Morogh", "H": "Baie-du-Butin" },
+  "intro": {
+    "A": "À Kharanos, au cœur des neiges de Dun Morogh, les réfugiés de Gnomeregan grelottent. Il leur faut des vêtements chauds, et il te faut savoir les acheter : couleurs, tailles, et le temps qu'il va faire.",
+    "H": "Baie-du-Butin, le port des gobelins du cartel Gentepression : on y vend de tout, surtout des vêtements « trouvés » sur des navires. Apprends à choisir une tenue, ses couleurs, et à parler du temps qu'il va faire avant de prendre la mer."
+  },
+  "lexicon": [
+    ["អាវ", "haut, chemise"], ["ខោ", "pantalon"], ["ខោខ្លី", "short"], ["សំពត់", "jupe"], ["ស្បែកជើង", "chaussures"], ["មួក", "chapeau, casquette"], ["វ៉ែនតា", "lunettes"], ["អាវរងារ", "pull, veste chaude"], ["ឆ័ត្រ", "parapluie"],
+    ["ស្លៀក", "porter (pantalon, jupe)"], ["ពាក់", "porter (haut, chapeau, chaussures…)"], ["ស្លៀកពាក់", "s'habiller"], ["សាក", "essayer"], ["រក", "chercher"], ["ចង់បាន", "vouloir (avoir)"],
+    ["ធំ", "grand"], ["តូច", "petit"], ["ថ្មី", "neuf, nouveau"], ["ចាស់", "vieux"], ["ស្អាត", "beau, joli"], ["ឡូយ", "stylé (argot)"],
+    ["ពណ៌", "couleur"], ["ក្រហម", "rouge"], ["ខៀវ", "bleu"], ["បៃតង", "vert"], ["លឿង", "jaune"], ["ខ្មៅ", "noir"], ["ស", "blanc"], ["ប្រផេះ", "gris"], ["ផ្សេង", "autre, différent"],
+    ["នេះ", "ce…-ci, ceci"], ["នោះ", "ce…-là, cela"], ["មួយនេះ", "celui-ci"], ["មួយនោះ", "celui-là"],
+    ["អាកាសធាតុ", "temps, météo"], ["ក្ដៅ", "chaud"], ["ត្រជាក់", "froid"], ["ភ្លៀង", "pluie, pleuvoir"], ["ខ្យល់", "vent"], ["ព្រិល", "neige"], ["ធ្លាក់", "tomber"], ["ភ្នំ", "montagne"],
+    ["រដូវ", "saison"], ["រដូវវស្សា", "saison des pluies"], ["រដូវប្រាំង", "saison sèche"], ["រដូវរងា", "saison fraîche"], ["ថ្ងៃនេះ", "aujourd'hui"], ["ស្អែក", "demain"], ["នឹង", "(futur) aller faire"], ["ព្រោះ", "parce que"]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Que porter ?",
+      "giver": { "A": "Marchande de Kharanos", "H": "Marchand de la Baie" },
+      "story": "L'étal déborde de vêtements. Avant de choisir, apprends leurs noms et les deux verbes pour « porter » : ស្លៀក pour le bas, ពាក់ pour le haut et les accessoires.",
+      "items": [
+        { "t": "p", "pairs": [["អាវ", "haut, chemise"], ["ខោ", "pantalon"], ["ស្បែកជើង", "chaussures"], ["មួក", "chapeau"], ["សំពត់", "jupe"]] },
+        { "t": "c", "q": "« Je veux acheter un pantalon. »", "opts": ["ខ្ញុំចង់ទិញខោមួយ", "ខ្ញុំចង់ទិញអាវមួយ", "ខ្ញុំចង់លក់ខោមួយ"], "a": "ខ្ញុំចង់ទិញខោមួយ" },
+        { "t": "g", "q": "ខ្ញុំ___មួក", "fr": "Je porte un chapeau.", "opts": ["ពាក់", "ស្លៀក", "ញ៉ាំ"], "a": "ពាក់" },
+        { "t": "g", "q": "នាង___សំពត់", "fr": "Elle porte une jupe.", "opts": ["ស្លៀក", "ពាក់", "ផឹក"], "a": "ស្លៀក" },
+        { "t": "s", "cats": ["ស្លៀក (le bas)", "ពាក់ (le haut, les accessoires)"], "items": [["ខោ", 0], ["សំពត់", 0], ["ខោខ្លី", 0], ["អាវ", 1], ["មួក", 1], ["វ៉ែនតា", 1]] },
+        { "t": "dlg", "npc": { "A": "Marchande de Kharanos", "H": "Marchand de la Baie" }, "v": "f", "line": "បងរកអីដែរ?", "fr": "Tu cherches quoi ?", "opts": ["ខ្ញុំរកស្បែកជើង", "ខ្ញុំជិះកង់", "ឥឡូវម៉ោងប្រាំ"], "a": "ខ្ញុំរកស្បែកជើង" },
+        { "t": "l", "say": "ខ្ញុំចង់ទិញវ៉ែនតាថ្មី", "q": "Qu'est-ce que la personne veut acheter ?", "opts": ["des lunettes neuves", "un chapeau neuf", "de vieilles chaussures"], "a": "des lunettes neuves" },
+        { "t": "o", "fr": "Je porte un haut neuf.", "words": ["ខ្ញុំ", "ពាក់", "អាវ", "ថ្មី"] },
+        { "t": "t", "q": "Écris « chaussures » en khmer.", "a": ["ស្បែកជើង"] },
+        { "t": "d", "say": "អាវនេះស្អាតណាស់" }
+      ],
+      "race": {
+        "A": { "title": "Complimenter une tenue", "lines": [["អាវនេះស្អាតណាស់", "Ce haut est très joli"], ["បងស្លៀកពាក់ស្អាតណាស់", "Tu es très bien habillé(e)"]],
+               "note": "Complimenter une tenue est courant et apprécié. ស្លៀកពាក់ = « s'habiller ».",
+               "item": { "t": "c", "q": "Tu complimentes la marchande sur sa tenue :", "opts": ["បងស្លៀកពាក់ស្អាតណាស់", "អាវនេះចាស់ណាស់", "ធាត់ហើយ!"], "a": "បងស្លៀកពាក់ស្អាតណាស់" } },
+        "H": { "title": "Avoir du style", "lines": [["ឡូយណាស់!", "Trop stylé !"], ["ឡូយម្ល៉េះ!", "La classe !"]],
+               "note": "ឡូយ est l'argot pour « stylé, classe ». Très courant chez les jeunes Cambodgiens.",
+               "item": { "t": "c", "q": "Ton camarade orc a une nouvelle armure. Tu lui lances :", "opts": ["ឡូយម្ល៉េះ!", "បងស្លៀកពាក់ស្អាតណាស់", "សូមអញ្ជើញពិសា"], "a": "ឡូយម្ល៉េះ!" } }
+      }
+    },
+    {
+      "id": "q2",
+      "title": "Rouge ou noir ?",
+      "giver": { "A": "Maître bricoleur Overspark", "H": "Scooty" },
+      "story": "Le gnome veut repeindre ses machines, le gobelin ses voiles. Tout le monde parle de couleurs. Retiens bien la règle : la couleur se place après le nom.",
+      "items": [
+        { "t": "p", "pairs": [["ក្រហម", "rouge"], ["ខៀវ", "bleu"], ["បៃតង", "vert"], ["លឿង", "jaune"], ["ខ្មៅ", "noir"]] },
+        { "t": "c", "q": "« un pantalon noir »", "opts": ["ខោពណ៌ខ្មៅ", "ពណ៌ខ្មៅខោ", "ខ្មៅខោពណ៌"], "a": "ខោពណ៌ខ្មៅ" },
+        { "t": "c", "q": "La couleur du ciel quand il fait beau :", "opts": ["ពណ៌ខៀវ", "ពណ៌ក្រហម", "ពណ៌លឿង"], "a": "ពណ៌ខៀវ" },
+        { "t": "dlg", "npc": { "A": "Maître bricoleur Overspark", "H": "Scooty" }, "v": "m", "line": "បងចូលចិត្តពណ៌អ្វី?", "fr": "Quelle couleur aimes-tu ?", "opts": ["ខ្ញុំចូលចិត្តពណ៌ក្រហម", "ខ្ញុំពាក់មួក", "ថ្ងៃនេះក្ដៅ"], "a": "ខ្ញុំចូលចិត្តពណ៌ក្រហម" },
+        { "t": "g", "q": "ខ្ញុំចូលចិត្តពណ៌___", "fr": "J'aime le blanc.", "opts": ["ស", "ខ្មៅ", "បៃតង"], "a": "ស" },
+        { "t": "l", "say": "មួកពណ៌លឿង", "q": "Qu'est-ce que c'est ?", "opts": ["un chapeau jaune", "un chapeau vert", "un haut jaune"], "a": "un chapeau jaune" },
+        { "t": "s", "cats": ["Couleurs", "Vêtements"], "items": [["ក្រហម", 0], ["ប្រផេះ", 0], ["ស", 0], ["សំពត់", 1], ["ខោ", 1], ["មួក", 1]] },
+        { "t": "o", "fr": "Je veux un haut bleu.", "words": ["ខ្ញុំ", "ចង់បាន", "អាវ", "ពណ៌ខៀវ"] },
+        { "t": "c", "q": "La couleur de l'herbe :", "opts": ["ពណ៌បៃតង", "ពណ៌ស", "ពណ៌ខ្មៅ"], "a": "ពណ៌បៃតង" },
+        { "t": "t", "q": "Écris « rouge » en khmer.", "a": ["ក្រហម", "ពណ៌ក្រហម"] },
+        { "t": "d", "say": "ស្បែកជើងពណ៌ខ្មៅ" }
+      ],
+      "race": {
+        "A": { "title": "Demander une autre couleur", "lines": [["មានពណ៌ផ្សេងទៀតទេ?", "Vous l'avez dans une autre couleur ?"], ["ខ្ញុំសុំមើលពណ៌ខៀវបន្តិច", "Je peux voir le bleu ?"]],
+               "note": "ផ្សេង = « autre, différent ». ផ្សេងទៀត = « d'autres encore ».",
+               "item": { "t": "c", "q": "Le modèle te plaît, mais pas la couleur. Tu demandes poliment :", "opts": ["មានពណ៌ផ្សេងទៀតទេ?", "ក្រហមឆ្អៅ!", "អត់យកទេ!"], "a": "មានពណ៌ផ្សេងទៀតទេ?" } },
+        "H": { "title": "Les couleurs qui claquent", "lines": [["ក្រហមឆ្អៅ", "rouge vif"], ["ខ្មៅស្និត", "noir de jais"], ["សក្បុស", "blanc éclatant"]],
+               "note": "Chaque couleur a son intensif : ក្រហមឆ្អៅ, ខ្មៅស្និត, សក្បុស. Parfait pour décrire un étendard de guerre.",
+               "item": { "t": "c", "q": "L'étendard de la Horde est d'un rouge éclatant :", "opts": ["ក្រហមឆ្អៅ", "ខ្មៅស្និត", "សក្បុស"], "a": "ក្រហមឆ្អៅ" } }
+      }
+    },
+    {
+      "id": "q3",
+      "title": "Celui-ci ou celui-là ?",
+      "giver": { "A": "Ozzie Togglevolt", "H": "Nogg" },
+      "story": "Deux manteaux, deux paires de bottes, deux prix… Apprends à désigner, à essayer, et à dire quand ça ne va pas.",
+      "items": [
+        { "t": "p", "pairs": [["នេះ", "ceci, …-ci"], ["នោះ", "cela, …-là"], ["ធំ", "grand"], ["តូច", "petit"], ["សាក", "essayer"]] },
+        { "t": "c", "q": "« Je prends celui-ci. »", "opts": ["ខ្ញុំយកមួយនេះ", "ខ្ញុំយកមួយនោះ", "ខ្ញុំសាកមួយនេះ"], "a": "ខ្ញុំយកមួយនេះ" },
+        { "t": "dlg", "npc": { "A": "Ozzie Togglevolt", "H": "Nogg" }, "v": "m", "line": "បងចង់បានមួយនេះ ឬមួយនោះ?", "fr": "Tu veux celui-ci ou celui-là ?", "opts": ["មួយនោះ ពណ៌ខៀវ", "ខ្ញុំជិះឡានក្រុង", "ថ្ងៃនេះភ្លៀង"], "a": "មួយនោះ ពណ៌ខៀវ" },
+        { "t": "c", "q": "« Je peux l'essayer ? »", "opts": ["ខ្ញុំសាកបានទេ?", "ខ្ញុំទិញបានទេ?", "ខ្ញុំញ៉ាំបានទេ?"], "a": "ខ្ញុំសាកបានទេ?" },
+        { "t": "g", "q": "ខោនេះធំ___", "fr": "Ce pantalon est trop grand.", "opts": ["ពេក", "តិច", "ទេ"], "a": "ពេក" },
+        { "t": "l", "say": "អាវនោះថ្លៃ អាវនេះថោក", "q": "Quel haut est bon marché ?", "opts": ["celui-ci", "celui-là", "aucun des deux"], "a": "celui-ci" },
+        { "t": "o", "fr": "Ces chaussures sont trop petites.", "words": ["ស្បែកជើង", "នេះ", "តូច", "ពេក"] },
+        { "t": "num", "q": "Un haut coûte ២ម៉ឺនរៀល, un pantalon ៣ម៉ឺនរៀល. Les deux coûtent :", "opts": ["៥ម៉ឺនរៀល", "៥ពាន់រៀល", "៦ម៉ឺនរៀល"], "a": "៥ម៉ឺនរៀល" },
+        { "t": "c", "q": "Le contraire de ធំ :", "opts": ["តូច", "ថ្មី", "ស្អាត"], "a": "តូច" },
+        { "t": "t", "q": "Écris « essayer » en khmer.", "a": ["សាក"] },
+        { "t": "d", "say": "ខ្ញុំយកមួយនោះ" }
+      ],
+      "race": {
+        "A": { "title": "Essayer avec politesse", "lines": [["ខ្ញុំសុំសាកមួយនេះបានទេ?", "Puis-je essayer celui-ci ?"], ["បន្ទប់សាកនៅឯណា?", "Où est la cabine d'essayage ?"]],
+               "note": "សុំ + verbe + បានទេ? : la formule polie pour demander une permission.",
+               "item": { "t": "c", "q": "Tu demandes poliment à essayer un manteau :", "opts": ["ខ្ញុំសុំសាកមួយនេះបានទេ?", "យកមួយហ្នឹង!", "ធំពេក អត់យក!"], "a": "ខ្ញុំសុំសាកមួយនេះបានទេ?" } },
+        "H": { "title": "Acheter sans chichis", "lines": [["យកមួយហ្នឹង!", "Je prends ça !"], ["ធំពេក អត់យក!", "Trop grand, j'en veux pas !"]],
+               "note": "À l'oral, ហ្នឹង remplace souvent នេះ : មួយហ្នឹង = « celui-là, ça ».",
+               "item": { "t": "c", "q": "Les bottes sont trop grandes. Tu les rends au gobelin sans détour :", "opts": ["ធំពេក អត់យក!", "ខ្ញុំសុំសាកមួយនេះបានទេ?", "បន្ទប់សាកនៅឯណា?"], "a": "ធំពេក អត់យក!" } }
+      }
+    },
+    {
+      "id": "q4",
+      "title": "Quel temps fait-il ?",
+      "giver": { "A": "Aubergiste Belm", "H": "Capitaine Krazz" },
+      "story": "Avant de partir dans la montagne ou en mer, on regarde le ciel. Apprends à décrire le temps et à annoncer ce qu'il va faire avec នឹង.",
+      "items": [
+        { "t": "p", "pairs": [["ក្ដៅ", "chaud"], ["ត្រជាក់", "froid"], ["ភ្លៀង", "pluie"], ["ខ្យល់", "vent"], ["ព្រិល", "neige"]] },
+        { "t": "c", "q": "« Aujourd'hui, il fait très chaud. »", "opts": ["ថ្ងៃនេះក្ដៅណាស់", "ថ្ងៃនេះត្រជាក់ណាស់", "ស្អែកក្ដៅណាស់"], "a": "ថ្ងៃនេះក្ដៅណាស់" },
+        { "t": "dlg", "npc": { "A": "Aubergiste Belm", "H": "Capitaine Krazz" }, "v": "m", "line": "ថ្ងៃនេះអាកាសធាតុយ៉ាងម៉េច?", "fr": "Quel temps fait-il aujourd'hui ?", "opts": ["ភ្លៀង ហើយត្រជាក់", "ខ្ញុំពាក់មួក", "ពណ៌ខៀវ"], "a": "ភ្លៀង ហើយត្រជាក់" },
+        { "t": "g", "q": "ស្អែក___ភ្លៀង", "fr": "Demain, il va pleuvoir.", "opts": ["នឹង", "កំពុង", "បាន"], "a": "នឹង" },
+        { "t": "l", "say": "នៅលើភ្នំ ព្រិលធ្លាក់រាល់ថ្ងៃ", "q": "Que se passe-t-il sur la montagne ?", "opts": ["Il neige tous les jours", "Il pleut parfois", "Il fait chaud"], "a": "Il neige tous les jours" },
+        { "t": "s", "cats": ["Météo", "Vêtements"], "items": [["ភ្លៀង", 0], ["ខ្យល់", 0], ["ព្រិល", 0], ["អាវរងារ", 1], ["ស្បែកជើង", 1], ["មួក", 1]] },
+        { "t": "o", "fr": "Demain, il va faire froid.", "words": ["ស្អែក", "នឹង", "ត្រជាក់"] },
+        { "t": "c", "q": "Il fait froid. Tu mets…", "opts": ["អាវរងារ", "ខោខ្លី", "វ៉ែនតា"], "a": "អាវរងារ" },
+        { "t": "t", "q": "Écris « pluie » en khmer.", "a": ["ភ្លៀង"] },
+        { "t": "d", "say": "ថ្ងៃនេះត្រជាក់ណាស់" }
+      ],
+      "race": {
+        "A": { "title": "Le conseil bienveillant", "lines": [["ថ្ងៃនេះអាកាសធាតុល្អណាស់", "Il fait très beau aujourd'hui"], ["សូមយកឆ័ត្រទៅជាមួយ", "Prenez un parapluie avec vous"]],
+               "note": "ឆ័ត្រ = parapluie (et ombrelle). ជាមួយ = « avec ».",
+               "item": { "t": "c", "q": "Le ciel se couvre. Tu conseilles poliment à un voyageur :", "opts": ["សូមយកឆ័ត្រទៅជាមួយ", "ក្ដៅស្លាប់!", "ភ្លៀងខ្លាំងម្ល៉េះ!"], "a": "សូមយកឆ័ត្រទៅជាមួយ" } },
+        "H": { "title": "Râler contre la météo", "lines": [["ក្ដៅស្លាប់!", "Il fait une chaleur à crever !"], ["រងាណាស់!", "Je me gèle !"]],
+               "note": "ស្លាប់ (« mourir ») après un adjectif sert d'intensif familier, comme ឆ្ងាញ់ស្លាប់. រងា, c'est le froid qu'on ressent dans son corps.",
+               "item": { "t": "c", "q": "Sous le soleil de la Baie, ton ami orc s'écrie « il fait une chaleur à crever ! » :", "opts": ["ក្ដៅស្លាប់!", "ថ្ងៃនេះអាកាសធាតុល្អណាស់", "សូមយកឆ័ត្រទៅជាមួយ"], "a": "ក្ដៅស្លាប់!" } }
+      }
+    },
+    {
+      "id": "q5",
+      "title": "Saison des pluies",
+      "giver": { "A": "Montagnard Thorgas", "H": "Baron Revilgaz" },
+      "story": "Un voyageur revenu du lointain royaume khmer raconte ses deux saisons. Apprends à en parler et à dire ce que tu vas faire.",
+      "items": [
+        { "t": "p", "pairs": [["រដូវ", "saison"], ["រដូវវស្សា", "saison des pluies"], ["រដូវប្រាំង", "saison sèche"], ["ស្អែក", "demain"], ["ថ្ងៃនេះ", "aujourd'hui"]] },
+        { "t": "c", "q": "Au Cambodge, la saison des pluies, c'est :", "opts": ["រដូវវស្សា", "រដូវប្រាំង", "រដូវរងា"], "a": "រដូវវស្សា" },
+        { "t": "g", "q": "ស្អែក ខ្ញុំ___ទៅផ្សារ", "fr": "Demain, j'irai au marché.", "opts": ["នឹង", "មិនដែល", "ទើបតែ"], "a": "នឹង" },
+        { "t": "dlg", "npc": { "A": "Montagnard Thorgas", "H": "Baron Revilgaz" }, "v": "m", "line": "រដូវវស្សា បងនឹងធ្វើអី?", "fr": "Pendant la saison des pluies, que vas-tu faire ?", "opts": ["ខ្ញុំនឹងនៅផ្ទះ", "ខ្ញុំពាក់វ៉ែនតា", "ពណ៌បៃតង"], "a": "ខ្ញុំនឹងនៅផ្ទះ" },
+        { "t": "l", "say": "រដូវប្រាំងក្ដៅណាស់", "q": "Comment est la saison sèche ?", "opts": ["très chaude", "très froide", "très pluvieuse"], "a": "très chaude" },
+        { "t": "o", "fr": "Pendant la saison des pluies, il pleut tous les jours.", "words": ["រដូវវស្សា", "ភ្លៀង", "រាល់ថ្ងៃ"] },
+        { "t": "c", "q": "« Je vais acheter un parapluie. »", "opts": ["ខ្ញុំនឹងទិញឆ័ត្រ", "ខ្ញុំបានទិញឆ័ត្រ", "ខ្ញុំលក់ឆ័ត្រ"], "a": "ខ្ញុំនឹងទិញឆ័ត្រ" },
+        { "t": "c", "q": "Le contraire de ក្ដៅ :", "opts": ["ត្រជាក់", "ស្អាត", "តូច"], "a": "ត្រជាក់" },
+        { "t": "t", "q": "Écris « saison » en khmer.", "a": ["រដូវ"] },
+        { "t": "d", "say": "ស្អែកនឹងភ្លៀង" }
+      ],
+      "race": {
+        "A": { "title": "Parler de ses préférences", "lines": [["តើបងចូលចិត្តរដូវណា?", "Quelle saison préférez-vous ?"], ["ខ្ញុំចូលចិត្តរដូវរងា ព្រោះត្រជាក់ស្រួល", "J'aime la saison fraîche, il fait agréablement frais"]],
+               "note": "ព្រោះ = « parce que ». ត្រជាក់ស្រួល = « frais et agréable ».",
+               "item": { "t": "c", "q": "Tu expliques poliment pourquoi tu aimes la saison fraîche :", "opts": ["ខ្ញុំចូលចិត្តរដូវរងា ព្រោះត្រជាក់ស្រួល", "ភ្លៀងខ្លាំងម្ល៉េះ!", "ក្ដៅស្លាប់!"], "a": "ខ្ញុំចូលចិត្តរដូវរងា ព្រោះត្រជាក់ស្រួល" } },
+        "H": { "title": "Sous l'averse", "lines": [["ភ្លៀងខ្លាំងម្ល៉េះ!", "Quelle averse !"], ["ទៅលេងទឹកភ្លៀង!", "Allez, on va jouer sous la pluie !"]],
+               "note": "ម្ល៉េះ marque l'étonnement : « tellement ! ». Aux premières pluies, les enfants cambodgiens courent jouer dehors.",
+               "item": { "t": "c", "q": "Une averse énorme s'abat sur la Baie. Tu t'exclames :", "opts": ["ភ្លៀងខ្លាំងម្ល៉េះ!", "រដូវប្រាំងក្ដៅណាស់", "តើបងចូលចិត្តរដូវណា?"], "a": "ភ្លៀងខ្លាំងម្ល៉េះ!" } }
+      }
+    }
+  ],
+  "elite": {
+    "name": { "A": "Lépreux de Gnomeregan enragé", "H": "Pirate des Voiles-Sanglantes" },
+    "story": { "A": "Rendu fou par les radiations, un gnome lépreux attaque les caravanes de Kharanos. Il ne se calme qu'en entendant parler de vêtements chauds et du temps qu'il fait.", "H": "Un pirate des Voiles-Sanglantes pille les étals de la Baie. Pour le chasser, prouve que tu sais parler de vêtements, de couleurs et de la météo." },
+    "n": 10,
+    "pool": ["q1", "q2", "q3", "q4", "q5"],
+    "mechanic": null
+  },
+  "dungeon": "gnomer"
+}

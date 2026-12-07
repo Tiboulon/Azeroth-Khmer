@@ -1,0 +1,163 @@
+{
+  "id": "a1-06",
+  "code": "A1-6",
+  "title": "Qu'est-ce qu'on fait aujourd'hui ?",
+  "levels": [17, 20],
+  "zone": { "A": "Orneval (Astranaar)", "H": "Orneval (Poste de Bois-Brisé)" },
+  "intro": {
+    "A": "Astranaar, avant-poste des elfes de la nuit au cœur d'Orneval. Les sentinelles vivent au rythme des heures de garde, des repas et des patrouilles. Apprends à dire l'heure, à raconter ta journée, à inviter… et à décrire les gens.",
+    "H": "Au poste de Bois-Brisé, les bûcherons chanteguerres travaillent du lever au coucher du soleil, sous les flèches des elfes. Apprends à dire l'heure, à raconter ta journée, à inviter… et à décrire les gens."
+  },
+  "lexicon": [
+    ["ម៉ោង", "heure"], ["នាទី", "minute"], ["ឥឡូវ", "maintenant"], ["ម៉ោងប៉ុន្មាន?", "quelle heure ?"], ["ទាន់ពេល", "à l'heure, à temps"], ["យឺត", "en retard, lent"],
+    ["ព្រឹក", "matin"], ["ថ្ងៃត្រង់", "midi"], ["រសៀល", "après-midi"], ["ល្ងាច", "soir"], ["យប់", "nuit"], ["មុន", "avant"], ["ក្រោយ", "après"],
+    ["ក្រោក", "se lever"], ["ងូតទឹក", "se doucher, se laver"], ["គេង", "dormir"], ["ធ្វើការ", "travailler"], ["រៀន", "étudier, apprendre"], ["អាន", "lire"], ["សរសេរ", "écrire"], ["ចម្អិន", "cuisiner"], ["មើលទូរទស្សន៍", "regarder la télévision"], ["សៀវភៅ", "livre"], ["សំបុត្រ", "lettre"],
+    ["កំពុង", "être en train de"], ["ទើបតែ", "venir de"], ["មកដល់", "arriver"], ["អាច", "pouvoir"], ["រង់ចាំ", "attendre"],
+    ["ទំនេរ", "libre"], ["រវល់", "occupé"], ["អញ្ជើញ", "inviter"], ["មើលកុន", "aller voir un film"], ["ដើរលេង", "se promener, sortir"], ["ជាមួយ", "avec"], ["រីករាយ", "ravi, content"],
+    ["ខ្ពស់", "grand (taille)"], ["ទាប", "petit (taille)"], ["ធាត់", "gros"], ["ស្គម", "mince"], ["ចិត្តល្អ", "gentil"], ["សង្ហា", "beau (homme)"], ["សក់", "cheveux"], ["វែង", "long"], ["ខ្លី", "court"], ["ខ្ជិល", "paresseux"], ["ឧស្សាហ៍", "travailleur"], ["ហើយ", "et (entre deux qualités)"]
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "Quelle heure est-il ?",
+      "giver": { "A": "Sentinelle Thenysil", "H": "Mastok Wrilehiss" },
+      "story": "La relève de la garde a lieu à heure fixe. Si tu arrives en retard, la sentinelle ne te le pardonnera pas. Apprends à demander et à dire l'heure.",
+      "items": [
+        { "t": "p", "pairs": [["ម៉ោង", "heure"], ["នាទី", "minute"], ["ព្រឹក", "matin"], ["រសៀល", "après-midi"], ["យប់", "nuit"]] },
+        { "t": "c", "q": "« Quelle heure est-il ? »", "opts": ["ឥឡូវម៉ោងប៉ុន្មាន?", "ឥឡូវនៅឯណា?", "ឥឡូវប៉ុន្មានរៀល?"], "a": "ឥឡូវម៉ោងប៉ុន្មាន?" },
+        { "t": "l", "say": "ឥឡូវម៉ោងប្រាំបី", "q": "Quelle heure est-il ?", "opts": ["8 h", "9 h", "5 h"], "a": "8 h" },
+        { "t": "l", "say": "ម៉ោងបីកន្លះ", "q": "Quelle heure ?", "opts": ["3 h 30", "3 h 15", "13 h"], "a": "3 h 30" },
+        { "t": "c", "q": "« 7 h du matin »", "opts": ["ម៉ោងប្រាំពីរព្រឹក", "ម៉ោងប្រាំពីរយប់", "ម៉ោងប្រាំព្រឹក"], "a": "ម៉ោងប្រាំពីរព្រឹក" },
+        { "t": "dlg", "npc": { "A": "Sentinelle Thenysil", "H": "Mastok Wrilehiss" }, "v": "f", "line": "ឥឡូវម៉ោងប៉ុន្មានហើយ?", "fr": "Il est quelle heure ?", "opts": ["ម៉ោងដប់ហើយ", "ខ្ញុំរវល់", "ពណ៌ខៀវ"], "a": "ម៉ោងដប់ហើយ" },
+        { "t": "g", "q": "ខ្ញុំក្រោកម៉ោងប្រាំមួយ___", "fr": "Je me lève à 6 h du matin.", "opts": ["ព្រឹក", "យប់", "រសៀល"], "a": "ព្រឹក" },
+        { "t": "num", "q": "La patrouille part à ម៉ោង៨ et dure deux heures. Elle rentre à :", "opts": ["ម៉ោង១០", "ម៉ោង៩", "ម៉ោង១២"], "a": "ម៉ោង១០" },
+        { "t": "o", "fr": "Il est midi.", "words": ["ឥឡូវ", "ម៉ោង", "ដប់ពីរ", "ថ្ងៃត្រង់"] },
+        { "t": "t", "q": "Écris « heure » en khmer.", "a": ["ម៉ោង"] },
+        { "t": "d", "say": "ម៉ោងប៉ុន្មាន?" }
+      ],
+      "race": {
+        "A": { "title": "Demander l'heure poliment", "lines": [["សុំទោស ឥឡូវម៉ោងប៉ុន្មានហើយ?", "Excusez-moi, quelle heure est-il ?"], ["អរគុណ ខ្ញុំនឹងមកទាន់ពេល", "Merci, j'arriverai à l'heure"]],
+               "note": "ទាន់ពេល = « à temps ». ហើយ en fin de question insiste sur « déjà » : quelle heure est-il déjà ?",
+               "item": { "t": "c", "q": "Tu rassures poliment la sentinelle : tu seras à l'heure.", "opts": ["អរគុណ ខ្ញុំនឹងមកទាន់ពេល", "យឺតហើយ! ឆាប់ឡើង!", "ម៉ោងប៉ុន្មានហើយ?"], "a": "អរគុណ ខ្ញុំនឹងមកទាន់ពេល" } },
+        "H": { "title": "Presser la troupe", "lines": [["ម៉ោងប៉ុន្មានហើយ?", "Il est quelle heure ?"], ["យឺតហើយ! ឆាប់ឡើង!", "On est en retard ! Grouillez !"]],
+               "note": "យឺតហើយ = « c'est (déjà) tard, on est en retard ».",
+               "item": { "t": "c", "q": "Ton groupe traîne avant le donjon. Tu les presses :", "opts": ["យឺតហើយ! ឆាប់ឡើង!", "អរគុណ ខ្ញុំនឹងមកទាន់ពេល", "ម៉ោងប្រាំពីរព្រឹក"], "a": "យឺតហើយ! ឆាប់ឡើង!" } }
+      }
+    },
+    {
+      "id": "q2",
+      "title": "Ma journée",
+      "giver": { "A": "Aubergiste Kimlya", "H": "Aubergiste Kaylisk" },
+      "story": "À l'auberge, chacun raconte sa journée du lever au coucher. Apprends les moments de la journée et les gestes du quotidien.",
+      "items": [
+        { "t": "p", "pairs": [["ក្រោក", "se lever"], ["ងូតទឹក", "se doucher"], ["ធ្វើការ", "travailler"], ["គេង", "dormir"], ["ចម្អិន", "cuisiner"]] },
+        { "t": "c", "q": "« Je dors à 22 h. »", "opts": ["ខ្ញុំគេងម៉ោងដប់យប់", "ខ្ញុំក្រោកម៉ោងដប់យប់", "ខ្ញុំគេងម៉ោងដប់ព្រឹក"], "a": "ខ្ញុំគេងម៉ោងដប់យប់" },
+        { "t": "s", "cats": ["Le matin", "Le soir"], "items": [["ក្រោក", 0], ["ញ៉ាំអាហារពេលព្រឹក", 0], ["ទៅធ្វើការ", 0], ["មើលទូរទស្សន៍", 1], ["ញ៉ាំអាហារពេលល្ងាច", 1], ["គេង", 1]] },
+        { "t": "l", "say": "ពេលល្ងាច ខ្ញុំមើលទូរទស្សន៍", "q": "Que fait la personne le soir ?", "opts": ["Elle regarde la télé", "Elle se lève", "Elle va au marché"], "a": "Elle regarde la télé" },
+        { "t": "dlg", "npc": { "A": "Aubergiste Kimlya", "H": "Aubergiste Kaylisk" }, "v": "f", "line": "បងក្រោកម៉ោងប៉ុន្មាន?", "fr": "Tu te lèves à quelle heure ?", "opts": ["ខ្ញុំក្រោកម៉ោងប្រាំមួយព្រឹក", "ខ្ញុំគេងរាល់ថ្ងៃ", "នៅខាងស្ដាំ"], "a": "ខ្ញុំក្រោកម៉ោងប្រាំមួយព្រឹក" },
+        { "t": "g", "q": "ខ្ញុំ___ទឹកមុនពេលទៅធ្វើការ", "fr": "Je me douche avant d'aller travailler.", "opts": ["ងូត", "ផឹក", "ញ៉ាំ"], "a": "ងូត" },
+        { "t": "o", "fr": "L'après-midi, je travaille.", "words": ["ពេលរសៀល", "ខ្ញុំ", "ធ្វើការ"] },
+        { "t": "c", "q": "Le moment entre l'après-midi et la nuit :", "opts": ["ល្ងាច", "ព្រឹក", "ថ្ងៃត្រង់"], "a": "ល្ងាច" },
+        { "t": "t", "q": "Écris « dormir » en khmer.", "a": ["គេង"] },
+        { "t": "d", "say": "ខ្ញុំក្រោកម៉ោងប្រាំមួយ" }
+      ],
+      "race": {
+        "A": { "title": "Souhaiter bonne nuit", "lines": [["លោកគេងលក់ស្រួលទេ?", "Avez-vous bien dormi ?"], ["រាត្រីសួស្ដី", "Bonne nuit (soutenu)"]],
+               "note": "រាត្រីសួស្ដី est la formule soutenue de « bonne nuit ». Entre proches, on dit simplement ទៅគេងហើយ (« je vais dormir »).",
+               "item": { "t": "c", "q": "Tu souhaites poliment bonne nuit à l'aubergiste :", "opts": ["រាត្រីសួស្ដី", "ងងុយគេងណាស់", "ក្រោកឡើង!"], "a": "រាត្រីសួស្ដី" } },
+        "H": { "title": "Debout là-dedans !", "lines": [["ងងុយគេងណាស់", "J'ai trop sommeil"], ["ក្រោកឡើង!", "Debout !"]],
+               "note": "ងងុយគេង = « avoir sommeil ». ក្រោកឡើង! se crie pour réveiller la troupe.",
+               "item": { "t": "c", "q": "Il est 5 h, ta troupe ronfle encore. Tu cries :", "opts": ["ក្រោកឡើង!", "រាត្រីសួស្ដី", "លោកគេងលក់ស្រួលទេ?"], "a": "ក្រោកឡើង!" } }
+      }
+    },
+    {
+      "id": "q3",
+      "title": "Qu'est-ce que tu fais ?",
+      "giver": { "A": "Raene", "H": "Kuray'bin" },
+      "story": "Tout le camp s'active : l'un écrit au roi, l'autre cuisine, un troisième vient juste de rentrer de patrouille. Apprends à dire ce qu'on est en train de faire, et ce qu'on vient de faire.",
+      "items": [
+        { "t": "p", "pairs": [["កំពុង", "en train de"], ["ទើបតែ", "venir de"], ["អាន", "lire"], ["សរសេរ", "écrire"], ["ចម្អិន", "cuisiner"]] },
+        { "t": "c", "q": "« Je suis en train de manger. »", "opts": ["ខ្ញុំកំពុងញ៉ាំបាយ", "ខ្ញុំទើបតែញ៉ាំបាយ", "ខ្ញុំនឹងញ៉ាំបាយ"], "a": "ខ្ញុំកំពុងញ៉ាំបាយ" },
+        { "t": "c", "q": "« Je viens d'arriver. »", "opts": ["ខ្ញុំទើបតែមកដល់", "ខ្ញុំកំពុងមកដល់", "ខ្ញុំមិនដែលមកដល់"], "a": "ខ្ញុំទើបតែមកដល់" },
+        { "t": "dlg", "npc": { "A": "Raene", "H": "Kuray'bin" }, "v": "m", "line": "បងកំពុងធ្វើអី?", "fr": "Qu'est-ce que tu es en train de faire ?", "opts": ["ខ្ញុំកំពុងអានសៀវភៅ", "ខ្ញុំខ្ពស់", "ពណ៌ក្រហម"], "a": "ខ្ញុំកំពុងអានសៀវភៅ" },
+        { "t": "g", "q": "គាត់___សរសេរសំបុត្រ", "fr": "Il est en train d'écrire une lettre.", "opts": ["កំពុង", "ទើបតែ", "នឹង"], "a": "កំពុង" },
+        { "t": "g", "q": "ខ្ញុំ___មកពីផ្សារ", "fr": "Je viens de rentrer du marché.", "opts": ["ទើបតែ", "កំពុង", "មិនដែល"], "a": "ទើបតែ" },
+        { "t": "l", "say": "ម្ដាយខ្ញុំកំពុងចម្អិនម្ហូប", "q": "Que fait la mère ?", "opts": ["Elle cuisine", "Elle dort", "Elle lit"], "a": "Elle cuisine" },
+        { "t": "s", "cats": ["En ce moment (កំពុង)", "Juste fini (ទើបតែ)"], "items": [["ខ្ញុំកំពុងអាន", 0], ["គាត់កំពុងគេង", 0], ["យើងកំពុងលេង", 0], ["ខ្ញុំទើបតែក្រោក", 1], ["គាត់ទើបតែមកដល់", 1], ["យើងទើបតែញ៉ាំ", 1]] },
+        { "t": "o", "fr": "Je suis en train d'apprendre le khmer.", "words": ["ខ្ញុំ", "កំពុង", "រៀន", "ភាសាខ្មែរ"] },
+        { "t": "t", "q": "Écris « lire » en khmer.", "a": ["អាន"] },
+        { "t": "d", "say": "ខ្ញុំកំពុងរៀនភាសាខ្មែរ" }
+      ],
+      "race": {
+        "A": { "title": "Faire patienter", "lines": [["សុំទោស ខ្ញុំកំពុងរវល់បន្តិច", "Désolé, je suis un peu occupé"], ["សូមរង់ចាំបន្តិច", "Attendez un instant, s'il vous plaît"]],
+               "note": "រង់ចាំ = « attendre ». បន្តិច adoucit la demande.",
+               "item": { "t": "c", "q": "Tu es occupé, tu demandes poliment à la sentinelle de patienter :", "opts": ["សូមរង់ចាំបន្តិច", "ចាំមួយភ្លែត!", "ធ្វើអីហ្នឹង?"], "a": "សូមរង់ចាំបន្តិច" } },
+        "H": { "title": "Tu fais quoi, là ?", "lines": [["ធ្វើអីហ្នឹង?", "Tu fabriques quoi, là ?"], ["ចាំមួយភ្លែត!", "Attends deux secondes !"]],
+               "note": "ចាំ est la forme courte de រង់ចាំ. មួយភ្លែត = « un instant ».",
+               "item": { "t": "c", "q": "Tu surprends un péon qui dort au lieu de travailler. Tu lui lances :", "opts": ["ធ្វើអីហ្នឹង?", "សូមរង់ចាំបន្តិច", "រាត្រីសួស្ដី"], "a": "ធ្វើអីហ្នឹង?" } }
+      }
+    },
+    {
+      "id": "q4",
+      "title": "Tu es libre ce soir ?",
+      "giver": { "A": "Shindrell", "H": "Senani Cœur-de-tonnerre" },
+      "story": "Une fête se prépare au camp. Tout le monde s'invite, accepte ou se décommande. Apprends à proposer une sortie et à répondre.",
+      "items": [
+        { "t": "p", "pairs": [["ទំនេរ", "libre"], ["រវល់", "occupé"], ["អញ្ជើញ", "inviter"], ["មើលកុន", "voir un film"], ["ដើរលេង", "se promener"]] },
+        { "t": "dlg", "npc": { "A": "Shindrell", "H": "Senani Cœur-de-tonnerre" }, "v": "f", "line": "យប់នេះ បងទំនេរទេ?", "fr": "Tu es libre ce soir ?", "opts": ["ទំនេរ! ទៅណា?", "ខ្ញុំកំពុងញ៉ាំ", "ម៉ោងប្រាំពីរព្រឹក"], "a": "ទំនេរ! ទៅណា?" },
+        { "t": "c", "q": "« Tu veux aller voir un film avec moi ? »", "opts": ["បងចង់ទៅមើលកុនជាមួយខ្ញុំទេ?", "បងចង់ទៅធនាគារជាមួយខ្ញុំទេ?", "បងកំពុងមើលកុនទេ?"], "a": "បងចង់ទៅមើលកុនជាមួយខ្ញុំទេ?" },
+        { "t": "c", "q": "Tu acceptes avec plaisir :", "opts": ["ល្អណាស់! ទៅ!", "សុំទោស ខ្ញុំរវល់", "ខ្ញុំមិនដែលទៅទេ"], "a": "ល្អណាស់! ទៅ!" },
+        { "t": "c", "q": "Tu refuses poliment :", "opts": ["សុំទោស យប់នេះខ្ញុំរវល់", "ល្អណាស់! ទៅ!", "ទៅណា?"], "a": "សុំទោស យប់នេះខ្ញុំរវល់" },
+        { "t": "g", "q": "ខ្ញុំមិន___ទៅទេ ព្រោះខ្ញុំរវល់", "fr": "Je ne peux pas y aller, parce que je suis occupé.", "opts": ["អាច", "កំពុង", "ទើបតែ"], "a": "អាច" },
+        { "t": "l", "say": "ស្អែកខ្ញុំទំនេរ", "q": "Quand la personne est-elle libre ?", "opts": ["demain", "ce soir", "aujourd'hui"], "a": "demain" },
+        { "t": "o", "fr": "On va se promener ce soir ?", "words": ["យប់នេះ", "ទៅ", "ដើរលេង", "ទេ"] },
+        { "t": "c", "q": "« Je ne peux pas. »", "opts": ["ខ្ញុំមិនអាចទេ", "ខ្ញុំមិនដែលទេ", "ខ្ញុំមិនរវល់ទេ"], "a": "ខ្ញុំមិនអាចទេ" },
+        { "t": "t", "q": "Écris « libre » en khmer.", "a": ["ទំនេរ"] },
+        { "t": "d", "say": "យប់នេះខ្ញុំរវល់" }
+      ],
+      "race": {
+        "A": { "title": "Inviter et accepter avec élégance", "lines": [["ខ្ញុំសូមអញ្ជើញលោកមកញ៉ាំបាយនៅផ្ទះខ្ញុំ", "Je vous invite à dîner chez moi"], ["អរគុណ ខ្ញុំរីករាយណាស់", "Merci, avec grand plaisir"]],
+               "note": "រីករាយ = « heureux, ravi ». Accepter une invitation avec ce mot est très poli.",
+               "item": { "t": "c", "q": "Une prêtresse d'Elune t'invite à sa table. Tu acceptes poliment :", "opts": ["អរគុណ ខ្ញុំរីករាយណាស់", "ទៅផឹកអត់?", "អត់ទំនេរទេ"], "a": "អរគុណ ខ្ញុំរីករាយណាស់" } },
+        "H": { "title": "On va boire un coup ?", "lines": [["ទៅផឹកអត់?", "On va boire un coup ?"], ["អត់ទំនេរទេ", "Pas le temps"]],
+               "note": "…អត់? en fin de phrase : invitation familière, « ça te dit ? ».",
+               "item": { "t": "c", "q": "Après la bataille, tu proposes une tournée à ton camarade orc :", "opts": ["ទៅផឹកអត់?", "ខ្ញុំសូមអញ្ជើញលោកមកញ៉ាំបាយនៅផ្ទះខ្ញុំ", "អរគុណ ខ្ញុំរីករាយណាស់"], "a": "ទៅផឹកអត់?" } }
+      }
+    },
+    {
+      "id": "q5",
+      "title": "Il est comment ?",
+      "giver": { "A": "Faldreas", "H": "Pixel" },
+      "story": "Un espion se cache parmi les nouveaux venus. Pour le démasquer, il faut savoir décrire les gens : leur taille, leurs cheveux, leur caractère.",
+      "items": [
+        { "t": "p", "pairs": [["ខ្ពស់", "grand"], ["ទាប", "petit (taille)"], ["ធាត់", "gros"], ["ស្គម", "mince"], ["ចិត្តល្អ", "gentil"]] },
+        { "t": "c", "q": "« Mon grand frère est grand et gentil. »", "opts": ["បងប្រុសខ្ញុំខ្ពស់ ហើយចិត្តល្អ", "បងប្រុសខ្ញុំទាប ហើយចិត្តល្អ", "ប្អូនស្រីខ្ញុំខ្ពស់ ហើយចិត្តល្អ"], "a": "បងប្រុសខ្ញុំខ្ពស់ ហើយចិត្តល្អ" },
+        { "t": "dlg", "npc": { "A": "Faldreas", "H": "Pixel" }, "v": "m", "line": "មនុស្សនោះ មើលទៅយ៉ាងម៉េច?", "fr": "Cette personne, elle a l'air comment ?", "opts": ["គាត់ខ្ពស់ ហើយសក់ខ្មៅ", "គាត់កំពុងគេង", "គាត់ទៅធនាគារ"], "a": "គាត់ខ្ពស់ ហើយសក់ខ្មៅ" },
+        { "t": "g", "q": "នាងមានសក់___", "fr": "Elle a les cheveux longs.", "opts": ["វែង", "ខ្ពស់", "ធាត់"], "a": "វែង" },
+        { "t": "l", "say": "គាត់ស្គម ហើយពាក់វ៉ែនតា", "q": "Comment est la personne ?", "opts": ["mince, avec des lunettes", "grosse, avec un chapeau", "grande, avec les cheveux courts"], "a": "mince, avec des lunettes" },
+        { "t": "s", "cats": ["Physique", "Caractère"], "items": [["ខ្ពស់", 0], ["ស្គម", 0], ["សក់ខ្លី", 0], ["ចិត្តល្អ", 1], ["ខ្ជិល", 1], ["ឧស្សាហ៍", 1]] },
+        { "t": "o", "fr": "Ce guerrier est très grand.", "words": ["អ្នកចម្បាំង", "នេះ", "ខ្ពស់", "ណាស់"] },
+        { "t": "c", "q": "Le contraire de ខ្ពស់ (pour une personne) :", "opts": ["ទាប", "ធាត់", "ចិត្តល្អ"], "a": "ទាប" },
+        { "t": "c", "q": "Le contraire de ធាត់ :", "opts": ["ស្គម", "ខ្ពស់", "វែង"], "a": "ស្គម" },
+        { "t": "t", "q": "Écris « gentil » en khmer.", "a": ["ចិត្តល្អ"] },
+        { "t": "d", "say": "គាត់ខ្ពស់ ហើយចិត្តល្អ" }
+      ],
+      "race": {
+        "A": { "title": "Complimenter avec tact", "lines": [["គាត់សង្ហាណាស់", "Il est très beau"], ["នាងស្អាត ហើយចិត្តល្អ", "Elle est belle et gentille"]],
+               "note": "សង្ហា pour un homme, ស្អាត pour une femme (ou une chose). Évite de commenter le poids : très courant entre Cambodgiens, mais délicat venant d'un étranger.",
+               "item": { "t": "c", "q": "Tu complimentes poliment l'épouse d'un ami :", "opts": ["នាងស្អាត ហើយចិត្តល្អ", "ធាត់ហើយ!", "អាខ្ជិល!"], "a": "នាងស្អាត ហើយចិត្តល្អ" } },
+        "H": { "title": "Franc-parler orc", "lines": [["ធាត់ហើយ!", "T'as grossi !"], ["អាខ្ជិល!", "Espèce de flemmard !"]],
+               "note": "Au Cambodge, ធាត់ហើយ! se dit souvent sans méchanceté entre proches. អា + adjectif = insulte familière (pour un homme).",
+               "item": { "t": "c", "q": "Ton camarade orc dort pendant la garde. Tu le traites de flemmard :", "opts": ["អាខ្ជិល!", "គាត់សង្ហាណាស់", "នាងស្អាត ហើយចិត្តល្អ"], "a": "អាខ្ជិល!" } }
+      }
+    }
+  ],
+  "elite": {
+    "name": { "A": "Ursangous", "H": "Capitaine des Sentinelles d'Aile-argent" },
+    "story": { "A": "Ursangous, l'ours géant d'Orneval, terrorise les patrouilles d'Astranaar à la tombée de la nuit. Il faut connaître les heures de garde et chaque visage du camp pour le piéger.", "H": "Une capitaine des Sentinelles harcèle les bûcherons de Bois-Brisé. Pour lui tendre une embuscade, il faut connaître les heures de patrouille et savoir décrire chaque elfe." },
+    "n": 10,
+    "pool": ["q1", "q2", "q3", "q4", "q5"],
+    "mechanic": null
+  },
+  "dungeon": "bfd"
+}
