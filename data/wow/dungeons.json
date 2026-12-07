@@ -775,5 +775,102 @@
     ]
    }
   ]
+ },
+ "sfk": {
+  "name": "Donjon d'Ombrecroc",
+  "where": "Forêt des Pins-Argentés",
+  "story": "Le château du baron d'Argelaine est tombé aux mains de l'archimage Arugal et de ses worgens. Chaque pièce du manoir garde une partie de ce que tu as appris dans l'unité « Chez moi ! » : la cuisine du boucher, la chambre du baron, le chenil, et tout en haut, la tour d'Arugal.",
+  "bosses": [
+   {
+    "id": "razorclaw",
+    "name": "Tranchegriffe le Boucher",
+    "skill": "Lexique",
+    "story": "Dans la cuisine du château, le boucher garde ses couteaux… et ses mots : les pièces, les meubles, l'électroménager. Nomme-les tous, ou finis dans sa marmite.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "sfk_1292",
+     "sfk_6226",
+     "sfk_6633"
+    ]
+   },
+   {
+    "id": "silverlaine",
+    "name": "Baron d'Argelaine",
+    "skill": "Grammaire",
+    "story": "Le fantôme du baron erre dans sa chambre. Il ne parle qu'au passé, de ce qu'il a eu et de ce qu'il a perdu, et il dicte ses règles : បាន, មិនទាន់, ធ្លាប់, ត្រូវ, កុំ… Un mot de travers et il te maudit.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Malédiction du baron",
+     "desc": "Chaque erreur coûte le double de points de vie."
+    },
+    "loot": [
+     "sfk_6321",
+     "sfk_6323",
+     "sfk_273637"
+    ]
+   },
+   {
+    "id": "fenrus",
+    "name": "Fenrus le Dévoreur",
+    "skill": "Compréhension orale",
+    "story": "Le grand loup noir rôde dans le chenil. Il entend tout : les pannes, les fuites, les appels à l'aide. Écoute aussi bien que lui.",
+    "pool": [
+     "q5",
+     "q4",
+     "q1"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "poison",
+     "name": "Morsure de worgen",
+     "desc": "Tu perds 3 points de vie à chaque question."
+    },
+    "loot": [
+     "sfk_6340",
+     "sfk_3230",
+     "sfk_273646"
+    ]
+   },
+   {
+    "id": "arugal",
+    "name": "Archimage Arugal",
+    "skill": "Bilan de l'unité",
+    "story": "Au sommet de sa tour, Arugal te regarde entrer. « Bienvenue… chez moi. » Il faut tout savoir, et vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Malédiction d'Arugal",
+     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "seconds": 15
+    },
+    "loot": [
+     "sfk_6324",
+     "sfk_6392",
+     "sfk_3748"
+    ]
+   }
+  ]
  }
 }

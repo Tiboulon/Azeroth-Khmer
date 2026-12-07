@@ -2,7 +2,7 @@
 import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
-export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06'];
+export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07'];
 
 export async function loadData() {
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
@@ -36,6 +36,7 @@ export function migrate(c) {
   }
   c.tips = c.tips || {};
   c.pvp = c.pvp || { honor: 0, tokens: 5, wins: {}, played: 0, won: 0 }; // cadeau de bienvenue pour les personnages déjà avancés
+  if (D.pvp) c.pvp.tokens = Math.min(c.pvp.tokens, D.pvp.tokenCap); // plafond passé de 10 à 3
   c.bag = c.bag || {};
   // Bastion : les anciens personnages reçoivent les matériaux de ce qu'ils ont déjà accompli
   if (!c.mats) {

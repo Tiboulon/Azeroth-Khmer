@@ -1516,5 +1516,206 @@
    "agi": 2,
    "str": 1
   }
+ },
+ "q7_boots_A": {
+  "name": "Bottes de Sombre-Comté",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "str": 1
+  }
+ },
+ "q7_boots_H": {
+  "name": "Bottes du Sépulcre",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "str": 1
+  }
+ },
+ "q7_gloves_A": {
+  "name": "Gants du veilleur de nuit",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "int": 1
+  }
+ },
+ "q7_gloves_H": {
+  "name": "Gants d'apothicaire",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "int": 1
+  }
+ },
+ "q7_cloak_A": {
+  "name": "Cape de la Pénombre",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "int": 3,
+   "spi": 1
+  }
+ },
+ "q7_cloak_H": {
+  "name": "Cape des Pins-Argentés",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "int": 3,
+   "spi": 1
+  }
+ },
+ "elite7_ring_A": {
+  "name": "Anneau de Mor'Ladim",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 2,
+   "agi": 2
+  }
+ },
+ "elite7_ring_H": {
+  "name": "Anneau de la meute",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 2,
+   "agi": 2
+  }
+ },
+ "sfk_1292": {
+  "id": 1292,
+  "name": "Fendoir du Boucher",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 6,
+   "agi": 3
+  }
+ },
+ "sfk_6226": {
+  "id": 6226,
+  "name": "Tablier sanglant",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "spi": 2,
+   "int": 1
+  }
+ },
+ "sfk_6633": {
+  "id": 6633,
+  "name": "Hachoir du boucher",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 4
+  }
+ },
+ "sfk_6321": {
+  "id": 6321,
+  "name": "Sceau de la famille d'Argelaine",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 3
+  }
+ },
+ "sfk_6323": {
+  "id": 6323,
+  "name": "Sceptre du baron",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 6
+  }
+ },
+ "sfk_273637": {
+  "id": 273637,
+  "name": "Lame d’Argelaine",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 10
+  }
+ },
+ "sfk_6340": {
+  "id": 6340,
+  "name": "Peau de Fenrus",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "agi": 4
+  }
+ },
+ "sfk_3230": {
+  "id": 3230,
+  "name": "Brassards du loup noir",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 8
+  }
+ },
+ "sfk_273646": {
+  "id": 273646,
+  "name": "Bottes à moitié dévorées",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "str": 10
+  }
+ },
+ "sfk_6324": {
+  "id": 6324,
+  "name": "Robe d'Arugal",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "spi": 6,
+   "sta": 3,
+   "int": 1
+  }
+ },
+ "sfk_6392": {
+  "id": 6392,
+  "name": "Ceinture d'Arugal",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 5,
+   "spi": 4,
+   "agi": 2
+  }
+ },
+ "sfk_3748": {
+  "id": 3748,
+  "name": "Mantelet félin",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 8,
+   "agi": 2
+  }
  }
 }

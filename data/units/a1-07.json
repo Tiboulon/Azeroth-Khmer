@@ -1,0 +1,1309 @@
+{
+ "id": "a1-07",
+ "code": "A1-7",
+ "title": "Chez moi !",
+ "levels": [
+  20,
+  23
+ ],
+ "zone": {
+  "A": "Bois de la Pénombre (Sombre-Comté)",
+  "H": "Forêt des Pins-Argentés (Le Sépulcre)"
+ },
+ "intro": {
+  "A": "Sombre-Comté, dernier village humain du Bois de la Pénombre. Les maisons sont barricadées contre les morts et les worgens, mais chacun tient à son chez-soi. Apprends à décrire un logement, ses pièces et ses meubles, à raconter un déménagement, à dire les règles de la maison… et à appeler à l'aide quand tout tombe en panne.",
+  "H": "Au Sépulcre, les Réprouvés se sont installés dans une crypte de la Forêt des Pins-Argentés. Ce n'est pas un palais, mais c'est chez eux. Apprends à décrire un logement, ses pièces et ses meubles, à raconter un déménagement, à dire les règles de la maison… et à appeler à l'aide quand tout tombe en panne."
+ },
+ "lexicon": [
+  [
+   "ផ្ទះ",
+   "maison"
+  ],
+  [
+   "បន្ទប់",
+   "pièce"
+  ],
+  [
+   "បន្ទប់គេង",
+   "chambre"
+  ],
+  [
+   "ផ្ទះបាយ",
+   "cuisine"
+  ],
+  [
+   "បន្ទប់ទឹក",
+   "salle de bains"
+  ],
+  [
+   "បង្គន់",
+   "toilettes"
+  ],
+  [
+   "បន្ទប់ទទួលភ្ញៀវ",
+   "salon"
+  ],
+  [
+   "ជាន់",
+   "étage"
+  ],
+  [
+   "ជាន់លើ",
+   "l'étage (en haut)"
+  ],
+  [
+   "ជាន់ក្រោម",
+   "le rez-de-chaussée (en bas)"
+  ],
+  [
+   "បង្អួច",
+   "fenêtre"
+  ],
+  [
+   "ទ្វារ",
+   "porte"
+  ],
+  [
+   "សួនច្បារ",
+   "jardin"
+  ],
+  [
+   "រានហាល",
+   "terrasse, véranda"
+  ],
+  [
+   "ម៉ែត្រការ៉េ",
+   "mètre carré"
+  ],
+  [
+   "គ្រែ",
+   "lit"
+  ],
+  [
+   "តុ",
+   "table"
+  ],
+  [
+   "កៅអី",
+   "chaise"
+  ],
+  [
+   "សាឡុង",
+   "canapé"
+  ],
+  [
+   "ទូខោអាវ",
+   "armoire"
+  ],
+  [
+   "ទូទឹកកក",
+   "réfrigérateur, frigo"
+  ],
+  [
+   "ម៉ាស៊ីនបោកខោអាវ",
+   "lave-linge"
+  ],
+  [
+   "ចង្ក្រាន",
+   "cuisinière, réchaud"
+  ],
+  [
+   "ចង្កៀង",
+   "lampe"
+  ],
+  [
+   "កង្ហារ",
+   "ventilateur"
+  ],
+  [
+   "ម៉ាស៊ីនត្រជាក់",
+   "climatiseur"
+  ],
+  [
+   "លើ",
+   "sur"
+  ],
+  [
+   "ក្រោម",
+   "sous"
+  ],
+  [
+   "ខាងមុខ",
+   "devant"
+  ],
+  [
+   "ខាងក្រោយ",
+   "derrière"
+  ],
+  [
+   "ក្បែរ",
+   "à côté de"
+  ],
+  [
+   "ទល់មុខ",
+   "en face de"
+  ],
+  [
+   "ចន្លោះ",
+   "entre"
+  ],
+  [
+   "រើផ្ទះ",
+   "déménager"
+  ],
+  [
+   "បាន",
+   "(marque du passé)"
+  ],
+  [
+   "ជួល",
+   "louer"
+  ],
+  [
+   "ម្ចាស់ផ្ទះ",
+   "propriétaire"
+  ],
+  [
+   "សប្ដាហ៍មុន",
+   "la semaine dernière"
+  ],
+  [
+   "ឆ្នាំមុន",
+   "l'année dernière"
+  ],
+  [
+   "មិនទាន់…ទេ",
+   "pas encore"
+  ],
+  [
+   "ធ្លាប់",
+   "avoir déjà (fait)"
+  ],
+  [
+   "ត្រូវ",
+   "devoir, il faut"
+  ],
+  [
+   "ហាម",
+   "interdit"
+  ],
+  [
+   "កុំ",
+   "ne… pas (ordre)"
+  ],
+  [
+   "ដោះស្បែកជើង",
+   "enlever ses chaussures"
+  ],
+  [
+   "ជក់បារី",
+   "fumer"
+  ],
+  [
+   "បិទ",
+   "fermer, éteindre"
+  ],
+  [
+   "បើក",
+   "ouvrir, allumer"
+  ],
+  [
+   "អ្នកជិតខាង",
+   "voisin"
+  ],
+  [
+   "ខូច",
+   "en panne, cassé"
+  ],
+  [
+   "ជួសជុល",
+   "réparer"
+  ],
+  [
+   "ដាច់ភ្លើង",
+   "coupure de courant"
+  ],
+  [
+   "លេចទឹក",
+   "fuite d'eau"
+  ],
+  [
+   "ជាងភ្លើង",
+   "électricien"
+  ],
+  [
+   "ជាងទឹក",
+   "plombier"
+  ],
+  [
+   "មានបញ្ហា",
+   "il y a un problème"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Ma maison",
+   "giver": {
+    "A": "Commandante Althea Ébonlocke",
+    "H": "Haut exécuteur Hadrec"
+   },
+   "story": "Le village recense chaque maison encore debout. Combien de pièces, quel étage, un jardin ? Apprends à décrire un logement.",
+   "race": {
+    "A": {
+     "title": "Recevoir poliment",
+     "lines": [
+      [
+       "សូមអញ្ជើញចូលផ្ទះ",
+       "Je vous en prie, entrez"
+      ],
+      [
+       "សូមអង្គុយសិន",
+       "Asseyez-vous donc"
+      ]
+     ],
+     "note": "សូមអញ្ជើញ = formule très polie pour inviter quelqu'un. សិន adoucit : « d'abord, un instant ».",
+     "item": {
+      "t": "c",
+      "q": "Un noble frappe à ta porte. Tu l'invites poliment à entrer :",
+      "opts": [
+       "សូមអញ្ជើញចូលផ្ទះ",
+       "ចូលមក!",
+       "ចេញទៅ!"
+      ],
+      "a": "សូមអញ្ជើញចូលផ្ទះ"
+     }
+    },
+    "H": {
+     "title": "Accueillir à l'orc",
+     "lines": [
+      [
+       "ចូលមក!",
+       "Entre !"
+      ],
+      [
+       "អង្គុយទៅ!",
+       "Assieds-toi !"
+      ]
+     ],
+     "note": "ទៅ après un verbe donne un ordre direct, familier : entre copains, ça passe.",
+     "item": {
+      "t": "c",
+      "q": "Ton pote orc reste planté à la porte. Tu lui dis d'entrer :",
+      "opts": [
+       "ចូលមក!",
+       "សូមអញ្ជើញចូលផ្ទះ",
+       "ផ្ទះខ្ញុំធំ"
+      ],
+      "a": "ចូលមក!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ផ្ទះ",
+       "maison"
+      ],
+      [
+       "បន្ទប់គេង",
+       "chambre"
+      ],
+      [
+       "ផ្ទះបាយ",
+       "cuisine"
+      ],
+      [
+       "បន្ទប់ទឹក",
+       "salle de bains"
+      ],
+      [
+       "បង្អួច",
+       "fenêtre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« le salon »",
+     "opts": [
+      "បន្ទប់ទទួលភ្ញៀវ",
+      "បន្ទប់គេង",
+      "ផ្ទះបាយ"
+     ],
+     "a": "បន្ទប់ទទួលភ្ញៀវ"
+    },
+    {
+     "t": "l",
+     "say": "ផ្ទះខ្ញុំមានបន្ទប់គេងពីរ",
+     "q": "Combien de chambres ?",
+     "opts": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": "2"
+    },
+    {
+     "t": "c",
+     "q": "« Ma maison a trois pièces. »",
+     "opts": [
+      "ផ្ទះខ្ញុំមានបន្ទប់បី",
+      "ផ្ទះខ្ញុំនៅជាន់បី",
+      "ខ្ញុំមានផ្ទះបី"
+     ],
+     "a": "ផ្ទះខ្ញុំមានបន្ទប់បី"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandante Althea Ébonlocke",
+      "H": "Haut exécuteur Hadrec"
+     },
+     "v": "f",
+     "line": "ផ្ទះបងមានបន្ទប់ប៉ុន្មាន?",
+     "fr": "Ta maison a combien de pièces ?",
+     "opts": [
+      "មានបួន",
+      "នៅខាងឆ្វេង",
+      "ម៉ោងបួន"
+     ],
+     "a": "មានបួន"
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះបាយនៅជាន់___",
+     "fr": "La cuisine est en bas.",
+     "opts": [
+      "ក្រោម",
+      "លើ",
+      "ទឹក"
+     ],
+     "a": "ក្រោម"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Dedans",
+      "Dehors"
+     ],
+     "items": [
+      [
+       "បន្ទប់គេង",
+       0
+      ],
+      [
+       "ផ្ទះបាយ",
+       0
+      ],
+      [
+       "បន្ទប់ទឹក",
+       0
+      ],
+      [
+       "សួនច្បារ",
+       1
+      ],
+      [
+       "រានហាល",
+       1
+      ],
+      [
+       "ផ្លូវ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "num",
+     "q": "La pièce fait ៥ mètres sur ៨. Sa surface :",
+     "opts": [
+      "៤០ម៉ែត្រការ៉េ",
+      "១៣ម៉ែត្រការ៉េ",
+      "៣០ម៉ែត្រការ៉េ"
+     ],
+     "a": "៤០ម៉ែត្រការ៉េ"
+    },
+    {
+     "t": "o",
+     "fr": "Ma maison a un petit jardin.",
+     "words": [
+      "ផ្ទះ",
+      "ខ្ញុំ",
+      "មាន",
+      "សួនច្បារ",
+      "តូច"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « maison » en khmer.",
+     "a": [
+      "ផ្ទះ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះខ្ញុំធំ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Où est le canapé ?",
+   "giver": {
+    "A": "Madame Eva",
+    "H": "Dalar Tissaube"
+   },
+   "story": "Des meubles changent de place tout seuls, la nuit. Pour comprendre ce qui se passe, il faut savoir dire où est chaque chose : sur, sous, devant, à côté… Apprends les meubles et les prépositions de lieu.",
+   "race": {
+    "A": {
+     "title": "Demander avec politesse",
+     "lines": [
+      [
+       "សូមដាក់វានៅលើតុ",
+       "Posez-le sur la table, s'il vous plaît"
+      ],
+      [
+       "អរគុណច្រើន",
+       "Merci beaucoup"
+      ]
+     ],
+     "note": "សូម + verbe = demande polie. វា reprend la chose dont on parle : « le », « la ».",
+     "item": {
+      "t": "c",
+      "q": "Tu demandes poliment au porteur de poser le coffre sur la table :",
+      "opts": [
+       "សូមដាក់វានៅលើតុ",
+       "ដាក់វានៅក្រោមគ្រែទៅ!",
+       "វាខូច"
+      ],
+      "a": "សូមដាក់វានៅលើតុ"
+     }
+    },
+    "H": {
+     "title": "Ranger à la va-vite",
+     "lines": [
+      [
+       "ដាក់វានៅក្រោមគ្រែទៅ!",
+       "Fous ça sous le lit !"
+      ],
+      [
+       "រួចហើយ!",
+       "C'est bon, fini !"
+      ]
+     ],
+     "note": "Encore ទៅ en fin d'ordre : direct, sans manières. រួចហើយ = « c'est fait, terminé ».",
+     "item": {
+      "t": "c",
+      "q": "Ton camarade ne sait pas où ranger ses haches. Tu lui dis de les fourrer sous le lit :",
+      "opts": [
+       "ដាក់វានៅក្រោមគ្រែទៅ!",
+       "សូមដាក់វានៅលើតុ",
+       "នៅទល់មុខ"
+      ],
+      "a": "ដាក់វានៅក្រោមគ្រែទៅ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រែ",
+       "lit"
+      ],
+      [
+       "តុ",
+       "table"
+      ],
+      [
+       "កៅអី",
+       "chaise"
+      ],
+      [
+       "សាឡុង",
+       "canapé"
+      ],
+      [
+       "ទូទឹកកក",
+       "réfrigérateur"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« sous la table »",
+     "opts": [
+      "នៅក្រោមតុ",
+      "នៅលើតុ",
+      "នៅក្បែរតុ"
+     ],
+     "a": "នៅក្រោមតុ"
+    },
+    {
+     "t": "l",
+     "say": "ឆ្មានៅលើគ្រែ",
+     "q": "Où est le chat ?",
+     "opts": [
+      "sur le lit",
+      "sous le lit",
+      "à côté du lit"
+     ],
+     "a": "sur le lit"
+    },
+    {
+     "t": "c",
+     "q": "« Le frigo est dans la cuisine. »",
+     "opts": [
+      "ទូទឹកកកនៅក្នុងផ្ទះបាយ",
+      "ទូខោអាវនៅក្នុងផ្ទះបាយ",
+      "ទូទឹកកកនៅក្រោយផ្ទះ"
+     ],
+     "a": "ទូទឹកកកនៅក្នុងផ្ទះបាយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Madame Eva",
+      "H": "Dalar Tissaube"
+     },
+     "v": "f",
+     "line": "សាឡុងនៅឯណា?",
+     "fr": "Où est le canapé ?",
+     "opts": [
+      "នៅទល់មុខទូរទស្សន៍",
+      "ខ្ញុំមានពីរ",
+      "ម៉ោងប្រាំ"
+     ],
+     "a": "នៅទល់មុខទូរទស្សន៍"
+    },
+    {
+     "t": "g",
+     "q": "ចង្កៀងនៅ___សាឡុង និងតុ",
+     "fr": "La lampe est entre le canapé et la table.",
+     "opts": [
+      "ចន្លោះ",
+      "លើ",
+      "ក្រោយ"
+     ],
+     "a": "ចន្លោះ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Meubles",
+      "Électroménager"
+     ],
+     "items": [
+      [
+       "គ្រែ",
+       0
+      ],
+      [
+       "តុ",
+       0
+      ],
+      [
+       "ទូខោអាវ",
+       0
+      ],
+      [
+       "ទូទឹកកក",
+       1
+      ],
+      [
+       "ម៉ាស៊ីនបោកខោអាវ",
+       1
+      ],
+      [
+       "កង្ហារ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Le chat est sous la table. »",
+     "toks": [
+      "ឆ្មា",
+      "នៅ",
+      "លើ",
+      "តុ"
+     ],
+     "bad": 2,
+     "fix": "ឆ្មានៅក្រោមតុ"
+    },
+    {
+     "t": "o",
+     "fr": "Le canapé est en face de la télé.",
+     "words": [
+      "សាឡុង",
+      "នៅ",
+      "ទល់មុខ",
+      "ទូរទស្សន៍"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « lit » en khmer.",
+     "a": [
+      "គ្រែ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "នៅលើតុ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "J'ai déménagé",
+   "giver": {
+    "A": "Sven Yorgen",
+    "H": "Prêtre des ombres Allister"
+   },
+   "story": "Des familles arrivent, d'autres partent. Chacun raconte son déménagement : ce qu'il a acheté, loué, laissé derrière lui. Apprends à parler au passé.",
+   "race": {
+    "A": {
+     "title": "Se présenter à ses voisins",
+     "lines": [
+      [
+       "ខ្ញុំទើបតែរើមកនៅទីនេះ",
+       "Je viens d'emménager ici"
+      ],
+      [
+       "រីករាយដែលបានស្គាល់",
+       "Ravi de vous connaître"
+      ]
+     ],
+     "note": "ទើបតែ (vu en A1-6) + រើមក = « venir d'emménager ». Une phrase parfaite pour sonner chez ses nouveaux voisins.",
+     "item": {
+      "t": "c",
+      "q": "Tu salues ta nouvelle voisine et lui dis que tu viens d'arriver :",
+      "opts": [
+       "ខ្ញុំទើបតែរើមកនៅទីនេះ",
+       "អញរើចេញហើយ!",
+       "ខ្ញុំមិនទាន់ទិញគ្រែទេ"
+      ],
+      "a": "ខ្ញុំទើបតែរើមកនៅទីនេះ"
+     }
+    },
+    "H": {
+     "title": "Raconter à la sauvage",
+     "lines": [
+      [
+       "ផ្ទះចាស់អញអាក្រក់ពេក",
+       "Mon ancienne baraque était trop pourrie"
+      ],
+      [
+       "អញរើចេញហើយ!",
+       "Je me suis tiré !"
+      ]
+     ],
+     "note": "អញ = « moi », très familier, voire grossier : entre amis proches seulement. Jamais devant un aîné !",
+     "item": {
+      "t": "c",
+      "q": "Au bivouac, tu racontes à tes potes que tu t'es tiré de ton ancienne baraque :",
+      "opts": [
+       "អញរើចេញហើយ!",
+       "ខ្ញុំទើបតែរើមកនៅទីនេះ",
+       "រីករាយដែលបានស្គាល់"
+      ],
+      "a": "អញរើចេញហើយ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រើផ្ទះ",
+       "déménager"
+      ],
+      [
+       "ជួល",
+       "louer"
+      ],
+      [
+       "ម្ចាស់ផ្ទះ",
+       "propriétaire"
+      ],
+      [
+       "សប្ដាហ៍មុន",
+       "la semaine dernière"
+      ],
+      [
+       "មិនទាន់",
+       "pas encore"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai acheté un lit. »",
+     "opts": [
+      "ខ្ញុំបានទិញគ្រែ",
+      "ខ្ញុំនឹងទិញគ្រែ",
+      "ខ្ញុំកំពុងទិញគ្រែ"
+     ],
+     "a": "ខ្ញុំបានទិញគ្រែ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំរើផ្ទះកាលពីខែមុន",
+     "q": "Quand a-t-il déménagé ?",
+     "opts": [
+      "le mois dernier",
+      "la semaine dernière",
+      "hier"
+     ],
+     "a": "le mois dernier"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Passé (បាន)",
+      "Futur (នឹង)"
+     ],
+     "items": [
+      [
+       "ខ្ញុំបានទិញតុ",
+       0
+      ],
+      [
+       "គាត់បានរើផ្ទះ",
+       0
+      ],
+      [
+       "យើងបានជួលផ្ទះ",
+       0
+      ],
+      [
+       "ខ្ញុំនឹងទិញកៅអី",
+       1
+      ],
+      [
+       "គាត់នឹងមកលេង",
+       1
+      ],
+      [
+       "យើងនឹងរើផ្ទះ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sven Yorgen",
+      "H": "Prêtre des ombres Allister"
+     },
+     "v": "m",
+     "line": "បងរើមកនៅទីនេះយូរហើយឬនៅ?",
+     "fr": "Ça fait longtemps que tu as emménagé ici ?",
+     "opts": [
+      "ទើបតែមួយសប្ដាហ៍",
+      "នៅលើតុ",
+      "ខ្ញុំមិនចូលចិត្ត"
+     ],
+     "a": "ទើបតែមួយសប្ដាហ៍"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ជួលផ្ទះនេះ កាលពីឆ្នាំមុន",
+     "fr": "J'ai loué cette maison l'année dernière.",
+     "opts": [
+      "បាន",
+      "នឹង",
+      "កំពុង"
+     ],
+     "a": "បាន"
+    },
+    {
+     "t": "c",
+     "q": "« Je n'ai pas encore acheté de frigo. »",
+     "opts": [
+      "ខ្ញុំមិនទាន់ទិញទូទឹកកកទេ",
+      "ខ្ញុំមិនទិញទូទឹកកកទេ",
+      "ខ្ញុំបានទិញទូទឹកកកហើយ"
+     ],
+     "a": "ខ្ញុំមិនទាន់ទិញទូទឹកកកទេ"
+    },
+    {
+     "t": "c",
+     "q": "« Tu es déjà allé à Angkor ? »",
+     "opts": [
+      "បងធ្លាប់ទៅអង្គរទេ?",
+      "បងនឹងទៅអង្គរទេ?",
+      "បងនៅអង្គរទេ?"
+     ],
+     "a": "បងធ្លាប់ទៅអង្គរទេ?"
+    },
+    {
+     "t": "o",
+     "fr": "La semaine dernière, j'ai déménagé.",
+     "words": [
+      "សប្ដាហ៍មុន",
+      "ខ្ញុំ",
+      "បាន",
+      "រើផ្ទះ"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « louer » en khmer.",
+     "a": [
+      "ជួល"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំបានរើផ្ទះ"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Les règles de la maison",
+   "giver": {
+    "A": "Aubergiste Trelayne",
+    "H": "Aubergiste Bates"
+   },
+   "story": "À l'auberge, il y a des règles : ce qu'on doit faire, ce qui est interdit. Les voyageurs qui ne les respectent pas dorment dehors… avec les worgens. Apprends à dire ce qu'il faut faire et ce qu'il ne faut pas faire.",
+   "race": {
+    "A": {
+     "title": "Les consignes polies",
+     "lines": [
+      [
+       "សូមដោះស្បែកជើង",
+       "Merci d'enlever vos chaussures"
+      ],
+      [
+       "សូមកុំជក់បារីក្នុងផ្ទះ",
+       "Prière de ne pas fumer dans la maison"
+      ]
+     ],
+     "note": "សូម + verbe : la consigne polie des panneaux. សូមកុំ = « prière de ne pas ».",
+     "item": {
+      "t": "c",
+      "q": "Tu demandes poliment à un invité de ne pas fumer chez toi :",
+      "opts": [
+       "សូមកុំជក់បារីក្នុងផ្ទះ",
+       "កុំឡូឡា!",
+       "ត្រូវជក់បារី"
+      ],
+      "a": "សូមកុំជក់បារីក្នុងផ្ទះ"
+     }
+    },
+    "H": {
+     "title": "Les ordres sans détour",
+     "lines": [
+      [
+       "ដោះស្បែកជើងចេញ!",
+       "Enlève tes godasses !"
+      ],
+      [
+       "កុំឡូឡា!",
+       "Arrête de brailler !"
+      ]
+     ],
+     "note": "កុំ tout seul, sans សូម : un ordre sec. ឡូឡា = faire du raffut, brailler.",
+     "item": {
+      "t": "c",
+      "q": "Les grunts braillent dans la crypte. Tu leur ordonnes de se taire :",
+      "opts": [
+       "កុំឡូឡា!",
+       "សូមដោះស្បែកជើង",
+       "ខ្ញុំត្រូវទៅ"
+      ],
+      "a": "កុំឡូឡា!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ត្រូវ",
+       "il faut, devoir"
+      ],
+      [
+       "ហាម",
+       "interdit"
+      ],
+      [
+       "កុំ",
+       "ne… pas (ordre)"
+      ],
+      [
+       "ដោះស្បែកជើង",
+       "enlever ses chaussures"
+      ],
+      [
+       "អ្នកជិតខាង",
+       "voisin"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Panneau : « Interdit de fumer »",
+     "opts": [
+      "ហាមជក់បារី",
+      "ត្រូវជក់បារី",
+      "ខ្ញុំជក់បារី"
+     ],
+     "a": "ហាមជក់បារី"
+    },
+    {
+     "t": "l",
+     "say": "កុំបើកបង្អួច",
+     "q": "Que dit-on ?",
+     "opts": [
+      "N'ouvre pas la fenêtre",
+      "Ferme la porte",
+      "Ouvre la fenêtre"
+     ],
+     "a": "N'ouvre pas la fenêtre"
+    },
+    {
+     "t": "g",
+     "q": "ចូលផ្ទះ ត្រូវ___ស្បែកជើង",
+     "fr": "Pour entrer dans la maison, il faut enlever ses chaussures.",
+     "opts": [
+      "ដោះ",
+      "ពាក់",
+      "ទិញ"
+     ],
+     "a": "ដោះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Trelayne",
+      "H": "Aubergiste Bates"
+     },
+     "v": "m",
+     "line": "នៅទីនេះ ខ្ញុំជក់បារីបានទេ?",
+     "fr": "Ici, je peux fumer ?",
+     "opts": [
+      "អត់ទេ ហាមជក់បារី",
+      "ខ្ញុំមានបន្ទប់បី",
+      "នៅលើគ្រែ"
+     ],
+     "a": "អត់ទេ ហាមជក់បារី"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Il faut (ត្រូវ)",
+      "Interdit (ហាម, កុំ)"
+     ],
+     "items": [
+      [
+       "ត្រូវបិទទ្វារ",
+       0
+      ],
+      [
+       "ត្រូវដោះស្បែកជើង",
+       0
+      ],
+      [
+       "ត្រូវចោលសំរាម",
+       0
+      ],
+      [
+       "កុំជក់បារី",
+       1
+      ],
+      [
+       "កុំស្រែក",
+       1
+      ],
+      [
+       "ហាមចូល",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Éteins la lumière, s'il te plaît. »",
+     "opts": [
+      "សូមបិទភ្លើង",
+      "សូមបើកភ្លើង",
+      "សូមបិទទ្វារ"
+     ],
+     "a": "សូមបិទភ្លើង"
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faut fermer la porte. »",
+     "toks": [
+      "ត្រូវ",
+      "បើក",
+      "ទ្វារ"
+     ],
+     "bad": 1,
+     "fix": "ត្រូវបិទទ្វារ"
+    },
+    {
+     "t": "o",
+     "fr": "Ne parle pas trop fort.",
+     "words": [
+      "កុំ",
+      "និយាយ",
+      "ខ្លាំង",
+      "ពេក"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « interdit » en khmer.",
+     "a": [
+      "ហាម"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ហាមជក់បារី"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Ça ne marche pas !",
+   "giver": {
+    "A": "Abercrombie",
+    "H": "Apothicaire Renferrel"
+   },
+   "story": "Coupure de courant, fuite d'eau, climatiseur en panne : rien ne marche dans cette maison ! Apprends à expliquer un problème, à appeler le bon artisan… et à t'excuser auprès des voisins.",
+   "race": {
+    "A": {
+     "title": "Déranger poliment",
+     "lines": [
+      [
+       "សុំទោសដែលរំខាន",
+       "Désolé de vous déranger"
+      ],
+      [
+       "លោកអាចជួយខ្ញុំបានទេ?",
+       "Pourriez-vous m'aider ?"
+      ]
+     ],
+     "note": "សុំទោសដែល… = « désolé de… ». រំខាន = déranger. លោក pour un monsieur qu'on respecte.",
+     "item": {
+      "t": "c",
+      "q": "Tu sonnes chez le voisin tard le soir. Tu t'excuses de le déranger :",
+      "opts": [
+       "សុំទោសដែលរំខាន",
+       "មកជួសជុលវាភ្លាម!",
+       "ដាច់ភ្លើងហើយ"
+      ],
+      "a": "សុំទោសដែលរំខាន"
+     }
+    },
+    "H": {
+     "title": "Râler contre la panne",
+     "lines": [
+      [
+       "ម៉ាស៊ីនត្រជាក់ខូចទៀតហើយ!",
+       "La clim est encore en rade !"
+      ],
+      [
+       "មកជួសជុលវាភ្លាម!",
+       "Viens réparer ça tout de suite !"
+      ]
+     ],
+     "note": "ទៀតហើយ = « encore une fois ! », pour râler. ភ្លាម = tout de suite.",
+     "item": {
+      "t": "c",
+      "q": "La clim de ta crypte vient encore de lâcher. Tu râles :",
+      "opts": [
+       "ម៉ាស៊ីនត្រជាក់ខូចទៀតហើយ!",
+       "សុំទោសដែលរំខាន",
+       "លោកអាចជួយខ្ញុំបានទេ?"
+      ],
+      "a": "ម៉ាស៊ីនត្រជាក់ខូចទៀតហើយ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ខូច",
+       "en panne"
+      ],
+      [
+       "ជួសជុល",
+       "réparer"
+      ],
+      [
+       "ជាងភ្លើង",
+       "électricien"
+      ],
+      [
+       "ជាងទឹក",
+       "plombier"
+      ],
+      [
+       "លេចទឹក",
+       "fuite d'eau"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le climatiseur est en panne. »",
+     "opts": [
+      "ម៉ាស៊ីនត្រជាក់ខូច",
+      "ម៉ាស៊ីនត្រជាក់ត្រជាក់ណាស់",
+      "ម៉ាស៊ីនបោកខោអាវខូច"
+     ],
+     "a": "ម៉ាស៊ីនត្រជាក់ខូច"
+    },
+    {
+     "t": "l",
+     "say": "ដាច់ភ្លើងហើយ",
+     "q": "Quel est le problème ?",
+     "opts": [
+      "Il y a une coupure de courant",
+      "Il y a une fuite d'eau",
+      "La porte est cassée"
+     ],
+     "a": "Il y a une coupure de courant"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Abercrombie",
+      "H": "Apothicaire Renferrel"
+     },
+     "v": "m",
+     "line": "មានបញ្ហាអី?",
+     "fr": "Quel est le problème ?",
+     "opts": [
+      "បន្ទប់ទឹកលេចទឹក",
+      "ខ្ញុំក្រោកម៉ោងប្រាំមួយ",
+      "នៅទល់មុខ"
+     ],
+     "a": "បន្ទប់ទឹកលេចទឹក"
+    },
+    {
+     "t": "c",
+     "q": "« Il faut appeler un plombier. »",
+     "opts": [
+      "ត្រូវហៅជាងទឹក",
+      "ត្រូវហៅជាងភ្លើង",
+      "ត្រូវហៅម្ចាស់ផ្ទះ"
+     ],
+     "a": "ត្រូវហៅជាងទឹក"
+    },
+    {
+     "t": "g",
+     "q": "ទូរទស្សន៍ខូច ខ្ញុំត្រូវ___វា",
+     "fr": "La télé est en panne, je dois la réparer.",
+     "opts": [
+      "ជួសជុល",
+      "ទិញ",
+      "ដោះ"
+     ],
+     "a": "ជួសជុល"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Électricien (ជាងភ្លើង)",
+      "Plombier (ជាងទឹក)"
+     ],
+     "items": [
+      [
+       "ដាច់ភ្លើង",
+       0
+      ],
+      [
+       "អំពូលខូច",
+       0
+      ],
+      [
+       "កង្ហារមិនដើរ",
+       0
+      ],
+      [
+       "លេចទឹក",
+       1
+      ],
+      [
+       "ទឹកមិនហូរ",
+       1
+      ],
+      [
+       "បង្គន់ស្ទះ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Tu écris à ton propriétaire : « Excusez-moi, il y a une fuite chez moi. »",
+     "opts": [
+      "សុំទោស ផ្ទះខ្ញុំលេចទឹក",
+      "សុំទោស ផ្ទះខ្ញុំដាច់ភ្លើង",
+      "អរគុណ ផ្ទះខ្ញុំធំ"
+     ],
+     "a": "សុំទោស ផ្ទះខ្ញុំលេចទឹក"
+    },
+    {
+     "t": "o",
+     "fr": "L'électricien a réparé la lampe.",
+     "words": [
+      "ជាងភ្លើង",
+      "បាន",
+      "ជួសជុល",
+      "ចង្កៀង"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « en panne, cassé » en khmer.",
+     "a": [
+      "ខូច"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ម៉ាស៊ីនត្រជាក់ខូច"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Mor'Ladim",
+   "H": "Chef de meute worgen"
+  },
+  "story": {
+   "A": "Mor'Ladim, un guerrier squelette, erre dans le Bois de la Pénombre et hante les maisons abandonnées. Pour le traquer, il faut connaître chaque pièce, chaque meuble et chaque règle de Sombre-Comté.",
+   "H": "Un chef de meute worgen rôde autour du Sépulcre et force les portes des cryptes la nuit. Pour lui tendre un piège, il faut connaître chaque pièce, chaque meuble et chaque règle de la maison."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null
+ },
+ "dungeon": "sfk"
+}

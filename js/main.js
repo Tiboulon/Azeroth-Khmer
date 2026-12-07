@@ -1,7 +1,7 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
-import { heroUnit, squads, fight, honorFor } from './pvp.js';
+import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
 import { icon, banner } from './icons.js';
@@ -12,10 +12,11 @@ const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 const app = $('#app');
 let tab = 'map';
 const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
-  'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders' };
+  'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
+  'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -179,7 +180,7 @@ function mapView(c) {
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
     h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-7 · Chez moi !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-8 · En forme !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -445,7 +446,7 @@ function cityView(c) {
     <div class="small muted">${c.pvp.honor} points d'honneur${next ? ` · prochain rang : ${esc(next[c.faction])} (${next.honor})` : ' · rang suprême atteint'}</div></div></div>
     ${next ? `<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100, (c.pvp.honor - prev) / (next.honor - prev) * 100)}%"></i></div>` : ''}${gate ? `<p class="small" style="color:var(--gold)">${gate}</p>` : ''}
     <div class="item" style="margin-top:10px"><span class="row" style="gap:8px">${icon('token', { frame: false, size: 22, color: '#ffd24a' })}<b>Jetons de bataille</b></span><span>${c.pvp.tokens} / ${P.tokenCap}</span></div>
-    <p class="small muted">Une bataille coûte un jeton. À partir du niveau 10, les jetons se gagnent en apprenant : quête terminée ou rejouée avec 2 étoiles, élite, boss, leçon d'écriture, révision. Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
+    <p class="small muted">Une bataille coûte un jeton, et tu en gardes 3 au plus. À partir du niveau 10, ils se gagnent en apprenant : un élite vaincu pour la première fois, un donjon entièrement nettoyé, ou une révision à 3 étoiles (une fois par jour). Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
     <details><summary class="small">Les 14 rangs</summary><div class="list small">${P.ranks.map((R, i) => `<div class="item ${i < r ? '' : 'muted'}"><span>${i + 1}. ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div></details></div>
   <h3>${icon('pvp', { frame: false, size: 22 })} Maître de guerre</h3><div class="list">`;
   P.bgs.forEach(b => {
@@ -462,28 +463,41 @@ wire.city = c => {
   $$('[data-gear]').forEach(b => b.onclick = () => { const g = D.pvp.gear.find(x => x.item === b.dataset.gear), k = `${g.item}_${c.faction}`; if (c.copper < g.price || rankOf(c) < g.rank) return; c.copper -= g.price; giveItem(c, k, false, true); saveLocal(); sfx('loot'); toast(`${item(k).name} rangé dans ton sac.`); const y = scrollY; hub(); scrollTo(0, y); });
 };
 
-/* ---- Champ de bataille ---- */
+/* ---- Champ de bataille : 3 scènes racontées ---- */
+function bgSquadHTML(c, b) {
+  const party = c.party.map(id => c.recruits.find(r => r.id === id)).filter(Boolean).slice(0, 2);
+  const rows = party.map(r => { const { K, S } = recruitInfo(r); return `<div class="item"><span>${esc(r.name)}</span><span class="muted">${esc(K.name)} · ${esc(S.name)}</span></div>`; });
+  b.allies[c.faction].slice(0, 2 - party.length).forEach(([n, role]) => rows.push(`<div class="item"><span>${esc(n)}</span><span class="muted">${role === 'heal' ? 'soigneur' : 'combattant'}</span></div>`));
+  return `<div class="item"><b>${esc(c.name)}</b><span>${clsOf(c).name}</span></div>` + rows.join('');
+}
 function bgView(id) {
   const c = me(), P = D.pvp, b = P.bgs.find(x => x.id === id), r = rankOf(c);
-  const sp = r >= P.spellRank ? P.spells[c.cls] : null;
+  const sp = r >= P.spellRank ? P.spells[c.cls] : null, ks = KEY_SPELLS[c.cls];
   const has = k => (c.bag[k] || 0) > 0;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${c.faction === 'H' ? 'Orgrimmar' : 'Hurlevent'}</button>
-    <h2>${esc(b.name)}</h2><div class="panel small">${esc(fac(c, b.story))}</div>
-    <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small"><div class="item"><b>${esc(c.name)}</b><span>${clsOf(c).name}</span></div>${(() => { const party = c.party.map(id => c.recruits.find(r => r.id === id)).filter(Boolean).slice(0, 2); const rows = party.map(r => { const { K, S } = recruitInfo(r); return `<div class="item"><span>${esc(r.name)}</span><span class="muted">${esc(K.name)} · ${esc(S.name)}</span></div>`; }); b.allies[c.faction].slice(0, 2 - party.length).forEach(([n, role]) => rows.push(`<div class="item"><span>${esc(n)}</span><span class="muted">${role === 'heal' ? 'soigneur' : 'combattant'}</span></div>`)); return rows.join(''); })()}</div>
-    ${bastionOpen(c) ? `<p class="small muted">Recrute et équipe tes compagnons à la Caserne de ton Bastion.</p>` : ''}
+    <h2>${esc(b.name)}</h2><div class="panel">${esc(fac(c, b.story))}</div>
+    <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small">${bgSquadHTML(c, b)}</div>
+    ${bastionOpen(c) ? `<p class="small muted">Recrute et équipe tes compagnons à la Caserne de ton Bastion. Leur rôle (tank, soigneur…) ouvre des bonus dans les choix de chaque scène.</p>` : ''}
+    <p class="small muted">Moment clé de chaque scène : <b>${esc(ks.name)}</b>. ${esc(ks.desc)}</p>
     <p class="small muted">${sp ? `Sort de rang ${P.spellRank} : <b>${esc(sp.name)}</b>. ${esc(sp.desc)}` : `Au rang ${P.spellRank}, tu apprendras un sort de champ de bataille : ${esc(P.spells[c.cls].name)}.`}</p></div>
     <div class="panel"><h3>Consommables</h3>
-      ${['potion', 'elixir', 'whet'].map(k => { const x = P.shop.find(s => s.id === k); return `<label class="item"><span><input type="checkbox" data-use="${k}" ${has(k) ? 'checked' : 'disabled'}> ${esc(x.name)}</span><span class="small muted">× ${c.bag[k] || 0}</span></label>`; }).join('')}
-      <p class="small muted">La potion n'est dépensée que si tu la bois. L'élixir et la pierre servent pour tout le match.</p></div>
+      ${['elixir', 'whet'].map(k => { const x = P.shop.find(s => s.id === k); return `<label class="item"><span><input type="checkbox" data-use="${k}" ${has(k) ? 'checked' : 'disabled'}> ${esc(x.name)}</span><span class="small muted">× ${c.bag[k] || 0}</span></label>`; }).join('')}
+      <div class="item"><span>${esc(P.shop.find(s => s.id === 'potion').name)}</span><span class="small muted">× ${c.bag.potion || 0}</span></div>
+      <p class="small muted">L'élixir et la pierre servent pour tout le match. La potion se boit au moment clé d'une scène, si tu le décides (une par match).</p></div>
     <button class="btn block" data-go ${c.pvp.tokens > 0 ? '' : 'disabled'}>${icon('token', { frame: false, size: 18 })} Entrer dans la bataille (1 jeton · il t'en reste ${c.pvp.tokens})</button>
-    ${c.pvp.tokens > 0 ? '' : '<p class="small center" style="color:var(--gold)">Plus de jetons : termine une quête, une leçon ou une révision pour en gagner.</p>'}`;
+    ${c.pvp.tokens > 0 ? '' : '<p class="small center" style="color:var(--gold)">Plus de jetons : vaincs un élite, nettoie un donjon, ou réussis une révision avec 3 étoiles.</p>'}`;
   $('[data-back]').onclick = () => { tab = 'city'; hub(); };
   $('[data-go]').onclick = () => {
     const use = k => !!$(`[data-use="${k}"]`)?.checked && has(k);
-    playMatch(b, { potion: use('potion'), elixir: use('elixir'), whet: use('whet') });
+    playMatch(b, { elixir: use('elixir'), whet: use('whet') });
   };
   scrollTo(0, 0);
 }
+
+const pipsHTML = (res, n = 3) => `<span class="pips">${Array.from({ length: n }, (_, i) => `<i class="${res[i] === true ? 'w' : res[i] === false ? 'l' : ''}"></i>`).join('')}</span>`;
+const ROLE_FR = { tank: 'tank', heal: 'soigneur', dps: 'combattant', control: 'contrôleur', support: 'soutien' };
+const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+let bgFast = false;
 
 async function playMatch(b, use) {
   const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
@@ -492,30 +506,34 @@ async function playMatch(b, use) {
   if (use.whet) c.bag.whet--;
   saveLocal();
   document.body.classList.add('in-run');
-  let us = 0, them = 0, manche = 0, potion = use.potion;
-  const enemy = c.faction === 'A' ? 'la Horde' : 'l\'Alliance';
-  while (us < 3 && them < 3) {
-    manche++;
-    const stance = await chooseStance(b, manche, us, them);
-    const foeStance = Math.random() < .5 ? 'atk' : 'def';
+  const scenes = pickScenes(b, c.faction), res = [];
+  let mom = 0, potion = (c.bag.potion || 0) > 0;
+  for (let i = 0; i < scenes.length; i++) {
+    const s = scenes[i];
     const { allies, foes } = squads(c, b);
-    const res = fight({ hero: heroUnit(c, use), allies, foes, stance, foeStance, spell: sp, potion });
-    if (res.potionUsed) { potion = false; c.bag.potion--; saveLocal(); }
-    await animateFight(b, manche, res, us, them);
-    if (res.win) us++; else them++;
-    sfx(res.win ? 'win' : 'ko');
-    await modal(`<div class="center">${icon('flag', { size: 60, color: res.win ? '#ffd24a' : '#e0584a' })}<h2>${res.win ? 'Drapeau capturé !' : `${enemy[0].toUpperCase() + enemy.slice(1)} capture ton drapeau`}</h2><p style="font-size:1.6rem"><b>${us}</b> — <b>${them}</b></p></div>`, [{ t: us >= 3 || them >= 3 ? 'Voir le résultat' : 'Manche suivante' }]);
+    const hero = heroUnit(c, use), team = [hero, ...allies];
+    const won = res.filter(Boolean).length, lost = res.length - won;
+    const stake = i === 2 ? b.stakes[won === 2 ? 'lead' : lost === 2 ? 'behind' : 'tie'] : '';
+    const pick = await sceneIntro(b, s, i, res, team, stake);
+    const { mods, who } = choiceMods(pick, team, mom);
+    const bt = createBattle({ hero, allies, foes, mods, spell: sp, potion });
+    const r = await sceneFight(b, s, i, res, bt, pick, who);
+    if (r.potionUsed) { potion = false; c.bag.potion = Math.max(0, (c.bag.potion || 0) - 1); saveLocal(); }
+    res.push(r.win); mom = r.win ? 1 : 0;
+    sfx(r.win ? 'win' : 'ko');
+    await sceneOutcome(b, s, i, res, r.win, scenes.length);
   }
-  const win = us >= 3, beforeRank = rankOf(c);
-  const honor = honorFor(win, us);
+  const won = res.filter(Boolean).length, win = won >= 2, beforeRank = rankOf(c);
+  const honor = honorFor(win, won);
   c.pvp.honor += honor;
   if (win) { c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
   saveLocal();
   document.body.classList.remove('in-run');
   const afterRank = rankOf(c);
   sfx(win ? 'loot' : 'ko');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1><p style="font-size:1.6rem"><b>${us}</b> — <b>${them}</b></p><p>${esc(b.name)}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même battu, tu gagnes de l\'honneur pour chaque drapeau pris.'} Total : ${c.pvp.honor}.</p><button class="btn block" data-ok>Continuer</button></div>`;
-  await new Promise(res => $('[data-ok]').onclick = res);
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1>${pipsHTML(res)}<p style="font-size:1.4rem"><b>${won}</b> scène${won > 1 ? 's' : ''} sur 3</p><p>${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.'} Total : ${c.pvp.honor}.</p><button class="btn block" data-ok>Continuer</button></div>`;
+  scrollTo(0, 0);
+  await new Promise(ok => $('[data-ok]').onclick = ok);
   if (afterRank > beforeRank) {
     sfx('lvl');
     const R = P.ranks[afterRank - 1];
@@ -526,36 +544,87 @@ async function playMatch(b, use) {
   bgView(b.id);
 }
 
-function chooseStance(b, manche, us, them) {
-  app.innerHTML = hudHTML(me()) + `<h2>${esc(b.name)} · manche ${manche}</h2><p class="center" style="font-size:1.6rem"><b>${us}</b> — <b>${them}</b></p>
-    <div class="panel"><p>Comment joues-tu cette manche ?</p>
-    <button class="card" data-st="atk"><div class="ico">${ico('flag')}</div><div class="grow"><b>Attaque</b><div class="small muted">Foncer vers leur drapeau : +15 % de dégâts, mais tu encaisses 10 % de plus.</div></div></button>
-    <button class="card" data-st="def" style="margin-top:8px"><div class="ico">${ico('shield')}</div><div class="grow"><b>Défense</b><div class="small muted">Tenir ta base : −15 % de dégâts subis, mais −10 % de dégâts infligés.</div></div></button></div>`;
+// Scène : le récit, puis trois choix
+function sceneIntro(b, s, i, res, team, stake) {
+  const c = me(), a1 = team.find(u => !u.hero);
+  app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(b.name)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
+    <h2>${esc(s.title)}</h2>
+    ${stake ? `<p class="stake">${esc(stake)}</p>` : ''}
+    <div class="panel story">${esc(fill(s.text, { hero: c.name, a1: a1?.name || 'Ton compagnon' }))}</div>
+    <h3>Que fais-tu ?</h3><div class="list">${s.choices.map(ch => {
+      const who = ch.role ? roleHolder(team, ch.role) : null;
+      return `<button class="card choice" data-ch="${ch.id}"><div class="grow"><b>${esc(ch.label)}</b><div class="small muted">${esc(ch.desc)}</div>
+        ${ch.role ? (who ? `<div class="small bonus">${icon(ch.role, { frame: false, size: 14, color: 'var(--gold)' })} ${esc(fill(ch.roleTxt, { r: who.hero ? 'Toi-même, tu' : who.name }))}</div>` : `<div class="small muted">${icon(ch.role, { frame: false, size: 14, color: 'var(--muted)' })} Bonus si ton escouade a un ${ROLE_FR[ch.role]}.</div>`) : ''}</div></button>`;
+    }).join('')}</div>`;
   scrollTo(0, 0);
-  return new Promise(res => $$('[data-st]').forEach(x => x.onclick = () => res(x.dataset.st)));
+  return new Promise(ok => $$('[data-ch]').forEach(x => x.onclick = () => ok(s.choices.find(ch => ch.id === x.dataset.ch))));
 }
 
-function animateFight(b, manche, res, us, them) {
-  const row = u => `<div class="bgu" data-u="${u.id}"><div class="small row" style="justify-content:space-between"><span>${u.hero ? '<b>' : ''}${esc(u.name)}${u.hero ? '</b>' : ''}</span><span data-hpt>${u.max}</span></div><div class="bar hp"><i style="width:100%"></i></div></div>`;
-  const mine = res.units.filter(u => u.side === 0), theirs = res.units.filter(u => u.side === 1);
-  app.innerHTML = hudHTML(me()) + `<h2>${esc(b.name)} · manche ${manche}</h2><p class="center"><b>${us}</b> — <b>${them}</b></p>
-    <div class="row" style="gap:10px;align-items:flex-start"><div class="grow panel">${mine.map(row).join('')}</div><div class="grow panel">${theirs.map(row).join('')}</div></div>
-    <div class="panel bglog small" id="bglog"></div><button class="btn ghost block" data-skip>Passer</button>`;
+// Combat : portraits, quelques temps forts en gros, et le moment clé
+const unitIcon = u => u.cls ? u.cls : u.role === 'heal' ? 'heal' : u.role === 'tank' ? 'tank' : 'dps';
+function sceneFight(b, s, i, res, bt, pick, who) {
+  const c = me();
+  const card = u => { const [nm, cl] = u.name.split(' ('); return `<div class="bu ${u.hero ? 'me' : ''}" data-u="${u.id}">${icon(unitIcon(u), { frame: false, size: 26, color: u.side ? '#e0584a' : 'var(--gold)' })}<div class="grow"><div class="nm">${esc(nm)}</div>${cl ? `<div class="cl">${esc(cl.replace(')', ''))}</div>` : ''}<div class="bar hp"><i style="width:100%"></i></div></div><span class="fl"></span></div>`; };
+  app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(s.title)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
+    <div class="arena"><div class="side">${bt.units.filter(u => u.side === 0).map(card).join('')}</div><div class="vs">⚔</div><div class="side">${bt.units.filter(u => u.side === 1).map(card).join('')}</div></div>
+    <div class="beat" id="beat">${esc(pick.label)}${who ? ` · ${esc(who.hero ? 'toi' : who.name)} en tête` : ''}</div>
+    <div id="keybox"></div>
+    <button class="btn ghost block small" data-fast>${bgFast ? 'Vitesse normale' : 'Accélérer'}</button>`;
   scrollTo(0, 0);
-  const max = Object.fromEntries(res.units.map(u => [u.id, u.max]));
-  return new Promise(done => {
-    let i = 0, fast = false;
-    $('[data-skip]').onclick = () => { fast = true; };
-    const step = () => {
-      if (i >= res.log.length) return setTimeout(done, fast ? 0 : 500);
-      const e = res.log[i++];
-      if (e.tgt) { const el = $(`[data-u="${CSS.escape(e.tgt)}"]`); if (el) { el.querySelector('.bar i').style.width = e.hp / max[e.tgt] * 100 + '%'; el.querySelector('[data-hpt]').textContent = e.hp; if (e.hp <= 0) el.classList.add('down'); } }
-      const lg = $('#bglog'); if (lg) { const d = document.createElement('div'); d.className = 'l-' + e.k; d.textContent = e.t; lg.prepend(d); }
-      if (!fast && e.k === 'crit') sfx('hit');
-      setTimeout(step, fast ? 0 : e.k === 'spell' ? 650 : 330);
-    };
-    step();
-  });
+  $('[data-fast]').onclick = e => { bgFast = !bgFast; e.target.textContent = bgFast ? 'Vitesse normale' : 'Accélérer'; };
+  const max = Object.fromEntries(bt.units.map(u => [u.id, u.max]));
+  let shown = 0, prev = null;
+  const wait = ms => new Promise(r => setTimeout(r, bgFast ? ms * .3 : ms));
+  const PRIO = { key: 5, down: 4, spell: 3, heal: 2, crit: 1 };
+  const beat = (t, k, side) => { const el = $('#beat'); if (!el) return; el.className = `beat k-${k} s${side ?? 0}`; el.textContent = t; void el.offsetWidth; el.classList.add('pop'); };
+  async function play() {
+    let hl = [];
+    while (shown < bt.log.length) {
+      const e = bt.log[shown++];
+      if (e.k !== 'round') { hl.push(e); continue; }
+      // fin d'un tour : barres de vie, chiffres flottants, puis 1 ou 2 temps forts
+      const dealt = [0, 0];
+      bt.units.forEach(u => {
+        const el = $(`[data-u="${CSS.escape(u.id)}"]`); if (!el) return;
+        const hp = e.hp[u.id], before = prev ? prev[u.id] : u.max, d = hp - before;
+        el.querySelector('.bar i').style.width = Math.max(0, hp / max[u.id] * 100) + '%';
+        el.classList.toggle('down', hp <= 0);
+        if (d < 0) dealt[1 - u.side] -= d;
+        if (d && prev) { const f = document.createElement('b'); f.className = d < 0 ? 'dmg' : 'hl'; f.textContent = (d < 0 ? '−' : '+') + Math.abs(d); el.querySelector('.fl').append(f); setTimeout(() => f.remove(), 1200); }
+      });
+      prev = e.hp;
+      hl = hl.sort((x, y) => PRIO[y.k] - PRIO[x.k]).slice(0, 2);
+      if (!hl.length && e.r > 0) beat(`Tour ${e.r} : tu infliges ${dealt[0]}, tu encaisses ${dealt[1]}.`, 'round');
+      if (hl.some(x => x.k === 'crit' || x.k === 'down')) sfx('hit');
+      for (const x of hl) { beat(x.t, x.k, x.side); await wait(1100); }
+      if (!hl.length) await wait(e.r > 0 ? 800 : 400);
+      hl = [];
+    }
+  }
+  return (async () => {
+    await wait(900);
+    await play();
+    bt.run(KEY_ROUND); await play();
+    const acts = bt.over() ? [] : bt.actions();
+    if (acts.length) {
+      sfx('lvl');
+      beat('Moment clé ! Que fais-tu ?', 'key');
+      const box = $('#keybox');
+      box.innerHTML = `<div class="keym">${acts.map(a => `<button class="card" data-act="${a.id}"><div class="ico">${ico(a.icon)}</div><div class="grow"><b>${esc(a.name)}</b><div class="small muted">${esc(a.desc)}</div></div></button>`).join('')}</div>`;
+      const id = await new Promise(ok => $$('[data-act]', box).forEach(x => x.onclick = () => ok(x.dataset.act)));
+      box.innerHTML = '';
+      bt.act(id); await play();
+    }
+    bt.run(MAXR); await play();
+    await wait(500);
+    return bt.result();
+  })();
+}
+
+function sceneOutcome(b, s, i, res, win, n) {
+  const won = res.filter(Boolean).length, lost = res.length - won;
+  const last = i === n - 1;
+  return modal(`<div class="center">${icon(win ? 'flag' : 'shield', { size: 60, color: win ? '#ffd24a' : '#e0584a' })}<h2>${win ? 'Scène gagnée !' : 'Scène perdue'}</h2><p>${esc(win ? s.win : s.lose)}</p>${pipsHTML(res)}<p class="small muted">${won} — ${lost}</p></div>`, [{ t: last ? 'Le dénouement' : 'Scène suivante' }]);
 }
 
 /* ============ Unité ============ */
@@ -890,7 +959,7 @@ async function finishQuest(u, q, res) {
   const copper = old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1);
   c.stars[key] = Math.max(old, res.stars);
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
-  const tk = (!old || res.stars >= 2) ? giveTokens(c, 1) : 0; // rejouer une quête, c'est réviser : ça compte aussi
+  const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: !old ? 3 : res.stars >= 2 ? 1 : 0 });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
   await results({ title: q.title, stars: res.stars, xp, copper, loot, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats, ins) });
@@ -900,7 +969,7 @@ async function finishElite(u, res) {
   const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
   c.kills[key] = (c.kills[key] || 0) + 1;
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
-  const tk = first ? giveTokens(c, 2) : 0;
+  const tk = first ? giveTokens(c, 1) : 0;
   const mats = giveMats(c, { stone: first ? 4 : 0 });
   const ins = first ? 1 : 0; c.insignia += ins;
   await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: first ? 300 : 50, loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) });
@@ -915,7 +984,7 @@ async function finishBoss(u, b, res) {
   const d = D.dungeons[did];
   const cleared = d.bosses.every(x => bossDone(c, did, x));
   if (cleared && first) c.dungeonsDone++;
-  const tk = first ? giveTokens(c, 1) : 0;
+  const tk = cleared && first ? giveTokens(c, 1) : 0; // un jeton pour le donjon entier, pas par boss
   const mats = giveMats(c, { iron: first ? 2 : 0 });
   const ins = first ? 1 : 0; c.insignia += ins;
   await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk, mats, ins) });
@@ -927,14 +996,17 @@ async function finishScript(chId, lessonIds, res, isTest) {
   lessonIds.forEach(id => c.script[id] = Math.max(c.script[id] || 0, res.stars));
   const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * classBonus(c, res, 'script'));
   const msg = isTest ? (lessonIds.length ? 'Chapitre validé !' : 'Il faut au moins 2 étoiles pour valider le chapitre. Suis les leçons une par une.') : (fresh.length ? 'Leçon validée.' : '');
-  const tk = fresh.length ? giveTokens(c, 1) : 0;
+  const tk = 0;
   const mats = giveMats(c, { scroll: fresh.length ? 2 : 0 });
   await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg: msg + tokMsg(tk, mats) });
   await grantTutorial(c, chId);
   chapterView(chId);
 }
 async function finishReview(res) {
-  const tk = giveTokens(me(), 1);
+  // une révision parfaite (3 étoiles) donne un jeton, une fois par jour
+  const day = new Date().toDateString(), pv = me().pvp;
+  const tk = res.stars >= 3 && pv.revDay !== day ? giveTokens(me(), 1) : 0;
+  if (tk) pv.revDay = day;
   const mats = giveMats(me(), { scroll: 1 });
   await results({ title: 'Révision', stars: res.stars, xp: Math.round(8 * res.stars * classBonus(me(), res, 'review')), copper: 15 * res.stars, msg: 'Les points réussis deux fois sortent de la révision.' + tokMsg(tk, mats) });
   tab = 'map'; hub();
