@@ -1028,7 +1028,7 @@ function startBoss(u, b) {
   modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n, b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1051,7 +1051,7 @@ function runSession(cfg) {
     seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: []
   };
-  if (M?.extra) { R.bossHP += M.extra; R.bossMax += M.extra; }
+  // armure (M.extra) : les questions supplémentaires sont déjà dans cfg.items, tirées en plus du lot
   const fctx = { translit: trOn || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
   const later = (f, ms) => R.tm.push(setTimeout(f, ms));
   const healK = () => mid === 'plague' ? M.heal : 1;

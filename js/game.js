@@ -63,6 +63,7 @@ export function newChar(name, faction, cls) {
     mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
+  c.fresh = [];
   return c;
 }
 
@@ -99,7 +100,7 @@ export function money(cp) {
 export function item(k) { return D.items[k]; }
 export function giveItem(c, k, equip = false, noEquip = false) {
   const it = item(k); if (!it) return;
-  if (!equip && !c.inv.includes(k)) { c.fresh = c.fresh || []; if (!c.fresh.includes(k)) c.fresh.push(k); } // butin neuf : pastille sur le Sac
+  c.fresh = c.fresh || []; if (!c.fresh.includes(k)) c.fresh.push(k); // tout butin reçu (même équipé d'office ou déjà possédé) : pastille sur le Sac
   c.inv.push(k);
   if (noEquip) return;
   const cur = c.eq[it.slot];
