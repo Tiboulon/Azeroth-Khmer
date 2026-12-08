@@ -79,7 +79,25 @@ export function prefetchAudio(texts) {
   let i = 0; const next = () => { if (i >= urls.length) return; fetch(urls[i++]).catch(() => {}).finally(next); };
   next(); next(); // deux à la fois, pour ne pas encombrer le réseau
 }
-export function speak(text, { voice = 'f', slow = false } = {}) {
+// Lecture enchaînée (cartes de groupe, panneau de l'alphabet) : toute autre lecture l'interrompt
+let seqTok = 0;
+export function speakSeq(list, onStep) {
+  const tok = ++seqTok; let i = 0;
+  const next = () => {
+    if (tok !== seqTok) { onStep?.(-1); return; }
+    if (i >= list.length) { onStep?.(-1); return; }
+    const k = i++; onStep?.(k);
+    const ok = say1(list[k]);
+    let fired = false;
+    const go = () => { if (fired) return; fired = true; player?.removeEventListener('ended', go); setTimeout(next, 380); };
+    if (ok && player && !player.paused) player.addEventListener('ended', go);
+    setTimeout(go, ok ? 2600 : 500);
+  };
+  next();
+  return () => { if (tok === seqTok) { seqTok++; onStep?.(-1); } };
+}
+export function speak(text, opts) { seqTok++; return say1(text, opts); }
+function say1(text, { voice = 'f', slow = false } = {}) {
   text = cleanKm(text);
   if (!text) return false;
   if (CUSTOM[text]) {

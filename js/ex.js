@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, speakSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 
 const KINDS = {
@@ -67,6 +67,34 @@ function noAudioNote(text, ctx) {
   return `<div class="noaudio ctx small">🔇 Audio pas encore généré. Lis à la place : ${kmHTML(text, ctx)}</div>`;
 }
 
+// Tuiles d'un groupe de lettres : chaque tuile se touche pour l'entendre, le mot exemple aussi
+export function tileHTML(t, ctx, i) {
+  const wtr = t.subTr || (t.subSay && ctx?.translit ? translit(t.subSay) : '');
+  return `<div class="gl${t.cls ? ' ser-' + t.cls : ''}" data-gi="${i}"><button class="glk" data-say="${esc(t.say)}"><span class="km">${esc(t.k)}</span><span class="tr">${esc(t.tr || '')}</span></button>`
+    + (t.chips ? `<div class="glc">${t.chips.map(c => `<button class="chip km" data-say="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '')
+    + (t.sub ? `<button class="glw" data-say="${esc(t.subSay)}"><span class="km">${esc(t.sub)}</span>${wtr ? `<span class="tr">${esc(wtr)}</span>` : ''}${t.subFr ? `<span class="gfr">${esc(t.subFr)}</span>` : ''}</button>` : '') + '</div>';
+}
+export function playGroup(el, tiles) {
+  const seq = [], who = [];
+  tiles.forEach((t, i) => [t.say, ...(t.chips || []).filter(c => c !== t.say)].forEach(s => { seq.push(s); who.push(i); }));
+  const id = el._gid = (el._gid || 0) + 1;
+  return speakSeq(seq, k => { if (el._gid === id) $$('.gl', el).forEach(g => g.classList.toggle('on', k >= 0 && +g.dataset.gi === who[k])); });
+}
+function groupCard(el, it, ctx) {
+  const ser = it.group.some(t => t.cls === 'o') && it.group.some(t => t.cls === 'a');
+  el.innerHTML = `<div class="ex disc"><div class="kind">Découverte</div><p class="center" style="color:var(--gold);font-weight:600;margin:4px 0 8px">${esc(it.title || '')}</p>
+    <div class="center"><button class="btn ghost small" data-all>▶ Tout réécouter</button></div>
+    <div class="glgrid">${it.group.map((t, i) => tileHTML(t, ctx, i)).join('')}</div>
+    ${ser ? '<p class="small center"><span class="sdot a"></span> série a (« â ») · <span class="sdot o"></span> série o (« ô »)</p>' : ''}
+    ${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}<button class="btn block" data-gotit style="margin-top:12px">J'ai compris</button></div>`;
+  wireSay(el);
+  let stop = null;
+  const all = () => { stop?.(); stop = playGroup(el, it.group); };
+  $('[data-all]', el).onclick = all;
+  setTimeout(() => { if (el.isConnected && $('[data-all]', el)) all(); }, 350);
+  $('[data-gotit]', el).onclick = () => { stop?.(); ctx.done(true, { silent: true, skipped: true }); };
+}
+
 const renderers = {
   // Choix multiples : c, g, l, num, dlg
   c(el, it, ctx, api, head) {
@@ -85,7 +113,7 @@ const renderers = {
     const opts = shuffle(it.opts);
     const sayOpt = o => it.optSay === true ? o : (it.optSay && it.optSay[o]);
     el.innerHTML = `<div class="ex">${head}${top}<div class="opts">${opts.map(o => {
-      const b = `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
+      const b = `<button class="opt${isKm(o) && [...o].length <= 2 ? ' glyph' : ''}" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
       return sayOpt(o) ? `<div class="optrow">${playSm(sayOpt(o))}${b}</div>` : b;
     }).join('')}</div></div>`;
     wireSay(el);
@@ -203,6 +231,7 @@ const renderers = {
 
   // Carte de découverte (non notée)
   card(el, it, ctx, api) {
+    if (it.group) return groupCard(el, it, ctx);
     el.innerHTML = `<div class="ex disc"><div class="kind">Découverte</div><div class="big-letter km">${esc(it.big)}</div>${it.bigTr ? `<div class="tr big center">${esc(it.bigTr)}</div>` : ''}${it.say ? `<div class="center">${playBtn(it.say)}</div>` : ''}
       <p class="center small" style="color:var(--gold)">${esc(it.title || '')}</p>
       <div class="list">${(it.lines || []).map(l => `<div class="item"><div class="row">${playSm(l.km)}<div>${l.emo ? `<span style="font-size:1.5rem">${l.emo}</span> ` : ''}<span class="km">${esc(l.km)}</span><span class="tr">${esc(l.tr || '')}</span></div></div><span class="small muted" style="text-align:right">${esc(l.fr || '')}</span></div>`).join('')}</div>

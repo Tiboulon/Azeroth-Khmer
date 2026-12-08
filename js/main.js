@@ -1,9 +1,9 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
-import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
+import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted } from './script.js';
 import { icon, banner } from './icons.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
@@ -107,8 +107,8 @@ function studioSets() {
       rows: V.map(([v, x]) => ({ k: x[2], tr: 'k' + x[0], v })) },
     vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »…',
       rows: V.map(([v, x]) => ({ k: x[3], tr: 'k' + x[1], v })) },
-    ind: { label: 'Indépendantes', hint: 'Les mots des voyelles indépendantes. Certains, comme ឮ « lue » ou ឬ « rue », s\'écrivent avec la seule voyelle : la synthèse les prononce mal.',
-      rows: D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })) }
+    ind: { label: 'Indépendantes', hint: 'Les mots des voyelles indépendantes, puis les lettres seules. Certains, comme ឮ « lue » ou ឬ « rue », s\'écrivent avec la seule voyelle : la synthèse les prononce mal.',
+      rows: [...D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })), ...D.script.independent.filter(x => x[0] !== x[4]).map(x => ({ k: x[4], tr: x[5], sub: 'la lettre seule (panneau de l\'alphabet)' }))] }
   };
 }
 async function studioView(keepScroll) {
@@ -125,7 +125,8 @@ async function studioView(keepScroll) {
     <div class="list">${cur.rows.map(({ k, tr, sub, v }) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;min-width:56px;text-align:center">${esc(k)}</span><div><b>${esc(tr)}</b><div class="small muted">${v ? `voyelle <span class="km">${esc(v)}</span>` : esc(sub)}</div></div></div>
       <div class="row"><button class="say sm" data-play="${esc(k)}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[k] ? 'ghost' : ''}" data-rec="${esc(k)}" style="min-width:48px">●</button>${clips[k] ? `<button class="btn ghost small" data-del="${esc(k)}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
     <button class="btn block" data-export style="margin-top:14px" ${total ? '' : 'disabled'}>Exporter mes enregistrements (${total}, .zip)</button>
-    <p class="small muted">Confie le fichier exporté à Medivh, l'archimage qui veille sur cette app : il l'ajoutera au dépôt.</p>` + tabsHTML();
+    <p class="small muted">Confie le fichier exporté à Medivh, l'archimage qui veille sur cette app : il l'ajoutera au dépôt.</p>
+    <div class="panel small">🎙️ Avec un vrai micro, sur ordinateur : lance <b>python tools\\enregistreur.py</b> dans le dossier du dépôt. Tu peux y enregistrer ou importer des MP3, et tout va directement dans le dépôt.</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'opt'; hub(); };
   $$('[data-set]').forEach(b => b.onclick = () => { studioTab = b.dataset.set; studioView(); });
@@ -211,7 +212,7 @@ function mapView(c) {
     const tokOk = bgOpenFor(c), got = c.pvp.revDay === today();
     h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point${errs > 1 ? 's' : ''} à retravailler</div>${tokOk ? `<div class="small" style="color:${got ? 'var(--muted)' : 'var(--gold)'}">${icon('token', { frame: false, size: 14, color: got ? 'var(--muted)' : '#ffd24a' })} ${got ? 'Jeton du jour déjà gagné' : '3 ★ = +1 jeton de bataille aujourd\'hui'}</div>` : ''}</div></button>`;
   }
-  if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script style="margin-top:8px"><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
+  if (!c.scriptSkip || scriptDone) h += `<div class="splitrow" style="margin-top:8px"><button class="card grow" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>${abcButton(c)}</div>`;
   const unitCard = (u, i) => {
     const open = unitUnlocked(c, i), done = unitDone(c, u);
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
@@ -231,6 +232,7 @@ function mapView(c) {
 }
 wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
+  $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $('[data-review]')?.addEventListener('click', review);
   $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; const y = scrollY; hub(); scrollTo(0, y); });
   $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
@@ -795,10 +797,12 @@ function scriptView() {
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
   ${D.tutorial ? `<div class="panel gold"><p style="font-style:italic;margin:0">${esc(fac(c, D.tutorial.zone))}</p></div>` : ''}
   <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
+  ${abcCard(c)}
   <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
+  $('[data-abc]').onclick = () => openAlphabet(c).then(scriptView);
   scrollTo(0, 0);
   // chapitres terminés avant l'arrivée du tutoriel : on remet leurs récompenses
   (async () => { let any = false; for (const ch of CHAPTERS) any = (await grantTutorial(c, ch.id)) || any; if (any) scriptView(); })();
@@ -806,7 +810,7 @@ function scriptView() {
 function chapterView(chId) {
   const c = me(), ch = CHAPTERS.find(x => x.id === chId), Ls = lessonsOf(chId);
   let prev = true;
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Zone d'écriture</button>
+  app.innerHTML = hudHTML(c) + `<div class="row"><button class="btn ghost small" data-back>← Zone d'écriture</button><span class="grow"></span>${abcButton(c, true)}</div>
     <div class="row" style="margin:10px 0">${glyphBox(ch.glyph, 56)}<h2 style="margin:0">${esc(ch.title)}</h2></div>
     ${mentorPanel(c, chId)}
     <div class="panel"><h3 style="margin-top:0">La leçon de khmer</h3><p>${esc(ch.intro)}</p></div>
@@ -815,6 +819,7 @@ function chapterView(chId) {
     ${Ls.length > 1 ? `<button class="btn ghost block" data-test style="margin-top:14px">Je connais déjà : passer l'épreuve du chapitre</button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = scriptView;
+  $('[data-abc]').onclick = () => openAlphabet(c).then(() => chapterView(chId));
   wireSpeak(app);
   $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
   $('[data-dummy]')?.addEventListener('click', async () => {
@@ -825,12 +830,122 @@ function chapterView(chId) {
       chapterView(chId);
     } });
   });
-  $$('[data-l]').forEach(b => b.onclick = () => { const L = Ls.find(x => x.id === b.dataset.l); runSession({ title: `${ch.title} · ${L.title}`, mode: 'script', items: lessonItems(chId, L.id), onEnd: res => finishScript(chId, [L.id], res, false) }); });
+  $$('[data-l]').forEach(b => b.onclick = () => { const L = Ls.find(x => x.id === b.dataset.l); runSession({ title: `${ch.title} · ${L.title}`, mode: 'script', abcNow: L.set || [], onQuit: () => chapterView(chId), items: lessonItems(chId, L.id), onEnd: res => finishScript(chId, [L.id], res, false) }); });
   $('[data-test]')?.addEventListener('click', async () => {
-    if (await modal(`<h3>Épreuve : ${esc(ch.title)}</h3><p>12 questions, sans cartes de découverte. Avec au moins 2 étoiles, toutes les leçons du chapitre sont validées.</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer' }]) !== 1) return;
-    runSession({ title: `Épreuve · ${ch.title}`, mode: 'script', items: chapterTest(chId), onEnd: res => finishScript(chId, res.stars >= 2 ? Ls.map(L => L.id) : [], res, true) });
+    if (await modal(`<h3>Épreuve : ${esc(ch.title)}</h3><p>D'abord un rappel à écouter de tout le chapitre, puis 12 questions. Avec au moins 2 étoiles, toutes les leçons du chapitre sont validées.</p>`, [{ t: 'Retour', c: 'ghost' }, { t: 'Commencer' }]) !== 1) return;
+    runSession({ title: `Épreuve · ${ch.title}`, mode: 'script', onQuit: () => chapterView(chId), items: [...chapterRecap(chId), ...chapterTest(chId)], onEnd: res => finishScript(chId, res.stars >= 2 ? Ls.map(L => L.id) : [], res, true) });
   });
   scrollTo(0, 0);
+}
+
+/* ============ Panneau de l'alphabet ============ */
+// Les lettres se découvrent quand la leçon qui les présente est validée
+function abcState(c) {
+  const at = letterLesson(), got = l => (c.script[at[l]] || 0) > 0;
+  const cons = D.script.consonants.map(x => x[0]), vows = Object.keys(D.script.vowelInfo), ind = D.script.independent.map(x => x[4]);
+  const all = [...cons, ...vows, ...ind], have = all.filter(got);
+  return { at, got, cons, vows, ind, all, have, fresh: have.filter(l => !(c.abcSeen || []).includes(l)) };
+}
+const lessonName = id => { for (const ch of CHAPTERS) { const Ls = lessonsOf(ch.id), i = Ls.findIndex(L => L.id === id); if (i >= 0) return `${ch.title}${Ls.length > 1 ? `, leçon ${i + 1}` : ''}`; } return ''; };
+const vowTr = x => x[0] === x[1] ? x[0] : `${x[0]} · ${x[1]}`;
+// ce qu'affiche et fait entendre une lettre du panneau
+function abcLetter(l) {
+  const ind = D.script.independent.find(x => x[4] === l);
+  if (ind) return { kind: 'i', k: l, tr: ind[5] || '', say: [l], ind };
+  const v = vowInfo(l);
+  if (v) return { kind: 'v', k: dotted(l), tr: vowTr(v), say: [v[2], v[3]], v };
+  const ci = consInfo(l);
+  return { kind: 'c', k: l, tr: ci.tr, ser: ci.ser, say: [l], ci };
+}
+function abcButton(c, small) {
+  const S = abcState(c);
+  return `<button class="${small ? 'btn ghost small' : 'card abcbtn'}" data-abc aria-label="Alphabet"><span class="km">ក ខ</span>${small ? ' Alphabet' : `<span class="small muted">${S.have.length}/${S.all.length}</span>`}${S.fresh.length ? `<span class="tbadge">${S.fresh.length > 9 ? '9+' : S.fresh.length}</span>` : ''}</button>`;
+}
+function abcCard(c) {
+  const S = abcState(c), n = x => S[x].filter(S.got).length;
+  return `<button class="card abccard" data-abc><div class="glyph km">ក ខ គ</div><div class="grow"><b>Panneau de l'alphabet</b><div class="small muted">${n('cons')}/${S.cons.length} consonnes · ${n('vows') + n('ind')}/${S.vows.length + S.ind.length} voyelles</div>${S.have.length ? '' : '<div class="small">Chaque leçon validée y révèle ses lettres.</div>'}</div>${S.fresh.length ? `<span class="newtag">${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}</span>` : ''}</button>`;
+}
+function openAlphabet(c, { current = [], focus = [] } = {}) {
+  return new Promise(done => {
+    const S = abcState(c), cur = new Set(current || []), fresh = new Set(S.fresh);
+    const first = focus[0] || current?.[0];
+    let pane = first && !S.cons.includes(first) ? 'v' : 'c', stop = null;
+    const st = l => S.got(l) ? 'got' : cur.has(l) ? 'cur' : 'lock';
+    const cell = l => {
+      const s = st(l), L = abcLetter(l);
+      if (s === 'lock') return `<button class="ab lock" data-l="${esc(l)}" aria-label="Lettre à découvrir"><span class="q">?</span></button>`;
+      return `<button class="ab ${L.ser ? 'ser-' + L.ser : ''} ${s}${fresh.has(l) || focus.includes(l) ? ' new' : ''}" data-l="${esc(l)}"><span class="km">${esc(L.k)}</span><span class="tr">${esc(L.tr)}</span></button>`;
+    };
+    const cnt = list => `${list.filter(S.got).length}/${list.length}`;
+    const body = () => pane === 'c'
+      ? `<p class="small center ableg"><span class="sdot a"></span> série a (« â ») · <span class="sdot o"></span> série o (« ô »)</p>${CONS_ROWS.map(r => `<div class="abrow">${r.map(cell).join('')}</div>`).join('')}`
+      : `<h4>Voyelles</h4><div class="abgrid">${S.vows.map(cell).join('')}</div><h4>Voyelles indépendantes</h4><div class="abgrid">${S.ind.map(cell).join('')}</div>`;
+    const bg = document.createElement('div'); bg.className = 'abc-bg';
+    const draw = () => {
+      bg.innerHTML = `<div class="abc"><div class="row abhead"><b class="grow">Alphabet khmer</b><span class="small muted">${S.have.length}/${S.all.length}</span><button class="btn ghost small" data-x aria-label="Fermer">✕</button></div>
+        <div class="seg"><button class="${pane === 'c' ? 'on' : ''}" data-pane="c">Consonnes ${cnt(S.cons)}</button><button class="${pane === 'v' ? 'on' : ''}" data-pane="v">Voyelles ${cnt([...S.vows, ...S.ind])}</button></div>
+        <div class="abbody">${body()}</div>
+        <div class="abdet" data-det><div class="small muted">${S.have.length || cur.size ? 'Touche une lettre pour l\'entendre.' : 'Ton panneau est encore vide : chaque leçon validée y révèle ses lettres.'}</div></div>
+        <button class="btn ghost block small" data-all ${S.have.length || cur.size ? '' : 'disabled'}>▶ Écouter toutes les lettres découvertes</button></div>`;
+      $('[data-x]', bg).onclick = close;
+      $$('[data-pane]', bg).forEach(b => b.onclick = () => { stop?.(); pane = b.dataset.pane; draw(); });
+      $$('[data-l]', bg).forEach(b => b.onclick = () => tap(b.dataset.l, b));
+      $('[data-all]', bg).onclick = () => {
+        const list = (pane === 'c' ? S.cons : [...S.vows, ...S.ind]).filter(l => st(l) !== 'lock');
+        const seq = [], who = [];
+        list.forEach(l => { const L = abcLetter(l); L.say.forEach(x => { seq.push(x); who.push(l); }); });
+        stop?.(); stop = speakSeq(seq, k => $$('.ab', bg).forEach(b => b.classList.toggle('on', k >= 0 && b.dataset.l === who[k])));
+      };
+    };
+    const spk = t => `<button class="say sm" data-sp="${esc(t)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 20 })}</button>`;
+    const wordLine = (km, tr, fr, emo, lead) => `<div class="row abw">${spk(km)}<div class="grow small">${lead} <span style="font-size:1.15rem">${emo}</span> <span class="km">${esc(km)}</span> <i style="color:var(--gold)">${esc(tr)}</i> · ${esc(fr)}</div></div>`;
+    const tap = (l, b) => {
+      stop?.(); stop = null;
+      $$('.ab', bg).forEach(x => x.classList.toggle('sel', x === b));
+      const det = $('[data-det]', bg);
+      if (st(l) === 'lock') { det.innerHTML = `<div class="row">${icon('lock', { frame: false, size: 22, color: 'var(--muted)' })}<div class="small">Lettre à découvrir dans : <b>${esc(lessonName(S.at[l]))}</b></div></div>`; return; }
+      const L = abcLetter(l), tag = st(l) === 'cur' ? ' <span class="small muted">· en cours de découverte</span>' : '';
+      if (L.say.length > 1) stop = speakSeq(L.say); else speak(L.say[0]);
+      let h = '';
+      if (L.kind === 'c') {
+        const w = L.ci.word;
+        h = `<div class="row"><span class="abbig km ser-${L.ser}">${esc(l)}</span><div class="grow"><b>Série ${L.ser}</b> · se lit « ${esc(L.tr)} »${tag}${D.script.rare.includes(l) ? '<div class="small muted">Lettre rare</div>' : ''}</div>${spk(l)}</div>`
+          + (w ? wordLine(w[0], w[3], w[1], w[2], L.ci.initial ? 'Comme dans' : 'On la trouve dans') : '');
+      } else if (L.kind === 'v') {
+        const x = L.v;
+        h = `<div class="row"><span class="abbig km">${esc(L.k)}</span><div class="grow"><b>Voyelle</b> · « ${esc(x[0])} » en série a, « ${esc(x[1])} » en série o${tag}</div></div>
+          <div class="row abw">${spk(x[2])}<span class="km">${esc(x[2])}</span><span class="small muted">${esc('k' + x[0])}</span><span class="grow"></span>${spk(x[3])}<span class="km">${esc(x[3])}</span><span class="small muted">${esc('k' + x[1])}</span></div>
+          ${wordLine(x[4], x[7], x[5], x[6], 'Comme dans')}`;
+      } else {
+        const x = L.ind;
+        h = `<div class="row"><span class="abbig km">${esc(l)}</span><div class="grow"><b>Voyelle indépendante</b>${tag}<div class="small muted">Elle s'écrit seule, sans consonne.</div></div>${spk(l)}</div>
+          ${wordLine(x[0], x[3], x[1], x[2], 'Comme dans')}`;
+      }
+      det.innerHTML = h;
+      wireSpeak(det);
+    };
+    function close() {
+      stop?.(); bg.remove();
+      c.abcSeen = [...new Set([...(c.abcSeen || []), ...S.have])]; saveLocal();
+      done();
+    }
+    draw();
+    document.body.append(bg);
+    if (focus.length) { const b = $(`[data-l="${focus[0]}"]`, bg); b?.scrollIntoView({ block: 'center' }); }
+  });
+}
+// Après une leçon validée : ses lettres se retournent et rejoignent le panneau
+async function revealLetters(c, lessonIds) {
+  const S = abcState(c), news = S.all.filter(l => lessonIds.includes(S.at[l]) && S.got(l));
+  if (!news.length) return;
+  const tiles = news.map((l, i) => { const L = abcLetter(l); return `<button class="ab reveal ${L.ser ? 'ser-' + L.ser : ''}" style="animation-delay:${200 + i * 160}ms" data-l="${esc(l)}" data-sp="${esc(L.say[0])}"><span class="km">${esc(L.k)}</span><span class="tr">${esc(L.tr)}</span></button>`; }).join('');
+  sfx('loot');
+  const p = modal(`<div class="center"><span class="km" style="font-size:2rem;color:var(--gold)">ក ខ គ</span></div><h2 class="center">Nouvelle${news.length > 1 ? 's' : ''} lettre${news.length > 1 ? 's' : ''} !</h2><p class="center small">${news.length > 1 ? 'Elles rejoignent' : 'Elle rejoint'} ton panneau de l'alphabet.</p><div class="revgrid">${tiles}</div>`, [{ t: 'Continuer', c: 'ghost' }, { t: 'Voir le panneau' }]);
+  const bgm = $('.modal-bg'); wireSpeak(bgm);
+  const seq = news.map(l => abcLetter(l).say[0]);
+  const stop = (() => { let s = null; const t = setTimeout(() => { s = speakSeq(seq, k => $$('.ab', bgm).forEach((b, i) => b.classList.toggle('on', i === k))); }, 300 + news.length * 160); return () => { clearTimeout(t); s?.(); }; })();
+  const r = await p; stop();
+  if (r === 1) await openAlphabet(c, { focus: news });
 }
 
 /* ============ Encadrés de race ============ */
@@ -924,7 +1039,7 @@ function runSession(cfg) {
   document.body.classList.add('in-run');
 
   const hud = () => {
-    if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div><div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
+    if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div>${cfg.mode === 'script' ? '<button class="btn ghost small abchud" data-abc aria-label="Alphabet"><span class="km">ក ខ</span></button>' : ''}<div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
     const ab = k.ability;
     let abBtn = '';
     if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
@@ -950,6 +1065,7 @@ function runSession(cfg) {
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
     R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
     $('[data-quit]').onclick = quit;
+    $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow }));
     $('[data-ab]')?.addEventListener('click', useAbility);
     $('[data-pot]')?.addEventListener('click', drink);
     const ex = $('#ex');
@@ -1021,7 +1137,7 @@ function runSession(cfg) {
     else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; floatText('🐑 Métamorphose !'); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
     rehud();
   }
-  function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-quit]').onclick = quit; }
+  function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow })); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-quit]').onclick = quit; }
   function drink() {
     if (R.potUsed || !(c.bag.potion > 0)) return;
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
@@ -1123,7 +1239,7 @@ function runSession(cfg) {
     document.body.classList.remove('in-run');
     cfg.onEnd({ win, stars: st, pct, combo: R.bestCombo, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length });
   }
-  function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); tab = 'map'; hub(); }
+  function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); if (cfg.onQuit) return cfg.onQuit(); tab = 'map'; hub(); }
 
   show();
 }
@@ -1213,6 +1329,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
   const tk = 0;
   const mats = giveMats(c, { scroll: fresh.length ? 2 : 0 });
   await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg: msg + tokMsg(tk, mats) });
+  await revealLetters(c, fresh);
   await grantTutorial(c, chId);
   chapterView(chId);
 }

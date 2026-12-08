@@ -35,35 +35,54 @@ const trL = l => CONS().find(c => c[0] === l)?.[2] || '';
 const serL = l => CONS().find(c => c[0] === l)?.[1];
 const WORD = l => D.script.letterWord[l];                      // [mot, sens, emoji, translit]
 const dot = v => /^[ា-៓]/.test(v) ? '◌' + v : v;
-// Lettres déjà vues avant la leçon (pour les révisions et les distracteurs)
-function learnedBefore(chId, lessonId) {
+// Éléments déjà vus avant la leçon, dans les chapitres donnés (pour les révisions et les distracteurs)
+function learnedBefore(chs, lessonId) {
   const out = [];
-  for (const ch of ['ch1', 'ch2']) for (const [id, set] of D.script.lessons[ch]) { if (id === lessonId) return out; out.push(...set); }
+  for (const ch of chs) for (const [id, set] of D.script.lessons[ch]) { if (id === lessonId) return out; out.push(...(set || [])); }
   return out;
 }
 const others = (pool, not, n) => shuffle(pool.filter(x => !not.includes(x))).slice(0, n);
+const RWORD = l => WORD(l) || D.script.rareWord?.[l];               // mot exemple, même pour les lettres rares
+// Règle de la zone : toute lettre proposée dans une question a été entendue et mise en situation au début de la leçon.
+// Les cartes de groupe montrent tout le groupe d'un coup : chaque tuile se touche pour l'entendre.
+const consTile = l => { const w = RWORD(l); return { k: l, tr: trL(l), say: l, cls: serL(l), sub: w ? `${w[2]} ${w[0]}` : '', subSay: w?.[0] || '', subTr: w?.[3] || '', subFr: w?.[1] || '' }; };
+const vowTile = v => { const x = D.script.vowelInfo[v]; return { k: dot(v), tr: x[0] === x[1] ? x[0] : `${x[0]} · ${x[1]}`, say: x[2], chips: [x[2], x[3]], sub: `${x[6]} ${x[4]}`, subSay: x[4], subTr: x[7], subFr: x[5] }; };
+const groupCard = (tiles, title, note) => ({ t: 'card', group: tiles, title, note });
 
 /* ---------- Consonnes ---------- */
 function consonantLesson(chId, lessonId, set, withCards = true) {
-  const before = learnedBefore(chId, lessonId);
-  const pool = [...new Set([...set, ...before])];
-  const cards = !withCards ? [] : set.map(l => {
-    const w = WORD(l);
-    return { t: 'card', big: l, bigTr: trL(l), say: l,
-      title: `Consonne de la série ${serL(l)} · se lit « ${trL(l)} »`,
-      lines: w ? [{ km: w[0], tr: w[3], fr: w[1], emo: w[2] }] : [],
-      note: D.script.rare.includes(l) ? 'Lettre rare : on la rencontre surtout dans des mots savants d\'origine indienne.' : (w ? `${w[0]} commence par ${l}.` : '') };
-  });
+  const before = learnedBefore(['ch1', 'ch2'], lessonId);
+  const mine = new Set(D.script.lessons[chId].flatMap(x => x[1]));
+  // lettres déjà vues qui reviennent dans la leçon : 2 en révision ; en série o, quelques lettres de la série a pour le tri.
+  // Pendant l'épreuve du chapitre, on reste dans les lettres du chapitre.
+  const prev = withCards ? before : before.filter(x => mine.has(x));
+  let extra = shuffle(prev).slice(0, 2);
+  if (chId === 'ch2' && withCards) extra = [...new Set([...shuffle(prev.filter(x => serL(x) === 'a')).slice(0, 3), ...shuffle(prev.filter(x => serL(x) === 'o')).slice(0, 1)])];
+  const shown = [...set, ...extra];
+  const cards = !withCards ? [] : [
+    groupCard(set.map(consTile), `Les ${set.length} lettres de cette leçon`, 'Touche chaque lettre pour l\'entendre, puis découvre-les une par une.'),
+    ...set.map(l => {
+      const w = WORD(l), rw = !w && RWORD(l);
+      return { t: 'card', big: l, bigTr: trL(l), say: l,
+        title: `Consonne de la série ${serL(l)} · se lit « ${trL(l)} »`,
+        lines: w ? [{ km: w[0], tr: w[3], fr: w[1], emo: w[2] }] : rw ? [{ km: rw[0], tr: rw[3], fr: rw[1], emo: rw[2] }] : [],
+        note: D.script.rare.includes(l) ? `Lettre rare : on la rencontre surtout dans des mots savants d'origine indienne${rw ? (rw[0].startsWith(l) ? `, comme ${rw[0]}` : `. Elle se cache par exemple dans ${rw[0]}`) : ''}.` : (w ? `${w[0]} commence par ${l}.` : '') };
+    }),
+    ...(extra.length ? [groupCard(extra.map(consTile), 'Rappel : lettres déjà vues', 'Elles reviennent dans les exercices de cette leçon. Touche-les pour les réentendre.')] : [])
+  ];
   const ex = [];
   set.forEach(l => {
     const kinds = shuffle(['word', 'ear', 'read', 'emoji']).filter(k => (k === 'word' || k === 'emoji') ? !!WORD(l) : true).slice(0, 2);
     kinds.forEach(k => ex.push(build(k, l)));
   });
   function build(kind, l) {
-    const base = (pool.length >= 3 ? pool : CONS().map(c => c[0])).filter(x => trL(x) !== trL(l));
+    // les distracteurs viennent du groupe de la lettre (ou de toutes les lettres présentées), jamais d'ailleurs
+    const src = set.includes(l) ? set : shown;
+    let base = src.filter(x => x !== l && trL(x) !== trL(l));
+    if (base.length < 2) base = shown.filter(x => x !== l && trL(x) !== trL(l));
     const dist = others(base, [l], 2);
     if (kind === 'word') {
-      const ws = [l, ...others(pool.filter(x => WORD(x) && x !== l && !WORD(x)[0].startsWith(l)), [l], 2)].map(x => WORD(x)).filter(Boolean);
+      const ws = [l, ...others(shown.filter(x => WORD(x) && x !== l && !WORD(x)[0].startsWith(l) && (src.includes(x) || src === shown)), [l], 2)].map(x => WORD(x)).filter(Boolean);
       return { t: 'c', big: l, bigTr: trL(l), qsay: l, q: 'Quel mot commence par cette lettre ?', opts: shuffle(ws.map(w => w[0])), a: WORD(l)[0],
         tr: Object.fromEntries(ws.map(w => [w[0], w[3]])), label: Object.fromEntries(ws.map(w => [w[0], `${w[2]} ${w[1]}`])), optSay: true };
     }
@@ -75,35 +94,40 @@ function consonantLesson(chId, lessonId, set, withCards = true) {
       const opts = shuffle([l, ...dist]);
       return { t: 'c', big: l, q: 'Comment se prononce cette lettre ?', opts: opts.map(trL), a: trL(l), optSay: Object.fromEntries(opts.map(x => [trL(x), x])) };
     }
+    // « Par quelle lettre commence ce mot ? » : on écoute chaque lettre proposée, sans translittération qui trahirait la réponse
     const w = WORD(l), opts = shuffle([l, ...dist]);
-    return { t: 'c', q: `${w[2]} ${w[1]} se dit ${w[0]} (${w[3]}). Par quelle lettre commence ce mot ?`, qsay: w[0], opts, a: l, tr: Object.fromEntries(opts.map(x => [x, trL(x)])) };
+    return { t: 'c', q: `${w[2]} ${w[1]} se dit ${w[0]} (${w[3]}). Par quelle lettre commence ce mot\u00a0? Écoute chaque lettre.`, qsay: w[0], opts, a: l, hideOptTr: true, optSay: Object.fromEntries(opts.map(x => [x, x])) };
   }
   const pairLetters = shuffle(set).slice(0, 4);
   ex.push({ t: 'p', pairs: pairLetters.map(l => [l, trL(l)]), hideOptTr: true });
-  if (chId === 'ch2' || before.length) {
-    const a = shuffle(pool.filter(x => serL(x) === 'a')).slice(0, 3), o = shuffle(pool.filter(x => serL(x) === 'o')).slice(0, 3);
+  if (chId === 'ch2') {
+    const a = shown.filter(x => serL(x) === 'a').slice(0, 3), o = shuffle(shown.filter(x => serL(x) === 'o')).slice(0, 3);
     if (a.length >= 2 && o.length >= 2) ex.push({ t: 's', cats: ['Série a (« â »)', 'Série o (« ô »)'], items: shuffle([...a.map(x => [x, 0]), ...o.map(x => [x, 1])]), tr: Object.fromEntries([...a, ...o].map(x => [x, trL(x)])) });
   }
-  // révision de 2 lettres déjà vues
-  shuffle(before).slice(0, 2).forEach(l => ex.push(build(pick(['ear', 'read']), l)));
+  // révision de 2 lettres déjà vues (présentées dans la carte de rappel)
+  shuffle(extra).slice(0, 2).forEach(l => ex.push(build(pick(['ear', 'read']), l)));
   return [...cards, ...shuffle(ex)];
 }
 
 /* ---------- Voyelles ---------- */
-function vowelLesson(set, withCards = true) {
+function vowelLesson(lessonId, set, withCards = true) {
   const V = D.script.vowelInfo;
-  const all = Object.keys(V);
-  const cards = !withCards ? [] : set.map(v => {
+  const extra = shuffle(learnedBefore(['ch3'], lessonId)).slice(0, 2);
+  const all = [...set, ...extra];                     // seules les voyelles présentées servent de distracteurs
+  const cards = !withCards ? [] : [groupCard(set.map(vowTile), `Les ${set.length} voyelles de cette leçon`, 'Touche chaque voyelle pour l\'entendre avec ក (série a) et avec គ (série o).'), ...set.map(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
     return { t: 'card', big: dot(v), bigTr: `${ta} · ${to}`, title: 'Voyelle : série a · série o',
       lines: [{ km: sa, tr: 'k' + ta, fr: 'avec ក (série a)' }, { km: so, tr: 'k' + to, fr: 'avec គ (série o)' }, { km: w, tr: wtr, fr, emo }],
       note: `Avec une consonne de la série a, ${dot(v)} se lit « ${ta} » ; avec une consonne de la série o, « ${to} ».` };
-  });
+  }), ...(extra.length ? [groupCard(extra.map(vowTile), 'Rappel : voyelles déjà vues', 'Elles reviennent dans les exercices de cette leçon. Touche-les pour les réentendre.')] : [])];
   const ex = [];
   set.forEach(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
     // distracteurs qui ne se lisent pareil dans aucune des deux séries (ex. ◌ិះ et ◌េះ : « ih » toutes deux en série o)
-    const near = others(all.filter(x => V[x][0] !== ta && V[x][1] !== to), [v], 2);
+    let cand = set.filter(x => x !== v && V[x][0] !== ta && V[x][1] !== to);
+    if (cand.length < 2) cand = all.filter(x => x !== v && V[x][0] !== ta && V[x][1] !== to);
+    if (cand.length < 2) cand = Object.keys(V).filter(x => x !== v && V[x][0] !== ta && V[x][1] !== to);
+    const near = others(cand, [v], 2);
     const kinds = shuffle(['ear', 'read', 'word', 'series']).slice(0, 2);
     kinds.forEach(k => {
       if (k === 'ear') { const syl = pick([sa, so]); const opts = shuffle([syl, ...near.map(x => syl === sa ? V[x][2] : V[x][3])]); ex.push({ t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries(opts.map(o => [o, sylTr(o)])) }); }
@@ -114,6 +138,8 @@ function vowelLesson(set, withCards = true) {
   });
   const ps = shuffle(set).slice(0, 4).map(v => [V[v][2], 'k' + V[v][0]]);
   ex.push({ t: 'p', pairs: ps, hideOptTr: true });
+  // révision des voyelles du rappel
+  extra.forEach(v => { const x = V[v], syl = pick([x[2], x[3]]), d = others(set.filter(y => V[y][0] !== x[0] && V[y][1] !== x[1]), [v], 2); if (d.length < 2) return; const opts = shuffle([syl, ...d.map(y => syl === x[2] ? V[y][2] : V[y][3])]); ex.push({ t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries(opts.map(o => [o, sylTr(o)])) }); });
   return [...cards, ...shuffle(ex)];
 }
 function sylTr(s) {
@@ -126,7 +152,7 @@ function sylTr(s) {
 function markLesson(withCards = true) {
   const M = D.script.marks;
   const cards = !withCards ? [] : M.map(([m, name, role, w1, f1, e1, t1, w2, f2, e2, t2]) => ({ t: 'card', big: dot(m), bigTr: name, title: role,
-    lines: [{ km: w1, tr: t1, fr: f1, emo: e1 }, { km: w2, tr: t2, fr: f2, emo: e2 }], note: '' }));
+    lines: [{ km: w1, tr: t1, fr: f1, emo: e1 }, { km: w2, tr: t2, fr: f2, emo: e2 }, ...(D.script.markWords?.[m] || []).map(w => ({ km: w[0], tr: w[3], fr: w[1], emo: w[2] }))], note: '' }));
   const words = M.flatMap(x => [[x[3], x[4], x[5], x[6], x[0]], [x[7], x[8], x[9], x[10], x[0]], ...(D.script.markWords?.[x[0]] || []).map(w => [...w, x[0]])]);
   const ex = [];
   M.forEach(([m, name, role]) => {
@@ -141,25 +167,28 @@ function markLesson(withCards = true) {
 }
 
 /* ---------- Souscrites ---------- */
-function clusterLesson(set, withCards = true) {
+function clusterLesson(lessonId, set, withCards = true) {
   const C = D.script.clusters, S = D.script.subs;
   const mine = C.filter(c => set.includes(c[1][1]));
-  const cards = !withCards ? [] : set.map(sb => {
+  const seenSubs = [...set, ...learnedBefore(['ch5'], lessonId)].filter(x => S[x]);
+  const cards = !withCards ? [] : [groupCard(set.map(sb => { const c = C.find(x => x[1][1] === sb); return { k: dot(sb), tr: S[sb][0], say: c?.[0] || '', sub: c ? `${c[3]} ${c[0]}` : '', subSay: c?.[0] || '', subFr: c?.[2] || '' }; }),
+    `Les ${set.length} pieds de cette leçon`, 'Touche chaque pied pour entendre un mot qui l\'utilise.'), ...set.map(sb => {
     const ex = C.filter(c => c[1][1] === sb).slice(0, 2);
     return { t: 'card', big: dot(sb), bigTr: `${S[sb][0]} souscrit`, title: `Pied de ${sb.slice(1)} · s'écrit ${S[sb][1]}`,
       lines: ex.map(c => ({ km: c[0], tr: c[4], fr: `${c[1].map(dot).join(' + ')} · ${c[2]}`, emo: c[3] })), note: '' };
-  });
+  })];
   const labelOf = p => { if (S[p]) return S[p][0]; const v = D.script.vowelInfo[p]; if (v) return v[0] === v[1] ? v[0] : `${v[0]}/${v[1]}`; return trL(p); };
   const ex = [];
   shuffle(mine).slice(0, 5).forEach(([target, parts, fr, emo, tr]) => {
-    const extra = [pick(Object.keys(S).filter(s => !parts.includes(s))), pick(Object.keys(D.script.vowelInfo).filter(v => v.length === 1 && !parts.includes(v)))];
+    const extra = [pick(seenSubs.filter(s => !parts.includes(s))), pick(Object.keys(D.script.vowelInfo).filter(v => v.length === 1 && !parts.includes(v)))].filter(Boolean);
     ex.push({ t: 'sy', fr: `Écris « ${fr} » : ${tr}`, emoji: emo, say: target, target, parts, extra, labels: Object.fromEntries([...parts, ...extra].map(p => [p, labelOf(p)])) });
   });
   shuffle(mine).slice(0, 2).forEach(([target, parts, fr, emo, tr]) => {
-    const opts = shuffle([parts[1], ...others(Object.keys(S), [parts[1]], 2)]).map(dot);
+    const opts = shuffle([parts[1], ...others(set.length > 2 ? set : seenSubs, [parts[1]], 2)]).map(dot);
     ex.push({ t: 'c', big: target, bigTr: tr, qsay: target, q: `${emo} ${fr} : quelle consonne est souscrite ?`, opts, a: dot(parts[1]), tr: Object.fromEntries(opts.map(o => [o, S[o.slice(1)]?.[0] || ''])) });
   });
-  shuffle(mine).slice(0, 2).forEach(c => { const opts = shuffle([c, ...others(C, [c], 2)]); ex.push({ t: 'l', say: c[0], q: 'Écoute. Quel mot entends-tu ?', opts: opts.map(x => x[0]), a: c[0], hideOptTr: true, tr: Object.fromEntries(opts.map(x => [x[0], x[4]])) }); });
+  const heard = C.filter(c => seenSubs.includes(c[1][1]));
+  shuffle(mine).slice(0, 2).forEach(c => { const opts = shuffle([c, ...others(heard, [c], 2)]); ex.push({ t: 'l', say: c[0], q: 'Écoute. Quel mot entends-tu ?', opts: opts.map(x => x[0]), a: c[0], hideOptTr: true, tr: Object.fromEntries(opts.map(x => [x[0], x[4]])) }); });
   ex.push({ t: 'p', pairs: shuffle(mine).slice(0, 4).map(c => [c[0], `${c[3]} ${c[2]}`]), tr: Object.fromEntries(mine.map(c => [c[0], c[4]])) });
   return [...cards, ...shuffle(ex)];
 }
@@ -167,7 +196,8 @@ function clusterLesson(set, withCards = true) {
 /* ---------- Voyelles indépendantes ---------- */
 function indepLesson(withCards = true) {
   const I = D.script.independent;   // mot, sens, emoji, translit, voyelle
-  const cards = !withCards ? [] : I.map(([w, fr, emo, tr, v]) => ({ t: 'card', big: v, bigTr: '', title: 'Voyelle indépendante', lines: [{ km: w, tr, fr, emo }], note: `${w} commence par la voyelle indépendante ${v}.` }));
+  const cards = !withCards ? [] : [groupCard(I.map(([w, fr, emo, tr, v, vt]) => ({ k: v, tr: vt || '', say: v, sub: `${emo} ${w}`, subSay: w, subTr: tr, subFr: fr })), `Les ${I.length} voyelles indépendantes`, 'Touche chaque voyelle pour l\'entendre, puis le mot qui l\'utilise.'),
+    ...I.map(([w, fr, emo, tr, v, vt]) => ({ t: 'card', big: v, bigTr: vt || '', say: v, title: 'Voyelle indépendante', lines: [{ km: w, tr, fr, emo }], note: `${w} commence par la voyelle indépendante ${v}.` }))];
   const trm = Object.fromEntries(I.map(x => [x[0], x[3]]));
   const ex = [];
   shuffle(I).slice(0, 4).forEach(x => { const opts = shuffle([x, ...others(I, [x], 2)]); ex.push({ t: 'c', q: `Quel mot signifie « ${x[1]} » ${x[2]} ?`, opts: opts.map(o => o[0]), a: x[0], tr: trm, optSay: true }); });
@@ -196,9 +226,9 @@ function digitLesson(withCards = true) {
 /* ---------- API ---------- */
 function build(chId, lessonId, set, withCards) {
   if (chId === 'ch1' || chId === 'ch2') return consonantLesson(chId, lessonId, set, withCards);
-  if (chId === 'ch3') return vowelLesson(set, withCards);
+  if (chId === 'ch3') return vowelLesson(lessonId, set, withCards);
   if (chId === 'ch4') return markLesson(withCards);
-  if (chId === 'ch5') return clusterLesson(set, withCards);
+  if (chId === 'ch5') return clusterLesson(lessonId, set, withCards);
   if (chId === 'ch6') return indepLesson(withCards);
   return digitLesson(withCards);
 }
@@ -216,3 +246,24 @@ export function chapterTest(chId) {
   });
   return uniq.slice(0, 12).map((it, i) => ({ ...it, key: `script.${chId}.test.${i}` }));
 }
+// Avant l'épreuve d'un chapitre : tout ce qu'elle va demander, à entendre d'abord (cartes de groupe)
+export function chapterRecap(chId) {
+  const Ls = lessonsOf(chId), S = D.script;
+  const out = [];
+  if (chId === 'ch1' || chId === 'ch2') Ls.forEach(L => out.push(groupCard(L.set.map(consTile), `Avant l'épreuve · ${L.title}`, 'Touche chaque lettre pour l\'entendre.')));
+  if (chId === 'ch3') Ls.forEach(L => out.push(groupCard(L.set.map(vowTile), `Avant l'épreuve · ${L.title}`, 'Touche chaque voyelle pour l\'entendre.')));
+  if (chId === 'ch5') Ls.forEach(L => out.push(groupCard(L.set.map(sb => { const c = S.clusters.find(x => x[1][1] === sb); return { k: dot(sb), tr: S.subs[sb][0], say: c?.[0] || sb, sub: c ? `${c[3]} ${c[0]}` : '', subSay: c?.[0] || '', subFr: c?.[2] || '' }; }), `Avant l'épreuve · ${L.title}`, 'Touche chaque pied pour entendre un mot qui l\'utilise.')));
+  return out.map((it, i) => ({ ...it, key: `script.${chId}.recap.${i}` }));
+}
+// Panneau de l'alphabet : où chaque lettre se découvre, et ce qu'on en montre
+export const CONS_ROWS = [['ក', 'ខ', 'គ', 'ឃ', 'ង'], ['ច', 'ឆ', 'ជ', 'ឈ', 'ញ'], ['ដ', 'ឋ', 'ឌ', 'ឍ', 'ណ'], ['ត', 'ថ', 'ទ', 'ធ', 'ន'], ['ប', 'ផ', 'ព', 'ភ', 'ម'], ['យ', 'រ', 'ល', 'វ'], ['ស', 'ហ', 'ឡ', 'អ']];
+export function letterLesson() {
+  const at = {};
+  for (const ch of ['ch1', 'ch2', 'ch3']) for (const [id, set] of D.script.lessons[ch]) (set || []).forEach(x => { at[x] = id; });
+  D.script.independent.forEach(x => { at[x[4]] = 'ch6a'; });
+  return at;
+}
+export const consInfo = l => ({ tr: trL(l), ser: serL(l), word: RWORD(l), initial: !!RWORD(l)?.[0].startsWith(l) });
+export const vowInfo = v => D.script.vowelInfo[v];
+export { dot as dotted };
+

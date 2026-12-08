@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enregistreur des lettres · Azeroth Khmer</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-khmer-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-khmer-600-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-700-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Cinzel";src:url(../fonts/cinzel-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--bg:#120e0a;--panel:#211a12;--panel2:#2b2218;--line:#5a4526;--gold:#e0b34a;--gold2:#a8802c;--text:#efe4cc;--muted:#b3a487;--ok:#3fbf5a;--ko:#d9483b;--tts:#7d8fb3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Kantumruy",system-ui,sans-serif;font-size:16px;line-height:1.45}
+h1{font-family:"Cinzel",Georgia,serif;color:var(--gold);font-size:1.3rem;margin:0}
+button,select,input{font:inherit;color:inherit}
+.km{font-family:"Kantumruy","Khmer UI","Leelawadee UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#0d0a07;position:sticky;top:0;z-index:5}
+header .grow{flex:1}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:300px}
+.meter{width:180px;height:12px;border-radius:6px;background:#000;border:1px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3fbf5a 0 65%,#e0b34a 65% 88%,#d9483b 88%);width:0}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;left:0}
+.small{font-size:.85rem}.muted{color:var(--muted)}
+.pill{padding:2px 8px;border-radius:9px;border:1px solid var(--line);font-size:.8rem}
+.pill.ok{border-color:#2f7a3d;color:#8fe39e}.pill.warn{border-color:#8a6a2c;color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(330px,440px) 1fr;gap:18px;padding:16px 18px;max-width:1280px;margin:0 auto}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:#6b4f1f;color:#fff;border-color:var(--gold2)}
+.tabs .n{font-size:.75rem;opacity:.8;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:calc(100vh - 230px);overflow:auto;padding:2px}
+.it{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px 2px 6px;cursor:pointer;text-align:center;position:relative;min-height:66px;display:flex;flex-direction:column;justify-content:center}
+.it .km{font-size:1.45rem;line-height:1.5}
+.it .tr{font-size:.72rem;color:var(--gold);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--ko)}
+.it.tts::after{background:var(--tts)}.it.rec::after{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.it.cur{outline:2px solid var(--gold);background:#3a2c14}
+.legend{display:flex;gap:14px;margin:8px 0 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cur{text-align:center}
+.big{font-size:5.5rem;line-height:1.35;margin:4px 0}
+.ctr{color:var(--gold);font-size:1.3rem;font-style:italic}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{border:1px solid var(--gold2);background:linear-gradient(180deg,#8f1d14,#5e110b);color:#fff3d6;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.ghost{background:#2b2218;color:var(--text);border-color:var(--line)}
+.btn.ok{background:linear-gradient(180deg,#2f7a3d,#1d4f27);border-color:#3fbf5a}
+.btn:disabled{opacity:.4;cursor:default}
+.btn kbd{font:600 .72rem system-ui;border:1px solid #ffffff55;border-radius:4px;padding:0 4px;margin-left:6px;opacity:.85}
+.recbtn{font-size:1.15rem;padding:14px 26px;min-width:240px}
+.recbtn.on{background:linear-gradient(180deg,#d9483b,#8f1d14);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #d9483b33}}
+canvas{width:100%;height:110px;background:#0d0a07;border:1px solid var(--line);border-radius:10px;margin:14px 0 8px;display:block}
+.warn{color:var(--gold);min-height:1.4em}
+.now{margin:6px 0 14px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:10px;margin-top:14px;color:var(--muted)}
+body.dragging .drop{border-color:var(--gold);color:var(--gold);background:#3a2c1422}
+.free{display:flex;gap:8px;margin-bottom:10px}
+.free input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:1.2rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2218;border:1px solid var(--gold2);border-radius:10px;padding:10px 16px;z-index:20;max-width:90vw}
+.keys{margin-top:14px;color:var(--muted);font-size:.82rem}.keys kbd{font:600 .75rem system-ui;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--text)}
+.err{max-width:640px;margin:15vh auto;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Enregistreur des lettres</h1>
+  <label class="small muted">Micro <select id="mic"><option>…</option></select></label>
+  <div class="meter" title="Niveau du micro"><i id="lvl"></i><b id="pk"></b></div>
+  <label class="small"><input type="checkbox" id="nr"> Filtre de bruit</label>
+  <span class="grow"></span>
+  <span id="codec" class="pill"></span>
+  <span id="total" class="small muted"></span>
+</header>
+<main id="main"></main>
+<input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.webm" multiple hidden>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const isKm = s => /[ក-៿]/.test(s);
+const clean = s => s.normalize('NFC').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();   // comme speak() dans l'app
+const SR = 24000, MAXSEC = 8;
+let S, man, info, G, gi = 0, ii = 0, take = null, stream = null, ac = null, analyser = null, recd = null, recTimer = null, freeExtra = [];
+const player = new Audio();
+
+function toast(msg, ms = 2600) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg; document.body.append(t); setTimeout(() => t.remove(), ms); }
+const st = t => { const f = man['f|' + t]; return !f ? 'none' : f.startsWith('rec-') ? 'rec' : 'tts'; };
+
+/* ---------- Ce qu'on enregistre ---------- */
+function groups() {
+  const V = Object.entries(S.vowelInfo), dot = v => '◌' + v;
+  const known = new Set();
+  const gs = [
+    { id: 'cons', label: 'Consonnes', hint: 'Dis la consonne telle qu\'on la nomme : ក « kâ », គ « kô ».', items: S.consonants.map(([l, s, tr]) => ({ t: l, tr, sub: `série ${s}` })) },
+    { id: 'va', label: 'Voyelles avec ក', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè »…', items: V.map(([v, x]) => ({ t: x[2], tr: 'k' + x[0], sub: dot(v) })) },
+    { id: 'vo', label: 'Voyelles avec គ', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki »…', items: V.map(([v, x]) => ({ t: x[3], tr: 'k' + x[1], sub: dot(v) })) },
+    { id: 'ind', label: 'Voyelles indépendantes', hint: 'Les lettres seules, puis les mots où on les trouve.', items: [...S.independent.filter(x => x[0] !== x[4]).map(x => ({ t: x[4], tr: x[5] || '', sub: 'lettre seule' })), ...S.independent.map(x => ({ t: x[0], tr: x[3], sub: `${x[2]} ${x[1]}` }))] },
+    { id: 'words', label: 'Mots des lettres', hint: 'Les mots exemples des cartes de leçon et du panneau de l\'alphabet.', items: [...Object.entries(S.letterWord), ...Object.entries(S.rareWord || {})].map(([l, w]) => ({ t: w[0], tr: w[3], sub: `${w[2]} ${w[1]} · ${l}` })) }
+  ];
+  gs.forEach(g => { g.items = g.items.filter(x => !known.has(x.t) && known.add(x.t)); });
+  // autres textes déjà enregistrés à la main, plus ceux tapés pendant la séance
+  const others = [...new Set(Object.entries(man).filter(([k, f]) => k.startsWith('f|') && f.startsWith('rec-')).map(([k]) => k.slice(2)))].filter(t => !known.has(t));
+  gs.push({ id: 'free', label: 'Autre texte', free: true, hint: 'N\'importe quel mot ou phrase que la voix de synthèse prononce mal : tape-le en khmer.', items: [...new Set([...freeExtra, ...others])].map(t => ({ t, tr: '', sub: '' })) });
+  return gs;
+}
+const cur = () => G[gi].items[ii];
+
+/* ---------- Affichage ---------- */
+function render() {
+  const g = G[gi], it = cur(), s = it ? st(it.t) : 'none';
+  const nRec = x => x.items.filter(i => st(i.t) === 'rec').length;
+  $('#total').textContent = `${Object.entries(man).filter(([k, f]) => k.startsWith('f|') && f.startsWith('rec-')).length} prises avec ta voix`;
+  $('#main').innerHTML = `<section>
+      <div class="tabs">${G.map((x, k) => `<button class="${k === gi ? 'on' : ''}" data-g="${k}">${esc(x.label)}<span class="n">${x.free ? x.items.length : `${nRec(x)}/${x.items.length}`}</span></button>`).join('')}</div>
+      ${g.free ? `<div class="free"><input id="ft" class="km" placeholder="Texte en khmer…"><button class="btn ghost" data-ft>Choisir</button></div>` : ''}
+      <div class="grid">${g.items.map((x, k) => `<div class="it ${st(x.t)} ${k === ii ? 'cur' : ''}" data-i="${k}" title="${esc(x.sub)}"><span class="km">${esc(x.t)}</span><span class="tr">${esc(x.tr)}</span></div>`).join('') || '<p class="small muted">Rien pour l\'instant.</p>'}</div>
+      <div class="legend small muted"><span><i class="dot" style="background:var(--ok)"></i>ta voix</span><span><i class="dot" style="background:var(--tts)"></i>synthèse</span><span><i class="dot" style="background:var(--ko)"></i>aucun audio</span></div>
+    </section>
+    <section class="panel cur">${it ? `
+      <div class="small muted">${esc(g.hint)}</div>
+      <div class="big km">${esc(it.t)}</div>
+      <div class="ctr">${esc(it.tr)}</div><div class="small muted">${esc(it.sub)}</div>
+      <div class="now small">Voix actuelle : <b>${s === 'rec' ? 'ton enregistrement' : s === 'tts' ? 'voix de synthèse' : 'aucune'}</b>
+        ${s !== 'none' ? `<button class="btn ghost" data-pc style="min-height:32px;padding:4px 10px">▶ Écouter<kbd>P</kbd></button>` : ''}</div>
+      <div class="row"><button class="btn recbtn ${recd ? 'on' : ''}" data-rec>${recd ? '■ Arrêter' : '● Enregistrer'}<kbd>Espace</kbd></button><button class="btn ghost" data-imp>📁 Importer un fichier</button></div>
+      <canvas id="wave" width="1200" height="220"></canvas>
+      <div class="warn small" id="warn">${take ? esc(take.warn || '') : ''}</div>
+      <div class="row">
+        <button class="btn ghost" data-pt ${take ? '' : 'disabled'}>▶ Réécouter la prise<kbd>R</kbd></button>
+        <button class="btn ok" data-keep ${take ? '' : 'disabled'}>✓ Garder<kbd>Entrée</kbd></button>
+        <button class="btn ghost" data-drop ${take ? '' : 'disabled'}>✗ Jeter<kbd>Échap</kbd></button>
+      </div>
+      <div class="drop small">Tu peux aussi glisser un fichier audio ici : il sera pris pour « <span class="km">${esc(it.t)}</span> ».<br>Plusieurs fichiers à la fois : nomme-les avec le texte khmer (<span class="km">ក</span>.mp3, <span class="km">កា</span>.mp3…), chacun va à sa place.</div>
+      ${s === 'rec' ? `<p><button class="btn ghost" data-restore style="min-height:34px;padding:4px 12px">↩ Revenir à la voix de synthèse</button></p>` : ''}
+      <div class="keys"><kbd>Espace</kbd> enregistrer / arrêter · <kbd>Entrée</kbd> garder et passer au suivant · <kbd>R</kbd> réécouter · <kbd>P</kbd> voix actuelle · <kbd>←</kbd> <kbd>→</kbd> lettre précédente / suivante</div>
+    ` : '<p class="muted">Choisis ou tape un texte à enregistrer.</p>'}</section>`;
+  $$('[data-g]').forEach(b => b.onclick = () => { gi = +b.dataset.g; ii = 0; take = null; render(); });
+  $$('[data-i]').forEach(b => b.onclick = () => { ii = +b.dataset.i; take = null; render(); });
+  $('[data-ft]')?.addEventListener('click', pickFree);
+  $('#ft')?.addEventListener('keydown', e => { if (e.key === 'Enter') pickFree(); });
+  $('[data-pc]')?.addEventListener('click', playCurrent);
+  $('[data-rec]')?.addEventListener('click', toggleRec);
+  $('[data-imp]')?.addEventListener('click', () => $('#file').click());
+  $('[data-pt]')?.addEventListener('click', playTake);
+  $('[data-keep]')?.addEventListener('click', keep);
+  $('[data-drop]')?.addEventListener('click', discard);
+  $('[data-restore]')?.addEventListener('click', restore);
+  $$('button').forEach(b => b.addEventListener('mouseup', () => b.blur()));
+  $('.it.cur')?.scrollIntoView({ block: 'nearest' });
+  drawWave();
+}
+function pickFree() {
+  const t = clean($('#ft').value);
+  if (!isKm(t)) return toast('Tape un texte en khmer.');
+  if (!freeExtra.includes(t)) freeExtra.unshift(t);
+  G = groups(); ii = G[gi].items.findIndex(x => x.t === t); take = null; render();
+}
+function move(d) { const n = G[gi].items.length; if (!n) return; ii = (ii + d + n) % n; take = null; render(); }
+
+/* ---------- Micro et niveau ---------- */
+async function openMic(id) {
+  stream?.getTracks().forEach(t => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: id ? { exact: id } : undefined, echoCancellation: false, autoGainControl: false, noiseSuppression: $('#nr').checked, channelCount: 1 } });
+  ac = ac || new AudioContext();
+  analyser = ac.createAnalyser(); analyser.fftSize = 2048;
+  ac.createMediaStreamSource(stream).connect(analyser);
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  const now = stream.getAudioTracks()[0].getSettings().deviceId;
+  $('#mic').innerHTML = devs.map((d, k) => `<option value="${esc(d.deviceId)}" ${d.deviceId === now ? 'selected' : ''}>${esc(d.label || 'Micro ' + (k + 1))}</option>`).join('');
+  try { localStorage.azkMic = now; } catch (e) {}
+}
+let hold = 0, holdT = 0;
+function meter() {
+  if (analyser) {
+    const a = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(a);
+    let p = 0; for (const x of a) p = Math.max(p, Math.abs(x));
+    const pos = p > 0 ? Math.max(0, Math.min(1, (20 * Math.log10(p) + 60) / 60)) : 0;
+    $('#lvl').style.width = pos * 100 + '%';
+    if (pos >= hold || performance.now() - holdT > 1200) { hold = pos; holdT = performance.now(); }
+    $('#pk').style.left = `calc(${hold * 100}% - 2px)`;
+    $('#pk').style.background = p > 0.98 ? 'var(--ko)' : '#fff';
+  }
+  requestAnimationFrame(meter);
+}
+
+/* ---------- Enregistrer ---------- */
+async function toggleRec() {
+  if (recd) return recd.stop();
+  if (!cur()) return toast('Choisis d\'abord un texte.');
+  if (!stream) { try { await openMic(localStorage.azkMic); } catch (e) { return toast('Micro inaccessible : autorise-le dans le navigateur.'); } }
+  ac?.resume();
+  player.pause();
+  const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported(t));
+  const r = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 128000 } : undefined), chunks = [];
+  r.ondataavailable = e => e.data.size && chunks.push(e.data);
+  r.onstop = async () => { clearTimeout(recTimer); recd = null; render(); await makeTake(await new Blob(chunks, { type: r.mimeType }).arrayBuffer()); };
+  r.start(); recd = r; take = null;
+  recTimer = setTimeout(() => recd === r && r.stop(), MAXSEC * 1000);
+  render();
+}
+
+/* ---------- Nettoyage : mono 24 kHz, silences coupés, volume harmonisé ---------- */
+async function processAudio(buf) {
+  const src = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(buf);
+  const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(src.duration * SR)), SR);
+  const b = off.createBufferSource(); b.buffer = src; b.connect(off.destination); b.start();
+  const raw = (await off.startRendering()).getChannelData(0);
+  let mean = 0; for (const x of raw) mean += x; mean /= raw.length || 1;
+  const W = Math.round(SR * 0.01), n = Math.floor(raw.length / W), rms = new Float32Array(n);
+  let rawPeak = 0, top = 0;
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = i * W; j < (i + 1) * W; j++) { const x = raw[j] - mean; s += x * x; rawPeak = Math.max(rawPeak, Math.abs(x)); } rms[i] = Math.sqrt(s / W); top = Math.max(top, rms[i]); }
+  const thr = Math.max(top * 0.08, 0.004);
+  const a = rms.findIndex(r => r > thr);
+  if (a < 0 || top < 0.003) throw new Error('Prise silencieuse : vérifie le micro choisi en haut.');
+  let z = n - 1; while (z > a && rms[z] <= thr) z--;
+  const s0 = Math.max(0, (a - 6) * W), s1 = Math.min(raw.length, (z + 13) * W);
+  let pk = 0, vs = 0, vn = 0;
+  for (let j = s0; j < s1; j++) { const x = raw[j] - mean; pk = Math.max(pk, Math.abs(x)); }
+  for (let i = a; i <= z; i++) if (rms[i] > thr) { vs += rms[i] * rms[i]; vn++; }
+  const vr = Math.sqrt(vs / Math.max(1, vn)), gain = Math.min(0.12 / vr, 0.89 / pk);
+  const lead = Math.round(SR * 0.08), tail = Math.round(SR * 0.12), len = s1 - s0, fade = Math.round(SR * 0.008);
+  const out = new Float32Array(lead + len + tail);
+  for (let j = 0; j < len; j++) { let x = (raw[s0 + j] - mean) * gain; if (j < fade) x *= j / fade; if (len - j < fade) x *= (len - j) / fade; out[lead + j] = x; }
+  const warn = rawPeak > 0.985 ? 'Saturation : éloigne-toi un peu du micro ou baisse son volume, puis refais la prise.'
+    : rawPeak < 0.03 ? 'Prise très faible : rapproche-toi du micro ou monte son volume (le son est remonté, mais le souffle aussi).'
+    : len / SR > 3 && !G[gi].free && G[gi].id !== 'words' ? 'Prise longue : vérifie qu\'il n\'y a qu\'une lettre.' : '';
+  return { raw, out, s0, s1, warn, dur: out.length / SR };
+}
+function wavBlob(f) {
+  const b = new ArrayBuffer(44 + f.length * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + f.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, f.length * 2, true);
+  for (let i = 0; i < f.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f[i])) * 0x7fff, true);
+  return new Blob([b], { type: 'audio/wav' });
+}
+async function makeTake(buf, auto = true) {
+  try {
+    const r = await processAudio(buf);
+    take = { ...r, wav: wavBlob(r.out) }; take.url = URL.createObjectURL(take.wav);
+    render(); if (auto) playTake();
+  } catch (e) { take = null; render(); toast(esc(e.message || 'Fichier illisible.')); }
+}
+function drawWave() {
+  const c = $('#wave'); if (!c) return;
+  const g = c.getContext('2d'), W = c.width, H = c.height; g.clearRect(0, 0, W, H);
+  if (!take) { g.fillStyle = '#b3a48766'; g.font = '28px system-ui'; g.textAlign = 'center'; g.fillText(recd ? 'Enregistrement…' : 'La prise s\'affichera ici', W / 2, H / 2 + 10); return; }
+  const r = take.raw, step = r.length / W;
+  g.fillStyle = '#e0b34a22'; g.fillRect(take.s0 / step, 0, (take.s1 - take.s0) / step, H);
+  for (let x = 0; x < W; x++) {
+    let p = 0; for (let j = Math.floor(x * step); j < Math.floor((x + 1) * step); j++) p = Math.max(p, Math.abs(r[j] || 0));
+    const inside = x * step >= take.s0 && x * step <= take.s1;
+    g.fillStyle = inside ? '#e0b34a' : '#5a4526'; const h = Math.max(1, p * H * 0.95); g.fillRect(x, (H - h) / 2, 1, h);
+  }
+  g.fillStyle = '#efe4cc'; g.font = '22px system-ui'; g.textAlign = 'right'; g.fillText(`gardé : ${take.dur.toFixed(2)} s`, W - 12, 28);
+}
+
+/* ---------- Écouter, garder, importer ---------- */
+function playCurrent() { const f = man['f|' + cur()?.t]; if (!f) return toast('Aucun audio pour ce texte.'); player.src = '/audio/' + f + '?t=' + Date.now(); player.play(); }
+function playTake() { if (!take) return; player.src = take.url; player.play(); }
+function discard() { take = null; render(); }
+async function send(text, wav) {
+  const r = await fetch('/api/save', { method: 'POST', headers: { 'X-Text': encodeURIComponent(text), 'Content-Type': 'audio/wav' }, body: wav });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Échec de l\'enregistrement.');
+  Object.assign(man, j.manifest); return j;
+}
+async function keep() {
+  if (!take || !cur()) return;
+  const t = cur().t;
+  try { const j = await send(t, take.wav); toast(`Gardé : <span class="km">${esc(t)}</span> → ${esc(j.file)}`); }
+  catch (e) { return toast(esc(e.message)); }
+  take = null;
+  const gs = groups(); G = gs;
+  if (!G[gi].free && ii < G[gi].items.length - 1) ii++;
+  render();
+}
+async function restore() {
+  const t = cur().t;
+  if (!confirm(`Supprimer ton enregistrement de « ${t} » et revenir à la voix de synthèse ?`)) return;
+  const r = await fetch('/api/restore', { method: 'POST', headers: { 'X-Text': encodeURIComponent(t) } }), j = await r.json();
+  if (!r.ok) return toast(esc(j.error));
+  for (const [k, f] of Object.entries(j.manifest)) if (f) man[k] = f; else delete man[k];
+  G = groups(); render(); toast('Voix de synthèse rétablie' + (man['f|' + t] ? '.' : ' au prochain lancement de gen_audio.py.'));
+}
+async function importFiles(files) {
+  files = [...files].filter(f => f.size); if (!files.length) return;
+  if (files.length === 1 && cur()) { player.pause(); return makeTake(await files[0].arrayBuffer()); }
+  const all = new Map(G.flatMap(g => g.items.map(x => [x.t, x])));
+  let ok = 0; const bad = [];
+  for (const f of files) {
+    const t = clean(f.name.replace(/\.[^.]+$/, ''));
+    if (!isKm(t)) { bad.push(f.name); continue; }
+    try { const r = await processAudio(await f.arrayBuffer()); await send(t, wavBlob(r.out)); ok++; if (!all.has(t) && !freeExtra.includes(t)) freeExtra.push(t); }
+    catch (e) { bad.push(`${f.name} (${e.message})`); }
+  }
+  G = groups(); take = null; render();
+  toast(`${ok} fichier(s) rangé(s).${bad.length ? `<br>Ignorés : ${bad.map(esc).join(', ')}` : ''}`, 6000);
+}
+
+/* ---------- Démarrage ---------- */
+async function boot() {
+  try {
+    info = await (await fetch('/api/info')).json();
+    [S, man] = await Promise.all([fetch('/data/script.json').then(r => r.json()), fetch('/audio/manifest.json').then(r => r.json())]);
+  } catch (e) {
+    document.body.innerHTML = '<div class="panel err"><h1>Enregistreur des lettres</h1><p>Cette page s\'ouvre avec le petit serveur du dépôt. Dans le dossier du dépôt, lance :</p><pre>python tools\\enregistreur.py</pre><p class="muted">La page s\'ouvrira toute seule dans le navigateur.</p></div>';
+    return;
+  }
+  $('#codec').textContent = info.ffmpeg ? 'MP3 (ffmpeg)' : 'WAV (sans ffmpeg)';
+  $('#codec').className = 'pill ' + (info.ffmpeg ? 'ok' : 'warn');
+  $('#codec').title = info.ffmpeg ? '' : 'Pour des MP3 plus légers : winget install Gyan.FFmpeg, puis relance le script.';
+  G = groups(); render(); meter();
+  try { await openMic(localStorage.azkMic); } catch (e) { try { await openMic(); } catch (e2) { toast('Micro inaccessible : autorise-le dans le navigateur, ou importe des fichiers.', 6000); } }
+  $('#mic').onchange = e => openMic(e.target.value).catch(() => toast('Ce micro ne répond pas.'));
+  $('#nr').onchange = () => openMic($('#mic').value).catch(() => {});
+  $('#file').onchange = e => { importFiles(e.target.files); e.target.value = ''; };
+  document.addEventListener('pointerdown', () => ac?.resume());
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,select,textarea')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggleRec(); }
+    else if (e.key === 'Enter') { e.preventDefault(); keep(); }
+    else if (e.key === 'r' || e.key === 'R') playTake();
+    else if (e.key === 'p' || e.key === 'P') playCurrent();
+    else if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowLeft') move(-1);
+    else if (e.key === 'Escape') discard();
+  });
+  document.addEventListener('keyup', e => { if (e.code === 'Space' && !e.target.matches('input,textarea')) e.preventDefault(); });
+  addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('dragging'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
+  addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('dragging'); importFiles(e.dataTransfer.files); });
+}
+boot();
+</script>
+</body>
+</html>
