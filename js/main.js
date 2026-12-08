@@ -3,7 +3,7 @@ import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, pre
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
-import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted } from './script.js';
+import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead } from './script.js';
 import { icon, banner } from './icons.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
@@ -103,10 +103,10 @@ function studioSets() {
   return {
     cons: { label: 'Consonnes', hint: 'Enregistre chaque consonne telle qu\'on la nomme : ក « kâ », គ « kô ».',
       rows: D.script.consonants.map(([l, s, tr]) => ({ k: l, tr, sub: `série ${s}` })) },
-    va: { label: 'Voyelles · a', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè », កើ « kaeu »…',
-      rows: V.map(([v, x]) => ({ k: x[2], tr: 'k' + x[0], v })) },
-    vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »…',
-      rows: V.map(([v, x]) => ({ k: x[3], tr: 'k' + x[1], v })) },
+    va: { label: 'Voyelles · a', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè », កើ « kaeu »… (◌េះ, qui ne s\'écrit pas avec ក, avec ច : ចេះ « chéh »)',
+      rows: V.map(([v, x]) => ({ k: x[2], tr: sylRead(x[2]), v })) },
+    vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »… (◌េះ avec ជ : ជេះ « chih »)',
+      rows: V.map(([v, x]) => ({ k: x[3], tr: sylRead(x[3]), v })) },
     ind: { label: 'Indépendantes', hint: 'Les mots des voyelles indépendantes, puis les lettres seules. Certains, comme ឮ « lue » ou ឬ « rue », s\'écrivent avec la seule voyelle : la synthèse les prononce mal.',
       rows: [...D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })), ...D.script.independent.filter(x => x[0] !== x[4]).map(x => ({ k: x[4], tr: x[5], sub: 'la lettre seule (panneau de l\'alphabet)' }))] }
   };
@@ -913,9 +913,9 @@ function openAlphabet(c, { current = [], focus = [] } = {}) {
           + (w ? wordLine(w[0], w[3], w[1], w[2], L.ci.initial ? 'Comme dans' : 'On la trouve dans') : '');
       } else if (L.kind === 'v') {
         const x = L.v;
-        h = `<div class="row"><span class="abbig km">${esc(L.k)}</span><div class="grow"><b>Voyelle</b> · « ${esc(x[0])} » en série a, « ${esc(x[1])} » en série o${tag}</div></div>
-          <div class="row abw">${spk(x[2])}<span class="km">${esc(x[2])}</span><span class="small muted">${esc('k' + x[0])}</span><span class="grow"></span>${spk(x[3])}<span class="km">${esc(x[3])}</span><span class="small muted">${esc('k' + x[1])}</span></div>
-          ${wordLine(x[4], x[7], x[5], x[6], 'Comme dans')}`;
+        h = `<div class="row"><span class="abbig km">${esc(L.k)}</span><div class="grow"><b>Voyelle</b> · ${x[0] === x[1] ? `« ${esc(x[0])} » dans les deux séries` : `« ${esc(x[0])} » en série a, « ${esc(x[1])} » en série o`}${tag}${x[2][0] !== 'ក' ? `<div class="small muted">Ne s'écrit pas avec ក ni គ : ici avec ${esc(x[2][0])} et ${esc(x[3][0])}.</div>` : ''}</div></div>
+          <div class="row abw">${spk(x[2])}<span class="km">${esc(x[2])}</span><span class="small muted">${esc(sylRead(x[2]))}</span><span class="grow"></span>${spk(x[3])}<span class="km">${esc(x[3])}</span><span class="small muted">${esc(sylRead(x[3]))}</span></div>
+          ${x[4] ? wordLine(x[4], x[7], x[5], x[6], 'Comme dans') : ''}`;
       } else {
         const x = L.ind;
         h = `<div class="row"><span class="abbig km">${esc(l)}</span><div class="grow"><b>Voyelle indépendante</b>${tag}<div class="small muted">Elle s'écrit seule, sans consonne.</div></div>${spk(l)}</div>

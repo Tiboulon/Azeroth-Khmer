@@ -46,7 +46,7 @@ const RWORD = l => WORD(l) || D.script.rareWord?.[l];               // mot exemp
 // Règle de la zone : toute lettre proposée dans une question a été entendue et mise en situation au début de la leçon.
 // Les cartes de groupe montrent tout le groupe d'un coup : chaque tuile se touche pour l'entendre.
 const consTile = l => { const w = RWORD(l); return { k: l, tr: trL(l), say: l, cls: serL(l), sub: w ? `${w[2]} ${w[0]}` : '', subSay: w?.[0] || '', subTr: w?.[3] || '', subFr: w?.[1] || '' }; };
-const vowTile = v => { const x = D.script.vowelInfo[v]; return { k: dot(v), tr: x[0] === x[1] ? x[0] : `${x[0]} · ${x[1]}`, say: x[2], chips: [x[2], x[3]], sub: `${x[6]} ${x[4]}`, subSay: x[4], subTr: x[7], subFr: x[5] }; };
+const vowTile = v => { const x = D.script.vowelInfo[v]; return { k: dot(v), tr: x[0] === x[1] ? x[0] : `${x[0]} · ${x[1]}`, say: x[2], chips: [x[2], x[3]], sub: x[4] ? `${x[6]} ${x[4]}` : '', subSay: x[4] || '', subTr: x[7] || '', subFr: x[5] || '' }; };
 const groupCard = (tiles, title, note) => ({ t: 'card', group: tiles, title, note });
 
 /* ---------- Consonnes ---------- */
@@ -110,17 +110,43 @@ function consonantLesson(chId, lessonId, set, withCards = true) {
 }
 
 /* ---------- Voyelles ---------- */
+// Une syllabe de démonstration se lit « attaque de sa consonne + voyelle » : កា → ka, ចេះ → chéh.
+// La plupart des voyelles se montrent avec ក (série a) et គ (série o) ; ◌េះ, qui ne s'écrit pas avec elles, avec ច et ជ.
+const onsetOf = s => trL(s[0]).replace(/[âô]$/, '');
+export function sylRead(s) {
+  for (const x of Object.values(D.script.vowelInfo)) { if (x[2] === s) return onsetOf(s) + x[0]; if (x[3] === s) return onsetOf(s) + x[1]; }
+  return '';
+}
+const SIMPLE = /^[\u1780-\u17a2][\u17b6-\u17c8]+$/;
+// Syllabes simples déjà présentées (syllabes de démonstration et mots d'une syllabe), avec leur lecture
+function sylPool(vs) {
+  const V = D.script.vowelInfo, out = new Map();
+  vs.forEach(x => { const X = V[x]; out.set(X[2], sylRead(X[2])); out.set(X[3], sylRead(X[3])); if (X[4] && SIMPLE.test(X[4]) && !out.has(X[4])) out.set(X[4], X[7]); });
+  return out;
+}
+// Deux syllabes à confondre avec `syl` : même consonne d'attaque (sinon la réponse se devine), lectures toutes différentes
+function earChoices(syl, ser, near, vs) {
+  const V = D.script.vowelInfo, on = onsetOf(syl), reads = new Set([sylRead(syl)]), got = [];
+  const add = (x, r) => { if (got.length < 2 && x !== syl && onsetOf(x) === on && !reads.has(r)) { got.push([x, r]); reads.add(r); } };
+  near.forEach(v => add(V[v][ser], sylRead(V[v][ser])));
+  shuffle([...sylPool(vs)]).forEach(([x, r]) => add(x, r));
+  return got.length === 2 ? got : null;
+}
 function vowelLesson(lessonId, set, withCards = true) {
   const V = D.script.vowelInfo;
   const extra = shuffle(learnedBefore(['ch3'], lessonId)).slice(0, 2);
   const all = [...set, ...extra];                     // seules les voyelles présentées servent de distracteurs
-  const cards = !withCards ? [] : [groupCard(set.map(vowTile), `Les ${set.length} voyelles de cette leçon`, 'Touche chaque voyelle pour l\'entendre avec ក (série a) et avec គ (série o).'), ...set.map(v => {
+  const alt = set.filter(v => V[v][2][0] !== 'ក');
+  const cards = !withCards ? [] : [groupCard(set.map(vowTile), `Les ${set.length} voyelles de cette leçon`, `Touche chaque voyelle pour l'entendre avec ក (série a) et avec គ (série o)${alt.length ? ` ; ${alt.map(dot).join(', ')} avec ${V[alt[0]][2][0]} et ${V[alt[0]][3][0]}` : ''}.`), ...set.map(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
-    return { t: 'card', big: dot(v), bigTr: `${ta} · ${to}`, title: 'Voyelle : série a · série o',
-      lines: [{ km: sa, tr: 'k' + ta, fr: 'avec ក (série a)' }, { km: so, tr: 'k' + to, fr: 'avec គ (série o)' }, { km: w, tr: wtr, fr, emo }],
-      note: `Avec une consonne de la série a, ${dot(v)} se lit « ${ta} » ; avec une consonne de la série o, « ${to} ».` };
+    return { t: 'card', big: dot(v), bigTr: `${ta} · ${to}`, say: sa, title: 'Voyelle : série a · série o',
+      lines: [{ km: sa, tr: sylRead(sa), fr: `avec ${sa[0]} (série a)` }, { km: so, tr: sylRead(so), fr: `avec ${so[0]} (série o)` }, ...(w && w !== sa && w !== so ? [{ km: w, tr: wtr, fr, emo }] : [])],
+      note: (ta === to ? `${dot(v)} se lit « ${ta} » dans les deux séries.` : `Avec une consonne de la série a, ${dot(v)} se lit « ${ta} » ; avec une consonne de la série o, « ${to} ».`)
+        + (w && (w === sa || w === so) ? ` ${w} veut d'ailleurs dire « ${fr} » ${emo}.` : '')
+        + (sa[0] !== 'ក' ? ` Elle ne s'écrit pas avec ក ni គ : on la montre avec ${sa[0]} et ${so[0]}.` : '') };
   }), ...(extra.length ? [groupCard(extra.map(vowTile), 'Rappel : voyelles déjà vues', 'Elles reviennent dans les exercices de cette leçon. Touche-les pour les réentendre.')] : [])];
   const ex = [];
+  const earItem = (syl, ch) => { const opts = shuffle([syl, ...ch.map(c => c[0])]); return { t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries([[syl, sylRead(syl)], ...ch]) }; };
   set.forEach(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
     // distracteurs qui ne se lisent pareil dans aucune des deux séries (ex. ◌ិះ et ◌េះ : « ih » toutes deux en série o)
@@ -128,24 +154,20 @@ function vowelLesson(lessonId, set, withCards = true) {
     if (cand.length < 2) cand = all.filter(x => x !== v && V[x][0] !== ta && V[x][1] !== to);
     if (cand.length < 2) cand = Object.keys(V).filter(x => x !== v && V[x][0] !== ta && V[x][1] !== to);
     const near = others(cand, [v], 2);
-    const kinds = shuffle(['ear', 'read', 'word', 'series']).slice(0, 2);
+    const ser = Math.random() < 0.5 ? 2 : 3, syl = V[v][ser], ear = earChoices(syl, ser, near, all);
+    const kinds = shuffle(['ear', 'read', 'word', 'series'].filter(k => (k !== 'word' || w) && (k !== 'ear' || ear))).slice(0, 2);
     kinds.forEach(k => {
-      if (k === 'ear') { const syl = pick([sa, so]); const opts = shuffle([syl, ...near.map(x => syl === sa ? V[x][2] : V[x][3])]); ex.push({ t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries(opts.map(o => [o, sylTr(o)])) }); }
-      if (k === 'read') { const syl = pick([sa, so]); const good = sylTr(syl); const opts = [...new Set([good, ...near.map(x => syl === sa ? 'k' + V[x][0] : 'k' + V[x][1]), syl === sa ? 'k' + to : 'k' + ta])].slice(0, 3); ex.push({ t: 'c', big: syl, q: 'Comment se lit cette syllabe ?', opts: shuffle(opts), a: good }); }
-      if (k === 'word') { const ws = [[w, fr, emo, wtr], ...shuffle(all.filter(x => x !== v && !V[x][4].includes(v))).slice(0, 2).map(x => V[x].slice(4))]; const uniq = ws.filter((x, i) => ws.findIndex(y => y[0] === x[0]) === i); ex.push({ t: 'c', q: `Quel mot contient la voyelle ${dot(v)} ?`, opts: shuffle(uniq.map(x => x[0])), a: w, tr: Object.fromEntries(uniq.map(x => [x[0], x[3]])), label: Object.fromEntries(uniq.map(x => [x[0], `${x[2]} ${x[1]}`])), optSay: true }); }
-      if (k === 'series') { if (ta !== to) ex.push({ t: 'c', big: dot(v), q: `Après une consonne de la série o (comme គ), cette voyelle se lit…`, opts: shuffle([`« ${to} »`, `« ${ta} »`, `« ${V[near[0]][1]} »`].filter((x, i, a) => a.indexOf(x) === i)), a: `« ${to} »` }); else ex.push({ t: 'c', big: dot(v), q: 'Cette voyelle se lit…', opts: shuffle([`« ${ta} »`, `« ${V[near[0]][0]} »`, `« ${V[near[1]][0]} »`].filter((x, i, a) => a.indexOf(x) === i)), a: `« ${ta} »` }); }
+      if (k === 'ear') ex.push(earItem(syl, ear));
+      if (k === 'read') { const on = onsetOf(syl), good = sylRead(syl); const opts = [...new Set([good, ...near.map(x => on + (ser === 2 ? V[x][0] : V[x][1])), on + (ser === 2 ? to : ta)])].slice(0, 3); ex.push({ t: 'c', big: syl, q: 'Comment se lit cette syllabe ?', opts: shuffle(opts), a: good }); }
+      if (k === 'word') { const ws = [[w, fr, emo, wtr], ...shuffle(all.filter(x => x !== v && V[x][4] && !V[x][4].includes(v))).slice(0, 2).map(x => V[x].slice(4))]; const uniq = ws.filter((x, i) => ws.findIndex(y => y[0] === x[0]) === i); ex.push({ t: 'c', q: `Quel mot contient la voyelle ${dot(v)} ?`, opts: shuffle(uniq.map(x => x[0])), a: w, tr: Object.fromEntries(uniq.map(x => [x[0], x[3]])), label: Object.fromEntries(uniq.map(x => [x[0], `${x[2]} ${x[1]}`])), optSay: true }); }
+      if (k === 'series') { if (ta !== to) ex.push({ t: 'c', big: dot(v), q: `Après une consonne de la série o (comme ${so[0]}), cette voyelle se lit…`, opts: shuffle([`« ${to} »`, `« ${ta} »`, `« ${V[near[0]][1]} »`].filter((x, i, a) => a.indexOf(x) === i)), a: `« ${to} »` }); else ex.push({ t: 'c', big: dot(v), q: 'Cette voyelle se lit…', opts: shuffle([`« ${ta} »`, `« ${V[near[0]][0]} »`, `« ${V[near[1]][0]} »`].filter((x, i, a) => a.indexOf(x) === i)), a: `« ${ta} »` }); }
     });
   });
-  const ps = shuffle(set).slice(0, 4).map(v => [V[v][2], 'k' + V[v][0]]);
+  const ps = shuffle(set).slice(0, 4).map(v => [V[v][2], sylRead(V[v][2])]);
   ex.push({ t: 'p', pairs: ps, hideOptTr: true });
   // révision des voyelles du rappel
-  extra.forEach(v => { const x = V[v], syl = pick([x[2], x[3]]), d = others(set.filter(y => V[y][0] !== x[0] && V[y][1] !== x[1]), [v], 2); if (d.length < 2) return; const opts = shuffle([syl, ...d.map(y => syl === x[2] ? V[y][2] : V[y][3])]); ex.push({ t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries(opts.map(o => [o, sylTr(o)])) }); });
+  extra.forEach(v => { const x = V[v], ser = Math.random() < 0.5 ? 2 : 3, near = others(set.filter(y => V[y][0] !== x[0] && V[y][1] !== x[1]), [v], 2), ch = earChoices(x[ser], ser, near, all); if (ch) ex.push(earItem(x[ser], ch)); });
   return [...cards, ...shuffle(ex)];
-}
-function sylTr(s) {
-  const V = D.script.vowelInfo;
-  for (const [v, x] of Object.entries(V)) { if (x[2] === s) return 'k' + x[0]; if (x[3] === s) return 'k' + x[1]; }
-  return '';
 }
 
 /* ---------- Signes ---------- */
