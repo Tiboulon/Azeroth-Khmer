@@ -13,7 +13,7 @@
     ["ខាងឆ្វេង", "à gauche"], ["ខាងស្ដាំ", "à droite"], ["ខាងមុខ", "devant"], ["ខាងក្រោយ", "derrière"], ["ក្បែរ", "à côté de"], ["ទល់មុខ", "en face de"], ["ចន្លោះ", "entre"], ["បត់", "tourner"], ["ទៅត្រង់", "aller tout droit"], ["ឈប់", "s'arrêter"], ["ភ្លើងស្តុប", "feu de circulation"], ["រួច", "puis, ensuite"],
     ["ជិះ", "monter (dans un véhicule), aller en…"], ["កង់", "vélo"], ["ម៉ូតូ", "moto"], ["ឡាន", "voiture"], ["តុកតុក", "tuk-tuk"], ["ឡានក្រុង", "bus"], ["យន្តហោះ", "avion"], ["ដើរ", "marcher"], ["ជិត", "près"], ["ឆ្ងាយ", "loin"], ["ពីទីនេះ", "d'ici"],
     ["រាល់ថ្ងៃ", "tous les jours"], ["រាល់ព្រឹក", "tous les matins"], ["ញឹកញាប់", "souvent"], ["ជួនកាល", "parfois"], ["ម្ដងម្កាល", "de temps en temps"], ["កម្រ", "rarement"], ["មិនដែល", "jamais"], ["ជាធម្មតា", "d'habitude"],
-    ["រយ", "cent"], ["លាន", "million"], ["ម៉ែត្រ", "mètre"], ["គីឡូម៉ែត្រ", "kilomètre"], ["ប្រហែល", "environ"], ["មែនទេ?", "c'est bien ça ?"]
+    ["មួយរយ", "cent (១០០)"], ["មួយលាន", "un million (១ ០០០ ០០០)"], ["ម៉ែត្រ", "mètre"], ["គីឡូម៉ែត្រ", "kilomètre"], ["ប្រហែល", "environ"], ["មែនទេ?", "c'est bien ça ?"]
   ],
   "quests": [
     {
@@ -171,7 +171,7 @@
       "giver": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" },
       "story": "La banque compte les pièces par milliers et les distances se mesurent en kilomètres. Apprends les grands nombres : ils servent au marché comme sur la route.",
       "items": [
-        { "t": "p", "pairs": [["រយ", "cent"], ["ពាន់", "mille"], ["ម៉ឺន", "dix mille"], ["សែន", "cent mille"], ["លាន", "million"]] },
+        { "t": "p", "pairs": [["មួយរយ", "cent"], ["មួយពាន់", "mille"], ["មួយម៉ឺន", "dix mille"], ["មួយសែន", "cent mille"], ["មួយលាន", "un million"]] },
         { "t": "l", "say": "ពីររយ", "q": "Quel nombre ?", "opts": ["200", "2 000", "20"], "a": "200" },
         { "t": "l", "say": "បីពាន់ប្រាំរយ", "q": "Quel nombre ?", "opts": ["3 500", "3 050", "35 000"], "a": "3 500" },
         { "t": "c", "q": "1 000 000", "opts": ["មួយលាន", "មួយសែន", "មួយម៉ឺន"], "a": "មួយលាន" },
@@ -180,7 +180,7 @@
         { "t": "dlg", "npc": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" }, "v": "f", "line": "ពីទីនេះទៅផ្សារ ឆ្ងាយទេ?", "fr": "D'ici au marché, c'est loin ?", "opts": ["អត់ឆ្ងាយទេ ប្រហែលប្រាំរយម៉ែត្រ", "ខ្ញុំជិះកង់", "ពីរដុល្លារ"], "a": "អត់ឆ្ងាយទេ ប្រហែលប្រាំរយម៉ែត្រ" },
         { "t": "g", "q": "ពីទីនេះទៅសៀមរាប ប្រហែលបី___គីឡូម៉ែត្រ", "fr": "D'ici à Siem Reap, il y a environ 300 km.", "opts": ["រយ", "ពាន់", "លាន"], "a": "រយ" },
         { "t": "o", "fr": "Environ deux mille personnes", "words": ["ប្រហែល", "ពីរ", "ពាន់", "នាក់"] },
-        { "t": "t", "q": "Écris « million » en khmer.", "a": ["លាន"] },
+        { "t": "t", "q": "Écris « un million » en khmer.", "a": ["មួយលាន", "លាន"] },
         { "t": "d", "say": "មួយលាន" }
       ],
       "exam": [
