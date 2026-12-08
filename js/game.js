@@ -98,6 +98,7 @@ export function money(cp) {
 export function item(k) { return D.items[k]; }
 export function giveItem(c, k, equip = false, noEquip = false) {
   const it = item(k); if (!it) return;
+  if (!equip && !c.inv.includes(k)) { c.fresh = c.fresh || []; if (!c.fresh.includes(k)) c.fresh.push(k); } // butin neuf : pastille sur le Sac
   c.inv.push(k);
   if (noEquip) return;
   const cur = c.eq[it.slot];

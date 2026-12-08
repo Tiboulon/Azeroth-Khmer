@@ -209,3 +209,27 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 .lexctl{gap:8px}.lexi{cursor:pointer}
 .lex-notr .lexi:not(.peek) .tr,.lex-nofr .lexi:not(.peek) .lfr{filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none}
 .lexi .tr,.lexi .lfr{transition:filter .15s}
+/* ---- v0.16 : onglet Bastion, pastilles, Continuer ---- */
+.tabs button{position:relative}
+.tbadge{position:absolute;top:0;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d8402f;color:#fff;font:700 11px/18px system-ui,sans-serif;box-shadow:0 0 0 2px #0d0a07}
+.tbadge.dot{min-width:10px;width:10px;height:10px;padding:0;top:3px;left:calc(50% + 10px)}
+.tokchip{display:inline-flex;align-items:center;gap:4px;margin-right:10px;padding:2px 9px;border-radius:99px;border:1px solid #6b5520;background:#2a2008;color:#ffd24a;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.card .go{font-size:1.4rem;color:var(--gold);padding-left:4px}.card .go.small{font-size:.8rem;font-weight:700}
+.card.next{border-color:var(--gold);background:linear-gradient(180deg,#3a2a0c,#1c1406)}
+.card.next b{color:var(--gold);font-size:1.05rem}
+.card.folded{border-style:dashed;background:rgba(16,12,8,.55)}
+.card.udone .ut{color:#cbbf9f}
+.newtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;background:#3b6d11;color:#eaf3de;font-size:.7rem;font-weight:700;vertical-align:2px}
+.potbuy{order:-1;margin-right:auto}
+/* Bastion : couleurs de faction, pour le distinguer du parcours d'apprentissage (parchemin et or) */
+.btab{--fc:#3d6bb3;--fcd:#16284a;--fcl:#8fb2ff}
+[data-f=H] .btab{--fc:#b33a2a;--fcd:#3d120c;--fcl:#ff9a85}
+.bban{margin:0 0 10px;padding:14px;border-radius:12px;border:1px solid var(--fc);background:linear-gradient(135deg,var(--fcd),#0d0a07 85%);color:#f2ead8}
+.bban h2{margin:0;color:#fff3d6;font-size:1.15rem;line-height:1.2}.bban .small{color:var(--fcl)}
+.bban.off{filter:saturate(.35)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;border:1px solid var(--line);background:#0d0a07}
+.seg button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:.84rem;font-weight:700;white-space:nowrap;cursor:pointer;padding:0 4px}
+.seg button.on{background:var(--fc);color:#fff}
+.btab .card,.btab .btile{border-color:color-mix(in srgb,var(--fc) 55%,#3a2d1b)}
+.btab h3{color:var(--fcl)}
+.shopbtn{align-self:center;flex:none;white-space:nowrap;min-width:64px}
