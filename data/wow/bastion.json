@@ -1,10 +1,11 @@
 {
  "_note": "Bastion : récompenses cosmétiques et outils de révision. Les matériaux ne s'obtiennent qu'en apprenant. Aucun bâtiment ne donne de puissance en combat.",
- "unlockLevel": 8,
+ "unlockLevel": 10,
+ "free": { "hall": 1, "barracks": 1 },
  "name": { "A": "Bastion de la Colline des Sentinelles", "H": "Bastion de la Croisée" },
  "story": {
-  "A": "Gryan Stoutmantle te confie les ruines d'un avant-poste au pied de la Colline des Sentinelles. La Milice populaire n'a ni bras ni argent : à toi de le relever, pierre après pierre, avec ce que tes aventures te rapportent.",
-  "H": "Thork, le chef de la Croisée, t'offre un campement abandonné aux portes des Tarides. Les centaures l'ont pillé il y a longtemps. À toi de le relever, pieu après pieu, avec ce que tes aventures te rapportent."
+  "A": "Gryan Stoutmantle te confie les ruines d'un avant-poste au pied de la Colline des Sentinelles. La Milice populaire y a relevé l'Hôtel de garnison et la Caserne pour que tu recrutes ton escouade avant ton premier Goulet. Le reste est à toi : relève-le pierre après pierre, avec ce que tes aventures te rapportent.",
+  "H": "Thork, le chef de la Croisée, t'offre un campement abandonné aux portes des Tarides, pillé jadis par les centaures. Ses grunts ont redressé la Grande hutte et la Caserne pour que tu recrutes ton escouade avant ton premier Goulet. Le reste est à toi : relève-le pieu après pieu, avec ce que tes aventures te rapportent."
  },
  "materials": {
   "wood": { "name": "Bois", "icon": "wood", "color": "#c08a4a", "how": "quêtes (3 la première fois, 1 en rejouant avec 2 étoiles)" },
@@ -16,56 +17,56 @@
   [0, "Avant-poste en ruine"], [4, "Avant-poste"], [10, "Bastion"], [18, "Forteresse"], [27, "Citadelle"]
  ],
  "buildings": [
-  { "id": "hall", "name": { "A": "Hôtel de garnison", "H": "Grande hutte" }, "icon": "hall", "feature": "hall",
+  { "id": "hall", "lvl": 10, "name": { "A": "Hôtel de garnison", "H": "Grande hutte" }, "icon": "hall", "feature": "hall",
     "desc": "Le cœur du Bastion. Sans lui, rien d'autre ne se construit.",
     "levels": [
      { "cost": { "wood": 6, "copper": 500 }, "look": { "A": "Une palissade et une tour de guet coiffée du lion de Hurlevent.", "H": "Une hutte de rondins et un mât où flotte l'étendard de la Horde." } },
      { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des murs de pierre, une salle du conseil et des bannières bleu et or.", "H": "Une grande hutte de peaux tendues, des crânes de kodo au fronton." } },
      { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Un donjon crénelé dont le phare brille jusqu'à la mer.", "H": "Une forteresse de pieux et de fer noir, gardée par deux braseros géants." } }
     ] },
-  { "id": "inn", "name": { "A": "Auberge", "H": "Taverne" }, "icon": "inn", "feature": "inn", "req": "hall",
-    "desc": "Les voyageurs y parlent khmer. Écoute les conversations des quêtes déjà terminées.",
-    "levels": [
-     { "cost": { "wood": 6, "copper": 500 }, "look": { "A": "Quelques tables, un tonneau et une cheminée.", "H": "Un feu de camp, des troncs pour s'asseoir et une marmite." } },
-     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Un étage de chambres et un barde dans un coin.", "H": "Des peaux sur le sol et un tambour de guerre près du feu." } },
-     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Toujours pleine : on y vient de tout Azeroth.", "H": "La taverne la plus bruyante des Tarides." } }
-    ] },
-  { "id": "library", "name": { "A": "Bibliothèque", "H": "Tente des anciens" }, "icon": "library", "feature": "library", "req": "hall",
-    "desc": "Tout le vocabulaire des unités ouvertes, réuni en un seul lexique, avec recherche et audio.",
-    "levels": [
-     { "cost": { "wood": 6, "copper": 500 }, "look": { "A": "Une étagère et un pupitre.", "H": "Des tablettes de bois gravées." } },
-     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des rayonnages jusqu'au plafond et un scribe.", "H": "Des totems couverts de runes et un vieux chaman." } },
-     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une coupole de verre et des cartes de tout Azeroth.", "H": "Les récits de tous les clans, peints sur des peaux." } }
-    ] },
-  { "id": "trophies", "name": { "A": "Salle des trophées", "H": "Mât des trophées" }, "icon": "trophyhall", "feature": "trophies", "req": "hall",
-    "desc": "Chaque élite et chaque boss vaincu y laisse un souvenir.",
-    "levels": [
-     { "cost": { "wood": 6, "stone": 2, "copper": 500 }, "look": { "A": "Quelques armes accrochées au mur.", "H": "Un poteau couvert de griffes et de dents." } },
-     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des vitrines et des têtes de monstres empaillées.", "H": "Les crânes de tes ennemis, alignés sur des piques." } },
-     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une galerie entière, et un barde qui chante tes exploits.", "H": "Un cercle de piques où les grunts viennent se recueillir." } }
-    ] },
-  { "id": "barracks", "name": { "A": "Caserne", "H": "Caserne" }, "icon": "barracks", "feature": "barracks", "req": "hall",
+  { "id": "barracks", "lvl": 10, "name": { "A": "Caserne", "H": "Caserne" }, "icon": "barracks", "feature": "barracks", "req": "hall",
     "desc": "Recrute des compagnons, constitue ton escouade de champ de bataille et équipe-la avec les objets que ton héros ne porte pas. Chaque niveau accueille plus de recrues.",
     "levels": [
      { "cost": { "wood": 6, "iron": 2, "copper": 500 }, "look": { "A": "Une tente et un mannequin d'entraînement.", "H": "Une arène de terre battue." } },
      { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des dortoirs et un râtelier d'armes.", "H": "Des baraques de rondins et un maître d'armes." } },
      { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une cour d'honneur où défilent tes soldats.", "H": "Une arène où les guerriers se battent pour ton nom." } }
     ] },
-  { "id": "stable", "name": { "A": "Écurie", "H": "Chenil" }, "icon": { "A": "stable", "H": "wolf" }, "feature": "stable", "req": "hall",
+  { "id": "library", "lvl": 12, "name": { "A": "Bibliothèque", "H": "Tente des anciens" }, "icon": "library", "feature": "library", "req": "hall",
+    "desc": "Tout le vocabulaire des unités ouvertes, réuni en un seul lexique, avec recherche et audio.",
+    "levels": [
+     { "cost": { "wood": 6, "copper": 500 }, "look": { "A": "Une étagère et un pupitre.", "H": "Des tablettes de bois gravées." } },
+     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des rayonnages jusqu'au plafond et un scribe.", "H": "Des totems couverts de runes et un vieux chaman." } },
+     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une coupole de verre et des cartes de tout Azeroth.", "H": "Les récits de tous les clans, peints sur des peaux." } }
+    ] },
+  { "id": "inn", "lvl": 14, "name": { "A": "Auberge", "H": "Taverne" }, "icon": "inn", "feature": "inn", "req": "hall",
+    "desc": "Les voyageurs y parlent khmer. Écoute les conversations des quêtes déjà terminées.",
+    "levels": [
+     { "cost": { "wood": 6, "copper": 500 }, "look": { "A": "Quelques tables, un tonneau et une cheminée.", "H": "Un feu de camp, des troncs pour s'asseoir et une marmite." } },
+     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Un étage de chambres et un barde dans un coin.", "H": "Des peaux sur le sol et un tambour de guerre près du feu." } },
+     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Toujours pleine : on y vient de tout Azeroth.", "H": "La taverne la plus bruyante des Tarides." } }
+    ] },
+  { "id": "trophies", "lvl": 16, "name": { "A": "Salle des trophées", "H": "Mât des trophées" }, "icon": "trophyhall", "feature": "trophies", "req": "hall",
+    "desc": "Chaque élite et chaque boss vaincu y laisse un souvenir.",
+    "levels": [
+     { "cost": { "wood": 6, "stone": 2, "copper": 500 }, "look": { "A": "Quelques armes accrochées au mur.", "H": "Un poteau couvert de griffes et de dents." } },
+     { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des vitrines et des têtes de monstres empaillées.", "H": "Les crânes de tes ennemis, alignés sur des piques." } },
+     { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Une galerie entière, et un barde qui chante tes exploits.", "H": "Un cercle de piques où les grunts viennent se recueillir." } }
+    ] },
+  { "id": "stable", "lvl": 18, "name": { "A": "Écurie", "H": "Chenil" }, "icon": { "A": "stable", "H": "wolf" }, "feature": "stable", "req": "hall",
     "desc": "Tes montures. Choisis celle qui t'accompagne : elle apparaît sur ta fiche de héros.",
     "levels": [
      { "cost": { "wood": 8, "copper": 1000 }, "look": { "A": "Un enclos et un cheval bai.", "H": "Un enclos et un loup gris." } },
      { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Des stalles pour six chevaux.", "H": "Une tanière pour toute une meute." } },
      { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "Des écuries dignes d'un seigneur.", "H": "Le chenil le plus redouté de Kalimdor." } }
     ] },
-  { "id": "forge", "name": { "A": "Forge", "H": "Forge" }, "icon": "anvil", "feature": "soon", "req": "hall",
+  { "id": "forge", "lvl": 20, "name": { "A": "Forge", "H": "Forge" }, "icon": "anvil", "feature": "soon", "req": "hall",
     "desc": "Bientôt : les métiers de Forge et de Minage.",
     "levels": [
      { "cost": { "wood": 6, "iron": 3, "copper": 1000 }, "look": { "A": "Une enclume et un soufflet.", "H": "Une enclume posée sur un tronc." } },
      { "cost": { "wood": 14, "stone": 4, "iron": 4, "scroll": 3, "copper": 3000 }, "look": { "A": "Un haut fourneau qui fume jour et nuit.", "H": "Un foyer de pierre noire." } },
      { "cost": { "wood": 22, "stone": 8, "iron": 10, "scroll": 6, "copper": 10000 }, "look": { "A": "La forge d'un maître nain.", "H": "La forge d'un maître de guerre." } }
     ] },
-  { "id": "garden", "name": { "A": "Jardin d'herbes", "H": "Carré d'herbes" }, "icon": "garden", "feature": "soon", "req": "hall",
+  { "id": "garden", "lvl": 20, "name": { "A": "Jardin d'herbes", "H": "Carré d'herbes" }, "icon": "garden", "feature": "soon", "req": "hall",
     "desc": "Bientôt : les métiers d'Herboristerie et d'Alchimie.",
     "levels": [
      { "cost": { "wood": 6, "copper": 1000 }, "look": { "A": "Quelques plants de feuillargent.", "H": "Un carré de terre et des pousses de pacifique." } },

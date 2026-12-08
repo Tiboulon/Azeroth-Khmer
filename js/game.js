@@ -45,6 +45,7 @@ export function migrate(c) {
       iron: 2 * n(k => !k.endsWith('.elite')), scroll: 2 * Object.values(c.script || {}).filter(v => v > 0).length };
   }
   c.bastion = c.bastion || {};
+  grantFree(c);
   c.recruits = c.recruits || []; c.party = c.party || []; c.board = c.board || null;
   // insignes de vaillance : les anciens personnages reçoivent ceux de leurs exploits passés
   if (c.insignia == null) c.insignia = Object.keys(c.kills || {}).length + Object.values(c.stars || {}).filter(v => v >= 3).length;
@@ -251,7 +252,27 @@ export function giveMats(c, m) {
 export const bLevel = (c, id) => c.bastion[id] || 0;
 export const bastionLevel = c => Object.values(c.bastion).reduce((a, v) => a + v, 0);
 export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return t; }
-export const bastionOpen = c => !!D.bastion && levelOf(c.xp).level >= D.bastion.unlockLevel;
+// S'ouvre au niveau 10 avec le Goulet ; un Bastion déjà commencé reste ouvert
+export const bastionOpen = c => !!D.bastion && (levelOf(c.xp).level >= D.bastion.unlockLevel || bastionLevel(c) > 0);
+// Bâtiment disponible à la construction : son niveau est atteint (un bâtiment déjà construit reste toujours accessible)
+export const bUnlocked = (c, b) => !b.lvl || levelOf(c.xp).level >= b.lvl || bLevel(c, b.id) > 0;
+// L'Hôtel et la Caserne sont offerts à l'ouverture du Bastion, pour recruter son escouade avant le premier Goulet
+export function grantFree(c) {
+  if (!D.bastion?.free || levelOf(c.xp).level < D.bastion.unlockLevel) return false;
+  let ch = false;
+  Object.entries(D.bastion.free).forEach(([id, l]) => { if (bLevel(c, id) < l) { c.bastion[id] = l; ch = true; } });
+  return ch;
+}
+// Ce qui s'ouvre entre deux niveaux (pour la fenêtre de montée de niveau)
+export function unlocksBetween(c, from, to) {
+  const out = [], hit = l => l > from && l <= to;
+  (D.pvp?.bgs || []).forEach(bg => { if (!bg.soon && hit(bg.lvl)) out.push({ kind: 'bg', name: bg.name, icon: bg.icon }); });
+  if (D.bastion) {
+    if (hit(D.bastion.unlockLevel)) out.push({ kind: 'bastion', name: fac(c, D.bastion.name), free: Object.keys(D.bastion.free || {}).map(id => fac(c, D.bastion.buildings.find(b => b.id === id).name)) });
+    D.bastion.buildings.forEach(b => { if (b.lvl && b.lvl !== D.bastion.unlockLevel && hit(b.lvl)) out.push({ kind: 'building', name: fac(c, b.name), icon: fac(c, b.icon) }); });
+  }
+  return out;
+}
 export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
 export function mountOwned(c, m) {
   const n = m.need;

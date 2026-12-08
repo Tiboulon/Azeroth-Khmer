@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest } from './script.js';
@@ -172,6 +172,7 @@ function mapView(c) {
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
   if (!c.scriptSkip || scriptDone) h += `<button class="card" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>`;
+  if (grantFree(c)) saveLocal();
   if (bastionOpen(c)) h += `<button class="card" data-bastion style="margin-top:8px"><div class="ico">${ico('bastion', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(fac(c, D.bastion.name))}</b><div class="small muted">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</div></div></button>`;
   else if (D.bastion) h += `<div class="card locked" style="margin-top:8px"><div class="ico">${ico('bastion', { color: 'var(--muted)' })}</div><div class="grow"><b>Bastion</b><div class="small muted">S'ouvre au niveau ${D.bastion.unlockLevel}</div></div></div>`;
   if (errs) h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point(s) à retravailler</div></div></button>`;
@@ -346,8 +347,8 @@ function bastionView() {
   const c = me(), B = D.bastion;
   const tile = b => {
     const L = bLevel(c, b.id), max = b.levels.length;
-    const locked = (b.req && !bLevel(c, b.req)) || (b.rank && rankOf(c) < b.rank);
-    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
+    const soon = !bUnlocked(c, b), locked = soon || (b.req && !bLevel(c, b.req)) || (b.rank && rankOf(c) < b.rank);
+    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : soon ? `niveau ${b.lvl}` : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
   };
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
     <h2>${esc(fac(c, B.name))}</h2><p class="small muted">${esc(bastionTitle(c))} · niveau du Bastion ${bastionLevel(c)}</p>
@@ -363,7 +364,7 @@ function bastionView() {
 
 function buildingView(id) {
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), next = b.levels[L];
-  const reqMissing = b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
+  const reqMissing = !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
   let h = hudHTML(c) + `<button class="btn ghost small" data-back>← Bastion</button>
     <div class="row" style="gap:12px;margin-top:8px">${icon(fac(c, b.icon), { size: 64, color: TIER[Math.min(L, 3)] })}<div><h2 style="margin:0">${esc(fac(c, b.name))}</h2><div class="small muted">${L ? `Niveau ${L} / ${b.levels.length}` : 'En ruine'}</div></div></div>
     <div class="panel"><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}</div>`;
@@ -695,12 +696,14 @@ async function grantTutorial(c, chId) {
   if (!T || c.tut[chId] || !chapterDone(c, chId)) return false;
   c.tut[chId] = 1; const R = T.reward;
   if (R.copper) c.copper += R.copper;
+  const lvFrom = levelOf(c.xp).level;
   let lv = 0; if (R.xp) lv = addXP(c, R.xp);
+  if (lv) grantFree(c);
   if (R.item) giveItem(c, R.item, !!R.equip, R.equip === false);
   saveLocal(); sfx('loot');
   const it = R.item && item(R.item);
   await modal(`<div class="center">${icon('trophy', { size: 64 })}</div><h2>${esc(mentorOf(c, chId))}</h2><p>« Beau travail. »</p>${it ? `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>` : ''}<p class="small">${esc(R.text)}</p>`, [{ t: 'Merci !' }]);
-  if (lv) { sfx('lvl'); await modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2></div>`, [{ t: 'En avant !' }]); }
+  if (lv) { sfx('lvl'); await lvModal(c, lvFrom, lv); }
   return true;
 }
 
@@ -1029,16 +1032,27 @@ function classBonus(c, res, mode) {
 // tk = jetons gagnés ; mats = matériaux du Bastion gagnés
 const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: false, size: 16, color: '#a335ee' })} +${ins} insigne de vaillance` : '') + (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
   + (D.bastion ? Object.entries(mats).map(([k, v]) => { const M = D.bastion.materials[k]; return `<br>${icon(M.icon, { frame: false, size: 16, color: M.color })} +${v} ${M.name.toLowerCase()}`; }).join('') : '');
+// Ce qui s'ouvre à la montée de niveau : champs de bataille, Bastion, nouveaux bâtiments
+function unlockHTML(c, from, to) {
+  const U = unlocksBetween(c, from, to); if (!U.length) return '';
+  const ic = (n, col = '#ffd24a') => icon(n, { frame: false, size: 18, color: col });
+  return `<div class="panel small" style="text-align:left;margin-top:10px">${U.map(u => u.kind === 'bg' ? `<p>${ic(u.icon)} <b>Nouveau champ de bataille :</b> ${esc(u.name)}. Le Maître de guerre t'attend.</p>`
+    : u.kind === 'bastion' ? `<p>${ic('bastion')} <b>${esc(u.name)} s'ouvre !</b> ${esc(u.free.join(' et '))} sont déjà debout : recrute ton escouade avant ton premier combat.</p>`
+    : `<p>${ic(u.icon, '#c9d1d9')} <b>Nouveau bâtiment :</b> ${esc(u.name)}, à construire dans ton Bastion.</p>`).join('')}</div>`;
+}
+const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2>${extra}</div>${unlockHTML(c, from, lv)}`, [{ t: 'En avant !' }]);
 async function results({ title, stars, xp, copper, loot = [], msg = '' }) {
   const c = me();
+  const lvFrom = levelOf(c.xp).level;
   const lvUp = addXP(c, xp); c.copper += copper;
+  if (lvUp) grantFree(c);
   loot.forEach(k => giveItem(c, k));
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
   app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xp} XP · ${money(copper)}</p>${msg ? `<p class="small">${msg}</p>` : ''}
     ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
     <button class="btn block" data-ok style="margin-top:12px">Continuer</button></div>`;
   return new Promise(res => $('[data-ok]').onclick = async () => {
-    if (lvUp) { sfx('lvl'); await modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lvUp} !</h2><p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p></div>`, [{ t: 'En avant !' }]); }
+    if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p>`); }
     res();
   });
 }
