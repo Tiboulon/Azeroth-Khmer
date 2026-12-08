@@ -195,7 +195,12 @@ export function fight(o) {
 }
 
 /* ---------- Les escouades d'une scène ---------- */
-export function squads(c, bg) {
+// Compositions adverses : tirées à chaque scène et affichées avant le choix
+export const COMPS = [['tank', 'dps', 'heal'], ['tank', 'dps', 'heal'], ['dps', 'dps', 'heal'], ['tank', 'dps', 'dps'], ['dps', 'control', 'heal'], ['tank', 'control', 'dps'], ['dps', 'dps', 'control']];
+// équilibrage par simulation : chaque composition, jouée au hasard, est aussi difficile que tank/dps/soigneur
+export const COMP_K = globalThis.__compK ?? { 'dps,dps,heal': 1.03, 'tank,dps,dps': .985, 'dps,control,heal': 1.025, 'tank,control,dps': .965, 'dps,dps,control': .955 };
+export const pickComp = () => COMPS[Math.floor(Math.random() * COMPS.length)];
+export function squads(c, bg, comp = pickComp()) {
   const L = levelOf(c.xp).level, r = rankOf(c);
   const tier = r <= 5 ? 0 : r <= 9 ? 1 : r <= 13 ? 2 : 3;
   const mult = 1 + tier * .05;
@@ -212,11 +217,10 @@ export function squads(c, bg) {
   const other = { faction: c.faction === 'A' ? 'H' : 'A', xp: c.xp, recruits: [], bastion: {} };
   const ours = party.reduce((a, r) => a + (r.q - 2), 0);
   const foeQ = Math.min(5, 2 + tier);
-  const roles = ['tank', 'dps', 'heal'];
-  const foes = roles.map(role => {
-    let r; for (let i = 0; i < 40; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role || (role === 'dps' && recruitInfo(r).S.role === 'control')) break; }
+  const foes = comp.map(role => {
+    let r; for (let i = 0; i < 60; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role) break; }
     r.q = foeQ; r.id = 'f' + Math.random().toString(36).slice(2, 9);
-    const u = recruitUnit(c, r); const k = FOE_BASE * mult * gearK * luck * (1 + ours * .015);
+    const u = recruitUnit(c, r); const k = FOE_BASE * mult * gearK * luck * (1 + ours * .015) * (COMP_K[comp.join()] ?? 1);
     return { ...u, side: 1, name: `${r.name} (${recruitInfo(r).K.name})`, max: Math.round(u.max * k), hp: Math.round(u.max * k), atk: u.atk * k, res: tier * 3 };
   });
   return { allies, foes };
@@ -227,10 +231,11 @@ const FOE_BASE = globalThis.__foeBase ?? 1.4, GEAR_K = globalThis.__gearK ?? .00
 export const honorFor = (win, scenes) => (win ? 120 : 30) + 20 * scenes;
 
 /* ---------- Scènes narratives ---------- */
-// Un match = 3 scènes (une par étape), tirées parmi celles du champ de bataille. Victoire : 2 scènes sur 3.
-export function pickScenes(bg, f) {
+// Un match = 3 scènes au plus (une par étape), tirées parmi celles du champ de bataille. Victoire : 2 scènes ; à 2-0, le match s'arrête.
+// `recent` : scènes jouées récemment, évitées tant qu'il en reste d'autres à cette étape
+export function pickScenes(bg, f, recent = []) {
   const all = bg.scenes?.[f] || [];
-  return [1, 2, 3].map(s => { const l = all.filter(x => x.stage === s); return l[Math.floor(Math.random() * l.length)]; }).filter(Boolean);
+  return [1, 2, 3].map(s => { const l = all.filter(x => x.stage === s), fresh = l.filter(x => !recent.includes(x.id)), p = fresh.length ? fresh : l; return p[Math.floor(Math.random() * p.length)]; }).filter(Boolean);
 }
 // Rôle tenu par le héros ou un allié (pour les bonus de choix)
 const roleOf = u => u.hero ? (u.cls === 'priest' ? 'heal' : 'dps') : u.role;
@@ -247,7 +252,25 @@ export function mergeMods(...ms) {
   return o;
 }
 // Effets d'un choix pour cette escouade (bonus si quelqu'un tient le rôle)
-export function choiceMods(choice, team, momentum = 0) {
-  const who = choice.role ? roleHolder(team, choice.role) : null;
-  return { mods: mergeMods(choice.mods, who ? choice.bonus : null, momentum ? { out: 1 + .05 * momentum } : null), who };
+// Lecture de la composition adverse : un choix adapté à ce qu'il y a en face donne un bonus
+export const READS = {
+  noheal: 'Personne pour les soigner : ta pression paie.',
+  heal: 'Leur soigneur neutralisé d\'entrée : ils s\'effondrent plus vite.',
+  burst: 'Face à tant d\'attaquants, rester groupé limite les dégâts.',
+  control: 'Tu frappes avant que leur contrôleur ne réagisse.'
+};
+export function readComp(choice, foes) {
+  if (!foes) return [];
+  const m = choice.mods || {}, roles = foes.map(f => f.role), has = r => roles.includes(r);
+  const atk = roles.filter(r => r === 'dps' || r === 'control').length;
+  const out = [];
+  if (!has('heal') && ((m.out || 1) >= 1.1 || m.foeHp)) out.push(['noheal', { out: 1.15 }]);
+  if (has('heal') && m.stun === 'heal') out.push(['heal', { out: 1.12 }]);
+  if (atk >= 2 && ((m.inn || 1) < 1 || m.hot || m.shield)) out.push(['burst', { inn: .85 }]);
+  if (has('control') && m.first) out.push(['control', { inn: .88, out: 1.05 }]);
+  return out;
+}
+export function choiceMods(choice, team, momentum = 0, foes = null) {
+  const who = choice.role ? roleHolder(team, choice.role) : null, reads = readComp(choice, foes);
+  return { mods: mergeMods(choice.mods, who ? choice.bonus : null, momentum ? { out: 1 + .05 * momentum } : null, ...reads.map(r => r[1])), who, reads: reads.map(r => READS[r[0]]) };
 }

@@ -351,3 +351,8 @@ body.themed .hud{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
 @keyframes fxFlicker{50%{opacity:.55}}
 @keyframes fxSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){#fx::before,#fx::after{animation:none}}
+/* Champ de bataille : composition adverse et bonne lecture */
+.foecomp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 2px 2px;opacity:.9}
+.foecomp .fc{display:inline-flex;align-items:center;gap:3px;color:#f0b0a8}
+.foecomp .fc i{font-style:normal;color:var(--muted);margin-left:3px;font-size:.78rem}
+.readok{margin:6px 0;color:var(--gold);display:flex;gap:6px;align-items:flex-start;opacity:.92}

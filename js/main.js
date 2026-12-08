@@ -1,7 +1,7 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
-import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
+import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
@@ -575,6 +575,7 @@ function bgView(id) {
     <h2>${esc(b.name)}</h2><div class="panel">${esc(fac(c, b.story))}</div>
     <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small">${bgSquadHTML(c, b)}</div>
     ${bastionOpen(c) ? `<button class="btn ghost small block" data-editsquad style="margin-top:8px">${icon('barracks', { frame: false, size: 18 })} Modifier l'escouade</button><p class="small muted">Le rôle de tes compagnons (tank, soigneur…) ouvre des bonus dans les choix de chaque scène.</p>` : ''}
+    <p class="small muted">Avant chaque scène, regarde qui est en face : sans soigneur, attaquer fort paie ; avec un soigneur, le neutraliser paie ; face à plusieurs attaquants, se protéger paie ; face à un contrôleur, frapper en premier paie.</p>
     <p class="small muted">Moment clé de chaque scène : <b>${esc(ks.name)}</b>. ${esc(ks.desc)}</p>
     <p class="small muted">${sp ? `Sort de rang ${P.spellRank} : <b>${esc(sp.name)}</b>. ${esc(sp.desc)}` : `Au rang ${P.spellRank}, tu apprendras un sort de champ de bataille : ${esc(P.spells[c.cls].name)}.`}</p></div>
     <div class="panel"><h3>Consommables</h3>
@@ -604,22 +605,26 @@ async function playMatch(b, use) {
   if (use.whet) c.bag.whet--;
   saveLocal();
   document.body.classList.add('in-run');
-  const scenes = pickScenes(b, c.faction), res = [];
+  const rk = `${b.id}.${c.faction}`, recent = (c.pvp.recent ||= {})[rk] || [];
+  const scenes = pickScenes(b, c.faction, recent), res = [];
   let mom = 0, potion = (c.bag.potion || 0) > 0;
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i];
-    const { allies, foes } = squads(c, b);
+    const { allies, foes } = squads(c, b, pickComp());
     const hero = heroUnit(c, use), team = [hero, ...allies];
     const won = res.filter(Boolean).length, lost = res.length - won;
-    const stake = i === 2 ? b.stakes[won === 2 ? 'lead' : lost === 2 ? 'behind' : 'tie'] : '';
-    const pick = await sceneIntro(b, s, i, res, team, stake);
-    const { mods, who } = choiceMods(pick, team, mom);
+    const stake = i === 2 ? b.stakes.tie : i === 1 ? (won ? 'Une scène d\'avance : gagne celle-ci et la bataille est à toi.' : 'Tu es mené : gagne cette scène pour rester en vie.') : '';
+    const pick = await sceneIntro(b, s, i, res, team, stake, foes);
+    const { mods, who, reads } = choiceMods(pick, team, mom, foes);
     const bt = createBattle({ hero, allies, foes, mods, spell: sp, potion });
-    const r = await sceneFight(b, s, i, res, bt, pick, who);
+    const r = await sceneFight(b, s, i, res, bt, pick, who, reads);
     if (r.potionUsed) { potion = false; c.bag.potion = Math.max(0, (c.bag.potion || 0) - 1); saveLocal(); }
     res.push(r.win); mom = r.win ? 1 : 0;
+    c.pvp.recent[rk] = [...recent.filter(x => x !== s.id), s.id].slice(-6); recent.splice(0, recent.length, ...c.pvp.recent[rk]); saveLocal();
     sfx(r.win ? 'win' : 'ko');
-    await sceneOutcome(b, s, i, res, r.win, scenes.length);
+    const w2 = res.filter(Boolean).length, l2 = res.length - w2, over = w2 === 2 || l2 === 2 || i === scenes.length - 1;
+    await sceneOutcome(b, s, i, res, r.win, over);
+    if (over) break;
   }
   const won = res.filter(Boolean).length, win = won >= 2, beforeRank = rankOf(c);
   const honor = honorFor(win, won);
@@ -629,7 +634,7 @@ async function playMatch(b, use) {
   document.body.classList.remove('in-run');
   const afterRank = rankOf(c);
   sfx(win ? 'loot' : 'ko');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1>${pipsHTML(res)}<p style="font-size:1.4rem"><b>${won}</b> scène${won > 1 ? 's' : ''} sur 3</p><p>${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.'} Total : ${c.pvp.honor}.</p><button class="btn block" data-ok>Continuer</button></div>`;
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1>${pipsHTML(res)}<p style="font-size:1.4rem"><b>${won} — ${res.length - won}</b></p><p>${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.'} Total : ${c.pvp.honor}.</p><button class="btn block" data-ok>Continuer</button></div>`;
   scrollTo(0, 0);
   await new Promise(ok => $('[data-ok]').onclick = ok);
   if (afterRank > beforeRank) {
@@ -643,15 +648,21 @@ async function playMatch(b, use) {
 }
 
 // Scène : le récit, puis trois choix
-function sceneIntro(b, s, i, res, team, stake) {
+const ROLE_ICO = { tank: 'tank', heal: 'heal', dps: 'dps', control: 'control' };
+function foesHTML(foes) {
+  return `<div class="foecomp small"><span class="muted">En face :</span>${foes.map(f => { const cl = (f.name.split(' (')[1] || '').replace(')', ''); return `<span class="fc">${icon(ROLE_ICO[f.role] || 'dps', { frame: false, size: 15, color: '#e0584a' })}${esc(ROLE_FR[f.role] || f.role)}${cl ? `<i>${esc(cl)}</i>` : ''}</span>`; }).join('')}</div>`;
+}
+function sceneIntro(b, s, i, res, team, stake, foes) {
   const c = me(), a1 = team.find(u => !u.hero);
   app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(b.name)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
     <h2>${esc(s.title)}</h2>
     ${stake ? `<p class="stake">${esc(stake)}</p>` : ''}
     <div class="panel story">${esc(fill(s.text, { hero: c.name, a1: a1?.name || 'Ton compagnon' }))}</div>
+    ${foes ? foesHTML(foes) : ''}
     <h3>Que fais-tu ?</h3><div class="list">${s.choices.map(ch => {
       const who = ch.role ? roleHolder(team, ch.role) : null;
-      return `<button class="card choice" data-ch="${ch.id}"><div class="grow"><b>${esc(ch.label)}</b><div class="small muted">${esc(ch.desc)}</div>
+      const noHeal = foes && ch.mods?.stun === 'heal' && !foes.some(f => f.role === 'heal');
+      return `<button class="card choice" data-ch="${ch.id}"><div class="grow"><b>${esc(ch.label)}</b><div class="small muted">${esc(ch.desc)}${noHeal ? ' <i>(Pas de soigneur en face : c\'est leur meilleur combattant qui est surpris.)</i>' : ''}</div>
         ${ch.role ? (who ? `<div class="small bonus">${icon(ch.role, { frame: false, size: 14, color: 'var(--gold)' })} ${esc(fill(ch.roleTxt, { r: who.hero ? 'Toi-même, tu' : who.name }))}</div>` : `<div class="small muted">${icon(ch.role, { frame: false, size: 14, color: 'var(--muted)' })} Bonus si ton escouade a un ${ROLE_FR[ch.role]}.</div>`) : ''}</div></button>`;
     }).join('')}</div>`;
   scrollTo(0, 0);
@@ -660,12 +671,13 @@ function sceneIntro(b, s, i, res, team, stake) {
 
 // Combat : portraits, quelques temps forts en gros, et le moment clé
 const unitIcon = u => u.cls ? u.cls : u.role === 'heal' ? 'heal' : u.role === 'tank' ? 'tank' : 'dps';
-function sceneFight(b, s, i, res, bt, pick, who) {
+function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
   const c = me();
   const card = u => { const [nm, cl] = u.name.split(' ('); return `<div class="bu ${u.hero ? 'me' : ''}" data-u="${u.id}">${icon(unitIcon(u), { frame: false, size: 26, color: u.side ? '#e0584a' : 'var(--gold)' })}<div class="grow"><div class="nm">${esc(nm)}</div>${cl ? `<div class="cl">${esc(cl.replace(')', ''))}</div>` : ''}<div class="bar hp"><i style="width:100%"></i></div></div><span class="fl"></span></div>`; };
   app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(s.title)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
     <div class="arena"><div class="side">${bt.units.filter(u => u.side === 0).map(card).join('')}</div><div class="vs">⚔</div><div class="side">${bt.units.filter(u => u.side === 1).map(card).join('')}</div></div>
     <div class="beat" id="beat">${esc(pick.label)}${who ? ` · ${esc(who.hero ? 'toi' : who.name)} en tête` : ''}</div>
+    ${reads.length ? `<div class="readok small">${icon('lantern', { frame: false, size: 14, color: 'var(--gold)' })} Bonne lecture : ${reads.map(esc).join(' ')}</div>` : ''}
     <div id="keybox"></div>
     <button class="btn ghost block small" data-fast>${bgFast ? 'Vitesse normale' : 'Accélérer'}</button>`;
   scrollTo(0, 0);
@@ -719,9 +731,8 @@ function sceneFight(b, s, i, res, bt, pick, who) {
   })();
 }
 
-function sceneOutcome(b, s, i, res, win, n) {
+function sceneOutcome(b, s, i, res, win, last) {
   const won = res.filter(Boolean).length, lost = res.length - won;
-  const last = i === n - 1;
   return modal(`<div class="center">${icon(win ? 'flag' : 'shield', { size: 60, color: win ? '#ffd24a' : '#e0584a' })}<h2>${win ? 'Scène gagnée !' : 'Scène perdue'}</h2><p>${esc(win ? s.win : s.lose)}</p>${pipsHTML(res)}<p class="small muted">${won} — ${lost}</p></div>`, [{ t: last ? 'Le dénouement' : 'Scène suivante' }]);
 }
 

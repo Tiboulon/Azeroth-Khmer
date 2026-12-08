@@ -462,6 +462,314 @@
       ],
       "win": "Tu sors des flammes, l'arme haute. Les derniers orcs jettent leurs haches.",
       "lose": "La fumée t'étouffe. Quand elle se dissipe, la Horde est partie avec la victoire."
+     },
+     {
+      "id": "wolves",
+      "stage": 1,
+      "title": "Les loups de guerre",
+      "text": "Des hurlements à la lisière d'Orneval : des Voltigeurs chanteguerres montés sur des loups patrouillent entre les troncs abattus. {a1} pose la main sur ton épaule : « Ils sont rapides. Il faut choisir où les attendre. »",
+      "choices": [
+       {
+        "id": "owls",
+        "label": "Suivre les chouettes",
+        "desc": "Les chouettes d'Elune signalent leur passage : tu frappes la première et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} fait tomber une branche sur le chef de meute."
+       },
+       {
+        "id": "line",
+        "label": "Former une ligne de boucliers",
+        "desc": "Vous tenez entre deux arbres : −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} plante son bouclier au milieu du sentier."
+       },
+       {
+        "id": "volley",
+        "label": "Tirer une volée de flèches",
+        "desc": "Les flèches pleuvent : +15 % de dégâts, mais les loups arrivent plus vite sur toi.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} vise les cavaliers, pas les loups."
+       }
+      ],
+      "win": "Les loups fuient vers la scierie, la queue basse. La lisière est à vous.",
+      "lose": "Les loups passent. Tu entends leurs hurlements s'éloigner vers les arbres sacrés."
+     },
+     {
+      "id": "moonwell",
+      "stage": 1,
+      "title": "Le puits de lune",
+      "text": "Au cœur d'une clairière, un puits de lune brille d'argent. Trois orcs y jettent de la boue en riant. Une prêtresse sanglote derrière toi : « Ils souillent la larme d'Elune. »",
+      "choices": [
+       {
+        "id": "purify",
+        "label": "Purifier le puits",
+        "desc": "La lumière d'Elune vous soigne à chaque tour pendant le combat.",
+        "mods": {
+         "hot": 0.04
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} chante avec la prêtresse : l'eau redevient claire."
+       },
+       {
+        "id": "shadows",
+        "label": "Surgir des ombres",
+        "desc": "Vous frappez les premiers, et leur chaman est surpris.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} sort de l'ombre juste derrière le chaman."
+       },
+       {
+        "id": "wrath",
+        "label": "Charger avec colère",
+        "desc": "Personne ne touche au puits : +15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se jette entre le puits et les haches."
+       }
+      ],
+      "win": "Le puits brille de nouveau. La prêtresse te remercie à voix basse.",
+      "lose": "Les orcs gardent la clairière. Le puits reste sombre… pour l'instant."
+     },
+     {
+      "id": "tunnelA",
+      "stage": 2,
+      "title": "Le tunnel de la Horde",
+      "text": "Ton drapeau est au fond de la base orque. Un tunnel humide y mène, plein de racines et de torches éteintes. {a1} chuchote : « Une fois dedans, pas de retour. »",
+      "choices": [
+       {
+        "id": "smoke",
+        "label": "Enfumer le tunnel",
+        "desc": "La fumée aveugle les gardes : leur soigneur est surpris et ils commencent affaiblis.",
+        "mods": {
+         "stun": "heal",
+         "foeHp": 0.95
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} lance la fumée : tous les gardes perdent un tour."
+       },
+       {
+        "id": "rush",
+        "label": "Foncer dans le tunnel",
+        "desc": "+15 % de dégâts, mais les gardes frappent plus fort dans l'espace étroit.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} t'enveloppe d'une protection avant d'entrer."
+       },
+       {
+        "id": "rampart",
+        "label": "Passer par la rampe",
+        "desc": "Tu arrives par le haut et frappes en premier.",
+        "mods": {
+         "first": true,
+         "out": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} saute de la rampe sur le garde le plus proche."
+       }
+      ],
+      "win": "Ton drapeau est dans tes mains. Les tambours orques s'affolent.",
+      "lose": "Les gardes te repoussent dans le tunnel. Ton drapeau reste chez eux."
+     },
+     {
+      "id": "carrier",
+      "stage": 2,
+      "title": "Le porteur du drapeau",
+      "text": "Ta camarade porte le drapeau de la Horde vers votre base, mais trois orcs la poursuivent. Elle crie : « Couvrez-moi ! »",
+      "choices": [
+       {
+        "id": "escort",
+        "label": "L'escorter jusqu'au bout",
+        "desc": "Vous restez autour d'elle : −10 % de dégâts subis et une protection pour toute l'escouade.",
+        "mods": {
+         "inn": 0.9,
+         "shield": 0.12
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne la porteuse en courant."
+       },
+       {
+        "id": "intercept",
+        "label": "Couper la route",
+        "desc": "Tu barres le chemin : tu frappes en premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} enracine le plus rapide des poursuivants."
+       },
+       {
+        "id": "bait",
+        "label": "Faire diversion",
+        "desc": "Tu attires les orcs ailleurs : ils arrivent fatigués et affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} te protège pendant que tu cries pour les attirer."
+       }
+      ],
+      "win": "Le drapeau touche votre base. Un point pour les Sentinelles !",
+      "lose": "Les orcs rattrapent la porteuse. Le drapeau retourne chez eux."
+     },
+     {
+      "id": "storm",
+      "stage": 3,
+      "title": "L'orage sur le Goulet",
+      "text": "Le ciel noircit au-dessus d'Orneval. Sous la pluie, les deux camps se font face au milieu du Goulet. La foudre éclaire les haches et les arcs. C'est le dernier affrontement.",
+      "choices": [
+       {
+        "id": "thunder",
+        "label": "Attaquer sous l'orage",
+        "desc": "Le bruit couvre tes pas : +20 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} profite de chaque éclair pour frapper."
+       },
+       {
+        "id": "shelter",
+        "label": "S'abriter sous les arbres",
+        "desc": "Vous tenez à couvert : moins de dégâts subis et des soins à chaque tour.",
+        "mods": {
+         "inn": 0.85,
+         "hot": 0.03
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} veille sur chacun sous les branches."
+       },
+       {
+        "id": "lightning",
+        "label": "Viser leur chaman",
+        "desc": "Tu frappes en premier, et leur chaman est surpris.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} fait tomber un arbre : tous les ennemis perdent un tour."
+       }
+      ],
+      "win": "La pluie lave le Goulet. Les orcs reculent vers leur base, vaincus.",
+      "lose": "L'orage passe. Les orcs restent debout au milieu du Goulet."
+     },
+     {
+      "id": "ancient",
+      "stage": 3,
+      "title": "L'ancien protecteur",
+      "text": "Un craquement immense : un ancien protecteur, un arbre vivant, se réveille au bord du Goulet. Il regarde les orcs, puis toi. {a1} sourit : « La forêt se bat avec nous. »",
+      "choices": [
+       {
+        "id": "awaken",
+        "label": "Le guider vers les orcs",
+        "desc": "Ses racines frappent les orcs : ils commencent très affaiblis.",
+        "mods": {
+         "foeHp": 0.88
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} parle à l'ancien dans la langue des druides."
+       },
+       {
+        "id": "wall",
+        "label": "Rester derrière ses racines",
+        "desc": "Tu tiens derrière l'ancien : −15 % de dégâts subis et une protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} garde le flanc de l'ancien."
+       },
+       {
+        "id": "strike",
+        "label": "Frapper pendant qu'ils regardent l'arbre",
+        "desc": "Tu frappes en premier : +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} frappe le premier orc qui lève les yeux."
+       }
+      ],
+      "win": "L'ancien rentre dans la forêt. Orneval est sauvée, grâce à toi.",
+      "lose": "Les orcs brûlent les racines de l'ancien. Il repart dans la forêt, blessé."
      }
     ],
     "H": [
@@ -769,6 +1077,313 @@
       ],
       "win": "La dernière attaque se brise sur tes pieux. Le clan Chanteguerre fera la fête jusqu'à l'aube.",
       "lose": "Les elfes passent la palissade. Les torches s'éteignent une par une."
+     },
+     {
+      "id": "grove",
+      "stage": 1,
+      "title": "Le bosquet des dryades",
+      "text": "Un bosquet plein de beaux arbres, parfait pour le bois de guerre. Mais des dryades et des Sentinelles le gardent. {a1} crache par terre : « Du bois, c'est du bois. On le prend. »",
+      "choices": [
+       {
+        "id": "axes",
+        "label": "Couper en force",
+        "desc": "Les haches d'abord : +15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} abat le premier arbre sous leur nez."
+       },
+       {
+        "id": "howl",
+        "label": "Hurler avec les loups",
+        "desc": "Les loups surgissent : tu frappes en premier et leur meilleure combattante est étourdie.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} fait fuir une dryade de terreur."
+       },
+       {
+        "id": "totem",
+        "label": "Planter des totems",
+        "desc": "Les esprits soignent ton escouade à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} plante un totem de guérison au milieu du bosquet."
+       }
+      ],
+      "win": "Le bosquet est à la Horde. Les haches peuvent chanter.",
+      "lose": "Les dryades vous chassent du bosquet. Pas de bois aujourd'hui."
+     },
+     {
+      "id": "convoy",
+      "stage": 1,
+      "title": "Le convoi de bois",
+      "text": "Un convoi de chariots pleins de bois part vers Orgrimmar. Des Sentinelles l'attendent sur la route, cachées dans les fougères.",
+      "choices": [
+       {
+        "id": "guard",
+        "label": "Garder les chariots",
+        "desc": "Vous restez près du convoi : −15 % de dégâts subis et une protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} marche à côté du premier chariot, bouclier levé."
+       },
+       {
+        "id": "scatter",
+        "label": "Les débusquer",
+        "desc": "Tu frappes en premier, et leur prêtresse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} fouille les fougères et tombe sur la prêtresse."
+       },
+       {
+        "id": "burn",
+        "label": "Brûler les fougères",
+        "desc": "Les flammes les chassent à découvert : ils commencent affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} étourdit leur meilleure guerrière dans la fumée."
+       }
+      ],
+      "win": "Le convoi passe. Orgrimmar aura son bois.",
+      "lose": "Les Sentinelles prennent deux chariots. Le reste repart à vide."
+     },
+     {
+      "id": "hollow",
+      "stage": 2,
+      "title": "L'arbre creux",
+      "text": "Le drapeau de l'Alliance est caché dans un immense arbre creux. Des archères tirent depuis les branches. {a1} grogne : « Il faut monter là-haut. »",
+      "choices": [
+       {
+        "id": "climb",
+        "label": "Grimper par l'arrière",
+        "desc": "Tu arrives par surprise : tu frappes en premier.",
+        "mods": {
+         "first": true,
+         "out": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} grimpe sans un bruit."
+       },
+       {
+        "id": "smokeH",
+        "label": "Enfumer l'arbre",
+        "desc": "Les archères toussent et visent mal : −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} remplit l'arbre de fumée : toutes perdent un tour."
+       },
+       {
+        "id": "chop",
+        "label": "Abattre la porte",
+        "desc": "+15 % de dégâts, mais elles frappent plus fort de là-haut.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.88
+        },
+        "roleTxt": "{r} prend les flèches sur son bouclier."
+       }
+      ],
+      "win": "Le drapeau d'Aile-argent est à toi. Cours vers la base !",
+      "lose": "Les archères tiennent l'arbre. Le drapeau reste caché."
+     },
+     {
+      "id": "wounded",
+      "stage": 2,
+      "title": "Le chaman blessé",
+      "text": "Votre chaman est blessé au milieu de la clairière. Les Sentinelles arrivent pour l'achever. {a1} hurle : « Personne ne touche à notre chaman ! »",
+      "choices": [
+       {
+        "id": "ring",
+        "label": "Faire un cercle autour de lui",
+        "desc": "Vous le protégez : moins de dégâts subis et des soins à chaque tour.",
+        "mods": {
+         "inn": 0.85,
+         "hot": 0.03
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se met devant le chaman."
+       },
+       {
+        "id": "answer",
+        "label": "Répondre coup pour coup",
+        "desc": "Tu vises leur prêtresse en premier : elle est surprise, +5 % de dégâts.",
+        "mods": {
+         "stun": "heal",
+         "out": 1.05
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} attaque la prêtresse avant qu'elle soigne."
+       },
+       {
+        "id": "ancestors",
+        "label": "Appeler les ancêtres",
+        "desc": "Les esprits soignent toute l'escouade à chaque tour.",
+        "mods": {
+         "hot": 0.05
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne le chaman et toute l'escouade."
+       }
+      ],
+      "win": "Le chaman se relève. Il te frappe l'épaule : « Je te dois la vie. »",
+      "lose": "Les Sentinelles emportent le chaman. Il faudra le libérer plus tard."
+     },
+     {
+      "id": "bloodlust",
+      "stage": 3,
+      "title": "Furie sanguinaire",
+      "text": "Les tambours de guerre résonnent. Le chaman lève les bras : la furie sanguinaire brûle dans tes veines. C'est le moment ou jamais.",
+      "choices": [
+       {
+        "id": "lust",
+        "label": "Tout donner",
+        "desc": "+20 % de dégâts, mais tu oublies de te protéger.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} t'entoure d'un bouclier d'esprits."
+       },
+       {
+        "id": "flankB",
+        "label": "Passer sur le côté",
+        "desc": "Tu frappes en premier, et leur prêtresse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} fait trembler la terre : toutes perdent un tour."
+       },
+       {
+        "id": "holdB",
+        "label": "Garder la tête froide",
+        "desc": "−15 % de dégâts subis et une protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} retient les plus fous et garde la ligne."
+       }
+      ],
+      "win": "Les tambours se taisent. La Horde a gagné le Goulet.",
+      "lose": "La furie retombe. Les elfes tiennent bon."
+     },
+     {
+      "id": "moonrise",
+      "stage": 3,
+      "title": "Sous la lune",
+      "text": "La nuit tombe sur Orneval. Sous la lune, les elfes voient mieux que vous et leurs flèches arrivent de partout. {a1} allume une torche : « On finit ça maintenant. »",
+      "choices": [
+       {
+        "id": "torches",
+        "label": "Allumer des feux partout",
+        "desc": "La lumière les révèle : ils commencent affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} aveugle leur meilleure archère."
+       },
+       {
+        "id": "nightcharge",
+        "label": "Charger dans le noir",
+        "desc": "Tu frappes en premier : +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} suit l'odeur des elfes."
+       },
+       {
+        "id": "circleB",
+        "label": "Se regrouper autour du feu",
+        "desc": "Des soins à chaque tour et −10 % de dégâts subis.",
+        "mods": {
+         "hot": 0.04,
+         "inn": 0.9
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne près du feu."
+       }
+      ],
+      "win": "Au lever du soleil, Orneval appartient à la Horde.",
+      "lose": "La lune protège les elfes. La Horde recule dans la nuit."
      }
     ]
    },
@@ -1158,6 +1773,313 @@
       ],
       "win": "La cloche sonne : 2 000 ! La Ligue d'Arathor gagne la course d'un souffle.",
       "lose": "La cloche sonne, mais pour les Profanateurs. Il ne manquait que quelques ressources."
+     },
+     {
+      "id": "bridge",
+      "stage": 1,
+      "title": "Le vieux pont",
+      "text": "Un vieux pont de pierre traverse la rivière entre l'écurie et la forge. Les Profanateurs l'ont barré avec des charrettes. {a1} montre la rive : « Par là, ou en force ? »",
+      "choices": [
+       {
+        "id": "cross",
+        "label": "Traverser par le gué",
+        "desc": "Tu arrives sur leur côté : tu frappes en premier, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} traverse le premier, l'eau jusqu'à la taille."
+       },
+       {
+        "id": "shieldsA",
+        "label": "Avancer bouclier contre bouclier",
+        "desc": "−15 % de dégâts subis et une petite protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} pousse les charrettes avec son bouclier."
+       },
+       {
+        "id": "bows",
+        "label": "Tirer depuis la rive",
+        "desc": "Les flèches les affaiblissent, et leur apothicaire est surpris.",
+        "mods": {
+         "stun": "heal",
+         "foeHp": 0.95
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} étourdit leur goule la plus grosse."
+       }
+      ],
+      "win": "Le pont est à la Ligue. La route de la forge est ouverte.",
+      "lose": "Les réprouvés gardent le pont. Il faudra faire le tour."
+     },
+     {
+      "id": "flags",
+      "stage": 1,
+      "title": "Le drapeau bleu",
+      "text": "Le drapeau de la Ligue flottait sur la ferme, mais les Profanateurs l'ont arraché. Il reste quelques secondes avant qu'ils plantent le leur.",
+      "choices": [
+       {
+        "id": "capture",
+        "label": "Courir au drapeau",
+        "desc": "Vite : +15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} plante le drapeau bleu sous leurs yeux."
+       },
+       {
+        "id": "feint",
+        "label": "Faire semblant de fuir",
+        "desc": "Ils te suivent trop loin et arrivent affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} te protège pendant la feinte."
+       },
+       {
+        "id": "pray",
+        "label": "Prier la Lumière",
+        "desc": "La Lumière soigne ton escouade à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} prie à voix haute au milieu de la cour."
+       }
+      ],
+      "win": "Le drapeau bleu flotte de nouveau sur la ferme.",
+      "lose": "Le drapeau violet des Profanateurs se lève sur la ferme."
+     },
+     {
+      "id": "watchtower",
+      "stage": 2,
+      "title": "La tour de guet",
+      "text": "Sur la colline, une vieille tour de guet surveille toute la vallée. Un réprouvé y lance des fioles de peste sur vos soldats.",
+      "choices": [
+       {
+        "id": "snipe",
+        "label": "Tirer depuis les rochers",
+        "desc": "Tu frappes en premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} vise la fenêtre de la tour."
+       },
+       {
+        "id": "stairs",
+        "label": "Monter l'escalier",
+        "desc": "Pas à pas, bouclier levé : −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} monte le premier et prend les fioles."
+       },
+       {
+        "id": "oil",
+        "label": "Brûler la porte",
+        "desc": "L'huile enflammée les affaiblit beaucoup.",
+        "mods": {
+         "foeHp": 0.88
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} enfume la tour : tous perdent un tour."
+       }
+      ],
+      "win": "La tour est à vous. Toute la vallée est sous tes yeux.",
+      "lose": "La peste pleut depuis la tour. Tu dois reculer."
+     },
+     {
+      "id": "forgeDef",
+      "stage": 2,
+      "title": "Défendre la forge",
+      "text": "La Ligue tient la forge, au centre de la vallée. Les Profanateurs arrivent de trois côtés à la fois. Le forgeron te tend un marteau : « Tiens bon ! »",
+      "choices": [
+       {
+        "id": "barricade",
+        "label": "Monter des barricades",
+        "desc": "−15 % de dégâts subis et une protection pour toute l'escouade.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} tient la porte principale."
+       },
+       {
+        "id": "lureA",
+        "label": "Attirer leur apothicaire",
+        "desc": "Leur soigneur tombe dans le piège : il est surpris, +5 % de dégâts.",
+        "mods": {
+         "stun": "heal",
+         "out": 1.05
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} piège le chemin de l'apothicaire."
+       },
+       {
+        "id": "sally",
+        "label": "Sortir les attaquer",
+        "desc": "+15 % de dégâts, mais ils frappent plus fort aussi.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} sort le premier, le marteau à la main."
+       }
+      ],
+      "win": "La forge reste à la Ligue. Le forgeron rit et retourne à son enclume.",
+      "lose": "Les réprouvés prennent la forge. Le marteau du forgeron se tait."
+     },
+     {
+      "id": "fog",
+      "stage": 3,
+      "title": "Le brouillard d'Arathi",
+      "text": "Un brouillard épais tombe sur la vallée. On n'entend que les pas et les respirations. Les Profanateurs sont là, quelque part, autour de la dernière base.",
+      "choices": [
+       {
+        "id": "silentA",
+        "label": "Avancer sans bruit",
+        "desc": "Tu frappes en premier, et leur apothicaire est surpris.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} trouve l'apothicaire dans le brouillard."
+       },
+       {
+        "id": "torchA",
+        "label": "Allumer des torches",
+        "desc": "Tu les vois venir : ils arrivent affaiblis.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} garde l'escouade groupée autour des torches."
+       },
+       {
+        "id": "regroup",
+        "label": "Se regrouper",
+        "desc": "Des soins à chaque tour et −10 % de dégâts subis.",
+        "mods": {
+         "hot": 0.04,
+         "inn": 0.9
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne chacun dans le brouillard."
+       }
+      ],
+      "win": "Le brouillard se lève sur cinq drapeaux bleus. La vallée est à la Ligue.",
+      "lose": "Quand le brouillard se lève, les drapeaux violets sont partout."
+     },
+     {
+      "id": "reinforcements",
+      "stage": 3,
+      "title": "Les renforts",
+      "text": "Les cors sonnent : des chevaliers de la Ligue arrivent au galop pour la dernière bataille. Mais les Profanateurs ont aussi appelé leurs goules.",
+      "choices": [
+       {
+        "id": "cavalry",
+        "label": "Charger avec la cavalerie",
+        "desc": "+20 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} galope en tête des chevaliers."
+       },
+       {
+        "id": "holdline",
+        "label": "Tenir la ligne",
+        "desc": "−15 % de dégâts subis et une protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} renforce la ligne de boucliers."
+       },
+       {
+        "id": "magesA",
+        "label": "Laisser les mages frapper",
+        "desc": "Tu frappes en premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} gèle tout le champ : tous perdent un tour."
+       }
+      ],
+      "win": "Les cors sonnent la victoire. Arathi est aux humains.",
+      "lose": "Les goules sont trop nombreuses. La Ligue recule vers Refuge-de-l'Ormes."
      }
     ],
     "H": [
@@ -1465,6 +2387,312 @@
       ],
       "win": "La cloche sonne : 2 000 ! La Horde gagne la course d'un souffle.",
       "lose": "La cloche sonne, mais pour la Ligue. Il ne manquait que quelques ressources."
+     },
+     {
+      "id": "graveyard",
+      "stage": 1,
+      "title": "Le cimetière",
+      "text": "Au cimetière de la vallée, les morts dorment mal. Les Profanateurs y ont des amis… mais la Ligue y garde un drapeau. {a1} sourit sans lèvres : « Ici, on est chez nous. »",
+      "choices": [
+       {
+        "id": "ghouls",
+        "label": "Lâcher les goules",
+        "desc": "+15 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.15,
+         "inn": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} entre le premier entre les tombes."
+       },
+       {
+        "id": "curse",
+        "label": "Maudire leur prêtresse",
+        "desc": "Tu frappes en premier, et leur prêtresse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} étourdit leur chevalier."
+       },
+       {
+        "id": "shadowmend",
+        "label": "Rester dans l'ombre",
+        "desc": "Des soins à chaque tour et −10 % de dégâts subis.",
+        "mods": {
+         "hot": 0.04,
+         "inn": 0.9
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne l'escouade avec la magie de l'ombre."
+       }
+      ],
+      "win": "Le drapeau violet flotte sur le cimetière. Les morts sont contents.",
+      "lose": "La Ligue tient le cimetière. Les tombes restent silencieuses."
+     },
+     {
+      "id": "bridgeH",
+      "stage": 1,
+      "title": "Le vieux pont",
+      "text": "Le vieux pont de pierre est gardé par des soldats de la Ligue. De l'autre côté, la forge brille. {a1} renifle : « De l'acier humain. Ça rouille vite. »",
+      "choices": [
+       {
+        "id": "crossH",
+        "label": "Traverser par le gué",
+        "desc": "Tu arrives sur leur côté : tu frappes en premier, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} traverse sans respirer, sous l'eau."
+       },
+       {
+        "id": "plagueB",
+        "label": "Lancer la peste",
+        "desc": "Le nuage vert les affaiblit avant le combat.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} fait tousser tout le pont : tous perdent un tour."
+       },
+       {
+        "id": "wallH",
+        "label": "Avancer bouclier levé",
+        "desc": "−15 % de dégâts subis et une petite protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} encaisse les flèches sans broncher."
+       }
+      ],
+      "win": "Le pont est aux Profanateurs. La forge est à portée.",
+      "lose": "Les humains tiennent le pont. Il faudra passer ailleurs."
+     },
+     {
+      "id": "watchtowerH",
+      "stage": 2,
+      "title": "La tour de guet",
+      "text": "Sur la colline, une tour de guet de la Ligue surveille la vallée. Un archer y tire sur tout ce qui bouge.",
+      "choices": [
+       {
+        "id": "snipeH",
+        "label": "Tirer depuis les rochers",
+        "desc": "Tu frappes en premier et leur meilleur combattant est étourdi.",
+        "mods": {
+         "first": true,
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} vise l'archer de la fenêtre."
+       },
+       {
+        "id": "stairsH",
+        "label": "Monter l'escalier",
+        "desc": "Pas à pas : −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} monte le premier, sans peur."
+       },
+       {
+        "id": "rot",
+        "label": "Pourrir la porte",
+        "desc": "La porte s'effondre, couverte de moisissure : ils commencent très affaiblis.",
+        "mods": {
+         "foeHp": 0.88
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "all"
+        },
+        "roleTxt": "{r} remplit la tour de spores : tous perdent un tour."
+       }
+      ],
+      "win": "La tour est à toi. Toute la vallée est sous tes yeux morts.",
+      "lose": "L'archer de la tour vous repousse au bas de la colline."
+     },
+     {
+      "id": "lumberDef",
+      "stage": 2,
+      "title": "Défendre la scierie",
+      "text": "Les Profanateurs tiennent la scierie sur la falaise. La Ligue monte le chemin avec un chevalier en tête.",
+      "choices": [
+       {
+        "id": "logsB",
+        "label": "Faire rouler des troncs",
+        "desc": "−15 % de dégâts subis et une protection.",
+        "mods": {
+         "inn": 0.85,
+         "shield": 0.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} pousse le premier tronc dans la pente."
+       },
+       {
+        "id": "lureH",
+        "label": "Piéger leur prêtresse",
+        "desc": "Elle tombe dans le piège : elle est surprise, +5 % de dégâts.",
+        "mods": {
+         "stun": "heal",
+         "out": 1.05
+        },
+        "role": "control",
+        "bonus": {
+         "foeHp": 0.92
+        },
+        "roleTxt": "{r} cache un piège sur le chemin."
+       },
+       {
+        "id": "sallyH",
+        "label": "Descendre les attaquer",
+        "desc": "+15 % de dégâts, mais ils frappent plus fort aussi.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} saute de la falaise sur le chevalier."
+       }
+      ],
+      "win": "La scierie reste aux Profanateurs. La Ligue redescend la colline.",
+      "lose": "La Ligue prend la scierie. Les scies tournent pour les humains."
+     },
+     {
+      "id": "fogH",
+      "stage": 3,
+      "title": "Le brouillard d'Arathi",
+      "text": "Un brouillard gris couvre la vallée. Les réprouvés n'ont pas froid, mais les humains tremblent. C'est le moment de frapper la dernière base.",
+      "choices": [
+       {
+        "id": "silentH",
+        "label": "Avancer sans bruit",
+        "desc": "Tu frappes en premier, et leur prêtresse est surprise.",
+        "mods": {
+         "first": true,
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} trouve la prêtresse dans le brouillard."
+       },
+       {
+        "id": "wail",
+        "label": "Pousser un cri de mort",
+        "desc": "La peur les affaiblit avant le combat.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} protège l'escouade d'un bouclier d'ombre."
+       },
+       {
+        "id": "gather",
+        "label": "Se regrouper",
+        "desc": "Des soins à chaque tour et −10 % de dégâts subis.",
+        "mods": {
+         "hot": 0.04,
+         "inn": 0.9
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne chacun dans le gris."
+       }
+      ],
+      "win": "Le brouillard se lève sur cinq drapeaux violets. La vallée est aux Profanateurs.",
+      "lose": "Quand le brouillard se lève, la Ligue tient toujours ses bases."
+     },
+     {
+      "id": "apothecary",
+      "stage": 3,
+      "title": "L'apothicaire",
+      "text": "Le grand apothicaire arrive avec une charrette de fioles vertes. « Une seule et toute la Ligue tousse », dit-il. Mais les chevaliers chargent déjà.",
+      "choices": [
+       {
+        "id": "gas",
+        "label": "Ouvrir les fioles",
+        "desc": "Le gaz affaiblit beaucoup leurs soldats.",
+        "mods": {
+         "foeHp": 0.88
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.15
+        },
+        "roleTxt": "{r} te protège du gaz."
+       },
+       {
+        "id": "chargeH",
+        "label": "Charger avant eux",
+        "desc": "+20 % de dégâts, mais tu encaisses plus.",
+        "mods": {
+         "out": 1.2,
+         "inn": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} court devant les chevaliers."
+       },
+       {
+        "id": "antidote",
+        "label": "Boire l'antidote",
+        "desc": "Des soins forts à chaque tour.",
+        "mods": {
+         "hot": 0.05
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} distribue l'antidote à toute l'escouade."
+       }
+      ],
+      "win": "La Ligue s'enfuit en toussant. Arathi est aux Profanateurs.",
+      "lose": "Les chevaliers renversent la charrette. Le gaz se perd dans le vent."
      }
     ]
    },
