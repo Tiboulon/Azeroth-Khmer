@@ -376,56 +376,64 @@
    "père",
    "👨",
    "ovpuk",
-   "ឪ"
+   "ឪ",
+   "ov"
   ],
   [
    "ឯង",
    "toi (familier)",
    "🫵",
    "aeng",
-   "ឯ"
+   "ឯ",
+   "ae"
   ],
   [
    "ឥឡូវ",
    "maintenant",
    "⏰",
    "eilov",
-   "ឥ"
+   "ឥ",
+   "e"
   ],
   [
    "ឱប",
    "serrer dans ses bras",
    "🤗",
    "aob",
-   "ឱ"
+   "ឱ",
+   "ao"
   ],
   [
    "ឮ",
    "entendre",
    "👂",
    "lue",
-   "ឮ"
+   "ឮ",
+   "lue"
   ],
   [
    "ឬ",
    "ou (bien)",
    "❓",
    "rue",
-   "ឬ"
+   "ឬ",
+   "rue"
   ],
   [
    "ឲ្យ",
    "donner",
    "🎁",
    "aoy",
-   "ឲ"
+   "ឲ",
+   "ao"
   ],
   [
    "ឧទាហរណ៍",
    "exemple",
    "📝",
    "ŏteahor",
-   "ឧ"
+   "ឧ",
+   "ŏ"
   ]
  ],
  "lessons": {
@@ -1152,6 +1160,26 @@
     "🐷",
     "si"
    ]
+  ]
+ },
+ "rareWord": {
+  "ឋ": [
+   "ឋាន",
+   "lieu, demeure",
+   "🏛️",
+   "than"
+  ],
+  "ឌ": [
+   "បណ្ឌិត",
+   "docteur, savant",
+   "🎓",
+   "bândet"
+  ],
+  "ឍ": [
+   "វឌ្ឍនភាព",
+   "progrès",
+   "📈",
+   "vôattheanakpheap"
   ]
  }
 }
