@@ -178,10 +178,13 @@ export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) &&
    deviennent des choix parmi des propositions affichées avec leur prononciation :
    « Écris X en khmer » → « Quel mot veut dire X ? » ; dictée → « Quelle phrase entends-tu ? ».
    La zone d'écriture garde ses exercices d'écriture. */
-const isPureKm = s => typeof s === 'string' && isKm(s) && !/[A-Za-zÀ-ÿ_]/.test(s);
+// phrase khmère seule : ni lettres latines, ni calcul (« ប្រាំ + ពីរ » s'entend comme ប្រាំពីរ), ni chiffres
+const isPureKm = s => typeof s === 'string' && isKm(s) && !/[A-Za-zÀ-ÿ_0-9+\-−×÷=\u17e0-\u17e9]/.test(s);
+// ce qu'on entend : seulement les lettres khmères (espaces et ponctuation ne s'entendent pas)
+const soundKey = s => normKm(s).replace(/[^\u1780-\u17d3\u17d7]/g, '');
 function nearest(pool, ref, n) {
-  const seen = new Set([normKm(ref)]), uniq = [];
-  pool.forEach(w => { const k = normKm(w); if (!seen.has(k)) { seen.add(k); uniq.push(w); } });
+  const seen = new Set([soundKey(ref)]), uniq = [];
+  pool.forEach(w => { const k = soundKey(w); if (k && !seen.has(k)) { seen.add(k); uniq.push(w); } });
   const L = normKm(ref).length;
   const ranked = shuffle(uniq).sort((a, b) => Math.abs(normKm(a).length - L) - Math.abs(normKm(b).length - L));
   return shuffle(ranked.slice(0, Math.max(n, 6))).slice(0, n);
