@@ -216,10 +216,12 @@ function clusterLesson(lessonId, set, withCards = true) {
 }
 
 /* ---------- Voyelles indépendantes ---------- */
+// Certaines (ឲ) ne se lisent pas seules : on fait entendre leur mot
+export const solo = (v, w) => D.script.noSolo?.includes(v) ? w : v;
 function indepLesson(withCards = true) {
   const I = D.script.independent;   // mot, sens, emoji, translit, voyelle
-  const cards = !withCards ? [] : [groupCard(I.map(([w, fr, emo, tr, v, vt]) => ({ k: v, tr: vt || '', say: v, sub: `${emo} ${w}`, subSay: w, subTr: tr, subFr: fr })), `Les ${I.length} voyelles indépendantes`, 'Touche chaque voyelle pour l\'entendre, puis le mot qui l\'utilise.'),
-    ...I.map(([w, fr, emo, tr, v, vt]) => ({ t: 'card', big: v, bigTr: vt || '', say: v, title: 'Voyelle indépendante', lines: [{ km: w, tr, fr, emo }], note: `${w} commence par la voyelle indépendante ${v}.` }))];
+  const cards = !withCards ? [] : [groupCard(I.map(([w, fr, emo, tr, v, vt]) => ({ k: v, tr: vt || '', say: solo(v, w), sub: `${emo} ${w}`, subSay: w, subTr: tr, subFr: fr })), `Les ${I.length} voyelles indépendantes`, 'Touche chaque voyelle pour l\'entendre, puis le mot qui l\'utilise.'),
+    ...I.map(([w, fr, emo, tr, v, vt]) => ({ t: 'card', big: v, bigTr: vt || '', say: solo(v, w), title: 'Voyelle indépendante', lines: [{ km: w, tr, fr, emo }], note: `${w} commence par la voyelle indépendante ${v}.${D.script.noSolo?.includes(v) ? ' Elle ne se lit pas seule : on l\'entend dans son mot.' : ''}` }))];
   const trm = Object.fromEntries(I.map(x => [x[0], x[3]]));
   const ex = [];
   shuffle(I).slice(0, 4).forEach(x => { const opts = shuffle([x, ...others(I, [x], 2)]); ex.push({ t: 'c', q: `Quel mot signifie « ${x[1]} » ${x[2]} ?`, opts: opts.map(o => o[0]), a: x[0], tr: trm, optSay: true }); });

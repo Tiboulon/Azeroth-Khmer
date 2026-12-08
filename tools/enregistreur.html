@@ -98,7 +98,7 @@ function groups() {
     { id: 'cons', label: 'Consonnes', hint: 'Dis la consonne telle qu\'on la nomme : ក « kâ », គ « kô ».', items: S.consonants.map(([l, s, tr]) => ({ t: l, tr, sub: `série ${s}` })) },
     { id: 'va', label: 'Voyelles avec ក', hint: 'Chaque voyelle avec ក, une consonne de la série a : កា « ka », កិ « kè »… (◌េះ ne s\'écrit pas avec ក : ចេះ « chéh »)', items: V.map(([v, x]) => ({ t: x[2], tr: on(x[2]) + x[0], sub: dot(v) })) },
     { id: 'vo', label: 'Voyelles avec គ', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki »… (◌េះ ne s\'écrit pas avec គ : ជេះ « chih »)', items: V.map(([v, x]) => ({ t: x[3], tr: on(x[3]) + x[1], sub: dot(v) })) },
-    { id: 'ind', label: 'Voyelles indépendantes', hint: 'Les lettres seules, puis les mots où on les trouve.', items: [...S.independent.filter(x => x[0] !== x[4]).map(x => ({ t: x[4], tr: x[5] || '', sub: 'lettre seule' })), ...S.independent.map(x => ({ t: x[0], tr: x[3], sub: `${x[2]} ${x[1]}` }))] },
+    { id: 'ind', label: 'Voyelles indépendantes', hint: 'Les lettres seules, puis les mots où on les trouve.', items: [...S.independent.filter(x => x[0] !== x[4] && !(S.noSolo || []).includes(x[4])).map(x => ({ t: x[4], tr: x[5] || '', sub: 'lettre seule' })), ...S.independent.map(x => ({ t: x[0], tr: x[3], sub: `${x[2]} ${x[1]}` }))] },
     { id: 'words', label: 'Mots des lettres', hint: 'Les mots exemples des cartes de leçon et du panneau de l\'alphabet.', items: [...Object.entries(S.letterWord), ...Object.entries(S.rareWord || {})].map(([l, w]) => ({ t: w[0], tr: w[3], sub: `${w[2]} ${w[1]} · ${l}` })) }
   ];
   gs.forEach(g => { g.items = g.items.filter(x => !known.has(x.t) && known.add(x.t)); });

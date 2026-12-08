@@ -3,7 +3,7 @@ import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, pre
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
-import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead } from './script.js';
+import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
@@ -108,7 +108,7 @@ function studioSets() {
     vo: { label: 'Voyelles · o', hint: 'Chaque voyelle avec គ, une consonne de la série o : គា « kea », គិ « ki », គើ « keu »… (◌េះ avec ជ : ជេះ « chih »)',
       rows: V.map(([v, x]) => ({ k: x[3], tr: sylRead(x[3]), v })) },
     ind: { label: 'Indépendantes', hint: 'Les mots des voyelles indépendantes, puis les lettres seules. Certains, comme ឮ « lue » ou ឬ « rue », s\'écrivent avec la seule voyelle : la synthèse les prononce mal.',
-      rows: [...D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })), ...D.script.independent.filter(x => x[0] !== x[4]).map(x => ({ k: x[4], tr: x[5], sub: 'la lettre seule (panneau de l\'alphabet)' }))] }
+      rows: [...D.script.independent.map(([w, fr, emo, tr]) => ({ k: w, tr, sub: `${emo} ${fr}` })), ...D.script.independent.filter(x => x[0] !== x[4] && !D.script.noSolo?.includes(x[4])).map(x => ({ k: x[4], tr: x[5], sub: 'la lettre seule (panneau de l\'alphabet)' }))] }
   };
 }
 async function studioView(keepScroll) {
@@ -851,7 +851,7 @@ const vowTr = x => x[0] === x[1] ? x[0] : `${x[0]} · ${x[1]}`;
 // ce qu'affiche et fait entendre une lettre du panneau
 function abcLetter(l) {
   const ind = D.script.independent.find(x => x[4] === l);
-  if (ind) return { kind: 'i', k: l, tr: ind[5] || '', say: [l], ind };
+  if (ind) return { kind: 'i', k: l, tr: ind[5] || '', say: [solo(l, ind[0])], ind };
   const v = vowInfo(l);
   if (v) return { kind: 'v', k: dotted(l), tr: vowTr(v), say: [v[2], v[3]], v };
   const ci = consInfo(l);
@@ -918,7 +918,7 @@ function openAlphabet(c, { current = [], focus = [] } = {}) {
           ${x[4] ? wordLine(x[4], x[7], x[5], x[6], 'Comme dans') : ''}`;
       } else {
         const x = L.ind;
-        h = `<div class="row"><span class="abbig km">${esc(l)}</span><div class="grow"><b>Voyelle indépendante</b>${tag}<div class="small muted">Elle s'écrit seule, sans consonne.</div></div>${spk(l)}</div>
+        h = `<div class="row"><span class="abbig km">${esc(l)}</span><div class="grow"><b>Voyelle indépendante</b>${tag}<div class="small muted">${D.script.noSolo?.includes(l) ? 'Elle ne se lit pas seule : on l\'entend dans son mot.' : 'Elle s\'écrit seule, sans consonne.'}</div></div>${D.script.noSolo?.includes(l) ? '' : spk(l)}</div>
           ${wordLine(x[0], x[3], x[1], x[2], 'Comme dans')}`;
       }
       det.innerHTML = h;
