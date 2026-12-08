@@ -1013,22 +1013,26 @@ function buyPotion(c) { const x = D.pvp.shop.find(s => s.id === 'potion'); c.cop
 function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
+  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(20 * dmgK(u.levels[1], 1))} PV, et toutes les 4 questions il lance un assaut : réponds juste et vite pour l'esquiver.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
   });
 }
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
+// Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
+const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1);
+const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
+const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 function startBoss(u, b) {
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {};
   themeOn(dungTheme(dungeonOf(c, u)));
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(20 * dmgK(u.levels[1], bossTier(c, u, b)))} PV. Toutes les 3 questions, il lance un assaut : réponds juste et vite pour l'esquiver.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1045,6 +1049,8 @@ function runSession(cfg) {
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
   const M = combat ? cfg.boss.mechanic || null : null, mid = M?.id;
   const trOn = c.opts.translit && !M?.noTranslit;
+  // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
+  const K = combat ? dmgK(cfg.lvl, cfg.tier) : 1, sc = n => Math.round(n * K);
   const R = {
     q: cfg.items.map(it => heroize(it, c.faction)).map(it => trOn ? easyItem(it) : it), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
@@ -1058,12 +1064,12 @@ function runSession(cfg) {
   const every = (f, ms) => R.tm.push(setInterval(f, ms));
   const stopAll = () => { clearTimeout(R.timer); R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   // dégâts subis pendant la question (poison, gaz, noyade…) : la mort peut tomber avant la réponse
-  const bleed = (n, label) => { if (R.dead) return; hurt(n, true); if (label) floatText(label); rehud(); if (R.hp <= 0) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } };
+  const bleed = (n, label) => { if (R.dead) return; hurt(n, true, label === 'sec'); if (label && label !== 'sec') floatText(label); rehud(); if (R.hp <= 0) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } };
   const mechStatus = () => {
     if (mid === 'deathword') return ` · 💀 ${R.errs} / ${M.max}`;
-    if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${R.stacks * M.n} PV par question)`;
-    if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${M.steps[Math.min(R.chain, M.steps.length - 1)]}`;
-    if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${20 + M.step * R.errs}`;
+    if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${sc(R.stacks * M.n)} PV par question)`;
+    if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${sc(M.steps[Math.min(R.chain, M.steps.length - 1)])}`;
+    if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${sc(20 + M.step * R.errs)}`;
     if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) return ' · 😡 ENRAGÉ';
     if (mid === 'nova' && M.half && R.bossHP <= R.bossMax / 2) return ` · ${M.half} s par question !`;
     if (mid === 'nova' && M.freeze) return ` · ❄️ gel : ${Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs)} s`;
@@ -1086,7 +1092,7 @@ function runSession(cfg) {
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
-      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(M.desc)}<b>${esc(mechStatus())}</b></div>` : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(scaleDesc(M.desc, K))}<b>${esc(mechStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const ev = cfg.tier > 1 ? 3 : 4, left = ev - ((R.atk || 0) % ev); return `<div class="assault small">⚔️ Assaut dans ${left} question${left > 1 ? 's' : ''}${R.fast ?? true ? ' · <span class="ok">juste et rapide : tu esquives</span>' : ' · <span class="ko">trop lent ou une erreur : il frappera</span>'}</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   const show = () => {
@@ -1094,12 +1100,13 @@ function runSession(cfg) {
     if (R.dead) return;
     const it = R.q[R.i]; window.__azkItem = it;
     if (R.i > 0) {
-      if (mid === 'poison') { R.hp = Math.max(0, R.hp - M.n); if (R.hp <= 0) return death(); }
-      if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - M.n * R.stacks); if (R.hp <= 0) return death(); }
-      if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - M.dmg); later(() => floatText(`⚡ Surcharge ! −${M.dmg}`), 50); if (R.hp <= 0) return death(); }
+      if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
+      if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
+      if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); later(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
     R.flag = mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
+    R.qt = Date.now();
     R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
     $('[data-quit]').onclick = quit;
     $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow }));
@@ -1116,7 +1123,7 @@ function runSession(cfg) {
     }
     // Nausée : les réponses changent de place, seulement s'il y a des choix (pas en dictée ni en saisie)
     if (mid === 'shuffle' && !['d', 't'].includes(it.t)) later(() => { if (!$('#ex')) return; let moved = false; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); moved = true; }); if (!moved) return; ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
-    if (mid === 'gas') every(() => bleed(M.perSec), 1000);
+    if (mid === 'gas') every(() => bleed(M.perSec, 'sec'), 1000);
     // Tourbillon (Herod) : une question sur deux, les réponses tournent d'une place à intervalle régulier
     if (mid === 'whirl' && R.i % M.every === M.every - 1 && !['d', 't'].includes(it.t)) {
       const boxes = ['.opts', '.pairs .col:last-child', '[data-bank]'].map(sel => $(`#ex ${sel}`)).filter(b => b && b.children.length > 1);
@@ -1128,7 +1135,7 @@ function runSession(cfg) {
     if (mid === 'fireball') {
       R.fbGone = false;
       ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fb>🔥 Boule de feu : réponds en moins de ${M.fast} s pour la renvoyer !</div>`);
-      later(() => { R.fbGone = true; const f = $('[data-fb]'); if (f) f.textContent = '🔥 Trop tard : la boule de feu t\'a touché.'; bleed(M.dmg, `🔥 −${M.dmg}`); }, M.fast * 1000);
+      later(() => { R.fbGone = true; const f = $('[data-fb]'); if (f) f.textContent = '🔥 Trop tard : la boule de feu t\'a touché.'; bleed(M.dmg, `🔥 −${sc(M.dmg)}`); }, M.fast * 1000);
     }
     if (mid === 'sleep') later(() => { floatText('💤 Tu t\'endors…'); bleed(M.dmg); }, M.after * 1000);
     if (mid === 'whisper' && (it.t === 'l' || it.t === 'dlg')) {
@@ -1151,16 +1158,18 @@ function runSession(cfg) {
         ex.classList.add('rooted', 'frozen'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fz>❄️ Réponses gelées : ${fz} s</div>`);
         later(() => { $('#ex')?.classList.remove('rooted', 'frozen'); $('[data-fz]')?.remove(); }, fz * 1000);
       }
-      if (M.drown) every(() => bleed(M.drown), 1000);
+      if (M.drown) every(() => bleed(M.drown, 'sec'), 1000);
       const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: `Temps écoulé : ${M.name} t'a touché.` }); } else R.timer = setTimeout(tick, 100); };
       tick();
     }
     scrollTo(0, 0);
   };
 
-  function hurt(n, soft) {
+  // perSec : dégâts à la seconde (gaz, noyade), qui grandissent moins vite que les coups
+  function hurt(n, soft, perSec) {
     if (R.shield && !soft) { R.shield = false; floatText('🛡️ Protégé'); return; }
-    R.hp = Math.max(0, R.hp - n); sfx('hit');
+    R.hp = Math.max(0, R.hp - (perSec ? Math.round(n * Math.sqrt(K)) : sc(n))); sfx('hit');
+    if (combat && !soft) { document.body.classList.remove('hit'); void document.body.offsetWidth; document.body.classList.add('hit'); }
     const hb = $('.bar.hp i'); if (hb) hb.style.width = R.hp / R.hpMax * 100 + '%';
   }
 
@@ -1188,6 +1197,18 @@ function runSession(cfg) {
     $('#ex')?.classList.remove('faded', 'rooted', 'frozen');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
+    // Assaut du boss : toutes les `ev` questions il frappe, sauf si tu as répondu juste ET vite à chacune
+    if (combat && cfg.lvl && !info.silent) {
+      const lim = ['t', 'd', 'o', 'w'].includes(it.t) ? 18 : it.t === 'l' || it.t === 'dlg' ? 12 : 8;
+      R.fast = (R.fast ?? true) && ok && (Date.now() - R.qt) / 1000 <= lim;
+      R.atk = (R.atk || 0) + 1;
+      const ev = cfg.tier > 1 ? 3 : 4;
+      if (R.atk % ev === 0) {
+        if (R.fast) later(() => floatText('💨 Esquive ! Trop rapide pour le boss'), 260);
+        else { const n = cfg.tier > 1.2 ? 18 : 14; hurt(n, true); later(() => floatText(`⚔️ Assaut du boss −${sc(n)}`), 260); }
+        R.fast = true;
+      }
+    }
     if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
@@ -1196,7 +1217,7 @@ function runSession(cfg) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
       if (mid === 'chain') R.chain = 0;
-      if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${M.n}`), 80); }
+      if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
         const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
@@ -1233,7 +1254,7 @@ function runSession(cfg) {
         if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
         hurt(dmg);
-        if (tag) later(() => floatText(`${tag} −${dmg}`), 80);
+        later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);
         if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
       }
       $('#ex .ex')?.classList.add('shake');

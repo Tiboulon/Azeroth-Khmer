@@ -356,3 +356,8 @@ body.themed .hud{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
 .foecomp .fc{display:inline-flex;align-items:center;gap:3px;color:#f0b0a8}
 .foecomp .fc i{font-style:normal;color:var(--muted);margin-left:3px;font-size:.78rem}
 .readok{margin:6px 0;color:var(--gold);display:flex;gap:6px;align-items:flex-start;opacity:.92}
+/* coup encaissé en combat : éclair rouge sur les bords de l'écran */
+body.hit::after{animation:hitflash .45s ease-out}
+@keyframes hitflash{0%{box-shadow:inset 0 0 0 0 #d9483b00}25%{box-shadow:inset 0 0 90px 10px #d9483bcc}100%{box-shadow:inset 0 0 0 0 #d9483b00}}
+.assault{margin-top:6px;color:var(--muted)}
+.assault .ok{color:#8fe39e}.assault .ko{color:#f0907f}
