@@ -75,7 +75,7 @@ const PREF = new Set();
 export function prefetchAudio(texts) {
   if (!MANIFEST) return;
   const urls = [];
-  texts.forEach(t => { t = cleanKm(t); if (!t || CUSTOM[t]) return; const f = MANIFEST['f|' + t] || MANIFEST['m|' + t]; if (f && !PREF.has(f)) { PREF.add(f); urls.push('audio/' + f); } });
+  texts.forEach(t => { t = cleanKm(t); if (!t || (CUSTOM[t] && !(MANIFEST['f|' + t] || '').startsWith('rec-'))) return; const f = MANIFEST['f|' + t] || MANIFEST['m|' + t]; if (f && !PREF.has(f)) { PREF.add(f); urls.push('audio/' + f); } });
   let i = 0; const next = () => { if (i >= urls.length) return; fetch(urls[i++]).catch(() => {}).finally(next); };
   next(); next(); // deux à la fois, pour ne pas encombrer le réseau
 }
@@ -100,7 +100,9 @@ export function speak(text, opts) { seqTok++; return say1(text, opts); }
 function say1(text, { voice = 'f', slow = false } = {}) {
   text = cleanKm(text);
   if (!text) return false;
-  if (CUSTOM[text]) {
+  // une prise publiée dans le dépôt (rec-…) passe avant l'ancienne prise gardée sur l'appareil
+  const pub = MANIFEST && (MANIFEST['f|' + text] || '').startsWith('rec-');
+  if (CUSTOM[text] && !pub) {
     if (!player) player = new Audio();
     player.pause(); player.src = CUSTOM[text]; player.playbackRate = slow ? 0.8 : 1;
     player.play().catch(() => {});

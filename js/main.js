@@ -118,7 +118,7 @@ async function studioView(keepScroll) {
   const count = set => set.rows.filter(r => clips[r.k]).length;
   const total = Object.keys(clips).length;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Options</button><h2>Studio : la voix des lettres</h2>
-    <div class="panel small">La voix de synthèse prononce mal les lettres et les syllabes isolées. Tes enregistrements remplacent aussitôt la synthèse sur cet appareil. Exporte-les ensuite pour qu'ils servent à tout le monde.</div>
+    <div class="panel small">La voix de synthèse prononce mal les lettres et les syllabes isolées. Tes enregistrements remplacent aussitôt la synthèse sur cet appareil, sauf pour les sons déjà enregistrés sur ordinateur et publiés : ceux-là passent en priorité. Exporte-les ensuite pour qu'ils servent à tout le monde.</div>
     <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap">${Object.entries(sets).map(([id, set]) => `<button class="btn small ${id === studioTab ? '' : 'ghost'}" data-set="${id}">${esc(set.label)} · ${count(set)}/${set.rows.length}</button>`).join('')}</div>
     <p class="small">${esc(cur.hint)}</p>
     <p class="small muted">Touche ● pour commencer, ■ pour arrêter (arrêt automatique après 4 secondes).</p>
@@ -130,7 +130,7 @@ async function studioView(keepScroll) {
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'opt'; hub(); };
   $$('[data-set]').forEach(b => b.onclick = () => { studioTab = b.dataset.set; studioView(); });
-  $$('[data-play]').forEach(b => b.onclick = () => { if (!speak(b.dataset.play)) toast('Pas encore d\'audio pour ce son.'); });
+  $$('[data-play]').forEach(b => b.onclick = () => { const k = b.dataset.play; if (clips[k]) { const a = new Audio(URL.createObjectURL(clips[k].blob)); a.play().catch(() => {}); return; } if (!speak(k)) toast('Pas encore d\'audio pour ce son.'); });
   $$('[data-del]').forEach(b => b.onclick = async () => { await delClip(b.dataset.del); studioView(true); });
   let busy = null;
   $$('[data-rec]').forEach(b => b.onclick = async () => {
