@@ -1,6 +1,6 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.18.4';
+const VERSION = 'azk-0.18.5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js',
@@ -21,5 +21,5 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Réseau d'abord pour avoir les mises à jour, cache en secours hors ligne
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });

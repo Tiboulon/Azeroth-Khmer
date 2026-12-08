@@ -125,6 +125,7 @@ async function studioView(keepScroll) {
     <div class="list">${cur.rows.map(({ k, tr, sub, v }) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;min-width:56px;text-align:center">${esc(k)}</span><div><b>${esc(tr)}</b><div class="small muted">${v ? `voyelle <span class="km">${esc(v)}</span>` : esc(sub)}</div></div></div>
       <div class="row"><button class="say sm" data-play="${esc(k)}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[k] ? 'ghost' : ''}" data-rec="${esc(k)}" style="min-width:48px">●</button>${clips[k] ? `<button class="btn ghost small" data-del="${esc(k)}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
     <button class="btn block" data-export style="margin-top:14px" ${total ? '' : 'disabled'}>Exporter mes enregistrements (${total}, .zip)</button>
+    ${total ? `<button class="btn ghost block" data-wipe style="margin-top:8px">Effacer les ${total} prises gardées sur ce téléphone</button>` : ''}
     <p class="small muted">Confie le fichier exporté à Medivh, l'archimage qui veille sur cette app : il l'ajoutera au dépôt.</p>
     <div class="panel small">🎙️ Avec un vrai micro, sur ordinateur : lance <b>python tools\\enregistreur.py</b> dans le dossier du dépôt. Tu peux y enregistrer ou importer des MP3, et tout va directement dans le dépôt.</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
@@ -145,6 +146,7 @@ async function studioView(keepScroll) {
       studioView(true);
     }
   });
+  $('[data-wipe]')?.addEventListener('click', async () => { if (await modal('<h2>Effacer les prises du téléphone ?</h2><p>Les sons publiés dans l\'app (enregistrés sur ordinateur) prendront le relais. Pense à exporter d\'abord celles que tu veux garder.</p>', [{ t: 'Annuler', c: 'ghost' }, { t: 'Effacer' }]) !== 1) return; for (const k of Object.keys(clips)) await delClip(k); toast('Prises du téléphone effacées.'); studioView(); });
   $('[data-export]').onclick = async () => { try { await shareOrDownload(await exportZip()); } catch (e) { toast(esc(e.message)); } };
   scrollTo(0, keepScroll ? y : 0);
 }
