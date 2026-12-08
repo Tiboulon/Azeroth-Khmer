@@ -202,3 +202,4 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 #ex.rooted .opt,#ex.rooted .tile,#ex.rooted input,#ex.rooted [data-check]{pointer-events:none;opacity:.35;filter:sepia(1) hue-rotate(60deg)}
 #ex.faded .prompt,#ex.faded .ctx,#ex.faded .bubble,#ex.faded .bigq{visibility:hidden}
 .netov{position:absolute;inset:0;z-index:5;border:0;border-radius:14px;background:repeating-linear-gradient(45deg,#0d3b4daa 0 6px,#1b6c84aa 6px 9px),repeating-linear-gradient(-45deg,transparent 0 6px,#1b6c84aa 6px 9px);color:#fff;font-weight:800;font-size:1.2rem;text-shadow:0 1px 3px #000}
+#ex.frozen .opt,#ex.frozen .tile{filter:hue-rotate(170deg) saturate(.6) brightness(1.2)}

@@ -1,0 +1,1959 @@
+{
+ "id": "a1-08",
+ "code": "A1-8",
+ "title": "En forme !",
+ "levels": [
+  23,
+  26
+ ],
+ "zone": {
+  "A": "Mille pointes (Piste des Mirages)",
+  "H": "Mille pointes (poste de Librevent)"
+ },
+ "intro": {
+  "A": "Sur la Piste des Mirages, gnomes et gobelins font la course dans les Salines. Les bolides explosent, les pilotes tombent, la poussière fait tousser tout le monde. Apprends à parler du corps et de la santé, à aller chez le médecin, à donner des conseils… et à dire comment tu te sens.",
+  "H": "Au poste de Librevent, perché sur les mesas des Mille pointes, les taurens soignent les braves blessés par les centaures. Apprends à parler du corps et de la santé, à aller chez le médecin, à donner des conseils… et à dire comment tu te sens."
+ },
+ "lexicon": [
+  [
+   "ក្បាល",
+   "tête"
+  ],
+  [
+   "ភ្នែក",
+   "œil, yeux"
+  ],
+  [
+   "ច្រមុះ",
+   "nez"
+  ],
+  [
+   "ត្រចៀក",
+   "oreille"
+  ],
+  [
+   "ធ្មេញ",
+   "dent"
+  ],
+  [
+   "ឈឺក",
+   "avoir mal à la gorge"
+  ],
+  [
+   "ដៃ",
+   "main, bras"
+  ],
+  [
+   "ជើង",
+   "pied, jambe"
+  ],
+  [
+   "ខ្នង",
+   "dos"
+  ],
+  [
+   "ពោះ",
+   "ventre"
+  ],
+  [
+   "ជង្គង់",
+   "genou"
+  ],
+  [
+   "ឈឺ",
+   "avoir mal, être malade"
+  ],
+  [
+   "ត្រង់ណា",
+   "à quel endroit ?"
+  ],
+  [
+   "ខ្ពស់",
+   "grand ; mesurer (taille)"
+  ],
+  [
+   "ធ្ងន់",
+   "lourd ; peser"
+  ],
+  [
+   "ក្ដៅខ្លួន",
+   "avoir de la fièvre"
+  ],
+  [
+   "ក្អក",
+   "tousser"
+  ],
+  [
+   "ផ្ដាសាយ",
+   "rhume, être enrhumé"
+  ],
+  [
+   "ហៀរសំបោរ",
+   "avoir le nez qui coule"
+  ],
+  [
+   "វិលមុខ",
+   "avoir la tête qui tourne"
+  ],
+  [
+   "មិនស្រួលខ្លួន",
+   "ne pas se sentir bien"
+  ],
+  [
+   "អស់កម្លាំង",
+   "épuisé"
+  ],
+  [
+   "… ថ្ងៃហើយ",
+   "depuis … jours"
+  ],
+  [
+   "ថ្នាំ",
+   "médicament"
+  ],
+  [
+   "លេបថ្នាំ",
+   "prendre un médicament (l'avaler)"
+  ],
+  [
+   "គ្រាប់",
+   "comprimé (classificateur)"
+  ],
+  [
+   "ថ្ងៃបីដង",
+   "trois fois par jour"
+  ],
+  [
+   "ហាងលក់ថ្នាំ",
+   "pharmacie"
+  ],
+  [
+   "ពេទ្យធ្មេញ",
+   "dentiste"
+  ],
+  [
+   "ពិនិត្យ",
+   "examiner"
+  ],
+  [
+   "ទៅពេទ្យ",
+   "aller chez le médecin"
+  ],
+  [
+   "គួរ",
+   "devoir (conseil)"
+  ],
+  [
+   "គួរតែ",
+   "devoir vraiment (conseil appuyé)"
+  ],
+  [
+   "មិនគួរ",
+   "ne pas devoir (conseil)"
+  ],
+  [
+   "សម្រាក",
+   "se reposer"
+  ],
+  [
+   "ហាត់ប្រាណ",
+   "faire du sport"
+  ],
+  [
+   "រត់",
+   "courir"
+  ],
+  [
+   "សុខភាព",
+   "santé"
+  ],
+  [
+   "ត្រូវហើយ",
+   "c'est vrai, exactement"
+  ],
+  [
+   "យល់ស្រប",
+   "être d'accord"
+  ],
+  [
+   "សប្បាយចិត្ត",
+   "content, heureux"
+  ],
+  [
+   "មិនសប្បាយចិត្ត",
+   "triste, pas content"
+  ],
+  [
+   "បារម្ភ",
+   "inquiet"
+  ],
+  [
+   "ស្ត្រេស",
+   "stressé"
+  ],
+  [
+   "ខឹង",
+   "fâché"
+  ],
+  [
+   "ធុញ",
+   "s'ennuyer, en avoir marre"
+  ],
+  [
+   "កុំបារម្ភ",
+   "ne t'inquiète pas"
+  ],
+  [
+   "ធូរហើយ",
+   "ça va mieux"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Où as-tu mal ?",
+   "giver": {
+    "A": "Fizzle",
+    "H": "Aubergiste Abeqwa"
+   },
+   "story": "Une chute, et voilà ton compagnon qui a mal partout ! Apprends les parties du corps, à dire où ça fait mal, combien tu mesures et combien tu pèses.",
+   "race": {
+    "A": {
+     "title": "Demander poliment",
+     "lines": [
+      [
+       "លោកឈឺត្រង់ណា?",
+       "Où avez-vous mal, monsieur ?"
+      ],
+      [
+       "តើលោកឈឺយូរហើយឬនៅ?",
+       "Vous avez mal depuis longtemps ?"
+      ]
+     ],
+     "note": "លោក = « vous » pour un homme qu'on respecte. ត្រង់ណា = « à quel endroit précis ». តើ en début de question rend le ton plus soutenu.",
+     "item": {
+      "t": "c",
+      "q": "Un vieux pilote boite. Tu lui demandes poliment où il a mal :",
+      "opts": [
+       "លោកឈឺត្រង់ណា?",
+       "ឈឺខ្នងស្លាប់!",
+       "ឈឺអីទៀតហើយ?"
+      ],
+      "a": "លោកឈឺត្រង់ណា?"
+     }
+    },
+    "H": {
+     "title": "Râler comme un orc",
+     "lines": [
+      [
+       "ឈឺខ្នងស្លាប់!",
+       "J'ai mal au dos à en crever !"
+      ],
+      [
+       "ឈឺអីទៀតហើយ?",
+       "T'as encore mal quelque part ?"
+      ]
+     ],
+     "note": "ស្លាប់ après un verbe ou un adjectif = intensif familier (vu en A1-3). ទៀតហើយ = « encore ! », agacé.",
+     "item": {
+      "t": "c",
+      "q": "Après ta chute de la mesa, ton dos te fait souffrir. Tu grognes :",
+      "opts": [
+       "ឈឺខ្នងស្លាប់!",
+       "លោកឈឺត្រង់ណា?",
+       "ខ្ញុំសុខភាពល្អ"
+      ],
+      "a": "ឈឺខ្នងស្លាប់!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្បាល",
+       "tête"
+      ],
+      [
+       "ភ្នែក",
+       "yeux"
+      ],
+      [
+       "ធ្មេញ",
+       "dent"
+      ],
+      [
+       "ខ្នង",
+       "dos"
+      ],
+      [
+       "ពោះ",
+       "ventre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai mal à la tête. »",
+     "opts": [
+      "ខ្ញុំឈឺក្បាល",
+      "ខ្ញុំឈឺពោះ",
+      "ខ្ញុំឈឺខ្នង"
+     ],
+     "a": "ខ្ញុំឈឺក្បាល"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំឈឺជើង",
+     "q": "Où la personne a-t-elle mal ?",
+     "opts": [
+      "à la jambe",
+      "au ventre",
+      "à l'oreille"
+     ],
+     "a": "à la jambe"
+    },
+    {
+     "t": "c",
+     "q": "Avec quoi entends-tu ?",
+     "opts": [
+      "ត្រចៀក",
+      "ភ្នែក",
+      "ច្រមុះ"
+     ],
+     "a": "ត្រចៀក"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fizzle",
+      "H": "Aubergiste Abeqwa"
+     },
+     "v": "m",
+     "line": "ឈឺត្រង់ណា?",
+     "fr": "Tu as mal où ?",
+     "opts": [
+      "ឈឺជង្គង់",
+      "ឈឺបីថ្ងៃហើយ",
+      "ខ្ញុំធ្ងន់ហុកសិបគីឡូ"
+     ],
+     "a": "ឈឺជង្គង់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំញ៉ាំច្រើនពេក ឥឡូវឈឺ___",
+     "fr": "J'ai trop mangé, maintenant j'ai mal au ventre.",
+     "opts": [
+      "ពោះ",
+      "ធ្មេញ",
+      "ខ្នង"
+     ],
+     "a": "ពោះ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le visage",
+      "Le corps"
+     ],
+     "items": [
+      [
+       "ភ្នែក",
+       0
+      ],
+      [
+       "ច្រមុះ",
+       0
+      ],
+      [
+       "មាត់",
+       0
+      ],
+      [
+       "ដៃ",
+       1
+      ],
+      [
+       "ជង្គង់",
+       1
+      ],
+      [
+       "ខ្នង",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je mesure 1,70 m. »",
+     "opts": [
+      "ខ្ញុំខ្ពស់មួយម៉ែត្រចិតសិប",
+      "ខ្ញុំធ្ងន់មួយម៉ែត្រចិតសិប",
+      "ខ្ញុំខ្ពស់ចិតសិបគីឡូ"
+     ],
+     "a": "ខ្ញុំខ្ពស់មួយម៉ែត្រចិតសិប"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fizzle",
+      "H": "Aubergiste Abeqwa"
+     },
+     "v": "m",
+     "line": "បងធ្ងន់ប៉ុន្មានគីឡូ?",
+     "fr": "Tu pèses combien de kilos ?",
+     "opts": [
+      "ហុកសិបប្រាំគីឡូ",
+      "មួយម៉ែត្រហុកសិប",
+      "ឈឺក្បាល"
+     ],
+     "a": "ហុកសិបប្រាំគីឡូ"
+    },
+    {
+     "t": "o",
+     "fr": "Mon grand-père a mal au dos.",
+     "words": [
+      "តា",
+      "ខ្ញុំ",
+      "ឈឺ",
+      "ខ្នង"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « tête » en khmer.",
+     "a": [
+      "ក្បាល"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំឈឺធ្មេញ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'ai mal au genou. »",
+     "opts": [
+      "ខ្ញុំឈឺជង្គង់",
+      "ខ្ញុំឈឺជើង",
+      "ខ្ញុំឈឺធ្មេញ"
+     ],
+     "a": "ខ្ញុំឈឺជង្គង់"
+    },
+    {
+     "t": "c",
+     "q": "Avec quoi sens-tu les odeurs ?",
+     "opts": [
+      "ច្រមុះ",
+      "មាត់",
+      "ត្រចៀក"
+     ],
+     "a": "ច្រមុះ"
+    },
+    {
+     "t": "l",
+     "say": "កូនស្រីខ្ញុំឈឺត្រចៀក",
+     "q": "Où sa fille a-t-elle mal ?",
+     "opts": [
+      "à l'oreille",
+      "aux yeux",
+      "au dos"
+     ],
+     "a": "à l'oreille"
+    },
+    {
+     "t": "l",
+     "say": "គាត់ខ្ពស់មួយម៉ែត្រប៉ែតសិប",
+     "q": "Combien mesure-t-il ?",
+     "opts": [
+      "1,80 m",
+      "1,08 m",
+      "1,60 m"
+     ],
+     "a": "1,80 m"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fizzle",
+      "H": "Aubergiste Abeqwa"
+     },
+     "v": "m",
+     "line": "បងខ្ពស់ប៉ុន្មាន?",
+     "fr": "Tu mesures combien ?",
+     "opts": [
+      "មួយម៉ែត្រចិតសិបប្រាំ",
+      "ចិតសិបប្រាំគីឡូ",
+      "ឈឺខ្នង"
+     ],
+     "a": "មួយម៉ែត្រចិតសិបប្រាំ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមើលទូរទស្សន៍ច្រើនពេក ឈឺ___",
+     "fr": "J'ai trop regardé la télé, j'ai mal aux yeux.",
+     "opts": [
+      "ភ្នែក",
+      "ធ្មេញ",
+      "ជង្គង់"
+     ],
+     "a": "ភ្នែក"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Haut du corps",
+      "Bas du corps"
+     ],
+     "items": [
+      [
+       "ក្បាល",
+       0
+      ],
+      [
+       "ភ្នែក",
+       0
+      ],
+      [
+       "ត្រចៀក",
+       0
+      ],
+      [
+       "ជង្គង់",
+       1
+      ],
+      [
+       "ជើង",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a mal au dos. »",
+     "toks": [
+      "គាត់",
+      "ឈឺ",
+      "ពោះ"
+     ],
+     "bad": 2,
+     "fix": "គាត់ឈឺខ្នង"
+    },
+    {
+     "t": "o",
+     "fr": "Je pèse cinquante-huit kilos.",
+     "words": [
+      "ខ្ញុំ",
+      "ធ្ងន់",
+      "ហាសិបប្រាំបី",
+      "គីឡូ"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Un enfant tombe, pleure et montre sa main. Il a mal…",
+     "opts": [
+      "ដៃ",
+      "ពោះ",
+      "ត្រចៀក"
+     ],
+     "a": "ដៃ"
+    },
+    {
+     "t": "d",
+     "say": "ឈឺក្បាលណាស់"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Je suis malade",
+   "giver": {
+    "A": "Pozzik",
+    "H": "Rau"
+   },
+   "story": "La poussière des Salines rend tout le monde malade : ça tousse, ça coule, ça a de la fièvre. Apprends à décrire tes symptômes et à dire depuis combien de temps tu es malade.",
+   "race": {
+    "A": {
+     "title": "S'excuser d'être souffrant",
+     "lines": [
+      [
+       "សុំទោស ខ្ញុំមិនសូវស្រួលខ្លួន",
+       "Excusez-moi, je ne me sens pas très bien"
+      ],
+      [
+       "ខ្ញុំសុំត្រឡប់ទៅផ្ទះវិញ",
+       "Permettez-moi de rentrer chez moi"
+      ]
+     ],
+     "note": "មិនសូវ = « pas très » : plus doux que មិន seul. សុំ + verbe = demander la permission de faire quelque chose.",
+     "item": {
+      "t": "c",
+      "q": "En pleine réunion de l'Alliance, tu te sens mal. Tu t'excuses poliment :",
+      "opts": [
+       "សុំទោស ខ្ញុំមិនសូវស្រួលខ្លួន",
+       "ហៀរសំបោររហូត!",
+       "ខ្ញុំសុខភាពល្អ"
+      ],
+      "a": "សុំទោស ខ្ញុំមិនសូវស្រួលខ្លួន"
+     }
+    },
+    "H": {
+     "title": "Le rhume version orc",
+     "lines": [
+      [
+       "ហៀរសំបោររហូត!",
+       "Ça coule sans arrêt, cette morve !"
+      ],
+      [
+       "ក្អករហូតមិនឈប់!",
+       "Je tousse sans arrêt !"
+      ]
+     ],
+     "note": "រហូត = « sans arrêt, tout le temps ». ហៀរសំបោរ (le nez qui coule) est assez cru : entre copains seulement.",
+     "item": {
+      "t": "c",
+      "q": "Ton nez coule depuis ce matin. Entre orcs, tu râles :",
+      "opts": [
+       "ហៀរសំបោររហូត!",
+       "សុំទោស ខ្ញុំមិនសូវស្រួលខ្លួន",
+       "ខ្ញុំសប្បាយចិត្ត"
+      ],
+      "a": "ហៀរសំបោររហូត!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្អក",
+       "tousser"
+      ],
+      [
+       "ក្ដៅខ្លួន",
+       "avoir de la fièvre"
+      ],
+      [
+       "ផ្ដាសាយ",
+       "rhume"
+      ],
+      [
+       "វិលមុខ",
+       "avoir la tête qui tourne"
+      ],
+      [
+       "អស់កម្លាំង",
+       "épuisé"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai de la fièvre. »",
+     "opts": [
+      "ខ្ញុំក្ដៅខ្លួន",
+      "ខ្ញុំក្អក",
+      "ខ្ញុំក្ដៅណាស់"
+     ],
+     "a": "ខ្ញុំក្ដៅខ្លួន"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំក្អកបីថ្ងៃហើយ",
+     "q": "Depuis quand la personne tousse-t-elle ?",
+     "opts": [
+      "depuis trois jours",
+      "dans trois jours",
+      "trois fois par jour"
+     ],
+     "a": "depuis trois jours"
+    },
+    {
+     "t": "c",
+     "q": "« Je ne me sens pas bien. »",
+     "opts": [
+      "ខ្ញុំមិនស្រួលខ្លួន",
+      "ខ្ញុំមិនសប្បាយចិត្ត",
+      "ខ្ញុំមិនឃ្លាន"
+     ],
+     "a": "ខ្ញុំមិនស្រួលខ្លួន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pozzik",
+      "H": "Rau"
+     },
+     "v": "m",
+     "line": "ឈឺអី?",
+     "fr": "Qu'est-ce que tu as ?",
+     "opts": [
+      "ខ្ញុំផ្ដាសាយ ហៀរសំបោរ",
+      "ខ្ញុំអាយុសាមសិបឆ្នាំ",
+      "នៅខាងស្ដាំ"
+     ],
+     "a": "ខ្ញុំផ្ដាសាយ ហៀរសំបោរ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំឈឺក្បាល ពីរថ្ងៃ___",
+     "fr": "J'ai mal à la tête depuis deux jours.",
+     "opts": [
+      "ហើយ",
+      "ទេ",
+      "ណាស់"
+     ],
+     "a": "ហើយ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Symptôme",
+      "Partie du corps"
+     ],
+     "items": [
+      [
+       "ក្អក",
+       0
+      ],
+      [
+       "ក្ដៅខ្លួន",
+       0
+      ],
+      [
+       "វិលមុខ",
+       0
+      ],
+      [
+       "ខ្នង",
+       1
+      ],
+      [
+       "ជង្គង់",
+       1
+      ],
+      [
+       "ច្រមុះ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Je tousse depuis une semaine. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ក្អក",
+      "មួយសប្ដាហ៍",
+      "ទេ"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំក្អកមួយសប្ដាហ៍ហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Mon fils a de la fièvre.",
+     "words": [
+      "កូនប្រុស",
+      "ខ្ញុំ",
+      "ក្ដៅខ្លួន"
+     ]
+    },
+    {
+     "t": "l",
+     "say": "គាត់វិលមុខ ហើយអស់កម្លាំង",
+     "q": "Comment va-t-il ?",
+     "opts": [
+      "Il a la tête qui tourne et il est épuisé",
+      "Il a de la fièvre et il tousse",
+      "Il a mal aux dents"
+     ],
+     "a": "Il a la tête qui tourne et il est épuisé"
+    },
+    {
+     "t": "t",
+     "q": "Écris « tousser » en khmer.",
+     "a": [
+      "ក្អក"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំផ្ដាសាយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'ai le nez qui coule. »",
+     "opts": [
+      "ខ្ញុំហៀរសំបោរ",
+      "ខ្ញុំក្អក",
+      "ខ្ញុំក្ដៅខ្លួន"
+     ],
+     "a": "ខ្ញុំហៀរសំបោរ"
+    },
+    {
+     "t": "c",
+     "q": "« Il a de la fièvre depuis deux jours. »",
+     "opts": [
+      "គាត់ក្ដៅខ្លួនពីរថ្ងៃហើយ",
+      "គាត់ក្ដៅខ្លួនពីរដង",
+      "គាត់នឹងក្ដៅខ្លួនពីរថ្ងៃ"
+     ],
+     "a": "គាត់ក្ដៅខ្លួនពីរថ្ងៃហើយ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំឈឺក ហើយក្អក",
+     "q": "Quels sont ses symptômes ?",
+     "opts": [
+      "mal à la gorge et toux",
+      "fièvre et nez qui coule",
+      "mal au ventre"
+     ],
+     "a": "mal à la gorge et toux"
+    },
+    {
+     "t": "l",
+     "say": "ប្អូនខ្ញុំផ្ដាសាយមួយសប្ដាហ៍ហើយ",
+     "q": "Depuis quand est-il enrhumé ?",
+     "opts": [
+      "depuis une semaine",
+      "depuis un mois",
+      "depuis un jour"
+     ],
+     "a": "depuis une semaine"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pozzik",
+      "H": "Rau"
+     },
+     "v": "m",
+     "line": "បងមិនស្រួលខ្លួនមែនទេ?",
+     "fr": "Tu ne te sens pas bien, c'est ça ?",
+     "opts": [
+      "បាទ ខ្ញុំក្ដៅខ្លួន",
+      "ខ្ញុំខ្ពស់មួយម៉ែត្រ",
+      "ថ្ងៃបីដង"
+     ],
+     "a": "បាទ ខ្ញុំក្ដៅខ្លួន"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ ចង់អង្គុយ",
+     "fr": "J'ai la tête qui tourne, je veux m'asseoir.",
+     "opts": [
+      "វិលមុខ",
+      "សប្បាយចិត្ត",
+      "ហៀរសំបោរ"
+     ],
+     "a": "វិលមុខ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça va",
+      "Ça ne va pas"
+     ],
+     "items": [
+      [
+       "សុខភាពល្អ",
+       0
+      ],
+      [
+       "ស្រួលខ្លួន",
+       0
+      ],
+      [
+       "ធូរហើយ",
+       0
+      ],
+      [
+       "ក្ដៅខ្លួន",
+       1
+      ],
+      [
+       "ផ្ដាសាយ",
+       1
+      ],
+      [
+       "វិលមុខ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« J'ai de la fièvre depuis trois jours. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ក្ដៅខ្លួន",
+      "បី",
+      "ដង",
+      "ហើយ"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំក្ដៅខ្លួនបីថ្ងៃហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Ma mère tousse beaucoup.",
+     "words": [
+      "ម្ដាយ",
+      "ខ្ញុំ",
+      "ក្អក",
+      "ច្រើន"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំឈឺក"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Chez le médecin",
+   "giver": {
+    "A": "Kravel",
+    "H": "Hagar"
+   },
+   "story": "Il faut voir un soigneur, passer à la pharmacie et suivre le traitement. Apprends à parler au médecin, à comprendre combien de comprimés prendre… et à raconter que tu es allé chez le docteur.",
+   "race": {
+    "A": {
+     "title": "Parler au médecin avec respect",
+     "lines": [
+      [
+       "លោកគ្រូពេទ្យ សូមជួយពិនិត្យខ្ញុំផង",
+       "Docteur, pourriez-vous m'examiner, s'il vous plaît ?"
+      ],
+      [
+       "អរគុណលោកគ្រូពេទ្យ",
+       "Merci, docteur"
+      ]
+     ],
+     "note": "On s'adresse au médecin avec លោកគ្រូពេទ្យ (« monsieur le docteur »). ផង en fin de phrase adoucit la demande.",
+     "item": {
+      "t": "c",
+      "q": "Tu demandes poliment au médecin de t'examiner :",
+      "opts": [
+       "លោកគ្រូពេទ្យ សូមជួយពិនិត្យខ្ញុំផង",
+       "យកថ្នាំខ្លាំងៗមក!",
+       "ថ្នាំនេះល្វីងស្លាប់!"
+      ],
+      "a": "លោកគ្រូពេទ្យ សូមជួយពិនិត្យខ្ញុំផង"
+     }
+    },
+    "H": {
+     "title": "Le soigneur, version orc",
+     "lines": [
+      [
+       "យកថ្នាំខ្លាំងៗមក!",
+       "Apporte des remèdes costauds !"
+      ],
+      [
+       "ថ្នាំនេះល្វីងស្លាប់!",
+       "Ce remède est amer à en crever !"
+      ]
+     ],
+     "note": "យក…មក = « apporte… ». Répéter l'adjectif (ខ្លាំងៗ) insiste : « bien forts ».",
+     "item": {
+      "t": "c",
+      "q": "Le chaman te tend une tisane. Toi, tu veux du costaud :",
+      "opts": [
+       "យកថ្នាំខ្លាំងៗមក!",
+       "លោកគ្រូពេទ្យ សូមជួយពិនិត្យខ្ញុំផង",
+       "អរគុណលោកគ្រូពេទ្យ"
+      ],
+      "a": "យកថ្នាំខ្លាំងៗមក!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ថ្នាំ",
+       "médicament"
+      ],
+      [
+       "លេបថ្នាំ",
+       "prendre un médicament"
+      ],
+      [
+       "ហាងលក់ថ្នាំ",
+       "pharmacie"
+      ],
+      [
+       "ពេទ្យធ្មេញ",
+       "dentiste"
+      ],
+      [
+       "ពិនិត្យ",
+       "examiner"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Hier, je suis allé chez le médecin. »",
+     "opts": [
+      "ម្សិលមិញ ខ្ញុំបានទៅពេទ្យ",
+      "ស្អែក ខ្ញុំនឹងទៅពេទ្យ",
+      "ម្សិលមិញ ខ្ញុំបានទៅផ្សារ"
+     ],
+     "a": "ម្សិលមិញ ខ្ញុំបានទៅពេទ្យ"
+    },
+    {
+     "t": "l",
+     "say": "លេបថ្នាំមួយគ្រាប់ ថ្ងៃបីដង",
+     "q": "Que dit le médecin ?",
+     "opts": [
+      "un comprimé, trois fois par jour",
+      "trois comprimés, une fois par jour",
+      "un comprimé tous les trois jours"
+     ],
+     "a": "un comprimé, trois fois par jour"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kravel",
+      "H": "Hagar"
+     },
+     "v": "m",
+     "line": "ឈឺយូរហើយឬនៅ?",
+     "fr": "Ça fait longtemps que tu as mal ?",
+     "opts": [
+      "ពីរថ្ងៃហើយ",
+      "ថ្ងៃបីដង",
+      "នៅហាងលក់ថ្នាំ"
+     ],
+     "a": "ពីរថ្ងៃហើយ"
+    },
+    {
+     "t": "c",
+     "q": "J'ai mal aux dents. Je vais chez…",
+     "opts": [
+      "ពេទ្យធ្មេញ",
+      "ហាងលក់ថ្នាំ",
+      "ធនាគារ"
+     ],
+     "a": "ពេទ្យធ្មេញ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំត្រូវ___ថ្នាំ ថ្ងៃពីរដង",
+     "fr": "Je dois prendre le médicament deux fois par jour.",
+     "opts": [
+      "លេប",
+      "ពិនិត្យ",
+      "សម្រាក"
+     ],
+     "a": "លេប"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Lieu",
+      "Personne"
+     ],
+     "items": [
+      [
+       "មន្ទីរពេទ្យ",
+       0
+      ],
+      [
+       "ហាងលក់ថ្នាំ",
+       0
+      ],
+      [
+       "គ្រូពេទ្យ",
+       1
+      ],
+      [
+       "ពេទ្យធ្មេញ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kravel",
+      "H": "Hagar"
+     },
+     "v": "m",
+     "line": "បងទៅហាងលក់ថ្នាំទេ?",
+     "fr": "Tu vas à la pharmacie ?",
+     "opts": [
+      "បាទ ទៅឥឡូវហ្នឹង",
+      "បាទ ថ្ងៃបីដង",
+      "ពេទ្យធ្មេញ"
+     ],
+     "a": "បាទ ទៅឥឡូវហ្នឹង"
+    },
+    {
+     "t": "e",
+     "ctx": "« Le médecin m'a examiné. »",
+     "toks": [
+      "គ្រូពេទ្យ",
+      "បាន",
+      "លេប",
+      "ខ្ញុំ"
+     ],
+     "bad": 2,
+     "fix": "គ្រូពេទ្យបានពិនិត្យខ្ញុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Ce matin, je suis allé à la pharmacie.",
+     "words": [
+      "ព្រឹកនេះ",
+      "ខ្ញុំ",
+      "បាន",
+      "ទៅ",
+      "ហាងលក់ថ្នាំ"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « médicament » en khmer.",
+     "a": [
+      "ថ្នាំ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំត្រូវលេបថ្នាំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le médecin m'a donné des médicaments. »",
+     "opts": [
+      "គ្រូពេទ្យបានឲ្យថ្នាំខ្ញុំ",
+      "គ្រូពេទ្យបានលេបថ្នាំ",
+      "ខ្ញុំបានឲ្យថ្នាំគ្រូពេទ្យ"
+     ],
+     "a": "គ្រូពេទ្យបានឲ្យថ្នាំខ្ញុំ"
+    },
+    {
+     "t": "c",
+     "q": "Où achètes-tu des médicaments ?",
+     "opts": [
+      "នៅហាងលក់ថ្នាំ",
+      "នៅពេទ្យធ្មេញ",
+      "នៅសាលារៀន"
+     ],
+     "a": "នៅហាងលក់ថ្នាំ"
+    },
+    {
+     "t": "l",
+     "say": "លេបថ្នាំពីរគ្រាប់ ពេលព្រឹក និងពេលល្ងាច",
+     "q": "Comment prendre le médicament ?",
+     "opts": [
+      "deux comprimés, matin et soir",
+      "deux comprimés, le matin seulement",
+      "un comprimé, le soir"
+     ],
+     "a": "deux comprimés, matin et soir"
+    },
+    {
+     "t": "l",
+     "say": "ម្សិលមិញ ខ្ញុំបានទៅពេទ្យធ្មេញ",
+     "q": "Où la personne est-elle allée hier ?",
+     "opts": [
+      "chez le dentiste",
+      "à la pharmacie",
+      "à l'hôpital"
+     ],
+     "a": "chez le dentiste"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kravel",
+      "H": "Hagar"
+     },
+     "v": "m",
+     "line": "លេបថ្នាំនេះ ថ្ងៃប៉ុន្មានដង?",
+     "fr": "Ce médicament, combien de fois par jour ?",
+     "opts": [
+      "ថ្ងៃពីរដង",
+      "ពីរគ្រាប់",
+      "ពីរថ្ងៃហើយ"
+     ],
+     "a": "ថ្ងៃពីរដង"
+    },
+    {
+     "t": "g",
+     "q": "គ្រូពេទ្យ___ខ្ញុំ ហើយឲ្យថ្នាំ",
+     "fr": "Le médecin m'examine et me donne un médicament.",
+     "opts": [
+      "ពិនិត្យ",
+      "លេប",
+      "សម្រាក"
+     ],
+     "a": "ពិនិត្យ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Combien de fois ? (ដង)",
+      "Combien de comprimés ? (គ្រាប់)"
+     ],
+     "items": [
+      [
+       "ថ្ងៃមួយដង",
+       0
+      ],
+      [
+       "ថ្ងៃពីរដង",
+       0
+      ],
+      [
+       "ថ្ងៃបួនដង",
+       0
+      ],
+      [
+       "មួយគ្រាប់",
+       1
+      ],
+      [
+       "ពីរគ្រាប់",
+       1
+      ],
+      [
+       "កន្លះគ្រាប់",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Je suis déjà allé chez le médecin. »",
+     "toks": [
+      "ខ្ញុំ",
+      "នឹង",
+      "ទៅពេទ្យ",
+      "ហើយ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំបានទៅពេទ្យហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Demain, je dois aller chez le dentiste.",
+     "words": [
+      "ស្អែក",
+      "ខ្ញុំ",
+      "ត្រូវ",
+      "ទៅ",
+      "ពេទ្យធ្មេញ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ទៅហាងលក់ថ្នាំ"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Les bons conseils",
+   "giver": {
+    "A": "Hemet Nesingwary Jr.",
+    "H": "Kanati"
+   },
+   "story": "Pour rester en forme, il faut bouger, bien manger et dormir. Apprends à donner un conseil, à dire ce qu'il faut ou ne faut pas faire, et à être d'accord… ou pas !",
+   "race": {
+    "A": {
+     "title": "Conseiller avec tact",
+     "lines": [
+      [
+       "លោកគួរតែសម្រាកបន្តិច",
+       "Vous devriez vous reposer un peu"
+      ],
+      [
+       "ខ្ញុំយល់ស្របជាមួយលោក",
+       "Je suis d'accord avec vous"
+      ]
+     ],
+     "note": "គួរតែ = « vous devriez vraiment » : un conseil appuyé, mais poli. ជាមួយ = avec.",
+     "item": {
+      "t": "c",
+      "q": "Le capitaine est épuisé. Tu lui conseilles poliment de se reposer :",
+      "opts": [
+       "លោកគួរតែសម្រាកបន្តិច",
+       "កុំខ្ជិល! ទៅហាត់ប្រាណទៅ!",
+       "មិនពិតទេ!"
+      ],
+      "a": "លោកគួរតែសម្រាកបន្តិច"
+     }
+    },
+    "H": {
+     "title": "Coacher à l'orc",
+     "lines": [
+      [
+       "កុំខ្ជិល! ទៅហាត់ប្រាណទៅ!",
+       "Pas de flemme ! Va t'entraîner !"
+      ],
+      [
+       "មិនពិតទេ!",
+       "C'est faux, ça !"
+      ]
+     ],
+     "note": "ទៅ… ទៅ ! = « allez, vas-y ! », un ordre direct. មិនពិតទេ = « c'est faux » : pour contredire sans détour.",
+     "item": {
+      "t": "c",
+      "q": "Ton grunt traîne au lit à midi. Tu le secoues :",
+      "opts": [
+       "កុំខ្ជិល! ទៅហាត់ប្រាណទៅ!",
+       "លោកគួរតែសម្រាកបន្តិច",
+       "ខ្ញុំយល់ស្របជាមួយលោក"
+      ],
+      "a": "កុំខ្ជិល! ទៅហាត់ប្រាណទៅ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គួរ",
+       "devoir (conseil)"
+      ],
+      [
+       "មិនគួរ",
+       "ne pas devoir"
+      ],
+      [
+       "សម្រាក",
+       "se reposer"
+      ],
+      [
+       "ហាត់ប្រាណ",
+       "faire du sport"
+      ],
+      [
+       "ត្រូវហើយ",
+       "c'est vrai"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Tu devrais te reposer. »",
+     "opts": [
+      "បងគួរសម្រាក",
+      "បងកំពុងសម្រាក",
+      "បងទើបតែសម្រាក"
+     ],
+     "a": "បងគួរសម្រាក"
+    },
+    {
+     "t": "l",
+     "say": "អ្នកមិនគួរជក់បារីទេ",
+     "q": "Quel conseil donne-t-on ?",
+     "opts": [
+      "ne pas fumer",
+      "faire du sport",
+      "se reposer"
+     ],
+     "a": "ne pas fumer"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hemet Nesingwary Jr.",
+      "H": "Kanati"
+     },
+     "v": "m",
+     "line": "ហាត់ប្រាណ ល្អណាស់សម្រាប់សុខភាព",
+     "fr": "Le sport, c'est très bon pour la santé.",
+     "opts": [
+      "ត្រូវហើយ ខ្ញុំយល់ស្រប",
+      "ខ្ញុំឈឺក្បាល",
+      "ថ្ងៃបីដង"
+     ],
+     "a": "ត្រូវហើយ ខ្ញុំយល់ស្រប"
+    },
+    {
+     "t": "g",
+     "q": "បងផ្ដាសាយ បង___ផឹកទឹកក្ដៅ",
+     "fr": "Tu as un rhume, tu devrais boire de l'eau chaude.",
+     "opts": [
+      "គួរ",
+      "កុំ",
+      "មិនគួរ"
+     ],
+     "a": "គួរ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Bon pour la santé",
+      "Mauvais pour la santé"
+     ],
+     "items": [
+      [
+       "ហាត់ប្រាណ",
+       0
+      ],
+      [
+       "ញ៉ាំបន្លែ",
+       0
+      ],
+      [
+       "ដើរ",
+       0
+      ],
+      [
+       "ជក់បារី",
+       1
+      ],
+      [
+       "ផឹកស្រាច្រើន",
+       1
+      ],
+      [
+       "ញ៉ាំស្ករច្រើន",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je ne suis pas d'accord. »",
+     "opts": [
+      "ខ្ញុំមិនយល់ស្របទេ",
+      "ខ្ញុំមិនយល់ទេ",
+      "ខ្ញុំមិនស្រួលខ្លួនទេ"
+     ],
+     "a": "ខ្ញុំមិនយល់ស្របទេ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Tu ne devrais pas manger trop de sucre. »",
+     "toks": [
+      "បង",
+      "គួរ",
+      "ញ៉ាំ",
+      "ស្ករ",
+      "ច្រើនពេក"
+     ],
+     "bad": 1,
+     "fix": "បងមិនគួរញ៉ាំស្ករច្រើនពេកទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut courir tous les matins.",
+     "words": [
+      "ត្រូវ",
+      "រត់",
+      "រាល់ព្រឹក"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « se reposer » en khmer.",
+     "a": [
+      "សម្រាក"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំយល់ស្រប"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Tu ne devrais pas boire d'alcool. »",
+     "opts": [
+      "បងមិនគួរផឹកស្រាទេ",
+      "បងគួរផឹកស្រា",
+      "បងមិនចូលចិត្តផឹកស្រាទេ"
+     ],
+     "a": "បងមិនគួរផឹកស្រាទេ"
+    },
+    {
+     "t": "c",
+     "q": "« Il faut dormir huit heures. »",
+     "opts": [
+      "ត្រូវគេងប្រាំបីម៉ោង",
+      "ត្រូវគេងម៉ោងប្រាំបី",
+      "កុំគេងប្រាំបីម៉ោង"
+     ],
+     "a": "ត្រូវគេងប្រាំបីម៉ោង"
+    },
+    {
+     "t": "l",
+     "say": "បងគួរញ៉ាំបន្លែច្រើន",
+     "q": "Quel conseil donne-t-on ?",
+     "opts": [
+      "manger beaucoup de légumes",
+      "manger moins de légumes",
+      "acheter des légumes"
+     ],
+     "a": "manger beaucoup de légumes"
+    },
+    {
+     "t": "l",
+     "say": "មិនពិតទេ គាត់មិនឈឺទេ",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Ce n'est pas vrai, il n'est pas malade",
+      "C'est vrai, il est malade",
+      "Il est un peu malade"
+     ],
+     "a": "Ce n'est pas vrai, il n'est pas malade"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hemet Nesingwary Jr.",
+      "H": "Kanati"
+     },
+     "v": "m",
+     "line": "ខ្ញុំឈឺក្បាល ធ្វើម៉េចល្អ?",
+     "fr": "J'ai mal à la tête, qu'est-ce que je fais ?",
+     "opts": [
+      "បងគួរសម្រាកបន្តិច",
+      "បងគួររត់ច្រើន",
+      "ខ្ញុំយល់ស្រប"
+     ],
+     "a": "បងគួរសម្រាកបន្តិច"
+    },
+    {
+     "t": "g",
+     "q": "___ញ៉ាំស្ករច្រើនពេក",
+     "fr": "Ne mange pas trop de sucre.",
+     "opts": [
+      "កុំ",
+      "គួរ",
+      "ត្រូវ"
+     ],
+     "a": "កុំ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Conseil (គួរ)",
+      "Obligation (ត្រូវ)"
+     ],
+     "items": [
+      [
+       "បងគួរសម្រាក",
+       0
+      ],
+      [
+       "បងគួរដើរច្រើន",
+       0
+      ],
+      [
+       "គួរតែទៅពេទ្យ",
+       0
+      ],
+      [
+       "ត្រូវលេបថ្នាំ",
+       1
+      ],
+      [
+       "ត្រូវបិទទ្វារ",
+       1
+      ],
+      [
+       "ត្រូវមកម៉ោងប្រាំបី",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Tu devrais faire du sport. »",
+     "toks": [
+      "បង",
+      "កុំ",
+      "ហាត់ប្រាណ"
+     ],
+     "bad": 1,
+     "fix": "បងគួរហាត់ប្រាណ"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut boire beaucoup d'eau.",
+     "words": [
+      "ត្រូវ",
+      "ផឹក",
+      "ទឹក",
+      "ច្រើន"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "កុំញ៉ាំច្រើនពេក"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Comment tu te sens ?",
+   "giver": {
+    "A": "Pilote gnome",
+    "H": "Brave de Librevent"
+   },
+   "story": "Avant la grande course, les nerfs lâchent. Après, c'est la joie… ou la colère. Apprends à dire ce que tu ressens, à rassurer les autres et à les féliciter.",
+   "race": {
+    "A": {
+     "title": "Rassurer et féliciter",
+     "lines": [
+      [
+       "សូមកុំបារម្ភ",
+       "Ne vous inquiétez pas"
+      ],
+      [
+       "សូមអបអរសាទរ!",
+       "Félicitations !"
+      ]
+     ],
+     "note": "សូម + កុំ = « prière de ne pas » (vu en A1-7). សូមអបអរសាទរ est la formule polie pour féliciter.",
+     "item": {
+      "t": "c",
+      "q": "Le pilote gnome a gagné la course. Tu le félicites poliment :",
+      "opts": [
+       "សូមអបអរសាទរ!",
+       "ធុញហើយ!",
+       "ខឹងណាស់!"
+      ],
+      "a": "សូមអបអរសាទរ!"
+     }
+    },
+    "H": {
+     "title": "Ronchonner",
+     "lines": [
+      [
+       "ធុញហើយ!",
+       "J'en ai marre !"
+      ],
+      [
+       "ខឹងណាស់!",
+       "Je suis furax !"
+      ]
+     ],
+     "note": "ធុញ = s'ennuyer, en avoir assez ; avec ហើយ : « là, j'en ai marre ! ». À dire entre amis, pas devant un chef !",
+     "item": {
+      "t": "c",
+      "q": "Ça fait trois heures que tu attends le zeppelin. Tu craques :",
+      "opts": [
+       "ធុញហើយ!",
+       "សូមអបអរសាទរ!",
+       "សូមកុំបារម្ភ"
+      ],
+      "a": "ធុញហើយ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សប្បាយចិត្ត",
+       "content"
+      ],
+      [
+       "បារម្ភ",
+       "inquiet"
+      ],
+      [
+       "ខឹង",
+       "fâché"
+      ],
+      [
+       "ធុញ",
+       "en avoir marre"
+      ],
+      [
+       "ស្ត្រេស",
+       "stressé"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je suis très content ! »",
+     "opts": [
+      "ខ្ញុំសប្បាយចិត្តណាស់!",
+      "ខ្ញុំខឹងណាស់!",
+      "ខ្ញុំអស់កម្លាំងណាស់!"
+     ],
+     "a": "ខ្ញុំសប្បាយចិត្តណាស់!"
+    },
+    {
+     "t": "l",
+     "say": "កុំបារម្ភ ខ្ញុំធូរហើយ",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Ne t'inquiète pas, je vais mieux",
+      "Je suis inquiète, j'ai mal",
+      "Je suis fâchée contre toi"
+     ],
+     "a": "Ne t'inquiète pas, je vais mieux"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pilote gnome",
+      "H": "Brave de Librevent"
+     },
+     "v": "m",
+     "line": "ថ្ងៃនេះ បងសុខសប្បាយទេ?",
+     "fr": "Ça va, aujourd'hui ?",
+     "opts": [
+      "មិនសូវស្រួលខ្លួនទេ ខ្ញុំអស់កម្លាំង",
+      "ខ្ញុំឈ្មោះធីបូ",
+      "ថ្ងៃបីដង"
+     ],
+     "a": "មិនសូវស្រួលខ្លួនទេ ខ្ញុំអស់កម្លាំង"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ ព្រោះម្ដាយខ្ញុំឈឺ",
+     "fr": "Je suis inquiet parce que ma mère est malade.",
+     "opts": [
+      "បារម្ភ",
+      "សប្បាយចិត្ត",
+      "ធុញ"
+     ],
+     "a": "បារម្ភ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Émotion positive",
+      "Émotion négative"
+     ],
+     "items": [
+      [
+       "សប្បាយចិត្ត",
+       0
+      ],
+      [
+       "ធូរហើយ",
+       0
+      ],
+      [
+       "សុខភាពល្អ",
+       0
+      ],
+      [
+       "ខឹង",
+       1
+      ],
+      [
+       "បារម្ភ",
+       1
+      ],
+      [
+       "ស្ត្រេស",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Ton ami s'inquiète pour toi. Tu le rassures :",
+     "opts": [
+      "កុំបារម្ភ",
+      "កុំខឹង",
+      "កុំជក់បារី"
+     ],
+     "a": "កុំបារម្ភ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je suis fatigué, je veux dormir. »",
+     "toks": [
+      "ខ្ញុំ",
+      "សប្បាយចិត្ត",
+      "ចង់",
+      "គេង"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំអស់កម្លាំង ចង់គេង"
+    },
+    {
+     "t": "o",
+     "fr": "Aujourd'hui, ma petite sœur est très contente.",
+     "words": [
+      "ថ្ងៃនេះ",
+      "ប្អូនស្រី",
+      "ខ្ញុំ",
+      "សប្បាយចិត្ត",
+      "ណាស់"
+     ]
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំខឹងណាស់ ព្រោះឡានខូច",
+     "q": "Pourquoi la personne est-elle fâchée ?",
+     "opts": [
+      "sa voiture est en panne",
+      "il pleut",
+      "elle est malade"
+     ],
+     "a": "sa voiture est en panne"
+    },
+    {
+     "t": "t",
+     "q": "Écris « fâché » en khmer.",
+     "a": [
+      "ខឹង"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំស្ត្រេសណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je m'inquiète pour mon fils. »",
+     "opts": [
+      "ខ្ញុំបារម្ភពីកូនប្រុសខ្ញុំ",
+      "ខ្ញុំខឹងកូនប្រុសខ្ញុំ",
+      "ខ្ញុំធុញកូនប្រុសខ្ញុំ"
+     ],
+     "a": "ខ្ញុំបារម្ភពីកូនប្រុសខ្ញុំ"
+    },
+    {
+     "t": "c",
+     "q": "« Je m'ennuie. »",
+     "opts": [
+      "ខ្ញុំធុញ",
+      "ខ្ញុំខឹង",
+      "ខ្ញុំឈឺ"
+     ],
+     "a": "ខ្ញុំធុញ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំស្ត្រេសណាស់ ស្អែកមានការប្រឡង",
+     "q": "Pourquoi la personne est-elle stressée ?",
+     "opts": [
+      "Elle a un examen demain",
+      "Elle est malade",
+      "Elle a perdu son travail"
+     ],
+     "a": "Elle a un examen demain"
+    },
+    {
+     "t": "l",
+     "say": "ម្ដាយខ្ញុំសប្បាយចិត្ត ព្រោះគាត់ធូរហើយ",
+     "q": "Pourquoi sa mère est-elle contente ?",
+     "opts": [
+      "elle va mieux",
+      "il fait beau",
+      "elle a gagné la course"
+     ],
+     "a": "elle va mieux"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pilote gnome",
+      "H": "Brave de Librevent"
+     },
+     "v": "m",
+     "line": "ហេតុអ្វីបងខឹង?",
+     "fr": "Pourquoi tu es fâché ?",
+     "opts": [
+      "ព្រោះម៉ូតូខ្ញុំខូច",
+      "ព្រោះខ្ញុំសប្បាយចិត្ត",
+      "ថ្ងៃបីដង"
+     ],
+     "a": "ព្រោះម៉ូតូខ្ញុំខូច"
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ គាត់ធូរហើយ",
+     "fr": "Ne t'inquiète pas, il va mieux.",
+     "opts": [
+      "បារម្ភ",
+      "សប្បាយចិត្ត",
+      "ហាត់ប្រាណ"
+     ],
+     "a": "បារម្ភ"
+    },
+    {
+     "t": "c",
+     "q": "Ton ami vient de gagner la course. Il est…",
+     "opts": [
+      "សប្បាយចិត្ត",
+      "ខឹង",
+      "បារម្ភ"
+     ],
+     "a": "សប្បាយចិត្ត"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je suis triste aujourd'hui. »",
+     "toks": [
+      "ថ្ងៃនេះ",
+      "ខ្ញុំ",
+      "សប្បាយចិត្ត"
+     ],
+     "bad": 2,
+     "fix": "ថ្ងៃនេះខ្ញុំមិនសប្បាយចិត្ត"
+    },
+    {
+     "t": "o",
+     "fr": "Aujourd'hui, je suis en bonne santé.",
+     "words": [
+      "ថ្ងៃនេះ",
+      "ខ្ញុំ",
+      "សុខភាពល្អ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "កុំខឹង"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Chef de clan galak",
+   "H": "Arikara"
+  },
+  "story": {
+   "A": "Le chef de clan galak et ses centaures attaquent les pilotes blessés sur la route de la Piste des Mirages. Pour l'arrêter, il faut connaître le corps, les maux et les remèdes… et garder son calme.",
+   "H": "Arikara, une wyverne géante, fond sur les braves qui montent au poste de Librevent. Pour la vaincre, il faut connaître le corps, les maux et les remèdes… et garder son calme."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null
+ },
+ "dungeon": "rfd"
+}

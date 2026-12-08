@@ -13,10 +13,11 @@ const app = $('#app');
 let tab = 'map';
 const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
   'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
-  'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak' };
+  'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak',
+  'a1-08.q1': 'q8_wrist', 'a1-08.q3': 'q8_belt', 'a1-08.q5': 'q8_head' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -180,7 +181,7 @@ function mapView(c) {
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
     h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-8 · En forme !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-9 · Bonnes vacances !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -809,6 +810,7 @@ function runSession(cfg) {
   if (M?.extra) { R.bossHP += M.extra; R.bossMax += M.extra; }
   const fctx = { translit: trOn || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
   const later = (f, ms) => R.tm.push(setTimeout(f, ms));
+  const healK = () => mid === 'plague' ? M.heal : 1;
   const every = (f, ms) => R.tm.push(setInterval(f, ms));
   const stopAll = () => { clearTimeout(R.timer); R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   // dégâts subis pendant la question (poison, gaz, noyade…) : la mort peut tomber avant la réponse
@@ -820,6 +822,8 @@ function runSession(cfg) {
     if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${20 + M.step * R.errs}`;
     if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) return ' · 😡 ENRAGÉ';
     if (mid === 'nova' && M.half && R.bossHP <= R.bossMax / 2) return ` · ${M.half} s par question !`;
+    if (mid === 'nova' && M.freeze) return ` · ❄️ gel : ${Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs)} s`;
+    if (mid === 'plague') return ' · 🤢 soins ÷ 2';
     return '';
   };
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
@@ -865,6 +869,11 @@ function runSession(cfg) {
     }
     if (mid === 'shuffle') later(() => { if (!$('#ex')) return; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); }); ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
     if (mid === 'gas') every(() => bleed(M.perSec), 1000);
+    if (mid === 'fireball') {
+      R.fbGone = false;
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fb>🔥 Boule de feu : réponds en moins de ${M.fast} s pour la renvoyer !</div>`);
+      later(() => { R.fbGone = true; const f = $('[data-fb]'); if (f) f.textContent = '🔥 Trop tard : la boule de feu t\'a touché.'; bleed(M.dmg, `🔥 −${M.dmg}`); }, M.fast * 1000);
+    }
     if (mid === 'sleep') later(() => { floatText('💤 Tu t\'endors…'); bleed(M.dmg); }, M.after * 1000);
     if (mid === 'whisper' && (it.t === 'l' || it.t === 'dlg')) {
       ex.classList.add('whisper');
@@ -881,6 +890,11 @@ function runSession(cfg) {
       const bar = $('[data-timer]'), T = sec * 1000, t0 = Date.now();
       ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ ${sec} s</div>`);
       if (M.fade) later(() => $('#ex')?.classList.add('faded'), M.fade * 1000);
+      if (M.freeze) {
+        const fz = Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs);
+        ex.classList.add('rooted', 'frozen'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fz>❄️ Réponses gelées : ${fz} s</div>`);
+        later(() => { $('#ex')?.classList.remove('rooted', 'frozen'); $('[data-fz]')?.remove(); }, fz * 1000);
+      }
       if (M.drown) every(() => bleed(M.drown), 1000);
       const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: `Temps écoulé : ${M.name} t'a touché.` }); } else R.timer = setTimeout(tick, 100); };
       tick();
@@ -898,7 +912,7 @@ function runSession(cfg) {
     const ab = k.ability;
     if (ab.id === 'heroic' && R.rage >= 100) { if (R.api.elim(2)) { R.rage = 0; floatText('Frappe héroïque !'); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
     else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
-    else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .35)); sfx('lvl'); floatText('✨ Soins rapides'); }
+    else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .35 * healK())); sfx('lvl'); floatText('✨ Soins rapides'); }
     else if (ab.id === 'eviscerate' && R.energy >= 60) { R.energy -= 60; R.bossHP = Math.max(0, R.bossHP - 3); sfx('hit'); floatText('Éviscération ! −3'); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } }
     else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = true; floatText('🛡️ Imposition des mains'); }
     else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; floatText('🐑 Métamorphose !'); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
@@ -908,14 +922,14 @@ function runSession(cfg) {
   function drink() {
     if (R.potUsed || !(c.bag.potion > 0)) return;
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
-    R.potUsed = true; c.bag.potion--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .4)); sfx('lvl'); floatText('🧪 Potion de soins'); saveLocal(); rehud();
+    R.potUsed = true; c.bag.potion--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .4 * healK())); sfx('lvl'); floatText('🧪 Potion de soins'); saveLocal(); rehud();
   }
   async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }]) === 1) leave(); }
 
   function answer(ok, info) {
     stopAll();
     if (R.dead) return;
-    $('#ex')?.classList.remove('faded', 'rooted');
+    $('#ex')?.classList.remove('faded', 'rooted', 'frozen');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
     if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
@@ -929,7 +943,9 @@ function runSession(cfg) {
       if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${M.n}`), 80); }
       if (combat) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
-        R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1));
+        const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
+        R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back);
+        if (back) later(() => floatText('🔥 Renvoyée ! −1'), 120);
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
         if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20);
       }
@@ -942,6 +958,7 @@ function runSession(cfg) {
         R.errs++;
         let dmg = 20, tag = '';
         if (mid === 'weakness') dmg *= M.mult || 2;
+        if (mid === 'plague') { dmg = M.dmg; tag = '🤢'; }
         if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) { dmg *= 2; tag = '😡'; }
         if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
         if (mid === 'frenzy') { dmg = 20 + M.step * (R.errs - 1); tag = '🐺'; }

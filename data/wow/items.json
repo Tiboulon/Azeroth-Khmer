@@ -1717,5 +1717,206 @@
    "int": 8,
    "agi": 2
   }
+ },
+ "q8_wrist_A": {
+  "name": "Brassards de pilote",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "str": 2
+  }
+ },
+ "q8_wrist_H": {
+  "name": "Brassards de Librevent",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "str": 2
+  }
+ },
+ "q8_belt_A": {
+  "name": "Ceinture de la Piste des Mirages",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "int": 2
+  }
+ },
+ "q8_belt_H": {
+  "name": "Ceinture de coureur des mesas",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "int": 2
+  }
+ },
+ "q8_head_A": {
+  "name": "Casque de pilote gnome",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 2,
+   "spi": 2
+  }
+ },
+ "q8_head_H": {
+  "name": "Coiffe de brave tauren",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 2,
+   "spi": 2
+  }
+ },
+ "elite8_neck_A": {
+  "name": "Collier galak",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 2
+  }
+ },
+ "elite8_neck_H": {
+  "name": "Pendentif d'Arikara",
+  "slot": "cou",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 2
+  }
+ },
+ "rfd_10776": {
+  "id": 10776,
+  "name": "Cape d'araignée soyeuse",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 12
+  }
+ },
+ "rfd_10775": {
+  "id": 10775,
+  "name": "Carapace de Tuten'kash",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 5,
+   "agi": 3
+  }
+ },
+ "rfd_10777": {
+  "id": 10777,
+  "name": "Gants d'arachnide",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "sta": 4
+  }
+ },
+ "rfd_10770": {
+  "id": 10770,
+  "name": "Crâne sans vie de Mordresh",
+  "slot": "main gauche",
+  "q": 3,
+  "stats": {
+   "spi": 6,
+   "int": 6
+  }
+ },
+ "rfd_10769": {
+  "id": 10769,
+  "name": "Oeil luminescent de Mordresh",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 9,
+   "spi": 3
+  }
+ },
+ "rfd_10771": {
+  "id": 10771,
+  "name": "Echarpe de mage mortel",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 12
+  }
+ },
+ "rfd_10772": {
+  "id": 10772,
+  "name": "Fendoir de Glouton",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "sta": 4
+  }
+ },
+ "rfd_10774": {
+  "id": 10774,
+  "name": "Epaulières Fleur-de-peau",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 2,
+   "sta": 7,
+   "agi": 3
+  }
+ },
+ "rfd_274385": {
+  "id": 274385,
+  "name": "Chaîne d’abomination",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "str": 3,
+   "sta": 9
+  }
+ },
+ "rfd_10762": {
+  "id": 10762,
+  "name": "Robe de la liche",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "sta": 9
+  }
+ },
+ "rfd_10765": {
+  "id": 10765,
+  "name": "Doigts-d'os",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 6,
+   "sta": 6
+  }
+ },
+ "rfd_10763": {
+  "id": 10763,
+  "name": "Barbute en glace-acier",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "str": 6,
+   "sta": 3
+  }
  }
 }

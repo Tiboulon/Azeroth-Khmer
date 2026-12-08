@@ -910,5 +910,109 @@
     ]
    }
   ]
+ },
+ "rfd": {
+  "name": "Souilles de Tranchebauge",
+  "where": "Les Tarides (sud)",
+  "story": "Sous les ronces géantes des Tarides, les hommes-sangliers se sont alliés au Fléau. Une peste glacée s'y répand. Pour descendre jusqu'à la liche Amnennar, il faudra tout savoir du corps, des maladies et des remèdes de l'unité « En forme ! ».",
+  "bosses": [
+   {
+    "id": "tutenkash",
+    "name": "Tuten'kash",
+    "skill": "Lexique",
+    "story": "Une araignée géante, gonflée de poison, garde l'entrée des souilles. Pour l'abattre, nomme chaque partie du corps qu'elle menace, et chaque symptôme de son venin.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "rfd_10776",
+     "rfd_10775",
+     "rfd_10777"
+    ]
+   },
+   {
+    "id": "mordresh",
+    "name": "Mordresh Œil-de-feu",
+    "skill": "Grammaire",
+    "story": "Un squelette nécromancien, aux orbites en flammes. Il parle de remèdes et de conseils… tout en te lançant des boules de feu. Réponds vite pour les lui renvoyer.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 11,
+    "mechanic": {
+     "id": "fireball",
+     "name": "Boule de feu",
+     "desc": "Une boule de feu se charge pendant 5 secondes : une bonne réponse avant qu'elle parte la lui renvoie (2 coups au lieu d'un). Trop tard, elle te touche : −10 PV.",
+     "fast": 5,
+     "dmg": 10
+    },
+    "loot": [
+     "rfd_10770",
+     "rfd_10769",
+     "rfd_10771"
+    ]
+   },
+   {
+    "id": "glutton",
+    "name": "Glouton",
+    "skill": "Compréhension orale",
+    "story": "Une abomination recousue qui dévore tout. Sa puanteur rend malade : écoute bien ce qu'on te dit, les remèdes marchent moitié moins ici.",
+    "pool": [
+     "q5",
+     "q2",
+     "q3"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "plague",
+     "name": "Aura de maladie",
+     "desc": "Tes soins et ta potion ne rendent que la moitié des points de vie, et chaque erreur coûte 25 PV.",
+     "heal": 0.5,
+     "dmg": 25
+    },
+    "loot": [
+     "rfd_10772",
+     "rfd_10774",
+     "rfd_274385"
+    ]
+   },
+   {
+    "id": "amnennar",
+    "name": "Amnennar le Porte-froid",
+    "skill": "Bilan de l'unité",
+    "story": "La liche Amnennar règne sur les souilles gelées. Son souffle glace tout : à chaque erreur, le gel te saisit un peu plus.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Étreinte glaciale",
+     "desc": "15 secondes par question, mais les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur.",
+     "seconds": 15,
+     "freeze": 2,
+     "freezeStep": 1,
+     "freezeMax": 6
+    },
+    "loot": [
+     "rfd_10762",
+     "rfd_10765",
+     "rfd_10763"
+    ]
+   }
+  ]
  }
 }
