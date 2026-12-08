@@ -219,7 +219,8 @@
      "belt_of_the_fang",
      "serpents_shoulders",
      "snake_eye_kaleidoscope"
-    ]
+    ],
+    "f": true
    },
    {
     "id": "pythas",
@@ -622,7 +623,8 @@
      "gnomer_9452",
      "gnomer_9453",
      "gnomer_9454"
-    ]
+    ],
+    "f": true
    },
    {
     "id": "electro",
@@ -750,7 +752,8 @@
      "bfd_888",
      "bfd_3078",
      "bfd_11121"
-    ]
+    ],
+    "f": true
    },
    {
     "id": "kelris",
@@ -1012,6 +1015,109 @@
      "rfd_10765",
      "rfd_10763"
     ]
+   }
+  ]
+ },
+ "smcath": {
+  "name": "Monastère écarlate : Bibliothèque et Cathédrale",
+  "where": "Clairières de Tirisfal",
+  "story": "Au cœur du Monastère écarlate, la Croisade garde ses livres interdits dans la Bibliothèque et entraîne ses champions dans l'Armurerie. Tout au bout, dans la Cathédrale, Whitemane veille sur son commandant. Pour aller jusqu'à elle, il faudra tout savoir de l'unité « Bonnes vacances ! ».",
+  "bosses": [
+   {
+    "id": "loksey",
+    "name": "Maître-chien Loksey",
+    "skill": "Lexique",
+    "story": "Le maître-chien de la Croisade lâche ses molosses dans les rayons de la Bibliothèque. Nomme chaque chambre, chaque moyen de transport, chaque coin de nature avant qu'ils ne te rattrapent.",
+    "pool": [
+     "q1",
+     "q2",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": null,
+    "loot": [
+     "sm_7756",
+     "sm_7710",
+     "sm_10329"
+    ]
+   },
+   {
+    "id": "doan",
+    "name": "Arcaniste Doan",
+    "skill": "Grammaire",
+    "story": "Le gardien des livres interdits compare tout, raconte tout… et se cache derrière une bulle de magie arcanique dès qu'il faiblit. Vise juste, et ne faiblis pas.",
+    "pool": [
+     "q3",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "bubble",
+     "name": "Bulle arcanique",
+     "desc": "À mi-vie, Doan s'enferme dans une bulle : il faut 2 bonnes réponses d'affilée pour la crever, et elles ne le blessent pas. Une erreur répare la bulle.",
+     "hits": 2
+    },
+    "loot": [
+     "sm_7714",
+     "sm_7712",
+     "sm_7711"
+    ]
+   },
+   {
+    "id": "herod",
+    "name": "Herod",
+    "skill": "Compréhension orale",
+    "story": "Le champion de l'Armurerie hurle ses ordres en faisant tournoyer sa hache. Écoute bien… et suis les réponses des yeux.",
+    "pool": [
+     "q2",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "whirl",
+     "name": "Tourbillon",
+     "desc": "Une question sur deux, Herod tourbillonne : les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+     "every": 2,
+     "step": 2
+    },
+    "loot": [
+     "sm_7718",
+     "sm_7719",
+     "sm_7717"
+    ]
+   },
+   {
+    "id": "whitemane",
+    "name": "Grande Inquisitrice Whitemane",
+    "skill": "Bilan de l'unité",
+    "story": "Dans la Cathédrale, le commandant Mograine garde l'autel et la Grande Inquisitrice Whitemane veille sur lui. Quand il tombe, elle le relève… Il faudra les vaincre tous les deux.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Résurrection",
+     "desc": "15 secondes par question. Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups.",
+     "seconds": 15,
+     "rez": 4
+    },
+    "loot": [
+     "sm_7720",
+     "sm_7723",
+     "sm_7722"
+    ],
+    "f": true
    }
   ]
  }

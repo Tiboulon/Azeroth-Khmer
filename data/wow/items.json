@@ -1918,5 +1918,207 @@
    "str": 6,
    "sta": 3
   }
+ },
+ "q9_shoulders_A": {
+  "name": "Épaulières de matelot de Menethil",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "agi": 3
+  }
+ },
+ "q9_shoulders_H": {
+  "name": "Épaulières de docker de Cabestan",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "str": 3,
+   "agi": 3
+  }
+ },
+ "q9_legs_A": {
+  "name": "Jambières des Paluns",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "int": 3
+  }
+ },
+ "q9_legs_H": {
+  "name": "Jambières des quais",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 4,
+   "agi": 3,
+   "int": 3
+  }
+ },
+ "q9_chest_A": {
+  "name": "Pourpoint du voyageur",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "q9_chest_H": {
+  "name": "Pourpoint de voyageur gobelin",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "elite9_ring_A": {
+  "name": "Anneau Gueule-de-dragon",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 3
+  }
+ },
+ "elite9_ring_H": {
+  "name": "Chevalière du baron Longshore",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 3
+  }
+ },
+ "sm_7756": {
+  "id": 7756,
+  "name": "Gants de dressage de chien",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 13
+  }
+ },
+ "sm_7710": {
+  "id": 7710,
+  "name": "Bâton d'entraînement de Loksey",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 13
+  }
+ },
+ "sm_10329": {
+  "id": 10329,
+  "name": "Ceinture écarlate",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 7,
+   "sta": 6
+  }
+ },
+ "sm_7714": {
+  "id": 7714,
+  "name": "Lame hypnotique",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 12,
+   "spi": 2
+  }
+ },
+ "sm_7712": {
+  "id": 7712,
+  "name": "Mantelet de Doan",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "int": 6,
+   "spi": 6
+  }
+ },
+ "sm_7711": {
+  "id": 7711,
+  "name": "Robe de Doan",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "int": 4,
+   "sta": 3,
+   "spi": 6
+  }
+ },
+ "sm_7718": {
+  "id": 7718,
+  "name": "Epaulière d'Herod",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 9
+  }
+ },
+ "sm_7719": {
+  "id": 7719,
+  "name": "Heaume du berserker enragé",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "sta": 5
+  }
+ },
+ "sm_7717": {
+  "id": 7717,
+  "name": "Ravageuse",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 9,
+   "sta": 4
+  }
+ },
+ "sm_7720": {
+  "id": 7720,
+  "name": "Chapeau de Whitemane",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 5,
+   "spi": 6,
+   "sta": 3
+  }
+ },
+ "sm_7723": {
+  "id": 7723,
+  "name": "Puissance de Mograine",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 6,
+   "str": 3,
+   "sta": 5
+  }
+ },
+ "sm_7722": {
+  "id": 7722,
+  "name": "Amulette de Triune",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 2,
+   "sta": 6,
+   "spi": 6
+  }
  }
 }

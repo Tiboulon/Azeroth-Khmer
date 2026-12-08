@@ -233,3 +233,5 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 .btab .card,.btab .btile{border-color:color-mix(in srgb,var(--fc) 55%,#3a2d1b)}
 .btab h3{color:var(--fcl)}
 .shopbtn{align-self:center;flex:none;white-space:nowrap;min-width:64px}
+.spin{animation:spin .35s ease-out}
+@keyframes spin{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:none}}

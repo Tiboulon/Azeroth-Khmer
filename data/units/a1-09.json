@@ -1,0 +1,2142 @@
+{
+ "id": "a1-09",
+ "code": "A1-9",
+ "title": "Bonnes vacances !",
+ "levels": [
+  26,
+  29
+ ],
+ "zone": {
+  "A": "Les Paluns (Port de Menethil)",
+  "H": "Les Tarides (Cabestan)"
+ },
+ "intro": {
+  "A": "Au Port de Menethil, dans les Paluns, les voyageurs attendent le bateau pour Kalimdor : l'auberge déborde, les marins racontent leurs escales. Apprends à réserver une chambre, à parler de voyages et de transports, à comparer des villes, à décrire un paysage… et à raconter tes vacances sur une carte postale.",
+  "H": "À Cabestan, le port gobelin des Tarides, Gazlowe fait payer chaque traversée vers Baie-du-Butin. Les voyageurs s'entassent à l'auberge et sur les quais. Apprends à réserver une chambre, à parler de voyages et de transports, à comparer des villes, à décrire un paysage… et à raconter tes vacances sur une carte postale."
+ },
+ "lexicon": [
+  [
+   "កក់",
+   "réserver"
+  ],
+  [
+   "ផ្ទះសំណាក់",
+   "maison d'hôtes"
+  ],
+  [
+   "បន្ទប់គ្រែមួយ",
+   "chambre à un lit"
+  ],
+  [
+   "បន្ទប់គ្រែពីរ",
+   "chambre à deux lits"
+  ],
+  [
+   "ពេញ",
+   "complet, plein"
+  ],
+  [
+   "ភ្ញៀវ",
+   "client, invité"
+  ],
+  [
+   "កូនសោ",
+   "clé"
+  ],
+  [
+   "មួយយប់",
+   "une nuit ; la nuit (prix)"
+  ],
+  [
+   "រួមទាំង",
+   "y compris"
+  ],
+  [
+   "ចំណតឡាន",
+   "parking"
+  ],
+  [
+   "ស្នាក់នៅ",
+   "séjourner, loger"
+  ],
+  [
+   "ធ្វើដំណើរ",
+   "voyager"
+  ],
+  [
+   "ទៅលេង",
+   "aller (en visite, en vacances)"
+  ],
+  [
+   "ឈប់សម្រាក",
+   "être en congé, en vacances"
+  ],
+  [
+   "វិស្សមកាល",
+   "vacances (soutenu)"
+  ],
+  [
+   "សមុទ្រ",
+   "mer"
+  ],
+  [
+   "ឆ្នេរ",
+   "plage"
+  ],
+  [
+   "កោះ",
+   "île"
+  ],
+  [
+   "រថភ្លើង",
+   "train"
+  ],
+  [
+   "ទូក",
+   "bateau"
+  ],
+  [
+   "វ៉ាលី",
+   "valise"
+  ],
+  [
+   "សំបុត្រ",
+   "billet (et lettre)"
+  ],
+  [
+   "ចេញដំណើរ",
+   "partir (en voyage)"
+  ],
+  [
+   "ជាង",
+   "plus… que"
+  ],
+  [
+   "ដូច",
+   "comme ; aussi… que"
+  ],
+  [
+   "ដូចគ្នា",
+   "pareil"
+  ],
+  [
+   "មិន… ដូច… ទេ",
+   "pas aussi… que (moins… que)"
+  ],
+  [
+   "ជាងគេ",
+   "le plus (de tous)"
+  ],
+  [
+   "ល្បី",
+   "célèbre"
+  ],
+  [
+   "ស្ងាត់",
+   "calme"
+  ],
+  [
+   "អ៊ូអរ",
+   "animé, bruyant"
+  ],
+  [
+   "ទំនើប",
+   "moderne"
+  ],
+  [
+   "ប្រាសាទ",
+   "temple ancien"
+  ],
+  [
+   "វត្ត",
+   "pagode"
+  ],
+  [
+   "ធម្មជាតិ",
+   "nature"
+  ],
+  [
+   "ទេសភាព",
+   "paysage"
+  ],
+  [
+   "បឹង",
+   "lac"
+  ],
+  [
+   "ទន្លេ",
+   "fleuve, rivière"
+  ],
+  [
+   "ព្រៃ",
+   "forêt"
+  ],
+  [
+   "ដើមឈើ",
+   "arbre"
+  ],
+  [
+   "ផ្កា",
+   "fleur"
+  ],
+  [
+   "ទឹកធ្លាក់",
+   "cascade"
+  ],
+  [
+   "សត្វស្លាប",
+   "oiseau"
+  ],
+  [
+   "ក្រពើ",
+   "crocodile"
+  ],
+  [
+   "ស្វា",
+   "singe"
+  ],
+  [
+   "ស្ទូចត្រី",
+   "pêcher (à la ligne)"
+  ],
+  [
+   "បោះតង់",
+   "camper"
+  ],
+  [
+   "ថតរូប",
+   "prendre une photo"
+  ],
+  [
+   "ទៅណាមក?",
+   "tu étais où ? (en revenant)"
+  ],
+  [
+   "ត្រឡប់មកវិញ",
+   "revenir, rentrer"
+  ],
+  [
+   "ម្សិលមិញ",
+   "hier"
+  ],
+  [
+   "ខែមុន",
+   "le mois dernier"
+  ],
+  [
+   "កាលពី",
+   "(il y a…, le… dernier)"
+  ],
+  [
+   "កាលនោះ",
+   "à ce moment-là"
+  ],
+  [
+   "សប្បាយ",
+   "agréable, amusant"
+  ],
+  [
+   "នឹក",
+   "penser à, manquer"
+  ],
+  [
+   "កាតប៉ុស្តាល់",
+   "carte postale"
+  ],
+  [
+   "ផ្ញើ",
+   "envoyer"
+  ],
+  [
+   "ជួបគ្នាឆាប់ៗ",
+   "à bientôt"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Une chambre pour deux nuits",
+   "giver": {
+    "A": "Aubergiste Helbrek",
+    "H": "Aubergiste Wiley"
+   },
+   "story": "Les voyageurs se pressent au port en attendant le bateau : l'auberge est presque pleine. Apprends à réserver une chambre, à demander le prix de la nuit et ce qui est compris.",
+   "race": {
+    "A": {
+     "title": "Réserver dans les règles",
+     "lines": [
+      [
+       "ជំរាបសួរ ខ្ញុំសុំកក់បន្ទប់មួយ សម្រាប់ពីរយប់",
+       "Bonjour, je voudrais réserver une chambre pour deux nuits"
+      ],
+      [
+       "តើនៅមានបន្ទប់ទំនេរទេ?",
+       "Vous reste-t-il une chambre libre ?"
+      ]
+     ],
+     "note": "សុំ + verbe = demander poliment (vu en A1-8). នៅមាន = « il reste encore ». តើ… ទេ ? : la question soignée.",
+     "item": {
+      "t": "c",
+      "q": "Tu entres à l'auberge de Menethil. Tu demandes poliment une chambre pour deux nuits :",
+      "opts": [
+       "ជំរាបសួរ ខ្ញុំសុំកក់បន្ទប់មួយ សម្រាប់ពីរយប់",
+       "មានបន្ទប់អត់?",
+       "មួយយប់ប៉ុន្មាន?"
+      ],
+      "a": "ជំរាបសួរ ខ្ញុំសុំកក់បន្ទប់មួយ សម្រាប់ពីរយប់"
+     }
+    },
+    "H": {
+     "title": "Prendre une chambre sans façon",
+     "lines": [
+      [
+       "មានបន្ទប់អត់?",
+       "T'as une chambre ?"
+      ],
+      [
+       "មួយយប់ប៉ុន្មាន?",
+       "C'est combien la nuit ?"
+      ]
+     ],
+     "note": "អត់ en fin de question = ទេ familier (vu en A1-3). Pas de bonjour, pas de សុំ : on va droit au but.",
+     "item": {
+      "t": "c",
+      "q": "Tu arrives à l'auberge de Cabestan, fourbu. Tu veux juste un lit, vite :",
+      "opts": [
+       "មានបន្ទប់អត់?",
+       "ជំរាបសួរ ខ្ញុំសុំកក់បន្ទប់មួយ សម្រាប់ពីរយប់",
+       "តើនៅមានបន្ទប់ទំនេរទេ?"
+      ],
+      "a": "មានបន្ទប់អត់?"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កក់",
+       "réserver"
+      ],
+      [
+       "បន្ទប់",
+       "chambre"
+      ],
+      [
+       "កូនសោ",
+       "clé"
+      ],
+      [
+       "ពេញ",
+       "complet"
+      ],
+      [
+       "ផ្ទះសំណាក់",
+       "maison d'hôtes"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je voudrais réserver une chambre. »",
+     "opts": [
+      "ខ្ញុំចង់កក់បន្ទប់មួយ",
+      "ខ្ញុំចង់ជួលផ្ទះមួយ",
+      "ខ្ញុំចង់ទិញបន្ទប់មួយ"
+     ],
+     "a": "ខ្ញុំចង់កក់បន្ទប់មួយ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំចង់ស្នាក់នៅបីយប់",
+     "q": "Combien de nuits la personne veut-elle rester ?",
+     "opts": [
+      "trois nuits",
+      "deux nuits",
+      "trois semaines"
+     ],
+     "a": "trois nuits"
+    },
+    {
+     "t": "c",
+     "q": "Tu voyages seul. Tu demandes…",
+     "opts": [
+      "បន្ទប់គ្រែមួយ",
+      "បន្ទប់គ្រែពីរ",
+      "បន្ទប់ទឹក"
+     ],
+     "a": "បន្ទប់គ្រែមួយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Helbrek",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "បងចង់ស្នាក់នៅប៉ុន្មានយប់?",
+     "fr": "Tu veux rester combien de nuits ?",
+     "opts": [
+      "ពីរយប់",
+      "ពីរនាក់",
+      "ម៉ោងពីរ"
+     ],
+     "a": "ពីរយប់"
+    },
+    {
+     "t": "g",
+     "q": "សុំទោស បន្ទប់___ហើយ",
+     "fr": "Désolé, c'est complet.",
+     "opts": [
+      "ពេញ",
+      "ទំនេរ",
+      "ស្អាត"
+     ],
+     "a": "ពេញ"
+    },
+    {
+     "t": "c",
+     "q": "« C'est combien la nuit ? »",
+     "opts": [
+      "មួយយប់ថ្លៃប៉ុន្មាន?",
+      "ម៉ោងប៉ុន្មានហើយ?",
+      "មួយគីឡូថ្លៃប៉ុន្មាន?"
+     ],
+     "a": "មួយយប់ថ្លៃប៉ុន្មាន?"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Helbrek",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "មួយយប់ ពីរម៉ឺនរៀល រួមទាំងអាហារពេលព្រឹក",
+     "fr": "Vingt mille riels la nuit, petit-déjeuner compris.",
+     "opts": [
+      "ល្អ ខ្ញុំយកបន្ទប់នេះ",
+      "ខ្ញុំមិនឃ្លានទេ",
+      "នៅខាងស្ដាំ"
+     ],
+     "a": "ល្អ ខ្ញុំយកបន្ទប់នេះ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Lieu",
+      "Objet"
+     ],
+     "items": [
+      [
+       "សណ្ឋាគារ",
+       0
+      ],
+      [
+       "ផ្ទះសំណាក់",
+       0
+      ],
+      [
+       "ចំណតឡាន",
+       0
+      ],
+      [
+       "គ្រែ",
+       1
+      ],
+      [
+       "កូនសោ",
+       1
+      ],
+      [
+       "កង្ហារ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« La chambre est libre ? »",
+     "toks": [
+      "បន្ទប់",
+      "ពេញ",
+      "ទេ"
+     ],
+     "bad": 1,
+     "fix": "បន្ទប់ទំនេរទេ?"
+    },
+    {
+     "t": "o",
+     "fr": "Je voudrais une chambre à deux lits.",
+     "words": [
+      "ខ្ញុំ",
+      "ចង់បាន",
+      "បន្ទប់",
+      "គ្រែពីរ"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « réserver » en khmer.",
+     "a": [
+      "កក់"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "បន្ទប់ពេញហើយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il reste une chambre libre ? »",
+     "opts": [
+      "នៅមានបន្ទប់ទំនេរទេ?",
+      "នៅមានបន្ទប់ពេញទេ?",
+      "មានបន្ទប់ទឹកទេ?"
+     ],
+     "a": "នៅមានបន្ទប់ទំនេរទេ?"
+    },
+    {
+     "t": "c",
+     "q": "« Le petit-déjeuner est compris ? »",
+     "opts": [
+      "រួមទាំងអាហារពេលព្រឹកទេ?",
+      "មានអាហារពេលល្ងាចទេ?",
+      "ញ៉ាំអាហារពេលព្រឹកហើយឬនៅ?"
+     ],
+     "a": "រួមទាំងអាហារពេលព្រឹកទេ?"
+    },
+    {
+     "t": "l",
+     "say": "យើងចង់បានបន្ទប់គ្រែពីរ សម្រាប់មួយយប់",
+     "q": "Que veut-on ?",
+     "opts": [
+      "une chambre à deux lits pour une nuit",
+      "une chambre à un lit pour deux nuits",
+      "deux chambres pour une nuit"
+     ],
+     "a": "une chambre à deux lits pour une nuit"
+    },
+    {
+     "t": "l",
+     "say": "សណ្ឋាគារនេះមានចំណតឡាន",
+     "q": "Qu'y a-t-il à l'hôtel ?",
+     "opts": [
+      "un parking",
+      "une piscine",
+      "un restaurant"
+     ],
+     "a": "un parking"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Helbrek",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "សុំទោស បន្ទប់គ្រែមួយពេញហើយ",
+     "fr": "Désolé, les chambres à un lit sont complètes.",
+     "opts": [
+      "ចុះបន្ទប់គ្រែពីរ នៅទំនេរទេ?",
+      "ខ្ញុំចង់កក់បន្ទប់គ្រែមួយ",
+      "ល្អ ខ្ញុំយកបន្ទប់នេះ"
+     ],
+     "a": "ចុះបន្ទប់គ្រែពីរ នៅទំនេរទេ?"
+    },
+    {
+     "t": "g",
+     "q": "នេះ___បន្ទប់លេខប្រាំ",
+     "fr": "Voici la clé de la chambre numéro cinq.",
+     "opts": [
+      "កូនសោ",
+      "គ្រែ",
+      "ផ្ទះ"
+     ],
+     "a": "កូនសោ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "À l'hôtel",
+      "Au marché"
+     ],
+     "items": [
+      [
+       "កក់បន្ទប់",
+       0
+      ],
+      [
+       "កូនសោ",
+       0
+      ],
+      [
+       "ភ្ញៀវ",
+       0
+      ],
+      [
+       "ចុះថ្លៃ",
+       1
+      ],
+      [
+       "គីឡូ",
+       1
+      ],
+      [
+       "អ្នកលក់",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Je voudrais rester deux nuits. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ចង់",
+      "ស្នាក់នៅ",
+      "ពីរ",
+      "ថ្ងៃ"
+     ],
+     "bad": 4,
+     "fix": "ខ្ញុំចង់ស្នាក់នៅពីរយប់"
+    },
+    {
+     "t": "o",
+     "fr": "La maison d'hôtes est complète.",
+     "words": [
+      "ផ្ទះសំណាក់",
+      "ពេញ",
+      "ហើយ"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Tu arrives en voiture. Tu demandes s'il y a…",
+     "opts": [
+      "ចំណតឡាន",
+      "កូនសោ",
+      "អាហារពេលព្រឹក"
+     ],
+     "a": "ចំណតឡាន"
+    },
+    {
+     "t": "d",
+     "say": "រួមទាំងអាហារពេលព្រឹក"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "En route !",
+   "giver": {
+    "A": "Fitzsimmons",
+    "H": "Gazlowe"
+   },
+   "story": "Sur les quais, on part pour une île, une plage, une grande ville… Apprends à dire où tu vas et d'où tu viens, en quoi tu voyages, et ce que tu préfères.",
+   "race": {
+    "A": {
+     "title": "Parler voyage avec courtoisie",
+     "lines": [
+      [
+       "លោកធ្វើដំណើរទៅណាដែរ?",
+       "Où voyagez-vous, monsieur ?"
+      ],
+      [
+       "ខ្ញុំធ្វើដំណើរទៅលេងកោះ",
+       "Je pars en vacances sur une île"
+      ]
+     ],
+     "note": "ធ្វើដំណើរ = voyager : plus soigné que ទៅ tout court. ដែរ en fin de question adoucit (vu en A1-1).",
+     "item": {
+      "t": "c",
+      "q": "Un noble attend le bateau sur le quai de Menethil. Tu lui demandes poliment où il va :",
+      "opts": [
+       "លោកធ្វើដំណើរទៅណាដែរ?",
+       "ទៅណាហ្នឹង?",
+       "ជិះអីគេ?"
+      ],
+      "a": "លោកធ្វើដំណើរទៅណាដែរ?"
+     }
+    },
+    "H": {
+     "title": "Le départ, version orc",
+     "lines": [
+      [
+       "ទៅណាហ្នឹង?",
+       "Tu vas où, là ?"
+      ],
+      [
+       "ទៅលេងឆ្នេរ! ឈប់សម្រាកហើយ!",
+       "À la plage ! C'est les vacances !"
+      ]
+     ],
+     "note": "ហ្នឹង en fin de question = « là, maintenant » : très parlé. ឈប់សម្រាកហើយ = « ça y est, je suis en congé ! »",
+     "item": {
+      "t": "c",
+      "q": "Un grunt traîne sa valise sur le quai de Cabestan. Tu l'interpelles :",
+      "opts": [
+       "ទៅណាហ្នឹង?",
+       "លោកធ្វើដំណើរទៅណាដែរ?",
+       "សូមអញ្ជើញចូល"
+      ],
+      "a": "ទៅណាហ្នឹង?"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សមុទ្រ",
+       "mer"
+      ],
+      [
+       "ឆ្នេរ",
+       "plage"
+      ],
+      [
+       "កោះ",
+       "île"
+      ],
+      [
+       "រថភ្លើង",
+       "train"
+      ],
+      [
+       "ទូក",
+       "bateau"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je pars en vacances à Kep. »",
+     "opts": [
+      "ខ្ញុំទៅលេងកែប",
+      "ខ្ញុំមកពីកែប",
+      "ខ្ញុំរស់នៅកែប"
+     ],
+     "a": "ខ្ញុំទៅលេងកែប"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំទៅសៀមរាបជាមួយគ្រួសារ",
+     "q": "Où va la personne, et avec qui ?",
+     "opts": [
+      "à Siem Reap, avec sa famille",
+      "à Siem Reap, avec ses amis",
+      "à Phnom Penh, avec sa famille"
+     ],
+     "a": "à Siem Reap, avec sa famille"
+    },
+    {
+     "t": "c",
+     "q": "« Il vient de Battambang. »",
+     "opts": [
+      "គាត់មកពីបាត់ដំបង",
+      "គាត់ទៅបាត់ដំបង",
+      "គាត់នៅបាត់ដំបង"
+     ],
+     "a": "គាត់មកពីបាត់ដំបង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fitzsimmons",
+      "H": "Gazlowe"
+     },
+     "v": "m",
+     "line": "បងទៅកោះកុង ជិះអី?",
+     "fr": "Tu vas à Koh Kong, en quoi ?",
+     "opts": [
+      "ជិះឡានក្រុង",
+      "ពីរយប់",
+      "ឆ្នេរស្អាត"
+     ],
+     "a": "ជិះឡានក្រុង"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចូលចិត្តសមុទ្រ___ភ្នំ",
+     "fr": "Je préfère la mer à la montagne.",
+     "opts": [
+      "ជាង",
+      "ដូច",
+      "ពី"
+     ],
+     "a": "ជាង"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Transport",
+      "Lieu"
+     ],
+     "items": [
+      [
+       "រថភ្លើង",
+       0
+      ],
+      [
+       "ទូក",
+       0
+      ],
+      [
+       "យន្តហោះ",
+       0
+      ],
+      [
+       "សមុទ្រ",
+       1
+      ],
+      [
+       "កោះ",
+       1
+      ],
+      [
+       "ឆ្នេរ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'aime voyager. »",
+     "opts": [
+      "ខ្ញុំចូលចិត្តធ្វើដំណើរ",
+      "ខ្ញុំចូលចិត្តធ្វើការ",
+      "ខ្ញុំចូលចិត្តធ្វើម្ហូប"
+     ],
+     "a": "ខ្ញុំចូលចិត្តធ្វើដំណើរ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je viens de Pursat. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ទៅ",
+      "ពោធិ៍សាត់"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំមកពីពោធិ៍សាត់"
+    },
+    {
+     "t": "o",
+     "fr": "Demain, nous partons en train de Phnom Penh à Battambang.",
+     "words": [
+      "ស្អែក",
+      "យើង",
+      "ជិះរថភ្លើង",
+      "ពីភ្នំពេញ",
+      "ទៅបាត់ដំបង"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « mer » en khmer.",
+     "a": [
+      "សមុទ្រ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំឈប់សម្រាកមួយសប្ដាហ៍"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je préfère le train au bus. »",
+     "opts": [
+      "ខ្ញុំចូលចិត្តរថភ្លើងជាងឡានក្រុង",
+      "ខ្ញុំចូលចិត្តឡានក្រុងជាងរថភ្លើង",
+      "ខ្ញុំជិះរថភ្លើងនិងឡានក្រុង"
+     ],
+     "a": "ខ្ញុំចូលចិត្តរថភ្លើងជាងឡានក្រុង"
+    },
+    {
+     "t": "c",
+     "q": "« Nous partons en vacances sur une île. »",
+     "opts": [
+      "យើងទៅលេងកោះ",
+      "យើងមកពីកោះ",
+      "យើងរស់នៅលើកោះ"
+     ],
+     "a": "យើងទៅលេងកោះ"
+    },
+    {
+     "t": "l",
+     "say": "គាត់ជិះទូកទៅកោះរ៉ុង",
+     "q": "Comment va-t-on à Koh Rong ?",
+     "opts": [
+      "en bateau",
+      "en avion",
+      "en bus"
+     ],
+     "a": "en bateau"
+    },
+    {
+     "t": "l",
+     "say": "យើងចេញដំណើរពីភ្នំពេញ ម៉ោងប្រាំមួយព្រឹក",
+     "q": "À quelle heure part-on de Phnom Penh ?",
+     "opts": [
+      "à 6 h du matin",
+      "à 6 h du soir",
+      "à 7 h du matin"
+     ],
+     "a": "à 6 h du matin"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fitzsimmons",
+      "H": "Gazlowe"
+     },
+     "v": "m",
+     "line": "បងមកពីណា?",
+     "fr": "Tu viens d'où ?",
+     "opts": [
+      "ខ្ញុំមកពីសៀមរាប",
+      "ខ្ញុំទៅសៀមរាប",
+      "ជិះយន្តហោះ"
+     ],
+     "a": "ខ្ញុំមកពីសៀមរាប"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំទិញ___រថភ្លើង ទៅកំពត",
+     "fr": "J'achète un billet de train pour Kampot.",
+     "opts": [
+      "សំបុត្រ",
+      "វ៉ាលី",
+      "កូនសោ"
+     ],
+     "a": "សំបុត្រ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Transport",
+      "Hébergement"
+     ],
+     "items": [
+      [
+       "ឡានក្រុង",
+       0
+      ],
+      [
+       "រថភ្លើង",
+       0
+      ],
+      [
+       "ទូក",
+       0
+      ],
+      [
+       "សណ្ឋាគារ",
+       1
+      ],
+      [
+       "ផ្ទះសំណាក់",
+       1
+      ],
+      [
+       "បន្ទប់",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Je préfère la plage à la montagne. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ចូលចិត្ត",
+      "ឆ្នេរ",
+      "ដូច",
+      "ភ្នំ"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំចូលចិត្តឆ្នេរជាងភ្នំ"
+    },
+    {
+     "t": "o",
+     "fr": "Il prend l'avion pour la France.",
+     "words": [
+      "គាត់",
+      "ជិះយន្តហោះ",
+      "ទៅ",
+      "ប្រទេសបារាំង"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Avant de partir, tu ranges tes vêtements dans ta…",
+     "opts": [
+      "វ៉ាលី",
+      "សំបុត្រ",
+      "កូនសោ"
+     ],
+     "a": "វ៉ាលី"
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំទៅលេងសមុទ្រ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Plus beau que chez moi ?",
+   "giver": {
+    "A": "James Halloran",
+    "H": "Bragok"
+   },
+   "story": "Chaque voyageur jure que sa ville est la plus belle. Apprends à décrire une ville ou un pays, et à comparer : plus… que, aussi… que, pas aussi… que, le plus.",
+   "race": {
+    "A": {
+     "title": "Complimenter la ville de l'autre",
+     "lines": [
+      [
+       "ទីក្រុងរបស់លោកស្អាតណាស់",
+       "Votre ville est magnifique"
+      ],
+      [
+       "ស្អាតជាងទីក្រុងខ្ញុំទៅទៀត",
+       "Encore plus belle que la mienne"
+      ]
+     ],
+     "note": "Faire l'éloge de la ville de son hôte, même aux dépens de la sienne : c'est poli. ទៅទៀត = « encore plus », il renforce ជាង.",
+     "item": {
+      "t": "c",
+      "q": "Le capitaine du port de Menethil te demande ce que tu penses de sa ville. Tu le flattes poliment :",
+      "opts": [
+       "ទីក្រុងរបស់លោកស្អាតណាស់",
+       "ស្រុកអញល្អជាងគេ!",
+       "ស្រុកឯងអ៊ូអរពេក!"
+      ],
+      "a": "ទីក្រុងរបស់លោកស្អាតណាស់"
+     }
+    },
+    "H": {
+     "title": "Chauvin comme un orc",
+     "lines": [
+      [
+       "ស្រុកអញល្អជាងគេ!",
+       "Mon bled, c'est le meilleur !"
+      ],
+      [
+       "ស្រុកឯងអ៊ូអរពេក!",
+       "Ton bled est trop bruyant !"
+      ]
+     ],
+     "note": "ស្រុក = le pays, le coin d'où l'on vient. Avec អញ / ឯង (vus en A1-1), c'est la fierté orc sans filtre. ជាងគេ = « le plus » (de tous).",
+     "item": {
+      "t": "c",
+      "q": "Un gobelin vante Cabestan. Toi, tu défends Orgrimmar :",
+      "opts": [
+       "ស្រុកអញល្អជាងគេ!",
+       "ទីក្រុងរបស់លោកស្អាតណាស់",
+       "ស្អាតជាងទីក្រុងខ្ញុំទៅទៀត"
+      ],
+      "a": "ស្រុកអញល្អជាងគេ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ជាង",
+       "plus… que"
+      ],
+      [
+       "ដូច",
+       "comme"
+      ],
+      [
+       "ស្ងាត់",
+       "calme"
+      ],
+      [
+       "អ៊ូអរ",
+       "animé, bruyant"
+      ],
+      [
+       "ល្បី",
+       "célèbre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Phnom Penh est plus grande que Kampot. »",
+     "opts": [
+      "ភ្នំពេញធំជាងកំពត",
+      "កំពតធំជាងភ្នំពេញ",
+      "ភ្នំពេញធំដូចកំពត"
+     ],
+     "a": "ភ្នំពេញធំជាងកំពត"
+    },
+    {
+     "t": "l",
+     "say": "ភូមិខ្ញុំស្ងាត់ជាងទីក្រុង",
+     "q": "Que dit la personne de son village ?",
+     "opts": [
+      "Il est plus calme que la ville",
+      "Il est plus bruyant que la ville",
+      "Il est aussi grand que la ville"
+     ],
+     "a": "Il est plus calme que la ville"
+    },
+    {
+     "t": "c",
+     "q": "« Ce temple est très célèbre. »",
+     "opts": [
+      "ប្រាសាទនេះល្បីណាស់",
+      "ប្រាសាទនេះស្ងាត់ណាស់",
+      "ប្រាសាទនេះថ្មីណាស់"
+     ],
+     "a": "ប្រាសាទនេះល្បីណាស់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "James Halloran",
+      "H": "Bragok"
+     },
+     "v": "m",
+     "line": "សៀមរាប និងបាត់ដំបង មួយណាស្អាតជាង?",
+     "fr": "Siem Reap ou Battambang, laquelle est la plus belle ?",
+     "opts": [
+      "សៀមរាបស្អាតជាង",
+      "ពីរយប់",
+      "ខ្ញុំមកពីភ្នំពេញ"
+     ],
+     "a": "សៀមរាបស្អាតជាង"
+    },
+    {
+     "t": "g",
+     "q": "ភ្នំពេញអ៊ូអរ___កែប",
+     "fr": "Phnom Penh est plus animée que Kep.",
+     "opts": [
+      "ជាង",
+      "ដូច",
+      "ពី"
+     ],
+     "a": "ជាង"
+    },
+    {
+     "t": "c",
+     "q": "« Kep n'est pas aussi grande que Phnom Penh. »",
+     "opts": [
+      "កែបមិនធំដូចភ្នំពេញទេ",
+      "កែបធំជាងភ្នំពេញ",
+      "កែបធំដូចភ្នំពេញ"
+     ],
+     "a": "កែបមិនធំដូចភ្នំពេញទេ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ville",
+      "Village"
+     ],
+     "items": [
+      [
+       "អ៊ូអរ",
+       0
+      ],
+      [
+       "ទំនើប",
+       0
+      ],
+      [
+       "ឡានច្រើន",
+       0
+      ],
+      [
+       "ស្ងាត់",
+       1
+      ],
+      [
+       "កសិករ",
+       1
+      ],
+      [
+       "ផ្ទះតូចៗ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« C'est pareil. »",
+     "opts": [
+      "ដូចគ្នា",
+      "ជាងគេ",
+      "ផ្សេងគ្នា"
+     ],
+     "a": "ដូចគ្នា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "James Halloran",
+      "H": "Bragok"
+     },
+     "v": "m",
+     "line": "ទីក្រុងណាធំជាងគេនៅកម្ពុជា?",
+     "fr": "Quelle est la plus grande ville du Cambodge ?",
+     "opts": [
+      "ភ្នំពេញធំជាងគេ",
+      "កែបស្ងាត់ជាងគេ",
+      "អង្គរល្បីណាស់"
+     ],
+     "a": "ភ្នំពេញធំជាងគេ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Kampot est aussi calme que Kep. »",
+     "toks": [
+      "កំពត",
+      "ស្ងាត់",
+      "ជាង",
+      "កែប"
+     ],
+     "bad": 2,
+     "fix": "កំពតស្ងាត់ដូចកែប"
+    },
+    {
+     "t": "o",
+     "fr": "Angkor Vat est le temple le plus célèbre.",
+     "words": [
+      "អង្គរវត្ត",
+      "ជាប្រាសាទ",
+      "ល្បី",
+      "ជាងគេ"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « calme » en khmer.",
+     "a": [
+      "ស្ងាត់"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ទីក្រុងនេះអ៊ូអរណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Battambang n'est pas aussi grande que Phnom Penh. »",
+     "opts": [
+      "បាត់ដំបងមិនធំដូចភ្នំពេញទេ",
+      "បាត់ដំបងធំជាងភ្នំពេញ",
+      "បាត់ដំបងធំដូចភ្នំពេញ"
+     ],
+     "a": "បាត់ដំបងមិនធំដូចភ្នំពេញទេ"
+    },
+    {
+     "t": "c",
+     "q": "« Ma ville est très moderne. »",
+     "opts": [
+      "ទីក្រុងខ្ញុំទំនើបណាស់",
+      "ទីក្រុងខ្ញុំចាស់ណាស់",
+      "ទីក្រុងខ្ញុំស្ងាត់ណាស់"
+     ],
+     "a": "ទីក្រុងខ្ញុំទំនើបណាស់"
+    },
+    {
+     "t": "l",
+     "say": "ផ្ទះសំណាក់នេះថោកជាងសណ្ឋាគារ",
+     "q": "Que dit-on de la maison d'hôtes ?",
+     "opts": [
+      "Elle est moins chère que l'hôtel",
+      "Elle est plus chère que l'hôtel",
+      "Elle est aussi chère que l'hôtel"
+     ],
+     "a": "Elle est moins chère que l'hôtel"
+    },
+    {
+     "t": "l",
+     "say": "នៅទីនេះ មានវត្តចាស់ៗច្រើន",
+     "q": "Qu'y a-t-il ici ?",
+     "opts": [
+      "beaucoup de vieilles pagodes",
+      "beaucoup de nouvelles pagodes",
+      "beaucoup de grands hôtels"
+     ],
+     "a": "beaucoup de vieilles pagodes"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "James Halloran",
+      "H": "Bragok"
+     },
+     "v": "m",
+     "line": "ភូមិបង ស្ងាត់ទេ?",
+     "fr": "Ton village est calme ?",
+     "opts": [
+      "ស្ងាត់ណាស់ ស្ងាត់ជាងទីក្រុង",
+      "ជិះរថភ្លើង",
+      "មួយយប់ពីរម៉ឺន"
+     ],
+     "a": "ស្ងាត់ណាស់ ស្ងាត់ជាងទីក្រុង"
+    },
+    {
+     "t": "g",
+     "q": "ម្ហូបខ្មែរ ឆ្ងាញ់___ម្ហូបបារាំង",
+     "fr": "La cuisine khmère est aussi bonne que la cuisine française.",
+     "opts": [
+      "ដូច",
+      "ជាង",
+      "ពី"
+     ],
+     "a": "ដូច"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Plus… que (ជាង)",
+      "Aussi… que (ដូច)"
+     ],
+     "items": [
+      [
+       "ធំជាង",
+       0
+      ],
+      [
+       "ស្អាតជាង",
+       0
+      ],
+      [
+       "ថោកជាង",
+       0
+      ],
+      [
+       "ធំដូច",
+       1
+      ],
+      [
+       "ស្អាតដូច",
+       1
+      ],
+      [
+       "ថោកដូច",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est la plus belle plage. »",
+     "toks": [
+      "នេះជា",
+      "ឆ្នេរ",
+      "ស្អាត",
+      "ដូចគ្នា"
+     ],
+     "bad": 3,
+     "fix": "នេះជាឆ្នេរស្អាតជាងគេ"
+    },
+    {
+     "t": "o",
+     "fr": "Siem Reap est plus animée que Kep.",
+     "words": [
+      "សៀមរាប",
+      "អ៊ូអរ",
+      "ជាង",
+      "កែប"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Ton ami dit : « ភ្នំពេញ និងបាងកក ធំដូចគ្នា ». D'après lui…",
+     "opts": [
+      "les deux villes sont aussi grandes",
+      "Phnom Penh est plus grande",
+      "Bangkok est plus grande"
+     ],
+     "a": "les deux villes sont aussi grandes"
+    },
+    {
+     "t": "d",
+     "say": "ប្រាសាទនេះល្បីជាងគេ"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Au bord du lac",
+   "giver": {
+    "A": "Harlo Barnaby",
+    "H": "Mebok Mizzyrix"
+   },
+   "story": "Loin des quais, la nature : des lacs, des forêts, des cascades… et des crocodiles. Apprends à décrire un paysage, à nommer les animaux et les plantes, et à dire ce qu'on y fait.",
+   "race": {
+    "A": {
+     "title": "S'émerveiller avec élégance",
+     "lines": [
+      [
+       "ទេសភាពនៅទីនេះស្រស់ស្អាតណាស់",
+       "Le paysage ici est magnifique"
+      ],
+      [
+       "ខ្ញុំសុំថតរូបបានទេ?",
+       "Puis-je prendre une photo ?"
+      ]
+     ],
+     "note": "ស្រស់ស្អាត = « d'une beauté éclatante », plus soigné que ស្អាត. Demander avant de photographier quelqu'un ou une pagode, c'est la moindre des politesses.",
+     "item": {
+      "t": "c",
+      "q": "Au bord d'un lac des Paluns, un vieux pêcheur nain répare son filet. Tu demandes poliment à prendre une photo :",
+      "opts": [
+       "ខ្ញុំសុំថតរូបបានទេ?",
+       "ស្អាតម្ល៉េះ!",
+       "ក្រពើធំម្ល៉េះ! រត់!"
+      ],
+      "a": "ខ្ញុំសុំថតរូបបានទេ?"
+     }
+    },
+    "H": {
+     "title": "La nature, version orc",
+     "lines": [
+      [
+       "ស្អាតម្ល៉េះ!",
+       "Qu'est-ce que c'est beau !"
+      ],
+      [
+       "ក្រពើធំម្ល៉េះ! រត់!",
+       "Il est énorme, ce crocodile ! Cours !"
+      ]
+     ],
+     "note": "ម្ល៉េះ = « tellement ! », exclamatif familier (vu en A1-3). រត់ ! = « cours ! » : l'ordre le plus court qui soit.",
+     "item": {
+      "t": "c",
+      "q": "Un crocodile énorme sort de l'eau près de Cabestan. Tu cries à ton ami :",
+      "opts": [
+       "ក្រពើធំម្ល៉េះ! រត់!",
+       "ខ្ញុំសុំថតរូបបានទេ?",
+       "ទេសភាពនៅទីនេះស្រស់ស្អាតណាស់"
+      ],
+      "a": "ក្រពើធំម្ល៉េះ! រត់!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បឹង",
+       "lac"
+      ],
+      [
+       "ទន្លេ",
+       "fleuve"
+      ],
+      [
+       "ព្រៃ",
+       "forêt"
+      ],
+      [
+       "ផ្កា",
+       "fleur"
+      ],
+      [
+       "ទឹកធ្លាក់",
+       "cascade"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il y a beaucoup d'arbres dans la forêt. »",
+     "opts": [
+      "មានដើមឈើច្រើននៅក្នុងព្រៃ",
+      "មានផ្កាច្រើននៅក្នុងបឹង",
+      "មានត្រីច្រើននៅក្នុងព្រៃ"
+     ],
+     "a": "មានដើមឈើច្រើននៅក្នុងព្រៃ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំចូលចិត្តស្ទូចត្រីនៅមាត់ទន្លេ",
+     "q": "Qu'aime faire la personne ?",
+     "opts": [
+      "pêcher au bord du fleuve",
+      "nager dans le fleuve",
+      "se promener en forêt"
+     ],
+     "a": "pêcher au bord du fleuve"
+    },
+    {
+     "t": "c",
+     "q": "Quel animal vit dans l'eau et a de grandes dents ?",
+     "opts": [
+      "ក្រពើ",
+      "ស្វា",
+      "សត្វស្លាប"
+     ],
+     "a": "ក្រពើ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Harlo Barnaby",
+      "H": "Mebok Mizzyrix"
+     },
+     "v": "m",
+     "line": "ស្អែក យើងទៅបោះតង់នៅព្រៃ ទៅទេ?",
+     "fr": "Demain, on va camper en forêt, tu viens ?",
+     "opts": [
+      "ទៅ! ខ្ញុំចូលចិត្តធម្មជាតិ",
+      "ខ្ញុំចង់កក់បន្ទប់",
+      "ក្រពើនៅក្នុងបឹង"
+     ],
+     "a": "ទៅ! ខ្ញុំចូលចិត្តធម្មជាតិ"
+    },
+    {
+     "t": "g",
+     "q": "នៅលើភ្នំ មាន___ស្អាតណាស់",
+     "fr": "Dans la montagne, il y a une très belle cascade.",
+     "opts": [
+      "ទឹកធ្លាក់",
+      "ទូក",
+      "ឆ្នេរ"
+     ],
+     "a": "ទឹកធ្លាក់"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Animal",
+      "Plante"
+     ],
+     "items": [
+      [
+       "ស្វា",
+       0
+      ],
+      [
+       "ក្រពើ",
+       0
+      ],
+      [
+       "សត្វស្លាប",
+       0
+      ],
+      [
+       "ផ្កា",
+       1
+      ],
+      [
+       "ដើមឈើ",
+       1
+      ],
+      [
+       "បន្លែ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Tu veux garder un souvenir de la cascade. Tu…",
+     "opts": [
+      "ថតរូប",
+      "ស្ទូចត្រី",
+      "បោះតង់"
+     ],
+     "a": "ថតរូប"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Harlo Barnaby",
+      "H": "Mebok Mizzyrix"
+     },
+     "v": "m",
+     "line": "ទេសភាពនៅកោះកុង យ៉ាងម៉េចដែរ?",
+     "fr": "Comment est le paysage à Koh Kong ?",
+     "opts": [
+      "ស្អាតណាស់ មានព្រៃ និងទឹកធ្លាក់",
+      "ខ្ញុំជិះទូក",
+      "ពីរយប់"
+     ],
+     "a": "ស្អាតណាស់ មានព្រៃ និងទឹកធ្លាក់"
+    },
+    {
+     "t": "e",
+     "ctx": "« Il y a des singes dans la forêt. »",
+     "toks": [
+      "មាន",
+      "ស្វា",
+      "នៅក្នុង",
+      "បឹង"
+     ],
+     "bad": 3,
+     "fix": "មានស្វានៅក្នុងព្រៃ"
+    },
+    {
+     "t": "o",
+     "fr": "Nous campons au bord du lac.",
+     "words": [
+      "យើង",
+      "បោះតង់",
+      "នៅ",
+      "មាត់បឹង"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « fleur » en khmer.",
+     "a": [
+      "ផ្កា"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ទេសភាពស្អាតណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'aime beaucoup la nature. »",
+     "opts": [
+      "ខ្ញុំចូលចិត្តធម្មជាតិណាស់",
+      "ខ្ញុំចូលចិត្តទីក្រុងណាស់",
+      "ខ្ញុំស្អប់ធម្មជាតិណាស់"
+     ],
+     "a": "ខ្ញុំចូលចិត្តធម្មជាតិណាស់"
+    },
+    {
+     "t": "c",
+     "q": "« Il y a un grand lac près du village. »",
+     "opts": [
+      "មានបឹងធំមួយនៅជិតភូមិ",
+      "មានទន្លេធំមួយនៅក្នុងភូមិ",
+      "មានព្រៃធំមួយនៅឆ្ងាយពីភូមិ"
+     ],
+     "a": "មានបឹងធំមួយនៅជិតភូមិ"
+    },
+    {
+     "t": "l",
+     "say": "យើងឡើងភ្នំ ហើយថតរូបច្រើនណាស់",
+     "q": "Que font-ils ?",
+     "opts": [
+      "Ils montent sur la montagne et prennent beaucoup de photos",
+      "Ils pêchent et ils nagent",
+      "Ils campent au bord du lac"
+     ],
+     "a": "Ils montent sur la montagne et prennent beaucoup de photos"
+    },
+    {
+     "t": "l",
+     "say": "នៅមាត់ទន្លេ មានសត្វស្លាបច្រើន",
+     "q": "Que voit-on au bord du fleuve ?",
+     "opts": [
+      "beaucoup d'oiseaux",
+      "beaucoup de singes",
+      "beaucoup de crocodiles"
+     ],
+     "a": "beaucoup d'oiseaux"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Harlo Barnaby",
+      "H": "Mebok Mizzyrix"
+     },
+     "v": "m",
+     "line": "បងចូលចិត្តទៅភ្នំ ឬទៅសមុទ្រ?",
+     "fr": "Tu préfères aller à la montagne ou à la mer ?",
+     "opts": [
+      "ខ្ញុំចូលចិត្តភ្នំជាង ព្រោះមានព្រៃ",
+      "ខ្ញុំមកពីភ្នំពេញ",
+      "ពីរយប់"
+     ],
+     "a": "ខ្ញុំចូលចិត្តភ្នំជាង ព្រោះមានព្រៃ"
+    },
+    {
+     "t": "g",
+     "q": "ក្មេងៗចូលចិត្តមើល___នៅក្នុងព្រៃ",
+     "fr": "Les enfants aiment regarder les singes dans la forêt.",
+     "opts": [
+      "ស្វា",
+      "ត្រី",
+      "ទូក"
+     ],
+     "a": "ស្វា"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Dans l'eau",
+      "Dans la forêt"
+     ],
+     "items": [
+      [
+       "ត្រី",
+       0
+      ],
+      [
+       "ក្រពើ",
+       0
+      ],
+      [
+       "ទូក",
+       0
+      ],
+      [
+       "ស្វា",
+       1
+      ],
+      [
+       "ដើមឈើ",
+       1
+      ],
+      [
+       "តង់",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Je pêche dans le lac. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ថតរូប",
+      "នៅក្នុង",
+      "បឹង"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំស្ទូចត្រីនៅក្នុងបឹង"
+    },
+    {
+     "t": "o",
+     "fr": "Il y a beaucoup de fleurs dans le jardin.",
+     "words": [
+      "មាន",
+      "ផ្កា",
+      "ច្រើន",
+      "នៅក្នុងសួនច្បារ"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Où trouve-t-on une cascade ?",
+     "opts": [
+      "នៅលើភ្នំ",
+      "នៅក្នុងផ្សារ",
+      "នៅក្នុងសណ្ឋាគារ"
+     ],
+     "a": "នៅលើភ្នំ"
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចូលចិត្តបោះតង់"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Carte postale",
+   "giver": {
+    "A": "Shellei Brondir",
+    "H": "Liv Rizzlefix"
+   },
+   "story": "De retour de voyage, tout le monde veut savoir : tu étais où ? C'était comment ? Apprends à raconter tes vacances au passé, à dire le temps qu'il faisait… et à écrire une carte postale.",
+   "race": {
+    "A": {
+     "title": "Une carte postale soignée",
+     "lines": [
+      [
+       "ជំរាបសួរ លោកគ្រូ",
+       "Mes respects, maître"
+      ],
+      [
+       "សូមជូនពរឲ្យលោកគ្រូមានសុខភាពល្អ",
+       "Je vous souhaite une bonne santé, maître"
+      ]
+     ],
+     "note": "សូមជូនពរ… = « je vous souhaite… » : la formule polie pour finir une lettre ou une carte. លោកគ្រូ = maître, professeur (vu en A1-1).",
+     "item": {
+      "t": "c",
+      "q": "Tu termines la carte postale pour ton vieux maître d'armes, à Hurlevent. Tu écris poliment :",
+      "opts": [
+       "សូមជូនពរឲ្យលោកគ្រូមានសុខភាពល្អ",
+       "នឹកឯងណាស់!",
+       "ទំនេរ មកលេងផង!"
+      ],
+      "a": "សូមជូនពរឲ្យលោកគ្រូមានសុខភាពល្អ"
+     }
+    },
+    "H": {
+     "title": "La carte à un vieux pote",
+     "lines": [
+      [
+       "នឹកឯងណាស់!",
+       "Tu me manques, vieux !"
+      ],
+      [
+       "ទំនេរ មកលេងផង!",
+       "Quand t'as un moment, passe me voir !"
+      ]
+     ],
+     "note": "ឯង = tu, très familier (vu en A1-1). ទំនេរ (« libre ») en tête de phrase = « quand tu as le temps ». ផង adoucit l'invitation.",
+     "item": {
+      "t": "c",
+      "q": "Tu écris à ton vieux frère d'armes resté à Orgrimmar :",
+      "opts": [
+       "នឹកឯងណាស់!",
+       "សូមជូនពរឲ្យលោកគ្រូមានសុខភាពល្អ",
+       "ជំរាបសួរ លោកគ្រូ"
+      ],
+      "a": "នឹកឯងណាស់!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ម្សិលមិញ",
+       "hier"
+      ],
+      [
+       "ខែមុន",
+       "le mois dernier"
+      ],
+      [
+       "ត្រឡប់មកវិញ",
+       "revenir"
+      ],
+      [
+       "នឹក",
+       "penser à, manquer"
+      ],
+      [
+       "ផ្ញើ",
+       "envoyer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le mois dernier, je suis allé à Kep. »",
+     "opts": [
+      "ខែមុន ខ្ញុំបានទៅកែប",
+      "ខែក្រោយ ខ្ញុំនឹងទៅកែប",
+      "ខែមុន ខ្ញុំមកពីកែប"
+     ],
+     "a": "ខែមុន ខ្ញុំបានទៅកែប"
+    },
+    {
+     "t": "l",
+     "say": "ម្សិលមិញ ខ្ញុំទើបត្រឡប់មកពីសៀមរាប",
+     "q": "D'où la personne revient-elle ?",
+     "opts": [
+      "de Siem Reap",
+      "de Kep",
+      "de Battambang"
+     ],
+     "a": "de Siem Reap"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Shellei Brondir",
+      "H": "Liv Rizzlefix"
+     },
+     "v": "f",
+     "line": "ទៅណាមក? មិនឃើញយូរហើយ!",
+     "fr": "Tu étais où ? Ça fait longtemps !",
+     "opts": [
+      "ខ្ញុំទៅលេងកោះរ៉ុងមក",
+      "ខ្ញុំនឹងទៅកោះរ៉ុង",
+      "ខ្ញុំចង់កក់បន្ទប់"
+     ],
+     "a": "ខ្ញុំទៅលេងកោះរ៉ុងមក"
+    },
+    {
+     "t": "c",
+     "q": "Ton ami te demande comment étaient tes vacances. Tu réponds : « C'était super ! »",
+     "opts": [
+      "សប្បាយណាស់!",
+      "ឆ្ងាញ់ណាស់!",
+      "ថ្លៃណាស់!"
+     ],
+     "a": "សប្បាយណាស់!"
+    },
+    {
+     "t": "g",
+     "q": "កាលនោះ អាកាសធាតុ___ណាស់ យើងហែលទឹករាល់ថ្ងៃ",
+     "fr": "À ce moment-là, il faisait très chaud : on nageait tous les jours.",
+     "opts": [
+      "ក្ដៅ",
+      "ត្រជាក់",
+      "ថ្លៃ"
+     ],
+     "a": "ក្ដៅ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Passé",
+      "Futur"
+     ],
+     "items": [
+      [
+       "ម្សិលមិញ",
+       0
+      ],
+      [
+       "ខែមុន",
+       0
+      ],
+      [
+       "ឆ្នាំមុន",
+       0
+      ],
+      [
+       "ស្អែក",
+       1
+      ],
+      [
+       "ខែក្រោយ",
+       1
+      ],
+      [
+       "ឆ្នាំក្រោយ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Shellei Brondir",
+      "H": "Liv Rizzlefix"
+     },
+     "v": "f",
+     "line": "នៅទីនោះ មានមនុស្សច្រើនទេ?",
+     "fr": "Il y avait beaucoup de monde là-bas ?",
+     "opts": [
+      "មានច្រើនណាស់ អ៊ូអរណាស់",
+      "ខ្ញុំទៅលេងបីថ្ងៃ",
+      "ខ្ញុំជិះទូក"
+     ],
+     "a": "មានច្រើនណាស់ អ៊ូអរណាស់"
+    },
+    {
+     "t": "c",
+     "q": "Tu veux donner des nouvelles à ta famille. Tu leur écris…",
+     "opts": [
+      "កាតប៉ុស្តាល់",
+      "វ៉ាលី",
+      "សំបុត្រយន្តហោះ"
+     ],
+     "a": "កាតប៉ុស្តាល់"
+    },
+    {
+     "t": "e",
+     "ctx": "« Hier, je suis allé à la plage. »",
+     "toks": [
+      "ម្សិលមិញ",
+      "ខ្ញុំ",
+      "នឹង",
+      "ទៅឆ្នេរ"
+     ],
+     "bad": 2,
+     "fix": "ម្សិលមិញ ខ្ញុំបានទៅឆ្នេរ"
+    },
+    {
+     "t": "o",
+     "fr": "Tu me manques beaucoup.",
+     "words": [
+      "ខ្ញុំ",
+      "នឹក",
+      "បង",
+      "ណាស់"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « hier » en khmer.",
+     "a": [
+      "ម្សិលមិញ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ជួបគ្នាឆាប់ៗ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« L'année dernière, nous sommes allés en Thaïlande. »",
+     "opts": [
+      "កាលពីឆ្នាំមុន យើងបានទៅប្រទេសថៃ",
+      "ឆ្នាំក្រោយ យើងនឹងទៅប្រទេសថៃ",
+      "កាលពីឆ្នាំមុន យើងមកពីប្រទេសថៃ"
+     ],
+     "a": "កាលពីឆ្នាំមុន យើងបានទៅប្រទេសថៃ"
+    },
+    {
+     "t": "c",
+     "q": "« Il y avait beaucoup de touristes. »",
+     "opts": [
+      "មានភ្ញៀវទេសចរច្រើន",
+      "មានភ្ញៀវទេសចរតិច",
+      "ភ្ញៀវទេសចរនឹងមកច្រើន"
+     ],
+     "a": "មានភ្ញៀវទេសចរច្រើន"
+    },
+    {
+     "t": "l",
+     "say": "ខែមុន ខ្ញុំបានទៅលេងភ្នំ ស្អាតណាស់",
+     "q": "Où la personne est-elle allée le mois dernier ?",
+     "opts": [
+      "à la montagne",
+      "à la mer",
+      "sur une île"
+     ],
+     "a": "à la montagne"
+    },
+    {
+     "t": "l",
+     "say": "កាលនោះ ភ្លៀងរាល់ថ្ងៃ",
+     "q": "Quel temps faisait-il ?",
+     "opts": [
+      "Il pleuvait tous les jours",
+      "Il faisait chaud tous les jours",
+      "Il y avait du vent tous les jours"
+     ],
+     "a": "Il pleuvait tous les jours"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Shellei Brondir",
+      "H": "Liv Rizzlefix"
+     },
+     "v": "f",
+     "line": "វិស្សមកាលរបស់បង យ៉ាងម៉េចដែរ?",
+     "fr": "Comment se sont passées tes vacances ?",
+     "opts": [
+      "សប្បាយណាស់ ខ្ញុំបានទៅសមុទ្រ",
+      "ខ្ញុំនឹងឈប់សម្រាកស្អែក",
+      "មួយយប់ពីរម៉ឺន"
+     ],
+     "a": "សប្បាយណាស់ ខ្ញុំបានទៅសមុទ្រ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___កាតប៉ុស្តាល់ទៅម្ដាយខ្ញុំ",
+     "fr": "J'envoie une carte postale à ma mère.",
+     "opts": [
+      "ផ្ញើ",
+      "នឹក",
+      "ថតរូប"
+     ],
+     "a": "ផ្ញើ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Début de la carte",
+      "Fin de la carte"
+     ],
+     "items": [
+      [
+       "សួស្តី",
+       0
+      ],
+      [
+       "ជំរាបសួរ",
+       0
+      ],
+      [
+       "ជួបគ្នាឆាប់ៗ",
+       1
+      ],
+      [
+       "លាហើយ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "e",
+     "ctx": "« Hier, je suis rentré. »",
+     "toks": [
+      "ម្សិលមិញ",
+      "ខ្ញុំ",
+      "ចេញដំណើរ"
+     ],
+     "bad": 2,
+     "fix": "ម្សិលមិញ ខ្ញុំត្រឡប់មកវិញ"
+    },
+    {
+     "t": "o",
+     "fr": "C'était très agréable, je veux y retourner.",
+     "words": [
+      "សប្បាយណាស់",
+      "ខ្ញុំ",
+      "ចង់",
+      "ទៅម្ដងទៀត"
+     ]
+    },
+    {
+     "t": "c",
+     "q": "À la fin d'une carte postale à un ami, tu écris :",
+     "opts": [
+      "ជួបគ្នាពេលក្រោយ",
+      "សុំគិតលុយ",
+      "មួយយប់ថ្លៃប៉ុន្មាន?"
+     ],
+     "a": "ជួបគ្នាពេលក្រោយ"
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំនឹកផ្ទះ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Nek'rosh",
+   "H": "Baron Longshore"
+  },
+  "story": {
+   "A": "Nek'rosh et ses orcs Gueule-de-dragon attaquent les voyageurs sur la route du port. Pour passer, il faut savoir réserver, voyager, comparer, décrire… et raconter.",
+   "H": "Le baron Longshore et ses pirates de la mer du Sud dépouillent les voyageurs sur la côte de Cabestan. Pour le vaincre, il faut savoir réserver, voyager, comparer, décrire… et raconter."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null
+ },
+ "dungeon": "smcath"
+}

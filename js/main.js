@@ -14,10 +14,11 @@ let tab = 'map', bpane = 'bg', showDone = false; // onglet, volet du Bastion, un
 const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
   'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
   'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak',
-  'a1-08.q1': 'q8_wrist', 'a1-08.q3': 'q8_belt', 'a1-08.q5': 'q8_head' };
+  'a1-08.q1': 'q8_wrist', 'a1-08.q3': 'q8_belt', 'a1-08.q5': 'q8_head',
+  'a1-09.q1': 'q9_shoulders', 'a1-09.q3': 'q9_legs', 'a1-09.q5': 'q9_chest' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -225,7 +226,7 @@ function mapView(c) {
     if (showDone) h += doneIdx.map(i => unitCard(D.units[i], i)).join('');
   }
   D.units.forEach((u, i) => { if (!doneIdx.includes(i)) h += unitCard(u, i); });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">A1-9 · Bonnes vacances !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">A1-10 · Au travail !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -915,6 +916,8 @@ function runSession(cfg) {
     if (mid === 'nova' && M.half && R.bossHP <= R.bossMax / 2) return ` · ${M.half} s par question !`;
     if (mid === 'nova' && M.freeze) return ` · ❄️ gel : ${Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs)} s`;
     if (mid === 'plague') return ' · 🤢 soins ÷ 2';
+    if (mid === 'bubble' && R.bubble > 0) return ` · 🔮 bulle : ${M.hits - R.bubble} / ${M.hits}`;
+    if (mid === 'nova' && M.rez) return R.rezzed ? ' · ✨ Mograine est relevé' : ' · ✨ Whitemane veille';
     return '';
   };
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
@@ -961,6 +964,14 @@ function runSession(cfg) {
     // Nausée : les réponses changent de place, seulement s'il y a des choix (pas en dictée ni en saisie)
     if (mid === 'shuffle' && !['d', 't'].includes(it.t)) later(() => { if (!$('#ex')) return; let moved = false; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); moved = true; }); if (!moved) return; ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
     if (mid === 'gas') every(() => bleed(M.perSec), 1000);
+    // Tourbillon (Herod) : une question sur deux, les réponses tournent d'une place à intervalle régulier
+    if (mid === 'whirl' && R.i % M.every === M.every - 1 && !['d', 't'].includes(it.t)) {
+      const boxes = ['.opts', '.pairs .col:last-child', '[data-bank]'].map(sel => $(`#ex ${sel}`)).filter(b => b && b.children.length > 1);
+      if (boxes.length) {
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🌀 Tourbillon : les réponses tournent toutes les ${M.step} s !</div>`);
+        every(() => { if (!$('#ex')) return; boxes.forEach(b => b.append(b.firstElementChild)); ex.classList.remove('spin'); void ex.offsetWidth; ex.classList.add('spin'); }, M.step * 1000);
+      }
+    }
     if (mid === 'fireball') {
       R.fbGone = false;
       ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fb>🔥 Boule de feu : réponds en moins de ${M.fast} s pour la renvoyer !</div>`);
@@ -1036,7 +1047,14 @@ function runSession(cfg) {
       if (combat) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
         const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
-        R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back);
+        R.noHit = false;
+        if (mid === 'bubble' && R.bubble > 0) {
+          // la bulle encaisse le coup ; elle éclate après M.hits bonnes réponses d'affilée
+          R.bubble--; R.noHit = true; crit = false;
+          setTimeout(() => floatText(R.bubble ? '🔮 La bulle se fissure' : '🔮 Bulle crevée !'), 120);
+        } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back);
+        if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText('🔮 Doan s\'enferme dans une bulle !'), 400); }
+        if (mid === 'nova' && M.rez && !R.rezzed && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.rezzed = true; R.bossHP = Math.min(R.bossMax, R.bossHP + M.rez); setTimeout(() => floatText(`✨ Whitemane relève Mograine ! +${M.rez}`), 400); }
         if (back) later(() => floatText('🔥 Renvoyée ! −1'), 120);
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
         if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20);
@@ -1060,6 +1078,7 @@ function runSession(cfg) {
         if (mid === 'nova' && M.critEvery && R.errs % M.critEvery === 0) { dmg *= 3; tag = '🗡️ Critique !'; }
         if (mid === 'nova' && M.healOnErr) { R.bossHP = Math.min(R.bossMax, R.bossHP + M.healOnErr); tag = '🩸 Le boss se soigne'; }
         if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
+        if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
         hurt(dmg);
         if (tag) later(() => floatText(`${tag} −${dmg}`), 80);
         if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
@@ -1074,7 +1093,7 @@ function runSession(cfg) {
     foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? 'Coup critique !' : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
     $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
-    if (combat) { rehud(); if (ok) floatText(crit ? '−2 💥' : '−1'); }
+    if (combat) { rehud(); if (ok && !R.noHit) floatText(crit ? '−2 💥' : '−1'); }
     $('[data-next]', foot).onclick = () => {
       foot.remove();
       if (combat && R.hp <= 0) return death();
@@ -1182,7 +1201,7 @@ async function finishBoss(u, b, res) {
   const tk = cleared && first ? giveTokens(c, 1) : 0; // un jeton pour le donjon entier, pas par boss
   const mats = giveMats(c, { iron: first ? 2 : 0 });
   const ins = first ? 1 : 0; c.insignia += ins;
-  if (await results({ title: `${b.name} est vaincu !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: first ? 250 : 60, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
   dungeonView(u);
 }
 async function finishScript(chId, lessonIds, res, isTest) {
