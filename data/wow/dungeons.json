@@ -363,8 +363,8 @@
     "mechanic": {
      "id": "shuffle",
      "name": "Ragoût avarié",
-     "desc": "Nausée : les réponses changent de place une fois pendant la question.",
-     "after": 2.5
+     "desc": "Nausée : au bout de 6 secondes, les réponses changent de place une fois (sauf en dictée).",
+     "after": 6
     },
     "loot": [
      "cookies_stirring_rod",

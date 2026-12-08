@@ -180,9 +180,9 @@ function mapView(c) {
   D.units.forEach((u, i) => {
     const open = unitUnlocked(c, i), done = unitDone(c, u);
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
-    h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
+    h += `<button class="card ${open ? '' : 'locked'}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>A1-9 · Bonnes vacances !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">A1-9 · Bonnes vacances !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
   return h;
 }
 wire.map = c => {
@@ -190,7 +190,15 @@ wire.map = c => {
   $('[data-review]')?.addEventListener('click', review);
   $('[data-bastion]')?.addEventListener('click', bastionView);
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+  fitTitles();
 };
+// Un titre d'unité trop long rapetisse un peu pour tenir sur une ligne (jamais sous 13 px)
+function fitTitles() {
+  const r = document.createRange(), wide = el => { r.selectNodeContents(el); return r.getBoundingClientRect().width > el.clientWidth - .5; };
+  $$('.ut').forEach(el => { el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize); while (wide(el) && f > 13) { f -= .5; el.style.fontSize = f + 'px'; } });
+}
+addEventListener('resize', () => { if ($('.ut')) fitTitles(); });
+document.fonts?.ready.then(() => { if ($('.ut')) fitTitles(); });
 
 /* ---- Personnage ---- */
 function charView(c) {
@@ -643,7 +651,16 @@ function unitView(id) {
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $('[data-lex]').onclick = () => {
     const box = $('[data-lexbox]'); box.classList.toggle('hidden');
-    box.innerHTML = `<div class="list" style="margin-top:10px">${u.lexicon.map(([km, fr]) => `<div class="item"><span>${kmHTML(km, { translit: c.opts.translit })}</span><span class="small muted" style="text-align:right">${esc(fr)} <button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
+    // Phonétique et français se cachent d'un geste pour s'entraîner à deviner ; toucher un mot le révèle
+    const o = c.opts, showTr = () => o.lexTr ?? o.translit, showFr = () => o.lexFr ?? true;
+    const ctl = () => `<button class="btn ghost small" data-ltr>${showTr() ? 'Cacher' : 'Montrer'} la phonétique</button><button class="btn ghost small" data-lfr>${showFr() ? 'Cacher' : 'Montrer'} le français</button>`;
+    const sync = () => { box.classList.toggle('lex-notr', !showTr()); box.classList.toggle('lex-nofr', !showFr()); $('[data-lexctl]', box).innerHTML = ctl(); $('[data-lexhint]', box).classList.toggle('hidden', showTr() && showFr());
+      $('[data-ltr]', box).onclick = () => { o.lexTr = !showTr(); saveLocal(); $$('.lexi.peek', box).forEach(r => r.classList.remove('peek')); sync(); };
+      $('[data-lfr]', box).onclick = () => { o.lexFr = !showFr(); saveLocal(); $$('.lexi.peek', box).forEach(r => r.classList.remove('peek')); sync(); }; };
+    box.innerHTML = `<div class="row wrap lexctl" data-lexctl style="margin-top:10px"></div><p class="small muted hidden" data-lexhint style="margin:6px 0 0">Devine, puis touche un mot pour vérifier.</p>
+      <div class="list" style="margin-top:10px">${u.lexicon.map(([km, fr]) => `<div class="item lexi"><span>${kmHTML(km, { translit: true })}</span><span class="row" style="gap:8px"><span class="small muted lfr" style="text-align:right">${esc(fr)}</span><button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
+    sync();
+    $$('.lexi', box).forEach(r => r.onclick = e => { if (!e.target.closest('[data-sp]')) r.classList.toggle('peek'); });
     $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!speak(b.dataset.sp)) toast('Audio pas encore généré.'); });
   };
   $$('[data-q]').forEach(b => b.onclick = () => startQuest(u, u.quests.find(q => q.id === b.dataset.q)));
@@ -870,7 +887,8 @@ function runSession(cfg) {
       ex.insertAdjacentHTML('beforeend', `<button class="netov" data-net>🕸️ Filet naga !<br><small>Tape ${taps} fois pour te dégager</small></button>`);
       const nb = $('[data-net]', ex); nb.onclick = () => { taps--; sfx('hit'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
     }
-    if (mid === 'shuffle') later(() => { if (!$('#ex')) return; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); }); ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
+    // Nausée : les réponses changent de place, seulement s'il y a des choix (pas en dictée ni en saisie)
+    if (mid === 'shuffle' && !['d', 't'].includes(it.t)) later(() => { if (!$('#ex')) return; let moved = false; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); moved = true; }); if (!moved) return; ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
     if (mid === 'gas') every(() => bleed(M.perSec), 1000);
     if (mid === 'fireball') {
       R.fbGone = false;
