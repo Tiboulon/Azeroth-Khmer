@@ -1,0 +1,28 @@
+{
+ "_doc": "Ambiance de chaque donjon et de chaque élite : c = couleur d'accent, bg = lueur de fond, fx = effet animé (embers braises, bubbles bulles, snow neige, dust poussière, mist brume, sparks étincelles, leaves feuilles, thorns ronces, bars barreaux, rays rayons, fel braises gangrenées)",
+ "dungeons": {
+  "rfc": {"c": "#ff6a2a", "bg": "#6a1d08", "fx": "embers"},
+  "stockade": {"c": "#aab4c0", "bg": "#2c3440", "fx": "bars"},
+  "wc": {"c": "#5fd08a", "bg": "#0f4a2a", "fx": "mist"},
+  "dm": {"c": "#e0a948", "bg": "#5a3a10", "fx": "dust"},
+  "rfk": {"c": "#b9d14a", "bg": "#3e4210", "fx": "thorns"},
+  "smgy": {"c": "#e05058", "bg": "#4a1018", "fx": "mist"},
+  "gnomer": {"c": "#8ef03c", "bg": "#1f4a10", "fx": "sparks"},
+  "bfd": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"},
+  "sfk": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "mist"},
+  "rfd": {"c": "#9adcff", "bg": "#163a52", "fx": "snow"},
+  "smcath": {"c": "#f2c75c", "bg": "#5a1418", "fx": "rays"}
+ },
+ "elites": {
+  "a1-00": {"A": {"c": "#8fb8e8", "bg": "#1e3456", "fx": "dust"}, "H": {"c": "#e8a050", "bg": "#4a2a10", "fx": "dust"}},
+  "a1-01": {"A": {"c": "#a8c85a", "bg": "#2a4012", "fx": "leaves"}, "H": {"c": "#8ee04a", "bg": "#1e3a10", "fx": "fel"}},
+  "a1-02": {"A": {"c": "#d8904a", "bg": "#4a2a10", "fx": "dust"}, "H": {"c": "#b9d14a", "bg": "#3e4210", "fx": "thorns"}},
+  "a1-03": {"A": {"c": "#e8c050", "bg": "#4a3a10", "fx": "sparks"}, "H": {"c": "#d8483a", "bg": "#4a120c", "fx": "thorns"}},
+  "a1-04": {"A": {"c": "#d8483a", "bg": "#3a1414", "fx": "mist"}, "H": {"c": "#ff6a2a", "bg": "#6a1d08", "fx": "embers"}},
+  "a1-05": {"A": {"c": "#8ef03c", "bg": "#1f4a10", "fx": "sparks"}, "H": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"}},
+  "a1-06": {"A": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "leaves"}, "H": {"c": "#8fd0e8", "bg": "#163a4a", "fx": "leaves"}},
+  "a1-07": {"A": {"c": "#b8c8d8", "bg": "#28323e", "fx": "mist"}, "H": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "mist"}},
+  "a1-08": {"A": {"c": "#e8b060", "bg": "#5a3410", "fx": "dust"}, "H": {"c": "#7fe0d0", "bg": "#124a46", "fx": "dust"}},
+  "a1-09": {"A": {"c": "#e05038", "bg": "#5a160c", "fx": "embers"}, "H": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"}}
+ }
+}

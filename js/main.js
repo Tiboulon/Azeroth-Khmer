@@ -176,7 +176,25 @@ function badges(c) {
   return out;
 }
 const toBG = () => { tab = 'bastion'; bpane = 'bg'; hub(); scrollTo(0, 0); };
+/* ============ Ambiances des donjons et des élites ============ */
+const dungTheme = did => D.themes?.dungeons?.[did];
+const eliteTheme = (c, u) => D.themes?.elites?.[u.id]?.[c.faction] || D.themes?.elites?.[u.id]?.A;
+function themeOn(t) {
+  if (!t) return themeOff();
+  const b = document.body;
+  b.classList.add('themed'); b.style.setProperty('--tc', t.c); b.style.setProperty('--tbg', t.bg);
+  let fx = document.getElementById('fx');
+  if (!fx) { fx = document.createElement('div'); fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true'); b.prepend(fx); }
+  fx.className = 'fx-' + (t.fx || 'dust');
+}
+function themeOff() {
+  const b = document.body;
+  b.classList.remove('themed'); b.style.removeProperty('--tc'); b.style.removeProperty('--tbg');
+  document.getElementById('fx')?.remove();
+}
+
 function hub() {
+  themeOff();
   const c = me(); if (!c) return select();
   document.body.dataset.f = c.faction;
   if (tab === 'city') tab = 'bastion';
@@ -709,14 +727,16 @@ function sceneOutcome(b, s, i, res, win, n) {
 
 /* ============ Unité ============ */
 function unitView(id) {
+  themeOff();
   const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
+  const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
     <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
     <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>${icon('lexicon', { frame: false, size: 18 })} Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
     <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? ico('done', { color: '#7fd17f' }) : ico('quest', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
-    <h3>Élite</h3><button class="card ${qAll ? '' : 'locked'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: '#e05b4b', bg: '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
-    ${dung ? `<h3>Donjon</h3><button class="card ${eDone ? '' : 'locked'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { bg: '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
+    <h3>Élite</h3><button class="card th ${qAll ? '' : 'locked'}" style="--cc:${te.c || '#e05b4b'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: te.c || '#e05b4b', bg: te.bg || '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
+    ${dung ? `<h3>Donjon</h3><button class="card th ${eDone ? '' : 'locked'}" style="--cc:${td.c || 'var(--gold)'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { color: td.c, bg: td.bg || '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $('[data-lex]').onclick = () => {
@@ -740,10 +760,11 @@ function unitView(id) {
 }
 
 function dungeonView(u) {
-  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did];
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {};
+  themeOn(dungTheme(did));
   let prevDone = true;
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><h2 class="row">${icon('dungeon', { frame: false, size: 30 })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><div class="panel"><p>${esc(d.story)}</p></div>
-  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: '#e05b4b', bg: '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><div class="dban"><h2>${icon('dungeon', { frame: false, size: 34, color: t.c })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><p>${esc(d.story)}</p></div>
+  <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
@@ -979,18 +1000,21 @@ function startQuest(u, q) {
 function potBtn(c) { const x = D.pvp?.shop.find(s => s.id === 'potion'); return x && !(c.bag.potion > 0) && c.copper >= x.price ? [{ t: `Acheter une potion (${x.price % 100 ? money(x.price).replace(/<[^>]+>/g, '') : x.price / 100 + ' pa'})`, c: 'ghost potbuy' }] : []; }
 function buyPotion(c) { const x = D.pvp.shop.find(s => s.id === 'potion'); c.copper -= x.price; c.bag.potion = (c.bag.potion || 0) + 1; saveLocal(); sfx('loot'); toast(`${x.name} achetée.`); }
 function startElite(u) {
-  const c = me(), e = u.elite;
-  modal(`<div class="center">${icon('elite', { size: 64, color: '#e05b4b', bg: '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
+  const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
+  themeOn(eliteTheme(c, u));
+  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur te coûte des points de vie.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
     if (r === 2) { buyPotion(c); return startElite(u); }
-    if (r !== 1) return;
+    if (r !== 1) return themeOff();
     runSession({ title: fac(c, e.name), mode: 'combat', boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
   });
 }
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
+window.__azkUnit = uid => unitView(uid);
 function startBoss(u, b) {
-  const c = me();
-  modal(`<div class="center">${icon('boss', { size: 64, color: '#e05b4b', bg: '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
+  const c = me(), t = dungTheme(dungeonOf(c, u)) || {};
+  themeOn(dungTheme(dungeonOf(c, u)));
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(b.mechanic.desc)}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
     runSession({ title: b.name, mode: 'combat', boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n, b.prefer), onEnd: res => finishBoss(u, b, res) });
@@ -1049,7 +1073,7 @@ function runSession(cfg) {
     else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
     else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: '#e05b4b' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
       ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(M.desc)}<b>${esc(mechStatus())}</b></div>` : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
