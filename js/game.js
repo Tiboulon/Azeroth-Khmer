@@ -122,18 +122,45 @@ export function score(c, k) {
   const it = item(k); if (!it) return 0;
   const main = D.classes.classes[c.cls].main;
   // la Résilience ne sert qu'en champ de bataille : elle pèse peu dans le choix automatique
-  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : 1), 0) + it.q;
+  // poids selon ce que la caractéristique fait vraiment pour cette classe (la Force ne sert qu'au guerrier et au paladin)
+  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : s === 'str' ? .2 : .8), 0) + it.q;
 }
 export function stats(c) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };
   Object.values(c.eq).forEach(k => Object.entries(itemStats(c, k)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
   const L = levelOf(c.xp).level;
-  t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L;
+  t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;
 }
-export function maxHP(c) { const s = stats(c); return Math.round((100 + s.sta * 5) * (c.cls === 'warrior' ? 1.2 : 1)); }
-export function intBonus(c) { return Math.min(.5, stats(c).int / 200); }
-export function critChance(c) { const s = stats(c); return Math.min(.45, (s.str + s.agi) / 150 + (c.cls === 'rogue' ? .10 : 0)); }
+/* ---------- Effets des caractéristiques ----------
+   Une caractéristique = un effet, le même partout (quêtes, élites, boss, champs de bataille), calqué sur WoW Classic :
+   Endurance → points de vie · stat principale de la classe → critique · Agilité → esquive
+   Intelligence → bonus d'XP · Esprit → PV rendus à chaque bonne réponse · Résilience → champs de bataille seulement */
+export const mainStat = c => D.classes.classes[c.cls].main;
+export const STAT_FX = {
+  hp: sta => 100 + sta * 5,
+  crit: main => main / 150, critMax: .45,
+  dodge: agi => Math.min(.2, agi / 250),
+  xp: int => Math.min(.5, int / 200),
+  regen: spi => Math.round(spi * 1.2),
+  resCrit: res => res * .01, resCritDmg: res => res * .02
+};
+export function maxHP(c) { const s = stats(c); return Math.round(STAT_FX.hp(s.sta) * (c.cls === 'warrior' ? 1.2 : 1)); }
+export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
+export function critChance(c) { const s = stats(c); return Math.min(STAT_FX.critMax, STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0)); }
+export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi); }
+export function regenPV(c) { return STAT_FX.regen(stats(c).spi); }
+// Ce que vaut l'équipement porté, en effets (pour le Héros et les comparaisons du Sac)
+export function statFx(c) {
+  const s = stats(c);
+  return { hp: maxHP(c), crit: critChance(c), dodge: dodgeChance(c), xp: intBonus(c), regen: regenPV(c), res: s.res || 0, s };
+}
+// Les mêmes effets si l'on portait l'objet k à la place de celui de son emplacement
+export function statFxWith(c, k) {
+  const it = item(k); if (!it) return statFx(c);
+  const eq = c.eq; c.eq = { ...eq, [it.slot]: k };
+  try { return statFx(c); } finally { c.eq = eq; }
+}
 
 /* ---------- Loot ---------- */
 export function rollBossLoot(boss) { return pick(boss.loot); }

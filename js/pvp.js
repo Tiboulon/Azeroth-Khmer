@@ -1,10 +1,10 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
-// équilibrage entre classes en champ de bataille (mesuré par simulation ; le prêtre soigne la plupart du temps)
-const CLASS_POW = globalThis.__classPow ?? { warrior: .93, paladin: 1.11, mage: .86, priest: 2.03, shaman: 1.04, warlock: 1.02, rogue: 1.01 };
+// équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
+const CLASS_POW = globalThis.__classPow ?? { warrior: .898, paladin: 1.063, mage: .845, priest: 1.93, shaman: .997, warlock: .988, rogue: .937 };
 
 /* ---------- Combattants ---------- */
 // Héros : ses vraies stats. En champ de bataille, tout le monde a +15 % de critique de base.
@@ -14,7 +14,8 @@ export function heroUnit(c, { elixir = false, whet = false } = {}) {
   return {
     id: 'hero', name: c.name, side: 0, role: c.cls === 'priest' ? 'heal' : 'dps', hero: true, cls: c.cls,
     max: hp, hp, atk: (6 + s[cls.main] * .9 + L * .8) * (CLASS_POW[c.cls] || 1),
-    crit: Math.min(.6, .15 + s[cls.main] / 150 + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0
+    crit: Math.min(.6, .15 + STAT_FX.crit(s[cls.main]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0,
+    dodge: STAT_FX.dodge(s.agi || 0), regen: STAT_FX.regen(s.spi || 0)
   };
 }
 // PNJ : calibrés sur le niveau ; les ennemis se renforcent un peu avec le rang (comme un appariement)
@@ -34,7 +35,8 @@ export function recruitUnit(c, r) {
   const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
   return { id: r.id, name: r.name, cls: r.cls, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
     max: hp, hp, atk: ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
-    crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0 };
+    crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
+    dodge: STAT_FX.dodge(st.agi || 0), regen: STAT_FX.regen(st.spi || 0) };
 }
 
 /* ---------- Une scène : combat court, lisible, avec un moment clé ---------- */
@@ -86,6 +88,8 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
 
   function hit(a, d, mult = 1, forceCrit = false) {
     if (H === d && st.bop > 0) return 0;
+    // Agilité : esquive
+    if (d.dodge && Math.random() < d.dodge) { if (d.hero) say(`${d.name} esquive le coup de ${a.name} (Agilité).`, 'dodge', { side: d.side }); return 0; }
     const critP = Math.max(.02, a.crit - d.res * .01);
     const crit = forceCrit || Math.random() < critP;
     const critMult = Math.max(1.5, 2 - d.res * .02);
@@ -126,6 +130,8 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
       if (u.fx.includes('hot')) side(u.side).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * .025 * HPACE)); });
     });
     if (mods.hot) side(0).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * mods.hot)); });
+    // Esprit : régénération à chaque tour
+    units.forEach(u => { if (u.hp > 0 && u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + Math.round(u.regen * HPACE)); });
     if (side(0).length && side(1).length) {
       const order = [...units].sort(() => Math.random() - .5).sort((a, b) => (b.fx.includes('first') || (round === 1 && mods.first && b.side === 0)) - (a.fx.includes('first') || (round === 1 && mods.first && a.side === 0)));
       for (const u of order) {

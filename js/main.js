@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
 import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -267,13 +267,41 @@ function fitTitles() {
 addEventListener('resize', () => { if ($('.ut')) fitTitles(); });
 document.fonts?.ready.then(() => { if ($('.ut')) fitTitles(); });
 
+/* ---- Caractéristiques : ce que chacune fait, ici et dans WoW ---- */
+const pct = x => `${(Math.round(x * 1000) / 10).toString().replace('.', ',')} %`;
+const STAT_WOW = {
+  sta: ['Dans WoW, l\'Endurance donne de la vie.', 'Ici aussi : 5 points de vie par point. Plus tu en as, plus tu peux te tromper face à un boss avant de tomber.'],
+  str: ['Dans WoW, la Force rend les coups des guerriers et des paladins plus puissants.', 'Ici, c\'est la stat principale du guerrier et du paladin : elle donne des coups critiques. Pour les autres classes, elle ne sert à rien.'],
+  agi: ['Dans WoW, l\'Agilité fait esquiver, et c\'est la stat principale du voleur.', 'Ici, pour toutes les classes, elle donne une chance d\'esquiver le coup d\'une erreur ou d\'un assaut du boss (jamais le poison ou le gaz). Pour le voleur, elle donne aussi les coups critiques.'],
+  int: ['Dans WoW, l\'Intelligence nourrit le mana des lanceurs de sorts.', 'Ici, pour toutes les classes, elle fait apprendre plus vite : un bonus d\'XP sur tout ce que tu gagnes. Pour le mage, le prêtre, le démoniste et le chaman, elle donne aussi les coups critiques.'],
+  spi: ['Dans WoW, l\'Esprit fait récupérer de la vie et du mana entre les combats.', 'Ici, chaque bonne réponse en combat te rend quelques points de vie. En champ de bataille, tu récupères un peu à chaque tour.'],
+  res: ['Dans WoW, la Résilience ne sert qu\'en JcJ.', 'Ici aussi : seulement en champ de bataille. Elle réduit les chances que l\'ennemi te porte un coup critique, et la force de ces critiques.']
+};
+function statEffects(c, s, f) {
+  const main = mainStat(c), K = dmgK(levelOf(c.xp).level, 1.15), out = [];
+  if (s === 'sta') out.push(`${f.hp} points de vie · environ ${holdErrors(c, K)} erreurs face à un boss de ton niveau`);
+  if (s === main) out.push(`${pct(f.crit)} de coups critiques : la bonne réponse porte 2 coups${c.cls === 'rogue' ? ' (dont +10 % de voleur)' : ''}`);
+  if (s === 'agi') out.push(`${pct(f.dodge)} d'esquive face aux erreurs et aux assauts`);
+  if (s === 'int') out.push(`+${pct(f.xp)} d'XP sur tout ce que tu gagnes`);
+  if (s === 'spi') out.push(`+${f.regen} PV à chaque bonne réponse en combat`);
+  if (s === 'res') out.push(f.res ? `Champs de bataille : −${f.res} % de critiques subis, ${f.res * 2} % moins forts` : 'Champs de bataille seulement : rien pour l\'instant');
+  if (!out.length) out.push(`Aucun effet pour un ${clsOf(c).name.toLowerCase()} : ce n'est pas ta stat principale`);
+  return out;
+}
+function statsPanelHTML(c) {
+  const f = statFx(c), main = mainStat(c);
+  return `<div class="panel"><h3>Caractéristiques</h3><p class="small muted" style="margin-top:0">Touche une ligne pour savoir ce qu'elle fait, dans WoW et ici. ★ : stat principale de ta classe.</p>
+    <div class="stats">${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => { const fx = statEffects(c, s, f), none = fx[0].startsWith('Aucun') || (s === 'res' && !f.res);
+      return `<details class="st${none ? ' none' : ''}"><summary><span class="sn">${s === main ? '★ ' : ''}${D.classes.stats[s]}</span><b>${f.s[s] || 0}</b><span class="se">${fx.map(esc).join('<br>')}</span></summary><p class="small">${esc(STAT_WOW[s][0])}</p><p class="small">${esc(STAT_WOW[s][1])}</p></details>`; }).join('')}</div></div>`;
+}
+
 /* ---- Personnage ---- */
 function charView(c) {
   const k = clsOf(c), st = stats(c), lv = levelOf(c.xp);
   return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(titled(c))}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
-    <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)} · Critique : ${Math.round(critChance(c) * 100)} %</p>
+    <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)}</p>
     ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
-    <div class="row wrap small">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}</div></div>
+    </div>${statsPanelHTML(c)}
     <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
     ${carnetHTML(c)}
     <div class="panel"><h3>Équipement</h3><div class="list">${D.classes.slots.map(s => { const it = item(c.eq[s]); return `<div class="item"><span class="slot">${s}</span>${it ? `<b class="q${it.q}">${esc(it.name)}</b>` : '<span class="muted">—</span>'}</div>`; }).join('')}</div></div>`;
@@ -287,6 +315,19 @@ function carnetHTML(c) {
 wire.char = () => wireSpeak();
 
 /* ---- Sac ---- */
+// Différence d'effets si l'on portait cet objet à la place de celui de son emplacement
+function fxDiff(c, k) {
+  const a = statFx(c), b = statFxWith(c, k), out = [];
+  const add = (d, txt, good = d > 0) => { if (Math.abs(d) > 1e-9) out.push(`<span class="${good ? 'up' : 'down'}">${txt}</span>`); };
+  const sgn = x => (x > 0 ? '+' : '−');
+  add(b.hp - a.hp, `${sgn(b.hp - a.hp)}${Math.abs(b.hp - a.hp)} PV`);
+  add(b.crit - a.crit, `${sgn(b.crit - a.crit)}${pct(Math.abs(b.crit - a.crit))} critique`);
+  add(b.dodge - a.dodge, `${sgn(b.dodge - a.dodge)}${pct(Math.abs(b.dodge - a.dodge))} esquive`);
+  add(b.xp - a.xp, `${sgn(b.xp - a.xp)}${pct(Math.abs(b.xp - a.xp))} XP`);
+  add(b.regen - a.regen, `${sgn(b.regen - a.regen)}${Math.abs(b.regen - a.regen)} PV par bonne réponse`);
+  add(b.res - a.res, `${sgn(b.res - a.res)}${Math.abs(b.res - a.res)} Résilience (JcJ)`);
+  return out.length ? `<div class="fxd small">Pour toi : ${out.join(' · ')}</div>` : '<div class="fxd small muted">Pour toi : aucun changement</div>';
+}
 const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
 function bagView(c) {
   // sections par emplacement (ordre de la fiche du héros) ; dans chacune : équipé d'abord, puis rareté, puis niveau d'objet
@@ -294,7 +335,7 @@ function bagView(c) {
   const order = (a, b) => (c.eq[item(b).slot] === b) - (c.eq[item(a).slot] === a) || item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
   const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))];
   const fresh = new Set(c.fresh || []); if (c.fresh?.length) { c.fresh = []; saveLocal(); } // vus : la pastille s'efface
-  const sections = slots.map(sl => { const ks = inv.filter(k => item(k).slot === sl).sort(order); return ks.length ? `<h3 class="slot-h">${esc(sl[0].toUpperCase() + sl.slice(1))}</h3><div class="list">${ks.map(k => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${fresh.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : (() => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; })()}</button>`; }).join('')}</div>` : ''; }).join('');
+  const sections = slots.map(sl => { const ks = inv.filter(k => item(k).slot === sl).sort(order); return ks.length ? `<h3 class="slot-h">${esc(sl[0].toUpperCase() + sl.slice(1))}</h3><div class="list">${ks.map(k => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${fresh.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div>${on ? '' : fxDiff(c, k)}</div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : (() => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; })()}</button>`; }).join('')}</div>` : ''; }).join('');
   const P = D.pvp;
   const shop = P ? `<div class="panel"><h3>${icon('shop', { frame: false, size: 22 })} Marchand</h3><div class="list">${P.shop.map(x => `<div class="item"><span class="row grow" style="gap:8px;align-items:flex-start">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<span><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><span class="small muted" style="display:block">${esc(x.desc)}</span></span></span><button class="btn small shopbtn" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`).join('')}</div></div>` : '';
   return `<h2>Sac</h2>${shop}
@@ -685,7 +726,7 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
   const max = Object.fromEntries(bt.units.map(u => [u.id, u.max]));
   let shown = 0, prev = null;
   const wait = ms => new Promise(r => setTimeout(r, bgFast ? ms * .3 : ms));
-  const PRIO = { key: 5, down: 4, spell: 3, heal: 2, crit: 1 };
+  const PRIO = { key: 5, down: 4, spell: 3, heal: 2, dodge: 1.5, crit: 1 };
   const beat = (t, k, side) => { const el = $('#beat'); if (!el) return; el.className = `beat k-${k} s${side ?? 0}`; el.textContent = t; void el.offsetWidth; el.classList.add('pop'); };
   async function play() {
     let hl = [];
@@ -796,7 +837,7 @@ function tutGameText(c, s) {
   return s.replace('{ability}', `${k.ability.name} : ${k.ability.desc}`).replace('{passive}', k.passive);
 }
 function tutShow(c, kind) {
-  if (kind === 'stats') { const st = stats(c); return `<div class="row wrap small" style="margin-top:8px">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s]}</b></span>`).join('')}<span class="item" style="flex:1 0 40%"><span>Points de vie</span><b>${maxHP(c)}</b></span></div>`; }
+  if (kind === 'stats') return statsPanelHTML(c);
   if (kind === 'quality') return `<div class="row wrap" style="gap:6px;margin-top:8px">${D.classes.quality.map((q, i) => `<span class="item q${i}" style="flex:1 0 28%;justify-content:center"><b>${q}</b></span>`).join('')}</div>`;
   if (kind === 'hearth') return `<button class="btn ghost small" data-gohearth style="margin-top:8px">Aller à la pierre de foyer</button>`;
   return '';
@@ -1013,7 +1054,7 @@ function buyPotion(c) { const x = D.pvp.shop.find(s => s.id === 'potion'); c.cop
 function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(20 * dmgK(u.levels[1], 1))} PV, et toutes les 4 questions il lance un assaut : réponds juste et vite pour l'esquiver.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
+  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], 1))} erreurs. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
     runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
@@ -1023,13 +1064,16 @@ function startElite(u) {
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
+// coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
+const ERR_DMG = 23;
+const holdErrors = (c, K) => Math.max(1, Math.floor(maxHP(c) / Math.round(ERR_DMG * K)));
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1);
 const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 function startBoss(u, b) {
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {};
   themeOn(dungTheme(dungeonOf(c, u)));
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(20 * dmgK(u.levels[1], bossTier(c, u, b)))} PV. Toutes les 3 questions, il lance un assaut : réponds juste et vite pour l'esquiver.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)))} erreurs. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
     runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
@@ -1092,7 +1136,7 @@ function runSession(cfg) {
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon('boss', { frame: false, size: 18, color: 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b></div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
-      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(scaleDesc(M.desc, K))}<b>${esc(mechStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const ev = cfg.tier > 1 ? 3 : 4, left = ev - ((R.atk || 0) % ev); return `<div class="assault small">⚔️ Assaut dans ${left} question${left > 1 ? 's' : ''}${R.fast ?? true ? ' · <span class="ok">juste et rapide : tu esquives</span>' : ' · <span class="ko">trop lent ou une erreur : il frappera</span>'}</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(scaleDesc(M.desc, K))}<b>${esc(mechStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const ev = cfg.tier > 1 ? 3 : 4, left = ev - ((R.atk || 0) % ev); return `<div class="assault small">⚔️ Assaut dans ${left} question${left > 1 ? 's' : ''}${R.fast ?? true ? ' · <span class="ok">juste et rapide : il te manquera</span>' : ' · <span class="ko">trop lent ou une erreur : il frappera</span>'}</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   const show = () => {
@@ -1168,6 +1212,8 @@ function runSession(cfg) {
   // perSec : dégâts à la seconde (gaz, noyade), qui grandissent moins vite que les coups
   function hurt(n, soft, perSec) {
     if (R.shield && !soft) { R.shield = false; floatText('🛡️ Protégé'); return; }
+    // Agilité : chance d'esquiver un coup (erreur ou assaut), jamais les dégâts qui coulent (poison, gaz…)
+    if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { later(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
     R.hp = Math.max(0, R.hp - (perSec ? Math.round(n * Math.sqrt(K)) : sc(n))); sfx('hit');
     if (combat && !soft) { document.body.classList.remove('hit'); void document.body.offsetWidth; document.body.classList.add('hit'); }
     const hb = $('.bar.hp i'); if (hb) hb.style.width = R.hp / R.hpMax * 100 + '%';
@@ -1204,8 +1250,8 @@ function runSession(cfg) {
       R.atk = (R.atk || 0) + 1;
       const ev = cfg.tier > 1 ? 3 : 4;
       if (R.atk % ev === 0) {
-        if (R.fast) later(() => floatText('💨 Esquive ! Trop rapide pour le boss'), 260);
-        else { const n = cfg.tier > 1.2 ? 18 : 14; hurt(n, true); later(() => floatText(`⚔️ Assaut du boss −${sc(n)}`), 260); }
+        if (R.fast) later(() => floatText('⚡ Trop rapide : l\'assaut te manque'), 260);
+        else { const n = cfg.tier > 1.2 ? 18 : 14; R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') later(() => floatText(`⚔️ Assaut du boss −${sc(n)}`), 260); }
         R.fast = true;
       }
     }
@@ -1216,6 +1262,7 @@ function runSession(cfg) {
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
+      if (combat && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(regenPV(c) * healK())); if (g > 0) { R.hp += g; later(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
       if (mid === 'chain') R.chain = 0;
       if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
@@ -1240,7 +1287,7 @@ function runSession(cfg) {
       // pas de seconde chance dans la même série : la question ratée part dans la révision
       if (combat) {
         R.errs++;
-        let dmg = 20, tag = '';
+        let dmg = ERR_DMG, tag = '';
         if (mid === 'weakness') dmg *= M.mult || 2;
         if (mid === 'plague') { dmg = M.dmg; tag = '🤢'; }
         if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) { dmg *= 2; tag = '😡'; }
@@ -1253,8 +1300,7 @@ function runSession(cfg) {
         if (mid === 'nova' && M.healOnErr) { R.bossHP = Math.min(R.bossMax, R.bossHP + M.healOnErr); tag = '🩸 Le boss se soigne'; }
         if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
-        hurt(dmg);
-        later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);
+        if (hurt(dmg) !== 'dodge') later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);
         if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
       }
       $('#ex .ex')?.classList.add('shake');
@@ -1264,7 +1310,7 @@ function runSession(cfg) {
     const ans = !ok ? answerText(it) : '';
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad');
-    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? 'Coup critique !' : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
     $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
     if (combat) { rehud(); if (ok && !R.noHit) floatText(crit ? '−2 💥' : '−1'); }
@@ -1322,19 +1368,30 @@ function unlockHTML(c, from, to) {
     : u.kind === 'bastion' ? `<p>${ic('bastion')} <b>${esc(u.name)} s'ouvre !</b> Nouvel onglet Bastion : ${esc(u.free.join(' et '))} sont déjà debout, recrute ton escouade avant ton premier combat.</p>`
     : `<p>${ic(u.icon, '#c9d1d9')} <b>Nouveau bâtiment :</b> ${esc(u.name)}, à construire dans ton Bastion.</p>`).join('')}</div>`;
 }
-const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2>${extra}</div>${unlockHTML(c, from, lv)}`, [{ t: 'En avant !' }]);
+function lvGainHTML(c, from, lv) {
+  const d = lv - from, main = mainStat(c), dSpi = Math.floor(lv / 5) - Math.floor(from / 5), n = D.classes.stats;
+  const rows = [`${n.sta} +${d} : +${Math.round(5 * d * (c.cls === 'warrior' ? 1.2 : 1))} PV`];
+  const mfx = [`+${pct(STAT_FX.crit(d))} critique`];
+  if (main === 'int') mfx.push(`+${pct(d / 200)} d'XP`);
+  if (main === 'agi') mfx.push(`+${pct(d / 250)} esquive`);
+  rows.push(`${n[main]} +${d} : ${mfx.join(', ')}`);
+  if (dSpi > 0) rows.push(`${n.spi} +${dSpi} : +${STAT_FX.regen(dSpi)} PV par bonne réponse`);
+  return `<div class="lvgain small">${rows.map(r => `<div>${esc(r)}</div>`).join('')}</div>`;
+}
+const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2>${extra}${lvGainHTML(c, from, lv)}</div>${unlockHTML(c, from, lv)}`, [{ t: 'En avant !' }]);
 async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0 }) {
   const c = me();
   const lvFrom = levelOf(c.xp).level;
+  const xpAll = Math.round(xp * (1 + intBonus(c))), xpInt = xpAll - xp;   // ce qu'ajoute l'Intelligence
   const lvUp = addXP(c, xp); c.copper += copper;
   if (lvUp) grantFree(c);
   loot.forEach(k => giveItem(c, k));
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xp} XP · ${money(copper)}</p>${msg ? `<p class="small">${msg}</p>` : ''}
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xpAll} XP · ${money(copper)}${xpInt > 0 ? `<br><span class="small muted">dont +${xpInt} XP grâce à ton Intelligence</span>` : ''}</p>${msg ? `<p class="small">${msg}</p>` : ''}
     ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
     <button class="btn block" data-ok style="margin-top:12px">Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
   return new Promise(res => {
-    const go = async v => { if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort. Tes points de vie passent à ${maxHP(c)}.</p>`); } res(v); };
+    const go = async v => { if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort : tu as maintenant ${maxHP(c)} points de vie.</p>`); } res(v); };
     $('[data-ok]').onclick = () => go();
     $('[data-gobg]')?.addEventListener('click', () => go('bg'));
   });

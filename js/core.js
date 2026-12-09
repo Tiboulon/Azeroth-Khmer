@@ -178,7 +178,7 @@ export function toast(html, ms = 2600) {
   const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = html;
   $('#toasts').append(d); setTimeout(() => d.remove(), ms);
 }
-export function floatText(txt) { const d = document.createElement('div'); d.className = 'float'; d.textContent = txt; document.body.append(d); setTimeout(() => d.remove(), 1000); }
+export function floatText(txt, kind) { const d = document.createElement('div'); d.className = 'float' + (kind ? ' ' + kind : ''); d.textContent = txt; document.body.append(d); setTimeout(() => d.remove(), 1000); }
 export function modal(html, buttons = [{ t: 'OK' }]) {
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'modal-bg';

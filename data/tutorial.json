@@ -112,19 +112,27 @@
    "game": [
     [
      "Endurance",
-     "Augmente tes points de vie. En combat, chaque erreur te coûte des PV : plus tu en as, plus tu as droit à l'erreur."
+     "Tes points de vie. En combat, chaque erreur te coûte des PV : plus tu en as, plus tu as droit à l'erreur."
+    ],
+    [
+     "Stat principale",
+     "Force pour le guerrier et le paladin, Agilité pour le voleur, Intelligence pour les autres : tes coups critiques. Une bonne réponse porte alors 2 coups au boss."
+    ],
+    [
+     "Agilité",
+     "Une chance d'esquiver le coup d'une erreur ou d'un assaut."
     ],
     [
      "Intelligence",
-     "Augmente l'XP gagnée à chaque leçon, quête et combat (jusqu'à +50 %)."
-    ],
-    [
-     "Force et Agilité",
-     "Augmentent tes chances de coup critique : une bonne réponse inflige alors le double de dégâts au boss."
+     "Un bonus d'XP sur tout ce que tu gagnes (jusqu'à +50 %)."
     ],
     [
      "Esprit",
-     "Servira plus tard à régénérer tes PV entre deux combats."
+     "Chaque bonne réponse en combat te rend quelques PV."
+    ],
+    [
+     "Résilience",
+     "Ne sert qu'en champ de bataille : moins de coups critiques subis."
     ]
    ],
    "show": "stats",
