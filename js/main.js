@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -1284,9 +1284,11 @@ function startElite(u) {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic }, ...drawFight(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
   });
 }
+// Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
+const drawFight = (u, pool, n, prefer) => { const all = poolAll(u, pool, prefer); return { items: all.slice(0, n), reserve: all.slice(n) }; };
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
@@ -1305,7 +1307,7 @@ function startBoss(u, b) {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1324,8 +1326,9 @@ function runSession(cfg) {
   const trOn = c.opts.translit && !M?.noTranslit;
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
   const K = combat ? dmgK(cfg.lvl, cfg.tier) : 1, sc = n => Math.round(n * K);
+  const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   const R = {
-    q: cfg.items.map(it => heroize(it, c.faction)).map(it => trOn ? easyItem(it) : it), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
+    q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: []
@@ -1585,8 +1588,14 @@ function runSession(cfg) {
     };
   }
 
-  // En combat, s'il reste des PV au boss mais plus de questions, on rejoue les questions ratées
-  function refill() { const missed = cfg.items.filter(x => R.missed.has(x.key)); R.q.push(...(missed.length ? missed : cfg.items).slice(0, R.bossHP)); show(); }
+  // En combat, s'il reste des PV au boss mais plus de questions : d'abord des questions neuves de la réserve,
+  // et seulement quand la réserve est vide, les questions ratées (puis tout le lot).
+  function refill() {
+    const res = cfg.reserve || [];
+    let add = res.splice(0, R.bossHP);
+    if (!add.length) { const missed = cfg.items.filter(x => R.missed.has(x.key)); add = (missed.length ? missed : cfg.items).slice(0, R.bossHP); }
+    R.q.push(...add.map(prep)); show();
+  }
 
   async function death() {
     if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.dead = false; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }

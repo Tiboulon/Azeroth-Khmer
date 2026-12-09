@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.31.0 — Plus de questions répétées contre les boss
+*9 décembre 2026*
+
+- Contre un boss ou une élite, une erreur n'est plus suivie de la même question : quand le lot est épuisé et que l'ennemi tient encore debout, ce sont des questions neuves de sa réserve qui arrivent.
+- La vie des boss ne change pas : 8 bonnes réponses (12 pour les derniers boss, 10 pour les élites).
+- Les questions ratées ne reviennent qu'une fois toute la réserve épuisée, ce qui n'arrive pratiquement jamais.
+
 ## 0.30.1 — Questions ratées : plus de doublon
 *9 décembre 2026*
 

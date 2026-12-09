@@ -189,7 +189,10 @@ export function statFxWith(c, k) {
 export function rollBossLoot(boss) { return pick(boss.loot); }
 
 /* ---------- Pool d'items pour élites et boss ---------- */
-export function poolItems(u, pool, n, prefer) {
+export function poolItems(u, pool, n, prefer) { return poolAll(u, pool, prefer).slice(0, n); }
+// Tout le stock d'un combat, mélangé : les n premières questions forment le lot, le reste sert de réserve
+// (questions neuves qui remplacent les ratées tant que le boss tient debout).
+export function poolAll(u, pool, prefer) {
   let all = [];
   // Évaluations : si la quête a une banque d'examen (mêmes objectifs, phrases nouvelles), on y puise.
   // Des leçons, on ne garde que les dictées (réécrire un mot déjà vu a du sens). Sans banque d'examen : les items de la leçon.
@@ -203,7 +206,7 @@ export function poolItems(u, pool, n, prefer) {
   all = all.filter(it => it.t !== 'p');
   if (prefer) { const pref = all.filter(it => prefer.includes(it.t)); const rest = all.filter(it => !prefer.includes(it.t)); all = [...shuf(pref), ...shuf(rest)]; }
   else all = shuf(all);
-  return all.slice(0, n);
+  return all;
 }
 const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
