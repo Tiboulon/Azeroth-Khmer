@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.27.2", "date": "2026-12-09", "title": "Lexique à deviner, dans le bon ordre",
+    "items": [
+      "À la première ouverture du lexique d'une unité, le français est flouté : on devine, et on touche un mot pour vérifier. Après la première fermeture, il s'affiche en clair."
+    ]
+  },
+  {
     "v": "0.27.1", "date": "2026-12-09", "title": "Lexique à deviner",
     "items": [
       "Le français du lexique d'une unité est visible à la première ouverture, puis flouté les fois suivantes : on devine, et on touche un mot pour vérifier.",

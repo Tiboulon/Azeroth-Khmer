@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.27.2 — Lexique à deviner, dans le bon ordre
+*9 décembre 2026*
+
+- À la première ouverture du lexique d'une unité, le français est flouté : on devine, et on touche un mot pour vérifier. Après la première fermeture, il s'affiche en clair.
+
 ## 0.27.1 — Lexique à deviner
 *9 décembre 2026*
 
