@@ -3,7 +3,7 @@
 @font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-700-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Moul";src:url(../fonts/moul-khmer-400-normal.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+25CC}
-@font-face{font-family:"Cinzel";src:url(../fonts/cinzel-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Marcellus SC";src:url(../fonts/marcellus-sc-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
   --bg:#120e0a;--panel:#211a12;--panel2:#2b2218;--line:#5a4526;--gold:#e0b34a;--gold2:#a8802c;
@@ -26,7 +26,7 @@ body[data-f="A"]{--tint:#22396e}
 body[data-f="H"]{--tint:#62201a}
 #app{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(10px + var(--safe-t)) 14px calc(90px + var(--safe-b))}
 .loading{text-align:center;padding-top:40vh;color:var(--muted)}
-h1,h2,h3,.title{font-family:"Cinzel","Moul",Georgia,serif;color:var(--gold);letter-spacing:.02em;margin:.3em 0}
+h1,h2,h3,.title{font-family:"Marcellus SC","Moul",Georgia,serif;font-weight:400;color:var(--gold);letter-spacing:.02em;margin:.3em 0}
 h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .km{font-family:"Kantumruy",sans-serif;font-size:1.25em;line-height:1.9}
 .km-title{font-family:"Moul",serif;color:var(--gold)}
@@ -98,7 +98,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .abil[disabled]{opacity:.35}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.float{position:fixed;left:50%;top:35%;transform:translateX(-50%);font-family:Cinzel,serif;font-size:2rem;color:var(--gold);pointer-events:none;animation:up 1s forwards;z-index:50;text-shadow:0 2px 4px #000}
+.float{position:fixed;left:50%;top:35%;transform:translateX(-50%);font-family:"Marcellus SC",serif;font-size:2rem;color:var(--gold);pointer-events:none;animation:up 1s forwards;z-index:50;text-shadow:0 2px 4px #000}
 @keyframes up{to{transform:translate(-50%,-80px);opacity:0}}
 #toasts{position:fixed;top:calc(10px + var(--safe-t));left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .toast{background:#1c1610f5;border:1px solid var(--gold2);color:var(--text);padding:10px 14px;border-radius:10px;max-width:90%;box-shadow:0 4px 12px #000a}
@@ -389,7 +389,7 @@ body.hit::after{animation:hitflash .45s ease-out}
 .ps .up{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.7rem;line-height:1;color:#0d0a07;background:#8fe39e;border-radius:6px;padding:2px 3px;box-shadow:0 0 6px #8fe39e}
 .dmid{display:flex;flex-direction:column;align-items:stretch;min-width:0}
 .dmodel{height:120px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--fc) 70%,transparent),#0d0a07 75%)}
-.dname{font-family:Cinzel,serif;font-weight:700;text-align:center;margin-top:6px;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dname{font-family:"Marcellus SC",serif;font-weight:400;text-align:center;margin-top:6px;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .dstats>div{background:#0d0a07;border:1px solid var(--line);border-radius:8px;padding:4px 6px}
 .dstats>div>div{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;line-height:1.55}

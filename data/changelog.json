@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.27.0", "date": "2026-12-09", "title": "Nouvelle police des titres",
+    "items": [
+      "Les titres passent de Cinzel à Marcellus SC, une police de la même famille que celle de l'interface de WoW.",
+      "Avant un combat : « une seule erreur » au lieu de « 1 erreurs »."
+    ]
+  },
+  {
     "v": "0.26.2", "date": "2026-12-09", "title": "Prononciation de ស « blanc »",
     "items": [
       "La voix lit ស « blanc » comme សរ (ពណ៌ស, ស seul), sans toucher à la lettre ស de la zone d'écriture.",
