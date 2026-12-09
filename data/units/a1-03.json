@@ -1540,15 +1540,15 @@
         },
         {
           "t": "e",
-          "ctx": "« Une bouteille d'eau, s'il vous plaît. »",
+          "ctx": "« Un verre de thé, s'il vous plaît. »",
           "toks": [
             "សុំ",
-            "ទឹក",
+            "តែ",
             "មួយ",
-            "ចាន"
+            "ដប"
           ],
           "bad": 3,
-          "fix": "សុំទឹកមួយដប"
+          "fix": "សុំតែមួយកែវ"
         },
         {
           "t": "o",

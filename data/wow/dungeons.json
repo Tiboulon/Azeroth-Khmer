@@ -14,7 +14,11 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "silence", "name": "Grognement assourdissant", "desc": "Le chef trogg hurle si fort que ton pouvoir de classe reste muet pendant tout le combat."},
+    "mechanic": {
+     "id": "silence",
+     "name": "Grognement assourdissant",
+     "desc": "Le chef trogg hurle si fort que ton pouvoir de classe reste muet pendant tout le combat."
+    },
     "loot": [
      "trogg_scepter",
      "bone_knuckles",
@@ -85,7 +89,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de feu",
-     "desc": "15 secondes par question. Le temps écoulé compte comme une erreur.",
+     "desc": "15 secondes par question (le double pour écrire). Le temps écoulé compte comme une erreur.",
      "seconds": 15
     },
     "loot": [
@@ -113,7 +117,11 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "taunt", "name": "Ricanement", "desc": "Après chacune de tes erreurs, Targorr ricane : ta bonne réponse suivante ne le blesse pas."},
+    "mechanic": {
+     "id": "taunt",
+     "name": "Ricanement",
+     "desc": "Après chacune de tes erreurs, Targorr ricane : ta bonne réponse suivante ne le blesse pas."
+    },
     "loot": [
      "blackrock_harness",
      "executioner_mantle",
@@ -187,7 +195,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Évasion",
-     "desc": "15 secondes par question, mais une question sur deux ne t'en laisse que 10.",
+     "desc": "15 secondes par question (le double pour écrire), mais une question sur deux ne t'en laisse que 10.",
      "seconds": 15,
      "alt": 10
     },
@@ -214,7 +222,12 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "fog", "name": "Brume du Croc", "sec": 3, "desc": "Les réponses restent dans la brume pendant 3 secondes : cherche le mot dans ta tête avant de le voir."},
+    "mechanic": {
+     "id": "fog",
+     "name": "Brume du Croc",
+     "sec": 3,
+     "desc": "Les réponses restent dans la brume pendant 3 secondes : cherche le mot dans ta tête avant de le voir."
+    },
     "loot": [
      "belt_of_the_fang",
      "serpents_shoulders",
@@ -287,7 +300,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Terreur nocturne",
-     "desc": "15 secondes par question, et la question s'efface au bout de 4 secondes : mémorise-la !",
+     "desc": "15 secondes par question (le double pour écrire), et la question s'efface au bout de 4 secondes : mémorise-la !",
      "seconds": 15,
      "fade": 4
     },
@@ -315,7 +328,12 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": {"id": "crush", "name": "Rhahk'Zor écrase !", "n": 10, "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat."},
+    "mechanic": {
+     "id": "crush",
+     "name": "Rhahk'Zor écrase !",
+     "n": 10,
+     "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat."
+    },
     "loot": [
      "rockslicer",
      "rhahkzors_hammer",
@@ -389,7 +407,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Lames de la Confrérie",
-     "desc": "15 secondes par question, et une erreur sur deux est un coup critique qui coûte le triple.",
+     "desc": "15 secondes par question (le double pour écrire), et une erreur sur deux est un coup critique qui coûte le triple.",
      "seconds": 15,
      "critEvery": 2
     },
@@ -418,7 +436,12 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": {"id": "totem", "name": "Totem de soins", "every": 3, "desc": "Toutes les 3 questions, le totem remonte la barre de vie d'Aggem d'un cran (une bonne réponse de plus à donner)… sauf si tes 3 dernières réponses étaient justes."},
+    "mechanic": {
+     "id": "totem",
+     "name": "Totem de soins",
+     "every": 3,
+     "desc": "Toutes les 3 questions, le totem remonte la barre de vie d'Aggem d'un cran (une bonne réponse de plus à donner)… sauf si tes 3 dernières réponses étaient justes."
+    },
     "loot": [
      "thornspike",
      "death_prophet_spine",
@@ -491,7 +514,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de ronces",
-     "desc": "15 secondes par question, et chaque erreur retire 3 secondes au chrono suivant.",
+     "desc": "15 secondes par question (le double pour écrire), et chaque erreur retire 3 secondes au chrono suivant.",
      "seconds": 15,
      "shrink": 3
     },
@@ -518,7 +541,13 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": {"id": "slowpain", "name": "Interrogatoire", "sec": 8, "dmg": 8, "desc": "Vishas déteste attendre : une réponse donnée après 8 secondes (16 pour écrire) te coûte 8 PV, même juste."},
+    "mechanic": {
+     "id": "slowpain",
+     "name": "Interrogatoire",
+     "sec": 8,
+     "dmg": 8,
+     "desc": "Vishas déteste attendre : une réponse donnée après 8 secondes (16 pour écrire) te coûte 8 PV, même juste."
+    },
     "loot": [
      "smgy_7682",
      "smgy_7683",
@@ -591,7 +620,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Nova de sang",
-     "desc": "15 secondes par question, et chaque erreur soigne le boss d'un coup.",
+     "desc": "15 secondes par question (le double pour écrire), et chaque erreur soigne le boss d'un coup.",
      "seconds": 15,
      "healOnErr": 1
     },
@@ -618,7 +647,11 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "devour", "name": "Engloutir", "desc": "Chaque erreur nourrit la flaque : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre."},
+    "mechanic": {
+     "id": "devour",
+     "name": "Engloutir",
+     "desc": "Chaque erreur nourrit la flaque : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre."
+    },
     "loot": [
      "gnomer_9452",
      "gnomer_9453",
@@ -693,7 +726,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Bombe à retardement",
-     "desc": "15 secondes par question. Toutes les 4 questions, une bombe : 8 secondes seulement, et 50 PV si tu te trompes.",
+     "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, une bombe : 8 secondes seulement, et 50 PV si tu te trompes.",
      "seconds": 15,
      "bomb": {
       "every": 4,
@@ -725,7 +758,12 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "shell", "name": "Carapace", "every": 4, "desc": "Toutes les 4 questions, Ghamoo-ra rentre dans sa carapace : une bonne réponse ne la blesse pas, une erreur te coûte quand même."},
+    "mechanic": {
+     "id": "shell",
+     "name": "Carapace",
+     "every": 4,
+     "desc": "Toutes les 4 questions, Ghamoo-ra rentre dans sa carapace : une bonne réponse ne la blesse pas, une erreur te coûte quand même."
+    },
     "loot": [
      "bfd_6907",
      "bfd_6908",
@@ -745,8 +783,11 @@
     "mechanic": {
      "id": "net",
      "name": "Filet naga",
-     "desc": "Un filet couvre chaque question : tape-le 3 fois pour te dégager avant de répondre.",
-     "taps": 3
+     "desc": "Un filet couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus).",
+     "taps": 3,
+     "tapsStep": 1,
+     "tapsMax": 6,
+     "perSec": 2
     },
     "loot": [
      "bfd_888",
@@ -800,7 +841,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Souffle des abysses",
-     "desc": "15 secondes par question, et tu te noies : −1 PV par seconde écoulée. Potion interdite.",
+     "desc": "15 secondes par question (le double pour écrire), et tu te noies : −1 PV par seconde écoulée. Potion interdite.",
      "seconds": 15,
      "drown": 1,
      "noPotion": true
@@ -828,7 +869,13 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "cleaver", "name": "Hachoir", "base": 14, "step": 5, "desc": "Plus ta série de bonnes réponses est longue, plus le hachoir frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série."},
+    "mechanic": {
+     "id": "cleaver",
+     "name": "Hachoir",
+     "base": 14,
+     "step": 5,
+     "desc": "Plus ta série de bonnes réponses est longue, plus le hachoir frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série."
+    },
     "loot": [
      "sfk_1292",
      "sfk_6226",
@@ -902,7 +949,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Malédiction d'Arugal",
-     "desc": "15 secondes par question… puis seulement 10 quand le boss passe sous la moitié de sa vie.",
+     "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand le boss passe sous la moitié de sa vie.",
      "seconds": 15,
      "half": 10
     },
@@ -929,7 +976,12 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "paralyze", "name": "Venin paralysant", "sec": 3, "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes."},
+    "mechanic": {
+     "id": "paralyze",
+     "name": "Venin paralysant",
+     "sec": 3,
+     "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes."
+    },
     "loot": [
      "rfd_10776",
      "rfd_10775",
@@ -1004,7 +1056,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Étreinte glaciale",
-     "desc": "15 secondes par question, mais les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur.",
+     "desc": "15 secondes par question (le double pour écrire), mais les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur.",
      "seconds": 15,
      "freeze": 2,
      "freezeStep": 1,
@@ -1034,7 +1086,14 @@
      "q4"
     ],
     "n": 8,
-    "mechanic": {"id": "hounds", "name": "Lâchez les chiens !", "after": 6, "step": 2, "dmg": 3, "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes."},
+    "mechanic": {
+     "id": "hounds",
+     "name": "Lâchez les chiens !",
+     "after": 6,
+     "step": 2,
+     "dmg": 3,
+     "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes."
+    },
     "loot": [
      "sm_7756",
      "sm_7710",
@@ -1108,7 +1167,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Résurrection",
-     "desc": "15 secondes par question. Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups.",
+     "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups.",
      "seconds": 15,
      "rez": 4
     },

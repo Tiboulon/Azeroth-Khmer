@@ -437,7 +437,10 @@ body.hit::after{animation:hitflash .45s ease-out}
 /* capacités des premiers boss */
 #ex.fogged .opts,#ex.fogged .pairs,#ex.fogged [data-bank]{opacity:0;pointer-events:none;filter:none}
 #ex .opts,#ex .pairs,#ex [data-bank]{transition:opacity .5s}
-#ex.shell .ex{box-shadow:0 0 0 2px #5fa36a inset}
 /* Bastion : effets des niveaux, réserve de repos */
 .perk b{color:var(--muted);margin-right:4px}.perk.on b{color:var(--gold)}.perk:not(.on){opacity:.75}
 .xpbar{position:relative}.xpbar .rested{position:absolute;top:0;height:100%;background:#3b6fd4;opacity:.75}
+.mflag.shellflag{display:flex;flex-direction:column;gap:2px;text-align:left;color:#cfe9c9;background:#16301c;border:1px solid #4d8f5a;border-left:4px solid #6fcf7f;border-radius:10px;padding:8px 12px;margin:2px 0 10px;font-weight:400}
+.mflag.shellflag b{color:#8fe39a;font-size:1rem}
+.abbody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.netov.tug{animation:tug .18s ease-out}@keyframes tug{0%{transform:scale(1)}50%{transform:scale(.97) rotate(-.6deg)}100%{transform:scale(1)}}

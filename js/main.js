@@ -32,6 +32,13 @@ async function boot() {
   await refreshCustom();
   loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Feuilles du bas (grimoire, alphabet, équipement) : on fige la page derrière, sinon iOS la fait défiler à la place de la feuille
+  let lockY = null;
+  new MutationObserver(() => {
+    const open = !!document.querySelector('body > .abc-bg');
+    if (open && lockY === null) { lockY = scrollY; Object.assign(document.body.style, { position: 'fixed', top: `-${lockY}px`, left: '0', right: '0' }); }
+    else if (!open && lockY !== null) { Object.assign(document.body.style, { position: '', top: '', left: '', right: '' }); scrollTo(0, lockY); lockY = null; }
+  }).observe(document.body, { childList: true });
   if (me()) { restTick(me()); saveLocal(); }
   document.addEventListener('visibilitychange', () => { const c = me(); if (!c) return; restTick(c); saveLocal(); });
   me() ? hub() : select();
@@ -652,7 +659,7 @@ function featureHTML(c, b) {
     const rows = [];
     D.units.forEach(u => { if (c.kills[`${u.id}.elite`]) rows.push(['elite', fac(c, u.elite.name), u.code]); });
     Object.entries(D.dungeons).forEach(([did, d]) => d.bosses.forEach(bs => { if (c.kills[`${did}.${bs.id}`]) rows.push(['boss', bs.name, d.name]); }));
-    const perk = (L >= 2 ? `<p class="small">📈 +${Math.round(trophyXp(c) * 100)} % d'XP grâce à tes ${bossKills(c)} boss vaincus (20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
+    const perk = (L >= 2 ? `<p class="small">📈 +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP grâce à tes ${bossKills(c)} boss de donjon vaincus (0,5 % chacun, 20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
     return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${rows.length})</h3>${rows.length ? `<div class="list small">${rows.map(([t, n, w]) => `<div class="item"><span class="row" style="gap:8px">${icon(t === 'boss' ? 'boss' : 'elite', { frame: false, size: 18, color: t === 'boss' ? '#e0584a' : '#ffd24a' })} ${esc(n)}</span><span class="muted">${esc(w)}</span></div>`).join('')}</div>` : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
   }
   if (f === 'barracks') {
@@ -1342,6 +1349,7 @@ function runSession(cfg) {
     if (mid === 'plague') return ' · 🤢 soins ÷ 2';
     if (mid === 'bubble' && R.bubble > 0) return ` · 🔮 bulle : ${M.hits - R.bubble} / ${M.hits}`;
     if (mid === 'nova' && M.rez) return R.rezzed ? ' · ✨ Mograine est relevé' : ' · ✨ Whitemane veille';
+    if (mid === 'net' && M.tapsStep && R.errs) return ` · 🕸️ filet : ${Math.min(M.tapsMax || 6, M.taps + M.tapsStep * R.errs)} coups`;
     if (mid === 'crush' && R.hpMax < maxHP(c)) return ` · 🔨 PV max −${maxHP(c) - R.hpMax}`;
     if (mid === 'cleaver') return ` · 🔪 prochaine erreur : −${sc(M.base + M.step * (R.cleave || 0))}`;
     if (mid === 'taunt' && R.taunt) return ' · 😤 Targorr ricane : ta prochaine réponse ne le blessera pas';
@@ -1386,16 +1394,19 @@ function runSession(cfg) {
     const ex = $('#ex');
     if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${M.dmg} PV</div>`); }
     if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${M.bomb.dmg} PV si tu te trompes</div>`); }
-    if (R.flag === 'shell') { ex.classList.add('shell'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🐢 Carapace ! Une bonne réponse ne le blesse pas, une erreur te coûte quand même.</div>`); }
+    if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 Carapace</b><span>Ta bonne réponse rebondira sans la blesser… mais une erreur te coûte quand même.</span></div>`);
     const choices = !['d', 't'].includes(it.t);
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
     if (mid === 'paralyze' && R.para) { R.para = false; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after; later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
     if (mid === 'net') {
-      let taps = M.taps; ex.style.position = 'relative';
+      let taps = Math.min(M.tapsMax || 6, M.taps + (M.tapsStep || 0) * R.errs); ex.style.position = 'relative';
       ex.insertAdjacentHTML('beforeend', `<button class="netov" data-net>🕸️ Filet naga !<br><small>Tape ${taps} fois pour te dégager</small></button>`);
-      const nb = $('[data-net]', ex); nb.onclick = () => { taps--; sfx('hit'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
+      const nb = $('[data-net]', ex);
+      // tant que le filet tient, il serre : des dégâts à chaque seconde
+      if (M.perSec) every(() => { if ($('[data-net]')) bleed(M.perSec, 'sec'); }, 1000);
+      nb.onclick = () => { taps--; sfx('hit'); nb.classList.remove('tug'); void nb.offsetWidth; nb.classList.add('tug'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
     }
     // Nausée : les réponses changent de place, seulement s'il y a des choix (pas en dictée ni en saisie)
     if (mid === 'shuffle' && !['d', 't'].includes(it.t)) later(() => { if (!$('#ex')) return; let moved = false; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); moved = true; }); if (!moved) return; ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
@@ -1426,7 +1437,8 @@ function runSession(cfg) {
       if (M.half && R.bossHP <= R.bossMax / 2) sec = M.half;
       if (R.flag === 'bomb') sec = M.bomb.seconds;
       if (R.shrink) { sec = Math.max(5, sec - R.shrink); R.shrink = 0; }
-      const bar = $('[data-timer]'), T = sec * 1000, t0 = Date.now();
+      if (['d', 't'].includes(it.t)) sec *= 2; else if (['o', 'w', 'e'].includes(it.t)) sec = Math.round(sec * 1.5);   // écrire prend plus de temps
+      const T = sec * 1000, t0 = Date.now();
       ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ ${sec} s</div>`);
       if (M.fade) later(() => $('#ex')?.classList.add('faded'), M.fade * 1000);
       if (M.freeze) {
@@ -1435,7 +1447,7 @@ function runSession(cfg) {
         later(() => { $('#ex')?.classList.remove('rooted', 'frozen'); $('[data-fz]')?.remove(); }, fz * 1000);
       }
       if (M.drown) every(() => bleed(M.drown, 'sec'), 1000);
-      const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T; if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: `Temps écoulé : ${M.name} t'a touché.` }); } else R.timer = setTimeout(tick, 100); };
+      const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T, bar = $('[data-timer]'); if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: `Temps écoulé : ${M.name} t'a touché.` }); } else R.timer = setTimeout(tick, 100); };
       tick();
     }
     scrollTo(0, 0);

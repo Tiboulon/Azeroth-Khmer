@@ -192,11 +192,10 @@ export function rollBossLoot(boss) { return pick(boss.loot); }
 export function poolItems(u, pool, n, prefer) {
   let all = [];
   // Évaluations : si la quête a une banque d'examen (mêmes objectifs, phrases nouvelles), on y puise.
-  // Des leçons, on ne garde que les dictées (refaire la même dictée a du sens). Sinon : les items de la leçon.
+  // Rien n'y reprend les leçons (pas même leurs dictées). Sans banque d'examen : les items de la leçon.
   u.quests.filter(q => pool.includes(q.id)).forEach(q => {
     if (q.exam?.length) {
       q.exam.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.x${i}` }));
-      q.items.forEach((it, i) => it.t === 'd' && all.push({ ...it, key: `${u.id}.${q.id}.${i}` }));
     } else q.items.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.${i}` }));
   });
   // pas de paires dans les combats : trop longues
@@ -309,7 +308,7 @@ export const bLevel = (c, id) => c.bastion[id] || 0;
 
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
-export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills(c) * .01) : 0;   // +1 % par boss vaincu, 20 % au plus
+export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
 export const copperMult = c => bLevel(c, 'hall') >= 2 ? 1.1 : 1;                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %

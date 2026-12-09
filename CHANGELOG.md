@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.29.2 — Corrections de combat et Salle des trophées
+*9 décembre 2026*
+
+- Ghamoo-ra : la carapace s'annonce par un bandeau clair au-dessus de la question, au lieu d'un cadre bizarre autour.
+- Grimoire ouvert depuis la Bibliothèque : la page derrière ne défile plus, c'est bien la grammaire qui défile.
+- Salle des trophées : +0,5 % d'XP par boss de donjon vaincu (les élites ne comptent plus), jusqu'à 20 %.
+- Dame Sarevess : tant que le filet tient, il serre (PV perdus chaque seconde) et chaque erreur l'épaissit d'un coup de plus.
+- Aku'mai et les derniers boss : le chrono ne se fige plus quand la noyade frappe ; les exercices à écrire ont le double de temps (30 s), les remises en ordre une fois et demie.
+- Les combats n'utilisent plus les dictées des leçons : seulement les questions d'examen, pour ne pas refaire la leçon.
+- A1-3 : une question d'examen qui répétait la leçon a été remplacée.
+
 ## 0.29.1 — Voyageur : les montures accélèrent les quêtes
 *9 décembre 2026*
 
