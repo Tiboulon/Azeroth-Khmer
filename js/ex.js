@@ -271,16 +271,23 @@ const KM_RUN = /[◌ក-៿​]+/g;
 export function kmProse(s, plain) {
   return esc(s).replace(KM_RUN, m => !plain && hasAudio(m) ? `<button class="gkw km" data-say="${m}">${m}</button>` : `<span class="km">${m}</span>`);
 }
-// Met en or les mots grammaticaux de la fiche dans un exemple
+// Met en or les mots grammaticaux de la fiche dans un exemple, sans couper une syllabe
+// (pas de coupure devant une voyelle ou un signe, ni autour d'une consonne souscrite)
+const COMB = /[\u17b6-\u17d3\u17dd]/;
 function hlKm(km, marks) {
-  let h = esc(km);
-  [...(marks || [])].sort((a, b) => b.length - a.length).forEach(m => { h = h.split(m).join(`\u0001${m}\u0002`); });
-  return h.replace(/\u0001/g, '<b class="gm">').replace(/\u0002/g, '</b>');
+  const ms = [...(marks || [])].sort((a, b) => b.length - a.length);
+  let out = '', i = 0;
+  const free = (m, at) => km[at - 1] !== '\u17d2' && !COMB.test(km[at + m.length] || '') && km[at + m.length] !== '\u17d2';
+  while (i < km.length) {
+    const m = ms.find(m => km.startsWith(m, i) && free(m, i));
+    if (m) { out += `<b class="gm">${esc(m)}</b>`; i += m.length; } else { out += esc(km[i]); i++; }
+  }
+  return out;
 }
 function gramTok(t) {
   if (Array.isArray(t)) return `<span class="galt">${t.map(gramTok).join('<span class="gor">ou</span>')}</span>`;
   if (/^\[.*\]$/.test(t)) return `<span class="gslot">${esc(t.slice(1, -1))}</span>`;
-  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}><span class="km">${esc(t)}</span>${translit(t) ? `<span class="tr">${esc(translit(t))}</span>` : ''}</button>`;
+  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}><span class="km">${esc(t)}</span>${translit(t) && !translit(t).includes('…') ? `<span class="tr">${esc(translit(t))}</span>` : ''}</button>`;
   return `<span class="gtxt">${esc(t)}</span>`;
 }
 export function gramCardHTML(g, ctx, theme) {

@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.26.0", "date": "2026-12-09", "title": "Points de grammaire pour toutes les unités",
+    "items": [
+      "48 fiches de l'A1-0 à l'A1-9, une par quête : la négation មិន … ទេ, les questions (le mot interrogatif reste à sa place, … ទេ ?, ប៉ុន្មាន), les classificateurs (នាក់, ផ្លែ, គ្រាប់), l'heure (ម៉ោងពីរ ≠ ពីរម៉ោង), កំពុង / ទើបតែ / បាន / មិនទាន់ / ធ្លាប់, ត្រូវ / ហាម / កុំ / គួរ, la comparaison (ជាង, ជាងគេ, ដូច), le signe ៗ…",
+      "Le Grimoire gagne un thème « L'espace et les lieux ».",
+      "Les mots en or des exemples ne coupent plus une syllabe (ម្នាក់)."
+    ]
+  },
+  {
     "v": "0.25.0", "date": "2026-12-09", "title": "Points de grammaire (pilote : A1-5)",
     "items": [
       "Une fiche de grammaire au début des quêtes qui introduisent une structure : la règle, une formule en blocs pour voir l'ordre des mots, des exemples à écouter, un piège à éviter, puis une question de vérification. « Je connais déjà » permet de passer.",

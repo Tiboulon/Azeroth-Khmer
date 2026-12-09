@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.26.0 — Points de grammaire pour toutes les unités
+*9 décembre 2026*
+
+- 48 fiches de l'A1-0 à l'A1-9, une par quête : la négation មិន … ទេ, les questions (le mot interrogatif reste à sa place, … ទេ ?, ប៉ុន្មាន), les classificateurs (នាក់, ផ្លែ, គ្រាប់), l'heure (ម៉ោងពីរ ≠ ពីរម៉ោង), កំពុង / ទើបតែ / បាន / មិនទាន់ / ធ្លាប់, ត្រូវ / ហាម / កុំ / គួរ, la comparaison (ជាង, ជាងគេ, ដូច), le signe ៗ…
+- Le Grimoire gagne un thème « L'espace et les lieux ».
+- Les mots en or des exemples ne coupent plus une syllabe (ម្នាក់).
+
 ## 0.25.0 — Points de grammaire (pilote : A1-5)
 *9 décembre 2026*
 
