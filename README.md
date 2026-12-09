@@ -2,7 +2,7 @@
 
 Apprendre le khmer du niveau A1 au niveau A2 en faisant monter un personnage de WoW Classic du niveau 1 au niveau 60. Les leçons sont des quêtes, les évaluations des combats d'élite, de donjon et de raid.
 
-Version 0.4 : création de personnage (Alliance ou Horde, 8 classes), zone d'écriture en 7 chapitres (tutoriel du jeu), unités A1-0 à A1-3, élites, donjons de faction (Prison, Mortemines / Gouffre de Ragefeu, Kraal de Tranchebauge) et Cavernes des Lamentations, encadrés Humain / Orc, équipement et loot, révision des erreurs, studio d'enregistrement, sauvegarde par code de pierre de foyer, fonctionnement hors ligne.
+Leçons d'écriture (alphabet complet), unités A1-0 à A1-9, 48 quêtes-tâches (approche actionnelle), élites, 11 donjons, champs de bataille, Bastion et recrues, équipement façon WoW, studio d'enregistrement, sauvegarde par code de pierre de foyer, fonctionnement hors ligne. Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 
 ## Mettre en ligne (GitHub Pages)
 
@@ -11,6 +11,12 @@ Version 0.4 : création de personnage (Alliance ou Horde, 8 classes), zone d'éc
 3. Ouvre l'adresse `https://<compte>.github.io/Azeroth-Khmer/` dans Safari, puis *Partager → Sur l'écran d'accueil*.
 
 L'app doit être servie par un serveur web (GitHub Pages ou `python -m http.server`) : ouverte comme simple fichier, elle ne peut pas charger ses données.
+
+## Publier une mise à jour
+
+1. Ajoute l'entrée de la nouvelle version en tête de `data/changelog.json` (`v`, `date`, `title`, `items`).
+2. Lance `python tools/changelog.py` : il régénère `CHANGELOG.md` et met la version du service worker (`sw.js`) à jour.
+3. Publie (commit + push). Au lancement suivant, l'app affiche une fois les nouveautés (Options → Nouveautés pour tout l'historique).
 
 ## Générer l'audio
 
@@ -37,6 +43,8 @@ data/script.json            zone d'écriture (exercices générés)
 data/translit.json          translittération (option désactivée par défaut)
 audio/                      fichiers MP3 générés et leur manifeste
 tools/gen_audio.py          génération de l'audio
+data/changelog.json         journal des mises à jour (source de CHANGELOG.md)
+tools/changelog.py          régénère CHANGELOG.md et la version de sw.js
 ```
 
 ## Types d'exercices

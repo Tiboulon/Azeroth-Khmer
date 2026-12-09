@@ -1,0 +1,164 @@
+# Journal des mises à jour
+
+Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
+Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
+
+## 0.24.0 — Journal des mises à jour
+*9 décembre 2026*
+
+- Options → Nouveautés : l'historique de toutes les versions.
+- Après une mise à jour, les nouveautés s'affichent une fois au lancement.
+- Le numéro de version affiché dans les Options est enfin le bon.
+
+## 0.23.0 — Panneau d'équipement façon WoW
+*9 décembre 2026*
+
+- Le héros et chaque recrue ont une fiche de personnage avec leurs emplacements disposés autour du portrait, comme dans WoW.
+- Touche un emplacement : seuls les objets qui y vont sont proposés, comparés à celui porté.
+- Plus besoin de faire défiler une longue liste pour équiper les recrues.
+
+## 0.22.0 — Des caractéristiques lisibles
+*9 décembre 2026*
+
+- Un effet par caractéristique : Endurance = points de vie, caractéristique principale = coups critiques, Agilité = esquive, Intelligence = bonus d'XP, Esprit = soins à chaque bonne réponse, Résilience = champs de bataille.
+- Les mêmes effets affichés partout : fiche du héros, objets, montée de niveau.
+
+## 0.21.0 — Des boss plus dangereux
+*8 décembre 2026*
+
+- Les dégâts des boss augmentent avec le niveau, et le dernier boss d'un donjon frappe plus fort.
+- Assaut du boss toutes les 3 questions (4 pour une élite) : il est évité si toutes les réponses sont justes et rapides.
+- L'Agilité fait esquiver erreurs et assauts, l'Esprit soigne à chaque bonne réponse.
+
+## 0.20.2 — Corrections
+*8 décembre 2026*
+
+- Échine-de-fer : 12 questions différentes, plus de doublons.
+- L'étiquette « Nouveau » apparaît sur tout butin reçu.
+
+## 0.20.1 — Grands nombres
+*8 décembre 2026*
+
+- Toujours avec មួយ devant : មួយរយ, មួយពាន់, មួយម៉ឺន, មួយសែន, មួយលាន.
+
+## 0.20.0 — Champs de bataille
+*8 décembre 2026*
+
+- Le match s'arrête dès qu'une équipe mène 2-0.
+- La composition adverse (rôles) s'affiche discrètement pour guider tes choix.
+- 24 nouvelles scènes, réparties entre le Goulet des Chanteguerres et le Bassin d'Arathi : beaucoup moins de redites.
+
+## 0.19.1 — Écoute
+*8 décembre 2026*
+
+- Plus de calculs ni d'homophones parmi les phrases proposées.
+
+## 0.19.0 — Donjons et élites singuliers
+*8 décembre 2026*
+
+- Chaque donjon et chaque élite a sa propre ambiance : couleurs, bandeau et effets.
+
+## 0.18.5 — Audio
+*8 décembre 2026*
+
+- Les prises publiées passent avant les anciennes prises du téléphone.
+- Studio : bouton pour effacer d'un coup les prises du téléphone.
+- Les mises à jour arrivent sans attendre le cache du navigateur.
+
+## 0.18.3 — Lettres
+*8 décembre 2026*
+
+- ឲ ne se lit pas seule : on fait entendre ឲ្យ.
+- Toutes les prises de lettres égalisées et normalisées.
+
+## 0.18.2 — Voyelles
+*8 décembre 2026*
+
+- Ajout de ◌ឹះ ; ◌េះ est montrée avec ច / ជ.
+
+## 0.18.1 — Enregistreur sur ordinateur
+*8 décembre 2026*
+
+- Un outil pour enregistrer les lettres au micro (ou importer un mp3) depuis l'ordinateur.
+
+## 0.18.0 — Panneau de l'alphabet
+*8 décembre 2026*
+
+- Un panneau de l'alphabet toujours accessible, avec le son de chaque lettre.
+- Chaque leçon de la zone de départ présente ses lettres avant de les utiliser.
+
+## 0.17.0 — Bonnes vacances !
+*8 décembre 2026*
+
+- Unité A1-9 « Bonnes vacances ! ».
+- Donjon : Monastère écarlate (Bibliothèque et Cathédrale).
+
+## 0.16.0 — Onglet Bastion
+*8 décembre 2026*
+
+- Le Bastion a son propre onglet ; la Carte est recentrée sur l'apprentissage.
+
+## 0.15.3 — Correction
+*8 décembre 2026*
+
+- « Soupe » s'écrit ស៊ុប (correction de Kunthea).
+
+## 0.15.2 — Lisibilité
+*8 décembre 2026*
+
+- Macaron plus lisible, titres d'unité sur une ligne, lexique à deviner.
+
+## 0.15.1 — Bastion
+*8 décembre 2026*
+
+- Le Bastion s'ouvre au niveau 10 avec le Goulet ; Hôtel et Caserne offerts.
+
+## 0.15.0 — En forme !
+*8 décembre 2026*
+
+- Unité A1-8 « En forme ! ».
+- Donjon : Souilles de Tranchebauge.
+- A1-3 : ដៃឆ្ងាញ់ (expression inexistante, relevé par Kunthea) remplacé par អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់.
+
+## 0.14.0 — Évaluations
+*7 décembre 2026*
+
+- Banques d'évaluation pour toutes les unités (A1-0 à A1-6) : élites et donjons ne reprennent plus les items des leçons.
+
+## 0.13.0 — Capacités de boss
+*7 décembre 2026*
+
+- Une capacité signature unique pour chaque boss de donjon.
+
+## 0.12.0 — Chez moi !
+*7 décembre 2026*
+
+- Unité A1-7 « Chez moi ! » et Donjon d'Ombrecroc.
+- Banques d'évaluation pour l'A1-7 et l'A1-3 (élite, Mortemines / Kraal).
+
+## 0.11.0 — Bassin d'Arathi
+*7 décembre 2026*
+
+- Deuxième champ de bataille, au niveau 20, en 3 scènes.
+- Appariement sur l'équipement.
+
+## 0.10.0 — Champs de bataille racontés
+*7 décembre 2026*
+
+- Chaque match se joue en 3 scènes racontées, avec un moment clé lisible.
+- Jetons de bataille plafonnés à 3.
+
+## 0.5 – 0.9 — Le monde s'agrandit
+*7 décembre 2026*
+
+- Unités A1-4, A1-5 et A1-6 (niveaux 11 à 20) avec leurs donjons.
+- Goulet des Chanteguerres, rangs d'honneur, marchand et intendant.
+- Bastion : 9 bâtiments construits avec les matériaux gagnés en apprenant ; Caserne, recrues, promotions et talents.
+- Boss chronométrés, sac trié par emplacement, prénom du héros selon la faction, saisie khmère plus tolérante.
+
+## 0.4 — Première version
+*6 décembre 2026*
+
+- Création de personnage (Alliance ou Horde), zone d'écriture, unités A1-0 à A1-3.
+- Élites, premiers donjons, équipement et butin, révision des erreurs.
+- Studio d'enregistrement, pierre de foyer (sauvegarde par code), fonctionnement hors ligne.

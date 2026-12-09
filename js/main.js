@@ -32,6 +32,22 @@ async function boot() {
   loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   me() ? hub() : select();
+  whatsNew();
+}
+
+/* ---- Nouveautés : journal des mises à jour (data/changelog.json, la version la plus récente en tête) ---- */
+const VER_KEY = 'azk-ver';
+const appVer = () => D.changelog?.[0]?.v || '';
+const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const logHTML = list => list.map(e => `<div class="chlog"><h3>Version ${esc(e.v)} <span class="small muted">· ${fmtDate(e.date)}</span></h3><b>${esc(e.title)}</b><ul>${e.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const showLog = (list, title) => modal(`<h2>${title}</h2>${logHTML(list)}`);
+function whatsNew() {
+  // une seule fois par mise à jour et par appareil ; rien à la toute première installation
+  const L = D.changelog || [], cur = appVer(); if (!cur) return;
+  let seen = null; try { seen = localStorage.getItem(VER_KEY); localStorage.setItem(VER_KEY, cur); } catch { return; }
+  if (seen === cur || (!seen && !S.chars.length)) return;
+  const i = seen ? L.findIndex(e => e.v === seen) : -1;
+  showLog(L.slice(0, i > 0 ? Math.min(i, 3) : 3), 'Nouveautés');
 }
 
 /* ============ Sélection et création de personnage ============ */
@@ -353,9 +369,11 @@ function optView(c) {
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
-  <p class="small muted center">Azeroth Khmer · version 0.2<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
+  <div class="panel"><h3>Nouveautés</h3><p class="small">Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}.</p><button class="btn ghost block" data-news>Journal des mises à jour</button></div>
+  <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
 }
 wire.opt = c => {
+  $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
   $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
   $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
   $('[data-code]').onclick = async () => {

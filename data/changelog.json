@@ -1,0 +1,189 @@
+[
+  {
+    "v": "0.24.0", "date": "2026-12-09", "title": "Journal des mises à jour",
+    "items": [
+      "Options → Nouveautés : l'historique de toutes les versions.",
+      "Après une mise à jour, les nouveautés s'affichent une fois au lancement.",
+      "Le numéro de version affiché dans les Options est enfin le bon."
+    ]
+  },
+  {
+    "v": "0.23.0", "date": "2026-12-09", "title": "Panneau d'équipement façon WoW",
+    "items": [
+      "Le héros et chaque recrue ont une fiche de personnage avec leurs emplacements disposés autour du portrait, comme dans WoW.",
+      "Touche un emplacement : seuls les objets qui y vont sont proposés, comparés à celui porté.",
+      "Plus besoin de faire défiler une longue liste pour équiper les recrues."
+    ]
+  },
+  {
+    "v": "0.22.0", "date": "2026-12-09", "title": "Des caractéristiques lisibles",
+    "items": [
+      "Un effet par caractéristique : Endurance = points de vie, caractéristique principale = coups critiques, Agilité = esquive, Intelligence = bonus d'XP, Esprit = soins à chaque bonne réponse, Résilience = champs de bataille.",
+      "Les mêmes effets affichés partout : fiche du héros, objets, montée de niveau."
+    ]
+  },
+  {
+    "v": "0.21.0", "date": "2026-12-08", "title": "Des boss plus dangereux",
+    "items": [
+      "Les dégâts des boss augmentent avec le niveau, et le dernier boss d'un donjon frappe plus fort.",
+      "Assaut du boss toutes les 3 questions (4 pour une élite) : il est évité si toutes les réponses sont justes et rapides.",
+      "L'Agilité fait esquiver erreurs et assauts, l'Esprit soigne à chaque bonne réponse."
+    ]
+  },
+  {
+    "v": "0.20.2", "date": "2026-12-08", "title": "Corrections",
+    "items": [
+      "Échine-de-fer : 12 questions différentes, plus de doublons.",
+      "L'étiquette « Nouveau » apparaît sur tout butin reçu."
+    ]
+  },
+  {
+    "v": "0.20.1", "date": "2026-12-08", "title": "Grands nombres",
+    "items": [
+      "Toujours avec មួយ devant : មួយរយ, មួយពាន់, មួយម៉ឺន, មួយសែន, មួយលាន."
+    ]
+  },
+  {
+    "v": "0.20.0", "date": "2026-12-08", "title": "Champs de bataille",
+    "items": [
+      "Le match s'arrête dès qu'une équipe mène 2-0.",
+      "La composition adverse (rôles) s'affiche discrètement pour guider tes choix.",
+      "24 nouvelles scènes, réparties entre le Goulet des Chanteguerres et le Bassin d'Arathi : beaucoup moins de redites."
+    ]
+  },
+  {
+    "v": "0.19.1", "date": "2026-12-08", "title": "Écoute",
+    "items": [
+      "Plus de calculs ni d'homophones parmi les phrases proposées."
+    ]
+  },
+  {
+    "v": "0.19.0", "date": "2026-12-08", "title": "Donjons et élites singuliers",
+    "items": [
+      "Chaque donjon et chaque élite a sa propre ambiance : couleurs, bandeau et effets."
+    ]
+  },
+  {
+    "v": "0.18.5", "date": "2026-12-08", "title": "Audio",
+    "items": [
+      "Les prises publiées passent avant les anciennes prises du téléphone.",
+      "Studio : bouton pour effacer d'un coup les prises du téléphone.",
+      "Les mises à jour arrivent sans attendre le cache du navigateur."
+    ]
+  },
+  {
+    "v": "0.18.3", "date": "2026-12-08", "title": "Lettres",
+    "items": [
+      "ឲ ne se lit pas seule : on fait entendre ឲ្យ.",
+      "Toutes les prises de lettres égalisées et normalisées."
+    ]
+  },
+  {
+    "v": "0.18.2", "date": "2026-12-08", "title": "Voyelles",
+    "items": [
+      "Ajout de ◌ឹះ ; ◌េះ est montrée avec ច / ជ."
+    ]
+  },
+  {
+    "v": "0.18.1", "date": "2026-12-08", "title": "Enregistreur sur ordinateur",
+    "items": [
+      "Un outil pour enregistrer les lettres au micro (ou importer un mp3) depuis l'ordinateur."
+    ]
+  },
+  {
+    "v": "0.18.0", "date": "2026-12-08", "title": "Panneau de l'alphabet",
+    "items": [
+      "Un panneau de l'alphabet toujours accessible, avec le son de chaque lettre.",
+      "Chaque leçon de la zone de départ présente ses lettres avant de les utiliser."
+    ]
+  },
+  {
+    "v": "0.17.0", "date": "2026-12-08", "title": "Bonnes vacances !",
+    "items": [
+      "Unité A1-9 « Bonnes vacances ! ».",
+      "Donjon : Monastère écarlate (Bibliothèque et Cathédrale)."
+    ]
+  },
+  {
+    "v": "0.16.0", "date": "2026-12-08", "title": "Onglet Bastion",
+    "items": [
+      "Le Bastion a son propre onglet ; la Carte est recentrée sur l'apprentissage."
+    ]
+  },
+  {
+    "v": "0.15.3", "date": "2026-12-08", "title": "Correction",
+    "items": [
+      "« Soupe » s'écrit ស៊ុប (correction de Kunthea)."
+    ]
+  },
+  {
+    "v": "0.15.2", "date": "2026-12-08", "title": "Lisibilité",
+    "items": [
+      "Macaron plus lisible, titres d'unité sur une ligne, lexique à deviner."
+    ]
+  },
+  {
+    "v": "0.15.1", "date": "2026-12-08", "title": "Bastion",
+    "items": [
+      "Le Bastion s'ouvre au niveau 10 avec le Goulet ; Hôtel et Caserne offerts."
+    ]
+  },
+  {
+    "v": "0.15.0", "date": "2026-12-08", "title": "En forme !",
+    "items": [
+      "Unité A1-8 « En forme ! ».",
+      "Donjon : Souilles de Tranchebauge.",
+      "A1-3 : ដៃឆ្ងាញ់ (expression inexistante, relevé par Kunthea) remplacé par អ្នកធ្វើម្ហូបឆ្ងាញ់ណាស់."
+    ]
+  },
+  {
+    "v": "0.14.0", "date": "2026-12-07", "title": "Évaluations",
+    "items": [
+      "Banques d'évaluation pour toutes les unités (A1-0 à A1-6) : élites et donjons ne reprennent plus les items des leçons."
+    ]
+  },
+  {
+    "v": "0.13.0", "date": "2026-12-07", "title": "Capacités de boss",
+    "items": [
+      "Une capacité signature unique pour chaque boss de donjon."
+    ]
+  },
+  {
+    "v": "0.12.0", "date": "2026-12-07", "title": "Chez moi !",
+    "items": [
+      "Unité A1-7 « Chez moi ! » et Donjon d'Ombrecroc.",
+      "Banques d'évaluation pour l'A1-7 et l'A1-3 (élite, Mortemines / Kraal)."
+    ]
+  },
+  {
+    "v": "0.11.0", "date": "2026-12-07", "title": "Bassin d'Arathi",
+    "items": [
+      "Deuxième champ de bataille, au niveau 20, en 3 scènes.",
+      "Appariement sur l'équipement."
+    ]
+  },
+  {
+    "v": "0.10.0", "date": "2026-12-07", "title": "Champs de bataille racontés",
+    "items": [
+      "Chaque match se joue en 3 scènes racontées, avec un moment clé lisible.",
+      "Jetons de bataille plafonnés à 3."
+    ]
+  },
+  {
+    "v": "0.5 – 0.9", "date": "2026-12-07", "title": "Le monde s'agrandit",
+    "items": [
+      "Unités A1-4, A1-5 et A1-6 (niveaux 11 à 20) avec leurs donjons.",
+      "Goulet des Chanteguerres, rangs d'honneur, marchand et intendant.",
+      "Bastion : 9 bâtiments construits avec les matériaux gagnés en apprenant ; Caserne, recrues, promotions et talents.",
+      "Boss chronométrés, sac trié par emplacement, prénom du héros selon la faction, saisie khmère plus tolérante."
+    ]
+  },
+  {
+    "v": "0.4", "date": "2026-12-06", "title": "Première version",
+    "items": [
+      "Création de personnage (Alliance ou Horde), zone d'écriture, unités A1-0 à A1-3.",
+      "Élites, premiers donjons, équipement et butin, révision des erreurs.",
+      "Studio d'enregistrement, pierre de foyer (sauvegarde par code), fonctionnement hors ligne."
+    ]
+  }
+]

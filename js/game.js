@@ -18,6 +18,7 @@ export async function loadData() {
   D.bastion = await j('data/wow/bastion.json').catch(() => null);
   D.recruits = await j('data/wow/recruits.json').catch(() => null);
   D.themes = await j('data/wow/themes.json').catch(() => null);
+  D.changelog = await j('data/changelog.json').catch(() => []);
 }
 
 /* ---------- Stockage local ---------- */
