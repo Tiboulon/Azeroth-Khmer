@@ -34,6 +34,18 @@ def clean(s):
     return re.sub(r"\s+", " ", re.sub(r"[^ក-៿​\s]", "", s)).strip()
 
 
+# Prononciation : certains mots ne se lisent pas comme ils s'écrivent.
+# ស « blanc » se prononce សរ : seul, ou après ពណ៌ (sans voyelle ni pied après lui).
+_K = "[\u1780-\u17ff]"
+_WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])")
+WORD_SAY = {"ស": "សរ"}  # mêmes valeurs que WORD_SAY dans js/core.js (mots isolés du lexique)
+
+
+def spoken(t):
+    """Texte envoyé à la voix : l'écriture, corrigée là où la prononciation diffère."""
+    return _WHITE.sub("សរ", t)
+
+
 def collect():
     texts = {}  # texte -> voix
 
@@ -47,6 +59,9 @@ def collect():
             t = clean(s)
             if t and not re.match(r"[\u17B6-\u17D3]", t):
                 texts.setdefault(t, set()).add(v)
+
+    for w in WORD_SAY.values():
+        add(w)
 
     def walk(o, v="f"):
         if isinstance(o, dict):
@@ -112,7 +127,15 @@ def main():
     mpath = os.path.join(AUDIO, "manifest.json")
     manifest = json.load(open(mpath, encoding="utf-8")) if os.path.exists(mpath) else {}
     texts = collect()
-    todo = [(t, v) for t, vs in texts.items() for v in vs if f"{v}|{t}" not in manifest or (force and clean(force) == t)]
+    # pron.json garde ce que la voix a réellement lu : si la règle de prononciation change, on régénère
+    ppath = os.path.join(AUDIO, "pron.json")
+    pron = json.load(open(ppath, encoding="utf-8")) if os.path.exists(ppath) else {}
+    def stale(t, v):
+        k = f"{v}|{t}"
+        if manifest.get(k, "").startswith("rec-"):
+            return False  # prise enregistrée à la main : on n'y touche pas
+        return spoken(t) != pron.get(k, t)
+    todo = [(t, v) for t, vs in texts.items() for v in vs if f"{v}|{t}" not in manifest or stale(t, v) or (force and clean(force) == t)]
     print(f"{len(texts)} textes khmers, {len(todo)} fichiers à générer.")
     if dry or not todo:
         return
@@ -122,6 +145,7 @@ def main():
 
     def save():
         json.dump(manifest, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        json.dump(pron, open(ppath, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
 
     def attempt(text, voice):
         if use_azure:
@@ -131,7 +155,8 @@ def main():
     for n, (t, v) in enumerate(todo, 1):
         name = hashlib.sha1(f"{v}|{t}".encode("utf-8")).hexdigest()[:12] + ".mp3"
         # Variante de secours : ្ដ et ្ត se ressemblent, certains moteurs n'acceptent que l'un des deux
-        variants = [t] + ([t.replace("\u17d2\u178a", "\u17d2\u178f")] if "\u17d2\u178a" in t else [])
+        st = spoken(t)
+        variants = [st] + ([st.replace("\u17d2\u178a", "\u17d2\u178f")] if "\u17d2\u178a" in st else [])
         audio = None
         for text in variants:
             for wait in (3, 8, 20):
@@ -154,6 +179,10 @@ def main():
         with open(os.path.join(AUDIO, name), "wb") as fh:
             fh.write(audio)
         manifest[f"{v}|{t}"] = name
+        if st != t:
+            pron[f"{v}|{t}"] = st
+        else:
+            pron.pop(f"{v}|{t}", None)
         if n % 10 == 0 or n == len(todo):
             save()
             print(f"  {n}/{len(todo)}")

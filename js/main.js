@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
@@ -671,7 +671,7 @@ function wireFeature(c, b) {
       q = (q || '').trim().toLowerCase();
       const list = words.filter(([km, fr]) => !q || fr.toLowerCase().includes(q) || km.includes(q)).slice(0, 80);
       $('[data-libbox]').innerHTML = `<p class="small muted">${words.length} mots · ${list.length} affiché(s)</p><div class="list">${list.map(([km, fr, code]) => `<div class="item"><span>${kmHTML(km, { translit: c.opts.translit })}</span><span class="small muted" style="text-align:right">${esc(fr)} · ${code} <button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
-      $$('[data-sp]').forEach(x => x.onclick = () => { if (!speak(x.dataset.sp)) toast('Audio pas encore généré.'); });
+      $$('[data-sp]').forEach(x => x.onclick = () => { if (!sayWord(x.dataset.sp)) toast('Audio pas encore généré.'); });
     };
     $('[data-libq]').oninput = e => draw(e.target.value);
     draw('');
@@ -906,7 +906,7 @@ function unitView(id) {
       <div class="list" style="margin-top:10px">${u.lexicon.map(([km, fr]) => `<div class="item lexi"><span>${kmHTML(km, { translit: true })}</span><span class="row" style="gap:8px"><span class="small muted lfr" style="text-align:right">${esc(fr)}</span><button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
     sync();
     $$('.lexi', box).forEach(r => r.onclick = e => { if (!e.target.closest('[data-sp]')) r.classList.toggle('peek'); });
-    $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!speak(b.dataset.sp)) toast('Audio pas encore généré.'); });
+    $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!sayWord(b.dataset.sp)) toast('Audio pas encore généré.'); });
   };
   $$('[data-q]').forEach(b => b.onclick = () => startQuest(u, u.quests.find(q => q.id === b.dataset.q)));
   $('[data-elite]')?.addEventListener('click', () => startElite(u));

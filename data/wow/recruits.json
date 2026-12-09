@@ -643,7 +643,7 @@
    "icon": "paladin",
    "specs": [
     {
-     "id": "bless",
+     "id": "bless", "main": "int",
      "name": "Bénédictions",
      "role": "support",
      "fx": [
@@ -662,7 +662,7 @@
      ]
     },
     {
-     "id": "holy",
+     "id": "holy", "main": "int",
      "name": "Sacré",
      "role": "heal",
      "fx": [
@@ -681,7 +681,7 @@
      ]
     },
     {
-     "id": "prot",
+     "id": "prot", "main": "str",
      "name": "Protection",
      "role": "tank",
      "fx": [
@@ -700,7 +700,7 @@
      ]
     },
     {
-     "id": "ret",
+     "id": "ret", "main": "str",
      "name": "Vindicte",
      "role": "dps",
      "fx": [
@@ -782,7 +782,7 @@
    "icon": "druid",
    "specs": [
     {
-     "id": "cat",
+     "id": "cat", "main": "agi",
      "name": "Félin",
      "role": "dps",
      "fx": [
@@ -801,7 +801,7 @@
      ]
     },
     {
-     "id": "bear",
+     "id": "bear", "main": "agi",
      "name": "Ours",
      "role": "tank",
      "fx": [
@@ -820,7 +820,7 @@
      ]
     },
     {
-     "id": "moon",
+     "id": "moon", "main": "int",
      "name": "Sélénien",
      "role": "dps",
      "fx": [
@@ -839,7 +839,7 @@
      ]
     },
     {
-     "id": "tree",
+     "id": "tree", "main": "int",
      "name": "Tréant",
      "role": "heal",
      "fx": [

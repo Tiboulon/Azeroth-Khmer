@@ -1,5 +1,21 @@
 [
   {
+    "v": "0.26.2", "date": "2026-12-09", "title": "Prononciation de ស « blanc »",
+    "items": [
+      "La voix lit ស « blanc » comme សរ (ពណ៌ស, ស seul), sans toucher à la lettre ស de la zone d'écriture.",
+      "Dans le lexique et les paires, le mot ស « blanc » se fait entendre សរ.",
+      "Le générateur d'audio retient la prononciation utilisée et refait les sons quand une règle change."
+    ]
+  },
+  {
+    "v": "0.26.1", "date": "2026-12-09", "title": "Recrues : caractéristique principale par spécialisation",
+    "items": [
+      "Druide : Agilité pour Félin et Ours, Intelligence pour Sélénien et Tréant.",
+      "Paladin : Force pour Protection et Vindicte, Intelligence pour Bénédictions et Sacré.",
+      "La fiche, le panneau d'équipement, le choix du meilleur objet et la force en champ de bataille suivent la spécialisation."
+    ]
+  },
+  {
     "v": "0.26.0", "date": "2026-12-09", "title": "Points de grammaire pour toutes les unités",
     "items": [
       "48 fiches de l'A1-0 à l'A1-9, une par quête : la négation មិន … ទេ, les questions (le mot interrogatif reste à sa place, … ទេ ?, ប៉ុន្មាន), les classificateurs (នាក់, ផ្លែ, គ្រាប់), l'heure (ម៉ោងពីរ ≠ ពីរម៉ោង), កំពុង / ទើបតែ / បាន / មិនទាន់ / ធ្លាប់, ត្រូវ / ហាម / កុំ / គួរ, la comparaison (ជាង, ជាងគេ, ដូច), le signe ៗ…",

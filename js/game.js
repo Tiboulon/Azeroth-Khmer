@@ -353,7 +353,8 @@ export function newBoard(c) {
   for (let i = 0, tries = 0; i < boardSize(c) && tries < 50; tries++) { const r = rollCandidate(c); if (taken.has(r.name)) continue; taken.add(r.name); items.push(r); i++; }
   c.board = { items, lvl: levelOf(c.xp).level }; return c.board;
 }
-export const recruitInfo = r => { const K = D.recruits.classes[r.cls]; return { K, S: K.specs.find(s => s.id === r.spec), RA: D.recruits.races[r.race] }; };
+// la caractéristique principale peut dépendre de la spécialisation (druide Félin : Agilité, paladin Sacré : Intelligence…)
+export const recruitInfo = r => { const K0 = D.recruits.classes[r.cls], S = K0.specs.find(s => s.id === r.spec), K = S?.main ? { ...K0, main: S.main } : K0; return { K, S, RA: D.recruits.races[r.race] }; };
 // Objet porté par qui ? (héros ou une recrue) — un objet ne peut être porté qu'une fois
 export function wearer(c, k) {
   if (Object.values(c.eq).includes(k)) return 'hero';

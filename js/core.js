@@ -97,6 +97,10 @@ export function speakSeq(list, onStep) {
   return () => { if (tok === seqTok) { seqTok++; onStep?.(-1); } };
 }
 export function speak(text, opts) { seqTok++; return say1(text, opts); }
+// Mots isolés dont la lecture diffère de l'écriture (lexique, paires) : ស « blanc » se dit សរ.
+// La lettre ស seule (zone d'écriture, alphabet) garde son propre son.
+export const WORD_SAY = { 'ស': 'សរ' };
+export function sayWord(text, opts) { return speak(WORD_SAY[text] && hasAudio(WORD_SAY[text]) ? WORD_SAY[text] : text, opts); }
 function say1(text, { voice = 'f', slow = false } = {}) {
   text = cleanKm(text);
   if (!text) return false;
