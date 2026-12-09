@@ -351,7 +351,7 @@
    },
    "feature": "stable",
    "req": "hall",
-   "desc": "Tes montures. Choisis celle qui t'accompagne : elle apparaît sur ta fiche de héros.",
+   "desc": "Tes montures. Celle qui t'accompagne apparaît sur ta fiche de héros et te fait voyager plus vite : bonus d'XP sur les quêtes.",
    "levels": [
     {
      "cost": {
@@ -391,9 +391,9 @@
     }
    ],
    "perks": [
-    "Une première monture.",
-    "Une deuxième monture.",
-    "Une troisième monture."
+    "Une première monture : +5 % d'XP sur les quêtes.",
+    "Une deuxième monture : +7 % d'XP sur les quêtes.",
+    "Une troisième monture : +10 % d'XP sur les quêtes."
    ]
   },
   {
@@ -543,7 +543,8 @@
    "need": {
     "building": "stable",
     "level": 1
-   }
+   },
+   "xp": 5
   },
   {
    "id": "mid",
@@ -559,7 +560,8 @@
    "need": {
     "building": "stable",
     "level": 2
-   }
+   },
+   "xp": 7
   },
   {
    "id": "pinto",
@@ -575,7 +577,8 @@
    "need": {
     "building": "stable",
     "level": 3
-   }
+   },
+   "xp": 10
   },
   {
    "id": "rank",
@@ -590,7 +593,8 @@
    "how": "Rang 11",
    "need": {
     "rank": 11
-   }
+   },
+   "xp": 15
   },
   {
    "id": "av",
@@ -605,7 +609,8 @@
    "how": "Vallée d'Alterac (bientôt)",
    "need": {
     "win": "av"
-   }
+   },
+   "xp": 15
   },
   {
    "id": "angkor",
@@ -620,7 +625,8 @@
    "how": "Bataille d'Angkor (bientôt)",
    "need": {
     "win": "angkor"
-   }
+   },
+   "xp": 15
   }
  ]
 }

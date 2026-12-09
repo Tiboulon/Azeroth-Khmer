@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.29.1", "date": "2026-12-09", "title": "Voyageur : les montures accélèrent les quêtes",
+    "items": [
+      "La monture qui t'accompagne donne un bonus d'XP sur les quêtes : +5 % (Cheval bai, Loup gris), +7 % (Jument alezane, Loup brun), +10 % (Cheval pie, Loup des bois), +15 % (montures de rang, d'Alterac et d'Angkor).",
+      "Le bonus s'affiche à la fin de chaque quête (« dont +X monture »)."
+    ]
+  },
+  {
     "v": "0.29.0", "date": "2026-12-09", "title": "Chaque niveau du Bastion compte",
     "items": [
       "Hôtel : +10 % de pièces au niveau 2 ; tableau de trois missions du jour, payées en matériaux, au niveau 3.",

@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -662,7 +662,7 @@ function featureHTML(c, b) {
       <div class="banners-row">${D.pvp.ranks.slice(0, Math.max(r, 0)).map((R, i) => `<span class="rk" title="${esc(R[c.faction])}">${i + 1}</span>`).join('')}</div>
       <button class="btn block" data-tocity style="margin-top:10px">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button></div>`;
   }
-  if (f === 'stable') return `<div class="panel"><h3>Montures</h3><div class="list">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="card ${own ? '' : 'locked'}" ${own ? `data-mount="${m.id}"` : 'disabled'}><div class="ico">${ico(fac(c, m.icon), own ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(fac(c, m.name))}</b><div class="small muted">${esc(m.how)}</div></div>${on ? '<span class="small" style="color:var(--gold)">Montée</span>' : ''}</button>`; }).join('')}</div></div>`;
+  if (f === 'stable') return `<div class="panel"><h3>Montures</h3><div class="list">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="card ${own ? '' : 'locked'}" ${own ? `data-mount="${m.id}"` : 'disabled'}><div class="ico">${ico(fac(c, m.icon), own ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(fac(c, m.name))}</b><div class="small muted">${esc(m.how)}${m.xp ? ` · +${m.xp} % d'XP sur les quêtes` : ''}</div></div>${on ? '<span class="small" style="color:var(--gold)">Montée</span>' : ''}</button>`; }).join('')}</div></div>`;
   if (f === 'statue') return `<div class="panel center"><h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
   return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
 }
@@ -1627,12 +1627,12 @@ function lvGainHTML(c, from, lv) {
   return `<div class="lvgain small">${rows.map(r => `<div>${esc(r)}</div>`).join('')}</div>`;
 }
 const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2>${extra}${lvGainHTML(c, from, lv)}</div>${unlockHTML(c, from, lv)}`, [{ t: 'En avant !' }]);
-async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0 }) {
+async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0 }) {
   const c = me();
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * copperMult(c));                          // Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
-  const extra = [g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
+  const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
   if (lvUp) grantFree(c);
   loot.forEach(k => giveItem(c, k));
@@ -1651,13 +1651,14 @@ async function finishQuest(u, q, res) {
   const c = me(), key = `${u.id}.${q.id}`, old = c.stars[key] || 0, base = rewardXP(u, 'quest');
   let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
   xp = Math.round(xp * classBonus(c, res, 'quest'));
+  const mxp = Math.round(xp * mountXp(c)); xp += mxp;   // Voyageur : la monture
   const copper = old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1);
   c.stars[key] = Math.max(old, res.stars); mission(c, 'quest');
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: !old ? 3 : res.stars >= 2 ? 1 : 0 });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
-  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
+  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
   unitView(u.id);
 }
 async function finishElite(u, res) {

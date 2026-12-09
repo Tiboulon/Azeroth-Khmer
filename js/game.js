@@ -313,6 +313,8 @@ export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills
 export const copperMult = c => bLevel(c, 'hall') >= 2 ? 1.1 : 1;                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
+// Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
+export const mountXp = c => { const m = c.mount && D.bastion?.mounts.find(x => x.id === c.mount); return m && mountOwned(c, m) ? (m.xp || 0) / 100 : 0; };
 // Repos (Auberge niv. 2) : 5 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
 export function restTick(c) {
   const now = Date.now(), last = c.lastSeen || now; c.lastSeen = now;

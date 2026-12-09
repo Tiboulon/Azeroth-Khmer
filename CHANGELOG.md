@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.29.1 — Voyageur : les montures accélèrent les quêtes
+*9 décembre 2026*
+
+- La monture qui t'accompagne donne un bonus d'XP sur les quêtes : +5 % (Cheval bai, Loup gris), +7 % (Jument alezane, Loup brun), +10 % (Cheval pie, Loup des bois), +15 % (montures de rang, d'Alterac et d'Angkor).
+- Le bonus s'affiche à la fin de chaque quête (« dont +X monture »).
+
 ## 0.29.0 — Chaque niveau du Bastion compte
 *9 décembre 2026*
 
