@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.24.1", "date": "2026-12-09", "title": "Plus fluide",
+    "items": [
+      "La brume des Cavernes des Lamentations, du Cimetière du Monastère écarlate et du Donjon d'Ombrecroc ne fait plus ramer les combats : même rendu, sans flou recalculé à chaque image.",
+      "Lancement plus rapide : les données se chargent toutes en même temps au lieu d'une après l'autre."
+    ]
+  },
+  {
     "v": "0.24.0", "date": "2026-12-09", "title": "Journal des mises à jour",
     "items": [
       "Options → Nouveautés : l'historique de toutes les versions.",

@@ -334,7 +334,8 @@ body.themed .hud{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
 .fx-sparks::before,.fx-sparks::after{inset:0;background:radial-gradient(2px 2px at 30% 40%,var(--tc),transparent),radial-gradient(1.5px 1.5px at 72% 18%,#fff,transparent),radial-gradient(2.4px 2.4px at 58% 78%,var(--tc),transparent) 0 0/160px 190px;animation:fxBlink 1.7s steps(2) infinite}
 .fx-sparks::after{background-size:230px 260px;background-position:60px 90px;animation-duration:2.3s}
 /* brume qui dérive */
-.fx-mist::before,.fx-mist::after{--w:600px;inset:0 -600px 0 0;background:radial-gradient(ellipse 160px 70px at 20% 70%,color-mix(in srgb,var(--tc) 35%,transparent),transparent),radial-gradient(ellipse 220px 90px at 70% 35%,color-mix(in srgb,var(--tc) 25%,transparent),transparent) 0 0/600px 420px;filter:blur(18px);animation:fxLeft 40s linear infinite}
+/* flou intégré aux dégradés (pas de filter:blur, recalculé à chaque image et coûteux sur téléphone) */
+.fx-mist::before,.fx-mist::after{--w:600px;inset:0 -600px 0 0;background:radial-gradient(ellipse 195px 105px at 20% 70%,color-mix(in srgb,var(--tc) 30%,transparent),color-mix(in srgb,var(--tc) 15%,transparent) 45%,color-mix(in srgb,var(--tc) 4%,transparent) 75%,transparent),radial-gradient(ellipse 260px 125px at 70% 35%,color-mix(in srgb,var(--tc) 22%,transparent),color-mix(in srgb,var(--tc) 11%,transparent) 45%,color-mix(in srgb,var(--tc) 3%,transparent) 75%,transparent) 0 0/600px 420px;animation:fxLeft 40s linear infinite}
 .fx-mist::after{background-size:600px 520px;background-position:200px 120px;animation-duration:65s;opacity:.7}
 /* ronces, barreaux, rayons */
 .fx-thorns::before{inset:0;background:repeating-linear-gradient(62deg,transparent 0 46px,color-mix(in srgb,var(--tc) 22%,transparent) 46px 48px,transparent 48px 120px),repeating-linear-gradient(-58deg,transparent 0 70px,color-mix(in srgb,var(--tc) 14%,transparent) 70px 71px,transparent 71px 150px)}

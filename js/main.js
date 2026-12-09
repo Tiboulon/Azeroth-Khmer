@@ -25,9 +25,10 @@ const clsOf = c => D.classes.classes[c.cls];
 
 /* ============ Démarrage ============ */
 async function boot() {
+  const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {});
-  await loadAudioManifest();
+  await audioReady;
   await refreshCustom();
   loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

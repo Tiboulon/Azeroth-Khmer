@@ -5,20 +5,17 @@ export const D = { units: [], unitById: {}, classes: null, items: null, dungeons
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09'];
 
 export async function loadData() {
+  // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
-  const [classes, items, dungeons, script, ...units] = await Promise.all([
+  const opt = (p, dflt) => j(p).catch(() => dflt);
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
+    opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
+    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog });
   units.forEach(u => D.unitById[u.id] = u);
-  D.translit = await j('data/translit.json').catch(() => ({}));
-  D.tutorial = await j('data/tutorial.json').catch(() => null);
-  D.pvp = await j('data/wow/pvp.json').catch(() => null);
-  D.bastion = await j('data/wow/bastion.json').catch(() => null);
-  D.recruits = await j('data/wow/recruits.json').catch(() => null);
-  D.themes = await j('data/wow/themes.json').catch(() => null);
-  D.changelog = await j('data/changelog.json').catch(() => []);
 }
 
 /* ---------- Stockage local ---------- */

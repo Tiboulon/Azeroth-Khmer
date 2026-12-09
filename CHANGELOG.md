@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.24.1 — Plus fluide
+*9 décembre 2026*
+
+- La brume des Cavernes des Lamentations, du Cimetière du Monastère écarlate et du Donjon d'Ombrecroc ne fait plus ramer les combats : même rendu, sans flou recalculé à chaque image.
+- Lancement plus rapide : les données se chargent toutes en même temps au lieu d'une après l'autre.
+
 ## 0.24.0 — Journal des mises à jour
 *9 décembre 2026*
 
