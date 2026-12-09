@@ -1,7 +1,7 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
-import { heroUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
+import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
@@ -301,10 +301,9 @@ function charView(c) {
   return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(titled(c))}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)}</p>
     ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
-    </div>${statsPanelHTML(c)}
+    </div><div class="panel"><h3>Équipement</h3>${dollHTML(c, 'hero')}</div>${statsPanelHTML(c)}
     <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
-    ${carnetHTML(c)}
-    <div class="panel"><h3>Équipement</h3><div class="list">${D.classes.slots.map(s => { const it = item(c.eq[s]); return `<div class="item"><span class="slot">${s}</span>${it ? `<b class="q${it.q}">${esc(it.name)}</b>` : '<span class="muted">—</span>'}</div>`; }).join('')}</div></div>`;
+    ${carnetHTML(c)}`;
 }
 
 function carnetHTML(c) {
@@ -312,7 +311,7 @@ function carnetHTML(c) {
   D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); }));
   return `<div class="panel"><h3 class="row">${c.faction === 'A' ? icon('alliance', { frame: false, size: 26 }) : icon('horde', { frame: false, size: 26, color: '#d8453a' })} ${c.faction === 'A' ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
 }
-wire.char = () => wireSpeak();
+wire.char = c => { wireSpeak(); wireDoll(c, 'hero', hub); };
 
 /* ---- Sac ---- */
 // Différence d'effets si l'on portait cet objet à la place de celui de son emplacement
@@ -421,31 +420,111 @@ function wireRecruits(c) {
   function rerender() { const y = scrollY; buildingView('barracks'); scrollTo(0, y); }
 }
 
+/* ---- Panneau d'équipement façon WoW (héros et recrues) ---- */
+const DOLL = { L: ['tête', 'cou', 'épaules', 'dos', 'torse', 'tabard', 'poignets'], R: ['mains', 'taille', 'jambes', 'pieds', 'doigt'], B: ['arme', 'main gauche', 'distance'] };
+const SLOT_ICO = { 'tête': 's_head', cou: 's_neck', 'épaules': 's_shoulder', dos: 's_back', torse: 's_chest', poignets: 's_wrist', mains: 's_hands', taille: 's_waist', jambes: 's_legs', pieds: 's_feet', doigt: 's_ring', arme: 'w_sword', 'main gauche': 'w_shield', distance: 'w_bow', tabard: 's_tabard' };
+const KIND_ICO = [
+  [/arbalète|crossbow/i, 'w_crossbow'], [/baguette|wand|touiller|stirring/i, 'w_wand'], [/perce-c|\barc\b|\bbow\b/i, 'w_bow'], [/fusil|\bgun\b|mousquet/i, 'w_gun'],
+  [/bâton|cane|canne|staff|stick|échine de prophète/i, 'w_staff'], [/dague|dagger|poignard|fleur d'épines|cruauté|vipère/i, 'w_dagger'],
+  [/hache|\baxe\b|reaver|démembreur|ravageuse/i, 'w_axe'], [/fendoir|hachoir|cleaver|attendrisseur|tisonnier/i, 'w_cleaver'],
+  [/marteau|hammer|roueur|collecteuse/i, 'w_hammer'], [/sceptre|scepter|masse|\bmace\b/i, 'w_scepter'], [/poing|knuckles/i, 'w_fist'],
+  [/orbe|\borb\b|c(oe|œ)ur|noyau/i, 'w_orb'], [/crâne|skull/i, 'w_skull'], [/targe|bouclier|shield|râtelier/i, 'w_shield'], [/livre|tome|grimoire/i, 'w_book']
+];
+function itemIco(k) {
+  const it = item(k); if (!it) return 's_chest';
+  const n = `${it.name} ${it.en || ''}`;
+  if (['arme', 'main gauche', 'distance'].includes(it.slot)) return (KIND_ICO.find(([re]) => re.test(n)) || [0, SLOT_ICO[it.slot]])[1];
+  if (it.slot === 'torse') return /robe/i.test(n) ? 's_robe' : /chemise|veste|casaque|pourpoint|tablier|shirt/i.test(n) ? 's_shirt' : 's_chest';
+  if (it.slot === 'mains') return /gants|doigts|gloves/i.test(n) ? 's_gloves' : 's_hands';
+  return SLOT_ICO[it.slot] || 's_chest';
+}
+const QHEX = ['#9d9d9d', '#e8e0d0', '#1eff00', '#2f8cff', '#b45cff', '#ff8000'];
+// ce que vaut un objet pour ce porteur : héros (ses vrais effets) ou recrue (sa stat principale)
+const worth = (c, who, k) => !k ? -1 : who === 'hero' ? score(c, k) : Object.entries(itemStats(c, k, recruitInfo(who).K.main)).reduce((a, [s, v]) => a + v * (s === recruitInfo(who).K.main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : .8), 0) + item(k).q;
+const eqOf = (c, who) => who === 'hero' ? c.eq : who.eq;
+// objets qui peuvent aller dans cet emplacement (les recrues ne portent pas de tabard)
+const slotCands = (c, who, sl) => [...new Set(c.inv)].filter(k => item(k)?.slot === sl && eqOf(c, who)[sl] !== k);
+const betterFree = (c, who, sl) => slotCands(c, who, sl).some(k => !wearer(c, k) && worth(c, who, k) > worth(c, who, eqOf(c, who)[sl]));
+function dollTile(c, who, sl) {
+  const k = eqOf(c, who)[sl], it = item(k), off = who !== 'hero' && sl === 'tabard';
+  return `<button class="ps ${it ? '' : 'empty'}" ${off ? 'disabled title="Les recrues portent les couleurs de leur escouade"' : `data-ps="${sl}"`} style="--qc:${it ? QHEX[it.q] : 'var(--line)'}" aria-label="${esc(sl)}${it ? ' : ' + esc(it.name) : ''}">${icon(it ? itemIco(k) : SLOT_ICO[sl], { frame: false, size: 30, color: it ? QHEX[it.q] : '#5a452680' })}${!off && betterFree(c, who, sl) ? '<i class="up" title="Un objet libre ferait mieux">▲</i>' : ''}</button>`;
+}
+function dollHTML(c, who) {
+  const hero = who === 'hero', k = clsOf(c);
+  let mid;
+  if (hero) {
+    const f = statFx(c), main = mainStat(c), n = D.classes.stats;
+    mid = `<div class="dmodel" style="--fc:${D.classes.factions[c.faction].bg}">${clsIcon(k, 86)}</div><div class="dname" style="color:${k.color}">${esc(c.name)}</div><div class="small muted center">Niveau ${levelOf(c.xp).level} · ${esc(k.name)}</div>
+      <div class="dstats"><div>${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => `<div class="${s === main ? 'main' : ''}"><span>${n[s]}</span><b>${f.s[s] || 0}</b></div>`).join('')}</div>
+      <div><div><span>PV</span><b>${f.hp}</b></div><div><span>Critique</span><b>${pct(f.crit)}</b></div><div><span>Esquive</span><b>${pct(f.dodge)}</b></div><div><span>XP</span><b>+${pct(f.xp)}</b></div><div><span>Régén.</span><b>+${f.regen}</b></div></div></div>`;
+  } else {
+    const r = who, { K, S } = recruitInfo(r), st = recruitStats(c, r), u = recruitUnit(c, r), n = D.classes.stats;
+    mid = `<div class="dmodel" style="--fc:${CLS_COLOR[r.cls]}55">${roleIco(r, { size: 86 })}</div><div class="dname" style="color:${QCOL[r.q] || 'var(--text)'}">${esc(r.name)}</div><div class="small center" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</div>
+      <div class="dstats"><div>${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => `<div class="${s === K.main ? 'main' : ''}"><span>${n[s]}</span><b>${st[s] || 0}</b></div>`).join('')}</div>
+      <div><div><span>PV</span><b>${u.max}</b></div><div><span>Attaque</span><b>${Math.round(u.atk)}</b></div><div><span>Critique</span><b>${pct(u.crit)}</b></div><div><span>Esquive</span><b>${pct(u.dodge || 0)}</b></div><div><span>Régén.</span><b>+${u.regen || 0}</b></div></div></div>`;
+  }
+  return `<div class="doll"><div class="dcol">${DOLL.L.map(sl => dollTile(c, who, sl)).join('')}</div><div class="dmid">${mid}</div><div class="dcol">${DOLL.R.map(sl => dollTile(c, who, sl)).join('')}</div>
+    <div class="drow">${DOLL.B.map(sl => dollTile(c, who, sl)).join('')}</div></div>
+    <p class="small muted center" style="margin:6px 0 0">Touche un emplacement pour changer d'objet${hero ? '' : ' (en champ de bataille, ses caractéristiques comptent)'}. <span style="color:#8fe39e">▲</span> : un objet libre ferait mieux.</p>`;
+}
+// Différence d'effets pour une recrue si elle portait l'objet k
+function recruitDiff(c, r, k) {
+  const a = recruitUnit(c, r), sl = item(k).slot, old = r.eq[sl]; r.eq[sl] = k;
+  let b; try { b = recruitUnit(c, r); } finally { if (old) r.eq[sl] = old; else delete r.eq[sl]; }
+  const out = [], add = (d, txt) => { if (Math.abs(d) > 1e-9) out.push(`<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${txt}</span>`); };
+  add(b.max - a.max, `${Math.abs(b.max - a.max)} PV`); add(b.atk - a.atk, `${Math.abs(Math.round((b.atk - a.atk) * 10) / 10).toString().replace('.', ',')} attaque`);
+  add(b.crit - a.crit, `${pct(Math.abs(b.crit - a.crit))} critique`); add((b.dodge || 0) - (a.dodge || 0), `${pct(Math.abs((b.dodge || 0) - (a.dodge || 0)))} esquive`); add((b.regen || 0) - (a.regen || 0), `${Math.abs((b.regen || 0) - (a.regen || 0))} régén.`);
+  return out.length ? `<div class="fxd small">Pour ${esc(r.name)} : ${out.join(' · ')}</div>` : `<div class="fxd small muted">Pour ${esc(r.name)} : aucun changement</div>`;
+}
+// Volet d'un emplacement : l'objet porté, puis ce qu'on peut mettre à la place (meilleurs d'abord)
+function slotSheet(c, who, sl) {
+  return new Promise(done => {
+    const hero = who === 'hero', eq = eqOf(c, who), main = hero ? null : recruitInfo(who).K.main;
+    const line = k => hero ? statLine(c, k) : statLineFor(c, k, main);
+    const cur = eq[sl];
+    const cands = slotCands(c, who, sl).sort((a, b) => !!wearer(c, a) - !!wearer(c, b) || worth(c, who, b) - worth(c, who, a));
+    const whoName = k => { const w = wearer(c, k); return !w ? '' : w === 'hero' ? 'ton héros' : c.recruits.find(x => x.id === w)?.name || ''; };
+    const bg = document.createElement('div'); bg.className = 'abc-bg';
+    bg.innerHTML = `<div class="abc sheet"><div class="row abhead">${icon(SLOT_ICO[sl], { frame: false, size: 26, color: 'var(--gold)' })}<b class="grow">${esc(sl[0].toUpperCase() + sl.slice(1))}${hero ? '' : ` · ${esc(who.name)}`}</b><button class="btn ghost small" data-x aria-label="Fermer">✕</button></div>
+      <div class="abbody">
+        ${cur ? `<div class="item ps-cur"><span class="row" style="gap:10px">${icon(itemIco(cur), { size: 40, color: QHEX[item(cur).q], bg: '#120e0a' })}<span><b class="q${item(cur).q}">${esc(item(cur).name)}</b><div class="small muted">Porté · niv. d'objet ${ilvl(cur)} · ${line(cur)}</div></span></span><button class="btn ghost small" data-off>Retirer</button></div>` : '<p class="small muted">Rien n\'est porté ici.</p>'}
+        <h4>${cands.length ? 'À mettre à la place' : 'Aucun autre objet pour cet emplacement'}</h4>
+        <div class="list">${cands.map(k => { const it = item(k), w = whoName(k); return `<button class="card" data-put="${k}">${icon(itemIco(k), { size: 40, color: QHEX[it.q], bg: '#120e0a' })}<div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">Niv. d'objet ${ilvl(k)} · ${line(k)}</div>${hero ? fxDiff(c, k) : recruitDiff(c, who, k)}${w ? `<div class="small" style="color:var(--gold)">Porté par ${esc(w)} : il lui sera repris</div>` : ''}</div><span class="small">Équiper</span></button>`; }).join('')}</div>
+        ${cands.length ? '' : '<p class="small muted">Les quêtes, les élites et les donjons en rapportent.</p>'}
+      </div></div>`;
+    const close = changed => { bg.remove(); done(changed); };
+    $('[data-x]', bg).onclick = () => close(false);
+    bg.addEventListener('click', e => { if (e.target === bg) close(false); });
+    $('[data-off]', bg)?.addEventListener('click', () => { delete eq[sl]; saveLocal(); close(true); });
+    $$('[data-put]', bg).forEach(b => b.onclick = () => {
+      const k = b.dataset.put;
+      // un objet n'est porté que par un seul personnage : on le reprend à son porteur
+      Object.keys(c.eq).forEach(s => { if (c.eq[s] === k) delete c.eq[s]; });
+      c.recruits.forEach(r => Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }));
+      eq[sl] = k; saveLocal(); sfx('loot'); close(true);
+    });
+    document.body.append(bg);
+  });
+}
+const wireDoll = (c, who, redraw) => $$('[data-ps]').forEach(b => b.onclick = async () => { if (await slotSheet(c, who, b.dataset.ps)) { const y = scrollY; redraw(); scrollTo(0, y); } });
+
 function recruitView(id) {
   const c = me(), r = c.recruits.find(x => x.id === id); if (!r) return buildingView('barracks');
   const { K, S } = recruitInfo(r), st = recruitStats(c, r);
-  const free = [...new Set(c.inv)].filter(k => item(k) && item(k).slot !== 'tabard' && !wearer(c, k));
-  const slots = D.classes.slots.filter(s => s !== 'tabard');
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Caserne</button>
-    <div class="row" style="gap:12px;margin-top:8px">${roleIco(r, { size: 64 })}<div>${recruitLine(r)}</div></div>
-    <div class="panel small"><p>Origine : ${esc(r.origin)}</p><p class="muted">${esc(S.desc)}</p>
-    <div class="row wrap">${Object.entries(D.classes.stats).map(([s, n]) => `<span class="item" style="flex:1 0 40%"><span>${n}</span><b>${st[s] || 0}</b></span>`).join('')}</div>
-    <p class="muted">Caractéristique principale : ${D.classes.stats[K.main]}. Les objets « principale » de l'intendant s'adaptent à sa classe.</p></div>
+    <div class="panel" style="margin-top:8px"><div style="margin-bottom:10px">${recruitLine(r)}</div>${dollHTML(c, r)}</div>
     <div class="panel"><h3>Talents</h3><div class="list small">${recruitTalents(r).map((t, i) => `<div class="item ${t.on ? '' : 'muted'}"><span><b style="color:${t.on ? QCOL[3 + i] : 'inherit'}">${esc(t.name)}</b><br>${esc(t.desc)}</span><span>${t.on ? 'actif' : (i ? 'Champion' : 'Vétéran')}</span></div>`).join('')}</div>
     ${(() => { const p = promoteCost(c, r); if (!p) return '<p class="small muted">Rang maximal atteint.</p>'; const Q = D.recruits.quality[r.q + 1]; return `<h3 style="margin-top:12px">Promotion : <span style="color:${QCOL[r.q + 1]}">${esc(Q.name)}</span></h3><p class="small">${icon('honor', { frame: false, size: 16, color: '#a335ee' })} ${p.insignia} insignes (tu en as ${c.insignia}) · ${money(p.copper)}${p.lvl ? ` · niveau ${p.lvl}` : ''}</p><p class="small muted">${r.q + 1 <= 4 ? `Débloque le talent « ${esc(recruitTalents(r)[r.q - 2].name)} » et +5 % de puissance.` : 'Apparence de héros et +5 % de puissance.'}</p><button class="btn block" data-promote ${canPromote(c, r) ? '' : 'disabled'}>Promouvoir ${esc(r.name)}</button>`; })()}</div>
-    <h3>Équipement</h3><div class="list">${slots.map(sl => { const k = r.eq[sl]; return `<div class="item"><span class="small muted" style="min-width:70px">${esc(sl)}</span><span class="grow">${k ? `<b class="q${item(k).q}">${esc(item(k).name)}</b><div class="small muted">${statLineFor(c, k, K.main)}</div>` : '<span class="muted small">vide</span>'}</span>${k ? `<button class="btn ghost small" data-unequip="${sl}">Retirer</button>` : ''}</div>`; }).join('')}</div>
-    <h3>Objets disponibles</h3><p class="small muted">Les objets de ton sac que ni ton héros ni une autre recrue ne portent.</p>
-    <div class="list">${free.length ? free.sort((a, b) => item(b).q - item(a).q || ilvl(b) - ilvl(a)).map(k => `<button class="card" data-give="${k}"><div class="grow"><b class="q${item(k).q}">${esc(item(k).name)}</b><div class="small muted">${esc(item(k).slot)} · niv. d'objet ${ilvl(k)} · ${statLineFor(c, k, K.main)}</div></div><span class="small">Donner</span></button>`).join('') : '<p class="muted small">Aucun objet libre : les donjons en rapporteront.</p>'}</div>
+    <div class="panel small"><p>Origine : ${esc(r.origin)}</p><p class="muted">${esc(S.desc)}</p><p class="muted">Caractéristique principale : ${D.classes.stats[K.main]}. Les objets « principale » de l'intendant s'adaptent à sa classe.</p></div>
     <button class="btn ghost block" data-dismiss style="margin-top:16px">Renvoyer ${esc(r.name)}</button>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => buildingView('barracks');
-  $$('[data-unequip]').forEach(b => b.onclick = () => { delete r.eq[b.dataset.unequip]; saveLocal(); recruitView(id); });
+  wireDoll(c, r, () => recruitView(id));
   $('[data-promote]')?.addEventListener('click', async () => {
     if (!promote(c, r)) return; saveLocal(); sfx('lvl');
     await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2 style="color:${QCOL[r.q]}">${esc(r.name)} : ${esc(D.recruits.quality[r.q].name)} !</h2>${r.q <= 4 ? `<p>Nouveau talent : <b>${esc(recruitTalents(r)[r.q - 3].name)}</b>. ${esc(recruitTalents(r)[r.q - 3].desc)}</p>` : '<p>Une légende vivante rejoint tes rangs.</p>'}</div>`, [{ t: 'En avant !' }]);
     recruitView(id);
   });
-  $$('[data-give]').forEach(b => b.onclick = () => { const k = b.dataset.give; r.eq[item(k).slot] = k; saveLocal(); sfx('loot'); recruitView(id); });
   $('[data-dismiss]').onclick = async () => {
     const ok = await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]);
     if (ok !== 1) return;

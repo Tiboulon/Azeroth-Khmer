@@ -376,3 +376,24 @@ body.hit::after{animation:hitflash .45s ease-out}
 .st p{margin:.5em 0 0}
 .fxd{margin-top:2px}.fxd .up{color:#8fe39e}.fxd .down{color:#f0907f}
 .lvgain{margin:10px auto 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);text-align:left;display:inline-block}
+/* Panneau d'équipement façon WoW */
+.doll{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:6px}
+.dcol:last-of-type{justify-content:flex-start}
+.drow{grid-column:1/-1;display:flex;justify-content:center;gap:10px;margin-top:2px}
+.ps{position:relative;width:52px;height:52px;border-radius:9px;border:2px solid var(--qc);background:radial-gradient(circle at 50% 35%,#2b2218,#0d0a07);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:inset 0 0 10px #000c,0 0 6px color-mix(in srgb,var(--qc) 35%,transparent)}
+.ps.empty{border:1px dashed #5a4526;box-shadow:inset 0 0 10px #000c}
+.ps:disabled{opacity:.3;cursor:default}
+.ps:active{transform:scale(.94)}
+.ps .up{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.7rem;line-height:1;color:#0d0a07;background:#8fe39e;border-radius:6px;padding:2px 3px;box-shadow:0 0 6px #8fe39e}
+.dmid{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.dmodel{height:120px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--fc) 70%,transparent),#0d0a07 75%)}
+.dname{font-family:Cinzel,serif;font-weight:700;text-align:center;margin-top:6px;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.dstats>div{background:#0d0a07;border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.dstats>div>div{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;line-height:1.55}
+.dstats span{color:#e8c060;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstats b{color:var(--text);font-weight:600}
+.dstats .main span{color:#fff3a0}.dstats .main b{color:var(--gold)}
+.sheet .ps-cur{margin-bottom:8px;gap:8px}
+.sheet .card{gap:10px}
