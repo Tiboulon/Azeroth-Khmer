@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.31.1", "date": "2026-12-09", "title": "Le Grimoire se referme",
+    "items": [
+      "Sur iPhone, le haut des panneaux (Grimoire, lexique…) passait sous l'heure et la batterie, ce qui cachait la croix pour fermer. Ils s'arrêtent maintenant sous la barre d'état."
+    ]
+  },
+  {
     "v": "0.31.0", "date": "2026-12-09", "title": "Plus de questions répétées contre les boss",
     "items": [
       "Contre un boss ou une élite, une erreur n'est plus suivie de la même question : quand le lot est épuisé et que l'ennemi tient encore debout, ce sont des questions neuves de sa réserve qui arrivent.",

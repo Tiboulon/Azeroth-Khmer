@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.31.1 — Le Grimoire se referme
+*9 décembre 2026*
+
+- Sur iPhone, le haut des panneaux (Grimoire, lexique…) passait sous l'heure et la batterie, ce qui cachait la croix pour fermer. Ils s'arrêtent maintenant sous la barre d'état.
+
 ## 0.31.0 — Plus de questions répétées contre les boss
 *9 décembre 2026*
 
