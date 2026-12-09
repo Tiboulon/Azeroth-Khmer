@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.29.0 — Chaque niveau du Bastion compte
+*9 décembre 2026*
+
+- Hôtel : +10 % de pièces au niveau 2 ; tableau de trois missions du jour, payées en matériaux, au niveau 3.
+- Bibliothèque : Mots du jour au niveau 2 (dix mots, d'abord ceux que tu rates) ; recettes exotiques au niveau 3, avec les métiers.
+- Auberge : repos au niveau 2 (ton absence remplit une réserve, en bleu sur la barre d'XP, qui double l'XP gagnée jusqu'à 1,5 niveau) ; rumeur du jour au niveau 3, un jeton de bataille à la clé.
+- Salle des trophées : +1 % d'XP par boss vaincu (20 % au plus) au niveau 2 ; Bastion légendaire au niveau 3, recrues et promotions 25 % moins chères.
+- Écurie : une monture de plus au niveau 2.
+- Forge et Jardin d'herbes : indisponibles en attendant les métiers.
+- Chaque bâtiment affiche ce que donne chacun de ses niveaux.
+
 ## 0.28.1 — Capacités plus claires
 *9 décembre 2026*
 

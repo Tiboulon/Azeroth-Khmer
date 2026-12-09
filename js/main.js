@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -32,6 +32,8 @@ async function boot() {
   await refreshCustom();
   loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (me()) { restTick(me()); saveLocal(); }
+  document.addEventListener('visibilitychange', () => { const c = me(); if (!c) return; restTick(c); saveLocal(); });
   me() ? hub() : select();
   whatsNew();
 }
@@ -61,7 +63,7 @@ function select() {
     </div></div>
     <button class="btn block" data-new>Créer un personnage</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
-  $$('[data-pick]').forEach(b => b.onclick = () => { S.cur = b.dataset.pick; saveLocal(); tab = 'map'; hub(); });
+  $$('[data-pick]').forEach(b => b.onclick = () => { S.cur = b.dataset.pick; restTick(me()); saveLocal(); tab = 'map'; hub(); });
   $('[data-new]').onclick = create;
   $('[data-restore]').onclick = restore;
 }
@@ -171,7 +173,7 @@ async function studioView(keepScroll) {
 /* ============ Écran principal ============ */
 function hudHTML(c) {
   const lv = levelOf(c.xp), k = clsOf(c);
-  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(titled(c))}</span> <span class="small muted">niv. ${lv.level} · ${k.name}</span></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small">${money(c.copper)}</div></div><div class="bar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i></div></div>`;
+  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(titled(c))}</span> <span class="small muted">niv. ${lv.level} · ${k.name}</span></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small">${money(c.copper)}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
 }
 function tabsHTML() {
   const c = me(); const T = [['map', 'map', 'Carte'], ['bastion', 'bastion', 'Bastion'], ['char', 'char', 'Héros'], ['bag', 'bag', 'Sac'], ['opt', 'opt', 'Options']];
@@ -187,7 +189,7 @@ function canBuildSomething(c) {
 }
 function badges(c) {
   const out = {};
-  if (bgOpenFor(c) && c.pvp.tokens > 0) out.bastion = c.pvp.tokens; else if (canBuildSomething(c)) out.bastion = true;
+  if (bgOpenFor(c) && c.pvp.tokens > 0) out.bastion = c.pvp.tokens; else if (canBuildSomething(c) || missionsReady(c)) out.bastion = true;
   if (Object.keys(c.errors).length && bgOpenFor(c) && c.pvp.revDay !== today()) out.map = true;
   const fresh = (c.fresh || []).filter(k => item(k)).length; if (fresh) out.bag = fresh;
   return out;
@@ -413,7 +415,7 @@ function barracksRecruitsHTML(c) {
   h += `<p class="small muted">Améliore la Caserne pour accueillir plus de recrues (${R.roster.join(' / ')}).</p></div>`;
   h += `<div class="panel"><h3>Tableau de recrutement</h3><p class="small muted">${c.board.items.length} candidat(s). Plus ton niveau monte, plus il y en a, et plus les vétérans et les champions sont fréquents. Nouveau tirage gratuit à chaque niveau gagné.</p><div class="list">`;
   c.board.items.forEach((r, i) => {
-    const { S } = recruitInfo(r), price = R.quality[r.q].price;
+    const { S } = recruitInfo(r), price = Math.round(R.quality[r.q].price * recruitDiscount(c));
     h += `<div class="card cand"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}<div class="small" style="margin-top:4px">Origine : ${esc(r.origin)}</div><div class="small muted">${esc(S.desc)}</div><div class="small">${money(price)}</div></div><button class="btn small" data-hire="${i}" ${c.copper >= price && c.recruits.length < max ? '' : 'disabled'}>Recruter</button></div>`;
   });
   h += `</div><button class="btn ghost block" data-reroll style="margin-top:8px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button></div>`;
@@ -428,7 +430,7 @@ function wireRecruits(c) {
   });
   $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview));
   $$('[data-hire]').forEach(b => b.onclick = async () => {
-    const r = c.board.items[+b.dataset.hire], price = D.recruits.quality[r.q].price;
+    const r = c.board.items[+b.dataset.hire], price = Math.round(D.recruits.quality[r.q].price * recruitDiscount(c));
     if (c.copper < price || c.recruits.length >= rosterMax(c)) return;
     c.copper -= price; c.recruits.push(r); c.board.items.splice(+b.dataset.hire, 1);
     if (c.party.length < 2) c.party.push(r.id);
@@ -590,12 +592,12 @@ function bldPaneHTML(c) {
   const tile = b => {
     const L = bLevel(c, b.id), max = b.levels.length;
     const soon = !bUnlocked(c, b), locked = soon || (b.req && !bLevel(c, b.req)) || (b.rank && rankOf(c) < b.rank);
-    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : soon ? `niveau ${b.lvl}` : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
+    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : b.closed ? 'indisponible' : soon ? `niveau ${b.lvl}` : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
   };
   return `<div class="panel small">${esc(fac(c, B.story))}</div>
     ${matsHTML(c)}
     <div class="bgrid">${B.buildings.map(tile).join('')}</div>
-    <details class="panel small"><summary>D'où viennent les matériaux ?</summary>${Object.values(B.materials).map(M => `<p>${icon(M.icon, { frame: false, size: 16, color: M.color })} <b>${M.name}</b> : ${esc(M.how)}</p>`).join('')}<p class="muted">Le Bastion est purement cosmétique : il ne rend pas ton héros plus fort, il raconte ton parcours.</p></details>`;
+    <details class="panel small"><summary>D'où viennent les matériaux ?</summary>${Object.values(B.materials).map(M => `<p>${icon(M.icon, { frame: false, size: 16, color: M.color })} <b>${M.name}</b> : ${esc(M.how)}</p>`).join('')}<p class="muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p></details>`;
 }
 wire.bastion = c => {
   $$('[data-pane]').forEach(b => b.onclick = () => { bpane = b.dataset.pane; hub(); });
@@ -607,11 +609,12 @@ wire.bastion = c => {
 
 function buildingView(id) {
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), next = b.levels[L];
-  const reqMissing = !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
+  const reqMissing = b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
   let h = hudHTML(c) + `<button class="btn ghost small" data-back>← Bastion</button>
-    <div class="row" style="gap:12px;margin-top:8px">${icon(fac(c, b.icon), { size: 64, color: TIER[Math.min(L, 3)] })}<div><h2 style="margin:0">${esc(fac(c, b.name))}</h2><div class="small muted">${L ? `Niveau ${L} / ${b.levels.length}` : 'En ruine'}</div></div></div>
+    <div class="row" style="gap:12px;margin-top:8px">${icon(fac(c, b.icon), { size: 64, color: TIER[Math.min(L, 3)] })}<div><h2 style="margin:0">${esc(fac(c, b.name))}</h2><div class="small muted">${L ? `Niveau ${L} / ${b.levels.length}` : b.closed ? 'Indisponible' : 'En ruine'}</div></div></div>
     <div class="panel"><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}</div>`;
-  if (next) h += `<div class="panel"><h3>${L ? 'Améliorer' : 'Construire'} (niveau ${L + 1})</h3><p class="small muted">${esc(fac(c, next.look))}</p><p class="cost">${costHTML(c, next.cost)}</p>
+  if (b.perks) h += `<div class="panel"><h3>Ce que donne chaque niveau</h3><div class="list small">${b.perks.map((t, i) => `<div class="item perk ${L > i ? 'on' : ''}"><span><b>${L > i ? '✓' : `Niv. ${i + 1}`}</b> ${esc(t)}</span></div>`).join('')}</div></div>`;
+  if (next && !b.closed) h += `<div class="panel"><h3>${L ? 'Améliorer' : 'Construire'} (niveau ${L + 1})</h3><p class="small muted">${esc(fac(c, next.look))}</p><p class="cost">${costHTML(c, next.cost)}</p>
       ${reqMissing ? `<p class="small" style="color:var(--gold)">${esc(reqMissing)}</p>` : ''}<button class="btn block" data-build ${!reqMissing && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>`;
   if (L) h += featureHTML(c, b);
   app.innerHTML = h + tabsHTML();
@@ -630,14 +633,27 @@ function buildingView(id) {
 
 function featureHTML(c, b) {
   const f = b.feature;
-  if (f === 'hall') return `<div class="panel"><h3>Ton Bastion</h3><p>${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</p><p class="small muted">Chaque niveau de bâtiment fait grandir le Bastion.</p></div>`;
-  if (f === 'inn') return `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
-  if (f === 'library') return `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
+  const L = bLevel(c, b.id);
+  if (f === 'hall') {
+    let h = `<div class="panel"><h3>Ton Bastion</h3><p>${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</p><p class="small muted">Chaque niveau de bâtiment fait grandir le Bastion.</p>${L >= 2 ? '<p class="small">💰 +10 % de pièces sur tous tes gains.</p>' : ''}</div>`;
+    if (L >= 3) {
+      const d = dailyOf(c), M = D.bastion.materials;
+      h += `<div class="panel"><h3>${icon('scroll', { frame: false, size: 22 })} Missions du jour</h3><div class="list">${d.picks.map(id => {
+        const m = MISSIONS.find(x => x.id === id), n = Math.min(m.n, d.prog[id] || 0), done = n >= m.n;
+        const gift = Object.entries(m.gift).map(([k, v]) => `${v} ${M[k] ? M[k].name.toLowerCase() : k}`).join(', ') + ' et 1 pa 50 pc';
+        return `<div class="item"><div class="grow"><b>${esc(m.txt)}</b><div class="small muted">${n} / ${m.n} · ${esc(gift)}</div><div class="bar" style="margin-top:4px"><i style="width:${n / m.n * 100}%"></i></div></div>${d.claimed[id] ? '<span class="small muted">Reçu ✓</span>' : `<button class="btn small" data-claim="${id}" ${done ? '' : 'disabled'}>Recevoir</button>`}</div>`;
+      }).join('')}</div><p class="small muted">Trois nouvelles missions chaque jour.</p></div>`;
+    }
+    return h;
+  }
+  if (f === 'inn') return innExtraHTML(c, L) + `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
+  if (f === 'library') return libExtraHTML(c, L) + `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
   if (f === 'trophies') {
     const rows = [];
     D.units.forEach(u => { if (c.kills[`${u.id}.elite`]) rows.push(['elite', fac(c, u.elite.name), u.code]); });
     Object.entries(D.dungeons).forEach(([did, d]) => d.bosses.forEach(bs => { if (c.kills[`${did}.${bs.id}`]) rows.push(['boss', bs.name, d.name]); }));
-    return `<div class="panel"><h3>Trophées (${rows.length})</h3>${rows.length ? `<div class="list small">${rows.map(([t, n, w]) => `<div class="item"><span class="row" style="gap:8px">${icon(t === 'boss' ? 'boss' : 'elite', { frame: false, size: 18, color: t === 'boss' ? '#e0584a' : '#ffd24a' })} ${esc(n)}</span><span class="muted">${esc(w)}</span></div>`).join('')}</div>` : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
+    const perk = (L >= 2 ? `<p class="small">📈 +${Math.round(trophyXp(c) * 100)} % d'XP grâce à tes ${bossKills(c)} boss vaincus (20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
+    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${rows.length})</h3>${rows.length ? `<div class="list small">${rows.map(([t, n, w]) => `<div class="item"><span class="row" style="gap:8px">${icon(t === 'boss' ? 'boss' : 'elite', { frame: false, size: 18, color: t === 'boss' ? '#e0584a' : '#ffd24a' })} ${esc(n)}</span><span class="muted">${esc(w)}</span></div>`).join('')}</div>` : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
   }
   if (f === 'barracks') {
     const r = rankOf(c);
@@ -651,7 +667,58 @@ function featureHTML(c, b) {
   return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
 }
 
+function innExtraHTML(c, L) {
+  let h = '';
+  if (L >= 2) { const lv = levelOf(c.xp), r = Math.round(c.rested || 0); h += `<div class="panel"><h3>${icon('inn', { frame: false, size: 22 })} Repos</h3><p>Réserve : <b>${r} XP</b>${lv.level < 60 ? ` (${Math.round(r / lv.need * 100)} % d'un niveau)` : ''}</p><div class="bar xpbar"><i style="width:0"></i><b class="rested" style="left:0;width:${Math.min(100, r / lv.need / 1.5 * 100)}%"></b></div><p class="small muted">Tant qu'il en reste, la réserve double l'XP que tu gagnes. Elle se remplit quand tu t'absentes : 5 % d'un niveau par tranche de 8 heures, jusqu'à 1,5 niveau. Elle se voit en bleu sur ta barre d'XP.</p></div>`; }
+  if (L >= 3) { const d = dailyOf(c); h += `<div class="panel"><h3>👂 Rumeur du jour</h3><p class="small">Trois répliques entendues au comptoir. Comprends-en au moins deux pour gagner un jeton de bataille.</p>${d.rumor ? '<p class="small muted">Rumeur écoutée aujourd\'hui. Reviens demain.</p>' : '<button class="btn block" data-rumor>Écouter la rumeur</button>'}</div>`; }
+  return h;
+}
+function libExtraHTML(c, L) {
+  let h = '';
+  if (L >= 2) { const d = dailyOf(c); h += `<div class="panel"><h3>${icon('lexicon', { frame: false, size: 22 })} Mots du jour</h3><p class="small">Dix mots du lexique, tirés en priorité de ceux que tu rates.</p>${d.words ? '<p class="small muted">Fait aujourd\'hui. Reviens demain.</p>' : '<button class="btn block" data-words>Revoir les mots du jour</button>'}</div>`; }
+  if (L >= 3) h += `<div class="panel small muted">Recettes, plans et patrons exotiques du jour : ils arriveront avec les métiers.</div>`;
+  return h;
+}
+// Mots du jour (Bibliothèque niv. 2) : dix mots des unités ouvertes, d'abord ceux qu'on trouve dans les questions ratées
+function wordsOfDay(c) {
+  const words = []; D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => { if (!words.some(w => w[0] === km)) words.push([km, fr]); }); });
+  if (words.length < 4) return [];
+  const blob = []; D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.${i}`]) blob.push(JSON.stringify(it)); }); (q.exam || []).forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.x${i}`]) blob.push(JSON.stringify(it)); }); }));
+  const B = blob.join(' '), weak = shuffle(words.filter(([km]) => [...km].length > 1 && B.includes(km))), rest = shuffle(words.filter(w => !weak.includes(w)));
+  const kms = [...new Set(words.map(w => w[0]))], frs = [...new Set(words.map(w => w[1]))], others = (arr, a) => shuffle(arr.filter(x => x !== a)).slice(0, 3);
+  return [...weak, ...rest].slice(0, 10).map(([km, fr], i) => {
+    const key = `script.mots.${i}`;
+    if (i % 3 === 0) return { t: 'c', q: `« ${fr} »`, opts: shuffle([km, ...others(kms, km)]), a: km, key };
+    if (i % 3 === 2 && hasAudio(km)) return { t: 'l', say: km, q: 'Qu\'entends-tu ?', opts: shuffle([fr, ...others(frs, fr)]), a: fr, key };
+    return { t: 'c', q: km, opts: shuffle([fr, ...others(frs, fr)]), a: fr, key };
+  });
+}
+async function finishWords(res) {
+  const c = me(), lv = levelOf(c.xp); dailyOf(c).words = 1;
+  const mats = giveMats(c, { scroll: 1 });
+  await results({ title: 'Mots du jour', stars: res.stars, xp: Math.round(lv.need * .04 * [0, .5, .75, 1][res.stars]), copper: 20 * res.stars, msg: 'Reviens demain pour dix autres mots.' + tokMsg(0, mats) });
+  tab = 'bastion'; buildingView('library');
+}
+// Rumeur du jour (Auberge niv. 3) : trois écoutes tirées des quêtes terminées, un jeton de bataille à la clé
+function rumorItems(c) {
+  const all = [];
+  D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.forEach((it, i) => { if (it.t === 'dlg' || it.t === 'l') all.push({ ...it, key: `${u.id}.${q.id}.${i}` }); }); }));
+  return shuffle(all).slice(0, 3);
+}
+async function finishRumor(res) {
+  const c = me(); dailyOf(c).rumor = 1;
+  const tk = res.stars >= 2 ? giveTokens(c, 1) : 0, copper = tk ? 0 : 150;
+  if (await results({ title: 'Rumeur du jour', stars: res.stars, xp: 15 * res.stars, copper, msg: tk ? 'Le patron te glisse un jeton de bataille.' : res.stars >= 2 ? 'Pas de jeton cette fois (réserve pleine ou champs de bataille fermés) : quelques pièces à la place.' : 'Tu n\'as pas tout compris : retente ta chance demain.', tk }) === 'bg') return toBG();
+  tab = 'bastion'; buildingView('inn');
+}
+
 function wireFeature(c, b) {
+  $$('[data-claim]').forEach(x => x.onclick = () => {
+    const d = dailyOf(c), m = MISSIONS.find(y => y.id === x.dataset.claim); if (d.claimed[m.id] || (d.prog[m.id] || 0) < m.n) return;
+    d.claimed[m.id] = 1; giveMats(c, m.gift); c.copper += 150; saveLocal(); sfx('loot'); toast('Mission accomplie : récompense reçue.'); buildingView('hall');
+  });
+  $('[data-words]')?.addEventListener('click', () => { const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
+  $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];
     D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f']); }); }));
@@ -1429,6 +1496,7 @@ function runSession(cfg) {
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
+      if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (combat && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(regenPV(c) * healK())); if (g > 0) { R.hp += g; later(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
       if (mid === 'chain') R.chain = 0;
       if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${sc(M.n)}`), 80); }
@@ -1562,12 +1630,14 @@ const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('
 async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0 }) {
   const c = me();
   const lvFrom = levelOf(c.xp).level;
-  const xpAll = Math.round(xp * (1 + intBonus(c))), xpInt = xpAll - xp;   // ce qu'ajoute l'Intelligence
+  copper = Math.round(copper * copperMult(c));                          // Hôtel niv. 2
+  const g = xpGain(c, xp), xpAll = g.total;
+  const extra = [g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
   if (lvUp) grantFree(c);
   loot.forEach(k => giveItem(c, k));
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xpAll} XP · ${money(copper)}${xpInt > 0 ? `<br><span class="small muted">dont +${xpInt} XP grâce à ton Intelligence</span>` : ''}</p>${msg ? `<p class="small">${msg}</p>` : ''}
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xpAll} XP · ${money(copper)}${extra ? `<br><span class="small muted">dont ${extra}</span>` : ''}</p>${msg ? `<p class="small">${msg}</p>` : ''}
     ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
     <button class="btn block" data-ok style="margin-top:12px">Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
   return new Promise(res => {
@@ -1582,7 +1652,7 @@ async function finishQuest(u, q, res) {
   let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
   xp = Math.round(xp * classBonus(c, res, 'quest'));
   const copper = old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1);
-  c.stars[key] = Math.max(old, res.stars);
+  c.stars[key] = Math.max(old, res.stars); mission(c, 'quest');
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: !old ? 3 : res.stars >= 2 ? 1 : 0 });
@@ -1592,7 +1662,7 @@ async function finishQuest(u, q, res) {
 }
 async function finishElite(u, res) {
   const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
-  c.kills[key] = (c.kills[key] || 0) + 1;
+  c.kills[key] = (c.kills[key] || 0) + 1; mission(c, 'kill');
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
   const tk = first ? giveTokens(c, 1) : 0;
   const mats = giveMats(c, { stone: first ? 4 : 0 });
@@ -1602,7 +1672,7 @@ async function finishElite(u, res) {
 }
 async function finishBoss(u, b, res) {
   const c = me(), did = dungeonOf(c, u), key = `${did}.${b.id}`, first = !c.kills[key];
-  c.kills[key] = (c.kills[key] || 0) + 1;
+  c.kills[key] = (c.kills[key] || 0) + 1; mission(c, 'kill');
   const xp = Math.round(rewardXP(u, 'boss', c) * (first ? 1 : .15));
   const drops = [rollBossLoot(b)];
   if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
@@ -1630,7 +1700,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
 }
 async function finishReview(res) {
   // une révision parfaite (3 étoiles) donne un jeton, une fois par jour
-  const day = new Date().toDateString(), pv = me().pvp;
+  const day = new Date().toDateString(), pv = me().pvp; mission(me(), 'review');
   const tk = res.stars >= 3 && pv.revDay !== day ? giveTokens(me(), 1) : 0;
   if (tk) pv.revDay = day;
   const mats = giveMats(me(), { scroll: 1 });

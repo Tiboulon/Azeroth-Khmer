@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.29.0", "date": "2026-12-09", "title": "Chaque niveau du Bastion compte",
+    "items": [
+      "Hôtel : +10 % de pièces au niveau 2 ; tableau de trois missions du jour, payées en matériaux, au niveau 3.",
+      "Bibliothèque : Mots du jour au niveau 2 (dix mots, d'abord ceux que tu rates) ; recettes exotiques au niveau 3, avec les métiers.",
+      "Auberge : repos au niveau 2 (ton absence remplit une réserve, en bleu sur la barre d'XP, qui double l'XP gagnée jusqu'à 1,5 niveau) ; rumeur du jour au niveau 3, un jeton de bataille à la clé.",
+      "Salle des trophées : +1 % d'XP par boss vaincu (20 % au plus) au niveau 2 ; Bastion légendaire au niveau 3, recrues et promotions 25 % moins chères.",
+      "Écurie : une monture de plus au niveau 2.",
+      "Forge et Jardin d'herbes : indisponibles en attendant les métiers.",
+      "Chaque bâtiment affiche ce que donne chacun de ses niveaux."
+    ]
+  },
+  {
     "v": "0.28.1", "date": "2026-12-09", "title": "Capacités plus claires",
     "items": [
       "Engloutir et Totem de soins : on parle de la barre de vie du boss qui remonte d'un cran (une bonne réponse de plus à donner), et non de « points de vie »."

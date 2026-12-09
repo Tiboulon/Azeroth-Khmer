@@ -100,9 +100,15 @@ export function rewardXP(u, kind, c) {
 }
 export const starMult = st => [0, .7, .85, 1][st] || 0;
 
+// Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
+export function xpGain(c, n) {
+  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), base = n + int + trophy;
+  const rest = bLevel(c, 'inn') >= 2 ? Math.min(base, Math.round(c.rested || 0)) : 0;
+  return { n, int, trophy, rest, total: base + rest };
+}
 export function addXP(c, n) {
-  const before = levelOf(c.xp).level;
-  c.xp += Math.round(n * (1 + intBonus(c)));
+  const before = levelOf(c.xp).level, g = xpGain(c, n);
+  c.xp += g.total; if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
   const after = levelOf(c.xp).level;
   return after > before ? after : 0;
 }
@@ -300,12 +306,60 @@ export function giveMats(c, m) {
   return out;
 }
 export const bLevel = (c, id) => c.bastion[id] || 0;
+
+/* ---------- Effets des niveaux de bâtiments ---------- */
+export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
+export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills(c) * .01) : 0;   // +1 % par boss vaincu, 20 % au plus
+export const copperMult = c => bLevel(c, 'hall') >= 2 ? 1.1 : 1;                                       // Hôtel niv. 2 : +10 % de pièces
+export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
+export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
+// Repos (Auberge niv. 2) : 5 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
+export function restTick(c) {
+  const now = Date.now(), last = c.lastSeen || now; c.lastSeen = now;
+  if (bLevel(c, 'inn') < 2) return 0;
+  const lv = levelOf(c.xp); if (lv.level >= MAX_LEVEL) return 0;
+  const cap = Math.round(lv.need * 1.5), before = c.rested || 0;
+  c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .05 * lv.need));
+  return Math.round(c.rested - before);
+}
+// Missions du jour (Hôtel niv. 3) : trois par jour, tirées d'après la date
+export const MISSIONS = [
+  { id: 'listen', txt: "Réussir 10 questions d'écoute", n: 10, ev: 'ok', types: ['l', 'dlg'], gift: { scroll: 2 } },
+  { id: 'write', txt: 'Réussir 6 questions à écrire ou à remettre en ordre', n: 6, ev: 'ok', types: ['d', 't', 'o', 'w'], gift: { iron: 2 } },
+  { id: 'many', txt: 'Donner 30 bonnes réponses', n: 30, ev: 'ok', gift: { wood: 4 } },
+  { id: 'quests', txt: 'Terminer 2 quêtes', n: 2, ev: 'quest', gift: { wood: 3, scroll: 1 } },
+  { id: 'fight', txt: 'Vaincre un élite ou un boss', n: 1, ev: 'kill', gift: { stone: 2, iron: 1 } },
+  { id: 'review', txt: 'Faire une révision', n: 1, ev: 'review', gift: { scroll: 2 } },
+  { id: 'combo', txt: 'Enchaîner 8 bonnes réponses', n: 8, ev: 'combo', gift: { stone: 3 } },
+  { id: 'gram', txt: 'Réussir 2 vérifications de grammaire', n: 2, ev: 'gram', gift: { scroll: 1, stone: 1 } },
+];
+export function dailyOf(c) {
+  const day = new Date().toDateString();
+  if (!c.daily || c.daily.day !== day) {
+    // tirage déterministe (même missions toute la journée) ; Math.imul évite la perte de précision des grands produits
+    let h = 2166136261; for (const ch of day + c.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const ids = MISSIONS.map(m => m.id), picks = [];
+    for (let i = 0; picks.length < 3 && i < 200; i++) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; const id = ids[h % ids.length]; if (!picks.includes(id)) picks.push(id); }
+    ids.forEach(id => { if (picks.length < 3 && !picks.includes(id)) picks.push(id); });
+    c.daily = { day, picks, prog: {}, claimed: {}, words: 0, rumor: 0 };
+  }
+  return c.daily;
+}
+export function mission(c, ev, info = {}) {
+  if (bLevel(c, 'hall') < 3) return;
+  const d = dailyOf(c);
+  d.picks.forEach(id => {
+    const m = MISSIONS.find(x => x.id === id); if (m.ev !== ev || (m.types && !m.types.includes(info.t))) return;
+    d.prog[id] = ev === 'combo' ? Math.max(d.prog[id] || 0, info.combo || 0) : (d.prog[id] || 0) + 1;
+  });
+}
+export const missionsReady = c => bLevel(c, 'hall') >= 3 && dailyOf(c).picks.some(id => !c.daily.claimed[id] && (c.daily.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n);
 export const bastionLevel = c => Object.values(c.bastion).reduce((a, v) => a + v, 0);
-export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return t; }
+export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return legendary(c) ? `${t} légendaire` : t; }
 // S'ouvre au niveau 10 avec le Goulet ; un Bastion déjà commencé reste ouvert
 export const bastionOpen = c => !!D.bastion && (levelOf(c.xp).level >= D.bastion.unlockLevel || bastionLevel(c) > 0);
 // Bâtiment disponible à la construction : son niveau est atteint (un bâtiment déjà construit reste toujours accessible)
-export const bUnlocked = (c, b) => !b.lvl || levelOf(c.xp).level >= b.lvl || bLevel(c, b.id) > 0;
+export const bUnlocked = (c, b) => !b.closed && (!b.lvl || levelOf(c.xp).level >= b.lvl || bLevel(c, b.id) > 0);
 // L'Hôtel et la Caserne sont offerts à l'ouverture du Bastion, pour recruter son escouade avant le premier Goulet
 export function grantFree(c) {
   if (!D.bastion?.free || levelOf(c.xp).level < D.bastion.unlockLevel) return false;
@@ -371,7 +425,7 @@ export function recruitTalents(r) {
   const { S } = recruitInfo(r), fx = D.recruits.talentFx[S.role];
   return S.talents.map(([name, desc], i) => ({ name, desc, fx: fx[i], on: r.q >= 3 + i }));
 }
-export function promoteCost(c, r) { const p = D.recruits.promote[r.q + 1]; return p || null; }
+export function promoteCost(c, r) { const p = D.recruits.promote[r.q + 1]; return p ? { ...p, copper: Math.round(p.copper * recruitDiscount(c)) } : null; }
 export function canPromote(c, r) {
   const p = promoteCost(c, r); if (!p) return false;
   return c.insignia >= p.insignia && c.copper >= p.copper && (!p.lvl || levelOf(c.xp).level >= p.lvl);
