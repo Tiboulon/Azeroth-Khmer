@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.30.1 — Questions ratées : plus de doublon
+*9 décembre 2026*
+
+- Contre un boss, une question ratée puis réussie lors de son retour ne revient plus une deuxième fois : ce sont bien les questions encore ratées qui reviennent.
+
 ## 0.30.0 — Des boss mieux armés : 339 nouvelles questions
 *9 décembre 2026*
 

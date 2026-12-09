@@ -1507,6 +1507,7 @@ function runSession(cfg) {
     let crit = false;
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
+      R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
       if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (combat && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(regenPV(c) * healK())); if (g > 0) { R.hp += g; later(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }

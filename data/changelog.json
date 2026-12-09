@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.30.1", "date": "2026-12-09", "title": "Questions ratées : plus de doublon",
+    "items": [
+      "Contre un boss, une question ratée puis réussie lors de son retour ne revient plus une deuxième fois : ce sont bien les questions encore ratées qui reviennent."
+    ]
+  },
+  {
     "v": "0.30.0", "date": "2026-12-09", "title": "Des boss mieux armés : 339 nouvelles questions",
     "items": [
       "Chaque quête de A1-1 à A1-9 reçoit 7 à 9 nouvelles questions d'examen, sur les mêmes thèmes mais avec des phrases jamais vues : 339 en tout.",
