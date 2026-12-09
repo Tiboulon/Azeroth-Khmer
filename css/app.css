@@ -253,7 +253,7 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 .sdot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
 .sdot.a{background:var(--sa)}.sdot.o{background:var(--so)}
 .abc-bg{position:fixed;inset:0;background:#000b;z-index:75;display:flex;align-items:flex-end;justify-content:center}
-.abc{--fc:#6b4f1f;background:var(--panel);border:1px solid var(--gold);border-bottom:0;border-radius:16px 16px 0 0;width:100%;max-width:560px;max-height:94vh;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));animation:abup .22s ease-out}
+.abc{--fc:#6b4f1f;background:var(--panel);border:1px solid var(--gold);border-bottom:0;border-radius:16px 16px 0 0;width:100%;max-width:560px;max-height:94vh;max-height:calc(100dvh - env(safe-area-inset-top) - 14px);display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));animation:abup .22s ease-out}
 @keyframes abup{from{transform:translateY(40px);opacity:0}}
 .abc .seg{margin-bottom:6px}
 .abhead{margin-bottom:6px;gap:8px}

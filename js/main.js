@@ -33,12 +33,20 @@ async function boot() {
   loadLocal(); S.chars.forEach(migrate); saveLocal();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   // Feuilles du bas (grimoire, alphabet, équipement) : on fige la page derrière, sinon iOS la fait défiler à la place de la feuille
-  let lockY = null;
+  // (sans passer le body en position fixe : sur iPhone, ça décalait la feuille sous la barre d'état)
+  let locked = false;
   new MutationObserver(() => {
     const open = !!document.querySelector('body > .abc-bg');
-    if (open && lockY === null) { lockY = scrollY; Object.assign(document.body.style, { position: 'fixed', top: `-${lockY}px`, left: '0', right: '0' }); }
-    else if (!open && lockY !== null) { Object.assign(document.body.style, { position: '', top: '', left: '', right: '' }); scrollTo(0, lockY); lockY = null; }
+    if (open === locked) return;
+    locked = open;
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
   }).observe(document.body, { childList: true });
+  // un glissé hors de la zone qui défile ne doit rien faire défiler derrière
+  document.addEventListener('touchmove', e => {
+    if (!locked) return;
+    const sc = e.target.closest?.('.abbody');
+    if (!sc || sc.scrollHeight <= sc.clientHeight) e.preventDefault();
+  }, { passive: false });
   if (me()) { restTick(me()); saveLocal(); }
   document.addEventListener('visibilitychange', () => { const c = me(); if (!c) return; restTick(c); saveLocal(); });
   me() ? hub() : select();
