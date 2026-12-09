@@ -1275,6 +1275,9 @@ function runSession(cfg) {
     if (mid === 'plague') return ' · 🤢 soins ÷ 2';
     if (mid === 'bubble' && R.bubble > 0) return ` · 🔮 bulle : ${M.hits - R.bubble} / ${M.hits}`;
     if (mid === 'nova' && M.rez) return R.rezzed ? ' · ✨ Mograine est relevé' : ' · ✨ Whitemane veille';
+    if (mid === 'crush' && R.hpMax < maxHP(c)) return ` · 🔨 PV max −${maxHP(c) - R.hpMax}`;
+    if (mid === 'cleaver') return ` · 🔪 prochaine erreur : −${sc(M.base + M.step * (R.cleave || 0))}`;
+    if (mid === 'taunt' && R.taunt) return ' · 😤 Targorr ricane : ta prochaine réponse ne le blessera pas';
     return '';
   };
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
@@ -1284,7 +1287,8 @@ function runSession(cfg) {
     if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div>${cfg.mode === 'script' ? '<button class="btn ghost small abchud" data-abc aria-label="Alphabet"><span class="km">ក ខ</span></button>' : ''}<div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
     const ab = k.ability;
     let abBtn = '';
-    if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    if (mid === 'silence') abBtn = `<span class="small muted">🔇 Pouvoir réduit au silence</span>`;
+    else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
     else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${icon('energy', { frame: false, size: 16, color: k.color })} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
     else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
     else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
@@ -1301,9 +1305,10 @@ function runSession(cfg) {
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
+      if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; later(() => floatText('🌿 Le totem soigne Aggem +1'), 50); }
       if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); later(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
-    R.flag = mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
+    R.flag = mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
     R.qt = Date.now();
     R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
@@ -1314,6 +1319,11 @@ function runSession(cfg) {
     const ex = $('#ex');
     if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${M.dmg} PV</div>`); }
     if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${M.bomb.dmg} PV si tu te trompes</div>`); }
+    if (R.flag === 'shell') { ex.classList.add('shell'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🐢 Carapace ! Une bonne réponse ne le blesse pas, une erreur te coûte quand même.</div>`); }
+    const choices = !['d', 't'].includes(it.t);
+    if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
+    if (mid === 'paralyze' && R.para) { R.para = false; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
+    if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after; later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
     if (mid === 'net') {
       let taps = M.taps; ex.style.position = 'relative';
@@ -1375,6 +1385,7 @@ function runSession(cfg) {
   }
 
   function useAbility() {
+    if (mid === 'silence') return;
     const ab = k.ability;
     if (ab.id === 'heroic' && R.rage >= 100) { if (R.api.elim(2)) { R.rage = 0; floatText('Frappe héroïque !'); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
     else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
@@ -1395,7 +1406,7 @@ function runSession(cfg) {
   function answer(ok, info) {
     stopAll();
     if (R.dead) return;
-    $('#ex')?.classList.remove('faded', 'rooted', 'frozen');
+    $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
     // Assaut du boss : toutes les `ev` questions il frappe, sauf si tu as répondu juste ET vite à chacune
@@ -1410,6 +1421,7 @@ function runSession(cfg) {
         R.fast = true;
       }
     }
+    if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1)) { hurt(M.dmg, true); later(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? end(true) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
@@ -1424,7 +1436,12 @@ function runSession(cfg) {
         crit = Math.random() < critChance(c) && R.bossHP > 1;
         const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
         R.noHit = false;
-        if (mid === 'bubble' && R.bubble > 0) {
+        if (mid === 'cleaver') R.cleave = (R.cleave || 0) + 1;
+        if (R.flag === 'shell' || (mid === 'taunt' && R.taunt)) {
+          // la carapace (ou le ricanement de Targorr) encaisse le coup
+          R.noHit = true; crit = false; const tw = R.flag === 'shell' ? '🐢 Ça rebondit sur la carapace' : '😤 Targorr encaisse en ricanant'; R.taunt = false;
+          setTimeout(() => floatText(tw), 120);
+        } else if (mid === 'bubble' && R.bubble > 0) {
           // la bulle encaisse le coup ; elle éclate après M.hits bonnes réponses d'affilée
           R.bubble--; R.noHit = true; crit = false;
           setTimeout(() => floatText(R.bubble ? '🔮 La bulle se fissure' : '🔮 Bulle crevée !'), 120);
@@ -1449,6 +1466,11 @@ function runSession(cfg) {
         if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
         if (mid === 'frenzy') { dmg = 20 + M.step * (R.errs - 1); tag = '🐺'; }
         if (mid === 'stackpoison') { R.stacks++; tag = '🐍'; }
+        if (mid === 'cleaver') { dmg = M.base + M.step * (R.cleave || 0); R.cleave = 0; tag = '🔪'; }
+        if (mid === 'crush') { const floor = Math.round(maxHP(c) * .5); R.hpMax = Math.max(floor, R.hpMax - sc(M.n)); R.hp = Math.min(R.hp, R.hpMax); tag = '🔨 Écrasé'; }
+        if (mid === 'devour' && R.bossHP < R.bossMax) { R.bossHP++; tag = '🟢 La flaque t\'engloutit, +1 PV pour elle'; }
+        if (mid === 'taunt') R.taunt = true;
+        if (mid === 'paralyze') R.para = true;
         if (R.flag === 'molten') { dmg = M.dmg; tag = '🔥'; }
         if (R.flag === 'bomb') { dmg = M.bomb.dmg; tag = '💣'; }
         if (mid === 'nova' && M.critEvery && R.errs % M.critEvery === 0) { dmg *= 3; tag = '🗡️ Critique !'; }

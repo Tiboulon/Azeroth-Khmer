@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.28.0 — Une capacité pour chaque premier boss
+*9 décembre 2026*
+
+- Les 11 premiers boss de donjon (épreuve Lexique) ont maintenant leur capacité signature : Grognement assourdissant (Lorgnesilex), Ricanement (Targorr), Brume du Croc (Anacondra), Rhahk'Zor écrase !, Totem de soins (Aggem), Interrogatoire (Vishas), Engloutir (Retombée visqueuse), Carapace (Ghamoo-ra), Hachoir (Tranchegriffe), Venin paralysant (Tuten'kash), Lâchez les chiens ! (Loksey).
+- Les 44 boss des donjons ont tous une capacité propre.
+
 ## 0.27.2 — Lexique à deviner, dans le bon ordre
 *9 décembre 2026*
 

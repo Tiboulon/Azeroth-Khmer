@@ -14,7 +14,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "silence", "name": "Grognement assourdissant", "desc": "Le chef trogg hurle si fort que ton pouvoir de classe reste muet pendant tout le combat."},
     "loot": [
      "trogg_scepter",
      "bone_knuckles",
@@ -113,7 +113,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "taunt", "name": "Ricanement", "desc": "Après chacune de tes erreurs, Targorr ricane : ta bonne réponse suivante ne le blesse pas."},
     "loot": [
      "blackrock_harness",
      "executioner_mantle",
@@ -214,7 +214,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "fog", "name": "Brume du Croc", "sec": 3, "desc": "Les réponses restent dans la brume pendant 3 secondes : cherche le mot dans ta tête avant de le voir."},
     "loot": [
      "belt_of_the_fang",
      "serpents_shoulders",
@@ -315,7 +315,7 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "crush", "name": "Rhahk'Zor écrase !", "n": 10, "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat."},
     "loot": [
      "rockslicer",
      "rhahkzors_hammer",
@@ -418,7 +418,7 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "totem", "name": "Totem de soins", "every": 3, "desc": "Toutes les 3 questions, le totem soigne Aggem d'un point… sauf si tes 3 dernières réponses étaient justes."},
     "loot": [
      "thornspike",
      "death_prophet_spine",
@@ -518,7 +518,7 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "slowpain", "name": "Interrogatoire", "sec": 8, "dmg": 8, "desc": "Vishas déteste attendre : une réponse donnée après 8 secondes (16 pour écrire) te coûte 8 PV, même juste."},
     "loot": [
      "smgy_7682",
      "smgy_7683",
@@ -618,7 +618,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "devour", "name": "Engloutir", "desc": "Chaque erreur nourrit la flaque : elle regagne un point de vie."},
     "loot": [
      "gnomer_9452",
      "gnomer_9453",
@@ -725,7 +725,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "shell", "name": "Carapace", "every": 4, "desc": "Toutes les 4 questions, Ghamoo-ra rentre dans sa carapace : une bonne réponse ne la blesse pas, une erreur te coûte quand même."},
     "loot": [
      "bfd_6907",
      "bfd_6908",
@@ -828,7 +828,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "cleaver", "name": "Hachoir", "base": 14, "step": 5, "desc": "Plus ta série de bonnes réponses est longue, plus le hachoir frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série."},
     "loot": [
      "sfk_1292",
      "sfk_6226",
@@ -929,7 +929,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "paralyze", "name": "Venin paralysant", "sec": 3, "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes."},
     "loot": [
      "rfd_10776",
      "rfd_10775",
@@ -1034,7 +1034,7 @@
      "q4"
     ],
     "n": 8,
-    "mechanic": null,
+    "mechanic": {"id": "hounds", "name": "Lâchez les chiens !", "after": 6, "step": 2, "dmg": 3, "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes."},
     "loot": [
      "sm_7756",
      "sm_7710",

@@ -434,3 +434,7 @@ body.hit::after{animation:hitflash .45s ease-out}
 .gpill .km{font-size:1.05em;line-height:1.4;color:var(--gold)}
 .gpill.off{border-color:var(--line);background:none;color:var(--muted);cursor:default;font-size:.8rem}
 .foot .gramchip{margin-top:8px}
+/* capacités des premiers boss */
+#ex.fogged .opts,#ex.fogged .pairs,#ex.fogged [data-bank]{opacity:0;pointer-events:none;filter:none}
+#ex .opts,#ex .pairs,#ex [data-bank]{transition:opacity .5s}
+#ex.shell .ex{box-shadow:0 0 0 2px #5fa36a inset}
