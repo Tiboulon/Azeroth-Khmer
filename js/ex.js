@@ -3,7 +3,7 @@ import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, speakSeq, 
 import { icon } from './icons.js';
 
 const KINDS = {
-  card: 'Découverte',
+  card: 'Découverte', gram: 'Point de grammaire',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
   p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
   s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe'
@@ -56,7 +56,7 @@ function bigBlock(it) {
   if (!it.big) return it.qsay ? `<div class="center">${playBtn(it.qsay)}</div>` : '';
   return `<div class="bigq"><div class="big-letter km">${esc(it.big)}</div>${it.bigTr ? `<div class="tr big">${esc(it.bigTr)}</div>` : ''}${it.qsay ? playBtn(it.qsay) : ''}</div>`;
 }
-function wireSay(el) {
+export function wireSay(el) {
   $$('[data-say]', el).forEach(b => b.addEventListener('click', () => {
     const ok = speak(b.dataset.say, { voice: b.dataset.voice, slow: b.dataset.slow === '1' });
     if (!ok) b.closest('.ex')?.querySelector('.noaudio')?.classList.remove('hidden');
@@ -241,6 +241,14 @@ const renderers = {
     $('[data-gotit]', el).onclick = () => ctx.done(true, { silent: true, skipped: true });
   },
 
+  // Point de grammaire (non noté) : la fiche, puis sa question de vérification juste après
+  gram(el, it, ctx) {
+    el.innerHTML = `<div class="ex">${gramCardHTML(it.g, ctx)}<div class="row" style="gap:8px;margin-top:14px"><button class="btn ghost grow" data-known>Je connais déjà</button><button class="btn grow" data-gotit>J'ai compris</button></div></div>`;
+    wireSay(el);
+    $('[data-gotit]', el).onclick = () => ctx.done(true, { silent: true });
+    $('[data-known]', el).onclick = () => ctx.done(true, { silent: true, skipNext: !!it.withCheck });
+  },
+
   // Assemblage de syllabe (zone d'écriture)
   sy(el, it, ctx, api, head) {
     const parts = shuffle([...it.parts.map((p, k) => ({ v: p, k })), ...(it.extra || []).map((p, k) => ({ v: p, k: 100 + k }))]);
@@ -256,3 +264,32 @@ const renderers = {
   }
 };
 ['g', 'l', 'num', 'dlg'].forEach(k => renderers[k] = renderers.c);
+
+/* ---------- Fiches de grammaire (data/grammar.json) ---------- */
+const KM_RUN = /[◌ក-៿​]+/g;
+// Texte français où les mots khmers deviennent des boutons à écouter (quand le son existe)
+export function kmProse(s, plain) {
+  return esc(s).replace(KM_RUN, m => !plain && hasAudio(m) ? `<button class="gkw km" data-say="${m}">${m}</button>` : `<span class="km">${m}</span>`);
+}
+// Met en or les mots grammaticaux de la fiche dans un exemple
+function hlKm(km, marks) {
+  let h = esc(km);
+  [...(marks || [])].sort((a, b) => b.length - a.length).forEach(m => { h = h.split(m).join(`\u0001${m}\u0002`); });
+  return h.replace(/\u0001/g, '<b class="gm">').replace(/\u0002/g, '</b>');
+}
+function gramTok(t) {
+  if (Array.isArray(t)) return `<span class="galt">${t.map(gramTok).join('<span class="gor">ou</span>')}</span>`;
+  if (/^\[.*\]$/.test(t)) return `<span class="gslot">${esc(t.slice(1, -1))}</span>`;
+  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}><span class="km">${esc(t)}</span>${translit(t) ? `<span class="tr">${esc(translit(t))}</span>` : ''}</button>`;
+  return `<span class="gtxt">${esc(t)}</span>`;
+}
+export function gramCardHTML(g, ctx, theme) {
+  const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow"><div class="km">${hlKm(km, g.marks)}</div>${ctx?.translit && translit(km) ? `<div class="tr">${esc(translit(km))}</div>` : ''}<div class="small muted">${esc(fr)}</div></div></div>`).join('');
+  return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} Point de grammaire${theme ? ` · ${esc(theme)}` : ''}</div>
+    <h3 class="gtitle">${kmProse(g.title)}</h3>
+    <p class="grule">${kmProse(g.rule)}</p>
+    ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(gramTok).join('<span class="gplus">+</span>')}</div></div>`).join('')}
+    <div class="gex">${ex}</div>
+    ${g.trap ? `<div class="gnote trap"><b>Piège</b> ${kmProse(g.trap)}</div>` : ''}
+    ${g.tip ? `<div class="gnote tip"><b>Astuce</b> ${kmProse(g.tip)}</div>` : ''}</div>`;
+}

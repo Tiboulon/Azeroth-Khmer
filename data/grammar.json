@@ -1,0 +1,103 @@
+{
+  "_doc": "Points de grammaire. Une fiche s'affiche au début de sa quête (après les paires de vocabulaire), suivie de sa question de vérification, puis se range dans le Grimoire. formulas : blocs entre crochets = case à remplir ; mot khmer = mot grammatical (en or, à écouter) ; liste = alternatives. marks : mots qui relient une question ratée à la fiche (rappel après une erreur).",
+  "themes": [
+    ["ordre", "L'ordre des mots"],
+    ["questions", "Questions et réponses"],
+    ["neg", "La négation"],
+    ["temps", "Temps et aspect"],
+    ["verbes", "Verbes à connaître"],
+    ["classif", "Les classificateurs"],
+    ["comp", "Comparer"],
+    ["polit", "Politesse et registres"],
+    ["nombres", "Les nombres"]
+  ],
+  "points": [
+    {
+      "id": "a1-05-porter", "unit": "a1-05", "quest": "q1", "theme": "verbes",
+      "title": "Deux verbes pour « porter »",
+      "rule": "Pour un vêtement, le verbe dépend de la façon de l'enfiler : ស្លៀក pour ce qui passe par les jambes (pantalon, jupe, short), ពាក់ pour tout le reste : haut, chapeau, chaussures, lunettes.",
+      "formulas": [
+        { "cap": "par les jambes", "b": ["[Qui]", "ស្លៀក", "[pantalon, jupe…]"] },
+        { "cap": "tout le reste", "b": ["[Qui]", "ពាក់", "[haut, chapeau, chaussures…]"] }
+      ],
+      "ex": [
+        ["នាងស្លៀកសំពត់", "Elle porte une jupe."],
+        ["ខ្ញុំពាក់មួក", "Je porte un chapeau."],
+        ["គាត់ពាក់វ៉ែនតា ហើយស្លៀកខោខ្លី", "Il porte des lunettes et un short."]
+      ],
+      "trap": "Pas d'article ni de pluriel : ស្បែកជើង, c'est « une chaussure » comme « des chaussures ». Le contexte décide.",
+      "tip": "« S'habiller » réunit les deux verbes : ស្លៀកពាក់.",
+      "check": { "t": "g", "q": "ខ្ញុំ___វ៉ែនតា", "fr": "Je porte des lunettes.", "opts": ["ពាក់", "ស្លៀក", "ញ៉ាំ"], "a": "ពាក់" },
+      "marks": ["ស្លៀក", "ពាក់"]
+    },
+    {
+      "id": "a1-05-adj", "unit": "a1-05", "quest": "q2", "theme": "ordre",
+      "title": "L'adjectif se place après le nom",
+      "rule": "En khmer, ce qui décrit vient toujours après ce qui est décrit : d'abord le nom, puis l'adjectif. Pour une couleur, on glisse souvent ពណ៌ (« couleur ») entre les deux.",
+      "formulas": [
+        { "cap": "une couleur", "b": ["[Nom]", "ពណ៌", "[Couleur]"] },
+        { "cap": "un autre adjectif", "b": ["[Nom]", "[Adjectif]"] }
+      ],
+      "ex": [
+        ["ខោពណ៌ខ្មៅ", "un pantalon noir"],
+        ["អាវពណ៌ក្រហម", "un haut rouge"],
+        ["ខ្ញុំពាក់មួកចាស់", "Je porte un vieux chapeau."]
+      ],
+      "trap": "Même les adjectifs qui passent devant le nom en français vont après : « un petit chapeau », c'est មួកតូច ; « un vieux chapeau », មួកចាស់.",
+      "check": { "t": "c", "q": "« des chaussures neuves »", "opts": ["ស្បែកជើងថ្មី", "ថ្មីស្បែកជើង", "ស្បែកជើងចាស់"], "a": "ស្បែកជើងថ្មី" },
+      "marks": ["ពណ៌"]
+    },
+    {
+      "id": "a1-05-demo", "unit": "a1-05", "quest": "q3", "theme": "ordre",
+      "title": "Ce…-ci, ce…-là : នេះ et នោះ",
+      "rule": "នេះ (« ce…-ci ») et នោះ (« ce…-là ») se placent eux aussi après le nom. Sans nom, on dit មួយនេះ, « celui-ci » (mot à mot « un ceci »). Pour « trop », ពេក vient après l'adjectif.",
+      "formulas": [
+        { "cap": "ce…-ci, ce…-là", "b": ["[Nom]", ["នេះ", "នោះ"]] },
+        { "cap": "ce … est trop …", "b": ["[Nom]", "នេះ", "[Adjectif]", "ពេក"] }
+      ],
+      "ex": [
+        ["ខ្ញុំយកមួយនោះ", "Je prends celui-là."],
+        ["អាវនោះថ្លៃ អាវនេះថោក", "Ce haut-là est cher, celui-ci est bon marché."],
+        ["ស្បែកជើងនេះតូចពេក", "Ces chaussures sont trop petites."]
+      ],
+      "trap": "Pas de verbe « être » devant un adjectif : អាវនេះស្អាត, c'est directement « ce haut (est) beau ».",
+      "tip": "Tu connais déjà ថ្ងៃនេះ, « aujourd'hui » : mot à mot « ce jour-ci ».",
+      "check": { "t": "c", "q": "« Ce pantalon-là est trop grand. »", "opts": ["ខោនោះធំពេក", "នោះខោធំពេក", "ខោនេះធំពេក"], "a": "ខោនោះធំពេក" },
+      "marks": ["នោះ", "មួយនេះ", "ពេក"]
+    },
+    {
+      "id": "a1-05-futur", "unit": "a1-05", "quest": "q4", "theme": "temps",
+      "title": "Le futur avec នឹង",
+      "rule": "Pour dire ce qui va se passer, place នឹង juste avant le verbe. Le verbe, lui, ne change jamais : il n'y a pas de conjugaison en khmer. Le moment (ស្អែក, « demain ») se met en tête de phrase.",
+      "formulas": [
+        { "b": ["[Quand]", "[Qui]", "នឹង", "[Verbe]"] }
+      ],
+      "ex": [
+        ["ស្អែកនឹងភ្លៀង", "Demain, il va pleuvoir."],
+        ["ស្អែក ខ្ញុំនឹងទិញអាវរងារ", "Demain, je vais acheter un pull."],
+        ["ស្អែកនឹងត្រជាក់ ហើយមានខ្យល់", "Demain, il fera froid et il y aura du vent."]
+      ],
+      "trap": "និង (« et ») se prononce exactement comme នឹង, mais s'écrit avec la voyelle ិ au lieu de ឹ. Écoute-les : នឹង · និង. Seul le sens les distingue : ខោនិងអាវ, « un pantalon et un haut ».",
+      "tip": "Pour la météo, pas de sujet : ភ្លៀង, « il pleut » ; ក្ដៅ, « il fait chaud ».",
+      "check": { "t": "g", "q": "ស្អែក___ក្ដៅ", "fr": "Demain, il fera chaud.", "opts": ["នឹង", "និង", "បាន"], "a": "នឹង" },
+      "marks": ["នឹង"]
+    },
+    {
+      "id": "a1-05-pourquoi", "unit": "a1-05", "quest": "q5", "theme": "questions",
+      "title": "Pourquoi ? Parce que… : ហេតុអ្វី et ព្រោះ",
+      "rule": "ហេតុអ្វី (« pourquoi ») ouvre la question. Dans la réponse, ព្រោះ (« parce que ») introduit la cause, comme en français. ព្រោះ peut aussi répondre seul.",
+      "formulas": [
+        { "cap": "la question", "b": ["ហេតុអ្វី", "[phrase]", "?"] },
+        { "cap": "la réponse", "b": ["[phrase]", "ព្រោះ", "[cause]"] }
+      ],
+      "ex": [
+        ["ហេតុអ្វីបងពាក់អាវរងារ?", "Pourquoi tu portes un pull ?"],
+        ["ព្រោះត្រជាក់ណាស់", "Parce qu'il fait très froid."],
+        ["ខ្ញុំនឹងនៅផ្ទះ ព្រោះភ្លៀង", "Je vais rester à la maison parce qu'il pleut."]
+      ],
+      "trap": "Les autres mots interrogatifs restent à la place de la réponse, en fin de phrase : បងរកអីដែរ?, « tu cherches quoi ? ». ហេតុអ្វី, lui, se met en tête.",
+      "check": { "t": "g", "q": "ខ្ញុំពាក់អាវរងារ ___ត្រជាក់ណាស់", "fr": "Je porte un pull parce qu'il fait très froid.", "opts": ["ព្រោះ", "ហេតុអ្វី", "និង"], "a": "ព្រោះ" },
+      "marks": ["ព្រោះ", "ហេតុអ្វី"]
+    }
+  ]
+}

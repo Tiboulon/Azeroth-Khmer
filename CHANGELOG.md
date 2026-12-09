@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.25.0 — Points de grammaire (pilote : A1-5)
+*9 décembre 2026*
+
+- Une fiche de grammaire au début des quêtes qui introduisent une structure : la règle, une formule en blocs pour voir l'ordre des mots, des exemples à écouter, un piège à éviter, puis une question de vérification. « Je connais déjà » permet de passer.
+- Le Grimoire de grammaire range les fiches par thème (carte, page de l'unité, Bibliothèque du Bastion).
+- Avant un élite ou un boss, « Réviser la grammaire » montre les fiches des quêtes sur lesquelles il interroge.
+- Après une erreur, un rappel renvoie à la fiche concernée.
+- Pilote sur l'A1-5 « C'est tendance ! » : porter (ស្លៀក / ពាក់), l'adjectif après le nom, នេះ / នោះ, le futur avec នឹង (≠ និង), pourquoi / parce que.
+
 ## 0.24.1 — Plus fluide
 *9 décembre 2026*
 

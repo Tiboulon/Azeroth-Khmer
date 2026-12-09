@@ -8,14 +8,33 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
-    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []),
+    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar });
   units.forEach(u => D.unitById[u.id] = u);
+}
+
+/* ---------- Points de grammaire ---------- */
+export const gramPts = () => D.grammar?.points || [];
+export const gramOfQuest = (u, q) => gramPts().filter(p => p.unit === u.id && p.quest === q.id);
+export const gramOfUnit = u => gramPts().filter(p => p.unit === u.id);
+// débloquée en acceptant la quête (ou si la quête était déjà faite avant l'arrivée des fiches)
+export const gramGot = (c, p) => !!c.gram?.[p.id] || !!c.stars?.[`${p.unit}.${p.quest}`];
+export const gramTheme = id => (D.grammar?.themes || []).find(t => t[0] === id)?.[1] || '';
+// Fiches débloquées sur lesquelles portent des quêtes (révision avant un élite ou un boss)
+export const gramForPool = (c, u, pool) => gramPts().filter(p => p.unit === u.id && (pool || []).includes(p.quest) && gramGot(c, p));
+// Fiche à rappeler après une erreur : la question doit contenir un de ses mots repères
+export function gramForItem(c, it) {
+  if (!it?.key) return null;
+  const [uid, qid] = it.key.split('.');
+  const txt = JSON.stringify([it.q, it.a, it.fix, it.words, it.say, it.line, it.opts]);
+  const has = p => (p.marks || []).some(m => txt.includes(m));
+  const ok = gramPts().filter(p => gramGot(c, p) && p.unit <= uid && has(p));
+  return ok.find(p => p.unit === uid && p.quest === qid) || ok.find(p => p.unit === uid) || ok[ok.length - 1] || null;
 }
 
 /* ---------- Stockage local ---------- */

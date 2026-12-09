@@ -40,6 +40,7 @@ index.html, css/, js/       moteur (aucune compilation, modifiable à la main)
 data/units/a1-XX.json       une unité = lexique, quêtes, élite, donjon
 data/wow/                   classes, objets, donjons
 data/script.json            zone d'écriture (exercices générés)
+data/grammar.json           points de grammaire (fiches du grimoire, une par quête qui introduit une structure)
 data/translit.json          translittération (option désactivée par défaut)
 audio/                      fichiers MP3 générés et leur manifeste
 tools/gen_audio.py          génération de l'audio

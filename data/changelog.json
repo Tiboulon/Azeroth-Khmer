@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.25.0", "date": "2026-12-09", "title": "Points de grammaire (pilote : A1-5)",
+    "items": [
+      "Une fiche de grammaire au début des quêtes qui introduisent une structure : la règle, une formule en blocs pour voir l'ordre des mots, des exemples à écouter, un piège à éviter, puis une question de vérification. « Je connais déjà » permet de passer.",
+      "Le Grimoire de grammaire range les fiches par thème (carte, page de l'unité, Bibliothèque du Bastion).",
+      "Avant un élite ou un boss, « Réviser la grammaire » montre les fiches des quêtes sur lesquelles il interroge.",
+      "Après une erreur, un rappel renvoie à la fiche concernée.",
+      "Pilote sur l'A1-5 « C'est tendance ! » : porter (ស្លៀក / ពាក់), l'adjectif après le nom, នេះ / នោះ, le futur avec នឹង (≠ និង), pourquoi / parce que."
+    ]
+  },
+  {
     "v": "0.24.1", "date": "2026-12-09", "title": "Plus fluide",
     "items": [
       "La brume des Cavernes des Lamentations, du Cimetière du Monastère écarlate et du Donjon d'Ombrecroc ne fait plus ramer les combats : même rendu, sans flou recalculé à chaque image.",

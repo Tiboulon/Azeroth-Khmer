@@ -1,8 +1,8 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
-import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
+import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -250,6 +250,7 @@ function mapView(c) {
     h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point${errs > 1 ? 's' : ''} à retravailler</div>${tokOk ? `<div class="small" style="color:${got ? 'var(--muted)' : 'var(--gold)'}">${icon('token', { frame: false, size: 14, color: got ? 'var(--muted)' : '#ffd24a' })} ${got ? 'Jeton du jour déjà gagné' : '3 ★ = +1 jeton de bataille aujourd\'hui'}</div>` : ''}</div></button>`;
   }
   if (!c.scriptSkip || scriptDone) h += `<div class="splitrow" style="margin-top:8px"><button class="card grow" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>${abcButton(c)}</div>`;
+  if (gramPts().some(g => gramGot(c, g))) { const G = gramPts(), n = G.filter(g => gramGot(c, g)).length; h += `<button class="card" data-grim style="margin-top:8px"><div class="ico">${ico('w_book', { color: '#e0b34a', bg: '#2a2140' })}</div><div class="grow"><b>Grimoire de grammaire</b><div class="small muted">${n}/${G.length} fiches · les règles vues dans les quêtes</div></div></button>`; }
   const unitCard = (u, i) => {
     const open = unitUnlocked(c, i), done = unitDone(c, u);
     const qd = u.quests.filter(q => questDone(c, u, q)).length;
@@ -271,6 +272,7 @@ wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $('[data-review]')?.addEventListener('click', review);
+  $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; const y = scrollY; hub(); scrollTo(0, y); });
   $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
@@ -630,7 +632,7 @@ function featureHTML(c, b) {
   const f = b.feature;
   if (f === 'hall') return `<div class="panel"><h3>Ton Bastion</h3><p>${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</p><p class="small muted">Chaque niveau de bâtiment fait grandir le Bastion.</p></div>`;
   if (f === 'inn') return `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
-  if (f === 'library') return `<div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
+  if (f === 'library') return `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
   if (f === 'trophies') {
     const rows = [];
     D.units.forEach(u => { if (c.kills[`${u.id}.elite`]) rows.push(['elite', fac(c, u.elite.name), u.code]); });
@@ -662,6 +664,7 @@ function wireFeature(c, b) {
     $('[data-showfr]', box).onclick = () => $('[data-fr]', box).classList.remove('hidden');
   };
   if (b.feature === 'library') {
+    $('[data-grim]')?.addEventListener('click', () => openGrimoire(c));
     const words = [];
     D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => words.push([km, fr, u.code])); });
     const draw = q => {
@@ -884,11 +887,13 @@ function unitView(id) {
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
     <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
     <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>${icon('lexicon', { frame: false, size: 18 })} Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
+    ${gramUnitHTML(c, u)}
     <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? ico('done', { color: '#7fd17f' }) : ico('quest', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
     <h3>Élite</h3><button class="card th ${qAll ? '' : 'locked'}" style="--cc:${te.c || '#e05b4b'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: te.c || '#e05b4b', bg: te.bg || '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
     ${dung ? `<h3>Donjon</h3><button class="card th ${eDone ? '' : 'locked'}" style="--cc:${td.c || 'var(--gold)'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { color: td.c, bg: td.bg || '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
   $('[data-lex]').onclick = () => {
     const box = $('[data-lexbox]'); box.classList.toggle('hidden');
     // Phonétique et français se cachent d'un geste pour s'entraîner à deviner ; toucher un mot le révèle
@@ -1030,6 +1035,44 @@ function abcLetter(l) {
   const ci = consInfo(l);
   return { kind: 'c', k: l, tr: ci.tr, ser: ci.ser, say: [l], ci };
 }
+/* ============ Grimoire de grammaire ============ */
+const gramKey = g => `${g.unit}.${g.quest}.g-${g.id}`;
+const gramWhere = g => { const u = D.unitById[g.unit], q = u?.quests.find(x => x.id === g.quest); return `${u ? u.code : ''} · « ${q ? q.title : ''} »`; };
+function gramRow(c, g) {
+  return gramGot(c, g)
+    ? `<button class="card" data-gp="${g.id}"><div class="grow"><b>${kmProse(g.title, true)}</b><div class="small muted">${esc(gramWhere(g))}</div></div></button>`
+    : `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>Fiche à découvrir</b><div class="small muted">${esc(gramWhere(g))}</div></div></div>`;
+}
+function openGrimoire(c, { focus = null, ids = null, title = 'Grimoire de grammaire' } = {}) {
+  return new Promise(done => {
+    const all = gramPts(), list = ids ? all.filter(g => ids.includes(g.id)) : all;
+    let cur = focus;
+    const bg = document.createElement('div'); bg.className = 'abc-bg';
+    const draw = () => {
+      const g = cur && all.find(x => x.id === cur);
+      const body = g
+        ? `${list.length > 1 || !ids ? '<button class="btn ghost small" data-gback>← Toutes les fiches</button>' : ''}${gramCardHTML(g, { translit: c.opts.translit }, gramTheme(g.theme))}<p class="small muted center">Vue dans ${esc(gramWhere(g))}</p>`
+        : (D.grammar?.themes || []).map(([tid, tn]) => { const ps = list.filter(x => x.theme === tid); return ps.length ? `<h4>${esc(tn)}</h4><div class="list">${ps.map(x => gramRow(c, x)).join('')}</div>` : ''; }).join('')
+          + (ids ? '' : '<p class="small muted center">Les fiches se débloquent en acceptant les quêtes. D\'autres unités arrivent.</p>');
+      bg.innerHTML = `<div class="abc grim"><div class="row abhead">${icon('w_book', { frame: false, size: 24, color: 'var(--gold)' })}<b class="grow">${esc(title)}</b><span class="small muted">${list.filter(x => gramGot(c, x)).length}/${list.length}</span><button class="btn ghost small" data-x aria-label="Fermer">✕</button></div><div class="abbody">${body}</div></div>`;
+      wireSay(bg);
+      $$('[data-gp]', bg).forEach(b => b.onclick = () => { cur = b.dataset.gp; draw(); $('.abbody', bg).scrollTop = 0; });
+      $('[data-gback]', bg)?.addEventListener('click', () => { cur = null; draw(); });
+      $('[data-x]', bg).onclick = () => { bg.remove(); done(); };
+    };
+    bg.addEventListener('click', e => { if (e.target === bg) { bg.remove(); done(); } });
+    draw(); document.body.append(bg);
+  });
+}
+function gramUnitHTML(c, u) {
+  const ps = gramOfUnit(u); if (!ps.length) return '';
+  return `<div class="panel"><h3 class="row" style="gap:8px">${icon('w_book', { frame: false, size: 22, color: 'var(--gold)' })} Grammaire de l'unité</h3><div class="gpills">${ps.map(g => gramGot(c, g)
+    ? `<button class="gpill" data-gp="${g.id}">${kmProse(g.title, true)}</button>`
+    : `<span class="gpill off">${icon('lock', { frame: false, size: 14, color: 'var(--muted)' })} à découvrir dans « ${esc(D.unitById[g.unit].quests.find(q => q.id === g.quest).title)} »</span>`).join('')}</div></div>`;
+}
+// Bouton « Réviser la grammaire » avant un élite ou un boss : les fiches des quêtes sur lesquelles il interroge
+const revBtn = rv => rv.length ? [{ t: `Réviser la grammaire (${rv.length})`, c: 'ghost' }] : [];
+
 function abcButton(c, small) {
   const S = abcState(c);
   return `<button class="${small ? 'btn ghost small' : 'card abcbtn'}" data-abc aria-label="Alphabet"><span class="km">ក ខ</span>${small ? ' Alphabet' : `<span class="small muted">${S.have.length}/${S.all.length}</span>`}${S.fresh.length ? `<span class="tbadge">${S.fresh.length > 9 ? '9+' : S.fresh.length}</span>` : ''}</button>`;
@@ -1137,12 +1180,20 @@ function startQuest(u, q) {
   const c = me();
   const tip = q.race?.[c.faction];
   if (tip) { c.tips = c.tips || {}; c.tips[`${u.id}.${q.id}`] = 1; saveLocal(); }
-  const p = modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  const gp = gramOfQuest(u, q);
+  const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
+  const p = modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
   wireSpeak($('.modal-bg'));
   p.then(r => {
     if (r !== 1) return;
     const items = q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` }));
     const ri = raceItem(c, u, q); if (ri) items.splice(Math.min(items.length, 3 + (Math.random() * 5 | 0)), 0, ri);
+    // fiche de grammaire juste après les paires de vocabulaire, puis sa question de vérification
+    if (gp.length) {
+      c.gram = c.gram || {}; gp.forEach(g => c.gram[g.id] = 1); saveLocal();
+      let at = items.findIndex(x => x.t !== 'p'); if (at < 0) at = 0;
+      items.splice(at, 0, ...gp.flatMap(g => [{ t: 'gram', g, withCheck: !!g.check, key: `gram.${g.id}` }, ...(g.check ? [{ ...g.check, key: gramKey(g) }] : [])]));
+    }
     runSession({ title: q.title, mode: 'quest', items, onEnd: res => finishQuest(u, q, res) });
   });
 }
@@ -1151,8 +1202,10 @@ function potBtn(c) { const x = D.pvp?.shop.find(s => s.id === 'potion'); return 
 function buyPotion(c) { const x = D.pvp.shop.find(s => s.id === 'potion'); c.copper -= x.price; c.bag.potion = (c.bag.potion || 0) + 1; saveLocal(); sfx('loot'); toast(`${x.name} achetée.`); }
 function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
+  const rv = gramForPool(c, u, e.pool);
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], 1))} erreurs. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c)]).then(r => {
+  modal(`<div class="center">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], 1))} erreurs. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p><p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+    if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
     runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic }, items: poolItems(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
@@ -1171,7 +1224,9 @@ const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis 
 function startBoss(u, b) {
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {};
   themeOn(dungTheme(dungeonOf(c, u)));
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)))} erreurs. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...(b.mechanic?.noPotion ? [] : potBtn(c))]).then(r => {
+  const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${maxHP(c)} PV, tu tiens environ ${holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)))} erreurs. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
+    if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
     runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, items: poolItems(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
@@ -1180,7 +1235,7 @@ function startBoss(u, b) {
 function review() {
   const c = me();
   const all = [];
-  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); }));
+  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
   runSession({ title: 'Révision', mode: 'review', items: shuffle(all).slice(0, 12), onEnd: res => finishReview(res) });
 }
@@ -1353,7 +1408,7 @@ function runSession(cfg) {
         R.fast = true;
       }
     }
-    if (info.silent) { R.skipped++; R.i++; return R.i >= R.q.length ? end(true) : show(); }
+    if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? end(true) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false;
@@ -1408,9 +1463,12 @@ function runSession(cfg) {
     const ans = !ok ? answerText(it) : '';
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad');
+    const gr = !ok ? gramForItem(c, it) : null;
     foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
+    if (gr) foot.insertAdjacentHTML('beforeend', `<div class="inner"><button class="gramchip" data-gramf="${gr.id}">${icon('w_book', { frame: false, size: 16, color: 'var(--gold)' })} Rappel : ${kmProse(gr.title, true)}</button></div>`);
     $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
+    $('[data-gramf]', foot)?.addEventListener('click', e => { e.stopPropagation(); openGrimoire(c, { focus: gr.id }); });
     if (combat) { rehud(); if (ok && !R.noHit) floatText(crit ? '−2 💥' : '−1'); }
     $('[data-next]', foot).onclick = () => {
       foot.remove();
