@@ -896,8 +896,10 @@ function unitView(id) {
   $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
   $('[data-lex]').onclick = () => {
     const box = $('[data-lexbox]'); box.classList.toggle('hidden');
+    // 1re fermeture du lexique de l'unité : les mots ont été vus, le français se floute ensuite (à deviner)
+    if (box.classList.contains('hidden')) { if (!c.lexSeen?.[u.id]) { c.lexSeen = { ...c.lexSeen, [u.id]: 1 }; saveLocal(); } return; }
     // Phonétique et français se cachent d'un geste pour s'entraîner à deviner ; toucher un mot le révèle
-    const o = c.opts, showTr = () => o.lexTr ?? o.translit, showFr = () => o.lexFr ?? true;
+    const o = c.opts, showTr = () => o.lexTr ?? o.translit, showFr = () => o.lexFr ?? !c.lexSeen?.[u.id];
     const ctl = () => `<button class="btn ghost small" data-ltr>${showTr() ? 'Cacher' : 'Montrer'} la phonétique</button><button class="btn ghost small" data-lfr>${showFr() ? 'Cacher' : 'Montrer'} le français</button>`;
     const sync = () => { box.classList.toggle('lex-notr', !showTr()); box.classList.toggle('lex-nofr', !showFr()); $('[data-lexctl]', box).innerHTML = ctl(); $('[data-lexhint]', box).classList.toggle('hidden', showTr() && showFr());
       $('[data-ltr]', box).onclick = () => { o.lexTr = !showTr(); saveLocal(); $$('.lexi.peek', box).forEach(r => r.classList.remove('peek')); sync(); };

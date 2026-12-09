@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.27.1", "date": "2026-12-09", "title": "Lexique à deviner",
+    "items": [
+      "Le français du lexique d'une unité est visible à la première ouverture, puis flouté les fois suivantes : on devine, et on touche un mot pour vérifier.",
+      "« Montrer le français » le garde visible partout."
+    ]
+  },
+  {
     "v": "0.27.0", "date": "2026-12-09", "title": "Nouvelle police des titres",
     "items": [
       "Les titres passent de Cinzel à Marcellus SC, une police de la même famille que celle de l'interface de WoW.",
