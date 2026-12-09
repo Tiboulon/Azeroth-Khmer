@@ -1305,7 +1305,7 @@ function runSession(cfg) {
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
-      if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; later(() => floatText('🌿 Le totem soigne Aggem +1'), 50); }
+      if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; later(() => floatText('🌿 Le totem soigne Aggem (+1 cran)'), 50); }
       if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); later(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
     R.flag = mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
@@ -1468,7 +1468,7 @@ function runSession(cfg) {
         if (mid === 'stackpoison') { R.stacks++; tag = '🐍'; }
         if (mid === 'cleaver') { dmg = M.base + M.step * (R.cleave || 0); R.cleave = 0; tag = '🔪'; }
         if (mid === 'crush') { const floor = Math.round(maxHP(c) * .5); R.hpMax = Math.max(floor, R.hpMax - sc(M.n)); R.hp = Math.min(R.hp, R.hpMax); tag = '🔨 Écrasé'; }
-        if (mid === 'devour' && R.bossHP < R.bossMax) { R.bossHP++; tag = '🟢 La flaque t\'engloutit, +1 PV pour elle'; }
+        if (mid === 'devour' && R.bossHP < R.bossMax) { R.bossHP++; tag = '🟢 La flaque se régénère (+1 cran)'; }
         if (mid === 'taunt') R.taunt = true;
         if (mid === 'paralyze') R.para = true;
         if (R.flag === 'molten') { dmg = M.dmg; tag = '🔥'; }

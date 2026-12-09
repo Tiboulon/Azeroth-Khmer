@@ -418,7 +418,7 @@
      "q3"
     ],
     "n": 8,
-    "mechanic": {"id": "totem", "name": "Totem de soins", "every": 3, "desc": "Toutes les 3 questions, le totem soigne Aggem d'un point… sauf si tes 3 dernières réponses étaient justes."},
+    "mechanic": {"id": "totem", "name": "Totem de soins", "every": 3, "desc": "Toutes les 3 questions, le totem remonte la barre de vie d'Aggem d'un cran (une bonne réponse de plus à donner)… sauf si tes 3 dernières réponses étaient justes."},
     "loot": [
      "thornspike",
      "death_prophet_spine",
@@ -618,7 +618,7 @@
      "q2"
     ],
     "n": 8,
-    "mechanic": {"id": "devour", "name": "Engloutir", "desc": "Chaque erreur nourrit la flaque : elle regagne un point de vie."},
+    "mechanic": {"id": "devour", "name": "Engloutir", "desc": "Chaque erreur nourrit la flaque : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre."},
     "loot": [
      "gnomer_9452",
      "gnomer_9453",

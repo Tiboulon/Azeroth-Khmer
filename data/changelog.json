@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.28.1", "date": "2026-12-09", "title": "Capacités plus claires",
+    "items": [
+      "Engloutir et Totem de soins : on parle de la barre de vie du boss qui remonte d'un cran (une bonne réponse de plus à donner), et non de « points de vie »."
+    ]
+  },
+  {
     "v": "0.28.0", "date": "2026-12-09", "title": "Une capacité pour chaque premier boss",
     "items": [
       "Les 11 premiers boss de donjon (épreuve Lexique) ont maintenant leur capacité signature : Grognement assourdissant (Lorgnesilex), Ricanement (Targorr), Brume du Croc (Anacondra), Rhahk'Zor écrase !, Totem de soins (Aggem), Interrogatoire (Vishas), Engloutir (Retombée visqueuse), Carapace (Ghamoo-ra), Hachoir (Tranchegriffe), Venin paralysant (Tuten'kash), Lâchez les chiens ! (Loksey).",

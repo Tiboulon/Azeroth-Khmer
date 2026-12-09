@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.28.1 — Capacités plus claires
+*9 décembre 2026*
+
+- Engloutir et Totem de soins : on parle de la barre de vie du boss qui remonte d'un cran (une bonne réponse de plus à donner), et non de « points de vie ».
+
 ## 0.28.0 — Une capacité pour chaque premier boss
 *9 décembre 2026*
 
