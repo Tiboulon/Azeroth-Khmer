@@ -625,6 +625,79 @@
     {
      "t": "d",
      "say": "រួមទាំងអាហារពេលព្រឹក"
+    },
+    {
+     "t": "c",
+     "q": "« Je voudrais une chambre à un lit pour trois nuits. »",
+     "opts": [
+      "ខ្ញុំចង់បានបន្ទប់គ្រែមួយ សម្រាប់បីយប់",
+      "ខ្ញុំចង់បានបន្ទប់គ្រែពីរ សម្រាប់បីយប់",
+      "ខ្ញុំចង់បានបន្ទប់គ្រែមួយ សម្រាប់បីនាក់"
+     ],
+     "a": "ខ្ញុំចង់បានបន្ទប់គ្រែមួយ សម្រាប់បីយប់"
+    },
+    {
+     "t": "l",
+     "say": "បន្ទប់នេះ មួយយប់ដប់ប្រាំដុល្លារ",
+     "q": "Combien coûte la chambre ?",
+     "opts": [
+      "15 $ la nuit",
+      "50 $ la nuit",
+      "15 $ la semaine"
+     ],
+     "a": "15 $ la nuit"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងបានកក់បន្ទប់ទេ?",
+     "fr": "Tu as réservé une chambre ?",
+     "opts": [
+      "បាទ ខ្ញុំបានកក់ពីរយប់",
+      "ពីរម៉ោង",
+      "ជិះឡានក្រុង"
+     ],
+     "a": "បាទ ខ្ញុំបានកក់ពីរយប់",
+     "npc": {
+      "A": "Aubergiste Helbrek",
+      "H": "Aubergiste Wiley"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចង់___បន្ទប់មួយ សម្រាប់ស្អែក",
+     "fr": "Je voudrais réserver une chambre pour demain.",
+     "opts": [
+      "កក់",
+      "ពេញ",
+      "ទំនេរ"
+     ],
+     "a": "កក់"
+    },
+    {
+     "t": "e",
+     "ctx": "« La clé de la chambre, s'il vous plaît. »",
+     "toks": [
+      "សុំ",
+      "គ្រែ",
+      "បន្ទប់"
+     ],
+     "bad": 1,
+     "fix": "សុំកូនសោបន្ទប់"
+    },
+    {
+     "t": "o",
+     "fr": "Nous voulons rester une semaine.",
+     "words": [
+      "យើង",
+      "ចង់",
+      "ស្នាក់នៅ",
+      "មួយសប្ដាហ៍"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "កូនសោ"
     }
    ]
   },
@@ -986,6 +1059,81 @@
     {
      "t": "d",
      "say": "ខ្ញុំទៅលេងសមុទ្រ"
+    },
+    {
+     "t": "c",
+     "q": "« Je vais à Kampot en train. »",
+     "opts": [
+      "ខ្ញុំជិះរថភ្លើងទៅកំពត",
+      "ខ្ញុំជិះទូកទៅកំពត",
+      "ខ្ញុំមកពីកំពត"
+     ],
+     "a": "ខ្ញុំជិះរថភ្លើងទៅកំពត"
+    },
+    {
+     "t": "l",
+     "say": "យើងទៅលេងឆ្នេរកែប",
+     "q": "Où vont-ils ?",
+     "opts": [
+      "à la plage de Kep",
+      "sur une île",
+      "à la montagne"
+     ],
+     "a": "à la plage de Kep"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងទៅលេងណា?",
+     "fr": "Tu pars en vacances où ?",
+     "opts": [
+      "ខ្ញុំទៅលេងកោះរ៉ុង",
+      "ខ្ញុំមកពីកោះរ៉ុង",
+      "ជិះទូក"
+     ],
+     "a": "ខ្ញុំទៅលេងកោះរ៉ុង",
+     "npc": {
+      "A": "Fitzsimmons",
+      "H": "Gazlowe"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចូលចិត្តជិះទូក___ជិះឡាន",
+     "fr": "Je préfère le bateau à la voiture.",
+     "opts": [
+      "ជាង",
+      "ដូច",
+      "ពី"
+     ],
+     "a": "ជាង"
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous allons à la mer en bus. »",
+     "toks": [
+      "យើង",
+      "ជិះ",
+      "ទូក",
+      "ទៅ",
+      "សមុទ្រ"
+     ],
+     "bad": 2,
+     "fix": "យើងជិះឡានក្រុងទៅសមុទ្រ"
+    },
+    {
+     "t": "o",
+     "fr": "Je prends un bateau pour l'île.",
+     "words": [
+      "ខ្ញុំ",
+      "ជិះទូក",
+      "ទៅ",
+      "កោះ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "រថភ្លើង"
     }
    ]
   },
@@ -1372,6 +1520,82 @@
     {
      "t": "d",
      "say": "ប្រាសាទនេះល្បីជាងគេ"
+    },
+    {
+     "t": "c",
+     "q": "« Kep est plus calme que Phnom Penh. »",
+     "opts": [
+      "កែបស្ងាត់ជាងភ្នំពេញ",
+      "ភ្នំពេញស្ងាត់ជាងកែប",
+      "កែបស្ងាត់ដូចភ្នំពេញ"
+     ],
+     "a": "កែបស្ងាត់ជាងភ្នំពេញ"
+    },
+    {
+     "t": "l",
+     "say": "ឆ្នេរនេះស្អាតដូចឆ្នេរកែប",
+     "q": "Que dit-on de cette plage ?",
+     "opts": [
+      "Elle est aussi belle que celle de Kep",
+      "Elle est plus belle que celle de Kep",
+      "Elle est moins belle que celle de Kep"
+     ],
+     "a": "Elle est aussi belle que celle de Kep"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "ភ្នំពេញ និងកំពត មួយណាអ៊ូអរជាង?",
+     "fr": "Phnom Penh ou Kampot, laquelle est la plus animée ?",
+     "opts": [
+      "ភ្នំពេញអ៊ូអរជាង",
+      "កំពតធំជាងគេ",
+      "ជិះរថភ្លើង"
+     ],
+     "a": "ភ្នំពេញអ៊ូអរជាង",
+     "npc": {
+      "A": "James Halloran",
+      "H": "Bragok"
+     }
+    },
+    {
+     "t": "g",
+     "q": "បងប្រុសខ្ញុំខ្ពស់___ខ្ញុំ",
+     "fr": "Mon grand frère est plus grand que moi.",
+     "opts": [
+      "ជាង",
+      "ដូច",
+      "ណាស់"
+     ],
+     "a": "ជាង"
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette maison d'hôtes est aussi chère que l'hôtel. »",
+     "toks": [
+      "ផ្ទះសំណាក់",
+      "នេះ",
+      "ថ្លៃ",
+      "ជាង",
+      "សណ្ឋាគារ"
+     ],
+     "bad": 3,
+     "fix": "ផ្ទះសំណាក់នេះថ្លៃដូចសណ្ឋាគារ"
+    },
+    {
+     "t": "o",
+     "fr": "Ce temple-ci est plus ancien que celui-là.",
+     "words": [
+      "ប្រាសាទ",
+      "នេះ",
+      "ចាស់",
+      "ជាង",
+      "ប្រាសាទនោះ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ល្បី"
     }
    ]
   },
@@ -1748,6 +1972,80 @@
     {
      "t": "d",
      "say": "ខ្ញុំចូលចិត្តបោះតង់"
+    },
+    {
+     "t": "c",
+     "q": "« Il y a beaucoup de crocodiles dans le fleuve. »",
+     "opts": [
+      "មានក្រពើច្រើននៅក្នុងទន្លេ",
+      "មានស្វាច្រើននៅក្នុងទន្លេ",
+      "មានក្រពើច្រើននៅក្នុងព្រៃ"
+     ],
+     "a": "មានក្រពើច្រើននៅក្នុងទន្លេ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំចូលចិត្តថតរូបផ្កា",
+     "q": "Qu'aime faire la personne ?",
+     "opts": [
+      "photographier des fleurs",
+      "acheter des fleurs",
+      "photographier des oiseaux"
+     ],
+     "a": "photographier des fleurs"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "ទឹកធ្លាក់នៅឆ្ងាយទេ?",
+     "fr": "La cascade est loin ?",
+     "opts": [
+      "អត់ទេ នៅជិតបឹង",
+      "ខ្ញុំចូលចិត្តផ្កា",
+      "បោះតង់"
+     ],
+     "a": "អត់ទេ នៅជិតបឹង",
+     "npc": {
+      "A": "Harlo Barnaby",
+      "H": "Mebok Mizzyrix"
+     }
+    },
+    {
+     "t": "g",
+     "q": "យើង___នៅក្នុងព្រៃ មួយយប់",
+     "fr": "Nous campons une nuit dans la forêt.",
+     "opts": [
+      "បោះតង់",
+      "ស្ទូចត្រី",
+      "ថតរូប"
+     ],
+     "a": "បោះតង់"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je me promène au bord du fleuve. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ដើរលេង",
+      "នៅ",
+      "មាត់បឹង"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំដើរលេងនៅមាត់ទន្លេ"
+    },
+    {
+     "t": "o",
+     "fr": "Les oiseaux chantent dans la forêt.",
+     "words": [
+      "សត្វស្លាប",
+      "ច្រៀង",
+      "នៅក្នុង",
+      "ព្រៃ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "សត្វស្លាប"
     }
    ]
   },
@@ -2115,6 +2413,79 @@
     {
      "t": "d",
      "say": "ខ្ញុំនឹកផ្ទះ"
+    },
+    {
+     "t": "c",
+     "q": "« Hier, j'ai envoyé une carte postale. »",
+     "opts": [
+      "ម្សិលមិញ ខ្ញុំបានផ្ញើកាតប៉ុស្តាល់",
+      "ស្អែក ខ្ញុំនឹងផ្ញើកាតប៉ុស្តាល់",
+      "ម្សិលមិញ ខ្ញុំបានទិញវ៉ាលី"
+     ],
+     "a": "ម្សិលមិញ ខ្ញុំបានផ្ញើកាតប៉ុស្តាល់"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំនឹកគ្រួសារខ្ញុំណាស់",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Sa famille lui manque beaucoup",
+      "Elle va voir sa famille",
+      "Elle écrit à sa famille"
+     ],
+     "a": "Sa famille lui manque beaucoup"
+    },
+    {
+     "t": "dlg",
+     "v": "f",
+     "line": "បងត្រឡប់មកវិញពេលណា?",
+     "fr": "Tu es rentré quand ?",
+     "opts": [
+      "ម្សិលមិញ",
+      "ខែក្រោយ",
+      "នៅកែប"
+     ],
+     "a": "ម្សិលមិញ",
+     "npc": {
+      "A": "Shellei Brondir",
+      "H": "Liv Rizzlefix"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខែមុន យើង___ទៅលេងសៀមរាប",
+     "fr": "Le mois dernier, nous sommes allés à Siem Reap.",
+     "opts": [
+      "បាន",
+      "នឹង",
+      "កំពុង"
+     ],
+     "a": "បាន"
+    },
+    {
+     "t": "e",
+     "ctx": "« Le mois dernier, il faisait très froid. »",
+     "toks": [
+      "ខែក្រោយ",
+      "ត្រជាក់",
+      "ណាស់"
+     ],
+     "bad": 0,
+     "fix": "ខែមុន ត្រជាក់ណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Nous avons pris beaucoup de photos.",
+     "words": [
+      "យើង",
+      "បាន",
+      "ថតរូប",
+      "ច្រើន"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ត្រឡប់មកវិញ"
     }
    ]
   }

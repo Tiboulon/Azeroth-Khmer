@@ -45,7 +45,16 @@
         { "t": "num", "q": "Le bateau part à ម៉ោង៩ et le voyage dure trois heures. Il arrive à :", "opts": ["ម៉ោង១២", "ម៉ោង១១", "ម៉ោង៦"], "a": "ម៉ោង១២" },
         { "t": "e", "ctx": "« Il est 6 h du matin. »", "toks": ["ឥឡូវ", "ម៉ោងប្រាំមួយ", "ល្ងាច"], "bad": 2, "fix": "ឥឡូវម៉ោងប្រាំមួយព្រឹក" },
         { "t": "o", "fr": "Il est déjà 22 h.", "words": ["ឥឡូវ", "ម៉ោងដប់", "យប់", "ហើយ"]},
-        { "t": "d", "say": "ម៉ោងបួនរសៀល" }
+        { "t": "d", "say": "ម៉ោងបួនរសៀល" },
+        { "t": "c", "q": "« Il est 18 h. »", "opts": ["ម៉ោងប្រាំមួយល្ងាច", "ម៉ោងប្រាំមួយព្រឹក", "ម៉ោងប្រាំបីល្ងាច"], "a": "ម៉ោងប្រាំមួយល្ងាច" },
+        { "t": "l", "say": "ឥឡូវម៉ោងប្រាំពីរកន្លះ", "q": "Quelle heure est-il ?", "opts": ["7 h 30", "7 h 15", "8 h 30"], "a": "7 h 30" },
+        { "t": "l", "say": "ម៉ោងដប់ម្ភៃនាទី", "q": "Quelle heure ?", "opts": ["10 h 20", "10 h 02", "12 h 10"], "a": "10 h 20" },
+        { "t": "dlg", "v": "f", "line": "បងទៅធ្វើការម៉ោងប៉ុន្មាន?", "fr": "Tu vas au travail à quelle heure ?", "opts": ["ម៉ោងប្រាំពីរកន្លះព្រឹក", "នៅធនាគារ", "ខ្ញុំរវល់"], "a": "ម៉ោងប្រាំពីរកន្លះព្រឹក", "npc": {"A": "Sentinelle Thenysil", "H": "Mastok Wrilehiss"} },
+        { "t": "g", "q": "ឥឡូវម៉ោងបី___", "fr": "Il est 3 h de l'après-midi.", "opts": ["រសៀល", "ព្រឹក", "យប់"], "a": "រសៀល" },
+        { "t": "num", "q": "Le cours commence à ម៉ោង២ et dure une heure et demie. Il finit à :", "opts": ["ម៉ោង៣កន្លះ", "ម៉ោង៣", "ម៉ោង៤កន្លះ"], "a": "ម៉ោង៣កន្លះ" },
+        { "t": "e", "ctx": "« Il est 11 h du matin. »", "toks": ["ឥឡូវ", "ម៉ោងដប់មួយ", "យប់"], "bad": 2, "fix": "ឥឡូវម៉ោងដប់មួយព្រឹក" },
+        { "t": "o", "fr": "Il est 7 h 30 du matin.", "words": ["ឥឡូវ", "ម៉ោងប្រាំពីរ", "កន្លះ", "ព្រឹក"] },
+        { "t": "d", "say": "ដប់ប្រាំនាទី" }
       ],
       "race": {
         "A": { "title": "Demander l'heure poliment", "lines": [["សុំទោស ឥឡូវម៉ោងប៉ុន្មានហើយ?", "Excusez-moi, quelle heure est-il ?"], ["អរគុណ ខ្ញុំនឹងមកទាន់ពេល", "Merci, j'arriverai à l'heure"]],
@@ -83,7 +92,14 @@
         { "t": "o", "fr": "Après le travail, je me promène.", "words": ["ក្រោយ", "ធ្វើការ", "ខ្ញុំ", "ដើរលេង"]},
         { "t": "e", "ctx": "« Je me lève à 7 h. »", "toks": ["ខ្ញុំ", "គេង", "ម៉ោងប្រាំពីរ"], "bad": 1, "fix": "ខ្ញុំក្រោកម៉ោងប្រាំពីរ" },
         { "t": "c", "q": "On dîne d'habitude vers…", "opts": ["ម៉ោងប្រាំពីរល្ងាច", "ម៉ោងប្រាំពីរព្រឹក", "ម៉ោងដប់ពីរថ្ងៃត្រង់"], "a": "ម៉ោងប្រាំពីរល្ងាច" },
-        { "t": "d", "say": "ពេលព្រឹកខ្ញុំងូតទឹក" }
+        { "t": "d", "say": "ពេលព្រឹកខ្ញុំងូតទឹក" },
+        { "t": "c", "q": "« Je me lève à 5 h 30. »", "opts": ["ខ្ញុំក្រោកម៉ោងប្រាំកន្លះ", "ខ្ញុំគេងម៉ោងប្រាំកន្លះ", "ខ្ញុំក្រោកម៉ោងប្រាំមួយកន្លះ"], "a": "ខ្ញុំក្រោកម៉ោងប្រាំកន្លះ" },
+        { "t": "l", "say": "ពេលរសៀល ខ្ញុំគេងបន្តិច", "q": "Que fait la personne l'après-midi ?", "opts": ["Elle fait une petite sieste", "Elle cuisine", "Elle se douche"], "a": "Elle fait une petite sieste" },
+        { "t": "dlg", "v": "f", "line": "បងងូតទឹកពេលណា?", "fr": "Tu te douches quand ?", "opts": ["ពេលព្រឹក និងពេលល្ងាច", "ខ្ញុំរវល់", "នៅហាងកាហ្វេ"], "a": "ពេលព្រឹក និងពេលល្ងាច", "npc": {"A": "Aubergiste Kimlya", "H": "Aubergiste Kaylisk"} },
+        { "t": "g", "q": "ខ្ញុំ___ម៉ោងដប់មួយយប់", "fr": "Je me couche à 23 h.", "opts": ["គេង", "ក្រោក", "ចម្អិន"], "a": "គេង" },
+        { "t": "e", "ctx": "« Le matin, je travaille. »", "toks": ["ពេលព្រឹក", "ខ្ញុំ", "គេង"], "bad": 2, "fix": "ពេលព្រឹកខ្ញុំធ្វើការ" },
+        { "t": "o", "fr": "Je me lève, puis je me douche.", "words": ["ខ្ញុំ", "ក្រោក", "រួច", "ងូតទឹក"] },
+        { "t": "d", "say": "ខ្ញុំចម្អិនម្ហូប" }
       ],
       "race": {
         "A": { "title": "Souhaiter bonne nuit", "lines": [["លោកគេងលក់ស្រួលទេ?", "Avez-vous bien dormi ?"], ["រាត្រីសួស្ដី", "Bonne nuit (soutenu)"]],
@@ -122,7 +138,15 @@
         { "t": "e", "ctx": "« Il vient d'arriver. »", "toks": ["គាត់", "កំពុង", "មកដល់"], "bad": 1, "fix": "គាត់ទើបតែមកដល់" },
         { "t": "o", "fr": "Ma mère vient de rentrer du marché.", "words": ["ម្ដាយ", "ខ្ញុំ", "ទើបតែ", "មកពី", "ផ្សារ"]},
         { "t": "c", "q": "Ton ami t'appelle pendant que tu regardes la télé. Tu dis :", "opts": ["ខ្ញុំកំពុងមើលទូរទស្សន៍", "ខ្ញុំទើបតែមើលទូរទស្សន៍", "ខ្ញុំមិនដែលមើលទូរទស្សន៍"], "a": "ខ្ញុំកំពុងមើលទូរទស្សន៍" },
-        { "t": "d", "say": "គាត់កំពុងអានសៀវភៅ" }
+        { "t": "d", "say": "គាត់កំពុងអានសៀវភៅ" },
+        { "t": "c", "q": "« Je suis en train d'écrire. »", "opts": ["ខ្ញុំកំពុងសរសេរ", "ខ្ញុំទើបតែសរសេរ", "ខ្ញុំនឹងសរសេរ"], "a": "ខ្ញុំកំពុងសរសេរ" },
+        { "t": "c", "q": "« Je viens de me doucher. »", "opts": ["ខ្ញុំទើបតែងូតទឹក", "ខ្ញុំកំពុងងូតទឹក", "ខ្ញុំនឹងងូតទឹក"], "a": "ខ្ញុំទើបតែងូតទឹក" },
+        { "t": "l", "say": "យើងកំពុងមើលកុន", "q": "Que font-ils ?", "opts": ["Ils regardent un film", "Ils viennent de voir un film", "Ils vont voir un film"], "a": "Ils regardent un film" },
+        { "t": "dlg", "v": "m", "line": "បងកំពុងរៀនភាសាអ្វី?", "fr": "Quelle langue es-tu en train d'apprendre ?", "opts": ["ភាសាខ្មែរ", "ខ្ញុំទើបតែក្រោក", "នៅផ្ទះ"], "a": "ភាសាខ្មែរ", "npc": {"A": "Raene", "H": "Kuray'bin"} },
+        { "t": "g", "q": "យាយខ្ញុំ___អានសៀវភៅ", "fr": "Ma grand-mère est en train de lire.", "opts": ["កំពុង", "ទើបតែ", "នឹង"], "a": "កំពុង" },
+        { "t": "e", "ctx": "« Nous venons d'arriver à la maison. »", "toks": ["យើង", "កំពុង", "មកដល់", "ផ្ទះ"], "bad": 1, "fix": "យើងទើបតែមកដល់ផ្ទះ" },
+        { "t": "o", "fr": "Mon fils est en train de jouer aux jeux vidéo.", "words": ["កូនប្រុស", "ខ្ញុំ", "កំពុង", "លេងហ្គេម"] },
+        { "t": "d", "say": "សរសេរ" }
       ],
       "race": {
         "A": { "title": "Faire patienter", "lines": [["សុំទោស ខ្ញុំកំពុងរវល់បន្តិច", "Désolé, je suis un peu occupé"], ["សូមរង់ចាំបន្តិច", "Attendez un instant, s'il vous plaît"]],
@@ -161,7 +185,14 @@
         { "t": "g", "q": "ខ្ញុំ___បងមកផ្ទះខ្ញុំ", "fr": "Je t'invite chez moi.", "opts": ["អញ្ជើញ", "រង់ចាំ", "រវល់"], "a": "អញ្ជើញ" },
         { "t": "e", "ctx": "« Je suis libre ce soir. »", "toks": ["យប់នេះ", "ខ្ញុំ", "រវល់"], "bad": 2, "fix": "យប់នេះខ្ញុំទំនេរ" },
         { "t": "o", "fr": "Je t'attends devant le café.", "words": ["ខ្ញុំ", "រង់ចាំ", "បង", "នៅខាងមុខ", "ហាងកាហ្វេ"]},
-        { "t": "d", "say": "ខ្ញុំមិនអាចទៅទេ" }
+        { "t": "d", "say": "ខ្ញុំមិនអាចទៅទេ" },
+        { "t": "c", "q": "« Tu es libre demain ? »", "opts": ["ស្អែកបងទំនេរទេ?", "ស្អែកបងរវល់ទេ?", "យប់នេះបងទំនេរទេ?"], "a": "ស្អែកបងទំនេរទេ?" },
+        { "t": "l", "say": "ថ្ងៃនេះខ្ញុំរវល់ណាស់", "q": "Que dit la personne ?", "opts": ["Elle est très occupée aujourd'hui", "Elle est libre aujourd'hui", "Elle sera occupée demain"], "a": "Elle est très occupée aujourd'hui" },
+        { "t": "dlg", "v": "f", "line": "ទៅមើលកុនជាមួយខ្ញុំទេ?", "fr": "Tu viens voir un film avec moi ?", "opts": ["សុំទោស ខ្ញុំមិនអាចទេ ខ្ញុំរវល់", "ខ្ញុំទើបតែក្រោក", "ពណ៌ខៀវ"], "a": "សុំទោស ខ្ញុំមិនអាចទេ ខ្ញុំរវល់", "npc": {"A": "Shindrell", "H": "Senani Cœur-de-tonnerre"} },
+        { "t": "g", "q": "ស្អែក ខ្ញុំ___ទៅមើលកុនបាន", "fr": "Demain, je peux aller voir le film.", "opts": ["អាច", "រវល់", "អញ្ជើញ"], "a": "អាច" },
+        { "t": "e", "ctx": "« Je ne suis pas libre ce soir. »", "toks": ["យប់នេះ", "ខ្ញុំ", "មិន", "រវល់", "ទេ"], "bad": 3, "fix": "យប់នេះខ្ញុំមិនទំនេរទេ" },
+        { "t": "o", "fr": "Je t'invite à voir un film.", "words": ["ខ្ញុំ", "អញ្ជើញ", "បង", "ទៅ", "មើលកុន"] },
+        { "t": "d", "say": "អញ្ជើញ" }
       ],
       "race": {
         "A": { "title": "Inviter et accepter avec élégance", "lines": [["ខ្ញុំសូមអញ្ជើញលោកមកញ៉ាំបាយនៅផ្ទះខ្ញុំ", "Je vous invite à dîner chez moi"], ["អរគុណ ខ្ញុំរីករាយណាស់", "Merci, avec grand plaisir"]],
@@ -200,7 +231,15 @@
         { "t": "e", "ctx": "« Elle a les cheveux longs et noirs. »", "toks": ["នាង", "មានសក់", "ខ្លី", "ហើយខ្មៅ"], "bad": 2, "fix": "នាងមានសក់វែង ហើយខ្មៅ" },
         { "t": "o", "fr": "Mon père est grand et gros.", "words": ["ឪពុក", "ខ្ញុំ", "ខ្ពស់", "ហើយ", "ធាត់"]},
         { "t": "c", "q": "Le contraire de ខ្ជិល :", "opts": ["ឧស្សាហ៍", "ចិត្តល្អ", "ស្គម"], "a": "ឧស្សាហ៍" },
-        { "t": "d", "say": "គាត់ស្គម ហើយសក់វែង" }
+        { "t": "d", "say": "គាត់ស្គម ហើយសក់វែង" },
+        { "t": "c", "q": "« Ma mère est mince et travailleuse. »", "opts": ["ម្ដាយខ្ញុំស្គម ហើយឧស្សាហ៍", "ម្ដាយខ្ញុំធាត់ ហើយឧស្សាហ៍", "ម្ដាយខ្ញុំស្គម ហើយខ្ជិល"], "a": "ម្ដាយខ្ញុំស្គម ហើយឧស្សាហ៍" },
+        { "t": "c", "q": "Le contraire de វែង :", "opts": ["ខ្លី", "ទាប", "ស្គម"], "a": "ខ្លី" },
+        { "t": "l", "say": "ប្អូនប្រុសខ្ញុំទាប ហើយធាត់", "q": "Comment est son petit frère ?", "opts": ["petit et gros", "grand et mince", "petit et mince"], "a": "petit et gros" },
+        { "t": "dlg", "v": "m", "line": "ប្រពន្ធបង មើលទៅយ៉ាងម៉េច?", "fr": "Ta femme, elle est comment ?", "opts": ["គាត់ស្អាត ហើយចិត្តល្អ", "គាត់កំពុងគេង", "ម៉ោងប្រាំ"], "a": "គាត់ស្អាត ហើយចិត្តល្អ", "npc": {"A": "Faldreas", "H": "Pixel"} },
+        { "t": "g", "q": "សក់គាត់___ណាស់", "fr": "Ses cheveux sont très courts.", "opts": ["ខ្លី", "ខ្ពស់", "ធាត់"], "a": "ខ្លី" },
+        { "t": "e", "ctx": "« Il est grand et mince. »", "toks": ["គាត់", "ទាប", "ហើយ", "ស្គម"], "bad": 1, "fix": "គាត់ខ្ពស់ ហើយស្គម" },
+        { "t": "o", "fr": "Mon grand-père est gentil et travailleur.", "words": ["តា", "ខ្ញុំ", "ចិត្តល្អ", "ហើយ", "ឧស្សាហ៍"] },
+        { "t": "d", "say": "ខ្ជិល" }
       ],
       "race": {
         "A": { "title": "Complimenter avec tact", "lines": [["គាត់សង្ហាណាស់", "Il est très beau"], ["នាងស្អាត ហើយចិត្តល្អ", "Elle est belle et gentille"]],

@@ -192,10 +192,11 @@ export function rollBossLoot(boss) { return pick(boss.loot); }
 export function poolItems(u, pool, n, prefer) {
   let all = [];
   // Évaluations : si la quête a une banque d'examen (mêmes objectifs, phrases nouvelles), on y puise.
-  // Rien n'y reprend les leçons (pas même leurs dictées). Sans banque d'examen : les items de la leçon.
+  // Des leçons, on ne garde que les dictées (réécrire un mot déjà vu a du sens). Sans banque d'examen : les items de la leçon.
   u.quests.filter(q => pool.includes(q.id)).forEach(q => {
     if (q.exam?.length) {
       q.exam.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.x${i}` }));
+      q.items.forEach((it, i) => it.t === 'd' && all.push({ ...it, key: `${u.id}.${q.id}.${i}` }));
     } else q.items.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.${i}` }));
   });
   // pas de paires dans les combats : trop longues

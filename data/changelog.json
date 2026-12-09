@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.30.0", "date": "2026-12-09", "title": "Des boss mieux armés : 339 nouvelles questions",
+    "items": [
+      "Chaque quête de A1-1 à A1-9 reçoit 7 à 9 nouvelles questions d'examen, sur les mêmes thèmes mais avec des phrases jamais vues : 339 en tout.",
+      "Les réserves des boss passent d'environ 20 à 35 questions (50 à 55 pour ceux qui couvrent trois quêtes), et celles des derniers boss et des élites d'environ 50 à près de 90.",
+      "Les dictées des leçons reviennent dans les combats : réécrire un mot déjà vu reste un bon entraînement.",
+      "Vérification automatique : aucune nouvelle question ne reprend une phrase d'une leçon ni d'un autre examen."
+    ]
+  },
+  {
     "v": "0.29.2", "date": "2026-12-09", "title": "Corrections de combat et Salle des trophées",
     "items": [
       "Ghamoo-ra : la carapace s'annonce par un bandeau clair au-dessus de la question, au lieu d'un cadre bizarre autour.",

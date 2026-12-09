@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.30.0 — Des boss mieux armés : 339 nouvelles questions
+*9 décembre 2026*
+
+- Chaque quête de A1-1 à A1-9 reçoit 7 à 9 nouvelles questions d'examen, sur les mêmes thèmes mais avec des phrases jamais vues : 339 en tout.
+- Les réserves des boss passent d'environ 20 à 35 questions (50 à 55 pour ceux qui couvrent trois quêtes), et celles des derniers boss et des élites d'environ 50 à près de 90.
+- Les dictées des leçons reviennent dans les combats : réécrire un mot déjà vu reste un bon entraînement.
+- Vérification automatique : aucune nouvelle question ne reprend une phrase d'une leçon ni d'un autre examen.
+
 ## 0.29.2 — Corrections de combat et Salle des trophées
 *9 décembre 2026*
 
