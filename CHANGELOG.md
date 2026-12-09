@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.26.2 — Prononciation de ស « blanc »
+*9 décembre 2026*
+
+- La voix lit ស « blanc » comme សរ (ពណ៌ស, ស seul), sans toucher à la lettre ស de la zone d'écriture.
+- Dans le lexique et les paires, le mot ស « blanc » se fait entendre សរ.
+- Le générateur d'audio retient la prononciation utilisée et refait les sons quand une règle change.
+
 ## 0.26.1 — Recrues : caractéristique principale par spécialisation
 *9 décembre 2026*
 

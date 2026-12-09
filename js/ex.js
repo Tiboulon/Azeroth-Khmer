@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, speakSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 
 const KINDS = {
@@ -142,7 +142,7 @@ const renderers = {
     let sel = null, left = it.pairs.length, miss = 0;
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
       if (b.disabled) return;
-      if (!sel || sel.dataset.side === b.dataset.side) { $$('.opt', el).forEach(x => x.style.outline = ''); sel = b; b.style.outline = '2px solid var(--gold)'; if (isKm(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1])) speak(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1]); return; }
+      if (!sel || sel.dataset.side === b.dataset.side) { $$('.opt', el).forEach(x => x.style.outline = ''); sel = b; b.style.outline = '2px solid var(--gold)'; if (isKm(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1])) sayWord(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1]); return; }
       if (sel.dataset.i === b.dataset.i) {
         [sel, b].forEach(x => { x.classList.add('ok'); x.disabled = true; x.style.outline = ''; });
         sel = null; left--;

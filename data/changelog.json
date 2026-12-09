@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.26.2", "date": "2026-12-09", "title": "Prononciation de ស « blanc »",
+    "items": [
+      "La voix lit ស « blanc » comme សរ (ពណ៌ស, ស seul), sans toucher à la lettre ស de la zone d'écriture.",
+      "Dans le lexique et les paires, le mot ស « blanc » se fait entendre សរ.",
+      "Le générateur d'audio retient la prononciation utilisée et refait les sons quand une règle change."
+    ]
+  },
+  {
     "v": "0.26.1", "date": "2026-12-09", "title": "Recrues : caractéristique principale par spécialisation",
     "items": [
       "Druide : Agilité pour Félin et Ours, Intelligence pour Sélénien et Tréant.",
