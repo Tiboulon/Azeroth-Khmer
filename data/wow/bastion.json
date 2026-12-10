@@ -627,6 +627,23 @@
     "win": "angkor"
    },
    "xp": 15
+  },
+  {
+   "id": "midnight",
+   "name": {
+    "A": "Minuit, le destrier d'Attumen",
+    "H": "Minuit, le destrier d'Attumen"
+   },
+   "icon": {
+    "A": "stable",
+    "H": "stable"
+   },
+   "how": "Karazhan : examen final A1, mention Bien (80/100)",
+   "need": {
+    "exam": "a1",
+    "tier": "b"
+   },
+   "xp": 20
   }
  ]
 }

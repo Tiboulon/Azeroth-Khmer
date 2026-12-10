@@ -1,0 +1,1336 @@
+{
+ "id": "a1",
+ "title": "Karazhan · l'épreuve du Gardien",
+ "short": "Examen final A1",
+ "intro": "L'écho de Medivh t'attend à Karazhan. Quatre salles, quatre épreuves de 25 points, comme au DELF A1 : il faut 50 points sur 100, et au moins 5 points dans chaque épreuve.",
+ "rooms": [
+  {
+   "id": "co",
+   "epreuve": "Compréhension de l'oral",
+   "boss": "Moroes",
+   "place": "Le grand salon",
+   "icon": "boss",
+   "fx": "mist",
+   "c": "#c8a0e8",
+   "bg": "#2c1a3e",
+   "story": "L'intendant de Karazhan sert un dîner où les invités morts depuis longtemps parlent tous à la fois. Écoute-les bien : il te posera des questions sur ce que tu as entendu.",
+   "rule": "Tu peux réécouter chaque document. Une question, une réponse.",
+   "abil": {
+    "id": "garrote",
+    "name": "Garrot",
+    "desc": "à la 3e erreur, Moroes disparaît et frappe : −1 point, et la question suivante n'a que 30 secondes.",
+    "sec": 30
+   }
+  },
+  {
+   "id": "ce",
+   "epreuve": "Compréhension des écrits",
+   "boss": "L'Ombre d'Aran",
+   "place": "La bibliothèque du Gardien",
+   "icon": "w_book",
+   "fx": "sparks",
+   "c": "#7ab8ff",
+   "bg": "#142a4a",
+   "story": "Le père de Medivh hante encore sa bibliothèque. Il glisse des messages, des affiches et des lettres entre les grimoires : lis-les attentivement.",
+   "rule": "Prends ton temps : il n'y a pas de chrono.",
+   "abil": {
+    "id": "arcane",
+    "name": "Explosion des arcanes",
+    "desc": "à la 3e erreur, l'Ombre d'Aran fait exploser les arcanes : −1 point, et le document suivant se brouille au bout de 20 secondes.",
+    "sec": 20
+   }
+  },
+  {
+   "id": "pe",
+   "epreuve": "Production écrite",
+   "boss": "Le Naga à sept têtes",
+   "place": "La Salle d'Angkor",
+   "icon": "temple",
+   "fx": "leaves",
+   "c": "#7fd8a0",
+   "bg": "#123a28",
+   "story": "Un portail de Medivh s'ouvre sur un temple englouti sous les racines. Sur la chaussée, un naga de pierre à sept têtes garde les inscriptions. Pour passer, grave tes réponses dans la pierre, en khmer.",
+   "rule": "Utilise le clavier khmer. Les fautes de frappe comptent.",
+   "abil": {
+    "id": "stone",
+    "name": "Regard de pierre",
+    "desc": "à la 3e erreur, les sept têtes te fixent : −1 point, et la question suivante n'a que 60 secondes.",
+    "sec": 60
+   }
+  },
+  {
+   "id": "sl",
+   "epreuve": "Structures de la langue",
+   "boss": "L'Écho de Medivh",
+   "place": "L'échiquier · une partie d'ouk chaktrang",
+   "icon": "crown",
+   "fx": "rays",
+   "c": "#ffd24a",
+   "bg": "#3a2a08",
+   "story": "Au sommet de la tour, l'écho de Medivh t'attend devant un échiquier khmer. Chaque pièce est un mot : place-les dans le bon ordre, et la partie sera à toi.",
+   "rule": "Grammaire et vocabulaire : chaque coup compte.",
+   "abil": {
+    "id": "check",
+    "name": "Échec au roi",
+    "desc": "à la 3e erreur, Medivh met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes.",
+    "sec": 15
+   }
+  }
+ ],
+ "sujets": {
+  "A": {
+   "co": [
+    {
+     "title": "Document 1 · Une annonce à la gare routière",
+     "v": "f",
+     "say": "សូមស្ដាប់! ឡានក្រុងទៅសៀមរាប ចេញម៉ោងប្រាំបួនកន្លះ មិនមែនម៉ោងប្រាំបួនទេ។ សំបុត្រថ្លៃម្ភៃពាន់រៀល។ ឡានក្រុងនៅខាងមុខផ្សារ។",
+     "qs": [
+      {
+       "q": "À quelle heure part le bus pour Siem Reap ?",
+       "opts": [
+        "9 h 30",
+        "9 h",
+        "10 h 30"
+       ],
+       "a": "9 h 30",
+       "pts": 2
+      },
+      {
+       "q": "Combien coûte le billet ?",
+       "opts": [
+        "20 000 riels",
+        "2 000 riels",
+        "12 000 riels"
+       ],
+       "a": "20 000 riels",
+       "pts": 2
+      },
+      {
+       "q": "Où est le bus ?",
+       "opts": [
+        "devant le marché",
+        "derrière le marché",
+        "à côté de la banque"
+       ],
+       "a": "devant le marché",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 2 · Un message sur le répondeur",
+     "v": "m",
+     "say": "ជំរាបសួរ សុខា! នេះដារ៉ា។ ស្អែក ខ្ញុំមិនអាចមកធ្វើការបានទេ ព្រោះខ្ញុំឈឺក្បាល ហើយក្ដៅខ្លួន។ ពេលព្រឹក ខ្ញុំនឹងទៅពេទ្យ។ សូមតេមកខ្ញុំវិញ ក្រោយម៉ោងបួន។ អរគុណ!",
+     "qs": [
+      {
+       "q": "Pourquoi Dara ne vient-il pas travailler demain ?",
+       "opts": [
+        "Il est malade",
+        "Il part en vacances",
+        "Il a un entretien"
+       ],
+       "a": "Il est malade",
+       "pts": 2
+      },
+      {
+       "q": "Que va-t-il faire le matin ?",
+       "opts": [
+        "aller chez le médecin",
+        "aller à la banque",
+        "travailler de chez lui"
+       ],
+       "a": "aller chez le médecin",
+       "pts": 2
+      },
+      {
+       "q": "Quand faut-il le rappeler ?",
+       "opts": [
+        "après 16 h",
+        "avant 16 h",
+        "après 14 h"
+       ],
+       "a": "après 16 h",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 3 · Une nouvelle collègue se présente",
+     "v": "f",
+     "say": "ជំរាបសួរ! ខ្ញុំឈ្មោះស្រីនាង។ ខ្ញុំអាយុម្ភៃប្រាំបីឆ្នាំ ហើយខ្ញុំមកពីបាត់ដំបង។ ខ្ញុំរៀនព័ត៌មានវិទ្យានៅភ្នំពេញបួនឆ្នាំ។ ខ្ញុំចេះភាសាអង់គ្លេស និងភាសាចិនបន្តិចបន្តួច។ ពេលទំនេរ ខ្ញុំចូលចិត្តហែលទឹក និងមើលកុន។",
+     "qs": [
+      {
+       "q": "Quel âge a Sreynang ?",
+       "opts": [
+        "28 ans",
+        "18 ans",
+        "38 ans"
+       ],
+       "a": "28 ans",
+       "pts": 2
+      },
+      {
+       "q": "D'où vient-elle ?",
+       "opts": [
+        "de Battambang",
+        "de Siem Reap",
+        "de Kampot"
+       ],
+       "a": "de Battambang",
+       "pts": 2
+      },
+      {
+       "q": "Qu'a-t-elle étudié à Phnom Penh ?",
+       "opts": [
+        "l'informatique",
+        "le droit",
+        "la médecine"
+       ],
+       "a": "l'informatique",
+       "pts": 2
+      },
+      {
+       "q": "Que fait-elle pendant son temps libre ?",
+       "opts": [
+        "Elle nage et va au cinéma",
+        "Elle lit et cuisine",
+        "Elle danse et chante"
+       ],
+       "a": "Elle nage et va au cinéma",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 4 · Cinq petites scènes",
+     "v": "f",
+     "multi": [
+      {
+       "say": "សុំកាហ្វេទឹកដោះគោមួយកែវ ដាក់ទឹកកកផង",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "dans un café",
+        "à la pharmacie",
+        "à la banque"
+       ],
+       "a": "dans un café",
+       "pts": 1
+      },
+      {
+       "say": "ខ្ញុំឈឺធ្មេញណាស់ តើលោកគ្រូពេទ្យនៅទេ?",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "chez le dentiste",
+        "au marché",
+        "à l'hôtel"
+       ],
+       "a": "chez le dentiste",
+       "pts": 1
+      },
+      {
+       "say": "ខ្ញុំចង់កក់បន្ទប់គ្រែពីរ សម្រាប់មួយយប់",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "à l'hôtel",
+        "au restaurant",
+        "à la gare"
+       ],
+       "a": "à l'hôtel",
+       "pts": 1
+      },
+      {
+       "say": "ក្រូចមួយគីឡូ ថ្លៃប៉ុន្មាន?",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "au marché",
+        "au bureau",
+        "à l'école"
+       ],
+       "a": "au marché",
+       "pts": 1
+      },
+      {
+       "say": "សុំទោស ធនាគារនៅឯណា?",
+       "q": "Que demande la personne ?",
+       "opts": [
+        "son chemin",
+        "un prix",
+        "l'heure"
+       ],
+       "a": "son chemin",
+       "pts": 1
+      }
+     ]
+    }
+   ],
+   "ce": [
+    {
+     "doc": {
+      "kind": "sms",
+      "label": "Message reçu",
+      "from": "សុខា",
+      "lines": [
+       "សួស្តីបង!",
+       "ស្អែកល្ងាច ខ្ញុំធ្វើម្ហូបខ្មែរនៅផ្ទះ។ បងមកញ៉ាំជាមួយយើងទេ? ម៉ោងប្រាំមួយកន្លះ។",
+       "ផ្ទះខ្ញុំនៅជិតសាលារៀន ទល់មុខហាងកាហ្វេ។"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que propose Sokha ?",
+       "opts": [
+        "un repas chez elle",
+        "une sortie au cinéma",
+        "un voyage à la mer"
+       ],
+       "a": "un repas chez elle",
+       "pts": 2
+      },
+      {
+       "q": "À quelle heure ?",
+       "opts": [
+        "18 h 30",
+        "16 h 30",
+        "6 h 30 du matin"
+       ],
+       "a": "18 h 30",
+       "pts": 2
+      },
+      {
+       "q": "Où habite Sokha ?",
+       "opts": [
+        "en face du café",
+        "derrière l'école",
+        "à côté de la banque"
+       ],
+       "a": "en face du café",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "affiche",
+      "label": "Affiche",
+      "title": "ហាងកាហ្វេ « ផ្កាឈូក »",
+      "lines": [
+       "បើក៖ ពីម៉ោងប្រាំពីរព្រឹក ដល់ម៉ោងប្រាំបួនយប់",
+       "កាហ្វេទឹកដោះគោ៖ ៤ ០០០ រៀល",
+       "តែ៖ ៣ ០០០ រៀល",
+       "ទឹកក្រូច៖ ៥ ០០០ រៀល",
+       "ហាមជក់បារី"
+      ]
+     },
+     "qs": [
+      {
+       "q": "À quelle heure ouvre le café ?",
+       "opts": [
+        "7 h",
+        "9 h",
+        "17 h"
+       ],
+       "a": "7 h",
+       "pts": 2
+      },
+      {
+       "q": "Combien coûte un café au lait ?",
+       "opts": [
+        "4 000 riels",
+        "5 000 riels",
+        "3 000 riels"
+       ],
+       "a": "4 000 riels",
+       "pts": 2
+      },
+      {
+       "q": "Qu'est-ce qui est interdit ?",
+       "opts": [
+        "fumer",
+        "téléphoner",
+        "manger"
+       ],
+       "a": "fumer",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "panneau",
+      "label": "Panneau dans une maison d'hôtes",
+      "title": "ផ្ទះសំណាក់សមុទ្រ",
+      "lines": [
+       "សូមដោះស្បែកជើងនៅមុខទ្វារ",
+       "សូមបិទភ្លើង ពេលចេញពីបន្ទប់",
+       "ហាមនិយាយខ្លាំងៗ ក្រោយម៉ោងដប់យប់",
+       "អាហារពេលព្រឹក៖ ពីម៉ោងប្រាំមួយកន្លះ ដល់ម៉ោងប្រាំបួន"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Que faut-il faire devant la porte ?",
+       "opts": [
+        "enlever ses chaussures",
+        "fermer la porte à clé",
+        "éteindre la lumière"
+       ],
+       "a": "enlever ses chaussures",
+       "pts": 2
+      },
+      {
+       "q": "Après 22 h, il est interdit de…",
+       "opts": [
+        "parler fort",
+        "prendre une douche",
+        "regarder la télé"
+       ],
+       "a": "parler fort",
+       "pts": 2
+      },
+      {
+       "q": "Le petit-déjeuner est servi…",
+       "opts": [
+        "de 6 h 30 à 9 h",
+        "de 7 h à 10 h",
+        "de 6 h 30 à 11 h"
+       ],
+       "a": "de 6 h 30 à 9 h",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "carte",
+      "label": "Carte postale",
+      "lines": [
+       "ជំរាបសួរម្ដាយ!",
+       "ខ្ញុំនៅកែបជាមួយមិត្តពីរនាក់។ យើងមកដល់ម្សិលមិញ ជិះឡានក្រុង។",
+       "អាកាសធាតុក្ដៅ ប៉ុន្តែមានខ្យល់។ ព្រឹកនេះ យើងទៅហែលទឹកនៅសមុទ្រ ហើយញ៉ាំត្រី។",
+       "ឆ្នេរនៅទីនេះស្អាតជាងឆ្នេរនៅកោះកុង។ ខ្ញុំនឹងត្រឡប់មកវិញថ្ងៃស្អែក។",
+       "នឹកម្ដាយណាស់! — ស្រីពៅ"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Avec qui Sreypov est-elle à Kep ?",
+       "opts": [
+        "avec deux amis",
+        "avec sa mère",
+        "seule"
+       ],
+       "a": "avec deux amis",
+       "pts": 2
+      },
+      {
+       "q": "Comment sont-ils venus ?",
+       "opts": [
+        "en bus",
+        "en train",
+        "en bateau"
+       ],
+       "a": "en bus",
+       "pts": 2
+      },
+      {
+       "q": "Qu'ont-ils fait ce matin ?",
+       "opts": [
+        "nager et manger du poisson",
+        "visiter un temple",
+        "faire du shopping"
+       ],
+       "a": "nager et manger du poisson",
+       "pts": 2
+      },
+      {
+       "q": "Quand rentre-t-elle ?",
+       "opts": [
+        "demain",
+        "ce soir",
+        "le mois prochain"
+       ],
+       "a": "demain",
+       "pts": 1
+      }
+     ]
+    }
+   ],
+   "pe": [
+    {
+     "t": "f",
+     "pts": 10,
+     "title": "Fiche d'inscription · Bibliothèque du Gardien",
+     "persona": "Tu es Sokha. Tu as 25 ans, tu es cambodgienne et tu es étudiante. Tu habites à Battambang. Remplis la fiche en khmer.",
+     "fields": [
+      {
+       "label": "ឈ្មោះ",
+       "fr": "Prénom",
+       "a": [
+        "សុខា"
+       ]
+      },
+      {
+       "label": "អាយុ",
+       "fr": "Âge",
+       "a": [
+        "ម្ភៃប្រាំ",
+        "ម្ភៃប្រាំឆ្នាំ",
+        "២៥",
+        "២៥ឆ្នាំ",
+        "25",
+        "25ឆ្នាំ"
+       ]
+      },
+      {
+       "label": "ជនជាតិ",
+       "fr": "Nationalité",
+       "a": [
+        "ខ្មែរ",
+        "ជនជាតិខ្មែរ"
+       ]
+      },
+      {
+       "label": "ការងារ",
+       "fr": "Profession",
+       "a": [
+        "និស្សិត"
+       ]
+      },
+      {
+       "label": "ទីក្រុង",
+       "fr": "Ville",
+       "a": [
+        "បាត់ដំបង"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "J'apprends le khmer depuis deux ans.",
+     "words": [
+      "ខ្ញុំ",
+      "រៀន",
+      "ភាសាខ្មែរ",
+      "ពីរឆ្នាំ",
+      "ហើយ"
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "Ce haut rouge est trop cher.",
+     "words": [
+      "អាវ",
+      "ពណ៌ក្រហម",
+      "នេះ",
+      "ថ្លៃ",
+      "ពេក"
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "Je voudrais trois bouteilles d'eau, s'il vous plaît.",
+     "words": [
+      "សុំ",
+      "ទឹក",
+      "បី",
+      "ដប"
+     ]
+    },
+    {
+     "t": "d",
+     "pts": 3,
+     "say": "ខ្ញុំរស់នៅភ្នំពេញជាមួយប្រពន្ធខ្ញុំ"
+    },
+    {
+     "t": "d",
+     "pts": 3,
+     "say": "ថ្ងៃនេះក្ដៅណាស់ ខ្ញុំចង់ផឹកទឹកកក"
+    }
+   ]
+  },
+  "B": {
+   "co": [
+    {
+     "title": "Document 1 · Une annonce au marché",
+     "v": "m",
+     "say": "សូមស្ដាប់! ថ្ងៃនេះ ផ្លែឈើទាំងអស់ថោក! ស្វាយមួយគីឡូ បីពាន់រៀល។ ក្រូចមួយគីឡូ បួនពាន់រៀល។ ផ្សារបិទម៉ោងប្រាំមួយល្ងាច។",
+     "qs": [
+      {
+       "q": "Combien coûte un kilo de mangues ?",
+       "opts": [
+        "3 000 riels",
+        "13 000 riels",
+        "30 000 riels"
+       ],
+       "a": "3 000 riels",
+       "pts": 2
+      },
+      {
+       "q": "Combien coûte un kilo d'oranges ?",
+       "opts": [
+        "4 000 riels",
+        "14 000 riels",
+        "400 riels"
+       ],
+       "a": "4 000 riels",
+       "pts": 2
+      },
+      {
+       "q": "À quelle heure ferme le marché ?",
+       "opts": [
+        "18 h",
+        "16 h",
+        "8 h"
+       ],
+       "a": "18 h",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 2 · Un message vocal",
+     "v": "f",
+     "say": "សួស្តីបង! អូនហ្នឹង។ ល្ងាចនេះ យើងទៅញ៉ាំបាយនៅហាងបាយខ្មែរ ជិតធនាគារ ម៉ោងប្រាំពីរ។ យកឆ័ត្រផង ព្រោះភ្លៀង!",
+     "qs": [
+      {
+       "q": "Que propose la personne ?",
+       "opts": [
+        "d'aller dîner",
+        "d'aller au cinéma",
+        "d'aller au marché"
+       ],
+       "a": "d'aller dîner",
+       "pts": 2
+      },
+      {
+       "q": "À quelle heure ?",
+       "opts": [
+        "19 h",
+        "17 h",
+        "7 h du matin"
+       ],
+       "a": "19 h",
+       "pts": 2
+      },
+      {
+       "q": "Pourquoi faut-il prendre un parapluie ?",
+       "opts": [
+        "parce qu'il pleut",
+        "parce qu'il fait chaud",
+        "parce qu'il y a du vent"
+       ],
+       "a": "parce qu'il pleut",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 3 · Un professeur parle de sa vie",
+     "v": "m",
+     "say": "ខ្ញុំឈ្មោះវណ្ណា។ ខ្ញុំធ្វើការជាគ្រូបង្រៀននៅកំពតប្រាំឆ្នាំហើយ។ ខ្ញុំរស់នៅជាមួយប្រពន្ធ និងកូនពីរនាក់។ រាល់ព្រឹក ខ្ញុំជិះកង់ទៅសាលារៀន។ ឆ្នាំក្រោយ ខ្ញុំចង់ទៅរៀននៅប្រទេសបារាំង។",
+     "qs": [
+      {
+       "q": "Quel est le métier de Vanna ?",
+       "opts": [
+        "professeur",
+        "médecin",
+        "policier"
+       ],
+       "a": "professeur",
+       "pts": 2
+      },
+      {
+       "q": "Depuis combien de temps travaille-t-il à Kampot ?",
+       "opts": [
+        "5 ans",
+        "2 ans",
+        "15 ans"
+       ],
+       "a": "5 ans",
+       "pts": 2
+      },
+      {
+       "q": "Comment va-t-il à l'école ?",
+       "opts": [
+        "à vélo",
+        "à moto",
+        "à pied"
+       ],
+       "a": "à vélo",
+       "pts": 2
+      },
+      {
+       "q": "Quel est son projet ?",
+       "opts": [
+        "étudier en France",
+        "travailler à Phnom Penh",
+        "acheter une maison"
+       ],
+       "a": "étudier en France",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "title": "Document 4 · Cinq petites scènes",
+     "v": "m",
+     "multi": [
+      {
+       "say": "សុំបាយសាច់មាន់មួយចាន និងទឹកក្រូចមួយកែវ",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "au restaurant",
+        "à la pharmacie",
+        "à la gare"
+       ],
+       "a": "au restaurant",
+       "pts": 1
+      },
+      {
+       "say": "ខ្ញុំក្អក ហើយឈឺក។ សុំថ្នាំក្អកផង",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "à la pharmacie",
+        "au marché",
+        "à la bibliothèque"
+       ],
+       "a": "à la pharmacie",
+       "pts": 1
+      },
+      {
+       "say": "ខ្ញុំចង់សាកខោនេះ។ មានធំជាងនេះទេ?",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "dans un magasin de vêtements",
+        "à l'hôtel",
+        "à la banque"
+       ],
+       "a": "dans un magasin de vêtements",
+       "pts": 1
+      },
+      {
+       "say": "រថភ្លើងទៅកំពត ចេញម៉ោងប៉ុន្មាន?",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "à la gare",
+        "à l'hôpital",
+        "dans un café"
+       ],
+       "a": "à la gare",
+       "pts": 1
+      },
+      {
+       "say": "បណ្ណាល័យបិទម៉ោងប៉ុន្មាន? ខ្ញុំចង់អានសៀវភៅនេះ",
+       "q": "Où se passe la scène ?",
+       "opts": [
+        "à la bibliothèque",
+        "au cinéma",
+        "au poste de police"
+       ],
+       "a": "à la bibliothèque",
+       "pts": 1
+      }
+     ]
+    }
+   ],
+   "ce": [
+    {
+     "doc": {
+      "kind": "mail",
+      "label": "Courriel",
+      "from": "ប្រធាន ចាន់ថា",
+      "lines": [
+       "ជំរាបសួរ ធីបូ",
+       "ស្អែក យើងមានប្រជុំម៉ោងប្រាំបួនព្រឹក នៅការិយាល័យជាន់ទីបី។ សូមយករបាយការណ៍របស់អ្នកមកជាមួយ។",
+       "ក្រោយប្រជុំ យើងនឹងទៅញ៉ាំបាយថ្ងៃត្រង់នៅហាងបាយ។"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Où a lieu la réunion ?",
+       "opts": [
+        "au bureau du 3e étage",
+        "au restaurant",
+        "au 2e étage"
+       ],
+       "a": "au bureau du 3e étage",
+       "pts": 2
+      },
+      {
+       "q": "Qu'est-ce que Thibault doit apporter ?",
+       "opts": [
+        "son rapport",
+        "son ordinateur",
+        "son CV"
+       ],
+       "a": "son rapport",
+       "pts": 2
+      },
+      {
+       "q": "Que feront-ils après la réunion ?",
+       "opts": [
+        "déjeuner au restaurant",
+        "aller au cinéma",
+        "rentrer à la maison"
+       ],
+       "a": "déjeuner au restaurant",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "affiche",
+      "label": "Petite annonce",
+      "title": "ហាងបាយ « អង្គរ » ត្រូវការចុងភៅម្នាក់",
+      "lines": [
+       "ត្រូវចេះធ្វើម្ហូបខ្មែរ និងម្ហូបបារាំង",
+       "ម៉ោងធ្វើការ៖ ពីម៉ោងដប់ព្រឹក ដល់ម៉ោងដប់យប់",
+       "ប្រាក់ខែ៖ ៤០០ ដុល្លារ",
+       "សូមផ្ញើប្រវត្តិរូបមកយើង"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Qui le restaurant cherche-t-il ?",
+       "opts": [
+        "un cuisinier",
+        "un serveur",
+        "un chauffeur"
+       ],
+       "a": "un cuisinier",
+       "pts": 2
+      },
+      {
+       "q": "Que doit savoir faire la personne ?",
+       "opts": [
+        "cuisiner khmer et français",
+        "parler anglais",
+        "conduire"
+       ],
+       "a": "cuisiner khmer et français",
+       "pts": 2
+      },
+      {
+       "q": "Quel est le salaire ?",
+       "opts": [
+        "400 $",
+        "40 $",
+        "4 000 $"
+       ],
+       "a": "400 $",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "panneau",
+      "label": "Panneau",
+      "title": "បណ្ណាល័យ",
+      "lines": [
+       "បើក៖ ពីម៉ោងប្រាំបីព្រឹក ដល់ម៉ោងប្រាំល្ងាច",
+       "ហាមញ៉ាំ និងផឹកក្នុងបណ្ណាល័យ",
+       "សូមនិយាយតិចៗ",
+       "កុំតេទូរស័ព្ទក្នុងបណ្ណាល័យ"
+      ]
+     },
+     "qs": [
+      {
+       "q": "À quelle heure ferme la bibliothèque ?",
+       "opts": [
+        "17 h",
+        "15 h",
+        "20 h"
+       ],
+       "a": "17 h",
+       "pts": 2
+      },
+      {
+       "q": "Qu'est-ce qui est interdit ?",
+       "opts": [
+        "manger et boire",
+        "lire",
+        "écrire"
+       ],
+       "a": "manger et boire",
+       "pts": 2
+      },
+      {
+       "q": "Que demande-t-on ?",
+       "opts": [
+        "de parler doucement",
+        "de parler anglais",
+        "de fermer la porte"
+       ],
+       "a": "de parler doucement",
+       "pts": 2
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "sms",
+      "label": "Message",
+      "from": "រតនា",
+      "lines": [
+       "សួស្តីបងស្រី!",
+       "ខ្ញុំសប្បាយចិត្តណាស់ ព្រោះខ្ញុំបានការងារថ្មីហើយ! ខ្ញុំធ្វើការនៅធនាគារមួយ នៅភ្នំពេញ។",
+       "ការិយាល័យខ្ញុំធំ ហើយស្អាត។ មិត្តរួមការងារចិត្តល្អ ប៉ុន្តែប្រធានខ្ញុំខឹងញឹកញាប់!",
+       "ខែក្រោយ ខ្ញុំនឹងមកលេងផ្ទះ។"
+      ]
+     },
+     "qs": [
+      {
+       "q": "Pourquoi Rotana est-elle contente ?",
+       "opts": [
+        "Elle a un nouveau travail",
+        "Elle a réussi un examen",
+        "Elle part en vacances"
+       ],
+       "a": "Elle a un nouveau travail",
+       "pts": 2
+      },
+      {
+       "q": "Où travaille-t-elle ?",
+       "opts": [
+        "dans une banque",
+        "dans une école",
+        "dans un hôtel"
+       ],
+       "a": "dans une banque",
+       "pts": 2
+      },
+      {
+       "q": "Comment est son chef ?",
+       "opts": [
+        "souvent fâché",
+        "très gentil",
+        "toujours absent"
+       ],
+       "a": "souvent fâché",
+       "pts": 2
+      },
+      {
+       "q": "Quand vient-elle à la maison ?",
+       "opts": [
+        "le mois prochain",
+        "demain",
+        "l'an prochain"
+       ],
+       "a": "le mois prochain",
+       "pts": 1
+      }
+     ]
+    }
+   ],
+   "pe": [
+    {
+     "t": "f",
+     "pts": 10,
+     "title": "Fiche de réservation · Auberge de Karazhan",
+     "persona": "Tu t'appelles Dara. Tu as 40 ans, tu es cambodgien et tu es chauffeur. Tu réserves une chambre pour deux nuits. Remplis la fiche en khmer.",
+     "fields": [
+      {
+       "label": "ឈ្មោះ",
+       "fr": "Prénom",
+       "a": [
+        "ដារ៉ា"
+       ]
+      },
+      {
+       "label": "អាយុ",
+       "fr": "Âge",
+       "a": [
+        "សែសិប",
+        "សែសិបឆ្នាំ",
+        "៤០",
+        "៤០ឆ្នាំ",
+        "40",
+        "40ឆ្នាំ"
+       ]
+      },
+      {
+       "label": "ជនជាតិ",
+       "fr": "Nationalité",
+       "a": [
+        "ខ្មែរ",
+        "ជនជាតិខ្មែរ"
+       ]
+      },
+      {
+       "label": "ការងារ",
+       "fr": "Profession",
+       "a": [
+        "អ្នកបើកឡាន"
+       ]
+      },
+      {
+       "label": "ស្នាក់នៅប៉ុន្មានយប់?",
+       "fr": "Nombre de nuits",
+       "a": [
+        "ពីរ",
+        "ពីរយប់",
+        "២",
+        "២យប់",
+        "2",
+        "2យប់"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "Le marché est près de la banque.",
+     "words": [
+      "ផ្សារ",
+      "នៅ",
+      "ជិត",
+      "ធនាគារ"
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "Hier, je suis allé au restaurant avec mes collègues.",
+     "words": [
+      "ម្សិលមិញ",
+      "ខ្ញុំ",
+      "បានទៅ",
+      "ហាងបាយ",
+      "ជាមួយមិត្តរួមការងារ"
+     ]
+    },
+    {
+     "t": "o",
+     "pts": 3,
+     "fr": "Il n'est jamais allé en France.",
+     "words": [
+      "គាត់",
+      "មិនដែល",
+      "ទៅ",
+      "ប្រទេសបារាំង",
+      "ទេ"
+     ]
+    },
+    {
+     "t": "d",
+     "pts": 3,
+     "say": "ឪពុកខ្ញុំជាកសិករ ម្ដាយខ្ញុំជាគ្រូបង្រៀន"
+    },
+    {
+     "t": "d",
+     "pts": 3,
+     "say": "ខ្ញុំទៅធ្វើការម៉ោងប្រាំពីរព្រឹក"
+    }
+   ]
+  }
+ },
+ "sl": [
+  {
+   "t": "g",
+   "q": "ខ្ញុំមានកូនពីរ___",
+   "fr": "J'ai deux enfants.",
+   "opts": [
+    "នាក់",
+    "ផ្លែ",
+    "ដប"
+   ],
+   "a": "នាក់"
+  },
+  {
+   "t": "g",
+   "q": "ផ្ទះនេះធំ___ផ្ទះនោះ",
+   "fr": "Cette maison est plus grande que celle-là.",
+   "opts": [
+    "ជាង",
+    "ដូច",
+    "ណាស់"
+   ],
+   "a": "ជាង"
+  },
+  {
+   "t": "g",
+   "q": "គាត់___ញ៉ាំសាច់គោទេ",
+   "fr": "Il ne mange jamais de bœuf.",
+   "opts": [
+    "មិនដែល",
+    "មិនទាន់",
+    "មិនអាច"
+   ],
+   "a": "មិនដែល"
+  },
+  {
+   "t": "g",
+   "q": "កុំរំខាន! ខ្ញុំ___ញ៉ាំបាយ",
+   "fr": "Ne dérange pas ! Je suis en train de manger.",
+   "opts": [
+    "កំពុង",
+    "ទើបតែ",
+    "នឹង"
+   ],
+   "a": "កំពុង"
+  },
+  {
+   "t": "g",
+   "q": "ស្អែក យើង___ទៅសៀមរាប",
+   "fr": "Demain, nous irons à Siem Reap.",
+   "opts": [
+    "នឹង",
+    "កំពុង",
+    "ទើបតែ"
+   ],
+   "a": "នឹង"
+  },
+  {
+   "t": "g",
+   "q": "សៀវភៅ___ខ្ញុំទិញម្សិលមិញ ល្អណាស់",
+   "fr": "Le livre que j'ai acheté hier est très bien.",
+   "opts": [
+    "ដែល",
+    "របស់",
+    "ជា"
+   ],
+   "a": "ដែល"
+  },
+  {
+   "t": "g",
+   "q": "ប្អូនស្រីខ្ញុំ___ភាសាជប៉ុន",
+   "fr": "Ma petite sœur parle japonais.",
+   "opts": [
+    "ចេះ",
+    "មក",
+    "ពាក់"
+   ],
+   "a": "ចេះ"
+  },
+  {
+   "t": "g",
+   "q": "គាត់___ធ្វើជាប៉ូលិសហើយ",
+   "fr": "Il n'est plus policier.",
+   "opts": [
+    "លែង",
+    "នៅតែ",
+    "កំពុង"
+   ],
+   "a": "លែង"
+  },
+  {
+   "t": "e",
+   "ctx": "« Je n'ai pas encore mangé. »",
+   "toks": [
+    "ខ្ញុំ",
+    "មិនដែល",
+    "ញ៉ាំ",
+    "បាយ",
+    "ទេ"
+   ],
+   "bad": 1,
+   "fix": "ខ្ញុំមិនទាន់ញ៉ាំបាយទេ"
+  },
+  {
+   "t": "e",
+   "ctx": "« Trois bouteilles de bière, s'il vous plaît. »",
+   "toks": [
+    "សុំ",
+    "ស្រាបៀរ",
+    "បី",
+    "នាក់"
+   ],
+   "bad": 3,
+   "fix": "សុំស្រាបៀរបីដប"
+  },
+  {
+   "t": "e",
+   "ctx": "« Elle porte un chapeau rouge. »",
+   "toks": [
+    "គាត់",
+    "ស្លៀក",
+    "មួក",
+    "ពណ៌ក្រហម"
+   ],
+   "bad": 1,
+   "fix": "គាត់ពាក់មួកពណ៌ក្រហម"
+  },
+  {
+   "t": "e",
+   "ctx": "« Où est l'hôpital ? »",
+   "toks": [
+    "មន្ទីរពេទ្យ",
+    "នៅ",
+    "អ្វី"
+   ],
+   "bad": 2,
+   "fix": "មន្ទីរពេទ្យនៅឯណា?"
+  },
+  {
+   "t": "e",
+   "ctx": "« J'ai mal à la tête. »",
+   "toks": [
+    "ខ្ញុំ",
+    "ឈឺ",
+    "ជើង"
+   ],
+   "bad": 2,
+   "fix": "ខ្ញុំឈឺក្បាល"
+  },
+  {
+   "t": "c",
+   "q": "« Ne fume pas ici ! »",
+   "opts": [
+    "កុំជក់បារីនៅទីនេះ",
+    "ត្រូវជក់បារីនៅទីនេះ",
+    "ខ្ញុំមិនជក់បារីទេ"
+   ],
+   "a": "កុំជក់បារីនៅទីនេះ"
+  },
+  {
+   "t": "c",
+   "q": "« Tu as déjà mangé ? — Pas encore. »",
+   "opts": [
+    "ញ៉ាំបាយហើយឬនៅ? — នៅទេ",
+    "ញ៉ាំបាយហើយឬនៅ? — ញ៉ាំហើយ",
+    "ញ៉ាំបាយទេ? — មិនដែលទេ"
+   ],
+   "a": "ញ៉ាំបាយហើយឬនៅ? — នៅទេ"
+  },
+  {
+   "t": "c",
+   "q": "« une grande maison »",
+   "opts": [
+    "ផ្ទះធំមួយ",
+    "ធំផ្ទះមួយ",
+    "មួយធំផ្ទះ"
+   ],
+   "a": "ផ្ទះធំមួយ"
+  },
+  {
+   "t": "c",
+   "q": "« Aujourd'hui, il fait plus chaud qu'hier. »",
+   "opts": [
+    "ថ្ងៃនេះក្ដៅជាងម្សិលមិញ",
+    "ថ្ងៃនេះក្ដៅដូចម្សិលមិញ",
+    "ម្សិលមិញក្ដៅជាងថ្ងៃនេះ"
+   ],
+   "a": "ថ្ងៃនេះក្ដៅជាងម្សិលមិញ"
+  },
+  {
+   "t": "c",
+   "q": "« deux tasses de café »",
+   "opts": [
+    "កាហ្វេពីរកែវ",
+    "ពីរកែវកាហ្វេ",
+    "កែវពីរកាហ្វេ"
+   ],
+   "a": "កាហ្វេពីរកែវ"
+  },
+  {
+   "t": "s",
+   "cats": [
+    "Avec នាក់",
+    "Avec ផ្លែ"
+   ],
+   "items": [
+    [
+     "សិស្ស",
+     0
+    ],
+    [
+     "គ្រូពេទ្យ",
+     0
+    ],
+    [
+     "កូន",
+     0
+    ],
+    [
+     "ស្វាយ",
+     1
+    ],
+    [
+     "ក្រូច",
+     1
+    ],
+    [
+     "ចេក",
+     1
+    ]
+   ]
+  },
+  {
+   "t": "s",
+   "cats": [
+    "Passé",
+    "Futur"
+   ],
+   "items": [
+    [
+     "ម្សិលមិញ",
+     0
+    ],
+    [
+     "ឆ្នាំមុន",
+     0
+    ],
+    [
+     "ខែមុន",
+     0
+    ],
+    [
+     "ស្អែក",
+     1
+    ],
+    [
+     "ឆ្នាំក្រោយ",
+     1
+    ],
+    [
+     "ខែក្រោយ",
+     1
+    ]
+   ]
+  }
+ ],
+ "slPick": {
+  "g": 4,
+  "e": 3,
+  "c": 2,
+  "s": 1
+ },
+ "slPts": 2.5,
+ "tiers": [
+  {
+   "min": 50,
+   "id": "pass",
+   "mention": "Réussi",
+   "reward": "Tabard de l'Œil violet et le titre « de l'Œil violet »",
+   "item": "kara_tabard"
+  },
+  {
+   "min": 65,
+   "id": "ab",
+   "mention": "Assez bien",
+   "reward": "Chevalière de l'Œil violet",
+   "item": "kara_ring"
+  },
+  {
+   "min": 80,
+   "id": "b",
+   "mention": "Bien",
+   "reward": "La monture Minuit, le destrier d'Attumen",
+   "mount": "midnight"
+  },
+  {
+   "min": 90,
+   "id": "tb",
+   "mention": "Très bien",
+   "reward": "Atiesh, grand bâton du Gardien (légendaire) et le titre « élève de Medivh »",
+   "item": "atiesh"
+  }
+ ]
+}

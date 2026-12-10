@@ -6,7 +6,7 @@ const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
   p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
-  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe'
+  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe', r: 'Lis le document', f: 'Remplis la fiche'
 };
 
 // Affiche du texte khmer, avec sa translittération : celle de l'item si elle existe,
@@ -35,6 +35,7 @@ export function answerText(it) {
   if (it.t === 'd') return it.say;
   if (it.t === 'e') return it.fix;
   if (it.t === 'sy') return it.target;
+  if (it.t === 'f') return it.fields.map(f => `${f.label} : ${f.a[0]}`).join(' · ');
   if (it.t === 'g') return it.q.replace('___', it.a);
   return it.a ?? '';
 }
@@ -95,12 +96,20 @@ function groupCard(el, it, ctx) {
   $('[data-gotit]', el).onclick = () => { stop?.(); ctx.done(true, { silent: true, skipped: true }); };
 }
 
+// Document écrit type DELF (SMS, courriel, affiche, panneau, carte postale)
+export function docHTML(d, ctx) {
+  return `<div class="doc doc-${esc(d.kind || 'note')}"><div class="doclabel">${esc(d.label || '')}</div>${d.from ? `<div class="docfrom">De : ${kmHTML(d.from, ctx)}</div>` : ''}${d.title ? `<div class="doct">${kmHTML(d.title, ctx)}</div>` : ''}${(d.lines || []).map(l => `<p>${kmHTML(l, ctx)}</p>`).join('')}</div>`;
+}
+const docTitle = it => it.docTitle ? `<div class="doctitle">${esc(it.docTitle)}</div>` : '';
+
 const renderers = {
   // Choix multiples : c, g, l, num, dlg
   c(el, it, ctx, api, head) {
     let top = '';
     if (it.t === 'l') {
-      top = `${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
+      top = `${docTitle(it)}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
+    } else if (it.t === 'r') {
+      top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
       top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}<div class="small" style="margin-top:4px"><a href="#" data-tr>Traduire</a><span class="hidden" data-trtxt> — ${esc(it.fr || '')}</span></div></div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
@@ -118,7 +127,7 @@ const renderers = {
     }).join('')}</div></div>`;
     wireSay(el);
     $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
-    if (it.t === 'l' || it.t === 'dlg' || it.qsay) setTimeout(() => speak(it.t === 'l' ? it.say : it.t === 'dlg' ? it.line : it.qsay, { voice: it.v || 'f' }), 250);
+    if ((it.t === 'l' && !it.noAuto) || it.t === 'dlg' || it.qsay) setTimeout(() => speak(it.t === 'l' ? it.say : it.t === 'dlg' ? it.line : it.qsay, { voice: it.v || 'f' }), 250);
     let answered = false;
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
       if (answered) return; answered = true;
@@ -146,7 +155,7 @@ const renderers = {
       if (sel.dataset.i === b.dataset.i) {
         [sel, b].forEach(x => { x.classList.add('ok'); x.disabled = true; x.style.outline = ''; });
         sel = null; left--;
-        if (left === 0) ctx.done(miss === 0, { answer: '', note: miss ? `${miss} erreur(s) d'association` : '' });
+        if (left === 0) ctx.done(miss === 0, { answer: '', miss, note: miss ? `${miss} erreur(s) d'association` : '' });
       } else {
         miss++; ctx.onMiss?.(); [sel, b].forEach(x => { x.classList.add('ko'); x.style.outline = ''; const y = x; setTimeout(() => y.classList.remove('ko'), 400); }); sel = null;
       }
@@ -183,7 +192,7 @@ const renderers = {
     chk.onclick = () => {
       chk.disabled = true; inp.disabled = true;
       const ok = it.a.some(a => normKm(a) === normKm(inp.value) || (/[ឣ-ឳ]/.test(a) && looseKm(a) === looseKm(inp.value)));
-      ctx.done(ok, { answer: it.a[0] });
+      ctx.done(ok, { answer: it.a[0], typed: inp.value });
     };
     setTimeout(() => inp.focus(), 50);
   },
@@ -195,7 +204,7 @@ const renderers = {
     setTimeout(() => speak(it.say, { voice: it.v || 'f' }), 250);
     const inp = $('.inp', el), chk = $('[data-check]', el);
     inp.addEventListener('input', () => chk.disabled = !inp.value.trim());
-    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(normKm(inp.value) === normKm(it.say), { answer: it.say }); };
+    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(normKm(inp.value) === normKm(it.say), { answer: it.say, typed: inp.value }); };
     if (!hasAudio(it.say)) { chk.disabled = false; chk.textContent = 'Passer (pas d\'audio)'; chk.onclick = () => ctx.done(true, { answer: it.say, note: 'Exercice passé faute d\'audio : il ne compte pas.', skipped: true }); }
   },
 
@@ -211,7 +220,7 @@ const renderers = {
       if (x[1] === +c.dataset.c) {
         const t = sel.cloneNode(true); t.classList.remove('sel'); t.classList.add('ok'); t.disabled = true; t.style.pointerEvents = 'none'; $('[data-in]', c).append(t);
         sel.remove(); sel = null; left--;
-        if (left === 0) ctx.done(miss === 0, { note: miss ? `${miss} erreur(s) de classement` : '' });
+        if (left === 0) ctx.done(miss === 0, { miss, note: miss ? `${miss} erreur(s) de classement` : '' });
       } else { miss++; ctx.onMiss?.(); c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 350); }
     });
   },
@@ -249,6 +258,27 @@ const renderers = {
     $('[data-known]', el).onclick = () => ctx.done(true, { silent: true, skipNext: !!it.withCheck });
   },
 
+  // Fiche à remplir (examen) : chaque case compte, le score est la part de cases justes
+  f(el, it, ctx, api, head) {
+    el.innerHTML = `<div class="ex">${head}<div class="doc doc-form"><div class="doclabel">${esc(it.title || 'Fiche')}</div><p class="small">${esc(it.persona || '')}</p>${it.fields.map((f, k) => `<label class="ffield"><span class="flabel">${kmHTML(f.label, ctx)}<small>${esc(f.fr || '')}</small></span><input class="inp" data-f="${k}" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="fans hidden" data-fa="${k}"></span></label>`).join('')}</div><button class="btn block" data-check disabled>Vérifier</button></div>`;
+    const ins = $$('[data-f]', el), chk = $('[data-check]', el);
+    ins.forEach((inp, k) => {
+      inp.addEventListener('input', () => chk.disabled = !ins.some(x => x.value.trim()));
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); (ins[k + 1] || chk).focus(); } });
+    });
+    chk.onclick = () => {
+      chk.disabled = true; let good = 0;
+      ins.forEach((inp, k) => {
+        const f = it.fields[k], v = inp.value.trim(), ok = !!v && f.a.some(a => normKm(a) === normKm(v) || a.toLowerCase() === v.toLowerCase());
+        inp.disabled = true; inp.classList.add(ok ? 'ok' : 'ko'); if (ok) good++;
+        if (!ok) { const a = $(`[data-fa="${k}"]`, el); a.innerHTML = '→ ' + kmHTML(f.a[0], ctx); a.classList.remove('hidden'); }
+      });
+      const score = good / ins.length;
+      ctx.done(score === 1, { score, answer: good < ins.length ? answerText(it) : '', note: `${good} case${good > 1 ? 's' : ''} juste${good > 1 ? 's' : ''} sur ${ins.length}` });
+    };
+    setTimeout(() => ins[0].focus(), 50);
+  },
+
   // Assemblage de syllabe (zone d'écriture)
   sy(el, it, ctx, api, head) {
     const parts = shuffle([...it.parts.map((p, k) => ({ v: p, k })), ...(it.extra || []).map((p, k) => ({ v: p, k: 100 + k }))]);
@@ -263,7 +293,7 @@ const renderers = {
     chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
   }
 };
-['g', 'l', 'num', 'dlg'].forEach(k => renderers[k] = renderers.c);
+['g', 'l', 'num', 'dlg', 'r'].forEach(k => renderers[k] = renderers.c);
 
 /* ---------- Fiches de grammaire (data/grammar.json) ---------- */
 const KM_RUN = /[◌ក-៿​]+/g;
