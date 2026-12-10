@@ -1862,7 +1862,7 @@ function examRoom(c, room, ri, list) {
   const E = D.exam, nR = E.rooms.length, A = room.abil;
   const fctx = { translit: !!c.opts.translit, fac: v => fac(c, v) };
   const R = { i: 0, pts: 0, errs: 0, lost: 0, timed: false, answered: false, tm: [] };
-  const stop = () => { R.tm.forEach(t => clearTimeout(t)); R.tm = []; };
+  const stop = () => { R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   const typing = it => ['t', 'd', 'f'].includes(it.t);
   return new Promise(async done => {
     themeOn(room);
@@ -1871,7 +1871,7 @@ function examRoom(c, room, ri, list) {
     prefetchAudio(list.map(it => it.say).filter(Boolean));
     const secOf = it => A.id === 'stone' && it.t !== 'f' ? Math.round(A.sec * .75) : A.sec;
     const hud = it => `<div class="hud exhud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon(room.icon, { frame: false, size: 18, color: room.c })}<b>${esc(room.boss)}</b></div><div class="bar exbar"><i style="width:${R.i / list.length * 100}%"></i></div></div></div>
-      <div class="row small exline"><span>${E.rooms.map((x, k) => `<i class="rdot ${k < ri ? 'done' : k === ri ? 'on' : ''}"></i>`).join('')} ${esc(room.epreuve)} · ${R.i + 1}/${list.length}</span><span class="grow"></span><span class="rage">${esc(A.name)} <b>${R.errs % 3}</b>/3</span></div>${R.timed && A.id !== 'spray' ? `<div class="timer"><i data-timer></i></div>` : ''}</div>`;
+      <div class="row small exline"><span>${E.rooms.map((x, k) => `<i class="rdot ${k < ri ? 'done' : k === ri ? 'on' : ''}"></i>`).join('')} ${esc(room.epreuve)} · ${R.i + 1}/${list.length}</span><span class="grow"></span><span class="rage">${esc(A.name)} <b>${R.errs % 3}</b>/3</span></div>${R.timed && A.id !== 'spray' && A.id !== 'stone' ? `<div class="timer"><i data-timer></i></div>` : ''}</div>`;
     const show = () => {
       stop();
       const it = list[R.i]; window.__azkItem = it; R.answered = false;
@@ -1881,15 +1881,51 @@ function examRoom(c, room, ri, list) {
       renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(it, ok, info) });
       if (!R.timed) return;
       const ex = $('#ex'), sec = secOf(it);
+      const fail = info => { if (R.answered) return; $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(it, false, info); };
       if (A.id === 'spray') {
         ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🌊 ${esc(A.name)} : le document se brouille dans ${sec} s</div>`);
         R.tm.push(setTimeout(() => { if (R.answered) return; $('#ex')?.classList.add('docfade'); floatText('🌊 Les embruns brouillent le document'); }, sec * 1000));
         return;
       }
-      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ ${esc(A.name)} : ${sec} secondes pour répondre</div>`);
+      // Regard de pierre : la pierre monte sur l'exercice ; chaque lettre tapée ou mot placé la fait reculer
+      if (A.id === 'stone') {
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🪨 ${esc(A.name)} : la pierre monte ! Écris pour la repousser.</div>`);
+        const card = $('#ex .ex'); card.classList.add('stoned'); card.insertAdjacentHTML('beforeend', '<div class="stoneov" aria-hidden="true"></div>');
+        const st = $('.stoneov', card); let left = sec;
+        const draw = () => { st.style.height = `${Math.max(0, Math.min(100, (1 - left / sec) * 100))}%`; };
+        const push = () => { if (R.answered) return; left = Math.min(sec, left + 1.5); draw(); st.classList.remove('crack'); void st.offsetWidth; st.classList.add('crack'); };
+        card.addEventListener('input', push);
+        card.addEventListener('click', e => { if (e.target.closest('.tile')) push(); });
+        R.tm.push(setInterval(() => { if (R.answered) return; left -= .2; draw(); if (left <= 0) fail({ timeout: true, petrified: true }); }, 200));
+        draw(); return;
+      }
+      const extra = A.id === 'broadside' ? ', et la fumée cache les réponses' : A.id === 'check' ? ' · ♞ gare au cavalier' : '';
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ ${esc(A.name)} : ${sec} secondes pour répondre${extra}</div>`);
       const bar = $('[data-timer]'); bar.style.transition = `width ${sec}s linear`;
       requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '0%'; }));
-      R.tm.push(setTimeout(() => { if (R.answered) return; $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(it, false, { timeout: true }); }, sec * 1000));
+      R.tm.push(setTimeout(() => fail({ timeout: true }), sec * 1000));
+      // Bordée : le navire tangue, la fumée de canon cache les réponses ; trois tapes la chassent
+      if (A.id === 'broadside') {
+        sfx('hit'); floatText('💥 Bordée !');
+        ex.classList.add('rock'); R.tm.push(setTimeout(() => $('#ex')?.classList.remove('rock'), 2400));
+        const box = $('#ex .opts');
+        if (box) {
+          let taps = 3;
+          box.insertAdjacentHTML('beforeend', '<button class="smokeov" data-smoke>💨 Fumée de canon !<small>Tape 3 fois pour la chasser</small></button>');
+          const sb = $('[data-smoke]', box);
+          sb.onclick = () => { taps--; sfx('hit'); sb.style.opacity = .4 + taps * .2; if (taps <= 0) sb.remove(); else sb.querySelector('small').textContent = `Encore ${taps} fois`; };
+        }
+      }
+      // Échec au roi : au bout de 5 s, le cavalier de l'amiral saute et deux réponses changent de place
+      if (A.id === 'check') R.tm.push(setTimeout(() => {
+        if (R.answered) return;
+        const box = ['.opts', '[data-bank]'].map(q => $(`#ex ${q}`)).find(b => b && b.children.length > 1);
+        if (!box) return;
+        const [a, b] = shuffle([...box.children]).slice(0, 2), ph = document.createElement('span');
+        box.replaceChild(ph, a); box.replaceChild(a, b); box.replaceChild(b, ph);
+        [a, b].forEach(x => { x.classList.remove('knight'); void x.offsetWidth; x.classList.add('knight'); });
+        sfx('hit'); floatText('♞ Le cavalier saute !');
+      }, 5000));
     };
     const answer = (it, ok, info = {}) => {
       if (R.answered) return; R.answered = true; stop();
@@ -1903,10 +1939,10 @@ function examRoom(c, room, ri, list) {
       const say = sayOf(it);
       if (say && ok) speak(say, { voice: it.v || 'f' });
       const ans = !ok && it.t !== 'f' ? answerText(it) : '';
-      const head = ok ? PRAISE[Math.random() * PRAISE.length | 0] : info.timeout ? 'Trop tard…' : part > 0 ? 'Presque !' : 'Raté…';
+      const head = ok ? PRAISE[Math.random() * PRAISE.length | 0] : info.petrified ? 'Pétrifié…' : info.timeout ? 'Trop tard…' : part > 0 ? 'Presque !' : 'Raté…';
       const foot = document.createElement('div');
       foot.className = 'foot ' + (ok ? 'good' : 'bad');
-      foot.innerHTML = `<div class="inner"><div class="fb"><h3>${head}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${trig ? `<div class="small abilhit">💥 ${esc(A.name)} ! −1 point${ri < nR && R.i + 1 < list.length ? `, et ${A.id === 'spray' ? 'le prochain document se brouillera' : 'la prochaine question sera chronométrée'}` : ''}.</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+      foot.innerHTML = `<div class="inner"><div class="fb"><h3>${head}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${trig ? `<div class="small abilhit">💥 ${esc(A.name)} ! −1 point${R.i + 1 < list.length ? `, et ${esc(A.next || 'la prochaine question sera chronométrée')}` : ''}.</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
       document.body.append(foot);
       if (trig) { sfx('hit'); later(() => floatText(`💥 ${A.name}`), 60); }
       $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });

@@ -3,43 +3,45 @@
  "title": "Le Repaire de la Voile sanglante",
  "short": "Examen final A1",
  "place": "Vallée de Strangleronce · une crique cachée près de Baie-du-Butin",
- "intro": "La flotte de la Voile sanglante est revenue des mers du Sud avec le trésor d'un temple khmer, et elle mouille dans une crique cachée de Strangleronce. Monte à l'abordage : quatre épreuves de 25 points, comme au DELF A1. Il faut 50 points sur 100, et au moins 5 points dans chaque épreuve.",
+ "intro": "La flotte de la Voile sanglante, le Courant, la Chance de la demoiselle et la Voile cramoisie, est revenue des mers du Sud avec le trésor d'un temple khmer. Elle mouille dans une crique cachée de Strangleronce. Monte à l'abordage : quatre épreuves de 25 points, comme au DELF A1. Il faut 50 points sur 100, et au moins 5 points dans chaque épreuve.",
  "rooms": [
   {
    "id": "co",
    "epreuve": "Compréhension de l'oral",
-   "boss": "Quartier-maître Hurlevague",
-   "place": "Le pont du navire-amiral",
+   "boss": "Capitaine Soulaquille",
+   "place": "Le pont du Courant",
    "icon": "pirate",
    "fx": "mist",
    "c": "#e05b4b",
    "bg": "#3a1410",
-   "story": "Sur le pont, le quartier-maître Hurlevague fait passer les messages volés dans les mers du Sud : annonces, messages sur répondeur, conversations de l'équipage. Écoute-les bien : il te posera des questions sur ce que tu as entendu.",
+   "story": "Sur le pont du Courant, le capitaine Soulaquille aboie ses ordres et fait passer les messages volés dans les mers du Sud : annonces, messages sur répondeur, conversations de l'équipage. Écoute-les bien : il te posera des questions sur ce que tu as entendu.",
    "rule": "Tu peux réécouter chaque document. Une question, une réponse.",
-   "win": "Le quartier-maître passe par-dessus bord !",
+   "win": "Le capitaine Soulaquille passe par-dessus bord !",
    "abil": {
     "id": "broadside",
     "name": "Bordée",
-    "desc": "à la 3e erreur, les canons tonnent : −1 point, et la question suivante n'a que 30 secondes.",
+    "desc": "à la 3e erreur, les canons tonnent : −1 point. À la question suivante, la fumée cache les réponses (tape-la pour la chasser), et tu n'as que 30 secondes.",
+    "next": "la fumée de canon cachera la prochaine question",
     "sec": 30
    }
   },
   {
    "id": "ce",
    "epreuve": "Compréhension des écrits",
-   "boss": "Cartographe Encrenoire",
-   "place": "La cabine du cartographe",
+   "boss": "Capitaine Eau-Plate",
+   "place": "Sa cabine, à bord de la Chance de la demoiselle",
    "icon": "scroll",
    "fx": "dust",
    "c": "#d8b070",
    "bg": "#4a3418",
-   "story": "Le cartographe de la flotte garde tout ce que les pirates ont rapporté des mers du Sud : messages, affiches, lettres, petites annonces. Lis-les attentivement : le chemin du trésor est écrit quelque part.",
+   "story": "Sur la table du capitaine Eau-Plate, des cartes et des plans sont déroulés : tout ce que la flotte a rapporté des mers du Sud, messages, affiches, lettres, petites annonces. Lis-les attentivement : le chemin du trésor est écrit quelque part.",
    "rule": "Prends ton temps : il n'y a pas de chrono.",
-   "win": "Le cartographe se rend et lâche ses cartes.",
+   "win": "Le capitaine Eau-Plate se rend et lâche ses cartes.",
    "abil": {
     "id": "spray",
     "name": "Embruns",
     "desc": "à la 3e erreur, une vague balaie la cabine : −1 point, et le document suivant se brouille au bout de 20 secondes.",
+    "next": "le prochain document se brouillera",
     "sec": 20
    }
   },
@@ -47,37 +49,39 @@
    "id": "pe",
    "epreuve": "Production écrite",
    "boss": "Le naga à sept têtes",
-   "place": "La cale · le trésor du temple",
+   "place": "La cale de la Voile cramoisie · le trésor du temple",
    "icon": "temple",
    "fx": "bubbles",
    "c": "#7fd8a0",
    "bg": "#123a28",
-   "story": "Au fond de la cale dort le trésor pillé dans un temple pris dans les racines, au-delà des mers du Sud. Son gardien de pierre, un naga à sept têtes, s'est réveillé à bord. Pour passer, grave tes réponses en khmer, comme les inscriptions du temple.",
+   "story": "Au fond de la cale de la Voile cramoisie dort le trésor pillé dans un temple pris dans les racines, au-delà des mers du Sud. Son gardien de pierre, un naga à sept têtes, s'est réveillé à bord. Pour passer, grave tes réponses en khmer, comme les inscriptions du temple.",
    "rule": "Utilise le clavier khmer. Les fautes de frappe comptent.",
    "win": "Le naga à sept têtes se rendort, apaisé.",
    "abil": {
     "id": "stone",
     "name": "Regard de pierre",
-    "desc": "à la 3e erreur, les sept têtes te fixent : −1 point, et la question suivante n'a que 60 secondes.",
+    "desc": "à la 3e erreur, les sept têtes te fixent : −1 point. À la question suivante, la pierre monte sur l'exercice : écris pour la repousser. Si elle recouvre tout, tu es pétrifié.",
+    "next": "la pierre montera à la prochaine question",
     "sec": 60
    }
   },
   {
    "id": "sl",
    "epreuve": "Structures de la langue",
-   "boss": "Amiral Crochenoir",
-   "place": "La cabine de l'amiral · une partie d'ouk chaktrang",
+   "boss": "Amiral Firallon",
+   "place": "Sa cabine, sous le pont de la Voile cramoisie · une partie d'ouk chaktrang",
    "icon": "crown",
    "fx": "embers",
    "c": "#ffd24a",
    "bg": "#3a2a08",
-   "story": "L'amiral a rapporté de son pillage un échiquier khmer, et il joue ton sort à l'ouk chaktrang. Chaque pièce est un mot : place-les dans le bon ordre, et la partie sera à toi.",
+   "story": "L'amiral Firallon, maître de la flotte, a rapporté de son pillage un échiquier khmer, et il joue ton sort à l'ouk chaktrang. Chaque pièce est un mot : place-les dans le bon ordre, et la partie sera à toi.",
    "rule": "Grammaire et vocabulaire : chaque coup compte.",
-   "win": "Échec et mat : l'amiral Crochenoir rend son épée.",
+   "win": "Échec et mat : l'amiral Firallon rend son épée.",
    "abil": {
     "id": "check",
     "name": "Échec au roi",
-    "desc": "à la 3e erreur, l'amiral met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes.",
+    "desc": "à la 3e erreur, l'amiral met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes. Au bout de 5 secondes, son cavalier saute : deux réponses changent de place.",
+    "next": "la prochaine question sera chronométrée, et gare au cavalier",
     "sec": 15
    }
   }
@@ -1320,7 +1324,7 @@
    "min": 65,
    "id": "ab",
    "mention": "Assez bien",
-   "reward": "Chevalière de l'amiral Crochenoir",
+   "reward": "Chevalière de l'amiral Firallon",
    "item": "admiral_ring"
   },
   {

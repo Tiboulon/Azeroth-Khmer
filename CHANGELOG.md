@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.34.2 — Les vrais capitaines de la Voile sanglante, et des capacités plus spectaculaires
+*10 décembre 2026*
+
+- Les boss de l'examen final sont maintenant les chefs de la Voile sanglante du jeu : le capitaine Soulaquille sur le pont du Courant (oral), le capitaine Eau-Plate et ses cartes à bord de la Chance de la demoiselle (écrits), le naga à sept têtes dans la cale de la Voile cramoisie (production écrite) et l'amiral Firallon, qui joue ton sort à l'ouk chaktrang (structures).
+- Bordée : en plus du chrono, le navire tangue et la fumée de canon cache les réponses. Tape-la trois fois pour la chasser.
+- Regard de pierre : le chrono devient de la pierre qui monte sur l'exercice. Chaque lettre tapée ou mot placé la repousse ; si elle recouvre tout, tu es pétrifié.
+- Échec au roi : au bout de 5 secondes, le cavalier de l'amiral saute et deux réponses changent de place.
+- La chevalière devient la Chevalière de l'amiral Firallon.
+
 ## 0.34.1 — L'examen final quitte Karazhan pour la Voile sanglante
 *10 décembre 2026*
 

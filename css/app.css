@@ -506,3 +506,17 @@ ul.rules{margin:4px 0;padding-left:18px}ul.rules li{margin:3px 0}
 .verdict{text-align:center;font-family:'Marcellus SC',serif;font-size:2rem;margin:8px 0 2px}
 .verdict.ok{color:#8fe39e}.verdict.ko{color:#f0907f}
 .small.ok,span.ok{color:#8fe39e}
+/* Capacités de l'examen : fumée de canon, pierre qui monte, cavalier */
+#ex.rock .ex{animation:rock .8s ease-in-out 3}
+@keyframes rock{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-1.6deg) translateY(3px)}75%{transform:rotate(1.6deg) translateY(-3px)}}
+#ex .opts{position:relative}
+.smokeov{position:absolute;inset:-6px;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:14px;color:#f3e9d8;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;
+  background:radial-gradient(circle at 30% 35%,#5a5550 0,#2c2926 45%,transparent 70%),radial-gradient(circle at 70% 60%,#4a4642 0,#232020 50%,transparent 75%),#1b1917ee;box-shadow:0 0 24px 10px #1b1917cc;transition:opacity .2s;text-shadow:0 2px 4px #000}
+.smokeov small{font-weight:400;font-size:.85rem;opacity:.9}
+.ex.stoned{position:relative}
+.stoneov{position:absolute;left:-6px;right:-6px;bottom:-6px;height:0;pointer-events:none;z-index:6;border-radius:8px 8px 12px 12px;opacity:.86;transition:height .2s linear;
+  background:repeating-linear-gradient(135deg,#00000014 0 6px,transparent 6px 14px),radial-gradient(circle at 20% 30%,#8d8a83 0,transparent 40%),linear-gradient(#77746d,#55524c);border-top:3px solid #a9a59b;box-shadow:0 -4px 10px #0007}
+.stoneov.crack{animation:crack .3s}
+@keyframes crack{0%{filter:brightness(1.6)}100%{filter:none}}
+.knight{animation:knight .6s ease-out}
+@keyframes knight{0%{transform:translate(0,0) scale(1)}40%{transform:translate(18px,-22px) scale(1.08);box-shadow:0 0 16px #ffd24a}100%{transform:translate(0,0) scale(1)}}
