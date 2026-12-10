@@ -520,3 +520,9 @@ ul.rules{margin:4px 0;padding-left:18px}ul.rules li{margin:3px 0}
 @keyframes crack{0%{filter:brightness(1.6)}100%{filter:none}}
 .knight{animation:knight .6s ease-out}
 @keyframes knight{0%{transform:translate(0,0) scale(1)}40%{transform:translate(18px,-22px) scale(1.08);box-shadow:0 0 16px #ffd24a}100%{transform:translate(0,0) scale(1)}}
+/* Courrier du jour : la série de 7 jours */
+.logtrack{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.lday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;border:1px solid var(--line);border-radius:8px;background:#0004;color:var(--muted);min-height:48px}
+.lday b{font-size:1.05rem}.lday small{font-size:.65rem}
+.lday.got{border-color:#7fd17f66;color:#9fd6a0;background:#16301c66}
+.lday.now{border-color:var(--gold);color:var(--gold);background:#3a2a0888;box-shadow:0 0 10px #ffd24a55}

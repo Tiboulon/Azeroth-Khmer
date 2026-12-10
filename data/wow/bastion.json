@@ -339,6 +339,61 @@
    ]
   },
   {
+   "id": "post",
+   "lvl": 10,
+   "name": {
+    "A": "Bureau de poste",
+    "H": "Relais postal"
+   },
+   "icon": "mailbox",
+   "feature": "post",
+   "req": "hall",
+   "desc": "Le courrier de chaque jour et le coffre de chaque semaine arrivent ici, plus généreux à chaque niveau.",
+   "levels": [
+    {
+     "cost": {
+      "wood": 6,
+      "copper": 500
+     },
+     "look": {
+      "A": "Une boîte aux lettres bleue au coin de la place.",
+      "H": "Une boîte aux lettres cabossée, peinte aux couleurs de la Horde."
+     }
+    },
+    {
+     "cost": {
+      "wood": 14,
+      "stone": 4,
+      "iron": 4,
+      "scroll": 3,
+      "copper": 3000
+     },
+     "look": {
+      "A": "Un comptoir, un facteur nain et des sacs de lettres.",
+      "H": "Un comptoir et un gobelin qui trie le courrier en râlant."
+     }
+    },
+    {
+     "cost": {
+      "wood": 22,
+      "stone": 8,
+      "iron": 10,
+      "scroll": 6,
+      "copper": 10000
+     },
+     "look": {
+      "A": "Des griffons messagers se posent sur le toit.",
+      "H": "Des coursiers wyvernes partent vers tout Kalimdor."
+     }
+    }
+   ],
+   "perks": [
+    "+50 % sur le courrier du jour et le coffre de la semaine.",
+    "Série protégée : un jour manqué ne remet plus ta série à zéro.",
+    "+100 % au lieu de +50 %, et un jeton de bataille en plus le 7e jour de chaque série."
+   ]
+  },
+  {
    "id": "stable",
    "lvl": 18,
    "name": {

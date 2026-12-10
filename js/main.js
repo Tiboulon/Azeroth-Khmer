@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, loginCheck, LOGIN_DAYS, postMult } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -49,9 +49,16 @@ async function boot() {
     if (!sc || sc.scrollHeight <= sc.clientHeight) e.preventDefault();
   }, { passive: false });
   if (me()) { restTick(me()); saveLocal(); }
-  document.addEventListener('visibilitychange', () => { const c = me(); if (!c) return; restTick(c); saveLocal(); });
+  document.addEventListener('visibilitychange', () => {
+    const c = me(); if (!c || document.hidden) return; restTick(c); saveLocal();
+    // l'app restée ouverte en arrière-plan d'un jour à l'autre : le courrier arrive au retour
+    if (!document.body.classList.contains('in-run') && !document.querySelector('.modal-bg')) loginReward(c);
+  });
+  booting = true;
   me() ? hub() : select();
-  whatsNew();
+  await whatsNew();
+  booting = false;
+  if (me()) loginReward(me());
 }
 
 /* ---- Nouveautés : journal des mises à jour (data/changelog.json, la version la plus récente en tête) ---- */
@@ -66,7 +73,28 @@ function whatsNew() {
   let seen = null; try { seen = localStorage.getItem(VER_KEY); localStorage.setItem(VER_KEY, cur); } catch { return; }
   if (seen === cur || (!seen && !S.chars.length)) return;
   const i = seen ? L.findIndex(e => e.v === seen) : -1;
-  showLog(L.slice(0, i > 0 ? Math.min(i, 3) : 3), 'Nouveautés');
+  return showLog(L.slice(0, i > 0 ? Math.min(i, 3) : 3), 'Nouveautés');
+}
+
+/* ---- Courrier du jour et coffre de la semaine (à l'ouverture, automatiques) ---- */
+let booting = false, loginBusy = false;
+const loginTrack = slot => `<div class="logtrack">${LOGIN_DAYS.map((p, i) => `<div class="lday ${i < slot ? 'got' : i === slot ? 'now' : ''}">${i === 6 ? icon('chest', { frame: false, size: 22, color: i <= slot ? '#ffd24a' : '#8a7a5a' }) : `<b>${i + 1}</b>`}<small>${i === 6 ? '×2' : `J${i + 1}`}</small></div>`).join('')}</div>`;
+async function loginReward(c) {
+  if (booting || loginBusy || !c || !D.bastion) return;
+  const r = loginCheck(c); if (!r) return;
+  loginBusy = true; saveLocal();
+  const line = (ico, txt) => `<div class="item"><span class="row" style="gap:8px">${ico}<span>${txt}</span></span></div>`;
+  const gifts = g => [g.rest ? line(icon('inn', { frame: false, size: 22, color: '#7ab8ff' }), `<b>+${g.rest} XP de repos</b><div class="small muted">la réserve double l'XP que tu gagnes en apprenant</div>`) : '',
+    line(icon('coins', { frame: false, size: 22, color: '#ffd24a' }), money(g.copper)),
+    g.tokens ? line(icon('token', { frame: false, size: 22, color: '#ffd24a' }), `+${g.tokens} jeton de bataille`) : ''].join('');
+  const L = c.login, post = bLevel(c, 'post');
+  sfx('loot');
+  await modal(`<div class="center">${icon('mailbox', { size: 64, color: '#ffd24a' })}<h2>Courrier du jour</h2><p class="small muted">Série : <b>${L.streak} jour${L.streak > 1 ? 's' : ''}</b>${L.best > L.streak ? ` · record ${L.best}` : ''}</p></div>
+    ${loginTrack(r.day.slot)}<div class="list">${gifts(r.day)}</div>
+    ${r.week ? `<h3 class="center" style="margin-top:12px">${icon('chest', { frame: false, size: 24, color: '#ffd24a' })} Coffre de la semaine</h3><div class="list">${gifts(r.week)}</div>` : ''}
+    <p class="small muted center" style="margin-top:10px">${post ? `${esc(fac(c, D.bastion.buildings.find(b => b.id === 'post').name))} niv. ${post} : +${Math.round((r.mult - 1) * 100)} % sur ton courrier.` : bastionOpen(c) ? 'Construis le Bureau de poste au Bastion pour un courrier plus généreux.' : 'Reviens demain : la série grandit jusqu\'au coffre du 7e jour.'}</p>`, [{ t: 'Merci !' }]);
+  loginBusy = false;
+  const hud = $('.hud'); if (hud && !document.body.classList.contains('in-run')) hud.outerHTML = hudHTML(c);
 }
 
 /* ============ Sélection et création de personnage ============ */
@@ -237,6 +265,7 @@ function hub() {
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
   wire[tab]?.(c);
+  if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
 }
 const wire = {};
 document.addEventListener('click', e => { if (e.target.closest('[data-tok]') && !document.body.classList.contains('in-run')) toBG(); });
@@ -685,6 +714,12 @@ function featureHTML(c, b) {
       <button class="btn block" data-tocity style="margin-top:10px">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button></div>`;
   }
   if (f === 'stable') return `<div class="panel"><h3>Montures</h3><div class="list">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="card ${own ? '' : 'locked'}" ${own ? `data-mount="${m.id}"` : 'disabled'}><div class="ico">${ico(fac(c, m.icon), own ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(fac(c, m.name))}</b><div class="small muted">${esc(m.how)}${m.xp ? ` · +${m.xp} % d'XP sur les quêtes` : ''}</div></div>${on ? '<span class="small" style="color:var(--gold)">Montée</span>' : ''}</button>`; }).join('')}</div></div>`;
+  if (f === 'post') {
+    const Lg = c.login || { streak: 0, best: 0 }, slot = Lg.streak % 7, k = postMult(c);
+    return `<div class="panel"><h3>${icon('letter', { frame: false, size: 22 })} Ta série</h3><p>${Lg.streak} jour${Lg.streak > 1 ? 's' : ''} d'affilée · record ${Lg.best || 0}</p>${loginTrack(slot)}
+      <p class="small">Demain : jour ${slot + 1} de la série${levelOf(c.xp).level < 60 ? `, ${Math.round(LOGIN_DAYS[slot] * k)} % d'un niveau en repos` : ''}${slot === 6 ? ', et les pièces doublées' : ''}.</p>
+      <p class="small muted">Le courrier arrive tout seul à la première ouverture de la journée, le coffre à la première ouverture de la semaine (à partir du lundi). ${L >= 2 ? 'Un jour manqué ne casse pas ta série.' : 'Un jour manqué remet la série à zéro.'}</p></div>`;
+  }
   if (f === 'statue') return `<div class="panel center"><h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
   return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
 }

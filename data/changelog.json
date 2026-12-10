@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.35.0", "date": "2026-12-11", "title": "Courrier du jour et coffre de la semaine",
+    "items": [
+      "À la première ouverture de chaque journée, le courrier arrive tout seul : du repos (la réserve qui double l'XP gagnée en apprenant) et des pièces. La série grandit sur 7 jours, et le 7e jour vaut double.",
+      "À la première ouverture de chaque semaine (à partir du lundi), un coffre : un quart de niveau en repos, des pièces et un jeton de bataille.",
+      "Nouveau bâtiment au Bastion, dès le niveau 10 : le Bureau de poste (Relais postal pour la Horde). Niveau 1 : +50 % sur le courrier et le coffre. Niveau 2 : un jour manqué ne casse plus la série. Niveau 3 : +100 %, et un jeton de bataille de plus le 7e jour.",
+      "Le repos sert maintenant même sans Auberge de niveau 2 : celui du courrier compte toujours."
+    ]
+  },
+  {
     "v": "0.34.2", "date": "2026-12-10", "title": "Les vrais capitaines de la Voile sanglante, et des capacités plus spectaculaires",
     "items": [
       "Les boss de l'examen final sont maintenant les chefs de la Voile sanglante du jeu : le capitaine Soulaquille sur le pont du Courant (oral), le capitaine Eau-Plate et ses cartes à bord de la Chance de la demoiselle (écrits), le naga à sept têtes dans la cale de la Voile cramoisie (production écrite) et l'amiral Firallon, qui joue ton sort à l'ouk chaktrang (structures).",

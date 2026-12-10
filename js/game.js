@@ -108,7 +108,8 @@ export const starMult = st => [0, .7, .85, 1][st] || 0;
 // Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
 export function xpGain(c, n) {
   const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), base = n + int + trophy;
-  const rest = bLevel(c, 'inn') >= 2 ? Math.min(base, Math.round(c.rested || 0)) : 0;
+  // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP tant qu'il en reste
+  const rest = Math.min(base, Math.round(c.rested || 0));
   return { n, int, trophy, rest, total: base + rest };
 }
 export function addXP(c, n) {
@@ -388,6 +389,32 @@ export function unlocksBetween(c, from, to) {
     D.bastion.buildings.forEach(b => { if (b.lvl && b.lvl !== D.bastion.unlockLevel && hit(b.lvl)) out.push({ kind: 'building', name: fac(c, b.name), icon: fac(c, b.icon) }); });
   }
   return out;
+}
+/* ---------- Courrier du jour et coffre de la semaine ---------- */
+// À la première ouverture de chaque jour : du repos (il double l'XP gagnée en apprenant) et des pièces, qui grandissent sur une série de 7 jours.
+// À la première ouverture de chaque semaine (à partir du lundi) : un coffre. Le Bureau de poste les rend plus généreux.
+export const LOGIN_DAYS = [4, 4, 5, 5, 6, 6, 10];   // repos, en % d'un niveau, du 1er au 7e jour de la série
+const dayNum = d => Math.floor((d - new Date(d).getTimezoneOffset() * 6e4) / 864e5);  // numéro du jour local
+const weekNum = n => Math.floor((n + 3) / 7);                                          // semaines du lundi au dimanche
+export const postMult = c => [1, 1.5, 1.5, 2][bLevel(c, 'post')] || 1;
+export function loginCheck(c, now = Date.now()) {
+  const today = dayNum(now), L = c.login = c.login || { day: null, streak: 0, best: 0, week: null };
+  if (L.day === today) return null;
+  const gap = L.day == null ? 99 : today - L.day;
+  L.streak = gap === 1 || (gap === 2 && bLevel(c, 'post') >= 2) ? L.streak + 1 : 1;
+  L.best = Math.max(L.best || 0, L.streak); L.day = today;
+  const lv = levelOf(c.xp), k = postMult(c), slot = (L.streak - 1) % 7, maxed = lv.level >= MAX_LEVEL;
+  const cap = Math.round(lv.need * 1.5);
+  const addRest = pct => { if (maxed) return 0; const before = c.rested || 0; c.rested = Math.min(cap, before + lv.need * pct / 100 * k); return Math.round(c.rested - before); };
+  const day = { slot, streak: L.streak, rest: addRest(LOGIN_DAYS[slot]), copper: Math.round(lv.level * (4 + slot) * (slot === 6 ? 2 : 1) * k * (maxed ? 3 : 1)), tokens: 0 };
+  if (slot === 6 && bLevel(c, 'post') >= 3) day.tokens = giveTokens(c, 1);
+  let week = null;
+  if (L.week !== weekNum(today)) {
+    L.week = weekNum(today);
+    week = { rest: addRest(25), copper: Math.round(lv.level * 40 * k * (maxed ? 3 : 1)), tokens: giveTokens(c, 1) };
+  }
+  c.copper += day.copper + (week ? week.copper : 0);
+  return { day, week, mult: k };
 }
 export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
 export function mountOwned(c, m) {

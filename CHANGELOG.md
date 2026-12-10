@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.35.0 — Courrier du jour et coffre de la semaine
+*11 décembre 2026*
+
+- À la première ouverture de chaque journée, le courrier arrive tout seul : du repos (la réserve qui double l'XP gagnée en apprenant) et des pièces. La série grandit sur 7 jours, et le 7e jour vaut double.
+- À la première ouverture de chaque semaine (à partir du lundi), un coffre : un quart de niveau en repos, des pièces et un jeton de bataille.
+- Nouveau bâtiment au Bastion, dès le niveau 10 : le Bureau de poste (Relais postal pour la Horde). Niveau 1 : +50 % sur le courrier et le coffre. Niveau 2 : un jour manqué ne casse plus la série. Niveau 3 : +100 %, et un jeton de bataille de plus le 7e jour.
+- Le repos sert maintenant même sans Auberge de niveau 2 : celui du courrier compte toujours.
+
 ## 0.34.2 — Les vrais capitaines de la Voile sanglante, et des capacités plus spectaculaires
 *10 décembre 2026*
 
