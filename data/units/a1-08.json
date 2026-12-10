@@ -214,7 +214,7 @@
    "title": "Où as-tu mal ?",
    "giver": {
     "A": "Fizzle",
-    "H": "Aubergiste Abeqwa"
+    "H": "Maître d'armes Sayoc"
    },
    "story": "Une chute, et voilà ton compagnon qui a mal partout ! Apprends les parties du corps, à dire où ça fait mal, combien tu mesures et combien tu pèses.",
    "race": {
@@ -328,7 +328,7 @@
      "t": "dlg",
      "npc": {
       "A": "Fizzle",
-      "H": "Aubergiste Abeqwa"
+      "H": "Maître d'armes Sayoc"
      },
      "v": "m",
      "line": "ឈឺត្រង់ណា?",
@@ -398,7 +398,7 @@
      "t": "dlg",
      "npc": {
       "A": "Fizzle",
-      "H": "Aubergiste Abeqwa"
+      "H": "Maître d'armes Sayoc"
      },
      "v": "m",
      "line": "បងធ្ងន់ប៉ុន្មានគីឡូ?",
@@ -479,7 +479,7 @@
      "t": "dlg",
      "npc": {
       "A": "Fizzle",
-      "H": "Aubergiste Abeqwa"
+      "H": "Maître d'armes Sayoc"
      },
      "v": "m",
      "line": "បងខ្ពស់ប៉ុន្មាន?",
@@ -610,7 +610,7 @@
      "a": "អត់ទេ ខ្ញុំឈឺក្បាល",
      "npc": {
       "A": "Fizzle",
-      "H": "Aubergiste Abeqwa"
+      "H": "Maître d'armes Sayoc"
      }
     },
     {

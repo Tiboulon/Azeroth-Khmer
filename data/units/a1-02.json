@@ -560,8 +560,8 @@
       "id": "q2",
       "title": "La grande famille",
       "giver": {
-        "A": "Aubergiste Hearthstove",
-        "H": "Aubergiste Boorand Plainswind"
+        "A": "Maybell Maclure",
+        "H": "Magatha Totem-sinistre"
       },
       "story": "L'aubergiste tient le registre des familles qui passent. Aide-le à noter qui est le père, la mère, les enfants…",
       "items": [
@@ -603,8 +603,8 @@
         {
           "t": "dlg",
           "npc": {
-            "A": "Aubergiste Hearthstove",
-            "H": "Aubergiste Boorand Plainswind"
+            "A": "Maybell Maclure",
+            "H": "Magatha Totem-sinistre"
           },
           "v": "m",
           "line": "អ្នកមានបងប្អូនប៉ុន្មាននាក់?",
@@ -820,8 +820,8 @@
           ],
           "a": "មាន កូនប្រុសម្នាក់",
           "npc": {
-            "A": "Aubergiste Hearthstove",
-            "H": "Aubergiste Boorand Plainswind"
+            "A": "Maybell Maclure",
+            "H": "Magatha Totem-sinistre"
           },
           "v": "m"
         },
@@ -921,8 +921,8 @@
           ],
           "a": "មាន បងប្រុសម្នាក់",
           "npc": {
-            "A": "Aubergiste Hearthstove",
-            "H": "Aubergiste Boorand Plainswind"
+            "A": "Maybell Maclure",
+            "H": "Magatha Totem-sinistre"
           }
         },
         {

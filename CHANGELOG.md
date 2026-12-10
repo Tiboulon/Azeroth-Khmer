@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.31.3 — De grands noms d'Azeroth prennent la parole
+*10 décembre 2026*
+
+- Moins d'aubergistes dans les dialogues : Maybell Maclure et Magatha Totem-sinistre parlent de famille, le prince Anduin Wrynn et Nazgrel de leurs habitudes, Brann Barbe-de-bronze de la météo.
+- Tyrande Murmevent et Varok Saurfang racontent leur journée, Lord Ello Ebonlocke et Varimathras font respecter les règles, le maître d'armes Sayoc parle du corps.
+- Les aubergistes gardent le restaurant (A1-3) et l'hôtel (A1-9).
+
 ## 0.31.2 — Les panneaux se referment
 *10 décembre 2026*
 

@@ -1491,8 +1491,8 @@
    "id": "q4",
    "title": "Les règles de la maison",
    "giver": {
-    "A": "Aubergiste Trelayne",
-    "H": "Aubergiste Bates"
+    "A": "Lord Ello Ebonlocke",
+    "H": "Varimathras"
    },
    "story": "À l'auberge, il y a des règles : ce qu'on doit faire, ce qui est interdit. Les voyageurs qui ne les respectent pas dorment dehors… avec les worgens. Apprends à dire ce qu'il faut faire et ce qu'il ne faut pas faire.",
    "race": {
@@ -1606,8 +1606,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Trelayne",
-      "H": "Aubergiste Bates"
+      "A": "Lord Ello Ebonlocke",
+      "H": "Varimathras"
      },
      "v": "m",
      "line": "នៅទីនេះ ខ្ញុំជក់បារីបានទេ?",
@@ -1731,8 +1731,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Trelayne",
-      "H": "Aubergiste Bates"
+      "A": "Lord Ello Ebonlocke",
+      "H": "Varimathras"
      },
      "v": "m",
      "line": "ខ្ញុំអាចចតម៉ូតូនៅទីនេះបានទេ?",
@@ -1855,8 +1855,8 @@
      ],
      "a": "បាទ សូមដោះស្បែកជើង",
      "npc": {
-      "A": "Aubergiste Trelayne",
-      "H": "Aubergiste Bates"
+      "A": "Lord Ello Ebonlocke",
+      "H": "Varimathras"
      }
     },
     {

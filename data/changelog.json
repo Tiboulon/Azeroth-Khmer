@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.31.3", "date": "2026-12-10", "title": "De grands noms d'Azeroth prennent la parole",
+    "items": [
+      "Moins d'aubergistes dans les dialogues : Maybell Maclure et Magatha Totem-sinistre parlent de famille, le prince Anduin Wrynn et Nazgrel de leurs habitudes, Brann Barbe-de-bronze de la météo.",
+      "Tyrande Murmevent et Varok Saurfang racontent leur journée, Lord Ello Ebonlocke et Varimathras font respecter les règles, le maître d'armes Sayoc parle du corps.",
+      "Les aubergistes gardent le restaurant (A1-3) et l'hôtel (A1-9)."
+    ]
+  },
+  {
     "v": "0.31.2", "date": "2026-12-10", "title": "Les panneaux se referment",
     "items": [
       "Sur iPhone, le haut des panneaux (Grimoire, équipement, lexique…) passait sous l'heure et la batterie, ce qui cachait la croix pour fermer. La page derrière reste figée autrement, sans décaler le panneau."
