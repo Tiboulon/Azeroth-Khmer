@@ -66,6 +66,11 @@ export function migrate(c) {
   grantFree(c);
   c.recruits = c.recruits || []; c.party = c.party || []; c.board = c.board || null;
   // insignes de vaillance : les anciens personnages reçoivent ceux de leurs exploits passés
+  // examen final : Karazhan (v0.34.0) est devenu le Repaire de la Voile sanglante, ses récompenses ont changé de nom
+  const REN = { kara_tabard: 'bb_tabard', kara_ring: 'admiral_ring', atiesh: 'preah_khan' };
+  c.inv = (c.inv || []).map(k => REN[k] || k); c.fresh = (c.fresh || []).map(k => REN[k] || k);
+  Object.keys(c.eq || {}).forEach(sl => { if (REN[c.eq[sl]]) c.eq[sl] = REN[c.eq[sl]]; });
+  if (c.mount === 'midnight') c.mount = 'tiger';
   if (c.insignia == null) c.insignia = Object.keys(c.kills || {}).length + Object.values(c.stars || {}).filter(v => v >= 3).length;
   return c;
 }
@@ -299,8 +304,8 @@ export function rankOf(c) {
   return r;
 }
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
-// titre gagné à l'examen final : « de l'Œil violet » (réussi), « élève de Medivh » (mention très bien)
-export const examSuffix = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', élève de Medivh' : t.includes('pass') ? ' de l\'Œil violet' : ''; };
+// titre gagné à l'examen final : « Fléau des pirates » (réussi), « Gardien du trésor khmer » (mention très bien)
+export const examSuffix = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
 export const titled = c => { const r = rankOf(c); return (r ? `${rankName(c, r)} ${c.name}` : c.name) + examSuffix(c); };
 
 /* ---------- Bastion ---------- */

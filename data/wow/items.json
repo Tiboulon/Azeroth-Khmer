@@ -2435,8 +2435,8 @@
    "agi": 3
   }
  },
- "kara_tabard": {
-  "name": "Tabard de l'Œil violet",
+ "bb_tabard": {
+  "name": "Tabard de Baie-du-Butin",
   "slot": "tabard",
   "q": 3,
   "stats": {
@@ -2444,8 +2444,8 @@
    "main": 4
   }
  },
- "kara_ring": {
-  "name": "Chevalière de l'Œil violet",
+ "admiral_ring": {
+  "name": "Chevalière de l'amiral Crochenoir",
   "slot": "doigt",
   "q": 4,
   "stats": {
@@ -2453,8 +2453,8 @@
    "sta": 8
   }
  },
- "atiesh": {
-  "name": "Atiesh, grand bâton du Gardien",
+ "preah_khan": {
+  "name": "Preah Khan, épée sacrée des rois",
   "slot": "arme",
   "q": 5,
   "stats": {

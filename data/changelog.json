@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.34.1", "date": "2026-12-10", "title": "L'examen final quitte Karazhan pour la Voile sanglante",
+    "items": [
+      "Karazhan n'arrive qu'avec Burning Crusade : l'examen final A1 se passe maintenant dans un raid inventé, le Repaire de la Voile sanglante. La flotte pirate est revenue des mers du Sud avec le trésor d'un temple khmer, et elle mouille dans une crique cachée de Strangleronce, près de Baie-du-Butin.",
+      "Quatre boss, une épreuve chacun : le quartier-maître Hurlevague sur le pont (oral, capacité Bordée), le cartographe Encrenoire dans sa cabine (écrits, Embruns), le naga à sept têtes réveillé dans la cale (production écrite, Regard de pierre) et l'amiral Crochenoir, qui joue ton sort à l'ouk chaktrang (structures, Échec au roi).",
+      "Nouvelles récompenses, sans anachronisme : Tabard de Baie-du-Butin et le titre « Fléau des pirates » (50), Chevalière de l'amiral Crochenoir (65), la monture Tigre des ruines (80), Preah Khan, épée sacrée des rois, légendaire, et le titre « Gardien du trésor khmer » (90).",
+      "Un personnage qui avait déjà gagné les anciennes récompenses reçoit les nouvelles à leur place."
+    ]
+  },
+  {
     "v": "0.34.0", "date": "2026-12-10", "title": "Examen final A1 : Karazhan",
     "items": [
       "Une fois les unités A1-00 à A1-10 terminées, Karazhan s'ouvre sur la carte : l'examen final du niveau A1, construit comme le DELF A1. Quatre salles, quatre épreuves notées sur 25 : compréhension de l'oral (Moroes), compréhension des écrits (l'Ombre d'Aran), production écrite (un naga à sept têtes, dans la Salle d'Angkor) et structures de la langue (l'écho de Medivh, devant un échiquier d'ouk chaktrang).",
