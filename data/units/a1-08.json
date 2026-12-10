@@ -2317,6 +2317,7 @@
   }
  ],
  "elite": {
+   "sig": {"A": {"id": "stomp", "name": "Piétinement", "win": "tu sautes de côté : riposte double", "lose": "tu es étourdi, sans coup critique pendant 2 questions"}, "H": {"id": "venom", "name": "Morsure venimeuse", "win": "tu évites les crochets : riposte double", "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose"}},
   "name": {
    "A": "Chef de clan galak",
    "H": "Arikara"

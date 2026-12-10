@@ -444,3 +444,18 @@ body.hit::after{animation:hitflash .45s ease-out}
 .mflag.shellflag b{color:#8fe39a;font-size:1rem}
 .abbody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .netov.tug{animation:tug .18s ease-out}@keyframes tug{0%{transform:scale(1)}50%{transform:scale(.97) rotate(-.6deg)}100%{transform:scale(1)}}
+
+/* Élites : coup de signature (barre d'incantation dorée), cadre doré */
+.castbox{border:1px solid #ffd24a;background:linear-gradient(180deg,#3a2a0a,#1c1406);border-radius:10px;padding:8px 10px;margin-bottom:8px;box-shadow:0 0 12px #ffd24a44;animation:castpulse 1.2s ease-in-out infinite}
+.castbox .bar.cast{height:8px;margin-top:6px;background:#2a1f08}
+.castbox .bar.cast i{background:linear-gradient(90deg,#ffe58a,#ffb020);transition:width .1s linear}
+.castbox.landed{animation:none;border-color:#e0584a;box-shadow:0 0 12px #e0584a66}
+.castbox.landed .bar.cast i{background:#e0584a}
+@keyframes castpulse{50%{box-shadow:0 0 20px #ffd24a88}}
+.mech.elite{border-color:#ffd24a99;color:#f3e2b0}
+.mech.elite b:first-child{color:#ffd24a}
+.elitename b{color:#ffd24a}
+.eltag{font-size:.7rem;border:1px solid #ffd24a;color:#ffd24a;border-radius:6px;padding:0 5px;margin-left:4px;letter-spacing:.04em;text-transform:uppercase}
+.elitering{display:inline-block;padding:5px;border-radius:50%;border:2px solid #ffd24a;box-shadow:0 0 0 3px #3a2a0a,0 0 0 5px #ffd24a88,0 0 18px #ffd24a66}
+.camo{filter:blur(5px);user-select:none}
+.camok{color:#ffd24a;font-weight:700}

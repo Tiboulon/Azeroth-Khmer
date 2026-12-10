@@ -2319,6 +2319,7 @@
   }
  ],
  "elite": {
+   "sig": {"A": {"id": "curse", "name": "Malédiction", "win": "tu brises le sort : riposte double, et ta capacité de classe se recharge un peu", "lose": "ta capacité de classe est maudite pendant 2 questions"}, "H": {"id": "howl", "name": "Hurlement", "win": "tu le fais taire : riposte double", "lose": "un loup rejoint la meute : 1 cran de plus à abattre"}},
   "name": {
    "A": "Mor'Ladim",
    "H": "Chef de meute worgen"

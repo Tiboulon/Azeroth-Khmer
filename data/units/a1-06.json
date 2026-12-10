@@ -252,6 +252,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "roar", "name": "Rugissement terrifiant", "win": "tu tiens bon : riposte double", "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)"}, "H": {"id": "volley", "name": "Volée de flèches", "win": "tu fonces dans la volée : riposte double", "lose": "trois flèches de 8 PV, chacune esquivable"}},
     "name": { "A": "Ursangous", "H": "Capitaine des Sentinelles d'Aile-argent" },
     "story": { "A": "Ursangous, l'ours géant d'Orneval, terrorise les patrouilles d'Astranaar à la tombée de la nuit. Il faut connaître les heures de garde et chaque visage du camp pour le piéger.", "H": "Une capitaine des Sentinelles harcèle les bûcherons de Bois-Brisé. Pour lui tendre une embuscade, il faut connaître les heures de patrouille et savoir décrire chaque elfe." },
     "n": 10,

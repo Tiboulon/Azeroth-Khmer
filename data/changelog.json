@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.32.0", "date": "2026-12-10", "title": "Les élites ont leur coup de signature",
+    "items": [
+      "Chaque élite a désormais son coup de signature, annoncé deux fois par combat par une barre dorée : Coup de massue de Lardeur, Camouflage de l'agent défias, Morsure venimeuse d'Arikara, Bordée de canons du baron Longshore…",
+      "Réponds juste avant que la barre soit pleine : le coup est interrompu et ta riposte compte double (triple contre la Bombe irradiée et la Bordée de canons), avec parfois un bonus (Lardeur sonné, bourse du pirate volée, capacité de classe rechargée).",
+      "Sinon, le coup tombe : dégâts, potion fauchée, rituel qui soigne, loup en renfort, consigne brouillée pour la phrase à remettre en ordre…",
+      "Les élites se reconnaissent à leur nom doré, à l'étiquette « Élite » et au cadre doré de leur portrait. Leur coup est décrit avant le combat."
+    ]
+  },
+  {
     "v": "0.31.3", "date": "2026-12-10", "title": "De grands noms d'Azeroth prennent la parole",
     "items": [
       "Moins d'aubergistes dans les dialogues : Maybell Maclure et Magatha Totem-sinistre parlent de famille, le prince Anduin Wrynn et Nazgrel de leurs habitudes, Brann Barbe-de-bronze de la météo.",

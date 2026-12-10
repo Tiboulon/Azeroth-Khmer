@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.32.0 — Les élites ont leur coup de signature
+*10 décembre 2026*
+
+- Chaque élite a désormais son coup de signature, annoncé deux fois par combat par une barre dorée : Coup de massue de Lardeur, Camouflage de l'agent défias, Morsure venimeuse d'Arikara, Bordée de canons du baron Longshore…
+- Réponds juste avant que la barre soit pleine : le coup est interrompu et ta riposte compte double (triple contre la Bombe irradiée et la Bordée de canons), avec parfois un bonus (Lardeur sonné, bourse du pirate volée, capacité de classe rechargée).
+- Sinon, le coup tombe : dégâts, potion fauchée, rituel qui soigne, loup en renfort, consigne brouillée pour la phrase à remettre en ordre…
+- Les élites se reconnaissent à leur nom doré, à l'étiquette « Élite » et au cadre doré de leur portrait. Leur coup est décrit avant le combat.
+
 ## 0.31.3 — De grands noms d'Azeroth prennent la parole
 *10 décembre 2026*
 

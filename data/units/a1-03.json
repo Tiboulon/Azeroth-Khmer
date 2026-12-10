@@ -2314,6 +2314,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "reap", "name": "Moisson", "win": "tu protèges ton sac : riposte double", "lose": "il fauche une de tes potions (et s'il n'y en a pas, 23 PV)"}, "H": {"id": "cleave", "name": "Hachoir", "win": "tu esquives la lame : riposte double", "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions"}},
     "name": {
       "A": "Golem moissonneur détraqué",
       "H": "Boucher de Tranchebauge"

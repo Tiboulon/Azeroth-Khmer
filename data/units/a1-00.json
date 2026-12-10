@@ -1030,6 +1030,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "demo", "name": "Démonstration", "win": "tu l'interromps et ta riposte double (2 crans)", "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"}, "H": {"id": "demo", "name": "Démonstration", "win": "tu l'interromps et ta riposte double (2 crans)", "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"}},
     "name": {
       "A": "Garde Thomas",
       "H": "Instructeur Grakk"

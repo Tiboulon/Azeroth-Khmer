@@ -2213,6 +2213,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "smash", "name": "Coup de massue", "win": "il est sonné : riposte double, et il saute son prochain assaut", "lose": "la massue s'abat, 40 PV"}, "H": {"id": "imp", "name": "Invocation de diablotin", "win": "tu brises l'invocation : riposte double", "lose": "un diablotin te grignote 2 PV par seconde jusqu'à ta prochaine bonne réponse"}},
     "name": {
       "A": "Lardeur",
       "H": "Gazz'uz"

@@ -250,6 +250,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "bomb", "name": "Bombe irradiée", "win": "tu lui renvoies sa bombe : riposte triple (3 crans)", "lose": "elle t'explose dessus, 35 PV"}, "H": {"id": "board", "name": "Abordage", "win": "tu lui voles sa bourse : riposte double, et de l'argent en plus à la fin", "lose": "il te vole un peu de ton argent"}},
     "name": { "A": "Lépreux de Gnomeregan enragé", "H": "Pirate des Voiles-Sanglantes" },
     "story": { "A": "Rendu fou par les radiations, un gnome lépreux attaque les caravanes de Kharanos. Il ne se calme qu'en entendant parler de vêtements chauds et du temps qu'il fait.", "H": "Un pirate des Voiles-Sanglantes pille les étals de la Baie. Pour le chasser, prouve que tu sais parler de vêtements, de couleurs et de la météo." },
     "n": 10,

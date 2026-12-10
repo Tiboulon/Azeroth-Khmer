@@ -2491,6 +2491,7 @@
   }
  ],
  "elite": {
+   "sig": {"A": {"id": "warcry", "name": "Cri de guerre", "win": "tu lui coupes le souffle : riposte double", "lose": "son prochain assaut frappe deux fois"}, "H": {"id": "broadside", "name": "Bordée de canons", "win": "tu retournes son canon : riposte triple (3 crans)", "lose": "la bordée te touche, 46 PV"}},
   "name": {
    "A": "Nek'rosh",
    "H": "Baron Longshore"

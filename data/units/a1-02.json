@@ -2213,6 +2213,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "quake", "name": "Fracas", "win": "il trébuche : riposte double", "lose": "le sol tremble, et à la question suivante les réponses changent deux fois de place"}, "H": {"id": "quills", "name": "Volée de piquants", "win": "tu renvoies les piquants : riposte double", "lose": "tu saignes, 3 PV par seconde pendant 5 secondes"}},
     "name": {
       "A": "Contremaître ogre de Mo'grosh",
       "H": "Chef Tranchecrin"

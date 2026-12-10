@@ -247,6 +247,7 @@
     }
   ],
   "elite": {
+    "sig": {"A": {"id": "vanish", "name": "Camouflage", "win": "tu le repères : riposte double", "lose": "il disparaît dans l'ombre, et la question suivante est une phrase à remettre en ordre dont la consigne française est presque entièrement brouillée"}, "H": {"id": "ritual", "name": "Rituel de la Lame ardente", "win": "le rituel est brisé : riposte double", "lose": "il achève son rituel et se soigne de 2 crans"}},
     "name": { "A": "Agent défias des canaux", "H": "Cultiste de la Lame ardente" },
     "story": { "A": "Un agent de la Confrérie défias se cache dans les canaux de Hurlevent. Pour le coincer, il faut connaître chaque rue, chaque pont et chaque raccourci.", "H": "Dans la Faille de l'ombre, sous Orgrimmar, un cultiste de la Lame ardente prépare un rituel. Pour l'atteindre, il faut connaître chaque tunnel de la ville." },
     "n": 10,
