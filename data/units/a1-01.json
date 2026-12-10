@@ -1248,8 +1248,8 @@
         {
           "t": "s",
           "cats": [
-            "Pays (ប្រទេស…)",
-            "Nationalité (ជនជាតិ…)"
+            "Pays",
+            "Nationalité"
           ],
           "items": [
             [
@@ -1668,8 +1668,8 @@
         {
           "t": "s",
           "cats": [
-            "Langue (ភាសា…)",
-            "Pays (ប្រទេស…)"
+            "Langue",
+            "Pays"
           ],
           "items": [
             [

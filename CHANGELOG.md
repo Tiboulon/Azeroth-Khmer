@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.35.1 — Classements sans indices
+*11 décembre 2026*
+
+- Dans les exercices « Classe les mots », les mots khmers entre parenthèses ont disparu des catégories quand ils figuraient dans les phrases à classer (បាន, មិនទាន់, កំពុង, ជាង, ត្រូវ, មក/ទៅ…) : il faut maintenant lire les phrases pour les classer. 23 catégories corrigées, de A1-1 à A1-10.
+
 ## 0.35.0 — Courrier du jour et coffre de la semaine
 *11 décembre 2026*
 

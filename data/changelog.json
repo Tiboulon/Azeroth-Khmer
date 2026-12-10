@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.35.1", "date": "2026-12-11", "title": "Classements sans indices",
+    "items": [
+      "Dans les exercices « Classe les mots », les mots khmers entre parenthèses ont disparu des catégories quand ils figuraient dans les phrases à classer (បាន, មិនទាន់, កំពុង, ជាង, ត្រូវ, មក/ទៅ…) : il faut maintenant lire les phrases pour les classer. 23 catégories corrigées, de A1-1 à A1-10."
+    ]
+  },
+  {
     "v": "0.35.0", "date": "2026-12-11", "title": "Courrier du jour et coffre de la semaine",
     "items": [
       "À la première ouverture de chaque journée, le courrier arrive tout seul : du repos (la réserve qui double l'XP gagnée en apprenant) et des pièces. La série grandit sur 7 jours, et le 7e jour vaut double.",

@@ -1368,8 +1368,8 @@
     {
      "t": "s",
      "cats": [
-      "Combien de fois ? (ដង)",
-      "Combien de comprimés ? (គ្រាប់)"
+      "Combien de fois ?",
+      "Combien de comprimés ?"
      ],
      "items": [
       [
@@ -1784,8 +1784,8 @@
     {
      "t": "s",
      "cats": [
-      "Conseil (គួរ)",
-      "Obligation (ត្រូវ)"
+      "Conseil",
+      "Obligation"
      ],
      "items": [
       [

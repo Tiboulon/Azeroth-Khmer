@@ -1179,8 +1179,8 @@
     {
      "t": "s",
      "cats": [
-      "Passé (បាន)",
-      "Futur (នឹង)"
+      "Passé",
+      "Futur"
      ],
      "items": [
       [
@@ -1341,8 +1341,8 @@
     {
      "t": "s",
      "cats": [
-      "Déjà fait (បាន, ហើយ)",
-      "Pas encore (មិនទាន់)"
+      "Déjà fait",
+      "Pas encore"
      ],
      "items": [
       [
@@ -1622,8 +1622,8 @@
     {
      "t": "s",
      "cats": [
-      "Il faut (ត្រូវ)",
-      "Interdit (ហាម, កុំ)"
+      "Il faut",
+      "Interdit"
      ],
      "items": [
       [
@@ -1758,8 +1758,8 @@
     {
      "t": "s",
      "cats": [
-      "Poli (សូម…)",
-      "Sec (sans សូម)"
+      "Poli",
+      "Sec"
      ],
      "items": [
       [
