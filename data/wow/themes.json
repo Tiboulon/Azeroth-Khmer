@@ -11,7 +11,9 @@
   "bfd": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"},
   "sfk": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "mist"},
   "rfd": {"c": "#9adcff", "bg": "#163a52", "fx": "snow"},
-  "smcath": {"c": "#f2c75c", "bg": "#5a1418", "fx": "rays"}
+  "smcath": {"c": "#f2c75c", "bg": "#5a1418", "fx": "rays"},
+  "ulda": {"c": "#d8b070", "bg": "#4a3418", "fx": "dust"},
+  "zf": {"c": "#f0c050", "bg": "#5a3a0c", "fx": "rays"}
  },
  "elites": {
   "a1-00": {"A": {"c": "#8fb8e8", "bg": "#1e3456", "fx": "dust"}, "H": {"c": "#e8a050", "bg": "#4a2a10", "fx": "dust"}},
@@ -23,6 +25,7 @@
   "a1-06": {"A": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "leaves"}, "H": {"c": "#8fd0e8", "bg": "#163a4a", "fx": "leaves"}},
   "a1-07": {"A": {"c": "#b8c8d8", "bg": "#28323e", "fx": "mist"}, "H": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "mist"}},
   "a1-08": {"A": {"c": "#e8b060", "bg": "#5a3410", "fx": "dust"}, "H": {"c": "#7fe0d0", "bg": "#124a46", "fx": "dust"}},
-  "a1-09": {"A": {"c": "#e05038", "bg": "#5a160c", "fx": "embers"}, "H": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"}}
+  "a1-09": {"A": {"c": "#e05038", "bg": "#5a160c", "fx": "embers"}, "H": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"}},
+  "a1-10": {"A": {"c": "#ff7a3a", "bg": "#5a1a08", "fx": "embers"}, "H": {"c": "#e8c060", "bg": "#4a3410", "fx": "dust"}}
  }
 }

@@ -2,7 +2,7 @@
 import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
-export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09'];
+export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10'];
 
 export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)

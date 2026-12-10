@@ -15,10 +15,11 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
   'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak',
   'a1-08.q1': 'q8_wrist', 'a1-08.q3': 'q8_belt', 'a1-08.q5': 'q8_head',
-  'a1-09.q1': 'q9_shoulders', 'a1-09.q3': 'q9_legs', 'a1-09.q5': 'q9_chest' };
+  'a1-09.q1': 'q9_shoulders', 'a1-09.q3': 'q9_legs', 'a1-09.q5': 'q9_chest',
+  'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring' };
+const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -1370,9 +1371,15 @@ function runSession(cfg) {
     if (mid === 'crush' && R.hpMax < maxHP(c)) return ` · 🔨 PV max −${maxHP(c) - R.hpMax}`;
     if (mid === 'cleaver') return ` · 🔪 prochaine erreur : −${sc(M.base + M.step * (R.cleave || 0))}`;
     if (mid === 'taunt' && R.taunt) return ' · 😤 Targorr ricane : ta prochaine réponse ne le blessera pas';
+    if (mid === 'static' && R.charge) return ` · ⚡ charges : ${R.charge} / ${M.max}`;
+    if (mid === 'stoneskin') return R.bossHP > R.bossMax * 2 / 3 ? ' · 🪨 peau de pierre : réponds vite' : ' · 🪨 la pierre est brisée';
+    if (mid === 'shrink' && R.small === R.i) return ' · 🔍 rapetissé : erreur ×2';
+    if (mid === 'zombies' && R.zombies) return ` · 🧟 ${R.zombies} zombie${R.zombies > 1 ? 's' : ''} (−${sc(M.dmg * R.zombies)} PV par question)`;
+    if (mid === 'nova' && M.awaken && R.awake) return ` · 🗿 ${R.awake} gardien${R.awake > 1 ? 's' : ''} (−${sc(M.awaken * R.awake)} PV par question)`;
+    if (mid === 'nova' && M.join) return R.joined ? ' · 🪓 Ruuzlu est là : erreurs ×1,5' : ' · 🪓 Ruuzlu attend son heure';
     return '';
   };
-  const sigStatus = () => [R.imp && '😈 diablotin', R.venom && `🐍 venin ×${R.venom}`, Date.now() < R.bleedTo && '🩸 saignement',
+  const sigStatus = () => [R.imp && '😈 diablotin', R.hexTotem > 0 && `🗿 totem vaudou (${R.hexTotem})`, R.venom && `🐍 venin ×${R.venom}`, Date.now() < R.bleedTo && '🩸 saignement',
     fxOn('curse', 2) && '💀 capacité maudite', fxOn('cleave', 3) && '🔪 pas de régénération', fxOn('stomp', 2) && '💫 étourdi : pas de critique', R.warcry && '📯 prochain assaut ×2']
     .filter(Boolean).map(x => ' · ' + x).join('');
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
@@ -1401,6 +1408,8 @@ function runSession(cfg) {
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
+      if (mid === 'zombies' && R.zombies) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.zombies)); later(() => floatText(`🧟 −${sc(M.dmg * R.zombies)}`), 50); if (R.hp <= 0) return death(); }
+      if (mid === 'nova' && M.awaken && R.awake) { R.hp = Math.max(0, R.hp - sc(M.awaken * R.awake)); later(() => floatText(`🗿 −${sc(M.awaken * R.awake)}`), 50); if (R.hp <= 0) return death(); }
       if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; later(() => floatText('🌿 Le totem soigne Aggem (+1 cran)'), 50); }
       if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); later(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
@@ -1421,6 +1430,15 @@ function runSession(cfg) {
     if (mid === 'paralyze' && R.para) { R.para = false; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after; later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
+    if (mid === 'shrink' && R.small === R.i) { ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>'); }
+    // Sables mouvants : les réponses disparaissent une à une, en partant du bas (il en reste toujours une)
+    if (mid === 'sands') later(() => { const box = $('#ex .opts'); if (!box) return; const sink = () => { const live = [...box.children].filter(b => !b.classList.contains('sunk')); if (live.length < 2) return; live[live.length - 1].classList.add('sunk'); floatText('⏳ Le sable avale une réponse'); }; sink(); every(sink, M.step * 1000); }, M.after * 1000);
+    if (mid === 'ice' && R.iced === R.i) {
+      let taps = M.taps; ex.style.position = 'relative';
+      ex.insertAdjacentHTML('beforeend', `<button class="netov iceov" data-ice>🧊 Gelé sur place !<br><small>Tape ${taps} fois pour briser la glace</small></button>`);
+      const nb = $('[data-ice]', ex);
+      nb.onclick = () => { taps--; sfx('hit'); nb.classList.remove('tug'); void nb.offsetWidth; nb.classList.add('tug'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
+    }
     if (mid === 'net') {
       let taps = Math.min(M.tapsMax || 6, M.taps + (M.tapsStep || 0) * R.errs); ex.style.position = 'relative';
       ex.insertAdjacentHTML('beforeend', `<button class="netov" data-net>🕸️ Filet naga !<br><small>Tape ${taps} fois pour te dégager</small></button>`);
@@ -1510,6 +1528,10 @@ function runSession(cfg) {
       ex.insertAdjacentHTML('afterbegin', '<div class="mflag">💥 Fracas : le sol tremble, les réponses vont bouger !</div>');
       [3000, 6500].forEach(ms => later(() => { if ($('#ex') && shuffleBoxes()) floatText('💥 Fracas !'); }, ms));
     }
+    if (R.fx.blind === R.i - 1 && choices) {
+      ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔥 Ébloui : les réponses se voilent dans 3 secondes. Retiens-les !</div>');
+      later(() => $('#ex')?.classList.add('veiled'), 3000);
+    }
     if (R.fx.roar === R.i - 1) {
       const sec = Math.round(8 * writeK(it)), T = sec * 1000, t0 = Date.now();
       ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🐻 Rugissement : ${sec} secondes !</div><div class="timer"><i data-rtimer></i></div>`);
@@ -1548,6 +1570,7 @@ function runSession(cfg) {
       case 'howl': R.bossHP++; R.bossMax++; later(() => floatText('🐺 Un loup rejoint la meute : +1 cran'), 200); if (!inAns) rehud(); break;
       case 'board': { const v = Math.min(c.copper, Math.max(20, Math.round(c.copper * .05))); c.copper -= v; saveLocal(); later(() => floatText(`🏴‍☠️ Il te vole ${money(v).replace(/<[^>]+>/g, '')}`), 200); break; }
       case 'warcry': R.warcry = true; if (!inAns) rehud(); break;
+      case 'hex': R.hexTotem = 2; later(() => floatText('🗿 Un totem vaudou se dresse'), 200); if (!inAns) rehud(); break;
       case 'vanish': {
         // la question suivante devient une phrase à remettre en ordre, prise dans la réserve (sinon plus loin dans la file)
         const res = cfg.reserve || [];
@@ -1557,7 +1580,7 @@ function runSession(cfg) {
         if (o) R.q.splice(R.i + 1, 0, { ...o, camo: true }); else strike(23, '🗡️ Attaque surprise', inAns);
         break;
       }
-      default: R.fx[sid] = R.i; if (!inAns) rehud();   // curse, cleave, stomp, quake, roar : effet sur les questions suivantes
+      default: R.fx[sid] = R.i; if (!inAns) rehud();   // curse, cleave, stomp, quake, roar, blind : effet sur les questions suivantes
     }
   }
   function sigCounter() {
@@ -1639,7 +1662,12 @@ function runSession(cfg) {
         const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
         R.noHit = false;
         if (mid === 'cleaver') R.cleave = (R.cleave || 0) + 1;
-        if (R.flag === 'shell' || (mid === 'taunt' && R.taunt)) {
+        const slow = (Date.now() - R.qt) / 1000 > (M?.sec || 8) * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1);
+        if (mid === 'stoneskin' && R.bossHP > R.bossMax * 2 / 3 && slow) {
+          R.noHit = true; crit = false; setTimeout(() => floatText('🪨 Trop lent : ça rebondit sur la pierre'), 120);
+        } else if (R.hexTotem > 0) {
+          R.hexTotem--; R.noHit = true; crit = false; setTimeout(() => floatText(R.hexTotem ? '🗿 Le totem encaisse' : '🗿 Totem brisé !'), 120);
+        } else if (R.flag === 'shell' || (mid === 'taunt' && R.taunt)) {
           // la carapace (ou le ricanement de Targorr) encaisse le coup
           R.noHit = true; crit = false; const tw = R.flag === 'shell' ? '🐢 Ça rebondit sur la carapace' : '😤 Targorr encaisse en ricanant'; R.taunt = false;
           setTimeout(() => floatText(tw), 120);
@@ -1650,6 +1678,9 @@ function runSession(cfg) {
         } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back);
         if (R.countered) { R.countered = false; sigCounter(); }
         if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText('🔮 Doan s\'enferme dans une bulle !'), 400); }
+        if (mid === 'nova' && M.join && !R.joined && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.joined = true; R.bossHP += M.join; R.bossMax += M.join; setTimeout(() => floatText(`🪓 Ruuzlu rejoint son chef ! +${M.join}`), 400); }
+        if (mid === 'static') { R.streak = (R.streak || 0) + 1; if (R.charge && R.streak >= M.clear) { R.charge = 0; setTimeout(() => floatText('⚡ Charges dissipées'), 400); } }
+        if (mid === 'zombies' && R.zombies) { R.zombies--; setTimeout(() => floatText('🧟 Un zombie s\'effondre'), 400); }
         if (mid === 'nova' && M.rez && !R.rezzed && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.rezzed = true; R.bossHP = Math.min(R.bossMax, R.bossHP + M.rez); setTimeout(() => floatText(`✨ Whitemane relève Mograine ! +${M.rez}`), 400); }
         if (back) later(() => floatText('🔥 Renvoyée ! −1'), 120);
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
@@ -1674,6 +1705,12 @@ function runSession(cfg) {
         if (mid === 'crush') { const floor = Math.round(maxHP(c) * .5); R.hpMax = Math.max(floor, R.hpMax - sc(M.n)); R.hp = Math.min(R.hp, R.hpMax); tag = '🔨 Écrasé'; }
         if (mid === 'devour' && R.bossHP < R.bossMax) { R.bossHP++; tag = '🟢 La flaque se régénère (+1 cran)'; }
         if (mid === 'taunt') R.taunt = true;
+        if (mid === 'shrink') { if (R.small === R.i) { dmg *= 2; tag = '🔍'; } R.small = R.i + 1; }
+        if (mid === 'ice') R.iced = R.i + 1;
+        if (mid === 'zombies') { R.zombies = (R.zombies || 0) + 1; tag = '🧟 Un zombie sort de terre'; }
+        if (mid === 'nova' && M.awaken) { R.awake = (R.awake || 0) + 1; tag = '🗿 Un gardien s\'éveille'; }
+        if (mid === 'nova' && M.join && R.joined) { dmg *= 1.5; tag = '🪓'; }
+        if (mid === 'static') { R.streak = 0; R.charge = (R.charge || 0) + 1; if (R.charge >= M.max) { R.charge = 0; dmg += M.dmg; tag = '⚡ Chaîne d\'éclairs !'; } }
         if (mid === 'paralyze') R.para = true;
         if (R.flag === 'molten') { dmg = M.dmg; tag = '🔥'; }
         if (R.flag === 'bomb') { dmg = M.bomb.dmg; tag = '💣'; }

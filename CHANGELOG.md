@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.33.0 — Unité A1-10 « Au travail ! »
+*10 décembre 2026*
+
+- Nouvelle unité, la dernière de A1 (niveaux 29 à 32) : parler de ses études, de ses compétences, de son lieu de travail, de ses tâches et de ses projets. Alliance au Hall des explorateurs de Forgefer, Horde à Gadgetzan.
+- 5 quêtes, 68 mots de lexique, 90 questions d'examen et 5 nouvelles fiches du Grimoire : la durée (រៀនបួនឆ្នាំ), ចេះ / អាច / ពូកែ, le relatif ដែល, ឲ្យ et le pronom après le verbe, លែង et នៅតែ.
+- Registres : le khmer soigné avec ses supérieurs (សូមអភ័យទោស លោកប្រធាន, ផ្ញើជូនលោក) côté Alliance, le parler des collègues côté Horde.
+- Élites : l'ambassadeur Infernus (Flamme aveuglante : les réponses se voilent) et un seigneur de guerre Furie-des-sables (Maléfice vaudou : un totem encaisse tes coups).
+- Donjons : Uldaman pour l'Alliance (Revelosh, Ironaya, Grimlok, Archaedas) et Zul'Farrak pour la Horde (Zum'rah, Antu'sul, Gahz'rilla, chef Ukorz), avec huit nouvelles capacités et leur butin officiel.
+- Les audios de cette unité restent à générer.
+
 ## 0.32.0 — Les élites ont leur coup de signature
 *10 décembre 2026*
 

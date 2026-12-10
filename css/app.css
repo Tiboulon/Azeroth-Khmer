@@ -459,3 +459,10 @@ body.hit::after{animation:hitflash .45s ease-out}
 .elitering{display:inline-block;padding:5px;border-radius:50%;border:2px solid #ffd24a;box-shadow:0 0 0 3px #3a2a0a,0 0 0 5px #ffd24a88,0 0 18px #ffd24a66}
 .camo{filter:blur(5px);user-select:none}
 .camok{color:#ffd24a;font-weight:700}
+
+/* Capacités A1-10 : rapetissement, sables mouvants, gel, aveuglement */
+#ex.shrunk .ex{transform:scale(.72);transform-origin:top center;transition:transform .3s}
+#ex .opts .sunk{opacity:.12;pointer-events:none;filter:blur(2px) sepia(1);transform:scale(.96);transition:all .5s}
+.iceov{background:linear-gradient(135deg,#bfe8ffcc,#6fb8e0cc 50%,#dff4ffcc);color:#0b2a3a;text-shadow:0 1px 0 #fff8}
+#ex.veiled .opts .opt,#ex.veiled .pairs .opt,#ex.veiled [data-bank] .tile{color:transparent!important;text-shadow:0 0 12px #ff8a3a;transition:color .4s}
+#ex.veiled .opts .opt *,#ex.veiled .pairs .opt *,#ex.veiled [data-bank] .tile *{color:transparent!important;visibility:hidden}

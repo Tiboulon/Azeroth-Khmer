@@ -2120,5 +2120,319 @@
    "sta": 6,
    "spi": 6
   }
+ },
+ "ulda_9389": {
+  "id": 9389,
+  "name": "Spallières de Revelosh",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "agi": 8,
+   "sta": 6
+  }
+ },
+ "ulda_9387": {
+  "id": 9387,
+  "name": "Bottes de Revelosh",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "sta": 6
+  }
+ },
+ "ulda_9390": {
+  "id": 9390,
+  "name": "Gants de Revelosh",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 8,
+   "spi": 6
+  }
+ },
+ "ulda_9409": {
+  "id": 9409,
+  "name": "Brassards d'Ironaya",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "agi": 6,
+   "sta": 6,
+   "int": 2
+  }
+ },
+ "ulda_9408": {
+  "id": 9408,
+  "name": "Bâton ferré",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 10
+  }
+ },
+ "ulda_9407": {
+  "id": 9407,
+  "name": "Pantalon Stoneweaver",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "int": 4,
+   "spi": 6,
+   "sta": 4
+  }
+ },
+ "ulda_9415": {
+  "id": 9415,
+  "name": "Habit tribal de Grimlok",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "spi": 7,
+   "sta": 4
+  }
+ },
+ "ulda_9414": {
+  "id": 9414,
+  "name": "Jambières en cuir huilé",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "spi": 5,
+   "agi": 9
+  }
+ },
+ "ulda_9416": {
+  "id": 9416,
+  "name": "Pique de Grimlok",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 4,
+   "sta": 5,
+   "agi": 5
+  }
+ },
+ "ulda_11118": {
+  "id": 11118,
+  "name": "Pierre archaïque",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "str": 10,
+   "sta": 5
+  }
+ },
+ "ulda_9413": {
+  "id": 9413,
+  "name": "Frappe-roche",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 15
+  }
+ },
+ "ulda_9418": {
+  "id": 9418,
+  "name": "Déchireuse",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 10,
+   "sta": 5
+  }
+ },
+ "zf_18082": {
+  "id": 18082,
+  "name": "Canne de Zum'rah",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 10,
+   "sta": 4
+  }
+ },
+ "zf_18083": {
+  "id": 18083,
+  "name": "Poignes de Jumanza",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 5,
+   "spi": 2,
+   "sta": 6
+  }
+ },
+ "zf_9640": {
+  "id": 9640,
+  "name": "Poignes de fer",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 14
+  }
+ },
+ "zf_9639": {
+  "id": 9639,
+  "name": "La main d'Antu'sul",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 9,
+   "sta": 5
+  }
+ },
+ "zf_9641": {
+  "id": 9641,
+  "name": "Amulette vampire",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 14
+  }
+ },
+ "zf_9467": {
+  "id": 9467,
+  "name": "Croc de Gahz'rilla",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 9,
+   "sta": 5
+  }
+ },
+ "zf_9469": {
+  "id": 9469,
+  "name": "Broigne de Gahz'rilla",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "spi": 9,
+   "sta": 4,
+   "int": 2
+  }
+ },
+ "zf_274657": {
+  "id": 274657,
+  "name": "Jambières en cuir d’hydre",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "int": 3,
+   "sta": 5,
+   "spi": 6
+  }
+ },
+ "zf_9477": {
+  "id": 9477,
+  "name": "Massacreur du chef",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 10,
+   "sta": 5
+  }
+ },
+ "zf_9478": {
+  "id": 9478,
+  "name": "Refendeuse",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 15
+  }
+ },
+ "zf_9479": {
+  "id": 9479,
+  "name": "Etreinte du lycan",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 8,
+   "spi": 2,
+   "sta": 5
+  }
+ },
+ "q10_head_A": {
+  "name": "Casque d'archéologue de la Ligue",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "q10_head_H": {
+  "name": "Lunettes d'ingénieur de Gadgetzan",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "int": 3,
+   "spi": 2
+  }
+ },
+ "q10_gloves_A": {
+  "name": "Gants de forgeron de Forgefer",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 2
+  }
+ },
+ "q10_gloves_H": {
+  "name": "Gants de mécano du cartel",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "str": 3,
+   "agi": 2
+  }
+ },
+ "q10_boots_A": {
+  "name": "Bottes d'explorateur nain",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "agi": 3,
+   "int": 3
+  }
+ },
+ "q10_boots_H": {
+  "name": "Bottes de caravanier de Tanaris",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 5,
+   "agi": 3,
+   "int": 3
+  }
+ },
+ "elite10_ring_A": {
+  "name": "Chevalière de braise de l'ambassadeur",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "str": 3,
+   "agi": 3
+  }
+ },
+ "elite10_ring_H": {
+  "name": "Anneau fétiche Furie-des-sables",
+  "slot": "doigt",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "str": 3,
+   "agi": 3
+  }
  }
 }

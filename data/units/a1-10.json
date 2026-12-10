@@ -1,0 +1,2642 @@
+{
+ "id": "a1-10",
+ "code": "A1-10",
+ "title": "Au travail !",
+ "levels": [
+  29,
+  32
+ ],
+ "zone": {
+  "A": "Forgefer (Hall des explorateurs)",
+  "H": "Tanaris (Gadgetzan)"
+ },
+ "intro": {
+  "A": "À Forgefer, dans le Hall des explorateurs, la Ligue des explorateurs recrute : archéologues, scribes, forgerons… Les fouilles d'Uldaman ont besoin de bras et de têtes bien faites. Apprends à parler de tes études, de tes compétences, de ton travail au quotidien et de tes projets.",
+  "H": "À Gadgetzan, au cœur du désert de Tanaris, le cartel Gentepression embauche à tour de bras : ingénieurs, gardes, marchands… Mais les trolls de Zul'Farrak menacent les caravanes. Apprends à parler de tes études, de tes compétences, de ton travail au quotidien et de tes projets."
+ },
+ "lexicon": [
+  [
+   "សាកលវិទ្យាល័យ",
+   "université"
+  ],
+  [
+   "និស្សិត",
+   "étudiant(e)"
+  ],
+  [
+   "សាស្ត្រាចារ្យ",
+   "professeur (d'université)"
+  ],
+  [
+   "បណ្ណាល័យ",
+   "bibliothèque"
+  ],
+  [
+   "មុខវិជ្ជា",
+   "matière"
+  ],
+  [
+   "រៀន",
+   "étudier, apprendre"
+  ],
+  [
+   "សិក្សា",
+   "étudier (soutenu)"
+  ],
+  [
+   "ថ្នាក់",
+   "classe, cours"
+  ],
+  [
+   "ឆ្នាំទីមួយ",
+   "première année"
+  ],
+  [
+   "ប្រឡង",
+   "examen, passer un examen"
+  ],
+  [
+   "ប្រឡងជាប់",
+   "réussir un examen"
+  ],
+  [
+   "ប្រឡងធ្លាក់",
+   "échouer à un examen"
+  ],
+  [
+   "សញ្ញាបត្រ",
+   "diplôme"
+  ],
+  [
+   "រៀនចប់",
+   "finir ses études"
+  ],
+  [
+   "កម្មសិក្សា",
+   "stage"
+  ],
+  [
+   "គណិតវិទ្យា",
+   "mathématiques"
+  ],
+  [
+   "ប្រវត្តិវិទ្យា",
+   "histoire"
+  ],
+  [
+   "ច្បាប់",
+   "droit"
+  ],
+  [
+   "វេជ្ជសាស្ត្រ",
+   "médecine"
+  ],
+  [
+   "ព័ត៌មានវិទ្យា",
+   "informatique"
+  ],
+  [
+   "ជំនាញ",
+   "compétence"
+  ],
+  [
+   "បទពិសោធន៍",
+   "expérience"
+  ],
+  [
+   "ពូកែ",
+   "doué, fort"
+  ],
+  [
+   "ចេះ",
+   "savoir (faire)"
+  ],
+  [
+   "អាច",
+   "pouvoir"
+  ],
+  [
+   "ប្រើ",
+   "utiliser"
+  ],
+  [
+   "កុំព្យូទ័រ",
+   "ordinateur"
+  ],
+  [
+   "បើកឡាន",
+   "conduire"
+  ],
+  [
+   "គូររូប",
+   "dessiner"
+  ],
+  [
+   "បកប្រែ",
+   "traduire"
+  ],
+  [
+   "ជួសជុល",
+   "réparer"
+  ],
+  [
+   "សោះ",
+   "pas du tout (avec មិន)"
+  ],
+  [
+   "ការងារ",
+   "travail, emploi"
+  ],
+  [
+   "ការិយាល័យ",
+   "bureau"
+  ],
+  [
+   "ក្រុមហ៊ុន",
+   "entreprise"
+  ],
+  [
+   "ប្រាក់ខែ",
+   "salaire"
+  ],
+  [
+   "ម៉ោងធ្វើការ",
+   "horaires de travail"
+  ],
+  [
+   "កិច្ចសន្យា",
+   "contrat"
+  ],
+  [
+   "ថៅកែ",
+   "patron"
+  ],
+  [
+   "ប្រធាន",
+   "chef, directeur"
+  ],
+  [
+   "មិត្តរួមការងារ",
+   "collègue"
+  ],
+  [
+   "ក្រុម",
+   "équipe"
+  ],
+  [
+   "ធ្វើការពីផ្ទះ",
+   "télétravailler"
+  ],
+  [
+   "ដែល",
+   "qui, que, où (relatif)"
+  ],
+  [
+   "ប្រជុំ",
+   "réunion, se réunir"
+  ],
+  [
+   "អ៊ីមែល",
+   "e-mail"
+  ],
+  [
+   "របាយការណ៍",
+   "rapport"
+  ],
+  [
+   "ឯកសារ",
+   "document"
+  ],
+  [
+   "ទូរស័ព្ទ",
+   "téléphone"
+  ],
+  [
+   "តេ",
+   "appeler (au téléphone)"
+  ],
+  [
+   "ឆ្លើយ",
+   "répondre"
+  ],
+  [
+   "រៀបចំ",
+   "préparer, organiser"
+  ],
+  [
+   "ឲ្យ",
+   "à (quelqu'un), donner"
+  ],
+  [
+   "ជូន",
+   "à (quelqu'un, poli)"
+  ],
+  [
+   "មុន",
+   "avant"
+  ],
+  [
+   "ក្លាយជា",
+   "devenir"
+  ],
+  [
+   "សម្ភាសន៍",
+   "entretien"
+  ],
+  [
+   "ប្រវត្តិរូប",
+   "CV"
+  ],
+  [
+   "ដាក់ពាក្យ",
+   "postuler"
+  ],
+  [
+   "អនាគត",
+   "avenir"
+  ],
+  [
+   "ប្ដូរ",
+   "changer"
+  ],
+  [
+   "លែង",
+   "ne plus"
+  ],
+  [
+   "នៅតែ",
+   "toujours, encore"
+  ],
+  [
+   "អ្នកកាសែត",
+   "journaliste"
+  ],
+  [
+   "អ្នកថតរូប",
+   "photographe"
+  ],
+  [
+   "តារាសម្ដែង",
+   "comédien(ne)"
+  ],
+  [
+   "អ្នកបើកឡាន",
+   "chauffeur"
+  ],
+  [
+   "សិល្បករ",
+   "artiste"
+  ]
+ ],
+ "elite": {
+  "sig": {
+   "A": {
+    "id": "blind",
+    "name": "Flamme aveuglante",
+    "win": "tu détournes les yeux à temps : riposte double",
+    "lose": "la flamme t'éblouit, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles"
+   },
+   "H": {
+    "id": "hex",
+    "name": "Maléfice vaudou",
+    "win": "tu brises le maléfice : riposte double",
+    "lose": "il plante un totem vaudou, et tes 2 bonnes réponses suivantes frappent le totem au lieu de lui"
+   }
+  },
+  "name": {
+   "A": "Ambassadeur Infernus",
+   "H": "Seigneur de guerre Furie-des-sables"
+  },
+  "story": {
+   "A": "Dans les Terres ingrates, l'ambassadeur Infernus, un seigneur élémentaire du feu, barre la route d'Uldaman. Pour passer, il faut savoir parler de tes études, de tes compétences, de ton travail… et de tes projets.",
+   "H": "Aux portes de Zul'Farrak, un seigneur de guerre Furie-des-sables tend des embuscades aux caravanes du cartel. Pour le vaincre, il faut savoir parler de tes études, de tes compétences, de ton travail… et de tes projets."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null
+ },
+ "dungeon": {
+  "A": "ulda",
+  "H": "zf"
+ },
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Mes années d'université",
+   "giver": {
+    "A": "Historien Karnik",
+    "H": "Ingénieur en chef Bilgewhizzle"
+   },
+   "story": "On recrute, mais on veut d'abord savoir ce que tu as étudié, où, et pendant combien de temps. Apprends à parler de l'université, des matières, des examens et des diplômes.",
+   "race": {
+    "A": {
+     "title": "Parler de ses études avec respect",
+     "lines": [
+      [
+       "លោកបានសិក្សានៅឯណា?",
+       "Où avez-vous fait vos études, monsieur ?"
+      ],
+      [
+       "ខ្ញុំបានសិក្សានៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ",
+       "J'ai étudié à l'Université royale de Phnom Penh"
+      ]
+     ],
+     "note": "សិក្សា = étudier, plus soutenu que រៀន. ភូមិន្ទ = « royal » : l'Université royale de Phnom Penh est la plus ancienne du pays.",
+     "item": {
+      "t": "c",
+      "q": "Un vieux maître de la Ligue des explorateurs te reçoit. Tu lui demandes poliment où il a fait ses études :",
+      "opts": [
+       "លោកបានសិក្សានៅឯណា?",
+       "រៀននៅណាហ្នឹង?",
+       "រៀនអីគេ?"
+      ],
+      "a": "លោកបានសិក្សានៅឯណា?"
+     }
+    },
+    "H": {
+     "title": "Les études, version gobeline",
+     "lines": [
+      [
+       "រៀនអីគេ?",
+       "T'étudies quoi ?"
+      ],
+      [
+       "រៀនព័ត៌មានវិទ្យា! ឆ្នាំក្រោយរៀនចប់ហើយ!",
+       "L'informatique ! L'an prochain, j'ai fini !"
+      ]
+     ],
+     "note": "Entre jeunes, on dit រៀន, pas សិក្សា. ចប់ = finir : រៀនចប់, « finir ses études ».",
+     "item": {
+      "t": "c",
+      "q": "Un jeune gobelin feuillette un manuel d'ingénierie à Gadgetzan. Tu lui demandes, sans façon :",
+      "opts": [
+       "រៀនអីគេ?",
+       "លោកបានសិក្សានៅឯណា?",
+       "សូមអញ្ជើញចូល"
+      ],
+      "a": "រៀនអីគេ?"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សាកលវិទ្យាល័យ",
+       "université"
+      ],
+      [
+       "បណ្ណាល័យ",
+       "bibliothèque"
+      ],
+      [
+       "ប្រឡង",
+       "examen, passer un examen"
+      ],
+      [
+       "សញ្ញាបត្រ",
+       "diplôme"
+      ],
+      [
+       "មុខវិជ្ជា",
+       "matière"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je suis étudiant en première année. »",
+     "opts": [
+      "ខ្ញុំជានិស្សិតឆ្នាំទីមួយ",
+      "ខ្ញុំជាគ្រូឆ្នាំទីមួយ",
+      "ខ្ញុំរៀនមួយឆ្នាំហើយ"
+     ],
+     "a": "ខ្ញុំជានិស្សិតឆ្នាំទីមួយ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំរៀនច្បាប់នៅសាកលវិទ្យាល័យ",
+     "q": "Qu'étudie la personne ?",
+     "opts": [
+      "le droit",
+      "la médecine",
+      "l'informatique"
+     ],
+     "a": "le droit"
+    },
+    {
+     "t": "c",
+     "q": "« J'ai réussi mon examen ! »",
+     "opts": [
+      "ខ្ញុំប្រឡងជាប់ហើយ!",
+      "ខ្ញុំប្រឡងធ្លាក់ហើយ!",
+      "ខ្ញុំមិនទាន់ប្រឡងទេ"
+     ],
+     "a": "ខ្ញុំប្រឡងជាប់ហើយ!"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     },
+     "v": "m",
+     "line": "បងរៀនអីនៅសាកលវិទ្យាល័យ?",
+     "fr": "Qu'est-ce que tu étudies à l'université ?",
+     "opts": [
+      "ខ្ញុំរៀនព័ត៌មានវិទ្យា",
+      "ខ្ញុំរៀនបួនឆ្នាំ",
+      "នៅបណ្ណាល័យ"
+     ],
+     "a": "ខ្ញុំរៀនព័ត៌មានវិទ្យា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     },
+     "v": "m",
+     "line": "បងរៀននៅទីនោះប៉ុន្មានឆ្នាំ?",
+     "fr": "Tu as étudié là-bas combien d'années ?",
+     "opts": [
+      "បួនឆ្នាំ",
+      "ឆ្នាំទីមួយ",
+      "នៅភ្នំពេញ"
+     ],
+     "a": "បួនឆ្នាំ"
+    },
+    {
+     "t": "g",
+     "q": "បងរៀនភាសាខ្មែរ___ឆ្នាំហើយ?",
+     "fr": "Ça fait combien d'années que tu apprends le khmer ?",
+     "opts": [
+      "ប៉ុន្មាន",
+      "ណា",
+      "អី"
+     ],
+     "a": "ប៉ុន្មាន"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Lieu",
+      "Matière"
+     ],
+     "items": [
+      [
+       "សាកលវិទ្យាល័យ",
+       0
+      ],
+      [
+       "បណ្ណាល័យ",
+       0
+      ],
+      [
+       "គណិតវិទ្យា",
+       1
+      ],
+      [
+       "ប្រវត្តិវិទ្យា",
+       1
+      ],
+      [
+       "ច្បាប់",
+       1
+      ],
+      [
+       "វេជ្ជសាស្ត្រ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Mon grand frère fait un stage de deux mois. »",
+     "opts": [
+      "បងប្រុសខ្ញុំធ្វើកម្មសិក្សាពីរខែ",
+      "បងប្រុសខ្ញុំធ្វើកម្មសិក្សាពីរឆ្នាំ",
+      "បងប្រុសខ្ញុំរៀនពីរខែហើយ"
+     ],
+     "a": "បងប្រុសខ្ញុំធ្វើកម្មសិក្សាពីរខែ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Elle a échoué à l'examen. »",
+     "toks": [
+      "គាត់",
+      "ប្រឡង",
+      "ជាប់"
+     ],
+     "bad": 2,
+     "fix": "គាត់ប្រឡងធ្លាក់"
+    },
+    {
+     "t": "o",
+     "fr": "J'étudie à la bibliothèque tous les soirs.",
+     "words": [
+      "ខ្ញុំ",
+      "រៀន",
+      "នៅបណ្ណាល័យ",
+      "រាល់ល្ងាច"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « diplôme » en khmer.",
+     "a": [
+      "សញ្ញាបត្រ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំរៀនចប់ឆ្នាំមុន"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Ma petite sœur étudie la médecine. »",
+     "opts": [
+      "ប្អូនស្រីខ្ញុំរៀនវេជ្ជសាស្ត្រ",
+      "ប្អូនស្រីខ្ញុំជាគ្រូពេទ្យ",
+      "ប្អូនស្រីខ្ញុំរៀនច្បាប់"
+     ],
+     "a": "ប្អូនស្រីខ្ញុំរៀនវេជ្ជសាស្ត្រ"
+    },
+    {
+     "t": "c",
+     "q": "« J'ai étudié deux ans à Battambang. »",
+     "opts": [
+      "ខ្ញុំរៀននៅបាត់ដំបងពីរឆ្នាំ",
+      "ខ្ញុំរៀននៅបាត់ដំបងពីរខែ",
+      "ខ្ញុំមកពីបាត់ដំបងពីរឆ្នាំ"
+     ],
+     "a": "ខ្ញុំរៀននៅបាត់ដំបងពីរឆ្នាំ"
+    },
+    {
+     "t": "c",
+     "q": "Le contraire de ប្រឡងជាប់ :",
+     "opts": [
+      "ប្រឡងធ្លាក់",
+      "រៀនចប់",
+      "ប្រឡង"
+     ],
+     "a": "ប្រឡងធ្លាក់"
+    },
+    {
+     "t": "c",
+     "q": "« Le professeur est à la bibliothèque. »",
+     "opts": [
+      "សាស្ត្រាចារ្យនៅបណ្ណាល័យ",
+      "និស្សិតនៅបណ្ណាល័យ",
+      "សាស្ត្រាចារ្យនៅសាកលវិទ្យាល័យ"
+     ],
+     "a": "សាស្ត្រាចារ្យនៅបណ្ណាល័យ"
+    },
+    {
+     "t": "l",
+     "say": "ប្អូនប្រុសខ្ញុំរៀនប្រវត្តិវិទ្យាឆ្នាំទីពីរ",
+     "q": "Que fait son petit frère ?",
+     "opts": [
+      "Il est en 2e année d'histoire",
+      "Il est en 1re année d'histoire",
+      "Il est en 2e année de droit"
+     ],
+     "a": "Il est en 2e année d'histoire"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំធ្វើកម្មសិក្សានៅធនាគារប្រាំមួយខែ",
+     "q": "Où, et pendant combien de temps ?",
+     "opts": [
+      "à la banque, six mois",
+      "à la banque, six ans",
+      "à l'hôpital, six mois"
+     ],
+     "a": "à la banque, six mois"
+    },
+    {
+     "t": "l",
+     "say": "ឆ្នាំនេះខ្ញុំប្រឡងធ្លាក់ ឆ្នាំក្រោយខ្ញុំនឹងប្រឡងទៀត",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Elle a échoué et repassera l'examen",
+      "Elle a réussi l'examen",
+      "Elle ne veut plus étudier"
+     ],
+     "a": "Elle a échoué et repassera l'examen"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងរៀនចប់ហើយឬនៅ?",
+     "fr": "Tu as fini tes études ?",
+     "opts": [
+      "នៅទេ ខ្ញុំនៅឆ្នាំទីបី",
+      "ខ្ញុំរៀនច្បាប់",
+      "នៅបណ្ណាល័យ"
+     ],
+     "a": "នៅទេ ខ្ញុំនៅឆ្នាំទីបី",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងមានសញ្ញាបត្រអ្វី?",
+     "fr": "Quel diplôme as-tu ?",
+     "opts": [
+      "សញ្ញាបត្រព័ត៌មានវិទ្យា",
+      "ពីរឆ្នាំ",
+      "ខ្ញុំប្រឡងធ្លាក់"
+     ],
+     "a": "សញ្ញាបត្រព័ត៌មានវិទ្យា",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "ថ្ងៃនេះបងរៀនមុខវិជ្ជាអ្វី?",
+     "fr": "Quelle matière as-tu aujourd'hui ?",
+     "opts": [
+      "គណិតវិទ្យា និងប្រវត្តិវិទ្យា",
+      "នៅថ្នាក់ទីមួយ",
+      "បីម៉ោង"
+     ],
+     "a": "គណិតវិទ្យា និងប្រវត្តិវិទ្យា",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់រៀននៅប្រទេសបារាំងបី___",
+     "fr": "Il a étudié trois ans en France.",
+     "opts": [
+      "ឆ្នាំ",
+      "នាក់",
+      "ដង"
+     ],
+     "a": "ឆ្នាំ"
+    },
+    {
+     "t": "g",
+     "q": "ឪពុកខ្ញុំធ្វើការនៅទីនេះដប់ឆ្នាំ___",
+     "fr": "Mon père travaille ici depuis dix ans.",
+     "opts": [
+      "ហើយ",
+      "ទេ",
+      "ដែល"
+     ],
+     "a": "ហើយ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Ma grande sœur a fini ses études. »",
+     "toks": [
+      "បងស្រីខ្ញុំ",
+      "រៀន",
+      "ធ្លាក់",
+      "ហើយ"
+     ],
+     "bad": 2,
+     "fix": "បងស្រីខ្ញុំរៀនចប់ហើយ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous avons étudié pendant cinq heures. »",
+     "toks": [
+      "យើង",
+      "រៀន",
+      "ប្រាំ",
+      "ឆ្នាំ"
+     ],
+     "bad": 3,
+     "fix": "យើងរៀនប្រាំម៉ោង"
+    },
+    {
+     "t": "o",
+     "fr": "Mon professeur a un diplôme de médecine.",
+     "words": [
+      "គ្រូខ្ញុំ",
+      "មាន",
+      "សញ្ញាបត្រ",
+      "វេជ្ជសាស្ត្រ"
+     ]
+    },
+    {
+     "t": "o",
+     "fr": "Les étudiants lisent à la bibliothèque.",
+     "words": [
+      "និស្សិត",
+      "អានសៀវភៅ",
+      "នៅ",
+      "បណ្ណាល័យ"
+     ]
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Personnes",
+      "Matières"
+     ],
+     "items": [
+      [
+       "និស្សិត",
+       0
+      ],
+      [
+       "សាស្ត្រាចារ្យ",
+       0
+      ],
+      [
+       "គ្រូ",
+       0
+      ],
+      [
+       "ព័ត៌មានវិទ្យា",
+       1
+      ],
+      [
+       "ច្បាប់",
+       1
+      ],
+      [
+       "វេជ្ជសាស្ត្រ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំជានិស្សិតឆ្នាំទីបី"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Ce que je sais faire",
+   "giver": {
+    "A": "Bixi Wobblebonk",
+    "H": "Krinkle Goodsteel"
+   },
+   "story": "Pour être embauché, il faut dire ce que tu sais faire, ce que tu peux faire… et ce que tu fais vraiment bien. Apprends à parler de tes compétences et de ton expérience.",
+   "race": {
+    "A": {
+     "title": "Présenter ses compétences poliment",
+     "lines": [
+      [
+       "តើលោកមានជំនាញអ្វីខ្លះ?",
+       "Quelles compétences avez-vous, monsieur ?"
+      ],
+      [
+       "ខ្ញុំចេះភាសាបី ហើយមានបទពិសោធន៍ប្រាំឆ្នាំ",
+       "Je parle trois langues et j'ai cinq ans d'expérience"
+      ]
+     ],
+     "note": "តើ en début de question rend la phrase soignée. អ្វីខ្លះ = « quelles… » quand on attend une liste.",
+     "item": {
+      "t": "c",
+      "q": "Avant de t'engager, le maître d'armes de Forgefer te pose une question très polie. Laquelle ?",
+      "opts": [
+       "តើលោកមានជំនាញអ្វីខ្លះ?",
+       "ចេះអីខ្លះ?",
+       "ពូកែអីគេ?"
+      ],
+      "a": "តើលោកមានជំនាញអ្វីខ្លះ?"
+     }
+    },
+    "H": {
+     "title": "Les compétences, à la gobeline",
+     "lines": [
+      [
+       "ចេះធ្វើអីខ្លះ?",
+       "Tu sais faire quoi, toi ?"
+      ],
+      [
+       "ចេះជួសជុលម៉ាស៊ីន! ពូកែណាស់!",
+       "Je sais réparer les machines ! J'suis super doué !"
+      ]
+     ],
+     "note": "ខ្លះ après អី = « quoi, comme choses ? » : on attend plusieurs réponses. ម៉ាស៊ីន = machine.",
+     "item": {
+      "t": "c",
+      "q": "Krinkle t'interpelle devant sa forge, sans cérémonie :",
+      "opts": [
+       "ចេះធ្វើអីខ្លះ?",
+       "តើលោកមានជំនាញអ្វីខ្លះ?",
+       "សូមអភ័យទោស"
+      ],
+      "a": "ចេះធ្វើអីខ្លះ?"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ជំនាញ",
+       "compétence"
+      ],
+      [
+       "បទពិសោធន៍",
+       "expérience"
+      ],
+      [
+       "ពូកែ",
+       "doué"
+      ],
+      [
+       "ប្រើ",
+       "utiliser"
+      ],
+      [
+       "បកប្រែ",
+       "traduire"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je sais conduire. »",
+     "opts": [
+      "ខ្ញុំចេះបើកឡាន",
+      "ខ្ញុំចង់បើកឡាន",
+      "ខ្ញុំជិះឡាន"
+     ],
+     "a": "ខ្ញុំចេះបើកឡាន"
+    },
+    {
+     "t": "l",
+     "say": "គាត់ពូកែគូររូបណាស់",
+     "q": "Que dit-on de cette personne ?",
+     "opts": [
+      "Elle dessine très bien",
+      "Elle aime dessiner",
+      "Elle ne sait pas dessiner"
+     ],
+     "a": "Elle dessine très bien"
+    },
+    {
+     "t": "c",
+     "q": "« Je ne sais pas du tout nager. »",
+     "opts": [
+      "ខ្ញុំមិនចេះហែលទឹកសោះ",
+      "ថ្ងៃនេះខ្ញុំមិនអាចហែលទឹកទេ",
+      "ខ្ញុំចេះហែលទឹកបន្តិចបន្តួច"
+     ],
+     "a": "ខ្ញុំមិនចេះហែលទឹកសោះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     },
+     "v": "m",
+     "line": "បងចេះប្រើកុំព្យូទ័រទេ?",
+     "fr": "Tu sais utiliser un ordinateur ?",
+     "opts": [
+      "ចេះ បន្តិចបន្តួច",
+      "ខ្ញុំរៀនបួនឆ្នាំ",
+      "នៅការិយាល័យ"
+     ],
+     "a": "ចេះ បន្តិចបន្តួច"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     },
+     "v": "m",
+     "line": "ស្អែកបងអាចមកធ្វើការបានទេ?",
+     "fr": "Tu peux venir travailler demain ?",
+     "opts": [
+      "បាន ខ្ញុំទំនេរ",
+      "ខ្ញុំចេះបើកឡាន",
+      "ខ្ញុំពូកែណាស់"
+     ],
+     "a": "បាន ខ្ញុំទំនេរ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___បកប្រែភាសាអង់គ្លេស ព្រោះខ្ញុំរៀនប្រាំឆ្នាំ",
+     "fr": "Je sais traduire l'anglais, parce que je l'ai étudié cinq ans.",
+     "opts": [
+      "ចេះ",
+      "ទើបតែ",
+      "ត្រូវ"
+     ],
+     "a": "ចេះ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Les études",
+      "Le métier"
+     ],
+     "items": [
+      [
+       "សញ្ញាបត្រ",
+       0
+      ],
+      [
+       "ប្រឡង",
+       0
+      ],
+      [
+       "មុខវិជ្ជា",
+       0
+      ],
+      [
+       "ជំនាញ",
+       1
+      ],
+      [
+       "បទពិសោធន៍",
+       1
+      ],
+      [
+       "ប្រាក់ខែ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Elle a dix ans d'expérience. »",
+     "opts": [
+      "គាត់មានបទពិសោធន៍ដប់ឆ្នាំ",
+      "គាត់អាយុដប់ឆ្នាំ",
+      "គាត់រៀនដប់ឆ្នាំ"
+     ],
+     "a": "គាត់មានបទពិសោធន៍ដប់ឆ្នាំ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Aujourd'hui, je ne peux pas venir. »",
+     "toks": [
+      "ថ្ងៃនេះ",
+      "ខ្ញុំ",
+      "មិន",
+      "ចេះ",
+      "មក",
+      "ទេ"
+     ],
+     "bad": 3,
+     "fix": "ថ្ងៃនេះខ្ញុំមិនអាចមកទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Ma grande sœur est très douée en maths.",
+     "words": [
+      "បងស្រីខ្ញុំ",
+      "ពូកែ",
+      "ខាងគណិតវិទ្យា",
+      "ណាស់"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « compétence » en khmer.",
+     "a": [
+      "ជំនាញ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចេះប្រើកុំព្យូទ័រ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il sait réparer les motos. »",
+     "opts": [
+      "គាត់ចេះជួសជុលម៉ូតូ",
+      "ថ្ងៃនេះគាត់អាចជួសជុលម៉ូតូ",
+      "គាត់ចង់ជួសជុលម៉ូតូ"
+     ],
+     "a": "គាត់ចេះជួសជុលម៉ូតូ"
+    },
+    {
+     "t": "c",
+     "q": "« Demain, je ne peux pas venir. »",
+     "opts": [
+      "ស្អែកខ្ញុំមិនអាចមកទេ",
+      "ស្អែកខ្ញុំមិនចេះមកទេ",
+      "ស្អែកខ្ញុំអាចមក"
+     ],
+     "a": "ស្អែកខ្ញុំមិនអាចមកទេ"
+    },
+    {
+     "t": "c",
+     "q": "« Mon fils est doué au foot. »",
+     "opts": [
+      "កូនប្រុសខ្ញុំពូកែលេងបាល់ទាត់",
+      "កូនប្រុសខ្ញុំចូលចិត្តលេងបាល់ទាត់",
+      "កូនប្រុសខ្ញុំមិនចេះលេងបាល់ទាត់សោះ"
+     ],
+     "a": "កូនប្រុសខ្ញុំពូកែលេងបាល់ទាត់"
+    },
+    {
+     "t": "c",
+     "q": "« J'ai deux ans d'expérience. »",
+     "opts": [
+      "ខ្ញុំមានបទពិសោធន៍ពីរឆ្នាំ",
+      "ខ្ញុំរៀនពីរឆ្នាំ",
+      "ខ្ញុំធ្វើការពីរខែ"
+     ],
+     "a": "ខ្ញុំមានបទពិសោធន៍ពីរឆ្នាំ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំចេះភាសាចិន និងភាសាថៃ",
+     "q": "Quelles langues parle la personne ?",
+     "opts": [
+      "le chinois et le thaï",
+      "le chinois et le vietnamien",
+      "l'anglais et le thaï"
+     ],
+     "a": "le chinois et le thaï"
+    },
+    {
+     "t": "l",
+     "say": "គាត់មិនចេះបើកឡានសោះ",
+     "q": "Que dit-on de lui ?",
+     "opts": [
+      "Il ne sait pas du tout conduire",
+      "Il conduit un peu",
+      "Il ne peut pas conduire aujourd'hui"
+     ],
+     "a": "Il ne sait pas du tout conduire"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំអាចធ្វើការពេលយប់បាន",
+     "q": "Que propose la personne ?",
+     "opts": [
+      "Elle peut travailler la nuit",
+      "Elle sait travailler de nuit depuis longtemps",
+      "Elle ne veut pas travailler la nuit"
+     ],
+     "a": "Elle peut travailler la nuit"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងពូកែអីជាងគេ?",
+     "fr": "Dans quoi es-tu le plus doué ?",
+     "opts": [
+      "ខ្ញុំពូកែបកប្រែជាងគេ",
+      "ខ្ញុំរៀនបីឆ្នាំ",
+      "ខ្ញុំមិនអាចទេ"
+     ],
+     "a": "ខ្ញុំពូកែបកប្រែជាងគេ",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងចេះប្រើម៉ាស៊ីននេះទេ?",
+     "fr": "Tu sais utiliser cette machine ?",
+     "opts": [
+      "មិនចេះសោះ",
+      "ខ្ញុំពូកែគូររូប",
+      "ម៉ោងប្រាំ"
+     ],
+     "a": "មិនចេះសោះ",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងមានបទពិសោធន៍ប៉ុន្មានឆ្នាំ?",
+     "fr": "Tu as combien d'années d'expérience ?",
+     "opts": [
+      "បីឆ្នាំ",
+      "ខ្ញុំអាយុបីឆ្នាំ",
+      "បីនាក់"
+     ],
+     "a": "បីឆ្នាំ",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមិនចេះគូររូប___",
+     "fr": "Je ne sais pas du tout dessiner.",
+     "opts": [
+      "សោះ",
+      "ណាស់",
+      "ពេក"
+     ],
+     "a": "សោះ"
+    },
+    {
+     "t": "g",
+     "q": "ថ្ងៃនេះឡានខូច ខ្ញុំមិន___បើកឡានទៅធ្វើការទេ",
+     "fr": "Aujourd'hui la voiture est en panne : je ne peux pas aller travailler en voiture.",
+     "opts": [
+      "អាច",
+      "ចេះ",
+      "ពូកែ"
+     ],
+     "a": "អាច"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je n'ai pas d'expérience. »",
+     "toks": [
+      "ខ្ញុំ",
+      "អត់មាន",
+      "ជំនាញ",
+      "ទេ"
+     ],
+     "bad": 2,
+     "fix": "ខ្ញុំអត់មានបទពិសោធន៍ទេ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Elle traduit le document. »",
+     "toks": [
+      "គាត់",
+      "ប្រើ",
+      "ឯកសារ"
+     ],
+     "bad": 1,
+     "fix": "គាត់បកប្រែឯកសារ"
+    },
+    {
+     "t": "o",
+     "fr": "Mon ami sait réparer les ordinateurs.",
+     "words": [
+      "មិត្តខ្ញុំ",
+      "ចេះ",
+      "ជួសជុល",
+      "កុំព្យូទ័រ"
+     ]
+    },
+    {
+     "t": "o",
+     "fr": "Je ne sais pas du tout traduire.",
+     "words": [
+      "ខ្ញុំ",
+      "មិន",
+      "ចេះ",
+      "បកប្រែ",
+      "សោះ"
+     ]
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Savoir-faire",
+      "Métier"
+     ],
+     "items": [
+      [
+       "បកប្រែ",
+       0
+      ],
+      [
+       "គូររូប",
+       0
+      ],
+      [
+       "បើកឡាន",
+       0
+      ],
+      [
+       "អ្នកថតរូប",
+       1
+      ],
+      [
+       "អ្នកកាសែត",
+       1
+      ],
+      [
+       "សិល្បករ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "d",
+     "say": "គាត់ពូកែខាងព័ត៌មានវិទ្យា"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Au bureau",
+   "giver": {
+    "A": "Contremaître de la Grande Forge",
+    "H": "Marin Noggenfogger"
+   },
+   "story": "Contrat, salaire, horaires, collègues… Avant de signer, on veut tout savoir. Apprends à parler de ton lieu de travail et de tes conditions de travail.",
+   "race": {
+    "A": {
+     "title": "Parler à son supérieur",
+     "lines": [
+      [
+       "សូមអភ័យទោស លោកប្រធាន ខ្ញុំសួរបន្តិចបានទេ?",
+       "Excusez-moi, monsieur le directeur, puis-je vous poser une question ?"
+      ],
+      [
+       "បាន! និយាយមក",
+       "Bien sûr ! Je vous écoute."
+      ]
+     ],
+     "note": "លោកប្រធាន = « monsieur le directeur » : on s'adresse au chef par son titre. សូមអភ័យទោស est plus soutenu que សុំទោស.",
+     "item": {
+      "t": "c",
+      "q": "Tu entres dans le bureau du contremaître en chef de la Grande Forge. Pour l'interrompre poliment :",
+      "opts": [
+       "សូមអភ័យទោស លោកប្រធាន",
+       "ហេ! ថៅកែ!",
+       "អូន មកនេះ"
+      ],
+      "a": "សូមអភ័យទោស លោកប្រធាន"
+     }
+    },
+    "H": {
+     "title": "Entre collègues",
+     "lines": [
+      [
+       "ថ្ងៃនេះធ្វើការដល់ម៉ោងប៉ុន្មាន?",
+       "Tu bosses jusqu'à quelle heure aujourd'hui ?"
+      ],
+      [
+       "ដល់ម៉ោងប្រាំ! ចេញទៅញ៉ាំអីទេ?",
+       "Jusqu'à cinq heures ! On va manger un truc après ?"
+      ]
+     ],
+     "note": "ដល់ = jusqu'à (vu avec ពី … ដល់ …). ចេញ = sortir : entre collègues, on se propose vite une sortie.",
+     "item": {
+      "t": "c",
+      "q": "Tu veux savoir, sans façon, jusqu'à quelle heure ton collègue gobelin travaille :",
+      "opts": [
+       "ថ្ងៃនេះធ្វើការដល់ម៉ោងប៉ុន្មាន?",
+       "សូមអភ័យទោស លោកប្រធាន",
+       "តើលោកមានជំនាញអ្វីខ្លះ?"
+      ],
+      "a": "ថ្ងៃនេះធ្វើការដល់ម៉ោងប៉ុន្មាន?"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ការិយាល័យ",
+       "bureau"
+      ],
+      [
+       "ក្រុមហ៊ុន",
+       "entreprise"
+      ],
+      [
+       "ប្រាក់ខែ",
+       "salaire"
+      ],
+      [
+       "មិត្តរួមការងារ",
+       "collègue"
+      ],
+      [
+       "កិច្ចសន្យា",
+       "contrat"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Mon salaire est bon. »",
+     "opts": [
+      "ប្រាក់ខែខ្ញុំល្អ",
+      "ប្រាក់ខែខ្ញុំតិច",
+      "ការិយាល័យខ្ញុំល្អ"
+     ],
+     "a": "ប្រាក់ខែខ្ញុំល្អ"
+    },
+    {
+     "t": "l",
+     "say": "ក្រុមហ៊ុនដែលខ្ញុំធ្វើការនៅជិតផ្សារ",
+     "q": "Où est l'entreprise ?",
+     "opts": [
+      "près du marché",
+      "loin du marché",
+      "en face de la banque"
+     ],
+     "a": "près du marché"
+    },
+    {
+     "t": "c",
+     "q": "« Je télétravaille deux jours par semaine. »",
+     "opts": [
+      "ខ្ញុំធ្វើការពីផ្ទះពីរថ្ងៃក្នុងមួយសប្ដាហ៍",
+      "ខ្ញុំធ្វើការនៅការិយាល័យពីរថ្ងៃក្នុងមួយសប្ដាហ៍",
+      "ខ្ញុំឈប់សម្រាកពីរថ្ងៃក្នុងមួយសប្ដាហ៍"
+     ],
+     "a": "ខ្ញុំធ្វើការពីផ្ទះពីរថ្ងៃក្នុងមួយសប្ដាហ៍"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     },
+     "v": "m",
+     "line": "ម៉ោងធ្វើការពីម៉ោងប៉ុន្មានដល់ម៉ោងប៉ុន្មាន?",
+     "fr": "Les horaires, c'est de quelle heure à quelle heure ?",
+     "opts": [
+      "ពីម៉ោងប្រាំបីដល់ម៉ោងប្រាំ",
+      "ប្រាក់ខែល្អ",
+      "នៅជាន់ទីពីរ"
+     ],
+     "a": "ពីម៉ោងប្រាំបីដល់ម៉ោងប្រាំ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     },
+     "v": "m",
+     "line": "មិត្តរួមការងាររបស់បងយ៉ាងម៉េចដែរ?",
+     "fr": "Et tes collègues, ils sont comment ?",
+     "opts": [
+      "គេចិត្តល្អណាស់",
+      "ខ្ញុំធ្វើការពីផ្ទះ",
+      "កិច្ចសន្យាមួយឆ្នាំ"
+     ],
+     "a": "គេចិត្តល្អណាស់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមានមិត្តរួមការងារម្នាក់___ពូកែភាសាអង់គ្លេស",
+     "fr": "J'ai un collègue qui est doué en anglais.",
+     "opts": [
+      "ដែល",
+      "ជា",
+      "នៅ"
+     ],
+     "a": "ដែល"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Personnes",
+      "Lieux"
+     ],
+     "items": [
+      [
+       "ថៅកែ",
+       0
+      ],
+      [
+       "ប្រធាន",
+       0
+      ],
+      [
+       "មិត្តរួមការងារ",
+       0
+      ],
+      [
+       "ការិយាល័យ",
+       1
+      ],
+      [
+       "ក្រុមហ៊ុន",
+       1
+      ],
+      [
+       "ធនាគារ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai un contrat d'un an. »",
+     "opts": [
+      "ខ្ញុំមានកិច្ចសន្យាមួយឆ្នាំ",
+      "ខ្ញុំធ្វើការមួយឆ្នាំហើយ",
+      "ខ្ញុំមានប្រាក់ខែមួយឆ្នាំ"
+     ],
+     "a": "ខ្ញុំមានកិច្ចសន្យាមួយឆ្នាំ"
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est le bureau où je travaille. »",
+     "toks": [
+      "នេះ",
+      "ជា",
+      "ការិយាល័យ",
+      "ណា",
+      "ខ្ញុំ",
+      "ធ្វើការ"
+     ],
+     "bad": 3,
+     "fix": "នេះជាការិយាល័យដែលខ្ញុំធ្វើការ"
+    },
+    {
+     "t": "o",
+     "fr": "Notre équipe a huit personnes.",
+     "words": [
+      "ក្រុម",
+      "យើង",
+      "មាន",
+      "ប្រាំបី",
+      "នាក់"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « salaire » en khmer.",
+     "a": [
+      "ប្រាក់ខែ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំធ្វើការនៅក្រុមហ៊ុនធំមួយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le patron est très gentil. »",
+     "opts": [
+      "ថៅកែចិត្តល្អណាស់",
+      "មិត្តរួមការងារចិត្តល្អណាស់",
+      "ថៅកែខឹងណាស់"
+     ],
+     "a": "ថៅកែចិត្តល្អណាស់"
+    },
+    {
+     "t": "c",
+     "q": "« Mon bureau est au troisième étage. »",
+     "opts": [
+      "ការិយាល័យខ្ញុំនៅជាន់ទីបី",
+      "ការិយាល័យខ្ញុំនៅជាន់ទីពីរ",
+      "ក្រុមហ៊ុនខ្ញុំនៅជាន់ទីបី"
+     ],
+     "a": "ការិយាល័យខ្ញុំនៅជាន់ទីបី"
+    },
+    {
+     "t": "c",
+     "q": "« le collègue qui parle anglais »",
+     "opts": [
+      "មិត្តរួមការងារដែលនិយាយភាសាអង់គ្លេស",
+      "មិត្តរួមការងារនិយាយភាសាអង់គ្លេសដែល",
+      "ដែលមិត្តរួមការងារនិយាយភាសាអង់គ្លេស"
+     ],
+     "a": "មិត្តរួមការងារដែលនិយាយភាសាអង់គ្លេស"
+    },
+    {
+     "t": "c",
+     "q": "« On fait une pause à midi. »",
+     "opts": [
+      "យើងសម្រាកនៅថ្ងៃត្រង់",
+      "យើងធ្វើការនៅថ្ងៃត្រង់",
+      "យើងប្រជុំនៅថ្ងៃត្រង់"
+     ],
+     "a": "យើងសម្រាកនៅថ្ងៃត្រង់"
+    },
+    {
+     "t": "l",
+     "say": "ប្រាក់ខែខ្ញុំប្រាំរយដុល្លារ",
+     "q": "Combien gagne la personne ?",
+     "opts": [
+      "500 $",
+      "50 $",
+      "5 000 $"
+     ],
+     "a": "500 $"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំធ្វើការពីម៉ោងប្រាំពីរព្រឹកដល់ម៉ោងបួនរសៀល",
+     "q": "Quels sont ses horaires ?",
+     "opts": [
+      "de 7 h à 16 h",
+      "de 7 h à 14 h",
+      "de 9 h à 16 h"
+     ],
+     "a": "de 7 h à 16 h"
+    },
+    {
+     "t": "l",
+     "say": "ក្រុមរបស់ខ្ញុំមានប្រាំនាក់",
+     "q": "Combien de personnes dans son équipe ?",
+     "opts": [
+      "5",
+      "15",
+      "50"
+     ],
+     "a": "5"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងធ្វើការនៅក្រុមហ៊ុនណា?",
+     "fr": "Tu travailles dans quelle entreprise ?",
+     "opts": [
+      "ក្រុមហ៊ុនដែលនៅជិតផ្សារ",
+      "ប្រាំបីម៉ោង",
+      "ខ្ញុំជាប្រធាន"
+     ],
+     "a": "ក្រុមហ៊ុនដែលនៅជិតផ្សារ",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងចូលចិត្តការងារថ្មីទេ?",
+     "fr": "Tu aimes ton nouveau travail ?",
+     "opts": [
+      "ចូលចិត្ត ប្រាក់ខែល្អ",
+      "នៅជាន់ទីបី",
+      "កិច្ចសន្យា"
+     ],
+     "a": "ចូលចិត្ត ប្រាក់ខែល្អ",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងធ្វើការពីផ្ទះទេ?",
+     "fr": "Tu fais du télétravail ?",
+     "opts": [
+      "ម្ដងម្កាល",
+      "ពីរនាក់",
+      "ប្រាក់ខែ"
+     ],
+     "a": "ម្ដងម្កាល",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     }
+    },
+    {
+     "t": "g",
+     "q": "នេះជាក្រុមហ៊ុន___ខ្ញុំចង់ធ្វើការ",
+     "fr": "C'est l'entreprise où je veux travailler.",
+     "opts": [
+      "ដែល",
+      "ណា",
+      "របស់"
+     ],
+     "a": "ដែល"
+    },
+    {
+     "t": "g",
+     "q": "ក្រុមហ៊ុនបើកពីម៉ោងប្រាំពីរ___ម៉ោងប្រាំមួយល្ងាច",
+     "fr": "L'entreprise est ouverte de 7 h à 18 h.",
+     "opts": [
+      "ដល់",
+      "ដែល",
+      "ជាមួយ"
+     ],
+     "a": "ដល់"
+    },
+    {
+     "t": "e",
+     "ctx": "« J'ai un collègue qui est français. »",
+     "toks": [
+      "ខ្ញុំ",
+      "មាន",
+      "មិត្តរួមការងារ",
+      "ម្នាក់",
+      "ណា",
+      "ជាជនជាតិបារាំង"
+     ],
+     "bad": 4,
+     "fix": "ខ្ញុំមានមិត្តរួមការងារម្នាក់ដែលជាជនជាតិបារាំង"
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon salaire est trop bas. »",
+     "toks": [
+      "ប្រាក់ខែ",
+      "ខ្ញុំ",
+      "ច្រើន",
+      "ពេក"
+     ],
+     "bad": 2,
+     "fix": "ប្រាក់ខែខ្ញុំតិចពេក"
+    },
+    {
+     "t": "o",
+     "fr": "Le directeur est dans son bureau.",
+     "words": [
+      "ប្រធាន",
+      "នៅ",
+      "ក្នុង",
+      "ការិយាល័យ"
+     ]
+    },
+    {
+     "t": "o",
+     "fr": "C'est le travail que j'aime.",
+     "words": [
+      "នេះ",
+      "ជា",
+      "ការងារ",
+      "ដែល",
+      "ខ្ញុំ",
+      "ចូលចិត្ត"
+     ]
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Avantage",
+      "Inconvénient"
+     ],
+     "items": [
+      [
+       "ប្រាក់ខែល្អ",
+       0
+      ],
+      [
+       "មិត្តរួមការងារចិត្តល្អ",
+       0
+      ],
+      [
+       "ធ្វើការពីផ្ទះ",
+       0
+      ],
+      [
+       "ប្រជុំច្រើនពេក",
+       1
+      ],
+      [
+       "ឆ្ងាយពីផ្ទះ",
+       1
+      ],
+      [
+       "ប្រាក់ខែតិច",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ការិយាល័យខ្ញុំនៅជាន់ទីប្រាំ"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Une journée chargée",
+   "giver": {
+    "A": "Secrétaire de la Ligue des explorateurs",
+    "H": "Commis du cartel Gentepression"
+   },
+   "story": "Réunions, e-mails, rapports, coups de fil… La journée de travail commence. Apprends à parler de tes tâches et à dire à qui tu écris, envoies, téléphones.",
+   "race": {
+    "A": {
+     "title": "Écrire à un supérieur",
+     "lines": [
+      [
+       "សូមលោកពិនិត្យឯកសារនេះ",
+       "Pourriez-vous vérifier ce document, monsieur ?"
+      ],
+      [
+       "ខ្ញុំនឹងផ្ញើរបាយការណ៍ជូនលោកនៅថ្ងៃស្អែក",
+       "Je vous enverrai le rapport demain."
+      ]
+     ],
+     "note": "ជូន remplace ឲ្យ quand on donne ou envoie quelque chose à quelqu'un de plus haut placé : ផ្ញើជូនលោក, « vous l'envoyer, monsieur ».",
+     "item": {
+      "t": "c",
+      "q": "Tu écris au secrétaire de la Ligue, un vieux nain très à cheval sur les formes :",
+      "opts": [
+       "ខ្ញុំនឹងផ្ញើរបាយការណ៍ជូនលោក",
+       "ផ្ញើឲ្យហើយ",
+       "ចាំតិច"
+      ],
+      "a": "ខ្ញុំនឹងផ្ញើរបាយការណ៍ជូនលោក"
+     }
+    },
+    "H": {
+     "title": "Entre collègues pressés",
+     "lines": [
+      [
+       "ផ្ញើអ៊ីមែលឲ្យខ្ញុំផង!",
+       "Envoie-moi l'e-mail, hein !"
+      ],
+      [
+       "អូខេ! ផ្ញើហើយ!",
+       "OK ! C'est envoyé !"
+      ]
+     ],
+     "note": "ផង à la fin adoucit une demande entre égaux, comme « hein, s'il te plaît ». អូខេ, emprunté à l'anglais, s'entend partout.",
+     "item": {
+      "t": "c",
+      "q": "Ton collègue du cartel doit t'envoyer un plan. Tu le relances, à la gobeline :",
+      "opts": [
+       "ផ្ញើអ៊ីមែលឲ្យខ្ញុំផង!",
+       "ខ្ញុំនឹងផ្ញើរបាយការណ៍ជូនលោក",
+       "សូមអភ័យទោស"
+      ],
+      "a": "ផ្ញើអ៊ីមែលឲ្យខ្ញុំផង!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រជុំ",
+       "réunion, se réunir"
+      ],
+      [
+       "អ៊ីមែល",
+       "e-mail"
+      ],
+      [
+       "របាយការណ៍",
+       "rapport"
+      ],
+      [
+       "ឯកសារ",
+       "document"
+      ],
+      [
+       "ទូរស័ព្ទ",
+       "téléphone"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le matin, j'ai une réunion. »",
+     "opts": [
+      "ពេលព្រឹក ខ្ញុំមានប្រជុំ",
+      "ពេលល្ងាច ខ្ញុំមានប្រជុំ",
+      "ពេលព្រឹក ខ្ញុំផ្ញើអ៊ីមែល"
+     ],
+     "a": "ពេលព្រឹក ខ្ញុំមានប្រជុំ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំត្រូវសរសេររបាយការណ៍មុនម៉ោងបួន",
+     "q": "Que doit faire la personne ?",
+     "opts": [
+      "écrire un rapport avant 4 h",
+      "lire un rapport avant 4 h",
+      "écrire un e-mail après 4 h"
+     ],
+     "a": "écrire un rapport avant 4 h"
+    },
+    {
+     "t": "c",
+     "q": "« Il m'appelle tous les jours. »",
+     "opts": [
+      "គាត់តេមកខ្ញុំរាល់ថ្ងៃ",
+      "ខ្ញុំតេទៅគាត់រាល់ថ្ងៃ",
+      "គាត់ផ្ញើអ៊ីមែលឲ្យខ្ញុំរាល់ថ្ងៃ"
+     ],
+     "a": "គាត់តេមកខ្ញុំរាល់ថ្ងៃ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     },
+     "v": "m",
+     "line": "បងផ្ញើឯកសារឲ្យខ្ញុំហើយឬនៅ?",
+     "fr": "Tu m'as envoyé le document ?",
+     "opts": [
+      "ផ្ញើហើយ ម្សិលមិញ",
+      "ប្រជុំម៉ោងបី",
+      "ខ្ញុំពូកែណាស់"
+     ],
+     "a": "ផ្ញើហើយ ម្សិលមិញ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     },
+     "v": "m",
+     "line": "ប្រជុំម៉ោងប៉ុន្មាន?",
+     "fr": "La réunion est à quelle heure ?",
+     "opts": [
+      "ម៉ោងពីររសៀល",
+      "នៅការិយាល័យ",
+      "ពីរម៉ោង"
+     ],
+     "a": "ម៉ោងពីររសៀល"
+    },
+    {
+     "t": "g",
+     "q": "សូមផ្ញើរបាយការណ៍___ខ្ញុំ",
+     "fr": "Envoie-moi le rapport, s'il te plaît.",
+     "opts": [
+      "ឲ្យ",
+      "ដែល",
+      "ពី"
+     ],
+     "a": "ឲ្យ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On l'écrit",
+      "On en parle"
+     ],
+     "items": [
+      [
+       "អ៊ីមែល",
+       0
+      ],
+      [
+       "របាយការណ៍",
+       0
+      ],
+      [
+       "ឯកសារ",
+       0
+      ],
+      [
+       "ប្រជុំ",
+       1
+      ],
+      [
+       "ទូរស័ព្ទ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je prépare la réunion de demain. »",
+     "opts": [
+      "ខ្ញុំរៀបចំប្រជុំថ្ងៃស្អែក",
+      "ខ្ញុំទៅប្រជុំថ្ងៃស្អែក",
+      "ខ្ញុំរៀបចំប្រជុំម្សិលមិញ"
+     ],
+     "a": "ខ្ញុំរៀបចំប្រជុំថ្ងៃស្អែក"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je vais t'envoyer le document. »",
+     "toks": [
+      "ខ្ញុំ",
+      "នឹង",
+      "ផ្ញើ",
+      "ឯកសារ",
+      "ពី",
+      "បង"
+     ],
+     "bad": 4,
+     "fix": "ខ្ញុំនឹងផ្ញើឯកសារឲ្យបង"
+    },
+    {
+     "t": "o",
+     "fr": "Le chef lit les rapports le soir.",
+     "words": [
+      "ប្រធាន",
+      "អាន",
+      "របាយការណ៍",
+      "ពេលល្ងាច"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « réunion » en khmer.",
+     "a": [
+      "ប្រជុំ",
+      "ការប្រជុំ"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំឆ្លើយអ៊ីមែលរាល់ព្រឹក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je t'appelle ce soir. »",
+     "opts": [
+      "យប់នេះខ្ញុំតេទៅបង",
+      "យប់នេះបងតេមកខ្ញុំ",
+      "យប់នេះខ្ញុំផ្ញើអ៊ីមែលឲ្យបង"
+     ],
+     "a": "យប់នេះខ្ញុំតេទៅបង"
+    },
+    {
+     "t": "c",
+     "q": "« Le chef me donne un document. »",
+     "opts": [
+      "ប្រធានឲ្យឯកសារមកខ្ញុំ",
+      "ខ្ញុំឲ្យឯកសារទៅប្រធាន",
+      "ប្រធានអានឯកសាររបស់ខ្ញុំ"
+     ],
+     "a": "ប្រធានឲ្យឯកសារមកខ្ញុំ"
+    },
+    {
+     "t": "c",
+     "q": "« Réponds à mon e-mail, s'il te plaît ! »",
+     "opts": [
+      "ឆ្លើយអ៊ីមែលខ្ញុំផង",
+      "ផ្ញើអ៊ីមែលឲ្យខ្ញុំផង",
+      "អានអ៊ីមែលខ្ញុំផង"
+     ],
+     "a": "ឆ្លើយអ៊ីមែលខ្ញុំផង"
+    },
+    {
+     "t": "c",
+     "q": "« Aujourd'hui, j'ai trois réunions. »",
+     "opts": [
+      "ថ្ងៃនេះខ្ញុំមានប្រជុំបីដង",
+      "ថ្ងៃនេះខ្ញុំប្រជុំបីម៉ោង",
+      "ស្អែកខ្ញុំមានប្រជុំបីដង"
+     ],
+     "a": "ថ្ងៃនេះខ្ញុំមានប្រជុំបីដង"
+    },
+    {
+     "t": "l",
+     "say": "សូមតេមកខ្ញុំក្រោយម៉ោងប្រាំ",
+     "q": "Que demande la personne ?",
+     "opts": [
+      "de l'appeler après 17 h",
+      "de l'appeler avant 17 h",
+      "de lui écrire après 17 h"
+     ],
+     "a": "de l'appeler après 17 h"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំកំពុងប្រជុំ ចាំខ្ញុំតេទៅវិញម៉ោងបី",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Elle est en réunion et rappellera à 15 h",
+      "Elle a une réunion à 15 h",
+      "Elle ne peut pas rappeler"
+     ],
+     "a": "Elle est en réunion et rappellera à 15 h"
+    },
+    {
+     "t": "l",
+     "say": "ប្រធានចង់បានរបាយការណ៍នៅថ្ងៃស្អែក",
+     "q": "Que veut le chef ?",
+     "opts": [
+      "le rapport demain",
+      "une réunion demain",
+      "le rapport aujourd'hui"
+     ],
+     "a": "le rapport demain"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "អ្នកណាតេមក?",
+     "fr": "Qui a appelé ?",
+     "opts": [
+      "ថៅកែតេមក",
+      "នៅការិយាល័យ",
+      "ម៉ោងបី"
+     ],
+     "a": "ថៅកែតេមក",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងអានរបាយការណ៍ខ្ញុំហើយឬនៅ?",
+     "fr": "Tu as lu mon rapport ?",
+     "opts": [
+      "មិនទាន់ទេ ល្ងាចនេះ",
+      "ផ្ញើហើយ",
+      "ខ្ញុំពូកែណាស់"
+     ],
+     "a": "មិនទាន់ទេ ល្ងាចនេះ",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "ខ្ញុំត្រូវធ្វើអីមុន?",
+     "fr": "Qu'est-ce que je dois faire d'abord ?",
+     "opts": [
+      "ឆ្លើយអ៊ីមែលមុន",
+      "ប្រាំបីម៉ោង",
+      "នៅជាន់ទីពីរ"
+     ],
+     "a": "ឆ្លើយអ៊ីមែលមុន",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់តេ___ខ្ញុំរាល់ព្រឹក",
+     "fr": "Il m'appelle tous les matins.",
+     "opts": [
+      "មក",
+      "ទៅ",
+      "ដែល"
+     ],
+     "a": "មក"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំនឹងផ្ញើរបាយការណ៍___លោកប្រធាន",
+     "fr": "J'enverrai le rapport à monsieur le directeur.",
+     "opts": [
+      "ជូន",
+      "ដែល",
+      "ពី"
+     ],
+     "a": "ជូន"
+    },
+    {
+     "t": "e",
+     "ctx": "« Il m'envoie un e-mail. »",
+     "toks": [
+      "គាត់",
+      "ផ្ញើ",
+      "អ៊ីមែល",
+      "ដែល",
+      "ខ្ញុំ"
+     ],
+     "bad": 3,
+     "fix": "គាត់ផ្ញើអ៊ីមែលឲ្យខ្ញុំ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je prépare les documents pour la réunion. »",
+     "toks": [
+      "ខ្ញុំ",
+      "អាន",
+      "ឯកសារ",
+      "សម្រាប់",
+      "ប្រជុំ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំរៀបចំឯកសារសម្រាប់ប្រជុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Le directeur répond aux e-mails le matin.",
+     "words": [
+      "ប្រធាន",
+      "ឆ្លើយ",
+      "អ៊ីមែល",
+      "ពេលព្រឹក"
+     ]
+    },
+    {
+     "t": "o",
+     "fr": "Donne-moi le document, s'il te plaît.",
+     "words": [
+      "សូម",
+      "ឲ្យ",
+      "ឯកសារ",
+      "មក",
+      "ខ្ញុំ"
+     ]
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Vers moi (មក)",
+      "Vers l'autre (ទៅ)"
+     ],
+     "items": [
+      [
+       "តេមកខ្ញុំ",
+       0
+      ],
+      [
+       "ផ្ញើមកខ្ញុំ",
+       0
+      ],
+      [
+       "តេទៅគាត់",
+       1
+      ],
+      [
+       "ផ្ញើទៅប្រធាន",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "d",
+     "say": "សូមផ្ញើឯកសារមកខ្ញុំ"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Et demain ?",
+   "giver": {
+    "A": "Archéologue de la Ligue des explorateurs",
+    "H": "Tran'rek"
+   },
+   "story": "Changer de métier, chercher un nouveau travail, passer un entretien… Apprends à parler de ton parcours et de tes projets pour l'avenir.",
+   "race": {
+    "A": {
+     "title": "Postuler dans les règles",
+     "lines": [
+      [
+       "ខ្ញុំសូមដាក់ពាក្យធ្វើការនៅក្រុមហ៊ុនរបស់លោក",
+       "Je souhaite postuler dans votre entreprise, monsieur."
+      ],
+      [
+       "សូមផ្ញើប្រវត្តិរូបរបស់អ្នកមក",
+       "Envoyez-nous votre CV, s'il vous plaît."
+      ]
+     ],
+     "note": "ដាក់ពាក្យ = postuler (« déposer sa demande »). របស់លោក = « à vous, monsieur » : avec le titre, la phrase devient très polie.",
+     "item": {
+      "t": "c",
+      "q": "Tu écris à la Ligue des explorateurs pour être embauché. La formule la plus soignée :",
+      "opts": [
+       "ខ្ញុំសូមដាក់ពាក្យធ្វើការនៅក្រុមហ៊ុនរបស់លោក",
+       "ខ្ញុំចង់ធ្វើការហ្នឹង",
+       "ឲ្យខ្ញុំធ្វើការផង"
+      ],
+      "a": "ខ្ញុំសូមដាក់ពាក្យធ្វើការនៅក្រុមហ៊ុនរបស់លោក"
+     }
+    },
+    "H": {
+     "title": "Ras-le-bol à Gadgetzan",
+     "lines": [
+      [
+       "ចង់ប្ដូរការងារហើយ!",
+       "J'en ai marre, je veux changer de boulot !"
+      ],
+      [
+       "ចង់ធ្វើអីវិញ?",
+       "Pour faire quoi, alors ?"
+      ]
+     ],
+     "note": "ហើយ à la fin marque la décision prise : ចង់ប្ដូរការងារហើយ!, « bon, je change de boulot ! ». វិញ = « à la place ».",
+     "item": {
+      "t": "c",
+      "q": "Un garde de Gadgetzan en a assez de surveiller les portes. Il soupire :",
+      "opts": [
+       "ចង់ប្ដូរការងារហើយ!",
+       "ខ្ញុំសូមដាក់ពាក្យធ្វើការនៅក្រុមហ៊ុនរបស់លោក",
+       "សូមអភ័យទោស"
+      ],
+      "a": "ចង់ប្ដូរការងារហើយ!"
+     }
+    }
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្លាយជា",
+       "devenir"
+      ],
+      [
+       "សម្ភាសន៍",
+       "entretien"
+      ],
+      [
+       "ប្រវត្តិរូប",
+       "CV"
+      ],
+      [
+       "ដាក់ពាក្យ",
+       "postuler"
+      ],
+      [
+       "អនាគត",
+       "avenir"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je veux devenir médecin. »",
+     "opts": [
+      "ខ្ញុំចង់ក្លាយជាគ្រូពេទ្យ",
+      "ខ្ញុំជាគ្រូពេទ្យ",
+      "ខ្ញុំលែងធ្វើគ្រូពេទ្យហើយ"
+     ],
+     "a": "ខ្ញុំចង់ក្លាយជាគ្រូពេទ្យ"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំលែងធ្វើជាអ្នកលក់ហើយ",
+     "q": "Que dit la personne ?",
+     "opts": [
+      "Elle n'est plus vendeuse",
+      "Elle est toujours vendeuse",
+      "Elle veut devenir vendeuse"
+     ],
+     "a": "Elle n'est plus vendeuse"
+    },
+    {
+     "t": "c",
+     "q": "« Il travaille toujours ici. »",
+     "opts": [
+      "គាត់នៅតែធ្វើការនៅទីនេះ",
+      "គាត់លែងធ្វើការនៅទីនេះ",
+      "គាត់ចង់ធ្វើការនៅទីនេះ"
+     ],
+     "a": "គាត់នៅតែធ្វើការនៅទីនេះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     },
+     "v": "m",
+     "line": "នៅអនាគត បងចង់ធ្វើអី?",
+     "fr": "Plus tard, tu veux faire quoi ?",
+     "opts": [
+      "ខ្ញុំចង់ក្លាយជាអ្នកកាសែត",
+      "ខ្ញុំរៀនបួនឆ្នាំ",
+      "ខ្ញុំពូកែគូររូប"
+     ],
+     "a": "ខ្ញុំចង់ក្លាយជាអ្នកកាសែត"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     },
+     "v": "m",
+     "line": "បងមានសម្ភាសន៍ពេលណា?",
+     "fr": "Ton entretien, c'est quand ?",
+     "opts": [
+      "ស្អែក ម៉ោងប្រាំបួនព្រឹក",
+      "ប្រាក់ខែល្អ",
+      "ពីរនាក់"
+     ],
+     "a": "ស្អែក ម៉ោងប្រាំបួនព្រឹក"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ធ្វើជាទាហានហើយ ឥឡូវខ្ញុំជាអ្នកថតរូប",
+     "fr": "Je ne suis plus soldat : maintenant, je suis photographe.",
+     "opts": [
+      "លែង",
+      "នៅតែ",
+      "ចង់"
+     ],
+     "a": "លែង"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Avant l'embauche",
+      "Au travail"
+     ],
+     "items": [
+      [
+       "ប្រវត្តិរូប",
+       0
+      ],
+      [
+       "សម្ភាសន៍",
+       0
+      ],
+      [
+       "ដាក់ពាក្យ",
+       0
+      ],
+      [
+       "ប្រជុំ",
+       1
+      ],
+      [
+       "ប្រាក់ខែ",
+       1
+      ],
+      [
+       "របាយការណ៍",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Elle cherche un nouveau travail. »",
+     "opts": [
+      "គាត់កំពុងរកការងារថ្មី",
+      "គាត់មានការងារថ្មី",
+      "គាត់លែងរកការងារហើយ"
+     ],
+     "a": "គាត់កំពុងរកការងារថ្មី"
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon père est toujours agriculteur. »",
+     "toks": [
+      "ឪពុក",
+      "ខ្ញុំ",
+      "លែង",
+      "ជា",
+      "កសិករ"
+     ],
+     "bad": 2,
+     "fix": "ឪពុកខ្ញុំនៅតែជាកសិករ"
+    },
+    {
+     "t": "o",
+     "fr": "L'année prochaine, je vais changer de travail.",
+     "words": [
+      "ឆ្នាំក្រោយ",
+      "ខ្ញុំ",
+      "នឹង",
+      "ប្ដូរ",
+      "ការងារ"
+     ]
+    },
+    {
+     "t": "t",
+     "q": "Écris « CV » en khmer.",
+     "a": [
+      "ប្រវត្តិរូប"
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំមានសម្ភាសន៍ថ្ងៃស្អែក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Ma fille veut devenir journaliste. »",
+     "opts": [
+      "កូនស្រីខ្ញុំចង់ក្លាយជាអ្នកកាសែត",
+      "កូនស្រីខ្ញុំជាអ្នកកាសែត",
+      "កូនស្រីខ្ញុំលែងធ្វើអ្នកកាសែតហើយ"
+     ],
+     "a": "កូនស្រីខ្ញុំចង់ក្លាយជាអ្នកកាសែត"
+    },
+    {
+     "t": "c",
+     "q": "« Je ne suis plus étudiant. »",
+     "opts": [
+      "ខ្ញុំលែងជានិស្សិតហើយ",
+      "ខ្ញុំនៅតែជានិស្សិត",
+      "ខ្ញុំចង់ក្លាយជានិស្សិត"
+     ],
+     "a": "ខ្ញុំលែងជានិស្សិតហើយ"
+    },
+    {
+     "t": "c",
+     "q": "« J'ai envoyé mon CV. »",
+     "opts": [
+      "ខ្ញុំបានផ្ញើប្រវត្តិរូបហើយ",
+      "ខ្ញុំបានអានប្រវត្តិរូបហើយ",
+      "ខ្ញុំនឹងផ្ញើប្រវត្តិរូប"
+     ],
+     "a": "ខ្ញុំបានផ្ញើប្រវត្តិរូបហើយ"
+    },
+    {
+     "t": "c",
+     "q": "« Elle habite toujours à Kampot. »",
+     "opts": [
+      "គាត់នៅតែរស់នៅកំពត",
+      "គាត់លែងរស់នៅកំពតហើយ",
+      "គាត់ចង់រស់នៅកំពត"
+     ],
+     "a": "គាត់នៅតែរស់នៅកំពត"
+    },
+    {
+     "t": "l",
+     "say": "ឆ្នាំក្រោយ ខ្ញុំចង់ធ្វើការនៅប្រទេសបារាំង",
+     "q": "Quel est son projet ?",
+     "opts": [
+      "travailler en France l'an prochain",
+      "étudier en France l'an prochain",
+      "travailler en France cette année"
+     ],
+     "a": "travailler en France l'an prochain"
+    },
+    {
+     "t": "l",
+     "say": "គាត់ឈប់ពីការងារហើយ",
+     "q": "Que s'est-il passé ?",
+     "opts": [
+      "Il a quitté son travail",
+      "Il a trouvé un travail",
+      "Il travaille toujours"
+     ],
+     "a": "Il a quitté son travail"
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំបានដាក់ពាក្យនៅក្រុមហ៊ុនបី",
+     "q": "Qu'a fait la personne ?",
+     "opts": [
+      "Elle a postulé dans trois entreprises",
+      "Elle a travaillé dans trois entreprises",
+      "Elle a eu trois entretiens"
+     ],
+     "a": "Elle a postulé dans trois entreprises"
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "បងនៅតែធ្វើការនៅធនាគារទេ?",
+     "fr": "Tu travailles toujours à la banque ?",
+     "opts": [
+      "អត់ទេ ខ្ញុំលែងធ្វើហើយ",
+      "ខ្ញុំចង់ក្លាយជាគ្រូ",
+      "ប្រាំឆ្នាំ"
+     ],
+     "a": "អត់ទេ ខ្ញុំលែងធ្វើហើយ",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "ហេតុអ្វីបងចង់ប្ដូរការងារ?",
+     "fr": "Pourquoi veux-tu changer de travail ?",
+     "opts": [
+      "ព្រោះប្រាក់ខែតិចពេក",
+      "ឆ្នាំក្រោយ",
+      "នៅការិយាល័យ"
+     ],
+     "a": "ព្រោះប្រាក់ខែតិចពេក",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     }
+    },
+    {
+     "t": "dlg",
+     "v": "m",
+     "line": "សម្ភាសន៍យ៉ាងម៉េចដែរ?",
+     "fr": "Alors, cet entretien ?",
+     "opts": [
+      "ល្អណាស់! ខ្ញុំបានការងារហើយ",
+      "ខ្ញុំរៀនបួនឆ្នាំ",
+      "ប្រវត្តិរូប"
+     ],
+     "a": "ល្អណាស់! ខ្ញុំបានការងារហើយ",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ឪពុកខ្ញុំអាយុចិតសិបឆ្នាំ ប៉ុន្តែគាត់___ធ្វើការ",
+     "fr": "Mon père a 70 ans, mais il travaille toujours.",
+     "opts": [
+      "នៅតែ",
+      "លែង",
+      "ក្លាយ"
+     ],
+     "a": "នៅតែ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចង់___ជាអ្នកថតរូប",
+     "fr": "Je veux devenir photographe.",
+     "opts": [
+      "ក្លាយ",
+      "លែង",
+      "ដាក់"
+     ],
+     "a": "ក្លាយ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Je ne travaille plus à l'hôtel. »",
+     "toks": [
+      "ខ្ញុំ",
+      "នៅតែ",
+      "ធ្វើការ",
+      "នៅសណ្ឋាគារ",
+      "ហើយ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំលែងធ្វើការនៅសណ្ឋាគារហើយ"
+    },
+    {
+     "t": "e",
+     "ctx": "« Il veut devenir artiste. »",
+     "toks": [
+      "គាត់",
+      "ចង់",
+      "លែង",
+      "ជាសិល្បករ"
+     ],
+     "bad": 2,
+     "fix": "គាត់ចង់ក្លាយជាសិល្បករ"
+    },
+    {
+     "t": "o",
+     "fr": "Ma petite sœur cherche du travail à Phnom Penh.",
+     "words": [
+      "ប្អូនស្រីខ្ញុំ",
+      "កំពុង",
+      "រកការងារ",
+      "នៅភ្នំពេញ"
+     ]
+    },
+    {
+     "t": "o",
+     "fr": "Je ne suis plus chauffeur.",
+     "words": [
+      "ខ្ញុំ",
+      "លែង",
+      "ធ្វើ",
+      "អ្នកបើកឡាន",
+      "ហើយ"
+     ]
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça continue",
+      "C'est fini"
+     ],
+     "items": [
+      [
+       "នៅតែធ្វើការ",
+       0
+      ],
+      [
+       "នៅតែរៀន",
+       0
+      ],
+      [
+       "លែងធ្វើការ",
+       1
+      ],
+      [
+       "ឈប់ពីការងារ",
+       1
+      ],
+      [
+       "រៀនចប់",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់ប្ដូរការងារ"
+    }
+   ]
+  }
+ ]
+}

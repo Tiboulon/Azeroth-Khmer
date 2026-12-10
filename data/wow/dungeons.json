@@ -1179,5 +1179,220 @@
     "f": true
    }
   ]
+ },
+ "ulda": {
+  "name": "Uldaman",
+  "where": "Terres ingrates",
+  "faction": "A",
+  "story": "Sous les Terres ingrates dort Uldaman, une chambre forte des titans. Les troggs y ont creusé leurs galeries, et les gardiens de pierre veillent toujours sur les Disques de Norgannon. Pour aller jusqu'à Archaedas, il faudra tout savoir de l'unité « Au travail ! ».",
+  "bosses": [
+   {
+    "id": "revelosh",
+    "name": "Revelosh",
+    "skill": "Lexique",
+    "story": "Le chef trogg crépite d'électricité. Chaque hésitation le charge un peu plus… jusqu'à ce que l'éclair parte.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "static",
+     "name": "Charge statique",
+     "desc": "Chaque erreur charge Revelosh. À la 3e charge, il libère une chaîne d'éclairs : cette erreur te coûte 20 PV de plus, puis les charges retombent. Trois bonnes réponses d'affilée les dissipent.",
+     "max": 3,
+     "dmg": 20,
+     "clear": 3
+    },
+    "loot": [
+     "ulda_9389",
+     "ulda_9387",
+     "ulda_9390"
+    ]
+   },
+   {
+    "id": "ironaya",
+    "name": "Ironaya",
+    "skill": "Grammaire",
+    "story": "La gardienne de pierre se réveille dans la salle des cartes. Sa peau de granit ne cède qu'aux coups rapides.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "stoneskin",
+     "name": "Peau de pierre",
+     "desc": "Tant qu'Ironaya a plus des deux tiers de sa vie, seules les réponses rapides l'entament : moins de 8 secondes (16 pour écrire). Trop lent, ta réponse juste rebondit.",
+     "sec": 8
+    },
+    "loot": [
+     "ulda_9409",
+     "ulda_9408",
+     "ulda_9407"
+    ]
+   },
+   {
+    "id": "grimlok",
+    "name": "Grimlok",
+    "skill": "Compréhension orale",
+    "story": "Le roi des troggs Pierre-du-fort hurle ses ordres et rapetisse ceux qui le défient. Écoute bien, et ne te laisse pas impressionner.",
+    "pool": [
+     "q2",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "shrink",
+     "name": "Rapetissement",
+     "desc": "Après une erreur, Grimlok te rapetisse : la question suivante s'affiche en tout petit, et une nouvelle erreur dessus coûte le double."
+    },
+    "loot": [
+     "ulda_9415",
+     "ulda_9414",
+     "ulda_9416"
+    ]
+   },
+   {
+    "id": "archaedas",
+    "name": "Archaedas",
+    "skill": "Bilan de l'unité",
+    "story": "Le vieux gardien des titans garde les Disques de Norgannon. Chaque faux pas réveille un de ses serviteurs de pierre.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Éveil des gardiens",
+     "desc": "15 secondes par question (le double pour écrire). Chaque erreur réveille un gardien de pierre qui te frappe à chaque question suivante : 2 PV par gardien.",
+     "seconds": 15,
+     "awaken": 2
+    },
+    "loot": [
+     "ulda_11118",
+     "ulda_9413",
+     "ulda_9418"
+    ],
+    "f": true
+   }
+  ]
+ },
+ "zf": {
+  "name": "Zul'Farrak",
+  "where": "Tanaris",
+  "faction": "H",
+  "story": "Au nord-ouest de Tanaris, la cité des trolls Furie-des-sables brûle sous le soleil. Les morts y servent le sorcier-docteur, et l'hydre sacrée dort dans son bassin. Pour atteindre le chef Ukorz, il faudra tout savoir de l'unité « Au travail ! ».",
+  "bosses": [
+   {
+    "id": "zumrah",
+    "name": "Sorcier-docteur Zum'rah",
+    "skill": "Lexique",
+    "story": "Dans le cimetière de la cité, Zum'rah relève les morts. Chaque hésitation fait sortir un zombie de sa tombe.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "zombies",
+     "name": "Morts de Zul'Farrak",
+     "desc": "Chaque erreur fait sortir un zombie de sa tombe : il te frappe de 2 PV à chaque question. Chaque bonne réponse en abat un.",
+     "dmg": 2
+    },
+    "loot": [
+     "zf_18082",
+     "zf_18083"
+    ]
+   },
+   {
+    "id": "antusul",
+    "name": "Antu'sul",
+    "skill": "Grammaire",
+    "story": "Le surveillant de Sul garde la fosse des basilics. Sous ses pieds, le sable avale tout ce qui traîne.",
+    "pool": [
+     "q3",
+     "q4"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "sands",
+     "name": "Sables mouvants",
+     "desc": "Au bout de 7 secondes, le sable engloutit les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+     "after": 7,
+     "step": 2
+    },
+    "loot": [
+     "zf_9640",
+     "zf_9639",
+     "zf_9641"
+    ]
+   },
+   {
+    "id": "gahzrilla",
+    "name": "Gahz'rilla",
+    "skill": "Compréhension orale",
+    "story": "L'hydre sacrée des Furie-des-sables surgit de son bassin au son du gong. Son souffle gèle tout sur place.",
+    "pool": [
+     "q2",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "ice",
+     "name": "Gel sur place",
+     "desc": "Après une erreur, Gahz'rilla te gèle : la question suivante est prise dans la glace, tape 4 fois pour la briser.",
+     "taps": 4
+    },
+    "loot": [
+     "zf_9467",
+     "zf_9469",
+     "zf_274657"
+    ]
+   },
+   {
+    "id": "ukorz",
+    "name": "Chef Ukorz Scalpessable",
+    "skill": "Bilan de l'unité",
+    "story": "Au sommet de la pyramide, le chef des Furie-des-sables rêve de rendre sa gloire à son peuple. Son garde du corps, Ruuzlu, n'est jamais loin.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "nova",
+     "name": "Ruuzlu à la rescousse",
+     "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Ruuzlu rejoint son chef : 2 crans de plus à abattre, et tes erreurs coûtent ensuite moitié plus.",
+     "seconds": 15,
+     "join": 2
+    },
+    "loot": [
+     "zf_9477",
+     "zf_9478",
+     "zf_9479"
+    ],
+    "f": true
+   }
+  ]
  }
 }
