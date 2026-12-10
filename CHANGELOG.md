@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.34.1 — L'examen final quitte Karazhan pour la Voile sanglante
+*10 décembre 2026*
+
+- Karazhan n'arrive qu'avec Burning Crusade : l'examen final A1 se passe maintenant dans un raid inventé, le Repaire de la Voile sanglante. La flotte pirate est revenue des mers du Sud avec le trésor d'un temple khmer, et elle mouille dans une crique cachée de Strangleronce, près de Baie-du-Butin.
+- Quatre boss, une épreuve chacun : le quartier-maître Hurlevague sur le pont (oral, capacité Bordée), le cartographe Encrenoire dans sa cabine (écrits, Embruns), le naga à sept têtes réveillé dans la cale (production écrite, Regard de pierre) et l'amiral Crochenoir, qui joue ton sort à l'ouk chaktrang (structures, Échec au roi).
+- Nouvelles récompenses, sans anachronisme : Tabard de Baie-du-Butin et le titre « Fléau des pirates » (50), Chevalière de l'amiral Crochenoir (65), la monture Tigre des ruines (80), Preah Khan, épée sacrée des rois, légendaire, et le titre « Gardien du trésor khmer » (90).
+- Un personnage qui avait déjà gagné les anciennes récompenses reçoit les nouvelles à leur place.
+
 ## 0.34.0 — Examen final A1 : Karazhan
 *10 décembre 2026*
 

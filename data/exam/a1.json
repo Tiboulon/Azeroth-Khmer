@@ -1,56 +1,60 @@
 {
  "id": "a1",
- "title": "Karazhan · l'épreuve du Gardien",
+ "title": "Le Repaire de la Voile sanglante",
  "short": "Examen final A1",
- "intro": "L'écho de Medivh t'attend à Karazhan. Quatre salles, quatre épreuves de 25 points, comme au DELF A1 : il faut 50 points sur 100, et au moins 5 points dans chaque épreuve.",
+ "place": "Vallée de Strangleronce · une crique cachée près de Baie-du-Butin",
+ "intro": "La flotte de la Voile sanglante est revenue des mers du Sud avec le trésor d'un temple khmer, et elle mouille dans une crique cachée de Strangleronce. Monte à l'abordage : quatre épreuves de 25 points, comme au DELF A1. Il faut 50 points sur 100, et au moins 5 points dans chaque épreuve.",
  "rooms": [
   {
    "id": "co",
    "epreuve": "Compréhension de l'oral",
-   "boss": "Moroes",
-   "place": "Le grand salon",
-   "icon": "boss",
+   "boss": "Quartier-maître Hurlevague",
+   "place": "Le pont du navire-amiral",
+   "icon": "pirate",
    "fx": "mist",
-   "c": "#c8a0e8",
-   "bg": "#2c1a3e",
-   "story": "L'intendant de Karazhan sert un dîner où les invités morts depuis longtemps parlent tous à la fois. Écoute-les bien : il te posera des questions sur ce que tu as entendu.",
+   "c": "#e05b4b",
+   "bg": "#3a1410",
+   "story": "Sur le pont, le quartier-maître Hurlevague fait passer les messages volés dans les mers du Sud : annonces, messages sur répondeur, conversations de l'équipage. Écoute-les bien : il te posera des questions sur ce que tu as entendu.",
    "rule": "Tu peux réécouter chaque document. Une question, une réponse.",
+   "win": "Le quartier-maître passe par-dessus bord !",
    "abil": {
-    "id": "garrote",
-    "name": "Garrot",
-    "desc": "à la 3e erreur, Moroes disparaît et frappe : −1 point, et la question suivante n'a que 30 secondes.",
+    "id": "broadside",
+    "name": "Bordée",
+    "desc": "à la 3e erreur, les canons tonnent : −1 point, et la question suivante n'a que 30 secondes.",
     "sec": 30
    }
   },
   {
    "id": "ce",
    "epreuve": "Compréhension des écrits",
-   "boss": "L'Ombre d'Aran",
-   "place": "La bibliothèque du Gardien",
-   "icon": "w_book",
-   "fx": "sparks",
-   "c": "#7ab8ff",
-   "bg": "#142a4a",
-   "story": "Le père de Medivh hante encore sa bibliothèque. Il glisse des messages, des affiches et des lettres entre les grimoires : lis-les attentivement.",
+   "boss": "Cartographe Encrenoire",
+   "place": "La cabine du cartographe",
+   "icon": "scroll",
+   "fx": "dust",
+   "c": "#d8b070",
+   "bg": "#4a3418",
+   "story": "Le cartographe de la flotte garde tout ce que les pirates ont rapporté des mers du Sud : messages, affiches, lettres, petites annonces. Lis-les attentivement : le chemin du trésor est écrit quelque part.",
    "rule": "Prends ton temps : il n'y a pas de chrono.",
+   "win": "Le cartographe se rend et lâche ses cartes.",
    "abil": {
-    "id": "arcane",
-    "name": "Explosion des arcanes",
-    "desc": "à la 3e erreur, l'Ombre d'Aran fait exploser les arcanes : −1 point, et le document suivant se brouille au bout de 20 secondes.",
+    "id": "spray",
+    "name": "Embruns",
+    "desc": "à la 3e erreur, une vague balaie la cabine : −1 point, et le document suivant se brouille au bout de 20 secondes.",
     "sec": 20
    }
   },
   {
    "id": "pe",
    "epreuve": "Production écrite",
-   "boss": "Le Naga à sept têtes",
-   "place": "La Salle d'Angkor",
+   "boss": "Le naga à sept têtes",
+   "place": "La cale · le trésor du temple",
    "icon": "temple",
-   "fx": "leaves",
+   "fx": "bubbles",
    "c": "#7fd8a0",
    "bg": "#123a28",
-   "story": "Un portail de Medivh s'ouvre sur un temple englouti sous les racines. Sur la chaussée, un naga de pierre à sept têtes garde les inscriptions. Pour passer, grave tes réponses dans la pierre, en khmer.",
+   "story": "Au fond de la cale dort le trésor pillé dans un temple pris dans les racines, au-delà des mers du Sud. Son gardien de pierre, un naga à sept têtes, s'est réveillé à bord. Pour passer, grave tes réponses en khmer, comme les inscriptions du temple.",
    "rule": "Utilise le clavier khmer. Les fautes de frappe comptent.",
+   "win": "Le naga à sept têtes se rendort, apaisé.",
    "abil": {
     "id": "stone",
     "name": "Regard de pierre",
@@ -61,18 +65,19 @@
   {
    "id": "sl",
    "epreuve": "Structures de la langue",
-   "boss": "L'Écho de Medivh",
-   "place": "L'échiquier · une partie d'ouk chaktrang",
+   "boss": "Amiral Crochenoir",
+   "place": "La cabine de l'amiral · une partie d'ouk chaktrang",
    "icon": "crown",
-   "fx": "rays",
+   "fx": "embers",
    "c": "#ffd24a",
    "bg": "#3a2a08",
-   "story": "Au sommet de la tour, l'écho de Medivh t'attend devant un échiquier khmer. Chaque pièce est un mot : place-les dans le bon ordre, et la partie sera à toi.",
+   "story": "L'amiral a rapporté de son pillage un échiquier khmer, et il joue ton sort à l'ouk chaktrang. Chaque pièce est un mot : place-les dans le bon ordre, et la partie sera à toi.",
    "rule": "Grammaire et vocabulaire : chaque coup compte.",
+   "win": "Échec et mat : l'amiral Crochenoir rend son épée.",
    "abil": {
     "id": "check",
     "name": "Échec au roi",
-    "desc": "à la 3e erreur, Medivh met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes.",
+    "desc": "à la 3e erreur, l'amiral met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes.",
     "sec": 15
    }
   }
@@ -459,7 +464,7 @@
     {
      "t": "f",
      "pts": 10,
-     "title": "Fiche d'inscription · Bibliothèque du Gardien",
+     "title": "Fiche d'inscription · Bibliothèque de Baie-du-Butin",
      "persona": "Tu es Sokha. Tu as 25 ans, tu es cambodgienne et tu es étudiante. Tu habites à Battambang. Remplis la fiche en khmer.",
      "fields": [
       {
@@ -932,7 +937,7 @@
     {
      "t": "f",
      "pts": 10,
-     "title": "Fiche de réservation · Auberge de Karazhan",
+     "title": "Fiche de réservation · Auberge de Baie-du-Butin",
      "persona": "Tu t'appelles Dara. Tu as 40 ans, tu es cambodgien et tu es chauffeur. Tu réserves une chambre pour deux nuits. Remplis la fiche en khmer.",
      "fields": [
       {
@@ -1308,29 +1313,29 @@
    "min": 50,
    "id": "pass",
    "mention": "Réussi",
-   "reward": "Tabard de l'Œil violet et le titre « de l'Œil violet »",
-   "item": "kara_tabard"
+   "reward": "Tabard de Baie-du-Butin et le titre « Fléau des pirates »",
+   "item": "bb_tabard"
   },
   {
    "min": 65,
    "id": "ab",
    "mention": "Assez bien",
-   "reward": "Chevalière de l'Œil violet",
-   "item": "kara_ring"
+   "reward": "Chevalière de l'amiral Crochenoir",
+   "item": "admiral_ring"
   },
   {
    "min": 80,
    "id": "b",
    "mention": "Bien",
-   "reward": "La monture Minuit, le destrier d'Attumen",
-   "mount": "midnight"
+   "reward": "La monture Tigre des ruines",
+   "mount": "tiger"
   },
   {
    "min": 90,
    "id": "tb",
    "mention": "Très bien",
-   "reward": "Atiesh, grand bâton du Gardien (légendaire) et le titre « élève de Medivh »",
-   "item": "atiesh"
+   "reward": "Preah Khan, épée sacrée des rois (légendaire) et le titre « Gardien du trésor khmer »",
+   "item": "preah_khan"
   }
  ]
 }
