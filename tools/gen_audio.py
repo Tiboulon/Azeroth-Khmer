@@ -65,7 +65,8 @@ def collect():
 
     def walk(o, v="f"):
         if isinstance(o, dict):
-            v = o.get("v", v) if o.get("t") == "dlg" else v
+            # dialogue, ou document d'écoute de l'examen final (data/exam) : la voix est celle du document
+            v = o.get("v", v) if o.get("t") == "dlg" or ("v" in o and "t" not in o) else v
             if o.get("t") == "o" and "words" in o:
                 add("".join(o["words"]))
             if o.get("t") == "g" and "___" in o.get("q", ""):

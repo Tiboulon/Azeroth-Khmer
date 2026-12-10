@@ -8,13 +8,13 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
-    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }),
+    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam });
   units.forEach(u => D.unitById[u.id] = u);
 }
 
@@ -299,7 +299,9 @@ export function rankOf(c) {
   return r;
 }
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
-export const titled = c => { const r = rankOf(c); return r ? `${rankName(c, r)} ${c.name}` : c.name; };
+// titre gagné à l'examen final : « de l'Œil violet » (réussi), « élève de Medivh » (mention très bien)
+export const examSuffix = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', élève de Medivh' : t.includes('pass') ? ' de l\'Œil violet' : ''; };
+export const titled = c => { const r = rankOf(c); return (r ? `${rankName(c, r)} ${c.name}` : c.name) + examSuffix(c); };
 
 /* ---------- Bastion ---------- */
 // Matériaux : uniquement gagnés en apprenant ; pas de plafond (ils ne se perdent pas)
@@ -388,6 +390,7 @@ export function mountOwned(c, m) {
   if (n.building) return bLevel(c, n.building) >= n.level;
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
+  if (n.exam) return (c.exam?.[n.exam]?.tiers || []).includes(n.tier);
   return false;
 }
 

@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp } from './game.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -254,6 +254,7 @@ function nextStep(c) {
     const did = dungeonOf(c, u), d = D.dungeons[did], bs = d.bosses.find(x => !bossDone(c, did, x));
     return { u, kind: 'dung', label: `Donjon · ${d.name}${bs ? ` · ${bs.name}` : ''}` };
   }
+  if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'Examen final A1 · Karazhan' };
   return null;
 }
 function mapView(c) {
@@ -262,7 +263,7 @@ function mapView(c) {
   if (grantFree(c)) saveLocal();
   let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
   const nx = nextStep(c);
-  if (nx) h += `<button class="card next" data-nextstep><div class="ico">${ico('quest', { color: '#1a1206', bg: '#ffd24a' })}</div><div class="grow"><b>Continuer</b><div class="small">${esc(nx.u.code)} · ${esc(nx.label)}</div></div><span class="go">›</span></button>`;
+  if (nx) h += `<button class="card next" data-nextstep><div class="ico">${ico('quest', { color: '#1a1206', bg: '#ffd24a' })}</div><div class="grow"><b>Continuer</b><div class="small">${nx.u ? `${esc(nx.u.code)} · ` : ''}${esc(nx.label)}</div></div><span class="go">›</span></button>`;
   if (errs) {
     const tokOk = bgOpenFor(c), got = c.pvp.revDay === today();
     h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point${errs > 1 ? 's' : ''} à retravailler</div>${tokOk ? `<div class="small" style="color:${got ? 'var(--muted)' : 'var(--gold)'}">${icon('token', { frame: false, size: 14, color: got ? 'var(--muted)' : '#ffd24a' })} ${got ? 'Jeton du jour déjà gagné' : '3 ★ = +1 jeton de bataille aujourd\'hui'}</div>` : ''}</div></button>`;
@@ -283,16 +284,21 @@ function mapView(c) {
     if (showDone) h += doneIdx.map(i => unitCard(D.units[i], i)).join('');
   }
   D.units.forEach((u, i) => { if (!doneIdx.includes(i)) h += unitCard(u, i); });
-  h += `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">A1-10 · Au travail !</b><div class="small muted">Prochaine mise à jour</div></div></div></div>`;
+  if (D.exam) {
+    const X = c.exam?.a1, open = examOpen(c);
+    h += `<button class="card ${open ? 'examcard' : 'locked'}" data-exam ${open ? '' : 'disabled'}><div class="ico">${open ? ico('tower', { color: KARA.c, bg: KARA.bg }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">Examen final A1 · Karazhan</b><div class="small muted">${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}</div></div></button>`;
+  }
+  h += '</div>';
   return h;
 }
 wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $('[data-review]')?.addEventListener('click', review);
+  $('[data-exam]')?.addEventListener('click', examView);
   $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; const y = scrollY; hub(); scrollTo(0, y); });
-  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
+  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
   fitTitles();
 };
@@ -1773,6 +1779,190 @@ function runSession(cfg) {
   function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); if (cfg.onQuit) return cfg.onQuit(); tab = 'map'; hub(); }
 
   show();
+}
+
+/* ============ Examen final A1 : Karazhan ============ */
+// Quatre salles, quatre épreuves notées sur 25 comme au DELF A1 (data/exam/a1.json).
+// Une tentative par jour, la meilleure note est gardée. Pas de mort : à chaque 3e erreur dans une salle,
+// le boss lance sa capacité (−1 point, et la question suivante devient plus dure).
+const examOf = c => { c.exam = c.exam || {}; return c.exam.a1 = c.exam.a1 || { best: null, bestRooms: null, date: null, tries: 0, passed: false, tiers: [] }; };
+const examOpen = c => !!D.exam && D.units.every(u => unitDone(c, u));
+const half = x => Math.round(x * 2) / 2;
+const fmtPts = x => String(half(x)).replace('.', ',');
+const KARA = { c: '#c8a0e8', bg: '#2c1a3e', fx: 'sparks' };
+let examForce = false;
+// accès direct pour les tests : window.__azkExam(true) ignore la limite d'une tentative par jour
+window.__azkExam = force => { examForce = !!force; examView(); };
+// distance d'édition, pour noter une dictée presque juste
+function lev(a, b) {
+  const m = [...a], n = [...b]; let p = Array.from({ length: n.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= m.length; i++) { const q = [i]; for (let j = 1; j <= n.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (m[i - 1] === n[j - 1] ? 0 : 1)); p = q; }
+  return p[n.length];
+}
+// Part des points d'une question : 1 si juste ; une fiche compte case par case, une dictée presque juste rapporte une partie
+function examScore(it, ok, info) {
+  if (ok) return 1;
+  if (it.t === 'f') return info.score || 0;
+  if (it.t === 'd' && info.typed) { const e = lev(normKm(info.typed), normKm(it.say)); return e <= 2 ? 2 / 3 : e <= 5 ? 1 / 3 : 0; }
+  if ((it.t === 's' || it.t === 'p') && info.miss === 1) return .5;
+  return 0;
+}
+function examSays() {
+  const out = new Set();
+  Object.values(D.exam.sujets).forEach(S => { S.co.forEach(d => (d.multi || [d]).forEach(x => out.add(JSON.stringify([x.say, d.v])))); S.pe.forEach(it => it.say && out.add(JSON.stringify([it.say, it.v || 'f']))); });
+  return [...out].map(x => JSON.parse(x));
+}
+const examAudioMissing = () => examSays().filter(([s, v]) => !hasAudio(s, v)).length;
+// Les questions d'une tentative : sujets A et B en alternance, structures tirées dans la réserve
+function examItems(c, sj) {
+  const E = D.exam, S = E.sujets[sj];
+  const co = S.co.flatMap(d => d.multi
+    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
+    : d.qs.map((q, i) => ({ t: 'l', say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts, noAuto: i > 0, docTitle: `${d.title} · question ${i + 1}/${d.qs.length}` })));
+  const ce = S.ce.flatMap((d, n) => d.qs.map((q, i) => ({ t: 'r', doc: d.doc, q: q.q, opts: q.opts, a: q.a, pts: q.pts, docTitle: `Document ${n + 1} · ${d.doc.label} · question ${i + 1}/${d.qs.length}` })));
+  const pe = S.pe.map(it => ({ ...it }));
+  const pool = shuffle(E.sl.map(x => ({ ...x })));
+  const sl = shuffle(Object.entries(E.slPick).flatMap(([t, n]) => pool.filter(x => x.t === t).slice(0, n))).map(x => ({ ...x, pts: E.slPts }));
+  const all = { co, ce, pe, sl };
+  Object.entries(all).forEach(([k, L]) => L.forEach((it, i) => { it.key = `exam.a1.${k}.${i}`; L[i] = heroize(it, c.faction); }));
+  return all;
+}
+
+function examView() {
+  const c = me(), E = D.exam, X = examOf(c);
+  themeOn(KARA);
+  const ready = X.date !== today() || examForce, miss = examAudioMissing();
+  app.innerHTML = hudHTML(c) + `<div class="row" style="margin-top:8px"><button class="btn ghost small" data-back>‹ Carte</button></div>
+    <div class="panel center">${icon('tower', { size: 72, color: KARA.c, bg: KARA.bg })}<h2>${esc(E.title)}</h2><p>${esc(E.intro)}</p></div>
+    <div class="list">${E.rooms.map((r, k) => `<div class="card"><div class="ico">${ico(r.icon, { color: r.c, bg: r.bg })}</div><div class="grow"><b>${k + 1}. ${esc(r.epreuve)}</b><div class="small muted">${esc(r.boss)} · ${esc(r.place)}</div></div><div class="small">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : ''} / 25</div></div>`).join('')}</div>
+    ${X.best != null ? `<div class="panel center"><b>Meilleure note : ${fmtPts(X.best)} / 100</b>${X.passed ? ' · <span class="ok">Admis</span>' : ''}<div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}</div></div>` : ''}
+    <div class="panel"><h3>Récompenses</h3>${E.tiers.map(t => `<div class="tier ${X.tiers.includes(t.id) ? 'got' : ''}"><b>${t.min}+</b><div class="grow"><b>${esc(t.mention)}</b><div class="small">${esc(t.reward)}</div></div>${X.tiers.includes(t.id) ? ico('done', { color: '#7fd17f', size: 28, frame: false }) : ''}</div>`).join('')}<p class="small muted">Chaque palier ne se gagne qu'une fois. Comme au DELF, une épreuve sous 5 points sur 25 est éliminatoire.</p></div>
+    <div class="panel small"><h3>Règles</h3><ul class="rules"><li>Une tentative par jour ; ta meilleure note est gardée.</li><li>Pas de mort, pas de potion, pas de pouvoir de classe : seulement ton khmer.</li><li>À la 3e erreur dans une salle, le boss lance sa capacité : −1 point, et la question suivante devient plus dure. Puis de nouveau à la 6e…</li><li>Après chaque réponse, tu vois si elle est juste ; les notes ne tombent qu'à la fin.</li><li>Quitter en cours de route compte comme la tentative du jour.</li></ul></div>
+    ${miss ? `<p class="small" style="color:#ffb38a">🔇 ${miss} enregistrement${miss > 1 ? 's' : ''} de l'examen ne ${miss > 1 ? 'sont' : 'est'} pas encore généré${miss > 1 ? 's' : ''} : lance tools/gen_audio.py avant de passer l'épreuve.</p>` : ''}
+    <button class="btn block" data-go ${ready ? '' : 'disabled'}>${ready ? 'Entrer dans Karazhan' : 'Reviens demain pour une nouvelle tentative'}</button><div style="height:80px"></div>`;
+  $('[data-back]').onclick = () => { themeOff(); tab = 'map'; hub(); scrollTo(0, 0); };
+  $('[data-go]').onclick = () => { examForce = false; runExam(c); };
+  scrollTo(0, 0);
+}
+
+async function runExam(c) {
+  const E = D.exam, X = examOf(c), sj = X.tries % 2 ? 'B' : 'A';
+  X.date = today(); X.tries++; saveLocal(); // la tentative compte dès l'entrée
+  const items = examItems(c, sj), rooms = {};
+  for (const [ri, room] of E.rooms.entries()) {
+    const r = await examRoom(c, room, ri, items[room.id]);
+    if (!r) { document.body.classList.remove('in-run'); saveLocal(); return examView(); }
+    rooms[room.id] = r;
+  }
+  document.body.classList.remove('in-run');
+  examEnd(c, sj, rooms);
+}
+
+function examRoom(c, room, ri, list) {
+  const E = D.exam, nR = E.rooms.length, A = room.abil;
+  const fctx = { translit: !!c.opts.translit, fac: v => fac(c, v) };
+  const R = { i: 0, pts: 0, errs: 0, lost: 0, timed: false, answered: false, tm: [] };
+  const stop = () => { R.tm.forEach(t => clearTimeout(t)); R.tm = []; };
+  const typing = it => ['t', 'd', 'f'].includes(it.t);
+  return new Promise(async done => {
+    themeOn(room);
+    await modal(`<div class="center">${icon(room.icon, { size: 64, color: room.c, bg: room.bg })}</div><p class="small muted center">Salle ${ri + 1} / ${nR} · ${esc(room.place)}</p><h2>${esc(room.boss)}</h2><p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'Entrer dans la salle' }]);
+    document.body.classList.add('in-run');
+    prefetchAudio(list.map(it => it.say).filter(Boolean));
+    const secOf = it => A.id === 'stone' && it.t !== 'f' ? Math.round(A.sec * .75) : A.sec;
+    const hud = it => `<div class="hud exhud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon(room.icon, { frame: false, size: 18, color: room.c })}<b>${esc(room.boss)}</b></div><div class="bar exbar"><i style="width:${R.i / list.length * 100}%"></i></div></div></div>
+      <div class="row small exline"><span>${E.rooms.map((x, k) => `<i class="rdot ${k < ri ? 'done' : k === ri ? 'on' : ''}"></i>`).join('')} ${esc(room.epreuve)} · ${R.i + 1}/${list.length}</span><span class="grow"></span><span class="rage">${esc(A.name)} <b>${R.errs % 3}</b>/3</span></div>${R.timed && A.id !== 'arcane' ? `<div class="timer"><i data-timer></i></div>` : ''}</div>`;
+    const show = () => {
+      stop();
+      const it = list[R.i]; window.__azkItem = it; R.answered = false;
+      app.innerHTML = hud(it) + '<div id="ex"></div><div style="height:140px"></div>';
+      scrollTo(0, 0);
+      $('[data-quit]').onclick = quit;
+      renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(it, ok, info) });
+      if (!R.timed) return;
+      const ex = $('#ex'), sec = secOf(it);
+      if (A.id === 'arcane') {
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag">✨ ${esc(A.name)} : le document se brouille dans ${sec} s</div>`);
+        R.tm.push(setTimeout(() => { if (R.answered) return; $('#ex')?.classList.add('docfade'); floatText('✨ Le document se brouille'); }, sec * 1000));
+        return;
+      }
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ ${esc(A.name)} : ${sec} secondes pour répondre</div>`);
+      const bar = $('[data-timer]'); bar.style.transition = `width ${sec}s linear`;
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '0%'; }));
+      R.tm.push(setTimeout(() => { if (R.answered) return; $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(it, false, { timeout: true }); }, sec * 1000));
+    };
+    const answer = (it, ok, info = {}) => {
+      if (R.answered) return; R.answered = true; stop();
+      const part = examScore(it, ok, info);
+      R.pts += it.pts * part;
+      let trig = false;
+      if (part < 1) { R.errs++; if (R.errs % 3 === 0) { trig = true; R.lost++; } }
+      R.timed = trig;
+      sfx(ok ? 'ok' : 'ko');
+      if (!ok) $('#ex .ex')?.classList.add('shake');
+      const say = sayOf(it);
+      if (say && ok) speak(say, { voice: it.v || 'f' });
+      const ans = !ok && it.t !== 'f' ? answerText(it) : '';
+      const head = ok ? PRAISE[Math.random() * PRAISE.length | 0] : info.timeout ? 'Trop tard…' : part > 0 ? 'Presque !' : 'Raté…';
+      const foot = document.createElement('div');
+      foot.className = 'foot ' + (ok ? 'good' : 'bad');
+      foot.innerHTML = `<div class="inner"><div class="fb"><h3>${head}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${trig ? `<div class="small abilhit">💥 ${esc(A.name)} ! −1 point${ri < nR && R.i + 1 < list.length ? `, et ${A.id === 'arcane' ? 'le prochain document se brouillera' : 'la prochaine question sera chronométrée'}` : ''}.</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+      document.body.append(foot);
+      if (trig) { sfx('hit'); later(() => floatText(`💥 ${A.name}`), 60); }
+      $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
+      $('[data-next]', foot).onclick = () => { foot.remove(); R.i++; if (R.i >= list.length) finish(); else show(); };
+    };
+    const later = (f, ms) => setTimeout(f, ms);
+    const finish = async () => {
+      stop();
+      await modal(`<div class="center">${icon(room.icon, { size: 56, color: room.c, bg: room.bg })}<h2>${esc(room.boss)} s'efface</h2><p class="small muted">${esc(room.epreuve)} : épreuve terminée. Les notes tomberont à la fin de l'examen.</p></div>`, [{ t: ri < nR - 1 ? 'Salle suivante' : 'Voir mes résultats' }]);
+      done({ pts: Math.max(0, half(R.pts - R.lost)), errs: R.errs, lost: R.lost });
+    };
+    const quit = async () => {
+      const r = await modal(`<h2>Quitter Karazhan ?</h2><p>Ta tentative du jour sera perdue : tu pourras revenir demain.</p>`, [{ t: 'Rester', c: 'ghost' }, { t: 'Quitter' }]);
+      if (r !== 1) return;
+      stop(); $$('.foot').forEach(f => f.remove()); done(null);
+    };
+    show();
+  });
+}
+
+async function examEnd(c, sj, res) {
+  const E = D.exam, X = examOf(c);
+  const rooms = E.rooms.map(r => res[r.id].pts), total = half(rooms.reduce((a, b) => a + b, 0));
+  const passed = total >= 50 && rooms.every(p => p >= 5);
+  // la meilleure note : une réussite passe avant un échec, même mieux noté (épreuve éliminatoire)
+  const prev = X.best, better = prev == null || (passed && !X.bestPass) || (passed === !!X.bestPass && total > prev), first = X.tries === 1;
+  if (better) { X.best = total; X.bestRooms = rooms; X.bestPass = passed; }
+  X.last = { total, rooms, date: today(), sj };
+  if (passed) X.passed = true;
+  const hadTitle = examSuffix(c);
+  const fresh = passed ? E.tiers.filter(t => total >= t.min && !X.tiers.includes(t.id)) : [];
+  fresh.forEach(t => X.tiers.push(t.id));
+  const mount = fresh.find(t => t.mount);
+  if (mount) c.mount = mount.mount;
+  const mention = passed ? [...E.tiers].reverse().find(t => total >= t.min).mention : '';
+  const why = total < 50 ? 'Il faut 50 points sur 100.' : 'Une épreuve sous 5 points sur 25 est éliminatoire, comme au DELF.';
+  saveLocal();
+  themeOn(KARA); sfx(passed ? 'win' : 'ko');
+  app.innerHTML = hudHTML(c) + `<div class="panel gold releve"><div class="center">${icon('tower', { size: 64, color: KARA.c, bg: KARA.bg })}</div>
+    <h2 class="center">Relevé de notes</h2><p class="center small muted">Examen final A1 · Karazhan · sujet ${sj} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <table class="notes">${E.rooms.map((r, k) => `<tr class="${rooms[k] < 5 ? 'elim' : ''}"><td><b>${esc(r.epreuve)}</b><div class="small muted">${esc(r.boss)}${res[r.id].lost ? ` · ${esc(r.abil.name)} ×${res[r.id].lost}` : ''}</div></td><td class="n">${fmtPts(rooms[k])}<span class="muted"> / 25</span></td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td class="n">${fmtPts(total)}<span class="muted"> / 100</span></td></tr></table>
+    <div class="verdict ${passed ? 'ok' : 'ko'}">${passed ? 'Admis' : 'Non admis'}</div>
+    ${passed ? `<p class="center">Mention <b>${esc(mention)}</b></p>` : `<p class="center small">${why}</p>`}
+    ${!first && better ? `<p class="center small ok">Nouveau record ! (avant : ${fmtPts(prev)} / 100)</p>` : !better ? `<p class="center small muted">Ta meilleure note reste ${fmtPts(X.best)} / 100.</p>` : ''}
+    ${fresh.length ? `<div class="list">${fresh.map(t => `<div class="tier got"><b>${t.min}+</b><div class="grow small">${esc(t.reward)}</div></div>`).join('')}</div>` : ''}
+    <button class="btn block" data-ok style="margin-top:12px">${fresh.length ? 'Recevoir les récompenses' : 'Continuer'}</button></div>`;
+  scrollTo(0, 0);
+  await new Promise(r => $('[data-ok]').onclick = r);
+  const lv = levelOf(c.xp);
+  const xp = Math.round(lv.need * total / 100 * (first ? .8 : better ? .4 : .1));
+  const loot = fresh.filter(t => t.item).map(t => t.item);
+  const msg = [mount && `${icon('stable', { frame: false, size: 16, color: '#ffd24a' })} Nouvelle monture : <b>${esc(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).name))}</b>. Tu la montes déjà (+${D.bastion.mounts.find(m => m.id === mount.mount).xp} % d'XP sur les quêtes).`,
+    examSuffix(c) !== hadTitle && `On t'appelle désormais <b>${esc(titled(c))}</b>.`].filter(Boolean).join('<br>');
+  await results({ title: 'Karazhan · examen final A1', stars: !passed ? 1 : total >= 80 ? 3 : total >= 65 ? 2 : 1, xp, copper: Math.round(total * (better ? 20 : 5)), loot, msg });
+  examView();
 }
 
 /* ============ Récompenses ============ */

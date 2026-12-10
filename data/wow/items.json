@@ -2434,5 +2434,33 @@
    "str": 3,
    "agi": 3
   }
+ },
+ "kara_tabard": {
+  "name": "Tabard de l'Œil violet",
+  "slot": "tabard",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "main": 4
+  }
+ },
+ "kara_ring": {
+  "name": "Chevalière de l'Œil violet",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "main": 10,
+   "sta": 8
+  }
+ },
+ "atiesh": {
+  "name": "Atiesh, grand bâton du Gardien",
+  "slot": "arme",
+  "q": 5,
+  "stats": {
+   "main": 20,
+   "sta": 12,
+   "spi": 6
+  }
  }
 }

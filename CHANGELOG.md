@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.34.0 — Examen final A1 : Karazhan
+*10 décembre 2026*
+
+- Une fois les unités A1-00 à A1-10 terminées, Karazhan s'ouvre sur la carte : l'examen final du niveau A1, construit comme le DELF A1. Quatre salles, quatre épreuves notées sur 25 : compréhension de l'oral (Moroes), compréhension des écrits (l'Ombre d'Aran), production écrite (un naga à sept têtes, dans la Salle d'Angkor) et structures de la langue (l'écho de Medivh, devant un échiquier d'ouk chaktrang).
+- Il faut 50 points sur 100 et au moins 5 dans chaque épreuve. Pas de mort : à chaque 3e erreur dans une salle, le boss lance sa capacité (−1 point, et la question suivante est chronométrée ou brouillée). Les notes tombent à la fin, sur un relevé de notes avec mention.
+- Nouveaux exercices : des documents à lire (SMS, courriel, affiche, panneau, carte postale) et une fiche à remplir, notée case par case. Une dictée presque juste rapporte une partie des points.
+- Deux sujets complets (A et B) qui alternent d'une tentative à l'autre, et 20 questions de structures dont 10 sont tirées à chaque fois. Une tentative par jour ; la meilleure note est gardée.
+- Récompenses par palier, une seule fois chacune : Tabard de l'Œil violet et le titre « de l'Œil violet » (50), Chevalière de l'Œil violet (65), la monture Minuit, le destrier d'Attumen (80), Atiesh, grand bâton du Gardien, légendaire, et le titre « élève de Medivh » (90).
+- Les audios de l'examen restent à générer.
+
 ## 0.33.0 — Unité A1-10 « Au travail ! »
 *10 décembre 2026*
 

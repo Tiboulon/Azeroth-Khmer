@@ -1,5 +1,16 @@
 [
   {
+    "v": "0.34.0", "date": "2026-12-10", "title": "Examen final A1 : Karazhan",
+    "items": [
+      "Une fois les unités A1-00 à A1-10 terminées, Karazhan s'ouvre sur la carte : l'examen final du niveau A1, construit comme le DELF A1. Quatre salles, quatre épreuves notées sur 25 : compréhension de l'oral (Moroes), compréhension des écrits (l'Ombre d'Aran), production écrite (un naga à sept têtes, dans la Salle d'Angkor) et structures de la langue (l'écho de Medivh, devant un échiquier d'ouk chaktrang).",
+      "Il faut 50 points sur 100 et au moins 5 dans chaque épreuve. Pas de mort : à chaque 3e erreur dans une salle, le boss lance sa capacité (−1 point, et la question suivante est chronométrée ou brouillée). Les notes tombent à la fin, sur un relevé de notes avec mention.",
+      "Nouveaux exercices : des documents à lire (SMS, courriel, affiche, panneau, carte postale) et une fiche à remplir, notée case par case. Une dictée presque juste rapporte une partie des points.",
+      "Deux sujets complets (A et B) qui alternent d'une tentative à l'autre, et 20 questions de structures dont 10 sont tirées à chaque fois. Une tentative par jour ; la meilleure note est gardée.",
+      "Récompenses par palier, une seule fois chacune : Tabard de l'Œil violet et le titre « de l'Œil violet » (50), Chevalière de l'Œil violet (65), la monture Minuit, le destrier d'Attumen (80), Atiesh, grand bâton du Gardien, légendaire, et le titre « élève de Medivh » (90).",
+      "Les audios de l'examen restent à générer."
+    ]
+  },
+  {
     "v": "0.33.0", "date": "2026-12-10", "title": "Unité A1-10 « Au travail ! »",
     "items": [
       "Nouvelle unité, la dernière de A1 (niveaux 29 à 32) : parler de ses études, de ses compétences, de son lieu de travail, de ses tâches et de ses projets. Alliance au Hall des explorateurs de Forgefer, Horde à Gadgetzan.",
