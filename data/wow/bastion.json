@@ -18,25 +18,25 @@
    "name": "Bois",
    "icon": "wood",
    "color": "#c08a4a",
-   "how": "quêtes (3 la première fois, 1 en rejouant avec 2 étoiles)"
+   "how": "quêtes (3 la première fois, 1 en rejouant avec 2 étoiles) ; victoires en champ de bataille"
   },
   "stone": {
    "name": "Pierre",
    "icon": "stone",
    "color": "#a9a9a9",
-   "how": "élites (4 la première fois)"
+   "how": "élites (4 la première fois) ; victoires en champ de bataille"
   },
   "iron": {
    "name": "Fer",
    "icon": "iron",
    "color": "#8fb3d9",
-   "how": "boss de donjon (2 la première fois)"
+   "how": "boss de donjon (2 la première fois) ; victoires en champ de bataille"
   },
   "scroll": {
    "name": "Parchemins",
    "icon": "scroll",
    "color": "#e8d3a0",
-   "how": "leçons d'écriture (2) et révisions (1)"
+   "how": "leçons d'écriture (2) et révisions (1) ; victoires en champ de bataille"
   }
  },
  "ranksTitle": [

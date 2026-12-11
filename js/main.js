@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, loginCheck, LOGIN_DAYS, postMult } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -119,7 +119,7 @@ function create() {
       <div class="panel"><h3>Faction</h3><div class="faction">
         <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">${banner('A', { width: 84 })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
         <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">${banner('H', { width: 84 })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div></div>
-      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${clsIcon(C, 52)}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small"><b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
+      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${clsIcon(C, 52)}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small">${spellIco(C, 14)}<b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
       ${cls ? `<div class="panel"><h3>Nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off"></div><button class="btn block" data-go disabled>Entrer dans Azeroth</button>` : ''}
       <button class="btn ghost block" style="margin-top:10px" data-back>Retour</button>`;
     $$('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; cls = null; draw(); });
@@ -259,6 +259,7 @@ function themeOff() {
 function hub() {
   themeOff();
   const c = me(); if (!c) return select();
+  trSoftOn(c);
   document.body.dataset.f = c.faction;
   if (tab === 'city') tab = 'bastion';
   const body = { map: mapView, bastion: bastionTab, char: charView, bag: bagView, opt: optView }[tab](c);
@@ -268,6 +269,14 @@ function hub() {
   if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
 }
 const wire = {};
+// Icône de sort de classe : pastille aux couleurs de la classe, qui brille quand le sort est prêt
+const spellIco = (k, size = 20) => `<span class="spico" style="--sc:${k.color}">${icon('sp_' + k.ability.id, { frame: false, size, color: '#fff8e8' })}</span>`;
+// Translittération douce : floutée tant qu'on ne la touche pas (le toucher ne déclenche pas la réponse en dessous)
+const trSoftOn = c => document.body.classList.toggle('trsoft', !!(c?.opts.translit && c.opts.trSoft));
+document.addEventListener('click', e => {
+  const t = e.target.closest?.('.tr'); if (!t || !document.body.classList.contains('trsoft') || t.classList.contains('peek') || t.classList.contains('trfr') || t.closest('.gl, .abc, .ab')) return;
+  e.preventDefault(); e.stopPropagation(); t.classList.add('peek');
+}, true);
 document.addEventListener('click', e => { if (e.target.closest('[data-tok]') && !document.body.classList.contains('in-run')) toBG(); });
 
 /* ---- Carte ---- */
@@ -346,7 +355,7 @@ const STAT_WOW = {
   str: ['Dans WoW, la Force rend les coups des guerriers et des paladins plus puissants.', 'Ici, c\'est la stat principale du guerrier et du paladin : elle donne des coups critiques. Pour les autres classes, elle ne sert à rien.'],
   agi: ['Dans WoW, l\'Agilité fait esquiver, et c\'est la stat principale du voleur.', 'Ici, pour toutes les classes, elle donne une chance d\'esquiver le coup d\'une erreur ou d\'un assaut du boss (jamais le poison ou le gaz). Pour le voleur, elle donne aussi les coups critiques.'],
   int: ['Dans WoW, l\'Intelligence nourrit le mana des lanceurs de sorts.', 'Ici, pour toutes les classes, elle fait apprendre plus vite : un bonus d\'XP sur tout ce que tu gagnes. Pour le mage, le prêtre, le démoniste et le chaman, elle donne aussi les coups critiques.'],
-  spi: ['Dans WoW, l\'Esprit fait récupérer de la vie et du mana entre les combats.', 'Ici, chaque bonne réponse en combat te rend quelques points de vie. En champ de bataille, tu récupères un peu à chaque tour.'],
+  spi: ['Dans WoW, l\'Esprit fait récupérer de la vie et du mana entre les combats.', 'Ici, chaque bonne réponse en combat te rend quelques points de vie. Entre deux boss d\'un donjon, tu ne repars pas avec tous tes PV : tu récupères 15 % de ta vie, plus 1 % par point d\'Esprit. En champ de bataille, tu récupères un peu à chaque tour.'],
   res: ['Dans WoW, la Résilience ne sert qu\'en JcJ.', 'Ici aussi : seulement en champ de bataille. Elle réduit les chances que l\'ennemi te porte un coup critique, et la force de ces critiques.']
 };
 function statEffects(c, s, f) {
@@ -374,7 +383,7 @@ function charView(c) {
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)}</p>
     ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
     </div><div class="panel"><h3>Équipement</h3>${dollHTML(c, 'hero')}</div>${statsPanelHTML(c)}
-    <div class="panel"><h3>${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
+    <div class="panel"><h3>${spellIco(k, 22)} ${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p><p class="small muted">Talents : arrivent dans une prochaine mise à jour.</p></div>
     ${carnetHTML(c)}`;
 }
 
@@ -421,6 +430,7 @@ wire.bag = c => {
 function optView(c) {
   return `<h2>Options</h2>
   <div class="panel"><div class="switch"><div><b>Translittération</b><div class="small muted">Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.</div></div><button class="btn small ${c.opts.translit ? '' : 'ghost'}" data-tr>${c.opts.translit ? 'Activée' : 'Désactivée'}</button></div>
+  ${c.opts.translit ? `<div class="switch"><div><b>Translittération douce</b><div class="small muted">La prononciation est floutée : touche-la pour la voir. Lis d'abord, vérifie ensuite.</div></div><button class="btn small ${c.opts.trSoft ? '' : 'ghost'}" data-trsoft>${c.opts.trSoft ? 'Activée' : 'Désactivée'}</button></div>` : ''}
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
@@ -431,6 +441,7 @@ function optView(c) {
 wire.opt = c => {
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
   $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
+  $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); hub(); });
   $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
   $('[data-code]').onclick = async () => {
     c.lastBackup = new Date().toLocaleDateString('fr-FR'); saveLocal();
@@ -514,7 +525,7 @@ function itemIco(k) {
 }
 const QHEX = ['#9d9d9d', '#e8e0d0', '#1eff00', '#2f8cff', '#b45cff', '#ff8000'];
 // ce que vaut un objet pour ce porteur : héros (ses vrais effets) ou recrue (sa stat principale)
-const worth = (c, who, k) => !k ? -1 : who === 'hero' ? score(c, k) : Object.entries(itemStats(c, k, recruitInfo(who).K.main)).reduce((a, [s, v]) => a + v * (s === recruitInfo(who).K.main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : .8), 0) + item(k).q;
+const worth = (c, who, k) => !k ? -1 : who === 'hero' ? score(c, k) : Object.entries(itemStats(c, k, recruitInfo(who).K.main)).reduce((a, [s, v]) => a + v * statW(s, recruitInfo(who).K.main), 0) + item(k).q;
 const eqOf = (c, who) => who === 'hero' ? c.eq : who.eq;
 // objets qui peuvent aller dans cet emplacement (les recrues ne portent pas de tabard)
 const slotCands = (c, who, sl) => [...new Set(c.inv)].filter(k => item(k)?.slot === sl && eqOf(c, who)[sl] !== k);
@@ -896,11 +907,25 @@ async function playMatch(b, use) {
   const honor = honorFor(win, won);
   c.pvp.honor += honor;
   if (win) { c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
+  // butin de la victoire : une prime, plus ce que rapporte chaque scène gagnée (la mine donne du fer, la scierie du bois…)
+  const loot = [];
+  if (win) {
+    const lv = levelOf(c.xp).level, sp = b.spoils?.[c.faction] || {}, mats = {};
+    let cp = Math.round(lv * 20 * copperMult(c));
+    scenes.slice(0, res.length).forEach((s, i) => {
+      if (!res[i] || !sp[s.id]) return;
+      const g = sp[s.id], m = Object.entries(g).filter(([k]) => k !== 'copper'), sc = Math.round((g.copper || 0) * lv / 2 * copperMult(c));
+      cp += sc; m.forEach(([k, v]) => mats[k] = (mats[k] || 0) + v);
+      loot.push(`<b>${esc(s.title)}</b> : ${[sc && money(sc), ...m.map(([k, v]) => `+${v} ${D.bastion.materials[k].name.toLowerCase()}`)].filter(Boolean).join(', ')}`);
+    });
+    c.copper += cp; giveMats(c, mats);
+    loot.unshift(`<b>Prime de victoire</b> : ${money(Math.round(lv * 20 * copperMult(c)))}`);
+  }
   saveLocal();
   document.body.classList.remove('in-run');
   const afterRank = rankOf(c);
   sfx(win ? 'loot' : 'ko');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1>${pipsHTML(res)}<p style="font-size:1.4rem"><b>${won} — ${res.length - won}</b></p><p>${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.'} Total : ${c.pvp.honor}.</p><button class="btn block" data-ok>Continuer</button></div>`;
+  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${win ? 'Victoire !' : 'Défaite…'}</h1>${pipsHTML(res)}<p style="font-size:1.4rem"><b>${won} — ${res.length - won}</b></p><p>${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p><p>${icon('honor', { frame: false, size: 20 })} +${honor} points d'honneur</p><p class="small muted">${win ? 'Les tiens t\'acclament.' : 'Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.'} Total : ${c.pvp.honor}.</p>${loot.length ? `<div class="panel small" style="text-align:left"><h3 class="center">Butin de la bataille</h3>${loot.map(l => `<p>${l}</p>`).join('')}</div>` : ''}<button class="btn block" data-ok>Continuer</button></div>`;
   scrollTo(0, 0);
   await new Promise(ok => $('[data-ok]').onclick = ok);
   if (afterRank > beforeRank) {
@@ -1346,19 +1371,29 @@ window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
 // coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
 const ERR_DMG = 23;
-const holdErrors = (c, K) => Math.max(1, Math.floor(maxHP(c) / Math.round(ERR_DMG * K)));
+const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.round(ERR_DMG * K)));
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1);
 const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
+// PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
+// Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les PV.
+const BETWEEN = { base: .15, spi: .01 };
+const betweenPct = c => Math.min(1, BETWEEN.base + BETWEEN.spi * (stats(c).spi || 0));
+function bossStartHP(c, did) {
+  const max = maxHP(c), d = c.dhp;
+  if (!d || d.did !== did || Date.now() - d.t > 36e5) return { hp: max, max, gain: 0, full: true };
+  const gain = Math.min(max - d.hp, Math.round(max * betweenPct(c)));
+  return { hp: Math.min(max, d.hp + gain), max, gain, full: false };
+}
 function startBoss(u, b) {
-  const c = me(), t = dungTheme(dungeonOf(c, u)) || {};
+  const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
   themeOn(dungTheme(dungeonOf(c, u)));
   const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b))))}. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small">❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${H.hp} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)), H.hp))}. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, onDeath: () => { delete c.dhp; }, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1375,6 +1410,7 @@ function runSession(cfg) {
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
   const M = combat ? cfg.boss.mechanic || null : null, mid = M?.id;
   const trOn = c.opts.translit && !M?.noTranslit;
+  trSoftOn(c);
   // coup de signature d'un élite : annoncé par une barre dorée, contrable (riposte)
   const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [2, 5] : [];
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
@@ -1382,7 +1418,7 @@ function runSession(cfg) {
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   const R = {
     q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
-    hp: maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
+    hp: cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     seen: new Set(), skipAudio: 0, rage: 0, energy: 0, charges: k.ability.charges || 0, shield: false, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: [],
     cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0
@@ -1432,10 +1468,10 @@ function runSession(cfg) {
     let abBtn = '';
     if (mid === 'silence') abBtn = `<span class="small muted">🔇 Pouvoir réduit au silence</span>`;
     else if (fxOn('curse', 2)) abBtn = `<span class="small muted">💀 Pouvoir maudit</span>`;
-    else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${icon('rage', { frame: false, size: 16 })} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
-    else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${icon('energy', { frame: false, size: 16, color: k.color })} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
-    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${icon(k.gi, { frame: false, size: 16, color: k.color })} ${esc(ab.name)} (${R.charges})</button>`;
-    else abBtn = `<span class="small muted">${R.revived ? 'Réincarnation utilisée' : icon('storm', { frame: false, size: 16, color: '#69a8ff' }) + ' Réincarnation prête'}</span>`;
+    else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
+    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)} <b class="chg">${R.charges}</b></button>`;
+    else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? 'Réincarnation utilisée' : 'Réincarnation prête'}</span>`;
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
@@ -1445,6 +1481,11 @@ function runSession(cfg) {
   const show = () => {
     stopAll();
     if (R.dead) return;
+    // sous un coup de signature (ou un rugissement), pas de question à écrire au clavier khmer : on l'échange avec la suivante à choix
+    if (S && (sigAt.includes(R.i) && !R.fx['cast' + R.i] || R.fx.roar === R.i - 1) && ['d', 't'].includes(R.q[R.i]?.t)) {
+      const j = R.q.findIndex((x, n) => n > R.i && !['d', 't'].includes(x.t));
+      if (j > 0) [R.q[R.i], R.q[j]] = [R.q[j], R.q[R.i]];
+    }
     const it = R.q[R.i]; window.__azkItem = it;
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
@@ -1468,7 +1509,7 @@ function runSession(cfg) {
     if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 Carapace</b><span>Ta bonne réponse rebondira sans la blesser… mais une erreur te coûte quand même.</span></div>`);
     const choices = !['d', 't'].includes(it.t);
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
-    if (mid === 'paralyze' && R.para) { R.para = false; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
+    if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s, et trop lent pour esquiver l'assaut</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after; later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
     if (mid === 'shrink' && R.small === R.i) { ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>'); }
@@ -1490,7 +1531,7 @@ function runSession(cfg) {
     }
     // Nausée : les réponses changent de place, seulement s'il y a des choix (pas en dictée ni en saisie)
     if (mid === 'shuffle' && !['d', 't'].includes(it.t)) later(() => { if (!$('#ex')) return; let moved = false; ['.opts', '.pairs .col:last-child', '[data-bank]'].forEach(sel => { const box = $(`#ex ${sel}`); if (!box) return; const kids = [...box.children]; if (kids.length < 2) return; let n = shuffle(kids); if (n.every((x, i) => x === kids[i])) n = [...kids.slice(1), kids[0]]; n.forEach(x => box.append(x)); moved = true; }); if (!moved) return; ex.classList.add('shake'); floatText('🤢 Nausée !'); }, M.after * 1000);
-    if (mid === 'gas') every(() => bleed(M.perSec, 'sec'), 1000);
+    if (mid === 'gas') every(() => bleed(M.perSec, 'sec'), 1000 * writeK(it));   // en écrivant, le gaz pique moins souvent
     // Tourbillon (Herod) : une question sur deux, les réponses tournent d'une place à intervalle régulier
     if (mid === 'whirl' && R.i % M.every === M.every - 1 && !['d', 't'].includes(it.t)) {
       const boxes = ['.opts', '.pairs .col:last-child', '[data-bank]'].map(sel => $(`#ex ${sel}`)).filter(b => b && b.children.length > 1);
@@ -1501,10 +1542,11 @@ function runSession(cfg) {
     }
     if (mid === 'fireball') {
       R.fbGone = false;
-      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fb>🔥 Boule de feu : réponds en moins de ${M.fast} s pour la renvoyer !</div>`);
-      later(() => { R.fbGone = true; const f = $('[data-fb]'); if (f) f.textContent = '🔥 Trop tard : la boule de feu t\'a touché.'; bleed(M.dmg, `🔥 −${sc(M.dmg)}`); }, M.fast * 1000);
+      const fast = Math.round(M.fast * writeK(it));   // écrire prend plus de temps
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fb>🔥 Boule de feu : réponds en moins de ${fast} s pour la renvoyer !</div>`);
+      later(() => { R.fbGone = true; const f = $('[data-fb]'); if (f) f.textContent = '🔥 Trop tard : la boule de feu t\'a touché.'; bleed(M.dmg, `🔥 −${sc(M.dmg)}`); }, fast * 1000);
     }
-    if (mid === 'sleep') later(() => { floatText('💤 Tu t\'endors…'); bleed(M.dmg); }, M.after * 1000);
+    if (mid === 'sleep') later(() => { floatText('💤 Tu t\'endors…'); bleed(M.dmg); }, M.after * writeK(it) * 1000);
     if (mid === 'whisper' && (it.t === 'l' || it.t === 'dlg')) {
       ex.classList.add('whisper');
       $$('[data-slow]', ex).forEach(b => b.remove()); $('[data-tr]', ex)?.parentElement.remove();
@@ -1535,7 +1577,7 @@ function runSession(cfg) {
   };
 
   /* ---- Coups de signature des élites ---- */
-  const writeK = it => ['d', 't'].includes(it.t) ? 2 : ['o', 'w', 'e'].includes(it.t) ? 1.5 : 1;
+  const writeK = it => ['d', 't'].includes(it.t) ? 2 : ['o', 'w', 'e', 'sy'].includes(it.t) ? 1.5 : 1;
   // un coup qui tombe : pendant la question (inAns = false) la mort peut arriver tout de suite
   const strike = (n, label, inAns, hard) => {
     const r = hurt(n, !hard);
@@ -1586,7 +1628,11 @@ function runSession(cfg) {
     const tick = () => {
       if (R.dead || !R.cast) return;
       const p = (Date.now() - t0) / T, b = $('[data-cast]'); if (b) b.style.width = Math.min(100, p * 100) + '%';
-      if (p >= 1) { R.cast = false; $('.castbox')?.classList.add('landed'); sigLand(false); } else R.tm.push(setTimeout(tick, 100));
+      if (p >= 1) {
+        // trop tard : le coup tombe et la question est perdue (plus de réponse possible, donc pas de dégâts sur l'élite)
+        R.cast = false; $('.castbox')?.classList.add('landed'); $$('#ex button, #ex input').forEach(b => b.disabled = true);
+        sigLand(true); answer(false, { answer: answerText(it), note: `Trop tard : ${S.name} est tombé avant ta réponse.`, landed: true });
+      } else R.tm.push(setTimeout(tick, 100));
     };
     tick();
   }
@@ -1673,7 +1719,7 @@ function runSession(cfg) {
     // Assaut du boss : toutes les `ev` questions il frappe, sauf si tu as répondu juste ET vite à chacune
     if (combat && cfg.lvl && !info.silent) {
       const lim = ['t', 'd', 'o', 'w'].includes(it.t) ? 18 : it.t === 'l' || it.t === 'dlg' ? 12 : 8;
-      R.fast = (R.fast ?? true) && ok && (Date.now() - R.qt) / 1000 <= lim;
+      R.fast = (R.fast ?? true) && ok && (Date.now() - R.qt) / 1000 <= lim && R.paraQ !== R.i;   // paralysé : jamais assez rapide
       R.atk = (R.atk || 0) + 1;
       const ev = cfg.tier > 1 ? 3 : 4;
       if (R.atk % ev === 0) {
@@ -1759,7 +1805,7 @@ function runSession(cfg) {
         if (mid === 'nova' && M.healOnErr) { R.bossHP = Math.min(R.bossMax, R.bossHP + M.healOnErr); tag = '🩸 Le boss se soigne'; }
         if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
-        if (hurt(dmg) !== 'dodge') later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);
+        if (!info.landed && hurt(dmg) !== 'dodge') later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);   // un coup de signature tombé a déjà frappé
         if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
       }
       $('#ex .ex')?.classList.add('shake');
@@ -1798,8 +1844,8 @@ function runSession(cfg) {
   async function death() {
     if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.dead = false; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
-    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>`, [{ t: 'Libérer l\'esprit' }]);
-    saveLocal(); leave(false);
+    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
   function end(win) {
@@ -1809,7 +1855,7 @@ function runSession(cfg) {
     const st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
     saveLocal();
     document.body.classList.remove('in-run');
-    cfg.onEnd({ win, stars: st, pct, combo: R.bestCombo, bonusCopper: R.bonusCopper, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length });
+    cfg.onEnd({ win, hp: R.hp, stars: st, pct, combo: R.bestCombo, bonusCopper: R.bonusCopper, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length });
   }
   function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); if (cfg.onQuit) return cfg.onQuit(); tab = 'map'; hub(); }
 
@@ -2067,6 +2113,15 @@ function lvGainHTML(c, from, lv) {
   return `<div class="lvgain small">${rows.map(r => `<div>${esc(r)}</div>`).join('')}</div>`;
 }
 const lvModal = (c, from, lv, extra = '') => modal(`<div class="center">${icon('crown', { size: 72, color: '#ffd24a' })}<h2>Niveau ${lv} !</h2>${extra}${lvGainHTML(c, from, lv)}</div>${unlockHTML(c, from, lv)}`, [{ t: 'En avant !' }]);
+// Butin de fin de combat : nom, caractéristiques, et ce qui change par rapport à l'objet porté
+function lootHTML({ k, prev, on }) {
+  const c = me(), it = item(k); if (!it) return '';
+  const a = itemStats(c, k), b = prev ? itemStats(c, prev) : {}, n = D.classes.stats;
+  const diff = [...new Set([...Object.keys(a), ...Object.keys(b)])].map(s => [s, (a[s] || 0) - (b[s] || 0)]).filter(([, v]) => v).map(([s, v]) => `<span class="${v > 0 ? 'ok' : 'ko'}">${v > 0 ? '+' : '−'}${Math.abs(v)} ${n[s]}</span>`).join(' · ');
+  const note = on ? (prev ? `Équipé : remplace ${esc(item(prev).name)}${diff ? `<br>${diff}` : ''}` : 'Équipé : l\'emplacement était vide.')
+    : prev ? `Rangé dans ton sac : ${esc(item(prev).name)} reste meilleur pour toi.` : 'Rangé dans ton sac.';
+  return `<div class="item loot lootd" style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:8px"><span class="slot">${esc(it.slot)}</span><b class="q${it.q}">${esc(it.name)}</b></div><div class="small">${esc(statLine(c, k))}</div><div class="small ${on ? '' : 'muted'}" style="margin-top:4px">${on ? '✔ ' : ''}${note}</div></div>`;
+}
 async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0 }) {
   const c = me();
   const lvFrom = levelOf(c.xp).level;
@@ -2075,10 +2130,11 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
   if (lvUp) grantFree(c);
-  loot.forEach(k => giveItem(c, k));
+  // pour chaque objet : ce qu'il donne, et s'il a remplacé l'objet porté (équipé d'office quand il est meilleur)
+  const lootInfo = loot.map(k => { const it = item(k), prev = it ? c.eq[it.slot] : null; giveItem(c, k); return { k, prev: prev !== k ? prev : null, on: it && c.eq[it.slot] === k }; });
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
   app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xpAll} XP · ${money(copper)}${extra ? `<br><span class="small muted">dont ${extra}</span>` : ''}</p>${msg ? `<p class="small">${msg}</p>` : ''}
-    ${loot.map(k => { const it = item(k); return `<div class="item loot" style="margin:8px 0"><span class="slot">${it.slot}</span><b class="q${it.q}">${esc(it.name)}</b></div>`; }).join('')}
+    ${lootInfo.map(lootHTML).join('')}
     <button class="btn block" data-ok style="margin-top:12px">Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
   return new Promise(res => {
     const go = async v => { if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort : tu as maintenant ${maxHP(c)} points de vie.</p>`); } res(v); };
@@ -2103,6 +2159,7 @@ async function finishQuest(u, q, res) {
 }
 async function finishElite(u, res) {
   const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
+  delete c.dhp; // l'élite vaincu, on entre dans le donjon avec tous ses PV
   c.kills[key] = (c.kills[key] || 0) + 1; mission(c, 'kill');
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
   const tk = first ? giveTokens(c, 1) : 0;
@@ -2119,6 +2176,8 @@ async function finishBoss(u, b, res) {
   if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
   const d = D.dungeons[did];
   const cleared = d.bosses.every(x => bossDone(c, did, x));
+  // dernier boss vaincu : le donjon est fini, on repart plein ; sinon on garde les PV pour le suivant
+  if (b === d.bosses[d.bosses.length - 1]) delete c.dhp; else c.dhp = { did, hp: res.hp, t: Date.now() };
   if (cleared && first) c.dungeonsDone++;
   const tk = cleared && first ? giveTokens(c, 1) : 0; // un jeton pour le donjon entier, pas par boss
   const mats = giveMats(c, { iron: first ? 2 : 0 });

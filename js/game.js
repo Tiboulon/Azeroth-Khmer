@@ -147,12 +147,14 @@ export function ilvl(k) {
   const b = Object.entries(it.stats || {}).reduce((a, [s, v]) => a + (s === 'res' ? v / 2 : v), 0);
   return Math.max(1, Math.round(b * 2.5 + it.q * 2));
 }
+export const statW = (s, main) => s === main ? 2 : s === 'res' ? .3 : s === 'str' ? .2 : 1;
 export function score(c, k) {
   const it = item(k); if (!it) return 0;
   const main = D.classes.classes[c.cls].main;
   // la Résilience ne sert qu'en champ de bataille : elle pèse peu dans le choix automatique
   // poids selon ce que la caractéristique fait vraiment pour cette classe (la Force ne sert qu'au guerrier et au paladin)
-  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (s === main ? 2 : s === 'sta' ? 1.5 : s === 'res' ? .3 : s === 'str' ? .2 : .8), 0) + it.q;
+  // la stat principale compte double ; Endurance, Intelligence, Esprit et Agilité servent à toutes les classes et comptent pareil
+  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * statW(s, main), 0) + it.q;
 }
 export function stats(c) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };

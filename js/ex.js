@@ -115,7 +115,7 @@ const renderers = {
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';
-      top = `<p class="prompt"><span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}${it.fr ? `<span class="tr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
+      top = `<p class="prompt"><span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}${it.fr ? `<span class="tr trfr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
     } else {
       top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}${bigBlock(it)}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
     }

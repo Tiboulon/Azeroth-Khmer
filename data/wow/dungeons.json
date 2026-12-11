@@ -980,7 +980,7 @@
      "id": "paralyze",
      "name": "Venin paralysant",
      "sec": 3,
-     "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes."
+     "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes, et tu ne peux plus être assez rapide pour esquiver l'assaut suivant."
     },
     "loot": [
      "rfd_10776",

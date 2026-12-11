@@ -3,6 +3,21 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.36.0 — Grosse série de correctifs
+*11 décembre 2026*
+
+- Grammaire : ខ្ពស់ est surligné dans l'exemple « Je mesure 1,70 m », et la fréquence se dit maintenant មួយថ្ងៃ + nombre + ដង (មួយថ្ងៃបីដង), partout dans l'unité A1-8.
+- Fin de quête et de combat : sous l'objet gagné, ses caractéristiques et ce qui change par rapport à l'objet porté (équipé d'office ou rangé dans le sac).
+- Élites : quand la barre dorée d'un coup de signature arrive au bout, la question est perdue : plus de réponse possible, donc pas de dégâts sur l'élite. Et plus de question à écrire au clavier khmer sous un coup de signature.
+- Tuten'kash : la question paralysée par le venin ne peut plus être assez rapide, l'assaut suivant te touche.
+- Donjons : tu gardes tes PV d'un boss à l'autre, et l'Esprit en fait récupérer une partie entre deux boss (15 % de la vie, plus 1 % par point d'Esprit). Tout revient après l'élite, après le dernier boss, après une mort ou une heure de repos.
+- Les minuteurs des boss (boule de feu de Mordresh, sommeil, gaz…) laissent plus de temps aux questions où il faut écrire.
+- La flèche verte de l'équipement compte maintenant l'Intelligence, l'Esprit et l'Agilité autant que l'Endurance.
+- Le bandeau du haut est opaque et passe sous la barre d'état : plus d'effet flou en faisant défiler.
+- Champs de bataille : une victoire rapporte une prime en pièces, plus le butin des scènes gagnées (la mine d'or donne du fer, la scierie du bois, la tour de guet de la pierre…).
+- Nouvelle option : translittération douce. La prononciation est floutée, touche-la pour la voir.
+- Nouvelles icônes de sorts de classe, plus lumineuses quand le sort est prêt.
+
 ## 0.35.1 — Classements sans indices
 *11 décembre 2026*
 
