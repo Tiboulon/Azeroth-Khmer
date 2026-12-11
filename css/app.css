@@ -545,3 +545,8 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .abil[disabled] .spico{filter:grayscale(.8) brightness(.7);box-shadow:none}
 .abil.abpass{cursor:default}.abil.abpass.used{opacity:.45}
 @keyframes spready{from{box-shadow:0 0 6px color-mix(in srgb,var(--sc) 50%,transparent),inset 0 0 6px #000a}to{box-shadow:0 0 16px 3px color-mix(in srgb,var(--sc) 85%,#ffd24a),inset 0 0 6px #000a}}
+/* Compréhension orale : conversation */
+.conv{margin:6px 0 10px}
+.cvlines{margin-top:8px;background:#0006;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cvl{padding:4px 6px;border-radius:6px}.cvl b{color:var(--gold);font-size:.85rem;margin-right:4px}
+.cvl.on{background:#ffd24a22}

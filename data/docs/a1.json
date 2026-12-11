@@ -1,0 +1,4991 @@
+{
+ "_note": "Compréhension écrite (ce) et orale (co) de chaque quête : un document, trois questions (la bonne réponse en premier). Fusionné dans les quêtes au chargement (js/game.js).",
+ "a1-00": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message sur le tableau de la caserne",
+     "lines": [
+      "ជំរាបសួរ!",
+      "អរគុណច្រើន!",
+      "លាហើយ ជួបគ្នាពេលក្រោយ!"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment commence le message ?",
+      "opts": [
+       "Par une salutation polie",
+       "Par un remerciement",
+       "Par un au revoir"
+      ]
+     },
+     {
+      "q": "Que dit la deuxième ligne ?",
+      "opts": [
+       "Merci beaucoup",
+       "Pardon",
+       "Je ne comprends pas"
+      ]
+     },
+     {
+      "q": "Comment finit-il ?",
+      "opts": [
+       "Au revoir, à plus tard",
+       "Bonjour",
+       "Oui"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À la porte de la caserne",
+    "lines": [
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "សួស្តី!"
+     },
+     {
+      "who": "L'instructrice",
+      "v": "f",
+      "km": "ជំរាបសួរ!"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "សុំទោស…"
+     },
+     {
+      "who": "L'instructrice",
+      "v": "f",
+      "km": "ចាស?"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "អរគុណ! លាហើយ!"
+     },
+     {
+      "who": "L'instructrice",
+      "v": "f",
+      "km": "ជួបគ្នាពេលក្រោយ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qui dit « oui » ?",
+      "opts": [
+       "L'instructrice",
+       "La recrue",
+       "Personne"
+      ]
+     },
+     {
+      "q": "Que dit la recrue avant de partir ?",
+      "opts": [
+       "Merci et au revoir",
+       "Pardon",
+       "Je ne comprends pas"
+      ]
+     },
+     {
+      "q": "Comment l'instructrice salue-t-elle ?",
+      "opts": [
+       "Avec la formule polie",
+       "Avec « au revoir »",
+       "Avec « merci »"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Règles de la salle d'entraînement",
+     "lines": [
+      "មិនយល់ទេ? សូមនិយាយយឺតៗ",
+      "យល់ហើយ? អរគុណ!",
+      "មិនយល់ទេ? និយាយម្ដងទៀត"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Si tu ne comprends pas, que demandes-tu ?",
+      "opts": [
+       "De parler lentement",
+       "De partir",
+       "De compter"
+      ]
+     },
+     {
+      "q": "Que dit-on quand on a compris ?",
+      "opts": [
+       "« Compris ? Merci ! »",
+       "« Pardon »",
+       "« Non »"
+      ]
+     },
+     {
+      "q": "Que propose la dernière ligne ?",
+      "opts": [
+       "De répéter",
+       "De se taire",
+       "De dire au revoir"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le premier exercice",
+    "lines": [
+     {
+      "who": "L'instructeur",
+      "v": "m",
+      "km": "ប្រាំ ប្រាំមួយ ប្រាំពីរ!"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "សុំទោស មិនយល់ទេ"
+     },
+     {
+      "who": "L'instructeur",
+      "v": "m",
+      "km": "និយាយម្ដងទៀត? បាទ"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "សូមនិយាយយឺតៗ"
+     },
+     {
+      "who": "L'instructeur",
+      "v": "m",
+      "km": "ប្រាំ… ប្រាំមួយ… ប្រាំពីរ…"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "យល់ហើយ! អរគុណច្រើន!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel est le problème de la recrue au début ?",
+      "opts": [
+       "Elle ne comprend pas",
+       "Elle est en retard",
+       "Elle veut partir"
+      ]
+     },
+     {
+      "q": "Que demande-t-elle ?",
+      "opts": [
+       "De parler lentement",
+       "De compter jusqu'à dix",
+       "De dire bonjour"
+      ]
+     },
+     {
+      "q": "Quels nombres l'instructeur répète-t-il ?",
+      "opts": [
+       "5, 6, 7",
+       "2, 3, 4",
+       "8, 9, 10"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Les recrues de garde ce soir",
+     "lines": [
+      "Archers : ប្រាំបី",
+      "Guerriers : ប្រាំមួយ",
+      "Mages : ដប់",
+      "Prêtres : បី"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien d'archers sont de garde ?",
+      "opts": [
+       "8",
+       "6",
+       "10"
+      ]
+     },
+     {
+      "q": "Combien de guerriers ?",
+      "opts": [
+       "6",
+       "9",
+       "3"
+      ]
+     },
+     {
+      "q": "Quel groupe est le plus nombreux ?",
+      "opts": [
+       "Les mages",
+       "Les archers",
+       "Les prêtres"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "L'appel du matin",
+    "lines": [
+     {
+      "who": "Le maréchal",
+      "v": "m",
+      "km": "មួយ ពីរ បី បួន…"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ប្រាំ! ប្រាំមួយ!"
+     },
+     {
+      "who": "Le maréchal",
+      "v": "m",
+      "km": "ប្រាំបួន? ទេ! ប្រាំពីរ!"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "សុំទោស… ប្រាំពីរ ប្រាំបី ប្រាំបួន ដប់!"
+     },
+     {
+      "who": "Le maréchal",
+      "v": "m",
+      "km": "ដប់! យល់ហើយ អរគុណ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Jusqu'à combien comptent-ils ?",
+      "opts": [
+       "10",
+       "7",
+       "5"
+      ]
+     },
+     {
+      "q": "Que dit la recrue après l'erreur ?",
+      "opts": [
+       "Pardon",
+       "Merci",
+       "Au revoir"
+      ]
+     },
+     {
+      "q": "Comment finit le maréchal ?",
+      "opts": [
+       "Compris, merci",
+       "Répète",
+       "Je ne comprends pas"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-01": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Fiche d'une nouvelle recrue",
+     "lines": [
+      "ជំរាបសួរ! ខ្ញុំឈ្មោះសុខា",
+      "ខ្ញុំជាខ្មែរ",
+      "រីករាយដែលបានស្គាល់!"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment s'appelle la recrue ?",
+      "opts": [
+       "Sokha",
+       "Dara",
+       "Vanna"
+      ]
+     },
+     {
+      "q": "Quelle est sa nationalité ?",
+      "opts": [
+       "Khmère",
+       "Française",
+       "Chinoise"
+      ]
+     },
+     {
+      "q": "Que dit-elle à la fin ?",
+      "opts": [
+       "Enchantée",
+       "Au revoir",
+       "Pardon"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au poste de garde",
+    "lines": [
+     {
+      "who": "Le garde",
+      "v": "m",
+      "km": "សួស្តី! អ្នកឈ្មោះអ្វី?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ខ្ញុំឈ្មោះស្រីនាង។ អ្នកឈ្មោះអ្វី?"
+     },
+     {
+      "who": "Le garde",
+      "v": "m",
+      "km": "ខ្ញុំឈ្មោះដារ៉ា"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "រីករាយដែលបានស្គាល់!"
+     },
+     {
+      "who": "Le garde",
+      "v": "m",
+      "km": "អរគុណ! ជួបគ្នាពេលក្រោយ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment s'appelle la voyageuse ?",
+      "opts": [
+       "Sreynang",
+       "Sokha",
+       "Dara"
+      ]
+     },
+     {
+      "q": "Et le garde ?",
+      "opts": [
+       "Dara",
+       "Vanna",
+       "Sreynang"
+      ]
+     },
+     {
+      "q": "Que font-ils ?",
+      "opts": [
+       "Ils se présentent",
+       "Ils comptent",
+       "Ils parlent de leur âge"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message reçu",
+     "from": "សុភា",
+     "lines": [
+      "សួស្តី អូន! បងឈ្មោះសុភា",
+      "យាយឈ្មោះខេមរា តាឈ្មោះវិចិត្រ",
+      "ពូឈ្មោះដារ៉ា មីងឈ្មោះចន្ទា"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Qui écrit ?",
+      "opts": [
+       "Une aînée, Sophea",
+       "Une tante",
+       "Le grand-père"
+      ]
+     },
+     {
+      "q": "Comment s'appelle la grand-mère ?",
+      "opts": [
+       "Khemara",
+       "Chanda",
+       "Sophea"
+      ]
+     },
+     {
+      "q": "Qui est Dara ?",
+      "opts": [
+       "L'oncle",
+       "Le grand-père",
+       "Le neveu"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Chez la marchande",
+    "lines": [
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "ក្មួយ! ក្មួយឈ្មោះអ្វី?"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ខ្ញុំឈ្មោះធីបូ"
+     },
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "មីងឈ្មោះចន្ទា"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "រីករាយដែលបានស្គាល់ មីង!"
+     },
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "អរគុណ ក្មួយ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment la marchande appelle-t-elle la recrue ?",
+      "opts": [
+       "Neveu (ក្មួយ)",
+       "Grand frère (បង)",
+       "Grand-père (តា)"
+      ]
+     },
+     {
+      "q": "Comment s'appelle la marchande ?",
+      "opts": [
+       "Chanda",
+       "Sokha",
+       "Sophea"
+      ]
+     },
+     {
+      "q": "Comment la recrue l'appelle-t-elle ?",
+      "opts": [
+       "Tante (មីង)",
+       "Grand-mère (យាយ)",
+       "Petite sœur (អូន)"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Registre des voyageurs du poste",
+     "lines": [
+      "ដារ៉ា មកពីកម្ពុជា",
+      "សុភា មកពីប្រទេសថៃ",
+      "ចន្ទា មកពីប្រទេសជប៉ុន"
+     ]
+    },
+    "qs": [
+     {
+      "q": "D'où vient Dara ?",
+      "opts": [
+       "Du Cambodge",
+       "De Thaïlande",
+       "Du Japon"
+      ]
+     },
+     {
+      "q": "Qui vient de Thaïlande ?",
+      "opts": [
+       "Sophea",
+       "Dara",
+       "Chanda"
+      ]
+     },
+     {
+      "q": "D'où vient Chanda ?",
+      "opts": [
+       "Du Japon",
+       "De France",
+       "Du Vietnam"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Contrôle à la porte",
+    "lines": [
+     {
+      "who": "Le capitaine",
+      "v": "m",
+      "km": "សួស្តី! អ្នកមកពីណា?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ខ្ញុំមកពីប្រទេសវៀតណាម"
+     },
+     {
+      "who": "Le capitaine",
+      "v": "m",
+      "km": "អ្នកជាជនជាតិវៀតណាម មែនទេ?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ទេ ខ្ញុំជាជនជាតិខ្មែរ"
+     },
+     {
+      "who": "Le capitaine",
+      "v": "m",
+      "km": "យល់ហើយ អរគុណ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "D'où arrive la voyageuse ?",
+      "opts": [
+       "Du Vietnam",
+       "Du Cambodge",
+       "De Chine"
+      ]
+     },
+     {
+      "q": "Quelle est sa nationalité ?",
+      "opts": [
+       "Khmère",
+       "Vietnamienne",
+       "Thaïe"
+      ]
+     },
+     {
+      "q": "Que vérifie le capitaine ?",
+      "opts": [
+       "Sa nationalité",
+       "Son âge",
+       "Son nom"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Annonce de l'érudit",
+     "lines": [
+      "ខ្ញុំចេះភាសាខ្មែរ និងភាសាបារាំង",
+      "ខ្ញុំចេះភាសាចិនបន្តិចបន្តួច",
+      "ខ្ញុំមិនចេះភាសាជប៉ុនទេ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quelles langues l'érudit parle-t-il bien ?",
+      "opts": [
+       "Le khmer et le français",
+       "Le chinois et le japonais",
+       "L'anglais"
+      ]
+     },
+     {
+      "q": "Et le chinois ?",
+      "opts": [
+       "Un petit peu",
+       "Beaucoup",
+       "Pas du tout"
+      ]
+     },
+     {
+      "q": "Quelle langue ne parle-t-il pas ?",
+      "opts": [
+       "Le japonais",
+       "Le khmer",
+       "Le français"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À la bibliothèque",
+    "lines": [
+     {
+      "who": "L'érudit",
+      "v": "m",
+      "km": "អ្នកចេះនិយាយភាសាអង់គ្លេសទេ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ចាស ចេះបន្តិចបន្តួច"
+     },
+     {
+      "who": "L'érudit",
+      "v": "m",
+      "km": "ភាសាថៃ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ទេ មិនចេះទេ។ ខ្ញុំចេះភាសាខ្មែរច្រើន"
+     },
+     {
+      "who": "L'érudit",
+      "v": "m",
+      "km": "យល់ហើយ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Parle-t-elle anglais ?",
+      "opts": [
+       "Un petit peu",
+       "Couramment",
+       "Pas du tout"
+      ]
+     },
+     {
+      "q": "Et le thaï ?",
+      "opts": [
+       "Non",
+       "Oui, un peu",
+       "Beaucoup"
+      ]
+     },
+     {
+      "q": "Quelle langue parle-t-elle beaucoup ?",
+      "opts": [
+       "Le khmer",
+       "L'anglais",
+       "Le thaï"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Tableau d'honneur des vétérans",
+     "lines": [
+      "តា វិចិត្រ៖ ចិតសិបឆ្នាំ",
+      "ពូ សុវណ្ណ៖ ហាសិបឆ្នាំ",
+      "បង មករា៖ សាមសិបឆ្នាំ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quel âge a le grand-père Vichet ?",
+      "opts": [
+       "70 ans",
+       "17 ans",
+       "60 ans"
+      ]
+     },
+     {
+      "q": "Qui a 50 ans ?",
+      "opts": [
+       "L'oncle Sovann",
+       "Le grand-père Vichet",
+       "Makara"
+      ]
+     },
+     {
+      "q": "Quel âge a Makara ?",
+      "opts": [
+       "30 ans",
+       "13 ans",
+       "40 ans"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le vieux vétéran",
+    "lines": [
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "តា! តាអាយុប៉ុន្មានឆ្នាំ?"
+     },
+     {
+      "who": "Le vétéran",
+      "v": "m",
+      "km": "តាអាយុប៉ែតសិបឆ្នាំ!"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ប៉ែតសិបឆ្នាំ? ច្រើន!"
+     },
+     {
+      "who": "Le vétéran",
+      "v": "m",
+      "km": "ក្មួយអាយុប៉ុន្មានឆ្នាំ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ខ្ញុំអាយុម្ភៃឆ្នាំ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel âge a le vétéran ?",
+      "opts": [
+       "80 ans",
+       "18 ans",
+       "70 ans"
+      ]
+     },
+     {
+      "q": "Que pense la recrue de son âge ?",
+      "opts": [
+       "C'est beaucoup !",
+       "C'est jeune",
+       "Elle ne comprend pas"
+      ]
+     },
+     {
+      "q": "Quel âge a la recrue ?",
+      "opts": [
+       "20 ans",
+       "12 ans",
+       "30 ans"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-02": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Lettre d'un montagnard",
+     "from": "ដារ៉ា",
+     "lines": [
+      "ខ្ញុំរស់នៅភូមិ ឆ្ងាយពីទីក្រុង",
+      "បងស្រីខ្ញុំរស់នៅទីក្រុង",
+      "ផ្ទះគាត់ជាផ្ទះល្វែង"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Où habite celui qui écrit ?",
+      "opts": [
+       "Dans un village, loin de la ville",
+       "En ville",
+       "Près de la ville"
+      ]
+     },
+     {
+      "q": "Où habite sa grande sœur ?",
+      "opts": [
+       "En ville",
+       "Au village",
+       "À la campagne"
+      ]
+     },
+     {
+      "q": "Quel genre de maison a-t-elle ?",
+      "opts": [
+       "Un compartiment",
+       "Une grande ferme",
+       "Une tente"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Sur la route du village",
+    "lines": [
+     {
+      "who": "Le montagnard",
+      "v": "m",
+      "km": "អ្នករស់នៅឯណា?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ខ្ញុំរស់នៅទីក្រុង"
+     },
+     {
+      "who": "Le montagnard",
+      "v": "m",
+      "km": "ផ្ទះអ្នកនៅឆ្ងាយទេ?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ទេ ផ្ទះខ្ញុំនៅជិត។ អ្នករស់នៅឯណា?"
+     },
+     {
+      "who": "Le montagnard",
+      "v": "m",
+      "km": "ខ្ញុំរស់នៅជនបទ ឆ្ងាយ ឆ្ងាយ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où vit la voyageuse ?",
+      "opts": [
+       "En ville",
+       "À la campagne",
+       "Dans un village"
+      ]
+     },
+     {
+      "q": "Sa maison est-elle loin ?",
+      "opts": [
+       "Non, elle est près",
+       "Oui, très loin",
+       "Elle n'a pas de maison"
+      ]
+     },
+     {
+      "q": "Et le montagnard ?",
+      "opts": [
+       "À la campagne, très loin",
+       "En ville",
+       "Juste à côté"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Arbre généalogique accroché à l'auberge",
+     "lines": [
+      "នេះគ្រួសារខ្ញុំ",
+      "ខ្ញុំមានកូនពីរនាក់៖ កូនប្រុសមួយ កូនស្រីមួយ",
+      "ឪពុកម្ដាយខ្ញុំមានចៅបួននាក់"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien d'enfants a la personne ?",
+      "opts": [
+       "2",
+       "4",
+       "1"
+      ]
+     },
+     {
+      "q": "Lesquels ?",
+      "opts": [
+       "Un fils et une fille",
+       "Deux fils",
+       "Deux filles"
+      ]
+     },
+     {
+      "q": "Combien de petits-enfants ont ses parents ?",
+      "opts": [
+       "4",
+       "2",
+       "3"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au coin du feu",
+    "lines": [
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "អ្នកមានបងប្អូនប៉ុន្មាននាក់?"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "ខ្ញុំមានបងប្អូនពីរនាក់"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "អ្នកមានកូនទេ?"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "បាទ មានកូនស្រីមួយ"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "ខ្ញុំមានកូនប្រុសបីនាក់!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Combien de frères et sœurs a l'homme ?",
+      "opts": [
+       "2",
+       "3",
+       "1"
+      ]
+     },
+     {
+      "q": "A-t-il des enfants ?",
+      "opts": [
+       "Une fille",
+       "Un fils",
+       "Non"
+      ]
+     },
+     {
+      "q": "Combien de fils a la femme ?",
+      "opts": [
+       "3",
+       "2",
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Avis affiché sur la place",
+     "lines": [
+      "ដារ៉ា រៀបការហើយ",
+      "ប្រពន្ធគាត់ឈ្មោះសុខា",
+      "បងប្រុសគាត់នៅលីវ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Dara est-il marié ?",
+      "opts": [
+       "Oui",
+       "Non, célibataire",
+       "Il est divorcé"
+      ]
+     },
+     {
+      "q": "Comment s'appelle sa femme ?",
+      "opts": [
+       "Sokha",
+       "Chanda",
+       "Sophea"
+      ]
+     },
+     {
+      "q": "Et son grand frère ?",
+      "opts": [
+       "Il est célibataire",
+       "Il est marié",
+       "Il est divorcé"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À la fête du village",
+    "lines": [
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "អ្នករៀបការហើយឬនៅ?"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "នៅទេ ខ្ញុំនៅលីវ។ អ្នករៀបការហើយឬនៅ?"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "ខ្ញុំរៀបការហើយ។ ប្ដីខ្ញុំជាទាហាន"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "អ្នកមានកូនទេ?"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "មាន កូនប្រុសពីរនាក់"
+     }
+    ],
+    "qs": [
+     {
+      "q": "L'homme est-il marié ?",
+      "opts": [
+       "Non, il est célibataire",
+       "Oui",
+       "Il est divorcé"
+      ]
+     },
+     {
+      "q": "Que fait le mari de la femme ?",
+      "opts": [
+       "Il est soldat",
+       "Il est médecin",
+       "Il est cuisinier"
+      ]
+     },
+     {
+      "q": "Combien d'enfants a-t-elle ?",
+      "opts": [
+       "Deux fils",
+       "Une fille",
+       "Aucun"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Les habitants de Thelsamar",
+     "lines": [
+      "ដារ៉ាជាកសិករ",
+      "សុខាជាគ្រូពេទ្យ",
+      "វណ្ណាជាចុងភៅ",
+      "ចន្ទាជាអ្នកលក់"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Qui soigne les blessés ?",
+      "opts": [
+       "Sokha",
+       "Dara",
+       "Chanda"
+      ]
+     },
+     {
+      "q": "Que fait Vanna ?",
+      "opts": [
+       "Il est cuisinier",
+       "Il est vendeur",
+       "Il est soldat"
+      ]
+     },
+     {
+      "q": "Qui travaille aux champs ?",
+      "opts": [
+       "Dara",
+       "Vanna",
+       "Sokha"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le sergent recrute",
+    "lines": [
+     {
+      "who": "Le sergent",
+      "v": "m",
+      "km": "អ្នកធ្វើការអ្វី?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "ខ្ញុំជានិស្សិត។ អ្នកធ្វើការអ្វី?"
+     },
+     {
+      "who": "Le sergent",
+      "v": "m",
+      "km": "ខ្ញុំជាទាហាន។ ឪពុកអ្នកធ្វើការអ្វី?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "ឪពុកខ្ញុំជាប៉ូលិស ម្ដាយខ្ញុំជាគ្រូបង្រៀន"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que fait la jeune femme ?",
+      "opts": [
+       "Elle est étudiante",
+       "Elle est soldat",
+       "Elle est enseignante"
+      ]
+     },
+     {
+      "q": "Et son père ?",
+      "opts": [
+       "Il est policier",
+       "Il est agriculteur",
+       "Il est médecin"
+      ]
+     },
+     {
+      "q": "Et sa mère ?",
+      "opts": [
+       "Elle est enseignante",
+       "Elle est vendeuse",
+       "Elle est cuisinière"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message du barde",
+     "lines": [
+      "ខ្ញុំចូលចិត្តច្រៀង និងរាំ",
+      "ខ្ញុំចូលចិត្តអានសៀវភៅ",
+      "ខ្ញុំស្អប់លេងបាល់ទាត់"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Qu'aime le barde ?",
+      "opts": [
+       "Chanter et danser",
+       "Nager",
+       "Regarder des films"
+      ]
+     },
+     {
+      "q": "Qu'aime-t-il aussi ?",
+      "opts": [
+       "Lire des livres",
+       "Jouer aux jeux",
+       "Écouter de la musique"
+      ]
+     },
+     {
+      "q": "Que déteste-t-il ?",
+      "opts": [
+       "Le football",
+       "La lecture",
+       "La danse"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À la taverne",
+    "lines": [
+     {
+      "who": "Le barde",
+      "v": "m",
+      "km": "អ្នកចូលចិត្តធ្វើអ្វី?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ខ្ញុំចូលចិត្តហែលទឹក និងស្ដាប់តន្ត្រី"
+     },
+     {
+      "who": "Le barde",
+      "v": "m",
+      "km": "អ្នកចូលចិត្តលេងហ្គេមទេ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ទេ ខ្ញុំស្អប់លេងហ្គេម"
+     },
+     {
+      "who": "Le barde",
+      "v": "m",
+      "km": "ខ្ញុំចូលចិត្តលេងហ្គេមច្រើន!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'aime faire la recrue ?",
+      "opts": [
+       "Nager et écouter de la musique",
+       "Danser et chanter",
+       "Jouer aux jeux"
+      ]
+     },
+     {
+      "q": "Aime-t-elle les jeux ?",
+      "opts": [
+       "Non, elle déteste ça",
+       "Oui, beaucoup",
+       "Un petit peu"
+      ]
+     },
+     {
+      "q": "Et le barde ?",
+      "opts": [
+       "Il adore les jeux",
+       "Il déteste les jeux",
+       "Il aime nager"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-03": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Liste de courses",
+     "from": "ម្ដាយ",
+     "lines": [
+      "ទិញសាច់មាន់មួយគីឡូ",
+      "ទិញត្រីកន្លះគីឡូ",
+      "ទិញពងមាន់ដប់គ្រាប់",
+      "អត់ទិញស្រាបៀរទេ!"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien de poulet faut-il acheter ?",
+      "opts": [
+       "1 kilo",
+       "Un demi-kilo",
+       "10 kilos"
+      ]
+     },
+     {
+      "q": "Combien d'œufs ?",
+      "opts": [
+       "10",
+       "2",
+       "5"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qu'il ne faut pas acheter ?",
+      "opts": [
+       "De la bière",
+       "Du poisson",
+       "Des œufs"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À l'étal de la ferme",
+    "lines": [
+     {
+      "who": "La vendeuse",
+      "v": "f",
+      "km": "ចង់ទិញអ្វី?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំចង់ទិញបន្លែ និងត្រី"
+     },
+     {
+      "who": "La vendeuse",
+      "v": "f",
+      "km": "ត្រីមួយគីឡូ?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ទេ កន្លះគីឡូ"
+     },
+     {
+      "who": "La vendeuse",
+      "v": "f",
+      "km": "បន្លែអ្វី?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ម្ទេស និងបន្លែបន្តិចបន្តួច"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que veut acheter le client ?",
+      "opts": [
+       "Des légumes et du poisson",
+       "De la viande",
+       "Des fruits"
+      ]
+     },
+     {
+      "q": "Quelle quantité de poisson ?",
+      "opts": [
+       "Un demi-kilo",
+       "Un kilo",
+       "Deux kilos"
+      ]
+     },
+     {
+      "q": "Que prend-il aussi ?",
+      "opts": [
+       "Du piment et quelques légumes",
+       "Du sucre",
+       "Du riz"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Prix du jour à la ferme",
+     "lines": [
+      "សាច់គោ៖ មួយគីឡូ សែសិបពាន់រៀល",
+      "សាច់ជ្រូក៖ មួយគីឡូ សាមសិបពាន់រៀល",
+      "ពងមាន់៖ ដប់គ្រាប់ ប្រាំពាន់រៀល"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien coûte un kilo de bœuf ?",
+      "opts": [
+       "40 000 riels",
+       "30 000 riels",
+       "4 000 riels"
+      ]
+     },
+     {
+      "q": "Quelle viande est la moins chère ?",
+      "opts": [
+       "Le porc",
+       "Le bœuf",
+       "Le poulet"
+      ]
+     },
+     {
+      "q": "Combien coûtent dix œufs ?",
+      "opts": [
+       "5 000 riels",
+       "500 riels",
+       "50 000 riels"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "On marchande",
+    "lines": [
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "សាច់ជ្រូកមួយគីឡូ ថ្លៃប៉ុន្មាន?"
+     },
+     {
+      "who": "Le boucher",
+      "v": "m",
+      "km": "សាមសិបពាន់រៀល"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ថ្លៃពេក! ម្ភៃប្រាំពាន់បានទេ?"
+     },
+     {
+      "who": "Le boucher",
+      "v": "m",
+      "km": "អត់បានទេ។ ម្ភៃប្រាំបីពាន់"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ចាស យល់ហើយ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel est le premier prix ?",
+      "opts": [
+       "30 000 riels",
+       "25 000 riels",
+       "28 000 riels"
+      ]
+     },
+     {
+      "q": "Que propose la cliente ?",
+      "opts": [
+       "25 000 riels",
+       "20 000 riels",
+       "28 000 riels"
+      ]
+     },
+     {
+      "q": "Quel est le prix final ?",
+      "opts": [
+       "28 000 riels",
+       "25 000 riels",
+       "30 000 riels"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message d'un camarade",
+     "from": "ដារ៉ា",
+     "lines": [
+      "ខ្ញុំឃ្លានណាស់!",
+      "ខ្ញុំចង់ញ៉ាំបាយសាច់មាន់",
+      "ខ្ញុំស្រេកទឹក ខ្ញុំចង់ផឹកទឹកក្រូច"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment va le camarade ?",
+      "opts": [
+       "Il a très faim",
+       "Il est rassasié",
+       "Il est malade"
+      ]
+     },
+     {
+      "q": "Que veut-il manger ?",
+      "opts": [
+       "Du riz au poulet",
+       "Du pain",
+       "Du poisson"
+      ]
+     },
+     {
+      "q": "Que veut-il boire ?",
+      "opts": [
+       "Du jus d'orange",
+       "De la bière",
+       "Du café"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Avant la patrouille",
+    "lines": [
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ខ្ញុំឃ្លានហើយ!"
+     },
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "ញ៉ាំនំបុ័ងទេ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ទេ ខ្ញុំចង់ញ៉ាំបាយ"
+     },
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "ខ្ញុំឆ្អែតហើយ។ ខ្ញុំញ៉ាំអាហារថ្ងៃត្រង់ហើយ"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ហើយខ្ញុំស្រេកទឹក!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que propose l'amie ?",
+      "opts": [
+       "Du pain",
+       "Du riz",
+       "Du poulet"
+      ]
+     },
+     {
+      "q": "Pourquoi n'a-t-elle pas faim ?",
+      "opts": [
+       "Elle a déjà déjeuné",
+       "Elle est malade",
+       "Elle n'aime pas le riz"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qui manque encore à la recrue ?",
+      "opts": [
+       "Elle a soif",
+       "Elle a froid",
+       "Elle est fatiguée"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Le menu de l'auberge",
+     "title": "ម៉ឺនុយ",
+     "lines": [
+      "បាយសាច់ជ្រូក៖ ប្រាំពាន់រៀល",
+      "បាយសាច់មាន់៖ ប្រាំមួយពាន់រៀល",
+      "កាហ្វេទឹកដោះគោ៖ បួនពាន់រៀល",
+      "តែ៖ ពីរពាន់រៀល"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien coûte le riz au poulet ?",
+      "opts": [
+       "6 000 riels",
+       "5 000 riels",
+       "4 000 riels"
+      ]
+     },
+     {
+      "q": "Quelle est la boisson la moins chère ?",
+      "opts": [
+       "Le thé",
+       "Le café au lait",
+       "L'eau"
+      ]
+     },
+     {
+      "q": "Combien coûte le café au lait ?",
+      "opts": [
+       "4 000 riels",
+       "2 000 riels",
+       "6 000 riels"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Une table à l'auberge",
+    "lines": [
+     {
+      "who": "L'aubergiste",
+      "v": "f",
+      "km": "ញ៉ាំអ្វី?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "សុំបាយសាច់មាន់មួយចាន"
+     },
+     {
+      "who": "L'aubergiste",
+      "v": "f",
+      "km": "ផឹកអ្វី?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "សុំកាហ្វេទឹកដោះគោមួយកែវ"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "គិតលុយ!"
+     },
+     {
+      "who": "L'aubergiste",
+      "v": "f",
+      "km": "ដប់ពាន់រៀល"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel plat commande le client ?",
+      "opts": [
+       "Du riz au poulet",
+       "Du riz au porc",
+       "Du poisson"
+      ]
+     },
+     {
+      "q": "Quelle boisson ?",
+      "opts": [
+       "Un café au lait",
+       "Un thé",
+       "Un jus d'orange"
+      ]
+     },
+     {
+      "q": "Combien paie-t-il ?",
+      "opts": [
+       "10 000 riels",
+       "6 000 riels",
+       "4 000 riels"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Mot laissé à la cuisinière",
+     "lines": [
+      "សាច់គោឆ្ងាញ់ណាស់!",
+      "ត្រីហឹរពេក",
+      "កាហ្វេផ្អែមពេក"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Qu'est-ce qui était délicieux ?",
+      "opts": [
+       "Le bœuf",
+       "Le poisson",
+       "Le café"
+      ]
+     },
+     {
+      "q": "Quel est le problème du poisson ?",
+      "opts": [
+       "Trop épicé",
+       "Trop salé",
+       "Trop sucré"
+      ]
+     },
+     {
+      "q": "Et le café ?",
+      "opts": [
+       "Trop sucré",
+       "Trop amer",
+       "Délicieux"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "En cuisine",
+    "lines": [
+     {
+      "who": "La cuisinière",
+      "v": "f",
+      "km": "ម្ហូបឆ្ងាញ់ទេ?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ឆ្ងាញ់! តែជូរបន្តិច"
+     },
+     {
+      "who": "La cuisinière",
+      "v": "f",
+      "km": "ហឹរទេ?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "អត់ហឹរទេ។ ខ្ញុំឆ្អែតហើយ"
+     },
+     {
+      "who": "La cuisinière",
+      "v": "f",
+      "km": "អរគុណ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Le plat est-il bon ?",
+      "opts": [
+       "Oui, mais un peu acide",
+       "Non, trop salé",
+       "Oui, mais trop sucré"
+      ]
+     },
+     {
+      "q": "Est-il épicé ?",
+      "opts": [
+       "Non",
+       "Oui, trop",
+       "Un peu"
+      ]
+     },
+     {
+      "q": "Comment se sent le client ?",
+      "opts": [
+       "Rassasié",
+       "Affamé",
+       "Assoiffé"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-04": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Panneau sur la grand-place",
+     "lines": [
+      "ធនាគារ៖ ទល់មុខសណ្ឋាគារ",
+      "សាលារៀន៖ ក្បែរហាងកាហ្វេ",
+      "មន្ទីរពេទ្យ៖ ខាងក្រោយប៉ុស្តិ៍ប៉ូលិស"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Où est la banque ?",
+      "opts": [
+       "En face de l'hôtel",
+       "À côté du café",
+       "Derrière l'école"
+      ]
+     },
+     {
+      "q": "Où est l'école ?",
+      "opts": [
+       "À côté du café",
+       "En face de la banque",
+       "Derrière l'hôpital"
+      ]
+     },
+     {
+      "q": "Où est l'hôpital ?",
+      "opts": [
+       "Derrière le poste de police",
+       "Devant l'hôtel",
+       "En face du café"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Un voyageur perdu",
+    "lines": [
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "សុំទោស ធនាគារនៅឯណា?"
+     },
+     {
+      "who": "La garde",
+      "v": "f",
+      "km": "ធនាគារនៅទល់មុខផ្សារ"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "ឆ្ងាយពីទីនេះទេ?"
+     },
+     {
+      "who": "La garde",
+      "v": "f",
+      "km": "ទេ ជិត ប្រហែលមួយរយម៉ែត្រ"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "អរគុណច្រើន!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que cherche le voyageur ?",
+      "opts": [
+       "La banque",
+       "Le marché",
+       "L'hôtel"
+      ]
+     },
+     {
+      "q": "Où est-elle ?",
+      "opts": [
+       "En face du marché",
+       "Derrière le marché",
+       "À côté de l'hôpital"
+      ]
+     },
+     {
+      "q": "Est-ce loin ?",
+      "opts": [
+       "Non, environ 100 mètres",
+       "Oui, à un kilomètre",
+       "Oui, très loin"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Indications d'une éclaireuse",
+     "from": "សុភា",
+     "lines": [
+      "ទៅត្រង់ រួចបត់ខាងស្ដាំ",
+      "ឈប់នៅភ្លើងស្តុប",
+      "ផ្ទះខ្ញុំនៅខាងឆ្វេង ក្បែរសាលារៀន"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que faut-il faire d'abord ?",
+      "opts": [
+       "Aller tout droit, puis tourner à droite",
+       "Tourner à gauche",
+       "S'arrêter tout de suite"
+      ]
+     },
+     {
+      "q": "Où faut-il s'arrêter ?",
+      "opts": [
+       "Au feu rouge",
+       "À l'école",
+       "À la banque"
+      ]
+     },
+     {
+      "q": "Où est sa maison ?",
+      "opts": [
+       "À gauche, à côté de l'école",
+       "À droite, en face de l'école",
+       "Derrière le feu"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le chemin du café",
+    "lines": [
+     {
+      "who": "L'éclaireuse",
+      "v": "f",
+      "km": "អ្នករកអ្វី?"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ខ្ញុំរកហាងកាហ្វេ"
+     },
+     {
+      "who": "L'éclaireuse",
+      "v": "f",
+      "km": "ទៅត្រង់ រួចបត់ខាងឆ្វេង"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ខាងឆ្វេង?"
+     },
+     {
+      "who": "L'éclaireuse",
+      "v": "f",
+      "km": "ចាស ហាងកាហ្វេនៅចន្លោះធនាគារ និងសណ្ឋាគារ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que cherche la recrue ?",
+      "opts": [
+       "Un café",
+       "Une banque",
+       "Un hôtel"
+      ]
+     },
+     {
+      "q": "Quel est le chemin ?",
+      "opts": [
+       "Tout droit, puis à gauche",
+       "À droite, puis tout droit",
+       "Tout droit seulement"
+      ]
+     },
+     {
+      "q": "Où est le café ?",
+      "opts": [
+       "Entre la banque et l'hôtel",
+       "En face de la banque",
+       "Derrière l'hôtel"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Tarifs des transports",
+     "lines": [
+      "ទៅផ្សារ ជិះតុកតុក៖ ប្រាំពាន់រៀល",
+      "ទៅសាលារៀន ជិះម៉ូតូ៖ បីពាន់រៀល",
+      "ទៅទីក្រុង ជិះឡានក្រុង៖ ម្ភៃពាន់រៀល"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment va-t-on au marché ?",
+      "opts": [
+       "En tuk-tuk",
+       "En bus",
+       "À moto"
+      ]
+     },
+     {
+      "q": "Quel trajet est le moins cher ?",
+      "opts": [
+       "L'école, à moto",
+       "Le marché, en tuk-tuk",
+       "La ville, en bus"
+      ]
+     },
+     {
+      "q": "Combien coûte le bus pour la ville ?",
+      "opts": [
+       "20 000 riels",
+       "5 000 riels",
+       "3 000 riels"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Un tuk-tuk dans la rue",
+    "lines": [
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "តុកតុក! ទៅមន្ទីរពេទ្យ ប៉ុន្មាន?"
+     },
+     {
+      "who": "Le chauffeur",
+      "v": "m",
+      "km": "ប្រាំមួយពាន់រៀល"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ថ្លៃពេក! ប្រាំពាន់បានទេ?"
+     },
+     {
+      "who": "Le chauffeur",
+      "v": "m",
+      "km": "បាទ បាន"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ឈប់នៅទីនេះ! អរគុណ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où va la cliente ?",
+      "opts": [
+       "À l'hôpital",
+       "Au marché",
+       "À la banque"
+      ]
+     },
+     {
+      "q": "Quel prix acceptent-ils ?",
+      "opts": [
+       "5 000 riels",
+       "6 000 riels",
+       "3 000 riels"
+      ]
+     },
+     {
+      "q": "Que dit-elle à la fin ?",
+      "opts": [
+       "De s'arrêter ici",
+       "D'aller tout droit",
+       "De tourner à droite"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Journal d'une recrue",
+     "lines": [
+      "រាល់ព្រឹក ខ្ញុំដើរទៅសាលារៀន",
+      "ជួនកាល ខ្ញុំជិះកង់",
+      "ខ្ញុំមិនដែលជិះយន្តហោះទេ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment va-t-elle à l'école tous les matins ?",
+      "opts": [
+       "À pied",
+       "À vélo",
+       "En bus"
+      ]
+     },
+     {
+      "q": "Que fait-elle parfois ?",
+      "opts": [
+       "Elle prend son vélo",
+       "Elle prend l'avion",
+       "Elle prend un tuk-tuk"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qu'elle n'a jamais fait ?",
+      "opts": [
+       "Prendre l'avion",
+       "Marcher",
+       "Faire du vélo"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le matin, au travail",
+    "lines": [
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "ជាធម្មតា អ្នកជិះអ្វីទៅធ្វើការ?"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "ជាធម្មតា ខ្ញុំជិះម៉ូតូ"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "ជិះឡានក្រុងទេ?"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "កម្រ។ អ្នកជិះអ្វី?"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "ខ្ញុំដើររាល់ថ្ងៃ ផ្ទះខ្ញុំនៅជិត"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment va-t-elle travailler, d'habitude ?",
+      "opts": [
+       "À moto",
+       "En bus",
+       "À pied"
+      ]
+     },
+     {
+      "q": "Et le bus ?",
+      "opts": [
+       "Rarement",
+       "Tous les jours",
+       "Jamais"
+      ]
+     },
+     {
+      "q": "Et l'homme ?",
+      "opts": [
+       "Il marche tous les jours",
+       "Il prend le bus",
+       "Il prend un tuk-tuk"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Panneau au carrefour",
+     "lines": [
+      "ទៅទីក្រុង៖ ប្រហែលមួយរយគីឡូម៉ែត្រ",
+      "ទៅភូមិ៖ ប្រាំគីឡូម៉ែត្រ",
+      "ទៅផ្សារ៖ ប្រាំពីររយម៉ែត្រ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "À quelle distance est la ville ?",
+      "opts": [
+       "Environ 100 km",
+       "5 km",
+       "700 m"
+      ]
+     },
+     {
+      "q": "Et le village ?",
+      "opts": [
+       "5 km",
+       "100 km",
+       "500 m"
+      ]
+     },
+     {
+      "q": "Quel lieu est le plus proche ?",
+      "opts": [
+       "Le marché",
+       "Le village",
+       "La ville"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Chez le vendeur de montures",
+    "lines": [
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ម៉ូតូនេះ ថ្លៃប៉ុន្មាន?"
+     },
+     {
+      "who": "La vendeuse",
+      "v": "f",
+      "km": "ប្រាំលានរៀល"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ថ្លៃពេក! កង់នេះ ថ្លៃប៉ុន្មាន?"
+     },
+     {
+      "who": "La vendeuse",
+      "v": "f",
+      "km": "កង់ថោក មួយសែនរៀល"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំទិញកង់!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Combien coûte la moto ?",
+      "opts": [
+       "5 millions de riels",
+       "500 000 riels",
+       "50 000 riels"
+      ]
+     },
+     {
+      "q": "Et le vélo ?",
+      "opts": [
+       "100 000 riels",
+       "1 million de riels",
+       "10 000 riels"
+      ]
+     },
+     {
+      "q": "Qu'achète le client ?",
+      "opts": [
+       "Le vélo",
+       "La moto",
+       "Rien"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-05": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message d'une amie",
+     "from": "សុភា",
+     "lines": [
+      "ថ្ងៃនេះ ខ្ញុំស្លៀកខោខ្មៅ",
+      "ខ្ញុំពាក់អាវក្រហម និងមួក",
+      "អ្នកពាក់វ៉ែនតាទេ?"
+     ]
+    },
+    "qs": [
+     {
+      "q": "De quelle couleur est son pantalon ?",
+      "opts": [
+       "Noir",
+       "Rouge",
+       "Bleu"
+      ]
+     },
+     {
+      "q": "Que porte-t-elle en haut ?",
+      "opts": [
+       "Un haut rouge et un chapeau",
+       "Un pull noir",
+       "Des lunettes"
+      ]
+     },
+     {
+      "q": "Que demande-t-elle ?",
+      "opts": [
+       "Si tu portes des lunettes",
+       "Si tu as un chapeau",
+       "Si tu aimes le rouge"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Chez le cordonnier",
+    "lines": [
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "អ្នកចង់បានអ្វី?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំចង់បានស្បែកជើងថ្មី"
+     },
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "សាកមួយនេះ"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "តូចពេក! មានធំទេ?"
+     },
+     {
+      "who": "La marchande",
+      "v": "f",
+      "km": "មាន! មួយនោះធំ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que veut le client ?",
+      "opts": [
+       "Des chaussures neuves",
+       "Un chapeau",
+       "Un pantalon"
+      ]
+     },
+     {
+      "q": "Quel est le problème ?",
+      "opts": [
+       "Elles sont trop petites",
+       "Elles sont trop grandes",
+       "Elles sont vieilles"
+      ]
+     },
+     {
+      "q": "Que propose la marchande ?",
+      "opts": [
+       "Celles-là, plus grandes",
+       "Une autre couleur",
+       "Un chapeau"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Les couleurs des corps de métier",
+     "lines": [
+      "ទាហាន៖ អាវក្រហម",
+      "គ្រូពេទ្យ៖ អាវស",
+      "កសិករ៖ អាវបៃតង"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que portent les soldats ?",
+      "opts": [
+       "Un haut rouge",
+       "Un haut blanc",
+       "Un haut vert"
+      ]
+     },
+     {
+      "q": "Et les médecins ?",
+      "opts": [
+       "Un haut blanc",
+       "Un haut bleu",
+       "Un haut rouge"
+      ]
+     },
+     {
+      "q": "Qui porte du vert ?",
+      "opts": [
+       "Les agriculteurs",
+       "Les soldats",
+       "Les médecins"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À l'atelier du bricoleur",
+    "lines": [
+     {
+      "who": "Le bricoleur",
+      "v": "m",
+      "km": "អ្នកចូលចិត្តពណ៌អ្វី?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ខ្ញុំចូលចិត្តពណ៌ខៀវ"
+     },
+     {
+      "who": "Le bricoleur",
+      "v": "m",
+      "km": "អាវខៀវនេះ ស្អាតទេ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ស្អាត! តែខ្ញុំស្អប់ពណ៌លឿង"
+     },
+     {
+      "who": "Le bricoleur",
+      "v": "m",
+      "km": "ខ្ញុំចូលចិត្តពណ៌ប្រផេះ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quelle couleur aime la recrue ?",
+      "opts": [
+       "Le bleu",
+       "Le jaune",
+       "Le gris"
+      ]
+     },
+     {
+      "q": "Quelle couleur déteste-t-elle ?",
+      "opts": [
+       "Le jaune",
+       "Le bleu",
+       "Le rouge"
+      ]
+     },
+     {
+      "q": "Et le bricoleur ?",
+      "opts": [
+       "Il aime le gris",
+       "Il aime le jaune",
+       "Il déteste le bleu"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Étiquettes de la boutique",
+     "lines": [
+      "អាវរងារនេះ៖ ថ្មី ម្ភៃពាន់រៀល",
+      "អាវរងារនោះ៖ ចាស់ ប្រាំពាន់រៀល",
+      "ឆ័ត្រ៖ បីពាន់រៀល"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien coûte le pull neuf ?",
+      "opts": [
+       "20 000 riels",
+       "5 000 riels",
+       "3 000 riels"
+      ]
+     },
+     {
+      "q": "Et le vieux pull ?",
+      "opts": [
+       "5 000 riels",
+       "20 000 riels",
+       "2 000 riels"
+      ]
+     },
+     {
+      "q": "Combien coûte le parapluie ?",
+      "opts": [
+       "3 000 riels",
+       "30 000 riels",
+       "5 000 riels"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Celui-ci ou celui-là ?",
+    "lines": [
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "មួយនេះថ្មីទេ?"
+     },
+     {
+      "who": "Le vendeur",
+      "v": "m",
+      "km": "បាទ មួយនេះថ្មី មួយនោះចាស់"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "មួយនេះ ថ្លៃប៉ុន្មាន?"
+     },
+     {
+      "who": "Le vendeur",
+      "v": "m",
+      "km": "ដប់ពាន់រៀល"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ខ្ញុំចង់បានមួយនេះ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quelle est la différence ?",
+      "opts": [
+       "L'un est neuf, l'autre vieux",
+       "L'un est grand, l'autre petit",
+       "L'un est rouge, l'autre noir"
+      ]
+     },
+     {
+      "q": "Combien coûte celui-ci ?",
+      "opts": [
+       "10 000 riels",
+       "1 000 riels",
+       "100 000 riels"
+      ]
+     },
+     {
+      "q": "Que choisit la cliente ?",
+      "opts": [
+       "Celui-ci, le neuf",
+       "Celui-là, le vieux",
+       "Aucun"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Le temps qu'il fera, selon l'explorateur",
+     "lines": [
+      "ថ្ងៃនេះ ក្ដៅ",
+      "ស្អែក នឹងភ្លៀង",
+      "នៅភ្នំ ត្រជាក់ ព្រិលធ្លាក់"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quel temps fait-il aujourd'hui ?",
+      "opts": [
+       "Chaud",
+       "Froid",
+       "Pluvieux"
+      ]
+     },
+     {
+      "q": "Et demain ?",
+      "opts": [
+       "Il pleuvra",
+       "Il fera chaud",
+       "Il neigera"
+      ]
+     },
+     {
+      "q": "Et à la montagne ?",
+      "opts": [
+       "Il fait froid et il neige",
+       "Il fait chaud",
+       "Il y a du vent"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au pied de la montagne",
+    "lines": [
+     {
+      "who": "L'explorateur",
+      "v": "m",
+      "km": "ថ្ងៃនេះ ក្ដៅទេ?"
+     },
+     {
+      "who": "La montagnarde",
+      "v": "f",
+      "km": "ទេ ត្រជាក់ ហើយមានខ្យល់"
+     },
+     {
+      "who": "L'explorateur",
+      "v": "m",
+      "km": "ស្អែក?"
+     },
+     {
+      "who": "La montagnarde",
+      "v": "f",
+      "km": "ស្អែក នឹងមានព្រិល។ ពាក់អាវរងារ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel temps fait-il aujourd'hui ?",
+      "opts": [
+       "Froid, avec du vent",
+       "Chaud",
+       "Il pleut"
+      ]
+     },
+     {
+      "q": "Et demain ?",
+      "opts": [
+       "Il neigera",
+       "Il fera beau",
+       "Il pleuvra"
+      ]
+     },
+     {
+      "q": "Quel conseil donne-t-elle ?",
+      "opts": [
+       "Mettre un pull",
+       "Prendre un parapluie",
+       "Mettre un chapeau"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Carte postale de la côte",
+     "lines": [
+      "រដូវនេះ ជារដូវវស្សា",
+      "ភ្លៀងរាល់ថ្ងៃ!",
+      "ខ្ញុំមានឆ័ត្រពណ៌ខៀវ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quelle saison est-ce ?",
+      "opts": [
+       "La saison des pluies",
+       "La saison sèche",
+       "La saison fraîche"
+      ]
+     },
+     {
+      "q": "Il pleut souvent ?",
+      "opts": [
+       "Tous les jours",
+       "Rarement",
+       "Jamais"
+      ]
+     },
+     {
+      "q": "Quel parapluie a-t-elle ?",
+      "opts": [
+       "Un parapluie bleu",
+       "Un parapluie rouge",
+       "Elle n'en a pas"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Sur le ponton",
+    "lines": [
+     {
+      "who": "Le baron",
+      "v": "m",
+      "km": "អ្នកចូលចិត្តរដូវអ្វី?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ខ្ញុំចូលចិត្តរដូវរងា ព្រោះត្រជាក់"
+     },
+     {
+      "who": "Le baron",
+      "v": "m",
+      "km": "ខ្ញុំស្អប់រដូវវស្សា ព្រោះភ្លៀងច្រើន"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "រដូវប្រាំង?"
+     },
+     {
+      "who": "Le baron",
+      "v": "m",
+      "km": "ក្ដៅពេក!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quelle saison préfère la voyageuse ?",
+      "opts": [
+       "La saison fraîche",
+       "La saison des pluies",
+       "La saison sèche"
+      ]
+     },
+     {
+      "q": "Pourquoi le baron déteste-t-il la saison des pluies ?",
+      "opts": [
+       "Il pleut trop",
+       "Il fait trop chaud",
+       "Il fait trop froid"
+      ]
+     },
+     {
+      "q": "Que pense-t-il de la saison sèche ?",
+      "opts": [
+       "Trop chaude",
+       "Parfaite",
+       "Trop froide"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-06": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Horaires de la garde d'Astranaar",
+     "lines": [
+      "ព្រឹក៖ ម៉ោងប្រាំមួយ – ម៉ោងដប់ពីរ",
+      "រសៀល៖ ម៉ោងដប់ពីរ – ម៉ោងប្រាំមួយ",
+      "យប់៖ ម៉ោងប្រាំមួយ – ម៉ោងប្រាំមួយព្រឹក"
+     ]
+    },
+    "qs": [
+     {
+      "q": "À quelle heure commence la garde du matin ?",
+      "opts": [
+       "6 h",
+       "12 h",
+       "8 h"
+      ]
+     },
+     {
+      "q": "Quand finit la garde de l'après-midi ?",
+      "opts": [
+       "18 h",
+       "12 h",
+       "20 h"
+      ]
+     },
+     {
+      "q": "Quelle garde est la plus longue ?",
+      "opts": [
+       "Celle de la nuit",
+       "Celle du matin",
+       "Celle de l'après-midi"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "En retard !",
+    "lines": [
+     {
+      "who": "La sentinelle",
+      "v": "f",
+      "km": "ឥឡូវ ម៉ោងប៉ុន្មាន?"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ម៉ោងប្រាំពីរ ដប់នាទី"
+     },
+     {
+      "who": "La sentinelle",
+      "v": "f",
+      "km": "អ្នកយឺតហើយ!"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "សុំទោស! ខ្ញុំទើបតែក្រោក"
+     },
+     {
+      "who": "La sentinelle",
+      "v": "f",
+      "km": "ស្អែក មកដល់ទាន់ពេល!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quelle heure est-il ?",
+      "opts": [
+       "7 h 10",
+       "10 h 07",
+       "7 h"
+      ]
+     },
+     {
+      "q": "Pourquoi la recrue est-elle en retard ?",
+      "opts": [
+       "Elle vient de se lever",
+       "Elle a raté le bus",
+       "Elle était malade"
+      ]
+     },
+     {
+      "q": "Que demande la sentinelle ?",
+      "opts": [
+       "D'être à l'heure demain",
+       "De partir",
+       "De dormir"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Le journal de la prêtresse",
+     "lines": [
+      "ខ្ញុំក្រោកម៉ោងប្រាំព្រឹក",
+      "ខ្ញុំងូតទឹក រួចអានសៀវភៅ",
+      "ល្ងាច ខ្ញុំចម្អិន ហើយគេងម៉ោងប្រាំបួនយប់"
+     ]
+    },
+    "qs": [
+     {
+      "q": "À quelle heure se lève-t-elle ?",
+      "opts": [
+       "5 h",
+       "9 h",
+       "7 h"
+      ]
+     },
+     {
+      "q": "Que fait-elle après sa douche ?",
+      "opts": [
+       "Elle lit",
+       "Elle cuisine",
+       "Elle dort"
+      ]
+     },
+     {
+      "q": "À quelle heure se couche-t-elle ?",
+      "opts": [
+       "21 h",
+       "19 h",
+       "23 h"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "La journée d'un garde",
+    "lines": [
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "អ្នកក្រោកម៉ោងប៉ុន្មាន?"
+     },
+     {
+      "who": "Le garde",
+      "v": "m",
+      "km": "ម៉ោងប្រាំមួយ។ ខ្ញុំធ្វើការព្រឹក រសៀល និងល្ងាច"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "យប់ អ្នកធ្វើអ្វី?"
+     },
+     {
+      "who": "Le garde",
+      "v": "m",
+      "km": "ខ្ញុំមើលទូរទស្សន៍ រួចគេង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "À quelle heure se lève le garde ?",
+      "opts": [
+       "6 h",
+       "8 h",
+       "5 h"
+      ]
+     },
+     {
+      "q": "Quand travaille-t-il ?",
+      "opts": [
+       "Du matin au soir",
+       "La nuit",
+       "L'après-midi seulement"
+      ]
+     },
+     {
+      "q": "Que fait-il le soir ?",
+      "opts": [
+       "Il regarde la télévision puis dort",
+       "Il cuisine",
+       "Il écrit des lettres"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message d'une amie",
+     "from": "សុភា",
+     "lines": [
+      "ខ្ញុំកំពុងរង់ចាំអ្នកនៅហាងកាហ្វេ",
+      "អ្នកមកដល់ហើយឬនៅ?",
+      "ខ្ញុំកំពុងអានសំបុត្ររបស់អ្នក"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que fait l'amie en ce moment ?",
+      "opts": [
+       "Elle attend au café",
+       "Elle dort",
+       "Elle cuisine"
+      ]
+     },
+     {
+      "q": "Que demande-t-elle ?",
+      "opts": [
+       "Si tu es déjà arrivé",
+       "Si tu as faim",
+       "Quelle heure il est"
+      ]
+     },
+     {
+      "q": "Que lit-elle ?",
+      "opts": [
+       "Ta lettre",
+       "Un livre",
+       "Le menu"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au téléphone",
+    "lines": [
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "អ្នកកំពុងធ្វើអ្វី?"
+     },
+     {
+      "who": "La sœur",
+      "v": "f",
+      "km": "ខ្ញុំកំពុងចម្អិន"
+     },
+     {
+      "who": "La recrue",
+      "v": "m",
+      "km": "ម្ដាយ?"
+     },
+     {
+      "who": "La sœur",
+      "v": "f",
+      "km": "ម្ដាយកំពុងងូតទឹក។ ឪពុកទើបតែមកដល់"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que fait la sœur ?",
+      "opts": [
+       "Elle cuisine",
+       "Elle dort",
+       "Elle lit"
+      ]
+     },
+     {
+      "q": "Et la mère ?",
+      "opts": [
+       "Elle se douche",
+       "Elle travaille",
+       "Elle regarde la télé"
+      ]
+     },
+     {
+      "q": "Et le père ?",
+      "opts": [
+       "Il vient d'arriver",
+       "Il est en retard",
+       "Il dort"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Une invitation",
+     "from": "ដារ៉ា",
+     "lines": [
+      "ល្ងាចនេះ អ្នកទំនេរទេ?",
+      "ខ្ញុំអញ្ជើញអ្នកទៅមើលកុនជាមួយខ្ញុំ",
+      "ម៉ោងប្រាំពីរ នៅខាងមុខសាលារៀន"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que demande le message ?",
+      "opts": [
+       "Si tu es libre ce soir",
+       "Si tu es malade",
+       "Où tu habites"
+      ]
+     },
+     {
+      "q": "À quoi est-on invité ?",
+      "opts": [
+       "Au cinéma",
+       "Au restaurant",
+       "À une promenade"
+      ]
+     },
+     {
+      "q": "Rendez-vous où et quand ?",
+      "opts": [
+       "19 h, devant l'école",
+       "17 h, au café",
+       "19 h, derrière l'école"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Tu es libre ce soir ?",
+    "lines": [
+     {
+      "who": "Le jeune homme",
+      "v": "m",
+      "km": "ល្ងាចនេះ អ្នកទំនេរទេ?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "អត់ទេ ខ្ញុំរវល់។ ខ្ញុំធ្វើការ"
+     },
+     {
+      "who": "Le jeune homme",
+      "v": "m",
+      "km": "ស្អែក?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "ស្អែក ខ្ញុំទំនេរ! យើងទៅដើរលេង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Est-elle libre ce soir ?",
+      "opts": [
+       "Non, elle travaille",
+       "Oui",
+       "Elle ne sait pas"
+      ]
+     },
+     {
+      "q": "Et demain ?",
+      "opts": [
+       "Oui, elle est libre",
+       "Non, elle travaille",
+       "Elle est malade"
+      ]
+     },
+     {
+      "q": "Que propose-t-elle ?",
+      "opts": [
+       "D'aller se promener",
+       "D'aller au cinéma",
+       "De cuisiner"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Avis de recherche du bandit",
+     "lines": [
+      "គាត់ខ្ពស់ ហើយស្គម",
+      "គាត់មានសក់ខ្លី ពណ៌ខ្មៅ",
+      "គាត់ពាក់វ៉ែនតា"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment est l'homme recherché ?",
+      "opts": [
+       "Grand et mince",
+       "Petit et gros",
+       "Grand et gros"
+      ]
+     },
+     {
+      "q": "Et ses cheveux ?",
+      "opts": [
+       "Courts et noirs",
+       "Longs et noirs",
+       "Courts et blancs"
+      ]
+     },
+     {
+      "q": "Que porte-t-il ?",
+      "opts": [
+       "Des lunettes",
+       "Un chapeau",
+       "Un haut rouge"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Il est comment ?",
+    "lines": [
+     {
+      "who": "La sentinelle",
+      "v": "f",
+      "km": "បងប្រុសអ្នក មើលទៅយ៉ាងម៉េច?"
+     },
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "គាត់ទាប ហើយធាត់បន្តិច"
+     },
+     {
+      "who": "La sentinelle",
+      "v": "f",
+      "km": "គាត់ចិត្តល្អទេ?"
+     },
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "ចិត្តល្អ តែខ្ជិលណាស់!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment est le grand frère du gobelin ?",
+      "opts": [
+       "Petit et un peu gros",
+       "Grand et mince",
+       "Grand et gros"
+      ]
+     },
+     {
+      "q": "Est-il gentil ?",
+      "opts": [
+       "Oui",
+       "Non",
+       "On ne sait pas"
+      ]
+     },
+     {
+      "q": "Quel est son défaut ?",
+      "opts": [
+       "Il est très paresseux",
+       "Il est souvent en retard",
+       "Il est méchant"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-07": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Maison à louer à Sombre-Comté",
+     "lines": [
+      "ជួលផ្ទះពីរជាន់",
+      "ជាន់ក្រោម៖ ផ្ទះបាយ និងបន្ទប់ទទួលភ្ញៀវ",
+      "ជាន់លើ៖ បន្ទប់គេងបី និងបន្ទប់ទឹកមួយ",
+      "មានសួនច្បារ ខាងក្រោយផ្ទះ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien d'étages a la maison ?",
+      "opts": [
+       "2",
+       "3",
+       "1"
+      ]
+     },
+     {
+      "q": "Qu'y a-t-il à l'étage ?",
+      "opts": [
+       "Trois chambres et une salle de bains",
+       "La cuisine et le salon",
+       "Un jardin"
+      ]
+     },
+     {
+      "q": "Où est le jardin ?",
+      "opts": [
+       "Derrière la maison",
+       "Devant la maison",
+       "À l'étage"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "La visite",
+    "lines": [
+     {
+      "who": "La propriétaire",
+      "v": "f",
+      "km": "នេះ បន្ទប់ទទួលភ្ញៀវ"
+     },
+     {
+      "who": "Le locataire",
+      "v": "m",
+      "km": "ផ្ទះបាយនៅឯណា?"
+     },
+     {
+      "who": "La propriétaire",
+      "v": "f",
+      "km": "ផ្ទះបាយនៅខាងក្រោយ ក្បែរបន្ទប់ទឹក"
+     },
+     {
+      "who": "Le locataire",
+      "v": "m",
+      "km": "បន្ទប់គេងនៅជាន់លើទេ?"
+     },
+     {
+      "who": "La propriétaire",
+      "v": "f",
+      "km": "ចាស មានបន្ទប់គេងពីរ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que montre d'abord la propriétaire ?",
+      "opts": [
+       "Le salon",
+       "La cuisine",
+       "La chambre"
+      ]
+     },
+     {
+      "q": "Où est la cuisine ?",
+      "opts": [
+       "Derrière, à côté de la salle de bains",
+       "À l'étage",
+       "Devant la maison"
+      ]
+     },
+     {
+      "q": "Combien de chambres à l'étage ?",
+      "opts": [
+       "2",
+       "3",
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message de Madame Eva",
+     "from": "អ្នកជិតខាង",
+     "lines": [
+      "ចង្កៀងនៅលើតុ",
+      "កង្ហារនៅក្រោមបង្អួច",
+      "សៀវភៅរបស់អ្នកនៅលើសាឡុង"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Où est la lampe ?",
+      "opts": [
+       "Sur la table",
+       "Sous la table",
+       "Sur le canapé"
+      ]
+     },
+     {
+      "q": "Où est le ventilateur ?",
+      "opts": [
+       "Sous la fenêtre",
+       "Devant la porte",
+       "Sur l'armoire"
+      ]
+     },
+     {
+      "q": "Où est ton livre ?",
+      "opts": [
+       "Sur le canapé",
+       "Sous le lit",
+       "Sur la table"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Où est le canapé ?",
+    "lines": [
+     {
+      "who": "Le déménageur",
+      "v": "m",
+      "km": "សាឡុងនេះ ដាក់នៅឯណា?"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ដាក់នៅទល់មុខទូរទស្សន៍"
+     },
+     {
+      "who": "Le déménageur",
+      "v": "m",
+      "km": "តុ និងកៅអី?"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "នៅផ្ទះបាយ ក្បែរបង្អួច"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où va le canapé ?",
+      "opts": [
+       "En face de la télévision",
+       "Devant la fenêtre",
+       "Dans la chambre"
+      ]
+     },
+     {
+      "q": "Et la table et les chaises ?",
+      "opts": [
+       "Dans la cuisine, près de la fenêtre",
+       "Dans le jardin",
+       "Au salon"
+      ]
+     },
+     {
+      "q": "Qui donne les ordres ?",
+      "opts": [
+       "La cliente",
+       "Le déménageur",
+       "Le voisin"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Lettre d'un ami qui a déménagé",
+     "from": "ដារ៉ា",
+     "lines": [
+      "ខ្ញុំបានរើផ្ទះ សប្ដាហ៍មុន",
+      "ខ្ញុំជួលផ្ទះតូចមួយ ក្បែរផ្សារ",
+      "ខ្ញុំមិនទាន់ទិញគ្រែទេ!"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quand a-t-il déménagé ?",
+      "opts": [
+       "La semaine dernière",
+       "L'année dernière",
+       "Hier"
+      ]
+     },
+     {
+      "q": "Où est sa nouvelle maison ?",
+      "opts": [
+       "Près du marché",
+       "Loin de la ville",
+       "À côté de l'école"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qu'il n'a pas encore ?",
+      "opts": [
+       "Un lit",
+       "Une table",
+       "Une lampe"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Tu as déjà vécu ici ?",
+    "lines": [
+     {
+      "who": "La voisine",
+      "v": "f",
+      "km": "អ្នកធ្លាប់រស់នៅទីនេះទេ?"
+     },
+     {
+      "who": "Le nouveau",
+      "v": "m",
+      "km": "ទេ ខ្ញុំទើបតែមកដល់។ ឆ្នាំមុន ខ្ញុំរស់នៅទីក្រុង"
+     },
+     {
+      "who": "La voisine",
+      "v": "f",
+      "km": "អ្នកបានទិញផ្ទះនេះទេ?"
+     },
+     {
+      "who": "Le nouveau",
+      "v": "m",
+      "km": "ទេ ខ្ញុំជួល"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Le nouveau a-t-il déjà vécu ici ?",
+      "opts": [
+       "Non, il vient d'arriver",
+       "Oui, longtemps",
+       "Oui, l'année dernière"
+      ]
+     },
+     {
+      "q": "Où vivait-il l'année dernière ?",
+      "opts": [
+       "En ville",
+       "À la campagne",
+       "Dans un village"
+      ]
+     },
+     {
+      "q": "A-t-il acheté la maison ?",
+      "opts": [
+       "Non, il la loue",
+       "Oui",
+       "Pas encore, demain"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Règles de l'auberge",
+     "lines": [
+      "ត្រូវដោះស្បែកជើង",
+      "ហាមជក់បារី",
+      "ត្រូវបិទម៉ាស៊ីនត្រជាក់",
+      "យប់ ត្រូវបិទទ្វារ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que faut-il faire en entrant ?",
+      "opts": [
+       "Enlever ses chaussures",
+       "Fermer la fenêtre",
+       "Allumer la lampe"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qui est interdit ?",
+      "opts": [
+       "Fumer",
+       "Manger",
+       "Dormir"
+      ]
+     },
+     {
+      "q": "Que faut-il faire la nuit ?",
+      "opts": [
+       "Fermer la porte",
+       "Ouvrir la fenêtre",
+       "Éteindre le ventilateur"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Le règlement du propriétaire",
+    "lines": [
+     {
+      "who": "Le propriétaire",
+      "v": "m",
+      "km": "នៅទីនេះ ហាមជក់បារី"
+     },
+     {
+      "who": "La locataire",
+      "v": "f",
+      "km": "ចាស ខ្ញុំមិនជក់បារីទេ"
+     },
+     {
+      "who": "Le propriétaire",
+      "v": "m",
+      "km": "ហើយយប់ ត្រូវបិទម៉ាស៊ីនត្រជាក់"
+     },
+     {
+      "who": "La locataire",
+      "v": "f",
+      "km": "បាន! អាចបើកបង្អួចបានទេ?"
+     },
+     {
+      "who": "Le propriétaire",
+      "v": "m",
+      "km": "បាន"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'est-ce qui est interdit ici ?",
+      "opts": [
+       "Fumer",
+       "Ouvrir la fenêtre",
+       "Cuisiner"
+      ]
+     },
+     {
+      "q": "Que faut-il éteindre la nuit ?",
+      "opts": [
+       "La climatisation",
+       "La lampe",
+       "La télévision"
+      ]
+     },
+     {
+      "q": "Peut-elle ouvrir la fenêtre ?",
+      "opts": [
+       "Oui",
+       "Non",
+       "Seulement le soir"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message au plombier",
+     "from": "សុខា",
+     "lines": [
+      "ផ្ទះខ្ញុំមានបញ្ហា",
+      "បន្ទប់ទឹកលេចទឹក",
+      "ហើយទូទឹកកកខូច"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Pourquoi écrit-elle ?",
+      "opts": [
+       "Il y a un problème chez elle",
+       "Elle déménage",
+       "Elle invite le plombier"
+      ]
+     },
+     {
+      "q": "Où est la fuite ?",
+      "opts": [
+       "Dans la salle de bains",
+       "Dans la cuisine",
+       "Dans la chambre"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qui est aussi en panne ?",
+      "opts": [
+       "Le réfrigérateur",
+       "La lampe",
+       "Le ventilateur"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Coupure de courant",
+    "lines": [
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ដាច់ភ្លើងទៀតហើយ!"
+     },
+     {
+      "who": "L'électricien",
+      "v": "m",
+      "km": "ចង្កៀងខូចទេ?"
+     },
+     {
+      "who": "La cliente",
+      "v": "f",
+      "km": "ទេ កង្ហារ និងទូទឹកកកខូច"
+     },
+     {
+      "who": "L'électricien",
+      "v": "m",
+      "km": "ខ្ញុំអាចជួសជុល ស្អែក"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel est le problème ?",
+      "opts": [
+       "Une coupure de courant",
+       "Une fuite d'eau",
+       "Une porte cassée"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qui est en panne ?",
+      "opts": [
+       "Le ventilateur et le réfrigérateur",
+       "La lampe",
+       "La climatisation"
+      ]
+     },
+     {
+      "q": "Quand l'électricien réparera-t-il ?",
+      "opts": [
+       "Demain",
+       "Tout de suite",
+       "La semaine prochaine"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-08": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Fiche du soigneur de la Piste des Mirages",
+     "lines": [
+      "ឈ្មោះ៖ ដារ៉ា",
+      "ឈឺក្បាល និងឈឺខ្នង",
+      "ជើងឆ្វេងឈឺបន្តិច"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Qui est le patient ?",
+      "opts": [
+       "Dara",
+       "Sokha",
+       "Vanna"
+      ]
+     },
+     {
+      "q": "Où a-t-il mal ?",
+      "opts": [
+       "À la tête et au dos",
+       "Au ventre",
+       "Aux dents"
+      ]
+     },
+     {
+      "q": "Et sa jambe gauche ?",
+      "opts": [
+       "Elle lui fait un peu mal",
+       "Elle est cassée",
+       "Elle va bien"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Après la course",
+    "lines": [
+     {
+      "who": "Le soigneur",
+      "v": "m",
+      "km": "អ្នកឈឺត្រង់ណា?"
+     },
+     {
+      "who": "La coureuse",
+      "v": "f",
+      "km": "ខ្ញុំឈឺជង្គង់"
+     },
+     {
+      "who": "Le soigneur",
+      "v": "m",
+      "km": "ឈឺខ្នងទេ?"
+     },
+     {
+      "who": "La coureuse",
+      "v": "f",
+      "km": "ទេ តែខ្ញុំឈឺពោះបន្តិច"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où la coureuse a-t-elle mal d'abord ?",
+      "opts": [
+       "Au genou",
+       "Au dos",
+       "À la tête"
+      ]
+     },
+     {
+      "q": "A-t-elle mal au dos ?",
+      "opts": [
+       "Non",
+       "Oui, beaucoup",
+       "Un peu"
+      ]
+     },
+     {
+      "q": "Où a-t-elle aussi un peu mal ?",
+      "opts": [
+       "Au ventre",
+       "Aux yeux",
+       "Aux oreilles"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message d'un pilote gnome",
+     "from": "ពីហ្សុក",
+     "lines": [
+      "ខ្ញុំមិនស្រួលខ្លួន",
+      "ខ្ញុំក្ដៅខ្លួនបីថ្ងៃហើយ",
+      "ខ្ញុំក្អក ហើយហៀរសំបោរ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment va le pilote ?",
+      "opts": [
+       "Il ne se sent pas bien",
+       "Il va bien",
+       "Il est fâché"
+      ]
+     },
+     {
+      "q": "Depuis quand a-t-il de la fièvre ?",
+      "opts": [
+       "Depuis trois jours",
+       "Depuis hier",
+       "Depuis une semaine"
+      ]
+     },
+     {
+      "q": "Quels autres symptômes a-t-il ?",
+      "opts": [
+       "Il tousse et a le nez qui coule",
+       "Il a mal au dos",
+       "Il a la tête qui tourne"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Je suis malade",
+    "lines": [
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "អ្នកមិនស្រួលខ្លួនទេ?"
+     },
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "ខ្ញុំផ្ដាសាយ ហើយវិលមុខ"
+     },
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "អ្នកឈឺប៉ុន្មានថ្ងៃហើយ?"
+     },
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "ពីរថ្ងៃហើយ។ ខ្ញុំអស់កម្លាំង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'a le gobelin ?",
+      "opts": [
+       "Un rhume et la tête qui tourne",
+       "Mal aux dents",
+       "Mal au genou"
+      ]
+     },
+     {
+      "q": "Depuis combien de temps ?",
+      "opts": [
+       "Deux jours",
+       "Trois jours",
+       "Une semaine"
+      ]
+     },
+     {
+      "q": "Comment se sent-il ?",
+      "opts": [
+       "Épuisé",
+       "Content",
+       "Fâché"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Ordonnance du médecin",
+     "lines": [
+      "ថ្នាំក្រហម៖ លេបមួយគ្រាប់ មួយថ្ងៃបីដង",
+      "ថ្នាំស៖ លេបពីរគ្រាប់ មួយថ្ងៃពីរដង",
+      "សម្រាកបីថ្ងៃ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment prendre le médicament rouge ?",
+      "opts": [
+       "1 comprimé, 3 fois par jour",
+       "2 comprimés, 2 fois par jour",
+       "3 comprimés par jour"
+      ]
+     },
+     {
+      "q": "Et le médicament blanc ?",
+      "opts": [
+       "2 comprimés, 2 fois par jour",
+       "1 comprimé, 3 fois par jour",
+       "1 comprimé par jour"
+      ]
+     },
+     {
+      "q": "Que conseille encore le médecin ?",
+      "opts": [
+       "Se reposer trois jours",
+       "Courir",
+       "Aller chez le dentiste"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Chez le médecin",
+    "lines": [
+     {
+      "who": "Le médecin",
+      "v": "m",
+      "km": "អ្នកឈឺអ្វី?"
+     },
+     {
+      "who": "La patiente",
+      "v": "f",
+      "km": "ខ្ញុំឈឺធ្មេញ"
+     },
+     {
+      "who": "Le médecin",
+      "v": "m",
+      "km": "ទៅពេទ្យធ្មេញ! ខ្ញុំឲ្យថ្នាំ"
+     },
+     {
+      "who": "La patiente",
+      "v": "f",
+      "km": "លេបថ្នាំនេះ មួយថ្ងៃប៉ុន្មានដង?"
+     },
+     {
+      "who": "Le médecin",
+      "v": "m",
+      "km": "មួយថ្ងៃពីរដង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'a la patiente ?",
+      "opts": [
+       "Mal aux dents",
+       "Mal au ventre",
+       "De la fièvre"
+      ]
+     },
+     {
+      "q": "Où le médecin l'envoie-t-il ?",
+      "opts": [
+       "Chez le dentiste",
+       "À la pharmacie",
+       "À l'hôpital"
+      ]
+     },
+     {
+      "q": "Combien de fois prendre le médicament ?",
+      "opts": [
+       "2 fois par jour",
+       "3 fois par jour",
+       "1 fois par jour"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Conseils du chasseur Nesingwary",
+     "lines": [
+      "គួរគេងប្រាំបីម៉ោង",
+      "គួរហាត់ប្រាណរាល់ព្រឹក",
+      "មិនគួរជក់បារីទេ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien d'heures faut-il dormir ?",
+      "opts": [
+       "8 heures",
+       "6 heures",
+       "10 heures"
+      ]
+     },
+     {
+      "q": "Que conseille-t-il chaque matin ?",
+      "opts": [
+       "Faire du sport",
+       "Dormir",
+       "Boire du café"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qu'il ne faut pas faire ?",
+      "opts": [
+       "Fumer",
+       "Courir",
+       "Se reposer"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Les bons conseils",
+    "lines": [
+     {
+      "who": "Le chasseur",
+      "v": "m",
+      "km": "អ្នកអស់កម្លាំងទេ?"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ចាស ខ្ញុំធ្វើការច្រើនពេក"
+     },
+     {
+      "who": "Le chasseur",
+      "v": "m",
+      "km": "អ្នកគួរតែសម្រាក"
+     },
+     {
+      "who": "La recrue",
+      "v": "f",
+      "km": "ត្រូវហើយ។ ខ្ញុំយល់ស្រប"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment va la recrue ?",
+      "opts": [
+       "Elle est épuisée",
+       "Elle est malade",
+       "Elle est fâchée"
+      ]
+     },
+     {
+      "q": "Pourquoi ?",
+      "opts": [
+       "Elle travaille trop",
+       "Elle ne dort pas",
+       "Elle court trop"
+      ]
+     },
+     {
+      "q": "Que conseille le chasseur ?",
+      "opts": [
+       "De se reposer",
+       "De courir",
+       "D'aller chez le médecin"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Lettre d'un brave",
+     "from": "ដារ៉ា",
+     "lines": [
+      "ថ្ងៃនេះ ខ្ញុំសប្បាយចិត្តណាស់",
+      "ខ្ញុំធូរហើយ",
+      "កុំបារម្ភ!"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment se sent le brave ?",
+      "opts": [
+       "Très content",
+       "Triste",
+       "Inquiet"
+      ]
+     },
+     {
+      "q": "Comment va sa santé ?",
+      "opts": [
+       "Ça va mieux",
+       "Il est toujours malade",
+       "Il a de la fièvre"
+      ]
+     },
+     {
+      "q": "Que dit-il à la fin ?",
+      "opts": [
+       "Ne t'inquiète pas",
+       "Viens vite",
+       "Je m'ennuie"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Comment tu te sens ?",
+    "lines": [
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "អ្នកមិនសប្បាយចិត្តទេ?"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "ខ្ញុំស្ត្រេស ព្រោះធ្វើការច្រើន"
+     },
+     {
+      "who": "La femme",
+      "v": "f",
+      "km": "កុំបារម្ភ! ទៅដើរលេងជាមួយខ្ញុំ"
+     },
+     {
+      "who": "L'homme",
+      "v": "m",
+      "km": "អរគុណ! ខ្ញុំធុញនៅផ្ទះ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment se sent l'homme ?",
+      "opts": [
+       "Stressé",
+       "Content",
+       "En forme"
+      ]
+     },
+     {
+      "q": "Pourquoi ?",
+      "opts": [
+       "Il travaille beaucoup",
+       "Il est malade",
+       "Il est seul"
+      ]
+     },
+     {
+      "q": "Que propose la femme ?",
+      "opts": [
+       "D'aller se promener",
+       "D'aller chez le médecin",
+       "De dormir"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-09": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Tarifs de la maison d'hôtes du port",
+     "lines": [
+      "បន្ទប់គ្រែមួយ៖ មួយយប់ ដប់ប្រាំដុល្លារ",
+      "បន្ទប់គ្រែពីរ៖ មួយយប់ ម្ភៃប្រាំដុល្លារ",
+      "រួមទាំងអាហារពេលព្រឹក",
+      "មានចំណតឡាន"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien coûte une chambre à un lit ?",
+      "opts": [
+       "15 dollars la nuit",
+       "25 dollars la nuit",
+       "5 dollars la nuit"
+      ]
+     },
+     {
+      "q": "Qu'est-ce qui est compris dans le prix ?",
+      "opts": [
+       "Le petit-déjeuner",
+       "Le dîner",
+       "Le bateau"
+      ]
+     },
+     {
+      "q": "Que propose encore la maison ?",
+      "opts": [
+       "Un parking",
+       "Une piscine",
+       "Un guide"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "À la réception",
+    "lines": [
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំចង់កក់បន្ទប់គ្រែពីរ ពីរយប់"
+     },
+     {
+      "who": "L'aubergiste",
+      "v": "f",
+      "km": "សុំទោស បន្ទប់គ្រែពីរពេញហើយ"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "បន្ទប់គ្រែមួយ?"
+     },
+     {
+      "who": "L'aubergiste",
+      "v": "f",
+      "km": "មាន! នេះកូនសោ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que veut réserver le client ?",
+      "opts": [
+       "Une chambre à deux lits, deux nuits",
+       "Une chambre à un lit, une nuit",
+       "Un bateau"
+      ]
+     },
+     {
+      "q": "Quel est le problème ?",
+      "opts": [
+       "C'est complet",
+       "C'est trop cher",
+       "Il n'y a pas de clé"
+      ]
+     },
+     {
+      "q": "Que reçoit-il à la fin ?",
+      "opts": [
+       "La clé d'une chambre à un lit",
+       "Rien",
+       "Un billet"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Horaires au port de Menethil",
+     "lines": [
+      "ទូកទៅកោះ៖ ចេញដំណើរម៉ោងប្រាំបីព្រឹក",
+      "រថភ្លើងទៅទីក្រុង៖ ចេញដំណើរម៉ោងដប់",
+      "សំបុត្រទូក៖ ដប់ដុល្លារ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "À quelle heure part le bateau pour l'île ?",
+      "opts": [
+       "8 h",
+       "10 h",
+       "12 h"
+      ]
+     },
+     {
+      "q": "Où va le train ?",
+      "opts": [
+       "En ville",
+       "Sur l'île",
+       "À la plage"
+      ]
+     },
+     {
+      "q": "Combien coûte le billet de bateau ?",
+      "opts": [
+       "10 dollars",
+       "8 dollars",
+       "20 dollars"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "En route !",
+    "lines": [
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "អ្នកធ្វើដំណើរទៅណា?"
+     },
+     {
+      "who": "Le marin",
+      "v": "m",
+      "km": "ខ្ញុំទៅលេងកោះ ជិះទូក"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "អ្នកមានវ៉ាលីច្រើនទេ?"
+     },
+     {
+      "who": "Le marin",
+      "v": "m",
+      "km": "មានវ៉ាលីមួយ និងសំបុត្រ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où va le marin ?",
+      "opts": [
+       "Sur une île",
+       "En ville",
+       "À la montagne"
+      ]
+     },
+     {
+      "q": "Comment voyage-t-il ?",
+      "opts": [
+       "En bateau",
+       "En train",
+       "En avion"
+      ]
+     },
+     {
+      "q": "Qu'emporte-t-il ?",
+      "opts": [
+       "Une valise et son billet",
+       "Beaucoup de valises",
+       "Rien"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Carnet d'une exploratrice",
+     "lines": [
+      "ទីក្រុងនេះ អ៊ូអរជាងភូមិខ្ញុំ",
+      "ភូមិខ្ញុំ ស្ងាត់ជាង",
+      "ប្រាសាទនេះ ល្បីជាងគេ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Comment est cette ville par rapport à son village ?",
+      "opts": [
+       "Plus animée",
+       "Plus calme",
+       "Pareille"
+      ]
+     },
+     {
+      "q": "Et son village ?",
+      "opts": [
+       "Plus calme",
+       "Plus moderne",
+       "Plus grand"
+      ]
+     },
+     {
+      "q": "Que dit-elle du temple ?",
+      "opts": [
+       "C'est le plus célèbre",
+       "C'est le plus vieux",
+       "Il est fermé"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Plus beau que chez moi ?",
+    "lines": [
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "ទីនេះ ស្អាតជាងទីក្រុងអ្នកទេ?"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ស្អាតដូចគ្នា តែទីនេះស្ងាត់ជាង"
+     },
+     {
+      "who": "Le gobelin",
+      "v": "m",
+      "km": "ខ្ញុំចូលចិត្តទីក្រុងទំនើប"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ខ្ញុំចូលចិត្តធម្មជាតិជាង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Ici est-il plus beau que sa ville ?",
+      "opts": [
+       "Aussi beau, mais plus calme",
+       "Beaucoup plus beau",
+       "Moins beau"
+      ]
+     },
+     {
+      "q": "Qu'aime le gobelin ?",
+      "opts": [
+       "Les villes modernes",
+       "La nature",
+       "Les temples"
+      ]
+     },
+     {
+      "q": "Et la voyageuse ?",
+      "opts": [
+       "Elle préfère la nature",
+       "Elle préfère la ville",
+       "Elle n'aime rien"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message depuis le lac",
+     "from": "សុភា",
+     "lines": [
+      "យើងបោះតង់ ក្បែរបឹង",
+      "ព្រឹកនេះ ខ្ញុំស្ទូចត្រី",
+      "ខ្ញុំថតរូបស្វា និងសត្វស្លាប"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Où campent-ils ?",
+      "opts": [
+       "Près du lac",
+       "Sur la plage",
+       "Dans la forêt"
+      ]
+     },
+     {
+      "q": "Qu'a-t-elle fait ce matin ?",
+      "opts": [
+       "Elle a pêché",
+       "Elle a nagé",
+       "Elle a dormi"
+      ]
+     },
+     {
+      "q": "Qu'a-t-elle photographié ?",
+      "opts": [
+       "Des singes et des oiseaux",
+       "Des crocodiles",
+       "Des fleurs"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au bord du lac",
+    "lines": [
+     {
+      "who": "La pêcheuse",
+      "v": "f",
+      "km": "កុំហែលទឹកនៅទីនេះ!"
+     },
+     {
+      "who": "Le randonneur",
+      "v": "m",
+      "km": "មានអ្វី?"
+     },
+     {
+      "who": "La pêcheuse",
+      "v": "f",
+      "km": "មានក្រពើ!"
+     },
+     {
+      "who": "Le randonneur",
+      "v": "m",
+      "km": "អរគុណ! ខ្ញុំទៅថតរូបទឹកធ្លាក់"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que dit la pêcheuse ?",
+      "opts": [
+       "De ne pas nager ici",
+       "De pêcher",
+       "De camper ici"
+      ]
+     },
+     {
+      "q": "Pourquoi ?",
+      "opts": [
+       "Il y a des crocodiles",
+       "L'eau est froide",
+       "C'est interdit par la loi"
+      ]
+     },
+     {
+      "q": "Que va faire le randonneur ?",
+      "opts": [
+       "Photographier la cascade",
+       "Visiter le temple",
+       "Pêcher"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Carte postale",
+     "lines": [
+      "ជំរាបសួរម្ដាយ!",
+      "ខ្ញុំនៅសមុទ្រ ជាមួយបងប្អូន",
+      "ម្សិលមិញ ខ្ញុំទៅលេងវត្ត",
+      "ខ្ញុំនឹកម្ដាយ! ជួបគ្នាឆាប់ៗ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "À qui écrit-elle ?",
+      "opts": [
+       "À sa mère",
+       "À son ami",
+       "À son père"
+      ]
+     },
+     {
+      "q": "Qu'a-t-elle fait hier ?",
+      "opts": [
+       "Elle a visité une pagode",
+       "Elle a nagé",
+       "Elle a pris le train"
+      ]
+     },
+     {
+      "q": "Comment finit la carte ?",
+      "opts": [
+       "Tu me manques, à bientôt",
+       "Envoie de l'argent",
+       "Je rentre ce soir"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "De retour de vacances",
+    "lines": [
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "ទៅណាមក?"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "ខ្ញុំទើបតែត្រឡប់មកវិញពីកោះ"
+     },
+     {
+      "who": "L'amie",
+      "v": "f",
+      "km": "សប្បាយទេ?"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "សប្បាយណាស់! ខ្ញុំផ្ញើកាតប៉ុស្តាល់ទៅអ្នក"
+     }
+    ],
+    "qs": [
+     {
+      "q": "D'où revient le voyageur ?",
+      "opts": [
+       "D'une île",
+       "De la montagne",
+       "De la ville"
+      ]
+     },
+     {
+      "q": "C'était bien ?",
+      "opts": [
+       "Oui, très",
+       "Non",
+       "Comme ci, comme ça"
+      ]
+     },
+     {
+      "q": "Qu'a-t-il envoyé à son amie ?",
+      "opts": [
+       "Une carte postale",
+       "Une valise",
+       "Une photo de crocodile"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "a1-10": {
+  "q1": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "CV d'une jeune archéologue",
+     "lines": [
+      "ខ្ញុំរៀននៅសាកលវិទ្យាល័យ បួនឆ្នាំ",
+      "មុខវិជ្ជា៖ ប្រវត្តិវិទ្យា",
+      "ខ្ញុំប្រឡងជាប់ ហើយមានសញ្ញាបត្រ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Combien d'années a-t-elle étudié ?",
+      "opts": [
+       "4 ans",
+       "2 ans",
+       "6 ans"
+      ]
+     },
+     {
+      "q": "Quelle matière ?",
+      "opts": [
+       "L'histoire",
+       "Le droit",
+       "La médecine"
+      ]
+     },
+     {
+      "q": "A-t-elle réussi ?",
+      "opts": [
+       "Oui, elle a son diplôme",
+       "Non, elle a échoué",
+       "Elle étudie encore"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Mes années d'université",
+    "lines": [
+     {
+      "who": "L'historien",
+      "v": "m",
+      "km": "អ្នករៀនអ្វី នៅសាកលវិទ្យាល័យ?"
+     },
+     {
+      "who": "L'étudiante",
+      "v": "f",
+      "km": "ខ្ញុំរៀនច្បាប់ ឆ្នាំទីមួយ"
+     },
+     {
+      "who": "L'historien",
+      "v": "m",
+      "km": "ប្រឡងច្រើនទេ?"
+     },
+     {
+      "who": "L'étudiante",
+      "v": "f",
+      "km": "ច្រើន! ខ្ញុំទៅបណ្ណាល័យរាល់ថ្ងៃ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'étudie l'étudiante ?",
+      "opts": [
+       "Le droit",
+       "L'histoire",
+       "L'informatique"
+      ]
+     },
+     {
+      "q": "En quelle année est-elle ?",
+      "opts": [
+       "En première année",
+       "En dernière année",
+       "Elle a fini"
+      ]
+     },
+     {
+      "q": "Que fait-elle tous les jours ?",
+      "opts": [
+       "Elle va à la bibliothèque",
+       "Elle travaille au bureau",
+       "Elle passe un examen"
+      ]
+     }
+    ]
+   }
+  },
+  "q2": {
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Annonce de l'atelier",
+     "lines": [
+      "យើងរកអ្នកដែលចេះជួសជុលម៉ាស៊ីន",
+      "ចេះប្រើកុំព្យូទ័រ",
+      "មានបទពិសោធន៍ពីរឆ្នាំ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que doit savoir faire le candidat ?",
+      "opts": [
+       "Réparer des machines",
+       "Dessiner",
+       "Conduire"
+      ]
+     },
+     {
+      "q": "Quel outil doit-il savoir utiliser ?",
+      "opts": [
+       "Un ordinateur",
+       "Un téléphone",
+       "Une voiture"
+      ]
+     },
+     {
+      "q": "Quelle expérience faut-il ?",
+      "opts": [
+       "Deux ans",
+       "Aucune",
+       "Dix ans"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Ce que je sais faire",
+    "lines": [
+     {
+      "who": "Le gnome",
+      "v": "m",
+      "km": "អ្នកចេះបើកឡានទេ?"
+     },
+     {
+      "who": "La candidate",
+      "v": "f",
+      "km": "ចេះ! ហើយខ្ញុំពូកែគូររូប"
+     },
+     {
+      "who": "Le gnome",
+      "v": "m",
+      "km": "អ្នកអាចបកប្រែភាសាអង់គ្លេសបានទេ?"
+     },
+     {
+      "who": "La candidate",
+      "v": "f",
+      "km": "អត់ចេះសោះ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Sait-elle conduire ?",
+      "opts": [
+       "Oui",
+       "Non",
+       "Un peu"
+      ]
+     },
+     {
+      "q": "Pour quoi est-elle douée ?",
+      "opts": [
+       "Le dessin",
+       "La réparation",
+       "La traduction"
+      ]
+     },
+     {
+      "q": "Peut-elle traduire de l'anglais ?",
+      "opts": [
+       "Pas du tout",
+       "Oui, très bien",
+       "Un peu"
+      ]
+     }
+    ]
+   }
+  },
+  "q3": {
+   "ce": {
+    "doc": {
+     "kind": "mail",
+     "label": "Courriel du chef d'équipe",
+     "from": "ប្រធាន",
+     "lines": [
+      "ស្អែក ម៉ោងប្រាំបួន យើងមានប្រជុំ",
+      "សូមរៀបចំរបាយការណ៍ មុនប្រជុំ",
+      "សូមផ្ញើអ៊ីមែល និងឯកសារ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Quand a lieu la réunion ?",
+      "opts": [
+       "Demain à 9 h",
+       "Aujourd'hui à 9 h",
+       "Demain à 19 h"
+      ]
+     },
+     {
+      "q": "Que faut-il préparer ?",
+      "opts": [
+       "Un rapport",
+       "Un CV",
+       "Un contrat"
+      ]
+     },
+     {
+      "q": "Que faut-il envoyer ?",
+      "opts": [
+       "Un e-mail et les documents",
+       "Une lettre",
+       "Un CV"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Au bureau",
+    "lines": [
+     {
+      "who": "Le contremaître",
+      "v": "m",
+      "km": "មិត្តរួមការងារអ្នកនៅឯណា?"
+     },
+     {
+      "who": "L'employée",
+      "v": "f",
+      "km": "គាត់ធ្វើការពីផ្ទះ ថ្ងៃនេះ"
+     },
+     {
+      "who": "Le contremaître",
+      "v": "m",
+      "km": "តេទៅគាត់ ឲ្យគាត់ឆ្លើយអ៊ីមែល"
+     },
+     {
+      "who": "L'employée",
+      "v": "f",
+      "km": "ចាស ខ្ញុំតេឥឡូវ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où est le collègue ?",
+      "opts": [
+       "Il travaille de chez lui",
+       "Il est malade",
+       "Il est en réunion"
+      ]
+     },
+     {
+      "q": "Que demande le contremaître ?",
+      "opts": [
+       "D'appeler le collègue",
+       "D'écrire un rapport",
+       "De rentrer chez elle"
+      ]
+     },
+     {
+      "q": "Que doit faire le collègue ?",
+      "opts": [
+       "Répondre aux e-mails",
+       "Venir au bureau",
+       "Préparer une réunion"
+      ]
+     }
+    ]
+   }
+  },
+  "q4": {
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Agenda du secrétaire de la Ligue",
+     "lines": [
+      "ម៉ោងប្រាំបី៖ ប្រជុំជាមួយថៅកែ",
+      "ម៉ោងដប់៖ សម្ភាសន៍",
+      "រសៀល៖ សរសេររបាយការណ៍",
+      "ល្ងាច៖ តេទៅក្រុមហ៊ុនចិន"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que fait-il à 8 h ?",
+      "opts": [
+       "Une réunion avec le patron",
+       "Un entretien",
+       "Un rapport"
+      ]
+     },
+     {
+      "q": "Et à 10 h ?",
+      "opts": [
+       "Un entretien",
+       "Un appel",
+       "Une pause"
+      ]
+     },
+     {
+      "q": "Qui appelle-t-il le soir ?",
+      "opts": [
+       "Une entreprise chinoise",
+       "Le patron",
+       "Sa famille"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Une journée chargée",
+    "lines": [
+     {
+      "who": "La secrétaire",
+      "v": "f",
+      "km": "អ្នករវល់ទេ ថ្ងៃនេះ?"
+     },
+     {
+      "who": "Le secrétaire",
+      "v": "m",
+      "km": "រវល់ណាស់! ខ្ញុំមានប្រជុំបី"
+     },
+     {
+      "who": "La secrétaire",
+      "v": "f",
+      "km": "អ្នកបានញ៉ាំអាហារថ្ងៃត្រង់ហើយឬនៅ?"
+     },
+     {
+      "who": "Le secrétaire",
+      "v": "m",
+      "km": "មិនទាន់ទេ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment est la journée du secrétaire ?",
+      "opts": [
+       "Très chargée",
+       "Calme",
+       "Il est en vacances"
+      ]
+     },
+     {
+      "q": "Combien de réunions a-t-il ?",
+      "opts": [
+       "3",
+       "1",
+       "2"
+      ]
+     },
+     {
+      "q": "A-t-il déjeuné ?",
+      "opts": [
+       "Pas encore",
+       "Oui",
+       "Il ne déjeune jamais"
+      ]
+     }
+    ]
+   }
+  },
+  "q5": {
+   "ce": {
+    "doc": {
+     "kind": "sms",
+     "label": "Message d'une archéologue",
+     "from": "ចន្ទា",
+     "lines": [
+      "ខ្ញុំលែងធ្វើការនៅការិយាល័យហើយ",
+      "ខ្ញុំដាក់ពាក្យ ធ្វើជាអ្នកថតរូប",
+      "នៅអនាគត ខ្ញុំចង់ក្លាយជាសិល្បករ"
+     ]
+    },
+    "qs": [
+     {
+      "q": "Que ne fait-elle plus ?",
+      "opts": [
+       "Travailler au bureau",
+       "Prendre des photos",
+       "Dessiner"
+      ]
+     },
+     {
+      "q": "À quel poste a-t-elle postulé ?",
+      "opts": [
+       "Photographe",
+       "Journaliste",
+       "Chauffeur"
+      ]
+     },
+     {
+      "q": "Que veut-elle devenir plus tard ?",
+      "opts": [
+       "Artiste",
+       "Professeure",
+       "Patronne"
+      ]
+     }
+    ]
+   },
+   "co": {
+    "title": "Et demain ?",
+    "lines": [
+     {
+      "who": "Le jeune homme",
+      "v": "m",
+      "km": "អ្នកនៅតែធ្វើការនៅក្រុមហ៊ុននោះទេ?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "ទេ ខ្ញុំចង់ប្ដូរការងារ"
+     },
+     {
+      "who": "Le jeune homme",
+      "v": "m",
+      "km": "អ្នកចង់ក្លាយជាអ្វី?"
+     },
+     {
+      "who": "La jeune femme",
+      "v": "f",
+      "km": "ខ្ញុំចង់ក្លាយជាអ្នកកាសែត"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Travaille-t-elle toujours dans cette entreprise ?",
+      "opts": [
+       "Oui, mais elle veut changer",
+       "Non, elle est au chômage",
+       "Elle vient de commencer"
+      ]
+     },
+     {
+      "q": "Que veut-elle changer ?",
+      "opts": [
+       "De travail",
+       "De maison",
+       "De pays"
+      ]
+     },
+     {
+      "q": "Que veut-elle devenir ?",
+      "opts": [
+       "Journaliste",
+       "Comédienne",
+       "Photographe"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

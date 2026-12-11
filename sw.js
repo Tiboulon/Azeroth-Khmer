@@ -1,11 +1,11 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.36.0';
+const VERSION = 'azk-0.37.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js',
   'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/wow/pvp.json', 'data/wow/bastion.json', 'data/wow/recruits.json', 'data/wow/themes.json', 'data/changelog.json', 'data/grammar.json', 'data/script.json', 'data/translit.json', 'data/tutorial.json',
-  'data/units/a1-00.json', 'data/units/a1-01.json', 'data/units/a1-02.json', 'data/units/a1-03.json', 'data/units/a1-04.json', 'data/units/a1-05.json', 'data/units/a1-06.json', 'data/units/a1-07.json', 'data/units/a1-08.json', 'data/units/a1-09.json', 'data/units/a1-10.json', 'data/exam/a1.json', 'audio/manifest.json',
+  'data/units/a1-00.json', 'data/units/a1-01.json', 'data/units/a1-02.json', 'data/units/a1-03.json', 'data/units/a1-04.json', 'data/units/a1-05.json', 'data/units/a1-06.json', 'data/units/a1-07.json', 'data/units/a1-08.json', 'data/units/a1-09.json', 'data/units/a1-10.json', 'data/exam/a1.json', 'data/docs/a1.json', 'audio/manifest.json',
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
   'fonts/moul-khmer-400-normal.woff2', 'fonts/marcellus-sc-latin-400-normal.woff2',

@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.37.0 — Compréhension écrite et orale dans chaque quête
+*11 décembre 2026*
+
+- Chaque quête, de A1-0 à A1-10, se termine maintenant par deux documents : un texte à lire (message, affiche, panneau, lettre, menu, courriel…) et une conversation à écouter, chacun avec trois questions.
+- Les documents restent dans le monde de la quête : registre des voyageurs au poste, menu de l'auberge, ordonnance du soigneur de la Piste des Mirages, horaires du port de Menethil, courriel du chef d'équipe à Forgefer…
+- Nouvel exercice « Écoute la conversation » : un bouton joue tout le dialogue, avec la voix de chaque personnage ; le texte reste caché tant que l'audio existe.
+- 53 textes et 53 conversations, 318 questions, sans nouveau vocabulaire. Les audios des conversations restent à générer.
+
 ## 0.36.0 — Grosse série de correctifs
 *11 décembre 2026*
 

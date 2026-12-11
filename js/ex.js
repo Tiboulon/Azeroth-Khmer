@@ -6,7 +6,7 @@ const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
   p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
-  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe', r: 'Lis le document', f: 'Remplis la fiche'
+  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe', r: 'Lis le document', f: 'Remplis la fiche', cv: 'Écoute la conversation'
 };
 
 // Affiche du texte khmer, avec sa translittération : celle de l'item si elle existe,
@@ -98,7 +98,8 @@ function groupCard(el, it, ctx) {
 
 // Document écrit type DELF (SMS, courriel, affiche, panneau, carte postale)
 export function docHTML(d, ctx) {
-  return `<div class="doc doc-${esc(d.kind || 'note')}"><div class="doclabel">${esc(d.label || '')}</div>${d.from ? `<div class="docfrom">De : ${kmHTML(d.from, ctx)}</div>` : ''}${d.title ? `<div class="doct">${kmHTML(d.title, ctx)}</div>` : ''}${(d.lines || []).map(l => `<p>${kmHTML(l, ctx)}</p>`).join('')}</div>`;
+  const F = v => (ctx.fac && v && typeof v === 'object' ? ctx.fac(v) : v);   // texte propre à la faction : { A, H }
+  return `<div class="doc doc-${esc(d.kind || 'note')}"><div class="doclabel">${esc(F(d.label) || '')}</div>${d.from ? `<div class="docfrom">De : ${kmHTML(F(d.from), ctx)}</div>` : ''}${d.title ? `<div class="doct">${kmHTML(F(d.title), ctx)}</div>` : ''}${(d.lines || []).map(l => `<p>${kmHTML(l, ctx)}</p>`).join('')}</div>`;
 }
 const docTitle = it => it.docTitle ? `<div class="doctitle">${esc(it.docTitle)}</div>` : '';
 
@@ -108,6 +109,11 @@ const renderers = {
     let top = '';
     if (it.t === 'l') {
       top = `${docTitle(it)}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
+    } else if (it.t === 'cv') {
+      // compréhension orale : une conversation entière, lue d'un bloc ; le texte reste caché (sauf sans audio)
+      const missing = it.lines.some(l => !hasAudio(l.km));
+      top = `${docTitle(it)}<div class="conv"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button>
+        <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div></div><p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'r') {
       top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
@@ -127,6 +133,11 @@ const renderers = {
     }).join('')}</div></div>`;
     wireSay(el);
     $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
+    if (it.t === 'cv') {
+      const play = () => speakSeq(it.lines.map(l => [l.km, l.v]), k => $$('[data-cvl]', el).forEach((x, n) => x.classList.toggle('on', n === k)));
+      $('[data-cvplay]', el).onclick = play;
+      if (!it.noAuto) setTimeout(play, 300);
+    }
     if ((it.t === 'l' && !it.noAuto) || it.t === 'dlg' || it.qsay) setTimeout(() => speak(it.t === 'l' ? it.say : it.t === 'dlg' ? it.line : it.qsay, { voice: it.v || 'f' }), 250);
     let answered = false;
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
@@ -293,7 +304,7 @@ const renderers = {
     chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
   }
 };
-['g', 'l', 'num', 'dlg', 'r'].forEach(k => renderers[k] = renderers.c);
+['g', 'l', 'num', 'dlg', 'r', 'cv'].forEach(k => renderers[k] = renderers.c);
 
 /* ---------- Fiches de grammaire (data/grammar.json) ---------- */
 const KM_RUN = /[◌ក-៿​]+/g;

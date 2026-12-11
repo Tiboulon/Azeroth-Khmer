@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.37.0", "date": "2026-12-11", "title": "Compréhension écrite et orale dans chaque quête",
+    "items": [
+      "Chaque quête, de A1-0 à A1-10, se termine maintenant par deux documents : un texte à lire (message, affiche, panneau, lettre, menu, courriel…) et une conversation à écouter, chacun avec trois questions.",
+      "Les documents restent dans le monde de la quête : registre des voyageurs au poste, menu de l'auberge, ordonnance du soigneur de la Piste des Mirages, horaires du port de Menethil, courriel du chef d'équipe à Forgefer…",
+      "Nouvel exercice « Écoute la conversation » : un bouton joue tout le dialogue, avec la voix de chaque personnage ; le texte reste caché tant que l'audio existe.",
+      "53 textes et 53 conversations, 318 questions, sans nouveau vocabulaire. Les audios des conversations restent à générer."
+    ]
+  },
+  {
     "v": "0.36.0", "date": "2026-12-11", "title": "Grosse série de correctifs",
     "items": [
       "Grammaire : ខ្ពស់ est surligné dans l'exemple « Je mesure 1,70 m », et la fréquence se dit maintenant មួយថ្ងៃ + nombre + ដង (មួយថ្ងៃបីដង), partout dans l'unité A1-8.",
