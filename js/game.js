@@ -181,7 +181,7 @@ export const STAT_FX = {
   crit: main => main / 150, critMax: .45,
   dodge: agi => Math.min(.2, agi / 250),
   xp: int => Math.min(.5, int / 200),
-  regen: spi => Math.round(spi * 1.2),
+  regen: spi => Math.round(spi * .6),   // réglé par simulation (v0.44) : l'Esprit soignait trop à haut niveau
   resCrit: res => res * .01, resCritDmg: res => res * .02
 };
 export function maxHP(c) { const s = stats(c); return Math.round(STAT_FX.hp(s.sta) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }

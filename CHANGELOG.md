@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.44.0 — Difficulté réglée par simulation
+*14 décembre 2026*
+
+- Difficulté réglée à partir de milliers de combats simulés, pour les 7 classes et toutes les spécialisations : on visait 80 à 95 % de donjons réussis à 85 % de bonnes réponses, en finissant avec 50 à 70 % des PV.
+- L'Esprit rend moitié moins de PV à chaque bonne réponse : à haut niveau, il soignait presque une erreur toutes les deux bonnes réponses.
+- Les coups des ennemis grandissent un peu plus vite au-delà du niveau 12 (+3 % par niveau en plus).
+- Élites plus coriaces : coups +15 %, assaut toutes les 3 questions au lieu de 4.
+- Adaptation aux talents allégée : +5 % de dégâts par point de talent gagné, +6 % pour la spécialisation (au lieu de 7 % et 8 %), et toujours une bonne réponse de plus tous les 2 points.
+- Équilibrage des spécialisations : Paladin et Guerrier Protection +5 % de PV au lieu de +10 % ; Démonologie +10 % de PV ; Horion sacré rend 35 % des PV ; Soins supérieurs 45 %.
+
 ## 0.43.0 — Les ennemis s'adaptent aux talents
 *14 décembre 2026*
 

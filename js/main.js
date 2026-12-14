@@ -1425,11 +1425,11 @@ function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n + hardN(c)} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], 1)))}. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], 1)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n + hardN(c)} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], ELITE_TIER))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], ELITE_TIER)))}. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: ELITE_TIER, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
@@ -1455,9 +1455,11 @@ const ERR_DMG = 23;
 const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.round(ERR_DMG * K)));
 // Les ennemis s'adaptent aux talents : chaque point de talent gagné (dépensé ou non) et le choix d'une
 // spécialisation rendent leurs coups plus forts, et les boss et élites demandent quelques bonnes réponses de plus.
-const hardK = (c = me()) => c ? 1 + .07 * talentPts(c) + (talentBranch(c) ? .08 : 0) : 1;
+const hardK = (c = me()) => c ? 1 + .05 * talentPts(c) + (talentBranch(c) ? .06 : 0) : 1;   // réglé par simulation (v0.44)
 const hardN = (c = me()) => c ? Math.floor(talentPts(c) / 2) : 0;
-const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1) * hardK();
+// Courbe réglée par simulation (v0.44) : +10 % par niveau, +3 % de plus par niveau au-delà du 12
+const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK();
+const ELITE_TIER = 1.15;
 const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.

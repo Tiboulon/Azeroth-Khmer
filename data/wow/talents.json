@@ -85,9 +85,9 @@
     "color": "#5b8fd6",
     "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
     "bonus": {
-     "desc": "Gardien de la Lumière : +10 % de PV et −5 % de dégâts subis.",
+     "desc": "Gardien de la Lumière : +5 % de PV et −5 % de dégâts subis.",
      "fx": {
-      "hp": 0.1,
+      "hp": 0.05,
       "dmgIn": 0.05
      }
     },
@@ -197,10 +197,10 @@
      "icon": "sun",
      "kind": "charges",
      "charges": 2,
-     "heal": 0.3,
+     "heal": 0.35,
      "dmg": 1,
      "name": "Horion sacré",
-     "desc": "2 fois par combat : le boss perd un cran et tu récupères 30 % de tes PV."
+     "desc": "2 fois par combat : le boss perd un cran et tu récupères 35 % de tes PV."
     }
    }
   ],
@@ -386,9 +386,9 @@
     "color": "#7f8fa6",
     "tag": "Rien ne passe : tu es le mur.",
     "bonus": {
-     "desc": "Posture défensive : +10 % de PV et −5 % de dégâts subis.",
+     "desc": "Posture défensive : +5 % de PV et −5 % de dégâts subis.",
      "fx": {
-      "hp": 0.1,
+      "hp": 0.05,
       "dmgIn": 0.05
      }
     },
@@ -993,10 +993,10 @@
     "color": "#9b59d0",
     "tag": "Tes démons se battent pour toi.",
     "bonus": {
-     "desc": "Maître des démons : une charge de diablotin de plus, +5 % de PV.",
+     "desc": "Maître des démons : une charge de diablotin de plus, +10 % de PV.",
      "fx": {
       "extraCharge": 1,
-      "hp": 0.05
+      "hp": 0.1
      }
     },
     "ability": {
@@ -1207,9 +1207,9 @@
     "ability": {
      "mode": "buff",
      "name": "Soins supérieurs",
-     "desc": "Rend 50 % de tes PV au lieu de 35 %.",
+     "desc": "Rend 45 % de tes PV au lieu de 35 %.",
      "set": {
-      "heal": 0.5
+      "heal": 0.45
      }
     }
    }
