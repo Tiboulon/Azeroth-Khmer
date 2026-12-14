@@ -592,3 +592,6 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 @keyframes sfring{0%{transform:scale(1);opacity:1}100%{transform:scale(22);opacity:0}}
 @keyframes sfspin{to{transform:rotate(360deg)}}
 .spabil{font-size:.72rem;display:flex;align-items:center;gap:4px;justify-content:center;flex-wrap:wrap}
+.selling .card{outline:1px dashed #ffd24a55}
+.abil.tb{padding:4px 8px;font-size:1rem}
+.tsoon{font-size:.6rem;color:#e0a84a;font-style:italic}

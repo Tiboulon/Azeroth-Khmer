@@ -1,35 +1,258 @@
 {
- "_note": "Arbre de classe (A1) : 1 point toutes les 2 unités (A1-2, 4, 6, 8, 10), 5 points. On choisit une branche ; ses 3 talents de base, puis une spécialisation (a ou b) : son talent et son ultime. Choisir la branche donne aussi son bonus de spécialisation, sans point.",
+ "_note": "Arbre de classe (A1), refonte v0.45 : chaque classe a ses domaines propres. 1 point toutes les 2 unités (5 points). Choisir la branche donne son bonus et son pouvoir ; 3 talents de base ; puis une spécialisation (talent + ultime). soon = effet de champ de bataille ou de recrue, actif à l'étape 2. oc = talent hors combat (butin, XP, Bastion, champ de bataille) : il ne renforce pas les ennemis.",
  "classes": {
+  "warrior": [
+   {
+    "id": "arms",
+    "name": "Armes",
+    "stats": "Force, coups critiques",
+    "icon": "w_axe",
+    "color": "#c9463d",
+    "tag": "Chaque coup peut être le dernier.",
+    "bonus": {
+     "desc": "Maître d'armes : l'arme équipée donne +25 % de ses caractéristiques.",
+     "fx": {
+      "slot": {
+       "arme": 0.25
+      }
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "w_axe",
+     "kind": "rage",
+     "cost": 100,
+     "dmg": 2,
+     "name": "Frappe mortelle",
+     "desc": "Avec 100 de rage : le boss perd 2 crans."
+    },
+    "core": [
+     {
+      "id": "w_chain",
+      "name": "Enchaînement",
+      "desc": "Une série de 3 bonnes réponses d'affilée donne +15 de rage.",
+      "fx": {
+       "comboRage": 15
+      }
+     },
+     {
+      "id": "w_cleave",
+      "name": "Fendoir",
+      "desc": "Chaque coup critique donne +20 de rage.",
+      "fx": {
+       "critRage": 20
+      }
+     },
+     {
+      "id": "w_sunder",
+      "name": "Fracasser armure",
+      "desc": "Champ de bataille : l'ennemi le plus résistant perd 15 % de ses PV au premier tour.",
+      "fx": {},
+      "soon": true,
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Exécuteur",
+      "talents": [
+       {
+        "id": "w_weapon",
+        "name": "Armes de prédilection",
+        "desc": "10 % de chances en plus qu'un boss lâche une arme.",
+        "fx": {
+         "weaponDrop": 0.1
+        },
+        "oc": true
+       },
+       {
+        "id": "w_exec",
+        "name": "Exécution",
+        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Bourreau ».",
+        "fx": {
+         "execute": 1,
+         "title": ", Bourreau"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Fureur",
+      "talents": [
+       {
+        "id": "w_enrage",
+        "name": "Enrager",
+        "desc": "Chaque assaut subi donne +25 de rage.",
+        "fx": {
+         "assaultRage": 25
+        }
+       },
+       {
+        "id": "w_whirl",
+        "name": "Tourbillon",
+        "desc": "La Frappe mortelle ne coûte plus que 70 de rage. Titre « Tourbillon d'acier ».",
+        "fx": {
+         "abCost": 70,
+         "title": ", Tourbillon d'acier"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prot",
+    "name": "Protection",
+    "stats": "Endurance, armure",
+    "icon": "w_shield",
+    "color": "#7f8fa6",
+    "tag": "Rien ne passe : tu es le mur.",
+    "bonus": {
+     "desc": "Posture défensive : les assauts te font 30 % de dégâts en moins.",
+     "fx": {
+      "assaultIn": 0.3
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Frappe héroïque du protecteur",
+     "short": "Frappe héroïque",
+     "desc": "Ne coûte plus que 70 de rage.",
+     "set": {
+      "cost": 70
+     }
+    },
+    "core": [
+     {
+      "id": "w_rev",
+      "name": "Revanche",
+      "desc": "Un assaut esquivé ou évité par ta rapidité donne +50 de rage.",
+      "fx": {
+       "assaultAvoidRage": 50
+      }
+     },
+     {
+      "id": "w_shield",
+      "name": "Maîtrise du bouclier",
+      "desc": "L'objet de main gauche donne +50 % de son Endurance.",
+      "fx": {
+       "slot": {
+        "main gauche": {
+         "sta": 0.5
+        }
+       }
+      }
+     },
+     {
+      "id": "w_taunt",
+      "name": "Provocation",
+      "desc": "Champ de bataille : les ennemis te visent en priorité, tes recrues sont épargnées.",
+      "fx": {},
+      "soon": true,
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Défenseur",
+      "talents": [
+       {
+        "id": "w_riposte",
+        "name": "Riposte",
+        "desc": "Quand ta rapidité évite un assaut, le boss perd un cran.",
+        "fx": {
+         "riposte": 1
+        }
+       },
+       {
+        "id": "w_wall",
+        "name": "Mur protecteur",
+        "desc": "Un bouton, une fois par donjon : pendant ce combat, les assauts ne font aucun dégât. Titre « Mur de Hurlevent ».",
+        "fx": {
+         "wallBtn": 1,
+         "title": ", Mur de Hurlevent"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Gladiateur",
+      "talents": [
+       {
+        "id": "w_bash",
+        "name": "Coup de bouclier",
+        "desc": "Quand un élite lance sa barre dorée, un bouton apparaît : un toucher l'interrompt (une fois par combat).",
+        "fx": {
+         "bashBtn": 1
+        }
+       },
+       {
+        "id": "w_glad",
+        "name": "Gladiateur",
+        "desc": "Champ de bataille : chaque scène gagnée rapporte 50 % d'honneur en plus. Titre « Gladiateur ».",
+        "fx": {
+         "title": ", Gladiateur"
+        },
+        "soon": true,
+        "oc": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "paladin": [
    {
     "id": "prot",
     "name": "Protection",
     "stats": "Force, armure, points de vie",
+    "icon": "shield",
+    "color": "#5b8fd6",
+    "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
+    "bonus": {
+     "desc": "Aura de dévotion : −5 % de dégâts subis ; tes recrues ont +15 % de PV en champ de bataille (prochaine mise à jour).",
+     "fx": {
+      "dmgIn": 0.05
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Imposition des mains du protecteur",
+     "short": "Imposition des mains",
+     "desc": "Annule la prochaine erreur et rend 15 % de tes PV.",
+     "set": {
+      "heal": 0.15
+     }
+    },
     "core": [
      {
-      "id": "p_tough",
-      "name": "Robustesse",
-      "desc": "+10 % de points de vie.",
+      "id": "p_crusader",
+      "name": "Bouclier du croisé",
+      "desc": "Une fois par combat, un dialogue (« Que réponds-tu ? » ou conversation) réussi du premier coup te protège de la prochaine erreur.",
       "fx": {
-       "hp": 0.1
+       "crusader": 1
       }
      },
      {
-      "id": "p_shield",
-      "name": "Bouclier vertueux",
-      "desc": "La première erreur de chaque combat fait moitié moins mal.",
-      "fx": {
-       "firstErr": 1
-      }
+      "id": "p_kings",
+      "name": "Bénédiction des rois",
+      "desc": "Tes recrues gagnent +2 dans toutes leurs caractéristiques.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      },
      {
-      "id": "p_sanct",
-      "name": "Sanctuaire",
-      "desc": "−10 % de dégâts subis en combat.",
-      "fx": {
-       "dmgIn": 0.1
-      }
+      "id": "p_consec",
+      "name": "Consécration",
+      "desc": "Champ de bataille : au premier tour de chaque scène, les ennemis perdent 5 % de leurs PV.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -38,20 +261,19 @@
       "name": "Rempart",
       "talents": [
        {
-        "id": "p_bsanct",
-        "name": "Bénédiction de sanctuaire",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +5 % de points de vie.",
+        "id": "p_avenger",
+        "name": "Bouclier vengeur",
+        "desc": "Quand l'Imposition des mains, le Bouclier du croisé ou le Bouclier divin absorbe une erreur, le boss perd un cran.",
         "fx": {
-         "bgIn": 0.1,
-         "hp": 0.05
+         "avenger": 1
         }
        },
        {
         "id": "p_divine",
         "name": "Bouclier divin",
-        "desc": "Une fois par donjon, une erreur ne te coûte aucun PV. Titre « Rempart de la Lumière ».",
+        "desc": "Un bouton, une fois par donjon : pendant les 3 questions suivantes, ni les erreurs, ni les assauts, ni les mécaniques ne te font de dégâts. Titre « Rempart de la Lumière ».",
         "fx": {
-         "ignoreErr": "dungeon",
+         "divineBtn": 1,
          "title": ", Rempart de la Lumière"
         }
        }
@@ -62,74 +284,76 @@
       "name": "Vengeance",
       "talents": [
        {
-        "id": "p_veng",
-        "name": "Sceau de vengeance",
-        "desc": "+4 % de chances de coup critique.",
+        "id": "p_seal",
+        "name": "Sceau de justice",
+        "desc": "Chaque série de 5 bonnes réponses d'affilée retire un cran de plus.",
         "fx": {
-         "crit": 0.04
+         "seal": 5
         }
        },
        {
-        "id": "p_wrath",
-        "name": "Marteau de courroux",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Marteau de la Lumière ».",
+        "id": "p_judge",
+        "name": "Jugement",
+        "desc": "Un bouton, une fois par combat : les 3 bonnes réponses suivantes font double dégât. Titre « Marteau de la Lumière ».",
         "fx": {
-         "execute": 1,
+         "judgeBtn": 1,
          "title": ", Marteau de la Lumière"
         }
        }
       ]
      }
-    ],
-    "icon": "shield",
-    "color": "#5b8fd6",
-    "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
-    "bonus": {
-     "desc": "Gardien de la Lumière : +5 % de PV et −5 % de dégâts subis.",
-     "fx": {
-      "hp": 0.05,
-      "dmgIn": 0.05
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Imposition des mains du protecteur",
-     "desc": "Te protège des 2 prochaines erreurs au lieu d'une.",
-     "set": {
-      "shield": 2
-     },
-     "short": "Imposition des mains"
-    }
+    ]
    },
    {
     "id": "holy",
     "name": "Sacré",
     "stats": "Intelligence, Esprit, régénération",
+    "icon": "sun",
+    "color": "#f2d36b",
+    "tag": "La Lumière te soigne et t'éclaire.",
+    "bonus": {
+     "desc": "Lumière intérieure : +50 % de PV rendus par l'Esprit.",
+     "fx": {
+      "regen": 0.5
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "sun",
+     "kind": "charges",
+     "charges": 1,
+     "heal": 0.35,
+     "dmg": 1,
+     "name": "Horion sacré",
+     "desc": "Une fois par combat : le boss perd un cran et tu récupères 35 % de tes PV."
+    },
     "core": [
      {
       "id": "p_illum",
       "name": "Illumination",
-      "desc": "+5 % d'XP.",
+      "desc": "+15 % d'XP sur les exercices de dialogue, en plus du passif de classe.",
       "fx": {
-       "xp": 0.05
-      }
+       "xpDlg": 0.15
+      },
+      "oc": true
      },
      {
       "id": "p_aura",
       "name": "Aura de concentration",
-      "desc": "+3 secondes à tous les chronos.",
+      "desc": "+4 secondes aux chronos des exercices de dialogue et d'écoute.",
       "fx": {
-       "time": 3
+       "timeDlg": 4
       }
      },
      {
-      "id": "p_light",
-      "name": "Lumière sacrée",
-      "desc": "+5 % de PV rendus entre deux boss ; potions +25 %.",
+      "id": "p_bless",
+      "name": "Bénédiction de lumière",
+      "desc": "Le repos se remplit 25 % plus vite.",
       "fx": {
-       "between": 0.05,
-       "potion": 0.25
-      }
+       "restK": 0.25
+      },
+      "oc": true
      }
     ],
     "forks": [
@@ -138,9 +362,9 @@
       "name": "Guérison",
       "talents": [
        {
-        "id": "p_lay",
-        "name": "Imposition améliorée",
-        "desc": "Une Imposition des mains de plus par combat.",
+        "id": "p_shock",
+        "name": "Horion amélioré",
+        "desc": "Un Horion sacré de plus par combat (2 en tout).",
         "fx": {
          "extraCharge": 1
         }
@@ -161,247 +385,27 @@
       "name": "Sagesse",
       "talents": [
        {
-        "id": "p_intu",
-        "name": "Intuition divine",
-        "desc": "Une fois par combat, un bouton fait disparaître une mauvaise réponse.",
+        "id": "p_grace",
+        "name": "Grâce du maître",
+        "desc": "En quête, tu gardes 3 étoiles avec une erreur de plus que d'habitude.",
         "fx": {
-         "elim": 1
-        }
+         "starGrace": 1
+        },
+        "oc": true
        },
        {
-        "id": "p_wis",
-        "name": "Bénédiction de sagesse",
-        "desc": "+10 % d'XP et une élimination de mauvaise réponse de plus par combat. Titre « Sage de la Lumière ».",
+        "id": "p_know",
+        "name": "Lumière de la connaissance",
+        "desc": "Les quêtes qui contiennent une fiche de grammaire rapportent le double de pièces et +25 % d'XP. Titre « Sage de la Lumière ».",
         "fx": {
-         "xp": 0.1,
-         "elim": 1,
+         "grammarK": 1,
          "title": ", Sage de la Lumière"
-        }
+        },
+        "oc": true
        }
       ]
      }
-    ],
-    "icon": "sun",
-    "color": "#f2d36b",
-    "tag": "La Lumière te soigne et t'éclaire.",
-    "bonus": {
-     "desc": "Lumière intérieure : +50 % de PV rendus par l'Esprit, +5 % entre deux boss.",
-     "fx": {
-      "regen": 0.5,
-      "between": 0.05
-     }
-    },
-    "ability": {
-     "mode": "replace",
-     "id": "spell",
-     "icon": "sun",
-     "kind": "charges",
-     "charges": 2,
-     "heal": 0.35,
-     "dmg": 1,
-     "name": "Horion sacré",
-     "desc": "2 fois par combat : le boss perd un cran et tu récupères 35 % de tes PV."
-    }
-   }
-  ],
-  "warrior": [
-   {
-    "id": "arms",
-    "name": "Armes",
-    "stats": "Force, coups critiques",
-    "core": [
-     {
-      "id": "w_edge",
-      "name": "Arme aiguisée",
-      "desc": "+3 % de chances de coup critique.",
-      "fx": {
-       "crit": 0.03
-      }
-     },
-     {
-      "id": "w_rage",
-      "name": "Rage profonde",
-      "desc": "Chaque combat commence avec 25 de rage.",
-      "fx": {
-       "rage": 25
-      }
-     },
-     {
-      "id": "w_ms",
-      "name": "Frappe mortelle",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
-      "fx": {
-       "bgOut": 0.1
-      }
-     }
-    ],
-    "forks": [
-     {
-      "id": "a",
-      "name": "Armes",
-      "talents": [
-       {
-        "id": "w_axe",
-        "name": "Spécialisation hache",
-        "desc": "+4 % de chances de coup critique.",
-        "fx": {
-         "crit": 0.04
-        }
-       },
-       {
-        "id": "w_exec",
-        "name": "Exécution",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Bourreau ».",
-        "fx": {
-         "execute": 1,
-         "title": ", Bourreau"
-        }
-       }
-      ]
-     },
-     {
-      "id": "b",
-      "name": "Fureur",
-      "talents": [
-       {
-        "id": "w_blood",
-        "name": "Sanguinaire",
-        "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
-        "fx": {
-         "regen": 0.3
-        }
-       },
-       {
-        "id": "w_whirl",
-        "name": "Tourbillon",
-        "desc": "15 % de chances qu'une bonne réponse frappe deux fois. Titre « Tourbillon d'acier ».",
-        "fx": {
-         "double": 0.15,
-         "title": ", Tourbillon d'acier"
-        }
-       }
-      ]
-     }
-    ],
-    "icon": "w_axe",
-    "color": "#c9463d",
-    "tag": "Chaque coup peut être le dernier.",
-    "bonus": {
-     "desc": "Maître d'armes : +5 % de coups critiques.",
-     "fx": {
-      "crit": 0.05
-     }
-    },
-    "ability": {
-     "mode": "replace",
-     "id": "spell",
-     "icon": "w_axe",
-     "kind": "rage",
-     "cost": 100,
-     "dmg": 2,
-     "name": "Frappe mortelle",
-     "desc": "Avec 100 de rage : le boss perd 2 crans."
-    }
-   },
-   {
-    "id": "prot",
-    "name": "Protection",
-    "stats": "Endurance, armure",
-    "core": [
-     {
-      "id": "w_tough",
-      "name": "Robustesse",
-      "desc": "+10 % de points de vie.",
-      "fx": {
-       "hp": 0.1
-      }
-     },
-     {
-      "id": "w_shield",
-      "name": "Maîtrise du bouclier",
-      "desc": "−10 % de dégâts subis en combat.",
-      "fx": {
-       "dmgIn": 0.1
-      }
-     },
-     {
-      "id": "w_last",
-      "name": "Dernier rempart",
-      "desc": "La première erreur de chaque combat fait moitié moins mal.",
-      "fx": {
-       "firstErr": 1
-      }
-     }
-    ],
-    "forks": [
-     {
-      "id": "a",
-      "name": "Défenseur",
-      "talents": [
-       {
-        "id": "w_shout",
-        "name": "Cri de défi",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 % d'esquive.",
-        "fx": {
-         "bgIn": 0.1,
-         "dodge": 0.02
-        }
-       },
-       {
-        "id": "w_wall",
-        "name": "Mur protecteur",
-        "desc": "Une fois par donjon, une erreur ne te coûte aucun PV. Titre « Mur de Hurlevent ».",
-        "fx": {
-         "ignoreErr": "dungeon",
-         "title": ", Mur de Hurlevent"
-        }
-       }
-      ]
-     },
-     {
-      "id": "b",
-      "name": "Gladiateur",
-      "talents": [
-       {
-        "id": "w_bash",
-        "name": "Coup de bouclier",
-        "desc": "Une fois par combat, un bouton fait disparaître une mauvaise réponse.",
-        "fx": {
-         "elim": 1
-        }
-       },
-       {
-        "id": "w_will",
-        "name": "Volonté inébranlable",
-        "desc": "Une fois par combat, un coup mortel te laisse à 1 PV. Titre « Inébranlable ».",
-        "fx": {
-         "cheatDeath": 1,
-         "title": ", Inébranlable"
-        }
-       }
-      ]
-     }
-    ],
-    "icon": "w_shield",
-    "color": "#7f8fa6",
-    "tag": "Rien ne passe : tu es le mur.",
-    "bonus": {
-     "desc": "Posture défensive : +5 % de PV et −5 % de dégâts subis.",
-     "fx": {
-      "hp": 0.05,
-      "dmgIn": 0.05
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Frappe héroïque du protecteur",
-     "desc": "Ne coûte plus que 70 de rage ; élimine 2 mauvaises réponses et te protège de la prochaine erreur.",
-     "set": {
-      "cost": 70,
-      "shield": 1
-     },
-     "short": "Frappe héroïque"
-    }
+    ]
    }
   ],
   "mage": [
@@ -409,30 +413,50 @@
     "id": "fire",
     "name": "Feu",
     "stats": "Intelligence, coups critiques",
+    "icon": "fire",
+    "color": "#e8632b",
+    "tag": "Tout brûle, et vite.",
+    "bonus": {
+     "desc": "Cœur de flamme : en combat, les exercices à écrire font deux fois plus de coups critiques.",
+     "fx": {
+      "critWrite": 1
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "fire",
+     "kind": "charges",
+     "charges": 1,
+     "dmg": 2,
+     "name": "Boule de feu",
+     "desc": "Une fois par combat : le boss perd 2 crans."
+    },
     "core": [
      {
-      "id": "m_impact",
-      "name": "Impact",
-      "desc": "+3 % de chances de coup critique.",
+      "id": "m_pyro",
+      "name": "Pyroclasme",
+      "desc": "En combat, une dictée réussie sans faute rend la bonne réponse suivante critique.",
       "fx": {
-       "crit": 0.03
+       "pyro": 1
       }
+     },
+     {
+      "id": "m_furnace",
+      "name": "Fournaise",
+      "desc": "Les exercices à écrire rapportent +20 % d'XP.",
+      "fx": {
+       "xpWrite": 0.2
+      },
+      "oc": true
      },
      {
       "id": "m_burn",
       "name": "Brûlure",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
-      "fx": {
-       "bgOut": 0.1
-      }
-     },
-     {
-      "id": "m_int",
-      "name": "Intensité arcanique",
-      "desc": "+5 % d'XP.",
-      "fx": {
-       "xp": 0.05
-      }
+      "desc": "Champ de bataille : les ennemis touchés par ton héros brûlent (−2 % de PV par tour).",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -441,12 +465,11 @@
       "name": "Pyromancie",
       "talents": [
        {
-        "id": "m_pyro",
-        "name": "Explosion pyrotechnique",
-        "desc": "+3 % de critique et +2 secondes à tous les chronos.",
+        "id": "m_fb2",
+        "name": "Boule de feu supérieure",
+        "desc": "Une Boule de feu de plus par combat (2 en tout).",
         "fx": {
-         "crit": 0.03,
-         "time": 2
+         "extraCharge": 1
         }
        },
        {
@@ -465,12 +488,12 @@
       "name": "Embrasement",
       "talents": [
        {
-        "id": "m_fshield",
-        "name": "Gardien de feu",
-        "desc": "−10 % de dégâts subis en combat.",
-        "fx": {
-         "dmgIn": 0.1
-        }
+        "id": "m_dragon",
+        "name": "Souffle du dragon",
+        "desc": "Champ de bataille : ta première attaque de chaque scène étourdit l'ennemi visé.",
+        "fx": {},
+        "soon": true,
+        "oc": true
        },
        {
         "id": "m_ignite",
@@ -483,55 +506,54 @@
        }
       ]
      }
-    ],
-    "icon": "fire",
-    "color": "#e8632b",
-    "tag": "Tout brûle, et vite.",
-    "bonus": {
-     "desc": "Cœur de flamme : +5 % de coups critiques.",
-     "fx": {
-      "crit": 0.05
-     }
-    },
-    "ability": {
-     "mode": "replace",
-     "id": "spell",
-     "icon": "fire",
-     "kind": "charges",
-     "charges": 2,
-     "dmg": 2,
-     "name": "Boule de feu",
-     "desc": "2 fois par combat : le boss perd 2 crans."
-    }
+    ]
    },
    {
     "id": "frost",
     "name": "Givre",
-    "stats": "Contrôle, protection",
+    "stats": "Contrôle, temps",
+    "icon": "frost",
+    "color": "#69ccf0",
+    "tag": "Tu ralentis le monde et tu gardes la tête froide.",
+    "bonus": {
+     "desc": "Esprit glacé : +3 secondes à tous les chronos.",
+     "fx": {
+      "time": 3
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Métamorphose glaciale",
+     "short": "Métamorphose",
+     "desc": "La question repoussée revient en fin de combat, sans chrono.",
+     "set": {
+      "noClock": true
+     }
+    },
     "core": [
-     {
-      "id": "m_farmor",
-      "name": "Armure de givre",
-      "desc": "−10 % de dégâts subis en combat.",
-      "fx": {
-       "dmgIn": 0.1
-      }
-     },
      {
       "id": "m_winter",
       "name": "Froid hivernal",
-      "desc": "+3 secondes à tous les chronos.",
+      "desc": "Les mécaniques à retardement des boss (molosses, gaz, boule de feu…) laissent 3 secondes de plus.",
       "fx": {
-       "time": 3
+       "mechTime": 3
       }
      },
      {
-      "id": "m_poly",
-      "name": "Métamorphose améliorée",
-      "desc": "Une Métamorphose de plus par combat.",
+      "id": "m_farmor",
+      "name": "Armure de givre",
+      "desc": "Après un assaut qui te touche, le boss est gelé : pas d'assaut au cycle suivant.",
       "fx": {
-       "extraCharge": 1
+       "frostArmor": 1
       }
+     },
+     {
+      "id": "m_nova",
+      "name": "Nova de givre",
+      "desc": "Champ de bataille : les ennemis perdent leur premier tour.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -540,20 +562,19 @@
       "name": "Glace",
       "talents": [
        {
-        "id": "m_nova",
-        "name": "Nova de givre",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 % d'esquive.",
+        "id": "m_barrier",
+        "name": "Barrière de glace",
+        "desc": "Le premier assaut de chaque combat est absorbé.",
         "fx": {
-         "bgIn": 0.1,
-         "dodge": 0.02
+         "iceBarrier": 1
         }
        },
        {
-        "id": "m_block",
-        "name": "Bloc de glace",
-        "desc": "Une fois par combat, un coup mortel te laisse à 1 PV. Titre « Cœur de glace ».",
+        "id": "m_comet",
+        "name": "Comète de givre",
+        "desc": "Un bouton, une fois par combat : pendant 3 questions, ni assaut ni mécanique. Titre « Cœur de glace ».",
         "fx": {
-         "cheatDeath": 1,
+         "cometBtn": 1,
          "title": ", Cœur de glace"
         }
        }
@@ -564,45 +585,26 @@
       "name": "Arcanes",
       "talents": [
        {
-        "id": "m_arcane",
-        "name": "Intelligence arcanique",
-        "desc": "+5 % d'XP et une élimination de mauvaise réponse par combat.",
+        "id": "m_portal",
+        "name": "Portail",
+        "desc": "Un bouton sur l'écran du donjon : tu repars au boss suivant avec tous tes PV.",
         "fx": {
-         "xp": 0.05,
-         "elim": 1
-        }
+         "portal": 1
+        },
+        "oc": true
        },
        {
-        "id": "m_time",
+        "id": "m_rewind",
         "name": "Distorsion temporelle",
-        "desc": "Une fois par combat, une erreur ne te coûte aucun PV. Titre « Maître du temps ».",
+        "desc": "Un bouton, une fois par combat : la dernière erreur est effacée (PV rendus) et la question rejouée. Titre « Maître du temps ».",
         "fx": {
-         "ignoreErr": "fight",
+         "rewindBtn": 1,
          "title": ", Maître du temps"
         }
        }
       ]
      }
-    ],
-    "icon": "frost",
-    "color": "#69ccf0",
-    "tag": "Tu ralentis le monde et tu gardes la tête froide.",
-    "bonus": {
-     "desc": "Esprit glacé : +2 secondes à tous les chronos, −5 % de dégâts subis.",
-     "fx": {
-      "time": 2,
-      "dmgIn": 0.05
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Métamorphose glaciale",
-     "desc": "La question est repoussée à plus tard, et la prochaine erreur ne fait aucun dégât.",
-     "set": {
-      "shield": 1
-     },
-     "short": "Métamorphose"
-    }
+    ]
    }
   ],
   "shaman": [
@@ -610,30 +612,49 @@
     "id": "enh",
     "name": "Amélioration",
     "stats": "Coups puissants, combat rapproché",
+    "icon": "storm",
+    "color": "#3d7fe0",
+    "tag": "La tempête dans les poings.",
+    "bonus": {
+     "desc": "Arme de l'orage : en combat, les exercices d'écoute font 50 % de coups critiques en plus.",
+     "fx": {
+      "critListen": 0.5
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Réincarnation de l'orage",
+     "short": "Réincarnation",
+     "desc": "Après une mort, tu reviens avec 75 % de tes PV au lieu de 50 %.",
+     "set": {
+      "revive": 0.75
+     }
+    },
     "core": [
      {
-      "id": "s_rage",
-      "name": "Rage élémentaire",
-      "desc": "+3 % de chances de coup critique.",
+      "id": "s_totems",
+      "name": "Totems",
+      "desc": "Au début de chaque combat, tu poses un totem au choix : Force (+5 % de critique), Peau de pierre (−10 % de dégâts subis) ou Vent (+3 s aux chronos).",
       "fx": {
-       "crit": 0.03
+       "totems": 1
       }
      },
      {
-      "id": "s_bolt",
-      "name": "Bouclier de foudre",
-      "desc": "−10 % de dégâts subis en combat.",
+      "id": "s_harvest",
+      "name": "Récolte élémentaire",
+      "desc": "Chaque donjon terminé rapporte +1 pierre.",
       "fx": {
-       "dmgIn": 0.1
-      }
+       "dungeonStone": 1
+      },
+      "oc": true
      },
      {
-      "id": "s_rock",
-      "name": "Arme Croque-roc",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
-      "fx": {
-       "bgOut": 0.1
-      }
+      "id": "s_wind",
+      "name": "Fureur des vents",
+      "desc": "Champ de bataille : ton héros attaque deux fois au premier tour de chaque scène.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -644,10 +665,9 @@
        {
         "id": "s_storm",
         "name": "Frappe-tempête",
-        "desc": "+3 % de critique et +5 % de points de vie.",
+        "desc": "En combat, une écoute réussie du premier coup : ta bonne réponse suivante retire 2 crans.",
         "fx": {
-         "crit": 0.03,
-         "hp": 0.05
+         "stormStrike": 1
         }
        },
        {
@@ -666,133 +686,37 @@
       "name": "Élémentaire",
       "talents": [
        {
-        "id": "s_focus2",
-        "name": "Concentration élémentaire",
-        "desc": "+3 secondes à tous les chronos.",
+        "id": "s_call",
+        "name": "Appel des éléments",
+        "desc": "Tu poses deux totems au lieu d'un.",
         "fx": {
-         "time": 3
+         "totems": 1
         }
        },
        {
         "id": "s_master",
         "name": "Maîtrise élémentaire",
-        "desc": "Les 3 premières bonnes réponses de chaque combat sont des coups critiques. Titre « Seigneur des éléments ».",
+        "desc": "Tes totems sont deux fois plus puissants. Titre « Seigneur des éléments ».",
         "fx": {
-         "opener": 3,
+         "totemK": 1,
          "title": ", Seigneur des éléments"
         }
        }
       ]
      }
-    ],
-    "icon": "storm",
-    "color": "#3d7fe0",
-    "tag": "La tempête dans les poings.",
-    "bonus": {
-     "desc": "Arme de l'orage : +4 % de critique, escouade +5 % en champ de bataille.",
-     "fx": {
-      "crit": 0.04,
-      "bgOut": 0.05
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Réincarnation de l'orage",
-     "desc": "Après une mort, tu reviens avec 75 % de tes PV au lieu de 50 %.",
-     "set": {
-      "revive": 0.75
-     },
-     "short": "Réincarnation"
-    }
+    ]
    },
    {
     "id": "resto",
     "name": "Restauration",
     "stats": "Régénération, soutien",
-    "core": [
-     {
-      "id": "s_heal",
-      "name": "Totem guérisseur",
-      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
-      "fx": {
-       "regen": 0.3
-      }
-     },
-     {
-      "id": "s_focus",
-      "name": "Focalisation",
-      "desc": "+5 % d'XP.",
-      "fx": {
-       "xp": 0.05
-      }
-     },
-     {
-      "id": "s_purif",
-      "name": "Purification",
-      "desc": "Potions +25 %.",
-      "fx": {
-       "potion": 0.25
-      }
-     }
-    ],
-    "forks": [
-     {
-      "id": "a",
-      "name": "Totems",
-      "talents": [
-       {
-        "id": "s_mana",
-        "name": "Totem de vague de mana",
-        "desc": "+5 % de PV rendus entre deux boss et +2 secondes à tous les chronos.",
-        "fx": {
-         "between": 0.05,
-         "time": 2
-        }
-       },
-       {
-        "id": "s_ancest",
-        "name": "Esprit ancestral",
-        "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %. Titre « Voix des ancêtres ».",
-        "fx": {
-         "heal25": 1,
-         "title": ", Voix des ancêtres"
-        }
-       }
-      ]
-     },
-     {
-      "id": "b",
-      "name": "Terre",
-      "talents": [
-       {
-        "id": "s_stone",
-        "name": "Totem de peau de pierre",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. −5 % de dégâts subis en combat.",
-        "fx": {
-         "bgIn": 0.1,
-         "dmgIn": 0.05
-        }
-       },
-       {
-        "id": "s_earth",
-        "name": "Bouclier de terre",
-        "desc": "Chaque combat commence protégé : la première erreur ne fait aucun dégât. Titre « Gardien de la terre ».",
-        "fx": {
-         "shieldStart": 1,
-         "title": ", Gardien de la terre"
-        }
-       }
-      ]
-     }
-    ],
     "icon": "totem",
     "color": "#3fb58a",
     "tag": "Les esprits de l'eau veillent sur toi.",
     "bonus": {
-     "desc": "Eaux de la vie : +50 % de PV rendus par l'Esprit, potions +20 %.",
+     "desc": "Eaux de la vie : potions +30 %.",
      "fx": {
-      "regen": 0.5,
-      "potion": 0.2
+      "potion": 0.3
      }
     },
     "ability": {
@@ -804,7 +728,84 @@
      "heal": 0.35,
      "name": "Vague de soins",
      "desc": "2 fois par combat : tu récupères 35 % de tes PV. Remplace la Réincarnation."
-    }
+    },
+    "core": [
+     {
+      "id": "s_heal",
+      "name": "Totem guérisseur",
+      "desc": "Au début de chaque combat, tu poses un totem au choix, dont Guérisseur (+8 PV par bonne réponse).",
+      "fx": {
+       "totems": 1,
+       "healTotem": 1
+      }
+     },
+     {
+      "id": "s_earth",
+      "name": "Bénédiction de la terre",
+      "desc": "Chaque quête rapporte +1 bois et chaque élite +2 pierres.",
+      "fx": {
+       "questRes": 1
+      },
+      "oc": true
+     },
+     {
+      "id": "s_resist",
+      "name": "Totem de résistance",
+      "desc": "Champ de bataille : ton escouade gagne +10 de Résilience.",
+      "fx": {},
+      "soon": true,
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Totems",
+      "talents": [
+       {
+        "id": "s_mana",
+        "name": "Totem de vague de mana",
+        "desc": "Tu poses deux totems au lieu d'un.",
+        "fx": {
+         "totems": 1
+        }
+       },
+       {
+        "id": "s_ancest",
+        "name": "Esprit ancestral",
+        "desc": "Tu retrouves la Réincarnation (une fois par combat, à 50 %), en plus de la Vague de soins. Titre « Voix des ancêtres ».",
+        "fx": {
+         "reincarn": 1,
+         "title": ", Voix des ancêtres"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Terre",
+      "talents": [
+       {
+        "id": "s_quake",
+        "name": "Totem de séisme",
+        "desc": "Le Fracas (le sol qui tremble et fait bouger les réponses) n'a plus d'effet.",
+        "fx": {
+         "quakeImmune": 1
+        }
+       },
+       {
+        "id": "s_mother",
+        "name": "Terre-mère",
+        "desc": "Les donjons et les champs de bataille rapportent le double de bois et de pierre. Titre « Gardien de la terre ».",
+        "fx": {
+         "resDouble": 1,
+         "title": ", Gardien de la terre"
+        },
+        "oc": true
+       }
+      ]
+     }
+    ]
    }
   ],
   "warlock": [
@@ -812,30 +813,51 @@
     "id": "aff",
     "name": "Affliction",
     "stats": "Dégâts dans la durée",
+    "icon": "w_skull",
+    "color": "#7fbf4d",
+    "tag": "Lentement, sûrement, tout se flétrit.",
+    "bonus": {
+     "desc": "Lien de vie : sous la moitié de tes PV, l'Esprit te rend deux fois plus.",
+     "fx": {
+      "lowRegen": 1
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "w_skull",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 1,
+     "heal": 0.2,
+     "name": "Drain de vie",
+     "desc": "2 fois par combat : le boss perd un cran et tu récupères 20 % de tes PV."
+    },
     "core": [
      {
       "id": "l_corr",
       "name": "Corruption",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "desc": "Un boss vaincu sans erreur laisse le suivant du donjon commencer avec un cran de moins.",
       "fx": {
-       "bgOut": 0.1
+       "corruption": 1
       }
      },
      {
-      "id": "l_siphon",
-      "name": "Siphon de vie",
-      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+      "id": "l_harvest",
+      "name": "Moisson d'âmes",
+      "desc": "Chaque mot maîtrisé en révision donne 2 fragments d'âme au lieu d'un.",
       "fx": {
-       "regen": 0.3
-      }
+       "shardK": 1
+      },
+      "oc": true
      },
      {
       "id": "l_weak",
       "name": "Malédiction de faiblesse",
-      "desc": "−10 % de dégâts subis en combat.",
-      "fx": {
-       "dmgIn": 0.1
-      }
+      "desc": "Champ de bataille : l'ennemi le plus fort fait 15 % de dégâts en moins.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -846,10 +868,9 @@
        {
         "id": "l_drain",
         "name": "Drain d'âme",
-        "desc": "+3 % de critique et +5 % d'XP.",
+        "desc": "Achever un boss te rend 20 % de tes PV pour le combat suivant.",
         "fx": {
-         "crit": 0.03,
-         "xp": 0.05
+         "drainSoul": 0.2
         }
        },
        {
@@ -868,75 +889,72 @@
       "name": "Ombre",
       "talents": [
        {
-        "id": "l_bolt",
-        "name": "Trait de l'ombre amélioré",
-        "desc": "+4 % de chances de coup critique.",
+        "id": "l_tap",
+        "name": "Connexion",
+        "desc": "Un bouton, une fois par combat : sacrifie 15 % de tes PV pour une charge de Drain de vie de plus.",
         "fx": {
-         "crit": 0.04
+         "tapBtn": 1
         }
        },
        {
-        "id": "l_burn",
-        "name": "Brûlure de l'ombre",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Faucheur d'âmes ».",
+        "id": "l_conflag",
+        "name": "Conflagration de l'ombre",
+        "desc": "Un bouton, une fois par combat : tu perds 30 % de tes PV (jamais en dessous de 1) et le boss perd 3 crans. Titre « Faucheur d'âmes ».",
         "fx": {
-         "execute": 1,
+         "conflagBtn": 1,
          "title": ", Faucheur d'âmes"
         }
        }
       ]
      }
-    ],
-    "icon": "w_skull",
-    "color": "#7fbf4d",
-    "tag": "Lentement, sûrement, tout se flétrit.",
-    "bonus": {
-     "desc": "Lien de vie : +30 % de PV rendus par l'Esprit, +3 % de critique.",
-     "fx": {
-      "regen": 0.3,
-      "crit": 0.03
-     }
-    },
-    "ability": {
-     "mode": "replace",
-     "id": "spell",
-     "icon": "w_skull",
-     "kind": "charges",
-     "charges": 2,
-     "dmg": 1,
-     "heal": 0.2,
-     "name": "Drain de vie",
-     "desc": "2 fois par combat : le boss perd un cran et tu récupères 20 % de tes PV."
-    }
+    ]
    },
    {
     "id": "demo",
     "name": "Démonologie",
     "stats": "Démons, protection",
+    "icon": "imp",
+    "color": "#9b59d0",
+    "tag": "Tes démons se battent pour toi.",
+    "bonus": {
+     "desc": "Maître des démons : une charge de diablotin de plus.",
+     "fx": {
+      "extraCharge": 1
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Diablotin enragé",
+     "short": "Diablotin",
+     "desc": "Chaque charge élimine 2 mauvaises réponses au lieu d'une.",
+     "set": {
+      "elim": 2
+     }
+    },
     "core": [
      {
-      "id": "l_skin",
-      "name": "Peau de démon",
-      "desc": "+10 % de points de vie.",
+      "id": "l_pact",
+      "name": "Pacte démoniaque",
+      "desc": "Chaque charge de diablotin inutilisée à la fin d'un combat gagné te rend 10 % de tes PV.",
       "fx": {
-       "hp": 0.1
+       "impPact": 0.1
       }
      },
      {
-      "id": "l_imp",
-      "name": "Diablotin amélioré",
-      "desc": "Une charge de diablotin de plus par combat.",
-      "fx": {
-       "extraCharge": 1
-      }
+      "id": "l_void",
+      "name": "Marcheur du Vide",
+      "desc": "Un Marcheur du Vide unique rejoint ta caserne et se renforce avec tes fragments d'âme.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      },
      {
-      "id": "l_link",
-      "name": "Lien spirituel",
-      "desc": "La première erreur de chaque combat fait moitié moins mal.",
-      "fx": {
-       "firstErr": 1
-      }
+      "id": "l_sacri",
+      "name": "Sacrifice démoniaque",
+      "desc": "Champ de bataille : ton héros commence chaque scène avec un bouclier de 30 % de ses PV.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -945,20 +963,19 @@
       "name": "Gardien",
       "talents": [
        {
-        "id": "l_sac",
-        "name": "Sacrifice démoniaque",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 secondes à tous les chronos.",
+        "id": "l_guard",
+        "name": "Garde du Vide",
+        "desc": "Un bouton, une fois par combat : pendant 3 questions, ton démon encaisse les dégâts des mécaniques (poison, gaz, molosses…).",
         "fx": {
-         "bgIn": 0.1,
-         "time": 2
+         "guardBtn": 1
         }
        },
        {
-        "id": "l_void",
-        "name": "Gardien du Vide",
-        "desc": "Chaque combat commence protégé : la première erreur ne fait aucun dégât. Titre « Maître du Vide ».",
+        "id": "l_meta",
+        "name": "Métamorphose démoniaque",
+        "desc": "Un bouton, une fois par combat : pendant 4 questions, chaque bonne réponse retire 2 crans et chaque erreur fait double dégâts. Titre « Maître du Vide ».",
         "fx": {
-         "shieldStart": 1,
+         "demonBtn": 1,
          "title": ", Maître du Vide"
         }
        }
@@ -969,12 +986,11 @@
       "name": "Pacte",
       "talents": [
        {
-        "id": "l_pact",
-        "name": "Pacte de sang",
-        "desc": "+5 % de points de vie et +20 % de PV rendus par l'Esprit.",
+        "id": "l_stone",
+        "name": "Pierre de soins",
+        "desc": "Une Pierre de soins gratuite par donjon (rend 40 % des PV).",
         "fx": {
-         "hp": 0.05,
-         "regen": 0.2
+         "healthstone": 1
         }
        },
        {
@@ -988,57 +1004,58 @@
        }
       ]
      }
-    ],
-    "icon": "imp",
-    "color": "#9b59d0",
-    "tag": "Tes démons se battent pour toi.",
-    "bonus": {
-     "desc": "Maître des démons : une charge de diablotin de plus, +10 % de PV.",
-     "fx": {
-      "extraCharge": 1,
-      "hp": 0.1
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Diablotin enragé",
-     "desc": "Chaque charge élimine 2 mauvaises réponses au lieu d'une.",
-     "set": {
-      "elim": 2
-     },
-     "short": "Diablotin"
-    }
+    ]
    }
   ],
   "priest": [
    {
     "id": "shadow",
     "name": "Ombre",
-    "stats": "Dégâts, résistance",
+    "stats": "Folie, contrôle",
+    "icon": "fear",
+    "color": "#8a5ad0",
+    "tag": "L'ombre frappe et dévore.",
+    "bonus": {
+     "desc": "Folie : chaque erreur en combat charge la Folie ; à 3, ta bonne réponse suivante retire 2 crans.",
+     "fx": {
+      "madness": 3
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "fear",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 1,
+     "later": 1,
+     "name": "Mot de l'ombre : Douleur",
+     "desc": "2 fois par combat : le boss perd un cran tout de suite, puis un autre 3 questions plus tard."
+    },
     "core": [
      {
-      "id": "r_swp",
-      "name": "Mot de l'ombre : Douleur",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "id": "r_silence",
+      "name": "Silence",
+      "desc": "Un bouton, une fois par combat : la mécanique du boss s'arrête pendant 3 questions.",
       "fx": {
-       "bgOut": 0.1
+       "silenceBtn": 1
       }
      },
      {
       "id": "r_vamp",
       "name": "Étreinte vampirique",
-      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+      "desc": "Chaque coup critique te rend 5 % de tes PV.",
       "fx": {
-       "regen": 0.3
+       "critHeal": 0.05
       }
      },
      {
-      "id": "r_dark",
-      "name": "Ténèbres",
-      "desc": "+3 % de chances de coup critique.",
-      "fx": {
-       "crit": 0.03
-      }
+      "id": "r_mc",
+      "name": "Contrôle mental",
+      "desc": "Champ de bataille : un ennemi passe dans ton camp pendant la première scène.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -1047,21 +1064,20 @@
       "name": "Forme d'ombre",
       "talents": [
        {
-        "id": "r_sil",
-        "name": "Silence",
-        "desc": "+2 secondes à tous les chronos et −5 % de dégâts subis.",
+        "id": "r_flay",
+        "name": "Fouet mental",
+        "desc": "La Folie se charge en 2 erreurs au lieu de 3.",
         "fx": {
-         "time": 2,
-         "dmgIn": 0.05
+         "madnessFast": 1
         }
        },
        {
         "id": "r_form",
         "name": "Forme d'ombre",
-        "desc": "−15 % de dégâts subis et +5 % de critique. Titre « Voix du Vide ».",
+        "desc": "La Folie retire 3 crans au lieu de 2, et tu subis 15 % de dégâts en moins. Titre « Voix du Vide ».",
         "fx": {
+         "madnessDmg": 1,
          "dmgIn": 0.15,
-         "crit": 0.05,
          "title": ", Voix du Vide"
         }
        }
@@ -1072,69 +1088,56 @@
       "name": "Discipline",
       "talents": [
        {
-        "id": "r_will",
-        "name": "Volonté intérieure",
-        "desc": "+5 % d'XP et une élimination de mauvaise réponse par combat.",
+        "id": "r_atone",
+        "name": "Expiation",
+        "desc": "Une question ratée puis réussie dans le même combat te rend 10 % de tes PV.",
         "fx": {
-         "xp": 0.05,
-         "elim": 1
+         "atone": 0.1
         }
        },
        {
         "id": "r_pi",
         "name": "Infusion de puissance",
-        "desc": "Les 3 premières bonnes réponses de chaque combat sont des coups critiques. Titre « Disciple ».",
+        "desc": "Un bouton, une fois par combat : ta prochaine bonne réponse compte triple. Titre « Disciple ».",
         "fx": {
-         "opener": 3,
+         "infuseBtn": 1,
          "title": ", Disciple"
         }
        }
       ]
      }
-    ],
-    "icon": "fear",
-    "color": "#8a5ad0",
-    "tag": "L'ombre frappe et dévore.",
-    "bonus": {
-     "desc": "Ombre intérieure : +4 % de critique, −5 % de dégâts subis.",
-     "fx": {
-      "crit": 0.04,
-      "dmgIn": 0.05
-     }
-    },
-    "ability": {
-     "mode": "replace",
-     "id": "spell",
-     "icon": "fear",
-     "kind": "charges",
-     "charges": 2,
-     "dmg": 1,
-     "stun": 1,
-     "name": "Mot de l'ombre : Douleur",
-     "desc": "2 fois par combat : le boss perd un cran et saute son prochain assaut.",
-     "short": "Mot de l'ombre"
-    }
+    ]
    },
    {
     "id": "holy",
     "name": "Sacré",
     "stats": "Soins, protection",
+    "icon": "heal",
+    "color": "#e9e4c9",
+    "tag": "Tu soignes ce qui saigne.",
+    "bonus": {
+     "desc": "Grâce : un Soins supérieurs de plus par combat (3 en tout).",
+     "fx": {
+      "extraCharge": 1
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Soins supérieurs",
+     "desc": "Rend 40 % de tes PV au lieu de 35 %.",
+     "set": {
+      "heal": 0.4
+     }
+    },
     "core": [
      {
-      "id": "r_heal",
-      "name": "Soins améliorés",
-      "desc": "Potions +25 %.",
+      "id": "r_comfort",
+      "name": "Réconfort",
+      "desc": "En révision, +25 % d'XP, en plus du passif de classe.",
       "fx": {
-       "potion": 0.25
-      }
-     },
-     {
-      "id": "r_insp",
-      "name": "Inspiration",
-      "desc": "+5 % d'XP.",
-      "fx": {
-       "xp": 0.05
-      }
+       "xpReview": 0.25
+      },
+      "oc": true
      },
      {
       "id": "r_pws",
@@ -1143,6 +1146,14 @@
       "fx": {
        "shieldStart": 1
       }
+     },
+     {
+      "id": "r_prayer",
+      "name": "Prière de soins",
+      "desc": "Champ de bataille : ton escouade récupère 15 % de ses PV entre deux scènes.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -1151,20 +1162,20 @@
       "name": "Rédemption",
       "talents": [
        {
-        "id": "r_prayer",
-        "name": "Prière de soins",
-        "desc": "+5 % de PV rendus entre deux boss et un Soins rapides de plus par combat.",
+        "id": "r_fervor",
+        "name": "Ferveur",
+        "desc": "En leçon, une erreur ne casse pas ta série 🔥 (une fois par quête).",
         "fx": {
-         "between": 0.05,
-         "extraCharge": 1
-        }
+         "streakSave": 1
+        },
+        "oc": true
        },
        {
         "id": "r_redemp",
         "name": "Esprit de rédemption",
-        "desc": "Une fois par combat, un coup mortel te laisse à 1 PV. Titre « Ange gardien ».",
+        "desc": "Une fois par donjon, à ta mort, tu continues en esprit : 3 questions sans perte de PV, chaque bonne réponse te ranime de 15 %. Titre « Ange gardien ».",
         "fx": {
-         "cheatDeath": 1,
+         "spirit": 1,
          "title": ", Ange gardien"
         }
        }
@@ -1177,72 +1188,73 @@
        {
         "id": "r_well",
         "name": "Puits de lumière",
-        "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+        "desc": "Une potion soigne aussi la moitié de son effet au début du combat suivant du donjon.",
         "fx": {
-         "regen": 0.3
+         "wellLight": 1
         }
        },
        {
         "id": "r_hymn",
         "name": "Hymne divin",
-        "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %. Titre « Voix de la Lumière ».",
+        "desc": "Un bouton, une fois par combat : rends tous tes PV ; le boss regagne 2 crans. Titre « Voix de la Lumière ».",
         "fx": {
-         "heal25": 1,
+         "hymnBtn": 1,
          "title": ", Voix de la Lumière"
         }
        }
       ]
      }
-    ],
-    "icon": "heal",
-    "color": "#e9e4c9",
-    "tag": "Tu soignes ce qui saigne.",
-    "bonus": {
-     "desc": "Grâce : un Soins rapides de plus par combat, potions +20 %.",
-     "fx": {
-      "extraCharge": 1,
-      "potion": 0.2
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Soins supérieurs",
-     "desc": "Rend 45 % de tes PV au lieu de 35 %.",
-     "set": {
-      "heal": 0.45
-     }
-    }
+    ]
    }
   ],
   "rogue": [
    {
     "id": "assa",
     "name": "Assassinat",
-    "stats": "Poisons, coups critiques",
+    "stats": "Vitesse, coups critiques",
+    "icon": "w_dagger",
+    "color": "#8fd14f",
+    "tag": "Un seul coup, au bon endroit.",
+    "bonus": {
+     "desc": "Lames affûtées : une bonne réponse en moins de 3 secondes est toujours un coup critique.",
+     "fx": {
+      "quickCrit": 3
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Éviscération empoisonnée",
+     "short": "Éviscération",
+     "desc": "Ne coûte plus que 40 d'énergie.",
+     "set": {
+      "cost": 40
+     }
+    },
     "core": [
      {
       "id": "o_poison",
-      "name": "Lames empoisonnées",
-      "desc": "+3 % de chances de coup critique.",
+      "name": "Poison mortel",
+      "desc": "Chaque coup critique empoisonne le boss pendant 5 questions ; à la fin, il perd un cran. Un nouveau critique relance le poison.",
       "fx": {
-       "crit": 0.03
+       "poison": 5
       }
      },
      {
-      "id": "o_vicious",
-      "name": "Coups vicieux",
-      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "id": "o_pick",
+      "name": "Vol à la tire",
+      "desc": "Chaque boss vaincu rapporte des pièces en plus (niveau × 10 pc).",
       "fx": {
-       "bgOut": 0.1
-      }
+       "bossGold": 10
+      },
+      "oc": true
      },
      {
-      "id": "o_cunning",
-      "name": "Ruse",
-      "desc": "+5 % d'XP.",
-      "fx": {
-       "xp": 0.05
-      }
+      "id": "o_ambush",
+      "name": "Embuscade",
+      "desc": "Champ de bataille : ton héros frappe toujours en premier.",
+      "fx": {},
+      "soon": true,
+      "oc": true
      }
     ],
     "forks": [
@@ -1253,18 +1265,17 @@
        {
         "id": "o_cold",
         "name": "Sang-froid",
-        "desc": "Chaque combat commence avec 40 d'énergie. +2 % de critique.",
+        "desc": "Chaque combat commence avec 40 d'énergie.",
         "fx": {
-         "energy": 40,
-         "crit": 0.02
+         "energy": 40
         }
        },
        {
         "id": "o_det",
         "name": "Froide détermination",
-        "desc": "Les 3 premières bonnes réponses de chaque combat sont des coups critiques. Titre « Assassin ».",
+        "desc": "Le premier coup critique de chaque combat compte triple. Titre « Assassin ».",
         "fx": {
-         "opener": 3,
+         "firstCritX": 1,
          "title": ", Assassin"
         }
        }
@@ -1275,131 +1286,39 @@
       "name": "Combat",
       "talents": [
        {
-        "id": "o_sword",
-        "name": "Spécialisation épée",
-        "desc": "+4 % de chances de coup critique.",
+        "id": "o_throw",
+        "name": "Lancer",
+        "desc": "L'objet à distance (couteaux de lancer, arc) donne le double de ses caractéristiques.",
         "fx": {
-         "crit": 0.04
+         "slot": {
+          "distance": 1
+         }
         }
        },
        {
-        "id": "o_flurry",
-        "name": "Déluge de lames",
-        "desc": "15 % de chances qu'une bonne réponse frappe deux fois. Titre « Lame dansante ».",
+        "id": "o_adren",
+        "name": "Poussée d'adrénaline",
+        "desc": "Un bouton, une fois par combat : pendant 5 questions, chaque bonne réponse donne double énergie. Titre « Lame dansante ».",
         "fx": {
-         "double": 0.15,
+         "adrenBtn": 1,
          "title": ", Lame dansante"
         }
        }
       ]
      }
-    ],
-    "icon": "w_dagger",
-    "color": "#8fd14f",
-    "tag": "Un seul coup, au bon endroit.",
-    "bonus": {
-     "desc": "Lames affûtées : +5 % de coups critiques.",
-     "fx": {
-      "crit": 0.05
-     }
-    },
-    "ability": {
-     "mode": "buff",
-     "name": "Éviscération empoisonnée",
-     "desc": "Ne coûte plus que 40 d'énergie.",
-     "set": {
-      "cost": 40
-     },
-     "short": "Éviscération"
-    }
+    ]
    },
    {
     "id": "sub",
     "name": "Finesse",
-    "stats": "Esquive, ruse",
-    "core": [
-     {
-      "id": "o_evade",
-      "name": "Évasion",
-      "desc": "+4 % d'esquive.",
-      "fx": {
-       "dodge": 0.04
-      }
-     },
-     {
-      "id": "o_step",
-      "name": "Pas de l'ombre",
-      "desc": "+3 secondes à tous les chronos.",
-      "fx": {
-       "time": 3
-      }
-     },
-     {
-      "id": "o_pick",
-      "name": "Vol à la tire",
-      "desc": "Une fois par combat, un bouton fait disparaître une mauvaise réponse.",
-      "fx": {
-       "elim": 1
-      }
-     }
-    ],
-    "forks": [
-     {
-      "id": "a",
-      "name": "Ombre",
-      "talents": [
-       {
-        "id": "o_prep",
-        "name": "Préparation",
-        "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +5 % de points de vie.",
-        "fx": {
-         "bgIn": 0.1,
-         "hp": 0.05
-        }
-       },
-       {
-        "id": "o_vanish",
-        "name": "Disparition",
-        "desc": "Une fois par combat, une erreur ne te coûte aucun PV. Titre « Ombre insaisissable ».",
-        "fx": {
-         "ignoreErr": "fight",
-         "title": ", Ombre insaisissable"
-        }
-       }
-      ]
-     },
-     {
-      "id": "b",
-      "name": "Ruse",
-      "talents": [
-       {
-        "id": "o_amb",
-        "name": "Embuscade",
-        "desc": "+4 % de chances de coup critique.",
-        "fx": {
-         "crit": 0.04
-        }
-       },
-       {
-        "id": "o_kidney",
-        "name": "Coup de grâce",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Coupe-gorge ».",
-        "fx": {
-         "execute": 1,
-         "title": ", Coupe-gorge"
-        }
-       }
-      ]
-     }
-    ],
+    "stats": "Esquive, butin",
     "icon": "cloak",
     "color": "#6c7a89",
     "tag": "Personne ne te voit venir.",
     "bonus": {
-     "desc": "Pas de velours : +5 % d'esquive, +2 secondes à tous les chronos.",
+     "desc": "Pas de velours : +5 % d'esquive.",
      "fx": {
-      "dodge": 0.05,
-      "time": 2
+      "dodge": 0.05
      }
     },
     "ability": {
@@ -1413,7 +1332,85 @@
      "elim": 1,
      "name": "Coup bas",
      "desc": "Avec 60 d'énergie : le boss perd un cran, saute son prochain assaut, et une mauvaise réponse disparaît."
-    }
+    },
+    "core": [
+     {
+      "id": "o_lock",
+      "name": "Crochetage",
+      "desc": "Le courrier du jour et le coffre de la semaine rapportent 25 % de plus.",
+      "fx": {
+       "mailK": 0.25
+      },
+      "oc": true
+     },
+     {
+      "id": "o_search",
+      "name": "Fouille",
+      "desc": "10 % de chances qu'un boss lâche un objet de plus.",
+      "fx": {
+       "extraLoot": 0.1
+      },
+      "oc": true
+     },
+     {
+      "id": "o_camo",
+      "name": "Camouflage",
+      "desc": "Champ de bataille : ton héros ne peut pas être visé au premier tour.",
+      "fx": {},
+      "soon": true,
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Ombre",
+      "talents": [
+       {
+        "id": "o_step",
+        "name": "Pas de l'ombre",
+        "desc": "Une bonne réponse en moins de 3 secondes au moment d'un assaut te le fait toujours esquiver.",
+        "fx": {
+         "shadowStep": 3
+        }
+       },
+       {
+        "id": "o_vanish",
+        "name": "Disparition",
+        "desc": "Une fois par donjon, au lieu de mourir, tu t'éclipses : le combat s'arrête sans mort, tu le recommences quand tu veux. Titre « Ombre insaisissable ».",
+        "fx": {
+         "vanish": 1,
+         "title": ", Ombre insaisissable"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Ruse",
+      "talents": [
+       {
+        "id": "o_fence",
+        "name": "Receleur",
+        "desc": "Les objets vendus au marchand rapportent 50 % de plus.",
+        "fx": {
+         "sellK": 0.5
+        },
+        "oc": true
+       },
+       {
+        "id": "o_master",
+        "name": "Maître voleur",
+        "desc": "Les donjons rapportent le double de pièces. Titre « Prince des voleurs ».",
+        "fx": {
+         "dungeonGoldK": 1,
+         "title": ", Prince des voleurs"
+        },
+        "oc": true
+       }
+      ]
+     }
+    ]
    }
   ]
  }

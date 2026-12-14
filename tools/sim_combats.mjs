@@ -27,12 +27,15 @@ function hero(ui, cls, path, gearQ) {
 
 // Un combat : renvoie { win, hp }
 function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
-  const TL = G.talentFx(c), ab = G.abilityOf(c), K = dmgK0(lvl, tier) * (hard ? (1 + HA * G.talentPts(c) + (G.talentBranch(c) ? HB : 0)) : 1);
+  const TL = G.talentFx(c), ab = G.abilityOf(c), K = dmgK0(lvl, tier) * (hard ? (1 + HA * G.combatTalentPts(c) + (G.talentBranch(c) ? HB : 0)) : 1);
   const max = G.maxHP(c), crit = G.critChance(c), dodge = G.dodgeChance(c), regen = G.regenPV(c);
-  let hp = Math.min(max, hp0 ?? max), boss = n + (hard ? Math.floor(G.talentPts(c) / 2) : 0), errs = 0, okN = 0, atk = 0, fastRun = true;
+  let hp = Math.min(max, hp0 ?? max), boss = n + (hard ? Math.floor(G.combatTalentPts(c) / 2) : 0), errs = 0, okN = 0, atk = 0, fastRun = true;
+  const WR = .35, LS = .3, QK = .35;   // part d'exercices à écrire, d'écoute, de réponses en moins de 3 s
+  let mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = false, inv = 0, judge = 0, demon = 0, wall = false, used = {};
+  if (TL.totems) TL.dmgIn = (TL.dmgIn || 0) + .1 * (1 + (TL.totemK || 0)) * Math.min(2, TL.totems);
   let shield = TL.shieldStart ? 1 : 0, ign = !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && st.ignUsed), heal25 = !!TL.heal25, cheat = !!TL.cheatDeath, opener = TL.opener || 0;
   let charges = (ab.charges || 0) + (ab.charges ? TL.extraCharge : 0), rage = TL.rage || 0, energy = TL.energy || 0, elimNext = 0, tElim = TL.elim || 0, skip = false, revived = false, pot = potions;
-  const hurt = (d, soft) => { if (shield && !soft) { shield--; return; } if (Math.random() < dodge) return; hp -= Math.round(d * K * (1 - Math.min(.5, TL.dmgIn))); };
+  const hurt = (d, soft, asl) => { if (inv > 0) return 'x'; if (asl && wall) return 'x'; if (shield && !soft) { shield--; if (TL.avenger) boss--; return 'x'; } if (Math.random() < dodge) return 'x'; hp -= Math.round(d * K * (1 - Math.min(.5, TL.dmgIn)) * (asl ? 1 - (TL.assaultIn || 0) : 1) * (demon > 0 && !soft ? 2 : 1)); };
   const ev = tier > 1 ? 3 : EV;
   let guard = 0;
   while (boss > 0 && guard++ < 200) {
@@ -46,27 +49,50 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
     if (ab.kind === 'rage' && rage >= (ab.cost || 100)) { rage -= ab.cost || 100; if (ab.id === 'spell') boss -= ab.dmg; else { elimNext = 1; if (ab.shield) shield += ab.shield; } }
     if (ab.kind === 'energy' && energy >= (ab.cost || 60)) { energy -= ab.cost || 60; if (ab.id === 'spell') { boss -= ab.dmg; if (ab.stun) skip = true; if (ab.elim) elimNext = 1; } else boss -= 3; }
     if (tElim > 0 && !elimNext) { tElim--; elimNext = 1; }
+    // boutons de talents : utilisés tôt (dégâts) ou au besoin (défense)
+    if (TL.judgeBtn && !used.j) { used.j = 1; judge = 3; }
+    if (TL.demonBtn && !used.d) { used.d = 1; demon = 4; }
+    if (TL.infuseBtn && !used.i) { used.i = 1; boss -= 2; }
+    if (TL.conflagBtn && !used.c && hp > max * .6) { used.c = 1; hp -= Math.round(max * .3); boss -= 3; }
+    if (TL.divineBtn && !st.div && hp < max * .5) { st.div = 1; inv = 3; }
+    if (TL.wallBtn && !st.wall) { st.wall = 1; wall = true; }
+    if (TL.hymnBtn && !used.h && hp < max * .3) { used.h = 1; hp = max; boss = Math.min(n, boss + 2); }
+    if (TL.healthstone && !st.hs && hp < max * .35) { st.hs = 1; hp = Math.min(max, hp + Math.round(max * .4)); }
+    if (TL.tapBtn && !used.t && hp > max * .5) { used.t = 1; hp -= Math.round(max * .15); charges++; }
     if (boss <= 0) break;
     const pe = (1 - p) * (elimNext ? .5 : 1); elimNext = 0;
     const ok = Math.random() >= pe;
     if (ok) {
       okN++;
-      const cr = Math.random() < crit || opener > 0 || (TL.execute && boss <= (n / 4));
+      const r = Math.random(), wr = r < WR, ls = !wr && r < WR + LS;
+      const cr = Math.random() < crit * (wr ? 1 + (TL.critWrite || 0) : 1) * (ls ? 1 + (TL.critListen || 0) : 1) || opener > 0 || (TL.execute && boss <= (n / 4)) || (TL.quickCrit && Math.random() < QK);
       if (opener > 0) opener--;
-      boss -= (cr && boss > 1 ? 2 : 1) + (TL.double && Math.random() < TL.double ? 1 : 0) + (TL.dot && okN % TL.dot === 0 ? 1 : 0);
-      if (hp < max) hp = Math.min(max, hp + regen);
+      boss -= (cr && boss > 1 ? 2 : 1) + (TL.double && Math.random() < TL.double ? 1 : 0) + (TL.dot && okN % TL.dot === 0 ? 1 : 0)
+        + (judge > 0 ? (judge--, 1) : 0) + (demon > 0 ? 1 : 0) + (madReady ? (madReady = false, 1 + (TL.madnessDmg || 0)) : 0) + (TL.seal && okN % TL.seal === 0 ? 1 : 0);
+      if (cr) { if (TL.critRage) rage = Math.min(100, rage + TL.critRage); if (TL.critHeal) hp = Math.min(max, hp + Math.round(max * TL.critHeal)); if (TL.poison) poisonT = TL.poison; }
+      if (TL.comboRage && okN % 3 === 0) rage = Math.min(100, rage + TL.comboRage);
+      if (hp < max) hp = Math.min(max, hp + regen * (TL.lowRegen && hp < max / 2 ? 2 : 1) + (TL.healTotem ? 8 : 0));
       if (heal25 && hp < max / 2) { heal25 = false; hp = Math.min(max, hp + Math.round(max * .25)); }
       if (ab.kind === 'rage') rage = Math.min(100, rage + 25); if (ab.kind === 'energy') energy = Math.min(100, energy + 20);
     } else {
       errs++;
       let d = ERR; if (TL.firstErr && errs === 1) d /= 2;
+      if (TL.madness && ++mad >= TL.madness - (TL.madnessFast || 0)) { mad = 0; madReady = true; }
       if (ign) { ign = false; if (TL.ignoreErr === 'dungeon') st.ignUsed = true; } else hurt(d);
     }
     fastRun = fastRun && ok && Math.random() < fast;
-    if (++atk % ev === 0) { if (skip) skip = false; else if (!fastRun) hurt(tier > 1.2 ? 18 : 14, true); fastRun = true; }
+    if (inv > 0) inv--; if (demon > 0) demon--;
+    if (poisonT > 0 && --poisonT === 0) boss--;
+    if (++atk % ev === 0) {
+      if (skip || skipA) { skip = false; skipA = false; }
+      else if (fastRun) { if (TL.assaultAvoidRage) rage = Math.min(100, rage + TL.assaultAvoidRage); if (TL.riposte) boss--; }
+      else if (iceB > 0) iceB--;
+      else { const before = hp; hurt(tier > 1.2 ? 18 : 14, true, true); if (hp < before) { if (TL.assaultRage) rage = Math.min(100, rage + TL.assaultRage); if (TL.frostArmor) skipA = true; } }
+      fastRun = true; }
     if (hp <= 0) {
       if (cheat) { cheat = false; hp = 1; continue; }
-      if (c.cls === 'shaman' && ab.id === 'reincarnation' && !revived) { revived = true; hp = Math.round(max * (ab.revive || .5)); continue; }
+      if (TL.spirit && !st.spirit) { st.spirit = 1; hp = Math.round(max * .15) * 2; continue; }
+      if (c.cls === 'shaman' && (ab.id === 'reincarnation' || TL.reincarn) && !revived && (TL.reincarn || !st.rev)) { revived = true; st.rev = 1; hp = Math.round(max * (ab.revive || .5)); continue; }
       if (pot > 0) { /* trop tard */ }
       return { win: false, hp: 0, errs };
     }
@@ -78,7 +104,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
 // Un donjon complet (sans l'élite), PV portés d'un boss à l'autre ; 1 potion au départ
 function dungeon(c, ui, p, fast, hard) {
   const u = G.D.units[ui], did = G.dungeonOf(c, u), bs = G.D.dungeons[did].bosses, max = G.maxHP(c);
-  const st = { ignUsed: false, pots: 0 }, between = Math.min(1, .15 + .01 * (G.stats(c).spi || 0) + G.talentFx(c).between);
+  const TL0 = G.talentFx(c), st = { ignUsed: false, pots: 0 }, between = Math.min(1, .15 + .01 * (G.stats(c).spi || 0) + G.talentFx(c).between);
   let hp = max, pot = 1, out = [];
   for (let i = 0; i < bs.length; i++) {
     const b = bs[i], tier = i === bs.length - 1 ? 1.3 : 1.15;
@@ -87,7 +113,7 @@ function dungeon(c, ui, p, fast, hard) {
     pot -= st.pots - before;
     out.push(r);
     if (!r.win) return { clear: false, at: i, out };
-    hp = Math.min(max, r.hp + Math.round(max * between));
+    hp = Math.min(max, r.hp + Math.round(max * between) + (TL0.drainSoul ? Math.round(max * TL0.drainSoul) : 0));
   }
   return { clear: true, out, endHP: out[out.length - 1].hp / max };
 }
@@ -96,6 +122,7 @@ function elite(c, ui, p, fast, hard) { const u = G.D.units[ui]; return fight(c, 
 const N = +(E.N || 3000), cls = process.argv[2] || 'paladin';
 const tree = G.D.talents.classes[cls];
 const profiles = [['Sans talent ni adaptation', null, false], ['Sans talent dépensé', null, true], ...tree.flatMap(b => b.forks.map(f => [`${b.name} · ${f.name}`, [b.id, f.id], true]))];
+// abilityOf lit les talents : les pouvoirs à rage du Guerrier, à énergie du Voleur et à charges sont modélisés ci-dessus
 const UNITS = [3, 6, 9, 10];
 console.log(`Classe : ${cls}. ${N} parties par case. Rapidité : 60 % des bonnes réponses assez rapides contre l'assaut. Mécaniques de boss non simulées (le vrai jeu est plus dur).`);
 for (const p of (E.P || '.8,.9').split(',').map(Number)) {

@@ -166,7 +166,8 @@ export function score(c, k) {
 }
 export function stats(c) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };
-  Object.values(c.eq).forEach(k => Object.entries(itemStats(c, k)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
+  const SK = (c.talents?.length && D.talents) ? talentFx(c).slot || {} : {};   // talents qui renforcent un emplacement (arme, bouclier, distance)
+  Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
   const L = levelOf(c.xp).level;
   t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;
@@ -346,7 +347,7 @@ export function bgSpoils(c, b, scenes, res) {
   scenes.slice(0, res.length).forEach((s, i) => {
     const g = res[i] && s && sp[s.id];
     if (!g) return;
-    const cp = Math.round((g.copper || 0) * lv / 2 * k), m = Object.fromEntries(Object.entries(g).filter(([x]) => x !== 'copper'));
+    const cp = Math.round((g.copper || 0) * lv / 2 * k), m = Object.fromEntries(Object.entries(g).filter(([x]) => x !== 'copper').map(([x, v]) => [x, v * (talentFx(c).resDouble && (x === 'wood' || x === 'stone') ? 2 : 1)]));
     copper += cp; Object.entries(m).forEach(([x, v]) => mats[x] = (mats[x] || 0) + v);
     lines.push({ title: s.title, copper: cp, mats: m });
   });
@@ -368,7 +369,7 @@ export function restTick(c) {
   if (bLevel(c, 'inn') < 2) return 0;
   const lv = levelOf(c.xp); if (lv.level >= MAX_LEVEL) return 0;
   const cap = Math.round(lv.need * 1.5), before = c.rested || 0;
-  c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .05 * lv.need));
+  c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .05 * lv.need * (1 + talentFx(c).restK)));
   return Math.round(c.rested - before);
 }
 // Missions du jour (Hôtel niv. 3) : trois par jour, tirées d'après la date
@@ -441,13 +442,14 @@ export function loginCheck(c, now = Date.now()) {
   L.best = Math.max(L.best || 0, L.streak); L.day = today;
   const lv = levelOf(c.xp), k = postMult(c), slot = (L.streak - 1) % 7, maxed = lv.level >= MAX_LEVEL;
   const cap = Math.round(lv.need * 1.5);
-  const addRest = pct => { if (maxed) return 0; const before = c.rested || 0; c.rested = Math.min(cap, before + lv.need * pct / 100 * k); return Math.round(c.rested - before); };
-  const day = { slot, streak: L.streak, rest: addRest(LOGIN_DAYS[slot]), copper: Math.round(lv.level * (4 + slot) * (slot === 6 ? 2 : 1) * k * (maxed ? 3 : 1)), tokens: 0 };
+  const TF = talentFx(c), mk = 1 + TF.mailK;   // Crochetage : courrier et coffre plus riches ; Bénédiction de lumière : repos plus rapide
+  const addRest = pct => { if (maxed) return 0; const before = c.rested || 0; c.rested = Math.min(cap, before + lv.need * pct / 100 * k * (1 + TF.restK)); return Math.round(c.rested - before); };
+  const day = { slot, streak: L.streak, rest: addRest(LOGIN_DAYS[slot]), copper: Math.round(lv.level * (4 + slot) * (slot === 6 ? 2 : 1) * k * (maxed ? 3 : 1) * mk), tokens: 0 };
   if (slot === 6 && bLevel(c, 'post') >= 3) day.tokens = giveTokens(c, 1);
   let week = null;
   if (L.week !== weekNum(today)) {
     L.week = weekNum(today);
-    week = { rest: addRest(25), copper: Math.round(lv.level * 40 * k * (maxed ? 3 : 1)), tokens: giveTokens(c, 1) };
+    week = { rest: addRest(25), copper: Math.round(lv.level * 40 * k * (maxed ? 3 : 1) * mk), tokens: giveTokens(c, 1) };
   }
   c.copper += day.copper + (week ? week.copper : 0);
   return { day, week, mult: k };
@@ -548,10 +550,10 @@ export function talentsCheck(c) {
 }
 export const respecCost = c => levelOf(c.xp).level * 20;
 export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
-const TFX0 = { hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+const TFX0 = { restK: 0, mailK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 export function talentFx(c) {
   const o = { ...TFX0 };
-  const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else o[k] = v; });
+  const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else if (v && typeof v === 'object') o[k] = { ...(o[k] || {}), ...v }; else o[k] = v; });
   const br = talentBranch(c); if (br?.bonus) add(br.bonus.fx);          // bonus de spécialisation, dès le choix de la branche
   talentsOf(c).forEach(t => add(t.fx));
   return o;
@@ -561,6 +563,15 @@ export function talentFx(c) {
 export function abilityOf(c) {
   const base = D.classes.classes[c.cls].ability, a = talentBranch(c)?.ability;
   if (!a) return base;
-  if (a.mode === 'buff') return { ...base, ...a.set, name: a.name, short: a.short, desc: a.desc, spec: 'buff', baseName: base.name };
-  const { mode, ...rest } = a; return { ...rest, spec: 'replace', baseName: base.name };
+  const T = talentFx(c), cost = T.abCost ? { cost: T.abCost } : {};
+  if (a.mode === 'buff') return { ...base, ...a.set, ...cost, name: a.name, short: a.short, desc: a.desc, spec: 'buff', baseName: base.name };
+  const { mode, ...rest } = a; return { ...rest, ...cost, spec: 'replace', baseName: base.name };
 }
+
+// Vente au marchand : un quart de la valeur de l'objet (niveau et rareté), +50 % avec Receleur
+export const sellPrice = (c, k) => { const it = item(k); if (!it) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + talentFx(c).sellK))); };
+export const itemWorn = (c, k) => Object.values(c.eq).includes(k) || (c.recruits || []).some(r => Object.values(r.eq || {}).includes(k));
+export function sellItem(c, k) { if (itemWorn(c, k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); c.inv.splice(i, 1); c.copper += p; return p; }
+
+// Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
+export const combatTalentPts = c => talentsOf(c).filter(t => !t.oc).length;

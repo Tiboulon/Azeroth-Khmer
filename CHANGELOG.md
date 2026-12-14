@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.45.0 — Refonte des talents : une identité par classe (étape 1)
+*14 décembre 2026*
+
+- Nouveaux arbres pour les 7 classes : chaque classe a ses domaines propres (Guerrier : assauts et rage ; Paladin : dialogues et protections ; Mage : écrit et chronos ; Chaman : écoute et totems ; Démoniste : sacrifice et révision ; Prêtre : Folie et soins ; Voleur : vitesse, or et butin). Les talents précédents sont rendus : les points sont à replacer.
+- Boutons de talents en combat, à toucher quand tu veux : Bouclier divin, Jugement, Mur protecteur, Comète de givre, Distorsion temporelle (rembobine la dernière erreur), Conflagration, Connexion, Garde du Vide, Métamorphose démoniaque, Silence, Infusion de puissance, Hymne divin, Poussée d'adrénaline, Pierre de soins, Coup de bouclier.
+- Mécaniques nouvelles : totems à poser au début du combat (Chaman), Folie qui se charge à chaque erreur (Prêtre Ombre), poison, Mot de l'ombre qui frappe 3 questions plus tard, Corruption d'un boss à l'autre, Esprit de rédemption, Disparition, Portail pour repartir avec tous ses PV.
+- Effets hors combat : pièces des boss, objets en plus, coffre et courrier plus riches, repos plus rapide, XP des dialogues, de l'écrit et de la révision, quêtes de grammaire, 3 étoiles avec une erreur de plus, série 🔥 protégée en leçon.
+- Vente au marchand : bouton « Vendre » dans le Sac (les objets portés ne se vendent pas).
+- Démoniste : les fragments d'âme existent enfin (un par mot maîtrisé en révision) et s'affichent sur la fiche du héros.
+- Les ennemis ne s'adaptent plus qu'aux talents de combat : un talent de butin, d'XP ou de Bastion ne les renforce pas. Réincarnation : une fois par donjon, comme annoncé. Soins supérieurs : 40 %.
+- Les talents de champ de bataille et de recrues sont affichés mais s'activeront à l'étape 2.
+
 ## 0.44.0 — Difficulté réglée par simulation
 *14 décembre 2026*
 
