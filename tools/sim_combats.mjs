@@ -7,8 +7,9 @@ const j = p => JSON.parse(fs.readFileSync(R + p, 'utf8'));
 Object.assign(G.D, { classes: j('data/wow/classes.json'), items: j('data/wow/items.json'), dungeons: j('data/wow/dungeons.json'), talents: j('data/wow/talents.json'), units: [] });
 for (let i = 0; i <= 10; i++) { const u = j(`data/units/a1-${String(i).padStart(2, '0')}.json`); G.D.units.push(u); G.D.unitById[u.id] = u; }
 const E = process.env, SL = +(E.SLOPE || .13), HA = +(E.HA || .05), HB = +(E.HB || .06), ET = +(E.ETIER || 1.15), EV = +(E.EEV || 3), GQ = +(E.GQ || 1);
+if (E.CD) { G.STAT_FX.crit = m => m / +E.CD; G.STAT_FX.critMax = +(E.CM || .3); }
 if (E.RG) G.STAT_FX.regen = spi => Math.round(spi * +E.RG);
-const ERR = 23, dmgK0 = (lvl, tier) => (1 + .1 * Math.max(0, lvl - 1) + (SL - .1) * Math.max(0, lvl - 12)) * tier;
+const DK = +(E.DK || .88), ERR = 23, dmgK0 = (lvl, tier) => (1 + .1 * Math.max(0, lvl - 1) + (SL - .1) * Math.max(0, lvl - 12)) * tier * DK;
 const xpFor = L => { let x = 0; for (let l = 1; l < L; l++) x += G.xpToNext(l); return x; };
 
 // Personnage type au moment de l'unité ui : niveau de fin d'unité, meilleur butin des donjons précédents

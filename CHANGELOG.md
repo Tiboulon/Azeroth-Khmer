@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.46.0 — Coups critiques plus rares, mais qui comptent
+*14 décembre 2026*
+
+- La caractéristique principale donne moins de chances de coup critique : environ 8 % à A1-3 et 17 % à A1-9 (au lieu de 22 % et 44 %), plafond à 30 % au lieu de 45 %. Les talents de critique redeviennent utiles à haut niveau.
+- Pour ne pas rendre le jeu plus dur, les dégâts des élites et des boss baissent de 12 % : la simulation donne la même réussite qu'avant à 85 % de bonnes réponses (un peu meilleure en début de jeu).
+
 ## 0.45.0 — Refonte des talents : une identité par classe (étape 1)
 *14 décembre 2026*
 

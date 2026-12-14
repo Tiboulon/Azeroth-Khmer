@@ -1469,7 +1469,8 @@ const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.rou
 const hardK = (c = me()) => c ? 1 + .05 * combatTalentPts(c) + (talentBranch(c) ? .06 : 0) : 1;
 const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 // Courbe réglée par simulation (v0.44) : +10 % par niveau, +3 % de plus par niveau au-delà du 12
-const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK();
+// v0.46 : ×0,88 pour compenser la baisse du critique (même difficulté qu'avant, simulation à l'appui)
+const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
 const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
