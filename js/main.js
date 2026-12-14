@@ -1869,7 +1869,7 @@ function runSession(cfg) {
     ['demonBtn', '😈', 'fight', () => { R.demon = 4; }],
     ['silenceBtn', '🔇', 'fight', () => { R.mute = 3; mid = null; }, () => !!MID],
     ['infuseBtn', '💪', 'fight', () => { R.infuse = true; }],
-    ['hymnBtn', '🎶', 'fight', () => { R.hp = R.hpMax; R.bossHP = Math.min(R.bossMax, R.bossHP + 2); sfx('lvl'); }, () => R.hp < R.hpMax],
+    ['hymnBtn', '🎶', 'fight', () => { R.hp = Math.min(R.hpMax, R.hp + pct(.5)); R.bossHP = Math.min(R.bossMax, R.bossHP + 2); sfx('lvl'); }, () => R.hp < R.hpMax],
     ['adrenBtn', '⚡', 'fight', () => { R.adren = 5; }],
     ['bashBtn', '🛡️', 'fight', () => { R.cast = false; $('.castbox')?.remove(); }, () => R.cast]];
   function tbOn([key, , scope, , cond]) { return combat && TL[key] && !(scope === 'dungeon' && dungeonRun ? DF[key] : R.tb[key]) && (!cond || cond()); }
@@ -1938,7 +1938,7 @@ function runSession(cfg) {
       if (R.imp) { R.imp = false; later(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; later(() => floatText('🐍 Le venin se dissipe'), 500); }
       if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) + R.rgn) * healK())); if (g > 0) { R.hp += g; later(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
-      if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .15); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
+      if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
       if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
       if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; later(() => floatText('🛡️ Bouclier du croisé'), 300); }
       if (mid === 'chain') R.chain = 0;
@@ -2085,7 +2085,7 @@ function runSession(cfg) {
     if (R.spirit > 0) { R.dead = false; return show(); }
     if (TL.spirit && dungeonRun && !DF.spirit) {
       DF.spirit = 1; R.dead = false; R.hp = 0; R.spirit = 3; sfx('lvl');
-      await modal(`<h2>👼 ${esc(talentName('spirit'))}</h2><p>Tu continues en esprit : pendant 3 questions, rien ne te blesse, et chaque bonne réponse te ranime de 15 %. S'il ne te reste aucun PV ensuite, tu tombes pour de bon.</p>`, [{ t: 'Continuer en esprit' }]);
+      await modal(`<h2>👼 ${esc(talentName('spirit'))}</h2><p>Tu continues en esprit : pendant 3 questions, rien ne te blesse, et chaque bonne réponse te ranime de 10 %. S'il ne te reste aucun PV ensuite, tu tombes pour de bon.</p>`, [{ t: 'Continuer en esprit' }]);
       return show();
     }
     if (TL.vanish && dungeonRun && !DF.van) {
@@ -2094,7 +2094,7 @@ function runSession(cfg) {
       c.dhp = { did: cfg.did, hp: Math.max(1, cfg.hp0), t: Date.now() }; saveLocal(); return leave();
     }
     if (R.tCheat) { R.tCheat = false; R.dead = false; R.hp = 1; sfx('lvl'); await modal(`<h2>❄️ ${esc(talentName('cheatDeath'))}</h2><p>Le coup aurait dû t'achever : tu restes debout avec 1 point de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
-    if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && (TL.reincarn || !(dungeonRun && DF.rev))) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .5)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .5) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
+    if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
@@ -2120,14 +2120,14 @@ function runSession(cfg) {
   if (combat && TL.totems) pickTotems().then(show); else show();
   async function pickTotems() {
     const pw = 1 + (TL.totemK || 0), n = Math.min(2, TL.totems), T = [
-      { id: 'force', name: 'Totem de Force', d: `+${5 * pw} % de critique` }, { id: 'stone', name: 'Totem de Peau de pierre', d: `−${10 * pw} % de dégâts subis` },
-      { id: 'wind', name: 'Totem du Vent', d: `+${3 * pw} secondes aux chronos` }, ...(TL.healTotem ? [{ id: 'heal', name: 'Totem guérisseur', d: `+${8 * pw} PV par bonne réponse` }] : [])];
+      { id: 'force', name: 'Totem de Force', d: `+${5 * pw} % de critique` }, { id: 'stone', name: 'Totem de Peau de pierre', d: `−${6 * pw} % de dégâts subis` },
+      { id: 'wind', name: 'Totem du Vent', d: `+${3 * pw} secondes aux chronos` }, ...(TL.healTotem ? [{ id: 'heal', name: 'Totem guérisseur', d: `+${4 * pw} PV par bonne réponse` }] : [])];
     R.totem = {};
     for (let i = 0; i < n; i++) {
       const left = T.filter(t => !R.totem[t.id]);
       const pick = await modal(`<h2>${icon('totem', { frame: false, size: 28, color: '#3fb58a' })} Pose ${n > 1 ? `ton ${i ? 'second' : 'premier'} totem` : 'un totem'}</h2><p class="small muted">Il reste planté tout le combat.</p>`, left.map(t => ({ t: `${t.name} : ${t.d}` })));
       const t = left[pick] || left[0]; R.totem[t.id] = 1;
-      if (t.id === 'force') R.totem.force = .05 * pw; if (t.id === 'stone') TL.dmgIn = (TL.dmgIn || 0) + .1 * pw; if (t.id === 'wind') TL.time = (TL.time || 0) + 3 * pw; if (t.id === 'heal') R.rgn = 8 * pw;
+      if (t.id === 'force') R.totem.force = .05 * pw; if (t.id === 'stone') TL.dmgIn = (TL.dmgIn || 0) + .06 * pw; if (t.id === 'wind') TL.time = (TL.time || 0) + 3 * pw; if (t.id === 'heal') R.rgn = 4 * pw;
     }
   }
 }

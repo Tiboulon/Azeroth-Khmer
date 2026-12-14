@@ -185,7 +185,7 @@ export const STAT_FX = {
   regen: spi => Math.round(spi * .6),   // réglé par simulation (v0.44) : l'Esprit soignait trop à haut niveau
   resCrit: res => res * .01, resCritDmg: res => res * .02
 };
-export function maxHP(c) { const s = stats(c); return Math.round(STAT_FX.hp(s.sta) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }
+export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.sta) + (D.classes.classes[c.cls]?.hpFlat || 0)) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }   // hpFlat : Armure du mage et du démoniste, surtout utile en début de jeu
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
 export function critChance(c) { const s = stats(c); return Math.min(STAT_FX.critMax, STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit); }
 export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi) + talentFx(c).dodge; }

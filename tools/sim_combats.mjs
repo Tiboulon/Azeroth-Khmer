@@ -33,7 +33,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
   let hp = Math.min(max, hp0 ?? max), boss = n + (hard ? Math.floor(G.combatTalentPts(c) / 2) : 0), errs = 0, okN = 0, atk = 0, fastRun = true;
   const WR = .35, LS = .3, QK = .35;   // part d'exercices à écrire, d'écoute, de réponses en moins de 3 s
   let mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = false, inv = 0, judge = 0, demon = 0, wall = false, used = {};
-  if (TL.totems) TL.dmgIn = (TL.dmgIn || 0) + .1 * (1 + (TL.totemK || 0)) * Math.min(2, TL.totems);
+  if (TL.totems) TL.dmgIn = (TL.dmgIn || 0) + .06 * (1 + (TL.totemK || 0)) * Math.min(2, TL.totems);
   let shield = TL.shieldStart ? 1 : 0, ign = !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && st.ignUsed), heal25 = !!TL.heal25, cheat = !!TL.cheatDeath, opener = TL.opener || 0;
   let charges = (ab.charges || 0) + (ab.charges ? TL.extraCharge : 0), rage = TL.rage || 0, energy = TL.energy || 0, elimNext = 0, tElim = TL.elim || 0, skip = false, revived = false, pot = potions;
   const hurt = (d, soft, asl) => { if (inv > 0) return 'x'; if (asl && wall) return 'x'; if (shield && !soft) { shield--; if (TL.avenger) boss--; return 'x'; } if (Math.random() < dodge) return 'x'; hp -= Math.round(d * K * (1 - Math.min(.5, TL.dmgIn)) * (asl ? 1 - (TL.assaultIn || 0) : 1) * (demon > 0 && !soft ? 2 : 1)); };
@@ -57,7 +57,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
     if (TL.conflagBtn && !used.c && hp > max * .6) { used.c = 1; hp -= Math.round(max * .3); boss -= 3; }
     if (TL.divineBtn && !st.div && hp < max * .5) { st.div = 1; inv = 3; }
     if (TL.wallBtn && !st.wall) { st.wall = 1; wall = true; }
-    if (TL.hymnBtn && !used.h && hp < max * .3) { used.h = 1; hp = max; boss = Math.min(n, boss + 2); }
+    if (TL.hymnBtn && !used.h && hp < max * .3) { used.h = 1; hp = Math.min(max, hp + Math.round(max * .5)); boss = Math.min(n, boss + 2); }
     if (TL.healthstone && !st.hs && hp < max * .35) { st.hs = 1; hp = Math.min(max, hp + Math.round(max * .4)); }
     if (TL.tapBtn && !used.t && hp > max * .5) { used.t = 1; hp -= Math.round(max * .15); charges++; }
     if (boss <= 0) break;
@@ -72,7 +72,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
         + (judge > 0 ? (judge--, 1) : 0) + (demon > 0 ? 1 : 0) + (madReady ? (madReady = false, 1 + (TL.madnessDmg || 0)) : 0) + (TL.seal && okN % TL.seal === 0 ? 1 : 0);
       if (cr) { if (TL.critRage) rage = Math.min(100, rage + TL.critRage); if (TL.critHeal) hp = Math.min(max, hp + Math.round(max * TL.critHeal)); if (TL.poison) poisonT = TL.poison; }
       if (TL.comboRage && okN % 3 === 0) rage = Math.min(100, rage + TL.comboRage);
-      if (hp < max) hp = Math.min(max, hp + regen * (TL.lowRegen && hp < max / 2 ? 2 : 1) + (TL.healTotem ? 8 : 0));
+      if (hp < max) hp = Math.min(max, hp + regen * (TL.lowRegen && hp < max / 2 ? 2 : 1) + (TL.healTotem ? 4 : 0));
       if (heal25 && hp < max / 2) { heal25 = false; hp = Math.min(max, hp + Math.round(max * .25)); }
       if (ab.kind === 'rage') rage = Math.min(100, rage + 25); if (ab.kind === 'energy') energy = Math.min(100, energy + 20);
     } else {
@@ -92,8 +92,8 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
       fastRun = true; }
     if (hp <= 0) {
       if (cheat) { cheat = false; hp = 1; continue; }
-      if (TL.spirit && !st.spirit) { st.spirit = 1; hp = Math.round(max * .15) * 2; continue; }
-      if (c.cls === 'shaman' && (ab.id === 'reincarnation' || TL.reincarn) && !revived && (TL.reincarn || !st.rev)) { revived = true; st.rev = 1; hp = Math.round(max * (ab.revive || .5)); continue; }
+      if (TL.spirit && !st.spirit) { st.spirit = 1; hp = Math.round(max * .1) * 2; continue; }
+      if (c.cls === 'shaman' && (ab.id === 'reincarnation' || TL.reincarn) && !revived && !st.rev) { revived = true; st.rev = 1; hp = Math.round(max * (ab.revive || .3)); continue; }
       if (pot > 0) { /* trop tard */ }
       return { win: false, hp: 0, errs };
     }

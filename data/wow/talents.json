@@ -625,16 +625,16 @@
      "mode": "buff",
      "name": "Réincarnation de l'orage",
      "short": "Réincarnation",
-     "desc": "Après une mort, tu reviens avec 75 % de tes PV au lieu de 50 %.",
+     "desc": "Après une mort, tu reviens avec 50 % de tes PV au lieu de 30 %.",
      "set": {
-      "revive": 0.75
+      "revive": 0.5
      }
     },
     "core": [
      {
       "id": "s_totems",
       "name": "Totems",
-      "desc": "Au début de chaque combat, tu poses un totem au choix : Force (+5 % de critique), Peau de pierre (−10 % de dégâts subis) ou Vent (+3 s aux chronos).",
+      "desc": "Au début de chaque combat, tu poses un totem au choix : Force (+5 % de critique), Peau de pierre (−6 % de dégâts subis) ou Vent (+3 s aux chronos).",
       "fx": {
        "totems": 1
       }
@@ -725,15 +725,15 @@
      "icon": "totem",
      "kind": "charges",
      "charges": 2,
-     "heal": 0.35,
+     "heal": 0.2,
      "name": "Vague de soins",
-     "desc": "2 fois par combat : tu récupères 35 % de tes PV. Remplace la Réincarnation."
+     "desc": "2 fois par combat : tu récupères 20 % de tes PV. Remplace la Réincarnation."
     },
     "core": [
      {
       "id": "s_heal",
       "name": "Totem guérisseur",
-      "desc": "Au début de chaque combat, tu poses un totem au choix, dont Guérisseur (+8 PV par bonne réponse).",
+      "desc": "Au début de chaque combat, tu poses un totem au choix, dont Guérisseur (+4 PV par bonne réponse).",
       "fx": {
        "totems": 1,
        "healTotem": 1
@@ -773,7 +773,7 @@
        {
         "id": "s_ancest",
         "name": "Esprit ancestral",
-        "desc": "Tu retrouves la Réincarnation (une fois par combat, à 50 %), en plus de la Vague de soins. Titre « Voix des ancêtres ».",
+        "desc": "Tu retrouves la Réincarnation (une fois par donjon, à 30 %), en plus de la Vague de soins. Titre « Voix des ancêtres ».",
         "fx": {
          "reincarn": 1,
          "title": ", Voix des ancêtres"
@@ -1116,17 +1116,18 @@
     "color": "#e9e4c9",
     "tag": "Tu soignes ce qui saigne.",
     "bonus": {
-     "desc": "Grâce : un Soins supérieurs de plus par combat (3 en tout).",
+     "desc": "Grâce : +20 % de PV rendus par l'Esprit.",
      "fx": {
-      "extraCharge": 1
+      "regen": 0.2
      }
     },
     "ability": {
      "mode": "buff",
      "name": "Soins supérieurs",
-     "desc": "Rend 40 % de tes PV au lieu de 35 %.",
+     "desc": "Un seul soin par combat, mais il rend 45 % de tes PV (au lieu de deux fois 35 %).",
      "set": {
-      "heal": 0.4
+      "heal": 0.45,
+      "charges": 1
      }
     },
     "core": [
@@ -1142,9 +1143,9 @@
      {
       "id": "r_pws",
       "name": "Mot de pouvoir : Bouclier",
-      "desc": "Chaque combat commence protégé : la première erreur ne fait aucun dégât.",
+      "desc": "Au début de chaque combat, un bouclier absorbe la moitié des dégâts de ta première erreur.",
       "fx": {
-       "shieldStart": 1
+       "firstErr": 1
       }
      },
      {
@@ -1173,7 +1174,7 @@
        {
         "id": "r_redemp",
         "name": "Esprit de rédemption",
-        "desc": "Une fois par donjon, à ta mort, tu continues en esprit : 3 questions sans perte de PV, chaque bonne réponse te ranime de 15 %. Titre « Ange gardien ».",
+        "desc": "Une fois par donjon, à ta mort, tu continues en esprit : 3 questions sans perte de PV, chaque bonne réponse te ranime de 10 %. Titre « Ange gardien ».",
         "fx": {
          "spirit": 1,
          "title": ", Ange gardien"
@@ -1196,7 +1197,7 @@
        {
         "id": "r_hymn",
         "name": "Hymne divin",
-        "desc": "Un bouton, une fois par combat : rends tous tes PV ; le boss regagne 2 crans. Titre « Voix de la Lumière ».",
+        "desc": "Un bouton, une fois par combat : rends la moitié de tes PV ; le boss regagne 2 crans. Titre « Voix de la Lumière ».",
         "fx": {
          "hymnBtn": 1,
          "title": ", Voix de la Lumière"

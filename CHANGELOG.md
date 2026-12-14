@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.47.0 — Soigneurs moins tolérants, Mage et Démoniste plus solides au début
+*14 décembre 2026*
+
+- Mage : Armure de mage, +60 PV. Démoniste : Armure démoniaque, +40 PV. Un vrai coup de pouce en début de jeu (A1-3 : de 41 à 65 % de donjons réussis pour le Mage, de 61 à 73 % pour le Démoniste, à 85 % de bonnes réponses), plus léger ensuite.
+- Prêtre Sacré : Soins supérieurs devient un seul grand soin de 45 % par combat ; le bonus de voie Grâce donne +20 % de PV par l'Esprit ; Mot de pouvoir : Bouclier absorbe la moitié de la première erreur ; Hymne divin rend la moitié des PV ; Esprit de rédemption ranime de 10 % par bonne réponse.
+- Chaman : la Réincarnation ramène à 30 % des PV (50 % en Amélioration) ; Vague de soins rend 20 % ; Totem de Peau de pierre −6 % de dégâts ; Totem guérisseur +4 PV ; Esprit ancestral : une fois par donjon.
+- Résultat simulé à 85 % de bonnes réponses en milieu de jeu : 90 à 96 % de donjons réussis pour toutes les classes (Voleur 99 %), au lieu de 97 à 100 % pour le Prêtre et le Chaman.
+
 ## 0.46.0 — Coups critiques plus rares, mais qui comptent
 *14 décembre 2026*
 

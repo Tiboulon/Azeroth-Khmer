@@ -84,12 +84,13 @@
         "kind": "charges",
         "charges": 1
       },
-      "passive": "+15 % d'XP en dictée, saisie et zone d'écriture.",
+      "passive": "+15 % d'XP en dictée, saisie et zone d'écriture. Armure de mage : +60 PV.",
       "start": [
         "recruit_shirt"
       ],
       "gi": "mage",
-      "bg": "#173f52"
+      "bg": "#173f52",
+      "hpFlat": 60
     },
     "shaman": {
       "name": "Chaman",
@@ -100,8 +101,9 @@
       "ability": {
         "id": "reincarnation",
         "name": "Réincarnation",
-        "desc": "Une fois par donjon, si tu tombes à 0 PV, tu reviens avec la moitié de tes points de vie.",
-        "kind": "passive"
+        "desc": "Une fois par donjon, si tu tombes à 0 PV, tu reviens avec 30 % de tes points de vie.",
+        "kind": "passive",
+        "revive": 0.3
       },
       "passive": "Totem de l'eau : +15 % d'XP sur les exercices d'écoute.",
       "start": [
@@ -124,12 +126,13 @@
         "kind": "charges",
         "charges": 2
       },
-      "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme.",
+      "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme. Armure démoniaque : +40 PV.",
       "start": [
         "recruit_shirt"
       ],
       "gi": "warlock",
-      "bg": "#33264f"
+      "bg": "#33264f",
+      "hpFlat": 40
     },
     "priest": {
       "name": "Prêtre",
