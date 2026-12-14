@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.40.0", "date": "2026-12-14", "title": "Talents : une branche, une spécialisation",
+    "items": [
+      "Les arbres de talents changent de forme : on choisit une branche (par exemple Protection ou Sacré pour le Paladin), ses 3 talents de base, puis une spécialisation parmi deux, avec son talent et son ultime.",
+      "Chaque classe a ainsi 4 ultimes possibles : Bouclier divin, Marteau de courroux, Faveur divine ou Bénédiction de sagesse pour le Paladin.",
+      "1 point toutes les 2 unités de l'A1 : 5 points en tout. Les talents de la version précédente sont rendus : les points sont à replacer.",
+      "Réinitialiser ses talents est possible au panneau Talents, contre des pièces (20 pc par niveau).",
+      "Chaque ultime donne un titre, à choisir sous l'arbre."
+    ]
+  },
+  {
     "v": "0.39.0", "date": "2026-12-14", "title": "Arbres de talents de classe",
     "items": [
       "Nouveau panneau Talents dans l'onglet Héros : chaque classe a deux branches (par exemple Protection et Sacré pour le Paladin), chacune avec 3 talents, un pont et un talent ultime.",

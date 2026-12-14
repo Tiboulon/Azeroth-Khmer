@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -396,27 +396,38 @@ function carnetHTML(c) {
 wire.char = c => {
   wireSpeak(); wireDoll(c, 'hero', hub);
   $$('[data-tal]').forEach(b => b.onclick = async () => {
-    const t = talentTree(c).flatMap(x => x.talents).find(x => x.id === b.dataset.tal), st = talentState(c, t.id);
+    const t = talentTree(c).flatMap(x => [...x.core, ...x.forks.flatMap(f => f.talents)]).find(x => x.id === b.dataset.tal), st = talentState(c, t.id);
+    const br = talentTree(c).find(x => [...x.core, ...x.forks.flatMap(f => f.talents)].includes(t)), fk = br.forks.find(f => f.talents.includes(t));
     if (st === 'open') {
-      const ok = await modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p><p class="small muted">Il te reste ${talentFree(c)} point(s). Tous les talents seront à toi à la fin de l'A1 : tu choisis seulement l'ordre.</p>`, [{ t: 'Apprendre' }, { t: 'Plus tard', c: 'ghost' }]);
+      const first = !(c.talents || []).length, fork1 = fk && fk.talents[0] === t;
+      const warn = first ? `<p class="small" style="color:var(--gold)">Ce premier talent te fait choisir la branche <b>${esc(br.name)}</b> : l'autre branche se ferme.</p>` : fork1 ? `<p class="small" style="color:var(--gold)">Tu choisis la spécialisation <b>${esc(fk.name)}</b> : l'autre se ferme.</p>` : '';
+      const ok = await modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>${warn}<p class="small muted">Il te reste ${talentFree(c)} point(s). Changer d'avis reste possible : réinitialiser coûte ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Apprendre' }, { t: 'Plus tard', c: 'ghost' }]);
       if (ok === 0 && learnTalent(c, t.id)) { sfx('lvl'); saveLocal(); toast(`Talent appris : ${t.name}`); hub(); }
     } else {
-      const why = { on: 'Déjà appris.', locked: 'Apprends d\'abord les talents au-dessus dans cette branche.', bridge: 'Ce pont demande aussi 2 points dans l\'autre branche.', nopts: 'Plus de point libre : termine une unité de l\'A1 pour en gagner un.' }[st] || '';
+      const why = { on: 'Déjà appris.', locked: 'Apprends d\'abord les talents au-dessus.', other: 'Tu as choisi un autre chemin. Réinitialise tes talents pour le prendre.', nopts: 'Plus de point libre : un point toutes les 2 unités de l\'A1.' }[st] || '';
       modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>${why ? `<p class="small muted">${why}</p>` : ''}`, [{ t: 'OK' }]);
     }
   });
+  $('[data-respec]')?.addEventListener('click', async () => {
+    const cost = respecCost(c);
+    if (c.copper < cost) return toast(`Il faut ${money(cost).replace(/<[^>]+>/g, '')} pour réinitialiser.`);
+    if (await modal(`<h2>Réinitialiser les talents ?</h2><p>Tu récupères tous tes points et tu peux choisir une autre branche ou une autre spécialisation.</p><p>Coût : ${money(cost)}</p>`, [{ t: 'Réinitialiser' }, { t: 'Annuler', c: 'ghost' }]) === 0 && resetTalents(c)) { saveLocal(); toast('Talents réinitialisés'); hub(); }
+  });
   $('[data-titlesel]')?.addEventListener('change', e => { c.titleSel = e.target.value; saveLocal(); hub(); });
 };
-// Arbre de talents de classe : deux branches côte à côte ; rangs 1-3, pont, ultime
+// Arbre de talents de classe : choisir une branche, ses 3 talents de base, puis une spécialisation (talent + ultime)
 function talentsHTML(c) {
   const tree = talentTree(c); if (!tree.length) return '';
-  const free = talentFree(c), got = (c.talents || []).length, earned = talentPts(c);
-  const RK = ['1', '2', '3', 'Pont', 'Ultime'];
-  const col = b => `<div class="tcol"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>${b.talents.map((t, i) => { const st = talentState(c, t.id); return `<button class="tal ${st}${i === 4 ? ' ult' : ''}${i === 3 ? ' bridge-t' : ''}" data-tal="${t.id}"><span class="trk">${RK[i]}</span><b>${esc(t.name)}</b><span class="small">${esc(t.desc)}</span></button>`; }).join('')}</div>`;
+  const free = talentFree(c), got = (c.talents || []).length, earned = talentPts(c), mine = talentBranch(c);
+  const tal = (t, cls, rk) => `<button class="tal ${talentState(c, t.id)} ${cls}" data-tal="${t.id}"><span class="trk">${rk}</span><b>${esc(t.name)}</b><span class="small">${esc(t.desc)}</span></button>`;
+  const branch = b => `<div class="tbranch ${mine && mine !== b ? 'closed' : ''}"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>
+    ${b.core.map((t, i) => tal(t, 'core', i + 1)).join('')}
+    <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
   const opts = titleOptions(c);
   return `<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
-    <p class="small muted">${got} / 10 appris · ${earned} point(s) gagnés. Chaque unité de l'A1 terminée donne un point. Le pont d'une branche demande 2 points dans l'autre ; l'ultime demande le pont.</p>
-    <div class="ttree">${tree.map(col).join('')}</div>
+    <p class="small muted">${got} / 5 appris · ${earned} point(s) gagnés (1 toutes les 2 unités de l'A1). Choisis une branche, prends ses 3 talents, puis une spécialisation et son ultime.</p>
+    ${(mine ? [mine, ...tree.filter(b => b !== mine)] : tree).map(branch).join('')}
+    ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}
     ${opts.length ? `<label class="small row" style="margin-top:8px;gap:6px">Titre porté : <select data-titlesel class="inp" style="flex:1"><option value="">(aucun)</option>${opts.map(o => `<option value="${esc(o)}" ${o === examSuffixSel(c) ? 'selected' : ''}>${esc(o.replace(/^, /, ''))}</option>`).join('')}</select></label>` : ''}</div>`;
 }
 const examSuffixSel = c => titled(c).slice(titled(c).indexOf(c.name) + c.name.length);
@@ -1755,7 +1766,7 @@ function runSession(cfg) {
   }
   function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow })); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-telim]')?.addEventListener('click', tElim); $('[data-quit]').onclick = quit; }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentTree(c).flatMap(b => b.talents).find(t => (c.talents || []).includes(t.id) && t.fx[key]) || {}).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || {}).name || 'Talent'; }
   function drink() {
     if (R.potUsed || !(c.bag.potion > 0)) return;
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');

@@ -553,7 +553,6 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 
 .tr.tri{display:inline;font-size:.8em}
 
-.ttree{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tcol{display:flex;flex-direction:column;gap:6px}
 .tcol h4{margin:0 0 2px;font-size:.95rem;color:var(--gold)}.tcol h4 small{display:block;font-weight:400;font-size:.68rem;color:var(--muted)}
 .tal{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 8px;border-radius:10px;border:1px solid #4a3d2a;background:#1c1710;color:inherit;font:inherit;position:relative;opacity:.5}
@@ -563,3 +562,8 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .tal.on{opacity:1;border-color:#3f8f4a;background:#17261a}.tal.on b{color:#9be08f}
 .tal.ult{border-style:double;border-width:3px}
 @keyframes talpulse{50%{box-shadow:0 0 10px 1px rgba(255,210,74,.45) inset}}
+.tbranch{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:8px;border-radius:12px;border:1px solid #3a2f20}
+.tbranch.closed{opacity:.45}.tbranch h4{margin:0;font-size:1rem;color:var(--gold)}.tbranch h4 small{display:block;font-weight:400;font-size:.68rem;color:var(--muted)}
+.tfork{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tfname{font-size:.75rem;color:var(--gold);text-align:center;margin-top:2px}
+.tal.other{opacity:.35}
+.tal b{padding-right:42px}.tal.core b{padding-right:16px}

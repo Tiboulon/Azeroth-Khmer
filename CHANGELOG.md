@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.40.0 — Talents : une branche, une spécialisation
+*14 décembre 2026*
+
+- Les arbres de talents changent de forme : on choisit une branche (par exemple Protection ou Sacré pour le Paladin), ses 3 talents de base, puis une spécialisation parmi deux, avec son talent et son ultime.
+- Chaque classe a ainsi 4 ultimes possibles : Bouclier divin, Marteau de courroux, Faveur divine ou Bénédiction de sagesse pour le Paladin.
+- 1 point toutes les 2 unités de l'A1 : 5 points en tout. Les talents de la version précédente sont rendus : les points sont à replacer.
+- Réinitialiser ses talents est possible au panneau Talents, contre des pièces (20 pc par niveau).
+- Chaque ultime donne un titre, à choisir sous l'arbre.
+
 ## 0.39.0 — Arbres de talents de classe
 *14 décembre 2026*
 

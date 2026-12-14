@@ -54,6 +54,7 @@ export const me = () => S.chars.find(c => c.id === S.cur) || null;
 // Mise à niveau des anciennes sauvegardes : l'ancienne zone d'écriture comptait par chapitre,
 // la nouvelle compte par leçon. Un chapitre validé valide toutes ses leçons.
 export function migrate(c) {
+  if (c && D.units?.length && D.talents) talentsCheck(c);
   if (!c || !c.script || !D.script?.lessons) return c;
   for (const [ch, lessons] of Object.entries(D.script.lessons)) {
     const st = c.script[ch];
@@ -511,23 +512,42 @@ export function promote(c, r) {
 }
 
 /* ---------- Talents de classe ----------
-   1 point par unité A1 terminée (A1-1 à A1-10). Dans une branche : rangs 1 à 3 dans l'ordre, puis le pont
-   (ses 3 talents + 2 points dans l'autre branche), puis l'ultime (le pont). 10 points = l'arbre complet. */
+   1 point toutes les 2 unités de l'A1 (A1-2, 4, 6, 8, 10) : 5 points. Le premier talent choisit la branche
+   (Protection ou Sacré pour le Paladin) ; ses 3 talents de base se prennent dans l'ordre, puis une
+   spécialisation (a ou b) : son talent, puis son ultime. Les talents se réinitialisent contre des pièces. */
 export const talentTree = c => D.talents?.classes?.[c.cls] || [];
-export const talentPts = c => D.units.filter(u => /^a1-(0[1-9]|10)$/.test(u.id) && unitDone(c, u)).length;
-export const talentsOf = c => { const on = new Set(c.talents || []); return talentTree(c).flatMap(b => b.talents).filter(t => on.has(t.id)); };
+const branchTalents = b => [...b.core, ...b.forks.flatMap(f => f.talents)];
+export const talentPts = c => Math.floor(D.units.filter(u => /^a1-(0[1-9]|10)$/.test(u.id) && unitDone(c, u)).length / 2);
+export const talentsOf = c => { const on = new Set(c.talents || []); return talentTree(c).flatMap(branchTalents).filter(t => on.has(t.id)); };
 export const talentFree = c => Math.max(0, talentPts(c) - (c.talents || []).length);
+export const talentBranch = c => talentTree(c).find(b => branchTalents(b).some(t => (c.talents || []).includes(t.id))) || null;
 export function talentState(c, id) {
-  const tree = talentTree(c), on = new Set(c.talents || []);
+  const on = new Set(c.talents || []);
   if (on.has(id)) return 'on';
-  const bi = tree.findIndex(b => b.talents.some(t => t.id === id)); if (bi < 0) return 'none';
-  const b = tree[bi], i = b.talents.findIndex(t => t.id === id), other = tree[1 - bi];
-  const inB = b.talents.filter(t => on.has(t.id)).length, inO = other ? other.talents.filter(t => on.has(t.id)).length : 0;
-  if (inB < i) return 'locked';                       // les talents d'une branche se prennent dans l'ordre
-  if (i === 3 && inO < 2) return 'bridge';            // le pont demande 2 points dans l'autre branche
+  const b = talentTree(c).find(x => branchTalents(x).some(t => t.id === id)); if (!b) return 'none';
+  const mine = talentBranch(c);
+  if (mine && mine !== b) return 'other';
+  const ci = b.core.findIndex(t => t.id === id);
+  if (ci >= 0) { if (b.core.slice(0, ci).some(t => !on.has(t.id))) return 'locked'; }
+  else {
+    if (b.core.some(t => !on.has(t.id))) return 'locked';
+    const f = b.forks.find(x => x.talents.some(t => t.id === id)), chosen = b.forks.find(x => x.talents.some(t => on.has(t.id)));
+    if (chosen && chosen !== f) return 'other';
+    if (f.talents[1].id === id && !on.has(f.talents[0].id)) return 'locked';
+  }
   return talentFree(c) > 0 ? 'open' : 'nopts';
 }
 export function learnTalent(c, id) { if (talentState(c, id) !== 'open') return false; (c.talents ||= []).push(id); return true; }
+// Talents gardés d'une ancienne version des arbres qui ne respectent plus les règles : on rend les points
+export function talentsCheck(c) {
+  const ids = c.talents || []; if (!ids.length) return true;
+  const keep = c.talents; c.talents = []; let ok = ids.length <= talentPts(c);
+  for (const id of ids) { const st = talentState({ ...c, talents: c.talents }, id); if (st !== 'open' && st !== 'nopts') { ok = false; break; } c.talents.push(id); }
+  if (!ok) c.talents = []; else c.talents = keep;
+  return ok;
+}
+export const respecCost = c => levelOf(c.xp).level * 20;
+export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
 const TFX0 = { hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 export function talentFx(c) {
   const o = { ...TFX0 };
