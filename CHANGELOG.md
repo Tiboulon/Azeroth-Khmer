@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.43.0 — Les ennemis s'adaptent aux talents
+*14 décembre 2026*
+
+- Chaque point de talent gagné rend les coups des élites et des boss 7 % plus forts, et le choix d'une spécialisation 8 % de plus : jusqu'à +43 % avec les 5 points.
+- Tous les 2 points de talent, élites et boss demandent une bonne réponse de plus pour tomber (jusqu'à +2).
+- Le panneau Talents affiche ce que les ennemis ont gagné ; les fenêtres d'avant-combat donnent les dégâts et le nombre de bonnes réponses déjà ajustés.
+
 ## 0.42.0 — Un pouvoir de combat propre à chaque spécialisation
 *14 décembre 2026*
 

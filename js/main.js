@@ -458,6 +458,7 @@ function talentsHTML(c) {
     <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
   const opts = titleOptions(c);
   return `<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
+    ${earned ? `<p class="small" style="color:#e0584a">⚔️ Les ennemis s'adaptent à ta puissance : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} bonne(s) réponse(s) de plus pour abattre un élite ou un boss` : ''}.</p>` : ''}
     <p class="small muted">${got} / 5 appris · ${earned} point(s) gagnés (1 toutes les 2 unités de l'A1). Choisis une branche, prends ses 3 talents, puis une spécialisation et son ultime.</p>
     ${mine ? [mine, ...tree.filter(b => b !== mine)].map(branch).join('') : specPickHTML(c, tree, free)}
     ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}
@@ -1424,11 +1425,11 @@ function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], 1)))}. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], 1)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n + hardN(c)} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], 1))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], 1)))}. Toutes les 4 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], 1)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), mode: 'combat', lvl: u.levels[1], tier: 1, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
@@ -1452,7 +1453,11 @@ window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
 // coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
 const ERR_DMG = 23;
 const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.round(ERR_DMG * K)));
-const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1);
+// Les ennemis s'adaptent aux talents : chaque point de talent gagné (dépensé ou non) et le choix d'une
+// spécialisation rendent leurs coups plus forts, et les boss et élites demandent quelques bonnes réponses de plus.
+const hardK = (c = me()) => c ? 1 + .07 * talentPts(c) + (talentBranch(c) ? .08 : 0) : 1;
+const hardN = (c = me()) => c ? Math.floor(talentPts(c) / 2) : 0;
+const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1)) * (tier || 1) * hardK();
 const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).startsWith(' par seconde') ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
@@ -1473,7 +1478,7 @@ function startBoss(u, b) {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, onDeath: () => { delete c.dhp; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, onDeath: () => { delete c.dhp; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {

@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.43.0", "date": "2026-12-14", "title": "Les ennemis s'adaptent aux talents",
+    "items": [
+      "Chaque point de talent gagné rend les coups des élites et des boss 7 % plus forts, et le choix d'une spécialisation 8 % de plus : jusqu'à +43 % avec les 5 points.",
+      "Tous les 2 points de talent, élites et boss demandent une bonne réponse de plus pour tomber (jusqu'à +2).",
+      "Le panneau Talents affiche ce que les ennemis ont gagné ; les fenêtres d'avant-combat donnent les dégâts et le nombre de bonnes réponses déjà ajustés."
+    ]
+  },
+  {
     "v": "0.42.0", "date": "2026-12-14", "title": "Un pouvoir de combat propre à chaque spécialisation",
     "items": [
       "Choisir sa spécialisation change le pouvoir de combat : soit il est renforcé, soit il est remplacé par un sort de la branche.",
