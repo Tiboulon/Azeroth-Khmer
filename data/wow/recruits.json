@@ -296,6 +296,19 @@
     "Clarisse"
    ],
    "nameF": "Morte-vivante"
+  },
+  "void": {
+   "name": "Démon",
+   "fac": "X",
+   "origin": [
+    "Le Néant distordu"
+   ],
+   "m": [
+    "Marcheur du Vide"
+   ],
+   "f": [
+    "Marcheur du Vide"
+   ]
   }
  },
  "classes": {
@@ -643,7 +656,8 @@
    "icon": "paladin",
    "specs": [
     {
-     "id": "bless", "main": "int",
+     "id": "bless",
+     "main": "int",
      "name": "Bénédictions",
      "role": "support",
      "fx": [
@@ -662,7 +676,8 @@
      ]
     },
     {
-     "id": "holy", "main": "int",
+     "id": "holy",
+     "main": "int",
      "name": "Sacré",
      "role": "heal",
      "fx": [
@@ -681,7 +696,8 @@
      ]
     },
     {
-     "id": "prot", "main": "str",
+     "id": "prot",
+     "main": "str",
      "name": "Protection",
      "role": "tank",
      "fx": [
@@ -700,7 +716,8 @@
      ]
     },
     {
-     "id": "ret", "main": "str",
+     "id": "ret",
+     "main": "str",
      "name": "Vindicte",
      "role": "dps",
      "fx": [
@@ -782,7 +799,8 @@
    "icon": "druid",
    "specs": [
     {
-     "id": "cat", "main": "agi",
+     "id": "cat",
+     "main": "agi",
      "name": "Félin",
      "role": "dps",
      "fx": [
@@ -801,7 +819,8 @@
      ]
     },
     {
-     "id": "bear", "main": "agi",
+     "id": "bear",
+     "main": "agi",
      "name": "Ours",
      "role": "tank",
      "fx": [
@@ -820,7 +839,8 @@
      ]
     },
     {
-     "id": "moon", "main": "int",
+     "id": "moon",
+     "main": "int",
      "name": "Sélénien",
      "role": "dps",
      "fx": [
@@ -839,7 +859,8 @@
      ]
     },
     {
-     "id": "tree", "main": "int",
+     "id": "tree",
+     "main": "int",
      "name": "Tréant",
      "role": "heal",
      "fx": [
@@ -854,6 +875,35 @@
       [
        "Tranquillité",
        "Tous les 3 tours, soigne toute l'escouade de 6 %."
+      ]
+     ]
+    }
+   ]
+  },
+  "voidwalker": {
+   "name": "Marcheur du Vide",
+   "main": "sta",
+   "races": [
+    "void"
+   ],
+   "icon": "warlock",
+   "specs": [
+    {
+     "id": "void",
+     "name": "Démon du Vide",
+     "role": "tank",
+     "fx": [
+      "taunt"
+     ],
+     "desc": "Le démon du Démoniste : il attire les coups sur lui. Il se promeut avec des fragments d'âme, pas avec des insignes.",
+     "talents": [
+      [
+       "Tourment",
+       "Encaisse 10 % de dégâts en moins."
+      ],
+      [
+       "Sacrifice",
+       "Sous 25 % de vie, récupère 20 % de sa vie (une fois)."
       ]
      ]
     }

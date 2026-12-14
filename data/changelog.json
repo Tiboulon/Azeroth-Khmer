@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.48.0", "date": "2026-12-14", "title": "Refonte des talents, étape 2 : champ de bataille et recrues",
+    "items": [
+      "Les 17 talents de champ de bataille et de recrues sont actifs : Fracasser armure, Provocation, Gladiateur (+50 % d'honneur par scène gagnée), Consécration, Brûlure, Souffle du dragon, Nova de givre, Fureur des vents, Totem de résistance, Malédiction de faiblesse, Sacrifice démoniaque, Contrôle mental, Prière de soins, Embuscade, Camouflage.",
+      "Paladin Protection : Aura de dévotion donne +15 % de PV à tes recrues en champ de bataille ; Bénédiction des rois, +2 dans toutes leurs caractéristiques.",
+      "Démoniste Démonologie : le Marcheur du Vide rejoint ta caserne. Tank unique, il se promeut avec tes fragments d'âme (10, puis 25, puis 60) et ne peut pas être renvoyé. Si tu réinitialises tes talents, il part mais garde son rang pour son retour.",
+      "Chaque talent de champ de bataille a été mesuré sur des milliers de scènes simulées : dans une scène équilibrée, il fait gagner de 8 à 20 points de victoire, sans en rendre aucun indispensable."
+    ]
+  },
+  {
     "v": "0.47.0", "date": "2026-12-14", "title": "Soigneurs moins tolérants, Mage et Démoniste plus solides au début",
     "items": [
       "Mage : Armure de mage, +60 PV. Démoniste : Armure démoniaque, +40 PV. Un vrai coup de pouce en début de jeu (A1-3 : de 41 à 65 % de donjons réussis pour le Mage, de 61 à 73 % pour le Démoniste, à 85 % de bonnes réponses), plus léger ensuite.",

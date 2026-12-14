@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -403,7 +403,7 @@ wire.char = c => {
       const warn = first ? `<p class="small" style="color:var(--gold)">Ce premier talent te fait choisir la branche <b>${esc(br.name)}</b> : l'autre branche se ferme.</p>` : fork1 ? `<p class="small" style="color:var(--gold)">Tu choisis la spécialisation <b>${esc(fk.name)}</b> : l'autre se ferme.</p>` : '';
       const ok = await modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>${warn}<p class="small muted">Il te reste ${talentFree(c)} point(s). Changer d'avis reste possible : réinitialiser coûte ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Apprendre' }, { t: 'Plus tard', c: 'ghost' }]);
       if (ok === 0 && learnTalent(c, t.id)) {
-        saveLocal();
+        syncVoidwalker(c); saveLocal();
         if (fork1) await specReveal(c, br, `${br.name} · ${fk.name}`, `${t.name} : ${t.desc}`);
         else if (fk) await specReveal(c, br, t.name, t.desc);     // l'ultime aussi mérite son éclat
         else { sfx('lvl'); toast(`Talent appris : ${t.name}`); }
@@ -423,7 +423,7 @@ wire.char = c => {
   $('[data-respec]')?.addEventListener('click', async () => {
     const cost = respecCost(c);
     if (c.copper < cost) return toast(`Il faut ${money(cost).replace(/<[^>]+>/g, '')} pour réinitialiser.`);
-    if (await modal(`<h2>Réinitialiser les talents ?</h2><p>Tu récupères tous tes points et tu peux choisir une autre branche ou une autre spécialisation.</p><p>Coût : ${money(cost)}</p>`, [{ t: 'Réinitialiser' }, { t: 'Annuler', c: 'ghost' }]) === 0 && resetTalents(c)) { saveLocal(); toast('Talents réinitialisés'); hub(); }
+    if (await modal(`<h2>Réinitialiser les talents ?</h2><p>Tu récupères tous tes points et tu peux choisir une autre branche ou une autre spécialisation.</p><p>Coût : ${money(cost)}</p>`, [{ t: 'Réinitialiser' }, { t: 'Annuler', c: 'ghost' }]) === 0 && resetTalents(c)) { syncVoidwalker(c); saveLocal(); toast('Talents réinitialisés'); hub(); }
   });
   $('[data-titlesel]')?.addEventListener('change', e => { c.titleSel = e.target.value; saveLocal(); hub(); });
 };
@@ -535,7 +535,7 @@ wire.opt = c => {
 };
 
 /* ---- Caserne : recrues, escouade et équipement des recrues ---- */
-const CLS_COLOR = { warrior: '#c79c6e', rogue: '#fff569', mage: '#69ccf0', warlock: '#9482c9', hunter: '#abd473', shaman: '#0070de', paladin: '#f58cba', priest: '#ffffff', druid: '#ff7d0a' };
+const CLS_COLOR = { voidwalker: '#7b5cd6', warrior: '#c79c6e', rogue: '#fff569', mage: '#69ccf0', warlock: '#9482c9', hunter: '#abd473', shaman: '#0070de', paladin: '#f58cba', priest: '#ffffff', druid: '#ff7d0a' };
 const QCOL = { 2: 'var(--q2)', 3: 'var(--q3)', 4: 'var(--q4)', 5: 'var(--q5)' };
 function recruitLine(r) {
   const { K, S, RA } = recruitInfo(r), R = D.recruits;
@@ -680,9 +680,9 @@ function recruitView(id) {
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Caserne</button>
     <div class="panel" style="margin-top:8px"><div style="margin-bottom:10px">${recruitLine(r)}</div>${dollHTML(c, r)}</div>
     <div class="panel"><h3>Talents</h3><div class="list small">${recruitTalents(r).map((t, i) => `<div class="item ${t.on ? '' : 'muted'}"><span><b style="color:${t.on ? QCOL[3 + i] : 'inherit'}">${esc(t.name)}</b><br>${esc(t.desc)}</span><span>${t.on ? 'actif' : (i ? 'Champion' : 'Vétéran')}</span></div>`).join('')}</div>
-    ${(() => { const p = promoteCost(c, r); if (!p) return '<p class="small muted">Rang maximal atteint.</p>'; const Q = D.recruits.quality[r.q + 1]; return `<h3 style="margin-top:12px">Promotion : <span style="color:${QCOL[r.q + 1]}">${esc(Q.name)}</span></h3><p class="small">${icon('honor', { frame: false, size: 16, color: '#a335ee' })} ${p.insignia} insignes (tu en as ${c.insignia}) · ${money(p.copper)}${p.lvl ? ` · niveau ${p.lvl}` : ''}</p><p class="small muted">${r.q + 1 <= 4 ? `Débloque le talent « ${esc(recruitTalents(r)[r.q - 2].name)} » et +5 % de puissance.` : 'Apparence de héros et +5 % de puissance.'}</p><button class="btn block" data-promote ${canPromote(c, r) ? '' : 'disabled'}>Promouvoir ${esc(r.name)}</button>`; })()}</div>
+    ${(() => { const p = promoteCost(c, r); if (!p) return '<p class="small muted">Rang maximal atteint.</p>'; const Q = D.recruits.quality[r.q + 1]; return `<h3 style="margin-top:12px">Promotion : <span style="color:${QCOL[r.q + 1]}">${esc(Q.name)}</span></h3><p class="small">${p.shards ? `💜 ${p.shards} fragments d'âme (tu en as ${c.shards || 0})` : `${icon('honor', { frame: false, size: 16, color: '#a335ee' })} ${p.insignia} insignes (tu en as ${c.insignia}) · ${money(p.copper)}${p.lvl ? ` · niveau ${p.lvl}` : ''}`}</p><p class="small muted">${r.q + 1 <= 4 ? `Débloque le talent « ${esc(recruitTalents(r)[r.q - 2].name)} » et +5 % de puissance.` : 'Apparence de héros et +5 % de puissance.'}</p><button class="btn block" data-promote ${canPromote(c, r) ? '' : 'disabled'}>Promouvoir ${esc(r.name)}</button>`; })()}</div>
     <div class="panel small"><p>Origine : ${esc(r.origin)}</p><p class="muted">${esc(S.desc)}</p><p class="muted">Caractéristique principale : ${D.classes.stats[K.main]}. Les objets « principale » de l'intendant s'adaptent à sa classe.</p></div>
-    <button class="btn ghost block" data-dismiss style="margin-top:16px">Renvoyer ${esc(r.name)}</button>` + tabsHTML();
+    ${r.cls === 'voidwalker' ? '<p class="small muted" style="margin-top:16px">Ton démon reste lié à toi tant que tu gardes le talent Marcheur du Vide.</p>' : `<button class="btn ghost block" data-dismiss style="margin-top:16px">Renvoyer ${esc(r.name)}</button>`}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => buildingView('barracks');
   wireDoll(c, r, () => recruitView(id));
@@ -691,7 +691,7 @@ function recruitView(id) {
     await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2 style="color:${QCOL[r.q]}">${esc(r.name)} : ${esc(D.recruits.quality[r.q].name)} !</h2>${r.q <= 4 ? `<p>Nouveau talent : <b>${esc(recruitTalents(r)[r.q - 3].name)}</b>. ${esc(recruitTalents(r)[r.q - 3].desc)}</p>` : '<p>Une légende vivante rejoint tes rangs.</p>'}</div>`, [{ t: 'En avant !' }]);
     recruitView(id);
   });
-  $('[data-dismiss]').onclick = async () => {
+  if ($('[data-dismiss]')) $('[data-dismiss]').onclick = async () => {
     const ok = await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]);
     if (ok !== 1) return;
     c.recruits = c.recruits.filter(x => x.id !== id); c.party = c.party.filter(x => x !== id); saveLocal(); buildingView('barracks');
@@ -976,6 +976,7 @@ async function playMatch(b, use) {
     const pick = await sceneIntro(b, s, i, res, team, stake, foes);
     const { mods, who, reads } = choiceMods(pick, team, mom, foes);
     const TLb = talentFx(c); if (TLb.bgIn) mods.inn = (mods.inn || 1) * (1 - TLb.bgIn);
+    mods.tal = TLb; mods.scene = i;
     const bt = createBattle({ hero, allies, foes, mods, spell: sp, potion });
     const r = await sceneFight(b, s, i, res, bt, pick, who, reads);
     if (r.potionUsed) { potion = false; c.bag.potion = Math.max(0, (c.bag.potion || 0) - 1); saveLocal(); }
@@ -987,7 +988,7 @@ async function playMatch(b, use) {
     if (over) break;
   }
   const won = res.filter(Boolean).length, win = won >= 2, beforeRank = rankOf(c);
-  const honor = bgHonor(b, honorFor(win, won));
+  const honor = Math.round(bgHonor(b, honorFor(win, won)) * (1 + (talentFx(c).bgGlad || 0) * won));   // Gladiateur : +50 % par scène gagnée
   c.pvp.honor += honor;
   if (win) { c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
   // butin de la victoire : une prime (pièces + ressource du champ), plus ce que rapporte chaque scène gagnée

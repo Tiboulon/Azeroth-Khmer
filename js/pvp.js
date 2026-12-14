@@ -34,7 +34,7 @@ export function recruitUnit(c, r) {
   const hp = Math.round(((95 + L * 11) * ROLE_HP[S.role] * q + st.sta * 2) * Math.sqrt(pw));
   const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
   return { id: r.id, name: r.name, cls: r.cls, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
-    max: hp, hp, atk: ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
+    max: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), hp: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), atk: ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
     crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
     dodge: STAT_FX.dodge(st.agi || 0), regen: STAT_FX.regen(st.spi || 0) };
 }
@@ -85,9 +85,21 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
   if (H.cls === 'mage') { const f = strongest(); f.stun = Math.max(f.stun, 2); say(`Métamorphose : ${f.name} devient un mouton.`, 'spell'); }
   if (mods.stun) { const f = mods.stun === 'heal' ? (healer() || strongest()) : mods.stun === 'all' ? null : strongest(); (f ? [f] : side(1)).forEach(x => x.stun = Math.max(x.stun, 1)); }
   if (mods.shield) side(0).forEach(u => u.shield += Math.round(u.max * mods.shield));
+  // Talents de champ de bataille du héros
+  const T = mods.tal || {};
+  if (T.bgResist) side(0).forEach(u => u.res = (u.res || 0) + T.bgResist);
+  if (T.bgAmbush) H.fx = [...H.fx, 'first'];
+  if (T.bgTaunt) H.fx = [...H.fx, 'taunt'];
+  if (T.bgSacri) { H.shield += Math.round(H.max * T.bgSacri); say('Sacrifice démoniaque : un bouclier d\'ombre t\'entoure.', 'spell'); }
+  if (T.bgNova) say('Nova de givre : les ennemis sont ralentis par la glace.', 'spell');
+  if (T.bgConsec) { side(1).forEach(f => f.hp = Math.max(1, f.hp - Math.round(f.max * T.bgConsec))); say('Consécration : le sol sacré brûle les ennemis.', 'spell'); }
+  if (T.bgSunder) { const f = side(1).sort((a, b) => b.max - a.max)[0]; if (f) { f.hp = Math.max(1, f.hp - Math.round(f.max * .15)); say(`Fracasser armure : ${f.name} vacille.`, 'spell'); } }
+  if (T.bgWeak) { const f = strongest(); if (f) { f.atk *= 1 - T.bgWeak; say(`Malédiction de faiblesse sur ${f.name}.`, 'spell'); } }
+  if (T.bgMC && mods.scene === 0) { const f = side(1).filter(u => u.role !== 'heal').sort((a, b) => b.atk - a.atk)[0]; if (f && side(1).length > 1) { f.side = 0; f.mc = 1; say(`Contrôle mental : ${f.name} se bat pour toi !`, 'spell'); } }
 
   function hit(a, d, mult = 1, forceCrit = false) {
     if (H === d && st.bop > 0) return 0;
+    if (H === d && T.bgCamo && (st.camo ?? 1) > 0) { st.camo = (st.camo ?? 1) - 1; say(`Camouflage : ${a.name} perd ta trace.`, 'dodge', { side: 0 }); return 0; }
     // Agilité : esquive
     if (d.dodge && Math.random() < d.dodge) { if (d.hero) say(`${d.name} esquive le coup de ${a.name} (Agilité).`, 'dodge', { side: d.side }); return 0; }
     const critP = Math.max(.02, a.crit - d.res * .01);
@@ -95,7 +107,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     const critMult = Math.max(1.5, 2 - d.res * .02);
     const focus = st.focus && a.side === 0 && d.role === 'heal' ? 1.3 : 1;
     let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1)
-      * (d.tal?.includes('wall') ? .9 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
+      * (d.tal?.includes('wall') ? .9 : 1) * (T.bgNova && round <= 2 && a.side === 1 ? .88 : 1) * (d === H && T.bgTaunt ? .95 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
     if (d.shield) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; }
     d.hp = Math.max(0, d.hp - dmg);
     if (crit && (a.hero || d.hero || dmg > d.max * .25)) say(`${a.name} : coup critique sur ${d.name} !`, 'crit', { side: a.side, n: dmg });
@@ -103,6 +115,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     if (d === H && H.hp > 0 && H.hp < H.max * .25 && H.cls === 'paladin' && !st.layhands) { st.layhands = true; H.hp = H.max; say('Imposition des mains : tu es entièrement soigné !', 'heal', { side: 0 }); }
     if (d === H && H.hp <= 0 && H.cls === 'shaman' && !st.revived) { st.revived = true; H.hp = Math.round(H.max * .4); say('Réincarnation ! Tu reviens au combat.', 'heal', { side: 0 }); }
     if (d.hp > 0 && d.hp < d.max * .25 && d.tal?.includes('laststand') && !d.ls) { d.ls = 1; d.hp = Math.min(d.max, d.hp + Math.round(d.max * .2)); say(`${d.name} : dernier rempart !`, 'heal', { side: d.side }); }
+    if (d.hp > 0 && a === H && T.bgBurn) d.dots.push({ n: d.max * T.bgBurn / PACE, t: 3, side: a.side });   // Brûlure
     if (d.hp > 0 && a.fx) {
       if (a.fx.includes('bleed')) d.dots.push({ n: a.atk * .08, t: 3, side: a.side });
       if (a.fx.includes('poison') || a.fx.includes('dot')) d.dots.push({ n: a.atk * .09, t: 3, side: a.side });
@@ -130,6 +143,8 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
       if (u.fx.includes('hot')) side(u.side).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * .025 * HPACE)); });
     });
     if (mods.hot) side(0).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * mods.hot)); });
+    units.forEach(u => { if (u.mc && --u.mc === 0 && u.hp > 0) { u.side = 1; u.stun = Math.max(u.stun, 1); say(`${u.name} reprend ses esprits, étourdi, et revient contre toi.`, 'spell'); } });
+    if (T.bgPrayer && round === 3) { side(0).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * T.bgPrayer)); }); say('Prière de soins : ton escouade se relève.', 'heal', { side: 0 }); }
     // Esprit : régénération à chaque tour
     units.forEach(u => { if (u.hp > 0 && u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + Math.round(u.regen * HPACE)); });
     if (side(0).length && side(1).length) {
@@ -145,7 +160,10 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
         if (u.hero && u.cls === 'priest' && heal(u, mates, .27)) continue;
         const taunter = enemies.filter(e => e.fx.includes('taunt'));
         const foeHeal = enemies.find(e => e.role === 'heal');
-        const tgt = (taunter.length && Math.random() < .4 ? taunter[0] : null) || (u.side === 1 ? foeHeal : st.focus ? foeHeal : null) || enemies.sort((a, b) => a.hp - b.hp)[0];
+        const pool = enemies;
+        const tgt = (taunter.length && Math.random() < (taunter[0] === H && T.bgTaunt ? .55 : .4) ? taunter[0] : null) || (u.side === 1 ? (pool.includes(foeHeal) ? foeHeal : null) : st.focus ? foeHeal : null) || pool.sort((a, b) => a.hp - b.hp)[0];
+        if (u === H && T.bgDragon && !st.dragon) { st.dragon = true; tgt.stun = Math.max(tgt.stun, 1); say(`Souffle du dragon : ${tgt.name} est étourdi.`, 'spell'); }
+        if (u === H && T.bgWind && round === 1) hit(u, tgt, .5);   // Fureur des vents : un coup de plus au premier tour
         if (u.hero && u.cls === 'warrior' && u.acts % 3 === 0) hit(u, tgt, 1.6);
         else if (u.hero && u.cls === 'rogue' && u.acts % 3 === 0) hit(u, tgt, 1.2, true);
         else hit(u, tgt);

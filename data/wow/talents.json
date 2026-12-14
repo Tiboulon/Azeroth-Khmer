@@ -1,5 +1,5 @@
 {
- "_note": "Arbre de classe (A1), refonte v0.45 : chaque classe a ses domaines propres. 1 point toutes les 2 unités (5 points). Choisir la branche donne son bonus et son pouvoir ; 3 talents de base ; puis une spécialisation (talent + ultime). soon = effet de champ de bataille ou de recrue, actif à l'étape 2. oc = talent hors combat (butin, XP, Bastion, champ de bataille) : il ne renforce pas les ennemis.",
+ "_note": "Arbre de classe (A1), refonte v0.45 : chaque classe a ses domaines propres. 1 point toutes les 2 unités (5 points). Choisir la branche donne son bonus et son pouvoir ; 3 talents de base ; puis une spécialisation (talent + ultime). oc = talent hors combat (butin, XP, Bastion, champ de bataille) : il ne renforce pas les ennemis.",
  "classes": {
   "warrior": [
    {
@@ -48,8 +48,9 @@
       "id": "w_sunder",
       "name": "Fracasser armure",
       "desc": "Champ de bataille : l'ennemi le plus résistant perd 15 % de ses PV au premier tour.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "bgSunder": 1
+      },
       "oc": true
      }
     ],
@@ -149,9 +150,10 @@
      {
       "id": "w_taunt",
       "name": "Provocation",
-      "desc": "Champ de bataille : les ennemis te visent en priorité, tes recrues sont épargnées.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : les ennemis te visent en priorité et tu encaisses 5 % de dégâts en moins.",
+      "fx": {
+       "bgTaunt": 1
+      },
       "oc": true
      }
     ],
@@ -194,11 +196,11 @@
        {
         "id": "w_glad",
         "name": "Gladiateur",
-        "desc": "Champ de bataille : chaque scène gagnée rapporte 50 % d'honneur en plus. Titre « Gladiateur ».",
+        "desc": "Champ de bataille : chaque scène gagnée augmente de 50 % l'honneur de la bataille (jusqu'à +150 %). Titre « Gladiateur ».",
         "fx": {
+         "bgGlad": 0.5,
          "title": ", Gladiateur"
         },
-        "soon": true,
         "oc": true
        }
       ]
@@ -215,9 +217,10 @@
     "color": "#5b8fd6",
     "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
     "bonus": {
-     "desc": "Aura de dévotion : −5 % de dégâts subis ; tes recrues ont +15 % de PV en champ de bataille (prochaine mise à jour).",
+     "desc": "Aura de dévotion : −5 % de dégâts subis ; tes recrues ont +15 % de PV en champ de bataille.",
      "fx": {
-      "dmgIn": 0.05
+      "dmgIn": 0.05,
+      "recruitHp": 0.15
      }
     },
     "ability": {
@@ -242,16 +245,18 @@
       "id": "p_kings",
       "name": "Bénédiction des rois",
       "desc": "Tes recrues gagnent +2 dans toutes leurs caractéristiques.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "recruitStats": 2
+      },
       "oc": true
      },
      {
       "id": "p_consec",
       "name": "Consécration",
       "desc": "Champ de bataille : au premier tour de chaque scène, les ennemis perdent 5 % de leurs PV.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "bgConsec": 0.05
+      },
       "oc": true
      }
     ],
@@ -453,9 +458,10 @@
      {
       "id": "m_burn",
       "name": "Brûlure",
-      "desc": "Champ de bataille : les ennemis touchés par ton héros brûlent (−2 % de PV par tour).",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : les ennemis touchés par ton héros brûlent (−4 % de PV par tour pendant 3 tours).",
+      "fx": {
+       "bgBurn": 0.04
+      },
       "oc": true
      }
     ],
@@ -491,8 +497,9 @@
         "id": "m_dragon",
         "name": "Souffle du dragon",
         "desc": "Champ de bataille : ta première attaque de chaque scène étourdit l'ennemi visé.",
-        "fx": {},
-        "soon": true,
+        "fx": {
+         "bgDragon": 1
+        },
         "oc": true
        },
        {
@@ -550,9 +557,10 @@
      {
       "id": "m_nova",
       "name": "Nova de givre",
-      "desc": "Champ de bataille : les ennemis perdent leur premier tour.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : pendant les 2 premiers tours de chaque scène, les ennemis font 12 % de dégâts en moins.",
+      "fx": {
+       "bgNova": 1
+      },
       "oc": true
      }
     ],
@@ -651,9 +659,10 @@
      {
       "id": "s_wind",
       "name": "Fureur des vents",
-      "desc": "Champ de bataille : ton héros attaque deux fois au premier tour de chaque scène.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : au premier tour de chaque scène, ton héros frappe une seconde fois (demi-coup).",
+      "fx": {
+       "bgWind": 1
+      },
       "oc": true
      }
     ],
@@ -751,9 +760,10 @@
      {
       "id": "s_resist",
       "name": "Totem de résistance",
-      "desc": "Champ de bataille : ton escouade gagne +10 de Résilience.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : ton escouade gagne +4 de Résilience (moins de coups critiques subis).",
+      "fx": {
+       "bgResist": 4
+      },
       "oc": true
      }
     ],
@@ -855,8 +865,9 @@
       "id": "l_weak",
       "name": "Malédiction de faiblesse",
       "desc": "Champ de bataille : l'ennemi le plus fort fait 15 % de dégâts en moins.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "bgWeak": 0.15
+      },
       "oc": true
      }
     ],
@@ -943,17 +954,19 @@
      {
       "id": "l_void",
       "name": "Marcheur du Vide",
-      "desc": "Un Marcheur du Vide unique rejoint ta caserne et se renforce avec tes fragments d'âme.",
-      "fx": {},
-      "soon": true,
+      "desc": "Un Marcheur du Vide unique rejoint ta caserne : un tank qui se promeut avec tes fragments d'âme (10, 25 puis 60).",
+      "fx": {
+       "voidwalker": 1
+      },
       "oc": true
      },
      {
       "id": "l_sacri",
       "name": "Sacrifice démoniaque",
       "desc": "Champ de bataille : ton héros commence chaque scène avec un bouclier de 30 % de ses PV.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "bgSacri": 0.3
+      },
       "oc": true
      }
     ],
@@ -1052,9 +1065,10 @@
      {
       "id": "r_mc",
       "name": "Contrôle mental",
-      "desc": "Champ de bataille : un ennemi passe dans ton camp pendant la première scène.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : au premier tour de la première scène, un ennemi se bat dans ton camp, puis revient étourdi.",
+      "fx": {
+       "bgMC": 1
+      },
       "oc": true
      }
     ],
@@ -1151,9 +1165,10 @@
      {
       "id": "r_prayer",
       "name": "Prière de soins",
-      "desc": "Champ de bataille : ton escouade récupère 15 % de ses PV entre deux scènes.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : au 3e tour de chaque scène, ton escouade récupère 15 % de ses PV.",
+      "fx": {
+       "bgPrayer": 0.15
+      },
       "oc": true
      }
     ],
@@ -1253,8 +1268,9 @@
       "id": "o_ambush",
       "name": "Embuscade",
       "desc": "Champ de bataille : ton héros frappe toujours en premier.",
-      "fx": {},
-      "soon": true,
+      "fx": {
+       "bgAmbush": 1
+      },
       "oc": true
      }
     ],
@@ -1356,9 +1372,10 @@
      {
       "id": "o_camo",
       "name": "Camouflage",
-      "desc": "Champ de bataille : ton héros ne peut pas être visé au premier tour.",
-      "fx": {},
-      "soon": true,
+      "desc": "Champ de bataille : dans chaque scène, la première attaque qui te vise te manque.",
+      "fx": {
+       "bgCamo": 1
+      },
       "oc": true
      }
     ],

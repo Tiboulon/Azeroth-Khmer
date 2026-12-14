@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.48.0 — Refonte des talents, étape 2 : champ de bataille et recrues
+*14 décembre 2026*
+
+- Les 17 talents de champ de bataille et de recrues sont actifs : Fracasser armure, Provocation, Gladiateur (+50 % d'honneur par scène gagnée), Consécration, Brûlure, Souffle du dragon, Nova de givre, Fureur des vents, Totem de résistance, Malédiction de faiblesse, Sacrifice démoniaque, Contrôle mental, Prière de soins, Embuscade, Camouflage.
+- Paladin Protection : Aura de dévotion donne +15 % de PV à tes recrues en champ de bataille ; Bénédiction des rois, +2 dans toutes leurs caractéristiques.
+- Démoniste Démonologie : le Marcheur du Vide rejoint ta caserne. Tank unique, il se promeut avec tes fragments d'âme (10, puis 25, puis 60) et ne peut pas être renvoyé. Si tu réinitialises tes talents, il part mais garde son rang pour son retour.
+- Chaque talent de champ de bataille a été mesuré sur des milliers de scènes simulées : dans une scène équilibrée, il fait gagner de 8 à 20 points de victoire, sans en rendre aucun indispensable.
+
 ## 0.47.0 — Soigneurs moins tolérants, Mage et Démoniste plus solides au début
 *14 décembre 2026*
 

@@ -54,7 +54,7 @@ export const me = () => S.chars.find(c => c.id === S.cur) || null;
 // Mise à niveau des anciennes sauvegardes : l'ancienne zone d'écriture comptait par chapitre,
 // la nouvelle compte par leçon. Un chapitre validé valide toutes ses leçons.
 export function migrate(c) {
-  if (c && D.units?.length && D.talents) talentsCheck(c);
+  if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   if (!c || !c.script || !D.script?.lessons) return c;
   for (const [ch, lessons] of Object.entries(D.script.lessons)) {
     const st = c.script[ch];
@@ -495,6 +495,7 @@ export function wearer(c, k) {
 export function recruitStats(c, r) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 }, main = recruitInfo(r).K.main;
   Object.values(r.eq).forEach(k => Object.entries(itemStats(c, k, main)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
+  const kb = talentFx(c).recruitStats || 0; if (kb) Object.keys(t).forEach(s => { if (s !== 'res') t[s] += kb; });   // Bénédiction des rois
   return t;
 }
 
@@ -503,14 +504,19 @@ export function recruitTalents(r) {
   const { S } = recruitInfo(r), fx = D.recruits.talentFx[S.role];
   return S.talents.map(([name, desc], i) => ({ name, desc, fx: fx[i], on: r.q >= 3 + i }));
 }
-export function promoteCost(c, r) { const p = D.recruits.promote[r.q + 1]; return p ? { ...p, copper: Math.round(p.copper * recruitDiscount(c)) } : null; }
+// Le Marcheur du Vide se promeut avec des fragments d'âme (Démoniste)
+const VOID_COST = { 3: 10, 4: 25, 5: 60 };
+export function promoteCost(c, r) {
+  if (r.cls === 'voidwalker') return VOID_COST[r.q + 1] ? { insignia: 0, copper: 0, shards: VOID_COST[r.q + 1] } : null;
+  const p = D.recruits.promote[r.q + 1]; return p ? { ...p, copper: Math.round(p.copper * recruitDiscount(c)) } : null;
+}
 export function canPromote(c, r) {
   const p = promoteCost(c, r); if (!p) return false;
-  return c.insignia >= p.insignia && c.copper >= p.copper && (!p.lvl || levelOf(c.xp).level >= p.lvl);
+  return c.insignia >= p.insignia && c.copper >= p.copper && (c.shards || 0) >= (p.shards || 0) && (!p.lvl || levelOf(c.xp).level >= p.lvl);
 }
 export function promote(c, r) {
   if (!canPromote(c, r)) return false;
-  const p = promoteCost(c, r); c.insignia -= p.insignia; c.copper -= p.copper; r.q++; return true;
+  const p = promoteCost(c, r); c.insignia -= p.insignia; c.copper -= p.copper; c.shards = (c.shards || 0) - (p.shards || 0); r.q++; return true;
 }
 
 /* ---------- Talents de classe ----------
@@ -575,3 +581,10 @@ export function sellItem(c, k) { if (itemWorn(c, k)) return 0; const i = c.inv.i
 
 // Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
 export const combatTalentPts = c => talentsOf(c).filter(t => !t.oc).length;
+
+// Marcheur du Vide : présent dans la caserne tant que le talent est appris
+export function syncVoidwalker(c) {
+  const has = c.cls === 'warlock' && talentsOf(c).some(t => t.fx.voidwalker), v = (c.recruits || []).find(r => r.cls === 'voidwalker');
+  if (has && !v) c.recruits.push({ id: 'void', name: 'Marcheur du Vide', sex: 'm', race: 'void', cls: 'voidwalker', spec: 'void', q: c.voidQ || 2, origin: 'Le Néant distordu', eq: {} });
+  if (!has && v) { c.voidQ = v.q; Object.keys(v.eq).forEach(s => delete v.eq[s]); c.recruits = c.recruits.filter(r => r !== v); c.party = (c.party || []).filter(id => id !== 'void'); }
+}
