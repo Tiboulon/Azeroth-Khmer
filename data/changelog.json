@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.38.0", "date": "2026-12-14", "title": "Relecture, classements à 7 mots, ៗ, champs de bataille distincts",
+    "items": [
+      "Grammaire : chaque exemple a de nouveau son mot clé en doré (16 points corrigés, dont « Comment tu t'appelles ? » et « Une chambre pour deux nuits »).",
+      "Translittération : environ 90 mots ajoutés, surtout à partir d'A1-9 (lexique d'A1-10, prénoms, ក្មេង…). ។ devient un point, ៖ deux-points.",
+      "ៗ répète le mot précédent : ឆាប់ៗ se lit « chhap chhap », à l'écran comme à l'oral. Le script audio développe ៗ avant de faire parler la voix ; python tools/gen_audio.py --repeat permet de revoir et corriger le mot répété (fichier data/repeat.json).",
+      "Classe les mots : 7 mots au lieu de 6, répartis le plus souvent 4-3, parfois 5-2 ou 2-5. Contre un boss de donjon (sauf le dernier), le classement se fait en 35 secondes.",
+      "Monastère Écarlate : nouveau nom court ; catégories « Salutation / Prise de congé ». Dans les combats d'une même unité (élite et boss), une question déjà posée ne revient qu'une fois toutes les autres vues.",
+      "Questions « On te dit … » : le khmer cité dans la consigne a maintenant sa translittération (floutée en mode doux).",
+      "Champs de bataille : honneur ×1 au Goulet, ×1,5 à Arathi (×2 à Angkor, ×2,5 à Alterac). Chaque champ a sa ressource : bois au Goulet, fer à Arathi, pierre à Angkor, parchemins à Alterac. Victoire : +2 de cette ressource d'office, plus les scènes gagnées ; l'écran de fin affiche le total."
+    ]
+  },
+  {
     "v": "0.37.0", "date": "2026-12-11", "title": "Compréhension écrite et orale dans chaque quête",
     "items": [
       "Chaque quête, de A1-0 à A1-10, se termine maintenant par deux documents : un texte à lire (message, affiche, panneau, lettre, menu, courriel…) et une conversation à écouter, chacun avec trois questions.",

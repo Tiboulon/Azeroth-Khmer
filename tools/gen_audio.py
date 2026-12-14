@@ -16,7 +16,10 @@ Deux moteurs, avec les mêmes voix khmères (Sreymom et Piseth) :
 - Parcourt tous les fichiers JSON de data/ et repère chaque texte khmer.
 - Crée audio/<empreinte>.mp3 pour chaque texte absent, puis met à jour audio/manifest.json.
 - Les fichiers déjà générés sont conservés : on peut relancer le script après chaque nouvelle unité.
-- Options : --dry-run (compte sans générer), --force "texte" (régénère un texte mal prononcé).
+- Options : --dry-run (compte sans générer), --force "texte" (régénère un texte mal prononcé),
+  --repeat (revoit les textes qui contiennent ៗ et le mot que la voix répète).
+- ៗ répète le mot précédent (ឆាប់ៗ se dit ឆាប់ឆាប់). Le mot est deviné avec le lexique de data/translit.json ;
+  les corrections vont dans data/repeat.json (texte → mot répété pour chaque ៗ), lu aussi par l'app.
 Aucune dépendance : seulement la bibliothèque standard de Python 3.
 """
 import hashlib, json, os, re, sys, time, urllib.request, urllib.error
@@ -41,9 +44,50 @@ _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u
 WORD_SAY = {"ស": "សរ"}  # mêmes valeurs que WORD_SAY dans js/core.js (mots isolés du lexique)
 
 
+def _load(name, dflt):
+    f = os.path.join(DATA, name)
+    return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else dflt
+
+
+_TR_KEYS = sorted(_load("translit.json", {}), key=len, reverse=True)
+REPEAT = _load("repeat.json", {})
+
+
+def repeat_words(t):
+    """Mot répété par chaque ៗ du texte : correction de data/repeat.json, sinon plus long mot connu qui précède."""
+    fix, out = REPEAT.get(t, []), []
+    for n, m in enumerate(re.finditer(r"\s*ៗ", t)):
+        before = t[:m.start()].rstrip()
+        guess = next((k for k in _TR_KEYS if before.endswith(k)), None) or (re.search(r"[ក-៿]+$", before) or [""])[0]
+        out.append(fix[n] if n < len(fix) and fix[n] else guess)
+    return out
+
+
+def expand_repeat(t):
+    words = iter(repeat_words(t))
+    return re.sub(r"\s*ៗ", lambda m: next(words), t)
+
+
 def spoken(t):
-    """Texte envoyé à la voix : l'écriture, corrigée là où la prononciation diffère."""
-    return _WHITE.sub("សរ", t)
+    """Texte envoyé à la voix : l'écriture, corrigée là où la prononciation diffère, ៗ développé."""
+    return _WHITE.sub("សរ", expand_repeat(t))
+
+
+def review_repeat(texts):
+    """--repeat : montre chaque texte avec ៗ et le mot deviné ; Entrée pour valider, ou tape le bon mot."""
+    items = [t for t in texts if "ៗ" in t]
+    print(f"{len(items)} textes contiennent ៗ. Entrée = garder, sinon tape le mot à répéter (ou les mots séparés par /).")
+    changed = False
+    for t in items:
+        w = repeat_words(t)
+        ans = input(f"  {t}\n    → {expand_repeat(t)}   [{' / '.join(w)}] : ").strip()
+        if ans:
+            REPEAT[t] = [x.strip() for x in ans.split("/")]
+            changed = True
+            print(f"    corrigé : {expand_repeat(t)}")
+    if changed:
+        json.dump(REPEAT, open(os.path.join(DATA, "repeat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("data/repeat.json mis à jour : relance le script sans --repeat pour régénérer ces audios.")
 
 
 def collect():
@@ -57,7 +101,7 @@ def collect():
             return
         if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s:
             t = clean(s)
-            if t and not re.match(r"[\u17B6-\u17D3]", t):
+            if t and not re.match(r"[\u17B6-\u17D3]", t) and re.search(r"[ក-ឳ]", t):
                 texts.setdefault(t, set()).add(v)
 
     for w in WORD_SAY.values():
@@ -128,6 +172,8 @@ def main():
     mpath = os.path.join(AUDIO, "manifest.json")
     manifest = json.load(open(mpath, encoding="utf-8")) if os.path.exists(mpath) else {}
     texts = collect()
+    if "--repeat" in sys.argv:
+        return review_repeat(texts)
     # pron.json garde ce que la voix a réellement lu : si la règle de prononciation change, on régénère
     ppath = os.path.join(AUDIO, "pron.json")
     pron = json.load(open(ppath, encoding="utf-8")) if os.path.exists(ppath) else {}

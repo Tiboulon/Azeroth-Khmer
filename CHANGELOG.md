@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.38.0 — Relecture, classements à 7 mots, ៗ, champs de bataille distincts
+*14 décembre 2026*
+
+- Grammaire : chaque exemple a de nouveau son mot clé en doré (16 points corrigés, dont « Comment tu t'appelles ? » et « Une chambre pour deux nuits »).
+- Translittération : environ 90 mots ajoutés, surtout à partir d'A1-9 (lexique d'A1-10, prénoms, ក្មេង…). ។ devient un point, ៖ deux-points.
+- ៗ répète le mot précédent : ឆាប់ៗ se lit « chhap chhap », à l'écran comme à l'oral. Le script audio développe ៗ avant de faire parler la voix ; python tools/gen_audio.py --repeat permet de revoir et corriger le mot répété (fichier data/repeat.json).
+- Classe les mots : 7 mots au lieu de 6, répartis le plus souvent 4-3, parfois 5-2 ou 2-5. Contre un boss de donjon (sauf le dernier), le classement se fait en 35 secondes.
+- Monastère Écarlate : nouveau nom court ; catégories « Salutation / Prise de congé ». Dans les combats d'une même unité (élite et boss), une question déjà posée ne revient qu'une fois toutes les autres vues.
+- Questions « On te dit … » : le khmer cité dans la consigne a maintenant sa translittération (floutée en mode doux).
+- Champs de bataille : honneur ×1 au Goulet, ×1,5 à Arathi (×2 à Angkor, ×2,5 à Alterac). Chaque champ a sa ressource : bois au Goulet, fer à Arathi, pierre à Angkor, parchemins à Alterac. Victoire : +2 de cette ressource d'office, plus les scènes gagnées ; l'écran de fin affiche le total.
+
 ## 0.37.0 — Compréhension écrite et orale dans chaque quête
 *11 décembre 2026*
 

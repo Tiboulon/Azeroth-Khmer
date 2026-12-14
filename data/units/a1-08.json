@@ -381,6 +381,10 @@
       [
        "ខ្នង",
        1
+      ],
+      [
+       "ត្រចៀក",
+       0
       ]
      ]
     },
@@ -528,6 +532,14 @@
       [
        "ជើង",
        1
+      ],
+      [
+       "ធ្មេញ",
+       0
+      ],
+      [
+       "ច្រមុះ",
+       0
       ]
      ]
     },
@@ -824,6 +836,10 @@
       [
        "ច្រមុះ",
        1
+      ],
+      [
+       "ហៀរសំបោរ",
+       0
       ]
      ]
     },
@@ -970,6 +986,10 @@
       ],
       [
        "វិលមុខ",
+       1
+      ],
+      [
+       "ក្អក",
        1
       ]
      ]
@@ -1241,6 +1261,18 @@
       [
        "ពេទ្យធ្មេញ",
        1
+      ],
+      [
+       "ផ្សារ",
+       0
+      ],
+      [
+       "អ្នកលក់ថ្នាំ",
+       1
+      ],
+      [
+       "ប្អូនស្រីខ្ញុំ",
+       1
       ]
      ]
     },
@@ -1395,6 +1427,10 @@
       [
        "កន្លះគ្រាប់",
        1
+      ],
+      [
+       "មួយថ្ងៃបីដង",
+       0
       ]
      ]
     },
@@ -1658,12 +1694,16 @@
        1
       ],
       [
-       "ផឹកស្រាច្រើន",
+       "ញ៉ាំស្ករច្រើន",
        1
       ],
       [
-       "ញ៉ាំស្ករច្រើន",
-       1
+       "គេងប្រាំបីម៉ោង",
+       0
+      ],
+      [
+       "រត់រាល់ព្រឹក",
+       0
       ]
      ]
     },
@@ -1811,6 +1851,10 @@
       [
        "ត្រូវមកម៉ោងប្រាំបី",
        1
+      ],
+      [
+       "មិនគួរជក់បារី",
+       0
       ]
      ]
     },
@@ -2077,6 +2121,10 @@
       [
        "ស្ត្រេស",
        1
+      ],
+      [
+       "ធុញ",
+       1
       ]
      ]
     },
@@ -2317,7 +2365,20 @@
   }
  ],
  "elite": {
-   "sig": {"A": {"id": "stomp", "name": "Piétinement", "win": "tu sautes de côté : riposte double", "lose": "tu es étourdi, sans coup critique pendant 2 questions"}, "H": {"id": "venom", "name": "Morsure venimeuse", "win": "tu évites les crochets : riposte double", "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose"}},
+  "sig": {
+   "A": {
+    "id": "stomp",
+    "name": "Piétinement",
+    "win": "tu sautes de côté : riposte double",
+    "lose": "tu es étourdi, sans coup critique pendant 2 questions"
+   },
+   "H": {
+    "id": "venom",
+    "name": "Morsure venimeuse",
+    "win": "tu évites les crochets : riposte double",
+    "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose"
+   }
+  },
   "name": {
    "A": "Chef de clan galak",
    "H": "Arikara"

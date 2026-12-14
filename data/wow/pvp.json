@@ -1417,21 +1417,21 @@
       "copper": 60
      },
      "charge": {
-      "stone": 1,
-      "copper": 20
+      "copper": 20,
+      "wood": 1
      },
      "river": {
-      "wood": 1,
-      "copper": 20
+      "copper": 20,
+      "wood": 1
      },
      "wolves": {
       "copper": 40
      },
      "moonwell": {
-      "scroll": 1
+      "wood": 1
      },
      "tunnelA": {
-      "stone": 1
+      "wood": 1
      },
      "carrier": {
       "copper": 80
@@ -1448,8 +1448,8 @@
       "wood": 2
      },
      "eyes": {
-      "wood": 1,
-      "copper": 20
+      "copper": 20,
+      "wood": 1
      },
      "flag": {
       "copper": 80
@@ -1464,14 +1464,14 @@
       "wood": 2
      },
      "grove": {
-      "scroll": 1
+      "wood": 1
      },
      "convoy": {
       "wood": 3
      },
      "hollow": {
-      "wood": 1,
-      "copper": 20
+      "copper": 20,
+      "wood": 1
      },
      "wounded": {
       "copper": 40
@@ -1480,10 +1480,14 @@
       "copper": 60
      },
      "moonrise": {
-      "scroll": 1
+      "wood": 1
      }
     }
-   }
+   },
+   "honorK": 1,
+   "res": "wood",
+   "resNote": "Seul le Goulet rapporte du bois : scieries, campements et anciens arbres.",
+   "winRes": 2
   },
   {
    "id": "ab",
@@ -2799,34 +2803,34 @@
       "copper": 80
      },
      "mine": {
-      "iron": 2,
-      "copper": 60
+      "copper": 60,
+      "iron": 2
      },
      "blacksmith": {
       "iron": 2
      },
      "lumber": {
-      "wood": 3
+      "iron": 3
      },
      "farm": {
       "copper": 80
      },
      "race": {
-      "wood": 1,
-      "copper": 40
+      "copper": 40,
+      "iron": 1
      },
      "bridge": {
-      "stone": 1
+      "iron": 1
      },
      "flags": {
       "copper": 40
      },
      "watchtower": {
-      "stone": 2
+      "iron": 2
      },
      "forgeDef": {
-      "iron": 1,
-      "copper": 20
+      "copper": 20,
+      "iron": 1
      },
      "fog": {
       "copper": 40
@@ -2840,56 +2844,66 @@
       "copper": 80
      },
      "mine": {
-      "iron": 2,
-      "copper": 60
+      "copper": 60,
+      "iron": 2
      },
      "blacksmith": {
       "iron": 2
      },
      "lumber": {
-      "wood": 3
+      "iron": 3
      },
      "stables": {
       "copper": 80
      },
      "race": {
-      "wood": 1,
-      "copper": 40
+      "copper": 40,
+      "iron": 1
      },
      "graveyard": {
-      "scroll": 1
+      "iron": 1
      },
      "bridgeH": {
-      "stone": 1
+      "iron": 1
      },
      "watchtowerH": {
-      "stone": 2
+      "iron": 2
      },
      "lumberDef": {
-      "wood": 2
+      "iron": 2
      },
      "fogH": {
       "copper": 40
      },
      "apothecary": {
-      "scroll": 1
+      "iron": 1
      }
     }
-   }
+   },
+   "honorK": 1.5,
+   "res": "iron",
+   "resNote": "Seul le Bassin rapporte du fer : mine, forge et ateliers.",
+   "winRes": 2
   },
   {
    "id": "angkor",
    "name": "Bataille d'Angkor",
    "lvl": 40,
    "icon": "temple",
-   "soon": true
+   "soon": true,
+   "honorK": 2,
+   "res": "stone",
+   "resNote": "Seule Angkor rapportera de la pierre : grès des temples et chaussées."
   },
   {
    "id": "av",
    "name": "Vallée d'Alterac",
    "lvl": 51,
    "icon": "snow",
-   "soon": true
+   "soon": true,
+   "honorK": 2.5,
+   "res": "scroll",
+   "resNote": "Seule Alterac rapportera des parchemins : ordres de bataille et archives des deux camps."
   }
  ],
  "spells": {

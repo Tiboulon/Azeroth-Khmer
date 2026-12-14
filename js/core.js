@@ -41,20 +41,40 @@ export function looseKm(s) {
 let TR = {};
 let TR_KEYS = [];
 export function setTranslit(map) { TR = map; TR_KEYS = Object.keys(map).sort((a, b) => b.length - a.length); }
+// ៗ répète le mot précédent : ឆាប់ៗ se lit ឆាប់ឆាប់. Le mot est deviné par le plus long mot connu qui précède ;
+// data/repeat.json corrige les cas ambigus (texte → mot répété pour chaque ៗ), même règle que tools/gen_audio.py.
+let REP = {};
+export function setRepeat(map) { REP = map || {}; }
+export function expandRepeat(s) {
+  s = String(s ?? '');
+  if (!s.includes('ៗ')) return s;
+  const fix = REP[cleanKm(s)] || [];
+  let n = 0;
+  return s.replace(/\s*ៗ/g, (m, i) => {
+    const before = s.slice(0, i).replace(/[\s​]+$/, '');
+    return fix[n++] || TR_KEYS.find(k => before.endsWith(k)) || (before.match(/[ក-៿]+$/) || [''])[0];
+  });
+}
 // Translittération par plus long mot connu ; les segments inconnus restent tels quels.
 export function translit(s) {
   if (!s || !isKm(s)) return '';
   let out = [], i = 0, unk = '';
-  const t = s.replace(/[​\s]/g, '');
+  const t = expandRepeat(s).replace(/[​\s]/g, '');
   while (i < t.length) {
     // Chiffres khmers : ៨០០០ → 8000
     if (/[០-៩]/.test(t[i])) { if (unk) { out.push('…'); unk = ''; } let n = ''; while (i < t.length && /[០-៩]/.test(t[i])) n += t.charCodeAt(i++) - 0x17E0; out.push(n); continue; }
     const k = TR_KEYS.find(k => t.startsWith(k, i));
     if (k) { if (unk) { out.push('…'); unk = ''; } out.push(TR[k]); i += k.length; }
-    else { const ch = t[i]; if (/[ក-៿]/.test(ch)) unk += ch; else { if (unk) { out.push('…'); unk = ''; } if (ch.trim()) out.push(ch); } i++; }
+    else {
+      const ch = t[i];
+      // ponctuation khmère : ។ point, ៖ deux-points (ៗ est déjà développé par expandRepeat)
+      if (ch === '។' || ch === '៖') { if (unk) { out.push('…'); unk = ''; } out.push(ch === '។' ? '.' : ':'); }
+      else if (/[ក-៿]/.test(ch)) unk += ch; else { if (unk) { out.push('…'); unk = ''; } if (ch.trim()) out.push(ch); }
+      i++;
+    }
   }
   if (unk) out.push('…');
-  return out.join(' ').replace(/ ([?!.,])/g, '$1');
+  return out.join(' ').replace(/ ([?!.,:])/g, '$1');
 }
 
 /* ---------- Audio ---------- */
@@ -125,7 +145,7 @@ function say1(text, { voice = 'f', slow = false } = {}) {
   // Repli : voix khmère du système, si elle existe
   if ('speechSynthesis' in window) {
     const v = speechSynthesis.getVoices().find(v => /^km/i.test(v.lang));
-    if (v) { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = slow ? .6 : .9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
+    if (v) { const u = new SpeechSynthesisUtterance(expandRepeat(text)); u.voice = v; u.lang = v.lang; u.rate = slow ? .6 : .9; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; }
   }
   return false;
 }

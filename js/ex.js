@@ -14,7 +14,16 @@ const KINDS = {
 export function kmHTML(s, ctx, it, isOpt) {
   if (!isKm(s)) return esc(s);
   let tr = '';
-  if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? ((ctx?.translit && !/[A-Za-zÀ-ÿ]/.test(s)) ? translit(s) : '');
+  // Phrase mêlée de français (« On te dit « ឆ្ងាញ់ណាស់ » ») : chaque passage khmer reçoit sa translittération juste après lui
+  if (/[A-Za-zÀ-ÿ]/.test(s) && !it?.tr?.[s]) {
+    if (!ctx?.translit) return `<span class="km">${esc(s)}</span>`;
+    return s.split(/([ក-៿][ក-៿​ ?!.,]*[ក-៿?!]|[ក-៿])/).map((p, k) => {
+      if (k % 2 === 0) return esc(p);
+      const t = translit(p);
+      return `<span class="km">${esc(p)}</span>${t ? ` <span class="tr tri">(${esc(t)})</span>` : ''}`;
+    }).join('');
+  }
+  if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? (ctx?.translit ? translit(s) : '');
   return `<span class="km">${esc(s)}</span>${tr ? `<span class="tr">${esc(tr)}</span>` : ''}`;
 }
 const spk = icon('speaker', { frame: false, size: 26 });

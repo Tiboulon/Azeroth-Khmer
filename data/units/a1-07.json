@@ -413,6 +413,10 @@
       [
        "ផ្លូវ",
        1
+      ],
+      [
+       "បន្ទប់ទទួលភ្ញៀវ",
+       0
       ]
      ]
     },
@@ -800,8 +804,12 @@
        1
       ],
       [
-       "កង្ហារ",
-       1
+       "កៅអី",
+       0
+      ],
+      [
+       "សាឡុង",
+       0
       ]
      ]
     },
@@ -929,6 +937,10 @@
       [
        "ចាន",
        1
+      ],
+      [
+       "ចង្កៀង",
+       0
       ]
      ]
     },
@@ -1061,6 +1073,18 @@
       ],
       [
        "ទូទឹកកក",
+       1
+      ],
+      [
+       "កៅអីពណ៌ខៀវ",
+       0
+      ],
+      [
+       "ទូខោអាវធំ",
+       1
+      ],
+      [
+       "ទូទឹកកកតូច",
        1
       ]
      ]
@@ -1206,6 +1230,10 @@
       [
        "យើងនឹងរើផ្ទះ",
        1
+      ],
+      [
+       "យើងបានញ៉ាំបាយ",
+       0
       ]
      ]
     },
@@ -1367,6 +1395,10 @@
       ],
       [
        "យើងមិនទាន់បង់ថ្លៃឈ្នួលទេ",
+       1
+      ],
+      [
+       "យើងមិនទាន់ញ៉ាំបាយទេ",
        1
       ]
      ]
@@ -1635,10 +1667,6 @@
        0
       ],
       [
-       "ត្រូវចោលសំរាម",
-       0
-      ],
-      [
        "កុំជក់បារី",
        1
       ],
@@ -1648,6 +1676,14 @@
       ],
       [
        "ហាមចូល",
+       1
+      ],
+      [
+       "ហាមជក់បារី",
+       1
+      ],
+      [
+       "កុំបើកបង្អួច",
        1
       ]
      ]
@@ -1785,6 +1821,10 @@
       [
        "ដោះស្បែកជើងចេញ!",
        1
+      ],
+      [
+       "សូមបើកបង្អួច",
+       0
       ]
      ]
     },
@@ -2068,6 +2108,10 @@
       [
        "បង្គន់ស្ទះ",
        1
+      ],
+      [
+       "ចង្កៀងខូច",
+       0
       ]
      ]
     },
@@ -2192,6 +2236,10 @@
       ],
       [
        "ទិញអំពូលថ្មី",
+       1
+      ],
+      [
+       "ហៅជាងភ្លើង",
        1
       ]
      ]
@@ -2319,7 +2367,20 @@
   }
  ],
  "elite": {
-   "sig": {"A": {"id": "curse", "name": "Malédiction", "win": "tu brises le sort : riposte double, et ta capacité de classe se recharge un peu", "lose": "ta capacité de classe est maudite pendant 2 questions"}, "H": {"id": "howl", "name": "Hurlement", "win": "tu le fais taire : riposte double", "lose": "un loup rejoint la meute : 1 cran de plus à abattre"}},
+  "sig": {
+   "A": {
+    "id": "curse",
+    "name": "Malédiction",
+    "win": "tu brises le sort : riposte double, et ta capacité de classe se recharge un peu",
+    "lose": "ta capacité de classe est maudite pendant 2 questions"
+   },
+   "H": {
+    "id": "howl",
+    "name": "Hurlement",
+    "win": "tu le fais taire : riposte double",
+    "lose": "un loup rejoint la meute : 1 cran de plus à abattre"
+   }
+  },
   "name": {
    "A": "Mor'Ladim",
    "H": "Chef de meute worgen"

@@ -397,6 +397,18 @@
             [
               "ជួបគ្នាពេលក្រោយ",
               1
+            ],
+            [
+              "សុខសប្បាយទេ?",
+              0
+            ],
+            [
+              "អរគុណ លាហើយ",
+              1
+            ],
+            [
+              "ជំរាបសួរ លោកតា",
+              0
             ]
           ]
         },
@@ -679,6 +691,18 @@
             [
               "អត់យល់ទេ",
               1
+            ],
+            [
+              "បាទ យល់ហើយ",
+              0
+            ],
+            [
+              "ចាស យល់ហើយ",
+              0
+            ],
+            [
+              "សុំទោស មិនយល់ទេ",
+              1
             ]
           ]
         },
@@ -823,12 +847,16 @@
               1
             ],
             [
-              "ប្រាំបី",
+              "ដប់",
               1
             ],
             [
-              "ដប់",
-              1
+              "ពីរ",
+              0
+            ],
+            [
+              "បួន",
+              0
             ]
           ]
         },
@@ -1010,6 +1038,10 @@
             [
               "ប្រាំបួន",
               1
+            ],
+            [
+              "ដប់",
+              0
             ]
           ]
         },
@@ -1030,7 +1062,20 @@
     }
   ],
   "elite": {
-    "sig": {"A": {"id": "demo", "name": "Démonstration", "win": "tu l'interromps et ta riposte double (2 crans)", "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"}, "H": {"id": "demo", "name": "Démonstration", "win": "tu l'interromps et ta riposte double (2 crans)", "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"}},
+    "sig": {
+      "A": {
+        "id": "demo",
+        "name": "Démonstration",
+        "win": "tu l'interromps et ta riposte double (2 crans)",
+        "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"
+      },
+      "H": {
+        "id": "demo",
+        "name": "Démonstration",
+        "win": "tu l'interromps et ta riposte double (2 crans)",
+        "lose": "rien du tout : c'est l'entraînement, essaie juste de faire mieux la fois suivante"
+      }
+    },
     "name": {
       "A": "Garde Thomas",
       "H": "Instructeur Grakk"

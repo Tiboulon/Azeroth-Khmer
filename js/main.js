@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult } from './game.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -28,7 +28,7 @@ const clsOf = c => D.classes.classes[c.cls];
 async function boot() {
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
-  setTranslit(D.translit || {});
+  setTranslit(D.translit || {}); setRepeat(D.repeat);
   await audioReady;
   await refreshCustom();
   loadLocal(); S.chars.forEach(migrate); saveLocal();
@@ -824,7 +824,7 @@ function bgPaneHTML(c) {
   let h = `<h3>${icon('pvp', { frame: false, size: 22 })} Maître de guerre</h3><div class="list">`;
   P.bgs.forEach(b => {
     const open = !b.soon && L >= b.lvl;
-    h += `<button class="card ${open ? '' : 'locked'}" ${open ? `data-bg="${b.id}"` : 'disabled'}><div class="ico">${ico(b.icon, open ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">Niveau ${b.lvl}${b.soon ? ' · bientôt' : ''}${c.pvp.wins[b.id] ? ` · ${c.pvp.wins[b.id]} victoire(s)` : ''}</div></div></button>`;
+    h += `<button class="card ${open ? '' : 'locked'}" ${open ? `data-bg="${b.id}"` : 'disabled'}><div class="ico">${ico(b.icon, open ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">Niveau ${b.lvl}${b.soon ? ' · bientôt' : ''}${b.res ? ` · ${esc(D.bastion.materials[b.res].name)} · honneur ×${String(b.honorK).replace('.', ',')}` : ''}${c.pvp.wins[b.id] ? ` · ${c.pvp.wins[b.id]} victoire(s)` : ''}</div></div></button>`;
   });
   const party = c.party.map(id => c.recruits.find(x => x.id === id)).filter(Boolean).slice(0, 2);
   h += `</div><h3>${icon('recruit', { frame: false, size: 22 })} Ton escouade</h3><button class="card" data-squad><div class="ico">${ico('barracks')}</div><div class="grow"><b>${esc(c.name)}${party.map(x => ` · ${esc(x.name)}`).join('')}</b><div class="small muted">${party.length ? party.map(x => `${esc(x.name)} : ${esc(recruitInfo(x).S.name)}`).join(' · ') : 'Pas encore de compagnon : deux alliés du camp combattent avec toi.'}</div></div><span class="go small">Modifier</span></button>
@@ -850,6 +850,7 @@ function bgView(id) {
   const has = k => (c.bag[k] || 0) > 0;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Champs de bataille</button>
     <h2>${esc(b.name)}</h2><div class="panel">${esc(fac(c, b.story))}</div>
+    ${b.res ? `<div class="panel small"><h3>Ce que rapporte ce champ</h3><p>${icon('honor', { frame: false, size: 16 })} Honneur <b>×${String(b.honorK).replace('.', ',')}</b> (plus le champ est haut, plus il paie).</p><p>Ressource propre : <b>${esc(D.bastion.materials[b.res].name)}</b>. ${esc(b.resNote || '')} Victoire : +${b.winRes} d'office, plus ce que rapportent les scènes gagnées, et des pièces.</p></div>` : ''}
     <div class="panel"><h3>Ton escouade : ${esc(fac(c, b.side))}</h3><div class="list small">${bgSquadHTML(c, b)}</div>
     ${bastionOpen(c) ? `<button class="btn ghost small block" data-editsquad style="margin-top:8px">${icon('barracks', { frame: false, size: 18 })} Modifier l'escouade</button><p class="small muted">Le rôle de tes compagnons (tank, soigneur…) ouvre des bonus dans les choix de chaque scène.</p>` : ''}
     <p class="small muted">Avant chaque scène, regarde qui est en face : sans soigneur, attaquer fort paie ; avec un soigneur, le neutraliser paie ; face à plusieurs attaquants, se protéger paie ; face à un contrôleur, frapper en premier paie.</p>
@@ -904,22 +905,18 @@ async function playMatch(b, use) {
     if (over) break;
   }
   const won = res.filter(Boolean).length, win = won >= 2, beforeRank = rankOf(c);
-  const honor = honorFor(win, won);
+  const honor = bgHonor(b, honorFor(win, won));
   c.pvp.honor += honor;
   if (win) { c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
-  // butin de la victoire : une prime, plus ce que rapporte chaque scène gagnée (la mine donne du fer, la scierie du bois…)
+  // butin de la victoire : une prime (pièces + ressource du champ), plus ce que rapporte chaque scène gagnée
   const loot = [];
   if (win) {
-    const lv = levelOf(c.xp).level, sp = b.spoils?.[c.faction] || {}, mats = {};
-    let cp = Math.round(lv * 20 * copperMult(c));
-    scenes.slice(0, res.length).forEach((s, i) => {
-      if (!res[i] || !sp[s.id]) return;
-      const g = sp[s.id], m = Object.entries(g).filter(([k]) => k !== 'copper'), sc = Math.round((g.copper || 0) * lv / 2 * copperMult(c));
-      cp += sc; m.forEach(([k, v]) => mats[k] = (mats[k] || 0) + v);
-      loot.push(`<b>${esc(s.title)}</b> : ${[sc && money(sc), ...m.map(([k, v]) => `+${v} ${D.bastion.materials[k].name.toLowerCase()}`)].filter(Boolean).join(', ')}`);
-    });
-    c.copper += cp; giveMats(c, mats);
-    loot.unshift(`<b>Prime de victoire</b> : ${money(Math.round(lv * 20 * copperMult(c)))}`);
+    const L = bgSpoils(c, b, scenes, res), mt = m => Object.entries(m).map(([k, v]) => `+${v} ${D.bastion.materials[k].name.toLowerCase()}`);
+    c.copper += L.copper; giveMats(c, L.mats);
+    loot.push(`<b>Prime de victoire</b> : ${[money(L.prime.copper), ...mt(L.prime.mats)].join(', ')}`);
+    L.lines.forEach(l => loot.push(`<b>${esc(l.title)}</b> : ${[l.copper && money(l.copper), ...mt(l.mats)].filter(Boolean).join(', ')}`));
+    const tot = mt(L.mats);
+    loot.push(`<span class="muted">Total : ${[money(L.copper), ...tot].join(', ')} — à retrouver dans ta bourse et au Bastion.</span>`);
   }
   saveLocal();
   document.body.classList.remove('in-run');
@@ -1363,7 +1360,18 @@ function startElite(u) {
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
-const drawFight = (u, pool, n, prefer) => { const all = poolAll(u, pool, prefer); return { items: all.slice(0, n), reserve: all.slice(n) }; };
+// Les questions déjà posées dans un combat de la même unité (élite, boss du donjon) passent en fin de file :
+// on ne revoit une question qu'une fois le stock épuisé. Mémoire gardée pour l'unité en cours seulement.
+const drawFight = (u, pool, n, prefer) => {
+  const c = me(), seen = (c.seenF && c.seenF.u === u.id) ? c.seenF : (c.seenF = { u: u.id, k: [] });
+  const all = poolAll(u, pool, prefer), old = new Set(seen.k);
+  const fresh = all.filter(it => !old.has(it.key)), used = all.filter(it => old.has(it.key));
+  used.sort((a, b) => seen.k.indexOf(a.key) - seen.k.indexOf(b.key));   // les plus anciennes d'abord
+  const order = [...fresh, ...used], items = order.slice(0, n);
+  seen.k = [...seen.k.filter(k => !items.some(it => it.key === k)), ...items.map(it => it.key)].slice(-300);
+  saveLocal();
+  return { items: shuffle(items), reserve: order.slice(n) };
+};
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
@@ -1393,7 +1401,7 @@ function startBoss(u, b) {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, onDeath: () => { delete c.dhp; }, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, onDeath: () => { delete c.dhp; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1553,6 +1561,7 @@ function runSession(cfg) {
       if (hasAudio(it.t === 'l' ? it.say : it.line)) $$('.bubble .km, .bubble .tr', ex).forEach(x => x.remove());
       let rep = M.replays; $$('[data-say]', ex).forEach(b => b.addEventListener('click', () => { if (--rep < 0) { b.disabled = true; toast('Le murmure s\'est tu : plus de réécoute.'); } }, true));
     }
+    sortTimer(it, ex);
     if (S) sigShow(it, ex);
     if (mid === 'nova') {
       let sec = M.seconds || 15;
@@ -1602,6 +1611,15 @@ function runSession(cfg) {
     const words = (it.fr || '').split(/\s+/).filter(Boolean), keep = words.length <= 4 ? 1 : 2, from = Math.floor(Math.random() * (words.length - keep + 1));
     p.innerHTML = words.map((w, i) => i >= from && i < from + keep ? `<span class="camok">${esc(w)}</span>` : `<span class="camo">${esc(w)}</span>`).join(' ');
     ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🌫️ Camouflage : la consigne est brouillée. Devine l\'ordre des mots !</div>');
+  }
+  function sortTimer(it, ex) {
+    // Classe les mots, tiré contre un boss de donjon (sauf le dernier, qui a déjà son chrono) : à faire en temps limité
+    if (cfg.sortT && it.t === 's') {
+      const sec = cfg.sortT, T = sec * 1000, t0 = Date.now();
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ Classe-les en ${sec} secondes !</div><div class="timer"><i data-stimer></i></div>`);
+      const tick = () => { if (R.dead || R.q[R.i] !== it || $('.foot')) return; const left = 1 - (Date.now() - t0) / T, bar = $('[data-stimer]'); if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button').forEach(b => b.disabled = true); answer(false, { answer: '', note: 'Temps écoulé : le classement n\'est pas fini.' }); } else R.tm.push(setTimeout(tick, 100)); };
+      tick();
+    }
   }
   function sigShow(it, ex) {
     if (R.imp || R.venom || Date.now() < R.bleedTo) dots();

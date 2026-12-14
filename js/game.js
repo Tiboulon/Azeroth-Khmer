@@ -8,13 +8,13 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
-    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}),
+    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat });
   units.forEach(u => D.unitById[u.id] = u);
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
   units.forEach(u => u.quests.forEach(q => {
@@ -326,6 +326,23 @@ export function giveMats(c, m) {
   return out;
 }
 export const bLevel = (c, id) => c.bastion[id] || 0;
+// Butin d'une victoire en champ de bataille : une prime (pièces + la ressource propre à ce champ),
+// plus ce que rapporte chaque scène gagnée. Chaque champ a sa ressource : bois au Goulet, fer à Arathi…
+export function bgSpoils(c, b, scenes, res) {
+  const lv = levelOf(c.xp).level, k = copperMult(c), sp = b.spoils?.[c.faction] || {};
+  const prime = { copper: Math.round(lv * 20 * k), mats: b.res && b.winRes ? { [b.res]: b.winRes } : {} };
+  const lines = [], mats = { ...prime.mats };
+  let copper = prime.copper;
+  scenes.slice(0, res.length).forEach((s, i) => {
+    const g = res[i] && s && sp[s.id];
+    if (!g) return;
+    const cp = Math.round((g.copper || 0) * lv / 2 * k), m = Object.fromEntries(Object.entries(g).filter(([x]) => x !== 'copper'));
+    copper += cp; Object.entries(m).forEach(([x, v]) => mats[x] = (mats[x] || 0) + v);
+    lines.push({ title: s.title, copper: cp, mats: m });
+  });
+  return { copper, mats, prime, lines };
+}
+export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;

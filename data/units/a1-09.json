@@ -451,6 +451,10 @@
       [
        "កង្ហារ",
        1
+      ],
+      [
+       "តុ",
+       1
       ]
      ]
     },
@@ -587,6 +591,10 @@
       [
        "អ្នកលក់",
        1
+      ],
+      [
+       "បន្ទប់គ្រែពីរ",
+       0
       ]
      ]
     },
@@ -871,8 +879,12 @@
        1
       ],
       [
-       "ឆ្នេរ",
-       1
+       "ឡានក្រុង",
+       0
+      ],
+      [
+       "តុកតុក",
+       0
       ]
      ]
     },
@@ -1019,6 +1031,10 @@
       ],
       [
        "បន្ទប់",
+       1
+      ],
+      [
+       "បន្ទប់គ្រែមួយ",
        1
       ]
      ]
@@ -1319,6 +1335,10 @@
       [
        "ផ្ទះតូចៗ",
        1
+      ],
+      [
+       "ផ្សារធំ",
+       0
       ]
      ]
     },
@@ -1482,6 +1502,10 @@
       [
        "ថោកដូច",
        1
+      ],
+      [
+       "ល្បីជាង",
+       0
       ]
      ]
     },
@@ -1771,6 +1795,10 @@
       [
        "បន្លែ",
        1
+      ],
+      [
+       "ត្រី",
+       0
       ]
      ]
     },
@@ -1933,6 +1961,10 @@
       ],
       [
        "តង់",
+       1
+      ],
+      [
+       "សត្វស្លាប",
        1
       ]
      ]
@@ -2219,8 +2251,12 @@
        1
       ],
       [
-       "ឆ្នាំក្រោយ",
-       1
+       "សប្ដាហ៍មុន",
+       0
+      ],
+      [
+       "ខែមុននេះ",
+       0
       ]
      ]
     },
@@ -2357,8 +2393,8 @@
     {
      "t": "s",
      "cats": [
-      "Début de la carte",
-      "Fin de la carte"
+      "Salutation",
+      "Prise de congé"
      ],
      "items": [
       [
@@ -2375,6 +2411,18 @@
       ],
       [
        "លាហើយ",
+       1
+      ],
+      [
+       "ជួបគ្នាពេលក្រោយ",
+       1
+      ],
+      [
+       "សុខសប្បាយទេ?",
+       0
+      ],
+      [
+       "អរគុណ លាហើយ",
        1
       ]
      ]
@@ -2491,7 +2539,20 @@
   }
  ],
  "elite": {
-   "sig": {"A": {"id": "warcry", "name": "Cri de guerre", "win": "tu lui coupes le souffle : riposte double", "lose": "son prochain assaut frappe deux fois"}, "H": {"id": "broadside", "name": "Bordée de canons", "win": "tu retournes son canon : riposte triple (3 crans)", "lose": "la bordée te touche, 46 PV"}},
+  "sig": {
+   "A": {
+    "id": "warcry",
+    "name": "Cri de guerre",
+    "win": "tu lui coupes le souffle : riposte double",
+    "lose": "son prochain assaut frappe deux fois"
+   },
+   "H": {
+    "id": "broadside",
+    "name": "Bordée de canons",
+    "win": "tu retournes son canon : riposte triple (3 crans)",
+    "lose": "la bordée te touche, 46 PV"
+   }
+  },
   "name": {
    "A": "Nek'rosh",
    "H": "Baron Longshore"

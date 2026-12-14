@@ -550,3 +550,5 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .cvlines{margin-top:8px;background:#0006;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .cvl{padding:4px 6px;border-radius:6px}.cvl b{color:var(--gold);font-size:.85rem;margin-right:4px}
 .cvl.on{background:#ffd24a22}
+
+.tr.tri{display:inline;font-size:.8em}

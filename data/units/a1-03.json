@@ -365,6 +365,10 @@
             [
               "ចេក",
               1
+            ],
+            [
+              "សាច់មាន់",
+              0
             ]
           ]
         },
@@ -547,6 +551,10 @@
             ],
             [
               "ម្នាស់",
+              1
+            ],
+            [
+              "ចេក",
               1
             ]
           ]
@@ -1178,6 +1186,10 @@
             [
               "ស្រាបៀរ",
               1
+            ],
+            [
+              "កាហ្វេ",
+              1
             ]
           ]
         },
@@ -1370,8 +1382,12 @@
               1
             ],
             [
-              "ទឹក",
-              1
+              "បាយ",
+              0
+            ],
+            [
+              "សាច់មាន់",
+              0
             ]
           ]
         },
@@ -1909,6 +1925,14 @@
             [
               "ដប",
               1
+            ],
+            [
+              "ចានបាយ",
+              0
+            ],
+            [
+              "កែវទឹក",
+              1
             ]
           ]
         },
@@ -2028,6 +2052,10 @@
             ],
             [
               "ហឹរ",
+              1
+            ],
+            [
+              "ប្រៃ",
               1
             ]
           ]
@@ -2314,7 +2342,20 @@
     }
   ],
   "elite": {
-    "sig": {"A": {"id": "reap", "name": "Moisson", "win": "tu protèges ton sac : riposte double", "lose": "il fauche une de tes potions (et s'il n'y en a pas, 23 PV)"}, "H": {"id": "cleave", "name": "Hachoir", "win": "tu esquives la lame : riposte double", "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions"}},
+    "sig": {
+      "A": {
+        "id": "reap",
+        "name": "Moisson",
+        "win": "tu protèges ton sac : riposte double",
+        "lose": "il fauche une de tes potions (et s'il n'y en a pas, 23 PV)"
+      },
+      "H": {
+        "id": "cleave",
+        "name": "Hachoir",
+        "win": "tu esquives la lame : riposte double",
+        "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions"
+      }
+    },
     "name": {
       "A": "Golem moissonneur détraqué",
       "H": "Boucher de Tranchebauge"

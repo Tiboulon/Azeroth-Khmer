@@ -302,6 +302,18 @@
             [
               "ឆ្ងាយណាស់",
               1
+            ],
+            [
+              "ជិតផ្ទះ",
+              0
+            ],
+            [
+              "ក្បែរទីក្រុង",
+              0
+            ],
+            [
+              "ឆ្ងាយពីទីក្រុង",
+              1
             ]
           ]
         },
@@ -689,6 +701,10 @@
             [
               "ប្អូនស្រី",
               1
+            ],
+            [
+              "ប្អូនប្រុស",
+              0
             ]
           ]
         },
@@ -858,6 +874,18 @@
             [
               "ប្អូនស្រី",
               1
+            ],
+            [
+              "បង",
+              0
+            ],
+            [
+              "អូន",
+              1
+            ],
+            [
+              "បងស្រីខ្ញុំ",
+              0
             ]
           ]
         },
@@ -970,6 +998,18 @@
             ],
             [
               "កូនស្រី",
+              1
+            ],
+            [
+              "ឪពុកម្ដាយ",
+              0
+            ],
+            [
+              "កូន",
+              1
+            ],
+            [
+              "ចៅ",
               1
             ]
           ]
@@ -1272,6 +1312,14 @@
             ],
             [
               "លែងលះហើយ",
+              1
+            ],
+            [
+              "ប្ដីខ្ញុំជាទាហាន",
+              0
+            ],
+            [
+              "ខ្ញុំនៅលីវ",
               1
             ]
           ]
@@ -1662,8 +1710,12 @@
               1
             ],
             [
-              "ចូលចិត្ត",
-              1
+              "គ្រូពេទ្យ",
+              0
+            ],
+            [
+              "ទាហាន",
+              0
             ]
           ]
         },
@@ -1884,6 +1936,18 @@
             [
               "មិនចូលចិត្តទេ",
               1
+            ],
+            [
+              "ខ្ញុំចូលចិត្តច្រៀង",
+              0
+            ],
+            [
+              "ខ្ញុំស្អប់រាំ",
+              1
+            ],
+            [
+              "ខ្ញុំមិនចូលចិត្តលេងហ្គេមទេ",
+              1
             ]
           ]
         },
@@ -2090,6 +2154,14 @@
             [
               "ហែលទឹក",
               1
+            ],
+            [
+              "ច្រៀង",
+              0
+            ],
+            [
+              "រាំ",
+              0
             ]
           ]
         },
@@ -2190,6 +2262,18 @@
             [
               "លេងបាល់ទាត់",
               1
+            ],
+            [
+              "រាំ",
+              0
+            ],
+            [
+              "ស្ដាប់តន្ត្រីបារាំង",
+              0
+            ],
+            [
+              "ស្ដាប់តន្ត្រីខ្មែរ",
+              0
             ]
           ]
         },
@@ -2213,7 +2297,20 @@
     }
   ],
   "elite": {
-    "sig": {"A": {"id": "quake", "name": "Fracas", "win": "il trébuche : riposte double", "lose": "le sol tremble, et à la question suivante les réponses changent deux fois de place"}, "H": {"id": "quills", "name": "Volée de piquants", "win": "tu renvoies les piquants : riposte double", "lose": "tu saignes, 3 PV par seconde pendant 5 secondes"}},
+    "sig": {
+      "A": {
+        "id": "quake",
+        "name": "Fracas",
+        "win": "il trébuche : riposte double",
+        "lose": "le sol tremble, et à la question suivante les réponses changent deux fois de place"
+      },
+      "H": {
+        "id": "quills",
+        "name": "Volée de piquants",
+        "win": "tu renvoies les piquants : riposte double",
+        "lose": "tu saignes, 3 PV par seconde pendant 5 secondes"
+      }
+    },
     "name": {
       "A": "Contremaître ogre de Mo'grosh",
       "H": "Chef Tranchecrin"
