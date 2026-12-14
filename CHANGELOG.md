@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.39.0 — Arbres de talents de classe
+*14 décembre 2026*
+
+- Nouveau panneau Talents dans l'onglet Héros : chaque classe a deux branches (par exemple Protection et Sacré pour le Paladin), chacune avec 3 talents, un pont et un talent ultime.
+- 1 point par unité de l'A1 terminée (A1-1 à A1-10) : 10 points pour les 10 talents, donc l'arbre entier à la fin de l'A1. Les points déjà mérités sont donnés tout de suite.
+- Les talents d'une branche se prennent dans l'ordre ; le pont demande aussi 2 points dans l'autre branche ; l'ultime demande le pont.
+- Effets en jeu : PV, critique, esquive, régénération, XP, temps en plus sur les chronos, dégâts subis réduits, première erreur adoucie, bouton qui élimine une mauvaise réponse, champs de bataille…
+- Ultimes : Bouclier divin, Exécution, Combustion, Bloc de glace, Furie-des-vents, Malédiction d'agonie, Forme d'ombre, Esprit de rédemption, Disparition…
+- Certains ultimes donnent un titre ; le titre porté se choisit sous l'arbre.
+
 ## 0.38.0 — Relecture, classements à 7 mots, ៗ, champs de bataille distincts
 *14 décembre 2026*
 

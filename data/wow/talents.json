@@ -1,0 +1,693 @@
+{
+ "_note": "Arbre de classe (A1) : 1 point par unité A1-1 à A1-10. Dans une branche, les talents se prennent dans l'ordre ; le pont (4e) demande aussi 2 points dans l'autre branche ; l'ultime (5e) demande le pont.",
+ "classes": {
+  "warrior": [
+   {
+    "id": "arms",
+    "name": "Armes",
+    "stats": "Force, coups critiques",
+    "talents": [
+     {
+      "id": "w_edge",
+      "name": "Arme aiguisée",
+      "desc": "+3 % de chances de coup critique.",
+      "fx": {
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "w_rage",
+      "name": "Rage profonde",
+      "desc": "Chaque combat commence avec 25 de rage.",
+      "fx": {
+       "rage": 25
+      }
+     },
+     {
+      "id": "w_ms",
+      "name": "Frappe mortelle",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "w_sweep",
+      "name": "Ivresse de la bataille",
+      "desc": "+5 % de points de vie et +3 % de critique.",
+      "fx": {
+       "hp": 0.05,
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "w_exec",
+      "name": "Exécution",
+      "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique.",
+      "fx": {
+       "execute": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "prot",
+    "name": "Protection",
+    "stats": "Endurance, armure",
+    "talents": [
+     {
+      "id": "w_tough",
+      "name": "Robustesse",
+      "desc": "+10 % de points de vie.",
+      "fx": {
+       "hp": 0.1
+      }
+     },
+     {
+      "id": "w_shield",
+      "name": "Maîtrise du bouclier",
+      "desc": "−10 % de dégâts subis en combat.",
+      "fx": {
+       "dmgIn": 0.1
+      }
+     },
+     {
+      "id": "w_last",
+      "name": "Dernier rempart",
+      "desc": "La première erreur de chaque combat fait moitié moins mal.",
+      "fx": {
+       "firstErr": 1
+      }
+     },
+     {
+      "id": "w_shout",
+      "name": "Cri de défi",
+      "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 % d'esquive.",
+      "fx": {
+       "bgIn": 0.1,
+       "dodge": 0.02
+      }
+     },
+     {
+      "id": "w_wall",
+      "name": "Mur protecteur",
+      "desc": "Une fois par donjon, une erreur ne te coûte aucun PV.",
+      "fx": {
+       "ignoreErr": "dungeon"
+      }
+     }
+    ]
+   }
+  ],
+  "paladin": [
+   {
+    "id": "prot",
+    "name": "Protection",
+    "stats": "Force, armure, points de vie",
+    "talents": [
+     {
+      "id": "p_tough",
+      "name": "Robustesse",
+      "desc": "+10 % de points de vie.",
+      "fx": {
+       "hp": 0.1
+      }
+     },
+     {
+      "id": "p_shield",
+      "name": "Bouclier vertueux",
+      "desc": "La première erreur de chaque combat fait moitié moins mal.",
+      "fx": {
+       "firstErr": 1
+      }
+     },
+     {
+      "id": "p_sanct",
+      "name": "Sanctuaire",
+      "desc": "−10 % de dégâts subis en combat.",
+      "fx": {
+       "dmgIn": 0.1
+      }
+     },
+     {
+      "id": "p_bsanct",
+      "name": "Bénédiction de sanctuaire",
+      "desc": "Champ de bataille : l'escouade encaisse 10 % de moins.",
+      "fx": {
+       "bgIn": 0.1
+      }
+     },
+     {
+      "id": "p_divine",
+      "name": "Bouclier divin",
+      "desc": "Une fois par donjon, une erreur ne te coûte aucun PV. Titre « Rempart de la Lumière ».",
+      "fx": {
+       "ignoreErr": "dungeon",
+       "title": ", Rempart de la Lumière"
+      }
+     }
+    ]
+   },
+   {
+    "id": "holy",
+    "name": "Sacré",
+    "stats": "Intelligence, Esprit, régénération",
+    "talents": [
+     {
+      "id": "p_illum",
+      "name": "Illumination",
+      "desc": "+5 % d'XP.",
+      "fx": {
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "p_intu",
+      "name": "Intuition divine",
+      "desc": "Une fois par combat, un bouton fait disparaître une mauvaise réponse.",
+      "fx": {
+       "elim": 1
+      }
+     },
+     {
+      "id": "p_aura",
+      "name": "Aura de concentration",
+      "desc": "+3 secondes à tous les chronos.",
+      "fx": {
+       "time": 3
+      }
+     },
+     {
+      "id": "p_light",
+      "name": "Lumière sacrée",
+      "desc": "+5 % de PV rendus entre deux boss ; potions +25 %.",
+      "fx": {
+       "between": 0.05,
+       "potion": 0.25
+      }
+     },
+     {
+      "id": "p_favor",
+      "name": "Faveur divine",
+      "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %. Titre « Main de la Lumière ».",
+      "fx": {
+       "heal25": 1,
+       "title": ", Main de la Lumière"
+      }
+     }
+    ]
+   }
+  ],
+  "mage": [
+   {
+    "id": "fire",
+    "name": "Feu",
+    "stats": "Intelligence, coups critiques",
+    "talents": [
+     {
+      "id": "m_impact",
+      "name": "Impact",
+      "desc": "+3 % de chances de coup critique.",
+      "fx": {
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "m_burn",
+      "name": "Brûlure",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "m_int",
+      "name": "Intensité arcanique",
+      "desc": "+5 % d'XP.",
+      "fx": {
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "m_pyro",
+      "name": "Explosion pyrotechnique",
+      "desc": "+3 % de critique et +2 secondes à tous les chronos.",
+      "fx": {
+       "crit": 0.03,
+       "time": 2
+      }
+     },
+     {
+      "id": "m_comb",
+      "name": "Combustion",
+      "desc": "Les 3 premières bonnes réponses de chaque combat sont des coups critiques.",
+      "fx": {
+       "opener": 3
+      }
+     }
+    ]
+   },
+   {
+    "id": "frost",
+    "name": "Givre",
+    "stats": "Contrôle, protection",
+    "talents": [
+     {
+      "id": "m_farmor",
+      "name": "Armure de givre",
+      "desc": "−10 % de dégâts subis en combat.",
+      "fx": {
+       "dmgIn": 0.1
+      }
+     },
+     {
+      "id": "m_winter",
+      "name": "Froid hivernal",
+      "desc": "+3 secondes à tous les chronos.",
+      "fx": {
+       "time": 3
+      }
+     },
+     {
+      "id": "m_poly",
+      "name": "Métamorphose améliorée",
+      "desc": "Une Métamorphose de plus par combat.",
+      "fx": {
+       "extraCharge": 1
+      }
+     },
+     {
+      "id": "m_nova",
+      "name": "Nova de givre",
+      "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 % d'esquive.",
+      "fx": {
+       "bgIn": 0.1,
+       "dodge": 0.02
+      }
+     },
+     {
+      "id": "m_block",
+      "name": "Bloc de glace",
+      "desc": "Une fois par combat, un coup mortel te laisse à 1 PV.",
+      "fx": {
+       "cheatDeath": 1
+      }
+     }
+    ]
+   }
+  ],
+  "shaman": [
+   {
+    "id": "enh",
+    "name": "Amélioration",
+    "stats": "Coups puissants, combat rapproché",
+    "talents": [
+     {
+      "id": "s_rage",
+      "name": "Rage élémentaire",
+      "desc": "+3 % de chances de coup critique.",
+      "fx": {
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "s_bolt",
+      "name": "Bouclier de foudre",
+      "desc": "−10 % de dégâts subis en combat.",
+      "fx": {
+       "dmgIn": 0.1
+      }
+     },
+     {
+      "id": "s_rock",
+      "name": "Arme Croque-roc",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "s_storm",
+      "name": "Frappe-tempête",
+      "desc": "+3 % de critique et +5 % de points de vie.",
+      "fx": {
+       "crit": 0.03,
+       "hp": 0.05
+      }
+     },
+     {
+      "id": "s_wf",
+      "name": "Furie-des-vents",
+      "desc": "15 % de chances qu'une bonne réponse frappe deux fois.",
+      "fx": {
+       "double": 0.15
+      }
+     }
+    ]
+   },
+   {
+    "id": "resto",
+    "name": "Restauration",
+    "stats": "Régénération, soutien",
+    "talents": [
+     {
+      "id": "s_heal",
+      "name": "Totem guérisseur",
+      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+      "fx": {
+       "regen": 0.3
+      }
+     },
+     {
+      "id": "s_focus",
+      "name": "Focalisation",
+      "desc": "+5 % d'XP.",
+      "fx": {
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "s_purif",
+      "name": "Purification",
+      "desc": "Potions +25 %.",
+      "fx": {
+       "potion": 0.25
+      }
+     },
+     {
+      "id": "s_mana",
+      "name": "Totem de vague de mana",
+      "desc": "+5 % de PV rendus entre deux boss et +2 secondes à tous les chronos.",
+      "fx": {
+       "between": 0.05,
+       "time": 2
+      }
+     },
+     {
+      "id": "s_ancest",
+      "name": "Esprit ancestral",
+      "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %.",
+      "fx": {
+       "heal25": 1
+      }
+     }
+    ]
+   }
+  ],
+  "warlock": [
+   {
+    "id": "aff",
+    "name": "Affliction",
+    "stats": "Dégâts dans la durée",
+    "talents": [
+     {
+      "id": "l_corr",
+      "name": "Corruption",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "l_siphon",
+      "name": "Siphon de vie",
+      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+      "fx": {
+       "regen": 0.3
+      }
+     },
+     {
+      "id": "l_weak",
+      "name": "Malédiction de faiblesse",
+      "desc": "−10 % de dégâts subis en combat.",
+      "fx": {
+       "dmgIn": 0.1
+      }
+     },
+     {
+      "id": "l_drain",
+      "name": "Drain d'âme",
+      "desc": "+3 % de critique et +5 % d'XP.",
+      "fx": {
+       "crit": 0.03,
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "l_agony",
+      "name": "Malédiction d'agonie",
+      "desc": "Toutes les 4 bonnes réponses, le boss perd un cran de plus.",
+      "fx": {
+       "dot": 4
+      }
+     }
+    ]
+   },
+   {
+    "id": "demo",
+    "name": "Démonologie",
+    "stats": "Démons, protection",
+    "talents": [
+     {
+      "id": "l_skin",
+      "name": "Peau de démon",
+      "desc": "+10 % de points de vie.",
+      "fx": {
+       "hp": 0.1
+      }
+     },
+     {
+      "id": "l_imp",
+      "name": "Diablotin amélioré",
+      "desc": "Une charge de diablotin de plus par combat.",
+      "fx": {
+       "extraCharge": 1
+      }
+     },
+     {
+      "id": "l_link",
+      "name": "Lien spirituel",
+      "desc": "La première erreur de chaque combat fait moitié moins mal.",
+      "fx": {
+       "firstErr": 1
+      }
+     },
+     {
+      "id": "l_sac",
+      "name": "Sacrifice démoniaque",
+      "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +2 secondes à tous les chronos.",
+      "fx": {
+       "bgIn": 0.1,
+       "time": 2
+      }
+     },
+     {
+      "id": "l_pact",
+      "name": "Gardien du Vide",
+      "desc": "Chaque combat commence protégé : la première erreur ne fait aucun dégât.",
+      "fx": {
+       "shieldStart": 1
+      }
+     }
+    ]
+   }
+  ],
+  "priest": [
+   {
+    "id": "shadow",
+    "name": "Ombre",
+    "stats": "Dégâts, résistance",
+    "talents": [
+     {
+      "id": "r_swp",
+      "name": "Mot de l'ombre : Douleur",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "r_vamp",
+      "name": "Étreinte vampirique",
+      "desc": "+30 % de PV rendus par l'Esprit à chaque bonne réponse.",
+      "fx": {
+       "regen": 0.3
+      }
+     },
+     {
+      "id": "r_dark",
+      "name": "Ténèbres",
+      "desc": "+3 % de chances de coup critique.",
+      "fx": {
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "r_sil",
+      "name": "Silence",
+      "desc": "+2 secondes à tous les chronos et −5 % de dégâts subis.",
+      "fx": {
+       "time": 2,
+       "dmgIn": 0.05
+      }
+     },
+     {
+      "id": "r_form",
+      "name": "Forme d'ombre",
+      "desc": "−15 % de dégâts subis et +5 % de critique.",
+      "fx": {
+       "dmgIn": 0.15,
+       "crit": 0.05
+      }
+     }
+    ]
+   },
+   {
+    "id": "holy",
+    "name": "Sacré",
+    "stats": "Soins, protection",
+    "talents": [
+     {
+      "id": "r_heal",
+      "name": "Soins améliorés",
+      "desc": "Potions +25 %.",
+      "fx": {
+       "potion": 0.25
+      }
+     },
+     {
+      "id": "r_insp",
+      "name": "Inspiration",
+      "desc": "+5 % d'XP.",
+      "fx": {
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "r_pws",
+      "name": "Mot de pouvoir : Bouclier",
+      "desc": "Chaque combat commence protégé : la première erreur ne fait aucun dégât.",
+      "fx": {
+       "shieldStart": 1
+      }
+     },
+     {
+      "id": "r_prayer",
+      "name": "Prière de soins",
+      "desc": "+5 % de PV rendus entre deux boss et un Soins rapides de plus par combat.",
+      "fx": {
+       "between": 0.05,
+       "extraCharge": 1
+      }
+     },
+     {
+      "id": "r_redemp",
+      "name": "Esprit de rédemption",
+      "desc": "Une fois par combat, un coup mortel te laisse à 1 PV.",
+      "fx": {
+       "cheatDeath": 1
+      }
+     }
+    ]
+   }
+  ],
+  "rogue": [
+   {
+    "id": "assa",
+    "name": "Assassinat",
+    "stats": "Poisons, coups critiques",
+    "talents": [
+     {
+      "id": "o_poison",
+      "name": "Lames empoisonnées",
+      "desc": "+3 % de chances de coup critique.",
+      "fx": {
+       "crit": 0.03
+      }
+     },
+     {
+      "id": "o_vicious",
+      "name": "Coups vicieux",
+      "desc": "Champ de bataille : ton escouade frappe 10 % plus fort.",
+      "fx": {
+       "bgOut": 0.1
+      }
+     },
+     {
+      "id": "o_cunning",
+      "name": "Ruse",
+      "desc": "+5 % d'XP.",
+      "fx": {
+       "xp": 0.05
+      }
+     },
+     {
+      "id": "o_cold",
+      "name": "Sang-froid",
+      "desc": "Chaque combat commence avec 40 d'énergie. +2 % de critique.",
+      "fx": {
+       "energy": 40,
+       "crit": 0.02
+      }
+     },
+     {
+      "id": "o_det",
+      "name": "Froide détermination",
+      "desc": "Les 3 premières bonnes réponses de chaque combat sont des coups critiques.",
+      "fx": {
+       "opener": 3
+      }
+     }
+    ]
+   },
+   {
+    "id": "sub",
+    "name": "Finesse",
+    "stats": "Esquive, ruse",
+    "talents": [
+     {
+      "id": "o_evade",
+      "name": "Évasion",
+      "desc": "+4 % d'esquive.",
+      "fx": {
+       "dodge": 0.04
+      }
+     },
+     {
+      "id": "o_step",
+      "name": "Pas de l'ombre",
+      "desc": "+3 secondes à tous les chronos.",
+      "fx": {
+       "time": 3
+      }
+     },
+     {
+      "id": "o_pick",
+      "name": "Vol à la tire",
+      "desc": "Une fois par combat, un bouton fait disparaître une mauvaise réponse.",
+      "fx": {
+       "elim": 1
+      }
+     },
+     {
+      "id": "o_prep",
+      "name": "Préparation",
+      "desc": "Champ de bataille : l'escouade encaisse 10 % de moins. +5 % de points de vie.",
+      "fx": {
+       "bgIn": 0.1,
+       "hp": 0.05
+      }
+     },
+     {
+      "id": "o_vanish",
+      "name": "Disparition",
+      "desc": "Une fois par combat, une erreur ne te coûte aucun PV.",
+      "fx": {
+       "ignoreErr": "fight"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

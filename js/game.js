@@ -8,13 +8,13 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
-    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}),
+    opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents });
   units.forEach(u => D.unitById[u.id] = u);
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
   units.forEach(u => u.quests.forEach(q => {
@@ -114,10 +114,10 @@ export const starMult = st => [0, .7, .85, 1][st] || 0;
 
 // Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
 export function xpGain(c, n) {
-  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), base = n + int + trophy;
+  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * talentFx(c).xp), base = n + int + trophy + tal;
   // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP tant qu'il en reste
   const rest = Math.min(base, Math.round(c.rested || 0));
-  return { n, int, trophy, rest, total: base + rest };
+  return { n, int, trophy, tal, rest, total: base + rest };
 }
 export function addXP(c, n) {
   const before = levelOf(c.xp).level, g = xpGain(c, n);
@@ -183,11 +183,11 @@ export const STAT_FX = {
   regen: spi => Math.round(spi * 1.2),
   resCrit: res => res * .01, resCritDmg: res => res * .02
 };
-export function maxHP(c) { const s = stats(c); return Math.round(STAT_FX.hp(s.sta) * (c.cls === 'warrior' ? 1.2 : 1)); }
+export function maxHP(c) { const s = stats(c); return Math.round(STAT_FX.hp(s.sta) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
-export function critChance(c) { const s = stats(c); return Math.min(STAT_FX.critMax, STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0)); }
-export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi); }
-export function regenPV(c) { return STAT_FX.regen(stats(c).spi); }
+export function critChance(c) { const s = stats(c); return Math.min(STAT_FX.critMax, STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit); }
+export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi) + talentFx(c).dodge; }
+export function regenPV(c) { return Math.round(STAT_FX.regen(stats(c).spi) * (1 + talentFx(c).regen)); }
 // Ce que vaut l'équipement porté, en effets (pour le Héros et les comparaisons du Sac)
 export function statFx(c) {
   const s = stats(c);
@@ -315,7 +315,16 @@ export function rankOf(c) {
 }
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
 // titre gagné à l'examen final : « Fléau des pirates » (réussi), « Gardien du trésor khmer » (mention très bien)
-export const examSuffix = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
+const examTitle = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
+// Titres gagnés (examen, talents ultimes) ; le joueur choisit celui qu'il porte (c.titleSel), sinon celui de l'examen
+export function titleOptions(c) {
+  const t = c.exam?.a1?.tiers || [], o = [];
+  if (t.includes('pass')) o.push(', Fléau des pirates');
+  if (t.includes('tb')) o.push(', Gardien du trésor khmer');
+  talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
+  return o;
+}
+export const examSuffix = c => c.titleSel != null && (c.titleSel === '' || titleOptions(c).includes(c.titleSel)) ? c.titleSel : examTitle(c) || talentsOf(c).map(x => x.fx.title).filter(Boolean).pop() || '';
 export const titled = c => { const r = rankOf(c); return (r ? `${rankName(c, r)} ${c.name}` : c.name) + examSuffix(c); };
 
 /* ---------- Bastion ---------- */
@@ -499,4 +508,29 @@ export function canPromote(c, r) {
 export function promote(c, r) {
   if (!canPromote(c, r)) return false;
   const p = promoteCost(c, r); c.insignia -= p.insignia; c.copper -= p.copper; r.q++; return true;
+}
+
+/* ---------- Talents de classe ----------
+   1 point par unité A1 terminée (A1-1 à A1-10). Dans une branche : rangs 1 à 3 dans l'ordre, puis le pont
+   (ses 3 talents + 2 points dans l'autre branche), puis l'ultime (le pont). 10 points = l'arbre complet. */
+export const talentTree = c => D.talents?.classes?.[c.cls] || [];
+export const talentPts = c => D.units.filter(u => /^a1-(0[1-9]|10)$/.test(u.id) && unitDone(c, u)).length;
+export const talentsOf = c => { const on = new Set(c.talents || []); return talentTree(c).flatMap(b => b.talents).filter(t => on.has(t.id)); };
+export const talentFree = c => Math.max(0, talentPts(c) - (c.talents || []).length);
+export function talentState(c, id) {
+  const tree = talentTree(c), on = new Set(c.talents || []);
+  if (on.has(id)) return 'on';
+  const bi = tree.findIndex(b => b.talents.some(t => t.id === id)); if (bi < 0) return 'none';
+  const b = tree[bi], i = b.talents.findIndex(t => t.id === id), other = tree[1 - bi];
+  const inB = b.talents.filter(t => on.has(t.id)).length, inO = other ? other.talents.filter(t => on.has(t.id)).length : 0;
+  if (inB < i) return 'locked';                       // les talents d'une branche se prennent dans l'ordre
+  if (i === 3 && inO < 2) return 'bridge';            // le pont demande 2 points dans l'autre branche
+  return talentFree(c) > 0 ? 'open' : 'nopts';
+}
+export function learnTalent(c, id) { if (talentState(c, id) !== 'open') return false; (c.talents ||= []).push(id); return true; }
+const TFX0 = { hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+export function talentFx(c) {
+  const o = { ...TFX0 };
+  talentsOf(c).forEach(t => Object.entries(t.fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else o[k] = v; }));
+  return o;
 }

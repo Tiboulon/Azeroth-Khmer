@@ -1,6 +1,6 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
@@ -13,7 +13,7 @@ export function heroUnit(c, { elixir = false, whet = false } = {}) {
   const hp = Math.round(maxHP(c) * (elixir ? 1.15 : 1));
   return {
     id: 'hero', name: c.name, side: 0, role: c.cls === 'priest' ? 'heal' : 'dps', hero: true, cls: c.cls,
-    max: hp, hp, atk: (6 + s[cls.main] * .9 + L * .8) * (CLASS_POW[c.cls] || 1),
+    max: hp, hp, atk: (6 + s[cls.main] * .9 + L * .8) * (CLASS_POW[c.cls] || 1) * (1 + talentFx(c).bgOut),
     crit: Math.min(.6, .15 + STAT_FX.crit(s[cls.main]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0,
     dodge: STAT_FX.dodge(s.agi || 0), regen: STAT_FX.regen(s.spi || 0)
   };

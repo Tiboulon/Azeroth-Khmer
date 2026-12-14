@@ -552,3 +552,14 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .cvl.on{background:#ffd24a22}
 
 .tr.tri{display:inline;font-size:.8em}
+
+.ttree{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcol{display:flex;flex-direction:column;gap:6px}
+.tcol h4{margin:0 0 2px;font-size:.95rem;color:var(--gold)}.tcol h4 small{display:block;font-weight:400;font-size:.68rem;color:var(--muted)}
+.tal{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 8px;border-radius:10px;border:1px solid #4a3d2a;background:#1c1710;color:inherit;font:inherit;position:relative;opacity:.5}
+.tal b{font-size:.82rem}.tal .small{font-size:.68rem;line-height:1.25;color:var(--muted)}
+.tal .trk{position:absolute;top:5px;right:7px;font-size:.6rem;color:var(--muted)}
+.tal.open{opacity:1;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;animation:talpulse 1.6s ease-in-out infinite}
+.tal.on{opacity:1;border-color:#3f8f4a;background:#17261a}.tal.on b{color:#9be08f}
+.tal.ult{border-style:double;border-width:3px}
+@keyframes talpulse{50%{box-shadow:0 0 10px 1px rgba(255,210,74,.45) inset}}
