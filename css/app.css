@@ -567,3 +567,27 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .tfork{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tfname{font-size:.75rem;color:var(--gold);text-align:center;margin-top:2px}
 .tal.other{opacity:.35}
 .tal b{padding-right:42px}.tal.core b{padding-right:16px}
+
+.specpick{margin-top:6px}.sptitle{font-family:var(--title-font, serif);font-size:1.5rem;text-align:center;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,210,74,.5)}
+.spcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.spcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 8px;border-radius:14px;border:2px solid var(--sc);background:radial-gradient(circle at 50% 18%,color-mix(in srgb,var(--sc) 35%,transparent),#15110b 70%);color:inherit;font:inherit;box-shadow:0 0 18px -4px var(--sc);animation:spglow 2.4s ease-in-out infinite}
+.spcard:nth-child(2){animation-delay:1.2s}.spcard:disabled{animation:none;opacity:.55;filter:grayscale(.4)}
+.spcard:active{transform:scale(.97)}
+.spimg{filter:drop-shadow(0 0 10px var(--sc));line-height:0}.spname{font-size:1.02rem;color:var(--sc)}.sptag{font-size:.75rem;font-style:italic}
+.spbonus{font-size:.72rem;padding:6px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--sc) 50%,transparent)}
+.spult{font-size:.64rem;color:var(--muted)}
+@keyframes spglow{50%{box-shadow:0 0 30px 2px var(--sc)}}
+.specfx{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 40%,#000) 0%,#000 75%);animation:sfin .35s ease-out;overflow:hidden}
+.specfx.out{opacity:0;transition:opacity .3s}
+.sfcore{position:relative;text-align:center;padding:0 24px;animation:sfpop .7s cubic-bezier(.2,1.6,.4,1)}
+.sfcore .gi-bare{filter:drop-shadow(0 0 24px var(--sc));animation:sfpulse 1.8s ease-in-out infinite .7s;display:inline-block}
+.sfname{font-size:1.9rem;font-weight:700;color:var(--sc);text-shadow:0 0 18px var(--sc);margin-top:10px;letter-spacing:.03em}
+.sfline{font-size:.95rem;margin-top:8px;opacity:0;animation:sfin .5s .55s forwards}
+.sfring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid var(--sc);animation:sfring 1.1s ease-out forwards}
+.sfring.r2{animation-delay:.25s;opacity:0}
+.sfrays{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(color-mix(in srgb,var(--sc) 22%,transparent) 0 6deg,transparent 6deg 18deg);animation:sfspin 14s linear infinite;mask:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%)}
+@keyframes sfin{from{opacity:0}to{opacity:1}}
+@keyframes sfpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sfpulse{50%{transform:scale(1.08)}}
+@keyframes sfring{0%{transform:scale(1);opacity:1}100%{transform:scale(22);opacity:0}}
+@keyframes sfspin{to{transform:rotate(360deg)}}

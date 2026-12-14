@@ -217,7 +217,7 @@ async function studioView(keepScroll) {
 /* ============ Écran principal ============ */
 function hudHTML(c) {
   const lv = levelOf(c.xp), k = clsOf(c);
-  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(titled(c))}</span> <span class="small muted">niv. ${lv.level} · ${k.name}</span></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small">${money(c.copper)}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
+  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(titled(c))}</span> <span class="small muted">niv. ${lv.level} · ${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}</span></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small">${money(c.copper)}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
 }
 function tabsHTML() {
   const c = me(); const T = [['map', 'map', 'Carte'], ['bastion', 'bastion', 'Bastion'], ['char', 'char', 'Héros'], ['bag', 'bag', 'Sac'], ['opt', 'opt', 'Options']];
@@ -402,11 +402,23 @@ wire.char = c => {
       const first = !(c.talents || []).length, fork1 = fk && fk.talents[0] === t;
       const warn = first ? `<p class="small" style="color:var(--gold)">Ce premier talent te fait choisir la branche <b>${esc(br.name)}</b> : l'autre branche se ferme.</p>` : fork1 ? `<p class="small" style="color:var(--gold)">Tu choisis la spécialisation <b>${esc(fk.name)}</b> : l'autre se ferme.</p>` : '';
       const ok = await modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>${warn}<p class="small muted">Il te reste ${talentFree(c)} point(s). Changer d'avis reste possible : réinitialiser coûte ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Apprendre' }, { t: 'Plus tard', c: 'ghost' }]);
-      if (ok === 0 && learnTalent(c, t.id)) { sfx('lvl'); saveLocal(); toast(`Talent appris : ${t.name}`); hub(); }
+      if (ok === 0 && learnTalent(c, t.id)) {
+        saveLocal();
+        if (fork1) await specReveal(c, br, `${br.name} · ${fk.name}`, `${t.name} : ${t.desc}`);
+        else if (fk) await specReveal(c, br, t.name, t.desc);     // l'ultime aussi mérite son éclat
+        else { sfx('lvl'); toast(`Talent appris : ${t.name}`); }
+        hub();
+      }
     } else {
       const why = { on: 'Déjà appris.', locked: 'Apprends d\'abord les talents au-dessus.', other: 'Tu as choisi un autre chemin. Réinitialise tes talents pour le prendre.', nopts: 'Plus de point libre : un point toutes les 2 unités de l\'A1.' }[st] || '';
       modal(`<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>${why ? `<p class="small muted">${why}</p>` : ''}`, [{ t: 'OK' }]);
     }
+  });
+  $$('[data-spec]').forEach(bt => bt.onclick = async () => {
+    const b = talentTree(c).find(x => x.id === bt.dataset.spec), k = clsOf(c);
+    const ok = await modal(`<div class="center">${icon(b.icon, { frame: false, size: 72, color: b.color })}<h2 style="color:${b.color}">${esc(k.name)} ${esc(b.name)}</h2><p><i>${esc(b.tag)}</i></p></div><p><b>Bonus de spécialisation</b> (tout de suite) : ${esc(b.bonus.desc)}</p><p><b>1er talent</b> : ${esc(b.core[0].name)}. ${esc(b.core[0].desc)}</p><p class="small muted">L'autre branche se ferme. Réinitialiser coûtera ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Choisir cette voie' }, { t: 'Revenir', c: 'ghost' }]);
+    if (ok !== 0 || !learnTalent(c, b.core[0].id)) return;
+    saveLocal(); await specReveal(c, b, `${k.name} ${b.name}`, b.bonus.desc); hub();
   });
   $('[data-respec]')?.addEventListener('click', async () => {
     const cost = respecCost(c);
@@ -415,6 +427,26 @@ wire.char = c => {
   });
   $('[data-titlesel]')?.addEventListener('change', e => { c.titleSel = e.target.value; saveLocal(); hub(); });
 };
+// Le grand choix : deux cartes de spécialisation, chacune avec son bonus de combat et ses 4 ultimes possibles
+function specPickHTML(c, tree, free) {
+  const k = clsOf(c);
+  return `<div class="specpick"><div class="sptitle">Choisis ta voie</div><p class="small muted center">${free ? `Un choix qui change ta façon de combattre. Tu pourras le réinitialiser contre des pièces.` : 'Ton premier point de talent arrive avec la 2e unité de l\'A1.'}</p>
+    <div class="spcards">${tree.map(b => `<button class="spcard" data-spec="${b.id}" style="--sc:${b.color}" ${free ? '' : 'disabled'}>
+      <span class="spimg">${icon(b.icon, { frame: false, size: 54, color: b.color })}</span>
+      <b class="spname">${esc(k.name)} ${esc(b.name)}</b><span class="sptag">${esc(b.tag)}</span>
+      <span class="spbonus">${esc(b.bonus.desc)}</span>
+      <span class="spult">Ultimes : ${b.forks.map(f => esc(f.talents[1].name)).join(' · ')}</span></button>`).join('')}</div></div>`;
+}
+// Révélation plein écran : la voie choisie éclate à la couleur de la spécialisation
+function specReveal(c, b, sub, line) {
+  const k = clsOf(c);
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'specfx'; o.style.setProperty('--sc', b.color);
+    o.innerHTML = `<div class="sfring"></div><div class="sfring r2"></div><div class="sfrays"></div><div class="sfcore">${icon(b.icon, { frame: false, size: 120, color: b.color })}<div class="sfname">${esc(sub)}</div><div class="sfline">${esc(line)}</div><div class="small muted" style="margin-top:14px">Touche pour continuer</div></div>`;
+    document.body.append(o); sfx('lvl'); navigator.vibrate?.([60, 40, 120]);
+    setTimeout(() => o.addEventListener('click', () => { o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 300); }), 700);
+  });
+}
 // Arbre de talents de classe : choisir une branche, ses 3 talents de base, puis une spécialisation (talent + ultime)
 function talentsHTML(c) {
   const tree = talentTree(c); if (!tree.length) return '';
@@ -426,7 +458,7 @@ function talentsHTML(c) {
   const opts = titleOptions(c);
   return `<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
     <p class="small muted">${got} / 5 appris · ${earned} point(s) gagnés (1 toutes les 2 unités de l'A1). Choisis une branche, prends ses 3 talents, puis une spécialisation et son ultime.</p>
-    ${(mine ? [mine, ...tree.filter(b => b !== mine)] : tree).map(branch).join('')}
+    ${mine ? [mine, ...tree.filter(b => b !== mine)].map(branch).join('') : specPickHTML(c, tree, free)}
     ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}
     ${opts.length ? `<label class="small row" style="margin-top:8px;gap:6px">Titre porté : <select data-titlesel class="inp" style="flex:1"><option value="">(aucun)</option>${opts.map(o => `<option value="${esc(o)}" ${o === examSuffixSel(c) ? 'selected' : ''}>${esc(o.replace(/^, /, ''))}</option>`).join('')}</select></label>` : ''}</div>`;
 }

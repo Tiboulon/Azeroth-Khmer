@@ -1,5 +1,5 @@
 {
- "_note": "Arbre de classe (A1) : 1 point toutes les 2 unités (A1-2, 4, 6, 8, 10), 5 points. On choisit une branche ; ses 3 talents de base, puis une spécialisation (a ou b) : son talent et son ultime.",
+ "_note": "Arbre de classe (A1) : 1 point toutes les 2 unités (A1-2, 4, 6, 8, 10), 5 points. On choisit une branche ; ses 3 talents de base, puis une spécialisation (a ou b) : son talent et son ultime. Choisir la branche donne aussi son bonus de spécialisation, sans point.",
  "classes": {
   "paladin": [
    {
@@ -80,7 +80,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "shield",
+    "color": "#5b8fd6",
+    "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
+    "bonus": {
+     "desc": "Gardien de la Lumière : +10 % de PV et −5 % de dégâts subis.",
+     "fx": {
+      "hp": 0.1,
+      "dmgIn": 0.05
+     }
+    }
    },
    {
     "id": "holy",
@@ -161,7 +171,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "sun",
+    "color": "#f2d36b",
+    "tag": "La Lumière te soigne et t'éclaire.",
+    "bonus": {
+     "desc": "Lumière intérieure : +50 % de PV rendus par l'Esprit, +5 % entre deux boss.",
+     "fx": {
+      "regen": 0.5,
+      "between": 0.05
+     }
+    }
    }
   ],
   "warrior": [
@@ -242,7 +262,16 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "w_axe",
+    "color": "#c9463d",
+    "tag": "Chaque coup peut être le dernier.",
+    "bonus": {
+     "desc": "Maître d'armes : +5 % de coups critiques.",
+     "fx": {
+      "crit": 0.05
+     }
+    }
    },
    {
     "id": "prot",
@@ -322,7 +351,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "w_shield",
+    "color": "#7f8fa6",
+    "tag": "Rien ne passe : tu es le mur.",
+    "bonus": {
+     "desc": "Posture défensive : +10 % de PV et −5 % de dégâts subis.",
+     "fx": {
+      "hp": 0.1,
+      "dmgIn": 0.05
+     }
+    }
    }
   ],
   "mage": [
@@ -404,7 +443,16 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "fire",
+    "color": "#e8632b",
+    "tag": "Tout brûle, et vite.",
+    "bonus": {
+     "desc": "Cœur de flamme : +5 % de coups critiques.",
+     "fx": {
+      "crit": 0.05
+     }
+    }
    },
    {
     "id": "frost",
@@ -485,7 +533,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "frost",
+    "color": "#69ccf0",
+    "tag": "Tu ralentis le monde et tu gardes la tête froide.",
+    "bonus": {
+     "desc": "Esprit glacé : +2 secondes à tous les chronos, −5 % de dégâts subis.",
+     "fx": {
+      "time": 2,
+      "dmgIn": 0.05
+     }
+    }
    }
   ],
   "shaman": [
@@ -567,7 +625,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "storm",
+    "color": "#3d7fe0",
+    "tag": "La tempête dans les poings.",
+    "bonus": {
+     "desc": "Arme de l'orage : +4 % de critique, escouade +5 % en champ de bataille.",
+     "fx": {
+      "crit": 0.04,
+      "bgOut": 0.05
+     }
+    }
    },
    {
     "id": "resto",
@@ -648,7 +716,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "totem",
+    "color": "#3fb58a",
+    "tag": "Les esprits de l'eau veillent sur toi.",
+    "bonus": {
+     "desc": "Eaux de la vie : +50 % de PV rendus par l'Esprit, potions +20 %.",
+     "fx": {
+      "regen": 0.5,
+      "potion": 0.2
+     }
+    }
    }
   ],
   "warlock": [
@@ -730,7 +808,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "w_skull",
+    "color": "#7fbf4d",
+    "tag": "Lentement, sûrement, tout se flétrit.",
+    "bonus": {
+     "desc": "Lien de vie : +30 % de PV rendus par l'Esprit, +3 % de critique.",
+     "fx": {
+      "regen": 0.3,
+      "crit": 0.03
+     }
+    }
    },
    {
     "id": "demo",
@@ -811,7 +899,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "imp",
+    "color": "#9b59d0",
+    "tag": "Tes démons se battent pour toi.",
+    "bonus": {
+     "desc": "Maître des démons : une charge de diablotin de plus, +5 % de PV.",
+     "fx": {
+      "extraCharge": 1,
+      "hp": 0.05
+     }
+    }
    }
   ],
   "priest": [
@@ -895,7 +993,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "fear",
+    "color": "#8a5ad0",
+    "tag": "L'ombre frappe et dévore.",
+    "bonus": {
+     "desc": "Ombre intérieure : +4 % de critique, −5 % de dégâts subis.",
+     "fx": {
+      "crit": 0.04,
+      "dmgIn": 0.05
+     }
+    }
    },
    {
     "id": "holy",
@@ -975,7 +1083,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "heal",
+    "color": "#e9e4c9",
+    "tag": "Tu soignes ce qui saigne.",
+    "bonus": {
+     "desc": "Grâce : un Soins rapides de plus par combat, potions +20 %.",
+     "fx": {
+      "extraCharge": 1,
+      "potion": 0.2
+     }
+    }
    }
   ],
   "rogue": [
@@ -1057,7 +1175,16 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "w_dagger",
+    "color": "#8fd14f",
+    "tag": "Un seul coup, au bon endroit.",
+    "bonus": {
+     "desc": "Lames affûtées : +5 % de coups critiques.",
+     "fx": {
+      "crit": 0.05
+     }
+    }
    },
    {
     "id": "sub",
@@ -1137,7 +1264,17 @@
        }
       ]
      }
-    ]
+    ],
+    "icon": "cloak",
+    "color": "#6c7a89",
+    "tag": "Personne ne te voit venir.",
+    "bonus": {
+     "desc": "Pas de velours : +5 % d'esquive, +2 secondes à tous les chronos.",
+     "fx": {
+      "dodge": 0.05,
+      "time": 2
+     }
+    }
    }
   ]
  }

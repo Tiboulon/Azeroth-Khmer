@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.41.0", "date": "2026-12-14", "title": "Le choix de la voie",
+    "items": [
+      "Talents : le premier choix se fait sur un écran « Choisis ta voie », avec deux grandes cartes aux couleurs de chaque spécialisation (Paladin Protection en bleu, Paladin Sacré en or…).",
+      "Choisir sa voie donne tout de suite un bonus de spécialisation, en plus du premier talent : par exemple +10 % de PV et −5 % de dégâts subis en Protection, +50 % de PV rendus par l'Esprit en Sacré.",
+      "La voie choisie, puis la spécialisation et l'ultime, se révèlent en plein écran : icône, rayons et onde de choc à la couleur de la spécialisation, vibration sur téléphone.",
+      "La spécialisation s'affiche à côté de la classe dans la barre du haut (« Paladin Sacré »)."
+    ]
+  },
+  {
     "v": "0.40.0", "date": "2026-12-14", "title": "Talents : une branche, une spécialisation",
     "items": [
       "Les arbres de talents changent de forme : on choisit une branche (par exemple Protection ou Sacré pour le Paladin), ses 3 talents de base, puis une spécialisation parmi deux, avec son talent et son ultime.",

@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.41.0 — Le choix de la voie
+*14 décembre 2026*
+
+- Talents : le premier choix se fait sur un écran « Choisis ta voie », avec deux grandes cartes aux couleurs de chaque spécialisation (Paladin Protection en bleu, Paladin Sacré en or…).
+- Choisir sa voie donne tout de suite un bonus de spécialisation, en plus du premier talent : par exemple +10 % de PV et −5 % de dégâts subis en Protection, +50 % de PV rendus par l'Esprit en Sacré.
+- La voie choisie, puis la spécialisation et l'ultime, se révèlent en plein écran : icône, rayons et onde de choc à la couleur de la spécialisation, vibration sur téléphone.
+- La spécialisation s'affiche à côté de la classe dans la barre du haut (« Paladin Sacré »).
+
 ## 0.40.0 — Talents : une branche, une spécialisation
 *14 décembre 2026*
 

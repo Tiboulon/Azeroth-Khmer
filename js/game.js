@@ -551,6 +551,8 @@ export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents ||
 const TFX0 = { hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 export function talentFx(c) {
   const o = { ...TFX0 };
-  talentsOf(c).forEach(t => Object.entries(t.fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else o[k] = v; }));
+  const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else o[k] = v; });
+  const br = talentBranch(c); if (br?.bonus) add(br.bonus.fx);          // bonus de spécialisation, dès le choix de la branche
+  talentsOf(c).forEach(t => add(t.fx));
   return o;
 }
