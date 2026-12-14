@@ -95,7 +95,7 @@ function elite(c, ui, p, fast, hard) { const u = G.D.units[ui]; return fight(c, 
 
 const N = +(E.N || 3000), cls = process.argv[2] || 'paladin';
 const tree = G.D.talents.classes[cls];
-const profiles = [['Avant v0.43 (sans talent)', null, false], ['Sans talent dépensé', null, true], ...tree.flatMap(b => b.forks.map(f => [`${b.name} · ${f.name}`, [b.id, f.id], true]))];
+const profiles = [['Sans talent ni adaptation', null, false], ['Sans talent dépensé', null, true], ...tree.flatMap(b => b.forks.map(f => [`${b.name} · ${f.name}`, [b.id, f.id], true]))];
 const UNITS = [3, 6, 9, 10];
 console.log(`Classe : ${cls}. ${N} parties par case. Rapidité : 60 % des bonnes réponses assez rapides contre l'assaut. Mécaniques de boss non simulées (le vrai jeu est plus dur).`);
 for (const p of (E.P || '.8,.9').split(',').map(Number)) {
