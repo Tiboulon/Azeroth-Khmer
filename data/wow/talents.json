@@ -90,6 +90,15 @@
       "hp": 0.1,
       "dmgIn": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Imposition des mains du protecteur",
+     "desc": "Te protège des 2 prochaines erreurs au lieu d'une.",
+     "set": {
+      "shield": 2
+     },
+     "short": "Imposition des mains"
     }
    },
    {
@@ -181,6 +190,17 @@
       "regen": 0.5,
       "between": 0.05
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "sun",
+     "kind": "charges",
+     "charges": 2,
+     "heal": 0.3,
+     "dmg": 1,
+     "name": "Horion sacré",
+     "desc": "2 fois par combat : le boss perd un cran et tu récupères 30 % de tes PV."
     }
    }
   ],
@@ -271,6 +291,16 @@
      "fx": {
       "crit": 0.05
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "w_axe",
+     "kind": "rage",
+     "cost": 100,
+     "dmg": 2,
+     "name": "Frappe mortelle",
+     "desc": "Avec 100 de rage : le boss perd 2 crans."
     }
    },
    {
@@ -361,6 +391,16 @@
       "hp": 0.1,
       "dmgIn": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Frappe héroïque du protecteur",
+     "desc": "Ne coûte plus que 70 de rage ; élimine 2 mauvaises réponses et te protège de la prochaine erreur.",
+     "set": {
+      "cost": 70,
+      "shield": 1
+     },
+     "short": "Frappe héroïque"
     }
    }
   ],
@@ -452,6 +492,16 @@
      "fx": {
       "crit": 0.05
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "fire",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 2,
+     "name": "Boule de feu",
+     "desc": "2 fois par combat : le boss perd 2 crans."
     }
    },
    {
@@ -543,6 +593,15 @@
       "time": 2,
       "dmgIn": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Métamorphose glaciale",
+     "desc": "La question est repoussée à plus tard, et la prochaine erreur ne fait aucun dégât.",
+     "set": {
+      "shield": 1
+     },
+     "short": "Métamorphose"
     }
    }
   ],
@@ -635,6 +694,15 @@
       "crit": 0.04,
       "bgOut": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Réincarnation de l'orage",
+     "desc": "Après une mort, tu reviens avec 75 % de tes PV au lieu de 50 %.",
+     "set": {
+      "revive": 0.75
+     },
+     "short": "Réincarnation"
     }
    },
    {
@@ -726,6 +794,16 @@
       "regen": 0.5,
       "potion": 0.2
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "totem",
+     "kind": "charges",
+     "charges": 2,
+     "heal": 0.35,
+     "name": "Vague de soins",
+     "desc": "2 fois par combat : tu récupères 35 % de tes PV. Remplace la Réincarnation."
     }
    }
   ],
@@ -818,6 +896,17 @@
       "regen": 0.3,
       "crit": 0.03
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "w_skull",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 1,
+     "heal": 0.2,
+     "name": "Drain de vie",
+     "desc": "2 fois par combat : le boss perd un cran et tu récupères 20 % de tes PV."
     }
    },
    {
@@ -909,6 +998,15 @@
       "extraCharge": 1,
       "hp": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Diablotin enragé",
+     "desc": "Chaque charge élimine 2 mauvaises réponses au lieu d'une.",
+     "set": {
+      "elim": 2
+     },
+     "short": "Diablotin"
     }
    }
   ],
@@ -1003,6 +1101,18 @@
       "crit": 0.04,
       "dmgIn": 0.05
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "fear",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 1,
+     "stun": 1,
+     "name": "Mot de l'ombre : Douleur",
+     "desc": "2 fois par combat : le boss perd un cran et saute son prochain assaut.",
+     "short": "Mot de l'ombre"
     }
    },
    {
@@ -1092,6 +1202,14 @@
      "fx": {
       "extraCharge": 1,
       "potion": 0.2
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Soins supérieurs",
+     "desc": "Rend 50 % de tes PV au lieu de 35 %.",
+     "set": {
+      "heal": 0.5
      }
     }
    }
@@ -1184,6 +1302,15 @@
      "fx": {
       "crit": 0.05
      }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Éviscération empoisonnée",
+     "desc": "Ne coûte plus que 40 d'énergie.",
+     "set": {
+      "cost": 40
+     },
+     "short": "Éviscération"
     }
    },
    {
@@ -1274,6 +1401,18 @@
       "dodge": 0.05,
       "time": 2
      }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "cloak",
+     "kind": "energy",
+     "cost": 60,
+     "dmg": 1,
+     "stun": 1,
+     "elim": 1,
+     "name": "Coup bas",
+     "desc": "Avec 60 d'énergie : le boss perd un cran, saute son prochain assaut, et une mauvaise réponse disparaît."
     }
    }
   ]

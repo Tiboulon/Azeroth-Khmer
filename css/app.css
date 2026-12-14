@@ -591,3 +591,4 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 @keyframes sfpulse{50%{transform:scale(1.08)}}
 @keyframes sfring{0%{transform:scale(1);opacity:1}100%{transform:scale(22);opacity:0}}
 @keyframes sfspin{to{transform:rotate(360deg)}}
+.spabil{font-size:.72rem;display:flex;align-items:center;gap:4px;justify-content:center;flex-wrap:wrap}

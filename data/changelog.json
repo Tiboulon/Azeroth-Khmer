@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.42.0", "date": "2026-12-14", "title": "Un pouvoir de combat propre à chaque spécialisation",
+    "items": [
+      "Choisir sa spécialisation change le pouvoir de combat : soit il est renforcé, soit il est remplacé par un sort de la branche.",
+      "Paladin : Protection renforce l'Imposition des mains (protège de 2 erreurs) ; Sacré la remplace par Horion sacré (2 fois par combat : −1 cran au boss et +30 % de PV).",
+      "Guerrier : Frappe mortelle (Armes) ou Frappe héroïque à 70 de rage avec protection (Protection). Mage : Boule de feu (Feu) ou Métamorphose glaciale (Givre). Chaman : Réincarnation à 75 % (Amélioration) ou Vague de soins (Restauration).",
+      "Démoniste : Drain de vie (Affliction) ou Diablotin enragé (Démonologie). Prêtre : Mot de l'ombre : Douleur (Ombre) ou Soins supérieurs (Sacré). Voleur : Éviscération à 40 d'énergie (Assassinat) ou Coup bas (Finesse).",
+      "Le nouveau pouvoir apparaît sur les cartes de « Choisis ta voie », dans la révélation et sur la fiche du Héros."
+    ]
+  },
+  {
     "v": "0.41.0", "date": "2026-12-14", "title": "Le choix de la voie",
     "items": [
       "Talents : le premier choix se fait sur un écran « Choisis ta voie », avec deux grandes cartes aux couleurs de chaque spécialisation (Paladin Protection en bleu, Paladin Sacré en or…).",

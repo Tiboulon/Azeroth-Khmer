@@ -556,3 +556,11 @@ export function talentFx(c) {
   talentsOf(c).forEach(t => add(t.fx));
   return o;
 }
+
+// Pouvoir de combat, selon la spécialisation : renforcé (buff) ou remplacé par un sort de la branche
+export function abilityOf(c) {
+  const base = D.classes.classes[c.cls].ability, a = talentBranch(c)?.ability;
+  if (!a) return base;
+  if (a.mode === 'buff') return { ...base, ...a.set, name: a.name, short: a.short, desc: a.desc, spec: 'buff', baseName: base.name };
+  const { mode, ...rest } = a; return { ...rest, spec: 'replace', baseName: base.name };
+}

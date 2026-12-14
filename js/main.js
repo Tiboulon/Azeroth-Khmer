@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -271,7 +271,7 @@ function hub() {
 }
 const wire = {};
 // Icône de sort de classe : pastille aux couleurs de la classe, qui brille quand le sort est prêt
-const spellIco = (k, size = 20) => `<span class="spico" style="--sc:${k.color}">${icon('sp_' + k.ability.id, { frame: false, size, color: '#fff8e8' })}</span>`;
+const spellIco = (k, size = 20) => `<span class="spico" style="--sc:${k.color}">${icon(k.ability.icon || 'sp_' + k.ability.id, { frame: false, size, color: '#fff8e8' })}</span>`;
 // Translittération douce : floutée tant qu'on ne la touche pas (le toucher ne déclenche pas la réponse en dessous)
 const trSoftOn = c => document.body.classList.toggle('trsoft', !!(c?.opts.translit && c.opts.trSoft));
 document.addEventListener('click', e => {
@@ -379,12 +379,12 @@ function statsPanelHTML(c) {
 
 /* ---- Personnage ---- */
 function charView(c) {
-  const k = clsOf(c), st = stats(c), lv = levelOf(c.xp);
+  const k = { ...clsOf(c), ability: abilityOf(c) }, st = stats(c), lv = levelOf(c.xp);
   return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(titled(c))}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
     <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)}</p>
     ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
     </div><div class="panel"><h3>Équipement</h3>${dollHTML(c, 'hero')}</div>${statsPanelHTML(c)}
-    <div class="panel"><h3>${spellIco(k, 22)} ${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p><p class="small muted">${esc(k.passive)}</p></div>
+    <div class="panel"><h3>${spellIco(k, 22)} ${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p>${k.ability.spec ? `<p class="small" style="color:${talentBranch(c).color}">${k.ability.spec === 'buff' ? `${esc(k.ability.baseName)}, renforcé par ta spécialisation ${esc(talentBranch(c).name)}.` : `Sort de ta spécialisation ${esc(talentBranch(c).name)} : il remplace ${esc(k.ability.baseName)}.`}</p>` : ''}<p class="small muted">${esc(k.passive)}</p></div>
     ${talentsHTML(c)}${carnetHTML(c)}`;
 }
 
@@ -416,9 +416,9 @@ wire.char = c => {
   });
   $$('[data-spec]').forEach(bt => bt.onclick = async () => {
     const b = talentTree(c).find(x => x.id === bt.dataset.spec), k = clsOf(c);
-    const ok = await modal(`<div class="center">${icon(b.icon, { frame: false, size: 72, color: b.color })}<h2 style="color:${b.color}">${esc(k.name)} ${esc(b.name)}</h2><p><i>${esc(b.tag)}</i></p></div><p><b>Bonus de spécialisation</b> (tout de suite) : ${esc(b.bonus.desc)}</p><p><b>1er talent</b> : ${esc(b.core[0].name)}. ${esc(b.core[0].desc)}</p><p class="small muted">L'autre branche se ferme. Réinitialiser coûtera ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Choisir cette voie' }, { t: 'Revenir', c: 'ghost' }]);
+    const ok = await modal(`<div class="center">${icon(b.icon, { frame: false, size: 72, color: b.color })}<h2 style="color:${b.color}">${esc(k.name)} ${esc(b.name)}</h2><p><i>${esc(b.tag)}</i></p></div><p><b>Bonus de spécialisation</b> (tout de suite) : ${esc(b.bonus.desc)}</p><p><b>${b.ability.mode === 'buff' ? `${esc(k.ability.name)} devient ${esc(b.ability.name)}` : `Nouveau sort : ${esc(b.ability.name)}`}</b> : ${esc(b.ability.desc)}</p><p><b>1er talent</b> : ${esc(b.core[0].name)}. ${esc(b.core[0].desc)}</p><p class="small muted">L'autre branche se ferme. Réinitialiser coûtera ${money(respecCost(c)).replace(/<[^>]+>/g, '')}.</p>`, [{ t: 'Choisir cette voie' }, { t: 'Revenir', c: 'ghost' }]);
     if (ok !== 0 || !learnTalent(c, b.core[0].id)) return;
-    saveLocal(); await specReveal(c, b, `${k.name} ${b.name}`, b.bonus.desc); hub();
+    saveLocal(); await specReveal(c, b, `${k.name} ${b.name}`, `${b.bonus.desc} ${b.ability.mode === 'buff' ? 'Pouvoir renforcé' : 'Nouveau sort'} : ${b.ability.name}.`); hub();
   });
   $('[data-respec]')?.addEventListener('click', async () => {
     const cost = respecCost(c);
@@ -435,6 +435,7 @@ function specPickHTML(c, tree, free) {
       <span class="spimg">${icon(b.icon, { frame: false, size: 54, color: b.color })}</span>
       <b class="spname">${esc(k.name)} ${esc(b.name)}</b><span class="sptag">${esc(b.tag)}</span>
       <span class="spbonus">${esc(b.bonus.desc)}</span>
+      <span class="spabil">${icon(b.ability.icon || 'sp_' + k.ability.id, { frame: false, size: 18, color: b.color })} <b>${esc(b.ability.name)}</b> ${b.ability.mode === 'buff' ? '(pouvoir renforcé)' : '(nouveau sort)'}</span>
       <span class="spult">Ultimes : ${b.forks.map(f => esc(f.talents[1].name)).join(' · ')}</span></button>`).join('')}</div></div>`;
 }
 // Révélation plein écran : la voie choisie éclate à la couleur de la spécialisation
@@ -1485,7 +1486,7 @@ function review() {
 
 /* ============ Session : quête ou combat ============ */
 function runSession(cfg) {
-  const c = me(), k = clsOf(c), combat = cfg.mode === 'combat';
+  const c = me(), k = { ...clsOf(c), ability: abilityOf(c) }, combat = cfg.mode === 'combat';
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
   const M = combat ? cfg.boss.mechanic || null : null, mid = M?.id;
   const trOn = c.opts.translit && !M?.noTranslit;
@@ -1551,10 +1552,10 @@ function runSession(cfg) {
     let abBtn = '';
     if (mid === 'silence') abBtn = `<span class="small muted">🔇 Pouvoir réduit au silence</span>`;
     else if (fxOn('curse', 2)) abBtn = `<span class="small muted">💀 Pouvoir maudit</span>`;
-    else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= 100 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
-    else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= 60 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
-    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.name)} <b class="chg">${R.charges}</b></button>`;
-    else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? 'Réincarnation utilisée' : 'Réincarnation prête'}</span>`;
+    else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= (ab.cost || 100) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
+    else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= (ab.cost || 60) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
+    else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)} <b class="chg">${R.charges}</b></button>`;
+    else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? `${esc(ab.short || ab.name)} utilisée` : `${esc(ab.short || ab.name)} prête`}</span>`;
     if (R.tElim > 0) abBtn += `<button class="abil" data-telim title="${esc(talentName('elim'))}">🔍 ${R.tElim}</button>`;
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
@@ -1777,7 +1778,7 @@ function runSession(cfg) {
 
   // perSec : dégâts à la seconde (gaz, noyade), qui grandissent moins vite que les coups
   function hurt(n, soft, perSec) {
-    if (R.shield && !soft) { R.shield = false; floatText('🛡️ Protégé'); return; }
+    if (R.shield && !soft) { R.shield = Math.max(0, +R.shield - 1); floatText(R.shield ? `🛡️ Protégé (encore ${R.shield})` : '🛡️ Protégé'); return; }
     // Agilité : chance d'esquiver un coup (erreur ou assaut), jamais les dégâts qui coulent (poison, gaz…)
     if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { later(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
     R.hp = Math.max(0, R.hp - Math.round((perSec ? Math.round(n * Math.sqrt(K)) : sc(n)) * (1 - Math.min(.5, TL.dmgIn)))); sfx('hit');
@@ -1788,12 +1789,28 @@ function runSession(cfg) {
   function useAbility() {
     if (mid === 'silence' || fxOn('curse', 2)) return;
     const ab = k.ability;
-    if (ab.id === 'heroic' && R.rage >= 100) { if (R.api.elim(2)) { R.rage = 0; floatText('Frappe héroïque !'); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
-    else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
-    else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .35 * healK())); sfx('lvl'); floatText('✨ Soins rapides'); }
-    else if (ab.id === 'eviscerate' && R.energy >= 60) { R.energy -= 60; R.bossHP = Math.max(0, R.bossHP - 3); sfx('hit'); floatText('Éviscération ! −3'); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } }
-    else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = true; floatText('🛡️ Imposition des mains'); }
-    else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; floatText('🐑 Métamorphose !'); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
+    const shieldUp = () => { if (ab.shield && ab.id !== 'layhands') R.shield = (+R.shield || 0) + ab.shield; };
+    if (ab.id === 'heroic' && R.rage >= (ab.cost || 100)) { if (R.api.elim(ab.elim || 2)) { R.rage -= ab.cost || 100; shieldUp(); floatText(`${ab.name} !`); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
+    else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(ab.elim || 1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
+    else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (ab.heal || .35) * healK())); sfx('lvl'); floatText(`✨ ${ab.name}`); }
+    else if (ab.id === 'eviscerate' && R.energy >= (ab.cost || 60)) { R.energy -= ab.cost || 60; R.bossHP = Math.max(0, R.bossHP - 3); sfx('hit'); floatText(`${ab.name} ! −3`); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } }
+    else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = (+R.shield || 0) + (ab.shield || 1); floatText(`🛡️ ${ab.name}`); }
+    else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; shieldUp(); floatText(`🐑 ${ab.name} !`); R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
+    else if (ab.id === 'spell') {
+      // sort de spécialisation : dégâts, soins, étourdissement, élimination selon la fiche
+      const pay = ab.kind === 'rage' ? R.rage >= (ab.cost || 100) : ab.kind === 'energy' ? R.energy >= (ab.cost || 60) : R.charges > 0;
+      if (!pay) return;
+      if (!ab.dmg && ab.heal && R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
+      if (ab.kind === 'rage') R.rage -= ab.cost || 100; else if (ab.kind === 'energy') R.energy -= ab.cost || 60; else R.charges--;
+      const bits = [];
+      if (ab.dmg) { R.bossHP = Math.max(0, R.bossHP - ab.dmg); bits.push(`−${ab.dmg}`); sfx('hit'); }
+      if (ab.heal) { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * ab.heal * healK())); R.hp += g; if (g) bits.push(`+${g} PV`); sfx('lvl'); }
+      if (ab.stun) { R.skipAssault = true; bits.push('sonné'); }
+      if (ab.elim) R.api?.elim(ab.elim);
+      shieldUp();
+      floatText(`${ab.name} ! ${bits.join(' · ')}`);
+      if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
+    }
     rehud();
   }
   function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow })); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-telim]')?.addEventListener('click', tElim); $('[data-quit]').onclick = quit; }
@@ -1949,7 +1966,7 @@ function runSession(cfg) {
 
   async function death() {
     if (R.tCheat) { R.tCheat = false; R.dead = false; R.hp = 1; sfx('lvl'); await modal(`<h2>❄️ ${esc(talentName('cheatDeath'))}</h2><p>Le coup aurait dû t'achever : tu restes debout avec 1 point de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
-    if (c.cls === 'shaman' && !R.revived) { R.revived = true; R.dead = false; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); await modal('<h2>🌩️ Réincarnation</h2><p>Les esprits te ramènent au combat avec la moitié de tes points de vie.</p>', [{ t: 'Reprendre le combat' }]); return show(); }
+    if (c.cls === 'shaman' && k.ability.id === 'reincarnation' && !R.revived) { R.revived = true; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .5)); sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .5) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);

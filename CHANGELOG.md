@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.42.0 — Un pouvoir de combat propre à chaque spécialisation
+*14 décembre 2026*
+
+- Choisir sa spécialisation change le pouvoir de combat : soit il est renforcé, soit il est remplacé par un sort de la branche.
+- Paladin : Protection renforce l'Imposition des mains (protège de 2 erreurs) ; Sacré la remplace par Horion sacré (2 fois par combat : −1 cran au boss et +30 % de PV).
+- Guerrier : Frappe mortelle (Armes) ou Frappe héroïque à 70 de rage avec protection (Protection). Mage : Boule de feu (Feu) ou Métamorphose glaciale (Givre). Chaman : Réincarnation à 75 % (Amélioration) ou Vague de soins (Restauration).
+- Démoniste : Drain de vie (Affliction) ou Diablotin enragé (Démonologie). Prêtre : Mot de l'ombre : Douleur (Ombre) ou Soins supérieurs (Sacré). Voleur : Éviscération à 40 d'énergie (Assassinat) ou Coup bas (Finesse).
+- Le nouveau pouvoir apparaît sur les cartes de « Choisis ta voie », dans la révélation et sur la fiche du Héros.
+
 ## 0.41.0 — Le choix de la voie
 *14 décembre 2026*
 
