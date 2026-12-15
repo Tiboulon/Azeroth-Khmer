@@ -11,14 +11,16 @@ export const AMB_ON = false;
 const MUSIC_K = .7;
 // Ambiances coupées… sauf là où elles sont seules (leçons, examen) : elles y restent, en sourdine
 const AMB_SOLO = .6;
+// Musique seulement dans les menus (Bastion, carte, entrée de donjon). Passer FOCUS à false rend leur musique aux combats.
+const FOCUS = true;
 const SET = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
 const ST = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
 
 // Lieu → morceau et ambiance ; « fight » = joue en continu même en mode moments
 const SCENES = {
-  bastion: { m: 'bastion', a: 'amb-tavern' }, map: { m: 'quest', a: 'amb-forest' }, lesson: { m: null, a: 'amb-forest', aK: .6 },
-  dungeon: { m: 'dungeon', a: 'amb-crypt' }, elite: { m: 'dungeon', a: 'amb-forest', fight: true }, boss: { m: 'boss', a: 'amb-crypt', fight: true },
-  bg: { m: 'bg', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true }, exam: { m: null, a: 'amb-sea', aK: .5 }, quiet: { m: null, a: null }
+  bastion: { m: 'bastion', a: 'amb-tavern' }, map: { m: 'quest', a: 'amb-forest' }, lesson: { m: null, a: 'amb-forest', aK: .6, focus: true },
+  dungeon: { m: 'dungeon', a: 'amb-crypt' }, elite: { m: 'dungeon', a: 'amb-forest', fight: true, focus: true }, boss: { m: 'boss', a: 'amb-crypt', fight: true, focus: true },
+  bg: { m: 'bg', a: null, fight: true, focus: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }
 };
 
 export function audioCtx() {
@@ -70,7 +72,8 @@ function stopMusic(f = 1.5) { clearTimeout(ST.timer); ST.timer = null; ST.music?
 export function setScene(name, force = false) {
   const prev = ST.scene; ST.scene = name;
   if (!audioCtx() || ctx.state === 'suspended' && !force) return;
-  const sc = SCENES[name] || SCENES.quiet, was = SCENES[prev] || {};
+  // Concentration : en leçon, exercice, combat ou examen, ni musique ni ambiance, seulement les effets sonores
+  const sc = (FOCUS && SCENES[name]?.focus ? SCENES.quiet : SCENES[name]) || SCENES.quiet, was = (FOCUS && SCENES[prev]?.focus ? SCENES.quiet : SCENES[prev]) || {};
   if (force || sc.a !== was.a || !ST.amb) { ST.amb?.stop(2); ST.amb = sc.a && (AMB_ON || !sc.m) ? play(sc.a, bus.amb, { fade: 2.5 }) : null; }
   // en pause « moments » sur ce même morceau : on respecte le silence
   const keep = !force && ((ST.music && ST.music.name === sc.m) || (ST.resting && ST.resting === sc.m && !sc.fight && SET.mode === 'moments'));
@@ -86,7 +89,7 @@ function startMusic(sc) {
   if (!continuous) {
     // moments : un passage, puis une pause de 1 à 3 minutes, et le morceau revient
     buffer(sc.m).then(b => {
-      ST.timer = setTimeout(() => { ST.music = null; ST.resting = sc.m; ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && SET.mode === 'moments') startMusic(sc); }, (60 + Math.random() * 120) * 1000); }, b.duration * 1000);
+      ST.timer = setTimeout(() => { ST.music = null; ST.resting = sc.m; ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && !(FOCUS && SCENES[ST.scene]?.focus) && SET.mode === 'moments') startMusic(sc); }, (60 + Math.random() * 120) * 1000); }, b.duration * 1000);
     }).catch(() => {});
   }
 }

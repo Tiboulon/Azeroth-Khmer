@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.50.3", "date": "2026-12-15", "title": "Son : la musique dans les menus, la concentration en jeu",
+    "items": [
+      "La musique ne joue plus que dans les menus : le Bastion, la carte et l'entrée des donjons.",
+      "Pendant les leçons, les exercices, les combats (boss, élites, champs de bataille) et l'examen : ni musique ni ambiance, seulement les effets sonores (réponses, coups, sorts, gong du boss) et la voix khmère. Les fanfares de victoire et de défaite restent.",
+      "Les musiques de combat, de champ de bataille et de raid sont gardées dans le jeu pour plus tard."
+    ]
+  },
+  {
     "v": "0.50.2", "date": "2026-12-15", "title": "Son : un fond discret pendant les leçons et l'examen",
     "items": [
       "Les ambiances reviennent là où elles jouaient seules, sans musique : la forêt pendant les leçons, le ressac pendant l'examen. Elles restent faibles (environ 40 % plus bas qu'avant) et baissent encore quand la voix khmère parle ou pendant un exercice d'écoute. Partout ailleurs, elles restent coupées."
