@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.1 — Champs de bataille : bruitages plus naturels
+*15 décembre 2026*
+
+- Plus de voix synthétiques (elles sonnaient robotiques). Les bruitages des champs de bataille sont refaits à partir de bruit filtré, comme une vraie foule, un vrai souffle ou un vrai métal :
+- Charge : une clameur de foule qui monte puis retombe. Victoire d'une scène : acclamations plus claires et applaudissements.
+- Unité qui tombe : un souffle bref, le choc du corps et le cliquetis de l'armure.
+- Lames : impact métallique avec un son qui change un peu à chaque coup.
+- Cor de guerre : cuivre plus chaud, avec un souffle à l'attaque et un léger vibrato.
+- Métamorphose en mouton : un « pouf » magique à la place du bêlement.
+
 ## 0.54.0 — Icônes de combat, assaut plus lisible, Ironaya et Grimlok
 *15 décembre 2026*
 
