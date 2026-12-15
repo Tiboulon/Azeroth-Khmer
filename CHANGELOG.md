@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.51.3 — Vérification des talents de toutes les classes
+*15 décembre 2026*
+
+- Tous les talents des 7 classes ont été vérifiés : chaque combat de test est rejoué à l'identique (mêmes questions, même chance), avec puis sans chaque talent, sur un boss et un élite. Tous les talents de combat changent bien le combat. Les talents de champ de bataille améliorent tous les chances de victoire (simulateur), et ceux d'XP, d'or, de butin, de repos et de courrier sont bien branchés.
+- Poison mortel (voleur Assassinat) : le poison suit maintenant son cours jusqu'au bout. Avant, chaque nouveau critique relançait les 5 questions d'attente, et comme le voleur critique souvent, le boss ne perdait presque jamais son cran.
+- Nouvel outil tools/test_talents.py pour refaire cette vérification après chaque changement de talents.
+
 ## 0.51.2 — Outil de test : des héros qui ont accès à tout
 *15 décembre 2026*
 

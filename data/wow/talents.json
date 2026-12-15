@@ -1250,7 +1250,7 @@
      {
       "id": "o_poison",
       "name": "Poison mortel",
-      "desc": "Chaque coup critique empoisonne le boss pendant 5 questions ; à la fin, il perd un cran. Un nouveau critique relance le poison.",
+      "desc": "Un coup critique empoisonne le boss pendant 5 questions ; à la fin, il perd un cran. Le poison suit son cours jusqu'au bout, puis le critique suivant en pose un nouveau.",
       "fx": {
        "poison": 5
       }

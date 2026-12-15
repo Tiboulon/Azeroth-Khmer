@@ -1587,7 +1587,7 @@ function runSession(cfg) {
     fc: false, infuse: false, iceB: combat && TL.iceBarrier ? 1 : 0, crusUsed: false, streakSaved: false, lastErr: null, spirit: 0, wall: false, rgn: 0, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: [],
     cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0
-  };
+  }; window.__azkR = R;   // test : état du combat en cours
   // effet d'un coup de signature encore actif : posé à la question `fx[n]`, il couvre les `len` questions suivantes
   const fxOn = (n, len) => R.fx[n] != null && R.i > R.fx[n] && R.i <= R.fx[n] + len;
   // armure (M.extra) : les questions supplémentaires sont déjà dans cfg.items, tirées en plus du lot
@@ -2057,7 +2057,7 @@ function runSession(cfg) {
           if (crit) {
             if (TL.critRage) R.rage = Math.min(100, R.rage + TL.critRage);
             if (TL.critHeal && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.critHeal); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
-            if (TL.poison) { R.poisonT = TL.poison; later(() => floatText('🧪 Empoisonné'), 300); }
+            if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; later(() => floatText('🧪 Empoisonné'), 300); }
           }
           if (TL.comboRage && R.combo % 3 === 0) R.rage = Math.min(100, R.rage + TL.comboRage);
           if (TL.pyro && it.t === 'd' && firstTry) R.forceCrit = true;

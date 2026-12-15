@@ -14,7 +14,8 @@ const AMB_SOLO = .6;
 // Musique seulement dans les menus (Bastion, carte, entrée de donjon). Passer FOCUS à false rend leur musique aux combats.
 const FOCUS = true;
 const SET = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
-const ST = window.__azkAudio = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
+const ST = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
+if (typeof window !== "undefined") window.__azkAudio = ST;   // test : état du son
 
 // Lieu → morceau et ambiance ; « fight » = joue en continu même en mode moments
 const SCENES = {
