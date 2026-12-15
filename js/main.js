@@ -6,7 +6,7 @@ import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay }
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
-import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage } from './prof.js';
+import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood } from './prof.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -1208,11 +1208,11 @@ function dungeonView(u) {
   themeOn(dungTheme(did));
   let prevDone = true;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><div class="dban"><h2>${icon('dungeon', { frame: false, size: 34, color: t.c })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><p>${esc(d.story)}</p>${c.flawless?.[did] ? `<p class="small flawtag">🛡️ Traversé sans mourir${c.flawless[did] > 1 ? ` (×${c.flawless[did]})` : ''}</p>` : ''}<p class="small muted">${c.drun?.did === did && c.drun.beat.length ? (c.drun.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${c.drun.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${c.flawless?.[did] ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`}</p>${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small" data-portal>🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}</div>
-  ${bandageHTML(c, did, maxHP(c))}<div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  ${bandageHTML(c, did, maxHP(c))}${dungeonFoodHTML(c)}<div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
-  wireBandage(c, maxHP(c), () => dungeonView(u));
+  wireBandage(c, maxHP(c), () => dungeonView(u)); wireDungeonFood(c, () => dungeonView(u));
   $('[data-portal]')?.addEventListener('click', () => { c.dhp.hp = maxHP(c); c.dhp.t = Date.now(); dflags(c, did).portal = 1; saveLocal(); sfx('lvl'); toast('🌀 Portail : tu reviens avec tous tes PV.'); dungeonView(u); });
   scrollTo(0, 0);
 }
@@ -1600,7 +1600,7 @@ function runSession(cfg) {
   const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
-  if (!(cfg.hp0 != null && cfg.did && c.dhp?.did === cfg.did)) consumeDish(c, cfg.hp0 != null && cfg.did ? 3 : 1);   // un donjon complet coûte 3 séances au premier boss, puis tient jusqu'au dernier
+  consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
   c._healed = 0;   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
