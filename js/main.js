@@ -811,11 +811,16 @@ function featureHTML(c, b) {
   if (f === 'inn') return innExtraHTML(c, L) + `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
   if (f === 'library') return libExtraHTML(c, L) + `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
   if (f === 'trophies') {
-    const rows = [];
-    D.units.forEach(u => { if (c.kills[`${u.id}.elite`]) rows.push(['elite', fac(c, u.elite.name), u.code]); });
-    Object.entries(D.dungeons).forEach(([did, d]) => d.bosses.forEach(bs => { if (c.kills[`${did}.${bs.id}`]) rows.push(['boss', bs.name, d.name]); }));
     const perk = (L >= 2 ? `<p class="small">📈 +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP grâce à tes ${bossKills(c)} boss de donjon vaincus (0,5 % chacun, 20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
-    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${rows.length})</h3>${rows.length ? `<div class="list small">${rows.map(([t, n, w]) => `<div class="item"><span class="row" style="gap:8px">${icon(t === 'boss' ? 'boss' : 'elite', { frame: false, size: 18, color: t === 'boss' ? '#e0584a' : '#ffd24a' })} ${esc(n)}</span><span class="muted">${esc(w)}</span></div>`).join('')}</div>` : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
+    // rangés par lieu : un bloc par donjon (boss dans l'ordre, ceux pas encore vaincus en grisé), puis les élites
+    const bi = (k, on) => icon(k, { frame: false, size: 18, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' });
+    const dungs = Object.entries(D.dungeons).filter(([did, d]) => d.bosses.some(bs => c.kills[`${did}.${bs.id}`]));
+    const elites = D.units.filter(u => c.kills[`${u.id}.elite`]);
+    const n = elites.length + dungs.reduce((a, [did, d]) => a + d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, 0);
+    const dBlock = ([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length;
+      return `<div class="trd"><div class="trh"><b>${esc(d.name)}</b><span class="muted">${c.flawless?.[did] ? '🛡️ ' : ''}${k}/${d.bosses.length}</span></div>${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return `<div class="trb ${on ? '' : 'off'}">${bi('boss', on)}<span>${on ? esc(bs.name) : '???'}</span></div>`; }).join('')}</div>`; };
+    const eBlock = elites.length ? `<div class="trd"><div class="trh"><b>Élites</b><span class="muted">${elites.length}</span></div>${elites.map(u => `<div class="trb">${bi('elite', true)}<span>${esc(fac(c, u.elite.name))}</span><span class="muted trc">${esc(u.code)}</span></div>`).join('')}</div>` : '';
+    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${n})</h3>${n ? dungs.map(dBlock).join('') + eBlock : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
   }
   if (f === 'barracks') {
     const r = rankOf(c);

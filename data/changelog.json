@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.54.2", "date": "2026-12-15", "title": "Salle des trophées rangée par donjon",
+    "items": [
+      "Salle des trophées : un bloc par donjon, avec son nom et le compte de boss vaincus (par exemple 3/4, et 🛡️ s'il a été traversé sans mourir). Les boss sont listés dans l'ordre, alignés à gauche, et ceux pas encore vaincus apparaissent en « ??? ». Les élites ont leur propre bloc, avec l'unité à droite."
+    ]
+  },
+  {
     "v": "0.54.1", "date": "2026-12-15", "title": "Champs de bataille : bruitages plus naturels",
     "items": [
       "Plus de voix synthétiques (elles sonnaient robotiques). Les bruitages des champs de bataille sont refaits à partir de bruit filtré, comme une vraie foule, un vrai souffle ou un vrai métal :",

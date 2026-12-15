@@ -637,3 +637,9 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 @keyframes asspulse{50%{box-shadow:0 0 0 1px #000 inset,0 0 26px #ff3a2acc}}
 #ex.assaultq .ex{position:relative;padding:22px 14px 14px;margin-top:10px;border:2px solid #ff5a46;border-radius:16px;background:linear-gradient(#3a0c0860,#1a080600 40%);box-shadow:0 0 22px #ff3a2a66,inset 0 0 30px #ff3a2a22}
 #ex.assaultq .ex::before{content:"⚔ ASSAUT";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:#7a160e;border:1px solid #ff5a46;color:#fff;font:700 .8rem/1.4 "Marcellus SC",serif;letter-spacing:.12em}
+
+/* Salle des trophées : un bloc par donjon, les noms alignés à gauche */
+.trd{margin:10px 0 14px}.trh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.trh b{color:var(--gold);font-size:.98rem}
+.trb{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid #ffffff0d;font-size:.95rem}
+.trb.off span{color:var(--muted);font-style:italic}.trb .trc{margin-left:auto;font-size:.85rem}

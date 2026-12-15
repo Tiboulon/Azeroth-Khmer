@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.2 — Salle des trophées rangée par donjon
+*15 décembre 2026*
+
+- Salle des trophées : un bloc par donjon, avec son nom et le compte de boss vaincus (par exemple 3/4, et 🛡️ s'il a été traversé sans mourir). Les boss sont listés dans l'ordre, alignés à gauche, et ceux pas encore vaincus apparaissent en « ??? ». Les élites ont leur propre bloc, avec l'unité à droite.
+
 ## 0.54.1 — Champs de bataille : bruitages plus naturels
 *15 décembre 2026*
 
