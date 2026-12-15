@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.52.0", "date": "2026-12-15", "title": "Sans une égratignure : traverser un donjon sans mourir",
+    "items": [
+      "Nouvelle récompense « Sans une égratignure » : bats tous les boss d'un donjon d'affilée, du premier au dernier, sans mourir. Les talents qui t'évitent la mort (Réincarnation, Disparition, Esprit…) comptent comme une survie.",
+      "La première fois dans un donjon : un objet de plus du dernier boss (de préférence un que tu n'as pas encore), XP ×1,5, or ×2, un jeton de bataille et une insigne de vaillance. Les fois suivantes : un objet de plus et or ×1,5.",
+      "Trois donjons traversés sans mourir donnent le titre « l'Intouchable ».",
+      "L'écran du donjon montre la traversée en cours (« 2/4 boss »), s'il a déjà été traversé sans mourir, et ce qu'on peut gagner. À la mort, un message explique que la traversée est perdue et qu'il faut recommencer au premier boss pour la retenter.",
+      "Boss finaux des donjons : les questions « Classe les mots » ont 12 secondes de plus à leur chrono."
+    ]
+  },
+  {
     "v": "0.51.3", "date": "2026-12-15", "title": "Vérification des talents de toutes les classes",
     "items": [
       "Tous les talents des 7 classes ont été vérifiés : chaque combat de test est rejoué à l'identique (mêmes questions, même chance), avec puis sans chaque talent, sur un boss et un élite. Tous les talents de combat changent bien le combat. Les talents de champ de bataille améliorent tous les chances de victoire (simulateur), et ceux d'XP, d'or, de butin, de repos et de courrier sont bien branchés.",

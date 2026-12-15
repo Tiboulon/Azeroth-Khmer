@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.52.0 — Sans une égratignure : traverser un donjon sans mourir
+*15 décembre 2026*
+
+- Nouvelle récompense « Sans une égratignure » : bats tous les boss d'un donjon d'affilée, du premier au dernier, sans mourir. Les talents qui t'évitent la mort (Réincarnation, Disparition, Esprit…) comptent comme une survie.
+- La première fois dans un donjon : un objet de plus du dernier boss (de préférence un que tu n'as pas encore), XP ×1,5, or ×2, un jeton de bataille et une insigne de vaillance. Les fois suivantes : un objet de plus et or ×1,5.
+- Trois donjons traversés sans mourir donnent le titre « l'Intouchable ».
+- L'écran du donjon montre la traversée en cours (« 2/4 boss »), s'il a déjà été traversé sans mourir, et ce qu'on peut gagner. À la mort, un message explique que la traversée est perdue et qu'il faut recommencer au premier boss pour la retenter.
+- Boss finaux des donjons : les questions « Classe les mots » ont 12 secondes de plus à leur chrono.
+
 ## 0.51.3 — Vérification des talents de toutes les classes
 *15 décembre 2026*
 

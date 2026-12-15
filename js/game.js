@@ -324,6 +324,7 @@ export function titleOptions(c) {
   if (t.includes('pass')) o.push(', Fléau des pirates');
   if (t.includes('tb')) o.push(', Gardien du trésor khmer');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
+  if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");   // trois donjons traversés sans mourir
   return o;
 }
 export const examSuffix = c => c.titleSel != null && (c.titleSel === '' || titleOptions(c).includes(c.titleSel)) ? c.titleSel : examTitle(c) || talentsOf(c).map(x => x.fx.title).filter(Boolean).pop() || '';

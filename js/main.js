@@ -1186,7 +1186,7 @@ function dungeonView(u) {
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {};
   themeOn(dungTheme(did));
   let prevDone = true;
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><div class="dban"><h2>${icon('dungeon', { frame: false, size: 34, color: t.c })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><p>${esc(d.story)}</p>${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small" data-portal>🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}</div>
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><div class="dban"><h2>${icon('dungeon', { frame: false, size: 34, color: t.c })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><p>${esc(d.story)}</p>${c.flawless?.[did] ? `<p class="small flawtag">🛡️ Traversé sans mourir${c.flawless[did] > 1 ? ` (×${c.flawless[did]})` : ''}</p>` : ''}<p class="small muted">${c.drun?.did === did && c.drun.beat.length ? (c.drun.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${c.drun.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${c.flawless?.[did] ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`}</p>${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small" data-portal>🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}</div>
   <div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
@@ -1547,7 +1547,9 @@ function startBoss(u, b) {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
-    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
+    if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
+    runSession({ title: b.name, mode: 'combat', lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review() {
@@ -1740,6 +1742,7 @@ function runSession(cfg) {
       if (R.flag === 'bomb') sec = M.bomb.seconds;
       if (R.shrink) { sec = Math.max(5, sec - R.shrink); R.shrink = 0; }
       if (['d', 't'].includes(it.t)) sec *= 2; else if (['o', 'w', 'e'].includes(it.t)) sec = Math.round(sec * 1.5);   // écrire prend plus de temps
+      else if (it.t === 's') sec += 12;   // Classe les mots : un peu plus de temps pour trier
       const T = sec * 1000, t0 = Date.now();
       ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ ${sec} s</div>`);
       if (M.fade) later(() => $('#ex')?.classList.add('faded'), M.fade * 1000);
@@ -2164,7 +2167,7 @@ function runSession(cfg) {
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     listening(false); jingle('defeat');
-    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
@@ -2515,7 +2518,7 @@ async function finishElite(u, res) {
 async function finishBoss(u, b, res) {
   const c = me(), did = dungeonOf(c, u), key = `${did}.${b.id}`, first = !c.kills[key];
   c.kills[key] = (c.kills[key] || 0) + 1; mission(c, 'kill');
-  const xp = Math.round(rewardXP(u, 'boss', c) * (first ? 1 : .15));
+  let xp = Math.round(rewardXP(u, 'boss', c) * (first ? 1 : .15));
   const drops = [rollBossLoot(b)], TFb = talentFx(c);
   if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
   if (TFb.extraLoot && Math.random() < TFb.extraLoot) drops.push(rollBossLoot(b));                                   // Fouille
@@ -2524,6 +2527,19 @@ async function finishBoss(u, b, res) {
   const cleared = d.bosses.every(x => bossDone(c, did, x));
   // dernier boss vaincu : le donjon est fini, on repart plein ; sinon on garde les PV pour le suivant
   const lastB = b === d.bosses[d.bosses.length - 1], TF = talentFx(c);
+  // Traversée sans mourir : tous les boss du donjon battus d'affilée, sans une seule mort
+  if (c.drun?.did === did && !c.drun.died && !c.drun.beat.includes(b.id)) c.drun.beat.push(b.id);
+  const flaw = lastB && c.drun?.did === did && !c.drun.died && d.bosses.every(x => c.drun.beat.includes(x.id)), flawFirst = flaw && !c.flawless?.[did];
+  if (lastB) delete c.drun;
+  let flawMsg = '', flawTk = 0, flawIns = 0;
+  if (flaw) {
+    c.flawless = c.flawless || {}; c.flawless[did] = (c.flawless[did] || 0) + 1;
+    const owned = new Set([...(c.inv || []), ...Object.values(c.eq || {})]), fresh = b.loot.filter(x => !owned.has(x) && !drops.includes(x));
+    drops.push(fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : rollBossLoot(b));   // un objet en plus, de préférence un que tu n'as pas
+    if (flawFirst) { xp = Math.round(xp * 1.5); flawTk = giveTokens(c, 1); flawIns = 1; c.insignia += 1; }
+    const nf = Object.keys(c.flawless).length;
+    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le donjon sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et une insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
+  }
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli
   if (cleared && first) c.dungeonsDone++;
@@ -2531,8 +2547,8 @@ async function finishBoss(u, b, res) {
   const rm = TFb.resDouble ? 2 : 1, stoneN = (lastB && TFb.dungeonStone ? 1 : 0) * rm;   // Récolte élémentaire, Terre-mère
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
-  const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
+  const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns), tk: tk + flawTk }) === 'bg') return toBG();
   dungeonView(u);
 }
 async function finishScript(chId, lessonIds, res, isTest) {
