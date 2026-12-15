@@ -83,9 +83,15 @@ let MANIFEST = null;
 let CUSTOM = {};   // enregistrements faits sur l'appareil (studio) : texte → URL
 export function setCustomAudio(map) { CUSTOM = map || {}; }
 let player = null;
+// Liste des voix : trois essais ; si elle reste introuvable (réseau, mise à jour en cours), on réessaie en fond
+// toutes les 20 s, sinon toutes les voix passeraient pour « pas encore générées » jusqu'au redémarrage de l'appli
+let manRetry = null;
 export async function loadAudioManifest() {
-  try { const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); MANIFEST = r.ok ? await r.json() : {}; }
-  catch { MANIFEST = {}; }
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); if (r.ok) { const m = await r.json(); if (m && Object.keys(m).length) { MANIFEST = m; clearTimeout(manRetry); manRetry = null; return; } } } catch { }
+    await new Promise(r => setTimeout(r, 700 * (i + 1)));
+  }
+  if (!MANIFEST || !Object.keys(MANIFEST).length) { MANIFEST = MANIFEST || {}; clearTimeout(manRetry); manRetry = setTimeout(loadAudioManifest, 20000); }
 }
 // Même nettoyage que tools/gen_audio.py : seuls le khmer et les espaces comptent
 const cleanKm = s => String(s ?? '').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();

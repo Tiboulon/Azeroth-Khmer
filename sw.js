@@ -1,6 +1,6 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.52.1';
+const VERSION = 'azk-0.52.2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js',
@@ -16,7 +16,12 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/audio/') && !url.pathname.endsWith('manifest.json')) {
+  // Liste des voix : réseau d'abord, et une copie qui survit aux mises à jour (cache audio) si le réseau flanche
+  if (url.pathname.endsWith('/audio/manifest.json')) {
+    e.respondWith(caches.open('azk-audio').then(c => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put('audio/manifest.json', r.clone()); return r.ok ? r : c.match('audio/manifest.json').then(m => m || r); }).catch(() => c.match('audio/manifest.json'))));
+    return;
+  }
+  if (url.pathname.includes('/audio/')) {
     e.respondWith(caches.open('azk-audio').then(async c => (await c.match(e.request)) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
     return;
   }

@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.52.2 — Voix : plus de « audio pas encore généré » par erreur
+*15 décembre 2026*
+
+- Correction : si la liste des voix n'arrivait pas au démarrage (réseau qui flanche, mise à jour en cours), toutes les phrases affichaient « Audio pas encore généré » jusqu'au redémarrage de l'appli. Maintenant l'appli fait trois essais au démarrage, puis réessaie seule toutes les 20 secondes : les voix reviennent sans rien faire.
+- La liste des voix est gardée en copie sur l'iPhone et survit aux mises à jour. Sans réseau, les voix déjà écoutées restent disponibles.
+
 ## 0.52.1 — Son : plus de musique dans les leçons, même sur iPhone
 *15 décembre 2026*
 
