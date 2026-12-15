@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.58.0", "date": "2026-12-15", "title": "Cuisine : le fourneau devient une marmite à remplir au doigt",
+    "items": [
+      "La recette reste en khmer, sur un parchemin, avec la translittération si elle est activée (floutée en mode doux). Le mot français apparaît une fois l'ingrédient ajouté.",
+      "Les ingrédients sont posés sur une étagère, avec une vraie icône et leur nom en français. On les attrape et on les glisse dans la marmite.",
+      "Bon ingrédient : il plonge dans la marmite, éclaboussures, la vapeur et les bulles montent. Mauvais : nuage de suie, la marmite tremble et un cœur s'éteint. Deux cœurs perdus : le plat brûle.",
+      "19 nouvelles icônes d'ingrédients, plus la marmite, les flammes et la vapeur. Écran compact : tout tient sans défiler.",
+      "Translittération corrigée pour les ingrédients (préng, msau, khnhei, sleuk krey, mréch, khtim sâ, dâmloung…)."
+    ]
+  },
+  {
     "v": "0.57.2", "date": "2026-12-15", "title": "Pêche : plus de lancer involontaire en faisant défiler",
     "items": [
       "Le geste « glisser vers le haut » pour lancer est supprimé : il se déclenchait quand on faisait défiler la page en posant le doigt sur l'étang. On lance uniquement avec le bouton « Lancer ».",

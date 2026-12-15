@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.58.0 — Cuisine : le fourneau devient une marmite à remplir au doigt
+*15 décembre 2026*
+
+- La recette reste en khmer, sur un parchemin, avec la translittération si elle est activée (floutée en mode doux). Le mot français apparaît une fois l'ingrédient ajouté.
+- Les ingrédients sont posés sur une étagère, avec une vraie icône et leur nom en français. On les attrape et on les glisse dans la marmite.
+- Bon ingrédient : il plonge dans la marmite, éclaboussures, la vapeur et les bulles montent. Mauvais : nuage de suie, la marmite tremble et un cœur s'éteint. Deux cœurs perdus : le plat brûle.
+- 19 nouvelles icônes d'ingrédients, plus la marmite, les flammes et la vapeur. Écran compact : tout tient sans défiler.
+- Translittération corrigée pour les ingrédients (préng, msau, khnhei, sleuk krey, mréch, khtim sâ, dâmloung…).
+
 ## 0.57.2 — Pêche : plus de lancer involontaire en faisant défiler
 *15 décembre 2026*
 
