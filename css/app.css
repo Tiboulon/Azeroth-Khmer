@@ -716,3 +716,5 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .cookrow{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center;margin-top:8px}.cookrow .recipe{margin:0;padding:8px 10px}.cookrow .recipe .rline{font-size:1.1rem;padding:2px 0;gap:6px}.cookrow .recipe .rline .tr,.cookrow .recipe .rline .rfr{font-size:.78rem}.cookrow .recipe .rline .rfr{margin-left:0;width:100%}
 .cookrow .potzone{width:128px;height:150px}.cookrow .potzone .bubbles{top:34px;width:60px;margin-left:-30px}.cookrow .kitchen .hearts{right:0;top:-6px}.cookrow .potzone .steam{top:-14px}
 .stove .hint{margin:6px 0 0}.stove .shelf{margin:8px 0 0}
+.recipe .rsay{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#2a1e1022;color:#7a5a30;display:inline-flex;align-items:center;justify-content:center;align-self:center}.recipe .rsay.talk{animation:plop .35s;background:#ffb03a55}
+.pond.night{background:radial-gradient(ellipse at 50% 120%,#1a2a4a,#0c1428 55%,#05080f);border-color:#2a3a5a}.pond.night .ripple{opacity:.2}

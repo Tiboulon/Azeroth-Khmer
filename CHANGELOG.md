@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.59.0 — Pêche du soir limitée à 10 lancers, quêtes hebdomadaires de Nat, voix dans la recette
+*16 décembre 2026*
+
+- Pêche : 5 lancers le matin (6 avec la canne de Nat) et 10 le soir, soit 15 par jour. Ensuite la nuit tombe et Nat range ses cannes jusqu'au lendemain.
+- Le soir garde ses chances de rare très faibles (environ 1 %, ni épique ni légendaire) et ne donne pas de points de Pêche.
+- Les défis du jour deviennent 4 quêtes hebdomadaires de Nat Pagle, renouvelées chaque lundi et tirées parmi 12 (goujons, poissons-chats, peu communs, série de 10, ferrages parfaits, 40 prises, rares, prises au crépuscule, 4 jours de pêche, 5 espèces, gros poissons, mots ratés). Toutes réalisables en une semaine.
+- Chaque quête : 60 à 100 pc, 1 appât et Pêche +5. Les 4 réussies : coffre de Nat avec 3 appâts, 2 pa et un Leurre doré (le prochain lancer du matin ramène forcément un rare ou mieux).
+- Cuisine : chaque ligne khmer de la recette a un bouton pour l'écouter. Les mots des ingrédients seront dans la prochaine génération de voix (tools/gen_audio.py).
+
 ## 0.58.0 — Cuisine : le fourneau devient une marmite à remplir au doigt
 *15 décembre 2026*
 
