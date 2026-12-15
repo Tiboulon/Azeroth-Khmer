@@ -130,7 +130,7 @@
      {
       "id": "w_rev",
       "name": "Revanche",
-      "desc": "Un assaut esquivé ou évité par ta rapidité donne +50 de rage.",
+      "desc": "Un assaut paré ou esquivé donne +50 de rage.",
       "fx": {
        "assaultAvoidRage": 50
       }
@@ -165,7 +165,7 @@
        {
         "id": "w_riposte",
         "name": "Riposte",
-        "desc": "Quand ta rapidité évite un assaut, le boss perd un cran.",
+        "desc": "Quand tu pares un assaut, le boss perd un cran.",
         "fx": {
          "riposte": 1
         }
@@ -1387,7 +1387,7 @@
        {
         "id": "o_step",
         "name": "Pas de l'ombre",
-        "desc": "Une bonne réponse en moins de 3 secondes au moment d'un assaut te le fait toujours esquiver.",
+        "desc": "Une fois par combat, un assaut que tu n'as pas paré est esquivé quand même.",
         "fx": {
          "shadowStep": 3
         }

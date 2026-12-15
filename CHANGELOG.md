@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.50.0 — La parade : l'assaut se voit venir
+*15 décembre 2026*
+
+- Nouveau système d'assaut : toutes les 3 questions (4 dans les donjons ordinaires), la question d'assaut est annoncée à l'avance (« ⚔️ Assaut dans 2 questions ») puis encadrée en rouge. Une bonne réponse pare l'assaut, une erreur le laisse frapper. La vitesse ne compte plus : on peut prendre le temps de réfléchir.
+- En échange, un assaut raté frappe plus fort (le double d'avant) : c'est la question à soigner. L'équilibre a été revérifié au simulateur (90 à 96 % de victoires en milieu de jeu à 85 % de bonnes réponses).
+- L'assaut ne tombe plus sur la même question que le métal en fusion, la carapace ou la bombe : jamais deux pièges à la fois.
+- Talents adaptés : Revanche (+50 de rage quand tu pares ou esquives un assaut), Riposte (parer un assaut fait perdre un cran au boss), Pas de l'ombre (une fois par combat, un assaut non paré est esquivé quand même). Les talents à chrono (Lames affûtées…) restent au choix du joueur.
+- Avant chaque boss et chaque élite : la règle de la parade expliquée avec les dégâts réels, et un volet « 🎒 Tes atouts » qui rappelle ton pouvoir de classe, ton bonus de spécialisation et tes talents de combat.
+- Venin paralysant (Tuten'kash) : il bloque toujours les réponses 3 secondes, sans autre effet.
+- Correction : le bandeau « Question en fusion » et celui de la bombe affichent maintenant les vrais dégâts (ils indiquaient la valeur de base).
+
 ## 0.49.0 — Ambiance sonore : Azeroth aux couleurs khmères
 *15 décembre 2026*
 

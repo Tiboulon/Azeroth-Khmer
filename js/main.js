@@ -1455,7 +1455,7 @@ function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n + hardN(c)} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], ELITE_TIER))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], ELITE_TIER)))}. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted">${e.n + hardN(c)} bonnes réponses pour l'abattre. Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], ELITE_TIER))} PV : avec tes ${maxHP(c)} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], ELITE_TIER)))}. ${assaultTxt(3, { tier: ELITE_TIER, K: dmgK(u.levels[1], ELITE_TIER) })}</p>${atoutsHTML(c)}${sg ? `<div class="mech elite"><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
@@ -1482,6 +1482,16 @@ window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
 // coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
 const ERR_DMG = 23;
+// Assaut raté : coup lourd (le joueur a eu le temps de le voir venir)
+const ASS_DMG = 28, assaultDmg = tier => tier > 1.2 ? ASS_DMG * 9 / 7 : ASS_DMG;
+const assaultTxt = (n, k) => `Toutes les ${n} questions, il prépare un <b>assaut</b>, annoncé en rouge : réponds juste pour le <b>parer</b>, sans te presser. Raté, il frappe fort (−${Math.round(assaultDmg(k.tier) * k.K)} PV).`;
+const NOFIGHT = new Set(['bossGold', 'dungeonGoldK', 'dungeonStone', 'extraLoot', 'mailK', 'restK', 'sellK', 'shardK', 'questRes', 'recruitHp', 'recruitStats', 'resDouble', 'slot', 'title', 'weaponDrop', 'xpDlg', 'xpReview', 'xpWrite', 'voidwalker', 'portal', 'grammarK']);
+// Rappel des atouts du joueur avant un combat : pouvoir de classe et talents de combat
+function atoutsHTML(c) {
+  const ab = abilityOf(c), tl = talentsOf(c).filter(t => !t.fx?.oc && Object.keys(t.fx || {}).some(k => !NOFIGHT.has(k) && !k.startsWith('bg'))), br = talentBranch(c);
+  const li = (n, d) => `<li><b>${esc(n)}</b> : ${esc(d)}</li>`;
+  return `<details class="atouts small"><summary>🎒 Tes atouts (${1 + tl.length + (br?.bonus ? 1 : 0)})</summary><ul>${li(ab.name, ab.desc)}${br?.bonus ? li(br.name, br.bonus.desc) : ''}${tl.map(t => li(t.name, t.desc)).join('')}</ul></details>`;
+}
 const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.round(ERR_DMG * K)));
 // Les ennemis s'adaptent aux talents : chaque point de talent gagné (dépensé ou non) et le choix d'une
 // spécialisation rendent leurs coups plus forts, et les boss et élites demandent quelques bonnes réponses de plus.
@@ -1510,7 +1520,7 @@ function startBoss(u, b) {
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
   themeOn(dungTheme(dungeonOf(c, u)));
   const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small">❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${H.hp} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)), H.hp))}. Toutes les 3 questions, il lance un assaut : réponds juste et vite, et il te manque.</p>${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
+  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small">❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p><p class="small muted">Chaque erreur coûte ${Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b)))} PV : avec tes ${H.hp} PV, tu tiens ${(h => h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur')(holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)), H.hp))}. ${assaultTxt(3, { tier: bossTier(c, u, b), K: dmgK(u.levels[1], bossTier(c, u, b)) })}</p>${atoutsHTML(c)}${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : ${esc(scaleDesc(b.mechanic.desc, dmgK(u.levels[1], bossTier(c, u, b))))}</div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
@@ -1538,10 +1548,13 @@ function runSession(cfg) {
   const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [2, 5] : [];
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
   const K = combat ? dmgK(cfg.lvl, cfg.tier) : 1, sc = n => Math.round(n * K);
+  const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
+    // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
+    atk: (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0,
     q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     seen: new Set(), skipAudio: 0, rage: combat ? TL.rage : 0, energy: combat ? TL.energy : 0, charges: (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), shield: combat && !!TL.shieldStart,
@@ -1609,7 +1622,7 @@ function runSession(cfg) {
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
-      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(scaleDesc(M.desc, K))}<b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const ev = cfg.tier > 1 ? 3 : 4, left = ev - ((R.atk || 0) % ev); return `<div class="assault small">⚔️ Assaut dans ${left} question${left > 1 ? 's' : ''}${R.fast ?? true ? ' · <span class="ok">juste et rapide : il te manquera</span>' : ' · <span class="ko">trop lent ou une erreur : il frappera</span>'}</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : ${esc(scaleDesc(M.desc, K))}<b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>` : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   const show = () => {
@@ -1622,7 +1635,7 @@ function runSession(cfg) {
       const j = R.q.findIndex((x, n) => n > R.i && !['d', 't'].includes(x.t));
       if (j > 0) [R.q[R.i], R.q[j]] = [R.q[j], R.q[R.i]];
     }
-    const it = R.q[R.i]; window.__azkItem = it;
+    const it = R.q[R.i]; window.__azkItem = it; window.__azkAnswer = ok => answer(ok, {});
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
@@ -1642,12 +1655,16 @@ function runSession(cfg) {
     $('[data-telim]')?.addEventListener('click', tElim);
     $$('[data-tb]').forEach(b => b.onclick = () => tbUse(b.dataset.tb));
     const ex = $('#ex');
-    if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${M.dmg} PV</div>`); }
-    if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${M.bomb.dmg} PV si tu te trompes</div>`); }
+    if (assNow()) {
+      ex.classList.add('assaultq'); sfx('tap');
+      if (!c.tut?.parry) { c.tut = c.tut || {}; c.tut.parry = true; saveLocal(); later(() => toast('⚔️ Nouveau : la parade. Le cadre rouge annonce l\'assaut du boss : une bonne réponse le pare, une erreur le laisse frapper fort. La vitesse ne compte pas.'), 400); }
+    }
+    if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${sc(M.dmg)} PV</div>`); }
+    if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${sc(M.bomb.dmg)} PV si tu te trompes</div>`); }
     if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 Carapace</b><span>Ta bonne réponse rebondira sans la blesser… mais une erreur te coûte quand même.</span></div>`);
     const choices = !['d', 't'].includes(it.t);
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
-    if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s, et trop lent pour esquiver l'assaut</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
+    if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after + tAdd(it) + (TL.mechTime || 0); later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
     if (mid === 'shrink' && R.small === R.i) { ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>'); }
@@ -1925,28 +1942,28 @@ function runSession(cfg) {
   function answer(ok, info) {
     stopAll();
     if (R.dead) return;
-    $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged');
+    $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged', 'assaultq');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
     if (R.cast) { R.cast = false; if (ok && !info.silent) R.countered = true; else { $('.castbox')?.classList.add('landed'); sigLand(true); } }
-    // Assaut du boss : toutes les `ev` questions il frappe, sauf si tu as répondu juste ET vite à chacune
+    // Assaut du boss : toutes les `ev` questions, la question est annoncée en rouge. Juste = assaut paré, faux = il frappe.
+    // La vitesse n'entre jamais en jeu : on prend le temps de réfléchir.
     if (combat && cfg.lvl && !info.silent) {
-      const lim = (['t', 'd', 'o', 'w'].includes(it.t) ? 18 : it.t === 'l' || it.t === 'dlg' ? 12 : 8) + tAdd(it);
-      R.fast = (R.fast ?? true) && ok && (Date.now() - R.qt) / 1000 <= lim && R.paraQ !== R.i;   // paralysé : jamais assez rapide
       R.atk = (R.atk || 0) + 1;
-      const ev = cfg.tier > 1 ? 3 : 4;
-      if (R.atk % ev === 0) {
-        const step = TL.shadowStep && ok && (Date.now() - R.qt) / 1000 < TL.shadowStep;
-        const avoided = (fast) => { if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); if (fast && TL.riposte && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Riposte −1'), 500); } };
+      if (R.atk % assEv === 0) {
         if (R.skipAssault) { R.skipAssault = false; later(() => floatText('💫 Encore sonné : pas d\'assaut'), 260); }
         else if (R.noAss > 0) later(() => floatText('☄️ Gelé : pas d\'assaut'), 260);
-        else if (R.fast || step) { R.warcry = false; avoided(true); later(() => floatText(R.fast ? '⚡ Trop rapide : l\'assaut te manque' : '👤 Pas de l\'ombre : assaut esquivé'), 260); }
+        else if (ok) {
+          R.warcry = false; sfx('shield'); later(() => floatText('🛡️ Assaut paré !'), 260);
+          if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage);
+          if (TL.riposte && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Riposte −1'), 600); }
+        }
+        else if (TL.shadowStep && !R.stepUsed) { R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); later(() => floatText('👤 Pas de l\'ombre : assaut esquivé'), 260); }
         else if (R.iceB > 0) { R.iceB--; later(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
-        else { const n = cfg.tier > 1.2 ? 18 : 14, hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`⚔️ Assaut${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
+        else { const n = assaultDmg(cfg.tier), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`⚔️ Assaut${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
           if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
           if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText('🧊 Armure de givre : le boss est gelé'), 600); } }
-        R.fast = true;
       }
     }
     if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); later(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
