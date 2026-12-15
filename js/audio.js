@@ -6,9 +6,11 @@
 
 let ctx = null, bus = null;
 // Réglages natifs : la musique est jouée un peu en dessous du curseur ; les ambiances de fond sont coupées pour l'instant
-// (gardées pour plus tard : passer AMB_ON à true les rallume, curseur compris)
+// (gardées pour plus tard : passer AMB_ON à true les rallume partout, curseur compris)
 export const AMB_ON = false;
 const MUSIC_K = .7;
+// Ambiances coupées… sauf là où elles sont seules (leçons, examen) : elles y restent, en sourdine
+const AMB_SOLO = .6;
 const SET = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
 const ST = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
 
@@ -40,7 +42,7 @@ function applyGains(ramp = .4) {
   if (!ctx || !bus) return;
   const t = ctx.currentTime, duck = ST.voice ? .22 : 1;
   const m = SET.mode === 'off' || ST.listen ? 0 : SET.music * MUSIC_K * duck, sc = SCENES[ST.scene] || {};
-  const a = SET.amb * (ST.voice ? .35 : 1) * (ST.listen ? .5 : 1) * (sc.aK || 1);
+  const a = SET.amb * (AMB_ON ? 1 : AMB_SOLO) * (ST.voice ? .35 : 1) * (ST.listen ? .5 : 1) * (sc.aK || 1);
   [[bus.music, m], [bus.amb, a], [bus.sfx, SET.sfx]].forEach(([n, v]) => { n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(v, t, Math.max(.01, ramp / 3)); });
 }
 // La voix khmère (élément <audio> de core.js) : la musique s'efface pendant qu'elle parle
@@ -69,7 +71,7 @@ export function setScene(name, force = false) {
   const prev = ST.scene; ST.scene = name;
   if (!audioCtx() || ctx.state === 'suspended' && !force) return;
   const sc = SCENES[name] || SCENES.quiet, was = SCENES[prev] || {};
-  if (force || sc.a !== was.a || !ST.amb) { ST.amb?.stop(2); ST.amb = sc.a && AMB_ON ? play(sc.a, bus.amb, { fade: 2.5 }) : null; }
+  if (force || sc.a !== was.a || !ST.amb) { ST.amb?.stop(2); ST.amb = sc.a && (AMB_ON || !sc.m) ? play(sc.a, bus.amb, { fade: 2.5 }) : null; }
   // en pause « moments » sur ce même morceau : on respecte le silence
   const keep = !force && ((ST.music && ST.music.name === sc.m) || (ST.resting && ST.resting === sc.m && !sc.fight && SET.mode === 'moments'));
   if (!keep) {

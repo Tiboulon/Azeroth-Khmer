@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.50.2 — Son : un fond discret pendant les leçons et l'examen
+*15 décembre 2026*
+
+- Les ambiances reviennent là où elles jouaient seules, sans musique : la forêt pendant les leçons, le ressac pendant l'examen. Elles restent faibles (environ 40 % plus bas qu'avant) et baissent encore quand la voix khmère parle ou pendant un exercice d'écoute. Partout ailleurs, elles restent coupées.
+
 ## 0.50.1 — Son : musique plus discrète, ambiances en pause
 *15 décembre 2026*
 
