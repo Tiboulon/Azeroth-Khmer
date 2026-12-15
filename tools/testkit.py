@@ -67,7 +67,7 @@ GOD = """async ([spec, fork, upto]) => {
   const L = Math.max(...units.map(u => u.levels[1])); let xp = 0; for (let l = 1; l < L; l++) xp += G.xpToNext(l); c.xp = xp;
   S.CHAPTERS.forEach(ch => S.lessonsOf(ch.id).forEach(l => c.script[l.id] = 3));
   D.bastion.buildings.forEach(b => c.bastion[b.id] = b.levels.length);
-  c.mats = { wood: 999, stone: 999, iron: 999, scroll: 999 }; c.copper = 99999;
+  c.mats = { wood: 999, stone: 999, iron: 999, scroll: 999 }; c.copper = 99999; c.profSeen = true;
   c.bag = { ...c.bag, potion: 5, elixir: 3, whet: 3 };
   c.pvp = { ...c.pvp, tokens: 3, honor: 99999 }; D.pvp.bgs.forEach(b => c.pvp.wins[b.id] = c.pvp.wins[b.id] || 1);
   if (!c.recruits?.length) { c.recruits = []; for (let i = 0; i < 4; i++) c.recruits.push(G.rollCandidate(c)); c.party = c.recruits.slice(0, 2).map(r => r.id); }

@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.56.0 — Pêche du soir illimitée, séries, appâts et défis de Nat
+*15 décembre 2026*
+
+- Les 5 lancers du matin gardent le tirage complet : Perche, Lutjan, brillants à 4 %, filet de sécurité et concours du dimanche.
+- Une fois les lancers du matin finis, la pêche du soir s'ouvre, en eau trouble et sans limite. L'étang passe au crépuscule, les poissons sont communs ou peu communs, le rare tombe à 1 %, et il n'y a ni épique ni légendaire. Les brillants y sont à 1 %, et seuls les lancers du matin comptent pour le filet de sécurité.
+- Série : chaque bonne prise d'affilée fait grimper le compteur. À 5 de suite, c'est la frénésie : le lancer suivant a bien plus de chances de sortir un beau poisson. Un murloc remet la série à zéro.
+- Appâts : ils augmentent les chances de rare sur un lancer. Les défis en rapportent, et Nat en vend (60 pc).
+- Défis de Nat Pagle : 3 par jour, par exemple 3 poissons-chats, une série de 6, un poisson de plus de 50 cm ou un mot raté à ferrer. Chacun rapporte des pièces, un appât et des points de Pêche.
+- Bonus révision : un mot ou une phrase de tes erreurs, bien ferré au ponton, compte comme une bonne réponse. Il peut ainsi sortir de tes erreurs, ce qui rapporte aussi au Secourisme.
+- Pour garder l'équilibre : au-delà de 15 prises dans la journée, chaque prise ne rapporte plus que la moitié des points de Pêche. Nat rachète les poissons communs en trop (au-delà de 3 de chaque) pour 3 pc pièce.
+
 ## 0.55.4 — Plats : 4 séances, et un rappel à l'entrée des donjons
 *15 décembre 2026*
 

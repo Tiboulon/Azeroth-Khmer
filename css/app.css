@@ -683,3 +683,4 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 @keyframes plop{40%{transform:scale(1.15) translateY(-4px)}}
 .pantry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.pantry .btn.ok{border-color:#5bd36b;color:#8fd39a}.pantry .btn.ko{border-color:#ff5a46;color:#ff8a7a}
 body.smoky .hud .name::after{content:" 💨";animation:asspulse 1.5s infinite}
+.pond.dusk{background:radial-gradient(ellipse at 50% 120%,#7a3a5a,#3a1f48 55%,#140c22);border-color:#7a4a85}.pond.dusk .ripple{opacity:.5}
