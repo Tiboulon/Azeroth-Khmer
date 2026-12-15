@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.53.1", "date": "2026-12-15", "title": "Vente réparée, haut de l'écran net",
+    "items": [
+      "Correction : la vente au marchand affichait « NaN pc » et ne marchait pas. Il manquait une valeur par défaut pour le bonus du talent Receleur. Une bourse abîmée par une vente ratée est remise d'aplomb au chargement.",
+      "iPhone : iOS floute une bande sous la barre d'état, plus large que la barre elle-même, ce qui brouillait la croix, le nom du boss et sa barre de vie. Dans l'appli installée sur l'écran d'accueil, le bandeau du haut laisse maintenant cette bande vide : tout ce qui compte commence en dessous, net. Les messages éphémères descendent d'autant."
+    ]
+  },
+  {
     "v": "0.53.0", "date": "2026-12-15", "title": "Compréhension orale : toutes les questions sur une page",
     "items": [
       "Les questions d'une conversation sont maintenant toutes sur la même page, avec leurs réponses, lisibles avant l'écoute. L'écoute ne démarre plus toute seule : on la lance quand on est prêt.",

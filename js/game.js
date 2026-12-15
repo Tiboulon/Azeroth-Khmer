@@ -55,6 +55,7 @@ export const me = () => S.chars.find(c => c.id === S.cur) || null;
 // la nouvelle compte par leçon. Un chapitre validé valide toutes ses leçons.
 export function migrate(c) {
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
+  if (c && !Number.isFinite(c.copper)) c.copper = 0;   // réparation : une vente à prix « NaN » (v0.53.0 et avant) rendait la bourse illisible
   if (!c || !c.script || !D.script?.lessons) return c;
   for (const [ch, lessons] of Object.entries(D.script.lessons)) {
     const st = c.script[ch];
@@ -557,7 +558,7 @@ export function talentsCheck(c) {
 }
 export const respecCost = c => levelOf(c.xp).level * 20;
 export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
-const TFX0 = { restK: 0, mailK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 export function talentFx(c) {
   const o = { ...TFX0 };
   const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else if (v && typeof v === 'object') o[k] = { ...(o[k] || {}), ...v }; else o[k] = v; });
@@ -576,9 +577,9 @@ export function abilityOf(c) {
 }
 
 // Vente au marchand : un quart de la valeur de l'objet (niveau et rareté), +50 % avec Receleur
-export const sellPrice = (c, k) => { const it = item(k); if (!it) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + talentFx(c).sellK))); };
+export const sellPrice = (c, k) => { const it = item(k); if (!it) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + (talentFx(c).sellK || 0)))); };
 export const itemWorn = (c, k) => Object.values(c.eq).includes(k) || (c.recruits || []).some(r => Object.values(r.eq || {}).includes(k));
-export function sellItem(c, k) { if (itemWorn(c, k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); c.inv.splice(i, 1); c.copper += p; return p; }
+export function sellItem(c, k) { if (itemWorn(c, k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
 
 // Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
 export const combatTalentPts = c => talentsOf(c).filter(t => !t.oc).length;

@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.53.1 — Vente réparée, haut de l'écran net
+*15 décembre 2026*
+
+- Correction : la vente au marchand affichait « NaN pc » et ne marchait pas. Il manquait une valeur par défaut pour le bonus du talent Receleur. Une bourse abîmée par une vente ratée est remise d'aplomb au chargement.
+- iPhone : iOS floute une bande sous la barre d'état, plus large que la barre elle-même, ce qui brouillait la croix, le nom du boss et sa barre de vie. Dans l'appli installée sur l'écran d'accueil, le bandeau du haut laisse maintenant cette bande vide : tout ce qui compte commence en dessous, net. Les messages éphémères descendent d'autant.
+
 ## 0.53.0 — Compréhension orale : toutes les questions sur une page
 *15 décembre 2026*
 
