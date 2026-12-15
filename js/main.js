@@ -861,7 +861,7 @@ function innExtraHTML(c, L) {
 function libExtraHTML(c, L) {
   let h = '';
   if (L >= 2) { const d = dailyOf(c); h += `<div class="panel"><h3>${icon('lexicon', { frame: false, size: 22 })} Mots du jour</h3><p class="small">Dix mots du lexique, tirés en priorité de ceux que tu rates.</p>${d.words ? '<p class="small muted">Fait aujourd\'hui. Reviens demain.</p>' : '<button class="btn block" data-words>Revoir les mots du jour</button>'}</div>`; }
-  if (L >= 3) h += `<div class="panel small muted">Recettes, plans et patrons exotiques du jour : ils arriveront avec les métiers.</div>`;
+  if (L >= 3) h += `<div class="panel small"><b style="color:#c9a0ff">✨ Traités de métier</b> : +5 % d'Inspiration dans tous les métiers (chance de critique : un plat, un poisson ou un bandage en plus). <span class="muted">Recettes, plans et patrons exotiques du jour arriveront avec les métiers principaux.</span></div>`;
   return h;
 }
 // Mots du jour (Bibliothèque niv. 2) : dix mots des unités ouvertes, d'abord ceux qu'on trouve dans les questions ratées

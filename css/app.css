@@ -718,3 +718,5 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .stove .hint{margin:6px 0 0}.stove .shelf{margin:8px 0 0}
 .recipe .rsay{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#2a1e1022;color:#7a5a30;display:inline-flex;align-items:center;justify-content:center;align-self:center}.recipe .rsay.talk{animation:plop .35s;background:#ffb03a55}
 .pond.night{background:radial-gradient(ellipse at 50% 120%,#1a2a4a,#0c1428 55%,#05080f);border-color:#2a3a5a}.pond.night .ripple{opacity:.2}
+.inspi{margin:6px 0}.inspi .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.inspi .tool{font-size:.75rem;padding:3px 8px;border-radius:10px;border:1px solid #ffffff22;color:var(--muted)}.inspi .tool.on{border-color:#c9a0ff88;color:#e4d2ff;background:#c9a0ff14}.inspi .tool i{display:block;font-style:normal;font-size:.68rem;opacity:.8}
+.dban .inspi .tools{flex-direction:row!important;align-items:flex-start}.dban .inspi .tool{width:auto}

@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.60.0 — Inspiration : la statistique de métier
+*16 décembre 2026*
+
+- Nouvelle statistique ✨ Inspiration : une chance de critique de métier. Cuisine : un 2e plat identique et +1 point (vendu si le garde-manger est plein). Pêche : un 2e poisson de la même espèce. Secourisme : 2 bandages au lieu d'un.
+- Les outils de métier s'activent dès qu'on les obtient, sans emplacement d'équipement ni changement de tenue. Ils sont affichés dans l'en-tête de chaque métier, avec le moyen d'obtenir ceux qui manquent.
+- Sources : Tablier de cuisinier +5 %, Toque de chef +10 %, Canne à pêche solide +5 %, Chapeau de Nat Pagle +5 %, Trousse de médecin (Secourisme 75) +5 %, Bibliothèque niv. 3 « Traités de métier » +5 % pour tous les métiers. Plafond : 25 %. Les talents d'héritage viendront compléter.
+- Bibliothèque niv. 3 : son bonus était encore vide, il donne maintenant les Traités de métier.
+
 ## 0.59.2 — Cuisine : +3 points la première fois qu'on réussit une recette
 *16 décembre 2026*
 

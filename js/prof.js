@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, hasAudio, translit } from './core.js';
-import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP } from './game.js';
+import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel } from './game.js';
 import { icon } from './icons.js';
 
 let UI = {};   // fourni par main.js : hudHTML, tabsHTML, hub, review, wireTabs
@@ -47,7 +47,19 @@ export function wireProf(c) {
   $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: cookingView })[b.dataset.prof](me()));
 }
 const masterHTML = (k, c) => { const x = P().profs[k], [n, w] = x.master[fac(c)]; return `<div class="master"><b>${esc(n)}</b> <span class="small muted">· ${esc(w)}</span><div class="small"><i>${esc(x.masterLine[fac(c)])}</i></div></div>`; };
-const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<p class="small muted">${esc(x.how)}</p>${masterHTML(k, c)}</div>`; };
+// Inspiration : chance de critique de métier. Les outils s'activent dès qu'on les obtient (pas d'équipement à changer).
+const INSPI_CAP = 25;
+function inspiSrc(c, k) {
+  const P_ = profOf(c), lib = bLevel(c, 'library') >= 3;
+  const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre']],
+    fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche']],
+    firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
+  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3']];
+}
+export const inspi = (c, k) => Math.min(INSPI_CAP, inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
+const inspiRoll = (c, k) => Math.random() * 100 < inspi(c, k);
+const inspiHTML = (k, c) => `<div class="inspi"><span class="small"><b style="color:#c9a0ff">✨ Inspiration ${inspi(c, k)} %</b> <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
+const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<p class="small muted">${esc(x.how)}</p>${inspiHTML(k, c)}${masterHTML(k, c)}</div>`; };
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
 const money = n => n >= 100 ? `${Math.floor(n / 100)} pa${n % 100 ? ' ' + n % 100 + ' pc' : ''}` : `${n} pc`;
 const tierMsg = (k, r) => r.tier ? ` · <b style="color:var(--gold)">Nouveau palier : ${r.tier} !</b>${r.sk >= 150 ? ` Titre « ${P().profs[k].title.replace(/^, /, '')} » débloqué.` : ''}` : '';
@@ -67,7 +79,7 @@ function firstAidView(c) {
   wireBack();
   $('[data-rev]')?.addEventListener('click', () => UI.review());
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); firstAidView(c); });
-  $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('build'); toast(`🩹 ${esc(x.name)} fabriqué`); firstAidView(c); });
+  $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'); c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); toast(crit ? `✨ Inspiration ! 2 × ${esc(x.name)}` : `🩹 ${esc(x.name)} fabriqué`); firstAidView(c); });
 }
 // Révision : points de Secourisme pour les erreurs soignées
 export function firstAidReview(c, healed) {
@@ -313,7 +325,8 @@ async function landFish(c, fish, target, evening, perfect) {
   const rnd = ([a, b]) => a + Math.random() * (b - a), cm = Math.round(rnd(fish.cm)), kg = Math.round(rnd(fish.kg) * 100) / 100;
   const rec = cm > j.cm; if (rec) { j.cm = cm; j.kg = kg; }
   if (shiny) j.shiny = true;
-  c.bag['fish_' + fish.id] = (c.bag['fish_' + fish.id] || 0) + 1;
+  const twin = inspiRoll(c, 'fishing');
+  c.bag['fish_' + fish.id] = (c.bag['fish_' + fish.id] || 0) + (twin ? 2 : 1);
   f.catches = (f.catches || 0) + 1;
   // points : moitié moins au-delà de 15 prises dans la journée
   // points : rien le soir (seuls les défis de Nat en donnent), moitié moins au-delà de 15 prises
@@ -322,6 +335,7 @@ async function landFish(c, fish, target, evening, perfect) {
   f.streak = (f.streak || 0) + 1; const frenzy = f.streak % 5 === 0; if (frenzy) f.frenzy = true;
   const extra = [];
   if (frenzy) extra.push(`<p style="color:#ffd24a">🔥 <b>Frénésie !</b> ${f.streak} prises d'affilée : le prochain lancer a bien plus de chances de sortir un beau poisson.</p>`);
+  if (twin) extra.push(`<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième ${esc(fish.name.toLowerCase())} mord à l'hameçon.</p>`);
   extra.push(...reviewBonus(c, target));
   if (perfect) { const p2 = evening ? { gain: 0 } : skillUp(c, 'fishing', 2); extra.push(`<p style="color:#7fe08a">🎯 <b>Ferrage parfait !</b> L'aiguille n'a jamais quitté la zone${p2.gain ? ` (Pêche +${p2.gain})` : ''}.</p>`); }
   if (fish.id === 'perche') {
@@ -477,13 +491,14 @@ function stove(c, d) {
 }
 async function finishCook(c, d, ok, errs) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
-  const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, gain = ok ? (fresh ? 4 : 1) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // 1 point, +3 la première fois qu'on réussit une recette
+  const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gain = ok ? (fresh ? 4 : 1) + (crit ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // 1 point, +3 la première fois qu'on réussit une recette
   let star = false, msg = '';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
+    if (crit) { if (pantryN(c) < PANTRY_MAX) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
     const b = ck.book[d.id] = ck.book[d.id] || { n: 0, star: false }; b.n++;
     if (!errs && !b.star) { b.star = true; star = true; }
-    msg = bookRewards(c).join('');
+    msg += bookRewards(c).join('');
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
