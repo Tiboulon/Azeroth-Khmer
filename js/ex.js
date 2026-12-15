@@ -112,7 +112,71 @@ export function docHTML(d, ctx) {
 }
 const docTitle = it => it.docTitle ? `<div class="doctitle">${esc(it.docTitle)}</div>` : '';
 
+// Compréhension orale : toutes les questions d'une même conversation sur une seule page.
+// On lit d'abord les questions, on lance l'écoute soi-même (bouton qui reste en haut), on répond à tout, puis « Valider ».
+// Chaque question reste un exercice à part pour la séance (étoiles, coups au boss) : les réponses des suivantes sont
+// gardées ici, et chacune est corrigée à son tour sur la même page.
+const CV_PENDING = new Map();
+function cvRender(el, it, ctx, api, head) {
+  const same = x => x && x.t === 'cv' && (x.lines === it.lines || x.title === it.title);
+  const up = ctx.peek ? ctx.peek() : [it];
+  const pend = CV_PENDING.get(it);
+  // le groupe : la question en cours et les suivantes de la même conversation (celles déjà répondues en attente de correction aussi)
+  const grp = [];
+  for (const x of up) { if (!same(x)) break; grp.push(x); }
+  if (!grp.length) grp.push(it);
+  const prev = pend ? pend.before : [];
+  const all = [...prev, ...grp];
+  const missing = it.lines.some(l => !hasAudio(l.km));
+  const optsOf = x => (x._cvOpts = x._cvOpts || shuffle(x.opts));
+  const qHTML = (x, k) => `<div class="cvq ${x === it ? 'cur' : ''}" data-cvq="${k}"><p class="prompt"><span class="cvn">${k + 1}.</span> ${esc(x.q)}</p><div class="opts">${optsOf(x).map(o => `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx, x, true)}</button>`).join('')}</div></div>`;
+  el.innerHTML = `<div class="ex">${head}<div class="small muted">${esc(it.title || '')}</div>
+    <div class="cvbar"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button><button class="btn ghost small" data-cvslow>🐢</button></div>
+    ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. Tu peux réécouter autant que tu veux, et faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.`}</p>`}
+    <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div>
+    <div class="cvqs">${all.map(qHTML).join('')}</div>
+    ${pend ? '' : `<button class="btn block" data-cvok disabled>${all.length > 1 ? 'Valider mes réponses' : 'Valider'}</button>`}</div>`;
+  const play = slow => speakSeq(it.lines.map(l => [l.km, l.v]), k => $$('[data-cvl]', el).forEach((x, n) => x.classList.toggle('on', n === k)), { slow });
+  $('[data-cvplay]', el).onclick = () => play();
+  $('[data-cvslow]', el).onclick = () => play(true);
+  const blocks = $$('[data-cvq]', el), chosen = all.map(x => CV_PENDING.get(x)?.v ?? null);
+  const mark = (k, v) => { const x = all[k]; $$('.opt', blocks[k]).forEach(b => { b.disabled = true; b.classList.remove('sel'); if (b.dataset.v === x.a) b.classList.add('ok'); else if (b.dataset.v === v) b.classList.add('ko'); }); };
+  const kCur = all.indexOf(it);
+  if (pend) {
+    // correction de la question suivante, avec la réponse déjà choisie sur la page
+    CV_PENDING.delete(it);
+    prev.forEach((x, k) => mark(k, x._cvV));
+    blocks.forEach((b, k) => { if (k > kCur) { const v = chosen[k]; $$('.opt', b).forEach(o => { o.disabled = true; o.classList.toggle('sel', o.dataset.v === v); }); } });
+    it._cvV = pend.v; mark(kCur, pend.v);
+    blocks[kCur].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    setTimeout(() => ctx.done(pend.v === it.a, { answer: it.a }), 350);
+    return;
+  }
+  blocks.forEach((b, k) => $$('.opt', b).forEach(o => o.addEventListener('click', () => {
+    if (o.disabled) return;
+    chosen[k] = o.dataset.v; $$('.opt', b).forEach(x => x.classList.toggle('sel', x === o));
+    $('[data-cvok]', el).disabled = chosen.some(v => v == null);
+  })));
+  $('[data-cvok]', el).onclick = () => {
+    if (chosen.some(v => v == null)) return;
+    $('[data-cvok]', el).remove();
+    // les questions suivantes attendent leur tour, avec leur réponse
+    all.forEach((x, k) => { if (k > kCur) CV_PENDING.set(x, { v: chosen[k], before: all.slice(0, k) }); });
+    it._cvV = chosen[kCur]; mark(kCur, chosen[kCur]);
+    blocks.forEach((b, k) => { if (k > kCur) $$('.opt', b).forEach(o => o.disabled = true); });
+    ctx.done(chosen[kCur] === it.a, { answer: it.a });
+  };
+  api.elim = n => {
+    const box = blocks[kCur], wrong = shuffle($$('.opt:not(.gone)', box).filter(x => x.dataset.v !== it.a && !x.disabled));
+    const k2 = Math.min(n, wrong.length - 1);
+    if (k2 <= 0) return false;
+    wrong.slice(0, k2).forEach(x => x.classList.add('gone'));
+    return true;
+  };
+}
+
 const renderers = {
+  cv: cvRender,
   // Choix multiples : c, g, l, num, dlg
   c(el, it, ctx, api, head) {
     let top = '';
@@ -313,7 +377,7 @@ const renderers = {
     chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
   }
 };
-['g', 'l', 'num', 'dlg', 'r', 'cv'].forEach(k => renderers[k] = renderers.c);
+['g', 'l', 'num', 'dlg', 'r'].forEach(k => renderers[k] = renderers.c);
 
 /* ---------- Fiches de grammaire (data/grammar.json) ---------- */
 const KM_RUN = /[◌ក-៿​]+/g;

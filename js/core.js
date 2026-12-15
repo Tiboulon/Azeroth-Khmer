@@ -114,13 +114,13 @@ function newPlayer() {
   player.addEventListener('play', () => { player.volume = voiceVolume(); voiceState(true); });
   ['ended', 'pause', 'error'].forEach(e => player.addEventListener(e, () => voiceState(false)));
 }
-export function speakSeq(list, onStep) {
+export function speakSeq(list, onStep, { slow = false } = {}) {
   const tok = ++seqTok; let i = 0;
   const next = () => {
     if (tok !== seqTok) { onStep?.(-1); return; }
     if (i >= list.length) { onStep?.(-1); return; }
     const k = i++; onStep?.(k);
-    const e = list[k], ok = Array.isArray(e) ? say1(e[0], { voice: e[1] || 'f' }) : say1(e);   // [texte, voix] pour une conversation
+    const e = list[k], ok = Array.isArray(e) ? say1(e[0], { voice: e[1] || 'f', slow }) : say1(e, { slow });   // [texte, voix] pour une conversation
     let fired = false;
     const go = () => { if (fired) return; fired = true; player?.removeEventListener('ended', go); setTimeout(next, 380); };
     if (ok && player && !player.paused) player.addEventListener('ended', go);

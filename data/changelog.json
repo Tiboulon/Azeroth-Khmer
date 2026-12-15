@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.53.0", "date": "2026-12-15", "title": "Compréhension orale : toutes les questions sur une page",
+    "items": [
+      "Les questions d'une conversation sont maintenant toutes sur la même page, avec leurs réponses, lisibles avant l'écoute. L'écoute ne démarre plus toute seule : on la lance quand on est prêt.",
+      "Le bouton « Écouter la conversation » (et 🐢 pour l'écoute lente) reste épinglé en haut : on peut faire défiler les questions pendant l'écoute et réécouter autant qu'on veut.",
+      "On choisit une réponse pour chaque question, puis « Valider mes réponses ». Chaque réponse est ensuite corrigée à son tour sur la même page. Chaque question compte toujours pour elle-même (étoiles, coups portés au boss, assauts).",
+      "Pareil à l'examen A1 (épreuve d'écoute) : les questions de chaque document sont sur une page, et aucun enregistrement ne part tout seul.",
+      "Une question de compréhension orale posée seule (par un boss, par exemple) s'affiche aussi avant l'écoute, qu'on lance soi-même."
+    ]
+  },
+  {
     "v": "0.52.2", "date": "2026-12-15", "title": "Voix : plus de « audio pas encore généré » par erreur",
     "items": [
       "Correction : si la liste des voix n'arrivait pas au démarrage (réseau qui flanche, mise à jour en cours), toutes les phrases affichaient « Audio pas encore généré » jusqu'au redémarrage de l'appli. Maintenant l'appli fait trois essais au démarrage, puis réessaie seule toutes les 20 secondes : les voix reviennent sans rien faire.",

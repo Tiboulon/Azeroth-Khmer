@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.53.0 — Compréhension orale : toutes les questions sur une page
+*15 décembre 2026*
+
+- Les questions d'une conversation sont maintenant toutes sur la même page, avec leurs réponses, lisibles avant l'écoute. L'écoute ne démarre plus toute seule : on la lance quand on est prêt.
+- Le bouton « Écouter la conversation » (et 🐢 pour l'écoute lente) reste épinglé en haut : on peut faire défiler les questions pendant l'écoute et réécouter autant qu'on veut.
+- On choisit une réponse pour chaque question, puis « Valider mes réponses ». Chaque réponse est ensuite corrigée à son tour sur la même page. Chaque question compte toujours pour elle-même (étoiles, coups portés au boss, assauts).
+- Pareil à l'examen A1 (épreuve d'écoute) : les questions de chaque document sont sur une page, et aucun enregistrement ne part tout seul.
+- Une question de compréhension orale posée seule (par un boss, par exemple) s'affiche aussi avant l'écoute, qu'on lance soi-même.
+
 ## 0.52.2 — Voix : plus de « audio pas encore généré » par erreur
 *15 décembre 2026*
 

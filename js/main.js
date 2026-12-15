@@ -1672,7 +1672,7 @@ function runSession(cfg) {
     R.flag = mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
     R.qt = Date.now();
-    R.api = renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
+    R.api = renderItem($('#ex'), it, { ...fctx, peek: () => R.q.slice(R.i), done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
     $('[data-quit]').onclick = quit;
     $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow }));
     $('[data-ab]')?.addEventListener('click', useAbility);
@@ -2239,8 +2239,9 @@ const examAudioMissing = () => examSays().filter(([s, v]) => !hasAudio(s, v)).le
 function examItems(c, sj) {
   const E = D.exam, S = E.sujets[sj];
   const co = S.co.flatMap(d => d.multi
-    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
-    : d.qs.map((q, i) => ({ t: 'l', say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts, noAuto: i > 0, docTitle: `${d.title} · question ${i + 1}/${d.qs.length}` })));
+    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, noAuto: true, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
+    // un document, plusieurs questions : toutes sur une page, lues avant l'écoute (comme la compréhension orale des leçons)
+    : (() => { const lines = [{ who: '', km: d.say, v: d.v }]; return d.qs.map(q => ({ t: 'cv', title: d.title, lines, say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts })); })());
   const ce = S.ce.flatMap((d, n) => d.qs.map((q, i) => ({ t: 'r', doc: d.doc, q: q.q, opts: q.opts, a: q.a, pts: q.pts, docTitle: `Document ${n + 1} · ${d.doc.label} · question ${i + 1}/${d.qs.length}` })));
   const pe = S.pe.map(it => ({ ...it }));
   const pool = shuffle(E.sl.map(x => ({ ...x })));
@@ -2301,7 +2302,7 @@ function examRoom(c, room, ri, list) {
       app.innerHTML = hud(it) + '<div id="ex"></div><div style="height:140px"></div>';
       scrollTo(0, 0);
       $('[data-quit]').onclick = quit;
-      renderItem($('#ex'), it, { ...fctx, done: (ok, info) => answer(it, ok, info) });
+      renderItem($('#ex'), it, { ...fctx, peek: () => list.slice(R.i), done: (ok, info) => answer(it, ok, info) });
       if (!R.timed) return;
       const ex = $('#ex'), sec = secOf(it);
       const fail = info => { if (R.answered) return; $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(it, false, info); };
