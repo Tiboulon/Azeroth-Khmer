@@ -466,7 +466,9 @@ body.hit::after{animation:hitflash .45s ease-out}
 .camok{color:#ffd24a;font-weight:700}
 
 /* Capacités A1-10 : rapetissement, sables mouvants, gel, aveuglement */
-#ex.shrunk .ex{transform:scale(.72);transform-origin:top center;transition:transform .3s}
+#ex.shrunk .ex{transform:scale(.5);transform-origin:top center;transition:transform .3s}
+#ex.shrunk .opts{counter-reset:opt}#ex.shrunk .opts .opt::before{counter-increment:opt;content:counter(opt) '. ';color:var(--gold);font-weight:800}
+.shrinkpad{position:sticky;bottom:calc(84px + var(--safe-b));display:flex;gap:10px;justify-content:center;margin-top:12px;z-index:4}.shrinkpad .btn{min-width:72px;font-size:1.4rem;padding:12px 0}
 #ex .opts .sunk{opacity:.12;pointer-events:none;filter:blur(2px) sepia(1);transform:scale(.96);transition:all .5s}
 .iceov{background:linear-gradient(135deg,#bfe8ffcc,#6fb8e0cc 50%,#dff4ffcc);color:#0b2a3a;text-shadow:0 1px 0 #fff8}
 #ex.veiled .opts .opt,#ex.veiled .pairs .opt,#ex.veiled [data-bank] .tile{color:transparent!important;text-shadow:0 0 12px #ff8a3a;transition:color .4s}
@@ -616,3 +618,22 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 /* iOS 26 (appli sur l'écran d'accueil) floute une bande sous la barre d'état, plus large que la barre elle-même.
    On laisse cette bande vide en haut du bandeau : boutons, nom du boss et barres commencent en dessous, nets. */
 @media (display-mode: standalone) { :root { --edge: 40px; } }
+
+/* Icônes à la place des émojis du jeu */
+.eiw{display:inline-flex;vertical-align:-.2em;line-height:1}
+.ei{width:1.2em;height:1.2em;filter:drop-shadow(0 1px 1.5px #000c)}
+.float .ei{width:1.1em;height:1.1em}
+
+/* Ironaya : minuteur de la peau de pierre, dans la bande du haut */
+.hud.hasbar{padding-top:calc(8px + var(--safe-t) + max(var(--edge, 0px), 30px))}
+.stonet{position:absolute;left:14px;right:14px;top:calc(var(--safe-t) + max(var(--edge, 0px), 30px) - 28px);display:flex;align-items:center;gap:8px;font-size:.9rem}
+.stonet .stbar{flex:1;height:8px;border-radius:5px;background:#0008;border:1px solid #8a7a66;overflow:hidden}
+.stonet .stbar i{display:block;height:100%;background:linear-gradient(90deg,#b8a58a,#efe2c8);transition:width .1s linear}
+.stonet b{min-width:56px;text-align:right;color:#efe2c8}.stonet.late b{color:#ff8a7a}.stonet.late .stbar{border-color:#ff8a7a}
+/* Assaut : bandeau et cadre plus marqués, avec de l'air autour du texte */
+.assault.now{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;font-size:.95rem;line-height:1.35;color:#ffe1da;background:linear-gradient(90deg,#5a120c,#2a0b08);border:2px solid #ff5a46;border-radius:12px;box-shadow:0 0 0 1px #000 inset,0 0 18px #ff3a2a55;animation:asspulse 1.4s ease-in-out infinite}
+.assault.now b{white-space:nowrap;font-family:"Marcellus SC",serif;font-size:1.15rem;letter-spacing:.05em;color:#fff;text-transform:uppercase;margin-right:4px}
+.assault.now .eiw .ei{width:1.7em;height:1.7em}
+@keyframes asspulse{50%{box-shadow:0 0 0 1px #000 inset,0 0 26px #ff3a2acc}}
+#ex.assaultq .ex{position:relative;padding:22px 14px 14px;margin-top:10px;border:2px solid #ff5a46;border-radius:16px;background:linear-gradient(#3a0c0860,#1a080600 40%);box-shadow:0 0 22px #ff3a2a66,inset 0 0 30px #ff3a2a22}
+#ex.assaultq .ex::before{content:"⚔ ASSAUT";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:#7a160e;border:1px solid #ff5a46;color:#fff;font:700 .8rem/1.4 "Marcellus SC",serif;letter-spacing:.12em}

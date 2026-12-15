@@ -92,11 +92,13 @@ export function setScene(name, force = false) {
 }
 function startMusic(sc) {
   const continuous = SET.mode === 'loop' || sc.fight;
-  ST.music = play(sc.m, bus.music, { loop: continuous, fade: 2.5 });
+  const node = ST.music = play(sc.m, bus.music, { loop: continuous, fade: 2.5 });
   if (!continuous) {
     // moments : un passage, puis une pause de 1 à 3 minutes, et le morceau revient
+    // (si le lieu a changé entre-temps, ce morceau n'est plus le bon : on ne programme rien, sinon il effacerait le suivant)
     buffer(sc.m).then(b => {
-      ST.timer = setTimeout(() => { ST.music = null; ST.resting = sc.m; ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && !(FOCUS && SCENES[ST.scene]?.focus) && SET.mode === 'moments') startMusic(sc); }, (60 + Math.random() * 120) * 1000); }, b.duration * 1000);
+      if (ST.music !== node || node.dead) return;
+      ST.timer = setTimeout(() => { if (ST.music !== node) return; ST.music = null; ST.resting = sc.m; ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && !(FOCUS && SCENES[ST.scene]?.focus) && SET.mode === 'moments') startMusic(sc); }, (60 + Math.random() * 120) * 1000); }, b.duration * 1000);
     }).catch(() => {});
   }
 }

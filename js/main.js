@@ -4,7 +4,7 @@ import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xp
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
-import { icon, banner } from './icons.js';
+import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
@@ -27,6 +27,7 @@ const clsOf = c => D.classes.classes[c.cls];
 
 /* ============ Démarrage ============ */
 async function boot() {
+  emojiIcons();   // émojis du jeu → icônes (statuts, effets, messages), partout à l'affichage
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);
@@ -1570,7 +1571,8 @@ function runSession(cfg) {
   const trOn = c.opts.translit && !M?.noTranslit;
   trSoftOn(c);
   // coup de signature d'un élite : annoncé par une barre dorée, contrable (riposte)
-  const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [2, 5] : [];
+  // questions 2 et 5 (indices 1 et 4) : jamais sur une question d'assaut (3e, 6e…), sinon les deux annonces se mélangent
+  const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [1, 4] : [];
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
   const K = combat ? dmgK(cfg.lvl, cfg.tier) : 1, sc = n => Math.round(n * K);
   const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
@@ -1691,8 +1693,27 @@ function runSession(cfg) {
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
     if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>🕷️ Venin paralysant : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after + tAdd(it) + (TL.mechTime || 0); later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
+    if (mid === 'stoneskin' && R.bossHP > R.bossMax * 2 / 3) {
+      // minuteur dans la bande du haut : répondre avant la fin pour entamer la pierre
+      const T = (M.sec || 8) * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * 1000, t0 = Date.now();
+      const tick = () => {
+        if (R.dead || R.q[R.i] !== it || $('.foot')) { $('.stonet')?.remove(); $('.hud')?.classList.remove('hasbar'); return; }
+        const h = $('.hud'); if (!h) return later(tick, 120);
+        let b = $('.stonet', h); if (!b) { h.classList.add('hasbar'); h.insertAdjacentHTML('afterbegin', '<div class="stonet"><span>🪨</span><div class="stbar"><i></i></div><b></b></div>'); b = $('.stonet', h); }
+        const left = Math.max(0, T - (Date.now() - t0));
+        $('i', b).style.width = (left / T * 100) + '%'; $('b', b).textContent = left > 0 ? `${Math.ceil(left / 1000)} s` : 'trop tard'; b.classList.toggle('late', left <= 0);
+        if (left > 0) later(tick, 100);
+      };
+      tick();
+    }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
-    if (mid === 'shrink' && R.small === R.i) { ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>'); }
+    if (mid === 'shrink' && R.small === R.i) {
+      ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>');
+      // réponses minuscules : des gros boutons numérotés en bas pour choisir sans viser
+      later(() => { const o = $$('#ex .opts .opt'); if (o.length < 2 || $('.shrinkpad')) return;
+        ex.insertAdjacentHTML('beforeend', `<div class="shrinkpad">${o.map((_, k) => `<button class="btn" data-pick="${k}">${k + 1}</button>`).join('')}</div>`);
+        $$('[data-pick]').forEach(b => b.onclick = () => { const x = $$('#ex .opts .opt')[+b.dataset.pick]; if (x && !x.disabled) { x.click(); $('.shrinkpad')?.remove(); } }); }, 50);
+    }
     // Sables mouvants : les réponses disparaissent une à une, en partant du bas (il en reste toujours une)
     if (mid === 'sands') later(() => { const box = $('#ex .opts'); if (!box) return; const sink = () => { const live = [...box.children].filter(b => !b.classList.contains('sunk')); if (live.length < 2) return; live[live.length - 1].classList.add('sunk'); floatText('⏳ Le sable avale une réponse'); }; sink(); every(sink, M.step * 1000); }, M.after * 1000);
     if (mid === 'ice' && R.iced === R.i) {

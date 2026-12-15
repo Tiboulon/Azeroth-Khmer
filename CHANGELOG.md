@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.0 — Icônes de combat, assaut plus lisible, Ironaya et Grimlok
+*15 décembre 2026*
+
+- Icônes : les émojis du jeu (bouclier, éclair, épées, cœur, golem, loupe, pierre, crâne, poison, tourbillon, bombe, brume…) sont remplacés partout par de vraies icônes colorées, dans le style des icônes du jeu. Ça vaut pour les statuts, les annonces des boss, les nombres qui s'envolent, les messages et l'écran des donjons.
+- Assaut : bandeau rouge plus marqué (grand titre « ASSAUT », pulsation, du vrai espace autour du texte). L'exercice est encadré avec une étiquette « ASSAUT » et de la marge intérieure : le texte ne colle plus au cadre.
+- Élites : le coup de signature (barre dorée) tombe maintenant aux questions 2 et 5, jamais sur une question d'assaut. Chez l'Ambassadeur Infernus, les deux tombaient sur la même question.
+- Ironaya : un minuteur de la Peau de pierre s'affiche en haut de l'écran (8 s, 16 s pour écrire), tant qu'elle a plus des deux tiers de sa vie. Passé le temps, il affiche « trop tard ».
+- Grimlok : la question rapetissée est encore plus petite (moitié de la taille), les réponses sont numérotées, et trois gros boutons 1, 2, 3 en bas permettent de répondre sans viser.
+- Musique : correction d'un mélange après une navigation carte, donjon, carte, donjon. Un minuteur du morceau précédent pouvait effacer le morceau en cours, qui n'était alors plus arrêté au changement de lieu.
+
 ## 0.53.1 — Vente réparée, haut de l'écran net
 *15 décembre 2026*
 
