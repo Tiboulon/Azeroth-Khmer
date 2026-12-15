@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.59.2", "date": "2026-12-16", "title": "Cuisine : +3 points la première fois qu'on réussit une recette",
+    "items": [
+      "Réussir une recette pour la première fois rapporte 4 points de Cuisine (1 + 3 de bonus), puis 1 point par plat."
+    ]
+  },
+  {
     "v": "0.59.1", "date": "2026-12-16", "title": "Quêtes de Nat mieux payées, Cuisine à 1 point par plat",
     "items": [
       "Quêtes hebdomadaires de Nat : de 5 à 12 pa selon la difficulté (affiché à côté de chaque quête), toujours avec 1 appât et Pêche +5.",

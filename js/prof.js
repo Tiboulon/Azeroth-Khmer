@@ -477,7 +477,7 @@ function stove(c, d) {
 }
 async function finishCook(c, d, ok, errs) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
-  const sk = ck.sk, gain = ok ? 1 : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };
+  const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, gain = ok ? (fresh ? 4 : 1) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // 1 point, +3 la première fois qu'on réussit une recette
   let star = false, msg = '';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
@@ -487,7 +487,7 @@ async function finishCook(c, d, ok, errs) {
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
+    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}</p>${msg}`
     : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
   if (d.bg) return cookingView(c);

@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.59.2 — Cuisine : +3 points la première fois qu'on réussit une recette
+*16 décembre 2026*
+
+- Réussir une recette pour la première fois rapporte 4 points de Cuisine (1 + 3 de bonus), puis 1 point par plat.
+
 ## 0.59.1 — Quêtes de Nat mieux payées, Cuisine à 1 point par plat
 *16 décembre 2026*
 
