@@ -339,6 +339,9 @@ export function wireDungeonFood(c, again) {
 }
 const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
+const PANTRY_MAX = 10;   // garde-manger : 10 plats prêts au maximum
+const pantryN = c => P().dishes.reduce((n, d) => n + (c.bag['dish_' + d.id] || 0), 0);
+const dishPrice = d => 5 + Math.floor(d.lvl / 5);   // revente au marchand (pc)
 const BOOK = () => P().dishes.filter(d => !d.secret);   // le Banquet, recette secrète, n'entre pas dans le livre à remplir
 function known(c, d) { const ck = profOf(c).cooking; if (d.secret) return !!ck.toque; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
 function cookable(c) { return P().dishes.filter(d => known(c, d) && (c.bag[mainKey(d)] || 0) > 0); }
@@ -347,18 +350,19 @@ function cookingView(c) {
   const dishesInBag = P().dishes.filter(d => c.bag['dish_' + d.id] > 0);
   page(c, `${backBtn}${headHTML('cooking', c)}
     ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
-    ${dishesInBag.length ? `<div class="panel"><h3>Plats prêts</h3><div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span>${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}</div>`).join('')}</div></div>` : ''}
+    ${dishesInBag.length ? `<div class="panel"><h3>Garde-manger <span class="small ${pantryN(c) >= PANTRY_MAX ? '' : 'muted'}" style="${pantryN(c) >= PANTRY_MAX ? 'color:var(--red,#e55)' : ''}">${pantryN(c)}/${PANTRY_MAX}</span></h3>${pantryN(c) >= PANTRY_MAX ? '<p class="small">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><span class="row" style="gap:6px">${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}<button class="btn ghost small" data-selld="${d.id}">${money(dishPrice(d))}</button></span></div>`).join('')}</div></div>` : ''}
     <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
-      const act = k ? `<button class="btn small" data-cook="${d.id}" ${have ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
+      const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < PANTRY_MAX ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
       return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
     }).join('')}</div></div>
     <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
   wireBack();
   $('[data-book]').onclick = () => bookView(c);
   $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); cookingView(c); });
-  $$('[data-cook]').forEach(b => b.onclick = () => stove(c, dishById(b.dataset.cook)));
+  $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= PANTRY_MAX ? toast('Garde-manger plein (10 plats)') : stove(c, dishById(b.dataset.cook)));
   $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat)));
+  $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); toast(`${esc(d.name)} vendu : +${money(dishPrice(d))}`); cookingView(c); });
 }
 async function eat(c, d) {
   const ck = profOf(c).cooking, cur = activeDish(c);

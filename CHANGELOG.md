@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.56.1 — Garde-manger limité à 10 plats
+*15 décembre 2026*
+
+- Cuisine : le garde-manger contient au maximum 10 plats prêts. Une fois plein, il faut manger ou vendre un plat avant de recuisiner.
+- Les plats en trop se revendent directement depuis le garde-manger, de 5 à 35 pc selon le niveau du plat.
+
 ## 0.56.0 — Pêche du soir illimitée, séries, appâts et défis de Nat
 *15 décembre 2026*
 

@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.56.1", "date": "2026-12-15", "title": "Garde-manger limité à 10 plats",
+    "items": [
+      "Cuisine : le garde-manger contient au maximum 10 plats prêts. Une fois plein, il faut manger ou vendre un plat avant de recuisiner.",
+      "Les plats en trop se revendent directement depuis le garde-manger, de 5 à 35 pc selon le niveau du plat."
+    ]
+  },
+  {
     "v": "0.56.0", "date": "2026-12-15", "title": "Pêche du soir illimitée, séries, appâts et défis de Nat",
     "items": [
       "Les 5 lancers du matin gardent le tirage complet : Perche, Lutjan, brillants à 4 %, filet de sécurité et concours du dimanche.",
