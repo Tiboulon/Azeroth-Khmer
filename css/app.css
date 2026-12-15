@@ -595,3 +595,4 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .selling .card{outline:1px dashed #ffd24a55}
 .abil.tb{padding:4px 8px;font-size:1rem}
 .tsoon{font-size:.6rem;color:#e0a84a;font-style:italic}
+.sndrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.sndrow>span{display:flex;flex-direction:column}.sndrow input{width:45%;accent-color:var(--gold)}

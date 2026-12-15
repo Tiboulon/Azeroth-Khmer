@@ -1,3 +1,4 @@
+import { audioCtx, sfxBus, voiceState, voiceVolume } from './audio.js';
 // Outils partagés : DOM, khmer, audio, sauvegarde, hasard
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -101,6 +102,12 @@ export function prefetchAudio(texts) {
 }
 // Lecture enchaînée (cartes de groupe, panneau de l'alphabet) : toute autre lecture l'interrompt
 let seqTok = 0;
+// Lecteur de la voix : la musique s'efface pendant qu'elle parle (audio.js)
+function newPlayer() {
+  player = new Audio();
+  player.addEventListener('play', () => { player.volume = voiceVolume(); voiceState(true); });
+  ['ended', 'pause', 'error'].forEach(e => player.addEventListener(e, () => voiceState(false)));
+}
 export function speakSeq(list, onStep) {
   const tok = ++seqTok; let i = 0;
   const next = () => {
@@ -127,14 +134,14 @@ function say1(text, { voice = 'f', slow = false } = {}) {
   // une prise publiée dans le dépôt (rec-…) passe avant l'ancienne prise gardée sur l'appareil
   const pub = MANIFEST && (MANIFEST['f|' + text] || '').startsWith('rec-');
   if (CUSTOM[text] && !pub) {
-    if (!player) player = new Audio();
+    if (!player) newPlayer();
     player.pause(); player.src = CUSTOM[text]; player.playbackRate = slow ? 0.8 : 1;
     player.play().catch(() => {});
     return true;
   }
   const f = MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text]);
   if (f) {
-    if (!player) player = new Audio();
+    if (!player) newPlayer();
     player.pause();
     player.src = 'audio/' + f;
     player.playbackRate = slow ? 0.72 : 1;
@@ -150,21 +157,54 @@ function say1(text, { voice = 'f', slow = false } = {}) {
   return false;
 }
 
-/* ---------- Effets sonores (synthétisés, aucun fichier) ---------- */
-let AC = null;
+/* ---------- Effets sonores (synthétisés en direct, aucun fichier) ---------- */
+// Chaque effet est une petite recette : notes (roneat, cloche, cor), bruit filtré (souffle, impact), glissando.
+let NOISE = null;
+function noiseBuf(A) { if (!NOISE) { NOISE = A.createBuffer(1, A.sampleRate, A.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return NOISE; }
+function tone(A, out, t, f, { type = 'triangle', dur = .25, vol = .12, att = .01, to = null, partials = null } = {}) {
+  const g = A.createGain(); g.connect(out);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  (partials || [[1, 1]]).forEach(([r, a]) => {
+    const o = A.createOscillator(), og = A.createGain(); o.type = type; og.gain.value = a;
+    o.frequency.setValueAtTime(f * r, t); if (to) o.frequency.exponentialRampToValueAtTime(to * r, t + dur);
+    o.connect(og).connect(g); o.start(t); o.stop(t + dur + .05);
+  });
+}
+function hiss(A, out, t, { dur = .3, vol = .15, f = 1200, q = 1, type = 'bandpass', to = null } = {}) {
+  const src = A.createBufferSource(); src.buffer = noiseBuf(A);
+  const fl = A.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); fl.Q.value = q; if (to) fl.frequency.exponentialRampToValueAtTime(to, t + dur);
+  const g = A.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(fl).connect(g).connect(out); src.start(t, Math.random() * .5); src.stop(t + dur + .05);
+}
+const RONEAT = [[1, 1], [3.93, .3], [9.1, .08]], BELL = [[1, 1], [2.76, .4], [5.4, .2]];
+const FX = {
+  ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
+  ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
+  hit: (A, o, t) => { tone(A, o, t, 140, { type: 'sine', dur: .25, vol: .25, to: 55 }); hiss(A, o, t, { dur: .1, vol: .12, f: 900, type: 'lowpass' }); },
+  crit: (A, o, t) => { FX.hit(A, o, t); tone(A, o, t + .02, 1568, { partials: BELL, dur: .5, vol: .09 }); hiss(A, o, t, { dur: .18, vol: .1, f: 3500, q: .7, to: 800 }); },
+  assault: (A, o, t) => { [0, .16].forEach((d, i) => tone(A, o, t + d, i ? 165 : 147, { type: 'sawtooth', dur: .45, vol: .06, att: .06, partials: [[1, 1], [2, .35], [3, .15]] })); },
+  shield: (A, o, t) => { [1046, 1318, 1568, 2093].forEach((f, i) => tone(A, o, t + i * .04, f, { partials: BELL, dur: .6, vol: .05 })); hiss(A, o, t, { dur: .5, vol: .04, f: 5000, q: 2 }); },
+  heal: (A, o, t) => { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(A, o, t + i * .07, f, { type: 'sine', dur: .6, vol: .07 })); },
+  fire: (A, o, t) => { hiss(A, o, t, { dur: .7, vol: .2, f: 300, to: 2500, q: .6 }); tone(A, o, t, 90, { type: 'sine', dur: .6, vol: .15, to: 45 }); },
+  frost: (A, o, t) => { [2093, 2637, 3136].forEach((f, i) => tone(A, o, t + i * .05, f, { partials: BELL, dur: .7, vol: .05 })); hiss(A, o, t, { dur: .6, vol: .06, f: 6000, q: 3 }); },
+  shadow: (A, o, t) => { tone(A, o, t, 110, { type: 'sawtooth', dur: .8, vol: .06, to: 70, att: .1 }); hiss(A, o, t, { dur: .8, vol: .07, f: 600, to: 200, q: 4 }); },
+  totem: (A, o, t) => { [0, .12].forEach(d => tone(A, o, t + d, 98, { type: 'sine', dur: .35, vol: .25, to: 60 })); tone(A, o, t + .25, 392, { partials: RONEAT, dur: .5, vol: .1 }); },
+  spell: (A, o, t) => { [659, 880, 1175].forEach((f, i) => tone(A, o, t + i * .05, f, { partials: RONEAT, dur: .5, vol: .08 })); hiss(A, o, t, { dur: .4, vol: .05, f: 2500, to: 5000, q: 1.5 }); },
+  gong: (A, o, t) => { tone(A, o, t, 98, { type: 'sine', dur: 2.6, vol: .25, att: .005, partials: [[1, 1], [1.47, .5], [2.09, .3], [2.56, .2]] }); },
+  coin: (A, o, t) => { [1975, 2637].forEach((f, i) => tone(A, o, t + i * .08, f, { partials: BELL, dur: .3, vol: .06 })); },
+  loot: (A, o, t) => { [784, 988, 1318].forEach((f, i) => tone(A, o, t + i * .08, f, { partials: RONEAT, dur: .4, vol: .1 })); },
+  epic: (A, o, t) => { [523, 659, 784, 1046, 1318, 1568, 2093].forEach((f, i) => tone(A, o, t + i * .06, f, { partials: BELL, dur: .8, vol: .06 })); FX.gong(A, o, t + .4); },
+  win: (A, o, t) => { [523, 659, 784, 1046].forEach((f, i) => tone(A, o, t + i * .09, f, { partials: RONEAT, dur: .45, vol: .11 })); },
+  lvl: (A, o, t) => { [392, 523, 659, 784, 1046].forEach((f, i) => tone(A, o, t + i * .09, f, { partials: RONEAT, dur: .5, vol: .11 })); tone(A, o, t + .45, 523, { type: 'sawtooth', dur: .9, vol: .04, att: .08, partials: [[1, 1], [1.5, .6], [2, .4]] }); },
+  mail: (A, o, t) => { hiss(A, o, t, { dur: .25, vol: .08, f: 2000, to: 4000, q: .8 }); tone(A, o, t + .15, 1318, { partials: BELL, dur: .6, vol: .07 }); },
+  chest: (A, o, t) => { tone(A, o, t, 180, { type: 'sine', dur: .2, vol: .2, to: 120 }); hiss(A, o, t, { dur: .15, vol: .08, f: 700 }); FX.epic(A, o, t + .15); },
+  build: (A, o, t) => { [0, .22, .44].forEach(d => { tone(A, o, t + d, 220, { type: 'square', dur: .08, vol: .05, to: 140 }); hiss(A, o, t + d, { dur: .08, vol: .1, f: 1800 }); }); FX.win(A, o, t + .7); },
+  tap: (A, o, t) => { tone(A, o, t, 1046, { partials: RONEAT, dur: .12, vol: .035 }); }
+};
 export function sfx(kind) {
   try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = { ok: [660, 880], ko: [220, 160], win: [523, 659, 784, 1046], loot: [784, 988, 1318], lvl: [392, 523, 659, 784, 1046], hit: [140] }[kind] || [440];
-    const t0 = AC.currentTime;
-    notes.forEach((f, i) => {
-      const o = AC.createOscillator(), g = AC.createGain();
-      o.type = kind === 'ko' || kind === 'hit' ? 'sawtooth' : 'triangle';
-      o.frequency.value = f; g.gain.setValueAtTime(.0001, t0 + i * .09);
-      g.gain.exponentialRampToValueAtTime(.12, t0 + i * .09 + .02);
-      g.gain.exponentialRampToValueAtTime(.0001, t0 + i * .09 + .22);
-      o.connect(g).connect(AC.destination); o.start(t0 + i * .09); o.stop(t0 + i * .09 + .25);
-    });
+    const A = audioCtx(); if (!A) return;
+    (FX[kind] || FX.ok)(A, sfxBus(), A.currentTime + .005);
   } catch { }
 }
 

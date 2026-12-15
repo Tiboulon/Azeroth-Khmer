@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.49.0 — Ambiance sonore : Azeroth aux couleurs khmères
+*15 décembre 2026*
+
+- Six musiques originales, composées pour le jeu : le Bastion, la route des quêtes, les profondeurs des donjons, les boss, les champs de bataille et le raid des pirates. Elles mêlent l'esprit de WoW (cordes, cuivres, chœur) et des sonorités khmères : roneat (xylophone en trémolo), gongs, tambours skor, flûte khloy, gammes pentatoniques.
+- Ambiances de fond : taverne au Bastion, forêt sur la carte et en quête, crypte dans les donjons, ressac pour le raid de la Voile sanglante. Fanfares de victoire et de défaite, gong à l'arrivée d'un boss.
+- Effets sonores plus riches, synthétisés en direct : coup critique, assaut, bouclier, soin, feu, givre, ombre, totem, butin, pièces, courrier, construction, et un son pour chaque pouvoir de classe et bouton de talent.
+- La musique joue « par moments » : un passage, puis une pause de 1 à 3 minutes ; en continu pendant les combats de boss, d'élite, les champs de bataille et le raid. Options › Son : « En boucle » ou « Coupée », et quatre volumes (musique, ambiance, effets, voix khmère).
+- La voix khmère passe toujours avant : la musique s'efface quand elle parle et se tait pendant les exercices d'écoute et l'épreuve de compréhension orale de l'examen.
+
 ## 0.48.0 — Refonte des talents, étape 2 : champ de bataille et recrues
 *14 décembre 2026*
 

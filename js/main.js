@@ -5,6 +5,7 @@ import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choi
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
+import { setScene, listening, jingle, audioSettings } from './audio.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -82,7 +83,7 @@ const loginTrack = slot => `<div class="logtrack">${LOGIN_DAYS.map((p, i) => `<d
 async function loginReward(c) {
   if (booting || loginBusy || !c || !D.bastion) return;
   const r = loginCheck(c); if (!r) return;
-  loginBusy = true; saveLocal();
+  loginBusy = true; saveLocal(); sfx('mail');
   const line = (ico, txt) => `<div class="item"><span class="row" style="gap:8px">${ico}<span>${txt}</span></span></div>`;
   const gifts = g => [g.rest ? line(icon('inn', { frame: false, size: 22, color: '#7ab8ff' }), `<b>+${g.rest} XP de repos</b><div class="small muted">la réserve double l'XP que tu gagnes en apprenant</div>`) : '',
     line(icon('coins', { frame: false, size: 22, color: '#ffd24a' }), money(g.copper)),
@@ -261,6 +262,7 @@ function hub() {
   themeOff();
   const c = me(); if (!c) return select();
   trSoftOn(c);
+  audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   document.body.dataset.f = c.faction;
   if (tab === 'city') tab = 'bastion';
   const body = { map: mapView, bastion: bastionTab, char: charView, bag: bagView, opt: optView }[tab](c);
@@ -501,7 +503,7 @@ wire.bag = c => {
     const k = b.dataset.eq, it = item(k);
     if (itemWorn(c, k)) return toast('Cet objet est porté : retire-le avant de le vendre.');
     if (await modal(`<h2>Vendre ${esc(it.name)} ?</h2><p>Le marchand t'en donne ${money(sellPrice(c, k))}.</p>`, [{ t: 'Vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
-    const p = sellItem(c, k); if (p) { sfx('loot'); saveLocal(); toast(`Vendu : ${it.name}.`); } const y = scrollY; hub(); scrollTo(0, y);
+    const p = sellItem(c, k); if (p) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } const y = scrollY; hub(); scrollTo(0, y);
   });
   $$('[data-eq]').forEach(b => b.onclick = () => { const k = b.dataset.eq, it = item(k); c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); const y = scrollY; hub(); scrollTo(0, y); });
   $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); const y = scrollY; hub(); scrollTo(0, y); });
@@ -513,13 +515,28 @@ function optView(c) {
   <div class="panel"><div class="switch"><div><b>Translittération</b><div class="small muted">Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.</div></div><button class="btn small ${c.opts.translit ? '' : 'ghost'}" data-tr>${c.opts.translit ? 'Activée' : 'Désactivée'}</button></div>
   ${c.opts.translit ? `<div class="switch"><div><b>Translittération douce</b><div class="small muted">La prononciation est floutée : touche-la pour la voir. Lis d'abord, vérifie ensuite.</div></div><button class="btn small ${c.opts.trSoft ? '' : 'ghost'}" data-trsoft>${c.opts.trSoft ? 'Activée' : 'Désactivée'}</button></div>` : ''}
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
+  ${sndPanel(c)}
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
   <div class="panel"><h3>Nouveautés</h3><p class="small">Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}.</p><button class="btn ghost block" data-news>Journal des mises à jour</button></div>
   <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
 }
+// Son : quatre volumes et le mode de la musique
+const SND0 = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
+function sndPanel(c) {
+  const v = { ...SND0, ...(c.opts.snd || {}) };
+  const sl = (k, name, sub) => `<label class="sndrow"><span><b>${name}</b><span class="small muted">${sub}</span></span><input type="range" min="0" max="100" value="${Math.round(v[k] * 100)}" data-snd="${k}"></label>`;
+  const md = [['moments', 'Par moments', 'des pauses entre les morceaux ; en continu pendant les combats'], ['loop', 'En boucle', 'toujours'], ['off', 'Coupée', 'pas de musique']];
+  return `<div class="panel"><h3>Son</h3>
+    ${sl('music', 'Musique', 'roneat, gongs, tambours skor')}${sl('amb', 'Ambiance', 'taverne, forêt, crypte, ressac')}${sl('sfx', 'Effets', 'réponses, coups, sorts')}${sl('voice', 'Voix khmère', 'toujours au-dessus du reste')}
+    <div class="small" style="margin-top:8px"><b>Musique</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${md.map(([id, t]) => `<button class="btn small ${v.mode === id ? '' : 'ghost'}" data-sndmode="${id}">${t}</button>`).join('')}</div>
+    <p class="small muted" style="margin-top:6px">${md.find(m => m[0] === v.mode)[2]}. La musique s'efface quand une voix khmère parle et se tait pendant les exercices d'écoute.</p></div>`;
+}
 wire.opt = c => {
+  const snd = () => (c.opts.snd = { ...SND0, ...(c.opts.snd || {}) });
+  $$('[data-snd]').forEach(r => { r.oninput = () => { snd()[r.dataset.snd] = r.value / 100; audioSettings(c.opts.snd); }; r.onchange = () => { saveLocal(); if (r.dataset.snd === 'sfx') sfx('ok'); if (r.dataset.snd === 'voice') speak('សួស្តី'); }; });
+  $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); hub(); });
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
   $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); hub(); });
@@ -766,7 +783,7 @@ function buildingView(id) {
   $('[data-build]')?.addEventListener('click', async () => {
     if (!canAfford(c, next.cost)) return;
     Object.entries(next.cost).forEach(([k, v]) => { if (k === 'copper') c.copper -= v; else c.mats[k] -= v; });
-    c.bastion[id] = L + 1; saveLocal(); sfx('lvl');
+    c.bastion[id] = L + 1; saveLocal(); sfx('build');
     await modal(`<div class="center">${icon(fac(c, b.icon), { size: 72, color: TIER[Math.min(L + 1, 3)] })}<h2>${esc(fac(c, b.name))} · niveau ${L + 1}</h2><p>${esc(fac(c, next.look))}</p></div>`, [{ t: 'Magnifique !' }]);
     buildingView(id);
   });
@@ -958,6 +975,7 @@ const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 let bgFast = false;
 
 async function playMatch(b, use) {
+  setScene('bg');
   const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
   c.pvp.tokens--; c.pvp.played++;
   if (use.elixir) c.bag.elixir--;
@@ -1146,6 +1164,7 @@ function unitView(id) {
 }
 
 function dungeonView(u) {
+  setScene('dungeon');
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {};
   themeOn(dungTheme(did));
   let prevDone = true;
@@ -1508,6 +1527,7 @@ function review() {
 
 /* ============ Session : quête ou combat ============ */
 function runSession(cfg) {
+  setScene(cfg.mode !== 'combat' ? 'lesson' : cfg.boss?.elite ? 'elite' : 'boss'); if (cfg.mode === 'combat' && !cfg.boss?.elite) setTimeout(() => sfx('gong'), 400);
   const c = me(), k = { ...clsOf(c), ability: abilityOf(c) }, combat = cfg.mode === 'combat';
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
   const M = combat ? cfg.boss.mechanic || null : null, MID = M?.id;
@@ -1595,6 +1615,7 @@ function runSession(cfg) {
   const show = () => {
     stopAll();
     if (R.dead) return;
+    { const it0 = R.q[R.i]; listening(!!it0 && (['l', 'dlg', 'cv', 'd'].includes(it0.t) || (it0.t === 'cv'))); }
     mid = R.mute > 0 ? null : MID;
     // sous un coup de signature (ou un rugissement), pas de question à écrire au clavier khmer : on l'échange avec la suivante à choix
     if (S && (sigAt.includes(R.i) && !R.fx['cast' + R.i] || R.fx.roar === R.i - 1) && ['d', 't'].includes(R.q[R.i]?.t)) {
@@ -1817,7 +1838,7 @@ function runSession(cfg) {
     if (combat && R.invuln > 0) { floatText('✨ Bouclier divin'); avenge(); return 'dodge'; }
     if (combat && soft && !R.assaulting && R.guard > 0) { floatText('🛡️ Garde du Vide'); return 'dodge'; }
     if (combat && R.assaulting && R.wall) { floatText('🧱 Mur protecteur'); return 'dodge'; }
-    if (R.shield && !soft) { R.shield = Math.max(0, +R.shield - 1); floatText(R.shield ? `🛡️ Protégé (encore ${R.shield})` : '🛡️ Protégé'); avenge(); return; }
+    if (R.shield && !soft) { sfx('shield'); R.shield = Math.max(0, +R.shield - 1); floatText(R.shield ? `🛡️ Protégé (encore ${R.shield})` : '🛡️ Protégé'); avenge(); return; }
     if (R.assaulting && TL.assaultIn) n = n * (1 - TL.assaultIn);
     // Agilité : chance d'esquiver un coup (erreur ou assaut), jamais les dégâts qui coulent (poison, gaz…)
     if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { later(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
@@ -1829,6 +1850,9 @@ function runSession(cfg) {
   function useAbility() {
     if (mid === 'silence' || fxOn('curse', 2)) return;
     const ab = k.ability;
+    // le son du pouvoir, joué seulement s'il peut partir
+    const ready = ab.kind === 'rage' ? R.rage >= (ab.cost || 100) : ab.kind === 'energy' ? R.energy >= (ab.cost || 60) : R.charges > 0;
+    if (ready) sfx(ab.icon === 'fire' ? 'fire' : ab.id === 'polymorph' ? 'frost' : ab.id === 'layhands' ? 'shield' : ab.id === 'imp' || ab.icon === 'fear' || ab.icon === 'w_skull' ? 'shadow' : ab.heal && !ab.dmg || ab.id === 'flashheal' ? 'heal' : ab.kind === 'rage' || ab.kind === 'energy' ? 'crit' : 'spell');
     const shieldUp = () => { if (ab.shield && ab.id !== 'layhands') R.shield = (+R.shield || 0) + ab.shield; };
     if (ab.id === 'heroic' && R.rage >= (ab.cost || 100)) { if (R.api.elim(ab.elim || 2)) { R.rage -= ab.cost || 100; shieldUp(); floatText(`${ab.name} !`); } else toast('Pas de mauvaise réponse à éliminer ici.'); }
     else if (ab.id === 'imp' && R.charges > 0) { if (R.api.elim(ab.elim || 1)) { R.charges--; floatText('😈 Diablotin !'); } else toast('Ton diablotin ne peut rien faire ici.'); }
@@ -1877,7 +1901,7 @@ function runSession(cfg) {
   function tbUse(key) {
     const t = TB.find(x => x[0] === key); if (!t || !tbOn(t)) return;
     if (t[2] === 'dungeon' && dungeonRun) DF[key] = 1; else R.tb[key] = 1;
-    const r = t[3](); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
+    const r = t[3](); sfx({ conflagBtn: 'fire', cometBtn: 'frost', silenceBtn: 'shadow', demonBtn: 'shadow', tapBtn: 'shadow', guardBtn: 'shadow', divineBtn: 'shield', wallBtn: 'shield', hymnBtn: 'heal', healthstone: 'heal' }[key] || 'spell'); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
     if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
     if (r === 'show') return show();
     rehud();
@@ -1919,6 +1943,7 @@ function runSession(cfg) {
         else if (R.fast || step) { R.warcry = false; avoided(true); later(() => floatText(R.fast ? '⚡ Trop rapide : l\'assaut te manque' : '👤 Pas de l\'ombre : assaut esquivé'), 260); }
         else if (R.iceB > 0) { R.iceB--; later(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
         else { const n = cfg.tier > 1.2 ? 18 : 14, hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`⚔️ Assaut${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
+          if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
           if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText('🧊 Armure de givre : le boss est gelé'), 600); } }
         R.fast = true;
@@ -1949,6 +1974,7 @@ function runSession(cfg) {
         crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
         if (R.tOpen > 0) R.tOpen--;
         R.forceCrit = false;
+        if (crit) setTimeout(() => sfx('crit'), 60);
         const back = mid === 'fireball' && !R.fbGone ? 1 : 0;
         R.noHit = false;
         if (mid === 'cleaver') R.cleave = (R.cleave || 0) + 1;
@@ -2097,6 +2123,7 @@ function runSession(cfg) {
     if (R.tCheat) { R.tCheat = false; R.dead = false; R.hp = 1; sfx('lvl'); await modal(`<h2>❄️ ${esc(talentName('cheatDeath'))}</h2><p>Le coup aurait dû t'achever : tu restes debout avec 1 point de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
+    listening(false); jingle('defeat');
     await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
@@ -2127,7 +2154,7 @@ function runSession(cfg) {
     for (let i = 0; i < n; i++) {
       const left = T.filter(t => !R.totem[t.id]);
       const pick = await modal(`<h2>${icon('totem', { frame: false, size: 28, color: '#3fb58a' })} Pose ${n > 1 ? `ton ${i ? 'second' : 'premier'} totem` : 'un totem'}</h2><p class="small muted">Il reste planté tout le combat.</p>`, left.map(t => ({ t: `${t.name} : ${t.d}` })));
-      const t = left[pick] || left[0]; R.totem[t.id] = 1;
+      const t = left[pick] || left[0]; R.totem[t.id] = 1; sfx('totem');
       if (t.id === 'force') R.totem.force = .05 * pw; if (t.id === 'stone') TL.dmgIn = (TL.dmgIn || 0) + .06 * pw; if (t.id === 'wind') TL.time = (TL.time || 0) + 3 * pw; if (t.id === 'heal') R.rgn = 4 * pw;
     }
   }
@@ -2198,6 +2225,7 @@ function examView() {
 }
 
 async function runExam(c) {
+  setScene('raid');
   const E = D.exam, X = examOf(c), sj = X.tries % 2 ? 'B' : 'A';
   X.date = today(); X.tries++; saveLocal(); // la tentative compte dès l'entrée
   const items = examItems(c, sj), rooms = {};
@@ -2217,7 +2245,7 @@ function examRoom(c, room, ri, list) {
   const stop = () => { R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   const typing = it => ['t', 'd', 'f'].includes(it.t);
   return new Promise(async done => {
-    themeOn(room);
+    themeOn(room); setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');
     await modal(`<div class="center">${icon(room.icon, { size: 64, color: room.c, bg: room.bg })}</div><p class="small muted center">Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}</p><h2>${esc(room.boss)}</h2><p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'À l\'abordage !' }]);
     document.body.classList.add('in-run');
     prefetchAudio(list.map(it => it.say).filter(Boolean));
@@ -2399,7 +2427,7 @@ function lootHTML({ k, prev, on }) {
   return `<div class="item loot lootd" style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:8px"><span class="slot">${esc(it.slot)}</span><b class="q${it.q}">${esc(it.name)}</b></div><div class="small">${esc(statLine(c, k))}</div><div class="small ${on ? '' : 'muted'}" style="margin-top:4px">${on ? '✔ ' : ''}${note}</div></div>`;
 }
 async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0 }) {
-  const c = me();
+  const c = me(); listening(false); jingle('victory');
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * copperMult(c));                          // Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
