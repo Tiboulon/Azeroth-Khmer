@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.50.1 — Son : musique plus discrète, ambiances en pause
+*15 décembre 2026*
+
+- La musique joue plus bas par défaut (environ −30 %), pour toutes les sauvegardes : le curseur reste où il était, c'est le niveau de base qui baisse. Les fanfares de victoire et de défaite suivent.
+- Les ambiances de fond (taverne, forêt, crypte, ressac) sont coupées pour le moment, et leur curseur est masqué dans les options. Elles restent dans le jeu, prêtes à revenir plus tard.
+
 ## 0.50.0 — La parade : l'assaut se voit venir
 *15 décembre 2026*
 

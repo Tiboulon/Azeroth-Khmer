@@ -5,7 +5,7 @@ import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choi
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
-import { setScene, listening, jingle, audioSettings } from './audio.js';
+import { setScene, listening, jingle, audioSettings, AMB_ON } from './audio.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -529,7 +529,7 @@ function sndPanel(c) {
   const sl = (k, name, sub) => `<label class="sndrow"><span><b>${name}</b><span class="small muted">${sub}</span></span><input type="range" min="0" max="100" value="${Math.round(v[k] * 100)}" data-snd="${k}"></label>`;
   const md = [['moments', 'Par moments', 'des pauses entre les morceaux ; en continu pendant les combats'], ['loop', 'En boucle', 'toujours'], ['off', 'Coupée', 'pas de musique']];
   return `<div class="panel"><h3>Son</h3>
-    ${sl('music', 'Musique', 'roneat, gongs, tambours skor')}${sl('amb', 'Ambiance', 'taverne, forêt, crypte, ressac')}${sl('sfx', 'Effets', 'réponses, coups, sorts')}${sl('voice', 'Voix khmère', 'toujours au-dessus du reste')}
+    ${sl('music', 'Musique', 'roneat, gongs, tambours skor')}${AMB_ON ? sl('amb', 'Ambiance', 'taverne, forêt, crypte, ressac') : ''}${sl('sfx', 'Effets', 'réponses, coups, sorts')}${sl('voice', 'Voix khmère', 'toujours au-dessus du reste')}
     <div class="small" style="margin-top:8px"><b>Musique</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${md.map(([id, t]) => `<button class="btn small ${v.mode === id ? '' : 'ghost'}" data-sndmode="${id}">${t}</button>`).join('')}</div>
     <p class="small muted" style="margin-top:6px">${md.find(m => m[0] === v.mode)[2]}. La musique s'efface quand une voix khmère parle et se tait pendant les exercices d'écoute.</p></div>`;
 }
