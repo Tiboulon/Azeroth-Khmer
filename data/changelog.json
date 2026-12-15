@@ -1,5 +1,19 @@
 [
   {
+    "v": "0.55.0", "date": "2026-12-15", "title": "Les métiers : Secourisme, Pêche et Cuisine",
+    "items": [
+      "Nouvel onglet Métiers, qui s'ouvre au niveau 10 du Bastion. Il contient trois métiers secondaires, ouverts à tous, qui montent de 1 à 150 (Apprenti 75, Compagnon 150, avec un titre à 150). Une pastille signale les lancers du jour et les plats à cuisiner.",
+      "Secourisme (Docteur Gustaf VanHowzen à Theramore, Docteur Gregory Victor au Trépas d'Orgrim) : il monte en soignant ses erreurs à la Révision (2 points par erreur sortie de la liste, 5 par séance). On fabrique 4 bandages avec du lin ou de la laine. On les utilise sur l'écran d'un donjon, entre deux boss, pour regagner 15 à 45 % de ses PV.",
+      "Pêche au ponton de Nat Pagle : 5 lancers par jour. On glisse vers le haut pour lancer. Les poissons parlent khmer : on les écoute tous, puis on ferre celui que Nat demande. Vient ensuite un petit combat au moulinet, puis la prise, avec sa taille, son poids et parfois un record. 8 espèces, du Goujon brillant à la légendaire Perche d'Angkor. Version brillante : 4 % par prise, garantie au plus tard à la 15e. Surprises : vieille botte, bouteille à la mer à lire, coffret de pièces, murloc chapardeur.",
+      "Journal de pêche : une page par espèce, avec son lore, ses prises, ses records et les recettes qui l'utilisent. Récompenses : canne solide (un lancer de plus par jour), titre « l'Ami des poissons », et pour toutes les espèces en brillant, la monture Tortue de mer.",
+      "Concours de Strangleronce le dimanche : la Perche d'Angkor mord cinq fois plus, et en ramener une donne le titre « Maître pêcheur ».",
+      "Cuisine (Daryl Riknussan à Forgefer, Zamja à Orgrimmar) : au fourneau, on lit la recette en khmer et on met les bons ingrédients dans la marmite. Une erreur passe, deux et le plat brûle (et ta tête fume au combat suivant). Un plat sans erreur gagne son étoile du chef.",
+      "13 plats, dont l'effet dure 3 séances : +XP, plus de PV, première erreur gratuite, assauts moitié moins forts, PV rendus à chaque critique, rot de feu qui frappe en plus, mauvaises réponses effacées, premier assaut annulé, secondes en plus aux chronos… Trois recettes sont cachées : deux tombent des boss, et Nat Pagle donne la troisième.",
+      "Livre de cuisine : une page par plat, avec ses ingrédients en khmer et leur sens, son lore et ses étoiles. Récompenses : tablier, titre « le Cordon-bleu » et Marmite du chef (plats sur 4 séances), puis pour toutes les étoiles la toque et la recette du Banquet d'Azeroth.",
+      "Matériaux : du tissu et des ingrédients tombent maintenant des quêtes, des élites et des boss. Le plat en cours apparaît dans « Tes atouts » avant un combat."
+    ]
+  },
+  {
     "v": "0.54.5", "date": "2026-12-15", "title": "Icône des atouts : un grimoire de sorts",
     "items": ["« Tes atouts » est maintenant illustré par un grimoire de sorts, qui évoque mieux tes compétences que le sac."]
   },

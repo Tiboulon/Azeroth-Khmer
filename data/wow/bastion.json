@@ -699,6 +699,22 @@
     "tier": "b"
    },
    "xp": 20
+  },
+  {
+   "id": "turtle",
+   "name": {
+    "A": "Tortue de mer",
+    "H": "Tortue de mer"
+   },
+   "icon": {
+    "A": "j_turtle",
+    "H": "j_turtle"
+   },
+   "how": "Journal de pêche complet, toutes les espèces en version brillante",
+   "need": {
+    "prof": "fishing"
+   },
+   "xp": 6
   }
  ]
 }

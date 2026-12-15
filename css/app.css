@@ -644,3 +644,42 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .trb{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid #ffffff0d;font-size:.95rem}
 .trb.off span{color:var(--muted);font-style:italic}.trb .trc{margin-left:auto;font-size:.85rem}
 .trleft{font-size:.8rem;color:var(--muted);margin:2px 2px 4px;font-style:italic}.trleft.done{color:#8fd39a;font-style:normal}
+
+/* ===== Métiers ===== */
+.profcard .pbar,.dban .pbar{height:8px;margin:6px 0 2px}
+.master{margin-top:8px;padding:8px 10px;border-left:3px solid var(--gold);background:#0003;border-radius:6px}
+.dishon{display:flex;gap:10px;align-items:center;padding:8px 10px;margin:8px 0;border:1px solid #ffb03a66;border-radius:10px;background:#3a240a55}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;font-size:.85rem}
+.bandage{border-color:#ff7a6a66}
+.contest{border-color:#ffd24a;background:#3a300a66}
+/* Ponton */
+.pond{position:relative;height:270px;margin:10px 0;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#0f5a7a,#0a3348 55%,#071f2e);border:1px solid #2d6a85;touch-action:none}
+.pond .ripple{position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 70%,#ffffff08 0 2px,transparent 3px 18px);animation:rip 6s linear infinite;opacity:.8}
+@keyframes rip{to{background-position:40px -30px}}
+.pond.splash{animation:shake .25s}
+.natline{position:absolute;left:10px;right:10px;top:8px;z-index:3;padding:6px 10px;border-radius:10px;background:#000a;font-size:.92rem}
+.bobber{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);animation:bob 1.2s ease-in-out infinite;z-index:2}
+@keyframes bob{50%{transform:translate(-50%,-38%)}}
+.pfish{position:absolute;left:var(--x);top:var(--y);background:none;border:0;padding:6px;animation:swim var(--d) ease-in-out infinite alternate;z-index:2;cursor:pointer}
+.pfish .shadow{display:inline-block;filter:drop-shadow(0 0 6px #7fd6ff66);opacity:.85}
+.pfish .bub{position:absolute;top:-14px;right:-4px;font-size:.9rem;opacity:0;transition:opacity .2s}
+.pfish.talk .bub,.pfish.heard .bub{opacity:1}.pfish.sel .shadow{filter:drop-shadow(0 0 10px #ffd24a)}
+@keyframes swim{0%{transform:translate(-14px,0) rotate(-4deg)}50%{transform:translate(18px,-10px) rotate(3deg)}100%{transform:translate(-6px,12px) rotate(-2deg)}}
+.reel{position:absolute;left:16px;right:16px;top:110px;height:30px;border-radius:15px;background:#0008;border:1px solid #7fd6ff55;z-index:3}
+.reel .rzone{position:absolute;top:2px;bottom:2px;border-radius:12px;background:#5bd36b88;box-shadow:0 0 12px #5bd36b88}
+.reel .rneedle{position:absolute;top:-6px;bottom:-6px;width:6px;margin-left:-3px;border-radius:3px;background:#ff5a46}.reel .rneedle.in{background:#fff;box-shadow:0 0 10px #fff}
+.rprog{position:absolute;left:16px;right:16px;top:160px;height:10px;border-radius:5px;background:#0008;z-index:3}.rprog i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#5fb3ff,#ffd24a)}
+.reelbtn{user-select:none;-webkit-user-select:none;touch-action:none}
+.catch.shiny .gi{box-shadow:0 0 26px #ffd24a,0 0 6px #fff inset;animation:asspulse 1.4s infinite}
+/* Journal / livre */
+.rewards{margin:8px 0 12px}.rw{font-size:.85rem;padding:3px 0;color:var(--muted)}.rw.ok{color:#8fd39a}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.dexc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:#0003;color:inherit;text-align:center;font-size:.85rem}
+.dexc.unk b{color:var(--muted)}.dexc.shiny{border-color:#ffd24a;box-shadow:0 0 12px #ffd24a44}
+/* Fourneau */
+.recipe{margin:10px 0;padding:10px 12px;border-radius:12px;background:#f3e6c8;color:#2a1e10}
+.recipe .rline{padding:4px 0;font-size:1.25rem}.recipe .rline.ok{color:#2f7a3a}.recipe .rline.ok .km{text-decoration:line-through;text-decoration-color:#2f7a3a66}
+.pot{position:relative;text-align:center;margin:6px 0}.pot.plop .gi-bare{animation:plop .35s}.pot .errs{font-size:.85rem;color:var(--muted)}
+@keyframes plop{40%{transform:scale(1.15) translateY(-4px)}}
+.pantry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.pantry .btn.ok{border-color:#5bd36b;color:#8fd39a}.pantry .btn.ko{border-color:#ff5a46;color:#ff8a7a}
+body.smoky .hud .name::after{content:" 💨";animation:asspulse 1.5s infinite}

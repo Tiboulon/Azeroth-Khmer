@@ -8,13 +8,14 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
+    opt('data/wow/professions.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof });
   units.forEach(u => D.unitById[u.id] = u);
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
   units.forEach(u => u.quests.forEach(q => {
@@ -325,7 +326,9 @@ export function titleOptions(c) {
   if (t.includes('pass')) o.push(', Fléau des pirates');
   if (t.includes('tb')) o.push(', Gardien du trésor khmer');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
-  if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");   // trois donjons traversés sans mourir
+  if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
+  (c.prof?.titles || []).forEach(x => o.push(x));   // métiers : journal de pêche, livre de cuisine, concours
+  if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { if ((c.prof?.[k]?.sk || 0) >= 150) o.push(x.title); });   // trois donjons traversés sans mourir
   return o;
 }
 export const examSuffix = c => c.titleSel != null && (c.titleSel === '' || titleOptions(c).includes(c.titleSel)) ? c.titleSel : examTitle(c) || talentsOf(c).map(x => x.fx.title).filter(Boolean).pop() || '';
@@ -459,6 +462,7 @@ export function loginCheck(c, now = Date.now()) {
 export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
 export function mountOwned(c, m) {
   const n = m.need;
+  if (n.prof) return !!c.prof?.fishing?.turtle;   // journal de pêche complet, tout en brillant
   if (n.building) return bLevel(c, n.building) >= n.level;
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
@@ -564,6 +568,7 @@ export function talentFx(c) {
   const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else if (v && typeof v === 'object') o[k] = { ...(o[k] || {}), ...v }; else o[k] = v; });
   const br = talentBranch(c); if (br?.bonus) add(br.bonus.fx);          // bonus de spécialisation, dès le choix de la branche
   talentsOf(c).forEach(t => add(t.fx));
+  const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;
 }
 
@@ -590,3 +595,45 @@ export function syncVoidwalker(c) {
   if (has && !v) c.recruits.push({ id: 'void', name: 'Marcheur du Vide', sex: 'm', race: 'void', cls: 'voidwalker', spec: 'void', q: c.voidQ || 2, origin: 'Le Néant distordu', eq: {} });
   if (!has && v) { c.voidQ = v.q; Object.keys(v.eq).forEach(s => delete v.eq[s]); c.recruits = c.recruits.filter(r => r !== v); c.party = (c.party || []).filter(id => id !== 'void'); }
 }
+
+/* ============ Métiers (secondaires : Secourisme, Pêche, Cuisine) ============ */
+export const profOpen = c => !!D.prof && bastionLevel(c) >= D.prof.unlock;
+export function profOf(c) {
+  c.prof = c.prof || {};
+  ['firstaid', 'fishing', 'cooking'].forEach(k => c.prof[k] = c.prof[k] || { sk: 0, rec: [] });
+  c.prof.fishing.journal = c.prof.fishing.journal || {}; c.prof.cooking.book = c.prof.cooking.book || {};
+  c.prof.titles = c.prof.titles || [];
+  return c.prof;
+}
+export const tierOf = sk => { let n = 'Débutant'; for (const [lv, name] of D.prof.tiers) if (sk >= lv) n = name; return n; };
+// points de métier : plafonnés à 150 en A1 ; un palier franchi est signalé (titre à 150)
+export function skillUp(c, k, n) {
+  const p = profOf(c)[k], before = p.sk; p.sk = Math.min(D.prof.cap, p.sk + Math.max(0, Math.round(n)));
+  const tier = tierOf(p.sk) !== tierOf(before) ? tierOf(p.sk) : null;
+  return { gain: p.sk - before, tier, sk: p.sk };
+}
+export const dishById = id => D.prof?.dishes.find(d => d.id === id);
+export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a.left >= 0 && dishById(a.id) ? a : null; }
+// au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
+export function consumeDish(c) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left--; }
+// Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
+export function profLoot(c, kind, u) {
+  if (!profOpen(c)) return { got: {}, recipe: null };
+  const idx = D.units.indexOf(u), got = {}, add = (k, n = 1) => { got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
+  const cloth = () => idx >= 8 ? 'wool' : idx >= 5 && Math.random() < .5 ? 'wool' : 'linen';
+  const meat = () => { const r = Math.random(); return r < .45 ? 'boar' : r < .75 ? 'murloc' : 'kodo'; };
+  if (kind === 'quest') { if (Math.random() < .55) add(cloth()); if (Math.random() < .3) add(meat()); }
+  if (kind === 'elite') { add(cloth(), 1 + (Math.random() < .5)); if (Math.random() < .6) add(meat()); }
+  let recipe = null;
+  if (kind === 'boss') {
+    add(cloth(), 2); if (Math.random() < .5) add(meat());
+    if (Math.random() < .1) add('dragonegg'); if (Math.random() < .1) add('prahok');
+    const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
+    if (hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
+  }
+  return { got, recipe };
+}
+export const profLootText = L => {
+  const parts = Object.entries(L.got).map(([k, n]) => `${n > 1 ? n + ' × ' : ''}${D.prof.mats[k]?.name || k}`);
+  return (parts.length ? `<p class="small">🧺 Métiers : ${parts.join(', ')}.</p>` : '') + (L.recipe ? `<p class="small" style="color:#ffb03a">📜 Recette trouvée : <b>${L.recipe.name}</b> (Cuisine) !</p>` : '');
+};
