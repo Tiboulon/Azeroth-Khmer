@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.55.1 — Banquet d'Azeroth et équilibrage des plats
+*15 décembre 2026*
+
+- Banquet d'Azeroth : la recette secrète du livre de cuisine complet (toutes les étoiles) se cuisine avec un saumon, du riz, du lait de coco, de la citronnelle et du piment. Avant un champ de bataille, on coche le Banquet : toute l'escouade gagne +6 % de PV et +6 % d'attaque pour le match. C'est un peu plus qu'un élixir (+12 points par scène au simulateur), et les deux se cumulent.
+- Plats équilibrés au simulateur : chaque plat devait ajouter environ 2 à 4 points de victoire, et pas plus. Ragoût du moustachu : la première erreur coûte moitié moins (au lieu de rien). Brochettes de murloc : assauts −15 %. Jaune-queue en papillote : 2 réponses effacées. Truite : +8 % de PV. Crabe de Kep : 7 % des PV par critique. Lok lak : +8 % de critique. Lutjan : +4 s aux chronos.
+- Un donjon entier compte maintenant pour une seule séance de plat : un plat mangé avant le premier boss tient jusqu'au dernier.
+
 ## 0.55.0 — Les métiers : Secourisme, Pêche et Cuisine
 *15 décembre 2026*
 

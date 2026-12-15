@@ -264,20 +264,21 @@ function journalView(c) {
 /* ============ Cuisine : le fourneau ============ */
 const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
-function known(c, d) { const ck = profOf(c).cooking; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
+const BOOK = () => P().dishes.filter(d => !d.secret);   // le Banquet, recette secrète, n'entre pas dans le livre à remplir
+function known(c, d) { const ck = profOf(c).cooking; if (d.secret) return !!ck.toque; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
 function cookable(c) { return P().dishes.filter(d => known(c, d) && (c.bag[mainKey(d)] || 0) > 0); }
 function cookingView(c) {
   const ck = profOf(c).cooking, sk = ck.sk, ad = activeDish(c), cur = ad && dishById(ad.id);
   const dishesInBag = P().dishes.filter(d => c.bag['dish_' + d.id] > 0);
   page(c, `${backBtn}${headHTML('cooking', c)}
     ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''} après celle-ci</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
-    ${dishesInBag.length ? `<div class="panel"><h3>Plats prêts</h3><div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><button class="btn small" data-eat="${d.id}">Manger</button></div>`).join('')}</div></div>` : ''}
-    <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.map(d => {
+    ${dishesInBag.length ? `<div class="panel"><h3>Plats prêts</h3><div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span>${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}</div>`).join('')}</div></div>` : ''}
+    <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
       const act = k ? `<button class="btn small" data-cook="${d.id}" ${have ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
       return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
     }).join('')}</div></div>
-    <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${Object.keys(ck.book).length}/${P().dishes.length} plats · ${Object.values(ck.book).filter(x => x.star).length} étoiles du chef</div></div></button>`);
+    <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
   wireBack();
   $('[data-book]').onclick = () => bookView(c);
   $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); cookingView(c); });
@@ -321,25 +322,26 @@ async function finishCook(c, d, ok, errs) {
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)} · pendant ${ck.pot ? 4 : 3} séances</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
+    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · pendant ${ck.pot ? 4 : 3} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
     : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small">🍳 Cuisine +${r.gain}</p>`,
-    ok ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: 'Oups' }]);
+    ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
+  if (d.bg) return cookingView(c);
   if (ok && go === 0) return eat(c, d);
   cookingView(c);
 }
 function bookRewards(c) {
-  const ck = profOf(c).cooking, T = profOf(c).titles, n = Object.keys(ck.book).length, all = P().dishes.every(d => ck.book[d.id]?.star), out = [];
+  const ck = profOf(c).cooking, T = profOf(c).titles, n = BOOK().filter(d => ck.book[d.id]).length, all = BOOK().every(d => ck.book[d.id]?.star), out = [];
   if (n >= 5 && !ck.apron) { ck.apron = true; out.push('<p>🎁 Livre de cuisine : le <b>Tablier de cuisinier</b> !</p>'); }
   if (n >= 10 && !ck.pot) { ck.pot = true; T.push(', le Cordon-bleu'); out.push('<p>🎁 Titre <b>« le Cordon-bleu »</b> et la <b>Marmite du chef</b> : tes plats durent 4 séances.</p>'); }
   if (all && !ck.toque) { ck.toque = true; T.push(", Chef d'Azeroth"); out.push('<p>🎁 Toutes les étoiles du chef : la <b>Toque de chef</b>, le titre « Chef d\'Azeroth » et la recette secrète du <b>Banquet d\'Azeroth</b> !</p>'); }
   return out;
 }
 function bookView(c) {
-  const ck = profOf(c).cooking, n = Object.keys(ck.book).length, st = Object.values(ck.book).filter(x => x.star).length;
+  const ck = profOf(c).cooking, n = BOOK().filter(d => ck.book[d.id]).length, st = BOOK().filter(d => ck.book[d.id]?.star).length;
   page(c, `<button class="btn ghost small" data-cback>← Cuisine</button><div class="panel"><h3>${bare('j_book', '#ffb03a', 24)} Livre de cuisine</h3>
-    <p class="small">${n}/${P().dishes.length} plats · ${st}/${P().dishes.length} étoiles du chef</p>
-    <div class="rewards">${P().book.map(r => { const ok = r.n === 'stars' ? st >= P().dishes.length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'stars' ? `${st}/${P().dishes.length} ⭐` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div>
-    <div class="dex">${P().dishes.map(d => { const b = ck.book[d.id]; return `<button class="dexc ${b ? '' : 'unk'} ${b?.star ? 'shiny' : ''}" data-dish="${d.id}">${bare(d.icon, b ? '#ffb03a' : '#3a332b', 40)}<b>${b ? esc(d.name) : '???'}</b><span class="small muted">${b ? `× ${b.n}${b.star ? ' ⭐' : ''}` : 'niv. ' + d.lvl}</span></button>`; }).join('')}</div></div>`);
+    <p class="small">${n}/${BOOK().length} plats · ${st}/${BOOK().length} étoiles du chef</p>
+    <div class="rewards">${P().book.map(r => { const ok = r.n === 'stars' ? st >= BOOK().length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'stars' ? `${st}/${BOOK().length} ⭐` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div>
+    <div class="dex">${P().dishes.filter(d => !d.secret || ck.book[d.id]).map(d => { const b = ck.book[d.id]; return `<button class="dexc ${b ? '' : 'unk'} ${b?.star ? 'shiny' : ''}" data-dish="${d.id}">${bare(d.icon, b ? '#ffb03a' : '#3a332b', 40)}<b>${b ? esc(d.name) : '???'}</b><span class="small muted">${b ? `× ${b.n}${b.star ? ' ⭐' : ''}` : 'niv. ' + d.lvl}</span></button>`; }).join('')}</div></div>`);
   $('[data-cback]').onclick = () => cookingView(c);
   $$('[data-dish]').forEach(b => b.onclick = () => {
     const d = dishById(b.dataset.dish), bk = ck.book[d.id];

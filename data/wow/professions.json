@@ -1,114 +1,789 @@
 {
   "unlock": 10,
   "cap": 150,
-  "tiers": [[75, "Apprenti"], [150, "Compagnon"], [225, "Expert"], [300, "Artisan"]],
+  "tiers": [
+    [
+      75,
+      "Apprenti"
+    ],
+    [
+      150,
+      "Compagnon"
+    ],
+    [
+      225,
+      "Expert"
+    ],
+    [
+      300,
+      "Artisan"
+    ]
+  ],
   "profs": {
     "firstaid": {
-      "name": "Secourisme", "icon": "p_firstaid", "color": "#ff7a6a",
+      "name": "Secourisme",
+      "icon": "p_firstaid",
+      "color": "#ff7a6a",
       "how": "Monte en corrigeant tes erreurs à la Révision : chaque erreur soignée rapporte 2 points, chaque séance de Révision terminée 5 points.",
-      "master": { "A": ["Docteur Gustaf VanHowzen", "Theramore"], "H": ["Docteur Gregory Victor", "le Trépas d'Orgrim"] },
-      "masterLine": { "A": "« Une blessure bien pansée ne se rouvre pas. Une faute bien corrigée non plus. »", "H": "« Serre fort, ne pleure pas. Et révise tes fautes, guerrier. »" },
+      "master": {
+        "A": [
+          "Docteur Gustaf VanHowzen",
+          "Theramore"
+        ],
+        "H": [
+          "Docteur Gregory Victor",
+          "le Trépas d'Orgrim"
+        ]
+      },
+      "masterLine": {
+        "A": "« Une blessure bien pansée ne se rouvre pas. Une faute bien corrigée non plus. »",
+        "H": "« Serre fort, ne pleure pas. Et révise tes fautes, guerrier. »"
+      },
       "title": ", Secouriste"
     },
     "fishing": {
-      "name": "Pêche", "icon": "p_fishing", "color": "#5fb3ff",
+      "name": "Pêche",
+      "icon": "p_fishing",
+      "color": "#5fb3ff",
       "how": "Monte en pêchant au ponton : 5 lancers par jour. Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.",
-      "master": { "A": ["Nat Pagle", "le marais d'Âprefange"], "H": ["Nat Pagle", "le marais d'Âprefange"] },
-      "masterLine": { "A": "« Les poissons, ça cause. Faut juste savoir écouter. »", "H": "« Les poissons, ça cause. Faut juste savoir écouter. »" },
+      "master": {
+        "A": [
+          "Nat Pagle",
+          "le marais d'Âprefange"
+        ],
+        "H": [
+          "Nat Pagle",
+          "le marais d'Âprefange"
+        ]
+      },
+      "masterLine": {
+        "A": "« Les poissons, ça cause. Faut juste savoir écouter. »",
+        "H": "« Les poissons, ça cause. Faut juste savoir écouter. »"
+      },
       "title": ", Pêcheur"
     },
     "cooking": {
-      "name": "Cuisine", "icon": "p_cooking", "color": "#ffb03a",
+      "name": "Cuisine",
+      "icon": "p_cooking",
+      "color": "#ffb03a",
       "how": "Monte en cuisinant au fourneau : lis la recette en khmer et mets les bons ingrédients dans la marmite. Un plat agit sur tes 3 prochaines séances.",
-      "master": { "A": ["Daryl Riknussan", "Forgefer"], "H": ["Zamja", "Orgrimmar"] },
-      "masterLine": { "A": "« Une recette, c'est comme une phrase : chaque mot à sa place. »", "H": "« Bien manger, bien frapper. Lis la recette, apprenti. »" },
+      "master": {
+        "A": [
+          "Daryl Riknussan",
+          "Forgefer"
+        ],
+        "H": [
+          "Zamja",
+          "Orgrimmar"
+        ]
+      },
+      "masterLine": {
+        "A": "« Une recette, c'est comme une phrase : chaque mot à sa place. »",
+        "H": "« Bien manger, bien frapper. Lis la recette, apprenti. »"
+      },
       "title": ", Cuisinier"
     }
   },
   "mats": {
-    "linen": { "name": "Étoffe de lin", "icon": "m_cloth", "color": "#e8dcc0" },
-    "wool": { "name": "Étoffe de laine", "icon": "m_wool", "color": "#d8b48a" },
-    "boar": { "name": "Viande de sanglier", "icon": "m_meat", "color": "#d26a5a" },
-    "murloc": { "name": "Patte de murloc", "icon": "m_frogleg", "color": "#7fc48a" },
-    "kodo": { "name": "Viande de kodo", "icon": "m_steak", "color": "#c8563f" },
-    "dragonegg": { "name": "Œufs de dragonnet", "icon": "m_egg", "color": "#ff8a3a" },
-    "prahok": { "name": "Pâte de poisson fermentée", "icon": "m_jar", "color": "#b89b6a" }
+    "linen": {
+      "name": "Étoffe de lin",
+      "icon": "m_cloth",
+      "color": "#e8dcc0"
+    },
+    "wool": {
+      "name": "Étoffe de laine",
+      "icon": "m_wool",
+      "color": "#d8b48a"
+    },
+    "boar": {
+      "name": "Viande de sanglier",
+      "icon": "m_meat",
+      "color": "#d26a5a"
+    },
+    "murloc": {
+      "name": "Patte de murloc",
+      "icon": "m_frogleg",
+      "color": "#7fc48a"
+    },
+    "kodo": {
+      "name": "Viande de kodo",
+      "icon": "m_steak",
+      "color": "#c8563f"
+    },
+    "dragonegg": {
+      "name": "Œufs de dragonnet",
+      "icon": "m_egg",
+      "color": "#ff8a3a"
+    },
+    "prahok": {
+      "name": "Pâte de poisson fermentée",
+      "icon": "m_jar",
+      "color": "#b89b6a"
+    }
   },
   "bandages": [
-    { "id": "b1", "name": "Bandage en lin", "lvl": 1, "cost": 0, "mat": ["linen", 1], "heal": 0.15 },
-    { "id": "b2", "name": "Bandage épais en lin", "lvl": 40, "cost": 100, "mat": ["linen", 2], "heal": 0.25 },
-    { "id": "b3", "name": "Bandage en laine", "lvl": 80, "cost": 400, "mat": ["wool", 1], "heal": 0.35 },
-    { "id": "b4", "name": "Bandage épais en laine", "lvl": 120, "cost": 900, "mat": ["wool", 2], "heal": 0.45 }
+    {
+      "id": "b1",
+      "name": "Bandage en lin",
+      "lvl": 1,
+      "cost": 0,
+      "mat": [
+        "linen",
+        1
+      ],
+      "heal": 0.15
+    },
+    {
+      "id": "b2",
+      "name": "Bandage épais en lin",
+      "lvl": 40,
+      "cost": 100,
+      "mat": [
+        "linen",
+        2
+      ],
+      "heal": 0.25
+    },
+    {
+      "id": "b3",
+      "name": "Bandage en laine",
+      "lvl": 80,
+      "cost": 400,
+      "mat": [
+        "wool",
+        1
+      ],
+      "heal": 0.35
+    },
+    {
+      "id": "b4",
+      "name": "Bandage épais en laine",
+      "lvl": 120,
+      "cost": 900,
+      "mat": [
+        "wool",
+        2
+      ],
+      "heal": 0.45
+    }
   ],
   "fish": [
-    { "id": "goujon", "name": "Goujon brillant", "icon": "f_goujon", "color": "#cfe8ff", "rar": 0, "w": 30, "says": "word", "cm": [8, 16], "kg": [0.05, 0.2],
-      "lore": "Le petit poisson des rivières d'Elwynn et des Tarides. Il brille au soleil comme une pièce de cuivre, et il est si curieux qu'il mord à tout." },
-    { "id": "chat", "name": "Poisson-chat moustachu", "icon": "f_chat", "color": "#b8a06a", "rar": 0, "w": 30, "says": "word", "cm": [25, 60], "kg": [0.5, 3],
-      "lore": "Il vit dans la vase des Paluns et grogne quand on le sort de l'eau. Les vieux pêcheurs disent que ses moustaches devinent la pluie." },
-    { "id": "crabe", "name": "Crabe bleu de Kep", "icon": "f_crabe", "color": "#5fa8ff", "rar": 1, "w": 12, "says": "expr", "cm": [10, 22], "kg": [0.2, 0.9],
-      "lore": "Venu, dit-on, d'un port lointain où l'on le cuit au poivre vert de Kampot. À Kep, au Cambodge, son marché aux crabes fait la réputation de la ville." },
-    { "id": "truite", "name": "Truite tête-mithril", "icon": "f_truite", "color": "#c9d6e3", "rar": 1, "w": 12, "says": "expr", "cm": [30, 55], "kg": [0.8, 2.5],
-      "lore": "Sa tête dure comme le mithril lui permet de remonter les torrents des Hinterlands. Les nains de Forgefer s'en servent pour tester leurs hameçons." },
-    { "id": "jaune", "name": "Jaune-queue tacheté", "icon": "f_jaune", "color": "#ffd24a", "rar": 2, "w": 6, "says": "phrase", "cm": [35, 70], "kg": [1, 4],
-      "lore": "Il nage en bancs le long des côtes de Strangleronce. Sa queue dorée attire les murlocs, ce qui rend sa pêche plus mouvementée que prévu." },
-    { "id": "saumon", "name": "Saumon solécaille", "icon": "f_saumon", "color": "#ff9a7a", "rar": 2, "w": 6, "says": "phrase", "cm": [50, 90], "kg": [2, 7],
-      "lore": "Ses écailles reflètent le soleil couchant. Il remonte les rivières d'Alterac pour pondre, et saute si haut qu'on le pêche parfois en plein vol." },
-    { "id": "lutjan", "name": "Lutjan de nagefeu", "icon": "f_lutjan", "color": "#ff5a3d", "rar": 3, "w": 3, "says": "question", "cm": [45, 80], "kg": [2, 6],
-      "lore": "Il nage près des sources chaudes de Feralas et des failles volcaniques. Sa chair est si épicée qu'elle fait fumer les oreilles des ogres." },
-    { "id": "perche", "name": "Perche d'Angkor", "icon": "f_perche", "color": "#b48cff", "rar": 4, "w": 1, "says": "long", "cm": [60, 120], "kg": [4, 18],
-      "lore": "La reine du Grand Lac. On raconte qu'elle nageait déjà dans les douves des temples d'Angkor, et qu'un pêcheur khmer la relâcha un jour par respect. Nat Pagle en rêve la nuit." }
+    {
+      "id": "goujon",
+      "name": "Goujon brillant",
+      "icon": "f_goujon",
+      "color": "#cfe8ff",
+      "rar": 0,
+      "w": 30,
+      "says": "word",
+      "cm": [
+        8,
+        16
+      ],
+      "kg": [
+        0.05,
+        0.2
+      ],
+      "lore": "Le petit poisson des rivières d'Elwynn et des Tarides. Il brille au soleil comme une pièce de cuivre, et il est si curieux qu'il mord à tout."
+    },
+    {
+      "id": "chat",
+      "name": "Poisson-chat moustachu",
+      "icon": "f_chat",
+      "color": "#b8a06a",
+      "rar": 0,
+      "w": 30,
+      "says": "word",
+      "cm": [
+        25,
+        60
+      ],
+      "kg": [
+        0.5,
+        3
+      ],
+      "lore": "Il vit dans la vase des Paluns et grogne quand on le sort de l'eau. Les vieux pêcheurs disent que ses moustaches devinent la pluie."
+    },
+    {
+      "id": "crabe",
+      "name": "Crabe bleu de Kep",
+      "icon": "f_crabe",
+      "color": "#5fa8ff",
+      "rar": 1,
+      "w": 12,
+      "says": "expr",
+      "cm": [
+        10,
+        22
+      ],
+      "kg": [
+        0.2,
+        0.9
+      ],
+      "lore": "Venu, dit-on, d'un port lointain où l'on le cuit au poivre vert de Kampot. À Kep, au Cambodge, son marché aux crabes fait la réputation de la ville."
+    },
+    {
+      "id": "truite",
+      "name": "Truite tête-mithril",
+      "icon": "f_truite",
+      "color": "#c9d6e3",
+      "rar": 1,
+      "w": 12,
+      "says": "expr",
+      "cm": [
+        30,
+        55
+      ],
+      "kg": [
+        0.8,
+        2.5
+      ],
+      "lore": "Sa tête dure comme le mithril lui permet de remonter les torrents des Hinterlands. Les nains de Forgefer s'en servent pour tester leurs hameçons."
+    },
+    {
+      "id": "jaune",
+      "name": "Jaune-queue tacheté",
+      "icon": "f_jaune",
+      "color": "#ffd24a",
+      "rar": 2,
+      "w": 6,
+      "says": "phrase",
+      "cm": [
+        35,
+        70
+      ],
+      "kg": [
+        1,
+        4
+      ],
+      "lore": "Il nage en bancs le long des côtes de Strangleronce. Sa queue dorée attire les murlocs, ce qui rend sa pêche plus mouvementée que prévu."
+    },
+    {
+      "id": "saumon",
+      "name": "Saumon solécaille",
+      "icon": "f_saumon",
+      "color": "#ff9a7a",
+      "rar": 2,
+      "w": 6,
+      "says": "phrase",
+      "cm": [
+        50,
+        90
+      ],
+      "kg": [
+        2,
+        7
+      ],
+      "lore": "Ses écailles reflètent le soleil couchant. Il remonte les rivières d'Alterac pour pondre, et saute si haut qu'on le pêche parfois en plein vol."
+    },
+    {
+      "id": "lutjan",
+      "name": "Lutjan de nagefeu",
+      "icon": "f_lutjan",
+      "color": "#ff5a3d",
+      "rar": 3,
+      "w": 3,
+      "says": "question",
+      "cm": [
+        45,
+        80
+      ],
+      "kg": [
+        2,
+        6
+      ],
+      "lore": "Il nage près des sources chaudes de Feralas et des failles volcaniques. Sa chair est si épicée qu'elle fait fumer les oreilles des ogres."
+    },
+    {
+      "id": "perche",
+      "name": "Perche d'Angkor",
+      "icon": "f_perche",
+      "color": "#b48cff",
+      "rar": 4,
+      "w": 1,
+      "says": "long",
+      "cm": [
+        60,
+        120
+      ],
+      "kg": [
+        4,
+        18
+      ],
+      "lore": "La reine du Grand Lac. On raconte qu'elle nageait déjà dans les douves des temples d'Angkor, et qu'un pêcheur khmer la relâcha un jour par respect. Nat Pagle en rêve la nuit."
+    }
   ],
-  "rarity": [["commun", "#cfcfcf"], ["peu commun", "#5bd36b"], ["rare", "#4aa3ff"], ["épique", "#b48cff"], ["légendaire", "#ff9a2e"]],
+  "rarity": [
+    [
+      "commun",
+      "#cfcfcf"
+    ],
+    [
+      "peu commun",
+      "#5bd36b"
+    ],
+    [
+      "rare",
+      "#4aa3ff"
+    ],
+    [
+      "épique",
+      "#b48cff"
+    ],
+    [
+      "légendaire",
+      "#ff9a2e"
+    ]
+  ],
   "surprises": [
-    { "id": "boot", "name": "Vieille botte", "icon": "f_boot", "p": 0.08, "line": "Nat Pagle éclate de rire : « Belle prise ! Il te manque la deuxième pour aller danser. »" },
-    { "id": "bottle", "name": "Bouteille à la mer", "icon": "f_bottle", "p": 0.04, "line": "Un message roulé dans une bouteille. Lis-le et devine ce qu'il dit." },
-    { "id": "chest", "name": "Coffret du ponton", "icon": "f_chest", "p": 0.03, "line": "Un petit coffre plein de vase… et de pièces !" }
+    {
+      "id": "boot",
+      "name": "Vieille botte",
+      "icon": "f_boot",
+      "p": 0.08,
+      "line": "Nat Pagle éclate de rire : « Belle prise ! Il te manque la deuxième pour aller danser. »"
+    },
+    {
+      "id": "bottle",
+      "name": "Bouteille à la mer",
+      "icon": "f_bottle",
+      "p": 0.04,
+      "line": "Un message roulé dans une bouteille. Lis-le et devine ce qu'il dit."
+    },
+    {
+      "id": "chest",
+      "name": "Coffret du ponton",
+      "icon": "f_chest",
+      "p": 0.03,
+      "line": "Un petit coffre plein de vase… et de pièces !"
+    }
   ],
   "journal": [
-    { "n": 4, "id": "rod", "name": "Canne à pêche solide", "desc": "1 lancer de plus par jour" },
-    { "n": 8, "id": "friend", "name": "Titre « l'Ami des poissons »", "title": ", l'Ami des poissons" },
-    { "n": "shiny", "id": "turtle", "name": "Canne de Nat Pagle et monture Tortue de mer", "title": ", Chevaucheur de tortue", "desc": "toutes les espèces en version brillante" }
+    {
+      "n": 4,
+      "id": "rod",
+      "name": "Canne à pêche solide",
+      "desc": "1 lancer de plus par jour"
+    },
+    {
+      "n": 8,
+      "id": "friend",
+      "name": "Titre « l'Ami des poissons »",
+      "title": ", l'Ami des poissons"
+    },
+    {
+      "n": "shiny",
+      "id": "turtle",
+      "name": "Canne de Nat Pagle et monture Tortue de mer",
+      "title": ", Chevaucheur de tortue",
+      "desc": "toutes les espèces en version brillante"
+    }
   ],
   "pantry": {
-    "oil": ["ប្រេង", "huile"], "salt": ["អំបិល", "sel"], "flour": ["ម្សៅ", "farine"], "water": ["ទឹក", "eau"], "ginger": ["ខ្ញី", "gingembre"],
-    "lemongrass": ["ស្លឹកគ្រៃ", "citronnelle"], "pepper": ["ម្រេច", "poivre"], "garlic": ["ខ្ទឹមស", "ail"], "potato": ["ដំឡូង", "pomme de terre"],
-    "carrot": ["ការ៉ុត", "carotte"], "egg": ["ស៊ុត", "œuf"], "chili": ["ម្ទេស", "piment"], "shallot": ["ខ្ទឹមក្រហម", "échalote"], "banana": ["ស្លឹកចេក", "feuille de bananier"],
-    "lime": ["ក្រូចឆ្មា", "citron vert"], "sugar": ["ស្ករ", "sucre"], "coconut": ["ខ្ទិះដូង", "lait de coco"], "rice": ["បាយ", "riz"], "fishsauce": ["ទឹកត្រី", "sauce de poisson"]
+    "oil": [
+      "ប្រេង",
+      "huile"
+    ],
+    "salt": [
+      "អំបិល",
+      "sel"
+    ],
+    "flour": [
+      "ម្សៅ",
+      "farine"
+    ],
+    "water": [
+      "ទឹក",
+      "eau"
+    ],
+    "ginger": [
+      "ខ្ញី",
+      "gingembre"
+    ],
+    "lemongrass": [
+      "ស្លឹកគ្រៃ",
+      "citronnelle"
+    ],
+    "pepper": [
+      "ម្រេច",
+      "poivre"
+    ],
+    "garlic": [
+      "ខ្ទឹមស",
+      "ail"
+    ],
+    "potato": [
+      "ដំឡូង",
+      "pomme de terre"
+    ],
+    "carrot": [
+      "ការ៉ុត",
+      "carotte"
+    ],
+    "egg": [
+      "ស៊ុត",
+      "œuf"
+    ],
+    "chili": [
+      "ម្ទេស",
+      "piment"
+    ],
+    "shallot": [
+      "ខ្ទឹមក្រហម",
+      "échalote"
+    ],
+    "banana": [
+      "ស្លឹកចេក",
+      "feuille de bananier"
+    ],
+    "lime": [
+      "ក្រូចឆ្មា",
+      "citron vert"
+    ],
+    "sugar": [
+      "ស្ករ",
+      "sucre"
+    ],
+    "coconut": [
+      "ខ្ទិះដូង",
+      "lait de coco"
+    ],
+    "rice": [
+      "បាយ",
+      "riz"
+    ],
+    "fishsauce": [
+      "ទឹកត្រី",
+      "sauce de poisson"
+    ]
   },
   "dishes": [
-    { "id": "goujons", "name": "Goujons croustillants", "lvl": 1, "main": ["fish", "goujon"], "pantry": ["oil", "salt", "flour"], "fx": { "xp": 0.05 }, "icon": "d_fried", "eff": "+5 % d'XP", "cost": 0,
-      "lore": "Le plat du pêcheur pressé : une poignée de goujons, de la farine et une poêle bien chaude." },
-    { "id": "moustachu", "name": "Ragoût du moustachu", "lvl": 15, "main": ["fish", "chat"], "pantry": ["water", "ginger", "lemongrass"], "fx": { "dishFirstErr": 1 }, "icon": "d_stew", "eff": "Moustache de sage : ta première erreur de chaque combat ne coûte pas de PV", "cost": 50,
-      "lore": "Un ragoût qui mijote longtemps, comme un vieux sage qui réfléchit avant de répondre." },
-    { "id": "murloc", "name": "Brochettes de murloc", "lvl": 25, "main": ["mat", "murloc"], "pantry": ["salt", "pepper", "oil"], "fx": { "assaultIn": 0.5 }, "icon": "d_kebab", "eff": "Peau visqueuse : les assauts ratés font moitié moins mal", "cost": 100,
-      "lore": "Mrglglgl ! Croquant dehors, gluant dedans. Les coups glissent dessus." },
-    { "id": "crabe", "name": "Crabe de Kep au poivre de Kampot", "lvl": 35, "main": ["fish", "crabe"], "pantry": ["pepper", "garlic", "oil"], "fx": { "critHeal": 0.04 }, "icon": "d_crab", "eff": "Pince-moi ! Chaque coup critique te rend un peu de PV", "cost": 150,
-      "lore": "La gloire de Kep, au Cambodge : du crabe sauté au poivre vert de Kampot. On croque les pinces entre deux coups." },
-    { "id": "ouest", "name": "Ragoût de la Marche de l'Ouest", "lvl": 45, "main": ["mat", "boar"], "pantry": ["potato", "carrot", "water"], "fx": { "hp": 0.05, "restK": 0.25 }, "icon": "d_pot", "eff": "Plat réconfortant : +5 % de PV et plus de repos entre les séances", "cost": 200,
-      "lore": "La recette de Salma Saldean, à la ferme des Saldean. Elle réchauffe les soldats et les fermiers de la Marche de l'Ouest depuis des années." },
-    { "id": "truite", "name": "Truite en croûte de mithril", "lvl": 55, "main": ["fish", "truite"], "pantry": ["flour", "egg", "salt"], "fx": { "hp": 0.1 }, "icon": "d_fish", "eff": "+10 % de PV (et un sourire en acier)", "cost": 250,
-      "lore": "Une croûte si dure que les nains la cassent au marteau. Dedans, une truite tendre qui donne des forces." },
-    { "id": "chili", "name": "Chili haleine-de-dragon", "lvl": 70, "main": ["mat", "dragonegg"], "pantry": ["chili", "shallot", "oil"], "fx": { "burp": 0.15 }, "icon": "d_chili", "eff": "Rot de feu : 15 % de chances qu'une bonne réponse lâche un rot enflammé, qui porte un coup en plus", "cost": 0, "drop": true,
+    {
+      "id": "goujons",
+      "name": "Goujons croustillants",
+      "lvl": 1,
+      "main": [
+        "fish",
+        "goujon"
+      ],
+      "pantry": [
+        "oil",
+        "salt",
+        "flour"
+      ],
+      "fx": {
+        "xp": 0.05
+      },
+      "icon": "d_fried",
+      "eff": "+5 % d'XP",
+      "cost": 0,
+      "lore": "Le plat du pêcheur pressé : une poignée de goujons, de la farine et une poêle bien chaude."
+    },
+    {
+      "id": "moustachu",
+      "name": "Ragoût du moustachu",
+      "lvl": 15,
+      "main": [
+        "fish",
+        "chat"
+      ],
+      "pantry": [
+        "water",
+        "ginger",
+        "lemongrass"
+      ],
+      "fx": {
+        "dishFirstErr": 0.5
+      },
+      "icon": "d_stew",
+      "eff": "Moustache de sage : ta première erreur de chaque combat ne coûte que la moitié des PV",
+      "cost": 50,
+      "lore": "Un ragoût qui mijote longtemps, comme un vieux sage qui réfléchit avant de répondre."
+    },
+    {
+      "id": "murloc",
+      "name": "Brochettes de murloc",
+      "lvl": 25,
+      "main": [
+        "mat",
+        "murloc"
+      ],
+      "pantry": [
+        "salt",
+        "pepper",
+        "oil"
+      ],
+      "fx": {
+        "assaultIn": 0.15
+      },
+      "icon": "d_kebab",
+      "eff": "Peau visqueuse : les assauts ratés font 15 % de dégâts en moins",
+      "cost": 100,
+      "lore": "Mrglglgl ! Croquant dehors, gluant dedans. Les coups glissent dessus."
+    },
+    {
+      "id": "crabe",
+      "name": "Crabe de Kep au poivre de Kampot",
+      "lvl": 35,
+      "main": [
+        "fish",
+        "crabe"
+      ],
+      "pantry": [
+        "pepper",
+        "garlic",
+        "oil"
+      ],
+      "fx": {
+        "critHeal": 0.07
+      },
+      "icon": "d_crab",
+      "eff": "Pince-moi ! Chaque coup critique te rend 7 % de tes PV",
+      "cost": 150,
+      "lore": "La gloire de Kep, au Cambodge : du crabe sauté au poivre vert de Kampot. On croque les pinces entre deux coups."
+    },
+    {
+      "id": "ouest",
+      "name": "Ragoût de la Marche de l'Ouest",
+      "lvl": 45,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "potato",
+        "carrot",
+        "water"
+      ],
+      "fx": {
+        "hp": 0.05,
+        "restK": 0.25
+      },
+      "icon": "d_pot",
+      "eff": "Plat réconfortant : +5 % de PV et plus de repos entre les séances",
+      "cost": 200,
+      "lore": "La recette de Salma Saldean, à la ferme des Saldean. Elle réchauffe les soldats et les fermiers de la Marche de l'Ouest depuis des années."
+    },
+    {
+      "id": "truite",
+      "name": "Truite en croûte de mithril",
+      "lvl": 55,
+      "main": [
+        "fish",
+        "truite"
+      ],
+      "pantry": [
+        "flour",
+        "egg",
+        "salt"
+      ],
+      "fx": {
+        "hp": 0.08
+      },
+      "icon": "d_fish",
+      "eff": "+8 % de PV (et un sourire en acier)",
+      "cost": 250,
+      "lore": "Une croûte si dure que les nains la cassent au marteau. Dedans, une truite tendre qui donne des forces."
+    },
+    {
+      "id": "chili",
+      "name": "Chili haleine-de-dragon",
+      "lvl": 70,
+      "main": [
+        "mat",
+        "dragonegg"
+      ],
+      "pantry": [
+        "chili",
+        "shallot",
+        "oil"
+      ],
+      "fx": {
+        "burp": 0.15
+      },
+      "icon": "d_chili",
+      "eff": "Rot de feu : 15 % de chances qu'une bonne réponse lâche un rot enflammé, qui porte un coup en plus",
+      "cost": 0,
+      "drop": true,
       "hint": "On dit qu'un boss de donjon garde la recette dans ses poches…",
-      "lore": "Une recette volée à un dragonnet de la Montagne de Rochenoire. À ne pas manger près d'une bibliothèque." },
-    { "id": "papillote", "name": "Jaune-queue en papillote", "lvl": 80, "main": ["fish", "jaune"], "pantry": ["banana", "lime", "garlic"], "fx": { "elim": 3 }, "icon": "d_leaf", "eff": "Œil de lynx : sur 3 questions à choix par combat, une mauvaise réponse s'efface d'emblée", "cost": 350,
-      "lore": "Cuit dans une feuille de bananier, comme au bord du Mékong. Le citron vert réveille les yeux." },
-    { "id": "loklak", "name": "Lok lak de kodo", "lvl": 90, "main": ["mat", "kodo"], "pantry": ["pepper", "lime", "salt"], "fx": { "crit": 0.05 }, "icon": "d_steak", "eff": "+5 % de critique", "cost": 400,
-      "lore": "Le lok lak cambodgien, avec sa sauce poivre, sel et citron vert… mais au kodo des Tarides. Tranchant comme une bonne réponse." },
-    { "id": "saumon", "name": "Saumon solécaille fumé", "lvl": 100, "main": ["fish", "saumon"], "pantry": ["salt", "sugar", "pepper"], "fx": { "between": 0.15 }, "icon": "d_smoke", "eff": "Repos du pêcheur : meilleure récupération entre deux boss", "cost": 500,
-      "lore": "Fumé lentement au bois d'Alterac. On le mange au calme, et on repart frais." },
-    { "id": "prahok", "name": "Prahok de Tanaris", "lvl": 110, "main": ["mat", "prahok"], "pantry": ["chili", "shallot", "lime"], "fx": { "prahok": 1 }, "icon": "d_jar", "eff": "Haleine redoutable : le boss recule, son premier assaut n'a pas lieu", "cost": 0, "drop": true,
+      "lore": "Une recette volée à un dragonnet de la Montagne de Rochenoire. À ne pas manger près d'une bibliothèque."
+    },
+    {
+      "id": "papillote",
+      "name": "Jaune-queue en papillote",
+      "lvl": 80,
+      "main": [
+        "fish",
+        "jaune"
+      ],
+      "pantry": [
+        "banana",
+        "lime",
+        "garlic"
+      ],
+      "fx": {
+        "elim": 2
+      },
+      "icon": "d_leaf",
+      "eff": "Œil de lynx : sur 2 questions à choix par combat, une mauvaise réponse s'efface d'emblée",
+      "cost": 350,
+      "lore": "Cuit dans une feuille de bananier, comme au bord du Mékong. Le citron vert réveille les yeux."
+    },
+    {
+      "id": "loklak",
+      "name": "Lok lak de kodo",
+      "lvl": 90,
+      "main": [
+        "mat",
+        "kodo"
+      ],
+      "pantry": [
+        "pepper",
+        "lime",
+        "salt"
+      ],
+      "fx": {
+        "crit": 0.08
+      },
+      "icon": "d_steak",
+      "eff": "+8 % de critique",
+      "cost": 400,
+      "lore": "Le lok lak cambodgien, avec sa sauce poivre, sel et citron vert… mais au kodo des Tarides. Tranchant comme une bonne réponse."
+    },
+    {
+      "id": "saumon",
+      "name": "Saumon solécaille fumé",
+      "lvl": 100,
+      "main": [
+        "fish",
+        "saumon"
+      ],
+      "pantry": [
+        "salt",
+        "sugar",
+        "pepper"
+      ],
+      "fx": {
+        "between": 0.15
+      },
+      "icon": "d_smoke",
+      "eff": "Repos du pêcheur : meilleure récupération entre deux boss",
+      "cost": 500,
+      "lore": "Fumé lentement au bois d'Alterac. On le mange au calme, et on repart frais."
+    },
+    {
+      "id": "prahok",
+      "name": "Prahok de Tanaris",
+      "lvl": 110,
+      "main": [
+        "mat",
+        "prahok"
+      ],
+      "pantry": [
+        "chili",
+        "shallot",
+        "lime"
+      ],
+      "fx": {
+        "prahok": 1
+      },
+      "icon": "d_jar",
+      "eff": "Haleine redoutable : le boss recule, son premier assaut n'a pas lieu",
+      "cost": 0,
+      "drop": true,
       "hint": "Une recette qui sent fort… Un boss de donjon la cache peut-être.",
-      "lore": "Le prahok, pâte de poisson fermentée du Cambodge, version désert de Tanaris. Son odeur fait reculer les ogres." },
-    { "id": "lutjan", "name": "Lutjan nagefeu flambé", "lvl": 125, "main": ["fish", "lutjan"], "pantry": ["chili", "oil", "lemongrass"], "fx": { "time": 3 }, "icon": "d_flame", "eff": "Nageoires véloces : +3 secondes à chaque chrono", "cost": 700,
-      "lore": "Flambé au-dessus des sources chaudes de Feralas. Il donne au mangeur l'agilité d'un poisson dans le courant." },
-    { "id": "amok", "name": "Amok royal d'Angkor", "lvl": 145, "main": ["fish", "perche"], "pantry": ["coconut", "banana", "lemongrass", "egg"], "fx": { "xp": 0.1, "hp": 0.1, "parryGold": 15 }, "icon": "d_royal", "eff": "Festin royal : +10 % d'XP, +10 % de PV, et chaque assaut paré rapporte quelques pièces", "cost": 0, "gift": true,
+      "lore": "Le prahok, pâte de poisson fermentée du Cambodge, version désert de Tanaris. Son odeur fait reculer les ogres."
+    },
+    {
+      "id": "lutjan",
+      "name": "Lutjan nagefeu flambé",
+      "lvl": 125,
+      "main": [
+        "fish",
+        "lutjan"
+      ],
+      "pantry": [
+        "chili",
+        "oil",
+        "lemongrass"
+      ],
+      "fx": {
+        "time": 4
+      },
+      "icon": "d_flame",
+      "eff": "Nageoires véloces : +4 secondes à chaque chrono",
+      "cost": 700,
+      "lore": "Flambé au-dessus des sources chaudes de Feralas. Il donne au mangeur l'agilité d'un poisson dans le courant."
+    },
+    {
+      "id": "amok",
+      "name": "Amok royal d'Angkor",
+      "lvl": 145,
+      "main": [
+        "fish",
+        "perche"
+      ],
+      "pantry": [
+        "coconut",
+        "banana",
+        "lemongrass",
+        "egg"
+      ],
+      "fx": {
+        "xp": 0.1,
+        "hp": 0.1,
+        "parryGold": 15
+      },
+      "icon": "d_royal",
+      "eff": "Festin royal : +10 % d'XP, +10 % de PV, et chaque assaut paré rapporte quelques pièces",
+      "cost": 0,
+      "gift": true,
       "hint": "Nat Pagle t'apprendra cette recette le jour où tu lui montreras une Perche d'Angkor.",
-      "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple." }
+      "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple."
+    },
+    {
+      "id": "banquet",
+      "name": "Banquet d'Azeroth",
+      "lvl": 150,
+      "main": [
+        "fish",
+        "saumon"
+      ],
+      "pantry": [
+        "rice",
+        "coconut",
+        "lemongrass",
+        "chili"
+      ],
+      "fx": {},
+      "icon": "d_royal",
+      "secret": true,
+      "bg": true,
+      "eff": "Avant un champ de bataille : toute ton escouade est rassasiée, +6 % de PV et +6 % d'attaque pour tout le match",
+      "hint": "La recette secrète des chefs qui ont rempli tout leur livre, avec toutes les étoiles.",
+      "lore": "Une grande table dressée au milieu du camp : riz au lait de coco, saumon à la citronnelle, piment pour le courage. Les soldats qui en mangent se battent comme un seul homme."
+    }
   ],
   "book": [
-    { "n": 5, "id": "apron", "name": "Tablier de cuisinier", "desc": "cosmétique" },
-    { "n": 10, "id": "pot", "name": "Titre « le Cordon-bleu » et Marmite du chef", "title": ", le Cordon-bleu", "desc": "les plats durent 4 séances" },
-    { "n": "stars", "id": "toque", "name": "Toque de chef et recette du Banquet d'Azeroth", "title": ", Chef d'Azeroth", "desc": "toutes les étoiles du chef" }
+    {
+      "n": 5,
+      "id": "apron",
+      "name": "Tablier de cuisinier",
+      "desc": "cosmétique"
+    },
+    {
+      "n": 10,
+      "id": "pot",
+      "name": "Titre « le Cordon-bleu » et Marmite du chef",
+      "title": ", le Cordon-bleu",
+      "desc": "les plats durent 4 séances"
+    },
+    {
+      "n": "stars",
+      "id": "toque",
+      "name": "Toque de chef et recette du Banquet d'Azeroth",
+      "title": ", Chef d'Azeroth",
+      "desc": "toutes les étoiles du chef"
+    }
   ]
 }

@@ -974,6 +974,7 @@ function bgView(id) {
     <p class="small muted">${sp ? `Sort de rang ${P.spellRank} : <b>${esc(sp.name)}</b>. ${esc(sp.desc)}` : `Au rang ${P.spellRank}, tu apprendras un sort de champ de bataille : ${esc(P.spells[c.cls].name)}.`}</p></div>
     <div class="panel"><h3>Consommables</h3>
       ${['elixir', 'whet'].map(k => { const x = P.shop.find(s => s.id === k); return `<label class="item"><span><input type="checkbox" data-use="${k}" ${has(k) ? 'checked' : 'disabled'}> ${esc(x.name)}</span><span class="small muted">× ${c.bag[k] || 0}</span></label>`; }).join('')}
+      ${has('dish_banquet') ? `<label class="item"><span><input type="checkbox" data-use="dish_banquet" checked> 🍲 Banquet d'Azeroth</span><span class="small muted">× ${c.bag.dish_banquet} · toute l'escouade +6 % PV et attaque</span></label>` : ''}
       <div class="item"><span>${esc(P.shop.find(s => s.id === 'potion').name)}</span><span class="small muted">× ${c.bag.potion || 0}</span></div>
       <p class="small muted">L'élixir et la pierre servent pour tout le match. La potion se boit au moment clé d'une scène, si tu le décides (une par match).</p></div>
     <button class="btn block" data-go ${c.pvp.tokens > 0 ? '' : 'disabled'}>${icon('token', { frame: false, size: 18 })} Entrer dans la bataille (1 jeton · il t'en reste ${c.pvp.tokens})</button>
@@ -982,7 +983,7 @@ function bgView(id) {
   $('[data-editsquad]')?.addEventListener('click', () => buildingView('barracks'));
   $('[data-go]').onclick = () => {
     const use = k => !!$(`[data-use="${k}"]`)?.checked && has(k);
-    playMatch(b, { elixir: use('elixir'), whet: use('whet') });
+    playMatch(b, { elixir: use('elixir'), whet: use('whet'), banquet: use('dish_banquet') });
   };
   scrollTo(0, 0);
 }
@@ -998,6 +999,7 @@ async function playMatch(b, use) {
   c.pvp.tokens--; c.pvp.played++;
   if (use.elixir) c.bag.elixir--;
   if (use.whet) c.bag.whet--;
+  if (use.banquet) c.bag.dish_banquet--;
   saveLocal();
   document.body.classList.add('in-run');
   const rk = `${b.id}.${c.faction}`, recent = (c.pvp.recent ||= {})[rk] || [];
@@ -1007,6 +1009,7 @@ async function playMatch(b, use) {
     const s = scenes[i];
     const { allies, foes } = squads(c, b, pickComp());
     const hero = heroUnit(c, use), team = [hero, ...allies];
+    if (use.banquet) team.forEach(u => { u.max = u.hp = Math.round(u.max * 1.06); u.atk *= 1.06; });   // Banquet d'Azeroth : toute l'escouade rassasiée
     const won = res.filter(Boolean).length, lost = res.length - won;
     const stake = i === 2 ? b.stakes.tie : i === 1 ? (won ? 'Une scène d\'avance : gagne celle-ci et la bataille est à toi.' : 'Tu es mené : gagne cette scène pour rester en vie.') : '';
     const pick = await sceneIntro(b, s, i, res, team, stake, foes);
@@ -1596,7 +1599,8 @@ function runSession(cfg) {
   const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
-  consumeDish(c); c._healed = 0;   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
+  if (!(cfg.hp0 != null && cfg.did && c.dhp?.did === cfg.did)) consumeDish(c);   // un donjon entier compte pour une seule séance
+  c._healed = 0;   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
     // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
@@ -2159,8 +2163,8 @@ function runSession(cfg) {
         if (R.demon > 0) { dmg *= 2; tag = '😈'; }
         if (TL.madness) { R.mad++; if (R.mad >= TL.madness - (TL.madnessFast || 0)) { R.mad = 0; R.madReady = true; later(() => floatText('🌀 Folie chargée : frappe !'), 500); } }
         R.lastErr = { hp: R.hp, i: R.i, errs: R.errs - 1 };
+        if (TL.dishFirstErr && R.errs === 1 && !info.landed) { dmg *= 1 - TL.dishFirstErr; later(() => floatText('🍲 Moustache de sage : dégâts réduits de moitié'), 400); }
         if (R.tIgn && !info.landed) { R.tIgn = false; if (TL.ignoreErr === 'dungeon' && dungeonRun) DF.ign = true; dmg = 0; later(() => floatText(`🛡️ ${talentName('ignoreErr')} : aucun dégât`), 80); }
-        else if (TL.dishFirstErr && R.errs === 1 && !info.landed) later(() => floatText('🍲 Moustache de sage : aucun dégât'), 80);
         else if (!info.landed && hurt(dmg) !== 'dodge') later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);   // un coup de signature tombé a déjà frappé
         if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
       }

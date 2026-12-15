@@ -4,7 +4,7 @@ import fs from 'fs';
 const R = new URL('..', import.meta.url).pathname;
 const G = await import(R + 'js/game.js');
 const j = p => JSON.parse(fs.readFileSync(R + p, 'utf8'));
-Object.assign(G.D, { classes: j('data/wow/classes.json'), items: j('data/wow/items.json'), dungeons: j('data/wow/dungeons.json'), talents: j('data/wow/talents.json'), units: [] });
+Object.assign(G.D, { classes: j('data/wow/classes.json'), items: j('data/wow/items.json'), dungeons: j('data/wow/dungeons.json'), talents: j('data/wow/talents.json'), prof: j('data/wow/professions.json'), units: [] });
 for (let i = 0; i <= 10; i++) { const u = j(`data/units/a1-${String(i).padStart(2, '0')}.json`); G.D.units.push(u); G.D.unitById[u.id] = u; }
 const E = process.env, SL = +(E.SLOPE || .13), HA = +(E.HA || .05), HB = +(E.HB || .06), ET = +(E.ETIER || 1.15), EV = +(E.EEV || 3), GQ = +(E.GQ || 1);
 if (E.CD) { G.STAT_FX.crit = m => m / +E.CD; G.STAT_FX.critMax = +(E.CM || .3); }
@@ -15,6 +15,7 @@ const xpFor = L => { let x = 0; for (let l = 1; l < L; l++) x += G.xpToNext(l); 
 // Personnage type au moment de l'unité ui : niveau de fin d'unité, meilleur butin des donjons précédents
 function hero(ui, cls, path, gearQ) {
   const u = G.D.units[ui], c = { cls, faction: 'A', xp: xpFor(u.levels[1] - 1), eq: {}, stars: {}, kills: {}, bag: {}, talents: [], exam: {} };
+  if (E.DISH) c.prof = { cooking: { active: { id: E.DISH, left: 3 } } };   // plat de Cuisine (DISH=amok…)
   // unités précédentes terminées (points de talent)
   for (let k = 1; k < ui; k++) { const v = G.D.units[k]; v.quests.forEach(q => c.stars[`${v.id}.${q.id}`] = 3); c.kills[`${v.id}.elite`] = 1; const d = G.dungeonOf(c, v); if (d) G.D.dungeons[d].bosses.forEach(b => c.kills[`${d}.${b.id}`] = 1); }
   // équipement : meilleur objet par emplacement parmi les butins des donjons des unités précédentes
@@ -32,7 +33,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
   const max = G.maxHP(c), crit = G.critChance(c), dodge = G.dodgeChance(c), regen = G.regenPV(c);
   let hp = Math.min(max, hp0 ?? max), boss = n + (hard ? Math.floor(G.combatTalentPts(c) / 2) : 0), errs = 0, okN = 0, atk = 0, fastRun = true;
   const WR = .35, LS = .3, QK = .35;   // part d'exercices à écrire, d'écoute, de réponses en moins de 3 s
-  let lastOk = true, mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = false, inv = 0, judge = 0, demon = 0, wall = false, used = {};
+  let lastOk = true, mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = !!TL.prahok, inv = 0, judge = 0, demon = 0, wall = false, used = {};
   if (TL.totems) TL.dmgIn = (TL.dmgIn || 0) + .06 * (1 + (TL.totemK || 0)) * Math.min(2, TL.totems);
   let shield = TL.shieldStart ? 1 : 0, ign = !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && st.ignUsed), heal25 = !!TL.heal25, cheat = !!TL.cheatDeath, opener = TL.opener || 0;
   let charges = (ab.charges || 0) + (ab.charges ? TL.extraCharge : 0), rage = TL.rage || 0, energy = TL.energy || 0, elimNext = 0, tElim = TL.elim || 0, skip = false, revived = false, pot = potions;
@@ -69,7 +70,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
       const cr = Math.random() < crit * (wr ? 1 + (TL.critWrite || 0) : 1) * (ls ? 1 + (TL.critListen || 0) : 1) || opener > 0 || (TL.execute && boss <= (n / 4)) || (TL.quickCrit && Math.random() < QK);
       if (opener > 0) opener--;
       boss -= (cr && boss > 1 ? 2 : 1) + (TL.double && Math.random() < TL.double ? 1 : 0) + (TL.dot && okN % TL.dot === 0 ? 1 : 0)
-        + (judge > 0 ? (judge--, 1) : 0) + (demon > 0 ? 1 : 0) + (madReady ? (madReady = false, 1 + (TL.madnessDmg || 0)) : 0) + (TL.seal && okN % TL.seal === 0 ? 1 : 0);
+        + (TL.burp && Math.random() < TL.burp ? 1 : 0) + (judge > 0 ? (judge--, 1) : 0) + (demon > 0 ? 1 : 0) + (madReady ? (madReady = false, 1 + (TL.madnessDmg || 0)) : 0) + (TL.seal && okN % TL.seal === 0 ? 1 : 0);
       if (cr) { if (TL.critRage) rage = Math.min(100, rage + TL.critRage); if (TL.critHeal) hp = Math.min(max, hp + Math.round(max * TL.critHeal)); if (TL.poison) poisonT = TL.poison; }
       if (TL.comboRage && okN % 3 === 0) rage = Math.min(100, rage + TL.comboRage);
       if (hp < max) hp = Math.min(max, hp + regen * (TL.lowRegen && hp < max / 2 ? 2 : 1) + (TL.healTotem ? 4 : 0));
@@ -77,7 +78,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
       if (ab.kind === 'rage') rage = Math.min(100, rage + 25); if (ab.kind === 'energy') energy = Math.min(100, energy + 20);
     } else {
       errs++;
-      let d = ERR; if (TL.firstErr && errs === 1) d /= 2;
+      let d = ERR; if (TL.firstErr && errs === 1) d /= 2; if (TL.dishFirstErr && errs === 1) d *= 1 - TL.dishFirstErr;
       if (TL.madness && ++mad >= TL.madness - (TL.madnessFast || 0)) { mad = 0; madReady = true; }
       if (ign) { ign = false; if (TL.ignoreErr === 'dungeon') st.ignUsed = true; } else hurt(d);
     }
