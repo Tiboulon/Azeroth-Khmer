@@ -34,7 +34,7 @@ export function profView(c) {
   const ad = activeDish(c), d = ad && dishById(ad.id);
   const nErr = Object.keys(c.errors || {}).length;
   return `<div class="panel"><h3>${bare('anvil', 'var(--gold)', 24)} Métiers</h3><p class="small muted">Trois métiers secondaires, ouverts à tous. Les métiers principaux (Alchimie, Forge, Enchantement, Couture, Ingénierie) arriveront ensuite.</p>
-    ${d ? `<div class="dishon">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''} après celle-ci</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
+    ${d ? `<div class="dishon">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''} (un donjon complet en compte 3)</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
     <div class="list">${row('firstaid', nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner en Révision` : 'Aucune erreur à soigner')}${row('fishing', castsLeft(c) ? `${castsLeft(c)} lancer${castsLeft(c) > 1 ? 's' : ''} aujourd'hui${sunday() ? ' · concours du dimanche !' : ''}` : 'Plus de lancers aujourd\'hui : reviens demain')}${row('cooking', ad ? 'Un plat est en cours' : cookable(c).length ? `${cookable(c).length} plat${cookable(c).length > 1 ? 's' : ''} à cuisiner` : 'Pêche ou combats pour les ingrédients')}</div></div>
     ${matsPanel(c)}`;
 }
@@ -271,7 +271,7 @@ function cookingView(c) {
   const ck = profOf(c).cooking, sk = ck.sk, ad = activeDish(c), cur = ad && dishById(ad.id);
   const dishesInBag = P().dishes.filter(d => c.bag['dish_' + d.id] > 0);
   page(c, `${backBtn}${headHTML('cooking', c)}
-    ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''} après celle-ci</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
+    ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''} (un donjon complet en compte 3)</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
     ${dishesInBag.length ? `<div class="panel"><h3>Plats prêts</h3><div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span>${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}</div>`).join('')}</div></div>` : ''}
     <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
@@ -289,7 +289,7 @@ async function eat(c, d) {
   const ck = profOf(c).cooking, cur = activeDish(c);
   if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return;
   c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 4 : 3 }; saveLocal(); sfx('heal');
-  toast(`😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 4 : 3} séances`); cookingView(c);
+  toast(`😋 ${esc(d.name)} : rassasié pour ${ck.pot ? '4 séances, ou un donjon et une séance' : '3 séances ou un donjon complet'}`); cookingView(c);
 }
 // Le fourneau : lire la recette en khmer et mettre les bons ingrédients dans la marmite
 function stove(c, d) {
@@ -322,7 +322,7 @@ async function finishCook(c, d, ok, errs) {
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · pendant ${ck.pot ? 4 : 3} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
+    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? '4 séances, ou un donjon et une séance' : '3 séances ou un donjon complet'}`}</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
     : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small">🍳 Cuisine +${r.gain}</p>`,
     ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
   if (d.bg) return cookingView(c);
@@ -332,7 +332,7 @@ async function finishCook(c, d, ok, errs) {
 function bookRewards(c) {
   const ck = profOf(c).cooking, T = profOf(c).titles, n = BOOK().filter(d => ck.book[d.id]).length, all = BOOK().every(d => ck.book[d.id]?.star), out = [];
   if (n >= 5 && !ck.apron) { ck.apron = true; out.push('<p>🎁 Livre de cuisine : le <b>Tablier de cuisinier</b> !</p>'); }
-  if (n >= 10 && !ck.pot) { ck.pot = true; T.push(', le Cordon-bleu'); out.push('<p>🎁 Titre <b>« le Cordon-bleu »</b> et la <b>Marmite du chef</b> : tes plats durent 4 séances.</p>'); }
+  if (n >= 10 && !ck.pot) { ck.pot = true; T.push(', le Cordon-bleu'); out.push('<p>🎁 Titre <b>« le Cordon-bleu »</b> et la <b>Marmite du chef</b> : tes plats durent une séance de plus (4 séances, ou un donjon et une séance).</p>'); }
   if (all && !ck.toque) { ck.toque = true; T.push(", Chef d'Azeroth"); out.push('<p>🎁 Toutes les étoiles du chef : la <b>Toque de chef</b>, le titre « Chef d\'Azeroth » et la recette secrète du <b>Banquet d\'Azeroth</b> !</p>'); }
   return out;
 }

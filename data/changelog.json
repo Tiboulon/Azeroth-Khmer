@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.55.3", "date": "2026-12-15", "title": "Plats : 3 séances ou un donjon",
+    "items": [
+      "Un plat tient 3 séances (leçons, révisions ou combats isolés), ou un donjon complet, comme un buff de nourriture qu'on prend avant une instance. Le donjon coûte ses 3 séances au premier boss, puis le plat tient jusqu'au dernier boss.",
+      "Marmite du chef (livre de cuisine, 10 plats) : une séance de plus, soit 4 séances, ou un donjon et encore une séance après."
+    ]
+  },
+  {
     "v": "0.55.2", "date": "2026-12-15", "title": "Métiers dès le niveau 3",
     "items": [
       "Les métiers secondaires (Secourisme, Pêche, Cuisine) s'ouvrent maintenant au niveau 3 du héros, et non plus au niveau 10 du Bastion. On peut pêcher, cuisiner et fabriquer des bandages dès le début, et en profiter dans les premiers donjons. Les métiers principaux viendront plus tard avec les bâtiments du Bastion.",

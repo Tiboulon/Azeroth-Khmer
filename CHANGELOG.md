@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.55.3 — Plats : 3 séances ou un donjon
+*15 décembre 2026*
+
+- Un plat tient 3 séances (leçons, révisions ou combats isolés), ou un donjon complet, comme un buff de nourriture qu'on prend avant une instance. Le donjon coûte ses 3 séances au premier boss, puis le plat tient jusqu'au dernier boss.
+- Marmite du chef (livre de cuisine, 10 plats) : une séance de plus, soit 4 séances, ou un donjon et encore une séance après.
+
 ## 0.55.2 — Métiers dès le niveau 3
 *15 décembre 2026*
 

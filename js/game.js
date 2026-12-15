@@ -616,7 +616,8 @@ export function skillUp(c, k, n) {
 export const dishById = id => D.prof?.dishes.find(d => d.id === id);
 export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a.left >= 0 && dishById(a.id) ? a : null; }
 // au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
-export function consumeDish(c) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left--; }
+// un plat = 3 séances (4 avec la Marmite du chef) ; une leçon ou un combat isolé en coûte 1, un donjon complet en coûte 3 (payées au premier boss)
+export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
   if (!profOpen(c)) return { got: {}, recipe: null };

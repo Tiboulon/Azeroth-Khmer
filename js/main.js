@@ -1600,7 +1600,7 @@ function runSession(cfg) {
   const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
-  if (!(cfg.hp0 != null && cfg.did && c.dhp?.did === cfg.did)) consumeDish(c);   // un donjon entier compte pour une seule séance
+  if (!(cfg.hp0 != null && cfg.did && c.dhp?.did === cfg.did)) consumeDish(c, cfg.hp0 != null && cfg.did ? 3 : 1);   // un donjon complet coûte 3 séances au premier boss, puis tient jusqu'au dernier
   c._healed = 0;   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
