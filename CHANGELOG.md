@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.4 — Icône des atouts
+*15 décembre 2026*
+
+- Le sac à dos de « Tes atouts » (avant un boss ou un élite) est maintenant l'icône du sac du jeu.
+
 ## 0.54.3 — Trophées : succès encore à faire
 *15 décembre 2026*
 

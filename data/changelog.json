@@ -1,5 +1,9 @@
 [
   {
+    "v": "0.54.4", "date": "2026-12-15", "title": "Icône des atouts",
+    "items": ["Le sac à dos de « Tes atouts » (avant un boss ou un élite) est maintenant l'icône du sac du jeu."]
+  },
+  {
     "v": "0.54.3", "date": "2026-12-15", "title": "Trophées : succès encore à faire",
     "items": [
       "Salle des trophées : sous chaque donjon, une petite ligne indique les succès qui rapportent encore une récompense (boss pas encore vaincus, traversée sans mourir), ou « ✓ Tous les succès de ce donjon sont faits ».",
