@@ -46,7 +46,8 @@ export function audioSettings(s) { Object.assign(SET, s || {}); if (ctx) { apply
 function applyGains(ramp = .4) {
   if (!ctx || !bus) return;
   const t = ctx.currentTime, duck = ST.voice ? .22 : 1;
-  const m = SET.mode === 'off' || ST.listen || ST.study ? 0 : SET.music * MUSIC_K * duck, sc = SCENES[ST.scene] || {};
+  // garde-fou : en leçon, exercice, combat ou examen, le canal musique est fermé, quoi qu'il reste en train de jouer
+  const m = SET.mode === 'off' || ST.listen || ST.study || (FOCUS && SCENES[ST.scene]?.focus) ? 0 : SET.music * MUSIC_K * duck, sc = SCENES[ST.scene] || {};
   const a = SET.amb * (AMB_ON ? 1 : AMB_SOLO) * (ST.voice ? .35 : 1) * (ST.listen ? .5 : 1) * (sc.aK || 1);
   [[bus.music, m], [bus.amb, a], [bus.sfx, SET.sfx]].forEach(([n, v]) => { n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(v, t, Math.max(.01, ramp / 3)); });
 }
@@ -76,7 +77,8 @@ function stopMusic(f = 1.5) { clearTimeout(ST.timer); ST.timer = null; ST.music?
 // Changer de lieu : fondu enchaîné vers le nouveau morceau et la nouvelle ambiance
 export function setScene(name, force = false) {
   const prev = ST.scene; ST.scene = name; ST.study = 0;
-  if (!audioCtx() || ctx.state === 'suspended' && !force) return;
+  // même si l'iPhone a mis le son en pause (changement d'appli, écran verrouillé, voix), on applique le lieu : sinon la musique d'avant reprendrait au retour
+  if (!audioCtx()) return;
   // Concentration : en leçon, exercice, combat ou examen, ni musique ni ambiance, seulement les effets sonores
   const sc = (FOCUS && SCENES[name]?.focus ? SCENES.quiet : SCENES[name]) || SCENES.quiet, was = (FOCUS && SCENES[prev]?.focus ? SCENES.quiet : SCENES[prev]) || {};
   if (force || sc.a !== was.a || !ST.amb) { ST.amb?.stop(2); ST.amb = sc.a && (AMB_ON || !sc.m) ? play(sc.a, bus.amb, { fade: 2.5 }) : null; }

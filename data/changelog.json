@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.52.1", "date": "2026-12-15", "title": "Son : plus de musique dans les leçons, même sur iPhone",
+    "items": [
+      "Correction : sur iPhone, quand le système mettait le son en pause (changement d'appli, écran verrouillé, voix khmère), changer de lieu ne faisait rien. La musique du menu reprenait ensuite dans la leçon. Maintenant le lieu s'applique toujours.",
+      "Garde-fou : pendant les leçons, les exercices, les combats et l'examen, le canal de la musique est fermé. Rien ne peut plus y jouer, même un morceau resté en route. Les effets sonores et la voix ne sont pas touchés."
+    ]
+  },
+  {
     "v": "0.52.0", "date": "2026-12-15", "title": "Sans une égratignure : traverser un donjon sans mourir",
     "items": [
       "Nouvelle récompense « Sans une égratignure » : bats tous les boss d'un donjon d'affilée, du premier au dernier, sans mourir. Les talents qui t'évitent la mort (Réincarnation, Disparition, Esprit…) comptent comme une survie.",

@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.52.1 — Son : plus de musique dans les leçons, même sur iPhone
+*15 décembre 2026*
+
+- Correction : sur iPhone, quand le système mettait le son en pause (changement d'appli, écran verrouillé, voix khmère), changer de lieu ne faisait rien. La musique du menu reprenait ensuite dans la leçon. Maintenant le lieu s'applique toujours.
+- Garde-fou : pendant les leçons, les exercices, les combats et l'examen, le canal de la musique est fermé. Rien ne peut plus y jouer, même un morceau resté en route. Les effets sonores et la voix ne sont pas touchés.
+
 ## 0.52.0 — Sans une égratignure : traverser un donjon sans mourir
 *15 décembre 2026*
 
