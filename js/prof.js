@@ -115,7 +115,8 @@ function talkPool(c) {
 }
 const KIND_FALL = { long: ['long', 'phrase', 'expr', 'word'], question: ['question', 'phrase', 'expr', 'word'], phrase: ['phrase', 'expr', 'word'], expr: ['expr', 'word'], word: ['word', 'expr'] };
 function rollFish(c, evening, boost) {
-  const sk = profOf(c).fishing.sk;
+  const F = profOf(c).fishing, sk = F.sk;
+  if (!evening && F.lurk) { const id = F.lurk; delete F.lurk; if (Math.random() < .6) { const x = P().fish.find(y => y.id === id); if (x) return Object.assign(Object.create(x), { lurked: true }); } }
   const w = P().fish.map(f => {
     if (evening && !boost) return f.rar >= 3 ? 0 : f.rar === 2 ? .45 : f.w;   // soir : rare ≈ 1 %, ni épique ni légendaire
     let x = f.w * (f.rar >= 2 ? 1 + sk / 150 : 1);
@@ -222,16 +223,28 @@ async function murloc(c, target) {
 }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-say]'); if (b && b.nextElementSibling) speak(b.nextElementSibling.textContent); });
 // Moulinet : garder la ligne dans la zone verte (appui = on enroule, relâché = la ligne file)
+// Empêche toute sélection de texte / loupe iOS pendant un mini-jeu à appuis répétés
+function noSelect(on) {
+  const stop = e => e.preventDefault(), evs = ['selectstart', 'dblclick', 'contextmenu', 'gesturestart'];
+  document.body.classList.toggle('noselect', on); window.getSelection?.().removeAllRanges();
+  evs.forEach(k => document.addEventListener(k, stop, { passive: false }));
+  return () => { document.body.classList.remove('noselect'); window.getSelection?.().removeAllRanges(); evs.forEach(k => document.removeEventListener(k, stop)); };
+}
 function reel(c, fish, target, evening) {
   const pond = $('[data-pond]');
   pond.innerHTML = `<div class="natline"><b>Ferré !</b> Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
-    <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div>`;
+    <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div><div class="rten"><i></i><span>Tension</span></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
   const need = 2.2 + fish.rar * .7, zw = .34 - fish.rar * .03;
-  let pos = .5, vel = 0, hold = false, prog = 0, t0 = performance.now(), last = t0, zone = .5, done = false;
+  const TUP = [.55, .45, .31, .23, .18][fish.rar] ?? .2;   // montée de la tension hors zone (réglée au simulateur : ~2 / 6 / 15 / 30 / 30 % de pertes)
+  let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, clean = true, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
   const btn = $('[data-reel]');
+  const unlock = noSelect(true);
+  $$('[data-buybait],[data-sellfish]').forEach(x => x.style.visibility = 'hidden');   // pas de bouton piège à côté du moulinet
   const on = e => { e.preventDefault(); hold = true; }, off = () => { hold = false; };
   btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointerleave', off); btn.addEventListener('pointercancel', off);
+  btn.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // ni double-tap zoom, ni loupe, ni sélection
+  const end = () => { done = true; unlock(); };
   const step = now => {
     if (done) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -240,16 +253,41 @@ function reel(c, fish, target, evening) {
     vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt : -dt * .35)));
-    const z = $('.rzone'), n = $('.rneedle'), p = $('.rprog i');
-    if (!z) { done = true; return; }
+    if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.5 : TUP) * dt); if (!inZ) clean = false; }
+    const z = $('.rzone'), n = $('.rneedle'), p = $('.rprog i'), tg = $('.rten');
+    if (!z) { end(); return; }
+    tg.firstElementChild.style.width = ten * 100 + '%'; tg.classList.toggle('hot', ten > .7);
+    if (ten > .7 && now - creak > 450) { creak = now; sfx('creak'); }
+    if (ten >= 1) { end(); return snapLine(c, fish, target); }
     z.style.left = (zone - zw / 2) * 100 + '%'; z.style.width = zw * 100 + '%'; n.style.left = pos * 100 + '%'; n.classList.toggle('in', inZ); p.style.width = prog / need * 100 + '%';
     if (fish.rar >= 2 && Math.random() < dt * 1.2) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); }
-    if (prog >= need) { done = true; sfx('loot'); return landFish(c, fish, target, evening); }
+    if (prog >= need) { end(); sfx('loot'); return landFish(c, fish, target, evening, clean); }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
-async function landFish(c, fish, target, evening) {
+// bonus révision : un mot raté bien entendu compte comme une bonne réponse (même si le fil casse ensuite)
+function reviewBonus(c, target) {
+  const extra = [];
+  if (target.err && c.errors?.[target.err]) {
+    c.errors[target.err]--;
+    if (c.errors[target.err] <= 0) { delete c.errors[target.err]; const fa = skillUp(c, 'firstaid', 2); extra.push(`<p class="small">🩹 Ce mot raté sort de tes erreurs${fa.gain ? ` (Secourisme +${fa.gain})` : ''}.</p>`); }
+    else extra.push('<p class="small">🩹 Un mot raté bien entendu : encore une bonne réponse et il sort de tes erreurs.</p>');
+    extra.push(...chalTick(c, 'miss', 1));
+  }
+  return extra;
+}
+// Fil cassé : on perd le poisson (et l'appât / le lancer déjà consommés), mais pas la série ni le mot
+async function snapLine(c, fish, target) {
+  sfx('ko'); const f = profOf(c).fishing, extra = reviewBonus(c, target);
+  if (fish.rar >= 3) f.lurk = fish.id;
+  saveLocal();
+  const rar = P().rarity[fish.rar];
+  await modal(`<div class="center" style="opacity:.45">${ico(fish.icon, '#7a8a96', 64)}</div><h2>Le fil casse !</h2><p>Un <b style="color:${rar[1]}">${esc(fish.name)}</b> t'échappe d'un coup de queue.</p>
+    <p class="small">Le mot était juste : <span class="km">${esc(target.km)}</span> = ${esc(target.fr)}. Ta série ×${f.streak || 0} continue.</p>${fish.rar >= 3 ? '<p class="small" style="color:#ffd24a">Il rôde encore près du ponton… Il pourrait remordre à ton prochain lancer du matin.</p>' : ''}${extra.join('')}`, [{ t: 'Je l\'aurai !' }]);
+  fishingView(c);
+}
+async function landFish(c, fish, target, evening, perfect) {
   const f = profOf(c).fishing, J = f.journal, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
   const first = j.n === 0;
   j.n++; if (!evening) j.mn = (j.mn || 0) + 1;
@@ -266,13 +304,8 @@ async function landFish(c, fish, target, evening) {
   f.streak = (f.streak || 0) + 1; const frenzy = f.streak % 5 === 0; if (frenzy) f.frenzy = true;
   const extra = [];
   if (frenzy) extra.push(`<p style="color:#ffd24a">🔥 <b>Frénésie !</b> ${f.streak} prises d'affilée : le prochain lancer a bien plus de chances de sortir un beau poisson.</p>`);
-  // bonus révision : un mot raté bien ferré compte comme une bonne réponse
-  if (target.err && c.errors?.[target.err]) {
-    c.errors[target.err]--;
-    if (c.errors[target.err] <= 0) { delete c.errors[target.err]; const fa = skillUp(c, 'firstaid', 2); extra.push(`<p class="small">🩹 Ce mot raté sort de tes erreurs${fa.gain ? ` (Secourisme +${fa.gain})` : ''}.</p>`); }
-    else extra.push('<p class="small">🩹 Un mot raté bien entendu : encore une bonne réponse et il sort de tes erreurs.</p>');
-    extra.push(...chalTick(c, 'miss', 1));
-  }
+  extra.push(...reviewBonus(c, target));
+  if (perfect) { const p2 = skillUp(c, 'fishing', 2); extra.push(`<p style="color:#7fe08a">🎯 <b>Ferrage parfait !</b> L'aiguille n'a jamais quitté la zone${p2.gain ? ` (Pêche +${p2.gain})` : ''}.</p>`); }
   if (fish.id === 'perche') {
     const cook = profOf(c).cooking; if (!cook.rec.includes('amok')) { cook.rec.push('amok'); extra.push('<p>📜 Nat Pagle, ému, te confie la recette de l\'<b>Amok royal d\'Angkor</b>.</p>'); }
     if (sunday() && !evening && !f.contest) { f.contest = true; profOf(c).titles.push(', Maître pêcheur'); extra.push('<p>🏆 <b>Tu remportes le Concours de pêche de Strangleronce !</b> Titre « Maître pêcheur » et le chapeau de Nat Pagle.</p>'); }

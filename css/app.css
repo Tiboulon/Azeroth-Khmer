@@ -684,3 +684,9 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .pantry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.pantry .btn.ok{border-color:#5bd36b;color:#8fd39a}.pantry .btn.ko{border-color:#ff5a46;color:#ff8a7a}
 body.smoky .hud .name::after{content:" 💨";animation:asspulse 1.5s infinite}
 .pond.dusk{background:radial-gradient(ellipse at 50% 120%,#7a3a5a,#3a1f48 55%,#140c22);border-color:#7a4a85}.pond.dusk .ripple{opacity:.5}
+
+.rten{position:absolute;left:16px;right:16px;top:196px;height:8px;border-radius:4px;background:#0008;z-index:3}.rten i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ffb03a,#ff5a46)}.rten span{position:absolute;left:0;top:-15px;font-size:10px;color:#ffffffaa}
+.rten.hot{animation:tenhot .3s infinite alternate;box-shadow:0 0 10px #ff5a46}@keyframes tenhot{to{background:#ff5a4655}}
+.pond,.pond *,.reelbtn,.pfish{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.reelbtn{touch-action:none;padding:22px 0;font-size:1.1em}

@@ -223,6 +223,7 @@ function horn(A, out, t, f, dur, vol = .07) {
 }
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
+  creak: (A, o, t) => { tone(A, o, t, 95, { type: 'sawtooth', dur: .09, vol: .05, to: 70 }); hiss(A, o, t, { dur: .07, vol: .04, f: 1800 }); },
   ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
   hit: (A, o, t) => { tone(A, o, t, 140, { type: 'sine', dur: .25, vol: .25, to: 55 }); hiss(A, o, t, { dur: .1, vol: .12, f: 900, type: 'lowpass' }); },
   crit: (A, o, t) => { FX.hit(A, o, t); tone(A, o, t + .02, 1568, { partials: BELL, dur: .5, vol: .09 }); hiss(A, o, t, { dur: .18, vol: .1, f: 3500, q: .7, to: 800 }); },

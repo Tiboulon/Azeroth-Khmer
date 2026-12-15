@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.57.0 — Pêche : jauge de tension, fil cassé et ferrage parfait
+*15 décembre 2026*
+
+- Ferrage : nouvelle jauge de tension. Elle monte quand l'aiguille sort de la zone verte et redescend dedans. Au maximum, le fil casse et le poisson s'échappe.
+- Au-delà de 70 %, la jauge clignote en rouge et le moulinet grince.
+- La difficulté dépend de la rareté, réglée au simulateur : environ 2 % de pertes sur les communs, 6 % sur les peu communs, 15 % sur les rares et 30 % sur les épiques et légendaires.
+- Fil cassé : on perd le poisson, l'appât et le lancer, mais la série continue et le mot khmer compte comme réussi (révision, défis).
+- Un épique ou légendaire perdu rôde encore : 60 % de chances qu'il remorde au prochain lancer du matin (une seule fois).
+- Ferrage parfait (aiguille jamais sortie de la zone) : Pêche +2.
+- iPhone : plus aucune sélection de texte, loupe ni zoom pendant le moulinet, même en tapotant très vite. Bouton Enrouler agrandi, et boutons d'achat masqués pendant le ferrage.
+
 ## 0.56.1 — Garde-manger limité à 10 plats
 *15 décembre 2026*
 
