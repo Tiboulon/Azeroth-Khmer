@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.51.2 — Outil de test : des héros qui ont accès à tout
+*15 décembre 2026*
+
+- Nouvel outil tools/testkit.py : crée un héros de test pour chaque classe et chaque spécialisation, avec tout le contenu débloqué (unités A1 terminées, niveau de fin d'A1, 5 talents dans la spé choisie, alphabet appris, Bastion au maximum, recrues, jetons et honneur de champ de bataille, potions). Il sert à vérifier talents, combats, panneaux et sons sans repartir de zéro.
+- Vérifié avec lui : la musique se coupe bien à l'ouverture de l'alphabet, du grimoire et du lexique, et revient à leur fermeture. Les 14 spécialisations se chargent sans erreur.
+
 ## 0.51.1 — Son : silence dès qu'on apprend
 *15 décembre 2026*
 
