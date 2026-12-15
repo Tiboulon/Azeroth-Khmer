@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.57.2 — Pêche : plus de lancer involontaire en faisant défiler
+*15 décembre 2026*
+
+- Le geste « glisser vers le haut » pour lancer est supprimé : il se déclenchait quand on faisait défiler la page en posant le doigt sur l'étang. On lance uniquement avec le bouton « Lancer ».
+- On peut maintenant faire défiler la page normalement en touchant l'étang.
+
 ## 0.57.1 — La pêche du soir ne donne plus de points de Pêche
 *15 décembre 2026*
 

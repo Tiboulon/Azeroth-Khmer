@@ -653,7 +653,7 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .bandage{border-color:#ff7a6a66}
 .contest{border-color:#ffd24a;background:#3a300a66}
 /* Ponton */
-.pond{position:relative;height:270px;margin:10px 0;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#0f5a7a,#0a3348 55%,#071f2e);border:1px solid #2d6a85;touch-action:none}
+.pond{position:relative;height:270px;margin:10px 0;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#0f5a7a,#0a3348 55%,#071f2e);border:1px solid #2d6a85;touch-action:pan-y}
 .pond .ripple{position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 70%,#ffffff08 0 2px,transparent 3px 18px);animation:rip 6s linear infinite;opacity:.8}
 @keyframes rip{to{background-position:40px -30px}}
 .pond.splash{animation:shake .25s}

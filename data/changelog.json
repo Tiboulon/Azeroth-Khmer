@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.57.2", "date": "2026-12-15", "title": "Pêche : plus de lancer involontaire en faisant défiler",
+    "items": [
+      "Le geste « glisser vers le haut » pour lancer est supprimé : il se déclenchait quand on faisait défiler la page en posant le doigt sur l'étang. On lance uniquement avec le bouton « Lancer ».",
+      "On peut maintenant faire défiler la page normalement en touchant l'étang."
+    ]
+  },
+  {
     "v": "0.57.1", "date": "2026-12-15", "title": "La pêche du soir ne donne plus de points de Pêche",
     "items": [
       "Pêche du soir : les prises (et le ferrage parfait) ne donnent plus de points de Pêche, pour ne pas monter trop vite. Seuls les défis de Nat en donnent encore (+5).",

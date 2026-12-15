@@ -163,7 +163,7 @@ function fishingView(c) {
     ${sunday() ? '<div class="panel contest">🏆 <b>Concours de pêche de Strangleronce</b> : ce matin, la Perche d\'Angkor mord cinq fois plus. Ramènes-en une et le concours est à toi !</div>' : ''}
     <div class="panel"><div class="row" style="justify-content:space-between"><b>${eve ? 'Pêche du soir' : 'Le ponton'}</b><span class="small">${eve ? 'illimitée · sans points (sauf défis)' : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
       <div class="row small" style="justify-content:space-between;margin-top:4px"><span>Série : <b>×${f.streak || 0}</b>${f.frenzy ? ' · <b style="color:#ffd24a">Frénésie !</b>' : ''}</span><span>Appâts : <b>${c.bag.bait || 0}</b></span></div>
-      <div class="pond ${eve ? 'dusk' : ''}" data-pond><div class="ripple"></div><div class="natline small">${eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seuls les défis de Nat font gagner des points de Pêche. Glisse vers le haut ou touche « Lancer ».' : 'Glisse vers le haut ou touche « Lancer ».'}</div></div>
+      <div class="pond ${eve ? 'dusk' : ''}" data-pond><div class="ripple"></div><div class="natline small">${eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seuls les défis de Nat font gagner des points de Pêche. Touche « Lancer ».' : 'Touche « Lancer ».'}</div></div>
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast>${bare('p_fishing', '#fff', 20)} Lancer</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
@@ -176,9 +176,6 @@ function fishingView(c) {
   $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; ['goujon', 'chat'].forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * 3; c.copper += cu; saveLocal(); sfx('coin'); toast(`Nat te rachète ${n} poisson${n > 1 ? 's' : ''} : +${cu} pc`); fishingView(c); });
   const go = () => castLine(c);
   $('[data-cast]').onclick = go;
-  let y0 = null; const pond = $('[data-pond]');
-  pond.addEventListener('pointerdown', e => { y0 = e.clientY; });
-  pond.addEventListener('pointerup', e => { if (y0 != null && y0 - e.clientY > 40) go(); y0 = null; });
 }
 function castLine(c) {
   const f = profOf(c).fishing, evening = castsLeft(c) === 0;
