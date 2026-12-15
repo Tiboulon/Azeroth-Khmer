@@ -814,13 +814,19 @@ function featureHTML(c, b) {
     const perk = (L >= 2 ? `<p class="small">📈 +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP grâce à tes ${bossKills(c)} boss de donjon vaincus (0,5 % chacun, 20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
     // rangés par lieu : un bloc par donjon (boss dans l'ordre, ceux pas encore vaincus en grisé), puis les élites
     const bi = (k, on) => icon(k, { frame: false, size: 18, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' });
-    const dungs = Object.entries(D.dungeons).filter(([did, d]) => d.bosses.some(bs => c.kills[`${did}.${bs.id}`]));
+    // tous les donjons du parcours du héros (sa faction), même pas encore commencés
+    const dungs = [...new Set(D.units.map(u => dungeonOf(c, u)).filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
     const elites = D.units.filter(u => c.kills[`${u.id}.elite`]);
     const n = elites.length + dungs.reduce((a, [did, d]) => a + d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, 0);
     const dBlock = ([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length;
-      return `<div class="trd"><div class="trh"><b>${esc(d.name)}</b><span class="muted">${c.flawless?.[did] ? '🛡️ ' : ''}${k}/${d.bosses.length}</span></div>${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return `<div class="trb ${on ? '' : 'off'}">${bi('boss', on)}<span>${on ? esc(bs.name) : '???'}</span></div>`; }).join('')}</div>`; };
+      // succès qui rapportent encore une récompense : chaque boss pas encore vaincu, et la traversée sans mourir
+      const todo = d.bosses.length - k + (c.flawless?.[did] ? 0 : 1);
+      const left = todo ? `<div class="trleft">${todo} succès à récompense encore à faire : ${[d.bosses.length - k && `${d.bosses.length - k} boss à vaincre`, !c.flawless?.[did] && 'traversée sans mourir'].filter(Boolean).join(', ')}</div>` : '<div class="trleft done">✓ Tous les succès de ce donjon sont faits</div>';
+      return `<div class="trd"><div class="trh"><b>${esc(d.name)}</b><span class="muted">${c.flawless?.[did] ? '🛡️ ' : ''}${k}/${d.bosses.length}</span></div>${left}${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return `<div class="trb ${on ? '' : 'off'}">${bi('boss', on)}<span>${on ? esc(bs.name) : '???'}</span></div>`; }).join('')}</div>`; };
     const eBlock = elites.length ? `<div class="trd"><div class="trh"><b>Élites</b><span class="muted">${elites.length}</span></div>${elites.map(u => `<div class="trb">${bi('elite', true)}<span>${esc(fac(c, u.elite.name))}</span><span class="muted trc">${esc(u.code)}</span></div>`).join('')}</div>` : '';
-    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${n})</h3>${n ? dungs.map(dBlock).join('') + eBlock : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
+    const nf = Object.keys(c.flawless || {}).length;
+    const intou = `<p class="small muted">🛡️ Titre « l'Intouchable » : ${nf >= 3 ? 'obtenu' : `${nf}/3 donjons traversés sans mourir`}.</p>`;
+    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${n})</h3>${intou}${n ? dungs.map(dBlock).join('') + eBlock : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
   }
   if (f === 'barracks') {
     const r = rankOf(c);

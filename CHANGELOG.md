@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.3 — Trophées : succès encore à faire
+*15 décembre 2026*
+
+- Salle des trophées : sous chaque donjon, une petite ligne indique les succès qui rapportent encore une récompense (boss pas encore vaincus, traversée sans mourir), ou « ✓ Tous les succès de ce donjon sont faits ».
+- Tous les donjons de ton parcours sont listés, même ceux pas encore commencés.
+- En tête de la liste, la progression vers le titre « l'Intouchable » (donjons traversés sans mourir, sur 3).
+- L'icône du bouclier (sans mourir, bouclier, parade) est maintenant un vrai bouclier.
+
 ## 0.54.2 — Salle des trophées rangée par donjon
 *15 décembre 2026*
 

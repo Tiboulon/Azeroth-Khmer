@@ -643,3 +643,4 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .trh b{color:var(--gold);font-size:.98rem}
 .trb{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid #ffffff0d;font-size:.95rem}
 .trb.off span{color:var(--muted);font-style:italic}.trb .trc{margin-left:auto;font-size:.85rem}
+.trleft{font-size:.8rem;color:var(--muted);margin:2px 2px 4px;font-style:italic}.trleft.done{color:#8fd39a;font-style:normal}

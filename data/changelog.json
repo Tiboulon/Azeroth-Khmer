@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.54.3", "date": "2026-12-15", "title": "Trophées : succès encore à faire",
+    "items": [
+      "Salle des trophées : sous chaque donjon, une petite ligne indique les succès qui rapportent encore une récompense (boss pas encore vaincus, traversée sans mourir), ou « ✓ Tous les succès de ce donjon sont faits ».",
+      "Tous les donjons de ton parcours sont listés, même ceux pas encore commencés.",
+      "En tête de la liste, la progression vers le titre « l'Intouchable » (donjons traversés sans mourir, sur 3).",
+      "L'icône du bouclier (sans mourir, bouclier, parade) est maintenant un vrai bouclier."
+    ]
+  },
+  {
     "v": "0.54.2", "date": "2026-12-15", "title": "Salle des trophées rangée par donjon",
     "items": [
       "Salle des trophées : un bloc par donjon, avec son nom et le compte de boss vaincus (par exemple 3/4, et 🛡️ s'il a été traversé sans mourir). Les boss sont listés dans l'ordre, alignés à gauche, et ceux pas encore vaincus apparaissent en « ??? ». Les élites ont leur propre bloc, avec l'unité à droite."
