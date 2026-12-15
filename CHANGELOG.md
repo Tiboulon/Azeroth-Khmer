@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.54.5 — Icône des atouts : un grimoire de sorts
+*15 décembre 2026*
+
+- « Tes atouts » est maintenant illustré par un grimoire de sorts, qui évoque mieux tes compétences que le sac.
+
 ## 0.54.4 — Icône des atouts
 *15 décembre 2026*
 

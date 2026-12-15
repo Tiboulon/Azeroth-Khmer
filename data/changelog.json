@@ -1,5 +1,9 @@
 [
   {
+    "v": "0.54.5", "date": "2026-12-15", "title": "Icône des atouts : un grimoire de sorts",
+    "items": ["« Tes atouts » est maintenant illustré par un grimoire de sorts, qui évoque mieux tes compétences que le sac."]
+  },
+  {
     "v": "0.54.4", "date": "2026-12-15", "title": "Icône des atouts",
     "items": ["Le sac à dos de « Tes atouts » (avant un boss ou un élite) est maintenant l'icône du sac du jeu."]
   },
