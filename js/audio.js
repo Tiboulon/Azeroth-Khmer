@@ -20,7 +20,9 @@ const ST = { scene: null, music: null, amb: null, listen: false, voice: false, t
 const SCENES = {
   bastion: { m: 'bastion', a: 'amb-tavern' }, map: { m: 'quest', a: 'amb-forest' }, lesson: { m: null, a: 'amb-forest', aK: .6, focus: true },
   dungeon: { m: 'dungeon', a: 'amb-crypt' }, elite: { m: 'dungeon', a: 'amb-forest', fight: true, focus: true }, boss: { m: 'boss', a: 'amb-crypt', fight: true, focus: true },
-  bg: { m: 'bg', a: null, fight: true, focus: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }
+  bg: { m: 'bg', a: null, fight: true, focus: true },
+  // champs de bataille : leur propre musique, même en mode concentration (le combat s'y regarde, sans question)
+  'bg-wsg': { m: 'bg-wsg', a: null, fight: true }, 'bg-ab': { m: 'bg-ab', a: null, fight: true }, 'bg-angkor': { m: 'bg-angkor', a: null, fight: true }, 'bg-av': { m: 'bg-av', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }
 };
 
 export function audioCtx() {

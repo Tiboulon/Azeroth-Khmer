@@ -1,5 +1,17 @@
 [
   {
+    "v": "0.51.0", "date": "2026-12-15", "title": "Champs de bataille : une musique par bataille, et le bruit des armes",
+    "items": [
+      "Quatre musiques originales, une par champ de bataille, qui jouent pendant toute la bataille (récit, choix et combat) :",
+      "Goulet des Chanteguerres : bataille en forêt, flûte des bois, tambours de guerre, cors, cordes et souffle du vent dans les arbres.",
+      "Bassin d'Arathi : la bataille des bâtiments. Marteaux de la forge, scies de la scierie, galop des chevaux de l'écurie, et une fanfare quand on prend la base.",
+      "Bataille d'Angkor : un orchestre pinpeat en guerre. Roneat rapide, cercle de gongs kong vong, hautbois sralai, grands tambours skor thom et petites cymbales ching.",
+      "Vallée d'Alterac : la montagne. Lent et lourd, chœur grave, cloches, cuivres et vent glacé.",
+      "Bruitages pendant le combat, selon ce qui se passe : cor de guerre à l'entrée et au moment clé, cri de l'escouade à la charge, lames qui s'entrechoquent à chaque tour (plus ou moins selon les dégâts), cri de celui qui tombe, coup critique, esquive, soins, et un son propre à chaque sort (givre, feu, ombre, bouclier, étourdissement… et un bêlement pour la Métamorphose en mouton). L'escouade acclame chaque scène gagnée.",
+      "Les sons viennent du côté de celui qui agit : ton camp à gauche, l'ennemi à droite."
+    ]
+  },
+  {
     "v": "0.50.3", "date": "2026-12-15", "title": "Son : la musique dans les menus, la concentration en jeu",
     "items": [
       "La musique ne joue plus que dans les menus : le Bastion, la carte et l'entrée des donjons.",

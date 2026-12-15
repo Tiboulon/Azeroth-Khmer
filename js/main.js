@@ -975,7 +975,7 @@ const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 let bgFast = false;
 
 async function playMatch(b, use) {
-  setScene('bg');
+  setScene(`bg-${b.id}`); sfx('horn');
   const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
   c.pvp.tokens--; c.pvp.played++;
   if (use.elixir) c.bag.elixir--;
@@ -1000,7 +1000,7 @@ async function playMatch(b, use) {
     if (r.potionUsed) { potion = false; c.bag.potion = Math.max(0, (c.bag.potion || 0) - 1); saveLocal(); }
     res.push(r.win); mom = r.win ? 1 : 0;
     c.pvp.recent[rk] = [...recent.filter(x => x !== s.id), s.id].slice(-6); recent.splice(0, recent.length, ...c.pvp.recent[rk]); saveLocal();
-    sfx(r.win ? 'win' : 'ko');
+    sfx(r.win ? 'cheer' : 'ko');
     const w2 = res.filter(Boolean).length, l2 = res.length - w2, over = w2 === 2 || l2 === 2 || i === scenes.length - 1;
     await sceneOutcome(b, s, i, res, r.win, over);
     if (over) break;
@@ -1058,7 +1058,22 @@ function sceneIntro(b, s, i, res, team, stake, foes) {
   return new Promise(ok => $$('[data-ch]').forEach(x => x.onclick = () => ok(s.choices.find(ch => ch.id === x.dataset.ch))));
 }
 
+// Bruitage d'un temps fort de champ de bataille : selon ce qui arrive (sort, soin, chute, esquive…)
+function bgEvSfx(x) {
+  const pan = x.side ? .35 : -.35, s = x.t || '';
+  if (x.k === 'down') return sfx('cry', 0, -pan);
+  if (x.k === 'crit') return sfx('crit', 0, pan);
+  if (x.k === 'heal') return sfx(/Réincarnation/.test(s) ? 'totem' : 'heal', 0, pan);
+  if (x.k === 'dodge') return sfx('whoosh', 0, pan);
+  if (x.k === 'key') return sfx(/potion/i.test(s) ? 'heal' : 'horn');
+  if (x.k !== 'spell') return;
+  sfx(/mouton/.test(s) ? 'sheep' : /gèle|givre|glace|Nova/.test(s) ? 'frost' : /Souffle|brûle|Consécration/.test(s) ? 'fire'
+    : /Bouclier|Bénédiction|bouclier/.test(s) ? 'shield' : /ombre|Peur|fuit|fuir|Malédiction|Contrôle mental|esprits/.test(s) ? 'shadow'
+    : /Charge|Coup bas|sonné|étourdi|vacille/.test(s) ? 'bash' : 'spell', 0, pan);
+}
+
 // Combat : portraits, quelques temps forts en gros, et le moment clé
+const rnd2 = (a, b) => a + Math.random() * (b - a);
 const unitIcon = u => u.cls ? u.cls : u.role === 'heal' ? 'heal' : u.role === 'tank' ? 'tank' : 'dps';
 function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
   const c = me();
@@ -1094,19 +1109,21 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
       prev = e.hp;
       hl = hl.sort((x, y) => PRIO[y.k] - PRIO[x.k]).slice(0, 2);
       if (!hl.length && e.r > 0) beat(`Tour ${e.r} : tu infliges ${dealt[0]}, tu encaisses ${dealt[1]}.`, 'round');
-      if (hl.some(x => x.k === 'crit' || x.k === 'down')) sfx('hit');
-      for (const x of hl) { beat(x.t, x.k, x.side); await wait(1100); }
+      // mêlée : des lames qui s'entrechoquent, plus ou moins selon les dégâts du tour
+      const blows = Math.min(3, Math.ceil((dealt[0] + dealt[1]) / 60)), sp = bgFast ? .3 : 1;
+      for (let j = 0; j < blows; j++) sfx('clash', j * rnd2(.12, .3) * sp, rnd2(-.7, .7));
+      for (const x of hl) { beat(x.t, x.k, x.side); bgEvSfx(x); await wait(1100); }
       if (!hl.length) await wait(e.r > 0 ? 800 : 400);
       hl = [];
     }
   }
   return (async () => {
-    await wait(900);
+    sfx('roar'); await wait(900);
     await play();
     bt.run(KEY_ROUND); await play();
     const acts = bt.over() ? [] : bt.actions();
     if (acts.length) {
-      sfx('lvl');
+      sfx('horn');
       beat('Moment clé ! Que fais-tu ?', 'key');
       const box = $('#keybox');
       box.innerHTML = `<div class="keym">${acts.map(a => `<button class="card" data-act="${a.id}"><div class="ico">${ico(a.icon)}</div><div class="grow"><b>${esc(a.name)}</b><div class="small muted">${esc(a.desc)}</div></div></button>`).join('')}</div>`;
@@ -1479,6 +1496,7 @@ const drawFight = (u, pool, n, prefer) => {
 window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
 window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
+window.__azkBG = id => bgView(id);
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
 // coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
 const ERR_DMG = 23;

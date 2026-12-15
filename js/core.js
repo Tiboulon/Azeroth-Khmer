@@ -176,7 +176,16 @@ function hiss(A, out, t, { dur = .3, vol = .15, f = 1200, q = 1, type = 'bandpas
   const g = A.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   src.connect(fl).connect(g).connect(out); src.start(t, Math.random() * .5); src.stop(t + dur + .05);
 }
-const RONEAT = [[1, 1], [3.93, .3], [9.1, .08]], BELL = [[1, 1], [2.76, .4], [5.4, .2]];
+const RONEAT = [[1, 1], [3.93, .3], [9.1, .08]], BELL = [[1, 1], [2.76, .4], [5.4, .2]], STEEL = [[1, 1], [2.41, .6], [3.89, .4], [5.72, .25]];
+// Voix synthétique : une dent de scie passée dans des formants (« ah », « o »…), pour les cris de bataille
+function voice(A, out, t, f, { dur = .5, vol = .06, to = null, form = [[700, 1], [1150, .6], [2600, .2]], vib = 5.5, depth = .03, att = .04 } = {}) {
+  const o = A.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  const l = A.createOscillator(), lg = A.createGain(); l.frequency.value = vib; lg.gain.value = f * depth; l.connect(lg).connect(o.frequency);
+  const g = A.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + att); g.gain.setValueAtTime(vol, t + dur * .6); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(out);
+  form.forEach(([ff, a]) => { const bp = A.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = ff; bp.Q.value = 7; const fg = A.createGain(); fg.gain.value = a * 4; o.connect(bp).connect(fg).connect(g); });
+  [o, l].forEach(x => { x.start(t); x.stop(t + dur + .05); });
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
   ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
@@ -199,12 +208,22 @@ const FX = {
   mail: (A, o, t) => { hiss(A, o, t, { dur: .25, vol: .08, f: 2000, to: 4000, q: .8 }); tone(A, o, t + .15, 1318, { partials: BELL, dur: .6, vol: .07 }); },
   chest: (A, o, t) => { tone(A, o, t, 180, { type: 'sine', dur: .2, vol: .2, to: 120 }); hiss(A, o, t, { dur: .15, vol: .08, f: 700 }); FX.epic(A, o, t + .15); },
   build: (A, o, t) => { [0, .22, .44].forEach(d => { tone(A, o, t + d, 220, { type: 'square', dur: .08, vol: .05, to: 140 }); hiss(A, o, t + d, { dur: .08, vol: .1, f: 1800 }); }); FX.win(A, o, t + .7); },
-  tap: (A, o, t) => { tone(A, o, t, 1046, { partials: RONEAT, dur: .12, vol: .035 }); }
+  tap: (A, o, t) => { tone(A, o, t, 1046, { partials: RONEAT, dur: .12, vol: .035 }); },
+  // ---- champs de bataille ----
+  clash: (A, o, t) => { tone(A, o, t, rnd(950, 1500), { type: 'sine', partials: STEEL, dur: rnd(.25, .4), vol: .05, att: .002 }); hiss(A, o, t, { dur: .07, vol: .09, f: 5000, type: 'highpass' }); tone(A, o, t, 170, { type: 'sine', dur: .1, vol: .08, to: 90 }); },
+  whoosh: (A, o, t) => { hiss(A, o, t, { dur: .32, vol: .12, f: 350, to: 3200, q: 1.4 }); },
+  bash: (A, o, t) => { tone(A, o, t, 95, { type: 'sine', dur: .35, vol: .3, to: 40 }); hiss(A, o, t, { dur: .15, vol: .14, f: 700, type: 'lowpass' }); FX.clash(A, o, t + .01); },
+  cry: (A, o, t) => { const f = rnd(190, 290); voice(A, o, t, f, { dur: .7, vol: .05, to: f * .55, form: [[650, 1], [1100, .6], [2500, .2]] }); FX.hit(A, o, t + .55); },
+  roar: (A, o, t) => { [118, 139, 157, 176, 205].forEach((f, i) => voice(A, o, t + rnd(0, .14), f * rnd(.97, 1.03), { dur: 1.1, vol: .028, to: f * 1.12, form: i % 2 ? [[620, 1], [1000, .5], [2400, .15]] : [[720, 1], [1200, .6], [2600, .2]], vib: rnd(4, 6.5) })); hiss(A, o, t, { dur: 1.1, vol: .06, f: 900, q: .7 }); },
+  cheer: (A, o, t) => { [165, 196, 220, 247].forEach(f => voice(A, o, t + rnd(0, .1), f, { dur: .55, vol: .028, to: f * 1.25, form: [[800, 1], [1300, .6], [2700, .2]] })); [0, .6].forEach(d => [165, 196, 220, 247].forEach(f => voice(A, o, t + d + .5 + rnd(0, .08), f * 1.1, { dur: .45, vol: .022, form: [[800, 1], [1300, .6], [2700, .2]] }))); FX.win(A, o, t + .2); },
+  horn: (A, o, t) => { [[0, 110, .7], [.62, 165, 1.1]].forEach(([d, f, du]) => tone(A, o, t + d, f, { type: 'sawtooth', dur: du, vol: .05, att: .12, partials: [[1, 1], [2, .35], [3, .12]] })); },
+  sheep: (A, o, t) => { voice(A, o, t, 420, { dur: .6, vol: .05, to: 360, vib: 24, depth: .09, form: [[900, 1], [1400, .7], [2800, .2]] }); FX.spell(A, o, t); }
 };
-export function sfx(kind) {
+export function sfx(kind, delay = 0, pan = 0) {
   try {
     const A = audioCtx(); if (!A) return;
-    (FX[kind] || FX.ok)(A, sfxBus(), A.currentTime + .005);
+    let out = sfxBus(); if (pan && A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }
+    (FX[kind] || FX.ok)(A, out, A.currentTime + .005 + delay);
   } catch { }
 }
 

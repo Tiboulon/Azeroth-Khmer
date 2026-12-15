@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.51.0 — Champs de bataille : une musique par bataille, et le bruit des armes
+*15 décembre 2026*
+
+- Quatre musiques originales, une par champ de bataille, qui jouent pendant toute la bataille (récit, choix et combat) :
+- Goulet des Chanteguerres : bataille en forêt, flûte des bois, tambours de guerre, cors, cordes et souffle du vent dans les arbres.
+- Bassin d'Arathi : la bataille des bâtiments. Marteaux de la forge, scies de la scierie, galop des chevaux de l'écurie, et une fanfare quand on prend la base.
+- Bataille d'Angkor : un orchestre pinpeat en guerre. Roneat rapide, cercle de gongs kong vong, hautbois sralai, grands tambours skor thom et petites cymbales ching.
+- Vallée d'Alterac : la montagne. Lent et lourd, chœur grave, cloches, cuivres et vent glacé.
+- Bruitages pendant le combat, selon ce qui se passe : cor de guerre à l'entrée et au moment clé, cri de l'escouade à la charge, lames qui s'entrechoquent à chaque tour (plus ou moins selon les dégâts), cri de celui qui tombe, coup critique, esquive, soins, et un son propre à chaque sort (givre, feu, ombre, bouclier, étourdissement… et un bêlement pour la Métamorphose en mouton). L'escouade acclame chaque scène gagnée.
+- Les sons viennent du côté de celui qui agit : ton camp à gauche, l'ennemi à droite.
+
 ## 0.50.3 — Son : la musique dans les menus, la concentration en jeu
 *15 décembre 2026*
 

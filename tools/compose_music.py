@@ -299,8 +299,130 @@ def amb_tavern(sec=20):
         m.add(.2 * sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt / .08) for f in (2100, 3470, 5200)), at, pan=rng.uniform(-.6, .6))
     return m.render(room=1.4, wet=.3)
 
+
+# ---------- champs de bataille : un morceau par champ ----------
+def anvil(vel=.4, f=1650):
+    """Enclume / marteau de forge : partiels métalliques inharmoniques, très courts."""
+    n = int(.9 * SR); tt = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f * r * tt) * np.exp(-tt / d) for r, a, d in [(1, 1, .35), (2.31, .6, .2), (3.87, .4, .12), (5.6, .25, .06)])
+    return vel * (y + .5 * lowpass(noise(n), 6000) * np.exp(-tt / .008))
+
+def saw_stroke(dur, vel=.25):
+    """Scie de la scierie : bruit filtré au va-et-vient."""
+    n = int(dur * SR); tt = np.arange(n) / SR
+    y = noise(n) - lowpass(noise(n), 1500)
+    return vel * lowpass(y, 5000) * np.sin(np.pi * tt / tt[-1]) ** 1.5
+
+def ching(vel=.25, open_=True):
+    """Petites cymbales khmères (ching) : « ching » ouvert, « chap » étouffé."""
+    n = int((.8 if open_ else .12) * SR); tt = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f * tt) for f, a in [(3150, 1), (4420, .7), (5930, .5), (7610, .3)])
+    return vel * y * np.exp(-tt / (.28 if open_ else .03))
+
+def kong(f, vel=.3):
+    """Kong vong : petits gongs accordés en cercle."""
+    n = int(1.6 * SR); tt = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f * r * tt) * np.exp(-tt / d) for r, a, d in [(1, 1, .7), (2.02, .35, .35), (2.95, .15, .2)])
+    return vel * y * adsr(n, .002, .2)
+
+def sralai(f, dur, vel=.25):
+    """Sralai (hautbois khmer) : son nasal, vibrato large, ornements."""
+    n = int(dur * SR); tt = np.arange(n) / SR
+    vib = 1 + .012 * np.sin(2 * np.pi * 6.3 * tt) * np.minimum(1, tt / .2)
+    ph = 2 * np.pi * f * np.cumsum(vib) / SR
+    y = sum(np.sin(k * ph) * w for k, w in [(1, .5), (2, .8), (3, 1), (4, .7), (5, .45), (6, .3), (7, .2), (8, .12)])
+    return vel / 3 * lowpass(y, 3800) * adsr(n, .03, min(.12, dur / 3))
+
+def bell(f, vel=.2, dur=3.0):
+    n = int(dur * SR); tt = np.arange(n) / SR
+    return vel * sum(a * np.sin(2 * np.pi * f * r * tt) * np.exp(-tt / d) for r, a, d in [(1, 1, 1.6), (2.76, .45, .8), (5.4, .2, .4), (.5, .3, 2.2)])
+
+def wind(sec, vel=.12):
+    n = int(sec * SR); tt = np.arange(n) / SR
+    return vel * lowpass(noise(n), 900) * (.5 + .5 * np.sin(2 * np.pi * tt / (sec / 2)) ** 2)
+
+def bg_wsg():
+    """Goulet des Chanteguerres : bataille en forêt. La mineur dorien, flûte des bois, tambours, cors de guerre."""
+    bpm = 112; sb = 60 / bpm; bars = 20; m = Mix(bars * 4 * sb)
+    prog = ['A', 'A', 'G', 'D']
+    for bar in range(bars):
+        t0 = bar * 4 * sb; root = prog[(bar // 2) % 4]
+        for k, v in [(0, .65), (1.5, .4), (2, .55), (3, .35), (3.5, .45)]:
+            m.add(skor('big', v), t0 + k * sb, pan=-.25)
+        for k in range(8): m.add(skor('slap', .12 + .06 * (k % 2 == 0)), t0 + k * sb / 2, pan=.35)
+        if bar % 2 == 0:
+            m.add(bass(hz(root + '2'), 4 * sb, .5), t0, wet=False)
+            m.add(strings(hz(root + '3'), 8 * sb, .18), t0, pan=-.3); m.add(strings(hz(root + '3') * 1.5, 8 * sb, .13), t0, pan=.3)
+        if bar % 4 == 2:
+            m.add(brass(hz('A2'), 1.2 * sb, .28), t0); m.add(brass(hz('E3'), 2.5 * sb, .26), t0 + 1.5 * sb)
+    tune = melody_line(['A4', 'B4', 'C5', 'D5', 'E5', 'F#5', 'G5', 'A5'], bars * 4 - 8, .5, 23, rest=.2)
+    for b, nn, d in tune: m.add(khloy(hz(nn), d * sb * .95, .26), (8 + b) * sb, pan=.4)
+    m.add(wind(bars * 4 * sb, .05), 0, wet=False)
+    return m.render(room=2.0, wet=.26)
+
+def bg_ab():
+    """Bassin d'Arathi : forge, scierie, mine, écurie. Sol mineur, marteaux, scies, galop, fanfare."""
+    bpm = 120; sb = 60 / bpm; bars = 20; m = Mix(bars * 4 * sb)
+    prog = ['G', 'G', 'D#', 'F']
+    for bar in range(bars):
+        t0 = bar * 4 * sb; root = prog[(bar // 2) % 4]
+        m.add(skor('big', .6), t0); m.add(skor('big', .5), t0 + 2 * sb)
+        for k in range(4):   # galop des chevaux de l'écurie : ta-ta-tam
+            for j, d in enumerate((0, .16, .33)): m.add(skor('slap', .14 + .06 * j), t0 + k * sb + d * sb, pan=.4)
+        m.add(anvil(.22, 1650), t0 + 1 * sb, pan=-.45); m.add(anvil(.16, 1650 * 1.12), t0 + 3 * sb, pan=-.45)   # la forge
+        if bar % 2 == 1: m.add(saw_stroke(1.4 * sb, .12), t0, pan=.55); m.add(saw_stroke(1.4 * sb, .1), t0 + 2 * sb, pan=.55)   # la scierie
+        if bar % 2 == 0:
+            m.add(bass(hz(root + '2'), 2 * sb, .5), t0, wet=False); m.add(bass(hz(root + '2'), 2 * sb, .45), t0 + 2 * sb, wet=False)
+            m.add(strings(hz(root + '3'), 8 * sb, .15), t0)
+        if bar % 4 == 0 and bar >= 4:   # fanfare : on prend la base
+            for j, (nn, d) in enumerate([('G3', .75), ('G3', .25), ('D4', 1), ('C4', .5), ('A#3', .5), ('D4', 1)]):
+                m.add(brass(hz(nn), d * sb * .95, .26), t0 + sum(x[1] for x in [('G3', .75), ('G3', .25), ('D4', 1), ('C4', .5), ('A#3', .5), ('D4', 1)][:j]) * sb, pan=-.1)
+        if bar % 8 == 4: m.add(gong(98, 4, .35), t0)
+    for b, nn, d in melody_line(['G4', 'A#4', 'C5', 'D5', 'F5', 'G5'], bars * 4 - 8, .5, 29, rest=.3):
+        m.add(roneat(hz(nn), d * sb, .18, trem=d >= 1), (8 + b) * sb, pan=.3)
+    return m.render(room=1.8, wet=.24)
+
+def bg_angkor():
+    """Bataille d'Angkor : un pinpeat en guerre. Roneat rapide, kong vong, sralai, skor thom, ching."""
+    bpm = 138; sb = 60 / bpm; bars = 24; m = Mix(bars * 4 * sb)
+    pent = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5', 'A5']
+    for bar in range(bars):
+        t0 = bar * 4 * sb
+        for k in range(4): m.add(ching(.16, open_=(k % 2 == 1)), t0 + k * sb + (sb / 2 if k % 2 == 0 else 0), pan=.5)   # ching / chap
+        m.add(skor('big', .7), t0); m.add(skor('dong', .45), t0 + 1.5 * sb); m.add(skor('big', .55), t0 + 2.5 * sb); m.add(skor('slap', .3), t0 + 3 * sb)
+        if bar % 2 == 0: m.add(bass(hz('C2'), 4 * sb, .45), t0, wet=False)
+        else: m.add(bass(hz('G1'), 4 * sb, .42), t0, wet=False)
+        for k in range(8):   # kong vong : un cercle de gongs qui tourne
+            m.add(kong(hz(pent[(bar * 3 + k * 2) % 6]) / 2, .13), t0 + k * sb / 2, pan=-.4)
+        if bar % 8 == 0: m.add(gong(98, 5, .5), t0)
+    for b, nn, d in melody_line(pent, bars * 4, .25, 31, rest=.1):   # roneat ek, en doubles croches
+        m.add(roneat(hz(nn), max(d, .25) * sb, .17, trem=d >= 1), b * sb, pan=.25)
+    for b, nn, d in melody_line(['C5', 'D5', 'E5', 'G5', 'A5', 'C6'], bars * 4 - 16, 1, 37, rest=.3):
+        m.add(sralai(hz(nn) / 2, d * sb * .95, .22), (16 + b) * sb, pan=-.1)
+    return m.render(room=1.7, wet=.22)
+
+def bg_av():
+    """Vallée d'Alterac : la montagne. Ré mineur, lent et lourd, chœur grave, cloches, vent glacé."""
+    bpm = 92; sb = 60 / bpm; bars = 16; m = Mix(bars * 4 * sb)
+    prog = [('D', 0), ('D', 0), ('A#', 0), ('A#', 0), ('G', 0), ('G', 0), ('A', 1), ('A', 1)]
+    for bar in range(bars):
+        t0 = bar * 4 * sb; root, maj = prog[bar % 8]
+        m.add(skor('big', .75), t0); m.add(skor('big', .5), t0 + 1.5 * sb); m.add(skor('big', .65), t0 + 2 * sb)
+        m.add(skor('dong', .3), t0 + 3 * sb); m.add(skor('dong', .3), t0 + 3.5 * sb)
+        m.add(bass(hz(root + '1') * 2, 4 * sb, .55), t0, wet=False)
+        if bar % 2 == 0:
+            m.add(choir(hz(root + '2') * 2, 8 * sb, .2), t0, pan=-.2); m.add(choir(hz(root + '3') * 2 ** ((4 if maj else 3) / 12), 8 * sb, .13), t0, pan=.2)
+            m.add(strings(hz(root + '2') * 2, 8 * sb, .16), t0)
+        if bar % 4 == 0: m.add(bell(hz('D5'), .12), t0, pan=.5); m.add(bell(hz('A5'), .08), t0 + 2 * sb, pan=-.5)
+        if bar in (4, 12):
+            for j, (nn, d) in enumerate([('D3', 1.5), ('F3', .5), ('A3', 2), ('G3', 1), ('F3', 1), ('E3', 2)]):
+                m.add(brass(hz(nn), d * sb * .95, .3), t0 + sum(x for _, x in [('D3', 1.5), ('F3', .5), ('A3', 2), ('G3', 1), ('F3', 1), ('E3', 2)][:j]) * sb)
+        if bar % 8 == 6: m.add(gong(73.4, 5, .45), t0)
+    m.add(wind(bars * 4 * sb, .1), 0, wet=False)
+    return m.render(room=2.8, wet=.32)
+
 TRACKS = {'bastion': (bastion, 64, False), 'quest': (quest, 64, False), 'dungeon': (dungeon, 64, False), 'boss': (boss, 64, False),
-          'bg': (bg, 64, False), 'raid': (raid, 64, False), 'victory': (victory, 64, False), 'defeat': (defeat, 64, False),
+          'bg': (bg, 64, False), 'bg-wsg': (bg_wsg, 64, False), 'bg-ab': (bg_ab, 64, False), 'bg-angkor': (bg_angkor, 64, False), 'bg-av': (bg_av, 64, False), 'raid': (raid, 64, False), 'victory': (victory, 64, False), 'defeat': (defeat, 64, False),
           'amb-sea': (amb_sea, 32, True), 'amb-crypt': (amb_crypt, 32, True), 'amb-forest': (amb_forest, 32, True), 'amb-tavern': (amb_tavern, 32, True)}
 
 if __name__ == '__main__':
