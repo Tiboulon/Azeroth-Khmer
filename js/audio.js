@@ -14,7 +14,7 @@ const AMB_SOLO = .6;
 // Musique seulement dans les menus (Bastion, carte, entrée de donjon). Passer FOCUS à false rend leur musique aux combats.
 const FOCUS = true;
 const SET = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
-const ST = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
+const ST = window.__azkAudio = { scene: null, music: null, amb: null, listen: false, voice: false, timer: null, buffers: {} };
 
 // Lieu → morceau et ambiance ; « fight » = joue en continu même en mode moments
 const SCENES = {
@@ -22,7 +22,7 @@ const SCENES = {
   dungeon: { m: 'dungeon', a: 'amb-crypt' }, elite: { m: 'dungeon', a: 'amb-forest', fight: true, focus: true }, boss: { m: 'boss', a: 'amb-crypt', fight: true, focus: true },
   bg: { m: 'bg', a: null, fight: true, focus: true },
   // champs de bataille : leur propre musique, même en mode concentration (le combat s'y regarde, sans question)
-  'bg-wsg': { m: 'bg-wsg', a: null, fight: true }, 'bg-ab': { m: 'bg-ab', a: null, fight: true }, 'bg-angkor': { m: 'bg-angkor', a: null, fight: true }, 'bg-av': { m: 'bg-av', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }
+  'bg-wsg': { m: 'bg-wsg', a: null, fight: true }, 'bg-ab': { m: 'bg-ab', a: null, fight: true }, 'bg-angkor': { m: 'bg-angkor', a: null, fight: true }, 'bg-av': { m: 'bg-av', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }, study: { m: null, a: null, focus: true }
 };
 
 export function audioCtx() {
@@ -45,7 +45,7 @@ export function audioSettings(s) { Object.assign(SET, s || {}); if (ctx) { apply
 function applyGains(ramp = .4) {
   if (!ctx || !bus) return;
   const t = ctx.currentTime, duck = ST.voice ? .22 : 1;
-  const m = SET.mode === 'off' || ST.listen ? 0 : SET.music * MUSIC_K * duck, sc = SCENES[ST.scene] || {};
+  const m = SET.mode === 'off' || ST.listen || ST.study ? 0 : SET.music * MUSIC_K * duck, sc = SCENES[ST.scene] || {};
   const a = SET.amb * (AMB_ON ? 1 : AMB_SOLO) * (ST.voice ? .35 : 1) * (ST.listen ? .5 : 1) * (sc.aK || 1);
   [[bus.music, m], [bus.amb, a], [bus.sfx, SET.sfx]].forEach(([n, v]) => { n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(v, t, Math.max(.01, ramp / 3)); });
 }
@@ -53,6 +53,8 @@ function applyGains(ramp = .4) {
 export function voiceState(on) { ST.voice = on; applyGains(on ? .15 : .9); }
 export const voiceVolume = () => SET.voice;
 // Exercice d'écoute ou compréhension orale : silence musical, ambiance très basse
+// Panneau d'apprentissage ouvert par-dessus un menu (alphabet, grimoire, lexique) : la musique se tait le temps qu'il reste ouvert
+export function study(on) { ST.study = Math.max(0, (ST.study || 0) + (on ? 1 : -1)); applyGains(on ? .25 : 1.2); }
 export function listening(on) { if (ST.listen === on) return; ST.listen = on; applyGains(on ? .25 : 1.2); }
 
 async function buffer(name) {
@@ -64,15 +66,15 @@ async function buffer(name) {
 function play(name, out, { loop = true, fade = 1.5, gain = 1 } = {}) {
   const g = ctx.createGain(); g.gain.value = 0; g.connect(out);
   const src = ctx.createBufferSource(); src.loop = loop; src.connect(g);
-  const node = { name, src, g, stop(f = 1.5) { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); try { src.stop(t + f + .1); } catch { } } };
-  buffer(name).then(b => { src.buffer = b; src.start(); g.gain.setTargetAtTime(gain, ctx.currentTime, fade / 3); }).catch(() => {});
+  const node = { name, src, g, stop(f = 1.5) { node.dead = true; const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); try { src.stop(t + f + .1); } catch { } } };
+  buffer(name).then(b => { if (node.dead) return; src.buffer = b; src.start(); g.gain.setTargetAtTime(gain, ctx.currentTime, fade / 3); }).catch(() => {});
   return node;
 }
 function stopMusic(f = 1.5) { clearTimeout(ST.timer); ST.timer = null; ST.music?.stop(f); ST.music = null; }
 
 // Changer de lieu : fondu enchaîné vers le nouveau morceau et la nouvelle ambiance
 export function setScene(name, force = false) {
-  const prev = ST.scene; ST.scene = name;
+  const prev = ST.scene; ST.scene = name; ST.study = 0;
   if (!audioCtx() || ctx.state === 'suspended' && !force) return;
   // Concentration : en leçon, exercice, combat ou examen, ni musique ni ambiance, seulement les effets sonores
   const sc = (FOCUS && SCENES[name]?.focus ? SCENES.quiet : SCENES[name]) || SCENES.quiet, was = (FOCUS && SCENES[prev]?.focus ? SCENES.quiet : SCENES[prev]) || {};

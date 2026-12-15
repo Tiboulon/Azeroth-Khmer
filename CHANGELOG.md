@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.51.1 — Son : silence dès qu'on apprend
+*15 décembre 2026*
+
+- Correction : la musique d'un menu pouvait continuer dans une leçon (ou une révision) quand on la lançait avant que le morceau ait fini de charger. Un morceau arrêté ne redémarre plus tout seul.
+- La musique se tait aussi dans tout ce qui touche à l'apprentissage, même ouvert depuis un menu : panneau des lettres khmères, grimoire de grammaire, lexique d'une unité, zone de départ de l'écriture et ses chapitres, bibliothèque du Bastion (fiches de grammaire, mots du jour), studio des voix. Elle revient en refermant le panneau ou en retournant au menu.
+- La musique reste dans les menus : carte, Bastion et ses bâtiments, héros, sac, options, entrée des donjons, et les champs de bataille.
+
 ## 0.51.0 — Champs de bataille : une musique par bataille, et le bruit des armes
 *15 décembre 2026*
 

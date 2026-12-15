@@ -5,7 +5,7 @@ import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choi
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner } from './icons.js';
-import { setScene, listening, jingle, audioSettings, AMB_ON } from './audio.js';
+import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -176,7 +176,7 @@ function studioSets() {
   };
 }
 async function studioView(keepScroll) {
-  const y = scrollY;
+  setScene('study'); const y = scrollY;
   const c = me(), clips = await refreshCustom();
   const sets = studioSets(), cur = sets[studioTab] || sets.cons;
   const count = set => set.rows.filter(r => clips[r.k]).length;
@@ -768,6 +768,7 @@ wire.bastion = c => {
 };
 
 function buildingView(id) {
+  setScene(id === 'library' ? 'study' : 'bastion');
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), next = b.levels[L];
   const reqMissing = b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
   let h = hudHTML(c) + `<button class="btn ghost small" data-back>← Bastion</button>
@@ -1159,7 +1160,7 @@ function unitView(id) {
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
   $('[data-lex]').onclick = () => {
-    const box = $('[data-lexbox]'); box.classList.toggle('hidden');
+    const box = $('[data-lexbox]'); box.classList.toggle('hidden'); study(!box.classList.contains('hidden'));
     // 1re ouverture du lexique de l'unité : français flouté (à deviner) ; après la 1re fermeture, il s'affiche
     if (box.classList.contains('hidden')) { if (!c.lexSeen?.[u.id]) { c.lexSeen = { ...c.lexSeen, [u.id]: 1 }; saveLocal(); } return; }
     // Phonétique et français se cachent d'un geste pour s'entraîner à deviner ; toucher un mot le révèle
@@ -1239,7 +1240,7 @@ async function grantTutorial(c, chId) {
 }
 
 function scriptView() {
-  const c = me();
+  const c = me(); setScene('study');
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
   ${D.tutorial ? `<div class="panel gold"><p style="font-style:italic;margin:0">${esc(fac(c, D.tutorial.zone))}</p></div>` : ''}
   <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
@@ -1254,6 +1255,7 @@ function scriptView() {
   (async () => { let any = false; for (const ch of CHAPTERS) any = (await grantTutorial(c, ch.id)) || any; if (any) scriptView(); })();
 }
 function chapterView(chId) {
+  setScene('study');
   const c = me(), ch = CHAPTERS.find(x => x.id === chId), Ls = lessonsOf(chId);
   let prev = true;
   app.innerHTML = hudHTML(c) + `<div class="row"><button class="btn ghost small" data-back>← Zone d'écriture</button><span class="grow"></span>${abcButton(c, true)}</div>
@@ -1311,7 +1313,10 @@ function gramRow(c, g) {
     ? `<button class="card" data-gp="${g.id}"><div class="grow"><b>${kmProse(g.title, true)}</b><div class="small muted">${esc(gramWhere(g))}</div></div></button>`
     : `<div class="card locked"><div class="ico">${ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>Fiche à découvrir</b><div class="small muted">${esc(gramWhere(g))}</div></div></div>`;
 }
-function openGrimoire(c, { focus = null, ids = null, title = 'Grimoire de grammaire' } = {}) {
+// Apprentissage = silence musical : grimoire et alphabet coupent la musique tant qu'ils sont ouverts
+function openGrimoire(c, o) { study(true); return openGrimoire0(c, o).finally(() => study(false)); }
+function openAlphabet(c, o) { study(true); return openAlphabet0(c, o).finally(() => study(false)); }
+function openGrimoire0(c, { focus = null, ids = null, title = 'Grimoire de grammaire' } = {}) {
   return new Promise(done => {
     const all = gramPts(), list = ids ? all.filter(g => ids.includes(g.id)) : all;
     let cur = focus;
@@ -1349,7 +1354,7 @@ function abcCard(c) {
   const S = abcState(c), n = x => S[x].filter(S.got).length;
   return `<button class="card abccard" data-abc><div class="glyph km">ក ខ គ</div><div class="grow"><b>Panneau de l'alphabet</b><div class="small muted">${n('cons')}/${S.cons.length} consonnes · ${n('vows') + n('ind')}/${S.vows.length + S.ind.length} voyelles</div>${S.have.length ? '' : '<div class="small">Chaque leçon validée y révèle ses lettres.</div>'}</div>${S.fresh.length ? `<span class="newtag">${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}</span>` : ''}</button>`;
 }
-function openAlphabet(c, { current = [], focus = [] } = {}) {
+function openAlphabet0(c, { current = [], focus = [] } = {}) {
   return new Promise(done => {
     const S = abcState(c), cur = new Set(current || []), fresh = new Set(S.fresh);
     const first = focus[0] || current?.[0];
