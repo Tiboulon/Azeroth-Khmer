@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.55.2 — Métiers dès le niveau 3
+*15 décembre 2026*
+
+- Les métiers secondaires (Secourisme, Pêche, Cuisine) s'ouvrent maintenant au niveau 3 du héros, et non plus au niveau 10 du Bastion. On peut pêcher, cuisiner et fabriquer des bandages dès le début, et en profiter dans les premiers donjons. Les métiers principaux viendront plus tard avec les bâtiments du Bastion.
+- Une fenêtre présente les trois métiers la première fois, avec un bouton qui mène à l'onglet Métiers. Le tissu et les ingrédients tombent des quêtes et des combats dès ce moment-là.
+
 ## 0.55.1 — Banquet d'Azeroth et équilibrage des plats
 *15 décembre 2026*
 

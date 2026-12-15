@@ -1,5 +1,5 @@
 {
-  "unlock": 10,
+  "unlockLevel": 3,
   "cap": 150,
   "tiers": [
     [

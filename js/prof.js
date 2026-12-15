@@ -26,7 +26,7 @@ export function profBadge(c) {
 
 /* ---------- Accueil de l'onglet ---------- */
 export function profView(c) {
-  if (!profOpen(c)) return `<div class="panel"><h3>Métiers</h3><p class="muted">Les métiers s'ouvrent quand ton Bastion atteint le niveau ${P().unlock}.</p></div>`;
+  if (!profOpen(c)) return `<div class="panel"><h3>Métiers</h3><p class="muted">Les métiers s'ouvrent au niveau ${P().unlockLevel} de ton héros.</p></div>`;
   const pr = profOf(c), row = (k, extra) => {
     const x = P().profs[k], sk = pr[k].sk, nx = tierNext(sk);
     return `<button class="card profcard" data-prof="${k}"><div class="ico">${ico(x.icon, x.color, 44)}</div><div class="grow"><b>${x.name}</b> <span class="small muted">${tierOf(sk)} · ${sk}/${P().cap}</span>${bar(sk, nx ? nx[0] : P().cap, x.color)}<div class="small muted">${extra}</div></div></button>`;

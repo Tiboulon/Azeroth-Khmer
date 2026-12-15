@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.55.2", "date": "2026-12-15", "title": "Métiers dès le niveau 3",
+    "items": [
+      "Les métiers secondaires (Secourisme, Pêche, Cuisine) s'ouvrent maintenant au niveau 3 du héros, et non plus au niveau 10 du Bastion. On peut pêcher, cuisiner et fabriquer des bandages dès le début, et en profiter dans les premiers donjons. Les métiers principaux viendront plus tard avec les bâtiments du Bastion.",
+      "Une fenêtre présente les trois métiers la première fois, avec un bouton qui mène à l'onglet Métiers. Le tissu et les ingrédients tombent des quêtes et des combats dès ce moment-là."
+    ]
+  },
+  {
     "v": "0.55.1", "date": "2026-12-15", "title": "Banquet d'Azeroth et équilibrage des plats",
     "items": [
       "Banquet d'Azeroth : la recette secrète du livre de cuisine complet (toutes les étoiles) se cuisine avec un saumon, du riz, du lait de coco, de la citronnelle et du piment. Avant un champ de bataille, on coche le Banquet : toute l'escouade gagne +6 % de PV et +6 % d'attaque pour le match. C'est un peu plus qu'un élixir (+12 points par scène au simulateur), et les deux se cumulent.",

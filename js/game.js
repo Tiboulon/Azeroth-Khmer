@@ -597,7 +597,8 @@ export function syncVoidwalker(c) {
 }
 
 /* ============ Métiers (secondaires : Secourisme, Pêche, Cuisine) ============ */
-export const profOpen = c => !!D.prof && bastionLevel(c) >= D.prof.unlock;
+// métiers secondaires : ouverts tôt (niveau 3), pour farmer dès les premiers donjons ; les principaux viendront avec le Bastion
+export const profOpen = c => !!D.prof && levelOf(c.xp).level >= (D.prof.unlockLevel || 3);
 export function profOf(c) {
   c.prof = c.prof || {};
   ['firstaid', 'fishing', 'cooking'].forEach(k => c.prof[k] = c.prof[k] || { sk: 0, rec: [] });

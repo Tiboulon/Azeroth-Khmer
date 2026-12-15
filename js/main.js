@@ -275,6 +275,7 @@ function hub() {
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
   wire[tab]?.(c);
   if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
+  if (profOpen(c) && !c.profSeen && !booting) { c.profSeen = true; saveLocal(); modal(`<div class="center">${icon('anvil', { size: 64 })}</div><h2>Nouveau : les métiers</h2><p>Trois métiers secondaires s'ouvrent à toi, dans le nouvel onglet <b>Métiers</b> :</p><ul class="small"><li><b>Secourisme</b> : tes erreurs révisées deviennent des bandages, à utiliser entre deux boss.</li><li><b>Pêche</b> : 5 lancers par jour au ponton de Nat Pagle, avec des poissons qui parlent khmer.</li><li><b>Cuisine</b> : lis la recette en khmer, cuisine, et prends un plat avant tes combats.</li></ul><p class="small muted">Du tissu et des ingrédients tombent maintenant de tes quêtes et de tes combats.</p>`, [{ t: 'Voir les métiers', cls: 'primary' }, { t: 'Plus tard' }]).then(r => { if (r === 0) { tab = 'prof'; hub(); } }); }
 }
 const wire = { prof: c => wireProf(c) };
 const wireTabs = () => $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
