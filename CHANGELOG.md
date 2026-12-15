@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.57.1 — La pêche du soir ne donne plus de points de Pêche
+*15 décembre 2026*
+
+- Pêche du soir : les prises (et le ferrage parfait) ne donnent plus de points de Pêche, pour ne pas monter trop vite. Seuls les défis de Nat en donnent encore (+5).
+- C'est annoncé sur l'étang au crépuscule et dans la fenêtre de prise (« Pêche du soir : pas de points de Pêche »).
+
 ## 0.57.0 — Pêche : jauge de tension, fil cassé et ferrage parfait
 *15 décembre 2026*
 

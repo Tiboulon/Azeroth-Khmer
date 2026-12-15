@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.57.1", "date": "2026-12-15", "title": "La pêche du soir ne donne plus de points de Pêche",
+    "items": [
+      "Pêche du soir : les prises (et le ferrage parfait) ne donnent plus de points de Pêche, pour ne pas monter trop vite. Seuls les défis de Nat en donnent encore (+5).",
+      "C'est annoncé sur l'étang au crépuscule et dans la fenêtre de prise (« Pêche du soir : pas de points de Pêche »)."
+    ]
+  },
+  {
     "v": "0.57.0", "date": "2026-12-15", "title": "Pêche : jauge de tension, fil cassé et ferrage parfait",
     "items": [
       "Ferrage : nouvelle jauge de tension. Elle monte quand l'aiguille sort de la zone verte et redescend dedans. Au maximum, le fil casse et le poisson s'échappe.",
