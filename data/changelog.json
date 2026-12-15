@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.59.1", "date": "2026-12-16", "title": "Quêtes de Nat mieux payées, Cuisine à 1 point par plat",
+    "items": [
+      "Quêtes hebdomadaires de Nat : de 5 à 12 pa selon la difficulté (affiché à côté de chaque quête), toujours avec 1 appât et Pêche +5.",
+      "Coffre de Nat pour les 4 quêtes : 25 pa, 3 appâts et un Leurre doré. De 50 à 70 pa par semaine en tout.",
+      "Cuisine : un plat réussi donne 1 point, un plat raté n'en donne plus."
+    ]
+  },
+  {
     "v": "0.59.0", "date": "2026-12-16", "title": "Pêche du soir limitée à 10 lancers, quêtes hebdomadaires de Nat, voix dans la recette",
     "items": [
       "Pêche : 5 lancers le matin (6 avec la canne de Nat) et 10 le soir, soit 15 par jour. Ensuite la nuit tombe et Nat range ses cannes jusqu'au lendemain.",

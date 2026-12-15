@@ -135,18 +135,18 @@ function rollFish(c, evening, boost) {
 // Quêtes hebdomadaires de Nat Pagle : 4 par semaine (lundi), réglées pour ~105 lancers (15 par jour)
 const weekKey = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); };
 const CHAL = [
-  { id: 'chat', t: 'Ramène-moi 12 poissons-chats moustachus', goal: 12 },
-  { id: 'goujon', t: 'Ramène-moi 12 goujons brillants', goal: 12 },
-  { id: 'unc', t: 'Pêche 6 poissons peu communs (crabes ou truites)', goal: 6 },
-  { id: 'streak', t: 'Fais une série de 10 prises sans erreur', goal: 10 },
-  { id: 'perfect', t: 'Réussis 6 ferrages parfaits', goal: 6 },
-  { id: 'many', t: 'Fais 40 prises cette semaine', goal: 40 },
-  { id: 'rare', t: 'Pêche 2 poissons rares ou mieux', goal: 2 },
-  { id: 'eve', t: 'Fais 25 prises au crépuscule', goal: 25 },
-  { id: 'days', t: 'Viens pêcher 4 jours différents', goal: 4 },
-  { id: 'species', t: 'Pêche 5 espèces différentes', goal: 5 },
-  { id: 'big', t: 'Pêche 3 poissons de plus de 50 cm', goal: 3 },
-  { id: 'miss', t: 'Ferre 3 mots ou phrases que tu avais ratés', goal: 3, need: c => Object.keys(c.errors || {}).length >= 3 }
+  { id: 'chat', pa: 6, t: 'Ramène-moi 12 poissons-chats moustachus', goal: 12 },
+  { id: 'goujon', pa: 5, t: 'Ramène-moi 12 goujons brillants', goal: 12 },
+  { id: 'unc', pa: 8, t: 'Pêche 6 poissons peu communs (crabes ou truites)', goal: 6 },
+  { id: 'streak', pa: 12, t: 'Fais une série de 10 prises sans erreur', goal: 10 },
+  { id: 'perfect', pa: 10, t: 'Réussis 6 ferrages parfaits', goal: 6 },
+  { id: 'many', pa: 8, t: 'Fais 40 prises cette semaine', goal: 40 },
+  { id: 'rare', pa: 12, t: 'Pêche 2 poissons rares ou mieux', goal: 2 },
+  { id: 'eve', pa: 7, t: 'Fais 25 prises au crépuscule', goal: 25 },
+  { id: 'days', pa: 6, t: 'Viens pêcher 4 jours différents', goal: 4 },
+  { id: 'species', pa: 9, t: 'Pêche 5 espèces différentes', goal: 5 },
+  { id: 'big', pa: 10, t: 'Pêche 3 poissons de plus de 50 cm', goal: 3 },
+  { id: 'miss', pa: 9, t: 'Ferre 3 mots ou phrases que tu avais ratés', goal: 3, need: c => Object.keys(c.errors || {}).length >= 3 }
 ];
 function challenges(c) {
   const f = profOf(c).fishing;
@@ -164,14 +164,14 @@ function chalTick(c, id, val, set = false) {
     if (id === 'days' || id === 'species') { ch.seen = ch.seen || []; if (!ch.seen.includes(val)) ch.seen.push(val); ch.p = ch.seen.length; }
     else ch.p = set ? Math.max(ch.p, val) : ch.p + val;
     if (ch.p >= def.goal) {
-      ch.done = true; const cu = 60 + Math.floor(Math.random() * 41); c.copper += cu; c.bag.bait = (c.bag.bait || 0) + 1;
+      ch.done = true; const cu = def.pa * 100; c.copper += cu; c.bag.bait = (c.bag.bait || 0) + 1;
       const r = skillUp(c, 'fishing', 5);
-      out.push(`<p>🎯 <b>Quête de Nat accomplie</b> : <i>${esc(def.t)}</i>. +${cu} pc, 1 appât, Pêche +${r.gain}.</p>`);
+      out.push(`<p>🎯 <b>Quête de Nat accomplie</b> : <i>${esc(def.t)}</i>. +${money(cu)}, 1 appât, Pêche +${r.gain}.</p>`);
     }
   });
   if (!f.wq.chest && f.wq.list.every(x => x.done)) {
-    f.wq.chest = true; c.bag.bait = (c.bag.bait || 0) + 3; c.copper += 200; f.golden = (f.golden || 0) + 1;
-    out.push(`<p style="color:#ffd24a">🎁 <b>Coffre hebdomadaire de Nat Pagle !</b> 3 appâts, 2 pa et un <b>Leurre doré</b> : ton prochain lancer du matin ramènera forcément un poisson rare ou mieux.</p>`);
+    f.wq.chest = true; c.bag.bait = (c.bag.bait || 0) + 3; c.copper += 2500; f.golden = (f.golden || 0) + 1;
+    out.push(`<p style="color:#ffd24a">🎁 <b>Coffre hebdomadaire de Nat Pagle !</b> 3 appâts, 25 pa et un <b>Leurre doré</b> : ton prochain lancer du matin ramènera forcément un poisson rare ou mieux.</p>`);
   }
   return out;
 }
@@ -186,7 +186,7 @@ function fishingView(c) {
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast ${night ? 'disabled' : ''}>${bare('p_fishing', '#fff', 20)} ${night ? 'À demain' : 'Lancer'}</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
-    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)}</div>` : ''; }).join('')}<p class="small muted">Chaque quête : 60 à 100 pc, un appât et Pêche +5. Les 4 : coffre de Nat (3 appâts, 2 pa, Leurre doré). Nouvelles quêtes chaque lundi.</p></div>
+    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<p class="small muted">Chaque quête : 5 à 12 pa selon la difficulté, un appât et Pêche +5. Les 4 : coffre de Nat (25 pa, 3 appâts, Leurre doré). Nouvelles quêtes chaque lundi.</p></div>
     <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} brillantes</div></div></button>`);
   wireBack();
   $('[data-journal]').onclick = () => journalView(c);
@@ -477,7 +477,7 @@ function stove(c, d) {
 }
 async function finishCook(c, d, ok, errs) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
-  const sk = ck.sk, gain = !ok ? 1 : sk < d.lvl + 40 ? 5 : sk < d.lvl + 80 ? 3 : 1, r = skillUp(c, 'cooking', gain);
+  const sk = ck.sk, gain = ok ? 1 : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };
   let star = false, msg = '';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
@@ -488,7 +488,7 @@ async function finishCook(c, d, ok, errs) {
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
     ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${tierMsg('cooking', r)}</p>${msg}`
-    : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small">🍳 Cuisine +${r.gain}</p>`,
+    : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
   if (d.bg) return cookingView(c);
   if (ok && go === 0) return eat(c, d);
