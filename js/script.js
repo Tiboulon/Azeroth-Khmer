@@ -138,9 +138,13 @@ function vowelLesson(lessonId, set, withCards = true) {
   const all = [...set, ...extra];                     // seules les voyelles présentées servent de distracteurs
   const alt = set.filter(v => V[v][2][0] !== 'ក');
   const cards = !withCards ? [] : [groupCard(set.map(vowTile), `Les ${set.length} voyelles de cette leçon`, `Touche chaque voyelle pour l'entendre avec ក (série a) et avec គ (série o)${alt.length ? ` ; ${alt.map(dot).join(', ')} avec ${V[alt[0]][2][0]} et ${V[alt[0]][3][0]}` : ''}.`), ...set.map(v => {
-    const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
+    const [ta, to, sa, so, w, fr, emo, wtr, w2] = V[v];
+    // un mot d'exemple par série quand la voyelle se lit différemment (w2 = [mot, sens, emoji, translit, série])
+    const wl = w && w !== sa && w !== so ? { km: w, tr: wtr, fr: w2 ? `${fr} · série ${w2[4] === 'a' ? 'o' : 'a'}` : fr, emo } : null;
+    const wl2 = w2 && ta !== to ? { km: w2[0], tr: w2[3], fr: `${w2[1]} · série ${w2[4]}`, emo: w2[2] } : null;
+    const words = [wl, wl2].filter(Boolean).sort((x, y) => (x.fr.endsWith('série o') ? 1 : 0) - (y.fr.endsWith('série o') ? 1 : 0));
     return { t: 'card', big: dot(v), bigTr: `${ta} · ${to}`, say: sa, title: 'Voyelle : série a · série o',
-      lines: [{ km: sa, tr: sylRead(sa), fr: `avec ${sa[0]} (série a)` }, { km: so, tr: sylRead(so), fr: `avec ${so[0]} (série o)` }, ...(w && w !== sa && w !== so ? [{ km: w, tr: wtr, fr, emo }] : [])],
+      lines: [{ km: sa, tr: sylRead(sa), fr: `avec ${sa[0]} (série a)` }, { km: so, tr: sylRead(so), fr: `avec ${so[0]} (série o)` }, ...words],
       note: (ta === to ? `${dot(v)} se lit « ${ta} » dans les deux séries.` : `Avec une consonne de la série a, ${dot(v)} se lit « ${ta} » ; avec une consonne de la série o, « ${to} ».`)
         + (w && (w === sa || w === so) ? ` ${w} veut d'ailleurs dire « ${fr} » ${emo}.` : '')
         + (sa[0] !== 'ក' ? ` Elle ne s'écrit pas avec ក ni គ : on la montre avec ${sa[0]} et ${so[0]}.` : '') };
