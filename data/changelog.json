@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.68.3", "date": "2026-12-16", "title": "Son : fin des musiques superposées",
+    "items": [
+      "Musique : un seul morceau à la fois. En changeant de lieu (carte, Bastion, champ de bataille…), tous les morceaux encore en train de jouer sont coupés, plus seulement le dernier lancé.",
+      "Mode « moments » : la fin d'un passage est donnée par le son lui-même. Avant, une minuterie pouvait croire le morceau fini alors qu'il jouait encore (son mis en pause par l'iPhone), et un second morceau démarrait par-dessus.",
+      "Pas de relance forcée de la musique quand un morceau joue déjà (retour au menu, premier toucher de l'écran)."
+    ]
+  },
+  {
     "v": "0.68.2", "date": "2026-12-16", "title": "Commandes de l'auberge : c'est toi qui décides quand servir",
     "items": [
       "Commandes : plus aucune validation automatique. Un bouton « Servir la commande » est disponible dès le début : tu sers quand tu penses avoir tout mis.",

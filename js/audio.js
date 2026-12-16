@@ -33,7 +33,7 @@ export function audioCtx() {
     bus = { music: g(), amb: g(), sfx: g() };
     applyGains(0);
     // le son ne démarre qu'après un geste de l'utilisateur (iPhone)
-    const unlock = () => { ctx.resume?.(); if (ST.scene) setScene(ST.scene, true); };
+    const unlock = () => { ctx.resume?.(); if (ST.scene && !LIVE.size) setScene(ST.scene, true); };
     ['pointerdown', 'touchend', 'keydown'].forEach(e => addEventListener(e, unlock, { once: true, passive: true }));
     document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend?.(); else ctx.resume?.(); });
   }
@@ -42,7 +42,7 @@ export function audioCtx() {
 export const sfxBus = () => (audioCtx(), bus?.sfx || ctx?.destination);
 
 // Réglages (Options) : volumes 0..1 et mode de la musique
-export function audioSettings(s) { Object.assign(SET, s || {}); if (ctx) { applyGains(.3); if (SET.mode === 'off') stopMusic(1); else if (ST.scene && !ST.music) setScene(ST.scene, true); } return { ...SET }; }
+export function audioSettings(s) { Object.assign(SET, s || {}); if (ctx) { applyGains(.3); if (SET.mode === 'off') stopMusic(1); else if (ST.scene && !ST.music && !ST.resting && !LIVE.size) setScene(ST.scene, true); } return { ...SET }; }
 function applyGains(ramp = .4) {
   if (!ctx || !bus) return;
   const t = ctx.currentTime, duck = ST.voice ? .22 : 1;
@@ -65,14 +65,19 @@ async function buffer(name) {
   const b = await ctx.decodeAudioData(await r.arrayBuffer());
   return (ST.buffers[name] = b);
 }
-function play(name, out, { loop = true, fade = 1.5, gain = 1 } = {}) {
+// Tous les morceaux de musique encore vivants : on les coupe TOUS en changeant de lieu
+// (avant, un morceau « oublié » pouvait continuer sous le suivant, d'où des musiques superposées)
+const LIVE = new Set(); if (typeof window !== 'undefined') window.__azkLive = LIVE;   // test
+function play(name, out, { loop = true, fade = 1.5, gain = 1, ended = null } = {}) {
   const g = ctx.createGain(); g.gain.value = 0; g.connect(out);
   const src = ctx.createBufferSource(); src.loop = loop; src.connect(g);
-  const node = { name, src, g, stop(f = 1.5) { node.dead = true; const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); try { src.stop(t + f + .1); } catch { } } };
-  buffer(name).then(b => { if (node.dead) return; src.buffer = b; src.start(); g.gain.setTargetAtTime(gain, ctx.currentTime, fade / 3); }).catch(() => {});
+  const node = { name, src, g, stop(f = 1.5) { if (node.dead) return; node.dead = true; LIVE.delete(node); const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); try { src.stop(t + f + .1); } catch { } setTimeout(() => { try { g.disconnect(); } catch { } }, (f + .5) * 1000); } };
+  if (out === bus.music) LIVE.add(node);
+  src.onended = () => { LIVE.delete(node); if (!node.dead) { node.dead = true; ended?.(); } };
+  buffer(name).then(b => { if (node.dead) return; src.buffer = b; src.start(); g.gain.setTargetAtTime(gain, ctx.currentTime, fade / 3); }).catch(() => { LIVE.delete(node); });
   return node;
 }
-function stopMusic(f = 1.5) { clearTimeout(ST.timer); ST.timer = null; ST.music?.stop(f); ST.music = null; }
+function stopMusic(f = 1.5) { clearTimeout(ST.timer); ST.timer = null; ST.music = null; [...LIVE].forEach(n => n.stop(f)); }
 
 // Changer de lieu : fondu enchaîné vers le nouveau morceau et la nouvelle ambiance
 export function setScene(name, force = false) {
@@ -84,6 +89,7 @@ export function setScene(name, force = false) {
   if (force || sc.a !== was.a || !ST.amb) { ST.amb?.stop(2); ST.amb = sc.a && (AMB_ON || !sc.m) ? play(sc.a, bus.amb, { fade: 2.5 }) : null; }
   // en pause « moments » sur ce même morceau : on respecte le silence
   const keep = !force && ((ST.music && ST.music.name === sc.m) || (ST.resting && ST.resting === sc.m && !sc.fight && SET.mode === 'moments'));
+  if (keep) [...LIVE].forEach(n => { if (n !== ST.music) n.stop(1.5); });   // un seul morceau à la fois
   if (!keep) {
     stopMusic(1.8); ST.resting = null;
     if (sc.m && SET.mode !== 'off') startMusic(sc);
@@ -92,15 +98,13 @@ export function setScene(name, force = false) {
 }
 function startMusic(sc) {
   const continuous = SET.mode === 'loop' || sc.fight;
-  const node = ST.music = play(sc.m, bus.music, { loop: continuous, fade: 2.5 });
-  if (!continuous) {
-    // moments : un passage, puis une pause de 1 à 3 minutes, et le morceau revient
-    // (si le lieu a changé entre-temps, ce morceau n'est plus le bon : on ne programme rien, sinon il effacerait le suivant)
-    buffer(sc.m).then(b => {
-      if (ST.music !== node || node.dead) return;
-      ST.timer = setTimeout(() => { if (ST.music !== node) return; ST.music = null; ST.resting = sc.m; ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && !(FOCUS && SCENES[ST.scene]?.focus) && SET.mode === 'moments') startMusic(sc); }, (60 + Math.random() * 120) * 1000); }, b.duration * 1000);
-    }).catch(() => {});
-  }
+  // moments : un passage, puis une pause de 1 à 3 minutes, et le morceau revient.
+  // La fin du passage est donnée par le son lui-même (onended), pas par une minuterie : si l'iPhone met le son en pause,
+  // la minuterie continuait et croyait le morceau fini alors qu'il jouait encore, et on en relançait un second par-dessus.
+  const node = ST.music = play(sc.m, bus.music, { loop: continuous, fade: 2.5, ended: continuous ? null : () => {
+    if (ST.music !== node) return; ST.music = null; ST.resting = sc.m;
+    ST.timer = setTimeout(() => { ST.resting = null; if (SCENES[ST.scene]?.m === sc.m && !(FOCUS && SCENES[ST.scene]?.focus) && SET.mode === 'moments' && !LIVE.size) startMusic(sc); }, (60 + Math.random() * 120) * 1000);
+  } });
 }
 // Petite fanfare (victoire, défaite) par-dessus une musique qui s'efface un instant
 export function jingle(name) {

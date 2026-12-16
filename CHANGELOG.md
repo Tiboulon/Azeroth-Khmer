@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.3 — Son : fin des musiques superposées
+*16 décembre 2026*
+
+- Musique : un seul morceau à la fois. En changeant de lieu (carte, Bastion, champ de bataille…), tous les morceaux encore en train de jouer sont coupés, plus seulement le dernier lancé.
+- Mode « moments » : la fin d'un passage est donnée par le son lui-même. Avant, une minuterie pouvait croire le morceau fini alors qu'il jouait encore (son mis en pause par l'iPhone), et un second morceau démarrait par-dessus.
+- Pas de relance forcée de la musique quand un morceau joue déjà (retour au menu, premier toucher de l'écran).
+
 ## 0.68.2 — Commandes de l'auberge : c'est toi qui décides quand servir
 *16 décembre 2026*
 
