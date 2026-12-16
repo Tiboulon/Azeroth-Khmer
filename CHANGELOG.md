@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.64.0 — Cuisine et Secourisme : couleurs et points comme pour la pêche
+*16 décembre 2026*
+
+- Recettes de cuisine et bandages ont une couleur selon ton niveau dans le métier : orange, puis jaune (+25), vert (+50) et gris (+75).
+- Points par plat réussi ou bandage fabriqué : orange 2, jaune 1, vert 1 une fois sur deux, gris 0. Toujours +3 la première fois.
+- La couleur s'affiche dans la liste des recettes, des bandages et dans la fenêtre du plat.
+- Secourisme : la Révision rapporte toujours ses points (2 par erreur soignée, 5 par séance). Fabriquer des bandages en rapporte désormais aussi.
+
 ## 0.63.0 — Pêche : plus de poissons, zone saccadée, ferrage qui attend ton premier appui
 *16 décembre 2026*
 

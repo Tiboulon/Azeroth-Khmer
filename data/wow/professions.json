@@ -24,7 +24,7 @@
       "name": "Secourisme",
       "icon": "p_firstaid",
       "color": "#ff7a6a",
-      "how": ["Monte en corrigeant tes erreurs à la Révision.", "Chaque erreur soignée : 2 points. Chaque séance de Révision terminée : 5 points."],
+      "how": ["Monte en corrigeant tes erreurs à la Révision : 2 points par erreur soignée, 5 par séance terminée.", "Fabriquer des bandages rapporte aussi des points selon leur couleur, et +3 la première fois.", "Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points."],
       "master": {
         "A": [
           "Docteur Gustaf VanHowzen",
@@ -67,7 +67,7 @@
       "name": "Cuisine",
       "icon": "p_cooking",
       "color": "#ffb03a",
-      "how": ["Lis la recette en khmer et glisse les bons ingrédients dans la marmite.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon."],
+      "how": ["Lis la recette en khmer et glisse les bons ingrédients dans la marmite.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon."],
       "master": {
         "A": [
           "Daryl Riknussan",

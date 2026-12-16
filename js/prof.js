@@ -79,13 +79,15 @@ function firstAidView(c) {
     <div class="panel"><h3>Bandages</h3><p class="small muted">À utiliser sur l'écran d'un donjon, entre deux boss : ils rendent une part de tes PV. Pas en combat.</p><div class="list">${P().bandages.map(b => {
       const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0;
       const act = known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer</button>` : sk >= b.lvl ? `<button class="btn small" data-learn="${b.id}">Apprendre (${money(b.cost)})</button>` : `<span class="small muted">niv. ${b.lvl}</span>`;
-      return `<div class="item"><span class="row grow" style="gap:8px">${bare('p_firstaid', known ? '#ff7a6a' : 'var(--muted)', 22)}<span><b>${esc(b.name)}</b> <span class="small muted">× ${c.bag[b.id] || 0}</span><div class="small">+${Math.round(b.heal * 100)} % des PV · ${b.mat[1]} × ${esc(mat.name)} (${have})</div></span></span>${act}</div>`;
+      return `<div class="item"><span class="row grow" style="gap:8px">${bare('p_firstaid', known ? '#ff7a6a' : 'var(--muted)', 22)}<span><b>${esc(b.name)}</b> <span class="small muted">× ${c.bag[b.id] || 0}</span>${known ? colChip(sk, b) : ''}<div class="small">+${Math.round(b.heal * 100)} % des PV · ${b.mat[1]} × ${esc(mat.name)} (${have})</div></span></span>${act}</div>`;
     }).join('')}</div></div>
     <div class="panel"><p class="small">${nErr ? `Tu as <b>${nErr}</b> erreur${nErr > 1 ? 's' : ''} à soigner : chacune rapporte 2 points de Secourisme.` : 'Aucune erreur à soigner pour l\'instant.'}</p>${nErr ? '<button class="btn block" data-rev>Aller réviser</button>' : ''}</div>`);
   wireBack();
   $('[data-rev]')?.addEventListener('click', () => UI.review());
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); firstAidView(c); });
-  $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'); c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); toast(crit ? `✨ Inspiration ! 2 × ${esc(x.name)}` : `🩹 ${esc(x.name)} fabriqué`); firstAidView(c); });
+  $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
+    const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
+    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); toast(`${crit ? `✨ Inspiration ! 2 × ${esc(x.name)}` : `🩹 ${esc(x.name)} fabriqué`}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris : plus de points' : ''}`); firstAidView(c); });
 }
 // Révision : points de Secourisme pour les erreurs soignées
 export function firstAidReview(c, healed) {
@@ -238,6 +240,8 @@ function castLine(c) {
 const FCOL = [['orange', '#ff8a3a', 4], ['jaune', '#ffd24a', 2], ['vert', '#5fd068', 1], ['gris', '#9a9a9a', 0]];
 const fishCol = (sk, f) => { const d = sk - (f.lvl || 1); return d < 25 ? 0 : d < 50 ? 1 : d < 75 ? 2 : 3; };
 const colChip = (sk, f) => { const [n, col] = FCOL[fishCol(sk, f)]; return `<span class="fcol" style="--fc:${col}">● ${n} · niv. ${f.lvl || 1}</span>`; };
+// Fabrication (Cuisine, Secourisme) : même code couleur. Orange 2 points, jaune 1, vert 1 point une fois sur deux, gris 0
+const craftGain = (sk, x) => [2, 1, Math.random() < .5 ? 1 : 0, 0][fishCol(sk, x)];
 // Plus le poisson est rare, plus il y a de poissons qui parlent, et plus ils se ressemblent à l'oreille
 const sim = (a, b) => { const A = new Set(a), B = new Set(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n) - Math.abs(a.length - b.length) / 40; };
 function makeTrio(list, fish, skip) {
@@ -459,7 +463,7 @@ function cookingView(c) {
     <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
       const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < PANTRY_MAX ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
-      return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
+      return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${k && !d.bg ? colChip(sk, d) : ''}${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
     }).join('')}</div></div>
     <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
   wireBack();
@@ -528,7 +532,7 @@ function stove(c, d) {
 }
 async function finishCook(c, d, ok, errs) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
-  const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gain = ok ? (fresh ? 4 : 1) + (crit ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // 1 point, +3 la première fois qu'on réussit une recette
+  const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gray = fishCol(sk, d) === 3, gain = ok ? craftGain(sk, d) + (fresh ? 3 : 0) + (crit && !gray ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // points selon la couleur de la recette, +3 la première fois
   let star = false, msg = '';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
@@ -539,7 +543,7 @@ async function finishCook(c, d, ok, errs) {
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}</p>${msg}`
+    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
     : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
   if (d.bg) return cookingView(c);
