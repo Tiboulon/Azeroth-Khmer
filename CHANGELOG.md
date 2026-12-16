@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.65.0 — Cuisine : le poisson ou la viande se met aussi dans la marmite
+*16 décembre 2026*
+
+- L'ingrédient principal (le poisson pêché, la viande ou les œufs récoltés) fait partie de la recette en khmer, et on le glisse dans la marmite comme le reste.
+- Sur l'étagère, chaque ingrédient principal affiche le nombre qu'il te reste dans le sac. Un autre poisson ou une autre viande est posé à côté pour piéger.
+- Une ligne rappelle combien il te reste de l'ingrédient principal. L'épicerie de Nat fournit le reste (huile, sel, farine…).
+- Noms khmers ajoutés pour les poissons et les ingrédients récoltés, avec leur translittération : ត្រីតូច trei toch, ត្រីអណ្ដែង trei andaeng, ក្ដាម kdam, ត្រីសាម៉ុង trei samong, សាច់ជ្រូកព្រៃ sach chrouk prey, ប្រហុក prâhok…
+- L'étagère compte 8 ingrédients au plus, pour tenir sur l'écran.
+
 ## 0.64.0 — Cuisine et Secourisme : couleurs et points comme pour la pêche
 *16 décembre 2026*
 

@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.65.0", "date": "2026-12-16", "title": "Cuisine : le poisson ou la viande se met aussi dans la marmite",
+    "items": [
+      "L'ingrédient principal (le poisson pêché, la viande ou les œufs récoltés) fait partie de la recette en khmer, et on le glisse dans la marmite comme le reste.",
+      "Sur l'étagère, chaque ingrédient principal affiche le nombre qu'il te reste dans le sac. Un autre poisson ou une autre viande est posé à côté pour piéger.",
+      "Une ligne rappelle combien il te reste de l'ingrédient principal. L'épicerie de Nat fournit le reste (huile, sel, farine…).",
+      "Noms khmers ajoutés pour les poissons et les ingrédients récoltés, avec leur translittération : ត្រីតូច trei toch, ត្រីអណ្ដែង trei andaeng, ក្ដាម kdam, ត្រីសាម៉ុង trei samong, សាច់ជ្រូកព្រៃ sach chrouk prey, ប្រហុក prâhok…",
+      "L'étagère compte 8 ingrédients au plus, pour tenir sur l'écran."
+    ]
+  },
+  {
     "v": "0.64.0", "date": "2026-12-16", "title": "Cuisine et Secourisme : couleurs et points comme pour la pêche",
     "items": [
       "Recettes de cuisine et bandages ont une couleur selon ton niveau dans le métier : orange, puis jaune (+25), vert (+50) et gris (+75).",

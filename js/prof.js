@@ -483,26 +483,35 @@ async function eat(c, d) {
 // Fourneau : la recette reste en khmer, on glisse les bons ingrédients (icône + nom français) dans la marmite
 const ING = { oil: ['i_oil', '#e9b949'], salt: ['i_salt', '#e8e2d6'], flour: ['i_flour', '#f1e4c4'], water: ['i_water', '#6cc4ff'], ginger: ['i_ginger', '#d9a35b'], lemongrass: ['i_lemongrass', '#a6d65b'], pepper: ['i_pepper', '#8a7a6a'], garlic: ['i_garlic', '#f2ecdf'], potato: ['i_potato', '#c99a5b'], carrot: ['i_carrot', '#ff8c3a'], egg: ['i_egg', '#fff3d6'], chili: ['i_chili', '#ff4a3a'], shallot: ['i_garlic', '#c06cb0'], banana: ['i_banana', '#4fb35a'], lime: ['i_lime', '#9ee05a'], sugar: ['i_sugar', '#ffffff'], coconut: ['i_coconut', '#b98a5a'], rice: ['i_rice', '#f6f1e6'], fishsauce: ['i_fishsauce', '#c8782e'] };
 const kmLine = (c, km) => { const t = c.opts?.translit ? translit(km) : ''; return `<span class="km">${esc(km)}</span>${t ? `<span class="tr">${esc(t)}</span>` : ''}`; };
+// Ingrédients du fourneau : épicerie (illimitée) + l'ingrédient principal pêché ou récolté (compté dans le sac)
+const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? P().fish.find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, icon: x.icon, color: x.color }; };
 function stove(c, d) {
-  const need = d.pantry, extra = shuffle(Object.keys(P().pantry).filter(k => !need.includes(k))).slice(0, need.length > 3 ? 4 : 5), tiles = shuffle([...need, ...extra]);
+  const mk = mainKey(d), IG = {};
+  Object.entries(P().pantry).forEach(([k, v]) => IG[k] = { km: v[0], fr: v[1], icon: ING[k]?.[0] || 'p_cooking', color: ING[k]?.[1] || '#ddd' });
+  IG[mk] = { ...mainOf(mk), n: c.bag[mk] || 0 };
+  const others = [...P().fish.map(f => 'fish_' + f.id), ...Object.keys(P().mats).filter(k => !['linen', 'wool'].includes(k))].filter(k => k !== mk && mainOf(k));
+  const rival = shuffle(others.filter(k => (c.bag[k] || 0) > 0)).concat(shuffle(others))[0];   // un autre poisson ou une autre viande, pour piéger
+  if (rival) IG[rival] = { ...mainOf(rival), n: c.bag[rival] || 0 };
+  const need = [mk, ...d.pantry], extra = shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k))).slice(0, Math.max(1, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
   const got = new Set(); let errs = 0, over = false;
   const unlock = noSelect(true);
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><button class="btn ghost small" data-quit>✕</button></div>
-    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div><div class="rline ok">✓ ${esc(mainName(d))}</div>${need.map(k => `<div class="rline" data-need="${k}"><button class="rsay" data-rsay="${k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>${kmLine(c, P().pantry[k][0])}</div>`).join('')}</div>
+    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div>${need.map(k => `<div class="rline" data-need="${k}"><button class="rsay" data-rsay="${k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>${kmLine(c, IG[k].km)}</div>`).join('')}</div>
     <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(2)}</div>
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
     <p class="small muted center hint">Glisse les ingrédients de la recette dans la marmite.</p>
-    <div class="shelf">${tiles.map(k => `<div class="ing" data-ing="${k}">${bare(ING[k]?.[0] || 'p_cooking', ING[k]?.[1] || '#ddd', 34)}<span>${esc(P().pantry[k][1])}</span></div>`).join('')}</div></div>`);
+    <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
+    <p class="small muted center" style="margin:4px 0 0">Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie de Nat fournit le reste.</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
-  $$('[data-rsay]').forEach(b => b.onclick = () => { const km = P().pantry[b.dataset.rsay][0]; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
+  $$('[data-rsay]').forEach(b => b.onclick = () => { const km = IG[b.dataset.rsay].km; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
   const pot = $('[data-pot]'), fx = pot.querySelector('.potfx');
   const burst = (cls, n, color) => { for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = cls; e.style.setProperty('--dx', (Math.random() * 2 - 1) * 70 + 'px'); e.style.setProperty('--dy', -(30 + Math.random() * 70) + 'px'); if (color) e.style.background = color; fx.appendChild(e); setTimeout(() => e.remove(), 900); } };
   const again = cls => { pot.classList.remove(cls); void pot.offsetWidth; pot.classList.add(cls); };
   const drop = (tile, k) => {
     if (over) return;
     if (need.includes(k) && !got.has(k)) {
-      got.add(k); tile.classList.add('used'); sfx('ok'); again('plop'); burst('drip', 10, ING[k]?.[1]);
-      const l = $(`[data-need="${k}"]`); l.classList.add('ok'); l.insertAdjacentHTML('beforeend', `<span class="rfr">${esc(P().pantry[k][1])}</span>`);
+      got.add(k); tile.classList.add('used'); sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
+      const l = $(`[data-need="${k}"]`); l.classList.add('ok'); l.insertAdjacentHTML('beforeend', `<span class="rfr">${esc(IG[k].fr)}</span>`);
       pot.style.setProperty('--heat', got.size / need.length);
       if (got.size === need.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); setTimeout(() => { unlock(); finishCook(c, d, true, errs); }, 1100); }
     } else {

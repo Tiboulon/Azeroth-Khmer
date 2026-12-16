@@ -87,37 +87,37 @@
   },
   "mats": {
     "linen": {
-      "name": "Étoffe de lin",
+      "km": "ក្រណាត់", "name": "Étoffe de lin",
       "icon": "m_cloth",
       "color": "#e8dcc0"
     },
     "wool": {
-      "name": "Étoffe de laine",
+      "km": "រោមចៀម", "name": "Étoffe de laine",
       "icon": "m_wool",
       "color": "#d8b48a"
     },
     "boar": {
-      "name": "Viande de sanglier",
+      "km": "សាច់ជ្រូកព្រៃ", "name": "Viande de sanglier",
       "icon": "m_meat",
       "color": "#d26a5a"
     },
     "murloc": {
-      "name": "Patte de murloc",
+      "km": "ជើងកង្កែប", "name": "Patte de murloc",
       "icon": "m_frogleg",
       "color": "#7fc48a"
     },
     "kodo": {
-      "name": "Viande de kodo",
+      "km": "សាច់គោ", "name": "Viande de kodo",
       "icon": "m_steak",
       "color": "#c8563f"
     },
     "dragonegg": {
-      "name": "Œufs de dragonnet",
+      "km": "ពង", "name": "Œufs de dragonnet",
       "icon": "m_egg",
       "color": "#ff8a3a"
     },
     "prahok": {
-      "name": "Pâte de poisson fermentée",
+      "km": "ប្រហុក", "name": "Pâte de poisson fermentée",
       "icon": "m_jar",
       "color": "#b89b6a"
     }
@@ -171,6 +171,7 @@
   "fish": [
     {
       "id": "goujon",
+      "km": "ត្រីតូច",
       "lvl": 1,
       "name": "Goujon brillant",
       "icon": "f_goujon",
@@ -190,6 +191,7 @@
     },
     {
       "id": "chat",
+      "km": "ត្រីអណ្ដែង",
       "lvl": 10,
       "name": "Poisson-chat moustachu",
       "icon": "f_chat",
@@ -209,6 +211,7 @@
     },
     {
       "id": "crabe",
+      "km": "ក្ដាម",
       "lvl": 30,
       "name": "Crabe bleu de Kep",
       "icon": "f_crabe",
@@ -228,6 +231,7 @@
     },
     {
       "id": "truite",
+      "km": "ត្រីទឹកសាប",
       "lvl": 45,
       "name": "Truite tête-mithril",
       "icon": "f_truite",
@@ -247,6 +251,7 @@
     },
     {
       "id": "jaune",
+      "km": "ត្រីកន្ទុយលឿង",
       "lvl": 65,
       "name": "Jaune-queue tacheté",
       "icon": "f_jaune",
@@ -266,6 +271,7 @@
     },
     {
       "id": "saumon",
+      "km": "ត្រីសាម៉ុង",
       "lvl": 80,
       "name": "Saumon solécaille",
       "icon": "f_saumon",
@@ -285,6 +291,7 @@
     },
     {
       "id": "lutjan",
+      "km": "ត្រីក្រហម",
       "lvl": 95,
       "name": "Lutjan de nagefeu",
       "icon": "f_lutjan",
@@ -304,6 +311,7 @@
     },
     {
       "id": "perche",
+      "km": "ត្រីរ៉ស់",
       "lvl": 105,
       "name": "Perche d'Angkor",
       "icon": "f_perche",

@@ -745,3 +745,4 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .dexc .fcol{margin:3px 0 0}
 .reelbtn.wait{animation:reelcall 1s ease-in-out infinite;box-shadow:0 0 0 0 #ffd24a88}@keyframes reelcall{50%{box-shadow:0 0 0 8px #ffd24a00;transform:scale(1.03)}}
 .reel.wait{opacity:.75}
+.ing{position:relative}.ing.main{border-color:#6a8aa8;background:#14202a}.ing .cnt{position:absolute;top:3px;right:5px;font-style:normal;font-size:.68rem;color:var(--gold);font-weight:700}
