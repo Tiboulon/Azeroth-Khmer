@@ -525,7 +525,6 @@ function optView(c) {
   ${sndPanel(c)}
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
-  ${profOpen(c) ? '<div class="panel"><button class="btn ghost block" data-profreset>Réinitialiser les métiers</button><p class="small muted" style="margin:6px 0 0">Repartir de zéro en Secourisme, Pêche et Cuisine.</p></div>' : ''}
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
   <div class="panel"><h3>Nouveautés</h3><p class="small">Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}.</p><button class="btn ghost block" data-news>Journal des mises à jour</button></div>
   <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
@@ -556,15 +555,6 @@ wire.opt = c => {
   };
   $('[data-sw]').onclick = select;
   $('[data-studio]').onclick = studioView;
-  $('[data-profreset]')?.addEventListener('click', async () => {
-    if (await modal(`<h2>Réinitialiser les métiers ?</h2><p>Tout repart de zéro :</p><ul class="small"><li>points de Secourisme, Pêche et Cuisine, recettes et bandages appris</li><li>journal de pêche, shiny, livre de cuisine et étoiles</li><li>poissons, plats, bandages, appâts et ingrédients du sac, plat en cours</li><li>outils, titres et monture de métier, quêtes de Nat</li></ul><p class="small">Tes pièces, ton héros et le reste du jeu ne bougent pas.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Tout réinitialiser' }]) !== 1) return;
-    const P = D.prof, kill = new Set([...Object.keys(P.mats || {}), ...P.fish.map(x => 'fish_' + x.id), ...P.dishes.map(x => 'dish_' + x.id), ...P.bandages.map(x => x.id), 'bait']);
-    const oldT = c.prof?.titles || [];
-    Object.keys(c.bag || {}).forEach(k => { if (kill.has(k) || k.startsWith('fish_') || k.startsWith('dish_')) delete c.bag[k]; });
-    if (c.titleSel && oldT.includes(c.titleSel)) delete c.titleSel;
-    c.prof = {}; delete c.burnt; delete c._healed; const tm = D.bastion.mounts.find(m => m.need?.prof); if (tm && c.mount === tm.id) delete c.mount;
-    saveLocal(); toast('Métiers réinitialisés : bon nouveau départ !'); hub();
-  });
   $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
 };
 

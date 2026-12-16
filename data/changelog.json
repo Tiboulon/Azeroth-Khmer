@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.62.2", "date": "2026-12-16", "title": "Retrait du bouton de réinitialisation des métiers",
+    "items": [
+      "Le bouton « Réinitialiser les métiers » des Options est retiré : il a servi au nouveau départ."
+    ]
+  },
+  {
     "v": "0.62.1", "date": "2026-12-16", "title": "Options : réinitialiser les métiers",
     "items": [
       "Nouveau bouton dans Options : « Réinitialiser les métiers », avec confirmation.",
