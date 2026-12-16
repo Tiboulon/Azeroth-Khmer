@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.67.0 — Voyelles : un exemple par série, des dessins au lieu des emojis
+*16 décembre 2026*
+
+- Découverte des voyelles : quand une voyelle se lit différemment selon la série, la fiche montre un mot pour chaque série (ex. ◌ុ : សុខ sok, série a · មុខ muk, série o). 15 mots ajoutés : តា, សិស្ស, ពីរ, ដឹង, សុខ, ដើរ, ពែង, ព្រៃ, ចោរ, ចៅ, ដំឡូង, រាំ, សុំ, ពុះ, គោះ.
+- Leçons d'écriture : tous les emojis des mots d'exemple (consonnes, voyelles, signes, groupes) sont remplacés par des dessins dans le style du jeu. 74 nouveaux dessins.
+
 ## 0.66.0 — Cuisine : ordre et quantités en khmer
 *16 décembre 2026*
 

@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.67.0", "date": "2026-12-16", "title": "Voyelles : un exemple par série, des dessins au lieu des emojis",
+    "items": [
+      "Découverte des voyelles : quand une voyelle se lit différemment selon la série, la fiche montre un mot pour chaque série (ex. ◌ុ : សុខ sok, série a · មុខ muk, série o). 15 mots ajoutés : តា, សិស្ស, ពីរ, ដឹង, សុខ, ដើរ, ពែង, ព្រៃ, ចោរ, ចៅ, ដំឡូង, រាំ, សុំ, ពុះ, គោះ.",
+      "Leçons d'écriture : tous les emojis des mots d'exemple (consonnes, voyelles, signes, groupes) sont remplacés par des dessins dans le style du jeu. 74 nouveaux dessins."
+    ]
+  },
+  {
     "v": "0.66.0", "date": "2026-12-16", "title": "Cuisine : ordre et quantités en khmer",
     "items": [
       "La recette change à chaque plat : les ingrédients arrivent dans un ordre mélangé, avec des quantités au hasard écrites en chiffres khmers (១ ២ ៣). Liquides et poudres se comptent en cuillères (ស្លាបព្រា, slapria).",
