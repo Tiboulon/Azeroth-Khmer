@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.0 — Cuisine : les commandes de l'auberge
+*16 décembre 2026*
+
+- Nouveau panneau dans la Cuisine : les commandes d'Aubergiste Allison (Hurlevent) ou d'Aubergiste Abeqwa (le Poste de Librevent). 3 commandes par jour, 4 avec l'Auberge du Bastion niv. 2.
+- Chaque client laisse un mot en khmer, à écouter, qui modifie une recette que tu connais : មិនដាក់…ទេ (sans…), ដាក់…ពីរដង (deux fois plus de…), ថែម… (ajoute…). Dès Cuisine 75, certains clients demandent deux modifications.
+- Au fourneau, la recette de base s'affiche avec le mot du client : à toi de l'appliquer. Les ajouts se versent à la fin.
+- L'auberge fournit tous les ingrédients : ton stock ne bouge pas, mais une commande ne donne pas de points de Cuisine.
+- Commande réussie : un pourboire (doublé si elle est parfaite) et de la réputation. Réputation 10 : Louche de l'aubergiste (+5 % d'Inspiration en Cuisine). Réputation 25 : titre « le Chef de l'auberge ».
+
 ## 0.67.0 — Voyelles : un exemple par série, des dessins au lieu des emojis
 *16 décembre 2026*
 

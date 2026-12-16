@@ -67,7 +67,8 @@
       "name": "Cuisine",
       "icon": "p_cooking",
       "color": "#ffb03a",
-      "how": ["Lis la recette en khmer et glisse les ingrédients dans la marmite, dans l'ordre et avec les bonnes quantités (chiffres khmers, ស្លាបព្រា = cuillère). Ordre et quantités changent à chaque plat.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon."],
+      "how": ["Lis la recette en khmer et glisse les ingrédients dans la marmite, dans l'ordre et avec les bonnes quantités (chiffres khmers, ស្លាបព្រា = cuillère). Ordre et quantités changent à chaque plat.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon.",
+        "Commandes de l'auberge : chaque jour, des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé."],
       "master": {
         "A": [
           "Daryl Riknussan",
@@ -482,6 +483,7 @@
       "sauce de poisson"
     ]
   },
+  "inn": {"keeper": {"A": ["Aubergiste Allison", "Hurlevent"], "H": ["Aubergiste Abeqwa", "le Poste de Librevent"]}, "keeperLine": {"A": "« Mes clients ont des goûts bien à eux ! Lis bien leur mot avant de cuisiner, je fournis tout. »", "H": "« Les voyageurs de Mulgore ont faim, et chacun a ses envies. Lis leur mot, mes réserves sont à toi. »"}, "clients": {"A": ["Garde Thomas", "Remy « Deux-Fois »", "Maybell Maclure", "Tommy Joe Champierre", "Maréchal Dughan", "Mère Fièrebois", "Corbett Schneider", "Frère Wilhelm"], "H": ["Brave Ventsauvage", "Mull Mornecorne", "Grunt Gargal", "Harken Mornecorne", "Brave Grandsabots", "Chef Hawkwind", "Kawnie Grisetoile", "Ancien Plumevent"]}, "rep": [[10, "Louche de l'aubergiste", "+5 % d'Inspiration en Cuisine"], [25, "Titre « le Chef de l'auberge »", "un titre à porter"]]},
   "dishes": [
     {
       "id": "goujons",

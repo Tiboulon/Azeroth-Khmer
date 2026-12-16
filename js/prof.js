@@ -57,7 +57,7 @@ const masterHTML = (k, c) => { const x = P().profs[k], [n, w] = x.master[fac(c)]
 const INSPI_CAP = 25;
 function inspiSrc(c, k) {
   const P_ = profOf(c), lib = bLevel(c, 'library') >= 3;
-  const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre']],
+  const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre'], ["Louche de l'aubergiste", 5, !!P_.cooking.ladle, "réputation 10 à l'auberge"]],
     fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche']],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
   return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3']];
@@ -480,6 +480,7 @@ function cookingView(c) {
   page(c, `${backBtn}${headHTML('cooking', c)}
     ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
     ${dishesInBag.length ? `<div class="panel"><h3>Garde-manger <span class="small ${pantryN(c) >= PANTRY_MAX ? '' : 'muted'}" style="${pantryN(c) >= PANTRY_MAX ? 'color:var(--red,#e55)' : ''}">${pantryN(c)}/${PANTRY_MAX}</span></h3>${pantryN(c) >= PANTRY_MAX ? '<p class="small">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><span class="row" style="gap:6px">${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}<button class="btn ghost small" data-selld="${d.id}">${money(dishPrice(d))}</button></span></div>`).join('')}</div></div>` : ''}
+    ${innHTML(c)}
     <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
       const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < PANTRY_MAX ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
@@ -489,6 +490,7 @@ function cookingView(c) {
   wireBack();
   $('[data-book]').onclick = () => bookView(c);
   $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); cookingView(c); });
+  $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
   $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= PANTRY_MAX ? toast('Garde-manger plein (10 plats)') : stove(c, dishById(b.dataset.cook)));
   $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat)));
   $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); toast(`${esc(d.name)} vendu : +${money(dishPrice(d))}`); cookingView(c); });
@@ -514,26 +516,78 @@ const SPOON = ['oil', 'water', 'fishsauce', 'salt', 'sugar', 'pepper', 'flour'];
 const qtyKm = (k, q) => `${KDIG[q]}${SPOON.includes(k) ? ' ស្លាបព្រា' : ''}`;
 const qtyTr = (k, q) => `${KNUM[q]}${SPOON.includes(k) ? ' slapria' : ''}`;
 const qtyFr = (k, q) => SPOON.includes(k) ? `${q} cuillère${q > 1 ? 's' : ''}` : `× ${q}`;
-function stove(c, d) {
+// Commandes de l'auberge : 3 par jour (4 avec l'Auberge du Bastion niv. 2), ingrédients fournis par l'aubergiste.
+// Le client laisse un mot en khmer qui modifie la recette : sans X, deux fois plus de X, ajoute X.
+const MODS = {
+  no: { km: k => `មិនដាក់${P().pantry[k][0]}ទេ`, tr: k => `min dak ${translit(P().pantry[k][0])} té`, fr: k => `sans ${P().pantry[k][1]}` },
+  dbl: { km: k => `ដាក់${P().pantry[k][0]}ពីរដង`, tr: k => `dak ${translit(P().pantry[k][0])} pi dâng`, fr: k => `deux fois plus ${/^[aeiouéèhœ]/i.test(P().pantry[k][1]) ? "d'" : 'de '}${P().pantry[k][1]}` },
+  add: { km: k => `ថែម${P().pantry[k][0]}`, tr: k => `thaem ${translit(P().pantry[k][0])}`, fr: k => `avec ${P().pantry[k][1]} en plus` }
+};
+const INN = () => P().inn;
+function innOrders(c) {
+  const ck = profOf(c).cooking, today = new Date().toDateString();
+  if (!ck.inn || ck.inn.day !== today) {
+    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
+    ck.inn = { day: today, rep: ck.inn?.rep || 0, list: can.length ? Array.from({ length: n }, (_, i) => {
+      const d = can[Math.floor(Math.random() * can.length)], nm = ck.sk >= 75 && Math.random() < .5 ? 2 : 1, mods = [], used = new Set();
+      for (let j = 0; j < nm; j++) {
+        const kind = shuffle(['no', 'dbl', 'add'])[0], pool = kind === 'add' ? Object.keys(P().pantry).filter(k => !d.pantry.includes(k)) : d.pantry;
+        const k = shuffle(pool.filter(x => !used.has(x)))[0]; if (!k) continue; used.add(k); mods.push([kind, k]);
+      }
+      return { d: d.id, who: cl[i % cl.length], mods, done: 0 };
+    }) : [] };
+  }
+  return ck.inn;
+}
+const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join(' ')}`;
+const orderTr = o => `saum ${o.mods.map(([m, k]) => MODS[m].tr(k)).join(' ')}`;
+const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
+const tipOf = (d, perfect) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1));
+function innHTML(c) {
+  const S = innOrders(c), [kn, kw] = INN().keeper[fac(c)], rep = S.rep || 0, nx = INN().rep.find(x => rep < x[0]);
+  if (!S.list.length) return '';
+  return `<div class="panel inn"><h3>${bare('k_pot', '#ffb03a', 22)} Commandes de l'auberge</h3><div class="master"><b>${esc(kn)}</b> <span class="small muted">· ${esc(kw)}</span><div class="small"><i>${esc(INN().keeperLine[fac(c)])}</i></div></div>
+    <div class="list">${S.list.map((o, i) => { const d = dishById(o.d); return `<div class="item order ${o.done ? 'done' : ''}"><span class="grow"><b>${esc(o.who)}</b> <span class="small muted">· ${esc(d.name)}</span><div class="note"><button class="rsay" data-kmsay="${esc(orderNote(o))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(o))} »</span>${c.opts?.translit ? `<span class="tr">${esc(orderTr(o))}</span>` : ''}${o.done ? `<span class="small" style="color:${o.done === 2 ? '#7fe08a' : '#ff8a6a'}">${o.done === 2 ? '✓' : '✗'} ${esc(orderFr(o))}</span>` : ''}</div></span>${o.done ? '' : `<button class="btn small" data-order="${i}">Préparer</button>`}</div>`; }).join('')}</div>
+    <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas, mais pas de points de Cuisine. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
+    <p class="small">Réputation de l'auberge : <b>${rep}</b>${nx ? ` · prochaine récompense à ${nx[0]} : ${esc(nx[1])}` : ' · toutes les récompenses obtenues'}</p></div>`;
+}
+async function finishOrder(c, d, o, ok, errs) {
+  const S = innOrders(c), perfect = ok && !errs;
+  o.done = ok ? 2 : 1; let msg = '';
+  if (ok) {
+    const tip = tipOf(d, perfect); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
+    INN().rep.forEach(([n, name]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; if (n === 25) profOf(c).titles.push(", le Chef de l'auberge"); if (n === 10) profOf(c).cooking.ladle = true; msg += `<p style="color:#ffd24a">🎁 Réputation ${n} : <b>${esc(name)}</b> !</p>`; } });
+    msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p><p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
+  } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>`;
+  saveLocal(); sfx(ok ? 'loot' : 'ko');
+  await modal(`<div class="center">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 64)}</div><h2>${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}`, [{ t: 'Retour à la cuisine' }]);
+  cookingView(c);
+}
+function stove(c, d, order) {
   const mk = mainKey(d), IG = {};
   Object.entries(P().pantry).forEach(([k, v]) => IG[k] = { km: v[0], fr: v[1], icon: ING[k]?.[0] || 'p_cooking', color: ING[k]?.[1] || '#ddd' });
-  IG[mk] = { ...mainOf(mk), n: c.bag[mk] || 0 };
+  IG[mk] = { ...mainOf(mk), n: order ? null : c.bag[mk] || 0 };
   const others = [...P().fish.map(f => 'fish_' + f.id), ...Object.keys(P().mats).filter(k => !['linen', 'wool'].includes(k))].filter(k => k !== mk && mainOf(k));
   const rival = shuffle(others.filter(k => (c.bag[k] || 0) > 0)).concat(shuffle(others))[0];   // un autre poisson ou une autre viande, pour piéger
   if (rival) IG[rival] = { ...mainOf(rival), n: c.bag[rival] || 0 };
-  const need = [mk, ...d.pantry], extra = shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k))).slice(0, Math.max(1, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
+  const adds = order ? order.mods.filter(m => m[0] === 'add').map(m => m[1]) : [];
+  const need = [mk, ...d.pantry], extra = [...adds, ...shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k) && !adds.includes(k)))].slice(0, Math.max(1 + adds.length, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
   // ordre imposé (mélangé à chaque fois) et quantités au hasard : il faut relire la recette à chaque plat
-  const seq = shuffle(need).map(k => ({ k, q: k === mk ? 1 : 1 + Math.floor(Math.random() * 3), n: 0 })), MAXERR = 3;
+  const dblK = order ? order.mods.filter(m => m[0] === 'dbl').map(m => m[1]) : [];
+  const seq = shuffle(need).map(k => ({ k, q: k === mk ? 1 : 1 + Math.floor(Math.random() * (dblK.includes(k) ? 2 : 3)), n: 0 })), MAXERR = 3;
+  // commande : la recette affichée reste celle de base, c'est au joueur d'appliquer le mot du client
+  const exp = !order ? seq : (() => { let e = seq.map(x => ({ ...x, n: 0 })); order.mods.forEach(([m, k]) => { if (m === 'no') e = e.filter(x => x.k !== k); if (m === 'dbl') e.forEach(x => { if (x.k === k) x.q *= 2; }); if (m === 'add') e.push({ k, q: 1, n: 0, added: true }); }); return e; })();
   let cur = 0, errs = 0, over = false;
-  const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline ${i === 0 ? 'cur' : ''}" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
+  const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline ${i === 0 && !order ? 'cur' : ''}" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
   const unlock = noSelect(true);
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
-    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div>${seq.map(lineHTML).join('')}</div>
+    ${order ? `<div class="ordnote"><b>${esc(order.who)}</b> : <button class="rsay" data-kmsay="${esc(orderNote(order))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(order))} »</span>${c.opts?.translit ? ` <span class="tr">${esc(orderTr(order))}</span>` : ''}</div>` : ''}
+    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette${order ? ' de base' : ''}</i></div>${seq.map(lineHTML).join('')}</div>
     <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
-    <p class="small muted center hint">Suis la recette dans l'ordre, avec les bonnes quantités.</p>
+    <p class="small muted center hint">${order ? 'Suis la recette dans l\'ordre, en appliquant la commande (ajout à la fin).' : 'Suis la recette dans l\'ordre, avec les bonnes quantités.'}</p>
     <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
-    <p class="small muted center" style="margin:4px 0 0">Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie de Nat fournit le reste.</p></div>`);
+    <p class="small muted center" style="margin:4px 0 0">${order ? `Commande : l'auberge fournit tout. Applique le mot du client à la recette.` : `Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie fournit le reste.`}</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
   $$('[data-rsay]').forEach(b => b.onclick = () => { const km = IG[b.dataset.rsay].km; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
   const pot = $('[data-pot]'), fx = pot.querySelector('.potfx');
@@ -541,21 +595,22 @@ function stove(c, d) {
   const again = cls => { pot.classList.remove(cls); void pot.offsetWidth; pot.classList.add(cls); };
   const drop = (tile, k) => {
     if (over) return;
-    const step = seq[cur];
+    const step = exp[cur];
     if (step && k === step.k) {
       step.n++; sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
-      const l = $(`[data-need="${k}"]`); l.querySelector('.rcnt').textContent = `${step.n}/${step.q}`;
+      if (step.added && !$(`[data-need="${k}"]`)) $('.recipe').insertAdjacentHTML('beforeend', `<div class="rline added" data-need="${k}"><span class="rnum">+</span><span></span><span class="rtxt"><span class="km">${esc(IG[k].km)} <b class="rq">${qtyKm(k, 1)}</b></span></span><span class="rcnt"></span></div>`);
+      const l = $(`[data-need="${k}"]`); l.querySelector('.rcnt').textContent = order ? '' : `${step.n}/${step.q}`;
       if (step.n >= step.q) {
         l.classList.remove('cur'); l.classList.add('ok'); l.querySelector('.rtxt').insertAdjacentHTML('beforeend', `<span class="rfr">${esc(IG[k].fr)} · ${qtyFr(k, step.q)}</span>`);
-        if (!seq.slice(cur + 1).some(x => x.k === k)) tile.classList.add('used');
-        cur++; $(`[data-need="${seq[cur]?.k}"]`)?.classList.add('cur');
+        if (!exp.slice(cur + 1).some(x => x.k === k)) tile.classList.add('used');
+        cur++; if (!order) $(`[data-need="${exp[cur]?.k}"]`)?.classList.add('cur');
       }
-      pot.style.setProperty('--heat', cur / seq.length);
-      if (cur === seq.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); setTimeout(() => { unlock(); finishCook(c, d, true, errs); }, 1100); }
+      pot.style.setProperty('--heat', cur / exp.length);
+      if (cur === exp.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip')); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, true, errs) : finishCook(c, d, true, errs); }, 1100); }
     } else {
       errs++; tile.classList.add('bad'); sfx('ko'); again('smoke'); burst('soot', 12); $$('[data-errs] i')[errs - 1]?.classList.add('lost');
       setTimeout(() => tile.classList.remove('bad'), 500);
-      if (errs >= MAXERR) { over = true; pot.classList.add('burnt'); setTimeout(() => { unlock(); finishCook(c, d, false, errs); }, 1100); }
+      if (errs >= MAXERR) { over = true; pot.classList.add('burnt'); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, false, errs) : finishCook(c, d, false, errs); }, 1100); }
     }
   };
   // glisser-déposer au doigt : un clone suit le doigt, lâché au-dessus de la marmite = dans la marmite
