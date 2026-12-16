@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.63.0", "date": "2026-12-16", "title": "Pêche : plus de poissons, zone saccadée, ferrage qui attend ton premier appui",
+    "items": [
+      "Plus de poissons qui parlent : 4 pour un commun, 5 pour un peu commun, 6 pour un rare, un épique ou un légendaire.",
+      "Les sosies sont présents dès le commun : les autres poissons disent des mots ou phrases qui ressemblent à l'oreille à la bonne réponse.",
+      "Moulinet : la zone verte bouge par à-coups, sans trajectoire prévisible. Le poisson change de cap au hasard, accélère, s'arrête net ou tire d'un coup.",
+      "Le ferrage ne démarre plus tout seul : rien ne bouge et la tension ne monte pas tant que tu n'as pas appuyé sur « Enrouler » (le bouton clignote).",
+      "Pertes visées au simulateur : ~9 % (commun), 16 % (peu commun), 25 % (rare), 35 % (épique) et 45 % (légendaire)."
+    ]
+  },
+  {
     "v": "0.62.2", "date": "2026-12-16", "title": "Retrait du bouton de réinitialisation des métiers",
     "items": [
       "Le bouton « Réinitialiser les métiers » des Options est retiré : il a servi au nouveau départ."

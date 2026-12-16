@@ -241,20 +241,20 @@ const colChip = (sk, f) => { const [n, col] = FCOL[fishCol(sk, f)]; return `<spa
 // Plus le poisson est rare, plus il y a de poissons qui parlent, et plus ils se ressemblent à l'oreille
 const sim = (a, b) => { const A = new Set(a), B = new Set(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n) - Math.abs(a.length - b.length) / 40; };
 function makeTrio(list, fish, skip) {
-  const n = [3, 3, 4, 5, 5][fish.rar] || 3;
+  const n = [4, 5, 6, 6, 6][fish.rar] || 4;
   const cand = list.filter(x => x !== skip), pref = cand.filter(x => x.miss);
   const target = (pref.length && Math.random() < .5 ? shuffle(pref) : shuffle(cand))[0];
   let rest = cand.filter(x => x.fr !== target.fr);
-  if (fish.rar >= 1) rest = rest.map(x => [x, sim(x.km, target.km) + Math.random() * (fish.rar >= 3 ? .05 : .15)]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, n + 2);   // sosies
+  rest = rest.map(x => [x, sim(x.km, target.km) + Math.random() * [.25, .15, .1, .05, .05][fish.rar]]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, n + 2);   // sosies
   const trio = shuffle([target, ...shuffle(rest).slice(0, n - 1)]);
   window.__azkFish = target;   // test
   return { target, trio };
 }
 function pondRound(c, fish, target, trio, evening, again) {
-  const pond = $('[data-pond]'), N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 5 ? 44 : N >= 4 ? 50 : 60); window.__azkFishIdx = trio.indexOf(target);   // test
+  const pond = $('[data-pond]'), N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 6 ? 40 : N >= 5 ? 44 : 50); window.__azkFishIdx = trio.indexOf(target);   // test
   const second = again === false;
   pond.innerHTML = `<div class="ripple"></div><div class="natline"><b>Nat Pagle</b> : ${second ? '<b style="color:#ffb03a">Il se débat !</b> Encore un : celui' : 'Ramène-moi celui'} qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !${fish.rar >= 3 && !second ? ' <span class="small" style="color:#ffb03a">(gros poisson : deux mots à trouver)</span>' : ''}</div>
-    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${N > 1 ? 6 + i * (78 / (N - 1)) : 40}%;--y:${44 + (i % 2) * 20}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;
+    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${N > 1 ? 6 + i * (78 / (N - 1)) : 40}%;--y:${40 + (i % 2) * 24}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;
   $('[data-cast]').outerHTML = '<button class="btn block" data-hook disabled>Écoute les poissons, puis choisis-en un</button>';
   let pick = null;
   $$('[data-fi]', pond).forEach(b => b.onclick = () => {
@@ -285,28 +285,35 @@ function noSelect(on) {
 }
 function reel(c, fish, target, evening) {
   const pond = $('[data-pond]');
-  pond.innerHTML = `<div class="natline"><b>Ferré !</b> Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
+  pond.innerHTML = `<div class="natline"><b>Ferré !</b> Appuie sur « Enrouler » pour commencer. Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
     <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div><div class="rten"><i></i><span>Tension</span></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
-  const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035, sp = .9 + fish.rar * .3;
-  const TUP = [.62, .38, .25, .15, .12][fish.rar] ?? .2;   // montée de la tension hors zone (simulateur : ~4 / 13 / 25 / 35 / 40 % de pertes)
+  const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035;
+  const TUP = [.5, .38, .28, .2, .145][fish.rar] ?? .2;   // montée de la tension hors zone (simulateur : ~9 / 16 / 25 / 35 / 45 % de pertes)
+  // zone saccadée : le poisson choisit un nouveau cap au hasard, à une vitesse au hasard, et s'arrête parfois net
+  const SEG = [1, .85, .7, .6, .5][fish.rar] ?? .7, VMAX = [.55, .7, .85, 1, 1.1][fish.rar] ?? .8;
+  let zb = .5, zT = .5, zs = 0, nseg = .3, started = false;
   const AMP = [.15, .22, .28, .32, .36][fish.rar] ?? .25, EVERY = [3.4, 2.8, 2.2, 1.8, 1.5][fish.rar] ?? 2.5;   // le poisson tire d'un coup
   let dOff = 0, offT = 0, nd = EVERY;
   let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, clean = true, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
   const btn = $('[data-reel]');
   const unlock = noSelect(true);
   $$('[data-buybait],[data-sellfish]').forEach(x => x.style.visibility = 'hidden');   // pas de bouton piège à côté du moulinet
-  const on = e => { e.preventDefault(); hold = true; }, off = () => { hold = false; };
+  const on = e => { e.preventDefault(); hold = true; if (!started) { started = true; t0 = last = performance.now(); btn.classList.remove('wait'); $('.reel')?.classList.remove('wait'); } }, off = () => { hold = false; };
+  btn.classList.add('wait'); $('.reel').classList.add('wait');
   btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointerleave', off); btn.addEventListener('pointercancel', off);
   btn.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // ni double-tap zoom, ni loupe, ni sélection
   const end = () => { done = true; unlock(); };
   const step = now => {
     if (done) return;
+    if (!started) { const z0 = $('.rzone'), n0 = $('.rneedle'); if (!z0) { end(); return; } z0.style.left = (.5 - zw / 2) * 100 + '%'; z0.style.width = zw * 100 + '%'; n0.style.left = '50%'; return requestAnimationFrame(step); }   // le ferrage ne démarre qu'au premier appui
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const tt = (now - t0) / 1000;
     if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); } }
     dOff += (offT - dOff) * Math.min(1, dt * 6);
-    zone = Math.max(.12, Math.min(.88, .5 + .28 * Math.sin(tt * sp) * Math.cos(tt * .37 + fish.rar) + dOff));
+    if (tt >= nseg) { nseg = tt + SEG * (.4 + Math.random() * .9); if (Math.random() < .2) zs = 0; else { zT = .18 + Math.random() * .64; zs = VMAX * (.3 + Math.random() * .7); } }
+    zb += Math.sign(zT - zb) * Math.min(Math.abs(zT - zb), zs * dt);
+    zone = Math.max(.12, Math.min(.88, zb + dOff));
     vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt : -dt * .35)));

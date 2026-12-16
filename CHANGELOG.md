@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.63.0 — Pêche : plus de poissons, zone saccadée, ferrage qui attend ton premier appui
+*16 décembre 2026*
+
+- Plus de poissons qui parlent : 4 pour un commun, 5 pour un peu commun, 6 pour un rare, un épique ou un légendaire.
+- Les sosies sont présents dès le commun : les autres poissons disent des mots ou phrases qui ressemblent à l'oreille à la bonne réponse.
+- Moulinet : la zone verte bouge par à-coups, sans trajectoire prévisible. Le poisson change de cap au hasard, accélère, s'arrête net ou tire d'un coup.
+- Le ferrage ne démarre plus tout seul : rien ne bouge et la tension ne monte pas tant que tu n'as pas appuyé sur « Enrouler » (le bouton clignote).
+- Pertes visées au simulateur : ~9 % (commun), 16 % (peu commun), 25 % (rare), 35 % (épique) et 45 % (légendaire).
+
 ## 0.62.2 — Retrait du bouton de réinitialisation des métiers
 *16 décembre 2026*
 
