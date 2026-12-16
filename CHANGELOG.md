@@ -6,7 +6,7 @@ Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveaut
 ## 0.65.1 — Œufs de dragonnet en khmer corrigés
 *16 décembre 2026*
 
-- Œufs de dragonnet : ពងនាគ (pông neak) au lieu de ពង.
+- Œufs de dragonnet : ពងនាគកូន (pông neak kon) au lieu de ពង.
 
 ## 0.65.0 — Cuisine : le poisson ou la viande se met aussi dans la marmite
 *16 décembre 2026*
