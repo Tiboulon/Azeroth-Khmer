@@ -633,8 +633,10 @@ function stove(c, d, order) {
     const ok = !bad.length;
     if (ok) { sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); } else { sfx('ko'); again('smoke'); burst('soot', 14); pot.classList.add('burnt'); }
     if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip'));
-    exitBtn(); $('[data-serve]')?.remove();
-    setTimeout(() => { unlock(); finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder); }, 900);
+    $('[data-serve]')?.remove();
+    // tampon immédiat sur la marmite, puis la fenêtre du résultat (pourboire ou explications)
+    pot.insertAdjacentHTML('beforeend', `<div class="stamp ${ok ? 'win' : 'fail'}">${ok ? (inOrder ? 'Parfait !' : 'Servi !') : 'Raté…'}</div>`);
+    setTimeout(() => { unlock(); finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder); }, 1100);
   });
   $$('[data-ing]').forEach(tile => tile.addEventListener('pointerdown', e => {
     if (over || tile.classList.contains('used')) return;

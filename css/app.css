@@ -763,3 +763,7 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .ordnote{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff3d6;color:#3a2a18;border-left:4px solid #d9862a;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ordnote .km{font-size:1.1rem}.ordnote .tr{font-size:.75rem;color:#7a5a30;width:100%}.ordnote .rsay{background:#7a5a3022;color:#7a5a30}
 .recipe .rline.skip .rtxt{text-decoration:line-through;color:#b0461e}.recipe .rline.added{color:#2f7a3a}
 .ing .inpot{position:absolute;top:4px;left:6px;font-style:normal;font-size:.75rem;font-weight:800;color:#1c1712;background:#ffd24a;border-radius:9px;min-width:18px;padding:0 4px;text-align:center}
+.potzone .stamp{position:absolute;z-index:6;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:6px 12px;border:3px solid;border-radius:10px;font-weight:900;font-size:1.25rem;letter-spacing:.04em;white-space:nowrap;background:#000a;animation:stampin .35s cubic-bezier(.2,1.6,.4,1)}
+.potzone .stamp.win{color:#7fe08a;border-color:#7fe08a;box-shadow:0 0 18px #7fe08a66}.potzone .stamp.fail{color:#ff6a5a;border-color:#ff6a5a;box-shadow:0 0 18px #ff6a5a66}
+@keyframes stampin{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.4);opacity:0}}
+.inn .master{margin-bottom:12px}

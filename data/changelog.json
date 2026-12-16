@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.68.4", "date": "2026-12-16", "title": "Commandes : verdict au service",
+    "items": [
+      "En servant une commande, un tampon apparaît sur la marmite (Parfait ! / Servi ! / Raté…), puis la fenêtre du résultat avec le pourboire ou ce qui n'allait pas. Le bouton de retour n'apparaît plus avant le verdict.",
+      "Auberge : la phrase de l'aubergiste n'est plus collée à la première commande."
+    ]
+  },
+  {
     "v": "0.68.3", "date": "2026-12-16", "title": "Son : fin des musiques superposées",
     "items": [
       "Musique : un seul morceau à la fois. En changeant de lieu (carte, Bastion, champ de bataille…), tous les morceaux encore en train de jouer sont coupés, plus seulement le dernier lancé.",

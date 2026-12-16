@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.4 — Commandes : verdict au service
+*16 décembre 2026*
+
+- En servant une commande, un tampon apparaît sur la marmite (Parfait ! / Servi ! / Raté…), puis la fenêtre du résultat avec le pourboire ou ce qui n'allait pas. Le bouton de retour n'apparaît plus avant le verdict.
+- Auberge : la phrase de l'aubergiste n'est plus collée à la première commande.
+
 ## 0.68.3 — Son : fin des musiques superposées
 *16 décembre 2026*
 
