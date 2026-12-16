@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.62.1 — Options : réinitialiser les métiers
+*16 décembre 2026*
+
+- Nouveau bouton dans Options : « Réinitialiser les métiers », avec confirmation.
+- Remis à zéro : points, recettes, journal, shiny, livre, étoiles, poissons, plats, bandages, appâts, ingrédients, plat en cours, outils, titres et monture de métier, quêtes de Nat.
+- Les pièces, le héros et le reste du jeu ne bougent pas.
+
 ## 0.62.0 — Pêche : niveaux et couleurs des poissons
 *16 décembre 2026*
 

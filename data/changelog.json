@@ -1,5 +1,13 @@
 [
   {
+    "v": "0.62.1", "date": "2026-12-16", "title": "Options : réinitialiser les métiers",
+    "items": [
+      "Nouveau bouton dans Options : « Réinitialiser les métiers », avec confirmation.",
+      "Remis à zéro : points, recettes, journal, shiny, livre, étoiles, poissons, plats, bandages, appâts, ingrédients, plat en cours, outils, titres et monture de métier, quêtes de Nat.",
+      "Les pièces, le héros et le reste du jeu ne bougent pas."
+    ]
+  },
+  {
     "v": "0.62.0", "date": "2026-12-16", "title": "Pêche : niveaux et couleurs des poissons",
     "items": [
       "Chaque poisson a un niveau : Goujon 1, Poisson-chat 10, Crabe 30, Truite 45, Jaune-queue 65, Saumon 80, Lutjan 95, Perche d'Angkor 105.",
