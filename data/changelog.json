@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.61.1", "date": "2026-12-16", "title": "Textes des métiers retravaillés",
+    "items": [
+      "Les poissons brillants s'appellent désormais « shiny » (bannière ✦ SHINY ✦, journal, récompenses).",
+      "Pêche : le bonus révision dit clairement qu'il s'agit d'une phrase ratée en leçon qui sort de ta liste d'erreurs. Il ne donne plus de points de Secourisme.",
+      "Maîtres : « le Marécage d'Âprefange » au lieu de « le marais d'Âprefange ».",
+      "Quêtes de Nat : récompenses présentées en deux encadrés (chaque quête / les 4 quêtes).",
+      "Chaque métier présente sa règle en quelques points. Cuisine : un plat tient 4 séances, soit les 4 boss d'un donjon. Pêche : 5 lancers le matin avec points, 10 le soir sans points."
+    ]
+  },
+  {
     "v": "0.61.0", "date": "2026-12-16", "title": "Pêche plus exigeante, poissons brillants spectaculaires",
     "items": [
       "Plus de poissons qui parlent selon la rareté : 3 pour les communs et peu communs, 4 pour les rares, 5 pour les épiques et légendaires.",

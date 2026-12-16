@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.61.1 — Textes des métiers retravaillés
+*16 décembre 2026*
+
+- Les poissons brillants s'appellent désormais « shiny » (bannière ✦ SHINY ✦, journal, récompenses).
+- Pêche : le bonus révision dit clairement qu'il s'agit d'une phrase ratée en leçon qui sort de ta liste d'erreurs. Il ne donne plus de points de Secourisme.
+- Maîtres : « le Marécage d'Âprefange » au lieu de « le marais d'Âprefange ».
+- Quêtes de Nat : récompenses présentées en deux encadrés (chaque quête / les 4 quêtes).
+- Chaque métier présente sa règle en quelques points. Cuisine : un plat tient 4 séances, soit les 4 boss d'un donjon. Pêche : 5 lancers le matin avec points, 10 le soir sans points.
+
 ## 0.61.0 — Pêche plus exigeante, poissons brillants spectaculaires
 *16 décembre 2026*
 
