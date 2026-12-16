@@ -8,6 +8,12 @@ export const setProfUI = o => { UI = o; };
 const P = () => D.prof;
 const ico = (n, color, size = 40) => icon(n, { size, color, bg: '#1c1712' });
 const bare = (n, color, size = 22) => icon(n, { frame: false, size, color });
+// Version brillante : dégradé irisé animé, halo de rayons et étincelles
+function shinyDefs() {
+  if (document.getElementById('azkShiny')) return;
+  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="azkShiny" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8c4"/><stop offset=".22" stop-color="#ffd24a"/><stop offset=".45" stop-color="#ff9ad5"/><stop offset=".68" stop-color="#8fe3ff"/><stop offset=".86" stop-color="#b6ff9a"/><stop offset="1" stop-color="#fff8c4"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="2.6s" repeatCount="indefinite"/></linearGradient></defs></svg>`);
+}
+const shinyIco = (n, size, big = false) => { shinyDefs(); return `<span class="shinyico ${big ? 'big' : ''}" style="--sz:${size}px"><span class="rays"></span>${bare(n, '#ffd24a', size).replace(/currentColor/g, 'url(#azkShiny)')}${'<i class="sp"></i>'.repeat(big ? 6 : 3)}</span>`; };
 const dayKey = () => new Date().toDateString();
 const sunday = () => new Date().getDay() === 0;
 const fac = c => c.faction === 'H' ? 'H' : 'A';
@@ -59,7 +65,7 @@ function inspiSrc(c, k) {
 export const inspi = (c, k) => Math.min(INSPI_CAP, inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
 const inspiRoll = (c, k) => Math.random() * 100 < inspi(c, k);
 const inspiHTML = (k, c) => `<div class="inspi"><span class="small"><b style="color:#c9a0ff">✨ Inspiration ${inspi(c, k)} %</b> <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
-const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<p class="small muted">${esc(x.how)}</p>${inspiHTML(k, c)}${masterHTML(k, c)}</div>`; };
+const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${masterHTML(k, c)}</div>`; };
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
 const money = n => n >= 100 ? `${Math.floor(n / 100)} pa${n % 100 ? ' ' + n % 100 + ' pc' : ''}` : `${n} pc`;
 const tierMsg = (k, r) => r.tier ? ` · <b style="color:var(--gold)">Nouveau palier : ${r.tier} !</b>${r.sk >= 150 ? ` Titre « ${P().profs[k].title.replace(/^, /, '')} » débloqué.` : ''}` : '';
@@ -198,8 +204,8 @@ function fishingView(c) {
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast ${night ? 'disabled' : ''}>${bare('p_fishing', '#fff', 20)} ${night ? 'À demain' : 'Lancer'}</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
-    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<p class="small muted">Chaque quête : 5 à 12 pa selon la difficulté, un appât et Pêche +5. Les 4 : coffre de Nat (25 pa, 3 appâts, Leurre doré). Nouvelles quêtes chaque lundi.</p></div>
-    <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} brillantes</div></div></button>`);
+    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
+    <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny</div></div></button>`);
   wireBack();
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
@@ -222,16 +228,28 @@ function castLine(c) {
     const fish = rollFish(c, evening, boost), pool = talkPool(c);
     const kind = KIND_FALL[fish.says].find(k => pool[k].length >= 3) || KIND_FALL[fish.says].find(k => pool[k].length);
     if (!kind) { toast('Les poissons sont muets aujourd\'hui (pas encore de voix enregistrées).'); return fishingView(c); }
-    const list = pool[kind], pref = list.filter(x => x.miss), target = (pref.length && Math.random() < .5 ? shuffle(pref) : shuffle(list))[0];
-    const others = shuffle(list.filter(x => x.fr !== target.fr)).slice(0, 2), trio = shuffle([target, ...others]);
-    window.__azkFish = target;   // test
-    pondRound(c, fish, target, trio, evening);
+    const round = (skip) => makeTrio(pool[kind], fish, skip);
+    const r1 = round();
+    pondRound(c, fish, r1.target, r1.trio, evening, fish.rar >= 3 ? () => round(r1.target) : null);
   }, 700);
 }
-function pondRound(c, fish, target, trio, evening) {
-  const pond = $('[data-pond]'), size = [34, 40, 46, 52, 60][fish.rar]; window.__azkFishIdx = trio.indexOf(target);   // test
-  pond.innerHTML = `<div class="ripple"></div><div class="natline"><b>Nat Pagle</b> : Ramène-moi celui qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !</div>
-    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${12 + i * 30}%;--y:${48 + (i % 2) * 18}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;
+// Plus le poisson est rare, plus il y a de poissons qui parlent, et plus ils se ressemblent à l'oreille
+const sim = (a, b) => { const A = new Set(a), B = new Set(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n) - Math.abs(a.length - b.length) / 40; };
+function makeTrio(list, fish, skip) {
+  const n = [3, 3, 4, 5, 5][fish.rar] || 3;
+  const cand = list.filter(x => x !== skip), pref = cand.filter(x => x.miss);
+  const target = (pref.length && Math.random() < .5 ? shuffle(pref) : shuffle(cand))[0];
+  let rest = cand.filter(x => x.fr !== target.fr);
+  if (fish.rar >= 1) rest = rest.map(x => [x, sim(x.km, target.km) + Math.random() * (fish.rar >= 3 ? .05 : .15)]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, n + 2);   // sosies
+  const trio = shuffle([target, ...shuffle(rest).slice(0, n - 1)]);
+  window.__azkFish = target;   // test
+  return { target, trio };
+}
+function pondRound(c, fish, target, trio, evening, again) {
+  const pond = $('[data-pond]'), N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 5 ? 44 : N >= 4 ? 50 : 60); window.__azkFishIdx = trio.indexOf(target);   // test
+  const second = again === false;
+  pond.innerHTML = `<div class="ripple"></div><div class="natline"><b>Nat Pagle</b> : ${second ? '<b style="color:#ffb03a">Il se débat !</b> Encore un : celui' : 'Ramène-moi celui'} qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !${fish.rar >= 3 && !second ? ' <span class="small" style="color:#ffb03a">(gros poisson : deux mots à trouver)</span>' : ''}</div>
+    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${N > 1 ? 6 + i * (78 / (N - 1)) : 40}%;--y:${44 + (i % 2) * 20}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;
   $('[data-cast]').outerHTML = '<button class="btn block" data-hook disabled>Écoute les poissons, puis choisis-en un</button>';
   let pick = null;
   $$('[data-fi]', pond).forEach(b => b.onclick = () => {
@@ -242,6 +260,7 @@ function pondRound(c, fish, target, trio, evening) {
   $('[data-hook]').onclick = () => {
     if (!pick) return;
     if (pick !== target) return murloc(c, target);
+    if (again) { const r2 = again(); sfx('ok'); $('[data-hook]').outerHTML = '<button class="btn block" data-cast disabled>…</button>'; return pondRound(c, fish, r2.target, r2.trio, evening, false); }
     reel(c, fish, target, evening);
   };
 }
@@ -264,8 +283,10 @@ function reel(c, fish, target, evening) {
   pond.innerHTML = `<div class="natline"><b>Ferré !</b> Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
     <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div><div class="rten"><i></i><span>Tension</span></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
-  const need = 2.2 + fish.rar * .7, zw = .34 - fish.rar * .03;
-  const TUP = [.55, .45, .31, .23, .18][fish.rar] ?? .2;   // montée de la tension hors zone (réglée au simulateur : ~2 / 6 / 15 / 30 / 30 % de pertes)
+  const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035, sp = .9 + fish.rar * .3;
+  const TUP = [.62, .38, .25, .15, .12][fish.rar] ?? .2;   // montée de la tension hors zone (simulateur : ~4 / 13 / 25 / 35 / 40 % de pertes)
+  const AMP = [.15, .22, .28, .32, .36][fish.rar] ?? .25, EVERY = [3.4, 2.8, 2.2, 1.8, 1.5][fish.rar] ?? 2.5;   // le poisson tire d'un coup
+  let dOff = 0, offT = 0, nd = EVERY;
   let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, clean = true, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
   const btn = $('[data-reel]');
   const unlock = noSelect(true);
@@ -278,11 +299,13 @@ function reel(c, fish, target, evening) {
     if (done) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const tt = (now - t0) / 1000;
-    zone = .5 + .3 * Math.sin(tt * (0.9 + fish.rar * .25)) * Math.cos(tt * .37 + fish.rar);
+    if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); } }
+    dOff += (offT - dOff) * Math.min(1, dt * 6);
+    zone = Math.max(.12, Math.min(.88, .5 + .28 * Math.sin(tt * sp) * Math.cos(tt * .37 + fish.rar) + dOff));
     vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt : -dt * .35)));
-    if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.5 : TUP) * dt); if (!inZ) clean = false; }
+    if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.45 : TUP) * dt); if (!inZ) clean = false; }
     const z = $('.rzone'), n = $('.rneedle'), p = $('.rprog i'), tg = $('.rten');
     if (!z) { end(); return; }
     tg.firstElementChild.style.width = ten * 100 + '%'; tg.classList.toggle('hot', ten > .7);
@@ -300,8 +323,8 @@ function reviewBonus(c, target) {
   const extra = [];
   if (target.err && c.errors?.[target.err]) {
     c.errors[target.err]--;
-    if (c.errors[target.err] <= 0) { delete c.errors[target.err]; const fa = skillUp(c, 'firstaid', 2); extra.push(`<p class="small">🩹 Ce mot raté sort de tes erreurs${fa.gain ? ` (Secourisme +${fa.gain})` : ''}.</p>`); }
-    else extra.push('<p class="small">🩹 Un mot raté bien entendu : encore une bonne réponse et il sort de tes erreurs.</p>');
+    if (c.errors[target.err] <= 0) { delete c.errors[target.err]; extra.push('<p class="small">📖 Tu avais raté cette phrase en leçon. Bien reconnue : elle sort de ta liste d\'erreurs à revoir.</p>'); }
+    else extra.push('<p class="small">📖 Tu avais raté cette phrase en leçon. Bien reconnue ! Reconnais-la encore une fois et elle sortira de ta liste d\'erreurs à revoir.</p>');
     extra.push(...chalTick(c, 'miss', 1));
   }
   return extra;
@@ -351,7 +374,8 @@ async function landFish(c, fish, target, evening, perfect) {
   extra.push(...journalRewards(c));
   saveLocal();
   const rar = P().rarity[fish.rar];
-  await modal(`<div class="center catch ${shiny ? 'shiny' : ''}">${ico(fish.icon, shiny ? '#ffd24a' : fish.color, 76)}</div><h2 style="color:${rar[1]}">${shiny ? '✨ ' : ''}${esc(fish.name)}${shiny ? ' (brillant)' : ''}</h2>
+  if (shiny) sfx('epic', .15);
+  await modal(`${shiny ? `<div class="center catch shiny">${shinyIco(fish.icon, 92, true)}</div><div class="shinyban">✦ SHINY ✦</div>` : `<div class="center catch">${ico(fish.icon, fish.color, 76)}</div>`}<h2 style="color:${rar[1]}">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2>
     <p class="small" style="color:${rar[1]}">${rar[0]}</p><p><b>${cm} cm</b> · ${String(kg).replace('.', ',')} kg${rec && !first ? ' · <b style="color:var(--gold)">Nouveau record !</b>' : ''}${first ? ' · <b style="color:var(--gold)">Nouvelle espèce !</b>' : ''}</p>
     <p class="small">${evening ? '🌙 Pêche du soir : pas de points de Pêche' : `🎣 Pêche +${r.gain}${tierMsg('fishing', r)}`} · série ×${f.streak}</p>${extra.join('')}`, [{ t: 'Au panier !' }]);
   fishingView(c);
@@ -361,7 +385,7 @@ function journalRewards(c) {
   const T = profOf(c).titles;
   if (n >= 4 && !f.rod) { f.rod = true; out.push('<p>🎁 Journal : <b>Canne à pêche solide</b>, un lancer du matin de plus chaque jour.</p>'); }
   if (n >= 8 && !T.includes(", l'Ami des poissons")) { T.push(", l'Ami des poissons"); out.push('<p>🎁 Journal complet : titre <b>« l\'Ami des poissons »</b> !</p>'); }
-  if (allShiny && !f.turtle) { f.turtle = true; T.push(', Chevaucheur de tortue'); out.push('<p>🎁 Toutes les espèces en brillant : la <b>Canne de Nat Pagle</b> et la monture <b>Tortue de mer</b> (à choisir à l\'Écurie) !</p>'); }
+  if (allShiny && !f.turtle) { f.turtle = true; T.push(', Chevaucheur de tortue'); out.push('<p>🎁 Toutes les espèces en shiny : la <b>Canne de Nat Pagle</b> et la monture <b>Tortue de mer</b> (à choisir à l\'Écurie) !</p>'); }
   return out;
 }
 async function surprise(c, s) {
@@ -379,16 +403,16 @@ async function surprise(c, s) {
 function journalView(c) {
   const J = profOf(c).fishing.journal, n = Object.keys(J).length, sh = Object.values(J).filter(x => x.shiny).length;
   page(c, `<button class="btn ghost small" data-fback>← Ponton</button><div class="panel"><h3>${bare('j_fish', '#5fb3ff', 24)} Journal de pêche</h3>
-    <p class="small">${n}/${P().fish.length} espèces · ${sh}/${P().fish.length} brillantes</p>
+    <p class="small">${n}/${P().fish.length} espèces · ${sh}/${P().fish.length} shiny</p>
     <div class="rewards">${P().journal.map(r => { const ok = r.n === 'shiny' ? sh >= P().fish.length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'shiny' ? `${sh}/8 ✨` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div>
-    <div class="dex">${P().fish.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${bare(f.icon, j ? (j.shiny ? '#ffd24a' : f.color) : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b><span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span></button>`; }).join('')}</div></div>`);
+    <div class="dex">${P().fish.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b><span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span></button>`; }).join('')}</div></div>`);
   $('[data-fback]').onclick = () => fishingView(c);
   $$('[data-fish]').forEach(b => b.onclick = () => {
     const f = P().fish.find(x => x.id === b.dataset.fish), j = J[f.id], rar = P().rarity[f.rar];
     if (!j) return modal(`<div class="center">${ico(f.icon, '#3a332b', 64)}</div><h2>???</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p><p class="muted">Pas encore pêché.</p>`, [{ t: 'OK' }]);
     const dishes = P().dishes.filter(d => d.main[0] === 'fish' && d.main[1] === f.id), known = profOf(c).cooking.rec;
-    modal(`<div class="center">${ico(f.icon, j.shiny ? '#ffd24a' : f.color, 72)}</div><h2 style="color:${rar[1]}">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p>
-      <p>${esc(f.lore)}</p><p class="small">Pris : <b>${j.n}</b> · record : <b>${j.cm} cm</b>, ${String(j.kg).replace('.', ',')} kg${j.shiny ? ' · version brillante obtenue' : ''}</p>
+    modal(`<div class="center">${j.shiny ? shinyIco(f.icon, 80, true) : ico(f.icon, f.color, 72)}</div><h2 style="color:${rar[1]}">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p>
+      <p>${esc(f.lore)}</p><p class="small">Pris : <b>${j.n}</b> · record : <b>${j.cm} cm</b>, ${String(j.kg).replace('.', ',')} kg${j.shiny ? ' · version shiny obtenue' : ''}</p>
       <p class="small"><b>En cuisine :</b> ${dishes.map(d => known.includes(d.id) || (profOf(c).cooking.sk >= d.lvl && !d.drop && !d.gift) ? esc(d.name) : '???').join(', ') || '—'}</p>`, [{ t: 'Fermer' }]);
   });
 }

@@ -24,7 +24,7 @@
       "name": "Secourisme",
       "icon": "p_firstaid",
       "color": "#ff7a6a",
-      "how": "Monte en corrigeant tes erreurs à la Révision : chaque erreur soignée rapporte 2 points, chaque séance de Révision terminée 5 points.",
+      "how": ["Monte en corrigeant tes erreurs à la Révision.", "Chaque erreur soignée : 2 points. Chaque séance de Révision terminée : 5 points."],
       "master": {
         "A": [
           "Docteur Gustaf VanHowzen",
@@ -45,15 +45,15 @@
       "name": "Pêche",
       "icon": "p_fishing",
       "color": "#5fb3ff",
-      "how": "Monte en pêchant au ponton : 5 lancers par jour. Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.",
+      "how": ["Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.", "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.", "Les quêtes hebdomadaires de Nat donnent aussi des points."],
       "master": {
         "A": [
           "Nat Pagle",
-          "le marais d'Âprefange"
+          "le Marécage d'Âprefange"
         ],
         "H": [
           "Nat Pagle",
-          "le marais d'Âprefange"
+          "le Marécage d'Âprefange"
         ]
       },
       "masterLine": {
@@ -66,7 +66,7 @@
       "name": "Cuisine",
       "icon": "p_cooking",
       "color": "#ffb03a",
-      "how": "Monte en cuisinant au fourneau : lis la recette en khmer et mets les bons ingrédients dans la marmite. Un plat tient 4 séances (leçons, révisions ou combats) : juste un donjon.",
+      "how": ["Lis la recette en khmer et glisse les bons ingrédients dans la marmite.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon."],
       "master": {
         "A": [
           "Daryl Riknussan",
@@ -376,7 +376,7 @@
       "id": "turtle",
       "name": "Canne de Nat Pagle et monture Tortue de mer",
       "title": ", Chevaucheur de tortue",
-      "desc": "toutes les espèces en version brillante"
+      "desc": "toutes les espèces en version shiny"
     }
   ],
   "pantry": {
