@@ -1,5 +1,15 @@
 [
   {
+    "v": "0.61.0", "date": "2026-12-16", "title": "Pêche plus exigeante, poissons brillants spectaculaires",
+    "items": [
+      "Plus de poissons qui parlent selon la rareté : 3 pour les communs et peu communs, 4 pour les rares, 5 pour les épiques et légendaires.",
+      "Dès le peu commun, les autres poissons sont des sosies : des mots ou phrases qui ressemblent à l'oreille à la bonne réponse (mêmes lettres, longueur proche).",
+      "Gros poissons (épique, légendaire) : deux mots à trouver d'affilée avant de pouvoir ferrer (« Il se débat ! »).",
+      "Moulinet : le poisson tire d'un coup, plus souvent et plus fort selon sa rareté. Zone plus étroite et combat plus long. Pertes visées au simulateur : ~4 % (commun), 13 %, 25 %, 35 % et 40 % (légendaire).",
+      "Brillants : icône irisée animée, halo de rayons tournants, étincelles, bannière « ✦ BRILLANT ✦ » et fanfare épique, à la prise comme dans le journal de pêche."
+    ]
+  },
+  {
     "v": "0.60.0", "date": "2026-12-16", "title": "Inspiration : la statistique de métier",
     "items": [
       "Nouvelle statistique ✨ Inspiration : une chance de critique de métier. Cuisine : un 2e plat identique et +1 point (vendu si le garde-manger est plein). Pêche : un 2e poisson de la même espèce. Secourisme : 2 bandages au lieu d'un.",

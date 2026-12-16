@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.61.0 — Pêche plus exigeante, poissons brillants spectaculaires
+*16 décembre 2026*
+
+- Plus de poissons qui parlent selon la rareté : 3 pour les communs et peu communs, 4 pour les rares, 5 pour les épiques et légendaires.
+- Dès le peu commun, les autres poissons sont des sosies : des mots ou phrases qui ressemblent à l'oreille à la bonne réponse (mêmes lettres, longueur proche).
+- Gros poissons (épique, légendaire) : deux mots à trouver d'affilée avant de pouvoir ferrer (« Il se débat ! »).
+- Moulinet : le poisson tire d'un coup, plus souvent et plus fort selon sa rareté. Zone plus étroite et combat plus long. Pertes visées au simulateur : ~4 % (commun), 13 %, 25 %, 35 % et 40 % (légendaire).
+- Brillants : icône irisée animée, halo de rayons tournants, étincelles, bannière « ✦ BRILLANT ✦ » et fanfare épique, à la prise comme dans le journal de pêche.
+
 ## 0.60.0 — Inspiration : la statistique de métier
 *16 décembre 2026*
 
