@@ -87,37 +87,37 @@
   },
   "mats": {
     "linen": {
-      "km": "ក្រណាត់", "name": "Étoffe de lin",
+      "km": "ក្រណាត់", "gloss": "tissu", "name": "Étoffe de lin",
       "icon": "m_cloth",
       "color": "#e8dcc0"
     },
     "wool": {
-      "km": "រោមចៀម", "name": "Étoffe de laine",
+      "km": "រោមចៀម", "gloss": "laine de mouton", "name": "Étoffe de laine",
       "icon": "m_wool",
       "color": "#d8b48a"
     },
     "boar": {
-      "km": "សាច់ជ្រូកព្រៃ", "name": "Viande de sanglier",
+      "km": "សាច់ជ្រូកព្រៃ", "gloss": "viande de porc sauvage", "name": "Viande de sanglier",
       "icon": "m_meat",
       "color": "#d26a5a"
     },
     "murloc": {
-      "km": "ជើងកង្កែប", "name": "Patte de murloc",
+      "km": "ជើងកង្កែប", "gloss": "cuisses de grenouille", "name": "Patte de murloc",
       "icon": "m_frogleg",
       "color": "#7fc48a"
     },
     "kodo": {
-      "km": "សាច់គោ", "name": "Viande de kodo",
+      "km": "សាច់គោ", "gloss": "viande de bœuf", "name": "Viande de kodo",
       "icon": "m_steak",
       "color": "#c8563f"
     },
     "dragonegg": {
-      "km": "ពងនាគកូន", "name": "Œufs de dragonnet",
+      "km": "ពងនាគកូន", "gloss": "œufs de dragon", "name": "Œufs de dragonnet",
       "icon": "m_egg",
       "color": "#ff8a3a"
     },
     "prahok": {
-      "km": "ប្រហុក", "name": "Pâte de poisson fermentée",
+      "km": "ប្រហុក", "gloss": "prahok", "name": "Pâte de poisson fermentée",
       "icon": "m_jar",
       "color": "#b89b6a"
     }
@@ -171,6 +171,7 @@
   "fish": [
     {
       "id": "goujon",
+      "gloss": "petit poisson",
       "km": "ត្រីតូច",
       "lvl": 1,
       "name": "Goujon brillant",
@@ -191,6 +192,7 @@
     },
     {
       "id": "chat",
+      "gloss": "poisson-chat",
       "km": "ត្រីអណ្ដែង",
       "lvl": 10,
       "name": "Poisson-chat moustachu",
@@ -211,6 +213,7 @@
     },
     {
       "id": "crabe",
+      "gloss": "crabe",
       "km": "ក្ដាម",
       "lvl": 30,
       "name": "Crabe bleu de Kep",
@@ -231,6 +234,7 @@
     },
     {
       "id": "truite",
+      "gloss": "poisson d'eau douce",
       "km": "ត្រីទឹកសាប",
       "lvl": 45,
       "name": "Truite tête-mithril",
@@ -251,6 +255,7 @@
     },
     {
       "id": "jaune",
+      "gloss": "poisson à queue jaune",
       "km": "ត្រីកន្ទុយលឿង",
       "lvl": 65,
       "name": "Jaune-queue tacheté",
@@ -271,6 +276,7 @@
     },
     {
       "id": "saumon",
+      "gloss": "saumon",
       "km": "ត្រីសាម៉ុង",
       "lvl": 80,
       "name": "Saumon solécaille",
@@ -291,6 +297,7 @@
     },
     {
       "id": "lutjan",
+      "gloss": "poisson rouge",
       "km": "ត្រីក្រហម",
       "lvl": 95,
       "name": "Lutjan de nagefeu",
@@ -311,6 +318,7 @@
     },
     {
       "id": "perche",
+      "gloss": "poisson tête-de-serpent",
       "km": "ត្រីរ៉ស់",
       "lvl": 105,
       "name": "Perche d'Angkor",

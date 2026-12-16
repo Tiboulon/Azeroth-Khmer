@@ -392,7 +392,7 @@ async function landFish(c, fish, target, evening, perfect) {
   saveLocal();
   const rar = P().rarity[fish.rar];
   if (shiny) sfx('epic', .15);
-  await modal(`${shiny ? `<div class="center catch shiny">${shinyIco(fish.icon, 92, true)}</div><div class="shinyban">✦ SHINY ✦</div>` : `<div class="center catch">${ico(fish.icon, fish.color, 76)}</div>`}<h2 style="color:${rar[1]}">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2>
+  await modal(`${shiny ? `<div class="center catch shiny">${shinyIco(fish.icon, 92, true)}</div><div class="shinyban">✦ SHINY ✦</div>` : `<div class="center catch">${ico(fish.icon, fish.color, 76)}</div>`}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2><div class="center">${kmName(c, fish)}</div>
     <p class="small"><span style="color:${rar[1]}">${rar[0]}</span> ${colChip(f.sk - (r.gain || 0), fish)}</p><p><b>${cm} cm</b> · ${String(kg).replace('.', ',')} kg${rec && !first ? ' · <b style="color:var(--gold)">Nouveau record !</b>' : ''}${first ? ' · <b style="color:var(--gold)">Nouvelle espèce !</b>' : ''}</p>
     <p class="small">${evening ? '🌙 Pêche du soir : pas de points de Pêche' : col === 3 && !first ? '🎣 Poisson gris : trop facile pour toi, plus de points de Pêche' : `🎣 Pêche +${r.gain}${tierMsg('fishing', r)}`} · série ×${f.streak}</p>${extra.join('')}`, [{ t: 'Au panier !' }]);
   fishingView(c);
@@ -422,13 +422,13 @@ function journalView(c) {
   page(c, `<button class="btn ghost small" data-fback>← Ponton</button><div class="panel"><h3>${bare('j_fish', '#5fb3ff', 24)} Journal de pêche</h3>
     <p class="small">${n}/${P().fish.length} espèces · ${sh}/${P().fish.length} shiny</p>
     <div class="rewards">${P().journal.map(r => { const ok = r.n === 'shiny' ? sh >= P().fish.length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'shiny' ? `${sh}/8 ✨` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div>
-    <div class="dex">${P().fish.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b><span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('')}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p></div>`);
+    <div class="dex">${P().fish.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b>${j && f.km ? `<span class="km small">${esc(f.km)}</span>` : ''}<span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('')}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p></div>`);
   $('[data-fback]').onclick = () => fishingView(c);
   $$('[data-fish]').forEach(b => b.onclick = () => {
     const f = P().fish.find(x => x.id === b.dataset.fish), j = J[f.id], rar = P().rarity[f.rar];
     if (!j) return modal(`<div class="center">${ico(f.icon, '#3a332b', 64)}</div><h2>???</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p><p class="muted">Pas encore pêché.</p>`, [{ t: 'OK' }]);
     const dishes = P().dishes.filter(d => d.main[0] === 'fish' && d.main[1] === f.id), known = profOf(c).cooking.rec;
-    modal(`<div class="center">${j.shiny ? shinyIco(f.icon, 80, true) : ico(f.icon, f.color, 72)}</div><h2 style="color:${rar[1]}">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p>
+    modal(`<div class="center">${j.shiny ? shinyIco(f.icon, 80, true) : ico(f.icon, f.color, 72)}</div><h2 style="color:${rar[1]};margin-bottom:2px">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><div class="center">${kmName(c, f)}</div><p class="small" style="color:${rar[1]}">${rar[0]}</p>
       <p>${esc(f.lore)}</p><p class="small">Pris : <b>${j.n}</b> · record : <b>${j.cm} cm</b>, ${String(j.kg).replace('.', ',')} kg${j.shiny ? ' · version shiny obtenue' : ''}</p>
       <p class="small"><b>En cuisine :</b> ${dishes.map(d => known.includes(d.id) || (profOf(c).cooking.sk >= d.lvl && !d.drop && !d.gift) ? esc(d.name) : '???').join(', ') || '—'}</p>`, [{ t: 'Fermer' }]);
   });
@@ -484,7 +484,10 @@ async function eat(c, d) {
 const ING = { oil: ['i_oil', '#e9b949'], salt: ['i_salt', '#e8e2d6'], flour: ['i_flour', '#f1e4c4'], water: ['i_water', '#6cc4ff'], ginger: ['i_ginger', '#d9a35b'], lemongrass: ['i_lemongrass', '#a6d65b'], pepper: ['i_pepper', '#8a7a6a'], garlic: ['i_garlic', '#f2ecdf'], potato: ['i_potato', '#c99a5b'], carrot: ['i_carrot', '#ff8c3a'], egg: ['i_egg', '#fff3d6'], chili: ['i_chili', '#ff4a3a'], shallot: ['i_garlic', '#c06cb0'], banana: ['i_banana', '#4fb35a'], lime: ['i_lime', '#9ee05a'], sugar: ['i_sugar', '#ffffff'], coconut: ['i_coconut', '#b98a5a'], rice: ['i_rice', '#f6f1e6'], fishsauce: ['i_fishsauce', '#c8782e'] };
 const kmLine = (c, km) => { const t = c.opts?.translit ? translit(km) : ''; return `<span class="km">${esc(km)}</span>${t ? `<span class="tr">${esc(t)}</span>` : ''}`; };
 // Ingrédients du fourneau : épicerie (illimitée) + l'ingrédient principal pêché ou récolté (compté dans le sac)
-const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? P().fish.find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, icon: x.icon, color: x.color }; };
+const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? P().fish.find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, gloss: x.gloss, icon: x.icon, color: x.color }; };
+// nom khmer d'un poisson / ingrédient, avec sa voix (bouton délégué, marche aussi dans les fenêtres)
+const kmName = (c, x) => x?.km ? `<span class="kmname"><button class="rsay" data-kmsay="${esc(x.km)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button>${kmLine(c, x.km)}${x.gloss ? `<span class="small muted"> · ${esc(x.gloss)}</span>` : ''}</span>` : '';
+if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest?.('[data-kmsay]'); if (!b) return; if (speak(b.dataset.kmsay) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
 function stove(c, d) {
   const mk = mainKey(d), IG = {};
   Object.entries(P().pantry).forEach(([k, v]) => IG[k] = { km: v[0], fr: v[1], icon: ING[k]?.[0] || 'p_cooking', color: ING[k]?.[1] || '#ddd' });
@@ -500,7 +503,7 @@ function stove(c, d) {
     <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(2)}</div>
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
     <p class="small muted center hint">Glisse les ingrédients de la recette dans la marmite.</p>
-    <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
+    <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
     <p class="small muted center" style="margin:4px 0 0">Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie de Nat fournit le reste.</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
   $$('[data-rsay]').forEach(b => b.onclick = () => { const km = IG[b.dataset.rsay].km; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });

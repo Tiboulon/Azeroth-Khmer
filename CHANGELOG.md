@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.65.2 — Poissons et ingrédients : nom khmer et sens littéral
+*16 décembre 2026*
+
+- Fourneau : sous le nom WoW de chaque poisson ou viande, le sens du mot khmer de la recette (Goujon brillant : petit poisson ; Viande de kodo : viande de bœuf…).
+- Prise et journal de pêche : le nom khmer du poisson s'affiche avec sa translittération, son sens et un bouton pour l'écouter.
+- Le journal montre aussi le nom khmer sous chaque espèce déjà pêchée.
+
 ## 0.65.1 — Œufs de dragonnet en khmer corrigés
 *16 décembre 2026*
 
