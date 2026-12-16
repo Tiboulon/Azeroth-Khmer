@@ -497,7 +497,7 @@ function cookingView(c) {
 }
 async function eat(c, d) {
   const ck = profOf(c).cooking, cur = activeDish(c);
-  if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return;
+  if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return cookingView(c);;
   c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal');
   toast(`😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`); cookingView(c);
 }
@@ -591,6 +591,7 @@ function stove(c, d, order) {
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
   $$('[data-rsay]').forEach(b => b.onclick = () => { const km = IG[b.dataset.rsay].km; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
   const pot = $('[data-pot]'), fx = pot.querySelector('.potfx');
+  const exitBtn = () => { const h = $('.stove .hint'); if (h && !$('[data-stoveout]')) { h.outerHTML = '<button class="btn block" data-stoveout style="margin-top:8px">Retour à la cuisine</button>'; $('[data-stoveout]').onclick = () => { unlock(); cookingView(c); }; } };
   const burst = (cls, n, color) => { for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = cls; e.style.setProperty('--dx', (Math.random() * 2 - 1) * 70 + 'px'); e.style.setProperty('--dy', -(30 + Math.random() * 70) + 'px'); if (color) e.style.background = color; fx.appendChild(e); setTimeout(() => e.remove(), 900); } };
   const again = cls => { pot.classList.remove(cls); void pot.offsetWidth; pot.classList.add(cls); };
   const drop = (tile, k) => {
@@ -606,11 +607,11 @@ function stove(c, d, order) {
         cur++; if (!order) $(`[data-need="${exp[cur]?.k}"]`)?.classList.add('cur');
       }
       pot.style.setProperty('--heat', cur / exp.length);
-      if (cur === exp.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip')); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, true, errs) : finishCook(c, d, true, errs); }, 1100); }
+      if (cur === exp.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip')); exitBtn(); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, true, errs) : finishCook(c, d, true, errs); }, 1100); }
     } else {
       errs++; tile.classList.add('bad'); sfx('ko'); again('smoke'); burst('soot', 12); $$('[data-errs] i')[errs - 1]?.classList.add('lost');
       setTimeout(() => tile.classList.remove('bad'), 500);
-      if (errs >= MAXERR) { over = true; pot.classList.add('burnt'); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, false, errs) : finishCook(c, d, false, errs); }, 1100); }
+      if (errs >= MAXERR) { over = true; pot.classList.add('burnt'); exitBtn(); setTimeout(() => { unlock(); order ? finishOrder(c, d, order, false, errs) : finishCook(c, d, false, errs); }, 1100); }
     }
   };
   // glisser-déposer au doigt : un clone suit le doigt, lâché au-dessus de la marmite = dans la marmite

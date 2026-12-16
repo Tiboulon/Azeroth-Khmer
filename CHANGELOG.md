@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.1 — Fourneau : bouton de sortie
+*16 décembre 2026*
+
+- Fourneau : une fois le plat terminé (réussi ou brûlé), un bouton « Retour à la cuisine » remplace la consigne, plus besoin de la croix.
+- Correction : choisir « Manger maintenant » alors qu'un autre plat est actif, puis « Garder », laissait bloqué sur le fourneau. On revient maintenant à la cuisine.
+
 ## 0.68.0 — Cuisine : les commandes de l'auberge
 *16 décembre 2026*
 

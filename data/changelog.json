@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.68.1", "date": "2026-12-16", "title": "Fourneau : bouton de sortie",
+    "items": [
+      "Fourneau : une fois le plat terminé (réussi ou brûlé), un bouton « Retour à la cuisine » remplace la consigne, plus besoin de la croix.",
+      "Correction : choisir « Manger maintenant » alors qu'un autre plat est actif, puis « Garder », laissait bloqué sur le fourneau. On revient maintenant à la cuisine."
+    ]
+  },
+  {
     "v": "0.68.0", "date": "2026-12-16", "title": "Cuisine : les commandes de l'auberge",
     "items": [
       "Nouveau panneau dans la Cuisine : les commandes d'Aubergiste Allison (Hurlevent) ou d'Aubergiste Abeqwa (le Poste de Librevent). 3 commandes par jour, 4 avec l'Auberge du Bastion niv. 2.",
