@@ -1,5 +1,14 @@
 [
   {
+    "v": "0.68.2", "date": "2026-12-16", "title": "Commandes de l'auberge : c'est toi qui décides quand servir",
+    "items": [
+      "Commandes : plus aucune validation automatique. Un bouton « Servir la commande » est disponible dès le début : tu sers quand tu penses avoir tout mis.",
+      "Pendant la commande, aucune ligne ne se valide et aucun cœur ne tombe. Un compteur sur chaque ingrédient (et sur les lignes de la recette) indique combien tu en as mis dans la marmite.",
+      "Au service : bonnes quantités = commande servie ; bonnes quantités dans le bon ordre = commande parfaite (pourboire doublé). Sinon, le client explique ce qui n'allait pas (ingrédient en trop, oublié, mauvaise quantité).",
+      "Fourneau (commandes comme recettes perso) : un ingrédient n'est plus grisé quand on a versé la quantité demandée, pour ne pas donner la réponse."
+    ]
+  },
+  {
     "v": "0.68.1", "date": "2026-12-16", "title": "Fourneau : bouton de sortie",
     "items": [
       "Fourneau : une fois le plat terminé (réussi ou brûlé), un bouton « Retour à la cuisine » remplace la consigne, plus besoin de la croix.",

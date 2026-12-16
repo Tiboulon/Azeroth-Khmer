@@ -551,14 +551,14 @@ function innHTML(c) {
     <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas, mais pas de points de Cuisine. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
     <p class="small">Réputation de l'auberge : <b>${rep}</b>${nx ? ` · prochaine récompense à ${nx[0]} : ${esc(nx[1])}` : ' · toutes les récompenses obtenues'}</p></div>`;
 }
-async function finishOrder(c, d, o, ok, errs) {
+async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
   const S = innOrders(c), perfect = ok && !errs;
   o.done = ok ? 2 : 1; let msg = '';
   if (ok) {
     const tip = tipOf(d, perfect); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
     INN().rep.forEach(([n, name]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; if (n === 25) profOf(c).titles.push(", le Chef de l'auberge"); if (n === 10) profOf(c).cooking.ladle = true; msg += `<p style="color:#ffd24a">🎁 Réputation ${n} : <b>${esc(name)}</b> !</p>`; } });
-    msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p><p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
-  } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>`;
+    msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p>${disorder ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas de pourboire doublé.</p>' : ''}<p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
+  } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   saveLocal(); sfx(ok ? 'loot' : 'ko');
   await modal(`<div class="center">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 64)}</div><h2>${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}`, [{ t: 'Retour à la cuisine' }]);
   cookingView(c);
@@ -569,7 +569,7 @@ function stove(c, d, order) {
   IG[mk] = { ...mainOf(mk), n: order ? null : c.bag[mk] || 0 };
   const others = [...P().fish.map(f => 'fish_' + f.id), ...Object.keys(P().mats).filter(k => !['linen', 'wool'].includes(k))].filter(k => k !== mk && mainOf(k));
   const rival = shuffle(others.filter(k => (c.bag[k] || 0) > 0)).concat(shuffle(others))[0];   // un autre poisson ou une autre viande, pour piéger
-  if (rival) IG[rival] = { ...mainOf(rival), n: c.bag[rival] || 0 };
+  if (rival) IG[rival] = { ...mainOf(rival), n: order ? null : c.bag[rival] || 0 };
   const adds = order ? order.mods.filter(m => m[0] === 'add').map(m => m[1]) : [];
   const need = [mk, ...d.pantry], extra = [...adds, ...shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k) && !adds.includes(k)))].slice(0, Math.max(1 + adds.length, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
   // ordre imposé (mélangé à chaque fois) et quantités au hasard : il faut relire la recette à chaque plat
@@ -583,9 +583,10 @@ function stove(c, d, order) {
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
     ${order ? `<div class="ordnote"><b>${esc(order.who)}</b> : <button class="rsay" data-kmsay="${esc(orderNote(order))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(order))} »</span>${c.opts?.translit ? ` <span class="tr">${esc(orderTr(order))}</span>` : ''}</div>` : ''}
     <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette${order ? ' de base' : ''}</i></div>${seq.map(lineHTML).join('')}</div>
-    <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>
+    <div class="kitchen">${order ? '' : `<div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>`}
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
-    <p class="small muted center hint">${order ? 'Suis la recette dans l\'ordre, en appliquant la commande (ajout à la fin).' : 'Suis la recette dans l\'ordre, avec les bonnes quantités.'}</p>
+    ${order ? '<button class="btn block" data-serve style="margin-top:8px">Servir la commande</button>' : ''}
+    <p class="small muted center hint">${order ? 'Applique la commande à la recette, dans l\'ordre (ajouts à la fin), puis sers quand tu penses avoir fini.' : 'Suis la recette dans l\'ordre, avec les bonnes quantités.'}</p>
     <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
     <p class="small muted center" style="margin:4px 0 0">${order ? `Commande : l'auberge fournit tout. Applique le mot du client à la recette.` : `Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie fournit le reste.`}</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
@@ -594,8 +595,16 @@ function stove(c, d, order) {
   const exitBtn = () => { const h = $('.stove .hint'); if (h && !$('[data-stoveout]')) { h.outerHTML = '<button class="btn block" data-stoveout style="margin-top:8px">Retour à la cuisine</button>'; $('[data-stoveout]').onclick = () => { unlock(); cookingView(c); }; } };
   const burst = (cls, n, color) => { for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = cls; e.style.setProperty('--dx', (Math.random() * 2 - 1) * 70 + 'px'); e.style.setProperty('--dy', -(30 + Math.random() * 70) + 'px'); if (color) e.style.background = color; fx.appendChild(e); setTimeout(() => e.remove(), 900); } };
   const again = cls => { pot.classList.remove(cls); void pot.offsetWidth; pot.classList.add(cls); };
+  const put = [], inPot = {};
   const drop = (tile, k) => {
     if (over) return;
+    if (order) {
+      put.push(k); inPot[k] = (inPot[k] || 0) + 1; sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
+      let b = tile.querySelector('.inpot'); if (!b) { tile.insertAdjacentHTML('beforeend', '<em class="inpot"></em>'); b = tile.querySelector('.inpot'); } b.textContent = inPot[k];
+      const l = $(`[data-need="${k}"] .rcnt`); if (l) l.textContent = `${inPot[k]}`;
+      pot.style.setProperty('--heat', Math.min(1, put.length / exp.reduce((a, x) => a + x.q, 0)));
+      return;
+    }
     const step = exp[cur];
     if (step && k === step.k) {
       step.n++; sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
@@ -603,7 +612,6 @@ function stove(c, d, order) {
       const l = $(`[data-need="${k}"]`); l.querySelector('.rcnt').textContent = order ? '' : `${step.n}/${step.q}`;
       if (step.n >= step.q) {
         l.classList.remove('cur'); l.classList.add('ok'); l.querySelector('.rtxt').insertAdjacentHTML('beforeend', `<span class="rfr">${esc(IG[k].fr)} · ${qtyFr(k, step.q)}</span>`);
-        if (!exp.slice(cur + 1).some(x => x.k === k)) tile.classList.add('used');
         cur++; if (!order) $(`[data-need="${exp[cur]?.k}"]`)?.classList.add('cur');
       }
       pot.style.setProperty('--heat', cur / exp.length);
@@ -615,6 +623,19 @@ function stove(c, d, order) {
     }
   };
   // glisser-déposer au doigt : un clone suit le doigt, lâché au-dessus de la marmite = dans la marmite
+  $('[data-serve]')?.addEventListener('click', () => {
+    if (over) return; over = true;
+    // comparaison avec la commande : quantités exactes = servie ; quantités et ordre exacts = parfaite
+    const want = {}; exp.forEach(x => want[x.k] = (want[x.k] || 0) + x.q);
+    const keys = [...new Set([...Object.keys(want), ...Object.keys(inPot)])], bad = [];
+    keys.forEach(k => { const w = want[k] || 0, g = inPot[k] || 0; if (w !== g) bad.push(w === 0 ? `${IG[k].fr} : le client n'en voulait pas` : g === 0 ? `${IG[k].fr} : oublié (il en fallait ${w})` : `${IG[k].fr} : ${g} au lieu de ${w}`); });
+    const flat = exp.flatMap(x => Array(x.q).fill(x.k)), inOrder = flat.length === put.length && flat.every((k, i) => put[i] === k);
+    const ok = !bad.length;
+    if (ok) { sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); } else { sfx('ko'); again('smoke'); burst('soot', 14); pot.classList.add('burnt'); }
+    if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip'));
+    exitBtn(); $('[data-serve]')?.remove();
+    setTimeout(() => { unlock(); finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder); }, 900);
+  });
   $$('[data-ing]').forEach(tile => tile.addEventListener('pointerdown', e => {
     if (over || tile.classList.contains('used')) return;
     e.preventDefault(); tile.setPointerCapture?.(e.pointerId);
