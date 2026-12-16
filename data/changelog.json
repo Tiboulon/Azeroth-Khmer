@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.65.3", "date": "2026-12-16", "title": "Bulle d'aide sur l'Inspiration",
+    "items": [
+      "Toucher « ✨ Inspiration » ouvre une petite bulle d'aide : à quoi elle sert dans ce métier et comment la faire monter.",
+      "Le badge Inspiration s'affiche aussi au-dessus des mini-jeux : au ponton de pêche et au fourneau."
+    ]
+  },
+  {
     "v": "0.65.2", "date": "2026-12-16", "title": "Poissons et ingrédients : nom khmer et sens littéral",
     "items": [
       "Fourneau : sous le nom WoW de chaque poisson ou viande, le sens du mot khmer de la recette (Goujon brillant : petit poisson ; Œufs de dragonnet : œufs de bébé dragon ; Viande de kodo : viande de bœuf…).",

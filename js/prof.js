@@ -64,7 +64,27 @@ function inspiSrc(c, k) {
 }
 export const inspi = (c, k) => Math.min(INSPI_CAP, inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
 const inspiRoll = (c, k) => Math.random() * 100 < inspi(c, k);
-const inspiHTML = (k, c) => `<div class="inspi"><span class="small"><b style="color:#c9a0ff">✨ Inspiration ${inspi(c, k)} %</b> <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
+// Petite bulle d'aide sur l'Inspiration (en-tête des métiers et au-dessus des mini-jeux)
+const INSPI_TIP = {
+  cooking: 'Chaque plat réussi a cette chance d\'être inspiré : un 2e plat identique et +1 point de Cuisine.',
+  fishing: 'Chaque prise a cette chance d\'être inspirée : un 2e poisson de la même espèce mord à l\'hameçon.',
+  firstaid: 'Chaque bandage fabriqué a cette chance d\'être inspiré : tu en obtiens 2 au lieu d\'1.'
+};
+const inspiChip = (k, c) => `<button class="inspichip" data-inspi="${k}">✨ Inspiration ${inspi(c, k)} %</button>`;
+if (typeof window !== 'undefined') window.addEventListener('scroll', () => document.querySelectorAll('.inspitip').forEach(x => x.remove()), { passive: true });
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  document.querySelectorAll('.inspitip').forEach(x => x.remove());
+  const b = e.target.closest?.('[data-inspi]'); if (!b) return;
+  const k = b.dataset.inspi, tip = document.createElement('div'), r = b.getBoundingClientRect();
+  tip.className = 'inspitip';
+  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la Bibliothèque niv. 3. Maximum ${INSPI_CAP} %.</p>`;
+  document.body.appendChild(tip);
+  const w = Math.min(280, innerWidth - 24); tip.style.width = w + 'px';
+  tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+  tip.style.top = (r.bottom + 8) + 'px';
+  if (r.bottom + 8 + tip.offsetHeight > innerHeight - 90) tip.style.top = Math.max(12, r.top - tip.offsetHeight - 8) + 'px';
+});
+const inspiHTML = (k, c) => `<div class="inspi"><span class="small">${inspiChip(k, c)} <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
 const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${masterHTML(k, c)}</div>`; };
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
 const money = n => n >= 100 ? `${Math.floor(n / 100)} pa${n % 100 ? ' ' + n % 100 + ' pc' : ''}` : `${n} pc`;
@@ -201,7 +221,7 @@ function fishingView(c) {
   const commons = ['goujon', 'chat'].reduce((a, k) => a + Math.max(0, (c.bag['fish_' + k] || 0) - 3), 0);
   page(c, `${backBtn}${headHTML('fishing', c)}
     ${sunday() ? '<div class="panel contest">🏆 <b>Concours de pêche de Strangleronce</b> : ce matin, la Perche d\'Angkor mord cinq fois plus. Ramènes-en une et le concours est à toi !' + ((P().fish.find(x => x.id === 'perche')?.lvl || 1) > f.sk ? ` <span class="small muted">(il faut Pêche ${P().fish.find(x => x.id === 'perche').lvl} pour qu'elle morde)</span>` : '') + '</div>' : ''}
-    <div class="panel"><div class="row" style="justify-content:space-between"><b>${night ? 'La nuit tombe' : eve ? 'Pêche du soir' : 'Le ponton'}</b><span class="small">${night ? 'reviens demain matin' : eve ? `${eL}/${EVE_MAX} lancers du soir · sans points` : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
+    <div class="panel"><div style="margin-bottom:6px">${inspiChip('fishing', c)}</div><div class="row" style="justify-content:space-between"><b>${night ? 'La nuit tombe' : eve ? 'Pêche du soir' : 'Le ponton'}</b><span class="small">${night ? 'reviens demain matin' : eve ? `${eL}/${EVE_MAX} lancers du soir · sans points` : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
       <div class="row small" style="justify-content:space-between;margin-top:4px"><span>Série : <b>×${f.streak || 0}</b>${f.frenzy ? ' · <b style="color:#ffd24a">Frénésie !</b>' : ''}</span><span>Appâts : <b>${c.bag.bait || 0}</b></span></div>
       <div class="pond ${eve ? 'dusk' : ''} ${night ? 'night' : ''}" data-pond><div class="ripple"></div><div class="natline small">${night ? 'Nat Pagle range ses cannes : « Les poissons dorment. Reviens demain matin, et pense à mes quêtes de la semaine ! »' : eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seules les quêtes de Nat font gagner des points de Pêche. Touche « Lancer ».' : `Touche « Lancer ».${f.golden ? ' <b style="color:#ffd24a">Leurre doré prêt !</b>' : ''}`}</div></div>
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
@@ -498,7 +518,7 @@ function stove(c, d) {
   const need = [mk, ...d.pantry], extra = shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k))).slice(0, Math.max(1, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
   const got = new Set(); let errs = 0, over = false;
   const unlock = noSelect(true);
-  page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><button class="btn ghost small" data-quit>✕</button></div>
+  page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
     <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div>${need.map(k => `<div class="rline" data-need="${k}"><button class="rsay" data-rsay="${k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>${kmLine(c, IG[k].km)}</div>`).join('')}</div>
     <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(2)}</div>
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>

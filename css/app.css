@@ -749,3 +749,5 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .ing .gloss{display:block;font-size:.62rem;color:#9fc4e0;font-style:italic;line-height:1.1}
 .kmname{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}.kmname .km{font-size:1.25rem}.kmname .tr{font-size:.85rem;color:var(--muted)}.kmname .rsay{width:26px;height:26px;border:0;border-radius:50%;background:#ffffff14;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;padding:0}.kmname .rsay.talk{animation:plop .35s}
 .dexc .km.small{display:block;font-size:.8rem;color:var(--muted)}
+.inspichip{border:1px solid #c9a0ff66;background:#c9a0ff18;color:#e4d2ff;border-radius:12px;padding:2px 9px;font-size:.75rem;font-weight:700;white-space:nowrap;cursor:help}
+.inspitip{position:fixed;z-index:1200;background:#1d1626;border:1px solid #c9a0ff88;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px #000b;font-size:.85rem;animation:pop .18s}.inspitip p{margin:6px 0 0}.inspitip b{color:#e4d2ff}

@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.65.3 — Bulle d'aide sur l'Inspiration
+*16 décembre 2026*
+
+- Toucher « ✨ Inspiration » ouvre une petite bulle d'aide : à quoi elle sert dans ce métier et comment la faire monter.
+- Le badge Inspiration s'affiche aussi au-dessus des mini-jeux : au ponton de pêche et au fourneau.
+
 ## 0.65.2 — Poissons et ingrédients : nom khmer et sens littéral
 *16 décembre 2026*
 
