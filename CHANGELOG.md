@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.5 — Voix des commandes de l'auberge
+*16 décembre 2026*
+
+- Les mots des clients sont assemblés par le jeu, donc la génération audio ne les voyait pas. Les 58 morceaux possibles (សូម et chaque « sans… », « deux fois plus de… », « ajoute… ») sont maintenant listés dans les données : ils seront générés au prochain lancement de tools/gen_audio.py.
+- Le bouton d'écoute d'une commande joue ses morceaux à la suite (សូម, puis chaque modification).
+
 ## 0.68.4 — Commandes : verdict au service
 *16 décembre 2026*
 

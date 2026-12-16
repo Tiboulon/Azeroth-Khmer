@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, hasAudio, translit } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit } from './core.js';
 import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel } from './game.js';
 import { icon } from './icons.js';
 
@@ -509,7 +509,9 @@ const kmLine = (c, km) => { const t = c.opts?.translit ? translit(km) : ''; retu
 const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? P().fish.find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, gloss: x.gloss, icon: x.icon, color: x.color }; };
 // nom khmer d'un poisson / ingrédient, avec sa voix (bouton délégué, marche aussi dans les fenêtres)
 const kmName = (c, x) => x?.km ? `<span class="kmname"><button class="rsay" data-kmsay="${esc(x.km)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button>${kmLine(c, x.km)}${x.gloss ? `<span class="small muted"> · ${esc(x.gloss)}</span>` : ''}</span>` : '';
-if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest?.('[data-kmsay]'); if (!b) return; if (speak(b.dataset.kmsay) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
+if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest?.('[data-kmsay]'); if (!b) return; const parts = b.dataset.kmsay.split('|');
+  if (parts.length > 1) { if (parts.every(x => hasAudio(x))) speakSeq(parts); else toast('Voix pas encore générée : relance la génération audio.'); }
+  else if (speak(parts[0]) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
 // Quantités : chiffres khmers ; cuillères pour les liquides et poudres, à l'unité pour le reste
 const KDIG = '០១២៣៤៥៦៧៨៩', KNUM = ['', 'muoy', 'pi', 'bei'];
 const SPOON = ['oil', 'water', 'fishsauce', 'salt', 'sugar', 'pepper', 'flour'];
@@ -540,6 +542,8 @@ function innOrders(c) {
   return ck.inn;
 }
 const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join(' ')}`;
+// voix d'une commande : « សូម » puis chaque modification, enregistrées séparément (inn.phrases dans professions.json)
+const orderSay = o => ['សូម', ...o.mods.map(([m, k]) => MODS[m].km(k))].join('|');
 const orderTr = o => `saum ${o.mods.map(([m, k]) => MODS[m].tr(k)).join(' ')}`;
 const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
 const tipOf = (d, perfect) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1));
@@ -547,7 +551,7 @@ function innHTML(c) {
   const S = innOrders(c), [kn, kw] = INN().keeper[fac(c)], rep = S.rep || 0, nx = INN().rep.find(x => rep < x[0]);
   if (!S.list.length) return '';
   return `<div class="panel inn"><h3>${bare('k_pot', '#ffb03a', 22)} Commandes de l'auberge</h3><div class="master"><b>${esc(kn)}</b> <span class="small muted">· ${esc(kw)}</span><div class="small"><i>${esc(INN().keeperLine[fac(c)])}</i></div></div>
-    <div class="list">${S.list.map((o, i) => { const d = dishById(o.d); return `<div class="item order ${o.done ? 'done' : ''}"><span class="grow"><b>${esc(o.who)}</b> <span class="small muted">· ${esc(d.name)}</span><div class="note"><button class="rsay" data-kmsay="${esc(orderNote(o))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(o))} »</span>${c.opts?.translit ? `<span class="tr">${esc(orderTr(o))}</span>` : ''}${o.done ? `<span class="small" style="color:${o.done === 2 ? '#7fe08a' : '#ff8a6a'}">${o.done === 2 ? '✓' : '✗'} ${esc(orderFr(o))}</span>` : ''}</div></span>${o.done ? '' : `<button class="btn small" data-order="${i}">Préparer</button>`}</div>`; }).join('')}</div>
+    <div class="list">${S.list.map((o, i) => { const d = dishById(o.d); return `<div class="item order ${o.done ? 'done' : ''}"><span class="grow"><b>${esc(o.who)}</b> <span class="small muted">· ${esc(d.name)}</span><div class="note"><button class="rsay" data-kmsay="${esc(orderSay(o))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(o))} »</span>${c.opts?.translit ? `<span class="tr">${esc(orderTr(o))}</span>` : ''}${o.done ? `<span class="small" style="color:${o.done === 2 ? '#7fe08a' : '#ff8a6a'}">${o.done === 2 ? '✓' : '✗'} ${esc(orderFr(o))}</span>` : ''}</div></span>${o.done ? '' : `<button class="btn small" data-order="${i}">Préparer</button>`}</div>`; }).join('')}</div>
     <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas, mais pas de points de Cuisine. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
     <p class="small">Réputation de l'auberge : <b>${rep}</b>${nx ? ` · prochaine récompense à ${nx[0]} : ${esc(nx[1])}` : ' · toutes les récompenses obtenues'}</p></div>`;
 }
@@ -581,7 +585,7 @@ function stove(c, d, order) {
   const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline ${i === 0 && !order ? 'cur' : ''}" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
   const unlock = noSelect(true);
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
-    ${order ? `<div class="ordnote"><b>${esc(order.who)}</b> : <button class="rsay" data-kmsay="${esc(orderNote(order))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(order))} »</span>${c.opts?.translit ? ` <span class="tr">${esc(orderTr(order))}</span>` : ''}</div>` : ''}
+    ${order ? `<div class="ordnote"><b>${esc(order.who)}</b> : <button class="rsay" data-kmsay="${esc(orderSay(order))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(order))} »</span>${c.opts?.translit ? ` <span class="tr">${esc(orderTr(order))}</span>` : ''}</div>` : ''}
     <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette${order ? ' de base' : ''}</i></div>${seq.map(lineHTML).join('')}</div>
     <div class="kitchen">${order ? '' : `<div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>`}
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
