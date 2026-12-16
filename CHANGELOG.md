@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.62.0 — Pêche : niveaux et couleurs des poissons
+*16 décembre 2026*
+
+- Chaque poisson a un niveau : Goujon 1, Poisson-chat 10, Crabe 30, Truite 45, Jaune-queue 65, Saumon 80, Lutjan 95, Perche d'Angkor 105.
+- Un poisson au-dessus de ta Pêche ne mord pas encore (🔒 dans le journal). La rareté dit seulement s'il est fréquent ou non.
+- Couleur selon l'écart entre ta Pêche et le niveau du poisson, comme dans WoW. Orange : 4 points. Jaune (+25) : 2 points. Vert (+50) : 1 point. Gris (+75) : plus de points. Nouvelle espèce : +2 points.
+- La couleur s'affiche à la prise et dans le journal de pêche.
+- Progression simulée : Pêche 150 en ~3 semaines en jouant tous les jours (matins + quêtes de Nat), plus en jouant moins souvent.
+
 ## 0.61.1 — Textes des métiers retravaillés
 *16 décembre 2026*
 

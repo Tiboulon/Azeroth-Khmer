@@ -45,7 +45,8 @@
       "name": "Pêche",
       "icon": "p_fishing",
       "color": "#5fb3ff",
-      "how": ["Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.", "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.", "Les quêtes hebdomadaires de Nat donnent aussi des points."],
+      "how": ["Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.", "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.", "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
+        "Les quêtes hebdomadaires de Nat donnent aussi des points."],
       "master": {
         "A": [
           "Nat Pagle",
@@ -170,6 +171,7 @@
   "fish": [
     {
       "id": "goujon",
+      "lvl": 1,
       "name": "Goujon brillant",
       "icon": "f_goujon",
       "color": "#cfe8ff",
@@ -188,6 +190,7 @@
     },
     {
       "id": "chat",
+      "lvl": 10,
       "name": "Poisson-chat moustachu",
       "icon": "f_chat",
       "color": "#b8a06a",
@@ -206,6 +209,7 @@
     },
     {
       "id": "crabe",
+      "lvl": 30,
       "name": "Crabe bleu de Kep",
       "icon": "f_crabe",
       "color": "#5fa8ff",
@@ -224,6 +228,7 @@
     },
     {
       "id": "truite",
+      "lvl": 45,
       "name": "Truite tête-mithril",
       "icon": "f_truite",
       "color": "#c9d6e3",
@@ -242,6 +247,7 @@
     },
     {
       "id": "jaune",
+      "lvl": 65,
       "name": "Jaune-queue tacheté",
       "icon": "f_jaune",
       "color": "#ffd24a",
@@ -260,6 +266,7 @@
     },
     {
       "id": "saumon",
+      "lvl": 80,
       "name": "Saumon solécaille",
       "icon": "f_saumon",
       "color": "#ff9a7a",
@@ -278,6 +285,7 @@
     },
     {
       "id": "lutjan",
+      "lvl": 95,
       "name": "Lutjan de nagefeu",
       "icon": "f_lutjan",
       "color": "#ff5a3d",
@@ -296,6 +304,7 @@
     },
     {
       "id": "perche",
+      "lvl": 105,
       "name": "Perche d'Angkor",
       "icon": "f_perche",
       "color": "#b48cff",
