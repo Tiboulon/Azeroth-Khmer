@@ -751,3 +751,11 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .dexc .km.small{display:block;font-size:.8rem;color:var(--muted)}
 .inspichip{border:1px solid #c9a0ff66;background:#c9a0ff18;color:#e4d2ff;border-radius:12px;padding:2px 9px;font-size:.75rem;font-weight:700;white-space:nowrap;cursor:help}
 .inspitip{position:fixed;z-index:1200;background:#1d1626;border:1px solid #c9a0ff88;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px #000b;font-size:.85rem;animation:pop .18s}.inspitip p{margin:6px 0 0}.inspitip b{color:#e4d2ff}
+.recipe .rnum{flex:none;width:20px;height:20px;border-radius:50%;background:#7a5a3022;color:#7a5a30;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;align-self:center}
+.recipe .rline.cur{background:#ffb03a2a;border-radius:8px;box-shadow:inset 3px 0 0 #d9862a}.recipe .rline .rq{color:#b0461e;font-weight:700}.recipe .rline .rcnt{font-size:.75rem;color:#b0461e;font-weight:700;margin-left:auto}.recipe .rline.ok .rcnt{display:none}.recipe .rline.ok{opacity:.75}
+/* Fourneau plein écran, recette compacte */
+.panel.stove{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#241b12,#17110b)}
+.stove .cookrow{grid-template-columns:1fr 118px}.stove .cookrow .potzone{width:118px;height:140px}
+.stove .recipe .rline{display:grid;grid-template-columns:20px 24px 1fr auto;column-gap:6px;align-items:center;padding:3px 4px;font-size:1rem}
+.stove .recipe .rsay{width:24px;height:24px}.stove .recipe .rtxt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.stove .recipe .rtxt .km{font-size:1.05rem}.stove .recipe .rtxt .tr{font-size:.72rem}.stove .recipe .rtxt .rfr{font-size:.72rem;margin:0;width:auto}
+.stove .shelf .ing{padding:6px 2px}

@@ -508,6 +508,12 @@ const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', 
 // nom khmer d'un poisson / ingrédient, avec sa voix (bouton délégué, marche aussi dans les fenêtres)
 const kmName = (c, x) => x?.km ? `<span class="kmname"><button class="rsay" data-kmsay="${esc(x.km)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button>${kmLine(c, x.km)}${x.gloss ? `<span class="small muted"> · ${esc(x.gloss)}</span>` : ''}</span>` : '';
 if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest?.('[data-kmsay]'); if (!b) return; if (speak(b.dataset.kmsay) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
+// Quantités : chiffres khmers ; cuillères pour les liquides et poudres, à l'unité pour le reste
+const KDIG = '០១២៣៤៥៦៧៨៩', KNUM = ['', 'muoy', 'pi', 'bei'];
+const SPOON = ['oil', 'water', 'fishsauce', 'salt', 'sugar', 'pepper', 'flour'];
+const qtyKm = (k, q) => `${KDIG[q]}${SPOON.includes(k) ? ' ស្លាបព្រា' : ''}`;
+const qtyTr = (k, q) => `${KNUM[q]}${SPOON.includes(k) ? ' slapria' : ''}`;
+const qtyFr = (k, q) => SPOON.includes(k) ? `${q} cuillère${q > 1 ? 's' : ''}` : `× ${q}`;
 function stove(c, d) {
   const mk = mainKey(d), IG = {};
   Object.entries(P().pantry).forEach(([k, v]) => IG[k] = { km: v[0], fr: v[1], icon: ING[k]?.[0] || 'p_cooking', color: ING[k]?.[1] || '#ddd' });
@@ -516,13 +522,16 @@ function stove(c, d) {
   const rival = shuffle(others.filter(k => (c.bag[k] || 0) > 0)).concat(shuffle(others))[0];   // un autre poisson ou une autre viande, pour piéger
   if (rival) IG[rival] = { ...mainOf(rival), n: c.bag[rival] || 0 };
   const need = [mk, ...d.pantry], extra = shuffle(Object.keys(P().pantry).filter(k => !d.pantry.includes(k))).slice(0, Math.max(1, 8 - 1 - d.pantry.length - (rival ? 1 : 0))), tiles = shuffle([...need, ...extra, ...(rival ? [rival] : [])]);
-  const got = new Set(); let errs = 0, over = false;
+  // ordre imposé (mélangé à chaque fois) et quantités au hasard : il faut relire la recette à chaque plat
+  const seq = shuffle(need).map(k => ({ k, q: k === mk ? 1 : 1 + Math.floor(Math.random() * 3), n: 0 })), MAXERR = 3;
+  let cur = 0, errs = 0, over = false;
+  const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline ${i === 0 ? 'cur' : ''}" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
   const unlock = noSelect(true);
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
-    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div>${need.map(k => `<div class="rline" data-need="${k}"><button class="rsay" data-rsay="${k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>${kmLine(c, IG[k].km)}</div>`).join('')}</div>
-    <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(2)}</div>
+    <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette</i></div>${seq.map(lineHTML).join('')}</div>
+    <div class="kitchen"><div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
-    <p class="small muted center hint">Glisse les ingrédients de la recette dans la marmite.</p>
+    <p class="small muted center hint">Suis la recette dans l'ordre, avec les bonnes quantités.</p>
     <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
     <p class="small muted center" style="margin:4px 0 0">Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie de Nat fournit le reste.</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
@@ -532,15 +541,21 @@ function stove(c, d) {
   const again = cls => { pot.classList.remove(cls); void pot.offsetWidth; pot.classList.add(cls); };
   const drop = (tile, k) => {
     if (over) return;
-    if (need.includes(k) && !got.has(k)) {
-      got.add(k); tile.classList.add('used'); sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
-      const l = $(`[data-need="${k}"]`); l.classList.add('ok'); l.insertAdjacentHTML('beforeend', `<span class="rfr">${esc(IG[k].fr)}</span>`);
-      pot.style.setProperty('--heat', got.size / need.length);
-      if (got.size === need.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); setTimeout(() => { unlock(); finishCook(c, d, true, errs); }, 1100); }
+    const step = seq[cur];
+    if (step && k === step.k) {
+      step.n++; sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
+      const l = $(`[data-need="${k}"]`); l.querySelector('.rcnt').textContent = `${step.n}/${step.q}`;
+      if (step.n >= step.q) {
+        l.classList.remove('cur'); l.classList.add('ok'); l.querySelector('.rtxt').insertAdjacentHTML('beforeend', `<span class="rfr">${esc(IG[k].fr)} · ${qtyFr(k, step.q)}</span>`);
+        if (!seq.slice(cur + 1).some(x => x.k === k)) tile.classList.add('used');
+        cur++; $(`[data-need="${seq[cur]?.k}"]`)?.classList.add('cur');
+      }
+      pot.style.setProperty('--heat', cur / seq.length);
+      if (cur === seq.length) { over = true; sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); setTimeout(() => { unlock(); finishCook(c, d, true, errs); }, 1100); }
     } else {
       errs++; tile.classList.add('bad'); sfx('ko'); again('smoke'); burst('soot', 12); $$('[data-errs] i')[errs - 1]?.classList.add('lost');
       setTimeout(() => tile.classList.remove('bad'), 500);
-      if (errs >= 2) { over = true; pot.classList.add('burnt'); setTimeout(() => { unlock(); finishCook(c, d, false, errs); }, 1100); }
+      if (errs >= MAXERR) { over = true; pot.classList.add('burnt'); setTimeout(() => { unlock(); finishCook(c, d, false, errs); }, 1100); }
     }
   };
   // glisser-déposer au doigt : un clone suit le doigt, lâché au-dessus de la marmite = dans la marmite

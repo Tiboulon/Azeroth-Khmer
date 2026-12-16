@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.66.0 — Cuisine : ordre et quantités en khmer
+*16 décembre 2026*
+
+- La recette change à chaque plat : les ingrédients arrivent dans un ordre mélangé, avec des quantités au hasard écrites en chiffres khmers (១ ២ ៣). Liquides et poudres se comptent en cuillères (ស្លាបព្រា, slapria).
+- Il faut verser dans l'ordre de la recette et le bon nombre de fois. L'étape en cours est surlignée, avec un compteur (1/2, 2/2…). Ingrédient du mauvais ordre ou en trop : un cœur perdu.
+- 3 cœurs au lieu de 2, puisqu'il y a plus de gestes. Zéro erreur donne toujours l'étoile du chef.
+- Le fourneau s'ouvre en plein écran, avec une recette plus compacte : tout tient sans défiler.
+
 ## 0.65.3 — Bulle d'aide sur l'Inspiration
 *16 décembre 2026*
 
