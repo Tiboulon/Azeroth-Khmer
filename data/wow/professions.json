@@ -67,7 +67,7 @@
       "name": "Cuisine",
       "icon": "p_cooking",
       "color": "#ffb03a",
-      "how": ["Lis la recette en khmer et glisse les ingrédients dans la marmite, dans l'ordre et avec les bonnes quantités (chiffres khmers, ស្លាបព្រា = cuillère). Ordre et quantités changent à chaque plat.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon.",
+      "how": ["Lis la recette en khmer et glisse les ingrédients dans la marmite, dans l'ordre et avec les bonnes quantités (chiffres khmers, ស្លាបព្រា = cuillère). Ordre et quantités changent à chaque plat. Un compteur indique combien tu as mis de chaque ingrédient ; valide quand tu penses avoir fini.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon.",
         "Commandes de l'auberge : chaque jour, des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé."],
       "master": {
         "A": [

@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.68.6", "date": "2026-12-16", "title": "Fourneau : même principe que les commandes",
+    "items": [
+      "Tes propres plats se cuisinent comme les commandes : aucune ligne ne se valide, aucun cœur ne tombe, un compteur indique combien de chaque ingrédient est dans la marmite.",
+      "Bouton « Valider le plat » disponible dès le début. Bonnes quantités = plat réussi ; bonnes quantités dans l'ordre exact = étoile du chef. Sinon le plat brûle, avec la liste de ce qui n'allait pas."
+    ]
+  },
+  {
     "v": "0.68.5", "date": "2026-12-16", "title": "Voix des commandes de l'auberge",
     "items": [
       "Les mots des clients sont assemblés par le jeu, donc la génération audio ne les voyait pas. Les 58 morceaux possibles (សូម et chaque « sans… », « deux fois plus de… », « ajoute… ») sont maintenant listés dans les données : ils seront générés au prochain lancement de tools/gen_audio.py.",

@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.6 — Fourneau : même principe que les commandes
+*16 décembre 2026*
+
+- Tes propres plats se cuisinent comme les commandes : aucune ligne ne se valide, aucun cœur ne tombe, un compteur indique combien de chaque ingrédient est dans la marmite.
+- Bouton « Valider le plat » disponible dès le début. Bonnes quantités = plat réussi ; bonnes quantités dans l'ordre exact = étoile du chef. Sinon le plat brûle, avec la liste de ce qui n'allait pas.
+
 ## 0.68.5 — Voix des commandes de l'auberge
 *16 décembre 2026*
 

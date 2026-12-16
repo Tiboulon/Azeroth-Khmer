@@ -582,15 +582,15 @@ function stove(c, d, order) {
   // commande : la recette affichée reste celle de base, c'est au joueur d'appliquer le mot du client
   const exp = !order ? seq : (() => { let e = seq.map(x => ({ ...x, n: 0 })); order.mods.forEach(([m, k]) => { if (m === 'no') e = e.filter(x => x.k !== k); if (m === 'dbl') e.forEach(x => { if (x.k === k) x.q *= 2; }); if (m === 'add') e.push({ k, q: 1, n: 0, added: true }); }); return e; })();
   let cur = 0, errs = 0, over = false;
-  const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline ${i === 0 && !order ? 'cur' : ''}" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
+  const lineHTML = (x, i) => { const t = c.opts?.translit ? `${translit(IG[x.k].km)} ${qtyTr(x.k, x.q)}` : ''; return `<div class="rline" data-need="${x.k}"><span class="rnum">${KDIG[i + 1]}</span><button class="rsay" data-rsay="${x.k}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button><span class="rtxt"><span class="km">${esc(IG[x.k].km)} <b class="rq">${qtyKm(x.k, x.q)}</b></span>${t ? `<span class="tr">${esc(t)}</span>` : ''}</span><span class="rcnt"></span></div>`; };
   const unlock = noSelect(true);
   page(c, `<div class="panel stove"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit>✕</button></span></div>
     ${order ? `<div class="ordnote"><b>${esc(order.who)}</b> : <button class="rsay" data-kmsay="${esc(orderSay(order))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(order))} »</span>${c.opts?.translit ? ` <span class="tr">${esc(orderTr(order))}</span>` : ''}</div>` : ''}
     <div class="cookrow"><div class="recipe"><div class="rhead">រូបមន្ត · <i>la recette${order ? ' de base' : ''}</i></div>${seq.map(lineHTML).join('')}</div>
-    <div class="kitchen">${order ? '' : `<div class="hearts" data-errs>${'<i></i>'.repeat(MAXERR)}</div>`}
+    <div class="kitchen">
       <div class="potzone" data-pot><div class="steam">${bare('k_steam', '#ffffff', 56)}</div><div class="bubbles">${'<b></b>'.repeat(6)}</div>${bare('k_pot', '#c9a57a', 96)}<div class="flames">${bare('k_fire', '#ff7a2a', 34)}${bare('k_fire', '#ffb03a', 28)}${bare('k_fire', '#ff7a2a', 34)}</div><div class="potfx"></div></div></div></div>
-    ${order ? '<button class="btn block" data-serve style="margin-top:8px">Servir la commande</button>' : ''}
-    <p class="small muted center hint">${order ? 'Applique la commande à la recette, dans l\'ordre (ajouts à la fin), puis sers quand tu penses avoir fini.' : 'Suis la recette dans l\'ordre, avec les bonnes quantités.'}</p>
+    <button class="btn block" data-serve style="margin-top:8px">${order ? 'Servir la commande' : 'Valider le plat'}</button>
+    <p class="small muted center hint">${order ? 'Applique la commande à la recette, dans l\'ordre (ajouts à la fin), puis sers quand tu penses avoir fini.' : 'Suis la recette dans l\'ordre, avec les bonnes quantités, puis valide quand tu penses avoir fini.'}</p>
     <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${bare(IG[k].icon, IG[k].color, 34)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
     <p class="small muted center" style="margin:4px 0 0">${order ? `Commande : l'auberge fournit tout. Applique le mot du client à la recette.` : `Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie fournit le reste.`}</p></div>`);
   $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
@@ -602,7 +602,7 @@ function stove(c, d, order) {
   const put = [], inPot = {};
   const drop = (tile, k) => {
     if (over) return;
-    if (order) {
+    {
       put.push(k); inPot[k] = (inPot[k] || 0) + 1; sfx('ok'); again('plop'); burst('drip', 10, IG[k].color);
       let b = tile.querySelector('.inpot'); if (!b) { tile.insertAdjacentHTML('beforeend', '<em class="inpot"></em>'); b = tile.querySelector('.inpot'); } b.textContent = inPot[k];
       const l = $(`[data-need="${k}"] .rcnt`); if (l) l.textContent = `${inPot[k]}`;
@@ -632,15 +632,15 @@ function stove(c, d, order) {
     // comparaison avec la commande : quantités exactes = servie ; quantités et ordre exacts = parfaite
     const want = {}; exp.forEach(x => want[x.k] = (want[x.k] || 0) + x.q);
     const keys = [...new Set([...Object.keys(want), ...Object.keys(inPot)])], bad = [];
-    keys.forEach(k => { const w = want[k] || 0, g = inPot[k] || 0; if (w !== g) bad.push(w === 0 ? `${IG[k].fr} : le client n'en voulait pas` : g === 0 ? `${IG[k].fr} : oublié (il en fallait ${w})` : `${IG[k].fr} : ${g} au lieu de ${w}`); });
+    keys.forEach(k => { const w = want[k] || 0, g = inPot[k] || 0; if (w !== g) bad.push(w === 0 ? `${IG[k].fr} : ${order ? "le client n'en voulait pas" : "pas dans la recette"}` : g === 0 ? `${IG[k].fr} : oublié (il en fallait ${w})` : `${IG[k].fr} : ${g} au lieu de ${w}`); });
     const flat = exp.flatMap(x => Array(x.q).fill(x.k)), inOrder = flat.length === put.length && flat.every((k, i) => put[i] === k);
     const ok = !bad.length;
     if (ok) { sfx('fire'); again('done'); burst('drip', 18, '#ffd24a'); } else { sfx('ko'); again('smoke'); burst('soot', 14); pot.classList.add('burnt'); }
-    if (order) order.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip'));
+    order?.mods.filter(m => m[0] === 'no').forEach(([, x]) => $(`[data-need="${x}"]`)?.classList.add('skip'));
     $('[data-serve]')?.remove();
     // tampon immédiat sur la marmite, puis la fenêtre du résultat (pourboire ou explications)
     pot.insertAdjacentHTML('beforeend', `<div class="stamp ${ok ? 'win' : 'fail'}">${ok ? (inOrder ? 'Parfait !' : 'Servi !') : 'Raté…'}</div>`);
-    setTimeout(() => { unlock(); finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder); }, 1100);
+    setTimeout(() => { unlock(); order ? finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder) : finishCook(c, d, ok, ok && inOrder ? 0 : 1, bad); }, 1100);
   });
   $$('[data-ing]').forEach(tile => tile.addEventListener('pointerdown', e => {
     if (over || tile.classList.contains('used')) return;
@@ -660,7 +660,7 @@ function stove(c, d, order) {
     tile.addEventListener('pointermove', mv); tile.addEventListener('pointerup', up); tile.addEventListener('pointercancel', up);
   }));
 }
-async function finishCook(c, d, ok, errs) {
+async function finishCook(c, d, ok, errs, bad = []) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
   const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gray = fishCol(sk, d) === 3, gain = ok ? craftGain(sk, d) + (fresh ? 3 : 0) + (crit && !gray ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // points selon la couleur de la recette, +3 la première fois
   let star = false, msg = '';
@@ -673,8 +673,8 @@ async function finishCook(c, d, ok, errs) {
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Cuisiné sans une erreur.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
-    : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p><p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
+    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Recette suivie à la lettre, dans l\'ordre.</p>' : errs ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas d\'étoile cette fois.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
+    : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
   if (d.bg) return cookingView(c);
   if (ok && go === 0) return eat(c, d);
