@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.65.1 — Œufs de dragonnet en khmer corrigés
+*16 décembre 2026*
+
+- Œufs de dragonnet : ពងនាគ (pông neak) au lieu de ពង.
+
 ## 0.65.0 — Cuisine : le poisson ou la viande se met aussi dans la marmite
 *16 décembre 2026*
 

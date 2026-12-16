@@ -1,5 +1,11 @@
 [
   {
+    "v": "0.65.1", "date": "2026-12-16", "title": "Œufs de dragonnet en khmer corrigés",
+    "items": [
+      "Œufs de dragonnet : ពងនាគ (pông neak) au lieu de ពង."
+    ]
+  },
+  {
     "v": "0.65.0", "date": "2026-12-16", "title": "Cuisine : le poisson ou la viande se met aussi dans la marmite",
     "items": [
       "L'ingrédient principal (le poisson pêché, la viande ou les œufs récoltés) fait partie de la recette en khmer, et on le glisse dans la marmite comme le reste.",
