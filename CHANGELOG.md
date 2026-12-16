@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.2 — Commandes de l'auberge : c'est toi qui décides quand servir
+*16 décembre 2026*
+
+- Commandes : plus aucune validation automatique. Un bouton « Servir la commande » est disponible dès le début : tu sers quand tu penses avoir tout mis.
+- Pendant la commande, aucune ligne ne se valide et aucun cœur ne tombe. Un compteur sur chaque ingrédient (et sur les lignes de la recette) indique combien tu en as mis dans la marmite.
+- Au service : bonnes quantités = commande servie ; bonnes quantités dans le bon ordre = commande parfaite (pourboire doublé). Sinon, le client explique ce qui n'allait pas (ingrédient en trop, oublié, mauvaise quantité).
+- Fourneau (commandes comme recettes perso) : un ingrédient n'est plus grisé quand on a versé la quantité demandée, pour ne pas donner la réponse.
+
 ## 0.68.1 — Fourneau : bouton de sortie
 *16 décembre 2026*
 
