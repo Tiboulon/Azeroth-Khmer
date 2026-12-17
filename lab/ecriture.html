@@ -225,9 +225,13 @@ document.getElementById('go').onclick = () => {
   // 2) qualité de la forme, tolérances souples : c'est elle qui donne la note
   const r = scoreAgainst(cur.k, norm, false);
   let pct = Math.round(Math.min(1, r.s / .8) * 100), note = '';
-  if (rival.s > rs.s + .03) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${rival.t}</b>.`; }
-  else if (worst.m < -.15) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>.`; }
-  else if (worst.m < .2) { pct = Math.min(pct, 50); note = `Attention : ton tracé ressemble aussi à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>. Vérifie le détail qui les distingue.`; }
+  // Repasser : la lettre est sous le doigt, aucune confusion possible, seule la forme compte.
+  // Recopier : le modèle est visible, on ne signale que le cas net d'une autre lettre.
+  // De mémoire : contrôle complet, jumelles comprises.
+  if (mode === 'trace') { /* pas de contrôle d'identité */ }
+  else if (rival.s > rs.s + .03) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${rival.t}</b>.`; }
+  else if (mode === 'memory' && worst.m < -.15) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>.`; }
+  else if (mode === 'memory' && worst.m < .2) { pct = Math.min(pct, 50); note = `Attention : ton tracé ressemble aussi à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>. Vérifie le détail qui les distingue.`; }
   const [m, col] = medalOf(pct);
   if (pct >= 48 && (!best[cur.k + mode] || ['Bronze', 'Argent', 'Or'].indexOf(m) > ['Bronze', 'Argent', 'Or'].indexOf(best[cur.k + mode]))) { best[cur.k + mode] = m; localStorage.setItem('azkWriteBest', JSON.stringify(best)); }
   redraw(r);
