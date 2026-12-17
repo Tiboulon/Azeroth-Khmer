@@ -241,10 +241,15 @@ function glyphParts(r) {
 }
 function glyphValidate() {
   if (gPhase !== 'draw' || !strokes.length) return;
-  const r = scoreAgainst(gItem[0], true, false);
-  let pct = Math.round(Math.min(1, r.s / .8) * 100), note = '';
+  // note relative : le tracé doit ressembler au glyphe nettement plus qu'aux autres glyphes du même niveau (un gribouillis ressemble un peu à tout)
+  const others = TIERS[tier].items.map(i => i[0]).filter(o => o !== gItem[0]).map(o => scoreAgainst(o, true, false).s).sort((x, y) => y - x);
+  const r = scoreAgainst(gItem[0], true, false), base = others.reduce((x, y) => x + y, 0) / others.length, rel = (r.s - base) / (1 - base);
+  let pct = Math.round(Math.min(1, Math.max(0, rel) / .65) * 100), note = '';
+  if (others[0] > r.s) { pct = Math.min(pct, 35); note = 'Ce tracé ressemble plus à un autre glyphe.'; }
+  // syllabe : si le tracé ressemble autant à la consonne seule qu'à la syllabe, la voyelle manque
+  if (tier === 'frost') { const cs = scoreAgainst([...gItem[0]][0], true, false).s; if (cs >= r.s - .03 && pct > 35) { pct = 35; note = 'Voyelle oubliée : on dirait la consonne seule.'; } }
   const parts = glyphParts(r), miss = parts.filter(([n, c]) => c < (n === 'voyelle' ? .5 : .4));
-  if (miss.length) { pct = Math.min(pct, 50); note = tier === 'frost' ? 'Voyelle oubliée ou trop éloignée : le sort ne prend pas.' : `Une partie du mot manque (${miss.map(m => m[0]).join(', ')}).`; }
+  if (miss.length && pct > 50) { pct = 50; note = tier === 'frost' ? 'Voyelle oubliée ou trop éloignée : le sort ne prend pas.' : `Une partie du mot manque (${miss.map(m => m[0]).join(', ')}).`; }
   const [m, col] = medalOf(pct), T = TIERS[tier], forged = m === 'Or' || m === 'Argent';
   redraw(r);
   const res = document.getElementById('res'); res.className = 'res on';
@@ -253,7 +258,7 @@ function glyphValidate() {
     ${note ? `<p style="margin:6px 0">${note}</p>` : ''}
     <div class="small">Couverture : ${Math.round(r.cov * 100)} % · Précision : ${Math.round(r.prec * 100)} %</div>
     <div class="legend small"><span><i style="background:#2fa24a"></i>juste</span><span><i style="background:#e0412f"></i>à côté</span><span><i style="background:#5a5146"></i>oublié</span></div>
-    <div class="dbg">glyphe ${gItem[0]} · forme ${(r.s * 100).toFixed(0)} · ${parts.map(([n, c]) => `${n} ${(c * 100).toFixed(0)}`).join(' · ')}</div>
+    <div class="dbg">glyphe ${gItem[0]} · forme ${(r.s * 100).toFixed(0)} · fond ${(base * 100).toFixed(0)} · meilleur autre ${(others[0] * 100).toFixed(0)} · ${parts.map(([n, c]) => `${n} ${(c * 100).toFixed(0)}`).join(' · ')}</div>
     <button class="b" id="again" style="margin-top:10px;width:100%">Nouveau glyphe</button>`;
   document.getElementById('again').onclick = () => { pickGlyph(); glyphPreview(); };
   gPhase = 'done';
@@ -321,7 +326,7 @@ cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault
 ['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu', 'selectstart'].forEach(t => document.addEventListener(t, e => { if (e.target === cv || t === 'gesturestart' || t === 'selectstart') e.preventDefault(); }, { passive: false }));
 addEventListener('resize', size);
 document.fonts.load('400 40px "Battambang"', POOL.join('')).then(reset);
-window.__azkWrite = { glyphValidate, get gItem() { return gItem; }, set phase(v) { gPhase = v; }, layout, scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
+window.__azkWrite = { glyphValidate, force: g => { gItem = TIERS[tier].items.find(i => i[0] === g) || [g, '']; }, get gItem() { return gItem; }, set phase(v) { gPhase = v; }, layout, scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
 </script>
 </body>
 </html>

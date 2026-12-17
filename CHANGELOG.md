@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.9 — Glyphe éclair : fini les gribouillis
+*17 décembre 2026*
+
+- La note du Glyphe éclair devient relative : le tracé doit ressembler au glyphe demandé nettement plus qu'aux autres glyphes du même niveau. Un gribouillis, qui ressemble un peu à tout, est refusé.
+- Si le tracé ressemble plus à un autre glyphe, la note est plafonnée et le jeu le signale.
+- Syllabe : si le tracé ressemble autant à la consonne seule qu'à la syllabe, la voyelle est jugée oubliée.
+
 ## 0.68.8 — Labo d'écriture : Glyphe éclair
 *17 décembre 2026*
 
