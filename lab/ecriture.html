@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Atelier d'écriture · test</title>
+<style>
+@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-khmer-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+1780-17FF}
+:root{--bg:#17120d;--panel:#231b13;--line:#4a3a28;--gold:#e9c46a;--text:#efe6d6;--muted:#a8987f;--ok:#6fd081;--bad:#ff6a5a}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px 40px}
+h1{font-size:1.15rem;color:var(--gold);margin:4px 0 2px}
+p.sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{flex:1;min-width:46px;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:1.6rem "Kantumruy";text-align:center}
+.chip.on{border-color:var(--gold);background:#3a2c1a}
+.chip .m{display:block;font:600 .62rem system-ui;color:var(--gold);height:.8rem}
+.tab{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 .8rem system-ui}
+.tab.on{color:var(--text);border-color:var(--gold)}
+.stage{position:relative;margin:10px 0;display:flex;gap:8px;align-items:stretch}
+.model{width:92px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:4rem "Kantumruy"}
+.model small{font:.75rem system-ui;color:var(--muted)}
+canvas{display:block;border-radius:14px;background:#fbf4e6;touch-action:none;flex:1;min-width:0;width:auto;aspect-ratio:1}
+.prompt{text-align:center;font-size:.95rem;color:var(--muted);min-height:1.4em}
+.prompt b{color:var(--gold);font-size:1.15rem}
+.btns{display:flex;gap:8px}
+button.b{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:700 1rem system-ui}
+button.b.p{background:#7a2318;border-color:#c2412e}
+.res{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:none}
+.res.on{display:block}
+.medal{font-size:1.4rem;font-weight:800}
+.bar{height:8px;border-radius:4px;background:#0006;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--gold)}
+.small{font-size:.8rem;color:var(--muted)}
+.dbg{font:.72rem ui-monospace,monospace;color:var(--muted);white-space:pre-wrap;margin-top:8px}
+.legend span{display:inline-block;margin-right:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Atelier d'écriture · page de test</h1>
+  <p class="sub">Trace au doigt. Le score compare ton tracé à la lettre (couverture + précision) et vérifie qu'il ne ressemble pas plus à une lettre jumelle.</p>
+  <div class="row" id="letters"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="tab on" data-mode="trace">1 · Repasser</button>
+    <button class="tab" data-mode="copy">2 · Recopier</button>
+    <button class="tab" data-mode="memory">3 · De mémoire</button>
+  </div>
+  <div class="stage"><div class="model" id="model"></div><canvas id="cv"></canvas></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="btns" style="margin-top:8px"><button class="b" id="clear">Effacer</button><button class="b p" id="go">Valider</button></div>
+  <div class="res" id="res"></div>
+</main>
+<script>
+// ---------- Lettres du test : 2 paires de jumelles + 2 lettres distinctes ----------
+const L = [
+  { k: 'ក', n: 'ko', twins: ['គ', 'ត'] },
+  { k: 'គ', n: 'kô', twins: ['ក', 'ត'] },
+  { k: 'ដ', n: 'do', twins: ['ជ', 'ឌ'] },
+  { k: 'ជ', n: 'chô', twins: ['ដ', 'ឈ'] },
+  { k: 'ម', n: 'mô', twins: ['យ', 'ឃ'] },
+  { k: 'ស', n: 'so', twins: ['ល', 'ឃ'] }
+];
+const POOL = [...'កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ'];
+const G = 72;            // grille de comparaison (72 × 72)
+const FONT = '500 1px "Kantumruy"';
+const best = JSON.parse(localStorage.getItem('azkWriteBest') || '{}');
+let cur = L[0], mode = 'trace', strokes = [], drawing = null, shown = null;   // shown : superposition affichée (gardée si l'écran se redimensionne)
+
+const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.width * d; cx.setTransform(d, 0, 0, d, 0, 0); redraw(); }
+const W = () => cv.getBoundingClientRect().width;
+
+// ---------- Référence : la lettre rendue par la police, en masque binaire, puis son squelette ----------
+const refCache = {};
+function glyphMask(ch) {
+  if (refCache[ch]) return refCache[ch];
+  const c = document.createElement('canvas'); c.width = c.height = G; const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = FONT.replace('1px', (G * .62) + 'px');
+  g.fillText(ch, G / 2, G * .6);   // même ligne de base pour toutes les lettres : les jambages restent comparables
+  const d = g.getImageData(0, 0, G, G).data, mask = new Uint8Array(G * G);
+  for (let i = 0; i < G * G; i++) mask[i] = d[i * 4 + 3] > 110 ? 1 : 0;
+  return (refCache[ch] = { mask, skel: thin(mask) });
+}
+// amincissement de Zhang-Suen : la ligne centrale de la lettre
+function thin(src) {
+  const m = src.slice(), at = (x, y) => (x < 0 || y < 0 || x >= G || y >= G) ? 0 : m[y * G + x];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const step of [0, 1]) {
+      const del = [];
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+        if (!m[y * G + x]) continue;
+        const p = [at(x, y - 1), at(x + 1, y - 1), at(x + 1, y), at(x + 1, y + 1), at(x, y + 1), at(x - 1, y + 1), at(x - 1, y), at(x - 1, y - 1)];
+        const B = p.reduce((a, b) => a + b, 0); if (B < 2 || B > 6) continue;
+        let A = 0; for (let i = 0; i < 8; i++) if (!p[i] && p[(i + 1) % 8]) A++; if (A !== 1) continue;
+        if (step === 0 && (p[0] * p[2] * p[4] || p[2] * p[4] * p[6])) continue;
+        if (step === 1 && (p[0] * p[2] * p[6] || p[0] * p[4] * p[6])) continue;
+        del.push(y * G + x);
+      }
+      if (del.length) { changed = true; del.forEach(i => m[i] = 0); }
+    }
+  }
+  return m;
+}
+// carte des distances (chanfrein 3-4, en cases)
+function distMap(mask) {
+  const D = new Float32Array(G * G), INF = 1e9;
+  for (let i = 0; i < G * G; i++) D[i] = mask[i] ? 0 : INF;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const i = y * G + x; let v = D[i];
+    if (x > 0) v = Math.min(v, D[i - 1] + 3); if (y > 0) { v = Math.min(v, D[i - G] + 3); if (x > 0) v = Math.min(v, D[i - G - 1] + 4); if (x < G - 1) v = Math.min(v, D[i - G + 1] + 4); } D[i] = v; }
+  for (let y = G - 1; y >= 0; y--) for (let x = G - 1; x >= 0; x--) { const i = y * G + x; let v = D[i];
+    if (x < G - 1) v = Math.min(v, D[i + 1] + 3); if (y < G - 1) { v = Math.min(v, D[i + G] + 3); if (x < G - 1) v = Math.min(v, D[i + G + 1] + 4); if (x > 0) v = Math.min(v, D[i + G - 1] + 4); } D[i] = v; }
+  for (let i = 0; i < G * G; i++) D[i] /= 3;
+  return D;
+}
+const bbox = pts => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; pts.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }); return { x0: a, y0: b, x1: c, y1: d, w: Math.max(1e-6, c - a), h: Math.max(1e-6, d - b) }; };
+const maskPts = m => { const p = []; for (let i = 0; i < G * G; i++) if (m[i]) p.push([i % G, (i / G) | 0]); return p; };
+
+// points du tracé, ramenés sur la grille (rééchantillonnés tous les 0,5 case)
+function rawPts() {
+  const w = W(), out = [];
+  strokes.forEach(s => { for (let i = 0; i < s.length; i++) { const [x, y] = s[i]; if (i === 0) { out.push([x / w * G, y / w * G]); continue; }
+    const [px, py] = s[i - 1], dx = x - px, dy = y - py, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / w * G * 2)); for (let j = 1; j <= n; j++) out.push([(px + dx * j / n) / w * G, (py + dy * j / n) / w * G]); } });
+  return out;
+}
+const at = (D, x, y) => { const xi = Math.round(x), yi = Math.round(y); return (xi >= 0 && yi >= 0 && xi < G && yi < G) ? D[yi * G + xi] : 30; };
+// Recopier / De mémoire : on recale le tracé sur la lettre (taille et position libres), puis on affine le calage
+function align(pts, skel, dS) {
+  if (pts.length < 2) return pts;
+  const u = bbox(pts), r = bbox(skel), k0 = Math.max(r.w, r.h) / Math.max(u.w, u.h);
+  const ucx = (u.x0 + u.x1) / 2, ucy = (u.y0 + u.y1) / 2, rcx = (r.x0 + r.x1) / 2, rcy = (r.y0 + r.y1) / 2;
+  const sample = pts.filter((_, i) => i % 2 === 0);
+  let bestT = null, bestE = 1e9;
+  for (const ks of [.8, .88, .96, 1.04, 1.12, 1.2]) for (const ar of [.9, 1, 1.1]) for (let dx = -6; dx <= 6; dx += 1.5) for (let dy = -6; dy <= 6; dy += 1.5) {
+    const sx = k0 * ks * ar, sy = k0 * ks / ar; let e = 0;
+    for (const [x, y] of sample) e += Math.min(6, at(dS, rcx + dx + (x - ucx) * sx, rcy + dy + (y - ucy) * sy));
+    if (e < bestE) { bestE = e; bestT = [sx, sy, dx, dy]; }
+  }
+  const [sx, sy, dx, dy] = bestT;
+  return pts.map(([x, y]) => [rcx + dx + (x - ucx) * sx, rcy + dy + (y - ucy) * sy]);
+}
+let SIG = 1.6, NEAR = 2, GAP = 2.5;   // tolérances : plus serrées quand on repasse, plus larges à main levée
+const tol = norm => { SIG = norm ? 2.4 : 1.6; NEAR = norm ? 2.8 : 2; GAP = norm ? 3.2 : 2.5; };
+const refOf = ch => { const r = glyphMask(ch); if (!r.sk) { r.sk = maskPts(r.skel); r.dS = distMap(r.skel); } return r; };
+// ressemblance tracé / lettre : chaque morceau de la lettre doit être près du tracé, chaque point du tracé près de la lettre
+function scoreAgainst(ch, norm) {
+  tol(norm);
+  const ref = refOf(ch), pts = norm ? align(rawPts(), ref.sk, ref.dS) : rawPts();
+  if (pts.length < 4) return { s: 0, cov: 0, prec: 0, pts, ref };
+  const um = new Uint8Array(G * G); pts.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y); if (xi >= 0 && yi >= 0 && xi < G && yi < G) um[yi * G + xi] = 1; });
+  const dU = distMap(um), dR = ref.dS;
+  let cov = 0; ref.sk.forEach(([x, y]) => cov += Math.exp(-((dU[y * G + x] / SIG) ** 2))); cov /= ref.sk.length;
+  let prec = 0; pts.forEach(([x, y]) => prec += Math.exp(-((at(dR, x, y) / SIG) ** 2))); prec /= pts.length;
+  return { s: 2 * cov * prec / Math.max(1e-6, cov + prec), cov, prec, pts, ref, dU, dR };
+}
+// jumelles : ce qui n'appartient qu'à la bonne lettre, ce qui n'appartient qu'à la jumelle (calée sur la bonne lettre)
+const uniqCache = {};
+function uniq(T, Wn) {
+  const key = T + Wn + GAP; if (uniqCache[key]) return uniqCache[key];
+  const t = refOf(T), w = refOf(Wn), wp = w.sk;   // même cadre de rendu : pas de recalage, sinon une jambe ou une boucle s'écrase
+  const wm = new Uint8Array(G * G); wp.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y); if (xi >= 0 && yi >= 0 && xi < G && yi < G) wm[yi * G + xi] = 1; });
+  const dW = distMap(wm);
+  return (uniqCache[key] = { onlyT: t.sk.filter(([x, y]) => dW[y * G + x] > GAP), onlyW: wp.filter(([x, y]) => at(t.dS, x, y) > GAP) });
+}
+// la bonne lettre se distingue-t-elle de sa jumelle ? > 0 : oui ; < 0 : le tracé ressemble plus à la jumelle
+function twinMargin(r, T, Wn) {
+  const u = uniq(T, Wn), near = ([x, y]) => at(r.dU, x, y) <= NEAR;
+  const a = u.onlyT.length ? u.onlyT.filter(near).length / u.onlyT.length : 1, b = u.onlyW.length ? u.onlyW.filter(near).length / u.onlyW.length : 0;
+  return { m: a - b, a, b };
+}
+// ---------- Dessin ----------
+function redraw(overlay) {
+  if (overlay === undefined) overlay = shown; else shown = overlay;
+  const w = W(); cx.clearRect(0, 0, w, w);
+  cx.strokeStyle = '#e4d6bd'; cx.lineWidth = 1; cx.setLineDash([4, 6]);
+  [.25, .5, .75].forEach(f => { cx.beginPath(); cx.moveTo(0, w * f); cx.lineTo(w, w * f); cx.stroke(); }); cx.setLineDash([]);
+  if (mode === 'trace' && !overlay) { // lettre en pointillés à repasser
+    const ref = glyphMask(cur.k), cell = w / G; cx.fillStyle = '#c9b48d';
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (ref.mask[y * G + x] && (x + y) % 3 === 0) cx.fillRect(x * cell, y * cell, cell, cell);
+  }
+  if (overlay) return drawOverlay(overlay);
+  cx.strokeStyle = '#2a2118'; cx.lineWidth = Math.max(5, w * .022); cx.lineCap = cx.lineJoin = 'round';
+  strokes.forEach(s => { cx.beginPath(); s.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); if (s.length === 1) cx.lineTo(s[0][0] + .1, s[0][1]); cx.stroke(); });
+}
+// superposition : vert = juste, rouge = à côté, gris foncé = morceau de lettre oublié
+function drawOverlay(r) {
+  const w = W(), cell = w / G;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (r.ref.mask[y * G + x]) { cx.fillStyle = '#e2d3b6'; cx.fillRect(x * cell, y * cell, cell + .5, cell + .5); }
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (r.ref.skel[y * G + x] && r.dU && r.dU[y * G + x] > 2.4) { cx.fillStyle = '#5a5146'; cx.fillRect((x - .7) * cell, (y - .7) * cell, cell * 2.4, cell * 2.4); }
+  r.pts.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y), ok = at(r.dR, x, y) <= 2.4;
+    cx.fillStyle = ok ? '#2fa24a' : '#e0412f'; cx.beginPath(); cx.arc(x * cell, y * cell, cell * 1.1, 0, 7); cx.fill(); });
+}
+
+// ---------- Interface ----------
+function medalOf(p) { return p >= 82 ? ['Or', '#ffd24a'] : p >= 68 ? ['Argent', '#d6dde6'] : p >= 52 ? ['Bronze', '#d08a4a'] : ['À refaire', '#ff6a5a']; }
+function renderLetters() {
+  document.getElementById('letters').innerHTML = L.map(l => `<button class="chip ${l === cur ? 'on' : ''}" data-k="${l.k}">${l.k}<span class="m">${best[l.k + mode] ? best[l.k + mode] : ''}</span></button>`).join('');
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { cur = L.find(l => l.k === b.dataset.k); reset(); });
+}
+function reset() {
+  strokes = []; shown = null; document.getElementById('res').className = 'res';
+  const mdl = document.getElementById('model');
+  mdl.style.display = mode === 'trace' ? 'none' : 'flex';
+  mdl.innerHTML = mode === 'copy' ? `${cur.k}<small>${cur.n}</small>` : `<small>de mémoire</small><b style="font:700 1.6rem system-ui;color:var(--gold)">${cur.n}</b><small>(son)</small>`;
+  document.getElementById('prompt').innerHTML = mode === 'trace' ? `Repasse sur <b>${cur.k}</b> (${cur.n})` : mode === 'copy' ? `Recopie <b>${cur.k}</b> dans le cadre` : `Écris la consonne <b>${cur.n}</b> sans modèle`;
+  renderLetters(); size();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); reset(); });
+document.getElementById('clear').onclick = () => { strokes = []; shown = null; document.getElementById('res').className = 'res'; redraw(); };
+document.getElementById('go').onclick = () => {
+  if (!strokes.length) return;
+  const norm = mode !== 'trace', r = scoreAgainst(cur.k, norm);
+  // toutes les consonnes en lice : la bonne lettre doit l'emporter, et se distinguer de ses jumelles
+  const others = POOL.filter(t => t !== cur.k).map(t => ({ t, s: scoreAgainst(t, norm).s }));
+  scoreAgainst(cur.k, norm);   // remet les tolérances de la bonne lettre
+  const rival = others.reduce((a, b) => b.s > a.s ? b : a);
+  const suspects = [...new Set([...cur.twins, ...others.filter(o => o.s > r.s - .06).map(o => o.t)])];
+  const tw = suspects.map(t => ({ t, ...twinMargin(r, cur.k, t) }));
+  const worst = tw.reduce((a, b) => b.m < a.m ? b : a, { m: 1 });
+  let pct = Math.round(Math.min(1, r.s / .85) * 100), note = '';
+  if (rival.s > r.s + .03) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Kantumruy;font-size:1.2rem">${rival.t}</b>.`; }
+  else if (worst.m < -.15) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Kantumruy;font-size:1.2rem">${worst.t}</b>.`; }
+  else if (worst.m < .2) { pct = Math.min(pct, 55); note = `Attention : ton tracé ressemble aussi à <b style="font-family:Kantumruy;font-size:1.2rem">${worst.t}</b>. Vérifie le détail qui les distingue.`; }
+  const [m, col] = medalOf(pct);
+  if (pct >= 52 && (!best[cur.k + mode] || ['Bronze', 'Argent', 'Or'].indexOf(m) > ['Bronze', 'Argent', 'Or'].indexOf(best[cur.k + mode]))) { best[cur.k + mode] = m; localStorage.setItem('azkWriteBest', JSON.stringify(best)); }
+  redraw(r);
+  const res = document.getElementById('res'); res.className = 'res on';
+  res.innerHTML = `<div class="medal" style="color:${col}">${m} · ${pct}/100</div>
+    <div class="small">Couverture de la lettre : ${Math.round(r.cov * 100)} %</div><div class="bar"><i style="width:${r.cov * 100}%"></i></div>
+    <div class="small">Précision du tracé : ${Math.round(r.prec * 100)} %</div><div class="bar"><i style="width:${r.prec * 100}%"></i></div>
+    ${note ? `<p style="margin:6px 0">${note}</p>` : ''}
+    <div class="legend small"><span><i style="background:#2fa24a"></i>juste</span><span><i style="background:#e0412f"></i>à côté</span><span><i style="background:#5a5146"></i>oublié</span></div>
+    <div class="dbg">mode ${mode} · ressemblance ${(r.s * 100).toFixed(0)} · meilleure autre ${rival.t} ${(rival.s * 100).toFixed(0)} · ${tw.map(x => `${x.t} écart ${(x.m * 100).toFixed(0)} (${(x.a * 100).toFixed(0)}/${(x.b * 100).toFixed(0)})`).join(' · ')}</div>`;
+  renderLetters();
+};
+// tracé au doigt
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); if (document.getElementById('res').classList.contains('on')) { strokes = []; shown = null; document.getElementById('res').className = 'res'; } drawing = [pos(e)]; strokes.push(drawing); redraw(null); });
+cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); (e.getCoalescedEvents?.() || [e]).forEach(ev => drawing.push(pos(ev))); redraw(null); });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drawing = null; }));
+['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu', 'selectstart'].forEach(t => document.addEventListener(t, e => { if (e.target === cv || t === 'gesturestart' || t === 'selectstart') e.preventDefault(); }, { passive: false }));
+addEventListener('resize', size);
+document.fonts.load('500 40px "Kantumruy"', POOL.join('')).then(reset);
+window.__azkWrite = { scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
+</script>
+</body>
+</html>

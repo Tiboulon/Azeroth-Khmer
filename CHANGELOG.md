@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.7 — Labo : test d'écriture manuscrite
+*17 décembre 2026*
+
+- Nouvelle page de test hors jeu (lab/ecriture.html) : tracer 6 consonnes au doigt (ក គ ដ ជ ម ស) en trois exercices, repasser, recopier, de mémoire.
+- Score sur 100 avec médaille, superposition vert / rouge / gris, et vérification contre les 33 consonnes et les lettres jumelles.
+
 ## 0.68.6 — Fourneau : même principe que les commandes
 *16 décembre 2026*
 

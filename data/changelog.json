@@ -1,5 +1,12 @@
 [
   {
+    "v": "0.68.7", "date": "2026-12-17", "title": "Labo : test d'écriture manuscrite",
+    "items": [
+      "Nouvelle page de test hors jeu (lab/ecriture.html) : tracer 6 consonnes au doigt (ក គ ដ ជ ម ស) en trois exercices, repasser, recopier, de mémoire.",
+      "Score sur 100 avec médaille, superposition vert / rouge / gris, et vérification contre les 33 consonnes et les lettres jumelles."
+    ]
+  },
+  {
     "v": "0.68.6", "date": "2026-12-16", "title": "Fourneau : même principe que les commandes",
     "items": [
       "Tes propres plats se cuisinent comme les commandes : aucune ligne ne se valide, aucun cœur ne tombe, un compteur indique combien de chaque ingrédient est dans la marmite.",
