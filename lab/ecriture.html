@@ -145,7 +145,8 @@ function align(pts, skel, dS) {
 let SIG = 1.6, NEAR = 2, GAP = 2.5;   // tolérances : plus serrées quand on repasse, plus larges à main levée
 // deux jeux de tolérances : souples pour noter la forme (on ne punit pas un tracé un peu tremblé),
 // serrées pour reconnaître la lettre (sinon les lettres proches se confondent)
-const tol = (norm, strict) => { if (strict) { SIG = norm ? 2.4 : 1.6; NEAR = norm ? 2.8 : 2; GAP = norm ? 3.2 : 2.5; } else { SIG = norm ? 3 : 2.2; NEAR = norm ? 3.3 : 2.6; GAP = norm ? 3.6 : 2.9; } };
+// GAP bien plus grand que NEAR : un trait un peu décalé ne « touche » pas le détail de la jumelle ; un détail de moins de 5 points est ignoré
+const tol = (norm, strict) => { if (strict) { SIG = norm ? 2.4 : 1.6; NEAR = norm ? 2.8 : 2; GAP = norm ? 4.2 : 3.4; } else { SIG = norm ? 3 : 2.2; NEAR = norm ? 3.3 : 2.6; GAP = norm ? 3.6 : 2.9; } };
 const refOf = ch => { const r = glyphMask(ch); if (!r.sk) { r.sk = maskPts(r.skel); r.dS = distMap(r.skel); } return r; };
 // ressemblance tracé / lettre : chaque morceau de la lettre doit être près du tracé, chaque point du tracé près de la lettre
 function scoreAgainst(ch, norm, strict) {
@@ -170,7 +171,7 @@ function uniq(T, Wn) {
 // la bonne lettre se distingue-t-elle de sa jumelle ? > 0 : oui ; < 0 : le tracé ressemble plus à la jumelle
 function twinMargin(r, T, Wn) {
   const u = uniq(T, Wn), near = ([x, y]) => at(r.dU, x, y) <= NEAR;
-  const a = u.onlyT.length ? u.onlyT.filter(near).length / u.onlyT.length : 1, b = u.onlyW.length ? u.onlyW.filter(near).length / u.onlyW.length : 0;
+  const a = u.onlyT.length >= 5 ? u.onlyT.filter(near).length / u.onlyT.length : 1, b = u.onlyW.length >= 5 ? u.onlyW.filter(near).length / u.onlyW.length : 0;
   return { m: a - b, a, b };
 }
 // ---------- Dessin ----------
