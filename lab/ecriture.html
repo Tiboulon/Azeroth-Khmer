@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Atelier d'écriture · test</title>
 <style>
-@font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-khmer-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+1780-17FF}
+@font-face{font-family:"Battambang";src:url(../fonts/battambang-khmer-400-normal.woff2) format("woff2");unicode-range:U+1780-17FF}
 :root{--bg:#17120d;--panel:#231b13;--line:#4a3a28;--gold:#e9c46a;--text:#efe6d6;--muted:#a8987f;--ok:#6fd081;--bad:#ff6a5a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,sans-serif}
@@ -13,13 +13,13 @@ main{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px)
 h1{font-size:1.15rem;color:var(--gold);margin:4px 0 2px}
 p.sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{flex:1;min-width:46px;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:1.6rem "Kantumruy";text-align:center}
+.chip{flex:1;min-width:46px;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:1.6rem "Battambang";text-align:center}
 .chip.on{border-color:var(--gold);background:#3a2c1a}
 .chip .m{display:block;font:600 .62rem system-ui;color:var(--gold);height:.8rem}
 .tab{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 .8rem system-ui}
 .tab.on{color:var(--text);border-color:var(--gold)}
 .stage{position:relative;margin:10px 0;display:flex;gap:8px;align-items:stretch}
-.model{width:92px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:4rem "Kantumruy"}
+.model{width:92px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:4rem "Battambang"}
 .model small{font:.75rem system-ui;color:var(--muted)}
 canvas{display:block;border-radius:14px;background:#fbf4e6;touch-action:none;flex:1;min-width:0;width:auto;aspect-ratio:1}
 .prompt{text-align:center;font-size:.95rem;color:var(--muted);min-height:1.4em}
@@ -63,7 +63,7 @@ const L = [
 ];
 const POOL = [...'កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ'];
 const G = 72;            // grille de comparaison (72 × 72)
-const FONT = '500 1px "Kantumruy"';
+const FONT = '400 1px "Battambang"';   // forme d'écriture courante, avec les boucles (comme le clavier de l'iPhone)
 const best = JSON.parse(localStorage.getItem('azkWriteBest') || '{}');
 let cur = L[0], mode = 'trace', strokes = [], drawing = null, shown = null;   // shown : superposition affichée (gardée si l'écran se redimensionne)
 
@@ -143,11 +143,13 @@ function align(pts, skel, dS) {
   return pts.map(([x, y]) => [rcx + dx + (x - ucx) * sx, rcy + dy + (y - ucy) * sy]);
 }
 let SIG = 1.6, NEAR = 2, GAP = 2.5;   // tolérances : plus serrées quand on repasse, plus larges à main levée
-const tol = norm => { SIG = norm ? 2.4 : 1.6; NEAR = norm ? 2.8 : 2; GAP = norm ? 3.2 : 2.5; };
+// deux jeux de tolérances : souples pour noter la forme (on ne punit pas un tracé un peu tremblé),
+// serrées pour reconnaître la lettre (sinon les lettres proches se confondent)
+const tol = (norm, strict) => { if (strict) { SIG = norm ? 2.4 : 1.6; NEAR = norm ? 2.8 : 2; GAP = norm ? 3.2 : 2.5; } else { SIG = norm ? 3 : 2.2; NEAR = norm ? 3.3 : 2.6; GAP = norm ? 3.6 : 2.9; } };
 const refOf = ch => { const r = glyphMask(ch); if (!r.sk) { r.sk = maskPts(r.skel); r.dS = distMap(r.skel); } return r; };
 // ressemblance tracé / lettre : chaque morceau de la lettre doit être près du tracé, chaque point du tracé près de la lettre
-function scoreAgainst(ch, norm) {
-  tol(norm);
+function scoreAgainst(ch, norm, strict) {
+  tol(norm, strict);
   const ref = refOf(ch), pts = norm ? align(rawPts(), ref.sk, ref.dS) : rawPts();
   if (pts.length < 4) return { s: 0, cov: 0, prec: 0, pts, ref };
   const um = new Uint8Array(G * G); pts.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y); if (xi >= 0 && yi >= 0 && xi < G && yi < G) um[yi * G + xi] = 1; });
@@ -178,8 +180,7 @@ function redraw(overlay) {
   cx.strokeStyle = '#e4d6bd'; cx.lineWidth = 1; cx.setLineDash([4, 6]);
   [.25, .5, .75].forEach(f => { cx.beginPath(); cx.moveTo(0, w * f); cx.lineTo(w, w * f); cx.stroke(); }); cx.setLineDash([]);
   if (mode === 'trace' && !overlay) { // lettre en pointillés à repasser
-    const ref = glyphMask(cur.k), cell = w / G; cx.fillStyle = '#c9b48d';
-    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (ref.mask[y * G + x] && (x + y) % 3 === 0) cx.fillRect(x * cell, y * cell, cell, cell);
+    cx.save(); cx.fillStyle = '#dccbaa'; cx.textAlign = 'center'; cx.font = FONT.replace('1px', (w * .62) + 'px'); cx.fillText(cur.k, w / 2, w * .6); cx.restore();
   }
   if (overlay) return drawOverlay(overlay);
   cx.strokeStyle = '#2a2118'; cx.lineWidth = Math.max(5, w * .022); cx.lineCap = cx.lineJoin = 'round';
@@ -189,13 +190,13 @@ function redraw(overlay) {
 function drawOverlay(r) {
   const w = W(), cell = w / G;
   for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (r.ref.mask[y * G + x]) { cx.fillStyle = '#e2d3b6'; cx.fillRect(x * cell, y * cell, cell + .5, cell + .5); }
-  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (r.ref.skel[y * G + x] && r.dU && r.dU[y * G + x] > 2.4) { cx.fillStyle = '#5a5146'; cx.fillRect((x - .7) * cell, (y - .7) * cell, cell * 2.4, cell * 2.4); }
-  r.pts.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y), ok = at(r.dR, x, y) <= 2.4;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (r.ref.skel[y * G + x] && r.dU && r.dU[y * G + x] > NEAR) { cx.fillStyle = '#5a5146'; cx.fillRect((x - .7) * cell, (y - .7) * cell, cell * 2.4, cell * 2.4); }
+  r.pts.forEach(([x, y]) => { const xi = Math.round(x), yi = Math.round(y), ok = at(r.dR, x, y) <= NEAR;
     cx.fillStyle = ok ? '#2fa24a' : '#e0412f'; cx.beginPath(); cx.arc(x * cell, y * cell, cell * 1.1, 0, 7); cx.fill(); });
 }
 
 // ---------- Interface ----------
-function medalOf(p) { return p >= 82 ? ['Or', '#ffd24a'] : p >= 68 ? ['Argent', '#d6dde6'] : p >= 52 ? ['Bronze', '#d08a4a'] : ['À refaire', '#ff6a5a']; }
+function medalOf(p) { return p >= 80 ? ['Or', '#ffd24a'] : p >= 64 ? ['Argent', '#d6dde6'] : p >= 48 ? ['Bronze', '#d08a4a'] : ['À refaire', '#ff6a5a']; }
 function renderLetters() {
   document.getElementById('letters').innerHTML = L.map(l => `<button class="chip ${l === cur ? 'on' : ''}" data-k="${l.k}">${l.k}<span class="m">${best[l.k + mode] ? best[l.k + mode] : ''}</span></button>`).join('');
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { cur = L.find(l => l.k === b.dataset.k); reset(); });
@@ -212,20 +213,23 @@ document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode =
 document.getElementById('clear').onclick = () => { strokes = []; shown = null; document.getElementById('res').className = 'res'; redraw(); };
 document.getElementById('go').onclick = () => {
   if (!strokes.length) return;
-  const norm = mode !== 'trace', r = scoreAgainst(cur.k, norm);
-  // toutes les consonnes en lice : la bonne lettre doit l'emporter, et se distinguer de ses jumelles
-  const others = POOL.filter(t => t !== cur.k).map(t => ({ t, s: scoreAgainst(t, norm).s }));
-  scoreAgainst(cur.k, norm);   // remet les tolérances de la bonne lettre
+  const norm = mode !== 'trace';
+  // 1) reconnaissance, tolérances serrées : la bonne lettre doit l'emporter sur les 33 consonnes et se distinguer de ses jumelles
+  const rs = scoreAgainst(cur.k, norm, true);
+  const others = POOL.filter(t => t !== cur.k).map(t => ({ t, s: scoreAgainst(t, norm, true).s }));
   const rival = others.reduce((a, b) => b.s > a.s ? b : a);
-  const suspects = [...new Set([...cur.twins, ...others.filter(o => o.s > r.s - .06).map(o => o.t)])];
-  const tw = suspects.map(t => ({ t, ...twinMargin(r, cur.k, t) }));
+  scoreAgainst(cur.k, norm, true);
+  const suspects = [...new Set([...cur.twins, ...others.filter(o => o.s > rs.s - .06).map(o => o.t)])];
+  const tw = suspects.map(t => ({ t, ...twinMargin(rs, cur.k, t) }));
   const worst = tw.reduce((a, b) => b.m < a.m ? b : a, { m: 1 });
-  let pct = Math.round(Math.min(1, r.s / .85) * 100), note = '';
-  if (rival.s > r.s + .03) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Kantumruy;font-size:1.2rem">${rival.t}</b>.`; }
-  else if (worst.m < -.15) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Kantumruy;font-size:1.2rem">${worst.t}</b>.`; }
-  else if (worst.m < .2) { pct = Math.min(pct, 55); note = `Attention : ton tracé ressemble aussi à <b style="font-family:Kantumruy;font-size:1.2rem">${worst.t}</b>. Vérifie le détail qui les distingue.`; }
+  // 2) qualité de la forme, tolérances souples : c'est elle qui donne la note
+  const r = scoreAgainst(cur.k, norm, false);
+  let pct = Math.round(Math.min(1, r.s / .8) * 100), note = '';
+  if (rival.s > rs.s + .03) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${rival.t}</b>.`; }
+  else if (worst.m < -.15) { pct = Math.min(pct, 35); note = `Ton tracé ressemble plutôt à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>.`; }
+  else if (worst.m < .2) { pct = Math.min(pct, 50); note = `Attention : ton tracé ressemble aussi à <b style="font-family:Battambang;font-size:1.2rem">${worst.t}</b>. Vérifie le détail qui les distingue.`; }
   const [m, col] = medalOf(pct);
-  if (pct >= 52 && (!best[cur.k + mode] || ['Bronze', 'Argent', 'Or'].indexOf(m) > ['Bronze', 'Argent', 'Or'].indexOf(best[cur.k + mode]))) { best[cur.k + mode] = m; localStorage.setItem('azkWriteBest', JSON.stringify(best)); }
+  if (pct >= 48 && (!best[cur.k + mode] || ['Bronze', 'Argent', 'Or'].indexOf(m) > ['Bronze', 'Argent', 'Or'].indexOf(best[cur.k + mode]))) { best[cur.k + mode] = m; localStorage.setItem('azkWriteBest', JSON.stringify(best)); }
   redraw(r);
   const res = document.getElementById('res'); res.className = 'res on';
   res.innerHTML = `<div class="medal" style="color:${col}">${m} · ${pct}/100</div>
@@ -233,7 +237,7 @@ document.getElementById('go').onclick = () => {
     <div class="small">Précision du tracé : ${Math.round(r.prec * 100)} %</div><div class="bar"><i style="width:${r.prec * 100}%"></i></div>
     ${note ? `<p style="margin:6px 0">${note}</p>` : ''}
     <div class="legend small"><span><i style="background:#2fa24a"></i>juste</span><span><i style="background:#e0412f"></i>à côté</span><span><i style="background:#5a5146"></i>oublié</span></div>
-    <div class="dbg">mode ${mode} · ressemblance ${(r.s * 100).toFixed(0)} · meilleure autre ${rival.t} ${(rival.s * 100).toFixed(0)} · ${tw.map(x => `${x.t} écart ${(x.m * 100).toFixed(0)} (${(x.a * 100).toFixed(0)}/${(x.b * 100).toFixed(0)})`).join(' · ')}</div>`;
+    <div class="dbg">mode ${mode} · forme ${(r.s * 100).toFixed(0)} · reconnaissance ${(rs.s * 100).toFixed(0)} · meilleure autre ${rival.t} ${(rival.s * 100).toFixed(0)} · ${tw.map(x => `${x.t} écart ${(x.m * 100).toFixed(0)} (${(x.a * 100).toFixed(0)}/${(x.b * 100).toFixed(0)})`).join(' · ')}</div>`;
   renderLetters();
 };
 // tracé au doigt
@@ -243,7 +247,7 @@ cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault
 ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drawing = null; }));
 ['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu', 'selectstart'].forEach(t => document.addEventListener(t, e => { if (e.target === cv || t === 'gesturestart' || t === 'selectstart') e.preventDefault(); }, { passive: false }));
 addEventListener('resize', size);
-document.fonts.load('500 40px "Kantumruy"', POOL.join('')).then(reset);
+document.fonts.load('400 40px "Battambang"', POOL.join('')).then(reset);
 window.__azkWrite = { scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
 </script>
 </body>

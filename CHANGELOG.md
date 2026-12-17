@@ -8,6 +8,8 @@ Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveaut
 
 - Nouvelle page de test hors jeu (lab/ecriture.html) : tracer 6 consonnes au doigt (ក គ ដ ជ ម ស) en trois exercices, repasser, recopier, de mémoire.
 - Score sur 100 avec médaille, superposition vert / rouge / gris, et vérification contre les 33 consonnes et les lettres jumelles.
+- Lettres dans leur forme d'écriture courante (police Battambang, avec les boucles, comme le clavier de l'iPhone) et lettre à repasser pleine et pâle.
+- Notation plus indulgente sur la forme (un tracé un peu tremblé n'est plus puni), reconnaissance de la lettre toujours stricte pour ne pas confondre les jumelles.
 
 ## 0.68.6 — Fourneau : même principe que les commandes
 *16 décembre 2026*
