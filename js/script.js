@@ -63,11 +63,13 @@ function consonantLesson(chId, lessonId, set, withCards = true) {
     groupCard(set.map(consTile), `Les ${set.length} lettres de cette leçon`, 'Touche chaque lettre pour l\'entendre, puis découvre-les une par une.'),
     ...set.map(l => {
       const w = WORD(l), rw = !w && RWORD(l);
-      return { t: 'card', big: l, bigTr: trL(l), say: l,
+      return [{ t: 'card', big: l, bigTr: trL(l), say: l,
         title: `Consonne de la série ${serL(l)} · se lit « ${trL(l)} »`,
         lines: w ? [{ km: w[0], tr: w[3], fr: w[1], emo: w[2] }] : rw ? [{ km: rw[0], tr: rw[3], fr: rw[1], emo: rw[2] }] : [],
-        note: D.script.rare.includes(l) ? `Lettre rare : on la rencontre surtout dans des mots savants d'origine indienne${rw ? (rw[0].startsWith(l) ? `, comme ${rw[0]}` : `. Elle se cache par exemple dans ${rw[0]}`) : ''}.` : (w ? `${w[0]} commence par ${l}.` : '') };
-    }),
+        note: D.script.rare.includes(l) ? `Lettre rare : on la rencontre surtout dans des mots savants d'origine indienne${rw ? (rw[0].startsWith(l) ? `, comme ${rw[0]}` : `. Elle se cache par exemple dans ${rw[0]}`) : ''}.` : (w ? `${w[0]} commence par ${l}.` : '') },
+        // juste après sa carte : on repasse la lettre au doigt (facultatif, jamais noté)
+        { t: 'wr', mode: 'trace', target: l, label: trL(l) }];
+    }).flat(),
     ...(extra.length ? [groupCard(extra.map(consTile), 'Rappel : lettres déjà vues', 'Elles reviennent dans les exercices de cette leçon. Touche-les pour les réentendre.')] : [])
   ];
   const ex = [];
@@ -272,7 +274,10 @@ export function chapterTest(chId) {
   const uniq = shuffle(items.filter(i => i.t !== 'p' && i.t !== 's')).filter(it => {
     const k = String(it.say || it.a || it.big || it.q); if (seen.has(k)) return false; seen.add(k); return true;
   });
-  return uniq.slice(0, 12).map((it, i) => ({ ...it, key: `script.${chId}.test.${i}` }));
+  const out = uniq.slice(0, 12);
+  // consonnes : 2 lettres à écrire de mémoire, glissées dans l'épreuve (facultatives, jamais notées)
+  if (chId === 'ch1' || chId === 'ch2') shuffle(lessonsOf(chId).flatMap(L => L.set)).slice(0, 2).forEach((l, k) => out.splice(4 + k * 5, 0, { t: 'wr', mode: 'memory', target: l, label: trL(l) }));
+  return out.map((it, i) => ({ ...it, key: `script.${chId}.test.${i}` }));
 }
 // Avant l'épreuve d'un chapitre : tout ce qu'elle va demander, à entendre d'abord (cartes de groupe)
 export function chapterRecap(chId) {

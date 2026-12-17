@@ -517,30 +517,31 @@
    },
    {
     "id": "frost",
-    "name": "Givre",
-    "stats": "Contrôle, temps",
-    "icon": "frost",
-    "color": "#69ccf0",
-    "tag": "Tu ralentis le monde et tu gardes la tête froide.",
+    "name": "Arcanes",
+    "stats": "Écriture, contrôle",
+    "icon": "g_arcane",
+    "color": "#b98cff",
+    "tag": "Tu écris le monde : chaque glyphe tracé devient un sort.",
     "bonus": {
-     "desc": "Esprit glacé : +3 secondes à tous les chronos.",
+     "desc": "Esprit arcanique : +3 secondes à tous les chronos.",
      "fx": {
       "time": 3
      }
     },
     "ability": {
-     "mode": "buff",
-     "name": "Métamorphose glaciale",
-     "short": "Métamorphose",
-     "desc": "La question repoussée revient en fin de combat, sans chrono.",
-     "set": {
-      "noClock": true
-     }
+     "mode": "replace",
+     "id": "glyph",
+     "icon": "sp_glyph",
+     "kind": "charges",
+     "charges": 1,
+     "name": "Glyphe arcanique",
+     "short": "Glyphe",
+     "desc": "Au début de chaque combat, tu traces un glyphe au doigt : une consonne (Feu), une syllabe (Givre) ou un mot court (Arcane). En or ou en argent, il forge un sort à lancer quand tu veux ; sinon, Projectile mineur (le boss perd 1 cran). Facultatif, sans chrono."
     },
     "core": [
      {
       "id": "m_winter",
-      "name": "Froid hivernal",
+      "name": "Lenteur",
       "desc": "Les mécaniques à retardement des boss (molosses, gaz, boule de feu…) laissent 3 secondes de plus.",
       "fx": {
        "mechTime": 3
@@ -548,15 +549,15 @@
      },
      {
       "id": "m_farmor",
-      "name": "Armure de givre",
-      "desc": "Après un assaut qui te touche, le boss est gelé : pas d'assaut au cycle suivant.",
+      "name": "Bouclier de mana",
+      "desc": "Après un assaut qui te touche, ton bouclier se reforme : pas d'assaut au cycle suivant.",
       "fx": {
        "frostArmor": 1
       }
      },
      {
       "id": "m_nova",
-      "name": "Nova de givre",
+      "name": "Explosion des arcanes",
       "desc": "Champ de bataille : pendant les 2 premiers tours de chaque scène, les ennemis font 12 % de dégâts en moins.",
       "fx": {
        "bgNova": 1
@@ -567,30 +568,30 @@
     "forks": [
      {
       "id": "a",
-      "name": "Glace",
+      "name": "Glyphes",
       "talents": [
        {
         "id": "m_barrier",
-        "name": "Barrière de glace",
-        "desc": "Le premier assaut de chaque combat est absorbé.",
+        "name": "Recharge",
+        "desc": "Ton sort forgé se recharge une fois quand le boss passe sous la moitié de ses PV (2 lancers au plus).",
         "fx": {
-         "iceBarrier": 1
+         "glyphRecharge": 1
         }
        },
        {
         "id": "m_comet",
-        "name": "Comète de givre",
-        "desc": "Un bouton, une fois par combat : pendant 3 questions, ni assaut ni mécanique. Titre « Cœur de glace ».",
+        "name": "Rune gravée",
+        "desc": "Un glyphe tracé en or reste gravé pour le combat suivant du donjon : son sort est prêt sans le retracer. Titre « Archimage des glyphes ».",
         "fx": {
-         "cometBtn": 1,
-         "title": ", Cœur de glace"
+         "glyphRune": 1,
+         "title": ", Archimage des glyphes"
         }
        }
       ]
      },
      {
       "id": "b",
-      "name": "Arcanes",
+      "name": "Temps",
       "talents": [
        {
         "id": "m_portal",

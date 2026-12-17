@@ -7,6 +7,7 @@ import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS,
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood } from './prof.js';
+import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -815,7 +816,7 @@ function featureHTML(c, b) {
     return h;
   }
   if (f === 'inn') return innExtraHTML(c, L) + `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
-  if (f === 'library') return libExtraHTML(c, L) + `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
+  if (f === 'library') return scribePanel(c) + libExtraHTML(c, L) + `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
   if (f === 'trophies') {
     const perk = (L >= 2 ? `<p class="small">📈 +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP grâce à tes ${bossKills(c)} boss de donjon vaincus (0,5 % chacun, 20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
     // rangés par lieu : un bloc par donjon (boss dans l'ordre, ceux pas encore vaincus en grisé), puis les élites
@@ -916,6 +917,7 @@ function wireFeature(c, b) {
     $('[data-showfr]', box).onclick = () => $('[data-fr]', box).classList.remove('hidden');
   };
   if (b.feature === 'library') {
+    $('[data-scribe]')?.addEventListener('click', () => scribeView(() => buildingView('library')));
     $('[data-grim]')?.addEventListener('click', () => openGrimoire(c));
     const words = [];
     D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => words.push([km, fr, u.code])); });
@@ -1266,12 +1268,13 @@ function scriptView() {
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
   ${D.tutorial ? `<div class="panel gold"><p style="font-style:italic;margin:0">${esc(fac(c, D.tutorial.zone))}</p></div>` : ''}
   <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
-  ${abcCard(c)}
+  ${abcCard(c)}${scribePanel(c)}
   <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
   $('[data-abc]').onclick = () => openAlphabet(c).then(scriptView);
+  $('[data-scribe]')?.addEventListener('click', () => scribeView(scriptView));
   scrollTo(0, 0);
   // chapitres terminés avant l'arrivée du tutoriel : on remet leurs récompenses
   (async () => { let any = false; for (const ch of CHAPTERS) any = (await grantTutorial(c, ch.id)) || any; if (any) scriptView(); })();
@@ -1294,7 +1297,7 @@ function chapterView(chId) {
   $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
   $('[data-dummy]')?.addEventListener('click', async () => {
     if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
-    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: (() => { const seen = new Set(); return shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).filter(it => { const k = String(it.say || it.a || it.big || it.q); return !seen.has(k) && seen.add(k); }).slice(0, 6); })(), onEnd: async res => {
+    runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: (() => { const seen = new Set(); return shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).filter(it => { if (it.t === 'wr') return false; const k = String(it.say || it.a || it.big || it.q); return !seen.has(k) && seen.add(k); }).slice(0, 6); })(), onEnd: async res => {
       const first = !c.tut?.dummy; c.tut = c.tut || {}; c.tut.dummy = 1;
       await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: first ? 12 : 2, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
       chapterView(chId);
@@ -1327,6 +1330,54 @@ function abcLetter(l) {
   const ci = consInfo(l);
   return { kind: 'c', k: l, tr: ci.tr, ser: ci.ser, say: [l], ci };
 }
+/* ============ Atelier du scribe : écrire les consonnes au doigt ============ */
+// Médailles gardées par lettre et par exercice (c.write.best['ក|memory'] = 1 bronze, 2 argent, 3 or)
+onMedal((t, mode, m) => { const c = me(); if (!c || !m) return; c.write = c.write || { best: {} }; const k = `${t}|${mode}`; if (m > (c.write.best[k] || 0)) { c.write.best[k] = m; saveLocal(); } });
+const SCRIBE_GOLD = 20;   // consonnes écrites en or de mémoire pour le titre « le Scribe »
+const scribeGold = c => Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length;
+const learnedCons = c => { const A = abcState(c); return A.cons.filter(A.got); };
+function scribePanel(c) {
+  const n = learnedCons(c).length, today = c.write?.day === new Date().toDateString();
+  return `<div class="panel"><div class="row" style="gap:10px">${icon('w_quill_scroll', { frame: false, size: 34 })}<div class="grow"><b>Atelier du scribe</b><div class="small muted">${n ? `Écris les ${n} consonne${n > 1 ? 's' : ''} apprise${n > 1 ? 's' : ''} au doigt · ${today ? 'glyphe du jour fait' : 'glyphe du jour à écrire'}` : 'Apprends tes premières consonnes pour t\'y exercer.'}</div></div><button class="btn small" data-scribe ${n ? '' : 'disabled'}>Ouvrir</button></div></div>`;
+}
+const medalIco = m => ['', '🥉', '🥈', '🥇'][m || 0];
+async function scribeView(back) {
+  const c = me(); setScene('study'); c.write = c.write || { best: {} };
+  const L = learnedCons(c), day = new Date().toDateString(), done = c.write.day === day;
+  // glyphe du jour : une consonne apprise, la même toute la journée
+  let h = 0; for (const ch of day + c.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const daily = L[h % Math.max(1, L.length)], gold = scribeGold(c), mageArc = c.cls === 'mage' && k_glyph(c);
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Retour</button>
+    <div class="row" style="gap:12px;margin-top:8px">${icon('w_quill_scroll', { size: 60 })}<div><h2 style="margin:0">Atelier du scribe</h2><div class="small muted">Écrire le khmer au doigt, comme à la main</div></div></div>
+    <div class="panel gold"><h3>Glyphe du jour</h3>${done ? `<p class="small">Fait aujourd'hui ${medalIco(c.write.dayM)} · reviens demain.</p>` : `<p class="small">Écris de mémoire la consonne du jour. Bronze ou mieux : de l'XP et des pièces ; en or, un parchemin en plus.</p><button class="btn block" data-daily>Écrire le glyphe du jour</button>`}</div>
+    <div class="panel"><h3>Tes consonnes</h3><p class="small muted">Touche une lettre pour l'écrire : repasser, recopier ou de mémoire. La médaille affichée est ta meilleure de mémoire.</p>
+      <div class="scribe-grid">${CONS_ROWS.flat().map(l => { const on = L.includes(l); return `<button ${on ? `data-sl="${l}"` : 'class="locked" disabled'}>${l}<i>${on ? medalIco(c.write.best[`${l}|memory`]) : ''}</i></button>`; }).join('')}</div>
+      <p class="small">Titre « le Scribe » : ${gold >= SCRIBE_GOLD ? 'obtenu' : `${gold} / ${SCRIBE_GOLD} consonnes en or de mémoire`}.</p></div>
+    ${mageArc ? `<div class="panel"><h3>${icon('sp_glyph', { frame: false, size: 22, color: '#b98cff' })} Entraînement aux glyphes</h3><p class="small muted">Les glyphes de ton Glyphe arcanique, sans enjeu : le modèle s'affiche 4 secondes, puis tu l'écris.</p><div class="row">${Object.entries(GLYPHS).map(([id, g]) => `<button class="btn ghost grow" data-gt="${id}">${icon(g.icon, { frame: false, size: 18, color: g.color })} ${g.name}</button>`).join('')}</div></div>` : ''}` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = back;
+  const tr = l => consInfo(l).tr;
+  $('[data-daily]')?.addEventListener('click', async () => {
+    const r = await writeOverlay({ mode: 'memory', target: daily, label: tr(daily), title: 'Glyphe du jour' });
+    if (r.skipped) return scribeView(back);
+    if (!r.m) { toast('Pas encore : réessaie quand tu veux.'); return scribeView(back); }
+    c.write.day = day; c.write.dayM = r.m;
+    const mats = r.m === 3 ? giveMats(c, { scroll: 1 }) : null, lv = levelOf(c.xp);
+    await results({ title: 'Glyphe du jour', stars: r.m, xp: Math.round(lv.need * .03 * [0, .5, .75, 1][r.m]), copper: 15 * r.m, msg: `${medalIco(r.m)} ${MEDALS[r.m]}.` + (mats ? tokMsg(0, mats) : '') });
+    scribeView(back);
+  });
+  $$('[data-sl]').forEach(b => b.onclick = async () => {
+    const l = b.dataset.sl, best = m => medalIco(c.write.best[`${l}|${m}`]);
+    const i = await modal(`<div class="center"><div class="wp-km" style="font-size:3.4rem">${l}</div><p>${esc(tr(l))}</p></div>`, [{ t: `Repasser ${best('trace')}` }, { t: `Recopier ${best('copy')}` }, { t: `De mémoire ${best('memory')}` }, { t: 'Fermer', c: 'ghost' }]);
+    const mode = ['trace', 'copy', 'memory'][i]; if (!mode) return;
+    await writeOverlay({ mode, target: l, label: tr(l), title: 'Atelier du scribe', skipLabel: 'Fermer' });
+    scribeView(back);
+  });
+  $$('[data-gt]').forEach(b => b.onclick = async () => { const g = GLYPHS[b.dataset.gt], [t, lab] = g.items[Math.floor(Math.random() * g.items.length)]; await writeOverlay({ mode: 'glyph', tier: b.dataset.gt, target: t, label: lab, title: `Glyphe de ${g.name}`, skipLabel: 'Fermer', resultNote: m => m >= 2 ? `✨ En combat : ${g.spell} (${m === 3 ? g.gold : g.silver}).` : 'En combat : Projectile mineur.' }); scribeView(back); });
+  scrollTo(0, 0);
+}
+const k_glyph = c => abilityOf(c).id === 'glyph';
+
 /* ============ Grimoire de grammaire ============ */
 const gramKey = g => `${g.unit}.${g.quest}.g-${g.id}`;
 const gramWhere = g => { const u = D.unitById[g.unit], q = u?.quests.find(x => x.id === g.quest); return `${u ? u.code : ''} · « ${q ? q.title : ''} »`; };
@@ -1665,6 +1716,7 @@ function runSession(cfg) {
     else if (fxOn('curse', 2)) abBtn = `<span class="small muted">💀 Pouvoir maudit</span>`;
     else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= (ab.cost || 100) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
     else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= (ab.cost || 60) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
+    else if (ab.id === 'glyph') { const g = R.glyph?.tier && GLYPHS[R.glyph.tier]; abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}><span class="spico" style="--sc:${g ? g.color : k.color}">${icon(g ? g.icon : 'g_minor', { frame: false, size: 20, color: '#fff8e8' })}</span> ${esc(g ? g.spell : R.glyph ? 'Projectile mineur' : ab.short)} <b class="chg">${R.charges}</b></button>`; }
     else if (ab.kind === 'charges') abBtn = `<button class="abil" data-ab ${R.charges > 0 ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)} <b class="chg">${R.charges}</b></button>`;
     else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? `${esc(ab.short || ab.name)} utilisée` : `${esc(ab.short || ab.name)} prête`}</span>`;
     if (R.tElim > 0) abBtn += `<button class="abil" data-telim title="${esc(talentName('elim'))}">🔍 ${R.tElim}</button>`;
@@ -1949,6 +2001,16 @@ function runSession(cfg) {
     else if (ab.id === 'flashheal' && R.charges > 0) { if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.'); R.charges--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (ab.heal || .35) * healK())); sfx('lvl'); floatText(`✨ ${ab.name}`); }
     else if (ab.id === 'eviscerate' && R.energy >= (ab.cost || 60)) { R.energy -= ab.cost || 60; R.bossHP = Math.max(0, R.bossHP - 3); sfx('hit'); floatText(`${ab.name} ! −3`); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } }
     else if (ab.id === 'layhands' && R.charges > 0) { R.charges--; R.shield = (+R.shield || 0) + (ab.shield || 1); if (ab.heal) R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * ab.heal)); floatText(`🛡️ ${ab.name}`); }
+    else if (ab.id === 'glyph' && R.charges > 0) {
+      // sort forgé par le glyphe du début de combat (Mage Arcanes) : Feu, Givre, Arcane, ou Projectile mineur
+      R.charges--; const g = R.glyph || {}, gold = g.m === 3, bits = [];
+      const dmg = !g.tier ? 1 : g.tier === 'frost' ? 2 : gold ? 3 : 2;
+      R.bossHP = Math.max(0, R.bossHP - dmg); bits.push(`−${dmg}`); sfx(g.tier === 'fire' ? 'fire' : g.tier === 'frost' ? 'frost' : 'hit');
+      if (g.tier === 'frost') { R.noAss = Math.max(R.noAss, assEv * (gold ? 2 : 1)); bits.push(gold ? 'gelé 2 cycles' : 'gelé'); }
+      if (g.tier === 'arcane' && R.api?.elim(1)) bits.push('une réponse effacée');
+      floatText(`${g.tier ? GLYPHS[g.tier].spell : 'Projectile mineur'} ! ${bits.join(' · ')}`);
+      if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
+    }
     else if (ab.id === 'polymorph' && R.charges > 0) { R.charges--; shieldUp(); floatText(`🐑 ${ab.name} !`); if (ab.noClock) R.q[R.i].frozen = true; R.q.push(R.q[R.i]); R.q.splice(R.i, 1); return show(); }
     else if (ab.id === 'spell') {
       // sort de spécialisation : dégâts, soins, étourdissement, élimination selon la fiche
@@ -2000,6 +2062,7 @@ function runSession(cfg) {
   function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || {}).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
+    if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; later(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
     ['invuln', 'mute', 'noAss', 'guard', 'demon', 'adren'].forEach(x => { if (R[x] > 0) R[x]--; });
     if (R.poisonT > 0 && --R.poisonT === 0 && R.bossHP > 1) { R.bossHP--; later(() => floatText('🧪 Poison mortel −1'), 450); }
     R.swp = R.swp.map(n => n - 1); if (R.swp.includes(0) && R.bossHP > 1) { R.bossHP--; later(() => floatText("🌑 Mot de l'ombre −1"), 500); } R.swp = R.swp.filter(n => n > 0);
@@ -2038,7 +2101,7 @@ function runSession(cfg) {
         else { const n = assaultDmg(cfg.tier), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`⚔️ Assaut${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
           if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
-          if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText('🧊 Armure de givre : le boss est gelé'), 600); } }
+          if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText(`🛡️ ${talentName('frostArmor')} : pas d'assaut au cycle suivant`), 600); } }
       }
     }
     if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); later(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
@@ -2240,7 +2303,24 @@ function runSession(cfg) {
     if (DF.corr) { DF.corr = 0; R.bossHP = Math.max(1, R.bossHP - 1); later(() => floatText('🦠 Corruption : le boss commence affaibli −1'), 600); }
     if (DF.well) { const g = Math.round(R.hpMax * DF.well); DF.well = 0; R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`✨ Puits de lumière +${g} PV`, 'heal'), 900); }
   }
-  if (combat && TL.totems) pickTotems().then(show); else show();
+  if (combat && k.ability.id === 'glyph') glyphStart().then(() => { if (!R.dead) show(); });
+  else if (combat && TL.totems) pickTotems().then(show); else show();
+  // Glyphe arcanique (Mage Arcanes) : tracer un glyphe au doigt forge le sort du combat. Facultatif, sans chrono.
+  async function glyphStart() {
+    R.charges = 1; R.glyph = { tier: null, m: 0 };
+    if (TL.glyphRune && dungeonRun && DF.rune) { R.glyph = { tier: DF.rune, m: 3 }; DF.rune = 0; saveLocal(); later(() => floatText(`🔮 Rune gravée : ${GLYPHS[R.glyph.tier].spell} prête`), 600); return; }
+    const ids = Object.keys(GLYPHS);
+    app.innerHTML = hud() + '<div id="ex"></div>';
+    const pick = await modal(`<h2>${icon('sp_glyph', { frame: false, size: 28, color: '#b98cff' })} Glyphe arcanique</h2><p>Trace un glyphe pour forger ton sort de combat. Le modèle s'affiche 4 secondes, puis tu l'écris de mémoire.</p>
+      <div class="list small">${ids.map(id => { const g = GLYPHS[id]; return `<div class="item"><span>${icon(g.icon, { frame: false, size: 22, color: g.color })} <b>${g.name}</b> · ${g.what} → <b>${g.spell}</b><br><span class="muted">Argent : ${g.silver}. Or : ${g.gold}.</span></span></div>`; }).join('')}</div>
+      <p class="small muted">En bronze, ou si tu passes : Projectile mineur (le boss perd 1 cran).</p>`, [...ids.map(id => ({ t: GLYPHS[id].name })), { t: 'Passer', c: 'ghost' }]);
+    const tier = ids[pick]; if (!tier) return;
+    const g = GLYPHS[tier], [target, label] = g.items[Math.floor(Math.random() * g.items.length)];
+    const res = await writeOverlay({ mode: 'glyph', tier, target, label, retry: false, skipLabel: 'Renoncer (Projectile mineur)',
+      title: `${icon(g.icon, { frame: false, size: 24, color: g.color })} Glyphe de ${g.name}`,
+      resultNote: m => m >= 2 ? `✨ <b>${g.spell}</b> forgée : ${m === 3 ? g.gold : g.silver}.` : 'Le glyphe se dissipe : <b>Projectile mineur</b> (le boss perd 1 cran).' });
+    if (!res.skipped && res.m >= 2) { R.glyph = { tier, m: res.m }; sfx('lvl'); if (res.m === 3 && TL.glyphRune && dungeonRun) { DF.rune = tier; saveLocal(); } }
+  }
   async function pickTotems() {
     const pw = 1 + (TL.totemK || 0), n = Math.min(2, TL.totems), T = [
       { id: 'force', name: 'Totem de Force', d: `+${5 * pw} % de critique` }, { id: 'stone', name: 'Totem de Peau de pierre', d: `−${6 * pw} % de dégâts subis` },

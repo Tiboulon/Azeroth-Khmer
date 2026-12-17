@@ -1,12 +1,13 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
 import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
+import { writePad } from './write.js';
 
 const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
   p: 'Relie les paires', o: 'Remets les mots dans l\'ordre', t: 'Écris en khmer', d: 'Dictée',
-  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe', r: 'Lis le document', f: 'Remplis la fiche', cv: 'Écoute la conversation'
+  s: 'Classe les mots', e: 'Trouve le mot fautif', sy: 'Assemble la syllabe', wr: 'Écris au doigt', r: 'Lis le document', f: 'Remplis la fiche', cv: 'Écoute la conversation'
 };
 
 // Affiche du texte khmer, avec sa translittération : celle de l'item si elle existe,
@@ -376,6 +377,11 @@ const renderers = {
     $('[data-undo]', el).onclick = () => { ans.pop(); draw(); };
     chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
   }
+};
+// Écriture au doigt : jamais notée dans la séance (ni erreur, ni étoile perdue), la médaille va à l'Atelier du scribe
+renderers.wr = (el, it, ctx, api, head) => {
+  el.innerHTML = `<div class="ex">${head}<div data-wpad></div></div>`;
+  writePad($('[data-wpad]', el), { mode: it.mode, target: it.target, label: it.label, say: it.target, onDone: () => ctx.done(true, { silent: true, skipped: true }) });
 };
 ['g', 'l', 'num', 'dlg', 'r'].forEach(k => renderers[k] = renderers.c);
 

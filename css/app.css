@@ -767,3 +767,28 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .potzone .stamp.win{color:#7fe08a;border-color:#7fe08a;box-shadow:0 0 18px #7fe08a66}.potzone .stamp.fail{color:#ff6a5a;border-color:#ff6a5a;box-shadow:0 0 18px #ff6a5a66}
 @keyframes stampin{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.4);opacity:0}}
 .inn .master{margin-bottom:12px}
+/* Écriture manuscrite (js/write.js) */
+@font-face{font-family:"Battambang";src:url(../fonts/battambang-khmer-400-normal.woff2) format("woff2");unicode-range:U+1780-17FF}
+.wp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wp-prompt{text-align:center;margin:4px 0 8px;color:var(--muted)}
+.wp-km{font:400 1.7rem "Battambang";color:var(--gold);vertical-align:-.15em}
+.wp-stage{display:flex;gap:8px;align-items:stretch;margin:6px 0}
+.wp-model{width:84px;flex:none;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:4px}
+.wp-model .km{font:400 3.4rem "Battambang";line-height:1.4}
+.wp-model small{font-size:.72rem;color:var(--muted)}.wp-model b{color:var(--gold);font-size:1.3rem}
+.wp-cv{display:block;flex:1;min-width:0;width:100%;aspect-ratio:1;border-radius:14px;background:#fbf4e6;touch-action:none;max-width:min(100%,62vh)}
+.wp-btns{display:flex;gap:8px;margin:8px 0}.wp-btns .btn{flex:1}
+.wp-res{margin:8px 0;padding:10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.wp-medal{font-size:1.3rem;font-weight:800}
+.wp-legend span{display:inline-block;margin-right:10px}.wp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.wp-dbg{font:.7rem ui-monospace,monospace;color:var(--muted);margin-top:6px}
+.wp-bg{position:fixed;inset:0;background:#000c;z-index:80;display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 10px) 12px calc(var(--safe-b) + 10px)}
+.wp-sheet{width:100%;max-width:460px;max-height:100%;overflow:auto}
+.wp-title{margin:0 0 4px;text-align:center;color:var(--gold)}
+.wp-tiers{display:grid;gap:8px;margin:10px 0}
+.wp-tier{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.wp-tier b{display:block}.wp-tier small{color:var(--muted)}
+.scribe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:8px 0}
+.scribe-grid button{padding:4px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:400 1.6rem "Battambang";line-height:1.5}
+.scribe-grid button i{display:block;font:normal .62rem system-ui;color:var(--gold);height:.9rem}
+.scribe-grid button.locked{opacity:.3}

@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.69.0 — L'écriture au doigt entre dans le jeu
+*17 décembre 2026*
+
+- Leçons de consonnes : après la carte de chaque nouvelle lettre, on la repasse au doigt. Facultatif (bouton « Passer »), jamais noté, aucune perte de PV.
+- Épreuves des chapitres de consonnes : 2 lettres à écrire de mémoire, facultatives elles aussi.
+- Atelier du scribe (Bibliothèque du Bastion et zone d'écriture) : glyphe du jour (une consonne de mémoire : XP et pièces, un parchemin en or), toutes tes consonnes à repasser, recopier ou écrire de mémoire, avec ta meilleure médaille.
+- Titre « le Scribe » : 20 consonnes écrites en or de mémoire.
+- Mage : la branche Givre devient Arcanes. Le Glyphe arcanique remplace la Métamorphose glaciale : au début de chaque combat, trace un glyphe (Feu : consonne, Givre : syllabe, Arcane : mot court) pour forger Boule de feu, Éclair de givre ou Projectiles des arcanes ; en bronze ou si tu passes, Projectile mineur.
+- Talents Arcanes : Lenteur, Bouclier de mana, Explosion des arcanes (mêmes effets qu'avant) ; spécialisation Glyphes : Recharge (le sort revient sous la moitié des PV du boss) et Rune gravée (un glyphe en or reste prêt pour le combat suivant du donjon, titre « Archimage des glyphes ») ; spécialisation Temps inchangée.
+- Atelier du scribe, pour le Mage : entraînement aux trois glyphes, sans enjeu.
+
 ## 0.68.9 — Glyphe éclair : fini les gribouillis
 *17 décembre 2026*
 
