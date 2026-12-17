@@ -2748,7 +2748,30 @@ function a2SetMode(c, id) {
 // Interface en khmer (js/kmui.js) ; « traduire » en mode assisté : l'unité en cours ne compte plus comme Hardcore
 function kmUI(c) {
   setKmTable(D.kmui);
-  setKmUI(c?.a2?.mode, () => { const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } });
+  const gloss = kmData(c);
+  setKmUI(c?.a2?.mode, () => { const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss);
+}
+// Données de la partie A2 : en Hardcore, chaque objet qui a un champ km prend ses textes khmers
+// (titres, histoires, questions, choix…) ; en Classique, il retrouve son français. Rend le lexique khmer → français.
+function kmSwap(o, on, gloss) {
+  if (!o?.km) return;
+  if (!o._fr) o._fr = Object.fromEntries(Object.keys(o.km).map(k => [k, o[k]]));
+  Object.assign(o, on ? o.km : o._fr);
+  if (on) for (const k in o.km) {
+    const a = o.km[k], b = o._fr[k];
+    if (typeof a === 'string' && typeof b === 'string') gloss[a] = b;
+    else if (a && typeof a === 'object' && !Array.isArray(a)) for (const f in a) if (typeof a[f] === 'string' && typeof b?.[f] === 'string') gloss[a[f]] = b[f];
+  }
+}
+function kmData(c) {
+  const on = c?.a2?.mode === 'assist' || c?.a2?.mode === 'hard', gloss = {};
+  D.units.filter(u => !isA1(u)).forEach(u => {
+    kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss);
+    u.quests.forEach(q => { kmSwap(q, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
+    new Set(Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => kmSwap(b, on, gloss)); });
+  });
+  (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
+  return gloss;
 }
 function a2Choice(from) {
   themeOff();

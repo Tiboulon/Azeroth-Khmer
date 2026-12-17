@@ -3,7 +3,7 @@
 // Hardcore assisté : le bouton « ប្រែ » (traduire) montre le français entre parenthèses ; Hardcore : aucune traduction.
 // Les textes sont dans data/kmui.json (une ligne par libellé, à faire relire par un natif).
 
-let UI = {}, mode = null, onTr = null, btn = null;
+let UI = {}, GLOSS = {}, mode = null, onTr = null, btn = null;
 // jamais dans le contenu des exercices : réponses, tuiles, documents, khmer déjà affiché, traductions
 const SKIP = '.opt, .tile, .doc, .km, .tr, .frg, .lexi, .kmtr, textarea, [data-trtxt]';
 
@@ -14,7 +14,10 @@ function apply(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.nodeValue.trim();
-    if (t && UI[t] && !n.parentElement?.closest(SKIP)) hits.push([n, t]);
+    if (!t || n.parentElement?.closest(SKIP)) continue;
+    if (UI[t]) hits.push([n, t]);
+    // texte du jeu déjà en khmer (quêtes, histoires, questions) : en assisté, son français à côté
+    else if (mode === 'assist' && GLOSS[t] && !n.nextSibling?.classList?.contains('frg')) { const s = document.createElement('span'); s.className = 'frg'; s.textContent = ` (${GLOSS[t]})`; n.after(s); }
   }
   hits.forEach(([n, t]) => {
     n.nodeValue = n.nodeValue.replace(t, UI[t]);
@@ -34,8 +37,9 @@ function trButton() {
 }
 
 // m : mode A2 du personnage (classic, assist, hard) ; cb : appelé quand le joueur fait traduire
-export function setKmUI(m, cb) {
-  onTr = cb;
+// gloss : khmer des données du jeu → français, pour le bouton « ប្រែ »
+export function setKmUI(m, cb, gloss) {
+  onTr = cb; GLOSS = gloss || {};
   const next = m === 'assist' || m === 'hard' ? m : null;
   if (next === mode) return;
   mode = next;

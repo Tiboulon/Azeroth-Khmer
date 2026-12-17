@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.72.0 — Quêtes, histoires et menus en khmer
+*17 décembre 2026*
+
+- Modes Hardcore : l'unité A2-01 passe entièrement en khmer : titres et histoires des quêtes, présentation de l'unité, élite, donjons et boss.
+- Les exercices aussi : les questions d'écoute et leurs réponses, les situations à exprimer (au lieu d'une phrase française à traduire), les mots à écrire (définis en khmer), les questions des phrases à remettre en ordre, les catégories à classer.
+- Les titres des 12 unités du A2 sont en khmer.
+- Menus : 47 libellés de plus en khmer (carte, unité, Héros, Sac, Bastion, Options, métiers).
+- Hardcore assisté : le bouton « ប្រែ » montre aussi le français des quêtes, des histoires et des questions.
+- En Classique, tout reste en français. Restent en français pour l'instant : les fiches de grammaire et les explications d'erreur.
+
 ## 0.71.0 — Les modes Hardcore parlent khmer
 *17 décembre 2026*
 

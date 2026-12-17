@@ -1,5 +1,5 @@
 {
- "_note": "Partie A2 : plan des 12 unités (document de conception, onglet « Programme A2 »). Une unité est jouable quand data/units/<id>.json existe.",
+ "_note": "Partie A2 : plan des 12 unités (document de conception, onglet « Programme A2 »). Une unité est jouable quand data/units/<id>.json existe. Champ km : textes khmers des modes Hardcore (remplacent les champs français du même nom).",
  "units": [
   {
    "id": "a2-01",
@@ -16,6 +16,9 @@
    "dungeon": {
     "A": "Temple d'Atal'Hakkar : les Galeries",
     "H": "Maraudon : les Grottes"
+   },
+   "km": {
+    "title": "ជីវិតថ្មី"
    }
   },
   {
@@ -33,6 +36,9 @@
    "dungeon": {
     "A": "Temple d'Atal'Hakkar : le Sanctuaire",
     "H": "Maraudon : les Chutes de Chant-de-terre"
+   },
+   "km": {
+    "title": "ខ្ញុំនៅចាំ"
    }
   },
   {
@@ -50,6 +56,9 @@
    "dungeon": {
     "A": "Profondeurs de Rochenoire : la Prison",
     "H": "Profondeurs de Rochenoire : la Prison"
+   },
+   "km": {
+    "title": "ដូចនៅផ្ទះ"
    }
   },
   {
@@ -67,6 +76,9 @@
    "dungeon": {
     "A": "Profondeurs de Rochenoire : la Cité impériale",
     "H": "Profondeurs de Rochenoire : la Cité impériale"
+   },
+   "km": {
+    "title": "ដូចគ្នា ខុសគ្នា"
    }
   },
   {
@@ -84,6 +96,9 @@
    "dungeon": {
     "A": "Hache-Tripes Est",
     "H": "Hache-Tripes Est"
+   },
+   "km": {
+    "title": "ទៅអនាគត!"
    }
   },
   {
@@ -101,6 +116,9 @@
    "dungeon": {
     "A": "Hache-Tripes Nord",
     "H": "Hache-Tripes Nord"
+   },
+   "km": {
+    "title": "នៅក្នុងផ្ទះបាយ"
    }
   },
   {
@@ -118,6 +136,9 @@
    "dungeon": {
     "A": "Hache-Tripes Ouest",
     "H": "Hache-Tripes Ouest"
+   },
+   "km": {
+    "title": "សុខភាពល្អ!"
    }
   },
   {
@@ -135,6 +156,9 @@
    "dungeon": {
     "A": "Pic Rochenoire inférieur",
     "H": "Pic Rochenoire inférieur"
+   },
+   "km": {
+    "title": "ក្នុងព័ត៌មាន"
    }
   },
   {
@@ -152,6 +176,9 @@
    "dungeon": {
     "A": "Pic Rochenoire supérieur",
     "H": "Pic Rochenoire supérieur"
+   },
+   "km": {
+    "title": "ទិញដោយគិត"
    }
   },
   {
@@ -169,6 +196,9 @@
    "dungeon": {
     "A": "Stratholme : le Bastion écarlate",
     "H": "Stratholme : le Bastion écarlate"
+   },
+   "km": {
+    "title": "ចង់ទៅកន្លែងផ្សេង?"
    }
   },
   {
@@ -186,6 +216,9 @@
    "dungeon": {
     "A": "Scholomance",
     "H": "Scholomance"
+   },
+   "km": {
+    "title": "ផ្លូវជីវិតល្អ"
    }
   },
   {
@@ -203,6 +236,9 @@
    "dungeon": {
     "A": "Stratholme : la Cité des morts",
     "H": "Stratholme : la Cité des morts"
+   },
+   "km": {
+    "title": "ស្រឡាញ់ធម្មជាតិ"
    }
   }
  ]
