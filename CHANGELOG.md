@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.70.0 — La partie A2 s'ouvre : le choix de Medivh
+*17 décembre 2026*
+
+- Après l'examen A1 (la Voile sanglante), Medivh propose trois modes pour toute la partie A2 : Classique, Hardcore assisté (+10 % d'XP et d'or) et Hardcore (+25 %). Le choix reste modifiable dans les Options.
+- Pour l'instant, le mode donne son bonus d'XP et de pièces ; le jeu en khmer (consignes, menus, bouton « traduire ») viendra ensuite.
+- Nouvelle zone sur la carte : Partie A2, niveaux 38 à 60, avec les 12 unités d'Édito A2. Seule l'unité A2-01 est jouable pour l'instant.
+- A2-01 « Nouvelles vies » (Marais des Chagrins pour l'Alliance, Désolace pour la Horde) : 5 quêtes pour raconter un changement de vie, dire depuis quand (តាំងពី … មក) et ce qu'on est devenu (បានក្លាយជា, ប្រែទៅជា), avec en rappel ce qui est déjà vu en A1 (durée + ហើយ, ចង់ក្លាយជា, លែង).
+- Élite : Jade (Alliance) ou un chaman magram (Horde). Donjons de fin d'unité : Temple d'Atal'Hakkar, les Galeries (Atal'alarion, Jammal'an le Prophète, Avatar d'Hakkar) pour l'Alliance ; Maraudon, les Grottes (Seigneur Vylelangue, Tranchefouet, Noxxion) pour la Horde.
+- Plafond de niveau en A2 : on ne dépasse pas le niveau indicatif maximum de l'unité en cours + 1 ; l'XP en trop devient de l'or (2 pc par point d'XP).
+
 ## 0.69.0 — L'écriture au doigt entre dans le jeu
 *17 décembre 2026*
 

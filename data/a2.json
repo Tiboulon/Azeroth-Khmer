@@ -1,0 +1,209 @@
+{
+ "_note": "Partie A2 : plan des 12 unités (document de conception, onglet « Programme A2 »). Une unité est jouable quand data/units/<id>.json existe.",
+ "units": [
+  {
+   "id": "a2-01",
+   "code": "A2-01",
+   "levels": [
+    38,
+    40
+   ],
+   "title": "Nouvelles vies",
+   "zone": {
+    "A": "Marais des Chagrins",
+    "H": "Désolace"
+   },
+   "dungeon": {
+    "A": "Temple d'Atal'Hakkar : les Galeries",
+    "H": "Maraudon : les Grottes"
+   }
+  },
+  {
+   "id": "a2-02",
+   "code": "A2-02",
+   "levels": [
+    40,
+    42
+   ],
+   "title": "Je me souviens",
+   "zone": {
+    "A": "Marais des Chagrins",
+    "H": "Désolace"
+   },
+   "dungeon": {
+    "A": "Temple d'Atal'Hakkar : le Sanctuaire",
+    "H": "Maraudon : les Chutes de Chant-de-terre"
+   }
+  },
+  {
+   "id": "a2-03",
+   "code": "A2-03",
+   "levels": [
+    42,
+    44
+   ],
+   "title": "Comme à la maison",
+   "zone": {
+    "A": "Gorge des Vents brûlants",
+    "H": "Gorge des Vents brûlants"
+   },
+   "dungeon": {
+    "A": "Profondeurs de Rochenoire : la Prison",
+    "H": "Profondeurs de Rochenoire : la Prison"
+   }
+  },
+  {
+   "id": "a2-04",
+   "code": "A2-04",
+   "levels": [
+    44,
+    46
+   ],
+   "title": "Tous pareils, tous différents",
+   "zone": {
+    "A": "Gorge des Vents brûlants",
+    "H": "Gorge des Vents brûlants"
+   },
+   "dungeon": {
+    "A": "Profondeurs de Rochenoire : la Cité impériale",
+    "H": "Profondeurs de Rochenoire : la Cité impériale"
+   }
+  },
+  {
+   "id": "a2-05",
+   "code": "A2-05",
+   "levels": [
+    46,
+    47
+   ],
+   "title": "En route vers le futur !",
+   "zone": {
+    "A": "Tanaris, Gadgetzan",
+    "H": "Tanaris, Gadgetzan"
+   },
+   "dungeon": {
+    "A": "Hache-Tripes Est",
+    "H": "Hache-Tripes Est"
+   }
+  },
+  {
+   "id": "a2-06",
+   "code": "A2-06",
+   "levels": [
+    47,
+    49
+   ],
+   "title": "En cuisine",
+   "zone": {
+    "A": "Féralas",
+    "H": "Féralas"
+   },
+   "dungeon": {
+    "A": "Hache-Tripes Nord",
+    "H": "Hache-Tripes Nord"
+   }
+  },
+  {
+   "id": "a2-07",
+   "code": "A2-07",
+   "levels": [
+    49,
+    51
+   ],
+   "title": "À votre santé !",
+   "zone": {
+    "A": "Gangrebois",
+    "H": "Gangrebois"
+   },
+   "dungeon": {
+    "A": "Hache-Tripes Ouest",
+    "H": "Hache-Tripes Ouest"
+   }
+  },
+  {
+   "id": "a2-08",
+   "code": "A2-08",
+   "levels": [
+    51,
+    53
+   ],
+   "title": "Dans les médias",
+   "zone": {
+    "A": "Steppes ardentes",
+    "H": "Steppes ardentes"
+   },
+   "dungeon": {
+    "A": "Pic Rochenoire inférieur",
+    "H": "Pic Rochenoire inférieur"
+   }
+  },
+  {
+   "id": "a2-09",
+   "code": "A2-09",
+   "levels": [
+    53,
+    55
+   ],
+   "title": "Consommer responsable",
+   "zone": {
+    "A": "Steppes ardentes",
+    "H": "Steppes ardentes"
+   },
+   "dungeon": {
+    "A": "Pic Rochenoire supérieur",
+    "H": "Pic Rochenoire supérieur"
+   }
+  },
+  {
+   "id": "a2-10",
+   "code": "A2-10",
+   "levels": [
+    55,
+    57
+   ],
+   "title": "Envie d'ailleurs ?",
+   "zone": {
+    "A": "Maleterres de l'Est",
+    "H": "Maleterres de l'Est"
+   },
+   "dungeon": {
+    "A": "Stratholme : le Bastion écarlate",
+    "H": "Stratholme : le Bastion écarlate"
+   }
+  },
+  {
+   "id": "a2-11",
+   "code": "A2-11",
+   "levels": [
+    57,
+    59
+   ],
+   "title": "De jolis parcours",
+   "zone": {
+    "A": "Maleterres de l'Ouest",
+    "H": "Maleterres de l'Ouest"
+   },
+   "dungeon": {
+    "A": "Scholomance",
+    "H": "Scholomance"
+   }
+  },
+  {
+   "id": "a2-12",
+   "code": "A2-12",
+   "levels": [
+    59,
+    60
+   ],
+   "title": "Soif de nature",
+   "zone": {
+    "A": "Maleterres de l'Est, Silithus",
+    "H": "Maleterres de l'Est, Silithus"
+   },
+   "dungeon": {
+    "A": "Stratholme : la Cité des morts",
+    "H": "Stratholme : la Cité des morts"
+   }
+  }
+ ]
+}

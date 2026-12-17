@@ -1394,5 +1394,178 @@
     "f": true
    }
   ]
+ },
+ "mara1": {
+  "name": "Maraudon : les Grottes",
+  "where": "Désolace",
+  "faction": "H",
+  "story": "Sous Désolace, les grottes de Maraudon sont souillées par la corruption de la princesse Theradras. Les deux premières ailes mènent à Noxxion. Pour les traverser, il faudra tout savoir de l'unité « Nouvelles vies ».",
+  "bosses": [
+   {
+    "id": "vyletongue",
+    "name": "Seigneur Vylelangue",
+    "skill": "Lexique",
+    "story": "Le satyre se faufile d'une ombre à l'autre. Chaque mot oublié lui rend des forces.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "frenzy",
+     "name": "Frénésie du satyre",
+     "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+     "step": 10
+    },
+    "loot": [
+     "mara1_vyle_0",
+     "mara1_vyle_1",
+     "mara1_vyle_2"
+    ]
+   },
+   {
+    "id": "razorlash",
+    "name": "Tranchefouet",
+    "skill": "Compréhension orale",
+    "story": "La bête des grottes fouette l'air de ses épines. Écoute bien : elle frappe quand tu hésites.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "ice",
+     "name": "Épines paralysantes",
+     "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer.",
+     "taps": 4
+    },
+    "loot": [
+     "mara1_razor_0",
+     "mara1_razor_1",
+     "mara1_razor_2"
+    ]
+   },
+   {
+    "id": "noxxion",
+    "name": "Noxxion",
+    "skill": "Bilan de l'unité",
+    "story": "L'élémentaire de vase pourrit le cœur des grottes. Chaque faux pas fait naître un de ses rejetons.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "f": true,
+    "mechanic": {
+     "id": "nova",
+     "name": "Rejetons de Noxxion",
+     "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton.",
+     "seconds": 15,
+     "awaken": 2
+    },
+    "loot": [
+     "mara1_nox_0",
+     "mara1_nox_1",
+     "mara1_nox_2"
+    ]
+   }
+  ]
+ },
+ "st1": {
+  "name": "Temple d'Atal'Hakkar : les Galeries",
+  "where": "Marais des Chagrins",
+  "faction": "A",
+  "story": "Le temple englouti d'Atal'Hakkar s'enfonce sous le marais. Dans ses galeries, les Atal'ai préparent la venue de leur dieu du sang. Pour atteindre l'Avatar d'Hakkar, il faudra tout savoir de l'unité « Nouvelles vies ».",
+  "bosses": [
+   {
+    "id": "atalalarion",
+    "name": "Atal'alarion",
+    "skill": "Lexique",
+    "story": "Le gardien de pierre se lève au centre de la grande salle. Chaque hésitation le charge d'énergie.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "static",
+     "name": "Frappe tellurique",
+     "desc": "Chaque erreur charge Atal'alarion. À la 3e charge, il frappe le sol : cette erreur te coûte 20 PV de plus, puis les charges retombent. Trois bonnes réponses d'affilée les dissipent.",
+     "max": 3,
+     "dmg": 20,
+     "clear": 3
+    },
+    "loot": [
+     "st1_atal_0",
+     "st1_atal_1",
+     "st1_atal_2"
+    ]
+   },
+   {
+    "id": "jammalan",
+    "name": "Jammal'an le Prophète",
+    "skill": "Compréhension orale",
+    "story": "Le prophète des Atal'ai murmure ses malédictions. Écoute vite : ses mots effacent les tiens.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "prefer": [
+     "l",
+     "dlg",
+     "d"
+    ],
+    "mechanic": {
+     "id": "sands",
+     "name": "Malédiction du prophète",
+     "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+     "after": 7,
+     "step": 2
+    },
+    "loot": [
+     "st1_jamm_0",
+     "st1_jamm_1",
+     "st1_jamm_2"
+    ]
+   },
+   {
+    "id": "avatar",
+    "name": "Avatar d'Hakkar",
+    "skill": "Bilan de l'unité",
+    "story": "Le sang des Atal'ai a donné un corps à l'ombre d'Hakkar. Il faut le renvoyer avant qu'il ne s'éveille tout à fait.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "f": true,
+    "mechanic": {
+     "id": "nova",
+     "name": "Sang corrompu",
+     "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie.",
+     "seconds": 15,
+     "half": 10
+    },
+    "loot": [
+     "st1_avatar_0",
+     "st1_avatar_1",
+     "st1_avatar_2"
+    ]
+   }
+  ]
  }
 }

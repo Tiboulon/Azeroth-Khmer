@@ -2462,5 +2462,176 @@
    "sta": 12,
    "spi": 6
   }
+ },
+ "mara1_vyle_0": {
+  "name": "Spallières de Vylelangue",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "agi": 10,
+   "sta": 8
+  }
+ },
+ "mara1_vyle_1": {
+  "name": "Bottes du satyre",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "str": 10,
+   "sta": 8
+  }
+ },
+ "mara1_vyle_2": {
+  "name": "Gants de l'ombre-satyre",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 10,
+   "spi": 8
+  }
+ },
+ "mara1_razor_0": {
+  "name": "Jambières de Tranchefouet",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "sta": 9
+  }
+ },
+ "mara1_razor_1": {
+  "name": "Ceinture épineuse",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "mara1_razor_2": {
+  "name": "Brassards des grottes",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "spi": 9
+  }
+ },
+ "mara1_nox_0": {
+  "name": "Tunique de Noxxion",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 13,
+   "sta": 11
+  }
+ },
+ "mara1_nox_1": {
+  "name": "Heaume de vase durcie",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 11
+  }
+ },
+ "mara1_nox_2": {
+  "name": "Cape des grottes souillées",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 11
+  }
+ },
+ "st1_atal_0": {
+  "name": "Spallières d'Atal'alarion",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "agi": 10,
+   "sta": 8
+  }
+ },
+ "st1_atal_1": {
+  "name": "Bottes de la pierre engloutie",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "str": 10,
+   "sta": 8
+  }
+ },
+ "st1_atal_2": {
+  "name": "Gants du gardien",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 10,
+   "spi": 8
+  }
+ },
+ "st1_jamm_0": {
+  "name": "Jambières du prophète",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "sta": 9
+  }
+ },
+ "st1_jamm_1": {
+  "name": "Ceinture atal'ai",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "st1_jamm_2": {
+  "name": "Brassards de Jammal'an",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "spi": 9
+  }
+ },
+ "st1_avatar_0": {
+  "name": "Robe de l'Avatar",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 13,
+   "sta": 11
+  }
+ },
+ "st1_avatar_1": {
+  "name": "Masque du dieu du sang",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 11
+  }
+ },
+ "st1_avatar_2": {
+  "name": "Cape d'Hakkar",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 11
+  }
+ },
+ "elite_a2_01": {
+  "name": "Anneau du nouveau départ",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 8,
+   "spi": 8
+  }
  }
 }

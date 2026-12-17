@@ -57,7 +57,7 @@ async def dismiss(pg, n=12):
 
 GOD = """async ([spec, fork, upto]) => {
   const G = await import('./js/game.js'), S = await import('./js/script.js'), D = G.D, c = G.me();
-  const units = upto ? D.units.slice(0, D.units.findIndex(u => u.id === upto) + 1) : D.units;
+  const units = upto ? D.units.slice(0, D.units.findIndex(u => u.id === upto) + 1) : D.units.filter(u => u.id.startsWith('a1'));
   units.forEach(u => {
     u.quests.forEach(q => c.stars[`${u.id}.${q.id}`] = 3);
     c.kills[`${u.id}.elite`] = 1;

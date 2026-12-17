@@ -2,20 +2,20 @@
 import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
-export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10'];
+export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01'];
 
 export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
-    opt('data/wow/professions.json', null),
+    opt('data/wow/professions.json', null), opt('data/a2.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2 });
   units.forEach(u => D.unitById[u.id] = u);
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
   units.forEach(u => u.quests.forEach(q => {
@@ -117,17 +117,31 @@ export const starMult = st => [0, .7, .85, 1][st] || 0;
 
 // Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
 export function xpGain(c, n) {
-  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * talentFx(c).xp), base = n + int + trophy + tal;
+  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * talentFx(c).xp), mode = Math.round(n * a2Bonus(c)), base = n + int + trophy + tal + mode;
   // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP tant qu'il en reste
   const rest = Math.min(base, Math.round(c.rested || 0));
-  return { n, int, trophy, tal, rest, total: base + rest };
+  return { n, int, trophy, tal, mode, rest, total: base + rest };
 }
 export function addXP(c, n) {
   const before = levelOf(c.xp).level, g = xpGain(c, n);
-  c.xp += g.total; if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
+  // Partie A2 : plafond au niveau indicatif maximum de l'unité en cours + 1, l'XP en trop devient de l'or
+  let add = g.total; c.capCp = 0;
+  const cap = a2Cap(c);
+  if (cap) { const room = Math.max(0, xpAt(cap + 1) - 1 - c.xp); if (add > room) { c.capCp = (add - room) * CAP_CP; c.copper += c.capCp; c.a2.capCp = (c.a2.capCp || 0) + c.capCp; add = room; } }
+  c.xp += add; if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
   const after = levelOf(c.xp).level;
   return after > before ? after : 0;
 }
+
+/* ---------- Partie A2 : modes et plafond de niveau ---------- */
+export const isA1 = u => u.id.startsWith('a1');
+export const A2_RANK = { classic: 0, assist: 1, hard: 2 };
+export const a2Bonus = c => ({ assist: .10, hard: .25 })[c?.a2?.mode] || 0;     // Hardcore assisté +10 %, Hardcore +25 % (XP et pièces)
+export const CAP_CP = 2;                                                           // 1 XP au-delà du plafond = 2 pc
+export const xpAt = L => { let t = 0; for (let i = 1; i < L; i++) t += xpToNext(i); return t; };
+// unité A2 en cours : la première du plan qui n'est pas terminée (une unité pas encore écrite compte comme en cours)
+export const a2Cur = c => (D.a2?.units || []).find(p => !(D.unitById[p.id] && unitDone(c, D.unitById[p.id]))) || null;
+export function a2Cap(c) { if (!c?.a2?.mode) return 0; const p = a2Cur(c); return p ? Math.min(MAX_LEVEL, p.levels[1] + 1) : 0; }
 
 /* ---------- Monnaie ---------- */
 export function money(cp) {
@@ -242,6 +256,7 @@ export function unitDone(c, u) {
 }
 export function unitUnlocked(c, idx) {
   if (idx === 0) return true;
+  if (!isA1(D.units[idx]) && isA1(D.units[idx - 1])) return !!c.a2?.mode;   // A2 : ouvert par le choix du mode, après l'examen A1
   return unitDone(c, D.units[idx - 1]);
 }
 export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;
@@ -364,7 +379,7 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
 export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => bLevel(c, 'hall') >= 2 ? 1.1 : 1;                                       // Hôtel niv. 2 : +10 % de pièces
+export const copperMult = c => (bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
 // Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP

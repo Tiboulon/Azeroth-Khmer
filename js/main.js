@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -22,7 +22,7 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
+const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -293,8 +293,17 @@ document.addEventListener('click', e => { if (e.target.closest('[data-tok]') && 
 /* ---- Carte ---- */
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
+  const st = unitStep(c, isA1); if (st !== undefined) return st;
+  if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'Examen final A1 · la Voile sanglante' };
+  if (!c.exam?.a1?.passed && !c.a2?.mode) return null;
+  if (!c.a2?.mode) return { kind: 'a2', label: 'Partie A2 · le choix de Medivh' };
+  return unitStep(c, u => !isA1(u)) || null;
+}
+// prochaine étape parmi les unités choisies ; undefined si elles sont toutes terminées
+function unitStep(c, keep) {
   for (let i = 0; i < D.units.length; i++) {
     const u = D.units[i];
+    if (!keep(u)) continue;
     if (!unitUnlocked(c, i)) return null;
     if (unitDone(c, u)) continue;
     const q = u.quests.find(q => !questDone(c, u, q));
@@ -303,8 +312,7 @@ function nextStep(c) {
     const did = dungeonOf(c, u), d = D.dungeons[did], bs = d.bosses.find(x => !bossDone(c, did, x));
     return { u, kind: 'dung', label: `Donjon · ${d.name}${bs ? ` · ${bs.name}` : ''}` };
   }
-  if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'Examen final A1 · la Voile sanglante' };
-  return null;
+  return undefined;
 }
 function mapView(c) {
   const errs = Object.keys(c.errors).length;
@@ -325,18 +333,20 @@ function mapView(c) {
     return `<button class="card ${open ? '' : 'locked'} ${done ? 'udone' : ''}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
   };
   // les unités terminées se replient en une ligne
-  const doneIdx = D.units.map((u, i) => unitDone(c, u) ? i : -1).filter(i => i >= 0);
+  const doneIdx = D.units.map((u, i) => isA1(u) && unitDone(c, u) ? i : -1).filter(i => i >= 0);
   h += `<div class="list" style="margin-top:10px">`;
   if (doneIdx.length) {
     const first = D.units[doneIdx[0]].code, last = D.units[doneIdx[doneIdx.length - 1]].code;
     h += `<button class="card folded" data-fold><div class="ico">${ico('done', { color: '#7fd17f' })}</div><div class="grow"><b>${doneIdx.length > 1 ? `${first} à ${last} terminées` : `${first} terminée`}</b><div class="small muted">${showDone ? 'Touche pour replier' : 'Touche pour rejouer une unité'}</div></div><span class="go">${showDone ? '⌃' : '⌄'}</span></button>`;
     if (showDone) h += doneIdx.map(i => unitCard(D.units[i], i)).join('');
   }
-  D.units.forEach((u, i) => { if (!doneIdx.includes(i)) h += unitCard(u, i); });
+  D.units.forEach((u, i) => { if (isA1(u) && !doneIdx.includes(i)) h += unitCard(u, i); });
   if (D.exam) {
     const X = c.exam?.a1, open = examOpen(c);
     h += `<button class="card ${open ? 'examcard' : 'locked'}" data-exam ${open ? '' : 'disabled'}><div class="ico">${open ? ico('pirateflag', { color: RAID.c, bg: RAID.bg }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">Examen final A1 · la Voile sanglante</b><div class="small muted">${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}</div></div></button>`;
   }
+  const a2ok = !!c.exam?.a1?.passed || !!c.a2?.mode, M = A2_MODES.find(m => m.id === c.a2?.mode);
+  h += `<button class="card ${a2ok ? '' : 'locked'}" data-a2 ${a2ok ? '' : 'disabled'}><div class="ico">${a2ok ? ico('quest', { color: '#7fc8ff', bg: '#10243a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">Partie A2 · niveaux 38 à 60</b><div class="small muted">${!a2ok ? 'Réussis l\'examen A1 pour l\'ouvrir' : M ? `12 unités · mode ${esc(M.name)}` : 'Medivh t\'attend : choisis ton mode'}</div></div></button>`;
   h += '</div>';
   return h;
 }
@@ -345,9 +355,10 @@ wire.map = c => {
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $('[data-review]')?.addEventListener('click', review);
   $('[data-exam]')?.addEventListener('click', examView);
+  $('[data-a2]')?.addEventListener('click', a2View);
   $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; const y = scrollY; hub(); scrollTo(0, y); });
-  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
+  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') a2View(); else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
   fitTitles();
 };
@@ -524,6 +535,7 @@ function optView(c) {
   ${c.opts.translit ? `<div class="switch"><div><b>Translittération douce</b><div class="small muted">La prononciation est floutée : touche-la pour la voir. Lis d'abord, vérifie ensuite.</div></div><button class="btn small ${c.opts.trSoft ? '' : 'ghost'}" data-trsoft>${c.opts.trSoft ? 'Activée' : 'Désactivée'}</button></div>` : ''}
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
   ${sndPanel(c)}
+  ${c.a2?.mode || c.exam?.a1?.passed ? `<div class="panel"><div class="switch"><div><b>Mode de la partie A2</b><div class="small muted">${esc(A2_MODES.find(m => m.id === c.a2?.mode)?.name || 'pas encore choisi')}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div></div>` : ''}
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
   <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
@@ -556,6 +568,7 @@ wire.opt = c => {
   };
   $('[data-sw]').onclick = select;
   $('[data-studio]').onclick = studioView;
+  $('[data-a2mode]')?.addEventListener('click', () => a2Choice('opts'));
   $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
 };
 
@@ -1180,7 +1193,7 @@ function unitView(id) {
     <h3>Élite</h3><button class="card th ${qAll ? '' : 'locked'}" style="--cc:${te.c || '#e05b4b'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: te.c || '#e05b4b', bg: te.bg || '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
     ${dung ? `<h3>Donjon</h3><button class="card th ${eDone ? '' : 'locked'}" style="--cc:${td.c || 'var(--gold)'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { color: td.c, bg: td.bg || '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $('[data-back]').onclick = () => { if (!isA1(u)) return a2View(); tab = 'map'; hub(); };
   $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
   $('[data-lex]').onclick = () => {
     const box = $('[data-lexbox]'); box.classList.toggle('hidden'); study(!box.classList.contains('hidden'));
@@ -2340,7 +2353,7 @@ function runSession(cfg) {
 // Une tentative par jour, la meilleure note est gardée. Pas de mort : à chaque 3e erreur dans une épreuve,
 // le boss lance sa capacité (−1 point, et la question suivante devient plus dure).
 const examOf = c => { c.exam = c.exam || {}; return c.exam.a1 = c.exam.a1 || { best: null, bestRooms: null, date: null, tries: 0, passed: false, tiers: [] }; };
-const examOpen = c => !!D.exam && D.units.every(u => unitDone(c, u));
+const examOpen = c => !!D.exam && D.units.filter(isA1).every(u => unitDone(c, u));
 const half = x => Math.round(x * 2) / 2;
 const fmtPts = x => String(half(x)).replace('.', ',');
 const RAID = { c: '#e05b4b', bg: '#3a1410', fx: 'mist' };
@@ -2607,8 +2620,9 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * copperMult(c));                          // Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
-  const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.tal && `+${g.tal} talents`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
+  const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.tal && `+${g.tal} talents`, g.mode && `+${g.mode} mode A2`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
+  if (c.capCp) { msg += `${msg ? '<br>' : ''}Plafond du niveau ${a2Cap(c)} : l'XP en trop devient ${money(c.capCp)}.`; c.capCp = 0; }
   if (lvUp) grantFree(c);
   // pour chaque objet : ce qu'il donne, et s'il a remplacé l'objet porté (équipé d'office quand il est meilleur)
   const lootInfo = loot.map(k => { const it = item(k), prev = it ? c.eq[it.slot] : null; giveItem(c, k); return { k, prev: prev !== k ? prev : null, on: it && c.eq[it.slot] === k }; });
@@ -2708,3 +2722,68 @@ async function finishReview(res) {
 }
 
 boot();
+
+/* ============ Partie A2 : choix du mode et zone des 12 unités ============ */
+// Document de conception, onglet « Programme A2 ». Version minimale : le mode est retenu et donne son bonus,
+// la langue de l'interface ne change pas encore.
+const A2_MODES = [
+  { id: 'classic', name: 'Classique', km: 'ធម្មតា', desc: 'Comme en A1 : consignes, menus et explications en français.', bonus: 'Aucun bonus.', c: '#c9b48a' },
+  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Le jeu te parle khmer ; un bouton « traduire » montre le français de chaque consigne et de chaque réplique.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
+  { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Presque tout en khmer, sans traduction ni translittération. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
+];
+const a2Started = (c, id) => { const u = D.unitById[id]; return !!u && u.quests.some(q => questDone(c, u, q)); };
+// sceau du mode d'une unité : le mode le plus bas joué pendant l'unité
+function a2Seal(c) {
+  const p = a2Cur(c), r = A2_RANK[c.a2.mode]; c.a2.seal = c.a2.seal || {};
+  if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? r, r);
+}
+function a2SetMode(c, id) {
+  c.a2 = c.a2 || {}; c.a2.seal = c.a2.seal || {};
+  const p = a2Cur(c), r = A2_RANK[id];
+  if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? A2_RANK[c.a2.mode ?? id], r);
+  c.a2.mode = id; c.a2.since = c.a2.since || today(); saveLocal();
+}
+function a2Choice(from) {
+  themeOff();
+  const c = me(), cur = c.a2?.mode;
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${from === 'opts' ? 'Options' : 'Carte'}</button>
+    <h2>Le choix de Medivh</h2>
+    <div class="panel"><p>Medivh referme le journal de bord de la Voile sanglante. « Tu lis, tu écoutes, tu réponds : le khmer n'est plus une langue étrangère pour toi. Pour la suite du voyage, comment veux-tu que je te parle ? »</p>
+    <p>${kmHTML('ឥឡូវ អ្នកចង់រៀនបែបណា?')}</p><p class="small muted">« Maintenant, comment veux-tu apprendre ? »</p></div>
+    <div class="list">${A2_MODES.map(m => `<button class="card ${cur === m.id ? 'udone' : ''}" data-mode="${m.id}"><div class="ico">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}</div><div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
+    <p class="small muted">Modifiable à tout moment dans les Options. Monter d'un mode : effet immédiat. Descendre : l'unité en cours compte dans le mode le plus bas. Les récompenses déjà gagnées restent.</p>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; hub(); };
+  $$('[data-mode]').forEach(b => b.onclick = () => {
+    const id = b.dataset.mode, M = A2_MODES.find(m => m.id === id);
+    if (cur !== id) { a2SetMode(c, id); sfx('loot'); toast(`Mode ${M.name} choisi.`); }
+    a2View();
+  });
+  scrollTo(0, 0);
+}
+function a2View() {
+  themeOff();
+  const c = me(); if (!c.a2?.mode) return a2Choice();
+  a2Seal(c); saveLocal();
+  const M = A2_MODES.find(m => m.id === c.a2.mode), cur = a2Cur(c), cap = a2Cap(c), lv = levelOf(c.xp).level;
+  const seal = id => { const r = c.a2.seal?.[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="small" style="color:${m.c}" title="Mode de l'unité">◆ ${esc(m.name)}</span>`; };
+  const card = p => {
+    const u = D.unitById[p.id], idx = u ? D.units.indexOf(u) : -1, open = u && unitUnlocked(c, idx), done = u && unitDone(c, u);
+    const qd = u ? u.quests.filter(q => questDone(c, u, q)).length : 0;
+    const sub = u ? `${qd}/${u.quests.length} quêtes · ${esc(fac(c, p.dungeon))}` : `Bientôt · ${esc(fac(c, p.dungeon))}`;
+    return `<button class="card ${open ? '' : 'locked'} ${done ? 'udone' : ''}" ${open ? `data-unit="${p.id}"` : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(p.code)} · ${esc(p.title)}</b><div class="small muted">${esc(fac(c, p.zone))} · niv. ${p.levels[0]}–${p.levels[1]}</div><div class="small muted">${sub} ${seal(p.id)}</div></div></button>`;
+  };
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
+    <h2>Partie A2 · niveaux 38 à 60</h2>
+    <div class="panel"><div class="switch"><div><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<div class="small muted">${esc(M.bonus)}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div>
+    ${cap ? `<p class="small" style="margin-top:8px">Plafond : niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée${lv >= cap ? ' (atteint)' : ''}. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>` : ''}</div>
+    <div class="list">${(D.a2?.units || []).map(card).join('')}</div>
+    <p class="small muted center">Puis 5 raids de niveau 60 avant la Nouvelle Partie+.</p>` + tabsHTML();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  $('[data-a2mode]').onclick = () => a2Choice();
+  $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+  fitTitles(); scrollTo(0, 0);
+}
+// accès direct pour les tests : window.__azkA2()
+window.__azkA2 = () => a2View();
