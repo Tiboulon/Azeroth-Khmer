@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.73.0 — Grammaire du A2 en khmer simple
+*17 décembre 2026*
+
+- Modes Hardcore : les fiches de grammaire de A2-01 (តាំងពី … មក ; បានក្លាយជា, ប្រែទៅជា) sont réécrites en khmer simple : règle, formules, piège et astuce, avec le rappel de ce qui est déjà vu en A1.
+- Le rappel de grammaire qui s'affiche après une erreur suit le même mode.
+- Hardcore assisté : « ប្រែ » montre la fiche en français et la traduction des exemples. Hardcore : exemples sans traduction.
+- Les fiches du A1 restent en français.
+
 ## 0.72.0 — Quêtes, histoires et menus en khmer
 *17 décembre 2026*
 

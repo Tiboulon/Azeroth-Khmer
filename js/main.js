@@ -2771,6 +2771,7 @@ function kmData(c) {
     new Set(Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => kmSwap(b, on, gloss)); });
   });
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
+  gramPts().filter(p => !p.unit.startsWith('a1')).forEach(p => kmSwap(p, on, gloss));   // fiches de grammaire du A2 en khmer simple
   return gloss;
 }
 function a2Choice(from) {
