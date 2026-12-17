@@ -792,3 +792,9 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .scribe-grid button{padding:4px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:400 1.6rem "Battambang";line-height:1.5}
 .scribe-grid button i{display:block;font:normal .62rem system-ui;color:var(--gold);height:.9rem}
 .scribe-grid button.locked{opacity:.3}
+/* Interface en khmer (modes Hardcore de la partie A2, js/kmui.js) */
+.frg{display:none;font-size:.75em;opacity:.75;text-transform:none;letter-spacing:0}
+body.showfr .frg{display:inline}
+body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .trfr{display:none!important}
+.kmtr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:60;border:1px solid var(--gold);background:#1d1a26;color:var(--gold);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.kmtr.on{background:var(--gold);color:#1a1206}

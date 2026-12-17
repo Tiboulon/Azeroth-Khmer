@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.71.0 — Les modes Hardcore parlent khmer
+*17 décembre 2026*
+
+- En Hardcore assisté et en Hardcore, l'interface passe en khmer : consignes des exercices (ផ្គូផ្គងពាក្យ, ស្ដាប់, បំពេញឃ្លា…), boutons (ពិនិត្យ, បន្ត, ចូលប្រយុទ្ធ…), onglets, retours de réponse et écrans de victoire.
+- Hardcore assisté : le bouton « ប្រែ » en haut à droite montre le français à côté de chaque libellé, ainsi que la traduction des phrases et des répliques. Une unité finie sans jamais traduire compte comme Hardcore (sceau or).
+- Hardcore : aucune traduction, et la translittération est coupée et verrouillée. En choisissant un mode Hardcore, la translittération est désactivée (réactivable en Hardcore assisté).
+- Le mode Classique garde l'interface en français.
+- Les textes khmers de l'interface sont regroupés dans data/kmui.json (53 libellés), pour une relecture rapide.
+
 ## 0.70.0 — La partie A2 s'ouvre : le choix de Medivh
 *17 décembre 2026*
 

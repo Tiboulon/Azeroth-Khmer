@@ -8,6 +8,7 @@ import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
+import { setKmUI, setKmTable } from './kmui.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -266,7 +267,7 @@ function themeOff() {
 function hub() {
   themeOff();
   const c = me(); if (!c) return select();
-  trSoftOn(c);
+  trSoftOn(c); kmUI(c);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   document.body.dataset.f = c.faction;
   if (tab === 'city') tab = 'bastion';
@@ -558,7 +559,7 @@ wire.opt = c => {
   $$('[data-snd]').forEach(r => { r.oninput = () => { snd()[r.dataset.snd] = r.value / 100; audioSettings(c.opts.snd); }; r.onchange = () => { saveLocal(); if (r.dataset.snd === 'sfx') sfx('ok'); if (r.dataset.snd === 'voice') speak('សួស្តី'); }; });
   $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); hub(); });
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
-  $('[data-tr]').onclick = () => { c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
+  $('[data-tr]').onclick = () => { if (c.a2?.mode === 'hard') return toast('Mode Hardcore : la translittération reste coupée.'); c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); hub(); });
   $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
   $('[data-code]').onclick = async () => {
@@ -1654,7 +1655,7 @@ function runSession(cfg) {
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
   const M = combat ? cfg.boss.mechanic || null : null, MID = M?.id;
   let mid = MID;   // Silence (Prêtre), Comète de givre (Mage) : la mécanique se tait quelques questions
-  const trOn = c.opts.translit && !M?.noTranslit;
+  const trOn = c.opts.translit && !M?.noTranslit && c.a2?.mode !== 'hard';   // Hardcore : translittération verrouillée
   trSoftOn(c);
   // coup de signature d'un élite : annoncé par une barre dorée, contrable (riposte)
   // questions 2 et 5 (indices 1 et 4) : jamais sur une question d'assaut (3e, 6e…), sinon les deux annonces se mélangent
@@ -2254,7 +2255,7 @@ function runSession(cfg) {
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad');
     const gr = !ok ? gramForItem(c, it) : null;
-    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted trfr">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
     if (gr) foot.insertAdjacentHTML('beforeend', `<div class="inner"><button class="gramchip" data-gramf="${gr.id}">${icon('w_book', { frame: false, size: 16, color: 'var(--gold)' })} Rappel : ${kmProse(gr.title, true)}</button></div>`);
     $('[data-sayf]', foot)?.addEventListener('click', () => { if (!speak(say)) toast('Audio pas encore généré.'); });
@@ -2728,8 +2729,8 @@ boot();
 // la langue de l'interface ne change pas encore.
 const A2_MODES = [
   { id: 'classic', name: 'Classique', km: 'ធម្មតា', desc: 'Comme en A1 : consignes, menus et explications en français.', bonus: 'Aucun bonus.', c: '#c9b48a' },
-  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Le jeu te parle khmer ; un bouton « traduire » montre le français de chaque consigne et de chaque réplique.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
-  { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Presque tout en khmer, sans traduction ni translittération. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
+  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Le jeu te parle khmer ; le bouton « ប្រែ » montre le français. Une unité finie sans jamais traduire compte comme Hardcore.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
+  { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Le jeu te parle khmer, sans traduction ni translittération. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
 ];
 const a2Started = (c, id) => { const u = D.unitById[id]; return !!u && u.quests.some(q => questDone(c, u, q)); };
 // sceau du mode d'une unité : le mode le plus bas joué pendant l'unité
@@ -2741,7 +2742,13 @@ function a2SetMode(c, id) {
   c.a2 = c.a2 || {}; c.a2.seal = c.a2.seal || {};
   const p = a2Cur(c), r = A2_RANK[id];
   if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? A2_RANK[c.a2.mode ?? id], r);
-  c.a2.mode = id; c.a2.since = c.a2.since || today(); saveLocal();
+  if (id !== 'classic' && c.a2.mode !== id) c.opts.translit = false;   // désactivée par défaut (assisté), verrouillée (Hardcore)
+  c.a2.mode = id; c.a2.since = c.a2.since || today(); saveLocal(); kmUI(c);
+}
+// Interface en khmer (js/kmui.js) ; « traduire » en mode assisté : l'unité en cours ne compte plus comme Hardcore
+function kmUI(c) {
+  setKmTable(D.kmui);
+  setKmUI(c?.a2?.mode, () => { const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } });
 }
 function a2Choice(from) {
   themeOff();
@@ -2766,7 +2773,7 @@ function a2View() {
   const c = me(); if (!c.a2?.mode) return a2Choice();
   a2Seal(c); saveLocal();
   const M = A2_MODES.find(m => m.id === c.a2.mode), cur = a2Cur(c), cap = a2Cap(c), lv = levelOf(c.xp).level;
-  const seal = id => { const r = c.a2.seal?.[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="small" style="color:${m.c}" title="Mode de l'unité">◆ ${esc(m.name)}</span>`; };
+  const seal = id => { let r = c.a2.seal?.[id]; if (r == null) return ''; if (r === 1 && !c.a2.tr?.[id]) r = 2; const m = A2_MODES[r]; return `<span class="small" style="color:${m.c}" title="Mode de l'unité">◆ ${esc(m.name)}</span>`; };
   const card = p => {
     const u = D.unitById[p.id], idx = u ? D.units.indexOf(u) : -1, open = u && unitUnlocked(c, idx), done = u && unitDone(c, u);
     const qd = u ? u.quests.filter(q => questDone(c, u, q)).length : 0;
