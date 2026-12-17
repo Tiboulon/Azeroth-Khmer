@@ -45,6 +45,10 @@ button.b.p{background:#7a2318;border-color:#c2412e}
     <button class="tab on" data-mode="trace">1 · Repasser</button>
     <button class="tab" data-mode="copy">2 · Recopier</button>
     <button class="tab" data-mode="memory">3 · De mémoire</button>
+    <button class="tab" data-mode="glyph">4 · Glyphe éclair</button>
+  </div>
+  <div class="row" id="tiers" style="margin-top:8px;display:none">
+    <button class="tab on" data-tier="fire">🔥 Feu · consonne</button><button class="tab" data-tier="frost">❄️ Givre · syllabe</button><button class="tab" data-tier="arcane">✨ Arcane · mot</button>
   </div>
   <div class="stage"><div class="model" id="model"></div><canvas id="cv"></canvas></div>
   <div class="prompt" id="prompt"></div>
@@ -73,15 +77,23 @@ const W = () => cv.getBoundingClientRect().width;
 
 // ---------- Référence : la lettre rendue par la police, en masque binaire, puis son squelette ----------
 const refCache = {};
-function glyphMask(ch) {
-  if (refCache[ch]) return refCache[ch];
+// taille et origine d'un texte : une lettre garde sa taille, un mot rétrécit pour tenir dans le cadre
+function layout(text) {
+  const g = document.createElement('canvas').getContext('2d'); g.font = FONT.replace('1px', '100px');
+  const w = g.measureText(text).width / 100, size = Math.min(G * .62, G * .86 / Math.max(w, .01));
+  return { size, x0: G / 2 - w * size / 2 };
+}
+function glyphMask(ch, lay) {
+  const key = ch + (lay ? '@' + lay.size.toFixed(2) + ',' + lay.x0.toFixed(2) : '');
+  if (refCache[key]) return refCache[key];
+  lay = lay || layout(ch);
   const c = document.createElement('canvas'); c.width = c.height = G; const g = c.getContext('2d');
-  g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.font = FONT.replace('1px', (G * .62) + 'px');
-  g.fillText(ch, G / 2, G * .6);   // même ligne de base pour toutes les lettres : les jambages restent comparables
+  g.fillStyle = '#000'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.font = FONT.replace('1px', lay.size + 'px');
+  g.fillText(ch, lay.x0, G * .6);   // même ligne de base pour toutes les lettres : les jambages restent comparables
   const d = g.getImageData(0, 0, G, G).data, mask = new Uint8Array(G * G);
   for (let i = 0; i < G * G; i++) mask[i] = d[i * 4 + 3] > 110 ? 1 : 0;
-  return (refCache[ch] = { mask, skel: thin(mask) });
+  return (refCache[key] = { mask, skel: thin(mask) });
 }
 // amincissement de Zhang-Suen : la ligne centrale de la lettre
 function thin(src) {
@@ -130,11 +142,11 @@ const at = (D, x, y) => { const xi = Math.round(x), yi = Math.round(y); return (
 // Recopier / De mémoire : on recale le tracé sur la lettre (taille et position libres), puis on affine le calage
 function align(pts, skel, dS) {
   if (pts.length < 2) return pts;
-  const u = bbox(pts), r = bbox(skel), k0 = Math.max(r.w, r.h) / Math.max(u.w, u.h);
+  const u = bbox(pts), r = bbox(skel), k0 = Math.sqrt((r.w / u.w) * (r.h / u.h));   // moyenne des deux rapports : un tracé incomplet n'est pas étiré pour couvrir la lettre
   const ucx = (u.x0 + u.x1) / 2, ucy = (u.y0 + u.y1) / 2, rcx = (r.x0 + r.x1) / 2, rcy = (r.y0 + r.y1) / 2;
   const sample = pts.filter((_, i) => i % 2 === 0);
   let bestT = null, bestE = 1e9;
-  for (const ks of [.8, .88, .96, 1.04, 1.12, 1.2]) for (const ar of [.9, 1, 1.1]) for (let dx = -6; dx <= 6; dx += 1.5) for (let dy = -6; dy <= 6; dy += 1.5) {
+  for (const ks of [.7, .78, .86, .94, 1, 1.06, 1.14, 1.22, 1.3]) for (const ar of [.88, 1, 1.12]) for (let dx = -6; dx <= 6; dx += 1.5) for (let dy = -6; dy <= 6; dy += 1.5) {
     const sx = k0 * ks * ar, sy = k0 * ks / ar; let e = 0;
     for (const [x, y] of sample) e += Math.min(6, at(dS, rcx + dx + (x - ucx) * sx, rcy + dy + (y - ucy) * sy));
     if (e < bestE) { bestE = e; bestT = [sx, sy, dx, dy]; }
@@ -181,7 +193,7 @@ function redraw(overlay) {
   cx.strokeStyle = '#e4d6bd'; cx.lineWidth = 1; cx.setLineDash([4, 6]);
   [.25, .5, .75].forEach(f => { cx.beginPath(); cx.moveTo(0, w * f); cx.lineTo(w, w * f); cx.stroke(); }); cx.setLineDash([]);
   if (mode === 'trace' && !overlay) { // lettre en pointillés à repasser
-    cx.save(); cx.fillStyle = '#dccbaa'; cx.textAlign = 'center'; cx.font = FONT.replace('1px', (w * .62) + 'px'); cx.fillText(cur.k, w / 2, w * .6); cx.restore();
+    const L0 = layout(cur.k); cx.save(); cx.fillStyle = '#dccbaa'; cx.textAlign = 'left'; cx.font = FONT.replace('1px', (L0.size / G * w) + 'px'); cx.fillText(cur.k, L0.x0 / G * w, w * .6); cx.restore();
   }
   if (overlay) return drawOverlay(overlay);
   cx.strokeStyle = '#2a2118'; cx.lineWidth = Math.max(5, w * .022); cx.lineCap = cx.lineJoin = 'round';
@@ -196,6 +208,58 @@ function drawOverlay(r) {
     cx.fillStyle = ok ? '#2fa24a' : '#e0412f'; cx.beginPath(); cx.arc(x * cell, y * cell, cell * 1.1, 0, 7); cx.fill(); });
 }
 
+// ---------- Glyphe éclair (Mage) : le modèle s'affiche 4 s puis disparaît ; on vérifie la forme, sans contrôle de jumelles ----------
+const TIERS = {
+  fire: { name: 'Feu', items: [['ក', 'ko'], ['ម', 'mô'], ['ស', 'so'], ['ដ', 'do'], ['ច', 'cho'], ['ន', 'nô']], spell: ['Boule de feu', 'le boss perd 2 crans', 'le boss perd 3 crans'] },
+  frost: { name: 'Givre', items: [['កា', 'ka'], ['គី', 'ki'], ['ដូ', 'dou'], ['មេ', 'mé'], ['សោ', 'saô'], ['ទៅ', 'tov'], ['ជើ', 'cheu'], ['នំ', 'num']], spell: ['Éclair de givre', '2 crans, pas d\'assaut au cycle suivant', '2 crans, gel sur 2 cycles'] },
+  arcane: { name: 'Arcane', items: [['ទឹក', 'teuk · eau'], ['មុខ', 'muk · visage'], ['ដៃ', 'dai · main'], ['ផ្ទះ', 'phteah · maison'], ['ត្រី', 'trei · poisson'], ['ឆ្កែ', 'chhkae · chien'], ['បាយ', 'bay · riz'], ['សៀវភៅ', 'siev phov · livre']], spell: ['Projectiles des arcanes', '2 projectiles, 2 crans, une mauvaise réponse effacée', '3 projectiles, 3 crans, une mauvaise réponse effacée'] }
+};
+let tier = 'fire', gItem = null, gPhase = 'idle', gTimer = null;
+function pickGlyph() { const it = TIERS[tier].items; let n; do { n = it[Math.floor(Math.random() * it.length)]; } while (gItem && it.length > 1 && n[0] === gItem[0]); gItem = n; }
+function glyphPreview() {
+  clearInterval(gTimer); strokes = []; shown = null; document.getElementById('res').className = 'res'; gPhase = 'show';
+  let left = 4; const tick = () => {
+    redraw(); const w = W(), L0 = layout(gItem[0]); cx.save(); cx.fillStyle = '#2a2118'; cx.textAlign = 'left'; cx.font = FONT.replace('1px', (L0.size / G * w) + 'px'); cx.fillText(gItem[0], L0.x0 / G * w, w * .6); cx.restore();
+    cx.fillStyle = '#7a2318'; cx.fillRect(0, w - 6, w * left / 4, 6);
+    document.getElementById('prompt').innerHTML = `Mémorise le glyphe… <b>${left.toFixed(0)}</b>`;
+    left -= .1; if (left <= 0) { clearInterval(gTimer); gPhase = 'draw'; redraw(); document.getElementById('prompt').innerHTML = `Trace le glyphe de mémoire (<b>${gItem[1]}</b>)`; }
+  }; tick(); gTimer = setInterval(tick, 100);
+}
+// garde-fous par partie : la voyelle d'une syllabe, chaque tiers d'un mot
+function glyphParts(r) {
+  const out = []; const near = ([x, y]) => at(r.dU, x, y) <= 3.3;
+  if (tier === 'frost') {
+    const lay = layout(gItem[0]), cons = glyphMask([...gItem[0]][0], lay), dC = distMap(cons.skel);
+    const vowel = r.ref.sk.filter(([x, y]) => dC[y * G + x] > 3.5);
+    if (vowel.length >= 4) { const c = vowel.filter(near).length / vowel.length; out.push(['voyelle', c]); }
+  }
+  if (tier === 'arcane') {
+    const b = bbox(r.ref.sk), third = b.w / 3;
+    for (let i = 0; i < 3; i++) { const part = r.ref.sk.filter(([x]) => x >= b.x0 + i * third - .01 && x <= b.x0 + (i + 1) * third + .01); if (part.length) out.push([['gauche', 'milieu', 'droite'][i], part.filter(near).length / part.length]); }
+  }
+  return out;
+}
+function glyphValidate() {
+  if (gPhase !== 'draw' || !strokes.length) return;
+  const r = scoreAgainst(gItem[0], true, false);
+  let pct = Math.round(Math.min(1, r.s / .8) * 100), note = '';
+  const parts = glyphParts(r), miss = parts.filter(([n, c]) => c < (n === 'voyelle' ? .5 : .4));
+  if (miss.length) { pct = Math.min(pct, 50); note = tier === 'frost' ? 'Voyelle oubliée ou trop éloignée : le sort ne prend pas.' : `Une partie du mot manque (${miss.map(m => m[0]).join(', ')}).`; }
+  const [m, col] = medalOf(pct), T = TIERS[tier], forged = m === 'Or' || m === 'Argent';
+  redraw(r);
+  const res = document.getElementById('res'); res.className = 'res on';
+  res.innerHTML = `<div class="medal" style="color:${col}">${m} · ${pct}/100</div>
+    <p style="margin:6px 0">${forged ? `✨ <b>${T.spell[0]} forgée</b> : ${T.spell[m === 'Or' ? 2 : 1]}.` : 'Le glyphe se dissipe : <b>Projectile mineur</b> (le boss perd 1 cran).'}</p>
+    ${note ? `<p style="margin:6px 0">${note}</p>` : ''}
+    <div class="small">Couverture : ${Math.round(r.cov * 100)} % · Précision : ${Math.round(r.prec * 100)} %</div>
+    <div class="legend small"><span><i style="background:#2fa24a"></i>juste</span><span><i style="background:#e0412f"></i>à côté</span><span><i style="background:#5a5146"></i>oublié</span></div>
+    <div class="dbg">glyphe ${gItem[0]} · forme ${(r.s * 100).toFixed(0)} · ${parts.map(([n, c]) => `${n} ${(c * 100).toFixed(0)}`).join(' · ')}</div>
+    <button class="b" id="again" style="margin-top:10px;width:100%">Nouveau glyphe</button>`;
+  document.getElementById('again').onclick = () => { pickGlyph(); glyphPreview(); };
+  gPhase = 'done';
+}
+document.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => { tier = b.dataset.tier; document.querySelectorAll('[data-tier]').forEach(x => x.classList.toggle('on', x === b)); gItem = null; pickGlyph(); glyphPreview(); });
+
 // ---------- Interface ----------
 function medalOf(p) { return p >= 80 ? ['Or', '#ffd24a'] : p >= 64 ? ['Argent', '#d6dde6'] : p >= 48 ? ['Bronze', '#d08a4a'] : ['À refaire', '#ff6a5a']; }
 function renderLetters() {
@@ -203,7 +267,10 @@ function renderLetters() {
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { cur = L.find(l => l.k === b.dataset.k); reset(); });
 }
 function reset() {
-  strokes = []; shown = null; document.getElementById('res').className = 'res';
+  strokes = []; shown = null; clearInterval(gTimer); document.getElementById('res').className = 'res';
+  const isG = mode === 'glyph';
+  document.getElementById('letters').style.display = isG ? 'none' : 'flex'; document.getElementById('tiers').style.display = isG ? 'flex' : 'none';
+  if (isG) { document.getElementById('model').style.display = 'none'; size(); pickGlyph(); glyphPreview(); return; }
   const mdl = document.getElementById('model');
   mdl.style.display = mode === 'trace' ? 'none' : 'flex';
   mdl.innerHTML = mode === 'copy' ? `${cur.k}<small>${cur.n}</small>` : `<small>de mémoire</small><b style="font:700 1.6rem system-ui;color:var(--gold)">${cur.n}</b><small>(son)</small>`;
@@ -213,6 +280,7 @@ function reset() {
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); reset(); });
 document.getElementById('clear').onclick = () => { strokes = []; shown = null; document.getElementById('res').className = 'res'; redraw(); };
 document.getElementById('go').onclick = () => {
+  if (mode === 'glyph') return glyphValidate();
   if (!strokes.length) return;
   const norm = mode !== 'trace';
   // 1) reconnaissance, tolérances serrées : la bonne lettre doit l'emporter sur les 33 consonnes et se distinguer de ses jumelles
@@ -247,13 +315,13 @@ document.getElementById('go').onclick = () => {
 };
 // tracé au doigt
 const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); if (document.getElementById('res').classList.contains('on')) { strokes = []; shown = null; document.getElementById('res').className = 'res'; } drawing = [pos(e)]; strokes.push(drawing); redraw(null); });
+cv.addEventListener('pointerdown', e => { e.preventDefault(); if (mode === 'glyph' && gPhase === 'show') return; if (mode === 'glyph' && gPhase === 'done') gPhase = 'draw'; cv.setPointerCapture(e.pointerId); if (document.getElementById('res').classList.contains('on')) { strokes = []; shown = null; document.getElementById('res').className = 'res'; } drawing = [pos(e)]; strokes.push(drawing); redraw(null); });
 cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); (e.getCoalescedEvents?.() || [e]).forEach(ev => drawing.push(pos(ev))); redraw(null); });
 ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drawing = null; }));
 ['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu', 'selectstart'].forEach(t => document.addEventListener(t, e => { if (e.target === cv || t === 'gesturestart' || t === 'selectstart') e.preventDefault(); }, { passive: false }));
 addEventListener('resize', size);
 document.fonts.load('400 40px "Battambang"', POOL.join('')).then(reset);
-window.__azkWrite = { scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
+window.__azkWrite = { glyphValidate, get gItem() { return gItem; }, set phase(v) { gPhase = v; }, layout, scoreAgainst, twinMargin, glyphMask, distMap, rawPts, maskPts, thin, setStrokes: s => { strokes = s; }, get mode() { return mode; } };   // test
 </script>
 </body>
 </html>

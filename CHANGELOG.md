@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.68.8 — Labo d'écriture : Glyphe éclair
+*17 décembre 2026*
+
+- Nouvel onglet « Glyphe éclair » pour essayer le futur pouvoir du Mage : Feu (consonne), Givre (syllabe) et Arcane (mot court).
+- Le modèle s'affiche 4 secondes puis disparaît ; seule la forme est notée, sans contrôle de lettres jumelles.
+- Garde-fous : une voyelle oubliée ou un tiers du mot manquant plafonne au bronze.
+- Le sort forgé (or, argent) ou le Projectile mineur s'affiche avec la médaille.
+- Alignement plus juste : un tracé incomplet n'est plus étiré pour couvrir toute la lettre.
+
 ## 0.68.7 — Labo : test d'écriture manuscrite
 *17 décembre 2026*
 
