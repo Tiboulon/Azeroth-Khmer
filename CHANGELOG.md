@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.74.1 — Pêche : une zone verte toujours vivante
+*18 décembre 2026*
+
+- Ferrage : la zone verte ne reste plus immobile. Le poisson choisit toujours un cap assez loin, repart dès qu'il l'atteint, et frétille un peu en permanence.
+- Les arrêts nets restent possibles mais rares et brefs (une demi-seconde au plus).
+
 ## 0.74.0 — Examen A1 : écoutes limitées, musique de raid, corrections
 *18 décembre 2026*
 

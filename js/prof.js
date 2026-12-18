@@ -335,9 +335,15 @@ function reel(c, fish, target, evening) {
     const tt = (now - t0) / 1000;
     if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); } }
     dOff += (offT - dOff) * Math.min(1, dt * 6);
-    if (tt >= nseg) { nseg = tt + SEG * (.4 + Math.random() * .9); if (Math.random() < .2) zs = 0; else { zT = .18 + Math.random() * .64; zs = VMAX * (.3 + Math.random() * .7); } }
+    // nouveau cap : assez loin (jamais un « cap » sur place), arrêt net rare et bref ; cap atteint = on repart aussitôt
+    const reached = zs > 0 && Math.abs(zT - zb) < .005;
+    if (tt >= nseg || reached) {
+      if (zs > 0 && !reached && Math.random() < .08) { zs = 0; nseg = tt + .25 + Math.random() * .3; }
+      else { let n = 0; do zT = .18 + Math.random() * .64; while (Math.abs(zT - zb) < .2 && ++n < 8); zs = VMAX * (.45 + Math.random() * .55); nseg = tt + SEG * (.4 + Math.random() * .9); }
+    }
     zb += Math.sign(zT - zb) * Math.min(Math.abs(zT - zb), zs * dt);
-    zone = Math.max(.12, Math.min(.88, zb + dOff));
+    const wob = .025 * Math.sin(tt * 2.7) + .015 * Math.sin(tt * 4.3 + 1);   // le poisson frétille toujours un peu
+    zone = Math.max(.12, Math.min(.88, zb + dOff + wob));
     vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt : -dt * .35)));
