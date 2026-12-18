@@ -21,6 +21,26 @@ const bar = (v, max, color) => `<div class="bar pbar"><i style="width:${Math.min
 const tierNext = sk => P().tiers.find(([lv]) => sk < lv);
 const page = (c, html) => { $('#app').innerHTML = UI.hudHTML(c) + html + UI.tabsHTML(); UI.wireTabs(); scrollTo(0, 0); };
 const backBtn = '<button class="btn ghost small" data-pback>← Métiers</button>';
+// Redessine la page sans remonter en haut
+const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
+// Petite bulle qui s'envole depuis le bouton touché (vente, repas) : remplace le bandeau du haut
+function popAt(el, html, cls = '') {
+  const r = el?.getBoundingClientRect?.(), p = document.createElement('div');
+  p.className = `popfx ${cls}`; p.innerHTML = html;
+  p.style.left = (r ? r.left + r.width / 2 : innerWidth / 2) + 'px'; p.style.top = (r ? r.top : innerHeight / 3) + 'px';
+  document.body.append(p); setTimeout(() => p.remove(), 1600);
+}
+// Résultat d'une recette ou d'une commande : un encadré en bas du fourneau, à la place d'une fenêtre (repli : fenêtre)
+function stoveResult(html, buttons) {
+  const st = $('.panel.stove');
+  if (!st) return modal(html, buttons);
+  return new Promise(res => {
+    $('.stove .stoveres')?.remove(); $('[data-stoveout]')?.remove();
+    st.insertAdjacentHTML('beforeend', `<div class="stoveres">${html}<div class="row wrap" style="margin-top:12px;justify-content:flex-end;gap:8px">${buttons.map((b, i) => `<button class="btn ${b.cls === 'primary' ? '' : 'ghost'}" data-sri="${i}">${esc(b.t)}</button>`).join('')}</div></div>`);
+    const box = $('.stove .stoveres'); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    box.querySelectorAll('[data-sri]').forEach(b => b.onclick = () => res(+b.dataset.sri));
+  });
+}
 const wireBack = () => $('[data-pback]')?.addEventListener('click', () => UI.hub());
 
 /* ---------- Pastille de l'onglet : quelque chose à faire aujourd'hui ---------- */
@@ -107,7 +127,7 @@ function firstAidView(c) {
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); firstAidView(c); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
-    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); toast(`${crit ? `✨ Inspiration ! 2 × ${esc(x.name)}` : `🩹 ${esc(x.name)} fabriqué`}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris : plus de points' : ''}`); firstAidView(c); });
+    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); });
 }
 // Révision : points de Secourisme pour les erreurs soignées
 export function firstAidReview(c, healed) {
@@ -233,7 +253,7 @@ function fishingView(c) {
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
   $('[data-buybait]').onclick = () => { if (!learnCost(c, BAIT_COST)) return; c.bag.bait = (c.bag.bait || 0) + 1; saveLocal(); sfx('coin'); fishingView(c); };
-  $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; ['goujon', 'chat'].forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * 3; c.copper += cu; saveLocal(); sfx('coin'); toast(`Nat te rachète ${n} poisson${n > 1 ? 's' : ''} : +${cu} pc`); fishingView(c); });
+  $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; ['goujon', 'chat'].forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * 3; c.copper += cu; saveLocal(); sfx('coin'); popAt($('[data-sellfish]'), `💰 ${n} poisson${n > 1 ? 's' : ''} · +${cu} pc`, 'coin'); keepY(() => fishingView(c)); });
   const go = () => castLine(c);
   $('[data-cast]').onclick = go;
 }
@@ -469,7 +489,7 @@ export function dungeonFoodHTML(c) {
   return `<div class="panel dishon" style="display:block"><p class="small"><b>Pas rassasié.</b> Un plat tient 4 séances : juste ce qu'il faut pour un donjon.</p><div class="row" style="gap:8px;flex-wrap:wrap">${ready.map(d => `<button class="btn small" data-qeat="${d.id}">${bare(d.icon, '#ffb03a', 18)} ${esc(d.name)}</button>`).join('')}${can.length ? '<button class="btn ghost small" data-gocook>Aller cuisiner</button>' : ''}</div></div>`;
 }
 export function wireDungeonFood(c, again) {
-  $$('[data-qeat]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.qeat), ck = profOf(c).cooking; if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal'); toast(`😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`); again(); });
+  $$('[data-qeat]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.qeat), ck = profOf(c).cooking; if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal'); popAt(b, `😋 Rassasié · ${ck.pot ? 5 : 4} séances`, 'eat'); again(); });
   $('[data-gocook]')?.addEventListener('click', () => cookingView(c));
 }
 const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
@@ -498,14 +518,15 @@ function cookingView(c) {
   $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); cookingView(c); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
   $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= PANTRY_MAX ? toast('Garde-manger plein (10 plats)') : stove(c, dishById(b.dataset.cook)));
-  $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat)));
-  $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); toast(`${esc(d.name)} vendu : +${money(dishPrice(d))}`); cookingView(c); });
+  $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat), b));
+  $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); popAt(b, `💰 +${money(dishPrice(d))}`, 'coin'); keepY(() => cookingView(c)); });
 }
-async function eat(c, d) {
+async function eat(c, d, btn) {
   const ck = profOf(c).cooking, cur = activeDish(c);
-  if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return cookingView(c);;
+  if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return keepY(() => cookingView(c));
   c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal');
-  toast(`😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`); cookingView(c);
+  if (btn) { popAt(btn, `😋 Rassasié · ${ck.pot ? 5 : 4} séances`, 'eat'); keepY(() => cookingView(c)); }
+  else { cookingView(c); popAt($('.dishon'), `😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`, 'eat'); }
 }
 // Le fourneau : lire la recette en khmer et mettre les bons ingrédients dans la marmite
 // Fourneau : la recette reste en khmer, on glisse les bons ingrédients (icône + nom français) dans la marmite
@@ -579,7 +600,7 @@ async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
     msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p>${disorder ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas de pourboire doublé.</p>' : ''}<p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
   } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   saveLocal(); sfx(ok ? 'loot' : 'ko');
-  const pm = modal(`<div class="center">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 64)}</div><h2>${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}${ok ? repBarHTML(S.rep, rep0) : ''}`, [{ t: 'Retour à la cuisine' }]);
+  const pm = stoveResult(`<h2 class="srh">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 40)} ${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}${ok ? repBarHTML(S.rep, rep0) : ''}`, [{ t: 'Retour à la cuisine', cls: 'primary' }]);
   if (ok) animRep(); await pm;
   cookingView(c);
 }
@@ -656,7 +677,7 @@ function stove(c, d, order) {
     $('[data-serve]')?.remove();
     // tampon immédiat sur la marmite, puis la fenêtre du résultat (pourboire ou explications)
     pot.insertAdjacentHTML('beforeend', `<div class="stamp ${ok ? 'win' : 'fail'}">${ok ? (inOrder ? 'Parfait !' : 'Servi !') : 'Raté…'}</div>`);
-    setTimeout(() => { unlock(); order ? finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder) : finishCook(c, d, ok, ok && inOrder ? 0 : 1, bad); }, 1100);
+    setTimeout(() => { unlock(); order ? finishOrder(c, d, order, ok, ok && inOrder ? 0 : 1, bad, ok && !inOrder) : finishCook(c, d, ok, ok && inOrder ? 0 : 1, bad); }, 800);
   });
   $$('[data-ing]').forEach(tile => tile.addEventListener('pointerdown', e => {
     if (over || tile.classList.contains('used')) return;
@@ -688,12 +709,12 @@ async function finishCook(c, d, ok, errs, bad = []) {
     msg += bookRewards(c).join('');
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
-  const go = await modal(ok
-    ? `<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Recette suivie à la lettre, dans l\'ordre.</p>' : errs ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas d\'étoile cette fois.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
-    : `<div class="center">${ico('d_pot', '#555', 72)}</div><h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
-    ok && !d.bg ? [{ t: 'Manger maintenant', cls: 'primary' }, { t: 'Garder pour plus tard' }] : [{ t: ok ? 'Au champ de bataille !' : 'Oups' }]);
+  const go = await stoveResult(ok
+    ? `<h2 class="srh">${ico(d.icon, '#ffb03a', 40)} ${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Recette suivie à la lettre, dans l\'ordre.</p>' : errs ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas d\'étoile cette fois.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
+    : `<h2 class="srh">${ico('d_pot', '#555', 40)} Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
+    ok && !d.bg ? [{ t: 'Garder pour plus tard' }, { t: 'Manger maintenant', cls: 'primary' }] : [{ t: ok ? 'Au champ de bataille !' : 'Retour à la cuisine', cls: 'primary' }]);
   if (d.bg) return cookingView(c);
-  if (ok && go === 0) return eat(c, d);
+  if (ok && !d.bg && go === 1) return eat(c, d);
   cookingView(c);
 }
 function bookRewards(c) {

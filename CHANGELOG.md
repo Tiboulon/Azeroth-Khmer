@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.76.1 — Cuisine plus fluide
+*18 décembre 2026*
+
+- Recette ou commande terminée : le résultat (points, pourboire, réputation, Manger ou Garder) s'affiche en bas du fourneau, sous la marmite. Plus de croix à toucher ni de fenêtre par-dessus.
+- Vendre ou manger un plat, vendre ses poissons, fabriquer un bandage : la page ne remonte plus en haut, et une petite bulle s'envole depuis le bouton touché au lieu du bandeau en haut de l'écran.
+
 ## 0.76.0 — Un sac lisible, une réputation qui se voit
 *18 décembre 2026*
 

@@ -814,3 +814,10 @@ body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .t
 .repfill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 85%,#fff),var(--rc) 55%,color-mix(in srgb,var(--rc) 60%,#000));box-shadow:0 0 8px color-mix(in srgb,var(--rc) 60%,transparent);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .repmark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:.85rem;color:#8a7a5a;text-shadow:0 0 3px #000}
 .repmark.got{color:#ffd24a}.repmark:last-child{transform:translate(-90%,-50%)}
+/* Résultat d'une recette dans le fourneau, bulles de vente et de repas */
+.stoveres{margin-top:12px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:#221b12;animation:srin .35s ease-out}
+.stoveres .srh{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+@keyframes srin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.popfx{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-100%);padding:6px 14px;border-radius:999px;background:#1d1a14f2;border:1px solid var(--gold);color:#ffd24a;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px #000a;animation:popfx 1.6s ease-out forwards}
+.popfx.eat{color:#9fe8a6;border-color:#5fd068}
+@keyframes popfx{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}12%{opacity:1;transform:translate(-50%,-115%) scale(1.06)}25%{transform:translate(-50%,-120%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-230%)}}
