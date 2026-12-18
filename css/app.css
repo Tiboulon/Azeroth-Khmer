@@ -607,7 +607,7 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .flawtag{color:#8fdcff;font-weight:700}
 
 /* Compréhension orale : questions sur une page, écoute épinglée en haut */
-.cvbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 0;background:linear-gradient(var(--bg,#120f0c) 80%,transparent)}
+.cvbar{position:sticky;top:0;z-index:4;display:flex;gap:8px;padding:8px 0;background:linear-gradient(var(--bg,#120f0c) 80%,transparent)}
 .cvbar .btn.block{flex:1}
 .cvqs{margin-top:6px}
 .cvq{padding:6px 8px 2px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#0003}

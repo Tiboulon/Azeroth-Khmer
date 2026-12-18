@@ -2250,7 +2250,7 @@ function runSession(cfg) {
     }
     if (combat) tick();
     const say = sayOf(it);
-    if (say && ok) speak(say, { voice: it.t === 'dlg' ? 'f' : 'f' });
+    if (say && ok && it.t !== 'cv' && !it.noEcho) speak(say, { voice: it.t === 'dlg' ? 'f' : 'f' });   // CO : l'écoute se relance seulement au bouton
     const ans = !ok ? answerText(it) : '';
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad');
@@ -2385,9 +2385,9 @@ const examAudioMissing = () => examSays().filter(([s, v]) => !hasAudio(s, v)).le
 function examItems(c, sj) {
   const E = D.exam, S = E.sujets[sj];
   const co = S.co.flatMap(d => d.multi
-    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, noAuto: true, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
+    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, noAuto: true, noEcho: true, maxPlays: E.maxPlays || 3, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
     // un document, plusieurs questions : toutes sur une page, lues avant l'écoute (comme la compréhension orale des leçons)
-    : (() => { const lines = [{ who: '', km: d.say, v: d.v }]; return d.qs.map(q => ({ t: 'cv', title: d.title, lines, say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts })); })());
+    : (() => { const lines = [{ who: '', km: d.say, v: d.v }]; return d.qs.map(q => ({ t: 'cv', title: d.title, lines, say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts, noEcho: true, maxPlays: E.maxPlays || 3 })); })());
   const ce = S.ce.flatMap((d, n) => d.qs.map((q, i) => ({ t: 'r', doc: d.doc, q: q.q, opts: q.opts, a: q.a, pts: q.pts, docTitle: `Document ${n + 1} · ${d.doc.label} · question ${i + 1}/${d.qs.length}` })));
   const pe = S.pe.map(it => ({ ...it }));
   const pool = shuffle(E.sl.map(x => ({ ...x })));
@@ -2415,7 +2415,7 @@ function examView() {
 }
 
 async function runExam(c) {
-  setScene('raid');
+  setScene('raidlore');
   const E = D.exam, X = examOf(c), sj = X.tries % 2 ? 'B' : 'A';
   X.date = today(); X.tries++; saveLocal(); // la tentative compte dès l'entrée
   const items = examItems(c, sj), rooms = {};
@@ -2435,8 +2435,9 @@ function examRoom(c, room, ri, list) {
   const stop = () => { R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   const typing = it => ['t', 'd', 'f'].includes(it.t);
   return new Promise(async done => {
-    themeOn(room); setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');
+    themeOn(room); listening(false); setScene('raidlore');   // le récit de la salle : musique de raid
     await modal(`<div class="center">${icon(room.icon, { size: 64, color: room.c, bg: room.bg })}</div><p class="small muted center">Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}</p><h2>${esc(room.boss)}</h2><p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'À l\'abordage !' }]);
+    setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');   // l'épreuve commence : silence
     document.body.classList.add('in-run');
     prefetchAudio(list.map(it => it.say).filter(Boolean));
     const secOf = it => A.id === 'stone' && it.t !== 'f' ? Math.round(A.sec * .75) : A.sec;

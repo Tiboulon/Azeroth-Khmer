@@ -23,7 +23,9 @@ const SCENES = {
   dungeon: { m: 'dungeon', a: 'amb-crypt' }, elite: { m: 'dungeon', a: 'amb-forest', fight: true, focus: true }, boss: { m: 'boss', a: 'amb-crypt', fight: true, focus: true },
   bg: { m: 'bg', a: null, fight: true, focus: true },
   // champs de bataille : leur propre musique, même en mode concentration (le combat s'y regarde, sans question)
-  'bg-wsg': { m: 'bg-wsg', a: null, fight: true }, 'bg-ab': { m: 'bg-ab', a: null, fight: true }, 'bg-angkor': { m: 'bg-angkor', a: null, fight: true }, 'bg-av': { m: 'bg-av', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }, study: { m: null, a: null, focus: true }
+  'bg-wsg': { m: 'bg-wsg', a: null, fight: true }, 'bg-ab': { m: 'bg-ab', a: null, fight: true }, 'bg-angkor': { m: 'bg-angkor', a: null, fight: true }, 'bg-av': { m: 'bg-av', a: null, fight: true }, raid: { m: 'raid', a: 'amb-sea', fight: true, focus: true },
+  // raidlore : récit du raid entre les épreuves, la musique joue ; coupée dès que l'épreuve reprend
+  raidlore: { m: 'raid', a: 'amb-sea', fight: true }, exam: { m: null, a: 'amb-sea', aK: .5, focus: true }, quiet: { m: null, a: null }, study: { m: null, a: null, focus: true }
 };
 
 export function audioCtx() {
@@ -35,7 +37,10 @@ export function audioCtx() {
     // le son ne démarre qu'après un geste de l'utilisateur (iPhone)
     const unlock = () => { ctx.resume?.(); if (ST.scene && !LIVE.size) setScene(ST.scene, true); };
     ['pointerdown', 'touchend', 'keydown'].forEach(e => addEventListener(e, unlock, { once: true, passive: true }));
-    document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend?.(); else ctx.resume?.(); });
+    // fermeture ou mise en arrière-plan : on éteint en douceur avant de suspendre, sinon l'iPhone coupe en pleine onde (craquement)
+    const hush = () => { if (!bus || ctx.state !== 'running') return; const t = ctx.currentTime; Object.values(bus).forEach(n => { n.gain.cancelScheduledValues(t); n.gain.setValueAtTime(n.gain.value, t); n.gain.linearRampToValueAtTime(0, t + .06); }); clearTimeout(ST.hush); ST.hush = setTimeout(() => ctx.suspend?.(), 90); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else { clearTimeout(ST.hush); ctx.resume?.().then?.(() => applyGains(.6)); } });
+    addEventListener('pagehide', hush);
   }
   return ctx;
 }

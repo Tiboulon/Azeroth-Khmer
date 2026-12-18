@@ -133,13 +133,19 @@ function cvRender(el, it, ctx, api, head) {
   const qHTML = (x, k) => `<div class="cvq ${x === it ? 'cur' : ''}" data-cvq="${k}"><p class="prompt"><span class="cvn">${k + 1}.</span> ${esc(x.q)}</p><div class="opts">${optsOf(x).map(o => `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx, x, true)}</button>`).join('')}</div></div>`;
   el.innerHTML = `<div class="ex">${head}<div class="small muted">${esc(it.title || '')}</div>
     <div class="cvbar"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button><button class="btn ghost small" data-cvslow>🐢</button></div>
-    ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. Tu peux réécouter autant que tu veux, et faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.`}</p>`}
+    ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. ${it.maxPlays ? `Tu as droit à ${it.maxPlays} écoutes.` : 'Tu peux réécouter autant que tu veux,'} Tu peux faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.${it.maxPlays ? ` Tu as droit à ${it.maxPlays} écoutes.` : ''}`}</p>`}
     <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div>
     <div class="cvqs">${all.map(qHTML).join('')}</div>
     ${pend ? '' : `<button class="btn block" data-cvok disabled>${all.length > 1 ? 'Valider mes réponses' : 'Valider'}</button>`}</div>`;
   const play = slow => speakSeq(it.lines.map(l => [l.km, l.v]), k => $$('[data-cvl]', el).forEach((x, n) => x.classList.toggle('on', n === k)), { slow });
-  $('[data-cvplay]', el).onclick = () => play();
-  $('[data-cvslow]', el).onclick = () => play(true);
+  // examen : un nombre d'écoutes limité, compté par document (les questions d'un même document partagent leurs lignes)
+  const lim = it.maxPlays, box = it.lines;
+  const cvBtns = () => { if (!lim) return; const n = box._plays || 0, b = $('[data-cvplay]', el); b.textContent = n >= lim ? `Écoutes épuisées (${lim}/${lim})` : `🔊 Écouter la conversation · ${n}/${lim}`; [b, $('[data-cvslow]', el)].forEach(x => x.disabled = n >= lim); };
+  const go = slow => { if (lim) { if ((box._plays || 0) >= lim) return; box._plays = (box._plays || 0) + 1; cvBtns(); } play(slow); };
+  $('[data-cvplay]', el).onclick = () => go();
+  $('[data-cvslow]', el).onclick = () => go(true);
+  cvBtns();
+  const hud = document.querySelector('.hud'); if (hud) $('.cvbar', el).style.top = hud.offsetHeight + 'px';   // sous l'entête qui suit, pas par-dessus
   const blocks = $$('[data-cvq]', el), chosen = all.map(x => CV_PENDING.get(x)?.v ?? null);
   const mark = (k, v) => { const x = all[k]; $$('.opt', blocks[k]).forEach(b => { b.disabled = true; b.classList.remove('sel'); if (b.dataset.v === x.a) b.classList.add('ok'); else if (b.dataset.v === v) b.classList.add('ko'); }); };
   const kCur = all.indexOf(it);
@@ -205,6 +211,13 @@ const renderers = {
       const b = `<button class="opt${isKm(o) && [...o].length <= 2 ? ' glyph' : ''}" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
       return sayOpt(o) ? `<div class="optrow">${playSm(sayOpt(o))}${b}</div>` : b;
     }).join('')}</div></div>`;
+    if (it.maxPlays && it.t === 'l') {
+      const lim = it.maxPlays, bs = () => $$('[data-say]', el).filter(b => !b.closest('.opts'));
+      const upd = () => { const n = it._plays || 0; bs().forEach(b => b.disabled = n >= lim); const nt = $('[data-plays]', el); if (nt) nt.textContent = n >= lim ? `Écoutes épuisées (${lim}/${lim}).` : `Écoutes : ${n}/${lim}.`; };
+      $('.prompt', el)?.insertAdjacentHTML('beforebegin', `<p class="small muted center" data-plays></p>`);
+      el.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (!b || b.closest('.opts')) return; if ((it._plays || 0) >= lim) { e.stopImmediatePropagation(); e.preventDefault(); return; } it._plays = (it._plays || 0) + 1; setTimeout(upd); }, true);
+      upd();
+    }
     wireSay(el);
     $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
     if (it.t === 'cv') {
@@ -251,7 +264,7 @@ const renderers = {
   o(el, it, ctx, api, head) {
     const tiles = shuffle(it.words.map((w, k) => ({ w, k })));
     let ans = [];
-    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.fr)} ${playBtn(it.words.join(''), it.v)}</p>${noAudioNote(it.words.join(''), ctx).replace(/class="noaudio[^"]*"/, 'class="noaudio hidden ctx small"')}<div class="tiles" data-ans></div><div class="tiles" style="border-style:solid" data-bank>${tiles.map(t => `<button class="tile" data-k="${t.k}">${kmHTML(t.w, ctx)}</button>`).join('')}</div><button class="btn block" data-check disabled>Vérifier</button></div>`;
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${esc(it.fr)}</p><div class="tiles" data-ans></div><div class="tiles" style="border-style:solid" data-bank>${tiles.map(t => `<button class="tile" data-k="${t.k}">${kmHTML(t.w, ctx)}</button>`).join('')}</div><button class="btn block" data-check disabled>Vérifier</button></div>`;
     wireSay(el);
     const A = $('[data-ans]', el), B = $('[data-bank]', el), chk = $('[data-check]', el);
     const draw = () => {

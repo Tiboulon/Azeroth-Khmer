@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.74.0 — Examen A1 : écoutes limitées, musique de raid, corrections
+*18 décembre 2026*
+
+- Compréhension orale de l'examen : 3 écoutes par document (et par petite scène), annoncées avant l'écoute et comptées sur le bouton.
+- Compréhension orale : l'audio ne se relance plus tout seul après chaque question validée ; on réécoute avec le bouton, dans la limite des 3 écoutes.
+- Le bouton d'écoute qui suit le défilement se place sous l'entête, et non plus par-dessus.
+- Entre les épreuves de la Voile sanglante, pendant le récit, la musique de raid joue ; elle se coupe dès que l'épreuve commence ou reprend.
+- « Remets les mots dans l'ordre » : plus de bouton audio, l'exercice devenait trop simple.
+- Fermer l'application pendant une musique : le son s'éteint en douceur, sans craquement.
+- Montants en riels : les dizaines de milliers se disent avec ម៉ឺន (ពីរម៉ឺនរៀល, et non ម្ភៃពាន់រៀល) dans l'examen et 8 documents du A1. Les audios concernés sont à régénérer avec gen_audio.
+
 ## 0.73.0 — Grammaire du A2 en khmer simple
 *17 décembre 2026*
 
