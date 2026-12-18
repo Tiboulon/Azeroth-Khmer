@@ -1,6 +1,6 @@
 {
  "_note": "Champs de bataille et rangs d'honneur. Rien ici ne donne d'XP : l'honneur se gagne avec des jetons de bataille, et les jetons uniquement en apprenant. spoils : le butin d'une victoire, par scène gagnée (pièces = valeur × niveau du héros / 2, plus des matériaux).",
- "tokenCap": 3,
+ "tokenCap": 5,
  "ranks": [
   {
    "A": "Soldat",

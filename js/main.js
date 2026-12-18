@@ -232,6 +232,10 @@ function tabsHTML() {
 }
 // Pastilles : jetons à jouer ou bâtiment constructible (Bastion), jeton de révision du jour (Carte), butin neuf (Sac)
 const today = () => new Date().toDateString();
+// Élite ou donjon rejoué : un jeton de bataille pour la première victoire du jour (une fois le niveau fini, ils se faisaient rares)
+const replayTok = c => { if (c.pvp.repTokDay === today()) return 0; const n = giveTokens(c, 1); if (n) c.pvp.repTokDay = today(); return n; };
+// Gains en pièces relevés de moitié partout (l'or venait trop lentement)
+const GOLD_K = 1.5;
 function bgOpenFor(c) { return (D.pvp?.bgs || []).some(b => !b.soon && levelOf(c.xp).level >= b.lvl); }
 function canBuildSomething(c) {
   if (!bastionOpen(c)) return false;
@@ -896,7 +900,8 @@ function wordsOfDay(c) {
 async function finishWords(res) {
   const c = me(), lv = levelOf(c.xp); dailyOf(c).words = 1;
   const mats = giveMats(c, { scroll: 1 });
-  await results({ title: 'Mots du jour', stars: res.stars, xp: Math.round(lv.need * .04 * [0, .5, .75, 1][res.stars]), copper: 20 * res.stars, msg: 'Reviens demain pour dix autres mots.' + tokMsg(0, mats) });
+  const tkw = res.stars >= 3 ? giveTokens(c, 1) : 0;   // 3 étoiles aux mots du jour : un jeton
+  await results({ title: 'Mots du jour', stars: res.stars, xp: Math.round(lv.need * .04 * [0, .5, .75, 1][res.stars]), copper: 20 * res.stars, msg: 'Reviens demain pour dix autres mots.' + tokMsg(tkw, mats) });
   tab = 'bastion'; buildingView('library');
 }
 // Rumeur du jour (Auberge niv. 3) : trois écoutes tirées des quêtes terminées, un jeton de bataille à la clé
@@ -965,7 +970,7 @@ function bgPaneHTML(c) {
     <div class="small muted">${c.pvp.honor} points d'honneur${next ? ` · prochain rang : ${esc(next[c.faction])} (${next.honor})` : ' · rang suprême atteint'}</div></div></div>
     ${next ? `<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100, (c.pvp.honor - prev) / (next.honor - prev) * 100)}%"></i></div>` : ''}${gate ? `<p class="small" style="color:var(--gold)">${gate}</p>` : ''}
     <div class="item" style="margin-top:10px"><span class="row" style="gap:8px">${icon('token', { frame: false, size: 22, color: '#ffd24a' })}<b>Jetons de bataille</b></span><span>${c.pvp.tokens} / ${P.tokenCap}</span></div>
-    <p class="small muted">Une bataille coûte un jeton, et tu en gardes 3 au plus. À partir du niveau 10, ils se gagnent en apprenant : un élite vaincu pour la première fois, un donjon entièrement nettoyé, ou une révision à 3 étoiles (une fois par jour). Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
+    <p class="small muted">Une bataille coûte un jeton, et tu en gardes 5 au plus. À partir du niveau 10, ils se gagnent en apprenant : un élite ou un donjon vaincu pour la première fois (puis, rejoués, le premier du jour), une révision à 3 étoiles, les mots du jour à 3 étoiles, ou l'or au glyphe du jour. Les champs de bataille ne donnent pas d'XP : seulement de l'honneur.</p>
     <details><summary class="small">Les 14 rangs</summary><div class="list small">${P.ranks.map((R, i) => `<div class="item ${i < r ? '' : 'muted'}"><span>${i + 1}. ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div></details></div>
   <h3>${icon('honor', { frame: false, size: 22 })} Intendant ${c.faction === 'H' ? 'de la Horde' : 'de l\'Alliance'}</h3><p class="small muted">Équipement de champ de bataille : aussi bon qu'un objet de donjon, mais une partie de ses points va dans la Résilience, qui réduit les coups critiques adverses.</p><div class="list">${P.gear.map(g => { const k = `${g.item}_${c.faction}`, it = item(k), own = c.inv.includes(k), ok = r >= g.rank && c.copper >= g.price && !own; return `<div class="card ${r >= g.rank ? '' : 'locked'}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">${it.slot} · ${statLine(c, k)}</div><div class="small">${own ? 'Acheté' : `${money(g.price)} · rang ${g.rank} (${esc(P.ranks[g.rank - 1][c.faction])})`}</div></div>${own ? '' : `<button class="btn small" data-gear="${g.item}" ${ok ? '' : 'disabled'}>Acheter</button>`}</div>`; }).join('')}</div>`;
   return h;
@@ -995,7 +1000,7 @@ function bgView(id) {
       <div class="item"><span>${esc(P.shop.find(s => s.id === 'potion').name)}</span><span class="small muted">× ${c.bag.potion || 0}</span></div>
       <p class="small muted">L'élixir et la pierre servent pour tout le match. La potion se boit au moment clé d'une scène, si tu le décides (une par match).</p></div>
     <button class="btn block" data-go ${c.pvp.tokens > 0 ? '' : 'disabled'}>${icon('token', { frame: false, size: 18 })} Entrer dans la bataille (1 jeton · il t'en reste ${c.pvp.tokens})</button>
-    ${c.pvp.tokens > 0 ? '' : '<p class="small center" style="color:var(--gold)">Plus de jetons : vaincs un élite, nettoie un donjon, ou réussis une révision avec 3 étoiles.</p>'}`;
+    ${c.pvp.tokens > 0 ? '' : '<p class="small center" style="color:var(--gold)">Plus de jetons : vaincs un élite ou nettoie un donjon (même rejoué, une fois par jour), ou fais 3 étoiles en révision ou aux mots du jour.</p>'}`;
   $('[data-back]').onclick = toBG;
   $('[data-editsquad]')?.addEventListener('click', () => buildingView('barracks'));
   $('[data-go]').onclick = () => {
@@ -1377,7 +1382,8 @@ async function scribeView(back) {
     if (!r.m) { toast('Pas encore : réessaie quand tu veux.'); return scribeView(back); }
     c.write.day = day; c.write.dayM = r.m;
     const mats = r.m === 3 ? giveMats(c, { scroll: 1 }) : null, lv = levelOf(c.xp);
-    await results({ title: 'Glyphe du jour', stars: r.m, xp: Math.round(lv.need * .03 * [0, .5, .75, 1][r.m]), copper: 15 * r.m, msg: `${medalIco(r.m)} ${MEDALS[r.m]}.` + (mats ? tokMsg(0, mats) : '') });
+    const tkg = r.m >= 3 ? giveTokens(c, 1) : 0;   // médaille d'or au glyphe du jour : un jeton
+    await results({ title: 'Glyphe du jour', stars: r.m, xp: Math.round(lv.need * .03 * [0, .5, .75, 1][r.m]), copper: 15 * r.m, msg: `${medalIco(r.m)} ${MEDALS[r.m]}.` + tokMsg(tkg, mats || {}) });
     scribeView(back);
   });
   $$('[data-sl]').forEach(b => b.onclick = async () => {
@@ -2620,7 +2626,7 @@ function lootHTML({ k, prev, on }) {
 async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0 }) {
   const c = me(); listening(false); jingle('victory');
   const lvFrom = levelOf(c.xp).level;
-  copper = Math.round(copper * copperMult(c));                          // Hôtel niv. 2
+  copper = Math.round(copper * GOLD_K * copperMult(c));                  // gains relevés, puis Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
   const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.tal && `+${g.tal} talents`, g.mode && `+${g.mode} mode A2`, g.rest && `+${g.rest} repos`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
@@ -2658,7 +2664,7 @@ async function finishElite(u, res) {
   delete c.dhp; delete c.dflags; // l'élite vaincu, on entre dans le donjon avec tous ses PV
   c.kills[key] = (c.kills[key] || 0) + 1; mission(c, 'kill');
   const xp = Math.round(rewardXP(u, 'elite') * (first ? 1 : .15));
-  const tk = first ? giveTokens(c, 1) : 0;
+  const tk = first ? giveTokens(c, 1) : replayTok(c);   // rejoué : un jeton, la première victoire du jour
   const mats = giveMats(c, { stone: (first ? 4 : 0) + (talentFx(c).questRes ? 2 : 0) });
   const ins = first ? 1 : 0; c.insignia += ins;
   if (await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: (first ? 300 : 50) + (res.bonusCopper || 0), loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'elite', u)), tk }) === 'bg') return toBG();
@@ -2692,7 +2698,7 @@ async function finishBoss(u, b, res) {
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli
   if (cleared && first) c.dungeonsDone++;
-  const tk = cleared && first ? giveTokens(c, 1) : 0; // un jeton pour le donjon entier, pas par boss
+  const tk = !cleared ? 0 : first ? giveTokens(c, 1) : replayTok(c); // un jeton pour le donjon entier, pas par boss ; rejoué : le premier du jour
   const rm = TFb.resDouble ? 2 : 1, stoneN = (lastB && TFb.dungeonStone ? 1 : 0) * rm;   // Récolte élémentaire, Terre-mère
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;

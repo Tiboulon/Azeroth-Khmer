@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.75.0 — Plus d'or, plus de jetons de bataille
+*18 décembre 2026*
+
+- Toutes les récompenses en pièces sont relevées de moitié (quêtes, élites, donjons, révisions, mots du jour, examen…).
+- Jetons de bataille : un élite ou un donjon rejoué rapporte un jeton à la première victoire du jour.
+- Nouveaux jetons : 3 étoiles aux mots du jour, médaille d'or au glyphe du jour.
+- On peut garder 5 jetons au lieu de 3.
+
 ## 0.74.2 — Musique de raid dès la présentation
 *18 décembre 2026*
 
