@@ -564,7 +564,16 @@ wire.bag = c => {
       if (await modal(`<h2>Tout vendre ?</h2><p>${ks.length} objet${ks.length > 1 ? 's' : ''} qui ne servent à personne. Le marchand t'en donne ${money(tot)}.</p>`, [{ t: 'Tout vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
       let got = 0; ks.forEach(k => { got += sellItem(c, k) || 0; }); sfx('coin'); saveLocal(); toast(`Vendu : ${money(got)}.`); re();
     });
-  } else $$('[data-eq]').forEach(b => b.onclick = () => { const k = b.dataset.eq, it = item(k); c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); re(); });
+  } else $$('[data-eq]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.eq, it = item(k), worn = itemWorn(c, k);
+    // un objet que personne ne porte peut aussi se vendre ici, même si le jeu l'estime utile
+    if (!worn) {
+      const pick = await modal(`<h2 class="q${it.q}">${esc(it.name)}</h2><p>L'équiper, ou le vendre au marchand pour ${money(sellPrice(c, k))} ?</p>`, [{ t: 'Équiper' }, { t: `Vendre · ${money(sellPrice(c, k))}` }, { t: 'Annuler', c: 'ghost' }]);
+      if (pick === 1) { if (sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } return re(); }
+      if (pick !== 0) return;
+    }
+    c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); re();
+  });
   $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); re(); });
 };
 

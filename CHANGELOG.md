@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.76.2 — Vendre depuis le Sac
+*18 décembre 2026*
+
+- Sac, onglet Héros : toucher un objet que personne ne porte propose maintenant « Équiper » ou « Vendre », même s'il n'est pas dans le bric-à-brac.
+
 ## 0.76.1 — Cuisine plus fluide
 *18 décembre 2026*
 
