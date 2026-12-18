@@ -507,30 +507,65 @@ function fxDiff(c, k) {
   return out.length ? `<div class="fxd small">Pour toi : ${out.join(' · ')}</div>` : '<div class="fxd small muted">Pour toi : aucun changement</div>';
 }
 const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
-function bagView(c) {
-  // sections par emplacement (ordre de la fiche du héros) ; dans chacune : équipé d'abord, puis rareté, puis niveau d'objet
-  const inv = [...new Set(c.inv)].filter(k => item(k));
-  const order = (a, b) => (c.eq[item(b).slot] === b) - (c.eq[item(a).slot] === a) || item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
-  const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))];
-  const fresh = new Set(c.fresh || []); if (c.fresh?.length) { c.fresh = []; saveLocal(); } // vus : la pastille s'efface
-  const sections = slots.map(sl => { const ks = inv.filter(k => item(k).slot === sl).sort(order); return ks.length ? `<h3 class="slot-h">${esc(sl[0].toUpperCase() + sl.slice(1))}</h3><div class="list">${ks.map(k => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card" data-eq="${k}"><div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${fresh.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div>${on ? '' : fxDiff(c, k)}</div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : (() => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; })()}</button>`; }).join('')}</div>` : ''; }).join('');
-  const P = D.pvp;
-  const shop = P ? `<div class="panel"><h3>${icon('shop', { frame: false, size: 22 })} Marchand</h3><div class="list">${P.shop.map(x => `<div class="item"><span class="row grow" style="gap:8px;align-items:flex-start">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<span><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><span class="small muted" style="display:block">${esc(x.desc)}</span></span></span><button class="btn small shopbtn" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`).join('')}</div></div>` : '';
-  return `<h2>Sac</h2>${shop}
-  <div class="row" style="justify-content:space-between;gap:8px"><p class="small muted">${sellMode ? `<b style="color:#ffd24a">Mode vente</b> : touche un objet pour le vendre (les objets portés ne se vendent pas).` : 'Touche un objet pour l\'équiper.'}</p><button class="btn small ${sellMode ? '' : 'ghost'}" data-sellmode>${sellMode ? 'Terminer' : '💰 Vendre'}</button></div>
-  <div class="${sellMode ? 'selling' : ''}">${sections || '<p class="muted">Ton sac est vide.</p>'}</div>`;
+// Sac : l'équipement du héros en grille (une case par emplacement), les recrues, et le bric-à-brac à vendre
+let bagTab = 'hero', bagSlot = null, bagShop = false;
+// ce qui ne sert à personne : ni porté, ni meilleur que ce que portent le héros ou une recrue à cet emplacement
+function bagJunk(c, k) {
+  if (itemWorn(c, k)) return false;
+  const sl = item(k).slot;
+  if (worth(c, 'hero', k) > worth(c, 'hero', c.eq[sl])) return false;
+  // une recrue compte si l'objet améliore ce qu'elle porte déjà (ses emplacements vides se gèrent à la Caserne)
+  return !(c.recruits || []).some(r => r.eq?.[sl] && worth(c, r, k) > worth(c, r, r.eq[sl]));
 }
-let sellMode = false;
+function bagView(c) {
+  const inv = [...new Set(c.inv)].filter(k => item(k));
+  const order = (a, b) => item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
+  const fresh = new Set(c.fresh || []); if (c.fresh?.length) { c.fresh = []; saveLocal(); }   // vus : la pastille s'efface
+  const junk = inv.filter(k => bagJunk(c, k)).sort(order), useful = inv.filter(k => !junk.includes(k));
+  const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))];
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const ic = (k, size = 30) => icon(itemIco(k), { frame: false, size, color: QHEX[item(k).q] });
+  const who = k => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; };
+  const row = (k, extra = '') => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card bagrow" data-eq="${k}" ${on ? 'disabled' : ''}><div class="bico">${ic(k)}</div><div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${fresh.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div>${on ? '' : fxDiff(c, k)}</div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : who(k)}${extra}</button>`; };
+  const P = D.pvp;
+  const shop = bagShop && P ? `<div class="panel"><h3>${icon('shop', { frame: false, size: 22 })} Marchand</h3><div class="list">${P.shop.map(x => `<div class="item"><span class="row grow" style="gap:8px;align-items:flex-start">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<span><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><span class="small muted" style="display:block">${esc(x.desc)}</span></span></span><button class="btn small shopbtn" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`).join('')}</div></div>` : '';
+  const tabs = [['hero', 'Héros'], ['rec', 'Recrues'], ['junk', `Bric-à-brac${junk.length ? ` (${junk.length})` : ''}`]];
+  let body = '';
+  if (bagTab === 'hero') {
+    const cell = sl => { const k = c.eq[sl], alt = useful.filter(x => item(x).slot === sl && x !== k), nw = alt.some(x => fresh.has(x)) || (k && fresh.has(k));
+      return `<button class="bagcell ${bagSlot === sl ? 'sel' : ''} ${k ? '' : 'empty'}" data-bslot="${esc(sl)}" style="--qc:${k ? QHEX[item(k).q] : 'var(--line)'}">${k ? ic(k, 34) : icon(SLOT_ICO[sl] || 's_chest', { frame: false, size: 34, color: '#5a5040' })}<span class="bsl">${esc(cap(sl))}</span>${alt.length ? `<span class="bcount ${nw ? 'new' : ''}">${alt.length}</span>` : ''}</button>`; };
+    const list = bagSlot ? (() => { const ks = useful.filter(k => item(k).slot === bagSlot).sort((a, b) => (c.eq[bagSlot] === b) - (c.eq[bagSlot] === a) || order(a, b)); return `<h3 class="slot-h">${esc(cap(bagSlot))}</h3>${ks.length ? `<div class="list">${ks.map(k => row(k)).join('')}</div>` : '<p class="small muted">Rien d\'autre pour cet emplacement (ce qui ne sert à personne est dans le bric-à-brac).</p>'}`; })()
+      : '<p class="small muted center">Touche un emplacement pour voir ce que tu peux y mettre. Le chiffre : les objets utiles qui attendent dans le sac.</p>';
+    body = `<div class="baggrid">${slots.map(cell).join('')}</div>${list}`;
+  } else if (bagTab === 'rec') {
+    body = (c.recruits || []).length ? c.recruits.map(r => { const ks = Object.values(r.eq || {}).filter(k => item(k)); return `<h3 class="slot-h">${esc(r.name)} <span class="small muted">· ${esc(recruitInfo(r).S.name)}</span></h3>${ks.length ? `<div class="bagmini">${ks.map(k => `<div class="bmi">${ic(k, 24)}<span><b class="q${item(k).q}">${esc(item(k).name)}</b><span class="small muted"> · ${esc(item(k).slot)}</span></span></div>`).join('')}</div>` : '<p class="small muted">Rien sur le dos pour l\'instant.</p>'}`; }).join('') + '<p class="small muted">Pour changer leur équipement : Bastion, Caserne.</p>'
+      : '<p class="muted">Pas encore de recrue. Elles se recrutent à la Caserne du Bastion.</p>';
+  } else {
+    const tot = junk.reduce((a, k) => a + sellPrice(c, k), 0);
+    body = junk.length ? `<div class="row" style="justify-content:space-between;gap:8px;margin:8px 0"><p class="small muted">Moins bon que ce que vous portez, toi et tes recrues. Touche un objet pour le vendre seul.</p><button class="btn small" data-sellall>💰 Tout vendre · ${money(tot)}</button></div><div class="list">${junk.map(k => row(k, `<span class="small" style="color:#ffd24a">${money(sellPrice(c, k))}</span>`)).join('')}</div>`
+      : '<p class="muted">Rien à vendre : tout ce que tu as sert à quelqu\'un.</p>';
+  }
+  return `<div class="row" style="justify-content:space-between;align-items:center"><h2>Sac</h2>${P ? `<button class="btn small ${bagShop ? '' : 'ghost'}" data-shop>${icon('shop', { frame: false, size: 16 })} Marchand</button>` : ''}</div>${shop}
+  <div class="bagtabs">${tabs.map(([id, t]) => `<button class="btn small ${bagTab === id ? '' : 'ghost'}" data-btab="${id}">${t}</button>`).join('')}</div>${body}`;
+}
 wire.bag = c => {
-  $('[data-sellmode]')?.addEventListener('click', () => { sellMode = !sellMode; const y = scrollY; hub(); scrollTo(0, y); });
-  if (sellMode) return $$('[data-eq]').forEach(b => b.onclick = async () => {
-    const k = b.dataset.eq, it = item(k);
-    if (itemWorn(c, k)) return toast('Cet objet est porté : retire-le avant de le vendre.');
-    if (await modal(`<h2>Vendre ${esc(it.name)} ?</h2><p>Le marchand t'en donne ${money(sellPrice(c, k))}.</p>`, [{ t: 'Vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
-    const p = sellItem(c, k); if (p) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } const y = scrollY; hub(); scrollTo(0, y);
-  });
-  $$('[data-eq]').forEach(b => b.onclick = () => { const k = b.dataset.eq, it = item(k); c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); const y = scrollY; hub(); scrollTo(0, y); });
-  $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); const y = scrollY; hub(); scrollTo(0, y); });
+  const re = () => { const y = scrollY; hub(); scrollTo(0, y); };
+  $('[data-shop]')?.addEventListener('click', () => { bagShop = !bagShop; re(); });
+  $$('[data-btab]').forEach(b => b.onclick = () => { bagTab = b.dataset.btab; re(); });
+  $$('[data-bslot]').forEach(b => b.onclick = () => { bagSlot = bagSlot === b.dataset.bslot ? null : b.dataset.bslot; re(); });
+  if (bagTab === 'junk') {
+    $$('[data-eq]').forEach(b => b.onclick = async () => {
+      const k = b.dataset.eq, it = item(k);
+      if (await modal(`<h2>Vendre ${esc(it.name)} ?</h2><p>Le marchand t'en donne ${money(sellPrice(c, k))}.</p>`, [{ t: 'Vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
+      if (sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } re();
+    });
+    $('[data-sellall]')?.addEventListener('click', async () => {
+      const ks = [...new Set(c.inv)].filter(k => item(k) && bagJunk(c, k)), tot = ks.reduce((a, k) => a + sellPrice(c, k), 0);
+      if (await modal(`<h2>Tout vendre ?</h2><p>${ks.length} objet${ks.length > 1 ? 's' : ''} qui ne servent à personne. Le marchand t'en donne ${money(tot)}.</p>`, [{ t: 'Tout vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
+      let got = 0; ks.forEach(k => { got += sellItem(c, k) || 0; }); sfx('coin'); saveLocal(); toast(`Vendu : ${money(got)}.`); re();
+    });
+  } else $$('[data-eq]').forEach(b => b.onclick = () => { const k = b.dataset.eq, it = item(k); c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); re(); });
+  $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); re(); });
 };
 
 /* ---- Options ---- */

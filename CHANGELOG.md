@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.76.0 — Un sac lisible, une réputation qui se voit
+*18 décembre 2026*
+
+- Sac refait en trois onglets : Héros, Recrues, Bric-à-brac.
+- Héros : ton équipement en grille, une case par emplacement (icône et couleur de rareté). Le chiffre sur une case : les objets utiles qui attendent dans le sac. Touche une case pour ne voir que cet emplacement, avec ce que chaque objet change pour toi.
+- Recrues : ce que porte chaque recrue, d'un coup d'œil.
+- Bric-à-brac : tout ce qui est moins bon que ce que tu portes et que n'améliore aucune recrue, avec un bouton « Tout vendre » et le prix total.
+- Le marchand passe derrière un bouton en haut du sac.
+- Cuisine : la réputation de l'auberge devient une barre façon WoW (Neutre, Amical, Honoré), avec les récompenses marquées dessus ; elle se remplit sous tes yeux après chaque commande servie.
+
 ## 0.75.0 — Plus d'or, plus de jetons de bataille
 *18 décembre 2026*
 

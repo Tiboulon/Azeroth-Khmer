@@ -553,16 +553,25 @@ const orderSay = o => ['សូម', ...o.mods.map(([m, k]) => MODS[m].km(k))].jo
 const orderTr = o => `saum ${o.mods.map(([m, k]) => MODS[m].tr(k)).join(' ')}`;
 const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
 const tipOf = (d, perfect) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1));
+// Barre de réputation de l'auberge, façon WoW : paliers, récompenses marquées sur la barre ; from = valeur avant le gain (animée)
+const REP_ST = [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#2f8cff']];
+function repBarHTML(rep, from = rep) {
+  const T = INN().rep, max = T[T.length - 1][0], pc = v => Math.min(100, v / max * 100), st = [...REP_ST].reverse().find(x => rep >= x[0]), nx = T.find(x => rep < x[0]);
+  return `<div class="repbar" style="--rc:${st[2]}"><div class="replab"><b style="color:${st[2]}">${st[1]}</b><span class="small muted">${Math.min(rep, max)} / ${max}</span></div>
+    <div class="reptrack"><i class="repfill" data-to="${pc(rep)}" style="width:${pc(from)}%"></i>${T.map(([n, name]) => `<span class="repmark ${rep >= n ? 'got' : ''}" style="left:${pc(n)}%" title="${esc(name)}">${rep >= n ? '★' : '◆'}</span>`).join('')}</div>
+    <div class="small ${nx ? 'muted' : ''}" style="margin-top:4px">${nx ? `Prochaine récompense à ${nx[0]} : <b>${esc(nx[1])}</b> (${esc(nx[2] || '')})` : '<span style="color:var(--gold)">Toutes les récompenses de l\'auberge sont à toi.</span>'}</div></div>`;
+}
+const animRep = () => setTimeout(() => document.querySelectorAll('.repfill[data-to]').forEach(f => { f.style.width = f.dataset.to + '%'; }), 80);
 function innHTML(c) {
   const S = innOrders(c), [kn, kw] = INN().keeper[fac(c)], rep = S.rep || 0, nx = INN().rep.find(x => rep < x[0]);
   if (!S.list.length) return '';
   return `<div class="panel inn"><h3>${bare('k_pot', '#ffb03a', 22)} Commandes de l'auberge</h3><div class="master"><b>${esc(kn)}</b> <span class="small muted">· ${esc(kw)}</span><div class="small"><i>${esc(INN().keeperLine[fac(c)])}</i></div></div>
     <div class="list">${S.list.map((o, i) => { const d = dishById(o.d); return `<div class="item order ${o.done ? 'done' : ''}"><span class="grow"><b>${esc(o.who)}</b> <span class="small muted">· ${esc(d.name)}</span><div class="note"><button class="rsay" data-kmsay="${esc(orderSay(o))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(o))} »</span>${c.opts?.translit ? `<span class="tr">${esc(orderTr(o))}</span>` : ''}${o.done ? `<span class="small" style="color:${o.done === 2 ? '#7fe08a' : '#ff8a6a'}">${o.done === 2 ? '✓' : '✗'} ${esc(orderFr(o))}</span>` : ''}</div></span>${o.done ? '' : `<button class="btn small" data-order="${i}">Préparer</button>`}</div>`; }).join('')}</div>
     <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas, mais pas de points de Cuisine. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
-    <p class="small">Réputation de l'auberge : <b>${rep}</b>${nx ? ` · prochaine récompense à ${nx[0]} : ${esc(nx[1])}` : ' · toutes les récompenses obtenues'}</p></div>`;
+    <h3 style="margin-top:12px">Réputation de l'auberge</h3>${repBarHTML(rep)}</div>`;
 }
 async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
-  const S = innOrders(c), perfect = ok && !errs;
+  const S = innOrders(c), perfect = ok && !errs, rep0 = S.rep || 0;
   o.done = ok ? 2 : 1; let msg = '';
   if (ok) {
     const tip = tipOf(d, perfect); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
@@ -570,7 +579,8 @@ async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
     msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p>${disorder ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas de pourboire doublé.</p>' : ''}<p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
   } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   saveLocal(); sfx(ok ? 'loot' : 'ko');
-  await modal(`<div class="center">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 64)}</div><h2>${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}`, [{ t: 'Retour à la cuisine' }]);
+  const pm = modal(`<div class="center">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 64)}</div><h2>${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}${ok ? repBarHTML(S.rep, rep0) : ''}`, [{ t: 'Retour à la cuisine' }]);
+  if (ok) animRep(); await pm;
   cookingView(c);
 }
 function stove(c, d, order) {
