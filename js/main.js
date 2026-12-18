@@ -2399,7 +2399,7 @@ function examItems(c, sj) {
 
 function examView() {
   const c = me(), E = D.exam, X = examOf(c);
-  themeOn(RAID);
+  themeOn(RAID); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
   const ready = X.date !== today() || examForce, miss = examAudioMissing();
   app.innerHTML = hudHTML(c) + `<div class="row" style="margin-top:8px"><button class="btn ghost small" data-back>‹ Carte</button></div>
     <div class="panel center">${icon('pirateflag', { size: 72, color: RAID.c, bg: RAID.bg })}<h2>${esc(E.title)}</h2><p class="small muted">${esc(E.place || '')}</p><p>${esc(E.intro)}</p></div>

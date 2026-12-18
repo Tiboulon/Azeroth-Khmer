@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.74.2 — Musique de raid dès la présentation
+*18 décembre 2026*
+
+- La musique de la Voile sanglante démarre dès qu'on ouvre le raid depuis la carte, pendant sa présentation, avant même de monter à l'abordage.
+
 ## 0.74.1 — Pêche : une zone verte toujours vivante
 *18 décembre 2026*
 
