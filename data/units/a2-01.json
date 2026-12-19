@@ -154,13 +154,23 @@
     "id": "blind",
     "name": "Souffle de Jade",
     "win": "tu détournes les yeux à temps : riposte double",
-    "lose": "le souffle de Jade t'endort à moitié, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles"
+    "lose": "le souffle de Jade t'endort à moitié, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles",
+    "km": {
+     "name": "ដង្ហើមរបស់ Jade",
+     "win": "អ្នកបែរមុខចេញទាន់៖ វាយតបពីរដង",
+     "lose": "ដង្ហើមរបស់ Jade ធ្វើឲ្យអ្នកងងុយដេក ហើយនៅសំណួរបន្ទាប់ ចម្លើយបាត់ក្រោយ ៣ វិនាទី៖ ចាំវាឲ្យបាន"
+    }
    },
    "H": {
     "id": "hex",
     "name": "Maléfice magram",
     "win": "tu brises le maléfice : riposte double",
-    "lose": "il plante un totem vaudou, et tes 2 bonnes réponses suivantes frappent le totem au lieu de lui"
+    "lose": "il plante un totem vaudou, et tes 2 bonnes réponses suivantes frappent le totem au lieu de lui",
+    "km": {
+     "name": "បណ្ដាសា Magram",
+     "win": "អ្នកបំបែកបណ្ដាសា៖ វាយតបពីរដង",
+     "lose": "វាដោត totem មួយ ហើយចម្លើយត្រូវ ២ បន្ទាប់របស់អ្នក វាយ totem ជំនួសវា"
+    }
    }
   },
   "name": {
@@ -328,6 +338,10 @@
       ],
       [
        "ផ្លាស់ប្ដូរ",
+       1
+      ],
+      [
+       "ចាប់ផ្ដើម",
        1
       ]
      ],
@@ -638,6 +652,10 @@
       [
        "មួយសប្ដាហ៍",
        1
+      ],
+      [
+       "ខែមិនា",
+       0
       ]
      ],
      "km": {

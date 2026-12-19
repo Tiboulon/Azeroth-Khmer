@@ -90,6 +90,15 @@ def review_repeat(texts):
         print("data/repeat.json mis à jour : relance le script sans --repeat pour régénérer ces audios.")
 
 
+def bump(old, name):
+    """Un audio régénéré garde le même nom de fichier : on ajoute ?v=N dans le manifeste, sinon les téléphones
+    qui ont déjà l'ancienne version en cache (le service worker garde l'audio pour le hors-ligne) ne la remplaceraient jamais."""
+    if not old or old.split("?")[0] != name:
+        return name
+    m = re.search(r"\?v=(\d+)$", old)
+    return f"{name}?v={int(m.group(1)) + 1 if m else 2}"
+
+
 def collect():
     texts = {}  # texte -> voix
 
@@ -129,7 +138,7 @@ def collect():
 
     for dp, _, fs in os.walk(DATA):
         for f in fs:
-            if f.endswith(".json") and f != "translit.json":
+            if f.endswith(".json") and f not in ("translit.json", "kmui.json", "changelog.json"):  # ni lexique de translittération, ni libellés d'interface
                 with open(os.path.join(dp, f), encoding="utf-8") as fh:
                     walk(json.load(fh))
     return texts
@@ -225,7 +234,7 @@ def main():
             continue
         with open(os.path.join(AUDIO, name), "wb") as fh:
             fh.write(audio)
-        manifest[f"{v}|{t}"] = name
+        manifest[f"{v}|{t}"] = bump(manifest.get(f"{v}|{t}"), name)
         if st != t:
             pron[f"{v}|{t}"] = st
         else:

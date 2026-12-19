@@ -32,7 +32,7 @@ def loud(x):
 KW = "highpass=f=100,treble=g=4:f=1500"
 
 def target_level(manifest):
-    tts = sorted({v for k, v in manifest.items() if k.startswith("f|") and not v.startswith("rec-") and len(k) <= 8})[:80]
+    tts = sorted({v.split("?")[0] for k, v in manifest.items() if k.startswith("f|") and not v.startswith("rec-") and len(k) <= 8})[:80]
     vals = [loud(decode(os.path.join(AUDIO, f), KW)) for f in tts if os.path.exists(os.path.join(AUDIO, f))]
     return float(np.median(vals))
 

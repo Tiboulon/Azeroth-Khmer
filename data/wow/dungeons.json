@@ -1415,7 +1415,11 @@
      "id": "frenzy",
      "name": "Frénésie du satyre",
      "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
-     "step": 10
+     "step": 10,
+     "km": {
+      "name": "កំហឹងរបស់ satyre",
+      "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+     }
     },
     "loot": [
      "mara1_vyle_0",
@@ -1447,7 +1451,11 @@
      "id": "ice",
      "name": "Épines paralysantes",
      "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer.",
-     "taps": 4
+     "taps": 4,
+     "km": {
+      "name": "បន្លាធ្វើឲ្យស្ពឹក",
+      "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។"
+     }
     },
     "loot": [
      "mara1_razor_0",
@@ -1478,7 +1486,11 @@
      "name": "Rejetons de Noxxion",
      "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton.",
      "seconds": 15,
-     "awaken": 2
+     "awaken": 2,
+     "km": {
+      "name": "កូនភក់របស់ Noxxion",
+      "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។"
+     }
     },
     "loot": [
      "mara1_nox_0",
@@ -1517,7 +1529,11 @@
      "desc": "Chaque erreur charge Atal'alarion. À la 3e charge, il frappe le sol : cette erreur te coûte 20 PV de plus, puis les charges retombent. Trois bonnes réponses d'affilée les dissipent.",
      "max": 3,
      "dmg": 20,
-     "clear": 3
+     "clear": 3,
+     "km": {
+      "name": "រញ្ជួយដី",
+      "desc": "ខុសម្ដង Atal'alarion សាកថាមពលម្ដង។ ខុស ៣ ដង វាវាយដី៖ អ្នកខាត 20 PV ថែមទៀត រួចថាមពលនោះអស់។ ឆ្លើយត្រូវ ៣ ដងជាប់គ្នា ថាមពលនោះក៏អស់ដែរ។"
+     }
     },
     "loot": [
      "st1_atal_0",
@@ -1550,7 +1566,11 @@
      "name": "Malédiction du prophète",
      "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
      "after": 7,
-     "step": 2
+     "step": 2,
+     "km": {
+      "name": "បណ្ដាសារបស់ហោរា",
+      "desc": "ក្រោយ ៧ វិនាទី បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។"
+     }
     },
     "loot": [
      "st1_jamm_0",
@@ -1581,7 +1601,11 @@
      "name": "Sang corrompu",
      "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie.",
      "seconds": 15,
-     "half": 10
+     "half": 10,
+     "km": {
+      "name": "ឈាមពុល",
+      "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល មានពេលតែ ១០ វិនាទី។"
+     }
     },
     "loot": [
      "st1_avatar_0",

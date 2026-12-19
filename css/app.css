@@ -2,7 +2,6 @@
 @font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-khmer-600-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
 @font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Kantumruy";src:url(../fonts/kantumruy-pro-latin-700-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Moul";src:url(../fonts/moul-khmer-400-normal.woff2) format("woff2");unicode-range:U+1780-17FF,U+19E0-19FF,U+25CC}
 @font-face{font-family:"Marcellus SC";src:url(../fonts/marcellus-sc-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
@@ -26,10 +25,10 @@ body[data-f="A"]{--tint:#22396e}
 body[data-f="H"]{--tint:#62201a}
 #app{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(10px + var(--safe-t)) 14px calc(90px + var(--safe-b))}
 .loading{text-align:center;padding-top:40vh;color:var(--muted)}
-h1,h2,h3,.title{font-family:"Marcellus SC","Moul",Georgia,serif;font-weight:400;color:var(--gold);letter-spacing:.02em;margin:.3em 0}
+h1,h2,h3,.title{font-family:"Marcellus SC","Kantumruy",Georgia,serif;font-weight:400;color:var(--gold);letter-spacing:.02em;margin:.3em 0}
 h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .km{font-family:"Kantumruy",sans-serif;font-size:1.25em;line-height:1.9}
-.km-title{font-family:"Moul",serif;color:var(--gold)}
+.km-title{font-family:"Kantumruy",sans-serif;font-weight:600;color:var(--gold)}
 .tr{display:block;font-size:.72rem;color:var(--muted);font-style:italic;line-height:1.2}
 .muted{color:var(--muted)}.small{font-size:.85rem}.center{text-align:center}
 .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 2px 0 #00000055,inset 0 1px 0 #ffffff0d}
@@ -65,10 +64,10 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .item{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #3a2d1b;border-radius:8px;background:#0007}
 .item .slot{color:var(--muted);font-size:.8rem}
 /* exercices */
-.ex{padding:4px 0}
-.kind{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ex{padding:12px 2px 4px}
+.kind{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
 .prompt{font-size:1.1rem;margin:.5em 0 .8em}
-.ctx{background:#0006;border-left:3px solid var(--gold2);padding:8px 12px;border-radius:6px;margin:8px 0}
+.ctx{background:#0006;border-left:3px solid var(--gold2);padding:10px 14px;border-radius:6px;margin:10px 0}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{appearance:none;border:1px solid var(--line);background:#2b2218;color:var(--text);font:inherit;padding:12px 14px;border-radius:10px;text-align:left;cursor:pointer;min-height:52px}
 .opt.ok{border-color:var(--ok);background:#163d1f}.opt.ko{border-color:var(--ko);background:#4a1612}
@@ -81,7 +80,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pairs .col{display:flex;flex-direction:column;gap:8px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.cat{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:80px;cursor:pointer;background:#0004}
+.cat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:80px;cursor:pointer;background:#0004}
 .cat h4{margin:0 0 6px;font-size:.85rem;color:var(--gold)}
 .inp{width:100%;font:inherit;font-size:1.3rem;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a0805;color:var(--text)}
 .say{appearance:none;border:1px solid var(--gold2);background:#3a2c1a;color:var(--gold);border-radius:50%;width:56px;height:56px;font-size:1.5rem;cursor:pointer}
@@ -99,7 +98,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .abil[disabled]{opacity:.35}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.float{position:fixed;left:50%;top:35%;transform:translateX(-50%);font-family:"Marcellus SC",serif;font-size:2rem;color:var(--gold);pointer-events:none;animation:up 1s forwards;z-index:50;text-shadow:0 2px 4px #000}
+.float{position:fixed;left:50%;top:35%;transform:translateX(-50%);font-family:"Marcellus SC","Kantumruy",serif;font-size:2rem;color:var(--gold);pointer-events:none;animation:up 1s forwards;z-index:50;text-shadow:0 2px 4px #000}
 @keyframes up{to{transform:translate(-50%,-80px);opacity:0}}
 #toasts{position:fixed;top:calc(10px + var(--safe-t) + var(--edge, 0px));left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .toast{background:#1c1610f5;border:1px solid var(--gold2);color:var(--text);padding:10px 14px;border-radius:10px;max-width:90%;box-shadow:0 4px 12px #000a}
@@ -115,7 +114,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .faction .emb{font-size:2.6rem;display:block}
 textarea.code{width:100%;min-height:110px;font-family:ui-monospace,monospace;font-size:.75rem;background:#0a0805;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;word-break:break-all}
 .switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
-.mech{border:1px solid #ff6b2a88;background:#3a1a0a88;border-radius:8px;padding:6px 10px;font-size:.85rem;margin:6px 0}
+.mech{border:1px solid #ff6b2a88;background:#3a1a0a88;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:6px 0}
 .hidden{display:none!important}
 
 .race-box{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:12px;background:#0006}
@@ -199,7 +198,8 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 /* Capacités signatures des boss */
 #ex.molten .ex{border:2px solid #ff5a1f;box-shadow:0 0 18px #ff5a1f88}
 #ex.bomb .ex{border:2px solid #ffcf3a;box-shadow:0 0 18px #ffcf3a88}
-.mflag{text-align:center;font-weight:700;font-size:.9rem;margin:4px 0;color:#ffb38a}
+#ex.molten .ex,#ex.bomb .ex{padding:16px 14px 14px;border-radius:14px;margin-top:8px}
+.mflag{text-align:center;font-weight:700;font-size:.9rem;margin:6px 0 12px;padding:0 8px;color:#ffb38a}
 #ex.rooted .opt,#ex.rooted .tile,#ex.rooted input,#ex.rooted [data-check]{pointer-events:none;opacity:.35;filter:sepia(1) hue-rotate(60deg)}
 #ex.faded .prompt,#ex.faded .ctx,#ex.faded .bubble,#ex.faded .bigq{visibility:hidden}
 .netov{position:absolute;inset:0;z-index:5;border:0;border-radius:14px;background:repeating-linear-gradient(45deg,#0d3b4daa 0 6px,#1b6c84aa 6px 9px),repeating-linear-gradient(-45deg,transparent 0 6px,#1b6c84aa 6px 9px);color:#fff;font-weight:800;font-size:1.2rem;text-shadow:0 1px 3px #000}
@@ -394,7 +394,7 @@ body.hit::after{animation:hitflash .45s ease-out}
 .ps .up{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.7rem;line-height:1;color:#0d0a07;background:#8fe39e;border-radius:6px;padding:2px 3px;box-shadow:0 0 6px #8fe39e}
 .dmid{display:flex;flex-direction:column;align-items:stretch;min-width:0}
 .dmodel{height:120px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--fc) 70%,transparent),#0d0a07 75%)}
-.dname{font-family:"Marcellus SC",serif;font-weight:400;text-align:center;margin-top:6px;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dname{font-family:"Marcellus SC","Kantumruy",serif;font-weight:400;text-align:center;margin-top:6px;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .dstats>div{background:#0d0a07;border:1px solid var(--line);border-radius:8px;padding:4px 6px}
 .dstats>div>div{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;line-height:1.55}
@@ -451,7 +451,7 @@ body.hit::after{animation:hitflash .45s ease-out}
 .netov.tug{animation:tug .18s ease-out}@keyframes tug{0%{transform:scale(1)}50%{transform:scale(.97) rotate(-.6deg)}100%{transform:scale(1)}}
 
 /* Élites : coup de signature (barre d'incantation dorée), cadre doré */
-.castbox{border:1px solid #ffd24a;background:linear-gradient(180deg,#3a2a0a,#1c1406);border-radius:10px;padding:8px 10px;margin-bottom:8px;box-shadow:0 0 12px #ffd24a44;animation:castpulse 1.2s ease-in-out infinite}
+.castbox{border:1px solid #ffd24a;background:linear-gradient(180deg,#3a2a0a,#1c1406);border-radius:10px;padding:10px 14px;margin:0 0 12px;box-shadow:0 0 12px #ffd24a44;animation:castpulse 1.2s ease-in-out infinite}
 .castbox .bar.cast{height:8px;margin-top:6px;background:#2a1f08}
 .castbox .bar.cast i{background:linear-gradient(90deg,#ffe58a,#ffb020);transition:width .1s linear}
 .castbox.landed{animation:none;border-color:#e0584a;box-shadow:0 0 12px #e0584a66}
@@ -510,7 +510,7 @@ ul.rules{margin:4px 0;padding-left:18px}ul.rules li{margin:3px 0}
 .releve .notes td.n{text-align:right;font-size:1.2rem;white-space:nowrap;font-weight:700}
 .releve .notes tr.elim td.n{color:var(--ko)}
 .releve .notes tr.tot td{border-bottom:none;border-top:2px solid var(--gold2);font-size:1.1rem;font-weight:700;color:var(--gold)}
-.verdict{text-align:center;font-family:'Marcellus SC',serif;font-size:2rem;margin:8px 0 2px}
+.verdict{text-align:center;font-family:"Marcellus SC","Kantumruy",serif;font-size:2rem;margin:8px 0 2px}
 .verdict.ok{color:#8fe39e}.verdict.ko{color:#f0907f}
 .small.ok,span.ok{color:#8fe39e}
 /* Capacités de l'examen : fumée de canon, pierre qui monte, cavalier */
@@ -574,7 +574,7 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .tal.other{opacity:.35}
 .tal b{padding-right:42px}.tal.core b{padding-right:16px}
 
-.specpick{margin-top:6px}.sptitle{font-family:var(--title-font, serif);font-size:1.5rem;text-align:center;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,210,74,.5)}
+.specpick{margin-top:6px}.sptitle{font-family:"Marcellus SC","Kantumruy",serif;font-size:1.5rem;text-align:center;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,210,74,.5)}
 .spcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .spcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 8px;border-radius:14px;border:2px solid var(--sc);background:radial-gradient(circle at 50% 18%,color-mix(in srgb,var(--sc) 35%,transparent),#15110b 70%);color:inherit;font:inherit;box-shadow:0 0 18px -4px var(--sc);animation:spglow 2.4s ease-in-out infinite}
 .spcard:nth-child(2){animation-delay:1.2s}.spcard:disabled{animation:none;opacity:.55;filter:grayscale(.4)}
@@ -632,11 +632,11 @@ h3 .spico,.small .spico{width:auto;height:auto;padding:3px;border-radius:6px}
 .stonet b{min-width:56px;text-align:right;color:#efe2c8}.stonet.late b{color:#ff8a7a}.stonet.late .stbar{border-color:#ff8a7a}
 /* Assaut : bandeau et cadre plus marqués, avec de l'air autour du texte */
 .assault.now{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;font-size:.95rem;line-height:1.35;color:#ffe1da;background:linear-gradient(90deg,#5a120c,#2a0b08);border:2px solid #ff5a46;border-radius:12px;box-shadow:0 0 0 1px #000 inset,0 0 18px #ff3a2a55;animation:asspulse 1.4s ease-in-out infinite}
-.assault.now b{white-space:nowrap;font-family:"Marcellus SC",serif;font-size:1.15rem;letter-spacing:.05em;color:#fff;text-transform:uppercase;margin-right:4px}
+.assault.now b{white-space:nowrap;font-family:"Marcellus SC","Kantumruy",serif;font-size:1.15rem;letter-spacing:.05em;color:#fff;text-transform:uppercase;margin-right:4px}
 .assault.now .eiw .ei{width:1.7em;height:1.7em}
 @keyframes asspulse{50%{box-shadow:0 0 0 1px #000 inset,0 0 26px #ff3a2acc}}
 #ex.assaultq .ex{position:relative;padding:22px 14px 14px;margin-top:10px;border:2px solid #ff5a46;border-radius:16px;background:linear-gradient(#3a0c0860,#1a080600 40%);box-shadow:0 0 22px #ff3a2a66,inset 0 0 30px #ff3a2a22}
-#ex.assaultq .ex::before{content:"⚔ ASSAUT";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:#7a160e;border:1px solid #ff5a46;color:#fff;font:700 .8rem/1.4 "Marcellus SC",serif;letter-spacing:.12em}
+#ex.assaultq .ex::before{content:"⚔ ASSAUT";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:#7a160e;border:1px solid #ff5a46;color:#fff;font:700 .8rem/1.4 "Marcellus SC","Kantumruy",serif;letter-spacing:.12em}
 
 /* Salle des trophées : un bloc par donjon, les noms alignés à gauche */
 .trd{margin:10px 0 14px}.trh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
@@ -796,7 +796,7 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .frg{display:none;font-size:.75em;opacity:.75;text-transform:none;letter-spacing:0}
 body.showfr .frg{display:inline}
 body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .trfr{display:none!important}
-.kmtr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:60;border:1px solid var(--gold);background:#1d1a26;color:var(--gold);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.kmtr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:96;border:1px solid var(--gold);background:#1d1a26;color:var(--gold);border-radius:999px;padding:4px 12px;font-size:.95rem}
 .kmtr.on{background:var(--gold);color:#1a1206}
 /* Sac : grille d'équipement, onglets, bric-à-brac */
 .bagtabs{display:flex;gap:6px;margin:6px 0 10px}.bagtabs .btn{flex:1}
@@ -821,3 +821,48 @@ body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .t
 .popfx{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-100%);padding:6px 14px;border-radius:999px;background:#1d1a14f2;border:1px solid var(--gold);color:#ffd24a;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px #000a;animation:popfx 1.6s ease-out forwards}
 .popfx.eat{color:#9fe8a6;border-color:#5fd068}
 @keyframes popfx{0%{opacity:0;transform:translate(-50%,-70%) scale(.8)}12%{opacity:1;transform:translate(-50%,-115%) scale(1.06)}25%{transform:translate(-50%,-120%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-230%)}}
+
+/* v0.77 — consignes des exercices : jamais collées à un cadre */
+.ex>.prompt.small{margin:0 0 12px}
+.ex .tiles{padding:10px}
+.ex .doc,.ex .npc,.ex .cvbar{margin-top:2px}
+body.km-assist .kind,body.km-hard .kind,body.km-assist .assault.now b,body.km-hard .assault.now b{letter-spacing:0;text-transform:none}
+body.km-assist #ex.assaultq .ex::before,body.km-hard #ex.assaultq .ex::before{content:"⚔ វាយលុក";letter-spacing:0}
+/* Bouton « Traduire » sous la réplique d'un personnage */
+.trline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.trbtn{appearance:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;line-height:1;color:#5a3d12;padding:6px 12px 6px 9px;border-radius:999px;border:1px solid #a8802c;background:linear-gradient(180deg,#f7ecd0,#e2cd9c);box-shadow:0 1px 0 #7a5a1e66,inset 0 1px 0 #fff8;cursor:pointer}
+.trbtn:active{transform:translateY(1px)}
+.trbtn .gi-bare svg{display:block;color:#8a611b!important}
+.trtxt{font-size:.85rem;font-style:italic;color:#5a4426}
+body.km-hard .trline{display:none}
+/* Parties A1 et A2 : la zone A2 et ses écrans ont leur propre teinte (bleu des arcanes) */
+body[data-part="a2"]{--tint:#1b3350}
+body[data-part="a2"] .hud{border-bottom-color:#3f7fb0;box-shadow:0 6px 12px -6px #000c,0 1px 0 #7fc8ff33}
+body[data-part="a2"] .tabs{border-top-color:#3f7fb0}
+.partchip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:2px;margin-right:6px}
+.partchip.a2{border-color:#3f7fb0;color:#9fd4ff;background:#10243a}
+/* Choix du glyphe (Mage Arcanes) */
+.glyphpick{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px);background:radial-gradient(ellipse at 50% 30%,#2a1a4acc,#050308f2 70%);animation:gpin .25s ease-out}
+@keyframes gpin{from{opacity:0}}
+.gp-sheet{width:100%;max-width:440px;max-height:100%;overflow:auto;padding:18px 16px 14px;border-radius:18px;border:1px solid #8a6ad8;background:linear-gradient(180deg,#221a36,#15101f);box-shadow:0 0 0 1px #000 inset,0 0 40px #7a4fd155,0 18px 40px #000a}
+.gp-head{text-align:center;margin-bottom:12px}
+.gp-head h2{margin:6px 0 2px;color:#d9c4ff}
+.gp-head p{margin:0;color:#b9add6;font-size:.88rem;line-height:1.4}
+.gp-rune{position:relative;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a2f8a,#1a1030);border:1px solid #b98cff;box-shadow:0 0 22px #9a6cff88,inset 0 0 14px #0008}
+.gp-rune::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed #b98cff88;animation:gpspin 14s linear infinite}
+@keyframes gpspin{to{transform:rotate(360deg)}}
+.gp-cards{display:grid;gap:10px}
+.gp-card{--gc:#b98cff;appearance:none;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--text);padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gc) 55%,#000);background:linear-gradient(120deg,color-mix(in srgb,var(--gc) 20%,#15101f),#15101f 62%);box-shadow:inset 0 1px 0 #ffffff14,0 2px 0 #0008;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.gp-card:active{transform:scale(.985);box-shadow:0 0 18px color-mix(in srgb,var(--gc) 55%,transparent)}
+.gp-ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gc) 42%,#000),#0c0914);border:1.5px solid var(--gc);box-shadow:0 0 14px color-mix(in srgb,var(--gc) 50%,transparent),inset 0 0 10px #000a}
+.gp-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gp-name b{font-family:"Marcellus SC","Kantumruy",serif;font-weight:400;font-size:1.15rem;letter-spacing:.04em;color:var(--gc)}
+.gp-name span{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.gp-spell{font-weight:700;font-size:.95rem;margin:1px 0 5px}
+.gp-fx{display:grid;gap:3px;font-size:.78rem;line-height:1.3;color:#cfc6b4}
+.gp-fx i{font-style:normal;display:inline-block;min-width:3.6em;font-weight:800}
+.gp-fx .ag i{color:#d6dde6}.gp-fx .or i{color:#ffd24a}
+.gp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.gp-foot p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.3}
+.gp-foot .btn{flex:none}
+.gp-fx>div{display:grid;grid-template-columns:3.9em 1fr;gap:2px}

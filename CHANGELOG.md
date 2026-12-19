@@ -3,6 +3,28 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.77.0 — Hardcore réservé au A2, khmer lisible, écoute fidèle
+*19 décembre 2026*
+
+- Modes Hardcore et Hardcore assisté : ils ne s'appliquent plus que dans la partie A2 (zone A2, ses unités, quêtes, élites, donjons et leurs résultats). La carte, les unités A1, la zone d'écriture, l'examen A1 et la révision restent en français, sans bouton « ប្រែ ». Héros, Sac, Bastion, Métiers et Options gardent la langue de la partie d'où tu viens.
+- Le bonus du mode (+10 % ou +25 % d'XP et de pièces) ne vaut plus que pour les séances des unités A2. La translittération n'est verrouillée par le Hardcore que dans la partie A2.
+- Partie A2 : une teinte bleue sous l'entête et au-dessus des onglets rappelle qu'on y est.
+- Hardcore : les consignes qui restaient en français passent en khmer (classer les mots, trouver le mot faux, fiches de grammaire, compréhension orale), ainsi que l'assaut et sa parade, le coup de signature des élites, les fenêtres d'avant-combat, le passage de niveau, et les indications d'élite et de donjon d'une unité. En assisté, « ប្រែ » en montre le français.
+- Hardcore : les mécaniques des boss d'A2-01 et les coups de signature de ses élites sont écrits en khmer simple.
+- Hardcore assisté : le bouton « ប្រែ » reste accessible quand une fenêtre est ouverte (quête, élite, boss, niveau).
+- Police khmère des titres : la police ornée (Moul) disparaît partout, remplacée par Kantumruy Pro, y compris dans les bandeaux de combat.
+- Consignes des exercices : plus d'espace entre la consigne et les cadres qui l'entourent ; les questions encadrées (métal en fusion, bombe) ont une vraie marge intérieure.
+- Icônes : les derniers émojis bruts deviennent des icônes du jeu, en A1 comme en A2 (visage des personnages masculins, tortue de « Plus lentement », haut-parleur, croix du mot faux, médailles, et ceux des métiers).
+- Dialogues : « Traduire » sous la réplique d'un personnage est un vrai bouton aux couleurs du jeu.
+- Mage Arcanes : nouvelle fenêtre des glyphes, une carte à toucher par école avec son médaillon et ses effets.
+- Cuisine : l'icône du poivre est redessinée (grappes de poivre de Kampot).
+- Pêche : acheter un appât ne fait plus remonter en haut de la page. Sac, caserne, boutique : la position de la page est mieux tenue sur iPhone après une vente ou un achat.
+- A2-01 : les deux classements à 6 mots (3-3) passent à 7 mots (4-3).
+- Signe ៗ : une réponse tapée avec le mot répété (តិចតិច) ou avec le signe (តិចៗ) est acceptée dans les deux sens, en saisie, en dictée et en remise en ordre.
+- Réécoute : le bouton 🔊 sous la correction rejoue ce qu'on a entendu dans l'exercice, avec la même voix. Dans un dialogue, il rejoue la réplique du personnage puis la bonne réponse (avant : la réponse seule). À l'examen, il ne change plus de voix.
+- Audio : une voix régénérée (mot avec ៗ, montant en riels, prononciation corrigée) remplace maintenant l'ancienne version restée dans le cache du téléphone. Les 38 voix déjà régénérées, dont « ហឹរតិចៗ », sont concernées dès cette version.
+- Outils : python tools/check_data.py vérifie les classements, les mots répétés par ៗ et les textes khmers des modes Hardcore avant une mise en ligne.
+
 ## 0.76.2 — Vendre depuis le Sac
 *18 décembre 2026*
 

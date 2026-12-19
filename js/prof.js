@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll } from './core.js';
 import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel } from './game.js';
 import { icon } from './icons.js';
 
@@ -22,7 +22,7 @@ const tierNext = sk => P().tiers.find(([lv]) => sk < lv);
 const page = (c, html) => { $('#app').innerHTML = UI.hudHTML(c) + html + UI.tabsHTML(); UI.wireTabs(); scrollTo(0, 0); };
 const backBtn = '<button class="btn ghost small" data-pback>← Métiers</button>';
 // Redessine la page sans remonter en haut
-const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
+const keepY = keepScroll;
 // Petite bulle qui s'envole depuis le bouton touché (vente, repas) : remplace le bandeau du haut
 function popAt(el, html, cls = '') {
   const r = el?.getBoundingClientRect?.(), p = document.createElement('div');
@@ -252,7 +252,7 @@ function fishingView(c) {
   wireBack();
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
-  $('[data-buybait]').onclick = () => { if (!learnCost(c, BAIT_COST)) return; c.bag.bait = (c.bag.bait || 0) + 1; saveLocal(); sfx('coin'); fishingView(c); };
+  $('[data-buybait]').onclick = () => { if (!learnCost(c, BAIT_COST)) return; c.bag.bait = (c.bag.bait || 0) + 1; saveLocal(); sfx('coin'); popAt($('[data-buybait]'), `${bare('f_lure', '#ffd24a', 16)} +1 appât · ${c.bag.bait} en tout`, 'coin'); keepY(() => fishingView(c)); };
   $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; ['goujon', 'chat'].forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * 3; c.copper += cu; saveLocal(); sfx('coin'); popAt($('[data-sellfish]'), `💰 ${n} poisson${n > 1 ? 's' : ''} · +${cu} pc`, 'coin'); keepY(() => fishingView(c)); });
   const go = () => castLine(c);
   $('[data-cast]').onclick = go;

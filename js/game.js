@@ -136,7 +136,19 @@ export function addXP(c, n) {
 /* ---------- Partie A2 : modes et plafond de niveau ---------- */
 export const isA1 = u => u.id.startsWith('a1');
 export const A2_RANK = { classic: 0, assist: 1, hard: 2 };
-export const a2Bonus = c => ({ assist: .10, hard: .25 })[c?.a2?.mode] || 0;     // Hardcore assisté +10 %, Hardcore +25 % (XP et pièces)
+// Les modes Hardcore n'existent QUE dans la partie A2. Le jeu sait à tout moment dans quelle partie se trouve le joueur :
+//   'a1' : la carte, les unités A1, la zone d'écriture, l'examen A1, la révision ;
+//   'a2' : la zone A2 et tout ce qu'on y lance (unité, quête, élite, donjon, résultats).
+// Les écrans communs (Héros, Sac, Bastion, Métiers, Options) gardent la partie d'où l'on vient.
+// c.a2.mode est le mode CHOISI ; a2Mode(c) est le mode EFFECTIF, toujours nul hors de la partie A2 : c'est lui qu'il faut lire.
+let PART = 'a1', A2RUN = false;
+export const part = () => PART;
+export const setPart = p => { PART = p === 'a2' ? 'a2' : 'a1'; };
+export const partOfUnit = u => (u && !isA1(u) ? 'a2' : 'a1');
+export const a2Mode = c => (PART === 'a2' && c?.a2?.mode) || null;
+// Bonus du mode (XP et pièces) : seulement pour ce que rapporte une séance d'une unité A2 (quête, élite, donjon)
+export const setA2Run = on => { A2RUN = !!on; };
+export const a2Bonus = c => (A2RUN && { assist: .10, hard: .25 }[c?.a2?.mode]) || 0;     // Hardcore assisté +10 %, Hardcore +25 %
 export const CAP_CP = 2;                                                           // 1 XP au-delà du plafond = 2 pc
 export const xpAt = L => { let t = 0; for (let i = 1; i < L; i++) t += xpToNext(i); return t; };
 // unité A2 en cours : la première du plan qui n'est pas terminée (une unité pas encore écrite compte comme en cours)

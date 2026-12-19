@@ -36,7 +36,7 @@ function canonMarks(seq) {
 // (ex. ឪ tapé ឧ + signe) : on ramène chaque voyelle indépendante à sa forme de base et on ignore les signes.
 const IND = { 'ឦ': 'ឥ', 'ឪ': 'ឧ', 'ឩ': 'ឧ', 'ឨ': 'ឧ', 'ឳ': 'ឱ', 'ឲ': 'ឱ', 'ឰ': 'ឯ', 'ឤ': 'អា', 'ឣ': 'អ' };
 export function looseKm(s) {
-  return normKm(s).replace(/[ឣ-ឳ]/g, c => IND[c] || c).replace(/[៉-៑]/g, '');
+  return normKm(expandRepeat(s)).replace(/[ឣ-ឳ]/g, c => IND[c] || c).replace(/[៉-៑]/g, '');
 }
 
 let TR = {};
@@ -56,6 +56,8 @@ export function expandRepeat(s) {
     return fix[n++] || TR_KEYS.find(k => before.endsWith(k)) || (before.match(/[ក-៿]+$/) || [''])[0];
   });
 }
+// Correction des réponses : ៗ et sa forme développée se valent (តិចៗ = តិចតិច), dans les deux sens
+export const ansKm = s => normKm(expandRepeat(s));
 // Translittération par plus long mot connu ; les segments inconnus restent tels quels.
 export function translit(s) {
   if (!s || !isKm(s)) return '';
@@ -295,6 +297,12 @@ export async function decodeHearth(code) {
 }
 
 /* ---------- Interface : toasts et fenêtres ---------- */
+// Redessiner un écran sans remonter en haut de la page : la position est reposée tout de suite, puis une fois la page
+// recalculée (sur iPhone, remplacer le contenu peut ramener la page en haut un instant plus tard).
+export function keepScroll(fn) {
+  const y = scrollY; fn(); scrollTo(0, y);
+  requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 2) scrollTo(0, y); });
+}
 export function toast(html, ms = 2600) {
   const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = html;
   $('#toasts').append(d); setTimeout(() => d.remove(), ms);

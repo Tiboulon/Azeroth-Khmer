@@ -1,14 +1,14 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.76.2';
+const VERSION = 'azk-0.77.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/main.js', 'js/kmui.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js', 'js/prof.js',
+  'js/main.js', 'js/kmui.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js', 'js/prof.js', 'js/write.js',
   'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/wow/pvp.json', 'data/wow/bastion.json', 'data/wow/recruits.json', 'data/wow/themes.json', 'data/changelog.json', 'data/grammar.json', 'data/script.json', 'data/translit.json', 'data/repeat.json', 'data/wow/talents.json', 'data/wow/professions.json', 'data/tutorial.json',
   'data/units/a1-00.json', 'data/units/a1-01.json', 'data/units/a1-02.json', 'data/units/a1-03.json', 'data/units/a1-04.json', 'data/units/a1-05.json', 'data/units/a1-06.json', 'data/units/a1-07.json', 'data/units/a1-08.json', 'data/units/a1-09.json', 'data/units/a1-10.json', 'data/units/a2-01.json', 'data/a2.json', 'data/kmui.json', 'data/exam/a1.json', 'data/docs/a1.json', 'audio/manifest.json',
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
-  'fonts/moul-khmer-400-normal.woff2', 'fonts/marcellus-sc-latin-400-normal.woff2',
+  'fonts/marcellus-sc-latin-400-normal.woff2', 'fonts/battambang-khmer-400-normal.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/bg-map.webp'
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
@@ -22,7 +22,15 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.pathname.includes('/audio/')) {
-    e.respondWith(caches.open('azk-audio').then(async c => (await c.match(e.request)) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
+    // Cache d'abord (hors ligne). Une voix régénérée garde son nom de fichier mais reçoit « ?v=N » dans le manifeste
+    // (tools/gen_audio.py) : nouvelle adresse, donc nouvelle copie, et l'ancienne version est retirée du cache.
+    e.respondWith(caches.open('azk-audio').then(async c => (await c.match(e.request)) || fetch(e.request).then(r => {
+      if (r.status === 200) {
+        c.put(e.request, r.clone()).catch(() => {});
+        if (url.search) c.keys(e.request, { ignoreSearch: true }).then(ks => ks.forEach(k => { if (k.url !== e.request.url) c.delete(k); })).catch(() => {});
+      }
+      return r;
+    })));
     return;
   }
   // Réseau d'abord pour avoir les mises à jour, cache en secours hors ligne

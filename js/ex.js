@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 
@@ -38,6 +38,13 @@ export function sayOf(it) {
   if (it.t === 'e') return it.fix;
   if (['c', 'g', 'num'].includes(it.t) && isKm(it.a)) return it.t === 'g' ? it.q.replace('___', it.a) : it.a;
   return '';
+}
+// Ce que rejoue le bouton 🔊 après la réponse : [texte, voix]. Un exercice d'écoute ou une dictée rend exactement
+// l'audio de la première écoute, avec sa voix ; un dialogue rend la réplique entendue, puis la bonne réponse.
+export function replayOf(it) {
+  if (it.t === 'dlg') return [[it.line, it.v || 'f'], ...(isKm(it.a) ? [[it.a, 'f']] : [])];
+  const s = sayOf(it);
+  return s ? [[s, it.v || 'f']] : [];
 }
 export function answerText(it) {
   if (it.t === 'o') return it.words.join(' ');
@@ -133,7 +140,7 @@ function cvRender(el, it, ctx, api, head) {
   const qHTML = (x, k) => `<div class="cvq ${x === it ? 'cur' : ''}" data-cvq="${k}"><p class="prompt"><span class="cvn">${k + 1}.</span> ${esc(x.q)}</p><div class="opts">${optsOf(x).map(o => `<button class="opt" data-v="${esc(o)}">${kmHTML(o, ctx, x, true)}</button>`).join('')}</div></div>`;
   el.innerHTML = `<div class="ex">${head}<div class="small muted">${esc(it.title || '')}</div>
     <div class="cvbar"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button><button class="btn ghost small" data-cvslow>🐢</button></div>
-    ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. ${it.maxPlays ? `Tu as droit à ${it.maxPlays} écoutes.` : 'Tu peux réécouter autant que tu veux,'} Tu peux faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.${it.maxPlays ? ` Tu as droit à ${it.maxPlays} écoutes.` : ''}`}</p>`}
+    ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. ${it.maxPlays ? `Tu as droit à ${it.maxPlays} écoutes.` : 'Tu peux réécouter autant que tu veux.'} Tu peux faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.${it.maxPlays ? ` Tu as droit à ${it.maxPlays} écoutes.` : ''}`}</p>`}
     <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div>
     <div class="cvqs">${all.map(qHTML).join('')}</div>
     ${pend ? '' : `<button class="btn block" data-cvok disabled>${all.length > 1 ? 'Valider mes réponses' : 'Valider'}</button>`}</div>`;
@@ -197,7 +204,7 @@ const renderers = {
     } else if (it.t === 'r') {
       top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
-      top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}<div class="small" style="margin-top:4px"><a href="#" data-tr>Traduire</a><span class="hidden" data-trtxt> — ${esc(it.fr || '')}</span></div></div></div><p class="prompt">Que réponds-tu ?</p>`;
+      top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';
@@ -219,7 +226,7 @@ const renderers = {
       upd();
     }
     wireSay(el);
-    $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.target.remove(); });
+    $('[data-tr]', el)?.addEventListener('click', e => { e.preventDefault(); $('[data-trtxt]', el).classList.remove('hidden'); e.currentTarget.remove(); });
     if (it.t === 'cv') {
       const play = () => speakSeq(it.lines.map(l => [l.km, l.v]), k => $$('[data-cvl]', el).forEach((x, n) => x.classList.toggle('on', n === k)));
       $('[data-cvplay]', el).onclick = play;
@@ -276,7 +283,7 @@ const renderers = {
     $$('[data-k]', B).forEach(b => b.onclick = () => { if (!ans.includes(+b.dataset.k)) { ans.push(+b.dataset.k); draw(); } });
     chk.onclick = () => {
       chk.disabled = true; $$('button', el).forEach(b => b.disabled = true);
-      const ok = normKm(ans.map(k => it.words[k]).join('')) === normKm(it.words.join(''));
+      const ok = ansKm(ans.map(k => it.words[k]).join('')) === ansKm(it.words.join(''));
       ctx.done(ok, { answer: it.words.join(' ') });
     };
   },
@@ -289,7 +296,7 @@ const renderers = {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) chk.click(); });
     chk.onclick = () => {
       chk.disabled = true; inp.disabled = true;
-      const ok = it.a.some(a => normKm(a) === normKm(inp.value) || (/[ឣ-ឳ]/.test(a) && looseKm(a) === looseKm(inp.value)));
+      const ok = it.a.some(a => ansKm(a) === ansKm(inp.value) || (/[ឣ-ឳ]/.test(a) && looseKm(a) === looseKm(inp.value)));
       ctx.done(ok, { answer: it.a[0], typed: inp.value });
     };
     setTimeout(() => inp.focus(), 50);
@@ -297,12 +304,12 @@ const renderers = {
 
   // Dictée
   d(el, it, ctx, api, head) {
-    el.innerHTML = `<div class="ex">${head}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx).replace(/<span class="km">.*<\/span>/, '<i>(texte masqué : dictée impossible sans audio, réponse affichée après)</i>')}<input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn block" data-check disabled style="margin-top:10px">Vérifier</button></div>`;
+    el.innerHTML = `<div class="ex">${head}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx).replace(/<span class="km">.*<\/span>/, '<i>(texte masqué : dictée impossible sans audio, réponse affichée après)</i>')}<input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn block" data-check disabled style="margin-top:10px">Vérifier</button></div>`;
     wireSay(el);
     setTimeout(() => speak(it.say, { voice: it.v || 'f' }), 250);
     const inp = $('.inp', el), chk = $('[data-check]', el);
     inp.addEventListener('input', () => chk.disabled = !inp.value.trim());
-    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(normKm(inp.value) === normKm(it.say), { answer: it.say, typed: inp.value }); };
+    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(ansKm(inp.value) === ansKm(it.say), { answer: it.say, typed: inp.value }); };
     if (!hasAudio(it.say)) { chk.disabled = false; chk.textContent = 'Passer (pas d\'audio)'; chk.onclick = () => ctx.done(true, { answer: it.say, note: 'Exercice passé faute d\'audio : il ne compte pas.', skipped: true }); }
   },
 
@@ -325,7 +332,7 @@ const renderers = {
 
   // Mot fautif
   e(el, it, ctx, api, head) {
-    el.innerHTML = `<div class="ex">${head}${it.ctx ? `<div class="ctx">${esc(it.ctx)}</div>` : ''}<p class="prompt neg-q">❌ Touche le mot <u>FAUX</u>, celui qui <b>ne va pas</b>.</p><div class="tiles" style="border-style:solid">${it.toks.map((w, k) => `<button class="tile" data-k="${k}">${kmHTML(w, ctx)}</button>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="ex">${head}${it.ctx ? `<div class="ctx">${esc(it.ctx)}</div>` : ''}<p class="prompt neg-q" data-ui>❌ Touche le mot <u>FAUX</u>, celui qui <b>ne va pas</b>.</p><div class="tiles" style="border-style:solid">${it.toks.map((w, k) => `<button class="tile" data-k="${k}">${kmHTML(w, ctx)}</button>`).join('')}</div></div>`;
     let done = false;
     $$('[data-k]', el).forEach(b => b.onclick = () => {
       if (done) return; done = true;
@@ -367,7 +374,7 @@ const renderers = {
     chk.onclick = () => {
       chk.disabled = true; let good = 0;
       ins.forEach((inp, k) => {
-        const f = it.fields[k], v = inp.value.trim(), ok = !!v && f.a.some(a => normKm(a) === normKm(v) || a.toLowerCase() === v.toLowerCase());
+        const f = it.fields[k], v = inp.value.trim(), ok = !!v && f.a.some(a => ansKm(a) === ansKm(v) || a.toLowerCase() === v.toLowerCase());
         inp.disabled = true; inp.classList.add(ok ? 'ok' : 'ko'); if (ok) good++;
         if (!ok) { const a = $(`[data-fa="${k}"]`, el); a.innerHTML = '→ ' + kmHTML(f.a[0], ctx); a.classList.remove('hidden'); }
       });

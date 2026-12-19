@@ -1,5 +1,5 @@
 {
- "_note": "Interface en khmer des modes Hardcore (partie A2). Clé : libellé français exact affiché par l'app ; valeur : khmer simple. Vocabulaire fermé, à faire relire par un natif (une ligne = un libellé).",
+ "_note": "Interface en khmer des modes Hardcore (partie A2). ui : libellé français exact affiché par l'app → khmer simple. rx : [modèle, khmer] pour les libellés à nombres ou à noms ($1 tel quel, #1 en chiffres khmers, @1 traduit par ui). Vocabulaire fermé, à faire relire par un natif.",
  "ui": {
   "Découverte": "ពាក្យថ្មី",
   "Point de grammaire": "វេយ្យាករណ៍",
@@ -102,6 +102,208 @@
   "Personnages": "តួអង្គ",
   "Honneur": "កិត្តិយស",
   "Piège": "ប្រយ័ត្ន",
-  "Astuce": "គន្លឹះ"
- }
+  "Astuce": "គន្លឹះ",
+  "J'ai compris": "យល់ហើយ",
+  "Je connais déjà": "ចេះហើយ",
+  "Touche un mot, puis sa catégorie.": "ចុចពាក្យមួយ រួចចុចក្រុមរបស់វា។",
+  "Touche le mot FAUX, celui qui ne va pas.": "❌ ចុចពាក្យដែលខុស។",
+  "Écouter la conversation": "ស្ដាប់ការសន្ទនា",
+  "Valider mes réponses": "ពិនិត្យចម្លើយទាំងអស់",
+  "Valider": "ពិនិត្យ",
+  "Lis d'abord la question, puis lance l'écoute quand tu es prêt.": "អានសំណួរសិន រួចចុចស្ដាប់ ពេលអ្នកត្រៀមរួច។",
+  "Devine, puis touche un mot pour vérifier.": "ទាយសិន រួចចុចពាក្យដើម្បីពិនិត្យ។",
+  "Montrer le français": "បង្ហាញភាសាបារាំង",
+  "Cacher le français": "លាក់ភាសាបារាំង",
+  "Montrer la phonétique": "បង្ហាញសូរអាន",
+  "Cacher la phonétique": "លាក់សូរអាន",
+  "Rappel :": "រំលឹក៖",
+  "Abandonner ?": "ឈប់លេងឬ?",
+  "Abandonner": "ឈប់លេង",
+  "La progression de cette session sera perdue.": "អ្វីដែលអ្នកបានធ្វើក្នុងវគ្គនេះនឹងបាត់។",
+  "Réponds juste pour le parer. Prends ton temps.": "ឆ្លើយឲ្យត្រូវ ដើម្បីការពារ។ មិនបាច់ប្រញាប់ទេ។",
+  ": réponds juste avant la fin de la barre dorée pour riposter": "៖ ឆ្លើយឲ្យត្រូវមុនពេលរបារមាសពេញ ដើម្បីវាយតប",
+  "Coup critique !": "វាយខ្លាំងណាស់!",
+  "Assaut paré !": "ការពារបានហើយ!",
+  "Combat d'évaluation": "ការប្រយុទ្ធសាកល្បង",
+  "Termine toutes les quêtes": "ត្រូវបញ្ចប់បេសកកម្មទាំងអស់សិន",
+  "Vaincs l'élite pour entrer": "ត្រូវឈ្នះសត្រូវខ្លាំងសិន ទើបចូលបាន",
+  "Vaincu · rejouable": "ឈ្នះហើយ · លេងម្ដងទៀតបាន",
+  "Grammaire de l'unité": "វេយ្យាករណ៍ក្នុងមេរៀននេះ",
+  "Quête rejouée.": "លេងបេសកកម្មម្ដងទៀត។",
+  "Le donjon de l'unité est maintenant ouvert.": "គុហារបស់មេរៀននេះបើកហើយ។",
+  "En avant !": "ទៅមុខ!",
+  "Endurance": "ភាពធន់",
+  "Force": "កម្លាំង",
+  "Agilité": "ភាពរហ័ស",
+  "Intelligence": "បញ្ញា",
+  "Esprit": "ស្មារតី",
+  "Résilience": "ភាពរឹងមាំ",
+  "Plus lentement": "អានយឺត"
+ },
+ "rx": [
+  [
+   "^Assaut dans (\\d+) questions · une bonne réponse le pare$",
+   "វាយលុកក្នុង #1 សំណួរទៀត · ឆ្លើយត្រូវ ដើម្បីការពារ"
+  ],
+  [
+   "^Assaut −(\\d+)$",
+   "វាយលុក −$1"
+  ],
+  [
+   "^Assaut \\(cri de guerre\\) −(\\d+)$",
+   "វាយលុក ២ ដង −$1"
+  ],
+  [
+   "^✦ Riposte ! −(\\d+)$",
+   "✦ វាយតប! −$1"
+  ],
+  [
+   "^(.+) prépare (.+)… réponds juste avant la fin pour riposter !$",
+   "<b>$1</b> កំពុងរៀបចំ <b>$2</b>… ឆ្លើយឲ្យត្រូវមុនពេលអស់ពេល ដើម្បីវាយតប!"
+  ],
+  [
+   "^Trop tard : (.+) est tombé avant ta réponse\\.$",
+   "យឺតពេលហើយ៖ $1 មកដល់មុនចម្លើយរបស់អ្នក។"
+  ],
+  [
+   "^(\\d+) bonnes réponses pour l'abattre\\.$",
+   "ត្រូវឆ្លើយត្រូវ #1 ដង ដើម្បីឈ្នះវា។"
+  ],
+  [
+   "^Chaque erreur coûte (\\d+) PV : avec tes (\\d+) PV, tu tiens environ (\\d+) erreurs\\.$",
+   "ខុសម្ដង ខាត $1 PV៖ អ្នកមាន $2 PV អាចខុសបានប្រហែល #3 ដង។"
+  ],
+  [
+   "^Chaque erreur coûte (\\d+) PV : avec tes (\\d+) PV, tu tiens une seule erreur\\.$",
+   "ខុសម្ដង ខាត $1 PV៖ អ្នកមាន $2 PV អាចខុសបានតែម្ដង។"
+  ],
+  [
+   "^Chaque erreur coûte (\\d+) PV : avec tes (\\d+) PV, tu tiens à peine une erreur\\.$",
+   "ខុសម្ដង ខាត $1 PV៖ អ្នកមាន $2 PV ខុសម្ដងក៏គ្រោះថ្នាក់ដែរ។"
+  ],
+  [
+   "^Toutes les (\\d+) questions, il prépare un assaut, annoncé en rouge : réponds juste pour le parer, sans te presser\\. Raté, il frappe fort \\(−(\\d+) PV\\)\\.$",
+   "រៀងរាល់ #1 សំណួរ វារៀបចំ<b>វាយលុក</b>ម្ដង (ស៊ុមពណ៌ក្រហម)៖ ឆ្លើយឲ្យត្រូវ ដើម្បី<b>ការពារ</b> មិនបាច់ប្រញាប់ទេ។ បើខុស វាវាយខ្លាំង (−$2 PV)។"
+  ],
+  [
+   "^✦ (.+) : deux fois dans le combat, une barre dorée se remplit\\. Réponds juste avant qu'elle soit pleine et (.+)\\. Sinon, (.+)\\.$",
+   "<b>✦ $1</b>៖ ក្នុងការប្រយុទ្ធនេះ របារមាសនឹងពេញ ២ ដង។ ឆ្លើយឲ្យត្រូវមុនពេលវាពេញ នោះ $2។ បើមិនទាន់ $3។"
+  ],
+  [
+   "^Tu entres avec (\\d+) / (\\d+) PV$",
+   "❤️ អ្នកចូលប្រយុទ្ធជាមួយ <b>$1 / $2 PV</b>"
+  ],
+  [
+   "^Tu entres avec (\\d+) / (\\d+) PV \\(\\+(\\d+) récupérés grâce à l'Esprit\\)$",
+   "❤️ អ្នកចូលប្រយុទ្ធជាមួយ <b>$1 / $2 PV</b> (+$3 ដោយសារស្មារតី)"
+  ],
+  [
+   "^Potions de soins : (\\d+)$",
+   "ថ្នាំព្យាបាល៖ #1"
+  ],
+  [
+   "^Tes atouts \\((\\d+)\\)$",
+   "អ្វីដែលជួយអ្នក (#1)"
+  ],
+  [
+   "^Réviser la grammaire \\((\\d+)\\)$",
+   "រំលឹកវេយ្យាករណ៍ (#1)"
+  ],
+  [
+   "^Lis d'abord les (\\d+) questions, puis lance l'écoute quand tu es prêt\\. Tu peux réécouter autant que tu veux\\. Tu peux faire défiler la page pendant l'écoute\\.$",
+   "អានសំណួរទាំង #1 សិន រួចចុចស្ដាប់ ពេលអ្នកត្រៀមរួច។ អ្នកអាចស្ដាប់ម្ដងទៀតបាន។"
+  ],
+  [
+   "^Lis d'abord les (\\d+) questions, puis lance l'écoute quand tu es prêt\\. Tu as droit à (\\d+) écoutes\\. Tu peux faire défiler la page pendant l'écoute\\.$",
+   "អានសំណួរទាំង #1 សិន រួចចុចស្ដាប់ ពេលអ្នកត្រៀមរួច។ អ្នកស្ដាប់បាន #2 ដង។"
+  ],
+  [
+   "^(\\d+) erreur\\(s\\) d'association$",
+   "ផ្គូផ្គងខុស #1 ដង"
+  ],
+  [
+   "^(\\d+) erreur\\(s\\) de classement$",
+   "ចាត់ក្រុមខុស #1 ដង"
+  ],
+  [
+   "^Lexique de l'unité \\((\\d+)\\)$",
+   "វាក្យសព្ទក្នុងមេរៀននេះ (#1)"
+  ],
+  [
+   "^à découvrir dans « (.+) »$",
+   "នឹងរៀននៅក្នុង «$1»"
+  ],
+  [
+   "^(.+) · (\\d+) questions$",
+   "$1 · #2 សំណួរ"
+  ],
+  [
+   "^(.+) · niveaux (\\d+)–(\\d+)$",
+   "$1 · កម្រិត #2–#3"
+  ],
+  [
+   "^(.+) · niv\\. (\\d+)–(\\d+)$",
+   "$1 · កម្រិត #2–#3"
+  ],
+  [
+   "^niv\\. (\\d+) · (.+)$",
+   "កម្រិត #1 · $2"
+  ],
+  [
+   "^(\\d+)/(\\d+) boss vaincus$",
+   "ឈ្នះបូស #1/#2"
+  ],
+  [
+   "^(.+) · (\\d+) coups · (.+)$",
+   "$1 · វាយ #2 ដង · $3"
+  ],
+  [
+   "^(.+) · (\\d+) coups$",
+   "$1 · វាយ #2 ដង"
+  ],
+  [
+   "^(\\d+)/(\\d+) quêtes · (.+)$",
+   "បេសកកម្ម #1/#2 · $3"
+  ],
+  [
+   "^Bientôt · (.+)$",
+   "ឆាប់ៗនេះ · $1"
+  ],
+  [
+   "^Quête terminée auprès de (.+)\\.$",
+   "បានបញ្ចប់បេសកកម្មរបស់ $1។"
+  ],
+  [
+   "^(.+) est vaincue? !$",
+   "ឈ្នះ $1 ហើយ!"
+  ],
+  [
+   "^Niveau (\\d+) !$",
+   "កម្រិត #1!"
+  ],
+  [
+   "^Tu te sens plus fort : tu as maintenant (\\d+) points de vie\\.$",
+   "អ្នកខ្លាំងជាងមុន៖ ឥឡូវ អ្នកមាន $1 PV។"
+  ],
+  [
+   "^(\\S+) \\+(\\d+) : \\+(\\d+) PV$",
+   "@1 +$2៖ +$3 PV"
+  ],
+  [
+   "^(\\S+) \\+(\\d+) : \\+(\\d+) PV par bonne réponse$",
+   "@1 +$2៖ +$3 PV ពេលឆ្លើយត្រូវម្ដង"
+  ],
+  [
+   "^(\\S+) \\+(\\d+) : \\+([\\d,]+)\\s?% critique$",
+   "@1 +$2៖ វាយខ្លាំង +$3 %"
+  ],
+  [
+   "^(\\S+) \\+(\\d+) : \\+([\\d,]+)\\s?% critique, \\+([\\d,]+)\\s?% d'XP$",
+   "@1 +$2៖ វាយខ្លាំង +$3 %, XP +$4 %"
+  ],
+  [
+   "^(\\S+) \\+(\\d+) : \\+([\\d,]+)\\s?% critique, \\+([\\d,]+)\\s?% esquive$",
+   "@1 +$2៖ វាយខ្លាំង +$3 %, គេច +$4 %"
+  ]
+ ]
 }
