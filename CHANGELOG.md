@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.78.0 — Assaut critique, deux cartes, A2-01 au lexique neuf
+*19 décembre 2026*
+
+- Combat : un assaut sur six est maintenant critique (jamais le premier du combat). Il est annoncé en doré : même paré, il blesse (40 % du coup) ; raté, il frappe plus fort (×1,25). Un assaut ordinaire paré ne fait toujours aucun dégât. Réglé au simulateur : environ 1 point de victoire en moins à 90 % de bonnes réponses, 3 à 5 à 80 %.
+- Combat : esquiver un assaut non paré (Agilité, Bouclier divin, Mur protecteur) pouvait bloquer la question en cours ; c'est réparé, et Revanche donne bien sa rage dans ce cas.
+- Carte : un sélecteur A1 / A2 en haut de l'onglet Carte. L'onglet rouvre la partie où tu étais ; la zone A2 n'a plus de bouton « ← Carte ».
+- A2-01 « Nouvelles vies » : les 13 mots déjà acquis en A1 quittent le lexique et les paires (déménager, devenir, soldat, agriculteur, cuisinier, maintenant, regretter, se marier, médecin, la ville, content, la cuisine, paresseux). Ils restent utilisés dans les phrases, mais ne sont plus présentés ni interrogés comme nouveaux.
+- A2-01 : 12 mots nouveaux à la place, chacun vu dans les paires, les exercices et l'évaluation : ចាកចេញ (quitter), សម្រេចចិត្ត (décider), តាំងលំនៅ (s'installer), ជាងឈើ (menuisier), អតីត (ancien), កើត (naître), ធំឡើង (grandir), សុបិន (rêve), សង្ឃឹម (espérer), ស្រឡាញ់គ្នា (s'aimer), គម្រោង (projet), ជោគជ័យ (réussir).
+- A2-01 : 76 voix nouvelles à générer (python tools/gen_audio.py) avant la mise en ligne.
+- Défilement : la page ne remonte plus en haut après une action sur place : apprendre une recette (Secourisme, Cuisine), améliorer un bâtiment, réclamer une mission, choisir une monture, bandage, plat ou portail dans un donjon, essai à l'Atelier du scribe.
+
 ## 0.77.0 — Hardcore réservé au A2, khmer lisible, écoute fidèle
 *19 décembre 2026*
 

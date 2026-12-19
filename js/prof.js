@@ -124,7 +124,7 @@ function firstAidView(c) {
     <div class="panel"><p class="small">${nErr ? `Tu as <b>${nErr}</b> erreur${nErr > 1 ? 's' : ''} à soigner : chacune rapporte 2 points de Secourisme.` : 'Aucune erreur à soigner pour l\'instant.'}</p>${nErr ? '<button class="btn block" data-rev>Aller réviser</button>' : ''}</div>`);
   wireBack();
   $('[data-rev]')?.addEventListener('click', () => UI.review());
-  $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); firstAidView(c); });
+  $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
     c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); });
@@ -515,7 +515,7 @@ function cookingView(c) {
     <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
   wireBack();
   $('[data-book]').onclick = () => bookView(c);
-  $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); cookingView(c); });
+  $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); keepY(() => cookingView(c)); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
   $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= PANTRY_MAX ? toast('Garde-manger plein (10 plats)') : stove(c, dishById(b.dataset.cook)));
   $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat), b));

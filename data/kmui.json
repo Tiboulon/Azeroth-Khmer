@@ -138,7 +138,10 @@
   "Intelligence": "បញ្ញា",
   "Esprit": "ស្មារតី",
   "Résilience": "ភាពរឹងមាំ",
-  "Plus lentement": "អានយឺត"
+  "Plus lentement": "អានយឺត",
+  "Assaut critique !": "វាយលុកខ្លាំង!",
+  "Assaut critique paré !": "ការពារបានហើយ!",
+  "niveaux 38 à 60": "កម្រិត ៣៨ ដល់ ៦០"
  },
  "rx": [
   [
@@ -304,6 +307,26 @@
   [
    "^(\\S+) \\+(\\d+) : \\+([\\d,]+)\\s?% critique, \\+([\\d,]+)\\s?% esquive$",
    "@1 +$2៖ វាយខ្លាំង +$3 %, គេច +$4 %"
+  ],
+  [
+   "^Même paré, il te blesse \\(−(\\d+) PV\\)\\. Réponds juste pour limiter le coup\\.$",
+   "ទោះការពារក៏នៅតែឈឺ (−$1 PV)។ ឆ្លើយឲ្យត្រូវ ដើម្បីឈឺតិច។"
+  ],
+  [
+   "^Un assaut sur six est critique, annoncé en doré : même paré, il te blesse \\(−(\\d+) PV\\)\\.$",
+   "ក្នុងវាយលុក ៦ ដង មានម្ដងខ្លាំង (ស៊ុមពណ៌មាស)៖ ទោះការពារក៏នៅតែឈឺ (−$1 PV)។"
+  ],
+  [
+   "^Assaut critique paré à moitié −(\\d+)$",
+   "ការពារបានពាក់កណ្ដាល −$1"
+  ],
+  [
+   "^Assaut critique −(\\d+)$",
+   "វាយលុកខ្លាំង −$1"
+  ],
+  [
+   "^Assaut critique \\(cri de guerre\\) −(\\d+)$",
+   "វាយលុកខ្លាំង ២ ដង −$1"
   ]
  ]
 }

@@ -9,6 +9,7 @@ for (let i = 0; i <= 10; i++) { const u = j(`data/units/a1-${String(i).padStart(
 const E = process.env, SL = +(E.SLOPE || .13), HA = +(E.HA || .05), HB = +(E.HB || .06), ET = +(E.ETIER || 1.15), EV = +(E.EEV || 3), GQ = +(E.GQ || 1);
 if (E.CD) { G.STAT_FX.crit = m => m / +E.CD; G.STAT_FX.critMax = +(E.CM || .3); }
 if (E.RG) G.STAT_FX.regen = spi => Math.round(spi * +E.RG);
+const CRITA = +(E.CRITA ?? 1 / 6), CRITP = +(E.CRITP ?? .4), CRITU = +(E.CRITU ?? 1.25);   // assaut critique : fréquence, part des dégâts une fois paré, force s'il n'est pas paré
 const PARRY = !!+(E.PARRY ?? 1), AK = +(E.AK || 2), DK = +(E.DK || .88), ERR = 23, dmgK0 = (lvl, tier) => (1 + .1 * Math.max(0, lvl - 1) + (SL - .1) * Math.max(0, lvl - 12)) * tier * DK;
 const xpFor = L => { let x = 0; for (let l = 1; l < L; l++) x += G.xpToNext(l); return x; };
 
@@ -33,7 +34,7 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
   const max = G.maxHP(c), crit = G.critChance(c), dodge = G.dodgeChance(c), regen = G.regenPV(c);
   let hp = Math.min(max, hp0 ?? max), boss = n + (hard ? Math.floor(G.combatTalentPts(c) / 2) : 0), errs = 0, okN = 0, atk = 0, fastRun = true;
   const WR = .35, LS = .3, QK = .35;   // part d'exercices à écrire, d'écoute, de réponses en moins de 3 s
-  let lastOk = true, mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = !!TL.prahok, inv = 0, judge = 0, demon = 0, wall = false, used = {};
+  let lastOk = true, assN = 0, mad = 0, madReady = false, poisonT = 0, iceB = TL.iceBarrier ? 1 : 0, skipA = !!TL.prahok, inv = 0, judge = 0, demon = 0, wall = false, used = {};
   if (TL.totems) TL.dmgIn = (TL.dmgIn || 0) + .06 * (1 + (TL.totemK || 0)) * Math.min(2, TL.totems);
   let shield = TL.shieldStart ? 1 : 0, ign = !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && st.ignUsed), heal25 = !!TL.heal25, cheat = !!TL.cheatDeath, opener = TL.opener || 0;
   let charges = (ab.charges || 0) + (ab.charges ? TL.extraCharge : 0), rage = TL.rage || 0, energy = TL.energy || 0, elimNext = 0, tElim = TL.elim || 0, skip = false, revived = false, pot = potions;
@@ -87,9 +88,13 @@ function fight(c, { lvl, tier, n, elite, hp0, hard }, p, fast, potions, st) {
     if (poisonT > 0 && --poisonT === 0) boss--;
     if (++atk % ev === 0) {
       if (skip || skipA) { skip = false; skipA = false; }
-      else if (PARRY ? lastOk : fastRun) { if (TL.assaultAvoidRage) rage = Math.min(100, rage + TL.assaultAvoidRage); if (TL.riposte) boss--; }
-      else if (iceB > 0) iceB--;
-      else { const before = hp; hurt((tier > 1.2 ? 18 : 14) * AK, true, true); if (hp < before) { if (TL.assaultRage) rage = Math.min(100, rage + TL.assaultRage); if (TL.frostArmor) skipA = true; } }
+      else {
+        // assaut critique (v0.78) : jamais le premier du combat ; paré, il blesse quand même (CRITP du coup) ; raté, il frappe plus fort (CRITU)
+        const critA = assN++ > 0 && Math.random() < CRITA, base = (tier > 1.2 ? 18 : 14) * AK;
+        if (PARRY ? lastOk : fastRun) { if (TL.assaultAvoidRage) rage = Math.min(100, rage + TL.assaultAvoidRage); if (TL.riposte) boss--; if (critA) hurt(base * CRITP, true, true); }
+        else if (iceB > 0) iceB--;
+        else { const before = hp; hurt(base * (critA ? CRITU : 1), true, true); if (hp < before) { if (TL.assaultRage) rage = Math.min(100, rage + TL.assaultRage); if (TL.frostArmor) skipA = true; } }
+      }
       fastRun = true; }
     if (hp <= 0) {
       if (cheat) { cheat = false; hp = 1; continue; }

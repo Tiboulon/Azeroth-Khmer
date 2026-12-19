@@ -271,6 +271,7 @@ function themeOff() {
 function hub() {
   themeOff();
   const c = me(); if (!c) return select();
+  if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
   setA2Run(false); goPart(tab === 'map' ? 'a1' : part()); trSoftOn(c);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   document.body.dataset.f = c.faction;
@@ -296,6 +297,21 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => { if (e.target.closest('[data-tok]') && !document.body.classList.contains('in-run')) toBG(); });
 
 /* ---- Carte ---- */
+// Sélecteur de partie, en haut de la Carte : A1 (carte du monde) ou A2 (zone des 12 unités). Le choix est retenu :
+// l'onglet Carte rouvre la partie où l'on était. Affiché dès que l'examen A1 est ouvert.
+function partSwitch(c, cur) {
+  const a2ok = !!c.exam?.a1?.passed || !!c.a2?.mode;
+  if (!a2ok && !examOpen(c)) return '';
+  return `<div class="partsw"><button class="${cur === 'a1' ? 'on' : ''}" data-gopart="a1"><b>A1</b><span>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</span></button><button class="${cur === 'a2' ? 'on' : ''} ${a2ok ? '' : 'locked'}" data-gopart="a2"><b>A2</b><span>${a2ok ? 'niveaux 38 à 60' : 'après l\'examen A1'}</span></button></div>`;
+}
+function wirePartSwitch(c) {
+  $$('[data-gopart]').forEach(b => b.onclick = () => {
+    const p = b.dataset.gopart;
+    if (p === 'a2' && !(c.exam?.a1?.passed || c.a2?.mode)) return toast('Réussis l\'examen A1 pour ouvrir la partie A2.');
+    c.mapPart = p; saveLocal(); tab = 'map';
+    if (p === 'a2') a2View(); else hub();
+  });
+}
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
   const st = unitStep(c, isA1); if (st !== undefined) return st;
@@ -323,7 +339,7 @@ function mapView(c) {
   const errs = Object.keys(c.errors).length;
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   if (grantFree(c)) saveLocal();
-  let h = `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
+  let h = partSwitch(c, 'a1') + `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
   const nx = nextStep(c);
   if (nx) h += `<button class="card next" data-nextstep><div class="ico">${ico('quest', { color: '#1a1206', bg: '#ffd24a' })}</div><div class="grow"><b>Continuer</b><div class="small">${nx.u ? `${esc(nx.u.code)} · ` : ''}${esc(nx.label)}</div></div><span class="go">›</span></button>`;
   if (errs) {
@@ -360,10 +376,11 @@ wire.map = c => {
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $('[data-review]')?.addEventListener('click', review);
   $('[data-exam]')?.addEventListener('click', examView);
-  $('[data-a2]')?.addEventListener('click', a2View);
+  $('[data-a2]')?.addEventListener('click', () => { c.mapPart = 'a2'; saveLocal(); a2View(); });
+  wirePartSwitch(c);
   $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; keepScroll(hub); });
-  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') a2View(); else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
+  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
   fitTitles();
 };
@@ -856,7 +873,7 @@ function buildingView(id) {
     Object.entries(next.cost).forEach(([k, v]) => { if (k === 'copper') c.copper -= v; else c.mats[k] -= v; });
     c.bastion[id] = L + 1; saveLocal(); sfx('build');
     await modal(`<div class="center">${icon(fac(c, b.icon), { size: 72, color: TIER[Math.min(L + 1, 3)] })}<h2>${esc(fac(c, b.name))} · niveau ${L + 1}</h2><p>${esc(fac(c, next.look))}</p></div>`, [{ t: 'Magnifique !' }]);
-    buildingView(id);
+    keepScroll(() => buildingView(id));
   });
   if (L) wireFeature(c, b);
   scrollTo(0, 0);
@@ -964,7 +981,7 @@ async function finishRumor(res) {
 function wireFeature(c, b) {
   $$('[data-claim]').forEach(x => x.onclick = () => {
     const d = dailyOf(c), m = MISSIONS.find(y => y.id === x.dataset.claim); if (d.claimed[m.id] || (d.prog[m.id] || 0) < m.n) return;
-    d.claimed[m.id] = 1; giveMats(c, m.gift); c.copper += 150; saveLocal(); sfx('loot'); toast('Mission accomplie : récompense reçue.'); buildingView('hall');
+    d.claimed[m.id] = 1; giveMats(c, m.gift); c.copper += 150; saveLocal(); sfx('loot'); toast('Mission accomplie : récompense reçue.'); keepScroll(() => buildingView('hall'));
   });
   $('[data-words]')?.addEventListener('click', () => { const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
@@ -994,7 +1011,7 @@ function wireFeature(c, b) {
     draw('');
   }
   if (b.feature === 'barracks') { $('[data-tocity]').onclick = toBG; wireRecruits(c); }
-  if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); buildingView('stable'); });
+  if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); keepScroll(() => buildingView('stable')); });
 }
 
 /* ---- Volet « Champs de bataille » du Bastion : Maître de guerre, escouade, rang, intendant ---- */
@@ -1277,8 +1294,8 @@ function dungeonView(u) {
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
-  wireBandage(c, maxHP(c), () => dungeonView(u)); wireDungeonFood(c, () => dungeonView(u));
-  $('[data-portal]')?.addEventListener('click', () => { c.dhp.hp = maxHP(c); c.dhp.t = Date.now(); dflags(c, did).portal = 1; saveLocal(); sfx('lvl'); toast('🌀 Portail : tu reviens avec tous tes PV.'); dungeonView(u); });
+  wireBandage(c, maxHP(c), () => keepScroll(() => dungeonView(u))); wireDungeonFood(c, () => keepScroll(() => dungeonView(u)));
+  $('[data-portal]')?.addEventListener('click', () => { c.dhp.hp = maxHP(c); c.dhp.t = Date.now(); dflags(c, did).portal = 1; saveLocal(); sfx('lvl'); toast('🌀 Portail : tu reviens avec tous tes PV.'); keepScroll(() => dungeonView(u)); });
   scrollTo(0, 0);
 }
 
@@ -1405,7 +1422,7 @@ function scribePanel(c) {
   return `<div class="panel"><div class="row" style="gap:10px">${icon('w_quill_scroll', { frame: false, size: 34 })}<div class="grow"><b>Atelier du scribe</b><div class="small muted">${n ? `Écris les ${n} consonne${n > 1 ? 's' : ''} apprise${n > 1 ? 's' : ''} au doigt · ${today ? 'glyphe du jour fait' : 'glyphe du jour à écrire'}` : 'Apprends tes premières consonnes pour t\'y exercer.'}</div></div><button class="btn small" data-scribe ${n ? '' : 'disabled'}>Ouvrir</button></div></div>`;
 }
 const medalIco = m => ['', '🥉', '🥈', '🥇'][m || 0];
-async function scribeView(back) {
+async function scribeView(back, keepY = 0) {   // keepY : position à retrouver quand on redessine après un essai
   goPart('a1');
   const c = me(); setScene('study'); c.write = c.write || { best: {} };
   const L = learnedCons(c), day = new Date().toDateString(), done = c.write.day === day;
@@ -1424,23 +1441,23 @@ async function scribeView(back) {
   const tr = l => consInfo(l).tr;
   $('[data-daily]')?.addEventListener('click', async () => {
     const r = await writeOverlay({ mode: 'memory', target: daily, label: tr(daily), title: 'Glyphe du jour' });
-    if (r.skipped) return scribeView(back);
-    if (!r.m) { toast('Pas encore : réessaie quand tu veux.'); return scribeView(back); }
+    if (r.skipped) return scribeView(back, scrollY);
+    if (!r.m) { toast('Pas encore : réessaie quand tu veux.'); return scribeView(back, scrollY); }
     c.write.day = day; c.write.dayM = r.m;
     const mats = r.m === 3 ? giveMats(c, { scroll: 1 }) : null, lv = levelOf(c.xp);
     const tkg = r.m >= 3 ? giveTokens(c, 1) : 0;   // médaille d'or au glyphe du jour : un jeton
     await results({ title: 'Glyphe du jour', stars: r.m, xp: Math.round(lv.need * .03 * [0, .5, .75, 1][r.m]), copper: 15 * r.m, msg: `${medalIco(r.m)} ${MEDALS[r.m]}.` + tokMsg(tkg, mats || {}) });
-    scribeView(back);
+    scribeView(back, scrollY);
   });
   $$('[data-sl]').forEach(b => b.onclick = async () => {
     const l = b.dataset.sl, best = m => medalIco(c.write.best[`${l}|${m}`]);
     const i = await modal(`<div class="center"><div class="wp-km" style="font-size:3.4rem">${l}</div><p>${esc(tr(l))}</p></div>`, [{ t: `Repasser ${best('trace')}` }, { t: `Recopier ${best('copy')}` }, { t: `De mémoire ${best('memory')}` }, { t: 'Fermer', c: 'ghost' }]);
     const mode = ['trace', 'copy', 'memory'][i]; if (!mode) return;
     await writeOverlay({ mode, target: l, label: tr(l), title: 'Atelier du scribe', skipLabel: 'Fermer' });
-    scribeView(back);
+    scribeView(back, scrollY);
   });
-  $$('[data-gt]').forEach(b => b.onclick = async () => { const g = GLYPHS[b.dataset.gt], [t, lab] = g.items[Math.floor(Math.random() * g.items.length)]; await writeOverlay({ mode: 'glyph', tier: b.dataset.gt, target: t, label: lab, title: `Glyphe de ${g.name}`, skipLabel: 'Fermer', resultNote: m => m >= 2 ? `✨ En combat : ${g.spell} (${m === 3 ? g.gold : g.silver}).` : 'En combat : Projectile mineur.' }); scribeView(back); });
-  scrollTo(0, 0);
+  $$('[data-gt]').forEach(b => b.onclick = async () => { const g = GLYPHS[b.dataset.gt], [t, lab] = g.items[Math.floor(Math.random() * g.items.length)]; await writeOverlay({ mode: 'glyph', tier: b.dataset.gt, target: t, label: lab, title: `Glyphe de ${g.name}`, skipLabel: 'Fermer', resultNote: m => m >= 2 ? `✨ En combat : ${g.spell} (${m === 3 ? g.gold : g.silver}).` : 'En combat : Projectile mineur.' }); scribeView(back, scrollY); });
+  scrollTo(0, keepY);
 }
 const k_glyph = c => abilityOf(c).id === 'glyph';
 
@@ -1654,7 +1671,10 @@ window.__azkBG = id => bgView(id);
 const ERR_DMG = 23;
 // Assaut raté : coup lourd (le joueur a eu le temps de le voir venir)
 const ASS_DMG = 28, assaultDmg = tier => tier > 1.2 ? ASS_DMG * 9 / 7 : ASS_DMG;
-const assaultTxt = (n, k) => `<span data-ui>Toutes les ${n} questions, il prépare un <b>assaut</b>, annoncé en rouge : réponds juste pour le <b>parer</b>, sans te presser. Raté, il frappe fort (−${Math.round(assaultDmg(k.tier) * k.K)} PV).</span>`;
+// Assaut critique (v0.78) : un assaut sur six, jamais le premier du combat, annoncé en doré. Paré, il blesse quand même
+// (40 % du coup) ; raté, il frappe plus fort (×1,25). Réglé au simulateur (tools/sim_combats.mjs : CRITA, CRITP, CRITU).
+const ASS_CRIT = { p: 1 / 6, parried: .4, missed: 1.25 };
+const assaultTxt = (n, k) => `<span data-ui>Toutes les ${n} questions, il prépare un <b>assaut</b>, annoncé en rouge : réponds juste pour le <b>parer</b>, sans te presser. Raté, il frappe fort (−${Math.round(assaultDmg(k.tier) * k.K)} PV).</span> <span>Un assaut sur six est critique, annoncé en doré : même paré, il te blesse (−${Math.round(assaultDmg(k.tier) * k.K * ASS_CRIT.parried)} PV).</span>`;
 const holdTxt = (cost, hp, h) => `<span>Chaque erreur coûte ${cost} PV : avec tes ${hp} PV, tu tiens ${h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur'}.</span>`;
 // Description d'une mécanique à l'échelle du combat ; en mode khmer, son français (même échelle) va au bouton « ប្រែ »
 const mechDesc = (M, K) => { const t = scaleDesc(M.desc, K); if (M._fr?.desc && M._fr.desc !== M.desc) addGloss(t, scaleDesc(M._fr.desc, K)); return t; };
@@ -1746,7 +1766,7 @@ function runSession(cfg) {
     tb: {}, mad: 0, madReady: false, judge: 0, invuln: 0, mute: 0, noAss: 0, guard: 0, demon: 0, adren: 0, poisonT: 0, swp: [], forceCrit: false, storm: false,
     fc: false, infuse: false, iceB: combat && TL.iceBarrier ? 1 : 0, crusUsed: false, streakSaved: false, lastErr: null, spirit: 0, wall: false, rgn: 0, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: [],
-    cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0
+    cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0, assN: 0, assCrit: false, critAt: -1
   }; window.__azkR = R;   // test : état du combat en cours
   if (combat && c.burnt) { delete c.burnt; document.body.classList.add('smoky'); setTimeout(() => floatText('💨 Ta tête fume encore (plat calciné)'), 900); setTimeout(() => document.body.classList.remove('smoky'), 15000); }
   // effet d'un coup de signature encore actif : posé à la question `fx[n]`, il couvre les `len` questions suivantes
@@ -1807,7 +1827,7 @@ function runSession(cfg) {
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
-      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>` : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   const show = () => {
@@ -1815,6 +1835,7 @@ function runSession(cfg) {
     if (R.dead) return;
     { const it0 = R.q[R.i]; listening(!!it0 && (['l', 'dlg', 'cv', 'd'].includes(it0.t) || (it0.t === 'cv'))); }
     mid = R.mute > 0 ? null : MID;
+    if (R.critAt !== R.i) { R.critAt = R.i; R.assCrit = assNow() && R.assN > 0 && Math.random() < ASS_CRIT.p; }
     // sous un coup de signature (ou un rugissement), pas de question à écrire au clavier khmer : on l'échange avec la suivante à choix
     if (S && (sigAt.includes(R.i) && !R.fx['cast' + R.i] || R.fx.roar === R.i - 1) && ['d', 't'].includes(R.q[R.i]?.t)) {
       const j = R.q.findIndex((x, n) => n > R.i && !['d', 't'].includes(x.t));
@@ -1841,7 +1862,7 @@ function runSession(cfg) {
     $$('[data-tb]').forEach(b => b.onclick = () => tbUse(b.dataset.tb));
     const ex = $('#ex');
     if (assNow()) {
-      ex.classList.add('assaultq'); sfx('tap');
+      ex.classList.add('assaultq'); ex.classList.toggle('critq', !!R.assCrit); sfx(R.assCrit ? 'crit' : 'tap');
       if (!c.tut?.parry) { c.tut = c.tut || {}; c.tut.parry = true; saveLocal(); later(() => toast('⚔️ Nouveau : la parade. Le cadre rouge annonce l\'assaut du boss : une bonne réponse le pare, une erreur le laisse frapper fort. La vitesse ne compte pas.'), 400); }
     }
     if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${sc(M.dmg)} PV</div>`); }
@@ -2054,6 +2075,8 @@ function runSession(cfg) {
   // Bouclier vengeur : une protection qui absorbe une erreur coûte un cran au boss
   // temps en plus : talents, totem du Vent, question gelée par la Métamorphose glaciale
   function tAdd(it) { return (TL.time || 0) + (it?.frozen ? 60 : 0) + (['dlg', 'l', 'cv'].includes(it?.t) ? (TL.timeDlg || 0) : 0); }
+  // assaut esquivé (Agilité, Bouclier divin, Mur protecteur…) : Revanche donne sa rage, comme pour une parade
+  function avoided() { if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); }
   function avenge() { if (TL.avenger && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Bouclier vengeur −1'), 200); } }
   function hurt(n, soft, perSec) {
     if (combat && R.spirit > 0) return 'dodge';
@@ -2158,7 +2181,7 @@ function runSession(cfg) {
   function answer(ok, info) {
     stopAll();
     if (R.dead) return;
-    $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged', 'assaultq');
+    $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged', 'assaultq', 'critq');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
     if (R.cast) { R.cast = false; if (ok && !info.silent) R.countered = true; else { $('.castbox')?.classList.add('landed'); sigLand(true); } }
@@ -2171,14 +2194,19 @@ function runSession(cfg) {
         else if (R.skipAssault) { R.skipAssault = false; later(() => floatText('💫 Encore sonné : pas d\'assaut'), 260); }
         else if (R.noAss > 0) later(() => floatText('☄️ Gelé : pas d\'assaut'), 260);
         else if (ok) {
-          R.warcry = false; sfx('shield'); later(() => floatText('🛡️ Assaut paré !'), 260);
+          R.assN++; R.warcry = false; sfx('shield');
+          if (R.assCrit) {
+            // assaut critique : la parade n'en arrête qu'une partie (les protections et l'esquive jouent comme pour un assaut)
+            const n = assaultDmg(cfg.tier) * ASS_CRIT.parried; R.assaulting = true; const r = hurt(n, true); R.assaulting = false;
+            later(() => floatText(r === 'dodge' ? '🛡️ Assaut critique paré !' : `💥 Assaut critique paré à moitié −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260);
+          } else later(() => floatText('🛡️ Assaut paré !'), 260);
           if (TL.parryGold) { c.copper += TL.parryGold; later(() => floatText(`💰 +${TL.parryGold} pc`), 700); }   // Amok royal d'Angkor
           if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage);
           if (TL.riposte && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Riposte −1'), 600); }
         }
-        else if (TL.shadowStep && !R.stepUsed) { R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); later(() => floatText('👤 Pas de l\'ombre : assaut esquivé'), 260); }
-        else if (R.iceB > 0) { R.iceB--; later(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
-        else { const n = assaultDmg(cfg.tier), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`⚔️ Assaut${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
+        else if (TL.shadowStep && !R.stepUsed) { R.assN++; R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); later(() => floatText('👤 Pas de l\'ombre : assaut esquivé'), 260); }
+        else if (R.iceB > 0) { R.assN++; R.iceB--; later(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
+        else { R.assN++; const n = assaultDmg(cfg.tier) * (R.assCrit ? ASS_CRIT.missed : 1), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`${R.assCrit ? '💥 Assaut critique' : '⚔️ Assaut'}${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
           if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
           if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText(`🛡️ ${talentName('frostArmor')} : pas d'assaut au cycle suivant`), 600); } }
@@ -2867,7 +2895,7 @@ function a2Choice(from) {
     <div class="list">${A2_MODES.map(m => `<button class="card ${cur === m.id ? 'udone' : ''}" data-mode="${m.id}"><div class="ico">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}</div><div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
     <p class="small muted">Modifiable à tout moment dans les Options. Monter d'un mode : effet immédiat. Descendre : l'unité en cours compte dans le mode le plus bas. Les récompenses déjà gagnées restent.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; hub(); };
+  $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; if (!c.a2?.mode) c.mapPart = 'a1'; hub(); };
   $$('[data-mode]').forEach(b => b.onclick = () => {
     const id = b.dataset.mode, M = A2_MODES.find(m => m.id === id);
     if (cur !== id) { a2SetMode(c, id); sfx('loot'); toast(`Mode ${M.name} choisi.`); }
@@ -2888,14 +2916,15 @@ function a2View() {
     const sub = u ? `${qd}/${u.quests.length} quêtes · ${esc(fac(c, p.dungeon))}` : `Bientôt · ${esc(fac(c, p.dungeon))}`;
     return `<button class="card ${open ? '' : 'locked'} ${done ? 'udone' : ''}" ${open ? `data-unit="${p.id}"` : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(p.code)} · ${esc(p.title)}</b><div class="small muted">${esc(fac(c, p.zone))} · niv. ${p.levels[0]}–${p.levels[1]}</div><div class="small muted">${sub} ${seal(p.id)}</div></div></button>`;
   };
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
+  tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
+  app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + `
     <h2>Partie A2 · niveaux 38 à 60</h2>
     <div class="panel"><div class="switch"><div><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<div class="small muted">${esc(M.bonus)}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div>
     ${cap ? `<p class="small" style="margin-top:8px">Plafond : niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée${lv >= cap ? ' (atteint)' : ''}. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>` : ''}</div>
     <div class="list">${(D.a2?.units || []).map(card).join('')}</div>
     <p class="small muted center">Puis 5 raids de niveau 60 avant la Nouvelle Partie+.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => { tab = 'map'; hub(); };
+  wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice();
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
   fitTitles(); scrollTo(0, 0);
