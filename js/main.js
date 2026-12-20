@@ -1,12 +1,12 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, replayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
-import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood } from './prof.js';
+import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { setKmUI, setKmTable, addGloss } from './kmui.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -271,6 +271,7 @@ function themeOff() {
 function hub() {
   themeOff();
   const c = me(); if (!c) return select();
+  bgAudio(c);
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
   setA2Run(false); goPart(tab === 'map' ? 'a1' : part()); trSoftOn(c);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
@@ -601,6 +602,7 @@ function optView(c) {
   ${c.opts.translit ? `<div class="switch"><div><b>Translittération douce</b><div class="small muted">La prononciation est floutée : touche-la pour la voir. Lis d'abord, vérifie ensuite.</div></div><button class="btn small ${c.opts.trSoft ? '' : 'ghost'}" data-trsoft>${c.opts.trSoft ? 'Activée' : 'Désactivée'}</button></div>` : ''}
   <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
   ${sndPanel(c)}
+  <div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn ghost block" data-offdl disabled>Télécharger toutes les voix</button></div>
   ${c.a2?.mode || c.exam?.a1?.passed ? `<div class="panel"><div class="switch"><div><b>Mode de la partie A2</b><div class="small muted">${esc(A2_MODES.find(m => m.id === c.a2?.mode)?.name || 'pas encore choisi')}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div></div>` : ''}
   <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
   <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
@@ -624,6 +626,7 @@ wire.opt = c => {
   $$('[data-snd]').forEach(r => { r.oninput = () => { snd()[r.dataset.snd] = r.value / 100; audioSettings(c.opts.snd); }; r.onchange = () => { saveLocal(); if (r.dataset.snd === 'sfx') sfx('ok'); if (r.dataset.snd === 'voice') speak('សួស្តី'); }; });
   $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); hub(); });
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
+  wireOffline();
   $('[data-tr]').onclick = () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée dans la partie A2.'); c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); hub(); });
   $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
@@ -637,6 +640,45 @@ wire.opt = c => {
   $('[data-a2mode]')?.addEventListener('click', () => a2Choice('opts'));
   $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
 };
+
+// Voix hors ligne : état, téléchargement de toutes les voix (avec arrêt), estimation de la place
+const AVG_KB = 17;   // taille moyenne d'une voix
+let offRun = null;
+function wireOffline() {
+  const st = $('[data-offst]'), btn = $('[data-offdl]'), bar = $('[data-offbar]');
+  if (!st || !btn) return;
+  const mo = n => Math.max(1, Math.round(n * AVG_KB / 1024));
+  const show = (have, total, fail = 0) => {
+    if (!document.body.contains(st)) return;
+    const left = total - have;
+    st.innerHTML = !total ? 'Liste des voix introuvable : reconnecte-toi puis reviens ici.'
+      : `<b>${have}</b> / ${total} voix sur ce téléphone${left ? ` · il en manque ${left} (environ ${mo(left)} Mo)` : ' · tout joue hors ligne'}${fail ? ` · ${fail} échec(s) : relance plus tard` : ''}`;
+    bar.classList.toggle('hidden', !offRun);
+    $('i', bar).style.width = (total ? have / total * 100 : 0) + '%';
+    btn.disabled = !total || (!left && !offRun);
+    btn.textContent = offRun ? 'Arrêter' : left ? 'Télécharger toutes les voix' : 'Toutes les voix sont là';
+  };
+  audioOfflineState().then(r => show(r.have, r.total)).catch(() => { st.textContent = 'Ce navigateur ne permet pas de garder les voix hors ligne.'; });
+  btn.onclick = async () => {
+    if (offRun) { offRun.stop = true; return; }
+    if (navigator.onLine === false) return toast('Pas de réseau : connecte-toi (de préférence en Wi-Fi) pour télécharger les voix.');
+    offRun = { stop: false };
+    show(...Object.values(await audioOfflineState()));
+    const r = await downloadAllAudio((h, t, f) => show(h, t, f), () => offRun.stop);
+    offRun = null; show(r.have, r.total, r.fail);
+    toast(r.have === r.total ? 'Toutes les voix sont sur ce téléphone : elles joueront hors ligne.' : navigator.onLine === false ? 'Réseau coupé : téléchargement interrompu, relance-le plus tard.' : 'Téléchargement arrêté. Il reprendra là où il s\'est arrêté.', 4000);
+  };
+}
+// En fond, quand on est en ligne : les voix des unités en cours, de la pêche et de l'alphabet, pour jouer hors ligne ensuite
+let bgAudioFor = null;
+const kmStrings = (x, out = []) => { if (typeof x === 'string') { if (/[\u1780-\u17ff]/.test(x)) out.push(x); } else if (Array.isArray(x)) x.forEach(y => kmStrings(y, out)); else if (x && typeof x === 'object') Object.values(x).forEach(y => kmStrings(y, out)); return out; };
+function bgAudio(c) {
+  if (!c || bgAudioFor === c.id || navigator.onLine === false) return;
+  bgAudioFor = c.id;
+  const units = D.units.filter((u, i) => unitUnlocked(c, i) && !unitDone(c, u));
+  prefetchAudio([...units.flatMap(u => kmStrings(u)), ...fishSayTexts(c), ...kmStrings(D.script)], { bg: true });
+}
+addEventListener('online', () => { bgAudioFor = null; bgAudio(me()); });
 
 /* ---- Caserne : recrues, escouade et équipement des recrues ---- */
 const CLS_COLOR = { voidwalker: '#7b5cd6', warrior: '#c79c6e', rogue: '#fff569', mage: '#69ccf0', warlock: '#9482c9', hunter: '#abd473', shaman: '#0070de', paladin: '#f58cba', priest: '#ffffff', druid: '#ff7d0a' };

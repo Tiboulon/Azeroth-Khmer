@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.78.1 — Voix hors ligne
+*20 décembre 2026*
+
+- Options : nouveau panneau « Voix hors ligne ». Il indique combien de voix sont sur le téléphone et permet de les télécharger toutes d'un coup (environ 75 Mo, à faire en Wi-Fi), avec une barre de progression et un bouton pour arrêter. Le téléchargement reprend là où il s'est arrêté.
+- Hors ligne, une voix jamais écoutée ne pouvait pas jouer (poissons, dictées…). Désormais, dès que l'appli est en ligne, elle range en fond les voix des unités en cours, de la pêche et de l'alphabet. La pêche charge aussi ses voix à l'ouverture.
+- Les voix sont maintenant préchargées dans les deux voix (féminine et masculine) quand un texte existe dans les deux, pour les dialogues.
+- Un son qui ne peut pas être chargé l'annonce (« Son pas encore téléchargé sur ce téléphone ») au lieu d'un bouton qui ne fait rien.
+
 ## 0.78.0 — Assaut critique, deux cartes, A2-01 au lexique neuf
 *19 décembre 2026*
 

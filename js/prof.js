@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio } from './core.js';
 import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel } from './game.js';
 import { icon } from './icons.js';
 
@@ -236,7 +236,10 @@ function chalTick(c, id, val, set = false) {
   }
   return out;
 }
+// Tout ce que les poissons peuvent dire : à précharger pour pêcher hors ligne
+export const fishSayTexts = c => Object.values(talkPool(c)).flat().map(x => x.km);
 function fishingView(c) {
+  prefetchAudio(fishSayTexts(c));
   const f = profOf(c).fishing, left = castsLeft(c), eL = eveLeft(c), J = f.journal, nSp = Object.keys(J).length, eve = left === 0, night = eve && !eL, ch = challenges(c);
   const commons = ['goujon', 'chat'].reduce((a, k) => a + Math.max(0, (c.bag['fish_' + k] || 0) - 3), 0);
   page(c, `${backBtn}${headHTML('fishing', c)}

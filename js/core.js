@@ -99,14 +99,79 @@ export async function loadAudioManifest() {
 const cleanKm = s => String(s ?? '').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
 export function hasAudio(text, voice = 'f') { text = cleanKm(text); return !!CUSTOM[text] || !!(MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text])); }
 // Joue un texte khmer. Renvoie false si aucun audio n'existe encore.
-// Précharge les sons d'une session : le service worker les met en cache, la lecture devient instantanée
-const PREF = new Set();
-export function prefetchAudio(texts) {
-  if (!MANIFEST) return;
-  const urls = [];
-  texts.forEach(t => { t = cleanKm(t); if (!t || (CUSTOM[t] && !(MANIFEST['f|' + t] || '').startsWith('rec-'))) return; const f = MANIFEST['f|' + t] || MANIFEST['m|' + t]; if (f && !PREF.has(f)) { PREF.add(f); urls.push('audio/' + f); } });
-  let i = 0; const next = () => { if (i >= urls.length) return; fetch(urls[i++]).catch(() => {}).finally(next); };
-  next(); next(); // deux à la fois, pour ne pas encombrer le réseau
+// Précharge des sons : chaque voix est rangée dans le cache audio du téléphone (le même que celui du service worker),
+// pour qu'elle joue ensuite hors ligne. Une seule file pour toute l'appli, deux téléchargements à la fois.
+// Les sons d'une séance passent devant ; ceux chargés « en fond » (unités en cours, pêche, alphabet) attendent derrière.
+const AUDIO_CACHE = 'azk-audio';
+const PREF = new Set(), QUEUE = [];
+let qRun = 0;
+const absAudio = f => new URL('audio/' + f, location.href).href;
+async function grab(f) {
+  const url = absAudio(f);
+  if (!('caches' in window)) { const r = await fetch(url); return r.ok; }
+  const c = await caches.open(AUDIO_CACHE);
+  if (await c.match(url)) return true;
+  const r = await fetch(url);
+  if (r.status !== 200) return false;
+  await c.put(url, r);
+  return true;
+}
+function pump() {
+  while (qRun < 2 && QUEUE.length) {
+    const f = QUEUE.shift(); qRun++;
+    grab(f).then(ok => { if (!ok) PREF.delete(f); }, () => PREF.delete(f))   // raté (réseau coupé) : on pourra réessayer
+      .finally(() => { qRun--; pump(); });
+  }
+}
+// Tous les fichiers d'un texte : voix féminine et masculine (un dialogue peut demander l'une ou l'autre)
+function filesOf(t) {
+  t = cleanKm(t);
+  if (!t || !MANIFEST) return [];
+  return ['f', 'm'].map(v => MANIFEST[v + '|' + t]).filter(f => f && !(CUSTOM[t] && !f.startsWith('rec-')));
+}
+export function prefetchAudio(texts, { bg = false } = {}) {
+  if (!MANIFEST || navigator.onLine === false) return;
+  const add = [];
+  texts.forEach(t => filesOf(t).forEach(f => { if (!PREF.has(f)) { PREF.add(f); add.push(f); } }));
+  if (bg) QUEUE.push(...add); else QUEUE.unshift(...add);
+  pump();
+}
+// Toutes les voix d'un coup (Options → Voix hors ligne)
+const allAudioFiles = () => MANIFEST ? [...new Set(Object.values(MANIFEST))] : [];
+export async function audioOfflineState() {
+  const files = allAudioFiles();
+  if (!('caches' in window) || !files.length) return { have: 0, total: files.length };
+  const keys = new Set((await (await caches.open(AUDIO_CACHE)).keys()).map(r => r.url));
+  return { have: files.filter(f => keys.has(absAudio(f))).length, total: files.length };
+}
+export async function downloadAllAudio(onStep, stopped = () => false) {
+  const files = allAudioFiles();
+  if (!('caches' in window) || !files.length) return { have: 0, total: files.length, fail: 0 };
+  try { await navigator.storage?.persist?.(); } catch { }   // demande au téléphone de ne pas effacer ce cache
+  const c = await caches.open(AUDIO_CACHE);
+  const keys = new Set((await c.keys()).map(r => r.url));
+  const todo = files.filter(f => !keys.has(absAudio(f)));
+  let have = files.length - todo.length, fail = 0, i = 0;
+  onStep?.(have, files.length, fail);
+  const worker = async () => {
+    while (i < todo.length && !stopped()) {
+      const f = todo[i++];
+      try { const r = await fetch(absAudio(f)); if (r.status === 200) { await c.put(absAudio(f), r); have++; PREF.add(f); } else fail++; }
+      catch { fail++; if (navigator.onLine === false) break; }
+      onStep?.(have, files.length, fail);
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return { have, total: files.length, fail };
+}
+// Un son qui ne se charge pas (hors ligne, jamais téléchargé) : on le dit, au lieu d'un bouton qui ne fait rien
+let errAt = 0;
+function voiceError() {
+  if (!player || !player.getAttribute('src') || player.src.startsWith('blob:') || Date.now() - errAt < 4000) return;
+  errAt = Date.now();
+  toast(navigator.onLine === false
+    ? 'Son pas encore téléchargé sur ce téléphone. Reconnecte-toi, ou télécharge toutes les voix dans les Options.'
+    : 'Ce son n\'a pas pu être chargé. Réessaie dans un instant.', 4200);
 }
 // Lecture enchaînée (cartes de groupe, panneau de l'alphabet) : toute autre lecture l'interrompt
 let seqTok = 0;
@@ -115,6 +180,7 @@ function newPlayer() {
   player = new Audio();
   player.addEventListener('play', () => { player.volume = voiceVolume(); voiceState(true); });
   ['ended', 'pause', 'error'].forEach(e => player.addEventListener(e, () => voiceState(false)));
+  player.addEventListener('error', voiceError);
 }
 export function speakSeq(list, onStep, { slow = false } = {}) {
   const tok = ++seqTok; let i = 0;
