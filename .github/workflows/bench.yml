@@ -1,13 +1,9 @@
-# Banc d'écoute : génère les versions Gemini TTS des extraits de lab/bench/samples.json et les publie.
+# Banc d'écoute (décembre 2026 : Microsoft gardé, jugé plus naturel par une locutrice native). Génère les versions Gemini TTS des extraits de lab/bench/samples.json et les publie.
 # À lancer à la main : Actions → « Banc d'écoute (Gemini) » → Run workflow.
 # Il faut d'abord ranger la clé Gemini dans le dépôt : Settings → Secrets and variables → Actions → GEMINI_API_KEY.
 name: Banc d'écoute (Gemini)
 
 on:
-  # chaque jour après la remise à zéro du quota gratuit de Google (minuit en Californie = 15 h au Cambodge) :
-  # ne génère que ce qui manque ; une fois tout prêt, le lancement ne fait plus rien (à retirer après le banc)
-  schedule:
-    - cron: '23 8 * * *'
   workflow_dispatch:
     inputs:
       force:
