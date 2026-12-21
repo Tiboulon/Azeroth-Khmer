@@ -1,0 +1,393 @@
+{
+ "_doc": "Banc d'écoute : Microsoft (voix de l'appli) contre Gemini TTS. tools/bench_tts.py génère les versions Gemini dans lab/bench/audio et lab/bench/generated.json.",
+ "samples": [
+  {
+   "id": "l-ao",
+   "kind": "Lettre seule",
+   "km": "ឲ",
+   "fr": "la voyelle indépendante « aoy »",
+   "ms": {
+    "voice": "f",
+    "file": "ba3753d58d99.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": "Microsoft ne savait pas la lire : sa version vient de la graphie ឱ្យ."
+  },
+  {
+   "id": "w-nov",
+   "kind": "Mot isolé",
+   "km": "នៅ",
+   "fr": "être (quelque part), à",
+   "ms": {
+    "voice": "f",
+    "file": "94b606a55b19.mp3?v=2"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": "Le mot qui était lu « ae na »."
+  },
+  {
+   "id": "w-aena",
+   "kind": "Mot isolé",
+   "km": "ឯណា",
+   "fr": "où ?",
+   "ms": {
+    "voice": "f",
+    "file": "15d91bb40581.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "w-rousnov",
+   "kind": "Mot isolé",
+   "km": "រស់នៅ",
+   "fr": "habiter",
+   "ms": {
+    "voice": "f",
+    "file": "013379f12300.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "w-joukchey",
+   "kind": "Mot isolé",
+   "km": "ជោគជ័យ",
+   "fr": "succès",
+   "ms": {
+    "voice": "f",
+    "file": "3563d25dfaae.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "w-thngai",
+   "kind": "Mot isolé",
+   "km": "ថ្ងៃនេះ",
+   "fr": "aujourd'hui",
+   "ms": {
+    "voice": "f",
+    "file": "ff866388c2f2.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "n-riel",
+   "kind": "Nombre",
+   "km": "ពីរម៉ឺនរៀល",
+   "fr": "vingt mille riels",
+   "ms": {
+    "voice": "f",
+    "file": "ca946ae92d6e.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "p-habite",
+   "kind": "Phrase",
+   "km": "ខ្ញុំរស់នៅភ្នំពេញ",
+   "fr": "J'habite à Phnom Penh.",
+   "ms": {
+    "voice": "f",
+    "file": "a0e795156015.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "p-maison",
+   "kind": "Phrase",
+   "km": "ផ្ទះខ្ញុំឆ្ងាយពីទីក្រុង",
+   "fr": "Ma maison est loin de la ville.",
+   "ms": {
+    "voice": "f",
+    "file": "57a6246fa9e9.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "p-soeur",
+   "kind": "Phrase",
+   "km": "ខ្ញុំមានប្អូនស្រីម្នាក់",
+   "fr": "J'ai une petite sœur.",
+   "ms": {
+    "voice": "f",
+    "file": "66d8f08f172b.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Aoede",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "p-merci",
+   "kind": "Phrase",
+   "km": "អរគុណច្រើន",
+   "fr": "Merci beaucoup.",
+   "ms": {
+    "voice": "m",
+    "file": "6526d8192f27.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Charon",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Iapetus",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "p-longue",
+   "kind": "Phrase longue",
+   "km": "ពីមុនខ្ញុំរស់នៅកំពត ឥឡូវខ្ញុំរស់នៅភ្នំពេញ",
+   "fr": "Avant j'habitais à Kampot, maintenant j'habite à Phnom Penh.",
+   "ms": {
+    "voice": "m",
+    "file": "e93654025ad3.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Charon",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    },
+    {
+     "voice": "Iapetus",
+     "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-orc-m",
+   "kind": "Dialogue · orc",
+   "km": "យល់ទេ?",
+   "fr": "Tu comprends ? (Chef Kaltunk)",
+   "ms": {
+    "voice": "m",
+    "file": "291eab7e5cc0.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Algenib",
+     "style": "A gruff orc war chief: deep, rough, blunt and commanding, but understandable. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-orc-f",
+   "kind": "Dialogue · orque",
+   "km": "ញ៉ាំបាយហើយឬនៅ?",
+   "fr": "Tu as déjà mangé ? (Sergra Darkthorn)",
+   "ms": {
+    "voice": "f",
+    "file": "b54a67985d60.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Kore",
+     "style": "A tough, confident orc scout woman: firm, direct, slightly rough voice. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-elf-f",
+   "kind": "Dialogue · elfe de la nuit",
+   "km": "ឥឡូវម៉ោងប៉ុន្មានហើយ?",
+   "fr": "Il est quelle heure ? (Sentinelle Thenysil)",
+   "ms": {
+    "voice": "f",
+    "file": "36aa5611c1cd.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Vindemiatrix",
+     "style": "A night elf sentinel: calm, serene, graceful and a little mysterious. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-gob-m",
+   "kind": "Dialogue · gobelin",
+   "km": "ទៅណាបង?",
+   "fr": "Tu vas où ? (chauffeur de tuk-tuk gobelin)",
+   "ms": {
+    "voice": "m",
+    "file": "0c84ebb28842.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Fenrir",
+     "style": "A goblin tuk-tuk driver: fast, eager, cheeky street salesman, a bit nasal. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-gnome-m",
+   "kind": "Dialogue · gnome",
+   "km": "បងចូលចិត្តពណ៌អ្វី?",
+   "fr": "Quelle couleur aimes-tu ? (Overspark)",
+   "ms": {
+    "voice": "m",
+    "file": "d934849d8720.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Puck",
+     "style": "A cheerful gnome tinker: bright, quick and enthusiastic. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-tauren-m",
+   "kind": "Dialogue · tauren",
+   "km": "មួយគីឡូ មួយម៉ឺនរៀល",
+   "fr": "Dix mille riels le kilo. (Tonga Runetotem)",
+   "ms": {
+    "voice": "m",
+    "file": "013b8ec6403b.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Charon",
+     "style": "An old tauren elder: very deep, slow, warm and wise. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-undead-m",
+   "kind": "Dialogue · réprouvé",
+   "km": "អាម៉ុកឆ្ងាញ់ទេ?",
+   "fr": "L'amok est bon ? (Helbrim)",
+   "ms": {
+    "voice": "m",
+    "file": "d8de736627e0.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Enceladus",
+     "style": "A Forsaken undead apothecary: dry, raspy, slightly sinister, breathy. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "d-dwarf-f",
+   "kind": "Dialogue · naine",
+   "km": "បងរកអីដែរ?",
+   "fr": "Tu cherches quoi ? (marchande de Kharanos)",
+   "ms": {
+    "voice": "f",
+    "file": "e5afc084886d.mp3"
+   },
+   "gemini": [
+    {
+     "voice": "Gacrux",
+     "style": "A dwarf merchant woman: hearty, warm, energetic and friendly. Speak in Khmer, natural conversational pace."
+    }
+   ],
+   "note": ""
+  }
+ ]
+}

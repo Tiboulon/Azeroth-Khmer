@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banc d'écoute · voix khmères</title>
+<style>
+@font-face{font-family:Kantumruy;src:url(../../fonts/kantumruy-pro-khmer-500-normal.woff2) format('woff2');unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
+@font-face{font-family:KantumruyL;src:url(../../fonts/kantumruy-pro-latin-500-normal.woff2) format('woff2')}
+:root{--bg:#120d08;--panel:#1d1610;--line:#4a3a22;--gold:#e8c060;--text:#efe3c8;--muted:#a8987a;--good:#6fd07a;--bad:#e8665a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 KantumruyL,Kantumruy,system-ui,sans-serif;padding:16px 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:1.3rem;color:var(--gold);margin:4px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.km{font-family:Kantumruy,KantumruyL,sans-serif;font-size:1.7rem;line-height:1.7;margin:8px 0 2px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#ffffff06}
+.opt.win{border-color:var(--good);background:#6fd07a14}
+.play{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#2a2014;color:var(--gold);font-size:1.2rem}
+.play.on{background:var(--gold);color:#1d1610}
+.grow{flex:1;min-width:0}
+.name{font-weight:700}.who{font-size:.85rem;color:var(--muted)}
+.who b{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.pick{border:1px solid var(--line);background:#2a2014;color:var(--text);border-radius:10px;padding:7px 10px;font-size:.9rem}
+.pick.on{border-color:var(--good);color:var(--good)}
+.flag{border:1px solid var(--line);background:none;color:var(--muted);border-radius:10px;padding:7px 9px;font-size:.8rem}
+.flag.on{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--gold);background:#3a2a14;color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700}
+.btn.ghost{background:none;border-color:var(--line)}
+.bar{height:8px;background:#2a2014;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.sum td{padding:3px 8px 3px 0}
+.wait{color:var(--muted);font-style:italic}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#0d0a07f2;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.foot .grow{font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Banc d'écoute · voix khmères</h1>
+<p class="small">Pour chaque extrait, écoute toutes les voix, puis touche <b>« La meilleure »</b> sous celle que tu préfères. Les voix sont <b>mélangées et anonymes</b> : leur nom (Microsoft, la voix actuelle, ou Gemini) n'apparaît qu'après ton choix. Signale aussi toute <b>prononciation fausse</b>, même sur une voix que tu n'as pas choisie.</p>
+<p class="small muted">Idéal : faire le test avec Kunthea, au casque. Tes choix restent sur ce téléphone ; à la fin, « Copier les résultats » et colle-les dans la conversation.</p>
+<div id="list"><p class="wait">Chargement…</p></div>
+<div class="card" id="sum"></div>
+<div class="foot"><div class="grow"><span id="prog">0 / 0</span><div class="bar"><i id="pbar"></i></div></div><button class="btn" id="copy">Copier les résultats</button></div>
+<script>
+const KEY = 'azkBench1';
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { S = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const player = new Audio(); let playing = null;
+function play(btn, url) {
+  document.querySelectorAll('.play.on').forEach(b => { b.classList.remove('on'); b.textContent = '▶'; });
+  if (playing === btn) { player.pause(); playing = null; return; }
+  playing = btn; btn.classList.add('on'); btn.textContent = '■';
+  player.src = url; player.play().catch(() => { btn.textContent = '!'; });
+}
+player.addEventListener('ended', () => { if (playing) { playing.classList.remove('on'); playing.textContent = '▶'; playing = null; } });
+const shuffle = (a, seed) => { const r = [...a]; let x = seed; for (let i = r.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+let samples = [], gen = null;
+async function load() {
+  samples = (await (await fetch('samples.json', { cache: 'no-cache' })).json()).samples;
+  try { gen = await (await fetch('generated.json', { cache: 'no-cache' })).json(); } catch { gen = null; }
+  if (!S._seed) { S._seed = Math.floor(Math.random() * 1e9); save(); }
+  render();
+}
+function optionsOf(s, i) {
+  const o = [{ key: 'ms', engine: 'Microsoft', label: `Microsoft (voix actuelle de l'appli, ${s.ms.voice === 'm' ? 'homme' : 'femme'})`, url: '../../audio/' + s.ms.file }];
+  (gen?.[s.id] || []).forEach((g, n) => { if (g.file) o.push({ key: 'g' + n, engine: 'Gemini', label: `Gemini · ${g.voice}`, url: 'audio/' + g.file }); });
+  return shuffle(o, S._seed + i * 7919);
+}
+function render() {
+  const L = document.getElementById('list');
+  if (!gen) L.innerHTML = '<div class="card"><p class="wait">Les versions Gemini ne sont pas encore générées : lance « Banc d\'écoute (Gemini) » dans l\'onglet Actions du dépôt, puis recharge cette page dans quelques minutes.</p></div>';
+  else L.innerHTML = samples.map((s, i) => {
+    const o = optionsOf(s, i), v = S[s.id] || {}, done = !!v.best;
+    const miss = (gen[s.id] || []).filter(g => !g.file).length;
+    return `<div class="card" data-id="${s.id}"><span class="tag">${esc(s.kind)}</span> <span class="small muted">${i + 1} / ${samples.length}</span>
+      <div class="km">${esc(s.km)}</div><p class="small muted">${esc(s.fr)}</p>${s.note ? `<p class="small">${esc(s.note)}</p>` : ''}
+      ${o.map((x, k) => `<div class="opt ${v.best === x.key ? 'win' : ''}"><button class="play" data-url="${esc(x.url)}">▶</button>
+        <div class="grow"><div class="name">Voix ${k + 1}</div><div class="who">${done ? `<b>${esc(x.label)}</b>` : 'nom caché jusqu\'au choix'}</div>
+        <div class="row"><button class="pick ${v.best === x.key ? 'on' : ''}" data-best="${x.key}">La meilleure</button><button class="flag ${(v.bad || []).includes(x.key) ? 'on' : ''}" data-bad="${x.key}">Prononciation fausse</button></div></div></div>`).join('')}
+      <div class="row"><button class="pick ${v.best === 'tie' ? 'on' : ''}" data-best="tie">Aucune différence</button></div>
+      ${miss ? `<p class="small muted">${miss} version Gemini n'a pas pu être générée.</p>` : ''}</div>`;
+  }).join('');
+  L.querySelectorAll('.play').forEach(b => b.onclick = () => play(b, b.dataset.url));
+  L.querySelectorAll('[data-best]').forEach(b => b.onclick = () => { const id = b.closest('[data-id]').dataset.id; S[id] = { ...(S[id] || {}), best: b.dataset.best }; save(); keep(render); });
+  L.querySelectorAll('[data-bad]').forEach(b => b.onclick = () => { const id = b.closest('[data-id]').dataset.id, k = b.dataset.bad, v = S[id] = S[id] || {}; v.bad = (v.bad || []).includes(k) ? v.bad.filter(x => x !== k) : [...(v.bad || []), k]; save(); keep(render); });
+  summary();
+}
+const keep = fn => { const y = scrollY; fn(); scrollTo(0, y); };
+function engineOf(s, key) { if (key === 'ms') return 'Microsoft'; if (key === 'tie') return 'égalité'; const g = gen?.[s.id]?.[+key.slice(1)]; return g ? `Gemini ${g.voice}` : key; }
+function summary() {
+  const done = samples.filter(s => S[s.id]?.best);
+  document.getElementById('prog').textContent = `${done.length} / ${samples.length} extraits notés`;
+  document.getElementById('pbar').style.width = (samples.length ? done.length / samples.length * 100 : 0) + '%';
+  const win = {}, kinds = {};
+  done.forEach(s => { const e = S[s.id].best === 'ms' ? 'Microsoft' : S[s.id].best === 'tie' ? 'Égalité' : 'Gemini'; win[e] = (win[e] || 0) + 1; const k = s.kind.split(' · ')[0]; (kinds[k] = kinds[k] || {})[e] = (kinds[k][e] || 0) + 1; });
+  const bad = samples.flatMap(s => (S[s.id]?.bad || []).map(k => `${s.km} (${engineOf(s, k)})`));
+  document.getElementById('sum').innerHTML = `<h3 style="margin:0 0 6px;color:var(--gold)">Bilan</h3>${done.length ? `<table class="sum">${Object.entries(win).map(([e, n]) => `<tr><td>${e}</td><td><b>${n}</b></td></tr>`).join('')}</table>
+    <p class="small muted">Par type : ${Object.entries(kinds).map(([k, o]) => `${esc(k)} → ${Object.entries(o).map(([e, n]) => `${e} ${n}`).join(', ')}`).join(' · ')}</p>
+    ${bad.length ? `<p class="small">Prononciations signalées : ${bad.map(esc).join(' · ')}</p>` : ''}` : '<p class="small muted">Rien de noté pour l\'instant.</p>'}
+    <div class="row"><button class="btn ghost" id="reset">Tout recommencer</button></div>`;
+  document.getElementById('reset').onclick = () => { if (confirm('Effacer tous tes choix ?')) { S = { _seed: Math.floor(Math.random() * 1e9) }; save(); render(); } };
+}
+document.getElementById('copy').onclick = async () => {
+  const lines = ['Banc d\'écoute · résultats'];
+  samples.forEach(s => { const v = S[s.id]; if (!v?.best) return; lines.push(`${s.id} (${s.km}) : meilleure = ${engineOf(s, v.best)}${(v.bad || []).length ? ` · prononciation fausse : ${v.bad.map(k => engineOf(s, k)).join(', ')}` : ''}`); });
+  const txt = lines.join('\n');
+  try { await navigator.clipboard.writeText(txt); alert('Résultats copiés : colle-les dans la conversation.'); } catch { prompt('Copie ce texte :', txt); }
+};
+load().catch(e => { document.getElementById('list').innerHTML = `<p class="wait">Impossible de charger le banc : ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>
