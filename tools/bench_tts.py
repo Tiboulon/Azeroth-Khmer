@@ -16,6 +16,12 @@ OUT = os.path.join(BENCH, "audio")
 GEN = os.path.join(BENCH, "generated.json")
 MODELS = [m for m in [os.environ.get("GEMINI_TTS_MODEL")] if m] + ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+BUDGET = 15 * 60   # au-delà, on s'arrête et on publie ce qui est prêt ; la suite au prochain lancement
+T0 = time.time()
+
+
+class QuotaDone(Exception):
+    pass
 
 
 def body(text, voice, style, schema):
@@ -83,7 +89,16 @@ def synth(text, voice, style, key, state):
             except urllib.error.HTTPError as e:
                 msg = e.read()[:300].decode("utf-8", "replace")
                 last = f"{model}/{schema} : HTTP {e.code} {msg}"
-                if e.code == 429 or e.code >= 500:
+                if e.code == 429:
+                    print(f"    429 : {msg[:160]}")
+                    if "PerDay" in msg or "per day" in msg.lower() or "daily" in msg.lower():
+                        # quota du jour de ce modèle : on passe au modèle suivant (quota à part)
+                        state["dead"].update({(model, "new"), (model, "old")})
+                        if (state.get("ok") or (None,))[0] == model:
+                            state["ok"] = None
+                        break
+                    continue
+                if e.code >= 500:
                     continue
                 if e.code in (400, 404):   # modèle inconnu ou format refusé : combinaison suivante
                     # tant que rien n'a marché, on écarte la combinaison ; ensuite, un refus ne vise que cet extrait
@@ -99,6 +114,8 @@ def synth(text, voice, style, key, state):
             except Exception as e:   # coupure réseau
                 last = f"{model}/{schema} : {type(e).__name__} {e}"
                 continue
+    if all((m, sc) in state["dead"] for m in MODELS for sc in ("new", "old")):
+        raise QuotaDone("quota du jour épuisé pour tous les modèles")
     raise RuntimeError(last)
 
 
@@ -119,13 +136,26 @@ def main():
             if prev and os.path.exists(os.path.join(OUT, prev["file"])):
                 res.append(prev); ok += 1
                 continue
-            print(f"{s['id']} · {g['voice']} : {s['km']}")
+            if time.time() - T0 > BUDGET or state.get("stop"):
+                res.append({**g, "error": state.get("stop") or "temps écoulé : relancer pour la suite"}); bad += 1
+                continue
+            print(f"{s['id']} · {g['voice']} : {s['km']}", flush=True)
             try:
                 wav, model = synth(s["km"], g["voice"], g["style"], key, state)
                 f = save(wav, os.path.join(OUT, f"{s['id']}_{n}"))
-                res.append({**g, "file": f, "model": model}); ok += 1
+                dur = (len(wav) - 44) / 48000   # 24 kHz, 16 bits, mono
+                # garde-fou : un extrait bien plus long que prévu = la voix a ajouté des paroles
+                long = dur > 1.5 + len(s["km"]) * 0.25
+                if long:
+                    print(f"  ⚠ {dur:.1f} s : beaucoup trop long pour ce texte (paroles ajoutées ?)", flush=True)
+                res.append({**g, "file": f, "model": model, "dur": round(dur, 2), **({"warn": "trop long"} if long else {})}); ok += 1
+            except QuotaDone as e:
+                state["stop"] = f"{e} : relancer demain pour la suite"
+                print(f"  ✗ {state['stop']}", flush=True)
+                res.append({**g, "error": state["stop"]}); bad += 1
+                continue
             except RuntimeError as e:
-                print(f"  ✗ {e}")
+                print(f"  ✗ {e}", flush=True)
                 res.append({**g, "error": str(e)[:300]}); bad += 1
             time.sleep(4)
         gen[s["id"]] = res

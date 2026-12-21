@@ -69,7 +69,7 @@ async function load() {
 }
 function optionsOf(s, i) {
   const o = [{ key: 'ms', engine: 'Microsoft', label: `Microsoft (voix actuelle de l'appli, ${s.ms.voice === 'm' ? 'homme' : 'femme'})`, url: '../../audio/' + s.ms.file }];
-  (gen?.[s.id] || []).forEach((g, n) => { if (g.file) o.push({ key: 'g' + n, engine: 'Gemini', label: `Gemini · ${g.voice}`, url: 'audio/' + g.file }); });
+  (gen?.[s.id] || []).forEach((g, n) => { if (g.file) o.push({ key: 'g' + n, engine: 'Gemini', label: `Gemini · ${g.voice}${/lite/.test(g.model || '') ? ' (modèle Lite)' : /2\.5/.test(g.model || '') ? ' (ancien modèle)' : ''}`, url: 'audio/' + g.file }); });
   return shuffle(o, S._seed + i * 7919);
 }
 function render() {

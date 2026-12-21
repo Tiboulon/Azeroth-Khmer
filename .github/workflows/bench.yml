@@ -32,7 +32,7 @@ jobs:
       - name: Générer les versions Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python tools/bench_tts.py ${{ inputs.force && '--force' || '' }} 2>&1 | tee bench.log; exit ${PIPESTATUS[0]}
+        run: python -u tools/bench_tts.py ${{ inputs.force && '--force' || '' }} 2>&1 | tee bench.log; exit ${PIPESTATUS[0]}
       - name: Publier
         if: always()
         run: |
