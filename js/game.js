@@ -163,6 +163,18 @@ export function money(cp) {
 
 /* ---------- Équipement et statistiques ---------- */
 export function item(k) { return D.items[k]; }
+// Après un changement de caractéristique principale (choix ou réinitialisation de la spécialisation) :
+// chaque emplacement reprend la meilleure pièce du sac, sans retirer celles que portent les recrues. Renvoie le nombre de changements.
+export function regear(c) {
+  const worn = new Set((c.recruits || []).flatMap(r => Object.values(r.eq || {})));
+  let n = 0;
+  Object.keys(c.eq).forEach(sl => {
+    const cur = c.eq[sl];
+    const best = [...new Set(c.inv)].filter(k => item(k)?.slot === sl && !worn.has(k)).sort((a, b) => score(c, b) - score(c, a))[0];
+    if (best && best !== cur && score(c, best) > score(c, cur)) { c.eq[sl] = best; n++; }
+  });
+  return n;
+}
 export function giveItem(c, k, equip = false, noEquip = false) {
   const it = item(k); if (!it) return;
   c.fresh = c.fresh || []; if (!c.fresh.includes(k)) c.fresh.push(k); // tout butin reçu (même équipé d'office ou déjà possédé) : pastille sur le Sac
@@ -173,7 +185,7 @@ export function giveItem(c, k, equip = false, noEquip = false) {
 }
 // Stats d'un objet pour ce personnage : « main » = la caractéristique principale de sa classe (objets JcJ)
 export function itemStats(c, k, mainOverride) {
-  const it = item(k), main = mainOverride || D.classes.classes[c.cls].main, out = {};
+  const it = item(k), main = mainOverride || mainStat(c), out = {};
   Object.entries(it?.stats || {}).forEach(([s, v]) => { const key = s === 'main' ? main : s; out[key] = (out[key] || 0) + v; });
   return out;
 }
@@ -186,7 +198,7 @@ export function ilvl(k) {
 export const statW = (s, main) => s === main ? 2 : s === 'res' ? .3 : s === 'str' ? .2 : 1;
 export function score(c, k) {
   const it = item(k); if (!it) return 0;
-  const main = D.classes.classes[c.cls].main;
+  const main = mainStat(c);
   // la Résilience ne sert qu'en champ de bataille : elle pèse peu dans le choix automatique
   // poids selon ce que la caractéristique fait vraiment pour cette classe (la Force ne sert qu'au guerrier et au paladin)
   // la stat principale compte double ; Endurance, Intelligence, Esprit et Agilité servent à toutes les classes et comptent pareil
@@ -197,14 +209,16 @@ export function stats(c) {
   const SK = (c.talents?.length && D.talents) ? talentFx(c).slot || {} : {};   // talents qui renforcent un emplacement (arme, bouclier, distance)
   Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
   const L = levelOf(c.xp).level;
-  t.sta += 2 + L; t[D.classes.classes[c.cls].main] += 2 + L; t.spi += 1 + Math.floor(L / 5);
+  t.sta += 2 + L; t[mainStat(c)] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;
 }
 /* ---------- Effets des caractéristiques ----------
    Une caractéristique = un effet, le même partout (quêtes, élites, boss, champs de bataille), calqué sur WoW Classic :
    Endurance → points de vie · stat principale de la classe → critique · Agilité → esquive
    Intelligence → bonus d'XP · Esprit → PV rendus à chaque bonne réponse · Résilience → champs de bataille seulement */
-export const mainStat = c => D.classes.classes[c.cls].main;
+// Caractéristique principale : celle de la spécialisation quand elle diffère de la classe (comme dans WoW),
+// la spécialisation étant la branche de talents choisie. Paladin Sacré : Intelligence ; Chaman Amélioration : Agilité.
+export const mainStat = c => { const K = D.classes.classes[c.cls]; return (K.specMain && c.talents?.length && K.specMain[talentBranch(c)?.id]) || K.main; };
 export const STAT_FX = {
   hp: sta => 100 + sta * 5,
   crit: main => main / 400, critMax: .30,   // v0.46 : la stat principale donnait presque 45 % de critique dès A1-9

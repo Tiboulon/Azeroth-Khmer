@@ -1,6 +1,6 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx, mainStat } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
@@ -13,8 +13,8 @@ export function heroUnit(c, { elixir = false, whet = false } = {}) {
   const hp = Math.round(maxHP(c) * (elixir ? 1.15 : 1));
   return {
     id: 'hero', name: c.name, side: 0, role: c.cls === 'priest' ? 'heal' : 'dps', hero: true, cls: c.cls,
-    max: hp, hp, atk: (6 + s[cls.main] * .9 + L * .8) * (CLASS_POW[c.cls] || 1) * (1 + talentFx(c).bgOut),
-    crit: Math.min(.6, .15 + STAT_FX.crit(s[cls.main]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0,
+    max: hp, hp, atk: (6 + s[mainStat(c)] * .9 + L * .8) * (CLASS_POW[c.cls] || 1) * (1 + talentFx(c).bgOut),
+    crit: Math.min(.6, .15 + STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0,
     dodge: STAT_FX.dodge(s.agi || 0), regen: STAT_FX.regen(s.spi || 0)
   };
 }
@@ -233,7 +233,7 @@ export function squads(c, bg, comp = pickComp()) {
   const def = bg.allies[c.faction].map(([n, role]) => c.cls === 'priest' && role === 'heal' ? npc(bg.allies[c.faction][0][0], 'dps', 0, L, 1, 0) : npc(n, role, 0, L, 1, 0));
   const allies = [...party.map(r => recruitUnit(c, r)), ...def].slice(0, 2);
   // appariement sur l'équipement : plus ton héros est équipé, plus l'escouade d'en face l'est aussi (en partie seulement)
-  const st = stats(c), gear = st.sta + st[D.classes.classes[c.cls].main] + (st.res || 0) - 2 * (2 + L);
+  const st = stats(c), gear = st.sta + st[mainStat(c)] + (st.res || 0) - 2 * (2 + L);
   const gearK = 1 + GEAR_K * Math.max(0, gear - 20);
   const luck = .82 + Math.random() * .36; // chaque manche, l'escouade adverse est plus ou moins en forme
   // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.

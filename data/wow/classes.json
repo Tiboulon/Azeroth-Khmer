@@ -54,7 +54,7 @@
       "name": "Paladin",
       "color": "#F58CBA",
       "icon": "🛡️",
-      "main": "str",
+      "main": "str", "specMain": {"holy": "int"},
       "power": "Mana",
       "ability": {
         "id": "layhands",
@@ -96,7 +96,7 @@
       "name": "Chaman",
       "color": "#0070DE",
       "icon": "🌩️",
-      "main": "int",
+      "main": "int", "specMain": {"enh": "agi"},
       "power": "Mana",
       "ability": {
         "id": "reincarnation",

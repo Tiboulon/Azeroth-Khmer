@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.79.1 — Caractéristique principale selon la spécialisation
+*21 décembre 2026*
+
+- Comme dans WoW, la caractéristique principale suit maintenant la spécialisation : Paladin Sacré en Intelligence (critique et bonus d'XP), Chaman Amélioration en Agilité (critique et esquive). Les autres spécialisations ne changent pas : Force pour le Guerrier et le Paladin Protection, Intelligence pour le Mage, le Démoniste, le Prêtre et le Chaman Restauration, Agilité pour le Voleur.
+- La fenêtre du premier talent annonce le changement de caractéristique. Au choix de la branche, ou à la réinitialisation des talents, le héros reprend tout seul les meilleures pièces de son sac (sans toucher à celles des recrues).
+- Champs de bataille : l'attaque et le critique du héros utilisent aussi la caractéristique de sa spécialisation.
+
 ## 0.79.0 — Portraits des PNJ, réputation de l'auberge
 *21 décembre 2026*
 
