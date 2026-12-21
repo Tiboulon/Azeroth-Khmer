@@ -1,0 +1,114 @@
+{
+ "l-ao": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "l-ao_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "l-ao_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "w-nov": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-nov_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-nov_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "w-aena": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-aena_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-aena_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "w-rousnov": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-rousnov_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-rousnov_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "w-joukchey": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-joukchey_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-joukchey_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "w-thngai": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-thngai_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "w-thngai_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "n-riel": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "n-riel_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "n-riel_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ],
+ "p-habite": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "p-habite_0.mp3",
+   "model": "gemini-3.8-flash-tts"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "p-habite_1.mp3",
+   "model": "gemini-3.8-flash-tts"
+  }
+ ]
+}
