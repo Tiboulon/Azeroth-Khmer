@@ -78,7 +78,7 @@ def synth(text, voice, style, key, state):
     for model, schema in combos:
         if (model, schema) in state["dead"]:
             continue
-        for wait in (0, 30, 60, 120):
+        for wait in (0, 20, 45):
             if wait:
                 print(f"    limite de débit : pause {wait} s")
                 time.sleep(wait)
@@ -87,11 +87,11 @@ def synth(text, voice, style, key, state):
                 state["ok"] = (model, schema)
                 return to_wav(raw, mime), model
             except urllib.error.HTTPError as e:
-                msg = e.read()[:300].decode("utf-8", "replace")
+                msg = e.read()[:3000].decode("utf-8", "replace")
                 last = f"{model}/{schema} : HTTP {e.code} {msg}"
                 if e.code == 429:
-                    print(f"    429 : {msg[:160]}")
-                    if "PerDay" in msg or "per day" in msg.lower() or "daily" in msg.lower():
+                    print("    429 : " + " ".join(msg.split())[:200], flush=True)
+                    if "PerDay" in msg or "per day" in msg.lower() or "daily" in msg.lower() or "exceeded your current quota" in msg:
                         # quota du jour de ce modèle : on passe au modèle suivant (quota à part)
                         state["dead"].update({(model, "new"), (model, "old")})
                         if (state.get("ok") or (None,))[0] == model:

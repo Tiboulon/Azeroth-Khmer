@@ -61,6 +61,7 @@ player.addEventListener('ended', () => { if (playing) { playing.classList.remove
 const shuffle = (a, seed) => { const r = [...a]; let x = seed; for (let i = r.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
 let samples = [], gen = null;
+const ready = s => (gen?.[s.id] || []).some(g => g.file), pending = () => samples.filter(s => !ready(s)).length;
 async function load() {
   samples = (await (await fetch('samples.json', { cache: 'no-cache' })).json()).samples;
   try { gen = await (await fetch('generated.json', { cache: 'no-cache' })).json(); } catch { gen = null; }
@@ -75,7 +76,8 @@ function optionsOf(s, i) {
 function render() {
   const L = document.getElementById('list');
   if (!gen) L.innerHTML = '<div class="card"><p class="wait">Les versions Gemini ne sont pas encore générées : lance « Banc d\'écoute (Gemini) » dans l\'onglet Actions du dépôt, puis recharge cette page dans quelques minutes.</p></div>';
-  else L.innerHTML = samples.map((s, i) => {
+  else L.innerHTML = (pending() ? `<div class="card"><p class="small muted">${pending()} extrait(s) attendent encore leur version Gemini (quota gratuit de Google : environ 18 voix par jour). Ils apparaîtront ici tout seuls après la prochaine génération.</p></div>` : '') + samples.map((s, i) => {
+    if (!(gen[s.id] || []).some(g => g.file)) return '';
     const o = optionsOf(s, i), v = S[s.id] || {}, done = !!v.best;
     const miss = (gen[s.id] || []).filter(g => !g.file).length;
     return `<div class="card" data-id="${s.id}"><span class="tag">${esc(s.kind)}</span> <span class="small muted">${i + 1} / ${samples.length}</span>
@@ -94,9 +96,9 @@ function render() {
 const keep = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 function engineOf(s, key) { if (key === 'ms') return 'Microsoft'; if (key === 'tie') return 'égalité'; const g = gen?.[s.id]?.[+key.slice(1)]; return g ? `Gemini ${g.voice}` : key; }
 function summary() {
-  const done = samples.filter(s => S[s.id]?.best);
-  document.getElementById('prog').textContent = `${done.length} / ${samples.length} extraits notés`;
-  document.getElementById('pbar').style.width = (samples.length ? done.length / samples.length * 100 : 0) + '%';
+  const done = samples.filter(s => S[s.id]?.best && ready(s)), avail = samples.filter(ready).length;
+  document.getElementById('prog').textContent = `${done.length} / ${avail} extraits notés`;
+  document.getElementById('pbar').style.width = (avail ? done.length / avail * 100 : 0) + '%';
   const win = {}, kinds = {};
   done.forEach(s => { const e = S[s.id].best === 'ms' ? 'Microsoft' : S[s.id].best === 'tie' ? 'Égalité' : 'Gemini'; win[e] = (win[e] || 0) + 1; const k = s.kind.split(' · ')[0]; (kinds[k] = kinds[k] || {})[e] = (kinds[k][e] || 0) + 1; });
   const bad = samples.flatMap(s => (S[s.id]?.bad || []).map(k => `${s.km} (${engineOf(s, k)})`));

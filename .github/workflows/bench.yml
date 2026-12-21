@@ -4,6 +4,10 @@
 name: Banc d'écoute (Gemini)
 
 on:
+  # chaque jour après la remise à zéro du quota gratuit de Google (minuit en Californie = 15 h au Cambodge) :
+  # ne génère que ce qui manque ; une fois tout prêt, le lancement ne fait plus rien (à retirer après le banc)
+  schedule:
+    - cron: '23 8 * * *'
   workflow_dispatch:
     inputs:
       force:
