@@ -110,5 +110,113 @@
    "file": "p-habite_1.mp3",
    "model": "gemini-3.8-flash-tts"
   }
+ ],
+ "p-maison": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "p-maison_0.mp3",
+   "model": "gemini-3.8-flash-tts",
+   "dur": 3.49
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "file": "p-maison_1.mp3",
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 3.25
+  }
+ ],
+ "p-soeur": [
+  {
+   "voice": "Kore",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  },
+  {
+   "voice": "Aoede",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "p-merci": [
+  {
+   "voice": "Charon",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  },
+  {
+   "voice": "Iapetus",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "p-longue": [
+  {
+   "voice": "Charon",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  },
+  {
+   "voice": "Iapetus",
+   "style": "Read this Khmer text clearly, at a calm and slightly slow pace, for someone learning the language. Standard Phnom Penh pronunciation, natural intonation.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-orc-m": [
+  {
+   "voice": "Algenib",
+   "style": "A gruff orc war chief: deep, rough, blunt and commanding, but understandable. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-orc-f": [
+  {
+   "voice": "Kore",
+   "style": "A tough, confident orc scout woman: firm, direct, slightly rough voice. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-elf-f": [
+  {
+   "voice": "Vindemiatrix",
+   "style": "A night elf sentinel: calm, serene, graceful and a little mysterious. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-gob-m": [
+  {
+   "voice": "Fenrir",
+   "style": "A goblin tuk-tuk driver: fast, eager, cheeky street salesman, a bit nasal. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-gnome-m": [
+  {
+   "voice": "Puck",
+   "style": "A cheerful gnome tinker: bright, quick and enthusiastic. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-tauren-m": [
+  {
+   "voice": "Charon",
+   "style": "An old tauren elder: very deep, slow, warm and wise. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-undead-m": [
+  {
+   "voice": "Enceladus",
+   "style": "A Forsaken undead apothecary: dry, raspy, slightly sinister, breathy. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
+ ],
+ "d-dwarf-f": [
+  {
+   "voice": "Gacrux",
+   "style": "A dwarf merchant woman: hearty, warm, energetic and friendly. Speak in Khmer, natural conversational pace.",
+   "error": "temps écoulé : relancer pour la suite"
+  }
  ]
 }
