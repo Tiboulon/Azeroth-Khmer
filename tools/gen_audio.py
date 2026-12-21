@@ -70,7 +70,8 @@ def expand_repeat(t):
 
 # Mots isolés que la voix lit de travers : texte envoyé à la place (le son garde sa clé, il est seulement régénéré).
 # នៅ seul était lu « ae na » : le point final khmer le fait lire comme un mot (« nŏv »).
-SPOKEN_FIX = {"នៅ": "នៅ។"}
+# ឲ seule : la voix ne renvoie rien ; on lui donne son autre graphie ឱ្យ, qui se prononce pareil (« aoy »).
+SPOKEN_FIX = {"នៅ": "នៅ។", "ឲ": "ឱ្យ"}
 
 
 def spoken(t):
