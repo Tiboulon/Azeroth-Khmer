@@ -888,3 +888,5 @@ body.km-assist #ex.assaultq.critq .ex::before,body.km-hard #ex.assaultq.critq .e
 .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbtns .btn{width:100%;margin:0}.mbtns .btn.wide{grid-column:1/-1}
 .popfx.tip{white-space:normal;width:max-content;max-width:min(86vw,340px);text-align:center;border-radius:16px;font-weight:600;line-height:1.35;font-size:.95rem;animation-duration:var(--d,1.6s)}
 .popfx.tip b{color:#ffe7a0}
+/* Cauchemar (A2-02) : l'énoncé s'efface, la place reste */
+#ex .faded{opacity:0!important;transition:opacity 1.2s ease;pointer-events:none}

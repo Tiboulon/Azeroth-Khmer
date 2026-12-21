@@ -1,0 +1,1918 @@
+{
+ "id": "a2-02",
+ "code": "A2-02",
+ "title": "Je me souviens",
+ "levels": [
+  40,
+  42
+ ],
+ "zone": {
+  "A": "Marais des Chagrins",
+  "H": "Désolace"
+ },
+ "intro": {
+  "A": "Dans le Marais des Chagrins, les colons parlent souvent de ce qu'ils ont laissé derrière eux : une odeur de cuisine, un jeu d'enfant, un orage qu'on n'oublie pas. Sous le marais, au cœur du temple englouti, l'Ombre d'Eranikus brouille le rêve et le souvenir.",
+  "H": "À Désolace, les anciens de Proie-de-l'Ombre racontent leurs souvenirs au coin du feu. Plus au sud, au fond de Maraudon, la princesse Theradras pleure toujours Zaetar, et son chagrin fait trembler la terre."
+ },
+ "km": {
+  "title": "ខ្ញុំនៅចាំ",
+  "intro": {
+   "A": "នៅ Marais des Chagrins អ្នកភូមិតែងតែនិយាយពីអនុស្សាវរីយ៍៖ ក្លិនម្ហូប ល្បែងក្មេង ព្យុះដែលមិនអាចភ្លេចបាន។ នៅក្រោមវាលភក់ ក្នុងប្រាសាទ Atal'Hakkar មាន Eranikus។",
+   "H": "នៅ Désolace ចាស់ៗនៅភូមិ Proie-de-l'Ombre និយាយពីអនុស្សាវរីយ៍ក្បែរភ្លើង។ នៅខាងត្បូង ក្នុង Maraudon ព្រះនាង Theradras នៅតែយំ ហើយដីញ័រ។"
+  }
+ },
+ "lexicon": [
+  [
+   "ក្លិន",
+   "l'odeur"
+  ],
+  [
+   "ក្រអូប",
+   "sentir bon, parfumé"
+  ],
+  [
+   "ស្អុយ",
+   "sentir mauvais, puer"
+  ],
+  [
+   "ធុំក្លិន",
+   "sentir (une odeur)"
+  ],
+  [
+   "រសជាតិ",
+   "le goût, la saveur"
+  ],
+  [
+   "ភ្លក់",
+   "goûter"
+  ],
+  [
+   "ឮ",
+   "entendre"
+  ],
+  [
+   "ផ្កាម្លិះ",
+   "le jasmin"
+  ],
+  [
+   "កុមារភាព",
+   "l'enfance"
+  ],
+  [
+   "កាលនៅតូច",
+   "quand (j')étais petit"
+  ],
+  [
+   "តែងតែ",
+   "toujours, à chaque fois"
+  ],
+  [
+   "ខ្លែង",
+   "le cerf-volant"
+  ],
+  [
+   "បង្ហោះខ្លែង",
+   "faire voler un cerf-volant"
+  ],
+  [
+   "ឡើងដើមឈើ",
+   "grimper aux arbres"
+  ],
+  [
+   "លេងលាក់ខ្លួន",
+   "jouer à cache-cache"
+  ],
+  [
+   "ចាំ",
+   "se souvenir (aussi : attendre)"
+  ],
+  [
+   "នៅចាំ",
+   "se souvenir encore"
+  ],
+  [
+   "ភ្លេច",
+   "oublier"
+  ],
+  [
+   "នឹកឃើញ",
+   "repenser à, revenir à l'esprit"
+  ],
+  [
+   "អនុស្សាវរីយ៍",
+   "un souvenir"
+  ],
+  [
+   "រូបថត",
+   "une photo"
+  ],
+  [
+   "អាល់ប៊ុមរូបថត",
+   "l'album photo"
+  ],
+  [
+   "ស្រឡាញ់",
+   "aimer (profondément)"
+  ],
+  [
+   "មិនសូវ",
+   "pas trop, pas tellement (avec ទេ)"
+  ],
+  [
+   "ពិបាកចិត្ត",
+   "être triste, peiné"
+  ],
+  [
+   "ខ្លាច",
+   "avoir peur"
+  ],
+  [
+   "ពេលវេលា",
+   "le temps, les moments"
+  ],
+  [
+   "ព្យុះ",
+   "la tempête, l'orage"
+  ],
+  [
+   "ផ្គរលាន់",
+   "le tonnerre (gronde)"
+  ],
+  [
+   "រន្ទះ",
+   "la foudre"
+  ],
+  [
+   "មេឃ",
+   "le ciel"
+  ],
+  [
+   "ផ្កាយ",
+   "l'étoile"
+  ],
+  [
+   "ងងឹត",
+   "sombre, il fait noir"
+  ],
+  [
+   "មិនអាចភ្លេចបាន",
+   "inoubliable"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Gilmorian",
+   "H": "Kodo ancestral"
+  },
+  "story": {
+   "A": "Gilmorian, une naga des rives du marais, attire les voyageurs avec un chant qui efface les souvenirs. Prouve que ta mémoire tient bon… et renvoie-la dans les eaux noires.",
+   "H": "Au Cimetière des kodos, un kodo ancestral garde la mémoire de tout son troupeau. Il charge quiconque trouble le repos des anciens : raconte tes souvenirs sans faiblir pour le vaincre."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "quake",
+    "name": "Ressac",
+    "win": "tu tiens bon face à la vague : riposte double",
+    "lose": "le ressac emporte tout, et à la question suivante les réponses changent deux fois de place",
+    "km": {
+     "name": "រលកបោក",
+     "win": "អ្នកឈរនឹងនៅមុខរលក៖ វាយតបពីរដង",
+     "lose": "រលកបោកអ្វីៗទាំងអស់ ហើយនៅសំណួរបន្ទាប់ ចម្លើយប្ដូរកន្លែងពីរដង"
+    }
+   },
+   "H": {
+    "id": "stomp",
+    "name": "Piétinement ancestral",
+    "win": "tu bondis de côté : riposte double",
+    "lose": "tu es étourdi, sans coup critique pendant 2 questions",
+    "km": {
+     "name": "ការជាន់របស់ kodo ចាស់",
+     "win": "អ្នកលោតចៀស៖ វាយតបពីរដង",
+     "lose": "អ្នកវិលមុខ ហើយគ្មានការវាយខ្លាំង (critique) ក្នុង ២ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Gilmorian ជា naga នៅមាត់វាលភក់។ វាច្រៀង ហើយអ្នកដំណើរភ្លេចអនុស្សាវរីយ៍របស់ខ្លួន។ បង្ហាញថាអ្នកនៅចាំ ហើយវាយឈ្នះវា។",
+    "H": "នៅទីបញ្ចុះសព kodo មាន kodo ចាស់មួយ ចាំគ្រប់យ៉ាងពីហ្វូងរបស់វា។ និយាយពីអនុស្សាវរីយ៍របស់អ្នកឲ្យត្រូវ ដើម្បីវាយឈ្នះវា។"
+   }
+  }
+ },
+ "dungeon": {
+  "A": "st2",
+  "H": "mara2"
+ },
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Ça sentait bon !",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Au village, une vieille femme fait mijoter une soupe : l'odeur flotte jusqu'aux berges. Une odeur, un goût, un bruit, et tout un souvenir revient. Apprends à parler de ce qu'on sent, de ce qu'on goûte et de ce qu'on entend.",
+   "km": {
+    "title": "ក្លិនក្រអូប",
+    "story": "នៅភូមិ យាយម្នាក់កំពុងស្ងោរសម្ល។ ក្លិនក្រអូបសាយពេញភូមិ។ រៀននិយាយពីក្លិន រសជាតិ និងសំឡេង។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្លិន",
+       "l'odeur"
+      ],
+      [
+       "ក្រអូប",
+       "sentir bon"
+      ],
+      [
+       "ស្អុយ",
+       "sentir mauvais"
+      ],
+      [
+       "រសជាតិ",
+       "le goût"
+      ],
+      [
+       "ភ្លក់",
+       "goûter"
+      ],
+      [
+       "ឮ",
+       "entendre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ça sent très bon ! »",
+     "opts": [
+      "ក្លិនក្រអូបណាស់!",
+      "ក្លិនស្អុយណាស់!",
+      "រសជាតិផ្អែមណាស់!"
+     ],
+     "a": "ក្លិនក្រអូបណាស់!",
+     "km": {
+      "q": "អ្នកធុំក្លិនផ្កា ហើយអ្នកចូលចិត្តក្លិននោះ។ តើអ្នកនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ផ្ទះយាយខ្ញុំមានក្លិនផ្កាម្លិះ",
+     "q": "De quoi parle la personne ?",
+     "opts": [
+      "du parfum des fleurs chez sa grand-mère",
+      "du goût d'un plat de sa mère",
+      "du bruit de la pluie au village"
+     ],
+     "a": "du parfum des fleurs chez sa grand-mère",
+     "km": {
+      "q": "គាត់និយាយពីអ្វី?",
+      "opts": [
+       "ក្លិនផ្កានៅផ្ទះយាយគាត់",
+       "រសជាតិម្ហូបម្ដាយគាត់",
+       "សំឡេងភ្លៀងនៅភូមិ"
+      ],
+      "a": "ក្លិនផ្កានៅផ្ទះយាយគាត់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងធុំក្លិនសម្លទេ?",
+     "fr": "Tu sens l'odeur de la soupe ?",
+     "opts": [
+      "ធុំ! ក្រអូបណាស់",
+      "អត់ទេ ខ្ញុំមិនទាន់ញ៉ាំទេ",
+      "បាទ ខ្ញុំឮហើយ"
+     ],
+     "a": "ធុំ! ក្រអូបណាស់"
+    },
+    {
+     "t": "g",
+     "q": "សម្លនេះ___ណាស់ ខ្ញុំចង់ញ៉ាំ",
+     "fr": "Cette soupe sent très bon, j'ai envie d'en manger.",
+     "opts": [
+      "ក្រអូប",
+      "ស្អុយ",
+      "ឮ"
+     ],
+     "a": "ក្រអូប"
+    },
+    {
+     "t": "o",
+     "fr": "J'aime le goût de ce gâteau.",
+     "words": [
+      "ខ្ញុំ",
+      "ចូលចិត្ត",
+      "រសជាតិ",
+      "នំនេះ"
+     ],
+     "km": {
+      "fr": "អ្នកញ៉ាំនំ ហើយអ្នកចូលចិត្តវា។ និយាយពីរសជាតិរបស់វា។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le nez",
+      "La bouche"
+     ],
+     "items": [
+      [
+       "ក្លិន",
+       0
+      ],
+      [
+       "ក្រអូប",
+       0
+      ],
+      [
+       "ស្អុយ",
+       0
+      ],
+      [
+       "ធុំក្លិន",
+       0
+      ],
+      [
+       "រសជាតិ",
+       1
+      ],
+      [
+       "ភ្លក់",
+       1
+      ],
+      [
+       "ផ្អែម",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ច្រមុះ",
+       "មាត់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je goûte la soupe de grand-mère. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ធុំក្លិន",
+      "សម្ល",
+      "យាយ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំភ្លក់សម្លយាយ",
+     "km": {
+      "ctx": "អ្នកដាក់សម្លបន្តិចក្នុងមាត់ ដើម្បីដឹងរសជាតិ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'odeur » en khmer.",
+     "a": [
+      "ក្លិន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងធុំវាដោយច្រមុះ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះបាយយាយខ្ញុំក្រអូបណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'entends la pluie. »",
+     "opts": [
+      "ខ្ញុំឮសំឡេងភ្លៀង",
+      "ខ្ញុំធុំក្លិនភ្លៀង",
+      "ខ្ញុំចូលចិត្តភ្លៀង"
+     ],
+     "a": "ខ្ញុំឮសំឡេងភ្លៀង",
+     "km": {
+      "q": "មេឃកំពុងភ្លៀង។ អ្នកមិនមើលទេ តែត្រចៀកអ្នកដឹង។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ត្រីនេះស្អុយណាស់ ខ្ញុំមិនញ៉ាំទេ",
+     "q": "Pourquoi la personne ne mange-t-elle pas ?",
+     "opts": [
+      "le poisson a une mauvaise odeur",
+      "le poisson n'a aucun goût",
+      "elle n'a pas faim"
+     ],
+     "a": "le poisson a une mauvaise odeur",
+     "km": {
+      "q": "ហេតុអីគាត់មិនញ៉ាំ?",
+      "opts": [
+       "ត្រីមានក្លិនមិនល្អ",
+       "ត្រីគ្មានរសជាតិ",
+       "គាត់មិនឃ្លានទេ"
+      ],
+      "a": "ត្រីមានក្លិនមិនល្អ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___សម្លមុនដាក់អំបិល",
+     "fr": "Je goûte la soupe avant de mettre le sel.",
+     "opts": [
+      "ភ្លក់",
+      "ឮ",
+      "ធុំ"
+     ],
+     "a": "ភ្លក់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "នំនេះរសជាតិយ៉ាងម៉េចដែរ?",
+     "fr": "Ce gâteau, il a quel goût ?",
+     "opts": [
+      "ផ្អែម ហើយឆ្ងាញ់ណាស់",
+      "វាក្រអូបពេក",
+      "ខ្ញុំឮហើយ"
+     ],
+     "a": "ផ្អែម ហើយឆ្ងាញ់ណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "La maison de ma grand-mère sent le jasmin.",
+     "words": [
+      "ផ្ទះយាយខ្ញុំ",
+      "មានក្លិន",
+      "ផ្កាម្លិះ"
+     ],
+     "km": {
+      "fr": "ផ្ទះយាយអ្នកមានក្លិនផ្កាអ្វី?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « goûter » en khmer.",
+     "a": [
+      "ភ្លក់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ដាក់ម្ហូបបន្តិចក្នុងមាត់ ដើម្បីដឹងរសជាតិ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je ne sens rien. »",
+     "opts": [
+      "ខ្ញុំមិនធុំក្លិនអីទេ",
+      "ខ្ញុំមិនឮអីទេ",
+      "ខ្ញុំមិនភ្លក់អីទេ"
+     ],
+     "a": "ខ្ញុំមិនធុំក្លិនអីទេ",
+     "km": {
+      "q": "ច្រមុះអ្នកមិនដឹងក្លិនអ្វីសោះ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំឮសំឡេងក្មេងៗលេង",
+     "q": "Qu'entend la personne ?",
+     "opts": [
+      "des enfants en train de jouer",
+      "un chien qui court",
+      "la pluie qui tombe"
+     ],
+     "a": "des enfants en train de jouer",
+     "km": {
+      "q": "គាត់ឮអ្វី?",
+      "opts": [
+       "ក្មេងៗកំពុងលេង",
+       "ឆ្កែកំពុងរត់",
+       "មេឃកំពុងភ្លៀង"
+      ],
+      "a": "ក្មេងៗកំពុងលេង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Quand j'étais petit",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Le soir, au coin du feu, chacun raconte ses jeux d'enfant et la cuisine de sa grand-mère. Apprends à parler de ce que tu faisais souvent, autrefois.",
+   "km": {
+    "title": "កាលនៅតូច",
+    "story": "ពេលល្ងាច អ្នកភូមិអង្គុយក្បែរភ្លើង ហើយនិយាយពីកុមារភាព។ រៀននិយាយពីអ្វីដែលអ្នកធ្លាប់ធ្វើ កាលនៅតូច។"
+   },
+   "recipe": "samlor",
+   "recipeLine": {
+    "A": "Hilda te recopie la recette de sa grand-mère",
+    "H": "Lune-Grise te recopie la recette de sa grand-mère"
+   },
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": {
+      "A": "Carnet de la sergente Hilda",
+      "H": "Carnet de la guetteuse Lune-Grise"
+     },
+     "title": "ផ្ទះបាយរបស់យាយខ្ញុំ",
+     "lines": [
+      "កាលខ្ញុំនៅតូច ខ្ញុំតែងតែទៅលេងផ្ទះយាយនៅស្រុកស្រែ។",
+      "ផ្ទះបាយរបស់យាយតូច ប៉ុន្តែក្រអូបណាស់។",
+      "រៀងរាល់ព្រឹក យាយស្ងោរសម្លកកូរ ដាក់ស្លឹកគ្រៃ និងទឹកត្រី។",
+      "ខ្ញុំជួយយាយភ្លក់សម្ល ហើយយាយសើច។",
+      "នៅខាងក្រៅ មានក្លិនផ្កាម្លិះ ហើយខ្ញុំឮសំឡេងមាន់។",
+      "ឥឡូវខ្ញុំរស់នៅឆ្ងាយពីស្រុកស្រែ ប៉ុន្តែខ្ញុំនៅចាំរសជាតិសម្លរបស់យាយ។",
+      "ពេលខ្ញុំធុំក្លិនស្លឹកគ្រៃ ខ្ញុំនឹកឃើញផ្ទះបាយតូចនោះ។"
+     ],
+     "km": {
+      "label": {
+       "A": "សៀវភៅកត់ត្រារបស់ Hilda",
+       "H": "សៀវភៅកត់ត្រារបស់ Lune-Grise"
+      }
+     }
+    },
+    "qs": [
+     {
+      "q": "Où vivait la grand-mère ?",
+      "opts": [
+       "loin de la ville, à la campagne",
+       "en ville, près du marché",
+       "au bord de la mer"
+      ],
+      "km": {
+       "q": "យាយរស់នៅឯណា?",
+       "opts": [
+        "នៅស្រុកស្រែ ឆ្ងាយពីទីក្រុង",
+        "នៅទីក្រុង ជិតផ្សារ",
+        "នៅមាត់សមុទ្រ"
+       ]
+      }
+     },
+     {
+      "q": "Quel était le rôle de l'enfant dans la cuisine ?",
+      "opts": [
+       "il aidait à goûter la soupe",
+       "il faisait cuire le riz tout seul",
+       "il lavait les légumes"
+      ],
+      "km": {
+       "q": "ក្មេងនោះជួយធ្វើអីនៅផ្ទះបាយ?",
+       "opts": [
+        "ជួយភ្លក់សម្ល",
+        "ដាំបាយម្នាក់ឯង",
+        "លាងបន្លែ"
+       ]
+      }
+     },
+     {
+      "q": "Aujourd'hui, qu'est-ce qui lui rappelle cette cuisine ?",
+      "opts": [
+       "l'odeur de la citronnelle",
+       "une photo de sa grand-mère",
+       "le goût du riz"
+      ],
+      "km": {
+       "q": "ឥឡូវ អ្វីធ្វើឲ្យគាត់នឹកឃើញផ្ទះបាយនោះ?",
+       "opts": [
+        "ក្លិនរុក្ខជាតិដែលយាយដាក់ក្នុងសម្ល",
+        "រូបថតយាយ",
+        "រសជាតិបាយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កុមារភាព",
+       "l'enfance"
+      ],
+      [
+       "កាលនៅតូច",
+       "quand j'étais petit"
+      ],
+      [
+       "តែងតែ",
+       "toujours"
+      ],
+      [
+       "ខ្លែង",
+       "le cerf-volant"
+      ],
+      [
+       "ឡើងដើមឈើ",
+       "grimper aux arbres"
+      ],
+      [
+       "លេងលាក់ខ្លួន",
+       "jouer à cache-cache"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Quand j'étais petit, je faisais voler des cerfs-volants. »",
+     "opts": [
+      "កាលនៅតូច ខ្ញុំធ្លាប់បង្ហោះខ្លែង",
+      "ឥឡូវខ្ញុំចង់បង្ហោះខ្លែង",
+      "ថ្ងៃស្អែក ខ្ញុំនឹងបង្ហោះខ្លែង"
+     ],
+     "a": "កាលនៅតូច ខ្ញុំធ្លាប់បង្ហោះខ្លែង",
+     "km": {
+      "q": "និយាយពីទម្លាប់របស់អ្នក កាលនៅតូច៖ ខ្លែង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលខ្ញុំនៅតូច ខ្ញុំតែងតែលេងលាក់ខ្លួនជាមួយបងប្អូន",
+     "q": "Que faisait souvent la personne enfant ?",
+     "opts": [
+      "elle jouait à cache-cache en famille",
+      "elle grimpait aux arbres toute seule",
+      "elle allait à l'école à vélo"
+     ],
+     "a": "elle jouait à cache-cache en famille",
+     "km": {
+      "q": "កាលនៅតូច គាត់តែងតែធ្វើអី?",
+      "opts": [
+       "លេងលាក់ខ្លួនជាមួយបងប្អូន",
+       "ឡើងដើមឈើម្នាក់ឯង",
+       "ជិះកង់ទៅសាលា"
+      ],
+      "a": "លេងលាក់ខ្លួនជាមួយបងប្អូន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "កាលនៅតូច បងចូលចិត្តលេងអីដែរ?",
+     "fr": "Petit, tu aimais jouer à quoi ?",
+     "opts": [
+      "ខ្ញុំចូលចិត្តបង្ហោះខ្លែង",
+      "ខ្ញុំធ្វើការនៅធនាគារ",
+      "ខ្ញុំនឹងទៅផ្សារ"
+     ],
+     "a": "ខ្ញុំចូលចិត្តបង្ហោះខ្លែង"
+    },
+    {
+     "t": "g",
+     "q": "កាលនៅតូច ខ្ញុំ___ឡើងដើមស្វាយ",
+     "fr": "Quand j'étais petit, je grimpais aux manguiers.",
+     "opts": [
+      "ធ្លាប់",
+      "នឹង",
+      "កំពុង"
+     ],
+     "a": "ធ្លាប់"
+    },
+    {
+     "t": "o",
+     "fr": "Ma grand-mère cuisinait toujours pour moi.",
+     "words": [
+      "យាយខ្ញុំ",
+      "តែងតែ",
+      "ធ្វើម្ហូប",
+      "ឲ្យខ្ញុំញ៉ាំ"
+     ],
+     "km": {
+      "fr": "យាយអ្នកធ្វើអីឲ្យអ្នករាល់ថ្ងៃ?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Jeu d'enfant",
+      "Moment"
+     ],
+     "items": [
+      [
+       "ខ្លែង",
+       0
+      ],
+      [
+       "លេងលាក់ខ្លួន",
+       0
+      ],
+      [
+       "ឡើងដើមឈើ",
+       0
+      ],
+      [
+       "ជិះកង់",
+       0
+      ],
+      [
+       "កុមារភាព",
+       1
+      ],
+      [
+       "កាលនៅតូច",
+       1
+      ],
+      [
+       "ពីមុន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ល្បែងក្មេង",
+       "ពេល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Avant, j'avais l'habitude de me lever tôt. »",
+     "toks": [
+      "ពីមុន",
+      "ខ្ញុំ",
+      "នឹង",
+      "ក្រោកពីព្រលឹម"
+     ],
+     "bad": 2,
+     "fix": "ពីមុនខ្ញុំធ្លាប់ក្រោកពីព្រលឹម",
+     "km": {
+      "ctx": "ពីមុន រាល់ថ្ងៃ អ្នកក្រោកពីព្រលឹម។ ឥឡូវលែងហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'enfance » en khmer.",
+     "a": [
+      "កុមារភាព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលដែលយើងនៅតូច ហៅថាអ្វី?"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កាលនៅតូច ខ្ញុំធ្លាប់បង្ហោះខ្លែង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je jouais toujours avec mon petit frère. »",
+     "opts": [
+      "ខ្ញុំតែងតែលេងជាមួយប្អូនប្រុស",
+      "ខ្ញុំមិនដែលលេងជាមួយប្អូនប្រុសទេ",
+      "ខ្ញុំនឹងលេងជាមួយប្អូនប្រុស"
+     ],
+     "a": "ខ្ញុំតែងតែលេងជាមួយប្អូនប្រុស",
+     "km": {
+      "q": "កាលនៅតូច រាល់ថ្ងៃ អ្នកលេងជាមួយប្អូនប្រុស។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពីមុនខ្ញុំធ្លាប់ជិះកង់ទៅសាលា ឥឡូវខ្ញុំជិះម៉ូតូ",
+     "q": "Comment la personne allait-elle à l'école autrefois ?",
+     "opts": [
+      "à vélo",
+      "à moto",
+      "à pied"
+     ],
+     "a": "à vélo",
+     "km": {
+      "q": "ពីមុន គាត់ទៅសាលាដោយរបៀបណា?",
+      "opts": [
+       "ជិះកង់",
+       "ជិះម៉ូតូ",
+       "ដើរ"
+      ],
+      "a": "ជិះកង់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "យាយខ្ញុំ___ធ្វើនំឲ្យខ្ញុំញ៉ាំ",
+     "fr": "Ma grand-mère me faisait toujours des gâteaux.",
+     "opts": [
+      "តែងតែ",
+      "មិនទាន់",
+      "កំពុង"
+     ],
+     "a": "តែងតែ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "កាលនៅតូច បងធ្លាប់ឡើងដើមឈើទេ?",
+     "fr": "Petit, tu grimpais aux arbres ?",
+     "opts": [
+      "ធ្លាប់ ខ្ញុំចូលចិត្តណាស់",
+      "ខ្ញុំមិនទាន់ញ៉ាំទេ",
+      "ដើមឈើនោះធំ"
+     ],
+     "a": "ធ្លាប់ ខ្ញុំចូលចិត្តណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Quand j'étais petit, j'habitais à Kampot.",
+     "words": [
+      "កាលនៅតូច",
+      "ខ្ញុំ",
+      "រស់នៅ",
+      "កំពត"
+     ],
+     "km": {
+      "fr": "កាលនៅតូច អ្នករស់នៅឯណា? (កំពត)"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le cerf-volant » en khmer.",
+     "a": [
+      "ខ្លែង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្មេងៗបង្ហោះវាពេលមានខ្យល់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Avant, je jouais à cache-cache ; maintenant, je n'y joue plus. »",
+     "opts": [
+      "ពីមុនខ្ញុំធ្លាប់លេងលាក់ខ្លួន ឥឡូវខ្ញុំលែងលេងហើយ",
+      "ពីមុនខ្ញុំមិនដែលលេងលាក់ខ្លួនទេ",
+      "ឥឡូវខ្ញុំនៅតែលេងលាក់ខ្លួន"
+     ],
+     "a": "ពីមុនខ្ញុំធ្លាប់លេងលាក់ខ្លួន ឥឡូវខ្ញុំលែងលេងហើយ",
+     "km": {
+      "q": "ពីមុន អ្នកលេងលាក់ខ្លួន។ ឥឡូវ អត់ទេ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុមារភាពរបស់ខ្ញុំសប្បាយណាស់",
+     "q": "Comment la personne décrit-elle son enfance ?",
+     "opts": [
+      "comme une période très joyeuse",
+      "comme une période triste",
+      "comme une période difficile"
+     ],
+     "a": "comme une période très joyeuse",
+     "km": {
+      "q": "កុមារភាពរបស់គាត់យ៉ាងម៉េច?",
+      "opts": [
+       "សប្បាយណាស់",
+       "ពិបាកចិត្ត",
+       "លំបាក"
+      ],
+      "a": "សប្បាយណាស់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Tu te souviens ?",
+   "giver": {
+    "A": "Vieux Tobias, ancien soldat",
+    "H": "Kor'gal, pêcheur de la côte"
+   },
+   "story": "Un ancien du village a retrouvé une boîte de vieilles photos. Il te les montre, mais certains noms lui échappent. Apprends à dire qu'on se souvient, qu'on a oublié, et à interroger quelqu'un sur ses souvenirs.",
+   "km": {
+    "title": "បងនៅចាំទេ?",
+    "story": "ចាស់ម្នាក់នៅភូមិ រកឃើញរូបថតចាស់ៗ។ គាត់បង្ហាញអ្នក ប៉ុន្តែគាត់ភ្លេចឈ្មោះខ្លះ។ រៀននិយាយថា ចាំ ភ្លេច ហើយសួរពីអនុស្សាវរីយ៍។"
+   },
+   "co": {
+    "title": "Un vieil album photo",
+    "km": {
+     "title": "អាល់ប៊ុមរូបថតចាស់"
+    },
+    "lines": [
+     {
+      "who": "Sokha",
+      "v": "f",
+      "km": "មើលរូបថតនេះ! បងនៅចាំទេ?"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "នៅចាំ! នោះជាផ្ទះយាយនៅកំពត។"
+     },
+     {
+      "who": "Sokha",
+      "v": "f",
+      "km": "យើងតែងតែទៅទីនោះ រៀងរាល់ខែមេសា។"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "ត្រូវហើយ! ពេលចូលឆ្នាំ យើងបង្ហោះខ្លែងនៅមាត់សមុទ្រ។"
+     },
+     {
+      "who": "Sokha",
+      "v": "f",
+      "km": "ក្មេងនេះជាអ្នកណា? ខ្ញុំភ្លេចឈ្មោះគាត់ហើយ។"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "នោះជាបូរ៉ា! គាត់ចូលចិត្តឡើងដើមឈើជាងគេ។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où les enfants faisaient-ils voler leurs cerfs-volants ?",
+      "opts": [
+       "près de la mer",
+       "dans le jardin de la grand-mère",
+       "au bord du fleuve"
+      ],
+      "km": {
+       "q": "ក្មេងៗបង្ហោះខ្លែងនៅឯណា?",
+       "opts": [
+        "ក្បែរសមុទ្រ",
+        "ក្នុងសួនផ្ទះយាយ",
+        "មាត់ទន្លេ"
+       ]
+      }
+     },
+     {
+      "q": "Quand la famille allait-elle là-bas ?",
+      "opts": [
+       "chaque année, au mois d'avril",
+       "tous les week-ends",
+       "seulement pendant la saison des pluies"
+      ],
+      "km": {
+       "q": "គ្រួសារនេះទៅទីនោះពេលណា?",
+       "opts": [
+        "រៀងរាល់ឆ្នាំ នៅខែមេសា",
+        "រៀងរាល់ចុងសប្ដាហ៍",
+        "តែនៅរដូវវស្សា"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce que Sokha ne se rappelle plus ?",
+      "opts": [
+       "le prénom d'un enfant sur la photo",
+       "la ville de la grand-mère",
+       "la date du Nouvel An"
+      ],
+      "km": {
+       "q": "Sokha ភ្លេចអ្វី?",
+       "opts": [
+        "ឈ្មោះក្មេងម្នាក់ក្នុងរូបថត",
+        "ខេត្តរបស់យាយ",
+        "ថ្ងៃចូលឆ្នាំ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចាំ",
+       "se souvenir"
+      ],
+      [
+       "នៅចាំ",
+       "se souvenir encore"
+      ],
+      [
+       "ភ្លេច",
+       "oublier"
+      ],
+      [
+       "នឹកឃើញ",
+       "repenser à"
+      ],
+      [
+       "អនុស្សាវរីយ៍",
+       "un souvenir"
+      ],
+      [
+       "រូបថត",
+       "une photo"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je me souviens encore de cette maison. »",
+     "opts": [
+      "ខ្ញុំនៅចាំផ្ទះនោះ",
+      "ខ្ញុំភ្លេចផ្ទះនោះហើយ",
+      "ខ្ញុំចាំអ្នកនៅផ្ទះនោះ"
+     ],
+     "a": "ខ្ញុំនៅចាំផ្ទះនោះ",
+     "km": {
+      "q": "អ្នកមិនទាន់ភ្លេចផ្ទះនោះទេ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំភ្លេចឈ្មោះគ្រូរបស់ខ្ញុំបាត់ហើយ",
+     "q": "Qu'est-ce que la personne ne se rappelle plus ?",
+     "opts": [
+      "le nom de son ancien professeur",
+      "l'adresse de son école",
+      "l'âge de son professeur"
+     ],
+     "a": "le nom de son ancien professeur",
+     "km": {
+      "q": "គាត់ភ្លេចអ្វី?",
+      "opts": [
+       "ឈ្មោះគ្រូរបស់គាត់",
+       "អាសយដ្ឋានសាលា",
+       "អាយុគ្រូ"
+      ],
+      "a": "ឈ្មោះគ្រូរបស់គាត់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "បងនៅចាំថ្ងៃដំបូងនៅសាលាទេ?",
+     "fr": "Tu te souviens de ton premier jour d'école ?",
+     "opts": [
+      "នៅចាំ! ខ្ញុំសប្បាយណាស់",
+      "ខ្ញុំទៅសាលាថ្ងៃស្អែក",
+      "អត់ទេ ខ្ញុំមិនឃ្លានទេ"
+     ],
+     "a": "នៅចាំ! ខ្ញុំសប្បាយណាស់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ឈ្មោះគាត់ហើយ",
+     "fr": "J'ai oublié son nom.",
+     "opts": [
+      "ភ្លេច",
+      "នៅចាំ",
+      "ឮ"
+     ],
+     "a": "ភ្លេច"
+    },
+    {
+     "t": "o",
+     "fr": "Quand je vois cette photo, je repense à mon enfance.",
+     "words": [
+      "ពេលខ្ញុំមើលរូបថតនេះ",
+      "ខ្ញុំ",
+      "នឹកឃើញ",
+      "កុមារភាព"
+     ],
+     "km": {
+      "fr": "អ្នកមើលរូបថតចាស់។ វាធ្វើឲ្យអ្នកគិតដល់ពេលអ្នកនៅតូច។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "La mémoire",
+      "Un objet"
+     ],
+     "items": [
+      [
+       "ចាំ",
+       0
+      ],
+      [
+       "នៅចាំ",
+       0
+      ],
+      [
+       "ភ្លេច",
+       0
+      ],
+      [
+       "នឹកឃើញ",
+       0
+      ],
+      [
+       "អនុស្សាវរីយ៍",
+       0
+      ],
+      [
+       "រូបថត",
+       1
+      ],
+      [
+       "អាល់ប៊ុមរូបថត",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ការចងចាំ",
+       "របស់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Tu te souviens de moi ? »",
+     "toks": [
+      "បង",
+      "ភ្លេច",
+      "ខ្ញុំ",
+      "ទេ"
+     ],
+     "bad": 1,
+     "fix": "បងនៅចាំខ្ញុំទេ",
+     "km": {
+      "ctx": "អ្នកជួបមិត្តចាស់។ អ្នកសួរថា គាត់មិនទាន់ភ្លេចអ្នកទេឬ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « oublier » en khmer.",
+     "a": [
+      "ភ្លេច"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យផ្ទុយពី «ចាំ»។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំនៅចាំអនុស្សាវរីយ៍នោះ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Tu te souviens de la première fois qu'on est allés à la mer ? »",
+     "opts": [
+      "បងនៅចាំលើកដំបូងដែលយើងទៅសមុទ្រទេ?",
+      "បងភ្លេចសមុទ្រហើយ",
+      "បងចង់ទៅសមុទ្រទេ?"
+     ],
+     "a": "បងនៅចាំលើកដំបូងដែលយើងទៅសមុទ្រទេ?",
+     "km": {
+      "q": "សួរមិត្តអ្នក៖ គាត់មិនទាន់ភ្លេចដំណើរទៅសមុទ្រលើកដំបូងទេឬ?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលខ្ញុំឮបទចម្រៀងនេះ ខ្ញុំនឹកឃើញម្ដាយខ្ញុំ",
+     "q": "À qui la personne pense-t-elle en entendant la chanson ?",
+     "opts": [
+      "à sa mère",
+      "à son professeur",
+      "à son meilleur ami"
+     ],
+     "a": "à sa mère",
+     "km": {
+      "q": "ពេលឮចម្រៀងនេះ គាត់នឹកឃើញអ្នកណា?",
+      "opts": [
+       "ម្ដាយគាត់",
+       "គ្រូគាត់",
+       "មិត្តជិតស្និទ្ធ"
+      ],
+      "a": "ម្ដាយគាត់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមិន___ឈ្មោះភូមិនោះទេ",
+     "fr": "Je ne me souviens pas du nom de ce village.",
+     "opts": [
+      "ចាំ",
+      "ភ្លេច",
+      "ភ្លក់"
+     ],
+     "a": "ចាំ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងនៅចាំខ្ញុំទេ? យើងធ្លាប់រៀនជាមួយគ្នា",
+     "fr": "Tu te souviens de moi ? On étudiait ensemble.",
+     "opts": [
+      "អូ! ខ្ញុំនៅចាំហើយ",
+      "ខ្ញុំមិនចូលចិត្តរៀនទេ",
+      "ខ្ញុំរស់នៅទីនេះ"
+     ],
+     "a": "អូ! ខ្ញុំនៅចាំហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai oublié mon album photo à la maison.",
+     "words": [
+      "ខ្ញុំ",
+      "ភ្លេច",
+      "អាល់ប៊ុមរូបថត",
+      "នៅផ្ទះ"
+     ],
+     "km": {
+      "fr": "អ្នកមិនបានយកអាល់ប៊ុមរូបថតមកទេ។ វានៅផ្ទះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « une photo » en khmer.",
+     "a": [
+      "រូបថត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងថតវាដោយទូរសព្ទ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est un beau souvenir. »",
+     "opts": [
+      "នេះជាអនុស្សាវរីយ៍ល្អ",
+      "នេះជារូបថតចាស់",
+      "នេះជាផ្ទះយាយ"
+     ],
+     "a": "នេះជាអនុស្សាវរីយ៍ល្អ",
+     "km": {
+      "q": "អ្នកនឹកឃើញពេលល្អមួយ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំនៅចាំថ្ងៃដែលខ្ញុំជួបប្រពន្ធខ្ញុំ",
+     "q": "De quel jour la personne se souvient-elle ?",
+     "opts": [
+      "du jour où elle a rencontré sa femme",
+      "du jour de son mariage",
+      "de son premier jour de travail"
+     ],
+     "a": "du jour où elle a rencontré sa femme",
+     "km": {
+      "q": "គាត់នៅចាំថ្ងៃណា?",
+      "opts": [
+       "ថ្ងៃគាត់ជួបប្រពន្ធ",
+       "ថ្ងៃរៀបការ",
+       "ថ្ងៃធ្វើការដំបូង"
+      ],
+      "a": "ថ្ងៃគាត់ជួបប្រពន្ធ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "J'adorais ça !",
+   "giver": {
+    "A": "Vieux Tobias, ancien soldat",
+    "H": "Kor'gal, pêcheur de la côte"
+   },
+   "story": "Autour du feu, chacun dit ce qu'il aimait et ce qu'il détestait quand il était jeune, et les souvenirs tristes aussi. Apprends à nuancer : adorer, ne pas trop aimer, ne pas aimer du tout.",
+   "km": {
+    "title": "ខ្ញុំចូលចិត្តណាស់!",
+    "story": "នៅក្បែរភ្លើង ម្នាក់ៗនិយាយពីអ្វីដែលគេចូលចិត្ត និងមិនចូលចិត្ត កាលពីក្មេង។ រៀននិយាយ៖ ចូលចិត្តណាស់ មិនសូវចូលចិត្ត មិនចូលចិត្តសោះ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ស្រឡាញ់",
+       "aimer profondément"
+      ],
+      [
+       "មិនសូវ",
+       "pas trop"
+      ],
+      [
+       "ពិបាកចិត្ត",
+       "être triste"
+      ],
+      [
+       "ខ្លាច",
+       "avoir peur"
+      ],
+      [
+       "ពេលវេលា",
+       "les moments"
+      ],
+      [
+       "ស្អប់",
+       "détester"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je n'aimais pas trop l'école. »",
+     "opts": [
+      "ខ្ញុំមិនសូវចូលចិត្តសាលារៀនទេ",
+      "ខ្ញុំចូលចិត្តសាលារៀនណាស់",
+      "ខ្ញុំស្អប់សាលារៀនណាស់"
+     ],
+     "a": "ខ្ញុំមិនសូវចូលចិត្តសាលារៀនទេ",
+     "km": {
+      "q": "អ្នកចូលចិត្តសាលារៀនតែបន្តិចប៉ុណ្ណោះ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលនៅតូច ខ្ញុំខ្លាចឆ្កែណាស់",
+     "q": "Qu'est-ce qui faisait peur à la personne quand elle était petite ?",
+     "opts": [
+      "les chiens",
+      "le noir",
+      "l'eau"
+     ],
+     "a": "les chiens",
+     "km": {
+      "q": "កាលនៅតូច គាត់ខ្លាចអ្វី?",
+      "opts": [
+       "ឆ្កែ",
+       "ទីងងឹត",
+       "ទឹក"
+      ],
+      "a": "ឆ្កែ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "បងចូលចិត្តត្រីទេ?",
+     "fr": "Tu aimes le poisson ?",
+     "opts": [
+      "មិនសូវចូលចិត្តទេ",
+      "ខ្ញុំធុំក្លិនត្រី",
+      "ត្រីនៅទន្លេ"
+     ],
+     "a": "មិនសូវចូលចិត្តទេ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមិនចូលចិត្តការ៉ុត___",
+     "fr": "Je n'aime pas du tout les carottes.",
+     "opts": [
+      "សោះ",
+      "ទេ",
+      "ណាស់"
+     ],
+     "a": "សោះ"
+    },
+    {
+     "t": "o",
+     "fr": "J'aime profondément mon village natal.",
+     "words": [
+      "ខ្ញុំ",
+      "ស្រឡាញ់",
+      "ស្រុកកំណើត",
+      "របស់ខ្ញុំ"
+     ],
+     "km": {
+      "fr": "និយាយពីស្រុកកំណើតរបស់អ្នក៖ អ្នកចូលចិត្តវាខ្លាំងណាស់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça fait du bien",
+      "Ça fait mal au cœur"
+     ],
+     "items": [
+      [
+       "សប្បាយ",
+       0
+      ],
+      [
+       "សប្បាយចិត្ត",
+       0
+      ],
+      [
+       "ចូលចិត្ត",
+       0
+      ],
+      [
+       "ស្រឡាញ់",
+       0
+      ],
+      [
+       "ពិបាកចិត្ត",
+       1
+      ],
+      [
+       "ខ្លាច",
+       1
+      ],
+      [
+       "ស្អប់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អារម្មណ៍ល្អ",
+       "អារម្មណ៍មិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je n'aime pas du tout la pluie. »",
+     "toks": [
+      "ខ្ញុំ",
+      "មិនចូលចិត្ត",
+      "ភ្លៀង",
+      "ណាស់"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំមិនចូលចិត្តភ្លៀងសោះ",
+     "km": {
+      "ctx": "ពេលភ្លៀង អ្នកមិនសប្បាយចិត្តទាល់តែសោះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « avoir peur » en khmer.",
+     "a": [
+      "ខ្លាច"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្មេងខ្លះមិនហ៊ានទៅជិតឆ្កែ ព្រោះគេ…"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំមិនសូវចូលចិត្តភ្លៀងទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'aimais beaucoup ma grand-mère. »",
+     "opts": [
+      "ខ្ញុំស្រឡាញ់យាយខ្ញុំណាស់",
+      "ខ្ញុំខ្លាចយាយខ្ញុំ",
+      "ខ្ញុំភ្លេចយាយខ្ញុំ"
+     ],
+     "a": "ខ្ញុំស្រឡាញ់យាយខ្ញុំណាស់",
+     "km": {
+      "q": "និយាយពីយាយរបស់អ្នក៖ អ្នកមានអារម្មណ៍ល្អណាស់ចំពោះគាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំពិបាកចិត្ត ព្រោះមិត្តខ្ញុំរើទៅនៅឆ្ងាយ",
+     "q": "Pourquoi la personne a-t-elle de la peine ?",
+     "opts": [
+      "son ami est parti vivre loin",
+      "elle a perdu son chat",
+      "il pleut depuis une semaine"
+     ],
+     "a": "son ami est parti vivre loin",
+     "km": {
+      "q": "ហេតុអីគាត់ពិបាកចិត្ត?",
+      "opts": [
+       "មិត្តគាត់ទៅរស់នៅឆ្ងាយ",
+       "ឆ្មាគាត់បាត់",
+       "ភ្លៀងមួយសប្ដាហ៍ហើយ"
+      ],
+      "a": "មិត្តគាត់ទៅរស់នៅឆ្ងាយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ចូលចិត្តម្ហូបហឹរទេ",
+     "fr": "Je n'aime pas trop la cuisine épicée.",
+     "opts": [
+      "មិនសូវ",
+      "តែងតែ",
+      "ធ្លាប់"
+     ],
+     "a": "មិនសូវ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "កាលនៅតូច បងខ្លាចអីជាងគេ?",
+     "fr": "Petit, de quoi avais-tu le plus peur ?",
+     "opts": [
+      "ខ្ញុំខ្លាចទីងងឹត",
+      "ខ្ញុំចូលចិត្តនំ",
+      "ខ្ញុំរស់នៅកំពត"
+     ],
+     "a": "ខ្ញុំខ្លាចទីងងឹត"
+    },
+    {
+     "t": "o",
+     "fr": "Je n'aime pas du tout ce film.",
+     "words": [
+      "ខ្ញុំ",
+      "មិនចូលចិត្ត",
+      "កុនរឿងនេះ",
+      "សោះ"
+     ],
+     "km": {
+      "fr": "អ្នកមើលកុនរឿងមួយ។ វាមិនល្អទាល់តែសោះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « aimer profondément » en khmer.",
+     "a": [
+      "ស្រឡាញ់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម្ដាយ … កូន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ces moments étaient merveilleux. »",
+     "opts": [
+      "ពេលវេលានោះល្អណាស់",
+      "ពេលនោះខ្ញុំខ្លាចណាស់",
+      "ខ្ញុំភ្លេចពេលនោះហើយ"
+     ],
+     "a": "ពេលវេលានោះល្អណាស់",
+     "km": {
+      "q": "អ្នកនឹកឃើញពេលល្អៗ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំស្អប់ក្លិនផ្សែងបារី",
+     "q": "Qu'est-ce que la personne déteste ?",
+     "opts": [
+      "l'odeur de la cigarette",
+      "le bruit de la ville",
+      "le goût du café"
+     ],
+     "a": "l'odeur de la cigarette",
+     "km": {
+      "q": "គាត់ស្អប់អ្វី?",
+      "opts": [
+       "ក្លិនផ្សែងបារី",
+       "សំឡេងទីក្រុង",
+       "រសជាតិកាហ្វេ"
+      ],
+      "a": "ក្លិនផ្សែងបារី"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Un orage inoubliable",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Cette nuit-là, un grand orage a frappé le village, et tout le monde s'en souvient. Apprends à parler du ciel et du temps qu'il faisait, et à raconter un souvenir du début à la fin.",
+   "km": {
+    "title": "ព្យុះដែលមិនអាចភ្លេចបាន",
+    "story": "យប់នោះ មានព្យុះធំនៅភូមិ។ គ្រប់គ្នានៅចាំ។ រៀននិយាយពីមេឃ អាកាសធាតុ ហើយនិទានអនុស្សាវរីយ៍មួយ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ព្យុះ",
+       "l'orage"
+      ],
+      [
+       "ផ្គរលាន់",
+       "le tonnerre"
+      ],
+      [
+       "រន្ទះ",
+       "la foudre"
+      ],
+      [
+       "មេឃ",
+       "le ciel"
+      ],
+      [
+       "ផ្កាយ",
+       "l'étoile"
+      ],
+      [
+       "ងងឹត",
+       "sombre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il y a de l'orage ce soir. »",
+     "opts": [
+      "យប់នេះមានព្យុះ",
+      "យប់នេះមានផ្កាយច្រើន",
+      "យប់នេះមេឃស្រឡះ"
+     ],
+     "a": "យប់នេះមានព្យុះ",
+     "km": {
+      "q": "យប់នេះ ផ្គរលាន់ ភ្លៀងខ្លាំង និងខ្យល់ខ្លាំង។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យប់នោះ ផ្គរលាន់ខ្លាំងណាស់ ហើយភ្លើងរលត់",
+     "q": "Que s'est-il passé cette nuit-là ?",
+     "opts": [
+      "le tonnerre grondait et il n'y avait plus d'électricité",
+      "il faisait très chaud et très sec",
+      "le ciel était plein d'étoiles"
+     ],
+     "a": "le tonnerre grondait et il n'y avait plus d'électricité",
+     "km": {
+      "q": "យប់នោះមានរឿងអ្វី?",
+      "opts": [
+       "ផ្គរលាន់ខ្លាំង ហើយអស់ភ្លើង",
+       "ក្ដៅ ហើយស្ងួតណាស់",
+       "មានផ្កាយពេញមេឃ"
+      ],
+      "a": "ផ្គរលាន់ខ្លាំង ហើយអស់ភ្លើង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងនៅចាំព្យុះឆ្នាំមុនទេ?",
+     "fr": "Tu te souviens de l'orage de l'an dernier ?",
+     "opts": [
+      "ចាំ! មិនអាចភ្លេចបានទេ",
+      "ខ្ញុំចូលចិត្តផ្កាយ",
+      "មេឃស្អាតណាស់"
+     ],
+     "a": "ចាំ! មិនអាចភ្លេចបានទេ"
+    },
+    {
+     "t": "g",
+     "q": "មេឃ___ណាស់ ប្រហែលជាភ្លៀង",
+     "fr": "Le ciel est très sombre, il va sûrement pleuvoir.",
+     "opts": [
+      "ងងឹត",
+      "ក្រអូប",
+      "ផ្អែម"
+     ],
+     "a": "ងងឹត"
+    },
+    {
+     "t": "o",
+     "fr": "La nuit, nous regardions les étoiles.",
+     "words": [
+      "ពេលយប់",
+      "យើង",
+      "ធ្លាប់មើល",
+      "ផ្កាយ"
+     ],
+     "km": {
+      "fr": "កាលពីមុន ពេលយប់ អ្នកនិងគ្រួសារធ្វើអីនៅខាងក្រៅ?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "La nuit",
+      "L'orage"
+     ],
+     "items": [
+      [
+       "ផ្កាយ",
+       0
+      ],
+      [
+       "យប់",
+       0
+      ],
+      [
+       "ងងឹត",
+       0
+      ],
+      [
+       "ព្យុះ",
+       1
+      ],
+      [
+       "ផ្គរលាន់",
+       1
+      ],
+      [
+       "រន្ទះ",
+       1
+      ],
+      [
+       "ភ្លៀង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ពេលយប់",
+       "ព្យុះ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le tonnerre m'a fait peur. »",
+     "toks": [
+      "ផ្គរលាន់",
+      "ធ្វើឲ្យខ្ញុំ",
+      "សប្បាយ"
+     ],
+     "bad": 2,
+     "fix": "ផ្គរលាន់ធ្វើឲ្យខ្ញុំខ្លាច",
+     "km": {
+      "ctx": "សំឡេងផ្គរលាន់ខ្លាំង ហើយអ្នកចង់លាក់ខ្លួន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'étoile » en khmer.",
+     "a": [
+      "ផ្កាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលយប់ វាភ្លឺតូចៗនៅលើមេឃ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំមិនអាចភ្លេចព្យុះនោះបានទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le ciel est plein d'étoiles. »",
+     "opts": [
+      "មេឃពេញដោយផ្កាយ",
+      "មេឃងងឹតណាស់",
+      "មានរន្ទះនៅលើមេឃ"
+     ],
+     "a": "មេឃពេញដោយផ្កាយ",
+     "km": {
+      "q": "យប់នេះ មើលទៅលើ៖ មានពន្លឺតូចៗរាប់មិនអស់។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលខ្ញុំនៅតូច ពេលមានព្យុះ ខ្ញុំតែងតែលាក់ខ្លួនក្រោមគ្រែ",
+     "q": "Que faisait la personne, enfant, pendant les orages ?",
+     "opts": [
+      "elle allait se cacher sous son lit",
+      "elle sortait regarder le ciel",
+      "elle allait dormir chez sa grand-mère"
+     ],
+     "a": "elle allait se cacher sous son lit",
+     "km": {
+      "q": "កាលនៅតូច ពេលមានព្យុះ គាត់ធ្វើអី?",
+      "opts": [
+       "លាក់ខ្លួនក្រោមគ្រែ",
+       "ចេញទៅមើលមេឃ",
+       "ទៅដេកផ្ទះយាយ"
+      ],
+      "a": "លាក់ខ្លួនក្រោមគ្រែ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___បាញ់ដើមឈើនៅមុខផ្ទះ",
+     "fr": "La foudre est tombée sur l'arbre devant la maison.",
+     "opts": [
+      "រន្ទះ",
+      "ផ្កាយ",
+      "ខ្លែង"
+     ],
+     "a": "រន្ទះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "ម៉េចបងមិនដេក?",
+     "fr": "Pourquoi tu ne dors pas ?",
+     "opts": [
+      "ព្រោះផ្គរលាន់ខ្លាំងពេក",
+      "ព្រោះខ្ញុំធុំក្លិនផ្កា",
+      "ព្រោះខ្ញុំភ្លេចហើយ"
+     ],
+     "a": "ព្រោះផ្គរលាន់ខ្លាំងពេក"
+    },
+    {
+     "t": "o",
+     "fr": "Ce soir-là, le ciel a commencé à s'assombrir.",
+     "words": [
+      "ល្ងាចនោះ",
+      "មេឃ",
+      "ចាប់ផ្ដើម",
+      "ងងឹត"
+     ],
+     "km": {
+      "fr": "ល្ងាចនោះ មេឃមិនភ្លឺទៀតទេ។ និយាយពីការផ្លាស់ប្ដូរ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'orage » en khmer.",
+     "a": [
+      "ព្យុះ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ភ្លៀងខ្លាំង ខ្យល់ខ្លាំង ផ្គរលាន់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est un souvenir inoubliable. »",
+     "opts": [
+      "នេះជាអនុស្សាវរីយ៍ដែលមិនអាចភ្លេចបាន",
+      "នេះជាអនុស្សាវរីយ៍ដែលខ្ញុំភ្លេចហើយ",
+      "នេះជារូបថតព្យុះ"
+     ],
+     "a": "នេះជាអនុស្សាវរីយ៍ដែលមិនអាចភ្លេចបាន",
+     "km": {
+      "q": "អនុស្សាវរីយ៍នេះ អ្នកនឹងចាំរហូត។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលយប់ យើងតែងតែដេកលើស្មៅ ហើយមើលផ្កាយ",
+     "q": "Que faisaient-ils le soir ?",
+     "opts": [
+      "ils regardaient les étoiles, allongés dehors",
+      "ils écoutaient l'orage à l'intérieur",
+      "ils jouaient à cache-cache"
+     ],
+     "a": "ils regardaient les étoiles, allongés dehors",
+     "km": {
+      "q": "ពេលយប់ ពួកគេធ្វើអី?",
+      "opts": [
+       "ដេកនៅខាងក្រៅ មើលផ្កាយ",
+       "ស្ដាប់ព្យុះក្នុងផ្ទះ",
+       "លេងលាក់ខ្លួន"
+      ],
+      "a": "ដេកនៅខាងក្រៅ មើលផ្កាយ"
+     }
+    }
+   ]
+  }
+ ]
+}

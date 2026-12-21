@@ -141,7 +141,9 @@
   "Plus lentement": "អានយឺត",
   "Assaut critique !": "វាយលុកខ្លាំង!",
   "Assaut critique paré !": "ការពារបានហើយ!",
-  "niveaux 38 à 60": "កម្រិត ៣៨ ដល់ ៦០"
+  "niveaux 38 à 60": "កម្រិត ៣៨ ដល់ ៦០",
+  "De :": "ពី៖",
+  "L'énoncé s'efface…": "ឃ្លារលាយបាត់…"
  },
  "rx": [
   [
@@ -327,6 +329,18 @@
   [
    "^Assaut critique \\(cri de guerre\\) −(\\d+)$",
    "វាយលុកខ្លាំង ២ ដង −$1"
+  ],
+  [
+   "^(.+) : l'énoncé s'efface dans (\\d+) s$",
+   "$1៖ ឃ្លានៃសំណួររលាយបាត់ក្នុង #2 វិនាទី"
+  ],
+  [
+   "^(.+) : tu as raté cette question tout à l'heure\\. Réussis-la, et ton coup sera critique\\.$",
+   "$1៖ អ្នកធ្លាប់ឆ្លើយខុសសំណួរនេះ។ ឆ្លើយត្រូវ ហើយអ្នកនឹងវាយខ្លាំង (critique)។"
+  ],
+  [
+   "^Trou de mémoire −(\\d+)$",
+   "ភ្លេច −$1"
   ]
  ]
 }

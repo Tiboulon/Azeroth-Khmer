@@ -2633,5 +2633,176 @@
    "sta": 8,
    "spi": 8
   }
+ },
+ "st2_weaver_0": {
+  "name": "Écailles du Tisserand",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "st2_weaver_1": {
+  "name": "Bottes de Fauche-rêve",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "sta": 9
+  }
+ },
+ "st2_weaver_2": {
+  "name": "Cordelière du rêveur",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "spi": 9
+  }
+ },
+ "st2_hazzas_0": {
+  "name": "Brassards de Hazzas",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "st2_hazzas_1": {
+  "name": "Gants de Morphaz",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "sta": 9
+  }
+ },
+ "st2_hazzas_2": {
+  "name": "Jambières du Rêve d'émeraude",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "spi": 9
+  }
+ },
+ "st2_eranikus_0": {
+  "name": "Cornes d'Eranikus",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 12
+  }
+ },
+ "st2_eranikus_1": {
+  "name": "Robe du Cauchemar",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 14,
+   "spi": 12
+  }
+ },
+ "st2_eranikus_2": {
+  "name": "Œil du dragon vert",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 12
+  }
+ },
+ "mara2_land_0": {
+  "name": "Épaulières d'éboulis",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "mara2_land_1": {
+  "name": "Ceinture de boue durcie",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "sta": 9
+  }
+ },
+ "mara2_land_2": {
+  "name": "Bracelets de galets",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "spi": 9
+  }
+ },
+ "mara2_celeb_0": {
+  "name": "Bâton de Célébras",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 11,
+   "spi": 9
+  }
+ },
+ "mara2_celeb_1": {
+  "name": "Gantelets du fils maudit",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 11,
+   "sta": 9
+  }
+ },
+ "mara2_celeb_2": {
+  "name": "Bottes de la cascade",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 11,
+   "sta": 9
+  }
+ },
+ "mara2_thera_0": {
+  "name": "Larme de Theradras",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 14,
+   "spi": 12
+  }
+ },
+ "mara2_thera_1": {
+  "name": "Cuirasse de la Mère de pierre",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 12
+  }
+ },
+ "mara2_thera_2": {
+  "name": "Jambières de Zaetar",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 12
+  }
+ },
+ "elite_a2_02": {
+  "name": "Pendentif de la mémoire",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 9,
+   "int": 9
+  }
  }
 }

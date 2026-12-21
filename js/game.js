@@ -2,7 +2,7 @@
 import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
-export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01'];
+export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01', 'a2-02'];
 
 export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
@@ -21,8 +21,13 @@ export async function loadData() {
   units.forEach(u => u.quests.forEach(q => {
     if (q._docs) return; q._docs = true;
     const dq = docs[u.id]?.[q.id]; if (dq) { q.ce = q.ce || dq.ce; q.co = q.co || dq.co; }
-    if (q.ce) q.ce.qs.forEach((x, i) => q.items.push({ t: 'r', doc: q.ce.doc, q: x.q, opts: x.opts, a: x.opts[0], docTitle: `Compréhension écrite · question ${i + 1}/${q.ce.qs.length}` }));
-    if (q.co) q.co.qs.forEach((x, i) => q.items.push({ t: 'cv', title: q.co.title, lines: q.co.lines, q: x.q, opts: x.opts, a: x.opts[0], noAuto: i > 0, docTitle: `${q.co.title} · question ${i + 1}/${q.co.qs.length}` }));
+    // km : textes khmers des modes Hardcore (A2), la bonne réponse étant toujours la première
+    const kmOf = (x, extra) => x.km ? { km: { q: x.km.q, opts: x.km.opts, a: x.km.opts[0], ...extra } } : {};
+    const kn = n => String(n).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d]);   // chiffres khmers (en-têtes du Hardcore)
+    if (q.ce) q.ce.qs.forEach((x, i) => q.items.push({ t: 'r', doc: q.ce.doc, q: x.q, opts: x.opts, a: x.opts[0], docTitle: `Compréhension écrite · question ${i + 1}/${q.ce.qs.length}`,
+      ...kmOf(x, { docTitle: `ការអាន · សំណួរ ${kn(i + 1)}/${kn(q.ce.qs.length)}` }) }));
+    if (q.co) q.co.qs.forEach((x, i) => q.items.push({ t: 'cv', title: q.co.title, lines: q.co.lines, q: x.q, opts: x.opts, a: x.opts[0], noAuto: i > 0, docTitle: `${q.co.title} · question ${i + 1}/${q.co.qs.length}`,
+      ...kmOf(x, q.co.km?.title ? { title: q.co.km.title, docTitle: `${q.co.km.title} · សំណួរ ${kn(i + 1)}/${kn(q.co.qs.length)}` } : {}) }));
   }));
 }
 

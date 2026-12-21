@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf } from './game.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, replayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -24,7 +24,7 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots' };
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
+const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -1887,6 +1887,16 @@ function runSession(cfg) {
       const j = R.q.findIndex((x, n) => n > R.i && !['d', 't'].includes(x.t));
       if (j > 0) [R.q[R.i], R.q[j]] = [R.q[j], R.q[R.i]];
     }
+    // Réminiscence (A2-02) : toutes les M.every questions, une question ratée plus tôt dans ce combat revient tout de suite
+    if (mid === 'recall' && R.i > 0 && R.i % M.every === 0 && !R.q[R.i]?._recall) {
+      R.recalled = R.recalled || new Set();
+      const miss = R.q.slice(0, R.i).filter(x => R.missed.has(x.key) && x.t !== 'cv' && !R.recalled.has(x.key));
+      if (miss.length) {
+        const x = miss[Math.floor(Math.random() * miss.length)];
+        R.recalled.add(x.key); R.requeued.add(x.key);   // ni « premier essai », ni rappelée deux fois
+        R.q.splice(R.i, 0, { ...x, _recall: true });
+      }
+    }
     const it = R.q[R.i]; window.__azkItem = it; window.__azkAnswer = ok => answer(ok, {});
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
@@ -1980,6 +1990,12 @@ function runSession(cfg) {
       let rep = M.replays; $$('[data-say]', ex).forEach(b => b.addEventListener('click', () => { if (--rep < 0) { b.disabled = true; toast('Le murmure s\'est tu : plus de réécoute.'); } }, true));
     }
     sortTimer(it, ex);
+    if (it._recall) ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-recall>🌀 ${esc(M.name)} : tu as raté cette question tout à l'heure. Réussis-la, et ton coup sera critique.</div>`);
+    // Cauchemar (A2-02) : passé M.sec secondes, l'énoncé s'efface ; on répond de mémoire (pas pour un document à lire)
+    if (mid === 'fade' && ['c', 'g', 'dlg', 'e', 'o'].includes(it.t)) {
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fade>🌫️ ${esc(M.name)} : l'énoncé s'efface dans ${M.sec + tAdd(it) + (TL.mechTime || 0)} s</div>`);
+      later(() => { const e2 = $('#ex'); if (!e2 || $('.foot')) return; $$('.prompt, .bubble .km, .bubble .tr, .trline, .ctx, .bigq', e2).forEach(x => x.classList.add('faded')); floatText('🌫️ L\'énoncé s\'efface…'); }, (M.sec + tAdd(it) + (TL.mechTime || 0)) * 1000);
+    }
     if (S) sigShow(it, ex);
     if (mid === 'nova') {
       let sec = M.seconds || 15;
@@ -2279,6 +2295,7 @@ function runSession(cfg) {
       if (mid === 'chain') R.chain = 0;
       if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
+        if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
         const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) + (R.totem?.force || 0);
         crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
         if (R.tOpen > 0) R.tOpen--;
@@ -2354,6 +2371,7 @@ function runSession(cfg) {
         R.errs++;
         let dmg = ERR_DMG, tag = '';
         if (mid === 'weakness') dmg *= M.mult || 2;
+        if (it._recall) { dmg += M.dmg; tag = '🌀 Trou de mémoire'; }
         if (mid === 'plague') { dmg = M.dmg; tag = '🤢'; }
         if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) { dmg *= 2; tag = '😡'; }
         if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
@@ -2789,6 +2807,13 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   });
 }
 
+// Recette de Cuisine offerte par une quête (champ recipe) : une seule fois, dès que les métiers sont ouverts
+function recipeGift(c, q) {
+  const d = q.recipe && dishById(q.recipe); if (!d || !profOpen(c)) return '';
+  const ck = profOf(c).cooking; if (ck.rec.includes(d.id)) return '';
+  ck.rec.push(d.id); saveLocal();
+  return `<p>📜 ${esc(fac(c, q.recipeLine) || 'Nouvelle recette')} : <b>${esc(d.name)}</b>. Tu la trouveras dans Métiers → Cuisine.</p>`;
+}
 async function finishQuest(u, q, res) {
   const c = me(), key = `${u.id}.${q.id}`, old = c.stars[key] || 0, base = rewardXP(u, 'quest');
   let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
@@ -2800,7 +2825,7 @@ async function finishQuest(u, q, res) {
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
-  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'quest', u)), tk }) === 'bg') return toBG();
+  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'quest', u)) + recipeGift(c, q), tk }) === 'bg') return toBG();
   unitView(u.id);
 }
 async function finishElite(u, res) {
@@ -2924,7 +2949,7 @@ function kmData(c) {
   const on = !!a2Mode(c) && a2Mode(c) !== 'classic', gloss = {};
   D.units.filter(u => !isA1(u)).forEach(u => {
     kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); kmSwap(u.elite?.mechanic, on, gloss); Object.values(u.elite?.sig || {}).forEach(s => kmSwap(s, on, gloss));
-    u.quests.forEach(q => { kmSwap(q, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
+    u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
     new Set(Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); }); });
   });
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));

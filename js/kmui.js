@@ -11,7 +11,8 @@
 
 let UI = {}, RX = [], GLOSS = {}, mode = null, onTr = null, btn = null;
 // jamais dans le contenu des exercices : réponses, tuiles, documents, khmer déjà affiché, traductions
-const SKIP = '.opt, .tile, .doc, .km, .tr, .frg, .lexi, .kmtr, textarea, [data-trtxt]';
+// dans un document, seul son contenu reste tel quel (lignes, titre, étiquette) : « De : » se traduit
+const SKIP = '.opt, .tile, .doc p, .doct, .doclabel, .km, .tr, .frg, .lexi, .kmtr, textarea, [data-trtxt]';
 const KD = '០១២៣៤៥៦៧៨៩';
 const kmNum = s => String(s).replace(/\d/g, d => KD[d]);
 const escH = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));

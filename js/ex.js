@@ -117,7 +117,7 @@ function groupCard(el, it, ctx) {
 // Document écrit type DELF (SMS, courriel, affiche, panneau, carte postale)
 export function docHTML(d, ctx) {
   const F = v => (ctx.fac && v && typeof v === 'object' ? ctx.fac(v) : v);   // texte propre à la faction : { A, H }
-  return `<div class="doc doc-${esc(d.kind || 'note')}"><div class="doclabel">${esc(F(d.label) || '')}</div>${d.from ? `<div class="docfrom">De : ${kmHTML(F(d.from), ctx)}</div>` : ''}${d.title ? `<div class="doct">${kmHTML(F(d.title), ctx)}</div>` : ''}${(d.lines || []).map(l => `<p>${kmHTML(l, ctx)}</p>`).join('')}</div>`;
+  return `<div class="doc doc-${esc(d.kind || 'note')}"><div class="doclabel">${esc(F(d.label) || '')}</div>${d.from ? `<div class="docfrom"><span>De :</span> ${kmHTML(F(d.from), ctx)}</div>` : ''}${d.title ? `<div class="doct">${kmHTML(F(d.title), ctx)}</div>` : ''}${(d.lines || []).map(l => `<p>${kmHTML(l, ctx)}</p>`).join('')}</div>`;
 }
 const docTitle = it => it.docTitle ? `<div class="doctitle">${esc(it.docTitle)}</div>` : '';
 

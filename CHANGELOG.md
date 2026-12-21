@@ -3,6 +3,20 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.80.0 — A2-02 « Je me souviens »
+*21 décembre 2026*
+
+- Nouvelle unité A2-02 « Je me souviens » (niveaux 40 à 42, Édito A2 unité 2) : raconter un souvenir, parler de ce qu'on sent, goûte et entend, des habitudes d'enfance, de ce qu'on aimait ou pas, de la mémoire et de l'orage. 34 mots nouveaux (aucun déjà vu en A1 ou en A2-01), 5 quêtes avec leurs révisions.
+- Trois fiches de grammaire, chacune avec un rappel de ce qui est déjà acquis : les habitudes d'autrefois (កាលនៅតូច, ធ្លាប់, តែងតែ), se souvenir et oublier (ចាំ, នៅចាំ, ភ្លេច, នឹកឃើញ), aimer avec nuances (de ស្រឡាញ់ à មិន … សោះ, avec le nouveau មិនសូវ … ទេ).
+- Compréhension écrite : le carnet de Hilda (Lune-Grise côté Horde) sur la cuisine de sa grand-mère. Compréhension orale : deux personnes feuillettent un vieil album photo.
+- Cuisine : la quête « Quand j'étais petit » offre la recette du Samlor korko de grand-mère (+3 s pour répondre et +5 % d'XP).
+- Élites : Gilmorian, naga du Marais des Chagrins (Ressac), et un kodo ancestral du Cimetière des kodos (Piétinement ancestral).
+- Donjons : Temple d'Atal'Hakkar, le Sanctuaire (Tisserand et Fauche-rêve, Hazzas et Morphaz, Ombre d'Eranikus) pour l'Alliance ; Maraudon, les Chutes du Chant de la Terre (Glissement de terrain, Célébras le Maudit, Princesse Theradras) pour la Horde. 18 objets et un pendentif d'élite.
+- Deux nouvelles mécaniques de boss sur le thème de la mémoire. Réminiscence : toutes les 3 questions, une question ratée dans le combat revient ; réussie, le coup est critique. Cauchemar : au bout de quelques secondes, l'énoncé s'efface et l'on répond de mémoire.
+- A2-01 reçoit aussi sa compréhension écrite (la lettre de Sophea, qui a quitté la banque pour cultiver des fleurs) et sa compréhension orale (un ancien soldat devenu pêcheur). Désormais, chaque unité A2 a les deux.
+- Hardcore : les questions de compréhension, leurs en-têtes et « De : » passent en khmer, ainsi que les bandeaux des nouvelles mécaniques.
+- Correction : le titre de l'auberge à la réputation 110 devient « l'Hôte des voyageurs » (« le Cordon-bleu » était déjà la récompense du livre de cuisine).
+
 ## 0.79.1 — Caractéristique principale selon la spécialisation
 *21 décembre 2026*
 

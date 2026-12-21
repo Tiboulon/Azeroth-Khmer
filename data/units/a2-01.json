@@ -206,6 +206,79 @@
     "H": "Guetteuse Lune-Grise"
    },
    "story": "Beaucoup de gens arrivent ici pour recommencer leur vie : un nouveau travail, une nouvelle maison, loin de la ville. Apprends à dire qu'on a décidé de changer de vie et de tout quitter.",
+   "km": {
+    "title": "ចាប់ផ្ដើមជីវិតថ្មី",
+    "story": "មនុស្សជាច្រើនមកទីនេះ ព្រោះចង់បានជីវិតថ្មី៖ ការងារថ្មី ផ្ទះថ្មី ឆ្ងាយពីទីក្រុង។ រៀននិយាយថា អ្នកសម្រេចចិត្តផ្លាស់ប្ដូរជីវិត ហើយចាកចេញ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "mail",
+     "label": "Une lettre arrivée au village",
+     "from": "សុភា",
+     "title": "ជីវិតថ្មីរបស់ខ្ញុំ",
+     "lines": [
+      "ជំរាបសួរ បងស្រី!",
+      "ខែមុន ខ្ញុំបានឈប់ធ្វើការនៅធនាគារ ហើយចាកចេញពីភ្នំពេញ។",
+      "ឥឡូវខ្ញុំរស់នៅស្រុកស្រែ ក្នុងខេត្តតាកែវ។",
+      "ខ្ញុំដាំផ្កា ហើយយកទៅលក់នៅផ្សារ។ ជីវិតខ្ញុំស្ងប់ជាងមុន។",
+      "ពេលខ្លះ ខ្ញុំនឹកស្រុក ប៉ុន្តែខ្ញុំមិនស្ដាយក្រោយទេ។",
+      "មកលេងខ្ញុំនៅខែមិនា!"
+     ],
+     "km": {
+      "label": "សំបុត្រមួយមកដល់ភូមិ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qu'a fait Sophea le mois dernier ?",
+      "opts": [
+       "elle a quitté son travail à la banque",
+       "elle a acheté une maison en ville",
+       "elle a commencé un travail à la banque"
+      ],
+      "km": {
+       "q": "ខែមុន សុភាធ្វើអី?",
+       "opts": [
+        "លែងធ្វើការនៅធនាគារ",
+        "ទិញផ្ទះនៅទីក្រុង",
+        "ចាប់ផ្ដើមធ្វើការនៅធនាគារ"
+       ]
+      }
+     },
+     {
+      "q": "Comment gagne-t-elle sa vie maintenant ?",
+      "opts": [
+       "elle fait pousser des fleurs et les vend",
+       "elle tient une boutique en ville",
+       "elle pêche dans le fleuve"
+      ],
+      "km": {
+       "q": "ឥឡូវគាត់រកលុយដោយរបៀបណា?",
+       "opts": [
+        "ដាំផ្កា ហើយលក់",
+        "បើកហាងនៅទីក្រុង",
+        "នេសាទនៅទន្លេ"
+       ]
+      }
+     },
+     {
+      "q": "Que pense-t-elle de son choix ?",
+      "opts": [
+       "elle ne le regrette pas, même si sa région lui manque parfois",
+       "elle veut retourner vivre à Phnom Penh",
+       "elle s'ennuie à la campagne"
+      ],
+      "km": {
+       "q": "គាត់គិតយ៉ាងម៉េចពីការសម្រេចចិត្តរបស់គាត់?",
+       "opts": [
+        "មិនស្ដាយក្រោយទេ ទោះបីពេលខ្លះនឹកស្រុក",
+        "ចង់ត្រឡប់ទៅរស់នៅភ្នំពេញវិញ",
+        "ធុញនៅស្រុកស្រែ"
+       ]
+      }
+     }
+    ]
+   },
    "items": [
     {
      "t": "p",
@@ -499,11 +572,7 @@
       "a": "ឈប់ធ្វើការ"
      }
     }
-   ],
-   "km": {
-    "title": "ចាប់ផ្ដើមជីវិតថ្មី",
-    "story": "មនុស្សជាច្រើនមកទីនេះ ព្រោះចង់បានជីវិតថ្មី៖ ការងារថ្មី ផ្ទះថ្មី ឆ្ងាយពីទីក្រុង។ រៀននិយាយថា អ្នកសម្រេចចិត្តផ្លាស់ប្ដូរជីវិត ហើយចាកចេញ។"
-   }
+   ]
   },
   {
    "id": "q2",
@@ -1437,6 +1506,98 @@
     "H": "Guetteuse Lune-Grise"
    },
    "story": "Le soir, au feu de camp, chacun raconte sa vie : un amour, un projet, une boutique qui réussit, la retraite. Écoute et raconte la tienne.",
+   "km": {
+    "title": "និយាយពីជីវិតរបស់ខ្ញុំ",
+    "story": "ពេលល្ងាច ក្បែរភ្លើង អ្នករាល់គ្នានិយាយពីជីវិតរបស់ខ្លួន៖ រៀបការ ចូលនិវត្តន៍ បើកហាងថ្មី។ ស្ដាប់ ហើយនិយាយពីជីវិតរបស់អ្នក។"
+   },
+   "co": {
+    "title": "Un ancien soldat devenu pêcheur",
+    "km": {
+     "title": "អតីតទាហានក្លាយជាអ្នកនេសាទ"
+    },
+    "lines": [
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ពូរស់នៅទីនេះតាំងពីពេលណា?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "តាំងពីឆ្នាំ២០១០មក។ ពីមុនពូជាទាហាន។"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ហេតុអីបានជាពូក្លាយជាអ្នកនេសាទ?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "ព្រោះពូស្រឡាញ់ទន្លេ។ ពូចង់បានជីវិតស្ងប់ស្ងាត់។"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ពូនឹកជីវិតទាហានទេ?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "អត់ទេ! ឥឡូវពូសប្បាយចិត្តជាងមុន។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Depuis quand l'homme vit-il ici ?",
+      "opts": [
+       "depuis plus de quinze ans",
+       "depuis l'an dernier",
+       "depuis sa naissance"
+      ],
+      "km": {
+       "q": "គាត់រស់នៅទីនេះតាំងពីពេលណា?",
+       "opts": [
+        "ជាង១៥ឆ្នាំមកហើយ",
+        "តាំងពីឆ្នាំមុន",
+        "តាំងពីគាត់កើត"
+       ]
+      }
+     },
+     {
+      "q": "Que faisait-il avant ?",
+      "opts": [
+       "il servait dans l'armée",
+       "il était déjà pêcheur",
+       "il était professeur"
+      ],
+      "km": {
+       "q": "ពីមុនគាត់ធ្វើអី?",
+       "opts": [
+        "ធ្វើទាហាន",
+        "ជាអ្នកនេសាទរួចហើយ",
+        "ជាគ្រូ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi a-t-il changé de métier ?",
+      "opts": [
+       "il aime le fleuve et voulait une vie calme",
+       "il voulait gagner plus d'argent",
+       "toute sa famille habitait ici"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់ប្ដូរការងារ?",
+       "opts": [
+        "គាត់ស្រឡាញ់ទន្លេ ហើយចង់រស់នៅស្ងប់",
+        "គាត់ចង់រកលុយបានច្រើន",
+        "គ្រួសារគាត់ទាំងអស់រស់នៅទីនេះ"
+       ]
+      }
+     }
+    ]
+   },
    "items": [
     {
      "t": "p",
@@ -1736,11 +1897,7 @@
       "a": "បី"
      }
     }
-   ],
-   "km": {
-    "title": "និយាយពីជីវិតរបស់ខ្ញុំ",
-    "story": "ពេលល្ងាច ក្បែរភ្លើង អ្នករាល់គ្នានិយាយពីជីវិតរបស់ខ្លួន៖ រៀបការ ចូលនិវត្តន៍ បើកហាងថ្មី។ ស្ដាប់ ហើយនិយាយពីជីវិតរបស់អ្នក។"
-   }
+   ]
   }
  ],
  "km": {

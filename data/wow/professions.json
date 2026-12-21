@@ -483,7 +483,7 @@
       "sauce de poisson"
     ]
   },
-  "inn": {"keeper": {"A": ["Aubergiste Allison", "Hurlevent"], "H": ["Aubergiste Abeqwa", "le Poste de Librevent"]}, "keeperLine": {"A": "« Mes clients ont des goûts bien à eux ! Lis bien leur mot avant de cuisiner, je fournis tout. »", "H": "« Les voyageurs de Mulgore ont faim, et chacun a ses envies. Lis leur mot, mes réserves sont à toi. »"}, "clients": {"A": ["Garde Thomas", "Remy « Deux-Fois »", "Maybell Maclure", "Tommy Joe Champierre", "Maréchal Dughan", "Mère Fièrebois", "Corbett Schneider", "Frère Wilhelm"], "H": ["Brave Ventsauvage", "Mull Mornecorne", "Grunt Gargal", "Harken Mornecorne", "Brave Grandsabots", "Chef Hawkwind", "Kawnie Grisetoile", "Ancien Plumevent"]}, "phrases": ["សូម", "មិនដាក់ប្រេងទេ", "ដាក់ប្រេងពីរដង", "ថែមប្រេង", "មិនដាក់អំបិលទេ", "ដាក់អំបិលពីរដង", "ថែមអំបិល", "មិនដាក់ម្សៅទេ", "ដាក់ម្សៅពីរដង", "ថែមម្សៅ", "មិនដាក់ទឹកទេ", "ដាក់ទឹកពីរដង", "ថែមទឹក", "មិនដាក់ខ្ញីទេ", "ដាក់ខ្ញីពីរដង", "ថែមខ្ញី", "មិនដាក់ស្លឹកគ្រៃទេ", "ដាក់ស្លឹកគ្រៃពីរដង", "ថែមស្លឹកគ្រៃ", "មិនដាក់ម្រេចទេ", "ដាក់ម្រេចពីរដង", "ថែមម្រេច", "មិនដាក់ខ្ទឹមសទេ", "ដាក់ខ្ទឹមសពីរដង", "ថែមខ្ទឹមស", "មិនដាក់ដំឡូងទេ", "ដាក់ដំឡូងពីរដង", "ថែមដំឡូង", "មិនដាក់ការ៉ុតទេ", "ដាក់ការ៉ុតពីរដង", "ថែមការ៉ុត", "មិនដាក់ស៊ុតទេ", "ដាក់ស៊ុតពីរដង", "ថែមស៊ុត", "មិនដាក់ម្ទេសទេ", "ដាក់ម្ទេសពីរដង", "ថែមម្ទេស", "មិនដាក់ខ្ទឹមក្រហមទេ", "ដាក់ខ្ទឹមក្រហមពីរដង", "ថែមខ្ទឹមក្រហម", "មិនដាក់ស្លឹកចេកទេ", "ដាក់ស្លឹកចេកពីរដង", "ថែមស្លឹកចេក", "មិនដាក់ក្រូចឆ្មាទេ", "ដាក់ក្រូចឆ្មាពីរដង", "ថែមក្រូចឆ្មា", "មិនដាក់ស្ករទេ", "ដាក់ស្ករពីរដង", "ថែមស្ករ", "មិនដាក់ខ្ទិះដូងទេ", "ដាក់ខ្ទិះដូងពីរដង", "ថែមខ្ទិះដូង", "មិនដាក់បាយទេ", "ដាក់បាយពីរដង", "ថែមបាយ", "មិនដាក់ទឹកត្រីទេ", "ដាក់ទឹកត្រីពីរដង", "ថែមទឹកត្រី"], "rep": [[10, "Louche de l'aubergiste", "+5 % d'Inspiration en Cuisine", "ladle"], [25, "Titre « le Chef de l'auberge »", "un titre à porter", "title:, le Chef de l'auberge"], [40, "Carnet de commandes", "+1 commande par jour", "orders"], [60, "Bocal à pourboires", "pourboires +25 %", "tip"], [80, "Grande canne à pêche en fer", "+5 % d'Inspiration en Pêche, ferrage plus rapide", "rod2"], [110, "Titre « le Cordon-bleu »", "un titre à porter", "title:, le Cordon-bleu"], [140, "Garde-manger agrandi", "+2 places dans le garde-manger", "pantry"], [180, "Commis de cuisine", "chaque commande servie donne 1 point de Cuisine", "cookpts"], [230, "Clientèle fidèle", "pourboires +50 % au lieu de +25 %", "tip2"], [300, "Canne à pêche en arcanite et titre « Exalté de l'auberge »", "+5 % d'Inspiration en Pêche, ferrage encore plus rapide", "rod3|title:, Exalté de l'auberge"]], "standings": [[0, "Neutre", "#c9b48a"], [10, "Amical", "#5fd068"], [40, "Honoré", "#2f8cff"], [110, "Révéré", "#14c8b4"], [300, "Exalté", "#c86bff"]]},
+  "inn": {"keeper": {"A": ["Aubergiste Allison", "Hurlevent"], "H": ["Aubergiste Abeqwa", "le Poste de Librevent"]}, "keeperLine": {"A": "« Mes clients ont des goûts bien à eux ! Lis bien leur mot avant de cuisiner, je fournis tout. »", "H": "« Les voyageurs de Mulgore ont faim, et chacun a ses envies. Lis leur mot, mes réserves sont à toi. »"}, "clients": {"A": ["Garde Thomas", "Remy « Deux-Fois »", "Maybell Maclure", "Tommy Joe Champierre", "Maréchal Dughan", "Mère Fièrebois", "Corbett Schneider", "Frère Wilhelm"], "H": ["Brave Ventsauvage", "Mull Mornecorne", "Grunt Gargal", "Harken Mornecorne", "Brave Grandsabots", "Chef Hawkwind", "Kawnie Grisetoile", "Ancien Plumevent"]}, "phrases": ["សូម", "មិនដាក់ប្រេងទេ", "ដាក់ប្រេងពីរដង", "ថែមប្រេង", "មិនដាក់អំបិលទេ", "ដាក់អំបិលពីរដង", "ថែមអំបិល", "មិនដាក់ម្សៅទេ", "ដាក់ម្សៅពីរដង", "ថែមម្សៅ", "មិនដាក់ទឹកទេ", "ដាក់ទឹកពីរដង", "ថែមទឹក", "មិនដាក់ខ្ញីទេ", "ដាក់ខ្ញីពីរដង", "ថែមខ្ញី", "មិនដាក់ស្លឹកគ្រៃទេ", "ដាក់ស្លឹកគ្រៃពីរដង", "ថែមស្លឹកគ្រៃ", "មិនដាក់ម្រេចទេ", "ដាក់ម្រេចពីរដង", "ថែមម្រេច", "មិនដាក់ខ្ទឹមសទេ", "ដាក់ខ្ទឹមសពីរដង", "ថែមខ្ទឹមស", "មិនដាក់ដំឡូងទេ", "ដាក់ដំឡូងពីរដង", "ថែមដំឡូង", "មិនដាក់ការ៉ុតទេ", "ដាក់ការ៉ុតពីរដង", "ថែមការ៉ុត", "មិនដាក់ស៊ុតទេ", "ដាក់ស៊ុតពីរដង", "ថែមស៊ុត", "មិនដាក់ម្ទេសទេ", "ដាក់ម្ទេសពីរដង", "ថែមម្ទេស", "មិនដាក់ខ្ទឹមក្រហមទេ", "ដាក់ខ្ទឹមក្រហមពីរដង", "ថែមខ្ទឹមក្រហម", "មិនដាក់ស្លឹកចេកទេ", "ដាក់ស្លឹកចេកពីរដង", "ថែមស្លឹកចេក", "មិនដាក់ក្រូចឆ្មាទេ", "ដាក់ក្រូចឆ្មាពីរដង", "ថែមក្រូចឆ្មា", "មិនដាក់ស្ករទេ", "ដាក់ស្ករពីរដង", "ថែមស្ករ", "មិនដាក់ខ្ទិះដូងទេ", "ដាក់ខ្ទិះដូងពីរដង", "ថែមខ្ទិះដូង", "មិនដាក់បាយទេ", "ដាក់បាយពីរដង", "ថែមបាយ", "មិនដាក់ទឹកត្រីទេ", "ដាក់ទឹកត្រីពីរដង", "ថែមទឹកត្រី"], "rep": [[10, "Louche de l'aubergiste", "+5 % d'Inspiration en Cuisine", "ladle"], [25, "Titre « le Chef de l'auberge »", "un titre à porter", "title:, le Chef de l'auberge"], [40, "Carnet de commandes", "+1 commande par jour", "orders"], [60, "Bocal à pourboires", "pourboires +25 %", "tip"], [80, "Grande canne à pêche en fer", "+5 % d'Inspiration en Pêche, ferrage plus rapide", "rod2"], [110, "Titre « l'Hôte des voyageurs »", "un titre à porter", "title:, l'Hôte des voyageurs"], [140, "Garde-manger agrandi", "+2 places dans le garde-manger", "pantry"], [180, "Commis de cuisine", "chaque commande servie donne 1 point de Cuisine", "cookpts"], [230, "Clientèle fidèle", "pourboires +50 % au lieu de +25 %", "tip2"], [300, "Canne à pêche en arcanite et titre « Exalté de l'auberge »", "+5 % d'Inspiration en Pêche, ferrage encore plus rapide", "rod3|title:, Exalté de l'auberge"]], "standings": [[0, "Neutre", "#c9b48a"], [10, "Amical", "#5fd068"], [40, "Honoré", "#2f8cff"], [110, "Révéré", "#14c8b4"], [300, "Exalté", "#c86bff"]]},
   "dishes": [
     {
       "id": "goujons",
@@ -767,6 +767,30 @@
       "gift": true,
       "hint": "Nat Pagle t'apprendra cette recette le jour où tu lui montreras une Perche d'Angkor.",
       "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple."
+    },
+    {
+      "id": "samlor",
+      "name": "Samlor korko de grand-mère",
+      "lvl": 60,
+      "main": [
+        "fish",
+        "chat"
+      ],
+      "pantry": [
+        "lemongrass",
+        "fishsauce",
+        "water"
+      ],
+      "fx": {
+        "time": 3,
+        "xp": 0.05
+      },
+      "icon": "d_pot",
+      "eff": "Goût d'enfance : +3 s pour répondre et +5 % d'XP",
+      "cost": 0,
+      "gift": true,
+      "hint": "Une habitante du village garde cette recette de sa grand-mère : lis ses souvenirs (A2-02, « Quand j'étais petit »).",
+      "lore": "La soupe des grands-mères khmères : citronnelle, sauce de poisson et légumes, remuée longtemps sur le feu. Une seule cuillerée, et c'est toute une enfance qui revient."
     },
     {
       "id": "banquet",

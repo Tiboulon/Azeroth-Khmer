@@ -1621,5 +1621,218 @@
   "km": {
    "story": "ប្រាសាទ Atal'Hakkar លិចនៅក្រោមវាលភក់។ ពួក troll Atal'ai កំពុងហៅព្រះឈាមរបស់ពួកគេ។ ដើម្បីទៅដល់ Avatar d'Hakkar អ្នកត្រូវចេះមេរៀន «ជីវិតថ្មី» ទាំងអស់។"
   }
+ },
+ "st2": {
+  "name": "Temple d'Atal'Hakkar : le Sanctuaire",
+  "where": "Marais des Chagrins",
+  "faction": "A",
+  "story": "Au cœur du temple englouti, les dragons verts d'Eranikus montent la garde. Mais le Cauchemar a troublé leur esprit : ils ne distinguent plus le rêve du souvenir. Pour atteindre l'Ombre d'Eranikus, il faudra tout savoir de l'unité « Je me souviens ».",
+  "km": {
+   "story": "នៅកណ្ដាលប្រាសាទ Atal'Hakkar នាគបៃតងរបស់ Eranikus យាមនៅទីនោះ។ ប៉ុន្តែពួកវាភ្លេចអ្វីជាសុបិន អ្វីជាអនុស្សាវរីយ៍។ ដើម្បីទៅដល់ Eranikus អ្នកត្រូវចេះមេរៀន «ខ្ញុំនៅចាំ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "weaver",
+    "name": "Tisserand et Fauche-rêve",
+    "skill": "Lexique",
+    "story": "Deux dragons verts tournent au-dessus de la fosse. Leur souffle endort ceux qui hésitent trop longtemps.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "sleep",
+     "name": "Souffle du sommeil",
+     "desc": "Si tu réfléchis plus de 8 secondes, le souffle t'endort et tu perds 18 PV.",
+     "after": 8,
+     "dmg": 18,
+     "km": {
+      "name": "ដង្ហើមដេកលក់",
+      "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។"
+     }
+    },
+    "loot": [
+     "st2_weaver_0",
+     "st2_weaver_1",
+     "st2_weaver_2"
+    ],
+    "km": {
+     "story": "នាគបៃតងពីរហោះពីលើរណ្ដៅ។ ដង្ហើមរបស់វាធ្វើឲ្យអ្នកស្ទាក់ស្ទើរដេកលក់។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "hazzas",
+    "name": "Hazzas et Morphaz",
+    "skill": "Compréhension orale",
+    "story": "Les deux gardiens du Rêve fouillent ta mémoire. Ce que tu as raté, ils te le renvoient au visage.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "recall",
+     "name": "Réminiscence",
+     "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+     "every": 3,
+     "dmg": 15,
+     "km": {
+      "name": "អនុស្សាវរីយ៍ត្រឡប់មក",
+      "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
+     }
+    },
+    "loot": [
+     "st2_hazzas_0",
+     "st2_hazzas_1",
+     "st2_hazzas_2"
+    ],
+    "km": {
+     "story": "អ្នកយាមសុបិនទាំងពីរ ស្វែងរកក្នុងការចងចាំរបស់អ្នក។ អ្វីដែលអ្នកធ្វើខុស វាយកមកវិញ។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "eranikus",
+    "name": "Ombre d'Eranikus",
+    "skill": "Bilan de l'unité",
+    "story": "L'ombre du grand dragon vert se lève, prisonnière du Cauchemar. Ses mots s'effacent comme un rêve au réveil : retiens-les vite.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "fade",
+     "name": "Cauchemar",
+     "desc": "Au bout de 6 secondes, la phrase de la question s'efface comme un rêve : réponds de mémoire.",
+     "sec": 6,
+     "km": {
+      "name": "សុបិនអាក្រក់",
+      "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
+     }
+    },
+    "loot": [
+     "st2_eranikus_0",
+     "st2_eranikus_1",
+     "st2_eranikus_2"
+    ],
+    "km": {
+     "story": "ស្រមោលនាគបៃតងធំក្រោកឡើង។ ពាក្យរបស់វារលាយបាត់ដូចសុបិន៖ ចាំវាឲ្យលឿន។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "mara2": {
+  "name": "Maraudon : les Chutes du Chant de la Terre",
+  "where": "Désolace",
+  "faction": "H",
+  "story": "Sous Désolace, les eaux de Maraudon tombent en cascade dans le cœur de la montagne. C'est là que la princesse Theradras garde la tombe de Zaetar, qu'elle n'a jamais oublié. Pour l'atteindre, il faudra tout savoir de l'unité « Je me souviens ».",
+  "km": {
+   "story": "នៅក្រោម Désolace ទឹកធ្លាក់ចូលក្នុងភ្នំ Maraudon។ ព្រះនាង Theradras យាមផ្នូររបស់ Zaetar ដែលនាងមិនដែលភ្លេច។ ដើម្បីទៅដល់នាង អ្នកត្រូវចេះមេរៀន «ខ្ញុំនៅចាំ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "landslide",
+    "name": "Glissement de terrain",
+    "skill": "Lexique",
+    "story": "Un élémentaire de roche et de boue barre le passage. Chaque faute fait tomber des pierres sur toi.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "crush",
+     "name": "Éboulement",
+     "n": 10,
+     "desc": "Chaque erreur fait tomber des pierres : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+     "km": {
+      "name": "ថ្មរលំ",
+      "desc": "ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក៖ PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+     }
+    },
+    "loot": [
+     "mara2_land_0",
+     "mara2_land_1",
+     "mara2_land_2"
+    ],
+    "km": {
+     "story": "វិញ្ញាណថ្ម និងភក់ បិទផ្លូវ។ ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "celebras",
+    "name": "Célébras le Maudit",
+    "skill": "Compréhension orale",
+    "story": "Le fils de Zaetar erre, maudit, dans les grottes. Il se souvient de chacune de tes erreurs, et te les rappelle.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "recall",
+     "name": "Mémoire maudite",
+     "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+     "every": 3,
+     "dmg": 15,
+     "km": {
+      "name": "ការចងចាំត្រូវបណ្ដាសា",
+      "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
+     }
+    },
+    "loot": [
+     "mara2_celeb_0",
+     "mara2_celeb_1",
+     "mara2_celeb_2"
+    ],
+    "km": {
+     "story": "កូនប្រុសរបស់ Zaetar ដើរក្នុងរូងភ្នំ។ វាចាំកំហុសរបស់អ្នកទាំងអស់ ហើយយកមកវិញ។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "theradras",
+    "name": "Princesse Theradras",
+    "skill": "Bilan de l'unité",
+    "story": "La fille de la Mère de pierre se dresse près de la tombe de Zaetar. Son chagrin brouille tout : les mots s'effacent sous tes yeux.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "fade",
+     "name": "Chagrin de Theradras",
+     "desc": "Au bout de 6 secondes, la phrase de la question s'efface sous la poussière : réponds de mémoire.",
+     "sec": 6,
+     "km": {
+      "name": "ទុក្ខរបស់ Theradras",
+      "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
+     }
+    },
+    "loot": [
+     "mara2_thera_0",
+     "mara2_thera_1",
+     "mara2_thera_2"
+    ],
+    "km": {
+     "story": "ព្រះនាង Theradras ក្រោកឈរក្បែរផ្នូរ Zaetar។ ទុក្ខរបស់នាងធ្វើឲ្យពាក្យរលាយបាត់។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
  }
 }
