@@ -268,7 +268,7 @@ def main():
         for t in failed:
             print("   ", t)
         return
-    print("Terminé. Pense à changer VERSION dans sw.js avant de publier.")
+    print("Terminé. Les téléphones chargent la nouvelle liste des voix à la prochaine ouverture de l'appli.")
 
 
 if __name__ == "__main__":
