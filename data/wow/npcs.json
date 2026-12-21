@@ -1,0 +1,540 @@
+{
+ "_doc": "PNJ des dialogues : race (human, dwarf, nightelf, gnome, orc, troll, undead, tauren, goblin, quillboar) et sexe (m/f). Le portrait et la voix du dialogue en découlent. Un nom absent prend la race par défaut de la faction (humain / orc) et le sexe de la voix.",
+ "npcs": {
+  "Garde de Hurlevent": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Baros Alexston": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Chauffeur de tuk-tuk gobelin": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Maître des griffons Dungar": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Prince Anduin Wrynn": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Banquière Olivia": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Adjoint Willem": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Marchande Kira": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Capitaine du guet Kurtz": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Érudit Ramsey": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Vétéran Bramwell": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Salma Saldean": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Verna Furlbrow": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Gryan Stoutmantle": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Aubergiste Heather": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Fermier Saldean": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Marchande de Kharanos": {
+   "race": "dwarf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Maître bricoleur Overspark": {
+   "race": "gnome",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Ozzie Togglevolt": {
+   "race": "gnome",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Brann Barbe-de-bronze": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Montagnard Thorgas": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Sergente Hilda Rochefer": {
+   "race": "dwarf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Vieux Tobias, ancien soldat": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Aubergiste Helbrek": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Fitzsimmons": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "James Halloran": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Harlo Barnaby": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Shellei Brondir": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Commandante Althea Ébonlocke": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Madame Eva": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Sven Yorgen": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Lord Ello Ebonlocke": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Abercrombie": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Fizzle": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Pozzik": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Kravel": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Hemet Nesingwary Jr.": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Pilote gnome": {
+   "race": "gnome",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Sentinelle Thenysil": {
+   "race": "nightelf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Tyrande Murmevent": {
+   "race": "nightelf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Raene": {
+   "race": "nightelf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Shindrell": {
+   "race": "nightelf",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Faldreas": {
+   "race": "nightelf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Historien Karnik": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Bixi Wobblebonk": {
+   "race": "gnome",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Contremaître de la Grande Forge": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Secrétaire de la Ligue des explorateurs": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Archéologue de la Ligue des explorateurs": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Montagnard Kadrell": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Maybell Maclure": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Dame Elsinor": {
+   "race": "human",
+   "sex": "f",
+   "fac": "A"
+  },
+  "Sergent de Thelsamar": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Barde de Thelsamar": {
+   "race": "dwarf",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Frère Sammuel": {
+   "race": "human",
+   "sex": "m",
+   "fac": "A"
+  },
+  "Grunt Korak": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Thrakka l'éclaireuse": {
+   "race": "orc",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Doras": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Nazgrel": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Banquier gobelin Mezlik": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Gornek": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Marchande Zlagk": {
+   "race": "orc",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Messager de Thrall": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Érudit Ka'jin": {
+   "race": "troll",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Vétéran Grûk": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Zargh": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Tonga Runetotem": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Sergra Darkthorn": {
+   "race": "orc",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Aubergiste Boorand Plainswind": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Helbrim": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Marchand de la Baie": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Scooty": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Nogg": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Capitaine Krazz": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Baron Revilgaz": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Guetteuse Lune-Grise": {
+   "race": "tauren",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Kor'gal, pêcheur de la côte": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Aubergiste Wiley": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Gazlowe": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Bragok": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Mebok Mizzyrix": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Liv Rizzlefix": {
+   "race": "goblin",
+   "sex": "f",
+   "fac": "N"
+  },
+  "Haut exécuteur Hadrec": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Dalar Tissaube": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Prêtre des ombres Allister": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Varimathras": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Apothicaire Renferrel": {
+   "race": "undead",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Maître d'armes Sayoc": {
+   "race": "troll",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Rau": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Hagar": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Kanati": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Brave de Librevent": {
+   "race": "tauren",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Mastok Wrilehiss": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Varok Saurfang": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Kuray'bin": {
+   "race": "troll",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Senani Cœur-de-tonnerre": {
+   "race": "tauren",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Pixel": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Ingénieur en chef Bilgewhizzle": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Krinkle Goodsteel": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Marin Noggenfogger": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Commis du cartel Gentepression": {
+   "race": "goblin",
+   "sex": "m",
+   "fac": "N"
+  },
+  "Tran'rek": {
+   "race": "troll",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Thork": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Magatha Totem-sinistre": {
+   "race": "tauren",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Mangletooth": {
+   "race": "quillboar",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Sergent de la Croisée": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  },
+  "Barde de la Croisée": {
+   "race": "troll",
+   "sex": "f",
+   "fac": "H"
+  },
+  "Chef Kaltunk": {
+   "race": "orc",
+   "sex": "m",
+   "fac": "H"
+  }
+ }
+}

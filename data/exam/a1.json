@@ -805,7 +805,7 @@
      },
      "qs": [
       {
-       "q": "Qui le restaurant cherche-t-il ?",
+       "q": "Quel employé le restaurant recrute-t-il ?",
        "opts": [
         "un cuisinier",
         "un serveur",

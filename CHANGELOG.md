@@ -3,6 +3,20 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.79.0 — Portraits des PNJ, réputation de l'auberge
+*21 décembre 2026*
+
+- Dialogues : chaque PNJ a son portrait selon sa race et son sexe. Alliance : humains, nains, elfes de la nuit, gnomes ; Horde : orcs, trolls, réprouvés, taurens ; et aussi gobelins et huran. Les détails (cheveux, barbe, tenue) changent d'un personnage à l'autre. Le portrait apparaît aussi à l'auberge.
+- Dialogues : la voix suit le PNJ de ta faction (le prince Anduin, Varok Saurfang ou Nazgrel n'ont plus une voix de femme, Thrakka ou Magatha plus une voix d'homme). Les nouvelles voix arrivent à la prochaine génération audio ; en attendant, l'ancienne voix est gardée.
+- Auberge : la réputation va maintenant jusqu'à Exalté, en cinq rangs (Neutre, Amical, Honoré, Révéré, Exalté), avec dix récompenses au lieu de deux. Entre autres : une commande de plus par jour, des pourboires plus gros, un garde-manger plus grand, des points de Cuisine pour chaque commande et deux nouvelles cannes à pêche.
+- Pêche : Grande canne à pêche en fer (réputation 80) et Canne à pêche en arcanite (Exalté). Chacune donne +5 % d'Inspiration en Pêche et remplit plus vite la barre de prise ; la difficulté du poisson ne change pas.
+- La barre de réputation de l'auberge montre maintenant le rang en cours, comme dans WoW. Une réputation déjà gagnée avec l'ancienne barre donne tout de suite ses récompenses.
+- Messages : tous les messages en haut de l'écran sont remplacés par la bulle dorée de l'achat d'appât, au-dessus du bouton touché.
+- Fenêtres à trois boutons ou plus (glyphes de l'atelier du scribe, objet à équiper ou vendre…) : boutons rangés en grille, tous de la même largeur.
+- Correction : le bouton « Vendre » affichait du code au lieu du prix.
+- Questions reformulées : « Quel membre de sa famille la personne mentionne-t-elle ? » (A1-2) et « Quel employé le restaurant recrute-t-il ? » (examen A1).
+- Audio : la voix de នៅ seul (point de grammaire « Habiter quelque part ») lisait autre chose ; elle sera régénérée à la prochaine génération audio.
+
 ## 0.78.1 — Voix hors ligne
 *20 décembre 2026*
 

@@ -68,9 +68,14 @@ def expand_repeat(t):
     return re.sub(r"\s*ៗ", lambda m: next(words), t)
 
 
+# Mots isolés que la voix lit de travers : texte envoyé à la place (le son garde sa clé, il est seulement régénéré).
+# នៅ seul était lu « ae na » : le point final khmer le fait lire comme un mot (« nŏv »).
+SPOKEN_FIX = {"នៅ": "នៅ។"}
+
+
 def spoken(t):
     """Texte envoyé à la voix : l'écriture, corrigée là où la prononciation diffère, ៗ développé."""
-    return _WHITE.sub("សរ", expand_repeat(t))
+    return SPOKEN_FIX.get(t) or _WHITE.sub("សរ", expand_repeat(t))
 
 
 def review_repeat(texts):
@@ -99,6 +104,18 @@ def bump(old, name):
     return f"{name}?v={int(m.group(1)) + 1 if m else 2}"
 
 
+NPCS = _load("wow/npcs.json", {}).get("npcs", {})
+
+
+def npc_voices(npc, v):
+    names = list(npc.values()) if isinstance(npc, dict) else [npc]
+    out = {NPCS[n]["sex"] for n in names if n in NPCS}
+    # PNJ inconnu : la voix prévue dans la réplique
+    if len(out) < len(names):
+        out.add(v)
+    return out
+
+
 def collect():
     texts = {}  # texte -> voix
 
@@ -125,7 +142,9 @@ def collect():
             if o.get("t") == "g" and "___" in o.get("q", ""):
                 add(o["q"].replace("___", o.get("a", "")))
             if o.get("t") == "dlg":
-                add(o.get("line", ""), o.get("v", "f"))
+                # la voix suit le sexe du PNJ de chaque faction (data/wow/npcs.json) : Alliance et Horde peuvent différer
+                for nv in npc_voices(o.get("npc"), o.get("v", "f")):
+                    add(o.get("line", ""), nv)
             for k, x in o.items():
                 if k == "line":
                     continue

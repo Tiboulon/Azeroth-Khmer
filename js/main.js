@@ -6,6 +6,7 @@ import { renderItem, kmHTML, sayOf, replayOf, answerText, gramCardHTML, kmProse,
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
+import { portrait } from './portraits.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { setKmUI, setKmTable, addGloss } from './kmui.js';
@@ -586,7 +587,7 @@ wire.bag = c => {
     const k = b.dataset.eq, it = item(k), worn = itemWorn(c, k);
     // un objet que personne ne porte peut aussi se vendre ici, même si le jeu l'estime utile
     if (!worn) {
-      const pick = await modal(`<h2 class="q${it.q}">${esc(it.name)}</h2><p>L'équiper, ou le vendre au marchand pour ${money(sellPrice(c, k))} ?</p>`, [{ t: 'Équiper' }, { t: `Vendre · ${money(sellPrice(c, k))}` }, { t: 'Annuler', c: 'ghost' }]);
+      const pick = await modal(`<h2 class="q${it.q}">${esc(it.name)}</h2><p>L'équiper, ou le vendre au marchand pour ${money(sellPrice(c, k))} ?</p>`, [{ t: 'Équiper' }, { html: `Vendre · ${money(sellPrice(c, k))}` }, { t: 'Annuler', c: 'ghost' }]);
       if (pick === 1) { if (sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } return re(); }
       if (pick !== 0) return;
     }
@@ -1029,11 +1030,11 @@ function wireFeature(c, b) {
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];
-    D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f']); }); }));
+    D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); }));
     const box = $('[data-innbox]');
     if (!lines.length) { box.innerHTML = '<p class="muted">L\'auberge est encore vide : termine des quêtes pour la remplir.</p>'; return; }
-    const [who, km, fr, v] = lines[Math.floor(Math.random() * lines.length)];
-    box.innerHTML = `<div class="item" style="margin:8px 0"><div><div class="small muted">${esc(who)} :</div>${kmHTML(km, { translit: c.opts.translit })}<div class="small hidden" data-fr>${esc(fr)}</div></div><button class="say sm" data-say>${icon('speaker', { frame: false, size: 20 })}</button></div><button class="btn ghost small" data-showfr>Traduction</button>`;
+    const [who, km, fr, v, npc] = lines[Math.floor(Math.random() * lines.length)];
+    box.innerHTML = `<div class="item" style="margin:8px 0">${npc ? `<div style="flex:0 0 auto;line-height:0">${portrait(npc, who, { size: 44 })}</div>` : ''}<div><div class="small muted">${esc(who)} :</div>${kmHTML(km, { translit: c.opts.translit })}<div class="small hidden" data-fr>${esc(fr)}</div></div><button class="say sm" data-say>${icon('speaker', { frame: false, size: 20 })}</button></div><button class="btn ghost small" data-showfr>Traduction</button>`;
     speak(km, { voice: v });
     $('[data-say]', box).onclick = () => speak(km, { voice: v });
     $('[data-showfr]', box).onclick = () => $('[data-fr]', box).classList.remove('hidden');

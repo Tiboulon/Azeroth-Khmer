@@ -78,7 +78,8 @@ const INSPI_CAP = 25;
 function inspiSrc(c, k) {
   const P_ = profOf(c), lib = bLevel(c, 'library') >= 3;
   const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre'], ["Louche de l'aubergiste", 5, !!P_.cooking.ladle, "réputation 10 à l'auberge"]],
-    fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche']],
+    fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche'],
+      ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
   return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3']];
 }
@@ -336,6 +337,8 @@ function reel(c, fish, target, evening) {
     <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div><div class="rten"><i></i><span>Tension</span></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
   const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035;
+  // cannes de l'auberge : la barre de prise se remplit plus vite (la difficulté du poisson ne change pas)
+  const RSPD = 1 + (profOf(c).fishing.rod3 ? .25 : profOf(c).fishing.rod2 ? .12 : 0);
   const TUP = [.5, .38, .28, .2, .145][fish.rar] ?? .2;   // montée de la tension hors zone (simulateur : ~9 / 16 / 25 / 35 / 45 % de pertes)
   // zone saccadée : le poisson choisit un nouveau cap au hasard, à une vitesse au hasard, et s'arrête parfois net
   const SEG = [1, .85, .7, .6, .5][fish.rar] ?? .7, VMAX = [.55, .7, .85, 1, 1.1][fish.rar] ?? .8;
@@ -369,7 +372,7 @@ function reel(c, fish, target, evening) {
     zone = Math.max(.12, Math.min(.88, zb + dOff + wob));
     vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
-    prog = Math.max(0, Math.min(need, prog + (inZ ? dt : -dt * .35)));
+    prog = Math.max(0, Math.min(need, prog + (inZ ? dt * RSPD : -dt * .35)));
     if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.45 : TUP) * dt); if (!inZ) clean = false; }
     const z = $('.rzone'), n = $('.rneedle'), p = $('.rprog i'), tg = $('.rten');
     if (!z) { end(); return; }
@@ -497,7 +500,8 @@ export function wireDungeonFood(c, again) {
 }
 const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
-const PANTRY_MAX = 10;   // garde-manger : 10 plats prêts au maximum
+const PANTRY_BASE = 10;   // garde-manger : 10 plats prêts au maximum (+2 avec la réputation de l'auberge)
+const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0);
 const pantryN = c => P().dishes.reduce((n, d) => n + (c.bag['dish_' + d.id] || 0), 0);
 const dishPrice = d => 5 + Math.floor(d.lvl / 5);   // revente au marchand (pc)
 const BOOK = () => P().dishes.filter(d => !d.secret);   // le Banquet, recette secrète, n'entre pas dans le livre à remplir
@@ -508,11 +512,11 @@ function cookingView(c) {
   const dishesInBag = P().dishes.filter(d => c.bag['dish_' + d.id] > 0);
   page(c, `${backBtn}${headHTML('cooking', c)}
     ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
-    ${dishesInBag.length ? `<div class="panel"><h3>Garde-manger <span class="small ${pantryN(c) >= PANTRY_MAX ? '' : 'muted'}" style="${pantryN(c) >= PANTRY_MAX ? 'color:var(--red,#e55)' : ''}">${pantryN(c)}/${PANTRY_MAX}</span></h3>${pantryN(c) >= PANTRY_MAX ? '<p class="small">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><span class="row" style="gap:6px">${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}<button class="btn ghost small" data-selld="${d.id}">${money(dishPrice(d))}</button></span></div>`).join('')}</div></div>` : ''}
+    ${dishesInBag.length ? `<div class="panel"><h3>Garde-manger <span class="small ${pantryN(c) >= pantryMax(c) ? '' : 'muted'}" style="${pantryN(c) >= pantryMax(c) ? 'color:var(--red,#e55)' : ''}">${pantryN(c)}/${pantryMax(c)}</span></h3>${pantryN(c) >= pantryMax(c) ? '<p class="small">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><span class="row" style="gap:6px">${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}<button class="btn ghost small" data-selld="${d.id}">${money(dishPrice(d))}</button></span></div>`).join('')}</div></div>` : ''}
     ${innHTML(c)}
     <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
       const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
-      const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < PANTRY_MAX ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
+      const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < pantryMax(c) ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
       return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${k && !d.bg ? colChip(sk, d) : ''}${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
     }).join('')}</div></div>
     <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
@@ -520,7 +524,7 @@ function cookingView(c) {
   $('[data-book]').onclick = () => bookView(c);
   $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); keepY(() => cookingView(c)); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
-  $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= PANTRY_MAX ? toast('Garde-manger plein (10 plats)') : stove(c, dishById(b.dataset.cook)));
+  $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= pantryMax(c) ? toast(`Garde-manger plein (${pantryMax(c)} plats)`) : stove(c, dishById(b.dataset.cook)));
   $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat), b));
   $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); popAt(b, `💰 +${money(dishPrice(d))}`, 'coin'); keepY(() => cookingView(c)); });
 }
@@ -559,7 +563,7 @@ const INN = () => P().inn;
 function innOrders(c) {
   const ck = profOf(c).cooking, today = new Date().toDateString();
   if (!ck.inn || ck.inn.day !== today) {
-    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
+    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
     ck.inn = { day: today, rep: ck.inn?.rep || 0, list: can.length ? Array.from({ length: n }, (_, i) => {
       const d = can[Math.floor(Math.random() * can.length)], nm = ck.sk >= 75 && Math.random() < .5 ? 2 : 1, mods = [], used = new Set();
       for (let j = 0; j < nm; j++) {
@@ -569,6 +573,8 @@ function innOrders(c) {
       return { d: d.id, who: cl[i % cl.length], mods, done: 0 };
     }) : [] };
   }
+  // rattrapage : réputation déjà acquise avant les nouveaux paliers (l'ancienne barre s'arrêtait à 25)
+  INN().rep.forEach(([n, name, , fx]) => { if ((ck.inn.rep || 0) >= n && !(ck.inn.got || []).includes(n)) { ck.inn.got = [...(ck.inn.got || []), n]; innReward(c, fx); setTimeout(() => toast(`🎁 Réputation de l'auberge ${n} : <b>${esc(name)}</b> !`, 4000), 300); saveLocal(); } });
   return ck.inn;
 }
 const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join(' ')}`;
@@ -576,14 +582,29 @@ const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join('
 const orderSay = o => ['សូម', ...o.mods.map(([m, k]) => MODS[m].km(k))].join('|');
 const orderTr = o => `saum ${o.mods.map(([m, k]) => MODS[m].tr(k)).join(' ')}`;
 const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
-const tipOf = (d, perfect) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1));
+const tipOf = (d, perfect, c) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1) * (1 + (c ? profOf(c).cooking.tipPlus || 0 : 0)));
 // Barre de réputation de l'auberge, façon WoW : paliers, récompenses marquées sur la barre ; from = valeur avant le gain (animée)
-const REP_ST = [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#2f8cff']];
+const REP_ST = () => INN().standings || [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#2f8cff']];
+// Barre du rang en cours (comme dans WoW) : de son début au rang suivant, avec les récompenses de ce tronçon
 function repBarHTML(rep, from = rep) {
-  const T = INN().rep, max = T[T.length - 1][0], pc = v => Math.min(100, v / max * 100), st = [...REP_ST].reverse().find(x => rep >= x[0]), nx = T.find(x => rep < x[0]);
-  return `<div class="repbar" style="--rc:${st[2]}"><div class="replab"><b style="color:${st[2]}">${st[1]}</b><span class="small muted">${Math.min(rep, max)} / ${max}</span></div>
-    <div class="reptrack"><i class="repfill" data-to="${pc(rep)}" style="width:${pc(from)}%"></i>${T.map(([n, name]) => `<span class="repmark ${rep >= n ? 'got' : ''}" style="left:${pc(n)}%" title="${esc(name)}">${rep >= n ? '★' : '◆'}</span>`).join('')}</div>
-    <div class="small ${nx ? 'muted' : ''}" style="margin-top:4px">${nx ? `Prochaine récompense à ${nx[0]} : <b>${esc(nx[1])}</b> (${esc(nx[2] || '')})` : '<span style="color:var(--gold)">Toutes les récompenses de l\'auberge sont à toi.</span>'}</div></div>`;
+  const ST = REP_ST(), T = INN().rep, si = ST.reduce((a, x, i) => rep >= x[0] ? i : a, 0), st = ST[si], nxs = ST[si + 1];
+  const lo = st[0], hi = nxs ? nxs[0] : T[T.length - 1][0], span = Math.max(1, hi - lo);
+  const pc = v => Math.max(0, Math.min(100, (v - lo) / span * 100)), nx = T.find(x => rep < x[0]);
+  const marks = T.filter(([n]) => n > lo && n <= hi);
+  return `<div class="repbar" style="--rc:${st[2]}"><div class="replab"><b style="color:${st[2]}">${st[1]}</b><span class="small muted">${nxs ? `${rep - lo} / ${span} · ${esc(nxs[1])} à ${hi}` : `${rep} · rang maximum`}</span></div>
+    <div class="reptrack"><i class="repfill" data-to="${nxs ? pc(rep) : 100}" style="width:${nxs ? (from < lo ? 0 : pc(from)) : 100}%"></i>${marks.map(([n, name]) => `<span class="repmark ${rep >= n ? 'got' : ''}" style="left:${pc(n)}%" title="${esc(name)}">${rep >= n ? '★' : '◆'}</span>`).join('')}</div>
+    <div class="small ${nx ? 'muted' : ''}" style="margin-top:4px">${nx ? `Prochaine récompense à ${nx[0]} : <b>${esc(nx[1])}</b> (${esc(nx[2] || '')})` : '<span style="color:var(--gold)">Toutes les récompenses de l\'auberge sont à toi.</span>'}</div>
+    <div class="small muted" style="margin-top:2px">Récompenses obtenues : ${T.filter(([n]) => rep >= n).length} / ${T.length}</div></div>`;
+}
+// Effets d'une récompense de l'auberge (4e colonne de inn.rep, séparés par |)
+function innReward(c, fx) {
+  const P_ = profOf(c);
+  String(fx || '').split('|').forEach(f => {
+    if (f.startsWith('title:')) { const t = f.slice(6); if (!P_.titles.includes(t)) P_.titles.push(t); }
+    else ({ ladle: () => P_.cooking.ladle = true, orders: () => P_.cooking.moreOrders = true, tip: () => P_.cooking.tipPlus = Math.max(P_.cooking.tipPlus || 0, .25),
+      tip2: () => P_.cooking.tipPlus = .5, rod2: () => P_.fishing.rod2 = true, rod3: () => P_.fishing.rod3 = true,
+      pantry: () => P_.cooking.pantryPlus = 2, cookpts: () => P_.cooking.orderPts = true })[f]?.();
+  });
 }
 const animRep = () => setTimeout(() => document.querySelectorAll('.repfill[data-to]').forEach(f => { f.style.width = f.dataset.to + '%'; }), 80);
 function innHTML(c) {
@@ -591,15 +612,17 @@ function innHTML(c) {
   if (!S.list.length) return '';
   return `<div class="panel inn"><h3>${bare('k_pot', '#ffb03a', 22)} Commandes de l'auberge</h3><div class="master"><b>${esc(kn)}</b> <span class="small muted">· ${esc(kw)}</span><div class="small"><i>${esc(INN().keeperLine[fac(c)])}</i></div></div>
     <div class="list">${S.list.map((o, i) => { const d = dishById(o.d); return `<div class="item order ${o.done ? 'done' : ''}"><span class="grow"><b>${esc(o.who)}</b> <span class="small muted">· ${esc(d.name)}</span><div class="note"><button class="rsay" data-kmsay="${esc(orderSay(o))}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button><span class="km">« ${esc(orderNote(o))} »</span>${c.opts?.translit ? `<span class="tr">${esc(orderTr(o))}</span>` : ''}${o.done ? `<span class="small" style="color:${o.done === 2 ? '#7fe08a' : '#ff8a6a'}">${o.done === 2 ? '✓' : '✗'} ${esc(orderFr(o))}</span>` : ''}</div></span>${o.done ? '' : `<button class="btn small" data-order="${i}">Préparer</button>`}</div>`; }).join('')}</div>
-    <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas, mais pas de points de Cuisine. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
+    <p class="small muted">Ingrédients fournis par l'auberge : ton stock ne bouge pas${profOf(c).cooking.orderPts ? ', et chaque commande servie donne 1 point de Cuisine' : ', mais pas de points de Cuisine'}. Pourboire doublé pour une commande parfaite. Nouvelles commandes chaque jour.</p>
     <h3 style="margin-top:12px">Réputation de l'auberge</h3>${repBarHTML(rep)}</div>`;
 }
 async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
   const S = innOrders(c), perfect = ok && !errs, rep0 = S.rep || 0;
   o.done = ok ? 2 : 1; let msg = '';
   if (ok) {
-    const tip = tipOf(d, perfect); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
-    INN().rep.forEach(([n, name]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; if (n === 25) profOf(c).titles.push(", le Chef de l'auberge"); if (n === 10) profOf(c).cooking.ladle = true; msg += `<p style="color:#ffd24a">🎁 Réputation ${n} : <b>${esc(name)}</b> !</p>`; } });
+    const tip = tipOf(d, perfect, c); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
+    INN().rep.forEach(([n, name, , fx]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; innReward(c, fx); msg += `<p style="color:#ffd24a">🎁 Réputation ${n} : <b>${esc(name)}</b> !</p>`; } });
+    const up = REP_ST().find(x => rep0 < x[0] && S.rep >= x[0]); if (up) msg = `<p style="color:${up[2]}">⬆️ L'auberge te considère désormais comme <b>${esc(up[1])}</b>.</p>` + msg;
+    if (profOf(c).cooking.orderPts) { const g = skillUp(c, 'cooking', 1); if (g.gain) msg += `<p class="small">Commis de cuisine : Cuisine +1 (${g.sk}).</p>`; }
     msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p>${disorder ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas de pourboire doublé.</p>' : ''}<p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
   } else msg = `<p><b>${esc(o.who)}</b> repart déçu. Il voulait : <b>${esc(orderFr(o))}</b>.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   saveLocal(); sfx(ok ? 'loot' : 'ko');
@@ -706,7 +729,7 @@ async function finishCook(c, d, ok, errs, bad = []) {
   let star = false, msg = '';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
-    if (crit) { if (pantryN(c) < PANTRY_MAX) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
+    if (crit) { if (pantryN(c) < pantryMax(c)) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
     const b = ck.book[d.id] = ck.book[d.id] || { n: 0, star: false }; b.n++;
     if (!errs && !b.star) { b.star = true; star = true; }
     msg += bookRewards(c).join('');

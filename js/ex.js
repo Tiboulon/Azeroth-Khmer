@@ -2,6 +2,7 @@
 import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
+import { portrait } from './portraits.js';
 
 const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
@@ -204,7 +205,7 @@ const renderers = {
     } else if (it.t === 'r') {
       top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
-      top = `<div class="npc"><div class="portrait">${it.v === 'm' ? '🧔' : '👩'}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
+      top = `<div class="npc"><div class="portrait">${portrait(it._npc || { race: 'human', sex: it.v === 'm' ? 'm' : 'f' }, it._npc?.name || ctx.fac(it.npc), { size: 54 })}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';

@@ -663,7 +663,7 @@
         {
           "t": "l",
           "say": "ខ្ញុំមានប្អូនស្រីម្នាក់",
-          "q": "Qui la personne a-t-elle ?",
+          "q": "Quel membre de sa famille la personne mentionne-t-elle ?",
           "opts": [
             "une petite sœur",
             "un grand frère",

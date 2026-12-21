@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="background:#1a140e;color:#ddd;font:11px sans-serif;margin:8px"><div id="g" style="display:grid;grid-template-columns:repeat(8,96px);gap:6px"></div>
+<script type="module">
+import { portrait } from '../js/portraits.js';
+const races=['human','dwarf','nightelf','gnome','orc','troll','undead','tauren','goblin','quillboar'];
+const names=['Alba','Borin','Cyra','Doran','Elwen','Fizz','Garr','Hilda'];
+let h='';
+for (const r of races) for (const s of ['m','f']) for (const n of names.slice(0,4)) h+=`<div>${portrait({race:r,sex:s},n+r+s,{size:90})}<br>${r} ${s}</div>`;
+document.getElementById('g').innerHTML=h;
+</script>

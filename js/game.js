@@ -8,14 +8,14 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
-    opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null),
+    opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {} });
   units.forEach(u => D.unitById[u.id] = u);
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
   units.forEach(u => u.quests.forEach(q => {
@@ -321,7 +321,16 @@ export function easyItem(it) {
 export const HERO = { A: { km: 'អាថាស', fr: 'Arthas' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
 export function heroize(it, f) {
   const h = HERO[f] || HERO.A;
-  return JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));
+  const out = JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));
+  // Dialogue : le PNJ de la faction du joueur décide du portrait et de la voix (homme ou femme)
+  if (out.t === 'dlg') { out._npc = npcInfo(out.npc, f, out.v); out.v = out._npc.sex; }
+  return out;
+}
+// Race et sexe d'un PNJ (data/wow/npcs.json) ; inconnu : race par défaut de la faction, sexe de la voix prévue
+export function npcInfo(npc, f, v) {
+  const name = npc && typeof npc === 'object' ? (npc[f] || npc.A || npc.H) : npc;
+  const n = D.npcs?.[name];
+  return n ? { name, ...n } : { name, race: f === 'H' ? 'orc' : 'human', sex: v === 'm' ? 'm' : 'f', fac: f === 'H' ? 'H' : 'A' };
 }
 
 /* ---------- Honneur et jetons de bataille ---------- */

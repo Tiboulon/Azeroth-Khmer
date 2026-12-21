@@ -369,15 +369,40 @@ export function keepScroll(fn) {
   const y = scrollY; fn(); scrollTo(0, y);
   requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 2) scrollTo(0, y); });
 }
+// Messages : la même bulle que l'achat d'un appât, au-dessus du bouton qu'on vient de toucher (plus de bandeau en haut).
+// Sans geste récent (message d'un minuteur, d'un tutoriel), la bulle apparaît au milieu de l'écran.
+let lastTap = { t: 0 };
+addEventListener('pointerdown', e => {
+  const el = e.target.closest?.('button,a,label,input,.card,.item,[data-i]') || e.target;
+  lastTap = { el, x: e.clientX, y: e.clientY, t: Date.now() };
+}, true);
+const live = new Set();
 export function toast(html, ms = 2600) {
-  const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = html;
-  $('#toasts').append(d); setTimeout(() => d.remove(), ms);
+  const p = document.createElement('div');
+  p.className = 'popfx tip'; p.innerHTML = html;
+  const txt = p.textContent || '', dur = Math.max(ms, 1600 + txt.length * 45, 2200);
+  p.style.setProperty('--d', Math.min(dur, 7000) + 'ms');
+  let x = innerWidth / 2, y = innerHeight * .42;
+  if (Date.now() - lastTap.t < 3000) {
+    const r = lastTap.el?.isConnected ? lastTap.el.getBoundingClientRect() : null;
+    if (r && r.height < 160 && r.width < innerWidth * 1.01) { x = r.left + r.width / 2; y = r.top; }
+    else { x = lastTap.x; y = lastTap.y - 12; }
+  }
+  // une bulle déjà affichée : la nouvelle se place au-dessus
+  live.forEach(o => { if (Math.abs(o.y - y) < 40) y = o.y - o.h - 8; });
+  document.body.append(p);
+  const w = p.offsetWidth, h = p.offsetHeight, m = 8;
+  x = Math.max(w / 2 + m, Math.min(innerWidth - w / 2 - m, x));
+  y = Math.max(h + m + 40, Math.min(innerHeight - m, y));
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  const o = { y, h }; live.add(o);
+  setTimeout(() => { p.remove(); live.delete(o); }, Math.min(dur, 7000));
 }
 export function floatText(txt, kind) { const d = document.createElement('div'); d.className = 'float' + (kind ? ' ' + kind : ''); d.textContent = txt; document.body.append(d); setTimeout(() => d.remove(), 1000); }
 export function modal(html, buttons = [{ t: 'OK' }]) {
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'modal-bg';
-    bg.innerHTML = `<div class="modal panel gold">${html}<div class="row wrap" style="margin-top:14px;justify-content:flex-end">${buttons.map((b, i) => `<button class="btn ${b.c || ''}" data-i="${i}">${esc(b.t)}</button>`).join('')}</div></div>`;
+    bg.innerHTML = `<div class="modal panel gold">${html}<div class="${buttons.length >= 3 ? 'mbtns' : 'row wrap'}" style="margin-top:14px;justify-content:flex-end">${buttons.map((b, i) => `<button class="btn ${b.c || ''}${buttons.length >= 3 && buttons.length % 2 && i === buttons.length - 1 ? ' wide' : ''}" data-i="${i}">${b.html ?? esc(b.t)}</button>`).join('')}</div></div>`;
     bg.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { bg.remove(); res(+b.dataset.i); } });
     document.body.append(bg);
   });
