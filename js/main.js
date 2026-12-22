@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { consumeCraft, craftMats, craftTier, featOpen, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { consumeCraft, craftMats, craftTier, featOpen, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -11,6 +11,7 @@ import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './aud
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
+import { setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { setKmUI, setKmTable, addGloss } from './kmui.js';
@@ -61,6 +62,7 @@ async function boot() {
     fish: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-cast]', 'Lance ta ligne, puis touche chaque poisson pour l\'écouter.'); },
     sea: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-artisan]', 'Nat Pagle t\'emmène en mer.'); },
     cook: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-dsh="goujons"]', 'Commence par les goujons croustillants : le poisson est offert.'); },
+    mem: () => { tab = 'map'; memView(); coach('[data-go]', 'Une séance courte : douze mots au plus.'); },
     craft: () => { tab = 'prof'; hub(); fairView(me()); },
     talents: () => { tab = 'char'; charTab = 'tal'; hub(); scrollTo(0, 0); },
     bastion: () => { tab = 'bastion'; barTab = 'board'; hub(); buildingView('barracks'); coach('[data-cand]', 'Choisis ta première recrue : elle est offerte.'); },
@@ -68,6 +70,7 @@ async function boot() {
     bg: id => { tab = 'bastion'; bpane = 'bg'; bgSel = id; hub(); coach(`[data-bg="${id}"]`, 'Ton jeton est offert. Au combat !'); },
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
+  setMemUI({ enter: c => goPart(c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart('a1'); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
@@ -295,7 +298,7 @@ function badges(c) {
   const out = {};
   if (bgOpenFor(c) && c.pvp.tokens > 0) out.bastion = c.pvp.tokens; else if (canBuildSomething(c) || missionsReady(c)) out.bastion = true;
   if (Object.keys(c.errors).length && bgOpenFor(c) && c.pvp.revDay !== today()) out.map = true;
-  const fresh = (c.fresh || []).filter(k => item(k)).length; if (fresh) out.bag = fresh;
+  const fresh = (c.fresh || []).filter(k => item(k)).length; if (fresh) out.bag = fresh > 9 ? '9+' : fresh;
   if (c.known?.talents && talentTree(c).length && talentFree(c)) out.char = talentFree(c);
   if (profBadge(c)) out.prof = true;   // lancers du jour, plat à cuisiner
   if (!c.known?.bastion) delete out.bastion;   // pas de pastille sur ce qui n'a pas encore été présenté
@@ -338,7 +341,7 @@ function hub() {
   wire[tab]?.(c); if (tab === 'map') { floatGlyph(c); wirePathBar(c); } if (tab === 'char') $('[data-her]')?.addEventListener('click', heritageView);
   if (!booting) questGearCatchUp(c);
   if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
-  if (!booting) pathNews(c);   // une nouveauté à présenter ?
+  if (!booting) pathNews(c).then(() => bagOffer(c));   // une nouveauté à présenter ? sinon, le marchand
 }
 const wire = { prof: c => wireProf(c) };
 const wireTabs = () => $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
@@ -429,7 +432,8 @@ function mapTools(c, scriptDone) {
   const errs = Object.keys(c.errors).length, G = gramPts(), gn = G.filter(g => gramGot(c, g)).length, S = abcState(c), out = [];
   const t = (attr, ic, name, sub, badge = '') => out.push(`<button class="mqt" ${attr}>${ic}<b>${name}</b><span class="small muted">${sub}</span>${badge ? `<em class="bnew">${badge}</em>` : ''}</button>`);
   const tk = errs && bgOpenFor(c) && c.pvp.revDay !== today();
-  if (errs) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
+  if (memOpen(c) && c.mem) { const n = memDue(c).length; t('data-mem', icon('sp_glyph', { frame: false, size: 28, color: '#e8c36a' }), 'La Stèle', n ? `${Math.min(12, n)} à raviver` : errs ? `${errs} erreur${errs > 1 ? 's' : ''}` : 'tout tient', n ? (n > 12 ? '12' : n) : ''); }
+  else if (errs) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
   if (!c.scriptSkip || scriptDone) {
     t('data-script', icon('script', { frame: false, size: 28, color: '#c9a8ff' }), 'Écriture', `${scriptDone}/7`);
     t('data-abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length ? (S.fresh.length > 9 ? '9+' : S.fresh.length) : '');
@@ -440,7 +444,7 @@ function mapTools(c, scriptDone) {
 const wideBan = (attr, art, title, sub, off, c = '') => `<button class="wban ${off ? 'off' : ''}" ${attr} ${off ? 'disabled' : ''} style="--wc:${c}">${art}<span class="pshade"></span><span class="grow"><b class="ut">${title}</b><span class="small">${sub}</span></span>${off ? icon('lock', { frame: false, size: 20, color: '#b9ad95' }) : '<i>›</i>'}</button>`;
 function mapView(c) {
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
-  if (grantFree(c)) saveLocal();
+  if (grantFree(c)) saveLocal(); memSync(c);
   const L = D.units.filter(isA1), nd = L.filter(u => unitDone(c, u)).length;
   let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${mapTools(c, scriptDone)}${pathBarHTML(c)}
     <div class="mhead"><h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2><span class="small muted">${nd}/${L.length} unités</span></div>
@@ -465,7 +469,7 @@ function wireJourney(c) {
 wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
-  $$('[data-review]').forEach(b => b.onclick = () => review());
+  $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView());
   $('[data-exam]')?.addEventListener('click', () => examView());
   $('[data-a2]')?.addEventListener('click', () => { c.mapPart = 'a2'; saveLocal(); a2View(); });
   wirePartSwitch(c);
@@ -495,6 +499,7 @@ function statEffects(c, s, f) {
   const main = mainStat(c), K = dmgK(levelOf(c.xp).level, 1.15), out = [];
   if (s === 'sta') out.push(`${f.hp} points de vie · environ ${holdErrors(c, K)} erreurs face à un boss de ton niveau`);
   if (s === main) out.push(`${pct(f.crit)} de coups critiques : la bonne réponse porte 2 coups${c.cls === 'rogue' ? ' (dont +10 % de voleur)' : ''}`);
+  if (s === main) { const M = mastery(c); out.push(`${M.name} : ${masteryTxt(M)} (${M.what})`); }
   if (s === 'agi') out.push(`${pct(f.dodge)} d'esquive face aux erreurs et aux assauts`);
   if (s === 'int') out.push(`+${pct(f.xp)} d'XP sur tout ce que tu gagnes`);
   if (s === 'spi') out.push(`+${f.regen} PV à chaque bonne réponse en combat`);
@@ -519,7 +524,7 @@ const heroGearHTML = (c, k) => `<div class="panel">${dollHTML(c, 'hero')}</div>
 function statsPanelHTML(c) {
   const f = statFx(c), main = mainStat(c);
   return `<div class="stiles">${['sta', main, ...['str', 'agi', 'int', 'spi', 'res'].filter(s => s !== main)].map(s => { const fx = statEffects(c, s, f), none = fx[0].startsWith('Aucun') || (s === 'res' && !f.res), [ic_, col] = STAT_ICO[s];
-    return `<button class="stile ${s === main ? 'main' : ''} ${none ? 'none' : ''}" data-stat="${s}"><span class="sth">${icon(ic_, { frame: false, size: 22, color: col })}<b>${f.s[s] || 0}</b></span><span class="stn">${D.classes.stats[s]}${s === main ? ' ★' : ''}</span><span class="small muted">${s === 'res' ? (f.res ? `−${f.res} % de critiques subis` : 'champs de bataille') : s === main && s !== 'int' ? `${pct(f.crit)} de critiques` : { sta: `${f.hp} PV`, agi: `${pct(f.dodge)} d'esquive`, int: `+${pct(f.xp)} d'XP${main === 'int' ? ` · ${pct(f.crit)} de critiques` : ''}`, spi: `+${f.regen} PV par réponse`, str: 'sans effet pour toi' }[s]}</span></button>`; }).join('')}</div><p class="small muted center">★ : ta caractéristique principale. Touche une carte pour savoir ce qu'elle fait.</p>`;
+    return `<button class="stile ${s === main ? 'main' : ''} ${none ? 'none' : ''}" data-stat="${s}"><span class="sth">${icon(ic_, { frame: false, size: 22, color: col })}<b>${f.s[s] || 0}</b></span><span class="stn">${D.classes.stats[s]}${s === main ? ' ★' : ''}</span><span class="small muted">${s === 'res' ? (f.res ? `−${f.res} % de critiques subis` : 'champs de bataille') : s === main && s !== 'int' ? `${pct(f.crit)} de critiques` : { sta: `${f.hp} PV`, agi: `${pct(f.dodge)} d'esquive`, int: `+${pct(f.xp)} d'XP${main === 'int' ? ` · ${pct(f.crit)} de critiques` : ''}`, spi: `+${f.regen} PV par réponse`, str: 'sans effet pour toi' }[s]}</span></button>`; }).join('')}</div>${(M => M.name ? `<div class="mast" style="--cc:${clsOf(c).color}"><span class="small muted">Ta maîtrise, portée par ${esc(D.classes.stats[main])}</span><b>${esc(M.name)} : ${masteryTxt(M)}</b><span class="small">${esc(M.what[0].toUpperCase() + M.what.slice(1))}.</span></div>` : '')(mastery(c))}<p class="small muted center">★ : ta caractéristique principale. Touche une carte pour savoir ce qu'elle fait.</p>`;
 }
 const raceTips = c => { const tips = []; D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); })); return tips; };
 function carnetHTML(c) {
@@ -616,6 +621,7 @@ function fxDiff(c, k) {
   add(b.hp - a.hp, `${sgn(b.hp - a.hp)}${Math.abs(b.hp - a.hp)} PV`);
   add(b.crit - a.crit, `${sgn(b.crit - a.crit)}${pct(Math.abs(b.crit - a.crit))} critique`);
   add(b.dodge - a.dodge, `${sgn(b.dodge - a.dodge)}${pct(Math.abs(b.dodge - a.dodge))} esquive`);
+  if (c.cls !== 'rogue' && Math.abs(b.mv - a.mv) >= .0005) { const M = mastery(c), up = b.mv > a.mv; add(b.mv - a.mv, `${esc(M.name)} ${masteryTxt(M, Math.abs(b.mv - a.mv), up ? '+' : '−').split(' %')[0]} %`); }
   add(b.xp - a.xp, `${sgn(b.xp - a.xp)}${pct(Math.abs(b.xp - a.xp))} XP`);
   add(b.regen - a.regen, `${sgn(b.regen - a.regen)}${Math.abs(b.regen - a.regen)} PV par bonne réponse`);
   add(b.res - a.res, `${sgn(b.res - a.res)}${Math.abs(b.res - a.res)} Résilience (JcJ)`);
@@ -633,7 +639,7 @@ function forgeSparks() {
 }
 const CR_OWN = ['cw', 'cs', 'cc'];
 function bagJunk(c, k) {
-  if (itemWorn(c, k) || CR_OWN.includes(k)) return false;   // l'arme, la chemise et la cape du métier ne se vendent pas
+  if (itemWorn(c, k) || CR_OWN.includes(k) || item(k).set) return false;   // une pièce de set de raid peut servir plus tard   // l'arme, la chemise et la cape du métier ne se vendent pas
   const sl = item(k).slot;
   if (worth(c, 'hero', k) > worth(c, 'hero', c.eq[sl])) return false;
   // une recrue compte si l'objet améliore ce qu'elle porte déjà (ses emplacements vides se gèrent à la Caserne)
@@ -653,6 +659,20 @@ function provisions(c) {
   const cm = c.craft && D.crafts?.crafts[c.craft.id];
   if (cm) { cm.rec.forEach(x => x.bag && !L.some(y => y.id === x.bag) && L.push({ id: x.bag, name: x.name, ic: x.icon, col: x.col, desc: x.eff + '.' })); cm.mat.forEach(([n, i, col], j) => L.push({ id: 'cr' + (j + 1), name: n, ic: i, col, desc: `Matériau de ton métier (${cm.nm.toLowerCase()}). Il se gagne en apprenant : quêtes, révisions, élites, boss.` })); }
   return L.filter(x => c.bag[x.id] > 0);
+}
+// Le sac déborde : le marchand propose de vendre, au plus tous les trois jours, au retour sur la carte. Rien ne part sans un oui.
+let bagAsking = false;
+async function bagOffer(c) {
+  const now = Math.floor(Date.now() / 864e5); if (bagAsking || (c.bagAsk && now - c.bagAsk < 3)) return;
+  const ks = [...new Set(c.inv)].filter(k => item(k) && bagJunk(c, k)); if (ks.length < 20) return;
+  bagAsking = true; await new Promise(r => setTimeout(r, 900));
+  try {
+    if (me() !== c || tab !== 'map' || document.querySelector('.modal-bg,.clash,.cro,.coach') || document.body.classList.contains('in-run')) return;
+    c.bagAsk = now; saveLocal(); const tot = ks.reduce((a, k) => a + sellPrice(c, k), 0);
+    const i = await modal(`<div class="center">${icon('bag', { size: 64 })}</div><h2 class="center">Ton sac déborde</h2><p class="center">Le marchand te fait signe : <b>${ks.length} objets</b> ne servent plus, ni à toi ni à tes recrues. Il t'en donne ${money(tot)}.</p><div class="row wrap" style="justify-content:center;gap:6px">${[...ks].sort(byQ).slice(0, 8).map(k => gearIc(k, 34)).join('')}</div>${c.craft?.id === 'ench' && craftTier(c) >= 1 ? '<p class="small muted center">Enchanteur, tu peux aussi les briser à l\'atelier.</p>' : ''}`, [{ t: 'Voir la liste', c: 'ghost' }, { t: 'Tout vendre' }, { t: 'Plus tard', c: 'ghost' }]);
+    if (i === 0) { tab = 'bag'; bagTab = 'junk'; hub(); scrollTo(0, 0); }
+    if (i === 1) { let got = 0; ks.forEach(k => { got += sellItem(c, k) || 0; }); c.fresh = (c.fresh || []).filter(k => c.inv.includes(k)); sfx('coin'); saveLocal(); toast(`Vendu : ${money(got)}.`); hub(); }
+  } finally { bagAsking = false; }
 }
 function bagView(c) {
   const inv = [...new Set(c.inv)].filter(k => item(k));
@@ -1074,7 +1094,7 @@ function featureHTML(c, b) {
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
-    return `<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots du jour', 'Dix mots, d\'abord ceux que tu rates', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+    return `<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots du jour', 'Dix mots, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
       ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
   }
   if (f === 'trophies') {
@@ -1120,6 +1140,7 @@ function lexView() {
 }
 // Mots du jour (Bibliothèque niv. 2) : dix mots des unités ouvertes, d'abord ceux qu'on trouve dans les questions ratées
 function wordsOfDay(c) {
+  if (c.mem && Object.keys(c.mem).length >= 12) return memItems(c, 10, true);   // la Stèle choisit : d'abord les mots qui s'effacent
   const words = []; D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => { if (!words.some(w => w[0] === km)) words.push([km, fr]); }); });
   if (words.length < 4) return [];
   const blob = []; D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.${i}`]) blob.push(JSON.stringify(it)); }); (q.exam || []).forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.x${i}`]) blob.push(JSON.stringify(it)); }); }));
@@ -2045,7 +2066,9 @@ function runSession(cfg) {
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
   consumeCraft(c, cfg.did);   // et l'élixir ou l'huile du métier
   c._healed = 0; c._rev = [];   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
-  const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
+  const TL = talentFx(c), dungeonRun = cfg.hp0 != null, MA = combat ? mastery(c) : { v: 0 };
+  if (MA.fx === 'dmgIn') TL.dmgIn += MA.v; if (MA.fx === 'grace') { TL.potion += MA.v; TL.grace = MA.v; }   // maîtrise : second effet de la caractéristique principale
+  const DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
     // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
     atk: (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0,
@@ -2631,6 +2654,7 @@ function runSession(cfg) {
     let crit = false;
     const dt = (Date.now() - R.qt) / 1000, firstTry = !R.requeued.has(it.key) && !info.skipped, wasMissed = R.missed.has(it.key);
     const isWrite = ['t', 'd', 'o', 'w'].includes(it.t), isListen = ['l', 'dlg', 'cv'].includes(it.t) || (it.t === 'd');
+    if (firstTry) { const m = memTouch(c, it, ok); if (m) R[m > 0 ? 'memUp' : 'memDown'] = (R[m > 0 ? 'memUp' : 'memDown'] || 0) + 1; }
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
@@ -2639,7 +2663,7 @@ function runSession(cfg) {
       if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
-      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) + R.rgn) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
+      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
       if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
       if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
       if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; setTimeout(() => floatText('🛡️ Bouclier du croisé'), 300); }
@@ -2682,7 +2706,6 @@ function runSession(cfg) {
         } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back - (mid === 'adrenaline' ? 1 : 0));
         if (mid === 'crystal' && R.cry > 0) R.cry--;
         if (mid === 'adds' && R.bossHP > 0) { const f = R.bossHP / R.bossMax, n = M.at.filter(a => f <= a).length; if (n > (R.addsN || 0)) { R.addsN = n; R.adds = M.n; setTimeout(() => floatText(`⚔️ ${M.say || 'Des renforts arrivent !'}`), 420); } }
-        if (crit && TL.critHeal && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * TL.critHeal)); R.hp += g; setTimeout(() => floatText(`🦀 Pince-moi ! +${g} PV`), 350); }
         if (R.countered) { R.countered = false; sigCounter(); }
         if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText(`🔮 ${M.say || 'Doan s\'enferme dans une bulle !'}`), 400); }
         if (mid === 'nova' && M.join && !R.joined && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.joined = true; R.bossHP += M.join; R.bossMax += M.join; setTimeout(() => floatText(`🪓 Ruuzlu rejoint son chef ! +${M.join}`), 400); }
@@ -2695,6 +2718,8 @@ function runSession(cfg) {
           // coups en plus des talents, chacun avec son nom à l'écran
           const bonus = [];
           if (TL.double && Math.random() < TL.double) bonus.push(['🌪️ ' + talentName('double'), 1]);
+          if (MA.fx === 'echo' && Math.random() < MA.v) bonus.push(['⚡ ' + MA.name, 1]);
+          if (crit && MA.fx === 'critBig' && Math.random() < MA.v) bonus.push(['🔥 ' + MA.name, 1]);
           if (TL.burp && Math.random() < TL.burp) { bonus.push(['🔥 Rot de feu !', 1]); sfx('burp', .22); R.burped = true; }   // Chili haleine-de-dragon
           if (TL.dot && R.tOk % TL.dot === 0) bonus.push(['💀 ' + talentName('dot'), 1]);
           if (R.storm) { R.storm = false; bonus.push(['⚡ Frappe-tempête', 1]); }
@@ -2709,6 +2734,7 @@ function runSession(cfg) {
           if (crit) {
             if (TL.critRage) R.rage = Math.min(100, R.rage + TL.critRage);
             if (TL.critHeal && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.critHeal); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
+            if (MA.fx === 'siphon' && R.hp < R.hpMax) { const g = Math.round(R.hpMax * MA.v * healK()); R.hp = Math.min(R.hpMax, R.hp + g); if (g) setTimeout(() => floatText(`💜 ${MA.name} +${g} PV`, 'heal'), 480); }
             if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; setTimeout(() => floatText('🧪 Empoisonné'), 300); }
           }
           if (TL.comboRage && R.combo % 3 === 0) R.rage = Math.min(100, R.rage + TL.comboRage);
@@ -2836,7 +2862,7 @@ function runSession(cfg) {
     const st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
     saveLocal();
     document.body.classList.remove('in-run');
-    cfg.onEnd({ win, hp: R.hp, stars: st, pct, combo: R.bestCombo, bonusCopper: R.bonusCopper, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length, write: cfg.items.filter(x => ['t', 'd', 'o', 'w'].includes(x.t)).length, gram: cfg.items.filter(x => x.t === 'gram' || x.key?.includes('.g-')).length, errs: R.errs || 0 });
+    cfg.onEnd({ win, hp: R.hp, stars: st, pct, combo: R.bestCombo, memUp: R.memUp, memDown: R.memDown, bonusCopper: R.bonusCopper, hasDlg: cfg.items.some(x => x.t === 'dlg'), listen: cfg.items.filter(x => ['l', 'd'].includes(x.t)).length, write: cfg.items.filter(x => ['t', 'd', 'o', 'w'].includes(x.t)).length, gram: cfg.items.filter(x => x.t === 'gram' || x.key?.includes('.g-')).length, errs: R.errs || 0 });
   }
   function leave() { stopAll(); R.dead = true; $$('.foot').forEach(f => f.remove()); document.body.classList.remove('in-run'); saveLocal(); if (cfg.onQuit) return cfg.onQuit(); tab = 'map'; hub(); }
 
@@ -3493,7 +3519,7 @@ async function finishQuest(u, q, res) {
   xp = Math.round(xp * classBonus(c, res, 'quest'));
   const mxp = Math.round(xp * mountXp(c)); xp += mxp;   // Voyageur : la monture
   const copper = Math.round((old ? 10 : 40 * res.stars * (u.raid ? 26 : D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
-  c.stars[key] = Math.max(old, res.stars); mission(c, 'quest');
+  c.stars[key] = Math.max(old, res.stars); mission(c, 'quest'); memSync(c);
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
   if (loot.length) (c.qgear = c.qgear || {})[key] = 1;
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
@@ -3565,6 +3591,16 @@ async function finishScript(chId, lessonIds, res, isTest) {
   await revealLetters(c, fresh);
   await grantTutorial(c, chId);
   chapterView(chId);
+}
+// Séance de la Stèle : les mots réussis tiennent plus longtemps
+async function finishMem(res) {
+  const c = me(), up = res.memUp || 0, down = res.memDown || 0, s = n => n > 1 ? 's' : ''; mission(c, 'review');
+  const mats = up ? giveMats(c, { scroll: 1 }) : {}, T = memTier(c);
+  const msg = [up && `<b>${up}</b> mot${s(up)} tien${up > 1 ? 'nent' : 't'} plus longtemps.`, down && `<b>${down}</b> revien${down > 1 ? 'nent' : 't'} demain.`, !up && !down && 'Aucun mot ne s\'effaçait : bon entraînement.'].filter(Boolean).join(' ');
+  const day = new Date().toDateString(), tk = res.stars >= 3 && c.pvp.revDay !== day ? giveTokens(c, 1, false) : 0; if (tk) c.pvp.revDay = day;   // le jeton du jour, comme la révision
+  if (await results({ title: 'La Stèle', stars: res.stars, xp: Math.round((4 + up) * res.stars * classBonus(c, res, 'review')), copper: 12 * res.stars + 4 * up, tk, msg: msg + tokMsg(tk, mats) + craftMats(c, up >= 5 ? 1 : 0, !!c.a2?.mode) }) === 'bg') return toBG();
+  if (T) { sfx('epic'); await modal(`<div class="center">${icon('sp_glyph', { size: 76, color: '#ffdc6e', bg: '#1c1712' })}</div><h2 class="center">${esc(T[1])}</h2><p class="center"><b>${T[0]} mots solides.</b><br>+2 % d'XP et de pièces, pour toujours.</p><p class="small center">Nouveau titre : « ${esc(T[1])} » (onglet Héros).</p>`, [{ t: 'Magnifique' }]); }
+  memView();
 }
 async function finishReview(res) {
   // une révision parfaite (3 étoiles) donne un jeton, une fois par jour
@@ -3660,7 +3696,7 @@ function a2View() {
   themeOff(); setA2Run(false);
   const c = me(); if (!c.a2?.mode) return a2Choice();
   goPart('a2');
-  a2Seal(c); saveLocal();
+  a2Seal(c); memSync(c); saveLocal();
   const M = A2_MODES.find(m => m.id === c.a2.mode), cur = a2Cur(c), cap = a2Cap(c), lv = levelOf(c.xp).level;
   const seal = id => { let r = c.a2.seal?.[id]; if (r == null) return ''; if (r === 1 && !c.a2.tr?.[id]) r = 2; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
   tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
@@ -3668,14 +3704,14 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
-    ${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    ${memBarHTML(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice();
-  wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c);
+  $('[data-mem]')?.addEventListener('click', () => memView()); wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }

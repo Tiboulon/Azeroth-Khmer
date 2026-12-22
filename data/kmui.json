@@ -378,7 +378,59 @@
   "Assez bien": "ល្អបង្គួរ",
   "Fragment de légende :": "បំណែកនៃរឿងព្រេង៖",
   "Reprendre le combat": "ប្រយុទ្ធបន្ត",
-  "parchemins": "ក្រដាស"
+  "parchemins": "ក្រដាស",
+  "La Stèle": "សិលាចារឹក",
+  "Voir ma pierre": "មើលសិលារបស់ខ្ញុំ",
+  "Tous tes mots tiennent": "ចាំពាក្យទាំងអស់",
+  "Ce que tu apprends s'y grave. Ce que tu oublies s'efface.": "ពាក្យដែលរៀន ឆ្លាក់លើថ្ម។ ពាក្យដែលភ្លេច រលុបបាត់។",
+  "Tout tient. S'entraîner quand même": "ចាំទាំងអស់ហើយ។ ហាត់ទៀត",
+  "Touche un mot pour l'entendre.": "ចុចលើពាក្យ ដើម្បីស្ដាប់។",
+  "La pierre est encore vierge. Termine une quête : ses mots viendront s'y graver.": "សិលានៅទទេ។ ធ្វើបេសកកម្មមួយសិន។",
+  "mot solide": "ពាក្យចាំច្បាស់",
+  "mots solides": "ពាក្យចាំច្បាស់",
+  "Medivh a dressé une pierre à ton nom. Chaque mot appris s'y grave, puis revient juste avant que tu l'oublies.": "Medivh ដាក់សិលាមួយឲ្យអ្នក។ ពាក្យដែលរៀនហើយ នឹងត្រឡប់មកវិញ មុនពេលអ្នកភ្លេច។",
+  "Une séance courte, douze mots au plus": "ហាត់ខ្លី យ៉ាងច្រើនដប់ពីរពាក្យ",
+  "Des titres, et un peu plus d'XP et de pièces, quand ta mémoire tient": "បានឋានៈ និង XP និងលុយបន្ថែម ពេលអ្នកចាំបានយូរ",
+  "Un mot appris revient après 1 jour, puis 3 jours, 1 semaine, 3 semaines et 2 mois. Ensuite, il est gravé.": "ពាក្យត្រឡប់មកវិញ ក្រោយ ១ ថ្ងៃ ៣ ថ្ងៃ ១ អាទិត្យ ៣ អាទិត្យ និង ២ ខែ។ ក្រោយមក ពាក្យនោះឆ្លាក់ជាប់ហើយ។",
+  "Réussi : il tient plus longtemps. Raté : il revient demain, un peu effacé.": "ត្រូវ៖ ចាំបានយូរជាងមុន។ ខុស៖ ត្រឡប់មកវិញថ្ងៃស្អែក។",
+  "Plus un mot est solide, plus l'exercice est exigeant : écouter, lire, retrouver, puis écrire.": "ពាក្យកាន់តែចាំច្បាស់ លំហាត់កាន់តែពិបាក៖ ស្ដាប់ អាន រក រួចសរសេរ។",
+  "Un mot retrouvé dans une quête ou un combat compte aussi.": "ពាក្យក្នុងបេសកកម្ម ឬក្នុងការប្រយុទ្ធ ក៏រាប់ដែរ។",
+  "Chaque palier donne un titre, et +2 % d'XP et de pièces pour toujours.": "ជំហាននីមួយៗឲ្យឋានៈមួយ និង XP និងលុយ +២ % រហូត។",
+  "à peine tracé": "ស្រាលណាស់",
+  "tracé": "ស្រាល",
+  "creusé": "ឆ្លាក់បន្តិច",
+  "solide": "ច្បាស់",
+  "profond": "ជ្រៅ",
+  "gravé": "ឆ្លាក់ជាប់",
+  "Aucun mot ne s'effaçait : bon entraînement.": "គ្មានពាក្យរលុបទេ។ ហាត់បានល្អ!",
+  "Magnifique": "ស្អាតណាស់",
+  "+2 % d'XP et de pièces, pour toujours.": "XP និងលុយ +២ % រហូត។",
+  "Mémoire vive": "ចាំរហ័ស",
+  "Gardien des mots": "អ្នកយាមពាក្យ",
+  "Mémoire de pierre": "ការចងចាំដូចថ្ម",
+  "Graveur d'Angkor": "អ្នកឆ្លាក់អង្គរ",
+  "Archiviste des Titans": "អ្នករក្សាឯកសារ Titan",
+  "Ton sac déborde": "កាបូបពេញហើយ",
+  "Le marchand te fait signe :": "អ្នកលក់ហៅអ្នក៖",
+  "Voir la liste": "មើលបញ្ជី",
+  "Tout vendre": "លក់ទាំងអស់",
+  "Enchanteur, tu peux aussi les briser à l'atelier.": "អ្នកក៏អាចបំបែកវានៅរោងជាងបានដែរ។",
+  "Armure de guerre": "អាវក្រោះសង្គ្រាម",
+  "Lumière guide": "ពន្លឺនាំផ្លូវ",
+  "Embrasement": "ភ្លើងឆេះ",
+  "Grâce": "ពរជ័យ",
+  "Écho des éléments": "សំឡេងធាតុ",
+  "Siphon de vie": "ស្រូបជីវិត",
+  "Vif-argent": "លឿនដូចបារត",
+  "Les coups des boss te font moins mal.": "មេសត្រូវវាយអ្នក ឈឺតិចជាងមុន។",
+  "Chaque bonne réponse en combat te soigne un peu.": "ចម្លើយត្រូវម្ដង ព្យាបាលអ្នកបន្តិច។",
+  "Un coup critique a une chance de porter 3 coups au lieu de 2.": "វាយខ្លាំងម្ដង ពេលខ្លះស្មើបីដង។",
+  "Tes potions et ton Esprit te rendent plus de vie.": "ថ្នាំ និងវិញ្ញាណ ព្យាបាលបានច្រើនជាងមុន។",
+  "Une bonne réponse peut frapper deux fois.": "ចម្លើយត្រូវម្ដង អាចវាយពីរដង។",
+  "Chaque coup critique te rend de la vie.": "វាយខ្លាំងម្ដងៗ ឲ្យជីវិតវិញ។",
+  "Tu esquives plus souvent les coups.": "អ្នកគេចបានញឹកញាប់ជាងមុន។",
+  "la Carte": "ផែនទី",
+  "Une séance courte : douze mots au plus.": "ហាត់ខ្លី យ៉ាងច្រើនដប់ពីរពាក្យ។"
  },
  "rx": [
   [
@@ -952,6 +1004,122 @@
   [
    "^\\+(\\d+) PV \\(Esprit\\) ×(\\d+)$",
    "+$1 PV (ស្មារតី) ×$2"
+  ],
+  [
+   "^(\\d+) mots? à raviver$",
+   "ត្រូវរំលឹក #1 ពាក្យ"
+  ],
+  [
+   "^(\\d+) à raviver$",
+   "រំលឹក #1"
+  ],
+  [
+   "^Raviver (\\d+) mots?$",
+   "រំលឹក #1 ពាក្យ"
+  ],
+  [
+   "^(\\d+) erreurs? à revoir$",
+   "កំហុស #1 ត្រូវមើលឡើងវិញ"
+  ],
+  [
+   "^Revoir mes erreurs · (\\d+)$",
+   "មើលកំហុសឡើងវិញ · #1"
+  ],
+  [
+   "^mots? solides? sur (\\d+)$",
+   "ពាក្យចាំច្បាស់ ក្នុងចំណោម #1"
+  ],
+  [
+   "^· palier à (\\d+) : « (.+) »$",
+   "· គោលដៅ #1៖ « @2 »"
+  ],
+  [
+   "^palier à (\\d+) : « (.+) »$",
+   "គោលដៅ #1៖ « @2 »"
+  ],
+  [
+   "^(.+) · à raviver$",
+   "@1 · ត្រូវរំលឹក"
+  ],
+  [
+   "^(.+) · revient demain$",
+   "@1 · ត្រឡប់មកវិញថ្ងៃស្អែក"
+  ],
+  [
+   "^(.+) · revient dans (\\d+) jours$",
+   "@1 · ត្រឡប់មកវិញក្នុង #2 ថ្ងៃ"
+  ],
+  [
+   "^(.+) · revient dans (\\d+) semaines$",
+   "@1 · ត្រឡប់មកវិញក្នុង #2 អាទិត្យ"
+  ],
+  [
+   "^(.+) · revient dans (\\d+) mois$",
+   "@1 · ត្រឡប់មកវិញក្នុង #2 ខែ"
+  ],
+  [
+   "^mots? tien(?:t|nent) plus longtemps\\.$",
+   "ពាក្យ ចាំបានយូរជាងមុន។"
+  ],
+  [
+   "^revien(?:t|nent) demain\\.$",
+   "ពាក្យ ត្រឡប់មកវិញថ្ងៃស្អែក។"
+  ],
+  [
+   "^(\\d+) mots solides\\.$",
+   "ចាំច្បាស់ #1 ពាក្យ។"
+  ],
+  [
+   "^Nouveau titre : « (.+) » \\(onglet Héros\\)\\.$",
+   "ឋានៈថ្មី៖ « @1 »"
+  ],
+  [
+   "^(\\d+) objets$",
+   "របស់ #1"
+  ],
+  [
+   "^ne servent plus, ni à toi ni à tes recrues\\. Il t'en donne$",
+   "មិនប្រើទៀតទេ។ គាត់ឲ្យ"
+  ],
+  [
+   "^Vendu :$",
+   "លក់បាន៖"
+  ],
+  [
+   "^Ta maîtrise, portée par (.+)$",
+   "ជំនាញរបស់អ្នក តាម @1"
+  ],
+  [
+   "^(.+) : −(.+) % de dégâts subis$",
+   "@1៖ ឈឺតិចជាង $2 %"
+  ],
+  [
+   "^(.+) : \\+(.+) % de PV par bonne réponse$",
+   "@1៖ +$2 % ជីវិត ក្នុងចម្លើយត្រូវម្ដង"
+  ],
+  [
+   "^(.+) : (.+) % de critiques embrasés$",
+   "@1៖ $2 %"
+  ],
+  [
+   "^(.+) : \\+(.+) % de soins reçus$",
+   "@1៖ ព្យាបាល +$2 %"
+  ],
+  [
+   "^(.+) : (.+) % de chances de frapper deux fois$",
+   "@1៖ $2 % វាយពីរដង"
+  ],
+  [
+   "^(.+) : \\+(.+) % de PV par critique$",
+   "@1៖ +$2 % ជីវិត ពេលវាយខ្លាំង"
+  ],
+  [
+   "^(.+) : \\+(.+) % d'esquive$",
+   "@1៖ គេច +$2 %"
+  ],
+  [
+   "^Tu le retrouveras ici : (.+)\\.$",
+   "អ្នកអាចរកឃើញនៅ៖ @1"
   ]
  ]
 }

@@ -60,5 +60,14 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True))
     if name.endswith(('changelog.json', 'translit.json', 'repeat.json', 'kmui.json')):
         continue
     walk(json.load(open(f, encoding='utf-8')), name)
+# clés des mots de la Stèle (js/mem.js, memKey) : 4 signes, sans doublon
+seen = {}
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json'))):
+    for w in json.load(open(f, encoding='utf-8'))['lexicon']:
+        n, h = re.sub(r'[\s\u200b]', '', w[0]), 2166136261
+        for ch in n:
+            h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
+        if seen.setdefault(h % 1679616, n) != n:
+            bad.append(f"Stèle : « {n} » et « {seen[h % 1679616]} » ont la même clé (memKey dans js/mem.js)")
 print('\n'.join(bad) if bad else 'Données : rien à signaler.')
 sys.exit(1 if bad else 0)

@@ -56,3 +56,7 @@ tools/check_data.py         contrôle les données avant une mise en ligne (clas
 ## Droits
 
 Seuls les noms de lieux, de personnages et de boss viennent de World of Warcraft (© Blizzard Entertainment). Textes, icônes et visuels sont originaux. Polices sous licence SIL OFL (Kantumruy Pro, Battambang, Marcellus SC). Icônes : [game-icons.net](https://game-icons.net) (Lorc, Delapouite et contributeurs), licence CC BY 3.0. Le référentiel suit la progression d'Édito A1 et A2 (Didier) sans en reproduire le contenu.
+
+## Relecture du khmer
+
+`relecture.html` : page à part, pour un relecteur khmérophone (lots courts, écoute, correction, envoi). Ses textes viennent de `python3 tools/relecture.py`, à relancer après tout changement de khmer. Les corrections arrivent sous la forme AVANT / APRÈS : chercher l'ancien texte dans `data/`.

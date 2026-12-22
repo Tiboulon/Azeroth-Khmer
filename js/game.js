@@ -331,12 +331,25 @@ export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.s
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
 // Au-delà du plafond, la caractéristique compte encore un peu (12 % de l'excédent) ; les critiques du métier (runes, élixirs, spécialité) s'ajoutent toujours en entier.
 export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f) => n + (f.crit || 0), 0), raw = STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit - cr, m = STAT_FX.critMax; return (raw <= m ? raw : m + (raw - m) * .12) + cr; }
-export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi) + talentFx(c).dodge; }
+// Maîtrise : le second effet de la caractéristique principale, propre à chaque classe. Il monte toujours, de moins en moins vite :
+// au niveau 60, chaque point d'équipement compte donc encore. v : 0,2 à 100 points, 0,5 à 400.
+export const MASTERY = {
+  warrior: { name: 'Armure de guerre', fx: 'dmgIn', k: .2, unit: ' % de dégâts subis', sign: '−', what: 'les coups des boss te font moins mal' },
+  paladin: { name: 'Lumière guide', fx: 'okHeal', k: .035, unit: ' % de PV par bonne réponse', sign: '+', what: 'chaque bonne réponse en combat te soigne un peu' },
+  mage: { name: 'Embrasement', fx: 'critBig', k: .4, unit: ' % de critiques embrasés', sign: '', what: 'un coup critique a une chance de porter 3 coups au lieu de 2' },
+  priest: { name: 'Grâce', fx: 'grace', k: .8, unit: ' % de soins reçus', sign: '+', what: 'tes potions et ton Esprit te rendent plus de vie' },
+  shaman: { name: 'Écho des éléments', fx: 'echo', k: .12, unit: ' % de chances de frapper deux fois', sign: '', what: 'une bonne réponse peut frapper deux fois' },
+  warlock: { name: 'Siphon de vie', fx: 'siphon', k: .12, unit: ' % de PV par critique', sign: '+', what: 'chaque coup critique te rend de la vie' },
+  rogue: { name: 'Vif-argent', fx: 'dodge', k: .12, unit: ' % d\'esquive', sign: '+', what: 'tu esquives plus souvent les coups' }
+};
+export function mastery(c) { const M = MASTERY[c.cls], m = stats(c)[mainStat(c)]; return M && !globalThis.__noMastery ? { ...M, v: M.k * m / (m + 400) } : { v: 0 }; }
+export const masteryTxt = (M, v = M.v, sign = M.sign) => `${sign}${(Math.round(v * 1000) / 10).toString().replace('.', ',')}${M.unit}`;
+export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi) + talentFx(c).dodge + (c.cls === 'rogue' ? mastery(c).v : 0); }
 export function regenPV(c) { return Math.round(STAT_FX.regen(stats(c).spi) * (1 + talentFx(c).regen)); }
 // Ce que vaut l'équipement porté, en effets (pour le Héros et les comparaisons du Sac)
 export function statFx(c) {
   const s = stats(c);
-  return { hp: maxHP(c), crit: critChance(c), dodge: dodgeChance(c), xp: intBonus(c), regen: regenPV(c), res: s.res || 0, s };
+  return { hp: maxHP(c), crit: critChance(c), dodge: dodgeChance(c), xp: intBonus(c), regen: regenPV(c), res: s.res || 0, mv: mastery(c).v, s };
 }
 // Les mêmes effets si l'on portait l'objet k à la place de celui de son emplacement
 export function statFxWith(c, k) {
@@ -403,7 +416,7 @@ export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) &&
 const isPureKm = s => typeof s === 'string' && isKm(s) && !/[A-Za-zÀ-ÿ_0-9+\-−×÷=\u17e0-\u17e9]/.test(s);
 // ce qu'on entend : seulement les lettres khmères (espaces et ponctuation ne s'entendent pas)
 const soundKey = s => normKm(s).replace(/[^\u1780-\u17d3\u17d7]/g, '');
-function nearest(pool, ref, n) {
+export function nearest(pool, ref, n) {
   const seen = new Set([soundKey(ref)]), uniq = [];
   pool.forEach(w => { const k = soundKey(w); if (k && !seen.has(k)) { seen.add(k); uniq.push(w); } });
   const L = normKm(ref).length;
@@ -496,6 +509,7 @@ export function titleOptions(c) {
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
+  [', Mémoire vive', ', Gardien des mots', ', Mémoire de pierre', ', Graveur d\'Angkor', ', Archiviste des Titans'].slice(0, c.memT || 0).forEach(x => o.push(x));   // la Stèle (js/mem.js)
   (c.prof?.titles || []).forEach(x => o.push(x));   // métiers : journal de pêche, livre de cuisine, concours
   if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { if ((c.prof?.[k]?.sk || 0) >= 150) o.push(x.title); });   // trois donjons traversés sans mourir
   return o;
@@ -532,7 +546,7 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
 export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .25 : .2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
+export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c)) * (1 + .02 * (c.memT || 0));                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
 // Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
@@ -785,6 +799,7 @@ export function talentFx(c) {
   setBonuses(c).forEach(([b]) => b.fx && add(b.fx));   // sets de raid
   herFx(c).forEach(add);                                // arbre d'Héritage
   craftFx(c).forEach(add);                              // métier principal
+  if (c.memT) add({ xp: .02 * c.memT });                 // paliers de la Stèle
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;
 }

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Prépare la relecture du khmer (relecture.html) :  python tools/relecture.py
+Écrit data/relecture.json : des lots de 15 cartes au plus, du plus important au moins important.
+Une carte = un texte khmer entier (phrase, dialogue ou document), avec le sens voulu en français quand il existe.
+La page renvoie des corrections « avant → après » : on les cherche telles quelles dans data/."""
+import glob, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+J = lambda p: json.load(open(os.path.join(ROOT, 'data', p), encoding='utf-8'))
+KM = re.compile('[ក-ឳ]')
+seen, groups = set(), []
+
+
+def group(key, km, fr, cards, size=15):
+    L = []
+    for t, f, c in cards:
+        t = t.strip()
+        if KM.search(t) and t not in seen:
+            seen.add(t)
+            L.append([t, f or '', c or ''])
+    for i in range(0, len(L), size):
+        groups.append({'g': key, 'km': km, 'fr': fr, 'n': i // size + 1, 'of': -(-len(L) // size), 'c': L[i:i + size]})
+
+
+val = lambda v: v if isinstance(v, str) else (v.get('A') if isinstance(v, dict) else '') or ''
+doc = lambda d: '\n'.join([x for x in [val(d.get('title', ''))] if KM.search(x)] + [val(l) for l in d.get('lines', [])])
+def dialog(c):
+    return '\n'.join(f"– {l['km']}" for l in c['lines']) if c.get('lines') and isinstance(c['lines'][0], dict) else c.get('say', '')
+
+
+
+def qs(L, ctx=''):  # questions et réponses khmères (Hardcore)
+    for q in L or []:
+        k = q.get('km') or {}
+        if k.get('q'):
+            yield f"{k['q']}\n→ {k.get('a') or (k.get('opts') or [''])[0]}", f"{q.get('q', '')} → {q.get('a') or (q.get('opts') or [''])[0]}", ctx
+
+
+def exam(name, label):
+    E = J(name)
+    for s in (E.get('sujets') or {}).values():
+        for c in s.get('co', []) if isinstance(s.get('co'), list) else []:
+            yield dialog(c), c.get('title', ''), label
+            yield from qs(c.get('qs'), label)
+        for c in s.get('ce', []) if isinstance(s.get('ce'), list) else []:
+            yield doc(c.get('doc', {})), val(c.get('doc', {}).get('label', '')), label
+            yield from qs(c.get('qs'), label)
+        for m in s.get('pe', []) if isinstance(s.get('pe'), list) else []:
+            if m.get('model'):
+                yield m['model'], m.get('title', ''), label
+
+
+def preps():
+    P = J('exam/preps.json')
+    for p in P if isinstance(P, list) else P['preps']:
+        c = p['co']
+        yield dialog(c), c.get('title', ''), f"Préparation {p['n']}"
+        yield from qs(c.get('qs'), f"Préparation {p['n']}")
+        yield doc(p['ce'].get('doc', {})), val(p['ce'].get('doc', {}).get('label', '')), f"Préparation {p['n']}"
+        yield from qs(p['ce'].get('qs'), f"Préparation {p['n']}")
+        yield p['msg'].get('model', ''), p['msg'].get('title', ''), f"Préparation {p['n']}"
+
+
+UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))]
+
+
+def talks():
+    for u in reversed(UNITS):
+        for q in u['quests']:
+            for k in ('co', 'ce'):
+                x = q.get(k)
+                if not x:
+                    continue
+                if k == 'co':
+                    yield dialog(x), x.get('title', ''), u['code']
+                if k == 'ce' and x.get('doc'):
+                    yield doc(x['doc']), val(x['doc'].get('label', '')), u['code']
+
+
+def docsA1():
+    D = J('docs/a1.json')
+    for u, L in D.items():
+        if u[0] == '_':
+            continue
+        for x in (L if isinstance(L, list) else L.values()):
+            for k in ('ce', 'co'):
+                d = x.get(k)
+                if d:
+                    yield (dialog(d), d.get('title', ''), u.upper()) if k == 'co' else (doc(d.get('doc', d)), val(d.get('doc', d).get('label', '')), u.upper())
+
+
+def crafts():
+    C = J('wow/crafts.json')
+    for w in C['words']:
+        yield w['km'], w['fr'], 'Alchimie'
+    for r in C['runes']:
+        yield r['km'], re.sub('<[^>]+>', '', r['to']), 'Enchantement'
+    for s in C['say']:
+        yield s['km'], s['fr'], 'Couture'
+    for n in C.get('noble', []):
+        yield n[0], n[1], 'Forge'
+    for km, fr in (('បើភ្លើងក្រហម កុំកាត់ខ្សែខៀវ កាត់ខ្សែលឿង។', 'Si la lumière est rouge, ne coupe pas le fil bleu, coupe le jaune.'),
+                   ('បើលេខម៉ាស៊ីនធំជាងប្រាំ កាត់ខ្សែក្រហម។', 'Si le numéro de la machine est plus grand que cinq, coupe le fil rouge.'),
+                   ('បើភ្លើងមិនមែនពណ៌បៃតងទេ កាត់ខ្សែខៀវ។', "Si la lumière n'est pas verte, coupe le fil bleu."),
+                   ('បង្វិលទៅលេខប្រាំពីរ។', "Tourne jusqu'au numéro sept."), ('ចុចប៊ូតុងបីដង។', 'Appuie trois fois sur le bouton.'),
+                   ('ដាក់នាឡិកាម៉ោងប្រាំបីកន្លះ។', "Mets l'horloge à huit heures et demie."),
+                   ('មុនកាត់ខ្សែ ត្រូវចុចប៊ូតុងសិន។', "Avant de couper le fil, il faut d'abord appuyer sur le bouton.")):
+        yield km, fr, 'Ingénierie'
+
+
+def sentences(u):
+    for q in u['quests']:
+        for it in [*q.get('items', []), *q.get('exam', [])]:
+            t = it.get('t')
+            if t == 'g':
+                yield it['q'].replace('___', it['a']), it.get('fr', ''), u['code']
+            elif t == 'dlg':
+                yield f"– {it['line']}\n– {it['a']}", it.get('fr', ''), u['code']
+            elif t == 'e':
+                yield it['fix'], it.get('ctx', '').strip('« »'), u['code']
+            elif t == 'o':
+                yield ''.join(it['words']), it.get('fr', ''), u['code']
+
+
+def hardcore():
+    K = J('kmui.json')
+    for a, b in K['ui'].items():
+        yield re.sub('<[^>]+>', '', b), a, 'Menus'
+    for a, b in K['rx']:
+        yield re.sub('<[^>]+>', '', b), re.sub(r'\\|\^|\$$|\(\?:|\)\?|\?:', '', a).replace('(d+)', '…').replace('(.+)', '…'), 'Menus'
+
+
+group('exam', 'ប្រឡង DELK', 'Examens', [*exam('exam/a2.json', 'DELK A2'), *exam('exam/a1.json', 'DELK A1'), *preps()])
+group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
+group('craft', 'មុខរបរ', 'Métiers', crafts())
+group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
+group('menu', 'ម៉ឺនុយ (Hardcore)', 'Menus du mode Hardcore', hardcore(), 20)
+out = os.path.join(ROOT, 'data/relecture.json')
+json.dump(groups, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+for k in dict.fromkeys(g['g'] for g in groups):
+    G = [g for g in groups if g['g'] == k]
+    print(f"{G[0]['fr']} : {sum(len(g['c']) for g in G)} cartes, {len(G)} lots")

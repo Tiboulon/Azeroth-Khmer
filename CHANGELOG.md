@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.94.0 — La Stèle
+*22 décembre 2026*
+
+- La Stèle, sur la Carte : chaque mot appris revient après 1 jour, puis 3 jours, 1 semaine, 3 semaines et 2 mois, juste avant l'oubli. Douze mots au plus par séance.
+- Plus un mot est solide, plus l'exercice est exigeant : écouter, lire, retrouver, puis écrire.
+- Cinq paliers, de 50 à 800 mots solides : un titre, et +2 % d'XP et de pièces à chaque fois.
+- Une maîtrise par classe, portée par ta caractéristique principale : Armure de guerre, Lumière guide, Embrasement, Grâce, Écho des éléments, Siphon de vie, Vif-argent. À voir dans Héros, volet Stats.
+- Le marchand te propose de vendre quand 20 objets ne servent plus, au plus tous les trois jours. Rien ne part sans ton accord, et les pièces d'ensemble de raid restent dans le sac.
+- Correction : les soins critiques comptaient deux fois.
+
 ## 0.93.2 — Le DELK
 *22 décembre 2026*
 

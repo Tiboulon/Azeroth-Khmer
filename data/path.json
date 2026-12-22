@@ -36,6 +36,24 @@
   "km": "ការនេសាទ"
  },
  {
+  "id": "mem",
+  "lvl": 7,
+  "old": 7,
+  "fresh": true,
+  "name": "La Stèle",
+  "icon": "sp_glyph",
+  "color": "#e8c36a",
+  "art": "Marais des Chagrins",
+  "km": "សិលាចារឹក",
+  "what": "Medivh a dressé une pierre à ton nom. Chaque mot appris s'y grave, puis revient juste avant que tu l'oublies.",
+  "gain": [
+   "Une séance courte, douze mots au plus",
+   "Des titres, et un peu plus d'XP et de pièces, quand ta mémoire tient"
+  ],
+  "where": "la Carte",
+  "try": "Voir ma pierre"
+ },
+ {
   "id": "talents",
   "lvl": 8,
   "name": "Les talents",
