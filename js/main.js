@@ -1,7 +1,7 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
-import { bgArt } from './bgart.js';
+import { bgArt, zoneArt, gateArt } from './bgart.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, replayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -16,7 +16,7 @@ const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg })
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
 
 const app = $('#app');
-let tab = 'map', bpane = 'bg', showDone = false; // onglet, volet du Bastion, unités terminées dépliées
+let tab = 'map', bpane = 'bg'; // onglet, volet du Bastion
 const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_boots', 'a1-01.q4': 'q_cloak', 'a1-01.q5': 'q_helm', 'a1-02.q1': 'q2_bracers', 'a1-02.q2': 'q2_legs', 'a1-02.q4': 'q2_shoulders', 'a1-03.q1': 'q3_belt', 'a1-03.q3': 'q3_gloves', 'a1-03.q5': 'q3_feet',
   'a1-04.q2': 'q4_boots', 'a1-04.q3': 'q4_cloak', 'a1-04.q5': 'q4_gloves', 'a1-05.q1': 'q5_hat', 'a1-05.q3': 'q5_coat', 'a1-05.q5': 'q5_belt', 'a1-06.q1': 'q6_bracers', 'a1-06.q3': 'q6_legs', 'a1-06.q5': 'q6_shoulders',
   'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak',
@@ -132,10 +132,10 @@ function select() {
   S.cur = null; saveLocal(); delete document.body.dataset.f; setA2Run(false); goPart('a1', null);
   app.innerHTML = `
     <div class="center" style="padding-top:20px"><div class="row banners" style="justify-content:center;gap:26px">${banner('A', { width: 92 })}${banner('H', { width: 92 })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
-    <div class="panel"><h3>Personnages</h3><div class="list">
-      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="card" data-pick="${c.id}"><div class="ico">${clsIcon(k)}</div><div class="grow"><b style="color:${k.color}">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted">Aucun personnage sur cet appareil.</p>'}
-    </div></div>
-    <button class="btn block" data-new>Créer un personnage</button>
+    <h3>Personnages</h3><div class="list" style="margin-bottom:16px">
+      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${clsIcon(k, 52)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${D.classes.factions[c.faction].race} ${k.name} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun personnage sur cet appareil.</p>'}
+    </div>
+    <button class="btn block pgo" data-new>Créer un personnage</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
   $$('[data-pick]').forEach(b => b.onclick = () => { S.cur = b.dataset.pick; restTick(me()); saveLocal(); tab = 'map'; hub(); });
   $('[data-new]').onclick = create;
@@ -146,11 +146,11 @@ function create() {
   let f = null, cls = null;
   const draw = () => {
     app.innerHTML = `<h2>Nouveau personnage</h2>
-      <div class="panel"><h3>Faction</h3><div class="faction">
-        <button data-f="A" class="${f === 'A' ? 'on' : ''}"><span class="emb">${banner('A', { width: 84 })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
-        <button data-f="H" class="${f === 'H' ? 'on' : ''}"><span class="emb">${banner('H', { width: 84 })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div></div>
-      ${f ? `<div class="panel"><h3>Classe</h3><div class="list">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="card" data-c="${k}" style="${cls === k ? 'border-color:var(--gold)' : ''}"><div class="ico">${clsIcon(C, 52)}</div><div class="grow"><b style="color:${C.color}">${C.name}</b><div class="small">${spellIco(C, 14)}<b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted">${esc(C.passive)}</div></div></button>`; }).join('')}</div></div>` : ''}
-      ${cls ? `<div class="panel"><h3>Nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off"></div><button class="btn block" data-go disabled>Entrer dans Azeroth</button>` : ''}
+      <div class="faction v2">
+        <button data-f="A" class="${f === 'A' ? 'on' : ''}">${zoneArt('Hurlevent')}<span class="pshade"></span><span class="emb">${banner('A', { width: 84 })}</span><b>Alliance</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('human', { frame: false, size: 22, color: 'var(--muted)' })} Humain</div></button>
+        <button data-f="H" class="${f === 'H' ? 'on' : ''}">${zoneArt('Orgrimmar')}<span class="pshade"></span><span class="emb">${banner('H', { width: 84 })}</span><b>Horde</b><div class="small muted row" style="justify-content:center;gap:6px">${icon('orc', { frame: false, size: 22, color: 'var(--muted)' })} Orc</div></button></div>
+      ${f ? `<h3>Classe</h3><div class="btiles clsg">${D.classes.factions[f].classes.map(k => { const C = D.classes.classes[k]; return `<button class="btl hz ${cls === k ? 'sel' : ''}" data-c="${k}" style="--sc:${C.color}">${clsIcon(C, 44)}<b style="color:${C.color}">${C.name}</b></button>`; }).join('')}</div>${cls ? (C => `<div class="panel" style="border-color:${C.color}"><div class="small">${spellIco(C, 18)} <b>${C.ability.name}</b> : ${esc(C.ability.desc)}</div><div class="small muted" style="margin-top:6px">${esc(C.passive)}</div></div>`)(D.classes.classes[cls]) : ''}` : ''}
+      ${cls ? `<input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off" style="margin-bottom:12px"><button class="btn block pgo" data-go disabled>Entrer dans Azeroth</button>` : ''}
       <button class="btn ghost block" style="margin-top:10px" data-back>Retour</button>`;
     $$('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; cls = null; draw(); });
     $$('[data-c]').forEach(b => b.onclick = () => { cls = b.dataset.c; draw(); $('#nm')?.focus(); });
@@ -293,13 +293,13 @@ function themeOff() {
 }
 
 function hub() {
-  themeOff();
+  themeOff(); sceneArt = null;
   const c = me(); if (!c) return select();
   bgAudio(c);
+  document.body.dataset.f = c.faction;
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
   setA2Run(false); goPart(tab === 'map' ? 'a1' : part()); trSoftOn(c);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
-  document.body.dataset.f = c.faction;
   if (tab === 'city') tab = 'bastion';
   if (tab === 'prof' && !profOpen(c)) tab = 'map';
   const body = { map: mapView, bastion: bastionTab, char: charView, bag: bagView, prof: profView, opt: optView }[tab](c);
@@ -366,53 +366,75 @@ function nextBoss(c, live) {
   const st = nextStep(c), u = st?.u; if (!u || (live && st.kind !== 'dung')) return null;
   const did = dungeonOf(c, u); return D.dungeons[did]?.bosses.find(x => !bossDone(c, did, x)) || null;
 }
+// ---- Le voyage : affiche de la prochaine étape, vignettes illustrées des unités
+const artOf = (c, u) => zoneArt(fac(c, u.zone));
+// Décor de l'écran de fin et des fenêtres : celui de la dernière quête, de l'élite ou du boss
+let sceneArt = null;
+const headArt = (art, title, sub = '', right = '') => `<div class="mtop">${art}<div class="pshade"></div>${right}<div class="mtt"><h2>${title}</h2>${sub ? `<p class="small">${sub}</p>` : ''}</div></div>`;
+// étapes d'une unité : un point par quête, puis l'élite et le donjon
+function unitPips(c, u) {
+  const did = dungeonOf(c, u), d = D.dungeons[did], bd = d && d.bosses.every(b => bossDone(c, did, b));
+  return `<span class="upips">${u.quests.map(q => `<i class="${questDone(c, u, q) ? 'on' : ''}"></i>`).join('')}<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('elite', { frame: false, size: 13, color: eliteDone(c, u) ? '#ff9a7a' : '#8d8371' })}</i>${d ? `<i class="el ${bd ? 'on' : ''}">${icon('dungeon', { frame: false, size: 13, color: bd ? '#c9a0ff' : '#8d8371' })}</i>` : ''}</span>`;
+}
+const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.id}`] || 0), 0);
+function stepPoster(c, nx) {
+  if (!nx) return '';
+  const u = nx.u, art = u ? artOf(c, u) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span><button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button></div>` : ''}
+    <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>Continuer</button></div></div>`;
+}
+// vignette d'une unité (p : unité ou entrée du plan de la partie A2)
+function unitTile(c, p, seal = '') {
+  const u = D.unitById[p.id], open = u && unitUnlocked(c, D.units.indexOf(u)), done = u && unitDone(c, u), st = !u ? 'soon' : done ? 'done' : open ? 'cur' : 'lock', n = done && unitStars(c, u);
+  return `<button class="u3 ${st}" ${open ? `data-unit="${p.id}"` : `data-shut="${st}"`} aria-label="${esc(p.code)} · ${esc(p.title)}">${artOf(c, p)}<span class="u3s">${st === 'done' ? `<em>★ ${n}/${u.quests.length * 3}</em>` : st === 'cur' ? '<em class="go">En cours</em>' : `<em class="lk">${icon('lock', { frame: false, size: 11, color: '#cfc4ae' })} niv. ${p.levels[0]}</em>`}</span><span class="u3t"><i>${esc(p.code)}</i><b>${esc(p.title).replace(/ ([!?:;…])/g, '\u00a0$1')}</b></span>${seal}</button>`;
+}
+// raccourcis du haut de la Carte : révision, écriture, alphabet, grimoire
+function mapTools(c, scriptDone) {
+  const errs = Object.keys(c.errors).length, G = gramPts(), gn = G.filter(g => gramGot(c, g)).length, S = abcState(c), out = [];
+  const t = (attr, ic, name, sub, badge = '') => out.push(`<button class="mqt" ${attr}>${ic}<b>${name}</b><span class="small muted">${sub}</span>${badge ? `<em class="bnew">${badge}</em>` : ''}</button>`);
+  const tk = errs && bgOpenFor(c) && c.pvp.revDay !== today();
+  if (errs) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
+  if (!c.scriptSkip || scriptDone) {
+    t('data-script', icon('script', { frame: false, size: 28, color: '#c9a8ff' }), 'Écriture', `${scriptDone}/7`);
+    t('data-abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length ? (S.fresh.length > 9 ? '9+' : S.fresh.length) : '');
+  }
+  if (gn) t('data-grim', icon('w_book', { frame: false, size: 28, color: '#e0b34a' }), 'Grimoire', `${gn}/${G.length}`);
+  return (out.length ? `<div class="qtools mq${out.length}">${out.join('')}</div>` : '') + (tk ? `<button class="tokline small" data-review>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} 3 ★ en révision = +1 jeton</button>` : '');
+}
+const wideBan = (attr, art, title, sub, off, c = '') => `<button class="wban ${off ? 'off' : ''}" ${attr} ${off ? 'disabled' : ''} style="--wc:${c}">${art}<span class="pshade"></span><span class="grow"><b class="ut">${title}</b><span class="small">${sub}</span></span>${off ? icon('lock', { frame: false, size: 20, color: '#b9ad95' }) : '<i>›</i>'}</button>`;
 function mapView(c) {
-  const errs = Object.keys(c.errors).length;
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   if (grantFree(c)) saveLocal();
-  let h = partSwitch(c, 'a1') + `<h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2>`;
-  const nx = nextStep(c);
-  if (nx) h += `<button class="card next" data-nextstep><div class="ico">${ico('quest', { color: '#1a1206', bg: '#ffd24a' })}</div><div class="grow"><b>Continuer</b><div class="small">${nx.u ? `${esc(nx.u.code)} · ` : ''}${esc(nx.label)}</div></div><span class="go">›</span></button>`;
-  if (errs) {
-    const tokOk = bgOpenFor(c), got = c.pvp.revDay === today();
-    h += `<button class="card" data-review style="margin-top:8px"><div class="ico">${ico('review')}</div><div class="grow"><b>Révision</b><div class="small muted">${errs} point${errs > 1 ? 's' : ''} à retravailler</div>${tokOk ? `<div class="small" style="color:${got ? 'var(--muted)' : 'var(--gold)'}">${icon('token', { frame: false, size: 14, color: got ? 'var(--muted)' : '#ffd24a' })} ${got ? 'Jeton du jour déjà gagné' : '3 ★ = +1 jeton de bataille aujourd\'hui'}</div>` : ''}</div></button>`;
-  }
-  if (!c.scriptSkip || scriptDone) h += `<div class="splitrow" style="margin-top:8px"><button class="card grow" data-script><div class="ico">${ico('script', { bg: '#2a2140' })}</div><div class="grow"><b>Zone de départ : l'écriture</b><div class="small muted">${scriptDone}/7 chapitres · facultatif</div></div></button>${abcButton(c)}</div>`;
-  if (gramPts().some(g => gramGot(c, g))) { const G = gramPts(), n = G.filter(g => gramGot(c, g)).length; h += `<button class="card" data-grim style="margin-top:8px"><div class="ico">${ico('w_book', { color: '#e0b34a', bg: '#2a2140' })}</div><div class="grow"><b>Grimoire de grammaire</b><div class="small muted">${n}/${G.length} fiches · les règles vues dans les quêtes</div></div></button>`; }
-  const unitCard = (u, i) => {
-    const open = unitUnlocked(c, i), done = unitDone(c, u);
-    const qd = u.quests.filter(q => questDone(c, u, q)).length;
-    return `<button class="card ${open ? '' : 'locked'} ${done ? 'udone' : ''}" data-unit="${u.id}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(u.code)} · ${esc(u.title)}</b><div class="small muted">${esc(fac(c, u.zone))} · niv. ${u.levels[0]}–${u.levels[1]} · ${qd}/${u.quests.length} quêtes</div></div></button>`;
-  };
-  // les unités terminées se replient en une ligne
-  const doneIdx = D.units.map((u, i) => isA1(u) && unitDone(c, u) ? i : -1).filter(i => i >= 0);
-  h += `<div class="list" style="margin-top:10px">`;
-  if (doneIdx.length) {
-    const first = D.units[doneIdx[0]].code, last = D.units[doneIdx[doneIdx.length - 1]].code;
-    h += `<button class="card folded" data-fold><div class="ico">${ico('done', { color: '#7fd17f' })}</div><div class="grow"><b>${doneIdx.length > 1 ? `${first} à ${last} terminées` : `${first} terminée`}</b><div class="small muted">${showDone ? 'Touche pour replier' : 'Touche pour rejouer une unité'}</div></div><span class="go">${showDone ? '⌃' : '⌄'}</span></button>`;
-    if (showDone) h += doneIdx.map(i => unitCard(D.units[i], i)).join('');
-  }
-  D.units.forEach((u, i) => { if (isA1(u) && !doneIdx.includes(i)) h += unitCard(u, i); });
+  const L = D.units.filter(isA1), nd = L.filter(u => unitDone(c, u)).length;
+  let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${mapTools(c, scriptDone)}
+    <div class="mhead"><h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2><span class="small muted">${nd}/${L.length} unités</span></div>
+    <div class="u3g">${L.map(u => unitTile(c, u)).join('')}</div>`;
   if (D.exam) {
     const X = c.exam?.a1, open = examOpen(c);
-    h += `<button class="card ${open ? 'examcard' : 'locked'}" data-exam ${open ? '' : 'disabled'}><div class="ico">${open ? ico('pirateflag', { color: RAID.c, bg: RAID.bg }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">Examen final A1 · la Voile sanglante</b><div class="small muted">${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}</div></div></button>`;
+    h += wideBan('data-exam', zoneArt('Baie-du-Butin'), 'Examen final A1 · la Voile sanglante', `${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}`, !open, RAID.c);
   }
   const a2ok = !!c.exam?.a1?.passed || !!c.a2?.mode, M = A2_MODES.find(m => m.id === c.a2?.mode);
-  h += `<button class="card ${a2ok ? '' : 'locked'}" data-a2 ${a2ok ? '' : 'disabled'}><div class="ico">${a2ok ? ico('quest', { color: '#7fc8ff', bg: '#10243a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">Partie A2 · niveaux 38 à 60</b><div class="small muted">${!a2ok ? 'Réussis l\'examen A1 pour l\'ouvrir' : M ? `12 unités · mode ${esc(M.name)}` : 'Medivh t\'attend : choisis ton mode'}</div></div></button>`;
-  h += '</div>';
-  return h;
+  return h + wideBan('data-a2', zoneArt('Marais des Chagrins'), 'Partie A2 · niveaux 38 à 60', !a2ok ? 'Réussis l\'examen A1 pour l\'ouvrir' : M ? `12 unités · mode ${esc(M.name)}` : 'Medivh t\'attend : choisis ton mode', !a2ok, '#7fc8ff');
+}
+// prochaine étape : l'ouvrir directement
+function goNext(c) {
+  const nx = nextStep(c); if (!nx) return;
+  if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
+}
+function wireJourney(c) {
+  $('[data-nextstep]')?.addEventListener('click', () => goNext(c));
+  $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+  $$('[data-shut]').forEach(b => b.onclick = () => toast(b.dataset.shut === 'soon' ? 'Cette unité arrive bientôt.' : 'Termine d\'abord l\'unité d\'avant.'));
 }
 wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
-  $('[data-review]')?.addEventListener('click', review);
+  $$('[data-review]').forEach(b => b.onclick = () => review());
   $('[data-exam]')?.addEventListener('click', examView);
   $('[data-a2]')?.addEventListener('click', () => { c.mapPart = 'a2'; saveLocal(); a2View(); });
   wirePartSwitch(c);
   $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
-  $('[data-fold]')?.addEventListener('click', () => { showDone = !showDone; keepScroll(hub); });
-  $('[data-nextstep]')?.addEventListener('click', () => { const nx = nextStep(c); if (!nx) return; if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u); });
-  $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+  wireJourney(c);
   fitTitles();
 };
 // Un titre d'unité trop long rapetisse un peu pour tenir sur une ligne (jamais sous 13 px)
@@ -635,18 +657,22 @@ wire.bag = c => {
 };
 
 /* ---- Options ---- */
+let optTab = 'game';
+const swRow = (attr, on, title, sub) => `<button class="swr" ${attr} role="switch" aria-checked="${!!on}"><span class="grow"><b>${title}</b><span class="small muted">${sub}</span></span><i class="sw ${on ? 'on' : ''}"></i></button>`;
 function optView(c) {
-  return `<h2>Options</h2>
-  <div class="panel"><div class="switch"><div><b>Translittération</b><div class="small muted">Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.</div></div><button class="btn small ${c.opts.translit ? '' : 'ghost'}" data-tr>${c.opts.translit ? 'Activée' : 'Désactivée'}</button></div>
-  ${c.opts.translit ? `<div class="switch"><div><b>Translittération douce</b><div class="small muted">La prononciation est floutée : touche-la pour la voir. Lis d'abord, vérifie ensuite.</div></div><button class="btn small ${c.opts.trSoft ? '' : 'ghost'}" data-trsoft>${c.opts.trSoft ? 'Activée' : 'Désactivée'}</button></div>` : ''}
-  <div class="switch"><div><b>Zone d'écriture</b><div class="small muted">${c.scriptSkip ? 'Masquée' : 'Visible sur la carte'}</div></div><button class="btn small ghost" data-sk>${c.scriptSkip ? 'Afficher' : 'Masquer'}</button></div></div>
-  ${sndPanel(c)}
-  <div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn ghost block" data-offdl disabled>Télécharger toutes les voix</button></div>
-  ${c.a2?.mode || c.exam?.a1?.passed ? `<div class="panel"><div class="switch"><div><b>Mode de la partie A2</b><div class="small muted">${esc(A2_MODES.find(m => m.id === c.a2?.mode)?.name || 'pas encore choisi')}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div></div>` : ''}
-  <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>
-  <div class="panel"><h3>Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><p class="small muted">Dernier code : ${c.lastBackup || 'jamais'}</p><button class="btn block" data-code>Créer mon code</button><textarea class="code hidden" id="cd" readonly></textarea></div>
-  <div class="panel"><button class="btn ghost block" data-sw>Changer de personnage</button><button class="btn ghost block" style="margin-top:8px;color:var(--ko)" data-del>Supprimer ce personnage</button></div>
-  <div class="panel"><h3>Nouveautés</h3><p class="small">Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}.</p><button class="btn ghost block" data-news>Journal des mises à jour</button></div>
+  const k = clsOf(c), M = A2_MODES.find(m => m.id === c.a2?.mode), body = {
+    game: () => `<div class="panel swl">${swRow('data-tr', c.opts.translit, 'Translittération', 'Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.')}
+      ${c.opts.translit ? swRow('data-trsoft', c.opts.trSoft, 'Translittération douce', 'La prononciation est floutée : touche-la pour la voir. Lis d\'abord, vérifie ensuite.') : ''}
+      ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}</div>
+      ${c.a2?.mode || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>Mode de la partie A2</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}`,
+    snd: () => sndPanel(c),
+    voice: () => `<div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn block" data-offdl disabled>Télécharger toutes les voix</button></div>
+      <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>`,
+    acc: () => `<div class="panel gold"><h3 class="row">${icon('w_orb', { frame: false, size: 24, color: '#9fd0ff' })} Pierre de foyer</h3><p class="small">Le code contient tout ton personnage. Garde-le dans tes Notes : il permet de le retrouver sur un autre appareil.</p><button class="btn block" data-code>Créer mon code</button><p class="small muted center" style="margin:8px 0 0">Dernier code : ${c.lastBackup || 'jamais'}</p><textarea class="code hidden" id="cd" readonly></textarea></div>
+      <div class="btiles"><button class="btl act" data-sw>${icon('human', { frame: false, size: 34, color: 'var(--gold)' })}<b>Changer de personnage</b></button><button class="btl act" data-del>${icon('e_skullx', { frame: false, size: 34, color: '#ff7a6a' })}<b style="color:#ffb0a4">Supprimer ce personnage</b></button></div>`
+  };
+  return `${headCard(clsIcon(k, 48), 'Options', `Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}`, { right: '<button class="btn ghost small" data-news>Nouveautés</button>' })}
+  ${segHTML('data-otab', optTab, [['game', 'Lecture'], ['snd', 'Son'], ['voice', 'Voix'], ['acc', 'Compte']])}${body[optTab]()}
   <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
 }
 // Son : quatre volumes et le mode de la musique
@@ -657,27 +683,29 @@ function sndPanel(c) {
   const md = [['moments', 'Par moments', 'des pauses entre les morceaux ; en continu pendant les combats'], ['loop', 'En boucle', 'toujours'], ['off', 'Coupée', 'pas de musique']];
   return `<div class="panel"><h3>Son</h3>
     ${sl('music', 'Musique', 'roneat, gongs, tambours skor')}${AMB_ON ? sl('amb', 'Ambiance', 'taverne, forêt, crypte, ressac') : ''}${sl('sfx', 'Effets', 'réponses, coups, sorts')}${sl('voice', 'Voix khmère', 'toujours au-dessus du reste')}
-    <div class="small" style="margin-top:8px"><b>Musique</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${md.map(([id, t]) => `<button class="btn small ${v.mode === id ? '' : 'ghost'}" data-sndmode="${id}">${t}</button>`).join('')}</div>
+    <div style="margin:12px 0 6px"><b>Musique</b></div>${segHTML('data-sndmode', v.mode, md.map(m => [m[0], m[1]]))}
     <p class="small muted" style="margin-top:6px">${md.find(m => m[0] === v.mode)[2]}. La musique s'efface quand une voix khmère parle et se tait pendant les exercices d'écoute.</p></div>`;
 }
 wire.opt = c => {
+  const on = (sel, f) => $(sel)?.addEventListener('click', f), re = () => keepScroll(hub);
+  $$('[data-otab]').forEach(b => b.onclick = () => { optTab = b.dataset.otab; re(); });
   const snd = () => (c.opts.snd = { ...SND0, ...(c.opts.snd || {}) });
   $$('[data-snd]').forEach(r => { r.oninput = () => { snd()[r.dataset.snd] = r.value / 100; audioSettings(c.opts.snd); }; r.onchange = () => { saveLocal(); if (r.dataset.snd === 'sfx') sfx('ok'); if (r.dataset.snd === 'voice') speak('សួស្តី'); }; });
-  $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); hub(); });
+  $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); re(); });
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
   wireOffline();
-  $('[data-tr]').onclick = () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée dans la partie A2.'); c.opts.translit = !c.opts.translit; saveLocal(); hub(); };
-  $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); hub(); });
-  $('[data-sk]').onclick = () => { c.scriptSkip = !c.scriptSkip; saveLocal(); hub(); };
-  $('[data-code]').onclick = async () => {
+  on('[data-tr]', () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée dans la partie A2.'); c.opts.translit = !c.opts.translit; saveLocal(); re(); });
+  $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); re(); });
+  on('[data-sk]', () => { c.scriptSkip = !c.scriptSkip; saveLocal(); re(); });
+  on('[data-code]', async () => {
     c.lastBackup = new Date().toLocaleDateString('fr-FR'); saveLocal();
     const code = await encodeHearth(c); const t = $('#cd'); t.value = code; t.classList.remove('hidden'); t.select();
     try { await navigator.clipboard.writeText(code); toast('Code copié dans le presse-papiers.'); } catch { toast('Sélectionne le code et copie-le.'); }
-  };
-  $('[data-sw]').onclick = select;
-  $('[data-studio]').onclick = studioView;
+  });
+  on('[data-sw]', select);
+  on('[data-studio]', studioView);
   $('[data-a2mode]')?.addEventListener('click', () => a2Choice('opts'));
-  $('[data-del]').onclick = async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } };
+  on('[data-del]', async () => { if (await modal(`<h2>Supprimer ${esc(c.name)} ?</h2><p>Sans code de pierre de foyer, il sera perdu.</p>`, [{ t: 'Annuler', c: 'ghost' }, { t: 'Supprimer' }]) === 1) { S.chars = S.chars.filter(x => x.id !== c.id); saveLocal(); select(); } });
 };
 
 // Voix hors ligne : état, téléchargement de toutes les voix (avec arrêt), estimation de la place
@@ -1315,17 +1343,16 @@ function foesHTML(foes) {
 }
 function sceneIntro(b, s, i, res, team, stake, foes) {
   const c = me(), a1 = team.find(u => !u.hero);
-  app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(b.name)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
-    <h2>${esc(s.title)}</h2>
+  app.innerHTML = hudHTML(c) + `<div class="bscene"><div class="poster lone bg-${b.id}">${bgArt(b.id)}<div class="pshade"></div><div class="jtop"><span>${esc(b.name)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div><div class="pbody"><h2>${esc(s.title)}</h2></div></div>
     ${stake ? `<p class="stake">${esc(stake)}</p>` : ''}
-    <div class="panel story">${esc(fill(s.text, { hero: c.name, a1: a1?.name || 'Ton compagnon' }))}</div>
+    <p class="story">${esc(fill(s.text, { hero: c.name, a1: a1?.name || 'Ton compagnon' }))}</p>
     ${foes ? foesHTML(foes) : ''}
-    <h3>Que fais-tu ?</h3><div class="list">${s.choices.map(ch => {
+    <h3>Que fais-tu ?</h3><div class="list">${s.choices.map((ch, ci) => {
       const who = ch.role ? roleHolder(team, ch.role) : null;
       const noHeal = foes && ch.mods?.stun === 'heal' && !foes.some(f => f.role === 'heal');
-      return `<button class="card choice" data-ch="${ch.id}"><div class="grow"><b>${esc(ch.label)}</b><div class="small muted">${esc(ch.desc)}${noHeal ? ' <i>(Pas de soigneur en face : c\'est leur meilleur combattant qui est surpris.)</i>' : ''}</div>
-        ${ch.role ? (who ? `<div class="small bonus">${icon(ch.role, { frame: false, size: 14, color: 'var(--gold)' })} ${esc(fill(ch.roleTxt, { r: who.hero ? 'Toi-même, tu' : who.name }))}</div>` : `<div class="small muted">${icon(ch.role, { frame: false, size: 14, color: 'var(--muted)' })} Bonus si ton escouade a un ${ROLE_FR[ch.role]}.</div>`) : ''}</div></button>`;
-    }).join('')}</div>`;
+      return `<button class="card choice ${who ? 'bon' : ''}" data-ch="${ch.id}"><span class="nd">${ch.role ? icon(ch.role, { frame: false, size: 22, color: who ? '#ffd24a' : '#8d8371' }) : ci + 1}</span><div class="grow"><b>${esc(ch.label)}</b><div class="small muted">${esc(ch.desc)}${noHeal ? ' <i>(Pas de soigneur en face : c\'est leur meilleur combattant qui est surpris.)</i>' : ''}</div>
+        ${ch.role ? (who ? `<div class="small bonus">${esc(fill(ch.roleTxt, { r: who.hero ? 'Toi-même, tu' : who.name }))}</div>` : `<div class="small muted">Bonus si ton escouade a un ${ROLE_FR[ch.role]}.</div>`) : ''}</div></button>`;
+    }).join('')}</div></div>`;
   scrollTo(0, 0);
   return new Promise(ok => $$('[data-ch]').forEach(x => x.onclick = () => ok(s.choices.find(ch => ch.id === x.dataset.ch))));
 }
@@ -1350,8 +1377,8 @@ const unitIcon = u => u.cls ? u.cls : u.role === 'heal' ? 'heal' : u.role === 't
 function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
   const c = me();
   const card = u => { const [nm, cl] = u.name.split(' ('); return `<div class="bu ${u.hero ? 'me' : ''}" data-u="${u.id}">${icon(unitIcon(u), { frame: false, size: 26, color: u.side ? '#e0584a' : 'var(--gold)' })}<div class="grow"><div class="nm">${esc(nm)}</div>${cl ? `<div class="cl">${esc(cl.replace(')', ''))}</div>` : ''}<div class="bar hp"><i style="width:100%"></i></div></div><span class="fl"></span></div>`; };
-  app.innerHTML = hudHTML(c) + `<div class="bg-head"><span class="small muted">${esc(s.title)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
-    <div class="arena"><div class="side">${bt.units.filter(u => u.side === 0).map(card).join('')}</div><div class="vs">⚔</div><div class="side">${bt.units.filter(u => u.side === 1).map(card).join('')}</div></div>
+  app.innerHTML = hudHTML(c) + `<div class="stage bg-${b.id}">${bgArt(b.id)}<div class="pshade"></div><div class="jtop"><span>${esc(s.title)} · scène ${i + 1} / 3</span>${pipsHTML(res)}</div>
+    <div class="arena"><div class="side">${bt.units.filter(u => u.side === 0).map(card).join('')}</div><div class="vs">VS</div><div class="side foe">${bt.units.filter(u => u.side === 1).map(card).join('')}</div></div></div>
     <div class="beat" id="beat">${esc(pick.label)}${who ? ` · ${esc(who.hero ? 'toi' : who.name)} en tête` : ''}</div>
     ${reads.length ? `<div class="readok small">${icon('lantern', { frame: false, size: 14, color: 'var(--gold)' })} Bonne lecture : ${reads.map(esc).join(' ')}</div>` : ''}
     <div id="keybox"></div>
@@ -1398,7 +1425,7 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
       sfx('horn');
       beat('Moment clé ! Que fais-tu ?', 'key');
       const box = $('#keybox');
-      box.innerHTML = `<div class="keym">${acts.map(a => `<button class="card" data-act="${a.id}"><div class="ico">${ico(a.icon)}</div><div class="grow"><b>${esc(a.name)}</b><div class="small muted">${esc(a.desc)}</div></div></button>`).join('')}</div>`;
+      box.innerHTML = `<div class="keym btiles">${acts.map(a => `<button class="btl act" data-act="${a.id}">${icon(a.icon, { size: 48 })}<b>${esc(a.name)}</b><span class="small muted">${esc(a.desc)}</span></button>`).join('')}</div>`;
       const id = await new Promise(ok => $$('[data-act]', box).forEach(x => x.onclick = () => ok(x.dataset.act)));
       box.innerHTML = '';
       bt.act(id); await play();
@@ -1411,22 +1438,31 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
 
 function sceneOutcome(b, s, i, res, win, last) {
   const won = res.filter(Boolean).length, lost = res.length - won;
-  return modal(`<div class="center">${icon(win ? 'flag' : 'shield', { size: 60, color: win ? '#ffd24a' : '#e0584a' })}<h2>${win ? 'Scène gagnée !' : 'Scène perdue'}</h2><p>${esc(win ? s.win : s.lose)}</p>${pipsHTML(res)}<p class="small muted">${won} — ${lost}</p></div>`, [{ t: last ? 'Le dénouement' : 'Scène suivante' }]);
+  return modal(`<div class="mtop sout ${win ? 'win' : 'lost'}">${bgArt(b.id)}<div class="pshade"></div><div class="mtt"><span class="bverd">${win ? 'Scène gagnée !' : 'Scène perdue'}</span></div></div><div class="center"><div class="score"><b>${won}</b><i>—</i><b>${lost}</b></div><p>${esc(win ? s.win : s.lose)}</p>${pipsHTML(res)}</div>`, [{ t: last ? 'Le dénouement' : 'Scène suivante' }]);
 }
 
 /* ============ Unité ============ */
+// Étape d'un parcours (quête, élite, donjon, boss, leçon) : pastille reliée à la suivante
+const stepHTML = (attr, { nd, title, sub, st = '', right = '', col = '', dis, tag = '' }) => `<button class="stp ${st}" ${attr} ${dis ? 'disabled' : ''} ${col ? `style="--sc:${col}"` : ''}><span class="nd">${nd}</span><span class="grow">${tag ? `<span class="tagx">${tag}</span>` : ''}<b>${title}</b><span class="small muted">${sub}</span></span>${right}</button>`;
+const lockNd = () => icon('lock', { frame: false, size: 18, color: 'var(--muted)' });
+const okNd = () => icon('done', { frame: false, size: 20, color: '#8fe39e' });
+// Récit replié à deux lignes : toucher pour le lire en entier
+const loreHTML = (t, open) => `<button class="lore ${open ? 'open' : ''}" data-lore>${t}</button>`;
+const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classList.toggle('open'));
 function unitView(id) {
   themeOff(); setA2Run(false); goPart(partOfUnit(D.unitById[id]));
   const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
-  const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u);
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button>
-    <h2>${esc(u.code)} · ${esc(u.title)}</h2><p class="muted small">${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>
-    <div class="panel"><p>${esc(fac(c, u.intro))}</p><button class="btn ghost small" data-lex>${icon('lexicon', { frame: false, size: 18 })} Lexique de l'unité (${u.lexicon.length})</button><div data-lexbox class="hidden"></div></div>
-    ${gramUnitHTML(c, u)}
-    <h3>Quêtes</h3><div class="list">${u.quests.map(q => { const st = c.stars[`${u.id}.${q.id}`] || 0; return `<button class="card" data-q="${q.id}"><div class="ico">${st ? ico('done', { color: '#7fd17f' }) : ico('quest', { color: '#ffd24a' })}</div><div class="grow"><b>${esc(q.title)}</b><div class="small muted">${esc(fac(c, q.giver))} · ${q.items.length} questions</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
-    <h3>Élite</h3><button class="card th ${qAll ? '' : 'locked'}" style="--cc:${te.c || '#e05b4b'}" data-elite ${qAll ? '' : 'disabled'}><div class="ico">${ico('elite', { color: te.c || '#e05b4b', bg: te.bg || '#3a1410' })}</div><div class="grow"><b>${esc(fac(c, u.elite.name))}</b><div class="small muted">${qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes'}</div></div></button>
-    ${dung ? `<h3>Donjon</h3><button class="card th ${eDone ? '' : 'locked'}" style="--cc:${td.c || 'var(--gold)'}" data-dung ${eDone ? '' : 'disabled'}><div class="ico">${ico('dungeon', { color: td.c, bg: td.bg || '#2a2030' })}</div><div class="grow"><b>${esc(dung.name)}</b><div class="small muted">${eDone ? `${dung.bosses.filter(b => bossDone(c, did, b)).length}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer'}</div></div></button>` : ''}` + tabsHTML();
+  const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0;
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
+    ${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}
+    <div class="btiles"><button class="btl hz" data-lex>${icon('lexicon', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
+    <div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
+    <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
+    ${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}
+    ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : eDone ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !eDone, tag: 'Donjon', title: esc(dung.name), sub: eDone ? `${dn}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : eDone ? '' : lockNd() }) : ''}</div>` + tabsHTML();
+  wireLore();
+  $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { if (!isA1(u)) return a2View(); tab = 'map'; hub(); };
   $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
@@ -1440,7 +1476,7 @@ function unitView(id) {
     const sync = () => { box.classList.toggle('lex-notr', !showTr()); box.classList.toggle('lex-nofr', !showFr()); $('[data-lexctl]', box).innerHTML = ctl(); $('[data-lexhint]', box).classList.toggle('hidden', showTr() && showFr());
       $('[data-ltr]', box).onclick = () => { o.lexTr = !showTr(); saveLocal(); $$('.lexi.peek', box).forEach(r => r.classList.remove('peek')); sync(); };
       $('[data-lfr]', box).onclick = () => { o.lexFr = !showFr(); saveLocal(); $$('.lexi.peek', box).forEach(r => r.classList.remove('peek')); sync(); }; };
-    box.innerHTML = `<div class="row wrap lexctl" data-lexctl style="margin-top:10px"></div><p class="small muted hidden" data-lexhint style="margin:6px 0 0">Devine, puis touche un mot pour vérifier.</p>
+    box.innerHTML = `<div class="row wrap lexctl" data-lexctl></div><p class="small muted hidden" data-lexhint style="margin:6px 0 0">Devine, puis touche un mot pour vérifier.</p>
       <div class="list" style="margin-top:10px">${u.lexicon.map(([km, fr]) => `<div class="item lexi"><span>${kmHTML(km, { translit: true })}</span><span class="row" style="gap:8px"><span class="small muted lfr" style="text-align:right">${esc(fr)}</span><button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
     sync();
     $$('.lexi', box).forEach(r => r.onclick = e => { if (!e.target.closest('[data-sp]')) r.classList.toggle('peek'); });
@@ -1454,11 +1490,18 @@ function unitView(id) {
 
 function dungeonView(u) {
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
-  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {};
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = c.drun?.did === did && c.drun.beat.length ? c.drun : null;
   themeOn(dungTheme(did));
   let prevDone = true;
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${esc(u.code)}</button><div class="dban"><h2>${icon('dungeon', { frame: false, size: 34, color: t.c })} ${esc(d.name)}</h2><p class="small muted">${esc(d.where)}</p><p>${esc(d.story)}</p>${c.flawless?.[did] ? `<p class="small flawtag">🛡️ Traversé sans mourir${c.flawless[did] > 1 ? ` (×${c.flawless[did]})` : ''}</p>` : ''}<p class="small muted">${c.drun?.did === did && c.drun.beat.length ? (c.drun.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${c.drun.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${c.flawless?.[did] ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`}</p>${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small" data-portal>🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}</div>
-  ${bandageHTML(c, did, maxHP(c))}${dungeonFoodHTML(c)}<div class="list">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done; return `<button class="card ${open ? '' : 'locked'}" data-b="${i}" ${open ? '' : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('boss', { color: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(b.name)}</b><div class="small muted">${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}</div></div></button>`; }).join('')}</div>` + tabsHTML();
+  const nb = d.bosses.find(b => !bossDone(c, did, b));
+  const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${fl ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`;
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t)}<div class="pshade"></div><button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
+  ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}
+  <div class="flawl small ${fl ? 'got' : ''}">${fl ? `<b class="flawtag">🛡️ Traversé sans mourir${fl > 1 ? ` (×${fl})` : ''}</b>` : ''}<span class="muted">${flTxt}</span></div>
+  ${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small block" data-portal style="margin-bottom:10px">🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}
+  ${bandageHTML(c, did, maxHP(c))}${dungeonFoodHTML(c)}<div class="steps">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done;
+    return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>` + tabsHTML();
+  wireLore();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
@@ -1514,14 +1557,15 @@ async function grantTutorial(c, chId) {
 function scriptView() {
   goPart('a1');
   const c = me(); setScene('study');
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Carte</button><h2>Zone de départ : l'écriture</h2><p class="small muted">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>
-  ${D.tutorial ? `<div class="panel gold"><p style="font-style:italic;margin:0">${esc(fac(c, D.tutorial.zone))}</p></div>` : ''}
-  <div class="panel small">Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer. Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</div>
-  ${abcCard(c)}${scribePanel(c)}
-  <div class="list">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length; return `<button class="card" data-ch="${ch.id}">${glyphBox(ch.glyph)}<div class="grow"><b>${i + 1}. ${esc(ch.title)}</b><div class="small muted">${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}${n === Ls.length ? ' · validé' : ''}</div></div>${n === Ls.length ? icon('done', { size: 32, color: '#7fd17f' }) : ''}</button>`; }).join('')}</div>` + tabsHTML();
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' }))}<div class="pshade"></div><button class="pback" data-back>← Carte</button><button class="pback r" data-shelp aria-label="Explications">?</button><div class="pbody"><h2>L'écriture</h2><p class="pvs">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>${pipsHTML(CHAPTERS.map(ch => chapterDone(c, ch.id) ? true : null), CHAPTERS.length)}</div></div>
+  ${D.tutorial ? loreHTML(`<i>${esc(fac(c, D.tutorial.zone))}</i>`, !CHAPTERS.some(ch => chapterDone(c, ch.id))) : ''}
+  ${scriptTiles(c)}
+  <div class="steps">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length, ok = n === Ls.length; return stepHTML(`data-ch="${ch.id}"`, { nd: `<span class="km">${esc(ch.glyph)}</span>`, st: `${ok ? 'ok' : CHAPTERS.findIndex(x => !chapterDone(c, x.id)) === i ? 'now' : ''}`, title: `${i + 1}. ${esc(ch.title)}`, sub: `${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}`, right: ok ? okNd() : '' }); }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
+  wireLore();
+  $('[data-shelp]').onclick = () => modal(`<h2>L'écriture</h2><p>Tu pars de zéro : chaque leçon te montre d'abord les nouvelles lettres, avec leur son et leur prononciation en lettres latines, puis te les fait pratiquer.</p><p>Si tu connais déjà un chapitre, passe son épreuve pour le valider d'un coup.</p>`, [{ t: 'Fermer' }]);
   $('[data-abc]').onclick = () => openAlphabet(c).then(scriptView);
   $('[data-scribe]')?.addEventListener('click', () => scribeView(scriptView));
   scrollTo(0, 0);
@@ -1532,18 +1576,19 @@ function chapterView(chId) {
   goPart('a1'); setScene('study');
   const c = me(), ch = CHAPTERS.find(x => x.id === chId), Ls = lessonsOf(chId);
   let prev = true;
-  app.innerHTML = hudHTML(c) + `<div class="row"><button class="btn ghost small" data-back>← Zone d'écriture</button><span class="grow"></span>${abcButton(c, true)}</div>
-    <div class="row" style="margin:10px 0">${glyphBox(ch.glyph, 56)}<h2 style="margin:0">${esc(ch.title)}</h2></div>
+  app.innerHTML = hudHTML(c) + `<div class="row" style="margin-top:10px"><button class="btn ghost small" data-back>← Écriture</button><span class="grow"></span>${abcButton(c, true)}</div>
+    ${headCard(glyphBox(ch.glyph, 56), esc(ch.title), `${Ls.filter(L => c.script[L.id]).length}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}`, { bar: Ls.filter(L => c.script[L.id]).length / Ls.length * 100, col: '#5fbf70' })}
+    ${loreHTML(esc(ch.intro), !Ls.some(L => c.script[L.id]))}
+    <div class="steps">${Ls.map((L, i) => { const st = c.script[L.id] || 0, open = prev || st; prev = !!st; return stepHTML(`data-l="${L.id}"`, { nd: st ? okNd() : open ? i + 1 : lockNd(), st: st ? 'ok' : open ? 'now' : 'off', dis: !open, title: `<span class="km-inline">${esc(L.title)}</span>`, sub: 'Découverte puis exercices', right: starsHTML(st) }); }).join('')}
+    ${D.tutorial?.chapters[chId]?.dummy ? stepHTML('data-dummy', { nd: icon('elite', { frame: false, size: 22, color: '#e0b34a' }), st: `big ${c.tut?.dummy ? 'ok' : ''}`, col: '#e0b34a', title: 'Combat d\'entraînement', sub: `Le mannequin de l'abbaye · ${c.tut?.dummy ? 'vaincu · rejouable' : 'ton premier combat'}` }) : ''}</div>
     ${mentorPanel(c, chId)}
-    <div class="panel"><h3 style="margin-top:0">La leçon de khmer</h3><p>${esc(ch.intro)}</p></div>
-    <div class="list">${Ls.map(L => { const st = c.script[L.id] || 0, open = prev || st; prev = !!st; return `<button class="card ${open ? '' : 'locked'}" data-l="${L.id}" ${open ? '' : 'disabled'}>${st ? ico('done', { color: '#7fd17f' }) : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}<div class="grow"><b class="km-inline">${esc(L.title)}</b><div class="small muted">Découverte puis exercices</div></div>${starsHTML(st)}</button>`; }).join('')}</div>
-    ${D.tutorial?.chapters[chId]?.dummy ? `<button class="card" data-dummy style="margin-top:10px">${ico('elite', { color: '#e0b34a', bg: '#3a2a12' })}<div class="grow"><b>Combat d'entraînement</b><div class="small muted">Le mannequin de l'abbaye · ${c.tut?.dummy ? 'vaincu · rejouable' : 'ton premier combat'}</div></div></button>` : ''}
     ${Ls.length > 1 ? `<button class="btn ghost block" data-test style="margin-top:14px">Je connais déjà : passer l'épreuve du chapitre</button>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  wireLore();
   $('[data-back]').onclick = scriptView;
   $('[data-abc]').onclick = () => openAlphabet(c).then(() => chapterView(chId));
   wireSpeak(app);
-  $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; hub(); });
+  $('[data-gohearth]')?.addEventListener('click', () => { tab = 'opt'; optTab = 'acc'; hub(); });
   $('[data-dummy]')?.addEventListener('click', async () => {
     if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
     runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: (() => { const seen = new Set(); return shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).filter(it => { if (it.t === 'wr') return false; const k = String(it.say || it.a || it.big || it.q); return !seen.has(k) && seen.add(k); }).slice(0, 6); })(), onEnd: async res => {
@@ -1585,9 +1630,9 @@ onMedal((t, mode, m) => { const c = me(); if (!c || !m) return; c.write = c.writ
 const SCRIBE_GOLD = 20;   // consonnes écrites en or de mémoire pour le titre « le Scribe »
 const scribeGold = c => Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length;
 const learnedCons = c => { const A = abcState(c); return A.cons.filter(A.got); };
-function scribePanel(c) {
-  const n = learnedCons(c).length, today = c.write?.day === new Date().toDateString();
-  return `<div class="panel"><div class="row" style="gap:10px">${icon('w_quill_scroll', { frame: false, size: 34 })}<div class="grow"><b>Atelier du scribe</b><div class="small muted">${n ? `Écris les ${n} consonne${n > 1 ? 's' : ''} apprise${n > 1 ? 's' : ''} au doigt · ${today ? 'glyphe du jour fait' : 'glyphe du jour à écrire'}` : 'Apprends tes premières consonnes pour t\'y exercer.'}</div></div><button class="btn small" data-scribe ${n ? '' : 'disabled'}>Ouvrir</button></div></div>`;
+function scriptTiles(c) {
+  const n = learnedCons(c).length, done = c.write?.day === new Date().toDateString(), A = abcState(c);
+  return `<div class="btiles"><button class="btl hz" data-abc><span class="km qk">ក</span><span><b>Alphabet</b><span class="small muted">${A.have.length}/${A.all.length} lettres</span></span>${A.fresh.length ? `<em class="bnew">${A.fresh.length > 9 ? '9+' : A.fresh.length}</em>` : ''}</button><button class="btl hz ${n ? '' : 'none'}" data-scribe ${n ? '' : 'disabled'}>${icon('w_quill_scroll', { frame: false, size: 28 })}<span><b>Atelier du scribe</b><span class="small muted">${!n ? 'après ta 1re leçon' : done ? 'glyphe du jour fait' : 'glyphe du jour à écrire'}</span></span></button></div>`;
 }
 const medalIco = m => ['', '🥉', '🥈', '🥇'][m || 0];
 async function scribeView(back, keepY = 0) {   // keepY : position à retrouver quand on redessine après un essai
@@ -1598,11 +1643,10 @@ async function scribeView(back, keepY = 0) {   // keepY : position à retrouver 
   let h = 0; for (const ch of day + c.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
   const daily = L[h % Math.max(1, L.length)], gold = scribeGold(c), mageArc = c.cls === 'mage' && k_glyph(c);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Retour</button>
-    <div class="row" style="gap:12px;margin-top:8px">${icon('w_quill_scroll', { size: 60 })}<div><h2 style="margin:0">Atelier du scribe</h2><div class="small muted">Écrire le khmer au doigt, comme à la main</div></div></div>
+    ${headCard(icon('w_quill_scroll', { size: 48 }), 'Atelier du scribe', gold >= SCRIBE_GOLD ? 'Titre « le Scribe » obtenu' : `${gold}/${SCRIBE_GOLD} consonnes en or de mémoire · titre « le Scribe »`, { bar: gold / SCRIBE_GOLD * 100, col: '#ffd24a' })}
     <div class="panel gold"><h3>Glyphe du jour</h3>${done ? `<p class="small">Fait aujourd'hui ${medalIco(c.write.dayM)} · reviens demain.</p>` : `<p class="small">Écris de mémoire la consonne du jour. Bronze ou mieux : de l'XP et des pièces ; en or, un parchemin en plus.</p><button class="btn block" data-daily>Écrire le glyphe du jour</button>`}</div>
     <div class="panel"><h3>Tes consonnes</h3><p class="small muted">Touche une lettre pour l'écrire : repasser, recopier ou de mémoire. La médaille affichée est ta meilleure de mémoire.</p>
-      <div class="scribe-grid">${CONS_ROWS.flat().map(l => { const on = L.includes(l); return `<button ${on ? `data-sl="${l}"` : 'class="locked" disabled'}>${l}<i>${on ? medalIco(c.write.best[`${l}|memory`]) : ''}</i></button>`; }).join('')}</div>
-      <p class="small">Titre « le Scribe » : ${gold >= SCRIBE_GOLD ? 'obtenu' : `${gold} / ${SCRIBE_GOLD} consonnes en or de mémoire`}.</p></div>
+      <div class="scribe-grid">${CONS_ROWS.flat().map(l => { const on = L.includes(l); return `<button ${on ? `data-sl="${l}"` : 'class="locked" disabled'}>${l}<i>${on ? medalIco(c.write.best[`${l}|memory`]) : ''}</i></button>`; }).join('')}</div></div>
     ${mageArc ? `<div class="panel"><h3>${icon('sp_glyph', { frame: false, size: 22, color: '#b98cff' })} Entraînement aux glyphes</h3><p class="small muted">Les glyphes de ton Glyphe arcanique, sans enjeu : le modèle s'affiche 4 secondes, puis tu l'écris.</p><div class="row">${Object.entries(GLYPHS).map(([id, g]) => `<button class="btn ghost grow" data-gt="${id}">${icon(g.icon, { frame: false, size: 18, color: g.color })} ${g.name}</button>`).join('')}</div></div>` : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = back;
@@ -1673,10 +1717,6 @@ const revBtn = rv => rv.length ? [{ t: `Réviser la grammaire (${rv.length})`, c
 function abcButton(c, small) {
   const S = abcState(c);
   return `<button class="${small ? 'btn ghost small' : 'card abcbtn'}" data-abc aria-label="Alphabet"><span class="km">ក ខ</span>${small ? ' Alphabet' : `<span class="small muted">${S.have.length}/${S.all.length}</span>`}${S.fresh.length ? `<span class="tbadge">${S.fresh.length > 9 ? '9+' : S.fresh.length}</span>` : ''}</button>`;
-}
-function abcCard(c) {
-  const S = abcState(c), n = x => S[x].filter(S.got).length;
-  return `<button class="card abccard" data-abc><div class="glyph km">ក ខ គ</div><div class="grow"><b>Panneau de l'alphabet</b><div class="small muted">${n('cons')}/${S.cons.length} consonnes · ${n('vows') + n('ind')}/${S.vows.length + S.ind.length} voyelles</div>${S.have.length ? '' : '<div class="small">Chaque leçon validée y révèle ses lettres.</div>'}</div>${S.fresh.length ? `<span class="newtag">${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}</span>` : ''}</button>`;
 }
 function openAlphabet0(c, { current = [], focus = [] } = {}) {
   return new Promise(done => {
@@ -1786,7 +1826,7 @@ function startQuest(u, q) {
   if (tip) { c.tips = c.tips || {}; c.tips[`${u.id}.${q.id}`] = 1; saveLocal(); }
   const gp = gramOfQuest(u, q);
   const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
-  const p = modal(`<h2>${esc(q.title)}</h2><p class="small muted">${esc(fac(c, q.giver))}</p><p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title), esc(fac(c, q.giver)))}<p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
   wireSpeak($('.modal-bg'));
   p.then(r => {
     if (r !== 1) return;
@@ -1809,7 +1849,8 @@ function startElite(u) {
   const c = me(), e = u.elite, t = eliteTheme(c, u) || {};
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
-  modal(`<div class="center"><span class="elitering">${icon('elite', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span></div><h2>${esc(fac(c, e.name))}</h2><p>${esc(fac(c, e.story))}</p><p class="small muted"><span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span> ${holdTxt(Math.round(ERR_DMG * dmgK(u.levels[1], ELITE_TIER)), maxHP(c), holdErrors(c, dmgK(u.levels[1], ELITE_TIER)))} ${assaultTxt(3, { tier: ELITE_TIER, K: dmgK(u.levels[1], ELITE_TIER) })}</p>${atoutsHTML(c)}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  const K = dmgK(u.levels[1], ELITE_TIER);
+  modal(`${headArt(sceneArt = gateArt(t, true), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
@@ -1854,6 +1895,9 @@ function atoutsHTML(c) {
   const ad = activeDish(c), dd = ad && dishById(ad.id);
   return `<details class="atouts small"><summary>🎒 Tes atouts (${1 + tl.length + (br?.bonus ? 1 : 0) + (dd ? 1 : 0)})</summary><ul>${li(ab.name, ab.desc)}${br?.bonus ? li(br.name, br.bonus.desc) : ''}${dd ? li('🍲 ' + dd.name, dd.eff) : ''}${tl.map(t => li(t.name, t.desc)).join('')}</ul></details>`;
 }
+// Avant un combat : les chiffres utiles d'un coup d'œil ; le détail des coups se déplie
+const fightFacts = (c, hp, cost, errs, H, noPot) => `<div class="ffacts"><span>${icon('heart', { frame: false, size: 18, color: '#ff6a5a' })}<b>${hp}${H && !H.full && hp < H.max ? `<small>/${H.max}</small>` : ''}</b><i>PV</i></span><span>${icon('e_boom', { frame: false, size: 18, color: '#ffb35a' })}<b>−${cost}</b><i>par erreur</i></span><span>${icon('e_shield', { frame: false, size: 18, color: '#9fd0ff' })}<b>≈ ${errs}</b><i>erreur${errs > 1 ? 's' : ''} max</i></span>${noPot ? '' : `<span>${icon('potion', { frame: false, size: 18, color: '#e0584a' })}<b>${c.bag.potion || 0}</b><i>potions</i></span>`}</div>`;
+const howHits = (hold, ass, first = '') => `<details class="atouts small"><summary>⚔️ Comment il frappe</summary>${first}<p>${hold}</p><p>${ass}</p></details>`;
 const holdErrors = (c, K, hp = maxHP(c)) => Math.max(1, Math.floor(hp / Math.round(ERR_DMG * K)));
 // Les ennemis s'adaptent aux talents : chaque point de talent gagné (dépensé ou non) et le choix d'une
 // spécialisation rendent leurs coups plus forts, et les boss et élites demandent quelques bonnes réponses de plus.
@@ -1883,7 +1927,9 @@ function startBoss(u, b) {
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
   themeOn(dungTheme(dungeonOf(c, u)));
   const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
-  modal(`<div class="center">${icon('boss', { size: 64, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</div><h2>${esc(b.name)}</h2><p>${esc(b.story)}</p><p class="small"><b>Épreuve :</b> ${esc(b.skill)}</p><p class="small" data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p><p class="small muted">${holdTxt(Math.round(ERR_DMG * dmgK(u.levels[1], bossTier(c, u, b))), H.hp, holdErrors(c, dmgK(u.levels[1], bossTier(c, u, b)), H.hp))} ${assaultTxt(3, { tier: bossTier(c, u, b), K: dmgK(u.levels[1], bossTier(c, u, b)) })}</p>${atoutsHTML(c)}${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, dmgK(u.levels[1], bossTier(c, u, b))))}</span></div>` : ''}${b.mechanic?.noPotion ? '' : `<p class="small muted">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} Potions de soins : ${c.bag.potion || 0}</p>`}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
+  const tier = bossTier(c, u, b), K = dmgK(u.levels[1], tier);
+  modal(`${headArt(sceneArt = gateArt(t), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, b.mechanic?.noPotion)}
+    ${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, K))}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), H.hp, holdErrors(c, K, H.hp)), assaultTxt(3, { tier, K }), `<p data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p>`)}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
@@ -2692,14 +2738,15 @@ function examView() {
   const c = me(), E = D.exam, X = examOf(c);
   themeOn(RAID); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
   const ready = X.date !== today() || examForce, miss = examAudioMissing();
-  app.innerHTML = hudHTML(c) + `<div class="row" style="margin-top:8px"><button class="btn ghost small" data-back>‹ Carte</button></div>
-    <div class="panel center">${icon('pirateflag', { size: 72, color: RAID.c, bg: RAID.bg })}<h2>${esc(E.title)}</h2><p class="small muted">${esc(E.place || '')}</p><p>${esc(E.intro)}</p></div>
-    <div class="list">${E.rooms.map((r, k) => `<div class="card"><div class="ico">${ico(r.icon, { color: r.c, bg: r.bg })}</div><div class="grow"><b>${k + 1}. ${esc(r.epreuve)}</b><div class="small muted">${esc(r.boss)} · ${esc(r.place)}</div></div><div class="small">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : ''} / 25</div></div>`).join('')}</div>
-    ${X.best != null ? `<div class="panel center"><b>Meilleure note : ${fmtPts(X.best)} / 100</b>${X.passed ? ' · <span class="ok">Admis</span>' : ''}<div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}</div></div>` : ''}
-    <div class="panel"><h3>Récompenses</h3>${E.tiers.map(t => `<div class="tier ${X.tiers.includes(t.id) ? 'got' : ''}"><b>${t.min}+</b><div class="grow"><b>${esc(t.mention)}</b><div class="small">${esc(t.reward)}</div></div>${X.tiers.includes(t.id) ? ico('done', { color: '#7fd17f', size: 28, frame: false }) : ''}</div>`).join('')}<p class="small muted">Chaque palier ne se gagne qu'une fois. Comme au DELF, une épreuve sous 5 points sur 25 est éliminatoire.</p></div>
-    <div class="panel small"><h3>Règles</h3><ul class="rules"><li>Une tentative par jour ; ta meilleure note est gardée.</li><li>Pas de mort, pas de potion, pas de pouvoir de classe : seulement ton khmer.</li><li>À la 3e erreur dans une épreuve, le boss lance sa capacité : −1 point, et la question suivante devient plus dure. Puis de nouveau à la 6e…</li><li>Après chaque réponse, tu vois si elle est juste ; les notes ne tombent qu'à la fin.</li><li>Quitter en cours de route compte comme la tentative du jour.</li></ul></div>
+  app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${zoneArt('Baie-du-Butin')}<div class="pshade"></div><button class="pback" data-back>‹ Carte</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody"><h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
+    ${loreHTML(esc(E.intro), X.best == null)}
+    ${X.best != null ? `<div class="panel cookhead"><div class="row" style="gap:14px">${ringHTML(X.best / 100, fmtPts(X.best), X.passed ? '#5fbf70' : '#ffb35a', 58)}<div class="grow"><b class="ctitle">Meilleure note : ${fmtPts(X.best)} / 100</b><div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}${X.passed ? ' · <span class="ok">Admis</span>' : ''}</div></div></div></div>` : ''}
+    <div class="btiles xrooms">${E.rooms.map((r, k) => `<div class="btl" style="--sc:${r.c}">${icon(r.icon, { size: 44, color: r.c, bg: r.bg })}<b>${esc(r.epreuve)}</b><span class="small muted">${esc(r.boss)}</span><em class="xpt">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : '–'} / 25</em></div>`).join('')}</div>
+    <h3>Récompenses</h3><div class="steps">${E.tiers.map(t => `<div class="stp ${X.tiers.includes(t.id) ? 'ok' : ''}"><span class="nd">${X.tiers.includes(t.id) ? okNd() : `${t.min}+`}</span><span class="grow"><b>${esc(t.mention)}</b><span class="small muted">${esc(t.reward)}</span></span></div>`).join('')}</div>
     ${miss ? `<p class="small" style="color:#ffb38a">🔇 ${miss} enregistrement${miss > 1 ? 's' : ''} de l'examen ne ${miss > 1 ? 'sont' : 'est'} pas encore généré${miss > 1 ? 's' : ''} : lance tools/gen_audio.py avant de passer l'épreuve.</p>` : ''}
-    <button class="btn block" data-go ${ready ? '' : 'disabled'}>${ready ? 'Monter à l\'abordage' : 'Reviens demain pour une nouvelle tentative'}</button><div style="height:80px"></div>`;
+    <div class="bstick"><button class="btn block pgo" data-go ${ready ? '' : 'disabled'}>${ready ? 'Monter à l\'abordage' : 'Reviens demain pour une nouvelle tentative'}</button></div></div>`;
+  wireLore();
+  $('[data-xhelp]').onclick = () => modal(`<h2>Règles</h2><ul class="how"><li>Une tentative par jour ; ta meilleure note est gardée.</li><li>Pas de mort, pas de potion, pas de pouvoir de classe : seulement ton khmer.</li><li>À la 3e erreur dans une épreuve, le boss lance sa capacité : −1 point, et la question suivante devient plus dure. Puis de nouveau à la 6e…</li><li>Après chaque réponse, tu vois si elle est juste ; les notes ne tombent qu'à la fin.</li><li>Quitter en cours de route compte comme la tentative du jour.</li><li>Chaque palier de récompense ne se gagne qu'une fois. Comme au DELF, une épreuve sous 5 points sur 25 est éliminatoire.</li></ul>`, [{ t: 'Fermer' }]);
   $('[data-back]').onclick = () => { themeOff(); tab = 'map'; hub(); scrollTo(0, 0); };
   $('[data-go]').onclick = () => { examForce = false; runExam(c); };
   scrollTo(0, 0);
@@ -2727,7 +2774,7 @@ function examRoom(c, room, ri, list) {
   const typing = it => ['t', 'd', 'f'].includes(it.t);
   return new Promise(async done => {
     themeOn(room); listening(false); setScene('raidlore');   // le récit de la salle : musique de raid
-    await modal(`<div class="center">${icon(room.icon, { size: 64, color: room.c, bg: room.bg })}</div><p class="small muted center">Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}</p><h2>${esc(room.boss)}</h2><p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'À l\'abordage !' }]);
+    await modal(`${headArt(zoneArt('Baie-du-Butin'), esc(room.boss), `Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}`, `<span class="mico">${icon(room.icon, { size: 52, color: room.c, bg: room.bg })}</span>`)}<p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'À l\'abordage !' }]);
     setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');   // l'épreuve commence : silence
     document.body.classList.add('in-run');
     prefetchAudio(list.map(it => it.say).filter(Boolean));
@@ -2736,7 +2783,7 @@ function examRoom(c, room, ri, list) {
       <div class="row small exline"><span>${E.rooms.map((x, k) => `<i class="rdot ${k < ri ? 'done' : k === ri ? 'on' : ''}"></i>`).join('')} ${esc(room.epreuve)} · ${R.i + 1}/${list.length}</span><span class="grow"></span><span class="rage">${esc(A.name)} <b>${R.errs % 3}</b>/3</span></div>${R.timed && A.id !== 'spray' && A.id !== 'stone' ? `<div class="timer"><i data-timer></i></div>` : ''}</div>`;
     const show = () => {
       stop();
-      const it = list[R.i]; window.__azkItem = it; R.answered = false;
+      const it = list[R.i]; window.__azkItem = it; window.__azkAnswer = ok => answer(it, ok); R.answered = false;
       app.innerHTML = hud(it) + '<div id="ex"></div><div style="height:140px"></div>';
       scrollTo(0, 0);
       $('[data-quit]').onclick = quit;
@@ -2850,8 +2897,7 @@ async function examEnd(c, sj, res) {
   const why = total < 50 ? 'Il faut 50 points sur 100.' : 'Une épreuve sous 5 points sur 25 est éliminatoire, comme au DELF.';
   saveLocal();
   themeOn(RAID); sfx(passed ? 'win' : 'ko');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold releve"><div class="center">${icon('pirateflag', { size: 64, color: RAID.c, bg: RAID.bg })}</div>
-    <h2 class="center">Relevé de notes</h2><p class="center small muted">Examen final A1 · Repaire de la Voile sanglante · sujet ${sj} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  app.innerHTML = hudHTML(c) + `<div class="panel gold releve">${headArt(sceneArt = zoneArt('Baie-du-Butin'), 'Relevé de notes', '', `<span class="mico">${icon('pirateflag', { size: 52, color: RAID.c, bg: RAID.bg })}</span>`)}<p class="center small muted">Examen final A1 · Repaire de la Voile sanglante · sujet ${sj} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <table class="notes">${E.rooms.map((r, k) => `<tr class="${rooms[k] < 5 ? 'elim' : ''}"><td><b>${esc(r.epreuve)}</b><div class="small muted">${esc(r.boss)}${res[r.id].lost ? ` · ${esc(r.abil.name)} ×${res[r.id].lost}` : ''}</div></td><td class="n">${fmtPts(rooms[k])}<span class="muted"> / 25</span></td></tr>`).join('')}
     <tr class="tot"><td>Total</td><td class="n">${fmtPts(total)}<span class="muted"> / 100</span></td></tr></table>
     <div class="verdict ${passed ? 'ok' : 'ko'}">${passed ? 'Admis' : 'Non admis'}</div>
@@ -2924,9 +2970,12 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   // pour chaque objet : ce qu'il donne, et s'il a remplacé l'objet porté (équipé d'office quand il est meilleur)
   const lootInfo = loot.map(k => { const it = item(k), prev = it ? c.eq[it.slot] : null; giveItem(c, k); return { k, prev: prev !== k ? prev : null, on: it && c.eq[it.slot] === k }; });
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold center"><h1>${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</h1><div style="font-size:2rem">${starsHTML(stars)}</div><p><b>${esc(title)}</b></p><p>+${xpAll} XP · ${money(copper)}${extra ? `<br><span class="small muted">dont ${extra}</span>` : ''}</p>${msg ? `<p class="small">${msg}</p>` : ''}
-    ${lootInfo.map(lootHTML).join('')}
-    <button class="btn block" data-ok style="margin-top:12px">Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
+  const lvN = levelOf(c.xp), pc = Math.min(100, lvN.into / lvN.need * 100);
+  app.innerHTML = hudHTML(c) + `<div class="rend"><div class="poster lone">${sceneArt || zoneArt(fac(c, { A: 'Comté du Nord', H: 'Durotar' }))}<div class="pshade"></div><div class="pbody"><span class="bverd">${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</span><div class="bigstars">${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--i:${i}">★</i>`).join('')}</div><p class="pvs">${esc(title)}</p></div></div>
+    <div class="panel rgain"><div class="row"><b class="xpg">+${xpAll} XP</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<p class="small rmsg">${msg}</p>` : ''}</div>
+    ${lootInfo.map(lootHTML).join('')}</div><div class="bstick"><button class="btn block pgo" data-ok>Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
+  scrollTo(0, 0);
+  setTimeout(() => { const i = $('[data-xpb]'); if (i) i.style.width = i.dataset.xpb + '%'; }, 300);
   return new Promise(res => {
     const go = async v => { if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort : tu as maintenant ${maxHP(c)} points de vie.</p>`); } res(v); };
     $('[data-ok]').onclick = () => go();
@@ -3089,10 +3138,10 @@ function a2Choice(from) {
   themeOff(); if (from !== 'opts') goPart('a2');
   const c = me(), cur = c.a2?.mode;
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${from === 'opts' ? 'Options' : 'Carte'}</button>
-    <h2>Le choix de Medivh</h2>
+    <div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><div class="pbody"><h2>Le choix de Medivh</h2></div></div>
     <div class="panel"><p>Medivh referme le journal de bord de la Voile sanglante. « Tu lis, tu écoutes, tu réponds : le khmer n'est plus une langue étrangère pour toi. Pour la suite du voyage, comment veux-tu que je te parle ? »</p>
     <p>${kmHTML('ឥឡូវ អ្នកចង់រៀនបែបណា?')}</p><p class="small muted">« Maintenant, comment veux-tu apprendre ? »</p></div>
-    <div class="list">${A2_MODES.map(m => `<button class="card ${cur === m.id ? 'udone' : ''}" data-mode="${m.id}"><div class="ico">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}</div><div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
+    <div class="list">${A2_MODES.map(m => `<button class="pcard2 ${cur === m.id ? 'on' : ''}" style="--pc:${m.c}" data-mode="${m.id}">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}<div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
     <p class="small muted">Modifiable à tout moment dans les Options. Monter d'un mode : effet immédiat. Descendre : l'unité en cours compte dans le mode le plus bas. Les récompenses déjà gagnées restent.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; if (!c.a2?.mode) c.mapPart = 'a1'; hub(); };
@@ -3109,24 +3158,20 @@ function a2View() {
   goPart('a2');
   a2Seal(c); saveLocal();
   const M = A2_MODES.find(m => m.id === c.a2.mode), cur = a2Cur(c), cap = a2Cap(c), lv = levelOf(c.xp).level;
-  const seal = id => { let r = c.a2.seal?.[id]; if (r == null) return ''; if (r === 1 && !c.a2.tr?.[id]) r = 2; const m = A2_MODES[r]; return `<span class="small" style="color:${m.c}" title="Mode de l'unité">◆ ${esc(m.name)}</span>`; };
-  const card = p => {
-    const u = D.unitById[p.id], idx = u ? D.units.indexOf(u) : -1, open = u && unitUnlocked(c, idx), done = u && unitDone(c, u);
-    const qd = u ? u.quests.filter(q => questDone(c, u, q)).length : 0;
-    const sub = u ? `${qd}/${u.quests.length} quêtes · ${esc(fac(c, p.dungeon))}` : `Bientôt · ${esc(fac(c, p.dungeon))}`;
-    return `<button class="card ${open ? '' : 'locked'} ${done ? 'udone' : ''}" ${open ? `data-unit="${p.id}"` : 'disabled'}><div class="ico">${done ? ico('trophy') : open ? ico('quest', { color: '#ffd24a' }) : ico('lock', { color: 'var(--muted)' })}</div><div class="grow"><b class="ut">${esc(p.code)} · ${esc(p.title)}</b><div class="small muted">${esc(fac(c, p.zone))} · niv. ${p.levels[0]}–${p.levels[1]}</div><div class="small muted">${sub} ${seal(p.id)}</div></div></button>`;
-  };
+  const seal = id => { let r = c.a2.seal?.[id]; if (r == null) return ''; if (r === 1 && !c.a2.tr?.[id]) r = 2; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
   tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
-  app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + `
-    <h2>Partie A2 · niveaux 38 à 60</h2>
-    <div class="panel"><div class="switch"><div><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<div class="small muted">${esc(M.bonus)}</div></div><button class="btn small ghost" data-a2mode>Changer</button></div>
-    ${cap ? `<p class="small" style="margin-top:8px">Plafond : niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée${lv >= cap ? ' (atteint)' : ''}. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>` : ''}</div>
-    <div class="list">${(D.a2?.units || []).map(card).join('')}</div>
+const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p.id] && unitDone(c, D.unitById[p.id])).length;
+  app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
+    <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
+    ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
+    <div class="mhead"><h2>Partie A2 · niveaux 38 à 60</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     <p class="small muted center">Puis 5 raids de niveau 60 avant la Nouvelle Partie+.</p>` + tabsHTML();
+  $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice();
-  $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
+  wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }
 // accès direct pour les tests : window.__azkA2()

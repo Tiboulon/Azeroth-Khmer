@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.85.0 — Une vraie carte, et tout le reste au nouveau style
+*22 décembre 2026*
+
+- Carte : une grande affiche montre la prochaine étape, avec le paysage de sa région et un seul bouton « Continuer ». Dessous, quatre raccourcis (Révision, Écriture, Alphabet, Grimoire), puis toutes les unités en vignettes illustrées avec tes étoiles : plus besoin de déplier celles que tu as terminées.
+- Vingt paysages dessinés pour les régions d'Azeroth, du Comté du Nord aux Maleterres.
+- Nouveau fond d'écran : les tours de Hurlevent pour l'Alliance, les cornes d'Orgrimmar pour la Horde. Il s'assombrit pendant les leçons.
+- Unités et donjons : un parcours à étapes reliées (quêtes, élite, donjon ou boss), la prochaine étape en surbrillance. Le récit se replie : touche-le pour le lire en entier. Lexique et grammaire s'ouvrent depuis deux tuiles.
+- Avant un élite ou un boss, l'essentiel tient en quatre chiffres : tes PV, ce que coûte une erreur, combien tu peux en faire, tes potions. Le détail se déplie.
+- Fin de quête : étoiles animées, barre d'XP qui monte, bouton toujours visible.
+- Champs de bataille : le récit, les choix, le combat et l'issue de chaque scène se jouent maintenant dans le décor du champ.
+- Partie A2, écriture, atelier du scribe, examen final, journal de pêche, choix et création de personnage : même style que le reste.
+- Options : quatre onglets (Lecture, Son, Voix, Compte) au lieu d'une page de deux écrans et demi.
+
 ## 0.84.0 — Intendant agrandi, tous les menus refaits
 *22 décembre 2026*
 
