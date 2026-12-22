@@ -2,6 +2,7 @@
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
+import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
 import { renderItem, kmHTML, sayOf, replayOf, answerText, gramCardHTML, kmProse, wireSay } from './ex.js';
 import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS, letterLesson, consInfo, vowInfo, dotted, sylRead, solo } from './script.js';
@@ -278,13 +279,14 @@ const toBG = () => { tab = 'bastion'; bpane = 'bg'; hub(); scrollTo(0, 0); };
 /* ============ Ambiances des donjons et des élites ============ */
 const dungTheme = did => D.themes?.dungeons?.[did];
 const eliteTheme = (c, u) => D.themes?.elites?.[u.id]?.[c.faction] || D.themes?.elites?.[u.id]?.A;
-function themeOn(t) {
+// t : couleurs et type d'effet ; did : donjon, qui a son propre effet (js/fx.js)
+function themeOn(t, did = '') {
   if (!t) return themeOff();
-  const b = document.body;
+  const b = document.body, key = did || t.fx || 'dust';
   b.classList.add('themed'); b.style.setProperty('--tc', t.c); b.style.setProperty('--tbg', t.bg);
-  let fx = document.getElementById('fx');
-  if (!fx) { fx = document.createElement('div'); fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true'); b.prepend(fx); }
-  fx.className = 'fx-' + (t.fx || 'dust');
+  const old = document.getElementById('fx');
+  if (old?.dataset.k !== key || old?.dataset.c !== t.c) { old?.remove(); b.insertAdjacentHTML('afterbegin', fxCanvas(did, t, 'pagefx')); const x = document.querySelector('.pagefx'); if (x) { x.id = 'fx'; delete x.dataset.fx; } }
+  runFx();
 }
 function themeOff() {
   const b = document.body;
@@ -299,6 +301,7 @@ function hub() {
   document.body.dataset.f = c.faction;
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
   setA2Run(false); goPart(tab === 'map' ? 'a1' : part()); trSoftOn(c);
+  setFx(c.opts.fx !== false);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   if (tab === 'city') tab = 'bastion';
   if (tab === 'prof' && !profOpen(c)) tab = 'map';
@@ -663,7 +666,8 @@ function optView(c) {
   const k = clsOf(c), M = A2_MODES.find(m => m.id === c.a2?.mode), body = {
     game: () => `<div class="panel swl">${swRow('data-tr', c.opts.translit, 'Translittération', 'Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.')}
       ${c.opts.translit ? swRow('data-trsoft', c.opts.trSoft, 'Translittération douce', 'La prononciation est floutée : touche-la pour la voir. Lis d\'abord, vérifie ensuite.') : ''}
-      ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}</div>
+      ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}
+      ${swRow('data-fxsw', c.opts.fx !== false, 'Effets d\'ambiance', 'Braises, bulles, brume, chauves-souris… dans les donjons. Coupe-les pour économiser la batterie.')}</div>
       ${c.a2?.mode || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>Mode de la partie A2</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}`,
     snd: () => sndPanel(c),
     voice: () => `<div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn block" data-offdl disabled>Télécharger toutes les voix</button></div>
@@ -696,6 +700,7 @@ wire.opt = c => {
   wireOffline();
   on('[data-tr]', () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée dans la partie A2.'); c.opts.translit = !c.opts.translit; saveLocal(); re(); });
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); re(); });
+  on('[data-fxsw]', () => { c.opts.fx = c.opts.fx === false; saveLocal(); re(); });
   on('[data-sk]', () => { c.scriptSkip = !c.scriptSkip; saveLocal(); re(); });
   on('[data-code]', async () => {
     c.lastBackup = new Date().toLocaleDateString('fr-FR'); saveLocal();
@@ -1491,11 +1496,11 @@ function unitView(id) {
 function dungeonView(u) {
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = c.drun?.did === did && c.drun.beat.length ? c.drun : null;
-  themeOn(dungTheme(did));
+  themeOn(dungTheme(did), did);
   let prevDone = true;
   const nb = d.bosses.find(b => !bossDone(c, did, b));
   const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${fl ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`;
-  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, did)}<div class="pshade"></div><button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, did)}${fxCanvas(did, t)}<div class="pshade"></div><button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
   ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}
   <div class="flawl small ${fl ? 'got' : ''}">${fl ? `<b class="flawtag">🛡️ Traversé sans mourir${fl > 1 ? ` (×${fl})` : ''}</b>` : ''}<span class="muted">${flTxt}</span></div>
   ${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small block" data-portal style="margin-bottom:10px">🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}
@@ -1850,7 +1855,7 @@ function startElite(u) {
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
   const K = dmgK(u.levels[1], ELITE_TIER);
-  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) + fxCanvas('', t), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
@@ -1925,10 +1930,10 @@ function bossStartHP(c, did) {
 function startBoss(u, b) {
   goPart(partOfUnit(u));
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
-  themeOn(dungTheme(dungeonOf(c, u)));
+  themeOn(dungTheme(did), did);
   const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
   const tier = bossTier(c, u, b), K = dmgK(u.levels[1], tier);
-  modal(`${headArt(sceneArt = gateArt(t, did), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, b.mechanic?.noPotion)}
+  modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, b.mechanic?.noPotion)}
     ${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, K))}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), H.hp, holdErrors(c, K, H.hp)), assaultTxt(3, { tier, K }), `<p data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p>`)}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }

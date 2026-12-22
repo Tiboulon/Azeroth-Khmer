@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.87.0 — Des donjons vivants
+*22 décembre 2026*
+
+- Les effets des donjons, cachés depuis la 0.85.0 par le nouveau fond, sont de retour en mieux : chacun des 17 donjons a le sien. Lave et braises à Ragefeu, âmes errantes au Cimetière écarlate, engrenages et arcs électriques à Gnomeregan, poissons et rayons d'eau à Brassenoire, orage et chauves-souris à Ombrecroc, runes khmères qui s'allument à Uldaman, tempête de sable à Zul'Farrak, l'ombre d'un dragon au Sanctuaire d'Atal'Hakkar…
+- Les entrées bougent aussi : torches, lanterne, roues dentées, cascade, yeux qui clignent.
+- Dans un donjon, le fond prend la couleur du lieu au lieu du paysage de ta faction. Les élites et l'examen ont aussi leurs nouveaux effets.
+- Options, onglet Lecture : « Effets d'ambiance » permet de les couper pour économiser la batterie.
+- Loch Modan : les sapins sont sur la rive. Les Tarides : un kodo et son petit. Piste des Mirages : un train à vapeur.
+
 ## 0.86.0 — Des lieux et des visages fidèles à Azeroth
 *22 décembre 2026*
 
