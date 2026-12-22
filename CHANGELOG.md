@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.83.0 — Champs de bataille refaits
+*22 décembre 2026*
+
+- Bastion, volet Champs de bataille : chaque champ a son affiche illustrée (forêt d'Orneval, vallée d'Arathi, temples d'Angkor, neiges d'Alterac), avec les deux camps, ses gains et tes victoires. On passe de l'une à l'autre en glissant. La page fait un peu plus d'un écran au lieu de 2,6.
+- Rang, jetons, escouade et intendant tiennent en quelques cartes. Toucher le rang ouvre la liste des 14 rangs ; toucher les jetons explique comment en gagner. L'intendant a sa vitrine : toucher un objet montre ses caractéristiques et permet de l'acheter.
+- Préparation : escouade en portraits, moment clé et sort de rang en deux cartes, provisions à cocher d'un geste, et le bouton « Lancer la bataille » toujours visible. Le récit et les conseils sont derrière le « ? ».
+- Entrée en bataille : les deux camps se heurtent à l'écran (toucher pour passer). Écran de fin refait : verdict, score, honneur qui monte, progression vers le rang suivant et butin.
+- Nouveau, l'appel aux armes : chaque jour, un champ ouvert est à l'honneur, et ta première victoire du jour y rapporte 50 % d'honneur en plus. Les séries de victoires sont aussi comptées, pour la gloire.
+
 ## 0.82.4 — Voix : « stressé »
 *22 décembre 2026*
 
