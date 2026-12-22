@@ -162,7 +162,9 @@
   "Fermer": "បិទ",
   "PV": "PV",
   "Cette unité arrive bientôt.": "មេរៀននេះនឹងមកដល់ឆាប់ៗ។",
-  "Termine d'abord l'unité d'avant.": "សូមបញ្ចប់មេរៀនមុនសិន។"
+  "Termine d'abord l'unité d'avant.": "សូមបញ្ចប់មេរៀនមុនសិន។",
+  "Grebmar siffle : la meute revient !": "Grebmar ហួច៖ ឆ្កែត្រឡប់មកវិញ!",
+  "Un molosse s'enfuit": "ឆ្កែមួយរត់ចេញ"
  },
  "rx": [
   [
@@ -392,6 +394,26 @@
   [
    "^Plafond : niveau (\\d+) \\(atteint\\)$",
    "កម្រិតអតិបរមា៖ #1 (ដល់ហើយ)"
+  ],
+  [
+   "^(\\d+) molosses? : une erreur coûte (\\d+) PV de plus$",
+   "ឆ្កែ #1៖ ខុសម្ដង ខាត $2 PV ថែម"
+  ],
+  [
+   "^la meute est loin$",
+   "ឆ្កែរត់អស់ហើយ"
+  ],
+  [
+   "^(.+) : touche une cellule pour regarder dedans, puis encore pour choisir$",
+   "$1៖ ចុចម្ដងដើម្បីមើល ចុចម្ដងទៀតដើម្បីជ្រើស"
+  ],
+  [
+   "^La jauge déborde ! −(\\d+)$",
+   "ក្ដៅពេក! −$1"
+  ],
+  [
+   "^Les molosses te mordent −(\\d+)$",
+   "ឆ្កែខាំអ្នក −$1"
   ]
  ]
 }

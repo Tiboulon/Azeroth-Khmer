@@ -1033,3 +1033,8 @@ details.atouts{margin:8px 0;padding:0 12px;border:1px solid #ffffff1f;border-rad
 body.themed::after{background:radial-gradient(130% 75% at 50% 18%,color-mix(in srgb,var(--tbg) 92%,#060403),color-mix(in srgb,var(--tbg) 52%,#060403) 55%,color-mix(in srgb,var(--tbg) 26%,#060403))}
 body.themed.in-run::after{background:radial-gradient(130% 75% at 50% 18%,color-mix(in srgb,var(--tbg) 68%,#060403),color-mix(in srgb,var(--tbg) 34%,#060403) 60%,color-mix(in srgb,var(--tbg) 18%,#060403))}
 body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4px;padding-bottom:4px}body.themed .flawl{background:#0b0806b8}
+/* Prison de Rochenoire (A2-03) : jauge de chaleur, réponses derrière les barreaux */
+.heatbar .stbar{border-color:#a8522a}.heatbar .stbar i{background:linear-gradient(90deg,#ffb84a,#ff5a1a)}.heatbar b{color:#ffc890}
+#ex .opt.caged{color:transparent;position:relative;overflow:hidden;background:#17110e;border-color:#6a5a4c}
+#ex .opt.caged *{visibility:hidden}
+#ex .opt.caged::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#d8b070 0 5px,transparent 6px),linear-gradient(#d8b070,#d8b070) 50% 62%/4px 9px no-repeat,radial-gradient(circle at 50% 50%,#2a211b 0 17px,#8a7a68 17px 19px,transparent 20px),linear-gradient(#8a7a68,#4a4038) 0 12%/100% 5px no-repeat,linear-gradient(#8a7a68,#4a4038) 0 88%/100% 5px no-repeat,repeating-linear-gradient(90deg,transparent 0 24px,#4a4038 24px 26px,#a89884 26px 28px,#4a4038 28px 31px)}

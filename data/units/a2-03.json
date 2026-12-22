@@ -1,0 +1,1950 @@
+{
+ "id": "a2-03",
+ "code": "A2-03",
+ "title": "Comme à la maison",
+ "levels": [
+  42,
+  44
+ ],
+ "zone": {
+  "A": "Gorge des Vents brûlants",
+  "H": "Gorge des Vents brûlants"
+ },
+ "intro": {
+  "A": "Dans la Gorge des Vents brûlants, la cendre tombe comme de la neige et la Confrérie du Thorium manque de toits. À la Halte du Thorium, Lanie Reed et les forgerons cherchent une chambre, partagent une maison, accrochent des rideaux contre la poussière. Tout près, sous le Mont Rochenoire, les Sombrefer proposent un tout autre logement : une cellule.",
+  "H": "Dans la Gorge des Vents brûlants, la cendre tombe comme de la neige et la Confrérie du Thorium manque de toits. À la Halte du Thorium, Grisha et les forgerons cherchent une chambre, partagent une maison, accrochent des rideaux contre la poussière. Tout près, sous le Mont Rochenoire, les Sombrefer proposent un tout autre logement : une cellule."
+ },
+ "km": {
+  "title": "ដូចនៅផ្ទះ",
+  "intro": {
+   "A": "នៅ Gorge des Vents brûlants ផេះធ្លាក់ដូចព្រិល ហើយផ្ទះមិនគ្រប់គ្រាន់ទេ។ នៅ Halte du Thorium Lanie Reed និងជាងដែករកបន្ទប់ជួល រស់នៅជាមួយគ្នា ហើយតុបតែងផ្ទះ។ នៅក្រោមភ្នំ Rochenoire ពួក Sombrefer មានបន្ទប់ផ្សេង៖ គុក។",
+   "H": "នៅ Gorge des Vents brûlants ផេះធ្លាក់ដូចព្រិល ហើយផ្ទះមិនគ្រប់គ្រាន់ទេ។ នៅ Halte du Thorium Grisha និងជាងដែករកបន្ទប់ជួល រស់នៅជាមួយគ្នា ហើយតុបតែងផ្ទះ។ នៅក្រោមភ្នំ Rochenoire ពួក Sombrefer មានបន្ទប់ផ្សេង៖ គុក។"
+  }
+ },
+ "lexicon": [
+  [
+   "ប្រកាស",
+   "l'annonce"
+  ],
+  [
+   "អាផាតមិន",
+   "l'appartement"
+  ],
+  [
+   "អគារ",
+   "l'immeuble"
+  ],
+  [
+   "ជណ្ដើរ",
+   "l'escalier"
+  ],
+  [
+   "ជណ្ដើរយន្ត",
+   "l'ascenseur"
+  ],
+  [
+   "អ្នកជួល",
+   "le/la locataire"
+  ],
+  [
+   "ប្រាក់កក់",
+   "la caution"
+  ],
+  [
+   "ថ្លៃទឹកភ្លើង",
+   "les charges (eau, électricité)"
+  ],
+  [
+   "ទូលាយ",
+   "spacieux"
+  ],
+  [
+   "ចង្អៀត",
+   "étroit, exigu"
+  ],
+  [
+   "ភ្លឺ",
+   "clair, lumineux"
+  ],
+  [
+   "យ៉រ",
+   "le balcon"
+  ],
+  [
+   "សង្កាត់",
+   "le quartier"
+  ],
+  [
+   "មានសុវត្ថិភាព",
+   "sûr, en sécurité"
+  ],
+  [
+   "សួនសាធារណៈ",
+   "le parc, le jardin public"
+  ],
+  [
+   "គ្រឿងសង្ហារិម",
+   "les meubles"
+  ],
+  [
+   "តុបតែង",
+   "décorer"
+  ],
+  [
+   "វាំងនន",
+   "le rideau"
+  ],
+  [
+   "ព្រំ",
+   "le tapis"
+  ],
+  [
+   "ធ្នើរ",
+   "l'étagère"
+  ],
+  [
+   "កញ្ចក់",
+   "le miroir"
+  ],
+  [
+   "កខ្វក់",
+   "sale"
+  ],
+  [
+   "មិត្តរួមបន្ទប់",
+   "le/la colocataire"
+  ],
+  [
+   "រស់នៅជាមួយគ្នា",
+   "habiter ensemble"
+  ],
+  [
+   "ចែកគ្នា",
+   "partager"
+  ],
+  [
+   "វេន",
+   "le tour (chacun son tour)"
+  ],
+  [
+   "ជួយគ្នា",
+   "s'entraider"
+  ],
+  [
+   "ខ្ចី",
+   "emprunter"
+  ],
+  [
+   "រញ៉េរញ៉ៃ",
+   "en désordre"
+  ],
+  [
+   "ឈ្លោះគ្នា",
+   "se disputer"
+  ],
+  [
+   "ខកចិត្ត",
+   "être déçu"
+  ],
+  [
+   "ស្ដាយណាស់",
+   "quel dommage !"
+  ],
+  [
+   "លួងលោម",
+   "consoler, réconforter"
+  ],
+  [
+   "លើកទឹកចិត្ត",
+   "encourager"
+  ],
+  [
+   "បាក់ទឹកចិត្ត",
+   "se décourager"
+  ],
+  [
+   "មិនអីទេ",
+   "ce n'est pas grave"
+  ],
+  [
+   "ឡើងផ្ទះថ្មី",
+   "pendre la crémaillère"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Rekk'tilac",
+   "H": "Smoldar"
+  },
+  "story": {
+   "A": "Rekk'tilac, une araignée de lave géante, a tissé sa toile dans la seule maison vide de la Gorge : plus personne n'ose la visiter. Montre que tu sais tout du logement idéal… et donne-lui congé.",
+   "H": "Smoldar, un colosse de roche en fusion, s'est couché au fond du Puits de scories, là où les mineurs voulaient bâtir leurs maisons. Montre que tu connais les règles de la vie en commun… et mets-le à la porte."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "venom",
+    "name": "Venin brûlant",
+    "win": "tu évites les crochets : riposte double",
+    "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose",
+    "km": {
+     "name": "ពិសក្ដៅ",
+     "win": "អ្នកគេចពីធ្មេញវា៖ វាយតបពីរដង",
+     "lose": "ពិសធ្វើឲ្យអ្នកខាត 2 PV រាល់វិនាទី រហូតដល់អ្នកឆ្លើយត្រូវ ហើយខុសម្ដង ពិសកើនឡើង"
+    }
+   },
+   "H": {
+    "id": "smash",
+    "name": "Poing de magma",
+    "win": "il perd l'équilibre : riposte double, et il saute son prochain assaut",
+    "lose": "le poing s'abat, 40 PV",
+    "km": {
+     "name": "កណ្ដាប់ដៃភ្លើង",
+     "win": "វាដួល៖ វាយតបពីរដង ហើយវាមិនវាយលុកលើកក្រោយទេ",
+     "lose": "កណ្ដាប់ដៃធ្លាក់មកលើអ្នក 40 PV"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Rekk'tilac ជាពីងពាងភ្លើងធំមួយ។ វារស់នៅក្នុងផ្ទះទំនេរតែមួយនៅទីនេះ ហើយគ្មានអ្នកណាហ៊ានចូលមើលទេ។ បង្ហាញថាអ្នកចេះនិយាយពីផ្ទះ ហើយបណ្ដេញវាចេញ។",
+    "H": "Smoldar ជាយក្សថ្មភ្លើង។ វាដេកនៅកន្លែងដែលអ្នកជីករ៉ែចង់ធ្វើផ្ទះ។ បង្ហាញថាអ្នកចេះរស់នៅជាមួយគ្នា ហើយបណ្ដេញវាចេញ។"
+   }
+  }
+ },
+ "dungeon": "brd1",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "À louer",
+   "giver": {
+    "A": "Lanie Reed",
+    "H": "Grisha"
+   },
+   "story": "À la Halte du Thorium, il n'y a pas assez de lits : la gardienne des montures dort dans le foin et rêve d'un vrai toit. Au milieu du camp, un panneau est couvert de petites annonces. Apprends à les lire et à parler d'un logement à louer.",
+   "km": {
+    "title": "ផ្ទះជួល",
+    "story": "នៅ Halte du Thorium គ្រែមិនគ្រប់គ្រាន់ទេ។ អ្នកថែសត្វជិះដេកលើស្មៅ ហើយចង់បានផ្ទះមួយ។ នៅកណ្ដាលភូមិ មានប្រកាសច្រើន។ រៀនអានវា ហើយនិយាយពីផ្ទះជួល។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Annonce au panneau de la Halte du Thorium",
+     "title": "អាផាតមិនសម្រាប់ជួល",
+     "lines": [
+      "អាផាតមិននៅជាន់ទីបី ក្នុងអគារថ្មី។",
+      "មានបន្ទប់គេងពីរ ផ្ទះបាយ បន្ទប់ទឹក និងយ៉រមួយ។",
+      "គ្មានជណ្ដើរយន្តទេ ប៉ុន្តែជណ្ដើរធំ ហើយភ្លឺ។",
+      "នៅជិតផ្សារ ហើយសង្កាត់ស្ងាត់ណាស់។",
+      "ថ្លៃឈ្នួល ២០០ ដុល្លារក្នុងមួយខែ មិនរួមថ្លៃទឹកភ្លើងទេ។",
+      "ប្រាក់កក់មួយខែ។",
+      "សូមតេមកម្ចាស់ផ្ទះ ក្រោយម៉ោងប្រាំល្ងាច។"
+     ],
+     "km": {
+      "label": "ប្រកាសនៅ Halte du Thorium"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il payer chaque mois en plus du loyer ?",
+      "opts": [
+       "l'eau et l'électricité",
+       "le parking",
+       "le ménage de l'escalier par le gardien"
+      ],
+      "km": {
+       "q": "ក្រៅពីថ្លៃឈ្នួល រាល់ខែត្រូវបង់អ្វីទៀត?",
+       "opts": [
+        "ទឹក និងភ្លើង",
+        "ចំណតឡាន",
+        "អ្នកសម្អាតជណ្ដើរ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi ce logement ne convient-il pas à une personne qui a mal aux jambes ?",
+      "opts": [
+       "on ne peut y monter qu'à pied",
+       "il est loin de tout",
+       "les chambres sont trop petites"
+      ],
+      "km": {
+       "q": "ហេតុអីផ្ទះនេះមិនល្អសម្រាប់អ្នកឈឺជើង?",
+       "opts": [
+        "ត្រូវដើរឡើង គ្មានម៉ាស៊ីនទេ",
+        "វានៅឆ្ងាយពីអ្វីៗទាំងអស់",
+        "បន្ទប់គេងតូចពេក"
+       ]
+      }
+     },
+     {
+      "q": "À quel moment peut-on appeler le propriétaire ?",
+      "opts": [
+       "en fin de journée",
+       "tôt le matin",
+       "à l'heure du déjeuner"
+      ],
+      "km": {
+       "q": "អាចតេទៅម្ចាស់ផ្ទះពេលណា?",
+       "opts": [
+        "ពេលថ្ងៃជិតអស់",
+        "ពីព្រលឹម",
+        "ពេលញ៉ាំបាយថ្ងៃត្រង់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រកាស",
+       "l'annonce"
+      ],
+      [
+       "អាផាតមិន",
+       "l'appartement"
+      ],
+      [
+       "អគារ",
+       "l'immeuble"
+      ],
+      [
+       "ជណ្ដើរ",
+       "l'escalier"
+      ],
+      [
+       "អ្នកជួល",
+       "le locataire"
+      ],
+      [
+       "ប្រាក់កក់",
+       "la caution"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je cherche un appartement à louer. »",
+     "opts": [
+      "ខ្ញុំរកអាផាតមិនជួល",
+      "ខ្ញុំលក់អាផាតមិនរបស់ខ្ញុំ",
+      "ខ្ញុំជួសជុលអាផាតមិន"
+     ],
+     "a": "ខ្ញុំរកអាផាតមិនជួល",
+     "km": {
+      "q": "អ្នកចង់រស់នៅក្នុងអគារមួយ ប៉ុន្តែអ្នកមិនទិញទេ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អគារនេះគ្មានជណ្ដើរយន្តទេ ត្រូវឡើងជណ្ដើរ",
+     "q": "Pourquoi cet immeuble est-il fatigant ?",
+     "opts": [
+      "il faut toujours monter à pied",
+      "il est au bout du village",
+      "la porte d'entrée est souvent cassée"
+     ],
+     "a": "il faut toujours monter à pied",
+     "km": {
+      "q": "ហេតុអីនៅអគារនេះអស់កម្លាំង?",
+      "opts": [
+       "ត្រូវដើរឡើងរាល់ថ្ងៃ",
+       "វានៅឆ្ងាយពីភូមិ",
+       "ទ្វារធំខូច"
+      ],
+      "a": "ត្រូវដើរឡើងរាល់ថ្ងៃ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "អាផាតមិននោះនៅជាន់ទីប៉ុន្មាន?",
+     "fr": "Cet appartement est à quel étage ?",
+     "opts": [
+      "ជាន់ទីបី ហើយមានជណ្ដើរយន្ត",
+      "ប្រាក់កក់ពីរខែ",
+      "អ្នកជួលចិត្តល្អណាស់"
+     ],
+     "a": "ជាន់ទីបី ហើយមានជណ្ដើរយន្ត"
+    },
+    {
+     "t": "g",
+     "q": "___នៅមុខហាងនិយាយថា មានបន្ទប់ទំនេរ",
+     "fr": "L'annonce devant la boutique dit qu'il y a une chambre libre.",
+     "opts": [
+      "ប្រកាស",
+      "ប្រាក់កក់",
+      "ជណ្ដើរ"
+     ],
+     "a": "ប្រកាស"
+    },
+    {
+     "t": "o",
+     "fr": "Avant d'emménager, il faut payer un mois de caution.",
+     "words": [
+      "មុនចូលនៅ",
+      "ត្រូវបង់",
+      "ប្រាក់កក់",
+      "មួយខែ"
+     ],
+     "km": {
+      "fr": "អ្នកជួលថ្មីត្រូវឲ្យលុយអ្វីដល់ម្ចាស់ផ្ទះ មុនយកកូនសោ?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le bâtiment",
+      "L'argent"
+     ],
+     "items": [
+      [
+       "អគារ",
+       0
+      ],
+      [
+       "ជណ្ដើរ",
+       0
+      ],
+      [
+       "ជណ្ដើរយន្ត",
+       0
+      ],
+      [
+       "ជាន់លើ",
+       0
+      ],
+      [
+       "ប្រាក់កក់",
+       1
+      ],
+      [
+       "ថ្លៃទឹកភ្លើង",
+       1
+      ],
+      [
+       "ប្រាក់ខែ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ផ្ទះ",
+       "លុយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'immeuble n'a pas d'ascenseur. »",
+     "toks": [
+      "អគារនេះ",
+      "មាន",
+      "ជណ្ដើរយន្ត",
+      "ទេ"
+     ],
+     "bad": 1,
+     "fix": "អគារនេះគ្មានជណ្ដើរយន្តទេ",
+     "km": {
+      "ctx": "នៅអគារនេះ គ្រប់គ្នាត្រូវដើរឡើង ព្រោះគ្មានម៉ាស៊ីន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'appartement » en khmer.",
+     "a": [
+      "អាផាតមិន",
+      "អាផាតម៉ិន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្ទះមួយក្នុងអគារធំ។ (អា…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អាផាតមិននេះមានជណ្ដើរយន្ត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« L'eau et l'électricité ne sont pas comprises. »",
+     "opts": [
+      "មិនរួមថ្លៃទឹកភ្លើងទេ",
+      "រួមទាំងថ្លៃទឹកភ្លើង",
+      "មិនយកប្រាក់កក់ទេ"
+     ],
+     "a": "មិនរួមថ្លៃទឹកភ្លើងទេ",
+     "km": {
+      "q": "ក្រៅពីថ្លៃឈ្នួល អ្នកជួលត្រូវបង់ទឹក និងភ្លើងខ្លួនឯង។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អ្នកជួលមុនបានរើទៅខេត្តហើយ",
+     "q": "Pourquoi le logement est-il libre ?",
+     "opts": [
+      "l'ancien occupant vit maintenant en province",
+      "l'immeuble vient tout juste d'être construit",
+      "le propriétaire l'a vendu"
+     ],
+     "a": "l'ancien occupant vit maintenant en province",
+     "km": {
+      "q": "ហេតុអីផ្ទះនេះទំនេរ?",
+      "opts": [
+       "អ្នកនៅមុនឥឡូវរស់នៅខេត្ត",
+       "អគារនេះថ្មី",
+       "ម្ចាស់ផ្ទះលក់វាហើយ"
+      ],
+      "a": "អ្នកនៅមុនឥឡូវរស់នៅខេត្ត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំជា___ មិនមែនជាម្ចាស់ផ្ទះទេ",
+     "fr": "Je suis locataire, pas propriétaire.",
+     "opts": [
+      "អ្នកជួល",
+      "ប្រកាស",
+      "អគារ"
+     ],
+     "a": "អ្នកជួល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "ត្រូវបង់ប្រាក់កក់ប៉ុន្មានខែ?",
+     "fr": "Il faut payer combien de mois de caution ?",
+     "opts": [
+      "ពីរខែ មុនយកកូនសោ",
+      "ជាន់ទីពីរ ខាងឆ្វេង",
+      "បាទ ខ្ញុំជាអ្នកជួល"
+     ],
+     "a": "ពីរខែ មុនយកកូនសោ"
+    },
+    {
+     "t": "o",
+     "fr": "L'escalier de l'immeuble est à côté de la porte.",
+     "words": [
+      "ជណ្ដើរអគារ",
+      "នៅ",
+      "ក្បែរ",
+      "ទ្វារ"
+     ],
+     "km": {
+      "fr": "ចូលអគារ ហើយអ្នកឃើញជណ្ដើរភ្លាម។ វានៅឯណា?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'escalier » en khmer.",
+     "a": [
+      "ជណ្ដើរ",
+      "ជណ្តើរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងដើរលើវា ដើម្បីទៅជាន់លើ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est un immeuble de dix étages. »",
+     "opts": [
+      "នេះជាអគារដប់ជាន់",
+      "នេះជាបន្ទប់លេខដប់",
+      "អគារនេះមានអ្នកជួលដប់នាក់"
+     ],
+     "a": "នេះជាអគារដប់ជាន់",
+     "km": {
+      "q": "ផ្ទះនេះខ្ពស់ណាស់៖ ជាន់លើគេ គឺជាន់ទី ១០។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ចាស់ផ្ទះសុំប្រាក់កក់ពីរខែ ប៉ុន្តែខ្ញុំមានលុយតែមួយខែ",
+     "q": "Quel est le problème de cette personne ?",
+     "opts": [
+      "elle n'a pas assez pour la caution",
+      "son loyer vient encore d'augmenter",
+      "le propriétaire refuse son chien"
+     ],
+     "a": "elle n'a pas assez pour la caution",
+     "km": {
+      "q": "គាត់មានបញ្ហាអី?",
+      "opts": [
+       "លុយមិនគ្រប់សម្រាប់កក់",
+       "ថ្លៃឈ្នួលឡើង",
+       "ម្ចាស់ផ្ទះមិនចូលចិត្តឆ្កែគាត់"
+      ],
+      "a": "លុយមិនគ្រប់សម្រាប់កក់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Plus grand, moins cher",
+   "giver": {
+    "A": "Lanie Reed",
+    "H": "Grisha"
+   },
+   "story": "Deux logements sont encore libres : une grande pièce près des forges bruyantes, et un petit appartement au calme, à côté du parc. Lequel choisir ? Apprends à comparer les logements et les quartiers.",
+   "km": {
+    "title": "ធំជាង ថោកជាង",
+    "story": "នៅមានផ្ទះពីរទំនេរ៖ បន្ទប់ធំមួយ តែអ៊ូអរ និងអាផាតមិនតូចមួយ តែស្ងាត់ ក្បែរសួនសាធារណៈ។ យកមួយណា? រៀនប្រៀបធៀបផ្ទះ និងសង្កាត់។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ទូលាយ",
+       "spacieux"
+      ],
+      [
+       "ចង្អៀត",
+       "étroit, exigu"
+      ],
+      [
+       "ភ្លឺ",
+       "lumineux"
+      ],
+      [
+       "យ៉រ",
+       "le balcon"
+      ],
+      [
+       "សង្កាត់",
+       "le quartier"
+      ],
+      [
+       "សួនសាធារណៈ",
+       "le parc"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ce quartier-ci est plus sûr que ce quartier-là. »",
+     "opts": [
+      "សង្កាត់នេះមានសុវត្ថិភាពជាងសង្កាត់នោះ",
+      "សង្កាត់នេះឆ្ងាយជាងសង្កាត់នោះ",
+      "សង្កាត់នេះមានសុវត្ថិភាពដូចសង្កាត់នោះ"
+     ],
+     "a": "សង្កាត់នេះមានសុវត្ថិភាពជាងសង្កាត់នោះ",
+     "km": {
+      "q": "នៅសង្កាត់នោះ មានចោរច្រើន។ នៅសង្កាត់នេះ គ្មានចោរទេ។ និយាយពីសង្កាត់នេះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បន្ទប់នេះចង្អៀតពេក ដាក់គ្រែមិនបានទេ",
+     "q": "Quel est le défaut de cette pièce ?",
+     "opts": [
+      "un lit n'y rentre pas",
+      "elle est trop sombre",
+      "elle est trop bruyante"
+     ],
+     "a": "un lit n'y rentre pas",
+     "km": {
+      "q": "បន្ទប់នេះមានបញ្ហាអី?",
+      "opts": [
+       "តូចពេកសម្រាប់គេង",
+       "ងងឹតពេក",
+       "អ៊ូអរពេក"
+      ],
+      "a": "តូចពេកសម្រាប់គេង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "បងចូលចិត្តមួយណាជាង?",
+     "fr": "Tu préfères lequel ?",
+     "opts": [
+      "មួយដែលមានយ៉រ ព្រោះវាភ្លឺជាង",
+      "ខ្ញុំរស់នៅទីនេះបីឆ្នាំហើយ",
+      "យើងទៅសួនសាធារណៈស្អែក"
+     ],
+     "a": "មួយដែលមានយ៉រ ព្រោះវាភ្លឺជាង"
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះខ្ញុំមានបន្ទប់បួន ___ផ្ទះបងដែលមានតែពីរ",
+     "fr": "Ma maison a quatre pièces : plus que la tienne, qui n'en a que deux.",
+     "opts": [
+      "ច្រើនជាង",
+      "តិចជាង",
+      "ច្រើនដូច"
+     ],
+     "a": "ច្រើនជាង"
+    },
+    {
+     "t": "o",
+     "fr": "Ce quartier-ci a moins de voitures que ce quartier-là.",
+     "words": [
+      "សង្កាត់នេះ",
+      "មានឡាន",
+      "តិចជាង",
+      "សង្កាត់នោះ"
+     ],
+     "km": {
+      "fr": "សង្កាត់នេះ៖ ឡាន ១០។ សង្កាត់នោះ៖ ឡាន ១០០។ ប្រៀបធៀប។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Dans le logement",
+      "Dans le quartier"
+     ],
+     "items": [
+      [
+       "យ៉រ",
+       0
+      ],
+      [
+       "បន្ទប់គេង",
+       0
+      ],
+      [
+       "ផ្ទះបាយ",
+       0
+      ],
+      [
+       "បន្ទប់ទឹក",
+       0
+      ],
+      [
+       "សួនសាធារណៈ",
+       1
+      ],
+      [
+       "ផ្សារ",
+       1
+      ],
+      [
+       "សាលារៀន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ក្នុងផ្ទះ",
+       "ក្នុងសង្កាត់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette pièce est plus lumineuse que la cuisine. »",
+     "toks": [
+      "បន្ទប់នេះ",
+      "ភ្លឺ",
+      "ជាងគេ",
+      "ផ្ទះបាយ"
+     ],
+     "bad": 2,
+     "fix": "បន្ទប់នេះភ្លឺជាងផ្ទះបាយ",
+     "km": {
+      "ctx": "ផ្ទះបាយងងឹតបន្តិច។ បន្ទប់នេះមានបង្អួចធំ។ ប្រៀបធៀបទាំងពីរ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le balcon » en khmer.",
+     "a": [
+      "យ៉រ",
+      "យ៉"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ នៅជាន់លើ យើងឈរនៅទីនោះ មើលផ្លូវ ហើយដាក់ផ្កា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះនេះទូលាយជាង ហើយភ្លឺជាង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Chez moi, il y a autant de fenêtres que chez toi. »",
+     "opts": [
+      "ផ្ទះខ្ញុំមានបង្អួចច្រើនដូចផ្ទះបង",
+      "ផ្ទះខ្ញុំមានបង្អួចតិចជាងផ្ទះបង",
+      "ផ្ទះខ្ញុំមានបង្អួចច្រើនជាងផ្ទះបង"
+     ],
+     "a": "ផ្ទះខ្ញុំមានបង្អួចច្រើនដូចផ្ទះបង",
+     "km": {
+      "q": "ផ្ទះខ្ញុំ៖ បង្អួច ៤។ ផ្ទះបង៖ បង្អួច ៤។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សង្កាត់នេះមានសួនសាធារណៈ តែគ្មានផ្សារទេ",
+     "q": "Que manque-t-il dans ce quartier ?",
+     "opts": [
+      "un endroit pour faire ses courses",
+      "un coin de verdure pour les enfants",
+      "une école"
+     ],
+     "a": "un endroit pour faire ses courses",
+     "km": {
+      "q": "សង្កាត់នេះខ្វះអី?",
+      "opts": [
+       "កន្លែងទិញម្ហូប",
+       "កន្លែងមានដើមឈើ",
+       "សាលារៀន"
+      ],
+      "a": "កន្លែងទិញម្ហូប"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ផ្លូវនេះ___ពេក ឡានធំចូលមិនបានទេ",
+     "fr": "Cette rue est trop étroite, les gros véhicules ne passent pas.",
+     "opts": [
+      "ចង្អៀត",
+      "ទូលាយ",
+      "ភ្លឺ"
+     ],
+     "a": "ចង្អៀត"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "សង្កាត់ថ្មីរបស់បងយ៉ាងម៉េចដែរ?",
+     "fr": "Il est comment, ton nouveau quartier ?",
+     "opts": [
+      "ស្ងាត់ជាងមុន ហើយមានសុវត្ថិភាព",
+      "វានៅក្នុងទូទឹកកក",
+      "ខ្ញុំបង់ប្រាក់កក់ហើយ"
+     ],
+     "a": "ស្ងាត់ជាងមុន ហើយមានសុវត្ថិភាព"
+    },
+    {
+     "t": "o",
+     "fr": "Ce balcon est aussi grand que ma chambre.",
+     "words": [
+      "យ៉រនេះ",
+      "ធំ",
+      "ដូច",
+      "បន្ទប់គេងខ្ញុំ"
+     ],
+     "km": {
+      "fr": "យ៉រ៖ ១០ ម៉ែត្រការ៉េ។ បន្ទប់គេង៖ ១០ ម៉ែត្រការ៉េ។ ប្រៀបធៀប។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le quartier » en khmer.",
+     "a": [
+      "សង្កាត់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្នែកមួយនៃទីក្រុង មានផ្ទះ ហាង និងសាលារៀន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Cet appartement est moins cher, mais plus sombre. »",
+     "opts": [
+      "អាផាតមិននេះថោកជាង តែងងឹតជាង",
+      "អាផាតមិននេះថ្លៃជាង តែភ្លឺជាង",
+      "អាផាតមិននេះថោកជាង ហើយភ្លឺជាង"
+     ],
+     "a": "អាផាតមិននេះថោកជាង តែងងឹតជាង",
+     "km": {
+      "q": "អាផាតមិននេះ តម្លៃល្អជាង ប៉ុន្តែបង្អួចតូចណាស់។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ផ្ទះចាស់ខ្ញុំទូលាយជាង ប៉ុន្តែឆ្ងាយពីកន្លែងធ្វើការ",
+     "q": "Quel était l'inconvénient de l'ancienne maison ?",
+     "opts": [
+      "le trajet jusqu'au travail",
+      "le manque de place",
+      "le prix du loyer"
+     ],
+     "a": "le trajet jusqu'au travail",
+     "km": {
+      "q": "ផ្ទះចាស់របស់គាត់មិនល្អត្រង់ណា?",
+      "opts": [
+       "ត្រូវធ្វើដំណើរយូរទៅធ្វើការ",
+       "តូចពេក",
+       "ថ្លៃពេក"
+      ],
+      "a": "ត្រូវធ្វើដំណើរយូរទៅធ្វើការ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Faire son nid",
+   "giver": {
+    "A": "Maître forgeron Burninate",
+    "H": "Maître forgeron Burninate"
+   },
+   "story": "Le logement est trouvé, mais il est vide ! Entre deux lingots, Burninate forge une étagère et te demande un coup de main pour rendre l'endroit accueillant. Apprends à nommer les meubles et la décoration, et à dire où tu les mets.",
+   "km": {
+    "title": "តុបតែងផ្ទះ",
+    "story": "រកផ្ទះបានហើយ ប៉ុន្តែគ្មានអ្វីនៅក្នុងនោះសោះ! Burninate កំពុងធ្វើធ្នើរមួយ ហើយសុំឲ្យអ្នកជួយ។ រៀននិយាយពីគ្រឿងសង្ហារិម និងការតុបតែង ហើយប្រាប់ថាដាក់វានៅឯណា។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រឿងសង្ហារិម",
+       "les meubles"
+      ],
+      [
+       "តុបតែង",
+       "décorer"
+      ],
+      [
+       "វាំងនន",
+       "le rideau"
+      ],
+      [
+       "ព្រំ",
+       "le tapis"
+      ],
+      [
+       "ធ្នើរ",
+       "l'étagère"
+      ],
+      [
+       "កញ្ចក់",
+       "le miroir"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On met l'étagère au-dessus de la table. »",
+     "opts": [
+      "យើងដាក់ធ្នើរនៅខាងលើតុ",
+      "យើងដាក់ព្រំនៅក្រោមតុ",
+      "យើងដាក់ធ្នើរនៅក្រោយទ្វារ"
+     ],
+     "a": "យើងដាក់ធ្នើរនៅខាងលើតុ",
+     "km": {
+      "q": "អ្នកចង់ដាក់សៀវភៅឲ្យខ្ពស់ជាងតុ។ អ្នកប្រាប់មិត្តអ្នកថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "វាំងននក្រហមស្អាតណាស់ តែថ្លៃបន្តិច",
+     "q": "Que pense la personne des rideaux rouges ?",
+     "opts": [
+      "ils lui plaisent, mais le prix la gêne",
+      "ils sont beaux, mais beaucoup trop courts",
+      "elle les trouve laids"
+     ],
+     "a": "ils lui plaisent, mais le prix la gêne",
+     "km": {
+      "q": "គាត់គិតយ៉ាងម៉េចពីវាំងននក្រហម?",
+      "opts": [
+       "គាត់ចូលចិត្ត ប៉ុន្តែតម្លៃមិនល្អ",
+       "វាខ្លីពេក",
+       "គាត់មិនចូលចិត្តពណ៌នោះទេ"
+      ],
+      "a": "គាត់ចូលចិត្ត ប៉ុន្តែតម្លៃមិនល្អ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "បងតុបតែងបន្ទប់យ៉ាងម៉េច?",
+     "fr": "Tu décores ta chambre comment ?",
+     "opts": [
+      "ខ្ញុំដាក់ព្រំ និងរូបថតគ្រួសារ",
+      "ខ្ញុំបង់ប្រាក់កក់ហើយ",
+      "បន្ទប់ខ្ញុំនៅជាន់ទីពីរ"
+     ],
+     "a": "ខ្ញុំដាក់ព្រំ និងរូបថតគ្រួសារ"
+    },
+    {
+     "t": "g",
+     "q": "ព្រះអាទិត្យខ្លាំងពេក ជួយបិទ___បន្តិច",
+     "fr": "Il y a trop de soleil, ferme un peu le rideau.",
+     "opts": [
+      "វាំងនន",
+      "ធ្នើរ",
+      "ព្រំ"
+     ],
+     "a": "វាំងនន"
+    },
+    {
+     "t": "o",
+     "fr": "Je range mes livres sur l'étagère.",
+     "words": [
+      "ខ្ញុំ",
+      "ដាក់សៀវភៅ",
+      "នៅលើ",
+      "ធ្នើរ"
+     ],
+     "km": {
+      "fr": "សៀវភៅរបស់អ្នកនៅលើដី។ អ្នកចង់ឲ្យវាមានកន្លែងល្អ។ អ្នកធ្វើអី?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Gros meubles",
+      "Décoration"
+     ],
+     "items": [
+      [
+       "សាឡុង",
+       0
+      ],
+      [
+       "គ្រែ",
+       0
+      ],
+      [
+       "ទូខោអាវ",
+       0
+      ],
+      [
+       "តុ",
+       0
+      ],
+      [
+       "វាំងនន",
+       1
+      ],
+      [
+       "ព្រំ",
+       1
+      ],
+      [
+       "រូបថត",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "គ្រឿងធំ",
+       "ការតុបតែង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette pièce est très sale. »",
+     "toks": [
+      "បន្ទប់នេះ",
+      "ស្អាត",
+      "ណាស់"
+     ],
+     "bad": 1,
+     "fix": "បន្ទប់នេះកខ្វក់ណាស់",
+     "km": {
+      "ctx": "នៅក្នុងបន្ទប់នេះ មានធូលី និងសំរាមពេញ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le miroir » en khmer.",
+     "a": [
+      "កញ្ចក់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងមើលមុខខ្លួនឯងក្នុងវា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់ទិញគ្រឿងសង្ហារិមថ្មី"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Qui a décoré cette pièce ? »",
+     "opts": [
+      "អ្នកណាតុបតែងបន្ទប់នេះ?",
+      "អ្នកណាជួលបន្ទប់នេះ?",
+      "អ្នកណាលក់បន្ទប់នេះ?"
+     ],
+     "a": "អ្នកណាតុបតែងបន្ទប់នេះ?",
+     "km": {
+      "q": "បន្ទប់នេះស្អាតណាស់! អ្នកចង់ដឹងថាអ្នកណាធ្វើ។ អ្នកសួរថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដោះស្បែកជើងសិន កុំឲ្យព្រំកខ្វក់",
+     "q": "Pourquoi faut-il se déchausser ?",
+     "opts": [
+      "pour garder le tapis propre",
+      "pour ne pas faire de bruit",
+      "pour ne pas glisser dans l'escalier"
+     ],
+     "a": "pour garder le tapis propre",
+     "km": {
+      "q": "ហេតុអីមិនពាក់ស្បែកជើង?",
+      "opts": [
+       "ដើម្បីឲ្យព្រំនៅស្អាត",
+       "ដើម្បីកុំឲ្យអ៊ូអរ",
+       "ដើម្បីកុំឲ្យធ្លាក់ជណ្ដើរ"
+      ],
+      "a": "ដើម្បីឲ្យព្រំនៅស្អាត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "មុនចេញពីផ្ទះ ខ្ញុំមើលមុខក្នុង___",
+     "fr": "Avant de sortir, je me regarde dans le miroir.",
+     "opts": [
+      "កញ្ចក់",
+      "វាំងនន",
+      "ធ្នើរ"
+     ],
+     "a": "កញ្ចក់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "យើងដាក់សាឡុងនៅឯណា?",
+     "fr": "On met le canapé où ?",
+     "opts": [
+      "នៅលើព្រំ ទល់មុខបង្អួច",
+      "ពីររយដុល្លារ មិនចុះថ្លៃទេ",
+      "អត់ទេ វាកខ្វក់ណាស់"
+     ],
+     "a": "នៅលើព្រំ ទល់មុខបង្អួច"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut acheter des rideaux pour la chambre.",
+     "words": [
+      "ត្រូវទិញ",
+      "វាំងនន",
+      "សម្រាប់",
+      "បន្ទប់គេង"
+     ],
+     "km": {
+      "fr": "ពេលព្រឹក បន្ទប់គេងភ្លឺពេក អ្នកគេងមិនបាន។ ត្រូវធ្វើអី?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'étagère » en khmer.",
+     "a": [
+      "ធ្នើរ",
+      "ធ្នើ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ Burninate ធ្វើវា ហើយយើងដាក់សៀវភៅលើវា។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le loyer comprend les meubles. »",
+     "opts": [
+      "ថ្លៃឈ្នួលរួមទាំងគ្រឿងសង្ហារិម",
+      "ត្រូវទិញគ្រឿងសង្ហារិមខ្លួនឯង",
+      "ថ្លៃឈ្នួលថោក តែគ្មានគ្រឿងសង្ហារិមទេ"
+     ],
+     "a": "ថ្លៃឈ្នួលរួមទាំងគ្រឿងសង្ហារិម",
+     "km": {
+      "q": "អ្នកជួលផ្ទះនេះ មិនបាច់ទិញគ្រែ ឬតុទេ៖ មានរួចហើយ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដាក់កញ្ចក់ធំមួយ បន្ទប់មើលទៅទូលាយជាង",
+     "q": "Pourquoi installer un grand miroir ?",
+     "opts": [
+      "la pièce paraît plus grande",
+      "la pièce devient plus chaude",
+      "on n'a plus besoin de lampe"
+     ],
+     "a": "la pièce paraît plus grande",
+     "km": {
+      "q": "ហេតុអីដាក់កញ្ចក់ធំ?",
+      "opts": [
+       "ឲ្យបន្ទប់ដូចជាធំជាងមុន",
+       "ឲ្យបន្ទប់ក្ដៅជាងមុន",
+       "ឲ្យមិនបាច់ប្រើចង្កៀង"
+      ],
+      "a": "ឲ្យបន្ទប់ដូចជាធំជាងមុន"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "On partage ?",
+   "giver": {
+    "A": "Maître forgeron Burninate",
+    "H": "Maître forgeron Burninate"
+   },
+   "story": "Trois mineurs de la Confrérie proposent de partager leur maison. L'idée est bonne, mais qui fera la vaisselle ? Et le bruit, le soir ? Apprends à parler de colocation : le partage, les tours de ménage et les conditions.",
+   "km": {
+    "title": "រស់នៅជាមួយគ្នា",
+    "story": "អ្នកជីករ៉ែបីនាក់ចង់រកមិត្តរួមបន្ទប់ម្នាក់ទៀត។ ល្អណាស់ ប៉ុន្តែអ្នកណាលាងចាន? ហើយពេលយប់ អ្នកណាអ៊ូអរ? រៀននិយាយពីការរស់នៅជាមួយគ្នា៖ ចែកគ្នា តាមវេន និងលក្ខខណ្ឌ។"
+   },
+   "co": {
+    "title": "Visite d'une colocation",
+    "km": {
+     "title": "មើលបន្ទប់ជួល"
+    },
+    "lines": [
+     {
+      "who": "Bopha",
+      "v": "f",
+      "km": "សួស្តី! បងមកមើលបន្ទប់មែនទេ?"
+     },
+     {
+      "who": "Vichet",
+      "v": "m",
+      "km": "បាទ! បន្ទប់នេះភ្លឺណាស់។ ថ្លៃឈ្នួលប៉ុន្មាន?"
+     },
+     {
+      "who": "Bopha",
+      "v": "f",
+      "km": "មួយខែប៉ែតសិបដុល្លារ ហើយយើងចែកថ្លៃទឹកភ្លើងគ្នា។"
+     },
+     {
+      "who": "Vichet",
+      "v": "m",
+      "km": "ល្អណាស់។ នៅទីនេះត្រូវធ្វើអីខ្លះ?"
+     },
+     {
+      "who": "Bopha",
+      "v": "f",
+      "km": "យើងសម្អាតផ្ទះបាយតាមវេន។ ហើយក្រោយម៉ោងដប់យប់ កុំបើកតន្ត្រីខ្លាំង។"
+     },
+     {
+      "who": "Vichet",
+      "v": "m",
+      "km": "មិនអីទេ ខ្ញុំគេងលឿន។ ខ្ញុំមានឆ្មាមួយ យកមកនៅបានទេ?"
+     },
+     {
+      "who": "Bopha",
+      "v": "f",
+      "km": "បាន ឲ្យតែវាមិនចូលបន្ទប់ខ្ញុំ! ខ្ញុំខ្លាចឆ្មាណាស់។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment paie-t-on l'eau et l'électricité dans cette maison ?",
+      "opts": [
+       "chacun donne sa part",
+       "c'est compris dans le loyer",
+       "le propriétaire s'en occupe"
+      ],
+      "km": {
+       "q": "នៅផ្ទះនេះ គេបង់ទឹកភ្លើងយ៉ាងម៉េច?",
+       "opts": [
+        "ម្នាក់ៗបង់មួយផ្នែក",
+        "រួមក្នុងថ្លៃឈ្នួល",
+        "ម្ចាស់ផ្ទះបង់"
+       ]
+      }
+     },
+     {
+      "q": "Quelle est la règle le soir ?",
+      "opts": [
+       "pas trop de bruit après dix heures",
+       "tout le monde rentre avant dix heures",
+       "pas d'invités après le dîner"
+      ],
+      "km": {
+       "q": "ពេលយប់ មានច្បាប់អី?",
+       "opts": [
+        "កុំធ្វើឲ្យអ៊ូអរពេលយប់ជ្រៅ",
+        "ត្រូវមកផ្ទះវិញមុនម៉ោងដប់",
+        "កុំឲ្យភ្ញៀវមក"
+       ]
+      }
+     },
+     {
+      "q": "À quelle condition le chat peut-il venir ?",
+      "opts": [
+       "il ne doit pas entrer chez Bopha",
+       "il doit dormir toutes les nuits sur le balcon",
+       "Vichet doit payer un peu plus"
+      ],
+      "km": {
+       "q": "ឆ្មាអាចមកនៅបាន តែត្រូវធ្វើម៉េច?",
+       "opts": [
+        "វានៅឆ្ងាយពីបន្ទប់របស់ Bopha",
+        "វាគេងនៅលើយ៉រ",
+        "Vichet បង់លុយថែម"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "មិត្តរួមបន្ទប់",
+       "le colocataire"
+      ],
+      [
+       "ចែកគ្នា",
+       "partager"
+      ],
+      [
+       "វេន",
+       "le tour (chacun son tour)"
+      ],
+      [
+       "ជួយគ្នា",
+       "s'entraider"
+      ],
+      [
+       "ខ្ចី",
+       "emprunter"
+      ],
+      [
+       "ឈ្លោះគ្នា",
+       "se disputer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On partage le loyer. »",
+     "opts": [
+      "យើងចែកថ្លៃឈ្នួលគ្នា",
+      "ខ្ញុំបង់ថ្លៃឈ្នួលម្នាក់ឯង",
+      "ថ្លៃឈ្នួលថ្លៃពេក"
+     ],
+     "a": "យើងចែកថ្លៃឈ្នួលគ្នា",
+     "km": {
+      "q": "ថ្លៃឈ្នួល ១០០ ដុល្លារ៖ អ្នកបង់ ៥០ មិត្តអ្នកបង់ ៥០។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្ងៃនេះវេនបងលាងចានណា!",
+     "q": "Qu'est-ce que la personne rappelle ?",
+     "opts": [
+      "c'est à toi de faire la vaisselle",
+      "il faut racheter des assiettes",
+      "elle a déjà tout lavé"
+     ],
+     "a": "c'est à toi de faire la vaisselle",
+     "km": {
+      "q": "គាត់រំលឹកអី?",
+      "opts": [
+       "ថ្ងៃនេះបងត្រូវធ្វើ មិនមែនគាត់ទេ",
+       "ត្រូវទិញចានថ្មី",
+       "គាត់លាងចានរួចហើយ"
+      ],
+      "a": "ថ្ងៃនេះបងត្រូវធ្វើ មិនមែនគាត់ទេ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "បងចង់រស់នៅជាមួយគ្នាទេ?",
+     "fr": "Tu veux qu'on habite ensemble ?",
+     "opts": [
+      "ចង់ ឲ្យតែយើងជួយគ្នាសម្អាតផ្ទះ",
+      "ខ្ញុំខ្ចីសៀវភៅពីបណ្ណាល័យ",
+      "ធ្នើរនៅខាងលើតុ"
+     ],
+     "a": "ចង់ ឲ្យតែយើងជួយគ្នាសម្អាតផ្ទះ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំនឹងជួលបន្ទប់នេះ ___ម្ចាស់ផ្ទះចុះថ្លៃ",
+     "fr": "Je louerai cette chambre, à condition que le propriétaire baisse le prix.",
+     "opts": [
+      "ឲ្យតែ",
+      "ប៉ុន្តែ",
+      "រួច"
+     ],
+     "a": "ឲ្យតែ"
+    },
+    {
+     "t": "o",
+     "fr": "Nous nettoyons la cuisine à tour de rôle.",
+     "words": [
+      "យើង",
+      "សម្អាត",
+      "ផ្ទះបាយ",
+      "តាមវេន"
+     ],
+     "km": {
+      "fr": "ថ្ងៃនេះខ្ញុំ ថ្ងៃស្អែកបង៖ ផ្ទះបាយស្អាតជានិច្ច។ យើងធ្វើយ៉ាងម៉េច?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le colocataire idéal",
+      "Le cauchemar"
+     ],
+     "items": [
+      [
+       "ជួយគ្នា",
+       0
+      ],
+      [
+       "ចែកគ្នា",
+       0
+      ],
+      [
+       "ឧស្សាហ៍",
+       0
+      ],
+      [
+       "ចិត្តល្អ",
+       0
+      ],
+      [
+       "ឈ្លោះគ្នា",
+       1
+      ],
+      [
+       "ខ្ជិល",
+       1
+      ],
+      [
+       "រញ៉េរញ៉ៃ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មិត្តរួមបន្ទប់ល្អ",
+       "មិត្តរួមបន្ទប់មិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ne nous disputons pas pour la vaisselle. »",
+     "toks": [
+      "យើង",
+      "កុំ",
+      "ជួយគ្នា",
+      "រឿងលាងចាន"
+     ],
+     "bad": 2,
+     "fix": "យើងកុំឈ្លោះគ្នារឿងលាងចាន",
+     "km": {
+      "ctx": "ចានកខ្វក់ ហើយអ្នកទាំងពីរខឹង។ អ្នកចង់ឲ្យផ្ទះស្ងប់វិញ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « emprunter » en khmer.",
+     "a": [
+      "ខ្ចី"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យករបស់គេមកប្រើ ហើយឲ្យគេវិញ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងចែកថ្លៃទឹកភ្លើងគ្នា"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« D'accord, à condition que tu ne fumes pas dans la maison. »",
+     "opts": [
+      "បាន ឲ្យតែបងមិនជក់បារីក្នុងផ្ទះ",
+      "បាន ព្រោះបងជក់បារីក្នុងផ្ទះ",
+      "បាន បងជក់បារីក្នុងផ្ទះក៏បាន"
+     ],
+     "a": "បាន ឲ្យតែបងមិនជក់បារីក្នុងផ្ទះ",
+     "km": {
+      "q": "អ្នកឲ្យគាត់មកនៅជាមួយ ប៉ុន្តែអ្នកស្អប់ផ្សែងបារីក្នុងផ្ទះ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មិត្តរួមបន្ទប់ខ្ញុំច្រៀងពេញមួយយប់ ខ្ញុំគេងមិនបានទេ",
+     "q": "De quoi la personne se plaint-elle ?",
+     "opts": [
+      "du bruit que fait l'autre la nuit",
+      "du désordre que l'autre laisse partout",
+      "d'un loyer trop élevé"
+     ],
+     "a": "du bruit que fait l'autre la nuit",
+     "km": {
+      "q": "គាត់មិនសប្បាយចិត្តរឿងអី?",
+      "opts": [
+       "សំឡេងពេលយប់",
+       "ផ្ទះបាយកខ្វក់",
+       "ថ្លៃឈ្នួលថ្លៃពេក"
+      ],
+      "a": "សំឡេងពេលយប់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "បើយើង___ ផ្ទះនឹងស្អាតលឿន",
+     "fr": "Si on s'entraide, la maison sera vite propre.",
+     "opts": [
+      "ជួយគ្នា",
+      "ឈ្លោះគ្នា",
+      "ខ្ជិល"
+     ],
+     "a": "ជួយគ្នា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "សប្ដាហ៍នេះវេនអ្នកណាចោលសំរាម?",
+     "fr": "Cette semaine, c'est à qui de sortir les poubelles ?",
+     "opts": [
+      "វេនខ្ញុំ ខ្ញុំទៅឥឡូវ",
+      "ខ្ញុំខ្ចីម៉ូតូបង",
+      "ខ្ញុំទិញធ្នើរថ្មី"
+     ],
+     "a": "វេនខ្ញុំ ខ្ញុំទៅឥឡូវ"
+    },
+    {
+     "t": "o",
+     "fr": "La chambre de mon colocataire est toujours en désordre.",
+     "words": [
+      "បន្ទប់",
+      "មិត្តរួមបន្ទប់ខ្ញុំ",
+      "តែងតែ",
+      "រញ៉េរញ៉ៃ"
+     ],
+     "km": {
+      "fr": "ខោអាវ សៀវភៅ ចាន… អ្វីៗនៅលើដី ក្នុងបន្ទប់របស់គាត់!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le tour (chacun son tour) » en khmer.",
+     "a": [
+      "វេន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ថ្ងៃនេះខ្ញុំធ្វើ ថ្ងៃស្អែកបងធ្វើ៖ យើងធ្វើតាម…"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Si tu ne m'aides pas, je déménage ! »",
+     "opts": [
+      "បើបងមិនជួយខ្ញុំទេ ខ្ញុំរើផ្ទះ!",
+      "បើបងជួយខ្ញុំ ខ្ញុំរើផ្ទះ!",
+      "បងមិនជួយខ្ញុំទេ ព្រោះបងរើផ្ទះ!"
+     ],
+     "a": "បើបងមិនជួយខ្ញុំទេ ខ្ញុំរើផ្ទះ!",
+     "km": {
+      "q": "មិត្តរួមបន្ទប់អ្នកខ្ជិលណាស់ ហើយអ្នកចង់ទៅនៅកន្លែងផ្សេង។ អ្នកប្រាប់គាត់ថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងខ្ចីម៉ូតូខ្ញុំបាន ឲ្យតែត្រឡប់មកវិញមុនម៉ោងប្រាំ",
+     "q": "Que faut-il faire pour avoir la moto ?",
+     "opts": [
+      "la ramener avant la fin de l'après-midi",
+      "la laver avant de la rendre ce soir",
+      "payer l'essence"
+     ],
+     "a": "la ramener avant la fin de l'après-midi",
+     "km": {
+      "q": "ចង់ប្រើម៉ូតូ ត្រូវធ្វើម៉េច?",
+      "opts": [
+       "យកមកឲ្យវិញ កុំឲ្យយឺត",
+       "លាងវាឲ្យស្អាត",
+       "បង់ថ្លៃសាំង"
+      ],
+      "a": "យកមកឲ្យវិញ កុំឲ្យយឺត"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Ce n'est pas grave !",
+   "giver": {
+    "A": "Lanie Reed",
+    "H": "Grisha"
+   },
+   "story": "Mauvaise nouvelle : l'appartement au balcon vient d'être loué à quelqu'un d'autre. La gardienne des montures est bien déçue… Apprends à dire ta déception, à consoler un ami, et à fêter l'arrivée dans une nouvelle maison quand tout s'arrange.",
+   "km": {
+    "title": "មិនអីទេ!",
+    "story": "ដំណឹងមិនល្អ៖ គេជួលអាផាតមិនដែលមានយ៉របាត់ហើយ។ អ្នកថែសត្វជិះខកចិត្តណាស់។ រៀននិយាយថាអ្នកខកចិត្ត លួងលោមមិត្ត ហើយឡើងផ្ទះថ្មី ពេលអ្វីៗល្អវិញ។"
+   },
+   "recipe": "banhchok",
+   "recipeLine": {
+    "A": "Lanie te donne la recette de sa pendaison de crémaillère",
+    "H": "Grisha te donne la recette de sa pendaison de crémaillère"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ខកចិត្ត",
+       "être déçu"
+      ],
+      [
+       "ស្ដាយណាស់",
+       "quel dommage !"
+      ],
+      [
+       "លួងលោម",
+       "consoler"
+      ],
+      [
+       "លើកទឹកចិត្ត",
+       "encourager"
+      ],
+      [
+       "បាក់ទឹកចិត្ត",
+       "se décourager"
+      ],
+      [
+       "មិនអីទេ",
+       "ce n'est pas grave"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Quel dommage ! L'appartement est déjà loué. »",
+     "opts": [
+      "ស្ដាយណាស់! គេជួលអាផាតមិនបាត់ហើយ",
+      "មិនអីទេ! អាផាតមិននៅទំនេរ",
+      "ល្អណាស់! យើងជួលអាផាតមិនហើយ"
+     ],
+     "a": "ស្ដាយណាស់! គេជួលអាផាតមិនបាត់ហើយ",
+     "km": {
+      "q": "អ្នកចង់បានអាផាតមិននោះ ប៉ុន្តែអ្នកផ្សេងយកមុន។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំខកចិត្តណាស់ ម្ចាស់ផ្ទះឲ្យគេផ្សេងជួលហើយ",
+     "q": "Pourquoi la personne est-elle déçue ?",
+     "opts": [
+      "le logement est parti à quelqu'un d'autre",
+      "le loyer a doublé en une seule année",
+      "son colocataire s'en va"
+     ],
+     "a": "le logement est parti à quelqu'un d'autre",
+     "km": {
+      "q": "ហេតុអីគាត់មិនសប្បាយចិត្ត?",
+      "opts": [
+       "អ្នកផ្សេងបានផ្ទះនោះ",
+       "ថ្លៃឈ្នួលឡើងពីរដង",
+       "មិត្តរួមបន្ទប់រើចេញ"
+      ],
+      "a": "អ្នកផ្សេងបានផ្ទះនោះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "ខ្ញុំរកផ្ទះមិនបានសោះ…",
+     "fr": "Je ne trouve vraiment pas de logement…",
+     "opts": [
+      "កុំបាក់ទឹកចិត្តអី គង់តែរកបានទេ",
+      "ថ្លៃទឹកភ្លើងថោកណាស់",
+      "បាទ វេនខ្ញុំលាងចាន"
+     ],
+     "a": "កុំបាក់ទឹកចិត្តអី គង់តែរកបានទេ"
+    },
+    {
+     "t": "g",
+     "q": "កុំពិបាកចិត្ត___ ខ្ញុំនឹងជួយបង",
+     "fr": "Allez, ne sois pas triste, je vais t'aider.",
+     "opts": [
+      "អី",
+      "ណាស់",
+      "ហើយ"
+     ],
+     "a": "អី"
+    },
+    {
+     "t": "o",
+     "fr": "Tu finiras bien par trouver un appartement.",
+     "words": [
+      "បង",
+      "គង់តែ",
+      "រកអាផាតមិន",
+      "បានទេ"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នករកអាផាតមិនយូរហើយ។ ប្រាប់គាត់ថា ថ្ងៃណាមួយគាត់នឹងបាន។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On console",
+      "On est déçu"
+     ],
+     "items": [
+      [
+       "លួងលោម",
+       0
+      ],
+      [
+       "លើកទឹកចិត្ត",
+       0
+      ],
+      [
+       "មិនអីទេ",
+       0
+      ],
+      [
+       "កុំបារម្ភ",
+       0
+      ],
+      [
+       "ខកចិត្ត",
+       1
+      ],
+      [
+       "បាក់ទឹកចិត្ត",
+       1
+      ],
+      [
+       "ស្ដាយណាស់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ជួយមិត្ត",
+       "អារម្មណ៍មិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Allez, ne te décourage pas ! »",
+     "toks": [
+      "កុំ",
+      "លើកទឹកចិត្ត",
+      "អី"
+     ],
+     "bad": 1,
+     "fix": "កុំបាក់ទឹកចិត្តអី",
+     "km": {
+      "ctx": "មិត្តអ្នកចង់ឈប់រកផ្ទះ។ អ្នកចង់ឲ្យគាត់រកតទៅទៀត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្ងៃសៅរ៍នេះ ខ្ញុំឡើងផ្ទះថ្មី មកញ៉ាំនំបញ្ចុកជាមួយគ្នា!",
+     "q": "Pourquoi la personne invite-t-elle ses amis ?",
+     "opts": [
+      "pour fêter son nouveau logement",
+      "pour fêter son anniversaire",
+      "pour l'aider à repeindre"
+     ],
+     "a": "pour fêter son nouveau logement",
+     "km": {
+      "q": "ហេតុអីគាត់អញ្ជើញមិត្ត?",
+      "opts": [
+       "ព្រោះគាត់ទើបតែមានកន្លែងរស់នៅថ្មី",
+       "ព្រោះគាត់រៀបការ",
+       "ព្រោះគាត់ចង់ឲ្យមិត្តជួយលាបពណ៌"
+      ],
+      "a": "ព្រោះគាត់ទើបតែមានកន្លែងរស់នៅថ្មី"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « être déçu » en khmer.",
+     "a": [
+      "ខកចិត្ត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្នកសង្ឃឹម ប៉ុន្តែវាមិនបាន។ អ្នក…"
+     }
+    },
+    {
+     "t": "d",
+     "say": "មិនអីទេ គង់តែរកបានទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Dimanche, on pend la crémaillère ! »",
+     "opts": [
+      "ថ្ងៃអាទិត្យ យើងឡើងផ្ទះថ្មី!",
+      "ថ្ងៃអាទិត្យ យើងឡើងជណ្ដើរ!",
+      "ថ្ងៃអាទិត្យ យើងសម្អាតផ្ទះ!"
+     ],
+     "a": "ថ្ងៃអាទិត្យ យើងឡើងផ្ទះថ្មី!",
+     "km": {
+      "q": "អ្នកទើបតែរើផ្ទះ ហើយអញ្ជើញគ្រប់គ្នាមកញ៉ាំបាយថ្ងៃអាទិត្យ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលខ្ញុំប្រឡងធ្លាក់ ម្ដាយខ្ញុំលួងលោមខ្ញុំ",
+     "q": "Qu'a fait la mère ?",
+     "opts": [
+      "elle a réconforté son enfant après un échec",
+      "elle s'est mise en colère contre l'école",
+      "elle a appelé le professeur"
+     ],
+     "a": "elle a réconforté son enfant après un échec",
+     "km": {
+      "q": "ម្ដាយគាត់ធ្វើអី?",
+      "opts": [
+       "និយាយល្អៗ ឲ្យកូនបាត់ពិបាកចិត្ត",
+       "ខឹងកូន",
+       "តេទៅគ្រូ"
+      ],
+      "a": "និយាយល្អៗ ឲ្យកូនបាត់ពិបាកចិត្ត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___! ខ្ញុំមកយឺត ផ្សារបិទហើយ",
+     "fr": "Quel dommage ! J'arrive trop tard, le marché est fermé.",
+     "opts": [
+      "ស្ដាយណាស់",
+      "សប្បាយណាស់",
+      "អរគុណ"
+     ],
+     "a": "ស្ដាយណាស់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "សុំទោស! ខ្ញុំធ្វើឲ្យធ្នើររបស់បងខូចហើយ",
+     "fr": "Pardon ! J'ai cassé ton étagère.",
+     "opts": [
+      "មិនអីទេ យើងជួសជុលបាន",
+      "ខ្ញុំនឹងឡើងផ្ទះថ្មី",
+      "បាទ ខ្ញុំជាអ្នកជួល"
+     ],
+     "a": "មិនអីទេ យើងជួសជុលបាន"
+    },
+    {
+     "t": "o",
+     "fr": "Mes amis m'encouragent toujours.",
+     "words": [
+      "មិត្តខ្ញុំ",
+      "តែងតែ",
+      "លើកទឹកចិត្ត",
+      "ខ្ញុំ"
+     ],
+     "km": {
+      "fr": "ពេលអ្វីៗពិបាក មិត្តអ្នកនិយាយថា «បងធ្វើបាន!»។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « consoler » en khmer.",
+     "a": [
+      "លួងលោម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិត្តយំ ហើយយើងនិយាយល្អៗជាមួយគាត់។ យើង…គាត់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ne t'inquiète pas, ça finira par s'arranger. »",
+     "opts": [
+      "កុំបារម្ភអី គង់តែល្អវិញទេ",
+      "កុំបារម្ភអី វាមិនដែលល្អទេ",
+      "ខ្ញុំបារម្ភណាស់ វាខូចហើយ"
+     ],
+     "a": "កុំបារម្ភអី គង់តែល្អវិញទេ",
+     "km": {
+      "q": "ថ្ងៃនេះមិនល្អ ប៉ុន្តែអ្នកគិតថា ក្រោយមកនឹងល្អ។ អ្នកប្រាប់មិត្តថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាស៊ីនត្រជាក់ខូច តែមិនអីទេ យើងមានកង្ហារ",
+     "q": "Comment la personne réagit-elle à la panne ?",
+     "opts": [
+      "avec calme : il y a une autre solution",
+      "elle se fâche tout de suite contre le propriétaire",
+      "elle veut changer de logement"
+     ],
+     "a": "avec calme : il y a une autre solution",
+     "km": {
+      "q": "គាត់មានអារម្មណ៍យ៉ាងម៉េច?",
+      "opts": [
+       "ធម្មតា ព្រោះមានអ្វីផ្សេងប្រើ",
+       "ខឹងម្ចាស់ផ្ទះ",
+       "ចង់រើផ្ទះ"
+      ],
+      "a": "ធម្មតា ព្រោះមានអ្វីផ្សេងប្រើ"
+     }
+    }
+   ]
+  }
+ ]
+}

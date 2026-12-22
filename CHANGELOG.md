@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.88.0 — A2-03 « Comme à la maison » : un toit dans la Gorge des Vents brûlants
+*22 décembre 2026*
+
+- Nouvelle unité complète, niveaux 42 à 44 : 37 mots nouveaux, 5 quêtes (louer un logement, comparer deux quartiers, meubler, vivre en colocation, consoler un ami), une petite annonce à lire et une visite de colocation à écouter.
+- Trois fiches au Grimoire : plus de, moins de, autant de (ច្រើនជាង, តិចជាង, ច្រើនដូច) ; à condition que (ឲ្យតែ) ; consoler (កុំ … អី, គង់តែ … ទេ).
+- Nouveaux personnages à la Halte du Thorium : Lanie Reed, Grisha et le Maître forgeron Burninate. Deux élites : Rekk'tilac, l'araignée de lave (Alliance), et Smoldar, le colosse de magma (Horde).
+- Nouveau donjon pour les deux factions, « Profondeurs de Rochenoire : la Prison », avec trois mécaniques inédites : la jauge de chaleur de Roccor, la meute de Grebmar, et les réponses sous les verrous de Gerstahn.
+- Équipement de quête, butin de boss au-dessus de l'A2-02, et une recette de Cuisine offerte pour la pendaison de crémaillère : le Num banh chok.
+- Plan de l'A2 : le donjon de Silithus (A2-12) sera « Ruines d'Ahn'Qiraj ».
+
 ## 0.87.1 — Les dernières régions dans l'ordre de WoW
 *22 décembre 2026*
 

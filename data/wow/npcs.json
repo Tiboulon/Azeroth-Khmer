@@ -108,6 +108,9 @@
   "Sergent de la Croisée": {"race": "orc", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["helmH"]}},
   "Barde de la Croisée": {"race": "troll", "sex": "f", "fac": "H", "look": {"hair": "#d8402a", "st": 0, "acc": ["feather"]}},
   "Chef Kaltunk": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 2}},
-  "Maréchal McBride": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 17, "cloth": "#2d55a8"}}
+  "Maréchal McBride": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 17, "cloth": "#2d55a8"}},
+  "Lanie Reed": {"race": "dwarf", "sex": "f", "fac": "A", "look": {"hair": "#c97a2a", "st": 0, "cloth": "#3a5a8a", "acc": ["goggles"]}},
+  "Grisha": {"race": "orc", "sex": "f", "fac": "H", "look": {"hair": "#1d1a16", "st": 0, "cloth": "#8a3a2a", "acc": ["feather:#c8382a"]}},
+  "Maître forgeron Burninate": {"race": "dwarf", "sex": "m", "fac": "N", "look": {"skin": "#8a8078", "hair": "#c8481e", "st": 8, "cloth": "#4a3a34", "acc": ["bandana:#5a2a1a"]}}
  }
 }

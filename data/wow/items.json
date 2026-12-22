@@ -3468,5 +3468,155 @@
    "res": 6
   },
   "pvp": true
+ },
+ "brd1_roccor_0": {
+  "name": "Épaulières de roche vive",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 12,
+   "sta": 10
+  }
+ },
+ "brd1_roccor_1": {
+  "name": "Bottes de scories",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 12,
+   "sta": 10
+  }
+ },
+ "brd1_roccor_2": {
+  "name": "Cordelière de braises",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 12,
+   "spi": 10
+  }
+ },
+ "brd1_grebmar_0": {
+  "name": "Arc du maître-chien",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 12,
+   "sta": 10
+  }
+ },
+ "brd1_grebmar_1": {
+  "name": "Gants de dresseur de molosses",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 12,
+   "sta": 10
+  }
+ },
+ "brd1_grebmar_2": {
+  "name": "Collier de meute",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 12,
+   "sta": 10
+  }
+ },
+ "brd1_gerstahn_0": {
+  "name": "Robe de la Grande Interrogatrice",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 15,
+   "spi": 13
+  }
+ },
+ "brd1_gerstahn_1": {
+  "name": "Jambières de la garde Sombrefer",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "str": 15,
+   "sta": 13
+  }
+ },
+ "brd1_gerstahn_2": {
+  "name": "Anneau du trousseau de clés",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "agi": 15,
+   "sta": 13
+  }
+ },
+ "elite_a2_03": {
+  "name": "Anneau du nouveau foyer",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 10,
+   "spi": 10
+  }
+ },
+ "q13_boots_A": {
+  "name": "Bottes de dresseuse de griffons",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "agi": 5,
+   "int": 3
+  }
+ },
+ "q13_boots_H": {
+  "name": "Bottes de dresseuse de wyvernes",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "agi": 5,
+   "int": 3
+  }
+ },
+ "q13_gloves_A": {
+  "name": "Gants de poseur d'étagères",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "str": 5,
+   "agi": 3
+  }
+ },
+ "q13_gloves_H": {
+  "name": "Gants de monteur de meubles",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "str": 5,
+   "agi": 3
+  }
+ },
+ "q13_head_A": {
+  "name": "Heaume de la Confrérie du Thorium",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "int": 5,
+   "spi": 3
+  }
+ },
+ "q13_head_H": {
+  "name": "Capuche contre les cendres",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 8,
+   "int": 5,
+   "spi": 3
+  }
  }
 }

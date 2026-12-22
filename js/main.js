@@ -25,7 +25,8 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a1-09.q1': 'q9_shoulders', 'a1-09.q3': 'q9_legs', 'a1-09.q5': 'q9_chest',
   'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots',
   'a2-01.q1': 'q11_cloak', 'a2-01.q3': 'q11_belt', 'a2-01.q5': 'q11_wrist',
-  'a2-02.q1': 'q12_chest', 'a2-02.q3': 'q12_legs', 'a2-02.q5': 'q12_shoulders' };
+  'a2-02.q1': 'q12_chest', 'a2-02.q3': 'q12_legs', 'a2-02.q5': 'q12_shoulders',
+  'a2-03.q1': 'q13_boots', 'a2-03.q3': 'q13_gloves', 'a2-03.q5': 'q13_head' };
 // Quêtes d'A2 terminées avant que leur équipement n'existe (v0.81.0) : donné une seule fois, à l'ouverture suivante
 function questGearCatchUp(c) {
   const got = c.qgear = c.qgear || {}, out = [];
@@ -35,7 +36,7 @@ function questGearCatchUp(c) {
 }
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
+const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a2-03': 'elite_a2_03', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -2017,6 +2018,7 @@ function runSession(cfg) {
     if (mid === 'stoneskin') return R.bossHP > R.bossMax * 2 / 3 ? ' · 🪨 peau de pierre : réponds vite' : ' · 🪨 la pierre est brisée';
     if (mid === 'shrink' && R.small === R.i) return ' · 🔍 rapetissé : erreur ×2';
     if (mid === 'zombies' && R.zombies) return ` · 🧟 ${R.zombies} zombie${R.zombies > 1 ? 's' : ''} (−${sc(M.dmg * R.zombies)} PV par question)`;
+    if (mid === 'pack') { const n = R.dogs ?? M.dogs; return n ? ` · 🐕 ${n} molosse${n > 1 ? 's' : ''} : une erreur coûte ${sc(M.dmg * n)} PV de plus` : ' · 🐕 la meute est loin'; }
     if (mid === 'nova' && M.awaken && R.awake) return ` · 🗿 ${R.awake} gardien${R.awake > 1 ? 's' : ''} (−${sc(M.awaken * R.awake)} PV par question)`;
     if (mid === 'nova' && M.join) return R.joined ? ' · 🪓 Ruuzlu est là : erreurs ×1,5' : ' · 🪓 Ruuzlu attend son heure';
     return '';
@@ -2113,6 +2115,44 @@ function runSession(cfg) {
         if (left > 0) later(tick, 100);
       };
       tick();
+    }
+    // Fournaise (Seigneur Roccor) : une jauge qui monte avec le temps, d'une question à l'autre ; une bonne réponse la fait retomber
+    if (mid === 'heat') {
+      R.heat = R.heat || 0;
+      const slow = ['r', 'cv', 's'].includes(it.t) ? 2 : writeK(it), from = Date.now() + ((TL.mechTime || 0) + tAdd(it)) * 1000;
+      const paint = () => {
+        if (R.dead || R.q[R.i] !== it) return;
+        const h = $('.hud'); if (!h) return;
+        let b = $('.stonet', h); if (!b) { h.classList.add('hasbar'); h.insertAdjacentHTML('afterbegin', '<div class="stonet heatbar"><span>🔥</span><div class="stbar"><i></i></div><b></b></div>'); b = $('.stonet', h); }
+        $('i', b).style.width = Math.min(100, R.heat / M.max * 100) + '%'; $('b', b).textContent = `${Math.floor(R.heat)} / ${M.max}`; b.classList.toggle('late', R.heat > M.max * .7);
+      };
+      paint();
+      every(() => {
+        if (R.dead || $('.foot') || R.q[R.i] !== it) return;
+        if (Date.now() > from) R.heat += .2 / slow;
+        if (R.heat >= M.max) { R.heat = 0; sfx('fire'); bleed(M.dmg, `🔥 La jauge déborde ! −${sc(M.dmg)}`); }
+        paint();
+      }, 200);
+    }
+    // La meute (Grebmar) : toutes les M.every questions, un coup de sifflet ramène les molosses chassés
+    if (mid === 'pack') {
+      if (R.dogs == null) R.dogs = M.dogs;
+      else if (R.i % M.every === 0 && R.dogs < M.dogs && R.packAt !== R.i) { R.dogs = M.dogs; rehud(); setTimeout(() => floatText('🐕 Grebmar siffle : la meute revient !'), 250); }
+      R.packAt = R.i;
+    }
+    // Sous les verrous (Gerstahn) : les réponses sont derrière des barreaux ; un premier appui ouvre, un second choisit
+    if (mid === 'bars' && R.i % M.every === M.every - 1 && ['c', 'g', 'l', 'dlg', 'r'].includes(it.t)) {
+      const cells = $$('.opts .opt', ex);
+      if (cells.length > 1) {
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-bars>🔒 ${esc(M.name)} : touche une cellule pour regarder dedans, puis encore pour choisir</div>`);
+        const lock = b => { b.classList.add('caged'); b.setAttribute('aria-label', '🔒'); };
+        cells.forEach(lock);
+        ex.addEventListener('click', e => {
+          const b = e.target.closest('.opt.caged'); if (!b || b.disabled) return;
+          e.stopPropagation(); e.preventDefault();
+          cells.forEach(x => x !== b && !x.disabled && lock(x)); b.classList.remove('caged'); b.removeAttribute('aria-label'); sfx('creak');
+        }, true);
+      }
     }
     if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
     if (mid === 'shrink' && R.small === R.i) {
@@ -2466,6 +2506,8 @@ function runSession(cfg) {
       if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
       if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; setTimeout(() => floatText('🛡️ Bouclier du croisé'), 300); }
       if (mid === 'chain') R.chain = 0;
+      if (mid === 'heat') R.heat = Math.max(0, (R.heat || 0) - M.cool);
+      if (mid === 'pack' && R.dogs > 0) { R.dogs--; setTimeout(() => floatText('🐕 Un molosse s\'enfuit'), 420); }
       if (mid === 'thorns') { hurt(M.n, true); setTimeout(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
         if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
@@ -2555,6 +2597,7 @@ function runSession(cfg) {
         if (mid === 'crush') { const floor = Math.round(maxHP(c) * .5); R.hpMax = Math.max(floor, R.hpMax - sc(M.n)); R.hp = Math.min(R.hp, R.hpMax); tag = '🔨 Écrasé'; }
         if (mid === 'devour' && R.bossHP < R.bossMax) { R.bossHP++; tag = '🟢 La flaque se régénère (+1 cran)'; }
         if (mid === 'taunt') R.taunt = true;
+        if (mid === 'pack' && R.dogs > 0) { dmg += M.dmg * R.dogs; tag = '🐕 Les molosses te mordent'; }
         if (mid === 'shrink') { if (R.small === R.i) { dmg *= 2; tag = '🔍'; } R.small = R.i + 1; }
         if (mid === 'ice') R.iced = R.i + 1;
         if (mid === 'zombies') { R.zombies = (R.zombies || 0) + 1; tag = '🧟 Un zombie sort de terre'; }
@@ -3133,7 +3176,7 @@ function kmData(c) {
   D.units.filter(u => !isA1(u)).forEach(u => {
     kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); kmSwap(u.elite?.mechanic, on, gloss); Object.values(u.elite?.sig || {}).forEach(s => kmSwap(s, on, gloss));
     u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
-    new Set(Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); }); });
+    new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); }); });
   });
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
   gramPts().filter(p => !p.unit.startsWith('a1')).forEach(p => kmSwap(p, on, gloss));   // fiches de grammaire du A2 en khmer simple

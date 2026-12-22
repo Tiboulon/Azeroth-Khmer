@@ -1,6 +1,7 @@
 {
  "_doc": "Ambiance de chaque donjon et de chaque élite : c = couleur d'accent, bg = lueur de fond, fx = effet animé (embers braises, bubbles bulles, snow neige, dust poussière, mist brume, sparks étincelles, leaves feuilles, thorns ronces, bars barreaux, rays rayons, fel braises gangrenées)",
  "dungeons": {
+  "brd1": {"c": "#ff8a3a", "bg": "#3a1a12", "fx": "bars"},
   "mara1": {"c": "#9b7bd8", "bg": "#2a1a40", "fx": "mist"},
   "st1": {"c": "#5fd08a", "bg": "#0f3a2a", "fx": "bubbles"},
   "mara2": {"c": "#5fc8d8", "bg": "#123a48", "fx": "bubbles"},
@@ -20,6 +21,7 @@
   "zf": {"c": "#f0c050", "bg": "#5a3a0c", "fx": "rays"}
  },
  "elites": {
+  "a2-03": {"A": {"c": "#ff7a3a", "bg": "#5a1c0a", "fx": "embers"}, "H": {"c": "#ffb04a", "bg": "#4a2410", "fx": "embers"}},
   "a2-01": {"A": {"c": "#5fd08a", "bg": "#0f4a2a", "fx": "mist"}, "H": {"c": "#e0a94a", "bg": "#3a2410", "fx": "dust"}},
   "a2-02": {"A": {"c": "#6fc8b8", "bg": "#123c3a", "fx": "bubbles"}, "H": {"c": "#d8b07a", "bg": "#3a2c1c", "fx": "dust"}},
   "a1-00": {"A": {"c": "#8fb8e8", "bg": "#1e3456", "fx": "dust"}, "H": {"c": "#e8a050", "bg": "#4a2a10", "fx": "dust"}},

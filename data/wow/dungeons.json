@@ -1834,5 +1834,114 @@
     }
    }
   ]
+ },
+ "brd1": {
+  "name": "Profondeurs de Rochenoire : la Prison",
+  "where": "Mont Rochenoire",
+  "faction": null,
+  "story": "Sous le Mont Rochenoire, les nains Sombrefer ont creusé une ville entière, et sa première porte donne sur la prison. Trois mètres carrés, pas de fenêtre, voisins bruyants : le pire logement d'Azeroth. Pour en ressortir, il faudra tout savoir de l'unité « Comme à la maison ».",
+  "km": {
+   "story": "នៅក្រោមភ្នំ Rochenoire ពួក Sombrefer ជីកទីក្រុងធំមួយ ហើយទ្វារទីមួយចូលទៅគុក។ បន្ទប់ចង្អៀត គ្មានបង្អួច អ្នកជិតខាងអ៊ូអរ៖ ផ្ទះអាក្រក់ជាងគេក្នុង Azeroth។ ដើម្បីចេញមកវិញ អ្នកត្រូវចេះមេរៀន «ដូចនៅផ្ទះ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "roccor",
+    "name": "Seigneur Roccor",
+    "skill": "Lexique",
+    "story": "Un géant de roche brûlante fait sa ronde dans l'anneau de la prison. Plus tu traînes, plus la pierre chauffe sous tes pieds.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "heat",
+     "name": "Fournaise",
+     "max": 30,
+     "cool": 12,
+     "dmg": 20,
+     "desc": "La jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+     "km": {
+      "name": "កម្ដៅភ្លើង",
+      "desc": "កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+     }
+    },
+    "loot": [
+     "brd1_roccor_0",
+     "brd1_roccor_1",
+     "brd1_roccor_2"
+    ],
+    "km": {
+     "story": "យក្សថ្មក្ដៅមួយដើរយាមជុំវិញគុក។ អ្នកឆ្លើយយឺតប៉ុនណា ដីក្ដៅប៉ុណ្ណោះ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "grebmar",
+    "name": "Maître-chien Grebmar",
+    "skill": "Compréhension orale",
+    "story": "Dans la cour, un Sombrefer dresse des molosses à mordre les visiteurs. Il siffle, et la meute accourt.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "pack",
+     "name": "La meute",
+     "dogs": 3,
+     "dmg": 3,
+     "every": 4,
+     "desc": "Trois molosses t'entourent. À chaque erreur, tous ceux qui restent te mordent : 3 PV de plus par chien. Une bonne réponse en chasse un, mais toutes les 4 questions, Grebmar les siffle et ils reviennent.",
+     "km": {
+      "name": "ហ្វូងឆ្កែ",
+      "desc": "ឆ្កែបីនៅជុំវិញអ្នក។ ឆ្លើយខុស ឆ្កែដែលនៅសល់ខាំអ្នក៖ ខាត 3 PV ថែមក្នុងមួយក្បាល។ ឆ្លើយត្រូវ ឆ្កែមួយរត់ចេញ។ ប៉ុន្តែរៀងរាល់ ៤ សំណួរ Grebmar ហួចហៅ ហើយវាត្រឡប់មកវិញ។"
+     }
+    },
+    "loot": [
+     "brd1_grebmar_0",
+     "brd1_grebmar_1",
+     "brd1_grebmar_2"
+    ],
+    "km": {
+     "story": "នៅទីធ្លា Sombrefer ម្នាក់បង្រៀនឆ្កែឲ្យខាំភ្ញៀវ។ គាត់ហួច ហើយឆ្កែរត់មក។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "gerstahn",
+    "name": "Grand Interrogateur Gerstahn",
+    "skill": "Bilan de l'unité",
+    "story": "La maîtresse des lieux garde les clés de toutes les cellules. Elle enferme même les réponses, et ne te laisse en voir qu'une à la fois.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "bars",
+     "name": "Sous les verrous",
+     "every": 2,
+     "desc": "Une question sur deux, les réponses sont enfermées. Touche une cellule pour regarder dedans, puis touche-la encore pour choisir. En ouvrir une referme les autres.",
+     "km": {
+      "name": "ជាប់គុក",
+      "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយជាប់គុក។ ចុចម្ដង ដើម្បីមើល។ ចុចម្ដងទៀត ដើម្បីជ្រើស។ បើកមួយ មួយផ្សេងបិទវិញ។"
+     }
+    },
+    "loot": [
+     "brd1_gerstahn_0",
+     "brd1_gerstahn_1",
+     "brd1_gerstahn_2"
+    ],
+    "km": {
+     "story": "ម្ចាស់គុកកាន់កូនសោទាំងអស់។ នាងដាក់គុកសូម្បីតែចម្លើយ ហើយឲ្យអ្នកមើលម្ដងមួយ។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
  }
 }

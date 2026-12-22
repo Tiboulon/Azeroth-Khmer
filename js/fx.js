@@ -100,6 +100,15 @@ const runes = (n, col) => layer(n, (p, W, H, init) => { p.ch = pick([...'កខ�
 // tourbillon de lucioles (Rêve d'émeraude)
 const swirl = (n, cols) => layer(n, (p, W, H) => { p.a = rnd(TAU); p.d = rnd(.1, .62); p.v = rnd(.1, .32); p.r = rnd(1.2, 2.8); p.c = pick(cols); p.w = rnd(TAU); }, (p, dt) => { p.a += p.v * dt; p.w += dt * 2; }, (g, p, t, W, H) => { const x = W / 2 + Math.cos(p.a) * W * p.d, y = H / 2 + Math.sin(p.a * 1.3 + p.d * 6) * H * p.d, k = .55 + .45 * Math.sin(p.w); puff(g, p.c, x, y, p.r * 7, k * .75); g.globalAlpha = k; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, p.r * .6, 0, TAU); g.fill(); });
 
+// chaînes qui pendent du plafond et se balancent ; un trousseau de clés au bout de l'une d'elles
+const chains = col => layer(4, (p, W, H, init, i) => { p.i = i; p.w = rnd(TAU); p.f = rnd(.5, .9); }, (p, dt) => { p.w += dt * p.f; }, (g, p, t, W, H) => {
+  const s = Math.min(1.15, W / 390 + .1), x0 = W * [.05, .2, .82, .95][p.i], n = Math.round(Math.min(H * [.34, .16, .2, .3][p.i], [190, 90, 110, 170][p.i]) / (11 * s)), sw = Math.sin(p.w) * .11;
+  g.lineWidth = 2.2 * s; let x = x0, y = -4;
+  for (let i = 0; i < n; i++) { const a = sw * (.4 + i / n), L = 11 * s, x2 = x + Math.sin(a) * L, y2 = y + Math.cos(a) * L; g.save(); g.translate((x + x2) / 2, (y + y2) / 2); g.rotate(-a); g.globalAlpha = .75; g.strokeStyle = i % 2 ? '#0c0706' : '#2a1d17'; g.beginPath(); g.ellipse(0, 0, i % 2 ? 1.2 : 3.6 * s, 6.6 * s, 0, 0, TAU); g.stroke(); g.restore(); x = x2; y = y2; }
+  if (p.i === 2) { g.globalAlpha = .85; g.strokeStyle = col; g.beginPath(); g.arc(x, y + 7 * s, 7 * s, 0, TAU); g.stroke(); for (const k of [-.35, .1, .5]) { const a = k + sw * 2, u = Math.sin(a), v = Math.cos(a), X = x + u * 13 * s, Y = y + 7 * s + v * 7 * s; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + u * 17 * s, Y + v * 17 * s); g.lineTo(X + u * 17 * s + v * 5 * s, Y + v * 17 * s - u * 5 * s); g.stroke(); } }
+  else { g.globalAlpha = .75; g.strokeStyle = '#1c120e'; g.lineWidth = 3 * s; g.beginPath(); g.arc(x, y + 8 * s, 8 * s, 0, TAU); g.stroke(); }
+}, { fix: 1 });
+
 /* ---- recettes ---- */
 const R = {
   // donjons
@@ -120,6 +129,7 @@ const R = {
   mara2: c => [cascade(c), fog(6, '#d8f8ff', { a: .2 }), rise(14, ['#d8f8ff', c], { kind: 'bubble', v: [14, 34] }), fall(9, ['#7fd88a'], { kind: 'leaf', v: [18, 34], size: [1.6, 2.8] })],
   st1: c => [fog(5, c, { a: .16 }), eyes(3, '#7fffa8', 1), rise(22, [c, '#c8ffe0'], { kind: 'bubble', v: [14, 40] }), fall(7, ['#a8ffd8'], { v: [220, 330], kind: 'drop' })],
   st2: c => [fog(5, c, { a: .16, low: false }), dragon, swirl(26, [c, '#e8ffb0', '#7fffb0']), fall(8, [c, '#4f9a3a'], { kind: 'leaf', v: [14, 30], size: [1.6, 3] })],
+  brd1: c => [lamp('#ff5a1a', .5, 1.03, 320, { a: .36 }), grid(c), rise(30, [c, '#ffd27a', '#ff6a2a']), burst(['#ff8a2a', '#ffd070'], { up: 1, gap: [4, 8] }), eyes(2, '#ffb84a'), chains('#e0b860')],
   // élites et examen : par type
   embers: c => [lamp(c, .5, 1.04, 280, { a: .3 }), rise(34, [c, '#ffd27a'])],
   fel: c => [lamp(c, .5, 1.04, 280, { a: .26 }), rise(30, [c, '#d8ff8a']), fog(3, c, { a: .12 })],

@@ -1112,6 +1112,32 @@
       "carnet": "angkor"
     },
     {
+      "id": "banhchok",
+      "name": "Num banh chok de crémaillère",
+      "lvl": 75,
+      "main": [
+        "fish",
+        "truite"
+      ],
+      "pantry": [
+        "coconut",
+        "lemongrass",
+        "fishsauce"
+      ],
+      "fx": {
+        "hp": 0.06,
+        "time": 2
+      },
+      "icon": "d_stew",
+      "eff": "Maison pleine d'amis : +6 % de PV et +2 s pour répondre",
+      "cost": 0,
+      "gift": true,
+      "hint": "On en sert à toute la rue le jour où l'on pend la crémaillère : va fêter une nouvelle maison (A2-03, « Ce n'est pas grave ! »).",
+      "lore": "Des nouilles de riz fraîches, une sauce au poisson, coco et citronnelle, des herbes du jardin : le plat qu'on partage quand tout le quartier vient voir la nouvelle maison.",
+      "style": "pot",
+      "carnet": "angkor"
+    },
+    {
       "id": "banquet",
       "name": "Banquet d'Azeroth",
       "lvl": 150,
