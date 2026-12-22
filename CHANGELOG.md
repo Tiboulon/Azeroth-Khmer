@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.91.0 — Héritage, préparations DELF, Angkor, Alterac et Strangleronce
+*22 décembre 2026*
+
+- Arbre d'Héritage (carte A2) : un point par unité A2 terminée, douze talents en trois branches. Artisan : remous doré, plat signature, étincelle, Grand œuvre. Érudit : glyphes errants, stèles à déchiffrer, tomes de bibliothèque, Murmure du sage. Aventurier : sac à trois cartes, élites rares, donjons héroïques, Appel des héros. L'arbre complet donne un titre et une monture, et il te suivra en Nouvelle Partie+.
+- Préparations DELF : six petites épreuves blanches sur la carte A2 (écoute, lecture, message à écrire), pour s'entraîner avant Ahn'Qiraj.
+- Deux nouveaux champs de bataille, 9 scènes chacun et par faction : Bataille d'Angkor (niveau 40, rapporte de la pierre) et Vallée d'Alterac (niveau 51, rapporte des parchemins). Avant chaque combat, un compagnon apporte un mot de passe en khmer, tiré de tes unités A2 : bien compris, il donne +8 % de dégâts. Le rang 14, qui demande une victoire dans chaque champ, devient possible.
+- Champs de bataille rééquilibrés à partir du rang 6 : les adversaires y devenaient imbattables (1 à 2 % de victoires au niveau 55). Le simulateur donne maintenant à peu près le même taux de victoires qu'aux premiers rangs.
+- Pêche en mer : à Pêche 150, Nat Pagle propose la formation d'Artisan. Huit poissons de la côte de Strangleronce, qui parlent avec les mots des unités A2, et une Pêche qui monte jusqu'à 300. Journal à part, titre « Loup de mer ».
+- Cuisine : trois recettes de la côte (calmar au poivre vert de Kampot, samlor machu, homard au lait de coco) et leur carnet, qui donne 5 lancers du soir de plus.
+- Bastion : un niveau 4 pour sept bâtiments, ouvert chacun par un donjon de la partie A2. Quatrième monture, dix recrues, plus de pièces, de repos et d'Inspiration.
+- Mode Hardcore : textes khmers ajoutés pour l'Héritage, les préparations, la pêche en mer et les champs de bataille. Ils restent à relire.
+- Le message « Équipement de quête reçu » ne remplit plus l'écran quand il y a beaucoup de pièces.
+
 ## 0.90.0 — Les raids de niveau 60 et l'examen final A2
 *22 décembre 2026*
 

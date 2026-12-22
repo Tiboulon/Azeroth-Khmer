@@ -53,7 +53,8 @@
         "Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.",
         "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.",
         "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
-        "Les quêtes hebdomadaires de Nat donnent aussi des points."
+        "Les quêtes hebdomadaires de Nat donnent aussi des points.",
+        "À Pêche 150, et une fois la partie A2 commencée, Nat Pagle t'apprend la pêche en mer : la côte de Strangleronce, huit poissons de plus, et une Pêche qui monte jusqu'à 300. Là-bas, les poissons parlent A2."
       ],
       "master": {
         "A": [
@@ -1190,6 +1191,103 @@
       ]
     },
     {
+      "carnet": "strangle",
+      "cost": 600,
+      "id": "calmar",
+      "name": "Calmar au poivre vert de Kampot",
+      "lvl": 120,
+      "main": [
+        "fish",
+        "calmar"
+      ],
+      "pantry": [
+        "pepper",
+        "garlic",
+        "oil"
+      ],
+      "fx": {
+        "double": 0.08
+      },
+      "icon": "d_crab",
+      "eff": "Encre et tentacules : 8 % de chances que ton coup porte deux fois",
+      "style": "wok",
+      "lore": "មឹកឆាម្រេចខ្ចី : sur la côte cambodgienne, le calmar saute dans le wok avec des grappes entières de poivre vert. Trois minutes, pas une de plus, ou il devient du caoutchouc.",
+      "steps": [
+        [
+          "លាង|មឹក|ឲ្យ|ស្អាត",
+          "Lave bien le calmar."
+        ],
+        [
+          "កាត់|មឹក|ជា|កង់តូចៗ",
+          "Coupe le calmar en petits anneaux."
+        ],
+        [
+          "ដាក់|ប្រេង|ក្នុង|ខ្ទះក្ដៅ",
+          "Mets l'huile dans la poêle chaude."
+        ],
+        [
+          "ចៀន|ខ្ទឹមស|ឲ្យ|ក្រអូប",
+          "Fais frire l'ail jusqu'à ce qu'il sente bon."
+        ],
+        [
+          "ដាក់|មឹក|និង|ម្រេច|ចូល",
+          "Ajoute le calmar et le poivre."
+        ],
+        [
+          "ឆា|តែ|បីនាទី|ប៉ុណ្ណោះ",
+          "Fais sauter trois minutes seulement."
+        ]
+      ]
+    },
+    {
+      "carnet": "strangle",
+      "cost": 900,
+      "id": "machu",
+      "name": "Samlor machu de la côte",
+      "lvl": 135,
+      "main": [
+        "fish",
+        "morue"
+      ],
+      "pantry": [
+        "lemongrass",
+        "lime",
+        "fishsauce"
+      ],
+      "fx": {
+        "hp": 0.08,
+        "regen": 0.15
+      },
+      "icon": "d_pot",
+      "eff": "Aigre et revigorant : +8 % de PV et +15 % de PV rendus par bonne réponse",
+      "style": "pot",
+      "lore": "La soupe aigre khmère, version bord de mer : poisson, citronnelle, citron vert, et de quoi réveiller un pirate au lendemain d'une longue nuit."
+    },
+    {
+      "carnet": "strangle",
+      "cost": 1500,
+      "id": "homard",
+      "name": "Homard de Baie-du-Butin au lait de coco",
+      "lvl": 150,
+      "main": [
+        "fish",
+        "homard"
+      ],
+      "pantry": [
+        "coconut",
+        "chili",
+        "lime"
+      ],
+      "fx": {
+        "dmgIn": 0.06,
+        "time": 2
+      },
+      "icon": "d_royal",
+      "eff": "Repas de capitaine : −6 % de dégâts subis et +2 s pour répondre",
+      "style": "pot",
+      "lore": "Servi uniquement les soirs où la Voile sanglante n'est pas en vue. On le mange avec les doigts, et on lèche la carapace."
+    },
+    {
       "id": "banquet",
       "name": "Banquet d'Azeroth",
       "lvl": 150,
@@ -1302,7 +1400,187 @@
       "id": "strangle",
       "name": "Côte de Strangleronce",
       "icon": "w_island",
-      "soon": "Bientôt, avec la pêche d'A2"
+      "reward": "Lanterne de la jetée",
+      "desc": "+5 lancers du soir à la Pêche",
+      "fx": "lantern"
+    }
+  ],
+  "sea": [
+    {
+      "id": "noirbouche",
+      "gloss": "poisson à bouche noire",
+      "km": "ត្រីមាត់ខ្មៅ",
+      "lvl": 150,
+      "name": "Bouche-noire huileux",
+      "icon": "f_goujon",
+      "color": "#7a8a9a",
+      "rar": 0,
+      "w": 28,
+      "says": "expr",
+      "cm": [
+        18,
+        34
+      ],
+      "kg": [
+        0.3,
+        0.9
+      ],
+      "lore": "Les alchimistes de Baie-du-Butin en tirent une huile qui fait nager plus vite. Les chats de Baie-du-Butin, eux, le mangent tel quel.",
+      "sea": true
+    },
+    {
+      "id": "morue",
+      "gloss": "morue",
+      "km": "ត្រីម៉ូរូ",
+      "lvl": 165,
+      "name": "Morue rochécaille",
+      "icon": "f_jaune",
+      "color": "#b0a080",
+      "rar": 0,
+      "w": 24,
+      "says": "expr",
+      "cm": [
+        40,
+        90
+      ],
+      "kg": [
+        2,
+        8
+      ],
+      "lore": "Elle se frotte aux rochers de la côte pour affuter ses écailles. Salée, elle se garde tout un hiver.",
+      "sea": true
+    },
+    {
+      "id": "homard",
+      "gloss": "langouste, homard",
+      "km": "បង្កង",
+      "lvl": 180,
+      "name": "Homard sombrepince",
+      "icon": "f_lobster",
+      "color": "#d8503a",
+      "rar": 1,
+      "w": 14,
+      "says": "phrase",
+      "cm": [
+        25,
+        55
+      ],
+      "kg": [
+        0.8,
+        4
+      ],
+      "lore": "Il marche en crabe, mais il n'aime pas qu'on le lui dise. À manger grillé, avec du citron vert et du poivre.",
+      "sea": true
+    },
+    {
+      "id": "calmar",
+      "gloss": "calmar",
+      "km": "មឹក",
+      "lvl": 195,
+      "name": "Calmar d'hiver",
+      "icon": "f_squid",
+      "color": "#c8a8e8",
+      "rar": 1,
+      "w": 14,
+      "says": "phrase",
+      "cm": [
+        20,
+        60
+      ],
+      "kg": [
+        0.4,
+        3
+      ],
+      "lore": "En khmer, il porte le même nom que l'encre, et ce n'est pas un hasard. Excellent au poivre vert de Kampot.",
+      "sea": true
+    },
+    {
+      "id": "anguille",
+      "gloss": "anguille",
+      "km": "អន្ទង់",
+      "lvl": 210,
+      "name": "Anguille pierre-écaille",
+      "icon": "f_eel",
+      "color": "#6a9a6a",
+      "rar": 2,
+      "w": 7,
+      "says": "question",
+      "cm": [
+        60,
+        140
+      ],
+      "kg": [
+        1,
+        5
+      ],
+      "lore": "Une vieille connaissance des alchimistes : sa peau dure comme la pierre entre dans les flacons des guerriers.",
+      "sea": true
+    },
+    {
+      "id": "thon",
+      "gloss": "thon",
+      "km": "ត្រីធូណា",
+      "lvl": 225,
+      "name": "Thon de Baie-du-Butin",
+      "icon": "f_saumon",
+      "color": "#5a8ad8",
+      "rar": 2,
+      "w": 6,
+      "says": "question",
+      "cm": [
+        80,
+        180
+      ],
+      "kg": [
+        10,
+        80
+      ],
+      "lore": "Il traverse la mer du Voile sans jamais s'arrêter. Quand il mord, c'est la canne qui plie, et parfois le pêcheur qui part avec.",
+      "sea": true
+    },
+    {
+      "id": "savoureux",
+      "gloss": "mérou tacheté",
+      "km": "ត្រីតុកកែ",
+      "lvl": 240,
+      "name": "Savoureux tacheté",
+      "icon": "f_lutjan",
+      "color": "#e8a04a",
+      "rar": 3,
+      "w": 3,
+      "says": "long",
+      "cm": [
+        40,
+        90
+      ],
+      "kg": [
+        3,
+        14
+      ],
+      "lore": "La vedette du grand concours de Strangleronce. En khmer, son nom veut dire « poisson gecko », à cause de ses taches.",
+      "sea": true
+    },
+    {
+      "id": "keefer",
+      "gloss": "poisson-ange",
+      "km": "ត្រីទេវតា",
+      "lvl": 255,
+      "name": "Ange de mer de Keefer",
+      "icon": "f_truite",
+      "color": "#8ad8ff",
+      "rar": 4,
+      "w": 1,
+      "says": "long",
+      "cm": [
+        30,
+        70
+      ],
+      "kg": [
+        1,
+        6
+      ],
+      "lore": "Keefer l'a cherché toute sa vie sur cette côte. On raconte qu'il l'a relâché le jour où il l'a enfin attrapé.",
+      "sea": true
     }
   ]
 }

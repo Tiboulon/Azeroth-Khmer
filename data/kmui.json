@@ -222,7 +222,40 @@
   "Le jeu compte, il ne corrige pas l'orthographe ni le sens : fais relire ton texte par quelqu'un qui parle khmer.": "កម្មវិធីគ្រាន់តែរាប់ វាមិនកែអក្ខរាវិរុទ្ធទេ៖ សុំអ្នកចេះខ្មែរអានឲ្យ។",
   "L'œil se referme": "ភ្នែកបិទវិញ",
   "Un froid soudain": "ត្រជាក់ភ្លាមៗ",
-  "Rentrer au camp": "ត្រឡប់ទៅជំរំ"
+  "Rentrer au camp": "ត្រឡប់ទៅជំរំ",
+  "Préparations DELF": "ត្រៀមប្រឡង DELF",
+  "Arbre d'Héritage": "ដើមឈើកេរដំណែល",
+  "Héritage": "កេរដំណែល",
+  "Raids": "ការវាយលុកធំ",
+  "Champs de bataille": "សមរភូមិ",
+  "Améliorer": "ដំឡើងកម្រិត",
+  "Apprendre": "រៀន",
+  "Ultime": "កំពូល",
+  "Pont": "ស្ពាន",
+  "Ouvrir les plans": "បើកប្លង់",
+  "Choisir la relique": "ជ្រើសរើសវត្ថុសក្ដិសិទ្ធិ",
+  "Aller à l'étang": "ទៅស្រះទឹក",
+  "Un mot de passe !": "ពាក្យសម្ងាត់!",
+  "Bien reçu !": "យល់ហើយ!",
+  "Malentendu…": "យល់ច្រឡំហើយ…",
+  "Au combat !": "ទៅច្បាំង!",
+  "Scène gagnée !": "ឈ្នះមួយឈុតហើយ!",
+  "Scène perdue": "ចាញ់មួយឈុត",
+  "Scène suivante": "ឈុតបន្ទាប់",
+  "Le dénouement": "លទ្ធផល",
+  "Bataille d'Angkor": "សមរភូមិអង្គរ",
+  "Vallée d'Alterac": "ជ្រលងភ្នំ Alterac",
+  "Journal de pêche": "សៀវភៅនេសាទ",
+  "← Ponton": "← ស្ពានត្រី",
+  "Le ponton": "ស្ពានត្រី",
+  "Lancer": "បោះសន្ទូច",
+  "Touche « Lancer ».": "ចុច « បោះសន្ទូច »។",
+  "Au panier !": "ដាក់កន្ត្រក!",
+  "La côte de Strangleronce": "ឆ្នេរ Strangleronce",
+  "Pêche en mer": "នេសាទសមុទ្រ",
+  "Magnifique !": "ស្អាតណាស់!",
+  "Compris": "យល់ហើយ",
+  "À construire": "ត្រូវសាងសង់"
  },
  "rx": [
   [
@@ -612,6 +645,30 @@
   [
    "^Épreuve (\\d) / (\\d) · (.+)$",
    "វិញ្ញាសា #1 / #2 · $3"
+  ],
+  [
+   "^(\\d+)/12 talents · (\\d+) points? à placer$",
+   "ទេពកោសល្យ #1/១២ · នៅសល់ #2 ពិន្ទុ"
+  ],
+  [
+   "^≈ (\\d+) mots? sur (\\d+)",
+   "≈ #1 ពាក្យ ក្នុង #2"
+  ],
+  [
+   "^Niveau (\\d+)$",
+   "កម្រិត #1"
+  ],
+  [
+   "^Le niveau 4 s'ouvre avec le donjon « (.+) »\\.$",
+   "កម្រិត ៤ បើកពេលឈ្នះប្រាសាទ « $1 »។"
+  ],
+  [
+   "^(\\d+) lancers du matin$",
+   "ពេលព្រឹក៖ បោះបាន #1 ដង"
+  ],
+  [
+   "^(.+) arrive en courant, le souffle court, avec un mot de passe à comprendre :$",
+   "$1 រត់មកយ៉ាងលឿន ហើយប្រាប់ពាក្យសម្ងាត់មួយ៖"
   ]
  ]
 }

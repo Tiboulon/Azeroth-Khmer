@@ -59,6 +59,10 @@
   [
    27,
    "Citadelle"
+  ],
+  [
+   34,
+   "Capitale"
   ]
  ],
  "buildings": [
@@ -108,12 +112,27 @@
       "A": "Un donjon crénelé dont le phare brille jusqu'à la mer.",
       "H": "Une forteresse de pieux et de fer noir, gardée par deux braseros géants."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Des bannières de toutes les cités alliées et une carte de Khaz Modan.",
+      "H": "Un trône taillé dans la roche noire, et des tambours qu'on entend de loin."
+     },
+     "need": "a2-04"
     }
    ],
    "perks": [
     "Le cœur du Bastion : sans lui, rien d'autre ne se construit.",
     "+10 % de pièces gagnées, partout.",
-    "Tableau des missions : trois missions par jour, payées en matériaux."
+    "Tableau des missions : trois missions par jour, payées en matériaux.",
+    "+15 % de pièces gagnées, partout."
    ]
   },
   {
@@ -164,12 +183,27 @@
       "A": "Une cour d'honneur où défilent tes soldats.",
       "H": "Une arène où les guerriers se battent pour ton nom."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Deux cours d'entraînement et un maître d'armes elfe.",
+      "H": "Une arène de sable, gardée par un ogre de Hache-Tripes."
+     },
+     "need": "a2-05"
     }
    ],
    "perks": [
     "Jusqu'à 3 recrues.",
     "Jusqu'à 5 recrues, et des candidats rares plus fréquents.",
-    "Jusqu'à 8 recrues, et des candidats rares et épiques plus fréquents."
+    "Jusqu'à 8 recrues, et des candidats rares et épiques plus fréquents.",
+    "Jusqu'à 10 recrues."
    ]
   },
   {
@@ -219,12 +253,27 @@
       "A": "Une coupole de verre et des cartes de tout Azeroth.",
       "H": "Les récits de tous les clans, peints sur des peaux."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Une aile fermée à clé, avec des livres enchaînés aux étagères.",
+      "H": "Une tente à part, où l'on parle bas, pleine de grimoires noirs."
+     },
+     "need": "a2-10"
     }
    ],
    "perks": [
     "Le lexique complet et le Grimoire de grammaire.",
     "Mots du jour : 10 mots à revoir chaque jour, tirés en priorité de tes erreurs.",
-    "Traités de métier : +5 % d'Inspiration dans tous les métiers. Plus tard : recettes, plans et patrons exotiques du jour."
+    "Traités de métier : +5 % d'Inspiration dans tous les métiers. Plus tard : recettes, plans et patrons exotiques du jour.",
+    "Archives de Scholomance : encore +5 % d'Inspiration dans tous les métiers."
    ]
   },
   {
@@ -274,12 +323,27 @@
       "A": "Toujours pleine : on y vient de tout Azeroth.",
       "H": "La taverne la plus bruyante des Tarides."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Des chambres à l'étage, un balcon, et une cheminée qui ne s'éteint jamais.",
+      "H": "Des hamacs, un grand feu, et le ragoût d'un vieux tauren."
+     },
+     "need": "a2-07"
     }
    ],
    "perks": [
     "Écouter les conversations des quêtes terminées.",
     "Repos : ton absence remplit une réserve qui double l'XP gagnée, jusqu'à 1,5 niveau.",
-    "Rumeur du jour : une petite écoute qui rapporte un jeton de bataille."
+    "Rumeur du jour : une petite écoute qui rapporte un jeton de bataille.",
+    "Réserve de repos plus grande : jusqu'à 2 niveaux d'XP doublée."
    ]
   },
   {
@@ -330,12 +394,27 @@
       "A": "Une galerie entière, et un barde qui chante tes exploits.",
       "H": "Un cercle de piques où les grunts viennent se recueillir."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Des vitrines de verre, éclairées par des braises du Cœur du Magma.",
+      "H": "Des piliers d'os gravés, éclairés par des braises du Cœur du Magma."
+     },
+     "need": "a2-12"
     }
    ],
    "perks": [
     "Chaque élite et chaque boss vaincu y laisse un souvenir.",
     "+0,5 % d'XP par boss de donjon vaincu, jusqu'à 20 %.",
-    "Bastion légendaire : recrutement et promotions des recrues 25 % moins chers."
+    "Bastion légendaire : recrutement et promotions des recrues 25 % moins chers.",
+    "Le bonus d'XP des boss vaincus monte jusqu'à 25 %."
    ]
   },
   {
@@ -385,12 +464,27 @@
       "A": "Des griffons messagers se posent sur le toit.",
       "H": "Des coursiers wyvernes partent vers tout Kalimdor."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Un perchoir à griffons pour le courrier urgent.",
+      "H": "Un perchoir à wyvernes pour le courrier urgent."
+     },
+     "need": "a2-08"
     }
    ],
    "perks": [
     "+50 % sur le courrier du jour et le coffre de la semaine.",
     "Série protégée : un jour manqué ne remet plus ta série à zéro.",
-    "+100 % au lieu de +50 %, et un jeton de bataille en plus le 7e jour de chaque série."
+    "+100 % au lieu de +50 %, et un jeton de bataille en plus le 7e jour de chaque série.",
+    "Deux jetons de bataille au lieu d'un, le 7e jour de chaque série."
    ]
   },
   {
@@ -443,12 +537,27 @@
       "A": "Des écuries dignes d'un seigneur.",
       "H": "Le chenil le plus redouté de Kalimdor."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "look": {
+      "A": "Des boxes de chêne et un maréchal-ferrant.",
+      "H": "Un grand chenil, et une meute qui obéit au doigt."
+     },
+     "need": "a2-06"
     }
    ],
    "perks": [
     "Une première monture : +5 % d'XP sur les quêtes.",
     "Une deuxième monture : +7 % d'XP sur les quêtes.",
-    "Une troisième monture : +10 % d'XP sur les quêtes."
+    "Une troisième monture : +10 % d'XP sur les quêtes.",
+    "Une quatrième monture : +12 % d'XP sur les quêtes."
    ]
   },
   {
@@ -636,6 +745,23 @@
    "xp": 10
   },
   {
+   "id": "warsteed",
+   "name": {
+    "A": "Destrier noir de guerre",
+    "H": "Loup de guerre noir"
+   },
+   "icon": {
+    "A": "stable",
+    "H": "wolf"
+   },
+   "how": "Écurie / Chenil niveau 4",
+   "need": {
+    "building": "stable",
+    "level": 4
+   },
+   "xp": 12
+  },
+  {
    "id": "rank",
    "name": {
     "A": "Destrier de bataille noir",
@@ -732,6 +858,38 @@
     "prof": "fishing"
    },
    "xp": 6
+  },
+  {
+   "id": "ivory",
+   "name": {
+    "A": "Raptor d'ivoire",
+    "H": "Raptor d'ivoire"
+   },
+   "icon": {
+    "A": "stable",
+    "H": "wolf"
+   },
+   "how": "Arbre d'Héritage, Rares d'Azeroth : les 12 créatures rares de la partie A2",
+   "need": {
+    "her": "rare"
+   },
+   "xp": 15
+  },
+  {
+   "id": "legacy",
+   "name": {
+    "A": "Coursier d'Héritage",
+    "H": "Loup d'Héritage"
+   },
+   "icon": {
+    "A": "stable",
+    "H": "wolf"
+   },
+   "how": "Arbre d'Héritage complet (12 talents)",
+   "need": {
+    "her": "all"
+   },
+   "xp": 25
   }
  ]
 }

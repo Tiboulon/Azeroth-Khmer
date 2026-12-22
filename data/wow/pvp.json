@@ -2890,20 +2890,2112 @@
    "name": "Bataille d'Angkor",
    "lvl": 40,
    "icon": "temple",
-   "soon": true,
    "honorK": 2,
    "res": "stone",
-   "resNote": "Seule Angkor rapportera de la pierre : grès des temples et chaussées."
+   "resNote": "Seule Angkor rapporte de la pierre : grès des temples et chaussées.",
+   "scenes": {
+    "A": [
+     {
+      "id": "naga",
+      "stage": 1,
+      "title": "La chaussée des nagas",
+      "text": "Deux longs serpents de pierre à sept têtes bordent la chaussée. Au bout, la porte du temple. D'un bout à l'autre, les trolls ont dressé une barricade entre les balustrades, et un chasseur de têtes te vise déjà. {a1} murmure : « Pas une égratignure sur les pierres, compris ? »",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Courir entre les nagas",
+        "desc": "Les têtes de pierre vous couvrent. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} avance de naga en naga, le bouclier levé."
+       },
+       {
+        "id": "c1",
+        "label": "Charger tout droit",
+        "desc": "Personne ne s'attend à une attaque de face. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} court plus vite que les flèches."
+       },
+       {
+        "id": "c2",
+        "label": "Passer par l'eau",
+        "desc": "À la nage, dans les lotus, jusque derrière leur camp. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} fait signe aux autres quand la voie est libre."
+       }
+      ],
+      "win": "La barricade tombe. Les nagas de pierre ont l'air de sourire, et le chemin du temple est ouvert.",
+      "lose": "Il faut reculer jusqu'au bout de la chaussée. Les sept têtes te regardent partir."
+     },
+     {
+      "id": "douves",
+      "stage": 1,
+      "title": "Les douves aux lotus",
+      "text": "Au lever du soleil, le temple se reflète dans l'eau, à l'envers. Des barques glissent sans bruit entre les lotus : les Sombrelances ont pris de l'avance. Il en reste une seule, qui prend un peu l'eau.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Monter dans la barque",
+        "desc": "Elle fuit, mais elle avance. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se met à l'avant pour prendre les coups."
+       },
+       {
+        "id": "c1",
+        "label": "Voler leurs rames",
+        "desc": "Une barque sans rames, c'est une cible. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} immobilise le chef de barque."
+       },
+       {
+        "id": "c2",
+        "label": "Se cacher dans les lotus",
+        "desc": "On respire par une tige creuse, on attend, on surprend. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} surgit de l'eau au meilleur moment."
+       }
+      ],
+      "win": "Les barques adverses dérivent, vides. Une grenouille prend possession de la plus belle.",
+      "lose": "Ta barque coule au milieu des fleurs. L'eau est tiède, c'est déjà ça."
+     },
+     {
+      "id": "racines",
+      "stage": 1,
+      "title": "Le temple mangé par les arbres",
+      "text": "Des fromagers géants ont poussé sur les murs. Leurs racines coulent sur la pierre comme de la cire. Dans ce labyrinthe, on entend les trolls marcher, mais d'où vient le bruit ?",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Tendre l'oreille",
+        "desc": "Tu connais l'écoute, c'est ton entraînement de tous les jours. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} repère leur soigneur au bruit de ses colliers."
+       },
+       {
+        "id": "c1",
+        "label": "Grimper sur les racines",
+        "desc": "Vu d'en haut, le labyrinthe est tout simple. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} saute de branche en branche."
+       },
+       {
+        "id": "c2",
+        "label": "Bloquer le couloir",
+        "desc": "Un seul passage, un seul ennemi à la fois. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} bouche le couloir à lui tout seul."
+       }
+      ],
+      "win": "Les intrus fuient entre les racines. Un vieux gardien balaie les feuilles comme si de rien n'était.",
+      "lose": "Tu tournes en rond pendant une heure, et tu ressors… par l'entrée."
+     },
+     {
+      "id": "reliefs",
+      "stage": 2,
+      "title": "La galerie des bas-reliefs",
+      "text": "Sur des centaines de mètres, le mur raconte une bataille : des éléphants, des chars, des singes guerriers. Devant, une vraie bataille commence. Les Sombrelances défendent la galerie.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Imiter le mur",
+        "desc": "La formation gravée dans la pierre a mille ans, et elle marche encore. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} prend la place de l'éléphant."
+       },
+       {
+        "id": "c1",
+        "label": "Se fondre dans l'ombre",
+        "desc": "Immobile contre le mur, tu ressembles à une sculpture. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} attend que leur champion passe tout près."
+       },
+       {
+        "id": "c2",
+        "label": "Soigner à couvert des piliers",
+        "desc": "Le combat sera long, on se relaie. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} va de pilier en pilier."
+       }
+      ],
+      "win": "La galerie est à toi. Ton compagnon cherche ton visage parmi les guerriers de pierre.",
+      "lose": "Tu quittes la galerie à reculons. Sur le mur, les vaincus te font une petite place."
+     },
+     {
+      "id": "biblio",
+      "stage": 2,
+      "title": "La bibliothèque du temple",
+      "text": "Un petit bâtiment de grès, au milieu de la cour. À l'intérieur, des feuilles de latanier couvertes d'écriture. Brann Barbe-de-bronze les veut intactes. Vol'jin aussi, malheureusement.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Protéger les manuscrits",
+        "desc": "Vous faites un mur autour des étagères. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} couvre les feuilles de son manteau."
+       },
+       {
+        "id": "c1",
+        "label": "Lire à voix haute",
+        "desc": "Une formule ancienne, prononcée correctement, fait trembler leurs genoux. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} répète la dernière syllabe, plus fort."
+       },
+       {
+        "id": "c2",
+        "label": "Entrer par la fenêtre",
+        "desc": "Les colonnettes de pierre laissent juste passer une personne mince. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} passe le premier, sans respirer."
+       }
+      ],
+      "win": "Les manuscrits sont sauvés. Tu as même réussi à lire une ligne entière.",
+      "lose": "Les étagères sont vides. Il reste une feuille, avec une recette de soupe."
+     },
+     {
+      "id": "baray",
+      "stage": 2,
+      "title": "Le grand réservoir",
+      "text": "Un lac carré, creusé à la main il y a mille ans, si grand qu'on ne voit pas l'autre rive. Au centre, un îlot et un drapeau. Les Sombrelances l'ont déjà planté de travers.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Ouvrir la digue",
+        "desc": "L'eau descend, leurs pieds s'enfoncent dans la boue. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} coince leur chef dans la vase."
+       },
+       {
+        "id": "c1",
+        "label": "Traverser à dos d'éléphant",
+        "desc": "Personne ne négocie avec un éléphant. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} s'assoit sur la tête de l'animal, comme un roi."
+       },
+       {
+        "id": "c2",
+        "label": "Attendre la pluie",
+        "desc": "Sous l'averse, leurs flèches tombent mouillées. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} recueille l'eau de pluie pour les blessés."
+       }
+      ],
+      "win": "Le drapeau est remis droit. L'éléphant réclame des bananes, il les a méritées.",
+      "lose": "L'eau remonte et vous repousse vers la rive. L'éléphant, lui, prend son bain."
+     },
+     {
+      "id": "visages",
+      "stage": 3,
+      "title": "La forêt de visages",
+      "text": "Des dizaines de tours, et sur chacune quatre grands visages qui sourient. On se sent observé. Au pied de la plus haute, Vol'jin en personne a rassemblé ses meilleurs combattants.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Sourire, toi aussi",
+        "desc": "Le calme du temple passe dans ton escouade. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} respire lentement, et tout le monde avec lui."
+       },
+       {
+        "id": "c1",
+        "label": "Tourner autour des tours",
+        "desc": "Avec quatre visages par tour, on ne sait jamais d'où tu viens. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} apparait derrière eux."
+       },
+       {
+        "id": "c2",
+        "label": "Attaquer au coup de gong",
+        "desc": "Un coup, tout le monde y va. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} frappe le gong à deux mains."
+       }
+      ],
+      "win": "Les visages sourient toujours. Mais cette fois, tu jurerais qu'ils te sourient à toi.",
+      "lose": "Quatre fois quarante visages te regardent repartir. Aucun ne se moque, et c'est presque pire."
+     },
+     {
+      "id": "escalier",
+      "stage": 3,
+      "title": "L'escalier du sanctuaire",
+      "text": "Les marches sont hautes, étroites, presque verticales : on ne monte chez les dieux qu'en baissant la tête. Les trolls tiennent le sommet et font rouler des pierres.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Monter en baissant la tête",
+        "desc": "C'est la règle du lieu, et en plus les pierres passent au-dessus. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} ouvre la marche."
+       },
+       {
+        "id": "c1",
+        "label": "Monter par l'arrière",
+        "desc": "La face nord n'est pas gardée, elle est trop raide. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} grimpe sans corde."
+       },
+       {
+        "id": "c2",
+        "label": "Leur renvoyer les pierres",
+        "desc": "Elles roulent dans les deux sens. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} immobilise celui qui les lance."
+       }
+      ],
+      "win": "Tu es en haut. La forêt s'étend jusqu'à l'horizon, et le vent sent le jasmin.",
+      "lose": "Tu redescends beaucoup plus vite que tu n'es monté."
+     },
+     {
+      "id": "mousson",
+      "stage": 3,
+      "title": "Le dernier rayon avant la mousson",
+      "text": "Le ciel devient noir, puis violet. Un seul rayon de soleil touche encore la tour centrale. Quand la pluie tombera, la bataille sera finie. Il reste la Ligue des explorateurs d'un côté, les Sombrelances de l'autre, et quelques minutes.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Tout donner maintenant",
+        "desc": "Plus rien à garder pour demain. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} pousse un cri qui fait s'envoler les perroquets."
+       },
+       {
+        "id": "c1",
+        "label": "Tenir jusqu'à la pluie",
+        "desc": "La tour est à vous, il suffit de ne pas bouger. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} protège l'escouade jusqu'à la première goutte."
+       },
+       {
+        "id": "c2",
+        "label": "Utiliser l'éclair",
+        "desc": "Au premier éclair, ils ferment les yeux. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} compte les secondes entre l'éclair et le tonnerre."
+       }
+      ],
+      "win": "La pluie tombe d'un coup, et tout le monde rit, trempé. La tour centrale est à toi.",
+      "lose": "La pluie efface tes traces. Demain, on dirait que tu n'es jamais venu."
+     }
+    ],
+    "H": [
+     {
+      "id": "naga",
+      "stage": 1,
+      "title": "La chaussée des nagas",
+      "text": "Deux longs serpents de pierre à sept têtes bordent la chaussée. Au bout, la porte du temple. D'un bout à l'autre, les explorateurs ont dressé une barricade entre les balustrades, et un arbalétrier nain te vise déjà. {a1} murmure : « Pas une égratignure sur les pierres, compris ? »",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Courir entre les nagas",
+        "desc": "Les têtes de pierre vous couvrent. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} avance de naga en naga, le bouclier levé."
+       },
+       {
+        "id": "c1",
+        "label": "Charger tout droit",
+        "desc": "Personne ne s'attend à une attaque de face. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} court plus vite que les flèches."
+       },
+       {
+        "id": "c2",
+        "label": "Passer par l'eau",
+        "desc": "À la nage, dans les lotus, jusque derrière leur camp. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} fait signe aux autres quand la voie est libre."
+       }
+      ],
+      "win": "La barricade tombe. Les nagas de pierre ont l'air de sourire, et le chemin du temple est ouvert.",
+      "lose": "Il faut reculer jusqu'au bout de la chaussée. Les sept têtes te regardent partir."
+     },
+     {
+      "id": "douves",
+      "stage": 1,
+      "title": "Les douves aux lotus",
+      "text": "Au lever du soleil, le temple se reflète dans l'eau, à l'envers. Des barques glissent sans bruit entre les lotus : la Ligue des explorateurs a pris de l'avance. Il en reste une seule, qui prend un peu l'eau.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Monter dans la barque",
+        "desc": "Elle fuit, mais elle avance. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se met à l'avant pour prendre les coups."
+       },
+       {
+        "id": "c1",
+        "label": "Voler leurs rames",
+        "desc": "Une barque sans rames, c'est une cible. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} immobilise le chef de barque."
+       },
+       {
+        "id": "c2",
+        "label": "Se cacher dans les lotus",
+        "desc": "On respire par une tige creuse, on attend, on surprend. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} surgit de l'eau au meilleur moment."
+       }
+      ],
+      "win": "Les barques adverses dérivent, vides. Une grenouille prend possession de la plus belle.",
+      "lose": "Ta barque coule au milieu des fleurs. L'eau est tiède, c'est déjà ça."
+     },
+     {
+      "id": "racines",
+      "stage": 1,
+      "title": "Le temple mangé par les arbres",
+      "text": "Des fromagers géants ont poussé sur les murs. Leurs racines coulent sur la pierre comme de la cire. Dans ce labyrinthe, on entend les explorateurs marcher, mais d'où vient le bruit ?",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Tendre l'oreille",
+        "desc": "Tu connais l'écoute, c'est ton entraînement de tous les jours. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} repère leur soigneur au bruit de ses colliers."
+       },
+       {
+        "id": "c1",
+        "label": "Grimper sur les racines",
+        "desc": "Vu d'en haut, le labyrinthe est tout simple. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} saute de branche en branche."
+       },
+       {
+        "id": "c2",
+        "label": "Bloquer le couloir",
+        "desc": "Un seul passage, un seul ennemi à la fois. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} bouche le couloir à lui tout seul."
+       }
+      ],
+      "win": "Les intrus fuient entre les racines. Un vieux gardien balaie les feuilles comme si de rien n'était.",
+      "lose": "Tu tournes en rond pendant une heure, et tu ressors… par l'entrée."
+     },
+     {
+      "id": "reliefs",
+      "stage": 2,
+      "title": "La galerie des bas-reliefs",
+      "text": "Sur des centaines de mètres, le mur raconte une bataille : des éléphants, des chars, des singes guerriers. Devant, une vraie bataille commence. Les explorateurs défendent la galerie.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Imiter le mur",
+        "desc": "La formation gravée dans la pierre a mille ans, et elle marche encore. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} prend la place de l'éléphant."
+       },
+       {
+        "id": "c1",
+        "label": "Se fondre dans l'ombre",
+        "desc": "Immobile contre le mur, tu ressembles à une sculpture. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} attend que leur champion passe tout près."
+       },
+       {
+        "id": "c2",
+        "label": "Soigner à couvert des piliers",
+        "desc": "Le combat sera long, on se relaie. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} va de pilier en pilier."
+       }
+      ],
+      "win": "La galerie est à toi. Ton compagnon cherche ton visage parmi les guerriers de pierre.",
+      "lose": "Tu quittes la galerie à reculons. Sur le mur, les vaincus te font une petite place."
+     },
+     {
+      "id": "biblio",
+      "stage": 2,
+      "title": "La bibliothèque du temple",
+      "text": "Un petit bâtiment de grès, au milieu de la cour. À l'intérieur, des feuilles de latanier couvertes d'écriture. Vol'jin les veut intactes. Brann Barbe-de-bronze aussi, malheureusement.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Protéger les manuscrits",
+        "desc": "Vous faites un mur autour des étagères. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} couvre les feuilles de son manteau."
+       },
+       {
+        "id": "c1",
+        "label": "Lire à voix haute",
+        "desc": "Une formule ancienne, prononcée correctement, fait trembler leurs genoux. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} répète la dernière syllabe, plus fort."
+       },
+       {
+        "id": "c2",
+        "label": "Entrer par la fenêtre",
+        "desc": "Les colonnettes de pierre laissent juste passer une personne mince. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} passe le premier, sans respirer."
+       }
+      ],
+      "win": "Les manuscrits sont sauvés. Tu as même réussi à lire une ligne entière.",
+      "lose": "Les étagères sont vides. Il reste une feuille, avec une recette de soupe."
+     },
+     {
+      "id": "baray",
+      "stage": 2,
+      "title": "Le grand réservoir",
+      "text": "Un lac carré, creusé à la main il y a mille ans, si grand qu'on ne voit pas l'autre rive. Au centre, un îlot et un drapeau. Les explorateurs l'ont déjà planté de travers.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Ouvrir la digue",
+        "desc": "L'eau descend, leurs pieds s'enfoncent dans la boue. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} coince leur chef dans la vase."
+       },
+       {
+        "id": "c1",
+        "label": "Traverser à dos d'éléphant",
+        "desc": "Personne ne négocie avec un éléphant. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} s'assoit sur la tête de l'animal, comme un roi."
+       },
+       {
+        "id": "c2",
+        "label": "Attendre la pluie",
+        "desc": "Sous l'averse, leurs flèches tombent mouillées. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} recueille l'eau de pluie pour les blessés."
+       }
+      ],
+      "win": "Le drapeau est remis droit. L'éléphant réclame des bananes, il les a méritées.",
+      "lose": "L'eau remonte et vous repousse vers la rive. L'éléphant, lui, prend son bain."
+     },
+     {
+      "id": "visages",
+      "stage": 3,
+      "title": "La forêt de visages",
+      "text": "Des dizaines de tours, et sur chacune quatre grands visages qui sourient. On se sent observé. Au pied de la plus haute, Brann Barbe-de-bronze en personne a rassemblé ses meilleurs combattants.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Sourire, toi aussi",
+        "desc": "Le calme du temple passe dans ton escouade. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} respire lentement, et tout le monde avec lui."
+       },
+       {
+        "id": "c1",
+        "label": "Tourner autour des tours",
+        "desc": "Avec quatre visages par tour, on ne sait jamais d'où tu viens. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} apparait derrière eux."
+       },
+       {
+        "id": "c2",
+        "label": "Attaquer au coup de gong",
+        "desc": "Un coup, tout le monde y va. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} frappe le gong à deux mains."
+       }
+      ],
+      "win": "Les visages sourient toujours. Mais cette fois, tu jurerais qu'ils te sourient à toi.",
+      "lose": "Quatre fois quarante visages te regardent repartir. Aucun ne se moque, et c'est presque pire."
+     },
+     {
+      "id": "escalier",
+      "stage": 3,
+      "title": "L'escalier du sanctuaire",
+      "text": "Les marches sont hautes, étroites, presque verticales : on ne monte chez les dieux qu'en baissant la tête. Les explorateurs tiennent le sommet et font rouler des pierres.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Monter en baissant la tête",
+        "desc": "C'est la règle du lieu, et en plus les pierres passent au-dessus. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} ouvre la marche."
+       },
+       {
+        "id": "c1",
+        "label": "Monter par l'arrière",
+        "desc": "La face nord n'est pas gardée, elle est trop raide. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} grimpe sans corde."
+       },
+       {
+        "id": "c2",
+        "label": "Leur renvoyer les pierres",
+        "desc": "Elles roulent dans les deux sens. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} immobilise celui qui les lance."
+       }
+      ],
+      "win": "Tu es en haut. La forêt s'étend jusqu'à l'horizon, et le vent sent le jasmin.",
+      "lose": "Tu redescends beaucoup plus vite que tu n'es monté."
+     },
+     {
+      "id": "mousson",
+      "stage": 3,
+      "title": "Le dernier rayon avant la mousson",
+      "text": "Le ciel devient noir, puis violet. Un seul rayon de soleil touche encore la tour centrale. Quand la pluie tombera, la bataille sera finie. Il reste les Sombrelances d'un côté, la Ligue des explorateurs de l'autre, et quelques minutes.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Tout donner maintenant",
+        "desc": "Plus rien à garder pour demain. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} pousse un cri qui fait s'envoler les perroquets."
+       },
+       {
+        "id": "c1",
+        "label": "Tenir jusqu'à la pluie",
+        "desc": "La tour est à vous, il suffit de ne pas bouger. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} protège l'escouade jusqu'à la première goutte."
+       },
+       {
+        "id": "c2",
+        "label": "Utiliser l'éclair",
+        "desc": "Au premier éclair, ils ferment les yeux. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} compte les secondes entre l'éclair et le tonnerre."
+       }
+      ],
+      "win": "La pluie tombe d'un coup, et tout le monde rit, trempé. La tour centrale est à toi.",
+      "lose": "La pluie efface tes traces. Demain, on dirait que tu n'es jamais venu."
+     }
+    ]
+   },
+   "spoils": {
+    "A": {
+     "naga": {
+      "copper": 60,
+      "stone": 1
+     },
+     "douves": {
+      "copper": 80
+     },
+     "racines": {
+      "stone": 2
+     },
+     "reliefs": {
+      "stone": 2
+     },
+     "biblio": {
+      "copper": 60,
+      "scroll": 1
+     },
+     "baray": {
+      "stone": 2
+     },
+     "visages": {
+      "stone": 3
+     },
+     "escalier": {
+      "stone": 2
+     },
+     "mousson": {
+      "copper": 100
+     }
+    },
+    "H": {
+     "naga": {
+      "copper": 60,
+      "stone": 1
+     },
+     "douves": {
+      "copper": 80
+     },
+     "racines": {
+      "stone": 2
+     },
+     "reliefs": {
+      "stone": 2
+     },
+     "biblio": {
+      "copper": 60,
+      "scroll": 1
+     },
+     "baray": {
+      "stone": 2
+     },
+     "visages": {
+      "stone": 3
+     },
+     "escalier": {
+      "stone": 2
+     },
+     "mousson": {
+      "copper": 100
+     }
+    }
+   },
+   "order": true,
+   "winRes": 2,
+   "side": {
+    "A": "Ligue des explorateurs",
+    "H": "Sombrelances"
+   },
+   "allies": {
+    "A": [
+     [
+      "Exploratrice naine",
+      "dps"
+     ],
+     [
+      "Prêtresse de la Ligue",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Chasseur sombrelance",
+      "dps"
+     ],
+     [
+      "Féticheuse sombrelance",
+      "heal"
+     ]
+    ]
+   },
+   "foes": {
+    "A": [
+     [
+      "Chasseur sombrelance",
+      "dps"
+     ],
+     [
+      "Berserker sombrelance",
+      "tank"
+     ],
+     [
+      "Féticheuse sombrelance",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Exploratrice naine",
+      "dps"
+     ],
+     [
+      "Garde de la Ligue",
+      "tank"
+     ],
+     [
+      "Prêtresse de la Ligue",
+      "heal"
+     ]
+    ]
+   },
+   "story": {
+    "A": "Une cité de pierre est sortie de la jungle, avec ses tours, ses lacs et ses mille visages. Brann Barbe-de-bronze veut la dessiner pierre par pierre pour la Ligue des explorateurs. Les Sombrelances disent que ce temple n'est à personne, et surtout pas aux nains. La bataille se joue en 3 scènes : gagnes-en 2 pour l'emporter.",
+    "H": "Une cité de pierre est sortie de la jungle, avec ses tours, ses lacs et ses mille visages. Vol'jin et les Sombrelances ont juré de la protéger des pilleurs. La Ligue des explorateurs jure qu'elle ne pille pas : elle « étudie ». La bataille se joue en 3 scènes : gagnes-en 2 pour l'emporter."
+   },
+   "stakes": {
+    "lead": "Deux scènes gagnées : le temple t'ouvre ses portes. Reste l'honneur, et chaque scène compte.",
+    "tie": "Une scène partout. Les visages de pierre retiennent leur souffle.",
+    "behind": "Le temple est perdu… mais pas ton honneur. Montre-leur."
+   },
+   "finale": {
+    "A": {
+     "win": "Brann dessine jusqu'à la nuit, et range chaque pierre à sa place. Le temple reste intact, promis.",
+     "lose": "Les Sombrelances gardent le temple. Brann note dans son carnet : « Revenir. Avec plus de monde. »"
+    },
+    "H": {
+     "win": "Le temple dort de nouveau dans la jungle. Vol'jin pose une fleur de lotus au pied de la grande tour.",
+     "lose": "Les explorateurs ont planté leurs tentes entre les tours. Vol'jin sourit : la mousson arrive, et les tentes fuient."
+    }
+   }
   },
   {
    "id": "av",
    "name": "Vallée d'Alterac",
    "lvl": 51,
    "icon": "snow",
-   "soon": true,
    "honorK": 2.5,
    "res": "scroll",
-   "resNote": "Seule Alterac rapportera des parchemins : ordres de bataille et archives des deux camps."
+   "resNote": "Seule Alterac rapporte des parchemins : ordres de bataille et archives des deux camps.",
+   "scenes": {
+    "A": [
+     {
+      "id": "neiges",
+      "stage": 1,
+      "title": "Le cimetière des Neiges",
+      "text": "Au milieu de la vallée, quelques croix dépassent de la neige. Ce cimetière n'est à personne, donc tout le monde se bat pour lui. Les Loups-de-givre arrivent en courant. {a1} souffle dans ses mains : « Je ne sens plus mes doigts, mais je sens la victoire. »",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Arriver les premiers",
+        "desc": "Le drapeau est à celui qui le touche. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} court sans regarder où il met les pieds."
+       },
+       {
+        "id": "c1",
+        "label": "Se cacher dans la neige",
+        "desc": "Une cape blanche et de la patience. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} surgit d'une congère."
+       },
+       {
+        "id": "c2",
+        "label": "Faire un feu",
+        "desc": "Une escouade réchauffée se bat plus longtemps. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} distribue de la soupe entre deux coups."
+       }
+      ],
+      "win": "Ton drapeau claque au vent. On enterre les gants perdus avec les honneurs.",
+      "lose": "Le drapeau change de couleur. Tu repars vers le camp, de la neige plein les bottes."
+     },
+     {
+      "id": "mine",
+      "stage": 1,
+      "title": "La mine de Froide-dent",
+      "text": "Des kobolds, des troggs, et maintenant les Loups-de-givre : la mine de Froide-dent n'a jamais été aussi fréquentée. Dans la galerie, une seule bougie. Quelqu'un a crié « Pas prendre bougie ! ».",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Prendre la bougie",
+        "desc": "Dans le noir, c'est toi qui choisis. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} profite de la panique des kobolds."
+       },
+       {
+        "id": "c1",
+        "label": "Défendre l'entrée",
+        "desc": "Personne n'entre, personne ne sort. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se plante au milieu du passage."
+       },
+       {
+        "id": "c2",
+        "label": "Suivre les rails",
+        "desc": "Le wagonnet va plus vite que tes jambes. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} pousse, puis saute dedans."
+       }
+      ],
+      "win": "Les caisses de la mine partent vers ton camp. Le kobold a récupéré sa bougie, tout va bien.",
+      "lose": "Les caisses partent de l'autre côté. Le kobold a gardé sa bougie, et il te nargue."
+     },
+     {
+      "id": "betes",
+      "stage": 1,
+      "title": "Le dressage",
+      "text": "Pour lancer la cavalerie, il faut des montures. Et les loups d'en face feraient l'affaire, si on arrive à leur passer la bride. Ils mordent, évidemment. Les Loups-de-givre n'apprécient pas l'idée.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Offrir à manger",
+        "desc": "Tout le monde a un prix, même un animal de guerre. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} avait gardé son repas de midi, par chance."
+       },
+       {
+        "id": "c1",
+        "label": "Sauter sur le plus gros",
+        "desc": "Ça passe ou ça casse. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} tient bon, une main dans la fourrure."
+       },
+       {
+        "id": "c2",
+        "label": "Ouvrir l'enclos",
+        "desc": "Leurs propres bêtes foncent dans leurs rangs. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} coupe la corde d'un seul coup."
+       }
+      ],
+      "win": "La cavalerie est prête. L'un des loups te suit partout, il a décidé que tu étais son ami.",
+      "lose": "Tu rentres à pied, avec une trace de dents sur le pantalon."
+     },
+     {
+      "id": "capitaine",
+      "stage": 2,
+      "title": "La garnison de Glace-sang",
+      "text": "Au cœur de la garnison de Glace-sang attend le capitaine Galvangar, un orc large comme une porte. Tant que ce poste tient, toute l'armée d'en face est plus courageuse. Il faut frapper ici.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Un duel devant tout le monde",
+        "desc": "Un capitaine ne refuse jamais un duel. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} jette son gant dans la neige."
+       },
+       {
+        "id": "c1",
+        "label": "Encercler le poste",
+        "desc": "Pas de sortie, pas de renforts. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} place chacun au bon endroit."
+       },
+       {
+        "id": "c2",
+        "label": "Attaquer pendant la relève",
+        "desc": "Dix secondes sans garde, pas une de plus. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} a compté les pas des sentinelles toute la nuit."
+       }
+      ],
+      "win": "La garnison de Glace-sang est à toi. En face, on se regarde, et le courage fond comme neige au soleil.",
+      "lose": "Le poste tient. Les Loups-de-givre chantent, et ils chantent juste, c'est vexant."
+     },
+     {
+      "id": "tour",
+      "stage": 2,
+      "title": "La tour de Glace-sang",
+      "text": "Une tour, un drapeau au sommet, un escalier en colimaçon. Il faut tenir le drapeau jusqu'à ce que la tour brûle. Les Loups-de-givre montent déjà quatre à quatre.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Bloquer l'escalier",
+        "desc": "Un seul à la fois, et toujours en contrebas. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} s'assoit sur la dernière marche."
+       },
+       {
+        "id": "c1",
+        "label": "Verser l'huile",
+        "desc": "Un escalier qui glisse, c'est la moitié du travail. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} regarde leur chef redescendre sur le dos."
+       },
+       {
+        "id": "c2",
+        "label": "Allumer un second feu",
+        "desc": "Plus vite ça brûle, plus vite on descend. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} ajoute tout ce qui ressemble à du bois."
+       }
+      ],
+      "win": "La tour brûle, on la voit de toute la vallée. Au moins, on n'a plus froid.",
+      "lose": "Le feu s'éteint, le drapeau change de main. La tour est encore debout, et toi un peu moins."
+     },
+     {
+      "id": "escadrille",
+      "stage": 2,
+      "title": "L'escadrille",
+      "text": "Ton camp a gardé des griffons pour le grand moment. Il faut allumer la balise au milieu de la vallée, et rester debout à côté jusqu'à ce qu'ils la voient. Dans la neige, une balise se voit de loin, y compris par les Loups-de-givre.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Protéger la balise",
+        "desc": "En cercle, dos à la flamme. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne sans quitter le ciel des yeux."
+       },
+       {
+        "id": "c1",
+        "label": "Allumer trois fausses balises",
+        "desc": "Les Loups-de-givre ne savent plus où courir. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} court de l'une à l'autre."
+       },
+       {
+        "id": "c2",
+        "label": "Grimper sur la crête",
+        "desc": "Plus haut, plus visible, plus dangereux. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} agite les bras comme un moulin."
+       }
+      ],
+      "win": "Une ombre passe, puis dix. Les griffons plongent, et la vallée tremble.",
+      "lose": "La flamme s'éteint dans la neige. Là-haut, l'escadrille tourne, tourne, et rentre."
+     },
+     {
+      "id": "geant",
+      "stage": 3,
+      "title": "Le Seigneur de la vallée",
+      "text": "Tu as apporté assez d'offrandes, et la terre s'ouvre : voilà Ivus, le Seigneur de la forêt, un arbre haut comme une tour, de ton côté ! Mais en face, une autre silhouette se lève dans la brume : Lokholar, le Seigneur de glace. Il va falloir faire de la place.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Marcher dans ses pas",
+        "desc": "Personne ne tire sur ceux qui marchent sous un géant. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} court entre les pieds du colosse."
+       },
+       {
+        "id": "c1",
+        "label": "Lui montrer la cible",
+        "desc": "Il est grand, il est fort, il n'est pas très attentif. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} crie en montrant du doigt."
+       },
+       {
+        "id": "c2",
+        "label": "Frapper en même temps que lui",
+        "desc": "Un géant devant, une escouade derrière. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} attend que la terre tremble pour attaquer."
+       }
+      ],
+      "win": "Les deux colosses s'écroulent, et le tien se relève. Il te salue avant de repartir dormir.",
+      "lose": "Ton colosse se couche dans la neige, fatigué. Il a fait ce qu'il a pu, toi aussi."
+     },
+     {
+      "id": "porte",
+      "stage": 3,
+      "title": "La salle de Drek'Thar",
+      "text": "Deux loups géants gardent la porte du donjon Loup-de-givre. C'est la dernière défense avant Drek'Thar. Derrière toi, toute l'armée attend ton signal.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Donner le signal",
+        "desc": "Toute une armée qui crie, ça impressionne. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} lève le drapeau bien haut."
+       },
+       {
+        "id": "c1",
+        "label": "Avancer sous les boucliers",
+        "desc": "Lentement, tous ensemble, sans se séparer. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} compte les pas à voix haute."
+       },
+       {
+        "id": "c2",
+        "label": "Éliminer les guetteurs",
+        "desc": "Sans leurs yeux, ils se battent à l'aveugle. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} ne rate pas une cible."
+       }
+      ],
+      "win": "Le passage est ouvert. De l'autre côté de la porte, quelqu'un se lève lentement de son trône.",
+      "lose": "La porte se referme devant ton nez. On entend rire derrière, d'un rire très grave."
+     },
+     {
+      "id": "general",
+      "stage": 3,
+      "title": "Face à Drek'Thar",
+      "text": "Drek'Thar est là, debout au milieu de sa salle, avec ses derniers fidèles. « Cette vallée est à nous depuis toujours », dit-il. {a1} répond : « C'est aussi ce qu'on dit, nous. » Les armes se lèvent.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Garder la formation",
+        "desc": "Le général tourne sur lui-même, mais chacun reste à sa place. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} ne laisse tomber personne."
+       },
+       {
+        "id": "c1",
+        "label": "Occuper sa garde",
+        "desc": "Seul, même un général recule. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} tient les gardes à distance."
+       },
+       {
+        "id": "c2",
+        "label": "Viser le général",
+        "desc": "Un seul coup bien placé peut finir la guerre. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se met en face, et ne bouge plus."
+       }
+      ],
+      "win": "Drek'Thar pose un genou à terre. Vanndar Foudrepique envoie un messager : ce soir, toute la vallée est à toi.",
+      "lose": "Drek'Thar est encore debout. La neige recommence à tomber, et la guerre aussi."
+     }
+    ],
+    "H": [
+     {
+      "id": "neiges",
+      "stage": 1,
+      "title": "Le cimetière des Neiges",
+      "text": "Au milieu de la vallée, quelques croix dépassent de la neige. Ce cimetière n'est à personne, donc tout le monde se bat pour lui. Les Foudrepiques arrivent en courant. {a1} souffle dans ses mains : « Je ne sens plus mes doigts, mais je sens la victoire. »",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Arriver les premiers",
+        "desc": "Le drapeau est à celui qui le touche. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} court sans regarder où il met les pieds."
+       },
+       {
+        "id": "c1",
+        "label": "Se cacher dans la neige",
+        "desc": "Une cape blanche et de la patience. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} surgit d'une congère."
+       },
+       {
+        "id": "c2",
+        "label": "Faire un feu",
+        "desc": "Une escouade réchauffée se bat plus longtemps. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} distribue de la soupe entre deux coups."
+       }
+      ],
+      "win": "Ton drapeau claque au vent. On enterre les gants perdus avec les honneurs.",
+      "lose": "Le drapeau change de couleur. Tu repars vers le camp, de la neige plein les bottes."
+     },
+     {
+      "id": "mine",
+      "stage": 1,
+      "title": "La mine de Gouffrefer",
+      "text": "Des kobolds, des troggs, et maintenant les Foudrepiques : la mine de Gouffrefer n'a jamais été aussi fréquentée. Dans la galerie, une seule bougie. Quelqu'un a crié « Pas prendre bougie ! ».",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Prendre la bougie",
+        "desc": "Dans le noir, c'est toi qui choisis. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} profite de la panique des kobolds."
+       },
+       {
+        "id": "c1",
+        "label": "Défendre l'entrée",
+        "desc": "Personne n'entre, personne ne sort. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se plante au milieu du passage."
+       },
+       {
+        "id": "c2",
+        "label": "Suivre les rails",
+        "desc": "Le wagonnet va plus vite que tes jambes. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} pousse, puis saute dedans."
+       }
+      ],
+      "win": "Les caisses de la mine partent vers ton camp. Le kobold a récupéré sa bougie, tout va bien.",
+      "lose": "Les caisses partent de l'autre côté. Le kobold a gardé sa bougie, et il te nargue."
+     },
+     {
+      "id": "betes",
+      "stage": 1,
+      "title": "Le dressage",
+      "text": "Pour lancer la cavalerie, il faut des montures. Et les béliers d'en face feraient l'affaire, si on arrive à leur passer la bride. Ils mordent, évidemment. Les Foudrepiques n'apprécient pas l'idée.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Offrir à manger",
+        "desc": "Tout le monde a un prix, même un animal de guerre. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} avait gardé son repas de midi, par chance."
+       },
+       {
+        "id": "c1",
+        "label": "Sauter sur le plus gros",
+        "desc": "Ça passe ou ça casse. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} tient bon, une main dans la fourrure."
+       },
+       {
+        "id": "c2",
+        "label": "Ouvrir l'enclos",
+        "desc": "Leurs propres bêtes foncent dans leurs rangs. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} coupe la corde d'un seul coup."
+       }
+      ],
+      "win": "La cavalerie est prête. L'un des béliers te suit partout, il a décidé que tu étais son ami.",
+      "lose": "Tu rentres à pied, avec une trace de dents sur le pantalon."
+     },
+     {
+      "id": "capitaine",
+      "stage": 2,
+      "title": "L'avant-poste de Gîtepierre",
+      "text": "Au cœur de l'avant-poste de Gîtepierre attend la capitaine Balinda Gîtepierre, une magicienne qui ne quitte jamais son élémentaire d'eau. Tant que ce poste tient, toute l'armée d'en face est plus courageuse. Il faut frapper ici.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Un duel devant tout le monde",
+        "desc": "Un capitaine ne refuse jamais un duel. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} jette son gant dans la neige."
+       },
+       {
+        "id": "c1",
+        "label": "Encercler le poste",
+        "desc": "Pas de sortie, pas de renforts. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} place chacun au bon endroit."
+       },
+       {
+        "id": "c2",
+        "label": "Attaquer pendant la relève",
+        "desc": "Dix secondes sans garde, pas une de plus. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} a compté les pas des sentinelles toute la nuit."
+       }
+      ],
+      "win": "L'avant-poste de Gîtepierre est à toi. En face, on se regarde, et le courage fond comme neige au soleil.",
+      "lose": "Le poste tient. Les Foudrepiques chantent, et ils chantent juste, c'est vexant."
+     },
+     {
+      "id": "tour",
+      "stage": 2,
+      "title": "Le fortin de l'Aile de glace",
+      "text": "Une tour, un drapeau au sommet, un escalier en colimaçon. Il faut tenir le drapeau jusqu'à ce que la tour brûle. Les Foudrepiques montent déjà quatre à quatre.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Bloquer l'escalier",
+        "desc": "Un seul à la fois, et toujours en contrebas. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} s'assoit sur la dernière marche."
+       },
+       {
+        "id": "c1",
+        "label": "Verser l'huile",
+        "desc": "Un escalier qui glisse, c'est la moitié du travail. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} regarde leur chef redescendre sur le dos."
+       },
+       {
+        "id": "c2",
+        "label": "Allumer un second feu",
+        "desc": "Plus vite ça brûle, plus vite on descend. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} ajoute tout ce qui ressemble à du bois."
+       }
+      ],
+      "win": "La tour brûle, on la voit de toute la vallée. Au moins, on n'a plus froid.",
+      "lose": "Le feu s'éteint, le drapeau change de main. La tour est encore debout, et toi un peu moins."
+     },
+     {
+      "id": "escadrille",
+      "stage": 2,
+      "title": "L'escadrille",
+      "text": "Ton camp a gardé des chevaucheurs de wyvern pour le grand moment. Il faut allumer la balise au milieu de la vallée, et rester debout à côté jusqu'à ce qu'ils la voient. Dans la neige, une balise se voit de loin, y compris par les Foudrepiques.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Protéger la balise",
+        "desc": "En cercle, dos à la flamme. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} soigne sans quitter le ciel des yeux."
+       },
+       {
+        "id": "c1",
+        "label": "Allumer trois fausses balises",
+        "desc": "Les Foudrepiques ne savent plus où courir. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} court de l'une à l'autre."
+       },
+       {
+        "id": "c2",
+        "label": "Grimper sur la crête",
+        "desc": "Plus haut, plus visible, plus dangereux. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} agite les bras comme un moulin."
+       }
+      ],
+      "win": "Une ombre passe, puis dix. Les chevaucheurs de wyvern plongent, et la vallée tremble.",
+      "lose": "La flamme s'éteint dans la neige. Là-haut, l'escadrille tourne, tourne, et rentre."
+     },
+     {
+      "id": "geant",
+      "stage": 3,
+      "title": "Le Seigneur de la vallée",
+      "text": "Tu as apporté assez d'offrandes, et la terre s'ouvre : voilà Lokholar, le Seigneur de glace, un géant de glace bleue, de ton côté ! Mais en face, une autre silhouette se lève dans la brume : Ivus, le Seigneur de la forêt. Il va falloir faire de la place.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Marcher dans ses pas",
+        "desc": "Personne ne tire sur ceux qui marchent sous un géant. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} court entre les pieds du colosse."
+       },
+       {
+        "id": "c1",
+        "label": "Lui montrer la cible",
+        "desc": "Il est grand, il est fort, il n'est pas très attentif. Leur meilleur combattant est étourdi.",
+        "mods": {
+         "stun": "strong"
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} crie en montrant du doigt."
+       },
+       {
+        "id": "c2",
+        "label": "Frapper en même temps que lui",
+        "desc": "Un géant devant, une escouade derrière. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} attend que la terre tremble pour attaquer."
+       }
+      ],
+      "win": "Les deux colosses s'écroulent, et le tien se relève. Il te salue avant de repartir dormir.",
+      "lose": "Ton colosse se couche dans la neige, fatigué. Il a fait ce qu'il a pu, toi aussi."
+     },
+     {
+      "id": "porte",
+      "stage": 3,
+      "title": "Le pont de Dun Baldar",
+      "text": "Un long pont mène à Dun Baldar, et des archers le surveillent des deux côtés. C'est la dernière défense avant Vanndar Foudrepique. Derrière toi, toute l'armée attend ton signal.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Donner le signal",
+        "desc": "Toute une armée qui crie, ça impressionne. Vous frappez les premiers, +10 % de dégâts.",
+        "mods": {
+         "first": true,
+         "out": 1.1
+        },
+        "role": "support",
+        "bonus": {
+         "shield": 0.12
+        },
+        "roleTxt": "{r} lève le drapeau bien haut."
+       },
+       {
+        "id": "c1",
+        "label": "Avancer sous les boucliers",
+        "desc": "Lentement, tous ensemble, sans se séparer. −15 % de dégâts subis.",
+        "mods": {
+         "inn": 0.85
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} compte les pas à voix haute."
+       },
+       {
+        "id": "c2",
+        "label": "Éliminer les guetteurs",
+        "desc": "Sans leurs yeux, ils se battent à l'aveugle. Leur soigneur est étourdi.",
+        "mods": {
+         "stun": "heal"
+        },
+        "role": "dps",
+        "bonus": {
+         "out": 1.08
+        },
+        "roleTxt": "{r} ne rate pas une cible."
+       }
+      ],
+      "win": "Le passage est ouvert. De l'autre côté de la porte, quelqu'un se lève lentement de son trône.",
+      "lose": "La porte se referme devant ton nez. On entend rire derrière, d'un rire très grave."
+     },
+     {
+      "id": "general",
+      "stage": 3,
+      "title": "Face à Vanndar Foudrepique",
+      "text": "Vanndar Foudrepique est là, debout au milieu de sa salle, avec ses derniers fidèles. « Cette vallée est à nous depuis toujours », dit-il. {a1} répond : « C'est aussi ce qu'on dit, nous. » Les armes se lèvent.",
+      "choices": [
+       {
+        "id": "c0",
+        "label": "Garder la formation",
+        "desc": "Le général tourne sur lui-même, mais chacun reste à sa place. Ton escouade est soignée à chaque tour.",
+        "mods": {
+         "hot": 0.045
+        },
+        "role": "heal",
+        "bonus": {
+         "hot": 0.04
+        },
+        "roleTxt": "{r} ne laisse tomber personne."
+       },
+       {
+        "id": "c1",
+        "label": "Occuper sa garde",
+        "desc": "Seul, même un général recule. L'ennemi commence affaibli.",
+        "mods": {
+         "foeHp": 0.9
+        },
+        "role": "control",
+        "bonus": {
+         "stun": "strong"
+        },
+        "roleTxt": "{r} tient les gardes à distance."
+       },
+       {
+        "id": "c2",
+        "label": "Viser le général",
+        "desc": "Un seul coup bien placé peut finir la guerre. +15 % de dégâts, mais l'ennemi frappe aussi plus fort.",
+        "mods": {
+         "out": 1.15,
+         "foeOut": 1.08
+        },
+        "role": "tank",
+        "bonus": {
+         "inn": 0.9
+        },
+        "roleTxt": "{r} se met en face, et ne bouge plus."
+       }
+      ],
+      "win": "Vanndar Foudrepique pose un genou à terre. Drek'Thar envoie un messager : ce soir, toute la vallée est à toi.",
+      "lose": "Vanndar Foudrepique est encore debout. La neige recommence à tomber, et la guerre aussi."
+     }
+    ]
+   },
+   "spoils": {
+    "A": {
+     "neiges": {
+      "copper": 80
+     },
+     "mine": {
+      "copper": 60,
+      "iron": 2
+     },
+     "betes": {
+      "copper": 80,
+      "wood": 1
+     },
+     "capitaine": {
+      "scroll": 1
+     },
+     "tour": {
+      "scroll": 1
+     },
+     "escadrille": {
+      "copper": 100
+     },
+     "geant": {
+      "scroll": 1,
+      "copper": 60
+     },
+     "porte": {
+      "scroll": 1
+     },
+     "general": {
+      "scroll": 2
+     }
+    },
+    "H": {
+     "neiges": {
+      "copper": 80
+     },
+     "mine": {
+      "copper": 60,
+      "iron": 2
+     },
+     "betes": {
+      "copper": 80,
+      "wood": 1
+     },
+     "capitaine": {
+      "scroll": 1
+     },
+     "tour": {
+      "scroll": 1
+     },
+     "escadrille": {
+      "copper": 100
+     },
+     "geant": {
+      "scroll": 1,
+      "copper": 60
+     },
+     "porte": {
+      "scroll": 1
+     },
+     "general": {
+      "scroll": 2
+     }
+    }
+   },
+   "order": true,
+   "winRes": 2,
+   "side": {
+    "A": "Garde Foudrepique",
+    "H": "Clan Loup-de-givre"
+   },
+   "allies": {
+    "A": [
+     [
+      "Garde foudrepique",
+      "dps"
+     ],
+     [
+      "Prêtresse foudrepique",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Guerrier loup-de-givre",
+      "dps"
+     ],
+     [
+      "Chamane loup-de-givre",
+      "heal"
+     ]
+    ]
+   },
+   "foes": {
+    "A": [
+     [
+      "Guerrier loup-de-givre",
+      "dps"
+     ],
+     [
+      "Garde loup-de-givre",
+      "tank"
+     ],
+     [
+      "Chamane loup-de-givre",
+      "heal"
+     ]
+    ],
+    "H": [
+     [
+      "Garde foudrepique",
+      "dps"
+     ],
+     [
+      "Fusilier foudrepique",
+      "tank"
+     ],
+     [
+      "Prêtresse foudrepique",
+      "heal"
+     ]
+    ]
+   },
+   "story": {
+    "A": "Dans les montagnes d'Alterac, les nains de la Garde Foudrepique cherchent les reliques de leurs ancêtres. Le clan Loup-de-givre vit là depuis son exil et n'a pas l'intention de déménager. C'est la plus longue bataille d'Azeroth. Elle se joue en 3 scènes : gagnes-en 2 pour l'emporter.",
+    "H": "Dans les montagnes d'Alterac, le clan Loup-de-givre a trouvé refuge après son exil. Les nains de la Garde Foudrepique sont venus creuser sous leurs pieds, sans demander. C'est la plus longue bataille d'Azeroth. Elle se joue en 3 scènes : gagnes-en 2 pour l'emporter."
+   },
+   "stakes": {
+    "lead": "Deux scènes gagnées : la vallée est presque à toi. Reste l'honneur, et chaque scène compte.",
+    "tie": "Une scène partout. On entend la neige tomber.",
+    "behind": "La vallée est perdue… mais pas ton honneur. Montre-leur."
+   },
+   "finale": {
+    "A": {
+     "win": "Dun Baldar allume tous ses feux. Vanndar Foudrepique t'offre une chope, puis une autre, puis tout le tonneau.",
+     "lose": "Les loups hurlent dans toute la vallée. À Dun Baldar, on referme les portes et on compte les absents."
+    },
+    "H": {
+     "win": "Les loups hurlent dans toute la vallée. Drek'Thar, l'aveugle, sourit : il a tout entendu.",
+     "lose": "Les nains chantent jusqu'au matin. Drek'Thar caresse ses loups : « L'hiver est long. Nous aussi. »"
+    }
+   }
   }
  ],
  "spells": {

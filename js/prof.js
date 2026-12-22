@@ -93,10 +93,10 @@ function inspiSrc(c, k) {
     fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche'],
       ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
-  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3']];
+  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3'], ...(c.a2?.mode ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, 'Bastion : Bibliothèque niv. 4']] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
 }
-export const inspi = (c, k) => Math.min(INSPI_CAP, inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
-const inspiRoll = (c, k) => Math.random() * 100 < inspi(c, k);
+export const inspi = (c, k) => Math.min(INSPI_CAP + (c.her?.own?.includes('spark') ? 5 : 0), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
+const inspiRoll = (c, k) => { const ok = Math.random() * 100 < inspi(c, k); if (ok && c.her?.own?.includes('spark')) { c.copper += 500; setTimeout(() => toast('✨ Étincelle d\'artisan : +5 pièces d\'argent'), 900); } return ok; };
 // Petite bulle d'aide sur l'Inspiration (en-tête des métiers et au-dessus des mini-jeux)
 const INSPI_TIP = {
   cooking: 'Chaque plat réussi a cette chance d\'être inspiré : un 2e plat identique et +1 point de Cuisine.',
@@ -212,12 +212,13 @@ export function castsLeft(c) {
   if (f.day !== dayKey()) { f.day = dayKey(); f.casts = 0; f.eve = 0; f.catches = 0; }
   return Math.max(0, 5 + (f.rod ? 1 : 0) - (f.casts || 0));
 }
-const EVE_MAX = 10;
-const eveLeft = c => (castsLeft(c), Math.max(0, EVE_MAX - (profOf(c).fishing.eve || 0)));
+const EVE_MAX = 10, eveMax = c => EVE_MAX + (profOf(c).cooking.lantern ? 5 : 0);   // Lanterne de la jetée
+const eveLeft = c => (castsLeft(c), Math.max(0, eveMax(c) - (profOf(c).fishing.eve || 0)));
 const BAIT_COST = 60;
 // Ce que disent les poissons : mots et phrases des unités déjà travaillées, qui ont leur voix
 function talkPool(c) {
-  const units = D.units.filter(u => unitDone(c, u) || u.quests.some(q => c.stars[`${u.id}.${q.id}`]));
+  let units = D.units.filter(u => unitDone(c, u) || u.quests.some(q => c.stars[`${u.id}.${q.id}`]));
+  if (atSea(c) && units.some(u => u.id.startsWith('a2'))) units = units.filter(u => u.id.startsWith('a2'));   // en mer, on parle A2
   const out = { word: [], expr: [], phrase: [], question: [], long: [] }, seen = new Set();
   const put = (k, km, fr, err) => { if (!km || !fr || seen.has(km) || !hasAudio(km)) return; seen.add(km); out[k].push({ km, fr, err, miss: !!err }); };
   units.forEach(u => {
@@ -231,21 +232,25 @@ function talkPool(c) {
   return out;
 }
 const KIND_FALL = { long: ['long', 'phrase', 'expr', 'word'], question: ['question', 'phrase', 'expr', 'word'], phrase: ['phrase', 'expr', 'word'], expr: ['expr', 'word'], word: ['word', 'expr'] };
+// Côte de Strangleronce (partie A2) : huit poissons de mer, Pêche 150 à 300, journal à part
+const atSea = c => profOf(c).fishing.at === 'sea' && !!profOf(c).fishing.artisan;
+const WATER = c => atSea(c) ? P().sea : P().fish;
+const allFish = () => [...P().fish, ...(P().sea || [])];
 function rollFish(c, evening, boost) {
   const F = profOf(c).fishing, sk = F.sk;
-  if (!evening && F.golden) { F.golden--; const ok = P().fish.filter(x => (x.lvl || 1) <= sk), best = Math.max(...ok.map(x => x.rar)), top = ok.filter(x => x.rar >= Math.min(2, best)); let q = Math.random() * top.reduce((a, x) => a + x.w, 0); for (const x of top) { q -= x.w; if (q <= 0) return x; } return top[0]; }
-  if (!evening && F.lurk) { const id = F.lurk; delete F.lurk; if (Math.random() < .6) { const x = P().fish.find(y => y.id === id); if (x) return Object.assign(Object.create(x), { lurked: true }); } }
-  const w = P().fish.map(f => {
+  if (!evening && F.golden) { F.golden--; const ok = WATER(c).filter(x => (x.lvl || 1) <= sk), best = Math.max(...ok.map(x => x.rar)), top = ok.filter(x => x.rar >= Math.min(2, best)); let q = Math.random() * top.reduce((a, x) => a + x.w, 0); for (const x of top) { q -= x.w; if (q <= 0) return x; } return top[0]; }
+  if (!evening && F.lurk) { const id = F.lurk; delete F.lurk; if (Math.random() < .6) { const x = WATER(c).find(y => y.id === id); if (x) return Object.assign(Object.create(x), { lurked: true }); } }
+  const L = WATER(c), sk0 = atSea(c) ? sk - 150 : sk, w = L.map(f => {
     if ((f.lvl || 1) > sk) return 0;   // pas encore le niveau pour le pêcher
     if (evening && !boost) return f.rar >= 3 ? 0 : f.rar === 2 ? .45 : f.w;   // soir : rare ≈ 1 %, ni épique ni légendaire
-    let x = f.w * (f.rar >= 2 ? 1 + sk / 150 : 1);
+    let x = f.w * (f.rar >= 2 ? 1 + sk0 / 150 : 1);
     if (boost && f.rar >= 2) x *= 2.5;                                       // frénésie ou appât
     if (f.id === 'perche' && sunday() && !evening) x *= 5;
     return x;
   });
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return P().fish[i]; }
-  return P().fish[0];
+  for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return L[i]; }
+  return L[0];
 }
 // Défis de Nat Pagle : 3 par jour
 // Quêtes hebdomadaires de Nat Pagle : 4 par semaine (lundi), réglées pour ~105 lancers (15 par jour)
@@ -296,24 +301,38 @@ export const fishSayTexts = c => Object.values(talkPool(c)).flat().map(x => x.km
 function fishingView(c) {
   prefetchAudio(fishSayTexts(c));
   const f = profOf(c).fishing, left = castsLeft(c), eL = eveLeft(c), J = f.journal, nSp = Object.keys(J).length, eve = left === 0, night = eve && !eL, ch = challenges(c);
-  const commons = ['goujon', 'chat'].reduce((a, k) => a + Math.max(0, (c.bag['fish_' + k] || 0) - 3), 0);
+  const SELL = atSea(c) ? ['noirbouche', 'morue'] : ['goujon', 'chat'];
+  const commons = SELL.reduce((a, k) => a + Math.max(0, (c.bag['fish_' + k] || 0) - 3), 0);
   page(c, `${backBtn}${headHTML('fishing', c)}
     ${sunday() ? '<div class="panel contest">🏆 <b>Concours de pêche de Strangleronce</b> : ce matin, la Perche d\'Angkor mord cinq fois plus. Ramènes-en une et le concours est à toi !' + ((P().fish.find(x => x.id === 'perche')?.lvl || 1) > f.sk ? ` <span class="small muted">(il faut Pêche ${P().fish.find(x => x.id === 'perche').lvl} pour qu'elle morde)</span>` : '') + '</div>' : ''}
-    <div class="panel"><div style="margin-bottom:6px">${inspiChip('fishing', c)}</div><div class="row" style="justify-content:space-between"><b>${night ? 'La nuit tombe' : eve ? 'Pêche du soir' : 'Le ponton'}</b><span class="small">${night ? 'reviens demain matin' : eve ? `${eL}/${EVE_MAX} lancers du soir · sans points` : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
+    ${seaHTML(c)}<div class="panel"><div style="margin-bottom:6px">${inspiChip('fishing', c)}</div><div class="row" style="justify-content:space-between"><b>${night ? 'La nuit tombe' : eve ? 'Pêche du soir' : atSea(c) ? 'La côte de Strangleronce' : 'Le ponton'}</b><span class="small">${night ? 'reviens demain matin' : eve ? `${eL}/${eveMax(c)} lancers du soir · sans points` : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
       <div class="row small" style="justify-content:space-between;margin-top:4px"><span>Série : <b>×${f.streak || 0}</b>${f.frenzy ? ' · <b style="color:#ffd24a">Frénésie !</b>' : ''}</span><span>Appâts : <b>${c.bag.bait || 0}</b></span></div>
-      <div class="pond ${eve ? 'dusk' : ''} ${night ? 'night' : ''}" data-pond><div class="ripple"></div><div class="natline small">${night ? 'Nat Pagle range ses cannes : « Les poissons dorment. Reviens demain matin, et pense à mes quêtes de la semaine ! »' : eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seules les quêtes de Nat font gagner des points de Pêche. Touche « Lancer ».' : `Touche « Lancer ».${f.golden ? ' <b style="color:#ffd24a">Leurre doré prêt !</b>' : ''}`}</div></div>
+      <div class="pond ${atSea(c) ? 'sea' : ''} ${eve ? 'dusk' : ''} ${night ? 'night' : ''}" data-pond><div class="ripple"></div><div class="natline small">${night ? 'Nat Pagle range ses cannes : « Les poissons dorment. Reviens demain matin, et pense à mes quêtes de la semaine ! »' : eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seules les quêtes de Nat font gagner des points de Pêche. Touche « Lancer ».' : `Touche « Lancer ».${f.golden ? ' <b style="color:#ffd24a">Leurre doré prêt !</b>' : ''}`}</div></div>
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast ${night ? 'disabled' : ''}>${bare('p_fishing', '#fff', 20)} ${night ? 'À demain' : 'Lancer'}</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
     <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
-    <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny</div></div></button>`);
+    <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny${f.artisan ? ` · mer ${Object.keys(f.jsea || {}).length}/${P().sea.length}` : ''}</div></div></button>`);
   wireBack(); wireHead('fishing', c);
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
+  wireSea(c);
   $('[data-buybait]').onclick = () => { if (!learnCost(c, BAIT_COST)) return; c.bag.bait = (c.bag.bait || 0) + 1; saveLocal(); sfx('coin'); popAt($('[data-buybait]'), `${bare('f_lure', '#ffd24a', 16)} +1 appât · ${c.bag.bait} en tout`, 'coin'); keepY(() => fishingView(c)); };
-  $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; ['goujon', 'chat'].forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * 3; c.copper += cu; saveLocal(); sfx('coin'); popAt($('[data-sellfish]'), `💰 ${n} poisson${n > 1 ? 's' : ''} · +${cu} pc`, 'coin'); keepY(() => fishingView(c)); });
+  $('[data-sellfish]')?.addEventListener('click', () => { let n = 0; SELL.forEach(k => { const x = Math.max(0, (c.bag['fish_' + k] || 0) - 3); n += x; c.bag['fish_' + k] -= x; }); const cu = n * (atSea(c) ? 15 : 3); c.copper += cu; saveLocal(); sfx('coin'); popAt($('[data-sellfish]'), `💰 ${n} poisson${n > 1 ? 's' : ''} · +${cu} pc`, 'coin'); keepY(() => fishingView(c)); });
   const go = () => castLine(c);
   $('[data-cast]').onclick = go;
+}
+// Formation d'Artisan : Nat Pagle ouvre la pêche en mer (Pêche 150, partie A2 commencée)
+const SEA_COST = 20000;
+function seaHTML(c) {
+  const f = profOf(c).fishing; if (!P().sea || !c.a2?.mode) return '';
+  if (f.artisan) return `<div class="row seasw"><button class="btn small ${atSea(c) ? 'ghost' : ''}" data-water="">Le ponton</button><button class="btn small ${atSea(c) ? '' : 'ghost'}" data-water="sea">🌊 Strangleronce</button></div>`;
+  return `<div class="panel small seap">🌊 <b>Pêche en mer</b> : ${f.sk >= 150 ? `Nat Pagle peut t'emmener sur la côte de Strangleronce. Huit poissons de plus, et une Pêche jusqu'à 300.<button class="btn block small" data-artisan style="margin-top:8px">Formation d'Artisan (${money(SEA_COST)})</button>` : `Nat Pagle t'emmènera sur la côte de Strangleronce à Pêche 150 (tu es à ${f.sk}).`}</div>`;
+}
+function wireSea(c) {
+  const f = profOf(c).fishing;
+  $('[data-artisan]')?.addEventListener('click', () => { if (!learnCost(c, SEA_COST)) return; f.artisan = 1; f.at = 'sea'; saveLocal(); sfx('lvl'); modal(`<div class="center">${ico('f_squid', '#c8a8e8', 64)}</div><h2>Artisan pêcheur</h2><p>« La mer, c'est comme l'étang, dit Nat Pagle, sauf qu'elle répond avec des phrases plus longues. » Les poissons de Strangleronce parlent avec les mots de tes unités A2, et trois recettes de la côte t'attendent en Cuisine.</p>`, [{ t: 'Larguez les amarres !' }]).then(() => fishingView(c)); });
+  $$('[data-water]').forEach(b => b.onclick = () => { f.at = b.dataset.water; delete f.lurk; saveLocal(); keepY(() => fishingView(c)); });
 }
 // Retour au ponton après un lancer (prise, fil cassé, murloc, surprise) : l'écran reste où il est
 const pondBack = c => keepY(() => fishingView(c));
@@ -464,7 +483,7 @@ async function snapLine(c, fish, target) {
   pondBack(c);
 }
 async function landFish(c, fish, target, evening, perfect) {
-  const f = profOf(c).fishing, J = f.journal, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
+  const f = profOf(c).fishing, J = fish.sea ? (f.jsea = f.jsea || {}) : f.journal, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
   const first = j.n === 0;
   j.n++; if (!evening) j.mn = (j.mn || 0) + 1;
   // brillant : 4 % le matin (garanti à la 15e prise du matin), 1 % le soir
@@ -486,6 +505,7 @@ async function landFish(c, fish, target, evening, perfect) {
   if (twin) extra.push(`<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième ${esc(fish.name.toLowerCase())} mord à l'hameçon.</p>`);
   extra.push(...reviewBonus(c, target));
   if (perfect) { const p2 = evening || col === 3 ? { gain: 0 } : skillUp(c, 'fishing', 2); extra.push(`<p style="color:#7fe08a">🎯 <b>Ferrage parfait !</b> L'aiguille n'a jamais quitté la zone${p2.gain ? ` (Pêche +${p2.gain})` : ''}.</p>`); }
+  if (fish.id === 'keefer' && first) { c.copper += 10000; extra.push('<p style="color:#ffd24a">🏆 L\'<b>Ange de mer de Keefer</b> ! Tout Baie-du-Butin applaudit, et Keefer, très vieux, te glisse 1 pièce d\'or.</p>'); }
   if (fish.id === 'perche') {
     const cook = profOf(c).cooking; if (!cook.rec.includes('amok')) { cook.rec.push('amok'); extra.push('<p>📜 Nat Pagle, ému, te confie la recette de l\'<b>Amok royal d\'Angkor</b>.</p>'); }
     if (sunday() && !evening && !f.contest) { f.contest = true; profOf(c).titles.push(', Maître pêcheur'); extra.push('<p>🏆 <b>Tu remportes le Concours de pêche de Strangleronce !</b> Titre « Maître pêcheur » et le chapeau de Nat Pagle.</p>'); }
@@ -507,7 +527,9 @@ async function landFish(c, fish, target, evening, perfect) {
 }
 function journalRewards(c) {
   const f = profOf(c).fishing, J = f.journal, out = [], n = Object.keys(J).length, allShiny = P().fish.every(x => J[x.id]?.shiny);
-  const T = profOf(c).titles;
+  const T = profOf(c).titles, ns = Object.keys(f.jsea || {}).length;
+  if (ns >= 4 && !f.sea4) { f.sea4 = 1; c.bag.bait = (c.bag.bait || 0) + 5; f.golden = (f.golden || 0) + 1; out.push('<p>🎁 Quatre poissons de mer : <b>5 appâts et un Leurre doré</b>.</p>'); }
+  if (ns >= P().sea.length && !T.includes(', Loup de mer')) { T.push(', Loup de mer'); out.push('<p>🎁 Toute la côte dans ton journal : titre <b>« Loup de mer »</b> !</p>'); }
   if (n >= 4 && !f.rod) { f.rod = true; out.push('<p>🎁 Journal : <b>Canne à pêche solide</b>, un lancer du matin de plus chaque jour.</p>'); }
   if (n >= 8 && !T.includes(", l'Ami des poissons")) { T.push(", l'Ami des poissons"); out.push('<p>🎁 Journal complet : titre <b>« l\'Ami des poissons »</b> !</p>'); }
   if (allShiny && !f.turtle) { f.turtle = true; T.push(', Chevaucheur de tortue'); out.push('<p>🎁 Toutes les espèces en shiny : la <b>Canne de Nat Pagle</b> et la monture <b>Tortue de mer</b> (à choisir à l\'Écurie) !</p>'); }
@@ -530,15 +552,17 @@ async function surprise(c, s) {
   pondBack(c);
 }
 function journalView(c) {
-  const J = profOf(c).fishing.journal, n = Object.keys(J).length, sh = Object.values(J).filter(x => x.shiny).length;
+  const J = profOf(c).fishing.journal, JS = profOf(c).fishing.artisan ? profOf(c).fishing.jsea || {} : null, n = Object.keys(J).length, sh = Object.values(J).filter(x => x.shiny).length;
+  const dex = (L, J) => L.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b>${j && f.km ? `<span class="km small">${esc(f.km)}</span>` : ''}<span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('');
   page(c, `<button class="btn ghost small" data-fback>← Ponton</button>
     ${headCard(ico('j_fish', '#5fb3ff', 48), 'Journal de pêche', `${n}/${P().fish.length} espèces · ${sh}/${P().fish.length} shiny`, { bar: n / P().fish.length * 100, col: '#5fb3ff' })}
     ${(nx => nx ? `<div class="todos jnx"><b>Prochaine récompense</b><span class="small">${nx.n === 'shiny' ? `${sh}/${P().fish.length} ✨` : `${n}/${nx.n}`} · ${esc(nx.name)}${nx.desc ? ` <span class="muted">(${esc(nx.desc)})</span>` : ''}</span></div>` : '')(P().journal.find(r => !(r.n === 'shiny' ? sh >= P().fish.length : n >= r.n)))}
     <details class="atouts small"><summary>🎁 Toutes les récompenses</summary><div class="rewards">${P().journal.map(r => { const ok = r.n === 'shiny' ? sh >= P().fish.length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'shiny' ? `${sh}/8 ✨` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div></details>
-    <div class="dex">${P().fish.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b>${j && f.km ? `<span class="km small">${esc(f.km)}</span>` : ''}<span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('')}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p>`);
+    ${JS ? `<h3 style="margin:10px 0 6px">🌊 Côte de Strangleronce · ${Object.keys(JS).length}/${P().sea.length}</h3><div class="dex">${dex(P().sea, JS)}</div><h3 style="margin:14px 0 6px">Le ponton</h3>` : ''}
+    <div class="dex">${dex(P().fish, J)}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p>`);
   $('[data-fback]').onclick = () => fishingView(c);
   $$('[data-fish]').forEach(b => b.onclick = () => {
-    const f = P().fish.find(x => x.id === b.dataset.fish), j = J[f.id], rar = P().rarity[f.rar];
+    const f = allFish().find(x => x.id === b.dataset.fish), j = (f.sea ? JS || {} : J)[f.id], rar = P().rarity[f.rar];
     if (!j) return modal(`<div class="center">${ico(f.icon, '#3a332b', 64)}</div><h2>???</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p><p class="muted">Pas encore pêché.</p>`, [{ t: 'OK' }]);
     const dishes = P().dishes.filter(d => d.main[0] === 'fish' && d.main[1] === f.id), known = profOf(c).cooking.rec;
     modal(`<div class="center">${j.shiny ? shinyIco(f.icon, 80, true) : ico(f.icon, f.color, 72)}</div><h2 style="color:${rar[1]};margin-bottom:2px">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><div class="center">${kmName(c, f)}</div><p class="small" style="color:${rar[1]}">${rar[0]}</p>
@@ -559,7 +583,7 @@ export function wireDungeonFood(c, again) {
   $$('[data-qeat]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.qeat), ck = profOf(c).cooking; if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal'); popAt(b, `😋 Rassasié · ${ck.pot ? 5 : 4} séances`, 'eat'); again(); });
   $('[data-gocook]')?.addEventListener('click', () => { KV = { tab: 'home', carnet: null }; cookingView(c); });
 }
-const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
+const mainName = d => d.main[0] === 'fish' ? allFish().find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
 const PANTRY_BASE = 10;   // garde-manger : 10 plats prêts au maximum (+2 avec la réputation de l'auberge)
 const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0) + (profOf(c).cooking.icebox ? 2 : 0);   // +2 avec le carnet « Marais et savanes »
@@ -816,7 +840,7 @@ async function eat(c, d, btn) {
 const ING = { oil: ['i_oil', '#e9b949'], salt: ['i_salt', '#e8e2d6'], flour: ['i_flour', '#f1e4c4'], water: ['i_water', '#6cc4ff'], ginger: ['i_ginger', '#d9a35b'], lemongrass: ['i_lemongrass', '#a6d65b'], pepper: ['i_pepper', '#8a7a6a'], garlic: ['i_garlic', '#f2ecdf'], potato: ['i_potato', '#c99a5b'], carrot: ['i_carrot', '#ff8c3a'], egg: ['i_egg', '#fff3d6'], chili: ['i_chili', '#ff4a3a'], shallot: ['i_garlic', '#c06cb0'], banana: ['i_banana', '#4fb35a'], lime: ['i_lime', '#9ee05a'], sugar: ['i_sugar', '#ffffff'], coconut: ['i_coconut', '#b98a5a'], rice: ['i_rice', '#f6f1e6'], fishsauce: ['i_fishsauce', '#c8782e'] };
 const kmLine = (c, km) => { const t = c.opts?.translit ? translit(km) : ''; return `<span class="km">${esc(km)}</span>${t ? `<span class="tr">${esc(t)}</span>` : ''}`; };
 // Ingrédients du fourneau : épicerie (illimitée) + l'ingrédient principal pêché ou récolté (compté dans le sac)
-const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? P().fish.find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, gloss: x.gloss, icon: x.icon, color: x.color }; };
+const mainOf = (key) => { const [kind, id] = key.startsWith('fish_') ? ['fish', key.slice(5)] : ['mat', key]; const x = kind === 'fish' ? allFish().find(f => f.id === id) : P().mats[id]; return x && { km: x.km || 'ត្រី', fr: x.name, gloss: x.gloss, icon: x.icon, color: x.color }; };
 // nom khmer d'un poisson / ingrédient, avec sa voix (bouton délégué, marche aussi dans les fenêtres)
 const kmName = (c, x) => x?.km ? `<span class="kmname"><button class="rsay" data-kmsay="${esc(x.km)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 16 })}</button>${kmLine(c, x.km)}${x.gloss ? `<span class="small muted"> · ${esc(x.gloss)}</span>` : ''}</span>` : '';
 if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target.closest?.('[data-kmsay]'); if (!b) return; const parts = b.dataset.kmsay.split('|');
@@ -839,7 +863,7 @@ const INN = () => P().inn;
 function innOrders(c) {
   const ck = profOf(c).cooking, today = new Date().toDateString();
   if (!ck.inn || ck.inn.day !== today) {
-    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
+    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0) + (c.her?.own?.includes('sign') ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
     ck.inn = { day: today, rep: ck.inn?.rep || 0, list: can.length ? Array.from({ length: n }, (_, i) => {
       const d = can[Math.floor(Math.random() * can.length)], nm = ck.sk >= 75 && Math.random() < .5 ? 2 : 1, mods = [], used = new Set();
       for (let j = 0; j < nm; j++) {
@@ -1006,6 +1030,7 @@ async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
     if (crit) { if (pantryN(c) < pantryMax(c)) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
+    if (!errs && c.her?.own?.includes('sign') && c.her.sig !== new Date().toDateString()) { c.her.sig = new Date().toDateString(); if (pantryN(c) < pantryMax(c)) c.bag['dish_' + d.id]++; else c.copper += dishPrice(d); msg += '<p style="color:#ffd24a">🍲 <b>Plat signature !</b> Le premier plat sans faute du jour est doré : tu en obtiens un deuxième.</p>'; }
     const b = ck.book[d.id] = ck.book[d.id] || { n: 0, star: false }; b.n++;
     const s0 = stars(c, d); if (!errs && s0 < 3) { star = b.st = s0 + 1; b.star = true; }
     msg += [...bookRewards(c), ...carnetRewards(c)].join('');

@@ -1,0 +1,370 @@
+{
+ "_note": "Arbre d'Héritage (partie A2) : un point par unité A2 terminée, 12 talents, gardés en Nouvelle Partie+. Le code est dans js/main.js, section « Héritage ».",
+ "branches": [
+  {
+   "id": "art",
+   "name": "Artisan",
+   "sub": "métiers et auberge",
+   "c": "#e0a25a",
+   "km": {
+    "name": "ជាង",
+    "sub": "មុខរបរ និងផ្ទះសំណាក់"
+   },
+   "t": [
+    {
+     "id": "eye",
+     "name": "Œil du pêcheur",
+     "icon": "🎣",
+     "desc": "Une fois par jour, un remous doré traverse l'étang. Touche-le à temps : ton prochain lancer du matin ramène un poisson rare ou mieux.",
+     "km": {
+      "name": "ភ្នែកអ្នកនេសាទ",
+      "desc": "មួយថ្ងៃម្ដង ទឹកមាសឆ្លងកាត់បឹង។ ចុចឲ្យទាន់៖ ការបោះបន្ទាប់បានត្រីកម្រ។"
+     }
+    },
+    {
+     "id": "sign",
+     "name": "Plat signature",
+     "icon": "🍲",
+     "desc": "Le premier plat sans faute du jour devient doré : un deuxième plat identique. Et l'auberge ouvre une commande de plus.",
+     "km": {
+      "name": "ម្ហូបពិសេស",
+      "desc": "ម្ហូបដំបូងដែលគ្មានកំហុសក្នុងថ្ងៃ បានពីរ។ ផ្ទះសំណាក់មានការកុម្ម៉ង់មួយថែម។"
+     }
+    },
+    {
+     "id": "spark",
+     "name": "Étincelle d'artisan",
+     "icon": "✨",
+     "desc": "+5 % d'Inspiration dans tous les métiers (30 % au plus), et chaque Inspiration rapporte 5 pièces d'argent.",
+     "bridge": 1,
+     "km": {
+      "name": "ផ្កាភ្លើងជាង",
+      "desc": "+៥ % Inspiration គ្រប់មុខរបរ ហើយម្ដងៗបាន ៥ កាក់ប្រាក់។"
+     }
+    },
+    {
+     "id": "opus",
+     "name": "Grand œuvre",
+     "icon": "🏺",
+     "desc": "Trois plans anciens, un par métier, à suivre étape par étape en khmer : trois objets légendaires, puis le titre « Grand maître artisan ».",
+     "ult": 1,
+     "km": {
+      "name": "ស្នាដៃធំ",
+      "desc": "ផែនការចាស់បី មួយក្នុងមួយមុខរបរ៖ វត្ថុពិសេសបី និងងារ។"
+     }
+    }
+   ]
+  },
+  {
+   "id": "eru",
+   "name": "Érudit",
+   "sub": "lecture et lexique",
+   "c": "#8fb8ff",
+   "km": {
+    "name": "អ្នកប្រាជ្ញ",
+    "sub": "ការអាន និងវាក្យសព្ទ"
+   },
+   "t": [
+    {
+     "id": "glyph",
+     "name": "Glyphes errants",
+     "icon": "🔤",
+     "desc": "Chaque jour, un mot khmer déjà appris flotte sur la carte. Attrape-le et donne son sens : +5 % d'XP jusqu'à minuit.",
+     "km": {
+      "name": "ពាក្យអណ្ដែត",
+      "desc": "រាល់ថ្ងៃ ពាក្យមួយអណ្ដែតលើផែនទី។ ចាប់វា ហើយប្រាប់ន័យ៖ +៥ % XP។"
+     }
+    },
+    {
+     "id": "stele",
+     "name": "Déchiffreur",
+     "icon": "🪨",
+     "desc": "Une stèle se cache à l'entrée de chaque donjon et raid. Une fois par jour et par lieu : lis-la, et ouvre un coffre d'archives.",
+     "km": {
+      "name": "អ្នកអានថ្មចារឹក",
+      "desc": "ថ្មចារឹកលាក់នៅមាត់ប្រាសាទ។ អានវា ហើយបើកហិប។"
+     }
+    },
+    {
+     "id": "tome",
+     "name": "Bibliothèque vivante",
+     "icon": "📚",
+     "desc": "Chaque unité A2 à 15 étoiles devient un tome. Choisis la relique qui profite de leur savoir : XP, critique, Endurance ou régénération.",
+     "bridge": 1,
+     "km": {
+      "name": "បណ្ណាល័យរស់",
+      "desc": "មេរៀន A2 ដែលបាន ១៥ ផ្កាយ ក្លាយជាសៀវភៅ។ ជ្រើសរើសកម្លាំងមួយ។"
+     }
+    },
+    {
+     "id": "sage",
+     "name": "Murmure du sage",
+     "icon": "🔮",
+     "desc": "Une fois par donjon ou raid, Medivh écarte une mauvaise réponse et souffle un indice en khmer. Titre « Sage d'Azeroth ».",
+     "ult": 1,
+     "fx": {
+      "sageBtn": 1
+     },
+     "title": ", Sage d'Azeroth",
+     "km": {
+      "name": "សំឡេងអ្នកប្រាជ្ញ",
+      "desc": "ម្ដងក្នុងមួយប្រាសាទ Medivh លុបចម្លើយខុសមួយ ហើយខ្សឹបប្រាប់។"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "name": "Aventurier",
+   "sub": "donjons et raids",
+   "c": "#ff8a6a",
+   "km": {
+    "name": "អ្នកផ្សងព្រេង",
+    "sub": "ប្រាសាទ និង raid"
+   },
+   "t": [
+    {
+     "id": "bag",
+     "name": "Sac de l'aventurier",
+     "icon": "🎴",
+     "desc": "Une fois par jour, à l'entrée d'un donjon ou d'un raid : trois cartes face cachée, tu en retournes une (potion, bandage, repas ou parchemin de rapidité).",
+     "km": {
+      "name": "កាបូបអ្នកផ្សងព្រេង",
+      "desc": "មួយថ្ងៃម្ដង៖ បៀបី បើកមួយ។"
+     }
+    },
+    {
+     "id": "rare",
+     "name": "Rares d'Azeroth",
+     "icon": "💀",
+     "desc": "Chaque jour, une créature rare au portrait argenté rôde sur la carte, une par unité. 6 rares : un titre. 12 rares : une monture.",
+     "km": {
+      "name": "សត្វកម្រ",
+      "desc": "រាល់ថ្ងៃ សត្វកម្រមួយនៅលើផែនទី។ ៦ ក្បាលបានងារ ១២ ក្បាលបានសត្វជិះ។"
+     }
+    },
+    {
+     "id": "hero",
+     "name": "Donjons héroïques",
+     "icon": "⚔️",
+     "desc": "Un donjon A2 nettoyé s'ouvre en version héroïque : les mêmes boss, plus coriaces, des questions de toutes tes unités A2, et un butin épique.",
+     "bridge": 1,
+     "km": {
+      "name": "ប្រាសាទវីរបុរស",
+      "desc": "ប្រាសាទ A2 ដែលឈ្នះហើយ បើកជាប្រាសាទពិបាក៖ សំណួរគ្រប់មេរៀន និងរបស់ល្អជាង។"
+     }
+    },
+    {
+     "id": "call",
+     "name": "Appel des héros",
+     "icon": "📯",
+     "desc": "Une fois par donjon ou raid, le héros de ta faction arrive : la mécanique du boss se tait pendant 4 questions. Titre « Champion d'Azeroth ».",
+     "ult": 1,
+     "fx": {
+      "heroCall": 1
+     },
+     "title": ", Champion d'Azeroth",
+     "km": {
+      "name": "ហៅវីរបុរស",
+      "desc": "ម្ដងក្នុងមួយប្រាសាទ វីរបុរសមកជួយ៖ អំណាចរបស់មេសត្រូវបាត់ ៤ សំណួរ។"
+     }
+    }
+   ]
+  }
+ ],
+ "rares": {
+  "a2-01": [
+   "Croc-de-boue",
+   "សត្វភក់"
+  ],
+  "a2-02": [
+   "Le Hurleur des marais",
+   "អ្នកស្រែកនៅវាលភក់"
+  ],
+  "a2-03": [
+   "Vieux Fulmine",
+   "ផ្គរលាន់ចាស់"
+  ],
+  "a2-04": [
+   "Maître d'esclaves Cœur-noir",
+   "ម្ចាស់បេះដូងខ្មៅ"
+  ],
+  "a2-05": [
+   "Le Roi des scorpides",
+   "ស្ដេចខ្យាដំរី"
+  ],
+  "a2-06": [
+   "Gueule-de-braise",
+   "មាត់ភ្លើង"
+  ],
+  "a2-07": [
+   "Mangeur de sève",
+   "អ្នកស៊ីជ័រឈើ"
+  ],
+  "a2-08": [
+   "Écaille-funeste",
+   "ស្រកាខ្មៅ"
+  ],
+  "a2-09": [
+   "Gruklash",
+   "ហ្គ្រុកឡាស់"
+  ],
+  "a2-10": [
+   "Le Moissonneur putride",
+   "អ្នកច្រូតស្អុយ"
+  ],
+  "a2-11": [
+   "Zul'Brin Branche-torse",
+   "មែកឈើកោង"
+  ],
+  "a2-12": [
+   "Le Rôdeur des dunes",
+   "អ្នកដើរលើខ្សាច់"
+  ]
+ },
+ "opus": [
+  {
+   "id": "cook",
+   "prof": "Cuisine",
+   "item": "opus_cook",
+   "name": "La cuillère d'or",
+   "ic": "🥄",
+   "lines": [
+    "១. លាងដៃ រួចលាងបន្លែក្នុងទឹកត្រជាក់។",
+    "២. ហាន់គ្រឿងផ្សំទាំងអស់មុនពេលបើកភ្លើង។",
+    "៣. ចៀនខ្ទឹមសរហូតដល់ក្រអូប កុំឲ្យខ្លោច។",
+    "៤. ចាក់ទឹកចូល ហើយដាំឲ្យពុះ។",
+    "៥. បន្ថយភ្លើង ទើបដាក់ត្រី។",
+    "៦. ចុងក្រោយ ដាក់ជី ហើយបិទភ្លើងភ្លាម។"
+   ],
+   "qs": [
+    [
+     "Que fait-on avant d'allumer le feu ?",
+     "on coupe tous les ingrédients|on fait bouillir l'eau|on ajoute les herbes"
+    ],
+    [
+     "Comment sait-on que l'ail est prêt ?",
+     "il sent bon|il devient noir|il flotte dans l'eau"
+    ],
+    [
+     "Quand ajoute-t-on le poisson ?",
+     "après avoir baissé le feu|avant de verser l'eau|en même temps que l'ail"
+    ],
+    [
+     "Que fait-on juste après avoir ajouté les herbes ?",
+     "on éteint le feu|on couvre dix minutes|on goûte et on sale"
+    ],
+    [
+     "Dans quoi lave-t-on les légumes ?",
+     "dans de l'eau froide|dans de l'eau salée|dans de l'huile"
+    ]
+   ]
+  },
+  {
+   "id": "fish",
+   "prof": "Pêche",
+   "item": "opus_fish",
+   "name": "La canne aux sept nœuds",
+   "ic": "🎣",
+   "lines": [
+    "១. រើសឫស្សីមួយដើម ត្រង់ ហើយមិនចាស់ពេក។",
+    "២. ទុកវាក្នុងម្លប់ប្រាំពីរថ្ងៃ កុំដាក់ក្រោមព្រះអាទិត្យ។",
+    "៣. ចងខ្សែប្រាំពីរកន្លែង ពីដើមទៅចុង។",
+    "៤. ដាក់ផ្លែសន្ទូចតូច សម្រាប់ត្រីធំមិនឲ្យឃើញ។",
+    "៥. សាកក្នុងទឹករាក់សិន មុនទៅទឹកជ្រៅ។",
+    "៦. បើបាក់ កុំខឹង៖ ចាប់ផ្ដើមម្ដងទៀត។"
+   ],
+   "qs": [
+    [
+     "Quel bambou faut-il choisir ?",
+     "un droit, pas trop vieux|un très vieux et courbé|un vert et mouillé"
+    ],
+    [
+     "Où le fait-on sécher ?",
+     "à l'ombre|au soleil|près du feu"
+    ],
+    [
+     "Combien de nœuds fait-on ?",
+     "sept|trois|dix"
+    ],
+    [
+     "Pourquoi un petit hameçon ?",
+     "pour que le poisson ne le voie pas|parce qu'il coûte moins cher|pour ne pas se blesser"
+    ],
+    [
+     "Où essaie-t-on la canne d'abord ?",
+     "là où l'eau n'est pas profonde|au milieu du lac|dans la mer"
+    ]
+   ]
+  },
+  {
+   "id": "aid",
+   "prof": "Secourisme",
+   "item": "opus_aid",
+   "name": "La trousse de l'Aube",
+   "ic": "🩹",
+   "lines": [
+    "១. មុនប៉ះរបួស ត្រូវលាងដៃនឹងសាប៊ូ។",
+    "២. សួរអ្នកជំងឺថា តើគាត់អាលែកស៊ីអ្វីទេ។",
+    "៣. សម្អាតរបួសដោយថ្នម ពីក្នុងទៅក្រៅ។",
+    "៤. បិទរបួសដោយក្រណាត់ស្អាត កុំរឹតខ្លាំងពេក។",
+    "៥. លើកដៃ ឬជើងឲ្យខ្ពស់ ដើម្បីកុំឲ្យហើម។",
+    "៦. ប្ដូរក្រណាត់រាល់ព្រឹក រហូតដល់ជា។"
+   ],
+   "qs": [
+    [
+     "Que demande-t-on au blessé ?",
+     "s'il a des allergies|s'il a mangé|s'il a de l'argent"
+    ],
+    [
+     "Dans quel sens nettoie-t-on la plaie ?",
+     "de l'intérieur vers l'extérieur|de l'extérieur vers l'intérieur|de haut en bas"
+    ],
+    [
+     "Comment pose-t-on le bandage ?",
+     "sans trop serrer|le plus serré possible|sur la peau mouillée"
+    ],
+    [
+     "Pourquoi lève-t-on le bras ou la jambe ?",
+     "pour éviter que ça gonfle|pour mieux voir la plaie|pour réveiller le blessé"
+    ],
+    [
+     "Quand change-t-on le tissu ?",
+     "tous les matins|une fois par semaine|seulement s'il est sale"
+    ]
+   ]
+  }
+ ],
+ "stones": [
+  [
+   "៨០២",
+   "802",
+   "le roi Jayavarman II fonde le royaume"
+  ],
+  [
+   "៨៨៩",
+   "889",
+   "Yasovarman Ier devient roi"
+  ],
+  [
+   "១១១៣",
+   "1113",
+   "Suryavarman II devient roi : il bâtira Angkor Vat"
+  ],
+  [
+   "១១៨១",
+   "1181",
+   "Jayavarman VII devient roi : il bâtira le Bayon"
+  ],
+  [
+   "១២៩៦",
+   "1296",
+   "le voyageur chinois Zhou Daguan visite Angkor"
+  ],
+  [
+   "១៤៣១",
+   "1431",
+   "la cour quitte Angkor"
+  ]
+ ]
+}

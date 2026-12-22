@@ -1056,3 +1056,17 @@ body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4
 .msgta{width:100%;box-sizing:border-box;min-height:190px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0e0a07;color:#fff3d6;font-size:1.12rem;line-height:1.75;resize:vertical}.msgta:focus{outline:2px solid var(--gold)}
 .msgp{margin:6px 0 10px;padding-left:18px}.msgp li{margin:4px 0}.msgr{margin-top:12px}.msgr details{margin-top:10px}.msgr details p{font-size:1.02rem;line-height:1.7}
 .msgr .notes td.n{white-space:nowrap;vertical-align:top}
+
+/* Arbre d'Héritage */
+.her{width:100%;justify-content:flex-start;border-color:#7fc86a66}.her.hot{border-color:#ffd24a;box-shadow:0 0 12px #ffd24a44}.rarel{border-color:#d8dde488;background:#20262e}
+.herb{border-color:color-mix(in srgb,var(--hc) 45%,#0000)}.herb .tal{width:100%}.herb .tal b{font-size:.95rem;padding-right:58px}.herb .tal .small{font-size:.8rem;line-height:1.35}.herb .tal .trk{font-size:.7rem}.hact{color:var(--gold)!important;margin-top:3px}
+.herdoor{gap:8px;justify-content:center;margin:0 0 10px}
+.gfloat{position:fixed;z-index:30;top:34%;left:0;padding:8px 14px;border:0;border-radius:999px;background:radial-gradient(#ffe9a8,#e0a83acc 60%,#e0a83a00);color:#2a1a04;font-size:1.25rem;font-weight:700;cursor:pointer;animation:gfloat 16s ease-in-out infinite alternate}
+@keyframes gfloat{0%{transform:translate(4vw,0)}25%{transform:translate(34vw,-9vh)}50%{transform:translate(58vw,6vh)}75%{transform:translate(28vw,14vh)}100%{transform:translate(64vw,-4vh)}}
+.gripple{position:absolute;z-index:4;top:46%;left:0;width:54px;height:54px;border:0;border-radius:50%;background:radial-gradient(#fff6c8,#ffd24a 35%,#ffb03a55 60%,#0000 72%);cursor:pointer;animation:gripple 9s linear forwards}
+@keyframes gripple{0%{left:-14%;transform:scale(.8)}50%{transform:scale(1.15)}100%{left:104%;transform:scale(.8)}}
+.cardb{font-size:2rem;line-height:1.2}.mflag.sage{color:#c9a8ff}
+@media (prefers-reduced-motion:reduce){.gfloat{animation:none;left:30vw}.gripple{animation:none;left:42%}}
+/* Préparations DELF */
+.prepg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}.prepb{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 2px;border:1px solid #a8b8ff44;border-radius:12px;background:#181c3a;color:#e8ecff;font:inherit;cursor:pointer}.prepb b{font-size:1.1rem}.prepb span{font-size:.7rem;color:#b8c2f0}.prepb.on{border-color:#a8b8ff;box-shadow:0 0 10px #a8b8ff44}.prepb.ok{border-color:#5fbf70;background:#17261a}.prepb.off{opacity:.55}
+.pond.sea{background:radial-gradient(ellipse at 50% 120%,#1a8a8a,#0c4a6a 55%,#062a3e);border-color:#3aa0a0}.pond.sea.dusk{background:radial-gradient(ellipse at 50% 120%,#a84a4a,#4a2450 55%,#160c26)}.pond.sea.night{background:radial-gradient(ellipse at 50% 120%,#1a3a4a,#0a1c2c 55%,#040a10)}.seasw{gap:8px;margin:0 0 10px}.seasw .btn{flex:1}

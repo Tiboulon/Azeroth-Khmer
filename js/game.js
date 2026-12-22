@@ -8,15 +8,15 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
-    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null),
+    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
@@ -135,7 +135,7 @@ export const starMult = st => [0, .7, .85, 1][st] || 0;
 
 // Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
 export function xpGain(c, n) {
-  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * talentFx(c).xp), mode = Math.round(n * a2Bonus(c)), base = n + int + trophy + tal + mode;
+  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * (talentFx(c).xp + (c.her?.glx === new Date().toDateString() ? .05 : 0))), mode = Math.round(n * a2Bonus(c)), base = n + int + trophy + tal + mode;
   // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP tant qu'il en reste
   const rest = Math.min(base, Math.round(c.rested || 0));
   return { n, int, trophy, tal, mode, rest, total: base + rest };
@@ -180,7 +180,13 @@ export function money(cp) {
 }
 
 /* ---------- Équipement et statistiques ---------- */
-export function item(k) { return D.items[k]; }
+// butin héroïque (« h:objet ») : le même objet, épique et plus fort d'un cinquième
+const heroIt = {};
+export function item(k) {
+  if (typeof k !== 'string' || !k.startsWith('h:')) return D.items[k];
+  const b = D.items[k.slice(2)]; if (!b) return undefined;
+  return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.max(4, b.q), stats: Object.fromEntries(Object.entries(b.stats || {}).map(([s, v]) => [s, Math.round(v * 1.2) + 4])) };
+}
 // Après un changement de caractéristique principale (choix ou réinitialisation de la spécialisation) :
 // chaque emplacement reprend la meilleure pièce du sac, sans retirer celles que portent les recrues. Renvoie le nombre de changements.
 export function regear(c) {
@@ -415,6 +421,8 @@ export function titleOptions(c) {
   if (t.includes('tb')) o.push(', Gardien du trésor khmer');
   const t2 = c.exam?.a2?.tiers || []; if (t2.includes('pass')) o.push(', Briseur du mur'); if (t2.includes('tb')) o.push(', Seigneur du Scarabée');
   if (c.kills?.['aq40.cthun']) o.push(', Vainqueur de C\'Thun');
+  (D.heritage?.branches || []).forEach(b => b.t.forEach(t => t.title && c.her?.own?.includes(t.id) && o.push(t.title)));
+  if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if ((c.her?.own?.length || 0) >= 12) o.push(', Héritier d\'Azeroth');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
@@ -453,18 +461,19 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
-export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(.2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => (bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
+export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .25 : .2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
+export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
 // Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
 export const mountXp = c => { const m = c.mount && D.bastion?.mounts.find(x => x.id === c.mount); return m && mountOwned(c, m) ? (m.xp || 0) / 100 : 0; };
 // Repos (Auberge niv. 2) : 5 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
+export const restMax = c => bLevel(c, 'inn') >= 4 ? 2 : 1.5;
 export function restTick(c) {
   const now = Date.now(), last = c.lastSeen || now; c.lastSeen = now;
   if (bLevel(c, 'inn') < 2) return 0;
   const lv = levelOf(c.xp); if (lv.level >= MAX_LEVEL) return 0;
-  const cap = Math.round(lv.need * 1.5), before = c.rested || 0;
+  const cap = Math.round(lv.need * restMax(c)), before = c.rested || 0;
   c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .05 * lv.need * (1 + talentFx(c).restK)));
   return Math.round(c.rested - before);
 }
@@ -546,7 +555,7 @@ export function unlocksBetween(c, from, to) {
 export const LOGIN_DAYS = [4, 4, 5, 5, 6, 6, 10];   // repos, en % d'un niveau, du 1er au 7e jour de la série
 const dayNum = d => Math.floor((d - new Date(d).getTimezoneOffset() * 6e4) / 864e5);  // numéro du jour local
 const weekNum = n => Math.floor((n + 3) / 7);                                          // semaines du lundi au dimanche
-export const postMult = c => [1, 1.5, 1.5, 2][bLevel(c, 'post')] || 1;
+export const postMult = c => [1, 1.5, 1.5, 2, 2][bLevel(c, 'post')] || 1;
 export function loginCheck(c, now = Date.now()) {
   const today = dayNum(now), L = c.login = c.login || { day: null, streak: 0, best: 0, week: null };
   if (L.day === today) return null;
@@ -557,12 +566,12 @@ export function loginCheck(c, now = Date.now()) {
   const late = c.late || null; delete c.late;
   const full = r => !maxed && !r;           // réserve de repos déjà pleine : on le dira
   const lv = levelOf(c.xp), k = postMult(c), slot = (L.streak - 1) % 7, maxed = lv.level >= MAX_LEVEL;
-  const cap = Math.round(lv.need * 1.5);
+  const cap = Math.round(lv.need * restMax(c));
   const TF = talentFx(c), mk = 1 + TF.mailK;   // Crochetage : courrier et coffre plus riches ; Bénédiction de lumière : repos plus rapide
   const addRest = pct => { if (maxed) return 0; const before = c.rested || 0; c.rested = Math.min(cap, before + lv.need * pct / 100 * k * (1 + TF.restK)); return Math.round(c.rested - before); };
   const day = { slot, streak: L.streak, rest: addRest(LOGIN_DAYS[slot]), copper: Math.round(lv.level * (4 + slot) * (slot === 6 ? 2 : 1) * k * (maxed ? 3 : 1) * mk), tokens: 0 };
   day.full = full(day.rest); tokenOver(c);
-  if (slot === 6 && bLevel(c, 'post') >= 3) { day.tokens = giveTokens(c, 1); day.over = tokenOver(c); }
+  if (slot === 6 && bLevel(c, 'post') >= 3) { day.tokens = giveTokens(c, bLevel(c, 'post') >= 4 ? 2 : 1); day.over = tokenOver(c); }
   let week = null;
   if (L.week !== weekNum(today)) {
     L.week = weekNum(today);
@@ -579,6 +588,7 @@ export function mountOwned(c, m) {
   if (n.building) return bLevel(c, n.building) >= n.level;
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
+  if (n.her) return n.her === 'all' ? (c.her?.own?.length || 0) >= 12 : Object.keys(c.her?.rare || {}).length >= 12;
   if (n.exam) return (c.exam?.[n.exam]?.tiers || []).includes(n.tier);
   return false;
 }
@@ -676,12 +686,33 @@ export function talentsCheck(c) {
 export const respecCost = c => levelOf(c.xp).level * 20;
 export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
 const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+/* ---------- Arbre d'Héritage (partie A2) : un point par unité A2 terminée ---------- */
+export const herAll = () => (D.heritage?.branches || []).flatMap(b => b.t.map((t, i) => ({ ...t, b: b.id, i })));
+export const herPts = c => D.units.filter(u => !isA1(u) && unitDone(c, u)).length;
+export const herHas = (c, id) => !!c.her?.own?.includes(id);
+export const herFree = c => Math.max(0, herPts(c) - (c.her?.own?.length || 0));
+export function herState(c, id) {
+  const L = herAll(), t = L.find(x => x.id === id); if (herHas(c, id)) return 'on';
+  const prev = t.i === 0 || herHas(c, L.find(x => x.b === t.b && x.i === t.i - 1).id), other = L.filter(x => x.b !== t.b && herHas(c, x.id)).length;
+  return prev && (!t.bridge || other >= 2) && herFree(c) > 0 ? 'open' : '';
+}
+// tomes de la Bibliothèque vivante : unités A2 à 15 étoiles sur 15
+export const herTomes = c => D.units.filter(u => !isA1(u) && u.quests.every(q => (c.stars[`${u.id}.${q.id}`] || 0) >= 3)).length;
+export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Régénération', n => ({ regen: .02 * n }), n => `+${n * 2} % de PV rendus par bonne réponse`] };
+function herFx(c) {
+  if (!c.her?.own?.length || !D.heritage) return [];
+  const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);
+  if (herHas(c, 'tome') && TOMES[c.her.tome]) out.push(TOMES[c.her.tome][1](herTomes(c)));
+  if (c.her.swift === new Date().toDateString()) out.push({ time: 2 });   // parchemin de rapidité (Sac de l'aventurier)
+  return out;
+}
 export function talentFx(c) {
   const o = { ...TFX0 };
   const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else if (v && typeof v === 'object') o[k] = { ...(o[k] || {}), ...v }; else o[k] = v; });
   const br = talentBranch(c); if (br?.bonus) add(br.bonus.fx);          // bonus de spécialisation, dès le choix de la branche
   talentsOf(c).forEach(t => add(t.fx));
   setBonuses(c).forEach(([b]) => b.fx && add(b.fx));   // sets de raid
+  herFx(c).forEach(add);                                // arbre d'Héritage
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;
 }
@@ -723,7 +754,7 @@ export function profOf(c) {
 export const tierOf = sk => { let n = 'Débutant'; for (const [lv, name] of D.prof.tiers) if (sk >= lv) n = name; return n; };
 // points de métier : plafonnés à 150 en A1 ; un palier franchi est signalé (titre à 150)
 export function skillUp(c, k, n) {
-  const p = profOf(c)[k], before = p.sk; p.sk = Math.min(D.prof.cap, p.sk + Math.max(0, Math.round(n)));
+  const p = profOf(c)[k], before = p.sk; p.sk = Math.min(k === 'fishing' && p.artisan ? 300 : D.prof.cap, p.sk + Math.max(0, Math.round(n)));
   const tier = tierOf(p.sk) !== tierOf(before) ? tierOf(p.sk) : null;
   return { gain: p.sk - before, tier, sk: p.sk };
 }

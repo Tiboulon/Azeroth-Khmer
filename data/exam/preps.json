@@ -1,0 +1,1435 @@
+{
+ "_note": "Préparations DELF : une épreuve courte de 25 points toutes les deux unités A2 (quête de Medivh). Oral 6, lecture 6, grammaire et lexique 4 (tirés des évaluations des deux unités), message 9.",
+ "preps": [
+ {
+  "id": "p1",
+  "n": 1,
+  "after": "a2-02",
+  "units": [
+   "a2-01",
+   "a2-02"
+  ],
+  "title": "Raconter sa vie",
+  "co": {
+   "title": "Une émission de radio",
+   "lines": [
+    {
+     "who": "L'animatrice",
+     "v": "f",
+     "km": "លោកតា ពីមុនលោកតាធ្វើការអី?"
+    },
+    {
+     "who": "L'invité",
+     "v": "m",
+     "km": "ខ្ញុំជាអ្នកនេសាទ តាំងពីអាយុដប់បួនឆ្នាំ។ ខ្ញុំក្រោកពីព្រលឹម មុនព្រះអាទិត្យរះ។"
+    },
+    {
+     "who": "L'animatrice",
+     "v": "f",
+     "km": "ហើយឥឡូវ?"
+    },
+    {
+     "who": "L'invité",
+     "v": "m",
+     "km": "ខ្ញុំចូលនិវត្តន៍ប្រាំឆ្នាំហើយ។ ខ្ញុំដាំផ្កាម្លិះ ហើយលក់នៅផ្សារ។"
+    },
+    {
+     "who": "L'animatrice",
+     "v": "f",
+     "km": "លោកតានឹកទន្លេទេ?"
+    },
+    {
+     "who": "L'invité",
+     "v": "m",
+     "km": "មិនសូវទេ! ខ្ញុំនៅចាំក្លិនត្រី… តែផ្កាម្លិះក្រអូបជាង!"
+    }
+   ],
+   "qs": [
+    {
+     "q": "Quel âge avait-il quand il a commencé à travailler ?",
+     "opts": [
+      "quatorze ans",
+      "cinq ans",
+      "dix-huit ans"
+     ],
+     "a": "quatorze ans",
+     "pts": 2,
+     "km": {
+      "q": "គាត់ចាប់ផ្ដើមធ្វើការពេលអាយុប៉ុន្មាន?",
+      "opts": [
+       "១៤ ឆ្នាំ",
+       "៥ ឆ្នាំ",
+       "១៨ ឆ្នាំ"
+      ],
+      "a": "១៤ ឆ្នាំ"
+     }
+    },
+    {
+     "q": "Que fait-il aujourd'hui ?",
+     "opts": [
+      "il cultive et vend des fleurs",
+      "il répare des bateaux",
+      "il pêche avec son fils"
+     ],
+     "a": "il cultive et vend des fleurs",
+     "pts": 2,
+     "km": {
+      "q": "សព្វថ្ងៃ គាត់ធ្វើអី?",
+      "opts": [
+       "ដាំផ្កា ហើយលក់",
+       "ជួសជុលទូក",
+       "ស្ទូចត្រីជាមួយកូន"
+      ],
+      "a": "ដាំផ្កា ហើយលក់"
+     }
+    },
+    {
+     "q": "Regrette-t-il son ancienne vie ?",
+     "opts": [
+      "pas vraiment",
+      "énormément",
+      "il n'en parle pas"
+     ],
+     "a": "pas vraiment",
+     "pts": 2,
+     "km": {
+      "q": "គាត់ស្ដាយជីវិតចាស់ទេ?",
+      "opts": [
+       "មិនសូវ",
+       "ស្ដាយណាស់",
+       "មិននិយាយ"
+      ],
+      "a": "មិនសូវ"
+     }
+    }
+   ],
+   "km": {
+    "title": "កម្មវិធីវិទ្យុ"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "mail",
+    "label": "Lettre d'une cousine",
+    "title": "ជីវិតថ្មី",
+    "lines": [
+     "សួស្តីបង!",
+     "ខ្ញុំចាកចេញពីភ្នំពេញកាលពីខែមីនា។ ឥឡូវខ្ញុំរស់នៅស្រុកស្រែ ហើយខ្ញុំបើកហាងនំតូចមួយ។",
+     "ដំបូង ខ្ញុំខ្លាចណាស់ ព្រោះយប់នៅទីនេះងងឹត ហើយឮផ្គរលាន់ខ្លាំង។",
+     "ប៉ុន្តែឥឡូវ ខ្ញុំស្រឡាញ់ភូមិនេះ។ ក្មេងៗបង្ហោះខ្លែងមុខហាងខ្ញុំរាល់ល្ងាច ដូចយើងកាលនៅតូច។",
+     "បងនៅចាំទេ? មកលេងម្ដងមើល!"
+    ],
+    "km": {
+     "label": "សំបុត្រពីប្អូនជីដូនមួយ"
+    }
+   },
+   "qs": [
+    {
+     "q": "Qu'a-t-elle changé en mars ?",
+     "opts": [
+      "elle a quitté la capitale",
+      "elle a fermé sa boutique",
+      "elle s'est mariée"
+     ],
+     "a": "elle a quitté la capitale",
+     "pts": 2,
+     "km": {
+      "q": "ខែមីនា គាត់ធ្វើអី?",
+      "opts": [
+       "ចេញពីរាជធានី",
+       "បិទហាង",
+       "រៀបការ"
+      ],
+      "a": "ចេញពីរាជធានី"
+     }
+    },
+    {
+     "q": "De quoi avait-elle peur au début ?",
+     "opts": [
+      "du noir et de l'orage",
+      "des voisins et des chiens",
+      "de perdre de l'argent"
+     ],
+     "a": "du noir et de l'orage",
+     "pts": 2,
+     "km": {
+      "q": "ដំបូង គាត់ខ្លាចអី?",
+      "opts": [
+       "ងងឹត និងព្យុះ",
+       "អ្នកជិតខាង និងឆ្កែ",
+       "ខាតលុយ"
+      ],
+      "a": "ងងឹត និងព្យុះ"
+     }
+    },
+    {
+     "q": "Qu'est-ce qui lui rappelle son enfance ?",
+     "opts": [
+      "les cerfs-volants",
+      "l'odeur des gâteaux",
+      "le bruit du tonnerre"
+     ],
+     "a": "les cerfs-volants",
+     "pts": 2,
+     "km": {
+      "q": "អ្វីធ្វើឲ្យគាត់នឹកដល់កុមារភាព?",
+      "opts": [
+       "ខ្លែង",
+       "ក្លិននំ",
+       "សំឡេងផ្គរ"
+      ],
+      "a": "ខ្លែង"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Un souvenir d'enfance",
+   "prompt": "Raconte un souvenir d'enfance à un ami, en 40 mots environ.",
+   "points": [
+    [
+     "Tu dis quand et où cela se passait",
+     "ពេលណា នៅឯណា",
+     [
+      "កាល",
+      "ពេល",
+      "នៅ"
+     ]
+    ],
+    [
+     "Tu dis ce que tu faisais d'habitude",
+     "អ្វីដែលអ្នកធ្វើញឹកញាប់",
+     [
+      "តែងតែ",
+      "រាល់",
+      "ធ្លាប់",
+      "ញឹកញាប់"
+     ]
+    ],
+    [
+     "Tu décris une odeur, un goût ou un son",
+     "ក្លិន រសជាតិ ឬសំឡេង",
+     [
+      "ក្លិន",
+      "រសជាតិ",
+      "ឮ",
+      "សំឡេង",
+      "ក្រអូប",
+      "ផ្អែម",
+      "ឆ្ងាញ់"
+     ]
+    ],
+    [
+     "Tu dis ce que tu ressens aujourd'hui",
+     "អារម្មណ៍ឥឡូវនេះ",
+     [
+      "នឹក",
+      "ស្រឡាញ់",
+      "នៅចាំ",
+      "សប្បាយ",
+      "ភ្លេច",
+      "ឥឡូវ"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "អនុស្សាវរីយ៍ពេលនៅតូច",
+    "prompt": "និទានអនុស្សាវរីយ៍មួយពេលអ្នកនៅក្មេង ប្រហែល ៤០ ពាក្យ។"
+   },
+   "model": "កាលនៅតូច ខ្ញុំតែងតែទៅផ្ទះយាយនៅស្រុកស្រែ ពេលវិស្សមកាល។ រាល់ព្រឹក ខ្ញុំធុំក្លិននំក្រអូប ហើយឮសត្វស្លាបយំ។ ខ្ញុំឡើងដើមស្វាយជាមួយបងប្រុស ហើយយាយស្រែកឲ្យយើងចុះ។ ឥឡូវ យាយលែងនៅទីនោះហើយ ប៉ុន្តែខ្ញុំនៅចាំរសជាតិនំរបស់គាត់។"
+  },
+  "km": {
+   "title": "និទានជីវិត"
+  }
+ },
+ {
+  "id": "p2",
+  "n": 2,
+  "after": "a2-04",
+  "units": [
+   "a2-03",
+   "a2-04"
+  ],
+  "title": "Chez soi, avec les autres",
+  "co": {
+   "title": "Visite d'appartement",
+   "lines": [
+    {
+     "who": "La propriétaire",
+     "v": "f",
+     "km": "ចូលមក! អាផាតមិននេះមានបន្ទប់គេងពីរ ហើយយ៉រធំមួយ។"
+    },
+    {
+     "who": "Le visiteur",
+     "v": "m",
+     "km": "ស្អាតណាស់! ប៉ុន្តែវាងងឹតបន្តិច មែនទេ?"
+    },
+    {
+     "who": "La propriétaire",
+     "v": "f",
+     "km": "ពេលព្រឹកភ្លឺណាស់។ សង្កាត់នេះស្ងាត់ ហើយមានសុវត្ថិភាព។"
+    },
+    {
+     "who": "Le visiteur",
+     "v": "m",
+     "km": "ចុះជណ្ដើរយន្ត?"
+    },
+    {
+     "who": "La propriétaire",
+     "v": "f",
+     "km": "គ្មានទេ។ ដូច្នេះហើយ ថ្លៃឈ្នួលថោក!"
+    },
+    {
+     "who": "Le visiteur",
+     "v": "m",
+     "km": "ជាន់ទីប្រាំ… ខ្ញុំត្រូវសួរប្រពន្ធខ្ញុំសិន!"
+    }
+   ],
+   "qs": [
+    {
+     "q": "Quel défaut le visiteur remarque-t-il d'abord ?",
+     "opts": [
+      "le manque de lumière",
+      "le bruit de la rue",
+      "la petite cuisine"
+     ],
+     "a": "le manque de lumière",
+     "pts": 2,
+     "km": {
+      "q": "អ្នកមកមើលឃើញអីមិនល្អមុនគេ?",
+      "opts": [
+       "ពន្លឺតិច",
+       "សំឡេងផ្លូវ",
+       "ផ្ទះបាយតូច"
+      ],
+      "a": "ពន្លឺតិច"
+     }
+    },
+    {
+     "q": "Pourquoi le loyer est-il bas ?",
+     "opts": [
+      "il n'y a pas d'ascenseur",
+      "le quartier est dangereux",
+      "l'immeuble est loin"
+     ],
+     "a": "il n'y a pas d'ascenseur",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីថ្លៃឈ្នួលថោក?",
+      "opts": [
+       "ត្រូវឡើងជណ្ដើរ",
+       "សង្កាត់គ្រោះថ្នាក់",
+       "អគារឆ្ងាយ"
+      ],
+      "a": "ត្រូវឡើងជណ្ដើរ"
+     }
+    },
+    {
+     "q": "Que décide-t-il ?",
+     "opts": [
+      "d'en parler chez lui",
+      "de signer tout de suite",
+      "de refuser poliment"
+     ],
+     "a": "d'en parler chez lui",
+     "pts": 2,
+     "km": {
+      "q": "គាត់សម្រេចចិត្តម៉េច?",
+      "opts": [
+       "និយាយជាមួយប្រពន្ធសិន",
+       "យកភ្លាម",
+       "បដិសេធ"
+      ],
+      "a": "និយាយជាមួយប្រពន្ធសិន"
+     }
+    }
+   ],
+   "km": {
+    "title": "មើលអាផាតមិន"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "sms",
+    "label": "Messages entre colocataires",
+    "title": null,
+    "lines": [
+     "ដារ៉ា៖ អ្នកណាទុកចានកខ្វក់ក្នុងបន្ទប់ទឹក?!",
+     "ពិសី៖ មិនមែនខ្ញុំទេ… ប្រហែលវណ្ណា?",
+     "វណ្ណា៖ សុំទោស! ម្សិលមិញខ្ញុំញ៉ាំមីពេលងូតទឹក។ 😅",
+     "ដារ៉ា៖ ឯងកំប្លែងមែន តែវេនឯងសម្អាតផ្ទះទាំងមូលថ្ងៃនេះ!",
+     "ពិសី៖ កុំខឹងអី ខ្ញុំជួយវណ្ណាលាង។ បន្ទាប់មក យើងញ៉ាំការ៉េមជាមួយគ្នា!"
+    ],
+    "km": {
+     "label": "សារមិត្តរួមបន្ទប់"
+    }
+   },
+   "qs": [
+    {
+     "q": "Qui est responsable de la vaisselle sale ?",
+     "opts": [
+      "Vanna",
+      "Dara",
+      "Pisey"
+     ],
+     "a": "Vanna",
+     "pts": 2,
+     "km": {
+      "q": "អ្នកណាទុកចានកខ្វក់?",
+      "opts": [
+       "វណ្ណា",
+       "ដារ៉ា",
+       "ពិសី"
+      ],
+      "a": "វណ្ណា"
+     }
+    },
+    {
+     "q": "Quelle est la réaction de Dara ?",
+     "opts": [
+      "une punition, avec humour",
+      "une vraie dispute",
+      "aucune réaction"
+     ],
+     "a": "une punition, avec humour",
+     "pts": 2,
+     "km": {
+      "q": "ដារ៉ាធ្វើម៉េច?",
+      "opts": [
+       "ឲ្យសម្អាតផ្ទះ តែនិយាយលេង",
+       "ឈ្លោះពិតៗ",
+       "មិនធ្វើអី"
+      ],
+      "a": "ឲ្យសម្អាតផ្ទះ តែនិយាយលេង"
+     }
+    },
+    {
+     "q": "Quel est le caractère de Pisey ?",
+     "opts": [
+      "conciliant",
+      "jaloux",
+      "prétentieux"
+     ],
+     "a": "conciliant",
+     "pts": 2,
+     "km": {
+      "q": "ពិសីមានចរិតយ៉ាងម៉េច?",
+      "opts": [
+       "ចូលចិត្តឲ្យគេចុះសម្រុង",
+       "ច្រណែន",
+       "ក្រអឺតក្រទម"
+      ],
+      "a": "ចូលចិត្តឲ្យគេចុះសម្រុង"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Mon colocataire idéal",
+   "prompt": "Décris le colocataire idéal et ton logement à une personne qui cherche une chambre, en 40 mots environ.",
+   "points": [
+    [
+     "Tu décris le logement",
+     "ពិពណ៌នាផ្ទះ",
+     [
+      "បន្ទប់",
+      "អាផាតមិន",
+      "ផ្ទះ",
+      "យ៉រ",
+      "សង្កាត់"
+     ]
+    ],
+    [
+     "Tu donnes deux qualités attendues",
+     "គុណសម្បត្តិពីរ",
+     [
+      "ស្មោះត្រង់",
+      "អត់ធ្មត់",
+      "កំប្លែង",
+      "ស្លូតបូត",
+      "ចិត្តល្អ",
+      "ស្អាត",
+      "ស្ងប់ស្ងាត់"
+     ]
+    ],
+    [
+     "Tu donnes une règle ou une condition",
+     "ច្បាប់ ឬលក្ខខណ្ឌ",
+     [
+      "ឲ្យតែ",
+      "កុំ",
+      "ត្រូវ",
+      "ហាម",
+      "វេន"
+     ]
+    ],
+    [
+     "Tu invites la personne à répondre",
+     "សុំឲ្យឆ្លើយ",
+     [
+      "តេ",
+      "សរសេរ",
+      "មក",
+      "?",
+      "ប្រាប់"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "មិត្តរួមបន្ទប់",
+    "prompt": "ពិពណ៌នាមិត្តរួមបន្ទប់ដែលអ្នកចង់បាន និងផ្ទះរបស់អ្នក ប្រហែល ៤០ ពាក្យ។"
+   },
+   "model": "សួស្តី! ខ្ញុំមានបន្ទប់ទំនេរមួយក្នុងអាផាតមិនភ្លឺ ជិតសួនសាធារណៈ។ ខ្ញុំរកមិត្តរួមបន្ទប់ដែលស្មោះត្រង់ ហើយកំប្លែងបន្តិច។ យើងចែកថ្លៃទឹកភ្លើងគ្នា ហើយម្នាក់ៗមានវេនសម្អាត។ អ្នកអាចមានឆ្មា ឲ្យតែវាមិនរញ៉េរញ៉ៃពេក! បើចាប់អារម្មណ៍ សូមតេមកខ្ញុំ។"
+  },
+  "km": {
+   "title": "ផ្ទះ និងមនុស្សជុំវិញ"
+  }
+ },
+ {
+  "id": "p3",
+  "n": 3,
+  "after": "a2-06",
+  "units": [
+   "a2-05",
+   "a2-06"
+  ],
+  "title": "Projets et bonne table",
+  "co": {
+   "title": "Au téléphone, avant la fête",
+   "lines": [
+    {
+     "who": "Srey",
+     "v": "f",
+     "km": "អាឡូ បង! ខ្ញុំគ្រោងធ្វើពិធីខួបកំណើតឲ្យម៉ាក់ថ្ងៃសៅរ៍។"
+    },
+    {
+     "who": "Vuthy",
+     "v": "m",
+     "km": "ល្អណាស់! ខ្ញុំធ្វើអី?"
+    },
+    {
+     "who": "Srey",
+     "v": "f",
+     "km": "បងចម្អិនត្រីអាំង។ ខ្ញុំធ្វើបង្អែម។ ដាក់ម្រេចតិចៗណា ម៉ាក់មិនញ៉ាំហឹរទេ។"
+    },
+    {
+     "who": "Vuthy",
+     "v": "m",
+     "km": "បាន! ចុះអំណោយ?"
+    },
+    {
+     "who": "Srey",
+     "v": "f",
+     "km": "ខ្ញុំគិតថាទូរសព្ទថ្មី។ របស់ម៉ាក់អស់ថ្មរាល់ម៉ោង!"
+    },
+    {
+     "who": "Vuthy",
+     "v": "m",
+     "km": "ប្រហែលជាថ្លៃ… យើងចែកគ្នាពាក់កណ្ដាល មែនទេ?"
+    }
+   ],
+   "qs": [
+    {
+     "q": "Que doit préparer Vuthy ?",
+     "opts": [
+      "du poisson grillé",
+      "le dessert",
+      "une soupe épicée"
+     ],
+     "a": "du poisson grillé",
+     "pts": 2,
+     "km": {
+      "q": "វុទ្ធីត្រូវធ្វើអី?",
+      "opts": [
+       "ត្រីអាំង",
+       "បង្អែម",
+       "ស៊ុបហឹរ"
+      ],
+      "a": "ត្រីអាំង"
+     }
+    },
+    {
+     "q": "Quelle précaution faut-il prendre ?",
+     "opts": [
+      "ne pas trop poivrer",
+      "ne pas arriver tôt",
+      "ne rien dire au père"
+     ],
+     "a": "ne pas trop poivrer",
+     "pts": 2,
+     "km": {
+      "q": "ត្រូវប្រយ័ត្នអី?",
+      "opts": [
+       "កុំដាក់ម្រេចច្រើន",
+       "កុំមកលឿន",
+       "កុំប្រាប់ប៉ា"
+      ],
+      "a": "កុំដាក់ម្រេចច្រើន"
+     }
+    },
+    {
+     "q": "Pourquoi offrir un téléphone ?",
+     "opts": [
+      "l'ancien se décharge sans arrêt",
+      "elle a perdu le sien",
+      "elle veut des jeux"
+     ],
+     "a": "l'ancien se décharge sans arrêt",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីជូនទូរសព្ទ?",
+      "opts": [
+       "របស់ចាស់អស់ថ្មលឿន",
+       "បាត់របស់ខ្លួន",
+       "ចង់លេងហ្គេម"
+      ],
+      "a": "របស់ចាស់អស់ថ្មលឿន"
+     }
+    }
+   ],
+   "km": {
+    "title": "តេគ្នាមុនពិធី"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "note",
+    "label": "Recette d'un blog",
+    "title": "បាយឆាមនុស្សខ្ជិល",
+    "lines": [
+     "គ្រឿងផ្សំ៖ បាយសល់ពីម្សិលមិញ ពងមាន់ពីរ ខ្ទឹមស និងទឹកត្រី។",
+     "ដំបូង ចៀនខ្ទឹមសក្នុងប្រេងតិចៗ កុំឲ្យខ្លោច។",
+     "បន្ទាប់មក ដាក់បាយចូល ហើយកូររហូតដល់ក្ដៅ។",
+     "ចុងក្រោយ បំបែកពងមាន់ពីលើ ហើយចាំមួយនាទី។",
+     "បើអ្នកបួស ធ្វើដោយគ្មានទឹកត្រី ដាក់អំបិលជំនួស។",
+     "ខ្ញុំធ្វើវាពេលខ្ជិល… គឺរាល់ថ្ងៃ!"
+    ],
+    "km": {
+     "label": "រូបមន្តក្នុងប្លុក"
+    }
+   },
+   "qs": [
+    {
+     "q": "Quel riz faut-il utiliser ?",
+     "opts": [
+      "celui de la veille",
+      "du riz cru",
+      "du riz gluant"
+     ],
+     "a": "celui de la veille",
+     "pts": 2,
+     "km": {
+      "q": "ត្រូវប្រើបាយអី?",
+      "opts": [
+       "បាយម្សិលមិញ",
+       "អង្ករ",
+       "បាយដំណើប"
+      ],
+      "a": "បាយម្សិលមិញ"
+     }
+    },
+    {
+     "q": "Quand met-on les œufs ?",
+     "opts": [
+      "en dernier",
+      "avec l'ail",
+      "avant le riz"
+     ],
+     "a": "en dernier",
+     "pts": 2,
+     "km": {
+      "q": "ដាក់ពងមាន់ពេលណា?",
+      "opts": [
+       "ចុងក្រោយ",
+       "ជាមួយខ្ទឹម",
+       "មុនបាយ"
+      ],
+      "a": "ចុងក្រោយ"
+     }
+    },
+    {
+     "q": "Que conseille l'auteur aux végétariens ?",
+     "opts": [
+      "de remplacer la sauce de poisson",
+      "de ne pas mettre d'œufs",
+      "d'ajouter du tofu"
+     ],
+     "a": "de remplacer la sauce de poisson",
+     "pts": 2,
+     "km": {
+      "q": "អ្នកបួសត្រូវធ្វើម៉េច?",
+      "opts": [
+       "ដាក់អំបិល មិនដាក់ទឹកត្រី",
+       "កុំដាក់ពង",
+       "ថែមតៅហ៊ូ"
+      ],
+      "a": "ដាក់អំបិល មិនដាក់ទឹកត្រី"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Une invitation",
+   "prompt": "Tu organises un dîner la semaine prochaine. Écris une invitation de 40 mots environ.",
+   "points": [
+    [
+     "Tu dis pourquoi et quand",
+     "ហេតុអី ពេលណា",
+     [
+      "ខួបកំណើត",
+      "ពិធី",
+      "ថ្ងៃ",
+      "ម៉ោង",
+      "សប្ដាហ៍"
+     ]
+    ],
+    [
+     "Tu annonces le menu",
+     "ម្ហូប",
+     [
+      "ម្ហូប",
+      "ត្រី",
+      "សាច់",
+      "សម្ល",
+      "បង្អែម",
+      "នំ",
+      "អាំង",
+      "ចៀន",
+      "ស៊ុប"
+     ]
+    ],
+    [
+     "Tu demandes d'apporter ou de faire quelque chose",
+     "សុំឲ្យយក ឬធ្វើអ្វីមួយ",
+     [
+      "យក",
+      "ជួយ",
+      "ទិញ"
+     ]
+    ],
+    [
+     "Tu demandes une réponse",
+     "សុំចម្លើយ",
+     [
+      "ប្រាប់",
+      "ឆ្លើយ",
+      "តេ",
+      "?"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "លិខិតអញ្ជើញ",
+    "prompt": "អ្នករៀបចំអាហារពេលល្ងាចសប្ដាហ៍ក្រោយ។ សរសេរលិខិតអញ្ជើញ ប្រហែល ៤០ ពាក្យ។"
+   },
+   "model": "សួស្តីបងទាំងអស់គ្នា! ថ្ងៃសុក្រក្រោយ ម៉ោងប្រាំពីរយប់ ខ្ញុំគ្រោងធ្វើជប់លៀងតូចមួយនៅផ្ទះ ព្រោះខ្ញុំបានការងារថ្មី។ មានត្រីអាំង សម្លរ និងបង្អែម។ បើអ្នកណាចេះលេងហ្គីតា សូមយកមកផង! ប្រាប់ខ្ញុំមុនថ្ងៃពុធថាមកឬអត់។ ជល់កែវ!"
+  },
+  "km": {
+   "title": "គម្រោង និងអាហារ"
+  }
+ },
+ {
+  "id": "p4",
+  "n": 4,
+  "after": "a2-08",
+  "units": [
+   "a2-07",
+   "a2-08"
+  ],
+  "title": "Santé et informations",
+  "co": {
+   "title": "Chronique santé à la radio",
+   "v": "f",
+   "say": "ព័ត៌មានសុខភាព។ សប្ដាហ៍នេះ មនុស្សច្រើនឈឺដោយសារមូស។ រោគសញ្ញាគឺក្ដៅខ្លួន ឈឺឆ្អឹង និងស្បែកក្រហម។ គ្រូពេទ្យប្រាប់ថា មិនចាំបាច់ភ័យទេ តែត្រូវតែផឹកទឹកច្រើន ហើយសម្រាក។ គេថាទឹកក្រូចឆ្មារអាចព្យាបាលជំងឺនេះ៖ នេះមិនពិតទេ! បើក្ដៅខ្លួនលើសបីថ្ងៃ សូមទៅមន្ទីរពេទ្យភ្លាម។",
+   "qs": [
+    {
+     "q": "Comment attrape-t-on cette maladie ?",
+     "opts": [
+      "par des insectes",
+      "par l'eau sale",
+      "par le contact des malades"
+     ],
+     "a": "par des insectes",
+     "pts": 2,
+     "km": {
+      "q": "កើតជំងឺនេះតាមអ្វី?",
+      "opts": [
+       "សត្វល្អិត",
+       "ទឹកកខ្វក់",
+       "ប៉ះអ្នកជំងឺ"
+      ],
+      "a": "សត្វល្អិត"
+     }
+    },
+    {
+     "q": "Quelle rumeur la journaliste dément-elle ?",
+     "opts": [
+      "le citron guérirait",
+      "le repos serait inutile",
+      "l'hôpital serait fermé"
+     ],
+     "a": "le citron guérirait",
+     "pts": 2,
+     "km": {
+      "q": "អ្នកកាសែតថាពាក្យចចាមអារ៉ាមណាមិនពិត?",
+      "opts": [
+       "ក្រូចឆ្មារធ្វើឲ្យជា",
+       "មិនបាច់សម្រាក",
+       "មន្ទីរពេទ្យបិទ"
+      ],
+      "a": "ក្រូចឆ្មារធ្វើឲ្យជា"
+     }
+    },
+    {
+     "q": "Quand faut-il aller à l'hôpital ?",
+     "opts": [
+      "si la fièvre dure plus de trois jours",
+      "dès les premières rougeurs",
+      "si l'on a très soif"
+     ],
+     "a": "si la fièvre dure plus de trois jours",
+     "pts": 2,
+     "km": {
+      "q": "ពេលណាត្រូវទៅមន្ទីរពេទ្យ?",
+      "opts": [
+       "ក្ដៅខ្លួនយូរជាងបីថ្ងៃ",
+       "ស្បែកក្រហមភ្លាម",
+       "ស្រេកទឹក"
+      ],
+      "a": "ក្ដៅខ្លួនយូរជាងបីថ្ងៃ"
+     }
+    }
+   ],
+   "km": {
+    "title": "ព័ត៌មានសុខភាព"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "note",
+    "label": "Brève de journal",
+    "title": "ចោរដែលហត់ពេក",
+    "lines": [
+     "យប់ថ្ងៃអង្គារ ចោរម្នាក់ចូលលួចក្នុងផ្ទះមួយនៅកំពត។",
+     "គាត់ផឹកទឹកក្រូចក្នុងទូទឹកកក អង្គុយលើសាឡុង… ហើយដេកលក់!",
+     "ម្ចាស់ផ្ទះភ្ញាក់ម៉ោងប្រាំព្រឹក ហើយថតវីដេអូមុនហៅប៉ូលិស។",
+     "ចោរត្រូវគេចាប់ ខណៈដែលគាត់នៅតែស្រមុក។",
+     "គាត់ប្រាប់ថាគាត់ធ្វើការពីរកន្លែង ហើយមិនដែលមានពេលសម្រាក។"
+    ],
+    "km": {
+     "label": "ព័ត៌មានខ្លី"
+    }
+   },
+   "qs": [
+    {
+     "q": "Pourquoi le voleur a-t-il été arrêté ?",
+     "opts": [
+      "il s'est endormi sur place",
+      "il a laissé son téléphone",
+      "un voisin l'a reconnu"
+     ],
+     "a": "il s'est endormi sur place",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីគេចាប់ចោរបាន?",
+      "opts": [
+       "គាត់ដេកលក់ក្នុងផ្ទះ",
+       "ភ្លេចទូរសព្ទ",
+       "អ្នកជិតខាងស្គាល់"
+      ],
+      "a": "គាត់ដេកលក់ក្នុងផ្ទះ"
+     }
+    },
+    {
+     "q": "Qu'a fait le propriétaire en premier ?",
+     "opts": [
+      "il a filmé",
+      "il a crié",
+      "il a appelé la police"
+     ],
+     "a": "il a filmé",
+     "pts": 2,
+     "km": {
+      "q": "ម្ចាស់ផ្ទះធ្វើអីមុនគេ?",
+      "opts": [
+       "ថតទុក",
+       "ស្រែក",
+       "ហៅប៉ូលិស"
+      ],
+      "a": "ថតទុក"
+     }
+    },
+    {
+     "q": "Quelle excuse le voleur donne-t-il ?",
+     "opts": [
+      "il est épuisé par son travail",
+      "il avait faim",
+      "il s'est trompé de maison"
+     ],
+     "a": "il est épuisé par son travail",
+     "pts": 2,
+     "km": {
+      "q": "ចោរដោះសារថាម៉េច?",
+      "opts": [
+       "ធ្វើការច្រើន ហត់",
+       "ឃ្លាន",
+       "ច្រឡំផ្ទះ"
+      ],
+      "a": "ធ្វើការច្រើន ហត់"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Rester en forme",
+   "prompt": "Un ami est souvent fatigué. Donne-lui des conseils de santé, en 40 mots environ.",
+   "points": [
+    [
+     "Tu parles de son problème",
+     "បញ្ហារបស់គាត់",
+     [
+      "ហត់",
+      "ឈឺ",
+      "ស្ត្រេស",
+      "គេង"
+     ]
+    ],
+    [
+     "Tu donnes un conseil fort",
+     "ដំបូន្មានសំខាន់",
+     [
+      "ត្រូវតែ",
+      "ត្រូវ",
+      "គួរ"
+     ]
+    ],
+    [
+     "Tu dis ce qui n'est pas nécessaire ou à éviter",
+     "អ្វីមិនចាំបាច់ ឬកុំធ្វើ",
+     [
+      "មិនចាំបាច់",
+      "កុំ",
+      "ឈប់",
+      "ផ្ដាច់"
+     ]
+    ],
+    [
+     "Tu expliques l'effet",
+     "លទ្ធផល",
+     [
+      "ធ្វើឲ្យ",
+      "នឹង",
+      "ដើម្បី",
+      "ព្រោះ"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "សុខភាពល្អ",
+    "prompt": "មិត្តម្នាក់ហត់ញឹកញាប់។ ឲ្យដំបូន្មានគាត់ ប្រហែល ៤០ ពាក្យ។"
+   },
+   "model": "សួស្តីបង! ខ្ញុំឮថាបងហត់រាល់ថ្ងៃ។ បងត្រូវតែគេងមុនម៉ោងដប់ ហើយឈប់មើលទូរសព្ទលើគ្រែ ព្រោះវាធ្វើឲ្យគេងមិនលក់។ មិនចាំបាច់លេបថ្នាំទេ! បងគួរញ៉ាំបន្លែស្រស់ និងដើរកន្លះម៉ោងរាល់ព្រឹក។ ក្នុងមួយខែ បងនឹងមានកម្លាំងវិញ។ ថែទាំខ្លួនផង!"
+  },
+  "km": {
+   "title": "សុខភាព និងព័ត៌មាន"
+  }
+ },
+ {
+  "id": "p5",
+  "n": 5,
+  "after": "a2-10",
+  "units": [
+   "a2-09",
+   "a2-10"
+  ],
+  "title": "Partir, mais bien",
+  "co": {
+   "title": "Au bureau de tourisme",
+   "lines": [
+    {
+     "who": "L'employée",
+     "v": "f",
+     "km": "សួស្តី! បងចង់ទៅកោះណា?"
+    },
+    {
+     "who": "Le touriste",
+     "v": "m",
+     "km": "កោះដែលស្ងាត់។ ខ្ញុំមិនចូលចិត្តកន្លែងដែលមានសំរាមប្លាស្ទិកទេ។"
+    },
+    {
+     "who": "L'employée",
+     "v": "f",
+     "km": "អញ្ចឹង កោះតាគៀវ។ នៅទីនោះ ហាមយកដបប្លាស្ទិក ហើយគេប្រើភ្លើងព្រះអាទិត្យ។"
+    },
+    {
+     "who": "Le touriste",
+     "v": "m",
+     "km": "ល្អណាស់! ត្រូវកក់ទុកទេ?"
+    },
+    {
+     "who": "L'employée",
+     "v": "f",
+     "km": "ត្រូវ ព្រោះមានតែបន្ទប់ដប់ប៉ុណ្ណោះ។ ប្រសិនបើមានព្យុះ ទូកមិនចេញទេ ហើយយើងសងលុយវិញ។"
+    },
+    {
+     "who": "Le touriste",
+     "v": "m",
+     "km": "ខ្ញុំសង្ឃឹមថាមេឃស្អាត!"
+    }
+   ],
+   "qs": [
+    {
+     "q": "Que veut éviter le touriste ?",
+     "opts": [
+      "les lieux pollués",
+      "les longs trajets",
+      "les grands hôtels chers"
+     ],
+     "a": "les lieux pollués",
+     "pts": 2,
+     "km": {
+      "q": "ភ្ញៀវមិនចង់ឃើញអី?",
+      "opts": [
+       "កន្លែងកខ្វក់",
+       "ផ្លូវឆ្ងាយ",
+       "សណ្ឋាគារថ្លៃ"
+      ],
+      "a": "កន្លែងកខ្វក់"
+     }
+    },
+    {
+     "q": "Pourquoi faut-il réserver ?",
+     "opts": [
+      "il y a peu de chambres",
+      "c'est moins cher",
+      "le bateau est privé"
+     ],
+     "a": "il y a peu de chambres",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីត្រូវកក់ទុក?",
+      "opts": [
+       "បន្ទប់តិច",
+       "ថោកជាង",
+       "ទូកឯកជន"
+      ],
+      "a": "បន្ទប់តិច"
+     }
+    },
+    {
+     "q": "Que se passe-t-il en cas de tempête ?",
+     "opts": [
+      "le voyage est remboursé",
+      "on part en avion",
+      "on attend sur l'île"
+     ],
+     "a": "le voyage est remboursé",
+     "pts": 2,
+     "km": {
+      "q": "បើមានព្យុះ ធ្វើម៉េច?",
+      "opts": [
+       "បានលុយវិញ",
+       "ជិះយន្តហោះ",
+       "ចាំនៅលើកោះ"
+      ],
+      "a": "បានលុយវិញ"
+     }
+    }
+   ],
+   "km": {
+    "title": "ការិយាល័យទេសចរណ៍"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "affiche",
+    "label": "Marché d'occasion",
+    "title": "ផ្សារជជុះ ចុងសប្ដាហ៍នេះ",
+    "lines": [
+     "កុំបោះចោល! លក់ ដូរ ឬឲ្យគេ។",
+     "អ្នកលក់៖ ចុះឈ្មោះមុនថ្ងៃសុក្រ តុមួយតម្លៃពីរដុល្លារ។",
+     "អ្នកទិញ៖ គ្មានវិក្កយបត្រ គ្មានការធានា សូមពិនិត្យគុណភាពមុនបង់លុយ។",
+     "ដោយសារកន្លែងចតឡានតិច សូមជិះកង់ ឬតុកតុកមក។",
+     "របស់ដែលនៅសល់ពេលល្ងាច យើងយកទៅឲ្យកុមារកំព្រា។"
+    ],
+    "km": {
+     "label": "ផ្សាររបស់ចាស់"
+    }
+   },
+   "qs": [
+    {
+     "q": "Que doit faire un vendeur avant vendredi ?",
+     "opts": [
+      "s'inscrire",
+      "payer une garantie",
+      "apporter ses objets"
+     ],
+     "a": "s'inscrire",
+     "pts": 2,
+     "km": {
+      "q": "មុនថ្ងៃសុក្រ អ្នកលក់ត្រូវធ្វើអី?",
+      "opts": [
+       "ចុះឈ្មោះ",
+       "បង់ថ្លៃធានា",
+       "យករបស់មក"
+      ],
+      "a": "ចុះឈ្មោះ"
+     }
+    },
+    {
+     "q": "Pourquoi l'acheteur doit-il être attentif ?",
+     "opts": [
+      "on ne reprend pas les objets",
+      "les prix changent",
+      "il y a des voleurs"
+     ],
+     "a": "on ne reprend pas les objets",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីអ្នកទិញត្រូវប្រយ័ត្ន?",
+      "opts": [
+       "ដូរវិញមិនបាន",
+       "តម្លៃប្ដូរ",
+       "មានចោរ"
+      ],
+      "a": "ដូរវិញមិនបាន"
+     }
+    },
+    {
+     "q": "Que deviennent les objets invendus ?",
+     "opts": [
+      "on les donne",
+      "on les recycle",
+      "on les brûle"
+     ],
+     "a": "on les donne",
+     "pts": 2,
+     "km": {
+      "q": "របស់លក់មិនអស់ទៅណា?",
+      "opts": [
+       "ឲ្យគេ",
+       "កែច្នៃ",
+       "ដុត"
+      ],
+      "a": "ឲ្យគេ"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Et si on partait ?",
+   "prompt": "Propose un voyage à un ami et explique comment voyager sans polluer, en 40 mots environ.",
+   "points": [
+    [
+     "Tu proposes un lieu et une date",
+     "កន្លែង និងថ្ងៃ",
+     [
+      "ទៅ",
+      "ថ្ងៃ",
+      "ខែ",
+      "សប្ដាហ៍"
+     ]
+    ],
+    [
+     "Tu fais une hypothèse",
+     "បើ…",
+     [
+      "បើ",
+      "ប្រសិនបើ"
+     ]
+    ],
+    [
+     "Tu donnes une idée pour ne pas polluer",
+     "គំនិតមួយការពារបរិស្ថាន",
+     [
+      "ប្លាស្ទិក",
+      "សំរាម",
+      "កង់",
+      "បរិស្ថាន",
+      "ដប",
+      "ប្រើឡើងវិញ"
+     ]
+    ],
+    [
+     "Tu dis ton souhait",
+     "បំណងរបស់អ្នក",
+     [
+      "សង្ឃឹម",
+      "ចង់",
+      "ស្រមៃ"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "ទៅលេងទេ?",
+    "prompt": "ស្នើដំណើរមួយទៅមិត្ត ហើយប្រាប់វិធីធ្វើដំណើរដោយមិនបំពុល ប្រហែល ៤០ ពាក្យ។"
+   },
+   "model": "បង! ខែក្រោយ យើងទៅដើរព្រៃនៅមណ្ឌលគិរីទេ? បើបងយល់ព្រម ខ្ញុំនឹងកក់ទុកផ្ទះសំណាក់តូចមួយ។ យើងជិះរថយន្តក្រុង ហើយយកដបទឹកផ្ទាល់ខ្លួន ដើម្បីកុំឲ្យប្រើប្លាស្ទិក។ យើងយកសំរាមត្រឡប់មកវិញទាំងអស់។ ខ្ញុំសង្ឃឹមថាបងទំនេរ!"
+  },
+  "km": {
+   "title": "ទៅលេងដោយគិតគូរ"
+  }
+ },
+ {
+  "id": "p6",
+  "n": 6,
+  "after": "a2-12",
+  "units": [
+   "a2-11",
+   "a2-12"
+  ],
+  "title": "Parcours et grand air",
+  "co": {
+   "title": "Portrait d'une garde forestière",
+   "lines": [
+    {
+     "who": "Le journaliste",
+     "v": "m",
+     "km": "ហេតុអីបងក្លាយជាអ្នកយាមព្រៃ?"
+    },
+    {
+     "who": "La garde",
+     "v": "f",
+     "km": "ខ្ញុំរៀនច្បាប់បានពីរឆ្នាំ រួចខ្ញុំបោះបង់។ ខ្ញុំមិនចង់នៅក្នុងការិយាល័យទេ។"
+    },
+    {
+     "who": "Le journaliste",
+     "v": "m",
+     "km": "ឪពុកម្ដាយបងគិតម៉េច?"
+    },
+    {
+     "who": "La garde",
+     "v": "f",
+     "km": "ដំបូង គាត់ខកចិត្ត។ ឥឡូវ គាត់មានមោទនភាពណាស់!"
+    },
+    {
+     "who": "Le journaliste",
+     "v": "m",
+     "km": "ការងារពិបាកទេ?"
+    },
+    {
+     "who": "La garde",
+     "v": "f",
+     "km": "ពិបាក! ខ្ញុំយកអន្ទាក់ចេញរាប់រយក្នុងមួយខែ។ ប៉ុន្តែឆ្នាំនេះ ចំនួនដំរីកើនឡើង ដូច្នេះខ្ញុំសប្បាយចិត្ត។"
+    }
+   ],
+   "qs": [
+    {
+     "q": "Pourquoi a-t-elle abandonné ses études ?",
+     "opts": [
+      "elle ne voulait pas travailler dans un bureau",
+      "elle a échoué à l'examen",
+      "ses parents n'avaient plus d'argent"
+     ],
+     "a": "elle ne voulait pas travailler dans un bureau",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីគាត់ឈប់រៀន?",
+      "opts": [
+       "មិនចង់ធ្វើការក្នុងបន្ទប់",
+       "ធ្លាក់ប្រឡង",
+       "អស់លុយ"
+      ],
+      "a": "មិនចង់ធ្វើការក្នុងបន្ទប់"
+     }
+    },
+    {
+     "q": "Que pensent ses parents aujourd'hui ?",
+     "opts": [
+      "ils sont fiers d'elle",
+      "ils sont toujours déçus",
+      "ils veulent qu'elle change"
+     ],
+     "a": "ils sont fiers d'elle",
+     "pts": 2,
+     "km": {
+      "q": "ឥឡូវ ឪពុកម្ដាយគិតម៉េច?",
+      "opts": [
+       "មោទនភាព",
+       "នៅតែខកចិត្ត",
+       "ចង់ឲ្យប្ដូរ"
+      ],
+      "a": "មោទនភាព"
+     }
+    },
+    {
+     "q": "Quelle bonne nouvelle donne-t-elle ?",
+     "opts": [
+      "les éléphants sont plus nombreux",
+      "il n'y a plus de pièges",
+      "le parc s'agrandit"
+     ],
+     "a": "les éléphants sont plus nombreux",
+     "pts": 2,
+     "km": {
+      "q": "មានដំណឹងល្អអី?",
+      "opts": [
+       "ដំរីច្រើនជាងមុន",
+       "គ្មានអន្ទាក់ទៀត",
+       "ឧទ្យានធំជាងមុន"
+      ],
+      "a": "ដំរីច្រើនជាងមុន"
+     }
+    }
+   ],
+   "km": {
+    "title": "អ្នកយាមព្រៃ"
+   }
+  },
+  "ce": {
+   "doc": {
+    "kind": "panneau",
+    "label": "Annonce d'un stage",
+    "title": "រកអ្នកស្ម័គ្រចិត្ត",
+    "lines": [
+     "អ្នកចូលចិត្តសមុទ្រ? មកជួយការពារអណ្ដើក!",
+     "រយៈពេល៖ ពីរសប្ដាហ៍ ក្នុងខែកុម្ភៈ។",
+     "មិនចាំបាច់មានបទពិសោធន៍ទេ តែត្រូវចេះហែលទឹក។",
+     "យើងផ្ដល់កន្លែងស្នាក់នៅ និងអាហារ។ គ្មានប្រាក់ខែទេ។",
+     "ពេលយប់ យើងដើររកសម្បុកអណ្ដើក៖ ត្រូវស្ងាត់ ហើយហាមប្រើពិលពណ៌ស។",
+     "ចុងវគ្គ អ្នកទទួលបានវិញ្ញាបនបត្រ។"
+    ],
+    "km": {
+     "label": "ប្រកាសវគ្គ"
+    }
+   },
+   "qs": [
+    {
+     "q": "Quelle compétence est obligatoire ?",
+     "opts": [
+      "savoir nager",
+      "parler anglais",
+      "avoir de l'expérience"
+     ],
+     "a": "savoir nager",
+     "pts": 2,
+     "km": {
+      "q": "ត្រូវចេះអី?",
+      "opts": [
+       "ហែលទឹក",
+       "អង់គ្លេស",
+       "មានបទពិសោធន៍"
+      ],
+      "a": "ហែលទឹក"
+     }
+    },
+    {
+     "q": "Qu'est-ce qui n'est pas fourni ?",
+     "opts": [
+      "un salaire",
+      "un logement",
+      "des repas"
+     ],
+     "a": "un salaire",
+     "pts": 2,
+     "km": {
+      "q": "គេមិនឲ្យអី?",
+      "opts": [
+       "ប្រាក់ខែ",
+       "កន្លែងគេង",
+       "អាហារ"
+      ],
+      "a": "ប្រាក់ខែ"
+     }
+    },
+    {
+     "q": "Pourquoi faut-il être discret la nuit ?",
+     "opts": [
+      "pour ne pas déranger les tortues",
+      "pour ne pas réveiller le village",
+      "pour surprendre les voleurs"
+     ],
+     "a": "pour ne pas déranger les tortues",
+     "pts": 2,
+     "km": {
+      "q": "ហេតុអីពេលយប់ត្រូវស្ងាត់?",
+      "opts": [
+       "កុំឲ្យរំខានសត្វ",
+       "កុំឲ្យភូមិភ្ញាក់",
+       "ចាប់ចោរ"
+      ],
+      "a": "កុំឲ្យរំខានសត្វ"
+     }
+    }
+   ]
+  },
+  "msg": {
+   "t": "msg",
+   "pts": 9,
+   "target": 40,
+   "title": "Mon parcours",
+   "prompt": "Présente ton parcours en 40 mots environ : études, travail, et un échec ou une fierté.",
+   "points": [
+    [
+     "Tu parles de tes études ou de ta formation",
+     "ការសិក្សា",
+     [
+      "រៀន",
+      "សាលា",
+      "សាកលវិទ្យាល័យ",
+      "បរិញ្ញា",
+      "វគ្គ"
+     ]
+    ],
+    [
+     "Tu parles de ton travail",
+     "ការងារ",
+     [
+      "ធ្វើការ",
+      "ការងារ",
+      "អាជីព",
+      "ក្លាយជា",
+      "បុគ្គលិក"
+     ]
+    ],
+    [
+     "Tu racontes un échec ou une fierté",
+     "បរាជ័យ ឬមោទនភាព",
+     [
+      "បរាជ័យ",
+      "មោទនភាព",
+      "ធ្លាក់",
+      "ជោគជ័យ",
+      "បោះបង់",
+      "ព្យាយាម"
+     ]
+    ],
+    [
+     "Tu situes dans le temps",
+     "ពេលវេលា",
+     [
+      "កាល",
+      "ពេល",
+      "ក្រោយមក",
+      "ឆ្នាំ",
+      "ឥឡូវ"
+     ]
+    ]
+   ],
+   "km": {
+    "title": "ផ្លូវជីវិតខ្ញុំ",
+    "prompt": "ណែនាំផ្លូវជីវិតរបស់អ្នក ប្រហែល ៤០ ពាក្យ៖ ការរៀន ការងារ និងបរាជ័យ ឬមោទនភាពមួយ។"
+   },
+   "model": "ខ្ញុំរៀនភាសានៅសាកលវិទ្យាល័យបួនឆ្នាំ។ ឆ្នាំទីមួយ ខ្ញុំធ្លាក់ប្រឡង ប៉ុន្តែខ្ញុំមិនបោះបង់ទេ។ ក្រោយមក ខ្ញុំក្លាយជាគ្រូបង្រៀននៅកម្ពុជា។ ឥឡូវ ខ្ញុំទទួលខុសត្រូវលើការប្រឡង។ ខ្ញុំមានមោទនភាព ពេលសិស្សខ្ញុំទទួលសញ្ញាបត្រ ព្រោះពួកគេខិតខំណាស់។"
+  },
+  "km": {
+   "title": "ផ្លូវជីវិត និងធម្មជាតិ"
+  }
+ }
+]
+}

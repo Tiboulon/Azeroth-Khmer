@@ -6896,5 +6896,34 @@
    "sta": 36,
    "spi": 20
   }
+ },
+ "opus_cook": {
+  "name": "Cuillère d'or du Grand œuvre",
+  "slot": "bijou",
+  "q": 5,
+  "stats": {
+   "main": 34,
+   "sta": 44,
+   "spi": 14
+  }
+ },
+ "opus_fish": {
+  "name": "Canne aux sept nœuds",
+  "slot": "distance",
+  "q": 5,
+  "stats": {
+   "main": 38,
+   "sta": 36
+  }
+ },
+ "opus_aid": {
+  "name": "Trousse de l'Aube d'argent",
+  "slot": "cou",
+  "q": 5,
+  "stats": {
+   "main": 32,
+   "sta": 42,
+   "spi": 20
+  }
  }
 }
