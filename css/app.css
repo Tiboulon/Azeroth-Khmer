@@ -1057,3 +1057,5 @@ details.atouts{margin:8px 0;padding:0 12px;border:1px solid #ffffff1f;border-rad
 .opt{border-radius:14px;background:linear-gradient(180deg,#33291d,#241b12);box-shadow:0 2px 0 #0006}.opt:active{transform:translateY(1px)}.opt.ok{background:linear-gradient(180deg,#1f5a2c,#143a1c)}.opt.ko{background:linear-gradient(180deg,#6a2019,#431410)}
 @media (prefers-reduced-motion:reduce){.bigstars i.on{animation:none}.rgain .bar i{transition:none}}
 @media (max-width:380px){.u3t b{font-size:.73rem}.u3t{left:7px;right:4px}.u3s em{padding:2px 6px}.mqt b{font-size:.76rem}}
+.poster.lone{background:#0b0806}.poster.jp .bgart{height:68%}.poster.up .bgart{height:80%}
+.jp .pshade{background:linear-gradient(#0b080640,#0b080600 20%,#0b080600 36%,#0b0806b8 56%,#0b0806 68%)}.up .pshade{background:linear-gradient(#0b080600 36%,#0b0806a8 62%,#0b0806 80%)}

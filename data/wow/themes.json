@@ -3,6 +3,8 @@
  "dungeons": {
   "mara1": {"c": "#9b7bd8", "bg": "#2a1a40", "fx": "mist"},
   "st1": {"c": "#5fd08a", "bg": "#0f3a2a", "fx": "bubbles"},
+  "mara2": {"c": "#5fc8d8", "bg": "#123a48", "fx": "bubbles"},
+  "st2": {"c": "#8fe05a", "bg": "#1c4420", "fx": "mist"},
   "rfc": {"c": "#ff6a2a", "bg": "#6a1d08", "fx": "embers"},
   "stockade": {"c": "#aab4c0", "bg": "#2c3440", "fx": "bars"},
   "wc": {"c": "#5fd08a", "bg": "#0f4a2a", "fx": "mist"},
@@ -19,6 +21,7 @@
  },
  "elites": {
   "a2-01": {"A": {"c": "#5fd08a", "bg": "#0f4a2a", "fx": "mist"}, "H": {"c": "#e0a94a", "bg": "#3a2410", "fx": "dust"}},
+  "a2-02": {"A": {"c": "#6fc8b8", "bg": "#123c3a", "fx": "bubbles"}, "H": {"c": "#d8b07a", "bg": "#3a2c1c", "fx": "dust"}},
   "a1-00": {"A": {"c": "#8fb8e8", "bg": "#1e3456", "fx": "dust"}, "H": {"c": "#e8a050", "bg": "#4a2a10", "fx": "dust"}},
   "a1-01": {"A": {"c": "#a8c85a", "bg": "#2a4012", "fx": "leaves"}, "H": {"c": "#8ee04a", "bg": "#1e3a10", "fx": "fel"}},
   "a1-02": {"A": {"c": "#d8904a", "bg": "#4a2a10", "fx": "dust"}, "H": {"c": "#b9d14a", "bg": "#3e4210", "fx": "thorns"}},

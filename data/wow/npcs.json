@@ -1,540 +1,113 @@
 {
- "_doc": "PNJ des dialogues : race (human, dwarf, nightelf, gnome, orc, troll, undead, tauren, goblin, quillboar) et sexe (m/f). Le portrait et la voix du dialogue en découlent. Un nom absent prend la race par défaut de la faction (humain / orc) et le sexe de la voix.",
+ "_doc": "PNJ des dialogues : race (human, dwarf, nightelf, gnome, orc, troll, undead, tauren, goblin, quillboar, demon) et sexe (m/f). Le portrait et la voix du dialogue en découlent. Un nom absent prend la race par défaut de la faction (humain / orc) et le sexe de la voix. look (facultatif) : apparence d'un personnage connu (hair, skin, cloth, st, acc) ; voir js/portraits.js.",
  "npcs": {
-  "Garde de Hurlevent": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Baros Alexston": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Chauffeur de tuk-tuk gobelin": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Maître des griffons Dungar": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Prince Anduin Wrynn": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Banquière Olivia": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Adjoint Willem": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Marchande Kira": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Capitaine du guet Kurtz": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Érudit Ramsey": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Vétéran Bramwell": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Salma Saldean": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Verna Furlbrow": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Gryan Stoutmantle": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Aubergiste Heather": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Fermier Saldean": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Marchande de Kharanos": {
-   "race": "dwarf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Maître bricoleur Overspark": {
-   "race": "gnome",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Ozzie Togglevolt": {
-   "race": "gnome",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Brann Barbe-de-bronze": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Montagnard Thorgas": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Sergente Hilda Rochefer": {
-   "race": "dwarf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Vieux Tobias, ancien soldat": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Aubergiste Helbrek": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Fitzsimmons": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "James Halloran": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Harlo Barnaby": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Shellei Brondir": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Commandante Althea Ébonlocke": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Madame Eva": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Sven Yorgen": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Lord Ello Ebonlocke": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Abercrombie": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Fizzle": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Pozzik": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Kravel": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Hemet Nesingwary Jr.": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Pilote gnome": {
-   "race": "gnome",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Sentinelle Thenysil": {
-   "race": "nightelf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Tyrande Murmevent": {
-   "race": "nightelf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Raene": {
-   "race": "nightelf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Shindrell": {
-   "race": "nightelf",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Faldreas": {
-   "race": "nightelf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Historien Karnik": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Bixi Wobblebonk": {
-   "race": "gnome",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Contremaître de la Grande Forge": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Secrétaire de la Ligue des explorateurs": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Archéologue de la Ligue des explorateurs": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Montagnard Kadrell": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Maybell Maclure": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Dame Elsinor": {
-   "race": "human",
-   "sex": "f",
-   "fac": "A"
-  },
-  "Sergent de Thelsamar": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Barde de Thelsamar": {
-   "race": "dwarf",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Frère Sammuel": {
-   "race": "human",
-   "sex": "m",
-   "fac": "A"
-  },
-  "Grunt Korak": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Thrakka l'éclaireuse": {
-   "race": "orc",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Doras": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Nazgrel": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Banquier gobelin Mezlik": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Gornek": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Marchande Zlagk": {
-   "race": "orc",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Messager de Thrall": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Érudit Ka'jin": {
-   "race": "troll",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Vétéran Grûk": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Zargh": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Tonga Runetotem": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Sergra Darkthorn": {
-   "race": "orc",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Aubergiste Boorand Plainswind": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Helbrim": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Marchand de la Baie": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Scooty": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Nogg": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Capitaine Krazz": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Baron Revilgaz": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Guetteuse Lune-Grise": {
-   "race": "tauren",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Kor'gal, pêcheur de la côte": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Aubergiste Wiley": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Gazlowe": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Bragok": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Mebok Mizzyrix": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Liv Rizzlefix": {
-   "race": "goblin",
-   "sex": "f",
-   "fac": "N"
-  },
-  "Haut exécuteur Hadrec": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Dalar Tissaube": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Prêtre des ombres Allister": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Varimathras": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Apothicaire Renferrel": {
-   "race": "undead",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Maître d'armes Sayoc": {
-   "race": "troll",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Rau": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Hagar": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Kanati": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Brave de Librevent": {
-   "race": "tauren",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Mastok Wrilehiss": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Varok Saurfang": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Kuray'bin": {
-   "race": "troll",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Senani Cœur-de-tonnerre": {
-   "race": "tauren",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Pixel": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Ingénieur en chef Bilgewhizzle": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Krinkle Goodsteel": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Marin Noggenfogger": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Commis du cartel Gentepression": {
-   "race": "goblin",
-   "sex": "m",
-   "fac": "N"
-  },
-  "Tran'rek": {
-   "race": "troll",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Thork": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Magatha Totem-sinistre": {
-   "race": "tauren",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Mangletooth": {
-   "race": "quillboar",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Sergent de la Croisée": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  },
-  "Barde de la Croisée": {
-   "race": "troll",
-   "sex": "f",
-   "fac": "H"
-  },
-  "Chef Kaltunk": {
-   "race": "orc",
-   "sex": "m",
-   "fac": "H"
-  }
+  "Garde de Hurlevent": {"race": "human", "sex": "m", "fac": "A", "look": {"st": 32, "hair": "#5a3a22", "cloth": "#2d55a8", "acc": ["helm"]}},
+  "Baros Alexston": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#9a9a9a", "st": 16, "acc": ["glasses"]}},
+  "Chauffeur de tuk-tuk gobelin": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#86b043", "st": 32, "hair": "#8a3a1e", "acc": ["cap:#3a5a6a"]}},
+  "Maître des griffons Dungar": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#8a4b26", "st": 32, "acc": ["cap"]}},
+  "Prince Anduin Wrynn": {"race": "human", "sex": "m", "fac": "A", "look": {"skin": "#f6d8b8", "hair": "#e8c25a", "st": 1, "cloth": "#2d55a8", "acc": ["crown"]}},
+  "Banquière Olivia": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#c9a24c", "st": 0, "acc": ["glasses"]}},
+  "Adjoint Willem": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 32, "cloth": "#2d55a8"}},
+  "Marchande Kira": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#c9a24c", "st": 0}},
+  "Capitaine du guet Kurtz": {"race": "human", "sex": "m", "fac": "A", "look": {"st": 32, "hair": "#2b1d14", "cloth": "#2d55a8", "acc": ["helm"]}},
+  "Érudit Ramsey": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#9a9a9a", "st": 17, "acc": ["glasses"]}},
+  "Vétéran Bramwell": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#d8d4c8", "st": 16, "acc": ["patch"]}},
+  "Salma Saldean": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#8a4b26", "st": 0}},
+  "Verna Furlbrow": {"race": "human", "sex": "f", "fac": "A"},
+  "Gryan Stoutmantle": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#8a4b26", "st": 17, "cloth": "#b8342a"}},
+  "Aubergiste Heather": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#2b1d14", "st": 1, "cloth": "#e8e0c8"}},
+  "Fermier Saldean": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#9a9a9a", "st": 32, "acc": ["hat:#c8a04a"]}},
+  "Marchande de Kharanos": {"race": "dwarf", "sex": "f", "fac": "A", "look": {"hair": "#2b1d14", "st": 1, "cloth": "#a83a5a"}},
+  "Maître bricoleur Overspark": {"race": "gnome", "sex": "m", "fac": "A", "look": {"hair": "#f4f0e8", "st": 0, "acc": ["goggles"]}},
+  "Ozzie Togglevolt": {"race": "gnome", "sex": "m", "fac": "A", "look": {"hair": "#4fc0e8", "st": 0, "acc": ["hard"]}},
+  "Brann Barbe-de-bronze": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#a8562a", "st": 2, "cloth": "#7a5a3a", "acc": ["hat"]}},
+  "Montagnard Thorgas": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 8, "acc": ["helm:#7a8694"]}},
+  "Sergente Hilda Rochefer": {"race": "dwarf", "sex": "f", "fac": "A", "look": {"hair": "#c97a2a", "st": 1, "acc": ["helm"]}},
+  "Vieux Tobias, ancien soldat": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#e0dcd0", "st": 16}},
+  "Aubergiste Helbrek": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#b0aaa0", "st": 10}},
+  "Fitzsimmons": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#2b1d14", "st": 16, "acc": ["bandana:#2d55a8"]}},
+  "James Halloran": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#c9a24c", "st": 17, "acc": ["pipe"]}},
+  "Harlo Barnaby": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#d8d4c8", "st": 32}},
+  "Shellei Brondir": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#8a4b26", "st": 4, "acc": ["cap"]}},
+  "Commandante Althea Ébonlocke": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#1d1510", "skin": "#f1c9a2", "st": 1, "cloth": "#6a6f78"}},
+  "Madame Eva": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#9a9a9a", "st": 1, "cloth": "#5a2a5a", "acc": ["bandana:#6a3a8a", "earring"]}},
+  "Sven Yorgen": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 16}},
+  "Lord Ello Ebonlocke": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#9a9a9a", "st": 33, "cloth": "#3a3a4a"}},
+  "Abercrombie": {"race": "human", "sex": "m", "fac": "A", "look": {"skin": "#d8c8a8", "hair": "#9a9a9a", "st": 0, "acc": ["hood:#4a4438"]}},
+  "Fizzle": {"race": "gnome", "sex": "m", "fac": "N", "look": {"hair": "#e86a3a", "st": 0, "acc": ["cap:#b8342a", "goggles"]}},
+  "Pozzik": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#7fae5a", "st": 64, "hair": "#e8e4d8", "acc": ["goggles"]}},
+  "Kravel": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#a6c47a", "st": 96, "hair": "#1d1a16", "acc": ["monocle"]}},
+  "Hemet Nesingwary Jr.": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#8a5a2a", "st": 2, "cloth": "#6a5a34", "acc": ["hat:#a8864e"]}},
+  "Pilote gnome": {"race": "gnome", "sex": "m", "fac": "A", "look": {"hair": "#8ad04a", "st": 0, "acc": ["cap", "goggles"]}},
+  "Sentinelle Thenysil": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#5b3f9e", "st": 1, "acc": ["helm:#a8b8d8"]}},
+  "Tyrande Murmevent": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#2f8f9a", "skin": "#b49be0", "st": 0, "cloth": "#f0f0f8", "acc": ["moon"]}},
+  "Raene": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#2f6fa8", "st": 1}},
+  "Shindrell": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#e8eef5", "st": 0, "acc": ["feather:#5fb86a"]}},
+  "Faldreas": {"race": "nightelf", "sex": "m", "fac": "A", "look": {"hair": "#3fb5a8", "st": 0}},
+  "Historien Karnik": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#d8d4cc", "st": 8, "acc": ["glasses"]}},
+  "Bixi Wobblebonk": {"race": "gnome", "sex": "f", "fac": "A"},
+  "Contremaître de la Grande Forge": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#2b1d14", "st": 2, "acc": ["goggles"]}},
+  "Secrétaire de la Ligue des explorateurs": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 9, "acc": ["monocle"]}},
+  "Archéologue de la Ligue des explorateurs": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#c97a2a", "st": 0, "acc": ["hat"]}},
+  "Montagnard Kadrell": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#c97a2a", "st": 8, "acc": ["helm:#7a8694"]}},
+  "Maybell Maclure": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#c9a24c", "st": 1}},
+  "Dame Elsinor": {"race": "human", "sex": "f", "fac": "A", "look": {"hair": "#2b1d14", "st": 4, "cloth": "#5a2a5a"}},
+  "Sergent de Thelsamar": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#9c3a1e", "st": 10, "acc": ["helm"]}},
+  "Barde de Thelsamar": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 2, "acc": ["hat:#3a6a4a"]}},
+  "Frère Sammuel": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#8a4b26", "st": 1, "cloth": "#e8e0c8"}},
+  "Grunt Korak": {"race": "orc", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["helmH"]}},
+  "Thrakka l'éclaireuse": {"race": "orc", "sex": "f", "fac": "H"},
+  "Doras": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#3a2a1a", "st": 2, "acc": ["cap", "goggles"]}},
+  "Nazgrel": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 258}},
+  "Banquier gobelin Mezlik": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#b8cc62", "st": 0, "acc": ["tophat", "monocle"]}},
+  "Gornek": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#3a2a1a", "st": 6}},
+  "Marchande Zlagk": {"race": "orc", "sex": "f", "fac": "H"},
+  "Messager de Thrall": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 0, "acc": ["bandana"]}},
+  "Érudit Ka'jin": {"race": "troll", "sex": "m", "fac": "H", "look": {"hair": "#d8402a", "acc": ["glasses"]}},
+  "Vétéran Grûk": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#9a968c", "st": 260, "acc": ["patch"]}},
+  "Zargh": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 4, "acc": ["bandana:#e8e0d0"]}},
+  "Tonga Runetotem": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#6e4a30", "st": 2, "acc": ["feather:#7fb85a"]}},
+  "Sergra Darkthorn": {"race": "orc", "sex": "f", "fac": "H"},
+  "Aubergiste Boorand Plainswind": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#a87a50", "hair": "#5a3a22", "st": 6}},
+  "Helbrim": {"race": "undead", "sex": "m", "fac": "H", "look": {"hair": "#6a6a6a", "st": 0, "acc": ["goggles"]}},
+  "Marchand de la Baie": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#8aa83a", "st": 64, "hair": "#1d1a16", "acc": ["bandana", "earring"]}},
+  "Scooty": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#9cc44e", "st": 32, "hair": "#b03a5a", "acc": ["goggles"]}},
+  "Nogg": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#6f9a3a", "st": 64, "hair": "#e8e4d8", "acc": ["glasses"]}},
+  "Capitaine Krazz": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#7fae5a", "st": 0, "acc": ["bicorne", "patch"]}},
+  "Baron Revilgaz": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#a6c47a", "st": 128, "hair": "#1d1a16", "cloth": "#8a1f2a", "acc": ["earring", "pipe"]}},
+  "Guetteuse Lune-Grise": {"race": "tauren", "sex": "f", "fac": "H", "look": {"skin": "#6e4a30", "hair": "#e8e0d0", "st": 2, "acc": ["feather:#8fb8d8"]}},
+  "Kor'gal, pêcheur de la côte": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#9a968c", "st": 4, "acc": ["straw"]}},
+  "Aubergiste Wiley": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#7fae5a", "st": 128, "hair": "#5a5a62"}},
+  "Gazlowe": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#9cc44e", "st": 64, "hair": "#1d1a16", "acc": ["hard"]}},
+  "Bragok": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#6f9a3a", "st": 32, "hair": "#d8a83a", "acc": ["cap", "goggles"]}},
+  "Mebok Mizzyrix": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#b8cc62", "st": 32, "hair": "#e8e4d8", "acc": ["patch"]}},
+  "Liv Rizzlefix": {"race": "goblin", "sex": "f", "fac": "N", "look": {"hair": "#b03a5a", "st": 0, "acc": ["earring"]}},
+  "Haut exécuteur Hadrec": {"race": "undead", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["helm:#5a5a6a"]}},
+  "Dalar Tissaube": {"race": "undead", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["hood:#3a4a8a"]}},
+  "Prêtre des ombres Allister": {"race": "undead", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["hood:#5a2a6a"]}},
+  "Varimathras": {"race": "demon", "sex": "m", "fac": "H", "look": {"st": 0, "cloth": "#2a1f34"}},
+  "Apothicaire Renferrel": {"race": "undead", "sex": "m", "fac": "H", "look": {"hair": "#7fae5a", "st": 0, "acc": ["glasses"]}},
+  "Maître d'armes Sayoc": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 6, "acc": ["earring"]}},
+  "Rau": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#4a3a30", "st": 2}},
+  "Hagar": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#8a5a3a", "st": 4, "hair": "#2a1d14"}},
+  "Kanati": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#8f8a84", "hair": "#e8e0d0", "st": 6, "acc": ["feather:#8fb8d8"]}},
+  "Brave de Librevent": {"race": "tauren", "sex": "m", "fac": "H", "look": {"skin": "#a87a50", "st": 2, "acc": ["feather:#c8382a"]}},
+  "Mastok Wrilehiss": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#3a2a1a", "st": 6}},
+  "Varok Saurfang": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#e8e6de", "skin": "#6b8f4a", "st": 258, "cloth": "#4a4a4a"}},
+  "Kuray'bin": {"race": "troll", "sex": "m", "fac": "H"},
+  "Senani Cœur-de-tonnerre": {"race": "tauren", "sex": "f", "fac": "H", "look": {"skin": "#a87a50", "hair": "#2a1d14", "st": 2, "acc": ["feather"]}},
+  "Pixel": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#b8cc62", "st": 96, "hair": "#8a3a1e", "acc": ["hood:#5a4a2a"]}},
+  "Ingénieur en chef Bilgewhizzle": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#8aa83a", "st": 64, "hair": "#8a3a1e", "acc": ["hard", "glasses"]}},
+  "Krinkle Goodsteel": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#6f9a3a", "st": 32, "hair": "#1d1a16", "acc": ["earring"]}},
+  "Marin Noggenfogger": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#a6c47a", "st": 0, "acc": ["tophat:#3a5a3a"]}},
+  "Commis du cartel Gentepression": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#9cc44e", "st": 128, "hair": "#8a3a1e", "acc": ["glasses"]}},
+  "Tran'rek": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#b8cc62", "st": 96, "hair": "#5a5a62", "acc": ["bandana:#d8b070"]}},
+  "Thork": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 4, "acc": ["helmH"]}},
+  "Magatha Totem-sinistre": {"race": "tauren", "sex": "f", "fac": "H", "look": {"skin": "#4a3a30", "hair": "#d8d2c4", "st": 0, "cloth": "#3a2a3a", "acc": ["feather:#c8382a"]}},
+  "Mangletooth": {"race": "quillboar", "sex": "m", "fac": "H"},
+  "Sergent de la Croisée": {"race": "orc", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["helmH"]}},
+  "Barde de la Croisée": {"race": "troll", "sex": "f", "fac": "H", "look": {"hair": "#d8402a", "st": 0, "acc": ["feather"]}},
+  "Chef Kaltunk": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#1d1a16", "st": 2}},
+  "Maréchal McBride": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#5a3a22", "st": 17, "cloth": "#2d55a8"}}
  }
 }

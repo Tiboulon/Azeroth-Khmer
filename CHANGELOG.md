@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.86.0 — Des lieux et des visages fidèles à Azeroth
+*22 décembre 2026*
+
+- Quinze nouveaux paysages : plus une seule image répétée entre deux régions. La Piste des Mirages a son lac de sel et ses bolides, Cabestan son port gobelin, les Tarides leurs girafes (et leurs ronces géantes au sud), Dun Morogh la porte de Forgefer, les Pins-Argentés la crypte du Sépulcre, Silithus ses ruches.
+- Quand deux unités de la partie A2 se passent dans la même région, la seconde la montre de nuit.
+- Donjons : chacun a sa propre entrée (la mine des Mortemines, l'engrenage de Gnomeregan, le temple englouti de Brassenoire, la pyramide de Zul'Farrak…). Le Sanctuaire d'Atal'Hakkar et les Chutes de Maraudon ont enfin leurs couleurs.
+- Élites : la fenêtre avant le combat montre la région où il t'attend.
+- Personnages : races corrigées. Hemet Nesingwary Jr. est un nain, Fizzle un gnome, Dungar un humain, Sayoc un orc, Tran'rek et Bragok des gobelins, et Varimathras un démon.
+- Presque tous les personnages ont maintenant leur allure : Anduin jeune et couronné, Saurfang aux cheveux blancs, Tyrande et son croissant de lune, Brann et son chapeau, les gardes casqués, et des gobelins qu'on ne confond plus.
+
 ## 0.85.1 — Bonne entente avec le Jardin
 *22 décembre 2026*
 
