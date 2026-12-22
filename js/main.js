@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -357,7 +357,12 @@ function nextStep(c) {
   if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'Examen final A1 · la Voile sanglante' };
   if (!c.exam?.a1?.passed && !c.a2?.mode) return null;
   if (!c.a2?.mode) return { kind: 'a2', label: 'Partie A2 · le choix de Medivh' };
-  return unitStep(c, u => !isA1(u)) || null;
+  const s2 = unitStep(c, u => !isA1(u)); if (s2 !== undefined) return s2;
+  const r = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id));
+  if (r) return { kind: 'raid', r, label: `${r.code} · ${r.name}${raidReady(c, r.id) ? '' : ' · quête d\'accès'}` };
+  if (D.exam2 && raidsAll(c) && !c.exam?.a2?.passed) return { kind: 'exam2', label: `Examen final A2 · ${D.exam2.title}` };
+  if (D.exam2 && c.exam?.a2?.passed && !raidDone(c, 'aq40') && D.dungeons.aq40) return { kind: 'cthun', label: 'C\'Thun, l\'œil d\'Ahn\'Qiraj' };
+  return null;
 }
 // prochaine étape parmi les unités choisies ; undefined si elles sont toutes terminées
 function unitStep(c, keep) {
@@ -392,7 +397,8 @@ function unitPips(c, u) {
 const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.id}`] || 0), 0);
 function stepPoster(c, nx) {
   if (!nx) return '';
-  const u = nx.u, art = u ? artOf(c, u) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null;
+  const u = nx.u, art = u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
   return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span><button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button></div>` : ''}
     <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>Continuer</button></div></div>`;
 }
@@ -432,7 +438,7 @@ function mapView(c) {
 // prochaine étape : l'ouvrir directement
 function goNext(c) {
   const nx = nextStep(c); if (!nx) return;
-  if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
+  if (nx.kind === 'raid') raidView(nx.r.id); else if (nx.kind === 'exam2') examView('a2'); else if (nx.kind === 'cthun') cthunView(); else if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
 }
 function wireJourney(c) {
   $('[data-nextstep]')?.addEventListener('click', () => goNext(c));
@@ -443,7 +449,7 @@ wire.map = c => {
   $('[data-script]')?.addEventListener('click', scriptView);
   $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
   $$('[data-review]').forEach(b => b.onclick = () => review());
-  $('[data-exam]')?.addEventListener('click', examView);
+  $('[data-exam]')?.addEventListener('click', () => examView());
   $('[data-a2]')?.addEventListener('click', () => { c.mapPart = 'a2'; saveLocal(); a2View(); });
   wirePartSwitch(c);
   $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
@@ -1055,7 +1061,7 @@ function featureHTML(c, b) {
   return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
 }
 // tous les donjons du parcours du héros (sa faction), même pas encore commencés
-const trophyDungs = c => [...new Set(D.units.map(u => dungeonOf(c, u)).filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
+const trophyDungs = c => [...new Set([...D.units.map(u => dungeonOf(c, u)), ...['mc', 'ony', 'zg', 'bwl', 'aq40'].filter(id => D.dungeons[id]?.bosses.some(b => bossDone(c, id, b)))].filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
 function trophySheet(c, did) {
   const li = (on, k, t, r = '') => `<div class="item ${on ? '' : 'muted'}"><span class="row" style="gap:8px">${icon(k, { frame: false, size: 20, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' })} ${t}</span>${r}</div>`;
   if (did === 'elites') return modal(`<h2>Élites</h2><div class="list small ranks">${D.units.filter(u => c.kills[`${u.id}.elite`]).map(u => li(true, 'elite', esc(fac(c, u.elite.name)), `<span class="muted">${esc(u.code)}</span>`)).join('')}</div>`, [{ t: 'Fermer' }]);
@@ -1465,6 +1471,7 @@ const okNd = () => icon('done', { frame: false, size: 20, color: '#8fe39e' });
 const loreHTML = (t, open) => `<button class="lore ${open ? 'open' : ''}" data-lore>${t}</button>`;
 const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classList.toggle('open'));
 function unitView(id) {
+  if (id.startsWith('r-')) return raidView(id.slice(2));
   themeOff(); setA2Run(false); goPart(partOfUnit(D.unitById[id]));
   const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
@@ -1504,6 +1511,7 @@ function unitView(id) {
 }
 
 function dungeonView(u) {
+  if (u.raid) return raidView(u.raid.id);
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = c.drun?.did === did && c.drun.beat.length ? c.drun : null;
   themeOn(dungTheme(did), did);
@@ -1886,7 +1894,8 @@ const drawFight = (u, pool, n, prefer) => {
   return { items: shuffle(items), reserve: order.slice(n) };
 };
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
-window.__azkBoss = (uid, i) => { const u = D.units.find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
+window.__azkRaid = id => raidView(id);
+window.__azkBoss = (uid, i) => { const u = [...D.units, ...D.raidUnits].find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
 window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
 window.__azkBG = id => bgView(id);
@@ -1923,7 +1932,7 @@ const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 // v0.46 : ×0,88 pour compenser la baisse du critique (même difficulté qu'avant, simulation à l'appui)
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
-const bossTier = (c, u, b) => { const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
+const bossTier = (c, u, b) => { if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
 // Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les PV.
@@ -1952,14 +1961,14 @@ function startBoss(u, b) {
     if (r !== 1) return;
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
-    runSession({ title: b.name, mode: 'combat', a2: !isA1(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', a2: !isA1(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
   goPart('a1');   // la révision mélange toutes les unités : toujours au format A1 (français)
   const c = me();
   const all = [];
-  D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
+  [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
   runSession({ title: 'Révision', mode: 'review', items: (only ? [...shuffle(all.filter(x => x.key.startsWith(only + '.'))), ...shuffle(all.filter(x => !x.key.startsWith(only + '.')))] : shuffle(all)).slice(0, 12), onEnd: res => finishReview(res) });
 }
@@ -2131,7 +2140,7 @@ function runSession(cfg) {
     }
     if (R.flag === 'molten') { ex.classList.add('molten'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🔥 Question en fusion : une erreur coûte ${sc(M.dmg)} PV</div>`); }
     if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${sc(M.bomb.dmg)} PV si tu te trompes</div>`); }
-    if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 Carapace</b><span>Ta bonne réponse rebondira sans la blesser… mais une erreur te coûte quand même.</span></div>`);
+    if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 ${esc(M.name || 'Carapace')}</b><span>Ta bonne réponse rebondira sans blesser le boss… mais une erreur te coûte quand même.</span></div>`);
     const choices = !['d', 't'].includes(it.t);
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
     if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>${M.icon || '🕷️'} ${esc(M.name || 'Venin paralysant')} : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
@@ -2600,7 +2609,7 @@ function runSession(cfg) {
           R.hexTotem--; R.noHit = true; crit = false; setTimeout(() => floatText(R.hexTotem ? '🗿 Le totem encaisse' : '🗿 Totem brisé !'), 120);
         } else if (R.flag === 'shell' || (mid === 'taunt' && R.taunt)) {
           // la carapace (ou le ricanement de Targorr) encaisse le coup
-          R.noHit = true; crit = false; const tw = R.flag === 'shell' ? '🐢 Ça rebondit sur la carapace' : `😤 ${bn} encaisse en ricanant`; R.taunt = false;
+          R.noHit = true; crit = false; const tw = R.flag === 'shell' ? '🐢 Ton coup rebondit' : `😤 ${bn} encaisse en ricanant`; R.taunt = false;
           setTimeout(() => floatText(tw), 120);
         } else if (mid === 'pylons' && R.pyl > 0) {
           R.pyl--; R.noHit = true; crit = false; setTimeout(() => floatText(R.pyl ? '🗿 Un pylône s\'éteint' : '🗿 Tous les pylônes sont éteints !'), 120);
@@ -2822,14 +2831,19 @@ function runSession(cfg) {
 // Quatre épreuves notées sur 25 comme au DELF A1, une par boss (data/exam/a1.json).
 // Une tentative par jour, la meilleure note est gardée. Pas de mort : à chaque 3e erreur dans une épreuve,
 // le boss lance sa capacité (−1 point, et la question suivante devient plus dure).
-const examOf = c => { c.exam = c.exam || {}; return c.exam.a1 = c.exam.a1 || { best: null, bestRooms: null, date: null, tries: 0, passed: false, tiers: [] }; };
+const examOf = (c, id = 'a1') => { c.exam = c.exam || {}; return c.exam[id] = c.exam[id] || { best: null, bestRooms: null, date: null, tries: 0, passed: false, tiers: [] }; };
 const examOpen = c => !!D.exam && D.units.filter(isA1).every(u => unitDone(c, u));
 const half = x => Math.round(x * 2) / 2;
 const fmtPts = x => String(half(x)).replace('.', ',');
 const RAID = { c: '#e05b4b', bg: '#3a1410', fx: 'mist' };
+// l'examen A1 (la Voile sanglante) et l'examen A2 (Ahn'Qiraj) partagent les mêmes règles ; seuls changent les données et le décor
+const EX = id => id === 'a2' ? D.exam2 : D.exam;
+const exTheme = id => id === 'a2' ? dungTheme('aq40') : RAID, exArt = id => id === 'a2' ? gateArt(dungTheme('aq40'), 'aq40') : zoneArt('Baie-du-Butin');
+const exTxt = id => id === 'a2' ? { go: 'Franchir le mur du Scarabée', room: 'Entrer', quit: 'Quitter la cité ?', name: 'Ahn\'Qiraj, la cité aux visages · examen final A2', head: 'Examen final A2 · Ahn\'Qiraj, la cité aux visages', icon: 'temple' }
+  : { go: 'Monter à l\'abordage', room: 'À l\'abordage !', quit: 'Quitter le repaire ?', name: 'La Voile sanglante · examen final A1', head: 'Examen final A1 · Repaire de la Voile sanglante', icon: 'pirateflag' };
 let examForce = false;
 // accès direct pour les tests : window.__azkExam(true) ignore la limite d'une tentative par jour
-window.__azkExam = force => { examForce = !!force; examView(); };
+window.__azkExam = (force, id) => { examForce = !!force; examView(id); };
 // distance d'édition, pour noter une dictée presque juste
 function lev(a, b) {
   const m = [...a], n = [...b]; let p = Array.from({ length: n.length + 1 }, (_, j) => j);
@@ -2838,76 +2852,77 @@ function lev(a, b) {
 }
 // Part des points d'une question : 1 si juste ; une fiche compte case par case, une dictée presque juste rapporte une partie
 function examScore(it, ok, info) {
+  if (it.t === 'msg') return info.score || 0;
   if (ok) return 1;
   if (it.t === 'f') return info.score || 0;
   if (it.t === 'd' && info.typed) { const e = lev(ansKm(info.typed), ansKm(it.say)); return e <= 2 ? 2 / 3 : e <= 5 ? 1 / 3 : 0; }
   if ((it.t === 's' || it.t === 'p') && info.miss === 1) return .5;
   return 0;
 }
-function examSays() {
+function examSays(E = D.exam) {
   const out = new Set();
-  Object.values(D.exam.sujets).forEach(S => { S.co.forEach(d => (d.multi || [d]).forEach(x => out.add(JSON.stringify([x.say, d.v])))); S.pe.forEach(it => it.say && out.add(JSON.stringify([it.say, it.v || 'f']))); });
+  Object.values(E.sujets).forEach(S => { S.co.forEach(d => d.lines ? d.lines.forEach(l => out.add(JSON.stringify([l.km, l.v]))) : (d.multi || [d]).forEach(x => out.add(JSON.stringify([x.say, d.v])))); S.pe.forEach(it => it.say && out.add(JSON.stringify([it.say, it.v || 'f']))); });
   return [...out].map(x => JSON.parse(x));
 }
-const examAudioMissing = () => examSays().filter(([s, v]) => !hasAudio(s, v)).length;
+const examAudioMissing = E => examSays(E).filter(([s, v]) => !hasAudio(s, v)).length;
 // Les questions d'une tentative : sujets A et B en alternance, structures tirées dans la réserve
-function examItems(c, sj) {
-  const E = D.exam, S = E.sujets[sj];
+function examItems(c, sj, E) {
+  const S = E.sujets[sj], kmOn = a2Mode(c) && a2Mode(c) !== 'classic', QN = kmOn ? 'សំណួរ' : 'question', DN = kmOn ? 'ឯកសារ' : 'Document';
   const co = S.co.flatMap(d => d.multi
-    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, noAuto: true, noEcho: true, maxPlays: E.maxPlays || 3, docTitle: `${d.title} · scène ${i + 1}/${d.multi.length}` }))
+    ? d.multi.map((m, i) => ({ t: 'l', say: m.say, v: d.v, q: m.q, opts: m.opts, a: m.a, pts: m.pts, noAuto: true, noEcho: true, maxPlays: E.maxPlays || 3, docTitle: `${d.title} · ${kmOn ? QN : 'scène'} ${i + 1}/${d.multi.length}` }))
     // un document, plusieurs questions : toutes sur une page, lues avant l'écoute (comme la compréhension orale des leçons)
-    : (() => { const lines = [{ who: '', km: d.say, v: d.v }]; return d.qs.map(q => ({ t: 'cv', title: d.title, lines, say: d.say, v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts, noEcho: true, maxPlays: E.maxPlays || 3 })); })());
-  const ce = S.ce.flatMap((d, n) => d.qs.map((q, i) => ({ t: 'r', doc: d.doc, q: q.q, opts: q.opts, a: q.a, pts: q.pts, docTitle: `Document ${n + 1} · ${d.doc.label} · question ${i + 1}/${d.qs.length}` })));
+    : (() => { const lines = d.lines || [{ who: '', km: d.say, v: d.v }]; return d.qs.map(q => ({ t: 'cv', title: d.title, lines, say: d.say || d.lines.map(l => l.km).join(' '), v: d.v, q: q.q, opts: q.opts, a: q.a, pts: q.pts, noEcho: true, maxPlays: E.maxPlays || 3 })); })());
+  const ce = S.ce.flatMap((d, n) => d.qs.map((q, i) => ({ t: 'r', doc: d.doc, q: q.q, opts: q.opts, a: q.a, pts: q.pts, docTitle: `${DN} ${n + 1} · ${d.doc.label} · ${QN} ${i + 1}/${d.qs.length}` })));
   const pe = S.pe.map(it => ({ ...it }));
   const pool = shuffle(E.sl.map(x => ({ ...x })));
   const sl = shuffle(Object.entries(E.slPick).flatMap(([t, n]) => pool.filter(x => x.t === t).slice(0, n))).map(x => ({ ...x, pts: E.slPts }));
   const all = { co, ce, pe, sl };
-  Object.entries(all).forEach(([k, L]) => L.forEach((it, i) => { it.key = `exam.a1.${k}.${i}`; L[i] = heroize(it, c.faction); }));
+  Object.entries(all).forEach(([k, L]) => L.forEach((it, i) => { it.key = `exam.${E.id}.${k}.${i}`; L[i] = heroize(it, c.faction); }));
   return all;
 }
 
-function examView() {
-  goPart('a1');
-  const c = me(), E = D.exam, X = examOf(c);
-  themeOn(RAID); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
-  const ready = X.date !== today() || examForce, miss = examAudioMissing();
-  app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${zoneArt('Baie-du-Butin')}<div class="pshade"></div><button class="pback" data-back>‹ Carte</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody"><h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
+function examView(id = 'a1') {
+  goPart(id);
+  const c = me(), E = EX(id), X = examOf(c, id), T = exTxt(id);
+  themeOn(exTheme(id), id === 'a2' ? 'aq40' : undefined); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
+  const ready = X.date !== today() || examForce, miss = examAudioMissing(E);
+  app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${exArt(id)}<div class="pshade"></div><button class="pback" data-back>‹ ${id === 'a2' ? 'Raids' : 'Carte'}</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody"><h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
     ${loreHTML(esc(E.intro), X.best == null)}
     ${X.best != null ? `<div class="panel cookhead"><div class="row" style="gap:14px">${ringHTML(X.best / 100, fmtPts(X.best), X.passed ? '#5fbf70' : '#ffb35a', 58)}<div class="grow"><b class="ctitle">Meilleure note : ${fmtPts(X.best)} / 100</b><div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}${X.passed ? ' · <span class="ok">Admis</span>' : ''}</div></div></div></div>` : ''}
     <div class="btiles xrooms">${E.rooms.map((r, k) => `<div class="btl" style="--sc:${r.c}">${icon(r.icon, { size: 44, color: r.c, bg: r.bg })}<b>${esc(r.epreuve)}</b><span class="small muted">${esc(r.boss)}</span><em class="xpt">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : '–'} / 25</em></div>`).join('')}</div>
     <h3>Récompenses</h3><div class="steps">${E.tiers.map(t => `<div class="stp ${X.tiers.includes(t.id) ? 'ok' : ''}"><span class="nd">${X.tiers.includes(t.id) ? okNd() : `${t.min}+`}</span><span class="grow"><b>${esc(t.mention)}</b><span class="small muted">${esc(t.reward)}</span></span></div>`).join('')}</div>
     ${miss ? `<p class="small" style="color:#ffb38a">🔇 ${miss} enregistrement${miss > 1 ? 's' : ''} de l'examen ne ${miss > 1 ? 'sont' : 'est'} pas encore généré${miss > 1 ? 's' : ''} : lance tools/gen_audio.py avant de passer l'épreuve.</p>` : ''}
-    <div class="bstick"><button class="btn block pgo" data-go ${ready ? '' : 'disabled'}>${ready ? 'Monter à l\'abordage' : 'Reviens demain pour une nouvelle tentative'}</button></div></div>`;
+    <div class="bstick"><button class="btn block pgo" data-go ${ready ? '' : 'disabled'}>${ready ? T.go : 'Reviens demain pour une nouvelle tentative'}</button></div></div>`;
   wireLore();
   $('[data-xhelp]').onclick = () => modal(`<h2>Règles</h2><ul class="how"><li>Une tentative par jour ; ta meilleure note est gardée.</li><li>Pas de mort, pas de potion, pas de pouvoir de classe : seulement ton khmer.</li><li>À la 3e erreur dans une épreuve, le boss lance sa capacité : −1 point, et la question suivante devient plus dure. Puis de nouveau à la 6e…</li><li>Après chaque réponse, tu vois si elle est juste ; les notes ne tombent qu'à la fin.</li><li>Quitter en cours de route compte comme la tentative du jour.</li><li>Chaque palier de récompense ne se gagne qu'une fois. Comme au DELF, une épreuve sous 5 points sur 25 est éliminatoire.</li></ul>`, [{ t: 'Fermer' }]);
-  $('[data-back]').onclick = () => { themeOff(); tab = 'map'; hub(); scrollTo(0, 0); };
-  $('[data-go]').onclick = () => { examForce = false; runExam(c); };
+  $('[data-back]').onclick = () => { themeOff(); if (id === 'a2') return a2View(); tab = 'map'; hub(); scrollTo(0, 0); };
+  $('[data-go]').onclick = () => { examForce = false; runExam(c, id); };
   scrollTo(0, 0);
 }
 
-async function runExam(c) {
-  goPart('a1'); setA2Run(false); setScene('raidlore');
-  const E = D.exam, X = examOf(c), sj = X.tries % 2 ? 'B' : 'A';
+async function runExam(c, id = 'a1') {
+  goPart(id); setA2Run(false); setScene('raidlore');
+  const E = EX(id), X = examOf(c, id), sj = X.tries % 2 ? 'B' : 'A';
   X.date = today(); X.tries++; saveLocal(); // la tentative compte dès l'entrée
-  const items = examItems(c, sj), rooms = {};
+  const items = examItems(c, sj, E), rooms = {};
   for (const [ri, room] of E.rooms.entries()) {
-    const r = await examRoom(c, room, ri, items[room.id]);
-    if (!r) { document.body.classList.remove('in-run'); saveLocal(); return examView(); }
+    const r = await examRoom(c, E, room, ri, items[room.id]);
+    if (!r) { document.body.classList.remove('in-run'); saveLocal(); return examView(id); }
     rooms[room.id] = r;
   }
   document.body.classList.remove('in-run');
-  examEnd(c, sj, rooms);
+  examEnd(c, E, sj, rooms);
 }
 
-function examRoom(c, room, ri, list) {
-  const E = D.exam, nR = E.rooms.length, A = room.abil;
+function examRoom(c, E, room, ri, list) {
+  const T = exTxt(E.id), nR = E.rooms.length, A = room.abil;
   const fctx = { translit: !!c.opts.translit, fac: v => fac(c, v) };
   const R = { i: 0, pts: 0, errs: 0, lost: 0, timed: false, answered: false, tm: [] };
   const stop = () => { R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   const typing = it => ['t', 'd', 'f'].includes(it.t);
   return new Promise(async done => {
     themeOn(room); listening(false); setScene('raidlore');   // le récit de la salle : musique de raid
-    await modal(`${headArt(zoneArt('Baie-du-Butin'), esc(room.boss), `Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}`, `<span class="mico">${icon(room.icon, { size: 52, color: room.c, bg: room.bg })}</span>`)}<p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: 'À l\'abordage !' }]);
+    await modal(`${headArt(exArt(E.id), esc(room.boss), `Épreuve ${ri + 1} / ${nR} · ${esc(room.place)}`, `<span class="mico">${icon(room.icon, { size: 52, color: room.c, bg: room.bg })}</span>`)}<p>${esc(room.story)}</p><div class="mech"><b>${esc(room.epreuve)}</b> · 25 points · ${list.length} questions<br><span class="small">${esc(room.rule)}</span></div><div class="mech"><b>${esc(A.name)}</b> : ${esc(A.desc)}</div>`, [{ t: T.room }]);
     setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');   // l'épreuve commence : silence
     document.body.classList.add('in-run');
     prefetchAudio(list.map(it => it.say).filter(Boolean));
@@ -2920,13 +2935,14 @@ function examRoom(c, room, ri, list) {
       app.innerHTML = hud(it) + '<div id="ex"></div><div style="height:140px"></div>';
       scrollTo(0, 0);
       $('[data-quit]').onclick = quit;
+      if (it.t === 'msg') return msgItem(c, $('#ex'), it, E.id, (ok, info) => answer(it, ok, info));   // production écrite : pas de chrono
       renderItem($('#ex'), it, { ...fctx, peek: () => list.slice(R.i), done: (ok, info) => answer(it, ok, info) });
       if (!R.timed) return;
       const ex = $('#ex'), sec = secOf(it);
       const fail = info => { if (R.answered) return; $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(it, false, info); };
       if (A.id === 'spray') {
-        ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🌊 ${esc(A.name)} : le document se brouille dans ${sec} s</div>`);
-        R.tm.push(setTimeout(() => { if (R.answered) return; $('#ex')?.classList.add('docfade'); floatText('🌊 Les embruns brouillent le document'); }, sec * 1000));
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag">${A.ico || '🌊'} ${esc(A.name)} : le document se brouille dans ${sec} s</div>`);
+        R.tm.push(setTimeout(() => { if (R.answered) return; $('#ex')?.classList.add('docfade'); floatText(A.hit || '🌊 Les embruns brouillent le document'); }, sec * 1000));
         return;
       }
       // Regard de pierre : la pierre monte sur l'exercice ; chaque lettre tapée ou mot placé la fait reculer
@@ -2941,19 +2957,19 @@ function examRoom(c, room, ri, list) {
         R.tm.push(setInterval(() => { if (R.answered) return; left -= .2; draw(); if (left <= 0) fail({ timeout: true, petrified: true }); }, 200));
         draw(); return;
       }
-      const extra = A.id === 'broadside' ? ', et la fumée cache les réponses' : A.id === 'check' ? ' · ♞ gare au cavalier' : '';
+      const extra = A.id === 'broadside' ? `, et ${A.extra || 'la fumée cache les réponses'}` : A.id === 'check' ? A.extra || ' · ♞ gare au cavalier' : '';
       ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ ${esc(A.name)} : ${sec} secondes pour répondre${extra}</div>`);
       const bar = $('[data-timer]'); bar.style.transition = `width ${sec}s linear`;
       requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '0%'; }));
       R.tm.push(setTimeout(() => fail({ timeout: true }), sec * 1000));
       // Bordée : le navire tangue, la fumée de canon cache les réponses ; trois tapes la chassent
       if (A.id === 'broadside') {
-        sfx('hit'); floatText('💥 Bordée !');
+        sfx('hit'); floatText(A.hit || '💥 Bordée !');
         ex.classList.add('rock'); R.tm.push(setTimeout(() => $('#ex')?.classList.remove('rock'), 2400));
         const box = $('#ex .opts');
         if (box) {
           let taps = 3;
-          box.insertAdjacentHTML('beforeend', '<button class="smokeov" data-smoke>💨 Fumée de canon !<small>Tape 3 fois pour la chasser</small></button>');
+          box.insertAdjacentHTML('beforeend', `<button class="smokeov" data-smoke>${A.cover || '💨 Fumée de canon !'}<small>Tape 3 fois pour la chasser</small></button>`);
           const sb = $('[data-smoke]', box);
           sb.onclick = () => { taps--; sfx('hit'); sb.style.opacity = .4 + taps * .2; if (taps <= 0) sb.remove(); else sb.querySelector('small').textContent = `Encore ${taps} fois`; };
         }
@@ -2966,7 +2982,7 @@ function examRoom(c, room, ri, list) {
         const [a, b] = shuffle([...box.children]).slice(0, 2), ph = document.createElement('span');
         box.replaceChild(ph, a); box.replaceChild(a, b); box.replaceChild(b, ph);
         [a, b].forEach(x => { x.classList.remove('knight'); void x.offsetWidth; x.classList.add('knight'); });
-        sfx('hit'); floatText('♞ Le cavalier saute !');
+        sfx('hit'); floatText(A.hit || '♞ Le cavalier saute !');
       }, 5000));
     };
     const answer = (it, ok, info = {}) => {
@@ -2974,13 +2990,13 @@ function examRoom(c, room, ri, list) {
       const part = examScore(it, ok, info);
       R.pts += it.pts * part;
       let trig = false;
-      if (part < 1) { R.errs++; if (R.errs % 3 === 0) { trig = true; R.lost++; } }
+      if (it.t === 'msg' ? part < .5 : part < 1) { R.errs++; if (R.errs % 3 === 0) { trig = true; R.lost++; } }
       R.timed = trig;
       sfx(ok ? 'ok' : 'ko');
       if (!ok) $('#ex .ex')?.classList.add('shake');
-      const say = sayOf(it);
+      const say = it.t === 'msg' || (it.t === 'cv' && it.lines?.length > 1) ? '' : sayOf(it);
       if (say && ok) speak(say, { voice: it.v || 'f' });
-      const ans = !ok && it.t !== 'f' ? answerText(it) : '';
+      const ans = !ok && it.t !== 'f' && it.t !== 'msg' ? answerText(it) : '';
       const head = ok ? PRAISE[Math.random() * PRAISE.length | 0] : info.petrified ? 'Pétrifié…' : info.timeout ? 'Trop tard…' : part > 0 ? 'Presque !' : 'Raté…';
       const foot = document.createElement('div');
       foot.className = 'foot ' + (ok ? 'good' : 'bad');
@@ -2997,7 +3013,7 @@ function examRoom(c, room, ri, list) {
       done({ pts: Math.max(0, half(R.pts - R.lost)), errs: R.errs, lost: R.lost });
     };
     const quit = async () => {
-      const r = await modal(`<h2>Quitter le repaire ?</h2><p>Ta tentative du jour sera perdue : tu pourras revenir demain.</p>`, [{ t: 'Rester', c: 'ghost' }, { t: 'Quitter' }]);
+      const r = await modal(`<h2>${T.quit}</h2><p>Ta tentative du jour sera perdue : tu pourras revenir demain.</p>`, [{ t: 'Rester', c: 'ghost' }, { t: 'Quitter' }]);
       if (r !== 1) return;
       stop(); $$('.foot').forEach(f => f.remove()); done(null);
     };
@@ -3005,8 +3021,8 @@ function examRoom(c, room, ri, list) {
   });
 }
 
-async function examEnd(c, sj, res) {
-  const E = D.exam, X = examOf(c);
+async function examEnd(c, E, sj, res) {
+  const id = E.id, T = exTxt(id), X = examOf(c, id);
   const rooms = E.rooms.map(r => res[r.id].pts), total = half(rooms.reduce((a, b) => a + b, 0));
   const passed = total >= 50 && rooms.every(p => p >= 5);
   // la meilleure note : une réussite passe avant un échec, même mieux noté (épreuve éliminatoire)
@@ -3023,14 +3039,14 @@ async function examEnd(c, sj, res) {
   // XP, pièces et objets sont mis de côté avant d'afficher le relevé : si l'app se ferme ici, ils arrivent à la prochaine ouverture
   const xp = Math.round(levelOf(c.xp).need * total / 100 * (first ? .8 : better ? .4 : .1));
   const loot = fresh.filter(t => t.item).map(t => t.item);
-  const msg = [mount && `${icon('tiger', { frame: false, size: 16, color: '#ffd24a' })} Nouvelle monture : <b>${esc(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).name))}</b>. Tu la montes déjà (+${D.bastion.mounts.find(m => m.id === mount.mount).xp} % d'XP sur les quêtes).`,
+  const msg = [mount && `${icon(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).icon), { frame: false, size: 16, color: '#ffd24a' })} Nouvelle monture : <b>${esc(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).name))}</b>. Tu la montes déjà (+${D.bastion.mounts.find(m => m.id === mount.mount).xp} % d'XP sur les quêtes).`,
     examSuffix(c) !== hadTitle && `On t'appelle désormais <b>${esc(titled(c))}</b>.`].filter(Boolean).join('<br>');
   X.itemsOk = 1; dueLive = true;
-  c.due = { title: 'La Voile sanglante · examen final A1', stars: !passed ? 1 : total >= 80 ? 3 : total >= 65 ? 2 : 1, xp, copper: Math.round(total * (better ? 20 : 5)), loot, msg };
+  c.due = { title: T.name, stars: !passed ? 1 : total >= 80 ? 3 : total >= 65 ? 2 : 1, xp, copper: Math.round(total * (better ? 20 : 5)), loot, msg };
   const why = total < 50 ? 'Il faut 50 points sur 100.' : 'Une épreuve sous 5 points sur 25 est éliminatoire, comme au DELF.';
   saveLocal();
-  themeOn(RAID); sfx(passed ? 'win' : 'ko');
-  app.innerHTML = hudHTML(c) + `<div class="panel gold releve">${headArt(sceneArt = zoneArt('Baie-du-Butin'), 'Relevé de notes', '', `<span class="mico">${icon('pirateflag', { size: 52, color: RAID.c, bg: RAID.bg })}</span>`)}<p class="center small muted">Examen final A1 · Repaire de la Voile sanglante · sujet ${sj} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  themeOn(exTheme(id), id === 'a2' ? 'aq40' : undefined); sfx(passed ? 'win' : 'ko');
+  app.innerHTML = hudHTML(c) + `<div class="panel gold releve">${headArt(sceneArt = exArt(id), 'Relevé de notes', '', `<span class="mico">${icon(T.icon, { size: 52, color: exTheme(id).c, bg: exTheme(id).bg })}</span>`)}<p class="center small muted">${T.head} · sujet ${sj} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <table class="notes">${E.rooms.map((r, k) => `<tr class="${rooms[k] < 5 ? 'elim' : ''}"><td><b>${esc(r.epreuve)}</b><div class="small muted">${esc(r.boss)}${res[r.id].lost ? ` · ${esc(r.abil.name)} ×${res[r.id].lost}` : ''}</div></td><td class="n">${fmtPts(rooms[k])}<span class="muted"> / 25</span></td></tr>`).join('')}
     <tr class="tot"><td>Total</td><td class="n">${fmtPts(total)}<span class="muted"> / 100</span></td></tr></table>
     <div class="verdict ${passed ? 'ok' : 'ko'}">${passed ? 'Admis' : 'Non admis'}</div>
@@ -3042,7 +3058,155 @@ async function examEnd(c, sj, res) {
   await new Promise(r => $('[data-ok]').onclick = r);
   dueLive = false;
   await results(c.due);
-  examView();
+  if (id === 'a2' && passed && !raidDone(c, 'aq40')) return cthunView();
+  examView(id);
+}
+
+/* ============ Raids de niveau 60 (partie A2) ============ */
+// data/raids.json : quête d'accès et questions inédites ; les boss sont dans data/wow/dungeons.json (raid: true).
+const raidsAll = c => (D.raids || []).every(r => raidDone(c, r.id));
+const raidsOpen = c => !!D.unitById['a2-12'] && unitDone(c, D.unitById['a2-12']);
+const RAID_TYPES = { mots: ['c', 't', 's', 'e'], oral: ['l', 'dlg', 'd'], gram: ['g', 'o', 'e'], dire: ['dlg', 'o', 'c', 't'], tout: ['c', 'g', 'l', 'dlg', 'o', 'e', 's', 't', 'd'] };
+// Questions d'un boss de raid : un tiers inédites (« + » : toutes les inédites d'abord), le reste tiré des évaluations des unités révisées.
+// On ne revoit une question du raid qu'une fois le stock épuisé, et un combat ne demande pas trop d'écriture au clavier.
+function drawRaid(u, b, n) {
+  const c = me(), r = u.raid, plus = b.pool[0].endsWith('+'), T = RAID_TYPES[b.pool[0].replace('+', '')] || RAID_TYPES.tout;
+  const mem = c.seenF && c.seenF.u === u.id ? c.seenF : (c.seenF = { u: u.id, k: [] }), rank = k => mem.k.indexOf(k);
+  const order = L => { const s = shuffle(L); return [...s.filter(x => rank(x.key) < 0), ...s.filter(x => rank(x.key) >= 0).sort((a, z) => rank(a.key) - rank(z.key))]; };
+  const fresh = order(r.new.map((it, i) => ({ ...it, key: `${u.id}.n.x${i}` })).filter(it => T.includes(it.t)));
+  const old = order(r.units.flatMap(id => D.unitById[id]?.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${id}.${q.id}.x${i}` }))) || []).filter(it => T.includes(it.t)));
+  const k = Math.min(fresh.length, plus ? n : Math.ceil(n / 3)), maxW = Math.ceil(n / 4);
+  let w = 0; const items = [], rest = [];
+  for (const it of [...fresh.slice(0, k), ...old, ...fresh.slice(k)]) { const wr = ['t', 'd'].includes(it.t); if (items.length < n && (!wr || w < maxW)) { items.push(it); if (wr) w++; } else rest.push(it); }
+  mem.k = [...mem.k.filter(x => !items.some(it => it.key === x)), ...items.map(it => it.key)].slice(-300); saveLocal();
+  return { items: shuffle(items), reserve: rest };
+}
+const setIdOf = (c, r) => r.set ? `${r.set}_${c.cls}` : null;
+const fragsOf = c => c.tf = c.tf || { f: {} };
+// première victoire sur un boss : la pièce du set de ta classe, et un fragment de la légendaire
+function raidLoot(c, r, b, drops) {
+  let m = '';
+  const give = (sid, sl) => { const S = D.sets?.[sid], k = S?.items.find(x => item(x)?.slot === sl); if (k) { drops.unshift(k); m += `<p>🛡️ <b class="q4">${esc(item(k).name)}</b> : une pièce du ${esc(S.name.replace('Set', 'set'))}.</p>`; } };
+  if (b.set) give(setIdOf(c, r), b.set);
+  if (b.set2) give(`t2_${c.cls}`, b.set2);
+  if (b.frag) { const F = fragsOf(c), f = D.frags.find(x => x[0] === b.frag); if (f && !F.f[b.frag]) { F.f[b.frag] = 1; const n = Object.keys(F.f).length; m += `<p style="color:#ffb35a">⚡ Fragment de légende : <b>${esc(f[1])}</b> (${n}/${D.frags.length}).${n === D.frags.length ? ' Tout est réuni : va déchiffrer les inscriptions, dans la page des raids.' : ''}</p>`; } }
+  return m;
+}
+const raidNext = (c, r) => { if (r.id === 'aq40') return ''; const nx = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id)); return nx ? ` ${esc(nx.name)} t'attend.` : raidsAll(c) ? ' Le gong de Silithus peut sonner : Ahn\'Qiraj est ouvert.' : ''; };
+// vignettes des raids, sous les unités de la partie A2
+function raidsHTML(c) {
+  if (!D.raids?.length) return '';
+  const on = raidsOpen(c), nd = D.raids.filter(r => raidDone(c, r.id)).length + (raidDone(c, 'aq40') ? 1 : 0);
+  const tile = (attr, id, code, name, st, tag) => `<button class="u3 rd ${st}" ${attr}>${gateArt(dungTheme(id), id)}<span class="u3s">${tag}</span><span class="u3t"><i>${esc(code)}</i><b>${esc(name)}</b></span></button>`;
+  const lk = t => `<em class="lk">${icon('lock', { frame: false, size: 11, color: '#cfc4ae' })} ${t}</em>`;
+  const T = D.raids.map(r => { const o = raidOpen(c, r), d = raidDone(c, r.id), bs = D.dungeons[r.id].bosses, k = bs.filter(b => bossDone(c, r.id, b)).length;
+    return tile(o ? `data-raid="${r.id}"` : `data-rlock="${r.need === 'a2-12' ? 'Termine d\'abord la partie A2-12.' : 'Termine d\'abord le Cœur du Magma et le Repaire d\'Onyxia.'}"`, r.id, r.code, r.name, d ? 'done' : o ? 'cur' : 'lock', d ? '<em>✓</em>' : o ? `<em class="go">${k}/${bs.length}</em>` : lk('niv. 60')); });
+  const X = c.exam?.a2, xo = raidsAll(c), xd = raidDone(c, 'aq40');
+  if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · examen final', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
+  const F = fragsOf(c), nf = Object.keys(F.f).length;
+  return `<div class="mhead"><h2>Raids · niveau 60</h2><span class="small muted">${nd}/5</span></div><div class="u3g rdg">${T.join('')}</div>
+    ${on || nf ? `<button class="tokline small tfl ${F.done ? 'ok' : ''}" data-tf>⚡ <span><b class="q5">Lame-tonnerre</b> : ${F.done ? 'forgée' : `${nf}/${D.frags.length} fragments`}</span></button>` : ''}
+    ${on ? wideBan('data-naxx', gateArt({ c: '#7ad8c8', bg: '#10201f' }, 'scholo'), 'Naxxramas', X?.passed && xd ? 'La nécropole descend du ciel… La Nouvelle Partie+ arrive.' : 'Fermé : la porte de la Nouvelle Partie+', false, '#7ad8c8') : '<p class="small muted center">Les raids s\'ouvrent une fois A2-12 terminée, au niveau 60.</p>'}`;
+}
+function wireRaids(c) {
+  $$('[data-raid]').forEach(b => b.onclick = () => raidView(b.dataset.raid));
+  $$('[data-rlock]').forEach(b => b.onclick = () => toast(b.dataset.rlock));
+  $('[data-exam2]')?.addEventListener('click', () => examView('a2'));
+  $('[data-tf]')?.addEventListener('click', () => legendView());
+  $('[data-naxx]')?.addEventListener('click', () => modal(`<h2>Naxxramas</h2><p>La citadelle volante de Kel'Thuzad flotte au-dessus des Maleterres. Ses portes ne s'ouvrent qu'aux héros qui ont vaincu C'Thun… et qui acceptent de tout recommencer, en plus difficile.</p><p class="small muted">C'est l'entrée de la Nouvelle Partie+, qui sera la prochaine étape de l'aventure.</p>`, [{ t: 'Fermer' }]));
+}
+const setPanel = (c, sid) => { const S = D.sets?.[sid]; if (!S) return ''; const own = new Set([...(c.inv || []), ...Object.values(c.eq || {})]), n = setCount(c, sid);
+  return `<details class="panel setp"><summary><b class="q4">${esc(S.name)}</b> <span class="small muted">${S.items.filter(k => own.has(k)).length}/8 trouvées · ${n} portée${n > 1 ? 's' : ''}</span></summary><div class="setg">${S.items.map(k => `<span class="${own.has(k) ? 'q4' : 'muted'}">${icon(itemIco(k), { frame: false, size: 20, color: own.has(k) ? QHEX[4] : '#5a4d3a' })} ${esc(item(k).name)}</span>`).join('')}</div><ul class="small setb">${S.bonus.map(([k, , t]) => `<li class="${n >= k ? 'ok' : 'muted'}"><b>${k} pièces</b> : ${esc(t)}</li>`).join('')}</ul></details>`; };
+function raidView(id) {
+  const u = raidUnit(id), r = u.raid, d = D.dungeons[id], t = dungTheme(id) || {}, c = me();
+  setScene('dungeon'); setA2Run(false); goPart('a2'); themeOn(t, id);
+  if (!r.quest && !raidReady(c, id)) return examView('a2');
+  const ok = raidReady(c, id), st = c.stars[`${u.id}.acc`] || 0, k = d.bosses.filter(b => bossDone(c, id, b)).length; let prev = true;
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, id)}${fxCanvas(id, t)}<div class="pshade"></div><button class="pback" data-back>← Raids</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)} · ${esc(r.revise)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, id, b) ? true : null), d.bosses.length)}</div></div>
+    ${loreHTML(esc(d.story), !k)}
+    ${r.set ? setPanel(c, setIdOf(c, r)) : ''}
+    ${ok ? bandageHTML(c, id, maxHP(c)) + dungeonFoodHTML(c) : ''}
+    <div class="steps">${!r.quest ? '' : stepHTML('data-acc', { nd: st ? okNd() : icon('quest', { frame: false, size: 22, color: '#ffd24a' }), st: `big ${st ? 'ok' : 'now'}`, col: '#ffd24a', tag: 'Quête d\'accès', title: esc(r.quest.title), sub: `${esc(fac(c, r.quest.giver))} · ${r.quest.items.length} questions`, right: st ? starsHTML(st) : '' })}
+    ${d.bosses.map((b, i) => { const done = bossDone(c, id, b), open = ok && prev; prev = done;
+      return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups · ${esc(b.mechanic.name)}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>` + tabsHTML();
+  wireLore();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => a2View();
+  $('[data-acc]')?.addEventListener('click', () => startQuest(u, r.quest));
+  $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
+  if (ok) { wireBandage(c, maxHP(c), () => keepScroll(() => raidView(id))); wireDungeonFood(c, () => keepScroll(() => raidView(id))); }
+  scrollTo(0, 0);
+}
+/* ---- Lame-tonnerre : six fragments, puis des inscriptions en vieux khmer à rapprocher du khmer d'aujourd'hui (décor et défi, jamais noté) ---- */
+const STELES = [
+  ['វ្នំ', 'vnaṃ', 'ភ្នំ', ['ភ្នំ', 'វាំង', 'ផ្នំ'], 'la montagne'], ['វ្រះ', 'vraḥ', 'ព្រះ', ['ព្រះ', 'ប្រាំ', 'ព្រឹក'], 'le dieu, le roi'],
+  ['វ្រៃ', 'vrai', 'ព្រៃ', ['ព្រៃ', 'ប្រៃ', 'រៃ'], 'la forêt'], ['ត្ងៃ', 'tṅai', 'ថ្ងៃ', ['ថ្ងៃ', 'ដៃ', 'ថ្លៃ'], 'le jour, le soleil'],
+  ['ត្រវាង', 'travāṅ', 'ត្រពាំង', ['ត្រពាំង', 'ត្រង់', 'ត្រជាក់'], 'l\'étang, le bassin'], ['រង្កោ', 'raṅko', 'អង្ករ', ['អង្ករ', 'អង្គរ', 'រូងភ្នំ'], 'le riz décortiqué']];
+async function legendView() {
+  const c = me(), F = fragsOf(c), nf = Object.keys(F.f).length, all = nf === D.frags.length;
+  const r = await modal(`<div class="center">${icon('w_sword', { size: 64, color: QHEX[5], bg: '#2a1606' })}<h2 class="q5">Lame-tonnerre</h2><p class="small muted">Épée bénie du Cherchevent, légendaire de la partie A2</p></div>
+    <div class="list small">${D.frags.map(([id, n, w]) => `<div class="item ${F.f[id] ? '' : 'muted'}"><span>${F.f[id] ? '⚡' : '·'} <b>${esc(n)}</b></span><span class="small muted">${esc(w)}</span></div>`).join('')}</div>
+    <p class="small">${F.done ? 'Le prince Thunderaan est libre, et sa lame est à toi.' : all ? 'Les six fragments vibrent. Sur la lame, des signes gravés il y a mille ans : du vieux khmer. Déchiffre-les pour réveiller le prince Thunderaan.' : 'Chaque fragment tombe à la première victoire sur le boss indiqué.'}</p>`,
+    all ? [{ t: F.done ? 'Relire les inscriptions' : 'Déchiffrer les inscriptions' }, { t: 'Fermer', c: 'ghost' }] : [{ t: 'Fermer' }]);
+  if (!all || r !== 0) return;
+  await modal(`<h2>Lire la pierre</h2><p>Le khmer d'Angkor s'écrivait avec les mêmes lettres, mais les sons ont changé en mille ans. Un indice : beaucoup de <b class="km">វ</b> d'autrefois sont devenus des <b class="km">ព</b>.</p><p class="small muted">Ces formes viennent des inscriptions anciennes : elles servent de décor et de défi, pas de vocabulaire à apprendre.</p>`, [{ t: 'Commencer' }]);
+  const items = shuffle(STELES).map(([old, tr, a, opts, fr], i) => ({ t: 'c', q: `Sur la pierre : « ${old} » (${tr}), ${fr}. Quel mot d'aujourd'hui ?`, opts: shuffle(opts), a, key: `script.stele.${i}` }));
+  runSession({ title: 'Les inscriptions de la lame', mode: 'stele', items, onEnd: async res => {
+    const good = res.pct >= .8;
+    if (good && !F.done) { F.done = 1; giveItem(c, 'thunderfury'); saveLocal(); sfx('win'); await modal(`<div class="center">${icon('w_sword', { size: 72, color: QHEX[5], bg: '#2a1606' })}<h2 class="q5">Lame-tonnerre, épée bénie du Cherchevent</h2><p>Le tonnerre gronde, la lame s'allume. « Je suis libre ! » dit une voix dans le vent. « Porte-la bien, mortel. »</p><p class="small">+46 à ta caractéristique principale, +34 Endurance, +16 Esprit</p></div>`, [{ t: 'Brandir la lame' }]); }
+    else if (!good) await modal('<h2>Les signes se brouillent</h2><p>Deux erreurs ou plus : la lame se rendort. Relis l\'indice, et recommence quand tu veux.</p>', [{ t: 'D\'accord' }]);
+    a2View();
+  } });
+}
+
+/* ---- Production écrite de l'examen A2 : un message d'environ 60 mots, au clavier khmer ----
+   Le jeu ne « comprend » pas un texte : il vérifie ce qui se compte (points de la consigne, longueur, mots de liaison, lexique du A2).
+   La note est donc indicative ; le texte est gardé et se copie, pour le faire relire par quelqu'un qui parle khmer. */
+const LINKS_A2 = ['ដោយសារ', 'ព្រោះ', 'ដូច្នេះ', 'ទើប', 'ទោះបី', 'ប្រសិនបើ', 'បើ', 'ដើម្បី', 'ដំបូង', 'បន្ទាប់មក', 'ចុងក្រោយ', 'ប៉ុន្តែ', 'ហើយ', 'កាន់តែ', 'គិតថា', 'យល់ថា', 'សង្ឃឹមថា', 'ប្រាប់ថា', 'គេថា', 'ក្រោយមក', 'មុនពេល', 'ពេល', 'ឲ្យតែ', 'គ្រោង'];
+function kmWords(t) {
+  t = (t || '').replace(/[^\u1780-\u17d3\u17dd\u17e0-\u17e9A-Za-zÀ-ÿ\u200b\s]/g, ' ');
+  try { return [...new Intl.Segmenter('km', { granularity: 'word' }).segment(t)].filter(x => x.isWordLike !== false && /[\u1780-\u17b3\u17e0-\u17e9A-Za-z]/.test(x.segment)).map(x => x.segment); }
+  catch { return (t.match(/[\u1780-\u17b3](?:\u17d2[\u1780-\u17b3]|[\u17b6-\u17d1\u17d3\u17dd])*/g) || []).filter((_, i) => i % 2 === 0); }   // vieux téléphones : deux syllabes ≈ un mot
+}
+function msgScore(it, txt) {
+  const w = kmWords(txt), uniq = new Set(w), n = uniq.size / Math.max(1, w.length) < .35 ? Math.round(w.length / 3) : w.length;   // un mot recopié dix fois ne compte pas dix fois
+  const pts = it.points.map(([, , any]) => n >= 8 && any.some(k => txt.includes(k)));
+  const links = LINKS_A2.filter(k => txt.includes(k)), lex = new Set(D.units.filter(u => !isA1(u)).flatMap(u => u.lexicon.map(l => l[0])).filter(k => k.length > 2 && txt.includes(k)));
+  const L = n >= 50 ? 3 : n >= 35 ? 2 : n >= 18 ? 1 : 0, K = links.length >= 5 ? 3 : links.length >= 3 ? 2 : links.length ? 1 : 0, X = lex.size >= 7 ? 3 : lex.size >= 4 ? 2 : lex.size >= 2 ? 1 : 0;
+  return { n, pts, L, K, X, links, lex: [...lex], total: pts.filter(Boolean).length * 1.5 + L + K + X };
+}
+function msgItem(c, el, it, exId, done) {
+  const X = examOf(c, exId), dr = X.draft?.t === it.title ? X.draft.x : '';
+  el.innerHTML = `<div class="ex"><div class="kind">Production écrite · ${it.pts} points</div><p class="prompt">${esc(it.prompt)}</p><ul class="small msgp">${it.points.map(([fr, km]) => `<li>${esc(fr)}<br><span class="km muted">${esc(km)}</span></li>`).join('')}</ul>
+    <textarea class="msgta km" data-msg rows="9" lang="km" spellcheck="false" autocapitalize="off" placeholder="សរសេរនៅទីនេះ…">${esc(dr)}</textarea><div class="row small muted"><span class="grow" data-cnt></span></div><button class="btn block" data-send disabled>Envoyer mon message</button></div>`;
+  const ta = $('[data-msg]', el), upd = () => { const n = kmWords(ta.value).length; $('[data-cnt]', el).textContent = `≈ ${n} mot${n > 1 ? 's' : ''} sur 60`; $('[data-send]', el).disabled = n < 5; X.draft = { t: it.title, x: ta.value }; };
+  ta.addEventListener('input', upd); ta.addEventListener('blur', () => saveLocal()); upd();
+  $('[data-send]', el).onclick = async () => {
+    const txt = ta.value.trim(), r = msgScore(it, txt); if (r.n < 35 && await modal(`<h2>C'est court</h2><p>Ton message fait environ ${r.n} mots, l'épreuve en demande 60. Tu peux encore le compléter.</p>`, [{ t: 'Continuer d\'écrire' }, { t: 'Envoyer quand même', c: 'ghost' }]) !== 1) return;
+    X.texts = [{ d: today(), t: it.title, x: txt, p: r.total }, ...(X.texts || [])].slice(0, 6); delete X.draft; saveLocal();
+    const row = (t, v, max, d = '') => `<tr><td>${t}${d ? `<div class="small muted">${d}</div>` : ''}</td><td class="n">${fmtPts(v)}<span class="muted"> / ${max}</span></td></tr>`;
+    ta.readOnly = true; $('[data-send]', el).remove();
+    el.insertAdjacentHTML('beforeend', `<div class="panel msgr"><table class="notes">${row('Consigne', r.pts.filter(Boolean).length * 1.5, 6, it.points.map(([fr], i) => `${r.pts[i] ? '✓' : '✗'} ${esc(fr)}`).join('<br>'))}${row('Longueur', r.L, 3, `≈ ${r.n} mots`)}${row('Mots de liaison', r.K, 3, r.links.length ? esc(r.links.join(', ')) : 'aucun')}${row('Lexique du A2', r.X, 3, r.lex.length ? esc(r.lex.slice(0, 12).join(', ')) : 'aucun')}</table>
+      <p class="small muted">Le jeu compte, il ne corrige pas l'orthographe ni le sens : fais relire ton texte par quelqu'un qui parle khmer.</p><button class="btn ghost small" data-copy>Copier mon texte</button>
+      <details class="small"><summary>Un exemple de message</summary><p class="km">${esc(it.model)}</p></details></div>`);
+    $('[data-copy]', el).onclick = () => navigator.clipboard?.writeText(txt).then(() => toast('Texte copié.'), () => toast('Copie impossible sur ce téléphone.'));
+    done(r.total >= it.pts * .6, { score: r.total / it.pts, note: `${fmtPts(r.total)} / ${it.pts} · note indicative` });
+  };
+}
+function cthunView() { raidView('aq40'); }
+function kmExam(on, gloss) {
+  const E = D.exam2, sw = o => kmSwap(o, on, gloss);
+  sw(E); E.rooms.forEach(r => { sw(r); sw(r.abil); });
+  Object.values(E.sujets).forEach(S => { S.co.forEach(d => { sw(d); (d.multi || d.qs).forEach(sw); }); S.ce.forEach(d => { sw(d.doc); d.qs.forEach(sw); }); S.pe.forEach(sw); });
+  E.sl.forEach(sw);
+}
+// Fin de la partie A2 : l'œil se ferme, et une citadelle apparait dans le ciel
+async function a2Ending(c) {
+  themeOn(dungTheme('aq40'), 'aq40'); sfx('win'); c.a2 = c.a2 || {}; c.a2.end = c.a2.end || today(); saveLocal();
+  const st = D.units.filter(u => !isA1(u)), words = st.reduce((a, u) => a + u.lexicon.length, 0);
+  await modal(`${headArt(gateArt(dungTheme('aq40'), 'aq40'), 'L\'œil se referme')}<p>Le murmure s'arrête. Une à une, les tours se taisent, et les visages de pierre ferment enfin les paupières. Medivh t'attend au sommet des marches.</p><p>« Tu es arrivé ici en lisant des enseignes. Tu repars en sachant raconter ta vie, rapporter une rumeur, contredire un empereur et consoler un ami. ${kmHTML('អ្នកធ្វើបានហើយ!')} »</p>
+    <div class="facts"><span>12 unités</span><span>${words} mots</span><span>36 fiches de grammaire</span><span>${c.exam?.a2?.best != null ? `${fmtPts(c.exam.a2.best)} / 100 à l'examen` : ''}</span></div>`, [{ t: 'Continuer' }]);
+  await modal(`<h2>Un froid soudain</h2><p>Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.</p><p>« Celle-là, dit Medivh, ne s'ouvrira qu'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »</p><p class="small muted">La Nouvelle Partie+ sera la prochaine étape. D'ici là, raids, donjons et examen restent rejouables.</p>`, [{ t: 'Rentrer au camp' }]);
 }
 
 /* ============ Récompenses ============ */
@@ -3128,7 +3292,7 @@ async function finishQuest(u, q, res) {
   let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
   xp = Math.round(xp * classBonus(c, res, 'quest'));
   const mxp = Math.round(xp * mountXp(c)); xp += mxp;   // Voyageur : la monture
-  const copper = Math.round((old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
+  const copper = Math.round((old ? 10 : 40 * res.stars * (u.raid ? 26 : D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
   c.stars[key] = Math.max(old, res.stars); mission(c, 'quest');
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
   if (loot.length) (c.qgear = c.qgear || {})[key] = 1;
@@ -3157,6 +3321,7 @@ async function finishBoss(u, b, res) {
   if (res.stars === 3 && Math.random() < .35) drops.push(rollBossLoot(b));
   if (TFb.extraLoot && Math.random() < TFb.extraLoot) drops.push(rollBossLoot(b));                                   // Fouille
   const weap = b.loot.filter(x => item(x)?.slot === 'arme'); if (TFb.weaponDrop && weap.length && Math.random() < TFb.weaponDrop) drops.push(weap[Math.floor(Math.random() * weap.length)]);   // Armes de prédilection
+  const raidMsg = u.raid && first ? raidLoot(c, u.raid, b, drops) : '';
   const d = D.dungeons[did];
   const cleared = d.bosses.every(x => bossDone(c, did, x));
   // dernier boss vaincu : le donjon est fini, on repart plein ; sinon on garde les PV pour le suivant
@@ -3173,7 +3338,7 @@ async function finishBoss(u, b, res) {
     if (pool.length) drops.push(pool[Math.floor(Math.random() * pool.length)]);
     if (flawFirst) { xp = Math.round(xp * 1.5); flawTk = giveTokens(c, 1); flawIns = 1; c.insignia += 1; }
     const nf = Object.keys(c.flawless).length;
-    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le donjon sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et une insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
+    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et une insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
   }
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli
@@ -3183,7 +3348,8 @@ async function finishBoss(u, b, res) {
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé ! L'unité suivante est débloquée.` : '') + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé !${u.raid ? raidNext(c, u.raid) : ' L\'unité suivante est débloquée.'}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (u.raid && did === 'aq40' && first) await a2Ending(c);
   dungeonView(u);
 }
 async function finishScript(chId, lessonIds, res, isTest) {
@@ -3263,6 +3429,9 @@ function kmData(c) {
     u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
     new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); b.mechanic?.list?.forEach(x => kmSwap(x, on, gloss)); }); });
   });
+  (D.raidUnits || []).forEach(u => { const r = u.raid; kmSwap(r, on, gloss); if (r.quest) { kmSwap(r.quest, on, gloss); if (r.quest.ce?.doc) kmSwap(r.quest.ce.doc, on, gloss); } [...(r.quest?.items || []), ...r.new].forEach(it => kmSwap(it, on, gloss)); });
+  ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => { const d = D.dungeons[id]; if (!d) return; kmSwap(d, on, gloss); d.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); b.mechanic?.list?.forEach(x => kmSwap(x, on, gloss)); }); });
+  if (D.exam2) kmExam(on, gloss);
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
   gramPts().filter(p => !p.unit.startsWith('a1')).forEach(p => kmSwap(p, on, gloss));   // fiches de grammaire du A2 en khmer simple
   return gloss;
@@ -3299,11 +3468,12 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
     <div class="mhead"><h2>Partie A2 · niveaux 38 à 60</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
-    <p class="small muted center">Puis 5 raids de niveau 60 avant la Nouvelle Partie+.</p>` + tabsHTML();
+    ${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice();
+  wireRaids(c);
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }

@@ -1,0 +1,555 @@
+{
+ "t1_warrior": {
+  "name": "Set de niveau 1 : Puissance",
+  "cls": "warrior",
+  "items": [
+   "t1_warrior_0",
+   "t1_warrior_1",
+   "t1_warrior_2",
+   "t1_warrior_3",
+   "t1_warrior_4",
+   "t1_warrior_5",
+   "t1_warrior_6",
+   "t1_warrior_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_warrior": {
+  "name": "Set de niveau 2 : Courroux",
+  "cls": "warrior",
+  "items": [
+   "t2_warrior_0",
+   "t2_warrior_1",
+   "t2_warrior_2",
+   "t2_warrior_3",
+   "t2_warrior_4",
+   "t2_warrior_5",
+   "t2_warrior_6",
+   "t2_warrior_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_paladin": {
+  "name": "Set de niveau 1 : Judiciaire",
+  "cls": "paladin",
+  "items": [
+   "t1_paladin_0",
+   "t1_paladin_1",
+   "t1_paladin_2",
+   "t1_paladin_3",
+   "t1_paladin_4",
+   "t1_paladin_5",
+   "t1_paladin_6",
+   "t1_paladin_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_paladin": {
+  "name": "Set de niveau 2 : Jugement",
+  "cls": "paladin",
+  "items": [
+   "t2_paladin_0",
+   "t2_paladin_1",
+   "t2_paladin_2",
+   "t2_paladin_3",
+   "t2_paladin_4",
+   "t2_paladin_5",
+   "t2_paladin_6",
+   "t2_paladin_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_mage": {
+  "name": "Set de niveau 1 : Arcaniste",
+  "cls": "mage",
+  "items": [
+   "t1_mage_0",
+   "t1_mage_1",
+   "t1_mage_2",
+   "t1_mage_3",
+   "t1_mage_4",
+   "t1_mage_5",
+   "t1_mage_6",
+   "t1_mage_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_mage": {
+  "name": "Set de niveau 2 : Vent du néant",
+  "cls": "mage",
+  "items": [
+   "t2_mage_0",
+   "t2_mage_1",
+   "t2_mage_2",
+   "t2_mage_3",
+   "t2_mage_4",
+   "t2_mage_5",
+   "t2_mage_6",
+   "t2_mage_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_priest": {
+  "name": "Set de niveau 1 : Prophétie",
+  "cls": "priest",
+  "items": [
+   "t1_priest_0",
+   "t1_priest_1",
+   "t1_priest_2",
+   "t1_priest_3",
+   "t1_priest_4",
+   "t1_priest_5",
+   "t1_priest_6",
+   "t1_priest_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_priest": {
+  "name": "Set de niveau 2 : Transcendance",
+  "cls": "priest",
+  "items": [
+   "t2_priest_0",
+   "t2_priest_1",
+   "t2_priest_2",
+   "t2_priest_3",
+   "t2_priest_4",
+   "t2_priest_5",
+   "t2_priest_6",
+   "t2_priest_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_rogue": {
+  "name": "Set de niveau 1 : Tueur nocturne",
+  "cls": "rogue",
+  "items": [
+   "t1_rogue_0",
+   "t1_rogue_1",
+   "t1_rogue_2",
+   "t1_rogue_3",
+   "t1_rogue_4",
+   "t1_rogue_5",
+   "t1_rogue_6",
+   "t1_rogue_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_rogue": {
+  "name": "Set de niveau 2 : Rougecroc",
+  "cls": "rogue",
+  "items": [
+   "t2_rogue_0",
+   "t2_rogue_1",
+   "t2_rogue_2",
+   "t2_rogue_3",
+   "t2_rogue_4",
+   "t2_rogue_5",
+   "t2_rogue_6",
+   "t2_rogue_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_shaman": {
+  "name": "Set de niveau 1 : Rageterre",
+  "cls": "shaman",
+  "items": [
+   "t1_shaman_0",
+   "t1_shaman_1",
+   "t1_shaman_2",
+   "t1_shaman_3",
+   "t1_shaman_4",
+   "t1_shaman_5",
+   "t1_shaman_6",
+   "t1_shaman_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_shaman": {
+  "name": "Set de niveau 2 : Les Dix tempêtes",
+  "cls": "shaman",
+  "items": [
+   "t2_shaman_0",
+   "t2_shaman_1",
+   "t2_shaman_2",
+   "t2_shaman_3",
+   "t2_shaman_4",
+   "t2_shaman_5",
+   "t2_shaman_6",
+   "t2_shaman_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_warlock": {
+  "name": "Set de niveau 1 : Gangrecœur",
+  "cls": "warlock",
+  "items": [
+   "t1_warlock_0",
+   "t1_warlock_1",
+   "t1_warlock_2",
+   "t1_warlock_3",
+   "t1_warlock_4",
+   "t1_warlock_5",
+   "t1_warlock_6",
+   "t1_warlock_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_warlock": {
+  "name": "Set de niveau 2 : Némésis",
+  "cls": "warlock",
+  "items": [
+   "t2_warlock_0",
+   "t2_warlock_1",
+   "t2_warlock_2",
+   "t2_warlock_3",
+   "t2_warlock_4",
+   "t2_warlock_5",
+   "t2_warlock_6",
+   "t2_warlock_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ }
+}

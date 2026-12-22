@@ -1,0 +1,2881 @@
+{
+ "_note": "Raids de niveau 60 (partie A2). units : unités révisées ; new : questions inédites ; quest : quête d'accès ; need : unité ou raids à finir avant. Les boss sont dans data/wow/dungeons.json (raid: true) ; pool d'un boss : mots, oral, gram, dire, tout (« + » : questions inédites d'abord).",
+ "frags": [
+  [
+   "lienG",
+   "Lien du Cherchevent (gauche)",
+   "Garr, au Cœur du Magma"
+  ],
+  [
+   "lienD",
+   "Lien du Cherchevent (droit)",
+   "Baron Geddon, au Cœur du Magma"
+  ],
+  [
+   "essence",
+   "Essence du seigneur du feu",
+   "Ragnaros, au Cœur du Magma"
+  ],
+  [
+   "ecaille",
+   "Écaille de la mère des couvées",
+   "Onyxia"
+  ],
+  [
+   "sang",
+   "Sang du dieu troll",
+   "Hakkar, à Zul'Gurub"
+  ],
+  [
+   "elementium",
+   "Barre d'élémentium",
+   "Nefarian, au Repaire de l'Aile noire"
+  ]
+ ],
+ "raids": [
+  {
+   "id": "mc",
+   "name": "Cœur du Magma",
+   "need": "a2-12",
+   "units": [
+    "a2-01",
+    "a2-02",
+    "a2-03",
+    "a2-04"
+   ],
+   "zone": "Gorge des Vents brûlants",
+   "tier": 1.3,
+   "last": 1.45,
+   "code": "Raid 1",
+   "revise": "Unités A2-01 à A2-04",
+   "quest": {
+    "id": "acc",
+    "title": "Harmonisation avec le Magma",
+    "giver": {
+     "A": "Lothos Ouvrefaille",
+     "H": "Lothos Ouvrefaille"
+    },
+    "story": "Devant une faille brûlante, au fond des Profondeurs de Rochenoire, un elfe calciné t'arrête. « Personne n'entre dans le Cœur sans savoir lire les avertissements. » Prouve-lui que tu n'as rien oublié des quatre premières unités.",
+    "km": {
+     "title": "ទ្វារទៅបេះដូងភ្លើង",
+     "story": "នៅមុខប្រេះដីក្ដៅ អេលហ្វ៍ម្នាក់ឃាត់អ្នក។ «គ្មានអ្នកណាចូលទេ បើមិនចេះអានសារព្រមាន។» បង្ហាញគាត់ថាអ្នកមិនភ្លេចមេរៀនបួនដំបូង។"
+    },
+    "ce": {
+     "doc": {
+      "kind": "panneau",
+      "label": "Avertissement gravé près de la faille",
+      "title": "សូមអានមុនពេលចូល",
+      "lines": [
+       "អ្នកដែលចូលទីនេះ ម្នាក់ៗត្រូវមានទឹកបីដប។",
+       "កុំប៉ះថ្មក្រហម៖ វាមើលទៅស្អាត តែវាក្ដៅដូចចង្ក្រាន។",
+       "ឆ្កែភ្លើងធំៗដេកលក់នៅខាងឆ្វេង កុំស្រែក!",
+       "បើឮសំឡេងផ្គរលាន់ នោះមិនមែនព្យុះទេ៖ Ragnaros ភ្ញាក់ហើយ។",
+       "អតីតអ្នកយាមម្នាក់ធ្លាប់រស់នៅទីនេះដប់ឆ្នាំ។ ឥឡូវគាត់ទំពែក។"
+      ],
+      "km": {
+       "label": "សារព្រមាននៅមាត់ប្រេះដី"
+      }
+     },
+     "qs": [
+      {
+       "q": "Que faut-il emporter ?",
+       "opts": [
+        "de quoi boire",
+        "une lampe",
+        "des gants épais"
+       ],
+       "km": {
+        "q": "ត្រូវយកអីទៅ?",
+        "opts": [
+         "ទឹកសម្រាប់ផឹក",
+         "ពិល",
+         "ស្រោមដៃ"
+        ]
+       }
+      },
+      {
+       "q": "Que signifie un bruit de tonnerre ?",
+       "opts": [
+        "le maître des lieux s'est réveillé",
+        "un orage approche",
+        "le plafond s'écroule"
+       ],
+       "km": {
+        "q": "សំឡេងផ្គរមានន័យថាអី?",
+        "opts": [
+         "ម្ចាស់ទីនេះលែងដេក",
+         "ព្យុះជិតមកដល់",
+         "ពិដានធ្លាក់"
+        ]
+       }
+      },
+      {
+       "q": "Qu'est-il arrivé à l'ancien gardien ?",
+       "opts": [
+        "il a perdu ses cheveux",
+        "il a perdu un bras",
+        "il est devenu riche"
+       ],
+       "km": {
+        "q": "អ្នកយាមចាស់កើតអី?",
+        "opts": [
+         "លែងមានសក់",
+         "បាត់ដៃ",
+         "មានលុយ"
+        ]
+       }
+      }
+     ]
+    },
+    "items": [
+     {
+      "t": "c",
+      "q": "« Je me suis installé ici il y a trois ans. »",
+      "opts": [
+       "ខ្ញុំតាំងលំនៅនៅទីនេះបីឆ្នាំហើយ",
+       "ខ្ញុំនឹងតាំងលំនៅនៅទីនេះបីឆ្នាំទៀត",
+       "ខ្ញុំចាកចេញពីទីនេះបីឆ្នាំហើយ"
+      ],
+      "a": "ខ្ញុំតាំងលំនៅនៅទីនេះបីឆ្នាំហើយ",
+      "km": {
+       "q": "គេសួរថាអ្នករស់នៅទីនេះតាំងពីពេលណា។ អ្នកមកដល់ឆ្នាំ ២០២៣។"
+      }
+     },
+     {
+      "t": "l",
+      "say": "ពេលឮផ្គរលាន់ ខ្ញុំតែងតែលាក់ខ្លួនក្រោមគ្រែ",
+      "q": "Que faisait-elle pendant les orages ?",
+      "opts": [
+       "elle se cachait",
+       "elle comptait les éclairs",
+       "elle appelait son frère"
+      ],
+      "a": "elle se cachait",
+      "km": {
+       "q": "ពេលមានព្យុះ គាត់ធ្វើអី?",
+       "opts": [
+        "នៅក្រោមគ្រែ",
+        "រាប់រន្ទះ",
+        "ហៅបងប្រុស"
+       ],
+       "a": "នៅក្រោមគ្រែ"
+      }
+     },
+     {
+      "t": "g",
+      "q": "បន្ទប់នេះ___ជាងបន្ទប់ចាស់ ខ្ញុំអាចរាំបាន!",
+      "fr": "Cette chambre est plus spacieuse que l'ancienne, je peux même danser !",
+      "opts": [
+       "ទូលាយ",
+       "ចង្អៀត",
+       "ងងឹត"
+      ],
+      "a": "ទូលាយ"
+     },
+     {
+      "t": "dlg",
+      "npc": {
+       "A": "Lothos Ouvrefaille",
+       "H": "Lothos Ouvrefaille"
+      },
+      "v": "m",
+      "line": "ហេតុអីខ្ញុំត្រូវទុកចិត្តបង?",
+      "fr": "Pourquoi devrais-je te faire confiance ?",
+      "opts": [
+       "ព្រោះខ្ញុំស្មោះត្រង់ ហើយខ្ញុំមិនដែលកុហក",
+       "ព្រោះខ្ញុំក្រអឺតក្រទម ហើយខ្ញុំតែងតែកុហក",
+       "ព្រោះខ្ញុំធុញ ហើយខ្ញុំជួលអាផាតមិន"
+      ],
+      "a": "ព្រោះខ្ញុំស្មោះត្រង់ ហើយខ្ញុំមិនដែលកុហក"
+     },
+     {
+      "t": "o",
+      "fr": "Même si c'est dangereux, je veux entrer.",
+      "words": [
+       "ទោះបី",
+       "គ្រោះថ្នាក់",
+       "ក៏ខ្ញុំ",
+       "ចង់ចូល"
+      ],
+      "km": {
+       "fr": "ខាងក្នុងមានភ្លើង និងបិសាច តែអ្នកមិនថយក្រោយទេ។"
+      }
+     },
+     {
+      "t": "e",
+      "ctx": "« Nous nous disputons pour rien. »",
+      "toks": [
+       "យើង",
+       "ជួយគ្នា",
+       "ដោយគ្មានហេតុផល"
+      ],
+      "bad": 1,
+      "fix": "យើងឈ្លោះគ្នាដោយគ្មានហេតុផល",
+      "km": {
+       "ctx": "អ្នកនិងបងស្រែកដាក់គ្នា… ដោយសារស្រោមជើងមួយ។"
+      }
+     },
+     {
+      "t": "t",
+      "q": "Écris « se souvenir encore » en khmer.",
+      "a": [
+       "នៅចាំ"
+      ],
+      "km": {
+       "q": "សរសេរពាក្យ៖ មិនទាន់ភ្លេចទេ។ (នៅ…)"
+      }
+     },
+     {
+      "t": "d",
+      "say": "ខ្ញុំនឹកស្រុកកំណើត"
+     },
+     {
+      "t": "s",
+      "cats": [
+       "Le caractère",
+       "La maison"
+      ],
+      "items": [
+       [
+        "រឹងរូស",
+        0
+       ],
+       [
+        "ស្លូតបូត",
+        0
+       ],
+       [
+        "អត់ធ្មត់",
+        0
+       ],
+       [
+        "ច្រណែន",
+        0
+       ],
+       [
+        "អគារ",
+        1
+       ],
+       [
+        "យ៉រ",
+        1
+       ],
+       [
+        "វាំងនន",
+        1
+       ]
+      ],
+      "km": {
+       "cats": [
+        "ចរិត",
+        "ផ្ទះ"
+       ]
+      }
+     }
+    ],
+    "exam": []
+   },
+   "new": [
+    {
+     "t": "c",
+     "q": "« Il a pris sa retraite et il cultive des fleurs. »",
+     "opts": [
+      "គាត់ចូលនិវត្តន៍ ហើយដាំផ្កា",
+      "គាត់បើកហាង ហើយលក់ផ្កា",
+      "គាត់ឈប់ដាំផ្កា ហើយធ្វើការ"
+     ],
+     "a": "គាត់ចូលនិវត្តន៍ ហើយដាំផ្កា",
+     "km": {
+      "q": "គាត់អាយុហុកសិបប្រាំ។ គ្មានថៅកែទៀតទេ មានតែសួន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Mon grand-père ressemble à un acteur. »",
+     "opts": [
+      "តាខ្ញុំមើលទៅស្រដៀងតារាភាពយន្ត",
+      "តាខ្ញុំស្គាល់តារាភាពយន្ត",
+      "តាខ្ញុំខុសពីតារាភាពយន្ត"
+     ],
+     "a": "តាខ្ញុំមើលទៅស្រដៀងតារាភាពយន្ត",
+     "km": {
+      "q": "នៅតាមផ្លូវ គេសុំថតរូបជាមួយតា ព្រោះមុខគាត់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« On habite ensemble depuis l'université. »",
+     "opts": [
+      "យើងរស់នៅជាមួយគ្នាតាំងពីសាកលវិទ្យាល័យមក",
+      "យើងរស់នៅជិតសាកលវិទ្យាល័យ",
+      "យើងស្គាល់គ្នានៅសាកលវិទ្យាល័យថ្មី"
+     ],
+     "a": "យើងរស់នៅជាមួយគ្នាតាំងពីសាកលវិទ្យាល័យមក",
+     "km": {
+      "q": "មិត្តរួមបន្ទប់ដដែល តាំងពីអ្នកជានិស្សិត។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je sens une bonne odeur de jasmin. »",
+     "opts": [
+      "ខ្ញុំធុំក្លិនផ្កាម្លិះក្រអូប",
+      "ខ្ញុំធុំក្លិនត្រីស្អុយ",
+      "ខ្ញុំឃើញផ្កាម្លិះពណ៌ស"
+     ],
+     "a": "ខ្ញុំធុំក្លិនផ្កាម្លិះក្រអូប",
+     "km": {
+      "q": "អ្នកបិទភ្នែកក្នុងសួនពេលយប់។ ច្រមុះអ្នកសប្បាយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អតីតអ្នកនេសាទនោះ ឥឡូវជាជាងឈើ",
+     "q": "Quel était son métier avant ?",
+     "opts": [
+      "il pêchait",
+      "il fabriquait des meubles",
+      "il vendait des légumes"
+     ],
+     "a": "il pêchait",
+     "km": {
+      "q": "ពីមុន គាត់ធ្វើការអី?",
+      "opts": [
+       "ចាប់ត្រី",
+       "ធ្វើតុទូ",
+       "លក់បន្លែ"
+      ],
+      "a": "ចាប់ត្រី"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្លៃឈ្នួលថោក ប៉ុន្តែជណ្ដើរយន្តខូចរាល់ខែ",
+     "q": "Quel est le défaut de cet immeuble ?",
+     "opts": [
+      "l'ascenseur tombe souvent en panne",
+      "le loyer est élevé",
+      "les murs sont sales"
+     ],
+     "a": "l'ascenseur tombe souvent en panne",
+     "km": {
+      "q": "អគារនេះមិនល្អត្រង់ណា?",
+      "opts": [
+       "ត្រូវឡើងជណ្ដើរញឹកញាប់",
+       "ថ្លៃពេក",
+       "ជញ្ជាំងកខ្វក់"
+      ],
+      "a": "ត្រូវឡើងជណ្ដើរញឹកញាប់"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កូនភ្លោះនេះមុខដូចគ្នា តែចរិតខុសគ្នាឆ្ងាយណាស់",
+     "q": "En quoi les jumeaux sont-ils différents ?",
+     "opts": [
+      "par le caractère",
+      "par le visage",
+      "par la taille"
+     ],
+     "a": "par le caractère",
+     "km": {
+      "q": "កូនភ្លោះខុសគ្នាត្រង់ណា?",
+      "opts": [
+       "ម្នាក់ស្លូត ម្នាក់កាច",
+       "មុខ",
+       "កម្ពស់"
+      ],
+      "a": "ម្នាក់ស្លូត ម្នាក់កាច"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំពិបាកចិត្តអី មិត្តពិតគង់តែត្រឡប់មកវិញទេ",
+     "q": "Que fait cette personne ?",
+     "opts": [
+      "elle console quelqu'un",
+      "elle se plaint d'un ami",
+      "elle annonce son départ"
+     ],
+     "a": "elle console quelqu'un",
+     "km": {
+      "q": "គាត់កំពុងធ្វើអី?",
+      "opts": [
+       "លួងលោមគេ",
+       "រអ៊ូពីមិត្ត",
+       "លាគេ"
+      ],
+      "a": "លួងលោមគេ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលនៅតូច ខ្ញុំឡើងដើមស្វាយ លួចផ្លែរបស់អ្នកជិតខាង",
+     "q": "Quel souvenir raconte-t-elle ?",
+     "opts": [
+      "une bêtise d'enfant",
+      "une dispute de voisins",
+      "une recette de famille"
+     ],
+     "a": "une bêtise d'enfant",
+     "km": {
+      "q": "គាត់និទានរឿងអី?",
+      "opts": [
+       "រឿងខិលខូចពេលនៅក្មេង",
+       "ឈ្លោះជាមួយអ្នកជិតខាង",
+       "រូបមន្តម្ហូប"
+      ],
+      "a": "រឿងខិលខូចពេលនៅក្មេង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរស់នៅភ្នំពេញ___ឆ្នាំ ២០១៨ មក",
+     "fr": "J'habite à Phnom Penh depuis 2018.",
+     "opts": [
+      "តាំងពី",
+      "រហូតដល់",
+      "ក្នុងរយៈពេល"
+     ],
+     "a": "តាំងពី"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ថាផ្ទះនេះស្អាតជាង",
+     "fr": "Je trouve que cette maison est plus belle.",
+     "opts": [
+      "យល់",
+      "ប្រាប់",
+      "សួរ"
+     ],
+     "a": "យល់"
+    },
+    {
+     "t": "g",
+     "q": "បងនៅទីនេះបាន ___បងបង់លុយទាន់ពេល",
+     "fr": "Tu peux rester, à condition de payer à temps.",
+     "opts": [
+      "ឲ្យតែ",
+      "ទោះបី",
+      "មុនពេល"
+     ],
+     "a": "ឲ្យតែ"
+    },
+    {
+     "t": "g",
+     "q": "កាលនៅតូច ខ្ញុំ___ដេកជាមួយយាយ",
+     "fr": "Quand j'étais petit, je dormais toujours avec ma grand-mère.",
+     "opts": [
+      "តែងតែ",
+      "មិនសូវ",
+      "ទើបតែ"
+     ],
+     "a": "តែងតែ"
+    },
+    {
+     "t": "g",
+     "q": "កាហ្វេនេះផ្អែម___ខ្ញុំចូលចិត្ត",
+     "fr": "Ce café est sucré juste comme il faut, j'aime ça.",
+     "opts": [
+      "ល្មម",
+      "ពេក",
+      "ដូច"
+     ],
+     "a": "ល្មម"
+    },
+    {
+     "t": "o",
+     "fr": "Chacun a ses qualités et ses défauts.",
+     "words": [
+      "ម្នាក់ៗ",
+      "មានគុណសម្បត្តិ",
+      "និង",
+      "គុណវិបត្តិ"
+     ],
+     "km": {
+      "fr": "គ្មានមនុស្សល្អឥតខ្ចោះទេ។"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Ma vie a changé quand je suis devenu père.",
+     "words": [
+      "ជីវិតខ្ញុំ",
+      "ផ្លាស់ប្ដូរ",
+      "ពេលខ្ញុំ",
+      "ក្លាយជាឪពុក"
+     ],
+     "km": {
+      "fr": "មុននេះអ្នកដេកដល់ថ្ងៃត្រង់។ ឥឡូវ កូនភ្ញាក់ម៉ោងបី។"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Le nouveau colocataire est têtu mais honnête.",
+     "words": [
+      "មិត្តរួមបន្ទប់ថ្មី",
+      "រឹងរូស",
+      "តែ",
+      "ស្មោះត្រង់"
+     ],
+     "km": {
+      "fr": "គាត់មិនដែលស្ដាប់អ្នកទេ ប៉ុន្តែគាត់មិនកុហកសោះ។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a rasé sa barbe. »",
+     "toks": [
+      "គាត់",
+      "កោរ",
+      "ពុកមាត់"
+     ],
+     "bad": 2,
+     "fix": "គាត់កោរពុកចង្កា",
+     "km": {
+      "ctx": "ពីមុន គាត់មានរោមវែងក្រោមមាត់ដល់ទ្រូង។ ឥឡូវគ្មានទេ។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'appartement est clair grâce au balcon. »",
+     "toks": [
+      "អាផាតមិន",
+      "ងងឹត",
+      "ព្រោះមានយ៉រ"
+     ],
+     "bad": 1,
+     "fix": "អាផាតមិនភ្លឺព្រោះមានយ៉រ",
+     "km": {
+      "ctx": "ព្រះអាទិត្យចូលពេញបន្ទប់។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lothos Ouvrefaille",
+      "H": "Lothos Ouvrefaille"
+     },
+     "v": "m",
+     "line": "បងនៅចាំថ្ងៃដំបូងដែលយើងជួបគ្នាទេ?",
+     "fr": "Tu te souviens encore du jour de notre rencontre ?",
+     "opts": [
+      "ចាំ! បងពាក់អាវពណ៌ក្រហម ហើយបងខ្មាសអៀន",
+      "ភ្លេច! ខ្ញុំជួបបងស្អែក",
+      "ចាំ! ធ្នើរនេះវែងជាងតុ"
+     ],
+     "a": "ចាំ! បងពាក់អាវពណ៌ក្រហម ហើយបងខ្មាសអៀន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lothos Ouvrefaille",
+      "H": "Lothos Ouvrefaille"
+     },
+     "v": "m",
+     "line": "បន្ទប់នេះកខ្វក់ណាស់! វេនអ្នកណា?",
+     "fr": "Cette chambre est dégoûtante ! C'est le tour de qui ?",
+     "opts": [
+      "វេនខ្ញុំ សុំទោស ខ្ញុំសម្អាតឥឡូវ",
+      "វេនខ្ញុំ សុំទោស ខ្ញុំទំពែក",
+      "វេនផ្កាម្លិះ វាក្រអូប"
+     ],
+     "a": "វេនខ្ញុំ សុំទោស ខ្ញុំសម្អាតឥឡូវ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ce qu'on faisait enfant",
+      "Les problèmes de colocation"
+     ],
+     "items": [
+      [
+       "បង្ហោះខ្លែង",
+       0
+      ],
+      [
+       "លេងលាក់ខ្លួន",
+       0
+      ],
+      [
+       "ឡើងដើមឈើ",
+       0
+      ],
+      [
+       "ស្ដាប់រឿងព្រេង",
+       0
+      ],
+      [
+       "ឈ្លោះគ្នា",
+       1
+      ],
+      [
+       "រញ៉េរញ៉ៃ",
+       1
+      ],
+      [
+       "កខ្វក់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "លេងពេលនៅក្មេង",
+       "បញ្ហារួមបន្ទប់"
+      ]
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le miroir » en khmer.",
+     "a": [
+      "កញ្ចក់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងមើលមុខខ្លួនឯងក្នុងវា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « grandir » en khmer.",
+     "a": [
+      "ធំឡើង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្មេងញ៉ាំបាយច្រើន ហើយ… (ធំ…)"
+     }
+    }
+   ],
+   "set": "t1",
+   "km": {
+    "revise": "មេរៀន A2-01 ដល់ A2-04"
+   }
+  },
+  {
+   "id": "ony",
+   "name": "Repaire d'Onyxia",
+   "need": "a2-12",
+   "units": [
+    "a2-05",
+    "a2-06",
+    "a2-07",
+    "a2-08"
+   ],
+   "zone": "Marécage d'Âprefange",
+   "tier": 1.4,
+   "last": 1.5,
+   "code": "Raid 2",
+   "revise": "Unités A2-05 à A2-08 · presque tout à l'oreille",
+   "quest": {
+    "id": "acc",
+    "title": "La mascarade",
+    "giver": {
+     "A": "Maréchal Windsor",
+     "H": "Rexxar"
+    },
+    "story": "Quelqu'un ment à la cour, et ce quelqu'un a des écailles. Pour entrer dans la tanière, il faut d'abord démasquer la dragonne : écoute, compare les témoignages, et ne te fie à personne.",
+    "km": {
+     "title": "របាំងមុខ",
+     "story": "មានអ្នកកុហកនៅក្នុងវាំង ហើយអ្នកនោះមានស្រកា។ មុនចូលរូងនាគ ត្រូវស្ដាប់ ហើយប្រៀបធៀបពាក្យរបស់សាក្សី។"
+    },
+    "co": {
+     "title": "Interrogatoire à la cour",
+     "km": {
+      "title": "សួរសាក្សីក្នុងវាំង"
+     },
+     "lines": [
+      {
+       "who": "L'enquêteur",
+       "v": "m",
+       "km": "យប់មិញ បងឃើញអី?"
+      },
+      {
+       "who": "La servante",
+       "v": "f",
+       "km": "ខ្ញុំយកតែទៅឲ្យលោកស្រី។ ទ្វារបើកបន្តិច។"
+      },
+      {
+       "who": "L'enquêteur",
+       "v": "m",
+       "km": "ហើយបន្ទាប់មក?"
+      },
+      {
+       "who": "La servante",
+       "v": "f",
+       "km": "ខ្ញុំឮសំឡេងដកដង្ហើមធំៗ ដូចសត្វអញ្ចឹង។ បន្ទប់ក្ដៅណាស់ ហើយធុំក្លិនផ្សែង។"
+      },
+      {
+       "who": "L'enquêteur",
+       "v": "m",
+       "km": "បងចូលទេ?"
+      },
+      {
+       "who": "La servante",
+       "v": "f",
+       "km": "អត់ហ៊ានទេ! ខ្ញុំធ្លាក់កែវតែ ហើយរត់ចេញ។ ព្រឹកនេះ នាងឲ្យលុយខ្ញុំ ដើម្បីកុំឲ្យខ្ញុំនិយាយ។"
+      }
+     ],
+     "qs": [
+      {
+       "q": "Pourquoi la servante était-elle là ?",
+       "opts": [
+        "elle apportait à boire",
+        "elle nettoyait la chambre",
+        "elle cherchait la reine"
+       ],
+       "km": {
+        "q": "ហេតុអីអ្នកបម្រើទៅទីនោះ?",
+        "opts": [
+         "យកភេសជ្ជៈទៅ",
+         "សម្អាតបន្ទប់",
+         "រកមហាក្សត្រី"
+        ]
+       }
+      },
+      {
+       "q": "Qu'a-t-elle senti dans la pièce ?",
+       "opts": [
+        "une odeur de brûlé",
+        "un parfum de jasmin",
+        "un courant d'air froid"
+       ],
+       "km": {
+        "q": "ក្នុងបន្ទប់មានក្លិនអី?",
+        "opts": [
+         "ដូចអ្វីមួយឆេះ",
+         "ផ្កាម្លិះ",
+         "ខ្យល់ត្រជាក់"
+        ]
+       }
+      },
+      {
+       "q": "Qu'a fait la dame le lendemain ?",
+       "opts": [
+        "elle a acheté son silence",
+        "elle l'a renvoyée",
+        "elle s'est excusée"
+       ],
+       "km": {
+        "q": "ព្រឹកឡើង លោកស្រីធ្វើអី?",
+        "opts": [
+         "ឲ្យលុយកុំឲ្យប្រាប់គេ",
+         "បណ្ដេញចេញ",
+         "សុំទោស"
+        ]
+       }
+      }
+     ]
+    },
+    "items": [
+     {
+      "t": "l",
+      "say": "គេថានាងស្អាតណាស់ តែពេលយប់ ស្រមោលរបស់នាងមានស្លាប",
+      "q": "Qu'y a-t-il d'étrange chez cette femme ?",
+      "opts": [
+       "son ombre",
+       "sa voix",
+       "son parfum"
+      ],
+      "a": "son ombre",
+      "km": {
+       "q": "មានអីចម្លែក?",
+       "opts": [
+        "ស្រមោលមិនដូចមនុស្ស",
+        "សំឡេង",
+        "ក្លិនទឹកអប់"
+       ],
+       "a": "ស្រមោលមិនដូចមនុស្ស"
+      }
+     },
+     {
+      "t": "l",
+      "say": "ខ្ញុំគ្រោងនឹងប្រាប់ស្ដេច ប៉ុន្តែទាហានយាមមិនអនុញ្ញាតឲ្យខ្ញុំចូលទេ",
+      "q": "Qu'est-ce qui l'empêche de parler au roi ?",
+      "opts": [
+       "les gardes lui barrent l'entrée",
+       "le roi est parti en voyage",
+       "elle a trop peur de lui"
+      ],
+      "a": "les gardes lui barrent l'entrée",
+      "km": {
+       "q": "ហេតុអីគាត់មិនបានប្រាប់ស្ដេច?",
+       "opts": [
+        "គេមិនឲ្យចូល",
+        "ស្ដេចទៅឆ្ងាយ",
+        "គាត់ខ្លាច"
+       ],
+       "a": "គេមិនឲ្យចូល"
+      }
+     },
+     {
+      "t": "dlg",
+      "npc": {
+       "A": "Maréchal Windsor",
+       "H": "Rexxar"
+      },
+      "v": "m",
+      "line": "បងហ៊ានទៅជួបនាងទេ?",
+      "fr": "Tu oses aller la voir ?",
+      "opts": [
+       "ហ៊ាន តែខ្ញុំត្រូវតែមានអ្នកទៅជាមួយ",
+       "ហ៊ាន ខ្ញុំមានអាលែកស៊ីម្សៅ",
+       "មិនហ៊ាន ព្រោះនាគញ៉ាំបួស"
+      ],
+      "a": "ហ៊ាន តែខ្ញុំត្រូវតែមានអ្នកទៅជាមួយ"
+     },
+     {
+      "t": "g",
+      "q": "សាក្សី___នាងផ្លាស់ប្ដូររូបរាងនៅកណ្ដាលអធ្រាត្រ",
+      "fr": "Le témoin a dit qu'elle changeait d'apparence à minuit.",
+      "opts": [
+       "ប្រាប់ថា",
+       "សួរថា",
+       "ដើម្បី"
+      ],
+      "a": "ប្រាប់ថា"
+     },
+     {
+      "t": "o",
+      "fr": "Il faut absolument dire la vérité au roi.",
+      "words": [
+       "ត្រូវតែ",
+       "ប្រាប់",
+       "ការពិត",
+       "ដល់ស្ដេច"
+      ],
+      "km": {
+       "fr": "បើស្ដេចមិនដឹង ទីក្រុងទាំងមូលមានគ្រោះថ្នាក់។"
+      }
+     },
+     {
+      "t": "d",
+      "say": "នាងបោកគេទាំងអស់គ្នា"
+     },
+     {
+      "t": "t",
+      "q": "Écris « le témoin » en khmer.",
+      "a": [
+       "សាក្សី"
+      ],
+      "km": {
+       "q": "សរសេរពាក្យ៖ មនុស្សដែលឃើញរឿងផ្ទាល់ភ្នែក។"
+      }
+     },
+     {
+      "t": "c",
+      "q": "« Personne ne la croit. »",
+      "opts": [
+       "គ្មានអ្នកណាជឿនាងទេ",
+       "គ្រប់គ្នាជឿនាង",
+       "នាងមិនជឿអ្នកណាទេ"
+      ],
+      "a": "គ្មានអ្នកណាជឿនាងទេ",
+      "km": {
+       "q": "នាងស្រែកប្រាប់ការពិត តែគេសើចចំអក។"
+      }
+     }
+    ],
+    "exam": []
+   },
+   "new": [
+    {
+     "t": "l",
+     "say": "ដំបូងចៀនខ្ទឹមស បន្ទាប់មកដាក់សាច់ ហើយកុំកូរញឹកពេក",
+     "q": "Quand ajoute-t-on la viande ?",
+     "opts": [
+      "après l'ail",
+      "avant l'huile",
+      "à la toute fin"
+     ],
+     "a": "après l'ail",
+     "km": {
+      "q": "ដាក់សាច់ពេលណា?",
+      "opts": [
+       "ក្រោយខ្ទឹម",
+       "មុនប្រេង",
+       "ចុងក្រោយគេ"
+      ],
+      "a": "ក្រោយខ្ទឹម"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទូរសព្ទខ្ញុំជិតអស់ថ្មហើយ ខ្ញុំនឹងតេទៅបងវិញក្នុងមួយម៉ោងទៀត",
+     "q": "Pourquoi met-elle fin à l'appel ?",
+     "opts": [
+      "sa batterie est presque vide",
+      "elle est en réunion",
+      "le réseau est mauvais"
+     ],
+     "a": "sa batterie est presque vide",
+     "km": {
+      "q": "ហេតុអីគាត់បិទទូរសព្ទ?",
+      "opts": [
+       "ត្រូវសាកថ្ម",
+       "កំពុងប្រជុំ",
+       "គ្មានសេវា"
+      ],
+      "a": "ត្រូវសាកថ្ម"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រូទាយថាខ្ញុំនឹងមានសំណាង តែខ្ញុំជឿតែលើការខិតខំ",
+     "q": "Que pense-t-elle des prédictions ?",
+     "opts": [
+      "elle n'y croit pas vraiment",
+      "elle les note dans un carnet",
+      "elle en a très peur"
+     ],
+     "a": "elle n'y croit pas vraiment",
+     "km": {
+      "q": "គាត់គិតម៉េចពីការទាយ?",
+      "opts": [
+       "មិនសូវជឿ",
+       "កត់ទុក",
+       "ខ្លាច"
+      ],
+      "a": "មិនសូវជឿ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រូពេទ្យប្រាប់ថាខ្ញុំមិនចាំបាច់វះកាត់ទេ ថ្នាំគ្រប់គ្រាន់ហើយ",
+     "q": "Quelle est la bonne nouvelle ?",
+     "opts": [
+      "l'opération n'est pas nécessaire",
+      "elle peut quitter l'hôpital ce soir",
+      "les médicaments sont gratuits"
+     ],
+     "a": "l'opération n'est pas nécessaire",
+     "km": {
+      "q": "មានដំណឹងល្អអី?",
+      "opts": [
+       "មិនបាច់វះទេ",
+       "ចេញពីពេទ្យយប់នេះ",
+       "ថ្នាំឥតគិតថ្លៃ"
+      ],
+      "a": "មិនបាច់វះទេ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ហូបនេះគ្មានសាច់ទេ ប៉ុន្តែមានទឹកត្រី អ្នកបួសញ៉ាំមិនបានទេ",
+     "q": "Pourquoi ce plat ne convient-il pas aux végétariens ?",
+     "opts": [
+      "à cause de la sauce de poisson",
+      "à cause d'un peu de viande",
+      "à cause des œufs"
+     ],
+     "a": "à cause de la sauce de poisson",
+     "km": {
+      "q": "ហេតុអីអ្នកបួសញ៉ាំមិនបាន?",
+      "opts": [
+       "មានរបស់ធ្វើពីត្រី",
+       "មានសាច់",
+       "មានពង"
+      ],
+      "a": "មានរបស់ធ្វើពីត្រី"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កម្មវិធីនេះឥតគិតថ្លៃ តែវាសុំលេខទូរសព្ទ និងរូបថតរបស់ខ្ញុំ",
+     "q": "Pourquoi se méfie-t-elle de l'application ?",
+     "opts": [
+      "elle demande des données personnelles",
+      "elle coûte trop cher",
+      "elle consomme la batterie"
+     ],
+     "a": "elle demande des données personnelles",
+     "km": {
+      "q": "ហេតុអីគាត់មិនទុកចិត្តកម្មវិធីនេះ?",
+      "opts": [
+       "ចង់ដឹងព័ត៌មានផ្ទាល់ខ្លួន",
+       "ថ្លៃ",
+       "អស់ថ្មលឿន"
+      ],
+      "a": "ចង់ដឹងព័ត៌មានផ្ទាល់ខ្លួន"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គេថាចោរនោះជាបុគ្គលិកធនាគារ តែប៉ូលិសមិនទាន់និយាយអីទេ",
+     "q": "Que sait-on officiellement du voleur ?",
+     "opts": [
+      "rien pour l'instant",
+      "il travaille dans une banque",
+      "il a été arrêté"
+     ],
+     "a": "rien pour l'instant",
+     "km": {
+      "q": "ប៉ូលិសនិយាយអីពីចោរ?",
+      "opts": [
+       "មិនទាន់មានអី",
+       "វាធ្វើការធនាគារ",
+       "ចាប់បានហើយ"
+      ],
+      "a": "មិនទាន់មានអី"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាក់មិនឲ្យខ្ញុំមើលទូរទស្សន៍ក្រោយម៉ោងប្រាំបួនទេ",
+     "q": "Quelle est la règle à la maison ?",
+     "opts": [
+      "pas de télé tard le soir",
+      "pas de télé pendant le repas",
+      "pas de télé le matin"
+     ],
+     "a": "pas de télé tard le soir",
+     "km": {
+      "q": "ច្បាប់នៅផ្ទះជាអី?",
+      "opts": [
+       "យប់ជ្រៅ កុំមើល",
+       "ពេលញ៉ាំ កុំមើល",
+       "ពេលព្រឹក កុំមើល"
+      ],
+      "a": "យប់ជ្រៅ កុំមើល"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំកុម្ម៉ង់ស៊ុប គេយកបង្អែមមកឲ្យ ហើយវាឆ្ងាញ់ណាស់!",
+     "q": "Que s'est-il passé au restaurant ?",
+     "opts": [
+      "on s'est trompé, mais elle était contente",
+      "la soupe était froide",
+      "elle a oublié de commander"
+     ],
+     "a": "on s'est trompé, mais elle était contente",
+     "km": {
+      "q": "នៅភោជនីយដ្ឋានមានរឿងអី?",
+      "opts": [
+       "យកខុស តែគាត់ចូលចិត្ត",
+       "ស៊ុបត្រជាក់",
+       "ភ្លេចកុម្ម៉ង់"
+      ],
+      "a": "យកខុស តែគាត់ចូលចិត្ត"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឆ្នាំក្រោយ យើងគ្រោងដាក់ថាមពលព្រះអាទិត្យលើដំបូល ដើម្បីកាត់បន្ថយថ្លៃភ្លើង",
+     "q": "Quel est leur objectif ?",
+     "opts": [
+      "payer moins d'électricité",
+      "vendre la maison plus cher",
+      "avoir de l'eau chaude"
+     ],
+     "a": "payer moins d'électricité",
+     "km": {
+      "q": "គោលដៅរបស់គេជាអី?",
+      "opts": [
+       "ចំណាយភ្លើងតិច",
+       "លក់ផ្ទះថ្លៃ",
+       "មានទឹកក្ដៅ"
+      ],
+      "a": "ចំណាយភ្លើងតិច"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មនុស្សយន្តនេះចេះសម្អាតផ្ទះ តែវាខ្លាចឆ្មារបស់ខ្ញុំ",
+     "q": "Quel est le problème du robot ?",
+     "opts": [
+      "le chat lui fait peur",
+      "il casse les verres",
+      "il se décharge trop vite"
+     ],
+     "a": "le chat lui fait peur",
+     "km": {
+      "q": "មនុស្សយន្តមានបញ្ហាអី?",
+      "opts": [
+       "វាភ័យពេលឃើញឆ្មា",
+       "បំបែកកែវ",
+       "អស់ថ្មលឿន"
+      ],
+      "a": "វាភ័យពេលឃើញឆ្មា"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដៃខ្ញុំហើម ប៉ុន្តែឆ្អឹងមិនបាក់ទេ គ្រាន់តែត្រូវសម្រាក",
+     "q": "Comment va son bras ?",
+     "opts": [
+      "il est gonflé, mais pas cassé",
+      "il est cassé à deux endroits",
+      "il est guéri depuis hier"
+     ],
+     "a": "il est gonflé, mais pas cassé",
+     "km": {
+      "q": "ដៃគាត់យ៉ាងម៉េច?",
+      "opts": [
+       "ធំជាងធម្មតា តែឆ្អឹងល្អ",
+       "បាក់ពីរកន្លែង",
+       "ជាហើយ"
+      ],
+      "a": "ធំជាងធម្មតា តែឆ្អឹងល្អ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំចែករំលែកអត្ថបទនេះ អ្នកសរសេរលុបវាចោលហើយ",
+     "q": "Pourquoi ne faut-il pas partager l'article ?",
+     "opts": [
+      "son auteur l'a retiré",
+      "il est trop long",
+      "il est en anglais"
+     ],
+     "a": "son auteur l'a retiré",
+     "km": {
+      "q": "ហេតុអីកុំចែករំលែក?",
+      "opts": [
+       "អ្នកសរសេរយកវាចេញវិញ",
+       "វែងពេក",
+       "ជាភាសាអង់គ្លេស"
+      ],
+      "a": "អ្នកសរសេរយកវាចេញវិញ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ប្រហែលជាគាត់មក ប្រហែលជាអត់ តែប្រពន្ធគាត់ប្រាកដជាមក",
+     "q": "Qui viendra à coup sûr ?",
+     "opts": [
+      "sa femme",
+      "lui",
+      "tous les deux"
+     ],
+     "a": "sa femme",
+     "km": {
+      "q": "អ្នកណាមកប្រាកដ?",
+      "opts": [
+       "ប្រពន្ធ",
+       "គាត់",
+       "ទាំងពីរ"
+      ],
+      "a": "ប្រពន្ធ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maréchal Windsor",
+      "H": "Rexxar"
+     },
+     "v": "m",
+     "line": "មានព័ត៌មានអីពីនាគ?",
+     "fr": "Quelles nouvelles du dragon ?",
+     "opts": [
+      "គេថាវាស្ថិតក្នុងរូងភ្នំ ក្បែរបឹង",
+      "គេថាវាចំហុយបង្គាឲ្យយើង",
+      "គេថាវាមានសក់រួញពណ៌ស"
+     ],
+     "a": "គេថាវាស្ថិតក្នុងរូងភ្នំ ក្បែរបឹង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maréchal Windsor",
+      "H": "Rexxar"
+     },
+     "v": "m",
+     "line": "បងរងរបួសទេ?",
+     "fr": "Tu es blessé ?",
+     "opts": [
+      "បន្តិចទេ គ្រាន់តែស្បែករមាស់",
+      "បន្តិចទេ គ្រាន់តែម្ហូបប្រៃ",
+      "ត្រូវហើយ ខ្ញុំគ្រោងទៅលេងសមុទ្រ"
+     ],
+     "a": "បន្តិចទេ គ្រាន់តែស្បែករមាស់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maréchal Windsor",
+      "H": "Rexxar"
+     },
+     "v": "m",
+     "line": "គេសួរថា តើយើងមានផែនការអី។",
+     "fr": "On demande quel est notre plan.",
+     "opts": [
+      "ដំបូង យើងស្ងៀម បន្ទាប់មក យើងចូលតាមក្រោយ",
+      "ដំបូង យើងចៀនត្រី បន្ទាប់មក យើងជល់កែវ",
+      "ម្សិលមិញ ផែនការរបស់យើងឆ្ងាញ់ណាស់"
+     ],
+     "a": "ដំបូង យើងស្ងៀម បន្ទាប់មក យើងចូលតាមក្រោយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maréchal Windsor",
+      "H": "Rexxar"
+     },
+     "v": "m",
+     "line": "ថ្នាំបុរាណនេះមានប្រសិទ្ធភាពទេ?",
+     "fr": "Ce remède est-il efficace ?",
+     "opts": [
+      "មាន លេបម្ដង បាត់ឈឺភ្លាម",
+      "មាន វាថតវីដេអូបានស្អាត",
+      "អត់ទេ វាមានចំណងជើងខ្លី"
+     ],
+     "a": "មាន លេបម្ដង បាត់ឈឺភ្លាម"
+    },
+    {
+     "t": "d",
+     "say": "គេថានាគកំពុងដេកលក់"
+    },
+    {
+     "t": "d",
+     "say": "កុំដកដង្ហើមខ្លាំងពេក"
+    },
+    {
+     "t": "d",
+     "say": "មនុស្សទាំងអស់ត្រូវតែរត់"
+    },
+    {
+     "t": "d",
+     "say": "ដំបូងស្ដាប់ បន្ទាប់មកឆ្លើយ"
+    }
+   ],
+   "km": {
+    "revise": "មេរៀន A2-05 ដល់ A2-08 · ស្ដាប់ស្ទើរទាំងអស់"
+   }
+  },
+  {
+   "id": "zg",
+   "name": "Zul'Gurub",
+   "need": "a2-12",
+   "units": [
+    "a2-09",
+    "a2-10",
+    "a2-11",
+    "a2-12"
+   ],
+   "zone": "Vallée de Strangleronce",
+   "tier": 1.3,
+   "last": 1.45,
+   "code": "Raid 3",
+   "revise": "Unités A2-09 à A2-12",
+   "quest": {
+    "id": "acc",
+    "title": "Le Sang du dieu",
+    "giver": {
+     "A": "Molthor, veilleur de Yojamba",
+     "H": "Molthor, veilleur de Yojamba"
+    },
+    "story": "Sur l'île de Yojamba, Molthor scrute la jungle. « Ils ont rappelé Hakkar. » Il lui faut quelqu'un qui sache se préparer, lire un règlement de temple et raconter la suite… s'il y en a une.",
+    "km": {
+     "title": "ឈាមរបស់ព្រះ",
+     "story": "នៅលើកោះ Yojamba លោក Molthor មើលព្រៃ។ «គេហៅ Hakkar មកវិញហើយ។» គាត់ត្រូវការមនុស្សម្នាក់ដែលចេះរៀបចំខ្លួន ចេះអានច្បាប់ប្រាសាទ ហើយចេះនិទានរឿងបន្ត…"
+    },
+    "ce": {
+     "doc": {
+      "kind": "panneau",
+      "label": "Règlement du temple, version trolle",
+      "title": "ច្បាប់ប្រាសាទ Zul'Gurub",
+      "lines": [
+       "ចូលបានតែពេលថ្ងៃរះប៉ុណ្ណោះ។",
+       "អ្នកដែលធ្វើឲ្យខ្លាភ្ញាក់ ត្រូវលេងជាមួយវា។",
+       "ហាមឃាត់ការស្ទូចត្រីក្នុងទឹកពិសិដ្ឋ លើកលែងតែអ្នកមាននុយភក់។",
+       "ប្រសិនបើ Mandokir មើលមុខអ្នក កុំកម្រើក កុំនិយាយ។",
+       "ដោយសារមានពស់ច្រើន សូមមើលជើងមុនពេលអង្គុយ។",
+       "យើងមិនទទួលខុសត្រូវលើឈាមដែលបាត់ទេ។"
+      ],
+      "km": {
+       "label": "ផ្លាកនៅមាត់ប្រាសាទ"
+      }
+     },
+     "qs": [
+      {
+       "q": "Que faire si Mandokir te fixe ?",
+       "opts": [
+        "rester immobile",
+        "courir vers la sortie",
+        "lui offrir un poisson"
+       ],
+       "km": {
+        "q": "បើ Mandokir មើលមុខ ធ្វើម៉េច?",
+        "opts": [
+         "នៅស្ងៀម",
+         "រត់ចេញ",
+         "ឲ្យត្រីគាត់"
+        ]
+       }
+      },
+      {
+       "q": "Qui a le droit de pêcher ?",
+       "opts": [
+        "celui qui a le bon appât",
+        "celui qui arrive à l'aube",
+        "les amis des tigres"
+       ],
+       "km": {
+        "q": "អ្នកណាស្ទូចត្រីបាន?",
+        "opts": [
+         "អ្នកមាននុយត្រឹមត្រូវ",
+         "អ្នកមកពីព្រលឹម",
+         "មិត្តរបស់ខ្លា"
+        ]
+       }
+      },
+      {
+       "q": "Pourquoi regarder où l'on s'assoit ?",
+       "opts": [
+        "il y a des reptiles",
+        "le sol est mouillé",
+        "les pierres sont brûlantes"
+       ],
+       "km": {
+        "q": "ហេតុអីមើលមុនអង្គុយ?",
+        "opts": [
+         "មានសត្វគ្មានជើង",
+         "ដីសើម",
+         "ថ្មក្ដៅ"
+        ]
+       }
+      }
+     ]
+    },
+    "items": [
+     {
+      "t": "c",
+      "q": "« Au cas où tu te perdrais, suis la rivière. »",
+      "opts": [
+       "ប្រសិនបើបងវង្វេង សូមដើរតាមទន្លេ",
+       "ដោយសារបងវង្វេង បងដើរតាមទន្លេ",
+       "បងវង្វេង ទើបបងឃើញទន្លេ"
+      ],
+      "a": "ប្រសិនបើបងវង្វេង សូមដើរតាមទន្លេ",
+      "km": {
+       "q": "មុនមិត្តចូលព្រៃ អ្នកឲ្យដំបូន្មានគាត់។"
+      }
+     },
+     {
+      "t": "l",
+      "say": "កាន់តែចូលជ្រៅ ព្រៃកាន់តែស្ងាត់ វាមិនធម្មតាទេ",
+      "q": "Qu'est-ce qui l'inquiète ?",
+      "opts": [
+       "le silence de la jungle",
+       "la chaleur de la jungle",
+       "la boue sur le chemin"
+      ],
+      "a": "le silence de la jungle",
+      "km": {
+       "q": "អ្វីធ្វើឲ្យគាត់បារម្ភ?",
+       "opts": [
+        "គ្មានសំឡេងសត្វ",
+        "ក្ដៅ",
+        "ភក់លើផ្លូវ"
+       ],
+       "a": "គ្មានសំឡេងសត្វ"
+      }
+     },
+     {
+      "t": "dlg",
+      "npc": {
+       "A": "Molthor, veilleur de Yojamba",
+       "H": "Molthor, veilleur de Yojamba"
+      },
+      "v": "m",
+      "line": "បងត្រៀមសម្ភារៈអីខ្លះ?",
+      "fr": "Tu as préparé quel équipement ?",
+      "opts": [
+       "តង់ ពិល ហើយនិងអាវភ្លៀង",
+       "បរិញ្ញា ពិន្ទុ ហើយនិងអាហារូបករណ៍",
+       "ដោយសារ ទើប ហើយនិងដូច្នេះ"
+      ],
+      "a": "តង់ ពិល ហើយនិងអាវភ្លៀង"
+     },
+     {
+      "t": "g",
+      "q": "ហាមឃាត់___ប្រមាញ់ក្នុងតំបន់ប្រាសាទ",
+      "fr": "Il est strictement interdit de chasser dans la zone du temple.",
+      "opts": [
+       "ការ",
+       "ភាព",
+       "ពេល"
+      ],
+      "a": "ការ"
+     },
+     {
+      "t": "o",
+      "fr": "J'espère que personne ne sera blessé.",
+      "words": [
+       "ខ្ញុំសង្ឃឹមថា",
+       "គ្មានអ្នកណា",
+       "រងរបួស",
+       "ទេ"
+      ],
+      "km": {
+       "fr": "មុនចេញដំណើរ អ្នកមើលមុខមិត្តម្នាក់ៗ។"
+      }
+     },
+     {
+      "t": "e",
+      "ctx": "« Le guide a de l'expérience. »",
+      "toks": [
+       "អ្នកប្រមាញ់",
+       "មាន",
+       "បទពិសោធន៍"
+      ],
+      "bad": 0,
+      "fix": "អ្នកនាំផ្លូវមានបទពិសោធន៍",
+      "km": {
+       "ctx": "គាត់បង្ហាញផ្លូវទេសចរដប់ឆ្នាំហើយ។"
+      }
+     },
+     {
+      "t": "t",
+      "q": "Écris « se préparer » en khmer.",
+      "a": [
+       "ត្រៀមខ្លួន"
+      ],
+      "km": {
+       "q": "សរសេរពាក្យ៖ រៀបចំអ្វីៗមុនពេលចេញ។ (ត្រៀម…)"
+      }
+     },
+     {
+      "t": "d",
+      "say": "កុំបោះបង់ ព្យាយាមម្ដងទៀត"
+     },
+     {
+      "t": "s",
+      "cats": [
+       "Dangers de la jungle",
+       "Bonnes idées"
+      ],
+      "items": [
+       [
+        "ពស់",
+        0
+       ],
+       [
+        "អន្ទាក់",
+        0
+       ],
+       [
+        "វង្វេង",
+        0
+       ],
+       [
+        "ជ្រោះ",
+        0
+       ],
+       [
+        "អ្នកនាំផ្លូវ",
+        1
+       ],
+       [
+        "ផែនទី",
+        1
+       ],
+       [
+        "ត្រៀមខ្លួន",
+        1
+       ]
+      ],
+      "km": {
+       "cats": [
+        "គ្រោះថ្នាក់ក្នុងព្រៃ",
+        "គំនិតល្អ"
+       ]
+      }
+     }
+    ],
+    "exam": []
+   },
+   "new": [
+    {
+     "t": "c",
+     "q": "« À cause de la sécheresse, le prix du riz augmente. »",
+     "opts": [
+      "ដោយសាររាំងស្ងួត តម្លៃអង្ករកើនឡើង",
+      "ដោយសារតម្លៃអង្ករ រាំងស្ងួតកើនឡើង",
+      "ទោះបីរាំងស្ងួត តម្លៃអង្ករថយចុះ"
+     ],
+     "a": "ដោយសាររាំងស្ងួត តម្លៃអង្ករកើនឡើង",
+     "km": {
+      "q": "គ្មានភ្លៀង ស្រូវងាប់… ហើយនៅផ្សារ?"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il n'y a que toi qui puisses m'aider. »",
+     "opts": [
+      "មានតែបងអាចជួយខ្ញុំបាន",
+      "បងអាចជួយតែខ្លួនឯង",
+      "គ្មានអ្នកណាចង់ឲ្យខ្ញុំជួយទេ"
+     ],
+     "a": "មានតែបងអាចជួយខ្ញុំបាន",
+     "km": {
+      "q": "អ្នកសួរមនុស្សទាំងអស់ហើយ។ នៅសល់មិត្តម្នាក់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Essaie cette chemise pour voir ! »",
+     "opts": [
+      "សាកពាក់អាវនេះមើល!",
+      "កុំពាក់អាវនេះ!",
+      "លក់អាវនេះទៅ!"
+     ],
+     "a": "សាកពាក់អាវនេះមើល!",
+     "km": {
+      "q": "នៅហាង មិត្តអ្នកមិនប្រាកដ។ អ្នកលើកទឹកចិត្តគាត់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je l'ai laissé partir. »",
+     "opts": [
+      "ខ្ញុំបណ្ដោយឲ្យគាត់ទៅ",
+      "ខ្ញុំបង្ខំឲ្យគាត់ទៅ",
+      "ខ្ញុំហាមមិនឲ្យគាត់ទៅ"
+     ],
+     "a": "ខ្ញុំបណ្ដោយឲ្យគាត់ទៅ",
+     "km": {
+      "q": "គាត់ចង់ចេញ។ អ្នកមិនឃាត់គាត់ទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់បានអាហារូបករណ៍ តែគាត់សម្រេចចិត្តនៅមើលថែម៉ាក់",
+     "q": "Pourquoi n'est-il pas parti étudier ?",
+     "opts": [
+      "pour s'occuper de sa mère",
+      "faute d'argent",
+      "à cause de ses notes"
+     ],
+     "a": "pour s'occuper de sa mère",
+     "km": {
+      "q": "ហេតុអីគាត់មិនទៅរៀន?",
+      "opts": [
+       "ម៉ាក់ត្រូវការគាត់",
+       "គ្មានលុយ",
+       "ពិន្ទុមិនល្អ"
+      ],
+      "a": "ម៉ាក់ត្រូវការគាត់"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើយើងមិនកាត់បន្ថយជាតិប្លាស្ទិក សមុទ្រនឹងមានដបច្រើនជាងត្រី",
+     "q": "De quoi avertit-elle ?",
+     "opts": [
+      "de la pollution de la mer",
+      "de la montée des eaux",
+      "du prix du poisson"
+     ],
+     "a": "de la pollution de la mer",
+     "km": {
+      "q": "គាត់ព្រមានពីអី?",
+      "opts": [
+       "សំរាមក្នុងសមុទ្រ",
+       "ទឹកឡើង",
+       "ត្រីថ្លៃ"
+      ],
+      "a": "សំរាមក្នុងសមុទ្រ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជើងយន្តហោះត្រូវពន្យារពេលប្រាំម៉ោង យើងគេងលើកាបូប",
+     "q": "Comment ont-ils passé l'attente ?",
+     "opts": [
+      "en dormant sur leurs sacs",
+      "en visitant la ville",
+      "en mangeant au restaurant"
+     ],
+     "a": "en dormant sur leurs sacs",
+     "km": {
+      "q": "ពេលចាំ គេធ្វើអី?",
+      "opts": [
+       "គេងនៅព្រលាន",
+       "ដើរលេងក្រុង",
+       "ញ៉ាំនៅភោជនីយដ្ឋាន"
+      ],
+      "a": "គេងនៅព្រលាន"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនខ្លាចកម្ពស់ទេ ខ្ញុំខ្លាចតែធ្លាក់",
+     "q": "Que veut dire cette plaisanterie ?",
+     "opts": [
+      "elle a quand même le vertige",
+      "elle adore l'escalade",
+      "elle n'a peur de rien"
+     ],
+     "a": "elle a quand même le vertige",
+     "km": {
+      "q": "គាត់និយាយលេងថាអី?",
+      "opts": [
+       "តាមពិតគាត់ខ្លាច",
+       "ចូលចិត្តឡើងភ្នំ",
+       "មិនខ្លាចអីសោះ"
+      ],
+      "a": "តាមពិតគាត់ខ្លាច"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលនោះ ខ្ញុំធ្វើការដោយស្ម័គ្រចិត្ត ក្រោយមកគេជ្រើសរើសខ្ញុំជាបុគ្គលិក",
+     "q": "Comment a-t-elle obtenu son poste ?",
+     "opts": [
+      "en commençant comme bénévole",
+      "en passant un concours",
+      "grâce à son oncle"
+     ],
+     "a": "en commençant comme bénévole",
+     "km": {
+      "q": "គាត់បានការងារយ៉ាងម៉េច?",
+      "opts": [
+       "ដំបូងធ្វើដោយគ្មានប្រាក់ខែ",
+       "ប្រឡង",
+       "មានពូជួយ"
+      ],
+      "a": "ដំបូងធ្វើដោយគ្មានប្រាក់ខែ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___ចង់បានលទ្ធផលល្អ ត្រូវហ្វឹកហាត់",
+     "fr": "Si l'on veut de bons résultats, il faut s'entraîner.",
+     "opts": [
+      "បើ",
+      "ទើប",
+      "ដោយសារ"
+     ],
+     "a": "បើ"
+    },
+    {
+     "t": "g",
+     "q": "ម៉ាក់ចង់___ខ្ញុំរៀបការឆ្នាំនេះ",
+     "fr": "Maman veut que je me marie cette année.",
+     "opts": [
+      "ឲ្យ",
+      "ថា",
+      "តែ"
+     ],
+     "a": "ឲ្យ"
+    },
+    {
+     "t": "g",
+     "q": "ដាក់ថ្មជុំវិញភ្លើង ___ឲ្យឆេះព្រៃ",
+     "fr": "Mets des pierres autour du feu pour ne pas brûler la forêt.",
+     "opts": [
+      "ដើម្បីកុំ",
+      "ដោយសារ",
+      "ទោះបី"
+     ],
+     "a": "ដើម្បីកុំ"
+    },
+    {
+     "t": "g",
+     "q": "កាន់តែឡើងខ្ពស់ ខ្យល់___ត្រជាក់",
+     "fr": "Plus on monte, plus l'air est froid.",
+     "opts": [
+      "កាន់តែ",
+      "ជាងគេ",
+      "មិនសូវ"
+     ],
+     "a": "កាន់តែ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមិន___សួរគ្រូទេ ខ្ញុំខ្មាសអៀន",
+     "fr": "Je n'ose pas interroger le professeur, je suis timide.",
+     "opts": [
+      "ហ៊ាន",
+      "ត្រូវ",
+      "ធ្លាប់"
+     ],
+     "a": "ហ៊ាន"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai voyagé seul, donc j'ai appris vite.",
+     "words": [
+      "ខ្ញុំធ្វើដំណើរម្នាក់ឯង",
+      "ដូច្នេះ",
+      "ខ្ញុំរៀនបាន",
+      "លឿន"
+     ],
+     "km": {
+      "fr": "គ្មានអ្នកនាំផ្លូវ គ្មានមិត្ត៖ ត្រូវតែនិយាយខ្មែរ!"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "L'agriculteur protège sa récolte des oiseaux.",
+     "words": [
+      "កសិករ",
+      "ការពារ",
+      "ដំណាំ",
+      "ពីសត្វស្លាប"
+     ],
+     "km": {
+      "fr": "គាត់ដាក់មនុស្សធ្វើពីចំបើងក្នុងស្រែ។"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Cette espèce de tortue a presque disparu.",
+     "words": [
+      "អណ្ដើកពូជនេះ",
+      "ជិត",
+      "ផុតពូជ",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "នៅសល់តែម្ភៃក្បាលក្នុងពិភពលោក។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a raté son bus à cause d'une vache. »",
+     "toks": [
+      "គាត់",
+      "កក់ទុក",
+      "រថយន្តក្រុង",
+      "ដោយសារគោមួយ"
+     ],
+     "bad": 1,
+     "fix": "គាត់ខករថយន្តក្រុងដោយសារគោមួយ",
+     "km": {
+      "ctx": "គោឈរកណ្ដាលផ្លូវ ហើយឡានចេញទៅបាត់។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous sommes contre ce projet d'usine. »",
+     "toks": [
+      "យើង",
+      "គាំទ្រ",
+      "គម្រោងរោងចក្រនេះ"
+     ],
+     "bad": 1,
+     "fix": "យើងប្រឆាំងគម្រោងរោងចក្រនេះ",
+     "km": {
+      "ctx": "រោងចក្រនឹងបំពុលទន្លេ។ គ្រប់គ្នាស្រែកថា «អត់ទេ!»។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Molthor, veilleur de Yojamba",
+      "H": "Molthor, veilleur de Yojamba"
+     },
+     "v": "m",
+     "line": "បើ Hakkar ភ្ញាក់ យើងធ្វើម៉េច?",
+     "fr": "Si Hakkar se réveille, on fait quoi ?",
+     "opts": [
+      "យើងនៅជាមួយគ្នា ហើយកុំបោះបង់",
+      "យើងកក់សណ្ឋាគារ ហើយបង់ពន្ធ",
+      "យើងបានឃើញគាត់ឆ្នាំមុន"
+     ],
+     "a": "យើងនៅជាមួយគ្នា ហើយកុំបោះបង់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Molthor, veilleur de Yojamba",
+      "H": "Molthor, veilleur de Yojamba"
+     },
+     "v": "m",
+     "line": "ហេតុអីបងមកឆ្ងាយម្ល៉េះ?",
+     "fr": "Pourquoi être venu de si loin ?",
+     "opts": [
+      "ខ្ញុំស្រមៃចង់ផ្សងព្រេងតាំងពីតូច",
+      "ខ្ញុំភ្លេចបិទទូរទស្សន៍តាំងពីតូច",
+      "ដើម្បីកុំឲ្យប្រេងឡើងថ្លៃ"
+     ],
+     "a": "ខ្ញុំស្រមៃចង់ផ្សងព្រេងតាំងពីតូច"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Sur la plage",
+      "Dans la forêt"
+     ],
+     "items": [
+      [
+       "រលក",
+       0
+      ],
+      [
+       "មុជទឹក",
+       0
+      ],
+      [
+       "អណ្ដើក",
+       0
+      ],
+      [
+       "ខ្សាច់",
+       0
+      ],
+      [
+       "ដើរព្រៃ",
+       1
+      ],
+      [
+       "ឫស",
+       1
+      ],
+      [
+       "ដំរី",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅឆ្នេរ",
+       "ក្នុងព្រៃ"
+      ]
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « abandonner » en khmer.",
+     "a": [
+      "បោះបង់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ឈប់ព្យាយាម ព្រោះពិបាកពេក។ (បោះ…)"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la frontière » en khmer.",
+     "a": [
+      "ព្រំដែន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ចន្លោះប្រទេសពីរ មានប៉ូលិស និងគយ។ (ព្រំ…)"
+     }
+    }
+   ],
+   "km": {
+    "revise": "មេរៀន A2-09 ដល់ A2-12"
+   }
+  },
+  {
+   "id": "bwl",
+   "name": "Repaire de l'Aile noire",
+   "need": "mc+ony",
+   "units": [
+    "a2-01",
+    "a2-02",
+    "a2-03",
+    "a2-04",
+    "a2-05",
+    "a2-06",
+    "a2-07",
+    "a2-08",
+    "a2-09",
+    "a2-10",
+    "a2-11",
+    "a2-12"
+   ],
+   "zone": "Steppes ardentes",
+   "tier": 1.4,
+   "last": 1.6,
+   "code": "Raid 4",
+   "revise": "Tout le A2, grammaire d'abord",
+   "quest": {
+    "id": "acc",
+    "title": "La mainmise de Drakkisath",
+    "giver": {
+     "A": "Vaelastrasz, le dragon rouge",
+     "H": "Vaelastrasz, le dragon rouge"
+    },
+    "story": "Au sommet du Pic Rochenoire, un dragon rouge enchaîné te parle à voix basse. Nefarian l'a trahi, et il te reste peu de temps. Écoute son dernier récit, puis pose la main sur l'orbe.",
+    "km": {
+     "title": "គោលបញ្ជារបស់ Drakkisath",
+     "story": "នៅកំពូល Pic Rochenoire នាគក្រហមជាប់ច្រវាក់និយាយខ្សឹប។ Nefarian ក្បត់គាត់ ហើយពេលវេលានៅសល់តិច។ ស្ដាប់រឿងចុងក្រោយរបស់គាត់ រួចដាក់ដៃលើគ្រាប់មន្ត។"
+    },
+    "co": {
+     "title": "Le dernier récit de Vaelastrasz",
+     "km": {
+      "title": "រឿងចុងក្រោយរបស់នាគក្រហម"
+     },
+     "lines": [
+      {
+       "who": "Vaelastrasz",
+       "v": "m",
+       "km": "ស្ដាប់ខ្ញុំ… កាលពីមុន ខ្ញុំជាមិត្តរបស់មនុស្ស។"
+      },
+      {
+       "who": "Le héros",
+       "v": "f",
+       "km": "មានរឿងអីកើតឡើង?"
+      },
+      {
+       "who": "Vaelastrasz",
+       "v": "m",
+       "km": "Nefarian ធ្វើពុតជាចង់ចរចា។ ខ្ញុំទៅម្នាក់ឯង ទោះបីគេប្រាប់ថាកុំទៅក៏ដោយ។"
+      },
+      {
+       "who": "Le héros",
+       "v": "f",
+       "km": "ហើយគាត់ចាប់បង?"
+      },
+      {
+       "who": "Vaelastrasz",
+       "v": "m",
+       "km": "ត្រូវហើយ។ គាត់ចាក់ថ្នាំពុលខ្ញុំ។ កាន់តែយូរ ខ្ញុំកាន់តែភ្លេចខ្លួន។"
+      },
+      {
+       "who": "Le héros",
+       "v": "f",
+       "km": "តើខ្ញុំអាចជួយបងយ៉ាងម៉េច?"
+      },
+      {
+       "who": "Vaelastrasz",
+       "v": "m",
+       "km": "ខ្ញុំឲ្យកម្លាំងខ្ញុំទៅបង។ វានឹងដុតបង តែបងនឹងវាយបានខ្លាំង។ ប្រញាប់ឡើង!"
+      }
+     ],
+     "qs": [
+      {
+       "q": "Quelle erreur a-t-il commise ?",
+       "opts": [
+        "il est allé seul au rendez-vous",
+        "il a menti à ses amis",
+        "il a attaqué le premier"
+       ],
+       "km": {
+        "q": "គាត់ធ្វើខុសអី?",
+        "opts": [
+         "ទៅជួបដោយគ្មានអ្នកណា",
+         "កុហកមិត្ត",
+         "វាយមុន"
+        ]
+       }
+      },
+      {
+       "q": "Que se passe-t-il avec le temps ?",
+       "opts": [
+        "il perd peu à peu la mémoire",
+        "ses ailes guérissent",
+        "le poison disparaît"
+       ],
+       "km": {
+        "q": "ពេលវេលាកន្លងទៅ មានអី?",
+        "opts": [
+         "បាត់ការចងចាំបន្តិចម្ដងៗ",
+         "ស្លាបជា",
+         "ពិសបាត់"
+        ]
+       }
+      },
+      {
+       "q": "Quel est l'inconvénient de son cadeau ?",
+       "opts": [
+        "il brûle celui qui le reçoit",
+        "il ne dure qu'une seconde",
+        "il rend sourd"
+       ],
+       "km": {
+        "q": "អំណោយរបស់គាត់មិនល្អត្រង់ណា?",
+        "opts": [
+         "វាធ្វើឲ្យអ្នកទទួលរលាក",
+         "នៅតែមួយវិនាទី",
+         "ធ្វើឲ្យថ្លង់"
+        ]
+       }
+      }
+     ]
+    },
+    "items": [
+     {
+      "t": "g",
+      "q": "ខ្ញុំ___នាងបោក តាំងពីថ្ងៃទីមួយ",
+      "fr": "Je me suis fait tromper par elle dès le premier jour.",
+      "opts": [
+       "ត្រូវ",
+       "ឲ្យ",
+       "នឹង"
+      ],
+      "a": "ត្រូវ"
+     },
+     {
+      "t": "g",
+      "q": "___ខ្ញុំជានាគ ខ្ញុំក៏ចេះខ្លាចដែរ",
+      "fr": "Même si je suis un dragon, je sais aussi avoir peur.",
+      "opts": [
+       "ទោះបី",
+       "ដោយសារ",
+       "ដើម្បី"
+      ],
+      "a": "ទោះបី"
+     },
+     {
+      "t": "g",
+      "q": "គេបង្ខំ___ខ្ញុំប្រយុទ្ធជាមួយមិត្ត",
+      "fr": "On me force à me battre contre mes amis.",
+      "opts": [
+       "ឲ្យ",
+       "ថា",
+       "ពី"
+      ],
+      "a": "ឲ្យ"
+     },
+     {
+      "t": "g",
+      "q": "នៅសល់ពេល___បន្តិចប៉ុណ្ណោះ",
+      "fr": "Il ne reste que peu de temps.",
+      "opts": [
+       "តែ",
+       "ទើប",
+       "កាន់តែ"
+      ],
+      "a": "តែ"
+     },
+     {
+      "t": "o",
+      "fr": "Si tu ne m'arrêtes pas, je te tuerai.",
+      "words": [
+       "បើបង",
+       "មិនឃាត់ខ្ញុំ",
+       "ខ្ញុំនឹង",
+       "សម្លាប់បង"
+      ],
+      "km": {
+       "fr": "មន្តរបស់ Nefarian ធ្វើឲ្យ Vaelastrasz លែងគ្រប់គ្រងខ្លួន។"
+      }
+     },
+     {
+      "t": "o",
+      "fr": "Il a fait semblant d'être un ami.",
+      "words": [
+       "គាត់",
+       "ធ្វើពុតជា",
+       "មិត្ត",
+       "ល្អ"
+      ],
+      "km": {
+       "fr": "គាត់ញញឹម គាត់ជួយ… តែគាត់គ្រោងក្បត់។"
+      }
+     },
+     {
+      "t": "dlg",
+      "npc": {
+       "A": "Vaelastrasz, le dragon rouge",
+       "H": "Vaelastrasz, le dragon rouge"
+      },
+      "v": "m",
+      "line": "បងអាចឲ្យខ្ញុំទុកចិត្តបានទេ?",
+      "fr": "Puis-je te faire confiance ?",
+      "opts": [
+       "បាន ខ្ញុំនឹងមិនបោះបង់បងទេ",
+       "បាន ខ្ញុំនឹងចៀនខ្ទឹមបារាំង",
+       "មិនបាន ព្រោះថ្ងៃនេះត្រជាក់"
+      ],
+      "a": "បាន ខ្ញុំនឹងមិនបោះបង់បងទេ"
+     },
+     {
+      "t": "d",
+      "say": "កាន់តែយូរ កាន់តែឈឺ"
+     },
+     {
+      "t": "e",
+      "ctx": "« Je lui ai demandé s'il souffrait. »",
+      "toks": [
+       "ខ្ញុំ",
+       "ឆ្លើយថា",
+       "គាត់ឈឺឬទេ"
+      ],
+      "bad": 1,
+      "fix": "ខ្ញុំសួរថាគាត់ឈឺឬទេ",
+      "km": {
+       "ctx": "អ្នកឃើញនាគញ័រ។ អ្នកចង់ដឹង។"
+      }
+     }
+    ],
+    "exam": []
+   },
+   "new": [
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀនខ្មែរ___ឆ្នាំទៅមិញមក",
+     "fr": "J'apprends le khmer depuis l'an dernier.",
+     "opts": [
+      "តាំងពី",
+      "ក្នុង",
+      "រហូត"
+     ],
+     "a": "តាំងពី"
+    },
+    {
+     "t": "g",
+     "q": "___ខ្ញុំហត់ ខ្ញុំក៏ទៅរៀនដែរ",
+     "fr": "Même si je suis fatigué, je vais en cours.",
+     "opts": [
+      "ទោះបី",
+      "ព្រោះ",
+      "ឲ្យតែ"
+     ],
+     "a": "ទោះបី"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___មើលកុននេះទេ តែខ្ញុំចង់មើល",
+     "fr": "Je n'ai jamais vu ce film, mais j'aimerais bien.",
+     "opts": [
+      "មិនធ្លាប់",
+      "មិនត្រូវ",
+      "មិនគួរ"
+     ],
+     "a": "មិនធ្លាប់"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___មកដល់ សក់នៅសើម",
+     "fr": "Il vient juste d'arriver, ses cheveux sont encore mouillés.",
+     "opts": [
+      "ទើបតែ",
+      "ទើប",
+      "គ្រោង"
+     ],
+     "a": "ទើបតែ"
+    },
+    {
+     "t": "g",
+     "q": "បងនឹងប្រឡងជាប់ ___បងរៀនរាល់ថ្ងៃ",
+     "fr": "Tu réussiras ton examen, pourvu que tu étudies tous les jours.",
+     "opts": [
+      "ឲ្យតែ",
+      "ទោះបី",
+      "មុន"
+     ],
+     "a": "ឲ្យតែ"
+    },
+    {
+     "t": "g",
+     "q": "ក្នុងបីថ្ងៃ___ យើងនឹងដល់ព្រំដែន",
+     "fr": "Dans trois jours, nous serons à la frontière.",
+     "opts": [
+      "ទៀត",
+      "មុន",
+      "ហើយ"
+     ],
+     "a": "ទៀត"
+    },
+    {
+     "t": "g",
+     "q": "___ដាំទឹក បន្ទាប់មកដាក់មី",
+     "fr": "D'abord, fais bouillir l'eau ; ensuite, mets les nouilles.",
+     "opts": [
+      "ដំបូង",
+      "ចុងក្រោយ",
+      "ក្រោយពេល"
+     ],
+     "a": "ដំបូង"
+    },
+    {
+     "t": "g",
+     "q": "បង___មកទេ ខ្ញុំធ្វើរួចហើយ",
+     "fr": "Tu n'as pas besoin de venir, j'ai déjà fini.",
+     "opts": [
+      "មិនចាំបាច់",
+      "ត្រូវតែ",
+      "អនុញ្ញាត"
+     ],
+     "a": "មិនចាំបាច់"
+    },
+    {
+     "t": "g",
+     "q": "សំឡេងនេះ___ខ្ញុំខ្លាច",
+     "fr": "Ce bruit me fait peur.",
+     "opts": [
+      "ធ្វើឲ្យ",
+      "ដោយ",
+      "ប្រាប់"
+     ],
+     "a": "ធ្វើឲ្យ"
+    },
+    {
+     "t": "g",
+     "q": "គាត់សួរថាខ្ញុំរៀបការហើយ___នៅ",
+     "fr": "Il a demandé si j'étais déjà marié.",
+     "opts": [
+      "ឬ",
+      "និង",
+      "ទេ"
+     ],
+     "a": "ឬ"
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះចាស់___ភ្លើងឆេះអស់",
+     "fr": "La vieille maison a été détruite par le feu.",
+     "opts": [
+      "ត្រូវ",
+      "បាន",
+      "ឲ្យ"
+     ],
+     "a": "ត្រូវ"
+    },
+    {
+     "t": "g",
+     "q": "ភ្លៀងបីថ្ងៃ ___ផ្លូវលិចទឹក",
+     "fr": "Il a plu trois jours, c'est pour ça que la route est inondée.",
+     "opts": [
+      "ទើប",
+      "ដើម្បី",
+      "ទោះបី"
+     ],
+     "a": "ទើប"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំសង្ឃឹម___បងនឹងមកទាន់",
+     "fr": "J'espère que tu arriveras à temps.",
+     "opts": [
+      "ថា",
+      "ឲ្យ",
+      "នឹង"
+     ],
+     "a": "ថា"
+    },
+    {
+     "t": "g",
+     "q": "គ្រូ___យើងអានសៀវភៅមួយក្បាលក្នុងមួយខែ",
+     "fr": "Le professeur nous fait lire un livre par mois.",
+     "opts": [
+      "ឲ្យ",
+      "ពី",
+      "ដល់"
+     ],
+     "a": "ឲ្យ"
+    },
+    {
+     "t": "g",
+     "q": "តម្លៃផ្ទះឡើង___រាល់ឆ្នាំ",
+     "fr": "Le prix des maisons augmente sans cesse, année après année.",
+     "opts": [
+      "ថ្លៃ",
+      "ចុះ",
+      "មក"
+     ],
+     "a": "ថ្លៃ"
+    },
+    {
+     "t": "o",
+     "fr": "Je pense que ce travail est trop difficile pour lui.",
+     "words": [
+      "ខ្ញុំគិតថា",
+      "ការងារនេះ",
+      "ពិបាកពេក",
+      "សម្រាប់គាត់"
+     ],
+     "km": {
+      "fr": "គាត់ទើបតែចូលធ្វើការ ហើយគេឲ្យគាត់ធ្វើអ្វីៗទាំងអស់។"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Il m'a dit de ne pas ouvrir cette porte.",
+     "words": [
+      "គាត់ប្រាប់ខ្ញុំ",
+      "ថាកុំ",
+      "បើក",
+      "ទ្វារនេះ"
+     ],
+     "km": {
+      "fr": "ក្រោយទ្វារមានអ្វីមួយកម្រើក…"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Plus je vieillis, plus j'aime le calme.",
+     "words": [
+      "កាន់តែចាស់",
+      "ខ្ញុំកាន់តែ",
+      "ចូលចិត្ត",
+      "ភាពស្ងប់ស្ងាត់"
+     ],
+     "km": {
+      "fr": "ពីមុនអ្នកចូលចិត្តខារ៉ាអូខេ។ ឥឡូវ…"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "Au cas où il pleuvrait, prends un imperméable.",
+     "words": [
+      "ប្រសិនបើ",
+      "ភ្លៀង",
+      "យក",
+      "អាវភ្លៀងទៅ"
+     ],
+     "km": {
+      "fr": "មេឃមិនប្រាកដ។ មិត្តអ្នកចេញដោយអាវស្ដើង។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est moins cher que l'an dernier. »",
+     "toks": [
+      "វា",
+      "ថ្លៃ",
+      "ជាងឆ្នាំមុន"
+     ],
+     "bad": 1,
+     "fix": "វាថោកជាងឆ្នាំមុន",
+     "km": {
+      "ctx": "ឆ្នាំមុន ១០០ ឆ្នាំនេះ ៧០។ អ្នកសប្បាយចិត្ត។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Laisse-moi finir ma phrase. »",
+     "toks": [
+      "បង្ខំឲ្យ",
+      "ខ្ញុំ",
+      "និយាយចប់សិន"
+     ],
+     "bad": 0,
+     "fix": "បណ្ដោយឲ្យខ្ញុំនិយាយចប់សិន",
+     "km": {
+      "ctx": "គេកាត់សម្ដីអ្នកបីដងហើយ។"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je viens avec mon parapluie pour ne pas me mouiller. »",
+     "toks": [
+      "ខ្ញុំយកឆ័ត្រ",
+      "ដើម្បីឲ្យ",
+      "ទទឹក"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំយកឆ័ត្រដើម្បីកុំឲ្យទទឹក",
+     "km": {
+      "ctx": "អ្នកមិនចង់ឲ្យសក់សើមទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើខ្ញុំដឹងថាវាពិបាកអញ្ចឹង ខ្ញុំក៏នៅតែធ្វើដដែល",
+     "q": "Regrette-t-elle son choix ?",
+     "opts": [
+      "non, pas du tout",
+      "oui, beaucoup",
+      "elle hésite encore"
+     ],
+     "a": "non, pas du tout",
+     "km": {
+      "q": "គាត់ស្ដាយក្រោយទេ?",
+      "opts": [
+       "អត់ទេ",
+       "ស្ដាយណាស់",
+       "មិនដឹង"
+      ],
+      "a": "អត់ទេ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់និយាយថាមិនអី តែមុខគាត់និយាយផ្សេង",
+     "q": "Comment va-t-il vraiment ?",
+     "opts": [
+      "mal, quoi qu'il dise",
+      "bien, comme toujours",
+      "mieux depuis hier"
+     ],
+     "a": "mal, quoi qu'il dise",
+     "km": {
+      "q": "តាមពិតគាត់យ៉ាងម៉េច?",
+      "opts": [
+       "មិនស្រួល ទោះបីគាត់ថាមិនអី",
+       "ស្រួល",
+       "ធូរហើយ"
+      ],
+      "a": "មិនស្រួល ទោះបីគាត់ថាមិនអី"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មិនមែនគ្រប់គ្នាទេដែលហ៊ាននិយាយការពិតជាមួយថៅកែ",
+     "q": "Que constate-t-elle ?",
+     "opts": [
+      "peu de gens osent parler franchement",
+      "tout le monde critique le patron",
+      "le patron ne dit jamais la vérité"
+     ],
+     "a": "peu de gens osent parler franchement",
+     "km": {
+      "q": "គាត់ឃើញថាអី?",
+      "opts": [
+       "មានតែអ្នកខ្លះហ៊ាន",
+       "គ្រប់គ្នារិះគន់",
+       "ថៅកែកុហក"
+      ],
+      "a": "មានតែអ្នកខ្លះហ៊ាន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vaelastrasz, le dragon rouge",
+      "H": "Vaelastrasz, le dragon rouge"
+     },
+     "v": "m",
+     "line": "បងសម្រេចចិត្តហើយឬនៅ?",
+     "fr": "Tu as pris ta décision ?",
+     "opts": [
+      "ហើយ ខ្ញុំនឹងប្រយុទ្ធ ទោះបីខ្ញុំខ្លាច",
+      "ហើយ ខ្ញុំនឹងភ្លៀង ទោះបីខ្ញុំគ្មានឆ័ត្រ",
+      "នៅ ខ្ញុំទើបតែមានកូនភ្លោះ"
+     ],
+     "a": "ហើយ ខ្ញុំនឹងប្រយុទ្ធ ទោះបីខ្ញុំខ្លាច"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Annonce une cause",
+      "Annonce un but ou une condition"
+     ],
+     "items": [
+      [
+       "ដោយសារ",
+       0
+      ],
+      [
+       "ព្រោះ",
+       0
+      ],
+      [
+       "មូលហេតុ",
+       0
+      ],
+      [
+       "មកពី",
+       0
+      ],
+      [
+       "ដើម្បី",
+       1
+      ],
+      [
+       "ឲ្យតែ",
+       1
+      ],
+      [
+       "ប្រសិនបើ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មូលហេតុ",
+       "គោលបំណង ឬលក្ខខណ្ឌ"
+      ]
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « de plus en plus » en khmer.",
+     "a": [
+      "កាន់តែ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្ដៅ រួចក្ដៅជាង រួចក្ដៅជាងទៀត៖ …ក្ដៅ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « obliger, forcer » en khmer.",
+     "a": [
+      "បង្ខំ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិនឲ្យគេជ្រើសរើស។ (ប…)"
+     }
+    }
+   ],
+   "set": "t2",
+   "km": {
+    "revise": "A2 ទាំងមូល វេយ្យាករណ៍មុនគេ"
+   }
+  }
+ ],
+ "final": {
+  "id": "aq40",
+  "name": "Ahn'Qiraj : l'œil de C'Thun",
+  "need": "exam",
+  "units": [
+   "a2-01",
+   "a2-02",
+   "a2-03",
+   "a2-04",
+   "a2-05",
+   "a2-06",
+   "a2-07",
+   "a2-08",
+   "a2-09",
+   "a2-10",
+   "a2-11",
+   "a2-12"
+  ],
+  "zone": "Silithus",
+  "tier": 1.7,
+  "last": 1.7,
+  "code": "Raid 5",
+  "revise": "Tout le A2",
+  "quest": null,
+  "new": [
+   {
+    "t": "g",
+    "q": "គាត់រៀនខ្មែរ___ឆ្នាំមុនមក",
+    "fr": "Il apprend le khmer depuis l'année dernière.",
+    "opts": [
+     "តាំងពី",
+     "រហូត",
+     "ក្នុង"
+    ],
+    "a": "តាំងពី"
+   },
+   {
+    "t": "g",
+    "q": "___ថ្លៃ ខ្ញុំក៏ទិញដែរ",
+    "fr": "Même si c'est cher, je l'achète.",
+    "opts": [
+     "ទោះបី",
+     "ដោយសារ",
+     "ឲ្យតែ"
+    ],
+    "a": "ទោះបី"
+   },
+   {
+    "t": "g",
+    "q": "បងយកឡានខ្ញុំបាន ___បងបើកយឺតៗ",
+    "fr": "Tu peux prendre ma voiture, à condition de rouler doucement.",
+    "opts": [
+     "ឲ្យតែ",
+     "ទើប",
+     "មុនពេល"
+    ],
+    "a": "ឲ្យតែ"
+   },
+   {
+    "t": "g",
+    "q": "ខ្ញុំ___នឹងទៅជប៉ុនខែមេសា",
+    "fr": "Je prévois d'aller au Japon en avril.",
+    "opts": [
+     "គ្រោង",
+     "ធ្លាប់",
+     "ទើបតែ"
+    ],
+    "a": "គ្រោង"
+   },
+   {
+    "t": "g",
+    "q": "គាត់មិនលើកទូរសព្ទទេ ___គាត់កំពុងបើកបរ",
+    "fr": "Il ne répond pas, il est peut-être en train de conduire.",
+    "opts": [
+     "ប្រហែលជា",
+     "ត្រូវតែ",
+     "ដើម្បី"
+    ],
+    "a": "ប្រហែលជា"
+   },
+   {
+    "t": "g",
+    "q": "ថ្ងៃនេះថ្ងៃឈប់សម្រាក បង___ក្រោកទេ",
+    "fr": "C'est férié, tu n'as pas besoin de te lever.",
+    "opts": [
+     "មិនចាំបាច់",
+     "ត្រូវតែ",
+     "មិនហ៊ាន"
+    ],
+    "a": "មិនចាំបាច់"
+   },
+   {
+    "t": "g",
+    "q": "កុនយប់មិញ___ខ្ញុំយំ",
+    "fr": "Le film d'hier soir m'a fait pleurer.",
+    "opts": [
+     "ធ្វើឲ្យ",
+     "ប្រាប់ថា",
+     "ដោយសារ"
+    ],
+    "a": "ធ្វើឲ្យ"
+   },
+   {
+    "t": "g",
+    "q": "កាបូបខ្ញុំ___គេលួចនៅលើឡានក្រុង",
+    "fr": "Mon sac a été volé dans le bus.",
+    "opts": [
+     "ត្រូវ",
+     "បាន",
+     "នឹង"
+    ],
+    "a": "ត្រូវ"
+   },
+   {
+    "t": "g",
+    "q": "___សំឡេងរំខាន ទារកភ្ញាក់",
+    "fr": "À cause du bruit, le bébé s'est réveillé.",
+    "opts": [
+     "ដោយសារ",
+     "ដើម្បី",
+     "ទោះបី"
+    ],
+    "a": "ដោយសារ"
+   },
+   {
+    "t": "g",
+    "q": "កត់លេខទុក ដើម្បី___ភ្លេច",
+    "fr": "Note le numéro pour ne pas oublier.",
+    "opts": [
+     "កុំឲ្យ",
+     "ឲ្យតែ",
+     "នឹង"
+    ],
+    "a": "កុំឲ្យ"
+   },
+   {
+    "t": "g",
+    "q": "បើបងប្រញាប់ បង___ទាន់រថភ្លើង",
+    "fr": "Si tu te dépêches, tu auras ton train.",
+    "opts": [
+     "នឹង",
+     "ទើប",
+     "ធ្លាប់"
+    ],
+    "a": "នឹង"
+   },
+   {
+    "t": "g",
+    "q": "ម្ដាយខ្ញុំចង់___ខ្ញុំរៀបការ",
+    "fr": "Ma mère veut que je me marie.",
+    "opts": [
+     "ឲ្យ",
+     "ថា",
+     "នឹង"
+    ],
+    "a": "ឲ្យ"
+   },
+   {
+    "t": "g",
+    "q": "នៅសល់___មួយកៅអីប៉ុណ្ណោះ",
+    "fr": "Il ne reste qu'une chaise.",
+    "opts": [
+     "តែ",
+     "ទៀត",
+     "ដូច"
+    ],
+    "a": "តែ"
+   },
+   {
+    "t": "g",
+    "q": "កូនខ្ញុំ___ខ្ពស់ពីមួយខែទៅមួយខែ",
+    "fr": "Mon enfant est de plus en plus grand, mois après mois.",
+    "opts": [
+     "កាន់តែ",
+     "មិនសូវ",
+     "ជាងគេ"
+    ],
+    "a": "កាន់តែ"
+   },
+   {
+    "t": "e",
+    "ctx": "« Elle a répondu qu'elle ne savait pas. »",
+    "toks": [
+     "នាង",
+     "សួរថា",
+     "នាងមិនដឹង"
+    ],
+    "bad": 1,
+    "fix": "នាងឆ្លើយថានាងមិនដឹង",
+    "km": {
+     "ctx": "អ្នកសួរ ហើយនាងគ្រវីក្បាល។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« D'abord je me douche, ensuite je mange. »",
+    "toks": [
+     "ចុងក្រោយ",
+     "ខ្ញុំងូតទឹក",
+     "បន្ទាប់មកខ្ញុំញ៉ាំ"
+    ],
+    "bad": 0,
+    "fix": "ដំបូងខ្ញុំងូតទឹកបន្ទាប់មកខ្ញុំញ៉ាំ",
+    "km": {
+     "ctx": "ក្រោកពីគេង អ្នកទៅបន្ទប់ទឹកមុនគេ។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« Je n'ose pas demander le prix. »",
+    "toks": [
+     "ខ្ញុំមិន",
+     "ដែល",
+     "សួរតម្លៃទេ"
+    ],
+    "bad": 1,
+    "fix": "ខ្ញុំមិនហ៊ានសួរតម្លៃទេ",
+    "km": {
+     "ctx": "ហាងនេះមើលទៅថ្លៃ… អ្នកខ្មាសអៀន។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« On m'a obligé à chanter. »",
+    "toks": [
+     "គេ",
+     "អនុញ្ញាតឲ្យ",
+     "ខ្ញុំច្រៀង"
+    ],
+    "bad": 1,
+    "fix": "គេបង្ខំឲ្យខ្ញុំច្រៀង",
+    "km": {
+     "ctx": "អ្នកមិនចង់សោះ! តែមិត្តៗរុញអ្នកឡើងលើឆាក។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« Il est moins patient que sa sœur. »",
+    "toks": [
+     "គាត់អត់ធ្មត់",
+     "ច្រើនជាង",
+     "បងស្រីគាត់"
+    ],
+    "bad": 1,
+    "fix": "គាត់អត់ធ្មត់តិចជាងបងស្រីគាត់",
+    "km": {
+     "ctx": "បងស្រីចាំបានមួយម៉ោង គាត់ចាំបានប្រាំនាទី។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« L'entrée est interdite aux animaux. »",
+    "toks": [
+     "អនុញ្ញាត",
+     "ឲ្យសត្វ",
+     "ចូល"
+    ],
+    "bad": 0,
+    "fix": "ហាមមិនឲ្យសត្វចូល",
+    "km": {
+     "ctx": "ផ្លាកមានរូបឆ្កែ និងបន្ទាត់ក្រហម។"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« Il a plu, c'est pour ça que tout est mouillé. »",
+    "toks": [
+     "ភ្លៀង",
+     "ទោះបី",
+     "អ្វីៗទទឹក"
+    ],
+    "bad": 1,
+    "fix": "ភ្លៀងទើបអ្វីៗទទឹក",
+    "km": {
+     "ctx": "អ្នកចេញក្រៅ ហើយឃើញដីសើម។ អ្នកយល់ហើយ!"
+    }
+   },
+   {
+    "t": "e",
+    "ctx": "« Il paraît que ce chanteur se marie. »",
+    "toks": [
+     "ខ្ញុំគិតថា",
+     "តារានោះ",
+     "រៀបការ"
+    ],
+    "bad": 0,
+    "fix": "គេថាតារានោះរៀបការ",
+    "km": {
+     "ctx": "អ្នកមិនស្គាល់គាត់ទេ អ្នកគ្រាន់តែឮគេនិយាយ។"
+    }
+   },
+   {
+    "t": "c",
+    "q": "« Je te conseille d'essayer ce plat. »",
+    "opts": [
+     "ខ្ញុំណែនាំបងឲ្យសាកម្ហូបនេះ",
+     "ខ្ញុំហាមបងមិនឲ្យញ៉ាំម្ហូបនេះ",
+     "ខ្ញុំសុំម្ហូបនេះពីបង"
+    ],
+    "a": "ខ្ញុំណែនាំបងឲ្យសាកម្ហូបនេះ",
+    "km": {
+     "q": "អ្នកធ្លាប់ញ៉ាំ ហើយវាឆ្ងាញ់ណាស់។ មិត្តអ្នកមិនដឹងកុម្ម៉ង់អី។"
+    }
+   },
+   {
+    "t": "c",
+    "q": "« Tant pis, ce sera pour une autre fois. »",
+    "opts": [
+     "មិនអីទេ ចាំលើកក្រោយ",
+     "មិនបានទេ ត្រូវតែថ្ងៃនេះ",
+     "មិនដែលទេ ខ្ញុំមិនចង់"
+    ],
+    "a": "មិនអីទេ ចាំលើកក្រោយ",
+    "km": {
+     "q": "គេលុបចោលពិធី។ អ្នកមិនខឹងទេ។"
+    }
+   },
+   {
+    "t": "c",
+    "q": "« Nous nous entendons très bien. »",
+    "opts": [
+     "យើងចុះសម្រុងគ្នាណាស់",
+     "យើងឈ្លោះគ្នារាល់ថ្ងៃ",
+     "យើងមិនសូវស្គាល់គ្នាទេ"
+    ],
+    "a": "យើងចុះសម្រុងគ្នាណាស់",
+    "km": {
+     "q": "ប្រាំឆ្នាំរួមបន្ទប់ គ្មានរឿងសោះ!"
+    }
+   },
+   {
+    "t": "c",
+    "q": "« Il a réussi grâce à ses efforts. »",
+    "opts": [
+     "គាត់ជោគជ័យ ដោយសារគាត់ខិតខំ",
+     "គាត់បរាជ័យ ទោះបីគាត់ខិតខំ",
+     "គាត់ខិតខំ ដើម្បីកុំឲ្យជោគជ័យ"
+    ],
+    "a": "គាត់ជោគជ័យ ដោយសារគាត់ខិតខំ",
+    "km": {
+     "q": "គ្មានអ្នកណាជួយគាត់ទេ។ គាត់រៀនរាល់យប់។"
+    }
+   },
+   {
+    "t": "c",
+    "q": "Quelle est la spécialité de la région ?",
+    "opts": [
+     "ម្ហូបអីល្បីជាងគេក្នុងតំបន់នេះ?",
+     "តំបន់នេះមានមនុស្សប៉ុន្មាន?",
+     "តំបន់នេះនៅឆ្ងាយទេ?"
+    ],
+    "a": "ម្ហូបអីល្បីជាងគេក្នុងតំបន់នេះ?",
+    "km": {
+     "q": "អ្នកទើបមកដល់ខេត្តថ្មី ហើយអ្នកឃ្លាន។"
+    }
+   },
+   {
+    "t": "c",
+    "q": "« Prends soin de toi. »",
+    "opts": [
+     "ថែទាំខ្លួនផងណា",
+     "ទទួលខុសត្រូវផងណា",
+     "ត្រៀមខ្លួនផងណា"
+    ],
+    "a": "ថែទាំខ្លួនផងណា",
+    "km": {
+     "q": "មិត្តអ្នកចេញទៅឆ្ងាយ។ អ្នកលាគាត់។"
+    }
+   }
+  ],
+  "km": {
+   "revise": "A2 ទាំងមូល"
+  }
+ }
+}

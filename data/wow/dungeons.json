@@ -3024,5 +3024,1160 @@
     }
    }
   ]
+ },
+ "mc": {
+  "name": "Cœur du Magma",
+  "where": "Sous le Mont Rochenoire",
+  "faction": null,
+  "raid": true,
+  "story": "Sous la montagne, le seigneur du feu Ragnaros dort dans un lac de lave, gardé par ses lieutenants. Dix combats, dans l'ordre que tu connais, et un set complet pour ta classe. Ici, on révise les unités A2-01 à A2-04.",
+  "km": {
+   "story": "ក្រោមភ្នំ Ragnaros ម្ចាស់ភ្លើងដេកក្នុងបឹងភ្លើង។ មេទ័ពរបស់គាត់យាម។ ប្រយុទ្ធដប់ដង ហើយបានឈុតអាវក្រោះពេញលេញសម្រាប់ថ្នាក់របស់អ្នក។ នៅទីនេះ យើងរំលឹកមេរៀន A2-01 ដល់ A2-04។"
+  },
+  "bosses": [
+   {
+    "id": "lucifron",
+    "name": "Lucifron",
+    "skill": "Lexique",
+    "story": "Le premier gardien maudit tout ce qu'il regarde. Sous sa malédiction, la moindre faute pèse double.",
+    "pool": [
+     "mots"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "weakness",
+     "name": "Malédiction de Lucifron",
+     "mult": 1.5,
+     "desc": "Une erreur coûte 1,5 fois plus cher.",
+     "km": {
+      "name": "បណ្ដាសា Lucifron",
+      "desc": "ខុសម្ដង ខាត 1,5 ដង។"
+     }
+    },
+    "loot": [
+     "mc_lucifron_0",
+     "mc_lucifron_1"
+    ],
+    "km": {
+     "story": "អ្នកយាមទីមួយដាក់បណ្ដាសា។ ខុសម្ដង ឈឺពីរដង។",
+     "skill": "វាក្យសព្ទ"
+    },
+    "set": "poignets"
+   },
+   {
+    "id": "magmadar",
+    "name": "Magmadar",
+    "skill": "Compréhension orale",
+    "story": "Le molosse à deux têtes du Magma. Ses hurlements sèment la panique : les réponses courent dans tous les sens.",
+    "pool": [
+     "oral"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "shuffle",
+     "name": "Hurlement de panique",
+     "after": 7,
+     "desc": "Au bout de 7 secondes, la peur mélange les réponses.",
+     "km": {
+      "name": "សម្រែកធ្វើឲ្យភ័យ",
+      "desc": "ក្រោយ ៧ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+     }
+    },
+    "loot": [
+     "mc_magmadar_0",
+     "mc_magmadar_1"
+    ],
+    "km": {
+     "story": "ឆ្កែក្បាលពីរ។ ពេលវាស្រែក ចម្លើយរត់ទៅរត់មក។",
+     "skill": "ការស្ដាប់"
+    },
+    "set": "jambes"
+   },
+   {
+    "id": "gehennas",
+    "name": "Gehennas",
+    "skill": "Grammaire",
+    "story": "Sa malédiction étouffe les soins, et il pleut du feu.",
+    "pool": [
+     "gram"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "plague",
+     "name": "Malédiction de Gehennas",
+     "heal": 0.5,
+     "dmg": 26,
+     "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV.",
+     "km": {
+      "name": "បណ្ដាសា Gehennas",
+      "desc": "ការព្យាបាលបានតែពាក់កណ្ដាល ហើយខុសម្ដង ខាត 26 PV។"
+     }
+    },
+    "loot": [
+     "mc_gehennas_0",
+     "mc_gehennas_1"
+    ],
+    "km": {
+     "story": "បណ្ដាសារបស់វាធ្វើឲ្យការព្យាបាលខ្សោយ។",
+     "skill": "វេយ្យាករណ៍"
+    },
+    "set": "mains"
+   },
+   {
+    "id": "garr",
+    "name": "Garr",
+    "skill": "Lexique",
+    "story": "Huit gardes de feu l'entourent. Fais-les tomber, ou ils ne te lâcheront pas. Il porte à la ceinture une étrange menotte.",
+    "pool": [
+     "mots"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "adds",
+     "name": "Jure-feu",
+     "at": [
+      0.85,
+      0.6,
+      0.35
+     ],
+     "n": 2,
+     "dmg": 2,
+     "say": "Deux jure-feu accourent !",
+     "desc": "À 85, 60 et 35 % de sa vie, 2 jure-feu arrivent : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+     "km": {
+      "name": "អង្គរក្សភ្លើង",
+      "desc": "ពេលសល់ជីវិត ៨៥ ៦០ រួច ៣៥ ភាគរយ អង្គរក្ស ២ មកដល់៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។"
+     }
+    },
+    "loot": [
+     "mc_garr_0",
+     "mc_garr_1"
+    ],
+    "km": {
+     "story": "អង្គរក្សភ្លើងប្រាំបីនៅជុំវិញវា។ វាមានខ្នោះចម្លែកមួយ។",
+     "skill": "វាក្យសព្ទ"
+    },
+    "set": "tête",
+    "frag": "lienG"
+   },
+   {
+    "id": "shazzrah",
+    "name": "Shazzrah",
+    "skill": "Expression",
+    "story": "Il se téléporte sans prévenir, et ses réponses avec lui.",
+    "pool": [
+     "dire"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "whirl",
+     "name": "Téléportation",
+     "every": 2,
+     "step": 2,
+     "desc": "Une question sur deux, les réponses changent de place toutes les 2 secondes.",
+     "km": {
+      "name": "ប្ដូរកន្លែងភ្លាមៗ",
+      "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយប្ដូរកន្លែងរៀងរាល់ ២ វិនាទី។"
+     }
+    },
+    "loot": [
+     "mc_shazzrah_0",
+     "mc_shazzrah_1"
+    ],
+    "km": {
+     "story": "វាប្ដូរកន្លែងភ្លាមៗ ហើយចម្លើយក៏ដូចគ្នា។",
+     "skill": "ការនិយាយ"
+    },
+    "set": "pieds"
+   },
+   {
+    "id": "geddon",
+    "name": "Baron Geddon",
+    "skill": "Compréhension orale",
+    "story": "« Je suis la bombe ! » Quand il te désigne, réponds vite, ou tout le raid saute.",
+    "pool": [
+     "oral"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "livebomb",
+     "name": "Bombe vivante",
+     "every": 3,
+     "sec": 11,
+     "dmg": 15,
+     "desc": "Toutes les 3 questions, tu deviens la bombe : réponds dans les 11 secondes, sinon −15 PV.",
+     "km": {
+      "name": "គ្រាប់បែករស់",
+      "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+     }
+    },
+    "loot": [
+     "mc_geddon_0",
+     "mc_geddon_1"
+    ],
+    "km": {
+     "story": "«ខ្ញុំជាគ្រាប់បែក!» ពេលវាចង្អុលអ្នក ឆ្លើយឲ្យលឿន។",
+     "skill": "ការស្ដាប់"
+    },
+    "set": "épaules",
+    "frag": "lienD"
+   },
+   {
+    "id": "sulfuron",
+    "name": "Messager de Sulfuron",
+    "skill": "Grammaire",
+    "story": "Quatre prêtres attise-flammes le soignent dès que tu relâches ton attention.",
+    "pool": [
+     "gram"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "totem",
+     "name": "Prêtres attise-flammes",
+     "every": 3,
+     "say": "🔥 Les prêtres soignent le messager (+1 cran)",
+     "desc": "Toutes les 3 questions, s'il y a eu une erreur, ses prêtres lui rendent un cran.",
+     "km": {
+      "name": "បូជាចារ្យភ្លើង",
+      "desc": "រៀងរាល់ ៣ សំណួរ បើអ្នកធ្លាប់ខុស បូជាចារ្យព្យាបាលវា (+1)។"
+     }
+    },
+    "loot": [
+     "mc_sulfuron_0",
+     "mc_sulfuron_1"
+    ],
+    "km": {
+     "story": "បូជាចារ្យភ្លើងបួននាក់ព្យាបាលវា ពេលអ្នកធ្វេសប្រហែស។",
+     "skill": "វេយ្យាករណ៍"
+    },
+    "set": "taille"
+   },
+   {
+    "id": "golemagg",
+    "name": "Golemagg l'Incinérateur",
+    "skill": "Lexique",
+    "story": "Un géant de lave. Chaque coup que tu lui portes t'éclabousse.",
+    "pool": [
+     "mots"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "thorns",
+     "name": "Éclaboussures de magma",
+     "n": 2,
+     "desc": "Chaque bonne réponse t'éclabousse : −2 PV.",
+     "km": {
+      "name": "ភ្លើងខ្ទាត",
+      "desc": "រាល់ចម្លើយត្រូវ ភ្លើងខ្ទាតលើអ្នក៖ −2 PV។"
+     }
+    },
+    "loot": [
+     "mc_golemagg_0",
+     "mc_golemagg_1"
+    ],
+    "km": {
+     "story": "យក្សភ្លើង។ រាល់ពេលអ្នកវាយវា ភ្លើងខ្ទាតមកលើអ្នក។",
+     "skill": "វាក្យសព្ទ"
+    },
+    "set": "torse"
+   },
+   {
+    "id": "majordomo",
+    "name": "Majordome Executus",
+    "skill": "Révision générale",
+    "story": "Le chambellan de Ragnaros se cache derrière un bouclier qui renvoie les coups. Il finira par appeler son maître.",
+    "pool": [
+     "tout"
+    ],
+    "n": 10,
+    "mechanic": {
+     "id": "shell",
+     "name": "Bouclier de renvoi",
+     "every": 4,
+     "desc": "Toutes les 4 questions, son bouclier renvoie ton coup : une bonne réponse ne le blesse pas, une erreur te coûte quand même.",
+     "km": {
+      "name": "ខែលបញ្ជូនត្រឡប់",
+      "desc": "រៀងរាល់ ៤ សំណួរ ខែលរារាំង៖ ចម្លើយត្រូវមិនធ្វើឲ្យវាឈឺទេ តែខុស អ្នកនៅតែខាត។"
+     }
+    },
+    "loot": [
+     "mc_majordomo_0",
+     "mc_majordomo_1"
+    ],
+    "km": {
+     "story": "អ្នកបម្រើ Ragnaros លាក់ក្រោយខែល។ ចុងក្រោយ គាត់នឹងហៅម្ចាស់របស់គាត់។",
+     "skill": "សរុបទាំងអស់"
+    },
+    "set": "cou"
+   },
+   {
+    "id": "ragnaros",
+    "name": "Ragnaros",
+    "skill": "Révision générale",
+    "story": "« TROP TÔT ! TU M'AS RÉVEILLÉ TROP TÔT, EXECUTUS ! » Le seigneur du feu sort du lac, marteau au poing.",
+    "pool": [
+     "tout"
+    ],
+    "n": 14,
+    "mechanic": {
+     "id": "phases",
+     "name": "Seigneur du feu",
+     "list": [
+      {
+       "id": "flames",
+       "name": "Lave montante",
+       "step": 2,
+       "dmg": 10,
+       "desc": "Une réponse après l'autre s'embrase, toutes les 2 secondes : la toucher quand elle brûle coûte 10 PV.",
+       "km": {
+        "name": "ភ្លើងឡើង",
+        "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី៖ ចុចពេលវាឆេះ ខាត 10 PV។"
+       },
+       "from": 1
+      },
+      {
+       "id": "adds",
+       "name": "Fils des flammes",
+       "at": [
+        0.67,
+        0.5
+       ],
+       "n": 2,
+       "dmg": 3,
+       "say": "Les fils des flammes sortent du lac !",
+       "desc": "2 fils des flammes te coûtent chacun 3 PV par question : une bonne réponse en éteint un.",
+       "km": {
+        "name": "កូនភ្លើង",
+        "desc": "កូនភ្លើង ២ ធ្វើឲ្យខាត 3 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង រលត់មួយ។"
+       },
+       "from": 0.67
+      },
+      {
+       "id": "nova",
+       "name": "Colère de Ragnaros",
+       "seconds": 13,
+       "desc": "13 secondes par question (le double pour écrire).",
+       "km": {
+        "name": "កំហឹង Ragnaros",
+        "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+       },
+       "from": 0.34
+      }
+     ],
+     "desc": "Au début, la lave lèche les réponses : attends que la tienne ne brûle plus pour la toucher (sinon −10 PV). Aux deux tiers, il plonge et envoie ses fils des flammes. Au dernier tiers, sa colère éclate : 13 secondes par question (le double pour écrire).",
+     "km": {
+      "name": "ម្ចាស់ភ្លើង",
+      "desc": "ដំបូង ភ្លើងឆេះលើចម្លើយ៖ ចាំវារលត់សឹមចុច (បើមិនអញ្ចឹង −10 PV)។ ពេលសល់ពីរភាគបី គាត់មុជ ហើយបញ្ជូនកូនភ្លើង។ ចុងក្រោយ គាត់ខឹងខ្លាំង៖ សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+     }
+    },
+    "loot": [
+     "mc_ragnaros_0",
+     "mc_ragnaros_1",
+     "mc_ragnaros_2",
+     "mc_ragnaros_3"
+    ],
+    "km": {
+     "story": "«លឿនពេក! ឯងដាស់យើងលឿនពេក!» ម្ចាស់ភ្លើងចេញពីបឹង មានញញួរក្នុងដៃ។",
+     "skill": "សរុបទាំងអស់"
+    },
+    "frag": "essence"
+   }
+  ]
+ },
+ "ony": {
+  "name": "Repaire d'Onyxia",
+  "where": "Marécage d'Âprefange",
+  "faction": null,
+  "raid": true,
+  "story": "Une seule créature, un seul combat, mais le plus long de tous. La fille d'Aile de mort attend au fond de sa caverne, et on l'entend avant de la voir : tends l'oreille. Ici, on révise les unités A2-05 à A2-08.",
+  "km": {
+   "story": "សត្វតែមួយ ការប្រយុទ្ធតែមួយ តែវែងជាងគេ។ កូនស្រីរបស់ Aile de mort រង់ចាំក្នុងរូង។ គេឮនាងមុនពេលឃើញ៖ ស្ដាប់ឲ្យច្បាស់។ នៅទីនេះ យើងរំលឹកមេរៀន A2-05 ដល់ A2-08។"
+  },
+  "bosses": [
+   {
+    "id": "onyxia",
+    "name": "Onyxia",
+    "skill": "Compréhension orale",
+    "story": "« Comme c'est aimable à vous de venir jusqu'ici. D'habitude, je dois sortir pour manger. »",
+    "pool": [
+     "oral+"
+    ],
+    "n": 24,
+    "mechanic": {
+     "id": "phases",
+     "name": "La mère des couvées",
+     "list": [
+      {
+       "id": "chain",
+       "name": "Coups de queue",
+       "steps": [
+        15,
+        25,
+        35
+       ],
+       "desc": "Chaque erreur d'affilée frappe plus fort : 15, 25, puis 35 PV.",
+       "km": {
+        "name": "វាយដោយកន្ទុយ",
+        "desc": "ខុសជាប់គ្នា កាន់តែឈឺ៖ 15, 25 រួច 35 PV។"
+       },
+       "from": 1
+      },
+      {
+       "id": "livebomb",
+       "name": "Souffle profond",
+       "every": 3,
+       "sec": 11,
+       "dmg": 15,
+       "desc": "Toutes les 3 questions : réponds dans les 11 secondes, sinon −15 PV.",
+       "km": {
+        "name": "ព្រួសភ្លើង",
+        "desc": "រៀងរាល់ ៣ សំណួរ៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+       },
+       "from": 0.67
+      },
+      {
+       "id": "shuffle",
+       "name": "Rugissement d'effroi",
+       "after": 7,
+       "desc": "Au bout de 7 secondes, les réponses changent de place.",
+       "km": {
+        "name": "សម្រែកធ្វើឲ្យភ័យ",
+        "desc": "ក្រោយ ៧ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+       },
+       "from": 0.34
+      }
+     ],
+     "desc": "Au sol, sa queue balaie : chaque erreur alourdit la suivante (15, 25, puis 35 PV). Aux deux tiers, elle s'envole : toutes les 3 questions, un souffle profond, réponds dans les 11 secondes (sinon −15 PV). Au dernier tiers, elle atterrit et sa peur mélange les réponses.",
+     "km": {
+      "name": "ម្ដាយនាគ",
+      "desc": "នៅលើដី កន្ទុយនាងវាយ៖ ខុសម្ដងៗ កាន់តែឈឺ (15, 25 រួច 35 PV)។ ពេលសល់ពីរភាគបី នាងហោះ៖ រៀងរាល់ ៣ សំណួរ នាងព្រួសភ្លើង ឆ្លើយក្នុង ១១ វិនាទី (បើមិនទាន់ −15 PV)។ ចុងក្រោយ នាងចុះមក ហើយអ្នកភ័យ៖ ចម្លើយប្ដូរកន្លែង។"
+     }
+    },
+    "loot": [
+     "ony_onyxia_0",
+     "ony_onyxia_1",
+     "ony_onyxia_2",
+     "ony_onyxia_3",
+     "ony_onyxia_4"
+    ],
+    "km": {
+     "story": "«អរគុណដែលមកដល់ទីនេះ។ ធម្មតា ខ្ញុំត្រូវចេញទៅរកស៊ីខ្លួនឯង។»",
+     "skill": "ការស្ដាប់"
+    },
+    "set2": "tête",
+    "frag": "ecaille"
+   }
+  ]
+ },
+ "zg": {
+  "name": "Zul'Gurub",
+  "where": "Vallée de Strangleronce",
+  "faction": null,
+  "raid": true,
+  "story": "Dans la jungle de Strangleronce, les trolls Gurubashi ont rappelé le dieu du sang Hakkar. Chaque grand prêtre porte la force d'un animal : chauve-souris, serpent, araignée, tigre, panthère. Ici, on révise les unités A2-09 à A2-12.",
+  "km": {
+   "story": "ក្នុងព្រៃ Strangleronce ពួក troll Gurubashi ហៅព្រះឈាម Hakkar មកវិញ។ បូជាចារ្យម្នាក់ៗមានកម្លាំងសត្វ៖ ប្រជៀវ ពស់ ពីងពាង ខ្លា និងខ្លាខ្មៅ។ នៅទីនេះ យើងរំលឹកមេរៀន A2-09 ដល់ A2-12។"
+  },
+  "bosses": [
+   {
+    "id": "jeklik",
+    "name": "Grande prêtresse Jeklik",
+    "skill": "Compréhension orale",
+    "story": "La chauve-souris. Son cri perce les tympans : tu n'entendras chaque phrase qu'une fois de plus.",
+    "pool": [
+     "oral"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "whisper",
+     "name": "Cri sonique",
+     "replays": 1,
+     "desc": "Une seule réécoute par question d'écoute, sans version lente.",
+     "km": {
+      "name": "សម្រែកប្រជៀវ",
+      "desc": "ស្ដាប់ឡើងវិញបានតែម្ដង ហើយគ្មានអានយឺត។"
+     }
+    },
+    "loot": [
+     "zg_jeklik_0",
+     "zg_jeklik_1"
+    ],
+    "km": {
+     "story": "ប្រជៀវ។ សម្រែករបស់នាងធ្វើឲ្យថ្លង់៖ អ្នកស្ដាប់ឡើងវិញបានតែម្ដង។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "venoxis",
+    "name": "Grand prêtre Venoxis",
+    "skill": "Lexique",
+    "story": "Le serpent. Une morsure, puis une autre : le venin s'ajoute au venin.",
+    "pool": [
+     "mots"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "stackpoison",
+     "name": "Venin de serpent",
+     "n": 1,
+     "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure.",
+     "km": {
+      "name": "ពិសពស់",
+      "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+     }
+    },
+    "loot": [
+     "zg_venoxis_0",
+     "zg_venoxis_1"
+    ],
+    "km": {
+     "story": "ពស់។ ខាំម្ដង រួចម្ដងទៀត៖ ពិសកើនឡើង។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "marli",
+    "name": "Grande prêtresse Mar'li",
+    "skill": "Grammaire",
+    "story": "L'araignée. Sa toile te colle au mur avant chaque réponse.",
+    "pool": [
+     "gram"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "net",
+     "name": "Toile collante",
+     "taps": 3,
+     "tapsStep": 1,
+     "tapsMax": 6,
+     "perSec": 1,
+     "label": "La toile de Mar'li !",
+     "desc": "Une toile couvre chaque question : tape-la 3 fois pour te dégager. Chaque erreur l'épaissit (6 au plus). Tant qu'elle tient, elle serre : 1 PV par seconde.",
+     "km": {
+      "name": "សំណាញ់ស្អិត",
+      "desc": "សំណាញ់បិទសំណួរ៖ ចុច ៣ ដងដើម្បីចេញ។ ខុសម្ដង វាកាន់តែក្រាស់ (៦ យ៉ាងច្រើន)។ វារឹតអ្នក៖ 1 PV រាល់វិនាទី។"
+     }
+    },
+    "loot": [
+     "zg_marli_0",
+     "zg_marli_1"
+    ],
+    "km": {
+     "story": "ពីងពាង។ សំណាញ់របស់នាងជាប់អ្នក មុនចម្លើយនីមួយៗ។",
+     "skill": "វេយ្យាករណ៍"
+    }
+   },
+   {
+    "id": "mandokir",
+    "name": "Seigneur sanglant Mandokir",
+    "skill": "Expression",
+    "story": "Du haut de son raptor, il te fixe : « Je te surveille ! » Ne bouge plus tant qu'il te regarde.",
+    "pool": [
+     "dire"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "gaze",
+     "name": "Regard menaçant",
+     "every": 3,
+     "sec": 5,
+     "dmg": 14,
+     "desc": "Toutes les 3 questions, il te surveille : attends 5 secondes avant de répondre, sinon −14 PV.",
+     "km": {
+      "name": "ភ្នែកគំរាម",
+      "desc": "រៀងរាល់ ៣ សំណួរ គាត់មើលអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+     }
+    },
+    "loot": [
+     "zg_mandokir_0",
+     "zg_mandokir_1",
+     "zg_mandokir_2"
+    ],
+    "km": {
+     "story": "លើខ្នង raptor គាត់មើលមុខអ្នក៖ «ខ្ញុំកំពុងមើលឯង!» កុំកម្រើក ពេលគាត់មើល។",
+     "skill": "ការនិយាយ"
+    }
+   },
+   {
+    "id": "thekal",
+    "name": "Grand prêtre Thekal",
+    "skill": "Lexique",
+    "story": "Le tigre. Ses deux acolytes se relèvent tant que l'on ne frappe pas juste.",
+    "pool": [
+     "mots"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "adds",
+     "name": "Acolytes du tigre",
+     "at": [
+      0.8,
+      0.55,
+      0.3
+     ],
+     "n": 2,
+     "dmg": 2,
+     "say": "Les acolytes du tigre se relèvent !",
+     "desc": "À 80, 55 et 30 % de sa vie, ses 2 acolytes se relèvent : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+     "km": {
+      "name": "មិត្តរបស់ខ្លា",
+      "desc": "ពេលសល់ជីវិត ៨០ ៥៥ រួច ៣០ ភាគរយ មិត្ត ២ ក្រោកវិញ៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។"
+     }
+    },
+    "loot": [
+     "zg_thekal_0",
+     "zg_thekal_1"
+    ],
+    "km": {
+     "story": "ខ្លា។ មិត្តពីរនាក់របស់គាត់ក្រោកឡើងវិញ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "arlokk",
+    "name": "Grande prêtresse Arlokk",
+    "skill": "Révision générale",
+    "story": "La panthère. Elle disparaît dans l'ombre, et l'énoncé avec elle.",
+    "pool": [
+     "tout"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "fade",
+     "name": "Disparition",
+     "sec": 7,
+     "desc": "L'énoncé s'efface au bout de 7 secondes : lis vite, puis réponds de mémoire.",
+     "km": {
+      "name": "បាត់ខ្លួន",
+      "desc": "សំណួរបាត់ក្រោយ ៧ វិនាទី៖ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+     }
+    },
+    "loot": [
+     "zg_arlokk_0",
+     "zg_arlokk_1"
+    ],
+    "km": {
+     "story": "ខ្លាខ្មៅ។ នាងបាត់ក្នុងស្រមោល ហើយសំណួរក៏បាត់ដែរ។",
+     "skill": "សរុបទាំងអស់"
+    }
+   },
+   {
+    "id": "jindo",
+    "name": "Jin'do le Maléficieur",
+    "skill": "Grammaire",
+    "story": "Le maître des maléfices plante des totems et change tes réponses en grenouilles.",
+    "pool": [
+     "gram"
+    ],
+    "n": 10,
+    "mechanic": {
+     "id": "phases",
+     "name": "Maléfices de Jin'do",
+     "list": [
+      {
+       "id": "frog",
+       "name": "Maléfice de grenouille",
+       "sec": 5,
+       "desc": "Une réponse est changée en grenouille pendant 5 secondes.",
+       "km": {
+        "name": "កង្កែប",
+        "desc": "ចម្លើយមួយក្លាយជាកង្កែប ៥ វិនាទី។"
+       },
+       "from": 1
+      },
+      {
+       "id": "totem",
+       "name": "Totem de soins",
+       "every": 3,
+       "say": "🐸 Le totem soigne Jin'do (+1 cran)",
+       "desc": "Toutes les 3 questions, s'il y a eu une erreur, il regagne un cran.",
+       "km": {
+        "name": "Totem ព្យាបាល",
+        "desc": "រៀងរាល់ ៣ សំណួរ បើធ្លាប់ខុស គាត់បានមួយវិញ។"
+       },
+       "from": 0.5
+      }
+     ],
+     "desc": "D'abord des grenouilles : une réponse est cachée pendant 5 secondes. Sous la moitié de sa vie, des totems : toutes les 3 questions, s'il y a eu une erreur, il regagne un cran.",
+     "km": {
+      "name": "មន្ត Jin'do",
+      "desc": "ដំបូង កង្កែប៖ ចម្លើយមួយលាក់ ៥ វិនាទី។ ក្រោយពាក់កណ្ដាល totem៖ រៀងរាល់ ៣ សំណួរ បើធ្លាប់ខុស គាត់បានមួយវិញ។"
+     }
+    },
+    "loot": [
+     "zg_jindo_0",
+     "zg_jindo_1",
+     "zg_jindo_2"
+    ],
+    "km": {
+     "story": "ម្ចាស់មន្តអាគមដាំ totem ហើយប្ដូរចម្លើយជាកង្កែប។",
+     "skill": "វេយ្យាករណ៍"
+    }
+   },
+   {
+    "id": "hakkar",
+    "name": "Hakkar l'Écorcheur d'âmes",
+    "skill": "Révision générale",
+    "story": "Le dieu du sang déploie ses ailes au sommet de la pyramide. « L'ORGUEIL ANNONCE LA CHUTE ! »",
+    "pool": [
+     "tout"
+    ],
+    "n": 14,
+    "mechanic": {
+     "id": "phases",
+     "name": "Dieu du sang",
+     "list": [
+      {
+       "id": "surge",
+       "name": "Siphon de sang",
+       "every": 4,
+       "dmg": 14,
+       "say": "Siphon de sang !",
+       "desc": "Toutes les 4 questions, −14 PV s'il y a eu une erreur.",
+       "km": {
+        "name": "បឺតឈាម",
+        "desc": "រៀងរាល់ ៤ សំណួរ −14 PV បើធ្លាប់ខុស។"
+       },
+       "from": 1
+      },
+      {
+       "id": "bleed",
+       "name": "Sang corrompu",
+       "dps": 1,
+       "desc": "Chaque erreur ouvre une plaie : 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+       "km": {
+        "name": "ឈាមពុល",
+        "desc": "ខុសម្ដង របួសបើក៖ ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។"
+       },
+       "from": 0.5
+      }
+     ],
+     "desc": "Au début, toutes les 4 questions, il siphonne ton sang : −14 PV s'il y a eu une erreur. Sous la moitié de sa vie, le sang corrompu : chaque erreur ouvre une plaie, 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+     "km": {
+      "name": "ព្រះឈាម",
+      "desc": "ដំបូង រៀងរាល់ ៤ សំណួរ គាត់បឺតឈាម៖ −14 PV បើអ្នកធ្លាប់ខុស។ ក្រោយពាក់កណ្ដាល ឈាមពុល៖ ខុសម្ដង របួសបើក ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។"
+     }
+    },
+    "loot": [
+     "zg_hakkar_0",
+     "zg_hakkar_1",
+     "zg_hakkar_2",
+     "zg_hakkar_3"
+    ],
+    "km": {
+     "story": "ព្រះឈាមលាតស្លាបនៅលើកំពូលប្រាសាទ។ «អំណួតនាំឲ្យដួល!»",
+     "skill": "សរុបទាំងអស់"
+    },
+    "frag": "sang"
+   }
+  ]
+ },
+ "bwl": {
+  "name": "Repaire de l'Aile noire",
+  "where": "Sommet du Mont Rochenoire",
+  "faction": null,
+  "raid": true,
+  "story": "Au sommet du Mont Rochenoire, Nefarian croise les dragons comme d'autres les roses. Huit combats, de la grammaire à tous les étages, et le deuxième set de ta classe. Ici, on révise tout le A2.",
+  "km": {
+   "story": "នៅកំពូល Mont Rochenoire លោក Nefarian បង្កាត់ពូជនាគ។ ប្រយុទ្ធប្រាំបីដង វេយ្យាករណ៍គ្រប់ជាន់ ហើយបានឈុតទីពីរសម្រាប់ថ្នាក់របស់អ្នក។ នៅទីនេះ យើងរំលឹក A2 ទាំងមូល។"
+  },
+  "bosses": [
+   {
+    "id": "razorgore",
+    "name": "Tranchetripe l'Indompté",
+    "skill": "Grammaire",
+    "story": "Il garde trente œufs. Chaque fausse piste vient d'une autre couvée : ne te laisse pas distraire.",
+    "pool": [
+     "gram"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "decoy",
+     "name": "Couvées mélangées",
+     "n": 1,
+     "desc": "Une fausse réponse de plus, volée à une autre question.",
+     "km": {
+      "name": "ពងច្រឡំគ្នា",
+      "desc": "ចម្លើយខុសមួយថែម មកពីសំណួរផ្សេង។"
+     }
+    },
+    "loot": [
+     "bwl_razorgore_0",
+     "bwl_razorgore_1"
+    ],
+    "km": {
+     "story": "វាយាមពងសាមសិប។ ចម្លើយខុសខ្លះមកពីសម្បុកផ្សេង៖ កុំច្រឡំ។",
+     "skill": "វេយ្យាករណ៍"
+    },
+    "set": "poignets"
+   },
+   {
+    "id": "vael",
+    "name": "Vaelastrasz le Corrompu",
+    "skill": "Lexique",
+    "story": "Le dragon rouge n'a plus toute sa tête, mais il t'offre sa force. Elle te consume : fais vite.",
+    "pool": [
+     "mots"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "adrenaline",
+     "name": "Montée d'adrénaline",
+     "perSec": 2,
+     "desc": "Tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde.",
+     "km": {
+      "name": "កម្លាំងផ្ទុះ",
+      "desc": "ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។"
+     }
+    },
+    "loot": [
+     "bwl_vael_0",
+     "bwl_vael_1"
+    ],
+    "km": {
+     "story": "នាគក្រហមលែងដឹងខ្លួន តែគាត់ឲ្យកម្លាំងអ្នក។ វាដុតអ្នក៖ ប្រញាប់!",
+     "skill": "វាក្យសព្ទ"
+    },
+    "set": "taille"
+   },
+   {
+    "id": "lashlayer",
+    "name": "Seigneur des couvées Lashlayer",
+    "skill": "Compréhension orale",
+    "story": "Le gardien des œufs. Plus tu enchaînes, plus son prochain coup sera terrible.",
+    "pool": [
+     "oral"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "cleaver",
+     "name": "Frappe mortelle",
+     "base": 12,
+     "step": 4,
+     "desc": "Une erreur coûte 12 PV, plus 4 PV par bonne réponse donnée depuis la dernière.",
+     "km": {
+      "name": "ការវាយស្លាប់",
+      "desc": "ខុសម្ដង ខាត 12 PV ថែម 4 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+     }
+    },
+    "loot": [
+     "bwl_lashlayer_0",
+     "bwl_lashlayer_1"
+    ],
+    "km": {
+     "story": "អ្នកយាមពង។ អ្នកឆ្លើយត្រូវកាន់តែច្រើន ការវាយរបស់វាកាន់តែខ្លាំង។",
+     "skill": "ការស្ដាប់"
+    },
+    "set": "pieds"
+   },
+   {
+    "id": "firemaw",
+    "name": "Gueule-de-feu",
+    "skill": "Grammaire",
+    "story": "Sa flamme colle à la peau, et chaque faute en rajoute une couche.",
+    "pool": [
+     "gram"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "stackpoison",
+     "name": "Tampon de flammes",
+     "n": 1,
+     "desc": "Chaque erreur ajoute une brûlure qui se cumule : −1 PV par question et par brûlure.",
+     "km": {
+      "name": "រលាកភ្លើង",
+      "desc": "ខុសម្ដង រលាកថែម៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់រលាកនីមួយៗ។"
+     }
+    },
+    "loot": [
+     "bwl_firemaw_0",
+     "bwl_firemaw_1"
+    ],
+    "km": {
+     "story": "ភ្លើងរបស់វាជាប់ស្បែក ហើយខុសម្ដង ឆេះថែមម្ដង។",
+     "skill": "វេយ្យាករណ៍"
+    },
+    "set": "mains"
+   },
+   {
+    "id": "ebonroc",
+    "name": "Rochébène",
+    "skill": "Expression",
+    "story": "Son ombre boit ta vie : à chaque erreur, c'est lui qui se soigne.",
+    "pool": [
+     "dire"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "devour",
+     "name": "Ombre de Rochébène",
+     "n": 2,
+     "say": "🌑 Rochébène se soigne (+2 crans)",
+     "desc": "Chaque erreur lui rend 2 crans de vie.",
+     "km": {
+      "name": "ស្រមោល Rochébène",
+      "desc": "ខុសម្ដង វាបានជីវិតវិញ ២។"
+     }
+    },
+    "loot": [
+     "bwl_ebonroc_0",
+     "bwl_ebonroc_1"
+    ],
+    "km": {
+     "story": "ស្រមោលរបស់វាផឹកជីវិតអ្នក៖ ខុសម្ដង វាជាសះស្បើយ។",
+     "skill": "ការនិយាយ"
+    },
+    "set": "épaules"
+   },
+   {
+    "id": "flamegor",
+    "name": "Flamegor",
+    "skill": "Lexique",
+    "story": "Le plus nerveux des trois frères : blessé, il devient enragé.",
+    "pool": [
+     "mots"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "enrage",
+     "name": "Frénésie",
+     "desc": "Sous la moitié de sa vie, tes erreurs coûtent le double.",
+     "km": {
+      "name": "ឆ្កួត",
+      "desc": "ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+     }
+    },
+    "loot": [
+     "bwl_flamegor_0",
+     "bwl_flamegor_1"
+    ],
+    "km": {
+     "story": "កាចជាងគេក្នុងបងប្អូនបី៖ ពេលរបួស វាឆ្កួត។",
+     "skill": "វាក្យសព្ទ"
+    },
+    "set": "jambes"
+   },
+   {
+    "id": "chromaggus",
+    "name": "Chromaggus",
+    "skill": "Révision générale",
+    "story": "Deux têtes, cinq couleurs, cinq souffles. Toutes les 4 questions, il change d'humeur.",
+    "pool": [
+     "tout"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "phases",
+     "name": "Souffles chromatiques",
+     "every": 4,
+     "list": [
+      {
+       "id": "ice",
+       "name": "Souffle de givre",
+       "taps": 4,
+       "desc": "Une erreur gèle les réponses suivantes : tape 4 fois.",
+       "km": {
+        "name": "ទឹកកក",
+        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់កក៖ ចុច ៤ ដង។"
+       }
+      },
+      {
+       "id": "bleed",
+       "name": "Souffle d'acide",
+       "dps": 1,
+       "desc": "Une erreur te ronge : 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+       "km": {
+        "name": "អាស៊ីត",
+        "desc": "ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។"
+       }
+      },
+      {
+       "id": "nova",
+       "name": "Déchirure temporelle",
+       "seconds": 12,
+       "desc": "12 secondes par question (le double pour écrire).",
+       "km": {
+        "name": "ពេលវេលារហែក",
+        "desc": "សំណួរមួយមានពេល ១២ វិនាទី (សរសេរ៖ ពីរដង)។"
+       }
+      }
+     ],
+     "desc": "Toutes les 4 questions, un autre souffle : givre (une erreur gèle les réponses suivantes), acide (chaque erreur te ronge, 1 PV toutes les 2 secondes), puis temps (12 secondes par question).",
+     "km": {
+      "name": "ភ្លើងប្រាំពណ៌",
+      "desc": "រៀងរាល់ ៤ សំណួរ ប្ដូរម្ដង៖ ទឹកកក (ខុសម្ដង ចម្លើយបន្ទាប់កក) អាស៊ីត (ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី) រួចពេលវេលា (១២ វិនាទីក្នុងមួយសំណួរ)។"
+     }
+    },
+    "loot": [
+     "bwl_chromaggus_0",
+     "bwl_chromaggus_1",
+     "bwl_chromaggus_2"
+    ],
+    "km": {
+     "story": "ក្បាលពីរ ពណ៌ប្រាំ ភ្លើងប្រាំ។ រៀងរាល់ ៤ សំណួរ វាប្ដូរចិត្ត។",
+     "skill": "សរុបទាំងអស់"
+    },
+    "set": "tête"
+   },
+   {
+    "id": "nefarian",
+    "name": "Nefarian",
+    "skill": "Grammaire",
+    "story": "Sur son trône, le seigneur Victor Nefarius applaudit. Puis il change de peau, et le balcon devient tout petit.",
+    "pool": [
+     "gram+"
+    ],
+    "n": 16,
+    "mechanic": {
+     "id": "phases",
+     "name": "Le seigneur de l'Aile noire",
+     "list": [
+      {
+       "id": "adds",
+       "name": "Drakônides",
+       "at": [
+        0.95,
+        0.8
+       ],
+       "n": 2,
+       "dmg": 2,
+       "say": "Les drakônides entrent !",
+       "desc": "2 drakônides te coûtent chacun 2 PV par question : une bonne réponse en abat un.",
+       "km": {
+        "name": "មនុស្សនាគ",
+        "desc": "មនុស្សនាគ ២ ធ្វើឲ្យខាត 2 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង ដួលមួយ។"
+       },
+       "from": 1
+      },
+      {
+       "id": "edict",
+       "name": "Appel des classes",
+       "every": 2,
+       "desc": "Toutes les 2 questions, un ordre : répondre en moins de 12 secondes (sinon 12 PV), erreurs doublées, ou pouvoir interdit.",
+       "km": {
+        "name": "បញ្ជាថ្នាក់",
+        "desc": "រៀងរាល់ ២ សំណួរ បញ្ជាមួយ៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ 12 PV) ខុសខាតពីរដង ឬហាមប្រើអំណាច។"
+       },
+       "from": 0.67
+      },
+      {
+       "id": "zombies",
+       "name": "Ossements réanimés",
+       "dmg": 1,
+       "desc": "Chaque erreur relève un squelette : 1 PV par question. Une bonne réponse en brise un.",
+       "km": {
+        "name": "គ្រោងឆ្អឹងក្រោក",
+        "desc": "ខុសម្ដង គ្រោងឆ្អឹងមួយក្រោក៖ 1 PV ក្នុងមួយសំណួរ។ ឆ្លើយត្រូវម្ដង បែកមួយ។"
+       },
+       "from": 0.34
+      }
+     ],
+     "desc": "D'abord ses drakônides : 2 gardes, 2 PV chacun par question. Aux deux tiers, il provoque ta classe : toutes les 2 questions, un nouvel ordre (répondre vite, erreurs doublées, pouvoir interdit). Au dernier tiers, il relève les os : chaque erreur fait surgir un squelette (1 PV par question).",
+     "km": {
+      "name": "ម្ចាស់ស្លាបខ្មៅ",
+      "desc": "ដំបូង អ្នកយាម ២ នាក់ ម្នាក់ៗ 2 PV ក្នុងមួយសំណួរ។ ពេលសល់ពីរភាគបី គាត់បញ្ជាថ្នាក់របស់អ្នក៖ រៀងរាល់ ២ សំណួរ បញ្ជាថ្មី (ឆ្លើយលឿន ខុសខាតពីរដង ហាមប្រើអំណាច)។ ចុងក្រោយ គាត់ដាស់ឆ្អឹង៖ ខុសម្ដង គ្រោងឆ្អឹងមួយក្រោក (1 PV ក្នុងមួយសំណួរ)។"
+     }
+    },
+    "loot": [
+     "bwl_nefarian_0",
+     "bwl_nefarian_1",
+     "bwl_nefarian_2",
+     "bwl_nefarian_3",
+     "bwl_nefarian_4"
+    ],
+    "km": {
+     "story": "លើបល្ល័ង្ក លោក Victor Nefarius ទះដៃ។ រួចគាត់ប្ដូរស្បែក ហើយយ៉រក្លាយជាតូចណាស់។",
+     "skill": "វេយ្យាករណ៍"
+    },
+    "set": "torse",
+    "frag": "elementium"
+   }
+  ]
+ },
+ "aq40": {
+  "name": "Ahn'Qiraj : l'œil de C'Thun",
+  "where": "Sous la cité aux visages",
+  "faction": null,
+  "raid": true,
+  "story": "Sous la plus haute tour, les visages de pierre regardent tous vers le bas. Un dieu très ancien y dort d'un œil. Tout le A2 dans un seul combat : après lui, il ne restera plus rien à prouver.",
+  "km": {
+   "story": "ក្រោមប៉មខ្ពស់ជាងគេ មុខថ្មទាំងអស់មើលចុះក្រោម។ ព្រះចាស់មួយដេកបើកភ្នែកម្ខាង។ A2 ទាំងមូលក្នុងការប្រយុទ្ធតែមួយ។"
+  },
+  "bosses": [
+   {
+    "id": "cthun",
+    "name": "C'Thun",
+    "skill": "Révision générale",
+    "story": "« Tes amis t'abandonneront. » L'œil s'ouvre, immense, et murmure dans une langue que tu comprends maintenant.",
+    "pool": [
+     "tout"
+    ],
+    "n": 18,
+    "mechanic": {
+     "id": "phases",
+     "name": "L'œil et l'estomac",
+     "list": [
+      {
+       "id": "gaze",
+       "name": "Rayon de l'œil",
+       "every": 3,
+       "sec": 5,
+       "dmg": 14,
+       "desc": "Toutes les 3 questions : attends 5 secondes avant de répondre, sinon −14 PV.",
+       "km": {
+        "name": "ពន្លឺភ្នែក",
+        "desc": "រៀងរាល់ ៣ សំណួរ៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង −14 PV។"
+       },
+       "from": 1
+      },
+      {
+       "id": "adds",
+       "name": "Tentacules oculaires",
+       "at": [
+        0.67,
+        0.5
+       ],
+       "n": 2,
+       "dmg": 3,
+       "say": "Des tentacules jaillissent !",
+       "desc": "2 tentacules te coûtent chacun 3 PV par question : une bonne réponse en tranche un.",
+       "km": {
+        "name": "ដៃមានភ្នែក",
+        "desc": "ដៃ ២ ធ្វើឲ្យខាត 3 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង ដាច់មួយ។"
+       },
+       "from": 0.67
+      },
+      {
+       "id": "gas",
+       "name": "Estomac de C'Thun",
+       "perSec": 1,
+       "desc": "L'acide te ronge : 1 PV par seconde.",
+       "km": {
+        "name": "ក្រពះ C'Thun",
+        "desc": "អាស៊ីត៖ 1 PV រាល់វិនាទី។"
+       },
+       "from": 0.34
+      }
+     ],
+     "desc": "D'abord l'œil : toutes les 3 questions, son rayon balaie la salle, attends 5 secondes avant de répondre (sinon −14 PV). Aux deux tiers, des tentacules jaillissent. Au dernier tiers, il t'avale : son acide te ronge à chaque question, 1 PV par seconde.",
+     "km": {
+      "name": "ភ្នែក និងក្រពះ",
+      "desc": "ដំបូង ភ្នែក៖ រៀងរាល់ ៣ សំណួរ ពន្លឺរបស់វាឆ្លងកាត់ ចាំ ៥ វិនាទីមុនឆ្លើយ (បើមិនអញ្ចឹង −14 PV)។ ពេលសល់ពីរភាគបី ដៃវែងៗចេញមក។ ចុងក្រោយ វាលេបអ្នក៖ អាស៊ីតធ្វើឲ្យខាត 1 PV រាល់វិនាទី។"
+     }
+    },
+    "loot": [
+     "aq40_cthun_0",
+     "aq40_cthun_1",
+     "aq40_cthun_2",
+     "aq40_cthun_3",
+     "aq40_cthun_4",
+     "aq40_cthun_5"
+    ],
+    "km": {
+     "story": "«មិត្តឯងនឹងបោះបង់ឯង។» ភ្នែកធំបើកឡើង ហើយខ្សឹបជាភាសាដែលអ្នកយល់ឥឡូវ។",
+     "skill": "សរុបទាំងអស់"
+    }
+   }
+  ]
  }
 }

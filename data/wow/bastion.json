@@ -701,6 +701,23 @@
    "xp": 20
   },
   {
+   "id": "scarab",
+   "name": {
+    "A": "Cuirassé de bataille qiraji",
+    "H": "Cuirassé de bataille qiraji"
+   },
+   "icon": {
+    "A": "j_scarab",
+    "H": "j_scarab"
+   },
+   "how": "Ahn'Qiraj, la cité aux visages : examen final A2, mention Bien (80/100)",
+   "need": {
+    "exam": "a2",
+    "tier": "b"
+   },
+   "xp": 22
+  },
+  {
    "id": "turtle",
    "name": {
     "A": "Tortue de mer",

@@ -27,7 +27,12 @@
   "ubrs": {"c": "#ff5a3a", "bg": "#3a1010", "fx": "embers"},
   "scholo": {"c": "#8fb8a0", "bg": "#1a2824", "fx": "mist"},
   "strat": {"c": "#ff4a3a", "bg": "#4a0e0e", "fx": "embers"},
-  "aq20": {"c": "#e8c04a", "bg": "#4a3410", "fx": "dust"}
+  "aq20": {"c": "#e8c04a", "bg": "#4a3410", "fx": "dust"},
+  "mc": {"c": "#ff6a1a", "bg": "#4a1206", "fx": "embers"},
+  "ony": {"c": "#e0603a", "bg": "#2c1418", "fx": "embers"},
+  "zg": {"c": "#8ac04a", "bg": "#1c2a14", "fx": "leaves"},
+  "bwl": {"c": "#c84a5a", "bg": "#24101a", "fx": "embers"},
+  "aq40": {"c": "#c0e04a", "bg": "#2a2a10", "fx": "mist"}
  },
  "elites": {
   "a2-03": {"A": {"c": "#ff7a3a", "bg": "#5a1c0a", "fx": "embers"}, "H": {"c": "#ffb04a", "bg": "#4a2410", "fx": "embers"}},

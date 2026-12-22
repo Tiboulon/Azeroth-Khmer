@@ -181,7 +181,48 @@
   "Plaie ouverte": "មានរបួស",
   "La toile te retient !": "សំណាញ់ពីងពាងចាប់អ្នក!",
   "Cho'Rush soigne le roi (+1 cran)": "Cho'Rush ព្យាបាលស្ដេច (+1)",
-  "Une vague de Qiraji !": "ទាហាន Qiraji មកដល់!"
+  "Une vague de Qiraji !": "ទាហាន Qiraji មកដល់!",
+  "Raids · niveau 60": "Raid · កម្រិត ៦០",
+  "← Raids": "← Raid",
+  "‹ Raids": "‹ Raid",
+  "Quête d'accès": "ភារកិច្ចចូល",
+  "Raid 5 · examen final": "Raid 5 · ប្រឡងចុងក្រោយ",
+  "Ouvert": "បើក",
+  "examen": "ប្រឡង",
+  "Ta bonne réponse rebondira sans blesser le boss… mais une erreur te coûte quand même.": "ចម្លើយត្រូវមិនធ្វើឲ្យវាឈឺទេ តែបើខុស អ្នកនៅតែខាត។",
+  "Ton coup rebondit": "វាយមិនចូល",
+  "Les raids s'ouvrent une fois A2-12 terminée, au niveau 60.": "Raid បើកពេលចប់ A2-12 នៅកម្រិត ៦០។",
+  "Fermé : la porte de la Nouvelle Partie+": "បិទ៖ ទ្វារទៅ New Game+",
+  "La nécropole descend du ciel… La Nouvelle Partie+ arrive.": "ទីក្រុងខ្មោចចុះពីលើមេឃ… New Game+ ជិតមកដល់។",
+  "Déchiffrer les inscriptions": "អានអក្សរលើថ្ម",
+  "Relire les inscriptions": "អានអក្សរលើថ្មម្ដងទៀត",
+  "Les inscriptions de la lame": "អក្សរលើដាវ",
+  "Brandir la lame": "លើកដាវឡើង",
+  "Franchir le mur du Scarabée": "ឆ្លងជញ្ជាំង Scarabée",
+  "Entrer": "ចូល",
+  "Épreuve suivante": "វិញ្ញាសាបន្ទាប់",
+  "Voir mes résultats": "មើលលទ្ធផល",
+  "Relevé de notes": "ព្រឹត្តិបត្រពិន្ទុ",
+  "Admis": "ជាប់",
+  "Non admis": "ធ្លាក់",
+  "Total": "សរុប",
+  "Recevoir les récompenses": "ទទួលរង្វាន់",
+  "Reviens demain pour une nouvelle tentative": "ត្រឡប់មកវិញស្អែក ដើម្បីប្រឡងម្ដងទៀត",
+  "Envoyer mon message": "ផ្ញើសារ",
+  "Copier mon texte": "ចម្លងអត្ថបទ",
+  "Un exemple de message": "ឧទាហរណ៍សារមួយ",
+  "Consigne": "ប្រធានបទ",
+  "Longueur": "ប្រវែង",
+  "Mots de liaison": "ពាក្យភ្ជាប់",
+  "Lexique du A2": "វាក្យសព្ទ A2",
+  "aucun": "គ្មាន",
+  "C'est court": "ខ្លីពេក",
+  "Continuer d'écrire": "សរសេរបន្ត",
+  "Envoyer quand même": "ផ្ញើទៅ",
+  "Le jeu compte, il ne corrige pas l'orthographe ni le sens : fais relire ton texte par quelqu'un qui parle khmer.": "កម្មវិធីគ្រាន់តែរាប់ វាមិនកែអក្ខរាវិរុទ្ធទេ៖ សុំអ្នកចេះខ្មែរអានឲ្យ។",
+  "L'œil se referme": "ភ្នែកបិទវិញ",
+  "Un froid soudain": "ត្រជាក់ភ្លាមៗ",
+  "Rentrer au camp": "ត្រឡប់ទៅជំរំ"
  },
  "rx": [
   [
@@ -535,6 +576,42 @@
   [
    "^×(\\d+) \\(−(\\d+) PV par question\\)$",
    "×$1 (−$2 PV ក្នុងមួយសំណួរ)"
+  ],
+  [
+   "^Production écrite · (\\d+) points$",
+   "ការសរសេរ · #1 ពិន្ទុ"
+  ],
+  [
+   "^≈ (\\d+) mots? sur 60$",
+   "≈ #1 ពាក្យ លើ ៦០"
+  ],
+  [
+   "^≈ (\\d+) mots?$",
+   "≈ #1 ពាក្យ"
+  ],
+  [
+   "^(\\d+)/6 fragments$",
+   "#1/៦ បំណែក"
+  ],
+  [
+   "^(\\d+) pièces$",
+   "#1 គ្រឿង"
+  ],
+  [
+   "^(\\d)/8 trouvées · (\\d) portées?$",
+   "រកបាន #1/៨ · ពាក់ #2"
+  ],
+  [
+   "^Set de niveau (\\d) : (.+)$",
+   "ឈុតកម្រិត #1៖ $2"
+  ],
+  [
+   "^(.+) · examen final A2 · sujet ([AB]) · (.+)$",
+   "$1 · ប្រឡង A2 · ប្រធាន $2 · $3"
+  ],
+  [
+   "^Épreuve (\\d) / (\\d) · (.+)$",
+   "វិញ្ញាសា #1 / #2 · $3"
   ]
  ]
 }

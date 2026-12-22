@@ -8,17 +8,20 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
+    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {} });
+  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage });
   units.forEach(u => D.unitById[u.id] = u);
+  // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
+  D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
-  units.forEach(u => u.quests.forEach(q => {
+  [...units, ...D.raidUnits].forEach(u => u.quests.forEach(q => {
     if (q._docs) return; q._docs = true;
     const dq = docs[u.id]?.[q.id]; if (dq) { q.ce = q.ce || dq.ce; q.co = q.co || dq.co; }
     // km : textes khmers des modes Hardcore (A2), la bonne réponse étant toujours la première
@@ -219,10 +222,18 @@ export function score(c, k) {
   // la stat principale compte double ; Endurance, Intelligence, Esprit et Agilité servent à toutes les classes et comptent pareil
   return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * statW(s, main), 0) + it.q;
 }
+// Sets de raid (data/wow/sets.json) : bonus à 3, 5 et 8 pièces portées
+export const setCount = (c, id) => new Set(Object.values(c.eq || {}).filter(k => item(k)?.set === id)).size;
+export function setBonuses(c) {
+  const n = {}, out = []; Object.values(c.eq || {}).forEach(k => { const s = item(k)?.set; if (s) n[s] = (n[s] || 0) + 1; });
+  for (const s in n) (D.sets?.[s]?.bonus || []).forEach(([need, b, txt]) => { if (n[s] >= need) out.push([b, txt, s]); });
+  return out;
+}
 export function stats(c) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };
   const SK = (c.talents?.length && D.talents) ? talentFx(c).slot || {} : {};   // talents qui renforcent un emplacement (arme, bouclier, distance)
   Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
+  setBonuses(c).forEach(([b]) => Object.entries(b).forEach(([s, v]) => { if (s !== 'fx') { const k = s === 'main' ? mainStat(c) : s; t[k] = (t[k] || 0) + v; } }));   // sets de raid
   const L = levelOf(c.xp).level;
   t.sta += 2 + L; t[mainStat(c)] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;
@@ -300,6 +311,12 @@ export function unitUnlocked(c, idx) {
   if (!isA1(D.units[idx]) && isA1(D.units[idx - 1])) return !!c.a2?.mode;   // A2 : ouvert par le choix du mode, après l'examen A1
   return unitDone(c, D.units[idx - 1]);
 }
+/* ---------- Raids de niveau 60 ---------- */
+export const raidById = id => (D.raids || []).find(r => r.id === id);
+export const raidUnit = id => (D.raidUnits || []).find(u => u.raid.id === id);
+export const raidDone = (c, id) => !!D.dungeons[id] && D.dungeons[id].bosses.every(b => bossDone(c, id, b));
+export const raidReady = (c, id) => { const r = raidUnit(id).raid; return r.quest ? questDone(c, raidUnit(id), r.quest) : !!c.exam?.a2?.passed; };   // quête d'accès faite
+export function raidOpen(c, r) { return r.need === 'a2-12' ? !!D.unitById['a2-12'] && unitDone(c, D.unitById['a2-12']) : r.need.split('+').every(id => raidDone(c, id)); }
 export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;
 
 /* ---------- Mode sans écriture ----------
@@ -390,12 +407,14 @@ export function rankOf(c) {
 }
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
 // titre gagné à l'examen final : « Fléau des pirates » (réussi), « Gardien du trésor khmer » (mention très bien)
-const examTitle = c => { const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
+const examTitle = c => { const t2 = c.exam?.a2?.tiers || []; if (t2.includes('tb')) return ', Seigneur du Scarabée'; if (t2.includes('pass')) return ', Briseur du mur'; const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
 // Titres gagnés (examen, talents ultimes) ; le joueur choisit celui qu'il porte (c.titleSel), sinon celui de l'examen
 export function titleOptions(c) {
   const t = c.exam?.a1?.tiers || [], o = [];
   if (t.includes('pass')) o.push(', Fléau des pirates');
   if (t.includes('tb')) o.push(', Gardien du trésor khmer');
+  const t2 = c.exam?.a2?.tiers || []; if (t2.includes('pass')) o.push(', Briseur du mur'); if (t2.includes('tb')) o.push(', Seigneur du Scarabée');
+  if (c.kills?.['aq40.cthun']) o.push(', Vainqueur de C\'Thun');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
@@ -662,6 +681,7 @@ export function talentFx(c) {
   const add = fx => Object.entries(fx).forEach(([k, v]) => { if (k === 'title') return; if (typeof v === 'number') o[k] = (o[k] || 0) + v; else if (v && typeof v === 'object') o[k] = { ...(o[k] || {}), ...v }; else o[k] = v; });
   const br = talentBranch(c); if (br?.bonus) add(br.bonus.fx);          // bonus de spécialisation, dès le choix de la branche
   talentsOf(c).forEach(t => add(t.fx));
+  setBonuses(c).forEach(([b]) => b.fx && add(b.fx));   // sets de raid
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;
 }
@@ -715,7 +735,7 @@ export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
   if (!profOpen(c)) return { got: {}, recipe: null };
-  const idx = D.units.indexOf(u), got = {}, add = (k, n = 1) => { got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
+  const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
   const cloth = () => idx >= 8 ? 'wool' : idx >= 5 && Math.random() < .5 ? 'wool' : 'linen';
   const meat = () => { const r = Math.random(); return r < .45 ? 'boar' : r < .75 ? 'murloc' : 'kodo'; };
   if (kind === 'quest') { if (Math.random() < .55) add(cloth()); if (Math.random() < .3) add(meat()); }

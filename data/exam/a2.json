@@ -1,0 +1,2229 @@
+{
+ "id": "a2",
+ "title": "Ahn'Qiraj, la cité aux visages",
+ "short": "Examen final A2",
+ "place": "Silithus · derrière le mur du Scarabée",
+ "intro": "Le gong a sonné, le mur du Scarabée s'est ouvert, et personne ne reconnaît ce qu'il y a derrière. Ce n'est plus l'empire des insectes : ce sont des tours, et chaque tour porte quatre visages de pierre au sourire immobile. On dirait le Bayon. Quatre épreuves de 25 points t'attendent, comme au DELF A2 : il faut 50 points sur 100, et au moins 5 points dans chaque épreuve. Ensuite, et ensuite seulement, l'œil de C'Thun s'ouvrira.",
+ "km": {
+  "title": "Ahn'Qiraj ទីក្រុងមុខថ្ម",
+  "intro": "គងបន្លឺឡើង ជញ្ជាំង Scarabée បើក ហើយគ្មានអ្នកណាស្គាល់កន្លែងខាងក្រោយទេ។ វាជាប៉មធំៗ ហើយប៉មនីមួយៗមានមុខថ្មបួនញញឹម ដូចប្រាសាទបាយ័ន។ មានវិញ្ញាសាបួន មួយៗ ២៥ ពិន្ទុ ដូច DELF A2៖ ត្រូវបាន ៥០ លើ ១០០ ហើយយ៉ាងតិច ៥ ពិន្ទុក្នុងវិញ្ញាសានីមួយៗ។ បន្ទាប់មក ភ្នែករបស់ C'Thun នឹងបើក។"
+ },
+ "rooms": [
+  {
+   "id": "co",
+   "epreuve": "Compréhension de l'oral",
+   "boss": "Le prophète Skeram",
+   "place": "La tour des Murmures",
+   "icon": "totem",
+   "fx": "mist",
+   "c": "#e08ae0",
+   "bg": "#34163a",
+   "story": "Trois visages de pierre, trois bouches entrouvertes. Le prophète Skeram parle par elles, et toutes les voix de la cité passent par lui : annonces, messages, confidences. Laquelle dit vrai ? Écoute bien.",
+   "rule": "Tu peux écouter chaque document trois fois. Lis les questions avant de lancer le son.",
+   "win": "Les murmures s'éteignent. Skeram n'était qu'un écho.",
+   "abil": {
+    "id": "broadside",
+    "name": "Images trompeuses",
+    "desc": "à la 3e erreur, Skeram se dédouble : −1 point. À la question suivante, une illusion cache les réponses (tape-la pour la dissiper), et tu n'as que 45 secondes.",
+    "next": "une illusion cachera la prochaine question",
+    "sec": 45,
+    "cover": "👁️ Illusion de Skeram !",
+    "hit": "👁️ Skeram se dédouble !",
+    "extra": "une illusion cache les réponses",
+    "km": {
+     "name": "រូបបោកភ្នែក",
+     "desc": "ខុសលើកទី ៣ Skeram ក្លាយជាពីរ៖ −1 ពិន្ទុ។ សំណួរបន្ទាប់ រូបបោកភ្នែកបាំងចម្លើយ (ចុចដើម្បីឲ្យបាត់) ហើយអ្នកមានតែ ៤៥ វិនាទី។",
+     "next": "រូបបោកភ្នែកនឹងបាំងសំណួរបន្ទាប់"
+    }
+   },
+   "km": {
+    "epreuve": "ការស្ដាប់",
+    "place": "ប៉មខ្សឹប",
+    "story": "មុខថ្មបី មាត់បី។ Skeram និយាយតាមមាត់ទាំងនោះ៖ ប្រកាស សារ និងអាថ៌កំបាំង។ សំឡេងណាពិត? ស្ដាប់ឲ្យច្បាស់។",
+    "rule": "ស្ដាប់ឯកសារនីមួយៗបាន ៣ ដង។ អានសំណួរមុនស្ដាប់។",
+    "win": "សំឡេងខ្សឹបបាត់អស់។"
+   }
+  },
+  {
+   "id": "ce",
+   "epreuve": "Compréhension des écrits",
+   "boss": "La princesse Huhuran",
+   "place": "La ruche aux tablettes",
+   "icon": "scroll",
+   "fx": "dust",
+   "c": "#c8e04a",
+   "bg": "#2e3410",
+   "story": "Dans la ruche royale, les parois sont couvertes de messages : petites annonces, courriels gravés, règlements, cartes postales venues d'un autre monde. La princesse Huhuran les garde jalousement, dard levé.",
+   "rule": "Prends ton temps : il n'y a pas de chrono.",
+   "win": "La princesse s'envole, et la ruche se tait.",
+   "abil": {
+    "id": "spray",
+    "name": "Nuage de poison",
+    "desc": "à la 3e erreur, un nuage acide envahit la ruche : −1 point, et le document suivant se brouille au bout de 30 secondes.",
+    "next": "le prochain document se brouillera",
+    "sec": 30,
+    "ico": "☠️",
+    "hit": "☠️ Le poison brouille le document",
+    "km": {
+     "name": "ពពកពិស",
+     "desc": "ខុសលើកទី ៣ ពពកពិសចូលមក៖ −1 ពិន្ទុ ហើយឯកសារបន្ទាប់ស្រអាប់ក្រោយ ៣០ វិនាទី។",
+     "next": "ឯកសារបន្ទាប់នឹងស្រអាប់"
+    }
+   },
+   "km": {
+    "epreuve": "ការអាន",
+    "place": "សំបុកផ្ទាំងថ្ម",
+    "story": "ជញ្ជាំងមានសារពេញ៖ ប្រកាស អ៊ីមែល បទបញ្ជា កាតប៉ុស្តាល់។ ម្ចាស់ក្សត្រី Huhuran យាមវា។",
+    "rule": "កុំប្រញាប់៖ គ្មានកំណត់ពេលទេ។",
+    "win": "ម្ចាស់ក្សត្រីហើរចេញ ហើយសំបុកស្ងាត់។"
+   }
+  },
+  {
+   "id": "pe",
+   "epreuve": "Production écrite",
+   "boss": "Les empereurs jumeaux",
+   "place": "Le trône aux mille visages",
+   "icon": "temple",
+   "fx": "rays",
+   "c": "#ffd76a",
+   "bg": "#3a2c0a",
+   "story": "Vek'lor et Vek'nilash, deux empereurs, une seule pensée. Entre leurs trônes, un mur vierge attend une histoire. Un message d'environ 60 mots, d'abord ; puis quelques phrases à graver sans trembler.",
+   "rule": "Il te faut le clavier khmer. Le message n'a pas de chrono : relis-toi avant de l'envoyer.",
+   "win": "Les empereurs s'inclinent. Ton texte restera gravé.",
+   "abil": {
+    "id": "stone",
+    "name": "Visages de pierre",
+    "desc": "à la 3e erreur, les visages du Bayon se tournent vers toi : −1 point. À la question suivante, la pierre monte sur l'exercice : écris pour la repousser. Si elle recouvre tout, tu es pétrifié.",
+    "next": "la pierre montera à la prochaine question",
+    "sec": 75,
+    "km": {
+     "name": "មុខថ្ម",
+     "desc": "ខុសលើកទី ៣ មុខថ្មបាយ័នងាកមករកអ្នក៖ −1 ពិន្ទុ។ សំណួរបន្ទាប់ ថ្មឡើងលើលំហាត់៖ សរសេរដើម្បីរុញវា។",
+     "next": "ថ្មនឹងឡើងនៅសំណួរបន្ទាប់"
+    }
+   },
+   "km": {
+    "epreuve": "ការសរសេរ",
+    "place": "បល្ល័ង្កមុខមួយពាន់",
+    "story": "ស្ដេចភ្លោះពីរអង្គ គំនិតតែមួយ។ ជញ្ជាំងទទេរង់ចាំរឿងមួយ។ សរសេរសារប្រហែល ៦០ ពាក្យ រួចឃ្លាខ្លះទៀត។",
+    "rule": "ត្រូវការក្ដារចុចខ្មែរ។ សារគ្មានកំណត់ពេលទេ៖ អានឡើងវិញមុនផ្ញើ។",
+    "win": "ស្ដេចទាំងពីរឱនក្បាល។ អត្ថបទរបស់អ្នកនឹងនៅលើថ្ម។"
+   }
+  },
+  {
+   "id": "sl",
+   "epreuve": "Grammaire et lexique",
+   "boss": "Ouro, le ver des sables",
+   "place": "La galerie engloutie",
+   "icon": "j_scarab",
+   "fx": "dust",
+   "c": "#e8a04a",
+   "bg": "#3a2410",
+   "story": "Le sol ondule. Sous la galerie, Ouro, le grand ver, avale les phrases mal construites. Dix questions de grammaire et de vocabulaire, toutes tirées de tes douze unités : ne lui laisse rien à manger.",
+   "rule": "Dix questions, tirées au sort à chaque tentative.",
+   "win": "Ouro s'enfonce dans le sable et ne remonte pas.",
+   "abil": {
+    "id": "check",
+    "name": "Plongée d'Ouro",
+    "desc": "à la 3e erreur, Ouro plonge : −1 point, et la question suivante n'a que 20 secondes. Au bout de 5 secondes, il ressort : deux réponses changent de place.",
+    "next": "la prochaine question sera chronométrée, et le sol tremblera",
+    "sec": 20,
+    "extra": " · 🪱 gare au ver",
+    "hit": "🪱 Ouro surgit !",
+    "km": {
+     "name": "Ouro មុជ",
+     "desc": "ខុសលើកទី ៣ Ouro មុជចូលខ្សាច់៖ −1 ពិន្ទុ ហើយសំណួរបន្ទាប់មានតែ ២០ វិនាទី។ ក្រោយ ៥ វិនាទី វាឡើងមក៖ ចម្លើយពីរប្ដូរកន្លែង។",
+     "next": "សំណួរបន្ទាប់មានកំណត់ពេល"
+    }
+   },
+   "km": {
+    "epreuve": "វេយ្យាករណ៍ និងវាក្យសព្ទ",
+    "place": "ផ្លូវក្រោមខ្សាច់",
+    "story": "ដីកម្រើក។ Ouro លេបឃ្លាដែលខុស។ សំណួរដប់ពីមេរៀនទាំងដប់ពីរ៖ កុំឲ្យវាស៊ីអី!",
+    "rule": "សំណួរដប់ ចាប់ឆ្នោតរាល់លើក។",
+    "win": "Ouro លិចក្នុងខ្សាច់ ហើយមិនឡើងមកវិញ។"
+   }
+  }
+ ],
+ "sujets": {
+  "A": {
+   "co": [
+    {
+     "title": "Document 1 · Annonce à l'aéroport",
+     "v": "f",
+     "say": "សូមជូនដំណឹង! ជើងយន្តហោះទៅបាងកក ត្រូវពន្យារពេលមួយម៉ោងកន្លះ ដោយសារព្យុះ។ អ្នកដំណើរទាំងអស់អាចទទួលទឹក និងនំដោយឥតគិតថ្លៃ នៅជិតទ្វារលេខប្រាំបួន។",
+     "qs": [
+      {
+       "q": "Pourquoi le vol est-il retardé ?",
+       "opts": [
+        "à cause du mauvais temps",
+        "à cause d'une panne",
+        "parce qu'il manque des passagers"
+       ],
+       "a": "à cause du mauvais temps",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីជើងយន្តហោះយឺត?",
+        "opts": [
+         "អាកាសធាតុអាក្រក់",
+         "យន្តហោះខូច",
+         "ខ្វះអ្នកដំណើរ"
+        ],
+        "a": "អាកាសធាតុអាក្រក់"
+       }
+      },
+      {
+       "q": "Que peuvent faire les voyageurs ?",
+       "opts": [
+        "boire et manger sans payer",
+        "changer de vol au guichet",
+        "se faire rembourser"
+       ],
+       "a": "boire et manger sans payer",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកដំណើរអាចធ្វើអី?",
+        "opts": [
+         "ផឹកនិងញ៉ាំមិនបង់លុយ",
+         "ប្ដូរជើងយន្តហោះ",
+         "សុំលុយវិញ"
+        ],
+        "a": "ផឹកនិងញ៉ាំមិនបង់លុយ"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ១ · នៅព្រលានយន្តហោះ"
+     }
+    },
+    {
+     "title": "Document 2 · Message sur le répondeur",
+     "v": "m",
+     "say": "សួស្តីចន្ថា! ខ្ញុំរតនា មិត្តរួមបន្ទប់របស់បង។ ខ្ញុំភ្លេចសោនៅក្នុងផ្ទះទៀតហើយ! ឥឡូវខ្ញុំចាំនៅហាងកាហ្វេខាងក្រោម។ កុំប្រញាប់អី តែបើបងមកមុនម៉ោងប្រាំមួយ ខ្ញុំចម្អិនអាហារពេលល្ងាច!",
+     "qs": [
+      {
+       "q": "Quel est le problème de Ratana ?",
+       "opts": [
+        "il ne peut pas rentrer chez lui",
+        "il a perdu son téléphone",
+        "il est malade depuis midi"
+       ],
+       "a": "il ne peut pas rentrer chez lui",
+       "pts": 2,
+       "km": {
+        "q": "រតនាមានបញ្ហាអី?",
+        "opts": [
+         "ចូលផ្ទះមិនបាន",
+         "បាត់ទូរសព្ទ",
+         "ឈឺ"
+        ],
+        "a": "ចូលផ្ទះមិនបាន"
+       }
+      },
+      {
+       "q": "Que promet-il si Chantha rentre tôt ?",
+       "opts": [
+        "de préparer le dîner",
+        "de payer le café",
+        "de nettoyer l'appartement"
+       ],
+       "a": "de préparer le dîner",
+       "pts": 2,
+       "km": {
+        "q": "បើចន្ថាមកលឿន គាត់ធ្វើអី?",
+        "opts": [
+         "ធ្វើម្ហូប",
+         "បង់ថ្លៃកាហ្វេ",
+         "សម្អាតផ្ទះ"
+        ],
+        "a": "ធ្វើម្ហូប"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ២ · សារជាសំឡេង"
+     }
+    },
+    {
+     "title": "Document 3 · Informations à la radio",
+     "v": "f",
+     "say": "ព័ត៌មានពេលព្រឹក។ យប់មិញ ផ្សារចាស់ត្រូវភ្លើងឆេះ។ គ្មានអ្នកណារងរបួសទេ ប៉ុន្តែហាងដប់ពីរខូចទាំងស្រុង។ តាមសាក្សីម្នាក់ ភ្លើងចាប់ផ្ដើមពីចង្ក្រានមួយ។ អ្នកជិតខាងកំពុងប្រមូលលុយ ដើម្បីជួយម្ចាស់ហាង។",
+     "qs": [
+      {
+       "q": "Quel est le bilan de l'incendie ?",
+       "opts": [
+        "des boutiques détruites, aucun blessé",
+        "plusieurs blessés, peu de dégâts",
+        "un mort et douze blessés"
+       ],
+       "a": "des boutiques détruites, aucun blessé",
+       "pts": 2,
+       "km": {
+        "q": "លទ្ធផលនៃភ្លើងឆេះជាអី?",
+        "opts": [
+         "ហាងខូច តែគ្មានអ្នករបួស",
+         "មានអ្នករបួសច្រើន",
+         "មានអ្នកស្លាប់"
+        ],
+        "a": "ហាងខូច តែគ្មានអ្នករបួស"
+       }
+      },
+      {
+       "q": "Que font les voisins ?",
+       "opts": [
+        "ils réunissent de l'argent",
+        "ils reconstruisent le marché",
+        "ils cherchent le coupable"
+       ],
+       "a": "ils réunissent de l'argent",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកជិតខាងធ្វើអី?",
+        "opts": [
+         "រកលុយជួយ",
+         "សង់ផ្សារវិញ",
+         "រកអ្នកធ្វើខុស"
+        ],
+        "a": "រកលុយជួយ"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៣ · ព័ត៌មានតាមវិទ្យុ"
+     }
+    },
+    {
+     "title": "Document 4 · Chez le médecin",
+     "lines": [
+      {
+       "who": "Le médecin",
+       "v": "m",
+       "km": "បងឈឺតាំងពីពេលណា?"
+      },
+      {
+       "who": "La patiente",
+       "v": "f",
+       "km": "តាំងពីថ្ងៃអាទិត្យ លោកគ្រូពេទ្យ។ ខ្ញុំក្អក ហើយខ្ញុំគេងមិនលក់។"
+      },
+      {
+       "who": "Le médecin",
+       "v": "m",
+       "km": "បងធ្វើការច្រើនទេ?"
+      },
+      {
+       "who": "La patiente",
+       "v": "f",
+       "km": "ច្រើនណាស់! ខ្ញុំធ្វើម៉ោងបន្ថែមរាល់យប់ ព្រោះបុគ្គលិកពីរនាក់លាឈប់។"
+      },
+      {
+       "who": "Le médecin",
+       "v": "m",
+       "km": "អញ្ចឹង មិនចាំបាច់លេបថ្នាំច្រើនទេ។ បងត្រូវតែសម្រាកបីថ្ងៃ ហើយកុំបើកទូរសព្ទ។"
+      },
+      {
+       "who": "La patiente",
+       "v": "f",
+       "km": "បីថ្ងៃ? ថៅកែខ្ញុំនឹងខឹង!"
+      },
+      {
+       "who": "Le médecin",
+       "v": "m",
+       "km": "ខ្ញុំសរសេរលិខិតឲ្យគាត់។ បើនៅតែក្អក សូមមកវិញថ្ងៃសុក្រ។"
+      }
+     ],
+     "qs": [
+      {
+       "q": "Pourquoi la patiente est-elle si fatiguée ?",
+       "opts": [
+        "elle remplace des collègues partis",
+        "elle a un nouveau-né à la maison",
+        "elle voyage trop pour son travail"
+       ],
+       "a": "elle remplace des collègues partis",
+       "pts": 3,
+       "km": {
+        "q": "ហេតុអីអ្នកជំងឺហត់ម្ល៉េះ?",
+        "opts": [
+         "ធ្វើការជំនួសគេដែលឈប់",
+         "មានកូនតូច",
+         "ធ្វើដំណើរច្រើន"
+        ],
+        "a": "ធ្វើការជំនួសគេដែលឈប់"
+       }
+      },
+      {
+       "q": "Que conseille surtout le médecin ?",
+       "opts": [
+        "du repos",
+        "une opération",
+        "un régime sans sel"
+       ],
+       "a": "du repos",
+       "pts": 2,
+       "km": {
+        "q": "គ្រូពេទ្យណែនាំអី?",
+        "opts": [
+         "សម្រាក",
+         "វះកាត់",
+         "កុំញ៉ាំប្រៃ"
+        ],
+        "a": "សម្រាក"
+       }
+      },
+      {
+       "q": "Que va faire le médecin pour l'aider ?",
+       "opts": [
+        "écrire à son patron",
+        "téléphoner à sa famille",
+        "la revoir tous les jours"
+       ],
+       "a": "écrire à son patron",
+       "pts": 3,
+       "km": {
+        "q": "គ្រូពេទ្យនឹងធ្វើអីជួយគាត់?",
+        "opts": [
+         "សរសេរលិខិតឲ្យថៅកែ",
+         "តេទៅគ្រួសារ",
+         "ជួបរាល់ថ្ងៃ"
+        ],
+        "a": "សរសេរលិខិតឲ្យថៅកែ"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៤ · នៅគ្រូពេទ្យ"
+     }
+    },
+    {
+     "title": "Document 5 · Cinq petites scènes",
+     "v": "f",
+     "multi": [
+      {
+       "say": "សាកពាក់មើល! ពណ៌នេះសមនឹងបងណាស់",
+       "q": "Où est-on ?",
+       "opts": [
+        "dans un magasin de vêtements",
+        "chez le coiffeur",
+        "au musée"
+       ],
+       "a": "dans un magasin de vêtements",
+       "pts": 1,
+       "km": {
+        "q": "នៅកន្លែងណា?",
+        "opts": [
+         "ហាងសម្លៀកបំពាក់",
+         "ហាងកាត់សក់",
+         "សារមន្ទីរ"
+        ],
+        "a": "ហាងសម្លៀកបំពាក់"
+       }
+      },
+      {
+       "say": "កុំយំអី ថ្ងៃស្អែកនឹងល្អជាងថ្ងៃនេះ",
+       "q": "Que fait cette personne ?",
+       "opts": [
+        "elle console",
+        "elle remercie",
+        "elle se plaint"
+       ],
+       "a": "elle console",
+       "pts": 1,
+       "km": {
+        "q": "គាត់កំពុងធ្វើអី?",
+        "opts": [
+         "លួងលោម",
+         "អរគុណ",
+         "រអ៊ូ"
+        ],
+        "a": "លួងលោម"
+       }
+      },
+      {
+       "say": "ដាក់អំបិលបន្តិច រួចកូរប្រាំនាទី",
+       "q": "Que donne-t-on ?",
+       "opts": [
+        "une recette",
+        "une adresse",
+        "un diagnostic"
+       ],
+       "a": "une recette",
+       "pts": 1,
+       "km": {
+        "q": "គេប្រាប់អី?",
+        "opts": [
+         "របៀបធ្វើម្ហូប",
+         "អាសយដ្ឋាន",
+         "ជំងឺ"
+        ],
+        "a": "របៀបធ្វើម្ហូប"
+       }
+      },
+      {
+       "say": "ខ្ញុំមិនយល់ស្របទេ! រោងចក្រនេះបំពុលទន្លេ",
+       "q": "Que fait cette personne ?",
+       "opts": [
+        "elle s'oppose à un projet",
+        "elle vend un terrain",
+        "elle raconte un voyage"
+       ],
+       "a": "elle s'oppose à un projet",
+       "pts": 1,
+       "km": {
+        "q": "គាត់កំពុងធ្វើអី?",
+        "opts": [
+         "ប្រឆាំងគម្រោង",
+         "លក់ដី",
+         "និទានដំណើរ"
+        ],
+        "a": "ប្រឆាំងគម្រោង"
+       }
+      },
+      {
+       "say": "កាលនៅតូច ខ្ញុំតែងតែទៅហែលទឹកទន្លេជាមួយបងប្រុស",
+       "q": "De quoi parle-t-on ?",
+       "opts": [
+        "d'un souvenir d'enfance",
+        "d'un projet de vacances",
+        "d'une compétition"
+       ],
+       "a": "d'un souvenir d'enfance",
+       "pts": 1,
+       "km": {
+        "q": "គេនិយាយពីអី?",
+        "opts": [
+         "អនុស្សាវរីយ៍ពេលនៅក្មេង",
+         "គម្រោងវិស្សមកាល",
+         "ការប្រកួត"
+        ],
+        "a": "អនុស្សាវរីយ៍ពេលនៅក្មេង"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៥ · រឿងខ្លីៗប្រាំ"
+     }
+    }
+   ],
+   "ce": [
+    {
+     "doc": {
+      "kind": "affiche",
+      "label": "Quatre petites annonces",
+      "title": "ប្រកាស",
+      "lines": [
+       "ក. រកមិត្តរួមបន្ទប់ ស្ងប់ស្ងាត់ មិនជក់បារី។ បន្ទប់ភ្លឺ ជិតសាកលវិទ្យាល័យ។",
+       "ខ. លក់កង់ជជុះ គុណភាពល្អ ធានាបីខែ។",
+       "គ. បង្រៀនខ្មែរតាមអ៊ីនធឺណិត ពេលយប់ប៉ុណ្ណោះ។",
+       "ឃ. រកអ្នកស្ម័គ្រចិត្តជួយដាំដើមឈើ ព្រឹកថ្ងៃអាទិត្យ។"
+      ],
+      "km": {
+       "label": "ប្រកាសខ្លីៗបួន"
+      }
+     },
+     "qs": [
+      {
+       "q": "Tu es étudiant et tu cherches un logement calme. Quelle annonce choisis-tu ?",
+       "opts": [
+        "ក",
+        "ខ",
+        "ឃ"
+       ],
+       "a": "ក",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកជានិស្សិត ហើយរកកន្លែងស្នាក់នៅស្ងាត់។ ជ្រើសរើសប្រកាសណា?",
+        "opts": [
+         "ក",
+         "ខ",
+         "ឃ"
+        ],
+        "a": "ក"
+       }
+      },
+      {
+       "q": "Tu travailles toute la journée et tu veux apprendre une langue. Laquelle ?",
+       "opts": [
+        "គ",
+        "ឃ",
+        "ក"
+       ],
+       "a": "គ",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកធ្វើការពេញមួយថ្ងៃ ហើយចង់រៀនភាសា។ ប្រកាសណា?",
+        "opts": [
+         "គ",
+         "ឃ",
+         "ក"
+        ],
+        "a": "គ"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "mail",
+      "label": "Courriel d'une amie",
+      "title": "ផ្ទះថ្មី!",
+      "lines": [
+       "សួស្តីបង!",
+       "យើងរើផ្ទះហើយ! អាផាតមិនថ្មីតូចជាងមុន តែមានយ៉រ ហើយឃើញទន្លេ។",
+       "ប្ដីខ្ញុំមិនសូវចូលចិត្តសង្កាត់នេះទេ ព្រោះឆ្ងាយពីកន្លែងធ្វើការគាត់។",
+       "ថ្ងៃសៅរ៍ក្រោយ យើងឡើងផ្ទះថ្មី។ មិនចាំបាច់យកអំណោយទេ ប៉ុន្តែបើបងមានពេល សូមមកមុនម៉ោងពីរ ដើម្បីជួយខ្ញុំរៀបតុ!",
+       "ប្រាប់ខ្ញុំមុនថ្ងៃព្រហស្បតិ៍ថា បងមកឬអត់។",
+       "សុភា"
+      ],
+      "km": {
+       "label": "អ៊ីមែលពីមិត្ត"
+      }
+     },
+     "qs": [
+      {
+       "q": "Quel est l'avantage du nouvel appartement ?",
+       "opts": [
+        "la vue",
+        "la taille",
+        "le prix"
+       ],
+       "a": "la vue",
+       "pts": 2,
+       "km": {
+        "q": "អាផាតមិនថ្មីល្អត្រង់ណា?",
+        "opts": [
+         "ទេសភាព",
+         "ទំហំ",
+         "តម្លៃ"
+        ],
+        "a": "ទេសភាព"
+       }
+      },
+      {
+       "q": "Pourquoi son mari est-il déçu ?",
+       "opts": [
+        "son trajet est plus long",
+        "il n'aime pas les voisins",
+        "il trouve le loyer trop cher"
+       ],
+       "a": "son trajet est plus long",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីប្ដីគាត់មិនសប្បាយ?",
+        "opts": [
+         "ទៅធ្វើការឆ្ងាយ",
+         "មិនចូលចិត្តអ្នកជិតខាង",
+         "ថ្លៃពេក"
+        ],
+        "a": "ទៅធ្វើការឆ្ងាយ"
+       }
+      },
+      {
+       "q": "Que demande Sophea ?",
+       "opts": [
+        "un coup de main avant la fête",
+        "un cadeau pour la maison",
+        "une réponse avant samedi soir"
+       ],
+       "a": "un coup de main avant la fête",
+       "pts": 2,
+       "km": {
+        "q": "សុភាសុំអី?",
+        "opts": [
+         "ជួយមុនពិធី",
+         "អំណោយ",
+         "ចម្លើយមុនយប់ថ្ងៃសៅរ៍"
+        ],
+        "a": "ជួយមុនពិធី"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "note",
+      "label": "Article de journal",
+      "title": "ភូមិដែលគ្មានប្លាស្ទិក",
+      "lines": [
+       "តាំងពីមួយឆ្នាំមក ភូមិកោះស្រឡៅលែងប្រើថង់ប្លាស្ទិក។",
+       "គំនិតនេះមកពីសិស្សសាលាបឋម ដែលឃើញអណ្ដើកមួយស្លាប់លើឆ្នេរ។",
+       "ដំបូង អ្នកលក់មិនយល់ស្របទេ ព្រោះខ្លាចបាត់ភ្ញៀវ។",
+       "ប៉ុន្តែឥឡូវ ទេសចរមកកាន់តែច្រើន ហើយគេទិញកាបូបធ្វើពីចំបើងរបស់អ្នកភូមិ។",
+       "«កូនៗបង្រៀនយើង» មេភូមិប្រាប់ទាំងញញឹម។"
+      ],
+      "km": {
+       "label": "អត្ថបទកាសែត"
+      }
+     },
+     "qs": [
+      {
+       "q": "Qui a eu l'idée ?",
+       "opts": [
+        "des enfants",
+        "le chef du village",
+        "des touristes"
+       ],
+       "a": "des enfants",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកណាមានគំនិតនេះ?",
+        "opts": [
+         "ក្មេងៗ",
+         "មេភូមិ",
+         "ទេសចរ"
+        ],
+        "a": "ក្មេងៗ"
+       }
+      },
+      {
+       "q": "Quelle était la crainte des commerçants ?",
+       "opts": [
+        "de perdre des clients",
+        "de travailler davantage",
+        "de payer une amende"
+       ],
+       "a": "de perdre des clients",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកលក់ខ្លាចអី?",
+        "opts": [
+         "លែងមានអ្នកទិញ",
+         "ធ្វើការថែម",
+         "ត្រូវពិន័យ"
+        ],
+        "a": "លែងមានអ្នកទិញ"
+       }
+      },
+      {
+       "q": "Quelle conséquence inattendue décrit l'article ?",
+       "opts": [
+        "le tourisme a progressé",
+        "les tortues ont disparu",
+        "l'école a été agrandie"
+       ],
+       "a": "le tourisme a progressé",
+       "pts": 3,
+       "km": {
+        "q": "លទ្ធផលដែលគេមិនបានគិតទុកជាអី?",
+        "opts": [
+         "ភ្ញៀវទេសចរកើនឡើង",
+         "អណ្ដើកផុតពូជ",
+         "សាលាធំជាងមុន"
+        ],
+        "a": "ភ្ញៀវទេសចរកើនឡើង"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "panneau",
+      "label": "Règlement d'une piscine",
+      "title": "ច្បាប់អាងហែលទឹក",
+      "lines": [
+       "ក្មេងអាយុក្រោមដប់ឆ្នាំ ត្រូវតែមានមនុស្សធំមកជាមួយ។",
+       "ត្រូវងូតទឹកមុនចូលអាង។",
+       "ហាមឃាត់ការរត់ ការញ៉ាំ និងការយកសត្វចូល។",
+       "មិនចាំបាច់ពាក់មួកទេ លើកលែងតែអ្នកមានសក់វែង។",
+       "បិទរាល់ថ្ងៃចន្ទ ដើម្បីសម្អាត។"
+      ],
+      "km": {
+       "label": "បទបញ្ជា"
+      }
+     },
+     "qs": [
+      {
+       "q": "Qui doit porter un bonnet ?",
+       "opts": [
+        "les personnes aux cheveux longs",
+        "tout le monde",
+        "les enfants de moins de dix ans"
+       ],
+       "a": "les personnes aux cheveux longs",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកណាត្រូវពាក់មួក?",
+        "opts": [
+         "អ្នកសក់វែង",
+         "គ្រប់គ្នា",
+         "ក្មេងក្រោមដប់ឆ្នាំ"
+        ],
+        "a": "អ្នកសក់វែង"
+       }
+      },
+      {
+       "q": "Pourquoi la piscine ferme-t-elle un jour par semaine ?",
+       "opts": [
+        "pour le nettoyage",
+        "pour les cours de natation",
+        "parce que le personnel se repose"
+       ],
+       "a": "pour le nettoyage",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីបិទមួយថ្ងៃ?",
+        "opts": [
+         "លាងសម្អាត",
+         "រៀនហែលទឹក",
+         "បុគ្គលិកសម្រាក"
+        ],
+        "a": "លាងសម្អាត"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "carte",
+      "label": "Avis d'un voyageur",
+      "title": null,
+      "lines": [
+       "យើងស្នាក់នៅផ្ទះសំណាក់នេះបីយប់។ ម្ចាស់ផ្ទះចិត្តល្អណាស់ គាត់បណ្ដោយឲ្យយើងចម្អិនក្នុងផ្ទះបាយរបស់គាត់។",
+       "បន្ទប់តូច តែស្អាត។ មានតែបញ្ហាមួយ៖ មាន់រងាវម៉ោងបួនព្រឹក!",
+       "ទោះបីយ៉ាងណា យើងនឹងត្រឡប់មកវិញ។"
+      ],
+      "km": {
+       "label": "យោបល់របស់អ្នកដំណើរ"
+      }
+     },
+     "qs": [
+      {
+       "q": "Qu'est-ce qui a dérangé ces voyageurs ?",
+       "opts": [
+        "le chant du coq",
+        "la saleté de la chambre",
+        "le caractère du propriétaire"
+       ],
+       "a": "le chant du coq",
+       "pts": 2,
+       "km": {
+        "q": "អ្វីរំខានអ្នកដំណើរ?",
+        "opts": [
+         "សំឡេងសត្វពីព្រលឹម",
+         "បន្ទប់កខ្វក់",
+         "ចរិតម្ចាស់ផ្ទះ"
+        ],
+        "a": "សំឡេងសត្វពីព្រលឹម"
+       }
+      },
+      {
+       "q": "Quelle est leur conclusion ?",
+       "opts": [
+        "ils reviendront malgré tout",
+        "ils préfèrent l'hôtel",
+        "ils demandent un remboursement"
+       ],
+       "a": "ils reviendront malgré tout",
+       "pts": 2,
+       "km": {
+        "q": "ចុងក្រោយ គេគិតម៉េច?",
+        "opts": [
+         "នឹងមកម្ដងទៀត",
+         "ចូលចិត្តសណ្ឋាគារជាង",
+         "សុំលុយវិញ"
+        ],
+        "a": "នឹងមកម្ដងទៀត"
+       }
+      }
+     ]
+    }
+   ],
+   "pe": [
+    {
+     "t": "msg",
+     "pts": 15,
+     "title": "Un message à une amie",
+     "prompt": "Ton amie Sophea t'a invité à sa pendaison de crémaillère samedi, mais tu ne peux pas venir. Écris-lui un message d'environ 60 mots.",
+     "points": [
+      [
+       "Tu la salues et tu la félicites",
+       "ជំរាបសួរ ហើយអបអរសាទរ",
+       [
+        "សួស្តី",
+        "ជំរាបសួរ",
+        "ជម្រាបសួរ",
+        "អបអរ"
+       ]
+      ],
+      [
+       "Tu t'excuses et tu dis pourquoi tu ne viens pas",
+       "សុំទោស ហើយប្រាប់មូលហេតុ",
+       [
+        "សុំទោស",
+        "អភ័យទោស",
+        "ព្រោះ",
+        "ដោយសារ",
+        "មិនបាន"
+       ]
+      ],
+      [
+       "Tu proposes un autre jour ou une autre activité",
+       "ស្នើថ្ងៃផ្សេង ឬសកម្មភាពផ្សេង",
+       [
+        "អាទិត្យ",
+        "ចន្ទ",
+        "អង្គារ",
+        "ពុធ",
+        "ព្រហស្បតិ៍",
+        "សុក្រ",
+        "សប្ដាហ៍ក្រោយ",
+        "សប្តាហ៍ក្រោយ",
+        "ថ្ងៃផ្សេង",
+        "ស្អែក"
+       ]
+      ],
+      [
+       "Tu poses une question ou tu termines par un vœu",
+       "សួរសំណួរមួយ ឬជូនពរ",
+       [
+        "?",
+        "សង្ឃឹម",
+        "សូមឲ្យ",
+        "ជូនពរ",
+        "នឹក"
+       ]
+      ]
+     ],
+     "km": {
+      "title": "សារទៅមិត្ត",
+      "prompt": "សុភាអញ្ជើញអ្នកទៅពិធីឡើងផ្ទះថ្មីថ្ងៃសៅរ៍ តែអ្នកទៅមិនបាន។ សរសេរសារទៅគាត់ ប្រហែល ៦០ ពាក្យ។"
+     },
+     "model": "សួស្តីសុភា! អបអរសាទរសម្រាប់ផ្ទះថ្មី! ខ្ញុំសុំទោសណាស់ ថ្ងៃសៅរ៍ខ្ញុំទៅមិនបានទេ ដោយសារខ្ញុំត្រូវធ្វើការនៅខេត្ត។ ខ្ញុំស្ដាយណាស់ ព្រោះខ្ញុំចង់ឃើញយ៉ររបស់បង! បើបងទំនេរថ្ងៃអាទិត្យក្រោយ ខ្ញុំអាចមកលេង ហើយយើងញ៉ាំបាយជាមួយគ្នា។ ខ្ញុំនឹងចម្អិនសម្លរ ដូច្នេះបងមិនចាំបាច់ធ្វើអ្វីទេ។ តើបងយល់ព្រមទេ? សង្ឃឹមថាពិធីនឹងសប្បាយ!"
+    },
+    {
+     "t": "o",
+     "pts": 2.5,
+     "fr": "Même s'il est fatigué, il continue à travailler.",
+     "words": [
+      "ទោះបី",
+      "គាត់ហត់",
+      "គាត់ក៏",
+      "ធ្វើការបន្ត"
+     ],
+     "km": {
+      "fr": "ម៉ោងដប់មួយយប់ គាត់បិទភ្នែកមួយ តែមិនឈប់ទេ។"
+     }
+    },
+    {
+     "t": "o",
+     "pts": 2.5,
+     "fr": "Elle m'a demandé si je voulais du thé.",
+     "words": [
+      "នាងសួរថា",
+      "ខ្ញុំចង់ផឹក",
+      "តែ",
+      "ឬទេ"
+     ],
+     "km": {
+      "fr": "«បងចង់ផឹកតែទេ?» អ្នកប្រាប់រឿងនេះទៅគេ។"
+     }
+    },
+    {
+     "t": "d",
+     "pts": 2.5,
+     "say": "ខ្ញុំគ្រោងទៅលេងកែបសប្ដាហ៍ក្រោយ"
+    },
+    {
+     "t": "d",
+     "pts": 2.5,
+     "say": "ដោយសារភ្លៀង យើងនៅផ្ទះពេញមួយថ្ងៃ"
+    }
+   ]
+  },
+  "B": {
+   "co": [
+    {
+     "title": "Document 1 · Annonce au supermarché",
+     "v": "m",
+     "say": "សូមស្វាគមន៍! ថ្ងៃនេះ ផ្លែឈើក្នុងស្រុកទាំងអស់បញ្ចុះតម្លៃសាមសិបភាគរយ។ អ្នកដែលយកកាបូបមកខ្លួនឯង ទទួលបានស្ករគ្រាប់មួយកញ្ចប់។ ហាងបិទម៉ោងប្រាំបីយប់ ជំនួសឲ្យម៉ោងប្រាំបួន។",
+     "qs": [
+      {
+       "q": "Qu'est-ce qui est en promotion ?",
+       "opts": [
+        "les fruits du pays",
+        "les sacs réutilisables",
+        "les bonbons"
+       ],
+       "a": "les fruits du pays",
+       "pts": 2,
+       "km": {
+        "q": "អ្វីបញ្ចុះតម្លៃ?",
+        "opts": [
+         "ផ្លែឈើផលិតនៅទីនេះ",
+         "កាបូប",
+         "ស្ករគ្រាប់"
+        ],
+        "a": "ផ្លែឈើផលិតនៅទីនេះ"
+       }
+      },
+      {
+       "q": "Quel changement annonce-t-on ?",
+       "opts": [
+        "la fermeture est avancée",
+        "le magasin déménage",
+        "le parking est payant"
+       ],
+       "a": "la fermeture est avancée",
+       "pts": 2,
+       "km": {
+        "q": "មានអីប្ដូរ?",
+        "opts": [
+         "បិទលឿនជាងធម្មតា",
+         "រើហាង",
+         "ចតឡានបង់លុយ"
+        ],
+        "a": "បិទលឿនជាងធម្មតា"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ១ · នៅផ្សារទំនើប"
+     }
+    },
+    {
+     "title": "Document 2 · Message sur le répondeur",
+     "v": "f",
+     "say": "ជំរាបសួរលោក! ខ្ញុំតេពីក្រុមហ៊ុនទេសចរណ៍។ ដំណើរកម្សាន្តទៅមណ្ឌលគិរីថ្ងៃសៅរ៍ត្រូវលុបចោល ព្រោះអ្នកនាំផ្លូវបាក់ជើង។ លោកអាចជ្រើសរើស៖ ទៅសប្ដាហ៍ក្រោយ ឬយកលុយវិញទាំងអស់។ សូមតេមកវិញមុនថ្ងៃសុក្រ។",
+     "qs": [
+      {
+       "q": "Pourquoi l'excursion est-elle annulée ?",
+       "opts": [
+        "le guide est blessé",
+        "la route est inondée",
+        "il n'y a pas assez d'inscrits"
+       ],
+       "a": "le guide est blessé",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីលុបដំណើរ?",
+        "opts": [
+         "អ្នកនាំផ្លូវមានរបួស",
+         "ផ្លូវលិចទឹក",
+         "មនុស្សតិច"
+        ],
+        "a": "អ្នកនាំផ្លូវមានរបួស"
+       }
+      },
+      {
+       "q": "Quel choix propose-t-on ?",
+       "opts": [
+        "une autre date ou un remboursement",
+        "un autre guide ou un autre lieu",
+        "un bon d'achat ou un cadeau"
+       ],
+       "a": "une autre date ou un remboursement",
+       "pts": 2,
+       "km": {
+        "q": "គេឲ្យជ្រើសរើសអី?",
+        "opts": [
+         "ថ្ងៃផ្សេង ឬលុយវិញ",
+         "អ្នកនាំផ្លូវផ្សេង ឬកន្លែងផ្សេង",
+         "ប័ណ្ណទិញ ឬអំណោយ"
+        ],
+        "a": "ថ្ងៃផ្សេង ឬលុយវិញ"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ២ · សារជាសំឡេង"
+     }
+    },
+    {
+     "title": "Document 3 · Chronique à la radio",
+     "v": "m",
+     "say": "ថ្ងៃនេះ យើងនិយាយពីលោកយាយម៉ុម អាយុចិតសិបប្រាំឆ្នាំ។ កាលនៅក្មេង គាត់មិនបានរៀនទេ ព្រោះគ្រួសារក្រ។ ពីរឆ្នាំមុន គាត់ចុះឈ្មោះរៀនអក្សរ។ ម្សិលមិញ គាត់បានសរសេរសំបុត្រទីមួយក្នុងជីវិត ផ្ញើទៅចៅរបស់គាត់។",
+     "qs": [
+      {
+       "q": "Pourquoi Mom n'a-t-elle pas étudié plus tôt ?",
+       "opts": [
+        "sa famille manquait d'argent",
+        "elle était souvent malade",
+        "il n'y avait pas d'école"
+       ],
+       "a": "sa famille manquait d'argent",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីយាយម៉ុមមិនបានរៀនពីក្មេង?",
+        "opts": [
+         "គ្រួសារគ្មានលុយ",
+         "ឈឺញឹកញាប់",
+         "គ្មានសាលា"
+        ],
+        "a": "គ្រួសារគ្មានលុយ"
+       }
+      },
+      {
+       "q": "Qu'a-t-elle réussi hier ?",
+       "opts": [
+        "à écrire à un membre de sa famille",
+        "à lire un journal en entier",
+        "à passer un examen"
+       ],
+       "a": "à écrire à un membre de sa famille",
+       "pts": 2,
+       "km": {
+        "q": "ម្សិលមិញ គាត់ធ្វើអីបាន?",
+        "opts": [
+         "សរសេរទៅកូនចៅ",
+         "អានកាសែតចប់",
+         "ប្រឡងជាប់"
+        ],
+        "a": "សរសេរទៅកូនចៅ"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៣ · វិទ្យុ"
+     }
+    },
+    {
+     "title": "Document 4 · Entretien d'embauche",
+     "lines": [
+      {
+       "who": "La directrice",
+       "v": "f",
+       "km": "ហេតុអីបងចង់ប្ដូរការងារ?"
+      },
+      {
+       "who": "Le candidat",
+       "v": "m",
+       "km": "ខ្ញុំធ្វើចុងភៅនៅសណ្ឋាគារប្រាំបីឆ្នាំហើយ។ ការងារល្អ តែខ្ញុំមិនដែលឃើញកូនខ្ញុំទេ។"
+      },
+      {
+       "who": "La directrice",
+       "v": "f",
+       "km": "នៅទីនេះ យើងបិទម៉ោងបី ព្រោះយើងលក់តែអាហារពេលថ្ងៃ។"
+      },
+      {
+       "who": "Le candidat",
+       "v": "m",
+       "km": "ល្អណាស់! នេះហើយដែលខ្ញុំចង់បាន។"
+      },
+      {
+       "who": "La directrice",
+       "v": "f",
+       "km": "ប៉ុន្តែប្រាក់ខែទាបជាងនៅសណ្ឋាគារ។ បងយល់ព្រមទេ?"
+      },
+      {
+       "who": "Le candidat",
+       "v": "m",
+       "km": "បាទ។ ពេលវេលាជាមួយគ្រួសារសំខាន់ជាងលុយ។"
+      },
+      {
+       "who": "La directrice",
+       "v": "f",
+       "km": "អញ្ចឹង ថ្ងៃពុធ បងមកចម្អិនម្ហូបមួយមុខឲ្យយើងភ្លក់សិន!"
+      }
+     ],
+     "qs": [
+      {
+       "q": "Pourquoi le candidat veut-il changer d'emploi ?",
+       "opts": [
+        "pour voir davantage ses enfants",
+        "pour gagner plus d'argent",
+        "pour apprendre un autre métier"
+       ],
+       "a": "pour voir davantage ses enfants",
+       "pts": 3,
+       "km": {
+        "q": "ហេតុអីគាត់ចង់ប្ដូរការងារ?",
+        "opts": [
+         "ចង់នៅជាមួយកូនច្រើនជាង",
+         "ចង់បានលុយច្រើន",
+         "ចង់រៀនអាជីពផ្សេង"
+        ],
+        "a": "ចង់នៅជាមួយកូនច្រើនជាង"
+       }
+      },
+      {
+       "q": "Quel est l'inconvénient du nouveau poste ?",
+       "opts": [
+        "le salaire",
+        "les horaires",
+        "la distance"
+       ],
+       "a": "le salaire",
+       "pts": 2,
+       "km": {
+        "q": "ការងារថ្មីមិនល្អត្រង់ណា?",
+        "opts": [
+         "ប្រាក់ខែ",
+         "ម៉ោងធ្វើការ",
+         "ចម្ងាយ"
+        ],
+        "a": "ប្រាក់ខែ"
+       }
+      },
+      {
+       "q": "Que se passera-t-il mercredi ?",
+       "opts": [
+        "il préparera un plat à goûter",
+        "il signera son contrat",
+        "il visitera l'hôtel"
+       ],
+       "a": "il préparera un plat à goûter",
+       "pts": 3,
+       "km": {
+        "q": "ថ្ងៃពុធ មានអី?",
+        "opts": [
+         "ធ្វើម្ហូបឲ្យគេសាក",
+         "ចុះកិច្ចសន្យា",
+         "ទៅមើលសណ្ឋាគារ"
+        ],
+        "a": "ធ្វើម្ហូបឲ្យគេសាក"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៤ · សម្ភាសន៍ការងារ"
+     }
+    },
+    {
+     "title": "Document 5 · Cinq petites scènes",
+     "v": "m",
+     "multi": [
+      {
+       "say": "ដកដង្ហើមយឺតៗ ហើយបិទភ្នែក",
+       "q": "Où est-on ?",
+       "opts": [
+        "à un cours de méditation",
+        "au stade",
+        "à la banque"
+       ],
+       "a": "à un cours de méditation",
+       "pts": 1,
+       "km": {
+        "q": "នៅកន្លែងណា?",
+        "opts": [
+         "រៀនសមាធិ",
+         "កីឡដ្ឋាន",
+         "ធនាគារ"
+        ],
+        "a": "រៀនសមាធិ"
+       }
+      },
+      {
+       "say": "មិនចាំបាច់ទេ អរគុណ ខ្ញុំលើកខ្លួនឯងបាន",
+       "q": "Que fait cette personne ?",
+       "opts": [
+        "elle refuse de l'aide",
+        "elle demande son chemin",
+        "elle accepte un cadeau"
+       ],
+       "a": "elle refuse de l'aide",
+       "pts": 1,
+       "km": {
+        "q": "គាត់កំពុងធ្វើអី?",
+        "opts": [
+         "បដិសេធការជួយ",
+         "សួរផ្លូវ",
+         "ទទួលអំណោយ"
+        ],
+        "a": "បដិសេធការជួយ"
+       }
+      },
+      {
+       "say": "គេថាគាត់ឈ្នះឆ្នោត តែខ្ញុំមិនជឿទេ",
+       "q": "De quoi parle-t-on ?",
+       "opts": [
+        "d'une rumeur",
+        "d'une recette",
+        "d'un accident"
+       ],
+       "a": "d'une rumeur",
+       "pts": 1,
+       "km": {
+        "q": "គេនិយាយពីអី?",
+        "opts": [
+         "ពាក្យចចាមអារ៉ាម",
+         "រូបមន្ត",
+         "គ្រោះថ្នាក់"
+        ],
+        "a": "ពាក្យចចាមអារ៉ាម"
+       }
+      },
+      {
+       "say": "សូមដាក់ដបក្នុងធុងបៃតង ក្រដាសក្នុងធុងខៀវ",
+       "q": "Qu'explique-t-on ?",
+       "opts": [
+        "comment trier les déchets",
+        "comment peindre un mur",
+        "comment payer une facture"
+       ],
+       "a": "comment trier les déchets",
+       "pts": 1,
+       "km": {
+        "q": "គេពន្យល់អី?",
+        "opts": [
+         "របៀបបែងចែកសំរាម",
+         "លាបពណ៌ជញ្ជាំង",
+         "បង់វិក្កយបត្រ"
+        ],
+        "a": "របៀបបែងចែកសំរាម"
+       }
+      },
+      {
+       "say": "បើខ្ញុំជាបង ខ្ញុំនឹងប្រាប់ការពិតដល់គាត់",
+       "q": "Que fait cette personne ?",
+       "opts": [
+        "elle donne un conseil",
+        "elle s'excuse",
+        "elle ment"
+       ],
+       "a": "elle donne un conseil",
+       "pts": 1,
+       "km": {
+        "q": "គាត់កំពុងធ្វើអី?",
+        "opts": [
+         "ឲ្យដំបូន្មាន",
+         "សុំទោស",
+         "កុហក"
+        ],
+        "a": "ឲ្យដំបូន្មាន"
+       }
+      }
+     ],
+     "km": {
+      "title": "ឯកសារ ៥ · រឿងខ្លីៗប្រាំ"
+     }
+    }
+   ],
+   "ce": [
+    {
+     "doc": {
+      "kind": "affiche",
+      "label": "Programme du week-end",
+      "title": "ចុងសប្ដាហ៍នេះ",
+      "lines": [
+       "ក. ថ្ងៃសៅរ៍ ៦ ព្រឹក៖ ដើរព្រៃជាមួយអ្នកនាំផ្លូវ។ សម្រាប់អ្នកមានកម្លាំង។",
+       "ខ. ថ្ងៃសៅរ៍ ៤ ល្ងាច៖ រៀនធ្វើនំ សម្រាប់ក្មេងៗ និងឪពុកម្ដាយ។",
+       "គ. ថ្ងៃអាទិត្យ ៩ ព្រឹក៖ ជួសជុលកង់ចាស់ ដោយឥតគិតថ្លៃ។",
+       "ឃ. ថ្ងៃអាទិត្យ ៧ យប់៖ កុនបារាំង មានអក្សររត់ខ្មែរ។"
+      ],
+      "km": {
+       "label": "កម្មវិធីចុងសប្ដាហ៍"
+      }
+     },
+     "qs": [
+      {
+       "q": "Tu veux passer un moment avec ton fils de six ans. Que choisis-tu ?",
+       "opts": [
+        "ខ",
+        "ក",
+        "ឃ"
+       ],
+       "a": "ខ",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកចង់លេងជាមួយកូនអាយុប្រាំមួយឆ្នាំ។ ជ្រើសរើសអី?",
+        "opts": [
+         "ខ",
+         "ក",
+         "ឃ"
+        ],
+        "a": "ខ"
+       }
+      },
+      {
+       "q": "Ton vélo ne roule plus et tu n'as pas d'argent. Où vas-tu ?",
+       "opts": [
+        "គ",
+        "ខ",
+        "ក"
+       ],
+       "a": "គ",
+       "pts": 2,
+       "km": {
+        "q": "កង់អ្នកខូច ហើយអ្នកគ្មានលុយ។ ទៅណា?",
+        "opts": [
+         "គ",
+         "ខ",
+         "ក"
+        ],
+        "a": "គ"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "mail",
+      "label": "Courriel professionnel",
+      "title": "គម្រោងថ្មី",
+      "lines": [
+       "ជូនចំពោះបុគ្គលិកទាំងអស់",
+       "ចាប់ពីខែក្រោយ ម្នាក់ៗអាចធ្វើការពីផ្ទះពីរថ្ងៃក្នុងមួយសប្ដាហ៍។",
+       "ថ្ងៃចន្ទ គ្រប់គ្នាត្រូវតែមកការិយាល័យ ដើម្បីប្រជុំ។",
+       "អ្នកដែលចង់ធ្វើការពីផ្ទះ សូមសរសេរមកខ្ញុំមុនថ្ងៃទីម្ភៃ ហើយប្រាប់ថ្ងៃដែលជ្រើសរើស។",
+       "បើអ៊ីនធឺណិតនៅផ្ទះមិនល្អ ក្រុមហ៊ុននឹងជួយបង់ពាក់កណ្ដាល។",
+       "នាយិកា"
+      ],
+      "km": {
+       "label": "អ៊ីមែលការងារ"
+      }
+     },
+     "qs": [
+      {
+       "q": "Qu'est-ce qui est nouveau ?",
+       "opts": [
+        "le télétravail deux jours par semaine",
+        "une réunion chaque jour",
+        "un nouveau bureau"
+       ],
+       "a": "le télétravail deux jours par semaine",
+       "pts": 2,
+       "km": {
+        "q": "អ្វីថ្មី?",
+        "opts": [
+         "ធ្វើការនៅផ្ទះពីរថ្ងៃ",
+         "ប្រជុំរាល់ថ្ងៃ",
+         "ការិយាល័យថ្មី"
+        ],
+        "a": "ធ្វើការនៅផ្ទះពីរថ្ងៃ"
+       }
+      },
+      {
+       "q": "Quel jour est-on obligé de venir ?",
+       "opts": [
+        "le premier jour de la semaine",
+        "le vingt du mois",
+        "le jour de son choix"
+       ],
+       "a": "le premier jour de la semaine",
+       "pts": 2,
+       "km": {
+        "q": "ថ្ងៃណាត្រូវតែមក?",
+        "opts": [
+         "ដើមសប្ដាហ៍",
+         "ថ្ងៃទីម្ភៃ",
+         "ថ្ងៃដែលជ្រើសរើស"
+        ],
+        "a": "ដើមសប្ដាហ៍"
+       }
+      },
+      {
+       "q": "Quelle aide l'entreprise offre-t-elle ?",
+       "opts": [
+        "payer une partie d'internet",
+        "prêter un ordinateur",
+        "rembourser l'essence"
+       ],
+       "a": "payer une partie d'internet",
+       "pts": 2,
+       "km": {
+        "q": "ក្រុមហ៊ុនជួយអី?",
+        "opts": [
+         "បង់អ៊ីនធឺណិតមួយផ្នែក",
+         "ឲ្យខ្ចីកុំព្យូទ័រ",
+         "បង់សាំង"
+        ],
+        "a": "បង់អ៊ីនធឺណិតមួយផ្នែក"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "note",
+      "label": "Article de magazine",
+      "title": "ពីអ្នកលក់កាហ្វេ ទៅជាអ្នកនិពន្ធ",
+      "lines": [
+       "ដារ៉ាលក់កាហ្វេតាមផ្លូវដប់ឆ្នាំ។ រាល់យប់ ក្រោយលក់អស់ គាត់សរសេររឿងខ្លីមួយ លើក្រដាសវិក្កយបត្រ។",
+       "ថ្ងៃមួយ ភ្ញៀវម្នាក់រើសបានក្រដាសមួយសន្លឹក ហើយអានវា។ នាងជាម្ចាស់រោងពុម្ព!",
+       "ឥឡូវ សៀវភៅរបស់ដារ៉ាលក់ដាច់ណាស់។",
+       "ទោះបីគាត់ល្បី គាត់នៅតែលក់កាហ្វេរាល់ព្រឹក៖ «បើគ្មានភ្ញៀវខ្ញុំ ខ្ញុំគ្មានរឿងសរសេរទេ។»"
+      ],
+      "km": {
+       "label": "អត្ថបទទស្សនាវដ្ដី"
+      }
+     },
+     "qs": [
+      {
+       "q": "Comment Dara a-t-il été découvert ?",
+       "opts": [
+        "une cliente a lu un de ses textes",
+        "il a gagné un concours",
+        "un ami a publié ses histoires"
+       ],
+       "a": "une cliente a lu un de ses textes",
+       "pts": 2,
+       "km": {
+        "q": "គេស្គាល់ស្នាដៃដារ៉ាយ៉ាងម៉េច?",
+        "opts": [
+         "ភ្ញៀវម្នាក់អានក្រដាសរបស់គាត់",
+         "ឈ្នះការប្រកួត",
+         "មិត្តបោះពុម្ពឲ្យ"
+        ],
+        "a": "ភ្ញៀវម្នាក់អានក្រដាសរបស់គាត់"
+       }
+      },
+      {
+       "q": "Sur quoi écrivait-il ?",
+       "opts": [
+        "sur des factures",
+        "sur son téléphone",
+        "dans un cahier d'école"
+       ],
+       "a": "sur des factures",
+       "pts": 2,
+       "km": {
+        "q": "គាត់សរសេរលើអី?",
+        "opts": [
+         "ក្រដាសទិញលក់",
+         "ទូរសព្ទ",
+         "សៀវភៅសាលា"
+        ],
+        "a": "ក្រដាសទិញលក់"
+       }
+      },
+      {
+       "q": "Pourquoi continue-t-il à vendre du café ?",
+       "opts": [
+        "ses clients l'inspirent",
+        "il a besoin d'argent",
+        "il n'aime pas écrire le matin"
+       ],
+       "a": "ses clients l'inspirent",
+       "pts": 3,
+       "km": {
+        "q": "ហេតុអីគាត់នៅតែលក់កាហ្វេ?",
+        "opts": [
+         "ភ្ញៀវឲ្យគំនិតគាត់",
+         "ត្រូវការលុយ",
+         "មិនចូលចិត្តសរសេរពេលព្រឹក"
+        ],
+        "a": "ភ្ញៀវឲ្យគំនិតគាត់"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "panneau",
+      "label": "Affiche dans un immeuble",
+      "title": "ជណ្ដើរយន្តខូច",
+      "lines": [
+       "ជណ្ដើរយន្តមិនដំណើរការទេ តាំងពីព្រឹកនេះ។",
+       "ជាងនឹងមកជួសជុលថ្ងៃស្អែក ម៉ោងដប់។",
+       "អ្នករស់នៅជាន់លើ ហើយមានកាបូបធ្ងន់ អាចហៅអ្នកយាមឲ្យជួយ។",
+       "សូមកុំដាក់កង់ក្នុងជណ្ដើរ គ្រោះថ្នាក់ណាស់!"
+      ],
+      "km": {
+       "label": "ប្រកាសក្នុងអគារ"
+      }
+     },
+     "qs": [
+      {
+       "q": "Quand l'ascenseur sera-t-il réparé ?",
+       "opts": [
+        "demain matin",
+        "ce soir",
+        "dans dix jours"
+       ],
+       "a": "demain matin",
+       "pts": 2,
+       "km": {
+        "q": "ពេលណាជណ្ដើរយន្តជួសជុលរួច?",
+        "opts": [
+         "ព្រឹកស្អែក",
+         "យប់នេះ",
+         "ដប់ថ្ងៃទៀត"
+        ],
+        "a": "ព្រឹកស្អែក"
+       }
+      },
+      {
+       "q": "Que peut faire une personne chargée ?",
+       "opts": [
+        "demander l'aide du gardien",
+        "laisser ses affaires en bas",
+        "appeler le réparateur"
+       ],
+       "a": "demander l'aide du gardien",
+       "pts": 2,
+       "km": {
+        "q": "អ្នកមានរបស់ធ្ងន់អាចធ្វើអី?",
+        "opts": [
+         "សុំអ្នកយាមជួយ",
+         "ទុករបស់ខាងក្រោម",
+         "ហៅជាង"
+        ],
+        "a": "សុំអ្នកយាមជួយ"
+       }
+      }
+     ]
+    },
+    {
+     "doc": {
+      "kind": "carte",
+      "label": "Carte postale",
+      "title": null,
+      "lines": [
+       "ជំរាបសួរយាយ!",
+       "យើងមកដល់រតនគិរីហើយ។ បឹងយក្សឡោមជ្រៅណាស់ ហើយទឹកបរិសុទ្ធ។",
+       "បងប្រុសមិនហ៊ានលោតទេ គាត់ថាគាត់ឈឺពោះ… ខ្ញុំគិតថាគាត់ខ្លាច!",
+       "ស្អែក យើងជិះដំរី តែម៉ាក់ប្រឆាំង គាត់ថាដំរីត្រូវការសេរីភាព។",
+       "នឹកយាយ! — មុន្នី"
+      ],
+      "km": {
+       "label": "កាតប៉ុស្តាល់"
+      }
+     },
+     "qs": [
+      {
+       "q": "D'après Mony, pourquoi son frère ne plonge-t-il pas ?",
+       "opts": [
+        "il a peur",
+        "il a mal au ventre",
+        "il ne sait pas nager"
+       ],
+       "a": "il a peur",
+       "pts": 2,
+       "km": {
+        "q": "តាមមុន្នី ហេតុអីបងប្រុសមិនលោត?",
+        "opts": [
+         "ភ័យ",
+         "ឈឺពោះ",
+         "មិនចេះហែល"
+        ],
+        "a": "ភ័យ"
+       }
+      },
+      {
+       "q": "Pourquoi la mère s'oppose-t-elle à la sortie de demain ?",
+       "opts": [
+        "par respect pour les animaux",
+        "parce que c'est trop cher",
+        "à cause de la pluie"
+       ],
+       "a": "par respect pour les animaux",
+       "pts": 2,
+       "km": {
+        "q": "ហេតុអីម៉ាក់មិនចង់ឲ្យទៅស្អែក?",
+        "opts": [
+         "អាណិតសត្វ",
+         "ថ្លៃពេក",
+         "ភ្លៀង"
+        ],
+        "a": "អាណិតសត្វ"
+       }
+      }
+     ]
+    }
+   ],
+   "pe": [
+    {
+     "t": "msg",
+     "pts": 15,
+     "title": "Raconter un voyage",
+     "prompt": "Tu rentres d'un week-end à la campagne ou à la mer. Raconte-le à un ami dans un message d'environ 60 mots.",
+     "points": [
+      [
+       "Tu dis où tu es allé et avec qui",
+       "ទៅណា ជាមួយអ្នកណា",
+       [
+        "ទៅ",
+        "ជាមួយ"
+       ]
+      ],
+      [
+       "Tu racontes ce que tu as fait, dans l'ordre",
+       "ធ្វើអីខ្លះ តាមលំដាប់",
+       [
+        "ដំបូង",
+        "បន្ទាប់មក",
+        "រួច",
+        "ក្រោយមក",
+        "ពេលព្រឹក",
+        "ពេលយប់",
+        "ចុងក្រោយ"
+       ]
+      ],
+      [
+       "Tu parles d'un problème ou d'une surprise",
+       "មានបញ្ហា ឬរឿងមិនបានគិតទុក",
+       [
+        "ប៉ុន្តែ",
+        "តែ",
+        "បញ្ហា",
+        "ភ្លៀង",
+        "ខូច",
+        "វង្វេង",
+        "ភ្លេច",
+        "ខក",
+        "ភ្ញាក់ផ្អើល"
+       ]
+      ],
+      [
+       "Tu donnes ton avis et tu conseilles ou non l'endroit",
+       "មតិ ហើយណែនាំ ឬមិនណែនាំ",
+       [
+        "គិតថា",
+        "យល់ថា",
+        "ណែនាំ",
+        "គួរ",
+        "ចូលចិត្ត",
+        "ស្អាត",
+        "សប្បាយ"
+       ]
+      ]
+     ],
+     "km": {
+      "title": "និទានដំណើរ",
+      "prompt": "អ្នកទើបតែមកពីលេងស្រុកស្រែ ឬសមុទ្រ។ និទានឲ្យមិត្តម្នាក់ ប្រហែល ៦០ ពាក្យ។"
+     },
+     "model": "សួស្តីបង! ចុងសប្ដាហ៍នេះ ខ្ញុំទៅលេងកែបជាមួយបងស្រីខ្ញុំ។ ដំបូង យើងហែលទឹក បន្ទាប់មក យើងញ៉ាំក្ដាមនៅផ្សារ។ ឆ្ងាញ់ណាស់! ពេលយប់ មានព្យុះខ្លាំង ហើយអស់ភ្លើងពីរម៉ោង ប៉ុន្តែម្ចាស់ផ្ទះសំណាក់លេងហ្គីតាឲ្យយើងស្ដាប់។ ខ្ញុំគិតថាកន្លែងនេះស្ងប់ស្ងាត់ជាងព្រះសីហនុ។ បងគួរទៅលេងម្ដង! លើកក្រោយ យើងទៅជាមួយគ្នាទេ?"
+    },
+    {
+     "t": "o",
+     "pts": 2.5,
+     "fr": "Plus il lit, plus il est curieux.",
+     "words": [
+      "គាត់កាន់តែអាន",
+      "គាត់",
+      "កាន់តែ",
+      "ចង់ដឹង"
+     ],
+     "km": {
+      "fr": "សៀវភៅមួយ រួចសៀវភៅមួយទៀត… ហើយសំណួររបស់គាត់មិនចេះចប់។"
+     }
+    },
+    {
+     "t": "o",
+     "pts": 2.5,
+     "fr": "Mon téléphone a été volé au marché.",
+     "words": [
+      "ទូរសព្ទខ្ញុំ",
+      "ត្រូវគេ",
+      "លួច",
+      "នៅផ្សារ"
+     ],
+     "km": {
+      "fr": "ពេលទិញបន្លែ អ្នកដាក់ដៃក្នុងហោប៉ៅ… ទទេ!"
+     }
+    },
+    {
+     "t": "d",
+     "pts": 2.5,
+     "say": "ខ្ញុំសង្ឃឹមថាបងនឹងមកទាន់"
+    },
+    {
+     "t": "d",
+     "pts": 2.5,
+     "say": "គាត់ប្រាប់ថាគាត់នឹងលាឈប់ខែក្រោយ"
+    }
+   ]
+  }
+ },
+ "sl": [
+  {
+   "t": "g",
+   "q": "គាត់រៀនខ្មែរ___ឆ្នាំមុនមក",
+   "fr": "Il apprend le khmer depuis l'année dernière.",
+   "opts": [
+    "តាំងពី",
+    "រហូត",
+    "ក្នុង"
+   ],
+   "a": "តាំងពី"
+  },
+  {
+   "t": "g",
+   "q": "___ថ្លៃ ខ្ញុំក៏ទិញដែរ",
+   "fr": "Même si c'est cher, je l'achète.",
+   "opts": [
+    "ទោះបី",
+    "ដោយសារ",
+    "ឲ្យតែ"
+   ],
+   "a": "ទោះបី"
+  },
+  {
+   "t": "g",
+   "q": "បងយកឡានខ្ញុំបាន ___បងបើកយឺតៗ",
+   "fr": "Tu peux prendre ma voiture, à condition de rouler doucement.",
+   "opts": [
+    "ឲ្យតែ",
+    "ទើប",
+    "មុនពេល"
+   ],
+   "a": "ឲ្យតែ"
+  },
+  {
+   "t": "g",
+   "q": "ខ្ញុំ___នឹងទៅជប៉ុនខែមេសា",
+   "fr": "Je prévois d'aller au Japon en avril.",
+   "opts": [
+    "គ្រោង",
+    "ធ្លាប់",
+    "ទើបតែ"
+   ],
+   "a": "គ្រោង"
+  },
+  {
+   "t": "g",
+   "q": "គាត់មិនលើកទូរសព្ទទេ ___គាត់កំពុងបើកបរ",
+   "fr": "Il ne répond pas, il est peut-être en train de conduire.",
+   "opts": [
+    "ប្រហែលជា",
+    "ត្រូវតែ",
+    "ដើម្បី"
+   ],
+   "a": "ប្រហែលជា"
+  },
+  {
+   "t": "g",
+   "q": "ថ្ងៃនេះថ្ងៃឈប់សម្រាក បង___ក្រោកទេ",
+   "fr": "C'est férié, tu n'as pas besoin de te lever.",
+   "opts": [
+    "មិនចាំបាច់",
+    "ត្រូវតែ",
+    "មិនហ៊ាន"
+   ],
+   "a": "មិនចាំបាច់"
+  },
+  {
+   "t": "g",
+   "q": "កុនយប់មិញ___ខ្ញុំយំ",
+   "fr": "Le film d'hier soir m'a fait pleurer.",
+   "opts": [
+    "ធ្វើឲ្យ",
+    "ប្រាប់ថា",
+    "ដោយសារ"
+   ],
+   "a": "ធ្វើឲ្យ"
+  },
+  {
+   "t": "g",
+   "q": "កាបូបខ្ញុំ___គេលួចនៅលើឡានក្រុង",
+   "fr": "Mon sac a été volé dans le bus.",
+   "opts": [
+    "ត្រូវ",
+    "បាន",
+    "នឹង"
+   ],
+   "a": "ត្រូវ"
+  },
+  {
+   "t": "g",
+   "q": "___សំឡេងរំខាន ទារកភ្ញាក់",
+   "fr": "À cause du bruit, le bébé s'est réveillé.",
+   "opts": [
+    "ដោយសារ",
+    "ដើម្បី",
+    "ទោះបី"
+   ],
+   "a": "ដោយសារ"
+  },
+  {
+   "t": "g",
+   "q": "កត់លេខទុក ដើម្បី___ភ្លេច",
+   "fr": "Note le numéro pour ne pas oublier.",
+   "opts": [
+    "កុំឲ្យ",
+    "ឲ្យតែ",
+    "នឹង"
+   ],
+   "a": "កុំឲ្យ"
+  },
+  {
+   "t": "g",
+   "q": "បើបងប្រញាប់ បង___ទាន់រថភ្លើង",
+   "fr": "Si tu te dépêches, tu auras ton train.",
+   "opts": [
+    "នឹង",
+    "ទើប",
+    "ធ្លាប់"
+   ],
+   "a": "នឹង"
+  },
+  {
+   "t": "g",
+   "q": "ម្ដាយខ្ញុំចង់___ខ្ញុំរៀបការ",
+   "fr": "Ma mère veut que je me marie.",
+   "opts": [
+    "ឲ្យ",
+    "ថា",
+    "នឹង"
+   ],
+   "a": "ឲ្យ"
+  },
+  {
+   "t": "g",
+   "q": "នៅសល់___មួយកៅអីប៉ុណ្ណោះ",
+   "fr": "Il ne reste qu'une chaise.",
+   "opts": [
+    "តែ",
+    "ទៀត",
+    "ដូច"
+   ],
+   "a": "តែ"
+  },
+  {
+   "t": "g",
+   "q": "កូនខ្ញុំ___ខ្ពស់ពីមួយខែទៅមួយខែ",
+   "fr": "Mon enfant est de plus en plus grand, mois après mois.",
+   "opts": [
+    "កាន់តែ",
+    "មិនសូវ",
+    "ជាងគេ"
+   ],
+   "a": "កាន់តែ"
+  },
+  {
+   "t": "e",
+   "ctx": "« Elle a répondu qu'elle ne savait pas. »",
+   "toks": [
+    "នាង",
+    "សួរថា",
+    "នាងមិនដឹង"
+   ],
+   "bad": 1,
+   "fix": "នាងឆ្លើយថានាងមិនដឹង",
+   "km": {
+    "ctx": "អ្នកសួរ ហើយនាងគ្រវីក្បាល។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« D'abord je me douche, ensuite je mange. »",
+   "toks": [
+    "ចុងក្រោយ",
+    "ខ្ញុំងូតទឹក",
+    "បន្ទាប់មកខ្ញុំញ៉ាំ"
+   ],
+   "bad": 0,
+   "fix": "ដំបូងខ្ញុំងូតទឹកបន្ទាប់មកខ្ញុំញ៉ាំ",
+   "km": {
+    "ctx": "ក្រោកពីគេង អ្នកទៅបន្ទប់ទឹកមុនគេ។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« Je n'ose pas demander le prix. »",
+   "toks": [
+    "ខ្ញុំមិន",
+    "ដែល",
+    "សួរតម្លៃទេ"
+   ],
+   "bad": 1,
+   "fix": "ខ្ញុំមិនហ៊ានសួរតម្លៃទេ",
+   "km": {
+    "ctx": "ហាងនេះមើលទៅថ្លៃ… អ្នកខ្មាសអៀន។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« On m'a obligé à chanter. »",
+   "toks": [
+    "គេ",
+    "អនុញ្ញាតឲ្យ",
+    "ខ្ញុំច្រៀង"
+   ],
+   "bad": 1,
+   "fix": "គេបង្ខំឲ្យខ្ញុំច្រៀង",
+   "km": {
+    "ctx": "អ្នកមិនចង់សោះ! តែមិត្តៗរុញអ្នកឡើងលើឆាក។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« Il est moins patient que sa sœur. »",
+   "toks": [
+    "គាត់អត់ធ្មត់",
+    "ច្រើនជាង",
+    "បងស្រីគាត់"
+   ],
+   "bad": 1,
+   "fix": "គាត់អត់ធ្មត់តិចជាងបងស្រីគាត់",
+   "km": {
+    "ctx": "បងស្រីចាំបានមួយម៉ោង គាត់ចាំបានប្រាំនាទី។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« L'entrée est interdite aux animaux. »",
+   "toks": [
+    "អនុញ្ញាត",
+    "ឲ្យសត្វ",
+    "ចូល"
+   ],
+   "bad": 0,
+   "fix": "ហាមមិនឲ្យសត្វចូល",
+   "km": {
+    "ctx": "ផ្លាកមានរូបឆ្កែ និងបន្ទាត់ក្រហម។"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« Il a plu, c'est pour ça que tout est mouillé. »",
+   "toks": [
+    "ភ្លៀង",
+    "ទោះបី",
+    "អ្វីៗទទឹក"
+   ],
+   "bad": 1,
+   "fix": "ភ្លៀងទើបអ្វីៗទទឹក",
+   "km": {
+    "ctx": "អ្នកចេញក្រៅ ហើយឃើញដីសើម។ អ្នកយល់ហើយ!"
+   }
+  },
+  {
+   "t": "e",
+   "ctx": "« Il paraît que ce chanteur se marie. »",
+   "toks": [
+    "ខ្ញុំគិតថា",
+    "តារានោះ",
+    "រៀបការ"
+   ],
+   "bad": 0,
+   "fix": "គេថាតារានោះរៀបការ",
+   "km": {
+    "ctx": "អ្នកមិនស្គាល់គាត់ទេ អ្នកគ្រាន់តែឮគេនិយាយ។"
+   }
+  },
+  {
+   "t": "c",
+   "q": "« Je te conseille d'essayer ce plat. »",
+   "opts": [
+    "ខ្ញុំណែនាំបងឲ្យសាកម្ហូបនេះ",
+    "ខ្ញុំហាមបងមិនឲ្យញ៉ាំម្ហូបនេះ",
+    "ខ្ញុំសុំម្ហូបនេះពីបង"
+   ],
+   "a": "ខ្ញុំណែនាំបងឲ្យសាកម្ហូបនេះ",
+   "km": {
+    "q": "អ្នកធ្លាប់ញ៉ាំ ហើយវាឆ្ងាញ់ណាស់។ មិត្តអ្នកមិនដឹងកុម្ម៉ង់អី។"
+   }
+  },
+  {
+   "t": "c",
+   "q": "« Tant pis, ce sera pour une autre fois. »",
+   "opts": [
+    "មិនអីទេ ចាំលើកក្រោយ",
+    "មិនបានទេ ត្រូវតែថ្ងៃនេះ",
+    "មិនដែលទេ ខ្ញុំមិនចង់"
+   ],
+   "a": "មិនអីទេ ចាំលើកក្រោយ",
+   "km": {
+    "q": "គេលុបចោលពិធី។ អ្នកមិនខឹងទេ។"
+   }
+  },
+  {
+   "t": "c",
+   "q": "« Nous nous entendons très bien. »",
+   "opts": [
+    "យើងចុះសម្រុងគ្នាណាស់",
+    "យើងឈ្លោះគ្នារាល់ថ្ងៃ",
+    "យើងមិនសូវស្គាល់គ្នាទេ"
+   ],
+   "a": "យើងចុះសម្រុងគ្នាណាស់",
+   "km": {
+    "q": "ប្រាំឆ្នាំរួមបន្ទប់ គ្មានរឿងសោះ!"
+   }
+  },
+  {
+   "t": "c",
+   "q": "« Il a réussi grâce à ses efforts. »",
+   "opts": [
+    "គាត់ជោគជ័យ ដោយសារគាត់ខិតខំ",
+    "គាត់បរាជ័យ ទោះបីគាត់ខិតខំ",
+    "គាត់ខិតខំ ដើម្បីកុំឲ្យជោគជ័យ"
+   ],
+   "a": "គាត់ជោគជ័យ ដោយសារគាត់ខិតខំ",
+   "km": {
+    "q": "គ្មានអ្នកណាជួយគាត់ទេ។ គាត់រៀនរាល់យប់។"
+   }
+  },
+  {
+   "t": "c",
+   "q": "Quelle est la spécialité de la région ?",
+   "opts": [
+    "ម្ហូបអីល្បីជាងគេក្នុងតំបន់នេះ?",
+    "តំបន់នេះមានមនុស្សប៉ុន្មាន?",
+    "តំបន់នេះនៅឆ្ងាយទេ?"
+   ],
+   "a": "ម្ហូបអីល្បីជាងគេក្នុងតំបន់នេះ?",
+   "km": {
+    "q": "អ្នកទើបមកដល់ខេត្តថ្មី ហើយអ្នកឃ្លាន។"
+   }
+  },
+  {
+   "t": "c",
+   "q": "« Prends soin de toi. »",
+   "opts": [
+    "ថែទាំខ្លួនផងណា",
+    "ទទួលខុសត្រូវផងណា",
+    "ត្រៀមខ្លួនផងណា"
+   ],
+   "a": "ថែទាំខ្លួនផងណា",
+   "km": {
+    "q": "មិត្តអ្នកចេញទៅឆ្ងាយ។ អ្នកលាគាត់។"
+   }
+  },
+  {
+   "t": "s",
+   "cats": [
+    "Exprime un avis",
+    "Rapporte une parole"
+   ],
+   "items": [
+    [
+     "ខ្ញុំគិតថា",
+     0
+    ],
+    [
+     "ខ្ញុំយល់ថា",
+     0
+    ],
+    [
+     "តាមមតិខ្ញុំ",
+     0
+    ],
+    [
+     "ខ្ញុំគាំទ្រ",
+     0
+    ],
+    [
+     "គេថា",
+     1
+    ],
+    [
+     "គាត់ប្រាប់ថា",
+     1
+    ],
+    [
+     "នាងសួរថា",
+     1
+    ]
+   ],
+   "km": {
+    "cats": [
+     "មតិខ្ញុំ",
+     "សម្ដីគេ"
+    ]
+   }
+  },
+  {
+   "t": "s",
+   "cats": [
+    "Hier",
+    "Demain"
+   ],
+   "items": [
+    [
+     "កាលនៅតូច",
+     0
+    ],
+    [
+     "កាលនោះ",
+     0
+    ],
+    [
+     "ពីមុន",
+     0
+    ],
+    [
+     "ធ្លាប់",
+     0
+    ],
+    [
+     "គ្រោងនឹង",
+     1
+    ],
+    [
+     "ពេលខាងមុខ",
+     1
+    ],
+    [
+     "ខែក្រោយ",
+     1
+    ]
+   ],
+   "km": {
+    "cats": [
+     "អតីត",
+     "ពេលខាងមុខ"
+    ]
+   }
+  },
+  {
+   "t": "s",
+   "cats": [
+    "Obligation ou interdiction",
+    "Liberté"
+   ],
+   "items": [
+    [
+     "ត្រូវតែ",
+     0
+    ],
+    [
+     "ហាមឃាត់",
+     0
+    ],
+    [
+     "បង្ខំ",
+     0
+    ],
+    [
+     "កុំ",
+     0
+    ],
+    [
+     "មិនចាំបាច់",
+     1
+    ],
+    [
+     "អនុញ្ញាត",
+     1
+    ],
+    [
+     "បណ្ដោយឲ្យ",
+     1
+    ]
+   ],
+   "km": {
+    "cats": [
+     "ត្រូវធ្វើតាម",
+     "មានសេរី"
+    ]
+   }
+  }
+ ],
+ "slPick": {
+  "g": 4,
+  "e": 3,
+  "c": 2,
+  "s": 1
+ },
+ "slPts": 2.5,
+ "tiers": [
+  {
+   "min": 50,
+   "id": "pass",
+   "mention": "Réussi",
+   "reward": "Tabard de l'Aube du Scarabée et le titre « Briseur du mur »",
+   "item": "aq_tabard"
+  },
+  {
+   "min": 65,
+   "id": "ab",
+   "mention": "Assez bien",
+   "reward": "Anneau du vol de bronze (épique)",
+   "item": "aq_ring"
+  },
+  {
+   "min": 80,
+   "id": "b",
+   "mention": "Bien",
+   "reward": "La monture Cuirassé de bataille qiraji",
+   "mount": "scarab"
+  },
+  {
+   "min": 90,
+   "id": "tb",
+   "mention": "Très bien",
+   "reward": "Vajra du Bayon (légendaire) et le titre « Seigneur du Scarabée »",
+   "item": "bayon_vajra"
+  }
+ ]
+}

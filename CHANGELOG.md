@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.90.0 — Les raids de niveau 60 et l'examen final A2
+*22 décembre 2026*
+
+- Cinq raids s'ouvrent après A2-12, sous les unités de la partie A2. Le Cœur du Magma (10 boss, unités 1 à 4), le Repaire d'Onyxia (un seul combat, presque tout à l'oreille, unités 5 à 8), Zul'Gurub (8 boss, unités 9 à 12) et le Repaire de l'Aile noire (8 boss, tout le A2, grammaire d'abord).
+- Chaque raid a sa quête d'accès, ses questions inédites et ses mécaniques : bombe vivante, regard de Mandokir, montée d'adrénaline, souffles de Chromaggus, appel des classes de Nefarian…
+- Deux sets complets par classe (niveau 1 au Cœur du Magma, niveau 2 à l'Aile noire et sur Onyxia), avec des bonus à 3, 5 et 8 pièces.
+- Raid 5, l'examen final A2 : « Ahn'Qiraj, la cité aux visages ». Quatre épreuves de 25 points comme au DELF A2, deux sujets, un message d'environ 60 mots à écrire au clavier khmer, et des récompenses par paliers. Puis C'Thun.
+- Légendaire : Lame-tonnerre. Six fragments à trouver dans les raids, puis des inscriptions en vieux khmer à déchiffrer.
+- Naxxramas apparait sur la carte, porte fermée : ce sera l'entrée de la Nouvelle Partie+.
+
 ## 0.89.0 — La partie A2 au complet : A2-04 à A2-12
 *22 décembre 2026*
 

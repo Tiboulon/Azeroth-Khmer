@@ -136,6 +136,12 @@
   "Gardien Alen": {"race": "human", "sex": "m", "fac": "N", "look": {"hair": "#6a4a2a", "st": 3, "cloth": "#c9b060", "acc": []}},
   "Commandant Mar'alith": {"race": "nightelf", "sex": "m", "fac": "N", "look": {"hair": "#2a5a8a", "st": 2, "cloth": "#2f5a44", "acc": []}},
   "Layo Trait-stellaire": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#7a4ab0", "st": 0, "cloth": "#3a5a7a", "acc": ["moon"]}},
-  "Bor Sauvage-Crinière": {"race": "tauren", "sex": "m", "fac": "H", "look": {"hair": "#4a3220", "st": 1, "cloth": "#6a5030", "acc": ["feather"]}}
+  "Bor Sauvage-Crinière": {"race": "tauren", "sex": "m", "fac": "H", "look": {"hair": "#4a3220", "st": 1, "cloth": "#6a5030", "acc": ["feather"]}},
+  "Lothos Ouvrefaille": {"race": "nightelf", "sex": "m", "fac": "N", "look": {"hair": "#d8b04a", "st": 0, "cloth": "#8a2a1a", "acc": ["hood:#5a1a14"]}},
+  "Maréchal Windsor": {"race": "human", "sex": "m", "fac": "A", "look": {"hair": "#8a6a3a", "st": 2, "cloth": "#3a5a9a", "acc": ["helm"]}},
+  "Rexxar": {"race": "orc", "sex": "m", "fac": "H", "look": {"hair": "#2a1c14", "st": 2, "cloth": "#5a3a20", "acc": ["feather"]}},
+  "Molthor, veilleur de Yojamba": {"race": "troll", "sex": "m", "fac": "N", "look": {"hair": "#e8e8e8", "st": 1, "cloth": "#5a3a7a", "acc": ["earring"]}},
+  "Vaelastrasz, le dragon rouge": {"race": "human", "sex": "m", "fac": "N", "look": {"hair": "#c8281a", "st": 1, "cloth": "#7a1a14", "acc": ["crown"]}},
+  "Anachronos": {"race": "human", "sex": "m", "fac": "N", "look": {"hair": "#e8c860", "st": 2, "cloth": "#a87a2a", "acc": ["crown:#ffd76a"]}}
  }
 }

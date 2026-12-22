@@ -4968,5 +4968,1933 @@
    "agi": 9,
    "str": 5
   }
+ },
+ "mc_lucifron_0": {
+  "name": "Amulette de Lucifron",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "int": 24,
+   "spi": 21
+  }
+ },
+ "mc_lucifron_1": {
+  "name": "Anneau maudit",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "spi": 24,
+   "int": 21
+  }
+ },
+ "mc_magmadar_0": {
+  "name": "Griffe de Magmadar",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "agi": 24,
+   "sta": 21
+  }
+ },
+ "mc_magmadar_1": {
+  "name": "Croc à deux racines",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 24,
+   "sta": 21
+  }
+ },
+ "mc_gehennas_0": {
+  "name": "Chevalière de cendre",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "int": 24,
+   "spi": 21
+  }
+ },
+ "mc_gehennas_1": {
+  "name": "Cape ignifugée",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "sta": 24,
+   "str": 21
+  }
+ },
+ "mc_garr_0": {
+  "name": "Cœur de Garr",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "sta": 25,
+   "str": 22
+  }
+ },
+ "mc_garr_1": {
+  "name": "Collier de basalte",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 25,
+   "sta": 22
+  }
+ },
+ "mc_shazzrah_0": {
+  "name": "Prisme des arcanes",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "int": 25,
+   "spi": 22
+  }
+ },
+ "mc_shazzrah_1": {
+  "name": "Anneau de clignement",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "agi": 25,
+   "sta": 22
+  }
+ },
+ "mc_geddon_0": {
+  "name": "Cape du baron",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "int": 25,
+   "spi": 22
+  }
+ },
+ "mc_geddon_1": {
+  "name": "Sceau de Geddon",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "str": 25,
+   "sta": 22
+  }
+ },
+ "mc_sulfuron_0": {
+  "name": "Fragment de Sulfuron",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 26,
+   "sta": 23
+  }
+ },
+ "mc_sulfuron_1": {
+  "name": "Encensoir ardent",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "spi": 26,
+   "int": 23
+  }
+ },
+ "mc_golemagg_0": {
+  "name": "Lame de l'incinérateur",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 27,
+   "sta": 24
+  }
+ },
+ "mc_golemagg_1": {
+  "name": "Tromblon explosif",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "agi": 27,
+   "sta": 24
+  }
+ },
+ "mc_majordomo_0": {
+  "name": "Œil divin",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "spi": 28,
+   "int": 25
+  }
+ },
+ "mc_majordomo_1": {
+  "name": "Feuille ancienne pétrifiée",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "agi": 28,
+   "sta": 25
+  }
+ },
+ "mc_ragnaros_0": {
+  "name": "Perdition, lame de l'enfer",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "agi": 31,
+   "sta": 28
+  }
+ },
+ "mc_ragnaros_1": {
+  "name": "Lame spinale",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 31,
+   "spi": 28
+  }
+ },
+ "mc_ragnaros_2": {
+  "name": "Collier du seigneur du feu",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 31,
+   "sta": 28
+  }
+ },
+ "mc_ragnaros_3": {
+  "name": "Bandeau d'accuria",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "sta": 31,
+   "str": 28
+  }
+ },
+ "ony_onyxia_0": {
+  "name": "Tête d'Onyxia montée en trophée",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "str": 32,
+   "sta": 29
+  }
+ },
+ "ony_onyxia_1": {
+  "name": "Cape en écailles d'Onyxia",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "sta": 32,
+   "str": 29
+  }
+ },
+ "ony_onyxia_2": {
+  "name": "Collier du dragonnet",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "int": 32,
+   "spi": 29
+  }
+ },
+ "ony_onyxia_3": {
+  "name": "Dent d'Onyxia",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "agi": 32,
+   "sta": 29
+  }
+ },
+ "ony_onyxia_4": {
+  "name": "Fusil en os de dragon",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "agi": 32,
+   "sta": 29
+  }
+ },
+ "zg_jeklik_0": {
+  "name": "Cape de la chauve-souris",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "agi": 26,
+   "sta": 23
+  }
+ },
+ "zg_jeklik_1": {
+  "name": "Bracelets soniques",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "spi": 26,
+   "int": 23
+  }
+ },
+ "zg_venoxis_0": {
+  "name": "Ceinture en peau de serpent",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "agi": 26,
+   "sta": 23
+  }
+ },
+ "zg_venoxis_1": {
+  "name": "Crochet de Venoxis",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 26,
+   "sta": 23
+  }
+ },
+ "zg_marli_0": {
+  "name": "Gants d'araignée",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "int": 26,
+   "spi": 23
+  }
+ },
+ "zg_marli_1": {
+  "name": "Jambières de soie",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "spi": 26,
+   "int": 23
+  }
+ },
+ "zg_mandokir_0": {
+  "name": "Tranchoir de Mandokir",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 27,
+   "sta": 24
+  }
+ },
+ "zg_mandokir_1": {
+  "name": "Épaulières de cavalier",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "sta": 27,
+   "str": 24
+  }
+ },
+ "zg_mandokir_2": {
+  "name": "Plume de Jambe-rouge",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "agi": 27,
+   "sta": 24
+  }
+ },
+ "zg_thekal_0": {
+  "name": "Tunique en peau de tigre",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "agi": 27,
+   "sta": 24
+  }
+ },
+ "zg_thekal_1": {
+  "name": "Bottes du chasseur gurubashi",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "str": 27,
+   "sta": 24
+  }
+ },
+ "zg_arlokk_0": {
+  "name": "Masque de panthère",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "agi": 27,
+   "sta": 24
+  }
+ },
+ "zg_arlokk_1": {
+  "name": "Anneau de l'ombre",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "int": 27,
+   "spi": 24
+  }
+ },
+ "zg_jindo_0": {
+  "name": "Maléficieur de Jin'do",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 28,
+   "spi": 25
+  }
+ },
+ "zg_jindo_1": {
+  "name": "Sac à maléfices de Jin'do",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "spi": 28,
+   "int": 25
+  }
+ },
+ "zg_jindo_2": {
+  "name": "Gants du sorcier",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "int": 28,
+   "spi": 25
+  }
+ },
+ "zg_hakkar_0": {
+  "name": "Croc de Hakkar",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "agi": 32,
+   "sta": 29
+  }
+ },
+ "zg_hakkar_1": {
+  "name": "Cœur de Hakkar",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 32,
+   "sta": 29
+  }
+ },
+ "zg_hakkar_2": {
+  "name": "Plastron de l'Écorcheur d'âmes",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "sta": 32,
+   "str": 29
+  }
+ },
+ "zg_hakkar_3": {
+  "name": "Bague zandalar",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "int": 32,
+   "spi": 29
+  }
+ },
+ "bwl_razorgore_0": {
+  "name": "Gemme de l'Indompté",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "spi": 30,
+   "int": 27
+  }
+ },
+ "bwl_razorgore_1": {
+  "name": "Anneau de la couvée",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "agi": 30,
+   "sta": 27
+  }
+ },
+ "bwl_vael_0": {
+  "name": "Lame de Vaelastrasz",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 30,
+   "sta": 27
+  }
+ },
+ "bwl_vael_1": {
+  "name": "Pendentif du dragon déchu",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "int": 30,
+   "spi": 27
+  }
+ },
+ "bwl_lashlayer_0": {
+  "name": "Solerets de la couvée",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "str": 30,
+   "sta": 27
+  }
+ },
+ "bwl_lashlayer_1": {
+  "name": "Arbalète draconide",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "agi": 30,
+   "sta": 27
+  }
+ },
+ "bwl_firemaw_0": {
+  "name": "Croc de Gueule-de-feu",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "str": 31,
+   "sta": 28
+  }
+ },
+ "bwl_firemaw_1": {
+  "name": "Cape de Gueule-de-feu",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "int": 31,
+   "spi": 28
+  }
+ },
+ "bwl_ebonroc_0": {
+  "name": "Anneau de Rochébène",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "sta": 31,
+   "str": 28
+  }
+ },
+ "bwl_ebonroc_1": {
+  "name": "Ceinture d'ombre",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "spi": 31,
+   "int": 28
+  }
+ },
+ "bwl_flamegor_0": {
+  "name": "Héraut du malheur",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 31,
+   "spi": 28
+  }
+ },
+ "bwl_flamegor_1": {
+  "name": "Jambières de Flamegor",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "agi": 31,
+   "sta": 28
+  }
+ },
+ "bwl_chromaggus_0": {
+  "name": "Écaille chromatique",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "sta": 32,
+   "str": 29
+  }
+ },
+ "bwl_chromaggus_1": {
+  "name": "Croc de Chromaggus",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "agi": 32,
+   "sta": 29
+  }
+ },
+ "bwl_chromaggus_2": {
+  "name": "Fouet chromatique",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "int": 32,
+   "spi": 29
+  }
+ },
+ "bwl_nefarian_0": {
+  "name": "Ashjre'thul, arbalète du châtiment",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "agi": 36,
+   "sta": 33
+  }
+ },
+ "bwl_nefarian_1": {
+  "name": "Ombre de l'Aile noire",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 36,
+   "spi": 33
+  }
+ },
+ "bwl_nefarian_2": {
+  "name": "Larme de Neltharion",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "int": 36,
+   "spi": 33
+  }
+ },
+ "bwl_nefarian_3": {
+  "name": "Anneau du maître dragonnier",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "str": 36,
+   "sta": 33
+  }
+ },
+ "bwl_nefarian_4": {
+  "name": "Cape du pouvoir pur",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "spi": 36,
+   "int": 33
+  }
+ },
+ "t1_warrior_0": {
+  "name": "Heaume de Puissance",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_1": {
+  "name": "Spallières de Puissance",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_2": {
+  "name": "Cuirasse de Puissance",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_3": {
+  "name": "Brassards de Puissance",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_4": {
+  "name": "Gantelets de Puissance",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_5": {
+  "name": "Ceinturon de Puissance",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_6": {
+  "name": "Cuissards de Puissance",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_warrior"
+ },
+ "t1_warrior_7": {
+  "name": "Solerets de Puissance",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_warrior"
+ },
+ "t2_warrior_0": {
+  "name": "Heaume du Courroux",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_1": {
+  "name": "Spallières du Courroux",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_2": {
+  "name": "Cuirasse du Courroux",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_3": {
+  "name": "Brassards du Courroux",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_4": {
+  "name": "Gantelets du Courroux",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_5": {
+  "name": "Ceinturon du Courroux",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_6": {
+  "name": "Cuissards du Courroux",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_warrior"
+ },
+ "t2_warrior_7": {
+  "name": "Solerets du Courroux",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_warrior"
+ },
+ "t1_paladin_0": {
+  "name": "Heaume judiciaire",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_1": {
+  "name": "Spallières judiciaires",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_2": {
+  "name": "Cuirasse judiciaire",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_3": {
+  "name": "Brassards judiciaires",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_4": {
+  "name": "Gantelets judiciaires",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_5": {
+  "name": "Ceinturon judiciaire",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_6": {
+  "name": "Cuissards judiciaires",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_paladin"
+ },
+ "t1_paladin_7": {
+  "name": "Bottes judiciaires",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_paladin"
+ },
+ "t2_paladin_0": {
+  "name": "Heaume du Jugement",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_1": {
+  "name": "Spallières du Jugement",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_2": {
+  "name": "Cuirasse du Jugement",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_3": {
+  "name": "Brassards du Jugement",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_4": {
+  "name": "Gantelets du Jugement",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_5": {
+  "name": "Ceinturon du Jugement",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_6": {
+  "name": "Cuissards du Jugement",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_paladin"
+ },
+ "t2_paladin_7": {
+  "name": "Bottes du Jugement",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_paladin"
+ },
+ "t1_mage_0": {
+  "name": "Couronne d'arcaniste",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_1": {
+  "name": "Mantelet d'arcaniste",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_2": {
+  "name": "Robe d'arcaniste",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_3": {
+  "name": "Manchettes d'arcaniste",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_4": {
+  "name": "Gants d'arcaniste",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_5": {
+  "name": "Ceinture d'arcaniste",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_6": {
+  "name": "Jambières d'arcaniste",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_mage"
+ },
+ "t1_mage_7": {
+  "name": "Bottes d'arcaniste",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_mage"
+ },
+ "t2_mage_0": {
+  "name": "Couronne du Vent du néant",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_1": {
+  "name": "Mantelet du Vent du néant",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_2": {
+  "name": "Robe du Vent du néant",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_3": {
+  "name": "Manchettes du Vent du néant",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_4": {
+  "name": "Gants du Vent du néant",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_5": {
+  "name": "Ceinture du Vent du néant",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_6": {
+  "name": "Jambières du Vent du néant",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_mage"
+ },
+ "t2_mage_7": {
+  "name": "Bottes du Vent du néant",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_mage"
+ },
+ "t1_priest_0": {
+  "name": "Diadème de Prophétie",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_1": {
+  "name": "Mantelet de Prophétie",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_2": {
+  "name": "Robe de Prophétie",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_3": {
+  "name": "Brassards de Prophétie",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_4": {
+  "name": "Gants de Prophétie",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_5": {
+  "name": "Ceinturon de Prophétie",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_6": {
+  "name": "Pantalon de Prophétie",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_priest"
+ },
+ "t1_priest_7": {
+  "name": "Bottes de Prophétie",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_priest"
+ },
+ "t2_priest_0": {
+  "name": "Diadème de Transcendance",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_1": {
+  "name": "Mantelet de Transcendance",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_2": {
+  "name": "Robe de Transcendance",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_3": {
+  "name": "Brassards de Transcendance",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_4": {
+  "name": "Gants de Transcendance",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_5": {
+  "name": "Ceinturon de Transcendance",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_6": {
+  "name": "Pantalon de Transcendance",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_priest"
+ },
+ "t2_priest_7": {
+  "name": "Bottes de Transcendance",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_priest"
+ },
+ "t1_rogue_0": {
+  "name": "Capuche du Tueur nocturne",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_1": {
+  "name": "Épaulières du Tueur nocturne",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_2": {
+  "name": "Plastron du Tueur nocturne",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_3": {
+  "name": "Bracelets du Tueur nocturne",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_4": {
+  "name": "Gants du Tueur nocturne",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_5": {
+  "name": "Ceinture du Tueur nocturne",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_6": {
+  "name": "Pantalon du Tueur nocturne",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_rogue"
+ },
+ "t1_rogue_7": {
+  "name": "Bottes du Tueur nocturne",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_rogue"
+ },
+ "t2_rogue_0": {
+  "name": "Capuche Rougecroc",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_1": {
+  "name": "Épaulières Rougecroc",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_2": {
+  "name": "Plastron Rougecroc",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_3": {
+  "name": "Bracelets Rougecroc",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_4": {
+  "name": "Gants Rougecroc",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_5": {
+  "name": "Ceinture Rougecroc",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_6": {
+  "name": "Pantalon Rougecroc",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_rogue"
+ },
+ "t2_rogue_7": {
+  "name": "Bottes Rougecroc",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_rogue"
+ },
+ "t1_shaman_0": {
+  "name": "Casque Rageterre",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_1": {
+  "name": "Épaulières Rageterre",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_2": {
+  "name": "Tunique Rageterre",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_3": {
+  "name": "Brassards Rageterre",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_4": {
+  "name": "Gantelets Rageterre",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_5": {
+  "name": "Ceinture Rageterre",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_6": {
+  "name": "Garde-jambes Rageterre",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_shaman"
+ },
+ "t1_shaman_7": {
+  "name": "Bottes Rageterre",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_shaman"
+ },
+ "t2_shaman_0": {
+  "name": "Casque des Dix tempêtes",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_1": {
+  "name": "Épaulières des Dix tempêtes",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_2": {
+  "name": "Tunique des Dix tempêtes",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_3": {
+  "name": "Brassards des Dix tempêtes",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_4": {
+  "name": "Gantelets des Dix tempêtes",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_5": {
+  "name": "Ceinture des Dix tempêtes",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_6": {
+  "name": "Garde-jambes des Dix tempêtes",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_shaman"
+ },
+ "t2_shaman_7": {
+  "name": "Bottes des Dix tempêtes",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_shaman"
+ },
+ "t1_warlock_0": {
+  "name": "Cornes de Gangrecœur",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_1": {
+  "name": "Spallières de Gangrecœur",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_2": {
+  "name": "Robe de Gangrecœur",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_3": {
+  "name": "Bracelets de Gangrecœur",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_4": {
+  "name": "Gants de Gangrecœur",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_5": {
+  "name": "Ceinture de Gangrecœur",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_6": {
+  "name": "Pantalon de Gangrecœur",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_warlock"
+ },
+ "t1_warlock_7": {
+  "name": "Chaussons de Gangrecœur",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_warlock"
+ },
+ "t2_warlock_0": {
+  "name": "Cornes de Némésis",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_1": {
+  "name": "Spallières de Némésis",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_2": {
+  "name": "Robe de Némésis",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_3": {
+  "name": "Bracelets de Némésis",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_4": {
+  "name": "Gants de Némésis",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_5": {
+  "name": "Ceinture de Némésis",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_6": {
+  "name": "Pantalon de Némésis",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_warlock"
+ },
+ "t2_warlock_7": {
+  "name": "Chaussons de Némésis",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_warlock"
+ },
+ "thunderfury": {
+  "name": "Lame-tonnerre, épée bénie du Cherchevent",
+  "slot": "arme",
+  "q": 5,
+  "stats": {
+   "main": 46,
+   "sta": 34,
+   "spi": 16
+  }
+ },
+ "aq40_cthun_0": {
+  "name": "Tranchant noir de la folie",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 40,
+   "sta": 36
+  }
+ },
+ "aq40_cthun_1": {
+  "name": "Sceptre du faux prophète",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 40,
+   "spi": 36
+  }
+ },
+ "aq40_cthun_2": {
+  "name": "Carabine du mur du Scarabée",
+  "slot": "distance",
+  "q": 4,
+  "stats": {
+   "agi": 40,
+   "sta": 36
+  }
+ },
+ "aq40_cthun_3": {
+  "name": "Anneau de l'œil",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "spi": 40,
+   "int": 36
+  }
+ },
+ "aq40_cthun_4": {
+  "name": "Amulette du dieu déchu",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "sta": 40,
+   "str": 36
+  }
+ },
+ "aq40_cthun_5": {
+  "name": "Cape du dévoré",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "int": 40,
+   "spi": 36
+  }
+ },
+ "aq_tabard": {
+  "name": "Tabard de l'Aube du Scarabée",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 26
+  }
+ },
+ "aq_ring": {
+  "name": "Anneau du vol de bronze",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 30,
+   "spi": 10
+  }
+ },
+ "bayon_vajra": {
+  "name": "Vajra du Bayon, foudre aux quatre visages",
+  "slot": "bijou",
+  "q": 5,
+  "stats": {
+   "main": 42,
+   "sta": 36,
+   "spi": 20
+  }
  }
 }

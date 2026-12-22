@@ -1048,3 +1048,11 @@ body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4
 @keyframes drunk{0%,100%{transform:rotate(-2.2deg) translateX(-5px);filter:blur(0)}50%{transform:rotate(2.2deg) translateX(6px);filter:blur(1.4px)}}
 @media (prefers-reduced-motion:reduce){#ex.drunk .opts,#ex.drunk .prompt,#ex.drunk .bubble{animation:none;filter:blur(.8px)}#ex .opt.burning::after{animation:none}}
 .mflag.cryst{color:#9fe8ff}
+
+/* Raids de niveau 60 */
+.rdg .u3{border-color:#ff9a4a55}.rdg .u3.done{border-color:#ffd24a88}.rdg .u3t i{color:#ffb37a}
+.tfl{width:100%;justify-content:flex-start;border-color:#ff8a2a66}.tfl.ok{background:#3a1c06;border-color:#ff8a2a}
+.setp summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.setg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0 6px;font-size:.84rem}.setg span{display:flex;gap:6px;align-items:center;line-height:1.2}.setb{margin:6px 0 0;padding-left:18px}.setb .ok{color:#7fe08a}
+.msgta{width:100%;box-sizing:border-box;min-height:190px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0e0a07;color:#fff3d6;font-size:1.12rem;line-height:1.75;resize:vertical}.msgta:focus{outline:2px solid var(--gold)}
+.msgp{margin:6px 0 10px;padding-left:18px}.msgp li{margin:4px 0}.msgr{margin-top:12px}.msgr details{margin-top:10px}.msgr details p{font-size:1.02rem;line-height:1.7}
+.msgr .notes td.n{white-space:nowrap;vertical-align:top}
