@@ -43,8 +43,9 @@ _K = "[\u1780-\u17ff]"
 _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])")
 # ក « gorge, cou » après ឈឺ : la voix le lisait comme la consonne finale de ឈឺ (« chhek ») ; ករ se dit pareil que le mot ក.
 _NECK = re.compile(r"(?<=ឈឺ)ក(?![\u1780-\u17d3])")  # ។ peut suivre
-# Mots d'emprunt que la voix lit de travers : ស្ត្រេស « stressé » sortait « stré » ; on lui donne « strèh ».
-LOAN = {"ស្ត្រេស": "ស្ត្រេះ"}
+# Mots d'emprunt que la voix lit de travers : ស្ត្រេស « stressé » sortait « stré » au lieu de « strèh ».
+# En phrase, ស្ត្រែស donne la voyelle ouverte et le souffle final ; le mot seul sort mieux avec ស្ត្រេះ (voir SPOKEN_FIX).
+LOAN = {"ស្ត្រេស": "ស្ត្រែស"}
 
 
 def _loan(t):
@@ -83,7 +84,7 @@ def expand_repeat(t):
 # Mots isolés que la voix lit de travers : texte envoyé à la place (le son garde sa clé, il est seulement régénéré).
 # នៅ seul était lu « ae na » : le point final khmer le fait lire comme un mot (« nŏv »).
 # ឲ seule : la voix ne renvoie rien ; on lui donne son autre graphie ឱ្យ, qui se prononce pareil (« aoy »).
-SPOKEN_FIX = {"នៅ": "នៅ។", "ឲ": "ឱ្យ"}
+SPOKEN_FIX = {"នៅ": "នៅ។", "ឲ": "ឱ្យ", "ស្ត្រេស": "ស្ត្រេះ"}
 
 
 def spoken(t):
