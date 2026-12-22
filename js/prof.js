@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 
 let UI = {};   // fourni par main.js : hudHTML, tabsHTML, hub, review, wireTabs
@@ -47,7 +47,7 @@ const wireBack = () => $('[data-pback]')?.addEventListener('click', () => UI.hub
 export function profBadge(c) {
   if (!profOpen(c)) return 0;
   const f = profOf(c).fishing;
-  return (c.known?.fish && castsLeft(c) > 0) || (c.known?.cook && !activeDish(c) && cookable(c).length) ? true : 0;
+  return (c.known?.craft && !c.craft) || UI.craftBadge?.(c) || (c.known?.fish && castsLeft(c) > 0) || (c.known?.cook && !activeDish(c) && cookable(c).length) ? true : 0;
 }
 
 /* ---------- Accueil de l'onglet ---------- */
@@ -56,9 +56,10 @@ export function profView(c) {
   const pr = profOf(c), ad = activeDish(c), d = ad && dishById(ad.id), nErr = Object.keys(c.errors || {}).length, m = aidMission(c), cast = castsLeft(c), eL = eveLeft(c), nCook = cookable(c).length, orders = innOrders(c).list.filter(o => !o.done).length;
   const st = stock(c), nSt = st.reduce((a, g) => a + g.L.length, 0);
   const LK = { fishing: 'fish', cooking: 'cook' }, card = (k, line, todo) => { const x = P().profs[k]; if (LK[k] && !featOpen(c, LK[k])) { const p = D.path.find(y => y.id === LK[k]); return `<div class="pcard2 shut">${ringHTML(0, bare('lock', '#8d8371', 28), '#5a5044', 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">S'ouvre au niveau ${p.lvl}</span></span></div>`; } const sk = pr[k].sk, nx = tierNext(sk), top = nx ? nx[0] : P().cap; return `<button class="pcard2" data-prof="${k}" style="--pc:${x.color}">${ringHTML(sk / top, bare(x.icon, x.color, 34), x.color, 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">${tierOf(sk)} · ${sk} / ${top}</span><span class="pline ${todo ? 'todo' : 'muted'}">${line}</span></span><span class="chev">›</span></button>`; };
+  const K = c.craft && D.crafts?.crafts[c.craft.id], fair = featOpen(c, 'craft'), main = !D.crafts ? '' : c.craft ? `<button class="pcard2 pmain" data-craftgo style="--pc:${K.b}">${ringHTML(c.craft.sk / (tierNext(c.craft.sk)?.[0] || 300), bare(K.ic, K.b, 34), K.b, 72)}<span class="grow"><b class="ctitle">${K.nm}</b><span class="small muted">Métier principal · ${c.craft.sk} / ${tierNext(c.craft.sk)?.[0] || 300}</span><span class="pline ${UI.craftBadge(c) ? 'todo' : 'muted'}">${esc(UI.craftCardLine(c))}</span></span><span class="chev">›</span></button>` : fair ? `<button class="pcard2 pmain fairb" data-fair style="--pc:#ffb35a"><span class="ftent">${bare('j_tent', '#ffb35a', 44)}</span><span class="grow"><b class="ctitle">Foire de Sombrelune</b><span class="small muted">Essaie cinq métiers, choisis le tien</span></span><span class="chev">›</span></button>` : `<div class="pcard2 shut">${ringHTML(0, bare('lock', '#8d8371', 28), '#5a5044', 72)}<span class="grow"><b class="ctitle">Métier principal</b><span class="small muted">La Foire de Sombrelune arrive au niveau 23</span></span></div>`;
   const body = profTab === 'stock' ? stockHTML(st) : `${d ? `<div class="dishon" style="margin:0 0 10px">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
-    <div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}</div>
-    <p class="small muted center">Les métiers principaux (Alchimie, Forge, Enchantement, Couture, Ingénierie) arriveront ensuite.</p>`;
+    ${main}<div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}</div>
+`;
   return `${segHTML('data-ptab', profTab, [['prof', 'Métiers'], ['stock', 'Réserve', nSt]])}${body}`;
 }
 // Réserve : tout ce que les métiers utilisent, rangé par famille ; toucher un objet donne son nom khmer et ce qu'il sert à faire
@@ -79,6 +80,7 @@ function stockSheet(c, k) {
     ${uses.length ? `<p class="small"><b>En cuisine :</b> ${uses.map(d => esc(d.name)).join(', ')}</p>` : ''}${bands.length ? `<p class="small"><b>En secourisme :</b> ${bands.map(b => esc(b.name)).join(', ')}</p>` : ''}<p class="small muted">${{ fish: 'Se pêche au ponton de Nat Pagle.', mat: 'Se gagne en quête et en combat.', cloth: 'Se gagne en quête et en combat.', dish: 'Se mange depuis la Cuisine.', band: 'Se fabrique en Secourisme.', bait: 'S\'achète au ponton.' }[x.kind]}</p>`, [{ t: 'Fermer' }]);
 }
 export function wireProf(c) {
+  $('[data-craftgo]')?.addEventListener('click', () => UI.craftView(me(), 'rec')); $('[data-fair]')?.addEventListener('click', () => UI.fairView(me()));
   $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: c => { KV = { tab: 'home', carnet: null }; cookingView(c); } })[b.dataset.prof](me()));
   $$('[data-ptab]').forEach(b => b.onclick = () => { profTab = b.dataset.ptab; UI.hub(); });
   $$('[data-stk]').forEach(b => b.onclick = () => stockSheet(c, b.dataset.stk));
@@ -187,7 +189,7 @@ export function firstAidReview(c, healed) {
   const rev = c._rev || [], m = aidMission(c);
   const mm = m ? aidTick(c, 'heal', healed) + aidTick(c, 'right', rev.length) + aidTick(c, 'theme', rev.filter(k => unitOf(k)?.id === m.u).length) : '';
   const r = skillUp(c, 'firstaid', 2 * healed + 5); saveLocal();
-  return mm + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
+  return mm + craftMats(c, 1, !!c.a2?.mode) + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
 }
 // Écran du donjon : se bander entre deux boss
 export function bandageHTML(c, did, max) {

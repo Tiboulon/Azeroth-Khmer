@@ -1,0 +1,401 @@
+// Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
+// Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, translit, keepScroll, segHTML, headCard } from './core.js';
+import { D, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, bLevel, money, giveTokens } from './game.js';
+import { icon } from './icons.js';
+import { judgeLetter, loadFont } from './write.js';
+import { coach } from './path.js';
+
+let UI = {};
+export const setCraftUI = o => { UI = o; };
+const CR = () => D.crafts, X = id => CR().crafts[id], bare = (n, color, size = 24) => icon(n, { frame: false, size, color });
+const today = () => new Date().toDateString(), wait = ms => new Promise(r => setTimeout(r, ms));
+const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); };
+const pick = a => a[Math.random() * a.length | 0];
+const say = (...L) => L.length > 1 ? speakSeq(L) : speak(L[0]);
+const hardOf = c => c.a2?.mode === 'hard' && (c.craft?.sk || 0) > 150;   // Hardcore : plus de sens en français passé 150
+const page = (c, html) => { $('#app').innerHTML = UI.hudHTML(c) + html + UI.tabsHTML(); UI.wireTabs(); scrollTo(0, 0); };
+const recOf = (c, rid) => X(c.craft.id).rec.find(r => r.id === rid);
+const QN = ['Commun', 'Rare', 'Épique'], QCO = ['#e8e2d4', '#4aa0ff', '#c77dff'];
+
+/* ============ La Foire de Sombrelune : cinq stands, un seul serment ============ */
+let stand = null;
+export function fairView(c, id) {
+  const all = Object.entries(CR().crafts).map(([k, x]) => ({ k, ...x })); if (id || !stand) stand = id || all[0].k;
+  const m = { k: stand, ...X(stand) };
+  document.body.dataset.f = c.faction;
+  $('#app').innerHTML = `<div class="fair" style="--c:${m.b}"><div class="fhero"><button class="btn ghost small" data-fback>← Métiers</button><p class="fone">Un seul métier pour toute la partie. Essaie-les, puis choisis.</p><div class="fbig">${bare(m.ic, m.b, 150)}</div>${Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 8) % 96}%;--s:${6 + i % 4 * 2}px;--d:${3 + i % 5}s;--w:${-i * .7}s"></i>`).join('')}<div class="ft"><h1>${m.nm}</h1><p>${m.who}</p></div></div>
+    <nav class="frail">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}" aria-pressed="${x.k === stand}">${bare(x.ic, 'currentColor', 28)}${x.short}</button>`).join('')}</nav>
+    <p class="fq">${m.q}</p>
+    <h2>Ce que tu feras à l'atelier</h2><div class="fbox"><ol>${m.jeu.map(x => `<li>${x}</li>`).join('')}</ol><div class="fneed">${m.need.map(([i, t]) => `<div>${bare(i, m.b, 22)}<span>${t}</span></div>`).join('')}</div></div>
+    <h2>Ce que tu deviendras</h2>${ladder(m, 0)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>
+    <h2>Est-ce pour toi ?</h2><div class="ffit"><div><b>Oui, si</b> ${m.oui}</div><div><b>Réfléchis, si</b> ${m.non}</div></div>
+    <h2>Les cinq d'un coup d'œil</h2><div class="fcmp">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}">${bare(x.ic, x.b, 34)}<span><b>${x.nm} : ${x.role}</b><small>${x.skill}</small></span></button>`).join('')}</div>
+    <div class="fbar"><button class="btn ghost" data-try>Essayer</button><button class="btn" data-pick>Devenir ${m.nm.toLowerCase()}</button></div></div>`;
+  $('[data-fback]').onclick = () => UI.prof();
+  $$('[data-m]').forEach(b => b.onclick = () => { sfx('tap'); fairView(c, b.dataset.m); scrollTo(0, 0); });
+  $('[data-try]').onclick = () => trial(c, stand); $('[data-pick]').onclick = () => oath(c, stand);
+  scrollTo(0, 0);
+}
+const ladder = (m, sk) => `<div class="flad">${m.lad.map(([a, b], i) => `<div class="${sk >= 75 * (i + 1) ? 'on' : ''}"><span class="n">${75 * (i + 1)}</span><p><b>${a}</b>${b}</p></div>`).join('')}<div class="fin ${sk >= 300 ? 'on' : ''}"><span class="n">300</span><div class="fleg"><h3>${m.leg[0]}</h3><p>${m.leg[1]}</p></div></div></div>`;
+async function trial(c, id) {
+  const m = X(id), g = await GAMES[id](c, { id, band: 1, trial: true }); if (!g) return shut();
+  const k = await endCard(m, g, { name: g.boom ? 'BOUM !' : { alch: 'Potion d\'essai', forge: 'Lame d\'essai', ench: 'Rune d\'essai', cout: 'Tenue d\'essai', inge: 'Grenade d\'essai' }[id], line: g.line || '', icon: m.ic, btns: [`Devenir ${m.nm.toLowerCase()}`, 'Refaire l\'essai', 'Voir les autres métiers'] });
+  if (k === 0) return oath(c, id); if (k === 1) return trial(c, id); shut();
+}
+function oath(c, id) {
+  const m = X(id);
+  frame(m, 'Le serment', `<div class="oath"><h2>${m.nm}, pour toute la partie</h2><ul><li><b>À l'atelier :</b> ${m.oath}.</li><li><b>Ta voie :</b> ${m.lad.map(x => x[0].toLowerCase()).join(', puis ')}.</li><li><b>À 300 :</b> ${m.leg[0]}.</li><li><b>Les autres :</b> tu ne pourras pas les apprendre avec ce héros. Un nouveau héros, en Nouvelle Partie+, choisira le sien.</li></ul><button class="btn hold"><i></i><span>Maintiens pour prêter serment</span></button><button class="crlink" data-b>Je réfléchis encore</button></div>`);
+  $('[data-b]').onclick = shut; const h = $('.hold'), bar = $('i', h); let a;
+  const off = () => { a?.cancel(); a = null; }, on = e => {
+    if (a) return; e.preventDefault?.(); a = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1600, fill: 'forwards' });
+    a.onfinish = async () => {
+      if (c.craft) return; const pack = levelOf(c.xp).level >= 38 ? 24 : 12;
+      c.craft = { id, sk: 1, book: {}, n: 0, day: null }; c.bag.cr1 = (c.bag.cr1 || 0) + pack; c.known && (c.known.craft = 1); saveLocal(); sfx('epic');
+      await endCard(m, { q: 2 }, { name: `Apprenti ${m.nm.toLowerCase()}`, icon: m.ic, col: m.b, sub: ' ', line: `${esc(m.master[c.faction][0])} (${esc(m.master[c.faction][1])}) te remet tes outils et <b>${pack} × ${esc(m.mat[0][0])}</b> pour commencer.`, btns: ['Entrer dans mon atelier'] });
+      orders(c); c.craft.day.stock = 1; shut(); craftView(c); coach('.crrec', 'Ta première recette. Touche-la pour commencer.');
+    };
+  };
+  h.onpointerdown = on; h.onpointerup = h.onpointerleave = h.onpointercancel = off; h.oncontextmenu = e => e.preventDefault(); h.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) on(e); }; h.onkeyup = off;
+}
+
+/* ============ L'atelier ============ */
+let ctab = 'rec';
+export function craftCardLine(c) { const d = orders(c).filter(o => !o.done); return d.length ? `Commande du jour : ${recOf(c, d[0].r).name}` : canMake(c).length ? `${canMake(c).length} recette${canMake(c).length > 1 ? 's' : ''} à ta portée` : 'Il te faut des matériaux'; }
+export const craftBadge = c => !!c.craft && orders(c).some(o => !o.done) && canMake(c).length > 0;
+const matK = r => r.lvl > 150 ? 'cr2' : 'cr1', chefDue = c => c.craft.sk >= 75 && c.craft.week !== weekId();
+const recs = c => X(c.craft.id).rec.filter(r => r.lvl <= c.craft.sk && !(r.kind === 'legend' && (c.craft.legend || (c.craft.id === 'forge' && (c.craft.weap?.words.length || 0) < 3))) && !(r.kind === 'weapon' && (c.craft.weap?.words.length || 0) >= Math.min(3, craftTier(c)) && c.craft.weap.q >= 2));
+const canMake = c => recs(c).filter(r => (c.bag[matK(r)] || 0) >= r.n);
+// Commandes du jour : une recette connue tirée au sort (deux avec l'Atelier niv. 3)
+function orders(c) {
+  const k = c.craft, n = bLevel(c, 'forge') >= 3 ? 2 : 1;
+  if (k.day?.d !== today()) { const L = X(k.id).rec.filter(r => r.lvl <= k.sk && !['legend', 'weapon', 'shirt'].includes(r.kind)).slice(-5); k.day = { d: today(), o: shuffle(L).slice(0, n).map(r => ({ r: r.id })), stock: 0 }; }
+  return k.day.o;
+}
+const rcol = (sk, r) => { const d = sk - r.lvl; return d < 25 ? 0 : d < 50 ? 1 : d < 75 ? 2 : 3; }, RC = [['orange', '#ff8a3a', 4], ['jaune', '#ffd24a', 3], ['vert', '#5fd068', 1], ['gris', '#9a9a9a', 0]];
+export function craftView(c, tb) {
+  if (!c.craft) return fairView(c);
+  if (tb) ctab = tb; const k = c.craft, m = X(k.id), cap = craftCap(c), tier = craftTier(c), nx = [75, 150, 225, 300].find(x => k.sk < x) || 300; orders(c);
+  const B = bLevel(c, 'forge'); if (B && !k.day.stock) { k.day.stock = 1; const n = B >= 3 ? 3 : 2, key = c.a2?.mode && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; saveLocal(); setTimeout(() => toast(`Atelier : ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])}`), 300); }
+  const extra = { alch: ['book', 'Grimoire'], forge: ['own', 'Mon arme'], ench: ['own', 'Mes runes'], cout: ['own', 'Ma tenue'], inge: ['own', 'Gadgets'] }[k.id];
+  const body = ctab === 'way' ? wayHTML(c, m) : ctab === 'own' || ctab === 'book' ? ownHTML(c, m) : recHTML(c, m);
+  page(c, `<div class="cratelier" style="--c:${m.b}"><button class="btn ghost small" data-pback>← Métiers</button>
+    ${headCard(icon(m.ic, { size: 46, color: m.b, bg: '#1c1712' }), m.nm, `${['Apprenti', 'Compagnon', 'Expert', 'Artisan', 'Maître'][tier]} · ${k.sk} / ${nx}`, { bar: k.sk / nx * 100, col: m.b, help: 'data-chelp' })}
+    <div class="crmats">${m.mat.map(([n, i, col], j) => j && !c.a2?.mode ? '' : `<span>${bare(i, col, 22)} <b>${c.bag['cr' + (j + 1)] || 0}</b> ${esc(n)}</span>`).join('')}</div>
+    ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : la partie A2 te mènera jusqu\'à 300.</p>' : ''}
+    ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], extra, ['way', 'Ma voie']])}${body}</div>`);
+  $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li><li>Les matériaux se gagnent en apprenant : quêtes, révisions, élites et boss.</li></ul>`, [{ t: 'Compris' }]));
+  $$('[data-crt]').forEach(b => b.onclick = () => { ctab = b.dataset.crt; keepScroll(() => craftView(c)); });
+  $$('[data-rec]').forEach(b => b.onclick = () => recSheet(c, recOf(c, b.dataset.rec)));
+  $('[data-chef]')?.addEventListener('click', () => make(c, null, true));
+  wireOwn(c, m);
+}
+function recHTML(c, m) {
+  const k = c.craft, L = recs(c), nxt = m.rec.find(r => r.lvl > k.sk), O = orders(c), ord = O.filter(o => !o.done).map(o => recOf(c, o.r));
+  const tile = (r, o) => { const [cn, col] = RC[rcol(k.sk, r)], ok = (c.bag[matK(r)] || 0) >= r.n, mt = m.mat[matK(r) === 'cr2' ? 1 : 0]; return `<button class="crrec ${ok ? '' : 'low'} ${r.kind === 'legend' ? 'leg' : ''}" data-rec="${r.id}">${icon(r.icon, { size: 46, color: r.col || m.b, bg: '#1c1712' })}<span class="grow"><b>${esc(r.name)}</b><small>${esc(r.eff)}</small><small class="crc">${bare(mt[1], mt[2], 15)} ${r.n} <i style="color:${col}">● ${cn}</i>${k.made?.[r.id] ? '' : ' <em>nouvelle</em>'}</small></span>${o ? '<span class="crord">Commande</span>' : ''}</button>`; };
+  return `${ord.length ? `<h3>${ord.length > 1 ? 'Commandes' : 'Commande'} du jour <small class="muted">+4 points et une prime</small></h3><div class="crlist">${ord.map(r => tile(r, 1)).join('')}</div>` : '<p class="small center muted">Commande du jour livrée. À demain !</p>'}
+    ${k.sk >= 75 ? `<button class="crchef ${chefDue(c) ? '' : 'done'}" data-chef ${chefDue(c) ? '' : 'disabled'}>${bare('podium', '#ffd24a', 34)}<span class="grow"><b>Chef-d'œuvre de la semaine</b><small>${chefDue(c) ? 'Plus long, plus dur, sans matériaux. +10 points et de quoi remplir ta réserve.' : 'Réussi. Le prochain arrive lundi.'}</small></span></button>` : ''}
+    ${L.length > ord.length ? `<h3>Mes recettes</h3><div class="crlist">${[...L].reverse().filter(r => !ord.includes(r)).map(r => tile(r)).join('')}</div>` : ''}${nxt ? `<p class="small center muted">Prochaine recette à ${nxt.lvl} : ${esc(nxt.name)}.</p>` : ''}`;
+}
+const wayHTML = (c, m) => `${ladder(m, c.craft.sk)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>`;
+async function recSheet(c, r) {
+  const m = X(c.craft.id), key = matK(r), mt = m.mat[key === 'cr2' ? 1 : 0], have = c.bag[key] || 0, ok = have >= r.n, own = r.bag ? c.bag[r.bag] || 0 : 0;
+  const i = await modal(`<div class="center">${icon(r.icon, { size: 72, color: r.col || m.b, bg: '#1c1712' })}</div><h2 class="center">${esc(r.name)}</h2><p class="center">${esc(r.eff)}</p>${r.kind === 'gear' ? `<p class="small center">${['Commun', 'Rare', 'Épique'].map((n, q) => `<span style="color:${QCO[q]}">${n} : ${sum(item(gearKey(c, r, q)).stats)}</span>`).join(' · ')} points</p>` : ''}${own ? `<p class="small center muted">Déjà en réserve : ${own}</p>` : ''}<p class="small center">Coût : ${r.n} × ${esc(mt[0])} <span class="${ok ? 'ok' : 'ko'}">(tu en as ${have})</span></p>${ok ? '' : '<p class="small center muted">Les matériaux se gagnent en apprenant : quêtes, révisions, élites, boss.</p>'}`, ok ? [{ t: 'Au travail !' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Fermer' }]);
+  if (ok && i === 0) make(c, r);
+}
+const sum = s => Object.values(s || {}).reduce((a, v) => a + v, 0);
+const gearKey = (c, r, q) => `cr:${c.craft.id}:${r.id}:${Math.min(levelOf(c.xp).level, r.lvl <= 75 ? 32 : r.lvl <= 130 ? 38 : 60)}:${q}:b`;
+const bandOf = lv => lv < 75 ? 1 : lv < 150 ? 2 : lv < 225 ? 3 : 4;
+
+async function make(c, r, chef) {
+  const k = c.craft, m = X(k.id), band = Math.min(c.a2?.mode ? 4 : 2, chef ? bandOf(k.sk) : bandOf(r.lvl)), hard = chef || r.kind === 'legend'; let word;
+  if (k.id === 'forge' && ['weapon', 'legend'].includes(r?.kind)) { // un mot choisi pour toujours
+    const had = (k.weap?.words || []).map(x => x[0]), W = shuffle(CR().noble.filter(x => !had.includes(x[0]))).slice(0, 3); W.length && say(W[0][0]);
+    const i = await modal(`<h2>Quel mot graver ?</h2><p>Il restera sur ton arme pour toujours. Regarde-le bien : à l'enclume, tu l'écriras de mémoire.</p>`, [...W.map(x => ({ html: `<span class="km">${x[0]}</span>&ensp;${esc(x[1])}`, c: 'ghost' })), { t: 'Plus tard', c: 'ghost' }]); if (!W[i]) return; word = W[i];
+  }
+  const g = await GAMES[k.id](c, { id: k.id, band, long: hard, r, word, title: chef ? 'Chef-d\'œuvre' : r.name });
+  if (!g) { shut(); return craftView(c); }
+  const t0 = craftTier(c), sk0 = k.sk, cap = craftCap(c), out = { name: chef ? 'Chef-d\'œuvre' : r.name, icon: chef ? 'podium' : r.icon, col: null, line: g.line || '' };
+  const up = n => { k.sk = Math.min(cap, k.sk + n); };
+  k.n = (k.n || 0) + 1;
+  if (g.boom) { // l'atelier a sauté : la moitié des matériaux reste
+    if (!chef && r) c.bag[matK(r)] -= Math.ceil(r.n / 2); up(1); out.name = 'BOUM !'; out.line = 'Plus de sourcils, mais tu récupères la moitié des pièces, un peu roussies.';
+  } else if (chef) {
+    k.week = weekId(); up(10); const n = 8, key = c.a2?.mode ? 'cr2' : 'cr1', cp = 2000 + levelOf(c.xp).level * 60; c.bag[key] = (c.bag[key] || 0) + n; c.copper += cp; k.chefs = (k.chefs || 0) + 1;
+    out.line = `Ton maître reste sans voix. ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])} et ${money(cp)}.`;
+  } else {
+    c.bag[matK(r)] -= r.n; k.made = k.made || {}; const first = !k.made[r.id]; k.made[r.id] = (k.made[r.id] || 0) + 1;
+    const dbl = bLevel(c, 'forge') >= 2 && Math.random() < .1, base = RC[rcol(k.sk, r)][2]; up(base + (first ? 3 : 0) + (g.q === 2 && base ? 1 : 0));
+    out.line = [await reward(c, r, g, dbl), g.line].filter(Boolean).join('<br>');
+    const o = orders(c).find(x => x.r === r.id && !x.done); if (o) { o.done = 1; up(4); const cp = 400 + levelOf(c.xp).level * 25; c.copper += cp; out.line += `<br><b style="color:#ffd24a">Commande livrée : +4 points et ${money(cp)}.</b>`; }
+  }
+  if (r?.kind === 'legend') { out.col = '#ff8000'; out.leg = 1; }
+  saveLocal(); const gain = k.sk - sk0; out.sub = `${g.boom ? '' : (out.leg ? 'Légendaire' : QN[g.q]) + ' · '}${m.short} ${gain ? `+${gain}` : 'au maximum du palier'} (${k.sk})`;
+  out.btns = !chef && r && !['legend', 'weapon', 'shirt'].includes(r.kind) && (c.bag[matK(r)] || 0) >= r.n ? ['Retour à l\'atelier', 'En refaire'] : ['Retour à l\'atelier'];
+  const i = await endCard(m, g, out); shut();
+  if (craftTier(c) > t0) await tierUp(c, m, craftTier(c));
+  craftView(c); if (i === 1) make(c, r);
+}
+async function reward(c, r, g, dbl) {
+  const k = c.craft, q = g.q;
+  if (r.kind === 'bag') { const n = [1, 2, 3][q] * (dbl ? 2 : 1) + (k.silver && q === 2 ? 1 : 0); c.bag[r.bag] = (c.bag[r.bag] || 0) + n; return `${n} × ${esc(r.name)}${dbl ? ' (l\'Atelier double la mise)' : ''}. ${['pvp', 'elixir', 'whet'].includes(r.bag) ? 'À utiliser avant une bataille.' : 'À utiliser en combat.'}`; }
+  if (r.kind === 'tmp') { k.tmp = { id: r.id, q, left: 4 + (dbl ? 4 : 0) }; return `Actif tout de suite : ${esc(r.eff.replace('Champ de bataille : ', 'en champ de bataille, '))}${q !== 1 ? ` (${q ? '+20' : '−20'} % d'effet)` : ''}.`; }
+  if (r.kind === 'gear') { const key = gearKey(c, r, q), it = item(key); if (c.inv.includes(key)) { c.bag.cr1 = (c.bag.cr1 || 0) + 1; return 'Tu avais déjà exactement la même pièce : un matériau de rendu.'; } giveItem(c, key); return `<b class="q${it.q}">${esc(it.name)}</b> · ${sum(it.stats)} points${c.eq[it.slot] === key ? ', portée tout de suite' : ', rangée dans ton sac'}.`; }
+  if (r.kind === 'rune') { k.runes = k.runes || {}; k.runes[r.slot] = { id: r.id, q }; return `Posée sur ${{ arme: 'ton arme', torse: 'ton torse', mains: 'tes mains', pieds: 'tes bottes' }[r.slot]} : ${esc(r.eff.split(' : ')[1])}.`; }
+  if (r.kind === 'weapon' || (r.kind === 'legend' && k.id === 'forge')) {
+    const w = k.weap = k.weap || { words: [], q: 0, v: 'b' }, max = r.kind === 'legend' ? 4 : Math.min(3, craftTier(c)); if (w.words.length < max) w.words.push(g.word); w.q = Math.max(w.q, q); if (r.kind === 'legend') k.legend = 1;
+    if (!c.inv.includes('cw')) giveItem(c, 'cw', true); else c.eq.arme = 'cw'; return `<b class="q${item('cw').q}">${esc(item('cw').name)}</b>, gravée <span class="km">${w.words.map(x => esc(x[0])).join(' · ')}</span>.`;
+  }
+  if (r.kind === 'shirt') { k.shirt = { a: 'rose', b: 'blanc', p: 'krama', ...(k.shirt || {}), q: Math.max(k.shirt?.q || 0, q) }; if (!c.inv.includes('cs')) giveItem(c, 'cs', true); return 'Un emplacement rien que pour toi : choisis ses couleurs dans « Ma tenue ».'; }
+  if (r.kind === 'legend') { k.legend = 1; if (k.id === 'cout') giveItem(c, 'cc', true); return `<b style="color:#ff8000">${esc(r.name)}</b> est à toi, pour toujours.`; }
+  return '';
+}
+async function tierUp(c, m, t) {
+  sfx('epic'); const [a, b] = t >= 4 ? m.leg : m.lad[t - 1], T = m.titles[t];
+  await modal(`<div class="center">${icon(m.ic, { size: 76, color: m.b, bg: '#1c1712' })}</div><h2 class="center">${m.nm} ${t * 75}</h2><p class="center"><b style="color:${m.b}">${a}</b><br>${t >= 4 ? `La recette t'attend à l'atelier : ${esc(a)}.` : b}</p>${T ? `<p class="small center">Nouveau titre : « ${esc(T.replace(/^, /, ''))} » (onglet Héros).</p>` : ''}`, [{ t: 'Magnifique' }]);
+}
+
+/* ---------- Le troisième onglet : grimoire, arme, runes, tenue, gadgets ---------- */
+const GLOW = ['#7fc8ff', '#ff7a5a', '#7fe08a', '#ffd24a', '#c77dff', '#ff86b0'];
+export const tenueSVG = (s, w = 120) => { const C = CR().cols, a = C[s.a]?.[1] || '#e88aa8', b = C[s.b]?.[1] || '#eee7da', id = 'pt' + Math.random().toString(36).slice(2, 7);
+  const P = { krama: `<rect width="16" height="16" fill="${a}"/><rect width="8" height="8" fill="${b}"/><rect x="8" y="8" width="8" height="8" fill="${b}"/><path d="M0 4H16M0 12H16M4 0V16M12 0V16" stroke="#0002"/>`, hol: `<rect width="16" height="16" fill="${a}"/><path d="M8 1L15 8 8 15 1 8z" fill="none" stroke="${b}" stroke-width="2"/><path d="M8 5l3 3-3 3-3-3z" fill="${b}"/>`, raies: `<rect width="16" height="16" fill="${a}"/><path d="M4 0V16M12 0V16" stroke="${b}" stroke-width="3"/>`, lotus: `<rect width="16" height="16" fill="${a}"/><path d="M8 3q4 4 0 9q-4-5 0-9zM2 7q5 0 6 5q-6 0-6-5zM14 7q-5 0-6 5q6 0 6-5z" fill="${b}"/>`, uni: `<rect width="16" height="16" fill="${a}"/>` }[s.p || 'uni'];
+  return `<svg viewBox="0 0 120 120" width="${w}" height="${w}" aria-hidden="true"><defs><pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse">${P}</pattern></defs><path d="M38 14h12q10 12 20 0h12l28 22-14 22-12-8v56H36V50l-12 8L10 36z" fill="url(#${id})" stroke="#0008" stroke-width="2" stroke-linejoin="round"/><path d="M50 14q10 12 20 0M60 24v80" fill="none" stroke="#0007" stroke-width="2"/></svg>`; };
+function ownHTML(c, m) {
+  const k = c.craft, no = t => `<div class="panel center"><p class="muted">${t}</p></div>`;
+  if (k.id === 'alch') {
+    const W = CR().words, n = W.filter(w => k.book[w.km]).length;
+    return `<p class="small center">${n} mélanges sur ${W.length}. Les mots secrets se trouvent en essayant des couples au hasard.</p><div class="crmile">${CR().book.map(([g, t, d]) => `<span class="${n >= g ? 'on' : ''}"><b>${g}</b> ${esc(t.replace(/^, /, 'titre « ') + (t.startsWith(',') ? ' »' : ''))}<small>${esc(d)}</small></span>`).join('')}</div>
+      ${[1, 2, 3, 4].map(b => { const L = W.filter(w => w.band === b); return `<h3>${['', 'Premiers mélanges', 'Mélanges de compagnon', 'Mélanges d\'expert', 'Mélanges d\'artisan'][b]} <small class="muted">${L.filter(w => k.book[w.km]).length}/${L.length}</small></h3><div class="crbook">${L.map(w => k.book[w.km] ? `<button class="on" data-kmsay="${esc(w.km)}"><b class="km">${w.km}</b><small>${esc(w.fr)}</small><i>${w.a[1]} + ${w.b[1]}</i></button>` : '<div>?</div>').join('')}</div>`; }).join('')}`;
+  }
+  if (k.id === 'forge') {
+    const w = k.weap; if (!w) return no('Ton arme naîtra à 75 de Forge. En attendant, forge des pièces : elles te porteront jusque-là.');
+    const it = item('cw'), fz = c.inv.filter(x => x !== 'cw' && item(x)?.slot === 'arme' && sum(item(x).stats) > 59 && !x.includes('thunderfury'));
+    return `<div class="crown">${icon({ B: 'w_staff', D: 'w_dagger', M: 'w_scepter' }[it.name[0]] || 'w_sword', { size: 96, color: ['', '#ffd9a0', '#7fc0ff', '#c77dff', '#ff8000'][w.words.length], bg: '#1c1712' })}<h2 class="q${it.q}">${esc(it.name)}</h2><p class="km crgrav">${w.words.map(x => `<button data-kmsay="${esc(x[0])}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('')}</p><p>${sum(it.stats)} points · ${Object.entries(it.stats).map(([s, v]) => `+${v} ${s === 'main' ? 'caractéristique principale' : D.classes.stats[s]}`).join(', ')}</p>${w.fuse ? `<p class="small muted">Elle a pris la puissance de : ${esc(item(w.fuse)?.name || '')}.</p>` : ''}</div>
+      ${k.sk >= 150 ? segRow('Spécialité', 'spec', w.spec, [['armor', 'Armurier', '+15 % d\'Endurance en plus'], ['weapon', 'Fabricant d\'armes', '+3 % de critique']]) : lock(150, 'Spécialité')}
+      ${k.sk >= 225 ? segRow('Reforger', 'v', w.v, [['b', 'Équilibrée', 'moitié-moitié'], ['m', 'Puissante', 'surtout ta caractéristique'], ['s', 'Robuste', 'surtout l\'Endurance'], ['p', 'Sage', 'avec de l\'Esprit']]) + reforgeHTML(c) : lock(225, 'Reforger')}
+      ${k.legend ? `<h3>La Fonte</h3>${fz.length ? `<p class="small muted">Fonds une arme de raid plus forte dans la tienne. Elle disparaît, la tienne prend sa puissance et garde ton nom.</p><div class="crlist">${fz.map(x => `<button class="crrec" data-fuse="${x}"><span class="grow"><b class="q${item(x).q}">${esc(item(x).name)}</b><small>${sum(item(x).stats)} points</small></span></button>`).join('')}</div>` : '<p class="small muted">Rapporte une arme de raid plus forte que la tienne : tu pourras la fondre ici. Lame-tonnerre ne se fond pas.</p>'}` : lock(300, 'La Fonte')}`;
+  }
+  if (k.id === 'ench') {
+    const S = [['arme', 'Arme', 75], ['torse', 'Torse', 150], ['mains', 'Mains', 150], ['pieds', 'Bottes', 150]], junk = c.inv.filter(x => dustOk(c, x));
+    return `<div class="crrunes">${S.map(([s, n, lv]) => { const x = k.runes?.[s], r = x && recOf(c, x.id); return `<div class="${r ? 'on' : ''}" style="--r:${r?.col || '#5a5044'}">${bare('sp_glyph', r ? r.col : '#5a5044', 40)}<b>${n}</b><small>${r ? `${esc(r.name)}, ${QN[x.q].toLowerCase()}` : k.sk >= lv ? 'libre' : `à ${lv}`}</small></div>`; }).join('')}</div>
+      <h3>Couleur de ta lueur</h3><div class="crsw">${GLOW.map(g => `<button data-glow="${g}" class="${(k.glow || GLOW[4]) === g ? 'on' : ''}" style="background:${g}" aria-label="Lueur"></button>`).join('')}</div>
+      <h3>Désenchanter</h3>${k.sk < 75 ? lock(75, 'Désenchanter') : junk.length ? `<p class="small muted">Ce que personne ne porte. Un objet brisé ne revient pas.</p><div class="crlist">${junk.slice(0, 40).map(x => `<button class="crrec" data-dust="${esc(x)}"><span class="grow"><b class="q${item(x).q}">${esc(item(x).name)}</b><small>${esc(item(x).slot)}</small></span><span class="crord">+${dustN(x)}</span></button>`).join('')}</div>` : '<p class="small muted">Rien à briser : tout ce que tu as est porté.</p>'}`;
+  }
+  if (k.id === 'cout') {
+    const s = k.shirt; if (!s) return no('Ta chemise se coud à 75 de Couture.');
+    const cs = Object.entries(CR().cols), row = (key, t) => `<h3>${t}</h3><div class="crsw">${cs.map(([n, [, h]]) => `<button data-sh="${key}" data-v="${n}" class="${s[key] === n ? 'on' : ''}" style="background:${h}" aria-label="${n}"></button>`).join('')}</div>`;
+    return `<div class="crown">${tenueSVG(s, 170)}<p>${sum(item('cs').stats)} points, dans un emplacement que toi seul possèdes.</p></div>${row('a', 'Couleur')}${row('b', 'Couleur du motif')}${segRow('Motif', 'p', s.p, [['krama', 'Krama', 'le damier de l\'écharpe khmère'], ['hol', 'Hol', 'les losanges de la soie'], ['lotus', 'Lotus', 'des fleurs'], ['raies', 'Rayures', ''], ['uni', 'Uni', '']])}
+      ${k.sk >= 150 ? `<h3>Garde-robe</h3><p class="small muted">Change l'apparence d'une pièce, pas ses bonus.</p><div class="crlist">${Object.entries(c.eq).filter(([sl, x]) => item(x) && c.inv.filter(y => item(y)?.slot === sl).length > 1 && !['chemise', 'tabard'].includes(sl)).map(([sl, x]) => `<button class="crrec" data-look="${esc(sl)}"><span class="grow"><b>${esc(sl[0].toUpperCase() + sl.slice(1))}</b><small>${c.craft.look?.[sl] ? `ressemble à : ${esc(item(c.craft.look[sl])?.name || '')}` : 'son apparence d\'origine'}</small></span></button>`).join('')}</div>` : lock(150, 'Garde-robe')}`;
+  }
+  const own = X('inge').rec.filter(r => r.bag);
+  return `<div class="crrunes">${own.map(r => `<div class="${c.bag[r.bag] ? 'on' : ''}" style="--r:${r.col}">${bare(r.icon, c.bag[r.bag] ? r.col : '#5a5044', 40)}<b>${esc(r.name)}</b><small>× ${c.bag[r.bag] || 0}</small></div>`).join('')}<div class="${k.sk >= 225 ? 'on' : ''}" style="--r:#ff8a3a">${bare('wolf', k.sk >= 225 ? '#ff8a3a' : '#5a5044', 40)}<b>Dragonnet</b><small>${k.sk >= 225 ? 'te suit' : 'à 225'}</small></div></div>
+    ${k.sk >= 150 ? segRow('École', 'school', k.school, [['gnome', 'Gnome', 'la grenade écarte aussi une mauvaise réponse'], ['gobelin', 'Gobelin', 'grenade et mouton : un cran de plus']]) : lock(150, 'École')}
+    ${k.legend ? `<h3>Téléporteur</h3><button class="btn block" data-tp ${k.tp === today() ? 'disabled' : ''}>${k.tp === today() ? 'Il refroidit jusqu\'à demain' : 'Entrer dans le téléporteur'}</button>` : lock(300, 'Téléporteur')}`;
+}
+const lock = (n, t) => `<p class="crlock">${bare('lock', '#8d8371', 16)} ${t} : à ${n}</p>`;
+const segRow = (t, key, v, L) => `<h3>${t}</h3><div class="cropt">${L.map(([a, b, d]) => `<button data-opt="${key}" data-v="${a}" class="${v === a ? 'on' : ''}"><b>${b}</b>${d ? `<small>${d}</small>` : ''}</button>`).join('')}</div>`;
+const reforgeHTML = c => { const L = [...new Set(c.inv)].filter(x => x.startsWith('cr:')); return L.length ? `<p class="small muted">Tes pièces forgées : touche pour changer de répartition.</p><div class="crlist">${L.map(x => { const it = item(x); return `<button class="crrec" data-reforge="${esc(x)}"><span class="grow"><b class="q${it.q}">${esc(it.name)}</b><small>${Object.entries(it.stats).map(([s, v]) => `+${v} ${s === 'main' ? 'principale' : D.classes.stats[s]}`).join(', ')}</small></span></button>`; }).join('')}</div>` : ''; };
+const worn = (c, x) => Object.values(c.eq).includes(x) || (c.recruits || []).some(r => Object.values(r.eq).includes(x));
+const dustOk = (c, x) => { const it = item(x); return it && it.q >= 2 && it.q < 5 && !worn(c, x) && it.slot !== 'tabard' && !['cw', 'cs', 'cc'].includes(x); };
+const dustN = x => Math.max(1, item(x).q - 1);
+function wireOwn(c, m) {
+  const k = c.craft, re = () => { saveLocal(); keepScroll(() => craftView(c)); };
+  $$('[data-opt]').forEach(b => b.onclick = () => { const o = b.dataset.opt, v = b.dataset.v; sfx('tap'); if (o === 'school') k.school = v; else if (o === 'p') k.shirt.p = v; else k.weap[o] = v; re(); });
+  $$('[data-glow]').forEach(b => b.onclick = () => { k.glow = b.dataset.glow; re(); }); $$('[data-sh]').forEach(b => b.onclick = () => { k.shirt[b.dataset.sh] = b.dataset.v; re(); });
+  $$('[data-dust]').forEach(b => b.onclick = async () => { const x = b.dataset.dust, n = dustN(x); if (!dustOk(c, x) || await modal(`<h2>Briser cet objet ?</h2><p><b class="q${item(x).q}">${esc(item(x).name)}</b> disparaîtra pour de bon et te donnera ${n} × poussière.</p>`, [{ t: 'Briser' }, { t: 'Garder', c: 'ghost' }]) !== 0) return; c.inv.splice(c.inv.indexOf(x), 1); const key = c.a2?.mode && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; sfx('spell'); re(); });
+  $$('[data-reforge]').forEach(b => b.onclick = () => { const x = b.dataset.reforge, p = x.split(':'), V = ['b', 'm', 's', 'p']; p[5] = V[(V.indexOf(p[5]) + 1) % 4]; const y = p.join(':'); c.inv = c.inv.map(z => z === x ? y : z); [c, ...(c.recruits || [])].forEach(h => Object.keys(h.eq).forEach(s => { if (h.eq[s] === x) h.eq[s] = y; })); sfx('hit'); re(); });
+  $$('[data-fuse]').forEach(b => b.onclick = async () => { const x = b.dataset.fuse; if (await modal(`<h2>Fondre cette arme ?</h2><p><b class="q${item(x).q}">${esc(item(x).name)}</b> disparaîtra. Ton arme prendra sa puissance (${sum(item(x).stats)} points) et gardera ton nom et tes mots.</p>`, [{ t: 'Fondre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return; c.inv.splice(c.inv.indexOf(x), 1); if (!c.inv.includes(x)) [c, ...(c.recruits || [])].forEach(h => Object.keys(h.eq).forEach(s => { if (h.eq[s] === x) { if (h === c) h.eq[s] = 'cw'; else delete h.eq[s]; } })); k.weap.fuse = x; sfx('epic'); re(); });
+  $$('[data-look]').forEach(b => b.onclick = async () => { const sl = b.dataset.look, L = [...new Set(c.inv)].filter(x => item(x)?.slot === sl); const i = await modal(`<h2>Apparence</h2><p class="small muted">${esc(sl)} : à quoi doit-elle ressembler ?</p>`, [{ t: 'Son apparence d\'origine', c: 'ghost' }, ...L.map(x => ({ t: item(x).name, c: 'ghost' }))]); k.look = k.look || {}; if (i > 0) k.look[sl] = L[i - 1]; else delete k.look[sl]; re(); });
+  $('[data-tp]')?.addEventListener('click', () => teleport(c));
+}
+async function teleport(c) {
+  const k = c.craft; if (k.tp === today()) return; k.tp = today(); sfx('spell'); const lv = levelOf(c.xp).level, add = (a, n) => c.bag[a] = (c.bag[a] || 0) + n;
+  const R = [['Un coffre oublié', () => { c.copper += lv * 120; return `${money(lv * 120)} sous un cactus de Tanaris.`; }], ['La remise d\'un gobelin', () => { add('cr2', 4); return '4 × gadget en thorium. Il ne comptait pas dessus, de toute façon.'; }], ['Le mauvais village', () => { add('c_gren', 2); return 'On te chasse à coups de grenades. Tu en ramasses deux.'; }], ['Un champ de bataille', () => { const n = giveTokens(c, 1); return n ? 'Tu reviens avec un jeton de bataille.' : 'Ta réserve de jetons était pleine : quelques pièces à la place.'; }], ['Poulet', () => { k.hen = Date.now() + 36e5; return 'Quelque chose a mal tourné. Tu es un poulet pendant une heure. Tu te bats toujours aussi bien, mais avec moins de dignité.'; }]];
+  const [t, f] = pick(R), txt = f(); saveLocal(); await modal(`<div class="center">${bare('e_vortex', '#ff8a3a', 80)}</div><h2 class="center">${t}</h2><p class="center">${txt}</p>`, [{ t: 'Rentrer' }]); craftView(c);
+}
+
+/* ============ Le cadre des jeux ============ */
+let stop = () => { }, quitG = null;
+function frame(m, title, body, quit) {
+  stop(); stop = () => { }; let o = $('.cro'); if (!o) { o = document.createElement('div'); document.body.append(o); } o.className = 'cro'; o.style.setProperty('--c', m.b); document.body.classList.add('in-run'); document.documentElement.style.overflow = 'hidden';
+  o.innerHTML = `<div class="crw"><div class="crtop"><h2>${title}</h2><button data-x aria-label="Fermer">✕</button></div>${body}</div>`; o.scrollTop = 0; quitG = quit || shut; $('[data-x]', o).onclick = () => { stop(); stop = () => { }; quitG(); };
+}
+function shut() { stop(); stop = () => { }; $('.cro')?.remove(); document.body.classList.remove('in-run'); document.documentElement.style.overflow = ''; }
+const msg = (t, k = '') => { const e = $('.crmsg'); if (e) { e.className = 'crmsg ' + k; e.innerHTML = `<span>${t}</span>`; } };
+const shake = s => { const e = $(s); if (!e) return; e.classList.remove('crshake'); void e.offsetWidth; e.classList.add('crshake'); };
+function endCard(m, g, o) {
+  stop(); stop = () => { }; if (!$('.cro')) frame(m, '', ''); const col = o.col || (g.boom ? '#ff8a3a' : QCO[g.q]); if (!g.boom) sfx(g.q === 2 ? 'epic' : 'loot');
+  $('.cro .crw').innerHTML = `<div class="crres" style="--q:${col}"><div class="ic">${bare(o.icon, col, 80)}</div><div><p class="q">${o.name}</p><p style="color:${col}">${o.sub || (g.boom ? '' : QN[g.q])}</p></div><p>${o.line || ''}</p>${!g.boom && g.q < 2 && o.sub !== ' ' && !o.leg ? '<p class="muted small">Moins d\'erreurs, et la même recette donne une meilleure qualité.</p>' : ''}<div class="act">${o.btns.map((t, i) => `<button class="btn ${i ? 'ghost' : ''}" data-e="${i}">${t}</button>`).join('')}</div></div>`;
+  return new Promise(r => $$('.cro [data-e]').forEach(b => b.onclick = () => r(+b.dataset.e)));
+}
+// Toucher ou glisser : le même geste pour les fioles et les runes
+function drag(el, zone, onTap, onDrop) {
+  el.onpointerdown = e => {
+    e.preventDefault(); const x0 = e.clientX, y0 = e.clientY; let g;
+    const mv = v => { if (!g && Math.hypot(v.clientX - x0, v.clientY - y0) > 8) { g = el.cloneNode(true); g.classList.add('crghost'); $('.cro').append(g); } if (g) { g.style.left = v.clientX + 'px'; g.style.top = v.clientY + 'px'; } };
+    const up = v => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!g) { if (v.type !== 'pointercancel') onTap(el); return; } g.remove(); if (v.type === 'pointercancel') return; const t = document.elementFromPoint(v.clientX, v.clientY)?.closest(zone); if (t) onDrop(el, t); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  };
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(el); } };
+}
+const trl = (c, km) => c.opts?.translit && !hardOf(c) ? `<span class="tr">${esc(translit(km))}</span>` : '';
+const qOf = err => 2 - Math.min(2, Math.round(err));
+const GAMES = { alch, forge, ench, cout, inge };
+
+/* ---------- Alchimie : marier deux mots ---------- */
+function alch(c, o) {
+  const W = CR().words, book = o.trial ? {} : c.craft.book, inB = w => o.trial ? ['ទឹកភ្នែក', 'ទឹកឃ្មុំ', 'ឡានពេទ្យ'].includes(w.km) : w.band <= o.band, n = o.long ? 5 : 3;
+  // d'abord les mélanges inconnus, puis de la bande de la recette
+  const L = shuffle(W.filter(inB)).sort((a, b) => (!!book[a.km] - !!book[b.km]) || (Math.abs(a.band - o.band) - Math.abs(b.band - o.band))).slice(0, n), hard = !o.trial && hardOf(c);
+  const T = new Map(); L.forEach(w => { T.set(w.a[0], w.a[1]); T.set(w.b[0], w.b[1]); }); shuffle(W.filter(w => o.trial ? ['ផ្ទះបាយ', 'ទឹកកក'].includes(w.km) : w.band <= o.band)).forEach(w => { if (T.size < (o.long ? 12 : 9)) T.set(w.a[0], w.a[1]); if (T.size < (o.long ? 12 : 9)) T.set(w.b[0], w.b[1]); });
+  const tiles = shuffle([...T]); let k = 0, pot = [], err = 0, busy = false, sec = 0;
+  return new Promise(done => {
+    frame(X('alch'), o.title || 'L\'alambic', `<p class="crask"></p><div class="alc"><svg viewBox="0 0 250 230"><path d="M100 12h50v58l52 88a38 38 0 0 1-33 57H81a38 38 0 0 1-33-57l52-88z" fill="#ffffff14" stroke="#d9e8dc" stroke-width="4"/><path id="liq" d="M71 122h108l23 40a36 36 0 0 1-33 51H81a36 36 0 0 1-33-51z" fill="#3b7a56"/><rect x="92" y="4" width="66" height="14" rx="6" fill="#a8763f"/></svg><div class="in km"></div></div><p class="crmsg"><span>Verse deux mots, dans l'ordre. Touche-les ou fais-les glisser.</span></p><div class="crtiles">${tiles.map(([a, b]) => `<button class="crtile km" data-w="${a}">${a}${trl(c, a)}${hard ? '' : `<small>${esc(b)}</small>`}</button>`).join('')}</div>`, () => done(null));
+    const draw = () => { $('.crask').innerHTML = `<span>Commande ${k + 1} sur ${n} : <b>${esc(L[k].fr)}</b></span>`; $('.alc .in').textContent = pot.join(' + '); }, liq = v => $('#liq') && ($('#liq').style.fill = v);
+    const add = async el => {
+      if (busy) return; pot.push(el.dataset.w); sfx('tap'); say(el.dataset.w); liq(pot.length === 1 ? '#4f9b6f' : '#7fd39a'); draw(); if (pot.length < 2) return;
+      busy = true; const km = pot.join(''), hit = W.find(w => w.km === km), fresh = hit && !book[km]; await wait(800); if (!$('.alc')) return;
+      if (hit) { book[km] = 1; $('.alc .in').textContent = km; liq('#e0b34a'); say(km); if (!o.trial && fresh) milestone(c); }
+      if (hit === L[k]) { sfx('ok'); msg(`<span class="km">${km}</span> : ${esc(hit.fr)}. La potion prend !`, 'ok'); await wait(1500); if (!$('.alc')) return; if (++k === n) return done({ q: qOf(err), line: sec ? `${sec} mélange${sec > 1 ? 's' : ''} secret${sec > 1 ? 's' : ''} en plus dans ton grimoire.` : o.trial ? 'Il reste des mélanges secrets : essaie des mots au hasard.' : '' }); }
+      else if (fresh) { sec++; sfx('loot'); msg(`Mélange secret ! <span class="km">${km}</span> : ${esc(hit.fr)}. Il entre dans ton grimoire.`, 'ok'); await wait(1900); }
+      else if (hit) { msg(`${esc(hit.fr)}, tu l'as déjà. On te demande autre chose.`); await wait(1200); }
+      else { err++; sfx('ko'); liq('#3a3036'); shake('.alc'); msg(`Pouf ! De la suie plein le visage.${err === 1 ? ' En khmer, le mot principal vient d\'abord : « eau d\'œil ».' : ''}`, 'ko'); await wait(1300); }
+      if (!$('.alc')) return; pot = []; busy = false; liq('#3b7a56'); draw(); if (!$('.crmsg.ko')) msg('Le mot principal vient d\'abord.');
+    };
+    $$('.cro .crtile').forEach(t => drag(t, '.alc', add, add)); draw(); window.__azkCraft = () => ({ id: 'alch', a: L[k].a[0], b: L[k].b[0] });
+  });
+}
+function milestone(c) {
+  const k = c.craft, n = Object.keys(k.book).length, B = CR().book, g = B.find(x => x[0] === n); if (!g) return;
+  if (n === B[0][0]) c.bag.cr1 = (c.bag.cr1 || 0) + 3; if (g[1].startsWith(',')) (k.titles = k.titles || []).push(g[1]); if (n === B[2][0]) k.silver = 1; if (n === B[3][0]) c.bag.potion2 = (c.bag.potion2 || 0) + 5;
+  toast(`Grimoire : ${n} mélanges ! ${esc(g[1].startsWith(',') ? `Titre « ${g[1].slice(2)} »` : g[1])}, ${esc(g[2])}.`, 4500);
+}
+
+/* ---------- Forge : le mot sur le métal rouge ---------- */
+const VOW = ['ា', 'ិ', 'ី', 'ុ', 'ូ', 'េ', 'ែ', 'ោ', 'ំ', 'ះ', '់', 'ួ', 'ើ', 'ៅ', 'ៃ', 'ឿ', 'ៀ', 'ឹ', 'ឺ'], CONS = [...'កខគឃងចឆជឈញដឋឌណតថទធនបផពភមយរលវសហឡអ'];
+function steps(w) { const A = [...w], S = []; for (let i = 0; i < A.length; i++) { if (A[i] === '្') S.push({ t: 'p', ch: '្' + A[++i] }); else if (CONS.includes(A[i])) S.push({ t: 'c', ch: A[i] }); else S.push({ t: 'v', ch: A[i] }); } return S; }
+function forgeWord(c, o) {
+  if (o.word) return o.word;
+  if (o.trial) return pick([['បង', 'grand frère, grande sœur, « tu »'], ['មក', 'venir']]);
+  const max = [0, 4, 5, 7, 9][o.band] + (o.long ? 1 : 0), min = o.band > 1 ? 3 : 2, L = D.units.filter(u => (o.band < 3 ? isA1(u) : !isA1(u)) && u.quests.some(q => c.stars[`${u.id}.${q.id}`])).flatMap(u => u.lexicon), used = new Set((c.craft.weap?.words || []).map(x => x[0]));
+  const ok = L.filter(([k]) => /^[ក-៓]+$/.test(k) && !k.includes('ៗ') && !used.has(k)).filter(([k]) => { const s = steps(k), t = s.filter(x => x.t === 'c').length; return s.length >= min && s.length <= max && t && t <= (o.long ? 5 : 4) && s.every(x => x.t === 'c' || x.t === 'p' || VOW.includes(x.ch)); });
+  return pick(ok.length ? ok : [['បង', 'grand frère, grande sœur, « tu »'], ['ទឹក', 'eau'], ['ផ្ទះ', 'maison']]);
+}
+async function forge(c, o) {
+  const N = o.long && !['weapon', 'legend'].includes(o.r?.kind) ? 2 : 1; let err = 0, last;
+  for (let i = 0; i < N; i++) { const g = await forgeOne(c, o); if (!g) return null; err += g.err; last = g.word; }
+  return { q: qOf(err / N), word: last, line: `Mot frappé : <b class="km" style="font-size:1.4em">${last[0]}</b> (${esc(last[1])}).` };
+}
+function forgeOne(c, o) {
+  const word = forgeWord(c, o), S = steps(word[0]); let k = 0, heat = 1, lost = 0, ink = [], strokes = [], busy = false, live = true; const dur = o.band < 3 ? 22000 : 17000;
+  return new Promise(async done => {
+    frame(X('forge'), o.title || 'L\'enclume', `<p class="crask"><span data-ui>Écoute, puis écris le mot <b>de mémoire</b>.</span></p><div class="crtime"><i></i></div><div class="blade"><canvas width="600" height="600"></canvas><div class="punch"></div></div><div class="eng"></div><p class="crmsg"></p><div class="crtiles tri"><button class="btn ghost" data-hot>Au feu</button><button class="btn ghost" data-era>Effacer</button><button class="btn" data-hit>Frapper</button></div><div class="crtiles"><button class="crlink" data-see>Voir le modèle</button></div>`, () => { live = false; done(null); });
+    stop = () => { live = false; }; await loadFont(); if (!live) return; const cv = $('.blade canvas'), x = cv.getContext('2d');
+    const eng = () => { const shown = S.slice(0, k).map(s => s.ch).join(''); $('.eng').innerHTML = `<b>${shown || '&nbsp;'}</b><span>${S.map((s, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('')}</span>`; };
+    const paint = () => { const h = Math.max(0, heat); x.fillStyle = `rgb(${60 + 195 * h | 0},${40 + 90 * h * h | 0},${36 + 6 * h | 0})`; x.fillRect(0, 0, 600, 600); x.strokeStyle = h > .25 ? '#fff3b8' : '#c9b8a4'; x.lineWidth = 30; x.lineCap = x.lineJoin = 'round'; strokes.forEach(s => { x.beginPath(); s.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); if (s.length === 1) x.lineTo(s[0][0] + 1, s[0][1]); x.stroke(); }); $('.crtime i').style.transform = `scaleX(${h})`; };
+    const clear = () => { ink = []; strokes = []; $('.blade .mod')?.remove(); };
+    const next = async t => { busy = true; k++; eng(); sfx('ok'); msg(t, 'ok'); await wait(700); if (!live) return; clear(); heat = 1; busy = false; if (k === S.length) { live = false; say(word[0]); return done({ err: lost, word }); } step(); };
+    const step = () => {
+      const s = S[k], tr = s.t === 'c'; $('.punch').hidden = tr; $('[data-hit]').hidden = !tr; $('[data-era]').hidden = !tr; $('[data-see]').hidden = !tr;
+      if (tr) return msg(k ? 'La suite se trace : une consonne.' : 'Trace la première consonne, puis frappe.');
+      const pool = s.t === 'v' ? VOW : CONS.map(z => '្' + z), opts = shuffle([s.ch, ...shuffle(pool.filter(z => z !== s.ch)).slice(0, 3)]), base = S.slice(0, k).map(z => z.ch).join('').match(/[ក-អ](?:្[ក-អ])*[^ក-អ]*$/)?.[0] || 'ក';
+      $('.punch').innerHTML = opts.map(z => `<button class="km" data-p="${z}">${base}${z}</button>`).join(''); msg(s.t === 'v' ? 'Un poinçon à choisir : quelle voyelle, quel signe ?' : 'Un poinçon à choisir : quel pied de consonne ?');
+      $$('.punch [data-p]').forEach(b => b.onclick = () => { if (busy) return; sfx('hit'); if (b.dataset.p === s.ch) next('Bien frappé !'); else { lost += .7; b.disabled = true; shake('.blade'); msg('Ce n\'est pas ce poinçon. Réécoute le mot dans ta tête.', 'ko'); } });
+    };
+    let t0 = performance.now(); const tick = t => { if (!live || !cv.isConnected) return; if (!busy) heat -= (t - t0) / dur; t0 = t; paint(); if (heat <= 0 && !busy) { busy = true; msg('Le métal est froid : remets-le au feu.', 'ko'); } requestAnimationFrame(tick); };
+    cv.onpointerdown = e => { if (busy) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), at = v => [(v.clientX - r.left) * 600 / r.width, (v.clientY - r.top) * 600 / r.height], s = [at(e)]; strokes.push(s); ink.push(s[0]); $('.blade .mod')?.remove(); cv.onpointermove = v => { const p = at(v), q = s[s.length - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 7); if (!n) return; for (let i = 1; i <= n; i++) ink.push([q[0] + (p[0] - q[0]) * i / n, q[1] + (p[1] - q[1]) * i / n]); s.push(p); }; cv.onpointerup = cv.onpointercancel = () => cv.onpointermove = null; };
+    $('[data-hot]').onclick = () => { lost += .7; heat = 1; busy = false; clear(); sfx('fire'); say(word[0]); msg('Le fer rougit. Tu réentends le mot, mais la qualité baisse.'); };
+    $('[data-era]').onclick = clear; $('[data-see]').onclick = () => { if (busy) return; lost++; clear(); $('.blade').insertAdjacentHTML('beforeend', `<span class="mod">${S[k].ch}</span>`); msg('Regarde bien : le modèle s\'efface dès que tu traces.'); };
+    $('[data-hit]').onclick = () => {
+      if (busy) return; if (ink.length < 12) return msg('Trace d\'abord la consonne sur le métal.'); const V = judgeLetter('memory', S[k].ch, ink.map(p => [p[0] * .12, p[1] * .12])); shake('.blade'); sfx('hit');
+      if (V.m < 1) { lost += .5; clear(); return msg((V.note || 'Le coup glisse : la lettre n\'est pas assez nette.') + ' Recommence.', 'ko'); } next(V.m === 3 ? 'Coup parfait !' : 'Bien frappé !');
+    };
+    window.__azkCraft = () => ({ id: 'forge', s: S[k], k }); eng(); step(); say(word[0]); requestAnimationFrame(t => { t0 = t; tick(t); });
+  });
+}
+
+/* ---------- Enchantement : la bonne rune, au bon endroit ---------- */
+function ench(c, o) {
+  const A = CR().runes, G = CR().rune, n = o.long ? 5 : 3, hard = !o.trial && hardOf(c), seen = c.craft?.rs || [];
+  const P = o.trial ? A.slice(0, 3) : shuffle(A.filter(x => x.band === o.band)).sort((a, b) => seen.includes(a.km) - seen.includes(b.km)).slice(0, n); let k = 0, err = 0, put = [], sel = null, busy = false, RU = [];
+  if (!o.trial && c.craft) c.craft.rs = [...seen, ...P.map(x => x.km)].slice(-8);
+  return new Promise(done => {
+    frame(X('ench'), o.title || 'Le cercle de runes', `<p class="crask"></p><div class="encring"><svg viewBox="0 0 340 340" fill="none" stroke="#b98cff" stroke-width="2"><circle cx="170" cy="170" r="162"/><circle cx="170" cy="170" r="140" stroke-dasharray="3 9"/><path d="M170 8 310 251 30 251zM170 332 30 89H310z" opacity=".28"/>${Array.from({ length: 12 }, (_, i) => `<text x="170" y="25" transform="rotate(${i * 30} 170 170)" font-family="Battambang" font-size="17" fill="#d9c4ff" stroke="none" text-anchor="middle">${'កខគឃងចឆជឈញដឋ'[i]}</text>`).join('')}</svg><div class="phr km"></div></div><p class="crmsg"><span>Choisis une rune, puis un cercle. Ou fais-la glisser.</span></p><div class="crtiles" data-ru></div>`, () => done(null));
+    const deal = () => { const need = P[k].add.map(a => a[0]), pool = [...new Set(A.filter(x => x.band <= Math.max(2, o.band)).flatMap(x => x.add.map(a => a[0])))].filter(x => !need.includes(x)); RU = shuffle([...need, ...shuffle(pool).slice(0, 6 - need.length)]); $('[data-ru]').innerHTML = RU.map(a => `<button class="crtile km" data-w="${a}">${a}${trl(c, a)}${hard ? '' : `<small>${esc(G[a])}</small>`}</button>`).join(''); $$('[data-ru] .crtile').forEach(t => drag(t, '[data-s]', el => { sel = sel === el.dataset.w ? null : el.dataset.w; say(el.dataset.w); draw(); }, (el, z) => set(el.dataset.w, +z.dataset.s))); };
+    const draw = () => { const t = P[k]; $('.crask').innerHTML = `<span>${t.from}<br>À changer en : ${t.to}</span>`; $('.phr').innerHTML = Array.from({ length: t.w.length + 1 }, (_, i) => { const p = put.find(x => x[1] === i); return (p ? `<em>${p[0]}</em>` : `<button data-s="${i}" class="${sel ? 'hot' : ''}" aria-label="Emplacement ${i + 1}"></button>`) + (t.w[i] ? `<span>${t.w[i]}</span>` : ''); }).join(''); $$('[data-s]').forEach(b => b.onclick = () => sel ? set(sel, +b.dataset.s) : msg('Choisis d\'abord une rune.')); $$('[data-ru] .crtile').forEach(x => x.classList.toggle('on', x.dataset.w === sel)); };
+    const set = async (w, i) => {
+      if (busy) return; const t = P[k], good = t.add.find(a => a[0] === w && a[1] === i && !put.some(p => p[0] === w)); sel = null;
+      if (!good) { err++; sfx('ko'); shake('.encring'); draw(); return msg(t.add.some(a => a[0] === w) ? 'Bonne rune, mauvaise place.' : 'Cette rune ne donne pas ce sens-là.', 'ko'); }
+      put.push(good); sfx('spell'); draw(); if (put.length < t.add.length) return msg('La phrase tremble : il manque encore une rune.', 'ok');
+      busy = true; $('.phr').textContent = t.km; sfx('ok'); say(t.km); msg(t.to, 'ok'); await wait(2400); if (!$('.encring')) return; busy = false; put = []; if (++k === P.length) return done({ q: qOf(err) }); deal(); draw(); msg('Une autre phrase entre dans le cercle.');
+    };
+    deal(); draw(); window.__azkCraft = () => ({ id: 'ench', add: P[k].add });
+  });
+}
+
+/* ---------- Couture : habiller le client ---------- */
+function cout(c, o) {
+  const C = CR().cols, Y = CR().say, F = { a: 'Chemise', k: 'Bas', m: 'Chapeau', s: 'Krama', v: 'Lunettes' };
+  const weather = o.band >= 3 ? pick(['pluie', 'soleil']) : null, slots = ['a', 'k', 'm', ...(o.band > 1 ? [pick(['s', 'v'])] : []), ...(o.long ? ['s', 'v'] : [])], uniq = [...new Set(slots)], ord = [];
+  // une consigne par vêtement : la bande la plus haute disponible, sinon une phrase simple
+  uniq.forEach(sl => { const one = x => (x.set && sl in x.set) || (weather && x.met && sl in x.met.pluie), hi = Y.filter(x => one(x) && x.band === o.band), lo = Y.filter(x => one(x) && x.band <= o.band); ord.push(pick(hi.length && Math.random() < .75 ? hi : lo)); });
+  const want = {}; ord.forEach(x => Object.assign(want, x.set || x.met[weather])); uniq.forEach(s => { if (!(s in want)) want[s] = s === 'v' ? 'non' : ''; });
+  const col0 = Object.keys(C), s = { a: pick(col0.filter(x => x !== want.a)), k: want.k === 'long' ? 'court' : 'long', m: pick(col0.filter(x => x !== want.m)), s: uniq.includes('s') && want.s === '' ? 'rouge' : '', v: uniq.includes('v') && want.v === 'non' ? 'oui' : 'non', t: 2 };
+  const twOk = Y.filter(x => x.tw && x.band <= o.band && Object.entries(x.tw).every(([a, v]) => a === 't' || (uniq.includes(a) && want[a] !== v)) && Object.entries(x.req || {}).every(([a, v]) => want[a] === v) && !(x.tw.t && !want.m)), tws = shuffle(twOk).slice(0, o.long ? 2 : 1);
+  const read = !o.trial && o.band > 1 && (c.craft?.n || 0) % 2 === 1; let phase = 0, err = 0, seen = read, T = null;
+  const man = () => { const hx = v => C[v]?.[1] || '#888', h = [.62, .82, 1.02, 1.3][s.t] || .82; return `<svg class="man" viewBox="0 0 150 300"><ellipse cx="75" cy="290" rx="46" ry="8" fill="#0007"/><path d="M54 262h16v18H48zM80 262h16l6 18H80z" fill="#5a3a22"/><path d="M52 172h20v92H52zM78 172h20v92H78z" fill="#d9a878"/><path d="${s.k === 'jupe' ? 'M48 160h54l12 92H36z' : s.k === 'long' ? 'M46 160h58l-2 100H79l-4-72-4 72H48z' : 'M46 160h58v52H78l-3-22-3 22H46z'}" fill="${s.k === 'jupe' ? '#7a3a5a' : '#2a2d38'}"/><path d="M26 96 44 84l8 14-6 62-18-2z M124 96 106 84l-8 14 6 62 18-2z" fill="#d9a878"/><path d="M50 78h50l28 26-14 26-10-8v48H46v-48l-10 8-14-26z" fill="${hx(s.a)}" stroke="#0004"/><path d="M62 78q13 16 26 0" fill="#d9a878"/><rect x="67" y="62" width="16" height="18" fill="#cc9a6a"/>${s.s ? `<path d="M52 74q23 20 46 0l4 10q-27 20-54 0z" fill="${hx(s.s)}" stroke="#0005"/><path d="M90 86l8 34h-14l-2-30z" fill="${hx(s.s)}" stroke="#0005"/>` : ''}<circle cx="75" cy="46" r="22" fill="#e3b487"/><path d="M66 48h1M83 48h1" stroke="#22150c" stroke-width="5" stroke-linecap="round"/>${s.v === 'oui' ? '<g fill="#1116" stroke="#111" stroke-width="2.4"><circle cx="66" cy="48" r="7"/><circle cx="84" cy="48" r="7"/><path d="M73 48h4"/></g>' : ''}<path d="M68 59q7 5 14 0" fill="none" stroke="#7a4326" stroke-width="2.4"/>${s.m ? `<g transform="translate(75 34) scale(${h})"><path d="M-34 2q34 14 68 0l-14-6Q18-28 0-30-18-28-20-4z" fill="${hx(s.m)}" stroke="#0005"/><path d="M-20-6q20 9 40 0" fill="none" stroke="#0006" stroke-width="4"/></g>` : '<path d="M53 44q2-24 22-24t22 24q-6-12-22-12t-22 12z" fill="#22150c"/>'}</svg>`; };
+  return new Promise(done => {
+    frame(X('cout'), o.title || 'L\'atelier', `<p class="crask"></p><div class="crsay"></div><div class="crshop"><div id="man"></div><div id="ctl"></div></div><p class="crmsg"></p><div class="crtiles">${hardOf(c) && !o.trial ? '' : '<button class="btn ghost" data-tx></button>'}<button class="btn" data-ok>Présenter</button></div>`, () => done(null));
+    const cur = () => phase ? [T] : ord, sw = (k, L) => `<fieldset><legend>${F[k] || 'Taille du chapeau'}</legend><div class="crcho">${L.map(([v, l, cc]) => `<button data-k="${k}" data-v="${v}" class="${String(s[k]) === String(v) ? 'on' : ''}" ${cc ? `style="background:${cc}" aria-label="${l}"` : ''}>${cc ? '' : l}</button>`).join('')}</div></fieldset>`, cols = none => [...(none ? [['', '✕']] : []), ...Object.entries(C).map(([a, b]) => [a, a, b[1]])];
+    let fr = false;
+    const draw = () => {
+      $('.crask').innerHTML = `<span>${phase ? 'Il a changé d\'avis.' : read ? 'Lis le mot du client, puis habille le mannequin.' : 'Écoute le client, puis habille le mannequin.'}${weather ? `<br>${weather === 'pluie' ? '🌧️ Dehors, il pleut.' : '☀️ Dehors, il fait chaud.'}` : ''}</span>`;
+      $('.crsay').classList.toggle('two', !seen && cur().length > 3);
+      $('.crsay').innerHTML = cur().map((t, i) => `<button data-o="${i}">${bare('speaker', '#221910', 20)}<span>${seen ? `<span class="km">${t.km}</span>${fr ? `<small>${esc(t.fr)}</small>` : ''}` : `Écouter${phase ? '' : ' ' + (i + 1)}`}</span></button>`).join('');
+      $('#man').innerHTML = man(); $('#ctl').innerHTML = sw('a', cols()) + sw('k', [['court', 'Court'], ['long', 'Long'], ['jupe', 'Jupe']]) + sw('m', cols(o.band > 1)) + (phase && T.tw.t ? sw('t', [[1, 'S'], [2, 'M'], [3, 'L']]) : '') + (uniq.includes('s') ? sw('s', cols(true)) : '') + (uniq.includes('v') ? sw('v', [['oui', 'Avec'], ['non', 'Sans']]) : '');
+      if ($('[data-tx]')) $('[data-tx]').textContent = seen ? (fr ? 'Cacher la traduction' : 'Traduire') : 'Lire le texte';
+      $$('.cro [data-o]').forEach(b => b.onclick = () => say(cur()[b.dataset.o].km)); $$('.cro [data-k]').forEach(b => b.onclick = () => { s[b.dataset.k] = b.dataset.k === 't' ? +b.dataset.v : b.dataset.v; sfx('tap'); draw(); });
+    };
+    if ($('[data-tx]')) $('[data-tx]').onclick = () => { if (!seen) { seen = true; err += .4; } else { if (!fr) err += .7; fr = !fr; } draw(); };
+    $('[data-ok]').onclick = async () => {
+      const goal = { ...want }; const bad = uniq.filter(k => s[k] !== goal[k]).map(k => F[k].toLowerCase()); const t0 = phase && T.tw.t ? T.t0 : null;
+      if (t0 && (T.tw.t === 'moins' ? s.t >= t0 : s.t <= t0)) bad.push('la taille du chapeau');
+      if (bad.length) { err++; sfx('ko'); return msg(`Le client fronce les sourcils : ${bad.join(', ')}.`, 'ko'); }
+      while (phase < tws.length && tws[phase].tw.t && !s.m) phase++;   // plus de chapeau, plus de taille
+      if (phase < tws.length) { T = tws[phase++]; Object.entries(T.tw).forEach(([a, v]) => { if (a !== 't') want[a] = v; }); if (T.tw.t) { s.t = T.tw.t === 'moins' ? 3 : 1; T = { ...T, t0: s.t }; } seen = read; fr = false; sfx('ok'); draw(); msg('Il se regarde dans le miroir… et reprend la parole.', 'ok'); await wait(600); if ($('.crshop') && !read) say(T.km); return; }
+      done({ q: qOf(err), line: pick(['Le client paie double et parle de toi au marché.', 'Il sort en marchant plus droit.', 'Il en commande une autre pour son cousin.']) });
+    };
+    draw(); msg(read ? 'Un mot griffonné, cette fois. Pas de voix avant de l\'avoir lu.' : 'Touche une bulle pour la réentendre.'); if (!read) setTimeout(() => $('.crshop') && !phase && say(...ord.map(x => x.km)), 500);
+    window.__azkCraft = () => ({ id: 'cout', want, uniq, t: phase && T?.tw.t, s });
+  });
+}
+
+/* ---------- Ingénierie : le manuel et le chrono ---------- */
+const NUM = ['', 'មួយ', 'ពីរ', 'បី', 'បួន', 'ប្រាំ', 'ប្រាំមួយ', 'ប្រាំពីរ', 'ប្រាំបី', 'ប្រាំបួន', 'ដប់', 'ដប់មួយ', 'ដប់ពីរ'];
+function inge(c, o) {
+  const K = { 'ក្រហម': ['rouge', '#e04436'], 'ខៀវ': ['bleu', '#3f7bea'], 'លឿង': ['jaune', '#f1cc3b'], 'បៃតង': ['vert', '#4bb35c'] }, cs = shuffle(Object.keys(K)), [w, x1, x2] = cs, R = n => Math.random() * n | 0, man = [];
+  const num = 2 + R(8), press = 2 + R(3), hour = 1 + R(12), half = R(2), serial = R(2) ? 6 + R(4) : 1 + R(4), lamp = pick(['ក្រហម', 'បៃតង']), other = lamp === 'ក្រហម' ? 'បៃតង' : 'ក្រហម', L = k => k === 'ក្រហម' ? 'rouge' : 'verte', hard = !o.trial && hardOf(c);
+  const rule = o.band < 3 ? 'lamp' : pick(['serial', 'neg']);
+  if (rule === 'lamp') man.push(...shuffle([[`បើភ្លើង${lamp} កុំកាត់ខ្សែ${x1} កាត់ខ្សែ${w}។`, `Si la lumière est ${L(lamp)}, ne coupe pas le fil ${K[x1][0]}, coupe le fil ${K[w][0]}.`], [`បើភ្លើង${other} កាត់ខ្សែ${x2}។`, `Si la lumière est ${L(other)}, coupe le fil ${K[x2][0]}.`]]));
+  else if (rule === 'serial') man.push(...shuffle([[`បើលេខម៉ាស៊ីនធំជាងប្រាំ កាត់ខ្សែ${serial > 5 ? w : x1}។`, `Si le numéro de la machine est plus grand que cinq, coupe le fil ${K[serial > 5 ? w : x1][0]}.`], [`បើលេខម៉ាស៊ីនតូចជាងប្រាំ កាត់ខ្សែ${serial > 5 ? x1 : w}។`, `Si le numéro de la machine est plus petit que cinq, coupe le fil ${K[serial > 5 ? x1 : w][0]}.`]]));
+  else man.push(...shuffle([[`បើភ្លើងមិនមែនពណ៌${other}ទេ កាត់ខ្សែ${w}។`, `Si la lumière n'est pas ${L(other)}, coupe le fil ${K[w][0]}.`], [`បើភ្លើងពណ៌${other} កាត់ខ្សែ${x1}។`, `Si la lumière est ${L(other)}, coupe le fil ${K[x1][0]}.`]]));
+  man.push([`បង្វិលទៅលេខ${NUM[num]}។`, `Tourne jusqu'au numéro ${num}.`], [`ចុចប៊ូតុង${NUM[press]}ដង។`, `Appuie ${press} fois sur le bouton.`]);
+  if (o.band > 1) man.push([`ដាក់នាឡិកាម៉ោង${NUM[hour]}${half ? 'កន្លះ' : ''}។`, `Mets l'horloge à ${hour} h${half ? ' 30' : ''}.`]);
+  const first = o.band > 2 ? pick(['p', 'd']) : null; if (first) man.unshift([first === 'p' ? 'មុនកាត់ខ្សែ ត្រូវចុចប៊ូតុងសិន។' : 'មុនកាត់ខ្សែ ត្រូវបង្វិលលេខសិន។', first === 'p' ? 'Avant de couper le fil, il faut d\'abord appuyer sur le bouton.' : 'Avant de couper le fil, il faut d\'abord régler le numéro.']);
+  const total = o.trial ? 75 : [0, 70, 80, 90, 85][o.band] - (o.long ? 15 : 0); let t = total, err = 0, tr = false, dial = 1, clk = [12, 0], n = 0, S = {}, over = false, pt; const goals = ['w', 'p', 'd', ...(o.band > 1 ? ['h'] : [])];
+  return new Promise(done => {
+    frame(X('inge'), o.title || 'La machine', `<div class="crtime"><i></i></div><div class="bomb"><div class="w">${shuffle(cs).map(k => `<button class="wire" style="--w:${K[k][1]}" data-c="${k}" aria-label="Fil ${K[k][0]}"></button>`).join('')}</div><div><span class="row" style="gap:14px"><span class="lamp" style="--w:${K[lamp][1]}"></span>${o.band > 2 ? `<span class="serial">N° ${serial}</span>` : ''}</span><button class="push" data-push>0</button></div><div id="dl"><span>Numéro</span><span class="dial"><button data-d="-1" aria-label="Moins">−</button><b>1</b><button data-d="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-lock>Valider</button></div>${o.band > 1 ? '<div id="ck" class="w2"><span class="dial"><button data-h="-1" aria-label="Moins">−</button><b class="cl">12:00</b><button data-h="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-hour>Régler l\'horloge</button></div>' : ''}</div><div class="manual"></div><p class="crmsg"><span>Lis le manuel, regarde la machine, et agis.</span></p>${hard ? '' : '<div class="crtiles"><button class="btn ghost" data-tr>Traduire le manuel</button></div>'}`, () => { clearInterval(id); done(null); });
+    const draw = () => $('.manual').innerHTML = man.map(([a, b]) => `<p class="km">${a}${tr ? `<small>${b}</small>` : trl(c, a)}</p>`).join(''); draw();
+    const id = setInterval(() => { if (document.hidden) return; t -= .1; const b = $('.crtime i'); if (!b) return clearInterval(id); b.style.transform = `scaleX(${Math.max(0, t / total)})`; if (t <= 0 && !over) { over = true; clearInterval(id); sfx('bash'); done({ boom: true, q: 0, line: 'Plus de sourcils, mais trois vis roussies dans ta poche. Elles serviront.' }); } }, 100); stop = () => clearInterval(id);
+    const miss = m => { err++; t -= 12; sfx('ko'); shake('.bomb'); msg(m + ' Le chrono saute de 12 secondes.', 'ko'); };
+    const ok = (k, el, m) => { S[k] = 1; el.classList.add('done'); sfx('ok'); msg(m, 'ok'); if (goals.every(g => S[g]) && !over) { over = true; clearInterval(id); setTimeout(() => $('.bomb') && done({ q: qOf(err), line: 'La machine ronronne. Tes mains aussi, un peu.' }), 900); } };
+    $$('.wire').forEach(b => b.onclick = () => { if (S.w || over) return; if (first && !S[first]) return miss('Pas encore ! Relis la première ligne.'); if (b.dataset.c === w) { b.classList.add('cut'); ok('w', $('.bomb .w'), 'Clac. Le bon fil !'); } else miss('Mauvais fil !'); });
+    $('[data-push]').onclick = e => { if (S.p || over) return; const b = e.currentTarget; b.textContent = ++n; sfx('tap'); clearTimeout(pt); pt = setTimeout(() => { if (over || !b.isConnected) return; if (n === press) ok('p', b, 'Le bouton s\'enclenche.'); else { n = 0; b.textContent = 0; miss('Mauvais nombre d\'appuis.'); } }, 1300); };
+    $$('[data-d]').forEach(b => b.onclick = () => { if (S.d) return; dial = (dial + +b.dataset.d + 10) % 10; $('#dl .dial b').textContent = dial; sfx('tap'); });
+    $('[data-lock]').onclick = () => { if (S.d || over) return; dial === num ? ok('d', $('#dl'), 'Le cadran se verrouille.') : miss('Mauvais numéro.'); };
+    $$('[data-h]').forEach(b => b.onclick = () => { if (S.h) return; let m2 = (clk[0] % 12) * 2 + clk[1] + +b.dataset.h; m2 = (m2 + 24) % 24; clk = [Math.floor(m2 / 2) || 12, m2 % 2]; $('.cl').textContent = `${clk[0]}:${clk[1] ? '30' : '00'}`; sfx('tap'); });
+    if ($('[data-hour]')) $('[data-hour]').onclick = () => { if (S.h || over) return; clk[0] === hour && clk[1] === half ? ok('h', $('#ck'), 'L\'horloge repart.') : miss('Mauvaise heure.'); };
+    if ($('[data-tr]')) $('[data-tr]').onclick = () => { if (!tr) err += .7; tr = !tr; draw(); };
+    window.__azkCraft = () => ({ id: 'inge', w, num, press, hour, half, first });
+  });
+}

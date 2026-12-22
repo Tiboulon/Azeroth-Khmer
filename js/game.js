@@ -8,15 +8,15 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
-    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []),
+    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { path, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { path, crafts, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
@@ -203,7 +203,52 @@ export function money(cp) {
 /* ---------- Équipement et statistiques ---------- */
 // butin héroïque (« h:objet ») : le même objet, épique et plus fort d'un cinquième
 const heroIt = {};
+// ---- Métier principal (js/craft.js) : paliers, effets, objets fabriqués
+export const craftCap = c => c.a2?.mode ? 300 : 150, craftTier = c => Math.floor((c.craft?.sk || 0) / 75);
+// total de points d'un objet de donjon de ce niveau (mesuré sur les tables de butin)
+export const budgetOf = lv => Math.round(lv <= 32 ? 3 + lv * .35 : 14 + (lv - 32) * .79);
+const splitPts = (n, v) => { const [a, b, s] = { m: [.75, .25, 0], s: [.25, .75, 0], p: [.4, .3, .3] }[v] || [.5, .5, 0], o = { main: Math.round(n * a), sta: Math.round(n * b) }; if (s) o.spi = Math.round(n * s); return o; };
+const NOUN = { mage: 'Bâton', priest: 'Bâton', warlock: 'Bâton', rogue: 'Dague', shaman: 'Masse' };
+const itemSum = it => Object.values(it?.stats || {}).reduce((a, v) => a + v, 0);
+function craftedItem(k) {
+  if (k.startsWith('cr:')) {
+    const [, id, rid, lv, q, v] = k.split(':'), r = D.crafts?.crafts[id]?.rec.find(x => x.id === rid); if (!r) return undefined;
+    return heroIt[k] = heroIt[k] || { name: r.name, slot: r.slot, q: 2 + +q, craft: 1, stats: splitPts(budgetOf(+lv) * [.85, 1, 1.12][+q], v) };
+  }
+  const c = me(), w = c?.craft?.weap, sh = c?.craft?.shirt, L = c ? levelOf(c.xp).level : 1;
+  if (k === 'cw') {
+    if (!w) return undefined; const n = w.words.length, fz = w.fuse && w.fuse !== 'cw' ? itemSum(item(w.fuse)) : 0, T = n >= 4 ? Math.max(59, fz) : budgetOf(L) * [1.05, 1.05, 1.13, 1.2][n] * [.94, 1, 1.05][w.q], st = splitPts(T, w.v);
+    if (w.spec === 'armor') st.sta += Math.round(T * .15);
+    return { name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st };
+  }
+  if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.6, .7, .85, 1, 1.15][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
+  if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
+}
+// Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
+export function craftFx(c) {
+  const k = c.craft, m = k && D.crafts?.crafts[k.id]; if (!m) return [];
+  const o = [], rec = id => m.rec.find(r => r.id === id), sc = (fx, f) => Object.fromEntries(Object.entries(fx).map(([a, v]) => [a, a === 'time' ? Math.max(1, Math.round(v * f)) : v * f])), Q = [.8, 1, 1.2], t = craftTier(c), b = c.bag || {};
+  if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(sc(rec(k.tmp.id).fx, Q[k.tmp.q] * (k.id === 'alch' && t >= 2 ? 1.25 : 1)));
+  if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (b.c_antid > 0) o.push({ c_antid: 1 }); if (k.legend) o.push({ phoenix: 1 }); }
+  if (k.id === 'forge') { o.push({ sparks: 1 }); if (k.weap?.spec === 'weapon' && c.eq?.arme === 'cw') o.push({ crit: .03 }); }
+  if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(sc(rec(r.id).fx, Q[r.q]))); if (t >= 3) o.push({ recruitStats: 5 }); if (k.legend) o.push({ crusader: 1 }); }
+  if (k.id === 'cout') { if (t >= 3) o.push({ recruitHp: .06, recruitStats: 3 }); if (k.legend) o.push({ sellK: .5 }); }
+  if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); ['c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 })); if (k.school) o.push({ school: k.school }); }
+  return o;
+}
+// Une séance de moins pour l'élixir ou l'huile ; à 225 d'Alchimie, un élixir bu à l'entrée tient tout le donjon
+export function consumeCraft(c, did) {
+  const t = c.craft?.tmp; if (!t) return; if (t.left <= 0) { delete c.craft.tmp; return; }
+  if (did && c.craft.id === 'alch' && craftTier(c) >= 3) { if (t.did === did) return; t.did = did; }
+  t.left--;
+}
+// Matériaux du métier : gagnés en apprenant, plus rares avec le contenu A2
+export function craftMats(c, n, a2) {
+  if (!c.craft || n <= 0) return ''; const key = a2 && c.craft.sk >= 120 ? 'cr2' : 'cr1', m = D.crafts?.crafts[c.craft.id]; if (!m) return '';
+  c.bag[key] = (c.bag[key] || 0) + n; return `<p class="small">${m.nm} : ${n} × ${m.mat[key === 'cr2' ? 1 : 0][0]}.</p>`;
+}
 export function item(k) {
+  if (typeof k === 'string' && (k.startsWith('cr:') || k === 'cw' || k === 'cs' || k === 'cc')) return craftedItem(k);
   if (typeof k !== 'string' || !k.startsWith('h:')) return D.items[k];
   const b = D.items[k.slice(2)]; if (!b) return undefined;
   return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.max(4, b.q), stats: Object.fromEntries(Object.entries(b.stats || {}).map(([s, v]) => [s, Math.round(v * 1.2) + 4])) };
@@ -447,6 +492,7 @@ export function titleOptions(c) {
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
+  if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
   (c.prof?.titles || []).forEach(x => o.push(x));   // métiers : journal de pêche, livre de cuisine, concours
   if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { if ((c.prof?.[k]?.sk || 0) >= 150) o.push(x.title); });   // trois donjons traversés sans mourir
   return o;
@@ -483,7 +529,7 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
 export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .25 : .2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
+export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c));                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
 // Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
@@ -735,6 +781,7 @@ export function talentFx(c) {
   talentsOf(c).forEach(t => add(t.fx));
   setBonuses(c).forEach(([b]) => b.fx && add(b.fx));   // sets de raid
   herFx(c).forEach(add);                                // arbre d'Héritage
+  craftFx(c).forEach(add);                              // métier principal
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;
 }
@@ -749,9 +796,9 @@ export function abilityOf(c) {
 }
 
 // Vente au marchand : un quart de la valeur de l'objet (niveau et rareté), +50 % avec Receleur
-export const sellPrice = (c, k) => { const it = item(k); if (!it) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + (talentFx(c).sellK || 0)))); };
+export const sellPrice = (c, k) => { const it = item(k); if (!it || ['cw', 'cs', 'cc'].includes(k)) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + (talentFx(c).sellK || 0)))); };
 export const itemWorn = (c, k) => Object.values(c.eq).includes(k) || (c.recruits || []).some(r => Object.values(r.eq || {}).includes(k));
-export function sellItem(c, k) { if (itemWorn(c, k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
+export function sellItem(c, k) { if (itemWorn(c, k) || ['cw', 'cs', 'cc'].includes(k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
 
 // Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
 export const combatTalentPts = c => talentsOf(c).filter(t => !t.oc).length;
@@ -787,7 +834,8 @@ export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a
 export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
-  if (!profOpen(c)) return { got: {}, recipe: null };
+  const craft = craftMats(c, { quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0, !isA1(u));   // matériaux du métier principal
+  if (!profOpen(c)) return { got: {}, recipe: null, craft };
   const cookOn = featOpen(c, 'cook');   // pas d'ingrédients tant que la Cuisine n'est pas ouverte
   const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { if (!cookOn && !['linen', 'wool'].includes(k)) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
   const cloth = () => idx >= 8 ? 'wool' : idx >= 5 && Math.random() < .5 ? 'wool' : 'linen';
@@ -801,9 +849,9 @@ export function profLoot(c, kind, u) {
     const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
     if (cookOn && hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
   }
-  return { got, recipe };
+  return { got, recipe, craft };
 }
 export const profLootText = L => {
   const parts = Object.entries(L.got).map(([k, n]) => `${n > 1 ? n + ' × ' : ''}${D.prof.mats[k]?.name || k}`);
-  return (parts.length ? `<p class="small">🧺 Métiers : ${parts.join(', ')}.</p>` : '') + (L.recipe ? `<p class="small" style="color:#ffb03a">📜 Recette trouvée : <b>${L.recipe.name}</b> (Cuisine) !</p>` : '');
+  return (L.craft || '') + (parts.length ? `<p class="small">🧺 Métiers : ${parts.join(', ')}.</p>` : '') + (L.recipe ? `<p class="small" style="color:#ffb03a">📜 Recette trouvée : <b>${L.recipe.name}</b> (Cuisine) !</p>` : '');
 };

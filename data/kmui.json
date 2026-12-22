@@ -255,7 +255,81 @@
   "Pêche en mer": "នេសាទសមុទ្រ",
   "Magnifique !": "ស្អាតណាស់!",
   "Compris": "យល់ហើយ",
-  "À construire": "ត្រូវសាងសង់"
+  "À construire": "ត្រូវសាងសង់",
+  "Alchimiste": "អ្នកធ្វើថ្នាំ",
+  "Forgeron": "ជាងដែក",
+  "Enchanteur": "អ្នកដាក់មន្ត",
+  "Tailleur": "ជាងកាត់ដេរ",
+  "Ingénieur": "វិស្វករ",
+  "← Métiers": "← មុខរបរ",
+  "Recettes": "រូបមន្ត",
+  "Grimoire": "សៀវភៅ",
+  "Mon arme": "អាវុធខ្ញុំ",
+  "Mes runes": "មន្តខ្ញុំ",
+  "Ma tenue": "សម្លៀកបំពាក់ខ្ញុំ",
+  "Gadgets": "ឧបករណ៍",
+  "Ma voie": "ផ្លូវរបស់ខ្ញុំ",
+  "Mes recettes": "រូបមន្តរបស់ខ្ញុំ",
+  "Commande du jour": "ការកុម្ម៉ង់ថ្ងៃនេះ",
+  "Commandes du jour": "ការកុម្ម៉ង់ថ្ងៃនេះ",
+  "+4 points et une prime": "+៤ ពិន្ទុ និងលុយរង្វាន់",
+  "Commande": "កុម្ម៉ង់",
+  "Commande du jour livrée. À demain !": "ការកុម្ម៉ង់ថ្ងៃនេះរួចហើយ។ ជួបគ្នាស្អែក!",
+  "Chef-d'œuvre de la semaine": "ស្នាដៃប្រចាំសប្ដាហ៍",
+  "Chef-d'œuvre": "ស្នាដៃ",
+  "Réussi. Le prochain arrive lundi.": "រួចហើយ។ ថ្ងៃច័ន្ទ មានថ្មីទៀត។",
+  "Plus long, plus dur, sans matériaux. +10 points et de quoi remplir ta réserve.": "វែងជាង ពិបាកជាង មិនប្រើសម្ភារៈទេ។ +១០ ពិន្ទុ។",
+  "Au travail !": "ធ្វើការ!",
+  "Retour à l'atelier": "ត្រឡប់ទៅរោងជាង",
+  "En refaire": "ធ្វើម្ដងទៀត",
+  "Il te faut des matériaux": "ត្រូវការសម្ភារៈ",
+  "nouvelle": "ថ្មី",
+  "Verse deux mots, dans l'ordre. Touche-les ou fais-les glisser.": "ចាក់ពាក្យពីរ តាមលំដាប់។ ចុច ឬអូសវា។",
+  "Le mot principal vient d'abord.": "ពាក្យសំខាន់នៅមុខ។",
+  "Écoute, puis écris le mot de mémoire.": "ស្ដាប់ រួចសរសេរពាក្យ <b>ដោយមិនមើល</b>។",
+  "Trace la première consonne, puis frappe.": "សរសេរព្យញ្ជនៈទីមួយ រួចវាយ។",
+  "La suite se trace : une consonne.": "សរសេរព្យញ្ជនៈបន្ទាប់។",
+  "Un poinçon à choisir : quelle voyelle, quel signe ?": "ជ្រើសរើស៖ ស្រៈអ្វី? សញ្ញាអ្វី?",
+  "Un poinçon à choisir : quel pied de consonne ?": "ជ្រើសរើស៖ ជើងអ្វី?",
+  "Au feu": "ដាក់ក្នុងភ្លើង",
+  "Frapper": "វាយ",
+  "Voir le modèle": "មើលគំរូ",
+  "Bien frappé !": "វាយត្រូវហើយ!",
+  "Coup parfait !": "ល្អឥតខ្ចោះ!",
+  "Le métal est froid : remets-le au feu.": "ដែកត្រជាក់ហើយ៖ ដាក់ក្នុងភ្លើងវិញ។",
+  "Trace d'abord la consonne sur le métal.": "សរសេរព្យញ្ជនៈលើដែកសិន។",
+  "Ce n'est pas ce poinçon. Réécoute le mot dans ta tête.": "មិនមែនទេ។ គិតម្ដងទៀត។",
+  "Choisis une rune, puis un cercle. Ou fais-la glisser.": "ជ្រើសរើសពាក្យមួយ រួចរង្វង់មួយ។ ឬអូសវា។",
+  "Écoute le client, puis habille le mannequin.": "ស្ដាប់អតិថិជន រួចដាក់សម្លៀកបំពាក់ឲ្យរូប។",
+  "Lis le mot du client, puis habille le mannequin.": "អានសំបុត្រអតិថិជន រួចដាក់សម្លៀកបំពាក់ឲ្យរូប។",
+  "Il a changé d'avis.": "គាត់ប្ដូរចិត្តហើយ។",
+  "Dehors, il pleut.": "ខាងក្រៅភ្លៀង។",
+  "Dehors, il fait chaud.": "ខាងក្រៅក្ដៅ។",
+  "Touche une bulle pour la réentendre.": "ចុចដើម្បីស្ដាប់ម្ដងទៀត។",
+  "Présenter": "បង្ហាញ",
+  "Lire le texte": "អានអត្ថបទ",
+  "Chemise": "អាវ",
+  "Bas": "ខោ សំពត់",
+  "Chapeau": "មួក",
+  "Lunettes": "វ៉ែនតា",
+  "Krama": "ក្រមា",
+  "Taille du chapeau": "ទំហំមួក",
+  "Court": "ខ្លី",
+  "Long": "វែង",
+  "Jupe": "សំពត់",
+  "Avec": "មាន",
+  "Sans": "គ្មាន",
+  "Écouter": "ស្ដាប់",
+  "Lis le manuel, regarde la machine, et agis.": "អានសៀវភៅ មើលម៉ាស៊ីន រួចធ្វើ។",
+  "Numéro": "លេខ",
+  "Régler l'horloge": "កំណត់ម៉ោង",
+  "La Foire de Sombrelune": "ពិពណ៌ Sombrelune",
+  "L'Atelier": "រោងជាង",
+  "Ton chemin": "ផ្លូវរបស់អ្នក",
+  "Nouveau": "ថ្មី",
+  "Commun": "ធម្មតា",
+  "Rare": "កម្រ",
+  "Épique": "អស្ចារ្យ"
  },
  "rx": [
   [
@@ -669,6 +743,34 @@
   [
    "^(.+) arrive en courant, le souffle court, avec un mot de passe à comprendre :$",
    "$1 រត់មកយ៉ាងលឿន ហើយប្រាប់ពាក្យសម្ងាត់មួយ៖"
+  ],
+  [
+   "^Commande (\\d+) sur (\\d+) :$",
+   "ការកុម្ម៉ង់ទី #1 ក្នុង #2៖"
+  ],
+  [
+   "^Écouter (\\d+)$",
+   "ស្ដាប់ #1"
+  ],
+  [
+   "^Commande du jour : (.+)$",
+   "ការកុម្ម៉ង់ថ្ងៃនេះ៖ $1"
+  ],
+  [
+   "^(Apprenti|Compagnon|Expert|Artisan|Maître) · (\\d+) / (\\d+)$",
+   "#2 / #3"
+  ],
+  [
+   "^Métier principal · (\\d+) / (\\d+)$",
+   "មុខរបរសំខាន់ · #1 / #2"
+  ],
+  [
+   "^Prochaine recette à (\\d+) : (.+)\\.$",
+   "រូបមន្តបន្ទាប់នៅ #1៖ $2។"
+  ],
+  [
+   "^Prochaine nouveauté · niveau (\\d+)$",
+   "រឿងថ្មីបន្ទាប់ · កម្រិត #1"
   ]
  ]
 }

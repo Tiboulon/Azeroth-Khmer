@@ -562,15 +562,15 @@
   },
   {
    "id": "forge",
-   "lvl": 20,
+   "lvl": 25,
    "name": {
-    "A": "Forge",
-    "H": "Forge"
+    "A": "Atelier",
+    "H": "Atelier"
    },
    "icon": "anvil",
-   "feature": "soon",
+   "feature": "craft",
    "req": "hall",
-   "desc": "Indisponible pour le moment : les métiers de Forge et de Minage.",
+   "desc": "L'atelier de ton métier principal, avec une réserve de matériaux.",
    "levels": [
     {
      "cost": {
@@ -610,58 +610,11 @@
      }
     }
    ],
-   "closed": true
-  },
-  {
-   "id": "garden",
-   "lvl": 20,
-   "name": {
-    "A": "Jardin d'herbes",
-    "H": "Carré d'herbes"
-   },
-   "icon": "garden",
-   "feature": "soon",
-   "req": "hall",
-   "desc": "Indisponible pour le moment : les métiers d'Herboristerie et d'Alchimie.",
-   "levels": [
-    {
-     "cost": {
-      "wood": 6,
-      "copper": 1000
-     },
-     "look": {
-      "A": "Quelques plants de feuillargent.",
-      "H": "Un carré de terre et des pousses de pacifique."
-     }
-    },
-    {
-     "cost": {
-      "wood": 14,
-      "stone": 4,
-      "iron": 4,
-      "scroll": 3,
-      "copper": 3000
-     },
-     "look": {
-      "A": "Une serre et un alambic.",
-      "H": "Des jarres à poison et un chaudron."
-     }
-    },
-    {
-     "cost": {
-      "wood": 22,
-      "stone": 8,
-      "iron": 10,
-      "scroll": 6,
-      "copper": 10000
-     },
-     "look": {
-      "A": "Un jardin où poussent des herbes de tout Azeroth.",
-      "H": "Le jardin d'un herboriste tauren."
-     }
-    }
-   ],
-   "closed": true
+   "perks": [
+    "Deux matériaux de ton métier chaque jour.",
+    "+10 % de chances de fabriquer en double.",
+    "Une deuxième commande du jour, et trois matériaux au lieu de deux."
+   ]
   },
   {
    "id": "statue",

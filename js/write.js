@@ -121,7 +121,7 @@ function twinMargin(r, T, Wn) {
 const bigKm = t => `<b class="wp-km">${esc(t)}</b>`;
 
 // Note d'une lettre : repasser (forme seule), recopier (une autre lettre nette plafonne), de mémoire (jumelles comprises)
-function judgeLetter(mode, target, raw) {
+export function judgeLetter(mode, target, raw) {
   const norm = mode !== 'trace';
   let note = '', dbg = '';
   if (mode !== 'trace' && POOL.includes(target)) {

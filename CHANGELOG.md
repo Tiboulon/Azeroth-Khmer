@@ -3,6 +3,20 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.93.0 — La Foire de Sombrelune : cinq métiers, un seul choix
+*22 décembre 2026*
+
+- Au niveau 23, la Foire de Sombrelune s'installe dans l'onglet Métiers. Tu essaies les cinq métiers autant de fois que tu veux, puis tu prêtes serment à un seul, pour toute la partie. Tout est annoncé avant : ce que tu feras, ce que tu gagneras, à quels paliers.
+- Alchimiste : marie deux mots pour former un mot composé. Potions, élixirs, antidote, un grimoire de 65 mélanges, et à 300 la Pierre philosophale, qui te relève une fois par donjon.
+- Forgeron : entends un mot, écris-le de mémoire sur le métal rouge. Une arme à ton nom, gravée de mots khmers que tu choisis, des pièces à reforger, et la Fonte : elle absorbe la puissance d'une arme de raid.
+- Enchanteur : pose la bonne rune au bon endroit pour changer le sens d'une phrase. Des runes sur ton équipement, une lueur à ta couleur, le désenchantement des objets inutiles.
+- Tailleur : écoute ou lis le client, puis habille le mannequin. Un emplacement de plus, la chemise, avec tes couleurs et ton motif, une garde-robe et 15 % de pièces en plus.
+- Ingénieur : lis le manuel en khmer avant la fin du chrono. Grenade, leurre, mouton explosif, un dragonnet qui te suit, et un téléporteur pas très fiable.
+- Une commande par jour, un chef-d'œuvre par semaine à partir de 75. Les matériaux se gagnent en apprenant : quêtes, révisions, élites et boss.
+- Bastion, niveau 25 : l'Atelier, avec une livraison de matériaux chaque jour. Il remplace la Forge et le Jardin, qui étaient fermés.
+- Combat : quand tu as plusieurs pouvoirs, ils passent sur leur propre ligne.
+- Combat : un coup arrêté par une protection n'affiche plus de dégâts.
+
 ## 0.92.0 — Ton chemin : une nouveauté à la fois
 *22 décembre 2026*
 

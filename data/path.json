@@ -221,6 +221,43 @@
   "gift": "1 jeton offert"
  },
  {
+  "id": "craft",
+  "lvl": 23,
+  "fresh": true,
+  "old": 23,
+  "name": "La Foire de Sombrelune",
+  "icon": "j_tent",
+  "color": "#ffb35a",
+  "art": {
+   "A": "Forêt d'Elwynn",
+   "H": "Mulgore"
+  },
+  "what": "Cinq maîtres artisans ont planté leur stand. Essaie leur métier, puis choisis le tien. Tu n'en auras qu'un.",
+  "gain": [
+   "Cinq ateliers à essayer, autant de fois que tu veux",
+   "Un métier principal, avec ses objets, ses pouvoirs et ses titres"
+  ],
+  "where": "onglet Métiers",
+  "try": "Entrer dans la foire",
+  "km": "ពិពណ៌ Sombrelune"
+ },
+ {
+  "id": "b_forge",
+  "lvl": 25,
+  "old": 99,
+  "fresh": true,
+  "name": "L'Atelier",
+  "icon": "anvil",
+  "color": "#c9d1d9",
+  "art": "Dun Morogh",
+  "what": "Un bâtiment à construire, pour ton métier principal.",
+  "gain": [
+   "Deux matériaux de ton métier chaque jour"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier"
+ },
+ {
   "id": "a2",
   "lvl": 38,
   "name": "La partie A2",
