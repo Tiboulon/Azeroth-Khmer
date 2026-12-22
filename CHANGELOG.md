@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.82.2 — Dictée plus lisible
+*22 décembre 2026*
+
+- Dictée et écoute : un espace sépare maintenant le bouton « Plus lentement » du champ de réponse ou de la question.
+
 ## 0.82.1 — Avertissement caché en cuisine, rot de feu
 *22 décembre 2026*
 

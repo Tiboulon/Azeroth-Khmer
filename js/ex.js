@@ -196,7 +196,7 @@ const renderers = {
   c(el, it, ctx, api, head) {
     let top = '';
     if (it.t === 'l') {
-      top = `${docTitle(it)}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
+      top = `${docTitle(it)}${playBtn(it.say, it.v, true)}<div class="center slowrow"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx)}<p class="prompt">${esc(it.q || '')}</p>`;
     } else if (it.t === 'cv') {
       // compréhension orale : une conversation entière, lue d'un bloc ; le texte reste caché (sauf sans audio)
       const missing = it.lines.some(l => !hasAudio(l.km));
@@ -305,7 +305,7 @@ const renderers = {
 
   // Dictée
   d(el, it, ctx, api, head) {
-    el.innerHTML = `<div class="ex">${head}${playBtn(it.say, it.v, true)}<div class="center"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx).replace(/<span class="km">.*<\/span>/, '<i>(texte masqué : dictée impossible sans audio, réponse affichée après)</i>')}<input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn block" data-check disabled style="margin-top:10px">Vérifier</button></div>`;
+    el.innerHTML = `<div class="ex">${head}${playBtn(it.say, it.v, true)}<div class="center slowrow"><button class="btn ghost small" data-say="${esc(it.say)}" data-slow="1" data-voice="${it.v || 'f'}">🐢 Plus lentement</button></div>${noAudioNote(it.say, ctx).replace(/<span class="km">.*<\/span>/, '<i>(texte masqué : dictée impossible sans audio, réponse affichée après)</i>')}<input class="inp" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn block" data-check disabled style="margin-top:10px">Vérifier</button></div>`;
     wireSay(el);
     setTimeout(() => speak(it.say, { voice: it.v || 'f' }), 250);
     const inp = $('.inp', el), chk = $('[data-check]', el);

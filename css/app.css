@@ -929,3 +929,5 @@ em.neu{font-style:normal;font-size:.74rem;font-weight:700;color:#ff9a4a}.small.n
 .mtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.mt{appearance:none;min-width:56px;min-height:54px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:#2a2118;color:var(--text);font-size:1.5rem;cursor:pointer;touch-action:manipulation}.wtiles .mt{font-size:1.15rem}.mt:disabled{opacity:.2}.mt.tip{border-color:#ffd24a;box-shadow:0 0 0 2px #ffd24a55}
 .wfr{text-align:center;font-weight:700;margin:10px 0 4px}.gst.glost .grillz,.gst.glost .mortz{filter:brightness(.5) grayscale(.5)}.gst.gwin .grillz,.gst.gwin .mortz{box-shadow:0 0 0 2px #ffd24a88}
 .bowl.pound{animation:pound .26s}@keyframes pound{40%{transform:translateY(8px) scale(1.04,.94)}}
+/* « Plus lentement » : de l'air avant le champ de dictée ou la question */
+.slowrow{margin:12px 0 18px}
