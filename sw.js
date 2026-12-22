@@ -1,6 +1,7 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
-const VERSION = 'azk-0.85.0';
+// On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
+const VERSION = 'azk-0.85.1';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/kmui.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js', 'js/prof.js', 'js/write.js', 'js/portraits.js', 'js/bgart.js',
@@ -12,7 +13,7 @@ const SHELL = [
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/bg-n.webp', 'img/bg-a.webp', 'img/bg-h.webp'
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'azk-audio').map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('azk-') && k !== VERSION && k !== 'azk-audio').map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;

@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.85.1 — Bonne entente avec le Jardin
+*22 décembre 2026*
+
+- Hors ligne : sur un téléphone qui a aussi le Jardin, une mise à jour d'Azeroth Khmer n'efface plus le mode hors ligne du Jardin. Le Jardin, de son côté (v23), n'efface plus tes voix téléchargées.
+
 ## 0.85.0 — Une vraie carte, et tout le reste au nouveau style
 *22 décembre 2026*
 
