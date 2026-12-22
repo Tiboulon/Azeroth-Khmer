@@ -42,7 +42,7 @@ def clean(s):
 _K = "[\u1780-\u17ff]"
 _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])")
 # ក « gorge, cou » après ឈឺ : la voix le lisait comme la consonne finale de ឈឺ (« chhek ») ; ករ se dit pareil que le mot ក.
-_NECK = re.compile(r"(?<=ឈឺ)ក(?!" + _K + r")")
+_NECK = re.compile(r"(?<=ឈឺ)ក(?![\u1780-\u17d3])")  # ។ peut suivre
 WORD_SAY = {"ស": "សរ"}  # mêmes valeurs que WORD_SAY dans js/core.js (mots isolés du lexique)
 
 
