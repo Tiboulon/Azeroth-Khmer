@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.87.1 — Les dernières régions dans l'ordre de WoW
+*22 décembre 2026*
+
+- Partie A2 : A2-10 se passe dans les Maleterres de l'Ouest (Scholomance), A2-11 dans les Maleterres de l'Est (Stratholme), plus haut niveau, et A2-12 à Silithus.
+- A1-8, côté Alliance : le récit parle maintenant des trains à vapeur de la Piste des Mirages.
+
 ## 0.87.0 — Des donjons vivants
 *22 décembre 2026*
 

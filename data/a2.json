@@ -190,12 +190,12 @@
    ],
    "title": "Envie d'ailleurs ?",
    "zone": {
-    "A": "Maleterres de l'Est",
-    "H": "Maleterres de l'Est"
+    "A": "Maleterres de l'Ouest",
+    "H": "Maleterres de l'Ouest"
    },
    "dungeon": {
-    "A": "Stratholme : le Bastion écarlate",
-    "H": "Stratholme : le Bastion écarlate"
+    "A": "Scholomance",
+    "H": "Scholomance"
    },
    "km": {
     "title": "ចង់ទៅកន្លែងផ្សេង?"
@@ -210,12 +210,12 @@
    ],
    "title": "De jolis parcours",
    "zone": {
-    "A": "Maleterres de l'Ouest",
-    "H": "Maleterres de l'Ouest"
+    "A": "Maleterres de l'Est",
+    "H": "Maleterres de l'Est"
    },
    "dungeon": {
-    "A": "Scholomance",
-    "H": "Scholomance"
+    "A": "Stratholme : le Bastion écarlate",
+    "H": "Stratholme : le Bastion écarlate"
    },
    "km": {
     "title": "ផ្លូវជីវិតល្អ"
@@ -230,8 +230,8 @@
    ],
    "title": "Soif de nature",
    "zone": {
-    "A": "Maleterres de l'Est, Silithus",
-    "H": "Maleterres de l'Est, Silithus"
+    "A": "Silithus",
+    "H": "Silithus"
    },
    "dungeon": {
     "A": "Stratholme : la Cité des morts",
