@@ -61,7 +61,7 @@ export function profView(c) {
   const nErr = Object.keys(c.errors || {}).length;
   return `<div class="panel"><h3>${bare('anvil', 'var(--gold)', 24)} Métiers</h3><p class="small muted">Trois métiers secondaires, ouverts à tous. Les métiers principaux (Alchimie, Forge, Enchantement, Couture, Ingénierie) arriveront ensuite.</p>
     ${d ? `<div class="dishon">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
-    <div class="list">${row('firstaid', nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner en Révision` : 'Aucune erreur à soigner')}${row('fishing', castsLeft(c) ? `${castsLeft(c)} lancer${castsLeft(c) > 1 ? 's' : ''} aujourd'hui${sunday() ? ' · concours du dimanche !' : ''}` : (eveLeft(c) ? `${eveLeft(c)} lancers du soir` : 'Reviens demain matin') + ' · quêtes de Nat')}${row('cooking', ad ? 'Un plat est en cours' : cookable(c).length ? `${cookable(c).length} plat${cookable(c).length > 1 ? 's' : ''} à cuisiner` : 'Pêche ou combats pour les ingrédients')}</div></div>
+    <div class="list">${row('firstaid', aidMission(c) && !aidMission(c).done ? `Mission : ${esc(aidText(aidMission(c)).toLowerCase().replace(/« (.)/, (z, l) => '« ' + l.toUpperCase()))}` : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner en Révision` : 'Aucune erreur à soigner')}${row('fishing', castsLeft(c) ? `${castsLeft(c)} lancer${castsLeft(c) > 1 ? 's' : ''} aujourd'hui${sunday() ? ' · concours du dimanche !' : ''}` : (eveLeft(c) ? `${eveLeft(c)} lancers du soir` : 'Reviens demain matin') + ' · quêtes de Nat')}${row('cooking', ad ? 'Un plat est en cours' : cookable(c).length ? `${cookable(c).length} plat${cookable(c).length > 1 ? 's' : ''} à cuisiner` : 'Pêche ou combats pour les ingrédients')}</div></div>
     ${matsPanel(c)}`;
 }
 function matsPanel(c) {
@@ -70,7 +70,7 @@ function matsPanel(c) {
   return `<div class="panel"><h3>Réserve</h3><div class="chips">${m.map(([k, x]) => `<span class="chip">${bare(x.icon, x.color, 18)} ${esc(x.name)} × ${c.bag[k]}</span>`).join('')}${f.map(x => `<span class="chip">${bare(x.icon, x.color, 18)} ${esc(x.name)} × ${c.bag['fish_' + x.id]}</span>`).join('')}</div></div>`;
 }
 export function wireProf(c) {
-  $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: cookingView })[b.dataset.prof](me()));
+  $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: c => { KV = { tab: 'home', carnet: null }; cookingView(c); } })[b.dataset.prof](me()));
 }
 const masterHTML = (k, c) => { const x = P().profs[k], [n, w] = x.master[fac(c)]; return `<div class="master"><b>${esc(n)}</b> <span class="small muted">· ${esc(w)}</span><div class="small"><i>${esc(x.masterLine[fac(c)])}</i></div></div>`; };
 // Inspiration : chance de critique de métier. Les outils s'activent dès qu'on les obtient (pas d'équipement à changer).
@@ -106,7 +106,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   if (r.bottom + 8 + tip.offsetHeight > innerHeight - 90) tip.style.top = Math.max(12, r.top - tip.offsetHeight - 8) + 'px';
 });
 const inspiHTML = (k, c) => `<div class="inspi"><span class="small">${inspiChip(k, c)} <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
-const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}<ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${masterHTML(k, c)}</div>`; };
+const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}${k === 'firstaid' ? aidHTML(c) : ''}<ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${k === 'firstaid' ? '' : masterHTML(k, c)}</div>`; };
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
 const money = n => n >= 100 ? `${Math.floor(n / 100)} pa${n % 100 ? ' ' + n % 100 + ' pc' : ''}` : `${n} pc`;
 const tierMsg = (k, r) => r.tier ? ` · <b style="color:var(--gold)">Nouveau palier : ${r.tier} !</b>${r.sk >= 150 ? ` Titre « ${P().profs[k].title.replace(/^, /, '')} » débloqué.` : ''}` : '';
@@ -125,16 +125,58 @@ function firstAidView(c) {
     <div class="panel"><p class="small">${nErr ? `Tu as <b>${nErr}</b> erreur${nErr > 1 ? 's' : ''} à soigner : chacune rapporte 2 points de Secourisme.` : 'Aucune erreur à soigner pour l\'instant.'}</p>${nErr ? '<button class="btn block" data-rev>Aller réviser</button>' : ''}</div>`);
   wireBack();
   $('[data-rev]')?.addEventListener('click', () => UI.review());
+  $('[data-aidgo]')?.addEventListener('click', () => { const m = aidMission(c); UI.review(m?.id === 'theme' ? m.u : null); });
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
-    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); saveLocal(); sfx(crit ? 'loot' : 'build'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); });
+    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]), 1000); sfx(crit ? 'loot' : 'build'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); });
+}
+// Mission du docteur : une par jour, sur une seule ligne, validée toute seule. Cinq dans la semaine : une trousse garnie.
+const AID = {
+  theme: { t: (m, u) => `Revois 5 erreurs de « ${u?.title || 'la leçon'} »`, goal: 5, go: 1 },
+  right: { t: () => 'Réponds juste à 6 de tes erreurs', goal: 6, go: 1 },
+  heal: { t: () => 'Soigne complètement 2 erreurs', goal: 2, go: 1 },
+  craft: { t: () => 'Fabrique 2 bandages', goal: 2 },
+  band: { t: () => 'Utilise un bandage entre deux boss', goal: 1 }
+};
+const unitOf = k => D.units.find(u => k.startsWith(u.id + '.'));
+const bestBand = c => [...P().bandages].reverse().find(b => profOf(c).firstaid.rec.includes(b.id)) || P().bandages[0];
+export function aidMission(c) {
+  if (!profOpen(c)) return null;
+  const fa = profOf(c).firstaid, day = dayKey(), wk = weekKey();
+  if (!fa.mw || fa.mw.week !== wk) fa.mw = { week: wk, n: 0 };
+  const m = fa.ms, keys = Object.keys(c.errors || {});
+  if (m?.day === day && (m.done || !AID[m.id]?.go || keys.length)) return m;   // plus d'erreur à revoir : une autre mission est tirée
+  const per = {}; keys.forEach(k => { const u = unitOf(k); if (u) per[u.id] = (per[u.id] || 0) + 1; });
+  const themes = Object.keys(per).filter(id => per[id] >= 5), L = [], ok = P().bandages.some(b => fa.rec.includes(b.id) && (c.bag[b.mat[0]] || 0) >= 2 * b.mat[1]);
+  if (themes.length) L.push('theme', 'theme'); if (keys.length >= 6) L.push('right'); if (keys.length >= 3) L.push('heal'); if (ok) L.push('craft'); if (UI.nextBoss?.(c, true) && P().bandages.some(b => c.bag[b.id] > 0)) L.push('band');
+  const pool = L.filter(x => x !== fa.ms?.id);
+  const id = shuffle(pool.length ? pool : L)[0];
+  if (!id) return null;   // aucun blessé, aucun tissu : le docteur n'a rien à demander
+  fa.ms = { day, id, p: 0, done: false }; if (id === 'theme') fa.ms.u = shuffle(themes)[0];
+  return fa.ms;
+}
+const aidText = m => AID[m.id].t(m, D.units.find(u => u.id === m.u));
+function aidTick(c, id, n) {
+  const m = aidMission(c); if (!m || m.done || m.id !== id || !n) return '';
+  m.p = Math.min(AID[id].goal, m.p + n); if (m.p < AID[id].goal) return '';
+  const fa = profOf(c).firstaid, b = bestBand(c); m.done = true; fa.mw.n++; c.bag[b.id] = (c.bag[b.id] || 0) + 1;
+  const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; }
+  return `<p>🩺 <b>Mission du docteur accomplie !</b> ${r.gain ? `Secourisme +${r.gain}${tierMsg('firstaid', r)}, ` : ''}1 × ${esc(b.name)}.</p>${kit ? `<p style="color:#ffd24a">🎁 <b>Cinq missions cette semaine : une trousse garnie !</b> 3 × ${esc(b.name)} et 10 pa.</p>` : ''}`;
+}
+function aidHTML(c) {
+  const [n, w] = P().profs.firstaid.master[fac(c)], m = aidMission(c), wk = profOf(c).firstaid.mw?.n || 0;
+  if (!m) return masterHTML('firstaid', c);
+  const G = AID[m.id].goal;
+  return `<div class="master aidm ${m.done ? 'done' : ''}"><div class="row" style="justify-content:space-between;gap:8px"><span class="grow"><span class="small muted">${esc(n)}, aujourd'hui</span><br><b>${m.done ? '✓ ' : ''}${esc(aidText(m))}</b></span>${m.done ? '<span class="small" style="color:#7fe08a">Fait</span>' : AID[m.id].go ? `<button class="btn small" data-aidgo>Réviser</button>` : `<b class="small">${m.p}/${G}</b>`}</div><div class="small muted">${m.done ? 'Nouvelle mission demain' : AID[m.id].go ? `${m.p}/${G}` : '4 points et un bandage'} · trousse garnie : ${Math.min(5, wk)}/5 cette semaine</div></div>`;
 }
 // Révision : points de Secourisme pour les erreurs soignées
 export function firstAidReview(c, healed) {
   if (!profOpen(c)) return '';
+  const rev = c._rev || [], m = aidMission(c);
+  const mm = m ? aidTick(c, 'heal', healed) + aidTick(c, 'right', rev.length) + aidTick(c, 'theme', rev.filter(k => unitOf(k)?.id === m.u).length) : '';
   const r = skillUp(c, 'firstaid', 2 * healed + 5); saveLocal();
-  return r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '';
+  return mm + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
 }
 // Écran du donjon : se bander entre deux boss
 export function bandageHTML(c, did, max) {
@@ -145,7 +187,7 @@ export function bandageHTML(c, did, max) {
 export function wireBandage(c, max, again) {
   $$('[data-band]').forEach(b => b.onclick = () => {
     const x = P().bandages.find(y => y.id === b.dataset.band); if (!(c.bag[x.id] > 0)) return;
-    c.bag[x.id]--; const before = c.dhp.hp; c.dhp.hp = Math.min(max, c.dhp.hp + Math.round(max * x.heal)); saveLocal(); sfx('heal');
+    c.bag[x.id]--; const before = c.dhp.hp; c.dhp.hp = Math.min(max, c.dhp.hp + Math.round(max * x.heal)); const mm = aidTick(c, 'band', 1); saveLocal(); sfx('heal'); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]), 1000);
     toast(`🩹 ${esc(x.name)} : +${c.dhp.hp - before} PV`); again();
   });
 }
@@ -502,44 +544,259 @@ export function dungeonFoodHTML(c) {
 }
 export function wireDungeonFood(c, again) {
   $$('[data-qeat]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.qeat), ck = profOf(c).cooking; if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal'); popAt(b, `😋 Rassasié · ${ck.pot ? 5 : 4} séances`, 'eat'); again(); });
-  $('[data-gocook]')?.addEventListener('click', () => cookingView(c));
+  $('[data-gocook]')?.addEventListener('click', () => { KV = { tab: 'home', carnet: null }; cookingView(c); });
 }
 const mainName = d => d.main[0] === 'fish' ? P().fish.find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
 const PANTRY_BASE = 10;   // garde-manger : 10 plats prêts au maximum (+2 avec la réputation de l'auberge)
-const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0);
+const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0) + (profOf(c).cooking.icebox ? 2 : 0);   // +2 avec le carnet « Marais et savanes »
 const pantryN = c => P().dishes.reduce((n, d) => n + (c.bag['dish_' + d.id] || 0), 0);
 const dishPrice = d => 5 + Math.floor(d.lvl / 5);   // revente au marchand (pc)
 const BOOK = () => P().dishes.filter(d => !d.secret);   // le Banquet, recette secrète, n'entre pas dans le livre à remplir
 function known(c, d) { const ck = profOf(c).cooking; if (d.secret) return !!ck.toque; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
 function cookable(c) { return P().dishes.filter(d => known(c, d) && (c.bag[mainKey(d)] || 0) > 0); }
+/* ---------- Les fourneaux : ardoise du jour, carnets par région, fiche d'un plat ---------- */
+// Étoiles : une par plat sans faute, trois au plus. À trois étoiles, le plat est maîtrisé et se prépare en fournée.
+const STYLES = { pot: ['Marmite', 'k_pot', 'lire et doser'], grill: ['Gril', 'k_fire', 'écouter et agir'], mortar: ['Mortier', 'k_mortar', 'écrire l\'ingrédient'], wok: ['Wok', 'k_wok', 'remettre dans l\'ordre'] };
+const styleOf = d => STYLES[d.style] ? d.style : 'pot';
+function stars(c, d) {
+  const b = profOf(c).cooking.book[d.id]; if (!b) return 0;
+  if (b.st == null) b.st = b.star ? Math.min(3, Math.max(1, b.n || 1)) : 0;   // anciennes sauvegardes : l'étoile obtenue et les plats déjà cuisinés comptent
+  return b.st;
+}
+const starHTML = n => `<span class="cstars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
+const have = (c, d) => c.bag[mainKey(d)] || 0;
+const room = c => pantryMax(c) - pantryN(c);
+const learnable = (c, d) => !known(c, d) && !d.drop && !d.gift && !d.secret && profOf(c).cooking.sk >= d.lvl;
+const batchMax = (c, d) => Math.max(0, Math.min(profOf(c).cooking.oven ? 5 : 3, have(c, d), room(c)));
+const srcOf = d => d.main[0] === 'fish' ? 'à la pêche' : 'en quête ou en combat';
+const carnetOf = id => P().carnets.find(x => x.id === id);
+const inCarnet = (c, id) => P().dishes.filter(d => d.carnet === id && (!d.secret || known(c, d)));
+// Récompense d'un carnet : tous ses plats cuisinés au moins une fois (la recette secrète ne compte pas)
+function carnetRewards(c) {
+  const ck = profOf(c).cooking, T = profOf(c).titles, out = [];
+  ck.carn = ck.carn || {};
+  P().carnets.filter(x => !x.soon && !ck.carn[x.id]).forEach(x => {
+    if (!BOOK().filter(d => d.carnet === x.id).every(d => ck.book[d.id]?.n)) return;
+    ck.carn[x.id] = 1; ck[x.fx] = true; if (x.title && !T.includes(x.title)) T.push(x.title); c.copper += 1000;
+    out.push(`<p style="color:#ffd24a">📖 Carnet « ${esc(x.name)} » complet : <b>${esc(x.reward)}</b> (${esc(x.desc)}) et 10 pa.</p>`);
+  });
+  return out;
+}
+// Le plat le plus utile contre le prochain boss, selon sa mécanique
+const VS = [
+  [['nova', 'slowpain', 'sleep', 'sands', 'shuffle', 'hounds', 'fade', 'fireball', 'fog'], ['lutjan', 'samlor', 'papillote'], 'contre le chrono'],
+  [['weakness', 'crush', 'stackpoison', 'chain', 'devour', 'frenzy', 'static', 'zombies', 'shrink', 'ice', 'paralyze', 'root', 'taunt', 'deathword', 'cleaver'], ['moustachu', 'papillote', 'truite'], 'pour adoucir les erreurs'],
+  [['poison', 'gas', 'surge', 'plague', 'thorns', 'totem', 'stoneskin', 'armor', 'shell'], ['amok', 'crabe', 'truite', 'ouest', 'chili'], 'pour tenir longtemps']
+];
+const ANYDISH = ['prahok', 'amok', 'truite', 'murloc', 'loklak', 'ouest', 'crabe', 'chili', 'lutjan', 'moustachu', 'papillote', 'samlor', 'saumon', 'goujons'];
+function slate(c) {
+  const ck = profOf(c).cooking, used = new Set(), out = [], put = (d, tag, why, col) => { if (d && !used.has(d.id)) { used.add(d.id); out.push({ d, tag, why, col }); return true; } return false; };
+  const all = P().dishes.filter(d => !d.bg), can = all.filter(d => known(c, d) && have(c, d) > 0);
+  // 1. progresser : la recette qui rapporte le plus de points
+  const pts = d => [2, 1, .5, 0][fishCol(ck.sk, d)] + (ck.book[d.id]?.n ? 0 : 3);
+  const up = [...can, ...all.filter(d => learnable(c, d))].filter(d => pts(d) > 0).sort((a, b) => pts(b) - pts(a) || b.lvl - a.lvl)[0];
+  if (up) put(up, learnable(c, up) ? 'À apprendre' : 'Progresser', learnable(c, up) ? `Nouvelle recette · ${money(up.cost)}` : `Cuisine +${Math.max(1, Math.floor(pts(up)))}${ck.book[up.id]?.n ? '' : ' · première fois'}`, '#ff8a3a');
+  // 2. le prochain boss
+  const b = UI.nextBoss?.(c), v = b && VS.find(x => x[0].includes(b.mechanic?.id)), ready = d => (c.bag['dish_' + d.id] || 0) > 0;
+  const best = [...(v ? v[1] : []), ...ANYDISH].map(dishById).find(d => d && known(c, d) && !used.has(d.id) && (ready(d) || have(c, d)));
+  if (best) put(best, 'Prochain boss', b ? `${v && v[1].includes(best.id) ? v[2][0].toUpperCase() + v[2].slice(1) : 'Utile'} · ${b.name}` : 'Utile en donjon', '#5fb3ff');
+  // 3. le défi : la prochaine étoile
+  const ch = can.filter(d => stars(c, d) < 3 && !used.has(d.id)).sort((x, y) => stars(c, y) - stars(c, x) || y.lvl - x.lvl)[0];
+  if (ch) { const m = 3 - stars(c, ch); put(ch, 'Défi', `Encore ${m} étoile${m > 1 ? 's' : ''} pour le maîtriser`, '#ffd24a'); }
+  // de quoi compléter : un plat à finir dont il manque l'ingrédient
+  all.filter(d => known(c, d) && !have(c, d) && stars(c, d) < 3).sort((x, y) => stars(c, y) - stars(c, x) || x.lvl - y.lvl).forEach(d => { if (out.length < 3) put(d, 'À trouver', `${mainName(d)}, ${srcOf(d)}`, '#9a9a9a'); });
+  return out;
+}
+const dot = (sk, d) => `<i class="cdot" style="background:${FCOL[fishCol(sk, d)][1]}"></i>`;
+const slateHTML = (c, x) => `<button class="card slate" data-dsh="${x.d.id}" style="--sc:${x.col}"><span class="ico">${bare(x.d.icon, '#ffb03a', 34)}</span><span class="grow"><b>${esc(x.d.name)}</b> ${starHTML(stars(c, x.d))}<span class="small muted">${esc(x.why)}</span></span><span class="stag">${esc(x.tag)}</span></button>`;
+let KV = { tab: 'home', carnet: null };
 function cookingView(c) {
-  const ck = profOf(c).cooking, sk = ck.sk, ad = activeDish(c), cur = ad && dishById(ad.id);
-  const dishesInBag = P().dishes.filter(d => c.bag['dish_' + d.id] > 0);
-  page(c, `${backBtn}${headHTML('cooking', c)}
-    ${cur ? `<div class="panel dishon">${bare(cur.icon, '#ffb03a', 30)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
-    ${dishesInBag.length ? `<div class="panel"><h3>Garde-manger <span class="small ${pantryN(c) >= pantryMax(c) ? '' : 'muted'}" style="${pantryN(c) >= pantryMax(c) ? 'color:var(--red,#e55)' : ''}">${pantryN(c)}/${pantryMax(c)}</span></h3>${pantryN(c) >= pantryMax(c) ? '<p class="small">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${dishesInBag.map(d => `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, '#ffb03a', 22)}<span><b>${esc(d.name)}</b> × ${c.bag['dish_' + d.id]}<div class="small">${esc(d.eff)}</div></span></span><span class="row" style="gap:6px">${d.bg ? '<span class="small muted">au champ de bataille</span>' : `<button class="btn small" data-eat="${d.id}">Manger</button>`}<button class="btn ghost small" data-selld="${d.id}">${money(dishPrice(d))}</button></span></div>`).join('')}</div></div>` : ''}
-    ${innHTML(c)}
-    <div class="panel"><h3>Recettes</h3><div class="list">${P().dishes.filter(d => !d.secret || known(c, d)).map(d => {
-      const k = known(c, d), have = c.bag[mainKey(d)] || 0, hid = (d.drop || d.gift) && !k;
-      const act = k ? `<button class="btn small" data-cook="${d.id}" ${have && pantryN(c) < pantryMax(c) ? '' : 'disabled'}>Cuisiner</button>` : hid ? '' : sk >= d.lvl ? `<button class="btn small" data-learn="${d.id}">Apprendre (${money(d.cost)})</button>` : `<span class="small muted">niv. ${d.lvl}</span>`;
-      return `<div class="item"><span class="row grow" style="gap:8px">${bare(d.icon, k ? '#ffb03a' : 'var(--muted)', 22)}<span><b>${hid ? '???' : esc(d.name)}</b>${k && !d.bg ? colChip(sk, d) : ''}${hid ? `<div class="small muted"><i>${esc(d.hint)}</i></div>` : `<div class="small">${esc(d.eff)}</div><div class="small muted">${esc(mainName(d))} (${have})</div>`}</span></span>${act}</div>`;
-    }).join('')}</div></div>
-    <button class="card" data-book><div class="ico">${ico('j_book', '#ffb03a', 44)}</div><div class="grow"><b>Livre de cuisine</b><div class="small muted">${BOOK().filter(d => ck.book[d.id]).length}/${BOOK().length} plats · ${BOOK().filter(d => ck.book[d.id]?.star).length} étoiles du chef</div></div></button>`);
+  const ck = profOf(c).cooking, sk = ck.sk, x = P().profs.cooking, nx = tierNext(sk), late = carnetRewards(c);
+  if (late.length) { saveLocal(); setTimeout(() => modal(`<h2>Carnets de recettes</h2>${late.join('')}`, [{ t: 'Merci, chef !' }]), 200); }
+  if (KV.carnet) return carnetView(c, KV.carnet);
+  const inn = innOrders(c), left = inn.list.filter(o => !o.done).length;
+  page(c, `${backBtn}<div class="panel cookhead"><div class="row" style="gap:10px">${ico(x.icon, x.color, 40)}<div class="grow"><b class="ctitle">${x.name}</b> <span class="small muted">${tierOf(sk)} · ${sk} / ${nx ? nx[0] : P().cap}</span>${bar(sk, nx ? nx[0] : P().cap, x.color)}</div><button class="btn ghost small" data-chelp aria-label="Comment ça marche">?</button></div></div>
+    <div class="seg" role="tablist" style="--fc:#8f4a14"><button class="${KV.tab === 'home' ? 'on' : ''}" data-ktab="home">Mes fourneaux</button><button class="${KV.tab === 'inn' ? 'on' : ''}" data-ktab="inn">L'auberge${left ? ` · ${left}` : ''}</button></div>
+    ${KV.tab === 'inn' ? innHTML(c) || '<div class="panel"><p class="muted">Apprends une première recette : l\'auberge te confiera alors des commandes.</p></div>' : homeHTML(c)}`);
   wireBack();
-  $('[data-book]').onclick = () => bookView(c);
-  $$('[data-learn]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.learn); if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(d.name)}`); keepY(() => cookingView(c)); });
+  $('[data-chelp]').onclick = () => modal(`<h2>${x.name}</h2><ul class="how small">${x.how.map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML('cooking', c)}${masterHTML('cooking', c)}`, [{ t: 'Compris' }]);
+  $$('[data-ktab]').forEach(b => b.onclick = () => { KV.tab = b.dataset.ktab; cookingView(c); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
-  $$('[data-cook]').forEach(b => b.onclick = () => pantryN(c) >= pantryMax(c) ? toast(`Garde-manger plein (${pantryMax(c)} plats)`) : stove(c, dishById(b.dataset.cook)));
-  $$('[data-eat]').forEach(b => b.onclick = () => eat(c, dishById(b.dataset.eat), b));
-  $$('[data-selld]').forEach(b => b.onclick = () => { const d = dishById(b.dataset.selld); if (!(c.bag['dish_' + d.id] > 0)) return; c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); popAt(b, `💰 +${money(dishPrice(d))}`, 'coin'); keepY(() => cookingView(c)); });
+  $$('[data-carnet]').forEach(b => b.onclick = () => { KV.carnet = b.dataset.carnet; cookingView(c); });
+  $('[data-book]')?.addEventListener('click', () => bookView(c));
+  wireDish(c);
+}
+function homeHTML(c) {
+  const ck = profOf(c).cooking, ad = activeDish(c), cur = ad && dishById(ad.id), bagged = P().dishes.filter(d => c.bag['dish_' + d.id] > 0), full = room(c) <= 0, S = slate(c);
+  return `${cur ? `<div class="dishon" style="margin:0 0 10px">${bare(cur.icon, '#ffb03a', 28)}<div><b>${esc(cur.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(cur.eff)}</div></div></div>` : ''}
+    <div class="panel"><h3>L'ardoise du jour</h3>${full ? '<p class="small" style="color:#ff8a6a">Garde-manger plein : mange ou vends un plat avant de cuisiner.</p>' : ''}<div class="list">${S.map(x => slateHTML(c, x)).join('') || '<p class="muted small">Il te manque des ingrédients : va pêcher, ou gagne-les en quête et en combat.</p>'}</div>
+    ${bagged.length ? `<div class="larder"><span class="small muted">Garde-manger ${pantryN(c)}/${pantryMax(c)}</span><div class="chips">${bagged.map(d => `<button class="chip" data-dsh="${d.id}">${bare(d.icon, '#ffb03a', 18)} ${esc(d.name)} × ${c.bag['dish_' + d.id]}</button>`).join('')}</div></div>` : ''}</div>
+    <div class="panel"><h3>Mes carnets de recettes</h3><div class="carnets">${P().carnets.map(x => {
+      if (x.soon) return `<div class="carnet soon">${bare(x.icon, '#6a5f50', 26)}<b>${esc(x.name)}</b><span class="small muted">${esc(x.soon)}</span></div>`;
+      const L = BOOK().filter(d => d.carnet === x.id), n = L.filter(d => ck.book[d.id]?.n).length, st = L.reduce((a, d) => a + stars(c, d), 0), neu = L.filter(d => learnable(c, d)).length;
+      return `<button class="carnet ${n === L.length ? 'full' : ''}" data-carnet="${x.id}">${bare(x.icon, n === L.length ? '#ffd24a' : '#c9a57a', 26)}<b>${esc(x.name)}</b><span class="small muted">${n}/${L.length} plats · ${st}/${L.length * 3} ★</span>${bar(n, L.length, '#ffb03a')}${neu ? `<em class="neu">${neu} à apprendre</em>` : ''}</button>`;
+    }).join('')}</div><button class="btn ghost small block" data-book style="margin-top:10px">Récompenses de cuisine</button></div>`;
+}
+function carnetView(c, id) {
+  const x = carnetOf(id), ck = profOf(c).cooking, done = !!ck.carn?.[id], L = inCarnet(c, id).sort((a, b) => a.lvl - b.lvl);
+  page(c, `<button class="btn ghost small" data-cback>← Cuisine</button><div class="panel"><h3>${bare(x.icon, '#ffd24a', 24)} ${esc(x.name)}</h3>
+    <p class="small ${done ? '' : 'muted'}">${done ? '✓ ' : 'Tous les plats cuisinés : '}<b>${esc(x.reward)}</b> <span class="muted">(${esc(x.desc)})</span></p>
+    <div class="dishes">${L.map(d => { const k = known(c, d), hid = (d.drop || d.gift) && !k, S = STYLES[styleOf(d)];
+      return `<button class="dtile ${k ? '' : 'unk'} ${stars(c, d) === 3 ? 'gold' : ''}" data-dsh="${d.id}">${k && !d.bg ? dot(ck.sk, d) : ''}${bare(d.icon, k ? '#ffb03a' : '#4a4036', 38)}<b>${hid ? '???' : esc(d.name)}</b>${k ? starHTML(stars(c, d)) : `<span class="small ${learnable(c, d) ? 'neu' : 'muted'}">${hid ? 'secrète' : learnable(c, d) ? 'à apprendre' : `Cuisine ${d.lvl}`}</span>`}<span class="small muted dst">${bare(S[1], '#a98c62', 15)} ${S[0]}${k ? ` · ${have(c, d)} en stock` : ''}</span></button>`; }).join('')}</div></div>`);
+  $('[data-cback]').onclick = () => { KV.carnet = null; cookingView(c); };
+  wireDish(c);
+}
+const wireDish = c => $$('[data-dsh]').forEach(b => b.onclick = () => dishSheet(c, dishById(b.dataset.dsh), b));
+// Fiche d'un plat : tout ce qu'on peut en faire, au même endroit
+async function dishSheet(c, d) {
+  const ck = profOf(c).cooking, k = known(c, d), hid = (d.drop || d.gift) && !k, st = stars(c, d), n = c.bag['dish_' + d.id] || 0, S = STYLES[styleOf(d)], B = [], act = [];
+  const add = (t, f, cl) => { B.push({ t, c: cl }); act.push(f); };
+  if (hid) return modal(`<div class="center">${ico(d.icon, '#3a332b', 60)}</div><h2>???</h2><p class="muted"><i>${esc(d.hint)}</i></p>`, [{ t: 'Fermer' }]);
+  const free = room(c) > 0, has = have(c, d) > 0, bm = batchMax(c, d);
+  if (k && has && free) {
+    if (st >= 3) { add(bm > 1 ? `Fournée × ${bm}` : 'Préparer', () => batch(c, d, bm)); if (fishCol(ck.sk, d) < 3) add('À la main (points)', () => cook(c, d), 'ghost'); }
+    else add('Cuisiner', () => cook(c, d));
+  }
+  if (learnable(c, d)) add(`Apprendre (${money(d.cost)})`, () => { if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); keepY(() => cookingView(c)); return dishSheet(c, d); });
+  if (n && !d.bg) add('Manger', () => eat(c, d), k && has && free ? 'ghost' : '');
+  if (n) add(`Vendre 1 (${money(dishPrice(d))})`, () => { c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); keepY(() => cookingView(c)); if (c.bag['dish_' + d.id] > 0) return dishSheet(c, d); }, 'ghost');
+  add('Fermer', () => {}, 'ghost');
+  const why = !k ? (learnable(c, d) ? '' : `Il te faut ${d.lvl} en Cuisine pour l'apprendre.`) : !has ? `Il te manque : ${mainName(d)} (${srcOf(d)}).` : !free ? 'Garde-manger plein : mange ou vends un plat d\'abord.' : '';
+  const r = await modal(`<div class="center">${ico(d.icon, k ? '#ffb03a' : '#6a5f50', 64)}</div><h2 style="margin-bottom:2px">${esc(d.name)}</h2><div class="center">${k ? starHTML(st) : ''} ${d.bg ? '' : colChip(ck.sk, d)}</div>
+    <p>${esc(d.eff)}</p><p class="small"><b>${S[0]}</b> · ${S[2]}<br><b>Ingrédients :</b> ${esc(mainName(d))} (${have(c, d)}), ${d.pantry.map(p => `<span class="km">${esc(P().pantry[p][0])}</span> ${esc(P().pantry[p][1])}`).join(', ')}</p>
+    ${st >= 3 ? '<p class="small" style="color:var(--gold)">Plat maîtrisé : en fournée, sans mini-jeu et sans points.</p>' : k ? `<p class="small muted">Encore ${3 - st} plat${3 - st > 1 ? 's' : ''} sans faute pour le maîtriser.</p>` : ''}
+    ${why ? `<p class="small" style="color:#ffb27a">${esc(why)}</p>` : ''}${ck.book[d.id]?.n ? `<p class="small muted"><i>${esc(d.lore)}</i></p>` : ''}${n ? `<p class="small muted">${n} au garde-manger${d.bg ? ' · se sert au champ de bataille' : ''}</p>` : ''}`, B);
+  return act[r]?.();
+}
+function batch(c, d, n) {
+  const ck = profOf(c).cooking; n = Math.min(n, batchMax(c, d)); if (n < 1) return;
+  c.bag[mainKey(d)] -= n; c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + n; ck.book[d.id].n += n;
+  saveLocal(); sfx('fire'); setTimeout(() => sfx('win'), 350);
+  keepY(() => cookingView(c)); popAt($('.cookhead') || $('.panel'), `🍲 ${esc(d.name)} × ${n}`, 'eat');
+}
+const cook = (c, d) => room(c) <= 0 ? toast(`Garde-manger plein (${pantryMax(c)} plats)`) : ({ grill: grillGame, mortar: mortarGame, wok: wokGame })[styleOf(d)]?.(c, d) ?? (styleOf(d) === 'pot' ? stove(c, d) : undefined);
+
+/* ---------- Cadre commun aux trois nouveaux gestes ---------- */
+const MAXBAD = 4;   // quatre fautes : le plat est perdu
+function gameFrame(c, d, body, hint) {
+  const S = STYLES[styleOf(d)], pardon = profOf(c).cooking.mortar ? 1 : 0;
+  page(c, `<div class="panel stove gst"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${bare(d.icon, '#ffb03a', 24)} ${esc(d.name)}</h3><span class="row" style="gap:6px">${inspiChip('cooking', c)}<button class="btn ghost small" data-quit aria-label="Quitter">✕</button></span></div>
+    <div class="row gbar"><span class="small muted">${bare(S[1], '#a98c62', 15)} ${S[0]} · <span data-gn></span></span><span class="gerr" data-gerr aria-label="Fautes">${'<i></i>'.repeat(MAXBAD)}</span></div>${body}<p class="small muted center hint">${hint}</p></div>`);
+  const G = { errs: 0, over: false, bad: [], tm: [], count: (i, n) => { $('[data-gn]').textContent = `${Math.min(i + 1, n)} / ${n}`; } };
+  G.later = (f, ms) => { G.tm.push(setTimeout(() => { if ($('.gst')) f(); }, ms)); };
+  G.stop = () => { G.over = true; G.tm.forEach(clearTimeout); cancelAnimationFrame(G.raf); };
+  // une faute : comptée, notée pour le bilan ; renvoie true quand le plat est perdu
+  G.miss = txt => { G.errs++; if (txt && !G.bad.includes(txt)) G.bad.push(txt); $$('[data-gerr] i')[G.errs - 1]?.classList.add('lost'); sfx('ko'); if (G.errs >= MAXBAD) { G.end(false); return true; } return false; };
+  G.end = ok => { if (G.over) return; G.stop(); if (ok) sfx('fire'); $('.gst .hint')?.remove(); $('.gst').classList.add(ok ? 'gwin' : 'glost'); setTimeout(() => { if ($('.gst')) finishCook(c, d, ok, G.read ? Math.max(1, G.errs) : Math.max(0, G.errs - pardon), G.bad, !!(ok && !G.read && pardon && G.errs === 1), G.read); }, 700); };
+  $('[data-quit]').onclick = () => { G.stop(); cookingView(c); };
+  return G;
+}
+const flash = (el, cls, ms = 450) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
+const say = km => speak(km) !== false;
+const trLine = (c, km) => c.opts?.translit ? `<span class="tr">${esc(translit(km))}</span>` : '';
+
+/* ---------- Gril : le chef parle, on fait le bon geste avant que ça brûle ---------- */
+function grillGame(c, d) {
+  const Q = P().grill, pan = P().pantry, fish = d.main[0] === 'fish', turn = fish ? Q.turnFish : Q.turnMeat;
+  const add = k => ({ a: 'add:' + k, km: 'ថែម' + pan[k][0], fr: `Ajoute : ${pan[k][1]}` }), no = k => ({ a: 'wait', km: Q.no[k], fr: `N'ajoute pas : ${pan[k][1]}. On laisse cuire` });
+  const T = { a: 'turn', km: turn[0], fr: turn[1] }, [f1, f2] = shuffle([{ a: 'up', km: Q.up[0], fr: Q.up[1] }, { a: 'down', km: Q.down[0], fr: Q.down[1] }]);
+  // un ingrédient sur trois n'est pas demandé (ou même refusé) ; on retourne deux fois, jamais de suite ; on finit par retirer du feu
+  const ks = shuffle(d.pantry), seq = shuffle([add(ks[0]), add(ks[1]), f1, f2, Math.random() < .6 ? no(ks[2]) : { a: 'wait', km: Q.wait[0], fr: Q.wait[1] }]);
+  seq.splice(1 + Math.floor(Math.random() * 2), 0, T); seq.splice(4 + Math.floor(Math.random() * 3), 0, T);
+  seq.push({ a: 'out', km: Q.out[0], fr: Q.out[1] });
+  const BTN = [['turn', 'e_rewind', '#ffd9a0', 'Retourner'], ['up', 'k_fire', '#ff7a2a', 'Monter le feu'], ['down', 'k_fire', '#7a8a96', 'Baisser le feu'], ['wait', 'w_hand', '#f2c9a0', 'Laisser cuire'], ...d.pantry.map(k => ['add:' + k, ING[k][0], ING[k][1], pan[k][1][0].toUpperCase() + pan[k][1].slice(1)]), ['out', 'w_knife_fork', '#7fe08a', 'Retirer du feu']];
+  const LIM = 9;   // secondes pour réagir, une fois l'ordre entendu
+  const G = gameFrame(c, d, `<div class="grillz"><div class="gfood">${bare(d.icon, '#ffb03a', 78)}</div><div class="gfire">${bare('k_fire', '#ff7a2a', 30)}${bare('k_fire', '#ffb03a', 24)}${bare('k_fire', '#ff7a2a', 30)}${bare('k_fire', '#ffb03a', 24)}</div></div>
+    <div class="gtime"><i></i></div>
+    <div class="gorder"><button class="rsay big" data-again aria-label="Réécouter l'ordre">${icon('speaker', { frame: false, size: 26 })}</button><div class="gsaid" aria-live="polite"></div><button class="btn ghost small" data-read>Lire</button></div>
+    <div class="gbtns">${BTN.map(b => `<button class="gbtn" data-g="${b[0]}">${bare(b[1], b[2], 28)}<span>${esc(b[3])}</span></button>`).join('')}</div>`, 'Écoute le chef et fais le geste demandé. « Lire » montre l\'ordre, mais tu perds l\'étoile de ce plat.');
+  let i = 0, busy = false, t = 0, read = false;
+  const said = $('.gsaid'), tb = $('.gtime i'), food = $('.gfood');
+  const show = o => { said.innerHTML = `<span class="km">${esc(o.km)}</span>${trLine(c, o.km)}`; };
+  const next = () => {
+    if (i >= seq.length) return G.end(true);
+    const o = seq[i]; G.count(i, seq.length); busy = false; said.innerHTML = '<span class="muted small">Le chef parle…</span>'; t = -1.6; if (!say(o.km) || read) show(o);
+  };
+  $('[data-again]').onclick = () => { if (!G.over && !busy) say(seq[i].km); };
+  $('[data-read]').onclick = async e => { if (read || G.over) return; read = G.read = true; e.target.remove(); $('.gst .hint').textContent = 'Lecture activée : tu peux réussir le plat, mais sans étoile.'; if (!busy) show(seq[i]); };
+  $$('[data-g]').forEach(b => b.onclick = () => {
+    if (G.over || busy) return; const o = seq[i], g = b.dataset.g;
+    if (g === o.a) {
+      busy = true; sfx('ok'); flash(b, 'gok'); said.innerHTML = `<span class="km">${esc(o.km)}</span><span class="small muted">${esc(o.fr)}</span>`;
+      if (g === 'turn') food.classList.toggle('flip'); else flash(food, 'gjump'); $('.gfire').classList.toggle('hot', g === 'up' || ($('.gfire').classList.contains('hot') && g !== 'down'));
+      i++; food.style.setProperty('--done', i / seq.length); G.later(next, 1100);
+    } else { flash(b, 'gko'); if (!G.miss(`« ${o.km} » = ${o.fr}`)) { t = Math.min(t, 0); say(o.km); } }
+  });
+  let last = performance.now();
+  const step = now => {
+    if (G.over || !$('.gst')) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (!busy && !document.querySelector('.modal-bg')) t += dt;
+    tb.style.width = Math.max(0, 100 - Math.max(0, t) / LIM * 100) + '%'; tb.classList.toggle('hot', t > LIM * .65);
+    if (t >= LIM && !busy) { const o = seq[i]; flash(food, 'gburn', 700); if (G.miss(`« ${o.km} » = ${o.fr} (trop tard)`)) return; busy = true; said.innerHTML = `<span class="km">${esc(o.km)}</span><span class="small muted">${esc(o.fr)}</span>`; i++; G.later(next, 1800); }
+    G.raf = requestAnimationFrame(step);
+  };
+  next(); G.raf = requestAnimationFrame(step);
+}
+
+/* ---------- Mortier : écrire l'ingrédient, syllabe après syllabe ---------- */
+const KCL = /[\u1780-\u17b3](?:\u17d2[\u1780-\u17b3]|[\u17b6-\u17d1\u17d3\u17dd])*/g;
+export const kmClusters = s => s.match(KCL) || [];
+const TWIN = { 'ិ': 'ី', 'ី': 'ិ', 'ឹ': 'ឺ', 'ឺ': 'ឹ', 'ុ': 'ូ', 'ូ': 'ុ', 'េ': 'ែ', 'ែ': 'េ', 'ោ': 'ៅ', 'ៅ': 'ោ', 'ា': 'ោ', 'ួ': 'ូ', 'ើ': 'េ', 'ៃ': 'ែ' };
+const CTWIN = { 'ក': 'ត', 'ត': 'ក', 'ខ': 'ឆ', 'ឆ': 'ខ', 'គ': 'ត', 'ង': 'ឯ', 'ច': 'ថ', 'ដ': 'ត', 'ន': 'ម', 'ម': 'ន', 'ប': 'ហ', 'ហ': 'ប', 'ព': 'ញ', 'រ': 'វ', 'វ': 'រ', 'ល': 'ស', 'ស': 'ល', 'អ': 'ឃ', 'ទ': 'ឋ', 'ផ': 'យ', 'យ': 'ផ', 'ញ': 'ព' };
+const twinOf = x => { const v = [...x].find(ch => TWIN[ch]); if (v) return x.replace(v, TWIN[v]); return CTWIN[x[0]] ? CTWIN[x[0]] + x.slice(1) : null; };
+function mortarGame(c, d) {
+  const mk = mainKey(d), M = mainOf(mk), words = shuffle([{ km: M.km, fr: M.gloss || M.fr, icon: M.icon, color: M.color }, ...d.pantry.map(k => ({ km: P().pantry[k][0], fr: P().pantry[k][1], icon: ING[k][0], color: ING[k][1] }))]);
+  const pool = Object.values(P().pantry).flatMap(x => kmClusters(x[0]));
+  const G = gameFrame(c, d, `<div class="mortz"><div class="mdone">${words.map(w => `<span data-md>${bare(w.icon, '#4a4036', 24)}</span>`).join('')}</div><div class="mbowl"><span class="bowl">${bare('k_mortar', '#b9b0a2', 96)}</span></div></div>
+    <div class="gorder"><button class="rsay big" data-again aria-label="Réécouter le mot">${icon('speaker', { frame: false, size: 26 })}</button><div class="gsaid mword"></div></div><div class="mslots" aria-live="polite"></div><div class="mtiles"></div>`, 'Écoute le mot et écris-le, morceau par morceau. Attention aux pièges.');
+  let i = 0, j = 0, miss = 0;
+  const next = () => {
+    if (i >= words.length) return G.end(true);
+    const w = words[i], cl = kmClusters(w.km); j = 0; miss = 0; G.count(i, words.length); say(w.km);
+    const traps = [...new Set([...shuffle(cl).map(twinOf), ...shuffle(pool)])].filter(x => x && !cl.includes(x)).slice(0, cl.length > 3 ? 2 : 3);
+    $('.mword').innerHTML = `${bare(w.icon, w.color, 30)} <b>${esc(w.fr)}</b>`; $('.mslots').innerHTML = cl.map(() => '<span></span>').join('');
+    $('.mtiles').innerHTML = shuffle([...cl, ...traps]).map(x => `<button class="mt km" data-mt="${esc(x)}">${esc(x)}</button>`).join('');
+    $$('[data-mt]').forEach(b => b.onclick = () => {
+      if (G.over || j >= cl.length || b.disabled) return;
+      if (b.dataset.mt === cl[j]) {
+        const s = $$('.mslots span')[j]; s.textContent = cl[j]; s.className = 'km on'; b.disabled = true; j++; miss = 0; $$('.mt.tip').forEach(x => x.classList.remove('tip')); sfx('tap'); flash($('.bowl'), 'pound', 260);
+        if (j === cl.length) { sfx('ok'); say(w.km); $('.mslots').classList.add('ok'); const m = $$('[data-md]')[i]; m.innerHTML = bare(w.icon, w.color, 24); flash(m, 'gjump'); flash($('.bowl'), 'gjump'); i++; G.later(() => { $('.mslots').classList.remove('ok'); next(); }, 1200); }
+      } else { flash(b, 'gko'); if (G.miss(`${w.fr} = ${w.km}`)) return; if (++miss >= 2) $$('[data-mt]').find(x => !x.disabled && x.dataset.mt === cl[j])?.classList.add('tip'); }
+    });
+  };
+  $('[data-again]').onclick = () => { if (!G.over && words[i]) say(words[i].km); };
+  next();
+}
+
+/* ---------- Wok : remettre la consigne dans l'ordre pour faire sauter le plat ---------- */
+function wokGame(c, d) {
+  const all = d.steps.map((s, k) => ({ w: s[0].split('|'), fr: s[1], k })), steps = shuffle(all).slice(0, 4).sort((a, b) => a.k - b.k);   // quatre consignes tirées parmi six, dans l'ordre de la recette
+  const G = gameFrame(c, d, `<div class="grillz wokz"><div class="gfood">${bare(d.icon, '#ffb03a', 70)}</div><div class="wokpan"></div><div class="gfire">${bare('k_fire', '#ff7a2a', 30)}${bare('k_fire', '#ffb03a', 24)}${bare('k_fire', '#ff7a2a', 30)}</div></div>
+    <p class="wfr"></p><div class="wline km" aria-live="polite"></div><div class="mtiles wtiles"></div>`, 'Touche les mots dans l\'ordre pour dire la consigne en khmer.');
+  let i = 0, j = 0, miss = 0;
+  const next = () => {
+    if (i >= steps.length) return G.end(true);
+    const s = steps[i]; j = 0; miss = 0; G.count(i, steps.length);
+    let sh = shuffle(s.w); if (sh.join() === s.w.join()) sh = [...s.w.slice(1), s.w[0]];
+    $('.wfr').textContent = s.fr; $('.wline').innerHTML = s.w.map(() => '<span></span>').join('');
+    $('.wtiles').innerHTML = sh.map(x => `<button class="mt km" data-wt="${esc(x)}">${esc(x)}</button>`).join('');
+    $$('[data-wt]').forEach(b => b.onclick = () => {
+      if (G.over || b.disabled || j >= s.w.length) return;
+      if (b.dataset.wt === s.w[j]) {
+        const e = $$('.wline span')[j]; e.textContent = s.w[j]; e.className = 'on'; b.disabled = true; j++; miss = 0; $$('.mt.tip').forEach(x => x.classList.remove('tip')); sfx('tap'); flash($('.gfood'), 'gtoss', 420);
+        if (j === s.w.length) { sfx('ok'); const km = s.w.join(''); say(km); $('.wline').classList.add('ok'); $('.gfood').style.setProperty('--done', (i + 1) / steps.length); i++; G.later(() => { $('.wline').classList.remove('ok'); next(); }, 2400); }
+      } else { flash(b, 'gko'); if (G.miss(`${s.fr} ${s.w.join('')}`)) return; if (++miss >= 2) $$('[data-wt]').find(x => !x.disabled && x.dataset.wt === s.w[j])?.classList.add('tip'); }
+    });
+  };
+  next();
 }
 async function eat(c, d, btn) {
   const ck = profOf(c).cooking, cur = activeDish(c);
   if (cur && cur.id !== d.id && await modal(`<h2>Remplacer ton plat ?</h2><p>Tu es encore rassasié par <b>${esc(dishById(cur.id).name)}</b>. Un seul plat à la fois.</p>`, [{ t: 'Manger quand même', cls: 'primary' }, { t: 'Garder' }]) !== 0) return keepY(() => cookingView(c));
   c.bag['dish_' + d.id]--; ck.active = { id: d.id, left: ck.pot ? 5 : 4 }; saveLocal(); sfx('heal');
   if (btn) { popAt(btn, `😋 Rassasié · ${ck.pot ? 5 : 4} séances`, 'eat'); keepY(() => cookingView(c)); }
-  else { cookingView(c); popAt($('.dishon'), `😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`, 'eat'); }
+  else { KV.tab = 'home'; keepY(() => cookingView(c)); popAt($('.dishon') || $('.panel'), `😋 ${esc(d.name)} : rassasié pour ${ck.pot ? 5 : 4} séances`, 'eat'); }
 }
 // Le fourneau : lire la recette en khmer et mettre les bons ingrédients dans la marmite
 // Fourneau : la recette reste en khmer, on glisse les bons ingrédients (icône + nom français) dans la marmite
@@ -634,7 +891,7 @@ async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
   saveLocal(); sfx(ok ? 'loot' : 'ko');
   const pm = stoveResult(`<h2 class="srh">${ico(d.icon, ok ? '#ffb03a' : '#6a5a4a', 40)} ${ok ? 'Commande servie !' : 'Commande ratée'}</h2>${msg}${ok ? repBarHTML(S.rep, rep0) : ''}`, [{ t: 'Retour à la cuisine', cls: 'primary' }]);
   if (ok) animRep(); await pm;
-  cookingView(c);
+  KV = { tab: 'inn', carnet: null }; cookingView(c);
 }
 function stove(c, d, order) {
   const mk = mainKey(d), IG = {};
@@ -729,45 +986,36 @@ function stove(c, d, order) {
     tile.addEventListener('pointermove', mv); tile.addEventListener('pointerup', up); tile.addEventListener('pointercancel', up);
   }));
 }
-async function finishCook(c, d, ok, errs, bad = []) {
+async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false) {
   const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
   const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gray = fishCol(sk, d) === 3, gain = ok ? craftGain(sk, d) + (fresh ? 3 : 0) + (crit && !gray ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // points selon la couleur de la recette, +3 la première fois
-  let star = false, msg = '';
+  let star = 0, msg = ''; const pot = styleOf(d) === 'pot';
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
     if (crit) { if (pantryN(c) < pantryMax(c)) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
     const b = ck.book[d.id] = ck.book[d.id] || { n: 0, star: false }; b.n++;
-    if (!errs && !b.star) { b.star = true; star = true; }
-    msg += bookRewards(c).join('');
+    const s0 = stars(c, d); if (!errs && s0 < 3) { star = b.st = s0 + 1; b.star = true; }
+    msg += [...bookRewards(c), ...carnetRewards(c)].join('');
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); sfx(ok ? 'win' : 'ko');
   const go = await stoveResult(ok
-    ? `<h2 class="srh">${ico(d.icon, '#ffb03a', 40)} ${esc(d.name)}${star ? ' ⭐' : ''}</h2>${star ? '<p style="color:var(--gold)"><b>Étoile du chef !</b> Recette suivie à la lettre, dans l\'ordre.</p>' : errs ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas d\'étoile cette fois.</p>' : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
+    ? `<h2 class="srh">${ico(d.icon, '#ffb03a', 40)} ${esc(d.name)} ${starHTML(stars(c, d))}</h2>${star ? `<p style="color:var(--gold)"><b>${star === 3 ? 'Plat maîtrisé !</b> Tu peux maintenant le préparer en fournée, d\'un seul geste.' : `Une étoile de plus !</b> ${pardon ? 'Une faute, pardonnée grâce au Mortier d\'Angkor.' : 'Aucune faute.'}`}</p>` : errs ? `<p class="small muted">${pot ? 'Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette' : read ? 'Réussi, en lisant les ordres' : 'Réussi, avec quelques fautes'} : pas d'étoile cette fois.</p>` : ''}${!pot && bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : ck.sk >= P().cap ? `🍳 Cuisine au maximum pour l'instant (${P().cap})` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
     : `<h2 class="srh">${ico('d_pot', '#555', 40)} Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     ok && !d.bg ? [{ t: 'Garder pour plus tard' }, { t: 'Manger maintenant', cls: 'primary' }] : [{ t: ok ? 'Au champ de bataille !' : 'Retour à la cuisine', cls: 'primary' }]);
+  if (!$('.panel.stove')) return;
   if (d.bg) return cookingView(c);
   if (ok && !d.bg && go === 1) return eat(c, d);
   cookingView(c);
 }
 function bookRewards(c) {
-  const ck = profOf(c).cooking, T = profOf(c).titles, n = BOOK().filter(d => ck.book[d.id]).length, all = BOOK().every(d => ck.book[d.id]?.star), out = [];
+  const ck = profOf(c).cooking, T = profOf(c).titles, n = BOOK().filter(d => ck.book[d.id]).length, all = BOOK().every(d => stars(c, d) > 0), out = [];
   if (n >= 5 && !ck.apron) { ck.apron = true; out.push('<p>🎁 Livre de cuisine : le <b>Tablier de cuisinier</b> !</p>'); }
   if (n >= 10 && !ck.pot) { ck.pot = true; T.push(', le Cordon-bleu'); out.push('<p>🎁 Titre <b>« le Cordon-bleu »</b> et la <b>Marmite du chef</b> : tes plats durent une séance de plus (5 séances).</p>'); }
   if (all && !ck.toque) { ck.toque = true; T.push(", Chef d'Azeroth"); out.push('<p>🎁 Toutes les étoiles du chef : la <b>Toque de chef</b>, le titre « Chef d\'Azeroth » et la recette secrète du <b>Banquet d\'Azeroth</b> !</p>'); }
   return out;
 }
 function bookView(c) {
-  const ck = profOf(c).cooking, n = BOOK().filter(d => ck.book[d.id]).length, st = BOOK().filter(d => ck.book[d.id]?.star).length;
-  page(c, `<button class="btn ghost small" data-cback>← Cuisine</button><div class="panel"><h3>${bare('j_book', '#ffb03a', 24)} Livre de cuisine</h3>
-    <p class="small">${n}/${BOOK().length} plats · ${st}/${BOOK().length} étoiles du chef</p>
-    <div class="rewards">${P().book.map(r => { const ok = r.n === 'stars' ? st >= BOOK().length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'stars' ? `${st}/${BOOK().length} ⭐` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}</div>
-    <div class="dex">${P().dishes.filter(d => !d.secret || ck.book[d.id]).map(d => { const b = ck.book[d.id]; return `<button class="dexc ${b ? '' : 'unk'} ${b?.star ? 'shiny' : ''}" data-dish="${d.id}">${bare(d.icon, b ? '#ffb03a' : '#3a332b', 40)}<b>${b ? esc(d.name) : '???'}</b><span class="small muted">${b ? `× ${b.n}${b.star ? ' ⭐' : ''}` : 'niv. ' + d.lvl}</span></button>`; }).join('')}</div></div>`);
-  $('[data-cback]').onclick = () => cookingView(c);
-  $$('[data-dish]').forEach(b => b.onclick = () => {
-    const d = dishById(b.dataset.dish), bk = ck.book[d.id];
-    if (!bk) return modal(`<div class="center">${ico(d.icon, '#3a332b', 64)}</div><h2>???</h2><p class="muted">${known(c, d) ? 'Recette connue, pas encore cuisinée.' : esc(d.hint || `Recette de niveau ${d.lvl}, chez le maître.`)}</p>`, [{ t: 'OK' }]);
-    modal(`<div class="center">${ico(d.icon, '#ffb03a', 72)}</div><h2>${esc(d.name)}${bk.star ? ' ⭐' : ''}</h2><p>${esc(d.lore)}</p>
-      <p class="small"><b>Ingrédients :</b> ${esc(mainName(d))}, ${d.pantry.map(k => `<span class="km">${esc(P().pantry[k][0])}</span> (${esc(P().pantry[k][1])})`).join(', ')}</p>
-      <p class="small"><b>Effet :</b> ${esc(d.eff)}</p><p class="small muted">Cuisiné ${bk.n} fois${d.main[0] === 'fish' ? ' · ingrédient : voir le journal de pêche' : ''}</p>`, [{ t: 'Fermer' }]);
-  });
+  const ck = profOf(c).cooking, n = BOOK().filter(d => ck.book[d.id]?.n).length, st = BOOK().filter(d => stars(c, d) > 0).length, line = (ok, left, name, desc) => `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : left} ${esc(name)}${desc ? ` <span class="muted">(${esc(desc)})</span>` : ''}</div>`;
+  modal(`<h2>${bare('j_book', '#ffb03a', 24)} Récompenses de cuisine</h2><div class="rewards">${P().book.map(r => line(r.n === 'stars' ? st >= BOOK().length : n >= r.n, r.n === 'stars' ? `${st}/${BOOK().length} ★` : `${n}/${r.n}`, r.name, r.n === 'stars' ? 'au moins une étoile à chaque plat' : r.desc)).join('')}
+    ${P().carnets.filter(x => !x.soon).map(x => { const L = BOOK().filter(d => d.carnet === x.id); return line(!!ck.carn?.[x.id], `${L.filter(d => ck.book[d.id]?.n).length}/${L.length}`, `${x.name} : ${x.reward}`, x.desc); }).join('')}</div>`, [{ t: 'Fermer' }]);
 }

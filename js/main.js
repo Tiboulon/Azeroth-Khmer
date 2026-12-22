@@ -41,7 +41,7 @@ const clsOf = c => D.classes.classes[c.cls];
 /* ============ Démarrage ============ */
 async function boot() {
   emojiIcons();   // émojis du jeu → icônes (statuts, effets, messages), partout à l'affichage
-  setProfUI({ hudHTML, tabsHTML, hub: () => hub(), review: () => review(), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);
@@ -359,6 +359,11 @@ function unitStep(c, keep) {
     return { u, kind: 'dung', label: `Donjon · ${d.name}${bs ? ` · ${bs.name}` : ''}` };
   }
   return undefined;
+}
+// Prochain boss de donjon à battre (ardoise de la Cuisine) ; live : seulement si le donjon est déjà ouvert (mission du docteur)
+function nextBoss(c, live) {
+  const st = nextStep(c), u = st?.u; if (!u || (live && st.kind !== 'dung')) return null;
+  const did = dungeonOf(c, u); return D.dungeons[did]?.bosses.find(x => !bossDone(c, did, x)) || null;
 }
 function mapView(c) {
   const errs = Object.keys(c.errors).length;
@@ -1797,13 +1802,13 @@ function startBoss(u, b) {
     runSession({ title: b.name, mode: 'combat', a2: !isA1(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, ...drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer), onEnd: res => finishBoss(u, b, res) });
   });
 }
-function review() {
+function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
   goPart('a1');   // la révision mélange toutes les unités : toujours au format A1 (français)
   const c = me();
   const all = [];
   D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
-  runSession({ title: 'Révision', mode: 'review', items: shuffle(all).slice(0, 12), onEnd: res => finishReview(res) });
+  runSession({ title: 'Révision', mode: 'review', items: (only ? [...shuffle(all.filter(x => x.key.startsWith(only + '.'))), ...shuffle(all.filter(x => !x.key.startsWith(only + '.')))] : shuffle(all)).slice(0, 12), onEnd: res => finishReview(res) });
 }
 
 /* ============ Session : quête ou combat ============ */
@@ -1825,7 +1830,7 @@ function runSession(cfg) {
   const prep = it => { it = heroize(it, c.faction); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
-  c._healed = 0;   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
+  c._healed = 0; c._rev = [];   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, DF = dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
     // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
@@ -2383,7 +2388,7 @@ function runSession(cfg) {
         if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20 * (R.adren > 0 ? 2 : 1));
       }
       if (cfg.mode === 'review' && c.errors[it.key]) {
-        c.errors[it.key]--;
+        c.errors[it.key]--; (c._rev = c._rev || []).push(it.key);
         if (c.errors[it.key] <= 0) {
           delete c.errors[it.key]; c._healed = (c._healed || 0) + 1;
           if (c.cls === 'warlock') { const n = 1 + (TL.shardK || 0); c.shards = (c.shards || 0) + n; setTimeout(() => floatText(`💜 +${n} fragment${n > 1 ? 's' : ''} d'âme`), 300); }   // passif du Démoniste

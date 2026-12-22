@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.82.0 — La Cuisine refaite, quatre gestes, missions du docteur
+*22 décembre 2026*
+
+- Cuisine : la page passe de presque 6 écrans à environ 1,5. « L'ardoise du jour » propose trois plats (progresser, prochain boss, défi), les commandes ont leur onglet « L'auberge » et les explications sont derrière le « ? ». Toucher un plat ouvre sa fiche : cuisiner, manger, vendre, apprendre.
+- Carnets de recettes par région : Royaumes de l'Est, Marais et savanes, Tables d'Angkor (et bientôt la Côte de Strangleronce). Un carnet complet donne 10 pa et un outil : Four nain (fournées de 5), Glacière de Gadgetzan (+2 places au garde-manger), Mortier de pierre d'Angkor et le titre « Gardien des saveurs » (une erreur ne coûte plus l'étoile).
+- Maîtrise : chaque plat a trois étoiles, une par réussite sans faute. À trois étoiles, il se prépare en fournée d'un seul geste, sans mini-jeu ni points. Les plats déjà étoilés gardent leurs progrès, selon le nombre de fois où ils ont été cuisinés.
+- Trois nouveaux gestes en plus de la marmite. Gril : écouter le chef et faire le bon geste avant que ça brûle. Mortier : écrire le nom de l'ingrédient, morceau par morceau. Wok : remettre la consigne dans l'ordre. Quatre fautes et le plat est perdu.
+- Commandes de l'auberge : mêmes règles, toujours à la marmite.
+- Secourisme : le docteur donne une mission par jour, sur une ligne (revoir les erreurs d'une leçon, soigner deux erreurs, fabriquer deux bandages…). Elle rapporte 4 points et un bandage ; cinq missions dans la semaine donnent une trousse garnie.
+- Cuisine au maximum : le message ne parle plus de « recette verte » quand le métier est plafonné.
+
 ## 0.81.0 — Équipement de quête en A2, combats lisibles
 *22 décembre 2026*
 

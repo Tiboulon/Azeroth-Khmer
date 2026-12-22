@@ -197,7 +197,7 @@ export function speakSeq(list, onStep, { slow = false } = {}) {
   next();
   return () => { if (tok === seqTok) { seqTok++; onStep?.(-1); } };
 }
-export function speak(text, opts) { seqTok++; return say1(text, opts); }
+export function speak(text, opts) { seqTok++; window.__azkSay?.(text); return say1(text, opts); }   // __azkSay : tests automatiques
 // Mots isolés dont la lecture diffère de l'écriture (lexique, paires) : ស « blanc » se dit សរ.
 // La lettre ស seule (zone d'écriture, alphabet) garde son propre son.
 export const WORD_SAY = { 'ស': 'សរ' };

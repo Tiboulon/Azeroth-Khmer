@@ -24,7 +24,11 @@
       "name": "Secourisme",
       "icon": "p_firstaid",
       "color": "#ff7a6a",
-      "how": ["Monte en corrigeant tes erreurs à la Révision : 2 points par erreur soignée, 5 par séance terminée.", "Fabriquer des bandages rapporte aussi des points selon leur couleur, et +3 la première fois.", "Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points."],
+      "how": [
+        "Monte en corrigeant tes erreurs à la Révision : 2 points par erreur soignée, 5 par séance terminée.",
+        "Fabriquer des bandages rapporte aussi des points selon leur couleur, et +3 la première fois.",
+        "Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points."
+      ],
       "master": {
         "A": [
           "Docteur Gustaf VanHowzen",
@@ -45,8 +49,12 @@
       "name": "Pêche",
       "icon": "p_fishing",
       "color": "#5fb3ff",
-      "how": ["Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.", "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.", "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
-        "Les quêtes hebdomadaires de Nat donnent aussi des points."],
+      "how": [
+        "Les poissons parlent khmer : écoute-les et ferre celui que Nat Pagle demande.",
+        "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.",
+        "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
+        "Les quêtes hebdomadaires de Nat donnent aussi des points."
+      ],
       "master": {
         "A": [
           "Nat Pagle",
@@ -67,8 +75,13 @@
       "name": "Cuisine",
       "icon": "p_cooking",
       "color": "#ffb03a",
-      "how": ["Lis la recette en khmer et glisse les ingrédients dans la marmite, dans l'ordre et avec les bonnes quantités (chiffres khmers, ស្លាបព្រា = cuillère). Ordre et quantités changent à chaque plat. Un compteur indique combien tu as mis de chaque ingrédient ; valide quand tu penses avoir fini.", "Chaque recette a une couleur selon ta Cuisine. Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points. +3 la première fois que tu réussis une recette.", "Un plat te nourrit pendant 4 séances : chaque leçon, révision ou combat en consomme une.", "Un donjon compte 4 boss : un plat tient donc tout un donjon.",
-        "Commandes de l'auberge : chaque jour, des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé."],
+      "how": [
+        "Quatre façons de cuisiner. Marmite : lis la recette et dose. Gril : écoute le chef et fais le bon geste. Mortier : écris l'ingrédient. Wok : remets la consigne dans l'ordre.",
+        "Un plat sans faute donne une étoile. À 3 étoiles, il est maîtrisé : tu le prépares en fournée, d'un seul geste, mais sans points de Cuisine.",
+        "Couleur de la recette : orange 2 points · jaune 1 · vert 1 une fois sur deux · gris plus rien. +3 la première fois.",
+        "Un plat te nourrit pendant 4 séances (leçon, révision ou combat) : de quoi faire tout un donjon.",
+        "L'auberge : des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé."
+      ],
       "master": {
         "A": [
           "Daryl Riknussan",
@@ -88,37 +101,51 @@
   },
   "mats": {
     "linen": {
-      "km": "ក្រណាត់", "gloss": "tissu", "name": "Étoffe de lin",
+      "km": "ក្រណាត់",
+      "gloss": "tissu",
+      "name": "Étoffe de lin",
       "icon": "m_cloth",
       "color": "#e8dcc0"
     },
     "wool": {
-      "km": "រោមចៀម", "gloss": "laine de mouton", "name": "Étoffe de laine",
+      "km": "រោមចៀម",
+      "gloss": "laine de mouton",
+      "name": "Étoffe de laine",
       "icon": "m_wool",
       "color": "#d8b48a"
     },
     "boar": {
-      "km": "សាច់ជ្រូកព្រៃ", "gloss": "viande de porc sauvage", "name": "Viande de sanglier",
+      "km": "សាច់ជ្រូកព្រៃ",
+      "gloss": "viande de porc sauvage",
+      "name": "Viande de sanglier",
       "icon": "m_meat",
       "color": "#d26a5a"
     },
     "murloc": {
-      "km": "ជើងកង្កែប", "gloss": "cuisses de grenouille", "name": "Patte de murloc",
+      "km": "ជើងកង្កែប",
+      "gloss": "cuisses de grenouille",
+      "name": "Patte de murloc",
       "icon": "m_frogleg",
       "color": "#7fc48a"
     },
     "kodo": {
-      "km": "សាច់គោ", "gloss": "viande de bœuf", "name": "Viande de kodo",
+      "km": "សាច់គោ",
+      "gloss": "viande de bœuf",
+      "name": "Viande de kodo",
       "icon": "m_steak",
       "color": "#c8563f"
     },
     "dragonegg": {
-      "km": "ពងនាគកូន", "gloss": "œufs de bébé dragon", "name": "Œufs de dragonnet",
+      "km": "ពងនាគកូន",
+      "gloss": "œufs de bébé dragon",
+      "name": "Œufs de dragonnet",
       "icon": "m_egg",
       "color": "#ff8a3a"
     },
     "prahok": {
-      "km": "ប្រហុក", "gloss": "prahok", "name": "Pâte de poisson fermentée",
+      "km": "ប្រហុក",
+      "gloss": "prahok",
+      "name": "Pâte de poisson fermentée",
       "icon": "m_jar",
       "color": "#b89b6a"
     }
@@ -483,7 +510,193 @@
       "sauce de poisson"
     ]
   },
-  "inn": {"keeper": {"A": ["Aubergiste Allison", "Hurlevent"], "H": ["Aubergiste Abeqwa", "le Poste de Librevent"]}, "keeperLine": {"A": "« Mes clients ont des goûts bien à eux ! Lis bien leur mot avant de cuisiner, je fournis tout. »", "H": "« Les voyageurs de Mulgore ont faim, et chacun a ses envies. Lis leur mot, mes réserves sont à toi. »"}, "clients": {"A": ["Garde Thomas", "Remy « Deux-Fois »", "Maybell Maclure", "Tommy Joe Champierre", "Maréchal Dughan", "Mère Fièrebois", "Corbett Schneider", "Frère Wilhelm"], "H": ["Brave Ventsauvage", "Mull Mornecorne", "Grunt Gargal", "Harken Mornecorne", "Brave Grandsabots", "Chef Hawkwind", "Kawnie Grisetoile", "Ancien Plumevent"]}, "phrases": ["សូម", "មិនដាក់ប្រេងទេ", "ដាក់ប្រេងពីរដង", "ថែមប្រេង", "មិនដាក់អំបិលទេ", "ដាក់អំបិលពីរដង", "ថែមអំបិល", "មិនដាក់ម្សៅទេ", "ដាក់ម្សៅពីរដង", "ថែមម្សៅ", "មិនដាក់ទឹកទេ", "ដាក់ទឹកពីរដង", "ថែមទឹក", "មិនដាក់ខ្ញីទេ", "ដាក់ខ្ញីពីរដង", "ថែមខ្ញី", "មិនដាក់ស្លឹកគ្រៃទេ", "ដាក់ស្លឹកគ្រៃពីរដង", "ថែមស្លឹកគ្រៃ", "មិនដាក់ម្រេចទេ", "ដាក់ម្រេចពីរដង", "ថែមម្រេច", "មិនដាក់ខ្ទឹមសទេ", "ដាក់ខ្ទឹមសពីរដង", "ថែមខ្ទឹមស", "មិនដាក់ដំឡូងទេ", "ដាក់ដំឡូងពីរដង", "ថែមដំឡូង", "មិនដាក់ការ៉ុតទេ", "ដាក់ការ៉ុតពីរដង", "ថែមការ៉ុត", "មិនដាក់ស៊ុតទេ", "ដាក់ស៊ុតពីរដង", "ថែមស៊ុត", "មិនដាក់ម្ទេសទេ", "ដាក់ម្ទេសពីរដង", "ថែមម្ទេស", "មិនដាក់ខ្ទឹមក្រហមទេ", "ដាក់ខ្ទឹមក្រហមពីរដង", "ថែមខ្ទឹមក្រហម", "មិនដាក់ស្លឹកចេកទេ", "ដាក់ស្លឹកចេកពីរដង", "ថែមស្លឹកចេក", "មិនដាក់ក្រូចឆ្មាទេ", "ដាក់ក្រូចឆ្មាពីរដង", "ថែមក្រូចឆ្មា", "មិនដាក់ស្ករទេ", "ដាក់ស្ករពីរដង", "ថែមស្ករ", "មិនដាក់ខ្ទិះដូងទេ", "ដាក់ខ្ទិះដូងពីរដង", "ថែមខ្ទិះដូង", "មិនដាក់បាយទេ", "ដាក់បាយពីរដង", "ថែមបាយ", "មិនដាក់ទឹកត្រីទេ", "ដាក់ទឹកត្រីពីរដង", "ថែមទឹកត្រី"], "rep": [[10, "Louche de l'aubergiste", "+5 % d'Inspiration en Cuisine", "ladle"], [25, "Titre « le Chef de l'auberge »", "un titre à porter", "title:, le Chef de l'auberge"], [40, "Carnet de commandes", "+1 commande par jour", "orders"], [60, "Bocal à pourboires", "pourboires +25 %", "tip"], [80, "Grande canne à pêche en fer", "+5 % d'Inspiration en Pêche, ferrage plus rapide", "rod2"], [110, "Titre « l'Hôte des voyageurs »", "un titre à porter", "title:, l'Hôte des voyageurs"], [140, "Garde-manger agrandi", "+2 places dans le garde-manger", "pantry"], [180, "Commis de cuisine", "chaque commande servie donne 1 point de Cuisine", "cookpts"], [230, "Clientèle fidèle", "pourboires +50 % au lieu de +25 %", "tip2"], [300, "Canne à pêche en arcanite et titre « Exalté de l'auberge »", "+5 % d'Inspiration en Pêche, ferrage encore plus rapide", "rod3|title:, Exalté de l'auberge"]], "standings": [[0, "Neutre", "#c9b48a"], [10, "Amical", "#5fd068"], [40, "Honoré", "#2f8cff"], [110, "Révéré", "#14c8b4"], [300, "Exalté", "#c86bff"]]},
+  "inn": {
+    "keeper": {
+      "A": [
+        "Aubergiste Allison",
+        "Hurlevent"
+      ],
+      "H": [
+        "Aubergiste Abeqwa",
+        "le Poste de Librevent"
+      ]
+    },
+    "keeperLine": {
+      "A": "« Mes clients ont des goûts bien à eux ! Lis bien leur mot avant de cuisiner, je fournis tout. »",
+      "H": "« Les voyageurs de Mulgore ont faim, et chacun a ses envies. Lis leur mot, mes réserves sont à toi. »"
+    },
+    "clients": {
+      "A": [
+        "Garde Thomas",
+        "Remy « Deux-Fois »",
+        "Maybell Maclure",
+        "Tommy Joe Champierre",
+        "Maréchal Dughan",
+        "Mère Fièrebois",
+        "Corbett Schneider",
+        "Frère Wilhelm"
+      ],
+      "H": [
+        "Brave Ventsauvage",
+        "Mull Mornecorne",
+        "Grunt Gargal",
+        "Harken Mornecorne",
+        "Brave Grandsabots",
+        "Chef Hawkwind",
+        "Kawnie Grisetoile",
+        "Ancien Plumevent"
+      ]
+    },
+    "phrases": [
+      "សូម",
+      "មិនដាក់ប្រេងទេ",
+      "ដាក់ប្រេងពីរដង",
+      "ថែមប្រេង",
+      "មិនដាក់អំបិលទេ",
+      "ដាក់អំបិលពីរដង",
+      "ថែមអំបិល",
+      "មិនដាក់ម្សៅទេ",
+      "ដាក់ម្សៅពីរដង",
+      "ថែមម្សៅ",
+      "មិនដាក់ទឹកទេ",
+      "ដាក់ទឹកពីរដង",
+      "ថែមទឹក",
+      "មិនដាក់ខ្ញីទេ",
+      "ដាក់ខ្ញីពីរដង",
+      "ថែមខ្ញី",
+      "មិនដាក់ស្លឹកគ្រៃទេ",
+      "ដាក់ស្លឹកគ្រៃពីរដង",
+      "ថែមស្លឹកគ្រៃ",
+      "មិនដាក់ម្រេចទេ",
+      "ដាក់ម្រេចពីរដង",
+      "ថែមម្រេច",
+      "មិនដាក់ខ្ទឹមសទេ",
+      "ដាក់ខ្ទឹមសពីរដង",
+      "ថែមខ្ទឹមស",
+      "មិនដាក់ដំឡូងទេ",
+      "ដាក់ដំឡូងពីរដង",
+      "ថែមដំឡូង",
+      "មិនដាក់ការ៉ុតទេ",
+      "ដាក់ការ៉ុតពីរដង",
+      "ថែមការ៉ុត",
+      "មិនដាក់ស៊ុតទេ",
+      "ដាក់ស៊ុតពីរដង",
+      "ថែមស៊ុត",
+      "មិនដាក់ម្ទេសទេ",
+      "ដាក់ម្ទេសពីរដង",
+      "ថែមម្ទេស",
+      "មិនដាក់ខ្ទឹមក្រហមទេ",
+      "ដាក់ខ្ទឹមក្រហមពីរដង",
+      "ថែមខ្ទឹមក្រហម",
+      "មិនដាក់ស្លឹកចេកទេ",
+      "ដាក់ស្លឹកចេកពីរដង",
+      "ថែមស្លឹកចេក",
+      "មិនដាក់ក្រូចឆ្មាទេ",
+      "ដាក់ក្រូចឆ្មាពីរដង",
+      "ថែមក្រូចឆ្មា",
+      "មិនដាក់ស្ករទេ",
+      "ដាក់ស្ករពីរដង",
+      "ថែមស្ករ",
+      "មិនដាក់ខ្ទិះដូងទេ",
+      "ដាក់ខ្ទិះដូងពីរដង",
+      "ថែមខ្ទិះដូង",
+      "មិនដាក់បាយទេ",
+      "ដាក់បាយពីរដង",
+      "ថែមបាយ",
+      "មិនដាក់ទឹកត្រីទេ",
+      "ដាក់ទឹកត្រីពីរដង",
+      "ថែមទឹកត្រី"
+    ],
+    "rep": [
+      [
+        10,
+        "Louche de l'aubergiste",
+        "+5 % d'Inspiration en Cuisine",
+        "ladle"
+      ],
+      [
+        25,
+        "Titre « le Chef de l'auberge »",
+        "un titre à porter",
+        "title:, le Chef de l'auberge"
+      ],
+      [
+        40,
+        "Carnet de commandes",
+        "+1 commande par jour",
+        "orders"
+      ],
+      [
+        60,
+        "Bocal à pourboires",
+        "pourboires +25 %",
+        "tip"
+      ],
+      [
+        80,
+        "Grande canne à pêche en fer",
+        "+5 % d'Inspiration en Pêche, ferrage plus rapide",
+        "rod2"
+      ],
+      [
+        110,
+        "Titre « l'Hôte des voyageurs »",
+        "un titre à porter",
+        "title:, l'Hôte des voyageurs"
+      ],
+      [
+        140,
+        "Garde-manger agrandi",
+        "+2 places dans le garde-manger",
+        "pantry"
+      ],
+      [
+        180,
+        "Commis de cuisine",
+        "chaque commande servie donne 1 point de Cuisine",
+        "cookpts"
+      ],
+      [
+        230,
+        "Clientèle fidèle",
+        "pourboires +50 % au lieu de +25 %",
+        "tip2"
+      ],
+      [
+        300,
+        "Canne à pêche en arcanite et titre « Exalté de l'auberge »",
+        "+5 % d'Inspiration en Pêche, ferrage encore plus rapide",
+        "rod3|title:, Exalté de l'auberge"
+      ]
+    ],
+    "standings": [
+      [
+        0,
+        "Neutre",
+        "#c9b48a"
+      ],
+      [
+        10,
+        "Amical",
+        "#5fd068"
+      ],
+      [
+        40,
+        "Honoré",
+        "#2f8cff"
+      ],
+      [
+        110,
+        "Révéré",
+        "#14c8b4"
+      ],
+      [
+        300,
+        "Exalté",
+        "#c86bff"
+      ]
+    ]
+  },
   "dishes": [
     {
       "id": "goujons",
@@ -504,7 +717,9 @@
       "icon": "d_fried",
       "eff": "+5 % d'XP",
       "cost": 0,
-      "lore": "Le plat du pêcheur pressé : une poignée de goujons, de la farine et une poêle bien chaude."
+      "lore": "Le plat du pêcheur pressé : une poignée de goujons, de la farine et une poêle bien chaude.",
+      "style": "pot",
+      "carnet": "est"
     },
     {
       "id": "moustachu",
@@ -525,7 +740,9 @@
       "icon": "d_stew",
       "eff": "Moustache de sage : ta première erreur de chaque combat ne coûte que la moitié des PV",
       "cost": 50,
-      "lore": "Un ragoût qui mijote longtemps, comme un vieux sage qui réfléchit avant de répondre."
+      "lore": "Un ragoût qui mijote longtemps, comme un vieux sage qui réfléchit avant de répondre.",
+      "style": "pot",
+      "carnet": "marais"
     },
     {
       "id": "murloc",
@@ -546,7 +763,9 @@
       "icon": "d_kebab",
       "eff": "Peau visqueuse : les assauts ratés font 15 % de dégâts en moins",
       "cost": 100,
-      "lore": "Mrglglgl ! Croquant dehors, gluant dedans. Les coups glissent dessus."
+      "lore": "Mrglglgl ! Croquant dehors, gluant dedans. Les coups glissent dessus.",
+      "style": "grill",
+      "carnet": "marais"
     },
     {
       "id": "crabe",
@@ -567,7 +786,35 @@
       "icon": "d_crab",
       "eff": "Pince-moi ! Chaque coup critique te rend 7 % de tes PV",
       "cost": 150,
-      "lore": "La gloire de Kep, au Cambodge : du crabe sauté au poivre vert de Kampot. On croque les pinces entre deux coups."
+      "lore": "La gloire de Kep, au Cambodge : du crabe sauté au poivre vert de Kampot. On croque les pinces entre deux coups.",
+      "style": "wok",
+      "carnet": "angkor",
+      "steps": [
+        [
+          "លាង|ក្ដាម|ឲ្យ|ស្អាត",
+          "Lave bien le crabe."
+        ],
+        [
+          "កាត់|ក្ដាម|ជា|បួនដុំ",
+          "Coupe le crabe en quatre morceaux."
+        ],
+        [
+          "ដាក់|ប្រេង|ក្នុង|ខ្ទះក្ដៅ",
+          "Mets l'huile dans la poêle chaude."
+        ],
+        [
+          "ចៀន|ខ្ទឹមស|ឲ្យ|ក្រអូប",
+          "Fais frire l'ail jusqu'à ce qu'il sente bon."
+        ],
+        [
+          "ថែម|ម្រេច|ហើយ|ឆា|បីនាទី",
+          "Ajoute le poivre et fais sauter trois minutes."
+        ],
+        [
+          "ញ៉ាំ|ពេល|នៅ|ក្ដៅៗ",
+          "Mange quand c'est encore bien chaud."
+        ]
+      ]
     },
     {
       "id": "ouest",
@@ -589,7 +836,9 @@
       "icon": "d_pot",
       "eff": "Plat réconfortant : +5 % de PV et plus de repos entre les séances",
       "cost": 200,
-      "lore": "La recette de Salma Saldean, à la ferme des Saldean. Elle réchauffe les soldats et les fermiers de la Marche de l'Ouest depuis des années."
+      "lore": "La recette de Salma Saldean, à la ferme des Saldean. Elle réchauffe les soldats et les fermiers de la Marche de l'Ouest depuis des années.",
+      "style": "pot",
+      "carnet": "est"
     },
     {
       "id": "truite",
@@ -610,7 +859,9 @@
       "icon": "d_fish",
       "eff": "+8 % de PV (et un sourire en acier)",
       "cost": 250,
-      "lore": "Une croûte si dure que les nains la cassent au marteau. Dedans, une truite tendre qui donne des forces."
+      "lore": "Une croûte si dure que les nains la cassent au marteau. Dedans, une truite tendre qui donne des forces.",
+      "style": "grill",
+      "carnet": "est"
     },
     {
       "id": "chili",
@@ -633,7 +884,35 @@
       "cost": 0,
       "drop": true,
       "hint": "On dit qu'un boss de donjon garde la recette dans ses poches…",
-      "lore": "Une recette volée à un dragonnet de la Montagne de Rochenoire. À ne pas manger près d'une bibliothèque."
+      "lore": "Une recette volée à un dragonnet de la Montagne de Rochenoire. À ne pas manger près d'une bibliothèque.",
+      "style": "wok",
+      "carnet": "est",
+      "steps": [
+        [
+          "ហាន់|ខ្ទឹមក្រហម|ឲ្យ|ល្អិត",
+          "Hache finement l'échalote."
+        ],
+        [
+          "ដាក់|ខ្ទះ|លើ|ភ្លើង",
+          "Mets la poêle sur le feu."
+        ],
+        [
+          "បំបែក|ពងនាគកូន|ដាក់|ក្នុងចាន",
+          "Casse les œufs de dragonnet dans un bol."
+        ],
+        [
+          "កុំ|ដាក់|ម្ទេស|ច្រើនពេក",
+          "Ne mets pas trop de piment !"
+        ],
+        [
+          "ចាក់|ពង|ចូល|ក្នុងខ្ទះ",
+          "Verse les œufs dans la poêle."
+        ],
+        [
+          "ញ៉ាំ|ហើយ|ត្រូវ|ផឹកទឹក",
+          "Après avoir mangé, il faut boire de l'eau."
+        ]
+      ]
     },
     {
       "id": "papillote",
@@ -654,7 +933,9 @@
       "icon": "d_leaf",
       "eff": "Œil de lynx : sur 2 questions à choix par combat, une mauvaise réponse s'efface d'emblée",
       "cost": 350,
-      "lore": "Cuit dans une feuille de bananier, comme au bord du Mékong. Le citron vert réveille les yeux."
+      "lore": "Cuit dans une feuille de bananier, comme au bord du Mékong. Le citron vert réveille les yeux.",
+      "style": "mortar",
+      "carnet": "angkor"
     },
     {
       "id": "loklak",
@@ -675,7 +956,35 @@
       "icon": "d_steak",
       "eff": "+8 % de critique",
       "cost": 400,
-      "lore": "Le lok lak cambodgien, avec sa sauce poivre, sel et citron vert… mais au kodo des Tarides. Tranchant comme une bonne réponse."
+      "lore": "Le lok lak cambodgien, avec sa sauce poivre, sel et citron vert… mais au kodo des Tarides. Tranchant comme une bonne réponse.",
+      "style": "wok",
+      "carnet": "marais",
+      "steps": [
+        [
+          "កាត់|សាច់គោ|ជា|ដុំតូចៗ",
+          "Coupe le bœuf en petits morceaux."
+        ],
+        [
+          "ដាក់|អំបិល|លើ|សាច់",
+          "Mets du sel sur la viande."
+        ],
+        [
+          "ទុក|សាច់|ដប់|នាទី",
+          "Laisse la viande dix minutes."
+        ],
+        [
+          "ឆា|សាច់|លើ|ភ្លើង|ខ្លាំង",
+          "Fais sauter la viande à feu vif."
+        ],
+        [
+          "ច្របាច់|ក្រូចឆ្មា|ដាក់|ម្រេច",
+          "Presse le citron vert sur le poivre."
+        ],
+        [
+          "ញ៉ាំ|ជាមួយ|បាយ|ក្ដៅៗ",
+          "Mange avec du riz bien chaud."
+        ]
+      ]
     },
     {
       "id": "saumon",
@@ -696,7 +1005,9 @@
       "icon": "d_smoke",
       "eff": "Repos du pêcheur : meilleure récupération entre deux boss",
       "cost": 500,
-      "lore": "Fumé lentement au bois d'Alterac. On le mange au calme, et on repart frais."
+      "lore": "Fumé lentement au bois d'Alterac. On le mange au calme, et on repart frais.",
+      "style": "grill",
+      "carnet": "est"
     },
     {
       "id": "prahok",
@@ -719,7 +1030,9 @@
       "cost": 0,
       "drop": true,
       "hint": "Une recette qui sent fort… Un boss de donjon la cache peut-être.",
-      "lore": "Le prahok, pâte de poisson fermentée du Cambodge, version désert de Tanaris. Son odeur fait reculer les ogres."
+      "lore": "Le prahok, pâte de poisson fermentée du Cambodge, version désert de Tanaris. Son odeur fait reculer les ogres.",
+      "style": "mortar",
+      "carnet": "marais"
     },
     {
       "id": "lutjan",
@@ -740,7 +1053,9 @@
       "icon": "d_flame",
       "eff": "Nageoires véloces : +4 secondes à chaque chrono",
       "cost": 700,
-      "lore": "Flambé au-dessus des sources chaudes de Feralas. Il donne au mangeur l'agilité d'un poisson dans le courant."
+      "lore": "Flambé au-dessus des sources chaudes de Feralas. Il donne au mangeur l'agilité d'un poisson dans le courant.",
+      "style": "grill",
+      "carnet": "marais"
     },
     {
       "id": "amok",
@@ -766,7 +1081,9 @@
       "cost": 0,
       "gift": true,
       "hint": "Nat Pagle t'apprendra cette recette le jour où tu lui montreras une Perche d'Angkor.",
-      "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple."
+      "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple.",
+      "style": "mortar",
+      "carnet": "angkor"
     },
     {
       "id": "samlor",
@@ -790,7 +1107,9 @@
       "cost": 0,
       "gift": true,
       "hint": "Une habitante du village garde cette recette de sa grand-mère : lis ses souvenirs (A2-02, « Quand j'étais petit »).",
-      "lore": "La soupe des grands-mères khmères : citronnelle, sauce de poisson et légumes, remuée longtemps sur le feu. Une seule cuillerée, et c'est toute une enfance qui revient."
+      "lore": "La soupe des grands-mères khmères : citronnelle, sauce de poisson et légumes, remuée longtemps sur le feu. Une seule cuillerée, et c'est toute une enfance qui revient.",
+      "style": "pot",
+      "carnet": "angkor"
     },
     {
       "id": "banquet",
@@ -812,7 +1131,9 @@
       "bg": true,
       "eff": "Avant un champ de bataille : toute ton escouade est rassasiée, +6 % de PV et +6 % d'attaque pour tout le match",
       "hint": "La recette secrète des chefs qui ont rempli tout leur livre, avec toutes les étoiles.",
-      "lore": "Une grande table dressée au milieu du camp : riz au lait de coco, saumon à la citronnelle, piment pour le courage. Les soldats qui en mangent se battent comme un seul homme."
+      "lore": "Une grande table dressée au milieu du camp : riz au lait de coco, saumon à la citronnelle, piment pour le courage. Les soldats qui en mangent se battent comme un seul homme.",
+      "style": "pot",
+      "carnet": "angkor"
     }
   ],
   "book": [
@@ -835,6 +1156,75 @@
       "name": "Toque de chef et recette du Banquet d'Azeroth",
       "title": ", Chef d'Azeroth",
       "desc": "toutes les étoiles du chef"
+    }
+  ],
+  "grill": {
+    "turnFish": [
+      "ត្រឡប់ត្រី",
+      "Retourne le poisson"
+    ],
+    "turnMeat": [
+      "ត្រឡប់សាច់",
+      "Retourne la viande"
+    ],
+    "up": [
+      "បន្ថែមភ្លើង",
+      "Monte le feu"
+    ],
+    "down": [
+      "បន្ថយភ្លើង",
+      "Baisse le feu"
+    ],
+    "wait": [
+      "ចាំបន្តិចសិន",
+      "Attends un peu"
+    ],
+    "out": [
+      "ឆ្អិនហើយ ដកចេញ!",
+      "C'est cuit, retire du feu !"
+    ],
+    "no": {
+      "salt": "កុំដាក់អំបិល",
+      "pepper": "កុំដាក់ម្រេច",
+      "oil": "កុំដាក់ប្រេង",
+      "flour": "កុំដាក់ម្សៅ",
+      "egg": "កុំដាក់ស៊ុត",
+      "sugar": "កុំដាក់ស្ករ",
+      "chili": "កុំដាក់ម្ទេស",
+      "lemongrass": "កុំដាក់ស្លឹកគ្រៃ"
+    }
+  },
+  "carnets": [
+    {
+      "id": "est",
+      "name": "Royaumes de l'Est",
+      "icon": "w_wood_axe",
+      "reward": "Four nain",
+      "desc": "tes fournées passent de 3 à 5 plats",
+      "fx": "oven"
+    },
+    {
+      "id": "marais",
+      "name": "Marais et savanes",
+      "icon": "w_oak",
+      "reward": "Glacière de Gadgetzan",
+      "desc": "+2 places dans le garde-manger",
+      "fx": "icebox"
+    },
+    {
+      "id": "angkor",
+      "name": "Tables d'Angkor",
+      "icon": "temple",
+      "reward": "Mortier de pierre d'Angkor et titre « Gardien des saveurs »",
+      "desc": "au gril, au wok et au mortier, une erreur ne coûte plus l'étoile",
+      "fx": "mortar",
+      "title": ", Gardien des saveurs"
+    },
+    {
+      "id": "strangle",
+      "name": "Côte de Strangleronce",
+      "icon": "w_island",
+      "soon": "Bientôt, avec la pêche d'A2"
     }
   ]
 }

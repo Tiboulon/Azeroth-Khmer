@@ -898,3 +898,33 @@ body.km-assist #ex.assaultq.critq .ex::before,body.km-hard #ex.assaultq.critq .e
 .fmsg.heal{border-color:#5fbf7088;color:#9be8a6}.fmsg.out{opacity:0;transform:translateY(-6px)}
 @keyframes fmsgin{from{opacity:0;transform:translateY(10px)}}
 .hpcol{min-width:104px}.hpcol .small{white-space:nowrap}.hpcol+.row{flex:0 1 auto;min-width:0}.hpcol+.row .abil:first-child{min-width:0;font-size:.8rem;line-height:1.15}
+
+/* Cuisine v3 : ardoise, carnets, fiches ; gril, mortier, wok */
+.cookhead{padding:10px 12px;margin:10px 0}.cookhead .pbar{height:6px;margin:6px 0 0}.ctitle{font-size:1.15rem;color:var(--gold)}.cookhead .btn{flex:none;min-width:38px;padding:6px}
+.cstars{white-space:nowrap;font-size:.82rem;letter-spacing:1px}.cstars i{font-style:normal;color:#4a4036}.cstars i.on{color:#ffd24a}
+.slate{border-left:3px solid var(--sc);padding:10px}.slate .grow{min-width:0}.slate .grow>.small{display:block}.stag{flex:none;max-width:84px;text-align:center;font-size:.72rem;font-weight:700;line-height:1.15;color:var(--sc);border:1px solid var(--sc);border-radius:999px;padding:3px 8px}
+.larder{margin-top:12px}.larder .chips{margin-top:6px}.larder .chip{min-height:36px;background:#1c1712}
+.carnets,.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.carnet,.dtile{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:1px solid var(--line);border-radius:12px;background:#0004;color:inherit;font:inherit;text-align:center;line-height:1.2;cursor:pointer;min-width:0}
+.carnet .pbar{width:100%;height:5px;margin:4px 0 0}.carnet.full{border-color:#ffd24a88}.carnet.soon{opacity:.6;cursor:default;border-style:dashed}
+em.neu{font-style:normal;font-size:.74rem;font-weight:700;color:#ff9a4a}.small.neu{color:#ff9a4a}
+.dtile.unk b{color:var(--muted)}.dtile.gold{border-color:#ffd24a88;background:#ffd24a0d}.dtile .cdot{position:absolute;right:9px;top:9px}.cdot{display:inline-block;width:9px;height:9px;border-radius:50%}.dtile .dst{margin-top:auto;font-size:.76rem}
+.modal ul.how{margin:6px 0;padding-left:18px}.modal ul.how li{margin:6px 0}
+.aidm.done{border-left-color:#5fbf70}
+.gbar{justify-content:space-between;margin-top:6px}.gerr{display:inline-flex;gap:5px}.gerr i{width:12px;height:12px;border-radius:50%;background:#5fbf70}.gerr i.lost{background:#5a2018}
+.grillz{position:relative;height:138px;margin:8px 0;border-radius:12px;background:linear-gradient(#1a120c,#2a160c);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.grillz:after{content:"";position:absolute;left:12%;right:12%;bottom:42px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,#8a8078 0 10px,#4a443e 10px 16px)}
+.gfood{--done:0;position:relative;z-index:2;margin-bottom:26px;filter:brightness(calc(1.15 - var(--done)*.3)) saturate(calc(.7 + var(--done)*.5));transition:transform .35s}.gfood.flip{transform:scaleY(-1)}
+.gfire{position:absolute;bottom:2px;display:flex;gap:6px;transition:transform .3s;transform-origin:bottom}.gfire .gi-bare{animation:flick .5s infinite alternate;transform-origin:bottom}.gfire .gi-bare:nth-child(even){animation-delay:.25s}.gfire.hot{transform:scale(1.25)}
+.gjump>*{animation:plop .35s}.gburn{animation:shake .4s;filter:brightness(.45)}.gtoss>*{animation:gtoss .42s ease-out}@keyframes gtoss{40%{transform:translateY(-34px) rotate(150deg)}100%{transform:rotate(360deg)}}
+.wokz:after{display:none}.wokpan{position:absolute;bottom:36px;width:150px;height:34px;border-radius:0 0 75px 75px;background:#3a3632;border-top:4px solid #6a645e;z-index:1}.wokz .gfood{margin-bottom:46px}
+.gtime{height:6px;border-radius:3px;background:#0006;overflow:hidden}.gtime i{display:block;height:100%;width:100%;background:#5fbf70;border-radius:3px}.gtime i.hot{background:#ff5a46}
+.gorder{display:flex;align-items:center;gap:10px;margin:10px 0;min-height:54px}.gsaid{flex:1;min-width:0;display:flex;flex-direction:column}.gsaid .km{font-size:1.2rem}.rsay.big{flex:none;width:48px;height:48px;padding:0;border:1px solid var(--gold2);border-radius:50%;background:#3a2c1a;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.gbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gbtn{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:6px 2px;border:1px solid #5a4028;border-radius:10px;background:#1c1712;color:inherit;font:inherit;font-size:.74rem;line-height:1.1;cursor:pointer;touch-action:manipulation}
+.gok{border-color:#5fbf70!important;background:#17301c!important}.gko{border-color:#ff5a46!important;background:#3a1612!important;animation:shake .4s}
+.mortz{display:flex;align-items:center;gap:12px;margin:8px 0;padding:6px 12px;border-radius:12px;background:linear-gradient(#1a120c,#2a1e14)}.mdone{display:grid;grid-template-columns:repeat(3,auto);gap:8px;flex:1;justify-content:start}.mdone span{display:inline-flex}.mbowl{position:relative;width:110px;height:112px;display:flex;align-items:flex-end;justify-content:center}.bowl{position:relative;z-index:2}
+.mword{flex-direction:row;align-items:center;gap:8px;font-size:1.1rem}
+.mslots,.wline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 12px;min-height:52px}.mslots span,.wline span{min-width:44px;height:52px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border-bottom:3px solid #5a4028;font-size:1.5rem}.wline span{font-size:1.15rem;height:44px}.mslots span.on,.wline span.on{border-color:var(--gold)}.mslots.ok span,.wline.ok span{border-color:#5fbf70;color:#9be8a6}
+.mtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.mt{appearance:none;min-width:56px;min-height:54px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:#2a2118;color:var(--text);font-size:1.5rem;cursor:pointer;touch-action:manipulation}.wtiles .mt{font-size:1.15rem}.mt:disabled{opacity:.2}.mt.tip{border-color:#ffd24a;box-shadow:0 0 0 2px #ffd24a55}
+.wfr{text-align:center;font-weight:700;margin:10px 0 4px}.gst.glost .grillz,.gst.glost .mortz{filter:brightness(.5) grayscale(.5)}.gst.gwin .grillz,.gst.gwin .mortz{box-shadow:0 0 0 2px #ffd24a88}
+.bowl.pound{animation:pound .26s}@keyframes pound{40%{transform:translateY(8px) scale(1.04,.94)}}
