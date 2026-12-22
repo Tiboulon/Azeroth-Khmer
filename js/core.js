@@ -398,7 +398,30 @@ export function toast(html, ms = 2600) {
   const o = { y, h }; live.add(o);
   setTimeout(() => { p.remove(); live.delete(o); }, Math.min(dur, 7000));
 }
-export function floatText(txt, kind) { const d = document.createElement('div'); d.className = 'float' + (kind ? ' ' + kind : ''); d.textContent = txt; document.body.append(d); setTimeout(() => d.remove(), 1000); }
+// Textes de combat. Un simple chiffre (−1, −12…) s'envole au milieu ; tout message à lire va dans une petite pile
+// au-dessus du bas de l'écran : le temps de le lire (selon sa longueur), sans jamais en recouvrir un autre.
+const SHORT = /^[\s\p{Extended_Pictographic}\uFE0F\u200D]*[−+]?\d+[\s\p{Extended_Pictographic}\uFE0F]*$/u;
+export function floatText(txt, kind) {
+  txt = String(txt);
+  if (SHORT.test(txt)) {
+    const d = document.createElement('div'); d.className = 'float' + (kind ? ' ' + kind : ''); d.textContent = txt;
+    const n = document.querySelectorAll('.float').length; if (n) d.style.marginLeft = `${(n % 2 ? 1 : -1) * Math.ceil(n / 2) * 84}px`;   // deux chiffres en même temps : côte à côte
+    document.body.append(d); setTimeout(() => d.remove(), 1500); return;
+  }
+  let box = document.getElementById('fstack');
+  if (!box) { box = document.createElement('div'); box.id = 'fstack'; box.setAttribute('aria-live', 'polite'); document.body.append(box); }
+  // sous la réponse : grande pile au-dessus de « Continuer » ; question suivante : petite ligne tout en bas, pour ne pas couvrir les réponses
+  const lift = () => { const f = document.querySelector('.foot'); box.classList.toggle('mini', !f); box.style.bottom = `${f ? f.offsetHeight + 12 : 6}px`; };
+  const ms = Math.min(5200, 1700 + txt.length * 55);
+  const same = [...box.children].find(x => x.dataset.t === txt && !x.classList.contains('out'));
+  const d = same || document.createElement('div');
+  if (same) { d.dataset.n = +(d.dataset.n || 1) + 1; d.textContent = `${txt} ×${d.dataset.n}`; clearTimeout(d._t); }
+  else { d.className = 'fmsg' + (kind ? ' ' + kind : ''); d.dataset.t = txt; d.textContent = txt; box.append(d); }
+  while (box.children.length > 4) box.firstElementChild.remove();
+  lift(); requestAnimationFrame(lift);
+  if (!box._w) box._w = setInterval(() => { if (box.children.length) lift(); else { clearInterval(box._w); box._w = 0; } }, 100);
+  d._t = setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 350); }, ms);
+}
 export function modal(html, buttons = [{ t: 'OK' }]) {
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'modal-bg';

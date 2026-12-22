@@ -2804,5 +2804,125 @@
    "sta": 9,
    "int": 9
   }
+ },
+ "q11_cloak_A": {
+  "name": "Cape de colon du marais",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "agi": 4,
+   "str": 4
+  }
+ },
+ "q11_cloak_H": {
+  "name": "Cape de guetteuse du désert",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "agi": 4,
+   "str": 4
+  }
+ },
+ "q11_belt_A": {
+  "name": "Ceinturon de vétéran démobilisé",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "str": 5,
+   "int": 3
+  }
+ },
+ "q11_belt_H": {
+  "name": "Ceinturon de pêcheur de la côte",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "str": 5,
+   "int": 3
+  }
+ },
+ "q11_wrist_A": {
+  "name": "Brassards du nouveau départ",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "int": 5,
+   "spi": 3
+  }
+ },
+ "q11_wrist_H": {
+  "name": "Brassards de Proie-de-l'Ombre",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 6,
+   "int": 5,
+   "spi": 3
+  }
+ },
+ "q12_shoulders_A": {
+  "name": "Épaulières de l'orage",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "str": 4,
+   "agi": 4
+  }
+ },
+ "q12_shoulders_H": {
+  "name": "Épaulières du vent de sable",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "str": 4,
+   "agi": 4
+  }
+ },
+ "q12_chest_A": {
+  "name": "Tunique aux vieilles photos",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "int": 5,
+   "spi": 3
+  }
+ },
+ "q12_chest_H": {
+  "name": "Tunique des anciens",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "int": 5,
+   "spi": 3
+  }
+ },
+ "q12_legs_A": {
+  "name": "Jambières de grimpeur de saules",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "agi": 5,
+   "int": 3
+  }
+ },
+ "q12_legs_H": {
+  "name": "Jambières de grimpeur de rochers",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 7,
+   "agi": 5,
+   "int": 3
+  }
  }
 }

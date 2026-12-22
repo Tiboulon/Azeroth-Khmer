@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.81.0 — Équipement de quête en A2, combats lisibles
+*22 décembre 2026*
+
+- A2-01 et A2-02 : comme en A1, les quêtes 1, 3 et 5 donnent une pièce d'équipement (6 objets, avec leur nom selon la faction). Un peu au-dessus de l'équipement d'A1-10, en dessous du butin des donjons d'A2. Les quêtes déjà terminées sont prises en compte : les objets manquants arrivent à l'ouverture.
+- Combat : les messages (assaut paré, soins, pouvoirs, mécaniques du boss…) ne s'effacent plus en une seconde. Ils s'empilent au-dessus de « Continuer » et restent 2 à 5 secondes selon leur longueur, sans se recouvrir ; un message répété est compté (×2). À la question suivante, ils passent en petit tout en bas pour laisser les réponses visibles.
+- Combat : les dégâts restent affichés un peu plus longtemps, et deux chiffres en même temps s'affichent côte à côte.
+- Combat : passer vite à la suite n'annule plus les messages en attente.
+- Combat : les PV à trois chiffres tiennent sur une ligne et la barre de vie n'est plus écrasée par le bouton du pouvoir.
+
 ## 0.80.1 — Récompenses vérifiées, pêche sans remontée d'écran
 *22 décembre 2026*
 

@@ -21,7 +21,16 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a1-07.q1': 'q7_boots', 'a1-07.q3': 'q7_gloves', 'a1-07.q5': 'q7_cloak',
   'a1-08.q1': 'q8_wrist', 'a1-08.q3': 'q8_belt', 'a1-08.q5': 'q8_head',
   'a1-09.q1': 'q9_shoulders', 'a1-09.q3': 'q9_legs', 'a1-09.q5': 'q9_chest',
-  'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots' };
+  'a1-10.q1': 'q10_head', 'a1-10.q3': 'q10_gloves', 'a1-10.q5': 'q10_boots',
+  'a2-01.q1': 'q11_cloak', 'a2-01.q3': 'q11_belt', 'a2-01.q5': 'q11_wrist',
+  'a2-02.q1': 'q12_chest', 'a2-02.q3': 'q12_legs', 'a2-02.q5': 'q12_shoulders' };
+// Quêtes d'A2 terminées avant que leur équipement n'existe (v0.81.0) : donné une seule fois, à l'ouverture suivante
+function questGearCatchUp(c) {
+  const got = c.qgear = c.qgear || {}, out = [];
+  Object.entries(REWARD).forEach(([key, k]) => { if (!key.startsWith('a2') || !c.stars?.[key] || got[key]) return; got[key] = 1; const id = rewardKey(c, k); if (!c.inv.includes(id)) { giveItem(c, id); out.push(item(id).name); } });
+  if (!out.length) return;
+  saveLocal(); setTimeout(() => toast(`🎁 Équipement de quête reçu : <b>${out.map(esc).join(', ')}</b>. À voir dans ton sac.`, 6000), 500);
+}
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
 const ELITE_REWARD = { 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
@@ -66,7 +75,7 @@ async function boot() {
   await whatsNew();
   booting = false;
   if (me() && await payDue(me())) hub();
-  if (me()) loginReward(me());
+  if (me()) { questGearCatchUp(me()); loginReward(me()); }
 }
 
 /* ---- Nouveautés : journal des mises à jour (data/changelog.json, la version la plus récente en tête) ---- */
@@ -296,6 +305,7 @@ function hub() {
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
   wire[tab]?.(c);
+  if (!booting) questGearCatchUp(c);
   if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
   if (profOpen(c) && !c.profSeen && !booting) { c.profSeen = true; saveLocal(); modal(`<div class="center">${icon('anvil', { size: 64 })}</div><h2>Nouveau : les métiers</h2><p>Trois métiers secondaires s'ouvrent à toi, dans le nouvel onglet <b>Métiers</b> :</p><ul class="small"><li><b>Secourisme</b> : tes erreurs révisées deviennent des bandages, à utiliser entre deux boss.</li><li><b>Pêche</b> : 5 lancers par jour au ponton de Nat Pagle, avec des poissons qui parlent khmer.</li><li><b>Cuisine</b> : lis la recette en khmer, cuisine, et prends un plat avant tes combats.</li></ul><p class="small muted">Du tissu et des ingrédients tombent maintenant de tes quêtes et de tes combats.</p>`, [{ t: 'Voir les métiers', cls: 'primary' }, { t: 'Plus tard' }]).then(r => { if (r === 0) { tab = 'prof'; hub(); } }); }
 }
@@ -1279,7 +1289,7 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
       // mêlée : des lames qui s'entrechoquent, plus ou moins selon les dégâts du tour
       const blows = Math.min(3, Math.ceil((dealt[0] + dealt[1]) / 60)), sp = bgFast ? .3 : 1;
       for (let j = 0; j < blows; j++) sfx('clash', j * rnd2(.12, .3) * sp, rnd2(-.7, .7));
-      for (const x of hl) { beat(x.t, x.k, x.side); bgEvSfx(x); await wait(1100); }
+      for (const x of hl) { beat(x.t, x.k, x.side); bgEvSfx(x); await wait(Math.max(1100, 500 + String(x.t).length * 26)); }
       if (!hl.length) await wait(e.r > 0 ? 800 : 400);
       hl = [];
     }
@@ -1889,7 +1899,7 @@ function runSession(cfg) {
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     if ((c.bag?.potion || 0) > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins mineure">${icon('potion', { frame: false, size: 16, color: '#e0584a' })} ${c.bag.potion}</button>`;
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
-      <div class="row" style="margin-top:6px"><div class="grow"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
+      <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>
       ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
@@ -1918,10 +1928,10 @@ function runSession(cfg) {
     if (R.i > 0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
-      if (mid === 'zombies' && R.zombies) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.zombies)); later(() => floatText(`🧟 −${sc(M.dmg * R.zombies)}`), 50); if (R.hp <= 0) return death(); }
-      if (mid === 'nova' && M.awaken && R.awake) { R.hp = Math.max(0, R.hp - sc(M.awaken * R.awake)); later(() => floatText(`🗿 −${sc(M.awaken * R.awake)}`), 50); if (R.hp <= 0) return death(); }
-      if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; later(() => floatText('🌿 Le totem soigne Aggem (+1 cran)'), 50); }
-      if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); later(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
+      if (mid === 'zombies' && R.zombies) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.zombies)); setTimeout(() => floatText(`🧟 −${sc(M.dmg * R.zombies)}`), 50); if (R.hp <= 0) return death(); }
+      if (mid === 'nova' && M.awaken && R.awake) { R.hp = Math.max(0, R.hp - sc(M.awaken * R.awake)); setTimeout(() => floatText(`🗿 −${sc(M.awaken * R.awake)}`), 50); if (R.hp <= 0) return death(); }
+      if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; setTimeout(() => floatText('🌿 Le totem soigne Aggem (+1 cran)'), 50); }
+      if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); setTimeout(() => floatText(`⚡ Surcharge ! −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
     R.flag = mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
@@ -2042,7 +2052,7 @@ function runSession(cfg) {
   // un coup qui tombe : pendant la question (inAns = false) la mort peut arriver tout de suite
   const strike = (n, label, inAns, hard) => {
     const r = hurt(n, !hard);
-    if (r !== 'dodge') later(() => floatText(`${label} −${sc(n)}`), 120);
+    if (r !== 'dodge') setTimeout(() => floatText(`${label} −${sc(n)}`), 120);
     if (!inAns) { rehud(); if (R.hp <= 0 && !R.dead && !(R.spirit > 0)) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } }
   };
   const dots = () => R.dotsAt === R.i ? null : (R.dotsAt = R.i, every(() => {
@@ -2111,7 +2121,7 @@ function runSession(cfg) {
     const nm = S.name;
     floatText(`✦ ${nm} !`);
     switch (sid) {
-      case 'demo': later(() => floatText('Ce n\'était qu\'une démonstration'), 300); break;
+      case 'demo': setTimeout(() => floatText('Ce n\'était qu\'une démonstration'), 300); break;
       case 'smash': strike(40, '🔨', inAns); break;
       case 'bomb': strike(35, '☢️', inAns); break;
       case 'broadside': strike(46, '💥', inAns); break;
@@ -2120,14 +2130,14 @@ function runSession(cfg) {
       case 'quills': R.bleedTo = Date.now() + 5000; if (!inAns) dots(); break;
       case 'volley': [0, 350, 700].forEach(ms => later(() => !R.dead && strike(8, '🏹', inAns, true), ms)); break;
       case 'reap':
-        if ((c.bag.potion || 0) > 0) { c.bag.potion--; saveLocal(); later(() => floatText('🌾 Le golem fauche une potion !'), 200); if (!inAns) rehud(); }
+        if ((c.bag.potion || 0) > 0) { c.bag.potion--; saveLocal(); setTimeout(() => floatText('🌾 Le golem fauche une potion !'), 200); if (!inAns) rehud(); }
         else strike(23, '🌾', inAns);
         break;
-      case 'ritual': R.bossHP = Math.min(R.bossMax, R.bossHP + 2); later(() => floatText('🔥 Rituel achevé : +2 crans'), 200); if (!inAns) rehud(); break;
-      case 'howl': R.bossHP++; R.bossMax++; later(() => floatText('🐺 Un loup rejoint la meute : +1 cran'), 200); if (!inAns) rehud(); break;
-      case 'board': { const v = Math.min(c.copper, Math.max(20, Math.round(c.copper * .05))); c.copper -= v; saveLocal(); later(() => floatText(`🏴‍☠️ Il te vole ${money(v).replace(/<[^>]+>/g, '')}`), 200); break; }
+      case 'ritual': R.bossHP = Math.min(R.bossMax, R.bossHP + 2); setTimeout(() => floatText('🔥 Rituel achevé : +2 crans'), 200); if (!inAns) rehud(); break;
+      case 'howl': R.bossHP++; R.bossMax++; setTimeout(() => floatText('🐺 Un loup rejoint la meute : +1 cran'), 200); if (!inAns) rehud(); break;
+      case 'board': { const v = Math.min(c.copper, Math.max(20, Math.round(c.copper * .05))); c.copper -= v; saveLocal(); setTimeout(() => floatText(`🏴‍☠️ Il te vole ${money(v).replace(/<[^>]+>/g, '')}`), 200); break; }
       case 'warcry': R.warcry = true; if (!inAns) rehud(); break;
-      case 'hex': R.hexTotem = 2; later(() => floatText('🗿 Un totem vaudou se dresse'), 200); if (!inAns) rehud(); break;
+      case 'hex': R.hexTotem = 2; setTimeout(() => floatText('🗿 Un totem vaudou se dresse'), 200); if (!inAns) rehud(); break;
       case 'vanish': {
         // la question suivante devient une phrase à remettre en ordre, prise dans la réserve (sinon plus loin dans la file)
         const res = cfg.reserve || [];
@@ -2143,7 +2153,7 @@ function runSession(cfg) {
   function sigCounter() {
     const extra = ['bomb', 'broadside'].includes(sid) ? 2 : 1;
     R.bossHP = Math.max(0, R.bossHP - extra);
-    later(() => floatText(`✦ Riposte ! −${extra}`), 300);
+    setTimeout(() => floatText(`✦ Riposte ! −${extra}`), 300);
     if (sid === 'smash') R.skipAssault = true;
     if (sid === 'board') R.bonusCopper += 150;
     if (sid === 'curse') { const ab = k.ability; if (ab.kind === 'rage') R.rage = Math.min(100, R.rage + 50); else if (ab.kind === 'energy') R.energy = Math.min(100, R.energy + 30); else if (ab.kind === 'charges') R.charges++; }
@@ -2156,7 +2166,7 @@ function runSession(cfg) {
   function tAdd(it) { return (TL.time || 0) + (it?.frozen ? 60 : 0) + (['dlg', 'l', 'cv'].includes(it?.t) ? (TL.timeDlg || 0) : 0); }
   // assaut esquivé (Agilité, Bouclier divin, Mur protecteur…) : Revanche donne sa rage, comme pour une parade
   function avoided() { if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); }
-  function avenge() { if (TL.avenger && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Bouclier vengeur −1'), 200); } }
+  function avenge() { if (TL.avenger && R.bossHP > 1) { R.bossHP--; setTimeout(() => floatText('⚔️ Bouclier vengeur −1'), 200); } }
   function hurt(n, soft, perSec) {
     if (combat && R.spirit > 0) return 'dodge';
     if (combat && R.invuln > 0) { floatText('✨ Bouclier divin'); avenge(); return 'dodge'; }
@@ -2165,7 +2175,7 @@ function runSession(cfg) {
     if (R.shield && !soft) { sfx('shield'); R.shield = Math.max(0, +R.shield - 1); floatText(R.shield ? `🛡️ Protégé (encore ${R.shield})` : '🛡️ Protégé'); avenge(); return; }
     if (R.assaulting && TL.assaultIn) n = n * (1 - TL.assaultIn);
     // Agilité : chance d'esquiver un coup (erreur ou assaut), jamais les dégâts qui coulent (poison, gaz…)
-    if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { later(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
+    if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { setTimeout(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
     R.hp = Math.max(0, R.hp - Math.round((perSec ? Math.round(n * Math.sqrt(K)) : sc(n)) * (1 - Math.min(.5, TL.dmgIn)))); sfx('hit');
     if (combat && !soft) { document.body.classList.remove('hit'); void document.body.offsetWidth; document.body.classList.add('hit'); }
     const hb = $('.bar.hp i'); if (hb) hb.style.width = R.hp / R.hpMax * 100 + '%';
@@ -2244,10 +2254,10 @@ function runSession(cfg) {
   function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || {}).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
-    if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; later(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
+    if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
     ['invuln', 'mute', 'noAss', 'guard', 'demon', 'adren'].forEach(x => { if (R[x] > 0) R[x]--; });
-    if (R.poisonT > 0 && --R.poisonT === 0 && R.bossHP > 1) { R.bossHP--; later(() => floatText('🧪 Poison mortel −1'), 450); }
-    R.swp = R.swp.map(n => n - 1); if (R.swp.includes(0) && R.bossHP > 1) { R.bossHP--; later(() => floatText("🌑 Mot de l'ombre −1"), 500); } R.swp = R.swp.filter(n => n > 0);
+    if (R.poisonT > 0 && --R.poisonT === 0 && R.bossHP > 1) { R.bossHP--; setTimeout(() => floatText('🧪 Poison mortel −1'), 450); }
+    R.swp = R.swp.map(n => n - 1); if (R.swp.includes(0) && R.bossHP > 1) { R.bossHP--; setTimeout(() => floatText("🌑 Mot de l'ombre −1"), 500); } R.swp = R.swp.filter(n => n > 0);
     if (R.spirit > 0 && --R.spirit === 0 && R.hp <= 0) { R.hp = 0; later(() => death(), 600); }
   }
   function drink() {
@@ -2269,29 +2279,29 @@ function runSession(cfg) {
     if (combat && cfg.lvl && !info.silent) {
       R.atk = (R.atk || 0) + 1;
       if (R.atk % assEv === 0) {
-        if (R.prahok) { R.prahok = false; later(() => floatText('🤢 Haleine redoutable : le boss recule'), 260); }
-        else if (R.skipAssault) { R.skipAssault = false; later(() => floatText('💫 Encore sonné : pas d\'assaut'), 260); }
-        else if (R.noAss > 0) later(() => floatText('☄️ Gelé : pas d\'assaut'), 260);
+        if (R.prahok) { R.prahok = false; setTimeout(() => floatText('🤢 Haleine redoutable : le boss recule'), 260); }
+        else if (R.skipAssault) { R.skipAssault = false; setTimeout(() => floatText('💫 Encore sonné : pas d\'assaut'), 260); }
+        else if (R.noAss > 0) setTimeout(() => floatText('☄️ Gelé : pas d\'assaut'), 260);
         else if (ok) {
           R.assN++; R.warcry = false; sfx('shield');
           if (R.assCrit) {
             // assaut critique : la parade n'en arrête qu'une partie (les protections et l'esquive jouent comme pour un assaut)
             const n = assaultDmg(cfg.tier) * ASS_CRIT.parried; R.assaulting = true; const r = hurt(n, true); R.assaulting = false;
-            later(() => floatText(r === 'dodge' ? '🛡️ Assaut critique paré !' : `💥 Assaut critique paré à moitié −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260);
-          } else later(() => floatText('🛡️ Assaut paré !'), 260);
-          if (TL.parryGold) { c.copper += TL.parryGold; later(() => floatText(`💰 +${TL.parryGold} pc`), 700); }   // Amok royal d'Angkor
+            setTimeout(() => floatText(r === 'dodge' ? '🛡️ Assaut critique paré !' : `💥 Assaut critique paré à moitié −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260);
+          } else setTimeout(() => floatText('🛡️ Assaut paré !'), 260);
+          if (TL.parryGold) { c.copper += TL.parryGold; setTimeout(() => floatText(`💰 +${TL.parryGold} pc`), 700); }   // Amok royal d'Angkor
           if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage);
-          if (TL.riposte && R.bossHP > 1) { R.bossHP--; later(() => floatText('⚔️ Riposte −1'), 600); }
+          if (TL.riposte && R.bossHP > 1) { R.bossHP--; setTimeout(() => floatText('⚔️ Riposte −1'), 600); }
         }
-        else if (TL.shadowStep && !R.stepUsed) { R.assN++; R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); later(() => floatText('👤 Pas de l\'ombre : assaut esquivé'), 260); }
-        else if (R.iceB > 0) { R.assN++; R.iceB--; later(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
-        else { R.assN++; const n = assaultDmg(cfg.tier) * (R.assCrit ? ASS_CRIT.missed : 1), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; later(() => floatText(`${R.assCrit ? '💥 Assaut critique' : '⚔️ Assaut'}${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
+        else if (TL.shadowStep && !R.stepUsed) { R.assN++; R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); setTimeout(() => floatText('👤 Pas de l\'ombre : assaut esquivé'), 260); }
+        else if (R.iceB > 0) { R.assN++; R.iceB--; setTimeout(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
+        else { R.assN++; const n = assaultDmg(cfg.tier) * (R.assCrit ? ASS_CRIT.missed : 1), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; setTimeout(() => floatText(`${R.assCrit ? '💥 Assaut critique' : '⚔️ Assaut'}${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
           if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
-          if (landed && TL.frostArmor) { R.skipAssault = true; later(() => floatText(`🛡️ ${talentName('frostArmor')} : pas d'assaut au cycle suivant`), 600); } }
+          if (landed && TL.frostArmor) { R.skipAssault = true; setTimeout(() => floatText(`🛡️ ${talentName('frostArmor')} : pas d'assaut au cycle suivant`), 600); } }
       }
     }
-    if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); later(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
+    if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); setTimeout(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? end(true) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
@@ -2303,14 +2313,14 @@ function runSession(cfg) {
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
       if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
-      if (R.imp) { R.imp = false; later(() => floatText('😈 Diablotin banni'), 500); }
-      if (R.venom) { R.venom = 0; later(() => floatText('🐍 Le venin se dissipe'), 500); }
-      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) + R.rgn) * healK())); if (g > 0) { R.hp += g; later(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
-      if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
-      if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
-      if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; later(() => floatText('🛡️ Bouclier du croisé'), 300); }
+      if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
+      if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
+      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) + R.rgn) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
+      if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
+      if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
+      if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; setTimeout(() => floatText('🛡️ Bouclier du croisé'), 300); }
       if (mid === 'chain') R.chain = 0;
-      if (mid === 'thorns') { hurt(M.n, true); later(() => floatText(`🌵 −${sc(M.n)}`), 80); }
+      if (mid === 'thorns') { hurt(M.n, true); setTimeout(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
         if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
         const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) + (R.totem?.force || 0);
@@ -2335,14 +2345,14 @@ function runSession(cfg) {
           R.bubble--; R.noHit = true; crit = false;
           setTimeout(() => floatText(R.bubble ? '🔮 La bulle se fissure' : '🔮 Bulle crevée !'), 120);
         } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back);
-        if (crit && TL.critHeal && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * TL.critHeal)); R.hp += g; later(() => floatText(`🦀 Pince-moi ! +${g} PV`), 350); }
+        if (crit && TL.critHeal && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * TL.critHeal)); R.hp += g; setTimeout(() => floatText(`🦀 Pince-moi ! +${g} PV`), 350); }
         if (R.countered) { R.countered = false; sigCounter(); }
         if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText('🔮 Doan s\'enferme dans une bulle !'), 400); }
         if (mid === 'nova' && M.join && !R.joined && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.joined = true; R.bossHP += M.join; R.bossMax += M.join; setTimeout(() => floatText(`🪓 Ruuzlu rejoint son chef ! +${M.join}`), 400); }
         if (mid === 'static') { R.streak = (R.streak || 0) + 1; if (R.charge && R.streak >= M.clear) { R.charge = 0; setTimeout(() => floatText('⚡ Charges dissipées'), 400); } }
         if (mid === 'zombies' && R.zombies) { R.zombies--; setTimeout(() => floatText('🧟 Un zombie s\'effondre'), 400); }
         if (mid === 'nova' && M.rez && !R.rezzed && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.rezzed = true; R.bossHP = Math.min(R.bossMax, R.bossHP + M.rez); setTimeout(() => floatText(`✨ Whitemane relève Mograine ! +${M.rez}`), 400); }
-        if (back) later(() => floatText('🔥 Renvoyée ! −1'), 120);
+        if (back) setTimeout(() => floatText('🔥 Renvoyée ! −1'), 120);
         if (!R.noHit && R.bossHP > 0) {
           R.tOk++;
           // coups en plus des talents, chacun avec son nom à l'écran
@@ -2358,17 +2368,17 @@ function runSession(cfg) {
           if (R.madReady) { R.madReady = false; bonus.push(['🌀 Folie', 1 + (TL.madnessDmg || 0)]); }
           if (crit && TL.firstCritX && !R.fc) { R.fc = true; bonus.push(['🗡️ Froide détermination', 1]); }
           const extra = bonus.reduce((a, b) => a + b[1], 0);
-          if (extra) { R.bossHP = Math.max(0, R.bossHP - extra); bonus.forEach(([t, n], i) => later(() => floatText(`${t} −${n}`), 200 + i * 220)); }
+          if (extra) { R.bossHP = Math.max(0, R.bossHP - extra); bonus.forEach(([t, n], i) => setTimeout(() => floatText(`${t} −${n}`), 200 + i * 220)); }
           if (crit) {
             if (TL.critRage) R.rage = Math.min(100, R.rage + TL.critRage);
-            if (TL.critHeal && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.critHeal); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
-            if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; later(() => floatText('🧪 Empoisonné'), 300); }
+            if (TL.critHeal && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.critHeal); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
+            if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; setTimeout(() => floatText('🧪 Empoisonné'), 300); }
           }
           if (TL.comboRage && R.combo % 3 === 0) R.rage = Math.min(100, R.rage + TL.comboRage);
           if (TL.pyro && it.t === 'd' && firstTry) R.forceCrit = true;
           if (TL.stormStrike && isListen && firstTry) R.storm = true;
         }
-        if (R.tHeal && R.hp < R.hpMax / 2) { R.tHeal = false; const g = Math.round(R.hpMax * .25); R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`✨ ${talentName('heal25')} +${g} PV`, 'heal'), 300); }
+        if (R.tHeal && R.hp < R.hpMax / 2) { R.tHeal = false; const g = Math.round(R.hpMax * .25); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ ${talentName('heal25')} +${g} PV`, 'heal'), 300); }
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
         if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20 * (R.adren > 0 ? 2 : 1));
       }
@@ -2376,11 +2386,11 @@ function runSession(cfg) {
         c.errors[it.key]--;
         if (c.errors[it.key] <= 0) {
           delete c.errors[it.key]; c._healed = (c._healed || 0) + 1;
-          if (c.cls === 'warlock') { const n = 1 + (TL.shardK || 0); c.shards = (c.shards || 0) + n; later(() => floatText(`💜 +${n} fragment${n > 1 ? 's' : ''} d'âme`), 300); }   // passif du Démoniste
+          if (c.cls === 'warlock') { const n = 1 + (TL.shardK || 0); c.shards = (c.shards || 0) + n; setTimeout(() => floatText(`💜 +${n} fragment${n > 1 ? 's' : ''} d'âme`), 300); }   // passif du Démoniste
         }
       }
     } else {
-      if (!combat && TL.streakSave && !R.streakSaved && R.combo > 0) { R.streakSaved = true; later(() => floatText('🔥 Ferveur : ta série tient'), 200); } else R.combo = 0;
+      if (!combat && TL.streakSave && !R.streakSaved && R.combo > 0) { R.streakSaved = true; setTimeout(() => floatText('🔥 Ferveur : ta série tient'), 200); } else R.combo = 0;
       R.missed.add(it.key); sfx('ko');
       if (it.key && !it.key.startsWith('script.')) c.errors[it.key] = 2;
       // pas de seconde chance dans la même série : la question ratée part dans la révision
@@ -2414,12 +2424,12 @@ function runSession(cfg) {
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
         if (TL.firstErr && R.errs === 1) dmg = dmg / 2;
         if (R.demon > 0) { dmg *= 2; tag = '😈'; }
-        if (TL.madness) { R.mad++; if (R.mad >= TL.madness - (TL.madnessFast || 0)) { R.mad = 0; R.madReady = true; later(() => floatText('🌀 Folie chargée : frappe !'), 500); } }
+        if (TL.madness) { R.mad++; if (R.mad >= TL.madness - (TL.madnessFast || 0)) { R.mad = 0; R.madReady = true; setTimeout(() => floatText('🌀 Folie chargée : frappe !'), 500); } }
         R.lastErr = { hp: R.hp, i: R.i, errs: R.errs - 1 };
-        if (TL.dishFirstErr && R.errs === 1 && !info.landed) { dmg *= 1 - TL.dishFirstErr; later(() => floatText('🍲 Moustache de sage : dégâts réduits de moitié'), 400); }
-        if (R.tIgn && !info.landed) { R.tIgn = false; if (TL.ignoreErr === 'dungeon' && dungeonRun) DF.ign = true; dmg = 0; later(() => floatText(`🛡️ ${talentName('ignoreErr')} : aucun dégât`), 80); }
-        else if (!info.landed && hurt(dmg) !== 'dodge') later(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);   // un coup de signature tombé a déjà frappé
-        if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; later(() => floatText('💀 Parole de mort'), 80); }
+        if (TL.dishFirstErr && R.errs === 1 && !info.landed) { dmg *= 1 - TL.dishFirstErr; setTimeout(() => floatText('🍲 Moustache de sage : dégâts réduits de moitié'), 400); }
+        if (R.tIgn && !info.landed) { R.tIgn = false; if (TL.ignoreErr === 'dungeon' && dungeonRun) DF.ign = true; dmg = 0; setTimeout(() => floatText(`🛡️ ${talentName('ignoreErr')} : aucun dégât`), 80); }
+        else if (!info.landed && hurt(dmg) !== 'dodge') setTimeout(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);   // un coup de signature tombé a déjà frappé
+        if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; setTimeout(() => floatText('💀 Parole de mort'), 80); }
       }
       $('#ex .ex')?.classList.add('shake');
     }
@@ -2489,15 +2499,15 @@ function runSession(cfg) {
 
   // début de combat : Corruption et Puits de lumière (donjon), puis les totems du Chaman
   if (combat && dungeonRun) {
-    if (DF.corr) { DF.corr = 0; R.bossHP = Math.max(1, R.bossHP - 1); later(() => floatText('🦠 Corruption : le boss commence affaibli −1'), 600); }
-    if (DF.well) { const g = Math.round(R.hpMax * DF.well); DF.well = 0; R.hp = Math.min(R.hpMax, R.hp + g); later(() => floatText(`✨ Puits de lumière +${g} PV`, 'heal'), 900); }
+    if (DF.corr) { DF.corr = 0; R.bossHP = Math.max(1, R.bossHP - 1); setTimeout(() => floatText('🦠 Corruption : le boss commence affaibli −1'), 600); }
+    if (DF.well) { const g = Math.round(R.hpMax * DF.well); DF.well = 0; R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ Puits de lumière +${g} PV`, 'heal'), 900); }
   }
   if (combat && k.ability.id === 'glyph') glyphStart().then(() => { if (!R.dead) show(); });
   else if (combat && TL.totems) pickTotems().then(show); else show();
   // Glyphe arcanique (Mage Arcanes) : tracer un glyphe au doigt forge le sort du combat. Facultatif, sans chrono.
   async function glyphStart() {
     R.charges = 1; R.glyph = { tier: null, m: 0 };
-    if (TL.glyphRune && dungeonRun && DF.rune) { R.glyph = { tier: DF.rune, m: 3 }; DF.rune = 0; saveLocal(); later(() => floatText(`🔮 Rune gravée : ${GLYPHS[R.glyph.tier].spell} prête`), 600); return; }
+    if (TL.glyphRune && dungeonRun && DF.rune) { R.glyph = { tier: DF.rune, m: 3 }; DF.rune = 0; saveLocal(); setTimeout(() => floatText(`🔮 Rune gravée : ${GLYPHS[R.glyph.tier].spell} prête`), 600); return; }
     const ids = Object.keys(GLYPHS);
     app.innerHTML = hud() + '<div id="ex"></div>';
     const tier = await glyphPick(ids); if (!tier) return;
@@ -2700,7 +2710,7 @@ function examRoom(c, room, ri, list) {
       foot.className = 'foot ' + (ok ? 'good' : 'bad');
       foot.innerHTML = `<div class="inner"><div class="fb"><h3>${head}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${trig ? `<div class="small abilhit">💥 ${esc(A.name)} ! −1 point${R.i + 1 < list.length ? `, et ${esc(A.next || 'la prochaine question sera chronométrée')}` : ''}.</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
       document.body.append(foot);
-      if (trig) { sfx('hit'); later(() => floatText(`💥 ${A.name}`), 60); }
+      if (trig) { sfx('hit'); setTimeout(() => floatText(`💥 ${A.name}`), 60); }
       $('[data-sayf]', foot)?.addEventListener('click', () => replay(it));
       $('[data-next]', foot).onclick = () => { foot.remove(); R.i++; if (R.i >= list.length) finish(); else show(); };
     };
@@ -2843,6 +2853,7 @@ async function finishQuest(u, q, res) {
   const copper = Math.round((old ? 10 : 40 * res.stars * (D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
   c.stars[key] = Math.max(old, res.stars); mission(c, 'quest');
   const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
+  if (loot.length) (c.qgear = c.qgear || {})[key] = 1;
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
