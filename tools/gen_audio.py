@@ -44,7 +44,7 @@ _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u
 # ក « gorge, cou » après ឈឺ : la voix le lisait comme la consonne finale de ឈឺ (« chhek ») ; ករ se dit pareil que le mot ក.
 _NECK = re.compile(r"(?<=ឈឺ)ក(?![\u1780-\u17d3])")  # ។ peut suivre
 # Mots d'emprunt que la voix lit de travers : ស្ត្រេស « stressé » sortait « stré » ; on lui donne « strèh ».
-LOAN = {"ស្ត្រេស": "ស្ត្រែះ"}
+LOAN = {"ស្ត្រេស": "ស្ត្រេះ"}
 
 
 def _loan(t):
