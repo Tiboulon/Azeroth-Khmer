@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio } from './core.js';
-import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel } from './game.js';
+import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 
 let UI = {};   // fourni par main.js : hudHTML, tabsHTML, hub, review, wireTabs
@@ -261,9 +261,11 @@ function fishingView(c) {
   const go = () => castLine(c);
   $('[data-cast]').onclick = go;
 }
+// Retour au ponton après un lancer (prise, fil cassé, murloc, surprise) : l'écran reste où il est
+const pondBack = c => keepY(() => fishingView(c));
 function castLine(c) {
   const f = profOf(c).fishing, evening = castsLeft(c) === 0;
-  if (evening && !eveLeft(c)) return fishingView(c);
+  if (evening && !eveLeft(c)) return pondBack(c);
   if (!evening) f.casts = (f.casts || 0) + 1; else f.eve = (f.eve || 0) + 1;
   const bait = f.useBait && c.bag.bait > 0; if (bait) { c.bag.bait--; if (!c.bag.bait) f.useBait = false; }
   const boost = bait || !!f.frenzy; f.frenzy = false; saveLocal();
@@ -274,7 +276,7 @@ function castLine(c) {
     for (const s of P().surprises) { if (r < s.p) return surprise(c, s); r -= s.p; }
     const fish = rollFish(c, evening, boost), pool = talkPool(c);
     const kind = KIND_FALL[fish.says].find(k => pool[k].length >= 3) || KIND_FALL[fish.says].find(k => pool[k].length);
-    if (!kind) { toast('Les poissons sont muets aujourd\'hui (pas encore de voix enregistrées).'); return fishingView(c); }
+    if (!kind) { toast('Les poissons sont muets aujourd\'hui (pas encore de voix enregistrées).'); return pondBack(c); }
     const round = (skip) => makeTrio(pool[kind], fish, skip);
     const r1 = round();
     pondRound(c, fish, r1.target, r1.trio, evening, fish.rar >= 3 ? () => round(r1.target) : null);
@@ -320,7 +322,7 @@ function pondRound(c, fish, target, trio, evening, again) {
 async function murloc(c, target) {
   sfx('ko'); const f = profOf(c).fishing, lost = f.streak || 0; f.streak = 0; saveLocal();
   await modal(`<div class="center">${ico('f_murloc', '#7fc48a', 64)}</div><h2>Mrglglgl !</h2><p>Un murloc chapardeur file avec ton appât${lost >= 2 ? `, et ta série de ${lost} s'arrête` : ''}. Le bon poisson disait : <b>${esc(target.fr)}</b>.</p><p class="small muted">Réécoute-le : <button class="btn ghost small" data-say>🔊</button> <span class="km">${esc(target.km)}</span></p>`, [{ t: 'Zut !' }]);
-  fishingView(c);
+  pondBack(c);
 }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-say]'); if (b && b.nextElementSibling) speak(b.nextElementSibling.textContent); });
 // Moulinet : garder la ligne dans la zone verte (appui = on enroule, relâché = la ligne file)
@@ -405,7 +407,7 @@ async function snapLine(c, fish, target) {
   const rar = P().rarity[fish.rar];
   await modal(`<div class="center" style="opacity:.45">${ico(fish.icon, '#7a8a96', 64)}</div><h2>Le fil casse !</h2><p>Un <b style="color:${rar[1]}">${esc(fish.name)}</b> t'échappe d'un coup de queue.</p>
     <p class="small">Le mot était juste : <span class="km">${esc(target.km)}</span> = ${esc(target.fr)}. Ta série ×${f.streak || 0} continue.</p>${fish.rar >= 3 ? '<p class="small" style="color:#ffd24a">Il rôde encore près du ponton… Il pourrait remordre à ton prochain lancer du matin.</p>' : ''}${extra.join('')}`, [{ t: 'Je l\'aurai !' }]);
-  fishingView(c);
+  pondBack(c);
 }
 async function landFish(c, fish, target, evening, perfect) {
   const f = profOf(c).fishing, J = f.journal, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
@@ -447,7 +449,7 @@ async function landFish(c, fish, target, evening, perfect) {
   await modal(`${shiny ? `<div class="center catch shiny">${shinyIco(fish.icon, 92, true)}</div><div class="shinyban">✦ SHINY ✦</div>` : `<div class="center catch">${ico(fish.icon, fish.color, 76)}</div>`}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2><div class="center">${kmName(c, fish)}</div>
     <p class="small"><span style="color:${rar[1]}">${rar[0]}</span> ${colChip(f.sk - (r.gain || 0), fish)}</p><p><b>${cm} cm</b> · ${String(kg).replace('.', ',')} kg${rec && !first ? ' · <b style="color:var(--gold)">Nouveau record !</b>' : ''}${first ? ' · <b style="color:var(--gold)">Nouvelle espèce !</b>' : ''}</p>
     <p class="small">${evening ? '🌙 Pêche du soir : pas de points de Pêche' : col === 3 && !first ? '🎣 Poisson gris : trop facile pour toi, plus de points de Pêche' : `🎣 Pêche +${r.gain}${tierMsg('fishing', r)}`} · série ×${f.streak}</p>${extra.join('')}`, [{ t: 'Au panier !' }]);
-  fishingView(c);
+  pondBack(c);
 }
 function journalRewards(c) {
   const f = profOf(c).fishing, J = f.journal, out = [], n = Object.keys(J).length, allShiny = P().fish.every(x => J[x.id]?.shiny);
@@ -464,10 +466,14 @@ async function surprise(c, s) {
     const pool = talkPool(c), list = [...pool.phrase, ...pool.expr, ...pool.long]; if (list.length < 3) return surprise(c, P().surprises[0]);
     const m = shuffle(list)[0], opts = shuffle([m, ...shuffle(list.filter(x => x.fr !== m.fr)).slice(0, 2)]);
     const r = await modal(`<div class="center">${ico('f_bottle', '#8fdcff', 64)}</div><h2>${esc(s.name)}</h2><p>${esc(s.line)}</p><p class="km big">${esc(m.km)}</p>`, opts.map(o => ({ t: o.fr })));
-    if (opts[r] === m) { c.copper += 50; const up = addXP(c, 15); saveLocal(); sfx('ok'); await modal('<h2>Bien lu !</h2><p>Le message te rapporte <b>50 pc</b> et <b>15 XP</b>.</p>', [{ t: 'Merci, inconnu !' }]); }
+    if (opts[r] === m) {
+      c.copper += 50; const x0 = c.xp, lv0 = levelOf(x0).level, up = addXP(c, 15), cap = c.capCp || 0; c.capCp = 0; saveLocal(); sfx('ok');
+      await modal(`<h2>Bien lu !</h2><p>Le message te rapporte <b>${money(50 + cap)}</b>${c.xp > x0 ? ` et <b>${c.xp - x0} XP</b>` : ''}.</p>`, [{ t: 'Merci, inconnu !' }]);
+      if (up) await UI.levelUp(c, lv0, up);
+    }
     else { sfx('ko'); await modal(`<h2>Raté…</h2><p>Le message disait : <b>${esc(m.fr)}</b>.</p>`, [{ t: 'Dommage' }]); }
   }
-  fishingView(c);
+  pondBack(c);
 }
 function journalView(c) {
   const J = profOf(c).fishing.journal, n = Object.keys(J).length, sh = Object.values(J).filter(x => x.shiny).length;

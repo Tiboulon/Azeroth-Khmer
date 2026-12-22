@@ -1,5 +1,5 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
-import { pick, shuffle, normKm, isKm, hasAudio } from './core.js';
+import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01', 'a2-02'];
@@ -54,7 +54,11 @@ export function gramForItem(c, it) {
 const KEY = 'azk1';
 export let S = { v: 1, chars: [], cur: null };
 export function loadLocal() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.chars) S = s; } catch { } return S; }
-export function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } }
+let saveKo = false;
+export function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); saveKo = false; }
+  catch { if (!saveKo) { saveKo = true; toast('⚠️ La partie n\'a pas pu être enregistrée sur ce téléphone (mémoire pleine ?). Copie ton code de sauvegarde dans les Options.', 6500); } }
+}
 export const me = () => S.chars.find(c => c.id === S.cur) || null;
 
 // Mise à niveau des anciennes sauvegardes : l'ancienne zone d'écriture comptait par chapitre,
@@ -86,6 +90,12 @@ export function migrate(c) {
   c.inv = (c.inv || []).map(k => REN[k] || k); c.fresh = (c.fresh || []).map(k => REN[k] || k);
   Object.keys(c.eq || {}).forEach(sl => { if (REN[c.eq[sl]]) c.eq[sl] = REN[c.eq[sl]]; });
   if (c.mount === 'midnight') c.mount = 'tiger';
+  // réparation (v0.80.1) : l'app fermée sur le relevé de notes de l'examen marquait le palier sans donner son objet ; rendu une seule fois
+  const X1 = c.exam?.a1;
+  if (X1 && !X1.itemsOk && D.exam?.tiers) {
+    if (!c.due) D.exam.tiers.forEach(t => { if (t.item && (X1.tiers || []).includes(t.id) && !c.inv.includes(t.item)) giveItem(c, t.item); });
+    X1.itemsOk = 1;
+  }
   if (c.insignia == null) c.insignia = Object.keys(c.kills || {}).length + Object.values(c.stars || {}).filter(v => v >= 3).length;
   return c;
 }
@@ -354,14 +364,20 @@ export function npcInfo(npc, f, v) {
 
 /* ---------- Honneur et jetons de bataille ---------- */
 // Les jetons ne viennent que de l'apprentissage ; une bataille en coûte un.
-export function giveTokens(c, n) {
+// Réserve pleine : un jeton qui ne se regagne pas (conv) devient des pièces, au lieu de se perdre sans rien dire.
+export const TOKEN_CP = 150;
+export function giveTokens(c, n, conv = true) {
   if (!D.pvp || n <= 0) return 0;
   // pas de jetons avant le niveau du premier champ de bataille : ils s'accumuleraient pour rien
   if (levelOf(c.xp).level < Math.min(...D.pvp.bgs.map(b => b.lvl))) return 0;
   const before = c.pvp.tokens;
   c.pvp.tokens = Math.min(D.pvp.tokenCap, c.pvp.tokens + n);
-  return c.pvp.tokens - before;
+  const got = c.pvp.tokens - before, over = n - got;
+  if (conv && over > 0) { c.copper += over * TOKEN_CP; c.tokOver = (c.tokOver || 0) + over * TOKEN_CP; }
+  return got;
 }
+// Pièces reçues à la place de jetons depuis le dernier message (0 = aucune) ; remis à zéro une fois lu
+export const tokenOver = c => { const v = c.tokOver || 0; delete c.tokOver; return v; };
 // Rang atteint : l'honneur cumulé, plafonné par le niveau (et toutes les batailles gagnées pour le rang 14)
 export function rankOf(c) {
   if (!D.pvp) return 0;
@@ -444,9 +460,26 @@ export const MISSIONS = [
   { id: 'combo', txt: 'Enchaîner 8 bonnes réponses', n: 8, ev: 'combo', gift: { stone: 3 } },
   { id: 'gram', txt: 'Réussir 2 vérifications de grammaire', n: 2, ev: 'gram', gift: { scroll: 1, stone: 1 } },
 ];
+// Récompense d'une mission du jour : matériaux et pièces
+export const MISSION_CP = 150;
+export function claimMission(c, id) {
+  const d = c.daily, m = MISSIONS.find(x => x.id === id);
+  if (!d || !m || d.claimed[id] || (d.prog[id] || 0) < m.n) return null;
+  d.claimed[id] = 1; giveMats(c, m.gift); c.copper += MISSION_CP;
+  return m;
+}
+// Changement de jour : ce qui était réussi est versé d'office, et annoncé dans le courrier (c.late)
+function collectMissions(c) {
+  (c.daily?.picks || []).forEach(id => {
+    const m = claimMission(c, id); if (!m) return;
+    const L = c.late = c.late || { n: 0, copper: 0, mats: {} };
+    L.n++; L.copper += MISSION_CP; Object.entries(m.gift).forEach(([k, v]) => L.mats[k] = (L.mats[k] || 0) + v);
+  });
+}
 export function dailyOf(c) {
   const day = new Date().toDateString();
   if (!c.daily || c.daily.day !== day) {
+    collectMissions(c);   // les missions réussies hier mais pas réclamées ne sont pas perdues
     // tirage déterministe (même missions toute la journée) ; Math.imul évite la perte de précision des grands produits
     let h = 2166136261; for (const ch of day + c.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
     const ids = MISSIONS.map(m => m.id), picks = [];
@@ -501,19 +534,24 @@ export function loginCheck(c, now = Date.now()) {
   const gap = L.day == null ? 99 : today - L.day;
   L.streak = gap === 1 || (gap === 2 && bLevel(c, 'post') >= 2) ? L.streak + 1 : 1;
   L.best = Math.max(L.best || 0, L.streak); L.day = today;
+  if (bLevel(c, 'hall') >= 3) dailyOf(c);   // verse les missions d'hier restées en attente
+  const late = c.late || null; delete c.late;
+  const full = r => !maxed && !r;           // réserve de repos déjà pleine : on le dira
   const lv = levelOf(c.xp), k = postMult(c), slot = (L.streak - 1) % 7, maxed = lv.level >= MAX_LEVEL;
   const cap = Math.round(lv.need * 1.5);
   const TF = talentFx(c), mk = 1 + TF.mailK;   // Crochetage : courrier et coffre plus riches ; Bénédiction de lumière : repos plus rapide
   const addRest = pct => { if (maxed) return 0; const before = c.rested || 0; c.rested = Math.min(cap, before + lv.need * pct / 100 * k * (1 + TF.restK)); return Math.round(c.rested - before); };
   const day = { slot, streak: L.streak, rest: addRest(LOGIN_DAYS[slot]), copper: Math.round(lv.level * (4 + slot) * (slot === 6 ? 2 : 1) * k * (maxed ? 3 : 1) * mk), tokens: 0 };
-  if (slot === 6 && bLevel(c, 'post') >= 3) day.tokens = giveTokens(c, 1);
+  day.full = full(day.rest); tokenOver(c);
+  if (slot === 6 && bLevel(c, 'post') >= 3) { day.tokens = giveTokens(c, 1); day.over = tokenOver(c); }
   let week = null;
   if (L.week !== weekNum(today)) {
     L.week = weekNum(today);
     week = { rest: addRest(25), copper: Math.round(lv.level * 40 * k * (maxed ? 3 : 1) * mk), tokens: giveTokens(c, 1) };
+    week.full = full(week.rest); week.over = tokenOver(c);
   }
   c.copper += day.copper + (week ? week.copper : 0);
-  return { day, week, mult: k };
+  return { day, week, mult: k, late };
 }
 export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
 export function mountOwned(c, m) {

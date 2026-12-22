@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.80.1 — Récompenses vérifiées, pêche sans remontée d'écran
+*22 décembre 2026*
+
+- Pêche : après une prise, un fil cassé, un murloc, une botte, un coffret ou une bouteille, l'écran reste sur le ponton au lieu de remonter en haut.
+- Examen final de A1 : fermer l'appli sur le relevé de notes pouvait faire perdre les objets, l'XP et les pièces, alors que le palier était marqué comme obtenu. Les récompenses sont maintenant mises de côté et versées à l'ouverture suivante. Un objet de palier manquant dans le sac est rendu une fois, automatiquement.
+- Champs de bataille : l'honneur, les pièces et les matériaux sont versés dès que l'issue est connue, même si l'appli se ferme avant l'écran de fin.
+- Missions du jour : une mission réussie mais pas réclamée avant minuit n'est plus perdue. Elle est versée le lendemain et annoncée dans le courrier.
+- Jetons de bataille : quand la réserve est pleine, un jeton du courrier, du coffre de la semaine, d'une première victoire, des mots du jour ou du glyphe du jour devient 1 pa 50 pc au lieu de disparaître.
+- Courrier : si la réserve de repos est déjà pleine, le courrier le dit. Les pastilles du bas se mettent à jour aussitôt.
+- Donjon sans mourir : l'objet en plus n'est jamais un doublon du butin (il disparaissait).
+- Bouteille à la mer : l'XP affichée est celle vraiment gagnée, et une montée de niveau est annoncée.
+- Si le téléphone refuse d'enregistrer la partie, un message le signale.
+
 ## 0.80.0 — A2-02 « Je me souviens »
 *21 décembre 2026*
 
