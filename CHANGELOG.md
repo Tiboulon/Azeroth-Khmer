@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.82.1 — Avertissement caché en cuisine, rot de feu
+*22 décembre 2026*
+
+- Cuisine : manger un plat juste après l'avoir cuisiné alors qu'un autre fait encore effet affichait la question « Remplacer ton plat ? » derrière le fourneau, et la page semblait bloquée. Les fenêtres et les bulles d'information passent maintenant toujours devant le fourneau.
+- Chili haleine-de-dragon : le rot de feu a son propre bruitage, un vrai rot suivi d'une flamme, un peu différent à chaque fois. Son volume est réglé entre les autres effets et les voix, et la phrase en khmer attend qu'il soit fini.
+
 ## 0.82.0 — La Cuisine refaite, quatre gestes, missions du docteur
 *22 décembre 2026*
 

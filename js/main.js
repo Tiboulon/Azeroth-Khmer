@@ -2363,7 +2363,7 @@ function runSession(cfg) {
           // coups en plus des talents, chacun avec son nom à l'écran
           const bonus = [];
           if (TL.double && Math.random() < TL.double) bonus.push(['🌪️ ' + talentName('double'), 1]);
-          if (TL.burp && Math.random() < TL.burp) { bonus.push(['🔥 Rot de feu !', 1]); sfx('fire'); }   // Chili haleine-de-dragon
+          if (TL.burp && Math.random() < TL.burp) { bonus.push(['🔥 Rot de feu !', 1]); sfx('burp', .22); R.burped = true; }   // Chili haleine-de-dragon
           if (TL.dot && R.tOk % TL.dot === 0) bonus.push(['💀 ' + talentName('dot'), 1]);
           if (R.storm) { R.storm = false; bonus.push(['⚡ Frappe-tempête', 1]); }
           if (TL.seal && R.combo % TL.seal === 0) bonus.push(['⚖️ Sceau de justice', 1]);
@@ -2440,10 +2440,11 @@ function runSession(cfg) {
     }
     if (combat) tick();
     const say = sayOf(it);
-    if (say && ok && it.t !== 'cv' && !it.noEcho) speak(say, { voice: it.t === 'dlg' ? 'f' : it.v || 'f' });   // CO : l'écoute se relance seulement au bouton
+    const echo = () => speak(say, { voice: it.t === 'dlg' ? 'f' : it.v || 'f' }), wait1 = R.burped; R.burped = false;
+    if (say && ok && it.t !== 'cv' && !it.noEcho) wait1 ? setTimeout(() => { if ($('.foot.good')?.dataset.q === String(R.i)) echo(); }, 1150) : echo();   // rot de feu : la phrase attend la fin du rot.   // CO : l'écoute se relance seulement au bouton
     const ans = !ok ? answerText(it) : '';
     const foot = document.createElement('div');
-    foot.className = 'foot ' + (ok ? 'good' : 'bad');
+    foot.className = 'foot ' + (ok ? 'good' : 'bad'); foot.dataset.q = R.i;
     const gr = !ok ? gramForItem(c, it) : null;
     foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted trfr">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);

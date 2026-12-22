@@ -289,6 +289,30 @@ function horn(A, out, t, f, dur, vol = .07) {
   o.connect(lp).connect(g).connect(out); [o, l].forEach(x => { x.start(t); x.stop(t + dur + .05); });
   noiseLayer(A, out, t, { dur: dur * .8, vol: vol * .25, f: f * 6, q: 2, att: .05, rel: dur * .5 });
 }
+// Rot : un train d'impulsions grave et irrégulier (la glotte qui claque) passé dans trois formants de voyelle qui bougent
+// (« beu-ÂÂ-eurp »), un peu d'air humide, puis tout est ramené au même niveau de crête. Un peu différent à chaque fois.
+function burpBuf(A) {
+  const sr = 22050, dur = rnd(.78, .95), n = Math.floor(sr * dur), b = A.createBuffer(1, n, sr), d = b.getChannelData(0), pit = rnd(.9, 1.12);
+  const F = [[[430, 700, 520], .11, 1], [[900, 1180, 850], .13, .8], [[2300, 2500, 2100], .16, .3]].map(([f, w, g]) => ({ f, w, g, y1: 0, y2: 0 }));
+  const curve = (v, x) => x < .35 ? v[0] + (v[1] - v[0]) * x / .35 : v[1] + (v[2] - v[1]) * (x - .35) / .65;
+  let ph = 1, jit = 1, amp = 1, pulse = 0, air = 0, dc = 0, peak = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i / n, f0 = pit * (x < .18 ? 62 + 250 * x : 107 - 58 * (x - .18) / .82);
+    ph += f0 * jit / sr;
+    if (ph >= 1) { ph -= 1; jit = rnd(.8, 1.25); amp = rnd(.55, 1) * (Math.random() < .12 ? .35 : 1); pulse = amp; }   // chaque claquement est un peu en avance ou en retard, plus fort ou plus faible
+    pulse *= 1 - 520 / sr; air += ((Math.random() * 2 - 1) - air) * .45;
+    const src = pulse * (.75 + .5 * air) + air * .05; dc += (src - dc) * .004; const e = src - dc;
+    let y = 0;
+    for (const q of F) {
+      const w = 2 * Math.PI * curve(q.f, x) / sr, r = Math.exp(-Math.PI * curve(q.f, x) * q.w / sr);
+      const v = (1 - r) * e + 2 * r * Math.cos(w) * q.y1 - r * r * q.y2; q.y2 = q.y1; q.y1 = v; y += v * q.g * 6;
+    }
+    const env = Math.min(1, x / .04) * (x > .72 ? Math.pow((1 - x) / .28, 1.4) : 1) * (.82 + .18 * Math.sin(2 * Math.PI * 9 * x * dur + 1));
+    d[i] = Math.tanh(y * 2.2) * env; peak = Math.max(peak, Math.abs(d[i]));
+  }
+  if (peak) for (let i = 0; i < n; i++) d[i] /= peak;
+  return b;
+}
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
   creak: (A, o, t) => { tone(A, o, t, 95, { type: 'sawtooth', dur: .09, vol: .05, to: 70 }); hiss(A, o, t, { dur: .07, vol: .04, f: 1800 }); },
@@ -299,6 +323,11 @@ const FX = {
   shield: (A, o, t) => { [1046, 1318, 1568, 2093].forEach((f, i) => tone(A, o, t + i * .04, f, { partials: BELL, dur: .6, vol: .05 })); hiss(A, o, t, { dur: .5, vol: .04, f: 5000, q: 2 }); },
   heal: (A, o, t) => { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(A, o, t + i * .07, f, { type: 'sine', dur: .6, vol: .07 })); },
   fire: (A, o, t) => { hiss(A, o, t, { dur: .7, vol: .2, f: 300, to: 2500, q: .6 }); tone(A, o, t, 90, { type: 'sine', dur: .6, vol: .15, to: 45 }); },
+  burp: (A, o, t) => {
+    const src = A.createBufferSource(), g = A.createGain(); src.buffer = burpBuf(A); g.gain.value = .15; src.connect(g).connect(o); src.start(t);
+    const f = t + src.buffer.duration * .55;   // la flamme sort sur la fin du rot
+    noiseLayer(A, o, f, { dur: .75, vol: .11, f: 500, to: 2200, q: .7, att: .12, rel: .5 }); tone(A, o, f, 95, { type: 'sine', dur: .5, vol: .07, to: 45, att: .05 });
+  },
   frost: (A, o, t) => { [2093, 2637, 3136].forEach((f, i) => tone(A, o, t + i * .05, f, { partials: BELL, dur: .7, vol: .05 })); hiss(A, o, t, { dur: .6, vol: .06, f: 6000, q: 3 }); },
   shadow: (A, o, t) => { tone(A, o, t, 110, { type: 'sawtooth', dur: .8, vol: .06, to: 70, att: .1 }); hiss(A, o, t, { dur: .8, vol: .07, f: 600, to: 200, q: 4 }); },
   totem: (A, o, t) => { [0, .12].forEach(d => tone(A, o, t + d, 98, { type: 'sine', dur: .35, vol: .25, to: 60 })); tone(A, o, t + .25, 392, { partials: RONEAT, dur: .5, vol: .1 }); },
