@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.92.0 — Ton chemin : une nouveauté à la fois
+*22 décembre 2026*
+
+- Les mécaniques s'ouvrent maintenant une par une : Secourisme au niveau 3, Pêche au 5, talents à la fin d'A1-02, Cuisine au 9, Bastion et recrues au 11, Goulet des Chanteguerres au 13, puis un bâtiment par niveau de 14 à 18 et Arathi au 20. En A2 : pêche en mer, Arbre d'Héritage, Angkor au 41, Alterac au 51 et les raids au 60.
+- Chaque nouveauté a son écran : ce que c'est, ce qu'elle rapporte, où la retrouver. Un bouton la lance tout de suite, avec de quoi essayer (étoffe, appât, goujons, première recrue ou jeton offerts) et une bulle qui montre où toucher.
+- « Ton chemin », sur la carte : la prochaine nouveauté et le niveau où elle arrive. On la touche pour voir tout le parcours.
+- Une seule annonce à la fois : la suivante attend que tu aies joué entre-temps. Les pastilles rouges n'apparaissent que sur ce qui t'a déjà été présenté.
+- Les ingrédients de cuisine ne tombent plus avant l'ouverture de la Cuisine.
+- Les héros déjà créés gardent tout ce qu'ils avaient ouvert.
+
 ## 0.91.1 — Petits écrans
 *22 décembre 2026*
 

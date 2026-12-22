@@ -1,6 +1,6 @@
 {
  "_note": "Bastion : récompenses cosmétiques et outils de révision. Les matériaux ne s'obtiennent qu'en apprenant. Aucun bâtiment ne donne de puissance en combat.",
- "unlockLevel": 10,
+ "unlockLevel": 11,
  "free": {
   "hall": 1,
   "barracks": 1
@@ -68,7 +68,7 @@
  "buildings": [
   {
    "id": "hall",
-   "lvl": 10,
+   "lvl": 11,
    "name": {
     "A": "Hôtel de garnison",
     "H": "Grande hutte"
@@ -137,7 +137,7 @@
   },
   {
    "id": "barracks",
-   "lvl": 10,
+   "lvl": 11,
    "name": {
     "A": "Caserne",
     "H": "Caserne"
@@ -208,7 +208,7 @@
   },
   {
    "id": "library",
-   "lvl": 12,
+   "lvl": 15,
    "name": {
     "A": "Bibliothèque",
     "H": "Tente des anciens"
@@ -278,7 +278,7 @@
   },
   {
    "id": "inn",
-   "lvl": 14,
+   "lvl": 16,
    "name": {
     "A": "Auberge",
     "H": "Taverne"
@@ -348,7 +348,7 @@
   },
   {
    "id": "trophies",
-   "lvl": 16,
+   "lvl": 17,
    "name": {
     "A": "Salle des trophées",
     "H": "Mât des trophées"
@@ -419,7 +419,7 @@
   },
   {
    "id": "post",
-   "lvl": 10,
+   "lvl": 14,
    "name": {
     "A": "Bureau de poste",
     "H": "Relais postal"

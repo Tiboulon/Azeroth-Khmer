@@ -92,7 +92,7 @@
   {
    "id": "wsg",
    "name": "Goulet des Chanteguerres",
-   "lvl": 10,
+   "lvl": 13,
    "icon": "flag",
    "side": {
     "A": "Sentinelles d'Aile-argent",
@@ -2888,7 +2888,7 @@
   {
    "id": "angkor",
    "name": "Bataille d'Angkor",
-   "lvl": 40,
+   "lvl": 41,
    "icon": "temple",
    "honorK": 2,
    "res": "stone",

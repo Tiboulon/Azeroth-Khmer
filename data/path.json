@@ -1,0 +1,326 @@
+[
+ {
+  "id": "aid",
+  "lvl": 3,
+  "name": "Le Secourisme",
+  "icon": "p_firstaid",
+  "color": "#ff7a6a",
+  "art": "Forêt d'Elwynn",
+  "what": "Tes erreurs ne sont pas perdues : chaque erreur revue et corrigée fait monter ton Secourisme.",
+  "gain": [
+   "Des bandages, à utiliser entre deux boss d'un donjon",
+   "Une mission du docteur chaque jour"
+  ],
+  "where": "onglet Métiers",
+  "try": "Fabriquer mon premier bandage",
+  "old": 3,
+  "gift": "2 étoffes de lin offertes",
+  "km": "ការសង្គ្រោះបឋម"
+ },
+ {
+  "id": "fish",
+  "lvl": 5,
+  "name": "La Pêche",
+  "icon": "p_fishing",
+  "color": "#5fb3ff",
+  "art": "Marécage d'Âprefange",
+  "what": "Au ponton de Nat Pagle, les poissons parlent khmer. Écoute-les, et ferre celui qu'on te demande.",
+  "gain": [
+   "Cinq lancers chaque matin, dix le soir",
+   "Un journal d'espèces à compléter, et de quoi cuisiner plus tard"
+  ],
+  "where": "onglet Métiers",
+  "try": "Lancer ma ligne",
+  "old": 3,
+  "gift": "1 appât offert",
+  "km": "ការនេសាទ"
+ },
+ {
+  "id": "talents",
+  "lvl": 8,
+  "name": "Les talents",
+  "icon": "crown",
+  "color": "#c9a0ff",
+  "art": "Hurlevent",
+  "what": "Ton héros commence à se spécialiser. Tu gagnes un point toutes les deux unités : choisis ta branche, puis tes pouvoirs.",
+  "gain": [
+   "Un bonus et un pouvoir propres à ta branche",
+   "Tu peux tout redistribuer plus tard"
+  ],
+  "where": "onglet Héros, volet Talents",
+  "try": "Choisir mon premier talent",
+  "when": "talents",
+  "old": 0,
+  "km": "ទេពកោសល្យ"
+ },
+ {
+  "id": "cook",
+  "lvl": 9,
+  "name": "La Cuisine",
+  "icon": "p_cooking",
+  "color": "#ffb03a",
+  "art": "Marche de l'Ouest",
+  "what": "Lis la recette en khmer, dose les ingrédients, et sers chaud. Tes poissons vont enfin servir.",
+  "gain": [
+   "Un plat dure quatre séances et te renforce : vie, critique, XP…",
+   "Une auberge, avec des clients qui passent commande"
+  ],
+  "where": "onglet Métiers",
+  "try": "Préparer mon premier plat",
+  "old": 3,
+  "gift": "3 goujons offerts",
+  "km": "ការធ្វើម្ហូប"
+ },
+ {
+  "id": "bastion",
+  "lvl": 11,
+  "name": "Ton Bastion",
+  "icon": "bastion",
+  "color": "#ffd24a",
+  "art": {
+   "A": "Marche de l'Ouest",
+   "H": "Les Tarides"
+  },
+  "what": "Un avant-poste est à toi. L'Hôtel et la Caserne sont déjà debout : on y recrute des compagnons.",
+  "gain": [
+   "Des recrues, qui se battront à tes côtés",
+   "Des bâtiments à construire, un par un"
+  ],
+  "where": "onglet Bastion",
+  "try": "Recruter mon premier compagnon",
+  "old": 10,
+  "gift": "ta première recrue est offerte",
+  "km": "បន្ទាយ"
+ },
+ {
+  "id": "bg_wsg",
+  "lvl": 13,
+  "name": "Les champs de bataille",
+  "icon": "pvp",
+  "color": "#ff9a7a",
+  "art": "bg:wsg",
+  "what": "Le Goulet des Chanteguerres t'attend. Une bataille se joue en trois scènes : lis la situation et choisis ta tactique.",
+  "gain": [
+   "De l'honneur, des rangs et un équipement à part",
+   "Chaque bataille coûte un jeton, et les jetons se gagnent en apprenant"
+  ],
+  "where": "onglet Bastion, volet Champs de bataille",
+  "try": "Livrer ma première bataille",
+  "old": 10,
+  "gift": "1 jeton offert"
+ },
+ {
+  "id": "b_post",
+  "lvl": 14,
+  "name": {
+   "A": "Le Bureau de poste",
+   "H": "Le Relais postal"
+  },
+  "icon": "mailbox",
+  "color": "#c9d1d9",
+  "art": "Colline des Sentinelles",
+  "what": "Un bâtiment à construire. Il rend ton courrier du jour et ton coffre de la semaine plus généreux.",
+  "gain": [
+   "+50 % sur le courrier et le coffre"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier",
+  "old": 10
+ },
+ {
+  "id": "b_library",
+  "lvl": 15,
+  "name": {
+   "A": "La Bibliothèque",
+   "H": "La Tente des anciens"
+  },
+  "icon": "library",
+  "color": "#c9d1d9",
+  "art": "Hurlevent",
+  "what": "Un bâtiment à construire. Tout ton vocabulaire y est réuni, avec recherche et audio.",
+  "gain": [
+   "Le lexique complet et le Grimoire de grammaire",
+   "Au niveau 2 : dix mots à revoir chaque jour"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier",
+  "old": 12
+ },
+ {
+  "id": "b_inn",
+  "lvl": 16,
+  "name": {
+   "A": "L'Auberge",
+   "H": "La Taverne"
+  },
+  "icon": "inn",
+  "color": "#c9d1d9",
+  "art": "Les Carmines",
+  "what": "Un bâtiment à construire. On y réécoute les conversations des quêtes terminées.",
+  "gain": [
+   "Au niveau 2 : du repos, qui double l'XP gagnée"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier",
+  "old": 14
+ },
+ {
+  "id": "b_trophies",
+  "lvl": 17,
+  "name": {
+   "A": "La Salle des trophées",
+   "H": "Le Mât des trophées"
+  },
+  "icon": "trophyhall",
+  "color": "#c9d1d9",
+  "art": "Bois de la Pénombre",
+  "what": "Un bâtiment à construire. Chaque boss vaincu y laisse un souvenir.",
+  "gain": [
+   "Au niveau 2 : de l'XP en plus pour chaque boss vaincu"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier",
+  "old": 16
+ },
+ {
+  "id": "b_stable",
+  "lvl": 18,
+  "name": {
+   "A": "L'Écurie",
+   "H": "Le Chenil"
+  },
+  "icon": "stable",
+  "color": "#c9d1d9",
+  "art": {
+   "A": "Forêt d'Elwynn",
+   "H": "Durotar"
+  },
+  "what": "Un bâtiment à construire. Ta première monture t'y attend.",
+  "gain": [
+   "+5 % d'XP sur les quêtes avec ta première monture"
+  ],
+  "where": "onglet Bastion, volet Bâtiments",
+  "try": "Voir le chantier",
+  "old": 18
+ },
+ {
+  "id": "bg_ab",
+  "lvl": 20,
+  "name": "Le Bassin d'Arathi",
+  "icon": "tower",
+  "color": "#ff9a7a",
+  "art": "bg:ab",
+  "what": "Un deuxième champ de bataille : cinq bases à tenir dans la vallée d'Arathi.",
+  "gain": [
+   "Une fois et demie l'honneur du Goulet",
+   "Du fer, pour tes bâtiments"
+  ],
+  "where": "onglet Bastion, volet Champs de bataille",
+  "try": "Partir pour Arathi",
+  "old": 20,
+  "gift": "1 jeton offert"
+ },
+ {
+  "id": "a2",
+  "lvl": 38,
+  "name": "La partie A2",
+  "icon": "quest",
+  "color": "#7fc8ff",
+  "art": "Marais des Chagrins",
+  "what": "L'examen A1 est réussi. Medivh te propose trois façons de continuer, de la plus guidée à la plus rude.",
+  "gain": [
+   "Douze unités, jusqu'au niveau 60",
+   "De nouveaux donjons et un nouvel équipement"
+  ],
+  "where": "onglet Carte, partie A2",
+  "try": "Rencontrer Medivh",
+  "when": "a2",
+  "old": 0
+ },
+ {
+  "id": "sea",
+  "lvl": 39,
+  "name": "La pêche en mer",
+  "icon": "f_squid",
+  "color": "#8ad8ff",
+  "art": "bg:sea",
+  "what": "Nat Pagle prépare sa barque pour la côte de Strangleronce. Les poissons y parlent avec les mots de tes unités A2.",
+  "gain": [
+   "Huit poissons de plus et une Pêche jusqu'à 300",
+   "Trois recettes de la côte"
+  ],
+  "where": "onglet Métiers, Pêche",
+  "try": "Aller voir Nat Pagle",
+  "when": "sea",
+  "old": 0,
+  "cond": "Pêche 150, une fois la partie A2 commencée"
+ },
+ {
+  "id": "her",
+  "lvl": 40,
+  "name": "L'Arbre d'Héritage",
+  "icon": "garden",
+  "color": "#6fd08a",
+  "art": "Reflet-de-Lune",
+  "what": "Chaque unité A2 terminée te donne un point. L'arbre est commun à toutes les classes, et tu le garderas en Nouvelle Partie+.",
+  "gain": [
+   "Douze talents, à débloquer tous",
+   "Des événements en plus : élites rares, stèles, donjons héroïques"
+  ],
+  "where": "onglet Carte, partie A2",
+  "try": "Placer mon premier point",
+  "when": "her",
+  "old": 0
+ },
+ {
+  "id": "bg_angkor",
+  "lvl": 41,
+  "name": "La Bataille d'Angkor",
+  "icon": "temple",
+  "color": "#ff9a7a",
+  "art": "bg:angkor",
+  "what": "Un temple est sorti de la jungle, et deux camps veulent l'étudier à leur façon. Avant chaque combat, un compagnon t'apporte un mot de passe en khmer.",
+  "gain": [
+   "Deux fois l'honneur du Goulet",
+   "De la pierre, pour tes bâtiments"
+  ],
+  "where": "onglet Bastion, volet Champs de bataille",
+  "try": "Entrer dans Angkor",
+  "old": 40,
+  "gift": "1 jeton offert"
+ },
+ {
+  "id": "bg_av",
+  "lvl": 51,
+  "name": "La Vallée d'Alterac",
+  "icon": "snow",
+  "color": "#ff9a7a",
+  "art": "bg:av",
+  "what": "La plus longue guerre d'Azeroth se joue dans la neige, entre les Foudrepiques et les Loups-de-givre.",
+  "gain": [
+   "Deux fois et demie l'honneur du Goulet",
+   "Des parchemins, pour tes bâtiments"
+  ],
+  "where": "onglet Bastion, volet Champs de bataille",
+  "try": "Monter vers Alterac",
+  "old": 51,
+  "gift": "1 jeton offert"
+ },
+ {
+  "id": "raids",
+  "lvl": 60,
+  "name": "Les raids",
+  "icon": "dungeon",
+  "color": "#ff8a5a",
+  "art": "Steppes ardentes",
+  "what": "Tu es niveau 60. Cinq raids révisent tout l'A2, et le dernier est l'examen final.",
+  "gain": [
+   "Les sets d'équipement de ta classe",
+   "Les fragments de Lame-tonnerre"
+  ],
+  "where": "onglet Carte, partie A2",
+  "try": "Voir les raids",
+  "when": "raids",
+  "old": 0
+ }
+]

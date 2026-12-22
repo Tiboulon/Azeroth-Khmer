@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { featOpen, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -9,6 +9,7 @@ import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS,
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
+import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { setKmUI, setKmTable, addGloss } from './kmui.js';
@@ -53,6 +54,17 @@ const clsOf = c => D.classes.classes[c.cls];
 /* ============ Démarrage ============ */
 async function boot() {
   emojiIcons();   // émojis du jeu → icônes (statuts, effets, messages), partout à l'affichage
+  setPathUI({ refresh: () => { if (tab === 'map' && me()?.mapPart === 'a2' && me()?.a2?.mode) a2View(); else hub(); }, go: {
+    aid: () => { tab = 'prof'; hub(); $('[data-prof="firstaid"]')?.click(); coach('[data-craft]', 'Touche ici pour fabriquer ton premier bandage. Le tissu est offert.'); },
+    fish: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-cast]', 'Lance ta ligne, puis touche chaque poisson pour l\'écouter.'); },
+    sea: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-artisan]', 'Nat Pagle t\'emmène en mer.'); },
+    cook: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-dsh="goujons"]', 'Commence par les goujons croustillants : le poisson est offert.'); },
+    talents: () => { tab = 'char'; charTab = 'tal'; hub(); scrollTo(0, 0); },
+    bastion: () => { tab = 'bastion'; barTab = 'board'; hub(); buildingView('barracks'); coach('[data-cand]', 'Choisis ta première recrue : elle est offerte.'); },
+    building: id => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView(id); coach('.upcard', 'Ce qu\'il faut pour le construire. Le bois et la pierre se gagnent dans les quêtes et contre les élites.'); },
+    bg: id => { tab = 'bastion'; bpane = 'bg'; bgSel = id; hub(); coach(`[data-bg="${id}"]`, 'Ton jeton est offert. Au combat !'); },
+    a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
+  } });
   setProfUI({ hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
@@ -271,7 +283,7 @@ const today = () => new Date().toDateString();
 const replayTok = c => { if (c.pvp.repTokDay === today()) return 0; const n = giveTokens(c, 1, false); if (n) c.pvp.repTokDay = today(); return n; };
 // Gains en pièces relevés de moitié partout (l'or venait trop lentement)
 const GOLD_K = 1.5;
-function bgOpenFor(c) { return (D.pvp?.bgs || []).some(b => !b.soon && levelOf(c.xp).level >= b.lvl); }
+function bgOpenFor(c) { return (D.pvp?.bgs || []).some(b => !b.soon && featOpen(c, 'bg_' + b.id)); }
 function canBuildSomething(c) {
   if (!bastionOpen(c)) return false;
   return D.bastion.buildings.some(b => { const next = b.levels[bLevel(c, b.id)]; return next && bUnlocked(c, b) && !bldNeed(c, b) && (!b.req || bLevel(c, b.req)) && (!b.rank || rankOf(c) >= b.rank) && canAfford(c, next.cost); });
@@ -281,8 +293,10 @@ function badges(c) {
   if (bgOpenFor(c) && c.pvp.tokens > 0) out.bastion = c.pvp.tokens; else if (canBuildSomething(c) || missionsReady(c)) out.bastion = true;
   if (Object.keys(c.errors).length && bgOpenFor(c) && c.pvp.revDay !== today()) out.map = true;
   const fresh = (c.fresh || []).filter(k => item(k)).length; if (fresh) out.bag = fresh;
-  if (talentTree(c).length && talentFree(c)) out.char = talentFree(c);
+  if (c.known?.talents && talentTree(c).length && talentFree(c)) out.char = talentFree(c);
   if (profBadge(c)) out.prof = true;   // lancers du jour, plat à cuisiner
+  if (!c.known?.bastion) delete out.bastion;   // pas de pastille sur ce qui n'a pas encore été présenté
+  if (!Object.keys(c.known || {}).some(k => k.startsWith('bg_')) && typeof out.bastion === 'number') delete out.bastion;
   return out;
 }
 const toBG = () => { tab = 'bastion'; bpane = 'bg'; hub(); scrollTo(0, 0); };
@@ -318,10 +332,10 @@ function hub() {
   const body = { map: mapView, bastion: bastionTab, char: charView, bag: bagView, prof: profView, opt: optView }[tab](c);
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
-  wire[tab]?.(c); if (tab === 'map') floatGlyph(c); if (tab === 'char') $('[data-her]')?.addEventListener('click', heritageView);
+  wire[tab]?.(c); if (tab === 'map') { floatGlyph(c); wirePathBar(c); } if (tab === 'char') $('[data-her]')?.addEventListener('click', heritageView);
   if (!booting) questGearCatchUp(c);
   if (!booting) loginReward(c); // changement de personnage, ou nouveau jour
-  if (profOpen(c) && !c.profSeen && !booting) { c.profSeen = true; saveLocal(); modal(`<div class="center">${icon('anvil', { size: 64 })}</div><h2>Nouveau : les métiers</h2><p>Trois métiers secondaires s'ouvrent à toi, dans le nouvel onglet <b>Métiers</b> :</p><ul class="small"><li><b>Secourisme</b> : tes erreurs révisées deviennent des bandages, à utiliser entre deux boss.</li><li><b>Pêche</b> : 5 lancers par jour au ponton de Nat Pagle, avec des poissons qui parlent khmer.</li><li><b>Cuisine</b> : lis la recette en khmer, cuisine, et prends un plat avant tes combats.</li></ul><p class="small muted">Du tissu et des ingrédients tombent maintenant de tes quêtes et de tes combats.</p>`, [{ t: 'Voir les métiers', cls: 'primary' }, { t: 'Plus tard' }]).then(r => { if (r === 0) { tab = 'prof'; hub(); } }); }
+  if (!booting) pathNews(c);   // une nouveauté à présenter ?
 }
 const wire = { prof: c => wireProf(c) };
 const wireTabs = () => $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
@@ -425,7 +439,7 @@ function mapView(c) {
   const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   if (grantFree(c)) saveLocal();
   const L = D.units.filter(isA1), nd = L.filter(u => unitDone(c, u)).length;
-  let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${mapTools(c, scriptDone)}
+  let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${mapTools(c, scriptDone)}${pathBarHTML(c)}
     <div class="mhead"><h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2><span class="small muted">${nd}/${L.length} unités</span></div>
     <div class="u3g">${L.map(u => unitTile(c, u)).join('')}</div>`;
   if (D.exam) {
@@ -777,11 +791,12 @@ function recruitLine(r) {
 }
 const roleIco = (r, o = {}) => { const { S } = recruitInfo(r); return ico({ tank: 'tank', heal: 'heal', dps: 'dps', control: 'control', support: 'support' }[S.role], { color: CLS_COLOR[r.cls], ...o }); };
 let barTab = 'team';
+const recPrice = (c, r) => c.freeRec && r.q <= 3 ? 0 : Math.round(D.recruits.quality[r.q].price * recruitDiscount(c));   // la toute première est offerte (annonce du Bastion)
 function barracksRecruitsHTML(c) {
   const R = D.recruits, max = rosterMax(c);
   if (!c.board || c.board.lvl < levelOf(c.xp).level) { newBoard(c); saveLocal(); } // nouveau tirage gratuit à chaque niveau gagné
   const seg = segHTML('data-bartab', barTab, [['team', `Recrues ${c.recruits.length}/${max}`], ['board', 'Recruter', c.board.items.length]]);
-  if (barTab === 'board') return `${seg}<div class="btiles">${c.board.items.map((r, i) => { const { K, S } = recruitInfo(r); return `<button class="btl rtile" data-cand="${i}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])} · ${esc(R.quality[r.q].name)}</span><span class="small">${money(Math.round(R.quality[r.q].price * recruitDiscount(c)))}</span></button>`; }).join('') || '<p class="muted small">Plus de candidat pour l\'instant.</p>'}</div>
+  if (barTab === 'board') return `${seg}<div class="btiles">${c.board.items.map((r, i) => { const { K, S } = recruitInfo(r); return `<button class="btl rtile" data-cand="${i}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])} · ${esc(R.quality[r.q].name)}</span><span class="small">${recPrice(c, r) ? money(recPrice(c, r)) : '<b class="ok">Offerte</b>'}</span></button>`; }).join('') || '<p class="muted small">Plus de candidat pour l\'instant.</p>'}</div>
     <button class="btn ghost block" data-reroll style="margin-top:10px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button><p class="small muted center">Nouveau tirage gratuit à chaque niveau gagné.</p>`;
   const alli = D.pvp.bgs[0].allies[c.faction], n = c.party.filter(id => c.recruits.some(r => r.id === id)).length, sorted = [...c.recruits].sort((a, b) => c.party.includes(b.id) - c.party.includes(a.id));
   return `${seg}<div class="insg">${icon('honor', { frame: false, size: 20, color: '#c97bff' })} <b>${c.insignia}</b> insigne${c.insignia > 1 ? 's' : ''} de vaillance <button data-insinfo aria-label="Explications">?</button></div>
@@ -799,10 +814,10 @@ function wireRecruits(c) {
   });
   $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview));
   $$('[data-cand]').forEach(b => b.onclick = async () => {
-    const r = c.board.items[+b.dataset.cand], { K, S } = recruitInfo(r), price = Math.round(D.recruits.quality[r.q].price * recruitDiscount(c)), full = c.recruits.length >= rosterMax(c), ok = c.copper >= price && !full;
-    const pick = await modal(`<div class="center">${roleIco(r, { size: 72 })}</div><div class="center" style="margin-top:6px">${recruitLine(r)}</div><p>${esc(S.desc)}</p><p class="small muted">Origine : ${esc(r.origin)}</p><p>${money(price)}</p>${ok ? '' : `<p class="small" style="color:#ffb27a">${full ? 'Ta Caserne est pleine : améliore-la ou renvoie une recrue.' : 'Il te manque des pièces.'}</p>`}`, ok ? [{ t: 'Recruter' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Fermer' }]);
+    const r = c.board.items[+b.dataset.cand], { K, S } = recruitInfo(r), price = recPrice(c, r), full = c.recruits.length >= rosterMax(c), ok = c.copper >= price && !full;
+    const pick = await modal(`<div class="center">${roleIco(r, { size: 72 })}</div><div class="center" style="margin-top:6px">${recruitLine(r)}</div><p>${esc(S.desc)}</p><p class="small muted">Origine : ${esc(r.origin)}</p><p>${price ? money(price) : '<b class="ok">Ta première recrue est offerte.</b>'}</p>${ok ? '' : `<p class="small" style="color:#ffb27a">${full ? 'Ta Caserne est pleine : améliore-la ou renvoie une recrue.' : 'Il te manque des pièces.'}</p>`}`, ok ? [{ t: 'Recruter' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Fermer' }]);
     if (!ok || pick !== 0) return;
-    c.copper -= price; c.recruits.push(r); c.board.items.splice(+b.dataset.cand, 1);
+    c.copper -= price; if (!price) delete c.freeRec; c.recruits.push(r); c.board.items.splice(+b.dataset.cand, 1);
     if (c.party.length < 2) c.party.push(r.id);
     saveLocal(); sfx('loot');
     await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2>${esc(r.name)} te rejoint !</h2><p>${esc(K.name)} · ${esc(S.name)}</p></div>`, [{ t: 'Bienvenue !' }]);
@@ -948,20 +963,20 @@ function bastionTab(c) {
   if (grantFree(c)) saveLocal();
   const B = D.bastion, L = levelOf(c.xp).level;
   if (!B || !bastionOpen(c)) {
-    // avant le niveau 10 : ce qui attend le joueur, et le chemin qu'il lui reste
-    const need = B?.unlockLevel || 10; let tot = 0; for (let l = 1; l < need; l++) tot += xpToNext(l);
+    // avant le niveau 11 : ce qui attend le joueur, et le chemin qu'il lui reste
+    const need = B?.unlockLevel || 11; let tot = 0; for (let l = 1; l < need; l++) tot += xpToNext(l);
     const pct = Math.min(100, c.xp / tot * 100);
     return `<div class="btab"><div class="bban off"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#c9d1d9' })}<div class="grow"><h2>Bastion</h2><div class="small">S'ouvre au niveau ${need} · tu es niveau ${L}</div></div></div><div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div></div>
       <div class="panel"><p>${esc(fac(c, { A: 'Gryan Stoutmantle prépare un avant-poste pour toi au pied de la Colline des Sentinelles.', H: 'Thork, le chef de la Croisée, garde pour toi un campement aux portes des Tarides.' }))} Au niveau ${need}, il sera à toi :</p>
       <div class="list small">
-        <div class="item"><span class="row" style="gap:8px">${icon('flag', { frame: false, size: 20, color: '#ffd24a' })}<b>Goulet des Chanteguerres</b></span><span class="muted">1er champ de bataille</span></div>
         <div class="item"><span class="row" style="gap:8px">${icon('barracks', { frame: false, size: 20, color: '#ffd24a' })}<b>Caserne</b></span><span class="muted">2 compagnons à recruter</span></div>
         <div class="item"><span class="row" style="gap:8px">${icon('hall', { frame: false, size: 20, color: '#ffd24a' })}<b>Bâtiments</b></span><span class="muted">bibliothèque, auberge…</span></div>
+        <div class="item"><span class="row" style="gap:8px">${icon('flag', { frame: false, size: 20, color: '#8d8371' })}<b>Champs de bataille</b></span><span class="muted">un peu plus tard, au niveau 13</span></div>
       </div><p class="small muted">Les jetons de bataille se gagneront en apprenant : un élite vaincu, un donjon nettoyé, une révision parfaite.</p></div></div>`;
   }
   const r = rankOf(c);
   return `<div class="btab"><div class="bban"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#fff3d6' })}<div class="grow"><h2>${esc(fac(c, B.name))}</h2><div class="small">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}${r ? ` · ${esc(rankName(c, r))}` : ''}</div></div></div></div>
-    <div class="seg" role="tablist"><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
+    ${bgOpenFor(c) ? '' : `<div class="plock2">${icon('lock', { frame: false, size: 16, color: '#ffd24a' })} Les champs de bataille s'ouvrent au niveau 13.</div>${(bpane = 'bld', '')}`}<div class="seg" role="tablist" ${bgOpenFor(c) ? '' : 'hidden'}><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
     ${bpane === 'bg' ? bgPaneHTML(c) : bldPaneHTML(c)}</div>`;
 }
 // Ce qui attend aujourd'hui dans les bâtiments : [bâtiment, texte, icône, action directe]
@@ -1156,7 +1171,7 @@ function wireFeature(c, b) {
 const bgIc = (k, size = 30) => icon(itemIco(k), { frame: false, size, color: QHEX[item(k).q] });
 let bgSel = null;   // affiche regardée en dernier
 const facName = f => f === 'H' ? 'la Horde' : 'l\'Alliance';
-const bgOpen = (c, b) => !b.soon && levelOf(c.xp).level >= b.lvl;
+const bgOpen = (c, b) => !b.soon && featOpen(c, 'bg_' + b.id);
 // Appel aux armes : chaque jour, un champ ouvert est à l'honneur ; la première victoire du jour y rapporte moitié plus d'honneur
 const CALL_K = 1.5;
 function callBg(c) {
@@ -3392,7 +3407,7 @@ const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: f
 function unlockHTML(c, from, to) {
   const U = unlocksBetween(c, from, to); if (!U.length) return '';
   const ic = (n, col = '#ffd24a') => icon(n, { frame: false, size: 18, color: col });
-  return `<div class="panel small" style="text-align:left;margin-top:10px">${U.map(u => u.kind === 'bg' ? `<p>${ic(u.icon)} <b>Nouveau champ de bataille :</b> ${esc(u.name)}, dans l'onglet Bastion.</p>`
+  return `<div class="panel small" style="text-align:left;margin-top:10px">${U.map(u => u.kind === 'path' ? `<p>${ic(u.icon, u.color)} <b>Nouveau :</b> ${esc(u.name)}. À découvrir en revenant sur la carte.</p>` : u.kind === 'bg' ? `<p>${ic(u.icon)} <b>Nouveau champ de bataille :</b> ${esc(u.name)}, dans l'onglet Bastion.</p>`
     : u.kind === 'bastion' ? `<p>${ic('bastion')} <b>${esc(u.name)} s'ouvre !</b> Nouvel onglet Bastion : ${esc(u.free.join(' et '))} sont déjà debout, recrute ton escouade avant ton premier combat.</p>`
     : `<p>${ic(u.icon, '#c9d1d9')} <b>Nouveau bâtiment :</b> ${esc(u.name)}, à construire dans ton Bastion.</p>`).join('')}</div>`;
 }
@@ -3629,14 +3644,14 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
-    ${herBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    ${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice();
-  wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c);
+  wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c);
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }

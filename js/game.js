@@ -8,15 +8,15 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
-    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }),
+    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { path, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
@@ -66,7 +66,28 @@ export const me = () => S.chars.find(c => c.id === S.cur) || null;
 
 // Mise à niveau des anciennes sauvegardes : l'ancienne zone d'écriture comptait par chapitre,
 // la nouvelle compte par leçon. Un chapitre validé valide toutes ses leçons.
+// ---- Ton chemin : une mécanique est ouverte par son niveau (ou sa condition), et le reste pour toujours
+export function featOpen(c, id) {
+  if (c.open?.[id]) return true;
+  const p = D.path?.find(x => x.id === id); return !p || pathMet(c, p, p.lvl);
+}
+function pathMet(c, p, lvl) {
+  if (!p.when) return levelOf(c.xp).level >= lvl;
+  if (p.when === 'talents') return !!D.talents && talentPts(c) > 0;
+  if (p.when === 'a2') return !!(c.exam?.a1?.passed || c.a2?.mode);
+  if (p.when === 'sea') return !!c.a2?.mode && (c.prof?.fishing?.sk || 0) >= 150;
+  if (p.when === 'her') return !!c.a2?.mode && !!D.heritage && herPts(c) > 0;
+  if (p.when === 'raids') return !!c.a2?.mode && levelOf(c.xp).level >= 60 && D.units.every(u => unitDone(c, u));
+  return false;
+}
+// Héros créés avant ce calendrier : ils gardent tout ce qu'ils avaient, sans annonce pour ce qu'ils connaissent déjà
+function pathInit(c) {
+  if (c.open || !D.path?.length || !D.units?.length) return;
+  c.open = {}; c.known = {};
+  D.path.forEach(p => { if (pathMet(c, p, p.old)) { c.open[p.id] = 1; if (!p.fresh) c.known[p.id] = 1; } });
+}
 export function migrate(c) {
+  if (c) pathInit(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   if (c && !Number.isFinite(c.copper)) c.copper = 0;   // réparation : une vente à prix « NaN » (v0.53.0 et avant) rendait la bourse illisible
   if (!c || !c.script || !D.script?.lessons) return c;
@@ -110,7 +131,7 @@ export function newChar(name, faction, cls) {
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
-    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0
+    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   c.fresh = [];
@@ -392,7 +413,7 @@ export const TOKEN_CP = 150;
 export function giveTokens(c, n, conv = true) {
   if (!D.pvp || n <= 0) return 0;
   // pas de jetons avant le niveau du premier champ de bataille : ils s'accumuleraient pour rien
-  if (levelOf(c.xp).level < Math.min(...D.pvp.bgs.map(b => b.lvl))) return 0;
+  if (!D.pvp.bgs.some(b => featOpen(c, 'bg_' + b.id))) return 0;
   const before = c.pvp.tokens;
   c.pvp.tokens = Math.min(D.pvp.tokenCap, c.pvp.tokens + n);
   const got = c.pvp.tokens - before, over = n - got;
@@ -528,10 +549,10 @@ export function mission(c, ev, info = {}) {
 export const missionsReady = c => bLevel(c, 'hall') >= 3 && dailyOf(c).picks.some(id => !c.daily.claimed[id] && (c.daily.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n);
 export const bastionLevel = c => Object.values(c.bastion).reduce((a, v) => a + v, 0);
 export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return legendary(c) ? `${t} légendaire` : t; }
-// S'ouvre au niveau 10 avec le Goulet ; un Bastion déjà commencé reste ouvert
+// S'ouvre au niveau 11 ; un Bastion déjà commencé reste ouvert
 export const bastionOpen = c => !!D.bastion && (levelOf(c.xp).level >= D.bastion.unlockLevel || bastionLevel(c) > 0);
 // Bâtiment disponible à la construction : son niveau est atteint (un bâtiment déjà construit reste toujours accessible)
-export const bUnlocked = (c, b) => !b.closed && (!b.lvl || levelOf(c.xp).level >= b.lvl || bLevel(c, b.id) > 0);
+export const bUnlocked = (c, b) => !b.closed && (!b.lvl || (D.path?.some(p => p.id === 'b_' + b.id) ? featOpen(c, 'b_' + b.id) : levelOf(c.xp).level >= b.lvl) || bLevel(c, b.id) > 0);
 // L'Hôtel et la Caserne sont offerts à l'ouverture du Bastion, pour recruter son escouade avant le premier Goulet
 export function grantFree(c) {
   if (!D.bastion?.free || levelOf(c.xp).level < D.bastion.unlockLevel) return false;
@@ -542,6 +563,7 @@ export function grantFree(c) {
 // Ce qui s'ouvre entre deux niveaux (pour la fenêtre de montée de niveau)
 export function unlocksBetween(c, from, to) {
   const out = [], hit = l => l > from && l <= to;
+  if (D.path?.length) return D.path.filter(p => !p.when && hit(p.lvl) && !c.known?.[p.id]).map(p => ({ kind: 'path', name: fac(c, p.name), icon: p.icon, color: p.color }));
   (D.pvp?.bgs || []).forEach(bg => { if (!bg.soon && hit(bg.lvl)) out.push({ kind: 'bg', name: bg.name, icon: bg.icon }); });
   if (D.bastion) {
     if (hit(D.bastion.unlockLevel)) out.push({ kind: 'bastion', name: fac(c, D.bastion.name), free: Object.keys(D.bastion.free || {}).map(id => fac(c, D.bastion.buildings.find(b => b.id === id).name)) });
@@ -743,7 +765,7 @@ export function syncVoidwalker(c) {
 
 /* ============ Métiers (secondaires : Secourisme, Pêche, Cuisine) ============ */
 // métiers secondaires : ouverts tôt (niveau 3), pour farmer dès les premiers donjons ; les principaux viendront avec le Bastion
-export const profOpen = c => !!D.prof && levelOf(c.xp).level >= (D.prof.unlockLevel || 3);
+export const profOpen = c => !!D.prof && featOpen(c, 'aid');
 export function profOf(c) {
   c.prof = c.prof || {};
   ['firstaid', 'fishing', 'cooking'].forEach(k => c.prof[k] = c.prof[k] || { sk: 0, rec: [] });
@@ -766,7 +788,8 @@ export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
   if (!profOpen(c)) return { got: {}, recipe: null };
-  const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
+  const cookOn = featOpen(c, 'cook');   // pas d'ingrédients tant que la Cuisine n'est pas ouverte
+  const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { if (!cookOn && !['linen', 'wool'].includes(k)) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
   const cloth = () => idx >= 8 ? 'wool' : idx >= 5 && Math.random() < .5 ? 'wool' : 'linen';
   const meat = () => { const r = Math.random(); return r < .45 ? 'boar' : r < .75 ? 'murloc' : 'kodo'; };
   if (kind === 'quest') { if (Math.random() < .55) add(cloth()); if (Math.random() < .3) add(meat()); }
@@ -776,7 +799,7 @@ export function profLoot(c, kind, u) {
     add(cloth(), 2); if (Math.random() < .5) add(meat());
     if (Math.random() < .1) add('dragonegg'); if (Math.random() < .1) add('prahok');
     const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
-    if (hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
+    if (cookOn && hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
   }
   return { got, recipe };
 }
