@@ -1993,7 +1993,7 @@ function bossStartHP(c, did) {
   const max = maxHP(c), d = c.dhp;
   if (!d || d.did !== did || (Date.now() - d.t > 36e5 && !talentFx(c).portal)) { if (c.dflags?.did === did && d && Date.now() - d.t > 36e5) delete c.dflags; return { hp: max, max, gain: 0, full: true }; }
   const gain = Math.min(max - d.hp, Math.round(max * betweenPct(c)));
-  return { hp: Math.min(max, d.hp + gain), max, gain, full: false };
+  const hp = Math.min(max, d.hp + Math.max(0, gain)); return { hp, max, gain: Math.max(0, gain), full: hp === max && gain <= 0 };   // PV max en baisse (changement d'équipement) : jamais de gain négatif
 }
 // Questions des unités d'A2 déjà faites (mécanique « exam »)
 const oldA2 = u => D.units.filter(x => !isA1(x) && x.id < u.id).flatMap(x => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${x.id}.${q.id}.x${i}`, code: x.code })))).filter(it => ['c', 'g', 'l', 'dlg'].includes(it.t));
@@ -2292,13 +2292,13 @@ function runSession(cfg) {
     // Sables mouvants : les réponses disparaissent une à une, en partant du bas (il en reste toujours une)
     if (mid === 'sands') later(() => { const box = $('#ex .opts'); if (!box) return; const sink = () => { const live = [...box.children].filter(b => !b.classList.contains('sunk')); if (live.length < 2) return; live[live.length - 1].classList.add('sunk'); floatText('⏳ Le sable avale une réponse'); }; sink(); every(sink, M.step * 1000); }, M.after * 1000);
     if (mid === 'ice' && R.iced === R.i) {
-      let taps = M.taps; ex.style.position = 'relative';
+      let taps = M.taps || 4; ex.style.position = 'relative';
       ex.insertAdjacentHTML('beforeend', `<button class="netov iceov" data-ice>🧊 Gelé sur place !<br><small>Tape ${taps} fois pour briser la glace</small></button>`);
       const nb = $('[data-ice]', ex);
       nb.onclick = () => { taps--; sfx('hit'); nb.classList.remove('tug'); void nb.offsetWidth; nb.classList.add('tug'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
     }
     if (mid === 'net') {
-      let taps = Math.min(M.tapsMax || 6, M.taps + (M.tapsStep || 0) * R.errs); ex.style.position = 'relative';
+      let taps = Math.min(M.tapsMax || 6, (M.taps || 3) + (M.tapsStep || 0) * R.errs); ex.style.position = 'relative';
       ex.insertAdjacentHTML('beforeend', `<button class="netov" data-net>🕸️ ${esc(M.label || "Filet naga !")}<br><small>Tape ${taps} fois pour te dégager</small></button>`);
       const nb = $('[data-net]', ex);
       // tant que le filet tient, il serre : des dégâts à chaque seconde
@@ -3424,9 +3424,9 @@ function classBonus(c, res, mode) {
   return b;
 }
 // tk = jetons gagnés ; mats = matériaux du Bastion gagnés
-const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: false, size: 16, color: '#a335ee' })} +${ins} insigne de vaillance` : '') + (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
+const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: false, size: 16, color: '#a335ee' })} +${ins} insigne${ins > 1 ? 's' : ''} de vaillance` : '') + (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
   + (v => v ? `<br>${icon('token', { frame: false, size: 16, color: '#8a7a5a' })} Réserve de jetons pleine : ${money(v)} à la place` : '')(me() ? tokenOver(me()) : 0)
-  + (D.bastion ? Object.entries(mats).map(([k, v]) => { const M = D.bastion.materials[k]; return `<br>${icon(M.icon, { frame: false, size: 16, color: M.color })} +${v} ${M.name.toLowerCase()}`; }).join('') : '');
+  + (D.bastion ? Object.entries(mats).map(([k, v]) => { const M = D.bastion.materials[k]; return `<br>${icon(M.icon, { frame: false, size: 16, color: M.color })} +${v} ${v < 2 ? M.name.toLowerCase().replace('parchemins', 'parchemin') : M.name.toLowerCase()}`; }).join('') : '');
 // Ce qui s'ouvre à la montée de niveau : champs de bataille, Bastion, nouveaux bâtiments
 function unlockHTML(c, from, to) {
   const U = unlocksBetween(c, from, to); if (!U.length) return '';
@@ -3539,7 +3539,7 @@ async function finishBoss(u, b, res) {
     if (pool.length) drops.push(pool[Math.floor(Math.random() * pool.length)]);
     if (flawFirst) { xp = Math.round(xp * 1.5); flawTk = giveTokens(c, 1); flawIns = 1; c.insignia += 1; }
     const nf = Object.keys(c.flawless).length;
-    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et une insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
+    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et un insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
   }
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli
@@ -3549,7 +3549,7 @@ async function finishBoss(u, b, res) {
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${esc(d.name)} est nettoyé !${u.raid ? raidNext(c, u.raid) : ' L\'unité suivante est débloquée.'}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : ' L\'unité suivante est débloquée.'}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
   if (u.raid && did === 'aq40' && first) await a2Ending(c);
   dungeonView(u);
 }

@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.93.1 — Vérification complète
+*22 décembre 2026*
+
+- Scholomance, Ras Murmegivre : après une erreur, la glace ne se brisait jamais. Quatre coups suffisent, comme prévu.
+- Champs de bataille : au-delà du niveau 40, un héros bien équipé gagnait presque à coup sûr. Les escouades d'en face suivent maintenant ton équipement jusqu'aux raids.
+- Coups critiques : la limite de 30 % rendait inutiles les runes, élixirs et spécialités qui donnent du critique. Ceux du métier s'ajoutent maintenant en entier, et ta caractéristique principale compte encore un peu au-delà.
+- Niveau 60 : l'équipement automatique ne préfère plus l'Intelligence, qui ne sert plus à rien sans XP, sauf si c'est ta caractéristique principale.
+- Compréhension orale : quatre conversations restaient muettes (A2-05, A2-08, A2-11 et le Repaire de l'Aile noire). Elles auront leur voix, ainsi qu'une question du raid de Zul'Gurub.
+- A2-02 : trois phrases à trou avaient deux réponses possibles en Hardcore.
+- Hardcore : résultats de combat, emplacements d'équipement, totems et filets passent en khmer.
+- Avant un boss, l'écran n'annonce plus de points de vie récupérés négatifs après un changement d'équipement.
+- Accords corrigés dans les récompenses : parchemin, insignes, donjon terminé.
+
 ## 0.93.0 — La Foire de Sombrelune : cinq métiers, un seul choix
 *22 décembre 2026*
 

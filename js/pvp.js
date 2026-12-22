@@ -234,7 +234,7 @@ export function squads(c, bg, comp = pickComp()) {
   const allies = [...party.map(r => recruitUnit(c, r)), ...def].slice(0, 2);
   // appariement sur l'équipement : plus ton héros est équipé, plus l'escouade d'en face l'est aussi (en partie seulement)
   const st = stats(c), gear = st.sta + st[mainStat(c)] + (st.res || 0) - 2 * (2 + L);
-  const gearK = 1 + GEAR_K * (x => x > 100 ? 100 + (x - 100) * .4 : x)(Math.max(0, gear - 20));
+  const gearK = 1 + GEAR_K * (x => x > 100 ? 100 + (x - 100) * GEAR_HI : x)(Math.max(0, gear - 20));
   const luck = .82 + Math.random() * .36; // chaque manche, l'escouade adverse est plus ou moins en forme
   // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.
   // Elle se renforce avec ton rang et avec la qualité de tes propres recrues (appariement).
@@ -252,6 +252,8 @@ export function squads(c, bg, comp = pickComp()) {
 // calibré par simulation : ~45 % de victoires avec les alliés par défaut, ~60 % avec deux recrues vertes, ~70 % en violet
 // rangs 6 et plus : les escouades d'en face sont de meilleure qualité, ce facteur garde le même taux de victoires qu'aux premiers rangs
 const TIER_K = globalThis.__tierK ?? [1, .83, .69, .61];
+// au-delà de 100 points d'équipement : pente réglée sur des parties jouées jusqu'au bout (55 à 75 % de manches gagnées, du niveau 35 aux raids)
+const GEAR_HI = globalThis.__gearHi ?? .8;
 const FOE_BASE = globalThis.__foeBase ?? 1.4, GEAR_K = globalThis.__gearK ?? .0025;
 // une victoire ~160 d'honneur ; chaque scène gagnée compte, même dans la défaite
 export const honorFor = (win, scenes) => (win ? 120 : 30) + 20 * scenes;

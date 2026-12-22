@@ -72,6 +72,7 @@ GOD = """async ([spec, fork, upto]) => {
   c.pvp = { ...c.pvp, tokens: 3, honor: 99999 }; D.pvp.bgs.forEach(b => c.pvp.wins[b.id] = c.pvp.wins[b.id] || 1);
   if (!c.recruits?.length) { c.recruits = []; for (let i = 0; i < 4; i++) c.recruits.push(G.rollCandidate(c)); c.party = c.recruits.slice(0, 2).map(r => r.id); }
   if (spec) { const br = G.talentTree(c).find(b => b.id === spec), f = br.forks.find(x => x.id === fork) || br.forks[0]; c.talents = [...br.core, ...f.talents].map(t => t.id); }
+  c.known = c.known || {}; (D.path || []).forEach(p => c.known[p.id] = 1);   // pas d'annonce de nouveauté pendant les tests
   G.saveLocal();
   return { lvl: G.levelOf(c.xp).level, pts: G.talentPts(c), talents: c.talents.length, ability: G.abilityOf(c).name, rank: G.rankOf(c) };
 }"""

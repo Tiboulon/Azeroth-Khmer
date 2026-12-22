@@ -2725,11 +2725,12 @@
     "n": 9,
     "mechanic": {
      "id": "ice",
+     "taps": 4,
      "name": "Souffle de givre",
-     "desc": "Chaque erreur gèle les réponses de la question suivante : tape plusieurs fois sur la glace pour la briser.",
+     "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser.",
      "km": {
       "name": "ខ្យល់ទឹកកក",
-      "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកកច្រើនដងដើម្បីបំបែក។"
+      "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។"
      }
     },
     "loot": [

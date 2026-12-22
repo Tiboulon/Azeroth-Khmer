@@ -221,7 +221,7 @@ function craftedItem(k) {
     if (w.spec === 'armor') st.sta += Math.round(T * .15);
     return { name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st };
   }
-  if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.6, .7, .85, 1, 1.15][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
+  if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
   if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
 }
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
@@ -292,7 +292,9 @@ export function score(c, k) {
   // la Résilience ne sert qu'en champ de bataille : elle pèse peu dans le choix automatique
   // poids selon ce que la caractéristique fait vraiment pour cette classe (la Force ne sert qu'au guerrier et au paladin)
   // la stat principale compte double ; Endurance, Intelligence, Esprit et Agilité servent à toutes les classes et comptent pareil
-  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * statW(s, main), 0) + it.q;
+  // au niveau 60, l'XP ne sert plus : l'Intelligence ne pèse plus que pour ceux dont c'est la stat principale
+  const top = main !== 'int' && levelOf(c.xp).level >= 60;
+  return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (top && s === 'int' ? .3 : statW(s, main)), 0) + it.q;
 }
 // Sets de raid (data/wow/sets.json) : bonus à 3, 5 et 8 pièces portées
 export const setCount = (c, id) => new Set(Object.values(c.eq || {}).filter(k => item(k)?.set === id)).size;
@@ -327,7 +329,8 @@ export const STAT_FX = {
 };
 export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.sta) + (D.classes.classes[c.cls]?.hpFlat || 0)) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }   // hpFlat : Armure du mage et du démoniste, surtout utile en début de jeu
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
-export function critChance(c) { const s = stats(c); return Math.min(STAT_FX.critMax, STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit); }
+// Au-delà du plafond, la caractéristique compte encore un peu (12 % de l'excédent) ; les critiques du métier (runes, élixirs, spécialité) s'ajoutent toujours en entier.
+export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f) => n + (f.crit || 0), 0), raw = STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit - cr, m = STAT_FX.critMax; return (raw <= m ? raw : m + (raw - m) * .12) + cr; }
 export function dodgeChance(c) { return STAT_FX.dodge(stats(c).agi) + talentFx(c).dodge; }
 export function regenPV(c) { return Math.round(STAT_FX.regen(stats(c).spi) * (1 + talentFx(c).regen)); }
 // Ce que vaut l'équipement porté, en effets (pour le Héros et les comparaisons du Sac)

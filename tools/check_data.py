@@ -2,6 +2,9 @@
 """Contrôles rapides des données avant une mise en ligne :  python tools/check_data.py
 - classements (« Classe les mots ») : 7 mots, répartis 4-3 ou 5-2, jamais 3-3 ;
 - signe de répétition ៗ : le mot répété doit être connu (data/translit.json) ou corrigé dans data/repeat.json ;
+- exercices à choix : la bonne réponse est dans les options, sans doublon ; mot fautif et phrase à trou bien formés ;
+- répliques jouées à voix haute : que du khmer (un nom en lettres latines ou des guillemets « » empêchent la voix) ;
+- mécanique « gelé sur place » : le nombre de coups est obligatoire ;
 - textes khmers des modes Hardcore : chaque champ « km » remplace un champ français qui existe.
 """
 import glob, json, os, re, sys
@@ -19,6 +22,20 @@ def walk(o, f, path=''):
             sizes = sorted(Counter(x[1] for x in o['items']).values(), reverse=True)
             if sizes not in ([4, 3], [5, 2]):
                 bad.append(f"{f}{path} : classement réparti {'-'.join(map(str, sizes))} (attendu 4-3 ou 5-2)")
+        if o.get('t') in ('c', 'g', 'l', 'num', 'dlg') and 'opts' in o:
+            for lang, q in (('', o), (' (khmer)', {**o, **o['km']} if isinstance(o.get('km'), dict) else o)):
+                if q['a'] not in q['opts'] or len(set(q['opts'])) != len(q['opts']):
+                    bad.append(f"{f}{path}{lang} : réponse absente ou option en double {q['opts']}")
+        if o.get('t') == 'g' and o['q'].count('___') != 1:
+            bad.append(f"{f}{path} : il faut un seul trou ___")
+        if o.get('t') == 'e' and not 0 <= o['bad'] < len(o['toks']):
+            bad.append(f"{f}{path} : numéro du mot fautif hors de la phrase")
+        voice = [l['km'] for l in o['lines'] if isinstance(l, dict) and 'v' in l and 'km' in l] if isinstance(o.get('lines'), list) else [o['line']] if o.get('t') == 'dlg' else []
+        for v in voice:
+            if re.search(r'[A-Za-zÀ-ÿ«»]', v):
+                bad.append(f"{f}{path} : réplique sans voix possible « {v} »")
+        if o.get('id') == 'ice' and 'desc' in o and not o.get('taps'):
+            bad.append(f"{f}{path} : mécanique « ice » sans « taps »")
         if isinstance(o.get('km'), dict):
             for k in o['km']:
                 if k not in o:

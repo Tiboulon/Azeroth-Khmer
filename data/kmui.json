@@ -329,7 +329,56 @@
   "Nouveau": "ថ្មី",
   "Commun": "ធម្មតា",
   "Rare": "កម្រ",
-  "Épique": "អស្ចារ្យ"
+  "Épique": "អស្ចារ្យ",
+  "tête": "ក្បាល",
+  "cou": "ក",
+  "épaules": "ស្មា",
+  "dos": "ខ្នង",
+  "torse": "ទ្រូង",
+  "poignets": "កដៃ",
+  "mains": "ដៃ",
+  "taille": "ចង្កេះ",
+  "jambes": "ជើង",
+  "pieds": "ប្រអប់ជើង",
+  "doigt": "ម្រាមដៃ",
+  "arme": "អាវុធ",
+  "main gauche": "ដៃឆ្វេង",
+  "distance": "អាវុធចម្ងាយ",
+  "bijou": "គ្រឿងអលង្ការ",
+  "tabard": "អាវក្រុម",
+  "chemise": "អាវ",
+  "monture": "ជំនិះ",
+  "mode A2": "របៀប A2",
+  "trophées": "ពានរង្វាន់",
+  "talents": "ទេពកោសល្យ",
+  "repos": "សម្រាក",
+  "bois": "ឈើ",
+  "pierre": "ថ្ម",
+  "fer": "ដែក",
+  "parchemin": "ក្រដាស",
+  "insigne de vaillance": "ផ្លាកសញ្ញា",
+  "insignes de vaillance": "ផ្លាកសញ្ញា",
+  "Équipé : l'emplacement était vide.": "ពាក់ហើយ។",
+  "Rangé dans ton sac.": "ដាក់ក្នុងកាបូបហើយ។",
+  "Pose un totem": "ដាក់តូតែមមួយ",
+  "Pose ton premier totem": "ដាក់តូតែមទីមួយ",
+  "Pose ton second totem": "ដាក់តូតែមទីពីរ",
+  "Il reste planté tout le combat.": "វានៅពេញការប្រយុទ្ធ។",
+  "Sans une égratignure !": "គ្មានរបួសសោះ!",
+  "Nouveau :": "ថ្មី៖",
+  "Gelé sur place !": "កកហើយ!",
+  "Réserve de jetons pleine :": "កាក់ពេញហើយ៖",
+  "à la place": "ជំនួសវិញ",
+  "Tu entres avec": "អ្នកចូលជាមួយ",
+  "Nouvelle monture :": "ជំនិះថ្មី៖",
+  "On t'appelle désormais": "ពីពេលនេះ គេហៅអ្នកថា",
+  "Mention": "និទ្ទេស",
+  "Bien": "ល្អ",
+  "Très bien": "ល្អណាស់",
+  "Assez bien": "ល្អបង្គួរ",
+  "Fragment de légende :": "បំណែកនៃរឿងព្រេង៖",
+  "Reprendre le combat": "ប្រយុទ្ធបន្ត",
+  "parchemins": "ក្រដាស"
  },
  "rx": [
   [
@@ -771,6 +820,138 @@
   [
    "^Prochaine nouveauté · niveau (\\d+)$",
    "រឿងថ្មីបន្ទាប់ · កម្រិត #1"
+  ],
+  [
+   "^✔? ?Équipé : remplace (.+)$",
+   "ពាក់ហើយ៖ ជំនួស $1"
+  ],
+  [
+   "^✔ Équipé : l'emplacement était vide\\.$",
+   "ពាក់ហើយ។"
+  ],
+  [
+   "^Rangé dans ton sac : (.+) reste meilleur pour toi\\.$",
+   "ដាក់ក្នុងកាបូប៖ $1 នៅតែល្អជាងសម្រាប់អ្នក។"
+  ],
+  [
+   "^Donjon terminé : (.+)\\. L'unité suivante est débloquée\\.$",
+   "ចប់គុហា៖ $1។ មេរៀនបន្ទាប់បើកហើយ។"
+  ],
+  [
+   "^Raid terminé : (.+)\\. (.+) t'attend\\.$",
+   "ចប់ Raid៖ $1។ បន្ទាប់៖ $2។"
+  ],
+  [
+   "^Raid terminé : (.+?)\\.(.*)$",
+   "ចប់ Raid៖ $1។"
+  ],
+  [
+   "^Plafond du niveau (\\d+) : l'XP en trop devient$",
+   "កម្រិតអតិបរមា #1៖ XP ដែលលើស ក្លាយជា"
+  ],
+  [
+   "^Métiers : (.+)\\.$",
+   "សម្ភារៈ៖ $1។"
+  ],
+  [
+   "^(\\d+) gardiens? \\(−(\\d+) PV par question\\)$",
+   "អ្នកយាម #1 (−$2 PV ក្នុងមួយសំណួរ)"
+  ],
+  [
+   "^prochaine erreur : −(\\d+)$",
+   "កំហុសបន្ទាប់៖ −$1"
+  ],
+  [
+   "^soins ÷ (\\d+)$",
+   "ការព្យាបាល ÷ #1"
+  ],
+  [
+   "^Totem de Force : \\+(\\d+) % de critique$",
+   "តូតែមកម្លាំង៖ វាយខ្លាំង +$1 %"
+  ],
+  [
+   "^Totem de Peau de pierre : −(\\d+) % de dégâts subis$",
+   "តូតែមថ្ម៖ ឈឺតិចជាង −$1 %"
+  ],
+  [
+   "^Totem du Vent : \\+(\\d+) secondes aux chronos$",
+   "តូតែមខ្យល់៖ +#1 វិនាទី"
+  ],
+  [
+   "^Totem guérisseur : \\+(\\d+) PV par bonne réponse$",
+   "តូតែមព្យាបាល៖ +$1 PV ពេលឆ្លើយត្រូវ"
+  ],
+  [
+   "^(.+) prête$",
+   "$1៖ រួចរាល់"
+  ],
+  [
+   "^(.+) utilisée$",
+   "$1៖ ប្រើហើយ"
+  ],
+  [
+   "^Tape (\\d+) fois pour (?:te dégager|briser la glace)$",
+   "ចុច #1 ដង ដើម្បីរួចខ្លួន"
+  ],
+  [
+   "^Tape (\\d+) fois",
+   "ចុច #1 ដង"
+  ],
+  [
+   "^Encore (\\d+) fois$",
+   "ចុច #1 ដងទៀត"
+  ],
+  [
+   "^(.+)\\. À découvrir en revenant sur la carte\\.$",
+   "$1។ មើលវានៅលើផែនទី។"
+  ],
+  [
+   "^Tout le (?:donjon|raid) sans mourir : .*$",
+   "ឆ្លងចប់ដោយមិនស្លាប់៖ របស់មួយថែម XP និងមាសច្រើនជាងមុន កាក់មួយ និងផ្លាកមួយ។"
+  ],
+  [
+   "^Écouter la conversation · (\\d+)/(\\d+)$",
+   "ស្ដាប់ការសន្ទនា · #1/#2"
+  ],
+  [
+   "^Écoutes : (\\d+)/(\\d+)\\.$",
+   "ស្ដាប់៖ #1/#2។"
+  ],
+  [
+   "^Écoutes épuisées \\((\\d+)/(\\d+)\\)\\.?$",
+   "ស្ដាប់អស់ហើយ (#1/#2)"
+  ],
+  [
+   "^Acheter une potion \\((\\d+) pa\\)$",
+   "ទិញថ្នាំ ($1 pa)"
+  ],
+  [
+   "^Classe-les en (\\d+) secondes !$",
+   "ចាត់ក្រុមក្នុង #1 វិនាទី!"
+  ],
+  [
+   "^\\(\\+(\\d+) récupérés grâce à l'Esprit\\)$",
+   "(+$1 ដោយសារស្មារតី)"
+  ],
+  [
+   "^Rappel : (.+)$",
+   "រំលឹក៖ $1"
+  ],
+  [
+   "^Les esprits te ramènent au combat avec (\\d+) % de tes points de vie\\.$",
+   "វិញ្ញាណនាំអ្នកត្រឡប់មកប្រយុទ្ធវិញ ជាមួយ $1 % នៃ PV។"
+  ],
+  [
+   "^Assaut paré ! ×(\\d+)$",
+   "ការពារបានហើយ! ×$1"
+  ],
+  [
+   "^\\+(\\d+) PV \\(Esprit\\)$",
+   "+$1 PV (ស្មារតី)"
+  ],
+  [
+   "^\\+(\\d+) PV \\(Esprit\\) ×(\\d+)$",
+   "+$1 PV (ស្មារតី) ×$2"
   ]
  ]
 }
