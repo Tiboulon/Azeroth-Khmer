@@ -3226,7 +3226,7 @@ async function a2Ending(c) {
   themeOn(dungTheme('aq40'), 'aq40'); sfx('win'); c.a2 = c.a2 || {}; c.a2.end = c.a2.end || today(); saveLocal();
   const st = D.units.filter(u => !isA1(u)), words = st.reduce((a, u) => a + u.lexicon.length, 0);
   await modal(`${headArt(gateArt(dungTheme('aq40'), 'aq40'), 'L\'œil se referme')}<p>Le murmure s'arrête. Une à une, les tours se taisent, et les visages de pierre ferment enfin les paupières. Medivh t'attend au sommet des marches.</p><p>« Tu es arrivé ici en lisant des enseignes. Tu repars en sachant raconter ta vie, rapporter une rumeur, contredire un empereur et consoler un ami. ${kmHTML('អ្នកធ្វើបានហើយ!')} »</p>
-    <div class="facts"><span>12 unités</span><span>${words} mots</span><span>36 fiches de grammaire</span><span>${c.exam?.a2?.best != null ? `${fmtPts(c.exam.a2.best)} / 100 à l'examen` : ''}</span></div>`, [{ t: 'Continuer' }]);
+    <div class="facts"><span>12 unités</span><span>${words} mots</span><span>36 fiches de grammaire</span>${c.exam?.a2?.best != null ? `<span>${fmtPts(c.exam.a2.best)} / 100 à l'examen</span>` : ''}</div>`, [{ t: 'Continuer' }]);
   await modal(`<h2>Un froid soudain</h2><p>Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.</p><p>« Celle-là, dit Medivh, ne s'ouvrira qu'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »</p><p class="small muted">La Nouvelle Partie+ sera la prochaine étape. D'ici là, raids, donjons et examen restent rejouables.</p>`, [{ t: 'Rentrer au camp' }]);
 }
 
@@ -3629,7 +3629,7 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
-    ${herBarHTML(c)}<div class="mhead"><h2>Partie A2 · niveaux 38 à 60</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    ${herBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
@@ -3642,3 +3642,4 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
 }
 // accès direct pour les tests : window.__azkA2()
 window.__azkA2 = () => a2View();
+window.__azkEnd = () => { a2Ending(me()); };
