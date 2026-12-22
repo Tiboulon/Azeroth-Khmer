@@ -1,0 +1,22 @@
+name: Essai de voix
+on:
+  push:
+    branches: [voix-test]
+    paths: ['lab/essai/liste.txt']
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - run: |
+          n=0
+          while IFS= read -r l; do [ -z "$l" ] && continue; n=$((n+1)); for k in 1 2 3; do edge-tts --voice km-KH-SreymomNeural --text "$l" --write-media lab/essai/$n.mp3 && break; sleep 4; done; sleep 1; done < lab/essai/liste.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/essai; git commit -m "Essai de voix"; git push
