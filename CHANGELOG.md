@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.82.4 — Voix : « stressé »
+*22 décembre 2026*
+
+- ស្ត្រេស « stressé » se prononce maintenant « strèh » (la voix disait « stré »), dans le lexique et toutes les phrases ; la translittération suit.
+
 ## 0.82.3 — Voix : « avoir mal à la gorge »
 *22 décembre 2026*
 
