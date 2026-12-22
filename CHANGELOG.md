@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.84.0 — Intendant agrandi, tous les menus refaits
+*22 décembre 2026*
+
+- Intendant des champs de bataille : 24 nouvelles pièces en trois collections, pour équiper aussi tes recrues. Alliance : Rempart (tanks), Charge (combattants), Aube (soigneurs) ; Horde : Roc, Meute, Esprits. Huit emplacements chacune, des rangs 2 à 9. On choisit d'abord pour qui on achète ; « ▲ » signale ce qui serait mieux que ce qu'il porte, et l'achat peut l'équiper tout de suite. Les potions s'y vendent aussi.
+- Héros : quatre onglets (Tenue, Stats, Talents, Carnet) au lieu d'une page de 4,5 écrans. Le titre porté et la monture se changent depuis la carte du haut.
+- Sac : quatre onglets (Héros, Recrues, À vendre, Marchand), et toutes tes provisions visibles d'un coup d'œil. Toucher un emplacement ouvre sa fiche : équiper, retirer ou vendre au même endroit.
+- Bâtiments : une carte par bâtiment avec son niveau, une flèche verte quand il peut être amélioré, et une ligne « Aujourd'hui » qui mène droit aux missions, mots du jour, glyphe et rumeur.
+- Chaque bâtiment est refait : la Caserne sépare recrues et recrutement, la Bibliothèque a une page de lexique avec recherche et filtre par unité, la Salle des trophées tient en tuiles, l'Écurie, l'Auberge et la Poste aussi. Les explications sont derrière le « ? ».
+- Métiers : trois grandes cartes avec leur progression et ce qu'il y a à faire. La Réserve a son onglet : toucher un ingrédient donne son nom khmer, sa voix et ce qu'il sert à préparer. Pêche et Secourisme ont le même en-tête compact que la Cuisine.
+- En haut de l'écran, le bandeau du héros tient sur deux lignes : le titre complet se lit sur la page Héros.
+
 ## 0.83.0 — Champs de bataille refaits
 *22 décembre 2026*
 

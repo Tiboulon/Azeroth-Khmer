@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, intBonus, statFx, statFxWith, mainStat, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt } from './bgart.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -247,7 +247,7 @@ async function studioView(keepScroll) {
 /* ============ Écran principal ============ */
 function hudHTML(c) {
   const lv = levelOf(c.xp), k = clsOf(c);
-  return `<div class="hud"><div class="row"><div class="grow"><span class="name" style="color:${k.color}">${esc(titled(c))}</span> <span class="small muted">niv. ${lv.level} · ${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}</span></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small">${money(c.copper)}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
+  return `<div class="hud"><div class="row"><div class="grow hudn"><div><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">niv. ${lv.level}</span></div><div class="small muted">${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}${rankOf(c) ? ` · ${esc(rankName(c, rankOf(c)))}` : ''}</div></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small hudm">${money(c.copper >= 10000 ? c.copper - c.copper % 100 : c.copper).replace(c.copper >= 10000 ? / <span class="copper-c">0 pc<\/span>/ : /$^/, '')}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
 }
 function tabsHTML() {
   const c = me(); const T = [['map', 'map', 'Carte'], ['bastion', 'bastion', 'Bastion'], ['char', 'char', 'Héros'], ['bag', 'bag', 'Sac'], ...(c && profOpen(c) ? [['prof', 'anvil', 'Métiers']] : []), ['opt', 'opt', 'Options']];
@@ -444,31 +444,41 @@ function statEffects(c, s, f) {
   if (!out.length) out.push(`Aucun effet pour un ${clsOf(c).name.toLowerCase()} : ce n'est pas ta stat principale`);
   return out;
 }
+/* ---- Personnage : tenue, caractéristiques, talents, carnet ---- */
+let charTab = 'gear';
+const STAT_ICO = { sta: ['heart', '#ff7a6a'], str: ['w_fist', '#e0a25a'], agi: ['w_walking_boot', '#8fdc7a'], int: ['w_brain', '#7fb8ff'], spi: ['sun', '#ffd98a'], res: ['e_shield', '#c9a0ff'] };
+function charView(c) {
+  const k = { ...clsOf(c), ability: abilityOf(c) }, lv = levelOf(c.xp), F = D.classes.factions[c.faction], free = talentFree(c), full = lv.level >= 60;
+  const mt = c.mount && D.bastion ? D.bastion.mounts.find(x => x.id === c.mount) : null, nt = titleOptions(c).length, tips = raceTips(c);
+  const body = { gear: heroGearHTML, stats: statsPanelHTML, tal: talentsHTML, book: carnetHTML }[charTab](c, k);
+  return `<div class="hcard" style="--fc:${F.bg};--cc:${k.color}"><div class="row" style="gap:12px">${clsIcon(k, 62)}<div class="grow"><h2 style="color:${k.color}">${esc(titled(c))}</h2><div class="small muted">${F.race} ${k.name}${talentBranch(c) ? ` ${esc(talentBranch(c).name)}` : ''} · niveau ${lv.level}</div></div></div>
+    <div class="bar xpbar"><i style="width:${full ? 100 : lv.into / lv.need * 100}%"></i></div><div class="hsub small muted"><span>${full ? 'Niveau maximum' : `${lv.into} / ${lv.need} XP`}</span><span>${icon('heart', { frame: false, size: 14, color: '#ff6a5a' })} ${maxHP(c)} PV</span></div>
+    <div class="hchips">${nt ? `<button data-titlepick>${icon('rank', { frame: false, size: 15, color: '#ffd24a' })} ${examSuffixSel(c) ? 'Changer de titre' : 'Porter un titre'}</button>` : ''}${mt ? `<button data-gomount>${icon(fac(c, mt.icon), { frame: false, size: 15, color: '#ffd24a' })} ${esc(fac(c, mt.name))}</button>` : ''}</div></div>
+    ${segHTML('data-ctab', charTab, [['gear', 'Tenue'], ['stats', 'Stats'], ['tal', 'Talents', free], ['book', 'Carnet', 0]])}${body}`;
+}
+const heroGearHTML = (c, k) => `<div class="panel">${dollHTML(c, 'hero')}</div>
+  <button class="powr" data-power style="--cc:${k.color}">${spellIco(k, 30)}<span class="grow"><i>Ton pouvoir</i><b>${esc(k.ability.name)}</b><span class="small muted">${esc(k.ability.desc)}</span></span>${c.cls === 'warlock' ? `<b class="small">💜 ${c.shards || 0}</b>` : ''}</button>`;
 function statsPanelHTML(c) {
   const f = statFx(c), main = mainStat(c);
-  return `<div class="panel"><h3>Caractéristiques</h3><p class="small muted" style="margin-top:0">Touche une ligne pour savoir ce qu'elle fait, dans WoW et ici. ★ : stat principale de ta classe.</p>
-    <div class="stats">${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => { const fx = statEffects(c, s, f), none = fx[0].startsWith('Aucun') || (s === 'res' && !f.res);
-      return `<details class="st${none ? ' none' : ''}"><summary><span class="sn">${s === main ? '★ ' : ''}${D.classes.stats[s]}</span><b>${f.s[s] || 0}</b><span class="se">${fx.map(esc).join('<br>')}</span></summary><p class="small">${esc(STAT_WOW[s][0])}</p><p class="small">${esc(STAT_WOW[s][1])}</p></details>`; }).join('')}</div></div>`;
+  return `<div class="stiles">${['sta', main, ...['str', 'agi', 'int', 'spi', 'res'].filter(s => s !== main)].map(s => { const fx = statEffects(c, s, f), none = fx[0].startsWith('Aucun') || (s === 'res' && !f.res), [ic_, col] = STAT_ICO[s];
+    return `<button class="stile ${s === main ? 'main' : ''} ${none ? 'none' : ''}" data-stat="${s}"><span class="sth">${icon(ic_, { frame: false, size: 22, color: col })}<b>${f.s[s] || 0}</b></span><span class="stn">${D.classes.stats[s]}${s === main ? ' ★' : ''}</span><span class="small muted">${s === 'res' ? (f.res ? `−${f.res} % de critiques subis` : 'champs de bataille') : s === main && s !== 'int' ? `${pct(f.crit)} de critiques` : { sta: `${f.hp} PV`, agi: `${pct(f.dodge)} d'esquive`, int: `+${pct(f.xp)} d'XP${main === 'int' ? ` · ${pct(f.crit)} de critiques` : ''}`, spi: `+${f.regen} PV par réponse`, str: 'sans effet pour toi' }[s]}</span></button>`; }).join('')}</div><p class="small muted center">★ : ta caractéristique principale. Touche une carte pour savoir ce qu'elle fait.</p>`;
 }
-
-/* ---- Personnage ---- */
-function charView(c) {
-  const k = { ...clsOf(c), ability: abilityOf(c) }, st = stats(c), lv = levelOf(c.xp);
-  return `<div class="panel"><div class="row"><div>${clsIcon(k, 64)}</div><div><h2 style="color:${k.color};margin:0">${esc(titled(c))}</h2><div class="muted">${D.classes.factions[c.faction].race} ${k.name} de niveau ${lv.level} · ${D.classes.factions[c.faction].name}</div></div></div>
-    <p class="small">XP : ${lv.into} / ${lv.need} · Points de vie : ${maxHP(c)}</p>
-    ${c.mount && D.bastion ? (() => { const mt = D.bastion.mounts.find(x => x.id === c.mount); return mt ? `<p class="small">${icon(fac(c, mt.icon), { frame: false, size: 18, color: '#ffd24a' })} Monture : ${esc(fac(c, mt.name))}</p>` : ''; })() : ''}
-    </div><div class="panel"><h3>Équipement</h3>${dollHTML(c, 'hero')}</div>${statsPanelHTML(c)}
-    <div class="panel"><h3>${spellIco(k, 22)} ${esc(k.ability.name)}</h3><p class="small">${esc(k.ability.desc)}</p>${k.ability.spec ? `<p class="small" style="color:${talentBranch(c).color}">${k.ability.spec === 'buff' ? `${esc(k.ability.baseName)}, renforcé par ta spécialisation ${esc(talentBranch(c).name)}.` : `Sort de ta spécialisation ${esc(talentBranch(c).name)} : il remplace ${esc(k.ability.baseName)}.`}</p>` : ''}<p class="small muted">${esc(k.passive)}</p>${c.cls === 'warlock' ? `<p class="small">💜 Fragments d'âme : <b>${c.shards || 0}</b></p>` : ''}</div>
-    ${talentsHTML(c)}${carnetHTML(c)}`;
-}
-
+const raceTips = c => { const tips = []; D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); })); return tips; };
 function carnetHTML(c) {
-  const tips = [];
-  D.units.forEach(u => u.quests.forEach(q => { if (c.tips?.[`${u.id}.${q.id}`] && q.race?.[c.faction]) tips.push(q.race[c.faction]); }));
-  return `<div class="panel"><h3 class="row">${c.faction === 'A' ? icon('alliance', { frame: false, size: 26 }) : icon('horde', { frame: false, size: 26, color: '#d8453a' })} ${c.faction === 'A' ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3><p class="small muted">${tips.length ? 'Les encadrés découverts en acceptant des quêtes.' : 'Accepte des quêtes pour découvrir les encadrés de ta race.'}</p>${tips.map((t, i) => `<details style="margin:6px 0"><summary><b>${esc(t.title)}</b></summary>${raceBox(c, t)}</details>`).join('')}</div>`;
+  const tips = raceTips(c), A = c.faction === 'A';
+  return `<div class="panel"><h3 class="row">${icon(A ? 'alliance' : 'horde', { frame: false, size: 26, ...(A ? {} : { color: '#d8453a' }) })} ${A ? 'Carnet de l\'Alliance' : 'Carnet de la Horde'}</h3>${tips.length ? `<div class="btiles">${tips.map((t, i) => `<button class="btl tipc" data-tip="${i}">${icon('w_quill_scroll', { frame: false, size: 26, color: '#e8d3a0' })}<b>${esc(t.title)}</b></button>`).join('')}</div>` : '<p class="small muted">Accepte des quêtes pour découvrir les encadrés de ta race.</p>'}</div>`;
 }
 wire.char = c => {
   wireSpeak(); wireDoll(c, 'hero', hub);
+  $$('[data-ctab]').forEach(b => b.onclick = () => { charTab = b.dataset.ctab; keepScroll(hub); });
+  $('[data-power]')?.addEventListener('click', () => { const k = { ...clsOf(c), ability: abilityOf(c) }, br = talentBranch(c); modal(`<div class="center">${spellIco(k, 54)}</div><h2>${esc(k.ability.name)}</h2><p>${esc(k.ability.desc)}</p>${k.ability.spec ? `<p class="small" style="color:${br.color}">${k.ability.spec === 'buff' ? `${esc(k.ability.baseName)}, renforcé par ta spécialisation ${esc(br.name)}.` : `Sort de ta spécialisation ${esc(br.name)} : il remplace ${esc(k.ability.baseName)}.`}</p>` : ''}<p class="small muted">Passif de classe : ${esc(k.passive)}</p>${c.cls === 'warlock' ? `<p class="small">💜 Fragments d'âme : <b>${c.shards || 0}</b></p>` : ''}`, [{ t: 'Compris' }]); });
+  $$('[data-stat]').forEach(b => b.onclick = () => { const s = b.dataset.stat, f = statFx(c); modal(`<h2>${D.classes.stats[s]} · ${f.s[s] || 0}${s === mainStat(c) ? ' ★' : ''}</h2><p>${statEffects(c, s, f).map(esc).join('<br>')}</p><p class="small muted">${esc(STAT_WOW[s][0])}</p><p class="small muted">${esc(STAT_WOW[s][1])}</p>`, [{ t: 'Compris' }]); });
+  $$('[data-tip]').forEach(b => b.onclick = () => { const t = raceTips(c)[+b.dataset.tip]; modal(raceBox(c, t), [{ t: 'Fermer' }]); wireSpeak(); });
+  $('[data-gomount]')?.addEventListener('click', () => { tab = 'bastion'; bpane = 'bld'; buildingView('stable'); });
+  $('[data-titlepick]')?.addEventListener('click', async () => {
+    const o = titleOptions(c), cur = examSuffixSel(c), r = await modal(`<h2>Titre porté</h2><p class="small muted">Il s'affiche après ton nom.</p>`, [...o.map(x => ({ t: x.replace(/^, /, ''), c: x === cur ? '' : 'ghost' })), { t: 'Aucun titre', c: cur ? 'ghost' : '' }]);
+    c.titleSel = o[r] || ''; saveLocal(); keepScroll(hub);
+  });
   $$('[data-tal]').forEach(b => b.onclick = async () => {
     const t = talentTree(c).flatMap(x => [...x.core, ...x.forks.flatMap(f => f.talents)]).find(x => x.id === b.dataset.tal), st = talentState(c, t.id);
     const br = talentTree(c).find(x => [...x.core, ...x.forks.flatMap(f => f.talents)].includes(t)), fk = br.forks.find(f => f.talents.includes(t));
@@ -502,7 +512,6 @@ wire.char = c => {
     if (c.copper < cost) return toast(`Il faut ${money(cost).replace(/<[^>]+>/g, '')} pour réinitialiser.`);
     if (await modal(`<h2>Réinitialiser les talents ?</h2><p>Tu récupères tous tes points et tu peux choisir une autre branche ou une autre spécialisation.</p><p>Coût : ${money(cost)}</p>`, [{ t: 'Réinitialiser' }, { t: 'Annuler', c: 'ghost' }]) === 0 && resetTalents(c)) { syncVoidwalker(c); const n = regear(c); saveLocal(); toast(`Talents réinitialisés${n ? ` · ${n} pièce${n > 1 ? 's' : ''} d'équipement changée${n > 1 ? 's' : ''}` : ''}`); hub(); }
   });
-  $('[data-titlesel]')?.addEventListener('change', e => { c.titleSel = e.target.value; saveLocal(); hub(); });
 };
 // Le grand choix : deux cartes de spécialisation, chacune avec son bonus de combat et ses 4 ultimes possibles
 function specPickHTML(c, tree, free) {
@@ -533,13 +542,10 @@ function talentsHTML(c) {
   const branch = b => `<div class="tbranch ${mine && mine !== b ? 'closed' : ''}"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>
     ${b.core.map((t, i) => tal(t, 'core', i + 1)).join('')}
     <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
-  const opts = titleOptions(c);
   return `<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
-    ${earned ? `<p class="small" style="color:#e0584a">⚔️ Les ennemis s'adaptent à tes talents de combat : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} bonne(s) réponse(s) de plus pour abattre un élite ou un boss` : ''}.</p>` : ''}
-    <p class="small muted">${got} / 5 appris · ${earned} point(s) gagnés (1 toutes les 2 unités de l'A1). Choisis une branche, prends ses 3 talents, puis une spécialisation et son ultime.</p>
-    ${mine ? [mine, ...tree.filter(b => b !== mine)].map(branch).join('') : specPickHTML(c, tree, free)}
-    ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}
-    ${opts.length ? `<label class="small row" style="margin-top:8px;gap:6px">Titre porté : <select data-titlesel class="inp" style="flex:1"><option value="">(aucun)</option>${opts.map(o => `<option value="${esc(o)}" ${o === examSuffixSel(c) ? 'selected' : ''}>${esc(o.replace(/^, /, ''))}</option>`).join('')}</select></label>` : ''}</div>`;
+    <p class="small muted">${got} / 5 appris · un point toutes les 2 unités de l'A1.${earned ? ` <span style="color:#e8796c">Les ennemis s'adaptent : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} coup${hardN(c) > 1 ? 's' : ''} de plus à porter` : ''}.</span>` : ''}</p>
+    ${mine ? branch(mine) + tree.filter(b => b !== mine).map(b => `<details class="obr"><summary>L'autre voie : ${esc(b.name)}</summary>${branch(b)}</details>`).join('') : specPickHTML(c, tree, free)}
+    ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}</div>`;
 }
 const examSuffixSel = c => titled(c).slice(titled(c).indexOf(c.name) + c.name.length);
 
@@ -558,8 +564,8 @@ function fxDiff(c, k) {
   return out.length ? `<div class="fxd small">Pour toi : ${out.join(' · ')}</div>` : '<div class="fxd small muted">Pour toi : aucun changement</div>';
 }
 const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
-// Sac : l'équipement du héros en grille (une case par emplacement), les recrues, et le bric-à-brac à vendre
-let bagTab = 'hero', bagSlot = null, bagShop = false;
+// Sac : l'équipement du héros en grille, les recrues, ce qui est à vendre, le marchand
+let bagTab = 'hero', bagNew = new Set();
 // ce qui ne sert à personne : ni porté, ni meilleur que ce que portent le héros ou une recrue à cet emplacement
 function bagJunk(c, k) {
   if (itemWorn(c, k)) return false;
@@ -568,64 +574,64 @@ function bagJunk(c, k) {
   // une recrue compte si l'objet améliore ce qu'elle porte déjà (ses emplacements vides se gèrent à la Caserne)
   return !(c.recruits || []).some(r => r.eq?.[sl] && worth(c, r, k) > worth(c, r, r.eq[sl]));
 }
+const gearIc = (k, size = 30) => icon(itemIco(k), { frame: false, size, color: QHEX[item(k).q] });
+const byQ = (a, b) => item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
+// provisions : tout ce qui se consomme, avec son mode d'emploi
+function provisions(c) {
+  const L = [];
+  (D.pvp?.shop || []).forEach(x => L.push({ id: x.id, name: x.name, ic: x.icon, col: x.id === 'elixir' ? '#7fb8ff' : x.id === 'whet' ? '#c9d1d9' : '#ff6a5a', desc: x.desc }));
+  if (D.prof) {
+    D.prof.bandages.forEach(b => L.push({ id: b.id, name: b.name, ic: 'p_firstaid', col: '#ff7a6a', desc: `Rend ${Math.round(b.heal * 100)} % des PV, sur l'écran d'un donjon, entre deux boss.` }));
+    L.push({ id: 'bait', name: 'Appât', ic: 'f_lure', col: '#ffd24a', desc: 'À la pêche : plus de chances de sortir un poisson rare.' });
+    D.prof.dishes.forEach(d => L.push({ id: 'dish_' + d.id, name: d.name, ic: d.icon, col: '#ffb03a', desc: `${d.eff}. Se mange dans Métiers, Cuisine${d.bg ? ', ou avant une bataille' : ''}.` }));
+  }
+  return L.filter(x => c.bag[x.id] > 0);
+}
 function bagView(c) {
   const inv = [...new Set(c.inv)].filter(k => item(k));
-  const order = (a, b) => item(b).q - item(a).q || ilvl(b) - ilvl(a) || item(a).name.localeCompare(item(b).name, 'fr');
-  const fresh = new Set(c.fresh || []); if (c.fresh?.length) { c.fresh = []; saveLocal(); }   // vus : la pastille s'efface
-  const junk = inv.filter(k => bagJunk(c, k)).sort(order), useful = inv.filter(k => !junk.includes(k));
-  const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))];
-  const cap = s => s[0].toUpperCase() + s.slice(1);
-  const ic = (k, size = 30) => icon(itemIco(k), { frame: false, size, color: QHEX[item(k).q] });
-  const who = k => { const w = wearer(c, k); const r = w && w !== 'hero' ? c.recruits.find(x => x.id === w) : null; return r ? `<span class="small muted">Porté par ${esc(r.name)}</span>` : ''; };
-  const row = (k, extra = '') => { const it = item(k), on = c.eq[it.slot] === k; return `<button class="card bagrow" data-eq="${k}" ${on ? 'disabled' : ''}><div class="bico">${ic(k)}</div><div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${fresh.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</div>${on ? '' : fxDiff(c, k)}</div>${on ? '<span class="small" style="color:var(--gold)">Équipé</span>' : who(k)}${extra}</button>`; };
-  const P = D.pvp;
-  const shop = bagShop && P ? `<div class="panel"><h3>${icon('shop', { frame: false, size: 22 })} Marchand</h3><div class="list">${P.shop.map(x => `<div class="item"><span class="row grow" style="gap:8px;align-items:flex-start">${icon(x.icon, { frame: false, size: 22, color: '#e0584a' })}<span><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><span class="small muted" style="display:block">${esc(x.desc)}</span></span></span><button class="btn small shopbtn" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`).join('')}</div></div>` : '';
-  const tabs = [['hero', 'Héros'], ['rec', 'Recrues'], ['junk', `Bric-à-brac${junk.length ? ` (${junk.length})` : ''}`]];
+  if (c.fresh?.length) { c.fresh.forEach(k => bagNew.add(k)); c.fresh = []; saveLocal(); }   // vus : la pastille s'efface
+  const junk = inv.filter(k => bagJunk(c, k)).sort(byQ), useful = inv.filter(k => !junk.includes(k));
+  const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))], cap = s => s[0].toUpperCase() + s.slice(1);
   let body = '';
   if (bagTab === 'hero') {
-    const cell = sl => { const k = c.eq[sl], alt = useful.filter(x => item(x).slot === sl && x !== k), nw = alt.some(x => fresh.has(x)) || (k && fresh.has(k));
-      return `<button class="bagcell ${bagSlot === sl ? 'sel' : ''} ${k ? '' : 'empty'}" data-bslot="${esc(sl)}" style="--qc:${k ? QHEX[item(k).q] : 'var(--line)'}">${k ? ic(k, 34) : icon(SLOT_ICO[sl] || 's_chest', { frame: false, size: 34, color: '#5a5040' })}<span class="bsl">${esc(cap(sl))}</span>${alt.length ? `<span class="bcount ${nw ? 'new' : ''}">${alt.length}</span>` : ''}</button>`; };
-    const list = bagSlot ? (() => { const ks = useful.filter(k => item(k).slot === bagSlot).sort((a, b) => (c.eq[bagSlot] === b) - (c.eq[bagSlot] === a) || order(a, b)); return `<h3 class="slot-h">${esc(cap(bagSlot))}</h3>${ks.length ? `<div class="list">${ks.map(k => row(k)).join('')}</div>` : '<p class="small muted">Rien d\'autre pour cet emplacement (ce qui ne sert à personne est dans le bric-à-brac).</p>'}`; })()
-      : '<p class="small muted center">Touche un emplacement pour voir ce que tu peux y mettre. Le chiffre : les objets utiles qui attendent dans le sac.</p>';
-    body = `<div class="baggrid">${slots.map(cell).join('')}</div>${list}`;
+    const prov = provisions(c);
+    const cell = sl => { const k = c.eq[sl], alt = useful.filter(x => item(x).slot === sl && x !== k), nw = [k, ...alt].some(x => bagNew.has(x)), up = betterFree(c, 'hero', sl);
+      return `<button class="bagcell ${k ? '' : 'empty'}" data-bslot="${esc(sl)}" style="--qc:${k ? QHEX[item(k).q] : 'var(--line)'}">${k ? gearIc(k, 34) : icon(SLOT_ICO[sl] || 's_chest', { frame: false, size: 34, color: '#5a5040' })}<span class="bsl">${esc(cap(sl))}</span>${up ? '<i class="bup">▲</i>' : alt.length ? `<span class="bcount ${nw ? 'new' : ''}">${alt.length}</span>` : ''}</button>`; };
+    body = `<div class="panel"><h3>Équipement</h3><div class="baggrid">${slots.map(cell).join('')}</div><p class="small muted center" style="margin:8px 0 0">Touche un emplacement pour changer d'objet. <span style="color:#8fe39e">▲</span> : tu as mieux.</p></div>
+      ${prov.length ? `<div class="panel"><h3>Provisions</h3><div class="pgrid">${prov.map(x => `<button class="pcell" data-prov="${x.id}" aria-label="${esc(x.name)}">${icon(x.ic, { frame: false, size: 32, color: x.col })}<em>${c.bag[x.id]}</em></button>`).join('')}</div></div>` : ''}`;
   } else if (bagTab === 'rec') {
-    body = (c.recruits || []).length ? c.recruits.map(r => { const ks = Object.values(r.eq || {}).filter(k => item(k)); return `<h3 class="slot-h">${esc(r.name)} <span class="small muted">· ${esc(recruitInfo(r).S.name)}</span></h3>${ks.length ? `<div class="bagmini">${ks.map(k => `<div class="bmi">${ic(k, 24)}<span><b class="q${item(k).q}">${esc(item(k).name)}</b><span class="small muted"> · ${esc(item(k).slot)}</span></span></div>`).join('')}</div>` : '<p class="small muted">Rien sur le dos pour l\'instant.</p>'}`; }).join('') + '<p class="small muted">Pour changer leur équipement : Bastion, Caserne.</p>'
-      : '<p class="muted">Pas encore de recrue. Elles se recrutent à la Caserne du Bastion.</p>';
-  } else {
+    body = (c.recruits || []).length ? `<div class="list">${c.recruits.map(r => { const ks = Object.values(r.eq || {}).filter(k => item(k)), up = recUp(c, r); return `<button class="card" data-rview="${r.id}"><div class="ico">${roleIco(r)}</div><div class="grow"><b style="color:${QCOL[r.q]}">${esc(r.name)}</b> <span class="small muted">${esc(recruitInfo(r).S.name)}</span><div class="minis">${ks.map(k => gearIc(k, 22)).join('') || '<span class="small muted">Rien sur le dos</span>'}</div></div>${up ? `<span class="upb">▲ ${up}</span>` : ''}</button>`; }).join('')}</div><p class="small muted center">▲ : emplacements où un objet libre ferait mieux.</p>`
+      : `<div class="panel center"><p class="muted">Pas encore de recrue.</p><button class="btn" data-gobar>Aller à la Caserne</button></div>`;
+  } else if (bagTab === 'junk') {
     const tot = junk.reduce((a, k) => a + sellPrice(c, k), 0);
-    body = junk.length ? `<div class="row" style="justify-content:space-between;gap:8px;margin:8px 0"><p class="small muted">Moins bon que ce que vous portez, toi et tes recrues. Touche un objet pour le vendre seul.</p><button class="btn small" data-sellall>💰 Tout vendre · ${money(tot)}</button></div><div class="list">${junk.map(k => row(k, `<span class="small" style="color:#ffd24a">${money(sellPrice(c, k))}</span>`)).join('')}</div>`
-      : '<p class="muted">Rien à vendre : tout ce que tu as sert à quelqu\'un.</p>';
-  }
-  return `<div class="row" style="justify-content:space-between;align-items:center"><h2>Sac</h2>${P ? `<button class="btn small ${bagShop ? '' : 'ghost'}" data-shop>${icon('shop', { frame: false, size: 16 })} Marchand</button>` : ''}</div>${shop}
-  <div class="bagtabs">${tabs.map(([id, t]) => `<button class="btn small ${bagTab === id ? '' : 'ghost'}" data-btab="${id}">${t}</button>`).join('')}</div>${body}`;
+    body = junk.length ? `<button class="btn block" data-sellall>${icon('coins', { frame: false, size: 20, color: '#ffd24a' })} Tout vendre · ${money(tot)}</button><p class="small muted center">Moins bon que ce que vous portez, toi et tes recrues.</p><div class="bshop">${junk.map(k => `<button class="bsi" data-junk="${k}">${gearIc(k, 40)}<b class="q${item(k).q}">${esc(item(k).name)}</b><span class="small">${money(sellPrice(c, k))}</span></button>`).join('')}</div>`
+      : '<div class="panel"><p class="muted center">Rien à vendre : tout ce que tu as sert à quelqu\'un.</p></div>';
+  } else body = `<div class="list">${D.pvp.shop.map(x => provCard(c, x)).join('')}</div>`;
+  return `${headCard(icon('bag', { size: 44 }), 'Sac', `${inv.length} objet${inv.length > 1 ? 's' : ''} · ${money(c.copper)}`)}
+    ${segHTML('data-btab', bagTab, [['hero', 'Héros'], ['rec', 'Recrues'], ['junk', 'À vendre', junk.length], ...(D.pvp ? [['shop', 'Marchand']] : [])])}${body}`;
 }
+const provCard = (c, x) => `<div class="card provc">${icon(x.icon, { size: 46, color: x.id === 'elixir' ? '#7fb8ff' : x.id === 'whet' ? '#c9d1d9' : '#ff6a5a' })}<div class="grow"><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><div class="small muted">${esc(x.desc)}</div></div><button class="btn small" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`;
+const wireBuy = (c, re) => $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); re(); });
+const recUp = (c, r) => [...DOLL.L, ...DOLL.R, ...DOLL.B].filter(sl => sl !== 'tabard' && betterFree(c, r, sl)).length;
 wire.bag = c => {
   const re = () => keepScroll(hub);
-  $('[data-shop]')?.addEventListener('click', () => { bagShop = !bagShop; re(); });
   $$('[data-btab]').forEach(b => b.onclick = () => { bagTab = b.dataset.btab; re(); });
-  $$('[data-bslot]').forEach(b => b.onclick = () => { bagSlot = bagSlot === b.dataset.bslot ? null : b.dataset.bslot; re(); });
-  if (bagTab === 'junk') {
-    $$('[data-eq]').forEach(b => b.onclick = async () => {
-      const k = b.dataset.eq, it = item(k);
-      if (await modal(`<h2>Vendre ${esc(it.name)} ?</h2><p>Le marchand t'en donne ${money(sellPrice(c, k))}.</p>`, [{ t: 'Vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
-      if (sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } re();
-    });
-    $('[data-sellall]')?.addEventListener('click', async () => {
-      const ks = [...new Set(c.inv)].filter(k => item(k) && bagJunk(c, k)), tot = ks.reduce((a, k) => a + sellPrice(c, k), 0);
-      if (await modal(`<h2>Tout vendre ?</h2><p>${ks.length} objet${ks.length > 1 ? 's' : ''} qui ne servent à personne. Le marchand t'en donne ${money(tot)}.</p>`, [{ t: 'Tout vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
-      let got = 0; ks.forEach(k => { got += sellItem(c, k) || 0; }); sfx('coin'); saveLocal(); toast(`Vendu : ${money(got)}.`); re();
-    });
-  } else $$('[data-eq]').forEach(b => b.onclick = async () => {
-    const k = b.dataset.eq, it = item(k), worn = itemWorn(c, k);
-    // un objet que personne ne porte peut aussi se vendre ici, même si le jeu l'estime utile
-    if (!worn) {
-      const pick = await modal(`<h2 class="q${it.q}">${esc(it.name)}</h2><p>L'équiper, ou le vendre au marchand pour ${money(sellPrice(c, k))} ?</p>`, [{ t: 'Équiper' }, { html: `Vendre · ${money(sellPrice(c, k))}` }, { t: 'Annuler', c: 'ghost' }]);
-      if (pick === 1) { if (sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } return re(); }
-      if (pick !== 0) return;
-    }
-    c.recruits.forEach(r => { Object.keys(r.eq).forEach(s => { if (r.eq[s] === k) delete r.eq[s]; }); }); c.eq[it.slot] = k; saveLocal(); re();
+  $$('[data-bslot]').forEach(b => b.onclick = async () => { if (await slotSheet(c, 'hero', b.dataset.bslot)) re(); });
+  $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview, 'bag'));
+  $('[data-gobar]')?.addEventListener('click', () => { tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); });
+  $$('[data-prov]').forEach(b => b.onclick = () => { const x = provisions(c).find(y => y.id === b.dataset.prov); if (x) modal(`<div class="center">${icon(x.ic, { size: 64, color: x.col })}</div><h2>${esc(x.name)} <span class="small muted">× ${c.bag[x.id]}</span></h2><p>${esc(x.desc)}</p>`, [{ t: 'Fermer' }]); });
+  $$('[data-junk]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.junk, it = item(k);
+    const r = await modal(`<div class="center">${gearIc(k, 60)}</div><h2 class="q${it.q}">${esc(it.name)}</h2><p class="small muted">${esc(it.slot)} · niv. d'objet ${ilvl(k)} · ${statLine(c, k)}</p>${fxDiff(c, k)}`, [{ html: `Vendre · ${money(sellPrice(c, k))}` }, { t: 'Équiper', c: 'ghost' }, { t: 'Garder', c: 'ghost' }]);
+    if (r === 0 && sellItem(c, k)) { sfx('coin'); saveLocal(); toast(`Vendu : ${it.name}.`); } else if (r === 1) { c.eq[it.slot] = k; saveLocal(); sfx('loot'); }
+    re();
   });
-  $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); re(); });
+  $('[data-sellall]')?.addEventListener('click', async () => {
+    const ks = [...new Set(c.inv)].filter(k => item(k) && bagJunk(c, k)), tot = ks.reduce((a, k) => a + sellPrice(c, k), 0);
+    if (await modal(`<h2>Tout vendre ?</h2><p>${ks.length} objet${ks.length > 1 ? 's' : ''} qui ne servent à personne. Le marchand t'en donne ${money(tot)}.</p>`, [{ t: 'Tout vendre' }, { t: 'Garder', c: 'ghost' }]) !== 0) return;
+    let got = 0; ks.forEach(k => { got += sellItem(c, k) || 0; }); sfx('coin'); saveLocal(); toast(`Vendu : ${money(got)}.`); re();
+  });
+  wireBuy(c, re);
 };
 
 /* ---- Options ---- */
@@ -721,45 +727,37 @@ function recruitLine(r) {
   return `<b style="color:${QCOL[r.q]}">${esc(r.name)}</b> <span class="small muted">${esc(R.quality[r.q].name)}</span><div class="small"><span style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span> <span class="muted">· ${esc(R.roles[S.role])} · ${esc(r.sex === 'f' ? RA.nameF || RA.name : RA.name)}</span></div>`;
 }
 const roleIco = (r, o = {}) => { const { S } = recruitInfo(r); return ico({ tank: 'tank', heal: 'heal', dps: 'dps', control: 'control', support: 'support' }[S.role], { color: CLS_COLOR[r.cls], ...o }); };
+let barTab = 'team';
 function barracksRecruitsHTML(c) {
   const R = D.recruits, max = rosterMax(c);
   if (!c.board || c.board.lvl < levelOf(c.xp).level) { newBoard(c); saveLocal(); } // nouveau tirage gratuit à chaque niveau gagné
-  const party = c.party.map(id => c.recruits.find(r => r.id === id)).filter(Boolean);
-  const bgAllies = D.pvp.bgs[0].allies[c.faction];
-  let h = `<div class="panel"><h3>${icon('recruit', { frame: false, size: 22 })} Ton escouade de champ de bataille</h3><p class="small muted">Ton héros et deux compagnons. Une place vide est tenue par un allié du champ de bataille.</p><div class="list">`;
-  for (let i = 0; i < 2; i++) {
-    const r = party[i];
-    h += r ? `<button class="card" data-rview="${r.id}"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}</div></button>`
-      : `<div class="card locked"><div class="ico">${ico('char', { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(bgAllies[i]?.[0] || 'Allié')}</b><div class="small muted">Allié par défaut · choisis une recrue ci-dessous</div></div></div>`;
-  }
-  h += `</div></div><div class="panel"><h3>Tes recrues (${c.recruits.length}/${max})</h3><p class="small">${icon('honor', { frame: false, size: 18, color: '#a335ee' })} <b>${c.insignia}</b> insigne(s) de vaillance · <span class="muted">gagnés sur les élites, les boss et les quêtes finies à 3 étoiles. Ils font progresser tes recrues.</span></p>`;
-  h += c.recruits.length ? `<div class="list">${c.recruits.map(r => { const on = c.party.includes(r.id); return `<div class="card"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}<div class="small muted">${Object.keys(r.eq).length} objet(s) porté(s)${canPromote(c, r) ? ' · <b style="color:var(--q4)">promotion possible</b>' : ''}</div></div><div class="col-btn"><button class="btn small ${on ? '' : 'ghost'}" data-party="${r.id}">${on ? 'Dans l\'escouade' : 'Prendre'}</button><button class="btn ghost small" data-rview="${r.id}">Équiper</button></div></div>`; }).join('')}</div>` : '<p class="muted small">Aucune recrue pour l\'instant.</p>';
-  h += `<p class="small muted">Améliore la Caserne pour accueillir plus de recrues (${R.roster.join(' / ')}).</p></div>`;
-  h += `<div class="panel"><h3>Tableau de recrutement</h3><p class="small muted">${c.board.items.length} candidat(s). Plus ton niveau monte, plus il y en a, et plus les vétérans et les champions sont fréquents. Nouveau tirage gratuit à chaque niveau gagné.</p><div class="list">`;
-  c.board.items.forEach((r, i) => {
-    const { S } = recruitInfo(r), price = Math.round(R.quality[r.q].price * recruitDiscount(c));
-    h += `<div class="card cand"><div class="ico">${roleIco(r)}</div><div class="grow">${recruitLine(r)}<div class="small" style="margin-top:4px">Origine : ${esc(r.origin)}</div><div class="small muted">${esc(S.desc)}</div><div class="small">${money(price)}</div></div><button class="btn small" data-hire="${i}" ${c.copper >= price && c.recruits.length < max ? '' : 'disabled'}>Recruter</button></div>`;
-  });
-  h += `</div><button class="btn ghost block" data-reroll style="margin-top:8px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button></div>`;
-  return h;
+  const seg = segHTML('data-bartab', barTab, [['team', `Recrues ${c.recruits.length}/${max}`], ['board', 'Recruter', c.board.items.length]]);
+  if (barTab === 'board') return `${seg}<div class="btiles">${c.board.items.map((r, i) => { const { K, S } = recruitInfo(r); return `<button class="btl rtile" data-cand="${i}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])} · ${esc(R.quality[r.q].name)}</span><span class="small">${money(Math.round(R.quality[r.q].price * recruitDiscount(c)))}</span></button>`; }).join('') || '<p class="muted small">Plus de candidat pour l\'instant.</p>'}</div>
+    <button class="btn ghost block" data-reroll style="margin-top:10px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button><p class="small muted center">Nouveau tirage gratuit à chaque niveau gagné.</p>`;
+  const alli = D.pvp.bgs[0].allies[c.faction], n = c.party.filter(id => c.recruits.some(r => r.id === id)).length, sorted = [...c.recruits].sort((a, b) => c.party.includes(b.id) - c.party.includes(a.id));
+  return `${seg}<div class="insg">${icon('honor', { frame: false, size: 20, color: '#c97bff' })} <b>${c.insignia}</b> insigne${c.insignia > 1 ? 's' : ''} de vaillance <button data-insinfo aria-label="Explications">?</button></div>
+    ${c.recruits.length ? `<div class="btiles">${sorted.map(r => { const { K, S } = recruitInfo(r), on = c.party.includes(r.id), up = recUp(c, r); return `<div class="btl rtile ${on ? 'onb' : ''}"><button class="rmain" data-rview="${r.id}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])}${canPromote(c, r) ? ' · <b style="color:var(--q4)">promotion</b>' : ''}</span></button>${up ? `<em class="bnew upn">▲${up}</em>` : ''}<button class="btn small ${on ? '' : 'ghost'}" data-party="${r.id}">${on ? '✓ Escouade' : 'Prendre'}</button></div>`; }).join('')}</div>` : '<div class="panel center"><p class="muted">Aucune recrue pour l\'instant.</p></div>'}
+    ${n < 2 ? `<p class="small muted center">Place${n ? '' : 's'} libre${n ? '' : 's'} dans l'escouade : ${alli.slice(0, 2 - n).map(a => esc(a[0])).join(' et ')} ${n ? 'combat' : 'combattent'} avec toi en attendant.</p>` : ''}`;
 }
 function wireRecruits(c) {
+  $$('[data-bartab]').forEach(b => b.onclick = () => { barTab = b.dataset.bartab; rerender(); });
+  $('[data-insinfo]')?.addEventListener('click', () => modal('<h2>Insignes de vaillance</h2><p>Ils font progresser tes recrues : ouvre une recrue, puis « Talents », pour la promouvoir.</p><p class="small muted">Tu en gagnes sur les élites, les boss et les quêtes finies à 3 étoiles.</p>', [{ t: 'Compris' }]));
   $$('[data-party]').forEach(b => b.onclick = () => {
     const id = b.dataset.party;
     if (c.party.includes(id)) c.party = c.party.filter(x => x !== id);
     else { c.party.push(id); if (c.party.length > 2) c.party.shift(); }
-    saveLocal(); rerender();
+    saveLocal(); sfx('tap'); rerender();
   });
   $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview));
-  $$('[data-hire]').forEach(b => b.onclick = async () => {
-    const r = c.board.items[+b.dataset.hire], price = Math.round(D.recruits.quality[r.q].price * recruitDiscount(c));
-    if (c.copper < price || c.recruits.length >= rosterMax(c)) return;
-    c.copper -= price; c.recruits.push(r); c.board.items.splice(+b.dataset.hire, 1);
+  $$('[data-cand]').forEach(b => b.onclick = async () => {
+    const r = c.board.items[+b.dataset.cand], { K, S } = recruitInfo(r), price = Math.round(D.recruits.quality[r.q].price * recruitDiscount(c)), full = c.recruits.length >= rosterMax(c), ok = c.copper >= price && !full;
+    const pick = await modal(`<div class="center">${roleIco(r, { size: 72 })}</div><div class="center" style="margin-top:6px">${recruitLine(r)}</div><p>${esc(S.desc)}</p><p class="small muted">Origine : ${esc(r.origin)}</p><p>${money(price)}</p>${ok ? '' : `<p class="small" style="color:#ffb27a">${full ? 'Ta Caserne est pleine : améliore-la ou renvoie une recrue.' : 'Il te manque des pièces.'}</p>`}`, ok ? [{ t: 'Recruter' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Fermer' }]);
+    if (!ok || pick !== 0) return;
+    c.copper -= price; c.recruits.push(r); c.board.items.splice(+b.dataset.cand, 1);
     if (c.party.length < 2) c.party.push(r.id);
     saveLocal(); sfx('loot');
-    const { K, S } = recruitInfo(r);
-    await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2>${esc(r.name)} te rejoint !</h2><p>${esc(K.name)} · ${esc(S.name)}</p><p class="small muted">${esc(S.desc)}</p></div>`, [{ t: 'Bienvenue !' }]);
-    rerender();
+    await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2>${esc(r.name)} te rejoint !</h2><p>${esc(K.name)} · ${esc(S.name)}</p></div>`, [{ t: 'Bienvenue !' }]);
+    barTab = 'team'; rerender();
   });
   $('[data-reroll]')?.addEventListener('click', () => { if ((c.mats.scroll || 0) < D.recruits.refresh.scroll) return; c.mats.scroll -= D.recruits.refresh.scroll; newBoard(c); saveLocal(); rerender(); });
   function rerender() { keepScroll(() => buildingView('barracks')); }
@@ -834,10 +832,12 @@ function slotSheet(c, who, sl) {
       <div class="abbody">
         ${cur ? `<div class="item ps-cur"><span class="row" style="gap:10px">${icon(itemIco(cur), { size: 40, color: QHEX[item(cur).q], bg: '#120e0a' })}<span><b class="q${item(cur).q}">${esc(item(cur).name)}</b><div class="small muted">Porté · niv. d'objet ${ilvl(cur)} · ${line(cur)}</div></span></span><button class="btn ghost small" data-off>Retirer</button></div>` : '<p class="small muted">Rien n\'est porté ici.</p>'}
         <h4>${cands.length ? 'À mettre à la place' : 'Aucun autre objet pour cet emplacement'}</h4>
-        <div class="list">${cands.map(k => { const it = item(k), w = whoName(k); return `<button class="card" data-put="${k}">${icon(itemIco(k), { size: 40, color: QHEX[it.q], bg: '#120e0a' })}<div class="grow"><b class="q${it.q}">${esc(it.name)}</b><div class="small muted">Niv. d'objet ${ilvl(k)} · ${line(k)}</div>${hero ? fxDiff(c, k) : recruitDiff(c, who, k)}${w ? `<div class="small" style="color:var(--gold)">Porté par ${esc(w)} : il lui sera repris</div>` : ''}</div><span class="small">Équiper</span></button>`; }).join('')}</div>
+        <div class="list">${cands.map(k => { const it = item(k), w = whoName(k); return `<div class="pcand"><button class="card" data-put="${k}">${icon(itemIco(k), { size: 40, color: QHEX[it.q], bg: '#120e0a' })}<div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${bagNew.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${line(k)}</div>${hero ? fxDiff(c, k) : recruitDiff(c, who, k)}${w ? `<div class="small" style="color:var(--gold)">Porté par ${esc(w)} : il lui sera repris</div>` : ''}</div><span class="small">Équiper</span></button>${w ? '' : `<button class="psell" data-sellk="${k}">Vendre · ${money(sellPrice(c, k))}</button>`}</div>`; }).join('')}</div>
         ${cands.length ? '' : '<p class="small muted">Les quêtes, les élites et les donjons en rapportent.</p>'}
       </div></div>`;
-    const close = changed => { bg.remove(); done(changed); };
+    let sold = false; const close = changed => { bg.remove(); done(changed || sold); };
+    // vendre : un premier toucher demande confirmation, le second vend
+    $$('[data-sellk]', bg).forEach(b => b.onclick = () => { const k = b.dataset.sellk; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Toucher encore pour vendre'; return; } if (sellItem(c, k)) { sfx('coin'); saveLocal(); sold = true; toast(`Vendu : ${item(k)?.name || ''}`); b.closest('.pcand').remove(); } });
     $('[data-x]', bg).onclick = () => close(false);
     bg.addEventListener('click', e => { if (e.target === bg) close(false); });
     $('[data-off]', bg)?.addEventListener('click', () => { delete eq[sl]; saveLocal(); close(true); });
@@ -853,28 +853,35 @@ function slotSheet(c, who, sl) {
 }
 const wireDoll = (c, who, redraw) => $$('[data-ps]').forEach(b => b.onclick = async () => { if (await slotSheet(c, who, b.dataset.ps)) keepScroll(redraw); });
 
-function recruitView(id) {
+let recTab = 'gear', recFrom = null;
+function recruitView(id, from) {
+  if (from !== undefined) recFrom = from; else if (!$('[data-rtab]')) recFrom = null;
   const c = me(), r = c.recruits.find(x => x.id === id); if (!r) return buildingView('barracks');
-  const { K, S } = recruitInfo(r), st = recruitStats(c, r);
-  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Caserne</button>
-    <div class="panel" style="margin-top:8px"><div style="margin-bottom:10px">${recruitLine(r)}</div>${dollHTML(c, r)}</div>
-    <div class="panel"><h3>Talents</h3><div class="list small">${recruitTalents(r).map((t, i) => `<div class="item ${t.on ? '' : 'muted'}"><span><b style="color:${t.on ? QCOL[3 + i] : 'inherit'}">${esc(t.name)}</b><br>${esc(t.desc)}</span><span>${t.on ? 'actif' : (i ? 'Champion' : 'Vétéran')}</span></div>`).join('')}</div>
-    ${(() => { const p = promoteCost(c, r); if (!p) return '<p class="small muted">Rang maximal atteint.</p>'; const Q = D.recruits.quality[r.q + 1]; return `<h3 style="margin-top:12px">Promotion : <span style="color:${QCOL[r.q + 1]}">${esc(Q.name)}</span></h3><p class="small">${p.shards ? `💜 ${p.shards} fragments d'âme (tu en as ${c.shards || 0})` : `${icon('honor', { frame: false, size: 16, color: '#a335ee' })} ${p.insignia} insignes (tu en as ${c.insignia}) · ${money(p.copper)}${p.lvl ? ` · niveau ${p.lvl}` : ''}`}</p><p class="small muted">${r.q + 1 <= 4 ? `Débloque le talent « ${esc(recruitTalents(r)[r.q - 2].name)} » et +5 % de puissance.` : 'Apparence de héros et +5 % de puissance.'}</p><button class="btn block" data-promote ${canPromote(c, r) ? '' : 'disabled'}>Promouvoir ${esc(r.name)}</button>`; })()}</div>
-    <div class="panel small"><p>Origine : ${esc(r.origin)}</p><p class="muted">${esc(S.desc)}</p><p class="muted">Caractéristique principale : ${D.classes.stats[K.main]}. Les objets « principale » de l'intendant s'adaptent à sa classe.</p></div>
-    ${r.cls === 'voidwalker' ? '<p class="small muted" style="margin-top:16px">Ton démon reste lié à toi tant que tu gardes le talent Marcheur du Vide.</p>' : `<button class="btn ghost block" data-dismiss style="margin-top:16px">Renvoyer ${esc(r.name)}</button>`}` + tabsHTML();
+  const { K, S } = recruitInfo(r), on = c.party.includes(id), p = promoteCost(c, r), can = canPromote(c, r);
+  let body = '';
+  if (recTab === 'gear') body = `<div class="panel">${dollHTML(c, r)}</div><button class="btn ghost block" data-recshop>${icon('honor', { frame: false, size: 18, color: '#ffd24a' })} L'équiper chez l'intendant</button>`;
+  else if (recTab === 'tal') body = `<div class="list">${recruitTalents(r).map((t, i) => `<div class="card tline ${t.on ? 'on' : ''}">${icon(t.on ? 'e_star' : 'lock', { frame: false, size: 26, color: t.on ? QCOL[3 + i] : 'var(--muted)' })}<div class="grow"><b style="color:${t.on ? QCOL[3 + i] : 'inherit'}">${esc(t.name)}</b><div class="small muted">${esc(t.desc)}</div></div><span class="small muted">${t.on ? 'actif' : (i ? 'Champion' : 'Vétéran')}</span></div>`).join('')}</div>
+    ${!p ? '<p class="small muted center">Rang maximal atteint.</p>' : (() => { const Q = D.recruits.quality[r.q + 1]; return `<div class="panel"><h3>Promotion : <span style="color:${QCOL[r.q + 1]}">${esc(Q.name)}</span></h3><p class="small">${r.q + 1 <= 4 ? `Débloque le talent « ${esc(recruitTalents(r)[r.q - 2].name)} » et +5 % de puissance.` : 'Apparence de héros et +5 % de puissance.'}</p><p class="small muted">${p.shards ? `💜 ${p.shards} fragments d'âme (tu en as ${c.shards || 0})` : `${icon('honor', { frame: false, size: 16, color: '#c97bff' })} ${p.insignia} insignes (tu en as ${c.insignia}) · ${money(p.copper)}${p.lvl ? ` · niveau ${p.lvl}` : ''}`}</p><button class="btn block" data-promote ${can ? '' : 'disabled'}>Promouvoir ${esc(r.name)}</button></div>`; })()}`;
+  else body = `<div class="panel"><p>${esc(S.desc)}</p><p class="small muted">Origine : ${esc(r.origin)}</p><p class="small muted">Caractéristique principale : ${D.classes.stats[K.main]}.</p></div>${r.cls === 'voidwalker' ? '<p class="small muted center">Ton démon reste lié à toi tant que tu gardes le talent Marcheur du Vide.</p>' : `<button class="btn ghost block" data-dismiss>Renvoyer ${esc(r.name)}</button>`}`;
+  app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${recFrom === 'bag' ? 'Sac' : 'Caserne'}</button>
+    ${headCard(roleIco(r, { size: 54 }), `<span style="color:${QCOL[r.q]}">${esc(r.name)}</span>`, `<span style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span> · ${esc(D.recruits.roles[S.role])} · ${esc(D.recruits.quality[r.q].name)}`, { right: `<button class="btn small ${on ? '' : 'ghost'}" data-party1>${on ? '✓ Escouade' : 'Prendre'}</button>` })}
+    ${segHTML('data-rtab', recTab, [['gear', 'Tenue', recUp(c, r)], ['tal', 'Talents', can ? '!' : 0], ['info', 'Fiche']])}${body}` + tabsHTML();
+  const re = () => keepScroll(() => recruitView(id));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => buildingView('barracks');
+  $('[data-back]').onclick = () => { if (recFrom === 'bag') { tab = 'bag'; hub(); } else buildingView('barracks'); };
+  $$('[data-rtab]').forEach(b => b.onclick = () => { recTab = b.dataset.rtab; re(); });
+  $('[data-party1]').onclick = () => { if (on) c.party = c.party.filter(x => x !== id); else { c.party.push(id); if (c.party.length > 2) c.party.shift(); } saveLocal(); sfx('tap'); re(); };
+  $('[data-recshop]')?.addEventListener('click', () => { shopWho = id; shopSet = null; bgShop(() => recruitView(id)); });
   wireDoll(c, r, () => recruitView(id));
   $('[data-promote]')?.addEventListener('click', async () => {
     if (!promote(c, r)) return; saveLocal(); sfx('lvl');
     await modal(`<div class="center">${roleIco(r, { size: 72 })}<h2 style="color:${QCOL[r.q]}">${esc(r.name)} : ${esc(D.recruits.quality[r.q].name)} !</h2>${r.q <= 4 ? `<p>Nouveau talent : <b>${esc(recruitTalents(r)[r.q - 3].name)}</b>. ${esc(recruitTalents(r)[r.q - 3].desc)}</p>` : '<p>Une légende vivante rejoint tes rangs.</p>'}</div>`, [{ t: 'En avant !' }]);
     recruitView(id);
   });
-  if ($('[data-dismiss]')) $('[data-dismiss]').onclick = async () => {
-    const ok = await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]);
-    if (ok !== 1) return;
-    c.recruits = c.recruits.filter(x => x.id !== id); c.party = c.party.filter(x => x !== id); saveLocal(); buildingView('barracks');
-  };
+  $('[data-dismiss]')?.addEventListener('click', async () => {
+    if (await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]) !== 1) return;
+    c.recruits = c.recruits.filter(x => x.id !== id); c.party = c.party.filter(x => x !== id); recTab = 'gear'; saveLocal(); buildingView('barracks');
+  });
   scrollTo(0, 0);
 }
 const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
@@ -886,7 +893,6 @@ const costHTML = (c, cost) => Object.entries(cost).map(([k, v]) => {
   const M = D.bastion.materials[k];
   return `<span class="${(c.mats[k] || 0) >= v ? '' : 'miss'}">${icon(M.icon, { frame: false, size: 16, color: M.color })} ${v}</span>`;
 }).join(' · ');
-const matsHTML = c => `<div class="row wrap mats">${Object.entries(D.bastion.materials).map(([k, M]) => `<span class="item">${icon(M.icon, { frame: false, size: 20, color: M.color })} <b>${c.mats[k] || 0}</b> <span class="small muted">${M.name}</span></span>`).join('')}</div>`;
 
 /* ---- Onglet Bastion : champs de bataille et bâtiments ---- */
 function bastionTab(c) {
@@ -909,40 +915,50 @@ function bastionTab(c) {
     <div class="seg" role="tablist"><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
     ${bpane === 'bg' ? bgPaneHTML(c) : bldPaneHTML(c)}</div>`;
 }
-function bldPaneHTML(c) {
-  const B = D.bastion;
-  const tile = b => {
-    const L = bLevel(c, b.id), max = b.levels.length;
-    const soon = !bUnlocked(c, b), locked = soon || (b.req && !bLevel(c, b.req)) || (b.rank && rankOf(c) < b.rank);
-    return `<button class="btile ${L ? '' : 'ruin'} ${locked ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 46, color: TIER[Math.min(L, 3)], frame: false })}<b>${esc(fac(c, b.name))}</b><span class="small">${L ? '★'.repeat(L) + '☆'.repeat(max - L) : b.closed ? 'indisponible' : soon ? `niveau ${b.lvl}` : locked ? 'verrouillé' : 'en ruine'}</span></button>`;
-  };
-  return `<div class="panel small">${esc(fac(c, B.story))}</div>
-    ${matsHTML(c)}
-    <div class="bgrid">${B.buildings.map(tile).join('')}</div>
-    <details class="panel small"><summary>D'où viennent les matériaux ?</summary>${Object.values(B.materials).map(M => `<p>${icon(M.icon, { frame: false, size: 16, color: M.color })} <b>${M.name}</b> : ${esc(M.how)}</p>`).join('')}<p class="muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p></details>`;
+// Ce qui attend aujourd'hui dans les bâtiments : [bâtiment, texte, icône, action directe]
+function bldTasks(c) {
+  const out = [], d = dailyOf(c);
+  if (bLevel(c, 'hall') >= 3) { const n = d.picks.filter(id => !d.claimed[id] && (d.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n).length; if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
+  if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'lexicon', 'words']);
+  if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
+  if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
+  return out;
 }
+const bldReq = (c, b) => { const B = D.bastion; return b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : ''; };
+const bldUp = (c, b) => { const next = b.levels[bLevel(c, b.id)]; return next && !bldReq(c, b) && canAfford(c, next.cost); };
+function bldPaneHTML(c) {
+  const B = D.bastion, T = bldTasks(c);
+  const tile = b => {
+    const L = bLevel(c, b.id), max = b.levels.length, req = bldReq(c, b), soon = !bUnlocked(c, b), t = L && T.find(x => x[0] === b.id), up = bldUp(c, b);
+    return `<button class="bt2 ${L ? 'l' + Math.min(L, 3) : 'ruin'} ${!L && req ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: TIER[Math.min(L, 3)], frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${L ? lvlPips(L, max) : ''}<span class="small ${t ? 'todo' : 'muted'}">${t ? esc(t[1]) : L ? '' : b.closed ? 'Avec les métiers' : soon ? `Niveau ${b.lvl}` : req ? 'Verrouillé' : 'En ruine'}</span></span>${up ? '<em class="bnew upn">▲</em>' : ''}</button>`;
+  };
+  return `<div class="mats4">${Object.entries(B.materials).map(([k, M]) => `<button data-mat="${k}">${icon(M.icon, { frame: false, size: 22, color: M.color })}<b>${c.mats[k] || 0}</b></button>`).join('')}<button data-bldinfo aria-label="Explications">?</button></div>
+    ${T.length ? `<div class="todos"><b>Aujourd'hui</b>${T.map((t, i) => `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
+    <div class="bgrid2">${B.buildings.map(tile).join('')}</div>`;
+}
+const doTask = (c, t) => { buildingView(t[0]); if (t[3]) $(`[data-${t[3]}]`)?.click(); };
 wire.bastion = c => {
   $$('[data-pane]').forEach(b => b.onclick = () => { bpane = b.dataset.pane; hub(); });
   $$('[data-bld]').forEach(b => b.onclick = () => buildingView(b.dataset.bld));
   $$('[data-bg]').forEach(b => b.onclick = () => bgView(b.dataset.bg));
+  $$('[data-task]').forEach(b => b.onclick = () => doTask(c, bldTasks(c)[+b.dataset.task]));
+  $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, [{ t: 'Compris' }]); });
+  $('[data-bldinfo]')?.addEventListener('click', () => modal(`<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p><p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>`, [{ t: 'Compris' }]));
   $('[data-squad]')?.addEventListener('click', () => buildingView('barracks'));
   if (bpane === 'bg') wireBgPane(c);
 };
 
 function buildingView(id) {
   setScene(id === 'library' ? 'study' : 'bastion');
-  const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), next = b.levels[L];
-  const reqMissing = b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : '';
-  let h = hudHTML(c) + `<button class="btn ghost small" data-back>← Bastion</button>
-    <div class="row" style="gap:12px;margin-top:8px">${icon(fac(c, b.icon), { size: 64, color: TIER[Math.min(L, 3)] })}<div><h2 style="margin:0">${esc(fac(c, b.name))}</h2><div class="small muted">${L ? `Niveau ${L} / ${b.levels.length}` : b.closed ? 'Indisponible' : 'En ruine'}</div></div></div>
-    <div class="panel"><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}</div>`;
-  if (b.perks) h += `<div class="panel"><h3>Ce que donne chaque niveau</h3><div class="list small">${b.perks.map((t, i) => `<div class="item perk ${L > i ? 'on' : ''}"><span><b>${L > i ? '✓' : `Niv. ${i + 1}`}</b> ${esc(t)}</span></div>`).join('')}</div></div>`;
-  if (next && !b.closed) h += `<div class="panel"><h3>${L ? 'Améliorer' : 'Construire'} (niveau ${L + 1})</h3><p class="small muted">${esc(fac(c, next.look))}</p><p class="cost">${costHTML(c, next.cost)}</p>
-      ${reqMissing ? `<p class="small" style="color:var(--gold)">${esc(reqMissing)}</p>` : ''}<button class="btn block" data-build ${!reqMissing && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>`;
-  if (L) h += featureHTML(c, b);
-  app.innerHTML = h + tabsHTML();
+  const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), max = b.levels.length, next = b.levels[L], req = bldReq(c, b);
+  let h = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bastion</button>
+    ${headCard(icon(fac(c, b.icon), { size: 56, color: TIER[Math.min(L, 3)] }), esc(fac(c, b.name)), L ? lvlPips(L, max) + ` niveau ${L}` : b.closed ? 'Indisponible' : 'En ruine', { help: 'data-binfo' })}`;
+  if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div><div class="row wrap" style="justify-content:space-between;gap:10px;margin-top:10px"><span class="cost">${costHTML(c, next.cost)}</span><button class="btn small" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
+  if (L) h += featureHTML(c, b); else h += `<div class="panel"><p>${esc(b.desc)}</p></div>`;
+  app.innerHTML = h + '</div>' + tabsHTML();
   $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'bastion'; bpane = 'bld'; hub(); scrollTo(0, 0); };
+  $('[data-binfo]').onclick = () => modal(`<h2>${esc(fac(c, b.name))}</h2><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}${b.perks ? `<div class="list small">${b.perks.map((t, i) => `<div class="item perk ${L > i ? 'on' : ''}"><span><b>${L > i ? '✓' : `Niv. ${i + 1}`}</b> ${esc(t)}</span></div>`).join('')}</div>` : ''}`, [{ t: 'Compris' }]);
   $('[data-build]')?.addEventListener('click', async () => {
     if (!canAfford(c, next.cost)) return;
     Object.entries(next.cost).forEach(([k, v]) => { if (k === 'copper') c.copper -= v; else c.mats[k] -= v; });
@@ -953,71 +969,73 @@ function buildingView(id) {
   if (L) wireFeature(c, b);
   scrollTo(0, 0);
 }
+// grande tuile d'action : icône, titre, une ligne ; éteinte quand c'est déjà fait
+const actTile = (attr, ic_, t, sub, { off = false, done = false, col = 'var(--gold)' } = {}) => `<button class="btl act ${done ? 'dn' : ''}" ${attr} ${off || done ? 'disabled' : ''}>${icon(ic_, { frame: false, size: 36, color: done ? '#5fbf70' : col })}<b>${t}</b><span class="small muted">${done ? 'Fait · à demain' : sub}</span></button>`;
 
 function featureHTML(c, b) {
-  const f = b.feature;
-  const L = bLevel(c, b.id);
+  const f = b.feature, L = bLevel(c, b.id);
   if (f === 'hall') {
-    let h = `<div class="panel"><h3>Ton Bastion</h3><p>${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</p><p class="small muted">Chaque niveau de bâtiment fait grandir le Bastion.</p>${L >= 2 ? '<p class="small">💰 +10 % de pièces sur tous tes gains.</p>' : ''}</div>`;
+    let h = `<div class="facts"><span>${icon('bastion', { frame: false, size: 18, color: 'var(--gold)' })} ${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</span>${L >= 2 ? `<span>${icon('coins', { frame: false, size: 18, color: '#ffd24a' })} +10 % de pièces</span>` : ''}</div>`;
     if (L >= 3) {
       const d = dailyOf(c), M = D.bastion.materials;
-      h += `<div class="panel"><h3>${icon('scroll', { frame: false, size: 22 })} Missions du jour</h3><div class="list">${d.picks.map(id => {
-        const m = MISSIONS.find(x => x.id === id), n = Math.min(m.n, d.prog[id] || 0), done = n >= m.n;
-        const gift = Object.entries(m.gift).map(([k, v]) => `${v} ${M[k] ? M[k].name.toLowerCase() : k}`).join(', ') + ' et 1 pa 50 pc';
-        return `<div class="item"><div class="grow"><b>${esc(m.txt)}</b><div class="small muted">${n} / ${m.n} · ${esc(gift)}</div><div class="bar" style="margin-top:4px"><i style="width:${n / m.n * 100}%"></i></div></div>${d.claimed[id] ? '<span class="small muted">Reçu ✓</span>' : `<button class="btn small" data-claim="${id}" ${done ? '' : 'disabled'}>Recevoir</button>`}</div>`;
-      }).join('')}</div><p class="small muted">Trois nouvelles missions chaque jour.</p></div>`;
+      h += `<div class="panel"><h3>Missions du jour</h3><div class="list">${d.picks.map(id => {
+        const m = MISSIONS.find(x => x.id === id), n = Math.min(m.n, d.prog[id] || 0), done = n >= m.n, got = d.claimed[id];
+        const gift = Object.entries(m.gift).map(([k, v]) => M[k] ? `${icon(M[k].icon, { frame: false, size: 15, color: M[k].color })} ${v}` : `${v} ${k}`).join(' ') + ` ${icon('coins', { frame: false, size: 15, color: '#ffd24a' })} ${money(MISSION_CP)}`;
+        return `<div class="card mis ${got ? 'dn' : ''}">${ringHTML(n / m.n, got ? '✓' : `${n}/${m.n}`, done ? '#5fbf70' : 'var(--gold)')}<div class="grow"><b>${esc(m.txt)}</b><div class="small muted mgift">${got ? 'Reçu' : gift}</div></div>${!got && done ? `<button class="btn small" data-claim="${id}">Recevoir</button>` : ''}</div>`;
+      }).join('')}</div><p class="small muted center" style="margin:8px 0 0">Trois nouvelles missions chaque jour.</p></div>`;
     }
     return h;
   }
-  if (f === 'inn') return innExtraHTML(c, L) + `<div class="panel"><h3>Écouter les clients</h3><p class="small muted">Des conversations tirées des quêtes que tu as terminées.</p><div data-innbox></div><button class="btn block" data-inn>${icon('inn', { frame: false, size: 18 })} Tendre l'oreille</button></div>`;
-  if (f === 'library') return scribePanel(c) + libExtraHTML(c, L) + `<div class="panel"><h3>Grammaire</h3><p class="small">Toutes les fiches de grammaire débloquées, rangées par thème.</p><button class="btn ghost block" data-grim>${icon('w_book', { frame: false, size: 18 })} Ouvrir le grimoire</button></div><div class="panel"><h3>Lexique complet</h3><input class="inp" data-libq placeholder="Chercher un mot (français ou khmer)…"><div data-libbox></div></div>`;
+  if (f === 'inn') {
+    const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = lv.level < 60 ? r / lv.need : 0;
+    return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${r} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
+      + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}</div><div class="panel hidden" data-innbox></div>`;
+  }
+  if (f === 'library') {
+    const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
+    return `<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots du jour', 'Dix mots, d\'abord ceux que tu rates', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+      ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
+  }
   if (f === 'trophies') {
-    const perk = (L >= 2 ? `<p class="small">📈 +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP grâce à tes ${bossKills(c)} boss de donjon vaincus (0,5 % chacun, 20 % au plus).</p>` : '') + (L >= 3 ? `<p class="small" style="color:var(--gold)">✦ Bastion légendaire : recrutement et promotions 25 % moins chers.</p>` : '');
-    // rangés par lieu : un bloc par donjon (boss dans l'ordre, ceux pas encore vaincus en grisé), puis les élites
-    const bi = (k, on) => icon(k, { frame: false, size: 18, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' });
-    // tous les donjons du parcours du héros (sa faction), même pas encore commencés
-    const dungs = [...new Set(D.units.map(u => dungeonOf(c, u)).filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
-    const elites = D.units.filter(u => c.kills[`${u.id}.elite`]);
-    const n = elites.length + dungs.reduce((a, [did, d]) => a + d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, 0);
-    const dBlock = ([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length;
-      // succès qui rapportent encore une récompense : chaque boss pas encore vaincu, et la traversée sans mourir
-      const todo = d.bosses.length - k + (c.flawless?.[did] ? 0 : 1);
-      const left = todo ? `<div class="trleft">${todo} succès à récompense encore à faire : ${[d.bosses.length - k && `${d.bosses.length - k} boss à vaincre`, !c.flawless?.[did] && 'traversée sans mourir'].filter(Boolean).join(', ')}</div>` : '<div class="trleft done">✓ Tous les succès de ce donjon sont faits</div>';
-      return `<div class="trd"><div class="trh"><b>${esc(d.name)}</b><span class="muted">${c.flawless?.[did] ? '🛡️ ' : ''}${k}/${d.bosses.length}</span></div>${left}${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return `<div class="trb ${on ? '' : 'off'}">${bi('boss', on)}<span>${on ? esc(bs.name) : '???'}</span></div>`; }).join('')}</div>`; };
-    const eBlock = elites.length ? `<div class="trd"><div class="trh"><b>Élites</b><span class="muted">${elites.length}</span></div>${elites.map(u => `<div class="trb">${bi('elite', true)}<span>${esc(fac(c, u.elite.name))}</span><span class="muted trc">${esc(u.code)}</span></div>`).join('')}</div>` : '';
-    const nf = Object.keys(c.flawless || {}).length;
-    const intou = `<p class="small muted">🛡️ Titre « l'Intouchable » : ${nf >= 3 ? 'obtenu' : `${nf}/3 donjons traversés sans mourir`}.</p>`;
-    return (perk ? `<div class="panel">${perk}</div>` : '') + `<div class="panel"><h3>Trophées (${n})</h3>${intou}${n ? dungs.map(dBlock).join('') + eBlock : '<p class="muted">Aucun trophée pour l\'instant.</p>'}</div>`;
+    const elites = D.units.filter(u => c.kills[`${u.id}.elite`]), dungs = trophyDungs(c), nf = Object.keys(c.flawless || {}).length, n = elites.length + dungs.reduce((a, [did, d]) => a + d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, 0);
+    return `<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n} trophée${n > 1 ? 's' : ''}</span>${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('e_shield', { frame: false, size: 18, color: '#c9a0ff' })} l'Intouchable ${nf >= 3 ? '✓' : `${nf}/3`}</span></div>
+      <div class="btiles">${dungs.map(([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, all = k === d.bosses.length, fl = c.flawless?.[did]; return `<button class="btl trt ${all && fl ? 'gold' : k ? '' : 'none'}" data-tro="${did}">${icon('dungeon', { frame: false, size: 32, color: all ? '#ffd24a' : k ? '#c9a57a' : '#5a4d3a' })}<b>${esc(d.name)}</b><span class="tdots">${d.bosses.map(bs => `<i class="${c.kills[`${did}.${bs.id}`] ? 'on' : ''}"></i>`).join('')}${icon('e_shield', { frame: false, size: 15, color: fl ? '#c9a0ff' : '#4a4036' })}</span></button>`; }).join('')}${elites.length ? `<button class="btl trt" data-tro="elites">${icon('elite', { frame: false, size: 32, color: '#ffd24a' })}<b>Élites</b><span class="small muted">${elites.length} vaincus</span></button>` : ''}</div>`;
   }
-  if (f === 'barracks') {
-    const r = rankOf(c);
-    return barracksRecruitsHTML(c) + `<div class="panel"><h3>Honneur</h3><p>${r ? `Rang ${r} · ${esc(rankName(c, r))}` : 'Pas encore de rang'} · ${c.pvp.honor} points</p><p class="small">${c.pvp.won} victoire(s) sur ${c.pvp.played} bataille(s)</p>
-      <div class="list small">${D.pvp.bgs.map(bg => `<div class="item"><span>${esc(bg.name)}</span><span class="muted">${c.pvp.wins[bg.id] || 0} victoire(s)</span></div>`).join('')}</div>
-      <div class="banners-row">${D.pvp.ranks.slice(0, Math.max(r, 0)).map((R, i) => `<span class="rk" title="${esc(R[c.faction])}">${i + 1}</span>`).join('')}</div>
-      <button class="btn block" data-tocity style="margin-top:10px">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button></div>`;
-  }
-  if (f === 'stable') return `<div class="panel"><h3>Montures</h3><div class="list">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="card ${own ? '' : 'locked'}" ${own ? `data-mount="${m.id}"` : 'disabled'}><div class="ico">${ico(fac(c, m.icon), own ? {} : { color: 'var(--muted)' })}</div><div class="grow"><b>${esc(fac(c, m.name))}</b><div class="small muted">${esc(m.how)}${m.xp ? ` · +${m.xp} % d'XP sur les quêtes` : ''}</div></div>${on ? '<span class="small" style="color:var(--gold)">Montée</span>' : ''}</button>`; }).join('')}</div></div>`;
+  if (f === 'barracks') return barracksRecruitsHTML(c);
+  if (f === 'stable') return `<div class="btiles">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="btl mnt ${own ? '' : 'none'} ${on ? 'onb' : ''}" ${own ? `data-mount="${m.id}"` : `data-mhow="${m.id}"`}>${icon(fac(c, m.icon), { frame: false, size: 48, color: own ? '#ffd24a' : '#5a4d3a' })}<b>${esc(fac(c, m.name))}</b><span class="small muted">${m.xp ? `+${m.xp} % d'XP en quête` : ''}</span><span class="small ${on ? 'todo' : 'muted'}">${on ? '✓ En selle' : own ? 'Monter' : 'À gagner'}</span></button>`; }).join('')}</div>`;
   if (f === 'post') {
     const Lg = c.login || { streak: 0, best: 0 }, slot = Lg.streak % 7, k = postMult(c);
-    return `<div class="panel"><h3>${icon('letter', { frame: false, size: 22 })} Ta série</h3><p>${Lg.streak} jour${Lg.streak > 1 ? 's' : ''} d'affilée · record ${Lg.best || 0}</p>${loginTrack(slot)}
-      <p class="small">Demain : jour ${slot + 1} de la série${levelOf(c.xp).level < 60 ? `, ${Math.round(LOGIN_DAYS[slot] * k)} % d'un niveau en repos` : ''}${slot === 6 ? ', et les pièces doublées' : ''}.</p>
-      <p class="small muted">Le courrier arrive tout seul à la première ouverture de la journée, le coffre à la première ouverture de la semaine (à partir du lundi). ${L >= 2 ? 'Un jour manqué ne casse pas ta série.' : 'Un jour manqué remet la série à zéro.'}</p></div>`;
+    return `<div class="panel center"><div class="bigday">${icon('letter', { frame: false, size: 34, color: '#ffd24a' })}<b>${Lg.streak}</b><span>jour${Lg.streak > 1 ? 's' : ''} d'affilée</span></div><p class="small muted" style="margin:2px 0 10px">Record : ${Lg.best || 0}</p>${loginTrack(slot)}
+      <p class="small">Demain : jour ${slot + 1}${levelOf(c.xp).level < 60 ? `, ${Math.round(LOGIN_DAYS[slot] * k)} % d'un niveau en repos` : ''}${slot === 6 ? ', et les pièces doublées' : ''}.</p><p class="small muted" style="margin-bottom:0">Courrier à la première ouverture du jour, coffre à celle de la semaine. ${L >= 2 ? 'Un jour manqué ne casse pas ta série.' : 'Un jour manqué remet la série à zéro.'}</p></div>`;
   }
-  if (f === 'statue') return `<div class="panel center"><h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
+  if (f === 'statue') return `<div class="panel center">${icon('statue', { frame: false, size: 80, color: '#ffd24a' })}<h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
   return `<div class="panel"><p class="muted">Ce bâtiment servira bientôt : ${esc(b.desc.replace('Bientôt : ', ''))}</p></div>`;
 }
-
-function innExtraHTML(c, L) {
-  let h = '';
-  if (L >= 2) { const lv = levelOf(c.xp), r = Math.round(c.rested || 0); h += `<div class="panel"><h3>${icon('inn', { frame: false, size: 22 })} Repos</h3><p>Réserve : <b>${r} XP</b>${lv.level < 60 ? ` (${Math.round(r / lv.need * 100)} % d'un niveau)` : ''}</p><div class="bar xpbar"><i style="width:0"></i><b class="rested" style="left:0;width:${Math.min(100, r / lv.need / 1.5 * 100)}%"></b></div><p class="small muted">Tant qu'il en reste, la réserve double l'XP que tu gagnes. Elle se remplit quand tu t'absentes : 5 % d'un niveau par tranche de 8 heures, jusqu'à 1,5 niveau. Elle se voit en bleu sur ta barre d'XP.</p></div>`; }
-  if (L >= 3) { const d = dailyOf(c); h += `<div class="panel"><h3>👂 Rumeur du jour</h3><p class="small">Trois répliques entendues au comptoir. Comprends-en au moins deux pour gagner un jeton de bataille.</p>${d.rumor ? '<p class="small muted">Rumeur écoutée aujourd\'hui. Reviens demain.</p>' : '<button class="btn block" data-rumor>Écouter la rumeur</button>'}</div>`; }
-  return h;
+// tous les donjons du parcours du héros (sa faction), même pas encore commencés
+const trophyDungs = c => [...new Set(D.units.map(u => dungeonOf(c, u)).filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
+function trophySheet(c, did) {
+  const li = (on, k, t, r = '') => `<div class="item ${on ? '' : 'muted'}"><span class="row" style="gap:8px">${icon(k, { frame: false, size: 20, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' })} ${t}</span>${r}</div>`;
+  if (did === 'elites') return modal(`<h2>Élites</h2><div class="list small ranks">${D.units.filter(u => c.kills[`${u.id}.elite`]).map(u => li(true, 'elite', esc(fac(c, u.elite.name)), `<span class="muted">${esc(u.code)}</span>`)).join('')}</div>`, [{ t: 'Fermer' }]);
+  const d = D.dungeons[did], fl = !!c.flawless?.[did];
+  modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}</div>`, [{ t: 'Fermer' }]);
 }
-function libExtraHTML(c, L) {
-  let h = '';
-  if (L >= 2) { const d = dailyOf(c); h += `<div class="panel"><h3>${icon('lexicon', { frame: false, size: 22 })} Mots du jour</h3><p class="small">Dix mots du lexique, tirés en priorité de ceux que tu rates.</p>${d.words ? '<p class="small muted">Fait aujourd\'hui. Reviens demain.</p>' : '<button class="btn block" data-words>Revoir les mots du jour</button>'}</div>`; }
-  if (L >= 3) h += `<div class="panel small"><b style="color:#c9a0ff">✨ Traités de métier</b> : +5 % d'Inspiration dans tous les métiers (chance de critique : un plat, un poisson ou un bandage en plus). <span class="muted">Recettes, plans et patrons exotiques du jour arriveront avec les métiers principaux.</span></div>`;
-  return h;
+// Lexique complet : une page à lui, avec la recherche en haut
+const libWords = c => { const w = []; D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => w.push([km, fr, u.code])); }); return w; };
+function lexView() {
+  const c = me(), words = libWords(c), codes = [...new Set(words.map(w => w[2]))]; let q = '', code = '';
+  app.innerHTML = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bibliothèque</button><div class="lexbar"><input class="inp" data-libq placeholder="Chercher en français ou en khmer…"><div class="codes"><button class="on" data-code="">Tout</button>${codes.map(x => `<button data-code="${esc(x)}">${esc(x)}</button>`).join('')}</div></div><div data-libbox></div></div>` + tabsHTML();
+  $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });
+  $('[data-back]').onclick = () => buildingView('library');
+  let max = 60;
+  const draw = () => {
+    const all = words.filter(([km, fr, cd]) => (!code || cd === code) && (!q || fr.toLowerCase().includes(q) || km.includes(q))), list = all.slice(0, max);
+    $('[data-libbox]').innerHTML = `<p class="small muted">${all.length} mot${all.length > 1 ? 's' : ''}</p><div class="lexl">${list.map(([km, fr, cd]) => `<button data-sp="${esc(km)}">${icon('speaker', { frame: false, size: 18, color: 'var(--gold)' })}<span class="grow">${kmHTML(km, { translit: c.opts.translit })}<span class="small muted">${esc(fr)}</span></span><i>${esc(cd)}</i></button>`).join('')}</div>${all.length > max ? '<button class="btn ghost block" data-more style="margin-top:10px">Afficher la suite</button>' : ''}`;
+    $$('[data-sp]').forEach(x => x.onclick = () => { if (!sayWord(x.dataset.sp)) toast('Audio pas encore généré.'); });
+    $('[data-more]')?.addEventListener('click', () => { max += 120; keepScroll(draw); });
+  };
+  $('[data-libq]').oninput = e => { q = e.target.value.trim().toLowerCase(); max = 60; draw(); };
+  $$('[data-code]').forEach(b => b.onclick = () => { code = b.dataset.code; max = 60; $$('[data-code]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  draw(); scrollTo(0, 0);
 }
 // Mots du jour (Bibliothèque niv. 2) : dix mots des unités ouvertes, d'abord ceux qu'on trouve dans les questions ratées
 function wordsOfDay(c) {
@@ -1060,10 +1078,12 @@ function wireFeature(c, b) {
   });
   $('[data-words]')?.addEventListener('click', () => { const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
+  $('[data-restinfo]')?.addEventListener('click', () => modal('<h2>Le repos</h2><p>Tant qu\'il en reste, la réserve double l\'XP que tu gagnes. Elle se voit en bleu sur ta barre d\'XP.</p><p class="small muted">Elle se remplit quand tu t\'absentes : 5 % d\'un niveau par tranche de 8 heures, jusqu\'à 1,5 niveau.</p>', [{ t: 'Compris' }]));
+  $$('[data-tro]').forEach(x => x.onclick = () => trophySheet(c, x.dataset.tro));
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];
     D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); }));
-    const box = $('[data-innbox]');
+    const box = $('[data-innbox]'); box.classList.remove('hidden');
     if (!lines.length) { box.innerHTML = '<p class="muted">L\'auberge est encore vide : termine des quêtes pour la remplir.</p>'; return; }
     const [who, km, fr, v, npc] = lines[Math.floor(Math.random() * lines.length)];
     box.innerHTML = `<div class="item" style="margin:8px 0">${npc ? `<div style="flex:0 0 auto;line-height:0">${portrait(npc, who, { size: 44 })}</div>` : ''}<div><div class="small muted">${esc(who)} :</div>${kmHTML(km, { translit: c.opts.translit })}<div class="small hidden" data-fr>${esc(fr)}</div></div><button class="say sm" data-say>${icon('speaker', { frame: false, size: 20 })}</button></div><button class="btn ghost small" data-showfr>Traduction</button>`;
@@ -1074,19 +1094,11 @@ function wireFeature(c, b) {
   if (b.feature === 'library') {
     $('[data-scribe]')?.addEventListener('click', () => scribeView(() => buildingView('library')));
     $('[data-grim]')?.addEventListener('click', () => openGrimoire(c));
-    const words = [];
-    D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => words.push([km, fr, u.code])); });
-    const draw = q => {
-      q = (q || '').trim().toLowerCase();
-      const list = words.filter(([km, fr]) => !q || fr.toLowerCase().includes(q) || km.includes(q)).slice(0, 80);
-      $('[data-libbox]').innerHTML = `<p class="small muted">${words.length} mots · ${list.length} affiché(s)</p><div class="list">${list.map(([km, fr, code]) => `<div class="item"><span>${kmHTML(km, { translit: c.opts.translit })}</span><span class="small muted" style="text-align:right">${esc(fr)} · ${code} <button class="btn ghost small" data-sp="${esc(km)}">🔊</button></span></div>`).join('')}</div>`;
-      $$('[data-sp]').forEach(x => x.onclick = () => { if (!sayWord(x.dataset.sp)) toast('Audio pas encore généré.'); });
-    };
-    $('[data-libq]').oninput = e => draw(e.target.value);
-    draw('');
+    $('[data-lex]').onclick = lexView;
   }
-  if (b.feature === 'barracks') { $('[data-tocity]').onclick = toBG; wireRecruits(c); }
-  if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); keepScroll(() => buildingView('stable')); });
+  if (b.feature === 'barracks') wireRecruits(c);
+  if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); sfx('tap'); keepScroll(() => buildingView('stable')); });
+  $$('[data-mhow]').forEach(x => x.onclick = () => { const m = D.bastion.mounts.find(y => y.id === x.dataset.mhow); modal(`<div class="center">${icon(fac(c, m.icon), { size: 72, color: '#8a7a60' })}</div><h2>${esc(fac(c, m.name))}</h2><p>Pour la gagner : ${esc(m.how)}.</p>${m.xp ? `<p class="small muted">+${m.xp} % d'XP sur les quêtes.</p>` : ''}`, [{ t: 'Compris' }]); });
 }
 
 /* ---- Volet « Champs de bataille » du Bastion : affiches, rang, escouade, intendant ---- */
@@ -1122,7 +1134,7 @@ function bgPaneHTML(c) {
     <button class="btoks" data-tokinfo>${icon('token', { frame: false, size: 20, color: '#ffd24a' })}<span class="grow">${c.pvp.tokens ? `${c.pvp.tokens} bataille${c.pvp.tokens > 1 ? 's' : ''} en réserve` : 'Plus de jetons : gagne-les en apprenant'}</span>${tokPips(c)}<span class="q">?</span></button>
     <button class="brank" data-ranks>${icon('rank', { frame: false, size: 44, color: '#ffd24a' })}<span class="grow"><b>${r ? esc(rankName(c, r)) : 'Sans rang'}</b>${r ? `<span class="small muted"> · rang ${r}</span>` : ''}<span class="bar"><i style="width:${pct}%"></i></span><span class="small muted">${goal}</span></span></button>
     <div class="btiles"><button class="btl" data-squad><span class="faces">${heroFace(c)}${[0, 1].map(i => party[i] ? roleIco(party[i], { size: 34 }) : ico('char', { size: 34, color: 'var(--muted)' })).join('')}</span><b>Ton escouade</b><span class="small muted">${party.length ? party.map(x => esc(x.name)).join(' et ') : 'Choisis tes compagnons'}</span></button>
-      <button class="btl" data-shop>${can ? `<em class="bnew">${can}</em>` : ''}<span class="faces">${P.gear.slice(-3).map(g => bgIc(`${g.item}_${c.faction}`, 34)).join('')}</span><b>Intendant</b><span class="small muted">${got === P.gear.length ? 'Tout est à toi' : can ? `${can} à ta portée` : `${got}/${P.gear.length} pièces`}</span></button></div>
+      <button class="btl" data-shop>${can ? `<em class="bnew">${can}</em>` : ''}<span class="faces">${P.gear.slice(2, 5).map(g => bgIc(`${g.item}_${c.faction}`, 34)).join('')}</span><b>Intendant</b><span class="small muted">${got === P.gear.length ? 'Tout est à toi' : can ? `${can} à ta portée` : `${got}/${P.gear.length} pièces`}</span></button></div>
     <p class="brec small muted">${c.pvp.played ? `${c.pvp.won} victoire${c.pvp.won > 1 ? 's' : ''} en ${c.pvp.played} bataille${c.pvp.played > 1 ? 's' : ''}${ws >= 2 ? ` · <b style="color:#ff9a4a">série de ${ws}</b>` : ''}${(c.pvp.best || 0) >= 3 ? ` · record : ${c.pvp.best}` : ''}` : 'Ta première bataille t\'attend.'}</p>`;
 }
 const partyOf = c => c.party.map(id => c.recruits.find(x => x.id === id)).filter(Boolean).slice(0, 2);
@@ -1135,21 +1147,46 @@ function wireBgPane(c) {
   $$('[data-dot]').forEach(d => d.onclick = () => go(d.dataset.dot, true));
   $('[data-tokinfo]').onclick = () => modal(`<h2>${icon('token', { frame: false, size: 24, color: '#ffd24a' })} Jetons de bataille</h2><p>Une bataille coûte un jeton. Tu en gardes ${D.pvp.tokenCap} au plus ; au-delà, ils deviennent des pièces.</p><p class="small"><b>Pour en gagner :</b></p><ul class="how small"><li>un élite ou un donjon vaincu pour la première fois, puis le premier rejoué du jour</li><li>une révision à 3 étoiles</li><li>les mots du jour à 3 étoiles</li><li>l'or au glyphe du jour</li></ul><p class="small muted">Les batailles ne donnent pas d'XP : de l'honneur, des matériaux et des pièces.</p>`, [{ t: 'Compris' }]);
   $('[data-ranks]').onclick = () => { const r = rankOf(c); modal(`<h2>Les 14 rangs</h2><p class="small muted">${c.pvp.honor} points d'honneur</p><div class="list small ranks">${D.pvp.ranks.map((R, i) => `<div class="item ${i + 1 === r ? 'cur' : i < r ? '' : 'muted'}"><span>${i < r ? '✓' : i + 1 + '.'} ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div>`, [{ t: 'Fermer' }]); $('.ranks .cur')?.scrollIntoView({ block: 'center' }); };
-  $('[data-shop]').onclick = () => bgShop();
+  $('[data-shop]').onclick = () => { shopSet = null; bgShop(); };
 }
-// Intendant : vitrine en tuiles, détails et achat dans la fiche
-function bgShop() {
-  const c = me(), P = D.pvp, r = rankOf(c);
-  app.innerHTML = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Champs de bataille</button><h2>Intendant ${c.faction === 'H' ? 'de la Horde' : 'de l\'Alliance'}</h2><p class="small muted">Aussi bon qu'un objet de donjon, avec de la Résilience, qui réduit les coups critiques adverses.</p>
-    <div class="bshop">${P.gear.map(g => { const k = `${g.item}_${c.faction}`, it = item(k), own = c.inv.includes(k), ok = r >= g.rank; return `<button class="bsi ${own ? 'own' : ok ? '' : 'locked'}" data-gi="${g.item}">${bgIc(k, 48)}<b class="q${it.q}">${esc(it.name)}</b><span class="small ${ok && !own && c.copper < g.price ? 'miss' : 'muted'}">${own ? '✓ Acheté' : ok ? money(g.price) : `${esc(P.ranks[g.rank - 1][c.faction])} · rang ${g.rank}`}</span></button>`; }).join('')}</div></div>`;
-  $('[data-back]').onclick = toBG;
+// Intendant : on choisit pour qui on achète, puis une collection ; chaque tuile dit si c'est mieux que ce qu'il porte
+let shopWho = 'hero', shopSet = null;
+const gKey = (c, g) => `${g.item}_${c.faction}`;
+const setOf = (c, who) => who === 'hero' ? 'off' : ({ tank: 'tank', heal: 'heal', support: 'heal' })[recruitInfo(who).S.role] || 'dps';
+// valeur en champ de bataille : la Résilience y compte autant que le reste
+const bgWorth = (c, who, k) => { if (!k) return 0; const main = who === 'hero' ? mainStat(c) : recruitInfo(who).K.main; return Object.entries(itemStats(c, k, main)).reduce((a, [s, v]) => a + v * (s === main ? 1.6 : s === 'str' ? .2 : 1), 0); };
+function bgShop(back) {
+  const c = me(), P = D.pvp, r = rankOf(c); let who = shopWho === 'hero' ? 'hero' : c.recruits.find(x => x.id === shopWho); if (!who) { who = 'hero'; shopWho = 'hero'; }
+  const set = shopSet || setOf(c, who), S = P.gearSets.find(x => x.id === set), eq = eqOf(c, who), re = () => keepScroll(() => bgShop(back)), nm = who === 'hero' ? c.name : who.name;
+  const team = [...c.recruits].sort((a, b) => c.party.includes(b.id) - c.party.includes(a.id));
+  const L = set === 'prov' ? [] : P.gear.filter(g => g.set === set && (who === 'hero' || item(gKey(c, g)).slot !== 'tabard'));
+  const tile = g => { const k = gKey(c, g), it = item(k), own = c.inv.includes(k), w = own && wearer(c, k), ok = r >= g.rank, d = Math.round(bgWorth(c, who, k) - bgWorth(c, who, eq[it.slot])), mine = eq[it.slot] === k;
+    return `<button class="bsi ${mine ? 'own' : ok || own ? '' : 'locked'}" data-gi="${g.item}">${!mine && it.slot !== 'tabard' && d > 0 ? `<em class="bnew upn">▲${d}</em>` : ''}${gearIc(k, 44)}<b class="q${it.q}">${esc(it.name)}</b><span class="small ${!own && ok && c.copper < g.price ? 'miss' : 'muted'}">${mine ? '✓ Porté' : own ? (w === 'hero' ? `Sur ${esc(c.name)}` : w ? `Sur ${esc(c.recruits.find(x => x.id === w)?.name || '')}` : 'Dans ton sac') : ok ? money(g.price) : `${icon('lock', { frame: false, size: 13, color: 'var(--muted)' })} ${esc(P.ranks[g.rank - 1][c.faction])}`}</span></button>`; };
+  app.innerHTML = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← ${back ? 'Retour' : 'Champs de bataille'}</button>
+    ${headCard(icon('honor', { size: 50, color: '#ffd24a' }), `Intendant ${c.faction === 'H' ? 'de la Horde' : 'de l\'Alliance'}`, `${r ? esc(rankName(c, r)) : 'Sans rang'} · ${money(c.copper)}`, { help: 'data-shinfo' })}
+    <div class="whos"><button class="${who === 'hero' ? 'on' : ''}" data-who="hero">${heroFace(c, 46)}<span>${esc(c.name)}</span></button>${team.map(x => `<button class="${who === x ? 'on' : ''}" data-who="${x.id}">${roleIco(x, { size: 46 })}<span>${esc(x.name)}</span></button>`).join('')}${team.length ? '' : `<button data-gobar>${ico('recruit', { size: 46, color: 'var(--muted)' })}<span>Recruter</span></button>`}</div>
+    <div class="seg s5">${[...P.gearSets.map(x => [x.id, x.name[c.faction]]), ['prov', 'Potions']].map(([id, t]) => `<button class="${set === id ? 'on' : ''}" data-set="${id}">${esc(t)}</button>`).join('')}</div>
+    ${set === 'prov' ? `<div class="list">${P.shop.map(x => provCard(c, x)).join('')}</div>` : `<p class="small muted center" style="margin:0 0 10px">${esc(S.desc)}</p><div class="bshop">${L.map(tile).join('')}</div>`}</div>`;
+  $('[data-back]').onclick = back || toBG;
+  $('[data-shinfo]').onclick = () => modal('<h2>L\'intendant</h2><p>Choisis pour qui tu achètes, toi ou une recrue, puis une collection. <b style="color:#8fe39e">▲</b> : ce serait mieux que ce qu\'il porte, en champ de bataille.</p><p class="small">Chaque pièce existe en un seul exemplaire, et suit la caractéristique principale de celui qui la porte. La Résilience réduit les coups critiques adverses ; elle ne sert qu\'en champ de bataille.</p><p class="small muted">Les pièces s\'ouvrent avec ton rang d\'honneur.</p>', [{ t: 'Compris' }]);
+  $$('[data-who]').forEach(b => b.onclick = () => { shopWho = b.dataset.who; if (shopSet !== 'prov') shopSet = null; re(); });
+  $('[data-gobar]')?.addEventListener('click', () => { barTab = 'board'; buildingView('barracks'); });
+  $$('[data-set]').forEach(b => b.onclick = () => { shopSet = b.dataset.set; re(); });
+  $('.whos .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  wireBuy(c, re);
   $$('[data-gi]').forEach(b => b.onclick = async () => {
-    const g = P.gear.find(x => x.item === b.dataset.gi), k = `${g.item}_${c.faction}`, it = item(k), own = c.inv.includes(k), rk = rankOf(c) >= g.rank, ok = rk && !own && c.copper >= g.price;
-    const res = await modal(`<div class="center">${bgIc(k, 64)}</div><h2 class="q${it.q}">${esc(it.name)}</h2><p class="small muted">${esc(it.slot)}</p><p>${statLine(c, k)}</p><p class="small">${own ? 'Déjà dans tes affaires.' : `${money(g.price)} · ${esc(P.ranks[g.rank - 1][c.faction])} (rang ${g.rank})`}</p>${own || ok ? '' : `<p class="small" style="color:#ffb27a">${rk ? 'Il te manque des pièces.' : 'Ton rang est encore trop bas.'}</p>`}`, ok ? [{ t: 'Acheter' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Fermer' }]);
-    if (!ok || res !== 0) return;
-    c.copper -= g.price; giveItem(c, k, false, true); saveLocal(); sfx('loot'); keepScroll(bgShop); toast(`Dans ton sac : <b>${esc(it.name)}</b>`);
+    const g = P.gear.find(x => x.item === b.dataset.gi), k = gKey(c, g), it = item(k), own = c.inv.includes(k), rk = rankOf(c) >= g.rank, can = !own && rk && c.copper >= g.price, mine = eq[it.slot] === k, w = own && wearer(c, k), wn = w === 'hero' ? c.name : c.recruits.find(x => x.id === w)?.name;
+    const B = [], A = [], put = () => { Object.keys(c.eq).forEach(s => { if (c.eq[s] === k) delete c.eq[s]; }); c.recruits.forEach(x => Object.keys(x.eq).forEach(s => { if (x.eq[s] === k) delete x.eq[s]; })); eq[it.slot] = k; };
+    const buy = () => { c.copper -= g.price; giveItem(c, k, false, true); };
+    if (can) { B.push({ t: `Acheter pour ${nm}` }); A.push(() => { buy(); put(); toast(`${esc(nm)} porte : <b>${esc(it.name)}</b>`); }); B.push({ t: 'Mettre au sac', c: 'ghost' }); A.push(() => { buy(); toast(`Dans ton sac : <b>${esc(it.name)}</b>`); }); }
+    else if (own && !mine) { B.push({ t: `Équiper ${nm}` }); A.push(() => { put(); toast(`${esc(nm)} porte : <b>${esc(it.name)}</b>`); }); }
+    B.push({ t: can ? 'Plus tard' : 'Fermer', c: 'ghost' });
+    const main = who === 'hero' ? null : recruitInfo(who).K.main;
+    const res = await modal(`<div class="center">${gearIc(k, 64)}</div><h2 class="q${it.q} center">${esc(it.name)}</h2><p class="small muted center">${esc(it.slot)} · ${esc(P.ranks[g.rank - 1][c.faction])} (rang ${g.rank})${own ? '' : ` · ${money(g.price)}`}</p><p>${who === 'hero' ? statLine(c, k) : statLineFor(c, k, main)}</p>${mine ? `<p class="small" style="color:#7fe08a">✓ ${esc(nm)} le porte.</p>` : who === 'hero' ? fxDiff(c, k) : recruitDiff(c, who, k)}${wn && !mine ? `<p class="small" style="color:var(--gold)">Porté par ${esc(wn)} : il lui sera repris.</p>` : ''}${own || can ? '' : `<p class="small" style="color:#ffb27a">${rk ? 'Il te manque des pièces.' : 'Ton rang est encore trop bas.'}</p>`}`, B);
+    if (!A[res]) return;
+    A[res](); saveLocal(); sfx('loot'); re();
   });
-  scrollTo(0, 0);
+  if (!$('[data-kept]')) scrollTo(0, 0);
 }
 /* ---- Préparation : l'affiche, l'escouade, les atouts, et un gros bouton toujours visible ---- */
 function bgView(id) {

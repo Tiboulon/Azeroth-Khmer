@@ -2924,5 +2924,549 @@
    "agi": 5,
    "int": 3
   }
+ },
+ "pvp_tank_cloak_A": {
+  "name": "Cape du Rempart",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_tank_cloak_H": {
+  "name": "Cape du Roc",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_dps_cloak_A": {
+  "name": "Cape de la Charge",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "sta": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_dps_cloak_H": {
+  "name": "Cape de la Meute",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "sta": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_heal_cloak_A": {
+  "name": "Cape de l'Aube",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "main": 2,
+   "spi": 2,
+   "sta": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_heal_cloak_H": {
+  "name": "Cape des Esprits",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "main": 2,
+   "spi": 2,
+   "sta": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_tank_neck_A": {
+  "name": "Gorgerin du Rempart",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_tank_neck_H": {
+  "name": "Gorgerin du Roc",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 3,
+   "main": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_dps_neck_A": {
+  "name": "Collier de la Charge",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "sta": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_dps_neck_H": {
+  "name": "Collier de la Meute",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "sta": 2,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_heal_neck_A": {
+  "name": "Pendentif de l'Aube",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "main": 2,
+   "spi": 2,
+   "sta": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_heal_neck_H": {
+  "name": "Pendentif des Esprits",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "main": 2,
+   "spi": 2,
+   "sta": 1,
+   "res": 3
+  },
+  "pvp": true
+ },
+ "pvp_tank_bracers_A": {
+  "name": "Brassards du Rempart",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "main": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_tank_bracers_H": {
+  "name": "Brassards du Roc",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "main": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_dps_bracers_A": {
+  "name": "Bracelets de la Charge",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "sta": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_dps_bracers_H": {
+  "name": "Bracelets de la Meute",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "sta": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_heal_bracers_A": {
+  "name": "Manchettes de l'Aube",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "spi": 2,
+   "sta": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_heal_bracers_H": {
+  "name": "Manchettes des Esprits",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "spi": 2,
+   "sta": 1,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_tank_boots_A": {
+  "name": "Solerets du Rempart",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "main": 3,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_tank_boots_H": {
+  "name": "Solerets du Roc",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "sta": 4,
+   "main": 3,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_dps_boots_A": {
+  "name": "Bottes de la Charge",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "sta": 3,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_dps_boots_H": {
+  "name": "Bottes de la Meute",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "sta": 3,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_heal_boots_A": {
+  "name": "Sandales de l'Aube",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "spi": 2,
+   "sta": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_heal_boots_H": {
+  "name": "Sandales des Esprits",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "main": 3,
+   "spi": 2,
+   "sta": 2,
+   "res": 4
+  },
+  "pvp": true
+ },
+ "pvp_tank_belt_A": {
+  "name": "Ceinturon du Rempart",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "main": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_tank_belt_H": {
+  "name": "Ceinturon du Roc",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "main": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_dps_belt_A": {
+  "name": "Ceinture de la Charge",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "main": 6,
+   "sta": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_dps_belt_H": {
+  "name": "Ceinture de la Meute",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "main": 6,
+   "sta": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_heal_belt_A": {
+  "name": "Écharpe de l'Aube",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "spi": 3,
+   "sta": 2,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_heal_belt_H": {
+  "name": "Écharpe des Esprits",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "spi": 3,
+   "sta": 2,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_tank_gloves_A": {
+  "name": "Gantelets du Rempart",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "main": 4,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_tank_gloves_H": {
+  "name": "Gantelets du Roc",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "sta": 6,
+   "main": 4,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_dps_gloves_A": {
+  "name": "Gants de la Charge",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "main": 6,
+   "sta": 4,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_dps_gloves_H": {
+  "name": "Gants de la Meute",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "main": 6,
+   "sta": 4,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_heal_gloves_A": {
+  "name": "Mitaines de l'Aube",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "spi": 3,
+   "sta": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_heal_gloves_H": {
+  "name": "Mitaines des Esprits",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "main": 4,
+   "spi": 3,
+   "sta": 3,
+   "res": 5
+  },
+  "pvp": true
+ },
+ "pvp_tank_legs_A": {
+  "name": "Jambières du Rempart",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "sta": 8,
+   "main": 4,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_tank_legs_H": {
+  "name": "Jambières du Roc",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "sta": 8,
+   "main": 4,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_dps_legs_A": {
+  "name": "Pantalon de la Charge",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "main": 8,
+   "sta": 4,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_dps_legs_H": {
+  "name": "Pantalon de la Meute",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "main": 8,
+   "sta": 4,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_heal_legs_A": {
+  "name": "Chausses de l'Aube",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "main": 5,
+   "spi": 4,
+   "sta": 3,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_heal_legs_H": {
+  "name": "Chausses des Esprits",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "main": 5,
+   "spi": 4,
+   "sta": 3,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_tank_chest_A": {
+  "name": "Cuirasse du Rempart",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "sta": 8,
+   "main": 5,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_tank_chest_H": {
+  "name": "Cuirasse du Roc",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "sta": 8,
+   "main": 5,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_dps_chest_A": {
+  "name": "Tunique de la Charge",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "main": 8,
+   "sta": 5,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_dps_chest_H": {
+  "name": "Tunique de la Meute",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "main": 8,
+   "sta": 5,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_heal_chest_A": {
+  "name": "Robe de l'Aube",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "main": 5,
+   "spi": 4,
+   "sta": 4,
+   "res": 6
+  },
+  "pvp": true
+ },
+ "pvp_heal_chest_H": {
+  "name": "Robe des Esprits",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "main": 5,
+   "spi": 4,
+   "sta": 4,
+   "res": 6
+  },
+  "pvp": true
  }
 }

@@ -459,3 +459,10 @@ export function modal(html, buttons = [{ t: 'OK' }]) {
     document.body.append(bg);
   });
 }
+
+/* ---- Briques communes des écrans : en-tête compact, onglets, tuiles ---- */
+export const segHTML = (attr, cur, list, cls = '') => `<div class="seg s${list.length} ${cls}" role="tablist">${list.map(([id, t, n]) => `<button class="${cur === id ? 'on' : ''}" ${attr}="${id}">${t}${n ? `<em>${n}</em>` : ''}</button>`).join('')}</div>`;
+export const headCard = (ic, title, sub, { bar: b = null, col = '', help = '', right = '' } = {}) => `<div class="panel cookhead"><div class="row" style="gap:12px">${ic}<div class="grow"><b class="ctitle">${title}</b><div class="small muted">${sub}</div>${b == null ? '' : `<div class="bar" style="margin-top:6px"><i style="width:${Math.max(0, Math.min(100, b))}%${col ? `;background:${col}` : ''}"></i></div>`}</div>${right}${help ? `<button class="btn ghost small" ${help} aria-label="Explications">?</button>` : ''}</div></div>`;
+export const lvlPips = (n, max) => `<span class="lpips">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+// anneau de progression (missions, repos, métiers)
+export const ringHTML = (p, txt, col = 'var(--gold)', size = 52) => `<span class="ring" style="--p:${Math.round(Math.max(0, Math.min(1, p)) * 100)};--rc:${col};--rs:${size}px"><b>${txt}</b></span>`;

@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
 import { D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 
@@ -51,26 +51,38 @@ export function profBadge(c) {
 }
 
 /* ---------- Accueil de l'onglet ---------- */
+let profTab = 'prof';
 export function profView(c) {
   if (!profOpen(c)) return `<div class="panel"><h3>Métiers</h3><p class="muted">Les métiers s'ouvrent au niveau ${P().unlockLevel} de ton héros.</p></div>`;
-  const pr = profOf(c), row = (k, extra) => {
-    const x = P().profs[k], sk = pr[k].sk, nx = tierNext(sk);
-    return `<button class="card profcard" data-prof="${k}"><div class="ico">${ico(x.icon, x.color, 44)}</div><div class="grow"><b>${x.name}</b> <span class="small muted">${tierOf(sk)} · ${sk}/${P().cap}</span>${bar(sk, nx ? nx[0] : P().cap, x.color)}<div class="small muted">${extra}</div></div></button>`;
-  };
-  const ad = activeDish(c), d = ad && dishById(ad.id);
-  const nErr = Object.keys(c.errors || {}).length;
-  return `<div class="panel"><h3>${bare('anvil', 'var(--gold)', 24)} Métiers</h3><p class="small muted">Trois métiers secondaires, ouverts à tous. Les métiers principaux (Alchimie, Forge, Enchantement, Couture, Ingénierie) arriveront ensuite.</p>
-    ${d ? `<div class="dishon">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
-    <div class="list">${row('firstaid', aidMission(c) && !aidMission(c).done ? `Mission : ${esc(aidText(aidMission(c)).toLowerCase().replace(/« (.)/, (z, l) => '« ' + l.toUpperCase()))}` : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner en Révision` : 'Aucune erreur à soigner')}${row('fishing', castsLeft(c) ? `${castsLeft(c)} lancer${castsLeft(c) > 1 ? 's' : ''} aujourd'hui${sunday() ? ' · concours du dimanche !' : ''}` : (eveLeft(c) ? `${eveLeft(c)} lancers du soir` : 'Reviens demain matin') + ' · quêtes de Nat')}${row('cooking', ad ? 'Un plat est en cours' : cookable(c).length ? `${cookable(c).length} plat${cookable(c).length > 1 ? 's' : ''} à cuisiner` : 'Pêche ou combats pour les ingrédients')}</div></div>
-    ${matsPanel(c)}`;
+  const pr = profOf(c), ad = activeDish(c), d = ad && dishById(ad.id), nErr = Object.keys(c.errors || {}).length, m = aidMission(c), cast = castsLeft(c), eL = eveLeft(c), nCook = cookable(c).length, orders = innOrders(c).list.filter(o => !o.done).length;
+  const st = stock(c), nSt = st.reduce((a, g) => a + g.L.length, 0);
+  const card = (k, line, todo) => { const x = P().profs[k], sk = pr[k].sk, nx = tierNext(sk), top = nx ? nx[0] : P().cap; return `<button class="pcard2" data-prof="${k}" style="--pc:${x.color}">${ringHTML(sk / top, bare(x.icon, x.color, 34), x.color, 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">${tierOf(sk)} · ${sk} / ${top}</span><span class="pline ${todo ? 'todo' : 'muted'}">${line}</span></span><span class="chev">›</span></button>`; };
+  const body = profTab === 'stock' ? stockHTML(st) : `${d ? `<div class="dishon" style="margin:0 0 10px">${bare(d.icon, '#ffb03a', 26)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
+    <div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}</div>
+    <p class="small muted center">Les métiers principaux (Alchimie, Forge, Enchantement, Couture, Ingénierie) arriveront ensuite.</p>`;
+  return `${segHTML('data-ptab', profTab, [['prof', 'Métiers'], ['stock', 'Réserve', nSt]])}${body}`;
 }
-function matsPanel(c) {
-  const m = Object.entries(P().mats).filter(([k]) => c.bag[k] > 0), f = P().fish.filter(x => c.bag['fish_' + x.id] > 0);
-  if (!m.length && !f.length) return '';
-  return `<div class="panel"><h3>Réserve</h3><div class="chips">${m.map(([k, x]) => `<span class="chip">${bare(x.icon, x.color, 18)} ${esc(x.name)} × ${c.bag[k]}</span>`).join('')}${f.map(x => `<span class="chip">${bare(x.icon, x.color, 18)} ${esc(x.name)} × ${c.bag['fish_' + x.id]}</span>`).join('')}</div></div>`;
+// Réserve : tout ce que les métiers utilisent, rangé par famille ; toucher un objet donne son nom khmer et ce qu'il sert à faire
+function stock(c) {
+  const p = P(), has = k => (c.bag[k] || 0) > 0, mats = Object.entries(p.mats).map(([k, x]) => ({ k, name: x.name, ic: x.icon, col: x.color, km: x, kind: ['linen', 'wool'].includes(k) ? 'cloth' : 'mat' })).filter(x => has(x.k));
+  return [
+    { t: 'Poissons', L: p.fish.filter(f => has('fish_' + f.id)).map(f => ({ k: 'fish_' + f.id, name: f.name, ic: f.icon, col: f.color, km: f, kind: 'fish' })) },
+    { t: 'Ingrédients', L: mats.filter(x => x.kind === 'mat') }, { t: 'Étoffes', L: mats.filter(x => x.kind === 'cloth') },
+    { t: 'Plats prêts', L: p.dishes.filter(d => has('dish_' + d.id)).map(d => ({ k: 'dish_' + d.id, name: d.name, ic: d.icon, col: '#ffb03a', eff: d.eff, kind: 'dish' })) },
+    { t: 'Bandages et appâts', L: [...p.bandages.filter(b => has(b.id)).map(b => ({ k: b.id, name: b.name, ic: 'p_firstaid', col: '#ff7a6a', eff: `+${Math.round(b.heal * 100)} % des PV entre deux boss`, kind: 'band' })), ...(has('bait') ? [{ k: 'bait', name: 'Appât', ic: 'f_lure', col: '#ffd24a', eff: 'plus de chances de sortir un poisson rare', kind: 'bait' }] : [])] }
+  ].filter(g => g.L.length).map(g => ({ ...g, L: g.L.map(x => ({ ...x, n: c.bag[x.k] })) }));
+}
+const stockHTML = st => st.length ? st.map(g => `<div class="panel"><h3>${g.t}</h3><div class="pgrid">${g.L.map(x => `<button class="pcell" data-stk="${x.k}" aria-label="${esc(x.name)}">${bare(x.ic, x.col, 36)}<em>${x.n}</em></button>`).join('')}</div></div>`).join('') : '<div class="panel"><p class="muted center">Rien en réserve : pêche un peu, ou gagne des ingrédients en quête et en combat.</p></div>';
+function stockSheet(c, k) {
+  const x = stock(c).flatMap(g => g.L).find(y => y.k === k); if (!x) return;
+  const uses = P().dishes.filter(d => mainKey(d) === k && (known(c, d) || learnable(c, d))), bands = P().bandages.filter(b => b.mat[0] === k);
+  modal(`<div class="center">${ico(x.ic, x.col, 72)}</div><h2 class="center" style="margin-bottom:2px">${esc(x.name)} <span class="small muted">× ${x.n}</span></h2>${x.km ? `<div class="center">${kmName(c, x.km)}</div>` : ''}${x.eff ? `<p>${esc(x.eff)}</p>` : ''}
+    ${uses.length ? `<p class="small"><b>En cuisine :</b> ${uses.map(d => esc(d.name)).join(', ')}</p>` : ''}${bands.length ? `<p class="small"><b>En secourisme :</b> ${bands.map(b => esc(b.name)).join(', ')}</p>` : ''}<p class="small muted">${{ fish: 'Se pêche au ponton de Nat Pagle.', mat: 'Se gagne en quête et en combat.', cloth: 'Se gagne en quête et en combat.', dish: 'Se mange depuis la Cuisine.', band: 'Se fabrique en Secourisme.', bait: 'S\'achète au ponton.' }[x.kind]}</p>`, [{ t: 'Fermer' }]);
 }
 export function wireProf(c) {
   $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: c => { KV = { tab: 'home', carnet: null }; cookingView(c); } })[b.dataset.prof](me()));
+  $$('[data-ptab]').forEach(b => b.onclick = () => { profTab = b.dataset.ptab; UI.hub(); });
+  $$('[data-stk]').forEach(b => b.onclick = () => stockSheet(c, b.dataset.stk));
 }
 const masterHTML = (k, c) => { const x = P().profs[k], [n, w] = x.master[fac(c)]; return `<div class="master"><b>${esc(n)}</b> <span class="small muted">· ${esc(w)}</span><div class="small"><i>${esc(x.masterLine[fac(c)])}</i></div></div>`; };
 // Inspiration : chance de critique de métier. Les outils s'activent dès qu'on les obtient (pas d'équipement à changer).
@@ -106,7 +118,8 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   if (r.bottom + 8 + tip.offsetHeight > innerHeight - 90) tip.style.top = Math.max(12, r.top - tip.offsetHeight - 8) + 'px';
 });
 const inspiHTML = (k, c) => `<div class="inspi"><span class="small">${inspiChip(k, c)} <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
-const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk); return `<div class="dban"><h2>${ico(x.icon, x.color, 40)} ${x.name}</h2><p class="small">${tierOf(sk)} · <b>${sk}</b> / ${P().cap}${nx ? ` · prochain palier : ${nx[1]} (${nx[0]})` : ''}</p>${bar(sk, nx ? nx[0] : P().cap, x.color)}${k === 'firstaid' ? aidHTML(c) : ''}<ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${k === 'firstaid' ? '' : masterHTML(k, c)}</div>`; };
+const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, nx = tierNext(sk), top = nx ? nx[0] : P().cap; return headCard(ico(x.icon, x.color, 44), x.name, `${tierOf(sk)} · ${sk} / ${top}`, { bar: sk / top * 100, col: x.color, help: 'data-chelp' }) + (k === 'firstaid' ? aidHTML(c) : ''); };
+const wireHead = (k, c) => $('[data-chelp]')?.addEventListener('click', () => { const x = P().profs[k]; modal(`<h2>${x.name}</h2><ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${masterHTML(k, c)}`, [{ t: 'Compris' }]); });
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
 const money = n => n >= 100 ? `${Math.floor(n / 100)} pa${n % 100 ? ' ' + n % 100 + ' pc' : ''}` : `${n} pc`;
 const tierMsg = (k, r) => r.tier ? ` · <b style="color:var(--gold)">Nouveau palier : ${r.tier} !</b>${r.sk >= 150 ? ` Titre « ${P().profs[k].title.replace(/^, /, '')} » débloqué.` : ''}` : '';
@@ -117,13 +130,12 @@ function firstAidView(c) {
   if (!fa.rec.includes('b1')) fa.rec.push('b1');
   const nErr = Object.keys(c.errors || {}).length;
   page(c, `${backBtn}${headHTML('firstaid', c)}
-    <div class="panel"><h3>Bandages</h3><p class="small muted">À utiliser sur l'écran d'un donjon, entre deux boss : ils rendent une part de tes PV. Pas en combat.</p><div class="list">${P().bandages.map(b => {
-      const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0;
-      const act = known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer</button>` : sk >= b.lvl ? `<button class="btn small" data-learn="${b.id}">Apprendre (${money(b.cost)})</button>` : `<span class="small muted">niv. ${b.lvl}</span>`;
-      return `<div class="item"><span class="row grow" style="gap:8px">${bare('p_firstaid', known ? '#ff7a6a' : 'var(--muted)', 22)}<span><b>${esc(b.name)}</b> <span class="small muted">× ${c.bag[b.id] || 0}</span>${known ? colChip(sk, b) : ''}<div class="small">+${Math.round(b.heal * 100)} % des PV · ${b.mat[1]} × ${esc(mat.name)} (${have})</div></span></span>${act}</div>`;
-    }).join('')}</div></div>
-    <div class="panel"><p class="small">${nErr ? `Tu as <b>${nErr}</b> erreur${nErr > 1 ? 's' : ''} à soigner : chacune rapporte 2 points de Secourisme.` : 'Aucune erreur à soigner pour l\'instant.'}</p>${nErr ? '<button class="btn block" data-rev>Aller réviser</button>' : ''}</div>`);
-  wireBack();
+    ${nErr ? `<button class="btn block" data-rev style="margin:0 0 10px">Soigner ${nErr} erreur${nErr > 1 ? 's' : ''} · +2 chacune</button>` : ''}
+    <div class="btiles">${P().bandages.map(b => {
+      const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0, learn = !known && sk >= b.lvl;
+      return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bare('p_firstaid', known ? '#ff7a6a' : 'var(--muted)', 40)}<b>${esc(b.name)}</b><span class="small">+${Math.round(b.heal * 100)} % des PV</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${bare(mat.icon, mat.color, 16)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;
+    }).join('')}</div><p class="small muted center">Ils rendent des PV sur l'écran d'un donjon, entre deux boss.</p>`);
+  wireBack(); wireHead('firstaid', c);
   $('[data-rev]')?.addEventListener('click', () => UI.review());
   $('[data-aidgo]')?.addEventListener('click', () => { const m = aidMission(c); UI.review(m?.id === 'theme' ? m.u : null); });
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
@@ -295,7 +307,7 @@ function fishingView(c) {
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
     <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
     <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny</div></div></button>`);
-  wireBack();
+  wireBack(); wireHead('fishing', c);
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
   $('[data-buybait]').onclick = () => { if (!learnCost(c, BAIT_COST)) return; c.bag.bait = (c.bag.bait || 0) + 1; saveLocal(); sfx('coin'); popAt($('[data-buybait]'), `${bare('f_lure', '#ffd24a', 16)} +1 appât · ${c.bag.bait} en tout`, 'coin'); keepY(() => fishingView(c)); };
@@ -612,15 +624,15 @@ const dot = (sk, d) => `<i class="cdot" style="background:${FCOL[fishCol(sk, d)]
 const slateHTML = (c, x) => `<button class="card slate" data-dsh="${x.d.id}" style="--sc:${x.col}"><span class="ico">${bare(x.d.icon, '#ffb03a', 34)}</span><span class="grow"><b>${esc(x.d.name)}</b> ${starHTML(stars(c, x.d))}<span class="small muted">${esc(x.why)}</span></span><span class="stag">${esc(x.tag)}</span></button>`;
 let KV = { tab: 'home', carnet: null };
 function cookingView(c) {
-  const ck = profOf(c).cooking, sk = ck.sk, x = P().profs.cooking, nx = tierNext(sk), late = carnetRewards(c);
+  const late = carnetRewards(c);
   if (late.length) { saveLocal(); setTimeout(() => modal(`<h2>Carnets de recettes</h2>${late.join('')}`, [{ t: 'Merci, chef !' }]), 200); }
   if (KV.carnet) return carnetView(c, KV.carnet);
   const inn = innOrders(c), left = inn.list.filter(o => !o.done).length;
-  page(c, `${backBtn}<div class="panel cookhead"><div class="row" style="gap:10px">${ico(x.icon, x.color, 40)}<div class="grow"><b class="ctitle">${x.name}</b> <span class="small muted">${tierOf(sk)} · ${sk} / ${nx ? nx[0] : P().cap}</span>${bar(sk, nx ? nx[0] : P().cap, x.color)}</div><button class="btn ghost small" data-chelp aria-label="Comment ça marche">?</button></div></div>
+  page(c, `${backBtn}${headHTML('cooking', c)}
     <div class="seg" role="tablist" style="--fc:#8f4a14"><button class="${KV.tab === 'home' ? 'on' : ''}" data-ktab="home">Mes fourneaux</button><button class="${KV.tab === 'inn' ? 'on' : ''}" data-ktab="inn">L'auberge${left ? ` · ${left}` : ''}</button></div>
     ${KV.tab === 'inn' ? innHTML(c) || '<div class="panel"><p class="muted">Apprends une première recette : l\'auberge te confiera alors des commandes.</p></div>' : homeHTML(c)}`);
   wireBack();
-  $('[data-chelp]').onclick = () => modal(`<h2>${x.name}</h2><ul class="how small">${x.how.map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML('cooking', c)}${masterHTML('cooking', c)}`, [{ t: 'Compris' }]);
+  wireHead('cooking', c);
   $$('[data-ktab]').forEach(b => b.onclick = () => { KV.tab = b.dataset.ktab; cookingView(c); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
   $$('[data-carnet]').forEach(b => b.onclick = () => { KV.carnet = b.dataset.carnet; cookingView(c); });

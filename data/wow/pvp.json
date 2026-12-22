@@ -2978,27 +2978,210 @@
   {
    "item": "pvp_tabard",
    "rank": 1,
-   "price": 2000
+   "price": 2000,
+   "set": "off"
   },
   {
    "item": "pvp_cloak",
    "rank": 2,
-   "price": 4000
+   "price": 4000,
+   "set": "off"
   },
   {
    "item": "pvp_insignia",
    "rank": 3,
-   "price": 6000
+   "price": 6000,
+   "set": "off"
   },
   {
    "item": "pvp_bracers",
    "rank": 4,
-   "price": 8000
+   "price": 8000,
+   "set": "off"
   },
   {
    "item": "pvp_boots",
    "rank": 5,
-   "price": 10000
+   "price": 10000,
+   "set": "off"
+  },
+  {
+   "item": "pvp_tank_cloak",
+   "rank": 2,
+   "price": 4000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_cloak",
+   "rank": 2,
+   "price": 4000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_cloak",
+   "rank": 2,
+   "price": 4000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_neck",
+   "rank": 3,
+   "price": 6000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_neck",
+   "rank": 3,
+   "price": 6000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_neck",
+   "rank": 3,
+   "price": 6000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_bracers",
+   "rank": 4,
+   "price": 8000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_bracers",
+   "rank": 4,
+   "price": 8000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_bracers",
+   "rank": 4,
+   "price": 8000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_boots",
+   "rank": 5,
+   "price": 10000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_boots",
+   "rank": 5,
+   "price": 10000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_boots",
+   "rank": 5,
+   "price": 10000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_belt",
+   "rank": 6,
+   "price": 13000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_belt",
+   "rank": 6,
+   "price": 13000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_belt",
+   "rank": 6,
+   "price": 13000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_gloves",
+   "rank": 7,
+   "price": 17000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_gloves",
+   "rank": 7,
+   "price": 17000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_gloves",
+   "rank": 7,
+   "price": 17000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_legs",
+   "rank": 8,
+   "price": 22000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_legs",
+   "rank": 8,
+   "price": 22000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_legs",
+   "rank": 8,
+   "price": 22000,
+   "set": "heal"
+  },
+  {
+   "item": "pvp_tank_chest",
+   "rank": 9,
+   "price": 28000,
+   "set": "tank"
+  },
+  {
+   "item": "pvp_dps_chest",
+   "rank": 9,
+   "price": 28000,
+   "set": "dps"
+  },
+  {
+   "item": "pvp_heal_chest",
+   "rank": 9,
+   "price": 28000,
+   "set": "heal"
+  }
+ ],
+ "gearSets": [
+  {
+   "id": "off",
+   "name": {
+    "A": "Officier",
+    "H": "Officier"
+   },
+   "desc": "Pour tous : chaque pièce suit la caractéristique principale de celui qui la porte."
+  },
+  {
+   "id": "tank",
+   "name": {
+    "A": "Rempart",
+    "H": "Roc"
+   },
+   "desc": "Pour les tanks : beaucoup d'Endurance."
+  },
+  {
+   "id": "dps",
+   "name": {
+    "A": "Charge",
+    "H": "Meute"
+   },
+   "desc": "Pour les combattants : la caractéristique principale d'abord."
+  },
+  {
+   "id": "heal",
+   "name": {
+    "A": "Aube",
+    "H": "Esprits"
+   },
+   "desc": "Pour les soigneurs et les soutiens : caractéristique principale et Esprit."
   }
  ]
 }
