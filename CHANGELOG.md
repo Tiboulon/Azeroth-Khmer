@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.88.1 — Le Quartier de détention
+*22 décembre 2026*
+
+- Le donjon d'A2-03 s'appelle désormais « Profondeurs de Rochenoire : le Quartier de détention » : la Prison, c'est déjà le donjon de Hurlevent, en A1.
+
 ## 0.88.0 — A2-03 « Comme à la maison » : un toit dans la Gorge des Vents brûlants
 *22 décembre 2026*
 

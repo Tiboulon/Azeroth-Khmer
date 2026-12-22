@@ -1836,10 +1836,10 @@
   ]
  },
  "brd1": {
-  "name": "Profondeurs de Rochenoire : la Prison",
+  "name": "Profondeurs de Rochenoire : le Quartier de détention",
   "where": "Mont Rochenoire",
   "faction": null,
-  "story": "Sous le Mont Rochenoire, les nains Sombrefer ont creusé une ville entière, et sa première porte donne sur la prison. Trois mètres carrés, pas de fenêtre, voisins bruyants : le pire logement d'Azeroth. Pour en ressortir, il faudra tout savoir de l'unité « Comme à la maison ».",
+  "story": "Sous le Mont Rochenoire, les nains Sombrefer ont creusé une ville entière, et sa première porte donne sur le Quartier de détention. Trois mètres carrés, pas de fenêtre, voisins bruyants : le pire logement d'Azeroth. Pour en ressortir, il faudra tout savoir de l'unité « Comme à la maison ».",
   "km": {
    "story": "នៅក្រោមភ្នំ Rochenoire ពួក Sombrefer ជីកទីក្រុងធំមួយ ហើយទ្វារទីមួយចូលទៅគុក។ បន្ទប់ចង្អៀត គ្មានបង្អួច អ្នកជិតខាងអ៊ូអរ៖ ផ្ទះអាក្រក់ជាងគេក្នុង Azeroth។ ដើម្បីចេញមកវិញ អ្នកត្រូវចេះមេរៀន «ដូចនៅផ្ទះ» ទាំងអស់។"
   },
@@ -1848,7 +1848,7 @@
     "id": "roccor",
     "name": "Seigneur Roccor",
     "skill": "Lexique",
-    "story": "Un géant de roche brûlante fait sa ronde dans l'anneau de la prison. Plus tu traînes, plus la pierre chauffe sous tes pieds.",
+    "story": "Un géant de roche brûlante fait sa ronde dans l'anneau des cellules. Plus tu traînes, plus la pierre chauffe sous tes pieds.",
     "pool": [
      "q1",
      "q2"
