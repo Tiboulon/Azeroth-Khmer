@@ -1,0 +1,1905 @@
+{
+ "id": "a2-04",
+ "code": "A2-04",
+ "title": "Tous pareils, tous différents",
+ "levels": [
+  44,
+  46
+ ],
+ "zone": {
+  "A": "Gorge des Vents brûlants",
+  "H": "Gorge des Vents brûlants"
+ },
+ "intro": {
+  "A": "La Confrérie du Thorium prépare son grand coup : s'infiltrer dans la Cité impériale des Sombrefer. Encore faut-il reconnaître les gardes, choisir la bonne équipe et se faire confiance. Tous nains, tous couverts de suie… et pourtant, aucun ne se ressemble. Au bout des rues de lave, l'Empereur Dagran Thaurissan attend sur son trône.",
+  "H": "La Confrérie du Thorium prépare son grand coup : s'infiltrer dans la Cité impériale des Sombrefer. Encore faut-il reconnaître les gardes, choisir la bonne équipe et se faire confiance. Tous nains, tous couverts de suie… et pourtant, aucun ne se ressemble. Au bout des rues de lave, l'Empereur Dagran Thaurissan attend sur son trône."
+ },
+ "km": {
+  "title": "ដូចគ្នា ខុសគ្នា",
+  "intro": {
+   "A": "Confrérie du Thorium ចង់ចូលទីក្រុងរបស់ពួក Sombrefer ដោយលាក់ខ្លួន។ ត្រូវស្គាល់អ្នកយាម រើសក្រុមល្អ ហើយទុកចិត្តគ្នា។ ទាំងអស់គ្នាជា nain ប៉ុន្តែម្នាក់ៗខុសគ្នា។ នៅចុងផ្លូវ អធិរាជ Dagran Thaurissan កំពុងរង់ចាំ។",
+   "H": "Confrérie du Thorium ចង់ចូលទីក្រុងរបស់ពួក Sombrefer ដោយលាក់ខ្លួន។ ត្រូវស្គាល់អ្នកយាម រើសក្រុមល្អ ហើយទុកចិត្តគ្នា។ ទាំងអស់គ្នាជា nain ប៉ុន្តែម្នាក់ៗខុសគ្នា។ នៅចុងផ្លូវ អធិរាជ Dagran Thaurissan កំពុងរង់ចាំ។"
+  }
+ },
+ "lexicon": [
+  [
+   "រូបរាង",
+   "l'apparence, l'allure"
+  ],
+  [
+   "មុខ",
+   "le visage"
+  ],
+  [
+   "ពុកមាត់",
+   "la moustache"
+  ],
+  [
+   "ពុកចង្កា",
+   "la barbe"
+  ],
+  [
+   "សក់រួញ",
+   "les cheveux bouclés"
+  ],
+  [
+   "ទំពែក",
+   "chauve"
+  ],
+  [
+   "ញញឹម",
+   "sourire"
+  ],
+  [
+   "ស្រដៀង",
+   "ressembler à, semblable"
+  ],
+  [
+   "ខុសគ្នា",
+   "différent(s)"
+  ],
+  [
+   "កូនភ្លោះ",
+   "des jumeaux"
+  ],
+  [
+   "សរសើរ",
+   "complimenter"
+  ],
+  [
+   "ទាំងអស់គ្នា",
+   "tous ensemble, tout le monde"
+  ],
+  [
+   "ម្នាក់ៗ",
+   "chacun"
+  ],
+  [
+   "ចរិត",
+   "le caractère"
+  ],
+  [
+   "ស្មោះត្រង់",
+   "honnête"
+  ],
+  [
+   "កំប្លែង",
+   "drôle"
+  ],
+  [
+   "ខ្មាសអៀន",
+   "timide"
+  ],
+  [
+   "រឹងរូស",
+   "têtu"
+  ],
+  [
+   "ក្រអឺតក្រទម",
+   "prétentieux"
+  ],
+  [
+   "ស្លូតបូត",
+   "doux, gentil"
+  ],
+  [
+   "ក្លាហាន",
+   "courageux"
+  ],
+  [
+   "គិតថា",
+   "penser que"
+  ],
+  [
+   "យល់ថា",
+   "trouver que (avis)"
+  ],
+  [
+   "មតិ",
+   "l'avis, l'opinion"
+  ],
+  [
+   "ទោះបី",
+   "même si"
+  ],
+  [
+   "ល្មម",
+   "juste bien, ni trop ni trop peu"
+  ],
+  [
+   "គុណសម្បត្តិ",
+   "une qualité"
+  ],
+  [
+   "គុណវិបត្តិ",
+   "un défaut"
+  ],
+  [
+   "អត់ធ្មត់",
+   "patient"
+  ],
+  [
+   "ទុកចិត្ត",
+   "faire confiance"
+  ],
+  [
+   "កុហក",
+   "mentir"
+  ],
+  [
+   "ច្រណែន",
+   "jaloux, envier"
+  ],
+  [
+   "គោរព",
+   "respecter"
+  ],
+  [
+   "ចុះសម្រុងគ្នា",
+   "bien s'entendre"
+  ],
+  [
+   "សុំទោសគ្នា",
+   "se pardonner, se réconcilier"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Contremaître Maltorius",
+   "H": "Golem de guerre détraqué"
+  },
+  "story": {
+   "A": "Maltorius fait travailler ses mineurs jour et nuit, et il ne se trouve que des qualités. Dis-lui ses quatre vérités, avec les mots justes : il ne supporte pas la nuance.",
+   "H": "Un golem de guerre a perdu la raison : pour lui, tout le monde se ressemble, amis comme ennemis. Décris-lui chacun sans te tromper, et il finira par s'éteindre."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "warcry",
+    "name": "Ordre du contremaître",
+    "win": "tu lui coupes la parole : riposte double",
+    "lose": "son prochain assaut frappe deux fois",
+    "km": {
+     "name": "បញ្ជារបស់មេ",
+     "win": "អ្នកនិយាយកាត់គាត់៖ វាយតបពីរដង",
+     "lose": "វាយលុកលើកក្រោយ វាវាយពីរដង"
+    }
+   },
+   "H": {
+    "id": "bomb",
+    "name": "Vapeur brûlante",
+    "win": "tu bouches la soupape : riposte triple (3 crans)",
+    "lose": "l'explosion te touche, 35 PV",
+    "km": {
+     "name": "ចំហាយក្ដៅ",
+     "win": "អ្នកបិទវាទាន់៖ វាយតបបីដង",
+     "lose": "ផ្ទុះត្រូវអ្នក 35 PV"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Maltorius ឲ្យអ្នកជីករ៉ែធ្វើការទាំងយប់ទាំងថ្ងៃ ហើយគិតថាខ្លួនឯងមានតែគុណសម្បត្តិ។ ប្រាប់គាត់ពីចរិតពិតរបស់គាត់ ហើយវាយឈ្នះគាត់។",
+    "H": "Golem មួយខូចខួរក្បាល៖ សម្រាប់វា មនុស្សទាំងអស់ដូចគ្នា។ និយាយពីម្នាក់ៗឲ្យត្រូវ ហើយវានឹងរលត់។"
+   }
+  }
+ },
+ "dungeon": "brd2",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Avis de recherche",
+   "giver": {
+    "A": "Evonice, contremaîtresse sombrefer",
+    "H": "Evonice, contremaîtresse sombrefer"
+   },
+   "story": "La Confrérie du Thorium veut entrer en secret dans la Cité impériale. Evonice a affiché le portrait des gardes de l'Empereur : à toi de les reconnaître. Apprends à décrire un visage et une allure.",
+   "km": {
+    "title": "រកមនុស្សម្នាក់",
+    "story": "Confrérie du Thorium ចង់ចូលទីក្រុងរបស់អធិរាជដោយលាក់ខ្លួន។ Evonice បិទរូបគំនូរអ្នកយាម។ អ្នកត្រូវស្គាល់ពួកគេ។ រៀននិយាយពីមុខ និងរូបរាង។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Avis placardé à la Halte du Thorium",
+     "title": "រកមនុស្សម្នាក់!",
+     "lines": [
+      "យើងកំពុងរកមនុស្សប្រុសម្នាក់ ឈ្មោះ Plugger។",
+      "គាត់អាយុប្រហែលសែសិបឆ្នាំ ទាប ហើយធាត់បន្តិច។",
+      "គាត់ទំពែក តែមានពុកចង្កាក្រហមវែង។",
+      "គាត់តែងតែញញឹម ហើយមើលទៅចិត្តល្អ ប៉ុន្តែកុំទុកចិត្តគាត់!",
+      "គាត់ចូលចិត្តផឹកស្រាបៀរនៅហាង។",
+      "បើឃើញគាត់ សូមប្រាប់ Evonice ភ្លាម។"
+     ],
+     "km": {
+      "label": "ប្រកាសនៅ Halte du Thorium"
+     }
+    },
+    "qs": [
+     {
+      "q": "Comment reconnaître cet homme ?",
+      "opts": [
+       "il n'a plus de cheveux, mais une barbe rousse",
+       "il est grand et très mince",
+       "il porte une moustache et des lunettes"
+      ],
+      "km": {
+       "q": "ស្គាល់គាត់បានដោយរបៀបណា?",
+       "opts": [
+        "គ្មានសក់ តែរោមក្រោមមាត់ពណ៌ក្រហម",
+        "ខ្ពស់ ហើយស្គមណាស់",
+        "មានពុកមាត់ និងវ៉ែនតា"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi peut-il tromper les gens ?",
+      "opts": [
+       "il paraît gentil",
+       "il parle beaucoup de langues",
+       "il change souvent de vêtements"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់អាចបោកគេបាន?",
+       "opts": [
+        "រូបរាងគាត់ដូចមនុស្សល្អ",
+        "គាត់ចេះភាសាច្រើន",
+        "គាត់ប្ដូរខោអាវញឹកញាប់"
+       ]
+      }
+     },
+     {
+      "q": "Où a-t-on des chances de le trouver ?",
+      "opts": [
+       "là où l'on sert à boire",
+       "dans une école",
+       "au bord du fleuve"
+      ],
+      "km": {
+       "q": "អាចរកគាត់ឃើញនៅឯណា?",
+       "opts": [
+        "កន្លែងដែលគេផឹក",
+        "នៅសាលារៀន",
+        "នៅមាត់ទន្លេ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រូបរាង",
+       "l'apparence, l'allure"
+      ],
+      [
+       "មុខ",
+       "le visage"
+      ],
+      [
+       "ពុកមាត់",
+       "la moustache"
+      ],
+      [
+       "ពុកចង្កា",
+       "la barbe"
+      ],
+      [
+       "សក់រួញ",
+       "les cheveux bouclés"
+      ],
+      [
+       "ទំពែក",
+       "chauve"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il a l'air fatigué. »",
+     "opts": [
+      "គាត់មើលទៅអស់កម្លាំង",
+      "គាត់មើលទូរទស្សន៍",
+      "គាត់ដេកលក់ហើយ"
+     ],
+     "a": "គាត់មើលទៅអស់កម្លាំង",
+     "km": {
+      "q": "ភ្នែកគាត់ក្រហម ហើយគាត់ដើរយឺត។ និយាយពីគាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងប្រុសខ្ញុំខ្ពស់ ទំពែក ហើយមានពុកចង្កាវែង",
+     "q": "Quel homme est son frère ?",
+     "opts": [
+      "un grand sans cheveux, avec une longue barbe",
+      "un petit avec une moustache noire",
+      "un grand aux longs cheveux"
+     ],
+     "a": "un grand sans cheveux, avec une longue barbe",
+     "km": {
+      "q": "បងប្រុសគាត់ជាមនុស្សបែបណា?",
+      "opts": [
+       "ខ្ពស់ គ្មានសក់ តែមានពុកចង្កា",
+       "ទាប មានពុកមាត់ខ្មៅ",
+       "ខ្ពស់ មានសក់វែង"
+      ],
+      "a": "ខ្ពស់ គ្មានសក់ តែមានពុកចង្កា"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "អ្នកយាមនោះមានរូបរាងយ៉ាងម៉េច?",
+     "fr": "Il ressemble à quoi, ce garde ?",
+     "opts": [
+      "ទាប ធាត់ ហើយមានពុកមាត់",
+      "គាត់យាមនៅមុខទ្វារ",
+      "គាត់មកពីព្រឹកមិញ"
+     ],
+     "a": "ទាប ធាត់ ហើយមានពុកមាត់"
+    },
+    {
+     "t": "g",
+     "q": "គាត់គ្មានសក់ទេ គាត់___",
+     "fr": "Il n'a pas de cheveux, il est chauve.",
+     "opts": [
+      "ទំពែក",
+      "សក់រួញ",
+      "ខ្ពស់"
+     ],
+     "a": "ទំពែក"
+    },
+    {
+     "t": "o",
+     "fr": "La femme aux cheveux bouclés est ma tante.",
+     "words": [
+      "ស្រីដែលមាន",
+      "សក់រួញ",
+      "ជា",
+      "មីងខ្ញុំ"
+     ],
+     "km": {
+      "fr": "មានស្រីពីរនាក់៖ ម្នាក់សក់ត្រង់ ម្នាក់សក់មិនត្រង់។ មីងអ្នកជាអ្នកទីពីរ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Sur le visage",
+      "Tout le corps"
+     ],
+     "items": [
+      [
+       "ពុកមាត់",
+       0
+      ],
+      [
+       "ពុកចង្កា",
+       0
+      ],
+      [
+       "ភ្នែក",
+       0
+      ],
+      [
+       "ច្រមុះ",
+       0
+      ],
+      [
+       "ខ្ពស់",
+       1
+      ],
+      [
+       "ធាត់",
+       1
+      ],
+      [
+       "ស្គម",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅលើមុខ",
+       "ខ្លួនទាំងមូល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon grand-père a une barbe blanche. »",
+     "toks": [
+      "តាខ្ញុំ",
+      "មាន",
+      "ពុកមាត់",
+      "ពណ៌ស"
+     ],
+     "bad": 2,
+     "fix": "តាខ្ញុំមានពុកចង្កាពណ៌ស",
+     "km": {
+      "ctx": "រោមពណ៌សនៅក្រោមមាត់តា វែងដល់ក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le visage » en khmer.",
+     "a": [
+      "មុខ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ភ្នែក ច្រមុះ និងមាត់ នៅលើវា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់មានពុកមាត់ ហើយមើលទៅចាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Tu as l'air content aujourd'hui ! »",
+     "opts": [
+      "ថ្ងៃនេះបងមើលទៅសប្បាយចិត្ត!",
+      "ថ្ងៃនេះបងមើលកុនសប្បាយ!",
+      "ថ្ងៃនេះបងមានពុកមាត់!"
+     ],
+     "a": "ថ្ងៃនេះបងមើលទៅសប្បាយចិត្ត!",
+     "km": {
+      "q": "មិត្តអ្នកច្រៀង ហើយរាំ។ អ្នកនិយាយទៅគាត់ថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចោរនោះទាប ពាក់មួកខ្មៅ ហើយមានពុកមាត់",
+     "q": "Quel détail aide à reconnaître le voleur ?",
+     "opts": [
+      "sa moustache et son chapeau",
+      "ses cheveux bouclés et roux",
+      "sa très grande taille"
+     ],
+     "a": "sa moustache et son chapeau",
+     "km": {
+      "q": "ស្គាល់ចោរបានដោយសារអ្វី?",
+      "opts": [
+       "មួក និងរោមលើមាត់",
+       "សក់រួញ",
+       "ខ្លួនខ្ពស់ណាស់"
+      ],
+      "a": "មួក និងរោមលើមាត់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ម្ដាយខ្ញុំសក់ត្រង់ តែខ្ញុំ___",
+     "fr": "Ma mère a les cheveux raides, mais moi, je les ai bouclés.",
+     "opts": [
+      "សក់រួញ",
+      "ទំពែក",
+      "ពុកចង្កា"
+     ],
+     "a": "សក់រួញ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "បងស្គាល់គាត់ទេ? មុខគាត់មូល",
+     "fr": "Tu le connais ? Il a le visage rond.",
+     "opts": [
+      "ស្គាល់ គាត់ទំពែក ហើយពាក់វ៉ែនតា",
+      "អត់ទេ មុខផ្ទះខ្ញុំមានដើមឈើ",
+      "ស្គាល់ គាត់នៅខាងមុខធនាគារ"
+     ],
+     "a": "ស្គាល់ គាត់ទំពែក ហើយពាក់វ៉ែនតា"
+    },
+    {
+     "t": "o",
+     "fr": "Il n'a pas de barbe, mais il a une moustache.",
+     "words": [
+      "គាត់គ្មាន",
+      "ពុកចង្កាទេ",
+      "តែមាន",
+      "ពុកមាត់"
+     ],
+     "km": {
+      "fr": "មើលមុខគាត់៖ ក្រោមមាត់គ្មានអ្វី លើមាត់មានរោម។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la barbe » en khmer.",
+     "a": [
+      "ពុកចង្កា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ រោមនៅក្រោមមាត់មនុស្សប្រុស។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je n'aime pas son allure. »",
+     "opts": [
+      "ខ្ញុំមិនចូលចិត្តរូបរាងរបស់គាត់ទេ",
+      "ខ្ញុំមិនស្គាល់ឈ្មោះរបស់គាត់ទេ",
+      "ខ្ញុំមិនចង់ថតរូបគាត់ទេ"
+     ],
+     "a": "ខ្ញុំមិនចូលចិត្តរូបរាងរបស់គាត់ទេ",
+     "km": {
+      "q": "អ្នកឃើញខោអាវ និងមុខរបស់គាត់ ហើយអ្នកមិនចូលចិត្ត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់អាយុហាសិបឆ្នាំហើយ តែមើលទៅដូចសាមសិប",
+     "q": "Que dit-on de cet homme ?",
+     "opts": [
+      "il fait plus jeune que son âge",
+      "il fait plus vieux que son âge",
+      "il vient de fêter ses trente ans"
+     ],
+     "a": "il fait plus jeune que son âge",
+     "km": {
+      "q": "គេនិយាយអីពីគាត់?",
+      "opts": [
+       "រូបរាងគាត់ក្មេងជាងអាយុ",
+       "រូបរាងគាត់ចាស់ជាងអាយុ",
+       "គាត់ទើបតែអាយុសាមសិប"
+      ],
+      "a": "រូបរាងគាត់ក្មេងជាងអាយុ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "On se ressemble !",
+   "giver": {
+    "A": "Hansel, guetteur de la Halte",
+    "H": "Hansel, guetteur de la Halte"
+   },
+   "story": "Deux frères sombrefer gardent la porte de la Cité. L'un est ami de la Confrérie, l'autre non, et ils ont le même visage ! Apprends à parler des ressemblances et des différences, et à faire un compliment qui ouvre les portes.",
+   "km": {
+    "title": "យើងស្រដៀងគ្នា!",
+    "story": "បងប្អូនពីរនាក់យាមទ្វារទីក្រុង។ ម្នាក់ជាមិត្តយើង ម្នាក់ទៀតមិនមែនទេ ហើយមុខពួកគេដូចគ្នា! រៀននិយាយពីអ្វីដែលដូច និងខុសគ្នា ហើយសរសើរគេ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ញញឹម",
+       "sourire"
+      ],
+      [
+       "ស្រដៀង",
+       "ressembler à, semblable"
+      ],
+      [
+       "ខុសគ្នា",
+       "différent(s)"
+      ],
+      [
+       "កូនភ្លោះ",
+       "des jumeaux"
+      ],
+      [
+       "សរសើរ",
+       "complimenter"
+      ],
+      [
+       "ម្នាក់ៗ",
+       "chacun"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Tu ressembles à ton père. »",
+     "opts": [
+      "បងស្រដៀងឪពុកបង",
+      "បងស្រឡាញ់ឪពុកបង",
+      "បងខ្ពស់ជាងឪពុកបង"
+     ],
+     "a": "បងស្រដៀងឪពុកបង",
+     "km": {
+      "q": "ភ្នែក ច្រមុះ មាត់របស់មិត្តអ្នក ដូចឪពុកគាត់។ អ្នកប្រាប់គាត់ថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពួកគេជាកូនភ្លោះ តែចរិតខុសគ្នាណាស់",
+     "q": "Que sait-on de ces deux personnes ?",
+     "opts": [
+      "elles sont nées ensemble, mais n'ont pas la même personnalité",
+      "elles ne sont pas de la même famille",
+      "elles s'habillent toujours pareil"
+     ],
+     "a": "elles sont nées ensemble, mais n'ont pas la même personnalité",
+     "km": {
+      "q": "ពួកគេយ៉ាងម៉េច?",
+      "opts": [
+       "កើតថ្ងៃតែមួយ តែមនុស្សពីរបែប",
+       "មិនមែនគ្រួសារតែមួយ",
+       "ស្លៀកពាក់ដូចគ្នាជានិច្ច"
+      ],
+      "a": "កើតថ្ងៃតែមួយ តែមនុស្សពីរបែប"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "បងស្អាតណាស់ថ្ងៃនេះ!",
+     "fr": "Tu es très chic aujourd'hui !",
+     "opts": [
+      "អរគុណដែលបានសរសើរ!",
+      "មិនអីទេ គង់តែស្អាតទេ",
+      "ខ្ញុំស្រដៀងប្អូនខ្ញុំ"
+     ],
+     "a": "អរគុណដែលបានសរសើរ!"
+    },
+    {
+     "t": "g",
+     "q": "គាត់ចិត្តល្អ ហើយតែងតែ___ដាក់គ្រប់គ្នា",
+     "fr": "Il est gentil et il sourit toujours à tout le monde.",
+     "opts": [
+      "ញញឹម",
+      "ឈ្លោះគ្នា",
+      "ខុសគ្នា"
+     ],
+     "a": "ញញឹម"
+    },
+    {
+     "t": "o",
+     "fr": "Chacun a sa propre couleur préférée.",
+     "words": [
+      "ម្នាក់ៗ",
+      "មានពណ៌",
+      "ដែលខ្លួន",
+      "ចូលចិត្ត"
+     ],
+     "km": {
+      "fr": "បងចូលចិត្តពណ៌ខៀវ ប្អូនចូលចិត្តពណ៌ក្រហម តាចូលចិត្តពណ៌ស។ និយាយពីគ្រប់គ្នា។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Pareil",
+      "Pas pareil"
+     ],
+     "items": [
+      [
+       "ស្រដៀង",
+       0
+      ],
+      [
+       "ដូចគ្នា",
+       0
+      ],
+      [
+       "កូនភ្លោះ",
+       0
+      ],
+      [
+       "ដូច",
+       0
+      ],
+      [
+       "ខុសគ្នា",
+       1
+      ],
+      [
+       "ផ្សេង",
+       1
+      ],
+      [
+       "ផ្លាស់ប្ដូរ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ដូច",
+       "មិនដូច"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nos goûts sont différents. »",
+     "toks": [
+      "យើងចូលចិត្ត",
+      "ម្ហូប",
+      "ស្រដៀងគ្នា"
+     ],
+     "bad": 2,
+     "fix": "យើងចូលចិត្តម្ហូបខុសគ្នា",
+     "km": {
+      "ctx": "ខ្ញុំចូលចិត្តត្រី បងមិនចូលចិត្តត្រីទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « sourire » en khmer.",
+     "a": [
+      "ញញឹម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលសប្បាយចិត្ត មាត់យើង… តែមិនមានសំឡេងទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "បងប្រុស និងប្អូនស្រីស្រដៀងគ្នាណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Tout le monde sourit sur la photo. »",
+     "opts": [
+      "ទាំងអស់គ្នាញញឹមនៅក្នុងរូបថត",
+      "ម្នាក់ញញឹមនៅក្នុងរូបថត",
+      "គ្មានអ្នកណាញញឹមនៅក្នុងរូបថតទេ"
+     ],
+     "a": "ទាំងអស់គ្នាញញឹមនៅក្នុងរូបថត",
+     "km": {
+      "q": "នៅក្នុងរូបថត មនុស្ស ១០ នាក់ ហើយ ១០ នាក់នោះសប្បាយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រូសរសើរកូនខ្ញុំ ព្រោះវាអានបានល្អ",
+     "q": "Pourquoi l'enfant peut-il être fier ?",
+     "opts": [
+      "son professeur a dit du bien de sa lecture",
+      "il a gagné un beau livre",
+      "il a lu tout seul dans le bus"
+     ],
+     "a": "son professeur a dit du bien de sa lecture",
+     "km": {
+      "q": "ហេតុអីក្មេងនោះសប្បាយ?",
+      "opts": [
+       "គ្រូនិយាយល្អពីការអានរបស់វា",
+       "វាបានសៀវភៅថ្មី",
+       "វាអានម្នាក់ឯងក្នុងឡាន"
+      ],
+      "a": "គ្រូនិយាយល្អពីការអានរបស់វា"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កូនភ្លោះនេះមុខដូចគ្នា ខ្ញុំមិនដឹងថាពួកគេ___ត្រង់ណាទេ",
+     "fr": "Ces jumeaux ont le même visage, je ne sais pas en quoi ils sont différents.",
+     "opts": [
+      "ខុសគ្នា",
+      "ញញឹម",
+      "សរសើរ"
+     ],
+     "a": "ខុសគ្នា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "អាវថ្មីរបស់ខ្ញុំយ៉ាងម៉េចដែរ?",
+     "fr": "Elle est comment, ma nouvelle chemise ?",
+     "opts": [
+      "ស្អាត ហើយធ្វើឲ្យបងមើលទៅក្មេង",
+      "វានៅក្នុងទូ ជាន់លើ",
+      "បងស្រដៀងអាវនេះ"
+     ],
+     "a": "ស្អាត ហើយធ្វើឲ្យបងមើលទៅក្មេង"
+    },
+    {
+     "t": "o",
+     "fr": "Ma fille ressemble beaucoup à ma femme.",
+     "words": [
+      "កូនស្រីខ្ញុំ",
+      "ស្រដៀង",
+      "ប្រពន្ធខ្ញុំ",
+      "ណាស់"
+     ],
+     "km": {
+      "fr": "ប្រៀបធៀបមុខកូនស្រីអ្នក និងម្ដាយវា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « complimenter » en khmer.",
+     "a": [
+      "សរសើរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយថា «ល្អណាស់!» «ស្អាតណាស់!» ទៅកាន់គេ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Nous sommes frères, mais très différents. »",
+     "opts": [
+      "យើងជាបងប្អូន តែខុសគ្នាណាស់",
+      "យើងជាបងប្អូន ហើយដូចគ្នាណាស់",
+      "យើងមិនមែនជាបងប្អូនទេ"
+     ],
+     "a": "យើងជាបងប្អូន តែខុសគ្នាណាស់",
+     "km": {
+      "q": "ឪពុកម្ដាយតែមួយ តែម្នាក់ខ្ពស់ស្លូត ម្នាក់ទាបរឹងរូស។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងមានស្នាមញញឹមស្អាតណាស់",
+     "q": "Que fait la personne ?",
+     "opts": [
+      "elle fait un compliment",
+      "elle donne un conseil",
+      "elle présente ses excuses"
+     ],
+     "a": "elle fait un compliment",
+     "km": {
+      "q": "គាត់កំពុងធ្វើអី?",
+      "opts": [
+       "សរសើរគេ",
+       "ឲ្យគំនិតគេ",
+       "សុំទោសគេ"
+      ],
+      "a": "សរសើរគេ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Un sacré caractère",
+   "giver": {
+    "A": "Evonice, contremaîtresse sombrefer",
+    "H": "Evonice, contremaîtresse sombrefer"
+   },
+   "story": "Pour choisir la bonne équipe, Evonice veut savoir à qui elle a affaire : un têtu, un timide, un courageux ? Apprends à parler du caractère des gens, de leurs bons et de leurs mauvais côtés.",
+   "km": {
+    "title": "ចរិតមនុស្ស",
+    "story": "Evonice ចង់រើសក្រុមល្អ។ គាត់ចង់ដឹងថា អ្នកណារឹងរូស អ្នកណាខ្មាសអៀន អ្នកណាក្លាហាន។ រៀននិយាយពីចរិតមនុស្ស។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចរិត",
+       "le caractère"
+      ],
+      [
+       "ស្មោះត្រង់",
+       "honnête"
+      ],
+      [
+       "កំប្លែង",
+       "drôle"
+      ],
+      [
+       "ខ្មាសអៀន",
+       "timide"
+      ],
+      [
+       "រឹងរូស",
+       "têtu"
+      ],
+      [
+       "ក្លាហាន",
+       "courageux"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il est timide, il parle peu. »",
+     "opts": [
+      "គាត់ខ្មាសអៀន គាត់និយាយតិច",
+      "គាត់កំប្លែង គាត់និយាយច្រើន",
+      "គាត់រឹងរូស គាត់មិនស្ដាប់គេ"
+     ],
+     "a": "គាត់ខ្មាសអៀន គាត់និយាយតិច",
+     "km": {
+      "q": "ពេលមានមនុស្សច្រើន គាត់មុខក្រហម ហើយមិនហ៊ាននិយាយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ប្ដីខ្ញុំរឹងរូសណាស់ គាត់មិនដែលស្ដាប់ខ្ញុំទេ",
+     "q": "Que reproche-t-elle à son mari ?",
+     "opts": [
+      "de n'en faire qu'à sa tête",
+      "de mentir souvent",
+      "de travailler trop tard"
+     ],
+     "a": "de n'en faire qu'à sa tête",
+     "km": {
+      "q": "គាត់មិនចូលចិត្តអ្វីនៅប្ដីគាត់?",
+      "opts": [
+       "ធ្វើតាមតែគំនិតខ្លួនឯង",
+       "កុហកញឹកញាប់",
+       "ធ្វើការយប់ពេក"
+      ],
+      "a": "ធ្វើតាមតែគំនិតខ្លួនឯង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "មិត្តរបស់បងចរិតយ៉ាងម៉េច?",
+     "fr": "Il a quel caractère, ton ami ?",
+     "opts": [
+      "កំប្លែង ហើយស្មោះត្រង់",
+      "ខ្ពស់ ហើយសក់ខ្មៅ",
+      "គាត់រស់នៅជិតផ្សារ"
+     ],
+     "a": "កំប្លែង ហើយស្មោះត្រង់"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ គាត់មិនខ្លាចខ្លាធំទេ",
+     "fr": "Il est courageux, il n'a pas peur du tigre.",
+     "opts": [
+      "ក្លាហាន",
+      "ខ្មាសអៀន",
+      "ខ្ជិល"
+     ],
+     "a": "ក្លាហាន"
+    },
+    {
+     "t": "o",
+     "fr": "J'aime les gens honnêtes et drôles.",
+     "words": [
+      "ខ្ញុំចូលចិត្ត",
+      "មនុស្ស",
+      "ស្មោះត្រង់",
+      "ហើយកំប្លែង"
+     ],
+     "km": {
+      "fr": "មនុស្សបែបណាដែលអ្នកចូលចិត្ត? គេមិនកុហក ហើយធ្វើឲ្យអ្នកសើច។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Qualités",
+      "Défauts"
+     ],
+     "items": [
+      [
+       "ស្មោះត្រង់",
+       0
+      ],
+      [
+       "ក្លាហាន",
+       0
+      ],
+      [
+       "ស្លូតបូត",
+       0
+      ],
+      [
+       "ចិត្តល្អ",
+       0
+      ],
+      [
+       "ក្រអឺតក្រទម",
+       1
+      ],
+      [
+       "រឹងរូស",
+       1
+      ],
+      [
+       "ខ្ជិល",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ល្អ",
+       "មិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon chef est prétentieux. »",
+     "toks": [
+      "ប្រធានខ្ញុំ",
+      "ស្លូតបូត",
+      "ណាស់"
+     ],
+     "bad": 1,
+     "fix": "ប្រធានខ្ញុំក្រអឺតក្រទមណាស់",
+     "km": {
+      "ctx": "គាត់គិតថាខ្លួនឯងពូកែជាងគេ ហើយមើលងាយអ្នកផ្សេង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le caractère » en khmer.",
+     "a": [
+      "ចរិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ស្លូត រឹងរូស កំប្លែង… ទាំងអស់នេះជា…របស់មនុស្ស។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "នាងខ្មាសអៀន តែក្លាហានណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle est douce avec les enfants. »",
+     "opts": [
+      "នាងស្លូតបូតជាមួយក្មេងៗ",
+      "នាងក្រអឺតក្រទមជាមួយក្មេងៗ",
+      "នាងខ្លាចក្មេងៗ"
+     ],
+     "a": "នាងស្លូតបូតជាមួយក្មេងៗ",
+     "km": {
+      "q": "នាងនិយាយតិចៗ ហើយមិនដែលខឹងក្មេងទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់កំប្លែងណាស់ ខ្ញុំសើចរាល់ពេលជួបគាត់",
+     "q": "Pourquoi aime-t-on voir cette personne ?",
+     "opts": [
+      "elle fait rire",
+      "elle offre des cadeaux",
+      "elle cuisine bien"
+     ],
+     "a": "elle fait rire",
+     "km": {
+      "q": "ហេតុអីគេចូលចិត្តជួបគាត់?",
+      "opts": [
+       "គាត់ធ្វើឲ្យគេសប្បាយ",
+       "គាត់ឲ្យរបស់គេ",
+       "គាត់ធ្វើម្ហូបឆ្ងាញ់"
+      ],
+      "a": "គាត់ធ្វើឲ្យគេសប្បាយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ គាត់ឲ្យលុយដែលគាត់រើសបានទៅម្ចាស់វិញ",
+     "fr": "Il est honnête : il a rendu l'argent qu'il avait trouvé.",
+     "opts": [
+      "ស្មោះត្រង់",
+      "រឹងរូស",
+      "ខ្មាសអៀន"
+     ],
+     "a": "ស្មោះត្រង់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "ហេតុអីបងមិនចូលចិត្តគាត់?",
+     "fr": "Pourquoi tu ne l'aimes pas ?",
+     "opts": [
+      "ព្រោះគាត់ក្រអឺតក្រទមពេក",
+      "ព្រោះគាត់ក្លាហានណាស់",
+      "ព្រោះគាត់មកពីកំពត"
+     ],
+     "a": "ព្រោះគាត់ក្រអឺតក្រទមពេក"
+    },
+    {
+     "t": "o",
+     "fr": "Quand j'étais petit, j'étais très timide.",
+     "words": [
+      "កាលនៅតូច",
+      "ខ្ញុំ",
+      "ខ្មាសអៀន",
+      "ណាស់"
+     ],
+     "km": {
+      "fr": "ពីមុន អ្នកមិនហ៊ាននិយាយមុខមនុស្សច្រើនទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « têtu » en khmer.",
+     "a": [
+      "រឹងរូស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលមិនព្រមស្ដាប់អ្នកណាទាំងអស់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il faut être courageux pour vivre seul. »",
+     "opts": [
+      "ត្រូវក្លាហាន ដើម្បីរស់នៅម្នាក់ឯង",
+      "ត្រូវមានលុយ ដើម្បីរស់នៅម្នាក់ឯង",
+      "ត្រូវស្លូតបូត ដើម្បីរស់នៅជាមួយគ្នា"
+     ],
+     "a": "ត្រូវក្លាហាន ដើម្បីរស់នៅម្នាក់ឯង",
+     "km": {
+      "q": "នៅម្នាក់ឯងពិបាក។ អ្នកមិនត្រូវខ្លាចទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សត្វឆ្កែខ្ញុំធំ តែស្លូតបូតណាស់",
+     "q": "Que dit-elle de son chien ?",
+     "opts": [
+      "il impressionne, mais il est gentil",
+      "il est petit, mais il mord",
+      "il est vieux et il dort beaucoup"
+     ],
+     "a": "il impressionne, mais il est gentil",
+     "km": {
+      "q": "ឆ្កែគាត់យ៉ាងម៉េច?",
+      "opts": [
+       "ធំ តែមិនខាំទេ",
+       "តូច តែខាំ",
+       "ចាស់ ហើយគេងច្រើន"
+      ],
+      "a": "ធំ តែមិនខាំទេ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "À mon avis…",
+   "giver": {
+    "A": "Hansel, guetteur de la Halte",
+    "H": "Hansel, guetteur de la Halte"
+   },
+   "story": "Qui faut-il envoyer dans la Cité ? Autour de la table, chacun donne son avis, et personne n'est d'accord ! Apprends à dire ce que tu penses, à nuancer, et à voir la qualité cachée derrière un défaut.",
+   "km": {
+    "title": "តាមមតិខ្ញុំ…",
+    "story": "តើត្រូវឲ្យអ្នកណាចូលទីក្រុង? ម្នាក់ៗនិយាយមតិខ្លួន ហើយគ្មានអ្នកណាយល់ស្របទេ! រៀននិយាយថាអ្នកគិតអី ហើយនិយាយឲ្យល្មម។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គិតថា",
+       "penser que"
+      ],
+      [
+       "យល់ថា",
+       "trouver que (avis)"
+      ],
+      [
+       "មតិ",
+       "l'avis, l'opinion"
+      ],
+      [
+       "ទោះបី",
+       "même si"
+      ],
+      [
+       "គុណសម្បត្តិ",
+       "une qualité"
+      ],
+      [
+       "គុណវិបត្តិ",
+       "un défaut"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je pense qu'il est honnête. »",
+     "opts": [
+      "ខ្ញុំគិតថាគាត់ស្មោះត្រង់",
+      "ខ្ញុំដឹងឈ្មោះគាត់",
+      "ខ្ញុំសួរថាគាត់នៅឯណា"
+     ],
+     "a": "ខ្ញុំគិតថាគាត់ស្មោះត្រង់",
+     "km": {
+      "q": "អ្នកមិនប្រាកដទេ ប៉ុន្តែតាមអ្នក គាត់មិនដែលកុហក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទោះបីគាត់រឹងរូស ខ្ញុំក៏ចូលចិត្តគាត់ដែរ",
+     "q": "Que ressent la personne ?",
+     "opts": [
+      "elle l'aime malgré son défaut",
+      "elle ne le supporte plus",
+      "elle ne le connaît pas encore"
+     ],
+     "a": "elle l'aime malgré son défaut",
+     "km": {
+      "q": "គាត់មានអារម្មណ៍យ៉ាងម៉េច?",
+      "opts": [
+       "ចូលចិត្ត ទោះមានចំណុចមិនល្អ",
+       "ទ្រាំលែងបានហើយ",
+       "មិនទាន់ស្គាល់ទេ"
+      ],
+      "a": "ចូលចិត្ត ទោះមានចំណុចមិនល្អ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "បងយល់ថាគាត់យ៉ាងម៉េច?",
+     "fr": "Tu le trouves comment ?",
+     "opts": [
+      "ខ្ញុំយល់ថាគាត់កំប្លែងល្មម",
+      "ខ្ញុំយល់ហើយ អរគុណ",
+      "ខ្ញុំរស់នៅជាមួយគាត់"
+     ],
+     "a": "ខ្ញុំយល់ថាគាត់កំប្លែងល្មម"
+    },
+    {
+     "t": "g",
+     "q": "___ភ្លៀង យើងក៏ទៅដែរ",
+     "fr": "Même s'il pleut, on y va.",
+     "opts": [
+      "ទោះបី",
+      "ព្រោះ",
+      "គិតថា"
+     ],
+     "a": "ទោះបី"
+    },
+    {
+     "t": "o",
+     "fr": "Même s'il est timide, il est très courageux.",
+     "words": [
+      "ទោះបីគាត់",
+      "ខ្មាសអៀន",
+      "គាត់ក៏",
+      "ក្លាហានណាស់"
+     ],
+     "km": {
+      "fr": "គាត់មិនហ៊ាននិយាយមុខគេ ប៉ុន្តែពេលមានភ្លើងឆេះ គាត់ចូលជួយគេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Donner son avis",
+      "Le jugement"
+     ],
+     "items": [
+      [
+       "គិតថា",
+       0
+      ],
+      [
+       "យល់ថា",
+       0
+      ],
+      [
+       "មតិ",
+       0
+      ],
+      [
+       "យល់ស្រប",
+       0
+      ],
+      [
+       "ល្មម",
+       1
+      ],
+      [
+       "ពេក",
+       1
+      ],
+      [
+       "ណាស់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "និយាយគំនិត",
+       "ប៉ុនណា"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette soupe est juste assez salée. »",
+     "toks": [
+      "សម្លនេះ",
+      "ប្រៃ",
+      "ពេក"
+     ],
+     "bad": 2,
+     "fix": "សម្លនេះប្រៃល្មម",
+     "km": {
+      "ctx": "មិនប្រៃខ្លាំង មិនសាប។ ឆ្ងាញ់!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « un défaut » en khmer.",
+     "a": [
+      "គុណវិបត្តិ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ចំណុចមិនល្អរបស់មនុស្ស៖ ខ្ជិល កុហក… (គុណ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំគិតថាគាត់មានគុណសម្បត្តិច្រើន"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« À mon avis, ce n'est pas son défaut le plus grave. »",
+     "opts": [
+      "តាមមតិខ្ញុំ នេះមិនមែនជាគុណវិបត្តិធំទេ",
+      "តាមមតិខ្ញុំ នេះជាគុណសម្បត្តិធំ",
+      "តាមផ្លូវនេះ មិនឆ្ងាយទេ"
+     ],
+     "a": "តាមមតិខ្ញុំ នេះមិនមែនជាគុណវិបត្តិធំទេ",
+     "km": {
+      "q": "មិត្តអ្នកមកយឺតបន្តិច។ អ្នកគិតថាមិនអីទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនយល់ស្របទេ ខ្ញុំគិតថាវាថ្លៃពេក",
+     "q": "Que pense la personne ?",
+     "opts": [
+      "elle n'est pas du même avis à cause du prix",
+      "elle veut acheter tout de suite",
+      "elle n'a pas compris la question"
+     ],
+     "a": "elle n'est pas du même avis à cause du prix",
+     "km": {
+      "q": "គាត់គិតអី?",
+      "opts": [
+       "មតិផ្សេង ព្រោះតម្លៃមិនល្អ",
+       "ចង់ទិញភ្លាម",
+       "មិនយល់សំណួរ"
+      ],
+      "a": "មតិផ្សេង ព្រោះតម្លៃមិនល្អ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "អាវនេះមិនធំពេក មិនតូចពេក វា___ហើយ",
+     "fr": "Cette chemise n'est ni trop grande ni trop petite, elle est juste bien.",
+     "opts": [
+      "ល្មម",
+      "ចង្អៀត",
+      "ខុសគ្នា"
+     ],
+     "a": "ល្មម"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "គុណសម្បត្តិរបស់បងមានអ្វីខ្លះ?",
+     "fr": "Quelles sont tes qualités ?",
+     "opts": [
+      "ខ្ញុំអត់ធ្មត់ ហើយស្មោះត្រង់",
+      "ខ្ញុំរឹងរូស ហើយខ្ជិល",
+      "ខ្ញុំខ្ពស់មួយម៉ែត្រប៉ែតសិប"
+     ],
+     "a": "ខ្ញុំអត់ធ្មត់ ហើយស្មោះត្រង់"
+    },
+    {
+     "t": "o",
+     "fr": "Je trouve que tu parles bien khmer.",
+     "words": [
+      "ខ្ញុំយល់ថា",
+      "បងនិយាយ",
+      "ភាសាខ្មែរ",
+      "បានល្អ"
+     ],
+     "km": {
+      "fr": "បារាំងម្នាក់និយាយខ្មែរច្បាស់ណាស់។ ប្រាប់មតិអ្នក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « penser que » en khmer.",
+     "a": [
+      "គិតថា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ខ្ញុំ … គាត់នឹងមក (ខ្ញុំមិនប្រាកដទេ)។ (គិត…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Même s'il est riche, il n'est pas prétentieux. »",
+     "opts": [
+      "ទោះបីគាត់មានលុយ គាត់មិនក្រអឺតក្រទមទេ",
+      "ព្រោះគាត់មានលុយ គាត់ក្រអឺតក្រទម",
+      "គាត់គ្មានលុយ តែគាត់ក្រអឺតក្រទម"
+     ],
+     "a": "ទោះបីគាត់មានលុយ គាត់មិនក្រអឺតក្រទមទេ",
+     "km": {
+      "q": "គាត់មានផ្ទះបីឡានពីរ ប៉ុន្តែគាត់និយាយល្អជាមួយគ្រប់គ្នា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទោះបីហត់ ខ្ញុំក៏ធ្វើការតទៅទៀត",
+     "q": "Que décide la personne ?",
+     "opts": [
+      "de continuer malgré la fatigue",
+      "de se reposer un peu",
+      "de changer de travail"
+     ],
+     "a": "de continuer malgré la fatigue",
+     "km": {
+      "q": "គាត់សម្រេចចិត្តយ៉ាងម៉េច?",
+      "opts": [
+       "ធ្វើបន្ត ទោះអស់កម្លាំង",
+       "សម្រាកបន្តិច",
+       "ប្ដូរការងារ"
+      ],
+      "a": "ធ្វើបន្ត ទោះអស់កម្លាំង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "On fait équipe ?",
+   "giver": {
+    "A": "Evonice, contremaîtresse sombrefer",
+    "H": "Evonice, contremaîtresse sombrefer"
+   },
+   "story": "La veille du départ, l'équipe se dispute : l'un a menti, l'autre est jaloux. Sans confiance, personne ne sortira vivant de la Cité. Apprends à parler de confiance, à te réconcilier, et à dire ce qui fait une bonne équipe.",
+   "km": {
+    "title": "យើងជាក្រុមតែមួយ",
+    "story": "មុនថ្ងៃចេញដំណើរ ក្រុមឈ្លោះគ្នា៖ ម្នាក់កុហក ម្នាក់ច្រណែន។ បើមិនទុកចិត្តគ្នា គ្មានអ្នកណាចេញពីទីក្រុងនោះបានទេ។ រៀននិយាយពីការទុកចិត្ត ហើយសុំទោសគ្នា។"
+   },
+   "co": {
+    "title": "L'équipe idéale",
+    "km": {
+     "title": "ក្រុមល្អជាងគេ"
+    },
+    "lines": [
+     {
+      "who": "Sreyneang",
+      "v": "f",
+      "km": "បងគិតថា យើងគួររើសអ្នកណា?"
+     },
+     {
+      "who": "Rithy",
+      "v": "m",
+      "km": "ខ្ញុំគិតថា គួររើសវិបុល។ គាត់ក្លាហានណាស់។"
+     },
+     {
+      "who": "Sreyneang",
+      "v": "f",
+      "km": "ចាស… តែគាត់រឹងរូស គាត់មិនដែលស្ដាប់គេទេ!"
+     },
+     {
+      "who": "Rithy",
+      "v": "m",
+      "km": "ត្រូវហើយ។ ទោះបីគាត់រឹងរូស គាត់ក៏ស្មោះត្រង់ដែរ។"
+     },
+     {
+      "who": "Sreyneang",
+      "v": "f",
+      "km": "ចុះចាន់ណា? នាងខ្មាសអៀន តែអត់ធ្មត់ណាស់។"
+     },
+     {
+      "who": "Rithy",
+      "v": "m",
+      "km": "ល្អ! រើសទាំងពីរនាក់។ ចរិតខុសគ្នា ក្រុមនឹងខ្លាំងជាងមុន។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel est le défaut de Vibol ?",
+      "opts": [
+       "il n'écoute pas les autres",
+       "il a souvent peur",
+       "il ne dit pas la vérité"
+      ],
+      "km": {
+       "q": "គុណវិបត្តិរបស់វិបុលជាអ្វី?",
+       "opts": [
+        "ធ្វើតាមតែចិត្តខ្លួនឯង",
+        "ខ្លាចញឹកញាប់",
+        "មិននិយាយការពិត"
+       ]
+      }
+     },
+     {
+      "q": "Que dit-on de Channa ?",
+      "opts": [
+       "elle parle peu, mais elle sait attendre",
+       "elle est drôle et bavarde",
+       "elle est forte, mais paresseuse"
+      ],
+      "km": {
+       "q": "គេនិយាយអីពីចាន់ណា?",
+       "opts": [
+        "និយាយតិច តែចេះរង់ចាំ",
+        "កំប្លែង ហើយនិយាយច្រើន",
+        "ខ្លាំង តែខ្ជិល"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi prennent-ils les deux ?",
+      "opts": [
+       "des caractères variés rendent l'équipe plus forte",
+       "ils sont frère et sœur",
+       "personne d'autre n'est libre"
+      ],
+      "km": {
+       "q": "ហេតុអីយកទាំងពីរ?",
+       "opts": [
+        "មនុស្សមិនដូចគ្នា ជួយគ្នាបានល្អ",
+        "ពួកគេជាបងប្អូន",
+        "គ្មានអ្នកផ្សេងទំនេរ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "អត់ធ្មត់",
+       "patient"
+      ],
+      [
+       "ទុកចិត្ត",
+       "faire confiance"
+      ],
+      [
+       "កុហក",
+       "mentir"
+      ],
+      [
+       "ច្រណែន",
+       "jaloux, envier"
+      ],
+      [
+       "គោរព",
+       "respecter"
+      ],
+      [
+       "សុំទោសគ្នា",
+       "se pardonner, se réconcilier"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je te fais confiance. »",
+     "opts": [
+      "ខ្ញុំទុកចិត្តបង",
+      "ខ្ញុំច្រណែនបង",
+      "ខ្ញុំខឹងបង"
+     ],
+     "a": "ខ្ញុំទុកចិត្តបង",
+     "km": {
+      "q": "មិត្តអ្នកមិនដែលកុហកទេ។ អ្នកឲ្យកូនសោផ្ទះទៅគាត់ ហើយនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងឈ្លោះគ្នាម្សិលមិញ តែថ្ងៃនេះយើងសុំទោសគ្នាហើយ",
+     "q": "Où en sont ces deux amis ?",
+     "opts": [
+      "ils se sont réconciliés",
+      "ils ne se parlent plus",
+      "ils se sont disputés ce matin"
+     ],
+     "a": "ils se sont réconciliés",
+     "km": {
+      "q": "ឥឡូវមិត្តពីរនាក់នេះយ៉ាងម៉េច?",
+      "opts": [
+       "ល្អនឹងគ្នាវិញហើយ",
+       "លែងនិយាយគ្នា",
+       "ទើបតែឈ្លោះគ្នាព្រឹកនេះ"
+      ],
+      "a": "ល្អនឹងគ្នាវិញហើយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "បងនិងប្អូនបងចុះសម្រុងគ្នាទេ?",
+     "fr": "Tu t'entends bien avec ton petit frère ?",
+     "opts": [
+      "ចុះសម្រុងគ្នា ទោះបីចរិតខុសគ្នា",
+      "យើងមានកូនពីរនាក់",
+      "គាត់ចុះជណ្ដើរហើយ"
+     ],
+     "a": "ចុះសម្រុងគ្នា ទោះបីចរិតខុសគ្នា"
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ខ្ញុំ ខ្ញុំដឹងការពិតហើយ",
+     "fr": "Ne me mens pas, je sais déjà la vérité.",
+     "opts": [
+      "កុហក",
+      "គោរព",
+      "ទុកចិត្ត"
+     ],
+     "a": "កុហក"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut respecter les personnes âgées.",
+     "words": [
+      "យើងត្រូវ",
+      "គោរព",
+      "មនុស្ស",
+      "ចាស់ៗ"
+     ],
+     "km": {
+      "fr": "តា យាយ គ្រូ… យើងត្រូវធ្វើយ៉ាងម៉េចជាមួយពួកគាត់?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Une bonne équipe",
+      "Une équipe qui va mal"
+     ],
+     "items": [
+      [
+       "ទុកចិត្ត",
+       0
+      ],
+      [
+       "គោរព",
+       0
+      ],
+      [
+       "ជួយគ្នា",
+       0
+      ],
+      [
+       "ចុះសម្រុងគ្នា",
+       0
+      ],
+      [
+       "កុហក",
+       1
+      ],
+      [
+       "ច្រណែន",
+       1
+      ],
+      [
+       "ឈ្លោះគ្នា",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ក្រុមល្អ",
+       "ក្រុមមិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Un professeur doit être patient. »",
+     "toks": [
+      "គ្រូ",
+      "ត្រូវ",
+      "ច្រណែន"
+     ],
+     "bad": 2,
+     "fix": "គ្រូត្រូវអត់ធ្មត់",
+     "km": {
+      "ctx": "សិស្សសួរដប់ដង ហើយគ្រូឆ្លើយដប់ដង ដោយមិនខឹង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « mentir » en khmer.",
+     "a": [
+      "កុហក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយអ្វីដែលមិនពិត។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងទុកចិត្តគ្នា ហើយជួយគ្នា"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il est jaloux de mon succès. »",
+     "opts": [
+      "គាត់ច្រណែនជោគជ័យរបស់ខ្ញុំ",
+      "គាត់សរសើរជោគជ័យរបស់ខ្ញុំ",
+      "គាត់ជួយខ្ញុំឲ្យជោគជ័យ"
+     ],
+     "a": "គាត់ច្រណែនជោគជ័យរបស់ខ្ញុំ",
+     "km": {
+      "q": "អ្នកប្រឡងជាប់ ហើយគាត់មិនសប្បាយចិត្តទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំលែងទុកចិត្តគាត់ហើយ គាត់កុហកខ្ញុំពីរដង",
+     "q": "Pourquoi la confiance est-elle perdue ?",
+     "opts": [
+      "il n'a pas dit la vérité à deux reprises",
+      "il est arrivé en retard deux fois",
+      "il a emprunté de l'argent"
+     ],
+     "a": "il n'a pas dit la vérité à deux reprises",
+     "km": {
+      "q": "ហេតុអីលែងទុកចិត្ត?",
+      "opts": [
+       "គាត់មិននិយាយការពិត",
+       "គាត់មកយឺតពីរដង",
+       "គាត់ខ្ចីលុយ"
+      ],
+      "a": "គាត់មិននិយាយការពិត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "នៅក្នុងក្រុម ត្រូវ___មតិអ្នកដទៃ",
+     "fr": "Dans une équipe, il faut respecter l'avis des autres.",
+     "opts": [
+      "គោរព",
+      "ច្រណែន",
+      "កុហក"
+     ],
+     "a": "គោរព"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "ខ្ញុំយឺតមួយម៉ោងហើយ សុំទោស!",
+     "fr": "J'ai une heure de retard, pardon !",
+     "opts": [
+      "មិនអីទេ ខ្ញុំអត់ធ្មត់ណាស់",
+      "អរគុណ ខ្ញុំទុកចិត្តម៉ោងនេះ",
+      "ខ្ញុំច្រណែននាឡិកាបង"
+     ],
+     "a": "មិនអីទេ ខ្ញុំអត់ធ្មត់ណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Nous nous entendons bien, même si nous sommes différents.",
+     "words": [
+      "យើងចុះសម្រុងគ្នា",
+      "ទោះបី",
+      "យើង",
+      "ខុសគ្នា"
+     ],
+     "km": {
+      "fr": "ម្នាក់ចូលចិត្តស្ងាត់ ម្នាក់ចូលចិត្តអ៊ូអរ តែមិនដែលឈ្លោះគ្នាទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « patient » en khmer.",
+     "a": [
+      "អត់ធ្មត់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលអាចរង់ចាំយូរ ដោយមិនខឹង។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« On se pardonne et on recommence. »",
+     "opts": [
+      "យើងសុំទោសគ្នា ហើយចាប់ផ្ដើមម្ដងទៀត",
+      "យើងឈ្លោះគ្នា ហើយចាកចេញ",
+      "យើងកុហកគ្នា ហើយញញឹម"
+     ],
+     "a": "យើងសុំទោសគ្នា ហើយចាប់ផ្ដើមម្ដងទៀត",
+     "km": {
+      "q": "អ្នកទាំងពីរខុស។ អ្នកចង់ធ្វើមិត្តនឹងគ្នាវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្រុមយើងល្អ ព្រោះម្នាក់ៗជួយគ្នា",
+     "q": "Quel est le secret de cette équipe ?",
+     "opts": [
+      "l'entraide entre tous",
+      "un chef très sévère",
+      "beaucoup d'argent"
+     ],
+     "a": "l'entraide entre tous",
+     "km": {
+      "q": "ហេតុអីក្រុមនេះល្អ?",
+      "opts": [
+       "គ្រប់គ្នាធ្វើជាមួយគ្នា",
+       "ប្រធានតឹងណាស់",
+       "មានលុយច្រើន"
+      ],
+      "a": "គ្រប់គ្នាធ្វើជាមួយគ្នា"
+     }
+    }
+   ]
+  }
+ ]
+}

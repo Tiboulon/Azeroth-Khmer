@@ -598,11 +598,11 @@ function carnetRewards(c) {
 }
 // Le plat le plus utile contre le prochain boss, selon sa mécanique
 const VS = [
-  [['nova', 'slowpain', 'sleep', 'sands', 'shuffle', 'hounds', 'fade', 'fireball', 'fog', 'heat'], ['lutjan', 'samlor', 'banhchok', 'papillote'], 'contre le chrono'],
-  [['weakness', 'crush', 'stackpoison', 'chain', 'devour', 'frenzy', 'static', 'zombies', 'shrink', 'ice', 'paralyze', 'root', 'taunt', 'deathword', 'cleaver', 'pack', 'bars'], ['moustachu', 'papillote', 'truite'], 'pour adoucir les erreurs'],
-  [['poison', 'gas', 'surge', 'plague', 'thorns', 'totem', 'stoneskin', 'armor', 'shell'], ['amok', 'crabe', 'truite', 'ouest', 'chili'], 'pour tenir longtemps']
+  [['nova', 'slowpain', 'sleep', 'sands', 'shuffle', 'hounds', 'fade', 'fireball', 'fog', 'heat', 'flames', 'livebomb', 'gaze', 'frog', 'edict', 'decoy'], ['lutjan', 'samlor', 'banhchok', 'papillote'], 'contre le chrono'],
+  [['weakness', 'crush', 'stackpoison', 'chain', 'devour', 'frenzy', 'static', 'zombies', 'shrink', 'ice', 'paralyze', 'root', 'taunt', 'deathword', 'cleaver', 'pack', 'bars', 'bleed', 'exam', 'phases', 'net', 'drunk'], ['moustachu', 'chakhnhei', 'papillote', 'truite'], 'pour adoucir les erreurs'],
+  [['poison', 'gas', 'surge', 'plague', 'thorns', 'totem', 'stoneskin', 'armor', 'shell', 'adds', 'pylons', 'crystal', 'adrenaline', 'bubble'], ['amok', 'crabe', 'truite', 'ouest', 'chili'], 'pour tenir longtemps']
 ];
-const ANYDISH = ['prahok', 'amok', 'truite', 'murloc', 'loklak', 'ouest', 'crabe', 'chili', 'lutjan', 'moustachu', 'papillote', 'samlor', 'banhchok', 'saumon', 'goujons'];
+const ANYDISH = ['prahok', 'amok', 'truite', 'murloc', 'loklak', 'ouest', 'crabe', 'chili', 'lutjan', 'moustachu', 'papillote', 'samlor', 'banhchok', 'chakhnhei', 'saumon', 'goujons'];
 function slate(c) {
   const ck = profOf(c).cooking, used = new Set(), out = [], put = (d, tag, why, col) => { if (d && !used.has(d.id)) { used.add(d.id); out.push({ d, tag, why, col }); return true; } return false; };
   const all = P().dishes.filter(d => !d.bg), can = all.filter(d => known(c, d) && have(c, d) > 0);

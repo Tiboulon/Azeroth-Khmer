@@ -1,0 +1,1921 @@
+{
+ "id": "a2-06",
+ "code": "A2-06",
+ "title": "En cuisine",
+ "levels": [
+  47,
+  49
+ ],
+ "zone": {
+  "A": "Féralas",
+  "H": "Féralas"
+ },
+ "intro": {
+  "A": "Au Bastion de Pennelune, sur la côte de Féralas, l'auberge prépare le plus grand banquet de l'année. Il manque la moitié des ingrédients, le commis gobelin brûle tout ce qu'il touche, et les ogres de Hache-Tripes, attirés par l'odeur, aimeraient bien être invités.",
+  "H": "Au Camp Mojache, sous les arbres géants de Féralas, on prépare le plus grand banquet de l'année. Il manque la moitié des ingrédients, le commis gobelin brûle tout ce qu'il touche, et les ogres de Hache-Tripes, attirés par l'odeur, aimeraient bien être invités."
+ },
+ "km": {
+  "title": "នៅក្នុងផ្ទះបាយ",
+  "intro": {
+   "A": "នៅ Féralas ផ្ទះសំណាក់កំពុងរៀបចំពិធីជប់លៀងធំជាងគេក្នុងឆ្នាំ។ ខ្វះគ្រឿងផ្សំពាក់កណ្ដាល gobelin ធ្វើអ្វីក៏ខ្លោច ហើយពួក ogre នៅ Hache-Tripes ធុំក្លិនឆ្ងាញ់ ចង់មកញ៉ាំដែរ។",
+   "H": "នៅ Féralas ផ្ទះសំណាក់កំពុងរៀបចំពិធីជប់លៀងធំជាងគេក្នុងឆ្នាំ។ ខ្វះគ្រឿងផ្សំពាក់កណ្ដាល gobelin ធ្វើអ្វីក៏ខ្លោច ហើយពួក ogre នៅ Hache-Tripes ធុំក្លិនឆ្ងាញ់ ចង់មកញ៉ាំដែរ។"
+  }
+ },
+ "lexicon": [
+  [
+   "គ្រឿងផ្សំ",
+   "les ingrédients"
+  ],
+  [
+   "រូបមន្ត",
+   "la recette"
+  ],
+  [
+   "ខ្ទឹមស",
+   "l'ail"
+  ],
+  [
+   "ខ្ទឹមបារាំង",
+   "l'oignon"
+  ],
+  [
+   "ប្រេង",
+   "l'huile"
+  ],
+  [
+   "ម្សៅ",
+   "la farine"
+  ],
+  [
+   "ប៊ឺ",
+   "le beurre"
+  ],
+  [
+   "ម្រេច",
+   "le poivre"
+  ],
+  [
+   "ដំបូង",
+   "d'abord"
+  ],
+  [
+   "បន្ទាប់មក",
+   "ensuite"
+  ],
+  [
+   "ចុងក្រោយ",
+   "à la fin, en dernier"
+  ],
+  [
+   "កាត់",
+   "couper"
+  ],
+  [
+   "លាយ",
+   "mélanger"
+  ],
+  [
+   "ចាក់",
+   "verser"
+  ],
+  [
+   "កូរ",
+   "remuer, touiller"
+  ],
+  [
+   "ឆ្នាំង",
+   "la marmite"
+  ],
+  [
+   "ខ្ទះ",
+   "la poêle"
+  ],
+  [
+   "កាំបិត",
+   "le couteau"
+  ],
+  [
+   "ចៀន",
+   "frire"
+  ],
+  [
+   "ស្ងោរ",
+   "faire bouillir"
+  ],
+  [
+   "អាំង",
+   "griller"
+  ],
+  [
+   "ចំហុយ",
+   "cuire à la vapeur"
+  ],
+  [
+   "ឆ្អិន",
+   "cuit"
+  ],
+  [
+   "ខ្លោច",
+   "brûlé"
+  ],
+  [
+   "បួស",
+   "végétarien (repas sans viande)"
+  ],
+  [
+   "ដោយគ្មាន",
+   "sans"
+  ],
+  [
+   "សាប",
+   "fade"
+  ],
+  [
+   "ណែនាំ",
+   "recommander, conseiller"
+  ],
+  [
+   "កុម្ម៉ង់",
+   "commander"
+  ],
+  [
+   "បង្អែម",
+   "le dessert"
+  ],
+  [
+   "ជប់លៀង",
+   "le banquet, faire la fête"
+  ],
+  [
+   "រៀបតុ",
+   "mettre la table"
+  ],
+  [
+   "អបអរសាទរ",
+   "féliciter"
+  ],
+  [
+   "ជល់កែវ",
+   "trinquer"
+  ],
+  [
+   "អំណោយ",
+   "le cadeau"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Seigneur Shalzaru",
+   "H": "Arash-ethis"
+  },
+  "story": {
+   "A": "Le naga Shalzaru a volé les paniers du banquet et les garde dans sa grotte, au bord de l'eau. Récite-lui la recette sans oublier une étape, et reprends tes provisions.",
+   "H": "L'hydre Arash-ethis a senti le banquet, et chacune de ses têtes réclame un plat différent. Prends les commandes sans te tromper… ou deviens le dessert."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "volley",
+    "name": "Tridents en rafale",
+    "win": "tu plonges sous les tridents : riposte double",
+    "lose": "trois projectiles de 8 PV, chacun esquivable",
+    "km": {
+     "name": "លំពែងបី",
+     "win": "អ្នកមុជទឹកគេច៖ វាយតបពីរដង",
+     "lose": "កាំបី ម្ដង 8 PV តែអ្នកអាចគេចបាន"
+    }
+   },
+   "H": {
+    "id": "venom",
+    "name": "Bave acide",
+    "win": "tu lui claques la gueule : riposte double",
+    "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose",
+    "km": {
+     "name": "ទឹកមាត់ពុល",
+     "win": "អ្នកវាយបិទមាត់វា៖ វាយតបពីរដង",
+     "lose": "ពិសធ្វើឲ្យអ្នកខាត 2 PV រាល់វិនាទី រហូតដល់អ្នកឆ្លើយត្រូវ ហើយខុសម្ដង ពិសកើនឡើង"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Shalzaru លួចកន្ត្រកម្ហូប ហើយលាក់ក្នុងរូងភ្នំក្បែរទឹក។ ប្រាប់រូបមន្តវាឲ្យត្រូវគ្រប់ជំហាន ហើយយកម្ហូបមកវិញ។",
+    "H": "សត្វក្បាលច្រើន Arash-ethis ធុំក្លិនម្ហូប ហើយក្បាលនីមួយៗចង់ញ៉ាំម្ហូបផ្សេងគ្នា។ កត់កុម្ម៉ង់ឲ្យត្រូវ… បើមិនដូច្នេះ អ្នកក្លាយជាបង្អែម។"
+   }
+  }
+ },
+ "dungeon": "dmn",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Qu'est-ce qu'il y a dedans ?",
+   "giver": {
+    "A": "Aubergiste Shyria",
+    "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "story": "Ce soir, l'auberge reçoit cinquante convives, et le garde-manger est vide ! Avec Zorbin, le gobelin qui vend de tout, il faut dresser la liste. Apprends à nommer les ingrédients et à demander ce qu'il manque.",
+   "km": {
+    "title": "មានអីនៅក្នុងនោះ?",
+    "story": "យប់នេះ មានភ្ញៀវហាសិបនាក់ តែទូម្ហូបទទេ! ជាមួយ Zorbin ដែលលក់គ្រប់យ៉ាង ត្រូវសរសេរបញ្ជី។ រៀនឈ្មោះគ្រឿងផ្សំ ហើយសួរថាខ្វះអី។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រឿងផ្សំ",
+       "les ingrédients"
+      ],
+      [
+       "រូបមន្ត",
+       "la recette"
+      ],
+      [
+       "ខ្ទឹមស",
+       "l'ail"
+      ],
+      [
+       "ខ្ទឹមបារាំង",
+       "l'oignon"
+      ],
+      [
+       "ប្រេង",
+       "l'huile"
+      ],
+      [
+       "ម្រេច",
+       "le poivre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "Quels sont les ingrédients de cette soupe ?",
+     "opts": [
+      "សម្លនេះមានគ្រឿងផ្សំអ្វីខ្លះ?",
+      "សម្លនេះថ្លៃប៉ុន្មាន?",
+      "សម្លនេះអ្នកណាធ្វើ?"
+     ],
+     "a": "សម្លនេះមានគ្រឿងផ្សំអ្វីខ្លះ?",
+     "km": {
+      "q": "អ្នកញ៉ាំសម្លឆ្ងាញ់ ហើយអ្នកចង់ដឹងថាមានអ្វីនៅក្នុងវា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អស់ខ្ទឹមសហើយ ទៅទិញឲ្យម៉ាក់បន្តិច",
+     "q": "Que doit faire l'enfant ?",
+     "opts": [
+      "aller acheter de l'ail pour sa mère",
+      "éplucher les oignons",
+      "jeter les vieux légumes"
+     ],
+     "a": "aller acheter de l'ail pour sa mère",
+     "km": {
+      "q": "ក្មេងត្រូវធ្វើអី?",
+      "opts": [
+       "ទៅផ្សារ យកគ្រឿងដែលខ្វះ",
+       "បកខ្ទឹមបារាំង",
+       "ចោលបន្លែចាស់"
+      ],
+      "a": "ទៅផ្សារ យកគ្រឿងដែលខ្វះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "បងត្រូវការម្សៅប៉ុន្មានគីឡូ?",
+     "fr": "Il te faut combien de kilos de farine ?",
+     "opts": [
+      "ពីរគីឡូ ហើយប្រេងមួយដប",
+      "ពីរម៉ោងទៀត ខ្ញុំមក",
+      "ពីរនាក់ គឺខ្ញុំនិងប្ដី"
+     ],
+     "a": "ពីរគីឡូ ហើយប្រេងមួយដប"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំយំពេលកាត់___",
+     "fr": "Je pleure quand je coupe des oignons.",
+     "opts": [
+      "ខ្ទឹមបារាំង",
+      "ប៊ឺ",
+      "ម្សៅ"
+     ],
+     "a": "ខ្ទឹមបារាំង"
+    },
+    {
+     "t": "o",
+     "fr": "Il manque du beurre dans cette recette.",
+     "words": [
+      "រូបមន្តនេះ",
+      "ខ្វះ",
+      "ប៊ឺ",
+      "បន្តិច"
+     ],
+     "km": {
+      "fr": "អ្នកធ្វើនំតាមសៀវភៅ តែគ្មានទឹកដោះគោរឹងពណ៌លឿងទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Pour assaisonner",
+      "Pour faire un gâteau"
+     ],
+     "items": [
+      [
+       "អំបិល",
+       0
+      ],
+      [
+       "ម្រេច",
+       0
+      ],
+      [
+       "ខ្ទឹមស",
+       0
+      ],
+      [
+       "ម្ទេស",
+       0
+      ],
+      [
+       "ម្សៅ",
+       1
+      ],
+      [
+       "ប៊ឺ",
+       1
+      ],
+      [
+       "ស្ករ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ដាក់ឲ្យមានរសជាតិ",
+       "ធ្វើនំ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Pour faire du pain, il faut de la farine. »",
+     "toks": [
+      "ធ្វើនំបុ័ង",
+      "ត្រូវការ",
+      "ម្រេច"
+     ],
+     "bad": 2,
+     "fix": "ធ្វើនំបុ័ងត្រូវការម្សៅ",
+     "km": {
+      "ctx": "គ្រឿងពណ៌ស ដូចធូលី លាយជាមួយទឹក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la recette » en khmer.",
+     "a": [
+      "រូបមន្ត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រដាសដែលប្រាប់របៀបធ្វើម្ហូប។ (រូប…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ទិញខ្ទឹមស ម្រេច និងប្រេង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« La recette de ma mère est un secret. »",
+     "opts": [
+      "រូបមន្តរបស់ម្ដាយខ្ញុំជាការសម្ងាត់",
+      "រូបមន្តរបស់ម្ដាយខ្ញុំងាយណាស់",
+      "រូបថតរបស់ម្ដាយខ្ញុំជាការសម្ងាត់"
+     ],
+     "a": "រូបមន្តរបស់ម្ដាយខ្ញុំជាការសម្ងាត់",
+     "km": {
+      "q": "ម៉ាក់ធ្វើម្ហូបឆ្ងាញ់ តែមិនប្រាប់អ្នកណាទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដាក់ម្រេចតិចៗ កូនខ្ញុំមិនញ៉ាំហឹរទេ",
+     "q": "Pourquoi faut-il être prudent avec le poivre ?",
+     "opts": [
+      "un enfant va manger ce plat",
+      "il n'en reste presque plus",
+      "le poivre coûte trop cher"
+     ],
+     "a": "un enfant va manger ce plat",
+     "km": {
+      "q": "ហេតុអីដាក់តិច?",
+      "opts": [
+       "ក្មេងម្នាក់ញ៉ាំដែរ",
+       "ជិតអស់ហើយ",
+       "ថ្លៃពេក"
+      ],
+      "a": "ក្មេងម្នាក់ញ៉ាំដែរ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ទះនេះស្អិត ត្រូវដាក់___បន្តិច",
+     "fr": "Ça colle à la poêle, il faut mettre un peu d'huile.",
+     "opts": [
+      "ប្រេង",
+      "ម្សៅ",
+      "ខ្ទឹមបារាំង"
+     ],
+     "a": "ប្រេង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "នៅខ្វះគ្រឿងផ្សំអីទៀតទេ?",
+     "fr": "Il manque encore des ingrédients ?",
+     "opts": [
+      "ខ្វះតែម្សៅ និងស៊ុត",
+      "ខ្វះពេល ខ្ញុំរវល់",
+      "គ្រប់គ្នាមកហើយ"
+     ],
+     "a": "ខ្វះតែម្សៅ និងស៊ុត"
+    },
+    {
+     "t": "o",
+     "fr": "Avec du beurre, c'est meilleur.",
+     "words": [
+      "បើដាក់",
+      "ប៊ឺ",
+      "វា",
+      "ឆ្ងាញ់ជាង"
+     ],
+     "km": {
+      "fr": "នំបុ័ងទទេមិនសូវឆ្ងាញ់។ ដាក់គ្រឿងពណ៌លឿងមួយបន្តិច!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le poivre » en khmer.",
+     "a": [
+      "ម្រេច"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ នៅកំពតមានល្បីណាស់៖ គ្រាប់តូចខ្មៅ ហឹរបន្តិច។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "Tu as tous les ingrédients ?",
+     "opts": [
+      "បងមានគ្រឿងផ្សំគ្រប់ហើយឬនៅ?",
+      "បងមានភ្ញៀវគ្រប់ហើយឬនៅ?",
+      "បងចូលចិត្តគ្រឿងផ្សំអី?"
+     ],
+     "a": "បងមានគ្រឿងផ្សំគ្រប់ហើយឬនៅ?",
+     "km": {
+      "q": "មុនចាប់ផ្ដើមធ្វើម្ហូប អ្នកសួរមិត្តថាខ្វះអីទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំធ្វើតាមរូបមន្តក្នុងទូរស័ព្ទ តែវាមិនឆ្ងាញ់សោះ",
+     "q": "Comment était le plat ?",
+     "opts": [
+      "raté, malgré la recette suivie",
+      "très réussi dès la première fois",
+      "trop cher à préparer"
+     ],
+     "a": "raté, malgré la recette suivie",
+     "km": {
+      "q": "ម្ហូបយ៉ាងម៉េច?",
+      "opts": [
+       "មិនល្អ ទោះធ្វើតាមទូរសព្ទ",
+       "ល្អណាស់លើកដំបូង",
+       "ថ្លៃពេក"
+      ],
+      "a": "មិនល្អ ទោះធ្វើតាមទូរសព្ទ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Étape par étape",
+   "giver": {
+    "A": "Aubergiste Shyria",
+    "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "story": "La cuisinière dicte, tu exécutes ! Couper, verser, mélanger : si tu te trompes d'ordre, la soupe devient une colle à bois. Apprends à suivre une recette et à l'expliquer dans l'ordre.",
+   "km": {
+    "title": "ម្ដងមួយជំហាន",
+    "story": "អ្នកចម្អិនប្រាប់ អ្នកធ្វើតាម! កាត់ ចាក់ លាយ៖ បើខុសលំដាប់ សម្លនឹងក្លាយជាកាវ។ រៀនធ្វើតាមរូបមន្ត ហើយប្រាប់គេតាមលំដាប់។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Fiche glissée sous la porte de la cuisine",
+     "title": "នំបញ្ចុកទឹកសម្លខ្មែរ",
+     "lines": [
+      "សម្រាប់ ៤ នាក់។",
+      "គ្រឿងផ្សំ៖ ត្រី ១ គីឡូ ស្លឹកគ្រៃ ខ្ទឹមស និងខ្ទិះដូង ២ កែវ។",
+      "ដំបូង ស្ងោរត្រីប្រហែលម្ភៃនាទី រួចយកឆ្អឹងចេញ។",
+      "បន្ទាប់មក លាយត្រីជាមួយស្លឹកគ្រៃ និងខ្ទឹមស។",
+      "ចាក់ខ្ទិះដូងចូល ហើយកូរតិចៗ។ កុំឲ្យពុះខ្លាំង!",
+      "ចុងក្រោយ ដាក់បន្លែស្រស់ពីលើ។",
+      "បើចង់ញ៉ាំដោយគ្មានត្រី ប្រើផ្សិតជំនួសបាន។"
+     ],
+     "km": {
+      "label": "រូបមន្តក្រោមទ្វារផ្ទះបាយ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il enlever après la première cuisson ?",
+      "opts": [
+       "les arêtes du poisson",
+       "les feuilles de citronnelle",
+       "la peau de l'ail"
+      ],
+      "km": {
+       "q": "ក្រោយស្ងោរ ត្រូវយកអ្វីចេញ?",
+       "opts": [
+        "ឆ្អឹង",
+        "ស្លឹកគ្រៃ",
+        "សំបកខ្ទឹម"
+       ]
+      }
+     },
+     {
+      "q": "À quoi faut-il faire attention avec le lait de coco ?",
+      "opts": [
+       "à garder un feu doux",
+       "à le verser tout à la fin",
+       "à ne pas en mettre trop"
+      ],
+      "km": {
+       "q": "ពេលដាក់ខ្ទិះដូង ត្រូវប្រយ័ត្នអី?",
+       "opts": [
+        "ភ្លើងកុំធំពេក",
+        "ដាក់ក្រោយគេបង្អស់",
+        "កុំដាក់ច្រើន"
+       ]
+      }
+     },
+     {
+      "q": "Comment faire si l'on ne mange pas de poisson ?",
+      "opts": [
+       "mettre des champignons à la place",
+       "doubler les légumes",
+       "ajouter du poulet"
+      ],
+      "km": {
+       "q": "បើមិនញ៉ាំត្រី ធ្វើម៉េច?",
+       "opts": [
+        "ដាក់ផ្សិតវិញ",
+        "ដាក់បន្លែពីរដង",
+        "ដាក់សាច់មាន់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ដំបូង",
+       "d'abord"
+      ],
+      [
+       "បន្ទាប់មក",
+       "ensuite"
+      ],
+      [
+       "ចុងក្រោយ",
+       "à la fin, en dernier"
+      ],
+      [
+       "កាត់",
+       "couper"
+      ],
+      [
+       "លាយ",
+       "mélanger"
+      ],
+      [
+       "ចាក់",
+       "verser"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« D'abord, coupe la viande. »",
+     "opts": [
+      "ដំបូង កាត់សាច់",
+      "ចុងក្រោយ កាត់សាច់",
+      "ដំបូង ញ៉ាំសាច់"
+     ],
+     "a": "ដំបូង កាត់សាច់",
+     "km": {
+      "q": "ជំហានទី ១៖ កាំបិត និងសាច់។ ប្រាប់គេថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចាក់ទឹកចូល រួចកូរតិចៗ ប្រាំនាទី",
+     "q": "Que fait-on après avoir versé l'eau ?",
+     "opts": [
+      "on remue doucement",
+      "on ajoute du sel",
+      "on éteint le feu"
+     ],
+     "a": "on remue doucement",
+     "km": {
+      "q": "ចាក់ទឹករួច ធ្វើអី?",
+      "opts": [
+       "ប្រើស្លាបព្រាវិលយឺតៗ",
+       "ដាក់អំបិល",
+       "បិទភ្លើង"
+      ],
+      "a": "ប្រើស្លាបព្រាវិលយឺតៗ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "បន្ទាប់មក ខ្ញុំធ្វើអី?",
+     "fr": "Ensuite, qu'est-ce que je fais ?",
+     "opts": [
+      "លាយម្សៅជាមួយស៊ុត",
+      "ញ៉ាំឆ្អែតហើយ",
+      "បន្ទាប់ពីផ្ទះខ្ញុំ"
+     ],
+     "a": "លាយម្សៅជាមួយស៊ុត"
+    },
+    {
+     "t": "g",
+     "q": "___ ដាក់ម្រេចបន្តិច ហើយញ៉ាំបាន",
+     "fr": "Pour finir, mets un peu de poivre, et c'est prêt.",
+     "opts": [
+      "ចុងក្រោយ",
+      "ដំបូង",
+      "កាត់"
+     ],
+     "a": "ចុងក្រោយ"
+    },
+    {
+     "t": "o",
+     "fr": "Verse l'huile dans la poêle.",
+     "words": [
+      "ចាក់",
+      "ប្រេង",
+      "ចូលក្នុង",
+      "ខ្ទះ"
+     ],
+     "km": {
+      "fr": "ដបប្រេងនៅក្នុងដៃអ្នក ខ្ទះនៅលើចង្ក្រាន។ ធ្វើអី?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un moment",
+      "Un geste"
+     ],
+     "items": [
+      [
+       "ដំបូង",
+       0
+      ],
+      [
+       "បន្ទាប់មក",
+       0
+      ],
+      [
+       "ចុងក្រោយ",
+       0
+      ],
+      [
+       "កាត់",
+       1
+      ],
+      [
+       "លាយ",
+       1
+      ],
+      [
+       "ចាក់",
+       1
+      ],
+      [
+       "កូរ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "លំដាប់",
+       "ធ្វើដោយដៃ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ensuite, mélange la farine et le sucre. »",
+     "toks": [
+      "បន្ទាប់មក",
+      "កាត់",
+      "ម្សៅនិងស្ករ"
+     ],
+     "bad": 1,
+     "fix": "បន្ទាប់មកលាយម្សៅនិងស្ករ",
+     "km": {
+      "ctx": "គ្រឿងស្ងួតពីរ ធ្វើឲ្យទៅជាមួយគ្នា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « couper » en khmer.",
+     "a": [
+      "កាត់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រើកាំបិត ធ្វើឲ្យសាច់ធំទៅជាសាច់តូចៗ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ដំបូងកាត់បន្លែ បន្ទាប់មកលាយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Remue sans t'arrêter. »",
+     "opts": [
+      "កូរកុំឈប់",
+      "ចាក់កុំឈប់",
+      "កុំកូរទៀត"
+     ],
+     "a": "កូរកុំឈប់",
+     "km": {
+      "q": "បើឈប់ សម្លនឹងខ្លោច។ ដៃអ្នកត្រូវវិលជានិច្ច។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មុនពេលចៀន ត្រូវលាងត្រីឲ្យស្អាតសិន",
+     "q": "Que faut-il faire avant la cuisson ?",
+     "opts": [
+      "nettoyer le poisson",
+      "couper la tête",
+      "saler l'eau"
+     ],
+     "a": "nettoyer le poisson",
+     "km": {
+      "q": "មុនចម្អិន ធ្វើអី?",
+      "opts": [
+       "ធ្វើឲ្យត្រីស្អាត",
+       "កាត់ក្បាល",
+       "ដាក់អំបិលក្នុងទឹក"
+      ],
+      "a": "ធ្វើឲ្យត្រីស្អាត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ដំបូងស្ងោរទឹក ___ដាក់បន្លែចូល",
+     "fr": "D'abord fais bouillir l'eau, ensuite mets les légumes.",
+     "opts": [
+      "បន្ទាប់មក",
+      "ដំបូង",
+      "ដោយគ្មាន"
+     ],
+     "a": "បន្ទាប់មក"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "កាត់ខ្ទឹមបារាំងធំ ឬតូច?",
+     "fr": "Je coupe l'oignon gros ou fin ?",
+     "opts": [
+      "តូចៗ វាឆ្អិនលឿនជាង",
+      "ធំជាងផ្ទះខ្ញុំ",
+      "ពីរគីឡូ សូមអរគុណ"
+     ],
+     "a": "តូចៗ វាឆ្អិនលឿនជាង"
+    },
+    {
+     "t": "o",
+     "fr": "Verse un verre d'eau et mélange.",
+     "words": [
+      "ចាក់",
+      "ទឹកមួយកែវ",
+      "រួច",
+      "លាយ"
+     ],
+     "km": {
+      "fr": "ត្រូវការទឹក ១ កែវ។ បន្ទាប់មកធ្វើឲ្យគ្រឿងទៅជាមួយគ្នា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « ensuite » en khmer.",
+     "a": [
+      "បន្ទាប់មក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពាក្យនៅកណ្ដាល៖ ដំបូង… … ចុងក្រោយ…"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Après le repas, on fait la vaisselle. »",
+     "opts": [
+      "ក្រោយពេលញ៉ាំបាយ យើងលាងចាន",
+      "មុនពេលញ៉ាំបាយ យើងលាងចាន",
+      "ពេលញ៉ាំបាយ យើងលាងចាន"
+     ],
+     "a": "ក្រោយពេលញ៉ាំបាយ យើងលាងចាន",
+     "km": {
+      "q": "ញ៉ាំសិន លាងចានក្រោយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាត់ការ៉ុតទុកសិន ខ្ញុំស្ងោរទឹក",
+     "q": "Qui fait quoi ?",
+     "opts": [
+      "l'un coupe les légumes, l'autre s'occupe de l'eau",
+      "les deux coupent les carottes",
+      "l'un cuisine, l'autre se repose"
+     ],
+     "a": "l'un coupe les légumes, l'autre s'occupe de l'eau",
+     "km": {
+      "q": "អ្នកណាធ្វើអី?",
+      "opts": [
+       "ម្នាក់កាន់កាំបិត ម្នាក់មើលឆ្នាំង",
+       "ទាំងពីរកាត់ការ៉ុត",
+       "ម្នាក់ធ្វើ ម្នាក់ដេក"
+      ],
+      "a": "ម្នាក់កាន់កាំបិត ម្នាក់មើលឆ្នាំង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Ça sent le brûlé !",
+   "giver": {
+    "A": "Zorbin Fandazzle",
+    "H": "Zorbin Fandazzle"
+   },
+   "story": "Zorbin affirme savoir cuisiner. La fumée noire qui sort de la cuisine dit le contraire… Apprends à parler des ustensiles et des cuissons, et à sauver un plat avant qu'il ne soit trop tard.",
+   "km": {
+    "title": "ខ្លោចហើយ!",
+    "story": "Zorbin ថាគាត់ចេះធ្វើម្ហូប។ ប៉ុន្តែផ្សែងខ្មៅចេញពីផ្ទះបាយ… រៀននិយាយពីឆ្នាំង ខ្ទះ និងរបៀបចម្អិន ហើយជួយសង្គ្រោះម្ហូប។"
+   },
+   "recipe": "chakhnhei",
+   "recipeLine": {
+    "A": "Zorbin, vexé, te cède sa seule recette réussie",
+    "H": "Zorbin, vexé, te cède sa seule recette réussie"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ឆ្នាំង",
+       "la marmite"
+      ],
+      [
+       "ខ្ទះ",
+       "la poêle"
+      ],
+      [
+       "កាំបិត",
+       "le couteau"
+      ],
+      [
+       "ចៀន",
+       "frire"
+      ],
+      [
+       "ស្ងោរ",
+       "faire bouillir"
+      ],
+      [
+       "ចំហុយ",
+       "cuire à la vapeur"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le riz est brûlé ! »",
+     "opts": [
+      "បាយខ្លោចហើយ!",
+      "បាយឆ្អិនហើយ!",
+      "បាយត្រជាក់ហើយ!"
+     ],
+     "a": "បាយខ្លោចហើយ!",
+     "km": {
+      "q": "ក្លិនផ្សែង ហើយបាយពណ៌ខ្មៅ។ អ្នកស្រែកថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សាច់មិនទាន់ឆ្អិនទេ ចាំដប់នាទីទៀត",
+     "q": "Pourquoi faut-il attendre ?",
+     "opts": [
+      "la viande n'est pas encore cuite",
+      "les invités sont en retard",
+      "le plat est trop chaud"
+     ],
+     "a": "la viande n'est pas encore cuite",
+     "km": {
+      "q": "ហេតុអីត្រូវចាំ?",
+      "opts": [
+       "សាច់នៅឆៅ",
+       "ភ្ញៀវមកយឺត",
+       "ម្ហូបក្ដៅពេក"
+      ],
+      "a": "សាច់នៅឆៅ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "ត្រីនេះចៀន ឬអាំង?",
+     "fr": "Ce poisson, on le fait frire ou griller ?",
+     "opts": [
+      "អាំងល្អជាង មិនប្រើប្រេងទេ",
+      "វានៅក្នុងទូទឹកកក",
+      "ពីរ សម្រាប់បីនាក់"
+     ],
+     "a": "អាំងល្អជាង មិនប្រើប្រេងទេ"
+    },
+    {
+     "t": "g",
+     "q": "___នេះមុតណាស់ ប្រយ័ត្នដៃ!",
+     "fr": "Ce couteau coupe très bien, attention aux doigts !",
+     "opts": [
+      "កាំបិត",
+      "ឆ្នាំង",
+      "ខ្ទះ"
+     ],
+     "a": "កាំបិត"
+    },
+    {
+     "t": "o",
+     "fr": "Fais bouillir les œufs pendant huit minutes.",
+     "words": [
+      "ស្ងោរ",
+      "ពងមាន់",
+      "ប្រាំបីនាទី",
+      "ក្នុងទឹក"
+     ],
+     "km": {
+      "fr": "ពងមាន់ ទឹកក្ដៅ ៨ នាទី។ ប្រាប់គេឲ្យធ្វើ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un ustensile",
+      "Une cuisson"
+     ],
+     "items": [
+      [
+       "ឆ្នាំង",
+       0
+      ],
+      [
+       "ខ្ទះ",
+       0
+      ],
+      [
+       "កាំបិត",
+       0
+      ],
+      [
+       "ចៀន",
+       1
+      ],
+      [
+       "ស្ងោរ",
+       1
+      ],
+      [
+       "អាំង",
+       1
+      ],
+      [
+       "ចំហុយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ឧបករណ៍",
+       "របៀបចម្អិន"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« On cuit l'amok à la vapeur. »",
+     "toks": [
+      "គេ",
+      "ចៀន",
+      "អាម៉ុក"
+     ],
+     "bad": 1,
+     "fix": "គេចំហុយអាម៉ុក",
+     "km": {
+      "ctx": "អាម៉ុកឆ្អិនដោយចំហាយទឹក មិនប្រើប្រេងទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la marmite » en khmer.",
+     "a": [
+      "ឆ្នាំង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងស្ងោរសម្ល និងដាំបាយក្នុងវា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ត្រីអាំងឆ្អិនហើយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'aime mieux le poisson grillé que frit. »",
+     "opts": [
+      "ខ្ញុំចូលចិត្តត្រីអាំងជាងត្រីចៀន",
+      "ខ្ញុំចូលចិត្តត្រីចៀនជាងត្រីអាំង",
+      "ខ្ញុំមិនចូលចិត្តត្រីទេ"
+     ],
+     "a": "ខ្ញុំចូលចិត្តត្រីអាំងជាងត្រីចៀន",
+     "km": {
+      "q": "ត្រីដែលមានប្រេង អ្នកមិនសូវចូលចិត្ត។ ត្រីលើភ្លើង អ្នកចូលចិត្តណាស់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បន្ថយភ្លើងបន្តិច ក្រែងខ្លោច",
+     "q": "Pourquoi faut-il baisser le feu ?",
+     "opts": [
+      "pour ne pas brûler le plat",
+      "pour économiser le gaz",
+      "pour garder le plat chaud"
+     ],
+     "a": "pour ne pas brûler le plat",
+     "km": {
+      "q": "ហេតុអីបន្ថយភ្លើង?",
+      "opts": [
+       "កុំឲ្យម្ហូបខ្មៅ",
+       "ឲ្យសល់ហ្គាស",
+       "ឲ្យម្ហូបនៅក្ដៅ"
+      ],
+      "a": "កុំឲ្យម្ហូបខ្មៅ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ចៀនស៊ុតត្រូវប្រើ___",
+     "fr": "Pour faire des œufs au plat, on utilise une poêle.",
+     "opts": [
+      "ខ្ទះ",
+      "កាំបិត",
+      "រូបមន្ត"
+     ],
+     "a": "ខ្ទះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "បន្លែឆ្អិនហើយឬនៅ?",
+     "fr": "Les légumes sont cuits ?",
+     "opts": [
+      "ឆ្អិនហើយ យកចេញពីឆ្នាំងបាន",
+      "នៅ ខ្ញុំនៅផ្ទះមីង",
+      "ឆ្អិនហើយ ខ្ញុំទៅដេក"
+     ],
+     "a": "ឆ្អិនហើយ យកចេញពីឆ្នាំងបាន"
+    },
+    {
+     "t": "o",
+     "fr": "Le riz n'est pas encore cuit.",
+     "words": [
+      "បាយ",
+      "មិនទាន់",
+      "ឆ្អិន",
+      "ទេ"
+     ],
+     "km": {
+      "fr": "អ្នកភ្លក់បាយ វានៅរឹង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « brûlé » en khmer.",
+     "a": [
+      "ខ្លោច"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម្ហូបខ្មៅ ព្រោះនៅលើភ្លើងយូរពេក។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le couteau est à côté de la poêle. »",
+     "opts": [
+      "កាំបិតនៅក្បែរខ្ទះ",
+      "កាំបិតនៅក្នុងខ្ទះ",
+      "ខ្ទះនៅលើកាំបិត"
+     ],
+     "a": "កាំបិតនៅក្បែរខ្ទះ",
+     "km": {
+      "q": "អ្នករកឧបករណ៍កាត់។ វានៅជិតឧបករណ៍ចៀន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នំនេះចំហុយបីម៉ោង ទើបទន់",
+     "q": "Que sait-on de ce gâteau ?",
+     "opts": [
+      "sa cuisson est très longue",
+      "il se mange froid",
+      "il est frit dans l'huile"
+     ],
+     "a": "sa cuisson est très longue",
+     "km": {
+      "q": "នំនេះយ៉ាងម៉េច?",
+      "opts": [
+       "ចម្អិនយូរណាស់",
+       "ញ៉ាំត្រជាក់",
+       "ចៀនក្នុងប្រេង"
+      ],
+      "a": "ចម្អិនយូរណាស់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Sans sucre, sans glace !",
+   "giver": {
+    "A": "Aubergiste Shyria",
+    "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "story": "Les convives arrivent, et chacun a ses habitudes : l'un ne mange pas de viande, l'autre veut tout sans piment. À toi de prendre les commandes ! Apprends à commander, à conseiller un plat et à dire « sans ».",
+   "km": {
+    "title": "ដោយគ្មានស្ករ!",
+    "story": "ភ្ញៀវមកដល់ ហើយម្នាក់ៗខុសគ្នា៖ ម្នាក់មិនញ៉ាំសាច់ ម្នាក់មិនញ៉ាំហឹរ។ អ្នកត្រូវកត់កុម្ម៉ង់! រៀនកុម្ម៉ង់ម្ហូប ណែនាំម្ហូប ហើយនិយាយថា «ដោយគ្មាន»។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បួស",
+       "végétarien"
+      ],
+      [
+       "ដោយគ្មាន",
+       "sans"
+      ],
+      [
+       "សាប",
+       "fade"
+      ],
+      [
+       "ណែនាំ",
+       "recommander, conseiller"
+      ],
+      [
+       "កុម្ម៉ង់",
+       "commander"
+      ],
+      [
+       "បង្អែម",
+       "le dessert"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Un café sans sucre, s'il vous plaît. »",
+     "opts": [
+      "សុំកាហ្វេមួយ ដោយគ្មានស្ករ",
+      "សុំកាហ្វេមួយ ហើយនិងស្ករ",
+      "សុំស្ករមួយ ដោយគ្មានកាហ្វេ"
+     ],
+     "a": "សុំកាហ្វេមួយ ដោយគ្មានស្ករ",
+     "km": {
+      "q": "អ្នកចង់ផឹកកាហ្វេល្វីង។ អ្នកប្រាប់អ្នកលក់ថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំញ៉ាំបួស មានម្ហូបអត់សាច់ទេ?",
+     "q": "Que demande cette cliente ?",
+     "opts": [
+      "un plat sans viande",
+      "un plat pour enfant",
+      "la carte des desserts"
+     ],
+     "a": "un plat sans viande",
+     "km": {
+      "q": "ភ្ញៀវសុំអី?",
+      "opts": [
+       "ម្ហូបដែលមានតែបន្លែ",
+       "ម្ហូបសម្រាប់ក្មេង",
+       "បញ្ជីបង្អែម"
+      ],
+      "a": "ម្ហូបដែលមានតែបន្លែ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "បងណែនាំម្ហូបអី?",
+     "fr": "Tu me conseilles quel plat ?",
+     "opts": [
+      "ខ្ញុំណែនាំអាម៉ុកត្រី ល្បីណាស់",
+      "ខ្ញុំណែនាំឈ្មោះខ្ញុំ សុភា",
+      "ខ្ញុំញ៉ាំរួចហើយ អរគុណ"
+     ],
+     "a": "ខ្ញុំណែនាំអាម៉ុកត្រី ល្បីណាស់"
+    },
+    {
+     "t": "g",
+     "q": "សម្លនេះ___ សុំអំបិលបន្តិច",
+     "fr": "Cette soupe est fade, je voudrais un peu de sel.",
+     "opts": [
+      "សាប",
+      "ប្រៃ",
+      "ខ្លោច"
+     ],
+     "a": "សាប"
+    },
+    {
+     "t": "o",
+     "fr": "Je voudrais un riz sauté sans piment.",
+     "words": [
+      "សុំបាយឆាមួយ",
+      "ដោយ",
+      "គ្មាន",
+      "ម្ទេស"
+     ],
+     "km": {
+      "fr": "អ្នកមិនចេះញ៉ាំហឹរទេ។ អ្នកកុម្ម៉ង់បាយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Avant de manger",
+      "Dans l'assiette, après le plat"
+     ],
+     "items": [
+      [
+       "កុម្ម៉ង់",
+       0
+      ],
+      [
+       "ណែនាំ",
+       0
+      ],
+      [
+       "ម៉ឺនុយ",
+       0
+      ],
+      [
+       "ឃ្លាន",
+       0
+      ],
+      [
+       "បង្អែម",
+       1
+      ],
+      [
+       "ផ្លែឈើ",
+       1
+      ],
+      [
+       "នំ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មុនញ៉ាំ",
+       "ក្រោយម្ហូប"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous n'avons pas encore commandé. »",
+     "toks": [
+      "យើង",
+      "មិនទាន់",
+      "ណែនាំ",
+      "ទេ"
+     ],
+     "bad": 2,
+     "fix": "យើងមិនទាន់កុម្ម៉ង់ទេ",
+     "km": {
+      "ctx": "យើងអង្គុយយូរហើយ តែអ្នករត់តុមិនទាន់មកសួរយើងទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le dessert » en khmer.",
+     "a": [
+      "បង្អែម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីផ្អែមៗ ដែលយើងញ៉ាំក្រោយបាយ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សុំតែមួយ ដោយគ្មានស្ករ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Qu'est-ce que vous me recommandez ?",
+     "opts": [
+      "តើបងណែនាំម្ហូបអ្វី?",
+      "តើបងចម្អិនម្ហូបអ្វី?",
+      "តើបងភ្លេចម្ហូបអ្វី?"
+     ],
+     "a": "តើបងណែនាំម្ហូបអ្វី?",
+     "km": {
+      "q": "នៅហាងថ្មី អ្នកមិនស្គាល់ម្ហូបទេ។ អ្នកសុំគំនិតអ្នករត់តុ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សុំទោស ខ្ញុំមិនបានកុម្ម៉ង់ម្ហូបនេះទេ",
+     "q": "Quel est le problème ?",
+     "opts": [
+      "on lui a apporté le mauvais plat",
+      "le plat est froid",
+      "l'addition est fausse"
+     ],
+     "a": "on lui a apporté le mauvais plat",
+     "km": {
+      "q": "មានបញ្ហាអី?",
+      "opts": [
+       "គេយកម្ហូបខុសមក",
+       "ម្ហូបត្រជាក់",
+       "គិតលុយខុស"
+      ],
+      "a": "គេយកម្ហូបខុសមក"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ថ្ងៃសីល ម្ដាយខ្ញុំញ៉ាំ___ គាត់មិនញ៉ាំសាច់ទេ",
+     "fr": "Les jours saints, ma mère mange végétarien, sans viande.",
+     "opts": [
+      "បួស",
+      "សាប",
+      "បង្អែម"
+     ],
+     "a": "បួស"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "បងយកបង្អែមអី?",
+     "fr": "Tu prends quoi comme dessert ?",
+     "opts": [
+      "យកចេកខ្ទិះមួយ",
+      "យកប្រេងមួយលីត្រ",
+      "យកកាំបិតមួយ"
+     ],
+     "a": "យកចេកខ្ទិះមួយ"
+    },
+    {
+     "t": "o",
+     "fr": "On ne peut pas faire de gâteau sans farine.",
+     "words": [
+      "ធ្វើនំ",
+      "ដោយគ្មាន",
+      "ម្សៅ",
+      "មិនបានទេ"
+     ],
+     "km": {
+      "fr": "គ្រឿងពណ៌សសំខាន់ណាស់។ បើអត់វា អត់នំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « fade » en khmer.",
+     "a": [
+      "សាប"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម្ហូបដែលគ្មានរសជាតិ ព្រោះភ្លេចអំបិល។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Tout est délicieux, merci ! »",
+     "opts": [
+      "ឆ្ងាញ់ទាំងអស់ អរគុណ!",
+      "សាបទាំងអស់ អរគុណ!",
+      "អស់ហើយ អរគុណ!"
+     ],
+     "a": "ឆ្ងាញ់ទាំងអស់ អរគុណ!",
+     "km": {
+      "q": "អ្នករត់តុសួរថា ម្ហូបយ៉ាងម៉េច។ អ្នកសប្បាយចិត្តគ្រប់មុខ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំណែនាំឲ្យញ៉ាំនៅទីនេះពេលយប់ ព្រោះមានតន្ត្រី",
+     "q": "Pourquoi venir plutôt le soir ?",
+     "opts": [
+      "pour écouter de la musique en mangeant",
+      "parce que c'est moins cher",
+      "parce qu'il y a moins de monde"
+     ],
+     "a": "pour écouter de la musique en mangeant",
+     "km": {
+      "q": "ហេតុអីគួរមកពេលយប់?",
+      "opts": [
+       "បានស្ដាប់គេលេងភ្លេង",
+       "ថោកជាង",
+       "មនុស្សតិចជាង"
+      ],
+      "a": "បានស្ដាប់គេលេងភ្លេង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Le banquet",
+   "giver": {
+    "A": "Aubergiste Shyria",
+    "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "story": "Tout est prêt : les tables sont dressées sous les grands arbres de Féralas, et les cinquante convives attendent. Il ne reste plus qu'à trinquer ! Apprends à inviter, à féliciter la cuisinière et à profiter de la fête.",
+   "km": {
+    "title": "ពិធីជប់លៀង",
+    "story": "រួចរាល់ហើយ៖ តុរៀបក្រោមដើមឈើធំៗ ហើយភ្ញៀវហាសិបនាក់កំពុងចាំ។ នៅសល់តែជល់កែវ! រៀនអញ្ជើញ អបអរសាទរអ្នកចម្អិន ហើយសប្បាយជាមួយគ្នា។"
+   },
+   "co": {
+    "title": "Un coup de fil depuis la cuisine",
+    "km": {
+     "title": "តេសួរម៉ាក់"
+    },
+    "lines": [
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "អាឡូ ម៉ាក់! កូនចង់ធ្វើសម្លម្ជូរ។ ធ្វើម៉េច?"
+     },
+     {
+      "who": "Sa mère",
+      "v": "f",
+      "km": "ដំបូង ស្ងោរទឹក រួចដាក់ខ្ទឹមស និងស្លឹកគ្រៃ។"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "បាទ។ បន្ទាប់មក ដាក់ត្រីមែនទេ?"
+     },
+     {
+      "who": "Sa mère",
+      "v": "f",
+      "km": "ចាស ដាក់ត្រី ហើយចាំដប់នាទី។ ចុងក្រោយ ទើបដាក់ប៉េងប៉ោះ។"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "សុភាមិនញ៉ាំហឹរទេ។ ធ្វើដោយគ្មានម្ទេសបានទេ?"
+     },
+     {
+      "who": "Sa mère",
+      "v": "f",
+      "km": "បាន! ដាក់ម្ទេសនៅចានផ្សេង។"
+     },
+     {
+      "who": "Dara",
+      "v": "m",
+      "km": "អូ! ម៉ាក់ ចាំបន្តិច… មានក្លិនខ្លោច!"
+     },
+     {
+      "who": "Sa mère",
+      "v": "f",
+      "km": "បិទភ្លើងភ្លាម! យប់នេះ មកញ៉ាំបាយផ្ទះម៉ាក់វិញទៅ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quand met-on les tomates ?",
+      "opts": [
+       "en tout dernier",
+       "avec l'eau, au début",
+       "avant le poisson"
+      ],
+      "km": {
+       "q": "ដាក់ប៉េងប៉ោះពេលណា?",
+       "opts": [
+        "ក្រោយគេ",
+        "ដំបូង ជាមួយទឹក",
+        "មុនត្រី"
+       ]
+      }
+     },
+     {
+      "q": "Comment faire pour Sophea ?",
+      "opts": [
+       "servir le piment à part",
+       "préparer un autre plat",
+       "mettre plus de sucre"
+      ],
+      "km": {
+       "q": "ធ្វើយ៉ាងម៉េចសម្រាប់សុភា?",
+       "opts": [
+        "ដាក់ម្ទេសឲ្យនៅដាច់គ្នា",
+        "ធ្វើម្ហូបផ្សេង",
+        "ដាក់ស្ករថែម"
+       ]
+      }
+     },
+     {
+      "q": "Comment se termine l'appel ?",
+      "opts": [
+       "le plat est raté et Dara dînera chez sa mère",
+       "la soupe est prête et délicieuse",
+       "sa mère vient cuisiner chez lui"
+      ],
+      "km": {
+       "q": "ចុងក្រោយយ៉ាងម៉េច?",
+       "opts": [
+        "សម្លខូច ហើយ Dara ទៅញ៉ាំផ្ទះម៉ាក់",
+        "សម្លឆ្ងាញ់",
+        "ម៉ាក់មកធ្វើឲ្យ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ជប់លៀង",
+       "le banquet, faire la fête"
+      ],
+      [
+       "រៀបតុ",
+       "mettre la table"
+      ],
+      [
+       "អបអរសាទរ",
+       "féliciter"
+      ],
+      [
+       "ជល់កែវ",
+       "trinquer"
+      ],
+      [
+       "អំណោយ",
+       "le cadeau"
+      ],
+      [
+       "បង្អែម",
+       "le dessert"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Félicitations pour ton mariage ! »",
+     "opts": [
+      "អបអរសាទរថ្ងៃរៀបការបង!",
+      "អរគុណថ្ងៃរៀបការបង!",
+      "សុំទោសថ្ងៃរៀបការបង!"
+     ],
+     "a": "អបអរសាទរថ្ងៃរៀបការបង!",
+     "km": {
+      "q": "មិត្តអ្នករៀបការថ្ងៃនេះ។ អ្នកនិយាយអីទៅគាត់?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "រៀបតុឲ្យប្រាំបីនាក់ ភ្ញៀវជិតមកដល់ហើយ",
+     "q": "Que faut-il faire tout de suite ?",
+     "opts": [
+      "mettre huit couverts",
+      "appeler huit amis",
+      "acheter huit chaises"
+     ],
+     "a": "mettre huit couverts",
+     "km": {
+      "q": "ត្រូវធ្វើអីឥឡូវ?",
+      "opts": [
+       "ដាក់ចាន ៨ នៅលើតុ",
+       "តេទៅមិត្ត ៨ នាក់",
+       "ទិញកៅអី ៨"
+      ],
+      "a": "ដាក់ចាន ៨ នៅលើតុ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "ចុងសប្ដាហ៍នេះមកជប់លៀងផ្ទះខ្ញុំទេ?",
+     "fr": "Tu viens faire la fête chez moi ce week-end ?",
+     "opts": [
+      "មក! ខ្ញុំយកបង្អែមទៅ",
+      "មក! ខ្ញុំញ៉ាំឆ្អែតហើយ",
+      "អត់ទេ ខ្ញុំជប់លៀងម្សិលមិញ"
+     ],
+     "a": "មក! ខ្ញុំយកបង្អែមទៅ"
+    },
+    {
+     "t": "g",
+     "q": "ឡើងកែវឡើង! ___! សុខភាពល្អទាំងអស់គ្នា!",
+     "fr": "Levez vos verres ! Trinquons ! Bonne santé à tous !",
+     "opts": [
+      "ជល់កែវ",
+      "រៀបតុ",
+      "កុម្ម៉ង់"
+     ],
+     "a": "ជល់កែវ"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai apporté un petit cadeau pour toi.",
+     "words": [
+      "ខ្ញុំយក",
+      "អំណោយតូចមួយ",
+      "មកឲ្យ",
+      "បង"
+     ],
+     "km": {
+      "fr": "ថ្ងៃកំណើតមិត្តអ្នក។ អ្នកមានប្រអប់មួយក្នុងដៃ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "La fête",
+      "Le travail en cuisine"
+     ],
+     "items": [
+      [
+       "ជប់លៀង",
+       0
+      ],
+      [
+       "ជល់កែវ",
+       0
+      ],
+      [
+       "អំណោយ",
+       0
+      ],
+      [
+       "អបអរសាទរ",
+       0
+      ],
+      [
+       "កាត់",
+       1
+      ],
+      [
+       "ចៀន",
+       1
+      ],
+      [
+       "លាងចាន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "សប្បាយ",
+       "ការងារផ្ទះបាយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Les enfants mettent la table. »",
+     "toks": [
+      "ក្មេងៗ",
+      "ជល់កែវ",
+      "មុនញ៉ាំបាយ"
+     ],
+     "bad": 1,
+     "fix": "ក្មេងៗរៀបតុមុនញ៉ាំបាយ",
+     "km": {
+      "ctx": "ក្មេងៗដាក់ចាន ស្លាបព្រា និងកែវ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le cadeau » en khmer.",
+     "a": [
+      "អំណោយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ របស់ដែលយើងឲ្យគេ នៅថ្ងៃកំណើត។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងជល់កែវ ហើយអបអរសាទរគ្នា"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Merci d'être venus à notre fête. »",
+     "opts": [
+      "អរគុណដែលមកជប់លៀងជាមួយយើង",
+      "អរគុណដែលរៀបតុឲ្យយើង",
+      "សុំទោសដែលមកយឺត"
+     ],
+     "a": "អរគុណដែលមកជប់លៀងជាមួយយើង",
+     "km": {
+      "q": "ភ្ញៀវជិតទៅផ្ទះវិញហើយ។ អ្នកជាម្ចាស់ផ្ទះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ហូបយប់នេះឆ្ងាញ់ជាងហាងទៀត!",
+     "q": "Que fait cette personne ?",
+     "opts": [
+      "elle félicite la cuisinière",
+      "elle demande l'addition",
+      "elle critique le restaurant"
+     ],
+     "a": "elle félicite la cuisinière",
+     "km": {
+      "q": "គាត់កំពុងធ្វើអី?",
+      "opts": [
+       "សរសើរអ្នកចម្អិន",
+       "សុំគិតលុយ",
+       "និយាយអាក្រក់ពីហាង"
+      ],
+      "a": "សរសើរអ្នកចម្អិន"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ថ្ងៃកំណើតកូន យើងទិញ___ឲ្យវា",
+     "fr": "Pour l'anniversaire de notre enfant, nous lui achetons un cadeau.",
+     "opts": [
+      "អំណោយ",
+      "កាំបិត",
+      "ម្រេច"
+     ],
+     "a": "អំណោយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "ខ្ញុំយកអីទៅជប់លៀង?",
+     "fr": "J'apporte quoi à la fête ?",
+     "opts": [
+      "យកភេសជ្ជៈមក ម្ហូបមានហើយ",
+      "យកឡានមក ផ្លូវឆ្ងាយ",
+      "យកកុម្ម៉ង់មក ខ្ញុំរវល់"
+     ],
+     "a": "យកភេសជ្ជៈមក ម្ហូបមានហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Félicitations, tu as réussi ton examen !",
+     "words": [
+      "អបអរសាទរ!",
+      "បង",
+      "ប្រឡង",
+      "ជាប់ហើយ"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នកទទួលដំណឹងល្អពីសាលា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « mettre la table » en khmer.",
+     "a": [
+      "រៀបតុ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ដាក់ចាន ចង្កឹះ និងកែវ មុនញ៉ាំ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« On trinque à notre amitié ! »",
+     "opts": [
+      "យើងជល់កែវដើម្បីមិត្តភាពយើង!",
+      "យើងលាងកែវដើម្បីមិត្តភាពយើង!",
+      "យើងទិញកែវដើម្បីមិត្តយើង!"
+     ],
+     "a": "យើងជល់កែវដើម្បីមិត្តភាពយើង!",
+     "km": {
+      "q": "កែវនៅក្នុងដៃ។ អ្នកចង់អបអរភាពជាមិត្ត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំយកអំណោយមក គ្រាន់តែមកក៏សប្បាយដែរ",
+     "q": "Que demande l'hôte ?",
+     "opts": [
+      "de venir les mains vides",
+      "d'apporter un gros cadeau",
+      "de prévenir en cas de retard"
+     ],
+     "a": "de venir les mains vides",
+     "km": {
+      "q": "ម្ចាស់ផ្ទះចង់បានអី?",
+      "opts": [
+       "មកតែខ្លួន មិនបាច់ទិញអីទេ",
+       "យកអំណោយធំមក",
+       "ប្រាប់បើយឺត"
+      ],
+      "a": "មកតែខ្លួន មិនបាច់ទិញអីទេ"
+     }
+    }
+   ]
+  }
+ ]
+}

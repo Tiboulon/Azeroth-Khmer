@@ -1038,3 +1038,13 @@ body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4
 #ex .opt.caged{color:transparent;position:relative;overflow:hidden;background:#17110e;border-color:#6a5a4c}
 #ex .opt.caged *{visibility:hidden}
 #ex .opt.caged::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#d8b070 0 5px,transparent 6px),linear-gradient(#d8b070,#d8b070) 50% 62%/4px 9px no-repeat,radial-gradient(circle at 50% 50%,#2a211b 0 17px,#8a7a68 17px 19px,transparent 20px),linear-gradient(#8a7a68,#4a4038) 0 12%/100% 5px no-repeat,linear-gradient(#8a7a68,#4a4038) 0 88%/100% 5px no-repeat,repeating-linear-gradient(90deg,transparent 0 24px,#4a4038 24px 26px,#a89884 26px 28px,#4a4038 28px 31px)}
+/* Mécaniques des donjons A2-04 et suivants */
+#ex .opt.burning{border-color:#ff7a1f;box-shadow:0 0 0 2px #ff7a1f88,0 0 18px #ff5a1a99;background:linear-gradient(0deg,#7a2408,#3a1a10 70%)}
+#ex .opt.burning::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;background:radial-gradient(60% 90% at 20% 100%,#ffb84a88,transparent),radial-gradient(50% 100% at 60% 100%,#ff7a1f88,transparent),radial-gradient(40% 80% at 90% 100%,#ffd27a77,transparent);animation:burnf .5s ease-in-out infinite alternate}
+#ex .opt{position:relative}@keyframes burnf{to{transform:scaleY(1.25);transform-origin:bottom}}
+#ex .opt.frogged{color:transparent;pointer-events:none;background:#17351a;border-color:#4f9a4a}#ex .opt.frogged *{visibility:hidden}
+#ex .opt.frogged::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at calc(50% - 9px) 34%,#d8ff9a 0 4px,transparent 5px),radial-gradient(circle at calc(50% + 9px) 34%,#d8ff9a 0 4px,transparent 5px),radial-gradient(ellipse 24px 14px at 50% 58%,#6fc05a 98%,transparent),radial-gradient(circle at calc(50% - 9px) 36%,#6fc05a 0 8px,transparent 9px),radial-gradient(circle at calc(50% + 9px) 36%,#6fc05a 0 8px,transparent 9px)}
+#ex.drunk .opts,#ex.drunk .prompt,#ex.drunk .bubble{animation:drunk 3.6s ease-in-out infinite}#ex.drunk .opts{animation-delay:-1.4s}
+@keyframes drunk{0%,100%{transform:rotate(-2.2deg) translateX(-5px);filter:blur(0)}50%{transform:rotate(2.2deg) translateX(6px);filter:blur(1.4px)}}
+@media (prefers-reduced-motion:reduce){#ex.drunk .opts,#ex.drunk .prompt,#ex.drunk .bubble{animation:none;filter:blur(.8px)}#ex .opt.burning::after{animation:none}}
+.mflag.cryst{color:#9fe8ff}

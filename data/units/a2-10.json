@@ -1,0 +1,1901 @@
+{
+ "id": "a2-10",
+ "code": "A2-10",
+ "title": "Envie d'ailleurs ?",
+ "levels": [
+  55,
+  57
+ ],
+ "zone": {
+  "A": "Maleterres de l'Ouest",
+  "H": "Maleterres de l'Ouest"
+ },
+ "intro": {
+  "A": "Dans les Maleterres de l'Ouest, la peste a vidé les fermes et jauni les champs. Drôle d'endroit pour parler vacances ? Au camp du Noroît, on ne rêve pourtant que de ça : la mer, la neige, un lit sans goule en dessous. Prépare ton sac et tes papiers. Au milieu du lac Darrow, sur l'île de Caer Darrow, une école de nécromanciens ouvre ses portes.",
+  "H": "Dans les Maleterres de l'Ouest, la peste a vidé les fermes et jauni les champs. Drôle d'endroit pour parler vacances ? Au Rempart, on ne rêve pourtant que de ça : la mer, la neige, un lit sans goule en dessous. Prépare ton sac et tes papiers. Au milieu du lac Darrow, sur l'île de Caer Darrow, une école de nécromanciens ouvre ses portes."
+ },
+ "km": {
+  "title": "ចង់ទៅឆ្ងាយ?",
+  "intro": {
+   "A": "នៅ Maleterres ខាងលិច ជំងឺធ្វើឲ្យស្រែចម្ការទទេ ហើយស្មៅលឿង។ ប៉ុន្តែគ្រប់គ្នាស្រមៃចង់ទៅលេងឆ្ងាយ៖ សមុទ្រ ព្រិល និងគ្រែដែលគ្មានខ្មោចនៅក្រោម។ រៀបចំកាបូប និងលិខិតរបស់អ្នក។ នៅកណ្ដាលបឹង Darrow សាលាវេទមន្តខ្មៅមួយបើកទ្វារហើយ។",
+   "H": "នៅ Maleterres ខាងលិច ជំងឺធ្វើឲ្យស្រែចម្ការទទេ ហើយស្មៅលឿង។ ប៉ុន្តែគ្រប់គ្នាស្រមៃចង់ទៅលេងឆ្ងាយ៖ សមុទ្រ ព្រិល និងគ្រែដែលគ្មានខ្មោចនៅក្រោម។ រៀបចំកាបូប និងលិខិតរបស់អ្នក។ នៅកណ្ដាលបឹង Darrow សាលាវេទមន្តខ្មៅមួយបើកទ្វារហើយ។"
+  }
+ },
+ "lexicon": [
+  [
+   "ទេសចរណ៍",
+   "le tourisme"
+  ],
+  [
+   "អ្នកនាំផ្លូវ",
+   "le guide"
+  ],
+  [
+   "ផែនទី",
+   "la carte, le plan"
+  ],
+  [
+   "ដំណើរកម្សាន្ត",
+   "l'excursion, le voyage d'agrément"
+  ],
+  [
+   "ផ្សងព្រេង",
+   "l'aventure, partir à l'aventure"
+  ],
+  [
+   "វង្វេង",
+   "se perdre"
+  ],
+  [
+   "លិខិតឆ្លងដែន",
+   "le passeport"
+  ],
+  [
+   "ទិដ្ឋាការ",
+   "le visa"
+  ],
+  [
+   "ព្រលានយន្តហោះ",
+   "l'aéroport"
+  ],
+  [
+   "ជើងយន្តហោះ",
+   "le vol (en avion)"
+  ],
+  [
+   "កក់ទុក",
+   "réserver"
+  ],
+  [
+   "ព្រំដែន",
+   "la frontière"
+  ],
+  [
+   "គយ",
+   "la douane"
+  ],
+  [
+   "ប្រសិនបើ",
+   "si, au cas où"
+  ],
+  [
+   "ស្រមៃ",
+   "imaginer, rêver de"
+  ],
+  [
+   "បំណង",
+   "le souhait, l'intention"
+  ],
+  [
+   "សាកល្បង",
+   "essayer, tester"
+  ],
+  [
+   "ហ៊ាន",
+   "oser"
+  ],
+  [
+   "ក្ដីស្រមៃ",
+   "le rêve (un projet)"
+  ],
+  [
+   "ពន្យារពេល",
+   "repousser, reporter"
+  ],
+  [
+   "លុបចោល",
+   "annuler"
+  ],
+  [
+   "ខក",
+   "rater, manquer"
+  ],
+  [
+   "ធានារ៉ាប់រង",
+   "l'assurance"
+  ],
+  [
+   "ចុះឈ្មោះ",
+   "s'inscrire"
+  ],
+  [
+   "អត្រាប្ដូរប្រាក់",
+   "le taux de change"
+  ],
+  [
+   "កន្លែងស្នាក់នៅ",
+   "l'hébergement"
+  ],
+  [
+   "សម្ភារៈ",
+   "le matériel, l'équipement"
+  ],
+  [
+   "អាវភ្លៀង",
+   "l'imperméable"
+  ],
+  [
+   "ពិល",
+   "la lampe de poche"
+  ],
+  [
+   "តង់",
+   "la tente"
+  ],
+  [
+   "ត្រៀមខ្លួន",
+   "se préparer"
+  ],
+  [
+   "វត្ថុអនុស្សាវរីយ៍",
+   "le souvenir (objet)"
+  ],
+  [
+   "ដើរព្រៃ",
+   "faire de la randonnée"
+  ],
+  [
+   "ភ្លើងជំរុំ",
+   "le feu de camp"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Araj l'Invocateur",
+   "H": "Seigneur Maldazzar"
+  },
+  "story": {
+   "A": "Araj l'Invocateur règne sur les ruines d'Andorhal et n'accorde de visa à personne, sauf aux morts. Montre-lui que tes papiers sont en règle.",
+   "H": "Seigneur Maldazzar recrute des voyageurs pour un aller simple vers la non-vie. Refuse poliment, avec de bonnes conditions."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "curse",
+    "name": "Visa pour l'outre-tombe",
+    "win": "tu le déchires sous son nez : riposte double, et ta capacité de classe se recharge un peu",
+    "lose": "ta capacité de classe est maudite pendant 2 questions",
+    "km": {
+     "name": "ទិដ្ឋាការទៅឋាននរក",
+     "win": "អ្នកហែកវាចោល៖ វាយតបពីរដង ហើយអំណាចរបស់អ្នកត្រឡប់មកវិញបន្តិច",
+     "lose": "អំណាចរបស់អ្នកជាប់បណ្ដាសា ២ សំណួរ"
+    }
+   },
+   "H": {
+    "id": "howl",
+    "name": "Départ en groupe",
+    "win": "tu renvoies les goules à la case départ : riposte double",
+    "lose": "un renfort arrive : 1 cran de plus à abattre",
+    "km": {
+     "name": "ខ្មោចមកជាក្រុម",
+     "win": "អ្នកឲ្យវាត្រឡប់ទៅវិញ៖ វាយតបពីរដង",
+     "lose": "សត្រូវម្នាក់ទៀតមកដល់៖ ត្រូវវាយមួយដងថែម"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Araj គ្រប់គ្រង Andorhal ហើយមិនឲ្យទិដ្ឋាការដល់អ្នករស់ទេ។ បង្ហាញគាត់ថាលិខិតរបស់អ្នកត្រឹមត្រូវ។",
+    "H": "Maldazzar រកអ្នកធ្វើដំណើរ សម្រាប់ដំណើរទៅរកសេចក្ដីស្លាប់ដោយគ្មានត្រឡប់។ បដិសេធដោយសុភាព។"
+   }
+  }
+ },
+ "dungeon": "scholo",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "L'agence de voyages",
+   "giver": {
+    "A": "Chromie",
+    "H": "Chromie"
+   },
+   "story": "Chromie a voyagé partout, et surtout n'importe quand. Elle tient à ce que tu prennes des vacances, même ici, au bord de terres mortes ! Apprends à parler de tourisme, de cartes et de guides.",
+   "km": {
+    "title": "ទីភ្នាក់ងារទេសចរណ៍",
+    "story": "Chromie ធ្លាប់ទៅគ្រប់ទីកន្លែង និងគ្រប់សម័យ។ គាត់ចង់ឲ្យអ្នកទៅលេង ទោះបីនៅជិតដីងាប់នេះក៏ដោយ! រៀននិយាយពីទេសចរណ៍ ផែនទី និងអ្នកនាំផ្លូវ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ទេសចរណ៍",
+       "le tourisme"
+      ],
+      [
+       "អ្នកនាំផ្លូវ",
+       "le guide"
+      ],
+      [
+       "ផែនទី",
+       "la carte, le plan"
+      ],
+      [
+       "ដំណើរកម្សាន្ត",
+       "l'excursion, le voyage d'agrément"
+      ],
+      [
+       "ផ្សងព្រេង",
+       "l'aventure, partir à l'aventure"
+      ],
+      [
+       "វង្វេង",
+       "se perdre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Nous nous sommes perdus dans la forêt. »",
+     "opts": [
+      "យើងវង្វេងក្នុងព្រៃ",
+      "យើងដើរលេងក្នុងព្រៃ",
+      "យើងគេងក្នុងព្រៃ"
+     ],
+     "a": "យើងវង្វេងក្នុងព្រៃ",
+     "km": {
+      "q": "គ្មានផ្លូវ គ្មានសញ្ញា គ្មានអ៊ីនធឺណិត។ អ្នកមិនដឹងថានៅឯណា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អ្នកនាំផ្លូវរបស់យើងនិយាយបានបួនភាសា",
+     "q": "Que sait-on du guide ?",
+     "opts": [
+      "il est polyglotte",
+      "il connaît quatre pays",
+      "il travaille quatre jours par semaine"
+     ],
+     "a": "il est polyglotte",
+     "km": {
+      "q": "អ្នកនាំផ្លូវយ៉ាងម៉េច?",
+      "opts": [
+       "ចេះភាសាច្រើន",
+       "ស្គាល់បួនប្រទេស",
+       "ធ្វើការបួនថ្ងៃ"
+      ],
+      "a": "ចេះភាសាច្រើន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "បងចូលចិត្តដំណើរកម្សាន្តបែបណា?",
+     "fr": "Quel genre de voyage tu aimes ?",
+     "opts": [
+      "ខ្ញុំចូលចិត្តផ្សងព្រេងក្នុងព្រៃ",
+      "ខ្ញុំចូលចិត្តបង់ពន្ធរាល់ខែ",
+      "ខ្ញុំចូលចិត្តពណ៌ខៀវចាស់"
+     ],
+     "a": "ខ្ញុំចូលចិត្តផ្សងព្រេងក្នុងព្រៃ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមើល___ ដើម្បីរកផ្លូវទៅប្រាសាទ",
+     "fr": "Je regarde la carte pour trouver le chemin du temple.",
+     "opts": [
+      "ផែនទី",
+      "ទេសចរណ៍",
+      "តង់"
+     ],
+     "a": "ផែនទី"
+    },
+    {
+     "t": "o",
+     "fr": "Le tourisme crée beaucoup d'emplois.",
+     "words": [
+      "ទេសចរណ៍",
+      "បង្កើត",
+      "ការងារ",
+      "ច្រើន"
+     ],
+     "km": {
+      "fr": "សណ្ឋាគារ ហាង តុកតុក… គ្រប់គ្នារកលុយបានពីភ្ញៀវ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Des personnes",
+      "Pour s'orienter"
+     ],
+     "items": [
+      [
+       "អ្នកនាំផ្លូវ",
+       0
+      ],
+      [
+       "ទេសចរ",
+       0
+      ],
+      [
+       "អ្នកបើកបរ",
+       0
+      ],
+      [
+       "មគ្គុទ្ទេសក៍",
+       0
+      ],
+      [
+       "ផែនទី",
+       1
+      ],
+      [
+       "សញ្ញា",
+       1
+      ],
+      [
+       "ផ្លូវ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មនុស្ស",
+       "សម្រាប់រកផ្លូវ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous partons à l'aventure sans plan. »",
+     "toks": [
+      "យើងចេញ",
+      "វង្វេង",
+      "ដោយគ្មានគម្រោង"
+     ],
+     "bad": 1,
+     "fix": "យើងចេញផ្សងព្រេងដោយគ្មានគម្រោង",
+     "km": {
+      "ctx": "អ្នកគ្មានសណ្ឋាគារ គ្មានម៉ោង… សប្បាយណាស់!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la carte, le plan » en khmer.",
+     "a": [
+      "ផែនទី"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រដាសដែលបង្ហាញផ្លូវ ភ្នំ និងទន្លេ។ (ផែន…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អ្នកនាំផ្លូវមិនដែលវង្វេងទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« L'excursion dure trois jours. »",
+     "opts": [
+      "ដំណើរកម្សាន្តនេះមានរយៈពេលបីថ្ងៃ",
+      "ដំណើរកម្សាន្តនេះតម្លៃបីរយ",
+      "ដំណើរកម្សាន្តនេះចេញម៉ោងបី"
+     ],
+     "a": "ដំណើរកម្សាន្តនេះមានរយៈពេលបីថ្ងៃ",
+     "km": {
+      "q": "ចេញថ្ងៃសុក្រ ត្រឡប់មកវិញថ្ងៃអាទិត្យ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្មានអ្នកនាំផ្លូវទេ កុំចូលរូងភ្នំនេះ",
+     "q": "Quel conseil donne-t-on ?",
+     "opts": [
+      "ne pas visiter la grotte seul",
+      "apporter à manger pour la grotte",
+      "entrer dans la grotte le matin"
+     ],
+     "a": "ne pas visiter la grotte seul",
+     "km": {
+      "q": "គេណែនាំអី?",
+      "opts": [
+       "កុំចូលម្នាក់ឯង",
+       "យកអាហារទៅ",
+       "ចូលពេលព្រឹក"
+      ],
+      "a": "កុំចូលម្នាក់ឯង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ទូរសព្ទអស់ថ្ម ខ្ញុំក៏___ផ្លូវ",
+     "fr": "Mon téléphone n'avait plus de batterie, et je me suis perdu.",
+     "opts": [
+      "វង្វេង",
+      "ដើរព្រៃ",
+      "កក់ទុក"
+     ],
+     "a": "វង្វេង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "បងធ្លាប់ទៅផ្សងព្រេងទេ?",
+     "fr": "Tu es déjà parti à l'aventure ?",
+     "opts": [
+      "ធ្លាប់ ខ្ញុំដើរកាត់ភ្នំពីរសប្ដាហ៍",
+      "ធ្លាប់ ខ្ញុំមើលផែនទីបារាំង",
+      "មិនធ្លាប់ ខ្ញុំញ៉ាំរាល់ថ្ងៃ"
+     ],
+     "a": "ធ្លាប់ ខ្ញុំដើរកាត់ភ្នំពីរសប្ដាហ៍"
+    },
+    {
+     "t": "o",
+     "fr": "Beaucoup de touristes visitent Angkor.",
+     "words": [
+      "ទេសចរច្រើន",
+      "មកលេង",
+      "ប្រាសាទ",
+      "អង្គរ"
+     ],
+     "km": {
+      "fr": "រាល់ថ្ងៃ គេថតរូបថ្ងៃរះនៅមុខប្រាសាទ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le guide » en khmer.",
+     "a": [
+      "អ្នកនាំផ្លូវ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលដើរមុខ ហើយពន្យល់រឿងប្រាសាទ។ (អ្នក…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je préfère voyager sans guide. »",
+     "opts": [
+      "ខ្ញុំចូលចិត្តធ្វើដំណើរដោយគ្មានអ្នកនាំផ្លូវ",
+      "ខ្ញុំចូលចិត្តធ្វើដំណើរជាមួយអ្នកនាំផ្លូវ",
+      "ខ្ញុំចង់ធ្វើជាអ្នកនាំផ្លូវ"
+     ],
+     "a": "ខ្ញុំចូលចិត្តធ្វើដំណើរដោយគ្មានអ្នកនាំផ្លូវ",
+     "km": {
+      "q": "អ្នកចង់មានសេរី ហើយរកផ្លូវដោយខ្លួនឯង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដំណើរកម្សាន្តនេះសម្រាប់មនុស្សមានកម្លាំង ត្រូវដើរប្រាំមួយម៉ោង",
+     "q": "À qui s'adresse cette sortie ?",
+     "opts": [
+      "à de bons marcheurs",
+      "aux familles avec bébés",
+      "à ceux qui aiment le bateau"
+     ],
+     "a": "à de bons marcheurs",
+     "km": {
+      "q": "សម្រាប់អ្នកណា?",
+      "opts": [
+       "អ្នកដើរបានយូរ",
+       "គ្រួសារមានទារក",
+       "អ្នកចូលចិត្តទូក"
+      ],
+      "a": "អ្នកដើរបានយូរ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Papiers, s'il vous plaît !",
+   "giver": {
+    "A": "Alchimiste Arbington",
+    "H": "Apothicaire Dithers"
+   },
+   "story": "Pour franchir la frontière des Maleterres, il faut montrer patte blanche… et un papier, et un tampon, et encore un autre papier. Apprends à te débrouiller à l'aéroport comme à la douane.",
+   "km": {
+    "title": "សូមបង្ហាញលិខិត!",
+    "story": "ដើម្បីឆ្លងព្រំដែន Maleterres ត្រូវមានក្រដាសមួយ ត្រាមួយ ហើយក្រដាសមួយទៀត។ រៀននិយាយនៅព្រលានយន្តហោះ និងនៅគយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "mail",
+     "label": "Message de l'agence Chromie Voyages",
+     "title": "ដំណើររបស់បងទៅកែប",
+     "lines": [
+      "សួស្តីបង!",
+      "ខ្ញុំបានកក់ទុកបន្ទប់មួយឲ្យបង ពីថ្ងៃទីដប់ ដល់ថ្ងៃទីដប់បី។",
+      "រថយន្តចេញពីភ្នំពេញម៉ោងប្រាំពីរ សូមមកមុនកន្លះម៉ោង។",
+      "ប្រសិនបើភ្លៀងខ្លាំង ដំណើរទៅកោះទន្សាយនឹងពន្យារពេលមួយថ្ងៃ។",
+      "អាហារពេលព្រឹករួមបញ្ចូលហើយ តែអាហារថ្ងៃត្រង់ បងបង់ខ្លួនឯង។",
+      "បើបងចង់លុបចោល សូមប្រាប់មុនថ្ងៃទីប្រាំ ទើបយើងសងលុយវិញ។",
+      "សង្ឃឹមថាបងនឹងសប្បាយ!",
+      "Chromie"
+     ],
+     "km": {
+      "label": "សារពី Chromie"
+     }
+    },
+    "qs": [
+     {
+      "q": "À quelle heure faut-il arriver au départ ?",
+      "opts": [
+       "à six heures et demie",
+       "à sept heures",
+       "à sept heures et demie"
+      ],
+      "km": {
+       "q": "ត្រូវមកដល់ម៉ោងប៉ុន្មាន?",
+       "opts": [
+        "៦ កន្លះ",
+        "៧",
+        "៧ កន្លះ"
+       ]
+      }
+     },
+     {
+      "q": "Que se passe-t-il en cas de forte pluie ?",
+      "opts": [
+       "la visite de l'île est décalée",
+       "le voyage est remboursé",
+       "on visite un musée à la place"
+      ],
+      "km": {
+       "q": "បើភ្លៀងខ្លាំង មានអី?",
+       "opts": [
+        "ទៅកោះនៅថ្ងៃក្រោយ",
+        "គេសងលុយ",
+        "ទៅសារមន្ទីរវិញ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui n'est pas compris dans le prix ?",
+      "opts": [
+       "le repas de midi",
+       "le petit déjeuner",
+       "la chambre"
+      ],
+      "km": {
+       "q": "អ្វីដែលមិនរួមក្នុងតម្លៃ?",
+       "opts": [
+        "បាយថ្ងៃ",
+        "អាហារព្រឹក",
+        "បន្ទប់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "លិខិតឆ្លងដែន",
+       "le passeport"
+      ],
+      [
+       "ទិដ្ឋាការ",
+       "le visa"
+      ],
+      [
+       "ព្រលានយន្តហោះ",
+       "l'aéroport"
+      ],
+      [
+       "ជើងយន្តហោះ",
+       "le vol (en avion)"
+      ],
+      [
+       "កក់ទុក",
+       "réserver"
+      ],
+      [
+       "គយ",
+       "la douane"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Mon passeport est périmé. »",
+     "opts": [
+      "លិខិតឆ្លងដែនខ្ញុំផុតកំណត់ហើយ",
+      "លិខិតឆ្លងដែនខ្ញុំទើបតែធ្វើថ្មី",
+      "លិខិតឆ្លងដែនខ្ញុំនៅក្នុងកាបូប"
+     ],
+     "a": "លិខិតឆ្លងដែនខ្ញុំផុតកំណត់ហើយ",
+     "km": {
+      "q": "អ្នកមើលថ្ងៃខែនៅលើវា៖ ឆ្នាំមុន! អ្នកមិនអាចធ្វើដំណើរបានទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជើងយន្តហោះទៅប៉ារីសយឺតពីរម៉ោង សូមអភ័យទោស",
+     "q": "Quelle est la nouvelle pour les passagers ?",
+     "opts": [
+      "le départ est retardé",
+      "la porte a changé",
+      "l'avion est complet"
+     ],
+     "a": "le départ est retardé",
+     "km": {
+      "q": "មានព័ត៌មានអី?",
+      "opts": [
+       "យន្តហោះមិនចេញទាន់ម៉ោង",
+       "ប្ដូរទ្វារ",
+       "យន្តហោះពេញ"
+      ],
+      "a": "យន្តហោះមិនចេញទាន់ម៉ោង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "បងមានអ្វីត្រូវប្រកាសនៅគយទេ?",
+     "fr": "Vous avez quelque chose à déclarer ?",
+     "opts": [
+      "អត់មានទេ មានតែសម្លៀកបំពាក់",
+      "អត់មានទេ ខ្ញុំមកពីម្សិលមិញ",
+      "មាន ខ្ញុំអាយុសាមសិប"
+     ],
+     "a": "អត់មានទេ មានតែសម្លៀកបំពាក់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___បន្ទប់មួយសម្រាប់បីយប់ តាមអ៊ីនធឺណិត",
+     "fr": "J'ai réservé une chambre pour trois nuits sur internet.",
+     "opts": [
+      "កក់ទុក",
+      "វង្វេង",
+      "បង្ហាញ"
+     ],
+     "a": "កក់ទុក"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut un visa pour entrer au Cambodge.",
+     "words": [
+      "ត្រូវមាន",
+      "ទិដ្ឋាការ",
+      "ដើម្បីចូល",
+      "កម្ពុជា"
+     ],
+     "km": {
+      "fr": "មិត្តបារាំងចង់មកលេងអ្នក។ ប៉ូលិសនឹងបិទត្រាមួយក្នុងលិខិតគាត់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "À l'aéroport",
+      "Sur la route"
+     ],
+     "items": [
+      [
+       "ជើងយន្តហោះ",
+       0
+      ],
+      [
+       "គយ",
+       0
+      ],
+      [
+       "លិខិតឆ្លងដែន",
+       0
+      ],
+      [
+       "ពិនិត្យវ៉ាលី",
+       0
+      ],
+      [
+       "រថយន្តក្រុង",
+       1
+      ],
+      [
+       "កកស្ទះ",
+       1
+      ],
+      [
+       "ម៉ូតូ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅព្រលានយន្តហោះ",
+       "នៅលើផ្លូវ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'aéroport est loin de la ville. »",
+     "toks": [
+      "គយ",
+      "នៅ",
+      "ឆ្ងាយពីក្រុង"
+     ],
+     "bad": 0,
+     "fix": "ព្រលានយន្តហោះនៅឆ្ងាយពីក្រុង",
+     "km": {
+      "ctx": "អ្នកត្រូវចេញពីផ្ទះមួយម៉ោងមុន ដើម្បីទៅជិះយន្តហោះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la frontière » en khmer.",
+     "a": [
+      "ព្រំដែន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ខ្សែរវាងប្រទេសពីរ។ (ព្រំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ព្រលានយន្តហោះថ្មីធំណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je voudrais réserver deux places. »",
+     "opts": [
+      "ខ្ញុំចង់កក់ទុកពីរកន្លែង",
+      "ខ្ញុំចង់លុបពីរកន្លែង",
+      "ខ្ញុំចង់លក់ពីរកន្លែង"
+     ],
+     "a": "ខ្ញុំចង់កក់ទុកពីរកន្លែង",
+     "km": {
+      "q": "អ្នកនិងមិត្តចង់ទៅថ្ងៃសៅរ៍។ អ្នកតេទៅក្រុមហ៊ុនឡានក្រុង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅគយ គេបើកវ៉ាលីខ្ញុំ ហើយដកត្រីងៀតចេញ",
+     "q": "Qu'est-ce qu'on lui a confisqué ?",
+     "opts": [
+      "du poisson séché",
+      "une bouteille de parfum",
+      "un couteau"
+     ],
+     "a": "du poisson séché",
+     "km": {
+      "q": "គេយកអីពីគាត់?",
+      "opts": [
+       "អាហារពីសមុទ្រ",
+       "ទឹកអប់",
+       "កាំបិត"
+      ],
+      "a": "អាហារពីសមុទ្រ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំភ្លេច___ បើអត់ បងឡើងយន្តហោះមិនបានទេ",
+     "fr": "N'oublie pas ton passeport, sinon tu ne pourras pas monter dans l'avion.",
+     "opts": [
+      "លិខិតឆ្លងដែន",
+      "ផែនទី",
+      "តង់"
+     ],
+     "a": "លិខិតឆ្លងដែន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "ជើងយន្តហោះបងម៉ោងប៉ុន្មាន?",
+     "fr": "Ton vol est à quelle heure ?",
+     "opts": [
+      "ម៉ោងប្រាំមួយព្រឹក ខ្ញុំត្រូវក្រោកម៉ោងបី",
+      "ម៉ោងប្រាំមួយព្រឹក វាពណ៌ស",
+      "នៅព្រំដែន ជាមួយប៉ូលិស"
+     ],
+     "a": "ម៉ោងប្រាំមួយព្រឹក ខ្ញុំត្រូវក្រោកម៉ោងបី"
+    },
+    {
+     "t": "o",
+     "fr": "Le bus traverse la frontière à midi.",
+     "words": [
+      "រថយន្តក្រុង",
+      "ឆ្លង",
+      "ព្រំដែន",
+      "ម៉ោងដប់ពីរ"
+     ],
+     "km": {
+      "fr": "អ្នកជិះពីភ្នំពេញទៅហូជីមិញ។ ពេលថ្ងៃត្រង់ អ្នកប្ដូរប្រទេស។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le visa » en khmer.",
+     "a": [
+      "ទិដ្ឋាការ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ត្រាក្នុងលិខិតឆ្លងដែន អនុញ្ញាតឲ្យចូលប្រទេសមួយ។ (ទិ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le vol est complet. »",
+     "opts": [
+      "ជើងយន្តហោះពេញហើយ",
+      "ជើងយន្តហោះដល់ហើយ",
+      "ជើងយន្តហោះទទេ"
+     ],
+     "a": "ជើងយន្តហោះពេញហើយ",
+     "km": {
+      "q": "គ្មានកៅអីនៅសល់សូម្បីតែមួយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទិដ្ឋាការមានសុពលភាពមួយខែ បើចង់នៅយូរ ត្រូវបង់ថែម",
+     "q": "Que faut-il faire pour rester plus d'un mois ?",
+     "opts": [
+      "payer une prolongation",
+      "sortir du pays et revenir",
+      "écrire à l'ambassade"
+     ],
+     "a": "payer une prolongation",
+     "km": {
+      "q": "ចង់នៅលើសមួយខែ ធ្វើម៉េច?",
+      "opts": [
+       "ឲ្យលុយបន្ថែម",
+       "ចេញ រួចចូលវិញ",
+       "សរសេរទៅស្ថានទូត"
+      ],
+      "a": "ឲ្យលុយបន្ថែម"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Et si…",
+   "giver": {
+    "A": "Chromie",
+    "H": "Chromie"
+   },
+   "story": "Avec Chromie, une seule question fait bifurquer le temps : « et si… ? » Apprends à faire des hypothèses, à dire ce que tu espères et ce que tu voudrais que les autres fassent.",
+   "km": {
+    "title": "បើ…",
+    "story": "ជាមួយ Chromie សំណួរមួយប្ដូរពេលវេលា៖ «បើ…?» រៀននិយាយពីអ្វីដែលអាចកើតឡើង អ្វីដែលអ្នកសង្ឃឹម និងអ្វីដែលអ្នកចង់ឲ្យគេធ្វើ។"
+   },
+   "co": {
+    "title": "Au comptoir de Chromie",
+    "km": {
+     "title": "រៀបចំដំណើរ"
+    },
+    "lines": [
+     {
+      "who": "Chromie",
+      "v": "f",
+      "km": "សួស្តី! បងស្រមៃចង់ទៅណា?"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំចង់ទៅមណ្ឌលគិរី តែខ្ញុំខ្លាចភ្លៀង។"
+     },
+     {
+      "who": "Chromie",
+      "v": "f",
+      "km": "បើបងទៅខែធ្នូ អាកាសធាតុត្រជាក់ ហើយគ្មានភ្លៀងទេ។"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ល្អណាស់! ខ្ញុំចង់ឲ្យប្រពន្ធខ្ញុំទៅដែរ តែគាត់មិនហ៊ានដើរព្រៃទេ។"
+     },
+     {
+      "who": "Chromie",
+      "v": "f",
+      "km": "មិនអីទេ! ពេលបងដើរព្រៃ គាត់អាចនៅមើលទឹកធ្លាក់ ហើយផឹកកាហ្វេក្នុងស្រុក។"
+     },
+     {
+      "who": "Le client",
+      "v": "m",
+      "km": "ខ្ញុំសង្ឃឹមថាគាត់យល់ព្រម។ ខ្ញុំនឹងសួរគាត់យប់នេះ ហើយតេមកបងស្អែក។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pourquoi Chromie conseille-t-elle décembre ?",
+      "opts": [
+       "il fait frais et sec",
+       "c'est moins cher",
+       "il y a une fête"
+      ],
+      "km": {
+       "q": "ហេតុអី Chromie ឲ្យទៅខែធ្នូ?",
+       "opts": [
+        "មិនក្ដៅ មិនភ្លៀង",
+        "ថោកជាង",
+        "មានបុណ្យ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui inquiète la femme du client ?",
+      "opts": [
+       "la marche en forêt",
+       "le prix du voyage",
+       "le café trop fort"
+      ],
+      "km": {
+       "q": "ប្រពន្ធគាត់ខ្លាចអី?",
+       "opts": [
+        "ដើរក្នុងព្រៃ",
+        "តម្លៃ",
+        "កាហ្វេ"
+       ]
+      }
+     },
+     {
+      "q": "Que va faire le client avant de réserver ?",
+      "opts": [
+       "en parler à sa femme",
+       "consulter la météo",
+       "comparer les prix"
+      ],
+      "km": {
+       "q": "មុនកក់ទុក គាត់ធ្វើអី?",
+       "opts": [
+        "សួរប្រពន្ធ",
+        "មើលអាកាសធាតុ",
+        "មើលតម្លៃ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រសិនបើ",
+       "si, au cas où"
+      ],
+      [
+       "ស្រមៃ",
+       "imaginer, rêver de"
+      ],
+      [
+       "បំណង",
+       "le souhait, l'intention"
+      ],
+      [
+       "សាកល្បង",
+       "essayer, tester"
+      ],
+      [
+       "ហ៊ាន",
+       "oser"
+      ],
+      [
+       "ក្ដីស្រមៃ",
+       "le rêve (un projet)"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Si j'ai de l'argent, j'irai au Japon. »",
+     "opts": [
+      "បើខ្ញុំមានលុយ ខ្ញុំនឹងទៅជប៉ុន",
+      "ខ្ញុំមានលុយ ហើយខ្ញុំទៅជប៉ុនហើយ",
+      "ខ្ញុំគ្មានលុយ ទើបខ្ញុំមកពីជប៉ុន"
+     ],
+     "a": "បើខ្ញុំមានលុយ ខ្ញុំនឹងទៅជប៉ុន",
+     "km": {
+      "q": "ឥឡូវអ្នកកំពុងសន្សំ។ អ្នកគិតពីថ្ងៃក្រោយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំសង្ឃឹមថាស្អែកមេឃស្រឡះ យើងនឹងជិះទូក",
+     "q": "Que souhaite-t-elle pour demain ?",
+     "opts": [
+      "du beau temps",
+      "un bateau plus grand",
+      "une journée de repos"
+     ],
+     "a": "du beau temps",
+     "km": {
+      "q": "ស្អែក គាត់ចង់បានអី?",
+      "opts": [
+       "គ្មានភ្លៀង",
+       "ទូកធំ",
+       "ថ្ងៃសម្រាក"
+      ],
+      "a": "គ្មានភ្លៀង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "បើបងឈ្នះឆ្នោត បងនឹងធ្វើអី?",
+     "fr": "Si tu gagnes au loto, tu feras quoi ?",
+     "opts": [
+      "ខ្ញុំនឹងដើរជុំវិញពិភពលោក",
+      "ខ្ញុំបានដើរម្សិលមិញ",
+      "ខ្ញុំធ្លាប់ចាញ់ឆ្នោត"
+     ],
+     "a": "ខ្ញុំនឹងដើរជុំវិញពិភពលោក"
+    },
+    {
+     "t": "g",
+     "q": "___បងមានបញ្ហា សូមតេមកខ្ញុំ",
+     "fr": "Au cas où tu aurais un problème, appelle-moi.",
+     "opts": [
+      "ប្រសិនបើ",
+      "ទោះបី",
+      "ដោយសារ"
+     ],
+     "a": "ប្រសិនបើ"
+    },
+    {
+     "t": "o",
+     "fr": "Je veux que tu viennes avec moi.",
+     "words": [
+      "ខ្ញុំ",
+      "ចង់ឲ្យ",
+      "បងមក",
+      "ជាមួយខ្ញុំ"
+     ],
+     "km": {
+      "fr": "អ្នកមិនចង់ទៅម្នាក់ឯងទេ។ អ្នកសុំមិត្ត។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Je rêve",
+      "Je passe à l'action"
+     ],
+     "items": [
+      [
+       "ស្រមៃ",
+       0
+      ],
+      [
+       "ក្ដីស្រមៃ",
+       0
+      ],
+      [
+       "បំណង",
+       0
+      ],
+      [
+       "សង្ឃឹម",
+       0
+      ],
+      [
+       "សាកល្បង",
+       1
+      ],
+      [
+       "ហ៊ាន",
+       1
+      ],
+      [
+       "ចាប់ផ្ដើម",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "គិតក្នុងចិត្ត",
+       "ធ្វើពិតប្រាកដ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je n'ose pas sauter dans l'eau. »",
+     "toks": [
+      "ខ្ញុំមិន",
+      "សាកល្បង",
+      "លោតចូលទឹកទេ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំមិនហ៊ានលោតចូលទឹកទេ",
+     "km": {
+      "ctx": "ច្រាំងខ្ពស់ណាស់ ហើយជើងអ្នកញ័រ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « essayer, tester » en khmer.",
+     "a": [
+      "សាកល្បង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើម្ដងមើលសិន ដើម្បីដឹងថាល្អឬអត់។ (សាក…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ក្ដីស្រមៃរបស់ខ្ញុំគឺទៅមើលព្រិល"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'espère que tu vas bien. »",
+     "opts": [
+      "ខ្ញុំសង្ឃឹមថាបងសុខសប្បាយ",
+      "ខ្ញុំដឹងថាបងឈឺ",
+      "ខ្ញុំចង់ឲ្យបងទៅផ្ទះ"
+     ],
+     "a": "ខ្ញុំសង្ឃឹមថាបងសុខសប្បាយ",
+     "km": {
+      "q": "អ្នកសរសេរសំបុត្រទៅមិត្តឆ្ងាយ។ នេះជាឃ្លាទីមួយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាក់ចង់ឲ្យខ្ញុំធ្វើគ្រូពេទ្យ តែខ្ញុំចង់គូររូប",
+     "q": "Quel est le désaccord ?",
+     "opts": [
+      "la mère rêve d'un autre métier pour elle",
+      "la mère refuse de payer les études",
+      "la mère n'aime pas ses dessins"
+     ],
+     "a": "la mère rêve d'un autre métier pour elle",
+     "km": {
+      "q": "គាត់មិនត្រូវគ្នានឹងម៉ាក់រឿងអី?",
+      "opts": [
+       "ការងារនៅថ្ងៃក្រោយ",
+       "លុយរៀន",
+       "គំនូរ"
+      ],
+      "a": "ការងារនៅថ្ងៃក្រោយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "បើភ្លៀង យើង___នៅផ្ទះ",
+     "fr": "S'il pleut, nous resterons à la maison.",
+     "opts": [
+      "នឹង",
+      "បាន",
+      "ធ្លាប់"
+     ],
+     "a": "នឹង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "បងមានបំណងអីឆ្នាំនេះ?",
+     "fr": "C'est quoi, ton souhait cette année ?",
+     "opts": [
+      "រៀនខ្មែរឲ្យបានច្បាស់",
+      "ឆ្នាំមុនខ្ញុំនៅបារាំង",
+      "ថ្ងៃនេះថ្ងៃអង្គារ"
+     ],
+     "a": "រៀនខ្មែរឲ្យបានច្បាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Imagine que nous vivons au bord de la mer.",
+     "words": [
+      "ស្រមៃមើល",
+      "ថាយើងរស់នៅ",
+      "ក្បែរ",
+      "សមុទ្រ"
+     ],
+     "km": {
+      "fr": "បិទភ្នែក… រលក ខ្យល់ ហើយផ្ទះតូចមួយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « oser » en khmer.",
+     "a": [
+      "ហ៊ាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិនខ្លាច ហើយធ្វើ។ (ហ៊…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Si tu ne te dépêches pas, tu vas rater le bus. »",
+     "opts": [
+      "បើបងមិនប្រញាប់ បងនឹងខករថយន្តក្រុង",
+      "បើបងប្រញាប់ បងនឹងខករថយន្តក្រុង",
+      "បងមិនប្រញាប់ ព្រោះបងខករថយន្តហើយ"
+     ],
+     "a": "បើបងមិនប្រញាប់ បងនឹងខករថយន្តក្រុង",
+     "km": {
+      "q": "នៅសល់ប្រាំនាទី ហើយមិត្តអ្នកនៅដុសធ្មេញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើខ្ញុំប្រឡងជាប់ ប៉ានឹងទិញម៉ូតូឲ្យខ្ញុំ",
+     "q": "À quelle condition aura-t-elle une moto ?",
+     "opts": [
+      "si elle réussit son examen",
+      "si elle économise assez",
+      "si elle apprend à conduire"
+     ],
+     "a": "si elle réussit son examen",
+     "km": {
+      "q": "គាត់បានម៉ូតូ បើ…?",
+      "opts": [
+       "ប្រឡងបានល្អ",
+       "សន្សំលុយគ្រប់",
+       "រៀនបើកបរ"
+      ],
+      "a": "ប្រឡងបានល្អ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Contretemps",
+   "giver": {
+    "A": "Alchimiste Arbington",
+    "H": "Apothicaire Dithers"
+   },
+   "story": "Un pont coupé, une goule sur la voie, un griffon enrhumé : aucun voyage ne se passe comme prévu. Apprends à gérer les imprévus : reporter, annuler, changer de l'argent et trouver où dormir.",
+   "km": {
+    "title": "មានបញ្ហាតាមផ្លូវ",
+    "story": "ស្ពានដាច់ ខ្មោចនៅលើផ្លូវ សត្វហោះផ្ដាសាយ៖ គ្មានដំណើរណាដូចគម្រោងទេ។ រៀនពន្យារពេល លុបចោល ប្ដូរលុយ និងរកកន្លែងគេង។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពន្យារពេល",
+       "repousser, reporter"
+      ],
+      [
+       "លុបចោល",
+       "annuler"
+      ],
+      [
+       "ខក",
+       "rater, manquer"
+      ],
+      [
+       "ធានារ៉ាប់រង",
+       "l'assurance"
+      ],
+      [
+       "ចុះឈ្មោះ",
+       "s'inscrire"
+      ],
+      [
+       "កន្លែងស្នាក់នៅ",
+       "l'hébergement"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le concert est annulé. »",
+     "opts": [
+      "ការប្រគំតន្ត្រីត្រូវលុបចោល",
+      "ការប្រគំតន្ត្រីចាប់ផ្ដើមហើយ",
+      "ការប្រគំតន្ត្រីឥតគិតថ្លៃ"
+     ],
+     "a": "ការប្រគំតន្ត្រីត្រូវលុបចោល",
+     "km": {
+      "q": "តារាចម្រៀងឈឺ។ គ្មានអ្វីមើលយប់នេះទេ គេសងលុយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងពន្យារពេលប្រជុំទៅសប្ដាហ៍ក្រោយ",
+     "q": "Quand aura lieu la réunion ?",
+     "opts": [
+      "plus tard que prévu",
+      "plus tôt que prévu",
+      "jamais"
+     ],
+     "a": "plus tard que prévu",
+     "km": {
+      "q": "ប្រជុំពេលណា?",
+      "opts": [
+       "យឺតជាងគម្រោង",
+       "លឿនជាងគម្រោង",
+       "គ្មានទេ"
+      ],
+      "a": "យឺតជាងគម្រោង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "បងមានធានារ៉ាប់រងធ្វើដំណើរទេ?",
+     "fr": "Tu as une assurance voyage ?",
+     "opts": [
+      "មាន បើឈឺ គេបង់ថ្លៃពេទ្យឲ្យ",
+      "មាន ខ្ញុំទិញវានៅហាងបន្លែ",
+      "អត់ទេ ខ្ញុំគ្មានសក់"
+     ],
+     "a": "មាន បើឈឺ គេបង់ថ្លៃពេទ្យឲ្យ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំក្រោកយឺត ហើយខ្ញុំ___ជើងយន្តហោះ",
+     "fr": "Je me suis levé tard et j'ai raté mon vol.",
+     "opts": [
+      "ខក",
+      "កក់ទុក",
+      "ចុះឈ្មោះ"
+     ],
+     "a": "ខក"
+    },
+    {
+     "t": "o",
+     "fr": "Quel est le taux de change aujourd'hui ?",
+     "words": [
+      "អត្រាប្ដូរប្រាក់",
+      "ថ្ងៃនេះ",
+      "ប៉ុន្មាន?"
+     ],
+     "km": {
+      "fr": "អ្នកមានដុល្លារ ហើយចង់បានរៀល។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le voyage se passe mal",
+      "Le voyage s'organise"
+     ],
+     "items": [
+      [
+       "ខក",
+       0
+      ],
+      [
+       "លុបចោល",
+       0
+      ],
+      [
+       "វង្វេង",
+       0
+      ],
+      [
+       "យឺត",
+       0
+      ],
+      [
+       "កក់ទុក",
+       1
+      ],
+      [
+       "ចុះឈ្មោះ",
+       1
+      ],
+      [
+       "ត្រៀមខ្លួន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មានបញ្ហា",
+       "រៀបចំ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nous cherchons un hébergement pas cher. »",
+     "toks": [
+      "យើងរក",
+      "អត្រាប្ដូរប្រាក់",
+      "ថោក"
+     ],
+     "bad": 1,
+     "fix": "យើងរកកន្លែងស្នាក់នៅថោក",
+     "km": {
+      "ctx": "យប់ហើយ អ្នកហត់ ហើយអ្នកមានលុយតិច។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « s'inscrire » en khmer.",
+     "a": [
+      "ចុះឈ្មោះ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សរសេរឈ្មោះខ្លួនឯងក្នុងបញ្ជី ដើម្បីរៀន ឬចូលរួម។ (ចុះ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គេលុបចោលជើងយន្តហោះរបស់ខ្ញុំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "On peut reporter le rendez-vous ?",
+     "opts": [
+      "យើងពន្យារពេលណាត់បានទេ?",
+      "យើងលុបពេលណាត់ហើយមែនទេ?",
+      "យើងមានណាត់ប៉ុន្មានដង?"
+     ],
+     "a": "យើងពន្យារពេលណាត់បានទេ?",
+     "km": {
+      "q": "ថ្ងៃស្អែកអ្នករវល់។ អ្នកចង់ជួបគេថ្ងៃផ្សេង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ធានារ៉ាប់រងសងតែពាក់កណ្ដាល ព្រោះខ្ញុំគ្មានវិក្កយបត្រ",
+     "q": "Pourquoi n'est-elle pas entièrement remboursée ?",
+     "opts": [
+      "il lui manque un justificatif",
+      "elle a appelé trop tard",
+      "le vol n'a pas été prouvé"
+     ],
+     "a": "il lui manque un justificatif",
+     "km": {
+      "q": "ហេតុអីគេសងមិនគ្រប់?",
+      "opts": [
+       "ខ្វះក្រដាសពីហាង",
+       "តេយឺតពេក",
+       "គ្មានសាក្សី"
+      ],
+      "a": "ខ្វះក្រដាសពីហាង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ត្រូវ___មុនថ្ងៃសុក្រ កន្លែងនៅសល់តិចណាស់",
+     "fr": "Il faut s'inscrire avant vendredi, il reste très peu de places.",
+     "opts": [
+      "ចុះឈ្មោះ",
+      "លុបចោល",
+      "វង្វេង"
+     ],
+     "a": "ចុះឈ្មោះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "ស្ពានដាច់ហើយ យើងធ្វើម៉េច?",
+     "fr": "Le pont est coupé, qu'est-ce qu'on fait ?",
+     "opts": [
+      "ពន្យារពេលដំណើរមួយថ្ងៃសិន",
+      "កក់ទុកស្ពានមួយទៀតសិន",
+      "ចុះឈ្មោះរៀនហែលទឹកសិន"
+     ],
+     "a": "ពន្យារពេលដំណើរមួយថ្ងៃសិន"
+    },
+    {
+     "t": "o",
+     "fr": "Dépêche-toi, on va rater le train !",
+     "words": [
+      "លឿនឡើង",
+      "យើងនឹង",
+      "ខក",
+      "រថភ្លើង"
+     ],
+     "km": {
+      "fr": "រថភ្លើងចេញក្នុងរយៈពេលបីនាទី!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « annuler » en khmer.",
+     "a": [
+      "លុបចោល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សម្រេចថាលែងធ្វើ លែងទៅ។ (លុប…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« L'hébergement n'est pas compris. »",
+     "opts": [
+      "មិនរួមបញ្ចូលកន្លែងស្នាក់នៅទេ",
+      "រួមបញ្ចូលកន្លែងស្នាក់នៅហើយ",
+      "កន្លែងស្នាក់នៅពេញហើយ"
+     ],
+     "a": "មិនរួមបញ្ចូលកន្លែងស្នាក់នៅទេ",
+     "km": {
+      "q": "តម្លៃនេះសម្រាប់ឡាន និងបាយ។ គេង ត្រូវបង់ផ្សេង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំប្ដូរលុយនៅព្រលានយន្តហោះ អត្រាមិនល្អទេ",
+     "q": "Quel conseil donne-t-elle ?",
+     "opts": [
+      "changer son argent ailleurs",
+      "changer tout son argent à l'arrivée",
+      "payer uniquement par carte"
+     ],
+     "a": "changer son argent ailleurs",
+     "km": {
+      "q": "គាត់ណែនាំអី?",
+      "opts": [
+       "ប្ដូរលុយនៅកន្លែងផ្សេង",
+       "ប្ដូរលុយទាំងអស់ពេលមកដល់",
+       "បង់តាមកាត"
+      ],
+      "a": "ប្ដូរលុយនៅកន្លែងផ្សេង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Sac au dos",
+   "giver": {
+    "A": "Chromie",
+    "H": "Chromie"
+   },
+   "story": "Demain, on traverse les Maleterres à pied. Chromie a déjà fait ce voyage la semaine prochaine, et elle insiste : il faut une lampe. Apprends à préparer ton équipement et à parler de randonnée.",
+   "km": {
+    "title": "កាបូបលើខ្នង",
+    "story": "ស្អែក យើងដើរកាត់ Maleterres។ Chromie ធ្លាប់ទៅរួចហើយ… សប្ដាហ៍ក្រោយ! គាត់ថាត្រូវមានពិល។ រៀនរៀបចំសម្ភារៈ ហើយនិយាយពីការដើរព្រៃ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សម្ភារៈ",
+       "le matériel, l'équipement"
+      ],
+      [
+       "អាវភ្លៀង",
+       "l'imperméable"
+      ],
+      [
+       "ពិល",
+       "la lampe de poche"
+      ],
+      [
+       "តង់",
+       "la tente"
+      ],
+      [
+       "ដើរព្រៃ",
+       "faire de la randonnée"
+      ],
+      [
+       "ភ្លើងជំរុំ",
+       "le feu de camp"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Prends un imperméable, il va pleuvoir. »",
+     "opts": [
+      "យកអាវភ្លៀងទៅ មេឃជិតភ្លៀងហើយ",
+      "យកអាវរងាទៅ មេឃជិតភ្លៀងហើយ",
+      "យកអាវភ្លៀងទៅ មេឃក្ដៅណាស់"
+     ],
+     "a": "យកអាវភ្លៀងទៅ មេឃជិតភ្លៀងហើយ",
+     "km": {
+      "q": "មេឃខ្មៅ ហើយមិត្តអ្នកចេញទៅដោយអាវស្ដើង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យប់ងងឹតណាស់ ប៉ុន្តែពិលខ្ញុំអស់ថ្ម",
+     "q": "Quel est son problème ?",
+     "opts": [
+      "elle n'a plus de lumière",
+      "elle a perdu sa tente",
+      "elle a peur des animaux"
+     ],
+     "a": "elle n'a plus de lumière",
+     "km": {
+      "q": "គាត់មានបញ្ហាអី?",
+      "opts": [
+       "គ្មានពន្លឺ",
+       "បាត់តង់",
+       "ខ្លាចសត្វ"
+      ],
+      "a": "គ្មានពន្លឺ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "បងត្រៀមខ្លួនរួចហើយឬនៅ?",
+     "fr": "Tu es prêt ?",
+     "opts": [
+      "រួចហើយ សម្ភារៈទាំងអស់នៅក្នុងកាបូប",
+      "រួចហើយ ខ្ញុំទើបតែភ្ញាក់ពីគេង",
+      "នៅ ខ្ញុំទៅដល់ម្សិលមិញ"
+     ],
+     "a": "រួចហើយ សម្ភារៈទាំងអស់នៅក្នុងកាបូប"
+    },
+    {
+     "t": "g",
+     "q": "យើងអង្គុយជុំវិញ___ ច្រៀងលេង ហើយអាំងត្រី",
+     "fr": "Assis autour du feu de camp, on chante et on grille du poisson.",
+     "opts": [
+      "ភ្លើងជំរុំ",
+      "អាវភ្លៀង",
+      "ព្រំដែន"
+     ],
+     "a": "ភ្លើងជំរុំ"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai acheté un souvenir pour ma mère.",
+     "words": [
+      "ខ្ញុំបានទិញ",
+      "វត្ថុអនុស្សាវរីយ៍",
+      "ឲ្យ",
+      "ម៉ាក់"
+     ],
+     "km": {
+      "fr": "នៅផ្សារចាស់ អ្នកឃើញក្រមាស្អាតមួយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Dans le sac à dos",
+      "À faire sur place"
+     ],
+     "items": [
+      [
+       "ពិល",
+       0
+      ],
+      [
+       "អាវភ្លៀង",
+       0
+      ],
+      [
+       "តង់",
+       0
+      ],
+      [
+       "ផែនទី",
+       0
+      ],
+      [
+       "ដើរព្រៃ",
+       1
+      ],
+      [
+       "ថតរូប",
+       1
+      ],
+      [
+       "ផ្សងព្រេង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ដាក់ក្នុងកាបូប",
+       "ធ្វើនៅទីនោះ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La tente est trop petite pour quatre. »",
+     "toks": [
+      "ពិល",
+      "តូចពេក",
+      "សម្រាប់បួននាក់"
+     ],
+     "bad": 0,
+     "fix": "តង់តូចពេកសម្រាប់បួននាក់",
+     "km": {
+      "ctx": "យប់នេះ ជើងរបស់មិត្តអ្នកនៅខាងក្រៅ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la lampe de poche » en khmer.",
+     "a": [
+      "ពិល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ របស់តូចដែលបញ្ចេញពន្លឺ ពេលដើរក្នុងទីងងឹត។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ត្រូវត្រៀមខ្លួនមុនពេលដើរព្រៃ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Ce matériel est trop lourd. »",
+     "opts": [
+      "សម្ភារៈនេះធ្ងន់ពេក",
+      "សម្ភារៈនេះថ្លៃពេក",
+      "សម្ភារៈនេះតូចពេក"
+     ],
+     "a": "សម្ភារៈនេះធ្ងន់ពេក",
+     "km": {
+      "q": "កាបូបអ្នកសាមសិបគីឡូ។ ខ្នងអ្នកឈឺ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងដើរព្រៃបីថ្ងៃ ជើងខ្ញុំពងអស់ តែទេសភាពស្អាតណាស់",
+     "q": "Quel souvenir garde-t-elle ?",
+     "opts": [
+      "fatigant, mais magnifique",
+      "ennuyeux et trop long",
+      "court, mais dangereux"
+     ],
+     "a": "fatigant, mais magnifique",
+     "km": {
+      "q": "គាត់គិតម៉េចពីដំណើរនេះ?",
+      "opts": [
+       "ហត់ តែស្អាត",
+       "ធុញ ហើយយូរ",
+       "ខ្លី តែគ្រោះថ្នាក់"
+      ],
+      "a": "ហត់ តែស្អាត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___តាំងពីយប់មិញ កាបូបខ្ញុំរួចហើយ",
+     "fr": "Je me suis préparé dès hier soir, mon sac est prêt.",
+     "opts": [
+      "ត្រៀមខ្លួន",
+      "វង្វេង",
+      "ពន្យារពេល"
+     ],
+     "a": "ត្រៀមខ្លួន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "យប់នេះយើងគេងឯណា?",
+     "fr": "On dort où ce soir ?",
+     "opts": [
+      "ក្នុងតង់ ក្បែរបឹង",
+      "ក្នុងពិល ក្បែរបឹង",
+      "ក្នុងផែនទី ក្បែរបឹង"
+     ],
+     "a": "ក្នុងតង់ ក្បែរបឹង"
+    },
+    {
+     "t": "o",
+     "fr": "N'oublie pas d'éteindre le feu de camp.",
+     "words": [
+      "កុំភ្លេច",
+      "ពន្លត់",
+      "ភ្លើងជំរុំ",
+      "មុនគេង"
+     ],
+     "km": {
+      "fr": "យប់ជ្រៅហើយ។ បើខ្យល់មក ព្រៃអាចឆេះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'imperméable » en khmer.",
+     "a": [
+      "អាវភ្លៀង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងពាក់វា កុំឲ្យទទឹក។ (អាវ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ce n'est pas un souvenir, c'est du poisson ! »",
+     "opts": [
+      "នេះមិនមែនវត្ថុអនុស្សាវរីយ៍ទេ នេះត្រី!",
+      "នេះមិនមែនត្រីទេ នេះវត្ថុអនុស្សាវរីយ៍!",
+      "នេះវត្ថុអនុស្សាវរីយ៍ រូបត្រី!"
+     ],
+     "a": "នេះមិនមែនវត្ថុអនុស្សាវរីយ៍ទេ នេះត្រី!",
+     "km": {
+      "q": "មិត្តអ្នកយកប្រហុកមកជូន… ក្នុងវ៉ាលី។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើងងឹត កុំដើរបន្ត ដំឡើងតង់ភ្លាម",
+     "q": "Que faut-il faire à la tombée de la nuit ?",
+     "opts": [
+      "s'arrêter et camper",
+      "allumer sa lampe et continuer",
+      "rentrer au village"
+     ],
+     "a": "s'arrêter et camper",
+     "km": {
+      "q": "ពេលងងឹត ត្រូវធ្វើអី?",
+      "opts": [
+       "ឈប់ ហើយគេងទីនោះ",
+       "បើកពិលដើរបន្ត",
+       "ត្រឡប់ទៅភូមិ"
+      ],
+      "a": "ឈប់ ហើយគេងទីនោះ"
+     }
+    }
+   ]
+  }
+ ]
+}

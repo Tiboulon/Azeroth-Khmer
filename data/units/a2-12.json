@@ -1,0 +1,1930 @@
+{
+ "id": "a2-12",
+ "code": "A2-12",
+ "title": "Soif de nature",
+ "levels": [
+  59,
+  60
+ ],
+ "zone": {
+  "A": "Silithus",
+  "H": "Silithus"
+ },
+ "intro": {
+  "A": "Au bout de Kalimdor, le désert de Silithus bourdonne. Sous le sable, les silithides creusent ; au Fort cénarien, le commandant Mar'alith compte ses gourdes et plante des arbres. Parle des animaux, du climat, des règles à respecter et des plaisirs du grand air. Derrière le mur du Scarabée, les ruines d'Ahn'Qiraj s'éveillent : c'est la dernière étape avant le niveau 60.",
+  "H": "Au bout de Kalimdor, le désert de Silithus bourdonne. Sous le sable, les silithides creusent ; au Fort cénarien, le commandant Mar'alith compte ses gourdes et plante des arbres. Parle des animaux, du climat, des règles à respecter et des plaisirs du grand air. Derrière le mur du Scarabée, les ruines d'Ahn'Qiraj s'éveillent : c'est la dernière étape avant le niveau 60."
+ },
+ "km": {
+  "title": "ស្រឡាញ់ធម្មជាតិ",
+  "intro": {
+   "A": "នៅចុង Kalimdor វាលខ្សាច់ Silithus ឮសំឡេងសត្វល្អិត។ នៅក្រោមខ្សាច់ ពួក silithides ជីកដី។ នៅបន្ទាយ មេបញ្ជាការ Mar'alith រាប់ដបទឹក ហើយដាំដើមឈើ។ និយាយពីសត្វ អាកាសធាតុ ច្បាប់ និងកីឡានៅក្រៅ។ ក្រោយជញ្ជាំង Scarabée ប្រាសាទ Ahn'Qiraj ភ្ញាក់ហើយ៖ នេះជាជំហានចុងក្រោយមុនកម្រិត ៦០។",
+   "H": "នៅចុង Kalimdor វាលខ្សាច់ Silithus ឮសំឡេងសត្វល្អិត។ នៅក្រោមខ្សាច់ ពួក silithides ជីកដី។ នៅបន្ទាយ មេបញ្ជាការ Mar'alith រាប់ដបទឹក ហើយដាំដើមឈើ។ និយាយពីសត្វ អាកាសធាតុ ច្បាប់ និងកីឡានៅក្រៅ។ ក្រោយជញ្ជាំង Scarabée ប្រាសាទ Ahn'Qiraj ភ្ញាក់ហើយ៖ នេះជាជំហានចុងក្រោយមុនកម្រិត ៦០។"
+  }
+ },
+ "lexicon": [
+  [
+   "វាលខ្សាច់",
+   "le désert"
+  ],
+  [
+   "សត្វព្រៃ",
+   "les animaux sauvages"
+  ],
+  [
+   "ពូជ",
+   "l'espèce, la race"
+  ],
+  [
+   "ផុតពូជ",
+   "disparaître (espèce), éteint"
+  ],
+  [
+   "អណ្ដើក",
+   "la tortue"
+  ],
+  [
+   "ពស់",
+   "le serpent"
+  ],
+  [
+   "ឃ្មុំ",
+   "l'abeille"
+  ],
+  [
+   "ដំរី",
+   "l'éléphant"
+  ],
+  [
+   "កាន់តែ",
+   "de plus en plus"
+  ],
+  [
+   "កើនឡើង",
+   "augmenter"
+  ],
+  [
+   "ថយចុះ",
+   "diminuer"
+  ],
+  [
+   "រាំងស្ងួត",
+   "la sécheresse"
+  ],
+  [
+   "ជីវចម្រុះ",
+   "la biodiversité"
+  ],
+  [
+   "ធូលី",
+   "la poussière"
+  ],
+  [
+   "ឡើងកម្ដៅ",
+   "se réchauffer"
+  ],
+  [
+   "ហាមឃាត់",
+   "interdire formellement"
+  ],
+  [
+   "ពិន័យ",
+   "mettre une amende"
+  ],
+  [
+   "ឧទ្យានជាតិ",
+   "le parc national"
+  ],
+  [
+   "កាប់ឈើ",
+   "couper du bois, abattre des arbres"
+  ],
+  [
+   "ប្រមាញ់",
+   "chasser"
+  ],
+  [
+   "អន្ទាក់",
+   "le piège"
+  ],
+  [
+   "បំផ្លាញ",
+   "détruire"
+  ],
+  [
+   "រលក",
+   "la vague"
+  ],
+  [
+   "ល្អាង",
+   "la grotte"
+  ],
+  [
+   "ជ្រោះ",
+   "le ravin, la gorge"
+  ],
+  [
+   "មុជទឹក",
+   "plonger"
+  ],
+  [
+   "ជ្រៅ",
+   "profond"
+  ],
+  [
+   "ចោត",
+   "raide, escarpé"
+  ],
+  [
+   "ឡើងភ្នំ",
+   "faire de l'escalade, gravir"
+  ],
+  [
+   "គ្រាប់ពូជ",
+   "la graine"
+  ],
+  [
+   "ស្លឹក",
+   "la feuille"
+  ],
+  [
+   "ឫស",
+   "la racine"
+  ],
+  [
+   "លូតលាស់",
+   "pousser, croître"
+  ],
+  [
+   "ដំណាំ",
+   "les cultures, la plante cultivée"
+  ],
+  [
+   "ដី",
+   "la terre, le sol"
+  ],
+  [
+   "ផ្ការីក",
+   "la floraison, fleurir"
+  ],
+  [
+   "សម្បុក",
+   "le nid"
+  ],
+  [
+   "ថាមពល",
+   "l'énergie"
+  ],
+  [
+   "បរិសុទ្ធ",
+   "pur"
+  ],
+  [
+   "ស្ងប់ស្ងាត់",
+   "paisible"
+  ],
+  [
+   "សេរីភាព",
+   "la liberté"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Prince Skram",
+   "H": "Baron Kazum"
+  },
+  "story": {
+   "A": "Prince Skram, un élémentaire de l'Abîme, assèche tous les puits du désert. Rappelle-lui le règlement : on respecte l'eau.",
+   "H": "Baron Kazum, un élémentaire de pierre, écrase les jeunes pousses à chaque pas. Apprends-lui à regarder où il marche."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "blind",
+    "name": "Vent de sable",
+    "win": "tu te couvres les yeux à temps : riposte double",
+    "lose": "tu n'y vois plus, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles",
+    "km": {
+     "name": "ខ្យល់ខ្សាច់",
+     "win": "អ្នកបិទភ្នែកទាន់៖ វាយតបពីរដង",
+     "lose": "អ្នកមើលមិនឃើញ ហើយនៅសំណួរបន្ទាប់ ចម្លើយបាត់ក្រោយ ៣ វិនាទី៖ ចាំវាឲ្យបាន"
+    }
+   },
+   "H": {
+    "id": "smash",
+    "name": "Poing de pierre",
+    "win": "tu roules sur le côté : riposte double, et il saute son prochain assaut",
+    "lose": "le coup s'abat, 40 PV",
+    "km": {
+     "name": "កណ្ដាប់ដៃថ្ម",
+     "win": "អ្នករមៀលគេច៖ វាយតបពីរដង ហើយវាមិនវាយលុកលើកក្រោយទេ",
+     "lose": "វាវាយត្រូវអ្នក 40 PV"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Prince Skram ផឹកទឹកអណ្ដូងទាំងអស់ក្នុងវាលខ្សាច់។ ប្រាប់វាពីច្បាប់៖ ត្រូវគោរពទឹក។",
+    "H": "Baron Kazum ជាថ្មធំ ជាន់កូនឈើរាល់ជំហាន។ បង្រៀនវាឲ្យមើលជើង។"
+   }
+  }
+ },
+ "dungeon": "aq20",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "La vie dans le sable",
+   "giver": {
+    "A": "Commandant Mar'alith",
+    "H": "Commandant Mar'alith"
+   },
+   "story": "Au Fort cénarien, on croit que Silithus est vide. Assieds-toi une heure et regarde : ça rampe, ça vole, ça creuse. Apprends à nommer les animaux sauvages et à dire ce qui les menace.",
+   "km": {
+    "title": "ជីវិតក្នុងខ្សាច់",
+    "story": "គេគិតថា Silithus ទទេស្អាត។ អង្គុយមួយម៉ោង ហើយមើល៖ មានសត្វវារ សត្វហើរ សត្វជីក។ រៀនឈ្មោះសត្វព្រៃ និងអ្វីដែលគំរាមពួកវា។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "វាលខ្សាច់",
+       "le désert"
+      ],
+      [
+       "សត្វព្រៃ",
+       "les animaux sauvages"
+      ],
+      [
+       "ពូជ",
+       "l'espèce, la race"
+      ],
+      [
+       "អណ្ដើក",
+       "la tortue"
+      ],
+      [
+       "ពស់",
+       "le serpent"
+      ],
+      [
+       "ឃ្មុំ",
+       "l'abeille"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Attention, un serpent ! »",
+     "opts": [
+      "ប្រយ័ត្ន ពស់!",
+      "ប្រយ័ត្ន ឃ្មុំ!",
+      "ប្រយ័ត្ន ដំរី!"
+     ],
+     "a": "ប្រយ័ត្ន ពស់!",
+     "km": {
+      "q": "វាវែង គ្មានជើង ហើយវានៅក្រោមថ្មក្បែរអ្នក!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដំរីព្រៃនៅសល់តិចណាស់ គេខ្លាចវាផុតពូជ",
+     "q": "Pourquoi s'inquiète-t-on pour les éléphants ?",
+     "opts": [
+      "ils risquent de disparaître",
+      "ils détruisent les villages",
+      "ils sont tous malades"
+     ],
+     "a": "ils risquent de disparaître",
+     "km": {
+      "q": "ហេតុអីគេបារម្ភពីដំរី?",
+      "opts": [
+       "ថ្ងៃមួយអាចលែងមាន",
+       "វាបំផ្លាញភូមិ",
+       "វាឈឺ"
+      ],
+      "a": "ថ្ងៃមួយអាចលែងមាន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandant Mar'alith",
+      "H": "Commandant Mar'alith"
+     },
+     "v": "m",
+     "line": "បងធ្លាប់ឃើញសត្វព្រៃទេ?",
+     "fr": "Tu as déjà vu des animaux sauvages ?",
+     "opts": [
+      "ធ្លាប់ ខ្ញុំឃើញដំរីនៅមណ្ឌលគិរី",
+      "ធ្លាប់ ខ្ញុំចិញ្ចឹមមាន់នៅក្រោយផ្ទះ",
+      "មិនធ្លាប់ ខ្ញុំខ្លាចកម្ពស់ណាស់"
+     ],
+     "a": "ធ្លាប់ ខ្ញុំឃើញដំរីនៅមណ្ឌលគិរី"
+    },
+    {
+     "t": "g",
+     "q": "ក្នុង___ ពេលថ្ងៃក្ដៅ ពេលយប់ត្រជាក់",
+     "fr": "Dans le désert, il fait chaud le jour et froid la nuit.",
+     "opts": [
+      "វាលខ្សាច់",
+      "សម្បុក",
+      "សមុទ្រ"
+     ],
+     "a": "វាលខ្សាច់"
+    },
+    {
+     "t": "o",
+     "fr": "Les tortues pondent sur la plage.",
+     "words": [
+      "អណ្ដើក",
+      "ពងនៅលើ",
+      "ឆ្នេរ",
+      "ខ្សាច់"
+     ],
+     "km": {
+      "fr": "ពេលយប់ វាចេញពីសមុទ្រយឺតៗ ហើយជីករន្ធ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Quatre pattes",
+      "Sans pattes ou avec des ailes"
+     ],
+     "items": [
+      [
+       "ដំរី",
+       0
+      ],
+      [
+       "អណ្ដើក",
+       0
+      ],
+      [
+       "ខ្លា",
+       0
+      ],
+      [
+       "ក្រពើ",
+       0
+      ],
+      [
+       "ពស់",
+       1
+      ],
+      [
+       "ឃ្មុំ",
+       1
+      ],
+      [
+       "សត្វស្លាប",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ជើងបួន",
+       "គ្មានជើង ឬមានស្លាប"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Les abeilles font du miel. »",
+     "toks": [
+      "ពស់",
+      "ធ្វើ",
+      "ទឹកឃ្មុំ"
+     ],
+     "bad": 0,
+     "fix": "ឃ្មុំធ្វើទឹកឃ្មុំ",
+     "km": {
+      "ctx": "សត្វតូចៗពណ៌លឿងខ្មៅ ហើរពីផ្កាមួយទៅផ្កាមួយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'éléphant » en khmer.",
+     "a": [
+      "ដំរី"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សត្វធំជាងគេនៅលើដី ច្រមុះវែង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សត្វព្រៃត្រូវការព្រៃធំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Cette espèce a disparu. »",
+     "opts": [
+      "ពូជនេះផុតពូជហើយ",
+      "ពូជនេះកើនឡើងហើយ",
+      "ពូជនេះមកដល់ហើយ"
+     ],
+     "a": "ពូជនេះផុតពូជហើយ",
+     "km": {
+      "q": "សត្វចុងក្រោយស្លាប់នៅឆ្នាំ ១៩៨៨។ គ្មាននៅសល់ទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្មានឃ្មុំ គ្មានផ្លែឈើទេ ត្រូវការពារវា",
+     "q": "Pourquoi les abeilles sont-elles importantes ?",
+     "opts": [
+      "sans elles, il n'y aurait plus de fruits",
+      "elles éloignent les serpents",
+      "on les vend au marché"
+     ],
+     "a": "sans elles, il n'y aurait plus de fruits",
+     "km": {
+      "q": "ហេតុអីឃ្មុំសំខាន់?",
+      "opts": [
+       "វាជួយឲ្យដើមឈើមានផ្លែ",
+       "វាដេញពស់",
+       "គេលក់វា"
+      ],
+      "a": "វាជួយឲ្យដើមឈើមានផ្លែ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ដំរីមាន___ពីរ៖ ដំរីអាស៊ី និងដំរីអាហ្វ្រិក",
+     "fr": "Il y a deux espèces d'éléphants : celui d'Asie et celui d'Afrique.",
+     "opts": [
+      "ពូជ",
+      "សម្បុក",
+      "ស្លឹក"
+     ],
+     "a": "ពូជ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Layo Trait-stellaire",
+      "H": "Bor Sauvage-Crinière"
+     },
+     "v": "f",
+     "line": "បងខ្លាចពស់ទេ?",
+     "fr": "Tu as peur des serpents ?",
+     "opts": [
+      "ខ្លាចណាស់ ខ្ញុំមិនហ៊ានដើរក្នុងស្មៅទេ",
+      "ខ្លាចណាស់ ខ្ញុំចូលចិត្តវាជាងគេ",
+      "អត់ទេ វាមានជើងបួន"
+     ],
+     "a": "ខ្លាចណាស់ ខ្ញុំមិនហ៊ានដើរក្នុងស្មៅទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Ne donnez pas à manger aux animaux sauvages.",
+     "words": [
+      "កុំ",
+      "ឲ្យចំណី",
+      "ទៅ",
+      "សត្វព្រៃ"
+     ],
+     "km": {
+      "fr": "ទេសចរបោះនំទៅស្វា។ ស្វាឈឺពោះ ហើយក្លាយជាកាច។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la tortue » en khmer.",
+     "a": [
+      "អណ្ដើក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សត្វដើរយឺតៗ ហើយយកផ្ទះតាមខ្លួន។ (អ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il n'y a rien à boire dans ce désert. »",
+     "opts": [
+      "ក្នុងវាលខ្សាច់នេះគ្មានអីផឹកទេ",
+      "ក្នុងវាលខ្សាច់នេះគ្មានអ្នកណាទេ",
+      "ក្នុងវាលខ្សាច់នេះមានអណ្ដូងមួយ"
+     ],
+     "a": "ក្នុងវាលខ្សាច់នេះគ្មានអីផឹកទេ",
+     "km": {
+      "q": "ដបទទេ ព្រះអាទិត្យខ្លាំង ហើយគ្មានអណ្ដូង…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពស់នេះធំ តែវាមិនពិសទេ វាស៊ីតែកណ្ដុរ",
+     "q": "Faut-il craindre ce serpent ?",
+     "opts": [
+      "non, il est inoffensif pour l'homme",
+      "oui, sa morsure est mortelle",
+      "oui, il attaque les vaches"
+     ],
+     "a": "non, il est inoffensif pour l'homme",
+     "km": {
+      "q": "ត្រូវខ្លាចពស់នេះទេ?",
+      "opts": [
+       "មិនបាច់ វាមិនធ្វើអីមនុស្ស",
+       "ត្រូវ វាមានពិស",
+       "ត្រូវ វាស៊ីគោ"
+      ],
+      "a": "មិនបាច់ វាមិនធ្វើអីមនុស្ស"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "De plus en plus chaud",
+   "giver": {
+    "A": "Layo Trait-stellaire",
+    "H": "Bor Sauvage-Crinière"
+   },
+   "story": "Les anciens racontent que Silithus était verte. Aujourd'hui, le sable monte, l'eau descend, et le vent n'arrange rien. Apprends à décrire une évolution : ce qui augmente, ce qui diminue, ce qui empire.",
+   "km": {
+    "title": "កាន់តែក្ដៅ",
+    "story": "ចាស់ៗថា ពីមុន Silithus បៃតង។ ឥឡូវ ខ្សាច់ឡើង ទឹកចុះ ហើយខ្យល់កាន់តែខ្លាំង។ រៀននិយាយពីការប្រែប្រួល៖ អ្វីកើនឡើង អ្វីថយចុះ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កាន់តែ",
+       "de plus en plus"
+      ],
+      [
+       "កើនឡើង",
+       "augmenter"
+      ],
+      [
+       "ថយចុះ",
+       "diminuer"
+      ],
+      [
+       "រាំងស្ងួត",
+       "la sécheresse"
+      ],
+      [
+       "ជីវចម្រុះ",
+       "la biodiversité"
+      ],
+      [
+       "ធូលី",
+       "la poussière"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il fait de plus en plus chaud. »",
+     "opts": [
+      "អាកាសធាតុកាន់តែក្ដៅ",
+      "អាកាសធាតុកាន់តែត្រជាក់",
+      "អាកាសធាតុមិនប្ដូរទេ"
+     ],
+     "a": "អាកាសធាតុកាន់តែក្ដៅ",
+     "km": {
+      "q": "កាលពីមុន ៣៥ អង្សា។ ឆ្នាំនេះ ៤១។ ឆ្នាំក្រោយ…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចំនួនខ្លាថយចុះពីមួយឆ្នាំទៅមួយឆ្នាំ",
+     "q": "Que se passe-t-il pour les tigres ?",
+     "opts": [
+      "il y en a chaque année un peu moins",
+      "on en trouve un peu partout",
+      "leur nombre ne change pas"
+     ],
+     "a": "il y en a chaque année un peu moins",
+     "km": {
+      "q": "ខ្លាយ៉ាងម៉េច?",
+      "opts": [
+       "តិចជាងមុនរាល់ឆ្នាំ",
+       "មានគ្រប់ទីកន្លែង",
+       "ដដែល"
+      ],
+      "a": "តិចជាងមុនរាល់ឆ្នាំ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Layo Trait-stellaire",
+      "H": "Bor Sauvage-Crinière"
+     },
+     "v": "f",
+     "line": "ឆ្នាំនេះស្រូវយ៉ាងម៉េច?",
+     "fr": "Comment est le riz cette année ?",
+     "opts": [
+      "មិនល្អទេ ដោយសាររាំងស្ងួត",
+      "មិនល្អទេ ដោយសារខ្ញុំទៅលេង",
+      "ល្អណាស់ គ្មានទឹកសោះ"
+     ],
+     "a": "មិនល្អទេ ដោយសាររាំងស្ងួត"
+    },
+    {
+     "t": "g",
+     "q": "តម្លៃទឹក___រាល់ឆ្នាំ ប្រាក់ខែខ្ញុំនៅដដែល",
+     "fr": "Le prix de l'eau augmente chaque année, mon salaire reste le même.",
+     "opts": [
+      "កើនឡើង",
+      "ថយចុះ",
+      "លូតលាស់"
+     ],
+     "a": "កើនឡើង"
+    },
+    {
+     "t": "o",
+     "fr": "Plus il pleut, plus les plantes poussent.",
+     "words": [
+      "ភ្លៀងកាន់តែច្រើន",
+      "រុក្ខជាតិ",
+      "កាន់តែ",
+      "លូតលាស់"
+     ],
+     "km": {
+      "fr": "រដូវវស្សា ស្មៅឡើងដល់ជង្គង់ក្នុងមួយសប្ដាហ៍!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça monte",
+      "Ça descend"
+     ],
+     "items": [
+      [
+       "កើនឡើង",
+       0
+      ],
+      [
+       "ឡើងថ្លៃ",
+       0
+      ],
+      [
+       "កាន់តែច្រើន",
+       0
+      ],
+      [
+       "ធំឡើង",
+       0
+      ],
+      [
+       "ថយចុះ",
+       1
+      ],
+      [
+       "កាន់តែតិច",
+       1
+      ],
+      [
+       "ចុះថោក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ឡើង",
+       "ចុះ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La sécheresse a tué les cultures. »",
+     "toks": [
+      "ធូលី",
+      "បានសម្លាប់",
+      "ដំណាំ"
+     ],
+     "bad": 0,
+     "fix": "រាំងស្ងួតបានសម្លាប់ដំណាំ",
+     "km": {
+      "ctx": "ប្រាំខែគ្មានភ្លៀងមួយតំណក់។ ដីបែក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la poussière » en khmer.",
+     "a": [
+      "ធូលី"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅលើតុ នៅលើផ្លូវ ហើយធ្វើឲ្យយើងកណ្ដាស់។ (ធូ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផែនដីកាន់តែឡើងកម្ដៅ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Les forêts diminuent. »",
+     "opts": [
+      "ព្រៃឈើថយចុះ",
+      "ព្រៃឈើកើនឡើង",
+      "ព្រៃឈើឆេះអស់ហើយ"
+     ],
+     "a": "ព្រៃឈើថយចុះ",
+     "km": {
+      "q": "ពីមុនព្រៃនេះទៅដល់ភ្នំ។ ឥឡូវវាឈប់នៅអូរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាន់តែចាស់ តាកាន់តែរឹង តែគាត់កាន់តែកំប្លែង",
+     "q": "Comment évolue le grand-père ?",
+     "opts": [
+      "il devient têtu, mais drôle",
+      "il devient sourd et triste",
+      "il devient faible, mais gentil"
+     ],
+     "a": "il devient têtu, mais drôle",
+     "km": {
+      "q": "តាប្ដូរយ៉ាងម៉េច?",
+      "opts": [
+       "មិនស្ដាប់គេ តែធ្វើឲ្យគេសើច",
+       "ថ្លង់ ហើយសោកសៅ",
+       "ខ្សោយ តែចិត្តល្អ"
+      ],
+      "a": "មិនស្ដាប់គេ តែធ្វើឲ្យគេសើច"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀនរាល់ថ្ងៃ ខ្មែរខ្ញុំ___ល្អ",
+     "fr": "J'étudie tous les jours, mon khmer est de mieux en mieux.",
+     "opts": [
+      "កាន់តែ",
+      "ថយចុះ",
+      "ហាមឃាត់"
+     ],
+     "a": "កាន់តែ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandant Mar'alith",
+      "H": "Commandant Mar'alith"
+     },
+     "v": "m",
+     "line": "ហេតុអីមានធូលីច្រើនម្ល៉េះ?",
+     "fr": "Pourquoi y a-t-il autant de poussière ?",
+     "opts": [
+      "ព្រោះវាអត់ភ្លៀងយូរហើយ",
+      "ព្រោះវាភ្លៀងពេញមួយខែ",
+      "ព្រោះមានឃ្មុំច្រើន"
+     ],
+     "a": "ព្រោះវាអត់ភ្លៀងយូរហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "La biodiversité est une richesse.",
+     "words": [
+      "ជីវចម្រុះ",
+      "គឺជា",
+      "ទ្រព្យសម្បត្តិ",
+      "របស់យើង"
+     ],
+     "km": {
+      "fr": "សត្វរាប់ពាន់ពូជ រុក្ខជាតិរាប់ពាន់ពូជ៖ វាមានតម្លៃជាងមាស។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « augmenter » en khmer.",
+     "a": [
+      "កើនឡើង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ថ្ងៃមុនមានដប់ ថ្ងៃនេះមានម្ភៃ៖ វា… (កើន…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le niveau de la mer monte. »",
+     "opts": [
+      "ទឹកសមុទ្រឡើង",
+      "ទឹកសមុទ្រចុះ",
+      "ទឹកសមុទ្រប្រៃ"
+     ],
+     "a": "ទឹកសមុទ្រឡើង",
+     "km": {
+      "q": "ពីមុនផ្ទះនេះឆ្ងាយពីទឹក។ ឥឡូវទឹកចូលដល់សួន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅភ្នំពេញ ផែនដីឡើងកម្ដៅធ្វើឲ្យគេប្រើម៉ាស៊ីនត្រជាក់កាន់តែច្រើន",
+     "q": "Quelle est la conséquence de la chaleur en ville ?",
+     "opts": [
+      "on allume davantage la climatisation",
+      "les gens partent à la campagne",
+      "les magasins ferment plus tôt"
+     ],
+     "a": "on allume davantage la climatisation",
+     "km": {
+      "q": "ក្ដៅធ្វើឲ្យគេធ្វើអីនៅក្រុង?",
+      "opts": [
+       "បើកម៉ាស៊ីនត្រជាក់ច្រើនជាងមុន",
+       "ទៅរស់នៅខេត្ត",
+       "បិទហាងលឿន"
+      ],
+      "a": "បើកម៉ាស៊ីនត្រជាក់ច្រើនជាងមុន"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Défense d'entrer",
+   "giver": {
+    "A": "Commandant Mar'alith",
+    "H": "Commandant Mar'alith"
+   },
+   "story": "Mar'alith a planté des panneaux partout : pas de feu, pas de pièges, pas de cueillette d'œufs. Les insectes ne savent pas lire, mais toi, si. Apprends à comprendre un règlement et à protéger un site.",
+   "km": {
+    "title": "ហាមចូល",
+    "story": "Mar'alith ដាក់ផ្លាកគ្រប់ទីកន្លែង៖ ហាមដុតភ្លើង ហាមដាក់អន្ទាក់ ហាមយកពង។ សត្វល្អិតមិនចេះអានទេ តែអ្នកចេះ។ រៀនអានបទបញ្ជា និងការពារធម្មជាតិ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Règlement affiché à l'entrée du site",
+     "title": "ឧទ្យានជាតិ Silithus",
+     "lines": [
+      "សូមស្វាគមន៍! ទីនេះមានសត្វព្រៃជាងមួយរយពូជ។",
+      "ហាមឃាត់ដាច់ខាត៖ ការប្រមាញ់ ការកាប់ឈើ និងការយកពងពីសម្បុក។",
+      "អ្នកដាក់អន្ទាក់ ត្រូវពិន័យមួយរយកាក់មាស។",
+      "ភ្លើងជំរុំអនុញ្ញាតតែក្បែរច្រកចូលប៉ុណ្ណោះ។",
+      "រដូវផ្ការីក ពីខែមីនាដល់ខែមេសា ផ្លូវខាងជើងបិទ ដើម្បីឲ្យឃ្មុំស្ងប់ស្ងាត់។",
+      "យកសំរាមរបស់អ្នកត្រឡប់ទៅវិញ។",
+      "អរគុណដែលគោរពធម្មជាតិ!"
+     ],
+     "km": {
+      "label": "ផ្លាកនៅមាត់ច្រក"
+     }
+    },
+    "qs": [
+     {
+      "q": "Où peut-on faire un feu ?",
+      "opts": [
+       "près de l'entrée seulement",
+       "partout sauf au nord",
+       "nulle part"
+      ],
+      "km": {
+       "q": "ដុតភ្លើងបាននៅឯណា?",
+       "opts": [
+        "មាត់ច្រក ប៉ុណ្ណឹង",
+        "គ្រប់កន្លែង លើកលែងខាងជើង",
+        "មិនបានសោះ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi ferme-t-on un chemin au printemps ?",
+      "opts": [
+       "pour ne pas déranger des insectes",
+       "à cause du sable",
+       "pour refaire les panneaux"
+      ],
+      "km": {
+       "q": "ហេតុអីបិទផ្លូវមួយ?",
+       "opts": [
+        "កុំឲ្យរំខានសត្វតូចៗ",
+        "ដោយសារខ្សាច់",
+        "ជួសជុលផ្លាក"
+       ]
+      }
+     },
+     {
+      "q": "Que doit faire le visiteur de ses déchets ?",
+      "opts": [
+       "les remporter chez lui",
+       "les brûler sur place",
+       "les mettre dans une poubelle à l'entrée"
+      ],
+      "km": {
+       "q": "ភ្ញៀវត្រូវធ្វើអីជាមួយសំរាម?",
+       "opts": [
+        "យកទៅផ្ទះ",
+        "ដុតចោល",
+        "ដាក់ធុងនៅច្រក"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ហាមឃាត់",
+       "interdire formellement"
+      ],
+      [
+       "ពិន័យ",
+       "mettre une amende"
+      ],
+      [
+       "ឧទ្យានជាតិ",
+       "le parc national"
+      ],
+      [
+       "កាប់ឈើ",
+       "couper du bois, abattre des arbres"
+      ],
+      [
+       "ប្រមាញ់",
+       "chasser"
+      ],
+      [
+       "អន្ទាក់",
+       "le piège"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il est strictement interdit de chasser ici. »",
+     "opts": [
+      "ហាមឃាត់ការប្រមាញ់នៅទីនេះ",
+      "អនុញ្ញាតឲ្យប្រមាញ់នៅទីនេះ",
+      "គេរៀនប្រមាញ់នៅទីនេះ"
+     ],
+     "a": "ហាមឃាត់ការប្រមាញ់នៅទីនេះ",
+     "km": {
+      "q": "ផ្លាកមួយមានរូបកាំភ្លើង និងបន្ទាត់ក្រហម។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើកាប់ឈើនៅទីនេះ គេពិន័យប្រាំរយដុល្លារ",
+     "q": "Que risque-t-on en abattant un arbre ?",
+     "opts": [
+      "une grosse amende",
+      "une nuit en prison",
+      "un simple avertissement"
+     ],
+     "a": "une grosse amende",
+     "km": {
+      "q": "កាប់ដើមឈើ មានអីកើតឡើង?",
+      "opts": [
+       "បង់លុយច្រើន",
+       "ជាប់គុកមួយយប់",
+       "គេគ្រាន់តែប្រាប់"
+      ],
+      "a": "បង់លុយច្រើន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandant Mar'alith",
+      "H": "Commandant Mar'alith"
+     },
+     "v": "m",
+     "line": "បងធ្វើអីនៅក្នុងឧទ្យានជាតិ?",
+     "fr": "Tu fais quoi dans le parc national ?",
+     "opts": [
+      "ខ្ញុំយកអន្ទាក់ចេញ ដើម្បីជួយសត្វ",
+      "ខ្ញុំយកសត្វចេញ ដើម្បីជួយអន្ទាក់",
+      "ខ្ញុំយកប្រាក់ចេញ ពីធនាគារ"
+     ],
+     "a": "ខ្ញុំយកអន្ទាក់ចេញ ដើម្បីជួយសត្វ"
+    },
+    {
+     "t": "g",
+     "q": "ត្រូវ___ធម្មជាតិ កុំបោះសំរាម",
+     "fr": "Il faut respecter la nature, ne jette pas d'ordures.",
+     "opts": [
+      "គោរព",
+      "ប្រមាញ់",
+      "ពិន័យ"
+     ],
+     "a": "គោរព"
+    },
+    {
+     "t": "o",
+     "fr": "Le garde a trouvé un piège dans la forêt.",
+     "words": [
+      "អ្នកយាម",
+      "បានរកឃើញ",
+      "អន្ទាក់",
+      "ក្នុងព្រៃ"
+     ],
+     "km": {
+      "fr": "ខ្សែលួសមួយលាក់ក្រោមស្លឹក។ សំណាងល្អ គ្មានសត្វជាប់ទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Protéger",
+      "Détruire"
+     ],
+     "items": [
+      [
+       "គោរព",
+       0
+      ],
+      [
+       "ការពារ",
+       0
+      ],
+      [
+       "ឧទ្យានជាតិ",
+       0
+      ],
+      [
+       "ដាំដើមឈើ",
+       0
+      ],
+      [
+       "កាប់ឈើ",
+       1
+      ],
+      [
+       "ប្រមាញ់",
+       1
+      ],
+      [
+       "អន្ទាក់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ការពារ",
+       "បំផ្លាញ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La police lui a mis une amende. »",
+     "toks": [
+      "ប៉ូលិស",
+      "ប្រមាញ់",
+      "គាត់"
+     ],
+     "bad": 1,
+     "fix": "ប៉ូលិសពិន័យគាត់",
+     "km": {
+      "ctx": "គាត់ចតឡានលើចិញ្ចើមផ្លូវ។ គាត់ត្រូវបង់ប្រាក់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le piège » en khmer.",
+     "a": [
+      "អន្ទាក់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ របស់សម្រាប់ចាប់សត្វ។ (អន…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ហាមឃាត់ការកាប់ឈើក្នុងឧទ្យានជាតិ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Ce parc protège les éléphants. »",
+     "opts": [
+      "ឧទ្យាននេះការពារដំរី",
+      "ឧទ្យាននេះលក់ដំរី",
+      "ឧទ្យាននេះបាត់ដំរី"
+     ],
+     "a": "ឧទ្យាននេះការពារដំរី",
+     "km": {
+      "q": "នៅទីនេះ គ្មានអ្នកណាអាចបាញ់សត្វធំនេះទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចូលបានតែជាមួយអ្នកនាំផ្លូវ ហើយត្រូវនៅលើផ្លូវដើរ",
+     "q": "Quelle est la règle dans ce parc ?",
+     "opts": [
+      "rester sur les sentiers, accompagné",
+      "venir tôt, avec un permis",
+      "ne pas parler fort près des nids"
+     ],
+     "a": "rester sur les sentiers, accompagné",
+     "km": {
+      "q": "ច្បាប់ក្នុងឧទ្យាននេះជាអី?",
+      "opts": [
+       "កុំចេញក្រៅផ្លូវ ត្រូវមានអ្នកនាំ",
+       "មកពីព្រលឹម មានលិខិត",
+       "កុំនិយាយខ្លាំង"
+      ],
+      "a": "កុំចេញក្រៅផ្លូវ ត្រូវមានអ្នកនាំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គេ___ខ្លា ដើម្បីយកស្បែកវា",
+     "fr": "On chasse le tigre pour sa peau.",
+     "opts": [
+      "ប្រមាញ់",
+      "គោរព",
+      "លូតលាស់"
+     ],
+     "a": "ប្រមាញ់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Layo Trait-stellaire",
+      "H": "Bor Sauvage-Crinière"
+     },
+     "v": "f",
+     "line": "ហេតុអីគេពិន័យបង?",
+     "fr": "Pourquoi as-tu eu une amende ?",
+     "opts": [
+      "ព្រោះខ្ញុំដុតភ្លើងក្នុងព្រៃ",
+      "ព្រោះខ្ញុំគោរពច្បាប់",
+      "ព្រោះខ្ញុំដាំដើមឈើ"
+     ],
+     "a": "ព្រោះខ្ញុំដុតភ្លើងក្នុងព្រៃ"
+    },
+    {
+     "t": "o",
+     "fr": "On coupe trop d'arbres dans cette région.",
+     "words": [
+      "គេ",
+      "កាប់ឈើ",
+      "ច្រើនពេក",
+      "ក្នុងតំបន់នេះ"
+     ],
+     "km": {
+      "fr": "រាល់យប់ ឡានធំៗដឹកឈើចេញពីព្រៃ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « détruire » en khmer.",
+     "a": [
+      "បំផ្លាញ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យខូចទាំងស្រុង ផ្ទុយពីការពារ។ (បំ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il est interdit de camper ici. »",
+     "opts": [
+      "ហាមបោះតង់នៅទីនេះ",
+      "ហាមហែលទឹកនៅទីនេះ",
+      "ហាមថតរូបនៅទីនេះ"
+     ],
+     "a": "ហាមបោះតង់នៅទីនេះ",
+     "km": {
+      "q": "អ្នកយកតង់ចេញ… អ្នកយាមរត់មក គ្រវីដៃ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អ្នកប្រមាញ់រត់គេចខ្លួន ពេលឃើញអ្នកយាម",
+     "q": "Qu'a fait le chasseur ?",
+     "opts": [
+      "il a fui devant le garde",
+      "il a menacé le garde",
+      "il a payé le garde"
+     ],
+     "a": "il a fui devant le garde",
+     "km": {
+      "q": "អ្នកប្រមាញ់ធ្វើអី?",
+      "opts": [
+       "រត់បាត់",
+       "គំរាម",
+       "ឲ្យលុយ"
+      ],
+      "a": "រត់បាត់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Sensations fortes",
+   "giver": {
+    "A": "Layo Trait-stellaire",
+    "H": "Bor Sauvage-Crinière"
+   },
+   "story": "Entre deux patrouilles, on s'occupe comme on peut : on grimpe, on plonge, on explore. Une corde, un casque, et beaucoup d'inconscience. Apprends à décrire un relief et à parler de sports de plein air.",
+   "km": {
+    "title": "លេងនៅក្រៅ",
+    "story": "ពេលទំនេរ គេឡើងភ្នំ គេមុជទឹក គេចូលល្អាង។ ខ្សែមួយ មួកមួយ និងចិត្តក្លាហាន។ រៀននិយាយពីភ្នំ ជ្រោះ ល្អាង និងកីឡានៅក្រៅ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រលក",
+       "la vague"
+      ],
+      [
+       "ល្អាង",
+       "la grotte"
+      ],
+      [
+       "ជ្រោះ",
+       "le ravin, la gorge"
+      ],
+      [
+       "មុជទឹក",
+       "plonger"
+      ],
+      [
+       "ជ្រៅ",
+       "profond"
+      ],
+      [
+       "ចោត",
+       "raide, escarpé"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le chemin est très raide. »",
+     "opts": [
+      "ផ្លូវនេះចោតណាស់",
+      "ផ្លូវនេះជ្រៅណាស់",
+      "ផ្លូវនេះធំណាស់"
+     ],
+     "a": "ផ្លូវនេះចោតណាស់",
+     "km": {
+      "q": "ឡើងបន្តិច អ្នកហត់។ ជើងអ្នកញ័រ ហើយកង់រអិលចុះក្រោយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំទៅហែលទឹក ថ្ងៃនេះរលកធំណាស់",
+     "q": "Pourquoi ne pas se baigner ?",
+     "opts": [
+      "la mer est trop agitée",
+      "l'eau est trop froide",
+      "il y a des méduses"
+     ],
+     "a": "la mer est trop agitée",
+     "km": {
+      "q": "ហេតុអីមិនហែលទឹក?",
+      "opts": [
+       "សមុទ្រខ្លាំងពេក",
+       "ទឹកត្រជាក់",
+       "មានសត្វពិស"
+      ],
+      "a": "សមុទ្រខ្លាំងពេក"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Layo Trait-stellaire",
+      "H": "Bor Sauvage-Crinière"
+     },
+     "v": "f",
+     "line": "បងហ៊ានចូលល្អាងនេះទេ?",
+     "fr": "Tu oses entrer dans cette grotte ?",
+     "opts": [
+      "ហ៊ាន តែត្រូវយកពិលទៅ",
+      "ហ៊ាន តែត្រូវយករលកទៅ",
+      "អត់ទេ វាភ្លឺពេក"
+     ],
+     "a": "ហ៊ាន តែត្រូវយកពិលទៅ"
+    },
+    {
+     "t": "g",
+     "q": "បឹងនេះ___ហាសិបម៉ែត្រ កុំទៅឆ្ងាយពីច្រាំង",
+     "fr": "Ce lac fait cinquante mètres de profondeur, ne t'éloigne pas du bord.",
+     "opts": [
+      "ជ្រៅ",
+      "ចោត",
+      "ខ្ពស់"
+     ],
+     "a": "ជ្រៅ"
+    },
+    {
+     "t": "o",
+     "fr": "Nous avons gravi la montagne en deux jours.",
+     "words": [
+      "យើង",
+      "ឡើងភ្នំ",
+      "អស់",
+      "ពីរថ្ងៃ"
+     ],
+     "km": {
+      "fr": "ជើងឈឺ តែនៅកំពូល អ្នកឃើញពពកនៅក្រោម!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "En hauteur",
+      "Dans l'eau"
+     ],
+     "items": [
+      [
+       "ឡើងភ្នំ",
+       0
+      ],
+      [
+       "ចោត",
+       0
+      ],
+      [
+       "កំពូល",
+       0
+      ],
+      [
+       "ខ្យល់",
+       0
+      ],
+      [
+       "រលក",
+       1
+      ],
+      [
+       "មុជទឹក",
+       1
+      ],
+      [
+       "ហែលទឹក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅខ្ពស់",
+       "ក្នុងទឹក"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il plonge pour voir les poissons. »",
+     "toks": [
+      "គាត់",
+      "ឡើងភ្នំ",
+      "ដើម្បីមើលត្រី"
+     ],
+     "bad": 1,
+     "fix": "គាត់មុជទឹកដើម្បីមើលត្រី",
+     "km": {
+      "ctx": "គាត់ពាក់វ៉ែនតាទឹក ហើយបាត់ក្រោមរលក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la grotte » en khmer.",
+     "a": [
+      "ល្អាង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ រន្ធធំក្នុងភ្នំ ងងឹត មានប្រជៀវ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ជ្រោះនេះជ្រៅ ហើយចោត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Les vagues sont trop hautes pour surfer. »",
+     "opts": [
+      "រលកខ្ពស់ពេកសម្រាប់លេងស្គីទឹក",
+      "រលកតូចពេកសម្រាប់លេងស្គីទឹក",
+      "រលកស្អាតណាស់សម្រាប់ថតរូប"
+     ],
+     "a": "រលកខ្ពស់ពេកសម្រាប់លេងស្គីទឹក",
+     "km": {
+      "q": "មានផ្លាកក្រហមនៅលើឆ្នេរ។ អ្នកយកក្ដាររបស់អ្នកត្រឡប់ទៅវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងដើរចុះជ្រោះអស់បីម៉ោង តែឡើងមកវិញអស់ប្រាំម៉ោង",
+     "q": "Qu'est-ce qui a pris le plus de temps ?",
+     "opts": [
+      "la remontée",
+      "la descente",
+      "la pause au fond"
+     ],
+     "a": "la remontée",
+     "km": {
+      "q": "អ្វីយូរជាងគេ?",
+      "opts": [
+       "ពេលត្រឡប់ឡើង",
+       "ពេលចុះ",
+       "ពេលសម្រាក"
+      ],
+      "a": "ពេលត្រឡប់ឡើង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "មាន___មួយនៅក្រោយទឹកធ្លាក់ គ្មានអ្នកណាដឹងទេ",
+     "fr": "Il y a une grotte derrière la cascade, personne ne le sait.",
+     "opts": [
+      "ល្អាង",
+      "រលក",
+      "ស្លឹក"
+     ],
+     "a": "ល្អាង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandant Mar'alith",
+      "H": "Commandant Mar'alith"
+     },
+     "v": "m",
+     "line": "ទឹកនេះជ្រៅទេ?",
+     "fr": "C'est profond ?",
+     "opts": [
+      "មិនជ្រៅទេ ដល់ជង្គង់ប៉ុណ្ណឹង",
+      "មិនជ្រៅទេ ដល់ម៉ោងប្រាំ",
+      "ជ្រៅ ពណ៌ក្រហម"
+     ],
+     "a": "មិនជ្រៅទេ ដល់ជង្គង់ប៉ុណ្ណឹង"
+    },
+    {
+     "t": "o",
+     "fr": "L'escalade est mon sport préféré.",
+     "words": [
+      "ឡើងភ្នំ",
+      "ជាកីឡា",
+      "ដែលខ្ញុំចូលចិត្ត",
+      "ជាងគេ"
+     ],
+     "km": {
+      "fr": "ចុងសប្ដាហ៍ អ្នកយកខ្សែ និងស្បែកជើង ទៅរកថ្មខ្ពស់ៗ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la vague » en khmer.",
+     "a": [
+      "រលក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ទឹកសមុទ្រឡើងចុះៗ មកដល់ឆ្នេរ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ne t'approche pas du ravin ! »",
+     "opts": [
+      "កុំទៅជិតជ្រោះ!",
+      "កុំទៅជិតផ្ទះ!",
+      "កុំទៅជិតឆ្កែ!"
+     ],
+     "a": "កុំទៅជិតជ្រោះ!",
+     "km": {
+      "q": "មួយជំហានទៀត… ហើយមិត្តអ្នកធ្លាក់ហាសិបម៉ែត្រ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មុជទឹកលើកដំបូង ខ្ញុំភ័យ តែក្រោយមកខ្ញុំមិនចង់ឡើងវិញទេ",
+     "q": "Comment s'est passée sa première plongée ?",
+     "opts": [
+      "avec de la peur, puis de l'enthousiasme",
+      "avec de l'ennui, puis de la fatigue",
+      "avec de la joie, puis un accident"
+     ],
+     "a": "avec de la peur, puis de l'enthousiasme",
+     "km": {
+      "q": "មុជទឹកលើកដំបូងយ៉ាងម៉េច?",
+      "opts": [
+       "ខ្លាចសិន រួចចូលចិត្ត",
+       "ធុញ រួចហត់",
+       "សប្បាយ រួចមានគ្រោះថ្នាក់"
+      ],
+      "a": "ខ្លាចសិន រួចចូលចិត្ត"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Semer dans le sable",
+   "giver": {
+    "A": "Commandant Mar'alith",
+    "H": "Commandant Mar'alith"
+   },
+   "story": "Le Cercle cénarien fait un pari fou : refaire pousser une forêt ici, graine par graine. Tout le monde s'y met. Apprends à parler de plantes, de jardinage et d'un avenir un peu plus vert.",
+   "km": {
+    "title": "ដាំក្នុងខ្សាច់",
+    "story": "ក្រុម Cénarien ចង់ឲ្យព្រៃដុះនៅទីនេះវិញ មួយគ្រាប់ម្ដងៗ។ គ្រប់គ្នាជួយ។ រៀននិយាយពីរុក្ខជាតិ ការដាំ និងអនាគតបៃតង។"
+   },
+   "co": {
+    "title": "Une graine pour Silithus",
+    "km": {
+     "title": "គ្រាប់ពូជមួយ"
+    },
+    "lines": [
+     {
+      "who": "Mar'alith",
+      "v": "m",
+      "km": "មើលនេះ! គ្រាប់ពូជទីមួយដុះហើយ!"
+     },
+     {
+      "who": "La druidesse",
+      "v": "f",
+      "km": "វាតូចណាស់… តើវានឹងរស់ទេ?"
+     },
+     {
+      "who": "Mar'alith",
+      "v": "m",
+      "km": "បើយើងស្រោចទឹករាល់យប់ វានឹងលូតលាស់។ ពេលថ្ងៃ កុំស្រោច ព្រោះក្ដៅពេក។"
+     },
+     {
+      "who": "La druidesse",
+      "v": "f",
+      "km": "ចុះខ្យល់ខ្សាច់?"
+     },
+     {
+      "who": "Mar'alith",
+      "v": "m",
+      "km": "យើងដាក់ថ្មជុំវិញវា។ កាន់តែមានថ្មច្រើន វាកាន់តែមានសុវត្ថិភាព។"
+     },
+     {
+      "who": "La druidesse",
+      "v": "f",
+      "km": "ខ្ញុំស្រមៃឃើញព្រៃធំមួយ… ប្រហែលជាប្រាំរយឆ្នាំទៀត!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quand faut-il arroser ?",
+      "opts": [
+       "la nuit",
+       "à midi",
+       "une fois par semaine"
+      ],
+      "km": {
+       "q": "ត្រូវស្រោចទឹកពេលណា?",
+       "opts": [
+        "ពេលងងឹត",
+        "ពេលថ្ងៃត្រង់",
+        "មួយសប្ដាហ៍ម្ដង"
+       ]
+      }
+     },
+     {
+      "q": "Comment protège-t-on la plante du sable ?",
+      "opts": [
+       "avec un cercle de pierres",
+       "avec une tente",
+       "avec des feuilles mortes"
+      ],
+      "km": {
+       "q": "ការពារវាពីខ្សាច់យ៉ាងម៉េច?",
+       "opts": [
+        "ដាក់ដុំថ្មព័ទ្ធជុំ",
+        "ដាក់តង់",
+        "ដាក់ស្លឹក"
+       ]
+      }
+     },
+     {
+      "q": "Comment est la druidesse à la fin ?",
+      "opts": [
+       "rêveuse et patiente",
+       "inquiète et pressée",
+       "fâchée contre Mar'alith"
+      ],
+      "km": {
+       "q": "ចុងក្រោយ អារម្មណ៍នាងយ៉ាងម៉េច?",
+       "opts": [
+        "ស្រមៃ ហើយមិនប្រញាប់",
+        "បារម្ភ",
+        "ខឹង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រាប់ពូជ",
+       "la graine"
+      ],
+      [
+       "ស្លឹក",
+       "la feuille"
+      ],
+      [
+       "ឫស",
+       "la racine"
+      ],
+      [
+       "លូតលាស់",
+       "pousser, croître"
+      ],
+      [
+       "ដំណាំ",
+       "les cultures, la plante cultivée"
+      ],
+      [
+       "ដី",
+       "la terre, le sol"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ces graines ont besoin d'eau. »",
+     "opts": [
+      "គ្រាប់ពូជនេះត្រូវការទឹក",
+      "គ្រាប់ពូជនេះធ្វើពីទឹក",
+      "គ្រាប់ពូជនេះអណ្ដែតលើទឹក"
+     ],
+     "a": "គ្រាប់ពូជនេះត្រូវការទឹក",
+     "km": {
+      "q": "អ្នកដាក់វាក្នុងដី។ អ្វីត្រូវធ្វើបន្ទាប់?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដីនេះគ្មានជីវជាតិទេ គ្មានអីដុះសោះ",
+     "q": "Pourquoi rien ne pousse-t-il ici ?",
+     "opts": [
+      "la terre est trop pauvre",
+      "il y a trop d'eau",
+      "les vaches mangent tout"
+     ],
+     "a": "la terre est trop pauvre",
+     "km": {
+      "q": "ហេតុអីគ្មានអីដុះ?",
+      "opts": [
+       "ដីមិនល្អ",
+       "ទឹកច្រើនពេក",
+       "គោស៊ីអស់"
+      ],
+      "a": "ដីមិនល្អ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Layo Trait-stellaire",
+      "H": "Bor Sauvage-Crinière"
+     },
+     "v": "f",
+     "line": "ផ្ទះបងប្រើថាមពលអី?",
+     "fr": "Ta maison utilise quelle énergie ?",
+     "opts": [
+      "ថាមពលព្រះអាទិត្យ នៅលើដំបូល",
+      "ថាមពលដំរី នៅលើដំបូល",
+      "ទឹកត្រី នៅលើដំបូល"
+     ],
+     "a": "ថាមពលព្រះអាទិត្យ នៅលើដំបូល"
+    },
+    {
+     "t": "g",
+     "q": "កុំចាក់កាហ្វេក្តៅលើ___ ដើមឈើនឹងងាប់",
+     "fr": "Ne verse pas de café chaud sur les racines, l'arbre va mourir.",
+     "opts": [
+      "ឫស",
+      "រលក",
+      "ធូលី"
+     ],
+     "a": "ឫស"
+    },
+    {
+     "t": "o",
+     "fr": "Les cerisiers fleurissent au printemps.",
+     "words": [
+      "ផ្កាសាគូរ៉ា",
+      "រីក",
+      "នៅ",
+      "រដូវផ្ការីក"
+     ],
+     "km": {
+      "fr": "នៅជប៉ុន ខែមេសា អ្វីៗពណ៌ផ្កាឈូក។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "La plante",
+      "Les conditions"
+     ],
+     "items": [
+      [
+       "ស្លឹក",
+       0
+      ],
+      [
+       "ឫស",
+       0
+      ],
+      [
+       "ផ្កា",
+       0
+      ],
+      [
+       "គ្រាប់ពូជ",
+       0
+      ],
+      [
+       "ដី",
+       1
+      ],
+      [
+       "ទឹក",
+       1
+      ],
+      [
+       "ពន្លឺ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ផ្នែករុក្ខជាតិ",
+       "អ្វីដែលរុក្ខជាតិត្រូវការ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'oiseau a fait son nid dans l'arbre. »",
+     "toks": [
+      "សត្វស្លាប",
+      "ធ្វើ",
+      "អន្ទាក់",
+      "លើដើមឈើ"
+     ],
+     "bad": 2,
+     "fix": "សត្វស្លាបធ្វើសម្បុកលើដើមឈើ",
+     "km": {
+      "ctx": "មានពងតូចៗបីនៅខាងក្នុង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la feuille » en khmer.",
+     "a": [
+      "ស្លឹក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាពណ៌បៃតង ហើយធ្លាក់ពេលរដូវស្លឹកឈើជ្រុះ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ដំណាំលូតលាស់ល្អក្នុងដីនេះ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Cet arbre pousse très lentement. »",
+     "opts": [
+      "ដើមឈើនេះលូតលាស់យឺតណាស់",
+      "ដើមឈើនេះលូតលាស់លឿនណាស់",
+      "ដើមឈើនេះឈប់លូតលាស់ហើយ"
+     ],
+     "a": "ដើមឈើនេះលូតលាស់យឺតណាស់",
+     "km": {
+      "q": "ដប់ឆ្នាំហើយ វានៅតែខ្ពស់ដល់ចង្កេះអ្នក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅភ្នំ ខ្យល់បរិសុទ្ធ ហើយខ្ញុំគេងលក់ស្រួល",
+     "q": "Pourquoi se sent-elle bien à la montagne ?",
+     "opts": [
+      "l'air y est pur",
+      "la nourriture y est bonne",
+      "les gens y sont gentils"
+     ],
+     "a": "l'air y est pur",
+     "km": {
+      "q": "ហេតុអីគាត់ស្រួលខ្លួននៅភ្នំ?",
+      "opts": [
+       "ខ្យល់ស្អាត",
+       "ម្ហូបឆ្ងាញ់",
+       "មនុស្សចិត្តល្អ"
+      ],
+      "a": "ខ្យល់ស្អាត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ភូមិនេះ___ណាស់ ឮតែសត្វស្លាបយំ",
+     "fr": "Ce village est très paisible, on n'entend que les oiseaux.",
+     "opts": [
+      "ស្ងប់ស្ងាត់",
+      "ចោត",
+      "ជ្រៅ"
+     ],
+     "a": "ស្ងប់ស្ងាត់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandant Mar'alith",
+      "H": "Commandant Mar'alith"
+     },
+     "v": "m",
+     "line": "ពេលណាអាចបេះបាន?",
+     "fr": "Quand pourra-t-on récolter ?",
+     "opts": [
+      "ខែក្រោយ ពេលវាទុំ",
+      "ខែមុន ពេលវាទុំ",
+      "នៅក្រោមដី ជាមួយឫស"
+     ],
+     "a": "ខែក្រោយ ពេលវាទុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Rends sa liberté à cet oiseau.",
+     "words": [
+      "ឲ្យ",
+      "សេរីភាព",
+      "ទៅ",
+      "សត្វស្លាបនេះវិញ"
+     ],
+     "km": {
+      "fr": "វាជាប់ក្នុងទ្រុង ហើយវាលែងច្រៀង។ អ្នកបើកទ្វារ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la graine » en khmer.",
+     "a": [
+      "គ្រាប់ពូជ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ដាក់វាក្នុងដី ហើយវាក្លាយជាដើម។ (គ្រាប់…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« L'énergie du soleil est gratuite. »",
+     "opts": [
+      "ថាមពលព្រះអាទិត្យឥតគិតថ្លៃ",
+      "ថាមពលព្រះអាទិត្យថ្លៃណាស់",
+      "ថាមពលព្រះអាទិត្យអស់ហើយ"
+     ],
+     "a": "ថាមពលព្រះអាទិត្យឥតគិតថ្លៃ",
+     "km": {
+      "q": "ដាក់បន្ទះលើដំបូល ហើយវិក្កយបត្រភ្លើងស្មើសូន្យ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដាំដើមឈើថ្ងៃនេះ កូនចៅយើងនឹងអង្គុយក្រោមម្លប់",
+     "q": "Pour qui plante-t-on ?",
+     "opts": [
+      "pour les générations suivantes",
+      "pour les vendre plus tard",
+      "pour cacher la maison"
+     ],
+     "a": "pour les générations suivantes",
+     "km": {
+      "q": "គេដាំដើមឈើសម្រាប់អ្នកណា?",
+      "opts": [
+       "ក្មេងៗជំនាន់ក្រោយ",
+       "អ្នកទិញ",
+       "ម្ចាស់ផ្ទះ"
+      ],
+      "a": "ក្មេងៗជំនាន់ក្រោយ"
+     }
+    }
+   ]
+  }
+ ]
+}

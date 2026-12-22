@@ -1,0 +1,1908 @@
+{
+ "id": "a2-11",
+ "code": "A2-11",
+ "title": "De jolis parcours",
+ "levels": [
+  57,
+  59
+ ],
+ "zone": {
+  "A": "Maleterres de l'Est",
+  "H": "Maleterres de l'Est"
+ },
+ "intro": {
+  "A": "Les Maleterres de l'Est ont tout perdu, sauf ceux qui refusent d'en partir. Près de la rivière Thondroril, un vieil homme nommé Tirion Fordring raconte sa vie à qui veut l'entendre ; à la Chapelle de l'Espoir de Lumière, on recrute des volontaires. Parle de tes études, de ton métier, de tes échecs et de tes fiertés. Au nord, Stratholme brûle encore.",
+  "H": "Les Maleterres de l'Est ont tout perdu, sauf ceux qui refusent d'en partir. Près de la rivière Thondroril, un vieil homme nommé Tirion Fordring raconte sa vie à qui veut l'entendre ; à la Chapelle de l'Espoir de Lumière, on recrute des volontaires. Parle de tes études, de ton métier, de tes échecs et de tes fiertés. Au nord, Stratholme brûle encore."
+ },
+ "km": {
+  "title": "ផ្លូវជីវិត",
+  "intro": {
+   "A": "Maleterres ខាងកើតបាត់អស់ហើយ លើកលែងតែមនុស្សដែលមិនព្រមចេញ។ ក្បែរទន្លេ បុរសចាស់ម្នាក់ឈ្មោះ Tirion Fordring និទានជីវិតរបស់គាត់។ នៅ Chapelle គេរកអ្នកស្ម័គ្រចិត្ត។ និយាយពីការរៀន ការងារ បរាជ័យ និងមោទនភាពរបស់អ្នក។ នៅខាងជើង Stratholme នៅតែឆេះ។",
+   "H": "Maleterres ខាងកើតបាត់អស់ហើយ លើកលែងតែមនុស្សដែលមិនព្រមចេញ។ ក្បែរទន្លេ បុរសចាស់ម្នាក់ឈ្មោះ Tirion Fordring និទានជីវិតរបស់គាត់។ នៅ Chapelle គេរកអ្នកស្ម័គ្រចិត្ត។ និយាយពីការរៀន ការងារ បរាជ័យ និងមោទនភាពរបស់អ្នក។ នៅខាងជើង Stratholme នៅតែឆេះ។"
+  }
+ },
+ "lexicon": [
+  [
+   "បង្រៀន",
+   "enseigner, apprendre (à quelqu'un)"
+  ],
+  [
+   "បរិញ្ញា",
+   "la licence (diplôme)"
+  ],
+  [
+   "អាហារូបករណ៍",
+   "la bourse d'études"
+  ],
+  [
+   "វគ្គសិក្សា",
+   "la formation, le stage"
+  ],
+  [
+   "ពិន្ទុ",
+   "la note, le point"
+  ],
+  [
+   "បញ្ចប់",
+   "terminer, achever"
+  ],
+  [
+   "ចំណេះដឹង",
+   "le savoir, les connaissances"
+  ],
+  [
+   "អាជីព",
+   "la carrière, le métier"
+  ],
+  [
+   "បុគ្គលិក",
+   "le personnel, l'employé"
+  ],
+  [
+   "លាឈប់",
+   "démissionner"
+  ],
+  [
+   "ម៉ោងបន្ថែម",
+   "les heures supplémentaires"
+  ],
+  [
+   "អ្នកជំនាញ",
+   "le spécialiste, l'expert"
+  ],
+  [
+   "អ្នកដឹកនាំ",
+   "le dirigeant, le leader"
+  ],
+  [
+   "ទទួលខុសត្រូវ",
+   "être responsable de"
+  ],
+  [
+   "ជ្រើសរើស",
+   "choisir, recruter"
+  ],
+  [
+   "បរាជ័យ",
+   "l'échec, échouer"
+  ],
+  [
+   "បោះបង់",
+   "abandonner"
+  ],
+  [
+   "ព្យាយាម",
+   "essayer, faire des efforts"
+  ],
+  [
+   "ខិតខំ",
+   "travailler dur, s'appliquer"
+  ],
+  [
+   "មោទនភាព",
+   "la fierté"
+  ],
+  [
+   "ទេពកោសល្យ",
+   "le talent (don)"
+  ],
+  [
+   "ហ្វឹកហាត់",
+   "s'entraîner"
+  ],
+  [
+   "កំហុស",
+   "l'erreur, la faute"
+  ],
+  [
+   "កំណើត",
+   "la naissance"
+  ],
+  [
+   "វ័យជំទង់",
+   "l'adolescence"
+  ],
+  [
+   "ជីវិត",
+   "la vie"
+  ],
+  [
+   "ស្ម័គ្រចិត្ត",
+   "bénévole, volontaire"
+  ],
+  [
+   "ជួយជ្រោមជ្រែង",
+   "soutenir, épauler"
+  ],
+  [
+   "ដំបូន្មាន",
+   "le conseil (donné)"
+  ],
+  [
+   "វ័យចាស់",
+   "la vieillesse"
+  ],
+  [
+   "បណ្ដោយឲ្យ",
+   "laisser (quelqu'un faire)"
+  ],
+  [
+   "បង្ខំ",
+   "obliger, forcer"
+  ],
+  [
+   "អនុវត្ត",
+   "mettre en pratique, appliquer"
+  ],
+  [
+   "ចិញ្ចឹម",
+   "élever, nourrir"
+  ],
+  [
+   "មានតែ",
+   "il n'y a que, seulement"
+  ],
+  [
+   "បណ្ដេញ",
+   "chasser, renvoyer"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Nerubis Garde-Centaure",
+   "H": "Borelgore"
+  },
+  "story": {
+   "A": "Nerubis Garde-Centaure veille sur une crypte depuis mille ans : jamais une promotion, jamais un congé. Aide-le à mettre fin à sa carrière.",
+   "H": "Borelgore, un ver gigantesque, avale les routes de l'Est depuis des années. Il n'a jamais appris à faire autre chose. Offre-lui une reconversion."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "quake",
+    "name": "Mille ans de service",
+    "win": "tu tiens bon sur tes deux jambes : riposte double",
+    "lose": "tout tremble, et à la question suivante les réponses changent deux fois de place",
+    "km": {
+     "name": "ដីញ័រ",
+     "win": "អ្នកឈររឹងមាំ៖ វាយតបពីរដង",
+     "lose": "ដីញ័រ ហើយនៅសំណួរបន្ទាប់ ចម្លើយប្ដូរកន្លែងពីរដង"
+    }
+   },
+   "H": {
+    "id": "stomp",
+    "name": "Coup de queue du ver",
+    "win": "tu sautes au bon moment : riposte double",
+    "lose": "tu es étourdi, sans coup critique pendant 2 questions",
+    "km": {
+     "name": "កន្ទុយដង្កូវ",
+     "win": "អ្នកលោតទាន់៖ វាយតបពីរដង",
+     "lose": "អ្នកវិលមុខ ហើយគ្មានការវាយខ្លាំង (critique) ក្នុង ២ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Nerubis យាមផ្នូរមួយពាន់ឆ្នាំហើយ៖ គ្មានឡើងប្រាក់ខែ គ្មានថ្ងៃឈប់។ ជួយឲ្យវាចូលនិវត្តន៍។",
+    "H": "Borelgore ជាដង្កូវយក្ស លេបផ្លូវតាំងពីយូរ។ វាមិនចេះធ្វើអ្វីផ្សេងទេ។ ជួយឲ្យវាប្ដូរអាជីព។"
+   }
+  }
+ },
+ "dungeon": "strat",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Les bancs de l'école",
+   "giver": {
+    "A": "Tirion Fordring",
+    "H": "Tirion Fordring"
+   },
+   "story": "Avant d'être un ermite, Tirion a été écuyer, élève, puis maître. Il te raconte ses études au coin du feu, bonnes et mauvaises notes comprises. Apprends à parler d'école, de diplômes et de formation.",
+   "km": {
+    "title": "ពេលនៅរៀន",
+    "story": "មុនពេលរស់ម្នាក់ឯង Tirion ធ្លាប់ជាសិស្ស រួចជាគ្រូ។ គាត់និទានពីការសិក្សារបស់គាត់ ទាំងពិន្ទុល្អ និងពិន្ទុអាក្រក់។ រៀននិយាយពីសាលា សញ្ញាបត្រ និងវគ្គសិក្សា។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បង្រៀន",
+       "enseigner, apprendre"
+      ],
+      [
+       "បរិញ្ញា",
+       "la licence (diplôme)"
+      ],
+      [
+       "អាហារូបករណ៍",
+       "la bourse d'études"
+      ],
+      [
+       "វគ្គសិក្សា",
+       "la formation, le stage"
+      ],
+      [
+       "ពិន្ទុ",
+       "la note, le point"
+      ],
+      [
+       "បញ្ចប់",
+       "terminer, achever"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Elle a eu une bonne note en mathématiques. »",
+     "opts": [
+      "នាងបានពិន្ទុល្អខាងគណិតវិទ្យា",
+      "នាងបង្រៀនគណិតវិទ្យា",
+      "នាងស្អប់គណិតវិទ្យា"
+     ],
+     "a": "នាងបានពិន្ទុល្អខាងគណិតវិទ្យា",
+     "km": {
+      "q": "គ្រូប្រគល់ក្រដាសប្រឡង៖ ១៨ លើ ២០!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់បានអាហារូបករណ៍ទៅរៀននៅបារាំងបីឆ្នាំ",
+     "q": "Comment paie-t-il ses études en France ?",
+     "opts": [
+      "avec une bourse",
+      "avec l'argent de ses parents",
+      "en travaillant le soir"
+     ],
+     "a": "avec une bourse",
+     "km": {
+      "q": "គាត់បង់ថ្លៃរៀនយ៉ាងម៉េច?",
+      "opts": [
+       "គេឲ្យលុយរៀន",
+       "លុយឪពុកម្ដាយ",
+       "ធ្វើការពេលយប់"
+      ],
+      "a": "គេឲ្យលុយរៀន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tirion Fordring",
+      "H": "Tirion Fordring"
+     },
+     "v": "m",
+     "line": "បងបញ្ចប់ការសិក្សាហើយឬនៅ?",
+     "fr": "Tu as terminé tes études ?",
+     "opts": [
+      "នៅ ខ្ញុំរៀនឆ្នាំចុងក្រោយ",
+      "នៅ ខ្ញុំរៀនហែលទឹកក្នុងសមុទ្រ",
+      "ហើយ ខ្ញុំទើបតែក្រោកពីគេង"
+     ],
+     "a": "នៅ ខ្ញុំរៀនឆ្នាំចុងក្រោយ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀន___ធ្វើម្ហូបរយៈពេលពីរសប្ដាហ៍",
+     "fr": "Je suis une formation de cuisine de deux semaines.",
+     "opts": [
+      "វគ្គសិក្សា",
+      "ពិន្ទុ",
+      "បរិញ្ញា"
+     ],
+     "a": "វគ្គសិក្សា"
+    },
+    {
+     "t": "o",
+     "fr": "Mon père m'a appris à nager.",
+     "words": [
+      "ប៉ាខ្ញុំ",
+      "បង្រៀនខ្ញុំ",
+      "ឲ្យចេះ",
+      "ហែលទឹក"
+     ],
+     "km": {
+      "fr": "ពេលអ្នកអាយុប្រាំមួយឆ្នាំ នៅមាត់ទន្លេ…"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "À l'université",
+      "Au travail"
+     ],
+     "items": [
+      [
+       "បរិញ្ញា",
+       0
+      ],
+      [
+       "អាហារូបករណ៍",
+       0
+      ],
+      [
+       "ពិន្ទុ",
+       0
+      ],
+      [
+       "មុខវិជ្ជា",
+       0
+      ],
+      [
+       "ប្រាក់ខែ",
+       1
+      ],
+      [
+       "បុគ្គលិក",
+       1
+      ],
+      [
+       "ម៉ោងបន្ថែម",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅសាកលវិទ្យាល័យ",
+       "នៅកន្លែងធ្វើការ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a obtenu sa licence de droit. »",
+     "toks": [
+      "គាត់បាន",
+      "ពិន្ទុ",
+      "ច្បាប់ហើយ"
+     ],
+     "bad": 1,
+     "fix": "គាត់បានបរិញ្ញាច្បាប់ហើយ",
+     "km": {
+      "ctx": "បួនឆ្នាំនៅសាកលវិទ្យាល័យ ហើយឥឡូវគាត់ពាក់មួកខ្មៅថតរូប។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la note » en khmer.",
+     "a": [
+      "ពិន្ទុ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ លេខដែលគ្រូឲ្យ ក្រោយពេលប្រឡង។ (ពិន…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់បានអាហារូបករណ៍"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle enseigne le français depuis dix ans. »",
+     "opts": [
+      "នាងបង្រៀនភាសាបារាំងដប់ឆ្នាំហើយ",
+      "នាងរៀនភាសាបារាំងដប់ថ្ងៃហើយ",
+      "នាងឈប់បង្រៀនដប់ឆ្នាំហើយ"
+     ],
+     "a": "នាងបង្រៀនភាសាបារាំងដប់ឆ្នាំហើយ",
+     "km": {
+      "q": "តាំងពីឆ្នាំ ២០១៦ នាងមានសិស្សរាប់រយនាក់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "វគ្គសិក្សានេះឥតគិតថ្លៃ តែមានតែដប់ប្រាំកន្លែង",
+     "q": "Quelle est la difficulté pour s'inscrire ?",
+     "opts": [
+      "les places sont limitées",
+      "c'est un peu cher",
+      "il faut un diplôme"
+     ],
+     "a": "les places sont limitées",
+     "km": {
+      "q": "មានបញ្ហាអីសម្រាប់ចុះឈ្មោះ?",
+      "opts": [
+       "កន្លែងតិច",
+       "ថ្លៃបន្តិច",
+       "ត្រូវមានសញ្ញាបត្រ"
+      ],
+      "a": "កន្លែងតិច"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំនឹង___ការសិក្សានៅខែមិថុនា រួចរកការងារ",
+     "fr": "Je terminerai mes études en juin, puis je chercherai du travail.",
+     "opts": [
+      "បញ្ចប់",
+      "បង្រៀន",
+      "បោះបង់"
+     ],
+     "a": "បញ្ចប់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gardien Alen",
+      "H": "Gardien Alen"
+     },
+     "v": "m",
+     "line": "ហេតុអីបងបានពិន្ទុទាប?",
+     "fr": "Pourquoi tu as eu une mauvaise note ?",
+     "opts": [
+      "ព្រោះខ្ញុំមិនបានរៀនមេរៀន",
+      "ព្រោះគ្រូបង្រៀនខ្ញុំហែលទឹក",
+      "ព្រោះខ្ញុំបានអាហារូបករណ៍"
+     ],
+     "a": "ព្រោះខ្ញុំមិនបានរៀនមេរៀន"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut une licence pour ce travail.",
+     "words": [
+      "សម្រាប់ការងារនេះ",
+      "ត្រូវមាន",
+      "បរិញ្ញា"
+     ],
+     "km": {
+      "fr": "ក្រុមហ៊ុនមិនយកអ្នកដែលគ្មានសញ្ញាបត្រទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « enseigner » en khmer.",
+     "a": [
+      "បង្រៀន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ការងាររបស់គ្រូ គឺ…"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le savoir n'a pas d'âge. »",
+     "opts": [
+      "ចំណេះដឹងគ្មានអាយុទេ",
+      "ពិន្ទុគ្មានអាយុទេ",
+      "គ្រូគ្មានអាយុទេ"
+     ],
+     "a": "ចំណេះដឹងគ្មានអាយុទេ",
+     "km": {
+      "q": "តាអាយុ ៨០ ឆ្នាំ ចាប់ផ្ដើមរៀនអង់គ្លេស។ គាត់និយាយត្រូវ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលរៀនចប់ ខ្ញុំត្រឡប់មកភូមិវិញ ដើម្បីបង្រៀនក្មេងៗ",
+     "q": "Qu'a-t-elle fait après ses études ?",
+     "opts": [
+      "elle est devenue institutrice dans son village",
+      "elle a trouvé un poste en ville",
+      "elle a commencé une autre licence"
+     ],
+     "a": "elle est devenue institutrice dans son village",
+     "km": {
+      "q": "រៀនចប់ គាត់ធ្វើអី?",
+      "opts": [
+       "ធ្វើគ្រូនៅភូមិកំណើត",
+       "ធ្វើការនៅក្រុង",
+       "រៀនបរិញ្ញាមួយទៀត"
+      ],
+      "a": "ធ្វើគ្រូនៅភូមិកំណើត"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Une carrière bien remplie",
+   "giver": {
+    "A": "Gardien Alen",
+    "H": "Gardien Alen"
+   },
+   "story": "À la Chapelle de l'Espoir de Lumière, on recrute ! Il faut des bras, des têtes, et des gens qui restent plus d'une nuit. Apprends à parler de ta carrière, de tes collègues et de tes responsabilités.",
+   "km": {
+    "title": "ផ្លូវអាជីព",
+    "story": "នៅ Chapelle គេរកបុគ្គលិក! ត្រូវការកម្លាំង ត្រូវការគំនិត និងមនុស្សដែលនៅលើសមួយយប់។ រៀននិយាយពីអាជីព មិត្តរួមការងារ និងការទទួលខុសត្រូវ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "អាជីព",
+       "la carrière, le métier"
+      ],
+      [
+       "បុគ្គលិក",
+       "le personnel, l'employé"
+      ],
+      [
+       "លាឈប់",
+       "démissionner"
+      ],
+      [
+       "ម៉ោងបន្ថែម",
+       "les heures supplémentaires"
+      ],
+      [
+       "អ្នកជំនាញ",
+       "le spécialiste, l'expert"
+      ],
+      [
+       "ទទួលខុសត្រូវ",
+       "être responsable de"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai démissionné la semaine dernière. »",
+     "opts": [
+      "ខ្ញុំលាឈប់សប្ដាហ៍មុន",
+      "ខ្ញុំចូលធ្វើការសប្ដាហ៍មុន",
+      "ខ្ញុំឈប់សម្រាកសប្ដាហ៍មុន"
+     ],
+     "a": "ខ្ញុំលាឈប់សប្ដាហ៍មុន",
+     "km": {
+      "q": "អ្នកមិនចូលចិត្តថៅកែទេ។ អ្នកឲ្យសំបុត្រគាត់ ហើយចេញរហូត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្រុមហ៊ុននេះមានបុគ្គលិកពីររយនាក់ ហើយកំពុងរកថែម",
+     "q": "Que sait-on de cette entreprise ?",
+     "opts": [
+      "elle recrute",
+      "elle licencie",
+      "elle déménage"
+     ],
+     "a": "elle recrute",
+     "km": {
+      "q": "ក្រុមហ៊ុននេះយ៉ាងម៉េច?",
+      "opts": [
+       "ត្រូវការមនុស្សទៀត",
+       "បញ្ឈប់មនុស្ស",
+       "ប្ដូរទីតាំង"
+      ],
+      "a": "ត្រូវការមនុស្សទៀត"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gardien Alen",
+      "H": "Gardien Alen"
+     },
+     "v": "m",
+     "line": "បងទទួលខុសត្រូវអីនៅកន្លែងធ្វើការ?",
+     "fr": "De quoi es-tu responsable au travail ?",
+     "opts": [
+      "ខ្ញុំមើលការប្រឡងទាំងអស់",
+      "ខ្ញុំទៅធ្វើការដោយម៉ូតូ",
+      "ខ្ញុំលាឈប់ពីម្សិលមិញ"
+     ],
+     "a": "ខ្ញុំមើលការប្រឡងទាំងអស់"
+    },
+    {
+     "t": "g",
+     "q": "ខែនេះខ្ញុំធ្វើ___ច្រើន ខ្ញុំហត់ណាស់",
+     "fr": "Ce mois-ci, je fais beaucoup d'heures supplémentaires, je suis épuisé.",
+     "opts": [
+      "ម៉ោងបន្ថែម",
+      "អាជីព",
+      "វគ្គសិក្សា"
+     ],
+     "a": "ម៉ោងបន្ថែម"
+    },
+    {
+     "t": "o",
+     "fr": "Elle est spécialiste des plantes.",
+     "words": [
+      "នាងជា",
+      "អ្នកជំនាញ",
+      "ខាង",
+      "រុក្ខជាតិ"
+     ],
+     "km": {
+      "fr": "បើផ្ការបស់អ្នកឈឺ សូមសួរនាង! នាងដឹងទាំងអស់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On entre dans l'entreprise",
+      "On en sort"
+     ],
+     "items": [
+      [
+       "ជ្រើសរើស",
+       0
+      ],
+      [
+       "សម្ភាសន៍",
+       0
+      ],
+      [
+       "ដាក់ពាក្យ",
+       0
+      ],
+      [
+       "កិច្ចសន្យា",
+       0
+      ],
+      [
+       "លាឈប់",
+       1
+      ],
+      [
+       "ចូលនិវត្តន៍",
+       1
+      ],
+      [
+       "បញ្ឈប់ពីការងារ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ចូលធ្វើការ",
+       "ចេញពីការងារ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Un bon dirigeant écoute son équipe. »",
+     "toks": [
+      "បុគ្គលិក",
+      "ល្អ",
+      "ស្ដាប់ក្រុមរបស់ខ្លួន"
+     ],
+     "bad": 0,
+     "fix": "អ្នកដឹកនាំល្អស្ដាប់ក្រុមរបស់ខ្លួន",
+     "km": {
+      "ctx": "គាត់នៅមុខគេ តែគាត់មិនស្រែកទេ។ គាត់សួរយោបល់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la carrière » en khmer.",
+     "a": [
+      "អាជីព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ការងារពេញមួយជីវិត។ (អា…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "នាងជ្រើសរើសបុគ្គលិកថ្មី"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Qui est responsable de ce projet ?",
+     "opts": [
+      "អ្នកណាទទួលខុសត្រូវគម្រោងនេះ?",
+      "អ្នកណាបង់ថ្លៃគម្រោងនេះ?",
+      "អ្នកណាប្រឆាំងគម្រោងនេះ?"
+     ],
+     "a": "អ្នកណាទទួលខុសត្រូវគម្រោងនេះ?",
+     "km": {
+      "q": "គម្រោងមានបញ្ហា។ អ្នកចង់និយាយជាមួយមេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ចាប់ផ្ដើមជាអ្នកលាងចាន ឥឡូវគាត់ជាម្ចាស់ភោជនីយដ្ឋានបី",
+     "q": "Comment résumer son parcours ?",
+     "opts": [
+      "il est parti de rien et il a réussi",
+      "il a tout perdu en quelques années",
+      "il a hérité de sa famille"
+     ],
+     "a": "il est parti de rien et il a réussi",
+     "km": {
+      "q": "ផ្លូវអាជីពគាត់យ៉ាងម៉េច?",
+      "opts": [
+       "ពីតូចទៅធំ",
+       "បាត់អស់",
+       "បានពីឪពុកម្ដាយ"
+      ],
+      "a": "ពីតូចទៅធំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ក្រុមហ៊ុន___ខ្ញុំ ក្នុងចំណោមមនុស្សហាសិបនាក់",
+     "fr": "L'entreprise m'a choisi parmi cinquante personnes.",
+     "opts": [
+      "ជ្រើសរើស",
+      "លាឈប់",
+      "បង្រៀន"
+     ],
+     "a": "ជ្រើសរើស"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tirion Fordring",
+      "H": "Tirion Fordring"
+     },
+     "v": "m",
+     "line": "ហេតុអីបងចង់លាឈប់?",
+     "fr": "Pourquoi veux-tu démissionner ?",
+     "opts": [
+      "ម៉ោងបន្ថែមច្រើនពេក ខ្ញុំមិនឃើញមុខកូន",
+      "ប្រាក់ខែខ្ពស់ពេក ខ្ញុំមិនឃើញមុខកូន",
+      "ថៅកែល្អពេក ខ្ញុំឃើញមុខកូន"
+     ],
+     "a": "ម៉ោងបន្ថែមច្រើនពេក ខ្ញុំមិនឃើញមុខកូន"
+    },
+    {
+     "t": "o",
+     "fr": "Le personnel de cet hôtel est très gentil.",
+     "words": [
+      "បុគ្គលិក",
+      "សណ្ឋាគារនេះ",
+      "ចិត្តល្អ",
+      "ណាស់"
+     ],
+     "km": {
+      "fr": "គេជួយលើកវ៉ាលី គេញញឹម ហើយគេចាំឈ្មោះអ្នក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « démissionner » en khmer.",
+     "a": [
+      "លាឈប់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សម្រេចចិត្តចេញពីការងារ ដោយខ្លួនឯង។ (លា…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je veux changer de carrière. »",
+     "opts": [
+      "ខ្ញុំចង់ប្ដូរអាជីព",
+      "ខ្ញុំចង់ប្ដូរកាលវិភាគ",
+      "ខ្ញុំចង់ប្ដូរថៅកែ"
+     ],
+     "a": "ខ្ញុំចង់ប្ដូរអាជីព",
+     "km": {
+      "q": "ដប់ឆ្នាំធ្វើគណនេយ្យ គ្រប់គ្រាន់ហើយ! អ្នកចង់ធ្វើអ្នកដាំផ្កា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើគ្មានអ្នកជំនាញទេ ម៉ាស៊ីននេះជួសជុលមិនបានទេ",
+     "q": "De qui a-t-on besoin ?",
+     "opts": [
+      "d'un expert",
+      "d'un acheteur",
+      "d'un chauffeur"
+     ],
+     "a": "d'un expert",
+     "km": {
+      "q": "គេត្រូវការអ្នកណា?",
+      "opts": [
+       "មនុស្សចេះច្បាស់",
+       "អ្នកទិញ",
+       "អ្នកបើកបរ"
+      ],
+      "a": "មនុស្សចេះច្បាស់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Tomber sept fois",
+   "giver": {
+    "A": "Tirion Fordring",
+    "H": "Tirion Fordring"
+   },
+   "story": "Banni, ruiné, oublié : Tirion a tout raté avant de tout recommencer. Il ne regrette qu'une chose, avoir failli abandonner. Apprends à parler d'échecs, d'efforts et de fierté.",
+   "km": {
+    "title": "ដួលប្រាំពីរដង",
+    "story": "គេបណ្ដេញគាត់ គាត់ក្រ គេភ្លេចគាត់៖ Tirion បរាជ័យគ្រប់យ៉ាង មុនចាប់ផ្ដើមជាថ្មី។ រៀននិយាយពីបរាជ័យ ការខិតខំ និងមោទនភាព។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Portrait affiché à la Chapelle",
+     "title": "ជីវិតរបស់ Tirion",
+     "lines": [
+      "Tirion កើតក្នុងគ្រួសារធម្មតា។ កាលនោះ គាត់ចង់ធ្វើអ្នកចម្រៀង!",
+      "អាយុដប់ប្រាំពីរ គាត់ចូលរៀនធ្វើអស្សបុរស។ ឆ្នាំទីមួយ គាត់បរាជ័យ។",
+      "គាត់មិនបោះបង់ទេ៖ គាត់ហ្វឹកហាត់រាល់ព្រឹក មុនថ្ងៃរះ។",
+      "ក្រោយមក គាត់ក្លាយជាអ្នកដឹកនាំទីក្រុងមួយ។",
+      "ថ្ងៃមួយ គាត់ជួយ orc ចាស់ម្នាក់ឈ្មោះ Eitrigg ទើបគេបណ្ដេញគាត់ចេញ។",
+      "គាត់បាត់ផ្ទះ បាត់មុខតំណែង តែគាត់មិនដែលស្ដាយក្រោយទេ។",
+      "សព្វថ្ងៃ គាត់រស់នៅក្បែរទន្លេ ហើយបង្រៀនអ្នកដែលមករកគាត់។"
+     ],
+     "km": {
+      "label": "រូបគំនូរ និងជីវប្រវត្តិ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Comment s'est passée sa première année de formation ?",
+      "opts": [
+       "il a échoué",
+       "il a été le meilleur",
+       "il est tombé malade"
+      ],
+      "km": {
+       "q": "ឆ្នាំដំបូងនៃការរៀន យ៉ាងម៉េច?",
+       "opts": [
+        "ធ្វើមិនបាន",
+        "ពូកែជាងគេ",
+        "ឈឺ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi a-t-il été chassé ?",
+      "opts": [
+       "il avait secouru un ennemi",
+       "il avait volé de l'argent",
+       "il refusait de se battre"
+      ],
+      "km": {
+       "q": "ហេតុអីគេបណ្ដេញគាត់?",
+       "opts": [
+        "គាត់សង្គ្រោះសត្រូវ",
+        "គាត់លួចលុយ",
+        "គាត់មិនព្រមប្រយុទ្ធ"
+       ]
+      }
+     },
+     {
+      "q": "Que pense-t-il de son choix aujourd'hui ?",
+      "opts": [
+       "il referait la même chose",
+       "il voudrait revenir en arrière",
+       "il préfère ne pas en parler"
+      ],
+      "km": {
+       "q": "ឥឡូវ គាត់គិតម៉េច?",
+       "opts": [
+        "បើធ្វើម្ដងទៀត ក៏ធ្វើដូចមុន",
+        "ចង់ត្រឡប់ក្រោយ",
+        "មិនចង់និយាយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បរាជ័យ",
+       "l'échec, échouer"
+      ],
+      [
+       "បោះបង់",
+       "abandonner"
+      ],
+      [
+       "ព្យាយាម",
+       "essayer, faire des efforts"
+      ],
+      [
+       "ខិតខំ",
+       "travailler dur, s'appliquer"
+      ],
+      [
+       "មោទនភាព",
+       "la fierté"
+      ],
+      [
+       "ហ្វឹកហាត់",
+       "s'entraîner"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« N'abandonne pas ! »",
+     "opts": [
+      "កុំបោះបង់!",
+      "កុំព្យាយាម!",
+      "កុំបារម្ភ!"
+     ],
+     "a": "កុំបោះបង់!",
+     "km": {
+      "q": "មិត្តអ្នកធ្លាក់ប្រឡងម្ដង ហើយចង់ឈប់រៀន។ អ្នកលើកទឹកចិត្តគាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំធ្លាក់ពីរដង តែលើកទីបីខ្ញុំប្រឡងជាប់",
+     "q": "Qu'est-ce qui montre sa persévérance ?",
+     "opts": [
+      "elle a passé l'examen trois fois",
+      "elle a étudié pendant trois ans",
+      "elle a aidé trois camarades"
+     ],
+     "a": "elle a passé l'examen trois fois",
+     "km": {
+      "q": "ម៉េចដឹងថាគាត់មិនបោះបង់?",
+      "opts": [
+       "ប្រឡងដល់ទៅបីដង",
+       "រៀនបីឆ្នាំ",
+       "ជួយមិត្តបីនាក់"
+      ],
+      "a": "ប្រឡងដល់ទៅបីដង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tirion Fordring",
+      "H": "Tirion Fordring"
+     },
+     "v": "m",
+     "line": "បងហ្វឹកហាត់ប៉ុន្មានម៉ោងក្នុងមួយសប្ដាហ៍?",
+     "fr": "Tu t'entraînes combien d'heures par semaine ?",
+     "opts": [
+      "ប្រាំម៉ោង ជាមួយគ្រូបង្វឹក",
+      "ប្រាំដុល្លារ ជាមួយគ្រូបង្វឹក",
+      "ប្រាំឆ្នាំមុន នៅខេត្ត"
+     ],
+     "a": "ប្រាំម៉ោង ជាមួយគ្រូបង្វឹក"
+    },
+    {
+     "t": "g",
+     "q": "ម៉ាក់មាន___ណាស់ ពេលឃើញខ្ញុំបានសញ្ញាបត្រ",
+     "fr": "Maman a été très fière de me voir obtenir mon diplôme.",
+     "opts": [
+      "មោទនភាព",
+      "កំហុស",
+      "បរាជ័យ"
+     ],
+     "a": "មោទនភាព"
+    },
+    {
+     "t": "o",
+     "fr": "On apprend de ses erreurs.",
+     "words": [
+      "យើង",
+      "រៀន",
+      "ពីកំហុស",
+      "របស់ខ្លួន"
+     ],
+     "km": {
+      "fr": "ខុសម្ដង មិនអីទេ។ លើកក្រោយ អ្នកដឹងហើយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On avance",
+      "On trébuche"
+     ],
+     "items": [
+      [
+       "ខិតខំ",
+       0
+      ],
+      [
+       "ព្យាយាម",
+       0
+      ],
+      [
+       "ហ្វឹកហាត់",
+       0
+      ],
+      [
+       "ជោគជ័យ",
+       0
+      ],
+      [
+       "បរាជ័យ",
+       1
+      ],
+      [
+       "កំហុស",
+       1
+      ],
+      [
+       "បោះបង់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ទៅមុខ",
+       "ដួល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cet enfant a un vrai talent pour la musique. »",
+     "toks": [
+      "ក្មេងនេះមាន",
+      "កំហុស",
+      "ខាងតន្ត្រី"
+     ],
+     "bad": 1,
+     "fix": "ក្មេងនេះមានទេពកោសល្យខាងតន្ត្រី",
+     "km": {
+      "ctx": "អាយុប្រាំឆ្នាំ ហើយវាលេងព្យាណូដូចអ្នកធំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'erreur » en khmer.",
+     "a": [
+      "កំហុស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលមិនត្រឹមត្រូវ ក្នុងលំហាត់របស់អ្នក។ (កំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំព្យាយាមម្ដងទៀត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il travaille dur pour nourrir sa famille. »",
+     "opts": [
+      "គាត់ខិតខំធ្វើការដើម្បីចិញ្ចឹមគ្រួសារ",
+      "គាត់បោះបង់ការងារដើម្បីគ្រួសារ",
+      "គាត់រកការងារឲ្យគ្រួសារ"
+     ],
+     "a": "គាត់ខិតខំធ្វើការដើម្បីចិញ្ចឹមគ្រួសារ",
+     "km": {
+      "q": "ព្រឹកនៅស្រែ យប់នៅរោងចក្រ… សម្រាប់កូនបួននាក់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បរាជ័យមិនមែនជាចុងបញ្ចប់ទេ វាជាមេរៀន",
+     "q": "Quelle leçon tire-t-elle ?",
+     "opts": [
+      "un échec aide à progresser",
+      "il vaut mieux éviter les risques",
+      "la réussite est une question de chance"
+     ],
+     "a": "un échec aide à progresser",
+     "km": {
+      "q": "គាត់ចង់និយាយអី?",
+      "opts": [
+       "ដួលហើយ យើងកាន់តែចេះ",
+       "កុំប្រថុយ",
+       "មានតែសំណាង"
+      ],
+      "a": "ដួលហើយ យើងកាន់តែចេះ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀនហ្គីតាមួយខែ រួច___ ព្រោះពិបាកពេក",
+     "fr": "J'ai appris la guitare un mois, puis j'ai abandonné, c'était trop dur.",
+     "opts": [
+      "បោះបង់",
+      "ខិតខំ",
+      "ហ្វឹកហាត់"
+     ],
+     "a": "បោះបង់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gardien Alen",
+      "H": "Gardien Alen"
+     },
+     "v": "m",
+     "line": "ខ្ញុំធ្វើខុសម្ដងទៀតហើយ!",
+     "fr": "Je me suis encore trompé !",
+     "opts": [
+      "មិនអីទេ ព្យាយាមម្ដងទៀតទៅ",
+      "មិនអីទេ ឡានពេទ្យមកហើយ",
+      "អបអរសាទរ អ្នកមានផ្ទះ"
+     ],
+     "a": "មិនអីទេ ព្យាយាមម្ដងទៀតទៅ"
+    },
+    {
+     "t": "o",
+     "fr": "Le talent ne suffit pas, il faut s'entraîner.",
+     "words": [
+      "ទេពកោសល្យ",
+      "មិនគ្រប់ទេ",
+      "ត្រូវ",
+      "ហ្វឹកហាត់"
+     ],
+     "km": {
+      "fr": "គាត់លេងល្អពីកំណើត តែគាត់ខ្ជិល។ គ្រូបង្វឹកប្រាប់គាត់…"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « s'entraîner » en khmer.",
+     "a": [
+      "ហ្វឹកហាត់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្នកកីឡាធ្វើវារាល់ថ្ងៃ មុនការប្រកួត។ (ហ្វឹក…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je suis fier de toi. »",
+     "opts": [
+      "ខ្ញុំមានមោទនភាពចំពោះឯង",
+      "ខ្ញុំមានកំហុសចំពោះឯង",
+      "ខ្ញុំមានការងារឲ្យឯង"
+     ],
+     "a": "ខ្ញុំមានមោទនភាពចំពោះឯង",
+     "km": {
+      "q": "កូនអ្នករត់បានលេខមួយ។ អ្នកឱបវា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់អត់ពូកែទេ តែគាត់ព្យាយាមជាងគេ",
+     "q": "Quelle est la qualité de cette personne ?",
+     "opts": [
+      "la persévérance",
+      "l'intelligence",
+      "la chance"
+     ],
+     "a": "la persévérance",
+     "km": {
+      "q": "គាត់ល្អត្រង់ណា?",
+      "opts": [
+       "ខំជាងអ្នកដទៃ",
+       "ឆ្លាត",
+       "មានសំណាង"
+      ],
+      "a": "ខំជាងអ្នកដទៃ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Les tournants",
+   "giver": {
+    "A": "Gardien Alen",
+    "H": "Gardien Alen"
+   },
+   "story": "Naître, grandir, partir, revenir : dans le registre de la Chapelle, chaque vie tient en trois lignes. Remplis la tienne. Apprends à raconter les étapes d'une vie et les décisions qui la changent.",
+   "km": {
+    "title": "ចំណុចប្ដូរជីវិត",
+    "story": "កើត ធំឡើង ចេញដំណើរ ត្រឡប់មកវិញ៖ ក្នុងសៀវភៅរបស់ Chapelle ជីវិតមួយមានបីបន្ទាត់។ រៀននិទានពីវ័យនីមួយៗ និងការសម្រេចចិត្តដែលប្ដូរជីវិត។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កំណើត",
+       "la naissance"
+      ],
+      [
+       "វ័យជំទង់",
+       "l'adolescence"
+      ],
+      [
+       "ជីវិត",
+       "la vie"
+      ],
+      [
+       "ស្ម័គ្រចិត្ត",
+       "bénévole, volontaire"
+      ],
+      [
+       "ដំបូន្មាន",
+       "le conseil (donné)"
+      ],
+      [
+       "វ័យចាស់",
+       "la vieillesse"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai décidé de rester au Cambodge. »",
+     "opts": [
+      "ខ្ញុំសម្រេចចិត្តនៅកម្ពុជា",
+      "ខ្ញុំសម្រេចចិត្តចេញពីកម្ពុជា",
+      "ខ្ញុំមិនទាន់ដឹងទៅណា"
+     ],
+     "a": "ខ្ញុំសម្រេចចិត្តនៅកម្ពុជា",
+     "km": {
+      "q": "គិតយូរហើយ។ អ្នកលក់សំបុត្រយន្តហោះត្រឡប់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលវ័យជំទង់ ខ្ញុំឈ្លោះជាមួយប៉ារាល់ថ្ងៃ",
+     "q": "Comment était-elle adolescente ?",
+     "opts": [
+      "en conflit avec son père",
+      "très proche de son père",
+      "souvent malade"
+     ],
+     "a": "en conflit avec son père",
+     "km": {
+      "q": "ពេលអាយុដប់ប្រាំ គាត់យ៉ាងម៉េច?",
+      "opts": [
+       "មិនត្រូវគ្នានឹងឪពុក",
+       "ជិតស្និទ្ធនឹងឪពុក",
+       "ឈឺញឹកញាប់"
+      ],
+      "a": "មិនត្រូវគ្នានឹងឪពុក"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gardien Alen",
+      "H": "Gardien Alen"
+     },
+     "v": "m",
+     "line": "បងមានដំបូន្មានអីឲ្យក្មេងៗទេ?",
+     "fr": "Tu as un conseil pour les jeunes ?",
+     "opts": [
+      "ធ្វើអ្វីដែលឯងស្រឡាញ់",
+      "ខ្ញុំកើតនៅខែសីហា",
+      "ខ្ញុំធ្វើការនៅធនាគារ"
+     ],
+     "a": "ធ្វើអ្វីដែលឯងស្រឡាញ់"
+    },
+    {
+     "t": "g",
+     "q": "នាងធ្វើការ___នៅមន្ទីរពេទ្យ ដោយមិនយកលុយ",
+     "fr": "Elle travaille bénévolement à l'hôpital, sans être payée.",
+     "opts": [
+      "ស្ម័គ្រចិត្ត",
+      "កំណើត",
+      "បង្ខំ"
+     ],
+     "a": "ស្ម័គ្រចិត្ត"
+    },
+    {
+     "t": "o",
+     "fr": "Il a eu une vie difficile.",
+     "words": [
+      "គាត់",
+      "មាន",
+      "ជីវិត",
+      "ពិបាក"
+     ],
+     "km": {
+      "fr": "គាត់កំព្រាតាំងពីតូច ហើយធ្វើការតាំងពីអាយុដប់ឆ្នាំ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Les âges de la vie",
+      "Les choix de la vie"
+     ],
+     "items": [
+      [
+       "កំណើត",
+       0
+      ],
+      [
+       "កុមារភាព",
+       0
+      ],
+      [
+       "វ័យជំទង់",
+       0
+      ],
+      [
+       "វ័យចាស់",
+       0
+      ],
+      [
+       "សម្រេចចិត្ត",
+       1
+      ],
+      [
+       "ជ្រើសរើស",
+       1
+      ],
+      [
+       "ប្ដូរអាជីព",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "វ័យ",
+       "ជម្រើស"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« À cette époque-là, il n'y avait pas d'internet. »",
+     "toks": [
+      "ឥឡូវនេះ",
+      "គ្មាន",
+      "អ៊ីនធឺណិត"
+     ],
+     "bad": 0,
+     "fix": "កាលនោះគ្មានអ៊ីនធឺណិត",
+     "km": {
+      "ctx": "ពេលយាយនៅក្មេង គេសរសេរសំបុត្រ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la vie » en khmer.",
+     "a": [
+      "ជីវិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ចាប់ពីកើត រហូតដល់ស្លាប់។ (ជី…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គ្រួសារខ្ញុំជួយជ្រោមជ្រែងខ្ញុំជានិច្ច"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« C'est la décision la plus difficile de ma vie. »",
+     "opts": [
+      "នេះជាការសម្រេចចិត្តពិបាកជាងគេក្នុងជីវិតខ្ញុំ",
+      "នេះជាដំបូន្មានល្អជាងគេក្នុងជីវិតខ្ញុំ",
+      "នេះជាថ្ងៃសប្បាយជាងគេក្នុងជីវិតខ្ញុំ"
+     ],
+     "a": "នេះជាការសម្រេចចិត្តពិបាកជាងគេក្នុងជីវិតខ្ញុំ",
+     "km": {
+      "q": "ទៅ ឬនៅ? អ្នកមិនបានគេងបីយប់ហើយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដំបូន្មានរបស់គ្រូប្ដូរជីវិតខ្ញុំទាំងស្រុង",
+     "q": "Qu'est-ce qui a compté pour elle ?",
+     "opts": [
+      "la parole d'un enseignant",
+      "une rencontre dans le train",
+      "un livre offert par sa mère"
+     ],
+     "a": "la parole d'un enseignant",
+     "km": {
+      "q": "អ្វីសំខាន់ចំពោះគាត់?",
+      "opts": [
+       "ពាក្យរបស់អ្នកបង្រៀន",
+       "ជួបគ្នាលើរថភ្លើង",
+       "សៀវភៅពីម្ដាយ"
+      ],
+      "a": "ពាក្យរបស់អ្នកបង្រៀន"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ពេលខ្ញុំឈឺ មិត្តភក្ដិ___ខ្ញុំរាល់ថ្ងៃ",
+     "fr": "Quand j'étais malade, mes amis m'ont soutenu tous les jours.",
+     "opts": [
+      "ជួយជ្រោមជ្រែង",
+      "បង្ខំ",
+      "ជ្រើសរើស"
+     ],
+     "a": "ជួយជ្រោមជ្រែង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tirion Fordring",
+      "H": "Tirion Fordring"
+     },
+     "v": "m",
+     "line": "ថ្ងៃខែឆ្នាំកំណើតបង?",
+     "fr": "Votre date de naissance ?",
+     "opts": [
+      "ថ្ងៃទីប្រាំ ខែមេសា ឆ្នាំកៅសិប",
+      "ថ្ងៃអាទិត្យ ម៉ោងប្រាំល្ងាច",
+      "នៅមន្ទីរពេទ្យកាល់ម៉ែត"
+     ],
+     "a": "ថ្ងៃទីប្រាំ ខែមេសា ឆ្នាំកៅសិប"
+    },
+    {
+     "t": "o",
+     "fr": "Des bénévoles distribuent du riz.",
+     "words": [
+      "អ្នកស្ម័គ្រចិត្ត",
+      "ចែក",
+      "អង្ករ",
+      "ឲ្យអ្នកក្រ"
+     ],
+     "km": {
+      "fr": "ក្រោយទឹកជំនន់ មនុស្សចិត្តល្អមកជួយភូមិ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le conseil » en khmer.",
+     "a": [
+      "ដំបូន្មាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពាក្យល្អដែលមនុស្សចាស់ឲ្យយើង។ (ដំ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Mon pays de naissance me manque. »",
+     "opts": [
+      "ខ្ញុំនឹកស្រុកកំណើត",
+      "ខ្ញុំភ្លេចស្រុកកំណើត",
+      "ខ្ញុំទៅស្រុកកំណើតស្អែក"
+     ],
+     "a": "ខ្ញុំនឹកស្រុកកំណើត",
+     "km": {
+      "q": "អ្នករស់នៅឆ្ងាយដប់ឆ្នាំហើយ។ អ្នកស្ដាប់ចម្រៀងចាស់ ហើយយំ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលនោះ យើងក្រណាស់ តែយើងសប្បាយ",
+     "q": "Quel souvenir a-t-elle de cette époque ?",
+     "opts": [
+      "du bonheur malgré la pauvreté",
+      "de la richesse, mais de l'ennui",
+      "de la peur et de la faim"
+     ],
+     "a": "du bonheur malgré la pauvreté",
+     "km": {
+      "q": "គាត់ចាំអីពីសម័យនោះ?",
+      "opts": [
+       "គ្មានលុយ តែមានក្ដីសុខ",
+       "មានលុយ តែធុញ",
+       "ខ្លាច ហើយឃ្លាន"
+      ],
+      "a": "គ្មានលុយ តែមានក្ដីសុខ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Passer le flambeau",
+   "giver": {
+    "A": "Tirion Fordring",
+    "H": "Tirion Fordring"
+   },
+   "story": "Tirion a un fils, Taelan, élevé par les Croisés écarlates : on ne l'a pas laissé choisir. Apprends à dire ce qu'on fait faire, ce qu'on laisse faire et ce qu'on impose aux autres.",
+   "km": {
+    "title": "ប្រគល់ភ្លើងបំភ្លឺ",
+    "story": "កូនប្រុស Tirion ឈ្មោះ Taelan ធំឡើងជាមួយពួក Croisade៖ គេមិនឲ្យវាជ្រើសរើសទេ។ រៀននិយាយពីអ្វីដែលយើងឲ្យគេធ្វើ អ្វីដែលយើងបណ្ដោយ និងអ្វីដែលយើងបង្ខំ។"
+   },
+   "co": {
+    "title": "La veillée de Tirion",
+    "km": {
+     "title": "និយាយលេងពេលយប់"
+    },
+    "lines": [
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "លោកតា Tirion មានកូនទេ?"
+     },
+     {
+      "who": "Tirion",
+      "v": "m",
+      "km": "មានកូនប្រុសម្នាក់។ ខ្ញុំមិនបានឃើញវាធំឡើងទេ។"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "ហេតុអីអញ្ចឹង?"
+     },
+     {
+      "who": "Tirion",
+      "v": "m",
+      "km": "ពេលគេបណ្ដេញខ្ញុំ វាអាយុតែប្រាំឆ្នាំ។ គេបង្ខំឲ្យវាភ្លេចឈ្មោះខ្ញុំ។"
+     },
+     {
+      "who": "Le voyageur",
+      "v": "m",
+      "km": "ចុះឥឡូវ វាធ្វើអី?"
+     },
+     {
+      "who": "Tirion",
+      "v": "m",
+      "km": "វាជាអ្នកដឹកនាំទ័ព។ ខ្ញុំគ្រាន់តែចង់ឲ្យវាដឹងការពិត ហើយជ្រើសរើសដោយខ្លួនឯង។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pourquoi Tirion n'a-t-il pas élevé son fils ?",
+      "opts": [
+       "on l'avait chassé",
+       "il était à la guerre",
+       "il était malade"
+      ],
+      "km": {
+       "q": "ហេតុអី Tirion មិនបានចិញ្ចឹមកូន?",
+       "opts": [
+        "គេឲ្យគាត់ចេញទៅ",
+        "គាត់ទៅច្បាំង",
+        "គាត់ឈឺ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'a-t-on imposé à l'enfant ?",
+      "opts": [
+       "d'oublier son père",
+       "de quitter l'école",
+       "de changer de pays"
+      ],
+      "km": {
+       "q": "គេបង្ខំក្មេងឲ្យធ្វើអី?",
+       "opts": [
+        "លែងចាំឪពុក",
+        "ឈប់រៀន",
+        "ប្ដូរប្រទេស"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le souhait de Tirion ?",
+      "opts": [
+       "que son fils soit libre de choisir",
+       "que son fils quitte l'armée",
+       "que son fils lui écrive"
+      ],
+      "km": {
+       "q": "Tirion ចង់បានអី?",
+       "opts": [
+        "កូនសម្រេចចិត្តផ្ទាល់ខ្លួន",
+        "កូនឈប់ធ្វើទាហាន",
+        "កូនសរសេរសំបុត្រ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បណ្ដោយឲ្យ",
+       "laisser (quelqu'un faire)"
+      ],
+      [
+       "បង្ខំ",
+       "obliger, forcer"
+      ],
+      [
+       "អនុវត្ត",
+       "mettre en pratique, appliquer"
+      ],
+      [
+       "មានតែ",
+       "il n'y a que, seulement"
+      ],
+      [
+       "ចំណេះដឹង",
+       "le savoir, les connaissances"
+      ],
+      [
+       "ទេពកោសល្យ",
+       "le talent (don)"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Laisse-le parler. »",
+     "opts": [
+      "បណ្ដោយឲ្យគាត់និយាយ",
+      "បង្ខំឲ្យគាត់និយាយ",
+      "ហាមគាត់និយាយ"
+     ],
+     "a": "បណ្ដោយឲ្យគាត់និយាយ",
+     "km": {
+      "q": "មិត្តអ្នកចង់ពន្យល់ តែគេកាត់សម្ដីគាត់រហូត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឪពុកម្ដាយបង្ខំឲ្យខ្ញុំរៀនព្យាណូ ឥឡូវខ្ញុំអរគុណពួកគាត់",
+     "q": "Que pense-t-elle aujourd'hui de ces cours imposés ?",
+     "opts": [
+      "elle en est reconnaissante",
+      "elle en veut à ses parents",
+      "elle les a oubliés"
+     ],
+     "a": "elle en est reconnaissante",
+     "km": {
+      "q": "ឥឡូវ គាត់គិតម៉េចពីការរៀននោះ?",
+      "opts": [
+       "សប្បាយចិត្តដែលបានរៀន",
+       "ខឹងឪពុកម្ដាយ",
+       "ភ្លេចអស់"
+      ],
+      "a": "សប្បាយចិត្តដែលបានរៀន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tirion Fordring",
+      "H": "Tirion Fordring"
+     },
+     "v": "m",
+     "line": "បងឲ្យកូនធ្វើអីនៅផ្ទះ?",
+     "fr": "Qu'est-ce que tu fais faire à ton enfant à la maison ?",
+     "opts": [
+      "ខ្ញុំឲ្យវាលាងចាន",
+      "វាឲ្យខ្ញុំលុយ",
+      "ខ្ញុំឲ្យឆ្កែញ៉ាំបាយ"
+     ],
+     "a": "ខ្ញុំឲ្យវាលាងចាន"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___មួយម៉ោងប៉ុណ្ណោះ ប្រញាប់ឡើង!",
+     "fr": "Je n'ai qu'une heure, dépêche-toi !",
+     "opts": [
+      "មានតែ",
+      "បណ្ដោយឲ្យ",
+      "អនុវត្ត"
+     ],
+     "a": "មានតែ"
+    },
+    {
+     "t": "o",
+     "fr": "Le professeur nous fait répéter chaque phrase.",
+     "words": [
+      "គ្រូ",
+      "ឲ្យយើង",
+      "និយាយតាម",
+      "គ្រប់ឃ្លា"
+     ],
+     "km": {
+      "fr": "គ្រូនិយាយមួយម៉ាត់ រួចសិស្សទាំងអស់និយាយដូចគ្នា។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Je laisse libre",
+      "J'impose"
+     ],
+     "items": [
+      [
+       "បណ្ដោយឲ្យ",
+       0
+      ],
+      [
+       "អនុញ្ញាត",
+       0
+      ],
+      [
+       "ស្រេចចិត្ត",
+       0
+      ],
+      [
+       "សេរី",
+       0
+      ],
+      [
+       "បង្ខំ",
+       1
+      ],
+      [
+       "ហាម",
+       1
+      ],
+      [
+       "ត្រូវតែ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មានសេរី",
+       "គ្មានជម្រើស"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faut mettre en pratique ce qu'on apprend. »",
+     "toks": [
+      "ត្រូវ",
+      "បោះបង់",
+      "អ្វីដែលយើងរៀន"
+     ],
+     "bad": 1,
+     "fix": "ត្រូវអនុវត្តអ្វីដែលយើងរៀន",
+     "km": {
+      "ctx": "រៀនក្នុងសៀវភៅមិនគ្រប់ទេ។ ត្រូវធ្វើដោយដៃដែរ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « obliger, forcer » en khmer.",
+     "a": [
+      "បង្ខំ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យគេធ្វើអ្វីដែលគេមិនចង់។ (ប…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ម៉ាក់បណ្ដោយឲ្យខ្ញុំជ្រើសរើស"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je n'ai que deux amis ici. »",
+     "opts": [
+      "ខ្ញុំមានមិត្តតែពីរនាក់ប៉ុណ្ណោះនៅទីនេះ",
+      "ខ្ញុំមានមិត្តច្រើននៅទីនេះ",
+      "ខ្ញុំរកមិត្តពីរនាក់ទៀតនៅទីនេះ"
+     ],
+     "a": "ខ្ញុំមានមិត្តតែពីរនាក់ប៉ុណ្ណោះនៅទីនេះ",
+     "km": {
+      "q": "អ្នកទើបមកដល់ខែមុន។ អ្នកស្គាល់ Dara និង Sok ប៉ុណ្ណឹង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនបង្ខំកូនទេ វាជ្រើសរើសអាជីពខ្លួនឯង",
+     "q": "Quel genre de parent est-ce ?",
+     "opts": [
+      "un parent qui laisse son enfant libre",
+      "un parent très sévère",
+      "un parent souvent absent"
+     ],
+     "a": "un parent qui laisse son enfant libre",
+     "km": {
+      "q": "គាត់ជាឪពុកម្ដាយបែបណា?",
+      "opts": [
+       "ឲ្យកូនមានសេរី",
+       "តឹងណាស់",
+       "មិនសូវនៅផ្ទះ"
+      ],
+      "a": "ឲ្យកូនមានសេរី"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ថៅកែ___ខ្ញុំសរសេររបាយការណ៍ឡើងវិញ",
+     "fr": "Le patron m'a fait réécrire le rapport.",
+     "opts": [
+      "ឲ្យ",
+      "នឹង",
+      "ពី"
+     ],
+     "a": "ឲ្យ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gardien Alen",
+      "H": "Gardien Alen"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកបណ្ដោយឲ្យវាយំ?",
+     "fr": "Pourquoi est-ce que tu le laisses pleurer ?",
+     "opts": [
+      "បន្តិចទៀតវាឈប់ហើយ",
+      "បន្តិចទៀតវារៀបការហើយ",
+      "ម្សិលមិញវាទិញឡាន"
+     ],
+     "a": "បន្តិចទៀតវាឈប់ហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Il ne reste qu'une question.",
+     "words": [
+      "នៅសល់",
+      "តែ",
+      "សំណួរមួយ",
+      "ប៉ុណ្ណោះ"
+     ],
+     "km": {
+      "fr": "លំហាត់ជិតចប់ហើយ! បន្តិចទៀតសម្រាក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le talent » en khmer.",
+     "a": [
+      "ទេពកោសល្យ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អំណោយពីកំណើត៖ ច្រៀង គូររូប… (ទេព…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Mon frère m'a fait goûter un scorpion. »",
+     "opts": [
+      "បងប្រុសឲ្យខ្ញុំភ្លក់ខ្យាដំរី",
+      "បងប្រុសភ្លក់ខ្យាដំរីជំនួសខ្ញុំ",
+      "បងប្រុសហាមខ្ញុំភ្លក់ខ្យាដំរី"
+     ],
+     "a": "បងប្រុសឲ្យខ្ញុំភ្លក់ខ្យាដំរី",
+     "km": {
+      "q": "នៅផ្សារ គាត់ដាក់វាក្នុងដៃអ្នក ហើយសើច។ អ្នកបិទភ្នែក…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចំណេះដឹងដែលមិនអនុវត្ត ដូចស្រូវដែលមិនដាំ",
+     "q": "Que veut dire ce proverbe ?",
+     "opts": [
+      "savoir ne sert à rien sans agir",
+      "il faut apprendre à planter le riz",
+      "les paysans sont les plus sages"
+     ],
+     "a": "savoir ne sert à rien sans agir",
+     "km": {
+      "q": "សុភាសិតនេះមានន័យថាអី?",
+      "opts": [
+       "ចេះហើយត្រូវធ្វើ",
+       "ត្រូវរៀនដាំស្រូវ",
+       "កសិករឆ្លាតជាងគេ"
+      ],
+      "a": "ចេះហើយត្រូវធ្វើ"
+     }
+    }
+   ]
+  }
+ ]
+}

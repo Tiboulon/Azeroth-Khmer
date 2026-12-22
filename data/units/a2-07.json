@@ -1,0 +1,1915 @@
+{
+ "id": "a2-07",
+ "code": "A2-07",
+ "title": "À votre santé !",
+ "levels": [
+  49,
+  51
+ ],
+ "zone": {
+  "A": "Gangrebois",
+  "H": "Gangrebois"
+ },
+ "intro": {
+  "A": "À Gangrebois, la forêt est malade : les arbres suintent, les lacs luisent en vert et les animaux toussent. Le Cercle d'émeraude soigne tout le monde, humains, ours et arbres, avec les moyens du bord. Au sud, dans l'aile ouest de Hache-Tripes, un démon enchaîné nourrit un prince qui refuse de vieillir.",
+  "H": "À Gangrebois, la forêt est malade : les arbres suintent, les lacs luisent en vert et les animaux toussent. Winna l'apothicaire soigne tout le monde, orcs, ours et arbres, avec les moyens du bord. Au sud, dans l'aile ouest de Hache-Tripes, un démon enchaîné nourrit un prince qui refuse de vieillir."
+ },
+ "km": {
+  "title": "សុខភាពល្អ!",
+  "intro": {
+   "A": "នៅ Gangrebois ព្រៃឈឺ៖ ដើមឈើហូរទឹកពុល បឹងពណ៌បៃតង ហើយសត្វក្អក។ គ្រូព្យាបាលជួយគ្រប់គ្នា៖ មនុស្ស ខ្លាឃ្មុំ និងដើមឈើ។ នៅ Hache-Tripes ខាងលិច បិសាចជាប់ច្រវាក់មួយ ឲ្យកម្លាំងព្រះអង្គម្ចាស់ដែលមិនចង់ចាស់។",
+   "H": "នៅ Gangrebois ព្រៃឈឺ៖ ដើមឈើហូរទឹកពុល បឹងពណ៌បៃតង ហើយសត្វក្អក។ គ្រូព្យាបាលជួយគ្រប់គ្នា៖ មនុស្ស ខ្លាឃ្មុំ និងដើមឈើ។ នៅ Hache-Tripes ខាងលិច បិសាចជាប់ច្រវាក់មួយ ឲ្យកម្លាំងព្រះអង្គម្ចាស់ដែលមិនចង់ចាស់។"
+  }
+ },
+ "lexicon": [
+  [
+   "គ្រោះថ្នាក់",
+   "l'accident, le danger"
+  ],
+  [
+   "របួស",
+   "la blessure, blessé"
+  ],
+  [
+   "ឈាម",
+   "le sang"
+  ],
+  [
+   "បាក់",
+   "se casser (un os)"
+  ],
+  [
+   "ហើម",
+   "enflé, gonflé"
+  ],
+  [
+   "រមាស់",
+   "démanger, gratter"
+  ],
+  [
+   "ឆ្អឹង",
+   "l'os"
+  ],
+  [
+   "ស្បែក",
+   "la peau"
+  ],
+  [
+   "ជំងឺ",
+   "la maladie"
+  ],
+  [
+   "រោគសញ្ញា",
+   "le symptôme"
+  ],
+  [
+   "ចាក់ថ្នាំ",
+   "faire une piqûre"
+  ],
+  [
+   "វះកាត់",
+   "opérer"
+  ],
+  [
+   "ឡានពេទ្យ",
+   "l'ambulance"
+  ],
+  [
+   "វេជ្ជបញ្ជា",
+   "l'ordonnance"
+  ],
+  [
+   "ជាសះស្បើយ",
+   "guérir"
+  ],
+  [
+   "អាលែកស៊ី",
+   "l'allergie, allergique"
+  ],
+  [
+   "ត្រូវតែ",
+   "il faut absolument"
+  ],
+  [
+   "មិនចាំបាច់",
+   "pas besoin de, pas obligé"
+  ],
+  [
+   "ប្រយ័ត្ន",
+   "faire attention"
+  ],
+  [
+   "ការពារ",
+   "protéger"
+  ],
+  [
+   "អនុញ្ញាត",
+   "permettre, autoriser"
+  ],
+  [
+   "ម៉ាស់",
+   "le masque"
+  ],
+  [
+   "ថ្នាំបុរាណ",
+   "la médecine traditionnelle"
+  ],
+  [
+   "កោសខ្យល់",
+   "le « grattage du vent » (remède khmer)"
+  ],
+  [
+   "ម៉ាស្សា",
+   "le massage"
+  ],
+  [
+   "ដកដង្ហើម",
+   "respirer"
+  ],
+  [
+   "លំហែកាយ",
+   "se détendre"
+  ],
+  [
+   "សមាធិ",
+   "la méditation"
+  ],
+  [
+   "រុក្ខជាតិ",
+   "la plante"
+  ],
+  [
+   "របបអាហារ",
+   "l'alimentation, le régime alimentaire"
+  ],
+  [
+   "ខ្លាញ់",
+   "la graisse, gras"
+  ],
+  [
+   "វីតាមីន",
+   "la vitamine"
+  ],
+  [
+   "ញៀន",
+   "accro, dépendant"
+  ],
+  [
+   "ផ្ដាច់",
+   "arrêter (une habitude)"
+  ],
+  [
+   "ថែទាំ",
+   "prendre soin de"
+  ],
+  [
+   "ស្រស់",
+   "frais"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Dessecus",
+   "H": "Immolatus"
+  },
+  "story": {
+   "A": "Dessecus, un monstre de vase, répand la maladie d'une source à l'autre. Fais le bon diagnostic et prescris-lui le bon remède : la porte.",
+   "H": "Immolatus, un infernal tombé du ciel, brûle tout ce qu'il touche et empêche les blessés de dormir. Garde ton calme, respire, et soigne-le à coups de réponses justes."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "venom",
+    "name": "Vase infectieuse",
+    "win": "tu mets ton masque à temps : riposte double",
+    "lose": "le venin te coûte 2 PV par seconde jusqu'à ta prochaine bonne réponse, et chaque erreur en ajoute une dose",
+    "km": {
+     "name": "ភក់មានជំងឺ",
+     "win": "អ្នកពាក់ម៉ាស់ទាន់៖ វាយតបពីរដង",
+     "lose": "ពិសធ្វើឲ្យអ្នកខាត 2 PV រាល់វិនាទី រហូតដល់អ្នកឆ្លើយត្រូវ ហើយខុសម្ដង ពិសកើនឡើង"
+    }
+   },
+   "H": {
+    "id": "blind",
+    "name": "Éclair gangrené",
+    "win": "tu fermes les yeux à temps : riposte double",
+    "lose": "tu n'y vois plus, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles",
+    "km": {
+     "name": "ពន្លឺបៃតង",
+     "win": "អ្នកបិទភ្នែកទាន់៖ វាយតបពីរដង",
+     "lose": "អ្នកមើលមិនឃើញ ហើយនៅសំណួរបន្ទាប់ ចម្លើយបាត់ក្រោយ ៣ វិនាទី៖ ចាំវាឲ្យបាន"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Dessecus ជាសត្វភក់ដែលចម្លងជំងឺពីអូរមួយទៅអូរមួយ។ រកជំងឺឲ្យត្រូវ ហើយឲ្យថ្នាំវា។",
+    "H": "Immolatus ធ្លាក់ពីលើមេឃ ហើយដុតអ្វីៗទាំងអស់។ អ្នករបួសដេកមិនលក់។ ដកដង្ហើមយឺតៗ ហើយវាយឈ្នះវាដោយចម្លើយត្រូវ។"
+   }
+  }
+ },
+ "dungeon": "dmw",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Aïe !",
+   "giver": {
+    "A": "Eridan, druidesse du Cercle d'émeraude",
+    "H": "Winna, apothicaire de Gangrebois"
+   },
+   "story": "Dans les bois corrompus, un éclaireur est tombé d'une falaise. Il saigne, il crie, et il exagère un peu. Apprends à décrire une blessure et à dire ce qui s'est passé.",
+   "km": {
+    "title": "អូយ!",
+    "story": "ក្នុងព្រៃពុល អ្នកល្បាតម្នាក់ធ្លាក់ពីច្រាំង។ គាត់ចេញឈាម គាត់ស្រែក ហើយគាត់បន្ថែមបន្តិច។ រៀននិយាយពីរបួស ហើយប្រាប់ថាមានរឿងអី។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រោះថ្នាក់",
+       "l'accident, le danger"
+      ],
+      [
+       "របួស",
+       "la blessure, blessé"
+      ],
+      [
+       "ឈាម",
+       "le sang"
+      ],
+      [
+       "ឆ្អឹង",
+       "l'os"
+      ],
+      [
+       "ស្បែក",
+       "la peau"
+      ],
+      [
+       "រមាស់",
+       "démanger, gratter"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il s'est cassé la jambe. »",
+     "opts": [
+      "គាត់បាក់ជើង",
+      "គាត់លាងជើង",
+      "គាត់ឈឺធ្មេញ"
+     ],
+     "a": "គាត់បាក់ជើង",
+     "km": {
+      "q": "គាត់ធ្លាក់ពីម៉ូតូ។ ឆ្អឹងខាងក្រោមជង្គង់លែងត្រង់ហើយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដៃខ្ញុំហើម ព្រោះឃ្មុំទិច",
+     "q": "Qu'est-il arrivé à cette personne ?",
+     "opts": [
+      "un insecte l'a piquée",
+      "un chien l'a mordue",
+      "elle s'est coupée en cuisinant"
+     ],
+     "a": "un insecte l'a piquée",
+     "km": {
+      "q": "មានរឿងអីជាមួយគាត់?",
+      "opts": [
+       "សត្វល្អិតមួយធ្វើឲ្យដៃគាត់ធំ",
+       "ឆ្កែខាំគាត់",
+       "កាំបិតមុតដៃគាត់"
+      ],
+      "a": "សត្វល្អិតមួយធ្វើឲ្យដៃគាត់ធំ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "មានរឿងអី? បងចេញឈាម!",
+     "fr": "Qu'est-ce qui s'est passé ? Tu saignes !",
+     "opts": [
+      "ខ្ញុំដួលពីលើកង់",
+      "ខ្ញុំផឹកទឹកក្រូច",
+      "ខ្ញុំដេកលក់ស្រួល"
+     ],
+     "a": "ខ្ញុំដួលពីលើកង់"
+    },
+    {
+     "t": "g",
+     "q": "មូសខាំខ្ញុំ ហើយវា___ណាស់",
+     "fr": "Les moustiques m'ont piqué, et ça me démange beaucoup.",
+     "opts": [
+      "រមាស់",
+      "បាក់",
+      "ស្រស់"
+     ],
+     "a": "រមាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Il y a eu un accident devant l'école.",
+     "words": [
+      "មាន",
+      "គ្រោះថ្នាក់",
+      "នៅមុខ",
+      "សាលារៀន"
+     ],
+     "km": {
+      "fr": "ម៉ូតូពីរបុកគ្នា ជិតកន្លែងដែលក្មេងៗរៀន។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Dans le corps",
+      "Ce qui ne va pas"
+     ],
+     "items": [
+      [
+       "ឈាម",
+       0
+      ],
+      [
+       "ឆ្អឹង",
+       0
+      ],
+      [
+       "ស្បែក",
+       0
+      ],
+      [
+       "ធ្មេញ",
+       0
+      ],
+      [
+       "របួស",
+       1
+      ],
+      [
+       "ហើម",
+       1
+      ],
+      [
+       "បាក់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "រាងកាយ",
+       "បញ្ហា"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon genou est enflé. »",
+     "toks": [
+      "ជង្គង់ខ្ញុំ",
+      "ស្រស់",
+      "ហើយ"
+     ],
+     "bad": 1,
+     "fix": "ជង្គង់ខ្ញុំហើមហើយ",
+     "km": {
+      "ctx": "ជង្គង់អ្នកធំជាងធម្មតា ហើយក្ដៅ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le sang » en khmer.",
+     "a": [
+      "ឈាម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ទឹកពណ៌ក្រហមក្នុងខ្លួនយើង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់បាក់ដៃ ហើយមានរបួសនៅក្បាល"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« La blessure n'est pas grave. »",
+     "opts": [
+      "របួសមិនធ្ងន់ធ្ងរទេ",
+      "របួសធ្ងន់ធ្ងរណាស់",
+      "គ្មានរបួសទេ"
+     ],
+     "a": "របួសមិនធ្ងន់ធ្ងរទេ",
+     "km": {
+      "q": "វាចេញឈាមបន្តិច តែពីរថ្ងៃទៀតនឹងបាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំរអិលក្នុងបន្ទប់ទឹក ឥឡូវខ្ញុំឈឺខ្នង",
+     "q": "Comment s'est-elle fait mal ?",
+     "opts": [
+      "en glissant dans la salle de bains",
+      "en portant un sac trop lourd",
+      "en jouant au football"
+     ],
+     "a": "en glissant dans la salle de bains",
+     "km": {
+      "q": "ហេតុអីគាត់ឈឺ?",
+      "opts": [
+       "ដួលនៅកន្លែងងូតទឹក",
+       "លើកកាបូបធ្ងន់",
+       "លេងបាល់"
+      ],
+      "a": "ដួលនៅកន្លែងងូតទឹក"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ត្រីនេះមាន___ច្រើន ប្រយ័ត្នជាប់ក",
+     "fr": "Ce poisson a beaucoup d'arêtes, attention à ne pas t'étrangler.",
+     "opts": [
+      "ឆ្អឹង",
+      "ឈាម",
+      "ជំងឺ"
+     ],
+     "a": "ឆ្អឹង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "បងឈឺត្រង់ណា?",
+     "fr": "Tu as mal où ?",
+     "opts": [
+      "ត្រង់នេះ ដៃខាងឆ្វេងហើម",
+      "ត្រង់ទៅ រួចបត់ស្ដាំ",
+      "នៅផ្ទះ ជាមួយម្ដាយខ្ញុំ"
+     ],
+     "a": "ត្រង់នេះ ដៃខាងឆ្វេងហើម"
+    },
+    {
+     "t": "o",
+     "fr": "Ne gratte pas, tu vas te blesser.",
+     "words": [
+      "កុំអេះ",
+      "បង",
+      "នឹងមាន",
+      "របួស"
+     ],
+     "km": {
+      "fr": "ស្បែកមិត្តអ្នករមាស់។ ក្រចកគាត់វែង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la peau » en khmer.",
+     "a": [
+      "ស្បែក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅលើខ្លួនយើង។ ពេលនៅក្រោមព្រះអាទិត្យយូរ វាក្រហម។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Mon frère a eu un accident de moto. »",
+     "opts": [
+      "បងប្រុសខ្ញុំមានគ្រោះថ្នាក់ម៉ូតូ",
+      "បងប្រុសខ្ញុំទិញម៉ូតូថ្មី",
+      "បងប្រុសខ្ញុំជួសជុលម៉ូតូ"
+     ],
+     "a": "បងប្រុសខ្ញុំមានគ្រោះថ្នាក់ម៉ូតូ",
+     "km": {
+      "q": "ម្សិលមិញ បងអ្នកដួលពីម៉ូតូនៅលើផ្លូវ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់បាក់ឆ្អឹង តែមិនស្រែកសោះ គាត់ក្លាហានណាស់",
+     "q": "Pourquoi l'admire-t-on ?",
+     "opts": [
+      "il supporte la douleur sans se plaindre",
+      "il a sauvé quelqu'un",
+      "il court très vite"
+     ],
+     "a": "il supporte la douleur sans se plaindre",
+     "km": {
+      "q": "ហេតុអីគេសរសើរគាត់?",
+      "opts": [
+       "ឈឺខ្លាំង តែនៅស្ងៀម",
+       "ជួយមនុស្សម្នាក់",
+       "រត់លឿន"
+      ],
+      "a": "ឈឺខ្លាំង តែនៅស្ងៀម"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Chez le guérisseur",
+   "giver": {
+    "A": "Kelek, gardien du Cercle d'émeraude",
+    "H": "Kelek, gardien du Cercle d'émeraude"
+   },
+   "story": "Sous la grande tente du Cercle, la file des malades s'allonge. Kelek pose toujours les mêmes questions : depuis quand, où, comment ? Apprends à décrire tes symptômes et à comprendre un traitement.",
+   "km": {
+    "title": "នៅកន្លែងព្យាបាល",
+    "story": "ក្រោមតង់ធំរបស់ក្រុម មានអ្នកជំងឺច្រើន។ Kelek សួរដដែលៗ៖ តាំងពីពេលណា? ត្រង់ណា? រៀនប្រាប់រោគសញ្ញា ហើយយល់ពីការព្យាបាល។"
+   },
+   "co": {
+    "title": "Consultation sous la tente",
+    "km": {
+     "title": "ពិគ្រោះជំងឺ"
+    },
+    "lines": [
+     {
+      "who": "La soigneuse",
+      "v": "f",
+      "km": "សួស្តី! បងមិនស្រួលខ្លួនយ៉ាងម៉េច?"
+     },
+     {
+      "who": "Le patient",
+      "v": "m",
+      "km": "ខ្ញុំរមាស់ពេញខ្លួន ហើយស្បែកខ្ញុំក្រហម។"
+     },
+     {
+      "who": "La soigneuse",
+      "v": "f",
+      "km": "តាំងពីពេលណា?"
+     },
+     {
+      "who": "Le patient",
+      "v": "m",
+      "km": "តាំងពីយប់មិញ ក្រោយពេលញ៉ាំបង្គា។"
+     },
+     {
+      "who": "La soigneuse",
+      "v": "f",
+      "km": "ប្រហែលជាបងអាលែកស៊ីបង្គា។ បងមិនចាំបាច់ចាក់ថ្នាំទេ។ លេបថ្នាំនេះ មួយថ្ងៃពីរដង។"
+     },
+     {
+      "who": "Le patient",
+      "v": "m",
+      "km": "ខ្ញុំធ្វើការបានទេ?"
+     },
+     {
+      "who": "La soigneuse",
+      "v": "f",
+      "km": "បាន តែត្រូវតែឈប់ញ៉ាំបង្គា! បើពិបាកដកដង្ហើម ត្រូវមកវិញភ្លាម។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quand le problème a-t-il commencé ?",
+      "opts": [
+       "après un repas de crevettes",
+       "après une piqûre d'insecte",
+       "il y a une semaine"
+      ],
+      "km": {
+       "q": "បញ្ហាចាប់ផ្ដើមពេលណា?",
+       "opts": [
+        "ក្រោយញ៉ាំអាហារសមុទ្រ",
+        "ក្រោយសត្វល្អិតខាំ",
+        "មួយសប្ដាហ៍មុន"
+       ]
+      }
+     },
+     {
+      "q": "Quel traitement reçoit le patient ?",
+      "opts": [
+       "des comprimés, deux fois par jour",
+       "une piqûre dans le bras",
+       "une crème pour la peau"
+      ],
+      "km": {
+       "q": "គេឲ្យគាត់ធ្វើអី?",
+       "opts": [
+        "លេបថ្នាំព្រឹកនិងល្ងាច",
+        "ចាក់ថ្នាំដៃ",
+        "លាបស្បែក"
+       ]
+      }
+     },
+     {
+      "q": "Dans quel cas doit-il revenir tout de suite ?",
+      "opts": [
+       "s'il respire mal",
+       "s'il a encore faim",
+       "si sa peau reste rouge un jour"
+      ],
+      "km": {
+       "q": "ពេលណាត្រូវមកវិញភ្លាម?",
+       "opts": [
+        "ពេលខ្យល់ចេញចូលពិបាក",
+        "ពេលនៅឃ្លាន",
+        "ពេលស្បែកនៅក្រហមមួយថ្ងៃ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ជំងឺ",
+       "la maladie"
+      ],
+      [
+       "រោគសញ្ញា",
+       "le symptôme"
+      ],
+      [
+       "ចាក់ថ្នាំ",
+       "faire une piqûre"
+      ],
+      [
+       "វះកាត់",
+       "opérer"
+      ],
+      [
+       "ឡានពេទ្យ",
+       "l'ambulance"
+      ],
+      [
+       "ជាសះស្បើយ",
+       "guérir"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Appelez une ambulance, vite ! »",
+     "opts": [
+      "ហៅឡានពេទ្យមក លឿនឡើង!",
+      "ហៅឡានក្រុងមក លឿនឡើង!",
+      "ហៅគ្រូបង្រៀនមក លឿនឡើង!"
+     ],
+     "a": "ហៅឡានពេទ្យមក លឿនឡើង!",
+     "km": {
+      "q": "មនុស្សម្នាក់ដេកលើផ្លូវ ហើយមិននិយាយ។ អ្នកស្រែកប្រាប់គេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "វះកាត់រួចហើយ គាត់ត្រូវសម្រាកមួយខែ",
+     "q": "Que doit faire le patient ?",
+     "opts": [
+      "se reposer plusieurs semaines",
+      "se faire opérer demain",
+      "changer d'hôpital"
+     ],
+     "a": "se reposer plusieurs semaines",
+     "km": {
+      "q": "អ្នកជំងឺត្រូវធ្វើអី?",
+      "opts": [
+       "នៅស្ងៀម បួនសប្ដាហ៍",
+       "វះកាត់ស្អែក",
+       "ប្ដូរមន្ទីរពេទ្យ"
+      ],
+      "a": "នៅស្ងៀម បួនសប្ដាហ៍"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "បងមានរោគសញ្ញាអ្វីខ្លះ?",
+     "fr": "Quels sont tes symptômes ?",
+     "opts": [
+      "ក្អក ក្ដៅខ្លួន ហើយវិលមុខ",
+      "ឡានពេទ្យពណ៌ស",
+      "ខ្ញុំជាគ្រូពេទ្យ"
+     ],
+     "a": "ក្អក ក្ដៅខ្លួន ហើយវិលមុខ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___សណ្ដែកដី បើញ៉ាំ ខ្ញុំហើមមុខ",
+     "fr": "Je suis allergique aux cacahuètes : si j'en mange, mon visage gonfle.",
+     "opts": [
+      "អាលែកស៊ី",
+      "ជាសះស្បើយ",
+      "វះកាត់"
+     ],
+     "a": "អាលែកស៊ី"
+    },
+    {
+     "t": "o",
+     "fr": "Le médecin a écrit une ordonnance.",
+     "words": [
+      "គ្រូពេទ្យ",
+      "បានសរសេរ",
+      "វេជ្ជបញ្ជា",
+      "មួយ"
+     ],
+     "km": {
+      "fr": "ដើម្បីទិញថ្នាំ អ្នកត្រូវការក្រដាសពីគ្រូពេទ្យ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On tombe malade",
+      "On est soigné"
+     ],
+     "items": [
+      [
+       "ជំងឺ",
+       0
+      ],
+      [
+       "រោគសញ្ញា",
+       0
+      ],
+      [
+       "ក្អក",
+       0
+      ],
+      [
+       "ចាក់ថ្នាំ",
+       1
+      ],
+      [
+       "វះកាត់",
+       1
+      ],
+      [
+       "ជាសះស្បើយ",
+       1
+      ],
+      [
+       "វេជ្ជបញ្ជា",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ឈឺ",
+       "ព្យាបាល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Les enfants ont peur des piqûres. »",
+     "toks": [
+      "ក្មេងៗ",
+      "ខ្លាច",
+      "វេជ្ជបញ្ជា"
+     ],
+     "bad": 2,
+     "fix": "ក្មេងៗខ្លាចចាក់ថ្នាំ",
+     "km": {
+      "ctx": "ម្ជុលតូចមួយចូលក្នុងដៃ… ហើយក្មេងយំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la maladie » en khmer.",
+     "a": [
+      "ជំងឺ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្ដាសាយ គ្រុនឈាម… ទាំងអស់នេះជា… (ជំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គ្រូពេទ្យចាក់ថ្នាំ ហើយខ្ញុំជាសះស្បើយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je suis complètement guéri. »",
+     "opts": [
+      "ខ្ញុំជាសះស្បើយហើយ",
+      "ខ្ញុំទើបតែឈឺ",
+      "ខ្ញុំត្រូវវះកាត់"
+     ],
+     "a": "ខ្ញុំជាសះស្បើយហើយ",
+     "km": {
+      "q": "អ្នកលែងក្អក លែងក្ដៅខ្លួន។ អ្នកទៅធ្វើការវិញបាន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជំងឺនេះឆ្លងតាមមូស មិនមែនតាមមនុស្សទេ",
+     "q": "Comment attrape-t-on cette maladie ?",
+     "opts": [
+      "par une piqûre de moustique",
+      "en serrant la main d'un malade",
+      "en buvant de l'eau sale"
+     ],
+     "a": "par une piqûre de moustique",
+     "km": {
+      "q": "គេកើតជំងឺនេះយ៉ាងម៉េច?",
+      "opts": [
+       "សត្វល្អិតខាំ",
+       "ចាប់ដៃអ្នកជំងឺ",
+       "ផឹកទឹកកខ្វក់"
+      ],
+      "a": "សត្វល្អិតខាំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ទៅហាងលក់ថ្នាំ កុំភ្លេចយក___ទៅ",
+     "fr": "Pour aller à la pharmacie, n'oublie pas de prendre l'ordonnance.",
+     "opts": [
+      "វេជ្ជបញ្ជា",
+      "រោគសញ្ញា",
+      "ឆ្អឹង"
+     ],
+     "a": "វេជ្ជបញ្ជា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "បងអាលែកស៊ីអីទេ?",
+     "fr": "Tu es allergique à quelque chose ?",
+     "opts": [
+      "ត្រូវហើយ អាលែកស៊ីថ្នាំមួយមុខ",
+      "ត្រូវហើយ ខ្ញុំញ៉ាំថ្នាំហើយ",
+      "អត់ទេ ខ្ញុំមិនខ្លាចទេ"
+     ],
+     "a": "ត្រូវហើយ អាលែកស៊ីថ្នាំមួយមុខ"
+    },
+    {
+     "t": "o",
+     "fr": "Mon grand-père doit se faire opérer du cœur.",
+     "words": [
+      "តាខ្ញុំ",
+      "ត្រូវ",
+      "វះកាត់",
+      "បេះដូង"
+     ],
+     "km": {
+      "fr": "បេះដូងតាមានបញ្ហា។ គ្រូពេទ្យត្រូវធ្វើអី?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'ambulance » en khmer.",
+     "a": [
+      "ឡានពេទ្យ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាលឿន វាពណ៌ស វាដឹកអ្នកជំងឺ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Les symptômes ont commencé hier. »",
+     "opts": [
+      "រោគសញ្ញាចាប់ផ្ដើមម្សិលមិញ",
+      "រោគសញ្ញាបាត់ម្សិលមិញ",
+      "រោគសញ្ញាចាប់ផ្ដើមស្អែក"
+     ],
+     "a": "រោគសញ្ញាចាប់ផ្ដើមម្សិលមិញ",
+     "km": {
+      "q": "ព្រឹកម្សិលមិញ អ្នកស្រួលខ្លួន។ ល្ងាចម្សិលមិញ អ្នកក្អក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កូនខ្ញុំក្ដៅខ្លួនសែសិបអង្សា ខ្ញុំហៅឡានពេទ្យហើយ",
+     "q": "Pourquoi a-t-elle appelé les secours ?",
+     "opts": [
+      "son enfant a une très forte fièvre",
+      "son enfant s'est perdu",
+      "son enfant s'est brûlé la main"
+     ],
+     "a": "son enfant a une très forte fièvre",
+     "km": {
+      "q": "ហេតុអីគាត់ហៅគេជួយ?",
+      "opts": [
+       "ខ្លួនកូនក្ដៅខ្លាំង",
+       "កូនបាត់",
+       "កូនរលាកដៃ"
+      ],
+      "a": "ខ្លួនកូនក្ដៅខ្លាំង"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Il faut absolument…",
+   "giver": {
+    "A": "Eridan, druidesse du Cercle d'émeraude",
+    "H": "Winna, apothicaire de Gangrebois"
+   },
+   "story": "Avant d'entrer dans les bois, chacun reçoit la liste des consignes : ce qu'il faut absolument faire, ce qui est conseillé, et ce qui n'est pas la peine. Apprends à doser une obligation.",
+   "km": {
+    "title": "ត្រូវតែ…",
+    "story": "មុនចូលព្រៃ ម្នាក់ៗទទួលបញ្ជី៖ អ្វីដែលត្រូវតែធ្វើ អ្វីដែលគួរធ្វើ និងអ្វីដែលមិនចាំបាច់។ រៀននិយាយពីកាតព្វកិច្ច។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "panneau",
+     "label": "Panneau à l'entrée des bois de Gangrebois",
+     "title": "ប្រយ័ត្ន! ព្រៃពុល",
+     "lines": [
+      "មុនចូលព្រៃ ត្រូវអានសិន!",
+      "ត្រូវតែពាក់ម៉ាស់ ព្រោះខ្យល់មានជាតិពុល។",
+      "ហាមផឹកទឹកបឹងពណ៌បៃតង ទោះបីស្រេកទឹកខ្លាំង។",
+      "គួរទៅជាមួយគ្នាពីរនាក់។ បើទៅម្នាក់ឯង ត្រូវប្រាប់អ្នកយាម។",
+      "មិនចាំបាច់យកអាវុធទេ៖ សត្វនៅទីនេះឈឺ មិនមែនកាចទេ។",
+      "អនុញ្ញាតឲ្យចូលពីម៉ោងប្រាំមួយព្រឹក ដល់ម៉ោងប្រាំល្ងាច។",
+      "បើស្បែករមាស់ ត្រូវត្រឡប់មកវិញភ្លាម។"
+     ],
+     "km": {
+      "label": "ផ្លាកនៅមាត់ព្រៃ Gangrebois"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi faut-il se couvrir le visage ?",
+      "opts": [
+       "l'air est empoisonné",
+       "il y a beaucoup de moustiques",
+       "il fait très froid"
+      ],
+      "km": {
+       "q": "ហេតុអីត្រូវបិទមុខ?",
+       "opts": [
+        "ខ្យល់មិនល្អសម្រាប់សុខភាព",
+        "មានមូសច្រើន",
+        "ត្រជាក់ណាស់"
+       ]
+      }
+     },
+     {
+      "q": "Que dit-on à propos des armes ?",
+      "opts": [
+       "on peut les laisser chez soi",
+       "elles sont obligatoires",
+       "elles sont en vente à l'entrée"
+      ],
+      "km": {
+       "q": "គេនិយាយអីពីអាវុធ?",
+       "opts": [
+        "ទុកនៅផ្ទះក៏បាន",
+        "ត្រូវតែមាន",
+        "មានលក់នៅមាត់ព្រៃ"
+       ]
+      }
+     },
+     {
+      "q": "Que doit faire une personne qui part seule ?",
+      "opts": [
+       "avertir un garde",
+       "revenir avant midi",
+       "payer une amende"
+      ],
+      "km": {
+       "q": "បើទៅម្នាក់ឯង ត្រូវធ្វើអី?",
+       "opts": [
+        "ជូនដំណឹងអ្នកយាម",
+        "មកវិញមុនថ្ងៃត្រង់",
+        "បង់លុយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ត្រូវតែ",
+       "il faut absolument"
+      ],
+      [
+       "មិនចាំបាច់",
+       "pas besoin de, pas obligé"
+      ],
+      [
+       "ប្រយ័ត្ន",
+       "faire attention"
+      ],
+      [
+       "ការពារ",
+       "protéger"
+      ],
+      [
+       "អនុញ្ញាត",
+       "permettre, autoriser"
+      ],
+      [
+       "ម៉ាស់",
+       "le masque"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Tu n'as pas besoin de payer. »",
+     "opts": [
+      "បងមិនចាំបាច់បង់លុយទេ",
+      "បងត្រូវតែបង់លុយ",
+      "បងបង់លុយហើយ"
+     ],
+     "a": "បងមិនចាំបាច់បង់លុយទេ",
+     "km": {
+      "q": "វាឥតគិតថ្លៃ។ មិត្តអ្នកយកលុយចេញ។ អ្នកប្រាប់គាត់ថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អ្នកជំងឺត្រូវតែពាក់ម៉ាស់ ពេលនិយាយជាមួយគេ",
+     "q": "Quelle est la règle pour les malades ?",
+     "opts": [
+      "se couvrir le visage pour parler",
+      "rester seuls dans leur chambre",
+      "parler le moins possible"
+     ],
+     "a": "se couvrir le visage pour parler",
+     "km": {
+      "q": "អ្នកជំងឺត្រូវធ្វើអី?",
+      "opts": [
+       "បិទមាត់និងច្រមុះ",
+       "នៅម្នាក់ឯង",
+       "កុំនិយាយច្រើន"
+      ],
+      "a": "បិទមាត់និងច្រមុះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "ខ្ញុំត្រូវមកវិញស្អែកទេ?",
+     "fr": "Je dois revenir demain ?",
+     "opts": [
+      "មិនចាំបាច់ទេ បងស្រួលខ្លួនហើយ",
+      "មិនបានទេ ខ្ញុំអាលែកស៊ី",
+      "ត្រូវហើយ ម្សិលមិញ"
+     ],
+     "a": "មិនចាំបាច់ទេ បងស្រួលខ្លួនហើយ"
+    },
+    {
+     "t": "g",
+     "q": "បើកម៉ូតូ ___ពាក់មួកសុវត្ថិភាព នេះជាច្បាប់",
+     "fr": "À moto, il faut absolument porter un casque, c'est la loi.",
+     "opts": [
+      "ត្រូវតែ",
+      "មិនចាំបាច់",
+      "ហាម"
+     ],
+     "a": "ត្រូវតែ"
+    },
+    {
+     "t": "o",
+     "fr": "Fais attention à la route, elle est dangereuse.",
+     "words": [
+      "ប្រយ័ត្ន",
+      "ផ្លូវនេះ",
+      "មាន",
+      "គ្រោះថ្នាក់"
+     ],
+     "km": {
+      "fr": "មានឡានធំៗលឿនៗ។ មិត្តអ្នកជិតឆ្លង។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Obligation",
+      "Permission"
+     ],
+     "items": [
+      [
+       "ត្រូវតែ",
+       0
+      ],
+      [
+       "ត្រូវ",
+       0
+      ],
+      [
+       "ហាម",
+       0
+      ],
+      [
+       "កុំ",
+       0
+      ],
+      [
+       "អនុញ្ញាត",
+       1
+      ],
+      [
+       "មិនចាំបាច់",
+       1
+      ],
+      [
+       "អាច",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ត្រូវធ្វើតាម",
+       "ស្រេចចិត្ត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faut absolument boire de l'eau. »",
+     "toks": [
+      "មិនចាំបាច់",
+      "ផឹក",
+      "ទឹក"
+     ],
+     "bad": 0,
+     "fix": "ត្រូវតែផឹកទឹក",
+     "km": {
+      "ctx": "អាកាសធាតុក្ដៅខ្លាំង។ បើអត់ទឹក អ្នកនឹងដួល។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le masque » en khmer.",
+     "a": [
+      "ម៉ាស់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាបិទច្រមុះ និងមាត់ កុំឲ្យឆ្លងជំងឺ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "បងមិនចាំបាច់មកទេ តែត្រូវតែសម្រាក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Tu dois absolument arrêter de fumer. »",
+     "opts": [
+      "បងត្រូវតែឈប់ជក់បារី",
+      "បងមិនចាំបាច់ឈប់ជក់បារីទេ",
+      "បងចាប់ផ្ដើមជក់បារីហើយ"
+     ],
+     "a": "បងត្រូវតែឈប់ជក់បារី",
+     "km": {
+      "q": "គ្រូពេទ្យតឹងណាស់៖ បារីធ្វើឲ្យសួតអ្នកខូច។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅទីនេះមិនអនុញ្ញាតឲ្យថតរូបទេ",
+     "q": "Que ne peut-on pas faire ici ?",
+     "opts": [
+      "prendre des photos",
+      "entrer sans billet",
+      "parler fort"
+     ],
+     "a": "prendre des photos",
+     "km": {
+      "q": "នៅទីនេះមិនបានធ្វើអី?",
+      "opts": [
+       "ប្រើម៉ាស៊ីនថត",
+       "ចូលដោយគ្មានសំបុត្រ",
+       "និយាយសំឡេងខ្លាំង"
+      ],
+      "a": "ប្រើម៉ាស៊ីនថត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះជិតណាស់ ___ជិះម៉ូតូទេ ដើរបាន",
+     "fr": "C'est tout près, pas besoin de prendre la moto, on peut marcher.",
+     "opts": [
+      "មិនចាំបាច់",
+      "ត្រូវតែ",
+      "អនុញ្ញាត"
+     ],
+     "a": "មិនចាំបាច់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "ហេតុអីត្រូវពាក់ម៉ាស់?",
+     "fr": "Pourquoi faut-il mettre un masque ?",
+     "opts": [
+      "ដើម្បីការពារមនុស្សចាស់ៗ",
+      "ដើម្បីមើលឃើញច្បាស់",
+      "ដើម្បីដេកលក់លឿន"
+     ],
+     "a": "ដើម្បីការពារមនុស្សចាស់ៗ"
+    },
+    {
+     "t": "o",
+     "fr": "Le médecin m'autorise à manger de tout.",
+     "words": [
+      "គ្រូពេទ្យ",
+      "អនុញ្ញាតឲ្យ",
+      "ខ្ញុំញ៉ាំ",
+      "គ្រប់យ៉ាង"
+     ],
+     "km": {
+      "fr": "មុននេះ គ្រូពេទ្យហាមម្ហូបខ្លះ។ ឥឡូវ គាត់លែងហាម។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « faire attention » en khmer.",
+     "a": [
+      "ប្រយ័ត្ន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងស្រែកពាក្យនេះ ពេលមានគ្រោះថ្នាក់៖ …ឡាន!"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Les parents protègent leurs enfants. »",
+     "opts": [
+      "ឪពុកម្ដាយការពារកូនៗ",
+      "ឪពុកម្ដាយហាមកូនៗ",
+      "កូនៗការពារឪពុកម្ដាយ"
+     ],
+     "a": "ឪពុកម្ដាយការពារកូនៗ",
+     "km": {
+      "q": "ម៉ាក់និងប៉ាមិនឲ្យអ្វីអាក្រក់កើតឡើងលើកូនទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ប្រយ័ត្ន! ជណ្ដើរនេះរអិល",
+     "q": "Pourquoi prévient-on ?",
+     "opts": [
+      "on risque de tomber",
+      "la porte est fermée",
+      "il y a un chien méchant"
+     ],
+     "a": "on risque de tomber",
+     "km": {
+      "q": "ហេតុអីគេប្រាប់?",
+      "opts": [
+       "អាចដួល",
+       "ទ្វារបិទ",
+       "មានឆ្កែកាច"
+      ],
+      "a": "អាចដួល"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Les remèdes de grand-mère",
+   "giver": {
+    "A": "Kelek, gardien du Cercle d'émeraude",
+    "H": "Kelek, gardien du Cercle d'émeraude"
+   },
+   "story": "Quand les potions ne suffisent plus, on ressort les remèdes des anciens : plantes, massages, et le fameux « grattage du vent » khmer, qui laisse des rayures rouges dans le dos. Apprends à parler des remèdes traditionnels et de la détente.",
+   "km": {
+    "title": "ថ្នាំរបស់យាយ",
+    "story": "ពេលថ្នាំថ្មីមិនបានការ គេប្រើថ្នាំចាស់ៗ៖ រុក្ខជាតិ ម៉ាស្សា និងកោសខ្យល់ ដែលធ្វើឲ្យខ្នងមានឆ្នូតក្រហម។ រៀននិយាយពីថ្នាំបុរាណ និងការលំហែកាយ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ថ្នាំបុរាណ",
+       "la médecine traditionnelle"
+      ],
+      [
+       "កោសខ្យល់",
+       "le « grattage du vent »"
+      ],
+      [
+       "ម៉ាស្សា",
+       "le massage"
+      ],
+      [
+       "ដកដង្ហើម",
+       "respirer"
+      ],
+      [
+       "លំហែកាយ",
+       "se détendre"
+      ],
+      [
+       "រុក្ខជាតិ",
+       "la plante"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ma grand-mère se soigne avec des plantes. »",
+     "opts": [
+      "យាយខ្ញុំព្យាបាលខ្លួនដោយរុក្ខជាតិ",
+      "យាយខ្ញុំចូលចិត្តដាំរុក្ខជាតិ",
+      "យាយខ្ញុំទៅមន្ទីរពេទ្យរាល់ថ្ងៃ"
+     ],
+     "a": "យាយខ្ញុំព្យាបាលខ្លួនដោយរុក្ខជាតិ",
+     "km": {
+      "q": "យាយមិនទិញថ្នាំគ្រាប់ទេ។ គាត់ស្ងោរស្លឹកឈើផឹក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើខ្យល់ចាប់ ម៉ាក់ខ្ញុំកោសខ្យល់ឲ្យខ្ញុំ",
+     "q": "Que fait sa mère quand elle est patraque ?",
+     "opts": [
+      "un remède traditionnel sur la peau",
+      "un bol de soupe bien chaude",
+      "un appel au médecin"
+     ],
+     "a": "un remède traditionnel sur la peau",
+     "km": {
+      "q": "ពេលមិនស្រួលខ្លួន ម៉ាក់ធ្វើអីឲ្យគាត់?",
+      "opts": [
+       "ប្រើកាក់កោសលើស្បែក",
+       "ធ្វើសម្លក្ដៅ",
+       "តេទៅគ្រូពេទ្យ"
+      ],
+      "a": "ប្រើកាក់កោសលើស្បែក"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "បងជឿថ្នាំបុរាណទេ?",
+     "fr": "Tu crois à la médecine traditionnelle ?",
+     "opts": [
+      "ជឿខ្លះ តែបើឈឺខ្លាំង ខ្ញុំទៅពេទ្យ",
+      "ជឿ ខ្ញុំទុកចិត្តឡានពេទ្យ",
+      "អត់ទេ ខ្ញុំធ្លាប់ចាក់ថ្នាំ"
+     ],
+     "a": "ជឿខ្លះ តែបើឈឺខ្លាំង ខ្ញុំទៅពេទ្យ"
+    },
+    {
+     "t": "g",
+     "q": "ហត់ណាស់ ខ្ញុំទៅ___មួយម៉ោងនៅហាង",
+     "fr": "Je suis épuisé, je vais me faire masser une heure au salon.",
+     "opts": [
+      "ម៉ាស្សា",
+      "វះកាត់",
+      "ការពារ"
+     ],
+     "a": "ម៉ាស្សា"
+    },
+    {
+     "t": "o",
+     "fr": "Respire lentement et ferme les yeux.",
+     "words": [
+      "ដកដង្ហើម",
+      "យឺតៗ",
+      "ហើយ",
+      "បិទភ្នែក"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នកស្ត្រេសខ្លាំង។ ជួយគាត់ឲ្យស្ងប់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Se soigner",
+      "Se détendre"
+     ],
+     "items": [
+      [
+       "ថ្នាំបុរាណ",
+       0
+      ],
+      [
+       "កោសខ្យល់",
+       0
+      ],
+      [
+       "ចាក់ថ្នាំ",
+       0
+      ],
+      [
+       "លេបថ្នាំ",
+       0
+      ],
+      [
+       "ម៉ាស្សា",
+       1
+      ],
+      [
+       "សមាធិ",
+       1
+      ],
+      [
+       "លំហែកាយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ព្យាបាល",
+       "សម្រាកចិត្ត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La méditation calme l'esprit. »",
+     "toks": [
+      "គ្រោះថ្នាក់",
+      "ធ្វើឲ្យ",
+      "ចិត្តស្ងប់"
+     ],
+     "bad": 0,
+     "fix": "សមាធិធ្វើឲ្យចិត្តស្ងប់",
+     "km": {
+      "ctx": "អង្គុយស្ងៀម បិទភ្នែក មិនគិតអី។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « respirer » en khmer.",
+     "a": [
+      "ដកដង្ហើម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យកខ្យល់ចូល ហើយបញ្ចេញខ្យល់មកវិញ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "រុក្ខជាតិនេះជាថ្នាំបុរាណ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« J'écoute de la musique pour me détendre. »",
+     "opts": [
+      "ខ្ញុំស្ដាប់តន្ត្រី ដើម្បីលំហែកាយ",
+      "ខ្ញុំស្ដាប់តន្ត្រី ដើម្បីរៀនភាសា",
+      "ខ្ញុំលេងតន្ត្រី ដើម្បីរកលុយ"
+     ],
+     "a": "ខ្ញុំស្ដាប់តន្ត្រី ដើម្បីលំហែកាយ",
+     "km": {
+      "q": "ក្រោយធ្វើការ អ្នកដាក់ចម្រៀង ហើយអង្គុយលើសាឡុង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្នាំបុរាណនេះល្វីងណាស់ តែធូរភ្លាម",
+     "q": "Que dit-on de ce remède ?",
+     "opts": [
+      "il a mauvais goût, mais il est efficace",
+      "il sent bon, mais il coûte cher",
+      "il est interdit aux enfants"
+     ],
+     "a": "il a mauvais goût, mais il est efficace",
+     "km": {
+      "q": "ថ្នាំនេះយ៉ាងម៉េច?",
+      "opts": [
+       "មិនឆ្ងាញ់ តែធ្វើឲ្យបាត់ឈឺ",
+       "ក្រអូប តែថ្លៃ",
+       "ហាមក្មេង"
+      ],
+      "a": "មិនឆ្ងាញ់ តែធ្វើឲ្យបាត់ឈឺ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ធ្វើ___រាល់ព្រឹក ធ្វើឲ្យខ្ញុំលែងស្ត្រេស",
+     "fr": "Faire de la méditation tous les matins m'enlève tout mon stress.",
+     "opts": [
+      "សមាធិ",
+      "គ្រោះថ្នាក់",
+      "រោគសញ្ញា"
+     ],
+     "a": "សមាធិ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "ខ្នងបងក្រហម មានរឿងអី?",
+     "fr": "Ton dos est tout rouge, qu'est-ce qui s'est passé ?",
+     "opts": [
+      "មិនអីទេ យាយទើបតែកោសខ្យល់ឲ្យ",
+      "មិនអីទេ អាវខ្ញុំពណ៌ក្រហម",
+      "មិនអីទេ ខ្ញុំអានសៀវភៅ"
+     ],
+     "a": "មិនអីទេ យាយទើបតែកោសខ្យល់ឲ្យ"
+    },
+    {
+     "t": "o",
+     "fr": "Cette plante soigne le mal de ventre.",
+     "words": [
+      "រុក្ខជាតិនេះ",
+      "ព្យាបាល",
+      "ឈឺ",
+      "ពោះ"
+     ],
+     "km": {
+      "fr": "ផឹកទឹកស្លឹកនេះ ហើយពោះអ្នកធូរ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le massage » en khmer.",
+     "a": [
+      "ម៉ាស្សា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេប្រើដៃសង្កត់ខ្នងយើង ឲ្យបាត់រោយ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est un remède de grand-mère. »",
+     "opts": [
+      "នេះជាថ្នាំបុរាណរបស់យាយ",
+      "នេះជារូបថតរបស់យាយ",
+      "នេះជាជំងឺរបស់យាយ"
+     ],
+     "a": "នេះជាថ្នាំបុរាណរបស់យាយ",
+     "km": {
+      "q": "វាមិនមែនថ្នាំពីហាងទេ។ មនុស្សចាស់បង្រៀនគ្នាតាំងពីយូរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅមាត់សមុទ្រ ខ្ញុំលំហែកាយបានល្អជាងនៅទីក្រុង",
+     "q": "Où se repose-t-elle le mieux ?",
+     "opts": [
+      "près de l'eau, loin de la ville",
+      "en ville, dans un parc",
+      "chez elle, dans son lit"
+     ],
+     "a": "près de l'eau, loin de la ville",
+     "km": {
+      "q": "គាត់សម្រាកល្អជាងគេនៅឯណា?",
+      "opts": [
+       "ក្បែររលក",
+       "សួនក្នុងទីក្រុង",
+       "លើគ្រែ"
+      ],
+      "a": "ក្បែររលក"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Bonnes résolutions",
+   "giver": {
+    "A": "Eridan, druidesse du Cercle d'émeraude",
+    "H": "Winna, apothicaire de Gangrebois"
+   },
+   "story": "Pour tenir debout dans ces bois, il faut une santé de fer. Fini les nuits blanches et les brochettes trop grasses ! Apprends à parler de tes habitudes, bonnes et mauvaises, et de ce que tu veux changer.",
+   "km": {
+    "title": "ថែទាំសុខភាព",
+    "story": "ដើម្បីរស់ក្នុងព្រៃនេះ ត្រូវមានសុខភាពល្អ។ ឈប់ដេកយឺត ឈប់ញ៉ាំខ្លាញ់ច្រើន! រៀននិយាយពីទម្លាប់ល្អ ទម្លាប់អាក្រក់ និងអ្វីដែលអ្នកចង់ប្ដូរ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "របបអាហារ",
+       "l'alimentation, le régime alimentaire"
+      ],
+      [
+       "ខ្លាញ់",
+       "la graisse, gras"
+      ],
+      [
+       "វីតាមីន",
+       "la vitamine"
+      ],
+      [
+       "ញៀន",
+       "accro, dépendant"
+      ],
+      [
+       "ថែទាំ",
+       "prendre soin de"
+      ],
+      [
+       "ស្រស់",
+       "frais"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je suis accro au café. »",
+     "opts": [
+      "ខ្ញុំញៀនកាហ្វេ",
+      "ខ្ញុំស្អប់កាហ្វេ",
+      "ខ្ញុំអាលែកស៊ីកាហ្វេ"
+     ],
+     "a": "ខ្ញុំញៀនកាហ្វេ",
+     "km": {
+      "q": "ព្រឹក ថ្ងៃ ល្ងាច អ្នកត្រូវតែមានវា។ បើអត់ អ្នកឈឺក្បាល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំផ្ដាច់បារីបានបីខែហើយ ខ្ញុំរត់បានឆ្ងាយជាងមុន",
+     "q": "Quel changement a-t-elle remarqué ?",
+     "opts": [
+      "elle a plus de souffle depuis qu'elle ne fume plus",
+      "elle dort moins bien qu'avant",
+      "elle fume trois fois moins"
+     ],
+     "a": "elle a plus de souffle depuis qu'elle ne fume plus",
+     "km": {
+      "q": "គាត់ប្ដូរយ៉ាងម៉េច?",
+      "opts": [
+       "លែងជក់បារី ហើយមានកម្លាំងជាងមុន",
+       "ដេកមិនលក់",
+       "ជក់តិចជាងមុន"
+      ],
+      "a": "លែងជក់បារី ហើយមានកម្លាំងជាងមុន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "ធ្វើម៉េចឲ្យមានសុខភាពល្អ?",
+     "fr": "Comment rester en bonne santé ?",
+     "opts": [
+      "ញ៉ាំបន្លែស្រស់ ហើយហាត់ប្រាណ",
+      "ញ៉ាំតែខ្លាញ់ ហើយដេកយឺត",
+      "ទៅរកគ្រូទាយរាល់ខែ"
+     ],
+     "a": "ញ៉ាំបន្លែស្រស់ ហើយហាត់ប្រាណ"
+    },
+    {
+     "t": "g",
+     "q": "ក្រូចមាន___ច្រើន វាល្អសម្រាប់ផ្ដាសាយ",
+     "fr": "Les oranges ont beaucoup de vitamines, c'est bon contre le rhume.",
+     "opts": [
+      "វីតាមីន",
+      "ខ្លាញ់",
+      "ឈាម"
+     ],
+     "a": "វីតាមីន"
+    },
+    {
+     "t": "o",
+     "fr": "Prends bien soin de ta santé.",
+     "words": [
+      "ត្រូវ",
+      "ថែទាំ",
+      "សុខភាព",
+      "ឲ្យល្អ"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នកធ្វើការច្រើនពេក។ អ្នកបារម្ភពីគាត់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Bon pour la santé",
+      "Mauvais pour la santé"
+     ],
+     "items": [
+      [
+       "វីតាមីន",
+       0
+      ],
+      [
+       "បន្លែ",
+       0
+      ],
+      [
+       "ហាត់ប្រាណ",
+       0
+      ],
+      [
+       "ស្រស់",
+       0
+      ],
+      [
+       "ញៀន",
+       1
+      ],
+      [
+       "ជក់បារី",
+       1
+      ],
+      [
+       "ខ្លាញ់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ល្អសម្រាប់ខ្លួន",
+       "មិនល្អសម្រាប់ខ្លួន"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette viande est trop grasse. »",
+     "toks": [
+      "សាច់នេះ",
+      "មាន",
+      "វីតាមីន",
+      "ច្រើនពេក"
+     ],
+     "bad": 2,
+     "fix": "សាច់នេះមានខ្លាញ់ច្រើនពេក",
+     "km": {
+      "ctx": "ផ្នែកពណ៌សនៅលើសាច់ច្រើនជាងសាច់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « frais (un aliment) » en khmer.",
+     "a": [
+      "ស្រស់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ បន្លែទើបតែបេះពីសួន វា…"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់ផ្ដាច់បារី ហើយថែទាំសុខភាព"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il a arrêté l'alcool il y a deux ans. »",
+     "opts": [
+      "គាត់ផ្ដាច់ស្រាពីរឆ្នាំហើយ",
+      "គាត់ញៀនស្រាពីរឆ្នាំហើយ",
+      "គាត់លក់ស្រាពីរឆ្នាំហើយ"
+     ],
+     "a": "គាត់ផ្ដាច់ស្រាពីរឆ្នាំហើយ",
+     "km": {
+      "q": "ពីមុនគាត់ផឹករាល់ថ្ងៃ។ តាំងពីពីរឆ្នាំមុន គាត់មិនផឹកសោះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្មេងៗញៀនហ្គេម មិនចង់ចេញក្រៅទេ",
+     "q": "Quel est le problème des enfants ?",
+     "opts": [
+      "ils n'arrivent plus à quitter leurs jeux",
+      "ils ont peur du noir dehors",
+      "ils sont tombés malades"
+     ],
+     "a": "ils n'arrivent plus à quitter leurs jeux",
+     "km": {
+      "q": "ក្មេងៗមានបញ្ហាអី?",
+      "opts": [
+       "លេងហ្គេមមិនឈប់",
+       "ខ្លាចងងឹត",
+       "ឈឺ"
+      ],
+      "a": "លេងហ្គេមមិនឈប់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គ្រូពេទ្យឲ្យខ្ញុំប្ដូរ___ កុំញ៉ាំប្រៃពេក",
+     "fr": "Le médecin me fait changer d'alimentation : pas trop salé.",
+     "opts": [
+      "របបអាហារ",
+      "ឡានពេទ្យ",
+      "ម៉ាស់"
+     ],
+     "a": "របបអាហារ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "ត្រីនេះស្រស់ទេ?",
+     "fr": "Il est frais, ce poisson ?",
+     "opts": [
+      "ស្រស់ណាស់ ទើបតែស្ទូចព្រឹកនេះ",
+      "ស្រស់ វាញញឹម",
+      "អត់ទេ វាហោះ"
+     ],
+     "a": "ស្រស់ណាស់ ទើបតែស្ទូចព្រឹកនេះ"
+    },
+    {
+     "t": "o",
+     "fr": "Les légumes frais sont meilleurs pour la santé.",
+     "words": [
+      "បន្លែស្រស់",
+      "ល្អជាង",
+      "សម្រាប់",
+      "សុខភាព"
+     ],
+     "km": {
+      "fr": "បន្លែពីសួន ឬបន្លែក្នុងកំប៉ុង? មួយណាល្អ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « prendre soin de » en khmer.",
+     "a": [
+      "ថែទាំ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម្ដាយ … កូន ពេលកូនឈឺ។ (ថែ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il faut dormir tôt pour être en forme. »",
+     "opts": [
+      "ត្រូវគេងលឿន ដើម្បីមានកម្លាំង",
+      "ត្រូវគេងយឺត ដើម្បីមានកម្លាំង",
+      "ត្រូវគេងលឿន ព្រោះឈឺ"
+     ],
+     "a": "ត្រូវគេងលឿន ដើម្បីមានកម្លាំង",
+     "km": {
+      "q": "ម៉ោង ៩ ចូលគ្រែ ហើយព្រឹកឡើងអ្នកខ្លាំង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំញ៉ាំផ្លែឈើជំនួសនំ ដើម្បីបានវីតាមីន",
+     "q": "Quelle habitude a-t-elle changée ?",
+     "opts": [
+      "elle a remplacé les gâteaux par des fruits",
+      "elle a arrêté les fruits trop sucrés",
+      "elle mange deux fois plus"
+     ],
+     "a": "elle a remplacé les gâteaux par des fruits",
+     "km": {
+      "q": "គាត់ប្ដូរទម្លាប់អី?",
+      "opts": [
+       "លែងញ៉ាំនំ ញ៉ាំផ្លែឈើវិញ",
+       "លែងញ៉ាំផ្លែឈើ",
+       "ញ៉ាំពីរដង"
+      ],
+      "a": "លែងញ៉ាំនំ ញ៉ាំផ្លែឈើវិញ"
+     }
+    }
+   ]
+  }
+ ]
+}

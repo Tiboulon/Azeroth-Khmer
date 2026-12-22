@@ -1,0 +1,1904 @@
+{
+ "id": "a2-09",
+ "code": "A2-09",
+ "title": "Consommer responsable",
+ "levels": [
+  53,
+  55
+ ],
+ "zone": {
+  "A": "Steppes ardentes",
+  "H": "Steppes ardentes"
+ },
+ "intro": {
+  "A": "Toujours dans les Steppes, sous un ciel de cendres, on se demande enfin d'où viennent les choses et où elles finissent. Yuka la gobeline vend du « presque neuf », l'intendant compte les seaux d'eau, et chacun a son avis sur les usines du mont. Au sommet, le chef de guerre Rend Main-Noire brûle des forêts entières pour ses forges : voilà un consommateur à raisonner.",
+  "H": "Toujours dans les Steppes, sous un ciel de cendres, on se demande enfin d'où viennent les choses et où elles finissent. Yuka la gobeline vend du « presque neuf », l'intendant compte les seaux d'eau, et chacun a son avis sur les usines du mont. Au sommet, le chef de guerre Rend Main-Noire brûle des forêts entières pour ses forges : voilà un consommateur à raisonner."
+ },
+ "km": {
+  "title": "ទិញដោយគិតគូរ",
+  "intro": {
+   "A": "នៅ Steppes ក្រោមមេឃផេះ គេចាប់ផ្ដើមសួរថា របស់មកពីណា ហើយទៅណា។ Yuka លក់របស់ «ជិតថ្មី» អ្នកឃ្លាំងរាប់ធុងទឹក ហើយគ្រប់គ្នាមានគំនិតពីរោងចក្រនៅលើភ្នំ។ នៅកំពូលភ្នំ Rend Main-Noire ដុតព្រៃឈើទាំងមូលសម្រាប់ធ្វើអាវុធ។",
+   "H": "នៅ Steppes ក្រោមមេឃផេះ គេចាប់ផ្ដើមសួរថា របស់មកពីណា ហើយទៅណា។ Yuka លក់របស់ «ជិតថ្មី» អ្នកឃ្លាំងរាប់ធុងទឹក ហើយគ្រប់គ្នាមានគំនិតពីរោងចក្រនៅលើភ្នំ។ នៅកំពូលភ្នំ Rend Main-Noire ដុតព្រៃឈើទាំងមូលសម្រាប់ធ្វើអាវុធ។"
+  }
+ },
+ "lexicon": [
+  [
+   "បរិស្ថាន",
+   "l'environnement"
+  ],
+  [
+   "ជាតិប្លាស្ទិក",
+   "le plastique"
+  ],
+  [
+   "កែច្នៃ",
+   "recycler, transformer"
+  ],
+  [
+   "ប្រើឡើងវិញ",
+   "réutiliser"
+  ],
+  [
+   "ខ្ជះខ្ជាយ",
+   "gaspiller"
+  ],
+  [
+   "កាត់បន្ថយ",
+   "réduire"
+  ],
+  [
+   "បំពុល",
+   "polluer"
+  ],
+  [
+   "គុណភាព",
+   "la qualité"
+  ],
+  [
+   "ជជុះ",
+   "d'occasion, de seconde main"
+  ],
+  [
+   "ម៉ាក",
+   "la marque"
+  ],
+  [
+   "បញ្ចុះតម្លៃ",
+   "faire une remise, être en promotion"
+  ],
+  [
+   "ធានា",
+   "garantir, la garantie"
+  ],
+  [
+   "វិក្កយបត្រ",
+   "la facture, le reçu"
+  ],
+  [
+   "ដូរ",
+   "échanger"
+  ],
+  [
+   "ដោយសារ",
+   "à cause de, parce que"
+  ],
+  [
+   "ដូច្នេះ",
+   "donc, c'est pourquoi"
+  ],
+  [
+   "ទើប",
+   "c'est pour ça que, alors seulement"
+  ],
+  [
+   "លទ្ធផល",
+   "le résultat"
+  ],
+  [
+   "មូលហេតុ",
+   "la cause, la raison"
+  ],
+  [
+   "ផលប៉ះពាល់",
+   "l'impact, la conséquence"
+  ],
+  [
+   "ផលិត",
+   "fabriquer, produire"
+  ],
+  [
+   "រោងចក្រ",
+   "l'usine"
+  ],
+  [
+   "ចម្ការ",
+   "la plantation, le champ"
+  ],
+  [
+   "ក្នុងស្រុក",
+   "local, du pays"
+  ],
+  [
+   "នាំចូល",
+   "importer"
+  ],
+  [
+   "សាប៊ូ",
+   "le savon"
+  ],
+  [
+   "គីមី",
+   "chimique"
+  ],
+  [
+   "ប្រឆាំង",
+   "être contre, s'opposer à"
+  ],
+  [
+   "គាំទ្រ",
+   "soutenir, être pour"
+  ],
+  [
+   "គំនិត",
+   "l'idée, l'avis"
+  ],
+  [
+   "សន្សំ",
+   "économiser, épargner"
+  ],
+  [
+   "បែងចែក",
+   "trier, répartir"
+  ],
+  [
+   "ជំនាន់ក្រោយ",
+   "la génération suivante"
+  ],
+  [
+   "ទិញដូរ",
+   "faire des achats, commercer"
+  ],
+  [
+   "ចាំបាច់",
+   "nécessaire"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Gorgon'och",
+   "H": "Terrorspark"
+  },
+  "story": {
+   "A": "Gorgon'och, le seigneur ogre, prend tout et ne répare jamais rien. Présente-lui la facture, article par article.",
+   "H": "Terrorspark, un drake affamé, brûle les récoltes avant même qu'elles soient mûres. Montre-lui la conséquence de ses actes."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "smash",
+    "name": "Gros gaspillage",
+    "win": "tu ramasses les morceaux et tu les recycles : riposte double, et il saute son prochain assaut",
+    "lose": "le coup s'abat, 40 PV",
+    "km": {
+     "name": "ខ្ជះខ្ជាយធំ",
+     "win": "អ្នករើសយកទៅកែច្នៃ៖ វាយតបពីរដង ហើយវាមិនវាយលុកលើកក្រោយទេ",
+     "lose": "វាវាយត្រូវអ្នក 40 PV"
+    }
+   },
+   "H": {
+    "id": "volley",
+    "name": "Pluie de cendres",
+    "win": "tu t'abrites derrière un bouclier d'occasion : riposte double",
+    "lose": "trois projectiles de 8 PV, chacun esquivable",
+    "km": {
+     "name": "ភ្លៀងផេះ",
+     "win": "អ្នកបាំងដោយខែលជជុះ៖ វាយតបពីរដង",
+     "lose": "កាំបី ម្ដង 8 PV តែអ្នកអាចគេចបាន"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Gorgon'och យកគ្រប់យ៉ាង តែមិនដែលជួសជុលអ្វីទេ។ ឲ្យវិក្កយបត្រវា មួយមុខម្ដងៗ។",
+    "H": "Terrorspark ជានាគឃ្លាន ដុតស្រូវមុនវាទុំ។ បង្ហាញវានូវលទ្ធផលនៃអំពើរបស់វា។"
+   }
+  }
+ },
+ "dungeon": "ubrs",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Bonne affaire ?",
+   "giver": {
+    "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+    "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+   },
+   "story": "Yuka rachète tout : bottes trouées, casques cabossés, moteurs qui toussent. Avec elle, rien n'est vieux, tout est « presque neuf ». Apprends à discuter de qualité, de garantie et d'objets d'occasion.",
+   "km": {
+    "title": "ទិញល្អ ឬអត់?",
+    "story": "Yuka ទិញគ្រប់យ៉ាង៖ ស្បែកជើងធ្លុះ មួកកោង ម៉ាស៊ីនក្អក។ ចំពោះគាត់ គ្មានអ្វីចាស់ទេ។ រៀននិយាយពីគុណភាព ការធានា និងរបស់ជជុះ។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គុណភាព",
+       "la qualité"
+      ],
+      [
+       "ជជុះ",
+       "d'occasion, de seconde main"
+      ],
+      [
+       "ម៉ាក",
+       "la marque"
+      ],
+      [
+       "បញ្ចុះតម្លៃ",
+       "faire une remise, être en promotion"
+      ],
+      [
+       "ធានា",
+       "garantir, la garantie"
+      ],
+      [
+       "វិក្កយបត្រ",
+       "la facture, le reçu"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai acheté ce sac d'occasion. »",
+     "opts": [
+      "ខ្ញុំទិញកាបូបនេះជជុះ",
+      "ខ្ញុំទិញកាបូបនេះថ្មី",
+      "ខ្ញុំលក់កាបូបនេះថោក"
+     ],
+     "a": "ខ្ញុំទិញកាបូបនេះជជុះ",
+     "km": {
+      "q": "កាបូបនេះមានម្ចាស់មុនអ្នក តែវានៅស្អាត ហើយថោក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាស៊ីននេះធានាពីរឆ្នាំ បើខូច គេជួសជុលឲ្យឥតយកលុយ",
+     "q": "Que se passe-t-il si la machine tombe en panne l'an prochain ?",
+     "opts": [
+      "la réparation est gratuite",
+      "il faut en racheter une",
+      "on paie la moitié"
+     ],
+     "a": "la réparation est gratuite",
+     "km": {
+      "q": "បើខូចឆ្នាំក្រោយ ធ្វើម៉េច?",
+      "opts": [
+       "មិនបាច់បង់ថ្លៃជួសជុល",
+       "ត្រូវទិញថ្មី",
+       "បង់ពាក់កណ្ដាល"
+      ],
+      "a": "មិនបាច់បង់ថ្លៃជួសជុល"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ចង់បានវិក្កយបត្រទេ?",
+     "fr": "Tu veux un reçu ?",
+     "opts": [
+      "ចង់ ក្រែងលោខ្ញុំត្រូវមកដូរ",
+      "ចង់ ខ្ញុំញ៉ាំបាយរួចហើយ",
+      "អត់ទេ ខ្ញុំគ្មានឡាន"
+     ],
+     "a": "ចង់ ក្រែងលោខ្ញុំត្រូវមកដូរ"
+    },
+    {
+     "t": "g",
+     "q": "ថ្ងៃនេះហាង___៥០% មនុស្សច្រើនណាស់",
+     "fr": "Aujourd'hui, le magasin fait 50 % de remise, il y a foule.",
+     "opts": [
+      "បញ្ចុះតម្លៃ",
+      "ឡើងថ្លៃ",
+      "បិទទ្វារ"
+     ],
+     "a": "បញ្ចុះតម្លៃ"
+    },
+    {
+     "t": "o",
+     "fr": "Je peux échanger cette chemise ?",
+     "words": [
+      "ខ្ញុំ",
+      "ដូរ",
+      "អាវនេះ",
+      "បានទេ?"
+     ],
+     "km": {
+      "fr": "អាវតូចពេក។ អ្នកត្រឡប់ទៅហាងវិញ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Pour acheter moins cher",
+      "Pour être tranquille"
+     ],
+     "items": [
+      [
+       "ជជុះ",
+       0
+      ],
+      [
+       "បញ្ចុះតម្លៃ",
+       0
+      ],
+      [
+       "ថោក",
+       0
+      ],
+      [
+       "តថ្លៃ",
+       0
+      ],
+      [
+       "ធានា",
+       1
+      ],
+      [
+       "វិក្កយបត្រ",
+       1
+      ],
+      [
+       "គុណភាព",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ទិញថោក",
+       "ទិញដោយទុកចិត្ត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Garde bien le reçu. »",
+     "toks": [
+      "ទុក",
+      "ម៉ាក",
+      "ឲ្យល្អ"
+     ],
+     "bad": 1,
+     "fix": "ទុកវិក្កយបត្រឲ្យល្អ",
+     "km": {
+      "ctx": "ក្រដាសដែលបង្ហាញថាអ្នកបានបង់លុយ។ កុំបោះចោល!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la qualité » en khmer.",
+     "a": [
+      "គុណភាព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ស្បែកជើងថោកខូចលឿន ស្បែកជើងនេះប្រើបានដប់ឆ្នាំ ព្រោះវាមាន…ល្អ។ (គុណ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "របស់នេះជជុះ តែគុណភាពល្អ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Cette marque est très connue. »",
+     "opts": [
+      "ម៉ាកនេះល្បីណាស់",
+      "ម៉ាកនេះថោកណាស់",
+      "ម៉ាកនេះថ្មីណាស់"
+     ],
+     "a": "ម៉ាកនេះល្បីណាស់",
+     "km": {
+      "q": "គ្រប់គ្នាស្គាល់ឈ្មោះនេះ នៅលើស្បែកជើង និងអាវ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខោនេះជជុះ តែមើលទៅដូចថ្មីអញ្ចឹង",
+     "q": "Comment est ce pantalon ?",
+     "opts": [
+      "déjà porté, mais en parfait état",
+      "tout neuf, mais mal coupé",
+      "vieux et complètement usé"
+     ],
+     "a": "déjà porté, mais en parfait état",
+     "km": {
+      "q": "ខោនេះយ៉ាងម៉េច?",
+      "opts": [
+       "គេធ្លាប់ស្លៀក តែនៅស្អាត",
+       "ថ្មី តែមិនត្រូវទំហំ",
+       "ចាស់ ហើយរហែក"
+      ],
+      "a": "គេធ្លាប់ស្លៀក តែនៅស្អាត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គ្មាន___ទេ បងដូរមិនបានទេ",
+     "fr": "Sans le reçu, vous ne pouvez pas échanger.",
+     "opts": [
+      "វិក្កយបត្រ",
+      "គុណភាព",
+      "ម៉ាក"
+     ],
+     "a": "វិក្កយបត្រ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "ហេតុអីទិញថ្លៃអញ្ចឹង?",
+     "fr": "Pourquoi tu as acheté si cher ?",
+     "opts": [
+      "ព្រោះវាប្រើបានយូរ ហើយមានធានា",
+      "ព្រោះវាខូចរាល់ថ្ងៃ",
+      "ព្រោះខ្ញុំចង់លក់ផ្ទះ"
+     ],
+     "a": "ព្រោះវាប្រើបានយូរ ហើយមានធានា"
+    },
+    {
+     "t": "o",
+     "fr": "Ce téléphone est garanti un an.",
+     "words": [
+      "ទូរសព្ទនេះ",
+      "ធានា",
+      "មួយ",
+      "ឆ្នាំ"
+     ],
+     "km": {
+      "fr": "ក្នុងរយៈពេលដប់ពីរខែ បើវាខូច ហាងជួសជុលឲ្យ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « d'occasion » en khmer.",
+     "a": [
+      "ជជុះ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិនមែនថ្មីទេ គេធ្លាប់ប្រើរួចហើយ។ (ជ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "Vous faites une remise si j'en prends deux ?",
+     "opts": [
+      "បើយកពីរ បញ្ចុះតម្លៃបានទេ?",
+      "បើយកពីរ ធានាបានទេ?",
+      "បើយកពីរ ដូរបានទេ?"
+     ],
+     "a": "បើយកពីរ បញ្ចុះតម្លៃបានទេ?",
+     "km": {
+      "q": "អ្នកចង់ទិញពីរ។ អ្នកសង្ឃឹមថាតម្លៃថោកជាងមុន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំយកវាទៅដូរ ព្រោះវាខូចតាំងពីថ្ងៃទីមួយ",
+     "q": "Pourquoi retourne-t-elle au magasin ?",
+     "opts": [
+      "l'article était défectueux",
+      "elle a changé d'avis sur la couleur",
+      "on lui a rendu trop de monnaie"
+     ],
+     "a": "l'article était défectueux",
+     "km": {
+      "q": "ហេតុអីគាត់ទៅហាងវិញ?",
+      "opts": [
+       "របស់មិនដើរ",
+       "មិនចូលចិត្តពណ៌",
+       "គេអាប់លុយលើស"
+      ],
+      "a": "របស់មិនដើរ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Rien ne se perd",
+   "giver": {
+    "A": "Oralius, intendant de la Veille de Morgan",
+    "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+   },
+   "story": "Les Steppes sont couvertes de cendres et de ferraille. Ici, on trie, on répare, on fond, on recommence. Apprends à parler d'environnement et de ce que chacun peut faire au quotidien.",
+   "km": {
+    "title": "កុំបោះចោល",
+    "story": "នៅ Steppes មានផេះ និងដែកចាស់ពេញដី។ នៅទីនេះ គេបែងចែក គេជួសជុល ហើយគេប្រើម្ដងទៀត។ រៀននិយាយពីបរិស្ថាន និងអ្វីដែលម្នាក់ៗអាចធ្វើបាន។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បរិស្ថាន",
+       "l'environnement"
+      ],
+      [
+       "ជាតិប្លាស្ទិក",
+       "le plastique"
+      ],
+      [
+       "កែច្នៃ",
+       "recycler, transformer"
+      ],
+      [
+       "ប្រើឡើងវិញ",
+       "réutiliser"
+      ],
+      [
+       "ខ្ជះខ្ជាយ",
+       "gaspiller"
+      ],
+      [
+       "បំពុល",
+       "polluer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je ne veux pas de sac en plastique. »",
+     "opts": [
+      "ខ្ញុំមិនយកថង់ប្លាស្ទិកទេ",
+      "ខ្ញុំចង់បានថង់ប្លាស្ទិកមួយ",
+      "ខ្ញុំគ្មានថង់ប្លាស្ទិកលក់ទេ"
+     ],
+     "a": "ខ្ញុំមិនយកថង់ប្លាស្ទិកទេ",
+     "km": {
+      "q": "អ្នកមានកាបូបផ្ទាល់ខ្លួន។ អ្នកលក់ជិតដាក់បន្លែក្នុងថង់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំបោះដបនេះ ខ្ញុំយកទៅដាំផ្កា",
+     "q": "Que va devenir la bouteille ?",
+     "opts": [
+      "un pot de fleurs",
+      "un vase à vendre au marché",
+      "un déchet de plus"
+     ],
+     "a": "un pot de fleurs",
+     "km": {
+      "q": "ដបនេះនឹងទៅជាអី?",
+      "opts": [
+       "កន្លែងដាំរុក្ខជាតិ",
+       "របស់លក់នៅផ្សារ",
+       "សំរាម"
+      ],
+      "a": "កន្លែងដាំរុក្ខជាតិ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "ដបប្លាស្ទិកទាំងនេះ យើងធ្វើអី?",
+     "fr": "Qu'est-ce qu'on fait de ces bouteilles en plastique ?",
+     "opts": [
+      "យកទៅកែច្នៃ កុំបោះក្នុងទន្លេ",
+      "យកទៅបោះក្នុងទន្លេ វាអណ្ដែត",
+      "យកទៅវះកាត់ នៅមន្ទីរពេទ្យ"
+     ],
+     "a": "យកទៅកែច្នៃ កុំបោះក្នុងទន្លេ"
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ទឹក! បិទរ៉ូប៊ីណេ ពេលដុសធ្មេញ",
+     "fr": "Ne gaspille pas l'eau ! Ferme le robinet quand tu te brosses les dents.",
+     "opts": [
+      "ខ្ជះខ្ជាយ",
+      "ការពារ",
+      "ដូរ"
+     ],
+     "a": "ខ្ជះខ្ជាយ"
+    },
+    {
+     "t": "o",
+     "fr": "Les usines polluent la rivière.",
+     "words": [
+      "រោងចក្រ",
+      "បំពុល",
+      "ទឹក",
+      "ទន្លេ"
+     ],
+     "km": {
+      "fr": "ទឹកទន្លេខ្មៅ ហើយត្រីងាប់។ អ្នកណាធ្វើ?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Bon pour la planète",
+      "Mauvais pour la planète"
+     ],
+     "items": [
+      [
+       "កែច្នៃ",
+       0
+      ],
+      [
+       "ប្រើឡើងវិញ",
+       0
+      ],
+      [
+       "ដាំដើមឈើ",
+       0
+      ],
+      [
+       "សន្សំទឹក",
+       0
+      ],
+      [
+       "ខ្ជះខ្ជាយ",
+       1
+      ],
+      [
+       "បំពុល",
+       1
+      ],
+      [
+       "ជាតិប្លាស្ទិក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ល្អសម្រាប់ផែនដី",
+       "មិនល្អសម្រាប់ផែនដី"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faut réduire les déchets. »",
+     "toks": [
+      "ត្រូវ",
+      "បំពុល",
+      "សំរាម"
+     ],
+     "bad": 1,
+     "fix": "ត្រូវកាត់បន្ថយសំរាម",
+     "km": {
+      "ctx": "យើងបោះចោលច្រើនពេក។ យើងត្រូវធ្វើឲ្យវាតិចជាងមុន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'environnement » en khmer.",
+     "a": [
+      "បរិស្ថាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ខ្យល់ ទឹក ព្រៃឈើ សត្វ… ទាំងអស់ជុំវិញយើង។ (បរិ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងត្រូវការពារបរិស្ថាន"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« On peut réutiliser cette boîte. »",
+     "opts": [
+      "ប្រអប់នេះអាចប្រើឡើងវិញបាន",
+      "ប្រអប់នេះត្រូវបោះចោល",
+      "ប្រអប់នេះធ្វើពីឈើ"
+     ],
+     "a": "ប្រអប់នេះអាចប្រើឡើងវិញបាន",
+     "km": {
+      "q": "នំអស់ហើយ តែប្រអប់នៅល្អ។ អ្នកដាក់ម្ជុលក្នុងវា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅផ្ទះខ្ញុំ បាយសល់ខ្ញុំឲ្យមាន់ គ្មានអីបោះចោលទេ",
+     "q": "Que fait-elle des restes ?",
+     "opts": [
+      "elle en nourrit ses poules",
+      "elle les vend au voisin",
+      "elle les jette le soir"
+     ],
+     "a": "elle en nourrit ses poules",
+     "km": {
+      "q": "គាត់ធ្វើអីជាមួយបាយសល់?",
+      "opts": [
+       "ឲ្យសត្វញ៉ាំ",
+       "លក់ឲ្យអ្នកជិតខាង",
+       "បោះចោល"
+      ],
+      "a": "ឲ្យសត្វញ៉ាំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ឡានចាស់ៗ___ខ្យល់ក្នុងទីក្រុង",
+     "fr": "Les vieilles voitures polluent l'air de la ville.",
+     "opts": [
+      "បំពុល",
+      "កែច្នៃ",
+      "សន្សំ"
+     ],
+     "a": "បំពុល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "បងយកកែវប្លាស្ទិកទេ?",
+     "fr": "Tu veux un gobelet en plastique ?",
+     "opts": [
+      "មិនបាច់ទេ ខ្ញុំមានកែវខ្លួនឯង",
+      "មិនបាច់ទេ ខ្ញុំមានឆ្មាពីរ",
+      "យក ដើម្បីការពារធម្មជាតិ"
+     ],
+     "a": "មិនបាច់ទេ ខ្ញុំមានកែវខ្លួនឯង"
+    },
+    {
+     "t": "o",
+     "fr": "Ce sac est fait de plastique recyclé.",
+     "words": [
+      "កាបូបនេះ",
+      "ធ្វើពី",
+      "ជាតិប្លាស្ទិក",
+      "កែច្នៃ"
+     ],
+     "km": {
+      "fr": "ពីមុនវាជាដបទឹក ឥឡូវអ្នកពាក់វានៅលើស្មា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « gaspiller » en khmer.",
+     "a": [
+      "ខ្ជះខ្ជាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រើច្រើនពេក ហើយបោះចោល ដោយមិនចាំបាច់។ (ខ្ជះ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Éteins la lumière en sortant. »",
+     "opts": [
+      "បិទភ្លើង ពេលចេញទៅក្រៅ",
+      "បើកភ្លើង ពេលចេញទៅក្រៅ",
+      "បិទទ្វារ ពេលចេញទៅក្រៅ"
+     ],
+     "a": "បិទភ្លើង ពេលចេញទៅក្រៅ",
+     "km": {
+      "q": "គ្មានអ្នកណាក្នុងបន្ទប់ទេ តែវានៅភ្លឺ។ ថ្លៃណាស់!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សត្វអណ្ដើកញ៉ាំថង់ប្លាស្ទិក ព្រោះវាស្មានថាជាម្ហូប",
+     "q": "Pourquoi les tortues sont-elles en danger ?",
+     "opts": [
+      "elles confondent nos déchets avec de la nourriture",
+      "on les chasse pour leur viande",
+      "l'eau de mer est trop chaude"
+     ],
+     "a": "elles confondent nos déchets avec de la nourriture",
+     "km": {
+      "q": "ហេតុអីអណ្ដើកមានគ្រោះថ្នាក់?",
+      "opts": [
+       "វាច្រឡំសំរាមជាចំណី",
+       "គេចាប់វាយកសាច់",
+       "ទឹកក្ដៅពេក"
+      ],
+      "a": "វាច្រឡំសំរាមជាចំណី"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "La cause et l'effet",
+   "giver": {
+    "A": "Oralius, intendant de la Veille de Morgan",
+    "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+   },
+   "story": "Le ciel est noir, l'eau a un goût de rouille et les mouettes font demi-tour. Pourquoi ? À cause de quoi ? Apprends à remonter d'une conséquence à sa cause, et l'inverse.",
+   "km": {
+    "title": "មូលហេតុ និងលទ្ធផល",
+    "story": "មេឃខ្មៅ ទឹកមានរសជាតិដែក ហើយបក្សីត្រឡប់ក្រោយ។ ហេតុអី? ដោយសារអ្វី? រៀនរកមូលហេតុពីលទ្ធផល ហើយរកលទ្ធផលពីមូលហេតុ។"
+   },
+   "co": {
+    "title": "Le débat du puits",
+    "km": {
+     "title": "និយាយគ្នានៅអណ្ដូង"
+    },
+    "lines": [
+     {
+      "who": "La mécanicienne",
+      "v": "f",
+      "km": "មេភូមិ! ទឹកអណ្ដូងមានរសជាតិចម្លែកណាស់។"
+     },
+     {
+      "who": "Le chef du camp",
+      "v": "m",
+      "km": "ខ្ញុំដឹងហើយ។ ដោយសាររោងចក្រនៅខាងលើ បោះសំរាមចូលអូរ។"
+     },
+     {
+      "who": "La mécanicienne",
+      "v": "f",
+      "km": "កូនខ្ញុំផឹកទឹកនេះ ទើបវាឈឺពោះពីរថ្ងៃ!"
+     },
+     {
+      "who": "Le chef du camp",
+      "v": "m",
+      "km": "ដូច្នេះ ចាប់ពីថ្ងៃនេះ ត្រូវដាំទឹកឲ្យពុះសិន មុនផឹក។"
+     },
+     {
+      "who": "La mécanicienne",
+      "v": "f",
+      "km": "ហើយរោងចក្រ? យើងមិនធ្វើអីទេឬ?"
+     },
+     {
+      "who": "Le chef du camp",
+      "v": "m",
+      "km": "ស្អែក ខ្ញុំទៅជួបម្ចាស់។ បើគាត់មិនស្ដាប់ យើងឈប់ទិញរបស់គាត់។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "D'où vient le problème de l'eau ?",
+      "opts": [
+       "des déchets jetés dans le ruisseau",
+       "d'un puits trop vieux",
+       "d'un animal tombé dedans"
+      ],
+      "km": {
+       "q": "បញ្ហាទឹកមកពីអ្វី?",
+       "opts": [
+        "គេបោះរបស់កខ្វក់ចូលអូរ",
+        "អណ្ដូងចាស់ពេក",
+        "សត្វធ្លាក់ចូល"
+       ]
+      }
+     },
+     {
+      "q": "Que faut-il faire dès aujourd'hui ?",
+      "opts": [
+       "faire bouillir l'eau",
+       "acheter des bouteilles",
+       "creuser un autre puits"
+      ],
+      "km": {
+       "q": "ចាប់ពីថ្ងៃនេះ ត្រូវធ្វើអី?",
+       "opts": [
+        "ធ្វើឲ្យទឹកក្ដៅខ្លាំងមុនផឹក",
+        "ទិញដប",
+        "ជីកអណ្ដូងថ្មី"
+       ]
+      }
+     },
+     {
+      "q": "Que fera le camp si le propriétaire refuse d'écouter ?",
+      "opts": [
+       "il n'achètera plus ses produits",
+       "il fermera la route",
+       "il portera plainte à la police"
+      ],
+      "km": {
+       "q": "បើម្ចាស់មិនស្ដាប់ គេធ្វើអី?",
+       "opts": [
+        "លែងទិញពីគាត់",
+        "បិទផ្លូវ",
+        "ប្ដឹងប៉ូលិស"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ដោយសារ",
+       "à cause de, parce que"
+      ],
+      [
+       "ដូច្នេះ",
+       "donc, c'est pourquoi"
+      ],
+      [
+       "ទើប",
+       "c'est pour ça que, alors seulement"
+      ],
+      [
+       "លទ្ធផល",
+       "le résultat"
+      ],
+      [
+       "មូលហេតុ",
+       "la cause, la raison"
+      ],
+      [
+       "ផលប៉ះពាល់",
+       "l'impact, la conséquence"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il a plu, c'est pour ça que je suis en retard. »",
+     "opts": [
+      "ភ្លៀង ទើបខ្ញុំមកយឺត",
+      "ភ្លៀង តែខ្ញុំមកលឿន",
+      "ខ្ញុំមកយឺត មុនពេលភ្លៀង"
+     ],
+     "a": "ភ្លៀង ទើបខ្ញុំមកយឺត",
+     "km": {
+      "q": "អ្នកមកដល់ម៉ោងប្រាំបួន ខ្លួនទទឹក។ គេសួរហេតុផល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដោយសារកកស្ទះ ខ្ញុំខកជើងយន្តហោះ",
+     "q": "Pourquoi n'est-il pas parti ?",
+     "opts": [
+      "la route était bouchée",
+      "il avait oublié son passeport",
+      "le vol a été annulé"
+     ],
+     "a": "la route était bouchée",
+     "km": {
+      "q": "ហេតុអីគាត់មិនបានទៅ?",
+      "opts": [
+       "ឡានច្រើនពេកលើផ្លូវ",
+       "ភ្លេចលិខិតឆ្លងដែន",
+       "គេលុបជើងយន្តហោះ"
+      ],
+      "a": "ឡានច្រើនពេកលើផ្លូវ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "ហេតុអីត្រីងាប់?",
+     "fr": "Pourquoi les poissons sont-ils morts ?",
+     "opts": [
+      "ដោយសារគេបំពុលទឹក",
+      "ដូច្នេះយើងទៅស្ទូច",
+      "ដើម្បីឲ្យទឹកថ្លា"
+     ],
+     "a": "ដោយសារគេបំពុលទឹក"
+    },
+    {
+     "t": "g",
+     "q": "សាំងឡើងថ្លៃ ___ខ្ញុំជិះកង់វិញ",
+     "fr": "L'essence a augmenté, donc je me suis remis au vélo.",
+     "opts": [
+      "ដូច្នេះ",
+      "ដោយសារ",
+      "ទោះបី"
+     ],
+     "a": "ដូច្នេះ"
+    },
+    {
+     "t": "o",
+     "fr": "À cause du bruit, je n'ai pas dormi.",
+     "words": [
+      "ដោយសារ",
+      "សំឡេងរំខាន",
+      "ខ្ញុំគេង",
+      "មិនលក់"
+     ],
+     "km": {
+      "fr": "ជិតខាងច្រៀងខារ៉ាអូខេរហូតដល់ម៉ោងបី។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Annonce la cause",
+      "Annonce la conséquence"
+     ],
+     "items": [
+      [
+       "ដោយសារ",
+       0
+      ],
+      [
+       "ព្រោះ",
+       0
+      ],
+      [
+       "មូលហេតុ",
+       0
+      ],
+      [
+       "ហេតុអី",
+       0
+      ],
+      [
+       "ដូច្នេះ",
+       1
+      ],
+      [
+       "ទើប",
+       1
+      ],
+      [
+       "លទ្ធផល",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "និយាយពីមូលហេតុ",
+       "និយាយពីលទ្ធផល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je me suis levé tard, donc je n'ai pas mangé. »",
+     "toks": [
+      "ខ្ញុំក្រោកយឺត",
+      "ព្រោះ",
+      "ខ្ញុំមិនបានញ៉ាំ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំក្រោកយឺតដូច្នេះខ្ញុំមិនបានញ៉ាំ",
+     "km": {
+      "ctx": "ក្រោកម៉ោងប្រាំបី ហើយធ្វើការម៉ោងប្រាំបី… ពោះទទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le résultat » en khmer.",
+     "a": [
+      "លទ្ធផល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រោយប្រឡង យើងចាំមើល…។ (លទ្ធ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ខំរៀន ទើបគាត់ប្រឡងជាប់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« À cause de la chaleur, les plantes meurent. »",
+     "opts": [
+      "ដោយសារក្ដៅ រុក្ខជាតិងាប់",
+      "ដោយសាររុក្ខជាតិ អាកាសក្ដៅ",
+      "ទោះបីក្ដៅ រុក្ខជាតិលូតលាស់"
+     ],
+     "a": "ដោយសារក្ដៅ រុក្ខជាតិងាប់",
+     "km": {
+      "q": "សាមសិបថ្ងៃគ្មានភ្លៀង។ សួនអ្នកពណ៌ត្នោត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ដេកតែបីម៉ោង ទើបមុខគាត់ហត់អញ្ចឹង",
+     "q": "Qu'est-ce qui explique sa mine fatiguée ?",
+     "opts": [
+      "une nuit trop courte",
+      "une longue journée de sport",
+      "une mauvaise nouvelle"
+     ],
+     "a": "une nuit trop courte",
+     "km": {
+      "q": "ហេតុអីមុខគាត់ហត់?",
+      "opts": [
+       "យប់មិញគេងតិច",
+       "ហាត់ប្រាណច្រើន",
+       "ដំណឹងអាក្រក់"
+      ],
+      "a": "យប់មិញគេងតិច"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំខំសន្សំពីរឆ្នាំ ___មានលុយទិញម៉ូតូ",
+     "fr": "J'ai économisé deux ans, et c'est comme ça que j'ai pu m'acheter une moto.",
+     "opts": [
+      "ទើប",
+      "ដោយសារ",
+      "ប៉ុន្តែ"
+     ],
+     "a": "ទើប"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ហេតុអីហាងបិទ?",
+     "fr": "Pourquoi le magasin est-il fermé ?",
+     "opts": [
+      "ដោយសារថៅកែឈឺ",
+      "ទើបខ្ញុំទិញបាន",
+      "ដើម្បីលក់បានច្រើន"
+     ],
+     "a": "ដោយសារថៅកែឈឺ"
+    },
+    {
+     "t": "o",
+     "fr": "Il n'a pas mangé, c'est pour ça qu'il a le vertige.",
+     "words": [
+      "គាត់",
+      "អត់ញ៉ាំបាយ",
+      "ទើប",
+      "វិលមុខ"
+     ],
+     "km": {
+      "fr": "ពោះគាត់ទទេតាំងពីព្រឹក ហើយឥឡូវគាត់ជិតដួល។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « à cause de » en khmer.",
+     "a": [
+      "ដោយសារ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពាក្យនេះនៅមុខមូលហេតុ៖ …ភ្លៀង ខ្ញុំនៅផ្ទះ។ (ដោយ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "Quelle est la cause de l'incendie ?",
+     "opts": [
+      "តើមូលហេតុនៃភ្លើងឆេះជាអ្វី?",
+      "តើលទ្ធផលនៃភ្លើងឆេះជាអ្វី?",
+      "តើភ្លើងឆេះនៅឯណា?"
+     ],
+     "a": "តើមូលហេតុនៃភ្លើងឆេះជាអ្វី?",
+     "km": {
+      "q": "ផ្ទះឆេះអស់។ ប៉ូលិសចង់ដឹងថាហេតុអី។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាស៊ីនត្រជាក់ខូច ដូច្នេះយើងប្ដូរបន្ទប់ប្រជុំ",
+     "q": "Pourquoi change-t-on de salle ?",
+     "opts": [
+      "la climatisation est en panne",
+      "il y a trop de participants",
+      "la salle est déjà réservée"
+     ],
+     "a": "la climatisation est en panne",
+     "km": {
+      "q": "ហេតុអីប្ដូរបន្ទប់?",
+      "opts": [
+       "បន្ទប់មុនក្ដៅ",
+       "មនុស្សច្រើនពេក",
+       "គេកក់ហើយ"
+      ],
+      "a": "បន្ទប់មុនក្ដៅ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Made in Azeroth",
+   "giver": {
+    "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+    "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+   },
+   "story": "Cette tomate vient-elle du potager d'à côté ou d'un bateau gobelin ? Yuka, elle, préfère qu'on ne pose pas la question. Apprends à parler de l'origine des produits et de la façon dont on les fabrique.",
+   "km": {
+    "title": "ផលិតនៅឯណា?",
+    "story": "ប៉េងប៉ោះនេះមកពីសួនជិតនេះ ឬមកពីកប៉ាល់ goblin? Yuka មិនចង់ឲ្យគេសួរទេ។ រៀននិយាយពីប្រភពរបស់ទំនិញ និងរបៀបផលិត។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "affiche",
+     "label": "Affiche de l'intendance des Steppes",
+     "title": "ផ្សារស្អាត ថ្ងៃអាទិត្យនេះ!",
+     "lines": [
+      "ថ្ងៃអាទិត្យ ម៉ោងប្រាំមួយដល់ដប់មួយព្រឹក ក្រោមស្ពានថ្ម។",
+      "មានតែរបស់ក្នុងស្រុក៖ បន្លែ ទឹកឃ្មុំ សាប៊ូ កន្ត្រក។",
+      "គ្មានថង់ប្លាស្ទិកទេ សូមយកកាបូបមកខ្លួនឯង!",
+      "យកដបទទេដប់មក ដូរបានកាហ្វេមួយកែវ។",
+      "ម៉ោងប្រាំបួន មេកានិកម្នាក់បង្រៀនជួសជុលរបស់ខូច ឥតគិតថ្លៃ។",
+      "ដោយសារខ្យល់ផេះ សូមពាក់ម៉ាស់។"
+     ],
+     "km": {
+      "label": "ផ្សារបរិស្ថាន"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il apporter pour faire ses achats ?",
+      "opts": [
+       "son propre sac",
+       "une pièce d'identité",
+       "un panier acheté sur place"
+      ],
+      "km": {
+       "q": "ទៅទិញ ត្រូវយកអីទៅ?",
+       "opts": [
+        "អ្វីមួយសម្រាប់ដាក់របស់",
+        "អត្តសញ្ញាណប័ណ្ណ",
+        "កន្ត្រកទិញនៅទីនោះ"
+       ]
+      }
+     },
+     {
+      "q": "Comment avoir une boisson sans payer ?",
+      "opts": [
+       "en rapportant des bouteilles vides",
+       "en arrivant avant six heures",
+       "en réparant un objet"
+      ],
+      "km": {
+       "q": "ធ្វើម៉េចផឹកដោយមិនបង់លុយ?",
+       "opts": [
+        "យកដបអត់មានទឹកមក",
+        "មកមុនម៉ោងប្រាំមួយ",
+        "ជួសជុលរបស់"
+       ]
+      }
+     },
+     {
+      "q": "Que propose-t-on à neuf heures ?",
+      "opts": [
+       "un cours de réparation",
+       "une dégustation de miel",
+       "un concours de paniers"
+      ],
+      "km": {
+       "q": "ម៉ោងប្រាំបួន មានអី?",
+       "opts": [
+        "រៀនធ្វើឲ្យរបស់ខូចដើរវិញ",
+        "ភ្លក់ទឹកឃ្មុំ",
+        "ប្រកួតកន្ត្រក"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ផលិត",
+       "fabriquer, produire"
+      ],
+      [
+       "រោងចក្រ",
+       "l'usine"
+      ],
+      [
+       "ចម្ការ",
+       "la plantation, le champ"
+      ],
+      [
+       "ក្នុងស្រុក",
+       "local, du pays"
+      ],
+      [
+       "នាំចូល",
+       "importer"
+      ],
+      [
+       "គីមី",
+       "chimique"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ce riz est produit au Cambodge. »",
+     "opts": [
+      "អង្ករនេះផលិតនៅកម្ពុជា",
+      "អង្ករនេះនាំចូលពីក្រៅ",
+      "អង្ករនេះលក់នៅបារាំង"
+     ],
+     "a": "អង្ករនេះផលិតនៅកម្ពុជា",
+     "km": {
+      "q": "អ្នកអានកញ្ចប់អង្ករ៖ មកពីបាត់ដំបង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ផ្លែប៉ោមនេះនាំចូល ទើបវាថ្លៃជាងស្វាយ",
+     "q": "Pourquoi les pommes coûtent-elles plus cher ?",
+     "opts": [
+      "elles viennent de l'étranger",
+      "elles sont plus grosses",
+      "elles sont sans produits chimiques"
+     ],
+     "a": "elles viennent de l'étranger",
+     "km": {
+      "q": "ហេតុអីផ្លែប៉ោមថ្លៃ?",
+      "opts": [
+       "មកពីប្រទេសក្រៅ",
+       "ធំជាង",
+       "គ្មានថ្នាំ"
+      ],
+      "a": "មកពីប្រទេសក្រៅ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "បន្លែនេះមានដាក់គីមីទេ?",
+     "fr": "Il y a des produits chimiques dans ces légumes ?",
+     "opts": [
+      "អត់ទេ ធម្មជាតិទាំងអស់",
+      "អត់ទេ វានៅរោងចក្រ",
+      "មាន វាជាកសិករ"
+     ],
+     "a": "អត់ទេ ធម្មជាតិទាំងអស់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចូលចិត្តទិញរបស់___ ដើម្បីជួយកសិករខ្មែរ",
+     "fr": "J'aime acheter local, pour aider les agriculteurs khmers.",
+     "opts": [
+      "ក្នុងស្រុក",
+      "នាំចូល",
+      "គីមី"
+     ],
+     "a": "ក្នុងស្រុក"
+    },
+    {
+     "t": "o",
+     "fr": "Ma sœur travaille dans une usine de vêtements.",
+     "words": [
+      "បងស្រីខ្ញុំ",
+      "ធ្វើការនៅ",
+      "រោងចក្រ",
+      "កាត់ដេរ"
+     ],
+     "km": {
+      "fr": "បងស្រីដេរអាវរាប់រយក្នុងមួយថ្ងៃ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Au village",
+      "À l'usine"
+     ],
+     "items": [
+      [
+       "កសិករ",
+       0
+      ],
+      [
+       "ធម្មជាតិ",
+       0
+      ],
+      [
+       "ចម្ការ",
+       0
+      ],
+      [
+       "អណ្ដូង",
+       0
+      ],
+      [
+       "រោងចក្រ",
+       1
+      ],
+      [
+       "គីមី",
+       1
+      ],
+      [
+       "ម៉ាស៊ីន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅភូមិ",
+       "នៅរោងចក្រ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'agriculteur se lève à l'aube. »",
+     "toks": [
+      "រោងចក្រ",
+      "ក្រោក",
+      "ពីព្រលឹម"
+     ],
+     "bad": 0,
+     "fix": "កសិករក្រោកពីព្រលឹម",
+     "km": {
+      "ctx": "គាត់ដាំស្រូវ។ គាត់ចេញទៅស្រែមុនថ្ងៃរះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'usine » en khmer.",
+     "a": [
+      "រោងចក្រ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ កន្លែងធំដែលគេផលិតរបស់ ដោយប្រើម៉ាស៊ីន។ (រោង…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កសិករនេះលក់ផ្លែឈើធម្មជាតិ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le Cambodge importe beaucoup d'essence. »",
+     "opts": [
+      "កម្ពុជានាំចូលសាំងច្រើន",
+      "កម្ពុជាផលិតសាំងច្រើន",
+      "កម្ពុជាឈប់ប្រើសាំង"
+     ],
+     "a": "កម្ពុជានាំចូលសាំងច្រើន",
+     "km": {
+      "q": "នៅកម្ពុជា គេទិញសាំងពីប្រទេសផ្សេង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ស្ករត្នោតនេះធ្វើដោយដៃ នៅកំពង់ស្ពឺ",
+     "q": "Comment ce sucre est-il fabriqué ?",
+     "opts": [
+      "à la main, dans une province",
+      "à la machine, en ville",
+      "à l'étranger, puis importé"
+     ],
+     "a": "à la main, dans une province",
+     "km": {
+      "q": "គេធ្វើស្ករនេះយ៉ាងម៉េច?",
+      "opts": [
+       "មិនប្រើម៉ាស៊ីន នៅខេត្ត",
+       "ប្រើម៉ាស៊ីន នៅទីក្រុង",
+       "នៅក្រៅប្រទេស"
+      ],
+      "a": "មិនប្រើម៉ាស៊ីន នៅខេត្ត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "រោងចក្រនេះ___ស្បែកជើងមួយពាន់គូក្នុងមួយថ្ងៃ",
+     "fr": "Cette usine fabrique mille paires de chaussures par jour.",
+     "opts": [
+      "ផលិត",
+      "បំពុល",
+      "ដូរ"
+     ],
+     "a": "ផលិត"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "ម្ហូបនេះមកពីណា?",
+     "fr": "D'où viennent ces aliments ?",
+     "opts": [
+      "មកពីកសិករជិតនេះ",
+      "មកពីម៉ោងប្រាំមួយ",
+      "មកពីគាត់ឈឺ"
+     ],
+     "a": "មកពីកសិករជិតនេះ"
+    },
+    {
+     "t": "o",
+     "fr": "Je préfère les produits naturels.",
+     "words": [
+      "ខ្ញុំ",
+      "ចូលចិត្ត",
+      "របស់ធម្មជាតិ",
+      "ជាង"
+     ],
+     "km": {
+      "fr": "សាប៊ូគីមីធ្វើឲ្យស្បែកអ្នករមាស់។ អ្នកជ្រើសរើសសាប៊ូផ្លែឈើ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « fabriquer, produire » en khmer.",
+     "a": [
+      "ផលិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើរបស់ចេញមក ដើម្បីលក់។ (ផ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ce savon ne contient rien de chimique. »",
+     "opts": [
+      "សាប៊ូនេះគ្មានជាតិគីមីទេ",
+      "សាប៊ូនេះគ្មានក្លិនទេ",
+      "សាប៊ូនេះគ្មានអ្នកទិញទេ"
+     ],
+     "a": "សាប៊ូនេះគ្មានជាតិគីមីទេ",
+     "km": {
+      "q": "ធ្វើពីប្រេងដូង និងផ្កា ប៉ុណ្ណឹង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ត្រីពីទន្លេសាបឆ្ងាញ់ជាងត្រីនាំចូល",
+     "q": "Quel poisson préfère-t-elle ?",
+     "opts": [
+      "celui du pays",
+      "celui qui vient de loin",
+      "celui qu'on élève en usine"
+     ],
+     "a": "celui du pays",
+     "km": {
+      "q": "គាត់ចូលចិត្តត្រីណា?",
+      "opts": [
+       "ត្រីក្នុងស្រុក",
+       "ត្រីមកពីក្រៅ",
+       "ត្រីពីរោងចក្រ"
+      ],
+      "a": "ត្រីក្នុងស្រុក"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Pour ou contre ?",
+   "giver": {
+    "A": "Oralius, intendant de la Veille de Morgan",
+    "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+   },
+   "story": "Faut-il interdire les moteurs gobelins dans les Steppes ? Le débat fait rage, et chacun a son avis. Apprends à dire si tu es pour ou contre, et à proposer des solutions pour demain.",
+   "km": {
+    "title": "គាំទ្រ ឬប្រឆាំង?",
+    "story": "តើគួរហាមម៉ាស៊ីន goblin នៅ Steppes ទេ? គ្រប់គ្នាមានគំនិតរៀងខ្លួន។ រៀននិយាយថាអ្នកគាំទ្រ ឬប្រឆាំង ហើយរកដំណោះស្រាយសម្រាប់ថ្ងៃស្អែក។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រឆាំង",
+       "être contre, s'opposer à"
+      ],
+      [
+       "គាំទ្រ",
+       "soutenir, être pour"
+      ],
+      [
+       "គំនិត",
+       "l'idée, l'avis"
+      ],
+      [
+       "សន្សំ",
+       "économiser, épargner"
+      ],
+      [
+       "ជំនាន់ក្រោយ",
+       "la génération suivante"
+      ],
+      [
+       "បែងចែក",
+       "trier, répartir"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je suis contre cette idée. »",
+     "opts": [
+      "ខ្ញុំប្រឆាំងគំនិតនេះ",
+      "ខ្ញុំគាំទ្រគំនិតនេះ",
+      "ខ្ញុំបង្កើតគំនិតនេះ"
+     ],
+     "a": "ខ្ញុំប្រឆាំងគំនិតនេះ",
+     "km": {
+      "q": "គេចង់កាត់ដើមឈើទាំងអស់។ អ្នកគ្រវីក្បាល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើម្នាក់ៗប្ដូរបន្តិច លទ្ធផលនឹងធំ",
+     "q": "Quelle idée défend-elle ?",
+     "opts": [
+      "les petits efforts de chacun comptent",
+      "seuls les chefs peuvent agir",
+      "il est déjà trop tard pour agir"
+     ],
+     "a": "les petits efforts de chacun comptent",
+     "km": {
+      "q": "គាត់គិតយ៉ាងម៉េច?",
+      "opts": [
+       "រឿងតូចៗរបស់គ្រប់គ្នាសំខាន់",
+       "មានតែមេធ្វើបាន",
+       "យឺតពេលហើយ"
+      ],
+      "a": "រឿងតូចៗរបស់គ្រប់គ្នាសំខាន់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "បងគាំទ្រការហាមថង់ប្លាស្ទិកទេ?",
+     "fr": "Tu es pour l'interdiction des sacs en plastique ?",
+     "opts": [
+      "គាំទ្រ ដើម្បីជំនាន់ក្រោយ",
+      "គាំទ្រ ព្រោះខ្ញុំលក់ថង់",
+      "ប្រឆាំង ខ្ញុំស្អប់ប្លាស្ទិក"
+     ],
+     "a": "គាំទ្រ ដើម្បីជំនាន់ក្រោយ"
+    },
+    {
+     "t": "g",
+     "q": "យើងត្រូវរកវិធី___បញ្ហាសំរាម",
+     "fr": "Nous devons trouver un moyen de résoudre le problème des déchets.",
+     "opts": [
+      "ដោះស្រាយ",
+      "គាំទ្រ",
+      "ផលិត"
+     ],
+     "a": "ដោះស្រាយ"
+    },
+    {
+     "t": "o",
+     "fr": "Changer une habitude, c'est difficile.",
+     "words": [
+      "ផ្លាស់ប្ដូរ",
+      "ទម្លាប់",
+      "គឺ",
+      "ពិបាក"
+     ],
+     "km": {
+      "fr": "អ្នកដាក់ស្ករក្នុងកាហ្វេដប់ឆ្នាំហើយ។ ថ្ងៃនេះអ្នកសាកឈប់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Pour",
+      "Contre"
+     ],
+     "items": [
+      [
+       "គាំទ្រ",
+       0
+      ],
+      [
+       "យល់ស្រប",
+       0
+      ],
+      [
+       "ចូលចិត្ត",
+       0
+      ],
+      [
+       "ជ្រើសរើស",
+       0
+      ],
+      [
+       "ប្រឆាំង",
+       1
+      ],
+      [
+       "មិនយល់ស្រប",
+       1
+      ],
+      [
+       "បដិសេធ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "យល់ព្រម",
+       "មិនយល់ព្រម"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« N'achète que ce qui est nécessaire. »",
+     "toks": [
+      "ទិញតែ",
+      "របស់",
+      "អនាគត"
+     ],
+     "bad": 2,
+     "fix": "ទិញតែរបស់ចាំបាច់",
+     "km": {
+      "ctx": "អ្នកមានលុយតិច។ បាយ សាប៊ូ… ប៉ុណ្ណឹងគ្រាន់ហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'idée » en khmer.",
+     "a": [
+      "គំនិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលកើតឡើងក្នុងក្បាល ពេលយើងគិត។ (គំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងត្រូវផ្លាស់ប្ដូរទម្លាប់ទិញដូរ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je soutiens les petits commerces. »",
+     "opts": [
+      "ខ្ញុំគាំទ្រហាងតូចៗ",
+      "ខ្ញុំប្រឆាំងហាងតូចៗ",
+      "ខ្ញុំធ្វើការក្នុងហាងធំ"
+     ],
+     "a": "ខ្ញុំគាំទ្រហាងតូចៗ",
+     "km": {
+      "q": "អ្នកមិនទៅផ្សារទំនើបទេ។ អ្នកទិញពីជិតខាងរាល់ថ្ងៃ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំទិញដូរតែម្ដងក្នុងមួយសប្ដាហ៍ ដើម្បីកុំខ្ជះខ្ជាយ",
+     "q": "Quelle est son astuce contre le gaspillage ?",
+     "opts": [
+      "faire les courses une seule fois par semaine",
+      "acheter seulement ce qui est en promotion",
+      "demander à quelqu'un d'y aller"
+     ],
+     "a": "faire les courses une seule fois par semaine",
+     "km": {
+      "q": "គាត់ធ្វើម៉េចកុំឲ្យខ្ជះខ្ជាយ?",
+      "opts": [
+       "ទៅផ្សារម្ដងរាល់ប្រាំពីរថ្ងៃ",
+       "ទិញតែរបស់បញ្ចុះតម្លៃ",
+       "ឲ្យគេទៅជំនួស"
+      ],
+      "a": "ទៅផ្សារម្ដងរាល់ប្រាំពីរថ្ងៃ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "មុនបោះចោល ត្រូវ___សំរាម៖ ក្រដាស ដប និងបាយសល់",
+     "fr": "Avant de jeter, il faut trier : le papier, les bouteilles et les restes.",
+     "opts": [
+      "បែងចែក",
+      "ប្រឆាំង",
+      "ផលិត"
+     ],
+     "a": "បែងចែក"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ហេតុអីបងប្រឆាំងរោងចក្រនេះ?",
+     "fr": "Pourquoi es-tu contre cette usine ?",
+     "opts": [
+      "ព្រោះវាបំពុលទន្លេរបស់យើង",
+      "ព្រោះវាជួយភូមិយើង",
+      "ព្រោះខ្ញុំចូលចិត្តវាណាស់"
+     ],
+     "a": "ព្រោះវាបំពុលទន្លេរបស់យើង"
+    },
+    {
+     "t": "o",
+     "fr": "Ensemble, nous pouvons résoudre ce problème.",
+     "words": [
+      "យើងអាច",
+      "ដោះស្រាយ",
+      "បញ្ហានេះ",
+      "ជាមួយគ្នា"
+     ],
+     "km": {
+      "fr": "ម្នាក់ឯងពិបាក តែគ្រប់គ្នាជួយ…"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « être contre » en khmer.",
+     "a": [
+      "ប្រឆាំង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្ទុយពី «គាំទ្រ»។ (ប្រ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ce n'est pas nécessaire d'en acheter un neuf. »",
+     "opts": [
+      "មិនចាំបាច់ទិញថ្មីទេ",
+      "ត្រូវតែទិញថ្មី",
+      "ខ្ញុំទើបតែទិញថ្មី"
+     ],
+     "a": "មិនចាំបាច់ទិញថ្មីទេ",
+     "km": {
+      "q": "ទូរសព្ទចាស់នៅដើរល្អ។ មិត្តអ្នកចង់ប្ដូរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំគាំទ្រគម្រោងនេះ ប៉ុន្តែតម្លៃធ្វើឲ្យខ្ញុំបារម្ភ",
+     "q": "Quelle est sa position ?",
+     "opts": [
+      "favorable, avec une réserve sur le coût",
+      "opposée, à cause du calendrier",
+      "indifférente, le sujet l'ennuie"
+     ],
+     "a": "favorable, avec une réserve sur le coût",
+     "km": {
+      "q": "គាត់គិតម៉េចពីគម្រោងនេះ?",
+      "opts": [
+       "យល់ព្រម តែខ្លាចថ្លៃ",
+       "មិនយល់ព្រម",
+       "មិនចាប់អារម្មណ៍"
+      ],
+      "a": "យល់ព្រម តែខ្លាចថ្លៃ"
+     }
+    }
+   ]
+  }
+ ]
+}

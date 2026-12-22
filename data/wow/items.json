@@ -3618,5 +3618,1355 @@
    "int": 5,
    "spi": 3
   }
+ },
+ "brd2_angerforge_0": {
+  "name": "Cape de la garnison",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "agi": 13,
+   "sta": 11
+  }
+ },
+ "brd2_angerforge_1": {
+  "name": "Gantelets de Forgehargne",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 11
+  }
+ },
+ "brd2_angerforge_2": {
+  "name": "Ceinture d'officier sombrefer",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 11
+  }
+ },
+ "brd2_magmus_0": {
+  "name": "Spallières de Magmus",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 11
+  }
+ },
+ "brd2_magmus_1": {
+  "name": "Brassards de fonte",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "agi": 13,
+   "sta": 11
+  }
+ },
+ "brd2_magmus_2": {
+  "name": "Chausses ignifugées",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 11
+  }
+ },
+ "brd2_thaurissan_0": {
+  "name": "Couronne de l'Empereur",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 16,
+   "sta": 14
+  }
+ },
+ "brd2_thaurissan_1": {
+  "name": "Sceptre de la Cité impériale",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "int": 16,
+   "spi": 14
+  }
+ },
+ "brd2_thaurissan_2": {
+  "name": "Tunique de la garde de l'Empereur",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 16,
+   "sta": 14
+  }
+ },
+ "elite_a2_04": {
+  "name": "Médaillon des ressemblances",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 11,
+   "str": 10
+  }
+ },
+ "q14_cloak_A": {
+  "name": "Cape de guetteur du Thorium",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "agi": 5,
+   "str": 4
+  }
+ },
+ "q14_cloak_H": {
+  "name": "Cape de cendres",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "agi": 5,
+   "str": 4
+  }
+ },
+ "q14_belt_A": {
+  "name": "Ceinturon de contremaîtresse",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "str": 6,
+   "int": 3
+  }
+ },
+ "q14_belt_H": {
+  "name": "Ceinturon de mineur",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "str": 6,
+   "int": 3
+  }
+ },
+ "q14_wrist_A": {
+  "name": "Brassards de la bonne équipe",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "q14_wrist_H": {
+  "name": "Brassards de la confiance",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 9,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "dme_pusillin_0": {
+  "name": "Sandales de Pusillin",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 12
+  }
+ },
+ "dme_pusillin_1": {
+  "name": "Gants de la course-poursuite",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "agi": 13,
+   "sta": 12
+  }
+ },
+ "dme_pusillin_2": {
+  "name": "Ceinture au trousseau volé",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 12
+  }
+ },
+ "dme_lethtendris_0": {
+  "name": "Fil de la toile",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 12
+  }
+ },
+ "dme_lethtendris_1": {
+  "name": "Bracelets d'ensorceleuse",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 13,
+   "spi": 12
+  }
+ },
+ "dme_lethtendris_2": {
+  "name": "Jambières des ruines",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "str": 13,
+   "sta": 12
+  }
+ },
+ "dme_alzzin_0": {
+  "name": "Mantelet du Modeleur",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 17,
+   "spi": 14
+  }
+ },
+ "dme_alzzin_1": {
+  "name": "Cuirasse d'écorce vive",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 17,
+   "sta": 14
+  }
+ },
+ "dme_alzzin_2": {
+  "name": "Anneau des trois formes",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "agi": 17,
+   "sta": 14
+  }
+ },
+ "elite_a2_05": {
+  "name": "Anneau du destin",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 11,
+   "int": 11
+  }
+ },
+ "q15_chest_A": {
+  "name": "Gilet de pilote de fusée",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "q15_chest_H": {
+  "name": "Gilet d'artificier gobelin",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "q15_legs_A": {
+  "name": "Pantalon à mille poches",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "agi": 6,
+   "int": 3
+  }
+ },
+ "q15_legs_H": {
+  "name": "Pantalon de mécano du désert",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "agi": 6,
+   "int": 3
+  }
+ },
+ "q15_shoulders_A": {
+  "name": "Épaulières de décollage",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "str": 6,
+   "agi": 3
+  }
+ },
+ "q15_shoulders_H": {
+  "name": "Épaulières de turbine",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 10,
+   "str": 6,
+   "agi": 3
+  }
+ },
+ "dmn_kreeg_0": {
+  "name": "Gants de tavernier",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 12
+  }
+ },
+ "dmn_kreeg_1": {
+  "name": "Bottes du marteleur",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 12
+  }
+ },
+ "dmn_kreeg_2": {
+  "name": "Sangle à tonneaux",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 14,
+   "str": 12
+  }
+ },
+ "dmn_kromcrush_0": {
+  "name": "Épaulières de Kromcrush",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 12
+  }
+ },
+ "dmn_kromcrush_1": {
+  "name": "Brassards de brute",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 12
+  }
+ },
+ "dmn_kromcrush_2": {
+  "name": "Collier de crocs d'ogre",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 14,
+   "spi": 12
+  }
+ },
+ "dmn_gordok_0": {
+  "name": "Couronne du roi Gordok",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 17,
+   "sta": 15
+  }
+ },
+ "dmn_gordok_1": {
+  "name": "Broche du banquet royal",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "agi": 17,
+   "sta": 15
+  }
+ },
+ "dmn_gordok_2": {
+  "name": "Cape du nouveau roi",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 17,
+   "spi": 15
+  }
+ },
+ "elite_a2_06": {
+  "name": "Pendentif du cordon-bleu",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 12,
+   "spi": 11
+  }
+ },
+ "q16_head_A": {
+  "name": "Toque de Pennelune",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "q16_head_H": {
+  "name": "Toque du Camp Mojache",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "int": 6,
+   "spi": 3
+  }
+ },
+ "q16_gloves_A": {
+  "name": "Moufles anti-brûlures",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "str": 6,
+   "agi": 3
+  }
+ },
+ "q16_gloves_H": {
+  "name": "Moufles de grillardin",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "str": 6,
+   "agi": 3
+  }
+ },
+ "q16_boots_A": {
+  "name": "Souliers de bal des Sentinelles",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "agi": 6,
+   "int": 3
+  }
+ },
+ "q16_boots_H": {
+  "name": "Sabots de fête",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 11,
+   "agi": 6,
+   "int": 3
+  }
+ },
+ "dmw_tendris_0": {
+  "name": "Jambières d'écorce tordue",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 13
+  }
+ },
+ "dmw_tendris_1": {
+  "name": "Cape de feuilles mortes",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 13
+  }
+ },
+ "dmw_tendris_2": {
+  "name": "Bracelets de sève",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "int": 14,
+   "spi": 13
+  }
+ },
+ "dmw_immolthar_0": {
+  "name": "Œil d'Immol'thar",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "int": 14,
+   "spi": 13
+  }
+ },
+ "dmw_immolthar_1": {
+  "name": "Épaulières de geôlier",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 14,
+   "sta": 13
+  }
+ },
+ "dmw_immolthar_2": {
+  "name": "Bottes de l'ombre-pylône",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 14,
+   "sta": 13
+  }
+ },
+ "dmw_tortheldrin_0": {
+  "name": "Diadème de Tortheldrin",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 18,
+   "spi": 15
+  }
+ },
+ "dmw_tortheldrin_1": {
+  "name": "Lame de Quel'Serrar ternie",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 18,
+   "sta": 15
+  }
+ },
+ "dmw_tortheldrin_2": {
+  "name": "Tunique des Shen'dralar",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "agi": 18,
+   "sta": 15
+  }
+ },
+ "elite_a2_07": {
+  "name": "Anneau de bonne santé",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 16,
+   "spi": 8
+  }
+ },
+ "q17_cloak_A": {
+  "name": "Cape du Cercle d'émeraude",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "agi": 6,
+   "str": 4
+  }
+ },
+ "q17_cloak_H": {
+  "name": "Cape d'apothicaire",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "agi": 6,
+   "str": 4
+  }
+ },
+ "q17_belt_A": {
+  "name": "Ceinture à fioles",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "str": 7,
+   "int": 3
+  }
+ },
+ "q17_belt_H": {
+  "name": "Ceinture à seringues",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "str": 7,
+   "int": 3
+  }
+ },
+ "q17_wrist_A": {
+  "name": "Bandelettes de guérisseur",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "int": 7,
+   "spi": 3
+  }
+ },
+ "q17_wrist_H": {
+  "name": "Bandelettes d'embaumeur",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 12,
+   "int": 7,
+   "spi": 3
+  }
+ },
+ "lbrs_voshgajin_0": {
+  "name": "Coiffe de chasseresse des ombres",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 15,
+   "spi": 13
+  }
+ },
+ "lbrs_voshgajin_1": {
+  "name": "Collier de grenouilles séchées",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "spi": 15,
+   "int": 13
+  }
+ },
+ "lbrs_voshgajin_2": {
+  "name": "Pagne de guerre troll",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 15,
+   "sta": 13
+  }
+ },
+ "lbrs_smolderweb_0": {
+  "name": "Gants de soie d'araignée",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 15,
+   "spi": 13
+  }
+ },
+ "lbrs_smolderweb_1": {
+  "name": "Bottes de la couvée",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 15,
+   "sta": 13
+  }
+ },
+ "lbrs_smolderweb_2": {
+  "name": "Ceinture à œufs",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "sta": 15,
+   "str": 13
+  }
+ },
+ "lbrs_wyrmthalak_0": {
+  "name": "Cuirasse de Wyrmthalak",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 18,
+   "sta": 16
+  }
+ },
+ "lbrs_wyrmthalak_1": {
+  "name": "Sceau du Pic",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "int": 18,
+   "spi": 16
+  }
+ },
+ "lbrs_wyrmthalak_2": {
+  "name": "Fusil de la Horde noire",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 18,
+   "sta": 16
+  }
+ },
+ "elite_a2_08": {
+  "name": "Médaillon du reporter",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 13,
+   "int": 12
+  }
+ },
+ "q18_chest_A": {
+  "name": "Manteau de crieur public",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "int": 7,
+   "spi": 4
+  }
+ },
+ "q18_chest_H": {
+  "name": "Manteau de messagère de guerre",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "int": 7,
+   "spi": 4
+  }
+ },
+ "q18_legs_A": {
+  "name": "Pantalon d'enquêteur",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "agi": 7,
+   "int": 4
+  }
+ },
+ "q18_legs_H": {
+  "name": "Pantalon de traqueur",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "agi": 7,
+   "int": 4
+  }
+ },
+ "q18_shoulders_A": {
+  "name": "Épaulières du vrai et du faux",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "str": 7,
+   "agi": 4
+  }
+ },
+ "q18_shoulders_H": {
+  "name": "Épaulières de la source sûre",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 13,
+   "str": 7,
+   "agi": 4
+  }
+ },
+ "ubrs_rend_0": {
+  "name": "Hachette de Rend",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 15,
+   "sta": 14
+  }
+ },
+ "ubrs_rend_1": {
+  "name": "Collier de crocs de Gyth",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "agi": 15,
+   "sta": 14
+  }
+ },
+ "ubrs_rend_2": {
+  "name": "Cape du chef de guerre",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 15,
+   "str": 14
+  }
+ },
+ "ubrs_labete_0": {
+  "name": "Cuissards en cuir de la Bête",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "str": 15,
+   "sta": 14
+  }
+ },
+ "ubrs_labete_1": {
+  "name": "Gants à griffes",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "agi": 15,
+   "sta": 14
+  }
+ },
+ "ubrs_labete_2": {
+  "name": "Bottes de dompteur",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "int": 15,
+   "spi": 14
+  }
+ },
+ "ubrs_drakkisath_0": {
+  "name": "Plastron du général",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 19,
+   "sta": 17
+  }
+ },
+ "ubrs_drakkisath_1": {
+  "name": "Mantelet de sang-de-dragon",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 19,
+   "spi": 17
+  }
+ },
+ "ubrs_drakkisath_2": {
+  "name": "Emblème de Drakkisath",
+  "slot": "bijou",
+  "q": 3,
+  "stats": {
+   "agi": 19,
+   "sta": 17
+  }
+ },
+ "elite_a2_09": {
+  "name": "Anneau recyclé",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 17,
+   "str": 9
+  }
+ },
+ "q19_head_A": {
+  "name": "Casque d'occasion",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "str": 7,
+   "agi": 4
+  }
+ },
+ "q19_head_H": {
+  "name": "Casque presque neuf",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "str": 7,
+   "agi": 4
+  }
+ },
+ "q19_hands_A": {
+  "name": "Gants de récupération",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "int": 7,
+   "spi": 4
+  }
+ },
+ "q19_hands_H": {
+  "name": "Gants de ferrailleur",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "int": 7,
+   "spi": 4
+  }
+ },
+ "q19_feet_A": {
+  "name": "Bottes ressemelées",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "agi": 7,
+   "str": 4
+  }
+ },
+ "q19_feet_H": {
+  "name": "Bottes rafistolées",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 14,
+   "agi": 7,
+   "str": 4
+  }
+ },
+ "scholo_krastinov_0": {
+  "name": "Gants de chirurgien fou",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "int": 16,
+   "spi": 14
+  }
+ },
+ "scholo_krastinov_1": {
+  "name": "Ceinture à scalpels",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "agi": 16,
+   "sta": 14
+  }
+ },
+ "scholo_krastinov_2": {
+  "name": "Attaches de la table d'opération",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "str": 16,
+   "sta": 14
+  }
+ },
+ "scholo_ras_0": {
+  "name": "Mantelet de givre",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "int": 16,
+   "spi": 14
+  }
+ },
+ "scholo_ras_1": {
+  "name": "Cape du revenant",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "sta": 16,
+   "str": 14
+  }
+ },
+ "scholo_ras_2": {
+  "name": "Bottes de l'étang gelé",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "str": 16,
+   "sta": 14
+  }
+ },
+ "scholo_gandling_0": {
+  "name": "Toque du Sombre Maître",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 20,
+   "spi": 18
+  }
+ },
+ "scholo_gandling_1": {
+  "name": "Bâton de proviseur",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "spi": 20,
+   "int": 18
+  }
+ },
+ "scholo_gandling_2": {
+  "name": "Robe de nécromancien diplômé",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "int": 20,
+   "spi": 18
+  }
+ },
+ "elite_a2_10": {
+  "name": "Amulette du voyageur",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 15,
+   "agi": 13
+  }
+ },
+ "q20_cloak_A": {
+  "name": "Cape de randonneur",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "agi": 7,
+   "str": 5
+  }
+ },
+ "q20_cloak_H": {
+  "name": "Cape de routard",
+  "slot": "dos",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "agi": 7,
+   "str": 5
+  }
+ },
+ "q20_belt_A": {
+  "name": "Ceinture à passeports",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "str": 8,
+   "int": 4
+  }
+ },
+ "q20_belt_H": {
+  "name": "Ceinture à visas",
+  "slot": "taille",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "str": 8,
+   "int": 4
+  }
+ },
+ "q20_wrist_A": {
+  "name": "Bracelets de l'horloge",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "int": 8,
+   "spi": 4
+  }
+ },
+ "q20_wrist_H": {
+  "name": "Bracelets du sablier",
+  "slot": "poignets",
+  "q": 2,
+  "stats": {
+   "sta": 15,
+   "int": 8,
+   "spi": 4
+  }
+ },
+ "strat_willey_0": {
+  "name": "Tromblon de Willey",
+  "slot": "distance",
+  "q": 3,
+  "stats": {
+   "agi": 17,
+   "sta": 15
+  }
+ },
+ "strat_willey_1": {
+  "name": "Gants d'artilleur",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "str": 17,
+   "sta": 15
+  }
+ },
+ "strat_willey_2": {
+  "name": "Ceinturon à boulets",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "str": 17,
+   "sta": 15
+  }
+ },
+ "strat_galford_0": {
+  "name": "Cape d'archiviste",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 17,
+   "spi": 15
+  }
+ },
+ "strat_galford_1": {
+  "name": "Mantelet de parchemin",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "sta": 17,
+   "str": 15
+  }
+ },
+ "strat_galford_2": {
+  "name": "Bracelets de cendres",
+  "slot": "poignets",
+  "q": 3,
+  "stats": {
+   "spi": 17,
+   "int": 15
+  }
+ },
+ "strat_balnazzar_0": {
+  "name": "Heaume du Grand croisé",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "str": 21,
+   "sta": 19
+  }
+ },
+ "strat_balnazzar_1": {
+  "name": "Masque de l'effroi",
+  "slot": "bijou",
+  "q": 3,
+  "stats": {
+   "int": 21,
+   "spi": 19
+  }
+ },
+ "strat_balnazzar_2": {
+  "name": "Cuissards du seigneur de l'effroi",
+  "slot": "jambes",
+  "q": 3,
+  "stats": {
+   "agi": 21,
+   "sta": 19
+  }
+ },
+ "elite_a2_11": {
+  "name": "Anneau de persévérance",
+  "slot": "doigt",
+  "q": 3,
+  "stats": {
+   "sta": 19,
+   "spi": 10
+  }
+ },
+ "q21_chest_A": {
+  "name": "Tunique du volontaire",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "int": 8,
+   "spi": 5
+  }
+ },
+ "q21_chest_H": {
+  "name": "Tunique du bénévole de l'Aube",
+  "slot": "torse",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "int": 8,
+   "spi": 5
+  }
+ },
+ "q21_legs_A": {
+  "name": "Jambières du long parcours",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "agi": 8,
+   "int": 5
+  }
+ },
+ "q21_legs_H": {
+  "name": "Jambières de l'autodidacte",
+  "slot": "jambes",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "agi": 8,
+   "int": 5
+  }
+ },
+ "q21_shoulders_A": {
+  "name": "Épaulières de l'écuyer",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "str": 8,
+   "agi": 5
+  }
+ },
+ "q21_shoulders_H": {
+  "name": "Épaulières de l'apprenti",
+  "slot": "épaules",
+  "q": 2,
+  "stats": {
+   "sta": 16,
+   "str": 8,
+   "agi": 5
+  }
+ },
+ "aq20_kurinnaxx_0": {
+  "name": "Carapace de Kurinnaxx",
+  "slot": "torse",
+  "q": 3,
+  "stats": {
+   "str": 18,
+   "sta": 16
+  }
+ },
+ "aq20_kurinnaxx_1": {
+  "name": "Bottes des sables",
+  "slot": "pieds",
+  "q": 3,
+  "stats": {
+   "agi": 18,
+   "sta": 16
+  }
+ },
+ "aq20_kurinnaxx_2": {
+  "name": "Cape du désert",
+  "slot": "dos",
+  "q": 3,
+  "stats": {
+   "int": 18,
+   "spi": 16
+  }
+ },
+ "aq20_rajaxx_0": {
+  "name": "Mantelet de général qiraji",
+  "slot": "épaules",
+  "q": 3,
+  "stats": {
+   "str": 18,
+   "sta": 16
+  }
+ },
+ "aq20_rajaxx_1": {
+  "name": "Poignes de Rajaxx",
+  "slot": "mains",
+  "q": 3,
+  "stats": {
+   "sta": 18,
+   "str": 16
+  }
+ },
+ "aq20_rajaxx_2": {
+  "name": "Ceinture d'officier",
+  "slot": "taille",
+  "q": 3,
+  "stats": {
+   "agi": 18,
+   "sta": 16
+  }
+ },
+ "aq20_ossirian_0": {
+  "name": "Marteau d'Ossirian",
+  "slot": "arme",
+  "q": 3,
+  "stats": {
+   "str": 22,
+   "sta": 20
+  }
+ },
+ "aq20_ossirian_1": {
+  "name": "Masque de l'Intouché",
+  "slot": "tête",
+  "q": 3,
+  "stats": {
+   "int": 22,
+   "spi": 20
+  }
+ },
+ "aq20_ossirian_2": {
+  "name": "Éclat de cristal du scarabée",
+  "slot": "bijou",
+  "q": 3,
+  "stats": {
+   "agi": 22,
+   "sta": 20
+  }
+ },
+ "elite_a2_12": {
+  "name": "Pendentif de l'oasis",
+  "slot": "cou",
+  "q": 3,
+  "stats": {
+   "sta": 17,
+   "int": 15
+  }
+ },
+ "q22_head_A": {
+  "name": "Capuche du désert",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "str": 8,
+   "agi": 6
+  }
+ },
+ "q22_head_H": {
+  "name": "Coiffe du désert",
+  "slot": "tête",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "str": 8,
+   "agi": 6
+  }
+ },
+ "q22_hands_A": {
+  "name": "Gants de semeur",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "int": 9,
+   "spi": 5
+  }
+ },
+ "q22_hands_H": {
+  "name": "Gants de jardinier",
+  "slot": "mains",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "int": 9,
+   "spi": 5
+  }
+ },
+ "q22_feet_A": {
+  "name": "Sandales du Fort cénarien",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "agi": 9,
+   "str": 5
+  }
+ },
+ "q22_feet_H": {
+  "name": "Bottes du Fort cénarien",
+  "slot": "pieds",
+  "q": 2,
+  "stats": {
+   "sta": 17,
+   "agi": 9,
+   "str": 5
+  }
  }
 }

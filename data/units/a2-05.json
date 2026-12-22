@@ -1,0 +1,1919 @@
+{
+ "id": "a2-05",
+ "code": "A2-05",
+ "title": "En route vers le futur !",
+ "levels": [
+  46,
+  47
+ ],
+ "zone": {
+  "A": "Tanaris, Gadgetzan",
+  "H": "Tanaris, Gadgetzan"
+ },
+ "intro": {
+  "A": "À Gadgetzan, les gobelins vendent l'avenir en petites bouteilles, et les gnomes construisent des fusées. Entre Narain, qui lit dans une boule de cristal, et Pikzi, qui ne croit qu'aux boulons, tu vas apprendre à parler de demain : projets, paris et pannes. Plus à l'ouest, dans les ruines de Hache-Tripes, quelqu'un transforme déjà le futur à sa façon.",
+  "H": "À Gadgetzan, les gobelins vendent l'avenir en petites bouteilles, et les gnomes construisent des fusées. Entre Narain, qui lit dans une boule de cristal, et Pikzi, qui ne croit qu'aux boulons, tu vas apprendre à parler de demain : projets, paris et pannes. Plus à l'ouest, dans les ruines de Hache-Tripes, quelqu'un transforme déjà le futur à sa façon."
+ },
+ "km": {
+  "title": "ទៅអនាគត!",
+  "intro": {
+   "A": "នៅ Gadgetzan ពួក gobelin លក់អនាគត ហើយពួក gnome ធ្វើកាំជ្រួច។ Narain ជាគ្រូទាយ Pikzi ជឿតែលើម៉ាស៊ីន។ អ្នកនឹងរៀននិយាយពីថ្ងៃស្អែក៖ ផែនការ សំណាង និងបញ្ហា។ នៅខាងលិច ក្នុង Hache-Tripes មានម្នាក់កំពុងផ្លាស់ប្ដូរអនាគតតាមចិត្តខ្លួន។",
+   "H": "នៅ Gadgetzan ពួក gobelin លក់អនាគត ហើយពួក gnome ធ្វើកាំជ្រួច។ Narain ជាគ្រូទាយ Pikzi ជឿតែលើម៉ាស៊ីន។ អ្នកនឹងរៀននិយាយពីថ្ងៃស្អែក៖ ផែនការ សំណាង និងបញ្ហា។ នៅខាងលិច ក្នុង Hache-Tripes មានម្នាក់កំពុងផ្លាស់ប្ដូរអនាគតតាមចិត្តខ្លួន។"
+  }
+ },
+ "lexicon": [
+  [
+   "គ្រោង",
+   "prévoir, projeter"
+  ],
+  [
+   "ផែនការ",
+   "le plan, le programme"
+  ],
+  [
+   "គោលដៅ",
+   "le but, l'objectif"
+  ],
+  [
+   "ពេលខាងមុខ",
+   "à l'avenir, bientôt"
+  ],
+  [
+   "ឆ្នាំក្រោយ",
+   "l'année prochaine"
+  ],
+  [
+   "សន្សំលុយ",
+   "économiser"
+  ],
+  [
+   "សម្រេច",
+   "réaliser, atteindre"
+  ],
+  [
+   "ប្រហែលជា",
+   "peut-être, probablement"
+  ],
+  [
+   "ប្រាកដជា",
+   "sûrement"
+  ],
+  [
+   "ប្រាកដ",
+   "sûr, certain"
+  ],
+  [
+   "ទាយ",
+   "deviner, prédire"
+  ],
+  [
+   "គ្រូទាយ",
+   "le devin, le voyant"
+  ],
+  [
+   "សំណាង",
+   "la chance"
+  ],
+  [
+   "ជឿ",
+   "croire"
+  ],
+  [
+   "បច្ចេកវិទ្យា",
+   "la technologie"
+  ],
+  [
+   "មនុស្សយន្ត",
+   "le robot"
+  ],
+  [
+   "អ៊ីនធឺណិត",
+   "internet"
+  ],
+  [
+   "កម្មវិធី",
+   "l'application, le programme"
+  ],
+  [
+   "អេក្រង់",
+   "l'écran"
+  ],
+  [
+   "ពាក្យសម្ងាត់",
+   "le mot de passe"
+  ],
+  [
+   "ទាញយក",
+   "télécharger"
+  ],
+  [
+   "បណ្ដាញសង្គម",
+   "les réseaux sociaux"
+  ],
+  [
+   "ពិភពលោក",
+   "le monde"
+  ],
+  [
+   "ផែនដី",
+   "la Terre"
+  ],
+  [
+   "អវកាស",
+   "l'espace"
+  ],
+  [
+   "ហោះ",
+   "voler (dans les airs)"
+  ],
+  [
+   "ថាមពលព្រះអាទិត្យ",
+   "l'énergie solaire"
+  ],
+  [
+   "រថយន្តអគ្គិសនី",
+   "la voiture électrique"
+  ],
+  [
+   "បង្កើត",
+   "inventer, créer"
+  ],
+  [
+   "គាំង",
+   "planter, bloquer (appareil)"
+  ],
+  [
+   "សាកថ្ម",
+   "recharger (la batterie)"
+  ],
+  [
+   "អស់ថ្ម",
+   "ne plus avoir de batterie"
+  ],
+  [
+   "ភ្ជាប់",
+   "connecter, relier"
+  ],
+  [
+   "ដំណើរការ",
+   "fonctionner, marcher"
+  ],
+  [
+   "ដោះស្រាយ",
+   "résoudre"
+  ],
+  [
+   "ខាត",
+   "perdre (de l'argent, du temps)"
+  ],
+  [
+   "ជោគវាសនា",
+   "le destin"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Cyclok le Fou",
+   "H": "Soriid le Dévoreur"
+  },
+  "story": {
+   "A": "Cyclok, un ogre à moitié mage, prédit la fin du monde à tous les voyageurs du désert, et les assomme pour avoir raison. Montre-lui que l'avenir se prépare, mot après mot.",
+   "H": "Soriid, un silithide géant, dort sous le sable et ne sort que pour dévorer les caravanes. Il change tes plans à chaque pas : garde ton but en tête, et riposte."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "hex",
+    "name": "Sombre présage",
+    "win": "tu ne crois pas à sa prédiction : riposte double",
+    "lose": "il plante un totem, et tes 2 bonnes réponses suivantes frappent le totem au lieu de lui",
+    "km": {
+     "name": "ពាក្យទាយអាក្រក់",
+     "win": "អ្នកមិនជឿពាក្យទាយវា៖ វាយតបពីរដង",
+     "lose": "វាដោត totem មួយ ហើយចម្លើយត្រូវ ២ បន្ទាប់របស់អ្នក វាយ totem ជំនួសវា"
+    }
+   },
+   "H": {
+    "id": "quake",
+    "name": "Plongée sous le sable",
+    "win": "tu devines où il va sortir : riposte double",
+    "lose": "tout tremble, et à la question suivante les réponses changent deux fois de place",
+    "km": {
+     "name": "មុជក្រោមខ្សាច់",
+     "win": "អ្នកទាយត្រូវកន្លែងវាចេញ៖ វាយតបពីរដង",
+     "lose": "ដីញ័រ ហើយនៅសំណួរបន្ទាប់ ចម្លើយប្ដូរកន្លែងពីរដង"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Cyclok ជា ogre មួយដែលទាយថាពិភពលោកជិតចប់ ហើយវាយអ្នកដំណើរ។ បង្ហាញវាថា អនាគតត្រូវការផែនការ។",
+    "H": "Soriid ជាសត្វល្អិតយក្សមួយ ដេកក្រោមខ្សាច់ ហើយស៊ីអ្នកដំណើរ។ ចាំគោលដៅរបស់អ្នកឲ្យបាន ហើយវាយឈ្នះវា។"
+   }
+  }
+ },
+ "dungeon": "dme",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Des plans sur la comète",
+   "giver": {
+    "A": "Pikzi, pilote de fusée",
+    "H": "Pikzi, pilote de fusée"
+   },
+   "story": "À Gadgetzan, Pikzi construit une fusée pour aller plus vite que tout le monde. Elle a un plan, un budget, et beaucoup trop d'enthousiasme. Apprends à parler de tes projets et de ce que tu comptes faire.",
+   "km": {
+    "title": "ផែនការធំ",
+    "story": "នៅ Gadgetzan Pikzi កំពុងធ្វើកាំជ្រួចមួយ ដើម្បីទៅលឿនជាងគេ។ នាងមានផែនការ មានលុយបន្តិច ហើយចង់ធ្វើណាស់។ រៀននិយាយពីផែនការរបស់អ្នក។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គ្រោង",
+       "prévoir, projeter"
+      ],
+      [
+       "ផែនការ",
+       "le plan, le programme"
+      ],
+      [
+       "គោលដៅ",
+       "le but, l'objectif"
+      ],
+      [
+       "ឆ្នាំក្រោយ",
+       "l'année prochaine"
+      ],
+      [
+       "សន្សំលុយ",
+       "économiser"
+      ],
+      [
+       "សម្រេច",
+       "réaliser, atteindre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je prévois d'acheter une maison l'année prochaine. »",
+     "opts": [
+      "ខ្ញុំគ្រោងនឹងទិញផ្ទះនៅឆ្នាំក្រោយ",
+      "ខ្ញុំបានទិញផ្ទះនៅឆ្នាំមុន",
+      "ខ្ញុំមិនចង់ទិញផ្ទះទេ"
+     ],
+     "a": "ខ្ញុំគ្រោងនឹងទិញផ្ទះនៅឆ្នាំក្រោយ",
+     "km": {
+      "q": "អ្នកមានផែនការ៖ ផ្ទះថ្មី។ មិនមែនឆ្នាំនេះទេ គឺឆ្នាំបន្ទាប់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំសន្សំលុយ ដើម្បីទៅលេងជប៉ុន",
+     "q": "Pourquoi met-elle de l'argent de côté ?",
+     "opts": [
+      "pour faire un voyage à l'étranger",
+      "pour acheter une moto neuve",
+      "pour payer ses études"
+     ],
+     "a": "pour faire un voyage à l'étranger",
+     "km": {
+      "q": "ហេតុអីគាត់មិនចាយលុយ?",
+      "opts": [
+       "ចង់ធ្វើដំណើរទៅប្រទេសក្រៅ",
+       "ចង់ទិញម៉ូតូថ្មី",
+       "ចង់បង់ថ្លៃសាលា"
+      ],
+      "a": "ចង់ធ្វើដំណើរទៅប្រទេសក្រៅ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "ពេលខាងមុខ បងគ្រោងធ្វើអី?",
+     "fr": "Qu'est-ce que tu comptes faire, à l'avenir ?",
+     "opts": [
+      "ខ្ញុំគ្រោងនឹងបើកហាងកាហ្វេ",
+      "ខ្ញុំបានធ្វើរួចហើយ",
+      "ខ្ញុំនៅខាងមុខផ្សារ"
+     ],
+     "a": "ខ្ញុំគ្រោងនឹងបើកហាងកាហ្វេ"
+    },
+    {
+     "t": "g",
+     "q": "___របស់ខ្ញុំគឺនិយាយខ្មែរឲ្យច្បាស់",
+     "fr": "Mon objectif, c'est de bien parler khmer.",
+     "opts": [
+      "គោលដៅ",
+      "អេក្រង់",
+      "សំណាង"
+     ],
+     "a": "គោលដៅ"
+    },
+    {
+     "t": "o",
+     "fr": "Nous prévoyons de nous marier au mois d'avril.",
+     "words": [
+      "យើង",
+      "គ្រោងនឹង",
+      "រៀបការ",
+      "នៅខែមេសា"
+     ],
+     "km": {
+      "fr": "អ្នក និងសង្សារអ្នកមានផែនការមួយ សម្រាប់ខែបួន។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Plus tard",
+      "Déjà passé"
+     ],
+     "items": [
+      [
+       "ឆ្នាំក្រោយ",
+       0
+      ],
+      [
+       "ពេលខាងមុខ",
+       0
+      ],
+      [
+       "ស្អែក",
+       0
+      ],
+      [
+       "គ្រោង",
+       0
+      ],
+      [
+       "ម្សិលមិញ",
+       1
+      ],
+      [
+       "ឆ្នាំមុន",
+       1
+      ],
+      [
+       "ខែមុន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មិនទាន់មកដល់",
+       "កន្លងហើយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'année prochaine, je vais étudier en France. »",
+     "toks": [
+      "ឆ្នាំមុន",
+      "ខ្ញុំគ្រោងនឹង",
+      "ទៅរៀន",
+      "នៅបារាំង"
+     ],
+     "bad": 0,
+     "fix": "ឆ្នាំក្រោយខ្ញុំគ្រោងនឹងទៅរៀននៅបារាំង",
+     "km": {
+      "ctx": "ឆ្នាំនេះ ២០២៦។ អ្នកទៅរៀននៅឆ្នាំ ២០២៧។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le plan, le programme » en khmer.",
+     "a": [
+      "ផែនការ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលយើងសរសេរមុនធ្វើ៖ ថ្ងៃនេះធ្វើនេះ ថ្ងៃស្អែកធ្វើនោះ។ (ផែន…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំគ្រោងនឹងសន្សំលុយនៅឆ្នាំក្រោយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il a atteint son but. »",
+     "opts": [
+      "គាត់សម្រេចគោលដៅរបស់គាត់ហើយ",
+      "គាត់ប្ដូរគោលដៅរបស់គាត់ហើយ",
+      "គាត់ភ្លេចគោលដៅរបស់គាត់ហើយ"
+     ],
+     "a": "គាត់សម្រេចគោលដៅរបស់គាត់ហើយ",
+     "km": {
+      "q": "គាត់ចង់ក្លាយជាគ្រូពេទ្យ ហើយថ្ងៃនេះគាត់ជាគ្រូពេទ្យ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ផែនការរបស់ខ្ញុំគឺរៀនចប់សិន រួចបើកក្រុមហ៊ុន",
+     "q": "Dans quel ordre veut-elle faire les choses ?",
+     "opts": [
+      "finir ses études, puis créer une entreprise",
+      "créer une entreprise, puis étudier",
+      "travailler à l'étranger, puis rentrer"
+     ],
+     "a": "finir ses études, puis créer une entreprise",
+     "km": {
+      "q": "គាត់ចង់ធ្វើអីមុន អីក្រោយ?",
+      "opts": [
+       "រៀនមុន រកស៊ីក្រោយ",
+       "រកស៊ីមុន រៀនក្រោយ",
+       "ទៅក្រៅប្រទេសមុន"
+      ],
+      "a": "រៀនមុន រកស៊ីក្រោយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ចង់ទិញឡាន ត្រូវ___រាល់ខែ",
+     "fr": "Pour acheter une voiture, il faut économiser chaque mois.",
+     "opts": [
+      "សន្សំលុយ",
+      "ទាយ",
+      "ហោះ"
+     ],
+     "a": "សន្សំលុយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "បងគ្រោងនឹងរើផ្ទះពេលណា?",
+     "fr": "Tu prévois de déménager quand ?",
+     "opts": [
+      "ប្រហែលខែក្រោយ",
+      "រើពីខែមុនម្ល៉េះ",
+      "ទៅផ្ទះមីងខ្ញុំ"
+     ],
+     "a": "ប្រហែលខែក្រោយ"
+    },
+    {
+     "t": "o",
+     "fr": "Quel est ton objectif pour cette année ?",
+     "words": [
+      "គោលដៅ",
+      "របស់បង",
+      "សម្រាប់ឆ្នាំនេះ",
+      "ជាអ្វី?"
+     ],
+     "km": {
+      "fr": "ថ្ងៃទី ១ ខែមករា។ អ្នកសួរមិត្តថា ឆ្នាំនេះគាត់ចង់សម្រេចអី។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « prévoir, projeter » en khmer.",
+     "a": [
+      "គ្រោង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មានផែនការក្នុងចិត្ត៖ ខ្ញុំ … នឹងទៅកំពត។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« À l'avenir, je voudrais vivre au bord de la mer. »",
+     "opts": [
+      "ពេលខាងមុខ ខ្ញុំចង់រស់នៅមាត់សមុទ្រ",
+      "ពីមុន ខ្ញុំធ្លាប់រស់នៅមាត់សមុទ្រ",
+      "ឥឡូវនេះ ខ្ញុំនៅមាត់សមុទ្រ"
+     ],
+     "a": "ពេលខាងមុខ ខ្ញុំចង់រស់នៅមាត់សមុទ្រ",
+     "km": {
+      "q": "នេះជាសុបិនរបស់អ្នកសម្រាប់ថ្ងៃក្រោយ៖ ផ្ទះក្បែររលក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនទាន់មានផែនការសម្រាប់ចុងសប្ដាហ៍ទេ",
+     "q": "Que fera-t-elle ce week-end ?",
+     "opts": [
+      "elle ne sait pas encore",
+      "elle va travailler",
+      "elle part à la montagne"
+     ],
+     "a": "elle ne sait pas encore",
+     "km": {
+      "q": "ចុងសប្ដាហ៍នេះ គាត់ធ្វើអី?",
+      "opts": [
+       "មិនទាន់ដឹងទេ",
+       "ធ្វើការ",
+       "ទៅភ្នំ"
+      ],
+      "a": "មិនទាន់ដឹងទេ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "La boule de cristal",
+   "giver": {
+    "A": "Narain, devin de Tanaris",
+    "H": "Narain, devin de Tanaris"
+   },
+   "story": "Dans sa petite maison au milieu du désert, Narain lit l'avenir… et se trompe une fois sur deux. Apprends à dire ce qui est sûr, ce qui est probable, et à ne pas tout croire.",
+   "km": {
+    "title": "គ្រូទាយ",
+    "story": "ក្នុងផ្ទះតូចនៅវាលខ្សាច់ Narain ទាយអនាគត… ហើយទាយខុសពាក់កណ្ដាល។ រៀននិយាយថា ប្រាកដ ឬមិនប្រាកដ ហើយកុំជឿទាំងអស់។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "carte",
+     "label": "Prédiction de Narain, à lire au clair de lune",
+     "title": "អនាគតរបស់អ្នក",
+     "lines": [
+      "ខ្ញុំឃើញអនាគតរបស់អ្នក!",
+      "ខែក្រោយ អ្នកប្រាកដជាជួបមិត្តចាស់ម្នាក់។",
+      "ប្រហែលជាអ្នកនឹងប្ដូរការងារ តែកុំសម្រេចចិត្តលឿនពេក។",
+      "រឿងលុយ៖ ឆ្នាំនេះត្រូវសន្សំ ឆ្នាំក្រោយអ្នកនឹងមានសំណាង។",
+      "រឿងស្នេហា៖ មនុស្សម្នាក់គិតដល់អ្នក តែគាត់ខ្មាសអៀន។",
+      "ប្រាំដុល្លារសម្រាប់ទំព័រទីពីរ។"
+     ],
+     "km": {
+      "label": "ពាក្យទាយរបស់ Narain"
+     }
+    },
+    "qs": [
+     {
+      "q": "De quoi le devin est-il certain ?",
+      "opts": [
+       "de retrouvailles avec un vieil ami",
+       "d'un nouveau métier",
+       "d'un mariage cette année"
+      ],
+      "km": {
+       "q": "គ្រូទាយប្រាកដពីរឿងអី?",
+       "opts": [
+        "ជួបមនុស្សដែលស្គាល់យូរហើយ",
+        "ការងារថ្មី",
+        "រៀបការឆ្នាំនេះ"
+       ]
+      }
+     },
+     {
+      "q": "Que conseille-t-il cette année pour l'argent ?",
+      "opts": [
+       "d'en mettre de côté",
+       "d'en prêter à un ami",
+       "d'acheter un terrain"
+      ],
+      "km": {
+       "q": "ឆ្នាំនេះ គាត់ឲ្យធ្វើអីជាមួយលុយ?",
+       "opts": [
+        "កុំចាយច្រើន",
+        "ឲ្យមិត្តខ្ចី",
+        "ទិញដី"
+       ]
+      }
+     },
+     {
+      "q": "Que faut-il faire pour connaître la suite ?",
+      "opts": [
+       "payer",
+       "revenir le lendemain",
+       "poser une question"
+      ],
+      "km": {
+       "q": "ចង់ដឹងបន្ត ត្រូវធ្វើម៉េច?",
+       "opts": [
+        "ឲ្យលុយគាត់",
+        "មកវិញស្អែក",
+        "សួរសំណួរ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រហែលជា",
+       "peut-être, probablement"
+      ],
+      [
+       "ប្រាកដជា",
+       "sûrement"
+      ],
+      [
+       "ប្រាកដ",
+       "sûr, certain"
+      ],
+      [
+       "ទាយ",
+       "deviner, prédire"
+      ],
+      [
+       "គ្រូទាយ",
+       "le devin, le voyant"
+      ],
+      [
+       "សំណាង",
+       "la chance"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il va sûrement pleuvoir. »",
+     "opts": [
+      "ប្រាកដជាភ្លៀងហើយ",
+      "ប្រហែលជាមិនភ្លៀងទេ",
+      "ភ្លៀងឈប់ហើយ"
+     ],
+     "a": "ប្រាកដជាភ្លៀងហើយ",
+     "km": {
+      "q": "មេឃខ្មៅ ផ្គរលាន់ ខ្យល់ខ្លាំង។ អ្នកប្រាកដ។ និយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនប្រាកដទេ ប្រហែលជាគាត់មកយឺត",
+     "q": "Que sait-on de son arrivée ?",
+     "opts": [
+      "il aura peut-être du retard",
+      "il ne viendra pas du tout",
+      "il est déjà arrivé"
+     ],
+     "a": "il aura peut-être du retard",
+     "km": {
+      "q": "គាត់មកពេលណា?",
+      "opts": [
+       "មិនដឹងច្បាស់ អាចយឺត",
+       "មិនមកទេ",
+       "មកដល់ហើយ"
+      ],
+      "a": "មិនដឹងច្បាស់ អាចយឺត"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "ឲ្យខ្ញុំទាយអនាគតបងទេ?",
+     "fr": "Je te prédis l'avenir ?",
+     "opts": [
+      "ទេ ខ្ញុំមិនជឿគ្រូទាយទេ",
+      "ទេ ខ្ញុំគ្មានអេក្រង់ទេ",
+      "ចាំ ខ្ញុំកំពុងសាកថ្ម"
+     ],
+     "a": "ទេ ខ្ញុំមិនជឿគ្រូទាយទេ"
+    },
+    {
+     "t": "g",
+     "q": "ថ្ងៃនេះខ្ញុំរើសបានលុយ ខ្ញុំ___ណាស់",
+     "fr": "Aujourd'hui, j'ai trouvé de l'argent, j'ai vraiment de la chance.",
+     "opts": [
+      "សំណាង",
+      "ប្រាកដ",
+      "គាំង"
+     ],
+     "a": "សំណាង"
+    },
+    {
+     "t": "o",
+     "fr": "Il est peut-être malade.",
+     "words": [
+      "គាត់",
+      "ប្រហែលជា",
+      "ឈឺ",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "គាត់មិនមកធ្វើការ ហើយមិនឆ្លើយទូរសព្ទ។ អ្នកមិនប្រាកដទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "J'en suis sûr",
+      "Je n'en suis pas sûr"
+     ],
+     "items": [
+      [
+       "ប្រាកដជា",
+       0
+      ],
+      [
+       "ប្រាកដ",
+       0
+      ],
+      [
+       "ពិតប្រាកដ",
+       0
+      ],
+      [
+       "ប្រហែលជា",
+       1
+      ],
+      [
+       "ទាយ",
+       1
+      ],
+      [
+       "គិតថា",
+       1
+      ],
+      [
+       "មិនដឹង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ដឹងច្បាស់",
+       "មិនដឹងច្បាស់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il viendra peut-être demain. »",
+     "toks": [
+      "ស្អែក",
+      "គាត់",
+      "ប្រាកដជា",
+      "មក"
+     ],
+     "bad": 2,
+     "fix": "ស្អែកគាត់ប្រហែលជាមក",
+     "km": {
+      "ctx": "គាត់និយាយថា «ខ្ញុំមើលសិន»។ អ្នកមិនប្រាកដទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « deviner, prédire » en khmer.",
+     "a": [
+      "ទាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយពីអ្វីដែលមិនទាន់កើតឡើង៖ គ្រូ…"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ប្រហែលជាខ្ញុំមានសំណាងថ្ងៃនេះ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Es-tu sûr de toi ?",
+     "opts": [
+      "បងប្រាកដទេ?",
+      "បងសំណាងទេ?",
+      "បងជឿខ្ញុំទេ?"
+     ],
+     "a": "បងប្រាកដទេ?",
+     "km": {
+      "q": "មិត្តអ្នកនិយាយថា ផ្លូវនៅខាងឆ្វេង។ អ្នកមិនទុកចិត្ត។ អ្នកសួរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រូទាយថា ខ្ញុំនឹងមានកូនប្រាំ ខ្ញុំសើច",
+     "q": "Comment prend-elle la prédiction ?",
+     "opts": [
+      "elle n'y croit pas vraiment",
+      "elle a très peur",
+      "elle en est très fière"
+     ],
+     "a": "elle n'y croit pas vraiment",
+     "km": {
+      "q": "គាត់គិតយ៉ាងម៉េចពីពាក្យទាយនោះ?",
+      "opts": [
+       "មិនសូវជឿទេ",
+       "ខ្លាចណាស់",
+       "មោទនភាពណាស់"
+      ],
+      "a": "មិនសូវជឿទេ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ភ្លើងនៅភ្លឺ ___មានមនុស្សនៅផ្ទះ",
+     "fr": "La lumière est allumée, il y a sûrement quelqu'un à la maison.",
+     "opts": [
+      "ប្រាកដជា",
+      "គ្រូទាយ",
+      "គោលដៅ"
+     ],
+     "a": "ប្រាកដជា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "កាំជ្រួចខ្ញុំនឹងហោះបានទេ?",
+     "fr": "Ma fusée, elle va voler ?",
+     "opts": [
+      "ប្រហែលជាបាន តែខ្ញុំមិនប្រាកដទេ",
+      "បាន ខ្ញុំឡើងផ្ទះថ្មីហើយ",
+      "ខ្ញុំទាយថាវាពណ៌ក្រហម"
+     ],
+     "a": "ប្រហែលជាបាន តែខ្ញុំមិនប្រាកដទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Je crois que nous aurons de la chance.",
+     "words": [
+      "ខ្ញុំជឿថា",
+      "យើង",
+      "នឹងមាន",
+      "សំណាង"
+     ],
+     "km": {
+      "fr": "ថ្ងៃប្រកួតជិតមកដល់។ អ្នកមានចិត្តល្អ ហើយសង្ឃឹម។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la chance » en khmer.",
+     "a": [
+      "សំណាង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលអ្វីៗល្អកើតឡើងដោយមិននឹកស្មាន៖ អ្នកមាន…"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Personne ne connaît l'avenir. »",
+     "opts": [
+      "គ្មានអ្នកណាដឹងអនាគតទេ",
+      "គ្រប់គ្នាដឹងអនាគត",
+      "គ្រូទាយដឹងអនាគត"
+     ],
+     "a": "គ្មានអ្នកណាដឹងអនាគតទេ",
+     "km": {
+      "q": "អ្នកមិនជឿគ្រូទាយទេ។ អ្នកនិយាយការពិតមួយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ប្រហែលជាប្រាំពីរម៉ោងទៀតទើបដល់",
+     "q": "Quand arriveront-ils ?",
+     "opts": [
+      "dans un long moment, sans doute sept heures",
+      "dans sept minutes",
+      "ils viennent d'arriver"
+     ],
+     "a": "dans un long moment, sans doute sept heures",
+     "km": {
+      "q": "ពួកគេដល់ពេលណា?",
+      "opts": [
+       "យូរទៀត មួយថ្ងៃជិតអស់",
+       "បន្តិចទៀត",
+       "ទើបតែដល់"
+      ],
+      "a": "យូរទៀត មួយថ្ងៃជិតអស់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Connectés",
+   "giver": {
+    "A": "Pikzi, pilote de fusée",
+    "H": "Pikzi, pilote de fusée"
+   },
+   "story": "Pikzi a tout informatisé : sa fusée, son grille-pain et son robot cuisinier. Seulement, elle a oublié son mot de passe. Apprends à parler d'internet, des écrans et des applications.",
+   "km": {
+    "title": "ភ្ជាប់អ៊ីនធឺណិត",
+    "story": "Pikzi ប្រើបច្ចេកវិទ្យាគ្រប់កន្លែង៖ កាំជ្រួច ចង្ក្រាន និងមនុស្សយន្តធ្វើម្ហូប។ ប៉ុន្តែនាងភ្លេចពាក្យសម្ងាត់! រៀននិយាយពីអ៊ីនធឺណិត អេក្រង់ និងកម្មវិធី។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "បច្ចេកវិទ្យា",
+       "la technologie"
+      ],
+      [
+       "មនុស្សយន្ត",
+       "le robot"
+      ],
+      [
+       "អ៊ីនធឺណិត",
+       "internet"
+      ],
+      [
+       "អេក្រង់",
+       "l'écran"
+      ],
+      [
+       "ពាក្យសម្ងាត់",
+       "le mot de passe"
+      ],
+      [
+       "ទាញយក",
+       "télécharger"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai oublié mon mot de passe. »",
+     "opts": [
+      "ខ្ញុំភ្លេចពាក្យសម្ងាត់ហើយ",
+      "ខ្ញុំប្ដូរពាក្យសម្ងាត់ហើយ",
+      "ខ្ញុំសរសេរពាក្យសម្ងាត់ហើយ"
+     ],
+     "a": "ខ្ញុំភ្លេចពាក្យសម្ងាត់ហើយ",
+     "km": {
+      "q": "អ្នកបើកកុំព្យូទ័រមិនបាន ព្រោះអ្នកលែងចាំពាក្យនោះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទាញយកកម្មវិធីនេះទៅ វាឥតគិតថ្លៃ",
+     "q": "Pourquoi installer cette application ?",
+     "opts": [
+      "elle ne coûte rien",
+      "elle est très rapide",
+      "elle marche sans écran"
+     ],
+     "a": "elle ne coûte rien",
+     "km": {
+      "q": "ហេតុអីគួរយកកម្មវិធីនេះ?",
+      "opts": [
+       "មិនបាច់បង់លុយ",
+       "វាលឿនណាស់",
+       "វាមិនត្រូវការអេក្រង់"
+      ],
+      "a": "មិនបាច់បង់លុយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "បងប្រើបណ្ដាញសង្គមទេ?",
+     "fr": "Tu utilises les réseaux sociaux ?",
+     "opts": [
+      "ប្រើ តែមិនសូវញឹកញាប់ទេ",
+      "ប្រើ ខ្ញុំជិះវាទៅធ្វើការ",
+      "អត់ទេ សមុទ្រនៅឆ្ងាយ"
+     ],
+     "a": "ប្រើ តែមិនសូវញឹកញាប់ទេ"
+    },
+    {
+     "t": "g",
+     "q": "នៅទីនេះគ្មាន___ទេ ខ្ញុំផ្ញើអ៊ីមែលមិនបាន",
+     "fr": "Ici, il n'y a pas internet, je ne peux pas envoyer d'e-mail.",
+     "opts": [
+      "អ៊ីនធឺណិត",
+      "មនុស្សយន្ត",
+      "សំណាង"
+     ],
+     "a": "អ៊ីនធឺណិត"
+    },
+    {
+     "t": "o",
+     "fr": "Le robot nettoie la maison à ma place.",
+     "words": [
+      "មនុស្សយន្ត",
+      "សម្អាតផ្ទះ",
+      "ជំនួស",
+      "ខ្ញុំ"
+     ],
+     "km": {
+      "fr": "អ្នកអង្គុយអានសៀវភៅ។ ម៉ាស៊ីនមួយធ្វើការងារផ្ទះ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un appareil",
+      "Dans l'appareil"
+     ],
+     "items": [
+      [
+       "កុំព្យូទ័រ",
+       0
+      ],
+      [
+       "ទូរស័ព្ទ",
+       0
+      ],
+      [
+       "មនុស្សយន្ត",
+       0
+      ],
+      [
+       "អេក្រង់",
+       0
+      ],
+      [
+       "កម្មវិធី",
+       1
+      ],
+      [
+       "ពាក្យសម្ងាត់",
+       1
+      ],
+      [
+       "អ៊ីមែល",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ម៉ាស៊ីន",
+       "នៅក្នុងម៉ាស៊ីន"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'écran de mon téléphone est cassé. »",
+     "toks": [
+      "ពាក្យសម្ងាត់",
+      "ទូរស័ព្ទខ្ញុំ",
+      "ខូចហើយ"
+     ],
+     "bad": 0,
+     "fix": "អេក្រង់ទូរស័ព្ទខ្ញុំខូចហើយ",
+     "km": {
+      "ctx": "ទូរសព្ទធ្លាក់លើដី ហើយកញ្ចក់របស់វាបែក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le robot » en khmer.",
+     "a": [
+      "មនុស្សយន្ត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម៉ាស៊ីនដែលដើរ ហើយធ្វើការដូចមនុស្ស។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ទាញយកកម្មវិធីនេះពីអ៊ីនធឺណិត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Les enfants passent trop de temps devant les écrans. »",
+     "opts": [
+      "ក្មេងៗនៅមុខអេក្រង់យូរពេក",
+      "ក្មេងៗនៅក្រៅផ្ទះយូរពេក",
+      "ក្មេងៗមិនចូលចិត្តអេក្រង់ទេ"
+     ],
+     "a": "ក្មេងៗនៅមុខអេក្រង់យូរពេក",
+     "km": {
+      "q": "កូនអ្នកមើលទូរសព្ទពីព្រឹកដល់យប់។ អ្នកបារម្ភ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំប្រាប់ពាក្យសម្ងាត់ទៅអ្នកណាឲ្យសោះ",
+     "q": "Quel conseil donne-t-on ?",
+     "opts": [
+      "de garder son code secret pour soi",
+      "de changer d'ordinateur",
+      "d'éteindre son téléphone la nuit"
+     ],
+     "a": "de garder son code secret pour soi",
+     "km": {
+      "q": "គេប្រាប់ឲ្យធ្វើអី?",
+      "opts": [
+       "លាក់លេខសម្ងាត់ទុកម្នាក់ឯង",
+       "ប្ដូរកុំព្យូទ័រ",
+       "បិទទូរសព្ទពេលយប់"
+      ],
+      "a": "លាក់លេខសម្ងាត់ទុកម្នាក់ឯង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំមើលរូបថតមិត្តៗនៅលើ___",
+     "fr": "Je regarde les photos de mes amis sur les réseaux sociaux.",
+     "opts": [
+      "បណ្ដាញសង្គម",
+      "ពាក្យសម្ងាត់",
+      "ផែនការ"
+     ],
+     "a": "បណ្ដាញសង្គម"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "កម្មវិធីនេះធ្វើអីបាន?",
+     "fr": "Elle fait quoi, cette application ?",
+     "opts": [
+      "វាបកប្រែខ្មែរទៅបារាំង",
+      "វានៅលើតុ ក្បែរបង្អួច",
+      "វាមានអាយុពីរឆ្នាំ"
+     ],
+     "a": "វាបកប្រែខ្មែរទៅបារាំង"
+    },
+    {
+     "t": "o",
+     "fr": "La technologie change très vite.",
+     "words": [
+      "បច្ចេកវិទ្យា",
+      "ផ្លាស់ប្ដូរ",
+      "លឿន",
+      "ណាស់"
+     ],
+     "km": {
+      "fr": "ឆ្នាំនេះទូរសព្ទថ្មី ឆ្នាំក្រោយថ្មីទៀត។ និយាយពីរឿងនេះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'écran » en khmer.",
+     "a": [
+      "អេក្រង់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្នែកនៃទូរសព្ទដែលយើងមើល។ (អេ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ce robot parle trois langues. »",
+     "opts": [
+      "មនុស្សយន្តនេះចេះបីភាសា",
+      "មនុស្សយន្តនេះថ្លៃបីពាន់",
+      "មនុស្សយន្តនេះមានដៃបី"
+     ],
+     "a": "មនុស្សយន្តនេះចេះបីភាសា",
+     "km": {
+      "q": "ម៉ាស៊ីននេះនិយាយខ្មែរ បារាំង និងអង់គ្លេសបាន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "តាខ្ញុំរៀនប្រើអ៊ីនធឺណិត ដើម្បីនិយាយជាមួយចៅៗ",
+     "q": "Pourquoi le grand-père apprend-il internet ?",
+     "opts": [
+      "pour garder le contact avec ses petits-enfants",
+      "pour vendre ses légumes",
+      "pour trouver du travail"
+     ],
+     "a": "pour garder le contact avec ses petits-enfants",
+     "km": {
+      "q": "ហេតុអីតាចង់ចេះអ៊ីនធឺណិត?",
+      "opts": [
+       "ចង់ជជែកជាមួយកូនៗរបស់កូនគាត់",
+       "ចង់លក់បន្លែ",
+       "ចង់រកការងារ"
+      ],
+      "a": "ចង់ជជែកជាមួយកូនៗរបស់កូនគាត់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Le monde de demain",
+   "giver": {
+    "A": "Narain, devin de Tanaris",
+    "H": "Narain, devin de Tanaris"
+   },
+   "story": "Voitures sans essence, voyages dans l'espace, villes qui volent… Narain imagine Azeroth dans cent ans, et la moitié de ses idées fait rire les gobelins. Apprends à imaginer le monde de demain et à dire ce qui va changer.",
+   "km": {
+    "title": "ពិភពលោកថ្ងៃស្អែក",
+    "story": "ឡានគ្មានសាំង ដំណើរទៅអវកាស ទីក្រុងហោះបាន… Narain គិតដល់ Azeroth មួយរយឆ្នាំទៀត ហើយពួក gobelin សើច។ រៀននិយាយពីពិភពលោកថ្ងៃស្អែក។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពិភពលោក",
+       "le monde"
+      ],
+      [
+       "ផែនដី",
+       "la Terre"
+      ],
+      [
+       "អវកាស",
+       "l'espace"
+      ],
+      [
+       "ហោះ",
+       "voler (dans les airs)"
+      ],
+      [
+       "ថាមពលព្រះអាទិត្យ",
+       "l'énergie solaire"
+      ],
+      [
+       "បង្កើត",
+       "inventer, créer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Un jour, on vivra dans l'espace. »",
+     "opts": [
+      "ថ្ងៃណាមួយ យើងនឹងរស់នៅក្នុងអវកាស",
+      "ថ្ងៃណាមួយ យើងធ្លាប់រស់នៅក្នុងអវកាស",
+      "ថ្ងៃនេះ យើងរស់នៅលើផែនដី"
+     ],
+     "a": "ថ្ងៃណាមួយ យើងនឹងរស់នៅក្នុងអវកាស",
+     "km": {
+      "q": "មិនមែនឥឡូវទេ តែពេលខាងមុខ ផ្ទះយើងនៅឆ្ងាយពីផែនដី។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "រថយន្តអគ្គិសនីថ្លៃ តែមិនត្រូវការសាំងទេ",
+     "q": "Quel est l'avantage de cette voiture ?",
+     "opts": [
+      "elle roule sans essence",
+      "elle est bon marché",
+      "elle peut voler"
+     ],
+     "a": "elle roule sans essence",
+     "km": {
+      "q": "រថយន្តនេះល្អត្រង់ណា?",
+      "opts": [
+       "មិនបាច់ចាក់សាំង",
+       "វាថោក",
+       "វាហោះបាន"
+      ],
+      "a": "មិនបាច់ចាក់សាំង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "មួយរយឆ្នាំទៀត មនុស្សនឹងធ្វើដំណើរយ៉ាងម៉េច?",
+     "fr": "Dans cent ans, les gens voyageront comment ?",
+     "opts": [
+      "ប្រហែលជាជិះឡានហោះបាន",
+      "កាលពីមុន គេជិះសេះ",
+      "ខ្ញុំទៅកំពតដោយឡានក្រុង"
+     ],
+     "a": "ប្រហែលជាជិះឡានហោះបាន"
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះនេះប្រើ___ មិនបាច់បង់ថ្លៃភ្លើងទេ",
+     "fr": "Cette maison utilise l'énergie solaire, pas besoin de payer l'électricité.",
+     "opts": [
+      "ថាមពលព្រះអាទិត្យ",
+      "រថយន្តអគ្គិសនី",
+      "បណ្ដាញសង្គម"
+     ],
+     "a": "ថាមពលព្រះអាទិត្យ"
+    },
+    {
+     "t": "o",
+     "fr": "Qui a inventé cette machine ?",
+     "words": [
+      "អ្នកណា",
+      "បង្កើត",
+      "ម៉ាស៊ីន",
+      "នេះ?"
+     ],
+     "km": {
+      "fr": "ម៉ាស៊ីននេះល្អណាស់! អ្នកចង់ដឹងឈ្មោះអ្នកដែលធ្វើវាដំបូង។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça vole",
+      "Ça roule"
+     ],
+     "items": [
+      [
+       "យន្តហោះ",
+       0
+      ],
+      [
+       "សត្វស្លាប",
+       0
+      ],
+      [
+       "ខ្លែង",
+       0
+      ],
+      [
+       "រថយន្តអគ្គិសនី",
+       1
+      ],
+      [
+       "ម៉ូតូ",
+       1
+      ],
+      [
+       "កង់",
+       1
+      ],
+      [
+       "ឡានក្រុង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ហោះលើមេឃ",
+       "នៅលើផ្លូវ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La Terre tourne autour du soleil. »",
+     "toks": [
+      "អវកាស",
+      "វិល",
+      "ជុំវិញព្រះអាទិត្យ"
+     ],
+     "bad": 0,
+     "fix": "ផែនដីវិលជុំវិញព្រះអាទិត្យ",
+     "km": {
+      "ctx": "យើងរស់នៅលើវា ហើយមួយឆ្នាំវាវិលមួយជុំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le monde » en khmer.",
+     "a": [
+      "ពិភពលោក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រទេសទាំងអស់ មនុស្សទាំងអស់ បូកចូលគ្នា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងនឹងប្រើថាមពលព្រះអាទិត្យ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« L'année prochaine, j'achèterai une voiture électrique. »",
+     "opts": [
+      "ឆ្នាំក្រោយ ខ្ញុំនឹងទិញរថយន្តអគ្គិសនី",
+      "ឆ្នាំមុន ខ្ញុំបានទិញរថយន្តអគ្គិសនី",
+      "ឆ្នាំក្រោយ ខ្ញុំនឹងលក់រថយន្តអគ្គិសនី"
+     ],
+     "a": "ឆ្នាំក្រោយ ខ្ញុំនឹងទិញរថយន្តអគ្គិសនី",
+     "km": {
+      "q": "អ្នកគ្រោងប្ដូរឡានសាំងទៅឡានដែលសាកភ្លើង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ចង់ក្លាយជាអ្នកធ្វើដំណើរក្នុងអវកាស",
+     "q": "Quel est le rêve de cette personne ?",
+     "opts": [
+      "voyager parmi les étoiles",
+      "devenir pilote de bateau",
+      "ouvrir une agence de voyages"
+     ],
+     "a": "voyager parmi les étoiles",
+     "km": {
+      "q": "សុបិនរបស់គាត់ជាអ្វី?",
+      "opts": [
+       "ទៅជិតផ្កាយ",
+       "បើកទូក",
+       "បើកហាងលក់សំបុត្រ"
+      ],
+      "a": "ទៅជិតផ្កាយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សត្វស្លាប___បាន តែមាន់ហោះមិនឆ្ងាយទេ",
+     "fr": "Les oiseaux peuvent voler, mais les poules ne vont pas loin.",
+     "opts": [
+      "ហោះ",
+      "ទាយ",
+      "ភ្ជាប់"
+     ],
+     "a": "ហោះ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "បងគិតថាមនុស្សយន្តនឹងយកការងារយើងទេ?",
+     "fr": "Tu crois que les robots vont prendre notre travail ?",
+     "opts": [
+      "ប្រហែលជាខ្លះ តែមិនទាំងអស់ទេ",
+      "បាទ មនុស្សយន្តនេះពណ៌ស",
+      "ខ្ញុំធ្វើការពីម៉ោងប្រាំបី"
+     ],
+     "a": "ប្រហែលជាខ្លះ តែមិនទាំងអស់ទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Le monde va beaucoup changer.",
+     "words": [
+      "ពិភពលោក",
+      "នឹង",
+      "ផ្លាស់ប្ដូរ",
+      "ច្រើន"
+     ],
+     "km": {
+      "fr": "សាមសិបឆ្នាំទៀត អ្វីៗមិនដូចថ្ងៃនេះទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « inventer, créer » en khmer.",
+     "a": [
+      "បង្កើត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើអ្វីមួយថ្មី ដែលមិនធ្លាប់មានពីមុន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Nous devons protéger la Terre. »",
+     "opts": [
+      "យើងត្រូវការពារផែនដី",
+      "យើងត្រូវចាកចេញពីផែនដី",
+      "យើងត្រូវបង្កើតផែនដី"
+     ],
+     "a": "យើងត្រូវការពារផែនដី",
+     "km": {
+      "q": "ផែនដីមានតែមួយ។ យើងមិនត្រូវធ្វើឲ្យវាខូចទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅពេលខាងមុខ ប្រហែលជាសាលារៀននៅក្នុងទូរស័ព្ទ",
+     "q": "Qu'imagine-t-elle pour l'avenir ?",
+     "opts": [
+      "des cours suivis sur son téléphone",
+      "des écoles sans professeurs ni élèves",
+      "des téléphones interdits en classe"
+     ],
+     "a": "des cours suivis sur son téléphone",
+     "km": {
+      "q": "គាត់គិតថាពេលខាងមុខយ៉ាងម៉េច?",
+      "opts": [
+       "រៀនតាមអេក្រង់តូច",
+       "សាលាគ្មានមនុស្ស",
+       "ហាមប្រើទូរសព្ទ"
+      ],
+      "a": "រៀនតាមអេក្រង់តូច"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Houston, on a un problème",
+   "giver": {
+    "A": "Pikzi, pilote de fusée",
+    "H": "Pikzi, pilote de fusée"
+   },
+   "story": "Dix secondes avant le départ, l'écran de la fusée se fige. Batterie vide ? Câble débranché ? Il faut trouver la panne, et vite ! Apprends à expliquer un problème technique et à proposer une solution.",
+   "km": {
+    "title": "មានបញ្ហាហើយ!",
+    "story": "ដប់វិនាទីមុនចេញដំណើរ អេក្រង់កាំជ្រួចគាំង។ អស់ថ្ម ឬភ្លេចភ្ជាប់? ត្រូវដោះស្រាយឲ្យលឿន! រៀនប្រាប់ពីបញ្ហា ហើយរកដំណោះស្រាយ។"
+   },
+   "co": {
+    "title": "Compte à rebours à Gadgetzan",
+    "km": {
+     "title": "មុនកាំជ្រួចហោះ"
+    },
+    "lines": [
+     {
+      "who": "Pikzi",
+      "v": "f",
+      "km": "Narain! មកមើល អេក្រង់គាំងហើយ!"
+     },
+     {
+      "who": "Narain",
+      "v": "m",
+      "km": "អស់ថ្មឬ? អូនបានសាកថ្មយប់មិញទេ?"
+     },
+     {
+      "who": "Pikzi",
+      "v": "f",
+      "km": "សាករួចហើយ។ ប្រហែលជាមកពីកម្មវិធីថ្មី។"
+     },
+     {
+      "who": "Narain",
+      "v": "m",
+      "km": "បិទវា រួចបើកម្ដងទៀតទៅ។"
+     },
+     {
+      "who": "Pikzi",
+      "v": "f",
+      "km": "វាសុំពាក្យសម្ងាត់… ខ្ញុំភ្លេចបាត់ហើយ!"
+     },
+     {
+      "who": "Narain",
+      "v": "m",
+      "km": "ខ្ញុំទាយថា ពាក្យសម្ងាត់គឺ «លុយ»។"
+     },
+     {
+      "who": "Pikzi",
+      "v": "f",
+      "km": "ត្រូវហើយ! បងពូកែណាស់! យើងហោះឥឡូវ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "D'où vient peut-être la panne ?",
+      "opts": [
+       "du nouveau logiciel",
+       "de la batterie",
+       "d'un câble coupé"
+      ],
+      "km": {
+       "q": "បញ្ហាប្រហែលមកពីអ្វី?",
+       "opts": [
+        "កម្មវិធីដែលទើបតែដាក់",
+        "ថ្ម",
+        "ខ្សែដាច់"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui bloque Pikzi après avoir relancé la machine ?",
+      "opts": [
+       "elle ne se rappelle plus son code",
+       "elle n'a plus d'argent",
+       "l'écran est cassé"
+      ],
+      "km": {
+       "q": "ក្រោយបើកម្ដងទៀត Pikzi មានបញ្ហាអី?",
+       "opts": [
+        "លែងចាំពាក្យសម្ងាត់",
+        "អស់លុយ",
+        "អេក្រង់បែក"
+       ]
+      }
+     },
+     {
+      "q": "Comment l'histoire se termine-t-elle ?",
+      "opts": [
+       "le devin trouve la réponse et la fusée part",
+       "le départ est remis au lendemain",
+       "la fusée explose"
+      ],
+      "km": {
+       "q": "ចុងក្រោយយ៉ាងម៉េច?",
+       "opts": [
+        "គ្រូទាយទាយត្រូវ ហើយកាំជ្រួចចេញ",
+        "ចាំថ្ងៃស្អែក",
+        "កាំជ្រួចផ្ទុះ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គាំង",
+       "planter, bloquer"
+      ],
+      [
+       "សាកថ្ម",
+       "recharger (la batterie)"
+      ],
+      [
+       "អស់ថ្ម",
+       "ne plus avoir de batterie"
+      ],
+      [
+       "ភ្ជាប់",
+       "connecter, relier"
+      ],
+      [
+       "ដំណើរការ",
+       "fonctionner, marcher"
+      ],
+      [
+       "ដោះស្រាយ",
+       "résoudre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Mon ordinateur a planté. »",
+     "opts": [
+      "កុំព្យូទ័រខ្ញុំគាំងហើយ",
+      "កុំព្យូទ័រខ្ញុំថ្មីណាស់",
+      "កុំព្យូទ័រខ្ញុំលឿនណាស់"
+     ],
+     "a": "កុំព្យូទ័រខ្ញុំគាំងហើយ",
+     "km": {
+      "q": "អេក្រង់ឈប់កម្រើក ហើយអ្នកចុចអ្វីក៏មិនបាន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទូរស័ព្ទខ្ញុំជិតអស់ថ្មហើយ មានកន្លែងសាកទេ?",
+     "q": "Que cherche cette personne ?",
+     "opts": [
+      "un endroit où brancher son téléphone",
+      "un magasin de téléphones",
+      "le numéro d'un ami"
+     ],
+     "a": "un endroit où brancher son téléphone",
+     "km": {
+      "q": "គាត់រកអី?",
+      "opts": [
+       "កន្លែងដាក់ភ្លើងចូលទូរសព្ទ",
+       "ហាងលក់ទូរសព្ទ",
+       "លេខមិត្តម្នាក់"
+      ],
+      "a": "កន្លែងដាក់ភ្លើងចូលទូរសព្ទ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "ម៉ាស៊ីនមិនដំណើរការទេ! ធ្វើម៉េច?",
+     "fr": "La machine ne marche pas ! On fait quoi ?",
+     "opts": [
+      "បិទវា រួចបើកម្ដងទៀត",
+      "ទិញសំបុត្រ រួចឡើងជិះ",
+      "ញញឹម រួចថតរូប"
+     ],
+     "a": "បិទវា រួចបើកម្ដងទៀត"
+    },
+    {
+     "t": "g",
+     "q": "ម៉ាស៊ីននេះមិន___ទេ ព្រោះភ្លេចភ្ជាប់ភ្លើង",
+     "fr": "Cette machine ne marche pas, parce qu'on a oublié de la brancher.",
+     "opts": [
+      "ដំណើរការ",
+      "ហោះ",
+      "ជឿ"
+     ],
+     "a": "ដំណើរការ"
+    },
+    {
+     "t": "o",
+     "fr": "Nous allons résoudre ce problème ensemble.",
+     "words": [
+      "យើងនឹង",
+      "ដោះស្រាយ",
+      "បញ្ហានេះ",
+      "ជាមួយគ្នា"
+     ],
+     "km": {
+      "fr": "បញ្ហានេះពិបាក តែអ្នក និងក្រុមអ្នកនឹងរកឃើញចម្លើយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "La panne",
+      "La solution"
+     ],
+     "items": [
+      [
+       "គាំង",
+       0
+      ],
+      [
+       "អស់ថ្ម",
+       0
+      ],
+      [
+       "ខូច",
+       0
+      ],
+      [
+       "សាកថ្ម",
+       1
+      ],
+      [
+       "ជួសជុល",
+       1
+      ],
+      [
+       "ដោះស្រាយ",
+       1
+      ],
+      [
+       "ភ្ជាប់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "បញ្ហា",
+       "ដំណោះស្រាយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faut recharger le téléphone. »",
+     "toks": [
+      "ត្រូវ",
+      "អស់ថ្ម",
+      "ទូរស័ព្ទ"
+     ],
+     "bad": 1,
+     "fix": "ត្រូវសាកថ្មទូរស័ព្ទ",
+     "km": {
+      "ctx": "ទូរសព្ទសល់ ២ ភាគរយ។ ត្រូវដាក់វានៅភ្លើង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « connecter, relier » en khmer.",
+     "a": [
+      "ភ្ជាប់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យម៉ាស៊ីនពីរទាក់ទងគ្នា៖ … អ៊ីនធឺណិត។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កុំព្យូទ័រគាំង ហើយអស់ថ្មទៀត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il n'y a plus de batterie. »",
+     "opts": [
+      "អស់ថ្មហើយ",
+      "សាកថ្មហើយ",
+      "មានថ្មច្រើន"
+     ],
+     "a": "អស់ថ្មហើយ",
+     "km": {
+      "q": "អេក្រង់ទូរសព្ទខ្មៅ ហើយបើកមិនឡើង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំខាតពេលពីរម៉ោង ព្រោះអ៊ីនធឺណិតយឺត",
+     "q": "De quoi se plaint-elle ?",
+     "opts": [
+      "d'avoir perdu du temps à cause de la connexion",
+      "d'avoir raté son avion de deux heures",
+      "d'avoir payé internet deux fois"
+     ],
+     "a": "d'avoir perdu du temps à cause de la connexion",
+     "km": {
+      "q": "គាត់មិនសប្បាយចិត្តរឿងអី?",
+      "opts": [
+       "រង់ចាំយូរ ព្រោះបណ្ដាញខ្សោយ",
+       "យន្តហោះចេញមុន",
+       "បង់លុយពីរដង"
+      ],
+      "a": "រង់ចាំយូរ ព្រោះបណ្ដាញខ្សោយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ឡានខូចកណ្ដាលផ្លូវ យើងត្រូវរកជាងមក___",
+     "fr": "La voiture est tombée en panne en route, il faut trouver un mécanicien pour régler ça.",
+     "opts": [
+      "ដោះស្រាយ",
+      "ទាញយក",
+      "ទាយ"
+     ],
+     "a": "ដោះស្រាយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "ហេតុអីទូរស័ព្ទបងមិនឆ្លើយ?",
+     "fr": "Pourquoi ton téléphone ne répondait pas ?",
+     "opts": [
+      "សុំទោស វាអស់ថ្ម",
+      "សុំទោស វាពណ៌ខ្មៅ",
+      "សុំទោស ខ្ញុំសន្សំលុយ"
+     ],
+     "a": "សុំទោស វាអស់ថ្ម"
+    },
+    {
+     "t": "o",
+     "fr": "Mon téléphone ne se connecte pas à internet.",
+     "words": [
+      "ទូរស័ព្ទខ្ញុំ",
+      "ភ្ជាប់",
+      "អ៊ីនធឺណិត",
+      "មិនបានទេ"
+     ],
+     "km": {
+      "fr": "អ្នកចង់មើលវីដេអូ តែគ្មានបណ្ដាញចូលទូរសព្ទអ្នក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « résoudre » en khmer.",
+     "a": [
+      "ដោះស្រាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ រកចម្លើយសម្រាប់បញ្ហា ឲ្យអស់បញ្ហា។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est peut-être mon destin. »",
+     "opts": [
+      "ប្រហែលជាវាជាជោគវាសនារបស់ខ្ញុំ",
+      "ប្រហែលជាវាជាទូរស័ព្ទរបស់ខ្ញុំ",
+      "វាមិនមែនជាជោគវាសនារបស់ខ្ញុំទេ"
+     ],
+     "a": "ប្រហែលជាវាជាជោគវាសនារបស់ខ្ញុំ",
+     "km": {
+      "q": "អ្នកជួបមនុស្សម្នាក់ដោយចៃដន្យបីដង។ អ្នកគិតថាមិនមែនចៃដន្យទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បិទកម្មវិធី រួចបើកវិញ វានឹងដំណើរការ",
+     "q": "Quelle solution propose-t-on ?",
+     "opts": [
+      "relancer l'application",
+      "acheter un autre appareil",
+      "changer de mot de passe"
+     ],
+     "a": "relancer l'application",
+     "km": {
+      "q": "គេឲ្យធ្វើអី?",
+      "opts": [
+       "ចាប់ផ្ដើមកម្មវិធីឡើងវិញ",
+       "ទិញម៉ាស៊ីនផ្សេង",
+       "ប្ដូរលេខសម្ងាត់"
+      ],
+      "a": "ចាប់ផ្ដើមកម្មវិធីឡើងវិញ"
+     }
+    }
+   ]
+  }
+ ]
+}

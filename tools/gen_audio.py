@@ -228,6 +228,8 @@ def main():
     print(f"{len(texts)} textes khmers, {len(todo)} fichiers à générer.")
     if dry or not todo:
         return
+    if "--limit" in sys.argv:   # par lots : l'Action publie les voix au fur et à mesure
+        todo = todo[:int(sys.argv[sys.argv.index("--limit") + 1])]
     if use_azure and not key:
         sys.exit("Définis AZURE_SPEECH_KEY (et AZURE_SPEECH_REGION) avant de lancer le script.")
     failed = []

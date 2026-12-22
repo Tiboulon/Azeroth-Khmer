@@ -18,7 +18,16 @@
   "rfd": {"c": "#9adcff", "bg": "#163a52", "fx": "snow"},
   "smcath": {"c": "#f2c75c", "bg": "#5a1418", "fx": "rays"},
   "ulda": {"c": "#d8b070", "bg": "#4a3418", "fx": "dust"},
-  "zf": {"c": "#f0c050", "bg": "#5a3a0c", "fx": "rays"}
+  "zf": {"c": "#f0c050", "bg": "#5a3a0c", "fx": "rays"},
+  "brd2": {"c": "#ffb04a", "bg": "#4a1a0e", "fx": "embers"},
+  "dme": {"c": "#a8d85a", "bg": "#1e3a18", "fx": "leaves"},
+  "dmn": {"c": "#f0b85a", "bg": "#4a2e10", "fx": "embers"},
+  "dmw": {"c": "#c88af0", "bg": "#2a1848", "fx": "sparks"},
+  "lbrs": {"c": "#e8683a", "bg": "#2a1a1c", "fx": "dust"},
+  "ubrs": {"c": "#ff5a3a", "bg": "#3a1010", "fx": "embers"},
+  "scholo": {"c": "#8fb8a0", "bg": "#1a2824", "fx": "mist"},
+  "strat": {"c": "#ff4a3a", "bg": "#4a0e0e", "fx": "embers"},
+  "aq20": {"c": "#e8c04a", "bg": "#4a3410", "fx": "dust"}
  },
  "elites": {
   "a2-03": {"A": {"c": "#ff7a3a", "bg": "#5a1c0a", "fx": "embers"}, "H": {"c": "#ffb04a", "bg": "#4a2410", "fx": "embers"}},
@@ -34,6 +43,15 @@
   "a1-07": {"A": {"c": "#b8c8d8", "bg": "#28323e", "fx": "mist"}, "H": {"c": "#a08cf0", "bg": "#2c1d5a", "fx": "mist"}},
   "a1-08": {"A": {"c": "#e8b060", "bg": "#5a3410", "fx": "dust"}, "H": {"c": "#7fe0d0", "bg": "#124a46", "fx": "dust"}},
   "a1-09": {"A": {"c": "#e05038", "bg": "#5a160c", "fx": "embers"}, "H": {"c": "#4fb8e8", "bg": "#0a3458", "fx": "bubbles"}},
-  "a1-10": {"A": {"c": "#ff7a3a", "bg": "#5a1a08", "fx": "embers"}, "H": {"c": "#e8c060", "bg": "#4a3410", "fx": "dust"}}
+  "a1-10": {"A": {"c": "#ff7a3a", "bg": "#5a1a08", "fx": "embers"}, "H": {"c": "#e8c060", "bg": "#4a3410", "fx": "dust"}},
+  "a2-04": {"A": {"c": "#e0905a", "bg": "#4a2210", "fx": "dust"}, "H": {"c": "#8fd0e8", "bg": "#2a3440", "fx": "sparks"}},
+  "a2-05": {"A": {"c": "#c89ae8", "bg": "#3a2448", "fx": "sparks"}, "H": {"c": "#f0c050", "bg": "#5a3a0c", "fx": "dust"}},
+  "a2-06": {"A": {"c": "#5fc8e8", "bg": "#0c3a4a", "fx": "bubbles"}, "H": {"c": "#9ad85a", "bg": "#1c4018", "fx": "leaves"}},
+  "a2-07": {"A": {"c": "#8ee04a", "bg": "#1e3a10", "fx": "bubbles"}, "H": {"c": "#a8ff5a", "bg": "#24400c", "fx": "fel"}},
+  "a2-08": {"A": {"c": "#ff8a2a", "bg": "#5a1c08", "fx": "embers"}, "H": {"c": "#d85a4a", "bg": "#3a1014", "fx": "mist"}},
+  "a2-09": {"A": {"c": "#c8a86a", "bg": "#3a2a18", "fx": "dust"}, "H": {"c": "#ff9a4a", "bg": "#4a2410", "fx": "embers"}},
+  "a2-10": {"A": {"c": "#7ac88a", "bg": "#182a1c", "fx": "mist"}, "H": {"c": "#a08ac8", "bg": "#201a30", "fx": "mist"}},
+  "a2-11": {"A": {"c": "#b0a0d8", "bg": "#221a34", "fx": "dust"}, "H": {"c": "#c8a060", "bg": "#33240e", "fx": "dust"}},
+  "a2-12": {"A": {"c": "#4aa8d8", "bg": "#0e2a3a", "fx": "bubbles"}, "H": {"c": "#c8a878", "bg": "#3a2c1a", "fx": "dust"}}
  }
 }

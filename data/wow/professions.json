@@ -1138,6 +1138,58 @@
       "carnet": "angkor"
     },
     {
+      "id": "chakhnhei",
+      "name": "Cha khnhei de sanglier",
+      "lvl": 105,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "ginger",
+        "oil",
+        "garlic"
+      ],
+      "fx": {
+        "crit": 0.05,
+        "hp": 0.04
+      },
+      "icon": "d_steak",
+      "eff": "Coup de gingembre : +5 % de critique et +4 % de PV",
+      "cost": 0,
+      "gift": true,
+      "hint": "Un gobelin de Féralas ne sait cuisiner qu'un seul plat, et c'est celui-là (A2-06, « Ça sent le brûlé ! »).",
+      "lore": "De la viande sautée à feu vif avec une montagne de gingembre coupé en fines allumettes : un grand classique des tables cambodgiennes. Le gingembre se mange, il ne se met pas de côté !",
+      "style": "wok",
+      "carnet": "marais",
+      "steps": [
+        [
+          "ហាន់|ខ្ញី|ជា|សរសៃតូចៗ",
+          "Coupe le gingembre en fines allumettes."
+        ],
+        [
+          "កាត់|សាច់|ឲ្យ|ស្ដើង",
+          "Coupe la viande en tranches fines."
+        ],
+        [
+          "ដាក់|ប្រេង|ក្នុង|ខ្ទះក្ដៅ",
+          "Mets l'huile dans la poêle chaude."
+        ],
+        [
+          "ចៀន|ខ្ទឹមស|ឲ្យ|ក្រអូប",
+          "Fais frire l'ail jusqu'à ce qu'il sente bon."
+        ],
+        [
+          "ដាក់|សាច់|ចូល|រួច|ឆា",
+          "Ajoute la viande, puis fais sauter."
+        ],
+        [
+          "ចុងក្រោយ|ដាក់|ខ្ញី|ចូល",
+          "À la fin, ajoute le gingembre."
+        ]
+      ]
+    },
+    {
       "id": "banquet",
       "name": "Banquet d'Azeroth",
       "lvl": 150,

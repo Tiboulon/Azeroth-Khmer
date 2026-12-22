@@ -1943,5 +1943,1086 @@
     }
    }
   ]
+ },
+ "brd2": {
+  "name": "Profondeurs de Rochenoire : la Cité impériale",
+  "where": "Mont Rochenoire",
+  "faction": null,
+  "story": "Passé le Quartier de détention, les rues de la Cité impériale s'enfoncent entre deux fleuves de lave. Au bout, sur un trône de pierre noire, règne Dagran Thaurissan, dernier empereur des Sombrefer. Pour l'approcher, il faudra tout savoir de l'unité « Tous pareils, tous différents ».",
+  "km": {
+   "story": "ក្រោយគុក មានផ្លូវទៅទីក្រុងរបស់អធិរាជ រវាងទន្លេភ្លើងពីរ។ នៅចុងផ្លូវ អធិរាជ Dagran Thaurissan អង្គុយលើបល្ល័ង្កថ្មខ្មៅ។ ដើម្បីទៅដល់គាត់ អ្នកត្រូវចេះមេរៀន «ដូចគ្នា ខុសគ្នា» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "angerforge",
+    "name": "Général Forgehargne",
+    "skill": "Lexique",
+    "story": "Le général des Sombrefer ne se bat jamais seul : dès qu'il recule, il appelle la garnison.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "adds",
+     "name": "Garnison",
+     "at": [
+      0.66,
+      0.33
+     ],
+     "n": 2,
+     "dmg": 3,
+     "desc": "Aux deux tiers puis au tiers de sa vie, il appelle 2 soldats. Tant qu'ils sont là, chacun te coûte 3 PV par question et protège le général : une bonne réponse en abat un.",
+     "km": {
+      "name": "ហៅទាហាន",
+      "desc": "ពេលគាត់សល់ជីវិតពីរភាគបី រួចមួយភាគបី គាត់ហៅទាហាន ២ នាក់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារគាត់៖ ឆ្លើយត្រូវម្ដង ទាហានម្នាក់ដួល។"
+     }
+    },
+    "loot": [
+     "brd2_angerforge_0",
+     "brd2_angerforge_1",
+     "brd2_angerforge_2"
+    ],
+    "km": {
+     "story": "មេទ័ពរបស់ពួក Sombrefer មិនដែលប្រយុទ្ធម្នាក់ឯងទេ៖ ពេលគាត់ថយ គាត់ហៅទាហាន។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "magmus",
+    "name": "Magmus",
+    "skill": "Compréhension orale",
+    "story": "Devant la salle du trône, Magmus veille entre des statues qui crachent le feu à tour de rôle.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "flames",
+     "name": "Statues de feu",
+     "step": 2,
+     "dmg": 12,
+     "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Si tu touches une réponse pendant qu'elle brûle, tu perds 12 PV, même si elle est juste.",
+     "km": {
+      "name": "រូបចម្លាក់ភ្លើង",
+      "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV ទោះបីវាត្រូវ។"
+     }
+    },
+    "loot": [
+     "brd2_magmus_0",
+     "brd2_magmus_1",
+     "brd2_magmus_2"
+    ],
+    "km": {
+     "story": "នៅមុខបន្ទប់បល្ល័ង្ក Magmus យាមនៅចន្លោះរូបចម្លាក់ដែលព្រួសភ្លើងម្ដងមួយ។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "thaurissan",
+    "name": "Empereur Dagran Thaurissan",
+    "skill": "Bilan de l'unité",
+    "story": "L'empereur se lève, et chacune de ses paroles fait loi. Ses décrets changent sans cesse : obéis, ou paie.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "edict",
+     "name": "Décret impérial",
+     "every": 2,
+     "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds en moins de 12 secondes (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit.",
+     "km": {
+      "name": "ច្បាប់អធិរាជ",
+      "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។"
+     }
+    },
+    "loot": [
+     "brd2_thaurissan_0",
+     "brd2_thaurissan_1",
+     "brd2_thaurissan_2"
+    ],
+    "km": {
+     "story": "អធិរាជក្រោកឈរ ហើយពាក្យរបស់គាត់ជាច្បាប់។ ច្បាប់របស់គាត់ប្ដូរជានិច្ច៖ ធ្វើតាម ឬបង់ថ្លៃ។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "dme": {
+  "name": "Hache-Tripes Est",
+  "where": "Féralas",
+  "faction": null,
+  "story": "Une cité elfique tombée en ruine, avalée par la jungle de Féralas. Dans l'aile est, un satyre corrompt la forêt, un diablotin court partout avec la clé, et Alzzin le Modeleur sculpte les créatures de demain. Pour passer, il faudra tout savoir de l'unité « En route vers le futur ! ».",
+  "km": {
+   "story": "ទីក្រុងចាស់របស់ពួក elfe នៅក្នុងព្រៃ Féralas។ នៅខាងកើត មានកូនបិសាចរត់កាន់កូនសោ ហើយ Alzzin កំពុងបង្កើតសត្វសម្រាប់ថ្ងៃស្អែក។ ដើម្បីឆ្លងកាត់ អ្នកត្រូវចេះមេរៀន «ទៅអនាគត!» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "pusillin",
+    "name": "Pusillin",
+    "skill": "Lexique",
+    "story": "Le diablotin a volé la clé et s'enfuit de salle en salle en ricanant. Il glisse de fausses pistes partout.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "decoy",
+     "name": "Farces de diablotin",
+     "n": 2,
+     "desc": "Pusillin ajoute 2 fausses réponses, volées à d'autres questions, à chaque question à choix.",
+     "km": {
+      "name": "ល្បិចកូនបិសាច",
+      "desc": "រាល់សំណួរ Pusillin ដាក់ចម្លើយក្លែងក្លាយ ២ ថែមទៀត យកមកពីសំណួរផ្សេង។"
+     }
+    },
+    "loot": [
+     "dme_pusillin_0",
+     "dme_pusillin_1",
+     "dme_pusillin_2"
+    ],
+    "km": {
+     "story": "កូនបិសាចនេះលួចកូនសោ ហើយរត់ពីបន្ទប់មួយទៅបន្ទប់មួយ។ វាដាក់ចម្លើយក្លែងក្លាយគ្រប់កន្លែង។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "lethtendris",
+    "name": "Lethtendris",
+    "skill": "Compréhension orale",
+    "story": "Cette elfe avide de magie a tissé une toile de pouvoir entre les colonnes. Dégage-toi avant de répondre.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "net",
+     "name": "Toile de Lethtendris",
+     "taps": 3,
+     "tapsStep": 1,
+     "tapsMax": 6,
+     "perSec": 2,
+     "label": "La toile te retient !",
+     "desc": "Une toile couvre chaque question : tape-la pour te dégager avant de répondre. Tant qu'elle tient, elle serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus).",
+     "km": {
+      "name": "សំណាញ់របស់ Lethtendris",
+      "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។"
+     }
+    },
+    "loot": [
+     "dme_lethtendris_0",
+     "dme_lethtendris_1",
+     "dme_lethtendris_2"
+    ],
+    "km": {
+     "story": "elfe នេះចង់បានវេទមន្ត ហើយត្បាញសំណាញ់រវាងសសរ។ ដោះខ្លួនចេញសិន សឹមឆ្លើយ។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "alzzin",
+    "name": "Alzzin le Modeleur",
+    "skill": "Bilan de l'unité",
+    "story": "Le satyre change de corps comme on change d'avis : arbre, puis loup, puis lui-même. À chaque forme, sa façon de frapper.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "phases",
+     "name": "Métamorphose",
+     "every": 3,
+     "list": [
+      {
+       "id": "thorns",
+       "name": "Forme d'arbre",
+       "n": 2,
+       "desc": "Frapper l'écorce fait mal : chaque bonne réponse te coûte 2 PV.",
+       "km": {
+        "name": "រូបដើមឈើ",
+        "desc": "ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។"
+       }
+      },
+      {
+       "id": "frenzy",
+       "name": "Forme de loup",
+       "step": 10,
+       "desc": "Chaque erreur rend la morsure suivante plus forte (20, 30, 40 PV…).",
+       "km": {
+        "name": "រូបចចក",
+        "desc": "ខុសម្ដង វាខាំខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+       }
+      },
+      {
+       "id": "shuffle",
+       "name": "Forme de satyre",
+       "after": 6,
+       "desc": "Au bout de 6 secondes, les réponses changent de place.",
+       "km": {
+        "name": "រូប satyre",
+        "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+       }
+      }
+     ],
+     "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place.",
+     "km": {
+      "name": "ប្ដូររូបរាង",
+      "desc": "រៀងរាល់ ៣ សំណួរ Alzzin ប្ដូររូបរាង។ ដើមឈើ៖ ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។ ចចក៖ ខុសម្ដង ខាំខ្លាំងជាងមុន។ satyre៖ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+     }
+    },
+    "loot": [
+     "dme_alzzin_0",
+     "dme_alzzin_1",
+     "dme_alzzin_2"
+    ],
+    "km": {
+     "story": "វាប្ដូររូបរាងជានិច្ច៖ ដើមឈើ ចចក រួចខ្លួនវា។ រូបរាងនីមួយៗមានរបៀបវាយខុសគ្នា។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "dmn": {
+  "name": "Hache-Tripes Nord",
+  "where": "Féralas",
+  "faction": null,
+  "story": "Dans l'aile nord, les ogres du clan Gordok festoient depuis des siècles au milieu des colonnes elfiques. Celui qui abat leur roi prend sa place à table. Pour devenir le nouveau roi, il faudra tout savoir de l'unité « En cuisine ».",
+  "km": {
+   "story": "នៅខាងជើង ពួក ogre Gordok ជប់លៀងរាប់រយឆ្នាំហើយ ក្នុងប្រាសាទរបស់ពួក elfe។ អ្នកណាឈ្នះស្តេចរបស់វា អ្នកនោះក្លាយជាស្តេចថ្មី។ ដើម្បីឈ្នះ អ្នកត្រូវចេះមេរៀន «នៅក្នុងផ្ទះបាយ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "kreeg",
+    "name": "Kreeg le Marteleur",
+    "skill": "Lexique",
+    "story": "L'ogre a vidé trois tonneaux avant ton arrivée, et son haleine suffit à te faire tourner la tête.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "drunk",
+     "name": "Haleine de tord-boyaux",
+     "desc": "Les vapeurs d'alcool te montent à la tête : pendant tout le combat, les mots tanguent et se troublent.",
+     "km": {
+      "name": "ក្លិនស្រា",
+      "desc": "ក្លិនស្រាធ្វើឲ្យអ្នកវិលមុខ៖ ក្នុងការប្រយុទ្ធទាំងមូល ពាក្យយោលទៅយោលមក ហើយព្រិល។"
+     }
+    },
+    "loot": [
+     "dmn_kreeg_0",
+     "dmn_kreeg_1",
+     "dmn_kreeg_2"
+    ],
+    "km": {
+     "story": "ogre នេះផឹកអស់បីធុង មុនអ្នកមកដល់ ហើយក្លិនមាត់វាធ្វើឲ្យអ្នកវិលមុខ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "kromcrush",
+    "name": "Capitaine Kromcrush",
+    "skill": "Compréhension orale",
+    "story": "Le capitaine des Gordok ne discute pas. Chaque erreur fend un peu plus ton armure.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "crush",
+     "name": "Fendre l'armure",
+     "n": 10,
+     "desc": "Chaque erreur te coûte aussi 10 PV maximum jusqu'à la fin du combat.",
+     "km": {
+      "name": "បំបែកអាវក្រោះ",
+      "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+     }
+    },
+    "loot": [
+     "dmn_kromcrush_0",
+     "dmn_kromcrush_1",
+     "dmn_kromcrush_2"
+    ],
+    "km": {
+     "story": "មេទ័ព Gordok មិនចូលចិត្តនិយាយទេ។ ខុសម្ដង វាបំបែកអាវក្រោះរបស់អ្នកម្ដង។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "gordok",
+    "name": "Roi Gordok",
+    "skill": "Bilan de l'unité",
+    "story": "Le roi des ogres mange, boit et frappe sans se lever. À côté de lui, Cho'Rush l'observateur le soigne en douce.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "totem",
+     "name": "Cho'Rush l'observateur",
+     "every": 3,
+     "say": "🌿 Cho'Rush soigne le roi (+1 cran)",
+     "desc": "Toutes les 3 questions, Cho'Rush rend un cran de vie au roi… sauf si tes 3 dernières réponses étaient justes.",
+     "km": {
+      "name": "Cho'Rush អ្នកសង្កេត",
+      "desc": "រៀងរាល់ ៣ សំណួរ Cho'Rush ព្យាបាលស្តេច (+1)… លើកលែងតែចម្លើយ ៣ ចុងក្រោយរបស់អ្នកត្រូវទាំងអស់។"
+     }
+    },
+    "loot": [
+     "dmn_gordok_0",
+     "dmn_gordok_1",
+     "dmn_gordok_2"
+    ],
+    "km": {
+     "story": "ស្តេច ogre ញ៉ាំ ផឹក ហើយវាយ ដោយមិនក្រោក។ ក្បែរវា Cho'Rush ព្យាបាលវាដោយលាក់លៀម។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "dmw": {
+  "name": "Hache-Tripes Ouest",
+  "where": "Féralas",
+  "faction": null,
+  "story": "Derrière une forêt d'arbres tordus, les derniers Shen'dralar ont enchaîné un démon pour boire sa force et rester jeunes. Le remède est pire que le mal. Pour y mettre fin, il faudra tout savoir de l'unité « À votre santé ! ».",
+  "km": {
+   "story": "ក្រោយព្រៃកោង ពួក Shen'dralar ចងបិសាចមួយ ដើម្បីផឹកកម្លាំងវា ហើយនៅក្មេងរហូត។ ថ្នាំនេះអាក្រក់ជាងជំងឺ។ ដើម្បីបញ្ឈប់រឿងនេះ អ្នកត្រូវចេះមេរៀន «សុខភាពល្អ!» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "tendris",
+    "name": "Tendris Crochebois",
+    "skill": "Lexique",
+    "story": "Le vieux tréant barre l'allée. Ses racines sortent du sol et te clouent sur place.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "root",
+     "name": "Enchevêtrement",
+     "sec": 3,
+     "desc": "Au début de chaque question, des racines bloquent les réponses pendant 3 secondes. Profites-en pour chercher dans ta tête.",
+     "km": {
+      "name": "ឫសចងជើង",
+      "desc": "ពេលសំណួរចាប់ផ្ដើម ឫសបិទចម្លើយ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។"
+     }
+    },
+    "loot": [
+     "dmw_tendris_0",
+     "dmw_tendris_1",
+     "dmw_tendris_2"
+    ],
+    "km": {
+     "story": "ដើមឈើចាស់បិទផ្លូវ។ ឫសរបស់វាចេញពីដី ហើយចងជើងអ្នក។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "immolthar",
+    "name": "Immol'thar",
+    "skill": "Compréhension orale",
+    "story": "Le démon dort au centre d'un champ de force, alimenté par des pylônes. Éteins-les, et il redevient mortel.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "pylons",
+     "name": "Champ de force",
+     "n": 3,
+     "desc": "3 pylônes protègent Immol'thar : tes 3 premières bonnes réponses les éteignent sans le blesser. Tant qu'il en reste, une erreur en rallume un.",
+     "km": {
+      "name": "ខែលពន្លឺ",
+      "desc": "បង្គោល ៣ ការពារ Immol'thar៖ ចម្លើយត្រូវ ៣ ដំបូង ពន្លត់បង្គោល តែមិនធ្វើឲ្យវាឈឺទេ។ បើនៅសល់បង្គោល ខុសម្ដង បង្គោលមួយភ្លឺវិញ។"
+     }
+    },
+    "loot": [
+     "dmw_immolthar_0",
+     "dmw_immolthar_1",
+     "dmw_immolthar_2"
+    ],
+    "km": {
+     "story": "បិសាចដេកកណ្ដាលខែលពន្លឺ ដែលបង្គោលឲ្យភ្លើង។ ពន្លត់បង្គោល ហើយវានឹងវាយបាន។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "tortheldrin",
+    "name": "Prince Tortheldrin",
+    "skill": "Bilan de l'unité",
+    "story": "Le prince n'a pas vieilli depuis mille ans, et il compte bien continuer. Sa lame tourne, puis sa magie explose.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "phases",
+     "name": "Prince immortel",
+     "list": [
+      {
+       "id": "whirl",
+       "name": "Tourbillon",
+       "every": 2,
+       "step": 2,
+       "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes.",
+       "km": {
+        "name": "ខ្យល់គួច",
+        "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+       },
+       "from": 1
+      },
+      {
+       "id": "nova",
+       "name": "Explosion des arcanes",
+       "seconds": 14,
+       "desc": "14 secondes par question (le double pour écrire).",
+       "km": {
+        "name": "វេទមន្តផ្ទុះ",
+        "desc": "សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។"
+       },
+       "from": 0.5
+      }
+     ],
+     "desc": "Au début, il tourbillonne : une question sur deux, les réponses tournent d'une place toutes les 2 secondes. Sous la moitié de sa vie, sa magie explose : 14 secondes par question (le double pour écrire).",
+     "km": {
+      "name": "ព្រះអង្គម្ចាស់អមតៈ",
+      "desc": "ដំបូង គាត់វិល៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល វេទមន្តផ្ទុះ៖ សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។"
+     }
+    },
+    "loot": [
+     "dmw_tortheldrin_0",
+     "dmw_tortheldrin_1",
+     "dmw_tortheldrin_2"
+    ],
+    "km": {
+     "story": "ព្រះអង្គម្ចាស់មិនចាស់មួយពាន់ឆ្នាំហើយ។ ដាវរបស់គាត់វិល រួចវេទមន្តរបស់គាត់ផ្ទុះ។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "lbrs": {
+  "name": "Pic Rochenoire inférieur",
+  "where": "Mont Rochenoire",
+  "faction": null,
+  "story": "Au-dessus de la lave, la Horde noire de Rend Main-Noire a rassemblé orcs, trolls et ogres dans une forteresse sans fin. Des ordres circulent, des rumeurs aussi. Pour intercepter la vraie nouvelle, il faudra tout savoir de l'unité « Dans les médias ».",
+  "km": {
+   "story": "ខាងលើភ្លើង Horde ខ្មៅរបស់ Rend Main-Noire ប្រមូល orc troll និង ogre ក្នុងបន្ទាយធំមួយ។ បញ្ជា និងពាក្យចចាមអារ៉ាមទៅមក។ ដើម្បីដឹងការពិត អ្នកត្រូវចេះមេរៀន «ក្នុងព័ត៌មាន» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "voshgajin",
+    "name": "Chasseresse des ombres Vosh'gajin",
+    "skill": "Lexique",
+    "story": "La trolle murmure un mot, et te voilà en train de coasser. Garde la tête froide.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "frog",
+     "name": "Maléfice de grenouille",
+     "sec": 6,
+     "desc": "À chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes.",
+     "km": {
+      "name": "បណ្ដាសាកង្កែប",
+      "desc": "រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។"
+     }
+    },
+    "loot": [
+     "lbrs_voshgajin_0",
+     "lbrs_voshgajin_1",
+     "lbrs_voshgajin_2"
+    ],
+    "km": {
+     "story": "troll ស្រីនេះខ្សឹបមួយម៉ាត់ ហើយអ្នកក្លាយជាកង្កែប។ កុំភ័យ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "smolderweb",
+    "name": "Matriarche Couveuse",
+    "skill": "Compréhension orale",
+    "story": "Dans le noir, huit pattes et des centaines d'œufs. Chaque morsure s'ajoute à la précédente.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 8,
+    "mechanic": {
+     "id": "stackpoison",
+     "name": "Venin de la matriarche",
+     "n": 1,
+     "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure.",
+     "km": {
+      "name": "ពិសរបស់មេពីងពាង",
+      "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+     }
+    },
+    "loot": [
+     "lbrs_smolderweb_0",
+     "lbrs_smolderweb_1",
+     "lbrs_smolderweb_2"
+    ],
+    "km": {
+     "story": "ក្នុងទីងងឹត ជើងប្រាំបី និងពងរាប់រយ។ ខាំម្ដង ពិសកើនម្ដង។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "wyrmthalak",
+    "name": "Seigneur Wyrmthalak",
+    "skill": "Bilan de l'unité",
+    "story": "Le drakônide commande tout l'étage. Blessé, il rugit un ordre et ses gardes accourent.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 12,
+    "mechanic": {
+     "id": "adds",
+     "name": "À la garde !",
+     "at": [
+      0.75,
+      0.5,
+      0.25
+     ],
+     "n": 2,
+     "dmg": 2,
+     "desc": "Aux trois quarts, à la moitié puis au quart de sa vie, 2 gardes arrivent. Tant qu'ils sont là, chacun te coûte 2 PV par question et protège leur maître : une bonne réponse en abat un.",
+     "km": {
+      "name": "ហៅអ្នកយាម!",
+      "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន អ្នកយាម ២ នាក់មកដល់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយការពារមេ៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+     }
+    },
+    "loot": [
+     "lbrs_wyrmthalak_0",
+     "lbrs_wyrmthalak_1",
+     "lbrs_wyrmthalak_2"
+    ],
+    "km": {
+     "story": "មេនាគនេះបញ្ជាជាន់ទាំងមូល។ ពេលរបួស វាស្រែកបញ្ជា ហើយអ្នកយាមរត់មក។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "ubrs": {
+  "name": "Pic Rochenoire supérieur",
+  "where": "Mont Rochenoire",
+  "faction": null,
+  "story": "Au sommet du pic, le chef de guerre Rend Main-Noire règne sur une arène, une ménagerie et un général dragon. Il consomme les armées comme d'autres les biscuits. Pour l'arrêter, il faudra tout savoir de l'unité « Consommer responsable ».",
+  "km": {
+   "story": "នៅកំពូលភ្នំ Rend Main-Noire មានទីលានប្រយុទ្ធ សត្វសាហាវ និងមេទ័ពនាគ។ គាត់ប្រើទ័ពដូចគេញ៉ាំនំ។ ដើម្បីបញ្ឈប់គាត់ អ្នកត្រូវចេះមេរៀន «ទិញដោយគិតគូរ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "rend",
+    "name": "Chef de guerre Rend Main-Noire",
+    "skill": "Lexique",
+    "story": "Du haut des gradins, il lâche d'abord son dragon Gyth. Quand Gyth tombe, Rend finit le travail à la hache.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "phases",
+     "name": "Rend et Gyth",
+     "list": [
+      {
+       "id": "nova",
+       "name": "Souffle de Gyth",
+       "seconds": 13,
+       "desc": "13 secondes par question (le double pour écrire).",
+       "km": {
+        "name": "ភ្លើងរបស់ Gyth",
+        "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+       },
+       "from": 1
+      },
+      {
+       "id": "whirl",
+       "name": "Tourbillon de haches",
+       "every": 2,
+       "step": 2,
+       "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes.",
+       "km": {
+        "name": "ពូថៅវិល",
+        "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+       },
+       "from": 0.5
+      }
+     ],
+     "desc": "D'abord Gyth : 13 secondes par question, avant son souffle (le double pour écrire). Sous la moitié de sa vie, Rend saute à terre : une question sur deux, les réponses tournent.",
+     "km": {
+      "name": "Rend និង Gyth",
+      "desc": "ដំបូង Gyth៖ សំណួរមួយមានពេល ១៣ វិនាទី មុនវាព្រួសភ្លើង (សរសេរ៖ ពីរដង)។ ពេលសល់ពាក់កណ្ដាល Rend លោតចុះ៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិល។"
+     }
+    },
+    "loot": [
+     "ubrs_rend_0",
+     "ubrs_rend_1",
+     "ubrs_rend_2"
+    ],
+    "km": {
+     "story": "ពីលើទីលាន គាត់លែងនាគ Gyth មុន។ ពេល Gyth ដួល Rend ចុះមកប្រយុទ្ធដោយពូថៅ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "labete",
+    "name": "La Bête",
+    "skill": "Compréhension orale",
+    "story": "Un molosse du magma grand comme une étable. Il n'a pas de nom : personne n'est resté assez longtemps pour lui en donner un.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "nova",
+     "name": "Charge de la Bête",
+     "seconds": 10,
+     "every": 3,
+     "desc": "Toutes les 3 questions, elle charge : 10 secondes pour répondre (le double pour écrire).",
+     "km": {
+      "name": "សត្វសាហាវបុក",
+      "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមាន ១០ វិនាទី (សរសេរ៖ ពីរដង)។"
+     }
+    },
+    "loot": [
+     "ubrs_labete_0",
+     "ubrs_labete_1",
+     "ubrs_labete_2"
+    ],
+    "km": {
+     "story": "ឆ្កែភ្លើងធំដូចក្រោលគោ។ វាគ្មានឈ្មោះទេ៖ គ្មានអ្នកណានៅយូរល្មមដាក់ឈ្មោះឲ្យវាទេ។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "drakkisath",
+    "name": "Général Drakkisath",
+    "skill": "Bilan de l'unité",
+    "story": "Le bras droit de Nefarian. Il allume le sol, il brise les armures, et il ne recule jamais.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 13,
+    "mechanic": {
+     "id": "livebomb",
+     "name": "Déflagration",
+     "every": 3,
+     "sec": 12,
+     "dmg": 14,
+     "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+     "km": {
+      "name": "ភ្លើងផ្ទុះ",
+      "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+     }
+    },
+    "loot": [
+     "ubrs_drakkisath_0",
+     "ubrs_drakkisath_1",
+     "ubrs_drakkisath_2"
+    ],
+    "km": {
+     "story": "ដៃស្ដាំរបស់ Nefarian។ គាត់ដុតដី បំបែកអាវក្រោះ ហើយមិនដែលថយក្រោយទេ។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "scholo": {
+  "name": "Scholomance",
+  "where": "Maleterres de l'Ouest",
+  "faction": null,
+  "story": "Sous le manoir de Caer Darrow, le Culte des Damnés forme ses nécromanciens. Les cours y sont longs, les examens fréquents, et l'on ne redouble jamais vivant. Pour décrocher ton diplôme, il faudra tout savoir de l'unité « Envie d'ailleurs ? », et même un peu plus.",
+  "km": {
+   "story": "ក្រោមវិមាន Caer Darrow គេបង្រៀនវេទមន្តខ្មៅ។ មេរៀនវែង ប្រឡងញឹកញាប់ ហើយអ្នកធ្លាក់មិននៅរស់ទេ។ ដើម្បីបានសញ្ញាបត្រ អ្នកត្រូវចេះមេរៀន «ចង់ទៅឆ្ងាយ?» ទាំងអស់ ហើយលើសបន្តិចទៀត។"
+  },
+  "bosses": [
+   {
+    "id": "krastinov",
+    "name": "Docteur Theolen Krastinov",
+    "skill": "Lexique",
+    "story": "On l'appelle « le Boucher ». Il opère sans anesthésie, sans ordonnance et sans demander.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "bleed",
+     "name": "Entaille du Boucher",
+     "dps": 1,
+     "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+     "km": {
+      "name": "ស្នាមកាំបិត",
+      "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+     }
+    },
+    "loot": [
+     "scholo_krastinov_0",
+     "scholo_krastinov_1",
+     "scholo_krastinov_2"
+    ],
+    "km": {
+     "story": "គេហៅគាត់ថា «អ្នកពិឃាត»។ គាត់វះកាត់ដោយគ្មានថ្នាំស្ពឹក ហើយមិនសុំទេ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "ras",
+    "name": "Ras Murmegivre",
+    "skill": "Compréhension orale",
+    "story": "Il a vendu son âme pour se venger, et il l'a vendue froide. Chaque faute gèle tes mains.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "ice",
+     "name": "Souffle de givre",
+     "desc": "Chaque erreur gèle les réponses de la question suivante : tape plusieurs fois sur la glace pour la briser.",
+     "km": {
+      "name": "ខ្យល់ទឹកកក",
+      "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកកច្រើនដងដើម្បីបំបែក។"
+     }
+    },
+    "loot": [
+     "scholo_ras_0",
+     "scholo_ras_1",
+     "scholo_ras_2"
+    ],
+    "km": {
+     "story": "គាត់លក់ព្រលឹងដើម្បីសងសឹក។ ខុសម្ដង ដៃអ្នកកក។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "gandling",
+    "name": "Sombre Maître Gandling",
+    "skill": "Bilan de l'unité",
+    "story": "Le directeur en personne. Il adore les interrogations surprises, et il a gardé toutes tes anciennes copies.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 13,
+    "mechanic": {
+     "id": "exam",
+     "name": "Interrogation surprise",
+     "every": 3,
+     "dmg": 12,
+     "desc": "Toutes les 3 questions, Gandling t'envoie en salle d'examen : une question d'une unité précédente. Une erreur dans cette salle coûte 12 PV de plus.",
+     "km": {
+      "name": "សួរភ្លាមៗ",
+      "desc": "រៀងរាល់ ៣ សំណួរ Gandling សួរពីមេរៀនចាស់មួយ។ បើខុស ខាត 12 PV ថែម។"
+     }
+    },
+    "loot": [
+     "scholo_gandling_0",
+     "scholo_gandling_1",
+     "scholo_gandling_2"
+    ],
+    "km": {
+     "story": "នាយកសាលាផ្ទាល់។ គាត់ចូលចិត្តសួរភ្លាមៗ ហើយគាត់ទុកលំហាត់ចាស់ៗរបស់អ្នកទាំងអស់។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "strat": {
+  "name": "Stratholme : le Bastion écarlate",
+  "where": "Maleterres de l'Est",
+  "faction": null,
+  "story": "Derrière les flammes éternelles de Stratholme, la Croisade écarlate tient encore un quartier entier. Elle croit servir la Lumière ; son chef, lui, sert quelqu'un d'autre. Pour lever le masque, il faudra tout savoir de l'unité « De jolis parcours ».",
+  "km": {
+   "story": "ក្រោយភ្លើងដែលមិនរលត់របស់ Stratholme ពួក Croisade ក្រហមនៅកាន់កាប់សង្កាត់មួយ។ គេគិតថាគេបម្រើពន្លឺ តែមេរបស់គេបម្រើអ្នកផ្សេង។ ដើម្បីដោះរបាំង អ្នកត្រូវចេះមេរៀន «ផ្លូវជីវិត» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "willey",
+    "name": "Maître canonnier Willey",
+    "skill": "Lexique",
+    "story": "Trois canons, un artilleur nerveux et une seule consigne : tirer sur tout ce qui réfléchit trop longtemps.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "nova",
+     "name": "Feu à volonté",
+     "seconds": 15,
+     "bomb": {
+      "every": 4,
+      "seconds": 10,
+      "dmg": 28
+     },
+     "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, un boulet : 10 secondes, et une erreur coûte 28 PV.",
+     "km": {
+      "name": "បាញ់តាមចិត្ត",
+      "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ១០ វិនាទី ហើយខុសម្ដង ខាត 28 PV។"
+     }
+    },
+    "loot": [
+     "strat_willey_0",
+     "strat_willey_1",
+     "strat_willey_2"
+    ],
+    "km": {
+     "story": "កាំភ្លើងធំបី អ្នកបាញ់ម្នាក់ និងបញ្ជាតែមួយ៖ បាញ់អ្នកដែលគិតយូរ។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "galford",
+    "name": "Archiviste Galford",
+    "skill": "Compréhension orale",
+    "story": "Il garde toutes les vies de Stratholme sur ses étagères, et il préfère les brûler plutôt que te laisser les lire.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 9,
+    "mechanic": {
+     "id": "fade",
+     "name": "Archives en feu",
+     "sec": 7,
+     "desc": "L'énoncé brûle : il s'efface au bout de 7 secondes. Lis vite, puis réponds de mémoire.",
+     "km": {
+      "name": "ឯកសារឆេះ",
+      "desc": "សំណួរឆេះ៖ វាបាត់ក្រោយ ៧ វិនាទី។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+     }
+    },
+    "loot": [
+     "strat_galford_0",
+     "strat_galford_1",
+     "strat_galford_2"
+    ],
+    "km": {
+     "story": "គាត់រក្សាជីវិតទាំងអស់របស់ Stratholme លើធ្នើរ ហើយគាត់សុខចិត្តដុតជាងឲ្យអ្នកអាន។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "balnazzar",
+    "name": "Balnazzar",
+    "skill": "Bilan de l'unité",
+    "story": "Le Grand croisé Dathrohan t'accueille à bras ouverts. Trop ouverts : sous l'armure du héros se cache un seigneur de l'effroi.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 14,
+    "mechanic": {
+     "id": "phases",
+     "name": "Le masque de Dathrohan",
+     "list": [
+      {
+       "id": "paralyze",
+       "name": "Dathrohan, le Grand croisé",
+       "sec": 3,
+       "desc": "Chaque erreur bloque les réponses suivantes 3 secondes.",
+       "km": {
+        "name": "Dathrohan",
+        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។"
+       },
+       "from": 1
+      },
+      {
+       "id": "sleep",
+       "name": "Balnazzar démasqué",
+       "after": 11,
+       "dmg": 12,
+       "desc": "Au-delà de 11 secondes, le sommeil te gagne : −12 PV.",
+       "km": {
+        "name": "Balnazzar",
+        "desc": "លើស ១១ វិនាទី អ្នកងងុយ៖ −12 PV។"
+       },
+       "from": 0.5
+      }
+     ],
+     "desc": "Tant qu'il joue le croisé, chaque erreur t'étourdit : réponses bloquées 3 secondes à la question suivante. À la moitié de sa vie, le masque tombe : Balnazzar t'endort si tu tardes plus de 11 secondes (−12 PV).",
+     "km": {
+      "name": "របាំងរបស់ Dathrohan",
+      "desc": "ពេលគាត់នៅជា Dathrohan ខុសម្ដង អ្នកវិលមុខ៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល របាំងធ្លាក់៖ បើអ្នកយឺតលើស ១១ វិនាទី Balnazzar ធ្វើឲ្យអ្នកងងុយ (−12 PV)។"
+     }
+    },
+    "loot": [
+     "strat_balnazzar_0",
+     "strat_balnazzar_1",
+     "strat_balnazzar_2"
+    ],
+    "km": {
+     "story": "មេទ័ព Dathrohan ស្វាគមន៍អ្នក។ ប៉ុន្តែក្រោមអាវក្រោះវីរបុរស មានមេបិសាច Balnazzar លាក់ខ្លួន។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
+ },
+ "aq20": {
+  "name": "Ruines d'Ahn'Qiraj",
+  "where": "Silithus",
+  "faction": null,
+  "story": "Derrière le mur du Scarabée, les ruines d'un empire d'insectes s'animent sous un soleil blanc. Les généraux d'autrefois n'ont rien oublié. Pour traverser la cour et gagner ton niveau 60, il faudra tout savoir de l'unité « Soif de nature ».",
+  "km": {
+   "story": "ក្រោយជញ្ជាំង Scarabée ប្រាសាទចាស់របស់សត្វល្អិតភ្ញាក់ឡើងក្រោមព្រះអាទិត្យ។ មេទ័ពសម័យមុនចាំអ្វីៗទាំងអស់។ ដើម្បីឆ្លងកាត់ ហើយដល់កម្រិត ៦០ អ្នកត្រូវចេះមេរៀន «ស្រឡាញ់ធម្មជាតិ» ទាំងអស់។"
+  },
+  "bosses": [
+   {
+    "id": "kurinnaxx",
+    "name": "Kurinnaxx",
+    "skill": "Lexique",
+    "story": "Un ver des sables couvert de carapace. Il piège le sol sous tes pieds et attend que tu t'enfonces.",
+    "pool": [
+     "q1",
+     "q2"
+    ],
+    "n": 10,
+    "mechanic": {
+     "id": "sands",
+     "name": "Pièges de sable",
+     "after": 8,
+     "step": 2,
+     "desc": "Au bout de 8 secondes, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite.",
+     "km": {
+      "name": "អន្ទាក់ខ្សាច់",
+      "desc": "ក្រោយ ៨ វិនាទី ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។"
+     }
+    },
+    "loot": [
+     "aq20_kurinnaxx_0",
+     "aq20_kurinnaxx_1",
+     "aq20_kurinnaxx_2"
+    ],
+    "km": {
+     "story": "សត្វក្នុងខ្សាច់មានសំបករឹង។ វាដាក់អន្ទាក់ក្រោមជើងអ្នក ហើយរង់ចាំអ្នកលិច។",
+     "skill": "វាក្យសព្ទ"
+    }
+   },
+   {
+    "id": "rajaxx",
+    "name": "Général Rajaxx",
+    "skill": "Compréhension orale",
+    "story": "Il envoie ses officiers vague après vague, et il hurle les ordres par-dessus la mêlée. Tends l'oreille.",
+    "pool": [
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 10,
+    "mechanic": {
+     "id": "adds",
+     "name": "Vagues de Qiraji",
+     "at": [
+      0.75,
+      0.5,
+      0.25
+     ],
+     "n": 2,
+     "dmg": 2,
+     "say": "Une vague de Qiraji !",
+     "desc": "Aux trois quarts, à la moitié puis au quart de sa vie, une vague de 2 officiers arrive : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+     "km": {
+      "name": "កងទ័ព Qiraji",
+      "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន ទាហាន ២ នាក់មកដល់៖ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយឆ្លើយត្រូវម្ដង ម្នាក់ដួល។"
+     }
+    },
+    "loot": [
+     "aq20_rajaxx_0",
+     "aq20_rajaxx_1",
+     "aq20_rajaxx_2"
+    ],
+    "km": {
+     "story": "គាត់បញ្ជូនទាហានមកមួយក្រុមៗ ហើយស្រែកបញ្ជា។ ស្ដាប់ឲ្យច្បាស់។",
+     "skill": "ការស្ដាប់"
+    }
+   },
+   {
+    "id": "ossirian",
+    "name": "Ossirian l'Intouché",
+    "skill": "Bilan de l'unité",
+    "story": "Le dernier fils des Anubisath. Rien ne le blesse, sauf la lumière des cristaux de son propre peuple.",
+    "pool": [
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5"
+    ],
+    "n": 14,
+    "mechanic": {
+     "id": "crystal",
+     "name": "Force d'Ossirian",
+     "every": 3,
+     "desc": "Il est intouchable, sauf quand un cristal brille : toutes les 3 questions, réponds juste au cristal pour frapper fort et le rendre vulnérable pendant 3 questions.",
+     "km": {
+      "name": "កម្លាំង Ossirian",
+      "desc": "វាយគាត់មិនបានទេ លុះត្រាតែគ្រីស្តាល់ភ្លឺ៖ រៀងរាល់ ៣ សំណួរ ឆ្លើយត្រូវលើគ្រីស្តាល់ ដើម្បីវាយខ្លាំង ហើយធ្វើឲ្យគាត់ខ្សោយក្នុង ៣ សំណួរ។"
+     }
+    },
+    "loot": [
+     "aq20_ossirian_0",
+     "aq20_ossirian_1",
+     "aq20_ossirian_2"
+    ],
+    "km": {
+     "story": "កូនប្រុសចុងក្រោយរបស់ពួក Anubisath។ គ្មានអ្វីធ្វើឲ្យគាត់ឈឺទេ លើកលែងតែពន្លឺគ្រីស្តាល់។",
+     "skill": "សរុបមេរៀន"
+    }
+   }
+  ]
  }
 }

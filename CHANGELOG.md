@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.89.0 — La partie A2 au complet : A2-04 à A2-12
+*22 décembre 2026*
+
+- Neuf unités d'un coup : « Tous pareils, tous différents », « En route vers le futur ! », « En cuisine », « À votre santé ! », « Dans les médias », « Consommer responsable », « Envie d'ailleurs ? », « De jolis parcours » et « Soif de nature ». Le chemin va maintenant jusqu'au niveau 60.
+- Dans chaque unité : 5 quêtes, une compréhension écrite, une compréhension orale, 3 fiches de grammaire, une élite par faction et de l'équipement de quête.
+- Neuf donjons : la Cité impériale, les trois ailes de Hache-Tripes, le Pic Rochenoire inférieur et supérieur, Scholomance, le Bastion écarlate de Stratholme et les Ruines d'Ahn'Qiraj. Chacun a son décor et ses effets.
+- Vingt-sept boss et de nouvelles mécaniques : renforts à abattre, réponses en feu, décrets de l'empereur, fausses réponses, pylônes, grenouilles, interrogations surprises, cristaux… Certains boss changent de tactique en cours de combat.
+- Nouvelle recette de Cuisine : le sanglier sauté au gingembre (ឆាខ្ញី), apprise dans « En cuisine ».
+- Les voix des nouvelles unités arrivent par vagues dans les deux heures : en attendant, le texte s'affiche à la place.
+
 ## 0.88.1 — Le Quartier de détention
 *22 décembre 2026*
 

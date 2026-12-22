@@ -24,9 +24,11 @@ permissions:
 jobs:
   audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la dernière version, voix comprises, même si le lancement a attendu son tour
 
       - uses: actions/setup-python@v5
         with:
@@ -35,24 +37,25 @@ jobs:
       - name: Installer la voix Edge
         run: pip install edge-tts
 
-      - name: Générer les voix manquantes
-        run: python tools/gen_audio.py 2>&1 | tee gen.log
-
-      - name: Publier les voix
+      # par lots de 300 : chaque lot est publié tout de suite, rien n'est perdu si la génération s'arrête en route
+      - name: Générer et publier les voix manquantes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio
-          if git diff --cached --quiet; then
-            echo "Aucune voix nouvelle." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          n=$(git diff --cached --name-only --diff-filter=AM -- 'audio/*.mp3' | wc -l)
-          git commit -m "Audio généré sur GitHub ($n fichier(s))"
-          # un autre commit a pu arriver pendant la génération
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "$n fichier(s) audio publiés." | tee -a "$GITHUB_STEP_SUMMARY"
+          total=0
+          for lot in $(seq 1 30); do
+            python tools/gen_audio.py --limit 300 2>&1 | tee gen.log
+            git add audio
+            if git diff --cached --quiet; then break; fi
+            n=$(git diff --cached --name-only --diff-filter=AM -- 'audio/*.mp3' | wc -l)
+            git commit -q -m "Audio généré sur GitHub ($n fichier(s))"
+            # un autre commit a pu arriver pendant la génération
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+            total=$((total + n))
+            if [ "$n" -eq 0 ]; then break; fi
+          done
+          echo "$total fichier(s) audio publiés." | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Bilan
         if: always()

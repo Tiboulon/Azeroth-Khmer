@@ -1,0 +1,1909 @@
+{
+ "id": "a2-08",
+ "code": "A2-08",
+ "title": "Dans les médias",
+ "levels": [
+  51,
+  53
+ ],
+ "zone": {
+  "A": "Steppes ardentes",
+  "H": "Steppes ardentes"
+ },
+ "intro": {
+  "A": "Au pied du Mont Rochenoire, dans les Steppes ardentes, tout le monde a quelque chose à raconter : un dragon aperçu, une cloche volée, un trésor à saisir pour cinq pièces d'or. Entre la crieuse qui vérifie tout et Ragged John qui invente le reste, apprends à démêler le vrai du faux. Là-haut, dans le Pic Rochenoire, la Horde noire prépare la seule nouvelle qui compte : la guerre.",
+  "H": "Au pied du Mont Rochenoire, dans les Steppes ardentes, tout le monde a quelque chose à raconter : un dragon aperçu, une cloche volée, un trésor à saisir pour cinq pièces d'or. Entre la crieuse qui vérifie tout et Ragged John qui invente le reste, apprends à démêler le vrai du faux. Là-haut, dans le Pic Rochenoire, la Horde noire prépare la seule nouvelle qui compte : la guerre."
+ },
+ "km": {
+  "title": "ក្នុងព័ត៌មាន",
+  "intro": {
+   "A": "នៅ Steppes ardentes ក្រោមភ្នំ Rochenoire គ្រប់គ្នាមានរឿងនិយាយ៖ នាគមួយ ជួងមួយត្រូវគេលួច កំណប់ថោក។ អ្នកស្រែកព័ត៌មានពិនិត្យគ្រប់យ៉ាង ហើយ Ragged John បង្កើតអ្វីៗដែលនៅសល់។ រៀនស្គាល់ការពិត។ នៅខាងលើ ក្នុង Pic Rochenoire គេកំពុងរៀបចំសង្គ្រាម។",
+   "H": "នៅ Steppes ardentes ក្រោមភ្នំ Rochenoire គ្រប់គ្នាមានរឿងនិយាយ៖ នាគមួយ ជួងមួយត្រូវគេលួច កំណប់ថោក។ អ្នកស្រែកព័ត៌មានពិនិត្យគ្រប់យ៉ាង ហើយ Ragged John បង្កើតអ្វីៗដែលនៅសល់។ រៀនស្គាល់ការពិត។ នៅខាងលើ ក្នុង Pic Rochenoire គេកំពុងរៀបចំសង្គ្រាម។"
+  }
+ },
+ "lexicon": [
+  [
+   "ព័ត៌មាន",
+   "les nouvelles, les informations"
+  ],
+  [
+   "កាសែត",
+   "le journal"
+  ],
+  [
+   "វិទ្យុ",
+   "la radio"
+  ],
+  [
+   "ប៉ុស្តិ៍ទូរទស្សន៍",
+   "la chaîne de télévision"
+  ],
+  [
+   "អត្ថបទ",
+   "l'article, le texte"
+  ],
+  [
+   "ចំណងជើង",
+   "le titre"
+  ],
+  [
+   "ទស្សនាវដ្ដី",
+   "le magazine"
+  ],
+  [
+   "គេថា",
+   "on dit que"
+  ],
+  [
+   "ឮថា",
+   "avoir entendu dire que"
+  ],
+  [
+   "ពាក្យចចាមអារ៉ាម",
+   "la rumeur"
+  ],
+  [
+   "ពិត",
+   "vrai"
+  ],
+  [
+   "ក្លែងក្លាយ",
+   "faux, falsifié"
+  ],
+  [
+   "ប្រភព",
+   "la source"
+  ],
+  [
+   "ចែករំលែក",
+   "partager (une info, un repas)"
+  ],
+  [
+   "ចោរ",
+   "le voleur"
+  ],
+  [
+   "លួច",
+   "voler, dérober"
+  ],
+  [
+   "ចាប់",
+   "attraper, arrêter"
+  ],
+  [
+   "ភ្លើងឆេះ",
+   "l'incendie"
+  ],
+  [
+   "ទឹកជំនន់",
+   "l'inondation"
+  ],
+  [
+   "សាក្សី",
+   "le témoin"
+  ],
+  [
+   "ជនរងគ្រោះ",
+   "la victime"
+  ],
+  [
+   "រត់គេចខ្លួន",
+   "s'enfuir"
+  ],
+  [
+   "ប្រាប់ថា",
+   "dire (à quelqu'un) que"
+  ],
+  [
+   "សួរថា",
+   "demander si, ce que"
+  ],
+  [
+   "ឆ្លើយថា",
+   "répondre que"
+  ],
+  [
+   "ព្រឹត្តិការណ៍",
+   "l'événement"
+  ],
+  [
+   "ផ្សាយផ្ទាល់",
+   "en direct"
+  ],
+  [
+   "ថតវីដេអូ",
+   "filmer"
+  ],
+  [
+   "អ្នកទស្សនា",
+   "le spectateur"
+  ],
+  [
+   "ការពិត",
+   "la vérité"
+  ],
+  [
+   "បោក",
+   "tromper, arnaquer"
+  ],
+  [
+   "ចាញ់បោក",
+   "se faire avoir"
+  ],
+  [
+   "មតិយោបល់",
+   "le commentaire"
+  ],
+  [
+   "លុប",
+   "effacer, supprimer"
+  ],
+  [
+   "តាមដាន",
+   "suivre (une actualité, quelqu'un)"
+  ],
+  [
+   "ពាណិជ្ជកម្ម",
+   "la publicité, le commerce"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Volchan",
+   "H": "Hematos"
+  },
+  "story": {
+   "A": "Volchan, un géant de flammes, brûle les journaux avant même qu'on ait pu les lire. Raconte-lui les nouvelles dans l'ordre, sources comprises, et il finira en cendres.",
+   "H": "Hematos, un drakônide noir, répand de fausses rumeurs pour semer la panique. Démonte ses mensonges un par un, et fais-le taire pour de bon."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "bomb",
+    "name": "Une explosive",
+    "win": "tu étouffes l'affaire à temps : riposte triple (3 crans)",
+    "lose": "l'explosion te touche, 35 PV",
+    "km": {
+     "name": "ព័ត៌មានផ្ទុះ",
+     "win": "អ្នកពន្លត់ទាន់៖ វាយតបបីដង",
+     "lose": "ផ្ទុះត្រូវអ្នក 35 PV"
+    }
+   },
+   "H": {
+    "id": "roar",
+    "name": "Rumeur panique",
+    "win": "tu demandes la source : riposte double",
+    "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)",
+    "km": {
+     "name": "ពាក្យធ្វើឲ្យភ័យ",
+     "win": "អ្នកសួររកប្រភព៖ វាយតបពីរដង",
+     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលតែ ៨ វិនាទី (យូរជាងនេះ បើត្រូវសរសេរ)"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Volchan ជាយក្សភ្លើង ដុតកាសែតមុនគេអាន។ ប្រាប់ព័ត៌មានឲ្យត្រូវ ហើយវានឹងក្លាយជាផេះ។",
+    "H": "Hematos ជានាគខ្មៅ និយាយពាក្យចចាមអារ៉ាម ដើម្បីឲ្យគេភ័យ។ បង្ហាញការពិត ហើយធ្វើឲ្យវាស្ងៀម។"
+   }
+  }
+ },
+ "dungeon": "lbrs",
+ "quests": [
+  {
+   "id": "q1",
+   "title": "La une du jour",
+   "giver": {
+    "A": "Tamia, crieuse de la Veille de Morgan",
+    "H": "Zanza, crieuse de la Corniche des Flammes"
+   },
+   "story": "Dans les Steppes ardentes, les nouvelles voyagent vite… quand elles ne brûlent pas en route. La crieuse cherche quelqu'un pour l'aider à lire et à trier les journaux. Apprends à parler des médias et de ce que tu suis.",
+   "km": {
+    "title": "ព័ត៌មានថ្ងៃនេះ",
+    "story": "នៅ Steppes ardentes ព័ត៌មានទៅលឿនណាស់… បើវាមិនឆេះតាមផ្លូវ។ អ្នកស្រែកព័ត៌មានរកមនុស្សជួយអានកាសែត។ រៀននិយាយពីកាសែត វិទ្យុ និងទូរទស្សន៍។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ព័ត៌មាន",
+       "les nouvelles, les informations"
+      ],
+      [
+       "កាសែត",
+       "le journal"
+      ],
+      [
+       "វិទ្យុ",
+       "la radio"
+      ],
+      [
+       "អត្ថបទ",
+       "l'article, le texte"
+      ],
+      [
+       "ចំណងជើង",
+       "le titre"
+      ],
+      [
+       "ទស្សនាវដ្ដី",
+       "le magazine"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je lis le journal tous les matins. »",
+     "opts": [
+      "ខ្ញុំអានកាសែតរាល់ព្រឹក",
+      "ខ្ញុំទិញកាសែតម្សិលមិញ",
+      "ខ្ញុំស្ដាប់វិទ្យុរាល់ព្រឹក"
+     ],
+     "a": "ខ្ញុំអានកាសែតរាល់ព្រឹក",
+     "km": {
+      "q": "ម៉ោង ៧ កាហ្វេមួយ ក្រដាសព័ត៌មានមួយ។ នេះជាទម្លាប់អ្នក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនមើលទូរទស្សន៍ទេ ខ្ញុំស្ដាប់វិទ្យុក្នុងឡាន",
+     "q": "Comment s'informe-t-elle ?",
+     "opts": [
+      "par la radio, en conduisant",
+      "par la télévision, le soir",
+      "par les journaux, au travail"
+     ],
+     "a": "par la radio, en conduisant",
+     "km": {
+      "q": "គាត់ដឹងព័ត៌មានតាមអ្វី?",
+      "opts": [
+       "ស្ដាប់ពេលបើកបរ",
+       "មើលអេក្រង់ពេលយប់",
+       "អានពេលធ្វើការ"
+      ],
+      "a": "ស្ដាប់ពេលបើកបរ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "បងអានអត្ថបទនេះហើយឬនៅ?",
+     "fr": "Tu as lu cet article ?",
+     "opts": [
+      "នៅ ខ្ញុំអានតែចំណងជើង",
+      "នៅ វិទ្យុខូចហើយ",
+      "អានហើយ ខ្ញុំឃ្លាន"
+     ],
+     "a": "នៅ ខ្ញុំអានតែចំណងជើង"
+    },
+    {
+     "t": "g",
+     "q": "___អត្ថបទនេះវែងពេក គ្មានអ្នកណាចង់អានទេ",
+     "fr": "Le titre de cet article est trop long, personne n'a envie de le lire.",
+     "opts": [
+      "ចំណងជើង",
+      "វិទ្យុ",
+      "ចោរ"
+     ],
+     "a": "ចំណងជើង"
+    },
+    {
+     "t": "o",
+     "fr": "Il y a une bonne nouvelle dans le journal.",
+     "words": [
+      "មាន",
+      "ព័ត៌មានល្អ",
+      "នៅក្នុង",
+      "កាសែត"
+     ],
+     "km": {
+      "fr": "អ្នកអានកាសែតព្រឹកនេះ ហើយអ្នកញញឹម។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "À lire",
+      "À écouter ou à regarder"
+     ],
+     "items": [
+      [
+       "កាសែត",
+       0
+      ],
+      [
+       "ទស្សនាវដ្ដី",
+       0
+      ],
+      [
+       "អត្ថបទ",
+       0
+      ],
+      [
+       "ចំណងជើង",
+       0
+      ],
+      [
+       "វិទ្យុ",
+       1
+      ],
+      [
+       "ប៉ុស្តិ៍ទូរទស្សន៍",
+       1
+      ],
+      [
+       "តន្ត្រី",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អាន",
+       "ស្ដាប់ ឬមើល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Change de chaîne, c'est ennuyeux. »",
+     "toks": [
+      "ប្ដូរ",
+      "កាសែត",
+      "ទៅ វាធុញណាស់"
+     ],
+     "bad": 1,
+     "fix": "ប្ដូរប៉ុស្តិ៍ទូរទស្សន៍ទៅ វាធុញណាស់",
+     "km": {
+      "ctx": "នៅមុខអេក្រង់ អ្នកធុញ។ អ្នកកាន់តេឡេបញ្ជា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « les nouvelles, les informations » en khmer.",
+     "a": [
+      "ព័ត៌មាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីថ្មីៗដែលកើតឡើងក្នុងពិភពលោក។ (ព័ត៌…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំស្ដាប់ព័ត៌មានតាមវិទ្យុ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Quoi de neuf ?",
+     "opts": [
+      "មានព័ត៌មានអីថ្មី?",
+      "មានកាសែតប៉ុន្មាន?",
+      "មានប៉ុស្តិ៍ណាល្អ?"
+     ],
+     "a": "មានព័ត៌មានអីថ្មី?",
+     "km": {
+      "q": "អ្នកជួបមិត្តដែលខានជួបយូរ។ អ្នកចង់ដឹងរឿងថ្មីៗ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ទស្សនាវដ្ដីនេះមានតែរូបតារា គ្មានអីអានទេ",
+     "q": "Que reproche-t-on à ce magazine ?",
+     "opts": [
+      "il est plein de photos de stars, sans vrai contenu",
+      "il est beaucoup trop cher pour ce qu'il est",
+      "il est écrit en trop petits caractères"
+     ],
+     "a": "il est plein de photos de stars, sans vrai contenu",
+     "km": {
+      "q": "ទស្សនាវដ្ដីនេះមិនល្អត្រង់ណា?",
+      "opts": [
+       "រូបច្រើន អក្សរតិច",
+       "ថ្លៃពេក",
+       "អក្សរតូចពេក"
+      ],
+      "a": "រូបច្រើន អក្សរតិច"
+     }
+    },
+    {
+     "t": "g",
+     "q": "តាខ្ញុំបើក___ស្ដាប់ចម្រៀងចាស់ៗ",
+     "fr": "Mon grand-père allume la radio pour écouter de vieilles chansons.",
+     "opts": [
+      "វិទ្យុ",
+      "កាសែត",
+      "អត្ថបទ"
+     ],
+     "a": "វិទ្យុ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "បងមើលប៉ុស្តិ៍ណាញឹកញាប់?",
+     "fr": "Tu regardes souvent quelle chaîne ?",
+     "opts": [
+      "ប៉ុស្តិ៍ព័ត៌មាន រាល់យប់",
+      "ប៉ុស្តិ៍ប៉ូលិស នៅជិតផ្សារ",
+      "រាល់យប់ ខ្ញុំគេងលឿន"
+     ],
+     "a": "ប៉ុស្តិ៍ព័ត៌មាន រាល់យប់"
+    },
+    {
+     "t": "o",
+     "fr": "Qui a écrit cet article ?",
+     "words": [
+      "អ្នកណា",
+      "បានសរសេរ",
+      "អត្ថបទ",
+      "នេះ?"
+     ],
+     "km": {
+      "fr": "អត្ថបទល្អណាស់! អ្នកចង់ដឹងឈ្មោះអ្នកកាសែត។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le journal » en khmer.",
+     "a": [
+      "កាសែត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រដាសធំៗ មានព័ត៌មាន លក់នៅតាមផ្លូវ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je ne lis que les titres. »",
+     "opts": [
+      "ខ្ញុំអានតែចំណងជើងប៉ុណ្ណោះ",
+      "ខ្ញុំអានអត្ថបទទាំងអស់",
+      "ខ្ញុំសរសេរចំណងជើងថ្មី"
+     ],
+     "a": "ខ្ញុំអានតែចំណងជើងប៉ុណ្ណោះ",
+     "km": {
+      "q": "អ្នករវល់។ អ្នកមើលអក្សរធំៗ រួចបិទកាសែត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ព័ត៌មានម៉ោងប្រាំពីរយប់ មានអាកាសធាតុនៅចុងក្រោយ",
+     "q": "Quand annonce-t-on la météo ?",
+     "opts": [
+      "à la fin du journal du soir",
+      "au début du journal du matin",
+      "toutes les heures, à la radio"
+     ],
+     "a": "à la fin du journal du soir",
+     "km": {
+      "q": "គេនិយាយពីភ្លៀងពេលណា?",
+      "opts": [
+       "ក្រោយគេ ពេលយប់",
+       "មុនគេ ពេលព្រឹក",
+       "រាល់ម៉ោង"
+      ],
+      "a": "ក្រោយគេ ពេលយប់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Il paraît que…",
+   "giver": {
+    "A": "Ragged John",
+    "H": "Ragged John"
+   },
+   "story": "Ragged John sait tout sur tout le monde, et la moitié de ce qu'il raconte est inventée. On dit même qu'un dragon tient une auberge ! Apprends à rapporter ce qu'on dit, et à demander d'où vient l'information.",
+   "km": {
+    "title": "គេថា…",
+    "story": "Ragged John ដឹងរឿងគ្រប់គ្នា ហើយពាក់កណ្ដាលគាត់បង្កើតខ្លួនឯង។ គេថា មាននាគមួយបើកផ្ទះសំណាក់! រៀននិយាយពីអ្វីដែលគេនិយាយ ហើយសួររកប្រភព។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "គេថា",
+       "on dit que"
+      ],
+      [
+       "ឮថា",
+       "avoir entendu dire que"
+      ],
+      [
+       "ពាក្យចចាមអារ៉ាម",
+       "la rumeur"
+      ],
+      [
+       "ពិត",
+       "vrai"
+      ],
+      [
+       "ក្លែងក្លាយ",
+       "faux, falsifié"
+      ],
+      [
+       "ប្រភព",
+       "la source"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On dit que ce restaurant est très bon. »",
+     "opts": [
+      "គេថាហាងនេះឆ្ងាញ់ណាស់",
+      "ខ្ញុំគ្រោងបើកហាងនេះ",
+      "គេបិទហាងនេះហើយ"
+     ],
+     "a": "គេថាហាងនេះឆ្ងាញ់ណាស់",
+     "km": {
+      "q": "អ្នកមិនទាន់ទៅទេ តែមិត្តៗនិយាយល្អពីហាងនោះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំឮថាសាលានឹងបិទ តែមិនដឹងថាពិតឬអត់",
+     "q": "Que sait-elle de la fermeture de l'école ?",
+     "opts": [
+      "elle en a entendu parler, sans certitude",
+      "elle l'a lue dans le journal officiel",
+      "elle y travaille, donc elle est sûre"
+     ],
+     "a": "elle en a entendu parler, sans certitude",
+     "km": {
+      "q": "គាត់ដឹងអីពីរឿងបិទសាលា?",
+      "opts": [
+       "ឮគេនិយាយ តែមិនប្រាកដ",
+       "អានក្នុងកាសែត",
+       "គាត់ធ្វើការនៅទីនោះ"
+      ],
+      "a": "ឮគេនិយាយ តែមិនប្រាកដ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "គេថាមានខ្មោចនៅផ្ទះនោះ!",
+     "fr": "On dit que cette maison est hantée !",
+     "opts": [
+      "ខ្ញុំមិនជឿទេ វាជាពាក្យចចាមអារ៉ាម",
+      "ខ្ញុំជួលវាពីររយដុល្លារ",
+      "ខ្ញុំថតវីដេអូរួចហើយ អរគុណ"
+     ],
+     "a": "ខ្ញុំមិនជឿទេ វាជាពាក្យចចាមអារ៉ាម"
+    },
+    {
+     "t": "g",
+     "q": "រូបថតនេះ___ មាននាគញ៉ាំនំបុ័ង!",
+     "fr": "Cette photo est truquée : un dragon qui mange du pain !",
+     "opts": [
+      "ក្លែងក្លាយ",
+      "ពិត",
+      "ស្រស់"
+     ],
+     "a": "ក្លែងក្លាយ"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai entendu dire que tu te maries.",
+     "words": [
+      "ខ្ញុំ",
+      "ឮថា",
+      "បងជិត",
+      "រៀបការ"
+     ],
+     "km": {
+      "fr": "ជិតខាងប្រាប់អ្នកពីមិត្តអ្នក។ អ្នកសួរគាត់ផ្ទាល់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On peut y croire",
+      "Il faut se méfier"
+     ],
+     "items": [
+      [
+       "ពិត",
+       0
+      ],
+      [
+       "ប្រភព",
+       0
+      ],
+      [
+       "ប្រាកដ",
+       0
+      ],
+      [
+       "ស្មោះត្រង់",
+       0
+      ],
+      [
+       "ក្លែងក្លាយ",
+       1
+      ],
+      [
+       "ពាក្យចចាមអារ៉ាម",
+       1
+      ],
+      [
+       "កុហក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ជឿបាន",
+       "ត្រូវប្រយ័ត្ន"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette histoire est vraie, je l'ai vue. »",
+     "toks": [
+      "រឿងនេះ",
+      "ក្លែងក្លាយ",
+      "ខ្ញុំឃើញផ្ទាល់"
+     ],
+     "bad": 1,
+     "fix": "រឿងនេះពិតខ្ញុំឃើញផ្ទាល់",
+     "km": {
+      "ctx": "អ្នកនៅទីនោះ។ អ្នកមិននិយាយតាមគេទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « vrai » en khmer.",
+     "a": [
+      "ពិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិនមែនកុហក មិនមែនក្លែងក្លាយ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គេថាមានទឹកជំនន់នៅបាត់ដំបង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "D'où vient cette information ?",
+     "opts": [
+      "ព័ត៌មាននេះមកពីប្រភពណា?",
+      "ព័ត៌មាននេះចេញម៉ោងប៉ុន្មាន?",
+      "ព័ត៌មាននេះមានអ្នកអានទេ?"
+     ],
+     "a": "ព័ត៌មាននេះមកពីប្រភពណា?",
+     "km": {
+      "q": "គេប្រាប់អ្នករឿងចម្លែក។ អ្នកចង់ដឹងថាអ្នកណានិយាយមុនគេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំចែករំលែកវីដេអូនេះ វាក្លែងក្លាយ",
+     "q": "Pourquoi ne faut-il pas la diffuser ?",
+     "opts": [
+      "elle est fausse",
+      "elle est trop longue",
+      "elle est réservée aux adultes"
+     ],
+     "a": "elle est fausse",
+     "km": {
+      "q": "ហេតុអីមិនត្រូវផ្ញើបន្ត?",
+      "opts": [
+       "វាមិនពិត",
+       "វាវែង",
+       "ហាមក្មេង"
+      ],
+      "a": "វាមិនពិត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___គាត់មានផ្ទះដប់ តែខ្ញុំមិនជឿទេ",
+     "fr": "On dit qu'il a dix maisons, mais je n'y crois pas.",
+     "opts": [
+      "គេថា",
+      "សាក្សី",
+      "ប្រភព"
+     ],
+     "a": "គេថា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ហេតុអីបងដឹងរឿងនេះ?",
+     "fr": "Comment tu sais ça ?",
+     "opts": [
+      "ជិតខាងខ្ញុំប្រាប់",
+      "ព្រោះវាថោកណាស់",
+      "នៅម៉ោងប្រាំបួន"
+     ],
+     "a": "ជិតខាងខ្ញុំប្រាប់"
+    },
+    {
+     "t": "o",
+     "fr": "On dit que le prix de l'essence va augmenter.",
+     "words": [
+      "គេថា",
+      "តម្លៃសាំង",
+      "នឹង",
+      "ឡើង"
+     ],
+     "km": {
+      "fr": "នៅហាងកាហ្វេ គ្រប់គ្នានិយាយពីសាំងថ្លៃនៅខែក្រោយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la source » en khmer.",
+     "a": [
+      "ប្រភព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ កន្លែងដែលព័ត៌មានចេញមកដំបូង។ (ប្រ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« C'est seulement une rumeur. »",
+     "opts": [
+      "វាគ្រាន់តែជាពាក្យចចាមអារ៉ាម",
+      "វាជាការពិតទាំងស្រុង",
+      "វាជាចំណងជើងកាសែត"
+     ],
+     "a": "វាគ្រាន់តែជាពាក្យចចាមអារ៉ាម",
+     "km": {
+      "q": "គ្មានអ្នកណាឃើញផ្ទាល់ទេ។ គេនិយាយតាមគ្នា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឮថាថៅកែយើងចូលនិវត្តន៍ខែក្រោយ តែកុំប្រាប់គេ",
+     "q": "Que demande la personne ?",
+     "opts": [
+      "de garder la nouvelle pour soi",
+      "d'organiser une fête",
+      "de féliciter le patron"
+     ],
+     "a": "de garder la nouvelle pour soi",
+     "km": {
+      "q": "គាត់សុំអី?",
+      "opts": [
+       "រក្សាការសម្ងាត់",
+       "រៀបពិធី",
+       "អបអរថៅកែ"
+      ],
+      "a": "រក្សាការសម្ងាត់"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Fait divers",
+   "giver": {
+    "A": "Tamia, crieuse de la Veille de Morgan",
+    "H": "Zanza, crieuse de la Corniche des Flammes"
+   },
+   "story": "Cette nuit, on a volé la cloche du camp ! Un témoin, une victime, un voleur en fuite : il y a de quoi remplir la une. Apprends à raconter un fait divers et à dire ce qui est arrivé à quelqu'un.",
+   "km": {
+    "title": "រឿងយប់មិញ",
+    "story": "យប់មិញ គេលួចជួងរបស់ជំរំ! មានសាក្សី មានជនរងគ្រោះ ហើយចោររត់គេចខ្លួន។ រៀននិទានរឿង ហើយប្រាប់ថាមានអ្វីកើតឡើងលើនរណា។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "note",
+     "label": "Article épinglé à l'auberge des Steppes ardentes",
+     "title": "ជួងរបស់ជំរំត្រូវគេលួច!",
+     "lines": [
+      "យប់មិញ ម៉ោងប្រហែលពីរ ជួងធំរបស់ជំរំត្រូវគេលួច។",
+      "អ្នកយាមប្រាប់ថា គាត់ដេកលក់ ព្រោះផឹកស្រាច្រើនពេក។",
+      "សាក្សីម្នាក់ឃើញមនុស្សទាបពីរនាក់ រត់គេចខ្លួនទៅភ្នំ។",
+      "គេថា ចោរជាពួក Sombrefer តែមិនទាន់ប្រាកដទេ។",
+      "គ្មានជនរងគ្រោះទេ ប៉ុន្តែឆ្កែរបស់ជំរំក៏បាត់ដែរ។",
+      "បើបងប្អូនឃើញជួងនេះ សូមប្រាប់អ្នកយាមថ្មី។"
+     ],
+     "km": {
+      "label": "អត្ថបទនៅផ្ទះសំណាក់"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi le garde n'a-t-il rien vu ?",
+      "opts": [
+       "il avait trop bu et dormait",
+       "il était parti chercher de l'eau",
+       "il surveillait l'autre porte"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកយាមមិនឃើញ?",
+       "opts": [
+        "ស្រវឹង ហើយដេកលក់",
+        "ទៅយកទឹក",
+        "យាមទ្វារផ្សេង"
+       ]
+      }
+     },
+     {
+      "q": "Que sait-on vraiment des voleurs ?",
+      "opts": [
+       "ils étaient deux, et de petite taille",
+       "ce sont des Sombrefer, c'est sûr",
+       "ils ont un chien méchant"
+      ],
+      "km": {
+       "q": "គេដឹងអីពិតប្រាកដពីចោរ?",
+       "opts": [
+        "មានពីរនាក់ មិនខ្ពស់",
+        "ជាពួក Sombrefer ប្រាកដ",
+        "មានឆ្កែកាច"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui a disparu en plus de la cloche ?",
+      "opts": [
+       "un animal",
+       "de l'argent",
+       "un autre garde"
+      ],
+      "km": {
+       "q": "ក្រៅពីជួង អ្វីបាត់ទៀត?",
+       "opts": [
+        "សត្វមួយ",
+        "លុយ",
+        "អ្នកយាមម្នាក់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចោរ",
+       "le voleur"
+      ],
+      [
+       "លួច",
+       "voler, dérober"
+      ],
+      [
+       "ចាប់",
+       "attraper, arrêter"
+      ],
+      [
+       "ភ្លើងឆេះ",
+       "l'incendie"
+      ],
+      [
+       "ទឹកជំនន់",
+       "l'inondation"
+      ],
+      [
+       "សាក្សី",
+       "le témoin"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On m'a volé mon téléphone. »",
+     "opts": [
+      "ខ្ញុំត្រូវគេលួចទូរស័ព្ទ",
+      "ខ្ញុំលួចទូរស័ព្ទគេ",
+      "ខ្ញុំភ្លេចទូរស័ព្ទនៅផ្ទះ"
+     ],
+     "a": "ខ្ញុំត្រូវគេលួចទូរស័ព្ទ",
+     "km": {
+      "q": "អ្នកដាក់ដៃក្នុងហោប៉ៅ៖ ទូរសព្ទបាត់! មនុស្សម្នាក់យកវា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចោររត់គេចខ្លួន តែសាក្សីម្នាក់ឃើញមុខវា",
+     "q": "Comment va-t-on retrouver le voleur ?",
+     "opts": [
+      "quelqu'un a vu son visage",
+      "il a laissé ses chaussures",
+      "la police a filmé sa voiture"
+     ],
+     "a": "quelqu'un a vu son visage",
+     "km": {
+      "q": "គេអាចរកចោរយ៉ាងម៉េច?",
+      "opts": [
+       "មានមនុស្សស្គាល់មុខ",
+       "វាភ្លេចស្បែកជើង",
+       "ប៉ូលិសថតឡាន"
+      ],
+      "a": "មានមនុស្សស្គាល់មុខ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "មានរឿងអីយប់មិញ?",
+     "fr": "Il s'est passé quoi cette nuit ?",
+     "opts": [
+      "មានភ្លើងឆេះផ្ទះមួយ តែគ្មានជនរងគ្រោះទេ",
+      "យប់មិញ ខ្ញុំគេងម៉ោងប្រាំបួន",
+      "មានប៉ុស្តិ៍ថ្មីមួយនៅទូរទស្សន៍"
+     ],
+     "a": "មានភ្លើងឆេះផ្ទះមួយ តែគ្មានជនរងគ្រោះទេ"
+    },
+    {
+     "t": "g",
+     "q": "ចោរនោះ___ប៉ូលិសចាប់ហើយ",
+     "fr": "Ce voleur a été arrêté par la police.",
+     "opts": [
+      "ត្រូវ",
+      "ឲ្យ",
+      "ដោយ"
+     ],
+     "a": "ត្រូវ"
+    },
+    {
+     "t": "o",
+     "fr": "La maison a été emportée par l'inondation.",
+     "words": [
+      "ផ្ទះនោះ",
+      "ត្រូវ",
+      "ទឹកជំនន់",
+      "យកទៅ"
+     ],
+     "km": {
+      "fr": "ទឹកឡើងខ្ពស់ណាស់។ ឥឡូវគ្មានផ្ទះនៅទីនោះទៀតទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Les personnes",
+      "Les catastrophes"
+     ],
+     "items": [
+      [
+       "ចោរ",
+       0
+      ],
+      [
+       "សាក្សី",
+       0
+      ],
+      [
+       "ជនរងគ្រោះ",
+       0
+      ],
+      [
+       "ប៉ូលិស",
+       0
+      ],
+      [
+       "ភ្លើងឆេះ",
+       1
+      ],
+      [
+       "ទឹកជំនន់",
+       1
+      ],
+      [
+       "ព្យុះ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មនុស្ស",
+       "គ្រោះធម្មជាតិ និងភ្លើង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La police a attrapé le voleur. »",
+     "toks": [
+      "ប៉ូលិស",
+      "លួច",
+      "ចោរ",
+      "បានហើយ"
+     ],
+     "bad": 1,
+     "fix": "ប៉ូលិសចាប់ចោរបានហើយ",
+     "km": {
+      "ctx": "ចោររត់ តែប៉ូលិសលឿនជាង។ ឥឡូវចោរជាប់គុក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « voler, dérober » en khmer.",
+     "a": [
+      "លួច"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យករបស់គេ ដោយមិនសុំ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ចោរត្រូវប៉ូលិសចាប់យប់មិញ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Personne n'a été blessé. »",
+     "opts": [
+      "គ្មានអ្នកណារងរបួសទេ",
+      "គ្រប់គ្នារងរបួស",
+      "គ្មានអ្នកណាមកទេ"
+     ],
+     "a": "គ្មានអ្នកណារងរបួសទេ",
+     "km": {
+      "q": "គ្រោះថ្នាក់ធំ តែសំណាង៖ មនុស្សទាំងអស់មិនអីទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដោយសារទឹកជំនន់ ផ្លូវជាតិលេខប្រាំត្រូវបិទ",
+     "q": "Pourquoi ne peut-on pas passer ?",
+     "opts": [
+      "la route est sous l'eau",
+      "il y a un accident de camion",
+      "on répare le pont"
+     ],
+     "a": "la route est sous l'eau",
+     "km": {
+      "q": "ហេតុអីទៅមិនបាន?",
+      "opts": [
+       "ទឹកពេញផ្លូវ",
+       "ឡានធំបុកគ្នា",
+       "គេជួសជុលស្ពាន"
+      ],
+      "a": "ទឹកពេញផ្លូវ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ឆ្កែខាំ ពេលដើរទៅផ្សារ",
+     "fr": "J'ai été mordu par un chien en allant au marché.",
+     "opts": [
+      "ត្រូវ",
+      "បាន",
+      "នឹង"
+     ],
+     "a": "ត្រូវ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "បងឃើញចោរទេ?",
+     "fr": "Tu as vu le voleur ?",
+     "opts": [
+      "ឃើញ! វារត់ទៅរកទន្លេ",
+      "ឃើញ! វាជាប្រភពល្អ",
+      "អត់ទេ ខ្ញុំលួចវា"
+     ],
+     "a": "ឃើញ! វារត់ទៅរកទន្លេ"
+    },
+    {
+     "t": "o",
+     "fr": "Le témoin a tout raconté à la police.",
+     "words": [
+      "សាក្សី",
+      "បានប្រាប់",
+      "ប៉ូលិស",
+      "ទាំងអស់"
+     ],
+     "km": {
+      "fr": "គាត់ឃើញគ្រប់យ៉ាង ហើយគាត់មិនលាក់អ្វីទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le voleur » en khmer.",
+     "a": [
+      "ចោរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សអាក្រក់ដែលលួចរបស់គេ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« L'incendie a commencé dans la cuisine. »",
+     "opts": [
+      "ភ្លើងឆេះចាប់ផ្ដើមពីផ្ទះបាយ",
+      "ភ្លើងឆេះរលត់នៅផ្ទះបាយ",
+      "ទឹកជំនន់ចូលដល់ផ្ទះបាយ"
+     ],
+     "a": "ភ្លើងឆេះចាប់ផ្ដើមពីផ្ទះបាយ",
+     "km": {
+      "q": "អ្នកភ្លេចបិទចង្ក្រាន… ហើយផ្ទះទាំងមូលឆេះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជនរងគ្រោះអាយុសែសិបឆ្នាំ ឥឡូវនៅមន្ទីរពេទ្យ",
+     "q": "Où se trouve la victime ?",
+     "opts": [
+      "à l'hôpital",
+      "chez elle",
+      "au poste de police"
+     ],
+     "a": "à l'hôpital",
+     "km": {
+      "q": "ជនរងគ្រោះនៅឯណា?",
+      "opts": [
+       "កន្លែងមានគ្រូពេទ្យ",
+       "នៅផ្ទះ",
+       "នៅប៉ុស្តិ៍ប៉ូលិស"
+      ],
+      "a": "កន្លែងមានគ្រូពេទ្យ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "En direct des Steppes",
+   "giver": {
+    "A": "Ragged John",
+    "H": "Ragged John"
+   },
+   "story": "Ragged John s'est trouvé une vocation : reporter ! Il pose ses questions à tout le monde et répète les réponses… à sa façon. Apprends à rapporter fidèlement une question et une réponse.",
+   "km": {
+    "title": "ផ្សាយផ្ទាល់",
+    "story": "Ragged John ចង់ធ្វើអ្នកកាសែត! គាត់សួរគ្រប់គ្នា ហើយនិយាយចម្លើយឡើងវិញ… តាមរបៀបគាត់។ រៀនប្រាប់គេថាអ្នកណាសួរអី ឆ្លើយអី។"
+   },
+   "co": {
+    "title": "Micro ouvert à la Corniche",
+    "km": {
+     "title": "សួរអ្នកដើរផ្លូវ"
+    },
+    "lines": [
+     {
+      "who": "Ragged John",
+      "v": "m",
+      "km": "សួស្តី! ផ្សាយផ្ទាល់ពី Steppes ardentes! បងឃើញនាគទេ?"
+     },
+     {
+      "who": "La passante",
+      "v": "f",
+      "km": "ឃើញ! វាហោះលើផ្ទះខ្ញុំ ម៉ោងប្រាំព្រឹក។"
+     },
+     {
+      "who": "Ragged John",
+      "v": "m",
+      "km": "គេថាវាលួចមាន់របស់បងមែនទេ?"
+     },
+     {
+      "who": "La passante",
+      "v": "f",
+      "km": "មិនពិតទេ! វាគ្រាន់តែផឹកទឹកនៅអណ្ដូង។"
+     },
+     {
+      "who": "Ragged John",
+      "v": "m",
+      "km": "អ្នកទស្សនាអើយ! នាងប្រាប់ថានាគញ៉ាំមាន់ដប់ក្បាល!"
+     },
+     {
+      "who": "La passante",
+      "v": "f",
+      "km": "ខ្ញុំមិនបាននិយាយអញ្ចឹងទេ! លុបវីដេអូនេះចោលទៅ!"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'a fait le dragon, d'après la femme ?",
+      "opts": [
+       "il a bu de l'eau",
+       "il a mangé des poules",
+       "il a brûlé un toit"
+      ],
+      "km": {
+       "q": "តាមស្រីនោះ នាគធ្វើអី?",
+       "opts": [
+        "ស្រេកទឹក ហើយផឹក",
+        "ញ៉ាំមាន់",
+        "ដុតដំបូល"
+       ]
+      }
+     },
+     {
+      "q": "Que fait le reporter ?",
+      "opts": [
+       "il déforme ses paroles",
+       "il lui pose des questions indiscrètes",
+       "il refuse de la filmer"
+      ],
+      "km": {
+       "q": "អ្នកកាសែតធ្វើអី?",
+       "opts": [
+        "និយាយខុសពីអ្វីដែលនាងនិយាយ",
+        "សួររឿងផ្ទាល់ខ្លួន",
+        "មិនព្រមថត"
+       ]
+      }
+     },
+     {
+      "q": "Que demande la femme à la fin ?",
+      "opts": [
+       "d'effacer la vidéo",
+       "de recommencer l'interview",
+       "d'être payée"
+      ],
+      "km": {
+       "q": "ចុងក្រោយ នាងសុំអី?",
+       "opts": [
+        "យកវីដេអូចេញ",
+        "សួរម្ដងទៀត",
+        "ឲ្យលុយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រាប់ថា",
+       "dire (à quelqu'un) que"
+      ],
+      [
+       "សួរថា",
+       "demander si, ce que"
+      ],
+      [
+       "ឆ្លើយថា",
+       "répondre que"
+      ],
+      [
+       "ព្រឹត្តិការណ៍",
+       "l'événement"
+      ],
+      [
+       "ផ្សាយផ្ទាល់",
+       "en direct"
+      ],
+      [
+       "ថតវីដេអូ",
+       "filmer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il m'a dit qu'il était malade. »",
+     "opts": [
+      "គាត់ប្រាប់ខ្ញុំថាគាត់ឈឺ",
+      "គាត់សួរខ្ញុំថាខ្ញុំឈឺទេ",
+      "ខ្ញុំប្រាប់គាត់ថាខ្ញុំឈឺ"
+     ],
+     "a": "គាត់ប្រាប់ខ្ញុំថាគាត់ឈឺ",
+     "km": {
+      "q": "គាត់តេមក៖ «ខ្ញុំឈឺ»។ អ្នកប្រាប់ថៅកែ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់សួរថា យើងចង់ទៅជាមួយឬទេ",
+     "q": "Qu'a-t-il demandé ?",
+     "opts": [
+      "si nous voulions l'accompagner",
+      "où nous étions partis",
+      "avec qui nous étions"
+     ],
+     "a": "si nous voulions l'accompagner",
+     "km": {
+      "q": "គាត់សួរអី?",
+      "opts": [
+       "យើងទៅជាមួយគ្នាទេ",
+       "យើងទៅណា",
+       "យើងនៅជាមួយអ្នកណា"
+      ],
+      "a": "យើងទៅជាមួយគ្នាទេ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "គាត់ឆ្លើយថាម៉េច?",
+     "fr": "Qu'est-ce qu'il a répondu ?",
+     "opts": [
+      "គាត់ឆ្លើយថាគាត់មិនដឹងទេ",
+      "គាត់ថតវីដេអូក្នុងផ្សារ",
+      "គាត់រស់នៅជិតសមុទ្រ"
+     ],
+     "a": "គាត់ឆ្លើយថាគាត់មិនដឹងទេ"
+    },
+    {
+     "t": "g",
+     "q": "ម៉ាក់___ថ្ងៃនេះកុំទៅក្រៅ",
+     "fr": "Maman a dit de ne pas sortir aujourd'hui.",
+     "opts": [
+      "ប្រាប់ថា",
+      "សួរថា",
+      "ថតវីដេអូ"
+     ],
+     "a": "ប្រាប់ថា"
+    },
+    {
+     "t": "o",
+     "fr": "Le journaliste a demandé si j'avais vu l'accident.",
+     "words": [
+      "អ្នកកាសែត",
+      "សួរថា",
+      "ខ្ញុំឃើញគ្រោះថ្នាក់",
+      "ឬទេ"
+     ],
+     "km": {
+      "fr": "អ្នកកាសែតម្នាក់កាន់មីក្រូហ្វូន៖ «បងឃើញទេ?» អ្នកប្រាប់មិត្ត។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Avec la voix",
+      "Avec la caméra"
+     ],
+     "items": [
+      [
+       "ប្រាប់ថា",
+       0
+      ],
+      [
+       "សួរថា",
+       0
+      ],
+      [
+       "ឆ្លើយថា",
+       0
+      ],
+      [
+       "និយាយ",
+       0
+      ],
+      [
+       "ថតវីដេអូ",
+       1
+      ],
+      [
+       "ផ្សាយផ្ទាល់",
+       1
+      ],
+      [
+       "ថតរូប",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ប្រើមាត់",
+       "ប្រើម៉ាស៊ីនថត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Elle a répondu qu'elle était d'accord. »",
+     "toks": [
+      "នាង",
+      "សួរថា",
+      "នាងយល់ស្រប"
+     ],
+     "bad": 1,
+     "fix": "នាងឆ្លើយថានាងយល់ស្រប",
+     "km": {
+      "ctx": "អ្នកសួរ ហើយនាងនិយាយថា «បាន!»។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'événement » en khmer.",
+     "a": [
+      "ព្រឹត្តិការណ៍"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ រឿងសំខាន់ដែលកើតឡើង៖ បុណ្យ ការប្រកួត…(ព្រឹត្តិ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ប្រាប់ថាថ្ងៃស្អែកមានព្រឹត្តិការណ៍ធំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« On regarde le match en direct. »",
+     "opts": [
+      "យើងមើលបាល់ទាត់ផ្សាយផ្ទាល់",
+      "យើងលេងបាល់ទាត់នៅសួន",
+      "យើងថតវីដេអូបាល់ទាត់"
+     ],
+     "a": "យើងមើលបាល់ទាត់ផ្សាយផ្ទាល់",
+     "km": {
+      "q": "ការប្រកួតកំពុងលេងឥឡូវនេះ ហើយអ្នកមើលតាមទូរទស្សន៍។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អ្នកទស្សនាទាំងអស់ក្រោកឈរ ហើយទះដៃ",
+     "q": "Comment le public a-t-il réagi ?",
+     "opts": [
+      "avec enthousiasme",
+      "en silence",
+      "en partant avant la fin"
+     ],
+     "a": "avec enthousiasme",
+     "km": {
+      "q": "អ្នកមើលធ្វើយ៉ាងម៉េច?",
+      "opts": [
+       "សប្បាយចិត្តណាស់",
+       "នៅស្ងៀម",
+       "ចេញមុនចប់"
+      ],
+      "a": "សប្បាយចិត្តណាស់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំសួរថាម៉ោងប៉ុន្មាន គាត់___ម៉ោងប្រាំ",
+     "fr": "J'ai demandé l'heure, il a répondu qu'il était cinq heures.",
+     "opts": [
+      "ឆ្លើយថា",
+      "សួរថា",
+      "គេថា"
+     ],
+     "a": "ឆ្លើយថា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "គ្រូប្រាប់ថាម៉េចពីកូនយើង?",
+     "fr": "Qu'a dit le professeur sur notre enfant ?",
+     "opts": [
+      "គាត់ប្រាប់ថាវារៀនពូកែ",
+      "គាត់សួរថាម៉ោងប៉ុន្មាន",
+      "គាត់មានកូនបីនាក់"
+     ],
+     "a": "គាត់ប្រាប់ថាវារៀនពូកែ"
+    },
+    {
+     "t": "o",
+     "fr": "Ne filme pas les gens sans demander.",
+     "words": [
+      "កុំថតវីដេអូ",
+      "មនុស្ស",
+      "ដោយ",
+      "មិនសុំ"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នកលើកទូរសព្ទថតអ្នកដើរផ្លូវ។ វាមិនល្អទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « demander si » en khmer.",
+     "a": [
+      "សួរថា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គាត់ … «បងទៅណា?»។ (សួរ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Elle m'a demandé où j'habitais. »",
+     "opts": [
+      "នាងសួរខ្ញុំថាខ្ញុំរស់នៅឯណា",
+      "នាងប្រាប់ខ្ញុំថានាងរស់នៅឯណា",
+      "នាងឆ្លើយថាខ្ញុំរស់នៅទីនេះ"
+     ],
+     "a": "នាងសួរខ្ញុំថាខ្ញុំរស់នៅឯណា",
+     "km": {
+      "q": "«បងរស់នៅឯណា?» នាងចង់ដឹង។ អ្នកប្រាប់រឿងនេះទៅមិត្ត។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ប្រាប់ថាមកម៉ោងប្រាំបី តែឥឡូវម៉ោងដប់ហើយ",
+     "q": "Quel est le problème ?",
+     "opts": [
+      "il n'a pas tenu parole sur l'heure",
+      "il a oublié l'adresse",
+      "il est arrivé trop tôt"
+     ],
+     "a": "il n'a pas tenu parole sur l'heure",
+     "km": {
+      "q": "មានបញ្ហាអី?",
+      "opts": [
+       "មិនមកតាមម៉ោងដែលនិយាយ",
+       "ភ្លេចអាសយដ្ឋាន",
+       "មកមុនម៉ោង"
+      ],
+      "a": "មិនមកតាមម៉ោងដែលនិយាយ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Vrai ou faux ?",
+   "giver": {
+    "A": "Tamia, crieuse de la Veille de Morgan",
+    "H": "Zanza, crieuse de la Corniche des Flammes"
+   },
+   "story": "Une publicité promet un anneau magique pour cinq pièces d'or, et la moitié du camp a déjà payé. Il est temps d'apprendre à vérifier ! Apprends à parler d'arnaques, de commentaires et de vérité.",
+   "km": {
+    "title": "ពិត ឬមិនពិត?",
+    "story": "ពាណិជ្ជកម្មមួយលក់ចិញ្ចៀនវេទមន្តតម្លៃប្រាំកាក់មាស ហើយមនុស្សពាក់កណ្ដាលបង់លុយហើយ។ រៀនពិនិត្យមើលការពិត! រៀននិយាយពីការបោក មតិយោបល់ និងការពិត។"
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ការពិត",
+       "la vérité"
+      ],
+      [
+       "បោក",
+       "tromper, arnaquer"
+      ],
+      [
+       "ចាញ់បោក",
+       "se faire avoir"
+      ],
+      [
+       "មតិយោបល់",
+       "le commentaire"
+      ],
+      [
+       "លុប",
+       "effacer, supprimer"
+      ],
+      [
+       "តាមដាន",
+       "suivre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je me suis fait avoir. »",
+     "opts": [
+      "ខ្ញុំចាញ់បោកគេហើយ",
+      "ខ្ញុំបោកគេហើយ",
+      "ខ្ញុំឈ្នះគេហើយ"
+     ],
+     "a": "ខ្ញុំចាញ់បោកគេហើយ",
+     "km": {
+      "q": "អ្នកទិញទូរសព្ទតាមអ៊ីនធឺណិត ហើយបានប្រអប់ទទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មនុស្សមួយលាននាក់តាមដានគាត់នៅលើបណ្ដាញសង្គម",
+     "q": "Que sait-on de cette personne ?",
+     "opts": [
+      "elle est très suivie en ligne",
+      "elle a perdu tous ses amis",
+      "elle vient d'arrêter internet"
+     ],
+     "a": "elle est très suivie en ligne",
+     "km": {
+      "q": "គាត់ជាមនុស្សបែបណា?",
+      "opts": [
+       "មានអ្នកមើលច្រើនណាស់",
+       "បាត់មិត្តអស់",
+       "ឈប់ប្រើអ៊ីនធឺណិត"
+      ],
+      "a": "មានអ្នកមើលច្រើនណាស់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ពាណិជ្ជកម្មនេះល្អទេ?",
+     "fr": "Elle est bien, cette publicité ?",
+     "opts": [
+      "ស្អាត តែមិនមែនការពិតទេ",
+      "ស្អាត ខ្ញុំញ៉ាំវាហើយ",
+      "មិនដឹងទេ សួរចោរទៅ"
+     ],
+     "a": "ស្អាត តែមិនមែនការពិតទេ"
+    },
+    {
+     "t": "g",
+     "q": "កុំផ្ញើលុយ! គេចង់___បង",
+     "fr": "N'envoie pas d'argent ! On veut t'arnaquer.",
+     "opts": [
+      "បោក",
+      "ជួយ",
+      "តាមដាន"
+     ],
+     "a": "បោក"
+    },
+    {
+     "t": "o",
+     "fr": "Dis-moi la vérité, s'il te plaît.",
+     "words": [
+      "ប្រាប់",
+      "ការពិត",
+      "មកខ្ញុំ",
+      "មក"
+     ],
+     "km": {
+      "fr": "មិត្តអ្នកលាក់អ្វីមួយ។ អ្នកមិនខឹងទេ តែអ្នកចង់ដឹង។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Sur les réseaux",
+      "Une arnaque"
+     ],
+     "items": [
+      [
+       "មតិយោបល់",
+       0
+      ],
+      [
+       "តាមដាន",
+       0
+      ],
+      [
+       "ចែករំលែក",
+       0
+      ],
+      [
+       "លុប",
+       0
+      ],
+      [
+       "បោក",
+       1
+      ],
+      [
+       "ចាញ់បោក",
+       1
+      ],
+      [
+       "ក្លែងក្លាយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "បណ្ដាញសង្គម",
+       "មិនស្មោះត្រង់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Supprime ce commentaire, il est méchant. »",
+     "toks": [
+      "តាមដាន",
+      "មតិយោបល់",
+      "នេះទៅ វាអាក្រក់"
+     ],
+     "bad": 0,
+     "fix": "លុបមតិយោបល់នេះទៅ វាអាក្រក់",
+     "km": {
+      "ctx": "ក្រោមរូបថតអ្នក មានពាក្យអាក្រក់។ អ្នកមិនចង់ឃើញវាទៀតទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la vérité » en khmer.",
+     "a": [
+      "ការពិត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្ទុយពីពាក្យកុហក។ (ការ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កុំចាញ់បោកពាណិជ្ជកម្ម"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Lis les commentaires avant d'acheter. »",
+     "opts": [
+      "អានមតិយោបល់មុនពេលទិញ",
+      "សរសេរមតិយោបល់ក្រោយពេលទិញ",
+      "លុបមតិយោបល់មុនពេលទិញ"
+     ],
+     "a": "អានមតិយោបល់មុនពេលទិញ",
+     "km": {
+      "q": "មិត្តអ្នកចង់ទិញអ្វីមួយតាមអ៊ីនធឺណិត។ អ្នកឲ្យគំនិតល្អ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "វាថោកពេក ប្រាកដជាមានបញ្ហាអីហើយ",
+     "q": "Pourquoi se méfie-t-elle ?",
+     "opts": [
+      "le prix est trop bas pour être honnête",
+      "le vendeur parle trop vite",
+      "l'objet est déjà cassé"
+     ],
+     "a": "le prix est trop bas pour être honnête",
+     "km": {
+      "q": "ហេតុអីគាត់មិនទុកចិត្ត?",
+      "opts": [
+       "តម្លៃមិនធម្មតា",
+       "អ្នកលក់និយាយលឿន",
+       "របស់ខូច"
+      ],
+      "a": "តម្លៃមិនធម្មតា"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ព័ត៌មានកម្ពុជារាល់ថ្ងៃ ទោះបីនៅឆ្ងាយ",
+     "fr": "Je suis l'actualité du Cambodge tous les jours, même de loin.",
+     "opts": [
+      "តាមដាន",
+      "លុប",
+      "បោក"
+     ],
+     "a": "តាមដាន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "ខ្ញុំឈ្នះមួយលានដុល្លារ! គេសុំលេខសម្ងាត់ខ្ញុំ",
+     "fr": "J'ai gagné un million de dollars ! On me demande mon code secret.",
+     "opts": [
+      "កុំឲ្យ! គេកំពុងបោកបង",
+      "ឲ្យទៅ! អ៊ីនធឺណិតយឺត",
+      "អបអរសាទរ! បាយឆ្អិនហើយ"
+     ],
+     "a": "កុំឲ្យ! គេកំពុងបោកបង"
+    },
+    {
+     "t": "o",
+     "fr": "Il y a trop de publicité à la télévision.",
+     "words": [
+      "នៅទូរទស្សន៍",
+      "មាន",
+      "ពាណិជ្ជកម្ម",
+      "ច្រើនពេក"
+     ],
+     "km": {
+      "fr": "រៀងរាល់ដប់នាទី កុនឈប់ ហើយគេលក់សាប៊ូ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « tromper, arnaquer » en khmer.",
+     "a": [
+      "បោក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យគេជឿរឿងមិនពិត ដើម្បីយកលុយគេ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« La vérité finit toujours par se savoir. »",
+     "opts": [
+      "ការពិតគង់តែគេដឹងទេ",
+      "ការពិតគ្មានអ្នកណាដឹងទេ",
+      "ការពិតនៅក្នុងកាសែតទាំងអស់"
+     ],
+     "a": "ការពិតគង់តែគេដឹងទេ",
+     "km": {
+      "q": "គាត់លាក់រឿងនេះយូរហើយ តែថ្ងៃណាមួយនឹងបែក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់លុបគណនីរបស់គាត់ ព្រោះធុញមតិយោបល់អាក្រក់",
+     "q": "Pourquoi a-t-il fermé son compte ?",
+     "opts": [
+      "il en avait assez des messages méchants",
+      "il avait oublié son mot de passe",
+      "il changeait de téléphone"
+     ],
+     "a": "il en avait assez des messages méchants",
+     "km": {
+      "q": "ហេតុអីគាត់ឈប់ប្រើ?",
+      "opts": [
+       "ពាក្យអាក្រក់ច្រើនពេក",
+       "ភ្លេចលេខសម្ងាត់",
+       "ប្ដូរទូរសព្ទ"
+      ],
+      "a": "ពាក្យអាក្រក់ច្រើនពេក"
+     }
+    }
+   ]
+  }
+ ]
+}

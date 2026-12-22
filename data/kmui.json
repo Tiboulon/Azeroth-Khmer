@@ -164,7 +164,24 @@
   "Cette unité arrive bientôt.": "មេរៀននេះនឹងមកដល់ឆាប់ៗ។",
   "Termine d'abord l'unité d'avant.": "សូមបញ្ចប់មេរៀនមុនសិន។",
   "Grebmar siffle : la meute revient !": "Grebmar ហួច៖ ឆ្កែត្រឡប់មកវិញ!",
-  "Un molosse s'enfuit": "ឆ្កែមួយរត់ចេញ"
+  "Un molosse s'enfuit": "ឆ្កែមួយរត់ចេញ",
+  "Des renforts arrivent !": "ជំនួយសត្រូវមកដល់!",
+  "Un renfort tombe": "សត្រូវម្នាក់ដួល",
+  "Un pylône s'éteint": "បង្គោលមួយរលត់",
+  "Tous les pylônes sont éteints !": "បង្គោលរលត់អស់ហើយ!",
+  "Intouchable : ton coup rebondit": "វាយមិនចូលទេ!",
+  "Le bouclier tombe !": "ខែលធ្លាក់ហើយ!",
+  "Cristal : réponds juste, et le boss devient vulnérable": "គ្រីស្តាល់៖ ឆ្លើយត្រូវ ហើយអ្នកអាចវាយវាបាន",
+  "vulnérable": "វាយបាន",
+  "· vulnérable": "· វាយបាន",
+  "intouchable : vise le cristal": "វាយមិនចូល៖ រកគ្រីស្តាល់",
+  "pylônes éteints": "បង្គោលរលត់អស់",
+  "plaie ouverte : réponds juste pour la refermer": "មានរបួស៖ ឆ្លើយត្រូវដើម្បីបិទវា",
+  "La plaie se referme": "របួសបិទហើយ",
+  "Plaie ouverte": "មានរបួស",
+  "La toile te retient !": "សំណាញ់ពីងពាងចាប់អ្នក!",
+  "Cho'Rush soigne le roi (+1 cran)": "Cho'Rush ព្យាបាលស្ដេច (+1)",
+  "Une vague de Qiraji !": "ទាហាន Qiraji មកដល់!"
  },
  "rx": [
   [
@@ -414,6 +431,110 @@
   [
    "^Les molosses te mordent −(\\d+)$",
    "ឆ្កែខាំអ្នក −$1"
+  ],
+  [
+   "^(\\d+) pylônes? à éteindre$",
+   "បង្គោល #1 ទៀត"
+  ],
+  [
+   "^(\\d+) renforts? : −(\\d+) PV par question$",
+   "សត្រូវថែម #1៖ −$2 PV ក្នុងមួយសំណួរ"
+  ],
+  [
+   "^Renforts −(\\d+)$",
+   "សត្រូវថែម −$1"
+  ],
+  [
+   "^(.+) : une question de l'unité (.+)\\. Réussis-la, et ton coup sera critique\\.$",
+   "$1៖ សំណួរពីមេរៀន $2។ ឆ្លើយត្រូវ ហើយអ្នកនឹងវាយខ្លាំង (critique)។"
+  ],
+  [
+   "^(.+) : une réponse de trop s'est glissée ici$",
+   "$1៖ មានចម្លើយមួយលើស"
+  ],
+  [
+   "^(.+) : attends que ta réponse ne brûle plus pour la toucher$",
+   "$1៖ ចាំឲ្យចម្លើយឈប់ឆេះ សឹមចុច"
+  ],
+  [
+   "^(.+) : réponds en moins de 12 secondes$",
+   "$1៖ ឆ្លើយមុន ១២ វិនាទី"
+  ],
+  [
+   "^(.+) : une erreur coûte le double$",
+   "$1៖ ខុសម្ដង ខាតពីរដង"
+  ],
+  [
+   "^(.+) : ton pouvoir de classe est interdit$",
+   "$1៖ ហាមប្រើអំណាចរបស់អ្នក"
+  ],
+  [
+   "^(.+) : une réponse est changée en grenouille pendant (\\d+) s$",
+   "$1៖ ចម្លើយមួយក្លាយជាកង្កែប #2 វិនាទី"
+  ],
+  [
+   "^(.+) : ne réponds pas avant (\\d+) s$",
+   "$1៖ កុំទាន់ឆ្លើយ ចាំ #2 វិនាទី"
+  ],
+  [
+   "^(.+) : réponds dans les (\\d+) s$",
+   "$1៖ ឆ្លើយក្នុង #2 វិនាទី"
+  ],
+  [
+   "^(.+) : tu peux répondre$",
+   "$1៖ ឆ្លើយបានហើយ"
+  ],
+  [
+   "^(.+) : trop tard$",
+   "$1៖ យឺតហើយ"
+  ],
+  [
+   "^Brûlé ! −(\\d+)$",
+   "រលាក! −$1"
+  ],
+  [
+   "^Trop tôt ! −(\\d+)$",
+   "លឿនពេក! −$1"
+  ],
+  [
+   "^Trop lent ! −(\\d+)$",
+   "យឺតពេក! −$1"
+  ],
+  [
+   "^Recalé −(\\d+)$",
+   "ធ្លាក់ហើយ −$1"
+  ],
+  [
+   "^Plaie ouverte −(\\d+)$",
+   "មានរបួស −$1"
+  ],
+  [
+   "^filet : (\\d+) coups$",
+   "សំណាញ់៖ ចុច #1 ដង"
+  ],
+  [
+   "^prochaine morsure : −(\\d+)$",
+   "ខាំលើកក្រោយ៖ −$1"
+  ],
+  [
+   "^PV max −(\\d+)$",
+   "ជីវិតអតិបរមា −$1"
+  ],
+  [
+   "^Bombe ! (\\d+) secondes, (\\d+) PV si tu te trompes$",
+   "គ្រាប់បែក! #1 វិនាទី បើខុស ខាត $2 PV"
+  ],
+  [
+   "^(.+) : les réponses tournent toutes les (\\d+) s !$",
+   "$1៖ ចម្លើយវិលរៀងរាល់ #2 វិនាទី!"
+  ],
+  [
+   "^(.+) : (\\d+) s$",
+   "$1៖ #2 វិនាទី"
+  ],
+  [
+   "^×(\\d+) \\(−(\\d+) PV par question\\)$",
+   "×$1 (−$2 PV ក្នុងមួយសំណួរ)"
   ]
  ]
 }
