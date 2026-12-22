@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.93.2 — Le DELK
+*22 décembre 2026*
+
+- Les examens finaux deviennent le DELK A1 (la Voile sanglante) et le DELK A2 (Ahn'Qiraj) : le Diplôme d'études en langue khmère d'Azeroth. Les épreuves et tes notes ne changent pas.
+- Les six Préparations DELF s'appellent maintenant Préparations DELK.
+
 ## 0.93.1 — Vérification complète
 *22 décembre 2026*
 

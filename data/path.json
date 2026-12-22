@@ -264,7 +264,7 @@
   "icon": "quest",
   "color": "#7fc8ff",
   "art": "Marais des Chagrins",
-  "what": "L'examen A1 est réussi. Medivh te propose trois façons de continuer, de la plus guidée à la plus rude.",
+  "what": "Le DELK A1 est réussi. Medivh te propose trois façons de continuer, de la plus guidée à la plus rude.",
   "gain": [
    "Douze unités, jusqu'au niveau 60",
    "De nouveaux donjons et un nouvel équipement"
@@ -350,7 +350,7 @@
   "icon": "dungeon",
   "color": "#ff8a5a",
   "art": "Steppes ardentes",
-  "what": "Tu es niveau 60. Cinq raids révisent tout l'A2, et le dernier est l'examen final.",
+  "what": "Tu es niveau 60. Cinq raids révisent tout l'A2, et le dernier est le DELK A2.",
   "gain": [
    "Les sets d'équipement de ta classe",
    "Les fragments de Lame-tonnerre"

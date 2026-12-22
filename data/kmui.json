@@ -186,7 +186,7 @@
   "← Raids": "← Raid",
   "‹ Raids": "‹ Raid",
   "Quête d'accès": "ភារកិច្ចចូល",
-  "Raid 5 · examen final": "Raid 5 · ប្រឡងចុងក្រោយ",
+  "Raid 5 · DELK A2": "Raid 5 · DELK A2",
   "Ouvert": "បើក",
   "examen": "ប្រឡង",
   "Ta bonne réponse rebondira sans blesser le boss… mais une erreur te coûte quand même.": "ចម្លើយត្រូវមិនធ្វើឲ្យវាឈឺទេ តែបើខុស អ្នកនៅតែខាត។",
@@ -223,7 +223,7 @@
   "L'œil se referme": "ភ្នែកបិទវិញ",
   "Un froid soudain": "ត្រជាក់ភ្លាមៗ",
   "Rentrer au camp": "ត្រឡប់ទៅជំរំ",
-  "Préparations DELF": "ត្រៀមប្រឡង DELF",
+  "Préparations DELK": "ត្រៀមប្រឡង DELK",
   "Arbre d'Héritage": "ដើមឈើកេរដំណែល",
   "Héritage": "កេរដំណែល",
   "Raids": "ការវាយលុកធំ",
@@ -762,8 +762,8 @@
    "ឈុតកម្រិត #1៖ $2"
   ],
   [
-   "^(.+) · examen final A2 · sujet ([AB]) · (.+)$",
-   "$1 · ប្រឡង A2 · ប្រធាន $2 · $3"
+   "^(.+) · DELK A2 · sujet ([AB]) · (.+)$",
+   "$1 · DELK A2 · ប្រធាន $2 · $3"
   ],
   [
    "^Épreuve (\\d) / (\\d) · (.+)$",

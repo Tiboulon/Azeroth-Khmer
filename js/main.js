@@ -358,12 +358,12 @@ document.addEventListener('click', e => { if (e.target.closest('[data-tok]') && 
 function partSwitch(c, cur) {
   const a2ok = !!c.exam?.a1?.passed || !!c.a2?.mode;
   if (!a2ok && !examOpen(c)) return '';
-  return `<div class="partsw"><button class="${cur === 'a1' ? 'on' : ''}" data-gopart="a1"><b>A1</b><span>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</span></button><button class="${cur === 'a2' ? 'on' : ''} ${a2ok ? '' : 'locked'}" data-gopart="a2"><b>A2</b><span>${a2ok ? 'niveaux 38 à 60' : 'après l\'examen A1'}</span></button></div>`;
+  return `<div class="partsw"><button class="${cur === 'a1' ? 'on' : ''}" data-gopart="a1"><b>A1</b><span>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</span></button><button class="${cur === 'a2' ? 'on' : ''} ${a2ok ? '' : 'locked'}" data-gopart="a2"><b>A2</b><span>${a2ok ? 'niveaux 38 à 60' : 'après le DELK A1'}</span></button></div>`;
 }
 function wirePartSwitch(c) {
   $$('[data-gopart]').forEach(b => b.onclick = () => {
     const p = b.dataset.gopart;
-    if (p === 'a2' && !(c.exam?.a1?.passed || c.a2?.mode)) return toast('Réussis l\'examen A1 pour ouvrir la partie A2.');
+    if (p === 'a2' && !(c.exam?.a1?.passed || c.a2?.mode)) return toast('Réussis le DELK A1 pour ouvrir la partie A2.');
     c.mapPart = p; saveLocal(); tab = 'map';
     if (p === 'a2') a2View(); else hub();
   });
@@ -371,13 +371,13 @@ function wirePartSwitch(c) {
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
   const st = unitStep(c, isA1); if (st !== undefined) return st;
-  if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'Examen final A1 · la Voile sanglante' };
+  if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'DELK A1 · la Voile sanglante' };
   if (!c.exam?.a1?.passed && !c.a2?.mode) return null;
   if (!c.a2?.mode) return { kind: 'a2', label: 'Partie A2 · le choix de Medivh' };
   const s2 = unitStep(c, u => !isA1(u)); if (s2 !== undefined) return s2;
   const r = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id));
   if (r) return { kind: 'raid', r, label: `${r.code} · ${r.name}${raidReady(c, r.id) ? '' : ' · quête d\'accès'}` };
-  if (D.exam2 && raidsAll(c) && !c.exam?.a2?.passed) return { kind: 'exam2', label: `Examen final A2 · ${D.exam2.title}` };
+  if (D.exam2 && raidsAll(c) && !c.exam?.a2?.passed) return { kind: 'exam2', label: `DELK A2 · ${D.exam2.title}` };
   if (D.exam2 && c.exam?.a2?.passed && !raidDone(c, 'aq40') && D.dungeons.aq40) return { kind: 'cthun', label: 'C\'Thun, l\'œil d\'Ahn\'Qiraj' };
   return null;
 }
@@ -447,10 +447,10 @@ function mapView(c) {
     <div class="u3g">${L.map(u => unitTile(c, u)).join('')}</div>`;
   if (D.exam) {
     const X = c.exam?.a1, open = examOpen(c);
-    h += wideBan('data-exam', zoneArt('Baie-du-Butin'), 'Examen final A1 · la Voile sanglante', `${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}`, !open, RAID.c);
+    h += wideBan('data-exam', zoneArt('Baie-du-Butin'), 'DELK A1 · la Voile sanglante', `${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}`, !open, RAID.c);
   }
   const a2ok = !!c.exam?.a1?.passed || !!c.a2?.mode, M = A2_MODES.find(m => m.id === c.a2?.mode);
-  return h + wideBan('data-a2', zoneArt('Marais des Chagrins'), 'Partie A2 · niveaux 38 à 60', !a2ok ? 'Réussis l\'examen A1 pour l\'ouvrir' : M ? `12 unités · mode ${esc(M.name)}` : 'Medivh t\'attend : choisis ton mode', !a2ok, '#7fc8ff');
+  return h + wideBan('data-a2', zoneArt('Marais des Chagrins'), 'Partie A2 · niveaux 38 à 60', !a2ok ? 'Réussis le DELK A1 pour l\'ouvrir' : M ? `12 unités · mode ${esc(M.name)}` : 'Medivh t\'attend : choisis ton mode', !a2ok, '#7fc8ff');
 }
 // prochaine étape : l'ouvrir directement
 function goNext(c) {
@@ -2899,8 +2899,8 @@ const RAID = { c: '#e05b4b', bg: '#3a1410', fx: 'mist' };
 const EX = id => id === 'a2' ? D.exam2 : D.exam;
 const exTheme = id => isPrep(id) ? PREP_T : id === 'a2' ? dungTheme('aq40') : RAID, exArt = id => isPrep(id) ? zoneArt('Marais des Chagrins', { tint: PREP_T }) : id === 'a2' ? gateArt(dungTheme('aq40'), 'aq40') : zoneArt('Baie-du-Butin');
 const PREP_T = { c: '#a8b8ff', bg: '#181c3a', fx: 'rays' }, isPrep = id => /^p\d/.test(id);
-const exTxt = id => isPrep(id) ? { room: 'Commencer', quit: 'Quitter la préparation ?', lose: 'Tu pourras la recommencer quand tu veux.' } : id === 'a2' ? { go: 'Franchir le mur du Scarabée', room: 'Entrer', quit: 'Quitter la cité ?', name: 'Ahn\'Qiraj, la cité aux visages · examen final A2', head: 'Examen final A2 · Ahn\'Qiraj, la cité aux visages', icon: 'temple' }
-  : { go: 'Monter à l\'abordage', room: 'À l\'abordage !', quit: 'Quitter le repaire ?', name: 'La Voile sanglante · examen final A1', head: 'Examen final A1 · Repaire de la Voile sanglante', icon: 'pirateflag' };
+const exTxt = id => isPrep(id) ? { room: 'Commencer', quit: 'Quitter la préparation ?', lose: 'Tu pourras la recommencer quand tu veux.' } : id === 'a2' ? { go: 'Franchir le mur du Scarabée', room: 'Entrer', quit: 'Quitter la cité ?', name: 'Ahn\'Qiraj, la cité aux visages · DELK A2', head: 'DELK A2 · Ahn\'Qiraj, la cité aux visages', icon: 'temple' }
+  : { go: 'Monter à l\'abordage', room: 'À l\'abordage !', quit: 'Quitter le repaire ?', name: 'La Voile sanglante · DELK A1', head: 'DELK A1 · Repaire de la Voile sanglante', icon: 'pirateflag' };
 let examForce = false;
 // accès direct pour les tests : window.__azkExam(true) ignore la limite d'une tentative par jour
 window.__azkExam = (force, id) => { examForce = !!force; examView(id); };
@@ -2946,7 +2946,7 @@ function examView(id = 'a1') {
   const c = me(), E = EX(id), X = examOf(c, id), T = exTxt(id);
   themeOn(exTheme(id), id === 'a2' ? 'aq40' : undefined); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
   const ready = X.date !== today() || examForce, miss = examAudioMissing(E);
-  app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${exArt(id)}<div class="pshade"></div><button class="pback" data-back>‹ ${id === 'a2' ? 'Raids' : 'Carte'}</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody"><h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
+  app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${exArt(id)}<div class="pshade"></div><button class="pback" data-back>‹ ${id === 'a2' ? 'Raids' : 'Carte'}</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody">${E.short ? `<b style="color:var(--gold);letter-spacing:.06em">${esc(E.short)}</b>` : ''}<h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
     ${loreHTML(esc(E.intro), X.best == null)}
     ${X.best != null ? `<div class="panel cookhead"><div class="row" style="gap:14px">${ringHTML(X.best / 100, fmtPts(X.best), X.passed ? '#5fbf70' : '#ffb35a', 58)}<div class="grow"><b class="ctitle">Meilleure note : ${fmtPts(X.best)} / 100</b><div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}${X.passed ? ' · <span class="ok">Admis</span>' : ''}</div></div></div></div>` : ''}
     <div class="btiles xrooms">${E.rooms.map((r, k) => `<div class="btl" style="--sc:${r.c}">${icon(r.icon, { size: 44, color: r.c, bg: r.bg })}<b>${esc(r.epreuve)}</b><span class="small muted">${esc(r.boss)}</span><em class="xpt">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : '–'} / 25</em></div>`).join('')}</div>
@@ -3162,7 +3162,7 @@ function raidsHTML(c) {
   const T = D.raids.map(r => { const o = raidOpen(c, r), d = raidDone(c, r.id), bs = D.dungeons[r.id].bosses, k = bs.filter(b => bossDone(c, r.id, b)).length;
     return tile(o ? `data-raid="${r.id}"` : `data-rlock="${r.need === 'a2-12' ? 'Termine d\'abord la partie A2-12.' : 'Termine d\'abord le Cœur du Magma et le Repaire d\'Onyxia.'}"`, r.id, r.code, r.name, d ? 'done' : o ? 'cur' : 'lock', d ? '<em>✓</em>' : o ? `<em class="go">${k}/${bs.length}</em>` : lk('niv. 60')); });
   const X = c.exam?.a2, xo = raidsAll(c), xd = raidDone(c, 'aq40');
-  if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · examen final', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
+  if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · DELK A2', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
   const F = fragsOf(c), nf = Object.keys(F.f).length;
   return `<div class="mhead"><h2>Raids · niveau 60</h2><span class="small muted">${nd}/5</span></div><div class="u3g rdg">${T.join('')}</div>
     ${on || nf ? `<button class="tokline small tfl ${F.done ? 'ok' : ''}" data-tf>⚡ <span><b class="q5">Lame-tonnerre</b> : ${F.done ? 'forgée' : `${nf}/${D.frags.length} fragments`}</span></button>` : ''}
@@ -3382,12 +3382,12 @@ function goldenRipple() {
 }
 new MutationObserver(() => { if ($('[data-pond]')) goldenRipple(); }).observe(document.getElementById('app') || document.body, { childList: true });
 
-/* ---- Préparations DELF : une épreuve courte de 25 points toutes les deux unités A2 (quête de Medivh) ---- */
+/* ---- Préparations DELK : une épreuve courte de 25 points toutes les deux unités A2 (quête de Medivh) ---- */
 const prepOpen = (c, p) => !!D.unitById[p.after] && unitDone(c, D.unitById[p.after]);
 function prepsHTML(c) {
   if (!D.preps?.length) return '';
   const X = c.exam?.preps || {}, n = D.preps.filter(p => X[p.id]?.ok).length;
-  return `<div class="mhead"><h2>Préparations DELF</h2><span class="small muted">${n}/6</span></div><div class="prepg">${D.preps.map(p => { const o = prepOpen(c, p), b = X[p.id]; return `<button class="prepb ${b?.ok ? 'ok' : o ? 'on' : 'off'}" ${o ? `data-prep="${p.id}"` : `data-rlock="Termine d'abord l'unité ${esc(p.after.toUpperCase())}."`} aria-label="Préparation ${p.n} : ${esc(p.title)}"><b>${p.n}</b><span>${b ? `${fmtPts(b.best)}/25` : o ? 'à faire' : icon('lock', { frame: false, size: 12, color: '#8d8371' })}</span></button>`; }).join('')}</div>`;
+  return `<div class="mhead"><h2>Préparations DELK</h2><span class="small muted">${n}/6</span></div><div class="prepg">${D.preps.map(p => { const o = prepOpen(c, p), b = X[p.id]; return `<button class="prepb ${b?.ok ? 'ok' : o ? 'on' : 'off'}" ${o ? `data-prep="${p.id}"` : `data-rlock="Termine d'abord l'unité ${esc(p.after.toUpperCase())}."`} aria-label="Préparation ${p.n} : ${esc(p.title)}"><b>${p.n}</b><span>${b ? `${fmtPts(b.best)}/25` : o ? 'à faire' : icon('lock', { frame: false, size: 12, color: '#8d8371' })}</span></button>`; }).join('')}</div>`;
 }
 const wirePreps = c => $$('[data-prep]').forEach(b => b.onclick = () => startPrep(c, D.preps.find(p => p.id === b.dataset.prep)));
 window.__azkPrep = id => { startPrep(me(), D.preps.find(p => p.id === id)); };
@@ -3395,7 +3395,7 @@ async function startPrep(c, p) {
   goPart('a2'); setA2Run(true);
   const us = p.units.map(id => D.unitById[id]), old = shuffle(us.flatMap(u => u.quests.flatMap(q => (q.exam || []).filter(it => ['g', 'e', 'c'].includes(it.t))))).slice(0, 4).map(it => ({ ...it, pts: 1 }));
   const E = { id: p.id, sujets: { A: { co: [p.co], ce: [p.ce], pe: [p.msg] } }, sl: [], slPick: {}, slPts: 1,
-    rooms: [{ id: 'sl', epreuve: `Préparation DELF ${p.n}`, boss: p.title, place: `Medivh · unités ${us.map(u => u.code).join(' et ')}`, icon: 'e_hourglass', c: PREP_T.c, bg: PREP_T.bg, fx: 'rays',
+    rooms: [{ id: 'sl', epreuve: `Préparation DELK ${p.n}`, boss: p.title, place: `Medivh · unités ${us.map(u => u.code).join(' et ')}`, icon: 'e_hourglass', c: PREP_T.c, bg: PREP_T.bg, fx: 'rays',
       story: '« Deux unités derrière toi, dit Medivh en retournant son sablier. Voyons ce qu\'il en reste : une écoute, une lecture, quatre questions de langue et un message. Rien de grave si tu trébuches : c\'est un entrainement. »', rule: 'Une écoute (6 points), un document à lire (6), langue (4) et un message d\'environ 40 mots (9). Tu peux recommencer quand tu veux.', win: 'Le sablier est vide.',
       abil: { id: 'glass', name: 'Sablier de Medivh', desc: 'à la 3e erreur, le sablier se renverse : −1 point, et la question suivante n\'a que 40 secondes.', next: 'la prochaine question sera chronométrée', sec: 40 } }] };
   const it = examItems(c, 'A', E), r = await examRoom(c, E, E.rooms[0], 0, [...it.co, ...it.ce, ...old.map((x, i) => ({ ...x, key: `exam.${p.id}.o${i}` })), ...it.pe]);
@@ -3404,8 +3404,8 @@ async function startPrep(c, p) {
   b.best = Math.max(b.best, r.pts); if (ok) b.ok = 1; b.d = today(); X.preps[p.id] = b;
   const tk = first ? giveTokens(c, 1) : 0; if (first) c.insignia += 1; saveLocal();
   const all = D.preps.every(x => X.preps[x.id]?.ok);
-  if (await results({ title: `Préparation DELF ${p.n} · ${p.title}`, stars: r.pts >= 20 ? 3 : r.pts >= 15 ? 2 : 1, xp: Math.round(rewardXP(us[1], 'quest') * (first ? .5 : .08)), copper: first ? 7500 : rec ? 1500 : 300, loot: [], tk,
-    msg: `<p class="center" style="font-size:1.3rem"><b>${fmtPts(r.pts)} / 25</b></p><p>${ok ? 'Le niveau est là. Au DELF, il faut la moyenne : tu l\'as.' : 'Sous la moyenne pour cette fois : relis les fiches de ces deux unités et recommence.'}</p>${first && all ? '<p style="color:#ffd24a">Six préparations réussies : Medivh te juge prêt pour l\'examen final.</p>' : ''}` + tokMsg(tk, {}, first ? 1 : 0) }) === 'bg') return toBG();
+  if (await results({ title: `Préparation DELK ${p.n} · ${p.title}`, stars: r.pts >= 20 ? 3 : r.pts >= 15 ? 2 : 1, xp: Math.round(rewardXP(us[1], 'quest') * (first ? .5 : .08)), copper: first ? 7500 : rec ? 1500 : 300, loot: [], tk,
+    msg: `<p class="center" style="font-size:1.3rem"><b>${fmtPts(r.pts)} / 25</b></p><p>${ok ? 'Le niveau est là. Au DELK, il faut la moyenne : tu l\'as.' : 'Sous la moyenne pour cette fois : relis les fiches de ces deux unités et recommence.'}</p>${first && all ? '<p style="color:#ffd24a">Six préparations réussies : Medivh te juge prêt pour le DELK A2.</p>' : ''}` + tokMsg(tk, {}, first ? 1 : 0) }) === 'bg') return toBG();
   a2View();
 }
 
