@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.82.3 — Voix : « avoir mal à la gorge »
+*22 décembre 2026*
+
+- ឈឺក « avoir mal à la gorge » : la voix collait ក à ឈឺ, comme une consonne finale. Le mot ក « gorge » se prononce maintenant à part, dans le lexique, les phrases et le dialogue d'A1-08.
+
 ## 0.82.2 — Dictée plus lisible
 *22 décembre 2026*
 

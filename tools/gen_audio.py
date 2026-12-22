@@ -41,6 +41,8 @@ def clean(s):
 # ស « blanc » se prononce សរ : seul, ou après ពណ៌ (sans voyelle ni pied après lui).
 _K = "[\u1780-\u17ff]"
 _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])")
+# ក « gorge, cou » après ឈឺ : la voix le lisait comme la consonne finale de ឈឺ (« chhek ») ; ករ se dit pareil que le mot ក.
+_NECK = re.compile(r"(?<=ឈឺ)ក(?!" + _K + r")")
 WORD_SAY = {"ស": "សរ"}  # mêmes valeurs que WORD_SAY dans js/core.js (mots isolés du lexique)
 
 
@@ -76,7 +78,7 @@ SPOKEN_FIX = {"នៅ": "នៅ។", "ឲ": "ឱ្យ"}
 
 def spoken(t):
     """Texte envoyé à la voix : l'écriture, corrigée là où la prononciation diffère, ៗ développé."""
-    return SPOKEN_FIX.get(t) or _WHITE.sub("សរ", expand_repeat(t))
+    return SPOKEN_FIX.get(t) or _NECK.sub("ករ", _WHITE.sub("សរ", expand_repeat(t)))
 
 
 def review_repeat(texts):
