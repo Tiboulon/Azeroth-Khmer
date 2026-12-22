@@ -122,6 +122,31 @@ def sentences(u):
                 yield ''.join(it['words']), it.get('fr', ''), u['code']
 
 
+def stories():   # récits du mode Hardcore : unités, quêtes, boss, avec leur texte français
+    def walk(x, code):
+        if isinstance(x, list):
+            for v in x:
+                yield from walk(v, code)
+        elif isinstance(x, dict):
+            k = x.get('km')
+            if isinstance(k, dict):
+                for f in ('story', 'intro', 'lore', 'desc', 'text'):
+                    a, b = k.get(f), x.get(f)
+                    for v in (['A', 'H'] if isinstance(a, dict) else [None]):
+                        t = a.get(v, '') if v else a
+                        fr = (b.get(v) or '' if isinstance(b, dict) else b) or ''
+                        if isinstance(t, str) and len(t) > 25:
+                            yield re.sub('<[^>]+>', '', t), re.sub('<[^>]+>', '', fr) if isinstance(fr, str) else '', code
+            for a, v in x.items():
+                if a not in ('items', 'exam', 'co', 'ce', 'qs'):
+                    yield from walk(v, code)
+    for u in UNITS:
+        yield from walk(u, u['code'])
+    for f in ('wow/a2.json', 'raids.json', 'a2.json', 'heritage.json'):
+        if os.path.exists(os.path.join(ROOT, 'data', f)):
+            yield from walk(J(f), 'Récit')
+
+
 def hardcore():
     K = J('kmui.json')
     for a, b in K['ui'].items():
@@ -134,6 +159,7 @@ group('exam', 'ប្រឡង DELK', 'Examens', [*exam('exam/a2.json', 'DELK A2
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
 group('craft', 'មុខរបរ', 'Métiers', crafts())
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
+group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
 group('menu', 'ម៉ឺនុយ (Hardcore)', 'Menus du mode Hardcore', hardcore(), 20)
 out = os.path.join(ROOT, 'data/relecture.json')
 json.dump(groups, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
