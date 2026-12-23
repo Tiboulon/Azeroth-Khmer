@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.2 — Nouvelle icône
+*23 décembre 2026*
+
+- Nouvelle icône : un écu bleu et rouge, les tours d'Angkor et ខ្មែរ en lettres de fronton (police Moul).
+
 ## 0.98.1 — Hardcore : le khmer pour apprendre, le français pour jouer
 *23 décembre 2026*
 
