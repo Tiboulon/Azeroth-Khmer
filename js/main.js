@@ -1589,7 +1589,7 @@ function dungeonView(u) {
   themeOn(dungTheme(did), did);
   let prevDone = true;
   const nb = d.bosses.find(b => !bossDone(c, did, b));
-  const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense ${fl ? 'en plus' : 'spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne)'}.`;
+  const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : fl ? 'Défi réussi. Tu peux le refaire quand tu veux : un objet en plus et or ×1,5 au dernier boss, à chaque fois.' : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne).`;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, did)}${fxCanvas(did, t)}<div class="pshade"></div><button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
   ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}
   <div class="flawl small ${fl ? 'got' : ''}">${fl ? `<b class="flawtag">🛡️ Traversé sans mourir${fl > 1 ? ` (×${fl})` : ''}</b>` : ''}<span class="muted">${flTxt}</span></div>

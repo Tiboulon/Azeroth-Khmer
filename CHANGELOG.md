@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.6 — Traversée sans mourir : texte plus clair
+*23 décembre 2026*
+
+- Un donjon déjà traversé sans mourir annonce maintenant « Défi réussi », et ce que tu gagnes si tu le refais : un objet en plus et or ×1,5 au dernier boss.
+
 ## 0.98.5 — Le bouton Réécouter redit la bonne phrase
 *23 décembre 2026*
 
