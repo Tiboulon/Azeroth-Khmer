@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.99.3 — Translittération : plus aucun trou
+*23 décembre 2026*
+
+- La translittération est complète partout : lexiques, leçons, examens, raids, métiers et Nouvelle Partie+. Environ 1 700 mots ajoutés, surtout pour l'A2 : il n'y a plus de « … ».
+- Les phrases sont mieux découpées en mots : « គេចុះ » se lit « ké choh », et non plus « kéch … ».
+- Corrigé : la voix de « ម្ដងៗ » et de « ដដែលៗ » répétait seulement la fin du mot.
+
 ## 0.99.2 — Enchantement : les runes sans traduction
 *23 décembre 2026*
 

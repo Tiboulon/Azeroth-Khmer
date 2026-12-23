@@ -733,7 +733,7 @@ function optView(c) {
   };
   return `${headCard(clsIcon(k, 48), 'Options', `Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}`, { right: '<button class="btn ghost small" data-news>Nouveautés</button>' })}
   ${segHTML('data-otab', optTab, [['game', 'Lecture'], ['snd', 'Son'], ['voice', 'Voix'], ['acc', 'Compte']])}${body[optTab]()}
-  <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment</p>`;
+  <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment<br>Prononciations : lexique khmer de Google (CC BY 4.0), adapté</p>`;
 }
 // Son : quatre volumes et le mode de la musique
 const SND0 = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };

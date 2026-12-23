@@ -5,6 +5,7 @@
 - exercices à choix : la bonne réponse est dans les options, sans doublon ; mot fautif et phrase à trou bien formés ;
 - répliques jouées à voix haute : que du khmer (un nom en lettres latines ou des guillemets « » empêchent la voix) ;
 - mécanique « gelé sur place » : le nombre de coups est obligatoire ;
+- translittération : aucun mot khmer inconnu de data/translit.json (sinon l'app affiche « … ») ;
 - textes khmers des modes Hardcore : chaque champ « km » remplace un champ français qui existe.
 """
 import glob, json, os, re, sys
@@ -69,5 +70,26 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(o
             h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
         if seen.setdefault(h % 1679616, n) != n:
             bad.append(f"Stèle : « {n} » et « {seen[h % 1679616]} » ont la même clé (memKey dans js/mem.js)")
+# translittération sans trou, avec le découpage de l'app (tools/translit.py)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from translit import holes  # noqa: E402
+D = json.load(open(os.path.join(ROOT, 'data/translit.json'), encoding='utf-8'))
+MX, gaps = max(map(len, D)), {}
+
+
+def texts(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, (list, dict)):
+        for v in (o.values() if isinstance(o, dict) else o):
+            yield from texts(v)
+
+
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True)):
+    if not f.endswith(('changelog.json', 'translit.json', 'repeat.json', 'kmui.json', 'relecture.json')):
+        for t in texts(json.load(open(f, encoding='utf-8'))):
+            for part, run in holes(t, D, MX):
+                gaps.setdefault(part, (run, os.path.relpath(f, ROOT)))
+bad += [f"{f} : translittération manquante pour « {p} » (dans « {r} »), à ajouter à data/translit.json" for p, (r, f) in gaps.items()]
 print('\n'.join(bad) if bad else 'Données : rien à signaler.')
 sys.exit(1 if bad else 0)

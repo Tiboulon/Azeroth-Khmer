@@ -40,8 +40,8 @@ export function looseKm(s) {
 }
 
 let TR = {};
-let TR_KEYS = [];
-export function setTranslit(map) { TR = map; TR_KEYS = Object.keys(map).sort((a, b) => b.length - a.length); }
+let TR_KEYS = [], TR_MAX = 1;
+export function setTranslit(map) { TR = map; TR_KEYS = Object.keys(map).sort((a, b) => b.length - a.length); TR_MAX = TR_KEYS[0]?.length || 1; TRC.clear(); }
 // ៗ répète le mot précédent : ឆាប់ៗ se lit ឆាប់ឆាប់. Le mot est deviné par le plus long mot connu qui précède ;
 // data/repeat.json corrige les cas ambigus (texte → mot répété pour chaque ៗ), même règle que tools/gen_audio.py.
 let REP = {};
@@ -58,26 +58,33 @@ export function expandRepeat(s) {
 }
 // Correction des réponses : ៗ et sa forme développée se valent (តិចៗ = តិចតិច), dans les deux sens
 export const ansKm = s => normKm(expandRepeat(s));
-// Translittération par plus long mot connu ; les segments inconnus restent tels quels.
+// Translittération : la phrase est découpée en mots de data/translit.json, avec le moins de trous puis le moins de mots possible
+// (à égalité, le mot le plus long d'abord). Un mot ne se coupe jamais au milieu d'une syllabe écrite : « គេចុះ » se lit គេ + ចុះ, pas គេច + ុះ.
+// Un segment inconnu donne « … » : tools/check_data.py refuse la mise en ligne s'il en reste un.
+const BASE = /[ក-ឳ]/, TRC = new Map();
 export function translit(s) {
   if (!s || !isKm(s)) return '';
-  let out = [], i = 0, unk = '';
-  const t = expandRepeat(s).replace(/[​\s]/g, '');
-  while (i < t.length) {
-    // Chiffres khmers : ៨០០០ → 8000
-    if (/[០-៩]/.test(t[i])) { if (unk) { out.push('…'); unk = ''; } let n = ''; while (i < t.length && /[០-៩]/.test(t[i])) n += t.charCodeAt(i++) - 0x17E0; out.push(n); continue; }
-    const k = TR_KEYS.find(k => t.startsWith(k, i));
-    if (k) { if (unk) { out.push('…'); unk = ''; } out.push(TR[k]); i += k.length; }
-    else {
-      const ch = t[i];
-      // ponctuation khmère : ។ point, ៖ deux-points (ៗ est déjà développé par expandRepeat)
-      if (ch === '។' || ch === '៖') { if (unk) { out.push('…'); unk = ''; } out.push(ch === '។' ? '.' : ':'); }
-      else if (/[ក-៿]/.test(ch)) unk += ch; else { if (unk) { out.push('…'); unk = ''; } if (ch.trim()) out.push(ch); }
-      i++;
-    }
+  if (TRC.has(s)) return TRC.get(s);
+  const t = expandRepeat(s).replace(/\u200b/g, '').trim(), out = [];
+  if (/^[ក-អ]$|^[ា-៓]+$|^\u17D2[ក-អ]$/.test(t) && t !== 'ស') return '';   // une lettre ou un signe seul (alphabet) : jamais de réponse soufflée
+  for (const m of t.matchAll(/[០-៩]+|[។៖]|[ក-៓៝]+|\s+|[^ក-៝០-៩។៖\s]+/g)) {
+    const x = m[0], ch = x[0];
+    if (/\s/.test(ch)) continue;
+    if (/[០-៩]/.test(ch)) out.push([...x].map(d => d.charCodeAt(0) - 0x17E0).join(''));   // ៨០០០ → 8000
+    else if (ch === '។') out.push('.'); else if (ch === '៖') out.push(':');
+    else if (/[ក-៓]/.test(ch)) out.push(...cutKm(x)); else out.push(x);
   }
-  if (unk) out.push('…');
-  return out.join(' ').replace(/ ([?!.,:])/g, '$1');
+  const r = out.length === 1 && out[0] === '…' ? '' : out.join(' ').replace(/ ([?!.,:])/g, '$1'); if (TRC.size > 4000) TRC.clear(); TRC.set(s, r); return r;
+}
+function cutKm(x) {
+  const n = x.length, ok = i => i === n || BASE.test(x[i]) && x[i - 1] !== '\u17D2', B = Array(n + 1); B[n] = { c: 0 };
+  for (let i = n - 1; i >= 0; i--) {
+    if (i && !ok(i)) continue; let b = null;
+    for (let j = Math.min(n, i + TR_MAX); j > i; j--) if (B[j] && ok(j) && TR[x.slice(i, j)] != null) { const c = B[j].c + 1 + (j - i === 1 ? .4 : j - i === 2 ? .15 : 0); if (!b || c < b.c - 1e-9) b = { c, j, w: TR[x.slice(i, j)] }; }
+    for (let j = i + 1; j <= n; j++) if (ok(j) && B[j]) { const c = B[j].c + 8; if (!b || c < b.c) b = { c, j, w: '…' }; break; }
+    B[i] = b;
+  }
+  const o = []; for (let i = 0; i < n; i = B[i].j) if (B[i].w !== '…' || o[o.length - 1] !== '…') o.push(B[i].w); return o;
 }
 
 /* ---------- Audio ---------- */
