@@ -8,15 +8,15 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
-    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null),
+    opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
   ]);
-  Object.assign(D, { path, crafts, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
@@ -224,14 +224,16 @@ function craftedItem(k) {
   if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
   if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
 }
+// Étoiles d'une recette : une par réussite épique, trois au plus. Maîtrisée : un matériau de moins, et un effet plus fort ou plus long
+export const craftSt = (c, id) => c.craft?.st?.[id] || 0;
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
 export function craftFx(c) {
   const k = c.craft, m = k && D.crafts?.crafts[k.id]; if (!m) return [];
-  const o = [], rec = id => m.rec.find(r => r.id === id), sc = (fx, f) => Object.fromEntries(Object.entries(fx).map(([a, v]) => [a, a === 'time' ? Math.max(1, Math.round(v * f)) : v * f])), Q = [.8, 1, 1.2], t = craftTier(c), b = c.bag || {};
+  const o = [], rec = id => m.rec.find(r => r.id === id), sc = (fx, f) => Object.fromEntries(Object.entries(fx).map(([a, v]) => [a, a === 'time' ? Math.max(1, Math.round(v * f)) : Number.isInteger(v) ? v : v * f])), Q = [.8, 1, 1.2], t = craftTier(c), b = c.bag || {};
   if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(sc(rec(k.tmp.id).fx, Q[k.tmp.q] * (k.id === 'alch' && t >= 2 ? 1.25 : 1)));
   if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (b.c_antid > 0) o.push({ c_antid: 1 }); if (k.legend) o.push({ phoenix: 1 }); }
   if (k.id === 'forge') { o.push({ sparks: 1 }); if (k.weap?.spec === 'weapon' && c.eq?.arme === 'cw') o.push({ crit: .03 }); }
-  if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(sc(rec(r.id).fx, Q[r.q]))); if (t >= 3) o.push({ recruitStats: 5 }); if (k.legend) o.push({ crusader: 1 }); }
+  if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(sc(rec(r.id).fx, Q[r.q] * (craftSt(c, r.id) >= 3 ? 1.1 : 1)))); if (t >= 3) o.push({ recruitStats: 5 }); if (k.legend) o.push({ crusader: 1 }); }
   if (k.id === 'cout') { if (t >= 3) o.push({ recruitHp: .06, recruitStats: 3 }); if (k.legend) o.push({ sellK: .5 }); }
   if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); ['c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 })); if (k.school) o.push({ school: k.school }); }
   return o;
@@ -770,7 +772,7 @@ export function talentsCheck(c) {
 }
 export const respecCost = c => levelOf(c.xp).level * 20;
 export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
-const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, okHeal: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 /* ---------- Arbre d'Héritage (partie A2) : un point par unité A2 terminée ---------- */
 export const herAll = () => (D.heritage?.branches || []).flatMap(b => b.t.map((t, i) => ({ ...t, b: b.id, i })));
 export const herPts = c => D.units.filter(u => !isA1(u) && unitDone(c, u)).length;
@@ -783,7 +785,7 @@ export function herState(c, id) {
 }
 // tomes de la Bibliothèque vivante : unités A2 à 15 étoiles sur 15
 export const herTomes = c => D.units.filter(u => !isA1(u) && u.quests.every(q => (c.stars[`${u.id}.${q.id}`] || 0) >= 3)).length;
-export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Régénération', n => ({ regen: .02 * n }), n => `+${n * 2} % de PV rendus par bonne réponse`] };
+export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Second souffle', n => ({ regen: .02 * n }), n => `+${n * 2} % de PV rendus par bonne réponse`] };
 function herFx(c) {
   if (!c.her?.own?.length || !D.heritage) return [];
   const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);

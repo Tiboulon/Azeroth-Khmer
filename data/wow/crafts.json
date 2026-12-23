@@ -84,7 +84,7 @@
      "name": "Potion de soins mineure",
      "kind": "bag",
      "n": 1,
-     "eff": "Rend 40 % de tes PV en combat",
+     "eff": "Rend 40 % de tes points de vie en combat",
      "icon": "potion",
      "bag": "potion",
      "col": "#e0584a"
@@ -95,7 +95,7 @@
      "name": "Élixir de défense mineur",
      "kind": "bag",
      "n": 2,
-     "eff": "Champ de bataille : +15 % de PV pendant un match",
+     "eff": "Champ de bataille : +15 % de points de vie pendant un match",
      "icon": "potion",
      "bag": "elixir",
      "col": "#c9d1d9"
@@ -106,7 +106,7 @@
      "name": "Élixir de robustesse",
      "kind": "tmp",
      "n": 2,
-     "eff": "+6 % de PV pendant 4 séances",
+     "eff": "+6 % de points de vie pendant 4 séances",
      "icon": "e_glass",
      "fx": {
       "hp": 0.06
@@ -132,7 +132,7 @@
      "name": "Antidote",
      "kind": "bag",
      "n": 2,
-     "eff": "En combat : la capacité du boss se tait pendant 4 questions",
+     "eff": "En combat : le boss n'utilise plus son pouvoir pendant 4 questions",
      "icon": "e_glass",
      "bag": "c_antid",
      "col": "#9fe06a"
@@ -143,7 +143,7 @@
      "name": "Potion de soins supérieure",
      "kind": "bag",
      "n": 2,
-     "eff": "Rend 65 % de tes PV en combat",
+     "eff": "Rend 65 % de tes points de vie en combat",
      "icon": "potion",
      "bag": "potion2",
      "col": "#ff5a7a"
@@ -154,7 +154,7 @@
      "name": "Élixir de la mangouste",
      "kind": "tmp",
      "n": 2,
-     "eff": "+6 % de critique et +3 % d'esquive pendant 4 séances",
+     "eff": "+6 % de chances de coup critique et +3 % d'esquive pendant 4 séances",
      "icon": "e_glass",
      "fx": {
       "crit": 0.06,
@@ -168,11 +168,11 @@
      "name": "Élixir des sages",
      "kind": "tmp",
      "n": 3,
-     "eff": "+8 % d'XP et +30 % de régénération pendant 4 séances",
+     "eff": "+8 % d'XP, et chaque bonne réponse en combat te rend 1 % de ta vie en plus, pendant 4 séances",
      "icon": "e_glass",
      "fx": {
       "xp": 0.08,
-      "regen": 0.3
+      "okHeal": 0.01
      },
      "col": "#b98cff"
     },
@@ -182,7 +182,7 @@
      "name": "Flacon des titans",
      "kind": "tmp",
      "n": 4,
-     "eff": "+12 % de PV pendant 4 séances",
+     "eff": "+12 % de points de vie pendant 4 séances",
      "icon": "e_glass",
      "fx": {
       "hp": 0.12
@@ -195,7 +195,7 @@
      "name": "Pierre philosophale",
      "kind": "legend",
      "n": 12,
-     "eff": "Te relève avec 50 % de tes PV, une fois par donjon ou par raid",
+     "eff": "Te relève avec 50 % de tes points de vie, une fois par donjon ou par raid",
      "icon": "e_orb",
      "col": "#ff8000"
     }
@@ -285,7 +285,7 @@
      "name": "Pierre à aiguiser",
      "kind": "bag",
      "n": 1,
-     "eff": "Champ de bataille : +5 % de critique pendant un match",
+     "eff": "Champ de bataille : +5 % de chances de coup critique pendant un match",
      "icon": "whet",
      "bag": "whet",
      "col": "#b9b0a0"
@@ -376,7 +376,7 @@
      "name": "Affûtage au thorium",
      "kind": "tmp",
      "n": 2,
-     "eff": "+5 % de critique pendant 4 séances",
+     "eff": "+5 % de chances de coup critique pendant 4 séances",
      "icon": "whet",
      "fx": {
       "crit": 0.05
@@ -440,9 +440,9 @@
     ]
    },
    "jeu": [
-    "Une phrase khmère tourne dans un cercle de runes.",
-    "Tu poses la bonne rune au bon endroit pour en changer le sens : passé, refus, excès…",
-    "Tu brises tes vieux objets pour récolter la poussière."
+    "Une phrase khmère tourne dans un cercle de runes. Chaque recette travaille un pan de la grammaire : le temps, le refus, l'envie, le degré, les liens.",
+    "Trois gestes : <b>poser</b> la bonne rune à la bonne place, <b>lire</b> ce que la phrase veut dire, <b>transmuter</b> une rune en une autre.",
+    "Chaque rune bien posée remplit ton codex. Tu brises tes vieux objets pour récolter la poussière."
    ],
    "need": [
     [
@@ -460,8 +460,8 @@
      "Chaque objet inutile devient de la poussière, et ton arme reçoit sa première rune."
     ],
     [
-     "Quatre runes",
-     "Arme, torse, mains et bottes : chacune son bonus."
+     "Six runes",
+     "Torse, mains et bottes rejoignent l'arme, les poignets et la cape."
     ],
     [
      "Maître des cercles",
@@ -494,20 +494,66 @@
      "fx": {
       "xp": 0.05
      },
-     "col": "#d9c4ff"
+     "col": "#d9c4ff",
+     "fam": "envie"
+    },
+    {
+     "id": "e13",
+     "lvl": 10,
+     "name": "Huile de vivacité",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+2 secondes pour répondre en combat, pendant 4 séances",
+     "icon": "i_oil",
+     "fx": {
+      "time": 2
+     },
+     "col": "#9fe8ff",
+     "fam": "temps"
+    },
+    {
+     "id": "e14",
+     "lvl": 20,
+     "name": "Rune d'endurance",
+     "kind": "rune",
+     "n": 2,
+     "eff": "Poignets : +2 % de points de vie",
+     "icon": "sp_glyph",
+     "slot": "poignets",
+     "fx": {
+      "hp": 0.02
+     },
+     "col": "#9fe06a",
+     "fam": "degre"
     },
     {
      "id": "e2",
      "lvl": 30,
-     "name": "Huile de mana",
+     "name": "Huile de second souffle",
      "kind": "tmp",
      "n": 2,
-     "eff": "+30 % de régénération pendant 4 séances",
+     "eff": "Chaque bonne réponse en combat te rend 1 % de ta vie en plus, pendant 4 séances",
      "icon": "i_oil",
      "fx": {
-      "regen": 0.3
+      "okHeal": 0.01
      },
-     "col": "#69ccf0"
+     "col": "#69ccf0",
+     "fam": "temps"
+    },
+    {
+     "id": "e15",
+     "lvl": 42,
+     "name": "Rune du colporteur",
+     "kind": "rune",
+     "n": 2,
+     "eff": "Cape : tes objets se vendent 10 % plus cher",
+     "icon": "sp_glyph",
+     "slot": "dos",
+     "fx": {
+      "sellK": 0.1
+     },
+     "col": "#ffcf70",
+     "fam": "refus"
     },
     {
      "id": "e3",
@@ -515,12 +561,13 @@
      "name": "Huile de sorcier",
      "kind": "tmp",
      "n": 2,
-     "eff": "+4 % de critique pendant 4 séances",
+     "eff": "+4 % de chances de coup critique pendant 4 séances",
      "icon": "i_oil",
      "fx": {
       "crit": 0.04
      },
-     "col": "#ff9a7a"
+     "col": "#ff9a7a",
+     "fam": "degre"
     },
     {
      "id": "e4",
@@ -528,13 +575,14 @@
      "name": "Rune de l'oreille",
      "kind": "rune",
      "n": 3,
-     "eff": "Arme : +10 % d'XP quand tu écoutes",
+     "eff": "Arme : +10 % d'XP dans les séances avec des dialogues à écouter",
      "icon": "sp_glyph",
      "slot": "arme",
      "fx": {
       "xpDlg": 0.1
      },
-     "col": "#7fc8ff"
+     "col": "#7fc8ff",
+     "fam": "lien"
     },
     {
      "id": "e5",
@@ -542,13 +590,44 @@
      "name": "Rune de frappe",
      "kind": "rune",
      "n": 3,
-     "eff": "Arme : +4 % de critique",
+     "eff": "Arme : +4 % de chances de coup critique",
      "icon": "sp_glyph",
      "slot": "arme",
      "fx": {
       "crit": 0.04
      },
-     "col": "#ff7a5a"
+     "col": "#ff7a5a",
+     "fam": "refus"
+    },
+    {
+     "id": "e16",
+     "lvl": 115,
+     "name": "Rune du scribe",
+     "kind": "rune",
+     "n": 3,
+     "eff": "Arme : +10 % d'XP dans les séances où tu écris",
+     "icon": "sp_glyph",
+     "slot": "arme",
+     "fx": {
+      "xpWrite": 0.1
+     },
+     "col": "#c9a0ff",
+     "fam": "envie"
+    },
+    {
+     "id": "e17",
+     "lvl": 130,
+     "name": "Rune de pardon",
+     "kind": "rune",
+     "n": 3,
+     "eff": "Poignets : ta première erreur du combat fait deux fois moins mal",
+     "icon": "sp_glyph",
+     "slot": "poignets",
+     "fx": {
+      "firstErr": 1
+     },
+     "col": "#ffe08a",
+     "fam": "lien"
     },
     {
      "id": "e6",
@@ -556,13 +635,14 @@
      "name": "Rune de vitalité",
      "kind": "rune",
      "n": 3,
-     "eff": "Torse : +5 % de PV",
+     "eff": "Torse : +5 % de points de vie",
      "icon": "sp_glyph",
      "slot": "torse",
      "fx": {
       "hp": 0.05
      },
-     "col": "#7fe08a"
+     "col": "#7fe08a",
+     "fam": "degre"
     },
     {
      "id": "e7",
@@ -570,13 +650,14 @@
      "name": "Rune d'adresse",
      "kind": "rune",
      "n": 2,
-     "eff": "Mains : +2 s pour répondre",
+     "eff": "Mains : +2 secondes pour répondre en combat",
      "icon": "sp_glyph",
      "slot": "mains",
      "fx": {
       "time": 2
      },
-     "col": "#69ccf0"
+     "col": "#69ccf0",
+     "fam": "envie"
     },
     {
      "id": "e8",
@@ -584,13 +665,28 @@
      "name": "Rune de célérité",
      "kind": "rune",
      "n": 2,
-     "eff": "Bottes : +3 % d'esquive",
+     "eff": "Bottes : +3 % de chances d'esquiver un coup",
      "icon": "sp_glyph",
      "slot": "pieds",
      "fx": {
       "dodge": 0.03
      },
-     "col": "#c9f0ff"
+     "col": "#c9f0ff",
+     "fam": "temps"
+    },
+    {
+     "id": "e18",
+     "lvl": 195,
+     "name": "Huile du rempart",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Chaque combat commence avec un bouclier, qui bloque un coup, pendant 4 séances",
+     "icon": "i_oil",
+     "fx": {
+      "shieldStart": 1
+     },
+     "col": "#ffd24a",
+     "fam": "refus"
     },
     {
      "id": "e9",
@@ -598,13 +694,29 @@
      "name": "Rune de vitalité majeure",
      "kind": "rune",
      "n": 3,
-     "eff": "Torse : +8 % de PV",
+     "eff": "Torse : +8 % de points de vie",
      "icon": "sp_glyph",
      "slot": "torse",
      "fx": {
       "hp": 0.08
      },
-     "col": "#3fd06a"
+     "col": "#3fd06a",
+     "fam": "degre"
+    },
+    {
+     "id": "e19",
+     "lvl": 222,
+     "name": "Rune du grand négoce",
+     "kind": "rune",
+     "n": 3,
+     "eff": "Cape : tes objets se vendent 25 % plus cher",
+     "icon": "sp_glyph",
+     "slot": "dos",
+     "fx": {
+      "sellK": 0.25
+     },
+     "col": "#ffb03a",
+     "fam": "lien"
     },
     {
      "id": "e10",
@@ -612,13 +724,29 @@
      "name": "Rune flamboyante",
      "kind": "rune",
      "n": 4,
-     "eff": "Arme : +7 % de critique",
+     "eff": "Arme : +7 % de chances de coup critique",
      "icon": "sp_glyph",
      "slot": "arme",
      "fx": {
       "crit": 0.07
      },
-     "col": "#ff5a2a"
+     "col": "#ff5a2a",
+     "fam": "refus"
+    },
+    {
+     "id": "e20",
+     "lvl": 245,
+     "name": "Rune de clairvoyance",
+     "kind": "rune",
+     "n": 3,
+     "eff": "Mains : une fois par combat, écarte une mauvaise réponse",
+     "icon": "sp_glyph",
+     "slot": "mains",
+     "fx": {
+      "elim": 1
+     },
+     "col": "#e8b0ff",
+     "fam": "envie"
     },
     {
      "id": "e11",
@@ -626,13 +754,28 @@
      "name": "Rune de grande adresse",
      "kind": "rune",
      "n": 3,
-     "eff": "Mains : +3 s pour répondre",
+     "eff": "Mains : +3 secondes pour répondre en combat",
      "icon": "sp_glyph",
      "slot": "mains",
      "fx": {
       "time": 3
      },
-     "col": "#3fa8ff"
+     "col": "#3fa8ff",
+     "fam": "temps"
+    },
+    {
+     "id": "e21",
+     "lvl": 265,
+     "name": "Huile du phénix",
+     "kind": "tmp",
+     "n": 3,
+     "eff": "Une fois par combat, sous la moitié de ta vie, tu en récupères un quart, pendant 4 séances",
+     "icon": "i_oil",
+     "fx": {
+      "heal25": 1
+     },
+     "col": "#ff9a3a",
+     "fam": "lien"
     },
     {
      "id": "e12",
@@ -640,13 +783,29 @@
      "name": "Rune de garde",
      "kind": "rune",
      "n": 4,
-     "eff": "Torse : −5 % de dégâts subis",
+     "eff": "Torse : chaque coup reçu fait 5 % de dégâts en moins",
      "icon": "sp_glyph",
      "slot": "torse",
      "fx": {
       "dmgIn": 0.05
      },
-     "col": "#ffd24a"
+     "col": "#ffd24a",
+     "fam": "degre"
+    },
+    {
+     "id": "e22",
+     "lvl": 290,
+     "name": "Rune d'évasion",
+     "kind": "rune",
+     "n": 4,
+     "eff": "Bottes : +5 % de chances d'esquiver un coup",
+     "icon": "sp_glyph",
+     "slot": "pieds",
+     "fx": {
+      "dodge": 0.05
+     },
+     "col": "#e0ffff",
+     "fam": "temps"
     },
     {
      "id": "eL",
@@ -824,7 +983,7 @@
      "name": "Doublure chaude",
      "kind": "tmp",
      "n": 2,
-     "eff": "+50 % de repos et +5 % de PV pendant 4 séances",
+     "eff": "Ton repos se remplit 50 % plus vite et +5 % de points de vie, pendant 4 séances",
      "icon": "m_wool",
      "fx": {
       "restK": 0.5,
@@ -971,7 +1130,7 @@
      "name": "Grenade gobeline",
      "kind": "bag",
      "n": 2,
-     "eff": "En combat : pas d'assaut ni de capacité pendant 3 questions",
+     "eff": "En combat : ni assaut ni pouvoir du boss pendant 3 questions",
      "icon": "e_bomb",
      "bag": "c_gren",
      "col": "#ffd24a"
@@ -1014,7 +1173,7 @@
      "name": "Champ de force",
      "kind": "tmp",
      "n": 3,
-     "eff": "−6 % de dégâts subis pendant 4 séances",
+     "eff": "Chaque coup reçu fait 6 % de dégâts en moins, pendant 4 séances",
      "icon": "bubble",
      "fx": {
       "dmgIn": 0.06
@@ -1891,822 +2050,6 @@
    "band": 4
   }
  ],
- "runes": [
-  {
-   "band": 1,
-   "w": [
-    "ខ្ញុំ",
-    "ញ៉ាំ",
-    "បាយ"
-   ],
-   "from": "Je mange.",
-   "to": "Je suis <b>en train de</b> manger.",
-   "add": [
-    [
-     "កំពុង",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំកំពុងញ៉ាំបាយ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ខោនេះ",
-    "ធំ"
-   ],
-   "from": "Ce pantalon est grand.",
-   "to": "Ce pantalon est <b>trop</b> grand.",
-   "add": [
-    [
-     "ពេក",
-     2
-    ]
-   ],
-   "km": "ខោនេះធំពេក"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ខ្ញុំ",
-    "ចង់",
-    "ទិញផ្ទះ"
-   ],
-   "from": "Je veux acheter une maison.",
-   "to": "Je <b>ne</b> veux <b>pas</b> acheter de maison.",
-   "add": [
-    [
-     "មិន",
-     1
-    ],
-    [
-     "ទេ",
-     3
-    ]
-   ],
-   "km": "ខ្ញុំមិនចង់ទិញផ្ទះទេ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ផ្ទះនេះ",
-    "ស្អាត"
-   ],
-   "from": "Cette maison est belle.",
-   "to": "Cette maison est <b>très</b> belle.",
-   "add": [
-    [
-     "ណាស់",
-     2
-    ]
-   ],
-   "km": "ផ្ទះនេះស្អាតណាស់"
-  },
-  {
-   "band": 1,
-   "w": [
-    "គាត់",
-    "ធ្វើការ"
-   ],
-   "from": "Il travaille.",
-   "to": "Il est <b>en train de</b> travailler.",
-   "add": [
-    [
-     "កំពុង",
-     1
-    ]
-   ],
-   "km": "គាត់កំពុងធ្វើការ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ខ្ញុំ",
-    "ចូលចិត្ត",
-    "កាហ្វេ"
-   ],
-   "from": "J'aime le café.",
-   "to": "Je <b>n'</b>aime <b>pas</b> le café.",
-   "add": [
-    [
-     "មិន",
-     1
-    ],
-    [
-     "ទេ",
-     3
-    ]
-   ],
-   "km": "ខ្ញុំមិនចូលចិត្តកាហ្វេទេ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ខ្ញុំ",
-    "ទៅ",
-    "ផ្សារ"
-   ],
-   "from": "Je vais au marché.",
-   "to": "Je <b>veux</b> aller au marché.",
-   "add": [
-    [
-     "ចង់",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំចង់ទៅផ្សារ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ម្ហូបនេះ",
-    "ហឹរ"
-   ],
-   "from": "Ce plat est épicé.",
-   "to": "Ce plat est <b>très</b> épicé.",
-   "add": [
-    [
-     "ណាស់",
-     2
-    ]
-   ],
-   "km": "ម្ហូបនេះហឹរណាស់"
-  },
-  {
-   "band": 1,
-   "w": [
-    "បង",
-    "និយាយ",
-    "ខ្មែរ"
-   ],
-   "from": "Tu parles khmer.",
-   "to": "Tu <b>sais</b> parler khmer.",
-   "add": [
-    [
-     "ចេះ",
-     1
-    ]
-   ],
-   "km": "បងចេះនិយាយខ្មែរ"
-  },
-  {
-   "band": 1,
-   "w": [
-    "ខ្ញុំ",
-    "ទៅ",
-    "កំពត"
-   ],
-   "from": "Je vais à Kampot.",
-   "to": "J'<b>irai</b> à Kampot.",
-   "add": [
-    [
-     "នឹង",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំនឹងទៅកំពត"
-  },
-  {
-   "band": 1,
-   "w": [
-    "អាវនេះ",
-    "ថ្លៃ"
-   ],
-   "from": "Cette chemise est chère.",
-   "to": "Cette chemise est <b>trop</b> chère.",
-   "add": [
-    [
-     "ពេក",
-     2
-    ]
-   ],
-   "km": "អាវនេះថ្លៃពេក"
-  },
-  {
-   "band": 1,
-   "w": [
-    "គាត់",
-    "មក"
-   ],
-   "from": "Il vient.",
-   "to": "Il <b>ne</b> vient <b>pas</b>.",
-   "add": [
-    [
-     "មិន",
-     1
-    ],
-    [
-     "ទេ",
-     2
-    ]
-   ],
-   "km": "គាត់មិនមកទេ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "ញ៉ាំបាយ"
-   ],
-   "from": "Je mange.",
-   "to": "J'ai <b>déjà</b> mangé.",
-   "add": [
-    [
-     "ហើយ",
-     2
-    ]
-   ],
-   "km": "ខ្ញុំញ៉ាំបាយហើយ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "ទៅ",
-    "កែប"
-   ],
-   "from": "Je vais à Kep.",
-   "to": "Je <b>suis déjà allé</b> à Kep.",
-   "add": [
-    [
-     "ធ្លាប់",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំធ្លាប់ទៅកែប"
-  },
-  {
-   "band": 2,
-   "w": [
-    "បង",
-    "ជក់បារី"
-   ],
-   "from": "Tu fumes.",
-   "to": "<b>Ne</b> fume <b>pas</b> !",
-   "add": [
-    [
-     "កុំ",
-     1
-    ]
-   ],
-   "km": "បងកុំជក់បារី"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "ធ្វើការ"
-   ],
-   "from": "Je travaille.",
-   "to": "Je <b>dois</b> travailler.",
-   "add": [
-    [
-     "ត្រូវ",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំត្រូវធ្វើការ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "គាត់",
-    "ហែលទឹក"
-   ],
-   "from": "Il nage.",
-   "to": "Il <b>peut</b> nager.",
-   "add": [
-    [
-     "អាច",
-     1
-    ],
-    [
-     "បាន",
-     2
-    ]
-   ],
-   "km": "គាត់អាចហែលទឹកបាន"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ផ្ទះខ្ញុំ",
-    "តូច",
-    "ផ្ទះបង"
-   ],
-   "from": "Ma maison, petite, ta maison.",
-   "to": "Ma maison est <b>plus</b> petite <b>que</b> la tienne.",
-   "add": [
-    [
-     "ជាង",
-     2
-    ]
-   ],
-   "km": "ផ្ទះខ្ញុំតូចជាងផ្ទះបង"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "មក",
-    "ផ្ទះ"
-   ],
-   "from": "Je rentre à la maison.",
-   "to": "Je <b>viens de</b> rentrer à la maison.",
-   "add": [
-    [
-     "ទើបតែ",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំទើបតែមកផ្ទះ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "ញ៉ាំបាយ"
-   ],
-   "from": "Je mange.",
-   "to": "Je n'ai <b>pas encore</b> mangé.",
-   "add": [
-    [
-     "មិនទាន់",
-     1
-    ],
-    [
-     "ទេ",
-     2
-    ]
-   ],
-   "km": "ខ្ញុំមិនទាន់ញ៉ាំបាយទេ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "យើង",
-    "ទៅ",
-    "ផ្សារ"
-   ],
-   "from": "Nous allons au marché.",
-   "to": "<b>Allons</b> au marché !",
-   "add": [
-    [
-     "តោះ",
-     0
-    ]
-   ],
-   "km": "តោះយើងទៅផ្សារ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "ទៅ",
-    "សាលារៀន"
-   ],
-   "from": "Je vais à l'école.",
-   "to": "Je vais à l'école <b>tous les jours</b>.",
-   "add": [
-    [
-     "រាល់ថ្ងៃ",
-     3
-    ]
-   ],
-   "km": "ខ្ញុំទៅសាលារៀនរាល់ថ្ងៃ"
-  },
-  {
-   "band": 2,
-   "w": [
-    "ខ្ញុំ",
-    "បើកឡាន"
-   ],
-   "from": "Je conduis.",
-   "to": "Je <b>sais</b> conduire.",
-   "add": [
-    [
-     "ចេះ",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំចេះបើកឡាន"
-  },
-  {
-   "band": 3,
-   "w": [
-    "គាត់",
-    "ស្អាត",
-    "បងស្រីគាត់"
-   ],
-   "from": "Elle, belle, sa grande sœur.",
-   "to": "Elle est belle <b>comme</b> sa grande sœur.",
-   "add": [
-    [
-     "ដូច",
-     2
-    ]
-   ],
-   "km": "គាត់ស្អាតដូចបងស្រីគាត់"
-  },
-  {
-   "band": 3,
-   "w": [
-    "ភ្នំនេះ",
-    "ខ្ពស់"
-   ],
-   "from": "Cette montagne est haute.",
-   "to": "Cette montagne est <b>la plus</b> haute.",
-   "add": [
-    [
-     "ជាងគេ",
-     2
-    ]
-   ],
-   "km": "ភ្នំនេះខ្ពស់ជាងគេ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "កាលនៅតូច",
-    "ខ្ញុំ",
-    "លេងទឹក"
-   ],
-   "from": "Petit, je jouais dans l'eau.",
-   "to": "Petit, je jouais <b>toujours</b> dans l'eau.",
-   "add": [
-    [
-     "តែងតែ",
-     2
-    ]
-   ],
-   "km": "កាលនៅតូចខ្ញុំតែងតែលេងទឹក"
-  },
-  {
-   "band": 3,
-   "w": [
-    "អាកាសធាតុ",
-    "ក្ដៅ"
-   ],
-   "from": "Il fait chaud.",
-   "to": "Il fait <b>de plus en plus</b> chaud.",
-   "add": [
-    [
-     "កាន់តែ",
-     1
-    ]
-   ],
-   "km": "អាកាសធាតុកាន់តែក្ដៅ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "ខ្ញុំ",
-    "ជក់បារី"
-   ],
-   "from": "Je fume.",
-   "to": "Je <b>ne</b> fume <b>plus</b>.",
-   "add": [
-    [
-     "លែង",
-     1
-    ],
-    [
-     "ហើយ",
-     2
-    ]
-   ],
-   "km": "ខ្ញុំលែងជក់បារីហើយ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "ភ្លៀង",
-    "ខ្ញុំ",
-    "នៅផ្ទះ"
-   ],
-   "from": "Il pleut, je reste à la maison.",
-   "to": "<b>S'</b>il pleut, je reste à la maison.",
-   "add": [
-    [
-     "បើ",
-     0
-    ]
-   ],
-   "km": "បើភ្លៀងខ្ញុំនៅផ្ទះ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "គាត់",
-    "មក",
-    "ថ្ងៃស្អែក"
-   ],
-   "from": "Il vient demain.",
-   "to": "Il viendra <b>peut-être</b> demain.",
-   "add": [
-    [
-     "ប្រហែលជា",
-     1
-    ]
-   ],
-   "km": "គាត់ប្រហែលជាមកថ្ងៃស្អែក"
-  },
-  {
-   "band": 3,
-   "w": [
-    "គាត់",
-    "និយាយ",
-    "គាត់ឈឺ"
-   ],
-   "from": "Il parle, il est malade.",
-   "to": "Il dit <b>qu'</b>il est malade.",
-   "add": [
-    [
-     "ថា",
-     2
-    ]
-   ],
-   "km": "គាត់និយាយថាគាត់ឈឺ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "ភ្លៀង",
-    "ខ្ញុំ",
-    "ទៅធ្វើការ"
-   ],
-   "from": "Il pleut, je vais travailler.",
-   "to": "<b>Même s'</b>il pleut, je vais <b>quand même</b> travailler.",
-   "add": [
-    [
-     "ទោះបី",
-     0
-    ],
-    [
-     "ក៏",
-     2
-    ]
-   ],
-   "km": "ទោះបីភ្លៀងខ្ញុំក៏ទៅធ្វើការ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "បង",
-    "ប្រញាប់",
-    "ទេ"
-   ],
-   "from": "Tu te presses.",
-   "to": "Tu n'as <b>pas besoin de</b> te presser.",
-   "add": [
-    [
-     "មិនបាច់",
-     1
-    ]
-   ],
-   "km": "បងមិនបាច់ប្រញាប់ទេ"
-  },
-  {
-   "band": 3,
-   "w": [
-    "ខ្ញុំ",
-    "គិត",
-    "វាល្អ"
-   ],
-   "from": "Je pense, c'est bien.",
-   "to": "Je pense <b>que</b> c'est bien.",
-   "add": [
-    [
-     "ថា",
-     2
-    ]
-   ],
-   "km": "ខ្ញុំគិតថាវាល្អ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "ខ្ញុំទៅមិនបាន",
-    "ខ្ញុំឈឺ"
-   ],
-   "from": "Je ne peux pas y aller. Je suis malade.",
-   "to": "Je ne peux pas y aller <b>parce que</b> je suis malade.",
-   "add": [
-    [
-     "ព្រោះ",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំទៅមិនបានព្រោះខ្ញុំឈឺ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "ខ្ញុំឈឺ",
-    "ខ្ញុំទៅមិនបាន"
-   ],
-   "from": "Je suis malade. Je ne peux pas y aller.",
-   "to": "Je suis malade, <b>donc</b> je ne peux pas y aller.",
-   "add": [
-    [
-     "ដូច្នេះ",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំឈឺដូច្នេះខ្ញុំទៅមិនបាន"
-  },
-  {
-   "band": 4,
-   "w": [
-    "គាត់ចូលមក",
-    "ខ្ញុំ",
-    "គេង"
-   ],
-   "from": "Il est entré. Je dors.",
-   "to": "Il est entré <b>quand</b> j'étais <b>en train de</b> dormir.",
-   "add": [
-    [
-     "ពេល",
-     1
-    ],
-    [
-     "កំពុង",
-     2
-    ]
-   ],
-   "km": "គាត់ចូលមកពេលខ្ញុំកំពុងគេង"
-  },
-  {
-   "band": 4,
-   "w": [
-    "លាងដៃ",
-    "ញ៉ាំបាយ"
-   ],
-   "from": "Lave-toi les mains, mange.",
-   "to": "Lave-toi les mains <b>avant de</b> manger.",
-   "add": [
-    [
-     "មុន",
-     1
-    ]
-   ],
-   "km": "លាងដៃមុនញ៉ាំបាយ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "ខ្ញុំរៀន",
-    "បានការងារល្អ"
-   ],
-   "from": "J'étudie. J'ai un bon travail.",
-   "to": "J'étudie <b>pour</b> avoir un bon travail.",
-   "add": [
-    [
-     "ដើម្បី",
-     1
-    ]
-   ],
-   "km": "ខ្ញុំរៀនដើម្បីបានការងារល្អ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "ពួកគេ",
-    "ជួយ"
-   ],
-   "from": "Ils aident.",
-   "to": "Ils s'aident <b>l'un l'autre</b>.",
-   "add": [
-    [
-     "គ្នា",
-     2
-    ]
-   ],
-   "km": "ពួកគេជួយគ្នា"
-  },
-  {
-   "band": 4,
-   "w": [
-    "ព្រៃ",
-    "ថយចុះ"
-   ],
-   "from": "La forêt diminue.",
-   "to": "La forêt diminue <b>de plus en plus</b>.",
-   "add": [
-    [
-     "កាន់តែ",
-     1
-    ]
-   ],
-   "km": "ព្រៃកាន់តែថយចុះ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "កុំបារម្ភ",
-    "ល្អវិញ",
-    "ទេ"
-   ],
-   "from": "Ne t'inquiète pas, ça va mieux.",
-   "to": "Ne t'inquiète pas, ça <b>finira bien par</b> aller mieux.",
-   "add": [
-    [
-     "គង់តែ",
-     1
-    ]
-   ],
-   "km": "កុំបារម្ភគង់តែល្អវិញទេ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "គេ",
-    "បំផ្លាញព្រៃ"
-   ],
-   "from": "On détruit la forêt.",
-   "to": "Il est <b>interdit de</b> détruire la forêt.",
-   "add": [
-    [
-     "ហាម",
-     1
-    ]
-   ],
-   "km": "គេហាមបំផ្លាញព្រៃ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "បើខ្ញុំមានលុយ",
-    "ខ្ញុំ",
-    "ទិញផ្ទះ"
-   ],
-   "from": "Si j'ai de l'argent, j'achète une maison.",
-   "to": "Si j'avais de l'argent, j'<b>achèterais</b> une maison.",
-   "add": [
-    [
-     "នឹង",
-     2
-    ]
-   ],
-   "km": "បើខ្ញុំមានលុយខ្ញុំនឹងទិញផ្ទះ"
-  },
-  {
-   "band": 4,
-   "w": [
-    "យើង",
-    "ទុកចិត្ត"
-   ],
-   "from": "Nous faisons confiance.",
-   "to": "Nous nous faisons confiance <b>l'un à l'autre</b>.",
-   "add": [
-    [
-     "គ្នា",
-     2
-    ]
-   ],
-   "km": "យើងទុកចិត្តគ្នា"
-  }
- ],
- "rune": {
-  "កំពុង": "en train de",
-  "ពេក": "trop",
-  "មិន": "ne…",
-  "ទេ": "…pas",
-  "នឹង": "futur",
-  "ណាស់": "très",
-  "ចង់": "vouloir",
-  "ចេះ": "savoir faire",
-  "ហើយ": "déjà, c'est fait",
-  "ធ្លាប់": "avoir déjà (vécu)",
-  "កុំ": "ne… pas ! (ordre)",
-  "ត្រូវ": "devoir",
-  "អាច": "pouvoir",
-  "បាន": "réussir à",
-  "ជាង": "plus que",
-  "ទើបតែ": "venir de",
-  "មិនទាន់": "pas encore",
-  "តោះ": "allons-y !",
-  "រាល់ថ្ងៃ": "tous les jours",
-  "ដូច": "comme",
-  "ជាងគេ": "le plus de tous",
-  "តែងតែ": "toujours",
-  "កាន់តែ": "de plus en plus",
-  "លែង": "ne… plus",
-  "បើ": "si",
-  "ប្រហែលជា": "peut-être",
-  "ថា": "que",
-  "ទោះបី": "même si",
-  "ក៏": "quand même",
-  "មិនបាច់": "pas besoin de",
-  "ព្រោះ": "parce que",
-  "ដូច្នេះ": "donc",
-  "ពេល": "quand",
-  "មុន": "avant",
-  "ដើម្បី": "pour",
-  "គ្នា": "l'un l'autre",
-  "គង់តែ": "finir bien par",
-  "ហាម": "interdire"
- },
  "say": [
   {
    "band": 1,
@@ -3338,6 +2681,28 @@
   [
    "មិត្ត",
    "l'ami"
+  ]
+ ],
+ "codex": [
+  [
+   8,
+   "Encre fraîche",
+   "+5 matériaux"
+  ],
+  [
+   20,
+   ", le Scribe des runes",
+   "un titre"
+  ],
+  [
+   35,
+   "Huile longue",
+   "tes huiles durent une séance de plus"
+  ],
+  [
+   50,
+   ", la Voix des runes",
+   "un titre, et 10 matériaux"
   ]
  ]
 }

@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.95.0 — L'Enchanteur en profondeur
+*23 décembre 2026*
+
+- Enchanteur : près de 900 phrases au lieu de 45, et trois gestes. Poser une rune, lire ce que dit la phrase, transmuter une rune en une autre.
+- Chaque recette travaille un pan de la grammaire : le temps, le refus, l'envie, le degré ou les liens entre les idées.
+- Le Codex : une rune posée cinq fois sans erreur est gravée. 52 runes, quatre paliers de récompenses.
+- Dix nouvelles recettes d'Enchanteur, dont les runes de poignets (dès 20) et de cape (dès 42).
+- Étoiles pour les cinq métiers : chaque réussite épique en donne une et rend le travail plus exigeant. À trois étoiles, la recette est maîtrisée : un matériau de moins, et un effet plus fort ou plus long.
+- Libellés plus clairs. L'Huile de mana devient l'Huile de second souffle : chaque bonne réponse en combat rend 1 % de vie en plus. La fiche montre ce que l'effet change pour ton héros.
+
 ## 0.94.0 — La Stèle
 *22 décembre 2026*
 

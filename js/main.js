@@ -897,12 +897,12 @@ function dollHTML(c, who) {
     const f = statFx(c), main = mainStat(c), n = D.classes.stats;
     mid = `<div class="dmodel" style="--fc:${D.classes.factions[c.faction].bg}">${c.craft?.hen > Date.now() ? icon('w_chicken', { frame: false, size: 86, color: '#fff3d6' }) : clsIcon(k, 86)}${c.craft?.id === 'cout' && c.craft.shirt ? `<span class="dten">${tenueSVG(c.craft.shirt, 44)}</span>` : ''}${c.craft?.id === 'inge' && craftTier(c) >= 3 ? `<span class="dten">${icon('wolf', { frame: false, size: 34, color: '#ff8a3a' })}</span>` : ''}</div><div class="dname" style="color:${k.color}">${esc(c.name)}</div><div class="small muted center">Niveau ${levelOf(c.xp).level} · ${esc(k.name)}</div>
       <div class="dstats"><div>${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => `<div class="${s === main ? 'main' : ''}"><span>${n[s]}</span><b>${f.s[s] || 0}</b></div>`).join('')}</div>
-      <div><div><span>PV</span><b>${f.hp}</b></div><div><span>Critique</span><b>${pct(f.crit)}</b></div><div><span>Esquive</span><b>${pct(f.dodge)}</b></div><div><span>XP</span><b>+${pct(f.xp)}</b></div><div><span>Régén.</span><b>+${f.regen}</b></div></div></div>`;
+      <div><div><span>PV</span><b>${f.hp}</b></div><div><span>Critique</span><b>${pct(f.crit)}</b></div><div><span>Esquive</span><b>${pct(f.dodge)}</b></div><div><span>XP</span><b>+${pct(f.xp)}</b></div><div><span>Soin</span><b>+${f.regen}</b></div></div></div>`;
   } else {
     const r = who, { K, S } = recruitInfo(r), st = recruitStats(c, r), u = recruitUnit(c, r), n = D.classes.stats;
     mid = `<div class="dmodel" style="--fc:${CLS_COLOR[r.cls]}55">${roleIco(r, { size: 86 })}</div><div class="dname" style="color:${QCOL[r.q] || 'var(--text)'}">${esc(r.name)}</div><div class="small center" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</div>
       <div class="dstats"><div>${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => `<div class="${s === K.main ? 'main' : ''}"><span>${n[s]}</span><b>${st[s] || 0}</b></div>`).join('')}</div>
-      <div><div><span>PV</span><b>${u.max}</b></div><div><span>Attaque</span><b>${Math.round(u.atk)}</b></div><div><span>Critique</span><b>${pct(u.crit)}</b></div><div><span>Esquive</span><b>${pct(u.dodge || 0)}</b></div><div><span>Régén.</span><b>+${u.regen || 0}</b></div></div></div>`;
+      <div><div><span>PV</span><b>${u.max}</b></div><div><span>Attaque</span><b>${Math.round(u.atk)}</b></div><div><span>Critique</span><b>${pct(u.crit)}</b></div><div><span>Esquive</span><b>${pct(u.dodge || 0)}</b></div><div><span>Soin</span><b>+${u.regen || 0}</b></div></div></div>`;
   }
   return `<div class="doll ${hero ? craftAura(c) : ''}" ${hero && c.craft ? `style="--cg:${c.craft.glow || D.crafts?.crafts[c.craft.id].b}"` : ''}><div class="dcol">${DOLL.L.filter(sl => sl !== 'chemise' || (hero && c.craft?.shirt)).map(sl => dollTile(c, who, sl)).join('')}</div><div class="dmid">${mid}</div><div class="dcol">${DOLL.R.map(sl => dollTile(c, who, sl)).join('')}</div>
     <div class="drow">${DOLL.B.map(sl => dollTile(c, who, sl)).join('')}</div></div>
@@ -914,7 +914,7 @@ function recruitDiff(c, r, k) {
   let b; try { b = recruitUnit(c, r); } finally { if (old) r.eq[sl] = old; else delete r.eq[sl]; }
   const out = [], add = (d, txt) => { if (Math.abs(d) > 1e-9) out.push(`<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${txt}</span>`); };
   add(b.max - a.max, `${Math.abs(b.max - a.max)} PV`); add(b.atk - a.atk, `${Math.abs(Math.round((b.atk - a.atk) * 10) / 10).toString().replace('.', ',')} attaque`);
-  add(b.crit - a.crit, `${pct(Math.abs(b.crit - a.crit))} critique`); add((b.dodge || 0) - (a.dodge || 0), `${pct(Math.abs((b.dodge || 0) - (a.dodge || 0)))} esquive`); add((b.regen || 0) - (a.regen || 0), `${Math.abs((b.regen || 0) - (a.regen || 0))} régén.`);
+  add(b.crit - a.crit, `${pct(Math.abs(b.crit - a.crit))} critique`); add((b.dodge || 0) - (a.dodge || 0), `${pct(Math.abs((b.dodge || 0) - (a.dodge || 0)))} esquive`); add((b.regen || 0) - (a.regen || 0), `${Math.abs((b.regen || 0) - (a.regen || 0))} de soin`);
   return out.length ? `<div class="fxd small">Pour ${esc(r.name)} : ${out.join(' · ')}</div>` : `<div class="fxd small muted">Pour ${esc(r.name)} : aucun changement</div>`;
 }
 // Volet d'un emplacement : l'objet porté, puis ce qu'on peut mettre à la place (meilleurs d'abord)
@@ -2123,7 +2123,7 @@ function runSession(cfg) {
     return '';
   };
   const sigStatus = () => [R.imp && '😈 diablotin', R.hexTotem > 0 && `🗿 totem vaudou (${R.hexTotem})`, R.venom && `🐍 venin ×${R.venom}`, Date.now() < R.bleedTo && '🩸 saignement',
-    fxOn('curse', 2) && '💀 capacité maudite', fxOn('cleave', 3) && '🔪 pas de régénération', fxOn('stomp', 2) && '💫 étourdi : pas de critique', R.warcry && '📯 prochain assaut ×2']
+    fxOn('curse', 2) && '💀 capacité maudite', fxOn('cleave', 3) && '🔪 tes réponses ne te soignent plus', fxOn('stomp', 2) && '💫 étourdi : pas de critique', R.warcry && '📯 prochain assaut ×2']
     .filter(Boolean).map(x => ' · ' + x).join('');
   prefetchAudio(R.q.flatMap(it => [sayOf(it), it.say, it.line, ...(it.t === 'c' || it.t === 'dlg' ? (it.opts || []) : [])]).filter(Boolean));
   document.body.classList.add('in-run');
@@ -2595,7 +2595,7 @@ function runSession(cfg) {
     rehud();
   }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: 'Dragonnet' }[key] }).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', heal25: 'Huile du phénix' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
@@ -2663,7 +2663,7 @@ function runSession(cfg) {
       if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
-      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV (Esprit)`, 'heal'), 420); } }
+      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0) + R.hpMax * (TL.okHeal || 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV`, 'heal'), 420); } }
       if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
       if (combat && TL.atone && wasMissed && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.atone); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ Expiation +${g} PV`, 'heal'), 350); }
       if (combat && TL.crusader && !R.crusUsed && ['dlg', 'cv'].includes(it.t) && firstTry) { R.crusUsed = true; R.shield = (+R.shield || 0) + 1; setTimeout(() => floatText('🛡️ Bouclier du croisé'), 300); }

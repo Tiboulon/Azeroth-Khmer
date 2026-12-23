@@ -93,7 +93,11 @@ def crafts():
     C = J('wow/crafts.json')
     for w in C['words']:
         yield w['km'], w['fr'], 'Alchimie'
-    for r in C['runes']:
+    n = {}   # patrons : deux exemples par rune suffisent, le reste ne change que l'action ou le nom
+    for r in J('wow/runes.json')['runes']:
+        k = (r.get('tpl'), *[a[0] for a in r['add']]); n[k] = n.get(k, 0) + 1
+        if r.get('tpl') in ('action', 'modal', 'adjectif') and n[k] > 2:
+            continue
         yield r['km'], re.sub('<[^>]+>', '', r['to']), 'Enchantement'
     for s in C['say']:
         yield s['km'], s['fr'], 'Couture'

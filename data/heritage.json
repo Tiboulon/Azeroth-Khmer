@@ -89,7 +89,7 @@
      "id": "tome",
      "name": "Bibliothèque vivante",
      "icon": "📚",
-     "desc": "Chaque unité A2 à 15 étoiles devient un tome. Choisis la relique qui profite de leur savoir : XP, critique, Endurance ou régénération.",
+     "desc": "Chaque unité A2 à 15 étoiles devient un tome. Choisis la relique qui profite de leur savoir : XP, critique, Endurance ou soin.",
      "bridge": 1,
      "km": {
       "name": "បណ្ណាល័យរស់",
