@@ -76,7 +76,7 @@ async function boot() {
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
-  setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart('a1'); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
+  setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
@@ -722,7 +722,8 @@ function optView(c) {
       ${c.opts.translit ? swRow('data-trsoft', c.opts.trSoft, 'Translittération douce', 'La prononciation est floutée : touche-la pour la voir. Lis d\'abord, vérifie ensuite.') : ''}
       ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}
       ${swRow('data-fxsw', c.opts.fx !== false, 'Effets d\'ambiance', 'Braises, bulles, brume, chauves-souris… dans les donjons. Coupe-les pour économiser la batterie.')}</div>
-      ${modeOf(c) || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>${c.ng ? 'Mode de la Nouvelle Partie+' : 'Mode de la partie A2'}</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}`,
+      ${modeOf(c) || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>${c.ng ? 'Mode de la Nouvelle Partie+' : 'Mode de la partie A2'}</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}
+      ${M && M.id !== 'classic' ? `<div class="panel swl">${swRow('data-kmall', c.opts.kmAll, 'Tout en khmer', 'Éteint : leçons, examens, révisions et histoires en khmer ; sorts, talents, stats et menus en français. Allumé : tout passe en khmer.')}</div>` : ''}`,
     snd: () => sndPanel(c),
     voice: () => `<div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn block" data-offdl disabled>Télécharger toutes les voix</button></div>
       <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>`,
@@ -754,6 +755,7 @@ wire.opt = c => {
   wireOffline();
   on('[data-tr]', () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée.'); c.opts.translit = !c.opts.translit; saveLocal(); re(); });
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); re(); });
+  on('[data-kmall]', () => { c.opts.kmAll = !c.opts.kmAll; saveLocal(); kmUI(c); re(); });
   on('[data-fxsw]', () => { c.opts.fx = c.opts.fx === false; saveLocal(); re(); });
   on('[data-sk]', () => { c.scriptSkip = !c.scriptSkip; saveLocal(); re(); });
   on('[data-code]', async () => {
@@ -1920,7 +1922,7 @@ function startQuest(u, q) {
   if (tip) { c.tips = c.tips || {}; c.tips[`${u.id}.${q.id}`] = 1; saveLocal(); }
   const gp = gramOfQuest(u, q);
   const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
-  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title), esc(fac(c, q.giver)))}<p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title), esc(fac(c, q.giver)))}<p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
   wireSpeak($('.modal-bg'));
   p.then(r => {
     if (r !== 1) return;
@@ -2036,9 +2038,10 @@ function startBoss(u, b) {
     runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
+// partie d'où l'on révise (erreurs, Stèle) : le mode choisi s'applique en partie A2 et en Nouvelle Partie+
+const revPart = c => (c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1');
 function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
-  goPart('a1');   // la révision mélange toutes les unités : toujours au format A1 (français)
-  const c = me();
+  const c = me(); goPart(revPart(c));   // en Hardcore, la révision parle khmer elle aussi
   const all = [];
   [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
@@ -3342,13 +3345,15 @@ function kmExam(on, gloss) {
   Object.values(E.sujets).forEach(S => { S.co.forEach(d => { sw(d); (d.multi || d.qs).forEach(sw); }); S.ce.forEach(d => { sw(d.doc); d.qs.forEach(sw); }); S.pe.forEach(sw); });
   E.sl.forEach(sw);
 }
+// un récit : en khmer dans les modes Hardcore (son français va au bouton « ប្រែ »)
+const lore = (fr, km) => { const m = a2Mode(me()); if (!m || m === 'classic') return esc(fr); addGloss(km, fr); return esc(km); };
 // Fin de la partie A2 : l'œil se ferme, et une citadelle apparait dans le ciel
 async function a2Ending(c) {
   themeOn(dungTheme('aq40'), 'aq40'); sfx('win'); c.a2 = c.a2 || {}; c.a2.end = c.a2.end || today(); saveLocal();
   const st = D.units.filter(u => !isA1(u)), words = st.reduce((a, u) => a + u.lexicon.length, 0);
-  await modal(`${headArt(gateArt(dungTheme('aq40'), 'aq40'), 'L\'œil se referme')}<p>Le murmure s'arrête. Une à une, les tours se taisent, et les visages de pierre ferment enfin les paupières. Medivh t'attend au sommet des marches.</p><p>« Tu es arrivé ici en lisant des enseignes. Tu repars en sachant raconter ta vie, rapporter une rumeur, contredire un empereur et consoler un ami. ${kmHTML('អ្នកធ្វើបានហើយ!')} »</p>
+  await modal(`${headArt(gateArt(dungTheme('aq40'), 'aq40'), 'L\'œil se referme')}<p>${lore('Le murmure s\'arrête. Une à une, les tours se taisent, et les visages de pierre ferment enfin les paupières. Medivh t\'attend au sommet des marches.', 'សំឡេងខ្សឹបបានឈប់។ ប្រាសាទស្ងាត់ម្ដងមួយៗ ហើយមុខថ្មទាំងអស់បិទភ្នែក។ Medivh រង់ចាំអ្នកនៅលើជណ្ដើរខាងលើ។')}</p><p>${lore('« Tu es arrivé ici en lisant des enseignes. Tu repars en sachant raconter ta vie, rapporter une rumeur, contredire un empereur et consoler un ami. »', '« ពេលអ្នកមកដល់ អ្នកអានបានតែផ្លាកហាង។ ឥឡូវនេះ អ្នកចេះនិយាយពីជីវិតខ្លួនឯង ប្រាប់ដំណឹងដែលគេនិយាយ ជំទាស់នឹងស្ដេច និងលួងលោមមិត្តភក្ដិ។ »')} ${kmHTML('អ្នកធ្វើបានហើយ!')}</p>
     <div class="facts"><span>12 unités</span><span>${words} mots</span><span>36 fiches de grammaire</span>${c.exam?.a2?.best != null ? `<span>${fmtPts(c.exam.a2.best)} / 100 à l'examen</span>` : ''}</div>`, [{ t: 'Continuer' }]);
-  await modal(`<h2>Un froid soudain</h2><p>Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.</p><p>« Celle-là, dit Medivh, ne s'ouvrira qu'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »</p><p class="small muted">La Nouvelle Partie+ s'ouvre sur la carte de la partie A2 dès que le DELK A2 est réussi et C'Thun vaincu.</p>`, [{ t: 'Rentrer au camp' }]);
+  await modal(`<h2>Un froid soudain</h2><p>${lore('Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.', 'នៅលើមេឃ Maleterres មានស្រមោលមួយឆ្លងកាត់ពពក៖ បន្ទាយមួយទាំងមូល អណ្ដែតលើអាកាស។ Naxxramas។')}</p><p>${lore('« Celle-là, dit Medivh, ne s\'ouvrira qu\'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »', 'Medivh និយាយថា៖ « បន្ទាយនេះបើកសម្រាប់តែអ្នកដែលហ៊ានចាប់ផ្ដើមម្ដងទៀតពីដំបូង ឲ្យខ្លាំងជាងមុន។ សម្រាកសិន។ ខ្ញុំនឹងហៅអ្នក។ »')}</p><p class="small muted">La Nouvelle Partie+ s'ouvre sur la carte de la partie A2 dès que le DELK A2 est réussi et C'Thun vaincu.</p>`, [{ t: 'Rentrer au camp' }]);
 }
 
 /* ============ Arbre d'Héritage ============ */
@@ -3361,7 +3366,7 @@ function herBarHTML(c) {
 }
 function wireHerBar(c) { $('[data-her]')?.addEventListener('click', heritageView); $('[data-rare]')?.addEventListener('click', () => startRare(c)); }
 function heritageView() {
-  const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = a2Mode(c) && a2Mode(c) !== 'classic', nm = o => hard && o.km ? { ...o, ...o.km } : o;
+  const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = c.opts.kmAll && a2Mode(c) && a2Mode(c) !== 'classic', nm = o => hard && o.km ? { ...o, ...o.km } : o;
   themeOff(); goPart('a2'); tab = 'map';
   const act = { opus: 'Ouvrir les plans', tome: 'Choisir la relique', rare: `${Object.keys(H.rare || {}).length}/12 rares`, eye: 'Aller à l\'étang' };
   app.innerHTML = hudHTML(c) + `<div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>Arbre d'Héritage</h2><p class="pvs">${n}/12 talents · ${free} point${free > 1 ? 's' : ''} à placer</p></div></div>
@@ -3688,8 +3693,8 @@ boot();
 // la langue de l'interface ne change pas encore.
 const A2_MODES = [
   { id: 'classic', name: 'Classique', km: 'ធម្មតា', desc: 'Comme en A1 : consignes, menus et explications en français.', bonus: 'Aucun bonus.', c: '#c9b48a' },
-  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Le jeu te parle khmer ; le bouton « ប្រែ » montre le français. Une unité finie sans jamais traduire compte comme Hardcore.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
-  { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Le jeu te parle khmer, sans traduction ni translittération. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
+  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Leçons, examens, révisions et histoires en khmer ; les règles du jeu en français. Le bouton « ប្រែ » montre le français. Une unité finie sans jamais traduire compte comme Hardcore.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
+  { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Leçons, examens, révisions et histoires en khmer, sans traduction ni translittération ; les règles du jeu en français. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
 ];
 const a2Started = (c, id) => { const u = D.unitById[id]; return !!u && u.quests.some(q => questDone(c, u, q)); };
 // sceau du mode d'une unité : le mode le plus bas joué pendant l'unité
@@ -3717,29 +3722,34 @@ function goPart(p, c = me()) {
 function kmUI(c) {
   setKmTable(D.kmui);
   const gloss = kmData(c);
-  setKmUI(a2Mode(c), () => { if (c.ng) { const u = ngCur(c); if (u && !c.ng.tr[u.id]) { c.ng.tr[u.id] = 1; saveLocal(); } return; } const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss);
+  setKmUI(a2Mode(c), () => { if (c.ng) { const u = ngCur(c); if (u && !c.ng.tr[u.id]) { c.ng.tr[u.id] = 1; saveLocal(); } return; } const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss, c?.opts?.kmAll);
 }
 // Données de la partie A2 : en Hardcore, chaque objet qui a un champ km prend ses textes khmers
 // (titres, histoires, questions, choix…) ; en Classique, il retrouve son français. Rend le lexique khmer → français.
-function kmSwap(o, on, gloss) {
+// only : champs qui prennent leur khmer (les récits d'un boss), les autres restent en français
+function kmSwap(o, on, gloss, only) {
   if (!o?.km) return;
   if (!o._fr) o._fr = Object.fromEntries(Object.keys(o.km).map(k => [k, o[k]]));
   Object.assign(o, on ? o.km : o._fr);
+  if (on && only) for (const k in o.km) if (!only.includes(k)) o[k] = o._fr[k];
   if (on) for (const k in o.km) {
+    if (only && !only.includes(k)) continue;
     const a = o.km[k], b = o._fr[k];
     if (typeof a === 'string' && typeof b === 'string') gloss[a] = b;
     else if (a && typeof a === 'object' && !Array.isArray(a)) for (const f in a) if (typeof a[f] === 'string' && typeof b?.[f] === 'string') gloss[a[f]] = b[f];
   }
 }
 function kmData(c) {
-  const on = !!a2Mode(c) && a2Mode(c) !== 'classic', gloss = {};
+  const on = !!a2Mode(c) && a2Mode(c) !== 'classic', gloss = {}, all = !!c?.opts?.kmAll;
+  // règles du jeu (capacités) : en français, sauf avec l'option « Tout en khmer »
+  const game = o => kmSwap(o, on && all, gloss), boss = b => { kmSwap(b, on, gloss, all ? null : ['story', 'skill']); game(b.mechanic); b.mechanic?.list?.forEach(game); };
   D.units.filter(moded).forEach(u => {
-    kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); kmSwap(u.elite?.mechanic, on, gloss); Object.values(u.elite?.sig || {}).forEach(s => kmSwap(s, on, gloss));
+    kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); game(u.elite?.mechanic); Object.values(u.elite?.sig || {}).forEach(game);
     u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
-    new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); b.mechanic?.list?.forEach(x => kmSwap(x, on, gloss)); }); });
+    new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(boss); });
   });
   (D.raidUnits || []).forEach(u => { const r = u.raid; kmSwap(r, on, gloss); if (r.quest) { kmSwap(r.quest, on, gloss); if (r.quest.ce?.doc) kmSwap(r.quest.ce.doc, on, gloss); } [...(r.quest?.items || []), ...r.new].forEach(it => kmSwap(it, on, gloss)); });
-  ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => { const d = D.dungeons[id]; if (!d) return; kmSwap(d, on, gloss); d.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); b.mechanic?.list?.forEach(x => kmSwap(x, on, gloss)); }); });
+  ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => { const d = D.dungeons[id]; if (!d) return; kmSwap(d, on, gloss); d.bosses.forEach(boss); });
   if (D.exam2) kmExam(on, gloss);
   (D.preps || []).forEach(p => { kmSwap(p, on, gloss); kmSwap(p.co, on, gloss); p.co.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.ce.doc, on, gloss); p.ce.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.msg, on, gloss); });
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));

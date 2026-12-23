@@ -791,8 +791,8 @@ body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .t
 .ex>.prompt.small{margin:0 0 12px}
 .ex .tiles{padding:10px}
 .ex .doc,.ex .npc,.ex .cvbar{margin-top:2px}
-body.km-assist .kind,body.km-hard .kind,body.km-assist .assault.now b,body.km-hard .assault.now b{letter-spacing:0;text-transform:none}
-body.km-assist #ex.assaultq .ex::before,body.km-hard #ex.assaultq .ex::before{content:"⚔ វាយលុក";letter-spacing:0}
+body.km-assist .kind,body.km-hard .kind,body.km-all .assault.now b{letter-spacing:0;text-transform:none}
+body.km-all #ex.assaultq .ex::before{content:"⚔ វាយលុក";letter-spacing:0}
 /* Bouton « Traduire » sous la réplique d'un personnage */
 .trline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .trbtn{appearance:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;line-height:1;color:#5a3d12;padding:6px 12px 6px 9px;border-radius:999px;border:1px solid #a8802c;background:linear-gradient(180deg,#f7ecd0,#e2cd9c);box-shadow:0 1px 0 #7a5a1e66,inset 0 1px 0 #fff8;cursor:pointer}
@@ -836,7 +836,7 @@ body[data-part="a2"] .tabs{border-top-color:#3f7fb0}
 .assault.now.crit b{color:#ffd24a}
 #ex.assaultq.critq .ex{border-color:#ffd24a;background:linear-gradient(#3a2a0860,#1a120600 40%);box-shadow:0 0 22px #ffd24a66,inset 0 0 30px #ffd24a22}
 #ex.assaultq.critq .ex::before{content:"💥 ASSAUT CRITIQUE";background:#6a4a08;border-color:#ffd24a;color:#ffeebd}
-body.km-assist #ex.assaultq.critq .ex::before,body.km-hard #ex.assaultq.critq .ex::before{content:"💥 វាយលុកខ្លាំង"}
+body.km-all #ex.assaultq.critq .ex::before{content:"💥 វាយលុកខ្លាំង"}
 /* Sélecteur de partie en haut de la Carte */
 .partsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:2px 0 10px;border:1px solid var(--line);border-radius:14px;background:#0d0a07cc}
 .partsw button{appearance:none;display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:44px;padding:6px 8px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:inherit;cursor:pointer}
