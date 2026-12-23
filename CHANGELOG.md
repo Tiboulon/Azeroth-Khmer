@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.99.2 — Enchantement : les runes sans traduction
+*23 décembre 2026*
+
+- Dans le cercle de runes, le sens français n'est plus écrit sous les runes, dans tous les modes : c'est à toi de le savoir. Il se retrouve au codex.
+- La translittération s'affiche sous les runes seulement si l'option est activée. Neuf runes qui n'en avaient pas (« … ») l'ont maintenant.
+
 ## 0.99.1 — Le Gantelet : les vaincus reviennent
 *23 décembre 2026*
 

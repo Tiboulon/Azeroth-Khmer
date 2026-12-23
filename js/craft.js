@@ -404,7 +404,7 @@ function pickRunes(c, o, n) {
   const inFam = fam ? Math.ceil(n * .7) : 0; for (let i = 0; i < n; i++) (i < inFam && take(x => x.fam === fam)) || take(() => true); return shuffle(out);
 }
 function ench(c, o) {
-  const R = D.runes.runes, G = D.runes.rune, st = o.r ? craftSt(c, o.r.id) : 0, n = o.long ? 5 : st >= 2 ? 4 : 3, hard = !o.trial && hardOf(c);
+  const R = D.runes.runes, st = o.r ? craftSt(c, o.r.id) : 0, n = o.long ? 5 : st >= 2 ? 4 : 3;   // pas de sens français sur les runes : il se retrouve au codex
   const P = o.trial ? ['ខ្ញុំកំពុងញ៉ាំបាយ', 'ខោនេះធំពេក', 'ខ្ញុំមិនចង់ទិញផ្ទះទេ'].map(k => R.find(x => x.km === k)) : pickRunes(c, o, n);
   const sib = x => shuffle(R.filter(y => y !== x && sameBase(x, y) && y.band <= Math.max(2, o.band))), lures = x => shuffle([...new Set([...(x.no || []), ...sib(x).map(y => y.to)])].filter(t => t !== x.to)).slice(0, 3);
   // Gestes : poser d'abord ; lire dès la 2e phrase ; transmuter à partir d'une étoile, si la phrase a une sœur
@@ -425,7 +425,7 @@ function ench(c, o) {
       } else {
         const need = runesOf(t), pool = [...new Set(R.filter(x => x.band <= Math.max(2, o.band)).flatMap(runesOf))].filter(x => !need.includes(x)), near = shuffle(sib(t).flatMap(runesOf)).filter(x => !need.includes(x));
         const RU = shuffle([...new Set([...need, ...[...new Set(near)].slice(0, 3), ...shuffle(pool)])].slice(0, 6));
-        $('[data-ru]').innerHTML = RU.map(a => `<button class="crtile km" data-w="${a}">${a}${trl(c, a)}${hard ? '' : `<small>${esc(G[a])}</small>`}</button>`).join('');
+        $('[data-ru]').innerHTML = RU.map(a => `<button class="crtile km" data-w="${a}">${a}${trl(c, a)}</button>`).join('');
         $$('[data-ru] .crtile').forEach(b => drag(b, '[data-s]', el => { sel = sel === el.dataset.w ? null : el.dataset.w; say(el.dataset.w); draw(); }, (el, z) => set(el.dataset.w, +z.dataset.s)));
         msg(old.length ? 'Touche la rune allumée pour la dissiper, puis pose la nouvelle.' : k ? 'Une autre phrase entre dans le cercle.' : 'Choisis une rune, puis un cercle. Ou fais-la glisser.');
       }
