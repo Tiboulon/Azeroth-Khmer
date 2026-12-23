@@ -195,6 +195,7 @@ def peuples():
 
 
 group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : le Rival', rival())
+group('relics', 'វត្ថុពិសេស', 'Reliques des donjons', [(t, f, n) for r in J('wow/relics.json').values() for n in [r['name']] for t, f in ((r['km'], r['name']), (r['line'], r['fr']))])
 group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
 group('craft', 'មុខរបរ', 'Métiers', crafts())

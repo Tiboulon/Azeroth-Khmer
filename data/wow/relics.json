@@ -1,0 +1,420 @@
+{
+ "rfc": {
+  "icon": "g_burning_embers",
+  "name": "Braise de Ragefeu",
+  "km": "រងើកភ្លើង",
+  "line": "រងើកភ្លើងនេះនៅតែក្ដៅ។",
+  "fr": "Cette braise est encore chaude.",
+  "fx": {
+   "crit": 0.005
+  },
+  "bosses": {
+   "oggleflint": "g_troll",
+   "jergosh": "g_warlock_hood",
+   "bazzalan": "g_imp",
+   "taragaman": "g_horned_skull"
+  }
+ },
+ "stockade": {
+  "icon": "g_key",
+  "name": "Clé du geôlier",
+  "km": "កូនសោគុក",
+  "line": "កូនសោនេះបើកទ្វារគុកទាំងអស់។",
+  "fr": "Cette clé ouvre toutes les portes de la prison.",
+  "fx": {
+   "dmgIn": 0.01
+  },
+  "bosses": {
+   "targorr": "g_orc_head",
+   "kam": "g_dwarf_face",
+   "hamhock": "g_ogre",
+   "bazil": "g_hooded_assassin"
+  }
+ },
+ "wc": {
+  "icon": "g_falling_leaf",
+  "name": "Feuille du Rêve",
+  "km": "ស្លឹកឈើសុបិន",
+  "line": "ស្លឹកឈើនេះមិនដែលស្ងួតទេ។",
+  "fr": "Cette feuille ne sèche jamais.",
+  "fx": {
+   "regen": 0.02
+  },
+  "bosses": {
+   "anacondra": "g_cobra",
+   "pythas": "g_snake",
+   "cobrahn": "g_snake_spiral",
+   "mutanus": "g_sea_dragon"
+  }
+ },
+ "dm": {
+  "icon": "g_lantern_flame",
+  "name": "Lanterne du mineur",
+  "km": "ចង្កៀងកម្មកររ៉ែ",
+  "line": "ខ្ញុំមានចង្កៀង ខ្ញុំមិនខ្លាចងងឹតទេ។",
+  "fr": "J'ai une lanterne, je n'ai pas peur du noir.",
+  "fx": {
+   "xp": 0.01
+  },
+  "bosses": {
+   "rhahkzor": "g_flat_hammer",
+   "gilnid": "g_gear_hammer",
+   "cookie": "g_cleaver",
+   "vancleef": "g_pirate_captain"
+  }
+ },
+ "rfk": {
+  "icon": "g_crown_of_thorns",
+  "name": "Couronne d'épines",
+  "km": "មកុដបន្លា",
+  "line": "មកុដនេះស្អាត ប៉ុន្តែមុតណាស់។",
+  "fr": "Cette couronne est belle, mais très coupante.",
+  "fx": {
+   "dmgIn": 0.01
+  },
+  "bosses": {
+   "aggem": "g_totem",
+   "jargba": "g_skull_staff",
+   "ramtusk": "g_boar_tusks",
+   "charlga": "g_boar"
+  }
+ },
+ "smgy": {
+  "icon": "g_ringing_bell",
+  "name": "Vieille cloche",
+  "km": "កណ្ដឹងចាស់",
+  "line": "ពេលយប់ កណ្ដឹងនេះរោទ៍ម្នាក់ឯង។",
+  "fr": "La nuit, cette cloche sonne toute seule.",
+  "fx": {
+   "between": 0.02
+  },
+  "bosses": {
+   "vishas": "g_executioner_hood",
+   "ironspine": "g_spectre",
+   "azshir": "g_ghost",
+   "thalnos": "g_crowned_skull"
+  }
+ },
+ "gnomer": {
+  "icon": "g_gears",
+  "name": "Engrenage d'or",
+  "km": "ស្ពឺមាស",
+  "line": "ម៉ាស៊ីនធំ ត្រូវការស្ពឺតូច។",
+  "fr": "Une grande machine a besoin d'un petit engrenage.",
+  "fx": {
+   "crit": 0.005
+  },
+  "bosses": {
+   "viscous": "g_slime",
+   "electro": "g_vintage_robot",
+   "pummeler": "g_robot_golem",
+   "thermaplugg": "g_battle_mech"
+  }
+ },
+ "bfd": {
+  "icon": "g_oyster_pearl",
+  "name": "Perle des profondeurs",
+  "km": "គុជបាតសមុទ្រ",
+  "line": "គុជនេះមកពីបាតសមុទ្រ។",
+  "fr": "Cette perle vient du fond de la mer.",
+  "fx": {
+   "hp": 0.01
+  },
+  "bosses": {
+   "ghamoo": "g_sea_turtle",
+   "sarevess": "g_mermaid",
+   "kelris": "g_hooded_figure",
+   "akumai": "g_hydra"
+  }
+ },
+ "sfk": {
+  "icon": "g_fangs",
+  "name": "Crocs du loup-garou",
+  "km": "ចង្កូមចចក",
+  "line": "ពេលព្រះច័ន្ទពេញវង់ ចង្កូមនេះភ្លឺ។",
+  "fr": "Quand la lune est pleine, ces crocs brillent.",
+  "fx": {
+   "crit": 0.005
+  },
+  "bosses": {
+   "razorclaw": "g_meat_cleaver",
+   "silverlaine": "g_vampire_dracula",
+   "fenrus": "g_wolf_head",
+   "arugal": "g_wizard_face"
+  }
+ },
+ "rfd": {
+  "icon": "g_snowflake_2",
+  "name": "Flocon éternel",
+  "km": "ផ្កាព្រិល",
+  "line": "ផ្កាព្រិលនេះមិនរលាយទេ។",
+  "fr": "Ce flocon ne fond pas.",
+  "fx": {
+   "dmgIn": 0.01
+  },
+  "bosses": {
+   "tutenkash": "g_spider_face",
+   "mordresh": "g_burning_skull",
+   "glutton": "g_goo_skull",
+   "amnennar": "g_ice_golem"
+  }
+ },
+ "smcath": {
+  "icon": "g_wax_seal",
+  "name": "Sceau écarlate",
+  "km": "ត្រាក្រហម",
+  "line": "ត្រានេះមានពណ៌ក្រហមដូចភ្លើង។",
+  "fr": "Ce sceau est rouge comme le feu.",
+  "fx": {
+   "xp": 0.01
+  },
+  "bosses": {
+   "loksey": "g_hound",
+   "doan": "g_spell_book",
+   "herod": "g_battle_axe",
+   "whitemane": "g_pope_crown"
+  }
+ },
+ "ulda": {
+  "icon": "g_stone_tablet",
+  "name": "Tablette des Titans",
+  "km": "បន្ទះថ្មបុរាណ",
+  "line": "អក្សរលើថ្មនេះចាស់ណាស់។",
+  "fr": "Les lettres sur cette pierre sont très anciennes.",
+  "fx": {
+   "xp": 0.01
+  },
+  "bosses": {
+   "revelosh": "g_dwarf_king",
+   "ironaya": "g_stone_bust",
+   "grimlok": "g_troglodyte",
+   "archaedas": "g_golem_head"
+  }
+ },
+ "zf": {
+  "icon": "g_hourglass",
+  "name": "Sablier de Tanaris",
+  "km": "នាឡិកាខ្សាច់",
+  "line": "ខ្សាច់ធ្លាក់ ពេលវេលាក៏ទៅ។",
+  "fr": "Le sable tombe, et le temps passe.",
+  "fx": {
+   "between": 0.02
+  },
+  "bosses": {
+   "zumrah": "g_candle_skull",
+   "antusul": "g_lizardman",
+   "gahzrilla": "g_hydra_shot",
+   "ukorz": "g_battered_axe"
+  }
+ },
+ "mara1": {
+  "icon": "g_crystal_growth",
+  "name": "Cristal violet",
+  "km": "គ្រីស្តាល់ពណ៌ស្វាយ",
+  "line": "គ្រីស្តាល់នេះដុះក្នុងរូងភ្នំ។",
+  "fr": "Ce cristal a poussé dans une grotte.",
+  "fx": {
+   "hp": 0.01
+  },
+  "bosses": {
+   "vyletongue": "g_horned_reptile",
+   "razorlash": "g_carnivorous_plant",
+   "noxxion": "g_acid_blob"
+  }
+ },
+ "mara2": {
+  "icon": "g_plant_seed",
+  "name": "Graine de Theradras",
+  "km": "គ្រាប់ពូជ",
+  "line": "គ្រាប់តូចមួយ អាចក្លាយជាដើមឈើធំ។",
+  "fr": "Une petite graine peut devenir un grand arbre.",
+  "fx": {
+   "regen": 0.02
+  },
+  "bosses": {
+   "landslide": "g_rock_golem",
+   "celebras": "g_ent_mouth",
+   "theradras": "g_queen_crown"
+  }
+ },
+ "st1": {
+  "icon": "g_tribal_mask",
+  "name": "Masque troll",
+  "km": "របាំងមុខ",
+  "line": "របាំងមុខនេះមើលមកខ្ញុំជានិច្ច។",
+  "fr": "Ce masque me regarde tout le temps.",
+  "fx": {
+   "dodge": 0.005
+  },
+  "bosses": {
+   "atalalarion": "g_golem_head",
+   "jammalan": "g_snake_totem",
+   "avatar": "g_wyvern"
+  }
+ },
+ "st2": {
+  "icon": "g_fish_scales",
+  "name": "Écaille verte",
+  "km": "ស្រកានាគ",
+  "line": "នាគដេកលក់ ប៉ុន្តែស្រកានៅតែភ្លឺ។",
+  "fr": "Le dragon dort, mais son écaille brille encore.",
+  "fx": {
+   "hp": 0.01
+  },
+  "bosses": {
+   "weaver": "g_double_dragon",
+   "hazzas": "g_dragon_spiral",
+   "eranikus": "g_dragon_head"
+  }
+ },
+ "brd1": {
+  "icon": "g_breaking_chain",
+  "name": "Chaîne brisée",
+  "km": "ច្រវាក់ដាច់",
+  "line": "ច្រវាក់ដាច់ហើយ ខ្ញុំមានសេរីភាព។",
+  "fr": "La chaîne est cassée, je suis libre.",
+  "fx": {
+   "dodge": 0.005
+  },
+  "bosses": {
+   "roccor": "g_burning_meteor",
+   "grebmar": "g_sniffing_dog",
+   "gerstahn": "g_imprisoned"
+  }
+ },
+ "brd2": {
+  "icon": "g_warhammer",
+  "name": "Marteau impérial",
+  "km": "ញញួរអធិរាជ",
+  "line": "ញញួរនេះធ្ងន់ណាស់ ខ្ញុំលើកម្នាក់ឯងមិនរួចទេ។",
+  "fr": "Ce marteau est très lourd, je ne peux pas le soulever seul.",
+  "fx": {
+   "crit": 0.005
+  },
+  "bosses": {
+   "angerforge": "g_dwarf_helmet",
+   "magmus": "g_metal_golem_head",
+   "thaurissan": "g_imperial_crown"
+  }
+ },
+ "dme": {
+  "icon": "g_sprout",
+  "name": "Pousse sauvage",
+  "km": "ពន្លក",
+  "line": "ព្រៃដុះឡើងវិញ ពីពន្លកនេះ។",
+  "fr": "La forêt repousse à partir de cette pousse.",
+  "fx": {
+   "regen": 0.02
+  },
+  "bosses": {
+   "pusillin": "g_imp_laugh",
+   "lethtendris": "g_spider_web",
+   "alzzin": "g_goat"
+  }
+ },
+ "dmn": {
+  "icon": "g_beer_stein",
+  "name": "Chope du roi Gordok",
+  "km": "កែវរបស់ស្ដេច",
+  "line": "ស្ដេចផឹកអស់ហើយ នៅសល់តែកែវ។",
+  "fr": "Le roi a tout bu, il ne reste que le verre.",
+  "fx": {
+   "potion": 0.03
+  },
+  "bosses": {
+   "kreeg": "g_spiked_bat",
+   "kromcrush": "g_ogre",
+   "gordok": "g_throne_king"
+  }
+ },
+ "dmw": {
+  "icon": "g_secret_book",
+  "name": "Livre elfique",
+  "km": "សៀវភៅវេទមន្ត",
+  "line": "សៀវភៅនេះបើកដោយខ្លួនឯង។",
+  "fr": "Ce livre s'ouvre tout seul.",
+  "fx": {
+   "xp": 0.01
+  },
+  "bosses": {
+   "tendris": "g_evil_tree",
+   "immolthar": "g_tentacles_skull",
+   "tortheldrin": "g_elf_helmet"
+  }
+ },
+ "lbrs": {
+  "icon": "g_egg_clutch",
+  "name": "Œufs de la Matriarche",
+  "km": "ស៊ុតពីងពាង",
+  "line": "កុំប៉ះស៊ុតនេះ វាកំពុងកម្រើក!",
+  "fr": "Ne touche pas ces œufs, ils bougent !",
+  "fx": {
+   "hp": 0.01
+  },
+  "bosses": {
+   "voshgajin": "g_tribal_mask",
+   "smolderweb": "g_spider_alt",
+   "wyrmthalak": "g_lizardman"
+  }
+ },
+ "ubrs": {
+  "icon": "g_hunting_horn",
+  "name": "Cor de guerre",
+  "km": "ស្នែងចម្បាំង",
+  "line": "ពេលស្នែងនេះលាន់ឡើង សត្រូវរត់អស់។",
+  "fr": "Quand ce cor retentit, tous les ennemis s'enfuient.",
+  "fx": {
+   "crit": 0.005
+  },
+  "bosses": {
+   "rend": "g_orc_head",
+   "labete": "g_beast_eye",
+   "drakkisath": "g_spiked_dragon_head"
+  }
+ },
+ "scholo": {
+  "icon": "g_standing_potion",
+  "name": "Flacon du docteur",
+  "km": "ដបថ្នាំ",
+  "line": "គ្មានអ្នកណាដឹងថា មានអ្វីក្នុងដបនេះទេ។",
+  "fr": "Personne ne sait ce qu'il y a dans ce flacon.",
+  "fx": {
+   "potion": 0.03
+  },
+  "bosses": {
+   "krastinov": "g_plague_doctor_profile",
+   "ras": "g_frozen_orb",
+   "gandling": "g_wizard_face"
+  }
+ },
+ "strat": {
+  "icon": "g_candle_flame",
+  "name": "Cierge de Stratholme",
+  "km": "ទៀន",
+  "line": "ទៀននេះឆេះយូរហើយ ប៉ុន្តែមិនចេះអស់ទេ។",
+  "fr": "Ce cierge brûle depuis longtemps, mais il ne s'use jamais.",
+  "fx": {
+   "dmgIn": 0.01
+  },
+  "bosses": {
+   "willey": "g_cannon",
+   "galford": "g_burning_book",
+   "balnazzar": "g_bat_wing"
+  }
+ },
+ "aq20": {
+  "icon": "g_scarab_beetle",
+  "name": "Idole au scarabée",
+  "km": "រូបចម្លាក់មាស",
+  "line": "រូបចម្លាក់នេះធ្វើពីមាស។",
+  "fr": "Cette sculpture est en or.",
+  "fx": {
+   "hp": 0.01
+  },
+  "bosses": {
+   "kurinnaxx": "g_long_antennae_bug",
+   "rajaxx": "g_alien_bug",
+   "ossirian": "g_eye_of_horus"
+  }
+ }
+}

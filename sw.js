@@ -1,11 +1,11 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.98.6';
+const VERSION = 'azk-0.99.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/kmui.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js', 'js/prof.js', 'js/path.js', 'js/mem.js', 'js/create.js', 'js/ng.js', 'js/rival.js', 'js/craft.js', 'js/write.js', 'js/portraits.js', 'js/bgart.js', 'js/fx.js',
-  'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/wow/pvp.json', 'data/wow/bastion.json', 'data/wow/recruits.json', 'data/wow/themes.json', 'data/changelog.json', 'data/grammar.json', 'data/script.json', 'data/translit.json', 'data/repeat.json', 'data/wow/talents.json', 'data/wow/professions.json', 'data/wow/npcs.json', 'data/tutorial.json',
+  'data/wow/classes.json', 'data/wow/items.json', 'data/wow/dungeons.json', 'data/wow/relics.json', 'data/wow/pvp.json', 'data/wow/bastion.json', 'data/wow/recruits.json', 'data/wow/themes.json', 'data/changelog.json', 'data/grammar.json', 'data/script.json', 'data/translit.json', 'data/repeat.json', 'data/wow/talents.json', 'data/wow/professions.json', 'data/wow/npcs.json', 'data/tutorial.json',
   'data/ng/ng.json', 'data/ng/story.json', 'data/ng/a1-01.json', 'data/ng/a1-02.json', 'data/ng/a1-03.json', 'data/units/a1-00.json', 'data/units/a1-01.json', 'data/units/a1-02.json', 'data/units/a1-03.json', 'data/units/a1-04.json', 'data/units/a1-05.json', 'data/units/a1-06.json', 'data/units/a1-07.json', 'data/units/a1-08.json', 'data/units/a1-09.json', 'data/units/a1-10.json', 'data/units/a2-01.json', 'data/units/a2-02.json', 'data/units/a2-03.json', 'data/units/a2-04.json', 'data/units/a2-05.json', 'data/units/a2-06.json', 'data/units/a2-07.json', 'data/units/a2-08.json', 'data/units/a2-09.json', 'data/units/a2-10.json', 'data/units/a2-11.json', 'data/units/a2-12.json', 'data/a2.json', 'data/raids.json', 'data/heritage.json', 'data/path.json', 'data/wow/crafts.json', 'data/wow/runes.json', 'data/wow/sets.json', 'data/kmui.json', 'data/exam/a1.json', 'data/exam/a2.json', 'data/exam/preps.json', 'data/docs/a1.json', 'audio/manifest.json',
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',

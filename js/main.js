@@ -401,7 +401,7 @@ const headArt = (art, title, sub = '', right = '') => `<div class="mtop">${art}<
 // étapes d'une unité : un point par quête, puis l'élite et le donjon
 function unitPips(c, u) {
   const did = dungeonOf(c, u), d = D.dungeons[did], bd = d && d.bosses.every(b => bossDone(c, did, b));
-  return `<span class="upips">${u.quests.map(q => `<i class="${questDone(c, u, q) ? 'on' : ''}"></i>`).join('')}<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('elite', { frame: false, size: 13, color: eliteDone(c, u) ? '#ff9a7a' : '#8d8371' })}</i>${d ? `<i class="el ${bd ? 'on' : ''}">${icon('dungeon', { frame: false, size: 13, color: bd ? '#c9a0ff' : '#8d8371' })}</i>` : ''}</span>`;
+  return `<span class="upips">${u.quests.map(q => `<i class="${questDone(c, u, q) ? 'on' : ''}"></i>`).join('')}<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('elite', { frame: false, size: 13, color: eliteDone(c, u) ? '#ff9a7a' : '#8d8371' })}</i>${d ? `<i class="el ${bd ? 'on' : ''}">${icon(relicGot(c, did) ? relicOf(did)?.icon || 'dungeon' : 'dungeon', { frame: false, size: relicGot(c, did) ? 15 : 13, color: relicGot(c, did) ? '#ffcf5a' : bd ? '#c9a0ff' : '#8d8371' })}</i>` : ''}</span>`;
 }
 const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.id}`] || 0), 0);
 function stepPoster(c, nx) {
@@ -1100,8 +1100,8 @@ function featureHTML(c, b) {
   }
   if (f === 'trophies') {
     const elites = D.units.filter(u => c.kills[`${u.id}.elite`]), dungs = trophyDungs(c), nf = Object.keys(c.flawless || {}).length, n = elites.length + dungs.reduce((a, [did, d]) => a + d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, 0);
-    return `<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n} trophée${n > 1 ? 's' : ''}</span>${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('e_shield', { frame: false, size: 18, color: '#c9a0ff' })} l'Intouchable ${nf >= 3 ? '✓' : `${nf}/3`}</span></div>
-      <div class="btiles">${dungs.map(([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, all = k === d.bosses.length, fl = c.flawless?.[did]; return `<button class="btl trt ${all && fl ? 'gold' : k ? '' : 'none'}" data-tro="${did}">${icon('dungeon', { frame: false, size: 32, color: all ? '#ffd24a' : k ? '#c9a57a' : '#5a4d3a' })}<b>${esc(d.name)}</b><span class="tdots">${d.bosses.map(bs => `<i class="${c.kills[`${did}.${bs.id}`] ? 'on' : ''}"></i>`).join('')}${icon('e_shield', { frame: false, size: 15, color: fl ? '#c9a0ff' : '#4a4036' })}</span></button>`; }).join('')}${elites.length ? `<button class="btl trt" data-tro="elites">${icon('elite', { frame: false, size: 32, color: '#ffd24a' })}<b>Élites</b><span class="small muted">${elites.length} vaincus</span></button>` : ''}</div>`;
+    return `<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n} trophée${n > 1 ? 's' : ''}</span>${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('e_shield', { frame: false, size: 18, color: '#c9a0ff' })} l'Intouchable ${nf >= 3 ? '✓' : `${nf}/3`}</span><span>${icon('g_gears', { frame: false, size: 18, color: '#ffcf5a' })} ${Object.keys(c.relics || {}).length} relique${Object.keys(c.relics || {}).length > 1 ? 's' : ''}</span></div>
+      <div class="btiles">${dungs.map(([did, d]) => { const k = d.bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, all = k === d.bosses.length, fl = c.flawless?.[did], rl = relicGot(c, did) && relicOf(did); return `<button class="btl trt ${rl ? 'gold rel' : all && fl ? 'gold' : k ? '' : 'none'}" data-tro="${did}">${icon(rl ? rl.icon : 'dungeon', { frame: false, size: 32, color: rl ? '#ffcf5a' : all ? '#ffd24a' : k ? '#c9a57a' : '#5a4d3a' })}<b>${esc(d.name)}</b><span class="tdots">${d.bosses.map(bs => `<i class="${c.kills[`${did}.${bs.id}`] ? 'on' : ''}"></i>`).join('')}${icon('e_shield', { frame: false, size: 15, color: fl ? '#c9a0ff' : '#4a4036' })}</span></button>`; }).join('')}${elites.length ? `<button class="btl trt" data-tro="elites">${icon('elite', { frame: false, size: 32, color: '#ffd24a' })}<b>Élites</b><span class="small muted">${elites.length} vaincus</span></button>` : ''}</div>`;
   }
   if (f === 'barracks') return barracksRecruitsHTML(c);
   if (f === 'stable') return `<div class="btiles">${D.bastion.mounts.map(m => { const own = mountOwned(c, m), on = c.mount === m.id; return `<button class="btl mnt ${own ? '' : 'none'} ${on ? 'onb' : ''}" ${own ? `data-mount="${m.id}"` : `data-mhow="${m.id}"`}>${icon(fac(c, m.icon), { frame: false, size: 48, color: own ? '#ffd24a' : '#5a4d3a' })}<b>${esc(fac(c, m.name))}</b><span class="small muted">${m.xp ? `+${m.xp} % d'XP en quête` : ''}</span><span class="small ${on ? 'todo' : 'muted'}">${on ? '✓ En selle' : own ? 'Monter' : 'À gagner'}</span></button>`; }).join('')}</div>`;
@@ -1118,8 +1118,8 @@ const trophyDungs = c => [...new Set([...D.units.map(u => dungeonOf(c, u)), ...[
 function trophySheet(c, did) {
   const li = (on, k, t, r = '') => `<div class="item ${on ? '' : 'muted'}"><span class="row" style="gap:8px">${icon(k, { frame: false, size: 20, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' })} ${t}</span>${r}</div>`;
   if (did === 'elites') return modal(`<h2>Élites</h2><div class="list small ranks">${D.units.filter(u => c.kills[`${u.id}.elite`]).map(u => li(true, 'elite', esc(fac(c, u.elite.name)), `<span class="muted">${esc(u.code)}</span>`)).join('')}</div>`, [{ t: 'Fermer' }]);
-  const d = D.dungeons[did], fl = !!c.flawless?.[did];
-  modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}</div>`, [{ t: 'Fermer' }]);
+  const d = D.dungeons[did], fl = !!c.flawless?.[did], rl = relicOf(did), rg = rl && relicGot(c, did);
+  modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}${rl ? li(rg, rg ? rl.icon : 'lock', 'Le Gantelet', rg ? '✓' : `<span class="todo">${fl ? 'relique à gagner' : 'fermé'}</span>`) : ''}</div>${rg ? relicBody(rl) : ''}`, [{ t: 'Fermer' }]);
 }
 // Lexique complet : une page à lui, avec la recherche en haut
 const libUnits = c => [...(c.ng ? D.base.units.filter(u => c.ng.known.includes(u.id)) : []), ...D.units.filter((u, i) => unitUnlocked(c, i))];
@@ -1554,7 +1554,7 @@ function unitView(id) {
     <div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
     <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
     ${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}
-    ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : eDone ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !eDone, tag: 'Donjon', title: esc(dung.name), sub: eDone ? `${dn}/${dung.bosses.length} boss vaincus` : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : eDone ? '' : lockNd() }) : ''}</div>` + tabsHTML();
+    ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : eDone ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !eDone, tag: 'Donjon', title: esc(dung.name), sub: relicGot(c, did) ? '★ Conquis à 100 %' : eDone ? `${dn}/${dung.bosses.length} boss vaincus${c.flawless?.[did] ? ' · Gantelet ouvert' : ''}` : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : eDone ? '' : lockNd() }) : ''}</div>` + tabsHTML();
   wireLore();
   $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
@@ -1582,6 +1582,12 @@ function unitView(id) {
   scrollTo(0, 0);
 }
 
+// Le Gantelet sur la page du donjon : fermé, ouvert, ou conquis avec sa relique
+function gauntHTML(c, did, d) {
+  const r = relicOf(did); if (!r) return ''; const got = relicGot(c, did), open = !!c.flawless?.[did];
+  return `<div class="gtcard ${got ? 'got' : open ? 'open' : 'off'}"><div class="gchead"><span class="gtst">Dernier défi</span><h3>Le Gantelet</h3></div><div class="gline">${d.bosses.map(b => `<span>${icon(bossIcon(did, b), { frame: false, size: 30, color: got ? '#ffcf5a' : open ? 'var(--tc, #e05b4b)' : '#5a4d3a' })}</span>`).join('<i></i>')}</div>
+    ${got ? `<button class="relbox got" data-relic>${relicMini(r)}</button>` : `<p class="small">${open ? `Les ${d.bosses.length} boss d'affilée, dans un seul combat. À la clé : la relique du donjon.` : 'S\'ouvre quand tu as traversé le donjon sans mourir.'}</p>`}${open || got ? `<button class="btn block ${got ? 'ghost small' : ''}" data-gaunt>${got ? 'Rejouer le Gantelet' : 'Relever le défi'}</button>` : ''}</div>`;
+}
 function dungeonView(u) {
   if (u.raid) return raidView(u.raid.id);
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
@@ -1589,14 +1595,15 @@ function dungeonView(u) {
   themeOn(dungTheme(did), did);
   let prevDone = true;
   const nb = d.bosses.find(b => !bossDone(c, did, b));
-  const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : fl ? 'Défi réussi. Tu peux le refaire quand tu veux : un objet en plus et or ×1,5 au dernier boss, à chaque fois.' : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne).`;
-  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, did)}${fxCanvas(did, t)}<div class="pshade"></div><button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
+  const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : fl ? (relicGot(c, did) ? 'Le donjon est conquis à 100 %.' : 'Le Gantelet est ouvert : c\'est le dernier défi de ce donjon.') : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne).`;
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up ${relicGot(c, did) ? 'conq' : ''}">${gateArt(t, did)}${fxCanvas(did, t)}<div class="pshade"></div>${relicGot(c, did) ? '<span class="conqtag">★ 100 %</span>' : ''}<button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
   ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}
   <div class="flawl small ${fl ? 'got' : ''}">${fl ? `<b class="flawtag">🛡️ Traversé sans mourir${fl > 1 ? ` (×${fl})` : ''}</b>` : ''}<span class="muted">${flTxt}</span></div>
   ${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small block" data-portal style="margin-bottom:10px">🌀 Portail : repartir avec tous tes PV (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}
   ${herDoorHTML(c, did, u)}${bandageHTML(c, did, maxHP(c))}${dungeonFoodHTML(c)}<div class="steps">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done;
-    return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>` + tabsHTML();
+    return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups${b.mechanic ? ` · ${esc(b.mechanic.name)}` : ''}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>${gauntHTML(c, did, d)}` + tabsHTML();
   wireLore();
+  $('[data-gaunt]')?.addEventListener('click', () => startGauntlet(u)); $('[data-relic]')?.addEventListener('click', () => relicView(relicOf(did)));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => unitView(u.id);
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
@@ -2007,7 +2014,7 @@ const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
 const heroicOn = (c, u) => !isA1(u) && !u.raid && herHas(c, 'hero') && c.her?.hero === dungeonOf(c, u);
-const bossTier = (c, u, b) => { if (heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
+const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
 // Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les PV.
@@ -2039,6 +2046,77 @@ function startBoss(u, b) {
     runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
+/* ============ Le Gantelet : tous les boss d'un donjon dans un seul combat ============ */
+// Dernier défi de chaque donjon, ouvert par la traversée sans mourir. À la clé : la relique du donjon (data/wow/relics.json).
+const RUSH = window.__rush = { n: 6, last: 10, breath: .2, max: .3, k: .3 };   // k : coups plus forts que dans le donjon normal
+const relicOf = did => D.relics?.[did] || null;
+const relicGot = (c, did) => !!c.relics?.[did];
+const bossIcon = (did, b) => relicOf(did)?.bosses?.[b.id] || 'boss';
+const FXTXT = { hp: v => `+${pc1(v)} % de points de vie`, crit: v => `+${pc1(v)} % de coups critiques`, dodge: v => `+${pc1(v)} % d'esquive`, dmgIn: v => `−${pc1(v)} % de dégâts subis`, regen: v => `+${pc1(v)} % de PV rendus par bonne réponse`, xp: v => `+${pc1(v)} % d'XP`, between: v => `+${pc1(v)} % de PV récupérés entre deux boss`, potion: v => `+${pc1(v)} % de soins des potions` };
+const pc1 = v => (v * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+const relicFxTxt = r => Object.entries(r.fx).map(([k, v]) => FXTXT[k](v)).join(' · ');
+// Transition : le boss vaincu se brise, le suivant surgit. Trois mises en scène (fendu, aspiré, dernier boss).
+function gauntletFx({ prev, next, n, total, heal, did, desc }) {
+  const t = dungTheme(did) || {}, last = n === total - 1, v = last ? 'vf' : n === 0 ? 'v0' : n % 2 ? 'v1' : 'v2', col = last ? '#ffcf5a' : t.c || '#e05b4b';
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = `gaunt ${v}`; o.style.cssText = `--sc:${col};--gb:${t.bg || '#1a0d0a'}`;
+    const em = (b, s, c2) => icon(b.icon || 'boss', { frame: false, size: s, color: c2 });
+    o.innerHTML = `<div class="gbg">${gateArt(t, did)}${fxCanvas(did, t)}</div><div class="gvig"></div>
+      ${prev ? `<div class="gtko"><div class="ghalf a">${em(prev, 132, '#d8c7a8')}</div><div class="ghalf b">${em(prev, 132, '#d8c7a8')}</div><i class="gslash"></i><div class="gkn"><s>${esc(prev.name)}</s><b>Vaincu</b></div></div>` : ''}
+      <div class="gfx"><i class="gflash"></i><i class="gring"></i><i class="gring r2"></i><div class="grays"></div></div><div class="gin"><div class="gem">${em(next, 150, col)}</div>
+        <div class="gtst">${last ? 'Dernier boss' : `Boss ${n + 1} sur ${total}`}</div><h2>${esc(next.name)}</h2>
+        <div class="gpips">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'ko' : i === n ? 'on' : ''}"></i>`).join('')}</div>
+        ${next.mechanic ? `<p class="gmec"><b>${esc(next.mechanic.name)}</b><span>${esc(desc)}</span></p>` : ''}${heal > 0 ? `<p class="gheal">Tu reprends ton souffle : +${heal} PV</p>` : ''}
+        <button class="btn gnext" data-gnext>${n ? 'Enchaîner' : 'Entrer'}</button></div>`;
+    document.body.append(o); runFx(); if (prev) { sfx('crit'); setTimeout(() => sfx('gong'), 1050); } else sfx('gong'); navigator.vibrate?.(prev ? [70, 500, 120] : 90);
+    let done = false; $('[data-gnext]', o).onclick = () => { if (done) return; done = true; sfx(last ? 'epic' : 'tap'); o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 320); };
+  });
+}
+function startGauntlet(u) {
+  goPart(partOfUnit(u));
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, r = relicOf(did), got = relicGot(c, did), L = d.bosses.length;
+  themeOn(t, did); const pb = potBtn(c), hp = maxHP(c), tier = b => bossTier(c, { ...u, noHero: true }, b) + RUSH.k, K = dmgK(u.levels[1], tier(d.bosses[L - 1]));
+  modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), 'Le Gantelet', esc(d.name), `<span class="mico">${icon('g_battle_axe', { size: 52, color: '#ffcf5a', bg: t.bg || '#3a1410' })}</span>`)}
+    <div class="gline">${d.bosses.map(b => `<span>${icon(bossIcon(did, b), { frame: false, size: 34, color: t.c || '#e05b4b' })}<small>${esc(b.name)}</small></span>`).join('')}</div>
+    <p>Les ${L} boss du donjon, l'un après l'autre, dans <b>un seul combat</b>. Quand l'un tombe, le suivant arrive avec sa propre capacité.</p>
+    <ul class="small gul"><li>Tu pars avec tous tes PV (${hp}).</li><li>Entre deux boss, tu récupères ${Math.round(breathOf(c) * 100)} % de tes PV et ton pouvoir se recharge.</li><li>Si tu meurs, tu repars du premier.</li></ul>
+    ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
+    if (x === 2) { buyPotion(c); return startGauntlet(u); }
+    if (x !== 1) return;
+    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: b.mechanic?.id === 'exam' ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
+    await gauntletFx({ next: rush[0].boss, n: 0, total: L, heal: 0, did, desc: b0desc(rush[0], u) });
+    const { boss, ...one } = rush[0];
+    runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: breathOf(c), ...one, boss, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
+  });
+}
+const b0desc = (B, u) => B.boss.mechanic ? mechDesc(B.boss.mechanic, dmgK(u.levels[1], B.tier)) : '';
+const breathOf = c => Math.max(RUSH.breath, Math.min(RUSH.max, betweenPct(c)));   // l'Esprit aide aussi à reprendre son souffle
+const relicMini = r => `${icon(r.icon, { frame: false, size: 40, color: '#ffcf5a' })}<span><b class="km">${esc(r.km)}</b>${a2Mode(me()) === 'hard' ? '' : `<small>${esc(r.name)}</small>`}<small class="relfx">${relicFxTxt(r)}</small></span>`;
+const relicBody = r => `<div class="relhead">${icon(r.icon, { frame: false, size: 96, color: '#ffcf5a' })}</div><h2 class="center km">${esc(r.km)}</h2>${a2Mode(me()) === 'hard' ? '' : `<p class="center muted relfr">${esc(r.name)}</p>`}
+  <div class="relline"><button class="say" data-rsay="${esc(r.line)}" aria-label="Écouter">🔊</button><span><span class="km">${esc(r.line)}</span>${a2Mode(me()) === 'hard' ? '' : `<small class="muted">${esc(r.fr)}</small>`}</span></div><p class="center relbon">${relicFxTxt(r)}, pour toujours</p>`;
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-rsay]'); if (b) speak(b.dataset.rsay); });
+const relicView = r => modal(relicBody(r), [{ t: 'Fermer' }]);
+// La relique sort de l'ombre : plein écran, puis sa phrase
+function relicReveal(r) {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'specfx relfx1'; o.style.setProperty('--sc', '#ffcf5a');
+    o.innerHTML = `<div class="sfring"></div><div class="sfring r2"></div><div class="sfrays"></div><div class="sfcore"><p class="gtst">Relique du donjon</p>${relicBody(r)}<button class="btn" data-relok>Prendre la relique</button></div>`;
+    document.body.append(o); sfx('epic'); navigator.vibrate?.([60, 40, 160]); setTimeout(() => o.isConnected && speak(r.line), 900);
+    $('[data-relok]', o).onclick = () => { stopSeq(); o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 300); };
+  });
+}
+async function finishGauntlet(u, res) {
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], r = relicOf(did), lastB = d.bosses[d.bosses.length - 1], first = !relicGot(c, did);
+  c.relics = c.relics || {}; c.relics[did] = (c.relics[did] || 0) + 1; mission(c, 'kill');
+  const drops = [rollBossLoot(lastB)]; if (first) { const o2 = lastB.loot.filter(x => !drops.includes(x) && !(c.inv || []).includes(x) && !Object.values(c.eq || {}).includes(x)); if (o2.length) drops.push(o2[Math.floor(Math.random() * o2.length)]); }
+  const tk = first ? giveTokens(c, 2) : replayTok(c), ins = first ? 2 : 0; c.insignia += ins; const mats = giveMats(c, first ? { iron: 3 } : {});
+  const nr = Object.keys(c.relics).length; saveLocal();
+  if (first && r) { listening(false); await relicReveal(r); }
+  const msg = first ? `<div class="flawless gtwin">🔥 <b>${esc(d.name)} : conquis à 100 %.</b> Quêtes, élite, boss, traversée sans mourir et Gantelet : il n'y a plus rien à prouver ici.${nr === 5 ? '<br>🏅 Cinq reliques : tu gagnes le titre <b>Gardien des reliques</b>.' : ''}</div>` : '';
+  if (await results({ title: 'Gantelet réussi !', stars: res.stars, xp: Math.round(rewardXP(u, 'boss', c) * (first ? 2 : .3)), copper: first ? 700 : 150, loot: [...new Set(drops)], msg: msg + tokMsg(tk, mats, ins), tk }) === 'bg') return toBG();
+  dungeonView(u);
+}
+window.__azkGauntlet = uid => startGauntlet(D.unitById[uid]);
 // partie d'où l'on révise (erreurs, Stèle) : le mode choisi s'applique en partie A2 et en Nouvelle Partie+
 const revPart = c => (c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1');
 function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
@@ -2055,18 +2133,18 @@ function runSession(cfg) {
   setScene(cfg.mode !== 'combat' ? 'lesson' : cfg.boss?.elite ? 'elite' : 'boss'); if (cfg.mode === 'combat' && !cfg.boss?.elite) setTimeout(() => sfx('gong'), 400);
   const c = me(), k = { ...clsOf(c), ability: abilityOf(c) }, combat = cfg.mode === 'combat';
   // capacité signature du boss (voir data/wow/dungeons.json) : chaque boss a ses propres règles
-  const M0 = combat ? cfg.boss.mechanic || null : null, bn = cfg.boss?.name || '';
+  let M0 = combat ? cfg.boss.mechanic || null : null, bn = cfg.boss?.name || '';   // « let » : dans le Gantelet, un boss en remplace un autre
   // « phases » : le boss change de mécanique selon sa vie (from) ou toutes les M0.every questions
   let M = M0?.id === 'phases' ? M0.list[0] : M0, MID = M?.id;
   let mid = MID;   // Silence (Prêtre), Comète de givre (Mage) : la mécanique se tait quelques questions
-  const trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard';   // Hardcore : translittération verrouillée
+  let trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard';   // Hardcore : translittération verrouillée
   trSoftOn(c);
   // coup de signature d'un élite : annoncé par une barre dorée, contrable (riposte)
   // questions 2 et 5 (indices 1 et 4) : jamais sur une question d'assaut (3e, 6e…), sinon les deux annonces se mélangent
   const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [1, 4] : [];
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
-  const K = combat ? dmgK(cfg.lvl, cfg.tier) : 1, sc = n => Math.round(n * K);
-  const assEv = cfg.tier > 1 ? 3 : 4, assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
+  let K = combat ? dmgK(cfg.lvl, cfg.tier) : 1; const sc = n => Math.round(n * K);
+  const assEv = cfg.tier > 1 ? 3 : 4, atk0 = () => (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0, charges0 = () => (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const prep = it => { it = heroize(it, c.faction, c.sex); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
@@ -2074,16 +2152,16 @@ function runSession(cfg) {
   c._healed = 0; c._rev = [];   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, MA = combat ? mastery(c) : { v: 0 };
   if (MA.fx === 'dmgIn') TL.dmgIn += MA.v; if (MA.fx === 'grace') { TL.potion += MA.v; TL.grace = MA.v; }   // maîtrise : second effet de la caractéristique principale
-  const DF = dungeonRun ? dflags(c, cfg.did) : {};
+  const DF = cfg.rush ? {} : dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
     // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
     // peuples et nouvelles classes : don de race, familier du Chasseur, formes du Druide
     rx: 0, back: new Set(), alert: false, orcN: 0, gramN: 0, vocN: 0, aim: false, wrath: 0, form: null, bites: 0, shifts: 0,
-    atk: (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0,
+    atk: atk0(), i0: 0, bossN: 0,   // i0 : première question du boss en cours
     prahok: combat && !!TL.prahok,   // Prahok de Tanaris : le premier assaut n'a pas lieu
     q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
-    seen: new Set(), skipAudio: 0, rage: combat ? TL.rage : 0, energy: combat ? TL.energy : 0, charges: (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), shield: combat && !!TL.shieldStart,
+    seen: new Set(), skipAudio: 0, rage: combat ? TL.rage : 0, energy: combat ? TL.energy : 0, charges: charges0(), shield: combat && !!TL.shieldStart,
     tElim: combat ? TL.elim : 0, tHeal: combat && !!TL.heal25, tCheat: combat && !!TL.cheatDeath, tOpen: combat ? TL.opener : 0, tOk: 0,
     tIgn: combat && !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && dungeonRun && DF.ign),
     tb: {}, mad: 0, madReady: false, judge: 0, invuln: 0, mute: 0, noAss: 0, guard: 0, demon: 0, adren: 0, poisonT: 0, swp: [], forceCrit: false, storm: false,
@@ -2157,7 +2235,7 @@ function runSession(cfg) {
     const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.elite ? 'elite' : 'boss', { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
       ${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
@@ -2211,7 +2289,7 @@ function runSession(cfg) {
       if (ex2.length) R.q[R.i] = { ...x0, opts: [...x0.opts, ...ex2], _dec: 1 };
     }
     const it = R.q[R.i]; window.__azkItem = it; window.__azkAnswer = ok => answer(ok, {});
-    if (R.i > 0) {
+    if (R.i > R.i0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
       if (mid === 'zombies' && R.zombies) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.zombies)); setTimeout(() => floatText(`🧟 −${sc(M.dmg * R.zombies)}`), 50); if (R.hp <= 0) return death(); }
@@ -2219,7 +2297,7 @@ function runSession(cfg) {
       if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; setTimeout(() => floatText(M.say || '🌿 Le totem soigne Aggem (+1 cran)'), 50); }
       if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); setTimeout(() => floatText(`⚡ ${M.say || 'Surcharge !'} −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
-    if (R.i > 0 && mid === 'adds' && R.adds > 0) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.adds)); setTimeout(() => floatText(`⚔️ Renforts −${sc(M.dmg * R.adds)}`), 50); if (R.hp <= 0) return death(); }
+    if (R.i > R.i0 && mid === 'adds' && R.adds > 0) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.adds)); setTimeout(() => floatText(`⚔️ Renforts −${sc(M.dmg * R.adds)}`), 50); if (R.hp <= 0) return death(); }
     if (mid === 'pylons' && R.pyl == null) R.pyl = M.n;
     R.flag = mid === 'crystal' && R.i % M.every === M.every - 1 ? 'crystal' : mid === 'livebomb' && R.i % M.every === M.every - 1 ? 'livebomb' : mid === 'gaze' && R.i % M.every === M.every - 1 ? 'gaze' : mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
@@ -2680,7 +2758,7 @@ function runSession(cfg) {
     if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); setTimeout(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
     if (combat && mid === 'edict' && R.ed === 0 && !info.silent && (Date.now() - R.qt) / 1000 > 12 * writeK(it) * (['r', 'cv', 's'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(12, true); setTimeout(() => floatText(`📜 Trop lent ! −${sc(12)}`), 200); }
     if (combat && R.flag === 'gaze' && !R.gazeOff && !info.silent) { hurt(M.dmg, true); setTimeout(() => floatText(`👁️ Trop tôt ! −${sc(M.dmg)}`), 200); }
-    if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? end(true) : show(); }
+    if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? (combat && R.bossHP > 0 ? refill() : end(true)) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false;
@@ -2879,7 +2957,7 @@ function runSession(cfg) {
     $('[data-next]', foot).onclick = () => {
       foot.remove();
       if (combat && R.hp <= 0 && !(R.spirit > 0)) return death();
-      if (combat && R.bossHP <= 0) return end(true);
+      if (combat && R.bossHP <= 0) { R.i++; return end(true); }
       R.i++;
       if (R.i >= R.q.length) return combat ? (R.bossHP <= 0 ? end(true) : refill()) : end(true);
       show();
@@ -2904,6 +2982,7 @@ function runSession(cfg) {
     }
     if (TL.vanish && dungeonRun && !DF.van) {
       DF.van = 1; sfx('lvl');
+      if (cfg.rush) { R.dead = false; R.hp = Math.round(R.hpMax * .25); await modal(`<h2>👤 ${esc(talentName('vanish'))}</h2><p>${c.cls === 'hunter' ? 'Tu tombes et tu ne bouges plus : le boss te croit mort.' : 'Tu t\'éclipses dans l\'ombre au dernier moment.'} Tu reviens au combat avec un quart de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
       await modal(`<h2>👤 ${esc(talentName('vanish'))}</h2><p>${c.cls === 'hunter' ? 'Au dernier moment, tu tombes et tu ne bouges plus : le boss te croit mort.' : 'Au dernier moment, tu t\'éclipses dans l\'ombre : pas de mort.'} Le combat s'arrête ; tu le recommences quand tu veux, avec les PV que tu avais en y entrant.</p>`, [{ t: c.cls === 'hunter' ? 'Faire le mort' : 'Disparaître' }]);
       c.dhp = { did: cfg.did, hp: Math.max(1, cfg.hp0), t: Date.now() }; saveLocal(); return leave();
     }
@@ -2912,11 +2991,29 @@ function runSession(cfg) {
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     listening(false); jingle('defeat');
-    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
+  // Le Gantelet : le boss tombe, le suivant entre dans le même combat. PV, rage, énergie, combo et objets utilisés restent ;
+  // tout ce qui appartenait à la capacité du boss vaincu s'efface.
+  async function nextBoss() {
+    if (R.trans) return; R.trans = true; stopAll(); listening(false); $$('.foot').forEach(f => f.remove());
+    const prev = cfg.boss, n = ++R.bossN, B = cfg.rush[n];
+    cfg.boss = B.boss; cfg.tier = B.tier; cfg.items = B.items; cfg.reserve = B.reserve; cfg.old = B.old; cfg.sortT = B.sortT;
+    M0 = B.boss.mechanic || null; bn = B.boss.name; M = M0?.id === 'phases' ? M0.list[0] : M0; MID = M?.id; mid = MID;
+    K = dmgK(cfg.lvl, cfg.tier); trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
+    Object.assign(R, { errs: 0, chain: 0, stacks: 0, shrink: 0, flag: '', heat: 0, dogs: null, packAt: null, zombies: 0, bubble: 0, bubbled: false, joined: false, rezzed: false, adds: 0, addsN: 0, pyl: null, cry: 0, awake: 0,
+      cleave: 0, taunt: false, charge: 0, streak: 0, wound: false, small: null, iced: null, para: false, paraQ: null, ed: null, phase: null, lastErr: null, poisonT: 0, swp: [], gazeOff: false, fbGone: false, noHit: false, glyphRe: false });
+    R.hpMax = maxHP(c); const heal = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * cfg.breath)); R.hp += heal;
+    R.charges = Math.max(R.charges, charges0(), k.ability.id === 'glyph' ? 1 : 0); R.atk = atk0(); R.i0 = R.i;
+    R.q = [...R.q.slice(0, R.i), ...B.items.map(prep)]; R.bossHP = R.bossMax = B.items.length;
+    prefetchAudio(R.q.slice(R.i).flatMap(it => [sayOf(it), it.say, it.line]).filter(Boolean));
+    await gauntletFx({ prev, next: B.boss, n, total: cfg.rush.length, heal, did: cfg.did, desc: M0 ? mechDesc(M0, K) : '' });
+    R.trans = false; if (!R.dead) show();
+  }
   function end(win) {
+    if (win && cfg.rush && R.bossN < cfg.rush.length - 1) return nextBoss();
     stopAll();
     const counted = R.seen.size - R.skipAudio;
     const pct = counted > 0 ? Math.min(1, (R.first + (TL.starGrace || 0)) / counted) : 1;
@@ -3630,7 +3727,7 @@ async function finishBoss(u, b, res) {
   const lastB = b === d.bosses[d.bosses.length - 1], TF = talentFx(c);
   // Traversée sans mourir : tous les boss du donjon battus d'affilée, sans une seule mort
   if (c.drun?.did === did && !c.drun.died && !c.drun.beat.includes(b.id)) c.drun.beat.push(b.id);
-  const flaw = lastB && c.drun?.did === did && !c.drun.died && d.bosses.every(x => c.drun.beat.includes(x.id)), flawFirst = flaw && !c.flawless?.[did];
+  const flaw = lastB && c.drun?.did === did && !c.drun.died && (u.raid || !relicOf(did) || !c.flawless?.[did]) && d.bosses.every(x => c.drun.beat.includes(x.id)), flawFirst = flaw && !c.flawless?.[did];
   if (lastB) delete c.drun;
   let flawMsg = '', flawTk = 0, flawIns = 0;
   if (flaw) {
@@ -3640,7 +3737,7 @@ async function finishBoss(u, b, res) {
     if (pool.length) drops.push(pool[Math.floor(Math.random() * pool.length)]);
     if (flawFirst) { xp = Math.round(xp * 1.5); flawTk = giveTokens(c, 1); flawIns = 1; c.insignia += 1; }
     const nf = Object.keys(c.flawless).length;
-    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et un insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}</div>`;
+    flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et un insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}${!u.raid && relicOf(did) ? '<br>🔥 Le dernier défi du donjon s\'ouvre : <b>le Gantelet</b>.' : ''}</div>`;
   }
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli

@@ -10,16 +10,16 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
@@ -563,6 +563,7 @@ export function titleOptions(c) {
   if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if ((c.her?.own?.length || 0) >= 12) o.push(', Héritier d\'Azeroth');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
+  if (Object.keys(c.relics || {}).length >= 5) o.push(', Gardien des reliques');
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
   [', Mémoire vive', ', Gardien des mots', ', Mémoire de pierre', ', Graveur d\'Angkor', ', Archiviste des Titans'].slice(0, c.memT || 0).forEach(x => o.push(x));   // la Stèle (js/mem.js)
@@ -861,6 +862,7 @@ export function talentFx(c) {
   setBonuses(c).forEach(([b]) => b.fx && add(b.fx));   // sets de raid
   herFx(c).forEach(add);                                // arbre d'Héritage
   craftFx(c).forEach(add);                              // métier principal
+  if (c.relics) Object.keys(c.relics).forEach(k => D.relics?.[k] && add(D.relics[k].fx));   // reliques du Gantelet
   if (c.memT) add({ xp: .02 * c.memT });                 // paliers de la Stèle
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;

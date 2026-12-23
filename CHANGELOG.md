@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.99.0 — Le Gantelet : le dernier défi de chaque donjon
+*23 décembre 2026*
+
+- Une fois un donjon traversé sans mourir, le Gantelet s'ouvre sur sa page : tous les boss d'affilée, dans un seul combat.
+- Entre deux boss, une transition plein écran : le vaincu se brise, le suivant surgit avec sa capacité. Le dernier boss a sa propre entrée.
+- Tu gardes tes PV d'un boss à l'autre, avec 20 à 30 % rendus à chaque fois et ton pouvoir rechargé. Les coups sont plus forts que dans le donjon normal. Si tu meurs, tu repars du premier.
+- À la clé, une relique par donjon : un nom et une phrase en khmer à écouter, et un petit bonus permanent. Le donjon passe à 100 %, avec un cadre doré.
+- Les reliques se retrouvent au Mât des trophées. Cinq reliques donnent le titre « Gardien des reliques ».
+- La traversée sans mourir d'un donjon ne se rejoue plus pour une récompense : le Gantelet prend sa place, et il se rejoue.
+
 ## 0.98.6 — Traversée sans mourir : texte plus clair
 *23 décembre 2026*
 
