@@ -99,7 +99,11 @@ def crafts():
         if r.get('tpl') in ('action', 'modal', 'adjectif') and n[k] > 2:
             continue
         yield r['km'], re.sub('<[^>]+>', '', r['to']), 'Enchantement'
+    for x in C['clients']:
+        yield f"{x['km']}\n{x['say']}", f"{x['fr']} : {x['sfr']}", 'Couture'
     for s in C['say']:
+        if s.get('tpl') and any(v in ('vert', 'jaune', 'noir', 'blanc', 'gris', 'rose', 'rouge') for v in {**s.get('set', {}), **s.get('tw', {})}.values()):
+            continue   # même phrase, autre couleur
         yield s['km'], s['fr'], 'Couture'
     for n in C.get('noble', []):
         yield n[0], n[1], 'Forge'

@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.96.0 — Quatre métiers en profondeur
+*23 décembre 2026*
+
+- Alchimie : 113 mélanges au lieu de 65, et trois gestes. Marier deux mots, goûter un mélange pour deviner son sens, trier toute une famille de mots.
+- Forge : la trempe (reconnaître le bon mot parmi ses copies ratées) dès la première étoile, et un recueil des mots frappés.
+- Couture : douze clients à fidéliser, chacun avec son métier et son histoire, trois fois plus de phrases, et une énigme : à qui est cette tenue ?
+- Ingénierie : douze machines à connaître, sept commandes différentes (fils, cadran, bouton, horloge, poignée, boulons, couleurs) et des manuels qui changent à chaque fois.
+- Dix-huit nouvelles recettes, et des paliers de collection pour chaque métier : matériaux, titres et petits bonus.
+
 ## 0.95.1 — Ce qu'il te manque pour construire
 *23 décembre 2026*
 

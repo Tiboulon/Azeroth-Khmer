@@ -35,9 +35,9 @@
     ]
    },
    "jeu": [
-    "Un maître te commande une potion par son nom français.",
-    "Tu verses deux mots khmers dans l'alambic : s'ils forment le bon mot composé, la potion prend.",
-    "Tes mélanges secrets remplissent un grimoire à compléter."
+    "Trois gestes : <b>marier</b> deux mots pour en faire un troisième, <b>goûter</b> un mélange et deviner son sens, <b>trier</b> toute une famille de mots.",
+    "Un maître te commande une potion par son nom français : s'ils forment le bon mot composé, la potion prend.",
+    "Tes mélanges, secrets compris, remplissent un grimoire à compléter."
    ],
    "need": [
     [
@@ -90,6 +90,19 @@
      "col": "#e0584a"
     },
     {
+     "id": "a10",
+     "lvl": 15,
+     "name": "Infusion d'étude",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+4 % d'XP pendant 4 séances",
+     "icon": "e_glass",
+     "fx": {
+      "xp": 0.04
+     },
+     "col": "#cfe8a0"
+    },
+    {
      "id": "a2",
      "lvl": 30,
      "name": "Élixir de défense mineur",
@@ -99,6 +112,19 @@
      "icon": "potion",
      "bag": "elixir",
      "col": "#c9d1d9"
+    },
+    {
+     "id": "a11",
+     "lvl": 45,
+     "name": "Potion de peau de pierre",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Chaque coup reçu fait 4 % de dégâts en moins, pendant 4 séances",
+     "icon": "e_glass",
+     "fx": {
+      "dmgIn": 0.04
+     },
+     "col": "#b9b0a0"
     },
     {
      "id": "a3",
@@ -138,6 +164,19 @@
      "col": "#9fe06a"
     },
     {
+     "id": "a12",
+     "lvl": 140,
+     "name": "Élixir de sève",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Chaque bonne réponse en combat te rend 1 % de ta vie en plus, pendant 4 séances",
+     "icon": "e_glass",
+     "fx": {
+      "okHeal": 0.01
+     },
+     "col": "#7fe08a"
+    },
+    {
      "id": "a6",
      "lvl": 165,
      "name": "Potion de soins supérieure",
@@ -147,6 +186,19 @@
      "icon": "potion",
      "bag": "potion2",
      "col": "#ff5a7a"
+    },
+    {
+     "id": "a13",
+     "lvl": 185,
+     "name": "Potion d'agilité",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "+5 % de chances d'esquiver un coup pendant 4 séances",
+     "icon": "e_glass",
+     "fx": {
+      "dodge": 0.05
+     },
+     "col": "#ffd24a"
     },
     {
      "id": "a7",
@@ -175,6 +227,19 @@
       "okHeal": 0.01
      },
      "col": "#b98cff"
+    },
+    {
+     "id": "a14",
+     "lvl": 255,
+     "name": "Philtre de pardon",
+     "kind": "tmp",
+     "n": 3,
+     "eff": "Ta première erreur de chaque combat fait deux fois moins mal, pendant 4 séances",
+     "icon": "e_glass",
+     "fx": {
+      "firstErr": 1
+     },
+     "col": "#e8b0ff"
     },
     {
      "id": "a9",
@@ -238,7 +303,7 @@
    "jeu": [
     "Tu entends un mot, une seule fois.",
     "Tu traces chaque consonne de mémoire sur le métal rouge, avant qu'il refroidisse. Voyelles et pieds se frappent au poinçon.",
-    "Le mot reste gravé sur ton arme."
+    "Quand la recette a des étoiles, il faut aussi <b>tremper</b> le mot : le reconnaître parmi ses copies ratées. Chaque mot frappé entre dans ton recueil."
    ],
    "need": [
     [
@@ -301,6 +366,19 @@
      "slot": "poignets"
     },
     {
+     "id": "f11",
+     "lvl": 25,
+     "name": "Rivets de renfort",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+3 % de points de vie pendant 4 séances",
+     "icon": "anvil",
+     "fx": {
+      "hp": 0.03
+     },
+     "col": "#e0905a"
+    },
+    {
      "id": "f3",
      "lvl": 35,
      "name": "Gantelets forgés",
@@ -331,6 +409,19 @@
      "col": "#ffd9a0"
     },
     {
+     "id": "f12",
+     "lvl": 90,
+     "name": "Lame équilibrée",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "+3 % de chances de coup critique pendant 4 séances",
+     "icon": "whet",
+     "fx": {
+      "crit": 0.03
+     },
+     "col": "#c9d1d9"
+    },
+    {
      "id": "f5",
      "lvl": 100,
      "name": "Bottes forgées",
@@ -349,6 +440,19 @@
      "eff": "Épaules, au niveau de ton héros",
      "icon": "s_shoulder",
      "slot": "épaules"
+    },
+    {
+     "id": "f13",
+     "lvl": 150,
+     "name": "Rebord de bouclier",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Chaque combat commence avec un bouclier, qui bloque un coup, pendant 4 séances",
+     "icon": "shield",
+     "fx": {
+      "shieldStart": 1
+     },
+     "col": "#ffd24a"
     },
     {
      "id": "f7",
@@ -382,6 +486,20 @@
       "crit": 0.05
      },
      "col": "#7fc0d8"
+    },
+    {
+     "id": "f14",
+     "lvl": 235,
+     "name": "Trempe royale",
+     "kind": "tmp",
+     "n": 3,
+     "eff": "+4 % de coup critique et +4 % de points de vie pendant 4 séances",
+     "icon": "anvil",
+     "fx": {
+      "crit": 0.04,
+      "hp": 0.04
+     },
+     "col": "#ff9a4a"
     },
     {
      "id": "f10",
@@ -854,9 +972,9 @@
     ]
    },
    "jeu": [
-    "Un client te décrit sa tenue en khmer, à voix haute ou par écrit.",
-    "Tu choisis la coupe, la couleur et les accessoires sur le mannequin.",
-    "Il change d'avis en route : écoute jusqu'au bout."
+    "Un client se présente et décrit sa tenue en khmer, à voix haute ou par écrit.",
+    "Tu choisis la coupe, la couleur et les accessoires. Il change d'avis en route : écoute jusqu'au bout.",
+    "Quand la recette a des étoiles, il faut d'abord <b>retrouver</b> à qui appartient une tenue. Douze clients à fidéliser."
    ],
    "need": [
     [
@@ -908,6 +1026,19 @@
      "slot": "dos"
     },
     {
+     "id": "c10",
+     "lvl": 12,
+     "name": "Ourlet porte-bonheur",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+4 % d'XP pendant 4 séances",
+     "icon": "w_scissors",
+     "fx": {
+      "xp": 0.04
+     },
+     "col": "#ffb0d8"
+    },
+    {
      "id": "c2",
      "lvl": 25,
      "name": "Ceinture brodée",
@@ -916,6 +1047,19 @@
      "eff": "Taille, au niveau de ton héros",
      "icon": "s_waist",
      "slot": "taille"
+    },
+    {
+     "id": "c11",
+     "lvl": 38,
+     "name": "Poches secrètes",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "Tes objets se vendent 15 % plus cher pendant 4 séances",
+     "icon": "bag",
+     "fx": {
+      "sellK": 0.15
+     },
+     "col": "#ffcf70"
     },
     {
      "id": "c3",
@@ -938,6 +1082,19 @@
      "col": "#ff86b0"
     },
     {
+     "id": "c12",
+     "lvl": 90,
+     "name": "Bandeau de concentration",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "+2 secondes pour répondre en combat, pendant 4 séances",
+     "icon": "s_head",
+     "fx": {
+      "time": 2
+     },
+     "col": "#9fe8ff"
+    },
+    {
      "id": "c4",
      "lvl": 100,
      "name": "Pantalon ajusté",
@@ -956,6 +1113,19 @@
      "eff": "Épaules, au niveau de ton héros",
      "icon": "s_shoulder",
      "slot": "épaules"
+    },
+    {
+     "id": "c13",
+     "lvl": 155,
+     "name": "Broderie de garde",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Chaque coup reçu fait 5 % de dégâts en moins, pendant 4 séances",
+     "icon": "m_cloth",
+     "fx": {
+      "dmgIn": 0.05
+     },
+     "col": "#c9a0ff"
     },
     {
      "id": "c6",
@@ -1048,9 +1218,9 @@
     ]
    },
    "jeu": [
-    "Une machine gobeline s'emballe et le chrono tourne.",
-    "Tu lis son manuel en khmer pour couper le bon fil et régler les cadrans.",
-    "Si tu rates, ça explose, et tu gardes les pièces roussies."
+    "Une machine clignote, un manuel khmer est ouvert, et le chrono tourne.",
+    "Tu lis, tu trouves la bonne règle, et tu agis : fils, cadran, bouton, poignée, horloge, boulons, séquence de couleurs.",
+    "Douze machines à connaître par cœur, chacune avec ses commandes. En cas d'échec : boum, et tu recommences."
    ],
    "need": [
     [
@@ -1105,6 +1275,19 @@
      "col": "#ff7a5a"
     },
     {
+     "id": "i10",
+     "lvl": 12,
+     "name": "Loupe de poche",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+2 secondes pour répondre en combat, pendant 4 séances",
+     "icon": "w_eye",
+     "fx": {
+      "time": 2
+     },
+     "col": "#9fe8ff"
+    },
+    {
      "id": "i2",
      "lvl": 25,
      "name": "Lunettes volantes",
@@ -1113,6 +1296,19 @@
      "eff": "Tête, au niveau de ton héros",
      "icon": "w_spectacles",
      "slot": "tête"
+    },
+    {
+     "id": "i11",
+     "lvl": 38,
+     "name": "Ressort d'esquive",
+     "kind": "tmp",
+     "n": 1,
+     "eff": "+3 % de chances d'esquiver un coup pendant 4 séances",
+     "icon": "f_boot",
+     "fx": {
+      "dodge": 0.03
+     },
+     "col": "#c9d1d9"
     },
     {
      "id": "i3",
@@ -1136,6 +1332,19 @@
      "col": "#ffd24a"
     },
     {
+     "id": "i12",
+     "lvl": 95,
+     "name": "Radio à galène",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "+10 % d'XP dans les séances avec des dialogues à écouter, pendant 4 séances",
+     "icon": "w_sound_waves",
+     "fx": {
+      "xpDlg": 0.1
+     },
+     "col": "#7fc8ff"
+    },
+    {
      "id": "i5",
      "lvl": 110,
      "name": "Leurre mécanique",
@@ -1145,6 +1354,19 @@
      "icon": "e_golem",
      "bag": "c_decoy",
      "col": "#c9d1d9"
+    },
+    {
+     "id": "i13",
+     "lvl": 145,
+     "name": "Bobine de rappel",
+     "kind": "tmp",
+     "n": 2,
+     "eff": "Ta première erreur de chaque combat fait deux fois moins mal, pendant 4 séances",
+     "icon": "e_rewind",
+     "fx": {
+      "firstErr": 1
+     },
+     "col": "#ffe08a"
     },
     {
      "id": "i6",
@@ -1166,6 +1388,19 @@
      "icon": "sheep",
      "bag": "c_sheep",
      "col": "#fff3d6"
+    },
+    {
+     "id": "i14",
+     "lvl": 220,
+     "name": "Cœur de secours",
+     "kind": "tmp",
+     "n": 3,
+     "eff": "Une fois par combat, sous la moitié de ta vie, tu en récupères un quart, pendant 4 séances",
+     "icon": "heart",
+     "fx": {
+      "heal25": 1
+     },
+     "col": "#ff8a78"
     },
     {
      "id": "i8",
@@ -2048,329 +2283,633 @@
     "cœur"
    ],
    "band": 4
+  },
+  {
+   "km": "ទឹកដោះគោ",
+   "fr": "le lait",
+   "a": [
+    "ទឹក",
+    "eau"
+   ],
+   "b": [
+    "ដោះគោ",
+    "mamelle de vache"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ហាងបាយ",
+   "fr": "le restaurant",
+   "a": [
+    "ហាង",
+    "boutique"
+   ],
+   "b": [
+    "បាយ",
+    "riz"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ហាងកាហ្វេ",
+   "fr": "le café (lieu)",
+   "a": [
+    "ហាង",
+    "boutique"
+   ],
+   "b": [
+    "កាហ្វេ",
+    "café"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ហាងសៀវភៅ",
+   "fr": "la librairie",
+   "a": [
+    "ហាង",
+    "boutique"
+   ],
+   "b": [
+    "សៀវភៅ",
+    "livre"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ហាងកាត់សក់",
+   "fr": "le salon de coiffure",
+   "a": [
+    "ហាង",
+    "boutique"
+   ],
+   "b": [
+    "កាត់សក់",
+    "couper les cheveux"
+   ],
+   "band": 1
+  },
+  {
+   "km": "កូនប្រុស",
+   "fr": "le fils",
+   "a": [
+    "កូន",
+    "enfant"
+   ],
+   "b": [
+    "ប្រុស",
+    "garçon"
+   ],
+   "band": 1
+  },
+  {
+   "km": "កូនស្រី",
+   "fr": "la fille (de quelqu'un)",
+   "a": [
+    "កូន",
+    "enfant"
+   ],
+   "b": [
+    "ស្រី",
+    "fille"
+   ],
+   "band": 1
+  },
+  {
+   "km": "កូនឆ្កែ",
+   "fr": "le chiot",
+   "a": [
+    "កូន",
+    "enfant"
+   ],
+   "b": [
+    "ឆ្កែ",
+    "chien"
+   ],
+   "band": 1
+  },
+  {
+   "km": "កូនឆ្មា",
+   "fr": "le chaton",
+   "a": [
+    "កូន",
+    "enfant"
+   ],
+   "b": [
+    "ឆ្មា",
+    "chat"
+   ],
+   "band": 1
+  },
+  {
+   "km": "កូនសោ",
+   "fr": "la clé",
+   "a": [
+    "កូន",
+    "enfant"
+   ],
+   "b": [
+    "សោ",
+    "serrure"
+   ],
+   "band": 1
+  },
+  {
+   "km": "សាច់ទា",
+   "fr": "le canard (viande)",
+   "a": [
+    "សាច់",
+    "viande"
+   ],
+   "b": [
+    "ទា",
+    "canard"
+   ],
+   "band": 1
+  },
+  {
+   "km": "គ្រូបង្រៀន",
+   "fr": "l'enseignant",
+   "a": [
+    "គ្រូ",
+    "maître"
+   ],
+   "b": [
+    "បង្រៀន",
+    "enseigner"
+   ],
+   "band": 1
+  },
+  {
+   "km": "បន្ទប់ទទួលភ្ញៀវ",
+   "fr": "le salon",
+   "a": [
+    "បន្ទប់",
+    "pièce"
+   ],
+   "b": [
+    "ទទួលភ្ញៀវ",
+    "recevoir des invités"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ផ្ទះសំណាក់",
+   "fr": "l'auberge",
+   "a": [
+    "ផ្ទះ",
+    "maison"
+   ],
+   "b": [
+    "សំណាក់",
+    "séjourner"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ផ្ទះល្វែង",
+   "fr": "l'appartement, la maison de ville",
+   "a": [
+    "ផ្ទះ",
+    "maison"
+   ],
+   "b": [
+    "ល្វែង",
+    "compartiment"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ម៉ាស៊ីនបោកខោអាវ",
+   "fr": "le lave-linge",
+   "a": [
+    "ម៉ាស៊ីន",
+    "machine"
+   ],
+   "b": [
+    "បោកខោអាវ",
+    "laver le linge"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ម៉ាស៊ីនថត",
+   "fr": "l'appareil photo",
+   "a": [
+    "ម៉ាស៊ីន",
+    "machine"
+   ],
+   "b": [
+    "ថត",
+    "photographier"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ស្រោមដៃ",
+   "fr": "les gants",
+   "a": [
+    "ស្រោម",
+    "étui"
+   ],
+   "b": [
+    "ដៃ",
+    "main"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ស្រោមជើង",
+   "fr": "les chaussettes",
+   "a": [
+    "ស្រោម",
+    "étui"
+   ],
+   "b": [
+    "ជើង",
+    "pied"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ទូខោអាវ",
+   "fr": "l'armoire à vêtements",
+   "a": [
+    "ទូ",
+    "armoire"
+   ],
+   "b": [
+    "ខោអាវ",
+    "vêtements"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ទូសៀវភៅ",
+   "fr": "la bibliothèque (meuble)",
+   "a": [
+    "ទូ",
+    "armoire"
+   ],
+   "b": [
+    "សៀវភៅ",
+    "livre"
+   ],
+   "band": 1
+  },
+  {
+   "km": "អ្នកទិញ",
+   "fr": "l'acheteur",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "ទិញ",
+    "acheter"
+   ],
+   "band": 1
+  },
+  {
+   "km": "អ្នកនេសាទ",
+   "fr": "le pêcheur",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "នេសាទ",
+    "pêcher"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ឡានដឹកទំនិញ",
+   "fr": "le camion",
+   "a": [
+    "ឡាន",
+    "voiture"
+   ],
+   "b": [
+    "ដឹកទំនិញ",
+    "transporter des marchandises"
+   ],
+   "band": 1
+  },
+  {
+   "km": "ស្រោមសំបុត្រ",
+   "fr": "l'enveloppe",
+   "a": [
+    "ស្រោម",
+    "étui"
+   ],
+   "b": [
+    "សំបុត្រ",
+    "lettre"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ម៉ាស៊ីនគិតលេខ",
+   "fr": "la calculatrice",
+   "a": [
+    "ម៉ាស៊ីន",
+    "machine"
+   ],
+   "b": [
+    "គិតលេខ",
+    "calculer"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ម៉ាស៊ីនបោះពុម្ព",
+   "fr": "l'imprimante",
+   "a": [
+    "ម៉ាស៊ីន",
+    "machine"
+   ],
+   "b": [
+    "បោះពុម្ព",
+    "imprimer"
+   ],
+   "band": 2
+  },
+  {
+   "km": "អ្នកដំណើរ",
+   "fr": "le passager",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "ដំណើរ",
+    "voyage"
+   ],
+   "band": 2
+  },
+  {
+   "km": "អ្នកនិពន្ធ",
+   "fr": "l'écrivain",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "និពន្ធ",
+    "rédiger"
+   ],
+   "band": 2
+  },
+  {
+   "km": "អ្នកកាសែត",
+   "fr": "le journaliste",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "កាសែត",
+    "journal"
+   ],
+   "band": 2
+  },
+  {
+   "km": "អ្នកគាំទ្រ",
+   "fr": "le supporter",
+   "a": [
+    "អ្នក",
+    "personne"
+   ],
+   "b": [
+    "គាំទ្រ",
+    "soutenir"
+   ],
+   "band": 2
+  },
+  {
+   "km": "គ្រូបង្វឹក",
+   "fr": "l'entraîneur",
+   "a": [
+    "គ្រូ",
+    "maître"
+   ],
+   "b": [
+    "បង្វឹក",
+    "entraîner"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ផ្លូវដែក",
+   "fr": "la voie ferrée",
+   "a": [
+    "ផ្លូវ",
+    "route"
+   ],
+   "b": [
+    "ដែក",
+    "fer"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ផ្លូវលំ",
+   "fr": "le sentier",
+   "a": [
+    "ផ្លូវ",
+    "route"
+   ],
+   "b": [
+    "លំ",
+    "petit passage"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ផ្លូវទឹក",
+   "fr": "la voie fluviale",
+   "a": [
+    "ផ្លូវ",
+    "route"
+   ],
+   "b": [
+    "ទឹក",
+    "eau"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ថ្នាំដុសធ្មេញ",
+   "fr": "le dentifrice",
+   "a": [
+    "ថ្នាំ",
+    "remède"
+   ],
+   "b": [
+    "ដុសធ្មេញ",
+    "brosser les dents"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ថ្នាំលាប",
+   "fr": "la peinture",
+   "a": [
+    "ថ្នាំ",
+    "remède"
+   ],
+   "b": [
+    "លាប",
+    "enduire"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ថ្ងៃឈប់សម្រាក",
+   "fr": "le jour de congé",
+   "a": [
+    "ថ្ងៃ",
+    "jour"
+   ],
+   "b": [
+    "ឈប់សម្រាក",
+    "s'arrêter pour se reposer"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ថ្ងៃអាទិត្យ",
+   "fr": "le dimanche",
+   "a": [
+    "ថ្ងៃ",
+    "jour"
+   ],
+   "b": [
+    "អាទិត្យ",
+    "soleil"
+   ],
+   "band": 2
+  },
+  {
+   "km": "ថ្ងៃស្អែក",
+   "fr": "demain",
+   "a": [
+    "ថ្ងៃ",
+    "jour"
+   ],
+   "b": [
+    "ស្អែក",
+    "lendemain"
+   ],
+   "band": 2
+  },
+  {
+   "km": "កន្លែងចតឡាន",
+   "fr": "le parking",
+   "a": [
+    "កន្លែង",
+    "endroit"
+   ],
+   "b": [
+    "ចតឡាន",
+    "garer une voiture"
+   ],
+   "band": 2
+  },
+  {
+   "km": "សប្បាយចិត្ត",
+   "fr": "être content",
+   "a": [
+    "សប្បាយ",
+    "s'amuser"
+   ],
+   "b": [
+    "ចិត្ត",
+    "cœur"
+   ],
+   "band": 3
+  },
+  {
+   "km": "ពេញចិត្ត",
+   "fr": "être satisfait",
+   "a": [
+    "ពេញ",
+    "plein"
+   ],
+   "b": [
+    "ចិត្ត",
+    "cœur"
+   ],
+   "band": 3
+  },
+  {
+   "km": "តូចចិត្ត",
+   "fr": "être vexé",
+   "a": [
+    "តូច",
+    "petit"
+   ],
+   "b": [
+    "ចិត្ត",
+    "cœur"
+   ],
+   "band": 3
+  },
+  {
+   "km": "ឈឺចិត្ត",
+   "fr": "avoir de la peine",
+   "a": [
+    "ឈឺ",
+    "avoir mal"
+   ],
+   "b": [
+    "ចិត្ត",
+    "cœur"
+   ],
+   "band": 3
+  },
+  {
+   "km": "ផ្លាស់ប្ដូរ",
+   "fr": "changer, remplacer",
+   "a": [
+    "ផ្លាស់",
+    "changer"
+   ],
+   "b": [
+    "ប្ដូរ",
+    "échanger"
+   ],
+   "band": 3
+  },
+  {
+   "km": "អាកាសធាតុ",
+   "fr": "le temps qu'il fait, le climat",
+   "a": [
+    "អាកាស",
+    "air"
+   ],
+   "b": [
+    "ធាតុ",
+    "élément"
+   ],
+   "band": 3
+  },
+  {
+   "km": "ស្រុកកំណើត",
+   "fr": "le pays natal",
+   "a": [
+    "ស្រុក",
+    "pays, région"
+   ],
+   "b": [
+    "កំណើត",
+    "naissance"
+   ],
+   "band": 2
   }
  ],
  "say": [
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ខៀវ",
-   "fr": "Je veux une chemise de couleur : bleu.",
-   "set": {
-    "a": "bleu"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ខៀវ",
-   "fr": "Je prends un chapeau de couleur : bleu.",
-   "set": {
-    "m": "bleu"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ខៀវ",
-   "fr": "Changez la chemise, mettez cette couleur : bleu.",
-   "tw": {
-    "a": "bleu"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ខៀវ",
-   "fr": "J'ai besoin d'un krama de couleur : bleu.",
-   "set": {
-    "s": "bleu"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌ខៀវសមជាង",
-   "fr": "La chemise de cette couleur va mieux : bleu.",
-   "tw": {
-    "a": "bleu"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ក្រហម",
-   "fr": "Je veux une chemise de couleur : rouge.",
-   "set": {
-    "a": "rouge"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ក្រហម",
-   "fr": "Je prends un chapeau de couleur : rouge.",
-   "set": {
-    "m": "rouge"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ក្រហម",
-   "fr": "Changez la chemise, mettez cette couleur : rouge.",
-   "tw": {
-    "a": "rouge"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ក្រហម",
-   "fr": "J'ai besoin d'un krama de couleur : rouge.",
-   "set": {
-    "s": "rouge"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌ក្រហមសមជាង",
-   "fr": "La chemise de cette couleur va mieux : rouge.",
-   "tw": {
-    "a": "rouge"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌បៃតង",
-   "fr": "Je veux une chemise de couleur : vert.",
-   "set": {
-    "a": "vert"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌បៃតង",
-   "fr": "Je prends un chapeau de couleur : vert.",
-   "set": {
-    "m": "vert"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌បៃតង",
-   "fr": "Changez la chemise, mettez cette couleur : vert.",
-   "tw": {
-    "a": "vert"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌បៃតង",
-   "fr": "J'ai besoin d'un krama de couleur : vert.",
-   "set": {
-    "s": "vert"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌បៃតងសមជាង",
-   "fr": "La chemise de cette couleur va mieux : vert.",
-   "tw": {
-    "a": "vert"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌លឿង",
-   "fr": "Je veux une chemise de couleur : jaune.",
-   "set": {
-    "a": "jaune"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌លឿង",
-   "fr": "Je prends un chapeau de couleur : jaune.",
-   "set": {
-    "m": "jaune"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌លឿង",
-   "fr": "Changez la chemise, mettez cette couleur : jaune.",
-   "tw": {
-    "a": "jaune"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌លឿង",
-   "fr": "J'ai besoin d'un krama de couleur : jaune.",
-   "set": {
-    "s": "jaune"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌លឿងសមជាង",
-   "fr": "La chemise de cette couleur va mieux : jaune.",
-   "tw": {
-    "a": "jaune"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ខ្មៅ",
-   "fr": "Je veux une chemise de couleur : noir.",
-   "set": {
-    "a": "noir"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ខ្មៅ",
-   "fr": "Je prends un chapeau de couleur : noir.",
-   "set": {
-    "m": "noir"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ខ្មៅ",
-   "fr": "Changez la chemise, mettez cette couleur : noir.",
-   "tw": {
-    "a": "noir"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ខ្មៅ",
-   "fr": "J'ai besoin d'un krama de couleur : noir.",
-   "set": {
-    "s": "noir"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌ខ្មៅសមជាង",
-   "fr": "La chemise de cette couleur va mieux : noir.",
-   "tw": {
-    "a": "noir"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ស",
-   "fr": "Je veux une chemise de couleur : blanc.",
-   "set": {
-    "a": "blanc"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ស",
-   "fr": "Je prends un chapeau de couleur : blanc.",
-   "set": {
-    "m": "blanc"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ស",
-   "fr": "Changez la chemise, mettez cette couleur : blanc.",
-   "tw": {
-    "a": "blanc"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ស",
-   "fr": "J'ai besoin d'un krama de couleur : blanc.",
-   "set": {
-    "s": "blanc"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌សសមជាង",
-   "fr": "La chemise de cette couleur va mieux : blanc.",
-   "tw": {
-    "a": "blanc"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ប្រផេះ",
-   "fr": "Je veux une chemise de couleur : gris.",
-   "set": {
-    "a": "gris"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ប្រផេះ",
-   "fr": "Je prends un chapeau de couleur : gris.",
-   "set": {
-    "m": "gris"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ប្រផេះ",
-   "fr": "Changez la chemise, mettez cette couleur : gris.",
-   "tw": {
-    "a": "gris"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ប្រផេះ",
-   "fr": "J'ai besoin d'un krama de couleur : gris.",
-   "set": {
-    "s": "gris"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌ប្រផេះសមជាង",
-   "fr": "La chemise de cette couleur va mieux : gris.",
-   "tw": {
-    "a": "gris"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំចង់បានអាវពណ៌ផ្កាឈូក",
-   "fr": "Je veux une chemise de couleur : rose.",
-   "set": {
-    "a": "rose"
-   }
-  },
-  {
-   "band": 1,
-   "km": "ខ្ញុំយកមួកពណ៌ផ្កាឈូក",
-   "fr": "Je prends un chapeau de couleur : rose.",
-   "set": {
-    "m": "rose"
-   }
-  },
-  {
-   "band": 2,
-   "km": "សុំប្ដូរអាវទៅជាពណ៌ផ្កាឈូក",
-   "fr": "Changez la chemise, mettez cette couleur : rose.",
-   "tw": {
-    "a": "rose"
-   }
-  },
-  {
-   "band": 2,
-   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ផ្កាឈូក",
-   "fr": "J'ai besoin d'un krama de couleur : rose.",
-   "set": {
-    "s": "rose"
-   }
-  },
-  {
-   "band": 3,
-   "km": "អាវពណ៌ផ្កាឈូកសមជាង",
-   "fr": "La chemise de cette couleur va mieux : rose.",
-   "tw": {
-    "a": "rose"
-   }
-  },
   {
    "band": 1,
    "km": "ខ្ញុំចង់បានខោវែង",
@@ -2559,6 +3098,1425 @@
    "set": {
     "s": "rouge"
    }
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ខៀវ",
+   "fr": "Je veux une chemise bleue.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ខៀវ",
+   "fr": "Je cherche une chemise bleue.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌ខៀវមួយ",
+   "fr": "Une chemise bleue, s'il vous plaît.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌ខៀវឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise bleue ?",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ខៀវ",
+   "fr": "J'aime les chemises bleues.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ខៀវ",
+   "fr": "Ma chemise doit absolument être bleue.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ខៀវ ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise bleue. Je veux la même.",
+   "set": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ខៀវ",
+   "fr": "Je prends un chapeau bleu.",
+   "set": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌ខៀវទេ",
+   "fr": "Avez-vous un chapeau bleu ?",
+   "set": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ខៀវ ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau bleu, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌ខៀវសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau bleu qui me va le mieux.",
+   "set": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ខៀវ",
+   "fr": "J'ai besoin d'un krama bleu.",
+   "set": {
+    "s": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌ខៀវផង",
+   "fr": "Mettez aussi un krama bleu.",
+   "set": {
+    "s": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ខៀវ ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama bleu. Je veux le porter.",
+   "set": {
+    "s": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ខៀវ",
+   "fr": "Changez la chemise : mettez-la en bleu.",
+   "tw": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌ខៀវសមជាង",
+   "fr": "La chemise bleue va mieux.",
+   "tw": {
+    "a": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌ខៀវវិញ",
+   "fr": "Non, je prends plutôt un chapeau bleu.",
+   "tw": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌ខៀវល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau bleu, c'est mieux.",
+   "tw": {
+    "m": "bleu"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ក្រហម",
+   "fr": "Je veux une chemise rouge.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ក្រហម",
+   "fr": "Je cherche une chemise rouge.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌ក្រហមមួយ",
+   "fr": "Une chemise rouge, s'il vous plaît.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌ក្រហមឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise rouge ?",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ក្រហម",
+   "fr": "J'aime les chemises rouges.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ក្រហម",
+   "fr": "Ma chemise doit absolument être rouge.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ក្រហម ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise rouge. Je veux la même.",
+   "set": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ក្រហម",
+   "fr": "Je prends un chapeau rouge.",
+   "set": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌ក្រហមទេ",
+   "fr": "Avez-vous un chapeau rouge ?",
+   "set": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ក្រហម ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau rouge, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌ក្រហមសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau rouge qui me va le mieux.",
+   "set": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ក្រហម",
+   "fr": "J'ai besoin d'un krama rouge.",
+   "set": {
+    "s": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌ក្រហមផង",
+   "fr": "Mettez aussi un krama rouge.",
+   "set": {
+    "s": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ក្រហម ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama rouge. Je veux le porter.",
+   "set": {
+    "s": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ក្រហម",
+   "fr": "Changez la chemise : mettez-la en rouge.",
+   "tw": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌ក្រហមសមជាង",
+   "fr": "La chemise rouge va mieux.",
+   "tw": {
+    "a": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌ក្រហមវិញ",
+   "fr": "Non, je prends plutôt un chapeau rouge.",
+   "tw": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌ក្រហមល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau rouge, c'est mieux.",
+   "tw": {
+    "m": "rouge"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌បៃតង",
+   "fr": "Je veux une chemise verte.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌បៃតង",
+   "fr": "Je cherche une chemise verte.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌បៃតងមួយ",
+   "fr": "Une chemise verte, s'il vous plaît.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌បៃតងឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise verte ?",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌បៃតង",
+   "fr": "J'aime les chemises vertes.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌បៃតង",
+   "fr": "Ma chemise doit absolument être verte.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌បៃតង ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise verte. Je veux la même.",
+   "set": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌បៃតង",
+   "fr": "Je prends un chapeau vert.",
+   "set": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌បៃតងទេ",
+   "fr": "Avez-vous un chapeau vert ?",
+   "set": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌បៃតង ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau vert, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌បៃតងសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau vert qui me va le mieux.",
+   "set": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌បៃតង",
+   "fr": "J'ai besoin d'un krama vert.",
+   "set": {
+    "s": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌បៃតងផង",
+   "fr": "Mettez aussi un krama vert.",
+   "set": {
+    "s": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌បៃតង ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama vert. Je veux le porter.",
+   "set": {
+    "s": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌បៃតង",
+   "fr": "Changez la chemise : mettez-la en vert.",
+   "tw": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌បៃតងសមជាង",
+   "fr": "La chemise verte va mieux.",
+   "tw": {
+    "a": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌បៃតងវិញ",
+   "fr": "Non, je prends plutôt un chapeau vert.",
+   "tw": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌បៃតងល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau vert, c'est mieux.",
+   "tw": {
+    "m": "vert"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌លឿង",
+   "fr": "Je veux une chemise jaune.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌លឿង",
+   "fr": "Je cherche une chemise jaune.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌លឿងមួយ",
+   "fr": "Une chemise jaune, s'il vous plaît.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌លឿងឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise jaune ?",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌លឿង",
+   "fr": "J'aime les chemises jaunes.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌លឿង",
+   "fr": "Ma chemise doit absolument être jaune.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌លឿង ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise jaune. Je veux la même.",
+   "set": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌លឿង",
+   "fr": "Je prends un chapeau jaune.",
+   "set": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌លឿងទេ",
+   "fr": "Avez-vous un chapeau jaune ?",
+   "set": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌លឿង ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau jaune, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌លឿងសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau jaune qui me va le mieux.",
+   "set": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌លឿង",
+   "fr": "J'ai besoin d'un krama jaune.",
+   "set": {
+    "s": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌លឿងផង",
+   "fr": "Mettez aussi un krama jaune.",
+   "set": {
+    "s": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌លឿង ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama jaune. Je veux le porter.",
+   "set": {
+    "s": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌លឿង",
+   "fr": "Changez la chemise : mettez-la en jaune.",
+   "tw": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌លឿងសមជាង",
+   "fr": "La chemise jaune va mieux.",
+   "tw": {
+    "a": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌លឿងវិញ",
+   "fr": "Non, je prends plutôt un chapeau jaune.",
+   "tw": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌លឿងល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau jaune, c'est mieux.",
+   "tw": {
+    "m": "jaune"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ខ្មៅ",
+   "fr": "Je veux une chemise noire.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ខ្មៅ",
+   "fr": "Je cherche une chemise noire.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌ខ្មៅមួយ",
+   "fr": "Une chemise noire, s'il vous plaît.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌ខ្មៅឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise noire ?",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ខ្មៅ",
+   "fr": "J'aime les chemises noires.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ខ្មៅ",
+   "fr": "Ma chemise doit absolument être noire.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ខ្មៅ ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise noire. Je veux la même.",
+   "set": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ខ្មៅ",
+   "fr": "Je prends un chapeau noir.",
+   "set": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌ខ្មៅទេ",
+   "fr": "Avez-vous un chapeau noir ?",
+   "set": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ខ្មៅ ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau noir, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌ខ្មៅសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau noir qui me va le mieux.",
+   "set": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ខ្មៅ",
+   "fr": "J'ai besoin d'un krama noir.",
+   "set": {
+    "s": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌ខ្មៅផង",
+   "fr": "Mettez aussi un krama noir.",
+   "set": {
+    "s": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ខ្មៅ ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama noir. Je veux le porter.",
+   "set": {
+    "s": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ខ្មៅ",
+   "fr": "Changez la chemise : mettez-la en noir.",
+   "tw": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌ខ្មៅសមជាង",
+   "fr": "La chemise noire va mieux.",
+   "tw": {
+    "a": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌ខ្មៅវិញ",
+   "fr": "Non, je prends plutôt un chapeau noir.",
+   "tw": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌ខ្មៅល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau noir, c'est mieux.",
+   "tw": {
+    "m": "noir"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ស",
+   "fr": "Je veux une chemise blanche.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ស",
+   "fr": "Je cherche une chemise blanche.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌សមួយ",
+   "fr": "Une chemise blanche, s'il vous plaît.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌សឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise blanche ?",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ស",
+   "fr": "J'aime les chemises blanches.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ស",
+   "fr": "Ma chemise doit absolument être blanche.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ស ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise blanche. Je veux la même.",
+   "set": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ស",
+   "fr": "Je prends un chapeau blanc.",
+   "set": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌សទេ",
+   "fr": "Avez-vous un chapeau blanc ?",
+   "set": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ស ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau blanc, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌សសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau blanc qui me va le mieux.",
+   "set": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ស",
+   "fr": "J'ai besoin d'un krama blanc.",
+   "set": {
+    "s": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌សផង",
+   "fr": "Mettez aussi un krama blanc.",
+   "set": {
+    "s": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ស ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama blanc. Je veux le porter.",
+   "set": {
+    "s": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ស",
+   "fr": "Changez la chemise : mettez-la en blanc.",
+   "tw": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌សសមជាង",
+   "fr": "La chemise blanche va mieux.",
+   "tw": {
+    "a": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌សវិញ",
+   "fr": "Non, je prends plutôt un chapeau blanc.",
+   "tw": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌សល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau blanc, c'est mieux.",
+   "tw": {
+    "m": "blanc"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ប្រផេះ",
+   "fr": "Je veux une chemise grise.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ប្រផេះ",
+   "fr": "Je cherche une chemise grise.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌ប្រផេះមួយ",
+   "fr": "Une chemise grise, s'il vous plaît.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌ប្រផេះឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise grise ?",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ប្រផេះ",
+   "fr": "J'aime les chemises grises.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ប្រផេះ",
+   "fr": "Ma chemise doit absolument être grise.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ប្រផេះ ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise grise. Je veux la même.",
+   "set": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ប្រផេះ",
+   "fr": "Je prends un chapeau gris.",
+   "set": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌ប្រផេះទេ",
+   "fr": "Avez-vous un chapeau gris ?",
+   "set": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ប្រផេះ ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau gris, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌ប្រផេះសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau gris qui me va le mieux.",
+   "set": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ប្រផេះ",
+   "fr": "J'ai besoin d'un krama gris.",
+   "set": {
+    "s": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌ប្រផេះផង",
+   "fr": "Mettez aussi un krama gris.",
+   "set": {
+    "s": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ប្រផេះ ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama gris. Je veux le porter.",
+   "set": {
+    "s": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ប្រផេះ",
+   "fr": "Changez la chemise : mettez-la en gris.",
+   "tw": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌ប្រផេះសមជាង",
+   "fr": "La chemise grise va mieux.",
+   "tw": {
+    "a": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌ប្រផេះវិញ",
+   "fr": "Non, je prends plutôt un chapeau gris.",
+   "tw": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌ប្រផេះល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau gris, c'est mieux.",
+   "tw": {
+    "m": "gris"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំចង់បានអាវពណ៌ផ្កាឈូក",
+   "fr": "Je veux une chemise rose.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកអាវពណ៌ផ្កាឈូក",
+   "fr": "Je cherche une chemise rose.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំអាវពណ៌ផ្កាឈូកមួយ",
+   "fr": "Une chemise rose, s'il vous plaît.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដេរអាវពណ៌ផ្កាឈូកឲ្យខ្ញុំបានទេ",
+   "fr": "Pouvez-vous me coudre une chemise rose ?",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំចូលចិត្តអាវពណ៌ផ្កាឈូក",
+   "fr": "J'aime les chemises roses.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវខ្ញុំត្រូវតែពណ៌ផ្កាឈូក",
+   "fr": "Ma chemise doit absolument être rose.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "កាលនៅក្មេង ខ្ញុំមានអាវពណ៌ផ្កាឈូក ខ្ញុំចង់បានដូចមុន",
+   "fr": "Enfant, j'avais une chemise rose. Je veux la même.",
+   "set": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំយកមួកពណ៌ផ្កាឈូក",
+   "fr": "Je prends un chapeau rose.",
+   "set": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានមួកពណ៌ផ្កាឈូកទេ",
+   "fr": "Avez-vous un chapeau rose ?",
+   "set": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការមួកពណ៌ផ្កាឈូក ព្រោះថ្ងៃនេះក្ដៅ",
+   "fr": "J'ai besoin d'un chapeau rose, parce qu'il fait chaud aujourd'hui.",
+   "set": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "មួកពណ៌ផ្កាឈូកសមនឹងខ្ញុំជាងគេ",
+   "fr": "C'est le chapeau rose qui me va le mieux.",
+   "set": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំត្រូវការក្រមាពណ៌ផ្កាឈូក",
+   "fr": "J'ai besoin d'un krama rose.",
+   "set": {
+    "s": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ដាក់ក្រមាពណ៌ផ្កាឈូកផង",
+   "fr": "Mettez aussi un krama rose.",
+   "set": {
+    "s": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ម្ដាយខ្ញុំឲ្យក្រមាពណ៌ផ្កាឈូក ខ្ញុំចង់ពាក់វា",
+   "fr": "Ma mère m'a donné un krama rose. Je veux le porter.",
+   "set": {
+    "s": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "សុំប្ដូរអាវទៅជាពណ៌ផ្កាឈូក",
+   "fr": "Changez la chemise : mettez-la en rose.",
+   "tw": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "អាវពណ៌ផ្កាឈូកសមជាង",
+   "fr": "La chemise rose va mieux.",
+   "tw": {
+    "a": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកមួកពណ៌ផ្កាឈូកវិញ",
+   "fr": "Non, je prends plutôt un chapeau rose.",
+   "tw": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំគិតម្ដងទៀតហើយ មួកពណ៌ផ្កាឈូកល្អជាង",
+   "fr": "J'ai réfléchi : un chapeau rose, c'est mieux.",
+   "tw": {
+    "m": "rose"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "សុំខោខ្លីមួយ",
+   "fr": "Un pantalon court, s'il vous plaît.",
+   "set": {
+    "k": "court"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខ្ញុំរកខោវែង",
+   "fr": "Je cherche un pantalon long.",
+   "set": {
+    "k": "long"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "មានសំពត់ទេ",
+   "fr": "Avez-vous une jupe ?",
+   "set": {
+    "k": "jupe"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំទៅលេងបាល់ ខ្ញុំយកខោខ្លី",
+   "fr": "Je vais jouer au foot : un pantalon court.",
+   "set": {
+    "k": "court"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "នៅការិយាល័យ ខ្ញុំត្រូវពាក់ខោវែង",
+   "fr": "Au bureau, je dois porter un pantalon long.",
+   "set": {
+    "k": "long"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំទៅរាំ ខ្ញុំចង់បានសំពត់",
+   "fr": "Je vais danser : je veux une jupe.",
+   "set": {
+    "k": "jupe"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 1,
+   "km": "ខោនេះខ្លីពេក",
+   "fr": "Ce pantalon est trop court.",
+   "tw": {
+    "k": "long"
+   },
+   "req": {
+    "k": "court"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "អត់ទេ ខ្ញុំយកសំពត់វិញ",
+   "fr": "Non, je prends plutôt une jupe.",
+   "tw": {
+    "k": "jupe"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ខ្ញុំខ្លាចមូស សុំខោវែងវិញ",
+   "fr": "J'ai peur des moustiques : un pantalon long, finalement.",
+   "tw": {
+    "k": "long"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ពន្លឺខ្លាំងណាស់ ខ្ញុំត្រូវការវ៉ែនតា",
+   "fr": "La lumière est très forte : il me faut des lunettes.",
+   "set": {
+    "v": "oui"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ខ្ញុំមើលឃើញច្បាស់ មិនបាច់វ៉ែនតាទេ",
+   "fr": "Je vois bien : pas besoin de lunettes.",
+   "set": {
+    "v": "non"
+   },
+   "tpl": 1
+  },
+  {
+   "band": 3,
+   "km": "ក្ដៅណាស់ ខ្ញុំមិនពាក់ក្រមាទេ",
+   "fr": "Il fait très chaud : je ne porte pas de krama.",
+   "set": {
+    "s": ""
+   },
+   "tpl": 1
+  },
+  {
+   "band": 2,
+   "km": "ថែមវ៉ែនតាមួយផង",
+   "fr": "Ajoutez aussi des lunettes.",
+   "tw": {
+    "v": "oui"
+   },
+   "req": {
+    "v": "non"
+   },
+   "tpl": 1
   }
  ],
  "cols": {
@@ -2597,22 +4555,22 @@
  },
  "book": [
   [
-   10,
+   15,
    "Étiquettes neuves",
-   "+3 matériaux"
+   "+5 matériaux"
   ],
   [
-   25,
+   40,
    ", le Marieur de mots",
    "un titre"
   ],
   [
-   45,
+   75,
    "Alambic d'argent",
    "une potion de plus à chaque réussite épique"
   ],
   [
-   65,
+   113,
    ", Mille-fioles",
    "un titre, et 5 potions supérieures"
   ]
@@ -2704,5 +4662,461 @@
    ", la Voix des runes",
    "un titre, et 10 matériaux"
   ]
- ]
+ ],
+ "fams": [
+  [
+   "ទឹក",
+   "a",
+   [
+    "ជើង",
+    "គេង",
+    "យន្ត",
+    "ស្តុប"
+   ]
+  ],
+  [
+   "អ្នក",
+   "a",
+   [
+    "កក",
+    "ជើង",
+    "ស្តុប",
+    "ឃ្មុំ"
+   ]
+  ],
+  [
+   "សាច់",
+   "a",
+   [
+    "កក",
+    "គេង",
+    "រៀន",
+    "ភ្លៀង"
+   ]
+  ],
+  [
+   "បន្ទប់",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ភ្នែក",
+    "យន្ត",
+    "ស្តុប"
+   ]
+  ],
+  [
+   "ផ្ទះ",
+   "a",
+   [
+    "កក",
+    "ភ្នែក",
+    "យន្ត",
+    "ឃ្មុំ"
+   ]
+  ],
+  [
+   "គ្រូ",
+   "a",
+   [
+    "ជើង",
+    "កក",
+    "ស្តុប",
+    "ឃ្មុំ"
+   ]
+  ],
+  [
+   "ឡាន",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ភ្នែក",
+    "គេង",
+    "កក"
+   ]
+  ],
+  [
+   "ម៉ាស៊ីន",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ជើង",
+    "ភ្នែក",
+    "ត្រី"
+   ]
+  ],
+  [
+   "ភ្លើង",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ជើង",
+    "រៀន",
+    "ភ្នែក"
+   ]
+  ],
+  [
+   "ហាង",
+   "a",
+   [
+    "ភ្នែក",
+    "ជើង",
+    "ភ្លៀង",
+    "ឃ្មុំ"
+   ]
+  ],
+  [
+   "កូន",
+   "a",
+   [
+    "ភ្លៀង",
+    "ស្តុប",
+    "បាយ",
+    "កក"
+   ]
+  ],
+  [
+   "ស្រោម",
+   "a",
+   [
+    "ត្រី",
+    "ឃ្មុំ",
+    "រៀន",
+    "បាយ"
+   ]
+  ],
+  [
+   "ផ្លូវ",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ភ្នែក",
+    "គេង",
+    "បាយ"
+   ]
+  ],
+  [
+   "ទូ",
+   "a",
+   [
+    "ឃ្មុំ",
+    "ភ្នែក",
+    "ជើង",
+    "គេង"
+   ]
+  ],
+  [
+   "ថ្ងៃ",
+   "a",
+   [
+    "ជើង",
+    "ឃ្មុំ",
+    "ស្តុប",
+    "ភ្នែក"
+   ]
+  ],
+  [
+   "ចិត្ត",
+   "b",
+   [
+    "ឡាន",
+    "ហាង",
+    "ទូ",
+    "បន្ទប់"
+   ]
+  ]
+ ],
+ "clients": [
+  {
+   "id": "peche",
+   "fr": "le pêcheur",
+   "km": "អ្នកនេសាទ",
+   "say": "ខ្ញុំជាអ្នកនេសាទ។ ស្អែកខ្ញុំទៅសមុទ្រ។",
+   "sfr": "Je suis pêcheur. Demain, je vais en mer.",
+   "ic": "w_double_fish",
+   "col": "#6fc0e8"
+  },
+  {
+   "id": "prof",
+   "fr": "l'institutrice",
+   "km": "គ្រូបង្រៀន",
+   "say": "ខ្ញុំជាគ្រូបង្រៀន។ សិស្សខ្ញុំចាំខ្ញុំ។",
+   "sfr": "Je suis institutrice. Mes élèves m'attendent.",
+   "ic": "w_graduate_cap",
+   "col": "#8fb0ff"
+  },
+  {
+   "id": "marie",
+   "fr": "la mariée",
+   "km": "កូនក្រមុំ",
+   "say": "ខ្ញុំរៀបការអាទិត្យក្រោយ!",
+   "sfr": "Je me marie la semaine prochaine !",
+   "ic": "e_ribbon",
+   "col": "#ff86b0"
+  },
+  {
+   "id": "tour",
+   "fr": "le touriste",
+   "km": "អ្នកទេសចរ",
+   "say": "ខ្ញុំជាអ្នកទេសចរ។ ខ្ញុំចង់ទៅមើលអង្គរវត្ត។",
+   "sfr": "Je suis touriste. Je veux aller voir Angkor Vat.",
+   "ic": "w_photo_camera",
+   "col": "#e8b04a"
+  },
+  {
+   "id": "danse",
+   "fr": "la danseuse",
+   "km": "អ្នករាំ",
+   "say": "ខ្ញុំជាអ្នករាំ។ យប់នេះមានការសម្ដែង។",
+   "sfr": "Je suis danseuse. Ce soir, il y a un spectacle.",
+   "ic": "w_ballerina_shoes",
+   "col": "#ffb0d8"
+  },
+  {
+   "id": "paysan",
+   "fr": "le paysan",
+   "km": "កសិករ",
+   "say": "ខ្ញុំជាកសិករ។ ខ្ញុំធ្វើការក្រោមថ្ងៃក្ដៅ។",
+   "sfr": "Je suis paysan. Je travaille sous un soleil brûlant.",
+   "ic": "e_wheat",
+   "col": "#d8c060"
+  },
+  {
+   "id": "vend",
+   "fr": "la vendeuse",
+   "km": "អ្នកលក់",
+   "say": "ខ្ញុំលក់ផ្លែឈើនៅផ្សារ។",
+   "sfr": "Je vends des fruits au marché.",
+   "ic": "w_fruit_bowl",
+   "col": "#9fe06a"
+  },
+  {
+   "id": "med",
+   "fr": "le médecin",
+   "km": "គ្រូពេទ្យ",
+   "say": "ខ្ញុំជាគ្រូពេទ្យ។ ខ្ញុំរវល់ណាស់។",
+   "sfr": "Je suis médecin. Je suis très occupé.",
+   "ic": "p_firstaid",
+   "col": "#ff8a78"
+  },
+  {
+   "id": "mamie",
+   "fr": "la grand-mère",
+   "km": "លោកយាយ",
+   "say": "ចៅខ្ញុំមកលេងថ្ងៃនេះ។",
+   "sfr": "Mes petits-enfants viennent me voir aujourd'hui.",
+   "ic": "w_happy",
+   "col": "#d9c4ff"
+  },
+  {
+   "id": "music",
+   "fr": "le musicien",
+   "km": "អ្នកភ្លេង",
+   "say": "ខ្ញុំជាអ្នកភ្លេង។ ខ្ញុំលេងភ្លេងក្នុងពិធីការ។",
+   "sfr": "Je suis musicien. Je joue dans les mariages.",
+   "ic": "e_music",
+   "col": "#c9a0ff"
+  },
+  {
+   "id": "ecolier",
+   "fr": "l'écolier",
+   "km": "សិស្ស",
+   "say": "ខ្ញុំជាសិស្ស។ ម្ដាយខ្ញុំឲ្យលុយខ្ញុំ។",
+   "sfr": "Je suis élève. Ma mère m'a donné de l'argent.",
+   "ic": "w_book",
+   "col": "#7fd0c0"
+  },
+  {
+   "id": "marin",
+   "fr": "le capitaine",
+   "km": "នាយនាវា",
+   "say": "ខ្ញុំធ្លាប់ទៅគ្រប់សមុទ្រ។ ឥឡូវ ខ្ញុំចាស់ហើយ។",
+   "sfr": "J'ai navigué sur toutes les mers. Maintenant, je suis vieux.",
+   "ic": "ship",
+   "col": "#8ab0c8"
+  }
+ ],
+ "mach": [
+  {
+   "id": "ventil",
+   "fr": "le ventilateur",
+   "km": "កង្ហារ",
+   "ic": "e_wind",
+   "mods": "wdl"
+  },
+  {
+   "id": "radio",
+   "fr": "la radio",
+   "km": "វិទ្យុ",
+   "ic": "w_sound_waves",
+   "mods": "wds"
+  },
+  {
+   "id": "frigo",
+   "fr": "le réfrigérateur",
+   "km": "ទូទឹកកក",
+   "ic": "e_ice",
+   "mods": "wdp"
+  },
+  {
+   "id": "horloge",
+   "fr": "l'horloge",
+   "km": "នាឡិកា",
+   "ic": "w_alarm_clock",
+   "mods": "whb"
+  },
+  {
+   "id": "linge",
+   "fr": "le lave-linge",
+   "km": "ម៉ាស៊ីនបោកខោអាវ",
+   "ic": "w_bathtub",
+   "mods": "wpl"
+  },
+  {
+   "id": "lampe",
+   "fr": "la lampe",
+   "km": "ចង្កៀង",
+   "ic": "lantern",
+   "mods": "wsb"
+  },
+  {
+   "id": "moto",
+   "fr": "la moto",
+   "km": "ម៉ូតូ",
+   "ic": "w_car_wheel",
+   "mods": "wbl"
+  },
+  {
+   "id": "photo",
+   "fr": "l'appareil photo",
+   "km": "ម៉ាស៊ីនថត",
+   "ic": "w_photo_camera",
+   "mods": "wps"
+  },
+  {
+   "id": "clim",
+   "fr": "la climatisation",
+   "km": "ម៉ាស៊ីនត្រជាក់",
+   "ic": "snow",
+   "mods": "wdh"
+  },
+  {
+   "id": "fusee",
+   "fr": "la fusée",
+   "km": "កាំជ្រួច",
+   "ic": "e_comet",
+   "mods": "wphs"
+  },
+  {
+   "id": "bateau",
+   "fr": "le bateau",
+   "km": "ទូក",
+   "ic": "ship",
+   "mods": "wlbd"
+  },
+  {
+   "id": "robot",
+   "fr": "le robot",
+   "km": "មនុស្សយន្ត",
+   "ic": "e_golem",
+   "mods": "wslh"
+  }
+ ],
+ "miles": {
+  "forge": [
+   [
+    10,
+    "Marteau neuf",
+    "+5 matériaux",
+    {
+     "cr1": 5
+    }
+   ],
+   [
+    25,
+    ", le Graveur de mots",
+    "un titre",
+    {}
+   ],
+   [
+    50,
+    "Braise tenace",
+    "le métal refroidit moins vite",
+    {
+     "flag": "ember"
+    }
+   ],
+   [
+    90,
+    ", Mille-marteaux",
+    "un titre, et 10 matériaux",
+    {
+     "cr2": 10
+    }
+   ]
+  ],
+  "cout": [
+   [
+    3,
+    "Mètre ruban",
+    "+5 matériaux",
+    {
+     "cr1": 5
+    }
+   ],
+   [
+    6,
+    ", le Tailleur du marché",
+    "un titre",
+    {}
+   ],
+   [
+    9,
+    "Bouche à oreille",
+    "les commandes du jour paient moitié plus",
+    {
+     "flag": "wom"
+    }
+   ],
+   [
+    12,
+    ", le Maître des étoffes",
+    "un titre, et 10 matériaux",
+    {
+     "cr2": 10
+    }
+   ]
+  ],
+  "inge": [
+   [
+    3,
+    "Boîte à vis",
+    "+5 matériaux",
+    {
+     "cr1": 5
+    }
+   ],
+   [
+    6,
+    ", le Répare-tout",
+    "un titre",
+    {}
+   ],
+   [
+    9,
+    "Sourcils ignifugés",
+    "10 secondes de plus au chrono",
+    {
+     "flag": "brow"
+    }
+   ],
+   [
+    12,
+    ", Cerveau d'acier",
+    "un titre, et 10 matériaux",
+    {
+     "cr2": 10
+    }
+   ]
+  ]
+ }
 }

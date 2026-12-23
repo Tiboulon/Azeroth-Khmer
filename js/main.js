@@ -2595,7 +2595,7 @@ function runSession(cfg) {
     rehud();
   }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', heal25: 'Huile du phénix' }[key] }).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', heal25: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }

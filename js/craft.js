@@ -80,13 +80,13 @@ export function craftView(c, tb) {
   if (!c.craft) return fairView(c);
   if (tb) ctab = tb; const k = c.craft, m = X(k.id), cap = craftCap(c), tier = craftTier(c), nx = [75, 150, 225, 300].find(x => k.sk < x) || 300; orders(c);
   const B = bLevel(c, 'forge'); if (B && !k.day.stock) { k.day.stock = 1; const n = B >= 3 ? 3 : 2, key = c.a2?.mode && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; saveLocal(); setTimeout(() => toast(`Atelier : ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])}`), 300); }
-  const extra = { alch: ['book', 'Grimoire'], forge: ['own', 'Mon arme'], ench: ['own', 'Runes'], cout: ['own', 'Ma tenue'], inge: ['own', 'Gadgets'] }[k.id];
+  const extra = { alch: [['book', 'Grimoire']], forge: [['own', 'Arme'], ['book', 'Recueil']], ench: [['own', 'Runes'], ['book', 'Codex']], cout: [['own', 'Tenue'], ['book', 'Clients']], inge: [['own', 'Gadgets'], ['book', 'Machines']] }[k.id];
   const body = ctab === 'way' ? wayHTML(c, m) : ctab === 'own' || ctab === 'book' ? ownHTML(c, m) : recHTML(c, m);
   page(c, `<div class="cratelier" style="--c:${m.b}"><button class="btn ghost small" data-pback>← Métiers</button>
     ${headCard(icon(m.ic, { size: 46, color: m.b, bg: '#1c1712' }), m.nm, `${['Apprenti', 'Compagnon', 'Expert', 'Artisan', 'Maître'][tier]} · ${k.sk} / ${nx}`, { bar: k.sk / nx * 100, col: m.b, help: 'data-chelp' })}
     <div class="crmats">${m.mat.map(([n, i, col], j) => j && !c.a2?.mode ? '' : `<span>${bare(i, col, 22)} <b>${c.bag['cr' + (j + 1)] || 0}</b> ${esc(n)}</span>`).join('')}</div>
     ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : la partie A2 te mènera jusqu\'à 300.</p>' : ''}
-    ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], extra, ...(k.id === 'ench' ? [['book', 'Codex']] : []), ['way', 'Ma voie']])}${body}</div>`);
+    ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], ...extra, ['way', k.id === 'inge' ? 'Voie' : 'Ma voie']])}${body}</div>`);
   $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus exigeante. À trois étoiles, elle est maîtrisée : un matériau de moins, et un effet plus fort ou plus long.</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li><li>Les matériaux se gagnent en apprenant : quêtes, révisions, élites et boss.</li></ul>`, [{ t: 'Compris' }]));
   $$('[data-crt]').forEach(b => b.onclick = () => { ctab = b.dataset.crt; keepScroll(() => craftView(c)); });
   $$('[data-crk]').forEach(b => b.onclick = () => { rkind = b.dataset.crk; sfx('tap'); keepScroll(() => craftView(c)); });
@@ -131,7 +131,10 @@ async function make(c, r, chef) {
   if (!g) { shut(); return craftView(c); }
   const t0 = craftTier(c), sk0 = k.sk, cap = craftCap(c), out = { name: chef ? 'Chef-d\'œuvre' : r.name, icon: chef ? 'podium' : r.icon, col: null, line: g.line || '' };
   const up = n => { k.sk = Math.min(cap, k.sk + n); };
-  k.n = (k.n || 0) + 1;
+  k.n = (k.n || 0) + 1; const was = colN(c);
+  if (g.words) { k.fw = k.fw || {}; g.words.forEach(([w, f]) => { k.fw[w] = f; }); }
+  if (g.who) { k.seen = [...new Set([...(k.seen || []), g.who])]; k.cl = k.cl || {}; if (g.q >= 1) k.cl[g.who] = Math.min(FID, (k.cl[g.who] || 0) + 1); }
+  if (g.words || g.who) collect(c, was);
   if (g.boom) { // l'atelier a sauté : la moitié des matériaux reste
     if (!chef && r) c.bag[matK(r)] -= Math.ceil(cost(c, r) / 2); up(1); out.name = 'BOUM !'; out.line = 'Plus de sourcils, mais tu récupères la moitié des pièces, un peu roussies.';
   } else if (chef) {
@@ -142,7 +145,7 @@ async function make(c, r, chef) {
     const dbl = bLevel(c, 'forge') >= 2 && Math.random() < .1, base = RC[rcol(k.sk, r)][2]; up(base + (first ? 3 : 0) + (g.q === 2 && base ? 1 : 0));
     out.line = [await reward(c, r, g, dbl, ma), g.line].filter(Boolean).join('<br>');
     if (g.q === 2 && starred(r) && craftSt(c, r.id) < 3) { k.st = k.st || {}; const n = k.st[r.id] = craftSt(c, r.id) + 1; out.line += `<br><span class="crstar">${starHTML(n)}</span> ${n === 3 ? `<b style="color:#ffd24a">Recette maîtrisée !</b> ${r.n > 1 ? 'Un matériau de moins, et ' : ''}${MA[r.kind]}.` : `Étoile ${n} sur 3. La prochaine fois, le travail sera plus exigeant.`}`; }
-    const o = orders(c).find(x => x.r === r.id && !x.done); if (o) { o.done = 1; up(4); const cp = 400 + levelOf(c.xp).level * 25; c.copper += cp; out.line += `<br><b style="color:#ffd24a">Commande livrée : +4 points et ${money(cp)}.</b>`; }
+    const o = orders(c).find(x => x.r === r.id && !x.done); if (o) { o.done = 1; up(4); const cp = Math.round((400 + levelOf(c.xp).level * 25) * (k.wom ? 1.5 : 1)); c.copper += cp; out.line += `<br><b style="color:#ffd24a">Commande livrée : +4 points et ${money(cp)}.</b>`; }
   }
   if (r?.kind === 'legend') { out.col = '#ff8000'; out.leg = 1; }
   saveLocal(); const gain = k.sk - sk0; out.sub = `${g.boom ? '' : (out.leg ? 'Légendaire' : QN[g.q]) + ' · '}${m.short} ${gain ? `+${gain}` : 'au maximum du palier'} (${k.sk})`;
@@ -179,9 +182,10 @@ function ownHTML(c, m) {
   const k = c.craft, no = t => `<div class="panel center"><p class="muted">${t}</p></div>`;
   if (k.id === 'alch') {
     const W = CR().words, n = W.filter(w => k.book[w.km]).length;
-    return `<p class="small center">${n} mélanges sur ${W.length}. Les mots secrets se trouvent en essayant des couples au hasard.</p><div class="crmile">${CR().book.map(([g, t, d]) => `<span class="${n >= g ? 'on' : ''}"><b>${g}</b> ${esc(t.replace(/^, /, 'titre « ') + (t.startsWith(',') ? ' »' : ''))}<small>${esc(d)}</small></span>`).join('')}</div>
+    return `<p class="small center">${n} mélanges sur ${W.length}. Les mots secrets se trouvent en essayant des couples au hasard.</p>${milesHTML(CR().book, n)}
       ${[1, 2, 3, 4].map(b => { const L = W.filter(w => w.band === b); return `<h3>${['', 'Premiers mélanges', 'Mélanges de compagnon', 'Mélanges d\'expert', 'Mélanges d\'artisan'][b]} <small class="muted">${L.filter(w => k.book[w.km]).length}/${L.length}</small></h3><div class="crbook">${L.map(w => k.book[w.km] ? `<button class="on" data-kmsay="${esc(w.km)}"><b class="km">${w.km}</b><small>${esc(w.fr)}</small><i>${w.a[1]} + ${w.b[1]}</i></button>` : '<div>?</div>').join('')}</div>`; }).join('')}`;
   }
+  if (ctab === 'book' && k.id !== 'ench') return colHTML(c);
   if (k.id === 'forge') {
     const w = k.weap; if (!w) return no('Ton arme naîtra à 75 de Forge. En attendant, forge des pièces : elles te porteront jusque-là.');
     const it = item('cw'), fz = c.inv.filter(x => x !== 'cw' && item(x)?.slot === 'arme' && sum(item(x).stats) > 59 && !x.includes('thunderfury'));
@@ -258,33 +262,80 @@ const trl = (c, km) => c.opts?.translit && !hardOf(c) ? `<span class="tr">${esc(
 const qOf = err => 2 - Math.min(2, Math.round(err));
 const GAMES = { alch, forge, ench, cout, inge };
 
-/* ---------- Alchimie : marier deux mots ---------- */
+/* ---------- Alchimie : marier, goûter, trier ---------- */
+const stOf = (c, o) => o.r ? craftSt(c, o.r.id) : 0;
+const dotsHTML = (n, k) => `<i class="crdots">${Array.from({ length: n }, (_, i) => `<b class="${i < k ? 'ok' : i === k ? 'cur' : ''}"></b>`).join('')}</i>`;
 function alch(c, o) {
-  const W = CR().words, book = o.trial ? {} : c.craft.book, inB = w => o.trial ? ['ទឹកភ្នែក', 'ទឹកឃ្មុំ', 'ឡានពេទ្យ'].includes(w.km) : w.band <= o.band, n = o.long ? 5 : 3;
-  // d'abord les mélanges inconnus, puis de la bande de la recette
-  const L = shuffle(W.filter(inB)).sort((a, b) => (!!book[a.km] - !!book[b.km]) || (Math.abs(a.band - o.band) - Math.abs(b.band - o.band))).slice(0, n), hard = !o.trial && hardOf(c);
-  const T = new Map(); L.forEach(w => { T.set(w.a[0], w.a[1]); T.set(w.b[0], w.b[1]); }); shuffle(W.filter(w => o.trial ? ['ផ្ទះបាយ', 'ទឹកកក'].includes(w.km) : w.band <= o.band)).forEach(w => { if (T.size < (o.long ? 12 : 9)) T.set(w.a[0], w.a[1]); if (T.size < (o.long ? 12 : 9)) T.set(w.b[0], w.b[1]); });
-  const tiles = shuffle([...T]); let k = 0, pot = [], err = 0, busy = false, sec = 0;
+  const W = CR().words, book = o.trial ? {} : c.craft.book, st = stOf(c, o), top = Math.min(o.cap || 2, o.band + (st >= 2 ? 1 : 0)), hard = !o.trial && hardOf(c);
+  const want = o.trial ? ['mix', 'taste', 'mix'] : o.long ? ['mix', 'taste', 'fam', 'mix', 'mix'] : st >= 2 ? ['mix', 'fam', 'mix', 'taste'] : st === 1 ? ['mix', 'fam', 'taste'] : ['mix', 'taste', 'mix'];
+  const inB = w => o.trial ? ['ទឹកភ្នែក', 'ទឹកឃ្មុំ', 'ឡានពេទ្យ'].includes(w.km) : w.band <= top, seen = c.craft?.rs || [];
+  // d'abord les mélanges inconnus, puis ceux de la bande de la recette
+  const L = shuffle(W.filter(inB)).sort((a, b) => (seen.includes(a.km) - seen.includes(b.km)) || (!!book[a.km] - !!book[b.km]) || (Math.abs(a.band - o.band) - Math.abs(b.band - o.band)));
+  const gl = {}; W.forEach(w => { gl[w.a[0]] = gl[w.a[0]] || w.a[1]; gl[w.b[0]] = gl[w.b[0]] || w.b[1]; });
+  const F = shuffle(CR().fams.map(([w, side, bad]) => ({ w, side, bad, good: shuffle(W.filter(x => x[side][0] === w && x.band <= Math.max(2, top))) })).filter(f => f.good.length >= 3)), S = want.map(t => t === 'fam' ? { t, f: F.shift() } : { t, w: L.shift() });
+  if (!o.trial && c.craft) c.craft.rs = [...seen, ...S.filter(s => s.w).map(s => s.w.km)].slice(-24);
+  let k = 0, pot = [], err = 0, busy = false, sec = 0;
   return new Promise(done => {
-    frame(X('alch'), o.title || 'L\'alambic', `<p class="crask"></p><div class="alc"><svg viewBox="0 0 250 230"><path d="M100 12h50v58l52 88a38 38 0 0 1-33 57H81a38 38 0 0 1-33-57l52-88z" fill="#ffffff14" stroke="#d9e8dc" stroke-width="4"/><path id="liq" d="M71 122h108l23 40a36 36 0 0 1-33 51H81a36 36 0 0 1-33-51z" fill="#3b7a56"/><rect x="92" y="4" width="66" height="14" rx="6" fill="#a8763f"/></svg><div class="in km"></div></div><p class="crmsg"><span>Verse deux mots, dans l'ordre. Touche-les ou fais-les glisser.</span></p><div class="crtiles">${tiles.map(([a, b]) => `<button class="crtile km" data-w="${a}">${a}${trl(c, a)}${hard ? '' : `<small>${esc(b)}</small>`}</button>`).join('')}</div>`, () => done(null));
-    const draw = () => { $('.crask').innerHTML = `<span>Commande ${k + 1} sur ${n} : <b>${esc(L[k].fr)}</b></span>`; $('.alc .in').textContent = pot.join(' + '); }, liq = v => $('#liq') && ($('#liq').style.fill = v);
-    const add = async el => {
-      if (busy) return; pot.push(el.dataset.w); sfx('tap'); say(el.dataset.w); liq(pot.length === 1 ? '#4f9b6f' : '#7fd39a'); draw(); if (pot.length < 2) return;
-      busy = true; const km = pot.join(''), hit = W.find(w => w.km === km), fresh = hit && !book[km]; await wait(800); if (!$('.alc')) return;
-      if (hit) { book[km] = 1; $('.alc .in').textContent = km; liq('#e0b34a'); say(km); if (!o.trial && fresh) milestone(c); }
-      if (hit === L[k]) { sfx('ok'); msg(`<span class="km">${km}</span> : ${esc(hit.fr)}. La potion prend !`, 'ok'); await wait(1500); if (!$('.alc')) return; if (++k === n) return done({ q: qOf(err), line: sec ? `${sec} mélange${sec > 1 ? 's' : ''} secret${sec > 1 ? 's' : ''} en plus dans ton grimoire.` : o.trial ? 'Il reste des mélanges secrets : essaie des mots au hasard.' : '' }); }
-      else if (fresh) { sec++; sfx('loot'); msg(`Mélange secret ! <span class="km">${km}</span> : ${esc(hit.fr)}. Il entre dans ton grimoire.`, 'ok'); await wait(1900); }
-      else if (hit) { msg(`${esc(hit.fr)}, tu l'as déjà. On te demande autre chose.`); await wait(1200); }
-      else { err++; sfx('ko'); liq('#3a3036'); shake('.alc'); msg(`Pouf ! De la suie plein le visage.${err === 1 ? ' En khmer, le mot principal vient d\'abord : « eau d\'œil ».' : ''}`, 'ko'); await wait(1300); }
-      if (!$('.alc')) return; pot = []; busy = false; liq('#3b7a56'); draw(); if (!$('.crmsg.ko')) msg('Le mot principal vient d\'abord.');
-    };
-    $$('.cro .crtile').forEach(t => drag(t, '.alc', add, add)); draw(); window.__azkCraft = () => ({ id: 'alch', a: L[k].a[0], b: L[k].b[0] });
+    frame(X('alch'), o.title || 'L\'alambic', `<p class="crask"></p><div class="alc"><svg viewBox="0 0 250 230"><path d="M100 12h50v58l52 88a38 38 0 0 1-33 57H81a38 38 0 0 1-33-57l52-88z" fill="#ffffff14" stroke="#d9e8dc" stroke-width="4"/><path id="liq" d="M71 122h108l23 40a36 36 0 0 1-33 51H81a36 36 0 0 1-33-51z" fill="#3b7a56"/><rect x="92" y="4" width="66" height="14" rx="6" fill="#a8763f"/></svg><div class="in km"></div></div><p class="crmsg"></p><div class="crtiles" data-al></div>`, () => done(null));
+    const liq = v => $('#liq') && ($('#liq').style.fill = v), inn = t => { $('.alc .in').innerHTML = t; }, ask = t => { $('.crask').innerHTML = `${dotsHTML(S.length, k)}<span>${t}</span>`; }, tile = (w, g, x = '') => `<button class="crtile km" data-w="${w}" ${x}>${w}${trl(c, w)}${hard ? '' : `<small>${esc(g)}</small>`}</button>`;
+    const learn = w => { const fresh = !book[w.km]; book[w.km] = 1; if (!o.trial && fresh) milestone(c); return fresh; };
+    const next = () => { if (!$('.alc')) return; if (++k === S.length) return done({ q: qOf(err), line: sec ? `${sec} mélange${sec > 1 ? 's' : ''} secret${sec > 1 ? 's' : ''} en plus dans ton grimoire.` : o.trial ? 'Il reste des mélanges secrets : essaie des mots au hasard.' : '' }); deal(); };
+    const deal = () => { pot = []; busy = false; liq('#3b7a56'); ({ mix, taste, fam })[S[k].t](S[k]); };
+    function mix({ w }) {
+      const T = new Map([[w.a[0], w.a[1]], [w.b[0], w.b[1]]]); shuffle(W.filter(x => o.trial ? ['ផ្ទះបាយ', 'ទឹកកក', 'ទឹកឃ្មុំ'].includes(x.km) : x.band <= top)).forEach(x => [x.a, x.b].forEach(p => { if (T.size < (o.long || st >= 2 ? 10 : 8)) T.set(p[0], p[1]); }));
+      ask(`Marie deux mots pour obtenir : <b>${esc(w.fr)}</b>`); inn(''); msg('Le mot principal vient d\'abord. Touche les mots, ou fais-les glisser.');
+      $('[data-al]').innerHTML = shuffle([...T]).map(([a, b]) => tile(a, b)).join('');
+      const add = async el => {
+        if (busy) return; pot.push(el.dataset.w); sfx('tap'); say(el.dataset.w); liq(pot.length === 1 ? '#4f9b6f' : '#7fd39a'); inn(pot.join(' + ')); if (pot.length < 2) return;
+        busy = true; const km = pot.join(''), hit = W.find(x => x.km === km), known = hit && book[km]; await wait(700); if (!$('.alc')) return;
+        if (hit) { learn(hit); inn(km); liq('#e0b34a'); say(km); }
+        if (hit === w) { sfx('ok'); msg(`<span class="km">${km}</span> : ${esc(hit.fr)}. La potion prend !`, 'ok'); await wait(1500); return next(); }
+        if (hit && !known) { sec++; sfx('loot'); msg(`Mélange secret ! <span class="km">${km}</span> : ${esc(hit.fr)}. Il entre dans ton grimoire.`, 'ok'); await wait(1900); }
+        else if (hit) { msg(`${esc(hit.fr)}, tu l'as déjà. On te demande autre chose.`); await wait(1200); }
+        else { err++; sfx('ko'); liq('#3a3036'); shake('.alc'); msg(`Pouf ! De la suie plein le visage.${err === 1 ? ' En khmer, le mot principal vient d\'abord : « eau d\'œil ».' : ''}`, 'ko'); await wait(1300); }
+        if (!$('.alc')) return; pot = []; busy = false; liq('#3b7a56'); inn('');
+      };
+      $$('.cro .crtile').forEach(t => drag(t, '.alc', add, add));
+    }
+    function taste({ w }) {
+      const near = shuffle(W.filter(x => x !== w && x.fr !== w.fr && (x.a[0] === w.a[0] || x.b[0] === w.b[0]))), far = shuffle(W.filter(x => x !== w && x.band <= top)), opts = shuffle([w, ...[...new Set([...near.slice(0, 2), ...far])].filter(x => x.fr !== w.fr).slice(0, 3)]);
+      ask('Goûte ce mélange. Que veut-il dire ?'); inn(`${w.km}${hard ? '' : `<small>${esc(w.a[1])} + ${esc(w.b[1])}</small>`}`); liq('#5a86c9'); msg('Les deux mots donnent un indice.'); say(w.km);
+      $('[data-al]').innerHTML = opts.map(x => `<button class="crtile crread" data-to="${esc(x.fr)}">${esc(x.fr)}</button>`).join('');
+      $$('[data-to]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.to !== w.fr) { b.disabled = true; err++; sfx('ko'); shake('.alc'); return msg('Ce n\'est pas ce goût-là.', 'ko'); } busy = true; b.classList.add('on'); learn(w); liq('#e0b34a'); sfx('ok'); say(w.km); msg(`<span class="km">${w.km}</span> : ${esc(w.fr)}.`, 'ok'); await wait(1500); next(); });
+    }
+    function fam({ f }) {
+      const o2 = f.side === 'a' ? 'b' : 'a', G = f.good.slice(0, 3 + (st >= 2 && f.good.length > 3 ? 1 : 0)), bad = shuffle(f.bad).slice(0, 3), left = new Set(G);
+      const show = () => { ask(`Trouve les <b>${G.length} mots</b> qui se marient avec <b class="km">${f.w}</b> (${esc(gl[f.w])})`); inn(f.side === 'a' ? `${f.w} + …` : `… + ${f.w}`); }; show(); liq('#8a6ac0'); msg('Une famille entière tient dans une seule fiole.'); say(f.w);
+      $('[data-al]').innerHTML = shuffle([...G.map(x => [x[o2][0], x[o2][1]]), ...bad.map(x => [x, gl[x]])]).map(([a, b]) => tile(a, b)).join('');
+      const add = async el => {
+        if (busy || el.disabled) return; const x = G.find(y => y[o2][0] === el.dataset.w); el.disabled = true;
+        if (!x) { err++; sfx('ko'); shake('.alc'); return msg('Ces deux-là ne se marient pas.', 'ko'); }
+        el.classList.add('on'); left.delete(x); learn(x); sfx('spell'); say(x.km); inn(x.km); msg(`<span class="km">${x.km}</span> : ${esc(x.fr)}.`, 'ok'); if (left.size) return; busy = true; liq('#e0b34a'); await wait(1600); next();
+      };
+      $$('.cro .crtile').forEach(t => drag(t, '.alc', add, add));
+    }
+    deal(); window.__azkCraft = () => S[k] && ({ id: 'alch', t: S[k].t, a: S[k].w?.a[0], b: S[k].w?.b[0], to: S[k].w?.fr, G: S[k].f?.good.slice(0, 3 + (st >= 2 && S[k].f.good.length > 3 ? 1 : 0)).map(x => x[S[k].f.side === 'a' ? 'b' : 'a'][0]) });
   });
 }
 function milestone(c) {
   const k = c.craft, n = Object.keys(k.book).length, B = CR().book, g = B.find(x => x[0] === n); if (!g) return;
-  if (n === B[0][0]) c.bag.cr1 = (c.bag.cr1 || 0) + 3; if (g[1].startsWith(',')) (k.titles = k.titles || []).push(g[1]); if (n === B[2][0]) k.silver = 1; if (n === B[3][0]) c.bag.potion2 = (c.bag.potion2 || 0) + 5;
+  if (n === B[0][0]) c.bag.cr1 = (c.bag.cr1 || 0) + 5; if (g[1].startsWith(',') && !k.titles?.includes(g[1])) (k.titles = k.titles || []).push(g[1]); if (n === B[2][0]) k.silver = 1; if (n === B[3][0]) c.bag.potion2 = (c.bag.potion2 || 0) + 5;
   toast(`Grimoire : ${n} mélanges ! ${esc(g[1].startsWith(',') ? `Titre « ${g[1].slice(2)} »` : g[1])}, ${esc(g[2])}.`, 4500);
+}
+// Collections de la Forge, de la Couture et de l'Ingénierie : mots frappés, clients fidèles, machines connues
+const FID = 2, colN = c => c.craft.id === 'forge' ? Object.keys(c.craft.fw || {}).length : Object.values(c.craft.cl || {}).filter(v => v >= FID).length;
+function collect(c, was) {
+  const k = c.craft, n = colN(c), g = CR().miles[k.id]?.find(x => x[0] === n); if (!g || n === was) return; const [, t, d, e] = g;
+  if (t[0] === ',' && !k.titles?.includes(t)) (k.titles = k.titles || []).push(t); if (e.flag) k[e.flag] = 1; ['cr1', 'cr2'].forEach(x => { if (e[x]) c.bag[x] = (c.bag[x] || 0) + e[x]; });
+  toast(`${{ forge: `Recueil : ${n} mots`, cout: `${n} clients fidèles`, inge: `${n} machines connues` }[k.id]} ! ${esc(t[0] === ',' ? `Titre « ${t.slice(2)} »` : t)}, ${esc(d)}.`, 4500);
+}
+const milesHTML = (L, n) => `<div class="crmile">${L.map(([g, t, d]) => `<span class="${n >= g ? 'on' : ''}"><b>${g}</b> ${esc(t[0] === ',' ? `titre « ${t.slice(2)} »` : t)}<small>${esc(d)}</small></span>`).join('')}</div>`;
+function colHTML(c) {
+  const k = c.craft, n = colN(c), M = milesHTML(CR().miles[k.id], n);
+  if (k.id === 'forge') { const L = Object.entries(k.fw || {}).reverse(); return `<p class="small center">${n} mot${n > 1 ? 's' : ''} frappé${n > 1 ? 's' : ''} de mémoire. Chaque mot nouveau entre dans ton recueil.</p>${M}${L.length ? `<div class="crbook" style="margin-top:10px">${L.map(([w, f]) => `<button class="on" data-kmsay="${esc(w)}"><b class="km">${w}</b><small>${esc(f)}</small></button>`).join('')}</div>` : '<div class="panel center"><p class="muted">Ton recueil est vide. Forge ta première pièce.</p></div>'}`; }
+  const A = k.id === 'cout' ? CR().clients : CR().mach, met = x => k.cl?.[x.id] || 0;
+  return `<p class="small center">${k.id === 'cout' ? `${n} client${n > 1 ? 's' : ''} fidèle${n > 1 ? 's' : ''} sur ${A.length}. Habille-le ${FID} fois avec une qualité rare ou épique.` : `${n} machine${n > 1 ? 's' : ''} connue${n > 1 ? 's' : ''} sur ${A.length}. Répare-la ${FID} fois avec une qualité rare ou épique.`}</p>${M}
+    <div class="crbook crcx" style="margin-top:10px">${A.map(x => met(x) || k.seen?.includes(x.id) ? `<button class="${met(x) >= FID ? 'on' : ''}" data-kmsay="${esc(x.say || x.km)}" style="--v:${met(x) / FID * 100}%">${bare(x.ic, x.col || '#ffc46a', 26)}<b class="km">${x.km}</b><small>${esc(x.fr)}</small><i><u></u></i></button>` : '<div>?</div>').join('')}</div>`;
 }
 
 /* ---------- Forge : le mot sur le métal rouge ---------- */
@@ -293,17 +344,30 @@ function steps(w) { const A = [...w], S = []; for (let i = 0; i < A.length; i++)
 function forgeWord(c, o) {
   if (o.word) return o.word;
   if (o.trial) return pick([['បង', 'grand frère, grande sœur, « tu »'], ['មក', 'venir']]);
-  const max = [0, 4, 5, 7, 9][o.band] + (o.long ? 1 : 0), min = o.band > 1 ? 3 : 2, L = D.units.filter(u => (o.band < 3 ? isA1(u) : !isA1(u)) && u.quests.some(q => c.stars[`${u.id}.${q.id}`])).flatMap(u => u.lexicon), used = new Set((c.craft.weap?.words || []).map(x => x[0]));
+  const max = [0, 4, 5, 7, 9][o.band] + (o.long ? 1 : 0), min = o.band > 1 ? 3 : 2, L = D.units.filter(u => (o.band < 3 ? isA1(u) : !isA1(u)) && u.quests.some(q => c.stars[`${u.id}.${q.id}`])).flatMap(u => u.lexicon), used = new Set([...(c.craft.weap?.words || []).map(x => x[0]), ...(o.not || [])]), fresh = L => { const N = L.filter(x => !c.craft.fw?.[x[0]]); return N.length ? N : L; };
   const ok = L.filter(([k]) => /^[ក-៓]+$/.test(k) && !k.includes('ៗ') && !used.has(k)).filter(([k]) => { const s = steps(k), t = s.filter(x => x.t === 'c').length; return s.length >= min && s.length <= max && t && t <= (o.long ? 5 : 4) && s.every(x => x.t === 'c' || x.t === 'p' || VOW.includes(x.ch)); });
-  return pick(ok.length ? ok : [['បង', 'grand frère, grande sœur, « tu »'], ['ទឹក', 'eau'], ['ផ្ទះ', 'maison']]);
+  return pick(ok.length ? fresh(ok) : [['បង', 'grand frère, grande sœur, « tu »'], ['ទឹក', 'eau'], ['ផ្ទះ', 'maison']]);
 }
 async function forge(c, o) {
-  const N = o.long && !['weapon', 'legend'].includes(o.r?.kind) ? 2 : 1; let err = 0, last;
-  for (let i = 0; i < N; i++) { const g = await forgeOne(c, o); if (!g) return null; err += g.err; last = g.word; }
-  return { q: qOf(err / N), word: last, line: `Mot frappé : <b class="km" style="font-size:1.4em">${last[0]}</b> (${esc(last[1])}).` };
+  const st = stOf(c, o), solo = ['weapon', 'legend'].includes(o.r?.kind), N = !solo && (o.long || st >= 2) ? 2 : 1, words = []; let err = 0;
+  for (let i = 0; i < N; i++) { const g = await forgeOne(c, { ...o, not: words.map(w => w[0]) }); if (!g) return null; err += g.err; words.push(g.word); if (st >= 1 && !solo) { const e = await temper(c, o, g.word); if (e == null) return null; err += e; } }
+  const last = words[words.length - 1]; return { q: qOf(err / N), word: last, words, line: `${N > 1 ? 'Mots frappés' : 'Mot frappé'} : ${words.map(w => `<b class="km" style="font-size:1.4em">${w[0]}</b> (${esc(w[1])})`).join(', ')}.` };
+}
+// La trempe : reconnaître le mot juste parmi des copies où un signe a glissé
+const TWIN = ['ិី', 'ុូ', 'េែ', 'ោៅ', 'ើឿ', 'ឹឺ', 'ួូ', 'ៃែ', 'កគ', 'ខឃ', 'ចជ', 'ឆឈ', 'តទ', 'ថធ', 'ផភ', 'ដឌ', 'នណ', 'លឡ', 'សឋ', 'បយ', 'ាៅ'];
+function fakes(w) {
+  const out = new Set(), A = [...w]; A.forEach((ch, i) => TWIN.forEach(t => { const j = [...t].indexOf(ch); if (j < 0 || (A[i - 1] === '្')) return; const B = [...A]; B[i] = [...t][1 - j]; out.add(B.join('')); }));
+  if (out.size < 3) A.forEach((ch, i) => { if (VOW.includes(ch) && ch !== '់') VOW.slice(0, 9).forEach(v => { if (v !== ch) { const B = [...A]; B[i] = v; out.add(B.join('')); } }); }); if (out.size < 3) ['ា', 'ិ', 'ុ', 'េ'].forEach(v => out.add(A[0] + v + A.slice(1).join(''))); out.delete(w); return shuffle([...out]).slice(0, 3);
+}
+function temper(c, o, word) {
+  let err = 0, busy = false; return new Promise(done => {
+    frame(X('forge'), 'La trempe', `<p class="crask"><span>La vapeur a brouillé le métal.<br>Laquelle de ces lames porte le <b>bon</b> mot ?</span></p><div class="crtiles tmp">${shuffle([word[0], ...fakes(word[0])]).map(w => `<button class="crtile km" data-tw="${w}">${w}</button>`).join('')}</div><p class="crmsg"><span>Écoute, et regarde chaque signe.</span></p><div class="crtiles"><button class="btn ghost" data-re>Réécouter</button></div>`, () => done(null)); say(word[0]);
+    $('[data-re]').onclick = () => say(word[0]); window.__azkCraft = () => ({ id: 'forge', temper: word[0] });
+    $$('[data-tw]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.tw !== word[0]) { err += .7; b.disabled = true; sfx('ko'); shake('.tmp'); return msg('Un signe a glissé sur celle-ci.', 'ko'); } busy = true; b.classList.add('on'); sfx('water'); msg(`Psssh ! <span class="km">${word[0]}</span> : ${esc(word[1])}.`, 'ok'); await wait(1300); if ($('.tmp')) done(err); });
+  });
 }
 function forgeOne(c, o) {
-  const word = forgeWord(c, o), S = steps(word[0]); let k = 0, heat = 1, lost = 0, ink = [], strokes = [], busy = false, live = true; const dur = o.band < 3 ? 22000 : 17000;
+  const word = forgeWord(c, o), S = steps(word[0]); let k = 0, heat = 1, lost = 0, ink = [], strokes = [], busy = false, live = true; const dur = (o.band < 3 ? 22000 : 17000) * (c.craft?.ember ? 1.2 : 1);
   return new Promise(async done => {
     frame(X('forge'), o.title || 'L\'enclume', `<p class="crask"><span data-ui>Écoute, puis écris le mot <b>de mémoire</b>.</span></p><div class="crtime"><i></i></div><div class="blade"><canvas width="600" height="600"></canvas><div class="punch"></div></div><div class="eng"></div><p class="crmsg"></p><div class="crtiles tri"><button class="btn ghost" data-hot>Au feu</button><button class="btn ghost" data-era>Effacer</button><button class="btn" data-hit>Frapper</button></div><div class="crtiles"><button class="crlink" data-see>Voir le modèle</button></div>`, () => { live = false; done(null); });
     stop = () => { live = false; }; await loadFont(); if (!live) return; const cv = $('.blade canvas'), x = cv.getContext('2d');
@@ -368,7 +432,7 @@ function ench(c, o) {
       draw();
     };
     const draw = () => {
-      const s = S[k], t = s.x, on = s.t === 'lire' ? t.add : [...put, ...old], dots = `<i class="crdots">${S.map((_, i) => `<b class="${i < k ? 'ok' : i === k ? 'cur' : ''}"></b>`).join('')}</i>`;
+      const s = S[k], t = s.x, on = s.t === 'lire' ? t.add : [...put, ...old], dots = dotsHTML(S.length, k);
       $('.crask').innerHTML = `${dots}<span>${s.t === 'lire' ? 'Que dit cette phrase ?' : `${s.t === 'trans' ? s.y.to : t.from}<br>À changer en : ${t.to}`}</span>`;
       $('.phr').innerHTML = Array.from({ length: t.w.length + 1 }, (_, i) => { const p = on.find(x => x[1] === i), lit = s.t === 'trans' && p && old.includes(p); return (p ? lit ? `<button class="lit" data-old>${p[0]}</button>` : `<em>${p[0]}</em>` : s.t === 'lire' ? '' : `<button data-s="${i}" class="${sel ? 'hot' : ''}" aria-label="Emplacement ${i + 1}"></button>`) + (t.w[i] ? `<span>${t.w[i]}</span>` : ''); }).join('');
       $$('[data-s]').forEach(b => b.onclick = () => sel ? set(sel, +b.dataset.s) : msg('Choisis d\'abord une rune.')); $$('[data-old]').forEach(b => b.onclick = () => { if (busy) return; old = []; sfx('spell'); draw(); msg('Dissipée. Pose maintenant la nouvelle rune.', 'ok'); });
@@ -398,12 +462,29 @@ function codex(c, x) {
 }
 function codexHTML(c) {
   const N = D.runes, all = Object.keys(N.rune), n = all.filter(w => cxOf(c, w) >= CX).length, ex = w => N.runes.find(x => x.add[0][0] === w) || N.runes.find(x => runesOf(x).includes(w));
-  return `<p class="small center">${n} rune${n > 1 ? 's' : ''} gravée${n > 1 ? 's' : ''} sur ${all.length}. Pose une rune cinq fois sans erreur pour la graver.</p><div class="crmile">${CR().codex.map(([g, t, d]) => `<span class="${n >= g ? 'on' : ''}"><b>${g}</b> ${esc(t[0] === ',' ? `titre « ${t.slice(2)} »` : t)}<small>${esc(d)}</small></span>`).join('')}</div>
+  return `<p class="small center">${n} rune${n > 1 ? 's' : ''} gravée${n > 1 ? 's' : ''} sur ${all.length}. Pose une rune cinq fois sans erreur pour la graver.</p>${milesHTML(CR().codex, n)}
     ${Object.entries(N.famof).map(([f, L]) => `<h3>${esc(N.fam[f][0].toUpperCase() + N.fam[f].slice(1))} <small class="muted">${L.filter(w => cxOf(c, w) >= CX).length}/${L.length}</small></h3><div class="crbook crcx">${L.map(w => { const v = cxOf(c, w); return `<button class="${v >= CX ? 'on' : ''}" data-kmsay="${esc(ex(w).km)}" style="--v:${v / CX * 100}%"><b class="km">${w}</b><small>${esc(N.rune[w])}</small><i><u></u></i></button>`; }).join('')}</div>`).join('')}<p class="small center muted">Touche une rune pour l'entendre dans une phrase.</p>`;
 }
 
 /* ---------- Couture : habiller le client ---------- */
-function cout(c, o) {
+const manSVG = s => { const hx = v => CR().cols[v]?.[1] || '#888', h = [.62, .82, 1.02, 1.3][s.t] || .82; return `<svg class="man" viewBox="0 0 150 300"><ellipse cx="75" cy="290" rx="46" ry="8" fill="#0007"/><path d="M54 262h16v18H48zM80 262h16l6 18H80z" fill="#5a3a22"/><path d="M52 172h20v92H52zM78 172h20v92H78z" fill="#d9a878"/><path d="${s.k === 'jupe' ? 'M48 160h54l12 92H36z' : s.k === 'long' ? 'M46 160h58l-2 100H79l-4-72-4 72H48z' : 'M46 160h58v52H78l-3-22-3 22H46z'}" fill="${s.k === 'jupe' ? '#7a3a5a' : '#2a2d38'}"/><path d="M26 96 44 84l8 14-6 62-18-2z M124 96 106 84l-8 14 6 62 18-2z" fill="#d9a878"/><path d="M50 78h50l28 26-14 26-10-8v48H46v-48l-10 8-14-26z" fill="${hx(s.a)}" stroke="#0004"/><path d="M62 78q13 16 26 0" fill="#d9a878"/><rect x="67" y="62" width="16" height="18" fill="#cc9a6a"/>${s.s ? `<path d="M52 74q23 20 46 0l4 10q-27 20-54 0z" fill="${hx(s.s)}" stroke="#0005"/><path d="M90 86l8 34h-14l-2-30z" fill="${hx(s.s)}" stroke="#0005"/>` : ''}<circle cx="75" cy="46" r="22" fill="#e3b487"/><path d="M66 48h1M83 48h1" stroke="#22150c" stroke-width="5" stroke-linecap="round"/>${s.v === 'oui' ? '<g fill="#1116" stroke="#111" stroke-width="2.4"><circle cx="66" cy="48" r="7"/><circle cx="84" cy="48" r="7"/><path d="M73 48h4"/></g>' : ''}<path d="M68 59q7 5 14 0" fill="none" stroke="#7a4326" stroke-width="2.4"/>${s.m ? `<g transform="translate(75 34) scale(${h})"><path d="M-34 2q34 14 68 0l-14-6Q18-28 0-30-18-28-20-4z" fill="${hx(s.m)}" stroke="#0005"/><path d="M-20-6q20 9 40 0" fill="none" stroke="#0006" stroke-width="4"/></g>` : '<path d="M53 44q2-24 22-24t22 24q-6-12-22-12t-22 12z" fill="#22150c"/>'}</svg>`; };
+// Retrouver le client : une tenue sur le mannequin, trois clients qui parlent, un seul dit vrai
+function whose(c, o, top, read) {
+  const Y = CR().say.filter(x => x.set && x.band <= top && Object.keys(x.set).length === 1 && ['a', 'k', 'm'].includes(Object.keys(x.set)[0])), col = Object.keys(CR().cols), x = pick(Y.filter(y => y.band >= top - 1)), s = { a: pick(col), k: pick(['court', 'long', 'jupe']), m: pick(col), s: '', v: 'non', t: 2, ...x.set };
+  const bad = shuffle(Y.filter(y => { const [a, v] = Object.entries(y.set)[0]; return s[a] !== v; })), L = shuffle([x, bad[0], bad.find(y => Object.keys(y.set)[0] !== Object.keys(bad[0].set)[0]) || bad[1]]), who = shuffle(CR().clients).slice(0, 3); let err = 0, busy = false;
+  return new Promise(done => {
+    frame(X('cout'), 'À qui est cette tenue ?', `<p class="crask"><span>Trois clients la réclament. Un seul l'a vraiment commandée.</span></p><div class="crwho">${manSVG(s)}<div>${L.map((y, i) => `<div class="crclaim"><button class="sp" data-o="${i}" aria-label="Écouter">${bare(who[i].ic, who[i].col, 30)}${bare('speaker', '#e8dcc0', 18)}</button><button class="ch" data-c="${i}">${read ? `<span class="km">${y.km}</span>` : `<span>C'est ${esc(who[i].fr)}</span>`}</button></div>`).join('')}</div></div><p class="crmsg"><span>${read ? 'Lis ce que chacun a écrit, puis choisis.' : 'Écoute chacun, puis touche son nom.'}</span></p>${read ? '' : '<div class="crtiles"><button class="btn ghost" data-tx>Lire les textes</button></div>'}`, () => done(null));
+    $$('[data-o]').forEach(b => b.onclick = () => say(L[b.dataset.o].km)); if ($('[data-tx]')) $('[data-tx]').onclick = e => { err += .4; e.currentTarget.remove(); $$('[data-c]').forEach((b, i) => { b.innerHTML = `<span class="km">${L[i].km}</span>`; }); };
+    $$('[data-c]').forEach(b => b.onclick = async () => { if (busy) return; const y = L[b.dataset.c]; if (y !== x) { err++; b.disabled = true; sfx('ko'); shake('.crwho'); return msg(`Cette tenue ne lui va pas : « ${esc(y.fr)} »`, 'ko'); } busy = true; b.classList.add('on'); sfx('ok'); say(y.km); msg(esc(y.fr), 'ok'); await wait(1800); if ($('.crwho')) done(err); });
+    if (!read) setTimeout(() => $('.crwho') && say(...L.map(y => y.km)), 500); window.__azkCraft = () => ({ id: 'cout', who: L.indexOf(x) });
+  });
+}
+async function cout(c, o) {
+  const st = stOf(c, o), top = Math.min(o.cap || 2, o.band + (st >= 2 ? 1 : 0)), read = !o.trial && top > 1 && (c.craft?.n || 0) % 2 === 1; let e = 0;
+  if (st >= 1 && !['shirt', 'legend'].includes(o.r?.kind)) { e = await whose(c, o, top, read); if (e == null) return null; }
+  const g = await dress(c, { ...o, band: top }, read, e); return g;
+}
+function dress(c, o, read, err) {
   const C = CR().cols, Y = CR().say, F = { a: 'Chemise', k: 'Bas', m: 'Chapeau', s: 'Krama', v: 'Lunettes' };
   const weather = o.band >= 3 ? pick(['pluie', 'soleil']) : null, slots = ['a', 'k', 'm', ...(o.band > 1 ? [pick(['s', 'v'])] : []), ...(o.long ? ['s', 'v'] : [])], uniq = [...new Set(slots)], ord = [];
   // une consigne par vêtement : la bande la plus haute disponible, sinon une phrase simple
@@ -411,17 +492,16 @@ function cout(c, o) {
   const want = {}; ord.forEach(x => Object.assign(want, x.set || x.met[weather])); uniq.forEach(s => { if (!(s in want)) want[s] = s === 'v' ? 'non' : ''; });
   const col0 = Object.keys(C), s = { a: pick(col0.filter(x => x !== want.a)), k: want.k === 'long' ? 'court' : 'long', m: pick(col0.filter(x => x !== want.m)), s: uniq.includes('s') && want.s === '' ? 'rouge' : '', v: uniq.includes('v') && want.v === 'non' ? 'oui' : 'non', t: 2 };
   const twOk = Y.filter(x => x.tw && x.band <= o.band && Object.entries(x.tw).every(([a, v]) => a === 't' || (uniq.includes(a) && want[a] !== v)) && Object.entries(x.req || {}).every(([a, v]) => want[a] === v) && !(x.tw.t && !want.m)), tws = shuffle(twOk).slice(0, o.long ? 2 : 1);
-  const read = !o.trial && o.band > 1 && (c.craft?.n || 0) % 2 === 1; let phase = 0, err = 0, seen = read, T = null;
-  const man = () => { const hx = v => C[v]?.[1] || '#888', h = [.62, .82, 1.02, 1.3][s.t] || .82; return `<svg class="man" viewBox="0 0 150 300"><ellipse cx="75" cy="290" rx="46" ry="8" fill="#0007"/><path d="M54 262h16v18H48zM80 262h16l6 18H80z" fill="#5a3a22"/><path d="M52 172h20v92H52zM78 172h20v92H78z" fill="#d9a878"/><path d="${s.k === 'jupe' ? 'M48 160h54l12 92H36z' : s.k === 'long' ? 'M46 160h58l-2 100H79l-4-72-4 72H48z' : 'M46 160h58v52H78l-3-22-3 22H46z'}" fill="${s.k === 'jupe' ? '#7a3a5a' : '#2a2d38'}"/><path d="M26 96 44 84l8 14-6 62-18-2z M124 96 106 84l-8 14 6 62 18-2z" fill="#d9a878"/><path d="M50 78h50l28 26-14 26-10-8v48H46v-48l-10 8-14-26z" fill="${hx(s.a)}" stroke="#0004"/><path d="M62 78q13 16 26 0" fill="#d9a878"/><rect x="67" y="62" width="16" height="18" fill="#cc9a6a"/>${s.s ? `<path d="M52 74q23 20 46 0l4 10q-27 20-54 0z" fill="${hx(s.s)}" stroke="#0005"/><path d="M90 86l8 34h-14l-2-30z" fill="${hx(s.s)}" stroke="#0005"/>` : ''}<circle cx="75" cy="46" r="22" fill="#e3b487"/><path d="M66 48h1M83 48h1" stroke="#22150c" stroke-width="5" stroke-linecap="round"/>${s.v === 'oui' ? '<g fill="#1116" stroke="#111" stroke-width="2.4"><circle cx="66" cy="48" r="7"/><circle cx="84" cy="48" r="7"/><path d="M73 48h4"/></g>' : ''}<path d="M68 59q7 5 14 0" fill="none" stroke="#7a4326" stroke-width="2.4"/>${s.m ? `<g transform="translate(75 34) scale(${h})"><path d="M-34 2q34 14 68 0l-14-6Q18-28 0-30-18-28-20-4z" fill="${hx(s.m)}" stroke="#0005"/><path d="M-20-6q20 9 40 0" fill="none" stroke="#0006" stroke-width="4"/></g>` : '<path d="M53 44q2-24 22-24t22 24q-6-12-22-12t-22 12z" fill="#22150c"/>'}</svg>`; };
+  const P = o.trial ? CR().clients[0] : least(CR().clients, x => c.craft.cl?.[x.id] || 0); let phase = 0, seen = read, T = null;
   return new Promise(done => {
-    frame(X('cout'), o.title || 'L\'atelier', `<p class="crask"></p><div class="crsay"></div><div class="crshop"><div id="man"></div><div id="ctl"></div></div><p class="crmsg"></p><div class="crtiles">${hardOf(c) && !o.trial ? '' : '<button class="btn ghost" data-tx></button>'}<button class="btn" data-ok>Présenter</button></div>`, () => done(null));
+    frame(X('cout'), o.title || 'L\'atelier', `<button class="crmac crcli">${bare(P.ic, P.col, 34)}<span class="cm"></span>${bare('speaker', '#e8dcc0', 18)}</button><p class="crask"></p><div class="crsay"></div><div class="crshop"><div id="man"></div><div id="ctl"></div></div><p class="crmsg"></p><div class="crtiles">${hardOf(c) && !o.trial ? '' : '<button class="btn ghost" data-tx></button>'}<button class="btn" data-ok>Présenter</button></div>`, () => done(null));
     const cur = () => phase ? [T] : ord, sw = (k, L) => `<fieldset><legend>${F[k] || 'Taille du chapeau'}</legend><div class="crcho">${L.map(([v, l, cc]) => `<button data-k="${k}" data-v="${v}" class="${String(s[k]) === String(v) ? 'on' : ''}" ${cc ? `style="background:${cc}" aria-label="${l}"` : ''}>${cc ? '' : l}</button>`).join('')}</div></fieldset>`, cols = none => [...(none ? [['', '✕']] : []), ...Object.entries(C).map(([a, b]) => [a, a, b[1]])];
     let fr = false;
     const draw = () => {
       $('.crask').innerHTML = `<span>${phase ? 'Il a changé d\'avis.' : read ? 'Lis le mot du client, puis habille le mannequin.' : 'Écoute le client, puis habille le mannequin.'}${weather ? `<br>${weather === 'pluie' ? '🌧️ Dehors, il pleut.' : '☀️ Dehors, il fait chaud.'}` : ''}</span>`;
       $('.crsay').classList.toggle('two', !seen && cur().length > 3);
       $('.crsay').innerHTML = cur().map((t, i) => `<button data-o="${i}">${bare('speaker', '#221910', 20)}<span>${seen ? `<span class="km">${t.km}</span>${fr ? `<small>${esc(t.fr)}</small>` : ''}` : `Écouter${phase ? '' : ' ' + (i + 1)}`}</span></button>`).join('');
-      $('#man').innerHTML = man(); $('#ctl').innerHTML = sw('a', cols()) + sw('k', [['court', 'Court'], ['long', 'Long'], ['jupe', 'Jupe']]) + sw('m', cols(o.band > 1)) + (phase && T.tw.t ? sw('t', [[1, 'S'], [2, 'M'], [3, 'L']]) : '') + (uniq.includes('s') ? sw('s', cols(true)) : '') + (uniq.includes('v') ? sw('v', [['oui', 'Avec'], ['non', 'Sans']]) : '');
+      $('#man').innerHTML = manSVG(s); if ($('.crcli')) $('.crcli .cm').innerHTML = `<b class="km">${P.km}</b><small>${seen ? `<span class="km">${P.say}</span>${fr ? `<br>${esc(P.sfr)}` : ''}` : esc(P.fr)}</small>`; $('#ctl').innerHTML = sw('a', cols()) + sw('k', [['court', 'Court'], ['long', 'Long'], ['jupe', 'Jupe']]) + sw('m', cols(o.band > 1)) + (phase && T.tw.t ? sw('t', [[1, 'S'], [2, 'M'], [3, 'L']]) : '') + (uniq.includes('s') ? sw('s', cols(true)) : '') + (uniq.includes('v') ? sw('v', [['oui', 'Avec'], ['non', 'Sans']]) : '');
       if ($('[data-tx]')) $('[data-tx]').textContent = seen ? (fr ? 'Cacher la traduction' : 'Traduire') : 'Lire le texte';
       $$('.cro [data-o]').forEach(b => b.onclick = () => say(cur()[b.dataset.o].km)); $$('.cro [data-k]').forEach(b => b.onclick = () => { s[b.dataset.k] = b.dataset.k === 't' ? +b.dataset.v : b.dataset.v; sfx('tap'); draw(); });
     };
@@ -432,39 +512,79 @@ function cout(c, o) {
       if (bad.length) { err++; sfx('ko'); return msg(`Le client fronce les sourcils : ${bad.join(', ')}.`, 'ko'); }
       while (phase < tws.length && tws[phase].tw.t && !s.m) phase++;   // plus de chapeau, plus de taille
       if (phase < tws.length) { T = tws[phase++]; Object.entries(T.tw).forEach(([a, v]) => { if (a !== 't') want[a] = v; }); if (T.tw.t) { s.t = T.tw.t === 'moins' ? 3 : 1; T = { ...T, t0: s.t }; } seen = read; fr = false; sfx('ok'); draw(); msg('Il se regarde dans le miroir… et reprend la parole.', 'ok'); await wait(600); if ($('.crshop') && !read) say(T.km); return; }
-      done({ q: qOf(err), line: pick(['Le client paie double et parle de toi au marché.', 'Il sort en marchant plus droit.', 'Il en commande une autre pour son cousin.']) });
+      done({ q: qOf(err), who: o.trial ? null : P.id, line: pick(['Le client paie double et parle de toi au marché.', 'Il sort en marchant plus droit.', 'Il en commande une autre pour son cousin.']) });
     };
-    draw(); msg(read ? 'Un mot griffonné, cette fois. Pas de voix avant de l\'avoir lu.' : 'Touche une bulle pour la réentendre.'); if (!read) setTimeout(() => $('.crshop') && !phase && say(...ord.map(x => x.km)), 500);
+    $('.crcli').onclick = () => say(P.say); draw(); msg(read ? 'Un mot griffonné, cette fois. Pas de voix avant de l\'avoir lu.' : 'Touche une bulle pour la réentendre.'); if (!read) setTimeout(() => $('.crshop') && !phase && say(P.say, ...ord.map(x => x.km)), 500);
     window.__azkCraft = () => ({ id: 'cout', want, uniq, t: phase && T?.tw.t, s });
   });
 }
 
-/* ---------- Ingénierie : le manuel et le chrono ---------- */
+/* ---------- Ingénierie : douze machines, un manuel, un chrono ---------- */
 const NUM = ['', 'មួយ', 'ពីរ', 'បី', 'បួន', 'ប្រាំ', 'ប្រាំមួយ', 'ប្រាំពីរ', 'ប្រាំបី', 'ប្រាំបួន', 'ដប់', 'ដប់មួយ', 'ដប់ពីរ'];
+const HUE = { 'ក្រហម': ['rouge', '#e04436'], 'ខៀវ': ['bleu', '#3f7bea'], 'លឿង': ['jaune', '#f1cc3b'], 'បៃតង': ['vert', '#4bb35c'] };
+const rnd = n => Math.random() * n | 0, least = (L, n) => shuffle(L).sort((a, b) => n(a) - n(b))[0];
+// Chaque commande : ses lignes de manuel [khmer, français], son dessin et son réglage. ctx : { band, S, ok, miss, over, first }
+const MODS = {
+  w(X) { // fils : couper le bon, selon la lampe, le numéro de série ou une négation
+    const K = HUE, cs = shuffle(Object.keys(K)), [w, x1, x2] = cs, lamp = pick(['ក្រហម', 'បៃតង']), other = lamp === 'ក្រហម' ? 'បៃតង' : 'ក្រហម', L = k => k === 'ក្រហម' ? 'rouge' : 'verte', f = k => `le fil ${K[k][0]}`;
+    const serial = rnd(2) ? 6 + rnd(4) : 1 + rnd(4), big = serial > 5, rule = pick(X.band < 2 ? ['simple', 'lamp'] : X.band < 3 ? ['lamp', 'lamp', 'not'] : ['serial', 'neg', 'lamp', 'both']);
+    const man = shuffle({
+      simple: [[`កាត់ខ្សែ${w}។`, `Coupe ${f(w)}.`], [`កុំប៉ះខ្សែ${x1}។`, `Ne touche pas ${f(x1)}.`]],
+      lamp: [[`បើភ្លើង${lamp} កុំកាត់ខ្សែ${x1} កាត់ខ្សែ${w}។`, `Si la lumière est ${L(lamp)}, ne coupe pas ${f(x1)}, coupe ${f(w)}.`], [`បើភ្លើង${other} កាត់ខ្សែ${x2}។`, `Si la lumière est ${L(other)}, coupe ${f(x2)}.`]],
+      not: [[`កុំកាត់ខ្សែ${x1} ឬខ្សែ${x2}។`, `Ne coupe ni ${f(x1)}, ni ${f(x2)}.`], [`ខ្សែ${cs[3]}ក៏មិនបានដែរ។`, `${f(cs[3])[0].toUpperCase() + f(cs[3]).slice(1)} non plus.`]],
+      serial: [[`បើលេខម៉ាស៊ីនធំជាងប្រាំ កាត់ខ្សែ${big ? w : x1}។`, `Si le numéro de la machine est plus grand que cinq, coupe ${f(big ? w : x1)}.`], [`បើលេខម៉ាស៊ីនតូចជាងប្រាំ កាត់ខ្សែ${big ? x1 : w}។`, `Si le numéro de la machine est plus petit que cinq, coupe ${f(big ? x1 : w)}.`]],
+      neg: [[`បើភ្លើងមិនមែនពណ៌${other}ទេ កាត់ខ្សែ${w}។`, `Si la lumière n'est pas ${L(other)}, coupe ${f(w)}.`], [`បើភ្លើងពណ៌${other} កាត់ខ្សែ${x1}។`, `Si la lumière est ${L(other)}, coupe ${f(x1)}.`]],
+      both: [[`បើភ្លើង${lamp} ហើយលេខម៉ាស៊ីន${big ? 'ធំ' : 'តូច'}ជាងប្រាំ កាត់ខ្សែ${w}។`, `Si la lumière est ${L(lamp)} et que le numéro est plus ${big ? 'grand' : 'petit'} que cinq, coupe ${f(w)}.`], [`បើមិនអញ្ចឹងទេ កាត់ខ្សែ${x2}។`, `Sinon, coupe ${f(x2)}.`]]
+    }[rule]);
+    if (rule === 'not' || rule === 'both') man.sort((a, b) => /^បើមិនអញ្ចឹង|^ខ្សែ/.test(a[0]) - /^បើមិនអញ្ចឹង|^ខ្សែ/.test(b[0]));
+    return { man, cls: 'w', act: 'កាត់ខ្សែ', html: `<span class="sigs"><span class="lamp" style="--w:${K[lamp][1]}"></span><span class="serial">N° ${serial}</span></span>${shuffle(cs).map(k => `<button class="wire" style="--w:${K[k][1]}" data-c="${k}" aria-label="Fil ${K[k][0]}"></button>`).join('')}`, sol: w,
+      on: (el, ok, miss) => $$('.wire', el).forEach(b => b.onclick = () => { if (b.dataset.c === w) { if (ok('Clac. Le bon fil !')) b.classList.add('cut'); } else miss('Mauvais fil !'); }) };
+  },
+  d(X) { // cadran
+    const n = 2 + rnd(8), after = X.band > 2 && n > 2 && rnd(2); let v = 1;
+    return { man: [after ? [`បង្វិលទៅលេខដែលនៅក្រោយលេខ${NUM[n - 1]}។`, `Tourne jusqu'au numéro qui vient après ${n - 1}.`] : [`បង្វិលទៅលេខ${NUM[n]}។`, `Tourne jusqu'au numéro ${n}.`]], act: 'បង្វិលលេខ', sol: n, html: `<span>Numéro</span><span class="dial"><button data-d="-1" aria-label="Moins">−</button><b>1</b><button data-d="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-v>Valider</button>`,
+      on: (el, ok, miss) => { $$('[data-d]', el).forEach(b => b.onclick = () => { v = (v + +b.dataset.d + 10) % 10; $('.dial b', el).textContent = v; sfx('tap'); }); $('[data-v]', el).onclick = () => v === n ? ok('Le cadran se verrouille.') : miss('Mauvais numéro.'); } };
+  },
+  p() { // bouton à presser n fois
+    const n = 2 + rnd(3); let v = 0, pt;
+    return { man: [[`ចុចប៊ូតុង${NUM[n]}ដង។`, `Appuie ${n} fois sur le bouton.`]], act: 'ចុចប៊ូតុង', sol: n, html: '<button class="push" data-push>0</button>',
+      on: (el, ok, miss, dead) => { const b = $('[data-push]', el); b.onclick = () => { if (dead()) return; b.textContent = ++v; sfx('tap'); clearTimeout(pt); pt = setTimeout(() => { if (dead() || !b.isConnected) return; if (v === n) { if (ok('Le bouton s\'enclenche.')) return; } else miss('Mauvais nombre d\'appuis.'); v = 0; b.textContent = 0; }, 1300); }; } };
+  },
+  h() { // horloge
+    const h = 1 + rnd(12), half = rnd(2); let t = 0;
+    return { man: [[`ដាក់នាឡិកាម៉ោង${NUM[h]}${half ? 'កន្លះ' : ''}។`, `Mets l'horloge à ${h} h${half ? ' 30' : ''}.`]], act: 'ដាក់នាឡិកា', cls: 'w2', sol: h * 2 % 24 + half, html: `<span class="dial"><button data-h="-1" aria-label="Moins">−</button><b class="cl">12:00</b><button data-h="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-v>Régler</button>`,
+      on: (el, ok, miss) => { $$('[data-h]', el).forEach(b => b.onclick = () => { t = (t + +b.dataset.h + 24) % 24; $('.cl', el).textContent = `${t >> 1 || 12}:${t % 2 ? '30' : '00'}`; sfx('tap'); }); $('[data-v]', el).onclick = () => t === (h % 12) * 2 + half ? ok('L\'horloge repart.') : miss('Mauvaise heure.'); } };
+  },
+  l() { // poignée
+    const D4 = [['ឡើងលើ', 'vers le haut', '↑'], ['ចុះក្រោម', 'vers le bas', '↓'], ['ទៅឆ្វេង', 'vers la gauche', '←'], ['ទៅស្ដាំ', 'vers la droite', '→']], g = pick(D4);
+    return { man: [[`ទាញដៃចាប់${g[0]}។`, `Tire la poignée ${g[1]}.`]], act: 'ទាញដៃចាប់', sol: g[2], html: `<span>Poignée</span><span class="lev">${D4.map(x => `<button data-l="${x[2]}" aria-label="${x[1]}">${x[2]}</button>`).join('')}</span>`, on: (el, ok, miss) => $$('[data-l]', el).forEach(b => b.onclick = () => b.dataset.l === g[2] ? ok('La poignée cède.') : miss('Mauvais côté.')) };
+  },
+  s(X) { // séquence de couleurs
+    const q = shuffle(Object.keys(HUE)).slice(0, 3), N = q.map(k => HUE[k][0]); let i = 0;
+    return { man: X.band > 2 ? [[`ចុងក្រោយ ចុចពណ៌${q[2]}។ មុនគេ ចុចពណ៌${q[0]}។`, `En dernier, appuie sur le ${N[2]}. En premier, sur le ${N[0]}.`]] : [[`ចុចពណ៌${q[0]}មុន បន្ទាប់មកពណ៌${q[1]} ចុងក្រោយពណ៌${q[2]}។`, `Appuie d'abord sur le ${N[0]}, ensuite sur le ${N[1]}, enfin sur le ${N[2]}.`]], act: 'ចុចពណ៌', sol: q, html: `<span>Touches</span><span class="seq">${shuffle([...q]).map(k => `<button data-s="${k}" style="--w:${HUE[k][1]}" aria-label="${HUE[k][0]}"></button>`).join('')}</span>`,
+      on: (el, ok, miss) => $$('[data-s]', el).forEach(b => b.onclick = () => { if (b.classList.contains('dn')) return; if (b.dataset.s !== q[i]) { i = 0; $$('[data-s]', el).forEach(x => x.classList.remove('dn')); return miss('Pas dans cet ordre.'); } if (i === 2 && !ok('La mélodie est juste.')) return; b.classList.add('dn'); sfx('tap'); i++; }) };
+  },
+  b(X) { // boulons à compter
+    const n = 2 + rnd(5), rng = X.band > 2 && n > 2; let v = 0;
+    return { man: [rng ? [`ដាក់ប៊ូឡុងច្រើនជាង${NUM[n - 1]} ប៉ុន្តែតិចជាង${NUM[n + 1]}។`, `Mets plus de ${n - 1} boulons, mais moins de ${n + 1}.`] : [`ដាក់ប៊ូឡុង${NUM[n]}គ្រាប់។`, `Mets ${n} boulons.`]], act: 'ដាក់ប៊ូឡុង', sol: n, html: `<span>Boulons</span><span class="nuts"><b>0</b></span><span class="dial"><button data-n="-1" aria-label="Enlever">−</button><button data-n="1" aria-label="Ajouter">+</button></span><button class="btn ghost small" data-v>Serrer</button>`,
+      on: (el, ok, miss) => { $$('[data-n]', el).forEach(b => b.onclick = () => { v = Math.max(0, Math.min(9, v + +b.dataset.n)); $('.nuts b', el).textContent = v; sfx('tap'); }); $('[data-v]', el).onclick = () => v === n ? ok('Tout est bien serré.') : miss('Mauvais compte.'); } };
+  }
+};
 function inge(c, o) {
-  const K = { 'ក្រហម': ['rouge', '#e04436'], 'ខៀវ': ['bleu', '#3f7bea'], 'លឿង': ['jaune', '#f1cc3b'], 'បៃតង': ['vert', '#4bb35c'] }, cs = shuffle(Object.keys(K)), [w, x1, x2] = cs, R = n => Math.random() * n | 0, man = [];
-  const num = 2 + R(8), press = 2 + R(3), hour = 1 + R(12), half = R(2), serial = R(2) ? 6 + R(4) : 1 + R(4), lamp = pick(['ក្រហម', 'បៃតង']), other = lamp === 'ក្រហម' ? 'បៃតង' : 'ក្រហម', L = k => k === 'ក្រហម' ? 'rouge' : 'verte', hard = !o.trial && hardOf(c);
-  const rule = o.band < 3 ? 'lamp' : pick(['serial', 'neg']);
-  if (rule === 'lamp') man.push(...shuffle([[`បើភ្លើង${lamp} កុំកាត់ខ្សែ${x1} កាត់ខ្សែ${w}។`, `Si la lumière est ${L(lamp)}, ne coupe pas le fil ${K[x1][0]}, coupe le fil ${K[w][0]}.`], [`បើភ្លើង${other} កាត់ខ្សែ${x2}។`, `Si la lumière est ${L(other)}, coupe le fil ${K[x2][0]}.`]]));
-  else if (rule === 'serial') man.push(...shuffle([[`បើលេខម៉ាស៊ីនធំជាងប្រាំ កាត់ខ្សែ${serial > 5 ? w : x1}។`, `Si le numéro de la machine est plus grand que cinq, coupe le fil ${K[serial > 5 ? w : x1][0]}.`], [`បើលេខម៉ាស៊ីនតូចជាងប្រាំ កាត់ខ្សែ${serial > 5 ? x1 : w}។`, `Si le numéro de la machine est plus petit que cinq, coupe le fil ${K[serial > 5 ? x1 : w][0]}.`]]));
-  else man.push(...shuffle([[`បើភ្លើងមិនមែនពណ៌${other}ទេ កាត់ខ្សែ${w}។`, `Si la lumière n'est pas ${L(other)}, coupe le fil ${K[w][0]}.`], [`បើភ្លើងពណ៌${other} កាត់ខ្សែ${x1}។`, `Si la lumière est ${L(other)}, coupe le fil ${K[x1][0]}.`]]));
-  man.push([`បង្វិលទៅលេខ${NUM[num]}។`, `Tourne jusqu'au numéro ${num}.`], [`ចុចប៊ូតុង${NUM[press]}ដង។`, `Appuie ${press} fois sur le bouton.`]);
-  if (o.band > 1) man.push([`ដាក់នាឡិកាម៉ោង${NUM[hour]}${half ? 'កន្លះ' : ''}។`, `Mets l'horloge à ${hour} h${half ? ' 30' : ''}.`]);
-  const first = o.band > 2 ? pick(['p', 'd']) : null; if (first) man.unshift([first === 'p' ? 'មុនកាត់ខ្សែ ត្រូវចុចប៊ូតុងសិន។' : 'មុនកាត់ខ្សែ ត្រូវបង្វិលលេខសិន។', first === 'p' ? 'Avant de couper le fil, il faut d\'abord appuyer sur le bouton.' : 'Avant de couper le fil, il faut d\'abord régler le numéro.']);
-  const total = o.trial ? 75 : [0, 70, 80, 90, 85][o.band] - (o.long ? 15 : 0); let t = total, err = 0, tr = false, dial = 1, clk = [12, 0], n = 0, S = {}, over = false, pt; const goals = ['w', 'p', 'd', ...(o.band > 1 ? ['h'] : [])];
+  const st = stOf(c, o), hard = !o.trial && hardOf(c), band = Math.min(o.cap || 2, o.band + (st >= 2 ? 1 : 0)), M = o.trial ? CR().mach.find(x => x.id === 'frigo') : least(CR().mach, x => c.craft.cl?.[x.id] || 0);
+  const more = o.trial ? 0 : (band > 2) + (o.long ? 1 : 0) + (st >= 1 ? 1 : 0), ks = [...M.mods, ...shuffle(Object.keys(MODS).filter(k => !M.mods.includes(k))).slice(0, Math.max(0, Math.min(o.long ? 5 : 4, 3 + more) - M.mods.length))], ctx = { band }, P = ks.map(k => ({ k, ...MODS[k](ctx) }));
+  const lead = band > 2 ? pick(P.filter(p => p.k !== 'w')) : null, man = shuffle(P).flatMap(p => p.man); if (lead) man.unshift([`មុនកាត់ខ្សែ ត្រូវ${lead.act}សិន។`, `Avant de couper le fil, il faut d'abord ${{ d: 'régler le numéro', p: 'appuyer sur le bouton', h: 'régler l\'horloge', l: 'tirer la poignée', s: 'appuyer sur les couleurs', b: 'mettre les boulons' }[lead.k]}.`]);
+  const total = (o.trial ? 80 : 45 + P.length * 12 - band * 3) + (c.craft?.brow ? 10 : 0), S = {}; let t = total, err = 0, tr = false, over = false;
   return new Promise(done => {
-    frame(X('inge'), o.title || 'La machine', `<div class="crtime"><i></i></div><div class="bomb"><div class="w">${shuffle(cs).map(k => `<button class="wire" style="--w:${K[k][1]}" data-c="${k}" aria-label="Fil ${K[k][0]}"></button>`).join('')}</div><div><span class="row" style="gap:14px"><span class="lamp" style="--w:${K[lamp][1]}"></span>${o.band > 2 ? `<span class="serial">N° ${serial}</span>` : ''}</span><button class="push" data-push>0</button></div><div id="dl"><span>Numéro</span><span class="dial"><button data-d="-1" aria-label="Moins">−</button><b>1</b><button data-d="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-lock>Valider</button></div>${o.band > 1 ? '<div id="ck" class="w2"><span class="dial"><button data-h="-1" aria-label="Moins">−</button><b class="cl">12:00</b><button data-h="1" aria-label="Plus">+</button></span><button class="btn ghost small" data-hour>Régler l\'horloge</button></div>' : ''}</div><div class="manual"></div><p class="crmsg"><span>Lis le manuel, regarde la machine, et agis.</span></p>${hard ? '' : '<div class="crtiles"><button class="btn ghost" data-tr>Traduire le manuel</button></div>'}`, () => { clearInterval(id); done(null); });
+    frame(X('inge'), o.title || 'La machine', `<div class="crmac">${bare(M.ic, '#ffc46a', 30)}<span class="cm"><b class="km">${M.km}</b><small>${esc(M.fr[0].toUpperCase() + M.fr.slice(1))} fait des siennes.</small></span></div><div class="crtime"><i></i></div><div class="bomb">${P.map(p => `<div class="${p.cls || ''}" data-m="${p.k}">${p.html}</div>`).join('')}</div><div class="manual"></div><p class="crmsg"><span>Lis le manuel, regarde la machine, et agis.</span></p>${hard ? '' : '<div class="crtiles"><button class="btn ghost" data-tr>Traduire le manuel</button></div>'}`, () => { clearInterval(id); done(null); });
     const draw = () => $('.manual').innerHTML = man.map(([a, b]) => `<p class="km">${a}${tr ? `<small>${b}</small>` : trl(c, a)}</p>`).join(''); draw();
-    const id = setInterval(() => { if (document.hidden) return; t -= .1; const b = $('.crtime i'); if (!b) return clearInterval(id); b.style.transform = `scaleX(${Math.max(0, t / total)})`; if (t <= 0 && !over) { over = true; clearInterval(id); sfx('bash'); done({ boom: true, q: 0, line: 'Plus de sourcils, mais trois vis roussies dans ta poche. Elles serviront.' }); } }, 100); stop = () => clearInterval(id);
-    const miss = m => { err++; t -= 12; sfx('ko'); shake('.bomb'); msg(m + ' Le chrono saute de 12 secondes.', 'ko'); };
-    const ok = (k, el, m) => { S[k] = 1; el.classList.add('done'); sfx('ok'); msg(m, 'ok'); if (goals.every(g => S[g]) && !over) { over = true; clearInterval(id); setTimeout(() => $('.bomb') && done({ q: qOf(err), line: 'La machine ronronne. Tes mains aussi, un peu.' }), 900); } };
-    $$('.wire').forEach(b => b.onclick = () => { if (S.w || over) return; if (first && !S[first]) return miss('Pas encore ! Relis la première ligne.'); if (b.dataset.c === w) { b.classList.add('cut'); ok('w', $('.bomb .w'), 'Clac. Le bon fil !'); } else miss('Mauvais fil !'); });
-    $('[data-push]').onclick = e => { if (S.p || over) return; const b = e.currentTarget; b.textContent = ++n; sfx('tap'); clearTimeout(pt); pt = setTimeout(() => { if (over || !b.isConnected) return; if (n === press) ok('p', b, 'Le bouton s\'enclenche.'); else { n = 0; b.textContent = 0; miss('Mauvais nombre d\'appuis.'); } }, 1300); };
-    $$('[data-d]').forEach(b => b.onclick = () => { if (S.d) return; dial = (dial + +b.dataset.d + 10) % 10; $('#dl .dial b').textContent = dial; sfx('tap'); });
-    $('[data-lock]').onclick = () => { if (S.d || over) return; dial === num ? ok('d', $('#dl'), 'Le cadran se verrouille.') : miss('Mauvais numéro.'); };
-    $$('[data-h]').forEach(b => b.onclick = () => { if (S.h) return; let m2 = (clk[0] % 12) * 2 + clk[1] + +b.dataset.h; m2 = (m2 + 24) % 24; clk = [Math.floor(m2 / 2) || 12, m2 % 2]; $('.cl').textContent = `${clk[0]}:${clk[1] ? '30' : '00'}`; sfx('tap'); });
-    if ($('[data-hour]')) $('[data-hour]').onclick = () => { if (S.h || over) return; clk[0] === hour && clk[1] === half ? ok('h', $('#ck'), 'L\'horloge repart.') : miss('Mauvaise heure.'); };
+    const id = setInterval(() => { if (document.hidden) return; t -= .1; const b = $('.crtime i'); if (!b) return clearInterval(id); b.style.transform = `scaleX(${Math.max(0, t / total)})`; if (t <= 0 && !over) { over = true; clearInterval(id); sfx('bash'); done({ boom: true, q: 0, who: M.id, line: 'Plus de sourcils, mais trois vis roussies dans ta poche. Elles serviront.' }); } }, 100); stop = () => clearInterval(id);
+    P.forEach(p => {
+      const el = $(`[data-m="${p.k}"]`), dead = () => S[p.k] || over, miss = m => { if (dead()) return; err++; t -= 12; sfx('ko'); shake('.bomb'); msg(m + ' Le chrono saute de 12 secondes.', 'ko'); };
+      const ok = m => { if (dead()) return false; if (p.k === 'w' && lead && !S[lead.k]) { miss('Pas encore ! Relis la première ligne.'); return false; } S[p.k] = 1; el.classList.add('done'); $$('button', el).forEach(b => b.tabIndex = -1); sfx('ok'); msg(m, 'ok'); if (P.every(x => S[x.k])) { over = true; clearInterval(id); setTimeout(() => $('.bomb') && done({ q: qOf(err), who: o.trial ? null : M.id, line: `<b class="km">${M.km}</b> ronronne. Tes mains aussi, un peu.` }), 900); } return true; };
+      p.on(el, ok, miss, dead); el.addEventListener('click', e => { if (dead()) e.stopImmediatePropagation(); }, true);
+    });
     if ($('[data-tr]')) $('[data-tr]').onclick = () => { if (!tr) err += .7; tr = !tr; draw(); };
-    window.__azkCraft = () => ({ id: 'inge', w, num, press, hour, half, first });
+    window.__azkCraft = () => ({ id: 'inge', P: P.map(p => ({ k: p.k, sol: p.sol, done: !!S[p.k] })), lead: lead?.k });
   });
 }
