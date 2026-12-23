@@ -986,11 +986,11 @@ const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([
 
 /* ---- Bastion : bâtiments cosmétiques, trophées, révision ---- */
 const TIER = ['#6b6157', '#b07a3c', '#c9d1d9', '#ffd24a']; // ruine, bronze, argent, or
-const costHTML = (c, cost) => Object.entries(cost).map(([k, v]) => {
-  if (k === 'copper') return `<span class="${c.copper >= v ? '' : 'miss'}">${money(v)}</span>`;
-  const M = D.bastion.materials[k];
-  return `<span class="${(c.mats[k] || 0) >= v ? '' : 'miss'}">${icon(M.icon, { frame: false, size: 16, color: M.color })} ${v}</span>`;
-}).join(' · ');
+// Ce qu'il faut, ce qu'on a, ce qui manque : une ligne par ressource
+const needHTML = (c, cost) => `<div class="need">${Object.entries(cost).map(([k, v]) => {
+  const M = D.bastion.materials[k], cu = k === 'copper', h = cu ? c.copper : c.mats[k] || 0, ok = h >= v, f = x => cu ? money(x).replace(/ <span class="(silver|copper)-c">0 p[ac]<\/span>/g, '') : x;
+  return `<div class="${ok ? 'ok' : 'ko'}">${cu ? icon('coins', { frame: false, size: 20, color: '#ffd24a' }) : icon(M.icon, { frame: false, size: 20, color: M.color })}<span>${cu ? 'Pièces' : esc(M.name)}${ok ? '' : `<small>Il te manque ${f(v - h)}${cu ? '' : ` · ${esc(M.how.split(' (')[0])}, champs de bataille`}</small>`}</span><span class="nh"><b>${f(h)}</b> / ${f(v)}</span></div>`;
+}).join('')}</div>`;
 
 /* ---- Onglet Bastion : champs de bataille et bâtiments ---- */
 function bastionTab(c) {
@@ -1053,7 +1053,7 @@ function buildingView(id) {
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), max = b.levels.length, next = b.levels[L], req = bldReq(c, b);
   let h = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bastion</button>
     ${headCard(icon(fac(c, b.icon), { size: 56, color: TIER[Math.min(L, 3)] }), esc(fac(c, b.name)), L ? lvlPips(L, max) + ` niveau ${L}` : b.closed ? 'Indisponible' : 'En ruine', { help: 'data-binfo' })}`;
-  if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div><div class="row wrap" style="justify-content:space-between;gap:10px;margin-top:10px"><span class="cost">${costHTML(c, next.cost)}</span><button class="btn small" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
+  if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
   if (L) h += featureHTML(c, b); else h += `<div class="panel"><p>${esc(b.desc)}</p></div>`;
   app.innerHTML = h + '</div>' + tabsHTML();
   $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });

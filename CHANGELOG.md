@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.95.1 — Ce qu'il te manque pour construire
+*23 décembre 2026*
+
+- Page d'un bâtiment : pour chaque ressource, ce que tu as, ce qu'il faut, ce qui manque et où le trouver.
+
 ## 0.95.0 — L'Enchanteur en profondeur
 *23 décembre 2026*
 
