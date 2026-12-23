@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, speak, sayWord, speakSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
@@ -62,6 +62,7 @@ export function renderItem(el, it, ctx) {
   const api = { elim: () => false, kind: it.t };
   const head = `<div class="kind">${esc(KINDS[it.t] || '')}</div>`;
   const R = renderers[it.t] || renderers.c;
+  stopSeq();   // la conversation de la question précédente ne déborde pas sur celle-ci
   R(el, it, ctx, api, head);
   return api;
 }

@@ -1,6 +1,6 @@
 // Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
 // Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, translit, keepScroll, segHTML, headCard } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, keepScroll, segHTML, headCard } from './core.js';
 import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx } from './game.js';
 import { icon } from './icons.js';
 import { judgeLetter, loadFont } from './write.js';
@@ -301,7 +301,7 @@ function alch(c, o) {
       const near = shuffle(W.filter(x => x !== w && x.fr !== w.fr && (x.a[0] === w.a[0] || x.b[0] === w.b[0]))), far = shuffle(W.filter(x => x !== w && x.band <= top)), opts = shuffle([w, ...[...new Set([...near.slice(0, 2), ...far])].filter(x => x.fr !== w.fr).slice(0, 3)]);
       ask('Goûte ce mélange. Que veut-il dire ?'); inn(`${w.km}${hard ? '' : `<small>${esc(w.a[1])} + ${esc(w.b[1])}</small>`}`); liq('#5a86c9'); msg('Les deux mots donnent un indice.'); say(w.km);
       $('[data-al]').innerHTML = opts.map(x => `<button class="crtile crread" data-to="${esc(x.fr)}">${esc(x.fr)}</button>`).join('');
-      $$('[data-to]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.to !== w.fr) { b.disabled = true; err++; sfx('ko'); shake('.alc'); return msg('Ce n\'est pas ce goût-là.', 'ko'); } busy = true; b.classList.add('on'); learn(w); liq('#e0b34a'); sfx('ok'); say(w.km); msg(`<span class="km">${w.km}</span> : ${esc(w.fr)}.`, 'ok'); await wait(1500); next(); });
+      $$('[data-to]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.to !== w.fr) { b.disabled = true; err++; sfx('ko'); shake('.alc'); return msg('Ce n\'est pas ce goût-là.', 'ko'); } busy = true; b.classList.add('on'); learn(w); liq('#e0b34a'); sfx('ok'); say(w.km); msg(`<span class="km">${w.km}</span> : ${esc(w.fr)}.`, 'ok'); await voiceEnd(1500); next(); });
     }
     function fam({ f }) {
       const o2 = f.side === 'a' ? 'b' : 'a', G = f.good.slice(0, 3 + (st >= 2 && f.good.length > 3 ? 1 : 0)), bad = shuffle(f.bad).slice(0, 3), left = new Set(G);
@@ -310,7 +310,7 @@ function alch(c, o) {
       const add = async el => {
         if (busy || el.disabled) return; const x = G.find(y => y[o2][0] === el.dataset.w); el.disabled = true;
         if (!x) { err++; sfx('ko'); shake('.alc'); return msg('Ces deux-là ne se marient pas.', 'ko'); }
-        el.classList.add('on'); left.delete(x); learn(x); sfx('spell'); say(x.km); inn(x.km); msg(`<span class="km">${x.km}</span> : ${esc(x.fr)}.`, 'ok'); if (left.size) return; busy = true; liq('#e0b34a'); await wait(1600); next();
+        el.classList.add('on'); left.delete(x); learn(x); sfx('spell'); say(x.km); inn(x.km); msg(`<span class="km">${x.km}</span> : ${esc(x.fr)}.`, 'ok'); if (left.size) return; busy = true; liq('#e0b34a'); await voiceEnd(1600); next();
       };
       $$('.cro .crtile').forEach(t => drag(t, '.alc', add, add));
     }
@@ -444,7 +444,7 @@ function ench(c, o) {
       put.push([w, i]); sfx('spell'); draw(); if (put.length < t.add.length) return msg('La phrase tremble : il manque encore une rune.', 'ok'); win(put.some((p, j) => !t.add.some(a => a[0] === p[0] && a[1] === p[1])));
     };
     const win = async alt => {
-      const t = S[k].x; busy = true; if (clean && !o.trial) grav.push(...codex(c, t)); $('.phr').textContent = t.km; sfx('ok'); say(t.km); msg(alt ? `Juste ! On dit plus souvent : <span class="km">${t.km}</span>` : t.to, 'ok'); await wait(2300); if (!$('.encring')) return;
+      const t = S[k].x; busy = true; if (clean && !o.trial) grav.push(...codex(c, t)); $('.phr').textContent = t.km; sfx('ok'); say(t.km); msg(alt ? `Juste ! On dit plus souvent : <span class="km">${t.km}</span>` : t.to, 'ok'); await voiceEnd(2300); if (!$('.encring')) return;
       if (++k === S.length) return done({ q: qOf(err), line: grav.length ? `Au codex : <b class="km">${grav.join(' · ')}</b> ${grav.length > 1 ? 'sont gravées' : 'est gravée'}.` : '' }); deal();
     };
     deal(); window.__azkCraft = () => S[k] && ({ id: 'ench', t: S[k].t, to: S[k].x.to, add: S[k].x.add, old: old.length });
@@ -475,7 +475,7 @@ function whose(c, o, top, read) {
   return new Promise(done => {
     frame(X('cout'), 'À qui est cette tenue ?', `<p class="crask"><span>Trois clients la réclament. Un seul l'a vraiment commandée.</span></p><div class="crwho">${manSVG(s)}<div>${L.map((y, i) => `<div class="crclaim"><button class="sp" data-o="${i}" aria-label="Écouter">${bare(who[i].ic, who[i].col, 30)}${bare('speaker', '#e8dcc0', 18)}</button><button class="ch" data-c="${i}">${read ? `<span class="km">${y.km}</span>` : `<span>C'est ${esc(who[i].fr)}</span>`}</button></div>`).join('')}</div></div><p class="crmsg"><span>${read ? 'Lis ce que chacun a écrit, puis choisis.' : 'Écoute chacun, puis touche son nom.'}</span></p>${read ? '' : '<div class="crtiles"><button class="btn ghost" data-tx>Lire les textes</button></div>'}`, () => done(null));
     $$('[data-o]').forEach(b => b.onclick = () => say(L[b.dataset.o].km)); if ($('[data-tx]')) $('[data-tx]').onclick = e => { err += .4; e.currentTarget.remove(); $$('[data-c]').forEach((b, i) => { b.innerHTML = `<span class="km">${L[i].km}</span>`; }); };
-    $$('[data-c]').forEach(b => b.onclick = async () => { if (busy) return; const y = L[b.dataset.c]; if (y !== x) { err++; b.disabled = true; sfx('ko'); shake('.crwho'); return msg(`Cette tenue ne lui va pas : « ${esc(y.fr)} »`, 'ko'); } busy = true; b.classList.add('on'); sfx('ok'); say(y.km); msg(esc(y.fr), 'ok'); await wait(1800); if ($('.crwho')) done(err); });
+    $$('[data-c]').forEach(b => b.onclick = async () => { if (busy) return; const y = L[b.dataset.c]; if (y !== x) { err++; b.disabled = true; sfx('ko'); shake('.crwho'); return msg(`Cette tenue ne lui va pas : « ${esc(y.fr)} »`, 'ko'); } busy = true; b.classList.add('on'); sfx('ok'); say(y.km); msg(esc(y.fr), 'ok'); await voiceEnd(1800); if ($('.crwho')) done(err); });
     if (!read) setTimeout(() => $('.crwho') && say(...L.map(y => y.km)), 500); window.__azkCraft = () => ({ id: 'cout', who: L.indexOf(x) });
   });
 }

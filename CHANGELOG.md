@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.4 — Les conversations ne se coupent plus
+*23 décembre 2026*
+
+- Corrigé : dans les compréhensions orales, chaque réplique était coupée au bout de 2,6 secondes. La suivante attend maintenant la vraie fin de la voix, à vitesse normale comme en lecture lente, dans les leçons, les combats et les examens.
+- Même correction dans la cuisine, les ateliers et les scènes du Rival.
+- Une conversation en cours s'arrête quand tu passes à la question suivante.
+
 ## 0.98.3 — Hardcore assisté, version simple
 *23 décembre 2026*
 

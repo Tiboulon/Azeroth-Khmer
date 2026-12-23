@@ -182,22 +182,42 @@ function newPlayer() {
   ['ended', 'pause', 'error'].forEach(e => player.addEventListener(e, () => voiceState(false)));
   player.addEventListener('error', voiceError);
 }
+// Attend la vraie fin de la voix en cours, quelle que soit sa durée (jamais de minuteur : une phrase de 7 secondes doit aller au bout).
+// Garde-fou : si le son n'avance plus du tout pendant 10 secondes (réseau perdu, fichier abimé), on passe à la suite.
+function afterVoice(cb) {
+  const p = player, tok = seqTok, sys = () => 'speechSynthesis' in window && speechSynthesis.speaking; let done = false, last = -1, still = 0;
+  const end = () => { if (done) return; done = true; clearInterval(t); ['ended', 'error'].forEach(e => p?.removeEventListener(e, end)); cb(); };
+  ['ended', 'error'].forEach(e => p?.addEventListener(e, end));
+  const t = setInterval(() => {
+    if (tok !== seqTok) return end();   // une autre voix a pris la place
+    if (sys()) { still = 0; return; }
+    if (!p || p.ended) return end();
+    if (p.currentTime !== last) { last = p.currentTime; still = 0; return; }
+    still += 250; if (still === 1500 && p.paused) p.play().catch(() => {});   // lecture suspendue par le téléphone : on relance
+    if (still >= 10000) end();
+  }, 250);
+}
+// Pour enchaîner après une phrase dite par speak() ; min : délai minimum, en millisecondes
+let spoke = false;
+export const voiceEnd = (min = 0) => Promise.all([spoke ? new Promise(ok => afterVoice(ok)) : 0, new Promise(ok => setTimeout(ok, min))]);
+let seqEnd = null;
+const cutSeq = () => { seqTok++; const f = seqEnd; seqEnd = null; f?.(); };
+// Coupe une conversation en cours (question suivante, sortie de la leçon) ; une phrase seule va au bout
+export function stopSeq() { if (!seqEnd) return; cutSeq(); player?.pause(); }
 export function speakSeq(list, onStep, { slow = false } = {}) {
-  const tok = ++seqTok; let i = 0;
+  cutSeq(); const tok = seqTok; let i = 0; seqEnd = () => onStep?.(-1);
   const next = () => {
-    if (tok !== seqTok) { onStep?.(-1); return; }
-    if (i >= list.length) { onStep?.(-1); return; }
+    if (tok !== seqTok) return;
+    if (i >= list.length) { seqEnd = null; onStep?.(-1); return; }
     const k = i++; onStep?.(k);
     const e = list[k], ok = Array.isArray(e) ? say1(e[0], { voice: e[1] || 'f', slow }) : say1(e, { slow });   // [texte, voix] pour une conversation
-    let fired = false;
-    const go = () => { if (fired) return; fired = true; player?.removeEventListener('ended', go); setTimeout(next, 380); };
-    if (ok && player && !player.paused) player.addEventListener('ended', go);
-    setTimeout(go, ok ? 2600 : 500);
+    window.__azkSeq?.(k, list.length);   // tests automatiques
+    if (ok) afterVoice(() => { if (tok === seqTok) setTimeout(next, 380); }); else setTimeout(next, 500);
   };
   next();
-  return () => { if (tok === seqTok) { seqTok++; onStep?.(-1); } };
+  return () => { if (tok === seqTok && seqEnd) cutSeq(); };
 }
-export function speak(text, opts) { seqTok++; window.__azkSay?.(text); return say1(text, opts); }   // __azkSay : tests automatiques
+export function speak(text, opts) { cutSeq(); window.__azkSay?.(text); return spoke = say1(text, opts); }   // __azkSay : tests automatiques
 // Mots isolés dont la lecture diffère de l'écriture (lexique, paires) : ស « blanc » se dit សរ.
 // La lettre ស seule (zone d'écriture, alphabet) garde son propre son.
 export const WORD_SAY = { 'ស': 'សរ' };

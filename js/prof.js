@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
 import { wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 
@@ -799,7 +799,7 @@ function mortarGame(c, d) {
       if (G.over || j >= cl.length || b.disabled) return;
       if (b.dataset.mt === cl[j]) {
         const s = $$('.mslots span')[j]; s.textContent = cl[j]; s.className = 'km on'; b.disabled = true; j++; miss = 0; $$('.mt.tip').forEach(x => x.classList.remove('tip')); sfx('tap'); flash($('.bowl'), 'pound', 260);
-        if (j === cl.length) { sfx('ok'); say(w.km); $('.mslots').classList.add('ok'); const m = $$('[data-md]')[i]; m.innerHTML = bare(w.icon, w.color, 24); flash(m, 'gjump'); flash($('.bowl'), 'gjump'); i++; G.later(() => { $('.mslots').classList.remove('ok'); next(); }, 1200); }
+        if (j === cl.length) { sfx('ok'); say(w.km); $('.mslots').classList.add('ok'); const m = $$('[data-md]')[i]; m.innerHTML = bare(w.icon, w.color, 24); flash(m, 'gjump'); flash($('.bowl'), 'gjump'); i++; voiceEnd(900).then(() => G.later(() => { $('.mslots')?.classList.remove('ok'); next(); }, 300)); }
       } else { flash(b, 'gko'); if (G.miss(`${w.fr} = ${w.km}`)) return; if (++miss >= 2) $$('[data-mt]').find(x => !x.disabled && x.dataset.mt === cl[j])?.classList.add('tip'); }
     });
   };
@@ -823,7 +823,7 @@ function wokGame(c, d) {
       if (G.over || b.disabled || j >= s.w.length) return;
       if (b.dataset.wt === s.w[j]) {
         const e = $$('.wline span')[j]; e.textContent = s.w[j]; e.className = 'on'; b.disabled = true; j++; miss = 0; $$('.mt.tip').forEach(x => x.classList.remove('tip')); sfx('tap'); flash($('.gfood'), 'gtoss', 420);
-        if (j === s.w.length) { sfx('ok'); const km = s.w.join(''); say(km); $('.wline').classList.add('ok'); $('.gfood').style.setProperty('--done', (i + 1) / steps.length); i++; G.later(() => { $('.wline').classList.remove('ok'); next(); }, 2400); }
+        if (j === s.w.length) { sfx('ok'); const km = s.w.join(''); say(km); $('.wline').classList.add('ok'); $('.gfood').style.setProperty('--done', (i + 1) / steps.length); i++; voiceEnd(2100).then(() => G.later(() => { $('.wline')?.classList.remove('ok'); next(); }, 300)); }
       } else { flash(b, 'gko'); if (G.miss(`${s.fr} ${s.w.join('')}`)) return; if (++miss >= 2) $$('[data-wt]').find(x => !x.disabled && x.dataset.wt === s.w[j])?.classList.add('tip'); }
     });
   };

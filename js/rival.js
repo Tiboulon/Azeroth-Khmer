@@ -2,7 +2,7 @@
 // Textes : data/ng/story.json. Le français est dessous, sauf en Hardcore : khmer seul.
 import { D, saveLocal } from './game.js';
 import { scenes, sceneList } from './ng.js';
-import { $, $$, esc, speak, hasAudio, shuffle, sfx } from './core.js';
+import { $, $$, esc, speak, voiceEnd, hasAudio, shuffle, sfx } from './core.js';
 import { kmHTML } from './ex.js';
 import { icon } from './icons.js';
 import { portrait } from './portraits.js';
@@ -72,14 +72,14 @@ export function playScene(c, id) {
   // un choix du héros : il change la réplique suivante, et le journal s'en souvient
   function choice(b) {
     $e('.rvbox').innerHTML = `<span class="rvwho">${hFace(c, 40)}<b>${esc(c.name)}</b></span><div class="rvopts">${b.opts.map(optHTML).join('')}</div>`;
-    $$('[data-o]', el).forEach(x => x.onclick = () => { const o = b.opts[+x.dataset.o]; if (first) (c.ng.story.pick ||= {})[b.pick] = +x.dataset.o; busy = true; x.classList.add('sel'); const v = speak(o.km, { voice: c.sex }); setTimeout(() => { busy = false; Q.unshift(o.re); next(); }, v ? 1500 : 350); });
+    $$('[data-o]', el).forEach(x => x.onclick = () => { const o = b.opts[+x.dataset.o]; if (first) (c.ng.story.pick ||= {})[b.pick] = +x.dataset.o; busy = true; x.classList.add('sel'); const v = speak(o.km, { voice: c.sex }); const go = () => setTimeout(() => { busy = false; Q.unshift(o.re); next(); }, 350); voiceEnd(v ? 800 : 0).then(go); });
   }
   // une question : bonne ou mauvaise réponse, l'histoire continue
   function quiz(b, opts, good, after) {
     line(b, `<div class="rvopts">${opts.map(optHTML).join('')}</div>`);
     wireOpts = () => $$('[data-o]', el).forEach(x => x.onclick = () => {
       if (busy) return; const o = opts[+x.dataset.o], ok = o === good; busy = true; x.classList.add(ok ? 'good' : 'bad'); if (!ok) $$('[data-o]', el)[opts.indexOf(good)].classList.add('good'); sfx(ok ? 'ok' : 'ko');
-      setTimeout(() => { speak(good.km, { voice: c.sex }); }, 250); setTimeout(() => { busy = false; after(ok); }, ok ? 1500 : 2300);
+      setTimeout(async () => { speak(good.km, { voice: c.sex }); await voiceEnd(ok ? 900 : 1800); setTimeout(() => { busy = false; after(ok); }, 350); }, 250);
     }); wireOpts();
   }
   const ask = (b, good, ok, ko) => { quiz({ ...b, w: 'H' }, shuffle(b.opts), good, y => { Q.unshift(y ? ok : ko); next(); }); say({ ...b, w: 'H' }); };
