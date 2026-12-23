@@ -171,7 +171,7 @@ def collect():
 
     for dp, _, fs in os.walk(DATA):
         for f in fs:
-            if f.endswith(".json") and f not in ("translit.json", "kmui.json", "changelog.json"):  # ni lexique de translittération, ni libellés d'interface
+            if f.endswith(".json") and f not in ("translit.json", "kmui.json", "changelog.json", "relecture.json"):  # ni lexique de translittération, ni libellés d'interface
                 with open(os.path.join(dp, f), encoding="utf-8") as fh:
                     walk(json.load(fh))
     return texts
