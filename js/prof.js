@@ -395,10 +395,9 @@ function pondRound(c, fish, target, trio, evening, again) {
 }
 async function murloc(c, target) {
   sfx('ko'); const f = profOf(c).fishing, lost = f.streak || 0; f.streak = 0; saveLocal();
-  await modal(`<div class="center">${ico('f_murloc', '#7fc48a', 64)}</div><h2>Mrglglgl !</h2><p>Un murloc chapardeur file avec ton appât${lost >= 2 ? `, et ta série de ${lost} s'arrête` : ''}. Le bon poisson disait : <b>${esc(target.fr)}</b>.</p><p class="small muted">Réécoute-le : <button class="btn ghost small" data-say>🔊</button> <span class="km">${esc(target.km)}</span></p>`, [{ t: 'Zut !' }]);
+  await modal(`<div class="center">${ico('f_murloc', '#7fc48a', 64)}</div><h2>Mrglglgl !</h2><p>Un murloc chapardeur file avec ton appât${lost >= 2 ? `, et ta série de ${lost} s'arrête` : ''}. Le bon poisson disait : <b>${esc(target.fr)}</b>.</p><p class="small muted">Réécoute-le : <button class="btn ghost small" data-kmsay="${esc(target.km)}">🔊</button> <span class="km">${esc(target.km)}</span></p>`, [{ t: 'Zut !' }]);
   pondBack(c);
 }
-document.addEventListener('click', e => { const b = e.target.closest?.('[data-say]'); if (b && b.nextElementSibling) speak(b.nextElementSibling.textContent); });
 // Moulinet : garder la ligne dans la zone verte (appui = on enroule, relâché = la ligne file)
 // Empêche toute sélection de texte / loupe iOS pendant un mini-jeu à appuis répétés
 function noSelect(on) {

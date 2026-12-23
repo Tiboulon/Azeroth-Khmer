@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.5 — Le bouton Réécouter redit la bonne phrase
+*23 décembre 2026*
+
+- Corrigé : dans les modes Hardcore, réécouter un audio faisait dire « អានយឺត » (le nom du bouton « Plus lentement ») à la place de la phrase.
+- Dans les fiches de grammaire, un exemple n'est plus lancé deux fois d'affilée.
+
 ## 0.98.4 — Les conversations ne se coupent plus
 *23 décembre 2026*
 
