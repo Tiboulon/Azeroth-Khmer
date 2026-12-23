@@ -62,7 +62,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True))
     walk(json.load(open(f, encoding='utf-8')), name)
 # clés des mots de la Stèle (js/mem.js, memKey) : 4 signes, sans doublon
 seen = {}
-for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/a*.json'))):
     for w in json.load(open(f, encoding='utf-8'))['lexicon']:
         n, h = re.sub(r'[\s\u200b]', '', w[0]), 2166136261
         for ch in n:

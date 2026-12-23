@@ -1,6 +1,6 @@
 // La Stèle : la mémoire à long terme. Chaque mot appris revient juste avant d'être oublié (1 jour, 3 jours,
 // 1 semaine, 3 semaines, 2 mois), puis il est gravé. État : c.mem = { clé du mot: étape + jour du rappel (base 36) }.
-import { D, me, saveLocal, featOpen, unitDone, nearest, raceGift } from './game.js';
+import { D, twins, me, saveLocal, featOpen, unitDone, nearest, raceGift } from './game.js';
 import { $, $$, esc, shuffle, sayWord, sfx, translit, headCard, hasAudio, keepScroll } from './core.js';
 import { icon } from './icons.js';
 import { zoneArt } from './bgart.js';
@@ -19,8 +19,8 @@ export const memKey = km => { let h = 2166136261; for (const ch of norm(km)) { h
 /* ---------- Les mots du jeu, avec la quête qui les fait apprendre ---------- */
 let WORDS = null, BY = null;
 function words() {
-  if (WORDS) return WORDS; WORDS = []; BY = new Map();
-  D.units.forEach(u => {
+  if (WORDS) return WORDS; WORDS = []; BY = new Map(); const all = [...D.base.units, ...D.ng.units];   // la Stèle réunit les deux parties
+  all.forEach(u => {
     const txt = u.quests.map(q => [q.id, norm(JSON.stringify([...(q.items || []), q.co, q.ce].map(x => x && { ...x, km: 0 })))]);
     u.lexicon.forEach(([km, fr]) => {
       if (!/^[ក-៿\s\u200b]+$/.test(km) || [...km].length < 2) return; const k = memKey(km); if (BY.has(k)) return;
@@ -29,21 +29,31 @@ function words() {
     });
   });
   // phrases à trou où le mot est la réponse : le rappel se fait en contexte quand c'est possible
-  D.units.forEach(u => u.quests.forEach(q => [...(q.items || []), ...(q.exam || [])].forEach(it => { if (it.t === 'g') BY.get(memKey(it.a))?.cloze.push(it); })));
+  all.forEach(u => u.quests.forEach(q => [...(q.items || []), ...(q.exam || [])].forEach(it => { if (it.t === 'g') BY.get(memKey(it.a))?.cloze.push(it); })));
   return WORDS;
 }
 const get = (c, k) => { const v = c.mem?.[k]; return v ? [+v[0], parseInt(v.slice(1), 36)] : null; };
-const put = (c, k, s, d) => { c.mem[k] = s + Math.max(0, d).toString(36); };
+const put = (c, k, s, d) => { c.memAt = Date.now(); c.mem[k] = s + Math.max(0, d).toString(36); };
 
 // Ajoute les mots des quêtes terminées. Héros d'avant la Stèle : leurs mots reviennent peu à peu, les plus anciens d'abord.
 export function memSync(c) {
   const t = dayNum(), old = !c.mem; if (old) c.mem = {}; const add = [];
-  words().forEach(w => { if (c.mem[w.k]) return; if (w.qs.some(q => c.stars[`${w.u.id}.${q}`]) || (!w.qs.length && unitDone(c, w.u))) add.push(w); });
+  words().forEach(w => { if (c.mem[w.k] || !w.u.ng !== !c.ng) return; if (w.qs.some(q => c.stars[`${w.u.id}.${q}`]) || (!w.qs.length && unitDone(c, w.u))) add.push(w); });
   if (old && add.length > 30) add.forEach((w, i) => put(c, w.k, 2, t + Math.floor(i / 7)));
   else add.forEach(w => put(c, w.k, 0, t + 1));
   if (add.length || old) saveLocal(); return add.length;
 }
 const known = c => words().filter(w => c.mem?.[w.k]);
+// Héros liés : une seule Stèle. Celui qu'on ouvre reprend l'état le plus récent, sans jamais perdre un mot.
+export function memShare(c) {
+  const o = twins(c).filter(x => x.mem).sort((a, b) => (b.memAt || 0) - (a.memAt || 0))[0]; if (!o) return;
+  c.mem = (o.memAt || 0) > (c.memAt || 0) ? { ...c.mem, ...o.mem } : { ...o.mem, ...c.mem }; c.memAt = Math.max(c.memAt || 0, o.memAt || 0); c.memT = Math.max(c.memT || 0, o.memT || 0);
+}
+// Les mots que le joueur oublie le plus, avec une phrase où ils manquent : ce sont ceux que le Rival a perdus
+export function memLost(c, n) {
+  memSync(c); const t = dayNum(), L = known(c).filter(w => w.cloze.length && w.k !== memKey('ផ្ទះ'));
+  return shuffle(L).sort((a, b) => { const [s, d] = get(c, a.k), [s2, d2] = get(c, b.k); return s - s2 || Math.min(d - t, 0) - Math.min(d2 - t, 0); }).slice(0, n).map(w => ({ w, it: w.cloze[Math.random() * w.cloze.length | 0] }));
+}
 export const memDue = c => { const t = dayNum(); return known(c).filter(w => get(c, w.k)[1] <= t); };
 export const memSolid = c => known(c).filter(w => get(c, w.k)[0] >= SOLID).length;
 export const memOpen = c => featOpen(c, 'mem');
@@ -71,7 +81,7 @@ function distract(w, pool, by, n = 3) {   // mots de la même unité d'abord, ja
 export function memItems(c, n = SESSION, free = false) {
   const t = dayNum(), due = shuffle(memDue(c)).sort((a, b) => (t - get(c, b.k)[1]) / NEXT[get(c, b.k)[0]] - (t - get(c, a.k)[1]) / NEXT[get(c, a.k)[0]]);
   let L = due.slice(0, n); if (free && L.length < n) L = [...L, ...shuffle(known(c).filter(w => !L.includes(w))).sort((a, b) => get(c, a.k)[0] - get(c, b.k)[0]).slice(0, n - L.length)];
-  const pool = words().filter(w => c.mem?.[w.k] || w.u.id <= 'a1-01'), easy = !!c.opts?.translit; let typed = 0;
+  const pool = words().filter(w => c.mem?.[w.k] || !w.u.ng && w.u.id <= 'a1-01'), easy = !!c.opts?.translit; let typed = 0;
   const near = w => { const bad = new Set(pool.filter(x => syn(x.fr, w.fr)).map(x => x.km)); return nearest(pool.map(x => x.km).filter(k => !bad.has(k) && k !== w.km), w.km, 3); };
   return shuffle(L).map(w => {
     const s = get(c, w.k)[0], base = { mem: w.k, key: `script.mem.${w.k}` };

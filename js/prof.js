@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 
 let UI = {};   // fourni par main.js : hudHTML, tabsHTML, hub, review, wireTabs
@@ -189,7 +189,7 @@ export function firstAidReview(c, healed) {
   const rev = c._rev || [], m = aidMission(c);
   const mm = m ? aidTick(c, 'heal', healed) + aidTick(c, 'right', rev.length) + aidTick(c, 'theme', rev.filter(k => unitOf(k)?.id === m.u).length) : '';
   const r = skillUp(c, 'firstaid', 2 * healed + 5); saveLocal();
-  return mm + craftMats(c, 1, !!c.a2?.mode) + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
+  return mm + craftMats(c, 1, !!modeOf(c)) + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
 }
 // Écran du donjon : se bander entre deux boss
 export function bandageHTML(c, did, max) {
@@ -218,7 +218,7 @@ const eveLeft = c => (castsLeft(c), Math.max(0, eveMax(c) - (profOf(c).fishing.e
 const BAIT_COST = 60;
 // Ce que disent les poissons : mots et phrases des unités déjà travaillées, qui ont leur voix
 function talkPool(c) {
-  let units = D.units.filter(u => unitDone(c, u) || u.quests.some(q => c.stars[`${u.id}.${q.id}`]));
+  let units = wordUnits(c);
   if (atSea(c) && units.some(u => u.id.startsWith('a2'))) units = units.filter(u => u.id.startsWith('a2'));   // en mer, on parle A2
   const out = { word: [], expr: [], phrase: [], question: [], long: [] }, seen = new Set();
   const put = (k, km, fr, err) => { if (!km || !fr || seen.has(km) || !hasAudio(km)) return; seen.add(km); out[k].push({ km, fr, err, miss: !!err }); };
@@ -226,7 +226,7 @@ function talkPool(c) {
     (u.lexicon || []).forEach(([km, fr]) => put(km.length <= 6 ? 'word' : 'expr', km, fr, null));
     u.quests.forEach(q => q.items.forEach((it, i) => {
       if (it.t !== 'o' || !it.words) return;
-      const km = it.words.join(''), n = it.words.length, fr = it.fr, key = `${u.id}.${q.id}.${i}`;
+      const km = it.words.join(''), n = it.words.length, fr = it.fr, key = c.ng && !u.ng ? null : `${u.id}.${q.id}.${i}`;
       put(/\?\s*$/.test(fr) ? 'question' : n >= 6 ? 'long' : n >= 4 ? 'phrase' : 'expr', km, fr, c.errors?.[key] ? key : null);
     }));
   });

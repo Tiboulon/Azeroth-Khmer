@@ -10,7 +10,7 @@ export const setPathUI = o => { UI = o; };
 const fac = (c, v) => v && typeof v === 'object' && !Array.isArray(v) && ('A' in v || 'H' in v) ? v[c.faction] ?? v.A : v;
 const artOf = (c, p) => { const a = fac(c, p.art); return a.startsWith('bg:') && a !== 'bg:sea' ? bgArt(a.slice(3)) : zoneArt(a === 'bg:sea' ? 'Baie-du-Butin' : a); };
 const nameOf = (c, p) => fac(c, p.name);
-const list = () => D.path || [];
+const list = () => (D.path || []).filter(p => !me()?.ng || !['a2', 'sea', 'her', 'raids'].includes(p.when));   // Nouvelle Partie+ : ces étapes viendront avec l'acte 2
 const lvlOf = c => levelOf(c.xp).level;
 // Prochaine nouveauté : la première, dans l'ordre du chemin, qui n'est pas encore ouverte
 const nextOf = c => list().find(p => !featOpen(c, p.id) && (p.lvl >= lvlOf(c) || p.when));

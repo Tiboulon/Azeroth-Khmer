@@ -1,5 +1,7 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
 import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
+import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg } from './ng.js';
+export { useCampaign, twins, wordUnits, isNg };
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01', 'a2-02', 'a2-03', 'a2-04', 'a2-05', 'a2-06', 'a2-07', 'a2-08', 'a2-09', 'a2-10', 'a2-11', 'a2-12'];
@@ -8,20 +10,27 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    ...UNIT_IDS.map(id => j(`data/units/${id}.json`))
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }),
+    ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
   Object.assign(D, { path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
-  [...units, ...D.raidUnits].forEach(u => u.quests.forEach(q => {
+  [...units, ...D.raidUnits].forEach(u => addDocs(u, docs));
+  D.base = { units: D.units, byId: D.unitById, dungeons: D.dungeons };
+}
+// Compréhension écrite (ce) et orale (co) : un document, plusieurs questions, ajoutées à la fin de la leçon
+export function addDocs(u, docs) {
+  u.quests.forEach(q => {
     if (q._docs) return; q._docs = true;
     const dq = docs[u.id]?.[q.id]; if (dq) { q.ce = q.ce || dq.ce; q.co = q.co || dq.co; }
     // km : textes khmers des modes Hardcore (A2), la bonne réponse étant toujours la première
@@ -31,26 +40,27 @@ export async function loadData() {
       ...kmOf(x, { docTitle: `ការអាន · សំណួរ ${kn(i + 1)}/${kn(q.ce.qs.length)}` }) }));
     if (q.co) q.co.qs.forEach((x, i) => q.items.push({ t: 'cv', title: q.co.title, lines: q.co.lines, q: x.q, opts: x.opts, a: x.opts[0], noAuto: i > 0, docTitle: `${q.co.title} · question ${i + 1}/${q.co.qs.length}`,
       ...kmOf(x, q.co.km?.title ? { title: q.co.km.title, docTitle: `${q.co.km.title} · សំណួរ ${kn(i + 1)}/${kn(q.co.qs.length)}` } : {}) }));
-  }));
+  });
 }
 
 /* ---------- Points de grammaire ---------- */
-export const gramPts = () => D.grammar?.points || [];
-export const gramOfQuest = (u, q) => gramPts().filter(p => p.unit === u.id && p.quest === q.id);
-export const gramOfUnit = u => gramPts().filter(p => p.unit === u.id);
+// Les fiches de la Nouvelle Partie+ (ng) n'existent que pour ses héros ; ils connaissent déjà celles des unités faites avant (c.ng.known)
+export const gramPts = () => (D.grammar?.points || []).filter(p => !p.ng || isNg(me()));
+export const gramOfQuest = (u, q) => gramPts().filter(p => !p.ng === !u.ng && p.unit === u.id && p.quest === q.id);
+export const gramOfUnit = u => gramPts().filter(p => !p.ng === !u.ng && p.unit === u.id);
 // débloquée en acceptant la quête (ou si la quête était déjà faite avant l'arrivée des fiches)
-export const gramGot = (c, p) => !!c.gram?.[p.id] || !!c.stars?.[`${p.unit}.${p.quest}`];
+export const gramGot = (c, p) => c.ng && !p.ng ? c.ng.known.includes(p.unit) : !!c.gram?.[p.id] || !!c.stars?.[`${p.unit}.${p.quest}`];
 export const gramTheme = id => (D.grammar?.themes || []).find(t => t[0] === id)?.[1] || '';
 // Fiches débloquées sur lesquelles portent des quêtes (révision avant un élite ou un boss)
-export const gramForPool = (c, u, pool) => gramPts().filter(p => p.unit === u.id && (pool || []).includes(p.quest) && gramGot(c, p));
+export const gramForPool = (c, u, pool) => gramPts().filter(p => !p.ng === !u.ng && p.unit === u.id && (pool || []).includes(p.quest) && gramGot(c, p));
 // Fiche à rappeler après une erreur : la question doit contenir un de ses mots repères
 export function gramForItem(c, it) {
   if (!it?.key) return null;
   const [uid, qid] = it.key.split('.');
   const txt = JSON.stringify([it.q, it.a, it.fix, it.words, it.say, it.line, it.opts]);
   const has = p => (p.marks || []).some(m => txt.includes(m));
-  const ok = gramPts().filter(p => gramGot(c, p) && p.unit <= uid && has(p));
-  return ok.find(p => p.unit === uid && p.quest === qid) || ok.find(p => p.unit === uid) || ok[ok.length - 1] || null;
+  const ng = isNg(c), ok = gramPts().filter(p => gramGot(c, p) && (ng && !p.ng || p.unit <= uid) && has(p)), here = ok.filter(p => !p.ng === !ng);
+  return here.find(p => p.unit === uid && p.quest === qid) || here.find(p => p.unit === uid) || ok[ok.length - 1] || null;
 }
 
 /* ---------- Stockage local ---------- */
@@ -109,6 +119,9 @@ export const RACE_XP = { human: { types: ['dlg'], per: .07 }, dwarf: { types: WR
 export const RACE_CAP = .12, ORC_DAY = .25, TAUREN_WORD = .02, TAUREN_CAP = .24;
 
 export function migrate(c) {
+  useCampaign(c); try { return migrate0(c); } finally { useCampaign(me()); }
+}
+function migrate0(c) {
   if (c) pathInit(c);
   if (c) raceInit(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
@@ -154,7 +167,7 @@ export function newChar(name, faction, cls, race, sex) {
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
-    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}
+    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}, recruits: [], party: [], board: null, tips: {}
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   c.fresh = []; raceInit(c);
@@ -206,11 +219,14 @@ export const A2_RANK = { classic: 0, assist: 1, hard: 2 };
 let PART = 'a1', A2RUN = false;
 export const part = () => PART;
 export const setPart = p => { PART = p === 'a2' ? 'a2' : 'a1'; };
-export const partOfUnit = u => (u && !isA1(u) ? 'a2' : 'a1');
-export const a2Mode = c => (PART === 'a2' && c?.a2?.mode) || null;
+// Une unité « à modes » : la partie A2, et toute la Nouvelle Partie+ (dont le mode est c.ng.mode)
+export const moded = u => !!u && (!isA1(u) || !!u.ng);
+export const modeOf = c => c?.ng ? c.ng.mode : c?.a2?.mode;
+export const partOfUnit = u => (moded(u) ? 'a2' : 'a1');
+export const a2Mode = c => (PART === 'a2' && modeOf(c)) || null;
 // Bonus du mode (XP et pièces) : seulement pour ce que rapporte une séance d'une unité A2 (quête, élite, donjon)
 export const setA2Run = on => { A2RUN = !!on; };
-export const a2Bonus = c => (A2RUN && { assist: .10, hard: .25 }[c?.a2?.mode]) || 0;     // Hardcore assisté +10 %, Hardcore +25 %
+export const a2Bonus = c => (A2RUN && { assist: .10, hard: .25 }[modeOf(c)]) || 0;     // Hardcore assisté +10 %, Hardcore +25 %
 export const CAP_CP = 2;                                                           // 1 XP au-delà du plafond = 2 pc
 export const xpAt = L => { let t = 0; for (let i = 1; i < L; i++) t += xpToNext(i); return t; };
 // unité A2 en cours : la première du plan qui n'est pas terminée (une unité pas encore écrite compte comme en cours)
@@ -227,7 +243,7 @@ export function money(cp) {
 // butin héroïque (« h:objet ») : le même objet, épique et plus fort d'un cinquième
 const heroIt = {};
 // ---- Métier principal (js/craft.js) : paliers, effets, objets fabriqués
-export const craftCap = c => c.a2?.mode ? 300 : 150, craftTier = c => Math.floor((c.craft?.sk || 0) / 75);
+export const craftCap = c => modeOf(c) ? 300 : 150, craftTier = c => Math.floor((c.craft?.sk || 0) / 75);
 // total de points d'un objet de donjon de ce niveau (mesuré sur les tables de butin)
 export const budgetOf = lv => Math.round(lv <= 32 ? 3 + lv * .35 : 14 + (lv - 32) * .79);
 const splitPts = (n, v) => { const [a, b, s] = { m: [.75, .25, 0], s: [.25, .75, 0], p: [.4, .3, .3] }[v] || [.5, .5, 0], o = { main: Math.round(n * a), sta: Math.round(n * b) }; if (s) o.spi = Math.round(n * s); return o; };
@@ -244,6 +260,8 @@ function craftedItem(k) {
     if (w.spec === 'armor') st.sta += Math.round(T * .15);
     return { name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st };
   }
+  // Arme de famille (Nouvelle Partie+) : elle grandit avec le héros, au niveau d'un bon objet bleu
+  if (k === 'hw') return c?.ng ? { name: `${NOUN[c.cls] || 'Lame'} de la maison perdue`, slot: 'arme', q: 3, craft: 1, stats: splitPts(budgetOf(Math.min(58, L)), 'b') } : undefined;
   if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
   if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
 }
@@ -272,8 +290,13 @@ export function craftMats(c, n, a2) {
   if (!c.craft || n <= 0) return ''; const key = a2 && c.craft.sk >= 120 ? 'cr2' : 'cr1', m = D.crafts?.crafts[c.craft.id]; if (!m) return '';
   c.bag[key] = (c.bag[key] || 0) + n; return `<p class="small">${m.nm} : ${n} × ${m.mat[key === 'cr2' ? 1 : 0][0]}.</p>`;
 }
+export const OWN = ['cw', 'cs', 'cc', 'hw'];   // objets liés au héros : ni vendus, ni brisés
 export function item(k) {
-  if (typeof k === 'string' && (k.startsWith('cr:') || k === 'cw' || k === 'cs' || k === 'cc')) return craftedItem(k);
+  if (typeof k === 'string' && (k.startsWith('cr:') || OWN.includes(k))) return craftedItem(k);
+  if (typeof k === 'string' && k.startsWith('n:')) {   // butin de la Nouvelle Partie+ : une qualité de plus, un tiers de force en plus
+    const b = D.items[k.slice(2)]; if (!b) return undefined;
+    return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.min(4, Math.max(2, b.q + 1)), stats: Object.fromEntries(Object.entries(b.stats || {}).map(([s, v]) => [s, Math.round(v * 1.3) + 1])) };
+  }
   if (typeof k !== 'string' || !k.startsWith('h:')) return D.items[k];
   const b = D.items[k.slice(2)]; if (!b) return undefined;
   return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.max(4, b.q), stats: Object.fromEntries(Object.entries(b.stats || {}).map(([s, v]) => [s, Math.round(v * 1.2) + 4])) };
@@ -542,6 +565,7 @@ export function titleOptions(c) {
   [', Mémoire vive', ', Gardien des mots', ', Mémoire de pierre', ', Graveur d\'Angkor', ', Archiviste des Titans'].slice(0, c.memT || 0).forEach(x => o.push(x));   // la Stèle (js/mem.js)
   (c.prof?.titles || []).forEach(x => o.push(x));   // métiers : journal de pêche, livre de cuisine, concours
   if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { if ((c.prof?.[k]?.sk || 0) >= 150) o.push(x.title); });   // trois donjons traversés sans mourir
+  (c.ng?.titles || []).forEach(x => !o.includes(x) && o.push(x));   // titres reçus de l'ancien héros
   return o;
 }
 export const examSuffix = c => c.titleSel != null && (c.titleSel === '' || titleOptions(c).includes(c.titleSel)) ? c.titleSel : examTitle(c) || talentsOf(c).map(x => x.fx.title).filter(Boolean).pop() || '';
@@ -674,6 +698,9 @@ export const postMult = c => [1, 1.5, 1.5, 2, 2][bLevel(c, 'post')] || 1;
 export function loginCheck(c, now = Date.now()) {
   const today = dayNum(now), L = c.login = c.login || { day: null, streak: 0, best: 0, week: null };
   if (L.day === today) return null;
+  // deux héros liés (Nouvelle Partie+) : un seul courrier et un seul coffre pour les deux, et la même série
+  const tw = twins(c).find(x => x.login?.day === today); if (tw) { c.login = { ...tw.login }; return null; }
+  const last = twins(c).map(x => x.login).filter(x => x && x.day > (L.day ?? -1)).sort((a, b) => b.day - a.day)[0]; if (last) Object.assign(L, last);
   const gap = L.day == null ? 99 : today - L.day;
   const spare = 1 + (bLevel(c, 'post') >= 2 ? 1 : 0) + (gift(c) === 'orc' ? 1 : 0);   // jours tolérés : Bureau de poste (niv. 2), don des Orcs
   L.streak = gap >= 1 && gap <= spare ? L.streak + 1 : 1;
@@ -699,7 +726,7 @@ export function loginCheck(c, now = Date.now()) {
 }
 export function canAfford(c, cost) { return Object.entries(cost).every(([k, v]) => k === 'copper' ? c.copper >= v : (c.mats[k] || 0) >= v); }
 export function mountOwned(c, m) {
-  const n = m.need;
+  const n = m.need; if (c.ng?.mounts?.includes(m.id)) return true;
   if (n.prof) return !!c.prof?.fishing?.turtle;   // journal de pêche complet, tout en brillant
   if (n.building) return bLevel(c, n.building) >= n.level;
   if (n.rank) return rankOf(c) >= n.rank;
@@ -819,6 +846,7 @@ function herFx(c) {
   if (!c.her?.own?.length || !D.heritage) return [];
   const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);
   if (herHas(c, 'tome') && TOMES[c.her.tome]) out.push(TOMES[c.her.tome][1](herTomes(c)));
+  if (c.ng && c.her.own.length >= 12) out.push({ xp: .10 });   // arbre complet : promis pour la Nouvelle Partie+
   if (c.her.swift === new Date().toDateString()) out.push({ time: 2 });   // parchemin de rapidité (Sac de l'aventurier)
   return out;
 }
@@ -845,9 +873,9 @@ export function abilityOf(c) {
 }
 
 // Vente au marchand : un quart de la valeur de l'objet (niveau et rareté), +50 % avec Receleur
-export const sellPrice = (c, k) => { const it = item(k); if (!it || ['cw', 'cs', 'cc'].includes(k)) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + (talentFx(c).sellK || 0)))); };
+export const sellPrice = (c, k) => { const it = item(k); if (!it || OWN.includes(k)) return 0; return Math.max(1, Math.round(ilvl(k) * (1 + it.q) * 2.5 * (1 + (talentFx(c).sellK || 0)))); };
 export const itemWorn = (c, k) => Object.values(c.eq).includes(k) || (c.recruits || []).some(r => Object.values(r.eq || {}).includes(k));
-export function sellItem(c, k) { if (itemWorn(c, k) || ['cw', 'cs', 'cc'].includes(k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
+export function sellItem(c, k) { if (itemWorn(c, k) || OWN.includes(k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
 
 // Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
 export const combatTalentPts = c => globalThis.__talPts ?? talentsOf(c).filter(t => !t.oc).length;
@@ -883,7 +911,7 @@ export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a
 export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
-  const craft = craftMats(c, { quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0, !isA1(u));   // matériaux du métier principal
+  const craft = craftMats(c, { quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0, moded(u));   // matériaux du métier principal
   if (!profOpen(c)) return { got: {}, recipe: null, craft };
   const cookOn = featOpen(c, 'cook');   // pas d'ingrédients tant que la Cuisine n'est pas ouverte
   const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { if (!cookOn && !['linen', 'wool'].includes(k)) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };

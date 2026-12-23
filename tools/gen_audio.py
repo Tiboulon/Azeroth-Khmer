@@ -134,6 +134,11 @@ def collect():
     texts = {}  # texte -> voix
 
     def add(s, v="f"):
+        # Nouvelle Partie+ : le Rival et le nouveau héros parlent comme un homme ou comme une femme (« oui » : បាទ ou ចាស)
+        if v == "R":
+            add(s, "m")
+            add(s.replace("បាទ", "ចាស") if isinstance(s, str) else s, "f")
+            return
         # prénom du héros : une version Alliance et une version Horde (voir HERO dans js/game.js)
         if isinstance(s, str) and "ធីបូ" in s:
             for h in ("អាថាស", "ធ្រល"):
@@ -151,6 +156,10 @@ def collect():
         if isinstance(o, dict):
             # dialogue, ou document d'écoute de l'examen final (data/exam) : la voix est celle du document
             v = o.get("v", v) if o.get("t") == "dlg" or ("v" in o and "t" not in o) else v
+            if isinstance(o.get("w"), str) and o["w"] in "HRVM" and "km" in o:
+                v = {"H": "R", "R": "R", "M": "m"}.get(o["w"], o.get("v", "f"))
+            if o.get("pick") or o.get("ask"):
+                v = "R"
             if o.get("t") == "o" and "words" in o:
                 add("".join(o["words"]))
             if o.get("t") == "g" and "___" in o.get("q", ""):
@@ -167,7 +176,7 @@ def collect():
             for k, x in o.items():
                 if k == "line":
                     continue
-                walk(x, v if k != "opts" else "f")
+                walk(x, v if k != "opts" or "pick" in o or "ask" in o else "f")
         elif isinstance(o, list):
             for x in o:
                 walk(x, v)

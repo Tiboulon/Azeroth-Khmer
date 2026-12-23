@@ -61,7 +61,31 @@ def preps():
         yield p['msg'].get('model', ''), p['msg'].get('title', ''), f"Préparation {p['n']}"
 
 
-UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))]
+# Nouvelle Partie+ : accords du Rival et du héros mis au masculin pour la relecture
+flat = lambda o: json.loads(re.sub(r'\{[rh]:([^{}¦]*)¦[^{}]*\}', r'\1', json.dumps(o, ensure_ascii=False)))
+NG = [flat(json.load(open(f, encoding='utf-8'))) for f in sorted(glob.glob(os.path.join(ROOT, 'data/ng/a*.json')))]
+UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))] + NG
+
+
+def rival():  # l'histoire du Rival, scène par scène, dans l'ordre
+    for s in flat(J('ng/story.json'))['scenes']:
+        for b in s['beats']:
+            if b.get('km'):
+                yield b['km'], b.get('fr', ''), s['title']
+            for o in b.get('opts', []):
+                yield o['km'], o.get('fr', ''), s['title']
+                if o.get('re'):
+                    yield o['re']['km'], o['re'].get('fr', ''), s['title']
+            for k in ('ok', 'ko'):
+                if b.get(k):
+                    yield b[k]['km'], b[k].get('fr', ''), s['title']
+    for u in NG:
+        for q in u['quests']:
+            yield q['km']['story'], q['story'], u['code']
+    for d in flat(J('ng/ng.json'))['dungeons'].values():
+        yield d['km']['story'], d['story'], d['name']
+        for b in d['bosses']:
+            yield b['km']['story'], b['story'], b['name']
 
 
 def talks():
@@ -170,6 +194,7 @@ def peuples():
         yield '\n'.join(km for km, _ in r['scene']['lines']), ' / '.join(f for _, f in r['scene']['lines']), f"Arrivée : {r['scene']['who']}"
 
 
+group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : le Rival', rival())
 group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
 group('craft', 'មុខរបរ', 'Métiers', crafts())

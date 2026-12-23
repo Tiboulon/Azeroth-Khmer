@@ -1,0 +1,436 @@
+{
+ "scenes": [
+  {
+   "id": "ch1",
+   "ch": 1,
+   "title": "La nuit du feu",
+   "km": "យប់ភ្លើងឆេះ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នោះ ខ្ញុំសុបិនឃើញសមុទ្រ។",
+     "fr": "Cette nuit-là, je rêvais de la mer."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំភ្ញាក់ឡើង ព្រោះក្លិនផ្សែង។",
+     "fr": "C'est l'odeur de la fumée qui m'a {h:réveillé¦réveillée}."
+    },
+    {
+     "w": "H",
+     "km": "តាមបង្អួច មេឃពណ៌ក្រហម។ ប៉ុន្តែវាមិនទាន់ព្រឹកទេ។",
+     "fr": "Par la fenêtre, le ciel était rouge. Mais ce n'était pas encore le matin.",
+     "art": "fire"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "km": "ភ្លើងឆេះ! រត់ទៅ! កុំមើលក្រោយ!",
+     "fr": "Au feu ! Cours ! Ne te retourne pas !",
+     "fx": "shake",
+     "n": "Une voisine",
+     "nk": "អ្នកជិតខាង"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំរត់។ ខ្ញុំរត់កាត់របង កាត់វាល រហូតដល់អណ្ដូងទឹក។",
+     "fr": "J'ai couru. Par-dessus la clôture, à travers les champs, jusqu'au puits."
+    },
+    {
+     "w": "H",
+     "km": "នៅទីនោះ ខ្ញុំឃើញមនុស្សម្នាក់ពាក់អាវដែកខ្មៅ។ គាត់ឈរមើលភ្លើង។",
+     "fr": "Là, j'ai vu quelqu'un en armure noire, debout, qui regardait le feu.",
+     "show": "R"
+    },
+    {
+     "w": "H",
+     "km": "គាត់មិនរត់ទេ។ គាត់មិនស្រែកទេ។ ដៃគាត់ញ័រ។",
+     "fr": "{r:Il¦Elle} ne courait pas. {r:Il¦Elle} ne criait pas. Ses mains tremblaient."
+    },
+    {
+     "pick": "puits",
+     "opts": [
+      {
+       "km": "អ្នកជានរណា?",
+       "fr": "« Qui es-tu ? »",
+       "re": {
+        "w": "R",
+        "km": "ខ្ញុំក៏ចង់ដឹងដែរ។",
+        "fr": "Moi aussi, j'aimerais le savoir."
+       }
+      },
+      {
+       "km": "ជួយខ្ញុំផង!",
+       "fr": "« Aide-moi ! »",
+       "re": {
+        "w": "R",
+        "km": "ខ្ញុំមកយឺតពេក។",
+        "fr": "Je suis {r:arrivé¦arrivée} trop tard."
+       }
+      },
+      {
+       "km": "ខ្ញុំលាក់ខ្លួន។",
+       "fr": "Je me cache.",
+       "re": {
+        "w": "H",
+        "km": "គាត់ដឹងថាខ្ញុំនៅទីនោះ។ តែគាត់មិននិយាយអ្វីទេ។",
+        "fr": "{r:Il¦Elle} savait que j'étais là. Mais {r:il¦elle} n'a rien dit."
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "ដំបូលផ្ទះខ្ញុំដួលរលំ។ ខ្ញុំបិទភ្នែក។",
+     "fr": "Le toit de ma maison s'est effondré. J'ai fermé les yeux.",
+     "fx": "shake",
+     "show": "-"
+    },
+    {
+     "w": "H",
+     "km": "ពេលខ្ញុំបើកភ្នែកវិញ គ្មានអ្នកណាទៀតទេ។",
+     "fr": "Quand je les ai rouverts, il n'y avait plus personne.",
+     "fx": "dark"
+    },
+    {
+     "w": "H",
+     "km": "ព្រឹកឡើង នៅសល់តែផេះ និងភាពស្ងាត់។",
+     "fr": "Au matin, il ne restait que la cendre et le silence.",
+     "art": "ash"
+    },
+    {
+     "w": "H",
+     "km": "ក្នុងផេះ មានអ្វីមួយភ្លឺ។ ថ្មមួយដុំ បាក់ពាក់កណ្ដាល។",
+     "fr": "Dans la cendre, quelque chose brillait. Une pierre, cassée en deux.",
+     "show": "stone",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើថ្មនោះ មានអក្សរ៖ សម្រាប់ប្អូនរបស់ខ្ញុំ កុំភ្លេច…",
+     "fr": "Des lettres y sont gravées : « សម្រាប់ប្អូនរបស់ខ្ញុំ កុំភ្លេច… »"
+    },
+    {
+     "ask": 1,
+     "km": "ថ្មនេះធ្វើសម្រាប់នរណា?",
+     "fr": "À qui cette pierre était-elle destinée ?",
+     "opts": [
+      {
+       "km": "ក្មេងជាងម្នាក់ក្នុងគ្រួសារ",
+       "fr": "à un cadet, à une cadette"
+      },
+      {
+       "km": "ម្ដាយម្នាក់",
+       "fr": "à une mère"
+      },
+      {
+       "km": "ស្ដេចមួយអង្គ",
+       "fr": "à un roi"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "ប្អូន… ប្រហែលជាខ្ញុំ?",
+      "fr": "Un cadet, une cadette… Moi, peut-être ?"
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ ប្អូន គឺអ្នកដែលក្មេងជាង។",
+      "fr": "Non. ប្អូន, c'est le plus jeune."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ប៉ុន្តែ ខ្ញុំគ្មានបងទេ។ គេប្រាប់ខ្ញុំដូច្នេះជានិច្ច។",
+     "fr": "Pourtant, je suis enfant unique. On me l'a toujours dit."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់ថ្មក្នុងថង់ ហើយចាកចេញ។ ខ្ញុំមិនបានមើលក្រោយទេ។",
+     "fr": "J'ai mis la pierre dans mon sac, et je suis {h:parti¦partie}. Je ne me suis pas {h:retourné¦retournée}.",
+     "show": "-"
+    },
+    {
+     "w": "M",
+     "km": "ថ្មនោះមានតែពាក់កណ្ដាលទេ។ ពាក់កណ្ដាលទៀត កំពុងរកអ្នក។",
+     "fr": "Cette pierre n'est qu'une moitié. L'autre moitié te cherche.",
+     "art": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "after": "a1-01",
+   "title": "Le mur aux cent noms",
+   "km": "ជញ្ជាំងមានឈ្មោះមួយរយ",
+   "art": "dark",
+   "beats": [
+    {
+     "w": "H",
+     "km": "នៅក្រោយសត្រូវចុងក្រោយ មានជញ្ជាំងមួយ។",
+     "fr": "Derrière le dernier ennemi, il y avait un mur."
+    },
+    {
+     "w": "H",
+     "km": "នរណាម្នាក់បានសរសេរឈ្មោះមួយ ម្ដងហើយម្ដងទៀត។",
+     "fr": "Quelqu'un y avait écrit un nom, encore et encore.",
+     "show": "names"
+    },
+    {
+     "w": "H",
+     "km": "នៅដំបូង អក្សរស្អាត។ នៅចុងក្រោយ អក្សរញ័រ ដូចក្មេងទើបតែរៀនសរសេរ។",
+     "fr": "Au début, l'écriture est belle. À la fin, elle tremble, comme celle d'un enfant qui apprend."
+    },
+    {
+     "w": "H",
+     "km": "នរណាសរសេរឈ្មោះខ្លួនឯងមួយរយដង?",
+     "fr": "Qui écrit cent fois son propre nom ?"
+    },
+    {
+     "w": "H",
+     "km": "មានតែអ្នកដែលខ្លាចភ្លេចវា។",
+     "fr": "Seulement quelqu'un qui a peur de l'oublier.",
+     "fx": "dark"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "after": "a1-02",
+   "title": "La berceuse",
+   "km": "ចម្រៀងបំពេ",
+   "art": "rain",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នោះ ភ្លៀងធ្លាក់។ ខ្ញុំឮគេច្រៀង នៅក្រៅទ្វារ។",
+     "fr": "Cette nuit-là, il pleuvait. Quelqu'un chantait, dehors, derrière la porte."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំស្គាល់ចម្រៀងនោះ។ ម្ដាយខ្ញុំធ្លាប់ច្រៀងវា ពេលខ្ញុំខ្លាចងងឹត។",
+     "fr": "Je connaissais cette chanson. Ma mère la chantait quand j'avais peur du noir."
+    },
+    {
+     "w": "H",
+     "km": "គ្មានអ្នកណាផ្សេងចេះវាទេ។ គាត់ជាអ្នកបង្កើតវា។",
+     "fr": "Personne d'autre ne la connait. C'est elle qui l'a inventée."
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំភ្លេចពាក្យចុងក្រោយ។ តើអ្នកចាំទេ?",
+     "fr": "J'ai oublié le dernier mot. Tu t'en souviens, toi ?"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំបើកទ្វារ។ មានតែភ្លៀង។",
+     "fr": "J'ai ouvert la porte. Il n'y avait que la pluie.",
+     "fx": "dark"
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "ch": 2,
+   "after": "a1-03",
+   "title": "L'inconnu",
+   "titleF": "L'inconnue",
+   "km": "ជនចម្លែក",
+   "art": "rain",
+   "beats": [
+    {
+     "w": "H",
+     "km": "នៅតាមផ្លូវត្រឡប់មកវិញ ចោរប្រាំនាក់រង់ចាំខ្ញុំ។",
+     "fr": "Sur le chemin du retour, cinq brigands m'attendaient."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "km": "ឲ្យថង់មក! ហើយឲ្យថ្មនោះផង!",
+     "fr": "Donne ton sac ! Et la pierre avec !",
+     "fx": "shake",
+     "n": "Un brigand",
+     "nk": "ចោរ"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំអស់កម្លាំង។ ខ្ញុំដួល។ ខ្ញុំគិតថា ចប់ហើយ។",
+     "fr": "Je n'avais plus de force. Je suis {h:tombé¦tombée}. J'ai pensé : c'est fini.",
+     "fx": "dark"
+    },
+    {
+     "w": "H",
+     "km": "បន្ទាប់មក ខ្ញុំឮសំឡេងដាវ។ ម្ដង។ ពីរដង។ រួចស្ងាត់។",
+     "fr": "Puis j'ai entendu une lame. Une fois. Deux fois. Et le silence.",
+     "fx": "slash"
+    },
+    {
+     "w": "H",
+     "km": "អាវដែកខ្មៅ។ ទឹកភ្លៀងហូរលើមុខគាត់។",
+     "fr": "L'armure noire. La pluie coulait sur son visage.",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "អ្នកឈឺទេ?",
+     "fr": "Tu as mal ?"
+    },
+    {
+     "w": "H",
+     "km": "ហេតុអ្វីអ្នកជួយខ្ញុំ? យើងជាសត្រូវនឹងគ្នា។",
+     "fr": "Pourquoi m'aider ? Nous sommes ennemis."
+    },
+    {
+     "w": "R",
+     "km": "សត្រូវ… ខ្ញុំចាំពាក្យនោះ។ ពាក្យអាក្រក់នៅយូរជាងគេ។",
+     "fr": "Ennemis… Ce mot-là, je m'en souviens. Ce sont les mauvais mots qui restent le plus longtemps."
+    },
+    {
+     "w": "H",
+     "km": "គាត់បង្កាត់ភ្លើង។ យើងអង្គុយ ដោយមិននិយាយអ្វី។",
+     "fr": "{r:Il¦Elle} a allumé un feu. Nous nous sommes assis, sans rien dire.",
+     "art": "camp"
+    },
+    {
+     "w": "R",
+     "km": "កន្លែងដែលមានដំបូល មានទ្វារ ហើយមានគេរង់ចាំយើង… គេហៅថាម៉េច?",
+     "fr": "L'endroit qui a un toit, une porte, et où quelqu'un nous attend… Comment ça s'appelle ?"
+    },
+    {
+     "ask": 1,
+     "km": "គាត់រកពាក្យអ្វី?",
+     "fr": "Quel mot cherche-t-{r:il¦elle} ?",
+     "opts": [
+      {
+       "km": "ផ្ទះ",
+       "fr": ""
+      },
+      {
+       "km": "គុក",
+       "fr": ""
+      },
+      {
+       "km": "ផ្សារ",
+       "fr": ""
+      }
+     ],
+     "ok": {
+      "w": "R",
+      "km": "ផ្ទះ… មែនហើយ។ ផ្ទះ។",
+      "fr": "La maison… Oui. C'est ça. La maison."
+     },
+     "ko": {
+      "w": "R",
+      "km": "មិនមែនទេ… មានគេរង់ចាំយើងនៅទីនោះ។ ផ្ទះ… មែនហើយ។ ផ្ទះ។",
+      "fr": "Non… Là-bas, quelqu'un nous attend. La maison… Oui, c'est ça."
+     }
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំធ្លាប់មានផ្ទះមួយ។",
+     "fr": "J'en ai eu une, autrefois."
+    },
+    {
+     "w": "R",
+     "km": "ហើយពាក្យទាំងនេះ? ខ្ញុំដឹងថាវាមាន ប៉ុន្តែខ្ញុំរកវាមិនឃើញ។",
+     "fr": "Et ces mots-là ? Je sais qu'ils existent, mais je ne les trouve plus."
+    },
+    {
+     "lost": 3
+    },
+    {
+     "w": "R",
+     "km": "រាល់ពេលដែលអ្នកឲ្យពាក្យមួយ វាដូចជាភ្លើងតូចមួយ ក្នុងបន្ទប់ងងឹត។",
+     "fr": "Chaque mot que tu me rends, c'est une petite lampe dans une pièce noire.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "នរណាយកពាក្យរបស់អ្នកទៅ?",
+     "fr": "Qui t'a pris tes mots ?"
+    },
+    {
+     "w": "R",
+     "km": "ភ្នែកមួយ។ ធំណាស់។ នៅក្រោមខ្សាច់។",
+     "fr": "Un œil. Immense. Sous le sable.",
+     "show": "eye"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំបានសម្លាប់វា។ ប៉ុន្តែ ពេលវាស្លាប់ វាមើលមកខ្ញុំ។",
+     "fr": "Je l'ai tué. Mais en mourant, il m'a {r:regardé¦regardée}.",
+     "fx": "dark"
+    },
+    {
+     "w": "H",
+     "km": "ពេលនោះ ថ្មក្នុងថង់ខ្ញុំភ្លឺឡើង។",
+     "fr": "À ce moment-là, la pierre a brillé dans mon sac.",
+     "show": "stone",
+     "fx": "glow"
+    },
+    {
+     "w": "R",
+     "km": "ថ្មនោះ… អ្នកយកវាមកពីណា?",
+     "fr": "Cette pierre… Où l'as-tu trouvée ?",
+     "show": "R"
+    },
+    {
+     "pick": "pierre",
+     "opts": [
+      {
+       "km": "ខ្ញុំរកឃើញវាក្នុងផេះ។",
+       "fr": "« Je l'ai trouvée dans la cendre. »",
+       "re": {
+        "w": "R",
+        "km": "ក្នុងផេះ… ដូច្នេះ យប់នោះ អ្នកនៅទីនោះ។",
+        "fr": "Dans la cendre… Alors cette nuit-là, tu y étais."
+       }
+      },
+      {
+       "km": "ថ្មអ្វី?",
+       "fr": "« Quelle pierre ? »",
+       "re": {
+        "w": "R",
+        "km": "កុំកុហកខ្ញុំ។ ខ្ញុំភ្លេចពាក្យ តែខ្ញុំមិនទាន់ភ្លេចមុខអ្នកកុហកទេ។",
+        "fr": "Ne me mens pas. J'oublie les mots, mais pas encore le visage de ceux qui mentent."
+       }
+      },
+      {
+       "km": "វាជារបស់ខ្ញុំ។",
+       "fr": "« Elle est à moi. »",
+       "re": {
+        "w": "R",
+        "km": "មិនមែនទេ។ វាជារបស់ប្អូនខ្ញុំ។",
+        "fr": "Non. Elle est à mon cadet. Ou à ma cadette… Je ne sais plus."
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "មុខគាត់ប្ដូរ។ គាត់ដកដាវ រួចដាក់វាចូលវិញ។",
+     "fr": "Son visage a changé. {r:Il¦Elle} a tiré son épée, puis l'a rangée."
+    },
+    {
+     "w": "R",
+     "km": "លើកក្រោយ ខ្ញុំប្រហែលជាលែងស្គាល់អ្នក។ បើដូច្នោះ… រត់ទៅ។",
+     "fr": "La prochaine fois, je ne te reconnaitrai peut-être plus. Ce jour-là… cours."
+    },
+    {
+     "w": "H",
+     "km": "គាត់ចេញទៅក្នុងភ្លៀង។",
+     "fr": "{r:Il¦Elle} est {r:parti¦partie} sous la pluie.",
+     "show": "-",
+     "art": "rain"
+    },
+    {
+     "w": "H",
+     "km": "នៅលើដី គាត់បានសរសេរពាក្យមួយ ដោយចុងដាវ។",
+     "fr": "Par terre, de la pointe de son épée, {r:il¦elle} avait écrit un mot.",
+     "show": "word"
+    }
+   ]
+  }
+ ]
+}

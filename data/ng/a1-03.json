@@ -1,0 +1,1559 @@
+{
+ "id": "a1-03",
+ "code": "NG-03",
+ "title": "Le repas raté",
+ "zone": {
+  "A": "Marche de l'Ouest",
+  "H": "Les Tarides (sud)"
+ },
+ "intro": {
+  "A": "À la ferme des Saldean, on a voulu fêter la première moisson depuis l'incendie. Rien ne s'est passé comme prévu. Mais au fond de la salle, {r:un inconnu¦une inconnue} en armure noire regarde les gens manger, comme on regarde un pays où l'on n'a plus le droit d'entrer.",
+  "H": "Au sud de la Croisée, on a voulu fêter la première chasse depuis l'incendie. Rien ne s'est passé comme prévu. Mais au fond de la salle, {r:un inconnu¦une inconnue} en armure noire regarde les gens manger, comme on regarde un pays où l'on n'a plus le droit d'entrer."
+ },
+ "km": {
+  "title": "ម្ហូបខូច",
+  "intro": {
+   "A": "នៅកសិដ្ឋាន Saldean គេចង់ធ្វើបុណ្យស្រូវថ្មីលើកទីមួយ តាំងពីភ្លើងឆេះមក។ គ្មានអ្វីទៅតាមគម្រោងទេ។ ប៉ុន្តែ នៅចុងបន្ទប់ មានជនចម្លែកពាក់អាវដែកខ្មៅ មើលគេហូបបាយ ដូចមើលប្រទេសមួយ ដែលគាត់លែងអាចចូលបាន។",
+   "H": "នៅភាគខាងត្បូង La Croisée គេចង់ធ្វើបុណ្យបរបាញ់លើកទីមួយ តាំងពីភ្លើងឆេះមក។ គ្មានអ្វីទៅតាមគម្រោងទេ។ ប៉ុន្តែ នៅចុងបន្ទប់ មានជនចម្លែកពាក់អាវដែកខ្មៅ មើលគេហូបបាយ ដូចមើលប្រទេសមួយ ដែលគាត់លែងអាចចូលបាន។"
+  }
+ },
+ "lexicon": [
+  [
+   "ហូប",
+   "manger (courant)"
+  ],
+  [
+   "ពិសា",
+   "manger (poli, pour inviter)"
+  ],
+  [
+   "ទទួលទាន",
+   "manger, prendre (soutenu)"
+  ],
+  [
+   "សម្ល",
+   "la soupe, le ragout"
+  ],
+  [
+   "បបរ",
+   "la bouillie de riz"
+  ],
+  [
+   "បាយឆា",
+   "le riz sauté"
+  ],
+  [
+   "គុយទាវ",
+   "la soupe de nouilles"
+  ],
+  [
+   "ទឹកត្រី",
+   "la sauce de poisson"
+  ],
+  [
+   "អាហារដ្ឋាន",
+   "le restaurant (soutenu)"
+  ],
+  [
+   "ឆៅ",
+   "cru"
+  ],
+  [
+   "រឹង",
+   "dur"
+  ],
+  [
+   "ទន់",
+   "mou, tendre"
+  ],
+  [
+   "ផ្អូម",
+   "tourné, gâté (aliment)"
+  ],
+  [
+   "ថែម",
+   "ajouter, encore"
+  ],
+  [
+   "កំពប់",
+   "se renverser"
+  ],
+  [
+   "បែក",
+   "se casser"
+  ],
+  [
+   "ប្រញាប់",
+   "se dépêcher"
+  ],
+  [
+   "លាង",
+   "laver"
+  ],
+  [
+   "ក្អួត",
+   "vomir"
+  ],
+  [
+   "តូប",
+   "l'étal, le stand"
+  ],
+  [
+   "តថ្លៃ",
+   "marchander"
+  ],
+  [
+   "ចុះថ្លៃ",
+   "baisser le prix"
+  ],
+  [
+   "ឡើងថ្លៃ",
+   "devenir plus cher"
+  ],
+  [
+   "លុយអាប់",
+   "la monnaie (rendue)"
+  ],
+  [
+   "យ៉ាងតិច",
+   "au moins"
+  ],
+  [
+   "យ៉ាងច្រើន",
+   "au plus"
+  ],
+  [
+   "តវ៉ា",
+   "réclamer, protester"
+  ],
+  [
+   "បដិសេធ",
+   "refuser"
+  ],
+  [
+   "វិញ",
+   "à la place"
+  ],
+  [
+   "ស្មើគ្នា",
+   "égal, autant l'un que l'autre"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Le banquet raté",
+   "giver": {
+    "A": "Salma Saldean",
+    "H": "Zargh"
+   },
+   "story": "C'était le premier repas de fête depuis l'incendie. Le riz a brulé, la soupe s'est renversée, et le chien est parti avec le poulet. Apprends à raconter ce qu'on a essayé de faire, et pourquoi ça n'a pas marché.",
+   "km": {
+    "title": "ពិធីជប់លៀងដែលខូច",
+    "story": "វាជាអាហារបុណ្យលើកទីមួយ តាំងពីភ្លើងឆេះមក។ បាយខ្លោច សម្លកំពប់ ហើយឆ្កែយកមាន់រត់បាត់។ រៀននិទានអ្វីដែលយើងព្យាយាមធ្វើ ហើយធ្វើមិនបាន។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Page de journal",
+     "title": "កំណត់ហេតុ",
+     "lines": [
+      "ថ្ងៃនេះ ខ្ញុំចង់ធ្វើសម្លដូចម៉ាក់។",
+      "ខ្ញុំលាងបន្លែ ហាន់សាច់ ដាំទឹក។ ដំបូង អ្វីៗល្អណាស់។",
+      "បន្ទាប់មក មានគេគោះទ្វារ។ គ្មានអ្នកណាទេ មានតែថ្មបាក់មួយដុំនៅលើដី។",
+      "ខ្ញុំមើលវាយូរពេក។ ពេលខ្ញុំត្រឡប់មកវិញ សម្លខ្លោចអស់ហើយ។",
+      "ខ្ញុំហូបនំបុ័ងជាមួយទឹក ហើយខ្ញុំគិតដល់ម៉ាក់។"
+     ],
+     "km": {
+      "label": "កំណត់ហេតុប្រចាំថ្ងៃ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi la soupe a-t-elle brulé ?",
+      "opts": [
+       "l'auteur est resté trop longtemps à la porte",
+       "le feu était trop fort dès le début",
+       "il manquait de l'eau"
+      ],
+      "km": {
+       "q": "ហេតុអីសម្លខូច?",
+       "opts": [
+        "គាត់ចេញទៅមើលទ្វារយូរពេក",
+        "ភ្លើងខ្លាំងតាំងពីដំបូង",
+        "ខ្វះទឹក"
+       ]
+      }
+     },
+     {
+      "q": "Qu'y avait-il devant la porte ?",
+      "opts": [
+       "un éclat de pierre",
+       "une lettre",
+       "un voisin"
+      ],
+      "km": {
+       "q": "មានអ្វីនៅមុខទ្វារ?",
+       "opts": [
+        "បំណែកថ្ម",
+        "សំបុត្រ",
+        "អ្នកជិតខាង"
+       ]
+      }
+     },
+     {
+      "q": "Qu'a mangé l'auteur finalement ?",
+      "opts": [
+       "du pain",
+       "une bonne soupe",
+       "rien du tout"
+      ],
+      "km": {
+       "q": "ចុងក្រោយ គាត់ហូបអ្វី?",
+       "opts": [
+        "នំបុ័ង",
+        "សម្លឆ្ងាញ់",
+        "គ្មានអ្វីសោះ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សម្ល",
+       "la soupe, le ragout"
+      ],
+      [
+       "ឆៅ",
+       "cru"
+      ],
+      [
+       "រឹង",
+       "dur"
+      ],
+      [
+       "កំពប់",
+       "se renverser"
+      ],
+      [
+       "បែក",
+       "se casser"
+      ],
+      [
+       "ប្រញាប់",
+       "se dépêcher"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« La soupe s'est renversée. »",
+     "opts": [
+      "សម្លកំពប់ហើយ",
+      "សម្លឆ្អិនហើយ",
+      "សម្លត្រជាក់ហើយ"
+     ],
+     "a": "សម្លកំពប់ហើយ",
+     "km": {
+      "q": "ឆ្មាលោតឡើងលើតុ។ ឥឡូវ សម្លនៅលើដី!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សាច់នេះរឹងណាស់ ខ្ញុំទំពារមិនបានទេ",
+     "q": "Quel est le problème avec la viande ?",
+     "opts": [
+      "on n'arrive pas à la mâcher",
+      "elle est encore crue à l'intérieur",
+      "elle est trop salée"
+     ],
+     "a": "on n'arrive pas à la mâcher",
+     "km": {
+      "q": "សាច់នេះមានបញ្ហាអី?",
+      "opts": [
+       "ធ្មេញខាំមិនដាច់",
+       "មិនទាន់ឆ្អិន",
+       "ប្រៃពេក"
+      ],
+      "a": "ធ្មេញខាំមិនដាច់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Salma Saldean",
+      "H": "Zargh"
+     },
+     "v": "f",
+     "line": "ហេតុអីមិនហូប?",
+     "fr": "Pourquoi tu ne manges pas ?",
+     "opts": [
+      "ខ្ញុំហូបមិនកើតទេ វាហឹរពេក",
+      "ខ្ញុំហូបមិនកើតទេ វាឆ្ងាយពេក",
+      "ខ្ញុំហូបមិនកើតទេ វាថោកពេក"
+     ],
+     "a": "ខ្ញុំហូបមិនកើតទេ វាហឹរពេក"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរកកូនសោ___ឃើញទេ វាបាត់ហើយ",
+     "fr": "Je ne trouve pas la clé, elle a disparu.",
+     "opts": [
+      "មិន",
+      "លែង",
+      "កុំ"
+     ],
+     "a": "មិន"
+    },
+    {
+     "t": "o",
+     "fr": "Le verre est tombé et s'est cassé.",
+     "words": [
+      "កែវ",
+      "ធ្លាក់",
+      "ហើយ",
+      "បែក"
+     ],
+     "km": {
+      "fr": "ក្មេងរត់ប៉ះតុ… ប្រាវ! កែវនៅលើដី ជាបំណែក។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Bon à manger",
+      "À jeter"
+     ],
+     "items": [
+      [
+       "ឆ្អិន",
+       0
+      ],
+      [
+       "ទន់",
+       0
+      ],
+      [
+       "ស្រស់",
+       0
+      ],
+      [
+       "ក្រអូប",
+       0
+      ],
+      [
+       "ផ្អូម",
+       1
+      ],
+      [
+       "ខ្លោច",
+       1
+      ],
+      [
+       "ស្អុយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ហូបបាន",
+       "ត្រូវបោះចោល"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le poulet est encore cru. »",
+     "toks": [
+      "មាន់",
+      "នៅ",
+      "ឆ្អិន"
+     ],
+     "bad": 2,
+     "fix": "មាន់នៅឆៅ",
+     "km": {
+      "ctx": "នៅខាងក្នុង សាច់នៅពណ៌ផ្កាឈូក ហើយមានឈាម។ ត្រូវដុតម្ដងទៀត។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « se dépêcher » en khmer.",
+     "a": [
+      "ប្រញាប់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យឺតហើយ! យើងត្រូវទៅលឿនៗ៖ យើង… (ប្រ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សម្លកំពប់អស់ហើយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je n'arrive pas à finir ce plat. »",
+     "opts": [
+      "ខ្ញុំហូបម្ហូបនេះមិនអស់ទេ",
+      "ខ្ញុំរកម្ហូបនេះមិនឃើញទេ",
+      "ខ្ញុំមិនចង់ទិញម្ហូបនេះទេ"
+     ],
+     "a": "ខ្ញុំហូបម្ហូបនេះមិនអស់ទេ",
+     "km": {
+      "q": "ចានធំណាស់! ខ្ញុំឆ្អែតហើយ តែនៅសល់ពាក់កណ្ដាល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំហូបបាយនេះ វាផ្អូមហើយ វាមានក្លិនមិនល្អ",
+     "q": "Pourquoi ne faut-il pas manger ce riz ?",
+     "opts": [
+      "il a tourné",
+      "il est trop chaud",
+      "il est à quelqu'un d'autre"
+     ],
+     "a": "il a tourné",
+     "km": {
+      "q": "ហេតុអីកុំហូបបាយនេះ?",
+      "opts": [
+       "វាខូចហើយ",
+       "វាក្ដៅពេក",
+       "វាជារបស់អ្នកផ្សេង"
+      ],
+      "a": "វាខូចហើយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំព្យាយាមបើកទ្វារ តែបើក___បាន",
+     "fr": "J'ai essayé d'ouvrir la porte, mais je n'y suis pas arrivé.",
+     "opts": [
+      "មិន",
+      "កុំ",
+      "ដែល"
+     ],
+     "a": "មិន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Heather",
+      "H": "Aubergiste Boorand Plainswind"
+     },
+     "v": "f",
+     "line": "បងចេះធ្វើសម្លម្ជូរទេ?",
+     "fr": "Tu sais faire la soupe aigre ?",
+     "opts": [
+      "ចេះ តែម្សិលមិញ ខ្ញុំភ្លេចដាក់អំបិល",
+      "ចេះ តែម្សិលមិញ ខ្ញុំទៅមើលកុនជាមួយមិត្ត",
+      "ចេះ តែម្សិលមិញ ជាថ្ងៃសៅរ៍"
+     ],
+     "a": "ចេះ តែម្សិលមិញ ខ្ញុំភ្លេចដាក់អំបិល"
+    },
+    {
+     "t": "o",
+     "fr": "Lave tes mains avant de manger.",
+     "words": [
+      "លាងដៃ",
+      "មុនពេល",
+      "ហូបបាយ"
+     ],
+     "km": {
+      "fr": "អ្នកទើបតែលេងជាមួយឆ្កែ។ ដៃអ្នកកខ្វក់ណាស់!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « cru » en khmer.",
+     "a": [
+      "ឆៅ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សាច់ដែលមិនទាន់ចម្អិន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il a mangé trop vite et il a vomi. »",
+     "opts": [
+      "គាត់ហូបលឿនពេក ហើយក្អួត",
+      "គាត់ហូបយឺតពេក ហើយគេង",
+      "គាត់មិនហូប ហើយឃ្លាន"
+     ],
+     "a": "គាត់ហូបលឿនពេក ហើយក្អួត",
+     "km": {
+      "q": "ប្រាំចានក្នុងដប់នាទី! ឥឡូវ គាត់ឈឺពោះ ហើយម្ហូបចេញមកវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដោយសារខ្ញុំប្រញាប់ ខ្ញុំដាក់ស្ករជំនួសអំបិល",
+     "q": "Quelle erreur a-t-il faite ?",
+     "opts": [
+      "il a confondu le sucre et le sel",
+      "il a oublié de mettre la viande",
+      "il a cassé un plat"
+     ],
+     "a": "il a confondu le sucre et le sel",
+     "km": {
+      "q": "គាត់ធ្វើខុសអ្វី?",
+      "opts": [
+       "ច្រឡំរបស់ផ្អែម និងរបស់ប្រៃ",
+       "ភ្លេចសាច់",
+       "ធ្វើឲ្យចានបែក"
+      ],
+      "a": "ច្រឡំរបស់ផ្អែម និងរបស់ប្រៃ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette viande est tendre, c'est délicieux. »",
+     "toks": [
+      "សាច់នេះ",
+      "រឹង",
+      "ឆ្ងាញ់",
+      "ណាស់"
+     ],
+     "bad": 1,
+     "fix": "សាច់នេះទន់ឆ្ងាញ់ណាស់",
+     "km": {
+      "ctx": "ខ្ញុំមិនបាច់ប្រើកាំបិតទេ! វាស្រួលហូបណាស់។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ចានបី___ហើយ ត្រូវទិញថ្មី",
+     "fr": "Trois assiettes se sont cassées, il faut en racheter.",
+     "opts": [
+      "បែក",
+      "កំពប់",
+      "ផ្អូម"
+     ],
+     "a": "បែក"
+    },
+    {
+     "t": "c",
+     "q": "« Ajoute un peu de sauce de poisson. »",
+     "opts": [
+      "ថែមទឹកត្រីបន្តិច",
+      "ដកទឹកត្រីចេញ",
+      "កុំដាក់ទឹកត្រី"
+     ],
+     "a": "ថែមទឹកត្រីបន្តិច",
+     "km": {
+      "q": "សម្លសាបបន្តិច។ វាខ្វះរសជាតិប្រៃ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Salma Saldean",
+      "H": "Zargh"
+     },
+     "v": "f",
+     "line": "សម្លយ៉ាងម៉េចដែរ?",
+     "fr": "Alors, la soupe ?",
+     "opts": [
+      "និយាយត្រង់ វាខ្លោចបន្តិច",
+      "និយាយត្រង់ វាអាយុដប់ឆ្នាំ",
+      "និយាយត្រង់ វានៅខាងឆ្វេង"
+     ],
+     "a": "និយាយត្រង់ វាខ្លោចបន្តិច"
+    },
+    {
+     "t": "o",
+     "fr": "On a cherché le chien partout, sans le trouver.",
+     "words": [
+      "យើង",
+      "រកឆ្កែ",
+      "គ្រប់ទីកន្លែង",
+      "តែរក",
+      "មិនឃើញ"
+     ],
+     "km": {
+      "fr": "វាយកមាន់ទៅបាត់! ក្រោមតុ ក្នុងសួន តាមផ្លូវ… គ្មានទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំហូបមិនអស់ទេ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Deux marchés, un seul prix juste",
+   "giver": {
+    "A": "Gryan Stoutmantle",
+    "H": "Sergra Darkthorn"
+   },
+   "story": "Depuis l'incendie, tout augmente. À l'étal de gauche, le riz est moins cher mais dur ; à droite, il est bon, mais le vendeur ne rend jamais la monnaie exacte. Apprends à comparer, à marchander et à réclamer.",
+   "km": {
+    "title": "ផ្សារពីរ តម្លៃមួយត្រឹមត្រូវ",
+    "story": "តាំងពីភ្លើងឆេះ អ្វីៗឡើងថ្លៃ។ តូបខាងឆ្វេង អង្ករថោក តែរឹង។ តូបខាងស្ដាំ អង្ករល្អ តែអ្នកលក់អាប់លុយមិនគ្រប់។ រៀនប្រៀបធៀប តថ្លៃ និងតវ៉ា។"
+   },
+   "co": {
+    "title": "{r:Le client¦La cliente} en armure",
+    "km": {
+     "title": "អ្នកទិញពាក់អាវដែក"
+    },
+    "lines": [
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "អញ្ជើញ! យកអី?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ខ្ញុំចង់បាន… វត្ថុពណ៌ស តូចៗ។ គេចម្អិនជាមួយទឹក។ គេហូបវារាល់ថ្ងៃ។"
+     },
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "អង្ករឬ? មួយគីឡូបួនពាន់រៀល។"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "បាទ អង្ករ។ អរគុណ។ ខ្ញុំធ្លាប់ដឹងពាក្យនេះ។"
+     },
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "ចាំសិន! លុយអាប់! អ្នកឲ្យខ្ញុំច្រើនពេក!"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ទុកចុះ។ អ្នកទើបតែឲ្យខ្ញុំនូវអ្វីដែលមានតម្លៃជាង។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pourquoi la vendeuse doit-elle deviner ?",
+      "opts": [
+       "{r:il¦elle} a oublié le mot « riz »",
+       "{r:il¦elle} parle une autre langue",
+       "{r:il¦elle} parle trop bas"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកលក់ត្រូវទាយ?",
+       "opts": [
+        "គាត់ភ្លេចពាក្យមួយ",
+        "គាត់និយាយភាសាផ្សេង",
+        "គាត់និយាយតិចៗពេក"
+       ]
+      }
+     },
+     {
+      "q": "Que fait-{r:il¦elle} de la monnaie ?",
+      "opts": [
+       "{r:il¦elle} la laisse",
+       "{r:il¦elle} la recompte",
+       "{r:il¦elle} la réclame"
+      ],
+      "km": {
+       "q": "គាត់ធ្វើអីជាមួយលុយអាប់?",
+       "opts": [
+        "មិនយក",
+        "រាប់ម្ដងទៀត",
+        "ទារ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui a plus de valeur pour {r:lui¦elle} ?",
+      "opts": [
+       "le mot qu'on lui a rendu",
+       "le riz de bonne qualité",
+       "un prix plus bas"
+      ],
+      "km": {
+       "q": "អ្វីមានតម្លៃជាងសម្រាប់គាត់?",
+       "opts": [
+        "ពាក្យដែលគេប្រាប់គាត់វិញ",
+        "អង្ករល្អ",
+        "តម្លៃថោក"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "តូប",
+       "l'étal, le stand"
+      ],
+      [
+       "តថ្លៃ",
+       "marchander"
+      ],
+      [
+       "ចុះថ្លៃ",
+       "baisser le prix"
+      ],
+      [
+       "ឡើងថ្លៃ",
+       "devenir plus cher"
+      ],
+      [
+       "លុយអាប់",
+       "la monnaie (rendue)"
+      ],
+      [
+       "តវ៉ា",
+       "réclamer, protester"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il faut au moins deux kilos de riz. »",
+     "opts": [
+      "ត្រូវការអង្ករយ៉ាងតិចពីរគីឡូ",
+      "ត្រូវការអង្ករយ៉ាងច្រើនពីរគីឡូ",
+      "ត្រូវការអង្ករតិចជាងពីរគីឡូ"
+     ],
+     "a": "ត្រូវការអង្ករយ៉ាងតិចពីរគីឡូ",
+     "km": {
+      "q": "មានភ្ញៀវដប់នាក់។ មួយគីឡូមិនគ្រប់ទេ។ ពីរគីឡូ ឬច្រើនជាង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "តូបនេះថោកជាង តែត្រីមិនសូវស្រស់ទេ",
+     "q": "Que dit-on de cet étal ?",
+     "opts": [
+      "c'est moins cher, mais moins frais",
+      "c'est un peu cher, mais excellent",
+      "c'est fermé aujourd'hui"
+     ],
+     "a": "c'est moins cher, mais moins frais",
+     "km": {
+      "q": "តូបនេះយ៉ាងម៉េច?",
+      "opts": [
+       "តម្លៃល្អ តែគុណភាពមិនល្អ",
+       "ថ្លៃ តែល្អណាស់",
+       "បិទថ្ងៃនេះ"
+      ],
+      "a": "តម្លៃល្អ តែគុណភាពមិនល្អ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gryan Stoutmantle",
+      "H": "Sergra Darkthorn"
+     },
+     "v": "m",
+     "line": "បួនម៉ឺនរៀល ចុះមិនបានទេ!",
+     "fr": "Quarante mille riels, je ne peux pas baisser !",
+     "opts": [
+      "ថ្លៃពេក! តូបនោះលក់តែបីម៉ឺន",
+      "ឆ្ងាញ់ពេក! ខ្ញុំហូបអស់ហើយ",
+      "ឆ្ងាយពេក! ខ្ញុំជិះកង់មក"
+     ],
+     "a": "ថ្លៃពេក! តូបនោះលក់តែបីម៉ឺន"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំឲ្យម៉ឺនរៀល ម្ហូបថ្លៃប្រាំពាន់ តែគាត់ភ្លេចឲ្យ___",
+     "fr": "J'ai donné dix mille riels pour un plat à cinq mille, mais il a oublié la monnaie.",
+     "opts": [
+      "លុយអាប់",
+      "តូប",
+      "ទឹកត្រី"
+     ],
+     "a": "លុយអាប់"
+    },
+    {
+     "t": "o",
+     "fr": "Le prix du riz a encore augmenté.",
+     "words": [
+      "អង្ករ",
+      "ឡើងថ្លៃ",
+      "ម្ដងទៀត",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "ខែមុន បីពាន់រៀលមួយគីឡូ។ ខែនេះ បួនពាន់!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le client dit",
+      "Le vendeur dit"
+     ],
+     "items": [
+      [
+       "ចុះថ្លៃបានទេ?",
+       0
+      ],
+      [
+       "តូបនោះថោកជាង",
+       0
+      ],
+      [
+       "អាប់លុយខុសហើយ",
+       0
+      ],
+      [
+       "ថ្លៃពេក",
+       0
+      ],
+      [
+       "ទិញពីរ ថែមមួយ",
+       1
+      ],
+      [
+       "ត្រីស្រស់ៗ!",
+       1
+      ],
+      [
+       "អរគុណ មកទៀតណា",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អ្នកទិញ",
+       "អ្នកលក់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Tu peux inviter cinq personnes au plus. »",
+     "toks": [
+      "អ្នក",
+      "អាចអញ្ជើញ",
+      "យ៉ាងតិច",
+      "ប្រាំនាក់"
+     ],
+     "bad": 2,
+     "fix": "អ្នកអាចអញ្ជើញយ៉ាងច្រើនប្រាំនាក់",
+     "km": {
+      "ctx": "តុយើងតូច។ មានតែកៅអីប្រាំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'étal » en khmer.",
+     "a": [
+      "តូប"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ហាងតូចមួយនៅក្នុងផ្សារ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "តូបនោះថោកជាងបន្តិច"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Les deux étals ont le même prix. »",
+     "opts": [
+      "តម្លៃនៅតូបទាំងពីរស្មើគ្នា",
+      "តូបមួយថ្លៃជាងតូបមួយទៀត",
+      "តូបទាំងពីរបិទហើយ"
+     ],
+     "a": "តម្លៃនៅតូបទាំងពីរស្មើគ្នា",
+     "km": {
+      "q": "ខាងឆ្វេង៖ ម្ភៃប្រាំពាន់។ ខាងស្ដាំ៖ ពីរម៉ឺនប្រាំពាន់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើយកបីគីឡូ ខ្ញុំចុះថ្លៃឲ្យប្រាំពាន់រៀល",
+     "q": "À quelle condition baisse-t-il son prix ?",
+     "opts": [
+      "si on en prend trois kilos",
+      "si on revient demain",
+      "si on paie en dollars"
+     ],
+     "a": "si on en prend trois kilos",
+     "km": {
+      "q": "ពេលណាគាត់ចុះថ្លៃ?",
+      "opts": [
+       "ពេលទិញច្រើន",
+       "ពេលត្រឡប់មកស្អែក",
+       "ពេលបង់ជាដុល្លារ"
+      ],
+      "a": "ពេលទិញច្រើន"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំត___យូរណាស់ ទើបគាត់ចុះឲ្យមួយពាន់",
+     "fr": "J'ai marchandé longtemps avant qu'il ne baisse de mille riels.",
+     "opts": [
+      "ថ្លៃ",
+      "លុយ",
+      "ម្ហូប"
+     ],
+     "a": "ថ្លៃ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Fermier Saldean",
+      "H": "Helbrim"
+     },
+     "v": "m",
+     "line": "លុយអាប់គ្រប់ហើយឬនៅ?",
+     "fr": "Le compte est bon ?",
+     "opts": [
+      "អត់ទេ នៅខ្វះពីរពាន់រៀល",
+      "អត់ទេ នៅឆ្ងាយពីផ្ទះ",
+      "អត់ទេ នៅលីវដដែល"
+     ],
+     "a": "អត់ទេ នៅខ្វះពីរពាន់រៀល"
+    },
+    {
+     "t": "o",
+     "fr": "Le client proteste, car le poisson n'est pas frais.",
+     "words": [
+      "អ្នកទិញ",
+      "តវ៉ា",
+      "ព្រោះ",
+      "ត្រី",
+      "មិនស្រស់"
+     ],
+     "km": {
+      "fr": "គាត់បើកកញ្ចប់ ហើយធុំក្លិន… គាត់ត្រឡប់ទៅតូបវិញភ្លាម!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « marchander » en khmer.",
+     "a": [
+      "តថ្លៃ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្នកលក់ថាដប់ ខ្ញុំថាប្រាំបី គាត់ថាប្រាំបួន៖ យើង… (ត…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il en faut au moins trois. »",
+     "opts": [
+      "ត្រូវការយ៉ាងតិចបី",
+      "ត្រូវការយ៉ាងច្រើនបី",
+      "ត្រូវការតែបីប៉ុណ្ណោះ"
+     ],
+     "a": "ត្រូវការយ៉ាងតិចបី",
+     "km": {
+      "q": "បីក៏បាន បួនក៏បាន ប្រាំក៏បាន។ តែពីរមិនគ្រប់ទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឆ្នាំមុន ពងមាន់មួយប្រាំរយរៀល ឥឡូវប្រាំបីរយ",
+     "q": "Que s'est-il passé avec le prix des œufs ?",
+     "opts": [
+      "il a augmenté",
+      "il a baissé",
+      "il est resté le même"
+     ],
+     "a": "il a augmenté",
+     "km": {
+      "q": "តម្លៃពងមាន់យ៉ាងម៉េច?",
+      "opts": [
+       "ឡើង",
+       "ចុះ",
+       "នៅដដែល"
+      ],
+      "a": "ឡើង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Au marché, les prix ont baissé. »",
+     "toks": [
+      "នៅផ្សារ",
+      "តម្លៃ",
+      "ឡើង",
+      "ហើយ"
+     ],
+     "bad": 2,
+     "fix": "នៅផ្សារតម្លៃចុះហើយ",
+     "km": {
+      "ctx": "សប្ដាហ៍មុន ដប់ពាន់។ ថ្ងៃនេះ ប្រាំពីរពាន់។ ល្អណាស់!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "រង់ចាំ___ដប់នាទី អាហារមិនយូរជាងនេះទេ",
+     "fr": "Attendez dix minutes au plus, ce ne sera pas plus long.",
+     "opts": [
+      "យ៉ាងច្រើន",
+      "យ៉ាងតិច",
+      "ស្ទើរតែ"
+     ],
+     "a": "យ៉ាងច្រើន"
+    },
+    {
+     "t": "c",
+     "q": "« Vous vous êtes trompé en rendant la monnaie. »",
+     "opts": [
+      "លោកអាប់លុយខុសហើយ",
+      "លោកឡើងថ្លៃហើយ",
+      "លោកភ្លេចដាក់អំបិលហើយ"
+     ],
+     "a": "លោកអាប់លុយខុសហើយ",
+     "km": {
+      "q": "ខ្ញុំឲ្យម្ភៃដុល្លារ។ ម្ហូបប្រាំដុល្លារ។ គាត់ឲ្យខ្ញុំវិញតែដប់។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Verna Furlbrow",
+      "H": "Tonga Runetotem"
+     },
+     "v": "f",
+     "line": "ហេតុអីមិនទិញនៅតូបមុខនេះ?",
+     "fr": "Pourquoi ne pas acheter à cet étal-là ?",
+     "opts": [
+      "ព្រោះអ្នកលក់មិនដែលចុះថ្លៃទេ",
+      "ព្រោះអ្នកលក់មានឆ្មាពីរក្បាល",
+      "ព្រោះអ្នកលក់ជាកូនពៅ"
+     ],
+     "a": "ព្រោះអ្នកលក់មិនដែលចុះថ្លៃទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Achète-m'en au plus deux kilos.",
+     "words": [
+      "ទិញឲ្យខ្ញុំ",
+      "យ៉ាងច្រើន",
+      "ពីរគីឡូ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំមានលុយតិច ហើយទូទឹកកកតូច។ កុំយកច្រើនពេក។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមចុះថ្លៃបន្តិចបានទេ?"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Dire non sans blesser",
+   "giver": {
+    "A": "Aubergiste Heather",
+    "H": "Aubergiste Boorand Plainswind"
+   },
+   "story": "Ici, refuser un plat, c'est presque refuser une main tendue. L'aubergiste a mis tout son cœur dans la bouillie. Elle est immangeable. Apprends à décliner avec grâce, et à demander autre chose à la place.",
+   "km": {
+    "title": "បដិសេធដោយមិនធ្វើឲ្យគេអន់ចិត្ត",
+    "story": "នៅទីនេះ បដិសេធម្ហូប ដូចជាបដិសេធដៃដែលគេហុចមក។ ម្ចាស់ផ្ទះសំណាក់ធ្វើបបរដោយអស់ពីចិត្ត។ វាហូបមិនកើតទេ។ រៀនបដិសេធដោយទន់ភ្លន់ ហើយសុំអ្វីផ្សេងវិញ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Règles de la table",
+     "title": "ច្បាប់លើតុ",
+     "lines": [
+      "សូមស្វាគមន៍មកកាន់តុរបស់យើង!",
+      "១. មុនហូប អញ្ជើញមនុស្សចាស់ពិសាមុន។",
+      "២. បើមិនចូលចិត្តម្ហូបណា កុំនិយាយថាមិនឆ្ងាញ់។ និយាយថា « ខ្ញុំសាកបន្តិចហើយ អរគុណ »។",
+      "៣. ទុកអាហារបន្តិចក្នុងចាន ដើម្បីបង្ហាញថាឆ្អែត។",
+      "៤. កុំបដិសេធតែឬទឹក៖ វាជាការស្វាគមន៍។",
+      "៥. បើមានជនចម្លែកអង្គុយម្នាក់ឯង ហៅគាត់មកហូបជាមួយ។"
+     ],
+     "km": {
+      "label": "ក្ដារប្រកាស"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qui commence à manger ?",
+      "opts": [
+       "les plus âgés",
+       "les invités",
+       "les enfants"
+      ],
+      "km": {
+       "q": "អ្នកណាហូបមុនគេ?",
+       "opts": [
+        "ចាស់ទុំ",
+        "ភ្ញៀវ",
+        "ក្មេងៗ"
+       ]
+      }
+     },
+     {
+      "q": "Que dire d'un plat qu'on n'aime pas ?",
+      "opts": [
+       "qu'on y a gouté, merci",
+       "qu'il n'est pas bon",
+       "rien, il faut partir"
+      ],
+      "km": {
+       "q": "បើមិនចូលចិត្តម្ហូប និយាយយ៉ាងម៉េច?",
+       "opts": [
+        "ថាបានភ្លក់ហើយ អរគុណ",
+        "ថាមិនឆ្ងាញ់",
+        "មិនបាច់និយាយ ចេញទៅ"
+       ]
+      }
+     },
+     {
+      "q": "Que faire d'un inconnu seul à sa table ?",
+      "opts": [
+       "l'inviter à la nôtre",
+       "le laisser tranquille",
+       "lui apporter l'addition"
+      ],
+      "km": {
+       "q": "បើមានជនចម្លែកអង្គុយម្នាក់ឯង ធ្វើអ្វី?",
+       "opts": [
+        "អញ្ជើញគាត់មកជាមួយ",
+        "ទុកគាត់នៅស្ងៀម",
+        "គិតលុយគាត់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពិសា",
+       "manger"
+      ],
+      [
+       "ទទួលទាន",
+       "manger, prendre (soutenu)"
+      ],
+      [
+       "បបរ",
+       "la bouillie de riz"
+      ],
+      [
+       "បាយឆា",
+       "le riz sauté"
+      ],
+      [
+       "គុយទាវ",
+       "la soupe de nouilles"
+      ],
+      [
+       "បដិសេធ",
+       "refuser"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Merci, mais je n'ai plus faim. »",
+     "opts": [
+      "អរគុណ ប៉ុន្តែខ្ញុំឆ្អែតហើយ",
+      "អរគុណ ប៉ុន្តែខ្ញុំឃ្លានណាស់",
+      "អរគុណ ប៉ុន្តែខ្ញុំយឺតហើយ"
+     ],
+     "a": "អរគុណ ប៉ុន្តែខ្ញុំឆ្អែតហើយ",
+     "km": {
+      "q": "គេចង់ឲ្យខ្ញុំហូបចានទីបី។ ពោះខ្ញុំពេញហើយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនហូបសាច់ទេ សុំគុយទាវបន្លែវិញបានទេ?",
+     "q": "Que veut ce client ?",
+     "opts": [
+      "des nouilles aux légumes, à la place",
+      "une double part de viande, bien cuite",
+      "l'addition"
+     ],
+     "a": "des nouilles aux légumes, à la place",
+     "km": {
+      "q": "អ្នកញ៉ាំនេះចង់បានអី?",
+      "opts": [
+       "គុយទាវគ្មានសាច់",
+       "សាច់ពីរចាន",
+       "គិតលុយ"
+      ],
+      "a": "គុយទាវគ្មានសាច់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Heather",
+      "H": "Aubergiste Boorand Plainswind"
+     },
+     "v": "f",
+     "line": "អញ្ជើញពិសាទៀត!",
+     "fr": "Reprenez-en, je vous en prie !",
+     "opts": [
+      "អរគុណច្រើន ឆ្ងាញ់ណាស់ តែខ្ញុំឆ្អែតហើយ",
+      "អរគុណច្រើន ឆ្ងាយណាស់ តែខ្ញុំចូលចិត្តដើរ",
+      "អរគុណច្រើន ថ្លៃណាស់ តែខ្ញុំលក់"
+     ],
+     "a": "អរគុណច្រើន ឆ្ងាញ់ណាស់ តែខ្ញុំឆ្អែតហើយ"
+    },
+    {
+     "t": "g",
+     "q": "អត់មានបាយឆាទេ ខ្ញុំយកបបរ___",
+     "fr": "Il n'y a pas de riz sauté ? Alors je prends de la bouillie à la place.",
+     "opts": [
+      "វិញ",
+      "ទៀត",
+      "ដែរ"
+     ],
+     "a": "វិញ"
+    },
+    {
+     "t": "o",
+     "fr": "Grand-mère, mangez pendant que c'est chaud.",
+     "words": [
+      "យាយ",
+      "អញ្ជើញ",
+      "ពិសា",
+      "ពេលនៅក្ដៅ"
+     ],
+     "km": {
+      "fr": "ចានសម្លនៅលើតុ។ និយាយដោយគោរព ជាមួយមនុស្សចាស់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Poli avec un ancien",
+      "Entre copains"
+     ],
+     "items": [
+      [
+       "អញ្ជើញពិសា",
+       0
+      ],
+      [
+       "សូមទទួលទាន",
+       0
+      ],
+      [
+       "លោកយាយ អញ្ជើញ",
+       0
+      ],
+      [
+       "មកហូប!",
+       1
+      ],
+      [
+       "ហូបអី?",
+       1
+      ],
+      [
+       "អស់ហើយ ឯង!",
+       1
+      ],
+      [
+       "ទៅហូបបាយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "គួរសម",
+       "ជាមួយមិត្ត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je refuse poliment. »",
+     "toks": [
+      "ខ្ញុំ",
+      "តវ៉ា",
+      "ដោយ",
+      "គួរសម"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំបដិសេធដោយគួរសម",
+     "km": {
+      "ctx": "ខ្ញុំញញឹម ហើយនិយាយថា « អរគុណ តែអត់ទេ »។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la bouillie de riz » en khmer.",
+     "a": [
+      "បបរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អង្ករ និងទឹកច្រើន។ គេហូបវាពេលឈឺ ឬពេលព្រឹក។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អញ្ជើញពិសាសម្លក្ដៅៗ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« À un ancien, on ne dit pas « ហូប », on dit : »",
+     "opts": [
+      "ពិសា",
+      "ផឹក",
+      "លាង"
+     ],
+     "a": "ពិសា",
+     "km": {
+      "q": "ពាក្យគួរសមសម្រាប់អញ្ជើញគេញ៉ាំ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សុំទោស ខ្ញុំអាលែកស៊ីនឹងត្រី ខ្ញុំសុំបាយឆាវិញ",
+     "q": "Pourquoi change-t-il de plat ?",
+     "opts": [
+      "le poisson le rend malade",
+      "le poisson est trop cher",
+      "il n'y a plus de poisson"
+     ],
+     "a": "le poisson le rend malade",
+     "km": {
+      "q": "ហេតុអីគាត់ប្ដូរម្ហូប?",
+      "opts": [
+       "ត្រីធ្វើឲ្យគាត់ឈឺ",
+       "ត្រីថ្លៃ",
+       "អស់ត្រី"
+      ],
+      "a": "ត្រីធ្វើឲ្យគាត់ឈឺ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សូមកុំ___ទៅ ខ្ញុំធ្វើម្ហូបនេះសម្រាប់អ្នក",
+     "fr": "Ne refusez pas, j'ai fait ce plat pour vous.",
+     "opts": [
+      "បដិសេធ",
+      "ប្រញាប់",
+      "ថែម"
+     ],
+     "a": "បដិសេធ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Verna Furlbrow",
+      "H": "Tonga Runetotem"
+     },
+     "v": "f",
+     "line": "ម៉េចក៏ហូបតិចម្ល៉េះ?",
+     "fr": "Pourquoi manges-tu si peu ?",
+     "opts": [
+      "ខ្ញុំទើបតែហូបនៅផ្ទះ តែវាឆ្ងាញ់ណាស់",
+      "ខ្ញុំទើបតែទិញស្បែកជើង តែវាតូច",
+      "ខ្ញុំទើបតែក្រោក តែវាភ្លៀង"
+     ],
+     "a": "ខ្ញុំទើបតែហូបនៅផ្ទះ តែវាឆ្ងាញ់ណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Ne vous dépêchez pas, mangez tranquillement.",
+     "words": [
+      "កុំប្រញាប់",
+      "ពិសា",
+      "យឺតៗ",
+      "ទៅ"
+     ],
+     "km": {
+      "fr": "ភ្ញៀវហូបលឿនពេក។ យើងមានពេលច្រើនទេតើ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la soupe de nouilles » en khmer.",
+     "a": [
+      "គុយទាវ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អាហារពេលព្រឹកដ៏ល្បីនៅកម្ពុជា៖ ទឹកស៊ុប សាច់ និងសរសៃសៗ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Donne-moi plutôt du thé. »",
+     "opts": [
+      "ឲ្យតែខ្ញុំវិញ",
+      "ឲ្យតែខ្ញុំទៀត",
+      "កុំឲ្យតែខ្ញុំ"
+     ],
+     "a": "ឲ្យតែខ្ញុំវិញ",
+     "km": {
+      "q": "គេយកកាហ្វេមក។ ខ្ញុំមិនផឹកកាហ្វេទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅអាហារដ្ឋាននេះ គេសរសេរថា « ទទួលទាន » មិនមែន « ហូប » ទេ",
+     "q": "Quelle sorte d'endroit est-ce ?",
+     "opts": [
+      "un restaurant assez chic",
+      "un étal au bord de la rue",
+      "une cantine d'école"
+     ],
+     "a": "un restaurant assez chic",
+     "km": {
+      "q": "កន្លែងនេះយ៉ាងម៉េច?",
+      "opts": [
+       "ប្រណិតបន្តិច",
+       "នៅតាមផ្លូវ",
+       "ក្នុងសាលារៀន"
+      ],
+      "a": "ប្រណិតបន្តិច"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je voudrais du riz sauté, à la place des nouilles. »",
+     "toks": [
+      "ខ្ញុំ",
+      "យកបាយឆា",
+      "ទៀត",
+      "មិនយកគុយទាវទេ"
+     ],
+     "bad": 2,
+     "fix": "ខ្ញុំយកបាយឆាវិញមិនយកគុយទាវទេ",
+     "km": {
+      "ctx": "ដំបូង គាត់កុម្ម៉ង់គុយទាវ។ ឥឡូវ គាត់ប្ដូរចិត្ត។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "លោកតា អញ្ជើញ___បាយ",
+     "fr": "Grand-père, venez manger, je vous prie.",
+     "opts": [
+      "ពិសា",
+      "ហូប",
+      "ផឹក"
+     ],
+     "a": "ពិសា"
+    },
+    {
+     "t": "c",
+     "q": "« C'était très bon, mais je n'arrive pas à finir. »",
+     "opts": [
+      "ឆ្ងាញ់ណាស់ តែខ្ញុំហូបមិនអស់ទេ",
+      "មិនឆ្ងាញ់ទេ តែខ្ញុំហូបអស់ហើយ",
+      "ឆ្ងាញ់ណាស់ ខ្ញុំសុំថែមមួយចាន"
+     ],
+     "a": "ឆ្ងាញ់ណាស់ តែខ្ញុំហូបមិនអស់ទេ",
+     "km": {
+      "q": "អ្នកចូលចិត្តម្ហូប តែនៅសល់ពាក់កណ្ដាលចាន។ និយាយឲ្យពីរោះ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Heather",
+      "H": "Aubergiste Boorand Plainswind"
+     },
+     "v": "f",
+     "line": "ចុះម្នាក់នោះ គាត់មិនហូបអីទេឬ?",
+     "fr": "Et {r:lui¦elle}, là-bas, {r:il¦elle} ne mange rien ?",
+     "opts": [
+      "គាត់ទិញអង្ករ តែគាត់មិនចាំថាចម្អិនយ៉ាងម៉េចទេ",
+      "គាត់ទិញផ្ទះ តែគាត់មិនចាំថាថ្ងៃនេះជាថ្ងៃអ្វីទេ",
+      "គាត់ទិញសេះ តែគាត់មិនចេះអានទេ"
+     ],
+     "a": "គាត់ទិញអង្ករ តែគាត់មិនចាំថាចម្អិនយ៉ាងម៉េចទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Le riz sauté est fini, prenez autre chose.",
+     "words": [
+      "បាយឆា",
+      "អស់ហើយ",
+      "យកអ្វីផ្សេង",
+      "វិញ"
+     ],
+     "km": {
+      "fr": "ភ្ញៀវចុងក្រោយមកយឺត។ ឆ្នាំងទទេ!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អរគុណ ប៉ុន្តែខ្ញុំឆ្អែតហើយ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Golem moissonneur détraqué",
+   "H": "Boucher de Tranchebauge"
+  },
+  "story": {
+   "A": "Quelqu'un a réparé le golem, et mal : il moissonne les étals du marché. Pour l'arrêter, réclame, marchande, refuse, mais ne lui cède rien.",
+   "H": "Le boucher a ouvert son propre étal, et ses clients n'en reviennent pas. Réclame, marchande, refuse, mais ne lui cède rien."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "bomb",
+    "name": "Chaudière folle",
+    "win": "tu coupes la vapeur : riposte triple (3 crans)",
+    "lose": "l'explosion te touche, 35 PV",
+    "km": {
+     "name": "ចំហាយក្ដៅ",
+     "win": "អ្នកបិទចំហាយ៖ វាយតបបីដង",
+     "lose": "ផ្ទុះត្រូវអ្នក 35 PV"
+    }
+   },
+   "H": {
+    "id": "cleave",
+    "name": "Hachoir",
+    "win": "tu esquives la lame : riposte double",
+    "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions",
+    "km": {
+     "name": "កាំបិតធំ",
+     "win": "អ្នកគេចពីកាំបិត៖ វាយតបពីរដង",
+     "lose": "របួសធ្វើឲ្យអ្នកមិនជាសះស្បើយក្នុង ៣ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "មានគេជួសជុល golem តែជួសជុលមិនល្អ៖ វាច្រូតកាត់តូបក្នុងផ្សារ។ ដើម្បីបញ្ឈប់វា ត្រូវតវ៉ា តថ្លៃ បដិសេធ តែកុំឲ្យអ្វីវាសោះ។",
+    "H": "អ្នកកាប់សាច់បើកតូបផ្ទាល់ខ្លួន ហើយអតិថិជនរបស់វាមិនដែលត្រឡប់មកវិញទេ។ តវ៉ា តថ្លៃ បដិសេធ តែកុំឲ្យអ្វីវាសោះ។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  8,
+  11
+ ],
+ "dungeon": {
+  "A": "dm",
+  "H": "rfk"
+ }
+}

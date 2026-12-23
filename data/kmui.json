@@ -451,7 +451,25 @@
   "Volonté des Réprouvés": "ឆន្ទៈពួកខ្មោច",
   "Morsure du familier": "សត្វរបស់អ្នកខាំ",
   "Tir visé": "បាញ់តម្រង់",
-  "Colère de la lune": "កំហឹងព្រះច័ន្ទ"
+  "Colère de la lune": "កំហឹងព្រះច័ន្ទ",
+  "Journal du Rival": "កំណត់ហេតុគូប្រជែង",
+  "Commencer": "ចាប់ផ្ដើម",
+  "Mots rendus": "ពាក្យដែលបានប្រគល់វិញ",
+  "Revoir la scène": "មើលឈុតនេះម្ដងទៀត",
+  "à vivre": "មិនទាន់ដល់",
+  "Acte 1": "វគ្គទី ១",
+  "Écriture": "ការសរសេរ",
+  "Alphabet": "អក្សរក្រម",
+  "La suite arrive": "នៅមានត",
+  "Tu as fini les trois premières unités de l'acte 1.": "អ្នកបានចប់មេរៀនបីដំបូងហើយ។",
+  "+25 % d'XP et d'or": "XP និងប្រាក់ +២៥ %",
+  "+10 % d'XP et d'or": "XP និងប្រាក់ +១០ %",
+  "Mode de la Nouvelle Partie+": "របៀបលេង",
+  "Marchande": "អ្នកលក់",
+  "Vendeuse": "អ្នកលក់",
+  "Voyageur": "អ្នកដំណើរ",
+  "Inconnu": "ជនចម្លែក",
+  "Inconnue": "ជនចម្លែក"
  },
  "rx": [
   [
@@ -1153,6 +1171,14 @@
   [
    "^(.+) : \\+(\\d+) % d'XP \\((.+)\\)$",
    "@1៖ XP +$2 %"
+  ],
+  [
+   "^(\\d+) chapitres? sur (\\d+)$",
+   "ជំពូក #1/#2"
+  ],
+  [
+   "^(\\d+) mots? rendus?$",
+   "ពាក្យប្រគល់វិញ #1"
   ]
  ]
 }

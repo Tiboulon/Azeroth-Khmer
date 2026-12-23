@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -11,10 +11,12 @@ import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './aud
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
-import { setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
+import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
+import { ngReady, ngChild, sceneAfter, sceneList } from './ng.js';
+import { playScene, journalHTML, journalView } from './rival.js';
 import { setKmUI, setKmTable, addGloss } from './kmui.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
@@ -40,6 +42,8 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a2-10.q1': 'q20_cloak', 'a2-10.q3': 'q20_belt', 'a2-10.q5': 'q20_wrist',
   'a2-11.q1': 'q21_chest', 'a2-11.q3': 'q21_legs', 'a2-11.q5': 'q21_shoulders',
   'a2-12.q1': 'q22_head', 'a2-12.q3': 'q22_hands', 'a2-12.q5': 'q22_feet' };
+// Nouvelle Partie+ : trois quêtes par unité, et les mêmes pièces en version héroïque
+const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet' };
 // Quêtes d'A2 terminées avant que leur équipement n'existe (v0.81.0) : donné une seule fois, à l'ouverture suivante
 function questGearCatchUp(c) {
   const got = c.qgear = c.qgear || {}, out = [];
@@ -71,8 +75,8 @@ async function boot() {
     bg: id => { tab = 'bastion'; bpane = 'bg'; bgSel = id; hub(); coach(`[data-bg="${id}"]`, 'Ton jeton est offert. Au combat !'); },
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
-  setCreateUI({ select, modal, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
-  setMemUI({ enter: c => goPart(c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart('a1'); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
+  setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
+  setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart('a1'); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
@@ -160,11 +164,11 @@ async function loginReward(c) {
 
 /* ============ Sélection et création de personnage ============ */
 function select() {
-  S.cur = null; saveLocal(); delete document.body.dataset.f; setA2Run(false); goPart('a1', null);
+  S.cur = null; useCampaign(null); saveLocal(); delete document.body.dataset.f; setA2Run(false); goPart('a1', null);
   app.innerHTML = `
     <div class="center" style="padding-top:20px"><div class="row banners" style="justify-content:center;gap:26px">${banner('A', { width: 92 })}${banner('H', { width: 92 })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     <h3>Personnages</h3><div class="list" style="margin-bottom:16px">
-      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b><div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun personnage sur cet appareil.</p>'}
+      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b>${c.ng ? '<span class="ngtag">NP+</span>' : ''}<div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun personnage sur cet appareil.</p>'}
     </div>
     <button class="btn block pgo" data-new>Créer un personnage</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
@@ -180,6 +184,8 @@ async function restore() {
   document.body.append(bg);
   $('[data-x]', bg).onclick = () => bg.remove();
   $('[data-ok]', bg).onclick = async () => {
+    // code d'essai de la Nouvelle Partie+ : à partir du héros le plus avancé, sans attendre la fin de la partie A2
+    if (/^\s*rival\s*$/i.test($('#rc', bg).value)) { const o = S.chars.filter(x => !x.ng).sort((a, b) => b.xp - a.xp)[0]; if (!o) return void ($('#rerr', bg).textContent = 'Il faut d\'abord un héros : c\'est lui qui deviendra ton Rival.'); bg.remove(); return startNG(o, true); }
     try {
       const c = migrate(await decodeHearth($('#rc', bg).value));
       if (!c || !c.id || !c.cls) throw new Error('Code illisible.');
@@ -302,13 +308,16 @@ function themeOff() {
   document.getElementById('fx')?.remove();
 }
 
+let hubFor = null;
 function hub() {
   themeOff(); sceneArt = null;
   const c = me(); if (!c) return select();
+  if (useCampaign(c), hubFor !== c.id) { hubFor = c.id; memShare(c); saveLocal(); }   // changement de héros : sa campagne, et la Stèle commune
   bgAudio(c);
   document.body.dataset.f = c.faction;
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
-  setA2Run(false); goPart(tab === 'map' ? 'a1' : part()); trSoftOn(c);
+  if (tab === 'map' && c.ng) return ngView(c);
+  setA2Run(false); goPart(c.ng ? 'a2' : tab === 'map' ? 'a1' : part()); trSoftOn(c);
   setFx(c.opts.fx !== false);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   if (tab === 'city') tab = 'bastion';
@@ -351,6 +360,7 @@ function wirePartSwitch(c) {
 }
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
+  if (c.ng) { const s = ngScene(c); return s ? { kind: 'scene', id: s.id, label: sceneLabel(c, s) } : unitStep(c, () => true) || null; }
   const st = unitStep(c, isA1); if (st !== undefined) return st;
   if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'DELK A1 · la Voile sanglante' };
   if (!c.exam?.a1?.passed && !c.a2?.mode) return null;
@@ -396,7 +406,7 @@ const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.
 function stepPoster(c, nx) {
   if (!nx) return '';
   const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null;
-  const u = nx.u, art = u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  const u = nx.u, art = nx.kind === 'scene' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
   return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span><button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button></div>` : ''}
     <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>Continuer</button></div></div>`;
 }
@@ -437,6 +447,7 @@ function mapView(c) {
 // prochaine étape : l'ouvrir directement
 function goNext(c) {
   const nx = nextStep(c); if (!nx) return;
+  if (nx.kind === 'scene') return playScene(c, nx.id).then(hub);
   if (nx.kind === 'raid') raidView(nx.r.id); else if (nx.kind === 'exam2') examView('a2'); else if (nx.kind === 'cthun') cthunView(); else if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
 }
 function wireJourney(c) {
@@ -561,7 +572,7 @@ wire.char = c => {
 // Le grand choix : deux cartes de spécialisation, chacune avec son bonus de combat et ses 4 ultimes possibles
 function specPickHTML(c, tree, free) {
   const k = clsOf(c);
-  return `<div class="specpick"><div class="sptitle">Choisis ta voie</div><p class="small muted center">${free ? `Un choix qui change ta façon de combattre. Tu pourras le réinitialiser contre des pièces.` : 'Ton premier point de talent arrive avec la 2e unité de l\'A1.'}</p>
+  return `<div class="specpick"><div class="sptitle">Choisis ta voie</div><p class="small muted center">${free ? `Un choix qui change ta façon de combattre. Tu pourras le réinitialiser contre des pièces.` : 'Ton premier point de talent arrive avec ta 2e unité.'}</p>
     <div class="spcards">${tree.map(b => `<button class="spcard" data-spec="${b.id}" style="--sc:${b.color}" ${free ? '' : 'disabled'}>
       <span class="spimg">${icon(b.icon, { frame: false, size: 54, color: b.color })}</span>
       <b class="spname">${esc(k.name)} ${esc(b.name)}</b><span class="sptag">${esc(b.tag)}</span>
@@ -587,8 +598,8 @@ function talentsHTML(c) {
   const branch = b => `<div class="tbranch ${mine && mine !== b ? 'closed' : ''}"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>
     ${b.core.map((t, i) => tal(t, 'core', i + 1)).join('')}
     <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
-  return `${c.a2?.mode && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${(c.her?.own || []).length}/12${herFree(c) ? ` · ${herFree(c)} point${herFree(c) > 1 ? 's' : ''} à placer` : ''}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
-    <p class="small muted">${got} / 5 appris · un point toutes les 2 unités de l'A1.${earned ? ` <span style="color:#e8796c">Les ennemis s'adaptent : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} coup${hardN(c) > 1 ? 's' : ''} de plus à porter` : ''}.</span>` : ''}</p>
+  return `${(c.a2?.mode || c.ng && c.her?.own?.length) && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${(c.her?.own || []).length}/12${herFree(c) ? ` · ${herFree(c)} point${herFree(c) > 1 ? 's' : ''} à placer` : ''}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
+    <p class="small muted">${got} / 5 appris · un point toutes les 2 unités ${c.ng ? 'de l\'acte 1' : 'de l\'A1'}.${earned ? ` <span style="color:#e8796c">Les ennemis s'adaptent : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} coup${hardN(c) > 1 ? 's' : ''} de plus à porter` : ''}.</span>` : ''}</p>
     ${mine ? branch(mine) + tree.filter(b => b !== mine).map(b => `<details class="obr"><summary>L'autre voie : ${esc(b.name)}</summary>${branch(b)}</details>`).join('') : specPickHTML(c, tree, free)}
     ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}</div>`;
 }
@@ -619,9 +630,8 @@ function forgeSparks() {
   d.innerHTML = Array.from({ length: 22 }, () => { const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 130; return `<i style="--x:${Math.cos(a) * r | 0}px;--y:${Math.sin(a) * r * .8 - 30 | 0}px;--d:${(.45 + Math.random() * .5).toFixed(2)}s"></i>`; }).join('');
   document.body.append(d); setTimeout(() => d.remove(), 1100);
 }
-const CR_OWN = ['cw', 'cs', 'cc'];
 function bagJunk(c, k) {
-  if (itemWorn(c, k) || CR_OWN.includes(k) || item(k).set) return false;   // une pièce de set de raid peut servir plus tard   // l'arme, la chemise et la cape du métier ne se vendent pas
+  if (itemWorn(c, k) || OWN.includes(k) || item(k).set) return false;   // une pièce de set de raid peut servir plus tard   // l'arme, la chemise et la cape du métier ne se vendent pas
   const sl = item(k).slot;
   if (worth(c, 'hero', k) > worth(c, 'hero', c.eq[sl])) return false;
   // une recrue compte si l'objet améliore ce qu'elle porte déjà (ses emplacements vides se gèrent à la Caserne)
@@ -707,12 +717,12 @@ wire.bag = c => {
 let optTab = 'game';
 const swRow = (attr, on, title, sub) => `<button class="swr" ${attr} role="switch" aria-checked="${!!on}"><span class="grow"><b>${title}</b><span class="small muted">${sub}</span></span><i class="sw ${on ? 'on' : ''}"></i></button>`;
 function optView(c) {
-  const k = clsOf(c), M = A2_MODES.find(m => m.id === c.a2?.mode), body = {
+  const k = clsOf(c), M = A2_MODES.find(m => m.id === modeOf(c)), body = {
     game: () => `<div class="panel swl">${swRow('data-tr', c.opts.translit, 'Translittération', 'Affiche la prononciation sous le khmer. Les exercices où il faut taper en khmer deviennent des choix.')}
       ${c.opts.translit ? swRow('data-trsoft', c.opts.trSoft, 'Translittération douce', 'La prononciation est floutée : touche-la pour la voir. Lis d\'abord, vérifie ensuite.') : ''}
       ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}
       ${swRow('data-fxsw', c.opts.fx !== false, 'Effets d\'ambiance', 'Braises, bulles, brume, chauves-souris… dans les donjons. Coupe-les pour économiser la batterie.')}</div>
-      ${c.a2?.mode || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>Mode de la partie A2</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}`,
+      ${modeOf(c) || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>${c.ng ? 'Mode de la Nouvelle Partie+' : 'Mode de la partie A2'}</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}`,
     snd: () => sndPanel(c),
     voice: () => `<div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn block" data-offdl disabled>Télécharger toutes les voix</button></div>
       <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>`,
@@ -742,7 +752,7 @@ wire.opt = c => {
   $$('[data-sndmode]').forEach(b => b.onclick = () => { snd().mode = b.dataset.sndmode; audioSettings(c.opts.snd); saveLocal(); re(); });
   $('[data-news]').onclick = () => showLog(D.changelog || [], 'Journal des mises à jour');
   wireOffline();
-  on('[data-tr]', () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée dans la partie A2.'); c.opts.translit = !c.opts.translit; saveLocal(); re(); });
+  on('[data-tr]', () => { if (a2Mode(c) === 'hard') return toast('Mode Hardcore : la translittération reste coupée.'); c.opts.translit = !c.opts.translit; saveLocal(); re(); });
   $('[data-trsoft]')?.addEventListener('click', () => { c.opts.trSoft = !c.opts.trSoft; saveLocal(); re(); });
   on('[data-fxsw]', () => { c.opts.fx = c.opts.fx === false; saveLocal(); re(); });
   on('[data-sk]', () => { c.scriptSkip = !c.scriptSkip; saveLocal(); re(); });
@@ -870,7 +880,7 @@ const QHEX = ['#9d9d9d', '#e8e0d0', '#1eff00', '#2f8cff', '#b45cff', '#ff8000'];
 const worth = (c, who, k) => !k ? -1 : who === 'hero' ? score(c, k) : Object.entries(itemStats(c, k, recruitInfo(who).K.main)).reduce((a, [s, v]) => a + v * statW(s, recruitInfo(who).K.main), 0) + item(k).q;
 const eqOf = (c, who) => who === 'hero' ? c.eq : who.eq;
 // objets qui peuvent aller dans cet emplacement (les recrues ne portent pas de tabard)
-const slotCands = (c, who, sl) => [...new Set(c.inv)].filter(k => item(k)?.slot === sl && eqOf(c, who)[sl] !== k && (who === 'hero' || !CR_OWN.includes(k)));
+const slotCands = (c, who, sl) => [...new Set(c.inv)].filter(k => item(k)?.slot === sl && eqOf(c, who)[sl] !== k && (who === 'hero' || !OWN.includes(k)));
 const betterFree = (c, who, sl) => slotCands(c, who, sl).some(k => !wearer(c, k) && worth(c, who, k) > worth(c, who, eqOf(c, who)[sl]));
 function dollTile(c, who, sl) {
   const k = eqOf(c, who)[sl], it = item(k), lk = who === 'hero' && item(c.craft?.look?.[sl]) ? c.craft.look[sl] : null, off = who !== 'hero' && sl === 'tabard';
@@ -918,7 +928,7 @@ function slotSheet(c, who, sl) {
       <div class="abbody">
         ${cur ? `<div class="item ps-cur"><span class="row" style="gap:10px">${icon(itemIco(cur), { size: 40, color: QHEX[item(cur).q], bg: '#120e0a' })}<span><b class="q${item(cur).q}">${esc(item(cur).name)}</b><div class="small muted">Porté · niv. d'objet ${ilvl(cur)} · ${line(cur)}</div></span></span><button class="btn ghost small" data-off>Retirer</button></div>` : '<p class="small muted">Rien n\'est porté ici.</p>'}
         <h4>${cands.length ? 'À mettre à la place' : 'Aucun autre objet pour cet emplacement'}</h4>
-        <div class="list">${cands.map(k => { const it = item(k), w = whoName(k); return `<div class="pcand"><button class="card" data-put="${k}">${icon(itemIco(k), { size: 40, color: QHEX[it.q], bg: '#120e0a' })}<div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${bagNew.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${line(k)}</div>${hero ? fxDiff(c, k) : recruitDiff(c, who, k)}${w ? `<div class="small" style="color:var(--gold)">Porté par ${esc(w)} : il lui sera repris</div>` : ''}</div><span class="small">Équiper</span></button>${w || CR_OWN.includes(k) ? '' : `<button class="psell" data-sellk="${k}">Vendre · ${money(sellPrice(c, k))}</button>`}</div>`; }).join('')}</div>
+        <div class="list">${cands.map(k => { const it = item(k), w = whoName(k); return `<div class="pcand"><button class="card" data-put="${k}">${icon(itemIco(k), { size: 40, color: QHEX[it.q], bg: '#120e0a' })}<div class="grow"><b class="q${it.q}">${esc(it.name)}</b>${bagNew.has(k) ? ' <span class="newtag">Nouveau</span>' : ''}<div class="small muted">Niv. d'objet ${ilvl(k)} · ${line(k)}</div>${hero ? fxDiff(c, k) : recruitDiff(c, who, k)}${w ? `<div class="small" style="color:var(--gold)">Porté par ${esc(w)} : il lui sera repris</div>` : ''}</div><span class="small">Équiper</span></button>${w || OWN.includes(k) ? '' : `<button class="psell" data-sellk="${k}">Vendre · ${money(sellPrice(c, k))}</button>`}</div>`; }).join('')}</div>
         ${cands.length ? '' : '<p class="small muted">Les quêtes, les élites et les donjons en rapportent.</p>'}
       </div></div>`;
     let sold = false; const close = changed => { bg.remove(); done(changed || sold); };
@@ -1011,7 +1021,7 @@ function bldTasks(c) {
   return out;
 }
 // Niveau 4 des bâtiments : chacun attend un donjon de la partie A2
-const bldNeed = (c, b) => { const n = b.levels[bLevel(c, b.id)]?.need, u = n && D.units.find(x => x.id === n); if (!u) return ''; const did = dungeonOf(c, u), d = D.dungeons[did]; return d?.bosses.every(x => bossDone(c, did, x)) ? '' : fac(c, d?.name) || u.title; };
+const bldNeed = (c, b) => { const n = b.levels[bLevel(c, b.id)]?.need, u = n && D.units.find(x => x.id === n); if (n && !u && c.ng) return 'acte 2'; if (!u) return ''; const did = dungeonOf(c, u), d = D.dungeons[did]; return d?.bosses.every(x => bossDone(c, did, x)) ? '' : fac(c, d?.name) || u.title; };
 const bldReq = (c, b) => { const B = D.bastion; return b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : bldNeed(c, b) ? `Le niveau ${bLevel(c, b.id) + 1} s'ouvre avec le donjon « ${bldNeed(c, b)} ».` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : ''; };
 const bldUp = (c, b) => { const next = b.levels[bLevel(c, b.id)]; return next && !bldReq(c, b) && canAfford(c, next.cost); };
 function bldPaneHTML(c) {
@@ -1109,7 +1119,8 @@ function trophySheet(c, did) {
   modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}</div>`, [{ t: 'Fermer' }]);
 }
 // Lexique complet : une page à lui, avec la recherche en haut
-const libWords = c => { const w = []; D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => w.push([km, fr, u.code])); }); return w; };
+const libUnits = c => [...(c.ng ? D.base.units.filter(u => c.ng.known.includes(u.id)) : []), ...D.units.filter((u, i) => unitUnlocked(c, i))];
+const libWords = c => { const w = []; libUnits(c).forEach(u => { u.lexicon.forEach(([km, fr]) => w.push([km, fr, u.code])); }); return w; };
 function lexView() {
   const c = me(), words = libWords(c), codes = [...new Set(words.map(w => w[2]))]; let q = '', code = '';
   app.innerHTML = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bibliothèque</button><div class="lexbar"><input class="inp" data-libq placeholder="Chercher en français ou en khmer…"><div class="codes"><button class="on" data-code="">Tout</button>${codes.map(x => `<button data-code="${esc(x)}">${esc(x)}</button>`).join('')}</div></div><div data-libbox></div></div>` + tabsHTML();
@@ -1129,7 +1140,7 @@ function lexView() {
 // Mots du jour (Bibliothèque niv. 2) : dix mots des unités ouvertes, d'abord ceux qu'on trouve dans les questions ratées
 function wordsOfDay(c) {
   if (c.mem && Object.keys(c.mem).length >= 12) return memItems(c, 10, true);   // la Stèle choisit : d'abord les mots qui s'effacent
-  const words = []; D.units.forEach((u, i) => { if (unitUnlocked(c, i)) u.lexicon.forEach(([km, fr]) => { if (!words.some(w => w[0] === km)) words.push([km, fr]); }); });
+  const words = []; libUnits(c).forEach(u => { u.lexicon.forEach(([km, fr]) => { if (!words.some(w => w[0] === km)) words.push([km, fr]); }); });
   if (words.length < 4) return [];
   const blob = []; D.units.forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.${i}`]) blob.push(JSON.stringify(it)); }); (q.exam || []).forEach((it, i) => { if (c.errors[`${u.id}.${q.id}.x${i}`]) blob.push(JSON.stringify(it)); }); }));
   const B = blob.join(' '), weak = shuffle(words.filter(([km]) => [...km].length > 1 && B.includes(km))), rest = shuffle(words.filter(w => !weak.includes(w)));
@@ -1151,7 +1162,7 @@ async function finishWords(res) {
 // Rumeur du jour (Auberge niv. 3) : trois écoutes tirées des quêtes terminées, un jeton de bataille à la clé
 function rumorItems(c) {
   const all = [];
-  D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.forEach((it, i) => { if (it.t === 'dlg' || it.t === 'l') all.push({ ...it, key: `${u.id}.${q.id}.${i}` }); }); }));
+  wordUnits(c).forEach(u => u.quests.forEach(q => { const old = c.ng && !u.ng; if (!old && !questDone(c, u, q)) return; q.items.forEach((it, i) => { if (it.t === 'dlg' || it.t === 'l') all.push({ ...it, key: `${old ? 'script.old.' : ''}${u.id}.${q.id}.${i}` }); }); }));
   return shuffle(all).slice(0, 3);
 }
 async function finishRumor(res) {
@@ -1173,7 +1184,7 @@ function wireFeature(c, b) {
   if (b.feature === 'craft') $('[data-gocraft]').onclick = () => { tab = 'prof'; hub(); craftView(c, 'rec'); };
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];
-    D.units.forEach(u => u.quests.forEach(q => { if (!questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); }));
+    wordUnits(c).forEach(u => u.quests.forEach(q => { if (!(c.ng && !u.ng) && !questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); }));
     const box = $('[data-innbox]'); box.classList.remove('hidden');
     if (!lines.length) { box.innerHTML = '<p class="muted">L\'auberge est encore vide : termine des quêtes pour la remplir.</p>'; return; }
     const [who, km, fr, v, npc] = lines[Math.floor(Math.random() * lines.length)];
@@ -1325,7 +1336,7 @@ let bgFast = false;
 // Angkor et Alterac : un messager apporte un ordre en khmer (mots des unités A2) ; bien compris, +8 % de dégâts
 const a1Name = team => team.find(u => !u.hero)?.name || 'Un éclaireur';
 async function bgOrder(c, who) {
-  const pool = D.units.filter(u => !isA1(u) && u.quests.some(q => c.stars[`${u.id}.${q.id}`])).flatMap(u => u.lexicon).filter(([k, f]) => k && f && k.length < 16 && f.length < 34);
+  const pool = wordUnits(c).filter(moded).flatMap(u => u.lexicon).filter(([k, f]) => k && f && k.length < 16 && f.length < 34);
   if (pool.length < 8) return false;
   const L = shuffle(pool).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 4), t = L[0], opts = shuffle(L);
   window.__azkOrder = opts.indexOf(t); setTimeout(() => sayWord(t[0]), 350);
@@ -1544,7 +1555,7 @@ function unitView(id) {
   wireLore();
   $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => { if (!isA1(u)) return a2View(); tab = 'map'; hub(); };
+  $('[data-back]').onclick = () => { if (!isA1(u) && !c.ng) return a2View(); tab = 'map'; hub(); };
   $$('[data-gp]').forEach(b => b.onclick = () => openGrimoire(c, { focus: b.dataset.gp }));
   $('[data-lex]').onclick = () => {
     const box = $('[data-lexbox]'); box.classList.toggle('hidden'); study(!box.classList.contains('hidden'));
@@ -1757,7 +1768,8 @@ const k_glyph = c => abilityOf(c).id === 'glyph';
 
 /* ============ Grimoire de grammaire ============ */
 const gramKey = g => `${g.unit}.${g.quest}.g-${g.id}`;
-const gramWhere = g => { const u = D.unitById[g.unit], q = u?.quests.find(x => x.id === g.quest); return `${u ? u.code : ''} · « ${q ? q.title : ''} »`; };
+const gramU = g => (g.ng ? D.units.find(u => u.ng && u.id === g.unit) : D.base.byId[g.unit]);
+const gramWhere = g => { const u = gramU(g), q = u?.quests.find(x => x.id === g.quest); return `${u ? u.code : ''} · « ${q ? q.title : ''} »`; };
 function gramRow(c, g) {
   return gramGot(c, g)
     ? `<button class="card" data-gp="${g.id}"><div class="grow"><b>${kmProse(g.title, true)}</b><div class="small muted">${esc(gramWhere(g))}</div></div></button>`
@@ -1791,7 +1803,7 @@ function gramUnitHTML(c, u) {
   const ps = gramOfUnit(u); if (!ps.length) return '';
   return `<div class="panel"><h3 class="row" style="gap:8px">${icon('w_book', { frame: false, size: 22, color: 'var(--gold)' })} Grammaire de l'unité</h3><div class="gpills">${ps.map(g => gramGot(c, g)
     ? `<button class="gpill" data-gp="${g.id}">${kmProse(g.title, true)}</button>`
-    : `<span class="gpill off">${icon('lock', { frame: false, size: 14, color: 'var(--muted)' })} à découvrir dans « ${esc(D.unitById[g.unit].quests.find(q => q.id === g.quest).title)} »</span>`).join('')}</div></div>`;
+    : `<span class="gpill off">${icon('lock', { frame: false, size: 14, color: 'var(--muted)' })} à découvrir dans « ${esc(gramU(g).quests.find(q => q.id === g.quest).title)} »</span>`).join('')}</div></div>`;
 }
 // Bouton « Réviser la grammaire » avant un élite ou un boss : les fiches des quêtes sur lesquelles il interroge
 const revBtn = rv => rv.length ? [{ t: `Réviser la grammaire (${rv.length})`, c: 'ghost' }] : [];
@@ -1920,7 +1932,7 @@ function startQuest(u, q) {
       let at = items.findIndex(x => x.t !== 'p'); if (at < 0) at = 0;
       items.splice(at, 0, ...gp.flatMap(g => [{ t: 'gram', g, withCheck: !!g.check, key: `gram.${g.id}` }, ...(g.check ? [{ ...g.check, key: gramKey(g) }] : [])]));
     }
-    runSession({ title: q.title, mode: 'quest', a2: !isA1(u), items, onEnd: res => finishQuest(u, q, res) });
+    runSession({ title: q.title, mode: 'quest', a2: moded(u), items, onEnd: res => finishQuest(u, q, res) });
   });
 }
 // Avant un combat : si le sac n'a plus de potion, on peut en acheter une sans passer par le Sac
@@ -1936,7 +1948,7 @@ function startElite(u) {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', a2: !isA1(u), lvl: u.levels[1], tier: ELITE_TIER, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: ELITE_TIER, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
@@ -1992,7 +2004,7 @@ const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
 const heroicOn = (c, u) => !isA1(u) && !u.raid && herHas(c, 'hero') && c.her?.hero === dungeonOf(c, u);
-const bossTier = (c, u, b) => { if (heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return b === bs[bs.length - 1] ? 1.3 : 1.15; };
+const bossTier = (c, u, b) => { if (heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
 // Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les PV.
@@ -2021,7 +2033,7 @@ function startBoss(u, b) {
     if (r !== 1) return;
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
-    runSession({ title: b.name, mode: 'combat', a2: !isA1(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
 function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
@@ -3336,7 +3348,7 @@ async function a2Ending(c) {
   const st = D.units.filter(u => !isA1(u)), words = st.reduce((a, u) => a + u.lexicon.length, 0);
   await modal(`${headArt(gateArt(dungTheme('aq40'), 'aq40'), 'L\'œil se referme')}<p>Le murmure s'arrête. Une à une, les tours se taisent, et les visages de pierre ferment enfin les paupières. Medivh t'attend au sommet des marches.</p><p>« Tu es arrivé ici en lisant des enseignes. Tu repars en sachant raconter ta vie, rapporter une rumeur, contredire un empereur et consoler un ami. ${kmHTML('អ្នកធ្វើបានហើយ!')} »</p>
     <div class="facts"><span>12 unités</span><span>${words} mots</span><span>36 fiches de grammaire</span>${c.exam?.a2?.best != null ? `<span>${fmtPts(c.exam.a2.best)} / 100 à l'examen</span>` : ''}</div>`, [{ t: 'Continuer' }]);
-  await modal(`<h2>Un froid soudain</h2><p>Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.</p><p>« Celle-là, dit Medivh, ne s'ouvrira qu'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »</p><p class="small muted">La Nouvelle Partie+ sera la prochaine étape. D'ici là, raids, donjons et examen restent rejouables.</p>`, [{ t: 'Rentrer au camp' }]);
+  await modal(`<h2>Un froid soudain</h2><p>Au-dessus des Maleterres, une ombre glisse entre les nuages : une citadelle entière, suspendue dans le ciel. Naxxramas.</p><p>« Celle-là, dit Medivh, ne s'ouvrira qu'à ceux qui acceptent de tout recommencer, plus fort. Repose-toi. Je te ferai signe. »</p><p class="small muted">La Nouvelle Partie+ s'ouvre sur la carte de la partie A2 dès que le DELK A2 est réussi et C'Thun vaincu.</p>`, [{ t: 'Rentrer au camp' }]);
 }
 
 /* ============ Arbre d'Héritage ============ */
@@ -3356,7 +3368,7 @@ function heritageView() {
     ${loreHTML('Un point par unité A2 terminée, douze en tout : l\'arbre se remplit entièrement. Il est commun à toutes les classes, et tu le garderas en Nouvelle Partie+. Le troisième talent d\'une branche demande 2 points dépensés dans les autres.', !n)}
     ${D.heritage.branches.map(b0 => { const b = nm(b0); return `<div class="tbranch herb" style="--hc:${b.c}"><h4 style="color:${b.c}">${esc(b.name)}<small>${esc(b.sub)}</small></h4>${b0.t.map((t0, i) => { const t = nm(t0), st = herState(c, t0.id); return `<button class="tal core ${st} ${t.ult ? 'ult' : ''}" data-ht="${t0.id}"><span class="trk">${t.ult ? 'Ultime' : t.bridge ? 'Pont' : i + 1}</span><b>${t.icon} ${esc(t.name)}</b><span class="small">${esc(t.desc)}</span>${st === 'on' && act[t0.id] ? `<span class="small hact">${act[t0.id]} ›</span>` : ''}</button>`; }).join('')}</div>`; }).join('')}
     ${n >= 12 ? '<p class="small center ok">Arbre complet : titre « Héritier d\'Azeroth », monture d\'Héritage, et +10 % d\'XP dès la Nouvelle Partie+.</p>' : ''}` + tabsHTML();
-  wireLore(); $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); }); $('[data-back]').onclick = () => a2View();
+  wireLore(); $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); }); $('[data-back]').onclick = () => { tab = 'map'; c.ng ? hub() : a2View(); };
   $$('[data-ht]').forEach(b => b.onclick = async () => {
     const id = b.dataset.ht, t = nm(herAll().find(x => x.id === id)), st = herState(c, id);
     if (st === 'on') { if (id === 'opus') return opusView(); if (id === 'tome') return tomePick(c); if (id === 'eye') { tab = 'prof'; return hub(); } return; }
@@ -3389,7 +3401,7 @@ async function opusView() {
 /* Glyphe errant : un mot appris traverse la carte, une fois par jour */
 function floatGlyph(c) {
   $('.gfloat')?.remove(); if (!herHas(c, 'glyph') || c.her.gl === today()) return;
-  const W = D.units.filter(u => unitDone(c, u)).flatMap(u => u.lexicon).filter(([k, f]) => k.length < 14 && f && f.length < 40); if (W.length < 4) return;
+  const W = (c.ng ? wordUnits(c) : D.units.filter(u => unitDone(c, u))).flatMap(u => u.lexicon).filter(([k, f]) => k.length < 14 && f && f.length < 40); if (W.length < 4) return;
   const w = W[Math.floor(Math.random() * W.length)], el = document.createElement('button');
   el.className = 'gfloat km'; el.textContent = w[0]; el.setAttribute('aria-label', 'Glyphe errant'); app.append(el);
   el.onclick = async () => {
@@ -3401,11 +3413,11 @@ function floatGlyph(c) {
 }
 /* À l'entrée d'un donjon ou d'un raid : sac de l'aventurier, stèle, version héroïque */
 function herDoorHTML(c, did, u) {
-  if (isA1(u) || !c.her?.own?.length) return '';
+  if (!moded(u) || !c.her?.own?.length) return '';
   const H = c.her, out = [], done = D.dungeons[did].bosses.every(b => bossDone(c, did, b));
   if (herHas(c, 'bag') && H.bagd !== today()) out.push('<button class="btn ghost small" data-hbag>🎴 Sac de l\'aventurier</button>');
   if (herHas(c, 'stele') && H.st?.[did] !== today()) out.push('<button class="btn ghost small" data-hst>🪨 Une stèle</button>');
-  if (herHas(c, 'hero') && !u.raid && done) out.push(`<button class="btn small ${H.hero === did ? '' : 'ghost'}" data-hero>⚔️ Héroïque : ${H.hero === did ? 'oui' : 'non'}</button>`);
+  if (herHas(c, 'hero') && !u.raid && !u.ng && done) out.push(`<button class="btn small ${H.hero === did ? '' : 'ghost'}" data-hero>⚔️ Héroïque : ${H.hero === did ? 'oui' : 'non'}</button>`);
   return out.length ? `<div class="row wrap herdoor">${out.join('')}</div>${H.hero === did ? '<p class="small muted center">Mode héroïque : boss plus coriaces, questions de toutes tes unités A2, butin épique.</p>' : ''}` : '';
 }
 function wireHerDoor(c, did, again) {
@@ -3575,7 +3587,7 @@ async function finishQuest(u, q, res) {
   const mxp = Math.round(xp * mountXp(c)); xp += mxp;   // Voyageur : la monture
   const copper = Math.round((old ? 10 : 40 * res.stars * (u.raid ? 26 : D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
   c.stars[key] = Math.max(old, res.stars); mission(c, 'quest'); memSync(c);
-  const loot = !old && REWARD[key] ? [rewardKey(c, REWARD[key])] : [];
+  const RW = u.ng ? NG_REWARD[key] : REWARD[key], loot = !old && RW ? [rewardKey(c, RW)] : [];
   if (loot.length) (c.qgear = c.qgear || {})[key] = 1;
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) });
@@ -3591,7 +3603,7 @@ async function finishElite(u, res) {
   const tk = first ? giveTokens(c, 1) : replayTok(c);   // rejoué : un jeton, la première victoire du jour
   const mats = giveMats(c, { stone: (first ? 4 : 0) + (talentFx(c).questRes ? 2 : 0) });
   const ins = first ? 1 : 0; c.insignia += ins;
-  if (await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: (first ? 300 : 50) + (res.bonusCopper || 0), loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'elite', u)), tk }) === 'bg') return toBG();
+  if (await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: (first ? 300 : 50) + (res.bonusCopper || 0), loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, (u.ng ? 'n:' : '') + ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'elite', u)), tk }) === 'bg') return toBG();
   unitView(u.id);
 }
 async function finishBoss(u, b, res) {
@@ -3632,6 +3644,7 @@ async function finishBoss(u, b, res) {
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
   if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : ' L\'unité suivante est débloquée.'}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
   if (u.raid && did === 'aq40' && first) await a2Ending(c);
+  if (u.ng && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); tab = 'map'; return hub(); } }
   dungeonView(u);
 }
 async function finishScript(chId, lessonIds, res, isTest) {
@@ -3680,11 +3693,14 @@ const A2_MODES = [
 ];
 const a2Started = (c, id) => { const u = D.unitById[id]; return !!u && u.quests.some(q => questDone(c, u, q)); };
 // sceau du mode d'une unité : le mode le plus bas joué pendant l'unité
+function ngCur(c) { return D.units.find(u => !unitDone(c, u)) || null; }
 function a2Seal(c) {
+  if (c.ng) { const u = ngCur(c), r = A2_RANK[c.ng.mode]; if (u && a2Started(c, u.id)) c.ng.seal[u.id] = Math.min(c.ng.seal[u.id] ?? r, r); return; }
   const p = a2Cur(c), r = A2_RANK[c.a2.mode]; c.a2.seal = c.a2.seal || {};
   if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? r, r);
 }
 function a2SetMode(c, id) {
+  if (c.ng) { a2Seal(c); if (id !== 'classic' && c.ng.mode !== id) c.opts.translit = false; c.ng.mode = id; a2Seal(c); saveLocal(); return kmUI(c); }
   c.a2 = c.a2 || {}; c.a2.seal = c.a2.seal || {};
   const p = a2Cur(c), r = A2_RANK[id];
   if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? A2_RANK[c.a2.mode ?? id], r);
@@ -3701,7 +3717,7 @@ function goPart(p, c = me()) {
 function kmUI(c) {
   setKmTable(D.kmui);
   const gloss = kmData(c);
-  setKmUI(a2Mode(c), () => { const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss);
+  setKmUI(a2Mode(c), () => { if (c.ng) { const u = ngCur(c); if (u && !c.ng.tr[u.id]) { c.ng.tr[u.id] = 1; saveLocal(); } return; } const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss);
 }
 // Données de la partie A2 : en Hardcore, chaque objet qui a un champ km prend ses textes khmers
 // (titres, histoires, questions, choix…) ; en Classique, il retrouve son français. Rend le lexique khmer → français.
@@ -3717,7 +3733,7 @@ function kmSwap(o, on, gloss) {
 }
 function kmData(c) {
   const on = !!a2Mode(c) && a2Mode(c) !== 'classic', gloss = {};
-  D.units.filter(u => !isA1(u)).forEach(u => {
+  D.units.filter(moded).forEach(u => {
     kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); kmSwap(u.elite?.mechanic, on, gloss); Object.values(u.elite?.sig || {}).forEach(s => kmSwap(s, on, gloss));
     u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
     new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(b => { kmSwap(b, on, gloss); kmSwap(b.mechanic, on, gloss); b.mechanic?.list?.forEach(x => kmSwap(x, on, gloss)); }); });
@@ -3727,24 +3743,25 @@ function kmData(c) {
   if (D.exam2) kmExam(on, gloss);
   (D.preps || []).forEach(p => { kmSwap(p, on, gloss); kmSwap(p.co, on, gloss); p.co.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.ce.doc, on, gloss); p.ce.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.msg, on, gloss); });
   (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
-  gramPts().filter(p => !p.unit.startsWith('a1')).forEach(p => kmSwap(p, on, gloss));   // fiches de grammaire du A2 en khmer simple
+  (D.ng?.plan || []).forEach(p => kmSwap(p, on, gloss));
+  gramPts().filter(p => p.ng || !p.unit.startsWith('a1')).forEach(p => { kmSwap(p, on, gloss); kmSwap(p.check, on, gloss); });   // fiches de grammaire du A2 en khmer simple
   return gloss;
 }
 function a2Choice(from) {
   themeOff(); if (from !== 'opts') goPart('a2');
-  const c = me(), cur = c.a2?.mode;
+  const c = me(), cur = modeOf(c);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← ${from === 'opts' ? 'Options' : 'Carte'}</button>
     <div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><div class="pbody"><h2>Le choix de Medivh</h2></div></div>
     <div class="panel"><p>Medivh referme le journal de bord de la Voile sanglante. « Tu lis, tu écoutes, tu réponds : le khmer n'est plus une langue étrangère pour toi. Pour la suite du voyage, comment veux-tu que je te parle ? »</p>
     <p>${kmHTML('ឥឡូវ អ្នកចង់រៀនបែបណា?')}</p><p class="small muted">« Maintenant, comment veux-tu apprendre ? »</p></div>
-    <div class="list">${A2_MODES.map(m => `<button class="pcard2 ${cur === m.id ? 'on' : ''}" style="--pc:${m.c}" data-mode="${m.id}">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}<div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
+    <div class="list">${A2_MODES.map(m => `<button class="pcard2 ${cur === m.id ? 'on' : ''}" style="--pc:${m.c}" data-mode="${m.id}">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}<div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(c.ng && m.id === 'classic' ? 'Consignes, menus et explications en français.' : m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
     <p class="small muted">Modifiable à tout moment dans les Options. Monter d'un mode : effet immédiat. Descendre : l'unité en cours compte dans le mode le plus bas. Les récompenses déjà gagnées restent.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; if (!c.a2?.mode) c.mapPart = 'a1'; hub(); };
   $$('[data-mode]').forEach(b => b.onclick = () => {
     const id = b.dataset.mode, M = A2_MODES.find(m => m.id === id);
     if (cur !== id) { a2SetMode(c, id); sfx('loot'); toast(`Mode ${M.name} choisi.`); }
-    a2View();
+    if (c.ng) { tab = 'map'; return hub(); } a2View();
   });
   scrollTo(0, 0);
 }
@@ -3760,17 +3777,41 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
-    ${memBarHTML(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    ${ngReady(c) ? wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de personnage pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff') : ''}${memBarHTML(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
-  $('[data-a2mode]').onclick = () => a2Choice();
+  $('[data-a2mode]').onclick = () => a2Choice(); $('[data-ngo]')?.addEventListener('click', () => startNG(c));
   $('[data-mem]')?.addEventListener('click', () => memView()); wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }
+/* ============ Nouvelle Partie+ : la carte de l'acte 1 ============ */
+// la première scène du Rival à vivre, dès que son donjon est tombé
+function sceneLabel(c, s) {
+  const fr = `${s.ch ? `Chapitre ${s.ch}` : 'Un souvenir'} · ${c.ng.rival.sex === 'f' && s.titleF || s.title}`; if (c.ng.mode === 'classic') return fr;
+  const km = `${s.ch ? `ជំពូក ${'០១២៣៤៥'[s.ch]}` : 'អនុស្សាវរីយ៍'} · ${s.km}`; addGloss(km, fr); return km;
+}
+const ngScene = c => sceneList().find(s => !c.ng.story[s.id] && (!s.after || D.unitById[s.after] && unitDone(c, D.unitById[s.after])));
+function startNG(o, trial) { S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
+function ngView(c) {
+  setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
+  setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
+  const M = A2_MODES.find(m => m.id === c.ng.mode), P = D.ng.plan, nx = nextStep(c), nd = D.units.filter(u => unitDone(c, u)).length, sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
+  const seal = id => { let r = c.ng.seal[id]; if (r == null) return ''; if (r === 1 && !c.ng.tr[id]) r = 2; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
+  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : `<div class="poster lone up sm">${zoneArt(raceOf(c).art, { night: true })}<div class="pshade"></div><div class="pbody"><h2>La suite arrive</h2><p class="pvs">Tu as fini les trois premières unités de l'acte 1.</p></div></div>`) + `
+    ${journalHTML(c)}${mapTools(c, sd)}
+    <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus.replace(/ · .*/, ''))}</span></span><i>Changer</i></button>
+    ${pathBarHTML(c)}<div class="mhead"><h2>Acte 1</h2><span class="small muted">${nd}/${P.length} unités</span></div>
+    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>` + tabsHTML();
+  wireTabs(); $('[data-a2mode]').onclick = () => a2Choice(); $('[data-rival]')?.addEventListener('click', () => journalView(c, modal));
+  $('[data-script]')?.addEventListener('click', scriptView); $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub())); $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView()); $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
+  floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
+  if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
+}
+window.__azkScene = id => playScene(me(), id);
 // accès direct pour les tests : window.__azkA2()
 window.__azkA2 = () => a2View();
 window.__azkEnd = () => { a2Ending(me()); };

@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.0 — Nouvelle Partie+ : le Rival
+*23 décembre 2026*
+
+- Nouvelle Partie+ : un nouveau héros dans le camp d'en face, et ton ancien héros devient ton Rival. Elle s'ouvre quand le DELK A2 est réussi et C'Thun vaincu.
+- Pour l'essayer tout de suite : Options, Compte, Changer de personnage, Restaurer avec un code de pierre de foyer, puis tape RIVAL.
+- Acte 1, unités 1 à 3 : 9 quêtes, 86 mots nouveaux, 9 points de grammaire, 3 élites et leurs donjons héroïques. Chaque boss change de capacité à la moitié du combat.
+- L'histoire du Rival, en khmer et avec les voix : deux chapitres et deux souvenirs. Il oublie les mots que toi aussi tu oublies le plus.
+- Trois modes, comme en A2 : le français sous le khmer, sur demande, ou jamais.
+- Ce que tu emportes : une arme qui grandit avec toi, tes titres et montures, ton Arbre d'Héritage, la moitié de ton Bastion et de ton honneur.
+- La Stèle et le courrier du jour sont communs aux deux héros. L'ancien reste jouable.
+- Corrigé : la fiche d'un tout nouveau héros pouvait rester vide jusqu'au redémarrage de l'app.
+
 ## 0.97.0 — Huit peuples, neuf classes
 *23 décembre 2026*
 
