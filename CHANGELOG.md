@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.99.4 — Gantelet : chaque boss rappelé a sa propre vie
+*23 décembre 2026*
+
+- Quand le dernier boss rappelle un vaincu, celui-ci a maintenant sa propre barre de vie, en bleu : tes coups le touchent lui, et il repart dès qu'elle est vide.
+- Pendant ce temps, la vie du dernier boss est figée, affichée en petit dessous. Elle ne remonte plus après un rappel.
+- Le dernier boss a moins de vie à lui seul, pour que le combat final garde à peu près la même longueur.
+
 ## 0.99.3 — Translittération : plus aucun trou
 *23 décembre 2026*
 

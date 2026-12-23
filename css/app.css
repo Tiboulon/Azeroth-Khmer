@@ -1225,3 +1225,4 @@ body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4
 .echotag{display:flex;align-items:center;gap:8px;margin-top:6px;padding:5px 10px;border-radius:10px;background:#12303f;border:1px solid #a8dcff66;color:#e6f5ff}.echotag>span:not(.gi-bare){flex:1;min-width:0;line-height:1.25}.echotag i{font-style:normal;color:#a8dcff;white-space:nowrap}
 .gsoin{margin-left:auto;color:#8fe39e;font-weight:700;font-size:.78rem;white-space:nowrap}.gsoin.mi{color:#ffd27a}.gsoin.no{color:#b9a58a;font-weight:500}
 @media (max-height:620px){.gaunt.vf .gem{height:64px}.gaunt.vf .gem svg{width:64px;height:64px}.gaunt.vf .gpips{display:none}.gaunt.vf .gtst{margin-top:6px}.gaunt.vf .gin h2{font-size:1.45rem;margin-bottom:6px}.gaunt.vf .gmec{padding:7px 11px;margin-bottom:6px;font-size:.82rem}.gaunt.vf .gheal{font-size:.88rem}}
+.hud .bar.boss.ghost i{background:linear-gradient(90deg,#4f8fb8,#a8dcff)!important}.echotag .bar{flex:0 0 84px;height:7px}

@@ -489,8 +489,6 @@
   "S'ouvre quand tu as traversé le donjon sans mourir.": "បើកពេលអ្នកឆ្លងគុហាដោយមិនស្លាប់។",
   "Si tu meurs, tu repars du premier.": "បើស្លាប់ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។",
   "Gantelet réussi !": "ឈ្នះទាំងអស់ហើយ!",
-  "est de retour": "ត្រឡប់មកវិញ",
-  "dernière question": "សំណួរចុងក្រោយ",
   "pas de soin": "គ្មានជីវិតថែម",
   "Les boss vaincus vont revenir un par un, chacun avec sa capacité.": "បូសដែលចាញ់ហើយនឹងត្រឡប់មកវិញម្ដងមួយៗ ជាមួយសមត្ថភាពរបស់ខ្លួន។",
   "Aucune erreur : tes PV sont déjà pleins": "គ្មានកំហុស៖ ជីវិតពេញហើយ",
@@ -500,9 +498,12 @@
   "Enragé dès son retour : tes erreurs coûtent le double.": "វាខឹងខ្លាំង៖ ខុសម្ដង ខាតពីរដង។",
   "Une question sur deux, son totem soigne le boss d'un cran, sauf si tes 2 dernières réponses étaient justes.": "រៀងរាល់ ២ សំណួរ totem ឲ្យជីវិតបូសវិញបន្តិច លើកលែងតែអ្នកឆ្លើយត្រូវ ២ ដងជាប់គ្នា។",
   "Une question sur deux, sa carapace protège le boss : ta bonne réponse ne le blesse pas, et une erreur te coûte quand même.": "រៀងរាល់ ២ សំណួរ ស្នូកការពារបូស៖ ឆ្លើយត្រូវក៏វាមិនឈឺ តែបើខុស អ្នកនៅតែខាត។",
-  "Son armure protège le boss : 2 coups de plus à porter.": "គ្រឿងសឹកការពារបូស៖ ត្រូវវាយថែម ២ ដង។",
   "Deux erreurs pendant son retour, et tu meurs, quelle que soit ta vie.": "ខុសពីរដងពេលវានៅទីនេះ អ្នកស្លាប់ភ្លាម។",
-  "Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.": "សសរពីរការពារបូស៖ ឆ្លើយត្រូវ ២ ដងដំបូង ដើម្បីរំលត់វា។ ខុសម្ដង សសរមួយភ្លឺវិញ។"
+  "Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.": "សសរពីរការពារបូស៖ ឆ្លើយត្រូវ ២ ដងដំបូង ដើម្បីរំលត់វា។ ខុសម្ដង សសរមួយភ្លឺវិញ។",
+  "attend son tour": "កំពុងរង់ចាំ",
+  "Porte-lui un coup pour le renvoyer": "វាយវាម្ដង ដើម្បីឲ្យវាទៅវិញ",
+  "Son armure le protège encore : un coup de plus à porter.": "គ្រឿងសឹកការពារវា៖ ត្រូវវាយថែមម្ដង។",
+  "Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.": "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗមានជីវិត និងសមត្ថភាពរបស់ខ្លួន។"
  },
  "rx": [
   [
@@ -1230,16 +1231,8 @@
    "ជីវិត +$1 %"
   ],
   [
-   "^encore (\\d+) questions$",
-   "នៅសល់ #1 សំណួរ"
-  ],
-  [
    "^(.+) rappelle un vaincu$",
    "$1 ហៅបូសចាស់មកវិញ"
-  ],
-  [
-   "^Sa capacité revient pour (\\d+) questions$",
-   "សមត្ថភាពរបស់វាត្រឡប់មកវិញ #1 សំណួរ"
   ],
   [
    "^Aucune erreur : \\+(\\d+) PV$",
@@ -1270,16 +1263,8 @@
    "ឈ្នះបូសដោយគ្មានកំហុស បានជីវិតវិញ $1 % ខុសម្ដង $2 % ខុសច្រើនជាងនេះ គ្មានទេ។"
   ],
   [
-   "^Le dernier boss rappelle les vaincus : chacun revient avec sa capacité pour (\\d+) questions\\.$",
-   "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗនៅ #1 សំណួរ ជាមួយសមត្ថភាពរបស់ខ្លួន។"
-  ],
-  [
    "^Le Gantelet s'arrête au boss (\\d+) sur (\\d+)\\. Il faudra repartir du premier\\.$",
    "អ្នកចាញ់នៅបូសទី #1 ក្នុងចំណោម #2។ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។"
-  ],
-  [
-   "^(.+) s'efface$",
-   "$1 បាត់ទៅវិញ"
   ],
   [
    "^Une question sur deux est en fusion : une erreur dessus coûte (\\d+) PV\\.$",
@@ -1320,6 +1305,10 @@
   [
    "^Une question sur deux, une charge : (\\d+) secondes .*$",
    "រៀងរាល់ ២ សំណួរ វាបុក៖ អ្នកមាន #1 វិនាទី (សរសេរ៖ ពីរដង)។"
+  ],
+  [
+   "^Porte-lui (\\d+) coups pour le renvoyer$",
+   "វាយវា #1 ដង ដើម្បីឲ្យវាទៅវិញ"
   ]
  ],
  "lecon": [

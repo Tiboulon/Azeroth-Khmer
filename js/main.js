@@ -2048,11 +2048,12 @@ function startBoss(u, b) {
 }
 /* ============ Le Gantelet : tous les boss d'un donjon dans un seul combat ============ */
 // Dernier défi de chaque donjon, ouvert par la traversée sans mourir. À la clé : la relique du donjon (data/wow/relics.json).
-const RUSH = window.__rush = { n: 6, last: 10, breath: [.3, .15], k: .85 };   // breath : soin mérité (aucune erreur, une seule) ; k : coups plus forts que dans le donjon normal
-// Le dernier boss rappelle les vaincus : [part de sa vie à laquelle chacun revient], et pour combien de questions
+const RUSH = window.__rush = { n: 6, last: 7, breath: [.3, .15], k: .85 };   // breath : soin mérité (aucune erreur, une seule) ; k : coups plus forts que dans le donjon normal
+// Le dernier boss rappelle les vaincus : at = part de sa vie à laquelle chacun revient ; len = vie de celui qui revient, en coups.
+// Un boss rappelé a sa propre barre : celle du dernier boss ne bouge pas pendant ce temps, et ne remonte jamais.
 const ECHO = { at: { 1: [.6], 2: [.75, .4], 3: [.85, .6, .35] }, len: { 1: 3, 2: 3, 3: 2 } };
-// Capacités adaptées à un retour de 2 ou 3 questions : ce qui tombait « toutes les 3 questions » ou « à mi-vie » agit tout de suite.
-// st : état de départ de la capacité ; hp : crans ajoutés au boss ; les autres champs remplacent ceux de la capacité.
+// Capacités adaptées à un retour de 2 ou 3 coups : ce qui tombait « toutes les 3 questions » ou « à mi-vie » agit tout de suite.
+// st : état de départ de la capacité ; hp : crans ajoutés à la vie du boss rappelé (négatif quand sa capacité absorbe déjà des coups) ; les autres champs remplacent ceux de la capacité.
 const ECHOES = {
   enrage: () => ({ desc: 'Enragé dès son retour : tes erreurs coûtent le double.' }),
   molten: m => ({ every: 2, desc: `Une question sur deux est en fusion : une erreur dessus coûte ${m.dmg} PV.` }),
@@ -2060,13 +2061,13 @@ const ECHOES = {
   surge: m => ({ every: 2, desc: `Une question sur deux, une décharge te coûte ${m.dmg} PV, sauf si tes 2 dernières réponses étaient justes.` }),
   shell: () => ({ every: 2, desc: 'Une question sur deux, sa carapace protège le boss : ta bonne réponse ne le blesse pas, et une erreur te coûte quand même.' }),
   recall: m => ({ every: 2, desc: `Une question sur deux, une question ratée dans ce combat revient. Réussis-la : coup critique. Rate-la encore : tu perds ${m.dmg} PV de plus.` }),
-  armor: () => ({ hp: 2, desc: 'Son armure protège le boss : 2 coups de plus à porter.' }),
+  armor: () => ({ hp: 1, desc: 'Son armure le protège encore : un coup de plus à porter.' }),
   deathword: () => ({ max: 2, desc: 'Deux erreurs pendant son retour, et tu meurs, quelle que soit ta vie.' }),
-  bubble: m => ({ st: { bubbled: true, bubble: m.hits }, desc: `Sa bulle protège le boss : il faut ${m.hits} bonnes réponses d'affilée pour la crever. Une erreur la répare.` }),
+  bubble: m => ({ hp: -1, st: { bubbled: true, bubble: m.hits }, desc: `Sa bulle protège le boss : il faut ${m.hits} bonnes réponses d'affilée pour la crever. Une erreur la répare.` }),
   stoneskin: m => ({ desc: `Seules les réponses rapides entament la pierre : moins de ${m.sec} secondes (${m.sec * 2} pour écrire).` }),
   pack: m => ({ every: 99, desc: `Ses molosses t'entourent : une erreur coûte ${m.dmg} PV de plus par chien. Une bonne réponse en chasse un.` }),
-  adds: m => ({ st: { adds: m.n, addsN: 99 }, desc: `Avec ${m.n} soldats : chacun te coûte ${m.dmg} PV par question et protège le boss. Une bonne réponse en abat un.` }),
-  pylons: () => ({ n: 2, desc: 'Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.' }),
+  adds: m => ({ hp: -1, st: { adds: m.n, addsN: 99 }, desc: `Avec ${m.n} soldats : chacun te coûte ${m.dmg} PV par question et protège le boss. Une bonne réponse en abat un.` }),
+  pylons: () => ({ hp: -1, n: 2, desc: 'Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.' }),
   crush: () => ({ desc: 'Chaque erreur te coûte aussi 10 PV maximum, tant qu\'il est là.' }),
   nova: m => m.bomb ? { bomb: { ...m.bomb, every: 2 }, desc: `${m.seconds} secondes par question (le double pour écrire). Une question sur deux, un boulet : ${m.bomb.seconds} secondes, et une erreur coûte ${m.bomb.dmg} PV.` } : m.every ? { every: 2, desc: `Une question sur deux, une charge : ${m.seconds} secondes pour répondre (le double pour écrire).` } : {},
 };
@@ -2094,7 +2095,7 @@ function gauntletFx({ prev, next, n, total, heal, errs, did, desc, echo, len }) 
       ${prev ? `<div class="gtko"><div class="ghalf a">${em(prev, 132, '#d8c7a8')}</div><div class="ghalf b">${em(prev, 132, '#d8c7a8')}</div><i class="gslash"></i><div class="gkn"><s>${esc(prev.name)}</s><b>Vaincu</b></div></div>` : ''}
       <div class="gfx"><i class="gflash"></i><i class="gring"></i><i class="gring r2"></i><div class="grays"></div></div><div class="gin"><div class="gem">${em(next, 150, col)}</div>
         <div class="gtst">${echo ? `${esc(echo)} rappelle un vaincu` : last ? 'Dernier boss' : `Boss ${n + 1} sur ${total}`}</div><h2>${esc(next.name)}</h2>
-        ${echo ? `<p class="gback">Sa capacité revient pour ${len} questions</p>` : `<div class="gpips">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'ko' : i === n ? 'on' : ''}"></i>`).join('')}</div>`}
+        ${echo ? `<p class="gback">${len > 1 ? `Porte-lui ${len} coups pour le renvoyer` : 'Porte-lui un coup pour le renvoyer'}</p>` : `<div class="gpips">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'ko' : i === n ? 'on' : ''}"></i>`).join('')}</div>`}
         ${next.mechanic ? `<p class="gmec"><b>${esc(next.mechanic.name)}</b><span>${esc(desc)}</span></p>` : ''}${last && prev ? `<p class="gmec gcall">Les boss vaincus vont revenir un par un, chacun avec sa capacité.</p>` : ''}${errs == null ? '' : errs > 1 ? `<p class="gheal no">${errs} erreurs : pas de soin cette fois</p>` : `<p class="gheal">${errs ? 'Une seule erreur' : 'Aucune erreur'} : ${heal > 0 ? `+${heal} PV` : 'tes PV sont déjà pleins'}</p>`}
         <button class="btn gnext" data-gnext>${echo ? 'Affronter' : n ? 'Enchaîner' : 'Entrer'}</button></div>`;
     document.body.append(o); runFx(); if (prev) { sfx('crit'); setTimeout(() => sfx('gong'), 1050); } else sfx('gong'); navigator.vibrate?.(prev ? [70, 500, 120] : 90);
@@ -2108,7 +2109,7 @@ function startGauntlet(u) {
   modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), 'Le Gantelet', esc(d.name), `<span class="mico">${icon('g_battle_axe', { size: 52, color: '#ffcf5a', bg: t.bg || '#3a1410' })}</span>`)}
     <div class="gline">${d.bosses.map(b => `<span>${icon(bossIcon(did, b), { frame: false, size: 34, color: t.c || '#e05b4b' })}<small>${esc(b.name)}</small></span>`).join('')}</div>
     <p data-ui>Les ${L} boss du donjon, l'un après l'autre, dans <b>un seul combat</b>. Quand l'un tombe, le suivant arrive avec sa propre capacité.</p>
-    <ul class="small gul"><li>Tu pars avec tous tes PV (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes PV, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Le dernier boss rappelle les vaincus : chacun revient avec sa capacité pour ${ECHO.len[L - 1]} questions.</li><li>Si tu meurs, tu repars du premier.</li></ul>
+    <ul class="small gul"><li>Tu pars avec tous tes PV (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes PV, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.</li><li>Si tu meurs, tu repars du premier.</li></ul>
     ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
     if (x === 2) { buyPotion(c); return startGauntlet(u); }
     if (x !== 1) return;
@@ -2263,9 +2264,9 @@ function runSession(cfg) {
     const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss"><i style="width:${R.bossHP / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon((R.echo?.boss || cfg.boss).icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: R.echo ? '#a8dcff' : cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc((R.echo?.boss || cfg.boss).name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss ${R.echo ? 'ghost' : ''}"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
-      ${R.echo ? `<div class="echotag small">${icon(R.echo.boss.icon || 'boss', { frame: false, size: 20, color: '#a8dcff' })}<span><b>${esc(R.echo.boss.name)}</b> <span>est de retour</span></span><i>${R.echo.end - R.i > 1 ? `encore ${R.echo.end - R.i} questions` : 'dernière question'}</i></div>` : ''}${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${R.echo ? `<div class="echotag small">${icon(cfg.boss.icon || 'boss', { frame: false, size: 20, color: '#ffcf5a' })}<span><b>${esc(cfg.boss.name)}</b> <span>attend son tour</span></span><div class="bar boss"><i style="width:${R.echo.sv.bossHP / R.echo.sv.bossMax * 100}%"></i></div></div>` : ''}${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   // Druide : les trois formes, les changements qui restent, et le genre des prochaines questions
@@ -2698,7 +2699,7 @@ function runSession(cfg) {
     }
     rehud();
   }
-  function rehud() { const h = $('.hud'); if (!h) return; h.outerHTML = hud(); $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow })); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-telim]')?.addEventListener('click', tElim); $$('[data-tb]').forEach(b => b.onclick = () => tbUse(b.dataset.tb)); $$('[data-form]').forEach(b => b.onclick = () => shiftTo(b.dataset.form)); $('[data-quit]').onclick = quit; }
+  function rehud() { const h = $('.hud'); if (!h) return; if (cfg.rush) hold(); h.outerHTML = hud(); $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow })); $('[data-ab]')?.addEventListener('click', useAbility); $('[data-pot]')?.addEventListener('click', drink); $('[data-telim]')?.addEventListener('click', tElim); $$('[data-tb]').forEach(b => b.onclick = () => tbUse(b.dataset.tb)); $$('[data-form]').forEach(b => b.onclick = () => shiftTo(b.dataset.form)); $('[data-quit]').onclick = quit; }
   // Boutons de talents : [clé, icône, portée (combat ou donjon), effet, condition d'affichage]
   const pct = f => Math.round(R.hpMax * f);
   const TB = [
@@ -3020,7 +3021,7 @@ function runSession(cfg) {
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     listening(false); jingle('defeat');
-    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    await modal(`<h2>Tu es mort…</h2><p>${esc((R.echo?.boss || cfg.boss).name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
@@ -3045,35 +3046,39 @@ function runSession(cfg) {
   const finale = () => cfg.rush && R.bossN === cfg.rush.length - 1, echoLeft = () => finale() && (R.echoN || 0) < cfg.rush.length - 1;
   function echoStep(force) {
     if (!finale()) return false;
-    if (R.echo && (force || R.i >= R.echo.end)) echoEnd();
     if (R.echo || !echoLeft()) return false;
-    if (!force && (R.i < (R.echoAt || 0) || R.bossHP / R.bossMax > ECHO.at[cfg.rush.length - 1][R.echoN || 0])) return false;
+    if (!force && R.bossHP > 1 && (R.i < (R.echoAt || 0) || R.bossHP / R.bossMax > ECHO.at[cfg.rush.length - 1][R.echoN || 0])) return false;
     echoStart(); return true;
   }
   async function echoStart() {
     const j = R.echoN || 0, B = cfg.rush[j], len = ECHO.len[cfg.rush.length - 1], E = echoOf(B.boss.mechanic); R.echoN = j + 1;
     R.trans = true; stopAll(); listening(false); $$('.foot').forEach(f => f.remove());
-    const st0 = MECH0(); R.echo = { boss: B.boss, end: R.i + len, sv: { ...Object.fromEntries(Object.keys(st0).map(x => [x, R[x]])), hpMax: R.hpMax } };
+    const st0 = MECH0(); R.echo = { boss: B.boss, sv: { ...Object.fromEntries(Object.keys(st0).map(x => [x, R[x]])), hpMax: R.hpMax, bossHP: R.bossHP, bossMax: R.bossMax } };
     Object.assign(R, st0, E.st); M = E.M; MID = M?.id; mid = MID; R.i0 = R.i;
-    if (E.hp) { R.bossHP += E.hp; R.bossMax = Math.max(R.bossMax, R.bossHP); }
+    const life = Math.max(1, len + (E.hp || 0)); R.bossHP = R.bossMax = life; bn = B.boss.name;
     trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
     // ses propres questions reviennent avec lui, jamais une déjà vue dans ce Gantelet
-    const qs = [...B.items, ...(B.reserve || [])].filter(x => !R.seen.has(x.key)).slice(0, len), ks = new Set(qs.map(x => x.key));
-    R.q = [...R.q.slice(0, R.i), ...qs.map(prep), ...R.q.slice(R.i).filter(x => !ks.has(x.key))];
+    const qs = [...B.items, ...(B.reserve || [])].filter(x => !R.seen.has(x.key)).slice(0, len + 2), ks = new Set(qs.map(x => x.key));
+    R.q = [...R.q.slice(0, R.i), ...qs.map(x => ({ ...prep(x), _echo: 1 })), ...R.q.slice(R.i).filter(x => !ks.has(x.key))];
     prefetchAudio(qs.flatMap(it => [sayOf(it), it.say, it.line]).filter(Boolean));
-    await gauntletFx({ echo: cfg.boss.name, next: { ...B.boss, mechanic: M }, n: j, total: cfg.rush.length, heal: 0, len, did: cfg.did, desc: M ? mechDesc(M, K) : '' });
+    await gauntletFx({ echo: cfg.boss.name, next: { ...B.boss, mechanic: M }, n: j, total: cfg.rush.length, heal: 0, len: life, did: cfg.did, desc: M ? mechDesc(M, K) : '' });
     R.trans = false; if (R.dead) return; if (R.i >= R.q.length) refill(); else show();
   }
   function echoEnd() {
     const E = R.echo; R.echo = null; R.echoAt = R.i + 1; const lost = R.hpMax !== E.sv.hpMax;
-    Object.assign(R, E.sv); if (lost) R.hp = Math.min(R.hp, R.hpMax);
+    Object.assign(R, E.sv); if (lost) R.hp = Math.min(R.hp, R.hpMax); bn = cfg.boss.name;   // la vie du dernier boss, telle qu'on l'avait laissée
+    R.q = [...R.q.slice(0, R.i), ...R.q.slice(R.i).filter(x => !x._echo)];
     M = M0?.id === 'phases' ? M0.list[0] : M0; if (M0?.id === 'phases') R.phase = null; MID = M?.id; mid = MID; R.i0 = R.i;
     trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
-    if (!R.trans) setTimeout(() => floatText(`👻 ${E.boss.name} s'efface`), 250);
+    sfx('crit'); setTimeout(() => floatText(`${E.boss.name} est vaincu !`), 250);
   }
+  // le dernier boss ne tombe pas tant qu'il lui reste un boss à rappeler : il tient sur son dernier cran
+  const hold = () => { if (!R.echo && R.bossHP <= 0 && echoLeft()) R.bossHP = 1; };
   function end(win) {
+    if (win && cfg.rush && R.bossHP > 0) return;   // un pouvoir et une réponse ont fini le même boss : une seule fin
     if (win && cfg.rush && R.bossN < cfg.rush.length - 1) return nextBoss();
-    if (win && echoLeft()) { if (R.trans) return; R.bossHP = Math.min(R.bossMax, ECHO.len[cfg.rush.length - 1]); sfx('gong'); echoStep(true); return; }
+    if (win && R.echo) { if (R.trans) return; echoEnd(); if (R.i >= R.q.length) refill(); else show(); return; }
+    if (win && echoLeft()) { if (R.trans) return; hold(); echoStep(true); return; }
     stopAll();
     const counted = R.seen.size - R.skipAudio;
     const pct = counted > 0 ? Math.min(1, (R.first + (TL.starGrace || 0)) / counted) : 1;
