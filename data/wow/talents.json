@@ -1105,7 +1105,7 @@
        {
         "id": "r_atone",
         "name": "Expiation",
-        "desc": "Une question ratée puis réussie dans le même combat te rend 10 % de tes PV.",
+        "desc": "En combat, une question ratée revient trois questions plus loin. La réussir te rend 10 % de tes PV.",
         "fx": {
          "atone": 0.1
         }
@@ -1251,9 +1251,9 @@
      {
       "id": "o_poison",
       "name": "Poison mortel",
-      "desc": "Un coup critique empoisonne le boss pendant 5 questions ; à la fin, il perd un cran. Le poison suit son cours jusqu'au bout, puis le critique suivant en pose un nouveau.",
+      "desc": "Un coup critique empoisonne le boss pendant 3 questions ; à la fin, il perd un cran. Le poison suit son cours jusqu'au bout, puis le critique suivant en pose un nouveau.",
       "fx": {
-       "poison": 5
+       "poison": 3
       }
      },
      {
@@ -1426,6 +1426,408 @@
          "title": ", Prince des voleurs"
         },
         "oc": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "hunter": [
+   {
+    "id": "bm",
+    "name": "Maîtrise des bêtes",
+    "stats": "Familier, endurance",
+    "icon": "wolf",
+    "color": "#8fd14f",
+    "tag": "Vous êtes deux.",
+    "bonus": {
+     "desc": "Meute : ton familier mord toutes les 2 questions de vocabulaire réussies, au lieu de 3.",
+     "fx": {
+      "petFast": 1
+     }
+    },
+    "ability": {
+     "mode": "replace",
+     "id": "spell",
+     "icon": "wolf",
+     "kind": "charges",
+     "charges": 2,
+     "dmg": 1,
+     "stun": 1,
+     "name": "Intimidation",
+     "desc": "Deux fois par combat : ton familier retire 1 cran au boss, qui saute son prochain assaut."
+    },
+    "core": [
+     {
+      "id": "h_mend",
+      "name": "Guérison du familier",
+      "desc": "Chaque morsure de ton familier te rend 6 % de tes points de vie.",
+      "fx": {
+       "petHeal": 0.06
+      }
+     },
+     {
+      "id": "h_bond",
+      "name": "Lien sauvage",
+      "desc": "Champ de bataille : ton héros frappe 8 % plus fort.",
+      "fx": {
+       "bgOut": 0.08
+      },
+      "oc": true
+     },
+     {
+      "id": "h_track",
+      "name": "Pistage des bêtes",
+      "desc": "10 % de chances qu'un boss lâche un objet de plus.",
+      "fx": {
+       "extraLoot": 0.1
+      },
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Meute",
+      "talents": [
+       {
+        "id": "h_kill",
+        "name": "Ordre de tuer",
+        "desc": "Après un coup critique, ton familier mord aussi : 1 cran de plus.",
+        "fx": {
+         "petCrit": 1
+        }
+       },
+       {
+        "id": "h_wrath",
+        "name": "Courroux bestial",
+        "desc": "Un bouton, une fois par combat : pendant 4 questions, ton familier mord à chaque bonne réponse. Titre « Maître des bêtes ».",
+        "fx": {
+         "wrathBtn": 1,
+         "title": ", Maître des bêtes"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Gardien",
+      "talents": [
+       {
+        "id": "h_end",
+        "name": "Endurance partagée",
+        "desc": "+6 % de points de vie.",
+        "fx": {
+         "hp": 0.06
+        }
+       },
+       {
+        "id": "h_guard",
+        "name": "Loyauté",
+        "desc": "Une fois par combat, ton familier s'interpose : un coup mortel te laisse à 1 PV. Titre « Ami des loups ».",
+        "fx": {
+         "cheatDeath": 1,
+         "title": ", Ami des loups"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mm",
+    "name": "Précision",
+    "stats": "Tir visé, survie",
+    "icon": "e_target",
+    "color": "#e8b04a",
+    "tag": "Un mot, une flèche.",
+    "bonus": {
+     "desc": "Œil de faucon : les questions de vocabulaire font 50 % de coups critiques en plus.",
+     "fx": {
+      "critVocab": 0.5
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Tir visé",
+     "short": "Tir visé",
+     "desc": "Trois fois par combat : ta prochaine bonne réponse retire 2 crans de plus. Une erreur, et le tir est perdu.",
+     "set": {
+      "charges": 3
+     }
+    },
+    "core": [
+     {
+      "id": "p_sting",
+      "name": "Morsure de serpent",
+      "desc": "Un coup critique empoisonne le boss pendant 3 questions ; à la fin, il perd un cran.",
+      "fx": {
+       "poison": 3
+      }
+     },
+     {
+      "id": "p_eagle",
+      "name": "Œil d'aigle",
+      "desc": "Champ de bataille : ton héros frappe toujours en premier.",
+      "fx": {
+       "bgAmbush": 1
+      },
+      "oc": true
+     },
+     {
+      "id": "p_supply",
+      "name": "Trappeur",
+      "desc": "Les objets vendus au marchand rapportent 50 % de plus.",
+      "fx": {
+       "sellK": 0.5
+      },
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Tireur d'élite",
+      "talents": [
+       {
+        "id": "p_steady",
+        "name": "Tir assuré",
+        "desc": "Un Tir visé réussi te rend sa charge une fois sur trois.",
+        "fx": {
+         "aimBack": 0.34
+        }
+       },
+       {
+        "id": "p_kill",
+        "name": "Tir mortel",
+        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Œil de lynx ».",
+        "fx": {
+         "execute": 1,
+         "title": ", Œil de lynx"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Survie",
+      "talents": [
+       {
+        "id": "p_dis",
+        "name": "Désengagement",
+        "desc": "Une fois par combat, un assaut que tu n'as pas paré est esquivé quand même.",
+        "fx": {
+         "shadowStep": 3
+        }
+       },
+       {
+        "id": "p_feign",
+        "name": "Feindre la mort",
+        "desc": "Une fois par donjon, au lieu de mourir, tu fais le mort : le combat s'arrête, tu le recommences quand tu veux. Titre « Survivaliste ».",
+        "fx": {
+         "vanish": 1,
+         "title": ", Survivaliste"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "druid": [
+   {
+    "id": "feral",
+    "name": "Farouche",
+    "stats": "Ours et Félin",
+    "icon": "e_bear",
+    "color": "#ff9a3a",
+    "tag": "Griffes, crocs et patience.",
+    "bonus": {
+     "desc": "Instinct du prédateur : en Félin, 15 % de chances de plus de porter un coup critique.",
+     "fx": {
+      "catCrit": 0.15
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Changeforme farouche",
+     "short": "Formes",
+     "desc": "Six changements de forme par combat, au lieu de quatre.",
+     "set": {
+      "charges": 6
+     }
+    },
+    "core": [
+     {
+      "id": "d_skin",
+      "name": "Peau épaisse",
+      "desc": "En Ours, les coups font encore 15 % de dégâts en moins (40 % au total).",
+      "fx": {
+       "bearIn": 0.15
+      }
+     },
+     {
+      "id": "d_swift",
+      "name": "Célérité farouche",
+      "desc": "Champ de bataille : ton héros frappe toujours en premier.",
+      "fx": {
+       "bgAmbush": 1
+      },
+      "oc": true
+     },
+     {
+      "id": "d_mark",
+      "name": "Marque du fauve",
+      "desc": "Chaque boss vaincu rapporte des pièces en plus (niveau × 10 pc).",
+      "fx": {
+       "bossGold": 10
+      },
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Félin",
+      "talents": [
+       {
+        "id": "d_rip",
+        "name": "Déchirure",
+        "desc": "Un coup critique fait saigner le boss pendant 3 questions ; à la fin, il perd un cran.",
+        "fx": {
+         "poison": 3
+        }
+       },
+       {
+        "id": "d_bite",
+        "name": "Morsure féroce",
+        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Griffe des bois ».",
+        "fx": {
+         "execute": 1,
+         "title": ", Griffe des bois"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Ours",
+      "talents": [
+       {
+        "id": "d_frenzy",
+        "name": "Régénération frénétique",
+        "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %.",
+        "fx": {
+         "heal25": 1
+        }
+       },
+       {
+        "id": "d_surv",
+        "name": "Instinct de survie",
+        "desc": "Un bouton, une fois par donjon : pendant ce combat, les assauts ne font aucun dégât. Titre « Cœur de l'ours ».",
+        "fx": {
+         "wallBtn": 1,
+         "title": ", Cœur de l'ours"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dream",
+    "name": "Rêve d'émeraude",
+    "stats": "Sélénien, soins",
+    "icon": "w_moon",
+    "color": "#7fd0b0",
+    "tag": "La nature écoute.",
+    "bonus": {
+     "desc": "Clair de lune : en Sélénien, trois chances sur quatre de retirer 1 cran de plus, au lieu d'une sur deux.",
+     "fx": {
+      "moonK": 0.25
+     }
+    },
+    "ability": {
+     "mode": "buff",
+     "name": "Changeforme onirique",
+     "short": "Formes",
+     "desc": "Quatre fois par combat, change de forme. Chaque changement te rend aussi 5 % de tes points de vie.",
+     "set": {
+      "heal": 0.05
+     }
+    },
+    "core": [
+     {
+      "id": "d_thorn",
+      "name": "Épines",
+      "desc": "Quand tu pares un assaut, le boss perd un cran.",
+      "fx": {
+       "riposte": 1
+      }
+     },
+     {
+      "id": "d_inner",
+      "name": "Innervation",
+      "desc": "Le repos se remplit 25 % plus vite.",
+      "fx": {
+       "restK": 0.25
+      },
+      "oc": true
+     },
+     {
+      "id": "d_wild",
+      "name": "Cadeau du Rêve",
+      "desc": "Le courrier du jour et le coffre de la semaine rapportent 25 % de plus.",
+      "fx": {
+       "mailK": 0.25
+      },
+      "oc": true
+     }
+    ],
+    "forks": [
+     {
+      "id": "a",
+      "name": "Équilibre",
+      "talents": [
+       {
+        "id": "d_fire",
+        "name": "Éclat lunaire",
+        "desc": "Toutes les 5 bonnes réponses, le boss perd un cran de plus.",
+        "fx": {
+         "dot": 5
+        }
+       },
+       {
+        "id": "d_typh",
+        "name": "Typhon",
+        "desc": "Un bouton, une fois par combat : pendant 3 questions, le boss n'a ni capacité ni assaut. Titre « Voix de la tempête ».",
+        "fx": {
+         "cometBtn": 1,
+         "title": ", Voix de la tempête"
+        }
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Restauration",
+      "talents": [
+       {
+        "id": "d_gift",
+        "name": "Don de la nature",
+        "desc": "Tes potions soignent 50 % de plus.",
+        "fx": {
+         "potion": 0.5
+        }
+       },
+       {
+        "id": "d_tranq",
+        "name": "Tranquillité",
+        "desc": "Un bouton, une fois par combat : rends la moitié de tes PV ; le boss regagne 2 crans. Titre « Gardien du Rêve ».",
+        "fx": {
+         "hymnBtn": 1,
+         "title": ", Gardien du Rêve"
+        }
        }
       ]
      }

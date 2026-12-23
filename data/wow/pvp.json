@@ -5040,6 +5040,18 @@
    "name": "Coup bas",
    "icon": "stun",
    "desc": "Au début de chaque scène, étourdit l'ennemi le plus dangereux pendant 2 tours."
+  },
+  "hunter": {
+   "id": "mark",
+   "name": "Piège givrant",
+   "icon": "hunter",
+   "desc": "Au début de chaque scène, l'ennemi le plus dangereux perd un tour, et subit 25 % de dégâts en plus."
+  },
+  "druid": {
+   "id": "bark",
+   "name": "Sarments",
+   "icon": "druid",
+   "desc": "Au début de chaque scène, l'ennemi le plus dangereux perd un tour. Pendant les 2 premiers tours, tu subis 30 % de dégâts en moins."
   }
  },
  "spellRank": 3,

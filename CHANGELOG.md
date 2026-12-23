@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.97.0 — Huit peuples, neuf classes
+*23 décembre 2026*
+
+- Création de personnage en quatre étapes : ton camp, ton peuple, ta classe, ta voix.
+- Huit peuples, chacun avec un don lié à l'apprentissage : parler (Humains), écrire (Nains), écouter (Elfes de la nuit), grammaire (Gnomes), régularité (Orcs), mémoire (Taurens), vocabulaire (Trolls), rebondir après une erreur (Morts-vivants).
+- Deux nouvelles classes : le Chasseur, avec son familier et son Tir visé, et le Druide, qui change de forme selon l'exercice. Talents, sets de raid et sorts de champ de bataille compris.
+- Les classes suivent les peuples, comme dans Classic.
+- À l'arrivée, une grande figure de ton peuple t'accueille en khmer.
+- Ta voix : ton héros répond បាទ ou ចាស dans les dialogues, avec une voix d'homme ou de femme. Tu peux en changer dans Options, onglet Compte.
+- Les héros déjà créés peuvent choisir leur peuple une fois, dans l'onglet Héros.
+- Champs de bataille : le Prêtre soigne et frappe dans le même tour ; il était trop faible.
+
 ## 0.96.0 — Quatre métiers en profondeur
 *23 décembre 2026*
 

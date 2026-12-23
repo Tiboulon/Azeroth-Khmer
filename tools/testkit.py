@@ -27,6 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 URL = 'http://localhost:8766/'
 TAL = json.load(open(os.path.join(ROOT, 'data/wow/talents.json')))
 FAC = {k: v['classes'] for k, v in json.load(open(os.path.join(ROOT, 'data/wow/classes.json')))['factions'].items()}
+RACES = json.load(open(os.path.join(ROOT, 'data/wow/classes.json')))['races']
 # (classe, branche, bifurcation) pour chaque spécialisation
 SPECS = [(cls, br['id'], fk['id']) for cls, tree in TAL['classes'].items() for br in tree for fk in br['forks']]
 
@@ -77,17 +78,15 @@ GOD = """async ([spec, fork, upto]) => {
   return { lvl: G.levelOf(c.xp).level, pts: G.talentPts(c), talents: c.talents.length, ability: G.abilityOf(c).name, rank: G.rankOf(c) };
 }"""
 
-async def hero(b, cls, spec=None, fork='a', fac=None, upto=None):
-    """Nouveau héros « accès à tout ». upto='a1-05' : s'arrête après cette unité (niveau et talents en conséquence)."""
-    fac = fac or ('H' if cls in FAC['H'] and cls not in FAC['A'] else 'A')   # chaman, démoniste, voleur : Horde ; paladin, mage, prêtre : Alliance
+async def hero(b, cls, spec=None, fork='a', fac=None, upto=None, race=None, sex='m'):
+    """Nouveau héros « accès à tout ». upto='a1-05' : s'arrête après cette unité. race/sex : peuple (sinon le premier qui convient)."""
+    fac = fac or (RACES[race]['fac'] if race else 'H' if cls in FAC['H'] and cls not in FAC['A'] else 'A')
+    race = race or next(r for r, R in RACES.items() if R['fac'] == fac and cls in R['classes'])
     pg = await (await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2)).new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_selector('[data-new]')
-    await pg.click('[data-new]'); await pg.click(f'[data-f="{fac}"]'); await pg.click(f'[data-c="{cls}"]'); await pg.fill('#nm', 'Testeur'); await pg.click('[data-go]')
-    for _ in range(10):
-        if await pg.query_selector('.tabs') and not await pg.query_selector('.modal-bg'): break
-        if await pg.query_selector('.modal-bg [data-i]'): await pg.click('.modal-bg [data-i="0"]')
-        await pg.wait_for_timeout(250)
+    await pg.evaluate("""async ([f, cls, race, sex]) => { const G = await import('./js/game.js'), c = G.newChar('Testeur', f, cls, race, sex); c.scriptSkip = true; c.arrived = 1; G.S.chars.push(c); G.S.cur = c.id; G.saveLocal(); }""", [fac, cls, race, sex])
+    await pg.reload(); await pg.wait_for_selector('.tabs'); await dismiss(pg)
     st = await pg.evaluate(GOD, [spec, fork, upto])
     await pg.reload(); await pg.wait_for_selector('.tabs'); await dismiss(pg)
     pg.info = st

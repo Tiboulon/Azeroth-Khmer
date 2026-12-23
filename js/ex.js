@@ -43,7 +43,7 @@ export function sayOf(it) {
 // Ce que rejoue le bouton 🔊 après la réponse : [texte, voix]. Un exercice d'écoute ou une dictée rend exactement
 // l'audio de la première écoute, avec sa voix ; un dialogue rend la réplique entendue, puis la bonne réponse.
 export function replayOf(it) {
-  if (it.t === 'dlg') return [[it.line, it.v || 'f'], ...(isKm(it.a) ? [[it.a, 'f']] : [])];
+  if (it.t === 'dlg') return [[it.line, it.v || 'f'], ...(isKm(it.a) ? [[it.a, it.hv || 'f']] : [])];
   const s = sayOf(it);
   return s ? [[s, it.v || 'f']] : [];
 }

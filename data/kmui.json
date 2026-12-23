@@ -430,7 +430,28 @@
   "Chaque coup critique te rend de la vie.": "វាយខ្លាំងម្ដងៗ ឲ្យជីវិតវិញ។",
   "Tu esquives plus souvent les coups.": "អ្នកគេចបានញឹកញាប់ជាងមុន។",
   "la Carte": "ផែនទី",
-  "Une séance courte : douze mots au plus.": "ហាត់ខ្លី យ៉ាងច្រើនដប់ពីរពាក្យ។"
+  "Une séance courte : douze mots au plus.": "ហាត់ខ្លី យ៉ាងច្រើនដប់ពីរពាក្យ។",
+  "Ours": "ខ្លាឃ្មុំ",
+  "Félin": "ខ្លារខិន",
+  "Sélénien": "សត្វព្រះច័ន្ទ",
+  "Volonté des Réprouvés : tu as raté cette question. Voici ta deuxième chance.": "ឆន្ទៈពួកខ្មោច៖ អ្នកធ្លាប់ខុសសំណួរនេះ។ សាកម្ដងទៀត!",
+  "Diplomatie : bouclier": "ការទូត៖ បានខែលការពារ",
+  "Esprit d'ingénieur : pouvoir rechargé": "គំនិតវិស្វករ៖ មានកម្លាំងវិញហើយ",
+  "Oreille fine : tu l'as entendu venir": "ត្រចៀកពូកែ៖ អ្នកបានឮមុន",
+  "Tu vises…": "កំពុងតម្រង់…",
+  "La flèche se perd": "ព្រួញបាត់ហើយ",
+  "Ta flèche est déjà encochée : réponds !": "ព្រួញរួចរាល់ហើយ៖ ឆ្លើយទៅ!",
+  "Diplomatie": "ការទូត",
+  "Graveur de runes": "អ្នកឆ្លាក់អក្សរ",
+  "Oreille fine": "ត្រចៀកពូកែ",
+  "Esprit d'ingénieur": "គំនិតវិស្វករ",
+  "Fureur sanguinaire": "កំហឹងអ្នកចម្បាំង",
+  "Mémoire des anciens": "ការចងចាំរបស់ចាស់ៗ",
+  "Berserker": "អ្នកចម្បាំងកាច",
+  "Volonté des Réprouvés": "ឆន្ទៈពួកខ្មោច",
+  "Morsure du familier": "សត្វរបស់អ្នកខាំ",
+  "Tir visé": "បាញ់តម្រង់",
+  "Colère de la lune": "កំហឹងព្រះច័ន្ទ"
  },
  "rx": [
   [
@@ -1120,6 +1141,18 @@
   [
    "^Tu le retrouveras ici : (.+)\\.$",
    "អ្នកអាចរកឃើញនៅ៖ @1"
+  ],
+  [
+   "^(Diplomatie|Volonté des Réprouvés) \\+(\\d+) PV$",
+   "@1 +$2 PV"
+  ],
+  [
+   "^(Fureur sanguinaire|Morsure du familier|Tir visé|Colère de la lune) −(\\d+)$",
+   "@1 −$2"
+  ],
+  [
+   "^(.+) : \\+(\\d+) % d'XP \\((.+)\\)$",
+   "@1៖ XP +$2 %"
   ]
  ]
 }

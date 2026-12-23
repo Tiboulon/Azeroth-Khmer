@@ -551,5 +551,163 @@
     "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
    ]
   ]
+ },
+ "t1_hunter": {
+  "name": "Set de niveau 1 : Traqueur de géant",
+  "cls": "hunter",
+  "items": [
+   "t1_hunter_0",
+   "t1_hunter_1",
+   "t1_hunter_2",
+   "t1_hunter_3",
+   "t1_hunter_4",
+   "t1_hunter_5",
+   "t1_hunter_6",
+   "t1_hunter_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_hunter": {
+  "name": "Set de niveau 2 : Traqueur de dragon",
+  "cls": "hunter",
+  "items": [
+   "t2_hunter_0",
+   "t2_hunter_1",
+   "t2_hunter_2",
+   "t2_hunter_3",
+   "t2_hunter_4",
+   "t2_hunter_5",
+   "t2_hunter_6",
+   "t2_hunter_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
+ },
+ "t1_druid": {
+  "name": "Set de niveau 1 : Cénarius",
+  "cls": "druid",
+  "items": [
+   "t1_druid_0",
+   "t1_druid_1",
+   "t1_druid_2",
+   "t1_druid_3",
+   "t1_druid_4",
+   "t1_druid_5",
+   "t1_druid_6",
+   "t1_druid_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 24
+    },
+    "+24 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 20
+    },
+    "+20 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.06
+     }
+    },
+    "−6 % de dégâts subis"
+   ]
+  ]
+ },
+ "t2_druid": {
+  "name": "Set de niveau 2 : Hurlorage",
+  "cls": "druid",
+  "items": [
+   "t2_druid_0",
+   "t2_druid_1",
+   "t2_druid_2",
+   "t2_druid_3",
+   "t2_druid_4",
+   "t2_druid_5",
+   "t2_druid_6",
+   "t2_druid_7"
+  ],
+  "bonus": [
+   [
+    3,
+    {
+     "sta": 32
+    },
+    "+32 Endurance"
+   ],
+   [
+    5,
+    {
+     "main": 28
+    },
+    "+28 à ta caractéristique principale"
+   ],
+   [
+    8,
+    {
+     "fx": {
+      "dmgIn": 0.1,
+      "time": 2
+     }
+    },
+    "−10 % de dégâts subis, et 2 secondes de plus aux chronos"
+   ]
+  ]
  }
 }

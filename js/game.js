@@ -86,8 +86,31 @@ function pathInit(c) {
   c.open = {}; c.known = {};
   D.path.forEach(p => { if (pathMet(c, p, p.old)) { c.open[p.id] = 1; if (!p.fresh) c.known[p.id] = 1; } });
 }
+/* ---------- Peuples ----------
+   c.race et c.sex ; les héros créés avant la v0.97 étaient tous humains ou orcs : ils gardent ce peuple s'il existe
+   pour leur classe dans Classic, sinon le premier peuple possible du même camp, et peuvent en changer une fois (c.raceFree). */
+export const raceOf = c => D.classes.races?.[c.race] || null;
+export const raceName = c => { const r = raceOf(c); return r ? (c.sex === 'f' ? r.nameF : r.name) : D.classes.factions[c.faction].race; };
+export const clsName = c => { const k = D.classes.classes[c.cls]; return c.sex === 'f' && k.nameF ? k.nameF : k.name; };
+export const racesFor = c => D.classes.factions[c.faction].races.filter(r => D.classes.races[r].classes.includes(c.cls));
+const gift = c => globalThis.__noRace ? null : c.race;   // __noRace : comparaisons « avec / sans don » (tests)
+export const raceGift = gift;
+function raceInit(c) {
+  if (!D.classes?.races || !c.cls) return;
+  if (!c.race) { const L = racesFor(c), d = c.faction === 'H' ? 'orc' : 'human'; c.race = L.includes(d) ? d : L[0]; if (c.xp || Object.keys(c.stars || {}).length) c.raceFree = 1; }
+  c.sex = c.sex || 'm';
+}
+// Tauren : les mots solides de la Stèle donnent des points de vie (5 %, puis 1 % tous les 50 mots, jusqu'à 12 %)
+const solidN = c => c.mem ? Object.values(c.mem).reduce((n, v) => n + (v[0] >= '3'), 0) : 0;
+export const taurenHp = c => gift(c) === 'tauren' ? Math.min(.12, .05 + .01 * Math.floor(solidN(c) / 50)) : 0;
+// Don de race dans les leçons : une part d'XP par bonne réponse du bon genre (premier essai), plafonnée
+export const VOCAB = ['c', 'p', 'num', 's'], WRITE = ['t', 'd', 'o', 'w'], LISTEN = ['l', 'dlg', 'cv', 'd'], GRAM = ['g', 'e', 'o'];
+export const RACE_XP = { human: { types: ['dlg'], per: .07 }, dwarf: { types: WRITE, per: .03 }, nightelf: { types: ['l', 'd', 'cv'], per: .03 }, gnome: { types: GRAM, per: .04 }, troll: { types: VOCAB, per: .03 }, undead: { fixed: 1, per: .05 } };
+export const RACE_CAP = .12, ORC_DAY = .25, TAUREN_WORD = .02, TAUREN_CAP = .24;
+
 export function migrate(c) {
   if (c) pathInit(c);
+  if (c) raceInit(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   if (c && !Number.isFinite(c.copper)) c.copper = 0;   // réparation : une vente à prix « NaN » (v0.53.0 et avant) rendait la bourse illisible
   if (!c || !c.script || !D.script?.lessons) return c;
@@ -124,17 +147,17 @@ export function migrate(c) {
   return c;
 }
 
-export function newChar(name, faction, cls) {
+export function newChar(name, faction, cls, race, sex) {
   const c = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    name, faction, cls, xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
+    name, faction, cls, race, sex: sex || 'm', xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
     mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
-  c.fresh = [];
+  c.fresh = []; raceInit(c);
   return c;
 }
 
@@ -208,7 +231,7 @@ export const craftCap = c => c.a2?.mode ? 300 : 150, craftTier = c => Math.floor
 // total de points d'un objet de donjon de ce niveau (mesuré sur les tables de butin)
 export const budgetOf = lv => Math.round(lv <= 32 ? 3 + lv * .35 : 14 + (lv - 32) * .79);
 const splitPts = (n, v) => { const [a, b, s] = { m: [.75, .25, 0], s: [.25, .75, 0], p: [.4, .3, .3] }[v] || [.5, .5, 0], o = { main: Math.round(n * a), sta: Math.round(n * b) }; if (s) o.spi = Math.round(n * s); return o; };
-const NOUN = { mage: 'Bâton', priest: 'Bâton', warlock: 'Bâton', rogue: 'Dague', shaman: 'Masse' };
+const NOUN = { mage: 'Bâton', priest: 'Bâton', warlock: 'Bâton', rogue: 'Dague', shaman: 'Masse', hunter: 'Arc', druid: 'Bâton' };
 const itemSum = it => Object.values(it?.stats || {}).reduce((a, v) => a + v, 0);
 function craftedItem(k) {
   if (k.startsWith('cr:')) {
@@ -329,7 +352,7 @@ export const STAT_FX = {
   regen: spi => Math.round(spi * .6),   // réglé par simulation (v0.44) : l'Esprit soignait trop à haut niveau
   resCrit: res => res * .01, resCritDmg: res => res * .02
 };
-export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.sta) + (D.classes.classes[c.cls]?.hpFlat || 0)) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp)); }   // hpFlat : Armure du mage et du démoniste, surtout utile en début de jeu
+export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.sta) + (D.classes.classes[c.cls]?.hpFlat || 0)) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp + taurenHp(c))); }   // hpFlat : Armure du mage et du démoniste, surtout utile en début de jeu
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
 // Au-delà du plafond, la caractéristique compte encore un peu (12 % de l'excédent) ; les critiques du métier (runes, élixirs, spécialité) s'ajoutent toujours en entier.
 export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f) => n + (f.crit || 0), 0), raw = STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit - cr, m = STAT_FX.critMax; return (raw <= m ? raw : m + (raw - m) * .12) + cr; }
@@ -342,7 +365,9 @@ export const MASTERY = {
   priest: { name: 'Grâce', fx: 'grace', k: .8, unit: ' % de soins reçus', sign: '+', what: 'tes potions et ton Esprit te rendent plus de vie' },
   shaman: { name: 'Écho des éléments', fx: 'echo', k: .12, unit: ' % de chances de frapper deux fois', sign: '', what: 'une bonne réponse peut frapper deux fois' },
   warlock: { name: 'Siphon de vie', fx: 'siphon', k: .12, unit: ' % de PV par critique', sign: '+', what: 'chaque coup critique te rend de la vie' },
-  rogue: { name: 'Vif-argent', fx: 'dodge', k: .12, unit: ' % d\'esquive', sign: '+', what: 'tu esquives plus souvent les coups' }
+  rogue: { name: 'Vif-argent', fx: 'dodge', k: .12, unit: ' % d\'esquive', sign: '+', what: 'tu esquives plus souvent les coups' },
+  hunter: { name: 'Instinct de meute', fx: 'bite', k: .12, unit: ' % de chances de morsure', sign: '', what: 'ton familier peut mordre sur n\'importe quelle bonne réponse' },
+  druid: { name: 'Harmonie', fx: 'form', k: 1, unit: ' % d\'effet des formes', sign: '+', what: 'tes trois formes sont plus puissantes' }
 };
 export function mastery(c) { const M = MASTERY[c.cls], m = stats(c)[mainStat(c)]; return M && !globalThis.__noMastery ? { ...M, v: M.k * m / (m + 400) } : { v: 0 }; }
 export const masteryTxt = (M, v = M.v, sign = M.sign) => `${sign}${(Math.round(v * 1000) / 10).toString().replace('.', ',')}${M.unit}`;
@@ -455,9 +480,12 @@ export function easyItem(it) {
 /* ---------- Prénom du héros selon la faction ----------
    Les données écrivent ធីបូ / Thibault ; à l'affichage, on met un prénom de WoW selon la race. */
 export const HERO = { A: { km: 'អាថាស', fr: 'Arthas' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
-export function heroize(it, f) {
+export function heroize(it, f, sex) {
   const h = HERO[f] || HERO.A;
   const out = JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));
+  // « oui » du héros : បាទ (il parle comme un homme) ou ចាស (elle parle comme une femme), seulement dans SES réponses
+  if (out.t === 'dlg' && sex === 'f') { const w = s => typeof s === 'string' ? s.replace(/បាទ/g, 'ចាស') : s; out.a = w(out.a); out.opts = (out.opts || []).map(w); }
+  if (out.t === 'dlg') out.hv = sex === 'm' ? 'm' : 'f';
   // Dialogue : le PNJ de la faction du joueur décide du portrait et de la voix (homme ou femme)
   if (out.t === 'dlg') { out._npc = npcInfo(out.npc, f, out.v); out.v = out._npc.sex; }
   return out;
@@ -647,7 +675,8 @@ export function loginCheck(c, now = Date.now()) {
   const today = dayNum(now), L = c.login = c.login || { day: null, streak: 0, best: 0, week: null };
   if (L.day === today) return null;
   const gap = L.day == null ? 99 : today - L.day;
-  L.streak = gap === 1 || (gap === 2 && bLevel(c, 'post') >= 2) ? L.streak + 1 : 1;
+  const spare = 1 + (bLevel(c, 'post') >= 2 ? 1 : 0) + (gift(c) === 'orc' ? 1 : 0);   // jours tolérés : Bureau de poste (niv. 2), don des Orcs
+  L.streak = gap >= 1 && gap <= spare ? L.streak + 1 : 1;
   L.best = Math.max(L.best || 0, L.streak); L.day = today;
   if (bLevel(c, 'hall') >= 3) dailyOf(c);   // verse les missions d'hier restées en attente
   const late = c.late || null; delete c.late;
@@ -821,7 +850,7 @@ export const itemWorn = (c, k) => Object.values(c.eq).includes(k) || (c.recruits
 export function sellItem(c, k) { if (itemWorn(c, k) || ['cw', 'cs', 'cc'].includes(k)) return 0; const i = c.inv.indexOf(k); if (i < 0) return 0; const p = sellPrice(c, k); if (!Number.isFinite(p)) return 0; c.inv.splice(i, 1); c.copper += p; return p; }
 
 // Talents qui comptent pour l'adaptation des ennemis : ceux qui servent en combat (pas le butin, l'XP, le Bastion…)
-export const combatTalentPts = c => talentsOf(c).filter(t => !t.oc).length;
+export const combatTalentPts = c => globalThis.__talPts ?? talentsOf(c).filter(t => !t.oc).length;
 
 // Marcheur du Vide : présent dans la caserne tant que le talent est appris
 export function syncVoidwalker(c) {

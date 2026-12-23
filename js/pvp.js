@@ -4,7 +4,7 @@ import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTal
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
-const CLASS_POW = globalThis.__classPow ?? { warrior: .898, paladin: 1.063, mage: .845, priest: 1.93, shaman: .997, warlock: .988, rogue: .937 };
+const CLASS_POW = globalThis.__classPow ?? { warrior: .898, paladin: 1.063, mage: .845, priest: 1.93, shaman: .997, warlock: .988, rogue: .937, hunter: .84, druid: 1.12 };
 
 /* ---------- Combattants ---------- */
 // Héros : ses vraies stats. En champ de bataille, tout le monde a +15 % de critique de base.
@@ -52,7 +52,9 @@ export const KEY_SPELLS = {
   warlock: { name: 'Voile mortel', icon: 'warlock', desc: 'Draine la vie d\'un ennemi pour te soigner.' },
   paladin: { name: 'Marteau de la justice', icon: 'paladin', desc: 'Étourdit le soigneur ennemi pendant 2 tours.' },
   priest: { name: 'Prière de soins', icon: 'heal', desc: 'Soigne fortement toute ton escouade.' },
-  shaman: { name: 'Horion de terre', icon: 'storm', desc: 'Frappe le soigneur ennemi et l\'étourdit.' }
+  shaman: { name: 'Horion de terre', icon: 'storm', desc: 'Frappe le soigneur ennemi et l\'étourdit.' },
+  hunter: { name: 'Tir des arcanes', icon: 'hunter', desc: 'Une flèche très puissante, puis ton familier bondit sur le même ennemi.' },
+  druid: { name: 'Forme d\'ours enragé', icon: 'druid', desc: 'Tu récupères 30 % de ta vie et tu griffes l\'ennemi le plus fort.' }
 };
 export function createBattle({ hero, allies, foes, mods = {}, spell, potion = false }) {
   const units = [hero, ...allies, ...foes].map(u => ({ fx: [], tal: [], ...u, hp: u.max, stun: 0, shield: 0, acts: 0, dots: [] }));
@@ -82,6 +84,8 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     f.stun = u.tal.includes('cc2') ? 2 : 1; say(u.fx.includes('freeze') ? `${u.name} gèle ${f.name}.` : `${u.name} fait fuir ${f.name}.`, 'spell', { side: u.side });
     if (u.tal.includes('cc_all') && targets[1]) targets[1].stun = 1;
   });
+  if (spell === 'mark') { const f = strongest(); f.stun = Math.max(f.stun, 1); f.mark = 1.25; say(`Piège givrant : ${f.name} est pris dans la glace, à découvert.`, 'spell'); }
+  if (spell === 'bark') { const f = strongest(); f.stun = Math.max(f.stun, 1); say(`Sarments : ${f.name} est retenu par des racines.`, 'spell'); }
   if (H.cls === 'mage') { const f = strongest(); f.stun = Math.max(f.stun, 2); say(`Métamorphose : ${f.name} devient un mouton.`, 'spell'); }
   if (mods.stun) { const f = mods.stun === 'heal' ? (healer() || strongest()) : mods.stun === 'all' ? null : strongest(); (f ? [f] : side(1)).forEach(x => x.stun = Math.max(x.stun, 1)); }
   if (mods.shield) side(0).forEach(u => u.shield += Math.round(u.max * mods.shield));
@@ -107,7 +111,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     const critMult = Math.max(1.5, 2 - d.res * .02);
     const focus = st.focus && a.side === 0 && d.role === 'heal' ? 1.3 : 1;
     let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1)
-      * (d.tal?.includes('wall') ? .9 : 1) * (T.bgNova && round <= 2 && a.side === 1 ? .88 : 1) * (d === H && T.bgTaunt ? .95 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
+      * (d.tal?.includes('wall') ? .9 : 1) * (d.mark || 1) * (spell === 'bark' && d === H && round <= 2 ? .7 : 1) * (T.bgNova && round <= 2 && a.side === 1 ? .88 : 1) * (d === H && T.bgTaunt ? .95 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
     if (d.shield) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; }
     d.hp = Math.max(0, d.hp - dmg);
     if (crit && (a.hero || d.hero || dmg > d.max * .25)) say(`${a.name} : coup critique sur ${d.name} !`, 'crit', { side: a.side, n: dmg });
@@ -157,7 +161,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
         const mates = side(u.side), enemies = side(1 - u.side);
         if (u.tal.includes('groupheal') && u.acts % 3 === 0) mates.forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * .06 * HPACE)); });
         if (u.role === 'heal' && !u.hero && heal(u, mates, u.tal.includes('bigheal') ? .26 : .22)) continue;
-        if (u.hero && u.cls === 'priest' && heal(u, mates, .27)) continue;
+        const smite = u.hero && u.cls === 'priest' && heal(u, mates, .27) ? .45 : 1;   // Prêtre : il soigne, puis lance un petit Châtiment
         const taunter = enemies.filter(e => e.fx.includes('taunt'));
         const foeHeal = enemies.find(e => e.role === 'heal');
         const pool = enemies;
@@ -166,9 +170,11 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
         if (u === H && T.bgWind && round === 1) hit(u, tgt, .5);   // Fureur des vents : un coup de plus au premier tour
         if (u.hero && u.cls === 'warrior' && u.acts % 3 === 0) hit(u, tgt, 1.6);
         else if (u.hero && u.cls === 'rogue' && u.acts % 3 === 0) hit(u, tgt, 1.2, true);
-        else hit(u, tgt);
+        else hit(u, tgt, smite);
         if (u.fx.includes('chain')) { const e2 = side(1 - u.side).find(e => e !== tgt); if (e2) hit({ ...u, fx: [], hero: false, name: u.name, atk: u.atk * .4 }, e2); }
         if (u.fx.includes('pet') && side(1 - u.side).length) hit({ ...u, fx: [], hero: false, name: `Le familier de ${u.name}`, atk: u.atk * .3, crit: .1 }, side(1 - u.side)[0]);
+        if (u.hero && u.cls === 'hunter' && side(1 - u.side).length) hit({ ...u, hero: false, name: 'Ton familier', atk: u.atk * .3, crit: .1 }, tgt.hp > 0 ? tgt : side(1 - u.side)[0]);
+        if (u.hero && u.cls === 'druid' && u.acts % 3 === 0 && u.hp < u.max) u.hp = Math.min(u.max, u.hp + Math.round(u.max * .06 * HPACE));
         if (u.hero && u.cls === 'warlock' && side(1 - u.side).length) { const e = side(1 - u.side); hit({ ...u, hero: false, name: 'Ton diablotin', atk: u.atk * .25, crit: .1 }, e[Math.floor(Math.random() * e.length)]); }
       }
     }
@@ -193,6 +199,8 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
       say(`${name} !`, 'key', { side: 0 });
       if (H.cls === 'warrior') hit(H, low(), 1.9);
       if (H.cls === 'rogue') hit(H, low(), 1.2, true);
+      if (H.cls === 'hunter') { const f = low(); hit(H, f, 1.4); const g = f.hp > 0 ? f : low(); if (g) hit({ ...H, hero: false, name: 'Ton familier', atk: H.atk * .5 }, g); }
+      if (H.cls === 'druid') { H.hp = Math.min(H.max, H.hp + Math.round(H.max * .3)); hit(H, strongest(), 1.1); }
       if (H.cls === 'mage') side(1).forEach(f => hit({ ...H, hero: false, name: 'Blizzard' }, f, .6));
       if (H.cls === 'warlock') { const n = hit(H, strongest(), 1.5); H.hp = Math.min(H.max, H.hp + Math.round(n * .8)); }
       if (H.cls === 'paladin') { const f = healer() || strongest(); f.stun = 2; }

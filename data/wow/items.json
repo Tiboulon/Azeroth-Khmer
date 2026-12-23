@@ -6925,5 +6925,366 @@
    "sta": 42,
    "spi": 20
   }
+ },
+ "worn_shortbow": {
+  "en": "Worn Shortbow",
+  "name": "Arc court usé",
+  "slot": "distance",
+  "q": 1,
+  "stats": {
+   "agi": 1
+  }
+ },
+ "t1_hunter_0": {
+  "name": "Casque de Traqueur de géant",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_1": {
+  "name": "Épaulières de Traqueur de géant",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_2": {
+  "name": "Cuirasse de Traqueur de géant",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_3": {
+  "name": "Bracelets de Traqueur de géant",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_4": {
+  "name": "Gants de Traqueur de géant",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_5": {
+  "name": "Ceinture de Traqueur de géant",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_6": {
+  "name": "Jambières de Traqueur de géant",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_hunter"
+ },
+ "t1_hunter_7": {
+  "name": "Bottes de Traqueur de géant",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_hunter"
+ },
+ "t2_hunter_0": {
+  "name": "Casque de Traqueur de dragon",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_1": {
+  "name": "Épaulières de Traqueur de dragon",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_2": {
+  "name": "Cuirasse de Traqueur de dragon",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_3": {
+  "name": "Bracelets de Traqueur de dragon",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_4": {
+  "name": "Gants de Traqueur de dragon",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_5": {
+  "name": "Ceinture de Traqueur de dragon",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_6": {
+  "name": "Jambières de Traqueur de dragon",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_hunter"
+ },
+ "t2_hunter_7": {
+  "name": "Bottes de Traqueur de dragon",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_hunter"
+ },
+ "t1_druid_0": {
+  "name": "Coiffe de Cénarius",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_1": {
+  "name": "Épaulières de Cénarius",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 24,
+   "sta": 23,
+   "spi": 7
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_2": {
+  "name": "Robe de Cénarius",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 28,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_3": {
+  "name": "Bracelets de Cénarius",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 20,
+   "sta": 19,
+   "spi": 6
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_4": {
+  "name": "Gants de Cénarius",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_5": {
+  "name": "Ceinture de Cénarius",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 22,
+   "sta": 21,
+   "spi": 6
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_6": {
+  "name": "Jambières de Cénarius",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t1_druid"
+ },
+ "t1_druid_7": {
+  "name": "Bottes de Cénarius",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 23,
+   "sta": 22,
+   "spi": 7
+  },
+  "set": "t1_druid"
+ },
+ "t2_druid_0": {
+  "name": "Coiffe Hurlorage",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_1": {
+  "name": "Épaulières Hurlorage",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "main": 31,
+   "sta": 29,
+   "spi": 9
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_2": {
+  "name": "Robe Hurlorage",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "main": 36,
+   "sta": 34,
+   "spi": 11
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_3": {
+  "name": "Bracelets Hurlorage",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "main": 26,
+   "sta": 24,
+   "spi": 8
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_4": {
+  "name": "Gants Hurlorage",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_5": {
+  "name": "Ceinture Hurlorage",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "main": 27,
+   "sta": 26,
+   "spi": 8
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_6": {
+  "name": "Jambières Hurlorage",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "main": 34,
+   "sta": 32,
+   "spi": 10
+  },
+  "set": "t2_druid"
+ },
+ "t2_druid_7": {
+  "name": "Bottes Hurlorage",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "main": 29,
+   "sta": 27,
+   "spi": 9
+  },
+  "set": "t2_druid"
  }
 }

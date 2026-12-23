@@ -164,6 +164,13 @@ def hardcore():
 
 
 group('exam', 'ប្រឡង DELK', 'Examens', [*exam('exam/a2.json', 'DELK A2'), *exam('exam/a1.json', 'DELK A1'), *preps()])
+def peuples():
+    for r in J('wow/classes.json')['races'].values():
+        yield r['km'], r['fr'], f"Devise : {r['name']}"
+        yield '\n'.join(km for km, _ in r['scene']['lines']), ' / '.join(f for _, f in r['scene']['lines']), f"Arrivée : {r['scene']['who']}"
+
+
+group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
 group('craft', 'មុខរបរ', 'Métiers', crafts())
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])

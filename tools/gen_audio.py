@@ -156,6 +156,11 @@ def collect():
             if o.get("t") == "g" and "___" in o.get("q", ""):
                 add(o["q"].replace("___", o.get("a", "")))
             if o.get("t") == "dlg":
+                # réponse du héros : lue par sa voix (homme ou femme), et « oui » se dit បាទ ou ចាស selon lui (heroize dans js/game.js)
+                add(o.get("a", ""), "m")
+                for x in [o.get("a", ""), *o.get("opts", [])]:
+                    if "បាទ" in x:
+                        add(x.replace("បាទ", "ចាស"), "f")
                 # la voix suit le sexe du PNJ de chaque faction (data/wow/npcs.json) : Alliance et Horde peuvent différer
                 for nv in npc_voices(o.get("npc"), o.get("v", "f")):
                     add(o.get("line", ""), nv)
@@ -168,6 +173,12 @@ def collect():
                 walk(x, v)
         else:
             add(o, v)
+
+    # peuples : la devise se dit avec la voix du héros, la scène d'arrivée avec celle du personnage qui accueille
+    for r in _load("wow/classes.json", {}).get("races", {}).values():
+        add(r["km"], "m")
+        for km, _fr in r["scene"]["lines"]:
+            add(km, r["scene"]["npc"]["sex"])
 
     for dp, _, fs in os.walk(DATA):
         for f in fs:

@@ -1,7 +1,7 @@
 {
  "zone": {
   "A": "L'abbaye de Comté-du-Nord forme les nouvelles recrues de Hurlevent. Dans sa bibliothèque, les moines conservent des tablettes gravées dans une écriture inconnue, rapportées par des marins venus d'un royaume lointain. Le maréchal McBride a une idée : un soldat qui sait lire ces signes pourra parler aux voyageurs de ce royaume. Il te confie à ses meilleurs maîtres.",
-  "H": "Dans la Vallée des Épreuves, chaque jeune orc doit prouver sa valeur avant de rejoindre Orgrimmar. Gornek a reçu des tablettes gravées dans une écriture inconnue, échangées par des marchands venus d'un royaume lointain. Thrall veut des guerriers capables de parler à ces voyageurs. Gornek t'envoie auprès des maîtres de la Vallée."
+  "H": "Dans la Vallée des Épreuves, chaque jeune recrue doit prouver sa valeur avant de rejoindre Orgrimmar. Gornek a reçu des tablettes gravées dans une écriture inconnue, échangées par des marchands venus d'un royaume lointain. Thrall veut des guerriers capables de parler à ces voyageurs. Gornek t'envoie auprès des maîtres de la Vallée."
  },
  "chapters": {
   "ch1": {
@@ -17,7 +17,7 @@
    ],
    "lore": {
     "A": "« Bienvenue à l'abbaye, recrue. Avant de tenir une épée, tu vas apprendre à tenir une plume. Chaque signe que tu sauras lire te rendra plus fort, crois-moi. »",
-    "H": "« Lok'tar, jeune orc ! Ici, on ne te jugera pas seulement à ta hache. Celui qui sait lire les signes des étrangers vaut deux guerriers. Montre-moi ce que tu vaux. »"
+    "H": "« Lok'tar, jeune recrue ! Ici, on ne te jugera pas seulement à ta hache. Celui qui sait lire les signes des étrangers vaut deux guerriers. Montre-moi ce que tu vaux. »"
    },
    "game": [
     [
@@ -49,19 +49,31 @@
       "A": "Frère Sammuel"
      },
      "mage": {
-      "A": "Khelden Bremen"
+      "A": "Khelden Bremen",
+      "H": "Mai'ah"
      },
      "shaman": {
       "H": "Shikrik"
      },
      "warlock": {
-      "H": "Nartok"
+      "H": "Nartok",
+      "A": "Drusilla La Salle"
      },
      "priest": {
-      "A": "Prêtresse Anetta"
+      "A": "Prêtresse Anetta",
+      "H": "Ken'jai"
      },
      "rogue": {
-      "H": "Rwag"
+      "H": "Rwag",
+      "A": "Jorik Kerridan"
+     },
+     "hunter": {
+      "A": "Thorgas Grimson",
+      "H": "Jen'shan"
+     },
+     "druid": {
+      "A": "Mardant Strongoak",
+      "H": "Gart Mistrunner"
      }
     }
    },
@@ -73,7 +85,7 @@
    ],
    "lore": {
     "A": "« Je serai ton maître d'armes. Ta classe te donne un pouvoir que les autres n'ont pas. Apprends à t'en servir au bon moment, et aucun ennemi ne te résistera. »",
-    "H": "« Chaque orc suit sa voie. La tienne te donne un pouvoir unique en combat. Utilise-le avec sagesse : un pouvoir gaspillé ne revient pas. »"
+    "H": "« Chacun suit sa voie. La tienne te donne un pouvoir unique en combat. Utilise-le avec sagesse : un pouvoir gaspillé ne revient pas. »"
    },
    "game": [
     [
@@ -261,7 +273,7 @@
    ],
    "lore": {
     "A": "« Tu sais maintenant lire l'écriture de ce royaume lointain. L'abbaye t'a appris ce qu'elle pouvait. La forêt d'Elwynn t'attend, soldat. Porte cet anneau : il prouve que tu es un scribe de Comté-du-Nord. »",
-    "H": "« Tu as appris plus vite que bien des orcs. La Vallée n'a plus rien à t'apprendre. Va à Durotar, et montre-leur ce que vaut un guerrier qui sait lire. Garde cet anneau : la Horde reconnaîtra les siens. »"
+    "H": "« Tu as appris plus vite que bien des recrues. La Vallée n'a plus rien à t'apprendre. Va à Durotar, et montre-leur ce que vaut un guerrier qui sait lire. Garde cet anneau : la Horde reconnaîtra les siens. »"
    },
    "game": [
     [

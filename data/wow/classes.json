@@ -1,211 +1,690 @@
 {
-  "factions": {
-    "A": {
-      "name": "Alliance",
-      "race": "Humain",
-      "capital": "Hurlevent",
-      "classes": [
-        "warrior",
-        "paladin",
-        "mage",
-        "priest"
-      ],
-      "gi": "alliance",
-      "raceGi": "human",
-      "bg": "#1b2f5a"
-    },
-    "H": {
-      "name": "Horde",
-      "race": "Orc",
-      "capital": "Orgrimmar",
-      "classes": [
-        "warrior",
-        "shaman",
-        "warlock",
-        "rogue"
-      ],
-      "gi": "horde",
-      "raceGi": "orc",
-      "bg": "#5a1b1b"
-    }
+ "factions": {
+  "A": {
+   "name": "Alliance",
+   "race": "Humain",
+   "capital": "Hurlevent",
+   "classes": [
+    "warrior",
+    "paladin",
+    "hunter",
+    "rogue",
+    "priest",
+    "mage",
+    "warlock",
+    "druid"
+   ],
+   "gi": "alliance",
+   "raceGi": "human",
+   "bg": "#1b2f5a",
+   "races": [
+    "human",
+    "dwarf",
+    "nightelf",
+    "gnome"
+   ]
   },
-  "classes": {
-    "warrior": {
-      "name": "Guerrier",
-      "color": "#C79C6E",
-      "icon": "⚔️",
-      "main": "str",
-      "power": "Rage",
-      "ability": {
-        "id": "heroic",
-        "name": "Frappe héroïque",
-        "desc": "Chaque bonne réponse donne 25 points de rage. À 100, élimine deux mauvaises réponses.",
-        "kind": "rage"
-      },
-      "passive": "Points de vie +20 %.",
-      "start": [
-        "worn_shortsword",
-        "recruit_shirt"
-      ],
-      "gi": "warrior",
-      "bg": "#4a3520"
-    },
-    "paladin": {
-      "name": "Paladin",
-      "color": "#F58CBA",
-      "icon": "🛡️",
-      "main": "str", "specMain": {"holy": "int"},
-      "power": "Mana",
-      "ability": {
-        "id": "layhands",
-        "name": "Imposition des mains",
-        "desc": "Une fois par combat, annule ta prochaine erreur.",
-        "kind": "charges",
-        "charges": 1
-      },
-      "passive": "+10 % d'XP sur les dialogues (registre poli).",
-      "start": [
-        "worn_shortsword",
-        "recruit_shirt"
-      ],
-      "gi": "paladin",
-      "bg": "#4d2238"
-    },
-    "mage": {
-      "name": "Mage",
-      "color": "#69CCF0",
-      "icon": "🔮",
-      "main": "int",
-      "power": "Mana",
-      "ability": {
-        "id": "polymorph",
-        "name": "Métamorphose",
-        "desc": "Une fois par combat, transforme la question en mouton : elle est remplacée par une autre, sans pénalité.",
-        "kind": "charges",
-        "charges": 1
-      },
-      "passive": "+15 % d'XP en dictée, saisie et zone d'écriture. Armure de mage : +60 PV.",
-      "start": [
-        "recruit_shirt"
-      ],
-      "gi": "mage",
-      "bg": "#173f52",
-      "hpFlat": 60
-    },
-    "shaman": {
-      "name": "Chaman",
-      "color": "#0070DE",
-      "icon": "🌩️",
-      "main": "int", "specMain": {"enh": "agi"},
-      "power": "Mana",
-      "ability": {
-        "id": "reincarnation",
-        "name": "Réincarnation",
-        "desc": "Une fois par donjon, si tu tombes à 0 PV, tu reviens avec 30 % de tes points de vie.",
-        "kind": "passive",
-        "revive": 0.3
-      },
-      "passive": "Totem de l'eau : +15 % d'XP sur les exercices d'écoute.",
-      "start": [
-        "worn_shortsword",
-        "recruit_shirt"
-      ],
-      "gi": "shaman",
-      "bg": "#132c55"
-    },
-    "warlock": {
-      "name": "Démoniste",
-      "color": "#9482C9",
-      "icon": "😈",
-      "main": "int",
-      "power": "Mana",
-      "ability": {
-        "id": "imp",
-        "name": "Diablotin",
-        "desc": "Deux fois par combat, ton diablotin élimine une mauvaise réponse.",
-        "kind": "charges",
-        "charges": 2
-      },
-      "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme. Armure démoniaque : +40 PV.",
-      "start": [
-        "recruit_shirt"
-      ],
-      "gi": "warlock",
-      "bg": "#33264f",
-      "hpFlat": 40
-    },
-    "priest": {
-      "name": "Prêtre",
-      "color": "#FFFFFF",
-      "icon": "✨",
-      "main": "int",
-      "power": "Mana",
-      "ability": {
-        "id": "flashheal",
-        "name": "Soins rapides",
-        "desc": "Deux fois par combat, tu récupères 35 % de tes points de vie.",
-        "kind": "charges",
-        "charges": 2
-      },
-      "passive": "+15 % d'XP en révision : soigner ses erreurs est ta vocation.",
-      "start": [
-        "recruit_shirt"
-      ],
-      "gi": "priest",
-      "bg": "#45454f"
-    },
-    "rogue": {
-      "name": "Voleur",
-      "color": "#FFF569",
-      "icon": "🗡️",
-      "main": "agi",
-      "power": "Énergie",
-      "ability": {
-        "id": "eviscerate",
-        "name": "Éviscération",
-        "desc": "Chaque bonne réponse donne 20 points d'énergie. À 60, porte un coup qui retire 3 points de vie au boss.",
-        "kind": "energy"
-      },
-      "passive": "Coups critiques +10 % : tu frappes là où ça fait mal.",
-      "start": [
-        "worn_dagger",
-        "recruit_shirt"
-      ],
-      "gi": "rogue",
-      "bg": "#47410f"
-    }
+  "H": {
+   "name": "Horde",
+   "race": "Orc",
+   "capital": "Orgrimmar",
+   "classes": [
+    "warrior",
+    "hunter",
+    "rogue",
+    "priest",
+    "shaman",
+    "mage",
+    "warlock",
+    "druid"
+   ],
+   "gi": "horde",
+   "raceGi": "orc",
+   "bg": "#5a1b1b",
+   "races": [
+    "orc",
+    "tauren",
+    "troll",
+    "undead"
+   ]
+  }
+ },
+ "classes": {
+  "warrior": {
+   "name": "Guerrier",
+   "color": "#C79C6E",
+   "icon": "⚔️",
+   "main": "str",
+   "power": "Rage",
+   "ability": {
+    "id": "heroic",
+    "name": "Frappe héroïque",
+    "desc": "Chaque bonne réponse donne 25 points de rage. À 100, élimine deux mauvaises réponses.",
+    "kind": "rage"
+   },
+   "passive": "Points de vie +20 %.",
+   "start": [
+    "worn_shortsword",
+    "recruit_shirt"
+   ],
+   "gi": "warrior",
+   "bg": "#4a3520",
+   "nameF": "Guerrière",
+   "why": [
+    "Endurance",
+    "Tu encaisses mieux les erreurs que les autres."
+   ]
   },
-  "slots": [
-    "tête",
-    "cou",
-    "épaules",
-    "dos",
-    "torse",
-    "poignets",
-    "mains",
-    "taille",
-    "jambes",
-    "pieds",
-    "doigt",
-    "arme",
-    "main gauche",
-    "distance",
-    "tabard"
-  ],
-  "stats": {
-    "sta": "Endurance",
-    "int": "Intelligence",
-    "str": "Force",
-    "agi": "Agilité",
-    "spi": "Esprit",
-    "res": "Résilience"
+  "paladin": {
+   "name": "Paladin",
+   "color": "#F58CBA",
+   "icon": "🛡️",
+   "main": "str",
+   "specMain": {
+    "holy": "int"
+   },
+   "power": "Mana",
+   "ability": {
+    "id": "layhands",
+    "name": "Imposition des mains",
+    "desc": "Une fois par combat, annule ta prochaine erreur.",
+    "kind": "charges",
+    "charges": 1
+   },
+   "passive": "+10 % d'XP sur les dialogues (registre poli).",
+   "start": [
+    "worn_shortsword",
+    "recruit_shirt"
+   ],
+   "gi": "paladin",
+   "bg": "#4d2238",
+   "nameF": "Paladin",
+   "why": [
+    "Dialogue",
+    "Une erreur annulée à chaque combat, et des talents pour les conversations."
+   ]
   },
-  "quality": [
-    "Médiocre",
-    "Commun",
-    "Inhabituel",
-    "Rare",
-    "Épique",
-    "Légendaire"
-  ]
+  "mage": {
+   "name": "Mage",
+   "color": "#69CCF0",
+   "icon": "🔮",
+   "main": "int",
+   "power": "Mana",
+   "ability": {
+    "id": "polymorph",
+    "name": "Métamorphose",
+    "desc": "Une fois par combat, transforme la question en mouton : elle est remplacée par une autre, sans pénalité.",
+    "kind": "charges",
+    "charges": 1
+   },
+   "passive": "+15 % d'XP en dictée, saisie et zone d'écriture. Armure de mage : +60 PV.",
+   "start": [
+    "recruit_shirt"
+   ],
+   "gi": "mage",
+   "bg": "#173f52",
+   "hpFlat": 60,
+   "nameF": "Mage",
+   "why": [
+    "Écriture",
+    "Tes talents récompensent les mots que tu écris."
+   ]
+  },
+  "shaman": {
+   "name": "Chaman",
+   "color": "#0070DE",
+   "icon": "🌩️",
+   "main": "int",
+   "specMain": {
+    "enh": "agi"
+   },
+   "power": "Mana",
+   "ability": {
+    "id": "reincarnation",
+    "name": "Réincarnation",
+    "desc": "Une fois par donjon, si tu tombes à 0 PV, tu reviens avec 30 % de tes points de vie.",
+    "kind": "passive",
+    "revive": 0.3
+   },
+   "passive": "Totem de l'eau : +15 % d'XP sur les exercices d'écoute.",
+   "start": [
+    "worn_shortsword",
+    "recruit_shirt"
+   ],
+   "gi": "shaman",
+   "bg": "#132c55",
+   "nameF": "Chamane",
+   "why": [
+    "Écoute",
+    "Tes talents récompensent les exercices d'écoute."
+   ]
+  },
+  "warlock": {
+   "name": "Démoniste",
+   "color": "#9482C9",
+   "icon": "😈",
+   "main": "int",
+   "power": "Mana",
+   "ability": {
+    "id": "imp",
+    "name": "Diablotin",
+    "desc": "Deux fois par combat, ton diablotin élimine une mauvaise réponse.",
+    "kind": "charges",
+    "charges": 2
+   },
+   "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme. Armure démoniaque : +40 PV.",
+   "start": [
+    "recruit_shirt"
+   ],
+   "gi": "warlock",
+   "bg": "#33264f",
+   "hpFlat": 40,
+   "nameF": "Démoniste",
+   "why": [
+    "Choix",
+    "Ton diablotin écarte les mauvaises réponses."
+   ]
+  },
+  "priest": {
+   "name": "Prêtre",
+   "color": "#FFFFFF",
+   "icon": "✨",
+   "main": "int",
+   "power": "Mana",
+   "ability": {
+    "id": "flashheal",
+    "name": "Soins rapides",
+    "desc": "Deux fois par combat, tu récupères 35 % de tes points de vie.",
+    "kind": "charges",
+    "charges": 2
+   },
+   "passive": "+15 % d'XP en révision : soigner ses erreurs est ta vocation.",
+   "start": [
+    "recruit_shirt"
+   ],
+   "gi": "priest",
+   "bg": "#45454f",
+   "nameF": "Prêtresse",
+   "why": [
+    "Révision",
+    "Tu te soignes, et tu progresses en corrigeant tes erreurs."
+   ]
+  },
+  "rogue": {
+   "name": "Voleur",
+   "color": "#FFF569",
+   "icon": "🗡️",
+   "main": "agi",
+   "power": "Énergie",
+   "ability": {
+    "id": "eviscerate",
+    "name": "Éviscération",
+    "desc": "Chaque bonne réponse donne 20 points d'énergie. À 60, porte un coup qui retire 3 points de vie au boss.",
+    "kind": "energy"
+   },
+   "passive": "Coups critiques +10 % : tu frappes là où ça fait mal.",
+   "start": [
+    "worn_dagger",
+    "recruit_shirt"
+   ],
+   "gi": "rogue",
+   "bg": "#47410f",
+   "nameF": "Voleuse",
+   "why": [
+    "Vitesse",
+    "Tu frappes fort, surtout quand tu réponds vite."
+   ]
+  },
+  "hunter": {
+   "name": "Chasseur",
+   "color": "#ABD473",
+   "icon": "🏹",
+   "main": "agi",
+   "power": "Mana",
+   "ability": {
+    "id": "aimed",
+    "name": "Tir visé",
+    "desc": "Deux fois par combat, quand tu es sûr de toi : ta prochaine bonne réponse retire 2 crans de plus. Une erreur, et le tir est perdu.",
+    "kind": "charges",
+    "charges": 2,
+    "icon": "e_target"
+   },
+   "passive": "Familier : toutes les 3 questions de vocabulaire réussies en combat, il mord et retire 1 cran de plus au boss.",
+   "start": [
+    "worn_shortbow",
+    "recruit_shirt"
+   ],
+   "gi": "hunter",
+   "bg": "#2f4020",
+   "nameF": "Chasseresse",
+   "why": [
+    "Vocabulaire",
+    "Ton familier attaque avec les mots que tu reconnais."
+   ]
+  },
+  "druid": {
+   "name": "Druide",
+   "color": "#FF7D0A",
+   "icon": "🐾",
+   "main": "int",
+   "specMain": {
+    "feral": "agi"
+   },
+   "power": "Mana",
+   "ability": {
+    "id": "forms",
+    "name": "Changeforme",
+    "desc": "Quatre fois par combat, change de forme. Ours pour les mots, Félin pour les phrases, Sélénien pour l'oreille : la bonne forme renforce ta bonne réponse. Les prochaines questions sont annoncées.",
+    "kind": "charges",
+    "charges": 4,
+    "icon": "druid"
+   },
+   "passive": "Ours : une bonne réponse te rend 5 % de vie, et les coups font un quart de dégâts en moins. Félin : +35 % de coups critiques. Sélénien : une chance sur deux de retirer 1 cran de plus.",
+   "start": [
+    "recruit_shirt"
+   ],
+   "gi": "druid",
+   "bg": "#4a2a10",
+   "nameF": "Druidesse",
+   "why": [
+    "Toutes les compétences",
+    "Une forme pour les mots, une pour les phrases, une pour l'oreille."
+   ]
+  }
+ },
+ "slots": [
+  "tête",
+  "cou",
+  "épaules",
+  "dos",
+  "torse",
+  "poignets",
+  "mains",
+  "taille",
+  "jambes",
+  "pieds",
+  "doigt",
+  "arme",
+  "main gauche",
+  "distance",
+  "tabard"
+ ],
+ "stats": {
+  "sta": "Endurance",
+  "int": "Intelligence",
+  "str": "Force",
+  "agi": "Agilité",
+  "spi": "Esprit",
+  "res": "Résilience"
+ },
+ "quality": [
+  "Médiocre",
+  "Commun",
+  "Inhabituel",
+  "Rare",
+  "Épique",
+  "Légendaire"
+ ],
+ "races": {
+  "human": {
+   "name": "Humain",
+   "nameF": "Humaine",
+   "fac": "A",
+   "classes": [
+    "warrior",
+    "paladin",
+    "rogue",
+    "priest",
+    "mage",
+    "warlock"
+   ],
+   "art": "Hurlevent",
+   "don": "Diplomatie",
+   "skill": "Parler",
+   "ico": "w_shaking_hands",
+   "col": "#ffd27a",
+   "km": "សួស្ដី! តោះនិយាយគ្នា។",
+   "fr": "Salut ! Parlons ensemble.",
+   "pts": [
+    "En combat, chaque dialogue réussi te rend 10 % de tes points de vie. Si ta vie est pleine, il te donne un bouclier.",
+    "Dans les leçons, chaque dialogue réussi rapporte 7 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Maréchal McBride",
+    "npc": {
+     "race": "human",
+     "sex": "m"
+    },
+    "intro": "L'abbaye de Comté-du-Nord, au petit matin. Le maréchal McBride t'attend devant la caserne.",
+    "lines": [
+     [
+      "ស្វាគមន៍! អ្នកទើបតែមកដល់មែនទេ?",
+      "Bienvenue ! Tu viens d'arriver, n'est-ce pas ?"
+     ],
+     [
+      "ដាវធ្វើឲ្យគេខ្លាច ប៉ុន្តែពាក្យធ្វើឲ្យគេស្ដាប់។",
+      "Une épée fait peur, mais les mots font écouter."
+     ],
+     [
+      "ទៅនិយាយជាមួយមនុស្សគ្រប់គ្នា។",
+      "Va, et parle avec tout le monde."
+     ]
+    ]
+   }
+  },
+  "dwarf": {
+   "name": "Nain",
+   "nameF": "Naine",
+   "fac": "A",
+   "classes": [
+    "warrior",
+    "paladin",
+    "hunter",
+    "rogue",
+    "priest"
+   ],
+   "art": "Dun Morogh",
+   "don": "Graveur de runes",
+   "skill": "Écrire",
+   "ico": "w_quill_ink",
+   "col": "#e8a068",
+   "km": "សរសេរលើថ្ម មិនរលុបទេ។",
+   "fr": "Ce qu'on écrit dans la pierre ne s'efface pas.",
+   "pts": [
+    "En combat, une réponse écrite ou remise en ordre est toujours un coup critique.",
+    "Dans les leçons, chaque réponse écrite réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Magni Barbe-de-bronze",
+    "npc": {
+     "race": "dwarf",
+     "sex": "m"
+    },
+    "intro": "Forgefer, la grande forge. Magni lève les yeux d'une tablette à moitié gravée.",
+    "lines": [
+     [
+      "អូ! ដៃថ្មី!",
+      "Ah ! Des mains neuves !"
+     ],
+     [
+      "នៅទីនេះ យើងសរសេរលើថ្ម។",
+      "Ici, nous écrivons sur la pierre."
+     ],
+     [
+      "សរសេរយឺតៗ ប៉ុន្តែសរសេរឲ្យត្រូវ។",
+      "Écris lentement, mais écris juste."
+     ]
+    ]
+   }
+  },
+  "nightelf": {
+   "name": "Elfe de la nuit",
+   "nameF": "Elfe de la nuit",
+   "fac": "A",
+   "classes": [
+    "warrior",
+    "hunter",
+    "rogue",
+    "priest",
+    "druid"
+   ],
+   "art": "Orneval (Astranaar)",
+   "don": "Oreille fine",
+   "skill": "Écouter",
+   "ico": "w_sound_waves",
+   "col": "#c3a0ff",
+   "km": "ស្ងាត់សិន។ ស្ដាប់មើល។",
+   "fr": "Silence. Écoute.",
+   "pts": [
+    "En combat, une écoute réussie te met en alerte : tu as une chance sur quatre d'esquiver le prochain coup.",
+    "Dans les leçons, chaque écoute réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Tyrande Murmevent",
+    "npc": {
+     "race": "nightelf",
+     "sex": "f"
+    },
+    "intro": "Darnassus, sous les grands arbres. Tyrande pose un doigt sur ses lèvres.",
+    "lines": [
+     [
+      "ស្ងាត់សិន។ ឮទេ?",
+      "Silence. Tu entends ?"
+     ],
+     [
+      "ព្រៃឈើនិយាយគ្រប់ពេល។",
+      "La forêt parle tout le temps."
+     ],
+     [
+      "ស្ដាប់មុន រួចនិយាយក្រោយ។",
+      "Écoute d'abord, parle ensuite."
+     ]
+    ]
+   }
+  },
+  "gnome": {
+   "name": "Gnome",
+   "nameF": "Gnome",
+   "fac": "A",
+   "classes": [
+    "warrior",
+    "rogue",
+    "mage",
+    "warlock"
+   ],
+   "art": "Dun Morogh",
+   "don": "Esprit d'ingénieur",
+   "skill": "Grammaire",
+   "ico": "w_brain",
+   "col": "#ff9ad0",
+   "km": "ហេតុអ្វី? ចាំខ្ញុំប្រាប់។",
+   "fr": "Pourquoi ? Attends, je t'explique.",
+   "pts": [
+    "En combat, la grammaire et l'ordre des mots rechargent ton pouvoir : +50 de rage, +30 d'énergie, ou une charge toutes les 2 bonnes réponses. Le compte continue d'un combat à l'autre.",
+    "Dans les leçons, chaque réponse de grammaire réussie rapporte 4 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Gelbin Mekkanivelle",
+    "npc": {
+     "race": "gnome",
+     "sex": "m"
+    },
+    "intro": "Un atelier plein de roues dentées. Gelbin démonte une phrase comme une horloge.",
+    "lines": [
+     [
+      "មើល! ប្រយោគនេះដូចម៉ាស៊ីន។",
+      "Regarde ! Cette phrase est comme une machine."
+     ],
+     [
+      "ពាក្យនីមួយៗមានកន្លែងរបស់វា។",
+      "Chaque mot a sa place."
+     ],
+     [
+      "យល់មុន រួចវាដើរដោយខ្លួនឯង។",
+      "Comprends d'abord, ensuite ça marche tout seul."
+     ]
+    ]
+   }
+  },
+  "orc": {
+   "name": "Orc",
+   "nameF": "Orque",
+   "fac": "H",
+   "classes": [
+    "warrior",
+    "hunter",
+    "rogue",
+    "shaman",
+    "warlock"
+   ],
+   "art": "Durotar",
+   "don": "Fureur sanguinaire",
+   "skill": "Régularité",
+   "ico": "e_muscle",
+   "col": "#8fd07a",
+   "km": "រាល់ថ្ងៃ បន្តិចម្ដងៗ។",
+   "fr": "Chaque jour, petit à petit.",
+   "pts": [
+    "En combat, toutes les 3 bonnes réponses d'affilée, tu retires 1 cran de plus au boss.",
+    "La première leçon de chaque jour rapporte 25 % d'XP en plus. Et un jour manqué ne casse pas ta série de courrier."
+   ],
+   "scene": {
+    "who": "Thrall",
+    "npc": {
+     "race": "orc",
+     "sex": "m"
+    },
+    "intro": "Orgrimmar, à l'aube. Thrall regarde les recrues s'entrainer.",
+    "lines": [
+     [
+      "ឈ្នះមិនមែនតែមួយថ្ងៃទេ។",
+      "On ne gagne pas en un seul jour."
+     ],
+     [
+      "មករាល់ថ្ងៃ សូម្បីតែបន្តិចក៏បាន។",
+      "Viens chaque jour, même un petit peu."
+     ],
+     [
+      "កម្លាំងពិត គឺមិនឈប់។",
+      "La vraie force, c'est de ne pas s'arrêter."
+     ]
+    ]
+   }
+  },
+  "tauren": {
+   "name": "Tauren",
+   "nameF": "Taurène",
+   "fac": "H",
+   "classes": [
+    "warrior",
+    "hunter",
+    "shaman",
+    "druid"
+   ],
+   "art": "Mille pointes (Piste des Mirages)",
+   "don": "Mémoire des anciens",
+   "skill": "Mémoire",
+   "ico": "totem",
+   "col": "#e0b070",
+   "km": "ចាស់ៗមិនភ្លេចទេ។",
+   "fr": "Les anciens n'oublient pas.",
+   "pts": [
+    "Tu as 5 % de points de vie en plus, et 1 % de plus tous les 50 mots solides à la Stèle, jusqu'à 12 %.",
+    "À la Stèle (niveau 7), un mot raté recule d'un rang au lieu de deux, et chaque mot consolidé donne 2 % d'XP en plus à ta leçon suivante, jusqu'à 24 %."
+   ],
+   "scene": {
+    "who": "Cairne Sabot-de-sang",
+    "npc": {
+     "race": "tauren",
+     "sex": "m"
+    },
+    "intro": "Les Pitons-du-Tonnerre, au coucher du soleil. Cairne est assis près du feu.",
+    "lines": [
+     [
+      "អង្គុយសិន កូន។",
+      "Assieds-toi, mon enfant."
+     ],
+     [
+      "ជីតាខ្ញុំប្រាប់ខ្ញុំ ហើយខ្ញុំប្រាប់អ្នក។",
+      "Mon grand-père me l'a dit, et je te le dis."
+     ],
+     [
+      "ពាក្យដែលយើងចាំ មិនស្លាប់ទេ។",
+      "Les mots dont on se souvient ne meurent pas."
+     ]
+    ]
+   }
+  },
+  "troll": {
+   "name": "Troll",
+   "nameF": "Trollesse",
+   "fac": "H",
+   "classes": [
+    "warrior",
+    "hunter",
+    "rogue",
+    "priest",
+    "shaman",
+    "mage"
+   ],
+   "art": "Durotar",
+   "don": "Berserker",
+   "skill": "Vocabulaire",
+   "ico": "w_eye",
+   "col": "#6fdcdc",
+   "km": "ឃើញពាក្យ វាយភ្លាម!",
+   "fr": "Je vois un mot, je frappe !",
+   "pts": [
+    "En combat, dès que tu es blessé, un mot de vocabulaire juste est toujours un coup critique.",
+    "Dans les leçons, chaque question de vocabulaire réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Vol'jin",
+    "npc": {
+     "race": "troll",
+     "sex": "m"
+    },
+    "intro": "Les îles de l'Écho, entre deux palmiers. Vol'jin fait tourner son glaive.",
+    "lines": [
+     [
+      "ហេ! ភ្នែកអ្នករហ័សទេ?",
+      "Hé ! Tu as l'œil rapide ?"
+     ],
+     [
+      "ឃើញពាក្យ ចាប់ពាក្យ។",
+      "Tu vois un mot, tu l'attrapes."
+     ],
+     [
+      "ពេលរបួស យើងកាន់តែខ្លាំង។",
+      "Blessés, nous sommes encore plus forts."
+     ]
+    ]
+   }
+  },
+  "undead": {
+   "name": "Mort-vivant",
+   "nameF": "Mort-vivante",
+   "fac": "H",
+   "classes": [
+    "warrior",
+    "rogue",
+    "priest",
+    "mage",
+    "warlock"
+   ],
+   "art": "Forêt des Pins-Argentés (Le Sépulcre)",
+   "don": "Volonté des Réprouvés",
+   "skill": "Rebondir",
+   "ico": "e_rewind",
+   "col": "#bfe070",
+   "km": "ខុសហើយ ធ្វើម្ដងទៀត។",
+   "fr": "Raté. Recommence.",
+   "pts": [
+    "Une question ratée revient plus loin dans la même séance. En combat, la réussir te rend 10 % de tes points de vie.",
+    "Dans les leçons et en révision, chaque erreur corrigée rapporte 5 % d'XP en plus, jusqu'à 12 %."
+   ],
+   "scene": {
+    "who": "Sylvanas Coursevent",
+    "npc": {
+     "race": "undead",
+     "sex": "f"
+    },
+    "intro": "Fossoyeuse, dans la lumière verte. Sylvanas ne te souhaite pas la bienvenue.",
+    "lines": [
+     [
+      "អ្នកធ្លាប់ស្លាប់ម្ដងហើយ។",
+      "Tu es déjà mort une fois."
+     ],
+     [
+      "ដូច្នេះ កុំខ្លាចខុស។",
+      "Alors n'aie pas peur de te tromper."
+     ],
+     [
+      "ដួល ក្រោកឡើង ហើយធ្វើម្ដងទៀត។",
+      "Tombe, relève-toi, et recommence."
+     ]
+    ]
+   }
+  }
+ }
 }

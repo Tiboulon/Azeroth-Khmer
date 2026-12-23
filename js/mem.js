@@ -1,6 +1,6 @@
 // La Stèle : la mémoire à long terme. Chaque mot appris revient juste avant d'être oublié (1 jour, 3 jours,
 // 1 semaine, 3 semaines, 2 mois), puis il est gravé. État : c.mem = { clé du mot: étape + jour du rappel (base 36) }.
-import { D, me, saveLocal, featOpen, unitDone, nearest } from './game.js';
+import { D, me, saveLocal, featOpen, unitDone, nearest, raceGift } from './game.js';
 import { $, $$, esc, shuffle, sayWord, sfx, translit, headCard, hasAudio, keepScroll } from './core.js';
 import { icon } from './icons.js';
 import { zoneArt } from './bgart.js';
@@ -52,7 +52,7 @@ export const memOpen = c => featOpen(c, 'mem');
 export function memAnswer(c, k, ok) {
   const e = get(c, k); if (!e) return 0; const t = dayNum(), [s, d] = e;
   if (ok) { if (d > t) return 0; const n = Math.min(5, s + 1); put(c, k, n, t + NEXT[n]); return 1; }
-  put(c, k, Math.max(0, s - 2), t + 1); return -1;
+  put(c, k, Math.max(0, s - (raceGift(c) === 'tauren' ? 1 : 2)), t + 1); return -1;   // Tauren : un rang au lieu de deux
 }
 // Dans une quête ou un combat, un mot retrouvé seul compte aussi (la réponse est exactement ce mot)
 export function memTouch(c, it, ok) {
