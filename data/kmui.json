@@ -472,7 +472,37 @@
   "Inconnue": "ជនចម្លែក",
   "Que veut dire ce mot ?": "ពាក្យនេះមានន័យថាអ្វី?",
   "Qu'entends-tu ?": "អ្នកឮអ្វី?",
-  "Quelle phrase entends-tu ?": "អ្នកឮឃ្លាមួយណា?"
+  "Quelle phrase entends-tu ?": "អ្នកឮឃ្លាមួយណា?",
+  "Le Gantelet": "ការប្រយុទ្ធជាប់គ្នា",
+  "Dernier défi": "ការប្រកួតចុងក្រោយ",
+  "Relever le défi": "ចូលប្រកួត",
+  "Rejouer le Gantelet": "ប្រយុទ្ធម្ដងទៀត",
+  "Lancer le Gantelet": "ចាប់ផ្ដើមប្រយុទ្ធ",
+  "Enchaîner": "បន្ត",
+  "Affronter": "ប្រយុទ្ធ",
+  "Dernier boss": "បូសចុងក្រោយ",
+  "Vaincu": "ចាញ់ហើយ",
+  "Relique inconnue": "វត្ថុពិសេសមិនទាន់ស្គាល់",
+  "Relique du donjon": "វត្ថុពិសេសរបស់គុហា",
+  "Prendre la relique": "យកវត្ថុពិសេស",
+  "Une seule par donjon. Elle donne un petit bonus permanent.": "គុហាមួយមានតែមួយ។ វាផ្ដល់អត្ថប្រយោជន៍បន្តិចជារៀងរហូត។",
+  "S'ouvre quand tu as traversé le donjon sans mourir.": "បើកពេលអ្នកឆ្លងគុហាដោយមិនស្លាប់។",
+  "Si tu meurs, tu repars du premier.": "បើស្លាប់ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។",
+  "Gantelet réussi !": "ឈ្នះទាំងអស់ហើយ!",
+  "est de retour": "ត្រឡប់មកវិញ",
+  "dernière question": "សំណួរចុងក្រោយ",
+  "pas de soin": "គ្មានជីវិតថែម",
+  "Les boss vaincus vont revenir un par un, chacun avec sa capacité.": "បូសដែលចាញ់ហើយនឹងត្រឡប់មកវិញម្ដងមួយៗ ជាមួយសមត្ថភាពរបស់ខ្លួន។",
+  "Aucune erreur : tes PV sont déjà pleins": "គ្មានកំហុស៖ ជីវិតពេញហើយ",
+  "Une seule erreur : tes PV sont déjà pleins": "ខុសតែម្ដង៖ ជីវិតពេញហើយ",
+  "Le donjon est conquis à 100 %.": "អ្នកឈ្នះគុហានេះ ១០០ %។",
+  "Le Gantelet est ouvert : c'est le dernier défi de ce donjon.": "ការប្រកួតចុងក្រោយរបស់គុហានេះបើកហើយ។",
+  "Enragé dès son retour : tes erreurs coûtent le double.": "វាខឹងខ្លាំង៖ ខុសម្ដង ខាតពីរដង។",
+  "Une question sur deux, son totem soigne le boss d'un cran, sauf si tes 2 dernières réponses étaient justes.": "រៀងរាល់ ២ សំណួរ totem ឲ្យជីវិតបូសវិញបន្តិច លើកលែងតែអ្នកឆ្លើយត្រូវ ២ ដងជាប់គ្នា។",
+  "Une question sur deux, sa carapace protège le boss : ta bonne réponse ne le blesse pas, et une erreur te coûte quand même.": "រៀងរាល់ ២ សំណួរ ស្នូកការពារបូស៖ ឆ្លើយត្រូវក៏វាមិនឈឺ តែបើខុស អ្នកនៅតែខាត។",
+  "Son armure protège le boss : 2 coups de plus à porter.": "គ្រឿងសឹកការពារបូស៖ ត្រូវវាយថែម ២ ដង។",
+  "Deux erreurs pendant son retour, et tu meurs, quelle que soit ta vie.": "ខុសពីរដងពេលវានៅទីនេះ អ្នកស្លាប់ភ្លាម។",
+  "Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.": "សសរពីរការពារបូស៖ ឆ្លើយត្រូវ ២ ដងដំបូង ដើម្បីរំលត់វា។ ខុសម្ដង សសរមួយភ្លឺវិញ។"
  },
  "rx": [
   [
@@ -1190,6 +1220,106 @@
   [
    "^Quel mot veut dire « (.+) » \\?$",
    "ពាក្យណាមានន័យថា « $1 »?"
+  ],
+  [
+   "^Boss (\\d+) sur (\\d+)$",
+   "បូសទី #1 ក្នុងចំណោម #2"
+  ],
+  [
+   "^soin \\+(\\d+) %$",
+   "ជីវិត +$1 %"
+  ],
+  [
+   "^encore (\\d+) questions$",
+   "នៅសល់ #1 សំណួរ"
+  ],
+  [
+   "^(.+) rappelle un vaincu$",
+   "$1 ហៅបូសចាស់មកវិញ"
+  ],
+  [
+   "^Sa capacité revient pour (\\d+) questions$",
+   "សមត្ថភាពរបស់វាត្រឡប់មកវិញ #1 សំណួរ"
+  ],
+  [
+   "^Aucune erreur : \\+(\\d+) PV$",
+   "គ្មានកំហុស៖ +$1 PV"
+  ],
+  [
+   "^Une seule erreur : \\+(\\d+) PV$",
+   "ខុសតែម្ដង៖ +$1 PV"
+  ],
+  [
+   "^(\\d+) erreurs : pas de soin cette fois$",
+   "ខុស #1 ដង៖ លើកនេះគ្មានជីវិតថែមទេ"
+  ],
+  [
+   "^Les (\\d+) boss d'affilée, dans un seul combat\\. À la clé : la relique du donjon\\.$",
+   "បូសទាំង #1 ជាប់គ្នា ក្នុងការប្រយុទ្ធតែមួយ។ រង្វាន់៖ វត្ថុពិសេសរបស់គុហា។"
+  ],
+  [
+   "^Les (\\d+) boss du donjon, l'un après l'autre, dans un seul combat\\. .*$",
+   "បូសទាំង #1 របស់គុហា ម្ដងមួយៗ ក្នុងការប្រយុទ្ធតែមួយ។ ពេលមួយដួល មួយទៀតមកជាមួយសមត្ថភាពរបស់ខ្លួន។"
+  ],
+  [
+   "^Tu pars avec tous tes PV \\((\\d+)\\)\\.$",
+   "អ្នកចាប់ផ្ដើមដោយជីវិតពេញ ($1 PV)។"
+  ],
+  [
+   "^Le soin se mérite : un boss battu sans erreur te rend (\\d+) % de tes PV, avec une seule erreur (\\d+) %, au-delà rien\\.$",
+   "ឈ្នះបូសដោយគ្មានកំហុស បានជីវិតវិញ $1 % ខុសម្ដង $2 % ខុសច្រើនជាងនេះ គ្មានទេ។"
+  ],
+  [
+   "^Le dernier boss rappelle les vaincus : chacun revient avec sa capacité pour (\\d+) questions\\.$",
+   "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗនៅ #1 សំណួរ ជាមួយសមត្ថភាពរបស់ខ្លួន។"
+  ],
+  [
+   "^Le Gantelet s'arrête au boss (\\d+) sur (\\d+)\\. Il faudra repartir du premier\\.$",
+   "អ្នកចាញ់នៅបូសទី #1 ក្នុងចំណោម #2។ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។"
+  ],
+  [
+   "^(.+) s'efface$",
+   "$1 បាត់ទៅវិញ"
+  ],
+  [
+   "^Une question sur deux est en fusion : une erreur dessus coûte (\\d+) PV\\.$",
+   "រៀងរាល់ ២ សំណួរ មានសំណួរក្ដៅមួយ៖ បើខុស ខាត $1 PV។"
+  ],
+  [
+   "^Une question sur deux, une décharge te coûte (\\d+) PV, .*$",
+   "រៀងរាល់ ២ សំណួរ អគ្គិសនីឆក់អ្នក ខាត $1 PV លើកលែងតែអ្នកឆ្លើយត្រូវ ២ ដងជាប់គ្នា។"
+  ],
+  [
+   "^Une question sur deux, une question ratée dans ce combat revient\\. .* perds (\\d+) PV de plus\\.$",
+   "រៀងរាល់ ២ សំណួរ សំណួរដែលអ្នកធ្លាប់ខុសត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង។ ខុសម្ដងទៀត៖ ខាត $1 PV ថែម។"
+  ],
+  [
+   "^Sa bulle protège le boss : il faut (\\d+) bonnes réponses .*$",
+   "ពពុះការពារបូស៖ ត្រូវឆ្លើយត្រូវ #1 ដងជាប់គ្នា ដើម្បីបំបែក។ ខុសម្ដង ពពុះជាវិញ។"
+  ],
+  [
+   "^Seules les réponses rapides entament la pierre : moins de (\\d+) secondes \\((\\d+) pour écrire\\)\\.$",
+   "ត្រូវឆ្លើយឲ្យលឿន ទើបបំបែកថ្មបាន៖ ក្រោម #1 វិនាទី (សរសេរ៖ #2)។"
+  ],
+  [
+   "^Ses molosses t'entourent : une erreur coûte (\\d+) PV .*$",
+   "ឆ្កែនៅជុំវិញអ្នក៖ ខុសម្ដង ខាត $1 PV ថែមក្នុងមួយក្បាល។ ឆ្លើយត្រូវ ឆ្កែមួយរត់ចេញ។"
+  ],
+  [
+   "^Avec (\\d+) soldats : chacun te coûte (\\d+) PV .*$",
+   "មានទាហាន #1 នាក់៖ ម្នាក់ៗធ្វើឲ្យអ្នកខាត $2 PV ក្នុងមួយសំណួរ ហើយការពារបូស។ ឆ្លើយត្រូវម្ដង ម្នាក់ដួល។"
+  ],
+  [
+   "^Chaque erreur te coûte aussi (\\d+) PV maximum, tant qu'il est là\\.$",
+   "ខុសម្ដង ជីវិតអតិបរមាចុះ $1 PV ពេលវានៅទីនេះ។"
+  ],
+  [
+   "^(\\d+) secondes par question \\(le double pour écrire\\)\\. Une question sur deux, un boulet : (\\d+) secondes, et une erreur coûte (\\d+) PV\\.$",
+   "សំណួរមួយមានពេល #1 វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ២ សំណួរ មានគ្រាប់កាំភ្លើងធំ៖ #2 វិនាទី ហើយបើខុស ខាត $3 PV។"
+  ],
+  [
+   "^Une question sur deux, une charge : (\\d+) secondes .*$",
+   "រៀងរាល់ ២ សំណួរ វាបុក៖ អ្នកមាន #1 វិនាទី (សរសេរ៖ ពីរដង)។"
   ]
  ],
  "lecon": [

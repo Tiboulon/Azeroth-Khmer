@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.99.1 — Le Gantelet : les vaincus reviennent
+*23 décembre 2026*
+
+- Pendant le combat final, le dernier boss rappelle les autres un par un. Chacun revient avec sa capacité et ses propres questions, pour 2 ou 3 questions.
+- Le soin se mérite : un boss battu sans erreur rend 30 % des PV, avec une seule erreur 15 %, au-delà rien. Le soin en jeu s'affiche à côté du nom du boss.
+- Les coups sont plus forts : le Gantelet est maintenant nettement plus dur que la traversée sans mourir.
+- Les textes du Gantelet existent aussi en khmer, avec l'option « Tout en khmer ».
+
 ## 0.99.0 — Le Gantelet : le dernier défi de chaque donjon
 *23 décembre 2026*
 
