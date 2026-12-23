@@ -1,5 +1,5 @@
 // Le Rival (Nouvelle Partie+) : son histoire se joue en scènes, une réplique à la fois, en khmer et avec les voix.
-// Textes : data/ng/story.json. Classique : le français est dessous ; Hardcore assisté : bouton « ប្រែ » ; Hardcore : khmer seul.
+// Textes : data/ng/story.json. Le français est dessous, sauf en Hardcore : khmer seul.
 import { D, saveLocal } from './game.js';
 import { scenes, sceneList } from './ng.js';
 import { $, $$, esc, speak, hasAudio, shuffle, sfx } from './core.js';
@@ -42,21 +42,19 @@ export function playScene(c, id) {
   const r = c.ng.rival, mode = c.ng.mode, ctx = { translit: !!c.opts.translit && mode !== 'hard' }, Q = [...S.beats], first = !c.ng.story[id];
   setScene('raidlore'); const el = document.createElement('div'); el.className = 'rv'; el.setAttribute('role', 'dialog'); document.body.append(el); document.body.classList.add('in-run', 'in-rv'); document.documentElement.style.overflow = 'hidden';
   el.innerHTML = `<div class="rvbg"></div><div class="rvshade"></div><button class="rvskip" data-ui>Passer</button><div class="rvmid"></div><div class="rvbox" aria-live="polite"></div>`;
-  let art = '', show = null, fr = mode === 'classic', busy = false, done; const ch = S.ch, $e = s => $(s, el);
+  let art = '', show = null, fr = mode !== 'hard', busy = false, done; const ch = S.ch, $e = s => $(s, el);
   const setArt = a => { if (a === art) return; art = a; $e('.rvbg').innerHTML = sceneSVG(a); };
   const setShow = s => { if (s === show) return; show = s; $e('.rvmid').innerHTML = !s || s === '-' ? '' : s === 'R' ? figure(r, ch === 1) : s === 'stone' ? stone : s === 'eye' ? eye : s === 'names' ? wall(r.name) : s === 'word' ? '<div class="rvword km">ផ្ទះ</div>' : ''; };
   const fx = f => { if (!f) return; if (f === 'glow') sfx('epic'); if (f === 'slash') sfx('hit'); if (f === 'shake') sfx('gong'); el.classList.remove('fx-' + f); void el.offsetWidth; el.classList.add('fx-' + f); setTimeout(() => el.classList.remove('fx-' + f), 900); };
   const voice = b => b.w === 'R' ? r.sex : b.w === 'V' ? b.v : b.w === 'M' ? 'm' : c.sex, say = b => hasAudio(b.km, voice(b)) && speak(b.km, { voice: voice(b) });
   const who = b => b.w === 'R' ? `<span class="rvwho r">${rFace(r, 40)}<b>${ch || S.after === 'a1-02' ? '???' : esc(r.name)}</b></span>` : b.w === 'M' ? '<span class="rvwho"><b class="km">Medivh</b></span>' : b.w === 'V' ? `<span class="rvwho"><b data-trtxt>${esc(mode === 'hard' ? b.nk : b.n)}</b></span>` : `<span class="rvwho">${hFace(c, 40)}<b>${esc(c.name)}</b></span>`;
-  const frHTML = t => mode === 'hard' || !t ? '' : fr ? `<p class="rvfr" data-trtxt>${esc(t)}</p>` : '';
-  const trBtn = b => mode === 'assist' ? `<button class="btn ghost small" data-tr>ប្រែ</button>` : '';
+  const frHTML = t => fr && t ? `<p class="rvfr" data-trtxt>${esc(t)}</p>` : '';
   const line = (b, btns) => {
     $e('.rvbox').innerHTML = `${b.w ? who(b) : ''}<div class="rvln">${hasAudio(b.km, voice(b)) ? `<button class="say sm" data-say aria-label="Réécouter">${icon('speaker', { frame: false, size: 20 })}</button>` : ''}<div class="grow">${kmHTML(b.km, ctx)}${frHTML(b.fr)}</div></div>${btns}`;
     $e('[data-say]')?.addEventListener('click', e => { e.stopPropagation(); say(b); });
-    $e('[data-tr]')?.addEventListener('click', e => { e.stopPropagation(); fr = true; line(b, btns); wireOpts?.(); fr = false; });
   };
   let wireOpts = null;
-  const optHTML = (o, i) => `<button class="opt rvopt" data-o="${i}">${kmHTML(o.km, ctx)}${mode === 'classic' && o.fr ? `<small data-trtxt>${esc(o.fr)}</small>` : fr && o.fr ? `<small data-trtxt>${esc(o.fr)}</small>` : ''}</button>`;
+  const optHTML = (o, i) => `<button class="opt rvopt" data-o="${i}">${kmHTML(o.km, ctx)}${fr && o.fr ? `<small data-trtxt>${esc(o.fr)}</small>` : ''}</button>`;
   function end(skipped) {
     if (done === true) return; done = true; if (first) { c.ng.story[id] = 1; saveLocal(); }
     el.classList.add('out'); setTimeout(() => { el.remove(); document.body.classList.remove('in-run', 'in-rv'); document.documentElement.style.overflow = ''; res(!skipped); }, 350);
@@ -69,22 +67,20 @@ export function playScene(c, id) {
     if (b.ask) return ask(b, b.opts[0], b.ok, b.ko);
     if (b.lost) { Q.unshift(...memLost(c, b.lost).map(x => ({ gap: x }))); return next(); }
     if (b.gap) return gap(b.gap);
-    line(b, `<div class="rvgo">${trBtn(b)}<button class="btn grow" data-n>Continuer</button></div>`); wireOpts = () => { $e('[data-n]').onclick = next; }; wireOpts(); say(b);
+    line(b, `<div class="rvgo"><button class="btn grow" data-n>Continuer</button></div>`); wireOpts = () => { $e('[data-n]').onclick = next; }; wireOpts(); say(b);
   };
   // un choix du héros : il change la réplique suivante, et le journal s'en souvient
   function choice(b) {
-    $e('.rvbox').innerHTML = `<span class="rvwho">${hFace(c, 40)}<b>${esc(c.name)}</b></span><div class="rvopts">${b.opts.map(optHTML).join('')}</div>${mode === 'assist' && !fr ? '<div class="rvgo"><button class="btn ghost small" data-tr>ប្រែ</button></div>' : ''}`;
-    $e('[data-tr]')?.addEventListener('click', () => { fr = true; choice(b); fr = false; });
+    $e('.rvbox').innerHTML = `<span class="rvwho">${hFace(c, 40)}<b>${esc(c.name)}</b></span><div class="rvopts">${b.opts.map(optHTML).join('')}</div>`;
     $$('[data-o]', el).forEach(x => x.onclick = () => { const o = b.opts[+x.dataset.o]; if (first) (c.ng.story.pick ||= {})[b.pick] = +x.dataset.o; busy = true; x.classList.add('sel'); const v = speak(o.km, { voice: c.sex }); setTimeout(() => { busy = false; Q.unshift(o.re); next(); }, v ? 1500 : 350); });
   }
   // une question : bonne ou mauvaise réponse, l'histoire continue
   function quiz(b, opts, good, after) {
-    line(b, `<div class="rvopts">${opts.map(optHTML).join('')}</div>${mode === 'assist' ? '<div class="rvgo"><button class="btn ghost small" data-tr>ប្រែ</button></div>' : ''}`);
+    line(b, `<div class="rvopts">${opts.map(optHTML).join('')}</div>`);
     wireOpts = () => $$('[data-o]', el).forEach(x => x.onclick = () => {
       if (busy) return; const o = opts[+x.dataset.o], ok = o === good; busy = true; x.classList.add(ok ? 'good' : 'bad'); if (!ok) $$('[data-o]', el)[opts.indexOf(good)].classList.add('good'); sfx(ok ? 'ok' : 'ko');
       setTimeout(() => { speak(good.km, { voice: c.sex }); }, 250); setTimeout(() => { busy = false; after(ok); }, ok ? 1500 : 2300);
     }); wireOpts();
-    $e('[data-tr]')?.addEventListener('click', () => { fr = true; quiz(b, opts, good, after); fr = false; });
   }
   const ask = (b, good, ok, ko) => { quiz({ ...b, w: 'H' }, shuffle(b.opts), good, y => { Q.unshift(y ? ok : ko); next(); }); say({ ...b, w: 'H' }); };
   // un mot qu'il a perdu : ceux que le joueur, lui aussi, oublie le plus (la Stèle les connait)
@@ -96,7 +92,7 @@ export function playScene(c, id) {
   }
   setArt(S.art); $e('.rvskip').onclick = () => end(true);
   if (ch) {
-    $e('.rvmid').innerHTML = `<div class="rvtitle"><small>${mode === 'classic' ? `Chapitre ${ch}` : `ជំពូក ${'០១២៣៤៥៦៧៨៩'[ch]}`}</small><h1 class="km">${S.km}</h1>${mode === 'hard' ? '' : `<p data-trtxt>${esc(r.sex === 'f' && S.titleF || S.title)}</p>`}</div>`;
+    $e('.rvmid').innerHTML = `<div class="rvtitle"><small>${fr ? `Chapitre ${ch}` : `ជំពូក ${'០១២៣៤៥៦៧៨៩'[ch]}`}</small><h1 class="km">${S.km}</h1>${!fr ? '' : `<p data-trtxt>${esc(r.sex === 'f' && S.titleF || S.title)}</p>`}</div>`;
     $e('.rvbox').innerHTML = '<div class="rvgo"><button class="btn grow" data-n>Commencer</button></div>'; $e('[data-n]').onclick = () => { setShow('-'); next(); };
   } else { setShow('-'); next(); }
   return P;

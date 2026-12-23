@@ -17,7 +17,7 @@ import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, sceneAfter, sceneList } from './ng.js';
 import { playScene, journalHTML, journalView } from './rival.js';
-import { setKmUI, setKmTable, addGloss } from './kmui.js';
+import { setKmUI, setKmTable } from './kmui.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -723,7 +723,7 @@ function optView(c) {
       ${swRow('data-sk', !c.scriptSkip, 'Zone d\'écriture', c.scriptSkip ? 'Masquée' : 'Visible sur la carte')}
       ${swRow('data-fxsw', c.opts.fx !== false, 'Effets d\'ambiance', 'Braises, bulles, brume, chauves-souris… dans les donjons. Coupe-les pour économiser la batterie.')}</div>
       ${modeOf(c) || c.exam?.a1?.passed ? `<button class="a2m" data-a2mode style="--mc:${M?.c || '#7fc8ff'}"><span class="grow"><b>${c.ng ? 'Mode de la Nouvelle Partie+' : 'Mode de la partie A2'}</b><span class="small muted">${esc(M?.name || 'pas encore choisi')}</span></span><i>Changer</i></button>` : ''}
-      ${M && M.id !== 'classic' ? `<div class="panel swl">${swRow('data-kmall', c.opts.kmAll, 'Tout en khmer', 'Éteint : leçons, examens, révisions et histoires en khmer ; sorts, talents, stats et menus en français. Allumé : tout passe en khmer.')}</div>` : ''}`,
+      ${M?.id === 'hard' ? `<div class="panel swl">${swRow('data-kmall', c.opts.kmAll, 'Tout en khmer', 'Éteint : leçons, examens, révisions et histoires en khmer ; sorts, talents, stats et menus en français. Allumé : tout passe en khmer.')}</div>` : ''}`,
     snd: () => sndPanel(c),
     voice: () => `<div class="panel"><h3>Voix hors ligne</h3><p class="small">Sans réseau, seules les voix déjà téléchargées sur ce téléphone peuvent jouer. Télécharge-les toutes une fois, en Wi-Fi.</p><p class="small muted" data-offst>Vérification…</p><div class="bar hidden" data-offbar style="margin:6px 0"><i style="width:0%"></i></div><button class="btn block" data-offdl disabled>Télécharger toutes les voix</button></div>
       <div class="panel"><h3>Studio</h3><p class="small">Enregistre la prononciation des consonnes et des voyelles pour remplacer la voix de synthèse.</p><button class="btn ghost block" data-studio>Ouvrir le studio</button></div>`,
@@ -1982,8 +1982,8 @@ const ASS_DMG = 28, assaultDmg = tier => tier > 1.2 ? ASS_DMG * 9 / 7 : ASS_DMG;
 const ASS_CRIT = { p: 1 / 6, parried: .4, missed: 1.25 };
 const assaultTxt = (n, k) => `<span data-ui>Toutes les ${n} questions, il prépare un <b>assaut</b>, annoncé en rouge : réponds juste pour le <b>parer</b>, sans te presser. Raté, il frappe fort (−${Math.round(assaultDmg(k.tier) * k.K)} PV).</span> <span>Un assaut sur six est critique, annoncé en doré : même paré, il te blesse (−${Math.round(assaultDmg(k.tier) * k.K * ASS_CRIT.parried)} PV).</span>`;
 const holdTxt = (cost, hp, h) => `<span>Chaque erreur coûte ${cost} PV : avec tes ${hp} PV, tu tiens ${h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur'}.</span>`;
-// Description d'une mécanique à l'échelle du combat ; en mode khmer, son français (même échelle) va au bouton « ប្រែ »
-const mechDesc = (M, K) => { const t = scaleDesc(M.desc, K); if (M._fr?.desc && M._fr.desc !== M.desc) addGloss(t, scaleDesc(M._fr.desc, K)); return t; };
+// Description d'une mécanique à l'échelle du combat
+const mechDesc = (M, K) => scaleDesc(M.desc, K);
 const NOFIGHT = new Set(['bossGold', 'dungeonGoldK', 'dungeonStone', 'extraLoot', 'mailK', 'restK', 'sellK', 'shardK', 'questRes', 'recruitHp', 'recruitStats', 'resDouble', 'slot', 'title', 'weaponDrop', 'xpDlg', 'xpReview', 'xpWrite', 'voidwalker', 'portal', 'grammarK']);
 // Rappel des atouts du joueur avant un combat : pouvoir de classe et talents de combat
 function atoutsHTML(c) {
@@ -2867,7 +2867,9 @@ function runSession(cfg) {
     const foot = document.createElement('div');
     foot.className = 'foot ' + (ok ? 'good' : 'bad'); foot.dataset.q = R.i;
     const gr = !ok ? gramForItem(c, it) : null;
-    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${it.fr && it.t === 'dlg' ? `<div class="small muted trfr">« ${esc(it.fr)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
+    // le sens en français : toujours après un dialogue ; en Hardcore assisté, aussi après une phrase dont la question était tout en khmer
+    const mean = it.t === 'dlg' ? it.fr : a2Mode(c) !== 'assist' ? '' : it.t === 'g' ? it.fr : it.t === 'o' ? it._fr?.fr : '';
+    foot.innerHTML = `<div class="inner"><div class="fb"><h3>${ok ? (crit ? `Coup critique ! <span class="small muted">(${D.classes.stats[mainStat(c)]})</span>` : PRAISE[Math.random() * PRAISE.length | 0]) : 'Raté…'}</h3>${ans ? `<div>Réponse : ${kmHTML(ans, fctx, it)}</div>` : ''}${info.note ? `<div class="small">${esc(info.note)}</div>` : ''}${mean ? `<div class="small muted trfr">« ${esc(mean)} »</div>` : ''}</div>${say ? `<button class="say" data-sayf>🔊</button>` : ''}<button class="btn" data-next>Continuer</button></div>`;
     document.body.append(foot);
     if (gr) foot.insertAdjacentHTML('beforeend', `<div class="inner"><button class="gramchip" data-gramf="${gr.id}">${icon('w_book', { frame: false, size: 16, color: 'var(--gold)' })} Rappel : ${kmProse(gr.title, true)}</button></div>`);
     $('[data-sayf]', foot)?.addEventListener('click', () => replay(it));
@@ -3339,14 +3341,14 @@ function msgItem(c, el, it, exId, done) {
   };
 }
 function cthunView() { raidView('aq40'); }
-function kmExam(on, gloss) {
-  const E = D.exam2, sw = o => kmSwap(o, on, gloss);
-  sw(E); E.rooms.forEach(r => { sw(r); sw(r.abil); });
-  Object.values(E.sujets).forEach(S => { S.co.forEach(d => { sw(d); (d.multi || d.qs).forEach(sw); }); S.ce.forEach(d => { sw(d.doc); d.qs.forEach(sw); }); S.pe.forEach(sw); });
-  E.sl.forEach(sw);
+function kmExam(ex, lo) {
+  const E = D.exam2;
+  lo(E); E.rooms.forEach(r => { lo(r); lo(r.abil); });
+  Object.values(E.sujets).forEach(S => { S.co.forEach(d => { ex(d); (d.multi || d.qs).forEach(ex); }); S.ce.forEach(d => { ex(d.doc); d.qs.forEach(ex); }); S.pe.forEach(ex); });
+  E.sl.forEach(ex);
 }
-// un récit : en khmer dans les modes Hardcore (son français va au bouton « ប្រែ »)
-const lore = (fr, km) => { const m = a2Mode(me()); if (!m || m === 'classic') return esc(fr); addGloss(km, fr); return esc(km); };
+// un récit : en khmer dans le mode Hardcore
+const lore = (fr, km) => esc(a2Mode(me()) === 'hard' ? km : fr);
 // Fin de la partie A2 : l'œil se ferme, et une citadelle apparait dans le ciel
 async function a2Ending(c) {
   themeOn(dungTheme('aq40'), 'aq40'); sfx('win'); c.a2 = c.a2 || {}; c.a2.end = c.a2.end || today(); saveLocal();
@@ -3366,7 +3368,7 @@ function herBarHTML(c) {
 }
 function wireHerBar(c) { $('[data-her]')?.addEventListener('click', heritageView); $('[data-rare]')?.addEventListener('click', () => startRare(c)); }
 function heritageView() {
-  const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = c.opts.kmAll && a2Mode(c) && a2Mode(c) !== 'classic', nm = o => hard && o.km ? { ...o, ...o.km } : o;
+  const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = c.opts.kmAll && a2Mode(c) === 'hard', nm = o => hard && o.km ? { ...o, ...o.km } : o;
   themeOff(); goPart('a2'); tab = 'map';
   const act = { opus: 'Ouvrir les plans', tome: 'Choisir la relique', rare: `${Object.keys(H.rare || {}).length}/12 rares`, eye: 'Aller à l\'étang' };
   app.innerHTML = hudHTML(c) + `<div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>Arbre d'Héritage</h2><p class="pvs">${n}/12 talents · ${free} point${free > 1 ? 's' : ''} à placer</p></div></div>
@@ -3693,7 +3695,7 @@ boot();
 // la langue de l'interface ne change pas encore.
 const A2_MODES = [
   { id: 'classic', name: 'Classique', km: 'ធម្មតា', desc: 'Comme en A1 : consignes, menus et explications en français.', bonus: 'Aucun bonus.', c: '#c9b48a' },
-  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Leçons, examens, révisions et histoires en khmer ; les règles du jeu en français. Le bouton « ប្រែ » montre le français. Une unité finie sans jamais traduire compte comme Hardcore.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
+  { id: 'assist', name: 'Hardcore assisté', km: 'ពិបាក មានជំនួយ', desc: 'Comme le Classique, mais dans les exercices et les épreuves, les consignes et les réponses proposées sont en khmer.', bonus: '+10 % d\'XP et d\'or · titre « l\'Obstiné »', c: '#c0c8d0' },
   { id: 'hard', name: 'Hardcore', km: 'ពិបាក', desc: 'Leçons, examens, révisions et histoires en khmer, sans traduction ni translittération ; les règles du jeu en français. Pas de mort définitive : seulement l\'immersion.', bonus: '+25 % d\'XP et d\'or · titre « Hardcore », Raptor rouge', c: '#ffd24a' }
 ];
 const a2Started = (c, id) => { const u = D.unitById[id]; return !!u && u.quests.some(q => questDone(c, u, q)); };
@@ -3705,57 +3707,48 @@ function a2Seal(c) {
   if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? r, r);
 }
 function a2SetMode(c, id) {
-  if (c.ng) { a2Seal(c); if (id !== 'classic' && c.ng.mode !== id) c.opts.translit = false; c.ng.mode = id; a2Seal(c); saveLocal(); return kmUI(c); }
-  c.a2 = c.a2 || {}; c.a2.seal = c.a2.seal || {};
+  if (c.ng) { a2Seal(c); if (id === 'hard') c.opts.translit = false; c.ng.mode = id; a2Seal(c); saveLocal(); return kmUI(c); }
+  c.a2 = c.a2 || {}; c.a2.seal = c.a2.seal || {}; c.a2.sv = 1;
   const p = a2Cur(c), r = A2_RANK[id];
   if (p && a2Started(c, p.id)) c.a2.seal[p.id] = Math.min(c.a2.seal[p.id] ?? A2_RANK[c.a2.mode ?? id], r);
-  if (id !== 'classic' && c.a2.mode !== id) c.opts.translit = false;   // désactivée par défaut (assisté), verrouillée (Hardcore)
+  if (id === 'hard') c.opts.translit = false;   // verrouillée en Hardcore
   c.a2.mode = id; c.a2.since = c.a2.since || today(); saveLocal(); kmUI(c);
 }
 // Partie du jeu (A1 ou A2, voir game.js) : à appeler AVANT de dessiner un écran. Les modes Hardcore (interface khmère,
-// bouton « ប្រែ », translittération verrouillée, bonus) ne s'appliquent que dans la partie A2.
+// translittération verrouillée, bonus) ne s'appliquent que dans la partie A2.
 function goPart(p, c = me()) {
   setPart(p); document.body.dataset.part = part();
   kmUI(c);
 }
-// Interface en khmer (js/kmui.js) ; « traduire » en mode assisté : l'unité en cours ne compte plus comme Hardcore
+// Interface en khmer (js/kmui.js) et textes du jeu, selon le mode
 function kmUI(c) {
-  setKmTable(D.kmui);
-  const gloss = kmData(c);
-  setKmUI(a2Mode(c), () => { if (c.ng) { const u = ngCur(c); if (u && !c.ng.tr[u.id]) { c.ng.tr[u.id] = 1; saveLocal(); } return; } const p = a2Cur(c); if (!p || !c.a2) return; c.a2.tr = c.a2.tr || {}; if (!c.a2.tr[p.id]) { c.a2.tr[p.id] = 1; saveLocal(); } }, gloss, c?.opts?.kmAll);
+  setKmTable(D.kmui); kmData(c);
+  setKmUI(a2Mode(c), a2Mode(c) === 'hard' && c?.opts?.kmAll);
 }
-// Données de la partie A2 : en Hardcore, chaque objet qui a un champ km prend ses textes khmers
-// (titres, histoires, questions, choix…) ; en Classique, il retrouve son français. Rend le lexique khmer → français.
+// Chaque objet qui a un champ km prend ses textes khmers (on), ou retrouve son français.
 // only : champs qui prennent leur khmer (les récits d'un boss), les autres restent en français
-function kmSwap(o, on, gloss, only) {
+function kmSwap(o, on, only) {
   if (!o?.km) return;
   if (!o._fr) o._fr = Object.fromEntries(Object.keys(o.km).map(k => [k, o[k]]));
   Object.assign(o, on ? o.km : o._fr);
   if (on && only) for (const k in o.km) if (!only.includes(k)) o[k] = o._fr[k];
-  if (on) for (const k in o.km) {
-    if (only && !only.includes(k)) continue;
-    const a = o.km[k], b = o._fr[k];
-    if (typeof a === 'string' && typeof b === 'string') gloss[a] = b;
-    else if (a && typeof a === 'object' && !Array.isArray(a)) for (const f in a) if (typeof a[f] === 'string' && typeof b?.[f] === 'string') gloss[a[f]] = b[f];
-  }
 }
+// Hardcore : exercices, récits et grammaire en khmer (et les règles du jeu avec l'option « Tout en khmer »).
+// Hardcore assisté : seulement les exercices et les épreuves (consignes, questions, réponses proposées).
 function kmData(c) {
-  const on = !!a2Mode(c) && a2Mode(c) !== 'classic', gloss = {}, all = !!c?.opts?.kmAll;
-  // règles du jeu (capacités) : en français, sauf avec l'option « Tout en khmer »
-  const game = o => kmSwap(o, on && all, gloss), boss = b => { kmSwap(b, on, gloss, all ? null : ['story', 'skill']); game(b.mechanic); b.mechanic?.list?.forEach(game); };
+  const m = a2Mode(c), ex = o => kmSwap(o, m === 'assist' || m === 'hard'), lo = o => kmSwap(o, m === 'hard'), all = !!c?.opts?.kmAll, game = o => kmSwap(o, m === 'hard' && all);
+  const boss = b => { kmSwap(b, m === 'hard', all ? null : ['story', 'skill']); game(b.mechanic); b.mechanic?.list?.forEach(game); }, dung = d => { lo(d); d?.bosses.forEach(boss); };
+  const quest = q => { lo(q); if (q.ce?.doc) ex(q.ce.doc); [...(q.items || []), ...(q.exam || [])].forEach(ex); };
   D.units.filter(moded).forEach(u => {
-    kmSwap(u, on, gloss); kmSwap(u.elite, on, gloss); game(u.elite?.mechanic); Object.values(u.elite?.sig || {}).forEach(game);
-    u.quests.forEach(q => { kmSwap(q, on, gloss); if (q.ce?.doc) kmSwap(q.ce.doc, on, gloss); [...q.items, ...(q.exam || [])].forEach(it => kmSwap(it, on, gloss)); });
-    new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => { const d = D.dungeons[did]; kmSwap(d, on, gloss); d?.bosses.forEach(boss); });
+    lo(u); lo(u.elite); game(u.elite?.mechanic); Object.values(u.elite?.sig || {}).forEach(game); u.quests.forEach(quest);
+    new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => dung(D.dungeons[did]));
   });
-  (D.raidUnits || []).forEach(u => { const r = u.raid; kmSwap(r, on, gloss); if (r.quest) { kmSwap(r.quest, on, gloss); if (r.quest.ce?.doc) kmSwap(r.quest.ce.doc, on, gloss); } [...(r.quest?.items || []), ...r.new].forEach(it => kmSwap(it, on, gloss)); });
-  ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => { const d = D.dungeons[id]; if (!d) return; kmSwap(d, on, gloss); d.bosses.forEach(boss); });
-  if (D.exam2) kmExam(on, gloss);
-  (D.preps || []).forEach(p => { kmSwap(p, on, gloss); kmSwap(p.co, on, gloss); p.co.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.ce.doc, on, gloss); p.ce.qs.forEach(q => kmSwap(q, on, gloss)); kmSwap(p.msg, on, gloss); });
-  (D.a2?.units || []).forEach(p => kmSwap(p, on, gloss));
-  (D.ng?.plan || []).forEach(p => kmSwap(p, on, gloss));
-  gramPts().filter(p => p.ng || !p.unit.startsWith('a1')).forEach(p => { kmSwap(p, on, gloss); kmSwap(p.check, on, gloss); });   // fiches de grammaire du A2 en khmer simple
-  return gloss;
+  (D.raidUnits || []).forEach(({ raid: r }) => { lo(r); if (r.quest) quest(r.quest); r.new.forEach(ex); });
+  ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => D.dungeons[id] && dung(D.dungeons[id]));
+  if (D.exam2) kmExam(ex, lo);
+  (D.preps || []).forEach(p => { lo(p); [p.co, ...p.co.qs, p.ce.doc, ...p.ce.qs, p.msg].forEach(ex); });
+  [...(D.a2?.units || []), ...(D.ng?.plan || [])].forEach(lo);
+  gramPts().filter(p => p.ng || !p.unit.startsWith('a1')).forEach(p => { lo(p); ex(p.check); });
 }
 function a2Choice(from) {
   themeOff(); if (from !== 'opts') goPart('a2');
@@ -3781,7 +3774,7 @@ function a2View() {
   goPart('a2');
   a2Seal(c); memSync(c); saveLocal();
   const M = A2_MODES.find(m => m.id === c.a2.mode), cur = a2Cur(c), cap = a2Cap(c), lv = levelOf(c.xp).level;
-  const seal = id => { let r = c.a2.seal?.[id]; if (r == null) return ''; if (r === 1 && !c.a2.tr?.[id]) r = 2; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
+  const seal = id => { const r = c.a2.seal?.[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
   tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
 const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p.id] && unitDone(c, D.unitById[p.id])).length;
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
@@ -3801,8 +3794,8 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
 /* ============ Nouvelle Partie+ : la carte de l'acte 1 ============ */
 // la première scène du Rival à vivre, dès que son donjon est tombé
 function sceneLabel(c, s) {
-  const fr = `${s.ch ? `Chapitre ${s.ch}` : 'Un souvenir'} · ${c.ng.rival.sex === 'f' && s.titleF || s.title}`; if (c.ng.mode === 'classic') return fr;
-  const km = `${s.ch ? `ជំពូក ${'០១២៣៤៥'[s.ch]}` : 'អនុស្សាវរីយ៍'} · ${s.km}`; addGloss(km, fr); return km;
+  const fr = `${s.ch ? `Chapitre ${s.ch}` : 'Un souvenir'} · ${c.ng.rival.sex === 'f' && s.titleF || s.title}`; if (c.ng.mode !== 'hard') return fr;
+  return `${s.ch ? `ជំពូក ${'០១២៣៤៥'[s.ch]}` : 'អនុស្សាវរីយ៍'} · ${s.km}`;
 }
 const ngScene = c => sceneList().find(s => !c.ng.story[s.id] && (!s.after || D.unitById[s.after] && unitDone(c, D.unitById[s.after])));
 function startNG(o, trial) { S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
@@ -3810,7 +3803,7 @@ function ngView(c) {
   setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
   setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
   const M = A2_MODES.find(m => m.id === c.ng.mode), P = D.ng.plan, nx = nextStep(c), nd = D.units.filter(u => unitDone(c, u)).length, sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
-  const seal = id => { let r = c.ng.seal[id]; if (r == null) return ''; if (r === 1 && !c.ng.tr[id]) r = 2; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
+  const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
   app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : `<div class="poster lone up sm">${zoneArt(raceOf(c).art, { night: true })}<div class="pshade"></div><div class="pbody"><h2>La suite arrive</h2><p class="pvs">Tu as fini les trois premières unités de l'acte 1.</p></div></div>`) + `
     ${journalHTML(c)}${mapTools(c, sd)}
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus.replace(/ · .*/, ''))}</span></span><i>Changer</i></button>

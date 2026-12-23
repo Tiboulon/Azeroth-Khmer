@@ -758,11 +758,7 @@ body.noselect,body.noselect *{-webkit-user-select:none!important;user-select:non
 .scribe-grid button i{display:block;font:normal .62rem system-ui;color:var(--gold);height:.9rem}
 .scribe-grid button.locked{opacity:.3}
 /* Interface en khmer (modes Hardcore de la partie A2, js/kmui.js) */
-.frg{display:none;font-size:.75em;opacity:.75;text-transform:none;letter-spacing:0}
-body.showfr .frg{display:inline}
-body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .trfr{display:none!important}
-.kmtr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:96;border:1px solid var(--gold);background:#1d1a26;color:var(--gold);border-radius:999px;padding:4px 12px;font-size:.95rem}
-.kmtr.on{background:var(--gold);color:#1a1206}
+body.km-hard .trfr,body.km-assist #ex .prompt .trfr{display:none!important}
 /* Sac : grille d'équipement, onglets, bric-à-brac */
 .bagtabs{display:flex;gap:6px;margin:6px 0 10px}.bagtabs .btn{flex:1}
 .baggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -791,7 +787,7 @@ body.km-hard .trfr,body.km-hard .bubble [data-tr],body.km-assist:not(.showfr) .t
 .ex>.prompt.small{margin:0 0 12px}
 .ex .tiles{padding:10px}
 .ex .doc,.ex .npc,.ex .cvbar{margin-top:2px}
-body.km-assist .kind,body.km-hard .kind,body.km-all .assault.now b{letter-spacing:0;text-transform:none}
+body.km-assist #ex .kind,body.km-hard .kind,body.km-all .assault.now b{letter-spacing:0;text-transform:none}
 body.km-all #ex.assaultq .ex::before{content:"⚔ វាយលុក";letter-spacing:0}
 /* Bouton « Traduire » sous la réplique d'un personnage */
 .trline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
@@ -799,7 +795,7 @@ body.km-all #ex.assaultq .ex::before{content:"⚔ វាយលុក";letter-spa
 .trbtn:active{transform:translateY(1px)}
 .trbtn .gi-bare svg{display:block;color:#8a611b!important}
 .trtxt{font-size:.85rem;font-style:italic;color:#5a4426}
-body.km-hard .trline{display:none}
+body.km-hard .trline,body.km-assist .trline{display:none}
 /* Parties A1 et A2 : la zone A2 et ses écrans ont leur propre teinte (bleu des arcanes) */
 body[data-part="a2"]{--tint:#1b3350}
 body[data-part="a2"] .hud{border-bottom-color:#3f7fb0;box-shadow:0 6px 12px -6px #000c,0 1px 0 #7fc8ff33}
@@ -1154,7 +1150,6 @@ body.themed .lore{background:#0b08068c;border-radius:0 10px 10px 0;padding-top:4
 
 /* ---------- Nouvelle Partie+ : scènes du Rival, carte, création (v0.98) ---------- */
 .rv{position:fixed;inset:0;z-index:70;overflow:hidden;display:flex;flex-direction:column;background:#050508;color:#efe4cc;animation:rvin .5s both}.rv.out{opacity:0;transition:opacity .35s}@keyframes rvin{from{opacity:0}}
-body.in-rv .kmtr{display:none}
 .rvbg,.rvshade,.rvart{position:absolute;inset:0;width:100%;height:100%}.rvshade{background:linear-gradient(#05050833 0 40%,#0a0710d9 66%,#0a0710 84%)}
 .rvskip{position:absolute;z-index:3;right:10px;top:calc(8px + var(--safe-t));min-height:40px;padding:4px 14px;border-radius:20px;border:1px solid #fff3;background:#0007;color:#e6dcc4;font:inherit;font-size:.88rem}
 .rvmid{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;padding:54px 16px 10px}

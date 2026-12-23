@@ -54,12 +54,12 @@ export const ngArm = c => { giveItem(c, 'hw', true); c.fresh = []; };
 export function ngChar(o, { name, race, cls, sex, mode }, trial) {
   const H = heritage(o), c = newChar(name, o.faction === 'A' ? 'H' : 'A', cls, race, sex), cp = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
   c.ng = { from: o.id, mode, rival: { name: o.name, race: o.race, sex: o.sex || 'm', cls: o.cls, faction: o.faction, level: levelOf(o.xp).level },
-    known: D.base.units.filter(u => u.quests.some(q => questDone(o, u, q))).map(u => u.id), titles: H.titles, mounts: H.mounts, craft: H.craft, story: {}, seal: {}, tr: {} };
+    known: D.base.units.filter(u => u.quests.some(q => questDone(o, u, q))).map(u => u.id), titles: H.titles, mounts: H.mounts, craft: H.craft, story: {}, seal: {}, sv: 1 };
   if (trial) c.ng.trial = 1;
   c.xp = xpAt(2); c.copper = H.copper; c.bastion = H.bastion; c.pvp.honor = H.honor; c.mats = { wood: 6, stone: 2, iron: 2, scroll: 2 };
   if (H.her.length) c.her = { own: H.her, tome: H.tome };
   // ce que TU sais reste : écriture, alphabet, Stèle, leçons de jeu, réglages
-  c.script = cp(o.script) || {}; c.scriptSkip = !!o.scriptSkip; c.opts = { ...cp(o.opts), ...(mode === 'classic' ? {} : { translit: false }) }; c.tut = cp(o.tut); c.write = cp(o.write); c.abcSeen = cp(o.abcSeen);
+  c.script = cp(o.script) || {}; c.scriptSkip = !!o.scriptSkip; c.opts = { ...cp(o.opts), ...(mode === 'hard' ? { translit: false } : {}) }; c.tut = cp(o.tut); c.write = cp(o.write); c.abcSeen = cp(o.abcSeen);
   if (o.mem) { c.mem = cp(o.mem); c.memAt = o.memAt; c.memT = o.memT; }
   if (o.login) c.login = cp(o.login);
   // tout ce que tu connais déjà est ouvert, sans nouvelle présentation ; les champs de bataille, eux, attendent leur niveau

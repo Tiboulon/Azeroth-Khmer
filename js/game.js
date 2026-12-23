@@ -121,7 +121,10 @@ export const RACE_CAP = .12, ORC_DAY = .25, TAUREN_WORD = .02, TAUREN_CAP = .24;
 export function migrate(c) {
   useCampaign(c); try { return migrate0(c); } finally { useCampaign(me()); }
 }
+// v0.98.3 : le Hardcore assisté n'a plus de bouton de traduction. Une unité finie sans jamais traduire comptait comme Hardcore : elle le garde.
+function sealInit(c) { [c?.a2, c?.ng].forEach(o => { if (!o || o.sv) return; o.sv = 1; Object.keys(o.seal || {}).forEach(id => { const u = D.unitById[id]; if (o.seal[id] === 1 && !o.tr?.[id] && u && unitDone(c, u)) o.seal[id] = 2; }); delete o.tr; }); }
 function migrate0(c) {
+  if (c) sealInit(c);
   if (c) pathInit(c);
   if (c) raceInit(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }

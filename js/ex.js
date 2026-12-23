@@ -436,7 +436,6 @@ export function gramCardHTML(g, ctx, theme) {
   return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span>Point de grammaire</span>${theme ? ` · ${esc(theme)}` : ''}</div>
     <h3 class="gtitle">${kmProse(g.title)}</h3>
     <p class="grule">${kmProse(g.rule)}</p>
-    ${g._fr?.rule && g._fr.rule !== g.rule ? `<p class="frg small">${esc(g._fr.title)} : ${esc(g._fr.rule)}</p>` : ''}
     ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(gramTok).join('<span class="gplus">+</span>')}</div></div>`).join('')}
     <div class="gex">${ex}</div>
     ${g.trap ? `<div class="gnote trap"><b>Piège</b> ${kmProse(g.trap)}</div>` : ''}

@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.98.3 — Hardcore assisté, version simple
+*23 décembre 2026*
+
+- Hardcore assisté : comme le Classique, mais dans les exercices et les épreuves, les consignes, les questions et les réponses proposées sont en khmer.
+- Récits, grammaire, menus et corrections restent en français. Le bouton « ប្រែ » disparait.
+- Le sens en français s'affiche une fois que tu as répondu.
+- Les unités déjà finies sans traduire gardent leur sceau Hardcore.
+- Onze questions de grammaire A2 ont maintenant leur consigne en khmer.
+
 ## 0.98.2 — Nouvelle icône
 *23 décembre 2026*
 
