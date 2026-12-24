@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.102.1 — Relecture des nouveaux textes du Bastion
+*24 décembre 2026*
+
+- La feuille de relecture reçoit un groupe « Bâtiments du Bastion » : lettres, livres interdits, rapports d'expédition, marchandage et cris de ralliement.
+
 ## 0.102.0 — Bastion niveau 4 : lettres, livres interdits, Revanche et Table de guerre
 *24 décembre 2026*
 

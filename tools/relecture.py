@@ -198,6 +198,19 @@ group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : le Rival', rival(
 group('relics', 'វត្ថុពិសេស', 'Reliques des donjons', [(t, f, n) for r in J('wow/relics.json').values() for n in [r['name']] for t, f in ((r['km'], r['name']), (r['line'], r['fr']))])
 group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
+def bastion():
+    out, B = [], J('wow/bastion4.json')
+    def walk(o, ctx):
+        if isinstance(o, dict):
+            k = o.get('km') or o.get('k') if isinstance(o.get('fr'), str) else None
+            if k and re.search('[ក-ឳ]', k): out.append((k, o['fr'], ctx))
+            for x in o.values(): walk(x, ctx)
+        elif isinstance(o, list):
+            for x in o: walk(x, ctx)
+    for key, ctx in (('post', 'Lettres'), ('books', 'Livres interdits'), ('exped', 'Expéditions'), ('haggle', 'Marchandage'), ('cries', 'Cris de ralliement'), ('war', 'Table de guerre'), ('dice', 'Dés menteurs'), ('race', 'Course'), ('rev', 'Revanche')): walk(B[key], ctx)
+    out += [(B['dice']['bid']['3x4'], 'Annonce aux dés : trois dés montrent un 4', 'Dés menteurs'), (B['haggle']['price']['65'], 'Je demande 65 pièces d\'argent.', 'Marchandage')]
+    return list({x[0]: x for x in out}.values())
+group('bastion', 'បន្ទាយ', 'Bâtiments du Bastion', bastion())
 group('craft', 'មុខរបរ', 'Métiers', crafts())
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
