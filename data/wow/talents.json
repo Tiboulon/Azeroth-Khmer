@@ -536,7 +536,7 @@
      "charges": 1,
      "name": "Glyphe arcanique",
      "short": "Glyphe",
-     "desc": "Au début de chaque combat, tu traces un glyphe au doigt : une consonne (Feu), une syllabe (Givre) ou un mot court (Arcane). En or ou en argent, il forge un sort à lancer quand tu veux ; sinon, Projectile mineur (le boss perd 1 cran). Facultatif, sans chrono."
+     "desc": "Au début de chaque combat, tu traces un glyphe au doigt : une consonne (Feu), une syllabe (Givre) ou un mot court (Arcane). En or ou en argent, il forge un sort à lancer quand tu veux ; sinon, Projectile mineur (le boss perd 1 cran). Facultatif, sans chrono.", "descEar": "Au début de chaque combat, tu écoutes trois mots et tu retrouves chacun à sa prononciation : des mots courts (Feu), de deux syllabes (Givre) ou plus longs (Arcane). En or ou en argent, le glyphe forge un sort à lancer quand tu veux ; sinon, Projectile mineur (le boss perd 1 cran). Facultatif, sans chrono."
     },
     "core": [
      {

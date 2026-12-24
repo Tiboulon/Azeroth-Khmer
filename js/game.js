@@ -486,6 +486,9 @@ function sentencesOf(u) {
   }));
   return out;
 }
+// Héros « prononciation seule » (créé avec « Je ne lis pas ») : jamais de texte à taper, à tracer ou à lire sans aide
+export const earOnly = c => !!(c?.opts?.translit && c.scriptSkip);
+// was : le type d'origine, pour que les missions et les talents « à écrire » comptent aussi l'exercice devenu un choix
 export function easyItem(it) {
   if ((it.t !== 't' && it.t !== 'd') || !it.key || it.key.startsWith('script.')) return it;
   const u = D.units.find(x => it.key.startsWith(x.id + '.'));
@@ -495,13 +498,13 @@ export function easyItem(it) {
     let pool = units.flatMap(x => x.lexicon.map(l => l[0])).filter(w => !bad.has(normKm(w)));
     if (pool.length < 2) pool = D.units.flatMap(x => x.lexicon.map(l => l[0])).filter(w => !bad.has(normKm(w)));
     const m = /«\s*(.+?)\s*»/.exec(it.q);
-    return { ...it, t: 'c', q: m ? `Quel mot veut dire « ${m[1]} » ?` : it.q, opts: [a, ...nearest(pool, a, 2)], a, easy: 1 };
+    return { ...it, t: 'c', q: m ? `Quel mot veut dire « ${m[1]} » ?` : it.q, opts: [a, ...nearest(pool, a, 2)], a, easy: 1, was: 't' };
   }
   // Dictée : sans audio, on garde l'exercice d'origine (il propose déjà de passer)
   if (!hasAudio(it.say, it.v || 'f')) return it;
   let pool = units.flatMap(sentencesOf);
   if (pool.length < 4) pool = D.units.flatMap(sentencesOf);
-  return { ...it, t: 'l', q: 'Quelle phrase entends-tu ?', opts: [it.say, ...nearest(pool, it.say, 2)], a: it.say, easy: 1 };
+  return { ...it, t: 'l', q: 'Quelle phrase entends-tu ?', opts: [it.say, ...nearest(pool, it.say, 2)], a: it.say, easy: 1, was: 'd' };
 }
 
 /* ---------- Prénom du héros selon la faction ----------
@@ -898,7 +901,7 @@ export function talentFx(c) {
 
 // Pouvoir de combat, selon la spécialisation : renforcé (buff) ou remplacé par un sort de la branche
 export function abilityOf(c) {
-  const base = D.classes.classes[c.cls].ability, a = talentBranch(c)?.ability;
+  const base = D.classes.classes[c.cls].ability, a0 = talentBranch(c)?.ability, a = a0?.descEar && earOnly(c) ? { ...a0, desc: a0.descEar } : a0;
   if (!a) return base;
   const T = talentFx(c), cost = T.abCost ? { cost: T.abCost } : {};
   if (a.mode === 'buff') return { ...base, ...a.set, ...cost, name: a.name, short: a.short, desc: a.desc, spec: 'buff', baseName: base.name };

@@ -1,6 +1,6 @@
 // Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
 // Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, keepScroll, segHTML, headCard } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard } from './core.js';
 import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx } from './game.js';
 import { icon } from './icons.js';
 import { judgeLetter, loadFont } from './write.js';
@@ -341,11 +341,17 @@ function colHTML(c) {
 /* ---------- Forge : le mot sur le métal rouge ---------- */
 const VOW = ['ា', 'ិ', 'ី', 'ុ', 'ូ', 'េ', 'ែ', 'ោ', 'ំ', 'ះ', '់', 'ួ', 'ើ', 'ៅ', 'ៃ', 'ឿ', 'ៀ', 'ឹ', 'ឺ'], CONS = [...'កខគឃងចឆជឈញដឋឌណតថទធនបផពភមយរលវសហឡអ'];
 function steps(w) { const A = [...w], S = []; for (let i = 0; i < A.length; i++) { if (A[i] === '្') S.push({ t: 'p', ch: '្' + A[++i] }); else if (CONS.includes(A[i])) S.push({ t: 'c', ch: A[i] }); else S.push({ t: 'v', ch: A[i] }); } return S; }
+// Héros « prononciation seule » : il n'écrit pas, il frappe les sons du mot dans l'ordre (attaque, puis rime de chaque syllabe)
+const byEar = c => !!c.opts?.translit && !!c.scriptSkip && modeOf(c) !== 'hard';
+const earSteps = w => trSyl(translit(w)).flatMap(x => [x.on && { t: 'on', ch: x.on }, x.ri && { t: 'ri', ch: x.ri }]).filter(Boolean);
+const lev1 = (a, b) => { const p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { let q = p[0]; p[0] = i; for (let j = 1; j <= b.length; j++) { const t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, q + (a[i - 1] === b[j - 1] ? 0 : 1)); q = t; } } return p[b.length]; };
+let EAR = null; const earPool = c => EAR = EAR || (() => { const on = new Set(), ri = new Set(); wordUnits(c).flatMap(u => u.lexicon).forEach(([k]) => { if (!/^[ក-៓]+$/.test(k)) return; trSyl(translit(k)).forEach(x => { x.on && on.add(x.on); x.ri && ri.add(x.ri); }); }); return { on: [...on], ri: [...ri] }; })();
+const earNear = (c, s, n) => shuffle(shuffle(earPool(c)[s.t].filter(x => x !== s.ch)).sort((a, b) => lev1(a, s.ch) - lev1(b, s.ch)).slice(0, n + 4)).slice(0, n);
 function forgeWord(c, o) {
   if (o.word) return o.word;
   if (o.trial) return pick([['បង', 'grand frère, grande sœur, « tu »'], ['មក', 'venir']]);
-  const max = [0, 4, 5, 7, 9][o.band] + (o.long ? 1 : 0), min = o.band > 1 ? 3 : 2, L = wordUnits(c).filter(u => c.ng ? o.band > 2 || isA1(u) : o.band < 3 ? isA1(u) : !isA1(u)).flatMap(u => u.lexicon), used = new Set([...(c.craft.weap?.words || []).map(x => x[0]), ...(o.not || [])]), fresh = L => { const N = L.filter(x => !c.craft.fw?.[x[0]]); return N.length ? N : L; };
-  const ok = L.filter(([k]) => /^[ក-៓]+$/.test(k) && !k.includes('ៗ') && !used.has(k)).filter(([k]) => { const s = steps(k), t = s.filter(x => x.t === 'c').length; return s.length >= min && s.length <= max && t && t <= (o.long ? 5 : 4) && s.every(x => x.t === 'c' || x.t === 'p' || VOW.includes(x.ch)); });
+  const max = [0, 4, 5, 7, 9][o.band] + (o.long ? 1 : 0), min = o.band > 1 ? 3 : 2, ear = byEar(c), L = wordUnits(c).filter(u => c.ng ? o.band > 2 || isA1(u) : o.band < 3 ? isA1(u) : !isA1(u)).flatMap(u => u.lexicon), used = new Set([...(c.craft.weap?.words || []).map(x => x[0]), ...(o.not || [])]), fresh = L => { const N = L.filter(x => !c.craft.fw?.[x[0]]); return N.length ? N : L; };
+  const ok = L.filter(([k]) => /^[ក-៓]+$/.test(k) && !k.includes('ៗ') && !used.has(k)).filter(([k]) => { if (ear) { const n = earSteps(k).length; return n >= (o.band > 1 ? 3 : 2) && n <= [0, 4, 6, 8, 8][o.band] && !translit(k).includes('…'); } const s = steps(k), t = s.filter(x => x.t === 'c').length; return s.length >= min && s.length <= max && t && t <= (o.long ? 5 : 4) && s.every(x => x.t === 'c' || x.t === 'p' || VOW.includes(x.ch)); });
   return pick(ok.length ? fresh(ok) : [['បង', 'grand frère, grande sœur, « tu »'], ['ទឹក', 'eau'], ['ផ្ទះ', 'maison']]);
 }
 async function forge(c, o) {
@@ -359,33 +365,45 @@ function fakes(w) {
   const out = new Set(), A = [...w]; A.forEach((ch, i) => TWIN.forEach(t => { const j = [...t].indexOf(ch); if (j < 0 || (A[i - 1] === '្')) return; const B = [...A]; B[i] = [...t][1 - j]; out.add(B.join('')); }));
   if (out.size < 3) A.forEach((ch, i) => { if (VOW.includes(ch) && ch !== '់') VOW.slice(0, 9).forEach(v => { if (v !== ch) { const B = [...A]; B[i] = v; out.add(B.join('')); } }); }); if (out.size < 3) ['ា', 'ិ', 'ុ', 'េ'].forEach(v => out.add(A[0] + v + A.slice(1).join(''))); out.delete(w); return shuffle([...out]).slice(0, 3);
 }
-function temper(c, o, word) {
+// copies où un son a glissé
+function earFakes(c, w) {
+  const S = trSyl(translit(w)), T = translit(w), out = new Set(); for (let g = 0; g < 30 && out.size < 3; g++) { const i = Math.random() * S.length | 0, x = S[i], k = x.on && Math.random() < .5 ? 'on' : x.ri ? 'ri' : 'on', z = earNear(c, { t: k, ch: x[k] }, 1)[0]; if (z) out.add(S.map((y, j) => j === i ? (k === 'on' ? z + y.ri : y.on + z) : y.txt).join('')); } out.delete(T.replace(/[ ']/g, '')); return [...out].slice(0, 3);
+}
+function temper(c, o, word0) {
+  const ear = byEar(c), word = ear ? [trSyl(translit(word0[0])).map(x => x.txt).join(''), word0[1]] : word0, fk = ear ? earFakes(c, word0[0]) : fakes(word0[0]), say = () => speak(word0[0]);
   let err = 0, busy = false; return new Promise(done => {
-    frame(X('forge'), 'La trempe', `<p class="crask"><span>La vapeur a brouillé le métal.<br>Laquelle de ces lames porte le <b>bon</b> mot ?</span></p><div class="crtiles tmp">${shuffle([word[0], ...fakes(word[0])]).map(w => `<button class="crtile km" data-tw="${w}">${w}</button>`).join('')}</div><p class="crmsg"><span>Écoute, et regarde chaque signe.</span></p><div class="crtiles"><button class="btn ghost" data-re>Réécouter</button></div>`, () => done(null)); say(word[0]);
+    frame(X('forge'), 'La trempe', `<p class="crask"><span>La vapeur a brouillé le métal.<br>Laquelle de ces lames porte le <b>bon</b> mot ?</span></p><div class="crtiles tmp">${shuffle([word[0], ...fk]).map(w => `<button class="crtile ${ear ? 'ear' : 'km'}" data-tw="${w}">${w}</button>`).join('')}</div><p class="crmsg"><span>${ear ? 'Écoute bien, et lis chaque son.' : 'Écoute, et regarde chaque signe.'}</span></p><div class="crtiles"><button class="btn ghost" data-re>Réécouter</button></div>`, () => done(null)); say(word[0]);
     $('[data-re]').onclick = () => say(word[0]); window.__azkCraft = () => ({ id: 'forge', temper: word[0] });
-    $$('[data-tw]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.tw !== word[0]) { err += .7; b.disabled = true; sfx('ko'); shake('.tmp'); return msg('Un signe a glissé sur celle-ci.', 'ko'); } busy = true; b.classList.add('on'); sfx('water'); msg(`Psssh ! <span class="km">${word[0]}</span> : ${esc(word[1])}.`, 'ok'); await wait(1300); if ($('.tmp')) done(err); });
+    $$('[data-tw]').forEach(b => b.onclick = async () => { if (busy) return; if (b.dataset.tw !== word[0]) { err += .7; b.disabled = true; sfx('ko'); shake('.tmp'); return msg(ear ? 'Un son a glissé sur celle-ci.' : 'Un signe a glissé sur celle-ci.', 'ko'); } busy = true; b.classList.add('on'); sfx('water'); msg(`Psssh ! <span class="km">${word0[0]}</span> : ${esc(word[1])}.`, 'ok'); await wait(1300); if ($('.tmp')) done(err); });
   });
 }
 function forgeOne(c, o) {
-  const word = forgeWord(c, o), S = steps(word[0]); let k = 0, heat = 1, lost = 0, ink = [], strokes = [], busy = false, live = true; const dur = (o.band < 3 ? 22000 : 17000) * (c.craft?.ember ? 1.2 : 1);
+  const word = forgeWord(c, o), ear = byEar(c), S = ear ? earSteps(word[0]) : steps(word[0]); let k = 0, heat = 1, lost = 0, ink = [], strokes = [], busy = false, live = true; const dur = (o.band < 3 ? 22000 : 17000) * (c.craft?.ember ? 1.2 : 1);
   return new Promise(async done => {
-    frame(X('forge'), o.title || 'L\'enclume', `<p class="crask"><span data-ui>Écoute, puis écris le mot <b>de mémoire</b>.</span></p><div class="crtime"><i></i></div><div class="blade"><canvas width="600" height="600"></canvas><div class="punch"></div></div><div class="eng"></div><p class="crmsg"></p><div class="crtiles tri"><button class="btn ghost" data-hot>Au feu</button><button class="btn ghost" data-era>Effacer</button><button class="btn" data-hit>Frapper</button></div><div class="crtiles"><button class="crlink" data-see>Voir le modèle</button></div>`, () => { live = false; done(null); });
+    frame(X('forge'), o.title || 'L\'enclume', `<p class="crask"><span data-ui>${ear ? 'Écoute, puis frappe ses sons <b>dans l\'ordre</b>.' : 'Écoute, puis écris le mot <b>de mémoire</b>.'}</span></p><div class="crtime"><i></i></div><div class="blade"><canvas width="600" height="600"></canvas><div class="punch"></div></div><div class="eng"></div><p class="crmsg"></p><div class="crtiles tri"><button class="btn ghost" data-hot>Au feu</button><button class="btn ghost" data-era>Effacer</button><button class="btn" data-hit>Frapper</button></div><div class="crtiles"><button class="crlink" data-see>Voir le modèle</button></div>`, () => { live = false; done(null); });
     stop = () => { live = false; }; await loadFont(); if (!live) return; const cv = $('.blade canvas'), x = cv.getContext('2d');
     const eng = () => { const shown = S.slice(0, k).map(s => s.ch).join(''); $('.eng').innerHTML = `<b>${shown || '&nbsp;'}</b><span>${S.map((s, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('')}</span>`; };
     const paint = () => { const h = Math.max(0, heat); x.fillStyle = `rgb(${60 + 195 * h | 0},${40 + 90 * h * h | 0},${36 + 6 * h | 0})`; x.fillRect(0, 0, 600, 600); x.strokeStyle = h > .25 ? '#fff3b8' : '#c9b8a4'; x.lineWidth = 30; x.lineCap = x.lineJoin = 'round'; strokes.forEach(s => { x.beginPath(); s.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); if (s.length === 1) x.lineTo(s[0][0] + 1, s[0][1]); x.stroke(); }); $('.crtime i').style.transform = `scaleX(${h})`; };
     const clear = () => { ink = []; strokes = []; $('.blade .mod')?.remove(); };
     const next = async t => { busy = true; k++; eng(); sfx('ok'); msg(t, 'ok'); await wait(700); if (!live) return; clear(); heat = 1; busy = false; if (k === S.length) { live = false; say(word[0]); return done({ err: lost, word }); } step(); };
     const step = () => {
-      const s = S[k], tr = s.t === 'c'; $('.punch').hidden = tr; $('[data-hit]').hidden = !tr; $('[data-era]').hidden = !tr; $('[data-see]').hidden = !tr;
+      const s = S[k], tr = s.t === 'c'; $('.punch').hidden = tr; $('[data-hit]').hidden = !tr; $('[data-era]').hidden = !tr; $('[data-see]').hidden = !tr && !ear;
+      if (ear) {
+        $('.punch').innerHTML = shuffle([s.ch, ...earNear(c, s, 3)]).map(z => `<button class="ear" data-p="${esc(z)}">${esc(z)}</button>`).join(''); msg(s.t === 'on' ? (k ? 'La syllabe suivante : par quoi commence-t-elle ?' : 'Par quel son commence le mot ?') : 'Et ensuite ? Choisis la suite de la syllabe.');
+        return wireP(s);
+      }
       if (tr) return msg(k ? 'La suite se trace : une consonne.' : 'Trace la première consonne, puis frappe.');
       const pool = s.t === 'v' ? VOW : CONS.map(z => '្' + z), opts = shuffle([s.ch, ...shuffle(pool.filter(z => z !== s.ch)).slice(0, 3)]), base = S.slice(0, k).map(z => z.ch).join('').match(/[ក-អ](?:្[ក-អ])*[^ក-អ]*$/)?.[0] || 'ក';
       $('.punch').innerHTML = opts.map(z => `<button class="km" data-p="${z}">${base}${z}</button>`).join(''); msg(s.t === 'v' ? 'Un poinçon à choisir : quelle voyelle, quel signe ?' : 'Un poinçon à choisir : quel pied de consonne ?');
+      wireP(s);
+    };
+    const wireP = s => {
       $$('.punch [data-p]').forEach(b => b.onclick = () => { if (busy) return; sfx('hit'); if (b.dataset.p === s.ch) next('Bien frappé !'); else { lost += .7; b.disabled = true; shake('.blade'); msg('Ce n\'est pas ce poinçon. Réécoute le mot dans ta tête.', 'ko'); } });
     };
     let t0 = performance.now(); const tick = t => { if (!live || !cv.isConnected) return; if (!busy) heat -= (t - t0) / dur; t0 = t; paint(); if (heat <= 0 && !busy) { busy = true; msg('Le métal est froid : remets-le au feu.', 'ko'); } requestAnimationFrame(tick); };
     cv.onpointerdown = e => { if (busy) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), at = v => [(v.clientX - r.left) * 600 / r.width, (v.clientY - r.top) * 600 / r.height], s = [at(e)]; strokes.push(s); ink.push(s[0]); $('.blade .mod')?.remove(); cv.onpointermove = v => { const p = at(v), q = s[s.length - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 7); if (!n) return; for (let i = 1; i <= n; i++) ink.push([q[0] + (p[0] - q[0]) * i / n, q[1] + (p[1] - q[1]) * i / n]); s.push(p); }; cv.onpointerup = cv.onpointercancel = () => cv.onpointermove = null; };
     $('[data-hot]').onclick = () => { lost += .7; heat = 1; busy = false; clear(); sfx('fire'); say(word[0]); msg('Le fer rougit. Tu réentends le mot, mais la qualité baisse.'); };
-    $('[data-era]').onclick = clear; $('[data-see]').onclick = () => { if (busy) return; lost++; clear(); $('.blade').insertAdjacentHTML('beforeend', `<span class="mod">${S[k].ch}</span>`); msg('Regarde bien : le modèle s\'efface dès que tu traces.'); };
+    $('[data-era]').onclick = clear; $('[data-see]').onclick = () => { if (busy) return; lost++; clear(); if (ear) { $$('.punch [data-p]').forEach(b => b.classList.toggle('hint', b.dataset.p === S[k].ch)); return msg('Voilà le bon poinçon. La qualité baisse un peu.'); } $('.blade').insertAdjacentHTML('beforeend', `<span class="mod">${S[k].ch}</span>`); msg('Regarde bien : le modèle s\'efface dès que tu traces.'); };
     $('[data-hit]').onclick = () => {
       if (busy) return; if (ink.length < 12) return msg('Trace d\'abord la consonne sur le métal.'); const V = judgeLetter('memory', S[k].ch, ink.map(p => [p[0] * .12, p[1] * .12])); shake('.blade'); sfx('hit');
       if (V.m < 1) { lost += .5; clear(); return msg((V.note || 'Le coup glisse : la lettre n\'est pas assez nette.') + ' Recommence.', 'ko'); } next(V.m === 3 ? 'Coup parfait !' : 'Bien frappé !');

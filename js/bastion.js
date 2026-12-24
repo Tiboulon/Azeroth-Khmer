@@ -1,6 +1,6 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, translit, hasAudio, voiceEnd } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
 import { D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission } from './game.js';
 import { icon } from './icons.js';
 import { portrait } from './portraits.js';
@@ -22,8 +22,9 @@ const starsOf = err => err <= 1 ? 3 : err <= 3 ? 2 : 1;
 const CL = /[\u1780-\u17B3](?:[\u17C9\u17CA]?\u17D2[\u1780-\u17B3])*[\u17B4-\u17D1\u17DD]*(?:\u17D2[\u1780-\u17B3][\u17B4-\u17D1\u17DD]*)*/g;
 export const clusters = w => { const L = w.replace(/\u200b/g, '').match(CL) || []; return L.join('') === w.replace(/\u200b/g, '') ? L : null; };
 const GW = 6, GH = 7, NW = 6;
-export function wordGrid(cands, n = NW) {
-  const ok = cands.map(w => ({ ...w, cl: clusters(w.km) })).filter(w => w.cl && w.cl.length >= 2 && w.cl.length <= 5), noise = [...new Set(ok.flatMap(w => w.cl))];
+// lat : héros qui ne lit pas le khmer, la grille porte les syllabes de la prononciation
+export function wordGrid(cands, n = NW, lat = false) {
+  const ok = cands.map(w => ({ ...w, cl: lat ? trSyl(translit(w.km)).map(x => x.txt) : clusters(w.km) })).filter(w => w.cl && w.cl.length >= 2 && w.cl.length <= 5), noise = [...new Set(ok.flatMap(w => w.cl))];
   if (ok.length < n) return null;
   for (let t = 0; t < 200; t++) {
     const G = Array(GW * GH).fill(''), out = [], L = ok.slice(0, n + (t / 8 | 0));
@@ -45,9 +46,9 @@ export function wordGrid(cands, n = NW) {
   return null;
 }
 export function wordHunt(c, words, done) {
-  const g = wordGrid(words); if (!g) return false;
+  const lat = !!c.opts?.translit && !!c.scriptSkip && !hard(c), g = wordGrid(words, NW, lat); if (!g) return false;
   const W = g.words.map((w, i) => ({ ...w, ear: i % 3 === 2 && hasAudio(w.km), help: 0, got: 0 })), m = { b: '#e8c36a' }; let err = 0, a = null, busy = false, left = W.length;
-  frame(m, 'Mots du jour', `<p class="crask"><span data-ui>Retrouve les six mots cachés. Touche la <b>première</b> puis la <b>dernière</b> case, ou glisse.</span></p><div class="mmg" style="--n:${GW}">${g.G.map((x, i) => `<button class="km" data-c="${i}">${x}</button>`).join('')}</div><p class="crmsg"></p><div class="mml"></div>`, () => { shut(); UI.building('library'); });
+  frame(m, 'Mots du jour', `<p class="crask"><span data-ui>Retrouve les six mots cachés. Touche la <b>première</b> puis la <b>dernière</b> case, ou glisse.</span></p><div class="mmg" style="--n:${GW}">${g.G.map((x, i) => `<button class="${lat ? 'lat' : 'km'}" data-c="${i}">${x}</button>`).join('')}</div><p class="crmsg"></p><div class="mml"></div>`, () => { shut(); UI.building('library'); });
   const cell = i => $(`[data-c="${i}"]`), line = (p, q) => { const x = p % GW, y = p / GW | 0, X = q % GW, Y = q / GW | 0; if (x !== X && y !== Y) return null; const n = Math.max(Math.abs(X - x), Math.abs(Y - y)), out = []; for (let i = 0; i <= n; i++) out.push((y + Math.sign(Y - y) * i) * GW + x + Math.sign(X - x) * i); return out; };
   const draw = () => {
     $('.mml').innerHTML = W.map((w, i) => `<button class="${w.got ? 'ok' : ''}" data-w="${i}">${w.got ? `<b class="km">${w.km}</b><span>${esc(w.fr)}</span>` : `<span class="grow">${w.ear ? '<i>À écouter</i>' : esc(w.fr)}</span>${bare(w.ear || !w.help ? 'speaker' : 'e_target', w.help ? '#ffb27a' : 'var(--gold)', 20)}`}</button>`).join('');

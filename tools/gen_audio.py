@@ -170,6 +170,10 @@ def collect():
                 add("".join(o["words"]))
             if o.get("t") == "g" and "___" in o.get("q", ""):
                 add(o["q"].replace("___", o.get("a", "")))
+            # message d'examen : chaque phrase du modèle se touche et s'écoute dans la version sans clavier (msgBuild dans js/main.js)
+            if o.get("t") == "msg" and o.get("model"):
+                for x in re.findall(r"[^។!?]+[។!?]?", o["model"]):
+                    add(x.strip())
             if o.get("t") == "dlg":
                 # réponse du héros : lue par sa voix (homme ou femme), et « oui » se dit បាទ ou ចាស selon lui (heroize dans js/game.js)
                 add(o.get("a", ""), "m")

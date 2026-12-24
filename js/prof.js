@@ -376,7 +376,8 @@ function makeTrio(list, fish, skip) {
   return { target, trio };
 }
 function pondRound(c, fish, target, trio, evening, again) {
-  const pond = $('[data-pond]'), N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 6 ? 40 : N >= 5 ? 44 : 50); window.__azkFishIdx = trio.indexOf(target);   // test
+  const pond = $('[data-pond]'); if (!pond) return;   // écran quitté entre-temps
+  const N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 6 ? 40 : N >= 5 ? 44 : 50); window.__azkFishIdx = trio.indexOf(target);   // test
   const second = again === false;
   pond.innerHTML = `<div class="ripple"></div><div class="natline"><b>Nat Pagle</b> : ${second ? '<b style="color:#ffb03a">Il se débat !</b> Encore un : celui' : 'Ramène-moi celui'} qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !${fish.rar >= 3 && !second ? ' <span class="small" style="color:#ffb03a">(gros poisson : deux mots à trouver)</span>' : ''}</div>
     ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${N > 1 ? 6 + i * (78 / (N - 1)) : 40}%;--y:${40 + (i % 2) * 24}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;

@@ -4,18 +4,18 @@
 // (kmHTML dans js/ex.js) ne changent pas : le filet ne complète que les manques.
 import { translit } from './core.js';
 
-const RUN = /[ក-៓៝០-៩\u200b][ក-៓៝០-៩\u200b ]*/g, HAS = /[ក-៓០-៩]/;
+const RUN = /[ក-៓៝០-៩\u200b][ក-៓៝០-៩\u200b ]*(?:[!?។៖,]+ ?[ក-៓៝០-៩\u200b][ក-៓៝០-៩\u200b ]*)*[!?។]?/g, HAS = /[ក-៓០-៩]/;
 // jamais dans l'alphabet, l'écriture, un exercice qui demande de lire (data-notr) ou une prononciation déjà donnée
-const SKIP = '.tr, .trq, script, style, svg, .syl, .abc, .ab, .gl, .big-letter, .wover, [data-wpad], [data-notr], .crun';
+const SKIP = '.tr, .trq, script, style, svg, .syl, .abc:not(.grim):not(.sheet), .ab, .gl, .big-letter, .wover, [data-wpad], [data-notr], .crun';
 const norm = s => s.toLowerCase().replace(/[()«»\s·.,:!?…]+/g, ' ').trim();
 let on = false;
 
 // La prononciation est-elle déjà là ? On regarde les textes .tr autour, en remontant de quelques blocs.
-function given(p, head) {
+function given(p, head, all) {
   for (let i = 0, a = p; i < 4 && a && a !== document.body && a.id !== 'app' && a.id !== 'ex'; i++, a = a.parentElement) {
     const L = a.querySelectorAll('.tr, .trq, .ltr'); if (L.length > 40) return false;
-    for (const x of L) if (norm(x.textContent).includes(head)) return true;
-    if (a.dataset?.trs && norm(a.dataset.trs).includes(head)) return true;
+    for (const x of L) if (` ${norm(x.textContent)} `.includes(` ${i > 2 ? all : head} `)) return true;   // mots entiers ; loin du mot, on exige toute la prononciation
+    if (a.tagName === 'BUTTON') return false;   // un bouton porte sa propre prononciation
   }
   return false;
 }
@@ -32,7 +32,7 @@ function fill(root) {
       const t = translit(raw); if (!t || t.includes('…')) continue;
       const head = norm(t).split(' ').slice(0, 2).join(' ');
       if (/^\d/.test(head) && !/[ក-៓]/.test(raw) && norm(p.textContent.replace(/[ក-៿]+/g, ' ')).includes(head)) continue;
-      if (given(p, head)) continue;
+      if (given(p, head, norm(t))) continue;
       out = out || document.createDocumentFragment();
       const end = m.index + raw.length; out.append(s.slice(at, end));
       const e = document.createElement('span'); e.className = 'tr tri net'; e.textContent = ` (${t})`; out.append(e); at = end;

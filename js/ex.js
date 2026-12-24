@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, LETTER, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
@@ -25,7 +25,7 @@ export function kmHTML(s, ctx, it, isOpt) {
       return `<span class="km">${esc(p)}</span>${t ? ` <span class="tr tri">(${esc(t)})</span>` : ''}`;
     }).join('');
   }
-  if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? (ctx?.translit ? translit(s) : '');
+  if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? (ctx?.translit ? translit(s) || (it?.key?.startsWith?.('exam.') ? LETTER[s] || '' : '') : '');
   return `<span class="km">${esc(s)}</span>${tr ? `<span class="tr">${esc(tr)}</span>` : ''}`;
 }
 const spk = icon('speaker', { frame: false, size: 26 });
@@ -368,6 +368,7 @@ const renderers = {
 
   // Fiche à remplir (examen) : chaque case compte, le score est la part de cases justes
   f(el, it, ctx, api, head) {
+    if (ctx.translit) return formBank(el, it, ctx, head);
     el.innerHTML = `<div class="ex">${head}<div class="doc doc-form"><div class="doclabel">${esc(it.title || 'Fiche')}</div><p class="small">${esc(it.persona || '')}</p>${it.fields.map((f, k) => `<label class="ffield"><span class="flabel">${kmHTML(f.label, ctx)}<small>${esc(f.fr || '')}</small></span><input class="inp" data-f="${k}" lang="km" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="fans hidden" data-fa="${k}"></span></label>`).join('')}</div><button class="btn block" data-check disabled>Vérifier</button></div>`;
     const ins = $$('[data-f]', el), chk = $('[data-check]', el);
     ins.forEach((inp, k) => {
@@ -401,6 +402,22 @@ const renderers = {
     chk.onclick = () => { $$('button', el).forEach(b => b.disabled = true); ctx.done(normKm(syl.textContent) === normKm(it.target), { answer: it.target }); };
   }
 };
+// Fiche à remplir sans clavier (translittération active) : une réponse par case, à choisir dans la réserve
+function formBank(el, it, ctx, head) {
+  const n = it.fields.length, A = it.fields.map(f => f.a[0]), more = shuffle(['បារាំង', 'គ្រូបង្រៀន', 'សៀមរាប', 'សាមសិប', 'បី']).filter(x => !A.includes(x)).slice(0, 2), W = shuffle([...A, ...more]), put = Array(n).fill(null); let sel = null;
+  el.innerHTML = `<div class="ex">${head}<div class="doc doc-form"><div class="doclabel">${esc(it.title || 'Fiche')}</div><p class="small">${esc((it.persona || '').replace(/ ?Remplis la fiche en khmer\.?/, ''))}</p>${it.fields.map((f, k) => `<div class="ffield"><span class="flabel">${kmHTML(f.label, ctx)}<small>${esc(f.fr || '')}</small></span><button class="fslot" data-f="${k}"></button><span class="fans hidden" data-fa="${k}"></span></div>`).join('')}</div>
+    <p class="small muted center">Touche une réponse, puis sa case.</p><div class="tiles" data-bank style="border-style:solid">${W.map((w, i) => `<button class="tile" data-w="${i}">${kmHTML(w, ctx)}</button>`).join('')}</div><button class="btn block" data-check disabled>Valider la fiche</button></div>`;
+  const chk = $('[data-check]', el), S = $$('[data-f]', el), T = $$('[data-w]', el);
+  const draw = () => { S.forEach((b, k) => { b.innerHTML = put[k] == null ? '<i>…</i>' : kmHTML(W[put[k]], ctx); b.classList.toggle('on', put[k] != null); b.classList.toggle('hot', sel != null && put[k] == null); }); T.forEach((b, i) => { b.classList.toggle('used', put.includes(i)); b.classList.toggle('sel', sel === i); }); chk.disabled = put.some(x => x == null); };
+  T.forEach((b, i) => b.onclick = () => { if (put.includes(i)) return; sel = sel === i ? null : i; if (sel != null) sayWord(W[i]); draw(); });
+  S.forEach((b, k) => b.onclick = () => { if (sel != null) { put[k] = sel; sel = null; } else if (put[k] != null) put[k] = null; draw(); });
+  chk.onclick = () => {
+    chk.disabled = true; let good = 0; [...S, ...T].forEach(b => { b.disabled = true; });
+    S.forEach((b, k) => { const f = it.fields[k], ok = f.a.some(a => ansKm(a) === ansKm(W[put[k]])); b.classList.add(ok ? 'ok' : 'ko'); if (ok) good++; else { const a = $(`[data-fa="${k}"]`, el); a.innerHTML = '→ ' + kmHTML(f.a[0], ctx); a.classList.remove('hidden'); } });
+    const score = good / n; ctx.done(score === 1, { score, answer: good < n ? answerText(it) : '', note: `${good} case${good > 1 ? 's' : ''} juste${good > 1 ? 's' : ''} sur ${n}` });
+  };
+  draw();
+}
 // Écriture au doigt : jamais notée dans la séance (ni erreur, ni étoile perdue), la médaille va à l'Atelier du scribe
 renderers.wr = (el, it, ctx, api, head) => {
   el.innerHTML = `<div class="ex">${head}<div data-wpad></div></div>`;

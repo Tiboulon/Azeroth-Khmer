@@ -62,6 +62,7 @@ export const ansKm = s => normKm(expandRepeat(s));
 // (à égalité, le mot le plus long d'abord). Un mot ne se coupe jamais au milieu d'une syllabe écrite : « គេចុះ » se lit គេ + ចុះ, pas គេច + ុះ.
 // Un segment inconnu donne « … » : tools/check_data.py refuse la mise en ligne s'il en reste un.
 const BASE = /[ក-ឳ]/, TRC = new Map();
+export const LETTER = { 'ក': 'kâ', 'ខ': 'khâ', 'គ': 'kô', 'ឃ': 'khô', 'ង': 'ngô', 'ច': 'châ' };   // repères d'une liste (ក. ខ. គ. ឃ.) : on dit le nom de la lettre
 export function translit(s) {
   if (!s || !isKm(s)) return '';
   if (TRC.has(s)) return TRC.get(s);
@@ -72,7 +73,7 @@ export function translit(s) {
     if (/\s/.test(ch)) continue;
     if (/[០-៩]/.test(ch)) out.push([...x].map(d => d.charCodeAt(0) - 0x17E0).join(''));   // ៨០០០ → 8000
     else if (ch === '។') out.push('.'); else if (ch === '៖') out.push(':');
-    else if (/[ក-៓]/.test(ch)) out.push(...cutKm(x)); else out.push(x);
+    else if (LETTER[x] && /[.)]/.test(t[m.index + 1] || '')) out.push(LETTER[x]); else if (/[ក-៓]/.test(ch)) out.push(...cutKm(x)); else out.push(x);
   }
   const r = out.length === 1 && out[0] === '…' ? '' : out.join(' ').replace(/ ([?!.,:])/g, '$1'); if (TRC.size > 4000) TRC.clear(); TRC.set(s, r); return r;
 }
@@ -85,6 +86,26 @@ function cutKm(x) {
     B[i] = b;
   }
   const o = []; for (let i = 0; i < n; i = B[i].j) if (B[i].w !== '…' || o[o.length - 1] !== '…') o.push(B[i].w); return o;
+}
+
+// Syllabes d'une prononciation : « bântech » → bân · tech. Chacune : attaque (on) et rime (ri). Pour les jeux des héros qui n'écrivent pas le khmer.
+const TOK = /chh|ng|nh|kh|ch|th|ph|'|[bcdfghjklmnpqrstvwxyz]|[aeiouâôéèŏŭĕ]+/g, TV = /[aeiouâôéèŏŭĕ]/;
+export function trSyl(t) {
+  const out = [];
+  String(t).toLowerCase().replace(/[.,:!?…]/g, '').split(/\s+/).filter(Boolean).forEach(w => {
+    const K = w.match(TOK) || [], S = []; let on = '', cur = null;
+    for (let i = 0; i < K.length; i++) {
+      const k = K[i], v = TV.test(k), nv = K[i + 1] && TV.test(K[i + 1]);
+      if (v) { cur = { on, ri: k }; S.push(cur); on = ''; continue; }
+      if (!cur) { on += k; continue; }
+      // après une voyelle : « y » reste avec elle, une consonne seule ouvre la syllabe suivante, d'un groupe la première ferme la syllabe
+      let j = i; while (K[j] && !TV.test(K[j])) j++; const g = K.slice(i, j), last = j >= K.length;
+      if (last) { cur.ri += g.join(''); break; }
+      if (g.length > 1 || k === 'y' && !nv) { cur.ri += g[0]; on = g.slice(1).join(''); } else on = g[0]; i = j - 1;
+    }
+    if (on && !cur) S.push({ on, ri: '' }); S.forEach(x => out.push({ ...x, txt: x.on + x.ri }));
+  });
+  return out;
 }
 
 /* ---------- Audio ---------- */

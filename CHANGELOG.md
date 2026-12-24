@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.104.0 — Jouer sans lire le khmer
+*24 décembre 2026*
+
+- Un héros créé avec « Je ne lis pas » peut maintenant tout faire, de la création aux raids : aucun mot khmer sans sa prononciation, rien à taper, rien à tracer.
+- DELK et préparations : la fiche se remplit en choisissant les réponses, le message se compose en choisissant ses phrases et leur ordre, chacune avec sa voix.
+- Forge à l'oreille : tu entends le mot, puis tu frappes ses sons dans l'ordre. La trempe demande de reconnaître la bonne prononciation.
+- Mage Arcanes : le glyphe se joue aussi à l'oreille, avec trois mots à reconnaître. Les mots mêlés passent en syllabes latines.
+- Baron d'Argelaine : pour ces héros, il ne coupe plus la prononciation, il la voile. Touche-la pour la lire.
+- Missions, campagnes et talents « à écrire » comptent aussi les exercices devenus des choix. Le don des Nains y marche une fois sur deux.
+- Le Grimoire, les titres, les catégories et les boutons du jeu donnent la prononciation avec la phrase entière, ponctuation comprise.
+- Une nouveauté annoncée ne peut plus recouvrir une leçon déjà lancée.
+
 ## 0.103.0 — La Mine aux erreurs
 *24 décembre 2026*
 

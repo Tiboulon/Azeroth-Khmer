@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
+import { earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -347,8 +347,7 @@ const wireTabs = () => $$('[data-tab]').forEach(b => b.onclick = () => { tab = b
 // Icône de sort de classe : pastille aux couleurs de la classe, qui brille quand le sort est prêt
 const spellIco = (k, size = 20) => `<span class="spico" style="--sc:${k.color}">${icon(k.ability.icon || 'sp_' + k.ability.id, { frame: false, size, color: '#fff8e8' })}</span>`;
 // Translittération douce : floutée tant qu'on ne la touche pas (le toucher ne déclenche pas la réponse en dessous)
-// Héros « prononciation seule » (créé avec « Je ne lis pas ») : jamais de texte à taper, à tracer ou à lire sans aide
-const trOnly = c => !!(c?.opts.translit && c.scriptSkip);
+const trOnly = earOnly;
 const trSoftOn = c => { const on = !!c?.opts.translit && a2Mode(c) !== 'hard'; setTrNet(on); document.body.classList.toggle('trsoft', on && !!c.opts.trSoft); };
 document.addEventListener('click', e => {
   const t = e.target.closest?.('.tr'); if (!t || !document.body.classList.contains('trsoft') || t.classList.contains('peek') || t.classList.contains('trfr') || t.closest('.gl, .abc, .ab')) return;
@@ -1118,7 +1117,7 @@ function featureHTML(c, b) {
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
-    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${trOnly(c) ? '' : actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
       ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
   }
   if (f === 'trophies') {
@@ -1319,7 +1318,7 @@ function wireBgPane(c) {
   go(bgSel); let t = 0, ready = false; requestAnimationFrame(() => { go(bgSel); setTimeout(() => { ready = true; }, 120); });   // l'affiche du jour, une fois la page posée
   box.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { if (!ready) return; const m = box.scrollLeft + box.clientWidth / 2, p = cards.reduce((a, x) => Math.abs(x.offsetLeft + x.offsetWidth / 2 - m) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - m) ? x : a); bgSel = p.dataset.poster; $$('[data-dot]').forEach(d => d.classList.toggle('on', d.dataset.dot === bgSel)); }); }, { passive: true });
   $$('[data-dot]').forEach(d => d.onclick = () => go(d.dataset.dot, true));
-  $('[data-tokinfo]').onclick = () => modal(`<h2>${icon('token', { frame: false, size: 24, color: '#ffd24a' })} Jetons de bataille</h2><p>Une bataille coûte un jeton. Tu en gardes ${D.pvp.tokenCap} au plus ; au-delà, ils deviennent des pièces.</p><p class="small"><b>Pour en gagner :</b></p><ul class="how small"><li>un élite ou un donjon vaincu pour la première fois, puis le premier rejoué du jour</li><li>trois étages remontés de la Mine aux erreurs (une fois par jour)</li><li>les mots du jour à 3 étoiles</li><li>l'or au glyphe du jour</li></ul><p class="small muted">Les batailles ne donnent pas d'XP : de l'honneur, des matériaux et des pièces.</p>`, [{ t: 'Compris' }]);
+  $('[data-tokinfo]').onclick = () => modal(`<h2>${icon('token', { frame: false, size: 24, color: '#ffd24a' })} Jetons de bataille</h2><p>Une bataille coûte un jeton. Tu en gardes ${D.pvp.tokenCap} au plus ; au-delà, ils deviennent des pièces.</p><p class="small"><b>Pour en gagner :</b></p><ul class="how small"><li>un élite ou un donjon vaincu pour la première fois, puis le premier rejoué du jour</li><li>trois étages remontés de la Mine aux erreurs (une fois par jour)</li><li>les mots du jour à 3 étoiles</li>${trOnly(c) ? '' : '<li>l\'or au glyphe du jour</li>'}</ul><p class="small muted">Les batailles ne donnent pas d'XP : de l'honneur, des matériaux et des pièces.</p>`, [{ t: 'Compris' }]);
   $('[data-ranks]').onclick = () => { const r = rankOf(c); modal(`<h2>Les 14 rangs</h2><p class="small muted">${c.pvp.honor} points d'honneur</p><div class="list small ranks">${D.pvp.ranks.map((R, i) => `<div class="item ${i + 1 === r ? 'cur' : i < r ? '' : 'muted'}"><span>${i < r ? '✓' : i + 1 + '.'} ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div>`, [{ t: 'Fermer' }]); $('.ranks .cur')?.scrollIntoView({ block: 'center' }); };
   $('[data-shop]').onclick = () => { shopSet = null; bgShop(); };
   $$('[data-chest]', box).forEach(b => b.onclick = async () => { await chestOpen(c, D.pvp.bgs.find(x => x.id === b.dataset.chest)); keepScroll(() => hub()); });
@@ -2941,15 +2940,15 @@ function runSession(cfg) {
     if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false;
     const dt = (Date.now() - R.qt) / 1000, firstTry = !R.requeued.has(it.key) && !info.skipped, wasMissed = R.missed.has(it.key);
-    const isVoc = VOCAB.includes(it.t), isWrite = ['t', 'd', 'o', 'w'].includes(it.t), isListen = ['l', 'dlg', 'cv'].includes(it.t) || (it.t === 'd');
+    const ty = it.was || it.t, isVoc = VOCAB.includes(it.t), isWrite = ['t', 'd', 'o', 'w'].includes(ty), isListen = ['l', 'dlg', 'cv'].includes(it.t) || (it.t === 'd');
     if (firstTry) { const m = memTouch(c, it, ok); if (m) R[m > 0 ? 'memUp' : 'memDown'] = (R[m > 0 ? 'memUp' : 'memDown'] || 0) + 1; }
-    if (!info.skipped) { const X = RACE_XP[race]; if (ok && X && (X.fixed ? wasMissed || (cfg.mode === 'review' && !it.mem) : firstTry && X.types.includes(it.t))) R.rx++; }
+    if (!info.skipped) { const X = RACE_XP[race]; if (ok && X && (X.fixed ? wasMissed || (cfg.mode === 'review' && !it.mem) : firstTry && X.types.includes(ty))) R.rx++; }
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
       if (combat && TL.crusader && R.combo % 5 === 0) { R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .12)); R.forceCrit = true; setTimeout(() => floatText('✨ Croisé : +12 % de PV, prochain coup critique'), 350); }
-      if (!info.skipped) { mission(c, 'ok', { t: it.t }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
+      if (!info.skipped) { mission(c, 'ok', { t: ty }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
       if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0) + R.hpMax * (TL.okHeal || 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV`, 'heal'), 420); } }
@@ -2980,7 +2979,7 @@ function runSession(cfg) {
       if (combat) {
         if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
         const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) * (isVoc ? 1 + (TL.critVocab || 0) : 1) + (R.totem?.force || 0)
-          + (race === 'dwarf' && isWrite || race === 'troll' && isVoc && R.hp < R.hpMax ? 1 : 0)
+          + (race === 'dwarf' && isWrite ? (it.was ? .5 : 1) : race === 'troll' && isVoc && R.hp < R.hpMax ? 1 : 0)
           + (forms && R.form === 'cat' && formOf(it) === 'cat' ? (CAT_CRIT + (TL.catCrit || 0)) * (1 + MA.v) : 0);
         crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
         if (R.tOpen > 0) R.tOpen--;
@@ -3051,7 +3050,7 @@ function runSession(cfg) {
             if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; setTimeout(() => floatText('🧪 Empoisonné'), 300); }
           }
           if (TL.comboRage && R.combo % 3 === 0) R.rage = Math.min(100, R.rage + TL.comboRage);
-          if (TL.pyro && it.t === 'd' && firstTry) R.forceCrit = true;
+          if (TL.pyro && ty === 'd' && firstTry) R.forceCrit = true;
           if (TL.stormStrike && isListen && firstTry) R.storm = true;
         }
         if (R.tHeal && R.hp < R.hpMax / 2) { R.tHeal = false; const g = Math.round(R.hpMax * .25); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ ${talentName('heal25')} +${g} PV`, 'heal'), 300); }
@@ -3253,18 +3252,36 @@ function runSession(cfg) {
     app.innerHTML = hud() + '<div id="ex"></div>';
     const tier = await glyphPick(ids); if (!tier) return;
     const g = GLYPHS[tier], [target, label] = g.items[Math.floor(Math.random() * g.items.length)];
-    const res = await writeOverlay({ mode: 'glyph', tier, target, label, retry: false, skipLabel: 'Renoncer (Projectile mineur)',
+    const res = trOnly(c) ? await earOverlay(tier, g) : await writeOverlay({ mode: 'glyph', tier, target, label, retry: false, skipLabel: 'Renoncer (Projectile mineur)',
       title: `${icon(g.icon, { frame: false, size: 24, color: g.color })} Glyphe de ${g.name}`,
       resultNote: m => m >= 2 ? `✨ <b>${g.spell}</b> forgée : ${m === 3 ? g.gold : g.silver}.` : 'Le glyphe se dissipe : <b>Projectile mineur</b> (le boss perd 1 cran).' });
     if (!res.skipped && res.m >= 2) { R.glyph = { tier, m: res.m }; sfx('lvl'); if (res.m === 3 && TL.glyphRune && dungeonRun) { DF.rune = tier; saveLocal(); } }
+  }
+  // Le même glyphe pour qui n'écrit pas le khmer : trois mots à l'oreille, sans faute pour l'or, une faute pour l'argent
+  function earOverlay(tier, g) {
+    const n = { fire: [1, 1], frost: [2, 2], arcane: [3, 5] }[tier], sy = k => trSyl(translit(k)).length, all = [...new Set(wordUnits(c).flatMap(u => u.lexicon.map(l => l[0])))].filter(k => /^[ក-៓]+$/.test(k) && hasAudio(k)), L = all.filter(k => sy(k) >= n[0] && sy(k) <= n[1]), W = shuffle(L.length > 7 ? L : all).slice(0, 3);
+    return new Promise(res => {
+      const bg = document.createElement('div'); bg.className = 'glyphpick'; let k = 0, err = 0, wrong = false;
+      const draw = () => {
+        const w = W[k], t = translit(w), O = shuffle([t, ...shuffle((L.length > 7 ? L : all).map(translit).filter((x, i, a) => x !== t && a.indexOf(x) === i)).sort((a, b) => lev(a, t) - lev(b, t)).slice(0, 3)]); window.__azkEar = O.indexOf(t);
+        bg.innerHTML = `<div class="gp-sheet"><div class="gp-head"><span class="gp-rune">${icon(g.icon, { frame: false, size: 38, color: g.color })}</span><h2>Glyphe de ${g.name}</h2><p>Mot ${k + 1} sur 3. Quel mot entends-tu ?</p></div><div class="center"><button class="say big" data-re aria-label="Réécouter">${icon('speaker', { frame: false, size: 34 })}</button></div><div class="gp-ear">${O.map((o, i) => `<button class="btn ghost" data-o="${i}">${esc(o)}</button>`).join('')}</div><div class="gp-foot"><p>${err ? `${err} erreur${err > 1 ? 's' : ''}` : 'Aucune erreur'}</p><button class="btn ghost small" data-skip>Renoncer (Projectile mineur)</button></div></div>`;
+        $('[data-re]', bg).onclick = () => speak(w); $('[data-skip]', bg).onclick = () => { bg.remove(); res({ skipped: true }); }; setTimeout(() => speak(w), 250);
+        $$('[data-o]', bg).forEach(b => b.onclick = async () => {
+          if (O[+b.dataset.o] !== t) { if (!wrong) err++; wrong = true; b.disabled = true; sfx('ko'); return; }
+          b.classList.add('ok'); sfx('spell'); wrong = false; $$('[data-o]', bg).forEach(x => { x.disabled = true; }); await new Promise(r => setTimeout(r, 450));
+          if (++k < W.length) return draw(); bg.remove(); const m = Math.max(1, 3 - err); setTimeout(() => floatText(m >= 2 ? `✨ ${g.spell} (${m === 3 ? 'or' : 'argent'})` : 'Projectile mineur'), 400); res({ m });
+        });
+      };
+      document.body.append(bg); draw();
+    });
   }
   // Fenêtre des glyphes : trois cartes à toucher (une par école), chacune avec son médaillon et ce qu'elle rapporte
   function glyphPick(ids) {
     return new Promise(res => {
       const bg = document.createElement('div'); bg.className = 'glyphpick';
       const up = s => s[0].toUpperCase() + s.slice(1);
-      bg.innerHTML = `<div class="gp-sheet"><div class="gp-head"><span class="gp-rune">${icon('sp_glyph', { frame: false, size: 38, color: '#e3d2ff' })}</span><h2>Glyphe arcanique</h2><p>Choisis une école, mémorise le modèle 4 secondes, puis trace-le de mémoire.</p></div>
-        <div class="gp-cards">${ids.map(id => { const g = GLYPHS[id]; return `<button class="gp-card" data-glyph="${id}" style="--gc:${g.color}"><span class="gp-ico">${icon(g.icon, { frame: false, size: 34, color: g.color })}</span><span><span class="gp-name"><b>${g.name}</b><span>${g.what}</span></span><div class="gp-spell">${g.spell}</div><div class="gp-fx"><div class="ag"><i>Argent</i> ${up(g.silver)}</div><div class="or"><i>Or</i> ${up(g.gold)}</div></div></span></button>`; }).join('')}</div>
+      bg.innerHTML = `<div class="gp-sheet"><div class="gp-head"><span class="gp-rune">${icon('sp_glyph', { frame: false, size: 38, color: '#e3d2ff' })}</span><h2>Glyphe arcanique</h2><p>${trOnly(c) ? 'Choisis une école, écoute trois mots, et retrouve chacun à sa prononciation.' : 'Choisis une école, mémorise le modèle 4 secondes, puis trace-le de mémoire.'}</p></div>
+        <div class="gp-cards">${ids.map(id => { const g = GLYPHS[id]; return `<button class="gp-card" data-glyph="${id}" style="--gc:${g.color}"><span class="gp-ico">${icon(g.icon, { frame: false, size: 34, color: g.color })}</span><span><span class="gp-name"><b>${g.name}</b><span>${trOnly(c) ? { fire: 'des mots courts', frost: 'des mots de deux syllabes', arcane: 'des mots plus longs' }[id] : g.what}</span></span><div class="gp-spell">${g.spell}</div><div class="gp-fx"><div class="ag"><i>Argent</i> ${up(g.silver)}</div><div class="or"><i>Or</i> ${up(g.gold)}</div></div></span></button>`; }).join('')}</div>
         <div class="gp-foot"><p>Bronze, ou si tu passes : Projectile mineur (1 cran).</p><button class="btn ghost small" data-glyph="">Passer</button></div></div>`;
       bg.addEventListener('click', e => { const b = e.target.closest('[data-glyph]'); if (!b) return; if (b.dataset.glyph) sfx('spell'); bg.remove(); res(b.dataset.glyph || null); });
       document.body.append(bg);
@@ -3374,7 +3391,9 @@ async function runExam(c, id = 'a1') {
 
 function examRoom(c, E, room, ri, list) {
   const T = exTxt(E.id), nR = E.rooms.length, A = room.abil;
-  const fctx = { translit: !!c.opts.translit, fac: v => fac(c, v) };
+  const trX = !!c.opts.translit && a2Mode(c) !== 'hard', fctx = { translit: trX, fac: v => fac(c, v) };
+  if (trX) list = list.map(it => (it.t === 'd' ? { ...easyItem(it), pts: it.pts } : it));   // avec la translittération, aucune épreuve ne demande de taper en khmer
+  trSoftOn(c);
   const R = { i: 0, pts: 0, errs: 0, lost: 0, timed: false, answered: false, tm: [] };
   const stop = () => { R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   const typing = it => ['t', 'd', 'f'].includes(it.t);
@@ -3393,7 +3412,7 @@ function examRoom(c, E, room, ri, list) {
       app.innerHTML = hud(it) + '<div id="ex"></div><div style="height:140px"></div>';
       scrollTo(0, 0);
       $('[data-quit]').onclick = quit;
-      if (it.t === 'msg') return msgItem(c, $('#ex'), it, E.id, (ok, info) => answer(it, ok, info));   // production écrite : pas de chrono
+      if (it.t === 'msg') return (trX ? msgBuild : msgItem)(c, $('#ex'), it, E.id, (ok, info) => answer(it, ok, info));   // production écrite : pas de chrono
       renderItem($('#ex'), it, { ...fctx, peek: () => list.slice(R.i), done: (ok, info) => answer(it, ok, info) });
       if (!R.timed) return;
       const ex = $('#ex'), sec = secOf(it);
@@ -3633,6 +3652,30 @@ function msgScore(it, txt) {
   const g = it.target || 60, L = n >= g * .83 ? 3 : n >= g * .58 ? 2 : n >= g * .3 ? 1 : 0, K = links.length >= 5 ? 3 : links.length >= 3 ? 2 : links.length ? 1 : 0, X = lex.size >= 7 ? 3 : lex.size >= 4 ? 2 : lex.size >= 2 ? 1 : 0;
   return { n, pts, L, K, X, links, lex: [...lex], total: pts.filter(Boolean).length * 1.5 + L + K + X };
 }
+// Production écrite sans clavier (translittération active) : composer le message en choisissant ses phrases et leur ordre.
+// Des phrases d'un autre message se glissent dans la réserve ; la note compte le choix (9), l'ordre (4) et le message complet (2).
+const msgPhr = t => (t.match(/[^។!?]+[។!?]?/g) || []).map(x => x.trim()).filter(x => /[ក-៿]/.test(x));
+function msgBuild(c, el, it, exId, done) {
+  const G = msgPhr(it.model), pool = [...Object.values(D.exam2?.sujets || {}).flatMap(x => x.pe), ...(D.preps || []).map(p => p.msg)].filter(x => x?.t === 'msg' && x.title !== it.title).flatMap(x => msgPhr(x.model)).filter(x => !G.includes(x) && x.length > 14 && x.length < 90 && !/^សួស្តី|^បង!?$/.test(x));
+  const W = shuffle([...G, ...shuffle(pool).slice(0, 3)]), F = { translit: true }; let put = [];
+  el.innerHTML = `<div class="ex"><div class="kind">Production écrite · ${it.pts} points</div><p class="prompt">${esc(it.prompt)}</p><ul class="small msgp">${it.points.map(([fr, km]) => `<li>${esc(fr)}<br><span class="km muted">${esc(km)}</span></li>`).join('')}</ul>
+    <p class="small muted">Compose ton message : touche les phrases qui répondent à la consigne, dans le bon ordre. Trois phrases viennent d'une autre lettre.</p><div class="doc doc-note msgl" data-let></div><div class="msgb" data-bank>${W.map((w, i) => `<div class="row"><button class="say sm" data-sp="${i}" aria-label="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="opt grow" data-w="${i}">${kmHTML(w, F)}</button></div>`).join('')}</div><button class="btn block" data-send disabled>Envoyer mon message</button></div>`;
+  const draw = () => {
+    $('[data-let]', el).innerHTML = put.length ? put.map((i, k) => `<button data-out="${k}">${kmHTML(W[i], F)}</button>`).join('') : '<p class="small">Ta lettre est encore vide.</p>';
+    $$('[data-w]', el).forEach(b => b.closest('.row').classList.toggle('used', put.includes(+b.dataset.w))); $$('[data-out]', el).forEach(b => b.onclick = () => { put.splice(+b.dataset.out, 1); draw(); }); $('[data-send]', el).disabled = put.length < 2;
+  };
+  $$('[data-w]', el).forEach(b => b.onclick = () => { put.push(+b.dataset.w); sfx('tap'); draw(); }); $$('[data-sp]', el).forEach(b => b.onclick = () => speakLong(W[+b.dataset.sp])); draw();
+  window.__azkMsg = () => G.map(x => W.indexOf(x));
+  $('[data-send]', el).onclick = () => {
+    const P = put.map(i => G.indexOf(W[i])), good = P.filter(x => x >= 0), bad = P.length - good.length, ch = Math.max(0, good.length - bad) / G.length * 9; let ok = 0, all = 0; good.forEach((a, i) => good.slice(i + 1).forEach(b => { all++; if (a < b) ok++; }));
+    const or = all ? ok / all * 4 : 0, full = good.length === G.length && !bad ? 2 : 0, tot = Math.round((ch + or + full) * 2) / 2, row = (t, v, max, d = '') => `<tr><td>${t}${d ? `<div class="small muted">${d}</div>` : ''}</td><td class="n">${fmtPts(Math.round(v * 2) / 2)}<span class="muted"> / ${max}</span></td></tr>`;
+    $('[data-bank]', el).remove(); $('[data-send]', el).remove(); $$('[data-out]', el).forEach((b, k) => { b.disabled = true; b.classList.add(P[k] >= 0 ? 'ok' : 'ko'); });
+    el.insertAdjacentHTML('beforeend', `<div class="panel msgr"><table class="notes">${row('Phrases choisies', ch, 9, `${good.length} sur ${G.length}${bad ? `, ${bad} de trop` : ''}`)}${row('Ordre du message', or, 4)}${row('Message complet', full, 2)}</table><details class="small" ${tot >= 14 ? '' : 'open'}><summary>Le message attendu</summary><p>${G.map(x => kmHTML(x, F)).join('<br>')}</p></details></div>`);
+    done(tot >= 9, { score: tot / 15, note: `${fmtPts(Math.round(tot / 15 * it.pts * 2) / 2)} / ${it.pts}` });
+  };
+}
+// une phrase sans enregistrement propre : on lit ses mots
+const speakLong = t => { if (hasAudio(t)) speak(t); else toast('Pas encore de voix pour cette phrase.'); };
 function msgItem(c, el, it, exId, done) {
   const X = examOf(c, exId), dr = X.draft?.t === it.title ? X.draft.x : '';
   el.innerHTML = `<div class="ex"><div class="kind">Production écrite · ${it.pts} points</div><p class="prompt">${esc(it.prompt)}</p><ul class="small msgp">${it.points.map(([fr, km]) => `<li>${esc(fr)}<br><span class="km muted">${esc(km)}</span></li>`).join('')}</ul>

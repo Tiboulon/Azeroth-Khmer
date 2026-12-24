@@ -47,7 +47,7 @@ export async function pathNews(c, force) {
     if (!calm() || me() !== c) return;
     c.known[p.id] = 1; c.open[p.id] = 1; c.newsXp = c.xp; gift(c, p); saveLocal(); sfx('lvl');
     const go = await show(c, p);
-    UI.refresh?.(); if (go) launch(c, p);
+    if (document.body.classList.contains('in-run')) return; UI.refresh?.(); if (go) launch(c, p);
   } finally { busy = false; }
 }
 function show(c, p) {
