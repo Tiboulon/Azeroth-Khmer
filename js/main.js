@@ -13,6 +13,7 @@ import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './aud
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
+import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, mineBanner } from './mine.js';
 import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
@@ -1153,9 +1154,9 @@ function featureHTML(c, b) {
   if (f === 'barracks') return barracksRecruitsHTML(c);
   if (f === 'stable') {
     const M = D.bastion.mounts, own = M.filter(m => mountOwned(c, m)).sort((a, b) => b.xp - a.xp), no = M.filter(m => !own.includes(m)), on = own.find(m => m.id === c.mount);
-    return `${raceOn(c) ? `<button class="crybar" data-race style="--c:#8fd06a">${icon('g_mountain_road', { frame: false, size: 38, color: '#8fd06a' })}<span class="grow"><b>La Course</b><span class="small muted">${c.race4?.best ? `Record : ${c.race4.best.toFixed(1).replace('.', ',')} s · ` : ''}${c.race4?.d === new Date().toDateString() ? 'cours pour le record' : 'des matériaux à gagner aujourd\'hui'}</span></span><i class="chev">›</i></button>` : ''}${on ? `<div class="sthero"><span>${icon(fac(c, on.icon), { frame: false, size: 92, color: '#ffe9b0' })}</span><div><span class="small muted">En selle</span><b>${esc(fac(c, on.name))}</b><span class="small">+${on.xp} % d'XP sur les quêtes</span></div></div>` : `<div class="sthero off"><span>${icon(fac(c, { A: 'stable', H: 'wolf' }), { frame: false, size: 72, color: '#8a7a60' })}</span><div><b>Tu vas à pied</b><span class="small muted">Touche une monture pour partir avec elle.</span></div></div>`}
-      ${own.length ? `<h3 class="stt">À toi <small class="muted">${own.length}/${M.length}</small></h3><div class="trhs">${own.map(m => `<button class="trh ${m === on ? 'win' : 'full'}" data-mount="${m.id}">${icon(fac(c, m.icon), { frame: false, size: 34, color: m === on ? '#fff3c0' : '#ffd24a' })}<b>${esc(fac(c, m.name))}</b><span class="small">+${m.xp} %</span></button>`).join('')}</div>` : ''}
-      ${no.length ? `<h3 class="stt">À gagner</h3><div class="trhs four">${no.map(m => `<button class="trh none" data-mhow="${m.id}">${icon(fac(c, m.icon), { frame: false, size: 30, color: '#6a5c48' })}<b>${esc(fac(c, m.name))}</b></button>`).join('')}</div>` : ''}`;
+    return `${raceOn(c) ? `<button class="crybar" data-race style="--c:#8fd06a">${icon('g_mountain_road', { frame: false, size: 38, color: '#8fd06a' })}<span class="grow"><b>La Course</b><span class="small muted">${c.race4?.best ? `Record : ${c.race4.best.toFixed(1).replace('.', ',')} s · ` : ''}${c.race4?.d === new Date().toDateString() ? 'cours pour le record' : 'des matériaux à gagner aujourd\'hui'}</span></span><i class="chev">›</i></button>` : ''}${on ? `<div class="sthero"><span>${mountPic(on.id, c.faction, 132)}</span><div><span class="small muted">En selle</span><b>${esc(fac(c, on.name))}</b><span class="small">+${on.xp} % d'XP sur les quêtes</span></div></div>` : `<div class="sthero off"><span>${icon(fac(c, { A: 'stable', H: 'wolf' }), { frame: false, size: 72, color: '#8a7a60' })}</span><div><b>Tu vas à pied</b><span class="small muted">Touche une monture pour partir avec elle.</span></div></div>`}
+      ${own.length ? `<h3 class="stt">À toi <small class="muted">${own.length}/${M.length}</small></h3><div class="trhs">${own.map(m => `<button class="trh ${m === on ? 'win' : 'full'}" data-mount="${m.id}">${mountPic(m.id, c.faction, 76)}<b>${esc(fac(c, m.name))}</b><span class="small">+${m.xp} %</span></button>`).join('')}</div>` : ''}
+      ${no.length ? `<h3 class="stt">À gagner</h3><div class="trhs four">${no.map(m => `<button class="trh none" data-mhow="${m.id}">${mountPic(m.id, c.faction, 62, 'no')}<b>${esc(fac(c, m.name))}</b></button>`).join('')}</div>` : ''}`;
   }
   if (f === 'post') {
     const Lg = c.login || { streak: 0, best: 0 }, slot = Lg.streak % 7, k = postMult(c);
@@ -1265,8 +1266,9 @@ function wireFeature(c, b) {
     $('[data-lex]').onclick = lexView;
   }
   if (b.feature === 'barracks') wireRecruits(c);
+  if (b.feature === 'stable') new Image().src = mountSprite(c.mount || 'base', c.faction);
   if (b.feature === 'stable') $$('[data-mount]').forEach(x => x.onclick = () => { c.mount = c.mount === x.dataset.mount ? null : x.dataset.mount; saveLocal(); sfx('tap'); keepScroll(() => buildingView('stable')); });
-  $$('[data-mhow]').forEach(x => x.onclick = () => { const m = D.bastion.mounts.find(y => y.id === x.dataset.mhow); modal(`<div class="center">${icon(fac(c, m.icon), { size: 72, color: '#8a7a60' })}</div><h2>${esc(fac(c, m.name))}</h2><p>Pour la gagner : ${esc(m.how)}.</p>${m.xp ? `<p class="small muted">+${m.xp} % d'XP sur les quêtes.</p>` : ''}`, [{ t: 'Compris' }]); });
+  $$('[data-mhow]').forEach(x => x.onclick = () => { const m = D.bastion.mounts.find(y => y.id === x.dataset.mhow); modal(`<div class="center">${mountPic(m.id, c.faction, 172)}</div><h2>${esc(fac(c, m.name))}</h2><p>Pour la gagner : ${esc(m.how)}.</p>${m.xp ? `<p class="small muted">+${m.xp} % d'XP sur les quêtes.</p>` : ''}`, [{ t: 'Compris' }]); });
 }
 
 /* ---- Volet « Champs de bataille » du Bastion : affiches, rang, escouade, intendant ---- */
@@ -3517,7 +3519,7 @@ async function examEnd(c, E, sj, res) {
   // XP, pièces et objets sont mis de côté avant d'afficher le relevé : si l'app se ferme ici, ils arrivent à la prochaine ouverture
   const xp = Math.round(levelOf(c.xp).need * total / 100 * (first ? .8 : better ? .4 : .1));
   const loot = fresh.filter(t => t.item).map(t => t.item);
-  const msg = [mount && `${icon(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).icon), { frame: false, size: 16, color: '#ffd24a' })} Nouvelle monture : <b>${esc(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).name))}</b>. Tu la montes déjà (+${D.bastion.mounts.find(m => m.id === mount.mount).xp} % d'XP sur les quêtes).`,
+  const msg = [mount && `<span class="center" style="display:block">${mountPic(mount.mount, c.faction, 140)}</span>Nouvelle monture : <b>${esc(fac(c, D.bastion.mounts.find(m => m.id === mount.mount).name))}</b>. Tu la montes déjà (+${D.bastion.mounts.find(m => m.id === mount.mount).xp} % d'XP sur les quêtes).`,
     examSuffix(c) !== hadTitle && `On t'appelle désormais <b>${esc(titled(c))}</b>.`].filter(Boolean).join('<br>');
   X.itemsOk = 1; dueLive = true;
   c.due = { title: T.name, stars: !passed ? 1 : total >= 80 ? 3 : total >= 65 ? 2 : 1, xp, copper: Math.round(total * (better ? 20 : 5)), loot, msg };

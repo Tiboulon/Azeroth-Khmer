@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.108.0 — En selle !
+*24 décembre 2026*
+
+- La Course a une vraie piste : ta monture galope en 3D devant toi, tourne, saute par-dessus les troncs et trébuche quand tu te trompes. Tu passes sous l'arche à l'arrivée.
+- Chaque monture a son allure : cheval, loup, raptor, bélier, éléphant d'Angkor, tigre, scarabée, wagonnet, tortue. Le cavalier porte les couleurs de ton camp.
+- Trois décors tirés au sort : plein jour, coucher de soleil, et nuit avec lanternes et lucioles.
+- À l'Écurie, chaque monture a son portrait, et celles qui restent à gagner se devinent dans l'ombre.
+- Si tu vas à pied, l'Écurie te prête une monture pour la Course.
+
 ## 0.107.0 — Prêt à partager
 *24 décembre 2026*
 

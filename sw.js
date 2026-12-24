@@ -1,7 +1,7 @@
 // Hors ligne : le moteur et les données sont mis en cache à l'installation,
 // l'audio au fil de l'écoute. Changer VERSION à chaque mise en ligne.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.107.0';
+const VERSION = 'azk-0.108.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/kmui.js', 'js/trnet.js', 'js/core.js', 'js/audio.js', 'js/game.js', 'js/ex.js', 'js/script.js', 'js/icons.js', 'js/studio.js', 'js/pvp.js', 'js/prof.js', 'js/path.js', 'js/pace.js', 'js/start.js', 'js/mem.js', 'js/mine.js', 'js/create.js', 'js/ng.js', 'js/rival.js', 'js/craft.js', 'js/bastion.js', 'js/write.js', 'js/portraits.js', 'js/bgart.js', 'js/fx.js',
@@ -10,7 +10,9 @@ const SHELL = [
   'fonts/kantumruy-pro-khmer-500-normal.woff2', 'fonts/kantumruy-pro-khmer-600-normal.woff2',
   'fonts/kantumruy-pro-latin-500-normal.woff2', 'fonts/kantumruy-pro-latin-700-normal.woff2',
   'fonts/marcellus-sc-latin-400-normal.woff2', 'fonts/battambang-khmer-400-normal.woff2',
-  'icons/ecu-180.png', 'icons/ecu-192.png', 'icons/ecu-512.png', 'img/bg-n.webp', 'img/bg-a.webp', 'img/bg-h.webp'
+  'icons/ecu-180.png', 'icons/ecu-192.png', 'icons/ecu-512.png', 'img/bg-n.webp', 'img/bg-a.webp', 'img/bg-h.webp', 'js/ride.js',
+  'img/mounts/base-A.webp', 'img/mounts/base-H.webp', 'img/race/road.webp', 'img/race/grass.webp', 'img/race/jour.webp', 'img/race/soir.webp', 'img/race/nuit.webp', 'img/race/log.webp', 'img/race/arch.webp',
+  'img/race/palm.webp', 'img/race/tree.webp', 'img/race/bush.webp', 'img/race/rock.webp', 'img/race/pillar.webp', 'img/race/prasat.webp', 'img/race/lantern.webp'
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('azk-') && k !== VERSION && k !== 'azk-audio').map(k => caches.delete(k)))).then(() => self.clients.claim())));
