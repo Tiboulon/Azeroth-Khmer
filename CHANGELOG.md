@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.103.0 — La Mine aux erreurs
+*24 décembre 2026*
+
+- Les révisions deviennent la Mine aux erreurs. Les kobolds ont volé chaque question ratée et l'ont mise au bout d'une bougie : descends les reprendre. Carrefours, voleurs, éboulements, filons, coffres, et Dent-d'Or tous les trois étages.
+- Une bonne réponse dans la mine soigne l'erreur tout de suite. Une mauvaise souffle une de tes trois bougies. À chaque palier, tu choisis : remonter avec ton sac, ou descendre là où il vaut plus.
+- Le Lustre du Bastion se rallume avec les bougies reprises : trois titres, une quatrième bougie, un coffre, un paravent et une monture.
+- Champs de bataille : quand ton prochain rang attend un niveau, ton honneur n'est plus perdu. Il est gardé pour les rangs suivants et il remplit un coffre de guerre propre à chaque champ, avec une récompense au choix et un titre au cinquième coffre.
+- Le venin de Cobrahn agit vraiment : trop lent ou faux, une dose reste dans ton sang et te coûte des PV à chaque question. Les racines de Tendris, la brume d'Anacondra, la glace, la paralysie, la grenouille, les cellules et l'alcool ont maintenant eux aussi un vrai prix.
+- ខ្ទឹមស se dit enfin « khteum sâ ». La fiche « Dire son métier » explique quand dire ធ្វើ et quand dire ធ្វើការ.
+- Translittération revue en entier : un même mot s'écrit partout pareil, et les lettres finales muettes ne s'écrivent plus.
+- Avec la translittération, plus aucun mot khmer n'apparaît sans sa prononciation : fiches de grammaire, catégories, récits et rappels compris.
+
 ## 0.102.1 — Relecture des nouveaux textes du Bastion
 *24 décembre 2026*
 
