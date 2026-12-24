@@ -63,6 +63,7 @@ export function renderItem(el, it, ctx) {
   const head = `<div class="kind">${esc(KINDS[it.t] || '')}</div>`;
   const R = renderers[it.t] || renderers.c;
   stopSeq();   // la conversation de la question précédente ne déborde pas sur celle-ci
+  el.toggleAttribute('data-notr', !ctx.translit || !!it.hideOptTr || !!it.key?.startsWith?.('script.'));   // le filet (js/trnet.js) se tait quand il faut lire
   R(el, it, ctx, api, head);
   return api;
 }

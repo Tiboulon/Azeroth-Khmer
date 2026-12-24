@@ -40,7 +40,8 @@ def clean(s):
 # Prononciation : certains mots ne se lisent pas comme ils s'écrivent.
 # ស « blanc » se prononce សរ : seul, ou après ពណ៌ (sans voyelle ni pied après lui).
 _K = "[\u1780-\u17ff]"
-_WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])")
+# ខ្ទឹមស « ail » (mot à mot : oignon blanc) : même ស, lu « khtim s » au lieu de « khtim sâ ».
+_WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u17b6-\u17d3])|(?<=ខ្ទឹម)ស(?![\u17b6-\u17d3])")
 # ក « gorge, cou » après ឈឺ : la voix le lisait comme la consonne finale de ឈឺ (« chhek ») ; ករ se dit pareil que le mot ក.
 _NECK = re.compile(r"(?<=ឈឺ)ក(?![\u1780-\u17d3])")  # ។ peut suivre
 # Mots d'emprunt que la voix lit de travers : ស្ត្រេស « stressé » sortait « stré » au lieu de « strèh ».

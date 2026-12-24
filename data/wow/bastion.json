@@ -828,6 +828,22 @@
    "xp": 22
   },
   {
+   "id": "wagon",
+   "name": {
+    "A": "Wagonnet de Dent-d'Or",
+    "H": "Wagonnet de Dent-d'Or"
+   },
+   "icon": {
+    "A": "g_mine_wagon",
+    "H": "g_mine_wagon"
+   },
+   "how": "Mine aux erreurs : 300 bougies reprises aux kobolds",
+   "need": {
+    "mine": 300
+   },
+   "xp": 8
+  },
+  {
    "id": "turtle",
    "name": {
     "A": "Tortue de mer",

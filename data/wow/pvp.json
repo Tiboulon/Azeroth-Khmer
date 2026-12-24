@@ -1487,7 +1487,36 @@
    "honorK": 1,
    "res": "wood",
    "resNote": "Seul le Goulet rapporte du bois : scieries, campements et anciens arbres.",
-   "winRes": 2
+   "winRes": 2,
+   "chest": {
+    "name": "Coffre du Goulet",
+    "vet": ", Vétéran du Goulet",
+    "base": {
+     "wood": 4
+    },
+    "pick": [
+     {
+      "ic": "potion",
+      "col": "#ff6a5a",
+      "name": "3 potions de soins",
+      "bag": {
+       "potion": 3
+      }
+     },
+     {
+      "ic": "g_gold_nuggets",
+      "col": "#ffd24a",
+      "name": "Solde de guerre",
+      "cp": 90
+     },
+     {
+      "ic": "token",
+      "col": "#ffd24a",
+      "name": "2 jetons de bataille",
+      "tok": 2
+     }
+    ]
+   }
   },
   {
    "id": "ab",
@@ -2883,7 +2912,36 @@
    "honorK": 1.5,
    "res": "iron",
    "resNote": "Seul le Bassin rapporte du fer : mine, forge et ateliers.",
-   "winRes": 2
+   "winRes": 2,
+   "chest": {
+    "name": "Coffre du Bassin",
+    "vet": ", Vétéran d'Arathi",
+    "base": {
+     "iron": 3
+    },
+    "pick": [
+     {
+      "ic": "g_ore",
+      "col": "#c9a06a",
+      "name": "Matériel d'artisan",
+      "cr": 5
+     },
+     {
+      "ic": "whet",
+      "col": "#c9d1d9",
+      "name": "4 pierres à aiguiser",
+      "bag": {
+       "whet": 4
+      }
+     },
+     {
+      "ic": "honor",
+      "col": "#c97bff",
+      "name": "5 insignes de vaillance",
+      "ins": 5
+     }
+    ]
+   }
   },
   {
    "id": "angkor",
@@ -3937,6 +3995,35 @@
      "win": "Le temple dort de nouveau dans la jungle. Vol'jin pose une fleur de lotus au pied de la grande tour.",
      "lose": "Les explorateurs ont planté leurs tentes entre les tours. Vol'jin sourit : la mousson arrive, et les tentes fuient."
     }
+   },
+   "chest": {
+    "name": "Coffre d'Angkor",
+    "vet": ", Vétéran d'Angkor",
+    "base": {
+     "stone": 4
+    },
+    "pick": [
+     {
+      "ic": "s_chest",
+      "col": "#7fb8ff",
+      "name": "Une pièce d'équipement",
+      "gear": 1
+     },
+     {
+      "ic": "potion",
+      "col": "#7fb8ff",
+      "name": "4 élixirs de défense",
+      "bag": {
+       "elixir": 4
+      }
+     },
+     {
+      "ic": "g_ore",
+      "col": "#c9a06a",
+      "name": "Matériel d'artisan",
+      "cr": 8
+     }
+    ]
    }
   },
   {
@@ -4995,6 +5082,33 @@
      "win": "Les loups hurlent dans toute la vallée. Drek'Thar, l'aveugle, sourit : il a tout entendu.",
      "lose": "Les nains chantent jusqu'au matin. Drek'Thar caresse ses loups : « L'hiver est long. Nous aussi. »"
     }
+   },
+   "chest": {
+    "name": "Coffre d'Alterac",
+    "vet": ", Vétéran d'Alterac",
+    "base": {
+     "scroll": 4
+    },
+    "pick": [
+     {
+      "ic": "s_chest",
+      "col": "#c97bff",
+      "name": "Une pièce d'équipement",
+      "gear": 1
+     },
+     {
+      "ic": "honor",
+      "col": "#c97bff",
+      "name": "10 insignes de vaillance",
+      "ins": 10
+     },
+     {
+      "ic": "g_gold_nuggets",
+      "col": "#ffd24a",
+      "name": "Butin des deux camps",
+      "cp": 220
+     }
+    ]
    }
   }
  ],

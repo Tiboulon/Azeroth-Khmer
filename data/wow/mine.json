@@ -1,0 +1,219 @@
+{
+ "_note": "La Mine aux erreurs (js/mine.js) : la révision. Répliques des kobolds (voix d'homme), étages, trouvailles et paliers du Lustre.",
+ "say": {
+  "v": "m",
+  "thief": [
+   {
+    "k": "កុំយកទៀនខ្ញុំ!",
+    "fr": "Ne prends pas ma bougie !"
+   },
+   {
+    "k": "ទៀននេះជារបស់ខ្ញុំ!",
+    "fr": "Cette bougie est à moi !"
+   },
+   {
+    "k": "ឆ្លើយសិន ទើបខ្ញុំឲ្យ!",
+    "fr": "Réponds d'abord, après je te la donne !"
+   },
+   {
+    "k": "ស្ងៀម! មានគេមក!",
+    "fr": "Chut ! Quelqu'un vient !"
+   },
+   {
+    "k": "អ្នកចង់បានទៀនវិញមែនទេ?",
+    "fr": "Tu veux récupérer ta bougie, c'est ça ?"
+   }
+  ],
+  "win": [
+   {
+    "k": "អូយ! ទៀនខ្ញុំ!",
+    "fr": "Aïe ! Ma bougie !"
+   },
+   {
+    "k": "យកទៅ! យកទៅ!",
+    "fr": "Prends-la ! Prends-la !"
+   },
+   {
+    "k": "ខ្ញុំទៅហើយ!",
+    "fr": "Je m'en vais !"
+   },
+   {
+    "k": "អ្នកខ្លាំងណាស់!",
+    "fr": "Tu es très fort !"
+   }
+  ],
+  "lose": [
+   {
+    "k": "ខុសហើយ! ទៀននេះជារបស់ខ្ញុំ!",
+    "fr": "Raté ! Cette bougie est à moi !"
+   },
+   {
+    "k": "ហាហា! ងងឹតហើយ!",
+    "fr": "Haha ! Il fait noir, maintenant !"
+   },
+   {
+    "k": "ទៀនរលត់ហើយ!",
+    "fr": "La bougie s'est éteinte !"
+   }
+  ],
+  "boss": [
+   {
+    "k": "ខ្ញុំជាស្ដេចនៃរូងភ្នំនេះ! មាសទាំងអស់ជារបស់ខ្ញុំ!",
+    "fr": "Je suis le roi de cette grotte ! Tout l'or est à moi !"
+   },
+   {
+    "k": "អ្នកមកដល់ទីនេះបានយ៉ាងម៉េច?",
+    "fr": "Comment as-tu fait pour arriver jusqu'ici ?"
+   },
+   {
+    "k": "អ្នកចង់បានធ្មេញមាសខ្ញុំមែនទេ?",
+    "fr": "C'est ma dent en or que tu veux ?"
+   }
+  ],
+  "bosslose": [
+   {
+    "k": "អូយ! ធ្មេញមាសរបស់ខ្ញុំ!",
+    "fr": "Aïe ! Ma dent en or !"
+   }
+  ],
+  "dark": [
+   {
+    "k": "ងងឹតណាស់! រត់!",
+    "fr": "Il fait tout noir ! Cours !"
+   }
+  ]
+ },
+ "floors": [
+  {
+   "fr": "Galerie de terre",
+   "km": "រូងដី",
+   "c": "#c98a4a",
+   "c2": "#5a3a1e",
+   "deco": "wood"
+  },
+  {
+   "fr": "Veine de cuivre",
+   "km": "រូងទង់ដែង",
+   "c": "#e08a4a",
+   "c2": "#4a2a1a",
+   "deco": "ore"
+  },
+  {
+   "fr": "Salle de Dent-d'Or",
+   "km": "បន្ទប់ស្ដេច",
+   "c": "#ffcf4a",
+   "c2": "#5a4214",
+   "deco": "gold"
+  },
+  {
+   "fr": "Grotte aux gemmes",
+   "km": "រូងត្បូង",
+   "c": "#6ad0ff",
+   "c2": "#16384a",
+   "deco": "gem"
+  },
+  {
+   "fr": "Lac noir",
+   "km": "បឹងខ្មៅ",
+   "c": "#7f9cff",
+   "c2": "#1a2048",
+   "deco": "lake"
+  },
+  {
+   "fr": "Trésor de Dent-d'Or",
+   "km": "ឃ្លាំងមាស",
+   "c": "#ffd860",
+   "c2": "#5a3a10",
+   "deco": "gold"
+  },
+  {
+   "fr": "Cœur de braise",
+   "km": "រូងភ្លើង",
+   "c": "#ff7a3a",
+   "c2": "#5a1a0c",
+   "deco": "fire"
+  }
+ ],
+ "mult": [
+  1,
+  1.3,
+  1.8,
+  2.2,
+  2.6,
+  3.4,
+  4
+ ],
+ "finds": [
+  {
+   "km": "ធ្យូង",
+   "fr": "charbon",
+   "c": "#9a93a0"
+  },
+  {
+   "km": "ទង់ដែង",
+   "fr": "cuivre",
+   "c": "#e08a4a"
+  },
+  {
+   "km": "ដែក",
+   "fr": "fer",
+   "c": "#8fb3d9"
+  },
+  {
+   "km": "ប្រាក់",
+   "fr": "argent",
+   "c": "#dfe6ee"
+  },
+  {
+   "km": "មាស",
+   "fr": "or",
+   "c": "#ffd24a"
+  },
+  {
+   "km": "ត្បូង",
+   "fr": "gemme",
+   "c": "#6ad0ff"
+  }
+ ],
+ "miles": [
+  {
+   "n": 20,
+   "title": ", Chasseur de kobolds",
+   "txt": "Titre « Chasseur de kobolds »"
+  },
+  {
+   "n": 60,
+   "candle": 1,
+   "txt": "Une quatrième bougie au départ"
+  },
+  {
+   "n": 120,
+   "cp": 60,
+   "mats": {
+    "iron": 4,
+    "stone": 4
+   },
+   "txt": "Un coffre : pièces, 4 fer, 4 pierre"
+  },
+  {
+   "n": 200,
+   "title": ", Porte-lumière",
+   "txt": "Titre « Porte-lumière »"
+  },
+  {
+   "n": 300,
+   "mount": "wagon",
+   "txt": "Monture « Wagonnet de Dent-d'Or »"
+  },
+  {
+   "n": 450,
+   "relight": 1,
+   "txt": "Un paravent : la première bougie soufflée se rallume"
+  },
+  {
+   "n": 650,
+   "title": ", Maître du Lustre",
+   "txt": "Titre « Maître du Lustre »"
+  }
+ ]
+}

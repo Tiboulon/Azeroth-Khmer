@@ -132,7 +132,7 @@ function firstAidView(c) {
   if (!fa.rec.includes('b1')) fa.rec.push('b1');
   const nErr = Object.keys(c.errors || {}).length;
   page(c, `${backBtn}${headHTML('firstaid', c)}
-    ${nErr ? `<button class="btn block" data-rev style="margin:0 0 10px">Soigner ${nErr} erreur${nErr > 1 ? 's' : ''} · +2 chacune</button>` : ''}
+    ${nErr ? `<button class="btn block" data-rev style="margin:0 0 10px">${bare('g_candle_light', '#ffb84a', 22)} Mine aux erreurs · +2 par bougie reprise</button>` : ''}
     <div class="btiles">${P().bandages.map(b => {
       const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0, learn = !known && sk >= b.lvl;
       return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bare('p_firstaid', known ? '#ff7a6a' : 'var(--muted)', 40)}<b>${esc(b.name)}</b><span class="small">+${Math.round(b.heal * 100)} % des PV</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${bare(mat.icon, mat.color, 16)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;

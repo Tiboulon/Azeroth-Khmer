@@ -10,16 +10,16 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { b4, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { b4, mine, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
@@ -550,6 +550,24 @@ export function rankOf(c) {
   });
   return r;
 }
+// Honneur en trop : quand le rang suivant est fermé par le niveau (ou qu'il n'y en a plus), l'honneur gagné reste compté
+// pour les rangs à venir ET remplit le coffre de guerre du champ joué (c.pvp.fill), propre à ce champ.
+export const VET_CHESTS = 5;   // coffres d'un même champ pour son titre de vétéran
+const honorCap = c => { const n = D.pvp.ranks[rankOf(c)]; return n ? n.honor : 0; };
+export const honorOver = c => !!D.pvp && c.pvp.honor >= honorCap(c) && rankOf(c) > 0;
+export const ranksWaiting = c => { const r = rankOf(c); return D.pvp.ranks.slice(r).filter(R => c.pvp.honor >= R.honor).length; };
+export const chestNeed = b => Math.round(280 * (b.honorK || 1));
+export const chestFull = (c, b) => (c.pvp.fill?.[b.id] || 0) >= chestNeed(b);
+export function chestFill(c, b, h) {
+  const over = rankOf(c) ? Math.min(h, c.pvp.honor - honorCap(c)) : 0; if (over <= 0) return 0;
+  const f = c.pvp.fill = c.pvp.fill || {}; f[b.id] = (f[b.id] || 0) + over; return over;
+}
+// L'honneur déjà gagné au-delà du rang fermé, avant les coffres : il remplit ceux des champs les plus joués (3 coffres au plus par champ)
+export function chestCatchUp(c) {
+  if (c.pvp.fill || !honorOver(c)) return;
+  const S0 = c.pvp.honor - honorCap(c), L = D.pvp.bgs.filter(b => c.pvp.wins[b.id]), n = L.reduce((a, b) => a + c.pvp.wins[b.id], 0); c.pvp.fill = {};
+  L.forEach(b => { c.pvp.fill[b.id] = Math.min(3 * chestNeed(b), Math.round(S0 * c.pvp.wins[b.id] / n)); });
+}
 export const rankName = (c, r = rankOf(c)) => r ? D.pvp.ranks[r - 1][c.faction] : '';
 // titre gagné à l'examen final : « Fléau des pirates » (réussi), « Gardien du trésor khmer » (mention très bien)
 const examTitle = c => { const t2 = c.exam?.a2?.tiers || []; if (t2.includes('tb')) return ', Seigneur du Scarabée'; if (t2.includes('pass')) return ', Briseur du mur'; const t = c.exam?.a1?.tiers || []; return t.includes('tb') ? ', Gardien du trésor khmer' : t.includes('pass') ? ', Fléau des pirates' : ''; };
@@ -565,6 +583,8 @@ export function titleOptions(c) {
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (c.dice4?.all) o.push(', le Bluffeur'); if (D.b4?.post && D.b4.post.pals.every(p => c.post4?.done?.[p.id])) o.push(', Plume du royaume'); if (Object.keys(c.gold || {}).length >= 5) o.push(', le Revanchard'); if ((c.warn || 0) >= 4) o.push(', Stratège du Bastion');
+  (D.pvp?.bgs || []).forEach(b => (c.pvp?.chests?.[b.id] || 0) >= VET_CHESTS && b.chest && o.push(b.chest.vet));   // cinq coffres de guerre du même champ
+  (D.mine?.miles || []).slice(0, c.mine?.pk || 0).forEach(x => x.title && o.push(x.title));   // le Lustre (js/mine.js)
   if (Object.keys(c.relics || {}).length >= 5) o.push(', Gardien des reliques');
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
@@ -628,7 +648,7 @@ export const MISSIONS = [
   { id: 'many', txt: 'Donner 30 bonnes réponses', n: 30, ev: 'ok', gift: { wood: 4 } },
   { id: 'quests', txt: 'Terminer 2 quêtes', n: 2, ev: 'quest', gift: { wood: 3, scroll: 1 } },
   { id: 'fight', txt: 'Vaincre un élite ou un boss', n: 1, ev: 'kill', gift: { stone: 2, iron: 1 } },
-  { id: 'review', txt: 'Faire une révision', n: 1, ev: 'review', gift: { scroll: 2 } },
+  { id: 'review', txt: 'Descendre dans la Mine aux erreurs, ou raviver la Stèle', n: 1, ev: 'review', gift: { scroll: 2 } },
   { id: 'combo', txt: 'Enchaîner 8 bonnes réponses', n: 8, ev: 'combo', gift: { stone: 3 } },
   { id: 'gram', txt: 'Réussir 2 vérifications de grammaire', n: 2, ev: 'gram', gift: { scroll: 1, stone: 1 } },
 ];
@@ -739,6 +759,7 @@ export function mountOwned(c, m) {
   if (n.prof) return !!c.prof?.fishing?.turtle;   // journal de pêche complet, tout en brillant
   if (n.building) return bLevel(c, n.building) >= n.level;
   if (n.race) return (c.race4?.gold || 0) >= n.race;
+  if (n.mine) return (c.mine?.n || 0) >= n.mine;
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
   if (n.her) return n.her === 'all' ? (c.her?.own?.length || 0) >= 12 : Object.keys(c.her?.rare || {}).length >= 12;

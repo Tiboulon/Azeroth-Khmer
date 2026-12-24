@@ -209,6 +209,8 @@ def bastion():
             for x in o: walk(x, ctx)
     for key, ctx in (('post', 'Lettres'), ('books', 'Livres interdits'), ('exped', 'Expéditions'), ('haggle', 'Marchandage'), ('cries', 'Cris de ralliement'), ('war', 'Table de guerre'), ('dice', 'Dés menteurs'), ('race', 'Course'), ('rev', 'Revanche')): walk(B[key], ctx)
     out += [(B['dice']['bid']['3x4'], 'Annonce aux dés : trois dés montrent un 4', 'Dés menteurs'), (B['haggle']['price']['65'], 'Je demande 65 pièces d\'argent.', 'Marchandage')]
+    M = J('wow/mine.json')
+    out += [(x['k'], x['fr'], 'Mine aux erreurs : kobolds') for L in M['say'].values() if isinstance(L, list) for x in L] + [(x['km'], x['fr'], 'Mine aux erreurs') for x in M['floors'] + M['finds']]
     return list({x[0]: x for x in out}.values())
 group('bastion', 'បន្ទាយ', 'Bâtiments du Bastion', bastion())
 group('craft', 'មុខរបរ', 'Métiers', crafts())

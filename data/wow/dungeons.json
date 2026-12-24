@@ -226,7 +226,13 @@
      "id": "fog",
      "name": "Brume du Croc",
      "sec": 3,
-     "desc": "Les réponses restent dans la brume pendant 3 secondes : cherche le mot dans ta tête avant de le voir."
+     "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+     "within": 6,
+     "perSec": 2,
+     "km": {
+      "name": "អ័ព្ទ",
+      "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+     }
     },
     "loot": [
      "belt_of_the_fang",
@@ -275,8 +281,15 @@
     "mechanic": {
      "id": "root",
      "name": "Venin",
-     "desc": "Paralysie : les réponses sont bloquées pendant 2 secondes au début de chaque question.",
-     "sec": 2
+     "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+     "sec": 2,
+     "within": 8,
+     "n": 4,
+     "max": 4,
+     "km": {
+      "name": "ពិស",
+      "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+     }
     },
     "loot": [
      "cobrahns_grasp",
@@ -897,7 +910,8 @@
      "name": "Malédiction du baron",
      "desc": "La translittération est coupée pendant le combat, et chaque erreur coûte le double.",
      "mult": 2,
-     "noTranslit": true
+     "noTranslit": true,
+     "descTr": "Le baron voile les prononciations : elles sont floues, touche-les pour les lire. Et chaque erreur coûte le double."
     },
     "loot": [
      "sfk_6321",
@@ -980,7 +994,8 @@
      "id": "paralyze",
      "name": "Venin paralysant",
      "sec": 3,
-     "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes."
+     "desc": "Après une erreur, le venin te paralyse : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+     "perSec": 4
     },
     "loot": [
      "rfd_10776",
@@ -1357,8 +1372,9 @@
     "mechanic": {
      "id": "ice",
      "name": "Gel sur place",
-     "desc": "Après une erreur, Gahz'rilla te gèle : la question suivante est prise dans la glace, tape 4 fois pour la briser.",
-     "taps": 4
+     "desc": "Après une erreur, Gahz'rilla te gèle : la question suivante est prise dans la glace, tape 4 fois pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
+     "taps": 4,
+     "perSec": 3
     },
     "loot": [
      "zf_9467",
@@ -1450,12 +1466,13 @@
     "mechanic": {
      "id": "ice",
      "name": "Épines paralysantes",
-     "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer.",
+     "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
      "taps": 4,
      "km": {
       "name": "បន្លាធ្វើឲ្យស្ពឹក",
-      "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។"
-     }
+      "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+     },
+     "perSec": 3
     },
     "loot": [
      "mara1_razor_0",
@@ -1926,11 +1943,12 @@
      "id": "bars",
      "name": "Sous les verrous",
      "every": 2,
-     "desc": "Une question sur deux, les réponses sont enfermées. Touche une cellule pour regarder dedans, puis touche-la encore pour choisir. En ouvrir une referme les autres.",
+     "desc": "Une question sur deux, les réponses sont enfermées. Touche une cellule pour regarder dedans, puis touche-la encore pour choisir. En ouvrir une referme les autres. Regarder partout une fois est gratuit ; ensuite, le geôlier t'entend : −8 PV par cellule ouverte.",
      "km": {
       "name": "ជាប់គុក",
-      "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយជាប់គុក។ ចុចម្ដង ដើម្បីមើល។ ចុចម្ដងទៀត ដើម្បីជ្រើស។ បើកមួយ មួយផ្សេងបិទវិញ។"
-     }
+      "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយជាប់គុក។ ចុចម្ដង ដើម្បីមើល។ ចុចម្ដងទៀត ដើម្បីជ្រើស។ បើកមួយ មួយផ្សេងបិទវិញ។ បើបើកច្រើនពេក ខាត 8 PV។"
+     },
+     "dmg": 8
     },
     "loot": [
      "brd1_gerstahn_0",
@@ -2218,11 +2236,12 @@
     "mechanic": {
      "id": "drunk",
      "name": "Haleine de tord-boyaux",
-     "desc": "Les vapeurs d'alcool te montent à la tête : pendant tout le combat, les mots tanguent et se troublent.",
+     "desc": "Les vapeurs d'alcool te montent à la tête : pendant tout le combat, les mots tanguent et se troublent. Et tu te défends mal : une erreur coûte 1,5 fois plus cher.",
      "km": {
       "name": "ក្លិនស្រា",
-      "desc": "ក្លិនស្រាធ្វើឲ្យអ្នកវិលមុខ៖ ក្នុងការប្រយុទ្ធទាំងមូល ពាក្យយោលទៅយោលមក ហើយព្រិល។"
-     }
+      "desc": "ក្លិនស្រាធ្វើឲ្យអ្នកវិលមុខ៖ ក្នុងការប្រយុទ្ធទាំងមូល ពាក្យយោលទៅយោលមក ហើយព្រិល។ ខុសម្ដង ខាត 1,5 ដង។"
+     },
+     "mult": 1.5
     },
     "loot": [
      "dmn_kreeg_0",
@@ -2324,11 +2343,13 @@
      "id": "root",
      "name": "Enchevêtrement",
      "sec": 3,
-     "desc": "Au début de chaque question, des racines bloquent les réponses pendant 3 secondes. Profites-en pour chercher dans ta tête.",
+     "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite en moins de 10 secondes (le double pour écrire), sinon elles se resserrent : −14 PV, et tu es encore bloqué.",
      "km": {
       "name": "ឫសចងជើង",
-      "desc": "ពេលសំណួរចាប់ផ្ដើម ឫសបិទចម្លើយ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។"
-     }
+      "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក អ្នកមាន ១០ វិនាទី ដើម្បីឆ្លើយ។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។"
+     },
+     "within": 10,
+     "dmg": 14
     },
     "loot": [
      "dmw_tendris_0",
@@ -2453,11 +2474,12 @@
      "id": "frog",
      "name": "Maléfice de grenouille",
      "sec": 6,
-     "desc": "À chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes.",
+     "desc": "À chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
      "km": {
       "name": "បណ្ដាសាកង្កែប",
-      "desc": "រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។"
-     }
+      "desc": "រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
+     },
+     "perSec": 2
     },
     "loot": [
      "lbrs_voshgajin_0",
@@ -2727,11 +2749,12 @@
      "id": "ice",
      "taps": 4,
      "name": "Souffle de givre",
-     "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser.",
+     "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
      "km": {
       "name": "ខ្យល់ទឹកកក",
-      "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។"
-     }
+      "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+     },
+     "perSec": 3
     },
     "loot": [
      "scholo_ras_0",
@@ -2875,12 +2898,13 @@
        "id": "paralyze",
        "name": "Dathrohan, le Grand croisé",
        "sec": 3,
-       "desc": "Chaque erreur bloque les réponses suivantes 3 secondes.",
+       "desc": "Chaque erreur bloque les réponses suivantes 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
        "km": {
         "name": "Dathrohan",
-        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។"
+        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
        },
-       "from": 1
+       "from": 1,
+       "perSec": 4
       },
       {
        "id": "sleep",
@@ -3679,12 +3703,13 @@
        "id": "frog",
        "name": "Maléfice de grenouille",
        "sec": 5,
-       "desc": "Une réponse est changée en grenouille pendant 5 secondes.",
+       "desc": "Une réponse est changée en grenouille pendant 5 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
        "km": {
         "name": "កង្កែប",
-        "desc": "ចម្លើយមួយក្លាយជាកង្កែប ៥ វិនាទី។"
+        "desc": "ចម្លើយមួយក្លាយជាកង្កែប ៥ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
        },
-       "from": 1
+       "from": 1,
+       "perSec": 2
       },
       {
        "id": "totem",
@@ -3976,11 +4001,12 @@
        "id": "ice",
        "name": "Souffle de givre",
        "taps": 4,
-       "desc": "Une erreur gèle les réponses suivantes : tape 4 fois.",
+       "desc": "Une erreur gèle les réponses suivantes : tape 4 fois. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
        "km": {
         "name": "ទឹកកក",
-        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់កក៖ ចុច ៤ ដង។"
-       }
+        "desc": "ខុសម្ដង ចម្លើយបន្ទាប់កក៖ ចុច ៤ ដង។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+       },
+       "perSec": 3
       },
       {
        "id": "bleed",

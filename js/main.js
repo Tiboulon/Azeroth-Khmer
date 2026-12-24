@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Cap, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
 import { heroUnit, recruitUnit, squads, honorFor, createBattle, pickScenes, choiceMods, pickComp, roleHolder, KEY_SPELLS, KEY_ROUND, MAXR } from './pvp.js';
@@ -12,6 +12,7 @@ import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
+import { setMineUI, mineView, mineBanner } from './mine.js';
 import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
@@ -19,6 +20,7 @@ import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, sceneAfter, sceneList } from './ng.js';
 import { playScene, journalHTML, journalView } from './rival.js';
 import { setKmUI, setKmTable } from './kmui.js';
+import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
 const clsIcon = (k, size = 44) => icon(k.gi, { size, color: k.color, bg: k.bg });
 const ico = (n, o = {}) => icon(n, { size: 44, ...o });
@@ -82,7 +84,9 @@ async function boot() {
     role: r => recruitInfo(r).S.role, roleIco: (r, size) => roleIco(r, { size, frame: false }), recruit: () => { barTab = 'board'; tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); }, seq: (L, f) => speakSeq(L, f), stopSeq, mats: giveMats, tokens: (c, n) => { const t = giveTokens(c, n); tokenOver(c); return t; },
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
-    findGear: c => { const L = [...new Set(Object.entries(D.dungeons).filter(([did, d]) => d.bosses.some(b => c.kills[`${did}.${b.id}`])).slice(-8).flatMap(([, d]) => d.bosses.flatMap(b => b.loot || [])))].filter(k => item(k) && !c.inv.includes(k) && item(k).q >= 3); return shuffle(L).slice(0, 5).sort((a, b) => score(c, b) - (score(c, c.eq[item(b).slot]) || 0) - score(c, a) + (score(c, c.eq[item(a).slot]) || 0))[0] || null; } });
+    findGear: c => findLoot(c) });
+  setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine,
+    token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(it, c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
@@ -343,7 +347,9 @@ const wireTabs = () => $$('[data-tab]').forEach(b => b.onclick = () => { tab = b
 // Icône de sort de classe : pastille aux couleurs de la classe, qui brille quand le sort est prêt
 const spellIco = (k, size = 20) => `<span class="spico" style="--sc:${k.color}">${icon(k.ability.icon || 'sp_' + k.ability.id, { frame: false, size, color: '#fff8e8' })}</span>`;
 // Translittération douce : floutée tant qu'on ne la touche pas (le toucher ne déclenche pas la réponse en dessous)
-const trSoftOn = c => document.body.classList.toggle('trsoft', !!(c?.opts.translit && c.opts.trSoft));
+// Héros « prononciation seule » (créé avec « Je ne lis pas ») : jamais de texte à taper, à tracer ou à lire sans aide
+const trOnly = c => !!(c?.opts.translit && c.scriptSkip);
+const trSoftOn = c => { const on = !!c?.opts.translit && a2Mode(c) !== 'hard'; setTrNet(on); document.body.classList.toggle('trsoft', on && !!c.opts.trSoft); };
 document.addEventListener('click', e => {
   const t = e.target.closest?.('.tr'); if (!t || !document.body.classList.contains('trsoft') || t.classList.contains('peek') || t.classList.contains('trfr') || t.closest('.gl, .abc, .ab')) return;
   e.preventDefault(); e.stopPropagation(); t.classList.add('peek');
@@ -423,19 +429,21 @@ function unitTile(c, p, seal = '') {
   const u = D.unitById[p.id], open = u && unitUnlocked(c, D.units.indexOf(u)), done = u && unitDone(c, u), st = !u ? 'soon' : done ? 'done' : open ? 'cur' : 'lock', n = done && unitStars(c, u);
   return `<button class="u3 ${st}" ${open ? `data-unit="${p.id}"` : `data-shut="${st}"`} aria-label="${esc(p.code)} · ${esc(p.title)}">${artOf(c, p)}<span class="u3s">${st === 'done' ? `<em>★ ${n}/${u.quests.length * 3}</em>` : st === 'cur' ? '<em class="go">En cours</em>' : `<em class="lk">${icon('lock', { frame: false, size: 11, color: '#cfc4ae' })} niv. ${p.levels[0]}</em>`}</span><span class="u3t"><i>${esc(p.code)}</i><b>${esc(p.title).replace(/ ([!?:;…])/g, '\u00a0$1')}</b></span>${seal}</button>`;
 }
+// la Mine aux erreurs : une bannière sur la carte, dès que le héros a assez de mots
+const mineOn = c => !!D.mine && !!c.mem && Object.keys(c.mem).length >= 12, mineBar = c => { const n = Object.keys(c.errors).length; return mineOn(c) && (n || c.mine) ? mineBanner(c, n) : ''; };
 // raccourcis du haut de la Carte : révision, écriture, alphabet, grimoire
 function mapTools(c, scriptDone) {
   const errs = Object.keys(c.errors).length, G = gramPts(), gn = G.filter(g => gramGot(c, g)).length, S = abcState(c), out = [];
   const t = (attr, ic, name, sub, badge = '') => out.push(`<button class="mqt" ${attr}>${ic}<b>${name}</b><span class="small muted">${sub}</span>${badge ? `<em class="bnew">${badge}</em>` : ''}</button>`);
   const tk = errs && bgOpenFor(c) && c.pvp.revDay !== today();
-  if (memOpen(c) && c.mem) { const n = memDue(c).length; t('data-mem', icon('sp_glyph', { frame: false, size: 28, color: '#e8c36a' }), 'La Stèle', n ? `${Math.min(12, n)} à raviver` : errs ? `${errs} erreur${errs > 1 ? 's' : ''}` : 'tout tient', n ? (n > 12 ? '12' : n) : ''); }
-  else if (errs) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
+  if (memOpen(c) && c.mem) { const n = memDue(c).length; t('data-mem', icon('sp_glyph', { frame: false, size: 28, color: '#e8c36a' }), 'La Stèle', n ? `${Math.min(12, n)} à raviver` : 'tout tient', n ? (n > 12 ? '12' : n) : ''); }
+  else if (errs && !mineOn(c)) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
   if (!c.scriptSkip || scriptDone) {
     t('data-script', icon('script', { frame: false, size: 28, color: '#c9a8ff' }), 'Écriture', `${scriptDone}/7`);
     t('data-abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length ? (S.fresh.length > 9 ? '9+' : S.fresh.length) : '');
   }
   if (gn) t('data-grim', icon('w_book', { frame: false, size: 28, color: '#e0b34a' }), 'Grimoire', `${gn}/${G.length}`);
-  return (out.length ? `<div class="qtools mq${out.length}">${out.join('')}</div>` : '') + (tk ? `<button class="tokline small" data-review>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} 3 ★ en révision = +1 jeton</button>` : '');
+  return (out.length ? `<div class="qtools mq${out.length}">${out.join('')}</div>` : '') + mineBar(c) + (tk && !mineOn(c) ? `<button class="tokline small" data-review>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} 3 ★ en révision = +1 jeton</button>` : '');
 }
 const wideBan = (attr, art, title, sub, off, c = '') => `<button class="wban ${off ? 'off' : ''}" ${attr} ${off ? 'disabled' : ''} style="--wc:${c}">${art}<span class="pshade"></span><span class="grow"><b class="ut">${title}</b><span class="small">${sub}</span></span>${off ? icon('lock', { frame: false, size: 20, color: '#b9ad95' }) : '<i>›</i>'}</button>`;
 function mapView(c) {
@@ -1016,7 +1024,7 @@ function bastionTab(c) {
         <div class="item"><span class="row" style="gap:8px">${icon('barracks', { frame: false, size: 20, color: '#ffd24a' })}<b>Caserne</b></span><span class="muted">2 compagnons à recruter</span></div>
         <div class="item"><span class="row" style="gap:8px">${icon('hall', { frame: false, size: 20, color: '#ffd24a' })}<b>Bâtiments</b></span><span class="muted">bibliothèque, auberge…</span></div>
         <div class="item"><span class="row" style="gap:8px">${icon('flag', { frame: false, size: 20, color: '#8d8371' })}<b>Champs de bataille</b></span><span class="muted">un peu plus tard, au niveau 13</span></div>
-      </div><p class="small muted">Les jetons de bataille se gagneront en apprenant : un élite vaincu, un donjon nettoyé, une révision parfaite.</p></div></div>`;
+      </div><p class="small muted">Les jetons de bataille se gagneront en apprenant : un élite vaincu, un donjon nettoyé, une belle descente dans la Mine aux erreurs.</p></div></div>`;
   }
   const r = rankOf(c);
   return `<div class="btab"><div class="bban"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#fff3d6' })}<div class="grow"><h2>${esc(fac(c, B.name))}</h2><div class="small">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}${r ? ` · ${esc(rankName(c, r))}` : ''}</div></div></div></div>
@@ -1256,19 +1264,45 @@ const callOn = (c, b) => callBg(c)?.id === b.id && c.pvp.callDay !== new Date().
 const tokPips = (c, cls = '') => `<span class="tpips ${cls}" aria-label="${c.pvp.tokens} jetons sur ${D.pvp.tokenCap}">${Array.from({ length: D.pvp.tokenCap }, (_, i) => `<i class="${i < c.pvp.tokens ? 'on' : ''}"></i>`).join('')}</span>`;
 const kTxt = k => `×${String(k).replace('.', ',')}`;
 const banners = (c, b) => { const me_ = c.faction === 'H' ? 'horde' : 'alliance', foe = c.faction === 'H' ? 'alliance' : 'horde'; return `<span class="pban l ${me_}">${icon(me_, { frame: false, size: 34, color: '#fff3d6' })}</span><span class="pban r ${foe}">${icon(foe, { frame: false, size: 34, color: '#fff3d6' })}</span>`; };
+// Une pièce déjà vue dans le butin des donjons vaincus, parmi les plus utiles au héros (expéditions, coffres de guerre)
+const findLoot = c => { const L = [...new Set(Object.entries(D.dungeons).filter(([did, d]) => d.bosses.some(b => c.kills[`${did}.${b.id}`])).slice(-8).flatMap(([, d]) => d.bosses.flatMap(b => b.loot || [])))].filter(k => item(k) && !c.inv.includes(k) && item(k).q >= 3), up = k => score(c, k) - (score(c, c.eq[item(k).slot]) || 0); return shuffle(L).slice(0, 5).sort((a, b) => up(b) - up(a))[0] || null; };
+// Coffre de guerre du champ : l'honneur gagné quand le rang suivant est fermé par le niveau
+function chestBar(c, b) {
+  if (!b.chest || !(honorOver(c) || c.pvp.fill?.[b.id])) return '';
+  const v = c.pvp.fill?.[b.id] || 0, n = chestNeed(b), full = v >= n;
+  return `<button class="wchest ${full ? 'full' : ''}" data-chest="${b.id}">${icon(full ? 'g_open_treasure_chest' : 'g_locked_chest', { frame: false, size: 24, color: full ? '#ffd24a' : '#e0b070' })}<span class="grow"><b>${full ? 'Coffre à ouvrir !' : esc(b.chest.name)}</b><span class="bar"><i style="width:${Math.min(100, v / n * 100)}%"></i></span></span><small>${full ? '' : `${v} / ${n}`}</small></button>`;
+}
+const chestGive = (c, x) => { const o = []; if (x.cp) { const v = Math.round(x.cp * levelOf(c.xp).level * copperMult(c)); c.copper += v; o.push(money(v)); } return o; };
+const chestDesc = (c, x) => x.cp ? money(Math.round(x.cp * levelOf(c.xp).level * copperMult(c))) : x.cr ? (c.craft ? `${x.cr} × ${D.crafts.crafts[c.craft.id].mat[modeOf(c) && c.craft.sk >= 120 ? 1 : 0][0]}` : `${x.cr} × lin`) : x.gear ? 'choisie parmi le butin de tes donjons, la plus utile pour toi' : '';
+async function chestOpen(c, b) {
+  const C = b.chest, n = chestNeed(b), own = c.pvp.chests?.[b.id] || 0;
+  if (!chestFull(c, b)) return modal(`<div class="center">${icon('g_locked_chest', { size: 76, color: '#e0b070' })}<h2>${esc(C.name)}</h2><p>Ton rang suivant attend le bon niveau. En attendant, chaque point d'honneur gagné ici compte deux fois : il est <b>gardé pour tes prochains rangs</b>, et il <b>remplit ce coffre</b>.</p><p><b>${c.pvp.fill?.[b.id] || 0} / ${n}</b></p></div><div class="wcl"><div>${Object.entries(C.base).map(([k, v]) => `${icon(D.bastion.materials[k].icon, { frame: false, size: 22, color: D.bastion.materials[k].color })} ${v} ${esc(D.bastion.materials[k].name.toLowerCase())}`).join('')}, et une récompense au choix :</div>${C.pick.map(x => `<div>${icon(x.ic, { frame: false, size: 22, color: x.col })} ${esc(x.name)}</div>`).join('')}</div><p class="small muted center">${own >= VET_CHESTS ? `Coffres ouverts : ${own}` : `Titre « ${esc(C.vet.slice(2))} » au ${VET_CHESTS}e coffre (${own} / ${VET_CHESTS})`}</p>`, [{ t: 'Fermer' }]);
+  sfx('loot');
+  const L = C.pick.filter(x => !x.gear || findLoot(c)), k = await modal(`<div class="center chopen">${icon('g_open_treasure_chest', { size: 84, color: '#ffd24a' })}<h2>${esc(C.name)}</h2><p>${Object.entries(C.base).map(([k, v]) => `<b>+${v} ${esc(D.bastion.materials[k].name.toLowerCase())}</b>`).join(', ')}, et une récompense au choix :</p></div>`, L.map((x, i) => ({ html: `<span class="wcp">${icon(x.ic, { frame: false, size: 34, color: x.col })}<span><b>${esc(x.name)}</b>${chestDesc(c, x) ? `<small>${chestDesc(c, x)}</small>` : ''}</span></span>`, c: 'ghost', v: i })));
+  if (k == null || k < 0) return;
+  const x = L[k], G = chestGive(c, x); c.pvp.fill[b.id] -= n; c.pvp.chests = c.pvp.chests || {}; const m = c.pvp.chests[b.id] = own + 1;
+  giveMats(c, C.base); Object.entries(x.bag || {}).forEach(([y, v]) => { c.bag[y] = (c.bag[y] || 0) + v; }); if (x.ins) c.insignia += x.ins; if (x.tok) giveTokens(c, x.tok);
+  if (x.cr) { const y = c.craft ? (modeOf(c) && c.craft.sk >= 120 ? 'cr2' : 'cr1') : 'linen'; c.bag[y] = (c.bag[y] || 0) + x.cr; }
+  if (x.gear) { const g = findLoot(c); if (g) { giveItem(c, g); G.push(`<b class="q${item(g).q}">${esc(item(g).name)}</b>${c.eq[item(g).slot] === g ? ', porté tout de suite' : ', rangé dans ton sac'}`); } }
+  saveLocal(); sfx('loot'); toast(`${G.length ? G.join('') : esc(x.name)} : à toi !`);
+  if (m === VET_CHESTS) await modal(`<div class="center">${icon('rank', { size: 72, color: '#ffd24a' })}<h2>${esc(C.vet.slice(2))}</h2><p>Cinq coffres de guerre gagnés ici : un nouveau titre t'attend sur ta fiche de personnage.</p></div>`, [{ t: 'Pour la gloire !' }]);
+  if (chestFull(c, b)) return chestOpen(c, b);
+}
 function posterHTML(c, b) {
   const open = bgOpen(c, b), w = c.pvp.wins[b.id] || 0, M = D.bastion.materials[b.res], call = open && callOn(c, b), other = c.faction === 'H' ? 'A' : 'H';
   return `<article class="poster ${open ? '' : 'shut'} bg-${b.id}" data-poster="${b.id}">${bgArt(b.id)}${open ? banners(c, b) : ''}<div class="pshade"></div>
     ${call ? '<span class="pcall">Appel aux armes · honneur +50 %</span>' : ''}
     <div class="pbody"><h3>${esc(b.name)}</h3>${b.side ? `<p class="pvs"><b>${esc(b.side[c.faction])}</b><i>contre</i><b class="foe">${esc(b.side[other])}</b></p>` : `<p class="pvs"><i>${b.id === 'angkor' ? 'Les temples attendent leurs défenseurs.' : 'La neige se tait… pour l\'instant.'}</i></p>`}
     <div class="pchips"><span>${icon('honor', { frame: false, size: 15, color: '#ffd24a' })} ${kTxt(b.honorK)}</span>${M ? `<span>${icon(M.icon, { frame: false, size: 15, color: M.color })} ${esc(M.name)}</span>` : ''}${open ? `<span>${icon('trophy', { frame: false, size: 15, color: '#ffd24a' })} ${w} victoire${w > 1 ? 's' : ''}</span>` : ''}</div>
-    ${open ? `<button class="btn block pgo" data-bg="${b.id}">${icon('pvp', { frame: false, size: 20 })} Au combat !</button>` : `<div class="plock">${icon('lock', { frame: false, size: 18, color: '#ffd24a' })} ${b.soon ? `Bientôt · niveau ${b.lvl}` : `S'ouvre au niveau ${b.lvl}`}</div>`}</div></article>`;
+    ${open ? chestBar(c, b) + `<button class="btn block pgo" data-bg="${b.id}">${icon('pvp', { frame: false, size: 20 })} Au combat !</button>` : `<div class="plock">${icon('lock', { frame: false, size: 18, color: '#ffd24a' })} ${b.soon ? `Bientôt · niveau ${b.lvl}` : `S'ouvre au niveau ${b.lvl}`}</div>`}</div></article>`;
 }
 function bgPaneHTML(c) {
+  chestCatchUp(c);
   const P = D.pvp, r = rankOf(c), next = P.ranks[r], prev = r ? P.ranks[r - 1].honor : 0, party = partyOf(c), ws = c.pvp.streak || 0;
   if (!bgSel || !P.bgs.some(b => b.id === bgSel)) bgSel = callBg(c)?.id || P.bgs[0].id;
   const pct = next ? Math.max(0, Math.min(100, (c.pvp.honor - prev) / (next.honor - prev) * 100)) : 100, left = next ? next.honor - c.pvp.honor : 0;
-  const goal = !next ? 'Rang suprême atteint' : left > 0 ? `${left} d'honneur avant <b>${esc(next[c.faction])}</b>` : next.allBg ? `<b>${esc(next[c.faction])}</b> : une victoire dans chaque champ` : `<b>${esc(next[c.faction])}</b> s'ouvre au niveau ${next.lvl}`;
+  const wait = ranksWaiting(c), over = honorOver(c);
+  const goal = !next ? 'Rang suprême atteint : ton honneur remplit les coffres' : over && !next.allBg ? `${wait > 1 ? `<b>${wait} rangs</b> t'attendent` : `<b>${esc(next[c.faction])}</b> t'attend`} au niveau ${next.lvl} : honneur gardé, coffres en plus` : left > 0 ? `${left} d'honneur avant <b>${esc(next[c.faction])}</b>` : next.allBg ? `<b>${esc(next[c.faction])}</b> : une victoire dans chaque champ` : `<b>${esc(next[c.faction])}</b> s'ouvre au niveau ${next.lvl}`;
   const own = g => c.inv.includes(`${g.item}_${c.faction}`), can = P.gear.filter(g => !own(g) && r >= g.rank && c.copper >= g.price).length, got = P.gear.filter(own).length;
   return `<div class="posters" data-posters>${P.bgs.map(b => posterHTML(c, b)).join('')}</div><div class="pdots">${P.bgs.map(b => `<button data-dot="${b.id}" class="${b.id === bgSel ? 'on' : ''}" aria-label="${esc(b.name)}"></button>`).join('')}</div>
     <button class="btoks" data-tokinfo>${icon('token', { frame: false, size: 20, color: '#ffd24a' })}<span class="grow">${c.pvp.tokens ? `${c.pvp.tokens} bataille${c.pvp.tokens > 1 ? 's' : ''} en réserve` : 'Plus de jetons : gagne-les en apprenant'}</span>${tokPips(c)}<span class="q">?</span></button>
@@ -1285,9 +1319,10 @@ function wireBgPane(c) {
   go(bgSel); let t = 0, ready = false; requestAnimationFrame(() => { go(bgSel); setTimeout(() => { ready = true; }, 120); });   // l'affiche du jour, une fois la page posée
   box.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { if (!ready) return; const m = box.scrollLeft + box.clientWidth / 2, p = cards.reduce((a, x) => Math.abs(x.offsetLeft + x.offsetWidth / 2 - m) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - m) ? x : a); bgSel = p.dataset.poster; $$('[data-dot]').forEach(d => d.classList.toggle('on', d.dataset.dot === bgSel)); }); }, { passive: true });
   $$('[data-dot]').forEach(d => d.onclick = () => go(d.dataset.dot, true));
-  $('[data-tokinfo]').onclick = () => modal(`<h2>${icon('token', { frame: false, size: 24, color: '#ffd24a' })} Jetons de bataille</h2><p>Une bataille coûte un jeton. Tu en gardes ${D.pvp.tokenCap} au plus ; au-delà, ils deviennent des pièces.</p><p class="small"><b>Pour en gagner :</b></p><ul class="how small"><li>un élite ou un donjon vaincu pour la première fois, puis le premier rejoué du jour</li><li>une révision à 3 étoiles</li><li>les mots du jour à 3 étoiles</li><li>l'or au glyphe du jour</li></ul><p class="small muted">Les batailles ne donnent pas d'XP : de l'honneur, des matériaux et des pièces.</p>`, [{ t: 'Compris' }]);
+  $('[data-tokinfo]').onclick = () => modal(`<h2>${icon('token', { frame: false, size: 24, color: '#ffd24a' })} Jetons de bataille</h2><p>Une bataille coûte un jeton. Tu en gardes ${D.pvp.tokenCap} au plus ; au-delà, ils deviennent des pièces.</p><p class="small"><b>Pour en gagner :</b></p><ul class="how small"><li>un élite ou un donjon vaincu pour la première fois, puis le premier rejoué du jour</li><li>trois étages remontés de la Mine aux erreurs (une fois par jour)</li><li>les mots du jour à 3 étoiles</li><li>l'or au glyphe du jour</li></ul><p class="small muted">Les batailles ne donnent pas d'XP : de l'honneur, des matériaux et des pièces.</p>`, [{ t: 'Compris' }]);
   $('[data-ranks]').onclick = () => { const r = rankOf(c); modal(`<h2>Les 14 rangs</h2><p class="small muted">${c.pvp.honor} points d'honneur</p><div class="list small ranks">${D.pvp.ranks.map((R, i) => `<div class="item ${i + 1 === r ? 'cur' : i < r ? '' : 'muted'}"><span>${i < r ? '✓' : i + 1 + '.'} ${esc(R[c.faction])}</span><span>${R.honor} · niv. ${R.lvl}</span></div>`).join('')}</div>`, [{ t: 'Fermer' }]); $('.ranks .cur')?.scrollIntoView({ block: 'center' }); };
   $('[data-shop]').onclick = () => { shopSet = null; bgShop(); };
+  $$('[data-chest]', box).forEach(b => b.onclick = async () => { await chestOpen(c, D.pvp.bgs.find(x => x.id === b.dataset.chest)); keepScroll(() => hub()); });
 }
 // Intendant : on choisit pour qui on achète, puis une collection ; chaque tuile dit si c'est mieux que ce qu'il porte
 let shopWho = 'hero', shopSet = null;
@@ -1404,7 +1439,7 @@ async function playMatch(b, use) {
     const honor = Math.round(bgHonor(b, honorFor(win, won)) * (1 + (talentFx(c).bgGlad || 0) * won) * (call ? CALL_K : 1));   // Gladiateur : +50 % par scène gagnée
     if (call) c.pvp.callDay = new Date().toDateString();
     c.pvp.streak = win ? (c.pvp.streak || 0) + 1 : 0; c.pvp.best = Math.max(c.pvp.best || 0, c.pvp.streak);
-    c.pvp.honor += honor;
+    c.pvp.honor += honor; const chest = chestFill(c, b, honor);
     if (win) { mission(c, 'bg'); c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
     // butin de la victoire : une prime (pièces + ressource du champ), plus ce que rapporte chaque scène gagnée
     const loot = [];
@@ -1417,7 +1452,7 @@ async function playMatch(b, use) {
       const tot = mt(L.mats);
       loot.push(`<span class="muted">Total : ${[money(L.copper), ...tot].join(', ')} — à retrouver dans ta bourse et au Bastion.</span>`);
     }
-    end = { won, win, beforeRank, honor, loot, call }; saveLocal();
+    end = { won, win, beforeRank, honor, loot, call, chest }; saveLocal();
   };
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i];
@@ -1443,19 +1478,21 @@ async function playMatch(b, use) {
     await sceneOutcome(b, s, i, res, r.win, over);
     if (over) break;
   }
-  const { won, win, beforeRank, honor, loot, call } = end;
+  const { won, win, beforeRank, honor, loot, call, chest } = end;
   document.body.classList.remove('in-run');
   const afterRank = rankOf(c);
   sfx(win ? 'loot' : 'ko');
   const nx = P.ranks[afterRank], pv = afterRank ? P.ranks[afterRank - 1].honor : 0, pc = h => nx ? Math.max(0, Math.min(100, (h - pv) / (nx.honor - pv) * 100)) : 100, ws = c.pvp.streak || 0;
   app.innerHTML = hudHTML(c) + `<div class="btab bend ${win ? 'win' : 'lost'}"><div class="poster lone bg-${b.id}">${bgArt(b.id)}<div class="pshade"></div><div class="pbody"><span class="bverd">${win ? 'Victoire !' : 'Défaite…'}</span><div class="score"><b>${won}</b><i>—</i><b>${res.length - won}</b></div>${pipsHTML(res)}</div></div>
     <p class="center">${esc(b.finale[c.faction][win ? 'win' : 'lose'])}</p>
-    <div class="panel bhon"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px">${icon('honor', { frame: false, size: 28, color: '#ffd24a' })}<b>Honneur</b></span><b class="hup" data-hup="${honor}">+0</b></div>${call ? '<p class="small" style="color:#ffb27a;margin:4px 0 0">Appel aux armes : +50 % sur cette victoire.</p>' : ''}<div class="bar" style="margin-top:8px"><i data-hbar="${pc(c.pvp.honor)}" style="width:${afterRank > beforeRank ? 0 : pc(c.pvp.honor - honor)}%"></i></div><p class="small muted" style="margin:6px 0 0">${afterRank ? esc(rankName(c, afterRank)) : 'Sans rang'}${nx ? ` · ${Math.max(0, nx.honor - c.pvp.honor) ? `${nx.honor - c.pvp.honor} avant ${esc(nx[c.faction])}` : `${esc(nx[c.faction])} : niveau ${nx.lvl}`}` : ''}${ws >= 2 ? ` · <b style="color:#ff9a4a">série de ${ws} victoires !</b>` : ''}</p></div>
+    <div class="panel bhon"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px">${icon('honor', { frame: false, size: 28, color: '#ffd24a' })}<b>Honneur</b></span><b class="hup" data-hup="${honor}">+0</b></div>${call ? '<p class="small" style="color:#ffb27a;margin:4px 0 0">Appel aux armes : +50 % sur cette victoire.</p>' : ''}<div class="bar" style="margin-top:8px"><i data-hbar="${pc(c.pvp.honor)}" style="width:${afterRank > beforeRank ? 0 : pc(c.pvp.honor - honor)}%"></i></div><p class="small muted" style="margin:6px 0 0">${afterRank ? esc(rankName(c, afterRank)) : 'Sans rang'}${nx ? ` · ${Math.max(0, nx.honor - c.pvp.honor) ? `${nx.honor - c.pvp.honor} avant ${esc(nx[c.faction])}` : `${esc(nx[c.faction])} : niveau ${nx.lvl}`}` : ''}${ws >= 2 ? ` · <b style="color:#ff9a4a">série de ${ws} victoires !</b>` : ''}</p>${honorOver(c) ? `<p class="small muted" style="margin:6px 0 0">${nx ? `Gardé pour ton prochain rang, au niveau ${nx.lvl}.` : 'Tu es au sommet.'}${chest ? ` Il remplit aussi ton coffre : <b>+${chest}</b>.` : ''}</p>${chestBar(c, b)}` : ''}</div>
     ${loot.length ? `<div class="panel small bloot"><h3>Butin</h3>${loot.map((l, i) => `<p style="--i:${i}">${l}</p>`).join('')}</div>` : '<p class="small muted center">Même dans la défaite, chaque scène gagnée rapporte de l\'honneur.</p>'}
     <button class="btn block" data-ok>Continuer</button></div>`;
   { const h = $('[data-hup]'), t0 = performance.now(), up = t => { if (!h.isConnected) return; const k = Math.min(1, (t - t0) / 900); h.textContent = '+' + Math.round(honor * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); setTimeout(() => { const i = $('[data-hbar]'); if (i) i.style.width = i.dataset.hbar + '%'; }, 250); }
   scrollTo(0, 0);
+  $('.bhon [data-chest]')?.addEventListener('click', async e => { const b2 = e.currentTarget; await chestOpen(c, b); if (b2.isConnected) { b2.outerHTML = chestBar(c, b); } });
   await new Promise(ok => $('[data-ok]').onclick = ok);
+  if (chestFull(c, b)) await chestOpen(c, b);
   if (afterRank > beforeRank) {
     sfx('lvl');
     const R = P.ranks[afterRank - 1];
@@ -2029,7 +2066,7 @@ const ASS_CRIT = { p: 1 / 6, parried: .4, missed: 1.25 };
 const assaultTxt = (n, k) => `<span data-ui>Toutes les ${n} questions, il prépare un <b>assaut</b>, annoncé en rouge : réponds juste pour le <b>parer</b>, sans te presser. Raté, il frappe fort (−${Math.round(assaultDmg(k.tier) * k.K)} PV).</span> <span>Un assaut sur six est critique, annoncé en doré : même paré, il te blesse (−${Math.round(assaultDmg(k.tier) * k.K * ASS_CRIT.parried)} PV).</span>`;
 const holdTxt = (cost, hp, h) => `<span>Chaque erreur coûte ${cost} PV : avec tes ${hp} PV, tu tiens ${h > 1 ? `environ ${h} erreurs` : h === 1 ? 'une seule erreur' : 'à peine une erreur'}.</span>`;
 // Description d'une mécanique à l'échelle du combat
-const mechDesc = (M, K) => scaleDesc(M.desc, K);
+const mechDesc = (M, K) => scaleDesc(M.noTranslit && trOnly(me()) && M.descTr || M.desc, K);
 const NOFIGHT = new Set(['bossGold', 'dungeonGoldK', 'dungeonStone', 'extraLoot', 'mailK', 'restK', 'sellK', 'shardK', 'questRes', 'recruitHp', 'recruitStats', 'resDouble', 'slot', 'title', 'weaponDrop', 'xpDlg', 'xpReview', 'xpWrite', 'voidwalker', 'portal', 'grammarK']);
 // Rappel des atouts du joueur avant un combat : pouvoir de classe et talents de combat
 function atoutsHTML(c) {
@@ -2206,10 +2243,22 @@ async function finishGauntlet(u, res) {
 window.__azkGauntlet = uid => startGauntlet(D.unitById[uid]);
 // partie d'où l'on révise (erreurs, Stèle) : le mode choisi s'applique en partie A2 et en Nouvelle Partie+
 const revPart = c => (c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1');
-function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
-  const c = me(); goPart(revPart(c));   // en Hardcore, la révision parle khmer elle aussi
+// Toutes les questions ratées, avec leur clé
+function errItems(c) {
   const all = [];
   [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
+  return all;
+}
+// D'anciennes questions réussies, quand les erreurs ne suffisent pas à remplir la mine
+function oldItems(c) {
+  const all = []; [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { if (c.stars[`${u.id}.${q.id}`]) q.items.forEach((it, i) => { if (['c', 'g', 'l', 'dlg', 'o', 'e'].includes(it.t)) all.push({ ...it, key: `${u.id}.${q.id}.${i}` }); }); }));
+  return shuffle(all).slice(0, 80);
+}
+function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
+  const c = me(); goPart(revPart(c));   // en Hardcore, la révision parle khmer elle aussi
+  memSync(c); const all = errItems(c);
+  // la Mine aux erreurs (js/mine.js) ; au tout début, faute de matière, une simple série de questions
+  if (D.mine && c.mem && Object.keys(c.mem).length >= 12) return mineView(only);
   if (!all.length) { toast('Rien à réviser pour le moment.'); return; }
   runSession({ title: 'Révision', mode: 'review', items: (only ? [...shuffle(all.filter(x => x.key.startsWith(only + '.'))), ...shuffle(all.filter(x => !x.key.startsWith(only + '.')))] : shuffle(all)).slice(0, 12), onEnd: res => finishReview(res) });
 }
@@ -2224,8 +2273,8 @@ function runSession(cfg) {
   // « phases » : le boss change de mécanique selon sa vie (from) ou toutes les M0.every questions
   let M = M0?.id === 'phases' ? M0.list[0] : M0, MID = M?.id;
   let mid = MID;   // Silence (Prêtre), Comète de givre (Mage) : la mécanique se tait quelques questions
-  let trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard';   // Hardcore : translittération verrouillée
-  trSoftOn(c);
+  const trNow = () => { const veil = M?.noTranslit && trOnly(c), on = c.opts.translit && (!M?.noTranslit || veil) && a2Mode(c) !== 'hard'; trSoftOn(c); if (veil) document.body.classList.add('trsoft'); return on; };
+  let trOn = trNow();   // Hardcore : translittération verrouillée
   // coup de signature d'un élite : annoncé par une barre dorée, contrable (riposte)
   // questions 2 et 5 (indices 1 et 4) : jamais sur une question d'assaut (3e, 6e…), sinon les deux annonces se mélangent
   const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [1, 4] : [];
@@ -2269,7 +2318,25 @@ function runSession(cfg) {
   const stopAll = () => { clearTimeout(R.timer); R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   // dégâts subis pendant la question (poison, gaz, noyade…) : la mort peut tomber avant la réponse
   const bleed = (n, label) => { if (R.dead) return; hurt(n, true, label === 'sec'); if (label && label !== 'sec') floatText(label); rehud(); if (R.hp <= 0) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } };
+  // minuteur dans la bande du haut : T secondes pour répondre, puis onEnd (venin, racines, brume)
+  const barAt = ico => { const h = $('.hud'); let b = h && $('.stonet', h); if (h && !b) { h.classList.add('hasbar'); h.insertAdjacentHTML('afterbegin', `<div class="stonet"><span>${ico}</span><div class="stbar"><i style="width:100%"></i></div><b></b></div>`); b = $('.stonet', h); } return b; };
+  const clockBar = (it, T, ico, late, onEnd) => {
+    const t0 = Date.now(); let over = false;
+    const tick = () => {
+      if (R.dead || R.q[R.i] !== it || $('.foot')) { $('.stonet')?.remove(); $('.hud')?.classList.remove('hasbar'); return; }
+      const b = barAt(ico); if (!b) return later(tick, 120);
+      const left = Math.max(0, T * 1000 - (Date.now() - t0));
+      $('i', b).style.width = (left / T / 10) + '%'; $('b', b).textContent = left > 0 ? `${Math.ceil(left / 1000)} s` : late; b.classList.toggle('late', left <= 0);
+      if (left > 0) return later(tick, 100);
+      if (!over) { over = true; if (onEnd?.() === false) return; }
+      later(tick, 200);
+    };
+    tick();
+  };
+  // temps laissé pour répondre, selon l'exercice (écrire, lire un document, écouter une conversation : plus long)
+  const clockSec = (it, n) => Math.round(n * writeK(it) * (it.t === 'cv' || it.t === 'r' ? 2.5 : it.t === 's' ? 2 : 1)) + tAdd(it) + (TL.mechTime || 0);
   const mechStatus = () => {
+    if (mid === 'root' && !M.dmg && R.stacks) return ` · 🐍 venin ×${R.stacks} (−${sc(R.stacks * (M.n || 4))} PV par question)`;
     if (mid === 'deathword') return ` · 💀 ${R.errs} / ${M.max}`;
     if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${sc(R.stacks * M.n)} PV par question)`;
     if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${sc(M.steps[Math.min(R.chain, M.steps.length - 1)])}`;
@@ -2380,6 +2447,7 @@ function runSession(cfg) {
     if (R.i > R.i0) {
       if (mid === 'poison') { R.hp = Math.max(0, R.hp - sc(M.n)); if (R.hp <= 0) return death(); }
       if (mid === 'stackpoison' && R.stacks) { R.hp = Math.max(0, R.hp - sc(M.n * R.stacks)); if (R.hp <= 0) return death(); }
+      if (mid === 'root' && !M.dmg && R.stacks) { const n = sc((M.n || 4) * R.stacks); R.hp = Math.max(0, R.hp - n); setTimeout(() => floatText(`🐍 Venin −${n}`), 50); if (R.hp <= 0) return death(); }
       if (mid === 'zombies' && R.zombies) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.zombies)); setTimeout(() => floatText(`🧟 −${sc(M.dmg * R.zombies)}`), 50); if (R.hp <= 0) return death(); }
       if (mid === 'nova' && M.awaken && R.awake) { R.hp = Math.max(0, R.hp - sc(M.awaken * R.awake)); setTimeout(() => floatText(`🗿 −${sc(M.awaken * R.awake)}`), 50); if (R.hp <= 0) return death(); }
       if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; setTimeout(() => floatText(M.say || '🌿 Le totem soigne Aggem (+1 cran)'), 50); }
@@ -2407,8 +2475,8 @@ function runSession(cfg) {
     if (R.flag === 'bomb') { ex.classList.add('bomb'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag">💣 Bombe ! ${M.bomb.seconds} secondes, ${sc(M.bomb.dmg)} PV si tu te trompes</div>`); }
     if (R.flag === 'shell') ex.insertAdjacentHTML('afterbegin', `<div class="mflag shellflag"><b>🐢 ${esc(M.name || 'Carapace')}</b><span>Ta bonne réponse rebondira sans blesser le boss… mais une erreur te coûte quand même.</span></div>`);
     const choices = !['d', 't'].includes(it.t);
-    if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); later(() => { $('#ex')?.classList.remove('fogged'); $('[data-fog]')?.remove(); }, M.sec * 1000); }
-    if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>${M.icon || '🕷️'} ${esc(M.name || 'Venin paralysant')} : ${M.sec} s</div>`); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000); }
+    if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); barAt('🌫️'); later(() => { $('#ex')?.classList.remove('fogged'); const f = $('[data-fog]'); if (f) f.textContent = '🌫️ Réponds avant d\'étouffer !'; clockBar(it, clockSec(it, M.within || 6), '🌫️', 'tu étouffes', () => every(() => { if (!$('.foot')) bleed(M.perSec || 2, 'sec'); }, 1000)); }, M.sec * 1000); }
+    if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>${M.icon || '🕷️'} ${esc(M.name || 'Venin paralysant')} : ${M.sec} s</div>`); every(() => { if ($('[data-para]')) bleed(M.perSec || 4, 'sec'); }, 1000); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000 + 60); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after + tAdd(it) + (TL.mechTime || 0); later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
     if (mid === 'stoneskin' && (R.echo || R.bossHP > R.bossMax * 2 / 3)) {
       // minuteur dans la bande du haut : répondre avant la fin pour entamer la pierre
@@ -2464,7 +2532,7 @@ function runSession(cfg) {
     // Maléfice : une réponse changée en grenouille pendant M.sec secondes
     if (mid === 'frog' && choices) {
       const o = $$('.opts .opt', ex);
-      if (o.length > 1) { const b = o[Math.floor(Math.random() * o.length)]; b.classList.add('frogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-frog>🐸 ${esc(M.name)} : une réponse est changée en grenouille pendant ${M.sec} s</div>`); later(() => { b.classList.remove('frogged'); $('[data-frog]')?.remove(); }, M.sec * 1000); }
+      if (o.length > 1) { const b = o[Math.floor(Math.random() * o.length)]; b.classList.add('frogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-frog>🐸 ${esc(M.name)} : une réponse est changée en grenouille pendant ${M.sec} s</div>`); every(() => { if ($('[data-frog]') && !$('.foot')) bleed(M.perSec || 2, 'sec'); }, 1000); later(() => { b.classList.remove('frogged'); $('[data-frog]')?.remove(); }, M.sec * 1000); }
     }
     // Bombe à retardement, souffle : il faut répondre avant la fin du compte à rebours, sinon le coup part (la question reste à faire)
     if (R.flag === 'livebomb' || R.flag === 'gaze') {
@@ -2487,16 +2555,33 @@ function runSession(cfg) {
       const cells = $$('.opts .opt', ex);
       if (cells.length > 1) {
         ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-bars>🔒 ${esc(M.name)} : touche une cellule pour regarder dedans, puis encore pour choisir</div>`);
-        const lock = b => { b.classList.add('caged'); b.setAttribute('aria-label', '🔒'); };
+        const lock = b => { b.classList.add('caged'); b.setAttribute('aria-label', '🔒'); }; let opens = 0;
         cells.forEach(lock);
         ex.addEventListener('click', e => {
           const b = e.target.closest('.opt.caged'); if (!b || b.disabled) return;
           e.stopPropagation(); e.preventDefault();
-          cells.forEach(x => x !== b && !x.disabled && lock(x)); b.classList.remove('caged'); b.removeAttribute('aria-label'); sfx('creak');
+          cells.forEach(x => x !== b && !x.disabled && lock(x)); b.classList.remove('caged'); b.removeAttribute('aria-label'); sfx('creak'); if (++opens > cells.length + 1) bleed(M.dmg || 8, `🗝️ Le geôlier t'a entendu −${sc(M.dmg || 8)}`);
         }, true);
       }
     }
-    if (mid === 'root') { ex.classList.add('rooted'); later(() => ex.classList.remove('rooted'), M.sec * 1000); }
+    // Venin (Cobrahn) : bloqué, puis un temps pour répondre ; trop tard ou faux, une dose de venin reste dans le sang. Racines (Tendris) : trop tard, elles se resserrent.
+    if (mid === 'root') {
+      const ico = M.dmg ? '🌿' : '🐍'; R.late = false;
+      const hold = () => {
+        const e2 = $('#ex'); if (!e2) return; e2.classList.add('rooted');
+        if (!$('[data-root]', e2)) e2.insertAdjacentHTML('afterbegin', '<div class="mflag" data-root></div>');
+        const say = t => { const f = $('[data-root]'); if (f) f.textContent = `${ico} ${M.name} : ${t}`; };
+        say(`réponses bloquées ${M.sec} s`); barAt(ico);
+        later(() => {
+          $('#ex')?.classList.remove('rooted'); say('réponds avant la fin !');
+          clockBar(it, clockSec(it, M.within || 8), ico, 'trop tard', () => {
+            if (M.dmg) { sfx('hit'); bleed(M.dmg, `🌿 Les racines se resserrent −${sc(M.dmg)}`); if (!R.dead) hold(); return false; }
+            R.late = true; floatText('🐍 Le venin entre dans ton sang');
+          });
+        }, M.sec * 1000);
+      };
+      hold();
+    }
     if (mid === 'shrink' && R.small === R.i) {
       ex.classList.add('shrunk'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🔍 Rapetissé ! Une erreur ici coûte le double.</div>');
       // réponses minuscules : des gros boutons numérotés en bas pour choisir sans viser
@@ -2510,6 +2595,7 @@ function runSession(cfg) {
       let taps = M.taps || 4; ex.style.position = 'relative';
       ex.insertAdjacentHTML('beforeend', `<button class="netov iceov" data-ice>🧊 Gelé sur place !<br><small>Tape ${taps} fois pour briser la glace</small></button>`);
       const nb = $('[data-ice]', ex);
+      every(() => { if ($('[data-ice]')) bleed(M.perSec || 3, 'sec'); }, 1000);   // tant qu'on est pris, la vie fond
       nb.onclick = () => { taps--; sfx('hit'); nb.classList.remove('tug'); void nb.offsetWidth; nb.classList.add('tug'); if (taps <= 0) nb.remove(); else nb.querySelector('small').textContent = `Encore ${taps} fois`; };
     }
     if (mid === 'net') {
@@ -2845,6 +2931,10 @@ function runSession(cfg) {
     }
     if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > M.sec * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(M.dmg, true); setTimeout(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
     if (combat && mid === 'edict' && R.ed === 0 && !info.silent && (Date.now() - R.qt) / 1000 > 12 * writeK(it) * (['r', 'cv', 's'].includes(it.t) ? 2 : 1) + tAdd(it) + (TL.mechTime || 0)) { hurt(12, true); setTimeout(() => floatText(`📜 Trop lent ! −${sc(12)}`), 200); }
+    if (combat && mid === 'root' && !M.dmg && !info.silent) {
+      const was = R.stacks || 0; R.stacks = ok && !R.late ? Math.max(0, was - 1) : Math.min(M.max || 4, was + 1);
+      if (R.stacks !== was) setTimeout(() => floatText(R.stacks > was ? `🐍 Venin ×${R.stacks}` : R.stacks ? `🐍 Le venin recule : ×${R.stacks}` : '🐍 Plus de venin'), 520);
+    }
     if (combat && R.flag === 'gaze' && !R.gazeOff && !info.silent) { hurt(M.dmg, true); setTimeout(() => floatText(`👁️ Trop tôt ! −${sc(M.dmg)}`), 200); }
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? (combat && R.bossHP > 0 ? refill() : end(true)) : show(); }
     R.seen.add(it.key);
@@ -2986,7 +3076,7 @@ function runSession(cfg) {
       if (combat) {
         R.errs++;
         let dmg = ERR_DMG, tag = '';
-        if (mid === 'weakness') dmg *= M.mult || 2;
+        if (mid === 'weakness' || mid === 'drunk') dmg *= M.mult || (mid === 'drunk' ? 1.5 : 2);
         if (it._recall) { dmg += M.dmg; tag = '🌀 Trou de mémoire'; }
         if (mid === 'plague') { dmg = M.dmg; tag = '🤢'; }
         if (mid === 'enrage' && (R.echo || R.bossHP <= R.bossMax / 2)) { dmg *= 2; tag = '😡'; }
@@ -3090,7 +3180,7 @@ function runSession(cfg) {
     const prev = cfg.boss, n = ++R.bossN, B = cfg.rush[n];
     cfg.boss = B.boss; cfg.tier = B.tier; cfg.items = B.items; cfg.reserve = B.reserve; cfg.old = B.old; cfg.sortT = B.sortT;
     M0 = B.boss.mechanic || null; bn = B.boss.name; M = M0?.id === 'phases' ? M0.list[0] : M0; MID = M?.id; mid = MID;
-    K = dmgK(cfg.lvl, cfg.tier); trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
+    K = dmgK(cfg.lvl, cfg.tier); trOn = trNow(); fctx.translit = trOn;
     const ne = R.errs, soin = cfg.breath[ne] ? cfg.breath[ne] + TL.between : 0;   // le soin se mérite : 0 ou 1 erreur contre ce boss
     Object.assign(R, MECH0(), { lastErr: null, poisonT: 0, swp: [], glyphRe: false });
     R.hpMax = maxHP(c); const heal = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * soin)); R.hp += heal;
@@ -3114,7 +3204,7 @@ function runSession(cfg) {
     const st0 = MECH0(); R.echo = { boss: B.boss, sv: { ...Object.fromEntries(Object.keys(st0).map(x => [x, R[x]])), hpMax: R.hpMax, bossHP: R.bossHP, bossMax: R.bossMax } };
     Object.assign(R, st0, E.st); M = E.M; MID = M?.id; mid = MID; R.i0 = R.i;
     const life = Math.max(1, len + (E.hp || 0)); R.bossHP = R.bossMax = life; bn = B.boss.name;
-    trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
+    trOn = trNow(); fctx.translit = trOn;
     // ses propres questions reviennent avec lui, jamais une déjà vue dans ce Gantelet
     const qs = [...B.items, ...(B.reserve || [])].filter(x => !R.seen.has(x.key)).slice(0, len + 2), ks = new Set(qs.map(x => x.key));
     R.q = [...R.q.slice(0, R.i), ...qs.map(x => ({ ...prep(x), _echo: 1 })), ...R.q.slice(R.i).filter(x => !ks.has(x.key))];
@@ -3127,7 +3217,7 @@ function runSession(cfg) {
     Object.assign(R, E.sv); if (lost) R.hp = Math.min(R.hp, R.hpMax); bn = cfg.boss.name;   // la vie du dernier boss, telle qu'on l'avait laissée
     R.q = [...R.q.slice(0, R.i), ...R.q.slice(R.i).filter(x => !x._echo)];
     M = M0?.id === 'phases' ? M0.list[0] : M0; if (M0?.id === 'phases') R.phase = null; MID = M?.id; mid = MID; R.i0 = R.i;
-    trOn = c.opts.translit && !M?.noTranslit && a2Mode(c) !== 'hard'; fctx.translit = trOn;
+    trOn = trNow(); fctx.translit = trOn;
     sfx('crit'); setTimeout(() => floatText(`${E.boss.name} est vaincu !`), 250);
   }
   // le dernier boss ne tombe pas tant qu'il lui reste un boss à rappeler : il tient sur son dernier cran
@@ -3899,6 +3989,14 @@ async function finishMem(res) {
   if (T) { sfx('epic'); await modal(`<div class="center">${icon('sp_glyph', { size: 76, color: '#ffdc6e', bg: '#1c1712' })}</div><h2 class="center">${esc(T[1])}</h2><p class="center"><b>${T[0]} mots solides.</b><br>+2 % d'XP et de pièces, pour toujours.</p><p class="small center">Nouveau titre : « ${esc(T[1])} » (onglet Héros).</p>`, [{ t: 'Magnifique' }]); }
   memView();
 }
+// Fin d'une descente dans la mine : XP, jeton du jour (trois étages remontés), Secourisme, missions
+function finishMine(c, r) {
+  const stars = Math.min(3, r.floors), day = today(); mission(c, 'review');
+  const tk = stars >= 3 && c.pvp.revDay !== day ? giveTokens(c, 1, false) : 0; if (tk) c.pvp.revDay = day;
+  const res = { rx: RACE_XP[raceGift(c)]?.fixed ? r.healed : 0, hasDlg: r.types.includes('dlg'), listen: r.types.filter(t => ['l', 'cv', 'd'].includes(t)).length, write: 0 };
+  const base = Math.round((4 * stars + 2 + Math.min(10, r.healed / 2)) * classBonus(c, res, 'review')), g = xpGain(c, base), up = addXP(c, base); if (up) { grantFree(c); setTimeout(() => { sfx('lvl'); toast(`Niveau ${levelOf(c.xp).level} !`); }, 900); }
+  const html = `<div class="small">${takeRaceMsg()}${tokMsg(tk, {})}</div>${firstAidReview(c, r.healed)}`; return { xp: g.total, html };
+}
 async function finishReview(res) {
   // une révision parfaite (3 étoiles) donne un jeton, une fois par jour
   const day = new Date().toDateString(), pv = me().pvp; mission(me(), 'review');
@@ -4001,7 +4099,7 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
     ${cap ? `<button class="tokline small" data-cap>${icon('lock', { frame: false, size: 15, color: '#ffd24a' })} <span>Plafond : niveau ${cap}${lv >= cap ? ' (atteint)' : ''}</span></button>` : ''}
-    ${ngReady(c) ? wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de personnage pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff') : ''}${memBarHTML(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
+    ${ngReady(c) ? wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de personnage pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff') : ''}${memBarHTML(c)}${mineBar(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
     <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
     ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
   $('[data-cap]')?.addEventListener('click', () => modal(`<h2>Plafond : niveau ${cap}</h2><p>Tu restes au niveau <b>${cap}</b> tant que ${esc(cur.code)} n'est pas terminée. L'XP en trop devient de l'or${c.a2.capCp ? ` : ${money(c.a2.capCp)} déjà gagnés` : ''}.</p>`, [{ t: 'Fermer' }]));

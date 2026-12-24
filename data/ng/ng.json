@@ -1229,7 +1229,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction de faiblesse",
-      "desc": "Chaque erreur coûte le double de points de vie. À la moitié du combat, tout change. Voile maudit : les réponses restent dans la brume pendant 3 secondes.",
+      "desc": "Chaque erreur coûte le double de points de vie. À la moitié du combat, tout change. Voile maudit : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "weakness",
@@ -1245,17 +1245,19 @@
         "id": "fog",
         "name": "Voile maudit",
         "sec": 3,
-        "desc": "Les réponses restent dans la brume pendant 3 secondes.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "វាំងននបណ្ដាសា",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
-        "from": 0.5
+        "from": 0.5,
+        "within": 6,
+        "perSec": 2
        }
       ],
       "km": {
        "name": "បណ្ដាសាខ្សោយ",
-       "desc": "ខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ វាំងននបណ្ដាសា។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។"
+       "desc": "ខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ វាំងននបណ្ដាសា។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -1410,33 +1412,38 @@
      "mechanic": {
       "id": "phases",
       "name": "Brume du Croc",
-      "desc": "Les réponses restent dans la brume pendant 3 secondes. À la moitié du combat, tout change. Lianes : les réponses sont bloquées pendant 2 secondes au début de chaque question.",
+      "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
       "list": [
        {
         "id": "fog",
         "name": "Brume du Croc",
         "sec": 3,
-        "desc": "Les réponses restent dans la brume pendant 3 secondes.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "អ័ព្ទ",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។"
-        }
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+        },
+        "within": 6,
+        "perSec": 2
        },
        {
         "id": "root",
         "name": "Lianes",
         "sec": 2,
-        "desc": "Les réponses sont bloquées pendant 2 secondes au début de chaque question.",
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
         "km": {
          "name": "វល្លិ៍",
-         "desc": "ចម្លើយត្រូវបិទ ២ វិនាទី ពេលសំណួរចាប់ផ្ដើម។"
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
         },
-        "from": 0.5
+        "from": 0.5,
+        "within": 8,
+        "n": 4,
+        "max": 4
        }
       ],
       "km": {
        "name": "អ័ព្ទ",
-       "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយត្រូវបិទ ២ វិនាទី ពេលសំណួរចាប់ផ្ដើម។"
+       "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
       }
      },
      "loot": [
@@ -1525,33 +1532,38 @@
      "mechanic": {
       "id": "phases",
       "name": "Venin",
-      "desc": "Les réponses sont bloquées pendant 2 secondes au début de chaque question. À la moitié du combat, tout change. Fumée : les réponses restent dans la brume pendant 3 secondes.",
+      "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une. À la moitié du combat, tout change. Fumée : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "root",
         "name": "Venin",
         "sec": 2,
-        "desc": "Les réponses sont bloquées pendant 2 secondes au début de chaque question.",
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
         "km": {
          "name": "ពិស",
-         "desc": "ចម្លើយត្រូវបិទ ២ វិនាទី ពេលសំណួរចាប់ផ្ដើម។"
-        }
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+        },
+        "within": 8,
+        "n": 4,
+        "max": 4
        },
        {
         "id": "fog",
         "name": "Fumée",
         "sec": 3,
-        "desc": "Les réponses restent dans la brume pendant 3 secondes.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "ផ្សែង",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
-        "from": 0.5
+        "from": 0.5,
+        "within": 6,
+        "perSec": 2
        }
       ],
       "km": {
        "name": "ពិស",
-       "desc": "ចម្លើយត្រូវបិទ ២ វិនាទី ពេលសំណួរចាប់ផ្ដើម។ ពេលសល់ពាក់កណ្ដាល៖ ផ្សែង។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។"
+       "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។ ពេលសល់ពាក់កណ្ដាល៖ ផ្សែង។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [

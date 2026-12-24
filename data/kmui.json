@@ -720,7 +720,31 @@
   "Tu commences avec 60 % de tes points de vie.": "អ្នកចាប់ផ្ដើមដោយជីវិត ៦០%។",
   "Il lui faut quatre coups de plus.": "ត្រូវវាយបួនដងបន្ថែម។",
   "Ses coups font 25 % de dégâts en plus.": "ការវាយរបស់វាខ្លាំងជាង ២៥%។",
-  "Aucune potion pendant ce combat.": "គ្មានថ្នាំក្នុងការប្រយុទ្ធនេះ។"
+  "Aucune potion pendant ce combat.": "គ្មានថ្នាំក្នុងការប្រយុទ្ធនេះ។",
+  "La Mine aux erreurs": "អណ្តូងរ៉ែនៃកំហុស",
+  "Descendre": "ចុះក្រោម",
+  "Remonter": "ឡើងវិញ",
+  "Vrai": "ត្រូវ",
+  "Faux": "ខុស",
+  "Le chemin se sépare. Quelle galerie prends-tu ?": "ផ្លូវបែកគ្នា។ អ្នកទៅផ្លូវណា?",
+  "Une voix monte d'une galerie. Laquelle prends-tu ?": "មានសំឡេងមកពីរូងមួយ។ អ្នកទៅរូងណា?",
+  "Le plafond craque ! Pose trois étais : vrai ou faux ?": "ពិដានជិតបាក់ហើយ! ត្រូវ ឬខុស?",
+  "Un filon ! Frappe le bon mot dans la roche.": "មានរ៉ែ! វាយពាក្យដែលត្រូវ។",
+  "Un coffre oublié. Remets les paires ensemble pour l'ouvrir.": "មានហិបមួយ។ ផ្គូផ្គងពាក្យ ដើម្បីបើកវា។",
+  "Faire demi-tour": "ត្រឡប់ក្រោយ",
+  "Il fait noir…": "ងងឹតហើយ…",
+  "Reprendre la bougie": "យកទៀនវិញ",
+  "Avancer quand même": "ទៅមុខទៀត",
+  "Prendre son trésor": "យកមាស",
+  "Redescendre": "ចុះម្ដងទៀត",
+  "Remonter à l'air libre": "ឡើងទៅខាងក្រៅ",
+  "Se dégager": "ចេញពីទីនេះ",
+  "L'étai tient bon.": "ល្អណាស់!",
+  "Le Lustre du Bastion": "ចង្កៀងទៀននៃបន្ទាយ",
+  "Belle remontée !": "ល្អណាស់!",
+  "Coffre à ouvrir !": "បើកហិប!",
+  "Les règles de la mine": "ច្បាប់នៃអណ្តូងរ៉ែ",
+  "Plus de lumière": "អស់ពន្លឺហើយ"
  },
  "rx": [
   [
@@ -1730,6 +1754,18 @@
   [
    "^(\\d+) en or$",
    "ពានមាស #1"
+  ],
+  [
+   "^Étage (\\d+)$",
+   "ជាន់ទី#1"
+  ],
+  [
+   "^Palier (\\d+)$",
+   "ជាន់ទី#1"
+  ],
+  [
+   "^Coffre d(?:u|')(?: ?)(.+)$",
+   "ហិប $1"
   ]
  ],
  "lecon": [

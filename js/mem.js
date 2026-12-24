@@ -73,6 +73,12 @@ export function memTouch(c, it, ok) {
   if (!a) return 0; words(); const k = memKey(a), w = BY.get(k); return w && norm(w.km) === norm(a) && c.mem[k] ? memAnswer(c, k, ok) : 0;
 }
 
+// Le mot du lexique sur lequel porte une question (sa réponse, ou le mot à traduire) ; rien si c'est une phrase
+export function memWord(it) {
+  const a = it.t === 't' ? it.a?.[0] : it.t === 'd' || it.t === 'l' ? it.say : it.t === 'c' ? (/[ក-៿]/.test(it.a) ? it.a : it.q) : null; if (!a || typeof a !== 'string') return null;
+  words(); const w = BY.get(memKey(a)); return w && norm(w.km) === norm(a) ? { k: w.k, km: w.km, fr: w.fr } : null;
+}
+
 /* ---------- La séance ---------- */
 const syn = (a, b) => a === b || a.split(/[,(]/)[0].trim() === b.split(/[,(]/)[0].trim();
 function distract(w, pool, by, n = 3) {   // mots de la même unité d'abord, jamais un synonyme ni un mot qui se prononce pareil
@@ -107,8 +113,8 @@ export function memTier(c) { const n = memSolid(c); let up = null; while ((c.mem
 
 /* ---------- Écrans ---------- */
 export function memBarHTML(c) {   // partie A2 : la carte n'a pas de tuiles d'outils
-  if (!memOpen(c) || !c.mem) return ''; const n = memDue(c).length, e = Object.keys(c.errors).length; if (!known(c).length) return '';
-  return `<button class="pathbar" data-mem style="--pc:#e8c36a">${icon('sp_glyph', { frame: false, size: 30, color: '#e8c36a' })}<span class="grow"><span class="small muted">La Stèle</span><b>${n ? `${Math.min(n, SESSION)} mot${n > 1 ? 's' : ''} à raviver` : 'Tous tes mots tiennent'}</b>${e ? `<span class="small muted">${e} erreur${e > 1 ? 's' : ''} à revoir</span>` : ''}</span><i class="chev">›</i></button>`;
+  if (!memOpen(c) || !c.mem) return ''; const n = memDue(c).length, none = !known(c).length; if (none) return '';
+  return `<button class="pathbar" data-mem style="--pc:#e8c36a">${icon('sp_glyph', { frame: false, size: 30, color: '#e8c36a' })}<span class="grow"><span class="small muted">La Stèle</span><b>${n ? `${Math.min(n, SESSION)} mot${n > 1 ? 's' : ''} à raviver` : 'Tous tes mots tiennent'}</b></span><i class="chev">›</i></button>`;
 }
 let face = null, sel = null;
 const when = d => { const n = d - dayNum(); return n <= 0 ? 'à raviver' : n === 1 ? 'revient demain' : n < 14 ? `revient dans ${n} jours` : n < 60 ? `revient dans ${Math.round(n / 7)} semaines` : `revient dans ${Math.round(n / 30)} mois`; };
@@ -120,10 +126,10 @@ export function memView(keep) {
     ${K.length ? `<div class="mbar" role="img" aria-label="${solid} mots solides sur ${K.length}">${by.map((n, s) => n ? `<i style="flex:${n};background:${BAR[s]}"></i>` : '').join('')}</div>
     <p class="small center" style="margin:6px 0 12px"><b>${solid}</b> mot${solid > 1 ? 's' : ''} solide${solid > 1 ? 's' : ''} sur ${K.length}${nx ? ` <span class="muted">· palier à ${nx[0]} : « ${esc(nx[1])} »</span>` : ''}</p>
     ${due.length ? `<button class="btn block" data-go>Raviver ${Math.min(due.length, SESSION)} mot${due.length > 1 ? 's' : ''}</button>` : '<button class="btn ghost block" data-go>Tout tient. S\'entraîner quand même</button>'}
-    ${errs ? `<button class="btn ghost block" data-err style="margin-top:8px">Revoir mes erreurs · ${errs}</button>` : ''}
+    ${errs ? `<button class="btn ghost block" data-err style="margin-top:8px">Mine aux erreurs · ${errs}</button>` : ''}
     <div class="stface"><button data-face="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Face précédente">‹</button><span><b>${esc(face.code)}</b> ${esc(face.title)}</span><button data-face="1" ${i >= U.length - 1 ? 'disabled' : ''} aria-label="Face suivante">›</button></div>
     <div class="stinfo" aria-live="polite">${info(c)}</div>
-    <div class="stele"><div class="stw">${F.map(w => { const [s, d] = get(c, w.k); return `<button class="km ${d <= t ? 'fade' : ''} ${s >= 5 ? 'gold' : ''} ${sel === w.k ? 'on' : ''}" data-w="${w.k}" style="color:${STG[s][1]}">${esc(w.km)}</button>`; }).join('')}</div></div>` : `<div class="panel center"><p>La pierre est encore vierge. Termine une quête : ses mots viendront s'y graver.</p></div>${errs ? `<button class="btn ghost block" data-err>Revoir mes erreurs · ${errs}</button>` : ''}`}` + UI.tabsHTML();
+    <div class="stele"><div class="stw">${F.map(w => { const [s, d] = get(c, w.k); return `<button class="km ${d <= t ? 'fade' : ''} ${s >= 5 ? 'gold' : ''} ${sel === w.k ? 'on' : ''}" data-w="${w.k}" style="color:${STG[s][1]}">${esc(w.km)}</button>`; }).join('')}</div></div>` : `<div class="panel center"><p>La pierre est encore vierge. Termine une quête : ses mots viendront s'y graver.</p></div>${errs ? `<button class="btn ghost block" data-err>Mine aux erreurs · ${errs}</button>` : ''}`}` + UI.tabsHTML();
   UI.wireTabs(); $('[data-back]').onclick = () => UI.back(); $('[data-mhelp]').onclick = () => UI.modal(`<h2>La Stèle</h2><ul class="how small"><li>Un mot appris revient après 1 jour, puis 3 jours, 1 semaine, 3 semaines et 2 mois. Ensuite, il est gravé.</li><li>Réussi : il tient plus longtemps. Raté : il revient demain, un peu effacé.</li><li>Plus un mot est solide, plus l'exercice est exigeant : écouter, lire, retrouver, puis écrire.</li><li>Un mot retrouvé dans une quête ou un combat compte aussi.</li><li>Chaque palier donne un titre, et +2 % d'XP et de pièces pour toujours.</li></ul><p class="small">${STG.map(([n, col]) => `<span style="white-space:nowrap;margin-right:14px"><i style="color:${col};font-style:normal">●</i> ${n}</span>`).join(' ')}</p>`, [{ t: 'Compris' }]);
   $('[data-go]')?.addEventListener('click', () => UI.run(memItems(c, SESSION, !due.length))); $('[data-err]')?.addEventListener('click', () => UI.review());
   $$('[data-face]').forEach(b => b.onclick = () => { face = U[i + +b.dataset.face]; sel = null; sfx('tap'); keepScroll(() => memView(true)); });
