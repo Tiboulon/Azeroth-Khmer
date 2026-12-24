@@ -490,7 +490,6 @@
   "Si tu meurs, tu repars du premier.": "បើស្លាប់ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។",
   "Gantelet réussi !": "ឈ្នះទាំងអស់ហើយ!",
   "pas de soin": "គ្មានជីវិតថែម",
-  "Les boss vaincus vont revenir un par un, chacun avec sa capacité.": "បូសដែលចាញ់ហើយនឹងត្រឡប់មកវិញម្ដងមួយៗ ជាមួយសមត្ថភាពរបស់ខ្លួន។",
   "Aucune erreur : tes PV sont déjà pleins": "គ្មានកំហុស៖ ជីវិតពេញហើយ",
   "Une seule erreur : tes PV sont déjà pleins": "ខុសតែម្ដង៖ ជីវិតពេញហើយ",
   "Le donjon est conquis à 100 %.": "អ្នកឈ្នះគុហានេះ ១០០ %។",
@@ -500,10 +499,7 @@
   "Une question sur deux, sa carapace protège le boss : ta bonne réponse ne le blesse pas, et une erreur te coûte quand même.": "រៀងរាល់ ២ សំណួរ ស្នូកការពារបូស៖ ឆ្លើយត្រូវក៏វាមិនឈឺ តែបើខុស អ្នកនៅតែខាត។",
   "Deux erreurs pendant son retour, et tu meurs, quelle que soit ta vie.": "ខុសពីរដងពេលវានៅទីនេះ អ្នកស្លាប់ភ្លាម។",
   "Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.": "សសរពីរការពារបូស៖ ឆ្លើយត្រូវ ២ ដងដំបូង ដើម្បីរំលត់វា។ ខុសម្ដង សសរមួយភ្លឺវិញ។",
-  "attend son tour": "កំពុងរង់ចាំ",
-  "Porte-lui un coup pour le renvoyer": "វាយវាម្ដង ដើម្បីឲ្យវាទៅវិញ",
   "Son armure le protège encore : un coup de plus à porter.": "គ្រឿងសឹកការពារវា៖ ត្រូវវាយថែមម្ដង។",
-  "Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.": "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗមានជីវិត និងសមត្ថភាពរបស់ខ្លួន។",
   "Mots mêlés du jour": "ពាក្យលាក់ប្រចាំថ្ងៃ",
   "Six mots cachés, d'abord ceux qui s'effacent": "ពាក្យលាក់ប្រាំមួយ ពាក្យដែលអ្នកជិតភ្លេចមុនគេ",
   "Retrouve les six mots cachés. Touche la première puis la dernière case, ou glisse.": "រកពាក្យលាក់ទាំងប្រាំមួយ។ ចុចប្រអប់ទីមួយ រួចប្រអប់ចុងក្រោយ ឬអូស។",
@@ -756,7 +752,29 @@
   "Tu es en avance sur ton chemin : une part de l'XP devient": "អ្នកដើរលឿនជាងផ្លូវ៖ XP មួយផ្នែកក្លាយជា",
   "L'unité suivante est débloquée.": "មេរៀនបន្ទាប់បើកហើយ។",
   "+4 % d'XP, +10 % d'or": "XP +៤ % ប្រាក់ +១០ %",
-  "+10 % d'XP, +25 % d'or": "XP +១០ % ប្រាក់ +២៥ %"
+  "+10 % d'XP, +25 % d'or": "XP +១០ % ប្រាក់ +២៥ %",
+  "Quelle âme appelles-tu ?": "អ្នកចង់ហៅព្រលឹងណា?",
+  "À la moitié de sa vie, tu appelleras une de ces âmes.": "ពេលគាត់នៅសល់ជីវិតពាក់កណ្ដាល អ្នកនឹងហៅព្រលឹងមួយ។",
+  "Chaque boss vaincu te laisse son âme. Au milieu du dernier combat, tu en appelles une, une seule.": "បូសដែលចាញ់ម្នាក់ៗទុកព្រលឹងឲ្យអ្នក។ ពាក់កណ្ដាលការប្រយុទ្ធចុងក្រោយ អ្នកហៅបានតែមួយគត់។",
+  "Poison": "ពិស",
+  "Silence": "ស្ងាត់",
+  "Soin": "ព្យាបាល",
+  "Bouclier": "ខែល",
+  "Rage": "កំហឹង",
+  "Ruse": "ល្បិច",
+  "Tes 3 prochaines bonnes réponses retirent 1 cran de plus.": "ចម្លើយត្រូវ ៣ ខាងមុខ ដកឈាមបូស ១ ថែម។",
+  "Pendant 3 questions, le boss n'attaque plus et sa capacité se tait.": "ក្នុងសំណួរ ៣ បូសមិនវាយ ហើយមិនប្រើអំណាចទេ។",
+  "Tu récupères tout de suite 40 % de ta vie.": "អ្នកបានឈាមវិញ ៤០ % ភ្លាម។",
+  "Les 2 prochains coups du boss ne te font rien.": "ការវាយ ២ ដងខាងមុខរបស់បូស មិនធ្វើឲ្យអ្នកឈឺទេ។",
+  "Ta prochaine bonne réponse porte 3 coups.": "ចម្លើយត្រូវបន្ទាប់ វាយបាន ៣ ដង។",
+  "Sur 3 questions, une mauvaise réponse disparaît.": "ក្នុងសំណួរ ៣ ចម្លើយខុសមួយបាត់ទៅ។",
+  "Le poison coule dans ses veines.": "ពិសចូលក្នុងឈាមគាត់ហើយ។",
+  "Le boss ne bouge plus.": "បូសលែងកម្រើកហើយ។",
+  "Tes blessures se referment.": "របួសរបស់អ្នកជាហើយ។",
+  "Un bouclier d'ombre t'entoure.": "ខែលស្រមោលការពារអ្នក។",
+  "La rage du vaincu passe dans ton bras.": "កំហឹងរបស់គាត់ចូលក្នុងដៃអ្នក។",
+  "Tu vois clair dans ses pièges.": "អ្នកមើលឃើញល្បិចរបស់គាត់។",
+  "se tait encore une question": "ស្ងាត់មួយសំណួរទៀត"
  },
  "rx": [
   [
@@ -1472,10 +1490,6 @@
    "ជីវិត +$1 %"
   ],
   [
-   "^(.+) rappelle un vaincu$",
-   "$1 ហៅបូសចាស់មកវិញ"
-  ],
-  [
    "^Aucune erreur : \\+(\\d+) PV$",
    "គ្មានកំហុស៖ +$1 PV"
   ],
@@ -1546,10 +1560,6 @@
   [
    "^Une question sur deux, une charge : (\\d+) secondes .*$",
    "រៀងរាល់ ២ សំណួរ វាបុក៖ អ្នកមាន #1 វិនាទី (សរសេរ៖ ពីរដង)។"
-  ],
-  [
-   "^Porte-lui (\\d+) coups pour le renvoyer$",
-   "វាយវា #1 ដង ដើម្បីឲ្យវាទៅវិញ"
   ],
   [
    "^Un indice : « (.+) »\\.$",
@@ -1798,6 +1808,14 @@
   [
    "^(\\S+) s'ouvre au niveau (\\d+)\\.$",
    "$1 បើកនៅកម្រិត #2។"
+  ],
+  [
+   "^se tait encore (\\d+) questions$",
+   "ស្ងាត់ #1 សំណួរទៀត"
+  ],
+  [
+   "^Âme d(?:e |')(.+)$",
+   "ព្រលឹងរបស់ @1"
   ]
  ],
  "lecon": [

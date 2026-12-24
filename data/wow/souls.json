@@ -1,0 +1,180 @@
+{
+ "_note": "Le Gantelet : l'âme laissée par chaque boss vaincu (tous sauf le dernier). Six familles, toujours la même icône et la même couleur.",
+ "ask": {
+  "fr": "Quelle âme appelles-tu ?",
+  "km": "អ្នកចង់ហៅព្រលឹងណា?"
+ },
+ "fam": {
+  "poison": {
+   "name": "Poison",
+   "km": "ពិស",
+   "icon": "g_poison_bottle",
+   "color": "#8fdc7a",
+   "desc": "Tes 3 prochaines bonnes réponses retirent 1 cran de plus.",
+   "done": "Le poison coule dans ses veines."
+  },
+  "silence": {
+   "name": "Silence",
+   "km": "ស្ងាត់",
+   "icon": "e_mute",
+   "color": "#8fd0ff",
+   "desc": "Pendant 3 questions, le boss n'attaque plus et sa capacité se tait.",
+   "done": "Le boss ne bouge plus."
+  },
+  "soin": {
+   "name": "Soin",
+   "km": "ព្យាបាល",
+   "icon": "heart",
+   "color": "#ff9a9a",
+   "desc": "Tu récupères tout de suite 40 % de ta vie.",
+   "done": "Tes blessures se referment."
+  },
+  "bouclier": {
+   "name": "Bouclier",
+   "km": "ខែល",
+   "icon": "e_shield",
+   "color": "#ffd27a",
+   "desc": "Les 2 prochains coups du boss ne te font rien.",
+   "done": "Un bouclier d'ombre t'entoure."
+  },
+  "rage": {
+   "name": "Rage",
+   "km": "កំហឹង",
+   "icon": "g_enrage",
+   "color": "#ff8a5a",
+   "desc": "Ta prochaine bonne réponse porte 3 coups.",
+   "done": "La rage du vaincu passe dans ton bras."
+  },
+  "ruse": {
+   "name": "Ruse",
+   "km": "ល្បិច",
+   "icon": "g_fox_head",
+   "color": "#d9a8ff",
+   "desc": "Sur 3 questions, une mauvaise réponse disparaît.",
+   "done": "Tu vois clair dans ses pièges."
+  }
+ },
+ "by": {
+  "rfc": {
+   "oggleflint": "silence",
+   "jergosh": "ruse",
+   "bazzalan": "poison"
+  },
+  "stockade": {
+   "targorr": "ruse",
+   "kam": "rage",
+   "hamhock": "silence"
+  },
+  "wc": {
+   "anacondra": "ruse",
+   "pythas": "poison",
+   "cobrahn": "soin"
+  },
+  "dm": {
+   "rhahkzor": "rage",
+   "gilnid": "bouclier",
+   "cookie": "poison"
+  },
+  "rfk": {
+   "aggem": "soin",
+   "jargba": "silence",
+   "ramtusk": "bouclier"
+  },
+  "smgy": {
+   "vishas": "rage",
+   "ironspine": "bouclier",
+   "azshir": "silence"
+  },
+  "gnomer": {
+   "viscous": "poison",
+   "electro": "silence",
+   "pummeler": "rage"
+  },
+  "bfd": {
+   "ghamoo": "bouclier",
+   "sarevess": "ruse",
+   "kelris": "silence"
+  },
+  "sfk": {
+   "razorclaw": "rage",
+   "silverlaine": "ruse",
+   "fenrus": "poison"
+  },
+  "rfd": {
+   "tutenkash": "poison",
+   "mordresh": "rage",
+   "glutton": "soin"
+  },
+  "smcath": {
+   "loksey": "ruse",
+   "doan": "bouclier",
+   "herod": "rage"
+  },
+  "ulda": {
+   "revelosh": "silence",
+   "ironaya": "bouclier",
+   "grimlok": "ruse"
+  },
+  "zf": {
+   "zumrah": "soin",
+   "antusul": "ruse",
+   "gahzrilla": "silence"
+  },
+  "mara1": {
+   "vyletongue": "ruse",
+   "razorlash": "silence"
+  },
+  "mara2": {
+   "landslide": "bouclier",
+   "celebras": "soin"
+  },
+  "st1": {
+   "atalalarion": "rage",
+   "jammalan": "silence"
+  },
+  "st2": {
+   "weaver": "silence",
+   "hazzas": "soin"
+  },
+  "brd1": {
+   "roccor": "bouclier",
+   "grebmar": "rage"
+  },
+  "brd2": {
+   "angerforge": "bouclier",
+   "magmus": "rage"
+  },
+  "dme": {
+   "pusillin": "ruse",
+   "lethtendris": "silence"
+  },
+  "dmn": {
+   "kreeg": "soin",
+   "kromcrush": "rage"
+  },
+  "dmw": {
+   "tendris": "soin",
+   "immolthar": "bouclier"
+  },
+  "lbrs": {
+   "voshgajin": "ruse",
+   "smolderweb": "poison"
+  },
+  "ubrs": {
+   "rend": "rage",
+   "labete": "silence"
+  },
+  "scholo": {
+   "krastinov": "soin",
+   "ras": "silence"
+  },
+  "strat": {
+   "willey": "rage",
+   "galford": "ruse"
+  },
+  "aq20": {
+   "kurinnaxx": "ruse",
+   "rajaxx": "rage"
+  }
+ }
+}

@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.106.0 — Le Gantelet : les âmes
+*24 décembre 2026*
+
+- Dans le Gantelet, les boss vaincus ne reviennent plus. Chacun te laisse son âme.
+- À la moitié de la vie du dernier boss, tout s'arrête, chrono compris, et tu appelles une âme, une seule. Les autres s'en vont.
+- Six familles, toujours la même icône et la même couleur : Poison, Silence, Soin, Bouclier, Rage et Ruse. Leur nom se lit et s'entend en khmer.
+- Le combat est plus court. En échange, le dernier boss frappe plus fort et le soin entre deux boss est un peu plus petit : 25 % sans erreur, 10 % avec une seule.
+- En combat, quand la capacité d'un boss se tait, son panneau le dit et compte les questions qui restent.
+
 ## 0.105.0 — L'XP au bon rythme
 *24 décembre 2026*
 

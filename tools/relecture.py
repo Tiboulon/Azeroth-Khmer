@@ -211,6 +211,8 @@ def bastion():
     out += [(B['dice']['bid']['3x4'], 'Annonce aux dés : trois dés montrent un 4', 'Dés menteurs'), (B['haggle']['price']['65'], 'Je demande 65 pièces d\'argent.', 'Marchandage')]
     M = J('wow/mine.json')
     out += [(x['k'], x['fr'], 'Mine aux erreurs : kobolds') for L in M['say'].values() if isinstance(L, list) for x in L] + [(x['km'], x['fr'], 'Mine aux erreurs') for x in M['floors'] + M['finds']]
+    S = J('wow/souls.json')
+    out += [(S['ask']['km'], S['ask']['fr'], 'Gantelet : les âmes')] + [(x['km'], x['name'], 'Gantelet : les âmes') for x in S['fam'].values()]
     return list({x[0]: x for x in out}.values())
 group('bastion', 'បន្ទាយ', 'Bâtiments du Bastion', bastion())
 group('craft', 'មុខរបរ', 'Métiers', crafts())

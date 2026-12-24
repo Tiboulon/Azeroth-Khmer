@@ -2146,35 +2146,11 @@ function startRevenge() {
 }
 /* ============ Le Gantelet : tous les boss d'un donjon dans un seul combat ============ */
 // Dernier défi de chaque donjon, ouvert par la traversée sans mourir. À la clé : la relique du donjon (data/wow/relics.json).
-const RUSH = window.__rush = { n: 6, last: 7, breath: [.3, .15], k: .85 };   // breath : soin mérité (aucune erreur, une seule) ; k : coups plus forts que dans le donjon normal
-// Le dernier boss rappelle les vaincus : at = part de sa vie à laquelle chacun revient ; len = vie de celui qui revient, en coups.
-// Un boss rappelé a sa propre barre : celle du dernier boss ne bouge pas pendant ce temps, et ne remonte jamais.
-const ECHO = { at: { 1: [.6], 2: [.75, .4], 3: [.85, .6, .35] }, len: { 1: 3, 2: 3, 3: 2 } };
-// Capacités adaptées à un retour de 2 ou 3 coups : ce qui tombait « toutes les 3 questions » ou « à mi-vie » agit tout de suite.
-// st : état de départ de la capacité ; hp : crans ajoutés à la vie du boss rappelé (négatif quand sa capacité absorbe déjà des coups) ; les autres champs remplacent ceux de la capacité.
-const ECHOES = {
-  enrage: () => ({ desc: 'Enragé dès son retour : tes erreurs coûtent le double.' }),
-  molten: m => ({ every: 2, desc: `Une question sur deux est en fusion : une erreur dessus coûte ${m.dmg} PV.` }),
-  totem: () => ({ every: 2, say: '🌿 Le totem soigne le boss (+1 cran)', desc: 'Une question sur deux, son totem soigne le boss d\'un cran, sauf si tes 2 dernières réponses étaient justes.' }),
-  surge: m => ({ every: 2, desc: `Une question sur deux, une décharge te coûte ${m.dmg} PV, sauf si tes 2 dernières réponses étaient justes.` }),
-  shell: () => ({ every: 2, desc: 'Une question sur deux, sa carapace protège le boss : ta bonne réponse ne le blesse pas, et une erreur te coûte quand même.' }),
-  recall: m => ({ every: 2, desc: `Une question sur deux, une question ratée dans ce combat revient. Réussis-la : coup critique. Rate-la encore : tu perds ${m.dmg} PV de plus.` }),
-  armor: () => ({ hp: 1, desc: 'Son armure le protège encore : un coup de plus à porter.' }),
-  deathword: () => ({ max: 2, desc: 'Deux erreurs pendant son retour, et tu meurs, quelle que soit ta vie.' }),
-  bubble: m => ({ hp: -1, st: { bubbled: true, bubble: m.hits }, desc: `Sa bulle protège le boss : il faut ${m.hits} bonnes réponses d'affilée pour la crever. Une erreur la répare.` }),
-  stoneskin: m => ({ desc: `Seules les réponses rapides entament la pierre : moins de ${m.sec} secondes (${m.sec * 2} pour écrire).` }),
-  pack: m => ({ every: 99, desc: `Ses molosses t'entourent : une erreur coûte ${m.dmg} PV de plus par chien. Une bonne réponse en chasse un.` }),
-  adds: m => ({ hp: -1, st: { adds: m.n, addsN: 99 }, desc: `Avec ${m.n} soldats : chacun te coûte ${m.dmg} PV par question et protège le boss. Une bonne réponse en abat un.` }),
-  pylons: () => ({ hp: -1, n: 2, desc: 'Deux pylônes protègent le boss : tes 2 premières bonnes réponses les éteignent sans le blesser. Une erreur en rallume un.' }),
-  crush: () => ({ desc: 'Chaque erreur te coûte aussi 10 PV maximum, tant qu\'il est là.' }),
-  nova: m => m.bomb ? { bomb: { ...m.bomb, every: 2 }, desc: `${m.seconds} secondes par question (le double pour écrire). Une question sur deux, un boulet : ${m.bomb.seconds} secondes, et une erreur coûte ${m.bomb.dmg} PV.` } : m.every ? { every: 2, desc: `Une question sur deux, une charge : ${m.seconds} secondes pour répondre (le double pour écrire).` } : {},
-};
-function echoOf(mech) {
-  const m = mech?.id === 'phases' ? mech.list[0] : mech; if (!m) return { M: null };
-  const { st = {}, hp = 0, ...x } = ECHOES[m.id]?.(m) || {};
-  return { M: { ...m, ...x }, st, hp };
-}
-// état propre à la capacité d'un boss : remis à zéro à chaque nouveau boss, mis de côté pendant un rappel
+const SOUL = window.__soul = { heal: .4, shield: 2 };
+const RUSH = window.__rush = { n: 6, last: 9, breath: [.25, .1], k: .85, fin: .5 };   // breath : soin mérité (aucune erreur, une seule) ; k : coups plus forts que dans le donjon normal
+// Les âmes (data/wow/souls.json) : chaque boss vaincu laisse la sienne. À la moitié de la vie du dernier boss, le combat s'arrête et on en appelle une, une seule fois.
+const soulFam = (did, bid) => { const f = D.souls?.by?.[did]?.[bid]; return f ? { id: f, ...D.souls.fam[f] } : null; };
+// état propre à la capacité d'un boss : remis à zéro à chaque nouveau boss
 const MECH0 = () => ({ errs: 0, chain: 0, stacks: 0, shrink: 0, flag: '', heat: 0, dogs: null, packAt: null, zombies: 0, bubble: 0, bubbled: false, joined: false, rezzed: false, adds: 0, addsN: 0, pyl: null, cry: 0, awake: 0,
   cleave: 0, taunt: false, charge: 0, streak: 0, wound: false, small: null, iced: null, para: false, paraQ: null, ed: null, phase: null, gazeOff: false, fbGone: false, noHit: false });
 const relicOf = did => D.relics?.[did] || null;
@@ -2184,34 +2160,51 @@ const FXTXT = { hp: v => `+${pc1(v)} % de points de vie`, crit: v => `+${pc1(v)}
 const pc1 = v => (v * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
 const relicFxTxt = r => Object.entries(r.fx).map(([k, v]) => FXTXT[k](v)).join(' · ');
 // Transition : le boss vaincu se brise, le suivant surgit. Trois mises en scène (fendu, aspiré, dernier boss).
-function gauntletFx({ prev, next, n, total, heal, errs, did, desc, echo, len }) {
-  const t = dungTheme(did) || {}, last = !echo && n === total - 1, v = echo ? 'vg' : last ? 'vf' : n === 0 ? 'v0' : n % 2 ? 'v1' : 'v2', col = echo ? '#a8dcff' : last ? '#ffcf5a' : t.c || '#e05b4b';
+function gauntletFx({ prev, next, n, total, heal, errs, did, desc, souls = [] }) {
+  const t = dungTheme(did) || {}, last = n === total - 1, v = last ? 'vf' : n === 0 ? 'v0' : n % 2 ? 'v1' : 'v2', col = last ? '#ffcf5a' : t.c || '#e05b4b';
   return new Promise(res => {
     const o = document.createElement('div'); o.className = `gaunt ${v}`; o.style.cssText = `--sc:${col};--gb:${t.bg || '#1a0d0a'}`;
     const em = (b, s, c2) => icon(b.icon || 'boss', { frame: false, size: s, color: c2 });
     o.innerHTML = `<div class="gbg">${gateArt(t, did)}${fxCanvas(did, t)}</div><div class="gvig"></div>
       ${prev ? `<div class="gtko"><div class="ghalf a">${em(prev, 132, '#d8c7a8')}</div><div class="ghalf b">${em(prev, 132, '#d8c7a8')}</div><i class="gslash"></i><div class="gkn"><s>${esc(prev.name)}</s><b>Vaincu</b></div></div>` : ''}
       <div class="gfx"><i class="gflash"></i><i class="gring"></i><i class="gring r2"></i><div class="grays"></div></div><div class="gin"><div class="gem">${em(next, 150, col)}</div>
-        <div class="gtst">${echo ? `${esc(echo)} rappelle un vaincu` : last ? 'Dernier boss' : `Boss ${n + 1} sur ${total}`}</div><h2>${esc(next.name)}</h2>
-        ${echo ? `<p class="gback">${len > 1 ? `Porte-lui ${len} coups pour le renvoyer` : 'Porte-lui un coup pour le renvoyer'}</p>` : `<div class="gpips">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'ko' : i === n ? 'on' : ''}"></i>`).join('')}</div>`}
-        ${next.mechanic ? `<p class="gmec"><b>${esc(next.mechanic.name)}</b><span>${esc(desc)}</span></p>` : ''}${last && prev ? `<p class="gmec gcall">Les boss vaincus vont revenir un par un, chacun avec sa capacité.</p>` : ''}${errs == null ? '' : errs > 1 ? `<p class="gheal no">${errs} erreurs : pas de soin cette fois</p>` : `<p class="gheal">${errs ? 'Une seule erreur' : 'Aucune erreur'} : ${heal > 0 ? `+${heal} PV` : 'tes PV sont déjà pleins'}</p>`}
-        <button class="btn gnext" data-gnext>${echo ? 'Affronter' : n ? 'Enchaîner' : 'Entrer'}</button></div>`;
+        <div class="gtst">${last ? 'Dernier boss' : `Boss ${n + 1} sur ${total}`}</div><h2>${esc(next.name)}</h2>
+        <div class="gpips">${Array.from({ length: total }, (_, i) => souls[i] && i < n ? `<em class="${i === n - 1 ? 'new' : ''}" style="--fc:${souls[i].color}">${icon(souls[i].icon, { frame: false, size: 20, color: souls[i].color })}</em>` : `<i class="${i < n ? 'ko' : i === n ? 'on' : ''}"></i>`).join('')}</div>
+        ${next.mechanic ? `<p class="gmec"><b>${esc(next.mechanic.name)}</b><span>${esc(desc)}</span></p>` : ''}${last && prev ? `<p class="gmec gcall">À la moitié de sa vie, tu appelleras une de ces âmes.</p>` : ''}${errs == null ? '' : errs > 1 ? `<p class="gheal no">${errs} erreurs : pas de soin cette fois</p>` : `<p class="gheal">${errs ? 'Une seule erreur' : 'Aucune erreur'} : ${heal > 0 ? `+${heal} PV` : 'tes PV sont déjà pleins'}</p>`}
+        <button class="btn gnext" data-gnext>${n ? 'Enchaîner' : 'Entrer'}</button></div>`;
     document.body.append(o); runFx(); if (prev) { sfx('crit'); setTimeout(() => sfx('gong'), 1050); } else sfx('gong'); navigator.vibrate?.(prev ? [70, 500, 120] : 90);
     let done = false; $('[data-gnext]', o).onclick = () => { if (done) return; done = true; sfx(last ? 'epic' : 'tap'); o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 320); };
+  });
+}
+// Le choix de l'âme : le combat et son chrono sont arrêtés. Un toucher suffit ; les autres âmes s'en vont.
+function soulChoice({ did, boss, souls }) {
+  const t = dungTheme(did) || {}, A = D.souls.ask, two = !(me().opts.kmAll && a2Mode(me()) === 'hard');   // interface tout en khmer : pas deux fois le même mot
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'gaunt vs'; o.style.cssText = `--sc:#ffcf5a;--gb:${t.bg || '#1a0d0a'}`;
+    o.innerHTML = `<div class="gbg">${gateArt(t, did)}</div><div class="gvig"></div><div class="gfx"><i class="gflash"></i><i class="gring"></i></div><div class="gin">
+      <div class="shalf"><span>${icon(boss.icon || 'boss', { frame: false, size: 34, color: '#ffcf5a' })}</span><div><b>${esc(boss.name)}</b><div class="bar boss"><i style="width:50%"></i></div></div></div>
+      <h2>${esc(A.fr)}</h2>${two ? `<p class="sask">${kmHTML(A.km)}</p>` : ''}
+      <div class="souls">${souls.map((x, i) => `<button class="soul" data-soul="${x.id}" style="--fc:${x.color};--i:${i}"><span class="sico">${icon(x.icon, { frame: false, size: 38, color: x.color })}</span><span class="stx"><b>${esc(x.name)}${two ? ` ${kmHTML(x.km)}` : ''}</b><span>${esc(x.desc)}</span><small>${icon(x.bi || 'boss', { frame: false, size: 14, color: '#b9a58a' })} Âme ${/^[AEIOUYÉÈÊÂ]/i.test(x.from) ? 'd\'' : 'de '}${esc(x.from)}</small></span></button>`).join('')}</div></div>`;
+    document.body.append(o); sfx('gong'); navigator.vibrate?.([60, 60, 60]); const t0 = Date.now(); let done = false;
+    $$('[data-soul]', o).forEach(b => b.onclick = () => {
+      if (done || Date.now() - t0 < 450) return; done = true;   // le toucher de la question d'avant ne choisit pas à ta place
+      const f = souls.find(x => x.id === b.dataset.soul); sfx('spell'); if (f.km) speak(f.km); navigator.vibrate?.(90);
+      $$('[data-soul]', o).forEach(x => x.classList.add(x === b ? 'pick' : 'gone')); setTimeout(() => o.classList.add('out'), 1050); setTimeout(() => { o.remove(); res(f); }, 1350);
+    });
   });
 }
 function startGauntlet(u) {
   goPart(partOfUnit(u));
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, r = relicOf(did), got = relicGot(c, did), L = d.bosses.length;
-  themeOn(t, did); const pb = potBtn(c), hp = maxHP(c), tier = b => bossTier(c, { ...u, noHero: true }, b) + RUSH.k, K = dmgK(u.levels[1], tier(d.bosses[L - 1]));
+  themeOn(t, did); const pb = potBtn(c), hp = maxHP(c), tier = b => bossTier(c, { ...u, noHero: true }, b) + RUSH.k + (b === d.bosses[L - 1] ? RUSH.fin : 0), K = dmgK(u.levels[1], tier(d.bosses[L - 1]));
   modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), 'Le Gantelet', esc(d.name), `<span class="mico">${icon('g_battle_axe', { size: 52, color: '#ffcf5a', bg: t.bg || '#3a1410' })}</span>`)}
     <div class="gline">${d.bosses.map(b => `<span>${icon(bossIcon(did, b), { frame: false, size: 34, color: t.c || '#e05b4b' })}<small>${esc(b.name)}</small></span>`).join('')}</div>
     <p data-ui>Les ${L} boss du donjon, l'un après l'autre, dans <b>un seul combat</b>. Quand l'un tombe, le suivant arrive avec sa propre capacité.</p>
-    <ul class="small gul"><li>Tu pars avec tous tes PV (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes PV, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.</li><li>Si tu meurs, tu repars du premier.</li></ul>
+    <ul class="small gul"><li>Tu pars avec tous tes PV (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes PV, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Chaque boss vaincu te laisse son âme. Au milieu du dernier combat, tu en appelles une, une seule.</li><li>Si tu meurs, tu repars du premier.</li></ul>
     ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
     if (x === 2) { buyPotion(c); return startGauntlet(u); }
     if (x !== 1) return;
-    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: b.mechanic?.id === 'exam' ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
+    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: b.mechanic?.id === 'exam' ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
     await gauntletFx({ next: rush[0].boss, n: 0, total: L, heal: 0, did, desc: b0desc(rush[0], u) });
     const { boss, ...one } = rush[0];
     runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: RUSH.breath, ...one, boss, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
@@ -2344,7 +2337,7 @@ function runSession(cfg) {
     if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${sc(R.stacks * M.n)} PV par question)`;
     if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${sc(M.steps[Math.min(R.chain, M.steps.length - 1)])}`;
     if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${sc(20 + M.step * R.errs)}`;
-    if (mid === 'enrage' && (R.echo || R.bossHP <= R.bossMax / 2)) return ' · 😡 ENRAGÉ';
+    if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) return ' · 😡 ENRAGÉ';
     if (mid === 'nova' && M.half && R.bossHP <= R.bossMax / 2) return ` · ${M.half} s par question !`;
     if (mid === 'nova' && M.freeze) return ` · ❄️ gel : ${Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs)} s`;
     if (mid === 'plague') return ' · 🤢 soins ÷ 2';
@@ -2355,7 +2348,7 @@ function runSession(cfg) {
     if (mid === 'cleaver') return ` · 🔪 prochaine erreur : −${sc(M.base + M.step * (R.cleave || 0))}`;
     if (mid === 'taunt' && R.taunt) return ` · 😤 ${bn} ricane : ta prochaine réponse ne le blessera pas`;
     if (mid === 'static' && R.charge) return ` · ⚡ charges : ${R.charge} / ${M.max}`;
-    if (mid === 'stoneskin') return R.echo || R.bossHP > R.bossMax * 2 / 3 ? ' · 🪨 peau de pierre : réponds vite' : ' · 🪨 la pierre est brisée';
+    if (mid === 'stoneskin') return R.bossHP > R.bossMax * 2 / 3 ? ' · 🪨 peau de pierre : réponds vite' : ' · 🪨 la pierre est brisée';
     if (mid === 'bleed' && R.wound) return ' · 🩸 plaie ouverte : réponds juste pour la refermer';
     if (mid === 'shrink' && R.small === R.i) return ' · 🔍 rapetissé : erreur ×2';
     if (mid === 'zombies' && R.zombies) return ` · 🧟 ${R.zombies} zombie${R.zombies > 1 ? 's' : ''} (−${sc(M.dmg * R.zombies)} PV par question)`;
@@ -2389,12 +2382,12 @@ function runSession(cfg) {
     TB.filter(tbOn).forEach(([key, ico]) => { tbs += `<button class="abil tb" data-tb="${key}" title="${esc(talentName(key))}">${ico}</button>`; });
     const two = tbs.split('<button').length > 2; if (!two) abBtn += tbs;   // plusieurs pouvoirs : ils passent sur leur propre ligne
     if (TL.madness) abBtn += `<span class="small" title="Folie">🌀 ${R.madReady ? '!' : `${R.mad}/${TL.madness - (TL.madnessFast || 0)}`}</span>`;
-    const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`].filter(Boolean);
+    const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`, (n => n > 0 && `<em class="sch" style="--fc:${R.soul.color}">${icon(R.soul.icon, { frame: false, size: 16, color: R.soul.color })}${n}</em>`)(R.soul?.id === 'bouclier' ? +R.shield : R.soulN)].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon((R.echo?.boss || cfg.boss).icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: R.echo ? '#a8dcff' : cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc((R.echo?.boss || cfg.boss).name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss ${R.echo ? 'ghost' : ''}"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
-      ${R.echo ? `<div class="echotag small">${icon(cfg.boss.icon || 'boss', { frame: false, size: 20, color: '#ffcf5a' })}<span><b>${esc(cfg.boss.name)}</b> <span>attend son tour</span></span><div class="bar boss"><i style="width:${R.echo.sv.bossHP / R.echo.sv.bossMax * 100}%"></i></div></div>` : ''}${M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   // Druide : les trois formes, les changements qui restent, et le genre des prochaines questions
@@ -2414,8 +2407,8 @@ function runSession(cfg) {
     stopAll();
     if (R.dead) return;
     { const it0 = R.q[R.i]; listening(!!it0 && (['l', 'dlg', 'cv', 'd'].includes(it0.t) || (it0.t === 'cv'))); }
-    if (cfg.rush && echoStep()) return;
-    if (M0?.id === 'phases' && !R.echo) {
+    if (cfg.rush && soulStep()) return;
+    if (M0?.id === 'phases') {
       const L = M0.list, f = R.bossHP / R.bossMax, n = M0.every ? Math.floor(R.i / M0.every) % L.length : L.reduce((a, x, j) => f <= (x.from ?? 1) ? j : a, 0);
       if (n !== R.phase) { if (R.phase != null) { const nm = L[n].name; R.heat = 0; R.dogs = null; sfx('gong'); setTimeout(() => floatText(`🌀 ${nm} !`), 200); } R.phase = n; M = L[n]; MID = M.id; }
     }
@@ -2462,6 +2455,7 @@ function runSession(cfg) {
     app.innerHTML = hud() + '<div id="ex"></div><div style="height:120px"></div>';
     R.qt = Date.now();
     R.api = renderItem($('#ex'), it, { ...fctx, peek: () => R.q.slice(R.i), done: (ok, info) => answer(ok, info), onMiss: () => { if (combat) hurt(10, true); } });
+    if (R.soulN > 0 && R.soul.id === 'ruse' && R.api?.elim(1)) { if (R.soulN-- < 3) setTimeout(() => floatText('🔍 Ruse'), 200); }
     $('[data-quit]').onclick = quit;
     $('[data-abc]')?.addEventListener('click', () => openAlphabet(me(), { current: cfg.abcNow }));
     $('[data-ab]')?.addEventListener('click', useAbility);
@@ -2481,7 +2475,7 @@ function runSession(cfg) {
     if (mid === 'fog' && choices) { ex.classList.add('fogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fog>🌫️ Brume : les réponses apparaissent dans ${M.sec} s. Cherche le mot dans ta tête !</div>`); barAt('🌫️'); later(() => { $('#ex')?.classList.remove('fogged'); const f = $('[data-fog]'); if (f) f.textContent = '🌫️ Réponds avant d\'étouffer !'; clockBar(it, clockSec(it, M.within || 6), '🌫️', 'tu étouffes', () => every(() => { if (!$('.foot')) bleed(M.perSec || 2, 'sec'); }, 1000)); }, M.sec * 1000); }
     if (mid === 'paralyze' && R.para) { R.para = false; R.paraQ = R.i; ex.classList.add('rooted'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-para>${M.icon || '🕷️'} ${esc(M.name || 'Venin paralysant')} : ${M.sec} s</div>`); every(() => { if ($('[data-para]')) bleed(M.perSec || 4, 'sec'); }, 1000); later(() => { $('#ex')?.classList.remove('rooted'); $('[data-para]')?.remove(); }, M.sec * 1000 + 60); }
     if (mid === 'hounds') { const wait = (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * M.after + tAdd(it) + (TL.mechTime || 0); later(() => { floatText('🐕 Les molosses arrivent !'); every(() => bleed(M.dmg, `🐕 −${sc(M.dmg)}`), M.step * 1000); }, wait * 1000); }
-    if (mid === 'stoneskin' && (R.echo || R.bossHP > R.bossMax * 2 / 3)) {
+    if (mid === 'stoneskin' && (R.bossHP > R.bossMax * 2 / 3)) {
       // minuteur dans la bande du haut : répondre avant la fin pour entamer la pierre
       const T = (M.sec || 8) * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1) * 1000, t0 = Date.now();
       const tick = () => {
@@ -2993,7 +2987,7 @@ function runSession(cfg) {
         R.noHit = false;
         if (mid === 'cleaver') R.cleave = (R.cleave || 0) + 1;
         const slow = (Date.now() - R.qt) / 1000 > (M?.sec || 8) * (['t', 'd', 'o', 'w'].includes(it.t) ? 2 : 1);
-        if (mid === 'stoneskin' && (R.echo || R.bossHP > R.bossMax * 2 / 3) && slow) {
+        if (mid === 'stoneskin' && (R.bossHP > R.bossMax * 2 / 3) && slow) {
           R.noHit = true; crit = false; setTimeout(() => floatText('🪨 Trop lent : ça rebondit sur la pierre'), 120);
         } else if (R.hexTotem > 0) {
           R.hexTotem--; R.noHit = true; crit = false; setTimeout(() => floatText(R.hexTotem ? '🗿 Le totem encaisse' : '🗿 Totem brisé !'), 120);
@@ -3038,6 +3032,9 @@ function runSession(cfg) {
             if (R.aim) { R.aim = false; bonus.push(['🎯 Tir visé', 2]); if (TL.aimBack && Math.random() < TL.aimBack) { R.charges++; setTimeout(() => floatText(`🏹 ${talentName('aimBack')} : charge rendue`), 640); } }
           }
           if (forms && R.form === 'moon' && formOf(it) === 'moon' && Math.random() < (MOON_P + (TL.moonK || 0)) * (1 + MA.v)) { bonus.push(['🌙 Colère de la lune', 1]); R.moonHit = (R.moonHit || 0) + 1; }
+          // âme appelée dans le Gantelet : Poison (3 coups à +1), Rage (un coup triple)
+          if (R.soulN > 0 && R.soul.id === 'poison') { R.soulN--; bonus.push(['🧪 Poison', 1]); }
+          if (R.soulN > 0 && R.soul.id === 'rage') { R.soulN--; bonus.push(['🔥 Rage', 2]); }
           if (R.storm) { R.storm = false; bonus.push(['⚡ Frappe-tempête', 1]); }
           if (TL.seal && R.combo % TL.seal === 0) bonus.push(['⚖️ Sceau de justice', 1]);
           if (R.judge > 0) { R.judge--; bonus.push(['⚖️ Jugement', 1]); }
@@ -3082,7 +3079,7 @@ function runSession(cfg) {
         if (mid === 'weakness' || mid === 'drunk') dmg *= M.mult || (mid === 'drunk' ? 1.5 : 2);
         if (it._recall) { dmg += M.dmg; tag = '🌀 Trou de mémoire'; }
         if (mid === 'plague') { dmg = M.dmg; tag = '🤢'; }
-        if (mid === 'enrage' && (R.echo || R.bossHP <= R.bossMax / 2)) { dmg *= 2; tag = '😡'; }
+        if (mid === 'enrage' && (R.bossHP <= R.bossMax / 2)) { dmg *= 2; tag = '😡'; }
         if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
         if (mid === 'frenzy') { dmg = 20 + M.step * (R.errs - 1); tag = '🐺'; }
         if (mid === 'stackpoison') { R.stacks++; tag = '🐍'; }
@@ -3172,7 +3169,7 @@ function runSession(cfg) {
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     listening(false); jingle('defeat');
-    await modal(`<h2>Tu es mort…</h2><p>${esc((R.echo?.boss || cfg.boss).name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
@@ -3190,46 +3187,29 @@ function runSession(cfg) {
     R.charges = Math.max(R.charges, charges0(), k.ability.id === 'glyph' ? 1 : 0); R.atk = atk0(); R.i0 = R.i;
     R.q = [...R.q.slice(0, R.i), ...B.items.map(prep)]; R.bossHP = R.bossMax = B.items.length;
     prefetchAudio(R.q.slice(R.i).flatMap(it => [sayOf(it), it.say, it.line]).filter(Boolean));
-    await gauntletFx({ prev, next: B.boss, n, total: cfg.rush.length, heal, errs: ne, did: cfg.did, desc: M0 ? mechDesc(M0, K) : '' });
+    await gauntletFx({ prev, next: B.boss, n, total: cfg.rush.length, souls: cfg.rush.map(x => x.soul), heal, errs: ne, did: cfg.did, desc: M0 ? mechDesc(M0, K) : '' });
     R.trans = false; if (!R.dead) show();
   }
-  // Combat final du Gantelet : le dernier boss rappelle les vaincus, un par un, pour quelques questions. Il ne peut pas tomber avant de les avoir tous rappelés.
-  const finale = () => cfg.rush && R.bossN === cfg.rush.length - 1, echoLeft = () => finale() && (R.echoN || 0) < cfg.rush.length - 1;
-  function echoStep(force) {
-    if (!finale()) return false;
-    if (R.echo || !echoLeft()) return false;
-    if (!force && R.bossHP > 1 && (R.i < (R.echoAt || 0) || R.bossHP / R.bossMax > ECHO.at[cfg.rush.length - 1][R.echoN || 0])) return false;
-    echoStart(); return true;
+  // Combat final du Gantelet : à la moitié de la vie du dernier boss, on appelle une âme. Il ne descend pas plus bas avant ce choix.
+  const finale = () => cfg.rush && R.bossN === cfg.rush.length - 1, soulLeft = () => finale() && !R.soul && cfg.rush.some(x => x.soul), halfHP = () => Math.max(1, Math.ceil(R.bossMax / 2) - 1);
+  const hold = () => { if (soulLeft() && R.bossHP < halfHP()) R.bossHP = halfHP(); };
+  function soulStep() {
+    if (!soulLeft() || R.bossHP > R.bossMax / 2) return false;
+    hold(); soulCall(); return true;
   }
-  async function echoStart() {
-    const j = R.echoN || 0, B = cfg.rush[j], len = ECHO.len[cfg.rush.length - 1], E = echoOf(B.boss.mechanic); R.echoN = j + 1;
+  async function soulCall() {
     R.trans = true; stopAll(); listening(false); $$('.foot').forEach(f => f.remove());
-    const st0 = MECH0(); R.echo = { boss: B.boss, sv: { ...Object.fromEntries(Object.keys(st0).map(x => [x, R[x]])), hpMax: R.hpMax, bossHP: R.bossHP, bossMax: R.bossMax } };
-    Object.assign(R, st0, E.st); M = E.M; MID = M?.id; mid = MID; R.i0 = R.i;
-    const life = Math.max(1, len + (E.hp || 0)); R.bossHP = R.bossMax = life; bn = B.boss.name;
-    trOn = trNow(); fctx.translit = trOn;
-    // ses propres questions reviennent avec lui, jamais une déjà vue dans ce Gantelet
-    const qs = [...B.items, ...(B.reserve || [])].filter(x => !R.seen.has(x.key)).slice(0, len + 2), ks = new Set(qs.map(x => x.key));
-    R.q = [...R.q.slice(0, R.i), ...qs.map(x => ({ ...prep(x), _echo: 1 })), ...R.q.slice(R.i).filter(x => !ks.has(x.key))];
-    prefetchAudio(qs.flatMap(it => [sayOf(it), it.say, it.line]).filter(Boolean));
-    await gauntletFx({ echo: cfg.boss.name, next: { ...B.boss, mechanic: M }, n: j, total: cfg.rush.length, heal: 0, len: life, did: cfg.did, desc: M ? mechDesc(M, K) : '' });
-    R.trans = false; if (R.dead) return; if (R.i >= R.q.length) refill(); else show();
+    const f = R.soul = await soulChoice({ did: cfg.did, boss: cfg.boss, souls: cfg.rush.filter(x => x.soul).map(x => ({ ...x.soul, from: x.boss.name, bi: x.boss.icon })) }); R.soulN = 0;
+    if (f.id === 'silence') { R.mute = Math.max(R.mute, 3); R.noAss = Math.max(R.noAss, 3); }
+    if (f.id === 'soin') { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * SOUL.heal)); R.hp += g; sfx('lvl'); setTimeout(() => floatText(`+${g} PV`, 'heal'), 500); }
+    if (f.id === 'bouclier') { R.shield = (+R.shield || 0) + SOUL.shield; }
+    if (f.id === 'poison' || f.id === 'ruse') R.soulN = 3; if (f.id === 'rage') R.soulN = 1;
+    setTimeout(() => floatText(f.done), 300); R.trans = false; if (R.dead) return; if (R.i >= R.q.length) refill(); else show();
   }
-  function echoEnd() {
-    const E = R.echo; R.echo = null; R.echoAt = R.i + 1; const lost = R.hpMax !== E.sv.hpMax;
-    Object.assign(R, E.sv); if (lost) R.hp = Math.min(R.hp, R.hpMax); bn = cfg.boss.name;   // la vie du dernier boss, telle qu'on l'avait laissée
-    R.q = [...R.q.slice(0, R.i), ...R.q.slice(R.i).filter(x => !x._echo)];
-    M = M0?.id === 'phases' ? M0.list[0] : M0; if (M0?.id === 'phases') R.phase = null; MID = M?.id; mid = MID; R.i0 = R.i;
-    trOn = trNow(); fctx.translit = trOn;
-    sfx('crit'); setTimeout(() => floatText(`${E.boss.name} est vaincu !`), 250);
-  }
-  // le dernier boss ne tombe pas tant qu'il lui reste un boss à rappeler : il tient sur son dernier cran
-  const hold = () => { if (!R.echo && R.bossHP <= 0 && echoLeft()) R.bossHP = 1; };
   function end(win) {
     if (win && cfg.rush && R.bossHP > 0) return;   // un pouvoir et une réponse ont fini le même boss : une seule fin
     if (win && cfg.rush && R.bossN < cfg.rush.length - 1) return nextBoss();
-    if (win && R.echo) { if (R.trans) return; echoEnd(); if (R.i >= R.q.length) refill(); else show(); return; }
-    if (win && echoLeft()) { if (R.trans) return; hold(); echoStep(true); return; }
+    if (win && soulLeft()) { if (R.trans) return; hold(); soulStep(); return; }
     stopAll();
     const counted = R.seen.size - R.skipAudio;
     const pct = counted > 0 ? Math.min(1, (R.first + (TL.starGrace || 0)) / counted) : 1;
