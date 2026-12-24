@@ -1,0 +1,641 @@
+{
+ "id": "a2-01",
+ "code": "L-01",
+ "title": "Le jour du pont",
+ "intro": "La première lettre est presque intacte. Un seul mot s'est effacé.",
+ "km": {
+  "title": "ថ្ងៃនៅលើស្ពាន",
+  "intro": "សំបុត្រទីមួយស្ទើរតែពេញលេញ។ បាត់តែពាក្យមួយ។"
+ },
+ "lexicon": [
+  [
+   "កងទ័ព",
+   "l'armée"
+  ],
+  [
+   "ឯកសណ្ឋាន",
+   "l'uniforme"
+  ],
+  [
+   "លាចាក",
+   "quitter, faire ses adieux à"
+  ],
+  [
+   "គ្រវីដៃ",
+   "agiter la main"
+  ],
+  [
+   "ជូនដំណើរ",
+   "accompagner au départ"
+  ],
+  [
+   "ដំណឹង",
+   "la nouvelle, des nouvelles"
+  ],
+  [
+   "រំពឹង",
+   "compter sur, s'attendre à"
+  ],
+  [
+   "ជ្រុះ",
+   "tomber (bouton, feuille, dent)"
+  ],
+  [
+   "ខាន",
+   "manquer de (faire), ne pas faire"
+  ],
+  [
+   "ស្ពាយ",
+   "porter sur l'épaule"
+  ],
+  [
+   "អម",
+   "escorter, encadrer"
+  ],
+  [
+   "បែកគ្នា",
+   "se séparer"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Première lettre : le pont",
+   "giver": {
+    "A": "Vieux Tobias, ancien soldat",
+    "H": "Kor'gal, pêcheur de la côte"
+   },
+   "story": "Un soldat à la retraite garde des lettres que personne n'est venu réclamer. L'une d'elles porte ton nom, écrit d'une main que tu connais. « {r:Il¦Elle} m'a dit : donne-la à qui saura la finir. »",
+   "km": {
+    "title": "សំបុត្រទីមួយ៖ ស្ពាន",
+    "story": "ទាហានចូលនិវត្តន៍ម្នាក់រក្សាសំបុត្រដែលគ្មានអ្នកណាមកយក។ មួយមានឈ្មោះអ្នក សរសេរដោយដៃដែលអ្នកស្គាល់។ « គាត់ប្រាប់ខ្ញុំថា៖ ឲ្យវាទៅអ្នកណាដែលចេះបញ្ចប់វា »។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Une lettre jamais réclamée",
+     "title": "សំបុត្រទីមួយ",
+     "lines": [
+      "ប្អូនសម្លាញ់!",
+      "បងសរសេរឥឡូវនេះ ព្រោះឥឡូវនេះ បងនៅចាំ។",
+      "ថ្ងៃដែលបងលាចាកផ្ទះ ប្អូនអាយុប្រាំបីឆ្នាំ។",
+      "កងទ័ពត្រូវការមនុស្ស ហើយយើងត្រូវការលុយ។",
+      "ប្អូនរត់តាមបងរហូតដល់ស្ពាន ហើយគ្រវី ▢▢▢ ។",
+      "ឡេវអាវមួយជ្រុះ។ បងរើសវា ហើយបងនៅទុកវា។",
+      "បងសន្យាថា បងមិនខានត្រឡប់មកវិញមុនរដូវរងាទេ។"
+     ],
+     "km": {
+      "label": "សំបុត្រដែលគ្មានអ្នកមកយក"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi est-{r:il parti¦elle partie} ?",
+      "opts": [
+       "l'armée recrutait et l'argent manquait",
+       "{r:il¦elle} voulait devenir célèbre",
+       "{r:il s'était disputé¦elle s'était disputée} avec sa mère"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់ចាកចេញ?",
+       "opts": [
+        "ត្រូវការទាហាន ហើយផ្ទះគ្មានលុយ",
+        "ចង់ល្បី",
+        "ឈ្លោះជាមួយម៉ាក់"
+       ]
+      }
+     },
+     {
+      "q": "Qu'a-t-{r:il¦elle} gardé ?",
+      "opts": [
+       "un bouton",
+       "une photo",
+       "une clé"
+      ],
+      "km": {
+       "q": "គាត់ទុកអ្វី?",
+       "opts": [
+        "ឡេវអាវ",
+        "រូបថត",
+        "កូនសោ"
+       ]
+      }
+     },
+     {
+      "q": "Quand devait-{r:il¦elle} revenir ?",
+      "opts": [
+       "avant la saison froide",
+       "après la récolte",
+       "au bout de dix ans"
+      ],
+      "km": {
+       "q": "គាត់ត្រូវមកវិញពេលណា?",
+       "opts": [
+        "មុនអាកាសរងា",
+        "ក្រោយច្រូតស្រូវ",
+        "ដប់ឆ្នាំក្រោយ"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Le jour du pont",
+    "km": {
+     "title": "ថ្ងៃនៅលើស្ពាន"
+    },
+    "lines": [
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "បងទៅយូរទេ?",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "មិនយូរទេ។ មុនរដូវរងា បងមកវិញ។",
+      "whok": "បង"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ចុះបើបងភ្លេចផ្លូវ?",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ភ្លេចម៉េចនឹងភ្លេច! មានទន្លេ មានស្ពាន មានសំឡេងប្អូន។",
+      "whok": "បង"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "យកឡេវនេះទៅ។ ពេលបងមកវិញ ម៉ាក់ដេរវាវិញ។",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "បាន។ អញ្ចឹង បងត្រូវតែមកវិញ។ អាវមួយមិនអាចខ្វះឡេវទេ។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qu'est-ce qui inquiète l'enfant ?",
+      "opts": [
+       "que l'autre oublie le chemin",
+       "qu'il pleuve sur le pont",
+       "que l'argent manque"
+      ],
+      "km": {
+       "q": "ក្មេងបារម្ភអ្វី?",
+       "opts": [
+        "ខ្លាចបងភ្លេចផ្លូវ",
+        "ខ្លាចភ្លៀង",
+        "ខ្លាចអស់លុយ"
+       ]
+      }
+     },
+     {
+      "q": "Que donne l'enfant ?",
+      "opts": [
+       "un bouton à recoudre au retour",
+       "une pièce pour le voyage",
+       "un morceau de pain"
+      ],
+      "km": {
+       "q": "ក្មេងឲ្យអ្វី?",
+       "opts": [
+        "ឡេវមួយ ទុកដេរពេលមកវិញ",
+        "លុយធ្វើដំណើរ",
+        "នំប៉័ង"
+       ]
+      }
+     },
+     {
+      "q": "Quel détail diffère de la lettre ?",
+      "opts": [
+       "le bouton n'est pas tombé, il a été donné",
+       "l'enfant n'a pas huit ans",
+       "il n'y a pas de pont"
+      ],
+      "km": {
+       "q": "អ្វីខុសពីសំបុត្រ?",
+       "opts": [
+        "ឡេវមិនជ្រុះទេ គេឲ្យ",
+        "អាយុក្មេង",
+        "គ្មានស្ពាន"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កងទ័ព",
+       "l'armée"
+      ],
+      [
+       "ឯកសណ្ឋាន",
+       "l'uniforme"
+      ],
+      [
+       "គ្រវីដៃ",
+       "agiter la main"
+      ],
+      [
+       "ជូនដំណើរ",
+       "accompagner au départ"
+      ],
+      [
+       "ដំណឹង",
+       "la nouvelle, des nouvelles"
+      ],
+      [
+       "បែកគ្នា",
+       "se séparer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ça fait longtemps que je ne l'ai pas vu. »",
+     "opts": [
+      "ខ្ញុំខានជួបគាត់យូរហើយ",
+      "ខ្ញុំជួបគាត់យូរហើយ",
+      "ខ្ញុំមិនខានជួបគាត់ទេ"
+     ],
+     "a": "ខ្ញុំខានជួបគាត់យូរហើយ",
+     "km": {
+      "q": "លើកចុងក្រោយ គឺពីរឆ្នាំមុន។ ខ្ញុំនឹកគាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រួសារទាំងមូលមកជូនដំណើរគាត់ដល់ស្ថានីយ",
+     "q": "Qui est venu à la gare ?",
+     "opts": [
+      "toute la famille",
+      "seulement sa mère",
+      "personne"
+     ],
+     "a": "toute la famille",
+     "km": {
+      "q": "នរណាមកស្ថានីយ?",
+      "opts": [
+       "គ្រួសារទាំងអស់",
+       "តែម្ដាយ",
+       "គ្មានអ្នកណា"
+      ],
+      "a": "គ្រួសារទាំងអស់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "មានដំណឹងពីគាត់ទេ?",
+     "fr": "Tu as des nouvelles {r:de lui¦d'elle} ?",
+     "opts": [
+      "គ្មានសោះ តាំងពីយើងបែកគ្នានៅស្ពាន",
+      "គ្មានសោះ តាំងពីយើងធ្វើពីឈើនៅស្ពាន",
+      "គ្មានសោះ តាំងពីយើងពុលរលកនៅស្ពាន"
+     ],
+     "a": "គ្មានសោះ តាំងពីយើងបែកគ្នានៅស្ពាន"
+    },
+    {
+     "t": "g",
+     "q": "ឡេវអាវខ្ញុំ___មួយ ជួយដេរផង",
+     "fr": "J'ai perdu un bouton, recouds-le-moi, s'il te plait.",
+     "opts": [
+      "ជ្រុះ",
+      "ស្ពាយ",
+      "អម"
+     ],
+     "a": "ជ្រុះ"
+    },
+    {
+     "t": "o",
+     "fr": "Elle agite la main jusqu'à ce que le bateau disparaisse.",
+     "words": [
+      "នាង",
+      "គ្រវីដៃ",
+      "រហូតដល់",
+      "បាត់កប៉ាល់"
+     ],
+     "km": {
+      "fr": "កប៉ាល់កាន់តែតូច… កាន់តែតូច… ហើយអស់។ ដៃនាងនៅតែលើក។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On part",
+      "On reste ensemble"
+     ],
+     "items": [
+      [
+       "លាចាក",
+       0
+      ],
+      [
+       "បែកគ្នា",
+       0
+      ],
+      [
+       "ជូនដំណើរ",
+       0
+      ],
+      [
+       "គ្រវីដៃ",
+       0
+      ],
+      [
+       "រស់នៅជាមួយគ្នា",
+       1
+      ],
+      [
+       "នៅផ្ទះ",
+       1
+      ],
+      [
+       "ជុំគ្រួសារ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ចេញទៅ",
+       "នៅជាមួយគ្នា"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Deux gardes escortent le roi. »",
+     "toks": [
+      "អ្នកយាមពីរនាក់",
+      "រត់គេច",
+      "ព្រះរាជា"
+     ],
+     "bad": 1,
+     "fix": "អ្នកយាមពីរនាក់អមព្រះរាជា",
+     "km": {
+      "ctx": "ម្នាក់នៅខាងឆ្វេង ម្នាក់នៅខាងស្ដាំ។ គ្មានអ្នកណាចូលជិតបាន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'uniforme » en khmer.",
+     "a": [
+      "ឯកសណ្ឋាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ខោអាវដូចគ្នាសម្រាប់ទាហាន ឬសិស្ស។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំខានជួបអ្នកយូរហើយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je compte sur toi. »",
+     "opts": [
+      "ខ្ញុំរំពឹងលើអ្នក",
+      "ខ្ញុំបំភ្លេចអ្នក",
+      "ខ្ញុំលាចាកអ្នក"
+     ],
+     "a": "ខ្ញុំរំពឹងលើអ្នក",
+     "km": {
+      "q": "មានតែអ្នកទេដែលអាចជួយខ្ញុំ។ កុំធ្វើឲ្យខ្ញុំខកចិត្ត!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ចូលកងទ័ពនៅអាយុដប់ប្រាំបី ដើម្បីផ្ញើលុយទៅផ្ទះ",
+     "q": "Pourquoi s'est-il engagé ?",
+     "opts": [
+      "pour envoyer de l'argent",
+      "pour voir du pays",
+      "pour suivre un ami"
+     ],
+     "a": "pour envoyer de l'argent",
+     "km": {
+      "q": "ហេតុអីគាត់ចូលកងទ័ព?",
+      "opts": [
+       "ដើម្បីផ្ញើលុយ",
+       "ដើម្បីដើរលេង",
+       "ដើម្បីតាមមិត្ត"
+      ],
+      "a": "ដើម្បីផ្ញើលុយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំបារម្ភ ខ្ញុំមិន___មកទេ",
+     "fr": "Ne t'inquiète pas, je viendrai sans faute.",
+     "opts": [
+      "ខាន",
+      "ជ្រុះ",
+      "ដែល"
+     ],
+     "a": "ខាន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "អ្នកស្ពាយអ្វីធ្ងន់ម្ល៉េះ?",
+     "fr": "Qu'est-ce que tu portes de si lourd ?",
+     "opts": [
+      "សំបុត្រ សុទ្ធតែសំបុត្រដែលគ្មានអ្នកទទួល",
+      "សំឡេង សុទ្ធតែសំឡេងដែលគ្មានអ្នកទទួល",
+      "សំណាង សុទ្ធតែសំណាងដែលគ្មានអ្នកទទួល"
+     ],
+     "a": "សំបុត្រ សុទ្ធតែសំបុត្រដែលគ្មានអ្នកទទួល"
+    },
+    {
+     "t": "o",
+     "fr": "Les feuilles tombent quand vient la saison froide.",
+     "words": [
+      "ស្លឹកឈើ",
+      "ជ្រុះ",
+      "ពេលរដូវរងា",
+      "មកដល់"
+     ],
+     "km": {
+      "fr": "ដើមឈើនៅទទេ។ ដីពណ៌លឿងទាំងអស់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la nouvelle » en khmer.",
+     "a": [
+      "ដំណឹង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេប្រាប់អ្វីថ្មី៖ ល្អ ឬអាក្រក់។ (ដំ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ils se sont séparés sans se dire au revoir. »",
+     "opts": [
+      "ពួកគេបែកគ្នាដោយមិនលាគ្នា",
+      "ពួកគេលាគ្នាដោយមិនបែកគ្នា",
+      "ពួកគេជួបគ្នាដោយមិនលាគ្នា"
+     ],
+     "a": "ពួកគេបែកគ្នាដោយមិនលាគ្នា",
+     "km": {
+      "q": "ម្នាក់ទៅជើង ម្នាក់ទៅត្បូង។ គ្មាននរណានិយាយអ្វីទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឯកសណ្ឋាននេះធំពេក ខ្ញុំត្រូវបត់ដៃអាវបីដង",
+     "q": "Quel est le problème de l'uniforme ?",
+     "opts": [
+      "il est trop grand",
+      "il est déchiré",
+      "il est trop chaud"
+     ],
+     "a": "il est trop grand",
+     "km": {
+      "q": "ឯកសណ្ឋានមានបញ្ហាអ្វី?",
+      "opts": [
+       "ធំពេក",
+       "រហែក",
+       "ក្ដៅពេក"
+      ],
+      "a": "ធំពេក"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il porte un sac sur l'épaule. »",
+     "toks": [
+      "គាត់",
+      "ជ្រុះ",
+      "កាបូប",
+      "មួយ"
+     ],
+     "bad": 1,
+     "fix": "គាត់ស្ពាយកាបូបមួយ",
+     "km": {
+      "ctx": "កាបូបព្យួរពីស្មាគាត់។ ដៃទាំងពីរនៅទំនេរ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ម្ដាយ___កូនដល់មាត់ទ្វារសាលា",
+     "fr": "La mère accompagne son enfant jusqu'à la porte de l'école.",
+     "opts": [
+      "ជូន",
+      "ខាន",
+      "ជ្រុះ"
+     ],
+     "a": "ជូន"
+    },
+    {
+     "t": "c",
+     "q": "« Il a quitté son village à dix-sept ans. »",
+     "opts": [
+      "គាត់លាចាកភូមិនៅអាយុដប់ប្រាំពីរ",
+      "គាត់ត្រឡប់មកភូមិនៅអាយុដប់ប្រាំពីរ",
+      "គាត់សាងភូមិនៅអាយុដប់ប្រាំពីរ"
+     ],
+     "a": "គាត់លាចាកភូមិនៅអាយុដប់ប្រាំពីរ",
+     "km": {
+      "q": "កាលនោះ គាត់នៅក្មេង។ គាត់យកតែថង់មួយទៅ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "អ្នកធ្លាប់នៅក្នុងកងទ័ពទេ?",
+     "fr": "Tu as déjà été dans l'armée ?",
+     "opts": [
+      "អត់ទេ តែមាននរណាម្នាក់ទៅជំនួសខ្ញុំ",
+      "អត់ទេ តែមាននរណាម្នាក់ជ្រុះជំនួសខ្ញុំ",
+      "អត់ទេ តែមាននរណាម្នាក់រីកជំនួសខ្ញុំ"
+     ],
+     "a": "អត់ទេ តែមាននរណាម្នាក់ទៅជំនួសខ្ញុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Je ne m'attendais pas à te voir ici.",
+     "words": [
+      "ខ្ញុំ",
+      "មិនបានរំពឹងថា",
+      "នឹងជួបអ្នក",
+      "នៅទីនេះទេ"
+     ],
+     "km": {
+      "fr": "អ្នក? ក្នុងវាលភក់នេះ? មិនគួរឲ្យជឿ!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់គ្រវីដៃលាម៉ាក់"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូនសម្លាញ់!",
+   "បងសរសេរឥឡូវនេះ ព្រោះឥឡូវនេះ បងនៅចាំ។",
+   "ថ្ងៃដែលបងលាចាកផ្ទះ ប្អូនអាយុប្រាំបីឆ្នាំ។",
+   "កងទ័ពត្រូវការមនុស្ស ហើយយើងត្រូវការលុយ។",
+   "ប្អូនរត់តាមបងរហូតដល់ស្ពាន ហើយគ្រវី[[ដៃ]]។",
+   "ឡេវអាវមួយជ្រុះ។ បងរើសវា ហើយបងនៅទុកវា។",
+   "បងសន្យាថា បងមិនខានត្រឡប់មកវិញមុនរដូវរងាទេ។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} que j'aime,",
+   "Je t'écris maintenant, parce que maintenant, je me souviens encore.",
+   "Le jour où j'ai quitté la maison, tu avais huit ans.",
+   "L'armée avait besoin de monde, et nous, d'argent.",
+   "Tu as couru derrière moi jusqu'au pont, et tu as agité la [[main]].",
+   "Un bouton est tombé de ma chemise. Je l'ai ramassé, je l'ai toujours.",
+   "Je te promets d'être {r:rentré¦rentrée} avant la saison froide."
+  ],
+  "decoys": [
+   "ផ្ទះ",
+   "ទឹក"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  32,
+  35
+ ],
+ "dungeon": {
+  "A": "st1",
+  "H": "mara1"
+ },
+ "act": 2,
+ "zone": {
+  "A": "Marais des Chagrins",
+  "H": "Désolace"
+ }
+}

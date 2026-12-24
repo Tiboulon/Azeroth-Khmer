@@ -95,7 +95,7 @@ function inspiSrc(c, k) {
       ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
   const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, 'Bibliothèque niv. 4']);
-  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3'], ...(c.a2?.mode ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, 'Bastion : Bibliothèque niv. 4']] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
+  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3'], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, 'Bastion : Bibliothèque niv. 4']] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
 }
 export const inspi = (c, k) => Math.min(INSPI_CAP + (c.her?.own?.includes('spark') ? 5 : 0), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
 const inspiRoll = (c, k) => { const ok = Math.random() * 100 < inspi(c, k); if (ok && c.her?.own?.includes('spark')) { c.copper += 500; setTimeout(() => toast('✨ Étincelle d\'artisan : +5 pièces d\'argent'), 900); } return ok; };
@@ -327,7 +327,7 @@ function fishingView(c) {
 // Formation d'Artisan : Nat Pagle ouvre la pêche en mer (Pêche 150, partie A2 commencée)
 const SEA_COST = 20000;
 function seaHTML(c) {
-  const f = profOf(c).fishing; if (!P().sea || !c.a2?.mode) return '';
+  const f = profOf(c).fishing; if (!P().sea || !(c.a2?.mode || c.ng?.duel)) return '';
   if (f.artisan) return `<div class="row seasw"><button class="btn small ${atSea(c) ? 'ghost' : ''}" data-water="">Le ponton</button><button class="btn small ${atSea(c) ? '' : 'ghost'}" data-water="sea">🌊 Strangleronce</button></div>`;
   return `<div class="panel small seap">🌊 <b>Pêche en mer</b> : ${f.sk >= 150 ? `Nat Pagle peut t'emmener sur la côte de Strangleronce. Huit poissons de plus, et une Pêche jusqu'à 300.<button class="btn block small" data-artisan style="margin-top:8px">Formation d'Artisan (${money(SEA_COST)})</button>` : `Nat Pagle t'emmènera sur la côte de Strangleronce à Pêche 150 (tu es à ${f.sk}).`}</div>`;
 }

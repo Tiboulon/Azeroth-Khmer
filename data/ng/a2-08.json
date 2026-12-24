@@ -1,0 +1,637 @@
+{
+ "id": "a2-08",
+ "code": "L-08",
+ "title": "À la une",
+ "intro": "La huitième lettre répond à un journal qui ne l'a jamais publiée.",
+ "km": {
+  "title": "ទំព័រមុខ",
+  "intro": "សំបុត្រទីប្រាំបីឆ្លើយកាសែតមួយ ដែលមិនដែលចុះផ្សាយវា។"
+ },
+ "lexicon": [
+  [
+   "ចុះផ្សាយ",
+   "publier (un article)"
+  ],
+  [
+   "ចោទប្រកាន់",
+   "accuser"
+  ],
+  [
+   "ភស្តុតាង",
+   "la preuve"
+  ],
+  [
+   "ជនសង្ស័យ",
+   "le suspect"
+  ],
+  [
+   "ទំព័រមុខ",
+   "la une"
+  ],
+  [
+   "បំភ្លៃ",
+   "déformer (les faits)"
+  ],
+  [
+   "ហេតុការណ៍",
+   "l'évènement, les faits"
+  ],
+  [
+   "ឧក្រិដ្ឋជន",
+   "le criminel"
+  ],
+  [
+   "ចាប់ខ្លួន",
+   "arrêter (quelqu'un)"
+  ],
+  [
+   "បញ្ជាក់",
+   "confirmer, attester"
+  ],
+  [
+   "ចេតនា",
+   "l'intention"
+  ],
+  [
+   "ផ្ទុយ",
+   "contraire"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Huitième lettre : à la une",
+   "giver": {
+    "A": "Tamia, crieuse de la Veille de Morgan",
+    "H": "Zanza, crieuse de la Corniche des Flammes"
+   },
+   "story": "Le vieux journal est encore cloué au panneau : « L'armure noire a brulé Boisorée. » Quelqu'un a glissé une réponse derrière. Personne ne l'avait jamais décrochée.",
+   "km": {
+    "title": "សំបុត្រទីប្រាំបី៖ ទំព័រមុខ",
+    "story": "កាសែតចាស់នៅតែបោះភ្ជាប់លើក្ដារ៖ « អាវក្រោះខ្មៅដុតភូមិព្រៃមាស »។ មាននរណាម្នាក់ស៊កចម្លើយនៅខាងក្រោយ។ គ្មាននរណាធ្លាប់ដោះវាទេ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Huitième lettre",
+     "title": "សំបុត្រទីប្រាំបី",
+     "lines": [
+      "ប្អូន!",
+      "កាសែតចុះផ្សាយឈ្មោះអាវក្រោះខ្មៅ នៅទំព័រមុខ។ គេចោទប្រកាន់ខ្ញុំថា ដុតភូមិ។",
+      "ខ្ញុំ ▢▢▢ នៅទីនោះ វាពិត។ តែខ្ញុំមិនមែនជាអ្នកដុតទេ គឺ ▢▢▢ ។",
+      "ខ្ញុំចាំពណ៌អាវរបស់គេ៖ ពណ៌ស្វាយ។ គ្មាននរណាសរសេររឿងនេះទេ។",
+      "ខ្ញុំចង់និយាយ ▢▢▢ ខ្លួន តែខ្ញុំខ្វះពាក្យ។",
+      "អ្នកទោសគ្មានពាក្យ គឺជា ▢▢▢ ងាយ។",
+      "បើអ្នកអានសំបុត្រនេះ អ្នកជាសាក្សីតែម្នាក់របស់ខ្ញុំ។"
+     ],
+     "km": {
+      "label": "ចម្លើយក្រោយកាសែត"
+     }
+    },
+    "qs": [
+     {
+      "q": "De quoi le journal accuse-t-il l'armure noire ?",
+      "opts": [
+       "d'avoir brulé le village",
+       "d'avoir volé un cheval",
+       "d'avoir fui la guerre"
+      ],
+      "km": {
+       "q": "កាសែតចោទអាវក្រោះខ្មៅពីរឿងអ្វី?",
+       "opts": [
+        "ដុតភូមិ",
+        "លួចសេះ",
+        "រត់ពីសង្គ្រាម"
+       ]
+      }
+     },
+     {
+      "q": "Quel détail le journal a-t-il oublié ?",
+      "opts": [
+       "la couleur des robes",
+       "le nom du village",
+       "l'heure de l'incendie"
+      ],
+      "km": {
+       "q": "កាសែតភ្លេចរឿងអ្វី?",
+       "opts": [
+        "ពណ៌អាវ",
+        "ឈ្មោះភូមិ",
+        "ម៉ោងភ្លើងឆេះ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi ne {r:se défend-il¦se défend-elle} pas ?",
+      "opts": [
+       "les mots lui manquent",
+       "on lui a coupé la langue",
+       "son avocat est absent"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់មិនការពារខ្លួន?",
+       "opts": [
+        "ខ្វះពាក្យ",
+        "គ្មានអណ្ដាត",
+        "មេធាវីអវត្តមាន"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Le témoin qu'on n'a pas cité",
+    "km": {
+     "title": "សាក្សីដែលគេមិនបានសរសេរ"
+    },
+    "lines": [
+     {
+      "who": "Le journaliste",
+      "v": "m",
+      "km": "ដូច្នេះ អ្នកឃើញអាវក្រោះខ្មៅដុតផ្ទះ?",
+      "whok": "អ្នកកាសែត"
+     },
+     {
+      "who": "Une villageoise",
+      "v": "f",
+      "km": "ទេ! ផ្ទុយទៅវិញ។ គាត់មកដល់ ក្រោយភ្លើងឆេះ។",
+      "whok": "អ្នកភូមិ"
+     },
+     {
+      "who": "Une villageoise",
+      "v": "f",
+      "km": "គាត់ចូលក្នុងផ្ទះមួយ ចេញមកវិញ ដៃឆេះ គ្មាននរណាក្នុងដៃ។",
+      "whok": "អ្នកភូមិ"
+     },
+     {
+      "who": "Le journaliste",
+      "v": "m",
+      "km": "ចុះនរណាដុត?",
+      "whok": "អ្នកកាសែត"
+     },
+     {
+      "who": "Une villageoise",
+      "v": "f",
+      "km": "ពួកអាវពណ៌ស្វាយ។ ពួកគេច្រៀង ពេលផ្ទះឆេះ។ សរសេរទៅ!",
+      "whok": "អ្នកភូមិ"
+     },
+     {
+      "who": "Le journaliste",
+      "v": "m",
+      "km": "បាទ… បាទ។ តែអាវក្រោះខ្មៅ លក់ដាច់ជាង។",
+      "whok": "អ្នកកាសែត"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quand l'armure noire est-elle arrivée ?",
+      "opts": [
+       "après le début du feu",
+       "avant le feu",
+       "le lendemain"
+      ],
+      "km": {
+       "q": "អាវក្រោះខ្មៅមកដល់ពេលណា?",
+       "opts": [
+        "ក្រោយភ្លើងឆេះ",
+        "មុនភ្លើងឆេះ",
+        "ស្អែកឡើង"
+       ]
+      }
+     },
+     {
+      "q": "Qui a mis le feu ?",
+      "opts": [
+       "des gens en robe violette",
+       "des soldats",
+       "un cuisinier maladroit"
+      ],
+      "km": {
+       "q": "នរណាដុតភូមិ?",
+       "opts": [
+        "ពួកអាវស្វាយ",
+        "ទាហាន",
+        "ចុងភៅ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi le journaliste ne l'écrit-il pas ?",
+      "opts": [
+       "l'autre version se vend mieux",
+       "il ne la croit pas",
+       "il n'a plus de papier"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកកាសែតមិនសរសេរ?",
+       "opts": [
+        "រឿងម្ខាងទៀតលក់ដាច់ជាង",
+        "មិនជឿ",
+        "អស់ក្រដាស"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ភស្តុតាង",
+       "la preuve"
+      ],
+      [
+       "ជនសង្ស័យ",
+       "le suspect"
+      ],
+      [
+       "ទំព័រមុខ",
+       "la une"
+      ],
+      [
+       "ឧក្រិដ្ឋជន",
+       "le criminel"
+      ],
+      [
+       "ចោទប្រកាន់",
+       "accuser"
+      ],
+      [
+       "ចាប់ខ្លួន",
+       "arrêter (quelqu'un)"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ce n'est pas un accident, c'est un crime. »",
+     "opts": [
+      "វាមិនមែនជាគ្រោះថ្នាក់ទេ គឺជាបទល្មើស",
+      "វាជាគ្រោះថ្នាក់ មិនមែនជាបទល្មើសទេ",
+      "វាមិនមែនជាបទល្មើស ហើយក៏មិនមែនជាគ្រោះថ្នាក់ដែរ"
+     ],
+     "a": "វាមិនមែនជាគ្រោះថ្នាក់ទេ គឺជាបទល្មើស",
+     "km": {
+      "q": "ទ្វារចាក់សោពីក្រៅ… នរណាម្នាក់ធ្វើវា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សាក្សីពីរនាក់បញ្ជាក់ថា គាត់នៅផ្ទះយប់នោះ",
+     "q": "Que disent les témoins ?",
+     "opts": [
+      "il était chez lui",
+      "il s'est enfui",
+      "il criait dans la rue"
+     ],
+     "a": "il était chez lui",
+     "km": {
+      "q": "សាក្សីថាម៉េច?",
+      "opts": [
+       "គាត់នៅផ្ទះ",
+       "គាត់រត់",
+       "គាត់ស្រែក"
+      ],
+      "a": "គាត់នៅផ្ទះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "អ្នកមានភស្តុតាងទេ?",
+     "fr": "Tu as des preuves ?",
+     "opts": [
+      "មាន សំបុត្រប្រាំបីច្បាប់ និងសាក្សីម្នាក់",
+      "មាន សម្លប្រាំបីចាន និងសាក្សីម្នាក់",
+      "មាន អំពូលប្រាំបីគ្រាប់ និងសាក្សីម្នាក់"
+     ],
+     "a": "មាន សំបុត្រប្រាំបីច្បាប់ និងសាក្សីម្នាក់"
+    },
+    {
+     "t": "g",
+     "q": "កាសែតនេះ___ការពិត ខ្ញុំមិនដែលនិយាយបែបនោះទេ",
+     "fr": "Ce journal déforme la vérité : je n'ai jamais dit ça.",
+     "opts": [
+      "បំភ្លៃ",
+      "បញ្ជាក់",
+      "ចាប់ខ្លួន"
+     ],
+     "a": "បំភ្លៃ"
+    },
+    {
+     "t": "o",
+     "fr": "La police a arrêté le suspect hier soir.",
+     "words": [
+      "ប៉ូលិស",
+      "ចាប់ខ្លួន",
+      "ជនសង្ស័យ",
+      "យប់មិញ"
+     ],
+     "km": {
+      "fr": "ឡានបីគ្រឿង ភ្លើងពណ៌ខៀវ។ គាត់មិនបានរត់ទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Du côté de l'accusation",
+      "Du côté de la défense"
+     ],
+     "items": [
+      [
+       "ចោទប្រកាន់",
+       0
+      ],
+      [
+       "ចាប់ខ្លួន",
+       0
+      ],
+      [
+       "ដាក់ទោស",
+       0
+      ],
+      [
+       "ជនសង្ស័យ",
+       0
+      ],
+      [
+       "មិនដឹងខ្លួន",
+       1
+      ],
+      [
+       "មេធាវី",
+       1
+      ],
+      [
+       "គ្មានទោស",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អ្នកចោទ",
+       "អ្នកការពារ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'article est à la une. »",
+     "toks": [
+      "អត្ថបទនេះ",
+      "នៅ",
+      "ចេតនា"
+     ],
+     "bad": 2,
+     "fix": "អត្ថបទនេះនៅទំព័រមុខ",
+     "km": {
+      "ctx": "គេមិនបាច់បើកកាសែតទេ ឃើញភ្លាម!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la preuve » en khmer.",
+     "a": [
+      "ភស្តុតាង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលបង្ហាញថា រឿងនោះពិត។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "វាមិនមែនជាកំហុសខ្ញុំទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il l'a fait sans mauvaise intention. »",
+     "opts": [
+      "គាត់ធ្វើដោយគ្មានចេតនាអាក្រក់",
+      "គាត់ធ្វើដោយមានចេតនាអាក្រក់",
+      "គាត់ធ្វើដោយមានគេបង្ខំ"
+     ],
+     "a": "គាត់ធ្វើដោយគ្មានចេតនាអាក្រក់",
+     "km": {
+      "q": "ដៃរអិល ចានបែក។ គាត់មិនបានចង់ទេ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាសែតពីរនិយាយផ្ទុយគ្នា តើត្រូវជឿមួយណា",
+     "q": "Quel est le problème ?",
+     "opts": [
+      "deux journaux se contredisent",
+      "un journal a disparu",
+      "les journaux coutent trop cher"
+     ],
+     "a": "deux journaux se contredisent",
+     "km": {
+      "q": "មានបញ្ហាអ្វី?",
+      "opts": [
+       "កាសែតពីរផ្ទុយគ្នា",
+       "បាត់កាសែតមួយ",
+       "កាសែតថ្លៃពេក"
+      ],
+      "a": "កាសែតពីរផ្ទុយគ្នា"
+     }
+    },
+    {
+     "t": "g",
+     "q": "មិនមែនខ្ញុំទេ ___ឆ្មា!",
+     "fr": "Ce n'est pas moi, c'est le chat !",
+     "opts": [
+      "គឺ",
+      "ហើយ",
+      "ដោយ"
+     ],
+     "a": "គឺ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tamia, crieuse de la Veille de Morgan",
+      "H": "Zanza, crieuse de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ហេតុការណ៍នេះកើតឡើងនៅពេលណា?",
+     "fr": "Quand cet évènement a-t-il eu lieu ?",
+     "opts": [
+      "យប់មួយ ពេលដែលខ្យល់បក់ខ្លាំង",
+      "យប់មួយ ពេលដែលតុបក់ខ្លាំង",
+      "យប់មួយ ពេលដែលត្រីបក់ខ្លាំង"
+     ],
+     "a": "យប់មួយ ពេលដែលខ្យល់បក់ខ្លាំង"
+    },
+    {
+     "t": "o",
+     "fr": "On l'accuse sans la moindre preuve.",
+     "words": [
+      "គេចោទប្រកាន់គាត់",
+      "ដោយគ្មាន",
+      "ភស្តុតាង",
+      "សូម្បីតែមួយ"
+     ],
+     "km": {
+      "fr": "គ្មានសាក្សី គ្មានស្នាម គ្មានអ្វីសោះ។ មិនយុត្តិធម៌ទេ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « publier un article » en khmer.",
+     "a": [
+      "ចុះផ្សាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលកាសែតដាក់រឿងមួយ ឲ្យមនុស្សទាំងអស់អាន។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je confirme : je l'ai vu de mes yeux. »",
+     "opts": [
+      "ខ្ញុំសូមបញ្ជាក់ថា ខ្ញុំបានឃើញផ្ទាល់ភ្នែក",
+      "ខ្ញុំសូមបដិសេធថា ខ្ញុំមិនបានឃើញទេ",
+      "ខ្ញុំសូមសួរថា អ្នកណាបានឃើញ"
+     ],
+     "a": "ខ្ញុំសូមបញ្ជាក់ថា ខ្ញុំបានឃើញផ្ទាល់ភ្នែក",
+     "km": {
+      "q": "ខ្ញុំនៅទីនោះ។ គ្មាននរណាប្រាប់ខ្ញុំទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឧក្រិដ្ឋជនពិតនៅតែដើរលេងក្នុងទីក្រុង",
+     "q": "Où est le vrai criminel ?",
+     "opts": [
+      "en liberté dans la ville",
+      "en prison",
+      "à l'étranger"
+     ],
+     "a": "en liberté dans la ville",
+     "km": {
+      "q": "ឧក្រិដ្ឋជនពិតនៅឯណា?",
+      "opts": [
+       "ដើរក្នុងទីក្រុង",
+       "ក្នុងគុក",
+       "នៅក្រៅប្រទេស"
+      ],
+      "a": "ដើរក្នុងទីក្រុង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est tout le contraire ! »",
+     "toks": [
+      "ពិត",
+      "ស្មើ",
+      "ពីនោះទៅវិញ!"
+     ],
+     "bad": 1,
+     "fix": "ពិតផ្ទុយពីនោះទៅវិញ!",
+     "km": {
+      "ctx": "អ្នកថាខ្ញុំខឹង? ទេ ខ្ញុំសប្បាយណាស់!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ប៉ូលិសរក___ ដែលពាក់អាវពណ៌ស្វាយ",
+     "fr": "La police cherche le suspect, qui portait une robe violette.",
+     "opts": [
+      "ជនសង្ស័យ",
+      "ទំព័រមុខ",
+      "ចេតនា"
+     ],
+     "a": "ជនសង្ស័យ"
+    },
+    {
+     "t": "c",
+     "q": "« Ce n'est pas qu'il refuse, c'est qu'il ne peut pas. »",
+     "opts": [
+      "មិនមែនគាត់មិនព្រមទេ គឺគាត់មិនអាច",
+      "មិនមែនគាត់មិនអាចទេ គឺគាត់មិនព្រម",
+      "គាត់មិនព្រម ហើយគាត់ក៏មិនអាច"
+     ],
+     "a": "មិនមែនគាត់មិនព្រមទេ គឺគាត់មិនអាច",
+     "km": {
+      "q": "គាត់ចង់ជួយណាស់ តែដៃគាត់បាក់។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ragged John",
+      "H": "Ragged John"
+     },
+     "v": "m",
+     "line": "គេសរសេរថាគាត់ដុតភូមិ មែនទេ?",
+     "fr": "On écrit qu'{r:il¦elle} a brulé le village, c'est vrai ?",
+     "opts": [
+      "ផ្ទុយទៅវិញ គាត់មកពន្លត់ភ្លើង",
+      "ផ្ទុយទៅវិញ គាត់មកពន្លត់ម្ហូប",
+      "ផ្ទុយទៅវិញ គាត់មកពន្លត់ជើង"
+     ],
+     "a": "ផ្ទុយទៅវិញ គាត់មកពន្លត់ភ្លើង"
+    },
+    {
+     "t": "o",
+     "fr": "Le journal ne raconte qu'une moitié des faits.",
+     "words": [
+      "កាសែត",
+      "និទានតែ",
+      "ពាក់កណ្ដាល",
+      "ហេតុការណ៍"
+     ],
+     "km": {
+      "fr": "គេសរសេរថា គាត់នៅទីនោះ។ គេមិនសរសេរថា ហេតុអី។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គ្មានភស្តុតាងសូម្បីតែមួយ"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "កាសែតចុះផ្សាយឈ្មោះអាវក្រោះខ្មៅ នៅទំព័រមុខ។ គេចោទប្រកាន់ខ្ញុំថា ដុតភូមិ។",
+   "ខ្ញុំ[[ឈរ]]នៅទីនោះ វាពិត។ តែខ្ញុំមិនមែនជាអ្នកដុតទេ គឺ[[ពួកគេ]]។",
+   "ខ្ញុំចាំពណ៌អាវរបស់គេ៖ ពណ៌ស្វាយ។ គ្មាននរណាសរសេររឿងនេះទេ។",
+   "ខ្ញុំចង់និយាយ[[ការពារ]]ខ្លួន តែខ្ញុំខ្វះពាក្យ។",
+   "អ្នកទោសគ្មានពាក្យ គឺជា[[អ្នកទោស]]ងាយ។",
+   "បើអ្នកអានសំបុត្រនេះ អ្នកជាសាក្សីតែម្នាក់របស់ខ្ញុំ។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "Le journal a publié l'armure noire à la une. On m'accuse d'avoir brulé le village.",
+   "J'étais [[debout]], là-bas, c'est vrai. Mais ce n'est pas moi qui ai mis le feu, ce sont [[eux]].",
+   "Je me souviens de la couleur de leurs robes : violette. Personne ne l'a écrit.",
+   "Je voudrais me [[défendre]], mais les mots me manquent.",
+   "Un accusé sans mots fait un [[accusé]] facile.",
+   "Si tu lis cette lettre, tu es mon seul témoin."
+  ],
+  "decoys": [
+   "អង្ករ",
+   "ឆ្ងាញ់"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  49,
+  51
+ ],
+ "dungeon": "lbrs",
+ "act": 2,
+ "zone": {
+  "A": "Steppes ardentes",
+  "H": "Steppes ardentes"
+ }
+}

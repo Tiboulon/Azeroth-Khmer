@@ -19,7 +19,7 @@ const KD = '០១២៣៤៥៦៧៨៩';
 const kmNum = s => String(s).replace(/\d/g, d => KD[d]);
 const escH = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 // les émojis sont déjà devenus des icônes (ou vont le devenir) : on compare le texte sans eux
-const bare = s => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim().replace(/^· /, '');
+const bare = s => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim().replace(/^[·:] /, '');
 // « +6 Endurance, +4 Agilité » ou « dont +88 monture · +98 Intelligence » : une liste de gains, traduite mot à mot
 const LIST = /^(dont )?[+−]\d+ [^,·+−]+(?:(?:, | · )[+−]\d+ [^,·+−]+)*$/;
 const listKm = t => { let ok = 0; const r = t.replace(/^dont /, 'ក្នុងនោះ ').replace(/([+−]\d+) ([^,·+−]+?)(?=, | · |$)/g, (m, n, w) => { if (UI[w]) ok++; return `${n} ${UI[w] || w}`; }); return ok ? r : null; };

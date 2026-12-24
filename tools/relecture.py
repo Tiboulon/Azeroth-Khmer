@@ -102,7 +102,10 @@ def talks():
                     continue
                 if k == 'co':
                     yield dialog(x), x.get('title', ''), u['code']
-                if k == 'ce' and x.get('doc'):
+                if k == 'ce' and u.get('letter'):   # lettre du Rival : relue entière, avec les mots à rendre à leur place
+                    full = lambda L: '\n'.join(re.sub(r'\[\[(.*?)\]\]', r'\1', t) for t in L)
+                    yield full(u['letter']['lines']), full(u['letter']['fr']), u['code']
+                elif k == 'ce' and x.get('doc'):
                     yield doc(x['doc']), val(x['doc'].get('label', '')), u['code']
 
 

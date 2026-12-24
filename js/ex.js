@@ -144,7 +144,7 @@ function cvRender(el, it, ctx, api, head) {
   el.innerHTML = `<div class="ex">${head}<div class="small muted">${esc(it.title || '')}</div>
     <div class="cvbar"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button><button class="btn ghost small" data-cvslow>🐢</button></div>
     ${pend ? '' : `<p class="small muted">${all.length > 1 ? `Lis d'abord les ${all.length} questions, puis lance l'écoute quand tu es prêt. ${it.maxPlays ? `Tu as droit à ${it.maxPlays} écoutes.` : 'Tu peux réécouter autant que tu veux.'} Tu peux faire défiler la page pendant l'écoute.` : `Lis d'abord la question, puis lance l'écoute quand tu es prêt.${it.maxPlays ? ` Tu as droit à ${it.maxPlays} écoutes.` : ''}`}</p>`}
-    <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div>
+    <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(/[ក-៿]/.test(it.docTitle || '') && l.whok || l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div>
     <div class="cvqs">${all.map(qHTML).join('')}</div>
     ${pend ? '' : `<button class="btn block" data-cvok disabled>${all.length > 1 ? 'Valider mes réponses' : 'Valider'}</button>`}</div>`;
   const play = slow => speakSeq(it.lines.map(l => [l.km, l.v]), k => $$('[data-cvl]', el).forEach((x, n) => x.classList.toggle('on', n === k)), { slow });
@@ -203,13 +203,13 @@ const renderers = {
       // compréhension orale : une conversation entière, lue d'un bloc ; le texte reste caché (sauf sans audio)
       const missing = it.lines.some(l => !hasAudio(l.km));
       top = `${docTitle(it)}<div class="conv"><button class="btn block" data-cvplay>🔊 Écouter la conversation</button>
-        <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div></div><p class="prompt">${esc(it.q)}</p>`;
+        <div class="cvlines ${missing ? '' : 'hidden'}" data-cvtxt>${missing ? '<div class="small muted">🔇 Audio pas encore généré : lis la conversation.</div>' : ''}${it.lines.map((l, k) => `<div class="cvl" data-cvl="${k}"><b>${esc(/[ក-៿]/.test(it.docTitle || '') && l.whok || l.who)}</b> ${kmHTML(l.km, ctx)}</div>`).join('')}</div></div><p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'r') {
       top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
       top = `<div class="npc"><div class="portrait">${portrait(it._npc || { race: 'human', sex: it.v === 'm' ? 'm' : 'f' }, it._npc?.name || ctx.fac(it.npc), { size: 54 })}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
-      const q = esc(it.q).replace('___', '<span style="border-bottom:2px solid var(--gold);padding:0 1.2em"> </span>');
+      const q = esc(it.q).replace('___', '<wbr><span style="display:inline-block;border-bottom:2px solid var(--gold);width:2.6em;height:1em;vertical-align:baseline"></span><wbr>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';
       top = `<p class="prompt"><span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}${it.fr ? `<span class="tr trfr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
     } else {

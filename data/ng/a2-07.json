@@ -1,0 +1,638 @@
+{
+ "id": "a2-07",
+ "code": "L-07",
+ "title": "L'âme égarée",
+ "intro": "La septième lettre tremble. Celui qui écrit ne dit plus « បង ».",
+ "km": {
+  "title": "ព្រលឹងវង្វេង",
+  "intro": "សំបុត្រទីប្រាំពីរញ័រ។ អ្នកសរសេរលែងនិយាយថា « បង » ហើយ។"
+ },
+ "lexicon": [
+  [
+   "ស្មារតី",
+   "l'esprit, la lucidité"
+  ],
+  [
+   "ខួរក្បាល",
+   "le cerveau"
+  ],
+  [
+   "ព្រលឹង",
+   "l'âme (qui peut s'égarer)"
+  ],
+  [
+   "ហៅព្រលឹង",
+   "rappeler l'âme (rite)"
+  ],
+  [
+   "ចងដៃ",
+   "nouer un fil au poignet (rite)"
+  ],
+  [
+   "ភ្លេចភ្លាំង",
+   "avoir la mémoire qui flanche"
+  ],
+  [
+   "ព្យាបាល",
+   "soigner"
+  ],
+  [
+   "គ្រូបុរាណ",
+   "le guérisseur"
+  ],
+  [
+   "ឱសថ",
+   "le médicament (soutenu)"
+  ],
+  [
+   "ឆ្លង",
+   "contagieux, se transmettre"
+  ],
+  [
+   "រីករាល",
+   "se propager"
+  ],
+  [
+   "សង្កេត",
+   "observer"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Septième lettre : l'âme égarée",
+   "giver": {
+    "A": "Eridan, druidesse du Cercle d'émeraude",
+    "H": "Winna, apothicaire de Gangrebois"
+   },
+   "story": "La druidesse a gardé l'ordonnance d'un soldat venu un soir demander un remède contre l'oubli. Au dos, l'écriture tremble, et quelque chose a changé dans la façon de se nommer.",
+   "km": {
+    "title": "សំបុត្រទីប្រាំពីរ៖ ព្រលឹងវង្វេង",
+    "story": "គ្រូថ្នាំរក្សាទុកវេជ្ជបញ្ជារបស់ទាហានម្នាក់ ដែលមកសុំថ្នាំព្យាបាលការភ្លេច។ នៅខាងខ្នង អក្សរញ័រ ហើយរបៀបហៅខ្លួនឯងបានប្ដូរ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Septième lettre",
+     "title": "សំបុត្រទីប្រាំពីរ",
+     "lines": [
+      "ប្អូន!",
+      "ខ្ញុំបានទៅរកពេទ្យ។ គាត់សង្កេតយូរ រួចថា ខួរក្បាលខ្ញុំធម្មតា។",
+      "គ្រូបុរាណថា ព្រលឹងខ្ញុំវង្វេង។ គាត់ចងដៃ ហើយហៅព្រលឹង តែព្រលឹងមិន ▢▢▢ ទេ។",
+      "ដំបូង ខ្ញុំភ្លេចឈ្មោះផ្លូវ។ បន្ទាប់មក ភ្លេច ▢▢▢ មិត្តភក្ដិ។",
+      "ឥឡូវ ខ្ញុំលែងសូវយល់ ▢▢▢ ចាស់ៗរបស់ខ្លួនឯងហើយ។",
+      "វាមិនឆ្លងទេ កុំបារម្ភ។ តែវារីករាលក្នុងខ្ញុំ។",
+      "ហាក់ដូចជាមានអ្វីមួយ ▢▢▢ ពាក្យខ្ញុំពីខាងក្នុង។"
+     ],
+     "km": {
+      "label": "សំបុត្រខាងខ្នងវេជ្ជបញ្ជា"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que dit le médecin ?",
+      "opts": [
+       "son cerveau est normal",
+       "son âme est perdue",
+       "la maladie est contagieuse"
+      ],
+      "km": {
+       "q": "ពេទ្យថាម៉េច?",
+       "opts": [
+        "ខួរក្បាលធម្មតា",
+        "ព្រលឹងវង្វេង",
+        "ជំងឺឆ្លង"
+       ]
+      }
+     },
+     {
+      "q": "Qu'{r:a-t-il¦a-t-elle} oublié en premier ?",
+      "opts": [
+       "le nom des rues",
+       "le visage de ses amis",
+       "ses propres lettres"
+      ],
+      "km": {
+       "q": "គាត់ភ្លេចអ្វីមុនគេ?",
+       "opts": [
+        "ឈ្មោះផ្លូវ",
+        "មុខមិត្ត",
+        "សំបុត្រខ្លួនឯង"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui a changé dans sa façon de se nommer ?",
+      "opts": [
+       "« បង » est devenu « ខ្ញុំ »",
+       "« ខ្ញុំ » est devenu « បង »",
+       "rien n'a changé"
+      ],
+      "km": {
+       "q": "របៀបហៅខ្លួនឯងប្ដូរយ៉ាងម៉េច?",
+       "opts": [
+        "ពី « បង » ទៅ « ខ្ញុំ »",
+        "ពី « ខ្ញុំ » ទៅ « បង »",
+        "មិនប្ដូរទេ"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "La consultation",
+    "km": {
+     "title": "ការពិគ្រោះជំងឺ"
+    },
+    "lines": [
+     {
+      "who": "Le guérisseur",
+      "v": "m",
+      "km": "ឈឺតាំងពីពេលណា?",
+      "whok": "គ្រូបុរាណ"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "តាំងពីយប់នោះ។ តាំងពីភ្នែកនោះមើលមកខ្ញុំ។",
+      "whok": "បង"
+     },
+     {
+      "who": "Le guérisseur",
+      "v": "m",
+      "km": "ភ្នែកអ្វី?",
+      "whok": "គ្រូបុរាណ"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ធំដូចប្រាសាទ។ ខ្ញុំបាញ់វាចំកណ្ដាល វាដួល តែវាមិនបិទភ្នែកទេ។",
+      "whok": "បង"
+     },
+     {
+      "who": "Le guérisseur",
+      "v": "m",
+      "km": "ខ្ញុំព្យាបាលគ្រុន ព្យាបាលពស់ចឹក។ រឿងនេះ ខ្ញុំមិនចេះទេ។",
+      "whok": "គ្រូបុរាណ"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "អញ្ចឹង ចងដៃឲ្យខ្ញុំទៅ។ យ៉ាងហោចណាស់ ម៉ាក់ខ្ញុំនឹងសប្បាយចិត្ត។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Depuis quand le mal a-t-il commencé ?",
+      "opts": [
+       "depuis que l'œil l'a {r:regardé¦regardée}",
+       "depuis une chute de cheval",
+       "depuis une forte fièvre"
+      ],
+      "km": {
+       "q": "ឈឺតាំងពីពេលណា?",
+       "opts": [
+        "ពេលភ្នែកមើលមក",
+        "ពេលធ្លាក់សេះ",
+        "ពេលគ្រុន"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est devenu l'œil après le combat ?",
+      "opts": [
+       "il est tombé sans se fermer",
+       "il a brulé",
+       "il s'est enfui"
+      ],
+      "km": {
+       "q": "ក្រោយប្រយុទ្ធ ភ្នែកនោះយ៉ាងម៉េច?",
+       "opts": [
+        "ដួល តែមិនបិទ",
+        "ឆេះអស់",
+        "រត់បាត់"
+       ]
+      }
+     },
+     {
+      "q": "Que demande-t-{r:il¦elle} pour finir ?",
+      "opts": [
+       "un fil au poignet",
+       "un sirop",
+       "une chambre"
+      ],
+      "km": {
+       "q": "ចុងក្រោយ គាត់សុំអ្វី?",
+       "opts": [
+        "ចងដៃ",
+        "ថ្នាំទឹក",
+        "បន្ទប់មួយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ខួរក្បាល",
+       "le cerveau"
+      ],
+      [
+       "ព្រលឹង",
+       "l'âme (qui peut s'égarer)"
+      ],
+      [
+       "ចងដៃ",
+       "nouer un fil au poignet"
+      ],
+      [
+       "គ្រូបុរាណ",
+       "le guérisseur"
+      ],
+      [
+       "ឱសថ",
+       "le médicament (soutenu)"
+      ],
+      [
+       "សង្កេត",
+       "observer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Je ne sors presque plus. »",
+     "opts": [
+      "ខ្ញុំលែងសូវចេញក្រៅហើយ",
+      "ខ្ញុំទើបតែចេញក្រៅហើយ",
+      "ខ្ញុំចេញក្រៅញឹកញាប់ហើយ"
+     ],
+     "a": "ខ្ញុំលែងសូវចេញក្រៅហើយ",
+     "km": {
+      "q": "ពីមុន រាល់យប់។ ឥឡូវ ម្ដងក្នុងមួយខែ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជំងឺនេះឆ្លងតាមទឹកមាត់ សូមពាក់ម៉ាស់",
+     "q": "Comment se transmet la maladie ?",
+     "opts": [
+      "par la salive",
+      "par l'eau du puits",
+      "par les moustiques"
+     ],
+     "a": "par la salive",
+     "km": {
+      "q": "ជំងឺនេះឆ្លងតាមអ្វី?",
+      "opts": [
+       "ទឹកមាត់",
+       "ទឹកអណ្ដូង",
+       "មូស"
+      ],
+      "a": "ទឹកមាត់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកចងដៃ?",
+     "fr": "Pourquoi ce fil au poignet ?",
+     "opts": [
+      "ម៉ាក់ខ្ញុំហៅព្រលឹង ក្រោយខ្ញុំឈឺ",
+      "ម៉ាក់ខ្ញុំហៅតាក់ស៊ី ក្រោយខ្ញុំឈឺ",
+      "ម៉ាក់ខ្ញុំហៅម្ហូប ក្រោយខ្ញុំឈឺ"
+     ],
+     "a": "ម៉ាក់ខ្ញុំហៅព្រលឹង ក្រោយខ្ញុំឈឺ"
+    },
+    {
+     "t": "g",
+     "q": "គ្រូពេទ្យខំ___អ្នកជំងឺឲ្យជា",
+     "fr": "Le médecin s'efforce de guérir le malade.",
+     "opts": [
+      "ព្យាបាល",
+      "រីករាល",
+      "ភ្លេចភ្លាំង"
+     ],
+     "a": "ព្យាបាល"
+    },
+    {
+     "t": "o",
+     "fr": "Le feu s'est propagé à toute la forêt.",
+     "words": [
+      "ភ្លើង",
+      "រីករាល",
+      "ពេញ",
+      "ព្រៃ"
+     ],
+     "km": {
+      "fr": "ខ្យល់ខ្លាំង។ ព្រឹកមួយដើម ល្ងាចមួយភ្នំ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Chez le médecin",
+      "Chez le guérisseur"
+     ],
+     "items": [
+      [
+       "ខួរក្បាល",
+       0
+      ],
+      [
+       "ចាក់ថ្នាំ",
+       0
+      ],
+      [
+       "មន្ទីរពេទ្យ",
+       0
+      ],
+      [
+       "វេជ្ជបញ្ជា",
+       0
+      ],
+      [
+       "ព្រលឹង",
+       1
+      ],
+      [
+       "ចងដៃ",
+       1
+      ],
+      [
+       "ហៅព្រលឹង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ពេទ្យទំនើប",
+       "គ្រូបុរាណ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Observe bien ses mains. »",
+     "toks": [
+      "ព្យាបាល",
+      "ដៃគាត់",
+      "ឲ្យបានល្អ"
+     ],
+     "bad": 0,
+     "fix": "សង្កេតដៃគាត់ឲ្យបានល្អ",
+     "km": {
+      "ctx": "មើលយឺតៗ មើលយូរៗ។ អ្នកនឹងយល់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'âme » en khmer.",
+     "a": [
+      "ព្រលឹង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេថា ពេលភ័យខ្លាំង វាចេញពីខ្លួន ហើយវង្វេង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំលែងសូវចាំឈ្មោះគេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il a repris ses esprits. »",
+     "opts": [
+      "គាត់ដឹងស្មារតីវិញហើយ",
+      "គាត់បាត់ស្មារតីហើយ",
+      "គាត់រកស្មារតីមិនឃើញ"
+     ],
+     "a": "គាត់ដឹងស្មារតីវិញហើយ",
+     "km": {
+      "q": "គាត់បើកភ្នែក ហើយសួរថា ខ្ញុំនៅឯណា?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ជីតាចាប់ផ្ដើមភ្លេចភ្លាំង គាត់ដាក់វ៉ែនតាក្នុងទូទឹកកក",
+     "q": "Qu'a fait le grand-père ?",
+     "opts": [
+      "il a rangé ses lunettes au frigo",
+      "il a perdu ses clés au marché",
+      "il a oublié de manger"
+     ],
+     "a": "il a rangé ses lunettes au frigo",
+     "km": {
+      "q": "ជីតាធ្វើអ្វី?",
+      "opts": [
+       "វ៉ែនតាក្នុងទូទឹកកក",
+       "បាត់សោនៅផ្សារ",
+       "ភ្លេចញ៉ាំបាយ"
+      ],
+      "a": "វ៉ែនតាក្នុងទូទឹកកក"
+     }
+    },
+    {
+     "t": "g",
+     "q": "យើង___ជួបគ្នាហើយ គាត់រវល់ណាស់",
+     "fr": "On ne se voit presque plus, il est très occupé.",
+     "opts": [
+      "លែងសូវ",
+      "ទើបតែ",
+      "តែងតែ"
+     ],
+     "a": "លែងសូវ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
+     },
+     "v": "f",
+     "line": "ឱសថនេះប្រើយ៉ាងម៉េច?",
+     "fr": "Comment prend-on ce remède ?",
+     "opts": [
+      "លាយទឹកក្ដៅ ផឹកមុនគេង បីយប់",
+      "លាយទឹកក្ដៅ គូរមុនគេង បីយប់",
+      "លាយទឹកក្ដៅ ជួលមុនគេង បីយប់"
+     ],
+     "a": "លាយទឹកក្ដៅ ផឹកមុនគេង បីយប់"
+    },
+    {
+     "t": "o",
+     "fr": "Le guérisseur rappelle l'âme de l'enfant.",
+     "words": [
+      "គ្រូបុរាណ",
+      "ហៅព្រលឹង",
+      "របស់",
+      "ក្មេង"
+     ],
+     "km": {
+      "fr": "គាត់អុជធូប ហើយស្រែកឈ្មោះតិចៗ៖ មកវិញ មកវិញ…"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le cerveau » en khmer.",
+     "a": [
+      "ខួរក្បាល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅខាងក្នុងក្បាល។ យើងប្រើវាដើម្បីគិត។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Cette toux est contagieuse. »",
+     "opts": [
+      "ក្អកនេះឆ្លង",
+      "ក្អកនេះមិនឆ្លងទេ",
+      "ក្អកនេះជាសះស្បើយ"
+     ],
+     "a": "ក្អកនេះឆ្លង",
+     "km": {
+      "q": "ម្សិលមិញ ម្នាក់។ ថ្ងៃនេះ ពេញថ្នាក់!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ព័ត៌មាននោះរីករាលលឿនជាងភ្លើង",
+     "q": "Qu'est-ce qui se répand si vite ?",
+     "opts": [
+      "une nouvelle",
+      "une maladie",
+      "une odeur"
+     ],
+     "a": "une nouvelle",
+     "km": {
+      "q": "អ្វីរីករាលលឿន?",
+      "opts": [
+       "ដំណឹង",
+       "ជំងឺ",
+       "ក្លិន"
+      ],
+      "a": "ដំណឹង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« On noue un fil au poignet des mariés. »",
+     "toks": [
+      "គេ",
+      "ព្យាបាល",
+      "ឲ្យ",
+      "កូនក្រមុំកូនកំលោះ"
+     ],
+     "bad": 1,
+     "fix": "គេចងដៃឲ្យកូនក្រមុំកូនកំលោះ",
+     "km": {
+      "ctx": "ភ្ញៀវម្នាក់ៗកាន់អំបោះក្រហមមួយ ហើយជូនពរ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ឱសថនេះ___បានតែការឈឺក្បាលទេ",
+     "fr": "Ce remède ne soigne que les maux de tête.",
+     "opts": [
+      "ព្យាបាល",
+      "សង្កេត",
+      "ឆ្លង"
+     ],
+     "a": "ព្យាបាល"
+    },
+    {
+     "t": "c",
+     "q": "« Avec l'âge, on oublie facilement. »",
+     "opts": [
+      "ពេលចាស់ គេងាយភ្លេចភ្លាំង",
+      "ពេលចាស់ គេងាយឆ្លងជំងឺ",
+      "ពេលចាស់ គេងាយឆាប់ខឹង"
+     ],
+     "a": "ពេលចាស់ គេងាយភ្លេចភ្លាំង",
+     "km": {
+      "q": "វ៉ែនតានៅលើក្បាល តែគាត់រកវាពេញផ្ទះ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Kelek, gardien du Cercle d'émeraude",
+      "H": "Kelek, gardien du Cercle d'émeraude"
+     },
+     "v": "m",
+     "line": "ទាហាននោះជាហើយឬនៅ?",
+     "fr": "Ce soldat a-t-il guéri ?",
+     "opts": [
+      "មិនទាន់ទេ ព្រលឹងគាត់មិនព្រមត្រឡប់",
+      "មិនទាន់ទេ ប្រហុកគាត់មិនព្រមត្រឡប់",
+      "មិនទាន់ទេ ដំបូលគាត់មិនព្រមត្រឡប់"
+     ],
+     "a": "មិនទាន់ទេ ព្រលឹងគាត់មិនព្រមត្រឡប់"
+    },
+    {
+     "t": "o",
+     "fr": "Garde ton calme et réfléchis.",
+     "words": [
+      "រក្សា",
+      "ស្មារតី",
+      "ហើយ",
+      "គិតសិន"
+     ],
+     "km": {
+      "fr": "កុំស្រែក កុំរត់! ដកដង្ហើមវែងៗ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គ្រូបុរាណចងដៃឲ្យខ្ញុំ"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "ខ្ញុំបានទៅរកពេទ្យ។ គាត់សង្កេតយូរ រួចថា ខួរក្បាលខ្ញុំធម្មតា។",
+   "គ្រូបុរាណថា ព្រលឹងខ្ញុំវង្វេង។ គាត់ចងដៃ ហើយហៅព្រលឹង តែព្រលឹងមិន[[ឆ្លើយ]]ទេ។",
+   "ដំបូង ខ្ញុំភ្លេចឈ្មោះផ្លូវ។ បន្ទាប់មក ភ្លេច[[មុខ]]មិត្តភក្ដិ។",
+   "ឥឡូវ ខ្ញុំលែងសូវយល់[[សំបុត្រ]]ចាស់ៗរបស់ខ្លួនឯងហើយ។",
+   "វាមិនឆ្លងទេ កុំបារម្ភ។ តែវារីករាលក្នុងខ្ញុំ។",
+   "ហាក់ដូចជាមានអ្វីមួយ [[ស៊ី]]ពាក្យខ្ញុំពីខាងក្នុង។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "Je suis {r:allé¦allée} voir un médecin. Il m'a longtemps {r:observé¦observée}, puis il a dit que mon cerveau était normal.",
+   "Le guérisseur dit que mon âme s'est égarée. Il a noué le fil, il l'a appelée, mais elle n'a pas [[répondu]].",
+   "D'abord, j'ai oublié le nom des rues. Puis le [[visage]] des amis.",
+   "Maintenant, je ne comprends presque plus mes propres vieilles [[lettres]].",
+   "Ce n'est pas contagieux, ne t'inquiète pas. Mais ça se propage en moi.",
+   "C'est comme si quelque chose [[mangeait]] mes mots de l'intérieur."
+  ],
+  "decoys": [
+   "ទិញ",
+   "ជើង"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  47,
+  49
+ ],
+ "dungeon": "dmw",
+ "act": 2,
+ "zone": {
+  "A": "Gangrebois",
+  "H": "Gangrebois"
+ }
+}

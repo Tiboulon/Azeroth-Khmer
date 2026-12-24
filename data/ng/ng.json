@@ -159,6 +159,198 @@
    "km": {
     "title": "អ្វីដែលខ្ញុំចេះធ្វើ"
    }
+  },
+  {
+   "id": "a2-01",
+   "code": "L-01",
+   "title": "Le jour du pont",
+   "zone": {
+    "A": "Marais des Chagrins",
+    "H": "Désolace"
+   },
+   "levels": [
+    32,
+    35
+   ],
+   "km": {
+    "title": "ថ្ងៃនៅលើស្ពាន"
+   }
+  },
+  {
+   "id": "a2-02",
+   "code": "L-02",
+   "title": "Cache-cache",
+   "zone": {
+    "A": "Marais des Chagrins",
+    "H": "Désolace"
+   },
+   "levels": [
+    35,
+    38
+   ],
+   "km": {
+    "title": "បិទពួន"
+   }
+  },
+  {
+   "id": "a2-03",
+   "code": "L-03",
+   "title": "Sept marches",
+   "zone": {
+    "A": "Gorge des Vents brûlants",
+    "H": "Gorge des Vents brûlants"
+   },
+   "levels": [
+    38,
+    41
+   ],
+   "km": {
+    "title": "កាំជណ្ដើរប្រាំពីរ"
+   }
+  },
+  {
+   "id": "a2-04",
+   "code": "L-04",
+   "title": "Le portrait",
+   "zone": {
+    "A": "Gorge des Vents brûlants",
+    "H": "Gorge des Vents brûlants"
+   },
+   "levels": [
+    41,
+    43
+   ],
+   "km": {
+    "title": "រូបគំនូរ"
+   }
+  },
+  {
+   "id": "a2-05",
+   "code": "L-05",
+   "title": "Un jour",
+   "zone": {
+    "A": "Tanaris, Gadgetzan",
+    "H": "Tanaris, Gadgetzan"
+   },
+   "levels": [
+    43,
+    45
+   ],
+   "km": {
+    "title": "ថ្ងៃណាមួយ"
+   }
+  },
+  {
+   "id": "a2-06",
+   "code": "L-06",
+   "title": "Ce qui manque à la soupe",
+   "zone": {
+    "A": "Féralas",
+    "H": "Féralas"
+   },
+   "levels": [
+    45,
+    47
+   ],
+   "km": {
+    "title": "អ្វីដែលខ្វះក្នុងសម្ល"
+   }
+  },
+  {
+   "id": "a2-07",
+   "code": "L-07",
+   "title": "L'âme égarée",
+   "zone": {
+    "A": "Gangrebois",
+    "H": "Gangrebois"
+   },
+   "levels": [
+    47,
+    49
+   ],
+   "km": {
+    "title": "ព្រលឹងវង្វេង"
+   }
+  },
+  {
+   "id": "a2-08",
+   "code": "L-08",
+   "title": "À la une",
+   "zone": {
+    "A": "Steppes ardentes",
+    "H": "Steppes ardentes"
+   },
+   "levels": [
+    49,
+    51
+   ],
+   "km": {
+    "title": "ទំព័រមុខ"
+   }
+  },
+  {
+   "id": "a2-09",
+   "code": "L-09",
+   "title": "Ce que j'ai vendu",
+   "zone": {
+    "A": "Steppes ardentes",
+    "H": "Steppes ardentes"
+   },
+   "levels": [
+    51,
+    53
+   ],
+   "km": {
+    "title": "អ្វីដែលខ្ញុំលក់"
+   }
+  },
+  {
+   "id": "a2-10",
+   "code": "L-10",
+   "title": "Trop tard",
+   "zone": {
+    "A": "Maleterres de l'Ouest",
+    "H": "Maleterres de l'Ouest"
+   },
+   "levels": [
+    53,
+    55
+   ],
+   "km": {
+    "title": "ហួសពេល"
+   }
+  },
+  {
+   "id": "a2-11",
+   "code": "L-11",
+   "title": "Le héros",
+   "zone": {
+    "A": "Maleterres de l'Est",
+    "H": "Maleterres de l'Est"
+   },
+   "levels": [
+    55,
+    58
+   ],
+   "km": {
+    "title": "វីរបុរស"
+   }
+  },
+  {
+   "id": "a2-12",
+   "code": "L-12",
+   "title": "Le sable",
+   "zone": {
+    "A": "Silithus",
+    "H": "Silithus"
+   },
+   "levels": [
+    58,
+    60
+   ],
+   "km": {
+    "title": "ខ្សាច់"
+   }
   }
  ],
  "grammar": [
@@ -2604,6 +2796,893 @@
     "tip": "ចេះតែ = មិនឈប់។"
    },
    "ng": 1
+  },
+  {
+   "id": "a2-01-ng-khaan",
+   "unit": "a2-01",
+   "quest": "n1",
+   "theme": "verbes",
+   "title": "Ça fait longtemps que je n'ai pas… : ខាន + verbe",
+   "rule": "ខាន devant un verbe : on n'a pas fait ce qu'on aurait dû ou voulu faire. Avec une durée, « ça fait… que je n'ai pas… ». Avec មិន…ទេ, c'est l'inverse : « sans faute, je n'y manquerai pas ».",
+   "formulas": [
+    {
+     "cap": "Pas fait depuis…",
+     "b": [
+      "[Qui]",
+      "ខាន",
+      "[verbe]",
+      "[durée]",
+      "(ហើយ)"
+     ]
+    },
+    {
+     "cap": "Sans faute",
+     "b": [
+      "[Qui]",
+      "មិន",
+      "ខាន",
+      "[verbe]",
+      "ទេ"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ខ្ញុំខានជួបគាត់យូរហើយ",
+     "Ça fait longtemps que je ne l'ai pas vu."
+    ],
+    [
+     "គាត់ខានមកសាលាពីរថ្ងៃ",
+     "Il a manqué l'école deux jours."
+    ],
+    [
+     "ខ្ញុំមិនខានមកទេ",
+     "Je viendrai sans faute."
+    ]
+   ],
+   "trap": "ខាន n'est pas មិន : មិនមក, « ne vient pas » ; ខានមក, « a manqué de venir ».",
+   "tip": "ខាន : un trou dans le calendrier.",
+   "check": {
+    "t": "g",
+    "q": "ខ្ញុំ___និយាយភាសានេះដប់ឆ្នាំហើយ",
+    "fr": "Ça fait dix ans que je n'ai pas parlé cette langue.",
+    "opts": [
+     "ខាន",
+     "ធ្លាប់",
+     "ទើប"
+    ],
+    "a": "ខាន"
+   },
+   "marks": [
+    "ខាន"
+   ],
+   "km": {
+    "title": "ខាន + កិរិយាសព្ទ",
+    "rule": "ខាន = មិនបានធ្វើ ទោះចង់ធ្វើ។ មិនខាន … ទេ = ធ្វើប្រាកដ។",
+    "formulas": [
+     {
+      "cap": "មិនបានធ្វើ",
+      "b": [
+       "[អ្នកណា]",
+       "ខាន",
+       "[ធ្វើអី]",
+       "[រយៈពេល]",
+       "(ហើយ)"
+      ]
+     },
+     {
+      "cap": "ប្រាកដ",
+      "b": [
+       "[អ្នកណា]",
+       "មិន",
+       "ខាន",
+       "[ធ្វើអី]",
+       "ទេ"
+      ]
+     }
+    ],
+    "trap": "មិនមក = សម្រេចចិត្ត។ ខានមក = មានមូលហេតុ។",
+    "tip": "ខាន = រន្ធក្នុងប្រតិទិន។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-02-ng-thvechea",
+   "unit": "a2-02",
+   "quest": "n1",
+   "theme": "verbes",
+   "title": "Faire semblant de : ធ្វើជា + verbe",
+   "rule": "ធ្វើជា devant un verbe ou un adjectif veut dire « jouer à être », donc faire semblant : ធ្វើជាដេក, faire semblant de dormir. Au négatif : ធ្វើជាមិន….",
+   "formulas": [
+    {
+     "cap": "Faire semblant",
+     "b": [
+      "[Qui]",
+      "ធ្វើជា",
+      "(មិន)",
+      "[verbe]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "គាត់ធ្វើជាមិនឮ",
+     "Il fait semblant de ne pas entendre."
+    ],
+    [
+     "កុំធ្វើជាឈឺ",
+     "Ne fais pas semblant d'être malade."
+    ],
+    [
+     "នាងធ្វើជាសើច តែនាងចង់យំ",
+     "Elle fait semblant de rire, mais elle a envie de pleurer."
+    ]
+   ],
+   "trap": "Avec un métier, ធ្វើជា veut dire « exercer comme » : ធ្វើជាគ្រូ, travailler comme professeur.",
+   "tip": "ធ្វើ, faire ; ជា, être : je fais celui qui est…",
+   "check": {
+    "t": "g",
+    "q": "កុំ___មិនដឹង ខ្ញុំឃើញអ្នកញ៉ាំនំ",
+    "fr": "Ne fais pas semblant de ne pas savoir : je t'ai vu manger le gâteau.",
+    "opts": [
+     "ធ្វើជា",
+     "ក្លាយជា",
+     "គួរតែ"
+    ],
+    "a": "ធ្វើជា"
+   },
+   "marks": [
+    "ធ្វើជា"
+   ],
+   "km": {
+    "title": "ធ្វើជា + កិរិយាសព្ទ",
+    "rule": "ធ្វើឲ្យគេគិតថាពិត តែមិនពិតទេ៖ ធ្វើជាដេក ធ្វើជាមិនឮ។",
+    "formulas": [
+     {
+      "cap": "លេងជា",
+      "b": [
+       "[អ្នកណា]",
+       "ធ្វើជា",
+       "(មិន)",
+       "[ធ្វើអី]"
+      ]
+     }
+    ],
+    "trap": "ធ្វើជាគ្រូ = មុខរបរ។ ធ្វើជាដេក = មិនពិត។",
+    "tip": "ធ្វើ + ជា = លេងជា។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-03-ng-aoybaan",
+   "unit": "a2-03",
+   "quest": "n1",
+   "theme": "nuance",
+   "title": "Le plus… possible : ឲ្យបាន + adjectif + បំផុត",
+   "rule": "Après le verbe, ឲ្យបាន fixe un but à atteindre et បំផុត le pousse au maximum : លឿនបំផុត, « le plus vite possible ». Sans បំផុត : « de manière à ce que ce soit… », ឲ្យបានច្បាស់.",
+   "formulas": [
+    {
+     "cap": "Le plus possible",
+     "b": [
+      "[verbe]",
+      "(quoi)",
+      "ឲ្យបាន",
+      "[adjectif]",
+      "បំផុត"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "មកឲ្យបានលឿនបំផុត",
+     "Viens le plus vite possible."
+    ],
+    [
+     "និយាយឲ្យបានច្បាស់",
+     "Parle distinctement."
+    ],
+    [
+     "ត្រូវគេងឲ្យបានគ្រប់គ្រាន់",
+     "Il faut dormir suffisamment."
+    ]
+   ],
+   "trap": "ជាងគេ compare aux autres (« le plus rapide de tous ») ; ឲ្យបាន … បំផុត vise ton propre maximum.",
+   "tip": "ឲ្យបាន : que j'y arrive ; បំផុត : jusqu'au bout.",
+   "check": {
+    "t": "g",
+    "q": "លាងដៃឲ្យបាន___បំផុត មុនញ៉ាំ",
+    "fr": "Lave-toi les mains le plus soigneusement possible avant de manger.",
+    "opts": [
+     "ស្អាត",
+     "ឆ្ងាយ",
+     "យឺត"
+    ],
+    "a": "ស្អាត"
+   },
+   "marks": [
+    "ឲ្យបាន",
+    "បំផុត"
+   ],
+   "km": {
+    "title": "ឲ្យបាន … បំផុត",
+    "rule": "ឲ្យបាន = គោលដៅ។ បំផុត = ដល់កម្រិតខ្ពស់។",
+    "formulas": [
+     {
+      "cap": "អតិបរមា",
+      "b": [
+       "[ធ្វើអី]",
+       "(quoi)",
+       "ឲ្យបាន",
+       "[យ៉ាងម៉េច]",
+       "បំផុត"
+      ]
+     }
+    ],
+    "trap": "ជាងគេ = ប្រៀបធៀបនឹងអ្នកដទៃ។",
+    "tip": "ឲ្យបាន = ត្រូវតែដល់។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-04-ng-nini",
+   "unit": "a2-04",
+   "quest": "n1",
+   "theme": "nuance",
+   "title": "Ni… ni… : មិន A ហើយក៏មិន B ដែរ",
+   "rule": "Chaque partie garde son មិន. Entre les deux, ហើយក៏ ajoute, et ដែរ ferme la phrase. C'est le pendant de « A et aussi B » : … ហើយក៏ … ដែរ.",
+   "formulas": [
+    {
+     "b": [
+      "[Qui]",
+      "មិន",
+      "[A]",
+      "ហើយក៏មិន",
+      "[B]",
+      "ដែរ"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "គាត់មិនខ្ពស់ ហើយក៏មិនទាបដែរ",
+     "Il n'est ni grand ni petit."
+    ],
+    [
+     "ខ្ញុំមិនជក់បារី ហើយក៏មិនផឹកស្រាដែរ",
+     "Je ne fume pas et je ne bois pas non plus."
+    ],
+    [
+     "នាងមិនយំ ហើយក៏មិនសើចដែរ",
+     "Elle ne pleure ni ne rit."
+    ]
+   ],
+   "trap": "Le deuxième មិន est obligatoire : sans lui, la phrase dit le contraire.",
+   "tip": "Deux portes fermées : មិន… មិន….",
+   "check": {
+    "t": "g",
+    "q": "ផ្ទះនេះមិនធំ ហើយក៏___តូចដែរ",
+    "fr": "Cette maison n'est ni grande ni petite.",
+    "opts": [
+     "មិន",
+     "តែ",
+     "ជា"
+    ],
+    "a": "មិន"
+   },
+   "marks": [
+    "ហើយក៏មិន",
+    "ដែរ"
+   ],
+   "km": {
+    "title": "មិន … ហើយក៏មិន … ដែរ",
+    "rule": "ពាក្យទាំងពីរត្រូវមាន មិន។ ហើយក៏ នៅកណ្ដាល ដែរ នៅចុង។",
+    "formulas": [
+     {
+      "b": [
+       "[អ្នកណា]",
+       "មិន",
+       "[ក]",
+       "ហើយក៏មិន",
+       "[ខ]",
+       "ដែរ"
+      ]
+     }
+    ],
+    "trap": "កុំភ្លេច មិន ទីពីរ។",
+    "tip": "ទ្វារពីរបិទទាំងពីរ។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-05-ng-cham",
+   "unit": "a2-05",
+   "quest": "n1",
+   "theme": "temps",
+   "title": "On fera… une fois que… : [1] ចាំ [2]",
+   "rule": "ចាំ veut dire « attendre ». Placé entre deux actions, il renvoie la seconde à plus tard : on attend que la première soit finie. À l'oral, c'est plus vif que ពេល … រួច … នឹង ….",
+   "formulas": [
+    {
+     "cap": "Plus tard",
+     "b": [
+      "[action 1]",
+      "(ហើយ)",
+      "ចាំ",
+      "[Qui]",
+      "[action 2]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ងូតទឹកហើយ ចាំញ៉ាំបាយ",
+     "On mange après la douche."
+    ],
+    [
+     "ធំឡើង ចាំដឹង",
+     "Tu comprendras quand tu seras grand."
+    ],
+    [
+     "ស្អែក ចាំទៅ",
+     "On ira plutôt demain."
+    ]
+   ],
+   "trap": "ចាំ, « se souvenir », s'écrit pareil : c'est la place entre deux actions qui change le sens.",
+   "tip": "ចាំ : la suite patiente derrière la porte.",
+   "check": {
+    "t": "g",
+    "q": "ធ្វើកិច្ចការចប់ ___មើលទូរទស្សន៍",
+    "fr": "Tu regarderas la télé quand tu auras fini tes devoirs.",
+    "opts": [
+     "ចាំ",
+     "ពី",
+     "ថា"
+    ],
+    "a": "ចាំ"
+   },
+   "marks": [
+    "ចាំ"
+   ],
+   "km": {
+    "title": "[១] ចាំ [២]",
+    "rule": "រឿងទីមួយចប់សិន ទើបរឿងទីពីរចាប់ផ្ដើម។",
+    "formulas": [
+     {
+      "cap": "ក្រោយមក",
+      "b": [
+       "[ធ្វើអី ១]",
+       "(ហើយ)",
+       "ចាំ",
+       "[អ្នកណា]",
+       "[ធ្វើអី ២]"
+      ]
+     }
+    ],
+    "trap": "ចាំ = មិនភ្លេច។ ចាំ = រង់ចាំ។ មើលកន្លែងវា។",
+    "tip": "ចាំ = រង់ចាំវេន។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-06-ng-thaem",
+   "unit": "a2-06",
+   "quest": "n1",
+   "theme": "nombres",
+   "title": "Un peu plus, un peu moins : ថែម … បន្តិច, បន្ថយ … បន្តិច",
+   "rule": "ថែម ajoute, បន្ថយ réduit. On place la chose juste après, puis la dose : បន្តិច (un peu), ពាក់កណ្ដាល (de moitié). ល្មម, « juste ce qu'il faut », ne demande rien de plus.",
+   "formulas": [
+    {
+     "cap": "Ajouter",
+     "b": [
+      "ថែម",
+      "[quoi]",
+      "បន្តិច",
+      "(ទៅ)"
+     ]
+    },
+    {
+     "cap": "Réduire",
+     "b": [
+      "បន្ថយ",
+      "[quoi]",
+      "បន្តិច",
+      "(ទៅ)"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ថែមទឹកបន្តិចទៅ",
+     "Rajoute un peu d'eau."
+    ],
+    [
+     "បន្ថយសំឡេងបន្តិចបានទេ?",
+     "Tu peux baisser un peu le son ?"
+    ],
+    [
+     "ដាក់អំបិលល្មមហើយ",
+     "Il y a juste assez de sel."
+    ]
+   ],
+   "trap": "ទៀត marche aussi pour ajouter : យកបាយទៀតទេ?, « tu reprends du riz ? ».",
+   "tip": "ថែម monte, បន្ថយ descend.",
+   "check": {
+    "t": "g",
+    "q": "ក្ដៅណាស់ ___ភ្លើងបន្តិចទៅ",
+    "fr": "C'est brulant, baisse un peu le feu.",
+    "opts": [
+     "បន្ថយ",
+     "ថែម",
+     "ស្រូប"
+    ],
+    "a": "បន្ថយ"
+   },
+   "marks": [
+    "ថែម",
+    "បន្ថយ",
+    "ល្មម"
+   ],
+   "km": {
+    "title": "ថែម និង បន្ថយ",
+    "rule": "ថែម = ច្រើនជាងមុន។ បន្ថយ = តិចជាងមុន។ ល្មម = មិនច្រើន មិនតិច។",
+    "formulas": [
+     {
+      "cap": "បន្ថែម",
+      "b": [
+       "ថែម",
+       "[អ្វី]",
+       "បន្តិច",
+       "(ទៅ)"
+      ]
+     },
+     {
+      "cap": "កាត់",
+      "b": [
+       "បន្ថយ",
+       "[អ្វី]",
+       "បន្តិច",
+       "(ទៅ)"
+      ]
+     }
+    ],
+    "trap": "ទៀត ក៏ប្រើបាន៖ បាយទៀត។",
+    "tip": "ថែម ឡើង។ បន្ថយ ចុះ។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-07-ng-lengsov",
+   "unit": "a2-07",
+   "quest": "n1",
+   "theme": "temps",
+   "title": "Presque plus : លែងសូវ + verbe",
+   "rule": "លែង dit que c'est fini (ne… plus). Avec សូវ, l'action devient rare sans disparaitre : លែងសូវដើរ, « ne marche presque plus ». Compare avec មិនសូវ : « pas trop », sans idée de changement.",
+   "formulas": [
+    {
+     "cap": "Presque plus",
+     "b": [
+      "[Qui]",
+      "លែងសូវ",
+      "[verbe]",
+      "(ហើយ)"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ខ្ញុំលែងសូវញ៉ាំផ្អែមហើយ",
+     "Je ne mange presque plus de sucré."
+    ],
+    [
+     "នាងមិនសូវចូលចិត្តត្រី",
+     "Elle n'aime pas trop le poisson."
+    ],
+    [
+     "គាត់លែងជក់បារីហើយ",
+     "Il ne fume plus du tout."
+    ]
+   ],
+   "trap": "លែង = terminé ; លែងសូវ = de moins en moins ; មិនសូវ = pas beaucoup.",
+   "tip": "សូវ retient la porte juste avant qu'elle se ferme.",
+   "check": {
+    "t": "g",
+    "q": "តាខ្ញុំ___ស្ដាប់ឮហើយ ត្រូវនិយាយឮៗ",
+    "fr": "Mon grand-père n'entend presque plus, il faut parler fort.",
+    "opts": [
+     "លែងសូវ",
+     "មិនដែល",
+     "កំពុង"
+    ],
+    "a": "លែងសូវ"
+   },
+   "marks": [
+    "លែងសូវ",
+    "មិនសូវ",
+    "លែង"
+   ],
+   "km": {
+    "title": "លែងសូវ + កិរិយាសព្ទ",
+    "rule": "ពីមុនញឹកញាប់ ឥឡូវកម្រ៖ លែងសូវទៅ លែងសូវញ៉ាំ។",
+    "formulas": [
+     {
+      "cap": "ស្ទើរតែឈប់",
+      "b": [
+       "[អ្នកណា]",
+       "លែងសូវ",
+       "[ធ្វើអី]",
+       "(ហើយ)"
+      ]
+     }
+    ],
+    "trap": "លែង = ឈប់ទាំងស្រុង។ លែងសូវ = នៅបន្តិច។",
+    "tip": "សូវ = នៅសល់បន្តិច។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-08-ng-minmen",
+   "unit": "a2-08",
+   "quest": "n1",
+   "theme": "nuance",
+   "title": "Ce n'est pas A, c'est B : មិនមែន A ទេ គឺ B",
+   "rule": "Pour corriger une idée fausse, on écarte d'abord avec មិនមែន … ទេ, puis on rétablit avec គឺ (« c'est »). Devant un nom, ជា est possible : មិនមែនជាខ្ញុំទេ គឺជាគាត់.",
+   "formulas": [
+    {
+     "b": [
+      "មិនមែន",
+      "(ជា)",
+      "[A]",
+      "ទេ",
+      "គឺ",
+      "(ជា)",
+      "[B]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "មិនមែនថ្ងៃនេះទេ គឺស្អែក",
+     "Ce n'est pas aujourd'hui, c'est demain."
+    ],
+    [
+     "មិនមែនខ្ញុំខឹងទេ គឺខ្ញុំហត់",
+     "Ce n'est pas que je sois fâché, c'est que je suis fatigué."
+    ],
+    [
+     "នេះមិនមែនជាស្ករទេ គឺជាអំបិល",
+     "Ce n'est pas du sucre, c'est du sel."
+    ]
+   ],
+   "trap": "មិនមែន nie un nom ou toute une phrase ; មិន seul nie un verbe : មិនទៅ.",
+   "tip": "មិនមែន barre, គឺ souligne.",
+   "check": {
+    "t": "g",
+    "q": "ផ្លូវនេះ___ផ្លូវទៅផ្សារទេ គឺផ្លូវទៅវត្ត",
+    "fr": "Ce chemin n'est pas celui du marché, c'est celui de la pagode.",
+    "opts": [
+     "មិនមែន",
+     "មិនទាន់",
+     "មិនដែល"
+    ],
+    "a": "មិនមែន"
+   },
+   "marks": [
+    "មិនមែន",
+    "គឺ"
+   ],
+   "km": {
+    "title": "មិនមែន … ទេ គឺ …",
+    "rule": "ដោះគំនិតខុស ដោយ មិនមែន។ ដាក់គំនិតត្រូវ ដោយ គឺ។",
+    "formulas": [
+     {
+      "b": [
+       "មិនមែន",
+       "(ជា)",
+       "[ក]",
+       "ទេ",
+       "គឺ",
+       "(ជា)",
+       "[ខ]"
+      ]
+     }
+    ],
+    "trap": "មិន + កិរិយាសព្ទ។ មិនមែន + នាម។",
+    "tip": "មិនមែន លុប។ គឺ សរសេរថ្មី។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-09-ng-doryok",
+   "unit": "a2-09",
+   "quest": "n1",
+   "theme": "verbes",
+   "title": "Échanger A contre B : ដូរ A យក B",
+   "rule": "On cède A avec ដូរ, on prend B avec យក. L'ordre raconte l'échange : ce qui part, puis ce qui arrive. La même suite marche avec លក់ : លក់គោយកលុយ, vendre un bœuf pour de l'argent.",
+   "formulas": [
+    {
+     "b": [
+      "[Qui]",
+      "ដូរ",
+      "[A, cédé]",
+      "យក",
+      "[B, reçu]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ដូរលុយដុល្លារយកលុយរៀល",
+     "Changer des dollars en riels."
+    ],
+    [
+     "គេដូរត្រីយកបាយ",
+     "On échange du poisson contre du riz."
+    ],
+    [
+     "នាងលក់កង់យកលុយទិញសៀវភៅ",
+     "Elle vend son vélo pour acheter des livres."
+    ]
+   ],
+   "trap": "Inverser A et B inverse l'affaire : vérifie bien ce que tu cèdes !",
+   "tip": "ដូរ lâche, យក attrape.",
+   "check": {
+    "t": "g",
+    "q": "ខ្ញុំដូរម៉ូតូ___ឡានចាស់មួយ",
+    "fr": "J'ai échangé ma moto contre une vieille voiture.",
+    "opts": [
+     "យក",
+     "ឲ្យ",
+     "ពី"
+    ],
+    "a": "យក"
+   },
+   "marks": [
+    "ដូរ",
+    "យក"
+   ],
+   "km": {
+    "title": "ដូរ A យក B",
+    "rule": "A ចេញ B ចូល។ លំដាប់សំខាន់ណាស់។",
+    "formulas": [
+     {
+      "b": [
+       "[អ្នកណា]",
+       "ដូរ",
+       "[A, cédé]",
+       "យក",
+       "[B, reçu]"
+      ]
+     }
+    ],
+    "trap": "កុំច្រឡំ៖ ដូរមាន់យកទា ≠ ដូរទាយកមាន់។",
+    "tip": "ដូរ = លែង។ យក = ចាប់។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-10-ng-toan",
+   "unit": "a2-10",
+   "quest": "n1",
+   "theme": "verbes",
+   "title": "À temps, trop tard : verbe + ទាន់ / មិនទាន់",
+   "rule": "Après le verbe, ទាន់ dit qu'on y arrive à temps : មកទាន់. Avec មិន entre les deux, c'est raté : មកមិនទាន់. Mais មិនទាន់ avant le verbe veut dire « pas encore » : មិនទាន់មក.",
+   "formulas": [
+    {
+     "cap": "À temps",
+     "b": [
+      "[Qui]",
+      "[verbe]",
+      "(មិន)",
+      "ទាន់"
+     ]
+    },
+    {
+     "cap": "Pas encore",
+     "b": [
+      "[Qui]",
+      "មិនទាន់",
+      "[verbe]",
+      "(ទេ)"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "រត់មិនទាន់ឡានក្រុង",
+     "Rater le bus (ne pas courir assez vite)."
+    ],
+    [
+     "គាត់និយាយលឿន ខ្ញុំស្ដាប់មិនទាន់",
+     "Il parle vite, je n'arrive pas à suivre."
+    ],
+    [
+     "ខ្ញុំមិនទាន់ញ៉ាំទេ",
+     "Je n'ai pas encore mangé."
+    ]
+   ],
+   "trap": "មកមិនទាន់ : arrivé trop tard ; មិនទាន់មក : pas encore arrivé. L'ordre change tout.",
+   "tip": "ទាន់ après : la course ; មិនទាន់ avant : l'attente.",
+   "check": {
+    "t": "g",
+    "q": "ពួកយើងទៅ___ទេ កប៉ាល់ចេញបាត់ហើយ",
+    "fr": "On n'est pas arrivés à temps, le bateau est déjà parti.",
+    "opts": [
+     "មិនទាន់",
+     "មិនខាន",
+     "មិនដែល"
+    ],
+    "a": "មិនទាន់"
+   },
+   "marks": [
+    "មិនទាន់",
+    "ទាន់"
+   ],
+   "km": {
+    "title": "កិរិយាសព្ទ + ទាន់",
+    "rule": "មកទាន់ = មុនពេលអស់ម៉ោង។ មកមិនទាន់ = ហួសពេល។",
+    "formulas": [
+     {
+      "cap": "ទាន់ពេល",
+      "b": [
+       "[អ្នកណា]",
+       "[ធ្វើអី]",
+       "(មិន)",
+       "ទាន់"
+      ]
+     },
+     {
+      "cap": "មិនទាន់ដល់ពេល",
+      "b": [
+       "[អ្នកណា]",
+       "មិនទាន់",
+       "[ធ្វើអី]",
+       "(ទេ)"
+      ]
+     }
+    ],
+    "trap": "មិនទាន់មក = នៅរង់ចាំ។ មកមិនទាន់ = ហួសហើយ។",
+    "tip": "ទាន់ ខាងក្រោយ = រត់ប្រណាំងនឹងពេល។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-11-ng-mleh",
+   "unit": "a2-11",
+   "quest": "n1",
+   "theme": "nuance",
+   "title": "Si j'avais su… : បើកាលនោះ … ម្ល៉េះ …",
+   "rule": "Pour un passé qui n'a pas eu lieu. កាលនោះ situe le « si » dans le passé, ម្ល៉េះ ouvre ce qui serait arrivé. Sans eux, បើ parle d'une vraie possibilité : បើភ្លៀង ខ្ញុំមិនទៅទេ.",
+   "formulas": [
+    {
+     "b": [
+      "បើកាលនោះ",
+      "[Qui]",
+      "(មិន)",
+      "[fait]",
+      "ម្ល៉េះ",
+      "[Qui]",
+      "[suite]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "បើកាលនោះយើងចេញមុន ម្ល៉េះយើងមកទាន់",
+     "Si nous étions partis plus tôt, nous serions arrivés à temps."
+    ],
+    [
+     "បើកាលនោះគាត់រៀន ម្ល៉េះគាត់ជាប់",
+     "S'il avait étudié, il aurait réussi."
+    ],
+    [
+     "បើកាលនោះខ្ញុំមិនជួបអ្នក ម្ល៉េះខ្ញុំនៅម្នាក់ឯង",
+     "Si je ne t'avais pas rencontré, je serais resté seul."
+    ]
+   ],
+   "trap": "On entend aussi ម្ល៉េះសម, « il aurait dû… », plus soutenu.",
+   "tip": "កាលនោះ ferme le passé, ម្ល៉េះ ouvre une porte qui n'existe pas.",
+   "check": {
+    "t": "g",
+    "q": "បើ___អ្នកសួរខ្ញុំ ម្ល៉េះខ្ញុំប្រាប់អ្នក",
+    "fr": "Si tu m'avais posé la question, je te l'aurais dit.",
+    "opts": [
+     "កាលនោះ",
+     "ស្អែក",
+     "រាល់ថ្ងៃ"
+    ],
+    "a": "កាលនោះ"
+   },
+   "marks": [
+    "កាលនោះ",
+    "ម្ល៉េះ"
+   ],
+   "km": {
+    "title": "បើកាលនោះ … ម្ល៉េះ …",
+    "rule": "រឿងក្នុងអតីតកាល ដែលមិនបានកើតឡើង។",
+    "formulas": [
+     {
+      "b": [
+       "បើកាលនោះ",
+       "[អ្នកណា]",
+       "(មិន)",
+       "[fait]",
+       "ម្ល៉េះ",
+       "[អ្នកណា]",
+       "[suite]"
+      ]
+     }
+    ],
+    "trap": "បើ … (ស្អែក) = អាចកើតឡើង។ បើកាលនោះ = មិនអាចទៀតទេ។",
+    "tip": "ម្ល៉េះ = ផ្លូវដែលយើងមិនបានដើរ។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "a2-12-ng-darab",
+   "unit": "a2-12",
+   "quest": "n1",
+   "theme": "temps",
+   "title": "Tant que… : ដរាបណា … ដរាបនោះ …",
+   "rule": "Les deux moitiés se répondent : ដរាបណា pose la condition qui dure, ដរាបនោះ ce qui dure avec elle. C'est un registre écrit ou solennel ; à l'oral, on dit plutôt បើ … នៅ ….",
+   "formulas": [
+    {
+     "cap": "Tant que",
+     "b": [
+      "ដរាបណា",
+      "[condition]",
+      "(ដរាបនោះ)",
+      "[suite]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ដរាបណាមានជីវិត ដរាបនោះមានសង្ឃឹម",
+     "Tant qu'il y a de la vie, il y a de l'espoir."
+    ],
+    [
+     "ដរាបណាអ្នកមិនសុំទោស ខ្ញុំមិននិយាយជាមួយអ្នកទេ",
+     "Tant que tu ne t'excuses pas, je ne te parle pas."
+    ],
+    [
+     "បើភ្លើងនៅភ្លឺ គាត់នៅធ្វើការ",
+     "Tant que la lumière est allumée, il travaille encore."
+    ]
+   ],
+   "trap": "ដរាបនោះ peut disparaitre, ដរាបណា jamais.",
+   "tip": "ណា pose la question, នោះ y répond.",
+   "check": {
+    "t": "g",
+    "q": "ដរាបណាខ្ញុំនៅរស់ ___ខ្ញុំមិនភ្លេចអ្នកទេ",
+    "fr": "Tant que je vivrai, je ne t'oublierai pas.",
+    "opts": [
+     "ដរាបនោះ",
+     "លុះត្រាតែ",
+     "ទើបតែ"
+    ],
+    "a": "ដរាបនោះ"
+   },
+   "marks": [
+    "ដរាបណា",
+    "ដរាបនោះ"
+   ],
+   "km": {
+    "title": "ដរាបណា … ដរាបនោះ …",
+    "rule": "ពេលលក្ខខណ្ឌនៅមាន លទ្ធផលក៏នៅមាន។",
+    "formulas": [
+     {
+      "cap": "រយៈពេលដូចគ្នា",
+      "b": [
+       "ដរាបណា",
+       "[លក្ខខណ្ឌ]",
+       "(ដរាបនោះ)",
+       "[suite]"
+      ]
+     }
+    ],
+    "trap": "ភាសាសរសេរ។ ភាសានិយាយ៖ បើ … នៅ …។",
+    "tip": "ណា សួរ នោះ ឆ្លើយ។"
+   },
+   "ng": 1
   }
  ],
  "dungeons": {
@@ -3150,6 +4229,7 @@
       "story": "នាងថា នាងជាមីងអ្នក ជាបងប្អូនជីដូនមួយ ជាបងថ្លៃ។ រកការពិត មុនពេលដើមឈើនេះច្របាច់កអ្នក។",
       "skill": "វាក្យសព្ទ"
      },
+     "f": true,
      "prefer": [
       "c",
       "t"
@@ -4125,6 +5205,7 @@
       "story": "វាលេបខោអាវបោកពេញមួយសប្ដាហ៍។ គេនៅឃើញដៃអាវមួយលេចចេញមក។",
       "skill": "វាក្យសព្ទ"
      },
+     "f": true,
      "prefer": [
       "c",
       "t"
@@ -4435,6 +5516,7 @@
       "story": "នាងសិតសក់បណ្ដើរ ច្រៀងបណ្ដើរ សម្លាប់បណ្ដើរ។ មិនដែលធ្វើតែមួយទេ។",
       "skill": "វេយ្យាករណ៍"
      },
+     "f": true,
      "prefer": [
       "g",
       "e",
@@ -5297,7 +6379,8 @@
      "km": {
       "story": "« បន្ទាត់ទទេក្នុងបញ្ជី? វាមកបីដង សុំឲ្យគេអានឈ្មោះផ្សេងៗឲ្យស្ដាប់។ វាសង្ឃឹមថានឹងស្គាល់មួយ »។",
       "skill": "សរុបមេរៀន"
-     }
+     },
+     "f": true
     }
    ],
    "km": {
@@ -5543,7 +6626,8 @@
      "km": {
       "story": "អ្នកយាមអានឈ្មោះពីរឆ្លាក់ជាប់គ្នា។ « មួយនេះជាអ្នក។ មួយទៀត គេវាយលុបចេញ។ ដោយដៃរបស់គាត់ផ្ទាល់ »។",
       "skill": "សរុបមេរៀន"
-     }
+     },
+     "f": true
     }
    ],
    "km": {
@@ -5790,12 +6874,4335 @@
      "km": {
       "story": "មេបង្ហាញឈ្មោះពីរឆ្លាក់ជាប់គ្នា។ « មួយនេះជាអ្នក។ មួយទៀត គេវាយលុបចេញ។ ដោយដៃរបស់គាត់ផ្ទាល់ »។",
       "skill": "សរុបមេរៀន"
-     }
+     },
+     "f": true
     }
    ],
    "km": {
     "name": "Zul'Farrak · ទីក្រុងខ្សាច់",
     "story": "ពួកត្រូលខ្សាច់ឆ្លាក់ឈ្មោះអ្នកដែលចេះធ្វើអ្វីមួយនៅលើពីរ៉ាមីត។ ដើម្បីចូលប្រកួត ត្រូវយកភស្តុតាងមួយត្រឡប់ទៅវិញ។"
+   }
+  },
+  "st1": {
+   "name": "Temple d'Atal'Hakkar : les Galeries (héroïque)",
+   "where": "Marais des Chagrins",
+   "faction": "A",
+   "story": "Les Atal'ai repêchent les lettres des soldats noyés. Ils y lisent leurs peurs, comme d'autres lisent les lignes de la main. Une enveloppe est restée fermée : la tienne.",
+   "bosses": [
+    {
+     "id": "atalalarion",
+     "name": "Atal'alarion",
+     "skill": "Lexique",
+     "story": "Le gardien compte les recrues qui passent le pont. Il en manque toujours une au retour.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Frappe tellurique",
+      "desc": "Chaque erreur charge Atal'alarion. À la 3e charge, il frappe le sol : cette erreur te coûte 20 PV de plus, puis les charges retombent. Trois bonnes réponses d'affilée les dissipent. À la moitié du combat, tout change. Pierres du plafond : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "list": [
+       {
+        "id": "static",
+        "name": "Frappe tellurique",
+        "desc": "Chaque erreur charge Atal'alarion. À la 3e charge, il frappe le sol : cette erreur te coûte 20 PV de plus, puis les charges retombent. Trois bonnes réponses d'affilée les dissipent.",
+        "max": 3,
+        "dmg": 20,
+        "clear": 3,
+        "km": {
+         "name": "រញ្ជួយដី",
+         "desc": "ខុសម្ដង Atal'alarion សាកថាមពលម្ដង។ ខុស ៣ ដង វាវាយដី៖ អ្នកខាត 20 PV ថែមទៀត រួចថាមពលនោះអស់។ ឆ្លើយត្រូវ ៣ ដងជាប់គ្នា ថាមពលនោះក៏អស់ដែរ។"
+        }
+       },
+       {
+        "id": "crush",
+        "name": "Pierres du plafond",
+        "n": 10,
+        "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "ថ្មពីពិដាន",
+         "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "រញ្ជួយដី",
+       "desc": "ខុសម្ដង Atal'alarion សាកថាមពលម្ដង។ ខុស ៣ ដង វាវាយដី៖ អ្នកខាត 20 PV ថែមទៀត រួចថាមពលនោះអស់។ ឆ្លើយត្រូវ ៣ ដងជាប់គ្នា ថាមពលនោះក៏អស់ដែរ។ ពេលសល់ពាក់កណ្ដាល៖ ថ្មពីពិដាន។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+      }
+     },
+     "loot": [
+      "n:st1_atal_0",
+      "n:st1_atal_1",
+      "n:st1_atal_2"
+     ],
+     "km": {
+      "story": "អ្នកយាមរាប់ទាហានថ្មីដែលឆ្លងស្ពាន។ ពេលត្រឡប់មកវិញ តែងតែខ្វះម្នាក់។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "jammalan",
+     "name": "Jammal'an le Prophète",
+     "skill": "Compréhension orale",
+     "story": "Le prophète annonce à chaque soldat le jour de son retour. Il se trompe toujours dans le même sens.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Malédiction du prophète",
+      "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Encre mouillée : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "list": [
+       {
+        "id": "sands",
+        "name": "Malédiction du prophète",
+        "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "after": 7,
+        "step": 2,
+        "km": {
+         "name": "បណ្ដាសារបស់ហោរា",
+         "desc": "ក្រោយ ៧ វិនាទី បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។"
+        }
+       },
+       {
+        "id": "fade",
+        "name": "Encre mouillée",
+        "sec": 6,
+        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "km": {
+         "name": "ទឹកខ្មៅសើម",
+         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បណ្ដាសារបស់ហោរា",
+       "desc": "ក្រោយ ៧ វិនាទី បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។ ពេលសល់ពាក់កណ្ដាល៖ ទឹកខ្មៅសើម។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+      }
+     },
+     "loot": [
+      "n:st1_jamm_0",
+      "n:st1_jamm_1",
+      "n:st1_jamm_2"
+     ],
+     "km": {
+      "story": "ហោរាប្រាប់ទាហានម្នាក់ៗពីថ្ងៃត្រឡប់មកវិញ។ គាត់តែងតែខុស។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "avatar",
+     "name": "Avatar d'Hakkar",
+     "skill": "Bilan de l'unité",
+     "story": "Il a gouté toutes les peurs du marais. La tienne sent le bois brulé, et il en redemande.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Sang corrompu",
+      "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie. Au dernier tiers, tout change. Soif de sang : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+      "list": [
+       {
+        "id": "nova",
+        "name": "Sang corrompu",
+        "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie.",
+        "seconds": 15,
+        "half": 10,
+        "km": {
+         "name": "ឈាមពុល",
+         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល មានពេលតែ ១០ វិនាទី។"
+        }
+       },
+       {
+        "id": "devour",
+        "name": "Soif de sang",
+        "say": "🩸 Il boit (+1 cran)",
+        "desc": "Chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+        "km": {
+         "name": "ស្រេកឈាម",
+         "desc": "ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+        },
+        "from": 0.34
+       }
+      ],
+      "km": {
+       "name": "ឈាមពុល",
+       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល មានពេលតែ ១០ វិនាទី។ ពេលសល់មួយភាគបី៖ ស្រេកឈាម។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+      }
+     },
+     "loot": [
+      "n:st1_avatar_0",
+      "n:st1_avatar_1",
+      "n:st1_avatar_2"
+     ],
+     "km": {
+      "story": "វាធ្លាប់ភ្លក់ការភ័យខ្លាចទាំងអស់។ របស់អ្នកមានក្លិនឈើឆេះ ហើយវាចង់បានទៀត។",
+      "skill": "សរុបមេរៀន"
+     },
+     "f": true
+    }
+   ],
+   "km": {
+    "name": "Temple d'Atal'Hakkar : les Galeries · សំបុត្រលិចទឹក",
+    "story": "ពួក Atal'ai ស្រង់សំបុត្ររបស់ទាហានដែលលង់ទឹក។ ពួកគេអានការភ័យខ្លាចក្នុងនោះ។ ស្រោមសំបុត្រមួយនៅបិទជិត៖ របស់អ្នក។"
+   }
+  },
+  "mara1": {
+   "name": "Maraudon : les Grottes (héroïque)",
+   "where": "Désolace",
+   "faction": "H",
+   "story": "Les satyres de Maraudon recopient les lettres des soldats pour s'en moquer. Une enveloppe est restée fermée : ils n'arrivent pas à prononcer ton nom.",
+   "bosses": [
+    {
+     "id": "vyletongue",
+     "name": "Seigneur Vylelangue",
+     "skill": "Lexique",
+     "story": "Il lit les adieux des autres en imitant leur voix. Fais-le taire.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Frénésie du satyre",
+      "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…). À la moitié du combat, tout change. Fausse voix : une fausse réponse, volée à une autre question, se glisse dans chaque question à choix.",
+      "list": [
+       {
+        "id": "frenzy",
+        "name": "Frénésie du satyre",
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "step": 10,
+        "km": {
+         "name": "កំហឹងរបស់ satyre",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        }
+       },
+       {
+        "id": "decoy",
+        "name": "Fausse voix",
+        "n": 1,
+        "desc": "Une fausse réponse, volée à une autre question, se glisse dans chaque question à choix.",
+        "km": {
+         "name": "សំឡេងក្លែងក្លាយ",
+         "desc": "រាល់សំណួរ មានចម្លើយក្លែងក្លាយមួយទៀត យកមកពីសំណួរផ្សេង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "កំហឹងរបស់ satyre",
+       "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។ ពេលសល់ពាក់កណ្ដាល៖ សំឡេងក្លែងក្លាយ។ រាល់សំណួរ មានចម្លើយក្លែងក្លាយមួយទៀត យកមកពីសំណួរផ្សេង។"
+      }
+     },
+     "loot": [
+      "n:mara1_vyle_0",
+      "n:mara1_vyle_1",
+      "n:mara1_vyle_2"
+     ],
+     "km": {
+      "story": "វាអានពាក្យលារបស់គេ ដោយធ្វើសំឡេងត្រាប់។ ធ្វើឲ្យវាស្ងាត់ទៅ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "razorlash",
+     "name": "Tranchefouet",
+     "skill": "Compréhension orale",
+     "story": "La plante a poussé sur un sac de courrier. Elle s'est nourrie de promesses.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Épines paralysantes",
+      "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+      "list": [
+       {
+        "id": "ice",
+        "name": "Épines paralysantes",
+        "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
+        "taps": 4,
+        "km": {
+         "name": "បន្លាធ្វើឲ្យស្ពឹក",
+         "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+        },
+        "perSec": 3
+       },
+       {
+        "id": "root",
+        "name": "Lianes",
+        "sec": 2,
+        "within": 8,
+        "n": 4,
+        "max": 4,
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+        "km": {
+         "name": "វល្លិ៍",
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បន្លាធ្វើឲ្យស្ពឹក",
+       "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+      }
+     },
+     "loot": [
+      "n:mara1_razor_0",
+      "n:mara1_razor_1",
+      "n:mara1_razor_2"
+     ],
+     "km": {
+      "story": "រុក្ខជាតិនេះដុះលើថង់សំបុត្រ។ វាស៊ីពាក្យសន្យា។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "noxxion",
+     "name": "Noxxion",
+     "skill": "Bilan de l'unité",
+     "story": "Sous la vase, l'encre ne sèche jamais. Il te rend l'enveloppe si tu tiens debout jusqu'au bout.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Rejetons de Noxxion",
+      "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton. À la moitié du combat, tout change. Vase vivante : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+      "list": [
+       {
+        "id": "nova",
+        "name": "Rejetons de Noxxion",
+        "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton.",
+        "seconds": 15,
+        "awaken": 2,
+        "km": {
+         "name": "កូនភក់របស់ Noxxion",
+         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។"
+        }
+       },
+       {
+        "id": "devour",
+        "name": "Vase vivante",
+        "say": "🟢 La flaque se régénère (+1 cran)",
+        "desc": "Chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+        "km": {
+         "name": "ភក់រស់",
+         "desc": "ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "កូនភក់របស់ Noxxion",
+       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភក់រស់។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+      }
+     },
+     "loot": [
+      "n:mara1_nox_0",
+      "n:mara1_nox_1",
+      "n:mara1_nox_2"
+     ],
+     "km": {
+      "story": "ក្រោមភក់ ទឹកខ្មៅមិនដែលស្ងួត។ វាឲ្យស្រោមសំបុត្រវិញ បើអ្នកឈរបានដល់ចប់។",
+      "skill": "សរុបមេរៀន"
+     },
+     "f": true
+    }
+   ],
+   "km": {
+    "name": "Maraudon : les Grottes · សំបុត្រក្រោមផ្សិត",
+    "story": "ពួក satyre ចម្លងសំបុត្ររបស់ទាហានដើម្បីសើចចំអក។ ស្រោមសំបុត្រមួយនៅបិទជិត៖ ពួកវានិយាយឈ្មោះអ្នកមិនបាន។"
+   }
+  },
+  "st2": {
+   "name": "Temple d'Atal'Hakkar : le Sanctuaire (héroïque)",
+   "where": "Marais des Chagrins",
+   "faction": "A",
+   "story": "Les dragons verts gardent les rêves des absents. Dans l'un d'eux, quelqu'un compte jusqu'à dix, les yeux fermés, derrière une jarre.",
+   "bosses": [
+    {
+     "id": "weaver",
+     "name": "Tisserand et Fauche-rêve",
+     "skill": "Lexique",
+     "story": "Deux gueules, un seul rêve : celui d'un enfant qui rit trop fort pour bien se cacher.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Souffle du sommeil",
+      "desc": "Si tu réfléchis plus de 8 secondes, le souffle t'endort et tu perds 18 PV. À la moitié du combat, tout change. Rêves mêlés : au bout de 6 secondes, les réponses changent de place.",
+      "list": [
+       {
+        "id": "sleep",
+        "name": "Souffle du sommeil",
+        "desc": "Si tu réfléchis plus de 8 secondes, le souffle t'endort et tu perds 18 PV.",
+        "after": 8,
+        "dmg": 18,
+        "km": {
+         "name": "ដង្ហើមដេកលក់",
+         "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។"
+        }
+       },
+       {
+        "id": "shuffle",
+        "name": "Rêves mêlés",
+        "after": 6,
+        "desc": "Au bout de 6 secondes, les réponses changent de place.",
+        "km": {
+         "name": "សុបិនច្របល់គ្នា",
+         "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ដង្ហើមដេកលក់",
+       "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។ ពេលសល់ពាក់កណ្ដាល៖ សុបិនច្របល់គ្នា។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+      }
+     },
+     "loot": [
+      "n:st2_weaver_0",
+      "n:st2_weaver_1",
+      "n:st2_weaver_2"
+     ],
+     "km": {
+      "story": "មាត់ពីរ សុបិនតែមួយ៖ ក្មេងម្នាក់សើចឮពេក ដូច្នេះពួនមិនជិត។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "hazzas",
+     "name": "Hazzas et Morphaz",
+     "skill": "Compréhension orale",
+     "story": "Ils se souviennent pour lui. Ça les fatigue, et ça les rend méchants.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Réminiscence",
+      "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus. À la moitié du combat, tout change. Mémoire à deux têtes : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "list": [
+       {
+        "id": "recall",
+        "name": "Réminiscence",
+        "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+        "every": 3,
+        "dmg": 15,
+        "km": {
+         "name": "អនុស្សាវរីយ៍ត្រឡប់មក",
+         "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
+        }
+       },
+       {
+        "id": "chain",
+        "name": "Mémoire à deux têtes",
+        "steps": [
+         20,
+         35,
+         50
+        ],
+        "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+        "km": {
+         "name": "ការចងចាំក្បាលពីរ",
+         "desc": "ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "អនុស្សាវរីយ៍ត្រឡប់មក",
+       "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។ ពេលសល់ពាក់កណ្ដាល៖ ការចងចាំក្បាលពីរ។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+      }
+     },
+     "loot": [
+      "n:st2_hazzas_0",
+      "n:st2_hazzas_1",
+      "n:st2_hazzas_2"
+     ],
+     "km": {
+      "story": "ពួកវាចងចាំជំនួសគាត់។ វាធ្វើឲ្យពួកវាហត់ ហើយកាច។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "eranikus",
+     "name": "Ombre d'Eranikus",
+     "skill": "Bilan de l'unité",
+     "story": "L'Ombre fredonne une berceuse et s'arrête toujours juste avant le dernier mot.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Cauchemar",
+      "desc": "Au bout de 6 secondes, la phrase de la question s'efface comme un rêve : réponds de mémoire. À la moitié du combat, tout change. Regard du dormeur : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+      "list": [
+       {
+        "id": "fade",
+        "name": "Cauchemar",
+        "desc": "Au bout de 6 secondes, la phrase de la question s'efface comme un rêve : réponds de mémoire.",
+        "sec": 6,
+        "km": {
+         "name": "សុបិនអាក្រក់",
+         "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
+        }
+       },
+       {
+        "id": "gaze",
+        "name": "Regard du dormeur",
+        "every": 3,
+        "sec": 5,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+        "km": {
+         "name": "ភ្នែកអ្នកដេក",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សុបិនអាក្រក់",
+       "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែកអ្នកដេក។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+      }
+     },
+     "loot": [
+      "n:st2_eranikus_0",
+      "n:st2_eranikus_1",
+      "n:st2_eranikus_2"
+     ],
+     "km": {
+      "story": "ស្រមោលច្រៀងបំពេតិចៗ ហើយឈប់ជានិច្ច មុនពាក្យចុងក្រោយ។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Temple d'Atal'Hakkar : le Sanctuaire · សុបិនរបស់គេ",
+    "story": "នាគបៃតងរក្សាសុបិនរបស់អ្នកដែលមិននៅ។ ក្នុងសុបិនមួយ មាននរណាម្នាក់រាប់ដល់ដប់ បិទភ្នែក នៅក្រោយពាងទឹក។"
+   }
+  },
+  "mara2": {
+   "name": "Maraudon : les Chutes du Chant de la Terre (héroïque)",
+   "where": "Désolace",
+   "faction": "H",
+   "story": "L'eau de Maraudon garde les voix. Quelqu'un s'est penché ici pour réentendre un rire d'enfant, et l'a laissé tomber dans le bassin.",
+   "bosses": [
+    {
+     "id": "landslide",
+     "name": "Glissement de terrain",
+     "skill": "Lexique",
+     "story": "Il bouche les couloirs par lesquels on revient sur ses pas.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Éboulement",
+      "desc": "Chaque erreur fait tomber des pierres : tu perds aussi 10 PV maximum jusqu'à la fin du combat. À la moitié du combat, tout change. Sol qui cède : au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+      "list": [
+       {
+        "id": "crush",
+        "name": "Éboulement",
+        "n": 10,
+        "desc": "Chaque erreur fait tomber des pierres : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "ថ្មរលំ",
+         "desc": "ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក៖ PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        }
+       },
+       {
+        "id": "sands",
+        "name": "Sol qui cède",
+        "after": 7,
+        "step": 2,
+        "desc": "Au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "km": {
+         "name": "ដីស្រុត",
+         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ថ្មរលំ",
+       "desc": "ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក៖ PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។ ពេលសល់ពាក់កណ្ដាល៖ ដីស្រុត។ ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+      }
+     },
+     "loot": [
+      "n:mara2_land_0",
+      "n:mara2_land_1",
+      "n:mara2_land_2"
+     ],
+     "km": {
+      "story": "វាបិទផ្លូវដែលគេអាចដើរថយក្រោយ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "celebras",
+     "name": "Célébras le Maudit",
+     "skill": "Compréhension orale",
+     "story": "L'ancien gardien récite les souvenirs des autres, et s'étonne d'avoir perdu les siens.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Mémoire maudite",
+      "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus. À la moitié du combat, tout change. Ronces : chaque bonne réponse te coûte 2 PV.",
+      "list": [
+       {
+        "id": "recall",
+        "name": "Mémoire maudite",
+        "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+        "every": 3,
+        "dmg": 15,
+        "km": {
+         "name": "ការចងចាំត្រូវបណ្ដាសា",
+         "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
+        }
+       },
+       {
+        "id": "thorns",
+        "name": "Ronces",
+        "n": 2,
+        "desc": "Chaque bonne réponse te coûte 2 PV.",
+        "km": {
+         "name": "បន្លា",
+         "desc": "ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ការចងចាំត្រូវបណ្ដាសា",
+       "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសក្នុងការប្រយុទ្ធនេះ ត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង (critique)។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។ ពេលសល់ពាក់កណ្ដាល៖ បន្លា។ ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
+      }
+     },
+     "loot": [
+      "n:mara2_celeb_0",
+      "n:mara2_celeb_1",
+      "n:mara2_celeb_2"
+     ],
+     "km": {
+      "story": "អ្នកយាមចាស់និទានអនុស្សាវរីយ៍របស់គេ ហើយឆ្ងល់ថា ហេតុអីរបស់ខ្លួនបាត់។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "theradras",
+     "name": "Princesse Theradras",
+     "skill": "Bilan de l'unité",
+     "story": "Elle a tué celui qu'elle aimait et berce encore sa tombe. Elle connait toutes les berceuses, sauf la fin de la tienne.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Chagrin de Theradras",
+      "desc": "Au bout de 6 secondes, la phrase de la question s'efface sous la poussière : réponds de mémoire. À la moitié du combat, tout change. Poids de la terre : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "list": [
+       {
+        "id": "fade",
+        "name": "Chagrin de Theradras",
+        "desc": "Au bout de 6 secondes, la phrase de la question s'efface sous la poussière : réponds de mémoire.",
+        "sec": 6,
+        "km": {
+         "name": "ទុក្ខរបស់ Theradras",
+         "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
+        }
+       },
+       {
+        "id": "crush",
+        "name": "Poids de la terre",
+        "n": 10,
+        "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "ទម្ងន់ដី",
+         "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ទុក្ខរបស់ Theradras",
+       "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ទម្ងន់ដី។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+      }
+     },
+     "loot": [
+      "n:mara2_thera_0",
+      "n:mara2_thera_1",
+      "n:mara2_thera_2"
+     ],
+     "km": {
+      "story": "នាងបានសម្លាប់អ្នកដែលនាងស្រឡាញ់ ហើយនៅតែបំពេផ្នូរគាត់។ នាងចេះចម្រៀងបំពេទាំងអស់ លើកលែងតែចុងបញ្ចប់នៃរបស់អ្នក។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Maraudon : les Chutes du Chant de la Terre · ទឹកដែលចងចាំ",
+    "story": "ទឹកនៅ Maraudon រក្សាសំឡេង។ មាននរណាម្នាក់ឱនស្ដាប់សំណើចក្មេងម្ដងទៀត ហើយធ្វើវាធ្លាក់ក្នុងអាង។"
+   }
+  },
+  "brd1": {
+   "name": "Profondeurs de Rochenoire : le Quartier de détention (héroïque)",
+   "where": "Mont Rochenoire",
+   "faction": null,
+   "story": "Cellule 7. Quelqu'un y a dormi à dix, sans fenêtre, et a dessiné la même maison sur chaque mur. Le geôlier a compté les marches : sept.",
+   "bosses": [
+    {
+     "id": "roccor",
+     "name": "Seigneur Roccor",
+     "skill": "Lexique",
+     "story": "Il chauffe les murs pour effacer les dessins. Le charbon tient bon.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Fournaise",
+      "desc": "La jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro. À la moitié du combat, tout change. Pierres ardentes : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "list": [
+       {
+        "id": "heat",
+        "name": "Fournaise",
+        "max": 30,
+        "cool": 12,
+        "dmg": 20,
+        "desc": "La jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+        "km": {
+         "name": "កម្ដៅភ្លើង",
+         "desc": "កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+        }
+       },
+       {
+        "id": "flames",
+        "name": "Pierres ardentes",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+        "km": {
+         "name": "ថ្មក្ដៅ",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "កម្ដៅភ្លើង",
+       "desc": "កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។ ពេលសល់ពាក់កណ្ដាល៖ ថ្មក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+      }
+     },
+     "loot": [
+      "n:brd1_roccor_0",
+      "n:brd1_roccor_1",
+      "n:brd1_roccor_2"
+     ],
+     "km": {
+      "story": "វាដុតជញ្ជាំងឲ្យក្ដៅ ដើម្បីលុបគំនូរ។ ធ្យូងនៅតែជាប់។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "grebmar",
+     "name": "Maître-chien Grebmar",
+     "skill": "Compréhension orale",
+     "story": "Ses chiens ne mordaient pas le dessinateur. Il leur gardait la moitié de son pain.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "La meute",
+      "desc": "Trois molosses t'entourent. À chaque erreur, tous ceux qui restent te mordent : 3 PV de plus par chien. Une bonne réponse en chasse un, mais toutes les 4 questions, Grebmar les siffle et ils reviennent. À la moitié du combat, tout change. Crocs profonds : chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "list": [
+       {
+        "id": "pack",
+        "name": "La meute",
+        "dogs": 3,
+        "dmg": 3,
+        "every": 4,
+        "desc": "Trois molosses t'entourent. À chaque erreur, tous ceux qui restent te mordent : 3 PV de plus par chien. Une bonne réponse en chasse un, mais toutes les 4 questions, Grebmar les siffle et ils reviennent.",
+        "km": {
+         "name": "ហ្វូងឆ្កែ",
+         "desc": "ឆ្កែបីនៅជុំវិញអ្នក។ ឆ្លើយខុស ឆ្កែដែលនៅសល់ខាំអ្នក៖ ខាត 3 PV ថែមក្នុងមួយក្បាល។ ឆ្លើយត្រូវ ឆ្កែមួយរត់ចេញ។ ប៉ុន្តែរៀងរាល់ ៤ សំណួរ Grebmar ហួចហៅ ហើយវាត្រឡប់មកវិញ។"
+        }
+       },
+       {
+        "id": "bleed",
+        "name": "Crocs profonds",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "ចង្កូមជ្រៅ",
+         "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ហ្វូងឆ្កែ",
+       "desc": "ឆ្កែបីនៅជុំវិញអ្នក។ ឆ្លើយខុស ឆ្កែដែលនៅសល់ខាំអ្នក៖ ខាត 3 PV ថែមក្នុងមួយក្បាល។ ឆ្លើយត្រូវ ឆ្កែមួយរត់ចេញ។ ប៉ុន្តែរៀងរាល់ ៤ សំណួរ Grebmar ហួចហៅ ហើយវាត្រឡប់មកវិញ។ ពេលសល់ពាក់កណ្ដាល៖ ចង្កូមជ្រៅ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+      }
+     },
+     "loot": [
+      "n:brd1_grebmar_0",
+      "n:brd1_grebmar_1",
+      "n:brd1_grebmar_2"
+     ],
+     "km": {
+      "story": "ឆ្កែរបស់វាមិនខាំអ្នកគូរទេ។ គាត់ទុកនំប៉័ងពាក់កណ្ដាលឲ្យពួកវា។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "gerstahn",
+     "name": "Grand Interrogateur Gerstahn",
+     "skill": "Bilan de l'unité",
+     "story": "« Je lui ai demandé où était cette maison. Il a tenu onze jours. Le douzième, il ne savait plus. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Sous les verrous",
+      "desc": "Une question sur deux, les réponses sont enfermées. Touche une cellule pour regarder dedans, puis touche-la encore pour choisir. En ouvrir une referme les autres. Regarder partout une fois est gratuit ; ensuite, le geôlier t'entend : −8 PV par cellule ouverte. À la moitié du combat, tout change. Cri psychique : après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+      "list": [
+       {
+        "id": "bars",
+        "name": "Sous les verrous",
+        "every": 2,
+        "desc": "Une question sur deux, les réponses sont enfermées. Touche une cellule pour regarder dedans, puis touche-la encore pour choisir. En ouvrir une referme les autres. Regarder partout une fois est gratuit ; ensuite, le geôlier t'entend : −8 PV par cellule ouverte.",
+        "km": {
+         "name": "ជាប់គុក",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយជាប់គុក។ ចុចម្ដង ដើម្បីមើល។ ចុចម្ដងទៀត ដើម្បីជ្រើស។ បើកមួយ មួយផ្សេងបិទវិញ។ បើបើកច្រើនពេក ខាត 8 PV។"
+        },
+        "dmg": 8
+       },
+       {
+        "id": "paralyze",
+        "name": "Cri psychique",
+        "sec": 3,
+        "perSec": 4,
+        "icon": "😱",
+        "desc": "Après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+        "km": {
+         "name": "ស្រែកក្នុងក្បាល",
+         "desc": "ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ជាប់គុក",
+       "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយជាប់គុក។ ចុចម្ដង ដើម្បីមើល។ ចុចម្ដងទៀត ដើម្បីជ្រើស។ បើកមួយ មួយផ្សេងបិទវិញ។ បើបើកច្រើនពេក ខាត 8 PV។ ពេលសល់ពាក់កណ្ដាល៖ ស្រែកក្នុងក្បាល។ ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:brd1_gerstahn_0",
+      "n:brd1_gerstahn_1",
+      "n:brd1_gerstahn_2"
+     ],
+     "km": {
+      "story": "« ខ្ញុំសួរគាត់ថា ផ្ទះនេះនៅឯណា។ គាត់ទប់បានដប់មួយថ្ងៃ។ ថ្ងៃទីដប់ពីរ គាត់លែងដឹង »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Profondeurs de Rochenoire : le Quartier de détention · បន្ទប់គ្មានបង្អួច",
+    "story": "បន្ទប់លេខ៧។ មាននរណាម្នាក់ធ្លាប់គេងនៅទីនេះ ដប់នាក់ គ្មានបង្អួច ហើយគូរផ្ទះដដែលលើជញ្ជាំងទាំងអស់។ អ្នកយាមរាប់កាំជណ្ដើរ៖ ប្រាំពីរ។"
+   }
+  },
+  "brd2": {
+   "name": "Profondeurs de Rochenoire : la Cité impériale (héroïque)",
+   "where": "Mont Rochenoire",
+   "faction": null,
+   "story": "L'Empereur fait recopier les visages de tous ceux qui traversent sa ville. Un portrait n'a jamais été réclamé : un enfant, un grain de beauté, et une question au dos.",
+   "bosses": [
+    {
+     "id": "angerforge",
+     "name": "Général Forgehargne",
+     "skill": "Lexique",
+     "story": "Le général range les gens par taille de menton. Le tien le met en colère.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Garnison",
+      "desc": "Aux deux tiers puis au tiers de sa vie, il appelle 2 soldats. Tant qu'ils sont là, chacun te coûte 3 PV par question et protège le général : une bonne réponse en abat un. À la moitié du combat, tout change. Colère du général : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "adds",
+        "name": "Garnison",
+        "at": [
+         0.66,
+         0.33
+        ],
+        "n": 2,
+        "dmg": 3,
+        "desc": "Aux deux tiers puis au tiers de sa vie, il appelle 2 soldats. Tant qu'ils sont là, chacun te coûte 3 PV par question et protège le général : une bonne réponse en abat un.",
+        "km": {
+         "name": "ហៅទាហាន",
+         "desc": "ពេលគាត់សល់ជីវិតពីរភាគបី រួចមួយភាគបី គាត់ហៅទាហាន ២ នាក់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារគាត់៖ ឆ្លើយត្រូវម្ដង ទាហានម្នាក់ដួល។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Colère du général",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "កំហឹងមេទ័ព",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ហៅទាហាន",
+       "desc": "ពេលគាត់សល់ជីវិតពីរភាគបី រួចមួយភាគបី គាត់ហៅទាហាន ២ នាក់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារគាត់៖ ឆ្លើយត្រូវម្ដង ទាហានម្នាក់ដួល។ ពេលសល់ពាក់កណ្ដាល៖ កំហឹងមេទ័ព។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:brd2_angerforge_0",
+      "n:brd2_angerforge_1",
+      "n:brd2_angerforge_2"
+     ],
+     "km": {
+      "story": "មេទ័ពរៀបមនុស្សតាមទំហំចង្កា។ ចង្ការបស់អ្នកធ្វើឲ្យវាខឹង។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "magmus",
+     "name": "Magmus",
+     "skill": "Compréhension orale",
+     "story": "Entre les statues, il a vu passer quelqu'un qui demandait à chacune : « C'est toi ? »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Statues de feu",
+      "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Si tu touches une réponse pendant qu'elle brûle, tu perds 12 PV, même si elle est juste. À la moitié du combat, tout change. Forges ouvertes : la jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+      "list": [
+       {
+        "id": "flames",
+        "name": "Statues de feu",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Si tu touches une réponse pendant qu'elle brûle, tu perds 12 PV, même si elle est juste.",
+        "km": {
+         "name": "រូបចម្លាក់ភ្លើង",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV ទោះបីវាត្រូវ។"
+        }
+       },
+       {
+        "id": "heat",
+        "name": "Forges ouvertes",
+        "max": 30,
+        "cool": 12,
+        "dmg": 20,
+        "desc": "La jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+        "km": {
+         "name": "ភ្លើងបើកចំហ",
+         "desc": "កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "រូបចម្លាក់ភ្លើង",
+       "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV ទោះបីវាត្រូវ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងបើកចំហ។ កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+      }
+     },
+     "loot": [
+      "n:brd2_magmus_0",
+      "n:brd2_magmus_1",
+      "n:brd2_magmus_2"
+     ],
+     "km": {
+      "story": "នៅចន្លោះរូបចម្លាក់ វាឃើញនរណាម្នាក់ដើរសួររូបនីមួយៗថា « អ្នកមែនទេ? »",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "thaurissan",
+     "name": "Empereur Dagran Thaurissan",
+     "skill": "Bilan de l'unité",
+     "story": "« Il voulait un portrait. Je lui ai dit : décris-moi ce visage. Il a pleuré dès les sourcils. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Décret impérial",
+      "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds en moins de 12 secondes (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit. À la moitié du combat, tout change. Main de Thaurissan : toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+      "list": [
+       {
+        "id": "edict",
+        "name": "Décret impérial",
+        "every": 2,
+        "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds en moins de 12 secondes (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit.",
+        "km": {
+         "name": "ច្បាប់អធិរាជ",
+         "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។"
+        }
+       },
+       {
+        "id": "livebomb",
+        "name": "Main de Thaurissan",
+        "every": 3,
+        "sec": 12,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "km": {
+         "name": "ដៃ Thaurissan",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ច្បាប់អធិរាជ",
+       "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។ ពេលសល់ពាក់កណ្ដាល៖ ដៃ Thaurissan។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+      }
+     },
+     "loot": [
+      "n:brd2_thaurissan_0",
+      "n:brd2_thaurissan_1",
+      "n:brd2_thaurissan_2"
+     ],
+     "km": {
+      "story": "« គាត់ចង់បានរូបគំនូរ។ យើងប្រាប់ថា៖ ពណ៌នាមុខនោះមក។ គាត់យំ តាំងពីត្រង់ចិញ្ចើម »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Profondeurs de Rochenoire : la Cité impériale · រូបគ្មានឈ្មោះ",
+    "story": "អធិរាជឲ្យគេគូរមុខអ្នកដែលឆ្លងកាត់ក្រុង។ រូបមួយគ្មានអ្នកយក៖ ក្មេងម្នាក់ ប្រជុយមួយ និងសំណួរមួយនៅខាងខ្នង។"
+   }
+  },
+  "dme": {
+   "name": "Hache-Tripes Est (héroïque)",
+   "where": "Féralas",
+   "faction": null,
+   "story": "Dans les ruines, un jardin pousse tout seul : quelqu'un a semé ici ce qu'il voulait planter « un jour ». Le satyre l'arrache au fur et à mesure.",
+   "bosses": [
+    {
+     "id": "pusillin",
+     "name": "Pusillin",
+     "skill": "Lexique",
+     "story": "Il a volé la lettre et la récite en courant. Il en est au mot « ensemble ».",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Farces de diablotin",
+      "desc": "Pusillin ajoute 2 fausses réponses, volées à d'autres questions, à chaque question à choix. À la moitié du combat, tout change. Course folle : une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+      "list": [
+       {
+        "id": "decoy",
+        "name": "Farces de diablotin",
+        "n": 2,
+        "desc": "Pusillin ajoute 2 fausses réponses, volées à d'autres questions, à chaque question à choix.",
+        "km": {
+         "name": "ល្បិចកូនបិសាច",
+         "desc": "រាល់សំណួរ Pusillin ដាក់ចម្លើយក្លែងក្លាយ ២ ថែមទៀត យកមកពីសំណួរផ្សេង។"
+        }
+       },
+       {
+        "id": "whirl",
+        "name": "Course folle",
+        "every": 2,
+        "step": 2,
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+        "km": {
+         "name": "រត់វិល",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី ទៅទិសដដែល។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ល្បិចកូនបិសាច",
+       "desc": "រាល់សំណួរ Pusillin ដាក់ចម្លើយក្លែងក្លាយ ២ ថែមទៀត យកមកពីសំណួរផ្សេង។ ពេលសល់ពាក់កណ្ដាល៖ រត់វិល។ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី ទៅទិសដដែល។"
+      }
+     },
+     "loot": [
+      "n:dme_pusillin_0",
+      "n:dme_pusillin_1",
+      "n:dme_pusillin_2"
+     ],
+     "km": {
+      "story": "វាលួចសំបុត្រ ហើយរត់ទាំងអាន។ វាដល់ពាក្យ « ជាមួយគ្នា » ហើយ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "lethtendris",
+     "name": "Lethtendris",
+     "skill": "Compréhension orale",
+     "story": "Elle tisse des avenirs. Le vôtre était solide, dit-elle, avant qu'on tire sur le fil.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Toile de Lethtendris",
+      "desc": "Une toile couvre chaque question : tape-la pour te dégager avant de répondre. Tant qu'elle tient, elle serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus). À la moitié du combat, tout change. Venin de fée : tu perds 3 PV à chaque question.",
+      "list": [
+       {
+        "id": "net",
+        "name": "Toile de Lethtendris",
+        "taps": 3,
+        "tapsStep": 1,
+        "tapsMax": 6,
+        "perSec": 2,
+        "label": "La toile te retient !",
+        "desc": "Une toile couvre chaque question : tape-la pour te dégager avant de répondre. Tant qu'elle tient, elle serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus).",
+        "km": {
+         "name": "សំណាញ់របស់ Lethtendris",
+         "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។"
+        }
+       },
+       {
+        "id": "poison",
+        "name": "Venin de fée",
+        "n": 3,
+        "desc": "Tu perds 3 PV à chaque question.",
+        "km": {
+         "name": "ពិសយក្សិនី",
+         "desc": "អ្នកខាត 3 PV រាល់សំណួរ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សំណាញ់របស់ Lethtendris",
+       "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។ ពេលសល់ពាក់កណ្ដាល៖ ពិសយក្សិនី។ អ្នកខាត 3 PV រាល់សំណួរ។"
+      }
+     },
+     "loot": [
+      "n:dme_lethtendris_0",
+      "n:dme_lethtendris_1",
+      "n:dme_lethtendris_2"
+     ],
+     "km": {
+      "story": "នាងត្បាញអនាគត។ នាងថា អនាគតអ្នកទាំងពីរមាំណាស់ មុនពេលគេទាញអំបោះ។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "alzzin",
+     "name": "Alzzin le Modeleur",
+     "skill": "Bilan de l'unité",
+     "story": "« Je change la forme des choses. Lui, il voulait que rien ne change. Devine qui a gagné. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Métamorphose",
+      "every": 3,
+      "list": [
+       {
+        "id": "thorns",
+        "name": "Forme d'arbre",
+        "n": 2,
+        "desc": "Frapper l'écorce fait mal : chaque bonne réponse te coûte 2 PV.",
+        "km": {
+         "name": "រូបដើមឈើ",
+         "desc": "ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Forme de loup",
+        "step": 10,
+        "desc": "Chaque erreur rend la morsure suivante plus forte (20, 30, 40 PV…).",
+        "km": {
+         "name": "រូបចចក",
+         "desc": "ខុសម្ដង វាខាំខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        }
+       },
+       {
+        "id": "shuffle",
+        "name": "Forme de satyre",
+        "after": 6,
+        "desc": "Au bout de 6 secondes, les réponses changent de place.",
+        "km": {
+         "name": "រូប satyre",
+         "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        }
+       },
+       {
+        "id": "fade",
+        "name": "Forme d'ombre",
+        "sec": 6,
+        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "km": {
+         "name": "រូបស្រមោល",
+         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+        }
+       }
+      ],
+      "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place. Forme d'ombre : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "km": {
+       "name": "ប្ដូររូបរាង",
+       "desc": "រៀងរាល់ ៣ សំណួរ Alzzin ប្ដូររូបរាង។ ដើមឈើ៖ ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។ ចចក៖ ខុសម្ដង ខាំខ្លាំងជាងមុន។ satyre៖ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។ រូបស្រមោល៖ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+      }
+     },
+     "loot": [
+      "n:dme_alzzin_0",
+      "n:dme_alzzin_1",
+      "n:dme_alzzin_2"
+     ],
+     "km": {
+      "story": "« ខ្ញុំប្ដូររូបរាងអ្វីៗទាំងអស់។ គាត់ចង់ឲ្យអ្វីៗនៅដដែល។ ទាយមើល នរណាឈ្នះ? »",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Hache-Tripes Est · សួនច្បារអនាគត",
+    "story": "ក្នុងប្រាសាទបាក់បែក សួនមួយដុះឯង៖ មាននរណាម្នាក់ដាំអ្វីដែលគាត់ចង់ដាំ « ថ្ងៃណាមួយ »។ satyre ដកវាចោលម្ដងមួយៗ។"
+   }
+  },
+  "dmn": {
+   "name": "Hache-Tripes Nord (héroïque)",
+   "where": "Féralas",
+   "faction": null,
+   "story": "À la table du roi des ogres, une place reste vide. On y a servi trois fois la même soupe à un inconnu en armure. Trois fois, il a dit : « Il manque quelque chose. »",
+   "bosses": [
+    {
+     "id": "kreeg",
+     "name": "Kreeg le Marteleur",
+     "skill": "Lexique",
+     "story": "Il jure que ce qui manquait, c'était de l'alcool. Il jure la même chose de tout.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Haleine de tord-boyaux",
+      "desc": "Les vapeurs d'alcool te montent à la tête : pendant tout le combat, les mots tanguent et se troublent. Et tu te défends mal : une erreur coûte 1,5 fois plus cher. À la moitié du combat, tout change. Encore une chope ! : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "drunk",
+        "name": "Haleine de tord-boyaux",
+        "desc": "Les vapeurs d'alcool te montent à la tête : pendant tout le combat, les mots tanguent et se troublent. Et tu te défends mal : une erreur coûte 1,5 fois plus cher.",
+        "km": {
+         "name": "ក្លិនស្រា",
+         "desc": "ក្លិនស្រាធ្វើឲ្យអ្នកវិលមុខ៖ ក្នុងការប្រយុទ្ធទាំងមូល ពាក្យយោលទៅយោលមក ហើយព្រិល។ ខុសម្ដង ខាត 1,5 ដង។"
+        },
+        "mult": 1.5
+       },
+       {
+        "id": "frenzy",
+        "name": "Encore une chope !",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "មួយកែវទៀត!",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ក្លិនស្រា",
+       "desc": "ក្លិនស្រាធ្វើឲ្យអ្នកវិលមុខ៖ ក្នុងការប្រយុទ្ធទាំងមូល ពាក្យយោលទៅយោលមក ហើយព្រិល។ ខុសម្ដង ខាត 1,5 ដង។ ពេលសល់ពាក់កណ្ដាល៖ មួយកែវទៀត!។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:dmn_kreeg_0",
+      "n:dmn_kreeg_1",
+      "n:dmn_kreeg_2"
+     ],
+     "km": {
+      "story": "វាស្បថថា អ្វីដែលខ្វះគឺស្រា។ វានិយាយបែបនេះចំពោះម្ហូបទាំងអស់។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "kromcrush",
+     "name": "Capitaine Kromcrush",
+     "skill": "Compréhension orale",
+     "story": "Il a gouté le fond de la marmite. Depuis, il cherche aussi ce qui manque, et ça l'énerve.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Fendre l'armure",
+      "desc": "Chaque erreur te coûte aussi 10 PV maximum jusqu'à la fin du combat. À la moitié du combat, tout change. Aides de cuisine : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+      "list": [
+       {
+        "id": "crush",
+        "name": "Fendre l'armure",
+        "n": 10,
+        "desc": "Chaque erreur te coûte aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "បំបែកអាវក្រោះ",
+         "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        }
+       },
+       {
+        "id": "adds",
+        "name": "Aides de cuisine",
+        "at": [
+         0.45,
+         0.2
+        ],
+        "n": 2,
+        "dmg": 3,
+        "say": "Deux marmitons ogres !",
+        "desc": "Deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+        "km": {
+         "name": "អ្នកជំនួយផ្ទះបាយ",
+         "desc": "ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បំបែកអាវក្រោះ",
+       "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។ ពេលសល់ពាក់កណ្ដាល៖ អ្នកជំនួយផ្ទះបាយ។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+      }
+     },
+     "loot": [
+      "n:dmn_kromcrush_0",
+      "n:dmn_kromcrush_1",
+      "n:dmn_kromcrush_2"
+     ],
+     "km": {
+      "story": "វាបានភ្លក់បាតឆ្នាំង។ តាំងពីនោះមក វាក៏រកអ្វីដែលខ្វះដែរ ហើយវាមួម៉ៅ។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "gordok",
+     "name": "Roi Gordok",
+     "skill": "Bilan de l'unité",
+     "story": "« Celui qui trouve l'ingrédient prend ma couronne. » La coriandre, Majesté. Mais il faut d'abord le battre.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Cho'Rush l'observateur",
+      "desc": "Toutes les 3 questions, Cho'Rush rend un cran de vie au roi… sauf si tes 3 dernières réponses étaient justes. À la moitié du combat, tout change. Louche royale : plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+      "list": [
+       {
+        "id": "totem",
+        "name": "Cho'Rush l'observateur",
+        "every": 3,
+        "say": "🌿 Cho'Rush soigne le roi (+1 cran)",
+        "desc": "Toutes les 3 questions, Cho'Rush rend un cran de vie au roi… sauf si tes 3 dernières réponses étaient justes.",
+        "km": {
+         "name": "Cho'Rush អ្នកសង្កេត",
+         "desc": "រៀងរាល់ ៣ សំណួរ Cho'Rush ព្យាបាលស្តេច (+1)… លើកលែងតែចម្លើយ ៣ ចុងក្រោយរបស់អ្នកត្រូវទាំងអស់។"
+        }
+       },
+       {
+        "id": "cleaver",
+        "name": "Louche royale",
+        "base": 14,
+        "step": 5,
+        "desc": "Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+        "km": {
+         "name": "វែកស្ដេច",
+         "desc": "ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "Cho'Rush អ្នកសង្កេត",
+       "desc": "រៀងរាល់ ៣ សំណួរ Cho'Rush ព្យាបាលស្តេច (+1)… លើកលែងតែចម្លើយ ៣ ចុងក្រោយរបស់អ្នកត្រូវទាំងអស់។ ពេលសល់ពាក់កណ្ដាល៖ វែកស្ដេច។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+      }
+     },
+     "loot": [
+      "n:dmn_gordok_0",
+      "n:dmn_gordok_1",
+      "n:dmn_gordok_2"
+     ],
+     "km": {
+      "story": "« អ្នកណារកគ្រឿងនោះឃើញ បានមកុដយើង »។ ស្លឹកជី ព្រះអង្គ! តែត្រូវឈ្នះសិន។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Hache-Tripes Nord · ចានបាយទទេ",
+    "story": "នៅតុស្ដេចយក្ស កន្លែងមួយនៅទទេ។ គេដាក់សម្លដដែលបីដង ឲ្យជនចម្លែកពាក់អាវក្រោះ។ បីដង គាត់ថា៖ « ខ្វះអ្វីមួយ »។"
+   }
+  },
+  "dmw": {
+   "name": "Hache-Tripes Ouest (héroïque)",
+   "where": "Féralas",
+   "faction": null,
+   "story": "Les elfes d'ici ont enchainé un démon pour ne pas vieillir. Quelqu'un est venu leur demander l'inverse : comment oublier sans mourir.",
+   "bosses": [
+    {
+     "id": "tendris",
+     "name": "Tendris Crochebois",
+     "skill": "Lexique",
+     "story": "L'arbre a senti son âme passer entre ses branches, la nuit. Elle cherchait le chemin d'un village.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Enchevêtrement",
+      "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite en moins de 10 secondes (le double pour écrire), sinon elles se resserrent : −14 PV, et tu es encore bloqué. À la moitié du combat, tout change. Écorce vive : chaque bonne réponse te coûte 2 PV.",
+      "list": [
+       {
+        "id": "root",
+        "name": "Enchevêtrement",
+        "sec": 3,
+        "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite en moins de 10 secondes (le double pour écrire), sinon elles se resserrent : −14 PV, et tu es encore bloqué.",
+        "km": {
+         "name": "ឫសចងជើង",
+         "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក អ្នកមាន ១០ វិនាទី ដើម្បីឆ្លើយ។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។"
+        },
+        "within": 10,
+        "dmg": 14
+       },
+       {
+        "id": "thorns",
+        "name": "Écorce vive",
+        "n": 2,
+        "desc": "Chaque bonne réponse te coûte 2 PV.",
+        "km": {
+         "name": "សំបកបន្លា",
+         "desc": "ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ឫសចងជើង",
+       "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក អ្នកមាន ១០ វិនាទី ដើម្បីឆ្លើយ។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ សំបកបន្លា។ ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
+      }
+     },
+     "loot": [
+      "n:dmw_tendris_0",
+      "n:dmw_tendris_1",
+      "n:dmw_tendris_2"
+     ],
+     "km": {
+      "story": "ដើមឈើដឹងថា ព្រលឹងគាត់ហោះកាត់មែកវានៅពេលយប់។ វារកផ្លូវទៅភូមិមួយ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "immolthar",
+     "name": "Immol'thar",
+     "skill": "Compréhension orale",
+     "story": "Ses yeux tournent tous vers toi. Il a déjà vu ce visage, dans la tête d'un autre.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Champ de force",
+      "desc": "3 pylônes protègent Immol'thar : tes 3 premières bonnes réponses les éteignent sans le blesser. Tant qu'il en reste, une erreur en rallume un. À la moitié du combat, tout change. Yeux d'Immol'thar : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+      "list": [
+       {
+        "id": "pylons",
+        "name": "Champ de force",
+        "n": 3,
+        "desc": "3 pylônes protègent Immol'thar : tes 3 premières bonnes réponses les éteignent sans le blesser. Tant qu'il en reste, une erreur en rallume un.",
+        "km": {
+         "name": "ខែលពន្លឺ",
+         "desc": "បង្គោល ៣ ការពារ Immol'thar៖ ចម្លើយត្រូវ ៣ ដំបូង ពន្លត់បង្គោល តែមិនធ្វើឲ្យវាឈឺទេ។ បើនៅសល់បង្គោល ខុសម្ដង បង្គោលមួយភ្លឺវិញ។"
+        }
+       },
+       {
+        "id": "gaze",
+        "name": "Yeux d'Immol'thar",
+        "every": 3,
+        "sec": 5,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+        "km": {
+         "name": "ភ្នែក Immol'thar",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ខែលពន្លឺ",
+       "desc": "បង្គោល ៣ ការពារ Immol'thar៖ ចម្លើយត្រូវ ៣ ដំបូង ពន្លត់បង្គោល តែមិនធ្វើឲ្យវាឈឺទេ។ បើនៅសល់បង្គោល ខុសម្ដង បង្គោលមួយភ្លឺវិញ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែក Immol'thar។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+      }
+     },
+     "loot": [
+      "n:dmw_immolthar_0",
+      "n:dmw_immolthar_1",
+      "n:dmw_immolthar_2"
+     ],
+     "km": {
+      "story": "ភ្នែកវាទាំងអស់បែរមករកអ្នក។ វាធ្លាប់ឃើញមុខនេះ ក្នុងក្បាលមនុស្សម្នាក់ទៀត។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "tortheldrin",
+     "name": "Prince Tortheldrin",
+     "skill": "Bilan de l'unité",
+     "story": "« Je lui ai donné la recette : on commence par le nom des rues, on finit par le sien. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Prince immortel",
+      "list": [
+       {
+        "id": "whirl",
+        "name": "Tourbillon",
+        "every": 2,
+        "step": 2,
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes.",
+        "km": {
+         "name": "ខ្យល់គួច",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+        },
+        "from": 1
+       },
+       {
+        "id": "nova",
+        "name": "Explosion des arcanes",
+        "seconds": 14,
+        "desc": "14 secondes par question (le double pour écrire).",
+        "km": {
+         "name": "វេទមន្តផ្ទុះ",
+         "desc": "សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។"
+        },
+        "from": 0.5
+       },
+       {
+        "id": "cleaver",
+        "name": "Lame sans âge",
+        "base": 14,
+        "step": 5,
+        "desc": "Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+        "km": {
+         "name": "ដាវអមតៈ",
+         "desc": "ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+        },
+        "from": 0.25
+       }
+      ],
+      "desc": "Au début, il tourbillonne : une question sur deux, les réponses tournent d'une place toutes les 2 secondes. Sous la moitié de sa vie, sa magie explose : 14 secondes par question (le double pour écrire). Au dernier quart : Lame sans âge. Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+      "km": {
+       "name": "ព្រះអង្គម្ចាស់អមតៈ",
+       "desc": "ដំបូង គាត់វិល៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល វេទមន្តផ្ទុះ៖ សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។ ពេលសល់មួយភាគបួន៖ ដាវអមតៈ។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+      }
+     },
+     "loot": [
+      "n:dmw_tortheldrin_0",
+      "n:dmw_tortheldrin_1",
+      "n:dmw_tortheldrin_2"
+     ],
+     "km": {
+      "story": "« ខ្ញុំបានឲ្យរូបមន្តគាត់៖ ចាប់ផ្ដើមពីឈ្មោះផ្លូវ បញ្ចប់ដោយឈ្មោះខ្លួនឯង »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Hache-Tripes Ouest · ព្រលឹងក្នុងគុក",
+    "story": "ពួកអេលហ្វ៍នៅទីនេះចងបិសាចមួយ ដើម្បីកុំឲ្យចាស់។ មាននរណាម្នាក់មកសុំផ្ទុយទៅវិញ៖ ធ្វើយ៉ាងម៉េចដើម្បីភ្លេច ដោយមិនស្លាប់។"
+   }
+  },
+  "lbrs": {
+   "name": "Pic Rochenoire inférieur (héroïque)",
+   "where": "Mont Rochenoire",
+   "faction": null,
+   "story": "C'est ici qu'on imprime les affiches : « Recherché : l'Armure noire, incendiaire. » Les presses tournent encore. Personne n'a jamais demandé de preuve.",
+   "bosses": [
+    {
+     "id": "voshgajin",
+     "name": "Chasseresse des ombres Vosh'gajin",
+     "skill": "Lexique",
+     "story": "Elle vend les rumeurs au poids. Celle-là, dit-elle, s'est vendue toute seule.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Maléfice de grenouille",
+      "desc": "À chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde. À la moitié du combat, tout change. Lances barbelées : chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "list": [
+       {
+        "id": "frog",
+        "name": "Maléfice de grenouille",
+        "sec": 6,
+        "desc": "À chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
+        "km": {
+         "name": "បណ្ដាសាកង្កែប",
+         "desc": "រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
+        },
+        "perSec": 2
+       },
+       {
+        "id": "bleed",
+        "name": "Lances barbelées",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "លំពែងបន្លា",
+         "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បណ្ដាសាកង្កែប",
+       "desc": "រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ លំពែងបន្លា។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+      }
+     },
+     "loot": [
+      "n:lbrs_voshgajin_0",
+      "n:lbrs_voshgajin_1",
+      "n:lbrs_voshgajin_2"
+     ],
+     "km": {
+      "story": "នាងលក់ពាក្យចចាមអារ៉ាមតាមគីឡូ។ នាងថា រឿងនោះលក់ដាច់ឯង។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "smolderweb",
+     "name": "Matriarche Couveuse",
+     "skill": "Compréhension orale",
+     "story": "Une nouvelle fausse, ça s'attrape comme une toile : plus on se débat, plus ça colle.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 8,
+     "mechanic": {
+      "id": "phases",
+      "name": "Venin de la matriarche",
+      "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure. À la moitié du combat, tout change. Toile épaisse : la toile couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus).",
+      "list": [
+       {
+        "id": "stackpoison",
+        "name": "Venin de la matriarche",
+        "n": 1,
+        "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure.",
+        "km": {
+         "name": "ពិសរបស់មេពីងពាង",
+         "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+        }
+       },
+       {
+        "id": "net",
+        "name": "Toile épaisse",
+        "taps": 3,
+        "tapsStep": 1,
+        "tapsMax": 6,
+        "perSec": 2,
+        "label": "Toile épaisse !",
+        "desc": "La toile couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus).",
+        "km": {
+         "name": "សំណាញ់ក្រាស់",
+         "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ពិសរបស់មេពីងពាង",
+       "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។ ពេលសល់ពាក់កណ្ដាល៖ សំណាញ់ក្រាស់។ សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។"
+      }
+     },
+     "loot": [
+      "n:lbrs_smolderweb_0",
+      "n:lbrs_smolderweb_1",
+      "n:lbrs_smolderweb_2"
+     ],
+     "km": {
+      "story": "ដំណឹងក្លែងក្លាយដូចសំណាញ់ពីងពាង៖ កាន់តែរើ កាន់តែជាប់។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "wyrmthalak",
+     "name": "Seigneur Wyrmthalak",
+     "skill": "Bilan de l'unité",
+     "story": "« Un coupable, une armure, une affiche. La vérité ? Elle ne tenait pas dans le format. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "À la garde !",
+      "desc": "Aux trois quarts puis à la moitié de sa vie, 2 gardes arrivent. Tant qu'ils sont là, chacun te coûte 2 PV par question et protège leur maître : une bonne réponse en abat un. Au dernier tiers, tout change. Gros titres : plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+      "list": [
+       {
+        "id": "adds",
+        "name": "À la garde !",
+        "at": [
+         0.75,
+         0.5
+        ],
+        "n": 2,
+        "dmg": 2,
+        "desc": "Aux trois quarts puis à la moitié de sa vie, 2 gardes arrivent. Tant qu'ils sont là, chacun te coûte 2 PV par question et protège leur maître : une bonne réponse en abat un.",
+        "km": {
+         "name": "ហៅអ្នកយាម!",
+         "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន អ្នកយាម ២ នាក់មកដល់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយការពារមេ៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+        }
+       },
+       {
+        "id": "cleaver",
+        "name": "Gros titres",
+        "base": 14,
+        "step": 5,
+        "desc": "Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+        "km": {
+         "name": "ចំណងជើងធំ",
+         "desc": "ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+        },
+        "from": 0.34
+       }
+      ],
+      "km": {
+       "name": "ហៅអ្នកយាម!",
+       "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន អ្នកយាម ២ នាក់មកដល់។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយការពារមេ៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។ ពេលសល់មួយភាគបី៖ ចំណងជើងធំ។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+      }
+     },
+     "loot": [
+      "n:lbrs_wyrmthalak_0",
+      "n:lbrs_wyrmthalak_1",
+      "n:lbrs_wyrmthalak_2"
+     ],
+     "km": {
+      "story": "« ជនល្មើសម្នាក់ អាវក្រោះមួយ ផ្ទាំងប្រកាសមួយ។ ការពិត? វាវែងពេក ដាក់មិនអស់ »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Pic Rochenoire inférieur · ដំណឹងក្លែងក្លាយ",
+    "story": "គេបោះពុម្ពផ្ទាំងប្រកាសនៅទីនេះ៖ « រកចាប់៖ អាវក្រោះខ្មៅ អ្នកដុតភូមិ »។ ម៉ាស៊ីននៅដើរ។ គ្មាននរណាធ្លាប់សុំភស្តុតាងទេ។"
+   }
+  },
+  "ubrs": {
+   "name": "Pic Rochenoire supérieur (héroïque)",
+   "where": "Mont Rochenoire",
+   "faction": null,
+   "story": "Rend achète tout ce que les héros ruinés veulent vendre. Son registre est à jour : une épée, une bague, un cheval. Et une ligne qu'il n'a jamais pu conclure.",
+   "bosses": [
+    {
+     "id": "rend",
+     "name": "Chef de guerre Rend Main-Noire",
+     "skill": "Lexique",
+     "story": "« J'ai offert mille pièces pour ce caillou cassé. Il a dit que la moitié n'était pas à lui. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Rend et Gyth",
+      "list": [
+       {
+        "id": "nova",
+        "name": "Souffle de Gyth",
+        "seconds": 13,
+        "desc": "13 secondes par question (le double pour écrire).",
+        "km": {
+         "name": "ភ្លើងរបស់ Gyth",
+         "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+        },
+        "from": 1
+       },
+       {
+        "id": "whirl",
+        "name": "Tourbillon de haches",
+        "every": 2,
+        "step": 2,
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes.",
+        "km": {
+         "name": "ពូថៅវិល",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+        },
+        "from": 0.5
+       },
+       {
+        "id": "bleed",
+        "name": "Haches ébréchées",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "ពូថៅបាក់មុខ",
+         "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+        },
+        "from": 0.25
+       }
+      ],
+      "desc": "D'abord Gyth : 13 secondes par question, avant son souffle (le double pour écrire). Sous la moitié de sa vie, Rend saute à terre : une question sur deux, les réponses tournent. Au dernier quart : Haches ébréchées. Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "km": {
+       "name": "Rend និង Gyth",
+       "desc": "ដំបូង Gyth៖ សំណួរមួយមានពេល ១៣ វិនាទី មុនវាព្រួសភ្លើង (សរសេរ៖ ពីរដង)។ ពេលសល់ពាក់កណ្ដាល Rend លោតចុះ៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិល។ ពេលសល់មួយភាគបួន៖ ពូថៅបាក់មុខ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+      }
+     },
+     "loot": [
+      "n:ubrs_rend_0",
+      "n:ubrs_rend_1",
+      "n:ubrs_rend_2"
+     ],
+     "km": {
+      "story": "« យើងឲ្យលុយមួយពាន់ទិញថ្មបាក់នោះ។ គាត់ថា ពាក់កណ្ដាលមិនមែនជារបស់គាត់ទេ »។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "labete",
+     "name": "La Bête",
+     "skill": "Compréhension orale",
+     "story": "Elle a dormi sur la selle du cheval vendu. Elle ne la rendra pas sans se battre.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Charge de la Bête",
+      "desc": "Toutes les 3 questions, elle charge : 10 secondes pour répondre (le double pour écrire). À la moitié du combat, tout change. Souffle brulant : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "list": [
+       {
+        "id": "nova",
+        "name": "Charge de la Bête",
+        "seconds": 10,
+        "every": 3,
+        "desc": "Toutes les 3 questions, elle charge : 10 secondes pour répondre (le double pour écrire).",
+        "km": {
+         "name": "សត្វសាហាវបុក",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមាន ១០ វិនាទី (សរសេរ៖ ពីរដង)។"
+        }
+       },
+       {
+        "id": "flames",
+        "name": "Souffle brulant",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+        "km": {
+         "name": "ដង្ហើមក្ដៅ",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សត្វសាហាវបុក",
+       "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមាន ១០ វិនាទី (សរសេរ៖ ពីរដង)។ ពេលសល់ពាក់កណ្ដាល៖ ដង្ហើមក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+      }
+     },
+     "loot": [
+      "n:ubrs_labete_0",
+      "n:ubrs_labete_1",
+      "n:ubrs_labete_2"
+     ],
+     "km": {
+      "story": "វាដេកលើកែបសេះដែលគេលក់។ វាមិនឲ្យវិញដោយមិនប្រយុទ្ធទេ។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "drakkisath",
+     "name": "Général Drakkisath",
+     "skill": "Bilan de l'unité",
+     "story": "« Il est parti d'ici sans rien, plus léger qu'à l'arrivée. Je n'ai jamais compris pourquoi il souriait. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 13,
+     "mechanic": {
+      "id": "phases",
+      "name": "Déflagration",
+      "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV. À la moitié du combat, tout change. Conflagration : après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+      "list": [
+       {
+        "id": "livebomb",
+        "name": "Déflagration",
+        "every": 3,
+        "sec": 12,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "km": {
+         "name": "ភ្លើងផ្ទុះ",
+         "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+        }
+       },
+       {
+        "id": "paralyze",
+        "name": "Conflagration",
+        "sec": 3,
+        "perSec": 4,
+        "icon": "🔥",
+        "desc": "Après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+        "km": {
+         "name": "ភ្លើងចង",
+         "desc": "ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ភ្លើងផ្ទុះ",
+       "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចង។ ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:ubrs_drakkisath_0",
+      "n:ubrs_drakkisath_1",
+      "n:ubrs_drakkisath_2"
+     ],
+     "km": {
+      "story": "« គាត់ចេញពីទីនេះដោយដៃទទេ។ ខ្ញុំមិនដែលយល់ថា ហេតុអីគាត់ញញឹម »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Pic Rochenoire supérieur · ហាងបញ្ចាំរបស់នាគ",
+    "story": "Rend ទិញអ្វីៗដែលវីរបុរសក្រីក្រចង់លក់។ សៀវភៅវាកត់អស់៖ ដាវមួយ ចិញ្ចៀនមួយ សេះមួយ។ និងបន្ទាត់មួយដែលវាទិញមិនបាន។"
+   }
+  },
+  "scholo": {
+   "name": "Scholomance (héroïque)",
+   "where": "Maleterres de l'Ouest",
+   "faction": null,
+   "story": "Les élèves de la Scholomance étudient « la nuit du feu » : cas pratique, coefficient 3. Au tableau, un chemin, une frontière, une heure. Il manquait une heure.",
+   "bosses": [
+    {
+     "id": "krastinov",
+     "name": "Docteur Theolen Krastinov",
+     "skill": "Lexique",
+     "story": "Il a soigné la main brulée, puis il a noté la durée des cris. Rien d'autre ne l'intéressait.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Entaille du Boucher",
+      "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse. À la moitié du combat, tout change. Scalpel nerveux : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "bleed",
+        "name": "Entaille du Boucher",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "ស្នាមកាំបិត",
+         "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Scalpel nerveux",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "កាំបិតពេទ្យ",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ស្នាមកាំបិត",
+       "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។ ពេលសល់ពាក់កណ្ដាល៖ កាំបិតពេទ្យ។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:scholo_krastinov_0",
+      "n:scholo_krastinov_1",
+      "n:scholo_krastinov_2"
+     ],
+     "km": {
+      "story": "វាបានព្យាបាលដៃរលាក រួចកត់ត្រាថា គាត់ស្រែកប៉ុន្មាននាទី។ រឿងផ្សេងវាមិនខ្វល់ទេ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "ras",
+     "name": "Ras Murmegivre",
+     "skill": "Compréhension orale",
+     "story": "Il garde au froid tout ce qui est arrivé trop tard. Les étagères sont pleines.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Souffle de givre",
+      "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Brume glaciale : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "list": [
+       {
+        "id": "ice",
+        "taps": 4,
+        "name": "Souffle de givre",
+        "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
+        "km": {
+         "name": "ខ្យល់ទឹកកក",
+         "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+        },
+        "perSec": 3
+       },
+       {
+        "id": "fog",
+        "name": "Brume glaciale",
+        "sec": 3,
+        "within": 6,
+        "perSec": 2,
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "km": {
+         "name": "អ័ព្ទត្រជាក់",
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ខ្យល់ទឹកកក",
+       "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ អ័ព្ទត្រជាក់។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:scholo_ras_0",
+      "n:scholo_ras_1",
+      "n:scholo_ras_2"
+     ],
+     "km": {
+      "story": "វារក្សាអ្វីៗដែលមកមិនទាន់ ក្នុងទឹកកក។ ធ្នើរពេញអស់ហើយ។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "gandling",
+     "name": "Sombre Maître Gandling",
+     "skill": "Bilan de l'unité",
+     "story": "« Question : un cavalier part trois jours trop tard. Que sauve-t-il ? » Réponds-lui avec les poings.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 13,
+     "mechanic": {
+      "id": "phases",
+      "name": "Interrogation surprise",
+      "desc": "Toutes les 3 questions, Gandling t'envoie en salle d'examen : une question d'une unité précédente. Une erreur dans cette salle coûte 12 PV de plus. À la moitié du combat, tout change. Malédiction du Sombre Maitre : chaque erreur coûte le double de points de vie.",
+      "list": [
+       {
+        "id": "exam",
+        "name": "Interrogation surprise",
+        "every": 3,
+        "dmg": 12,
+        "desc": "Toutes les 3 questions, Gandling t'envoie en salle d'examen : une question d'une unité précédente. Une erreur dans cette salle coûte 12 PV de plus.",
+        "km": {
+         "name": "សួរភ្លាមៗ",
+         "desc": "រៀងរាល់ ៣ សំណួរ Gandling សួរពីមេរៀនចាស់មួយ។ បើខុស ខាត 12 PV ថែម។"
+        }
+       },
+       {
+        "id": "weakness",
+        "name": "Malédiction du Sombre Maitre",
+        "mult": 2,
+        "desc": "Chaque erreur coûte le double de points de vie.",
+        "km": {
+         "name": "បណ្ដាសារបស់គ្រូ",
+         "desc": "ខុសម្ដង ខាតពីរដង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សួរភ្លាមៗ",
+       "desc": "រៀងរាល់ ៣ សំណួរ Gandling សួរពីមេរៀនចាស់មួយ។ បើខុស ខាត 12 PV ថែម។ ពេលសល់ពាក់កណ្ដាល៖ បណ្ដាសារបស់គ្រូ។ ខុសម្ដង ខាតពីរដង។"
+      }
+     },
+     "loot": [
+      "n:scholo_gandling_0",
+      "n:scholo_gandling_1",
+      "n:scholo_gandling_2"
+     ],
+     "km": {
+      "story": "« សំណួរ៖ អ្នកជិះសេះម្នាក់ចេញយឺតបីថ្ងៃ។ គាត់សង្គ្រោះបានអ្វី? » ឆ្លើយវាដោយកណ្ដាប់ដៃ។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Scholomance · មេរៀនស្ដីពីរាត្រី",
+    "story": "សិស្សនៅ Scholomance រៀនពី « យប់ភ្លើងឆេះ »៖ លំហាត់ ពិន្ទុគុណ ៣។ លើក្ដារខៀន មានផ្លូវមួយ ព្រំដែនមួយ ម៉ោងមួយ។ គាត់ខ្វះតែមួយម៉ោង។"
+   }
+  },
+  "strat": {
+   "name": "Stratholme : le Bastion écarlate (héroïque)",
+   "where": "Maleterres de l'Est",
+   "faction": null,
+   "story": "Dans la cathédrale, la Croisade a dressé une statue au vainqueur d'Ahn'Qiraj. Elle a gravé ses victoires, et pas la phrase qu'il avait demandée.",
+   "bosses": [
+    {
+     "id": "willey",
+     "name": "Maître canonnier Willey",
+     "skill": "Lexique",
+     "story": "Il tire une salve chaque année en l'honneur du héros. Le héros, lui, sursautait.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Feu à volonté",
+      "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, un boulet : 10 secondes, et une erreur coûte 28 PV. À la moitié du combat, tout change. Garde d'honneur : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+      "list": [
+       {
+        "id": "nova",
+        "name": "Feu à volonté",
+        "seconds": 15,
+        "bomb": {
+         "every": 4,
+         "seconds": 10,
+         "dmg": 28
+        },
+        "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, un boulet : 10 secondes, et une erreur coûte 28 PV.",
+        "km": {
+         "name": "បាញ់តាមចិត្ត",
+         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ១០ វិនាទី ហើយខុសម្ដង ខាត 28 PV។"
+        }
+       },
+       {
+        "id": "adds",
+        "name": "Garde d'honneur",
+        "at": [
+         0.45,
+         0.2
+        ],
+        "n": 2,
+        "dmg": 3,
+        "say": "La garde d'honneur !",
+        "desc": "Deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+        "km": {
+         "name": "កងកិត្តិយស",
+         "desc": "ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បាញ់តាមចិត្ត",
+       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ១០ វិនាទី ហើយខុសម្ដង ខាត 28 PV។ ពេលសល់ពាក់កណ្ដាល៖ កងកិត្តិយស។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+      }
+     },
+     "loot": [
+      "n:strat_willey_0",
+      "n:strat_willey_1",
+      "n:strat_willey_2"
+     ],
+     "km": {
+      "story": "រាល់ឆ្នាំ វាបាញ់កាំភ្លើងធំជូនវីរបុរស។ វីរបុរសភ្ញាក់ផ្អើលរាល់ដង។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "galford",
+     "name": "Archiviste Galford",
+     "skill": "Compréhension orale",
+     "story": "L'archiviste a brulé la lettre et gardé la médaille. « L'Histoire préfère le métal. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 9,
+     "mechanic": {
+      "id": "phases",
+      "name": "Archives en feu",
+      "desc": "L'énoncé brûle : il s'efface au bout de 7 secondes. Lis vite, puis réponds de mémoire. À la moitié du combat, tout change. Archives en feu : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "list": [
+       {
+        "id": "fade",
+        "name": "Archives en feu",
+        "sec": 7,
+        "desc": "L'énoncé brûle : il s'efface au bout de 7 secondes. Lis vite, puis réponds de mémoire.",
+        "km": {
+         "name": "ឯកសារឆេះ",
+         "desc": "សំណួរឆេះ៖ វាបាត់ក្រោយ ៧ វិនាទី។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+        }
+       },
+       {
+        "id": "flames",
+        "name": "Archives en feu",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+        "km": {
+         "name": "ឯកសារឆេះ",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ឯកសារឆេះ",
+       "desc": "សំណួរឆេះ៖ វាបាត់ក្រោយ ៧ វិនាទី។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ឯកសារឆេះ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+      }
+     },
+     "loot": [
+      "n:strat_galford_0",
+      "n:strat_galford_1",
+      "n:strat_galford_2"
+     ],
+     "km": {
+      "story": "អ្នករក្សាឯកសារបានដុតសំបុត្រ ហើយទុកមេដាយ។ « ប្រវត្តិសាស្ត្រចូលចិត្តដែក »។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "balnazzar",
+     "name": "Balnazzar",
+     "skill": "Bilan de l'unité",
+     "story": "Sous le masque, un démon applaudit : « Un héros qui supplie qu'on l'oublie ! J'ai adoré. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 14,
+     "mechanic": {
+      "id": "phases",
+      "name": "Le masque de Dathrohan",
+      "list": [
+       {
+        "id": "paralyze",
+        "name": "Dathrohan, le Grand croisé",
+        "sec": 3,
+        "desc": "Chaque erreur bloque les réponses suivantes 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+        "km": {
+         "name": "Dathrohan",
+         "desc": "ខុសម្ដង ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+        },
+        "from": 1,
+        "perSec": 4
+       },
+       {
+        "id": "sleep",
+        "name": "Balnazzar démasqué",
+        "after": 11,
+        "dmg": 12,
+        "desc": "Au-delà de 11 secondes, le sommeil te gagne : −12 PV.",
+        "km": {
+         "name": "Balnazzar",
+         "desc": "លើស ១១ វិនាទី អ្នកងងុយ៖ −12 PV។"
+        },
+        "from": 0.5
+       },
+       {
+        "id": "chain",
+        "name": "Rires en chaine",
+        "steps": [
+         20,
+         35,
+         50
+        ],
+        "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+        "km": {
+         "name": "សំណើចជាប់គ្នា",
+         "desc": "ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+        },
+        "from": 0.25
+       }
+      ],
+      "desc": "Tant qu'il joue le croisé, chaque erreur t'étourdit : réponses bloquées 3 secondes à la question suivante. À la moitié de sa vie, le masque tombe : Balnazzar t'endort si tu tardes plus de 11 secondes (−12 PV). Au dernier quart : Rires en chaine. Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "km": {
+       "name": "របាំងរបស់ Dathrohan",
+       "desc": "ពេលគាត់នៅជា Dathrohan ខុសម្ដង អ្នកវិលមុខ៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល របាំងធ្លាក់៖ បើអ្នកយឺតលើស ១១ វិនាទី Balnazzar ធ្វើឲ្យអ្នកងងុយ (−12 PV)។ ពេលសល់មួយភាគបួន៖ សំណើចជាប់គ្នា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+      }
+     },
+     "loot": [
+      "n:strat_balnazzar_0",
+      "n:strat_balnazzar_1",
+      "n:strat_balnazzar_2"
+     ],
+     "km": {
+      "story": "ក្រោមរបាំង បិសាចទះដៃ៖ « វីរបុរសដែលអង្វរឲ្យគេភ្លេចខ្លួន! ខ្ញុំចូលចិត្តណាស់ »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Stratholme : le Bastion écarlate · រូបចម្លាក់វីរបុរស",
+    "story": "ក្នុងវិហារធំ កងក្រហមសង់រូបចម្លាក់អ្នកឈ្នះនៅ Ahn'Qiraj។ គេឆ្លាក់ជ័យជំនះរបស់គាត់ តែមិនឆ្លាក់ប្រយោគដែលគាត់សុំទេ។"
+   }
+  },
+  "aq20": {
+   "name": "Ruines d'Ahn'Qiraj (héroïque)",
+   "where": "Silithus",
+   "faction": null,
+   "story": "Des pas s'enfoncent dans les ruines, une seule trace, qui s'arrête souvent. À chaque arrêt, un mot tracé du doigt, à moitié repris par le vent.",
+   "bosses": [
+    {
+     "id": "kurinnaxx",
+     "name": "Kurinnaxx",
+     "skill": "Lexique",
+     "story": "Il dort sous une phrase écrite dans le sable. Quand il bouge, il l'efface.",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Pièges de sable",
+      "desc": "Au bout de 8 secondes, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite. À la moitié du combat, tout change. Blessure mortelle : chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
+      "list": [
+       {
+        "id": "sands",
+        "name": "Pièges de sable",
+        "after": 8,
+        "step": 2,
+        "desc": "Au bout de 8 secondes, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite.",
+        "km": {
+         "name": "អន្ទាក់ខ្សាច់",
+         "desc": "ក្រោយ ៨ វិនាទី ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។"
+        }
+       },
+       {
+        "id": "stackpoison",
+        "name": "Blessure mortelle",
+        "n": 2,
+        "desc": "Chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
+        "km": {
+         "name": "របួសជ្រៅ",
+         "desc": "ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "អន្ទាក់ខ្សាច់",
+       "desc": "ក្រោយ ៨ វិនាទី ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។ ពេលសល់ពាក់កណ្ដាល៖ របួសជ្រៅ។ ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+      }
+     },
+     "loot": [
+      "n:aq20_kurinnaxx_0",
+      "n:aq20_kurinnaxx_1",
+      "n:aq20_kurinnaxx_2"
+     ],
+     "km": {
+      "story": "វាដេកក្រោមប្រយោគមួយលើខ្សាច់។ ពេលវាកម្រើក វាលុបប្រយោគនោះ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "prefer": [
+      "c",
+      "t"
+     ]
+    },
+    {
+     "id": "rajaxx",
+     "name": "Général Rajaxx",
+     "skill": "Compréhension orale",
+     "story": "« Ton champion est passé sans se battre. Mes soldats se sont écartés. On ne frappe pas quelqu'un qui pleure. »",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Vagues de Qiraji",
+      "desc": "Aux trois quarts puis à la moitié de sa vie, une vague de 2 officiers arrive : chacun te coûte 2 PV par question, et une bonne réponse en abat un. Au dernier tiers, tout change. Coup de tonnerre : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "list": [
+       {
+        "id": "adds",
+        "name": "Vagues de Qiraji",
+        "at": [
+         0.75,
+         0.5
+        ],
+        "n": 2,
+        "dmg": 2,
+        "say": "Une vague de Qiraji !",
+        "desc": "Aux trois quarts puis à la moitié de sa vie, une vague de 2 officiers arrive : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+        "km": {
+         "name": "កងទ័ព Qiraji",
+         "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន ទាហាន ២ នាក់មកដល់៖ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយឆ្លើយត្រូវម្ដង ម្នាក់ដួល។"
+        }
+       },
+       {
+        "id": "crush",
+        "name": "Coup de tonnerre",
+        "n": 10,
+        "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "ផ្គរលាន់",
+         "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        },
+        "from": 0.34
+       }
+      ],
+      "km": {
+       "name": "កងទ័ព Qiraji",
+       "desc": "ពេលសល់ជីវិតបីភាគបួន ពាក់កណ្ដាល រួចមួយភាគបួន ទាហាន ២ នាក់មកដល់៖ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 2 PV ក្នុងមួយសំណួរ ហើយឆ្លើយត្រូវម្ដង ម្នាក់ដួល។ ពេលសល់មួយភាគបី៖ ផ្គរលាន់។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+      }
+     },
+     "loot": [
+      "n:aq20_rajaxx_0",
+      "n:aq20_rajaxx_1",
+      "n:aq20_rajaxx_2"
+     ],
+     "km": {
+      "story": "« ជើងឯករបស់អ្នកឆ្លងកាត់ដោយមិនប្រយុទ្ធ។ ទាហានខ្ញុំបើកផ្លូវ។ គេមិនវាយមនុស្សដែលកំពុងយំទេ »។",
+      "skill": "ការស្ដាប់"
+     },
+     "prefer": [
+      "l",
+      "dlg",
+      "d"
+     ]
+    },
+    {
+     "id": "ossirian",
+     "name": "Ossirian l'Intouché",
+     "skill": "Bilan de l'unité",
+     "story": "Derrière lui, la trace continue vers la grande porte. Il ne reste qu'un mot, le même, répété : « ផ្ទះ ».",
+     "pool": [
+      "n1",
+      "+a2"
+     ],
+     "n": 14,
+     "mechanic": {
+      "id": "phases",
+      "name": "Force d'Ossirian",
+      "desc": "Il est intouchable, sauf quand un cristal brille : toutes les 3 questions, réponds juste au cristal pour frapper fort et le rendre vulnérable pendant 3 questions. À la moitié du combat, tout change. Cyclone de sable : une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+      "list": [
+       {
+        "id": "crystal",
+        "name": "Force d'Ossirian",
+        "every": 3,
+        "desc": "Il est intouchable, sauf quand un cristal brille : toutes les 3 questions, réponds juste au cristal pour frapper fort et le rendre vulnérable pendant 3 questions.",
+        "km": {
+         "name": "កម្លាំង Ossirian",
+         "desc": "វាយគាត់មិនបានទេ លុះត្រាតែគ្រីស្តាល់ភ្លឺ៖ រៀងរាល់ ៣ សំណួរ ឆ្លើយត្រូវលើគ្រីស្តាល់ ដើម្បីវាយខ្លាំង ហើយធ្វើឲ្យគាត់ខ្សោយក្នុង ៣ សំណួរ។"
+        }
+       },
+       {
+        "id": "whirl",
+        "name": "Cyclone de sable",
+        "every": 2,
+        "step": 2,
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+        "km": {
+         "name": "ខ្យល់គួចខ្សាច់",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី ទៅទិសដដែល។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "កម្លាំង Ossirian",
+       "desc": "វាយគាត់មិនបានទេ លុះត្រាតែគ្រីស្តាល់ភ្លឺ៖ រៀងរាល់ ៣ សំណួរ ឆ្លើយត្រូវលើគ្រីស្តាល់ ដើម្បីវាយខ្លាំង ហើយធ្វើឲ្យគាត់ខ្សោយក្នុង ៣ សំណួរ។ ពេលសល់ពាក់កណ្ដាល៖ ខ្យល់គួចខ្សាច់។ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី ទៅទិសដដែល។"
+      }
+     },
+     "loot": [
+      "n:aq20_ossirian_0",
+      "n:aq20_ossirian_1",
+      "n:aq20_ossirian_2"
+     ],
+     "km": {
+      "story": "នៅខាងក្រោយវា ស្នាមជើងបន្តទៅទ្វារធំ។ នៅសល់តែពាក្យមួយដដែលៗ៖ « ផ្ទះ »។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ],
+   "km": {
+    "name": "Ruines d'Ahn'Qiraj · ស្នាមជើងលើខ្សាច់",
+    "story": "ស្នាមជើងចូលក្នុងប្រាសាទបាក់បែក មានតែមួយខ្សែ ហើយឈប់ញឹកញាប់។ កន្លែងឈប់នីមួយៗ មានពាក្យមួយសរសេរដោយម្រាមដៃ ពាក់កណ្ដាលខ្យល់យកទៅវិញ។"
+   }
+  },
+  "mc": {
+   "name": "Cœur du Magma (héroïque)",
+   "where": "Sous le Mont Rochenoire",
+   "faction": null,
+   "raid": true,
+   "story": "Avant de partir sous le sable, {r:ton frère¦ta sœur} a caché quatre souvenirs là où l'Œil n'ose pas regarder. Le premier est au fond du feu : son propre nom.",
+   "bosses": [
+    {
+     "id": "lucifron",
+     "name": "Lucifron",
+     "skill": "Lexique",
+     "story": "Le premier gardien maudit ceux qui posent des questions. Pose-les quand même.",
+     "pool": [
+      "mots"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Malédiction de Lucifron",
+      "desc": "Une erreur coûte 1,5 fois plus cher. À la moitié du combat, tout change. Impatience : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "weakness",
+        "name": "Malédiction de Lucifron",
+        "mult": 1.5,
+        "desc": "Une erreur coûte 1,5 fois plus cher.",
+        "km": {
+         "name": "បណ្ដាសា Lucifron",
+         "desc": "ខុសម្ដង ខាត 1,5 ដង។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Impatience",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "អន្ទះសារ",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បណ្ដាសា Lucifron",
+       "desc": "ខុសម្ដង ខាត 1,5 ដង។ ពេលសល់ពាក់កណ្ដាល៖ អន្ទះសារ។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:mc_lucifron_0",
+      "n:mc_lucifron_1"
+     ],
+     "km": {
+      "story": "អ្នកយាមទីមួយដាក់បណ្ដាសាអ្នកដែលសួរសំណួរ។ សួរទៅ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "set": "poignets"
+    },
+    {
+     "id": "magmadar",
+     "name": "Magmadar",
+     "skill": "Compréhension orale",
+     "story": "Le chien de lave reconnait l'odeur de ta famille. Il hurle deux fois plus fort.",
+     "pool": [
+      "oral"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Hurlement de panique",
+      "desc": "Au bout de 7 secondes, la peur mélange les réponses. À la moitié du combat, tout change. Haleine de lave : la jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+      "list": [
+       {
+        "id": "shuffle",
+        "name": "Hurlement de panique",
+        "after": 7,
+        "desc": "Au bout de 7 secondes, la peur mélange les réponses.",
+        "km": {
+         "name": "សម្រែកធ្វើឲ្យភ័យ",
+         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        }
+       },
+       {
+        "id": "heat",
+        "name": "Haleine de lave",
+        "max": 30,
+        "cool": 12,
+        "dmg": 20,
+        "desc": "La jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+        "km": {
+         "name": "ដង្ហើមភ្លើង",
+         "desc": "កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សម្រែកធ្វើឲ្យភ័យ",
+       "desc": "ក្រោយ ៧ វិនាទី ចម្លើយប្ដូរកន្លែង។ ពេលសល់ពាក់កណ្ដាល៖ ដង្ហើមភ្លើង។ កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+      }
+     },
+     "loot": [
+      "n:mc_magmadar_0",
+      "n:mc_magmadar_1"
+     ],
+     "km": {
+      "story": "ឆ្កែភ្លើងស្គាល់ក្លិនគ្រួសារអ្នក។ វាលូខ្លាំងទ្វេដង។",
+      "skill": "ការស្ដាប់"
+     },
+     "set": "jambes"
+    },
+    {
+     "id": "gehennas",
+     "name": "Gehennas",
+     "skill": "Grammaire",
+     "story": "« Le champion m'a épargné. Il a dit : garde ça au chaud. »",
+     "pool": [
+      "gram"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Malédiction de Gehennas",
+      "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV. À la moitié du combat, tout change. Ombre brulante : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "list": [
+       {
+        "id": "plague",
+        "name": "Malédiction de Gehennas",
+        "heal": 0.5,
+        "dmg": 26,
+        "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV.",
+        "km": {
+         "name": "បណ្ដាសា Gehennas",
+         "desc": "ការព្យាបាលបានតែពាក់កណ្ដាល ហើយខុសម្ដង ខាត 26 PV។"
+        }
+       },
+       {
+        "id": "fade",
+        "name": "Ombre brulante",
+        "sec": 6,
+        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "km": {
+         "name": "ស្រមោលក្ដៅ",
+         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បណ្ដាសា Gehennas",
+       "desc": "ការព្យាបាលបានតែពាក់កណ្ដាល ហើយខុសម្ដង ខាត 26 PV។ ពេលសល់ពាក់កណ្ដាល៖ ស្រមោលក្ដៅ។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+      }
+     },
+     "loot": [
+      "n:mc_gehennas_0",
+      "n:mc_gehennas_1"
+     ],
+     "km": {
+      "story": "« ជើងឯកទុកជីវិតឲ្យខ្ញុំ។ គាត់ថា៖ រក្សាវាឲ្យក្ដៅ »។",
+      "skill": "វេយ្យាករណ៍"
+     },
+     "set": "mains"
+    },
+    {
+     "id": "garr",
+     "name": "Garr",
+     "skill": "Lexique",
+     "story": "Huit pierres tournent autour de lui. Sur chacune, une lettre de son nom.",
+     "pool": [
+      "mots"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Jure-feu",
+      "desc": "À 85, 60 et 35 % de sa vie, 2 jure-feu arrivent : chacun te coûte 2 PV par question, et une bonne réponse en abat un. Au dernier tiers, tout change. Pluie de roches : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "list": [
+       {
+        "id": "adds",
+        "name": "Jure-feu",
+        "at": [
+         0.85,
+         0.6,
+         0.35
+        ],
+        "n": 2,
+        "dmg": 2,
+        "say": "Deux jure-feu accourent !",
+        "desc": "À 85, 60 et 35 % de sa vie, 2 jure-feu arrivent : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+        "km": {
+         "name": "អង្គរក្សភ្លើង",
+         "desc": "ពេលសល់ជីវិត ៨៥ ៦០ រួច ៣៥ ភាគរយ អង្គរក្ស ២ មកដល់៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។"
+        }
+       },
+       {
+        "id": "crush",
+        "name": "Pluie de roches",
+        "n": 10,
+        "desc": "Chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+        "km": {
+         "name": "ភ្លៀងថ្ម",
+         "desc": "ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+        },
+        "from": 0.34
+       }
+      ],
+      "km": {
+       "name": "អង្គរក្សភ្លើង",
+       "desc": "ពេលសល់ជីវិត ៨៥ ៦០ រួច ៣៥ ភាគរយ អង្គរក្ស ២ មកដល់៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។ ពេលសល់មួយភាគបី៖ ភ្លៀងថ្ម។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+      }
+     },
+     "loot": [
+      "n:mc_garr_0",
+      "n:mc_garr_1"
+     ],
+     "km": {
+      "story": "ថ្មប្រាំបីវិលជុំវិញវា។ លើថ្មនីមួយៗ មានអក្សរមួយនៃឈ្មោះគាត់។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "set": "tête",
+     "frag": "lienG"
+    },
+    {
+     "id": "shazzrah",
+     "name": "Shazzrah",
+     "skill": "Expression",
+     "story": "Il se téléporte avec une syllabe dans la bouche. Attrape-la.",
+     "pool": [
+      "dire"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Téléportation",
+      "desc": "Une question sur deux, les réponses changent de place toutes les 2 secondes. À la moitié du combat, tout change. Double : une fausse réponse, volée à une autre question, se glisse dans chaque question à choix.",
+      "list": [
+       {
+        "id": "whirl",
+        "name": "Téléportation",
+        "every": 2,
+        "step": 2,
+        "desc": "Une question sur deux, les réponses changent de place toutes les 2 secondes.",
+        "km": {
+         "name": "ប្ដូរកន្លែងភ្លាមៗ",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយប្ដូរកន្លែងរៀងរាល់ ២ វិនាទី។"
+        }
+       },
+       {
+        "id": "decoy",
+        "name": "Double",
+        "n": 1,
+        "desc": "Une fausse réponse, volée à une autre question, se glisse dans chaque question à choix.",
+        "km": {
+         "name": "រូបក្លែង",
+         "desc": "រាល់សំណួរ មានចម្លើយក្លែងក្លាយមួយទៀត យកមកពីសំណួរផ្សេង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ប្ដូរកន្លែងភ្លាមៗ",
+       "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយប្ដូរកន្លែងរៀងរាល់ ២ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ រូបក្លែង។ រាល់សំណួរ មានចម្លើយក្លែងក្លាយមួយទៀត យកមកពីសំណួរផ្សេង។"
+      }
+     },
+     "loot": [
+      "n:mc_shazzrah_0",
+      "n:mc_shazzrah_1"
+     ],
+     "km": {
+      "story": "វាបាត់ខ្លួនទាំងមានព្យាង្គមួយក្នុងមាត់។ ចាប់វាឲ្យបាន។",
+      "skill": "ការនិយាយ"
+     },
+     "set": "pieds"
+    },
+    {
+     "id": "geddon",
+     "name": "Baron Geddon",
+     "skill": "Compréhension orale",
+     "story": "« Le nom est une bombe, dit-il. Celui qui le crie réveille l'Œil. »",
+     "pool": [
+      "oral"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Bombe vivante",
+      "desc": "Toutes les 3 questions, tu deviens la bombe : réponds dans les 11 secondes, sinon −15 PV. À la moitié du combat, tout change. Inferno : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "list": [
+       {
+        "id": "livebomb",
+        "name": "Bombe vivante",
+        "every": 3,
+        "sec": 11,
+        "dmg": 15,
+        "desc": "Toutes les 3 questions, tu deviens la bombe : réponds dans les 11 secondes, sinon −15 PV.",
+        "km": {
+         "name": "គ្រាប់បែករស់",
+         "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+        }
+       },
+       {
+        "id": "flames",
+        "name": "Inferno",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+        "km": {
+         "name": "ភ្លើងគ្រប់ទិស",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "គ្រាប់បែករស់",
+       "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងគ្រប់ទិស។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+      }
+     },
+     "loot": [
+      "n:mc_geddon_0",
+      "n:mc_geddon_1"
+     ],
+     "km": {
+      "story": "វាថា៖ « ឈ្មោះនោះជាគ្រាប់បែក។ អ្នកណាស្រែកវា ដាស់ភ្នែក »។",
+      "skill": "ការស្ដាប់"
+     },
+     "set": "épaules",
+     "frag": "lienD"
+    },
+    {
+     "id": "sulfuron",
+     "name": "Messager de Sulfuron",
+     "skill": "Grammaire",
+     "story": "Ses prêtres prient pour que personne ne se souvienne. Interromps la prière.",
+     "pool": [
+      "gram"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Prêtres attise-flammes",
+      "desc": "Toutes les 3 questions, s'il y a eu une erreur, ses prêtres lui rendent un cran. À la moitié du combat, tout change. Litanie : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "list": [
+       {
+        "id": "totem",
+        "name": "Prêtres attise-flammes",
+        "every": 3,
+        "say": "🔥 Les prêtres soignent le messager (+1 cran)",
+        "desc": "Toutes les 3 questions, s'il y a eu une erreur, ses prêtres lui rendent un cran.",
+        "km": {
+         "name": "បូជាចារ្យភ្លើង",
+         "desc": "រៀងរាល់ ៣ សំណួរ បើអ្នកធ្លាប់ខុស បូជាចារ្យព្យាបាលវា (+1)។"
+        }
+       },
+       {
+        "id": "chain",
+        "name": "Litanie",
+        "steps": [
+         20,
+         35,
+         50
+        ],
+        "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+        "km": {
+         "name": "បន់ជាប់គ្នា",
+         "desc": "ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បូជាចារ្យភ្លើង",
+       "desc": "រៀងរាល់ ៣ សំណួរ បើអ្នកធ្លាប់ខុស បូជាចារ្យព្យាបាលវា (+1)។ ពេលសល់ពាក់កណ្ដាល៖ បន់ជាប់គ្នា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+      }
+     },
+     "loot": [
+      "n:mc_sulfuron_0",
+      "n:mc_sulfuron_1"
+     ],
+     "km": {
+      "story": "បូជាចារ្យរបស់វាបន់ឲ្យគ្មាននរណាចងចាំ។ បញ្ឈប់ការបន់នោះ។",
+      "skill": "វេយ្យាករណ៍"
+     },
+     "set": "taille"
+    },
+    {
+     "id": "golemagg",
+     "name": "Golemagg l'Incinérateur",
+     "skill": "Lexique",
+     "story": "Il fond les médailles des héros. Celle du champion n'a jamais voulu fondre.",
+     "pool": [
+      "mots"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Éclaboussures de magma",
+      "desc": "Chaque bonne réponse t'éclabousse : −2 PV. À la moitié du combat, tout change. Rage du fond : sous la moitié de sa vie, tes erreurs coûtent le double.",
+      "list": [
+       {
+        "id": "thorns",
+        "name": "Éclaboussures de magma",
+        "n": 2,
+        "desc": "Chaque bonne réponse t'éclabousse : −2 PV.",
+        "km": {
+         "name": "ភ្លើងខ្ទាត",
+         "desc": "រាល់ចម្លើយត្រូវ ភ្លើងខ្ទាតលើអ្នក៖ −2 PV។"
+        }
+       },
+       {
+        "id": "enrage",
+        "name": "Rage du fond",
+        "desc": "Sous la moitié de sa vie, tes erreurs coûtent le double.",
+        "km": {
+         "name": "កំហឹង",
+         "desc": "ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ភ្លើងខ្ទាត",
+       "desc": "រាល់ចម្លើយត្រូវ ភ្លើងខ្ទាតលើអ្នក៖ −2 PV។ ពេលសល់ពាក់កណ្ដាល៖ កំហឹង។ ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+      }
+     },
+     "loot": [
+      "n:mc_golemagg_0",
+      "n:mc_golemagg_1"
+     ],
+     "km": {
+      "story": "វារំលាយមេដាយវីរបុរស។ មេដាយរបស់ជើងឯកមិនព្រមរលាយ។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "set": "torse"
+    },
+    {
+     "id": "majordomo",
+     "name": "Majordome Executus",
+     "skill": "Révision générale",
+     "story": "Le majordome tient la liste des visiteurs. Un nom est écrit, puis raturé, puis réécrit.",
+     "pool": [
+      "tout"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Bouclier de renvoi",
+      "desc": "Toutes les 4 questions, son bouclier renvoie ton coup : une bonne réponse ne le blesse pas, une erreur te coûte quand même. À la moitié du combat, tout change. Surcharge : toutes les 3 questions, une décharge te coûte 25 PV… sauf si tes 3 dernières réponses étaient justes.",
+      "list": [
+       {
+        "id": "shell",
+        "name": "Bouclier de renvoi",
+        "every": 4,
+        "desc": "Toutes les 4 questions, son bouclier renvoie ton coup : une bonne réponse ne le blesse pas, une erreur te coûte quand même.",
+        "km": {
+         "name": "ខែលបញ្ជូនត្រឡប់",
+         "desc": "រៀងរាល់ ៤ សំណួរ ខែលរារាំង៖ ចម្លើយត្រូវមិនធ្វើឲ្យវាឈឺទេ តែខុស អ្នកនៅតែខាត។"
+        }
+       },
+       {
+        "id": "surge",
+        "name": "Surcharge",
+        "every": 3,
+        "dmg": 25,
+        "desc": "Toutes les 3 questions, une décharge te coûte 25 PV… sauf si tes 3 dernières réponses étaient justes.",
+        "km": {
+         "name": "ឆក់ខ្លាំង",
+         "desc": "រៀងរាល់ ៣ សំណួរ អ្នកឆក់ ហើយខាត 25 PV… លើកលែងតែចម្លើយ ៣ ចុងក្រោយត្រូវទាំងអស់។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ខែលបញ្ជូនត្រឡប់",
+       "desc": "រៀងរាល់ ៤ សំណួរ ខែលរារាំង៖ ចម្លើយត្រូវមិនធ្វើឲ្យវាឈឺទេ តែខុស អ្នកនៅតែខាត។ ពេលសល់ពាក់កណ្ដាល៖ ឆក់ខ្លាំង។ រៀងរាល់ ៣ សំណួរ អ្នកឆក់ ហើយខាត 25 PV… លើកលែងតែចម្លើយ ៣ ចុងក្រោយត្រូវទាំងអស់។"
+      }
+     },
+     "loot": [
+      "n:mc_majordomo_0",
+      "n:mc_majordomo_1"
+     ],
+     "km": {
+      "story": "មេផ្ទះកាន់បញ្ជីភ្ញៀវ។ ឈ្មោះមួយសរសេរ រួចលុប រួចសរសេរម្ដងទៀត។",
+      "skill": "សរុបទាំងអស់"
+     },
+     "set": "cou"
+    },
+    {
+     "id": "ragnaros",
+     "name": "Ragnaros",
+     "skill": "Révision générale",
+     "story": "« TU VIENS POUR LE NOM. IL M'A FAIT PROMETTRE DE NE LE RENDRE QU'À UNE SEULE PERSONNE. PROUVE-MOI QUE C'EST TOI. »",
+     "pool": [
+      "tout"
+     ],
+     "n": 16,
+     "mechanic": {
+      "id": "phases",
+      "name": "Seigneur du feu",
+      "list": [
+       {
+        "id": "flames",
+        "name": "Lave montante",
+        "step": 2,
+        "dmg": 10,
+        "desc": "Une réponse après l'autre s'embrase, toutes les 2 secondes : la toucher quand elle brûle coûte 10 PV.",
+        "km": {
+         "name": "ភ្លើងឡើង",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី៖ ចុចពេលវាឆេះ ខាត 10 PV។"
+        },
+        "from": 1
+       },
+       {
+        "id": "adds",
+        "name": "Fils des flammes",
+        "at": [
+         0.67,
+         0.5
+        ],
+        "n": 2,
+        "dmg": 3,
+        "say": "Les fils des flammes sortent du lac !",
+        "desc": "2 fils des flammes te coûtent chacun 3 PV par question : une bonne réponse en éteint un.",
+        "km": {
+         "name": "កូនភ្លើង",
+         "desc": "កូនភ្លើង ២ ធ្វើឲ្យខាត 3 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង រលត់មួយ។"
+        },
+        "from": 0.67
+       },
+       {
+        "id": "nova",
+        "name": "Colère de Ragnaros",
+        "seconds": 13,
+        "desc": "13 secondes par question (le double pour écrire).",
+        "km": {
+         "name": "កំហឹង Ragnaros",
+         "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+        },
+        "from": 0.34
+       }
+      ],
+      "desc": "Au début, la lave lèche les réponses : attends que la tienne ne brûle plus pour la toucher (sinon −10 PV). Aux deux tiers, il plonge et envoie ses fils des flammes. Au dernier tiers, sa colère éclate : 13 secondes par question (le double pour écrire).",
+      "km": {
+       "name": "ម្ចាស់ភ្លើង",
+       "desc": "ដំបូង ភ្លើងឆេះលើចម្លើយ៖ ចាំវារលត់សឹមចុច (បើមិនអញ្ចឹង −10 PV)។ ពេលសល់ពីរភាគបី គាត់មុជ ហើយបញ្ជូនកូនភ្លើង។ ចុងក្រោយ គាត់ខឹងខ្លាំង៖ សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+      }
+     },
+     "loot": [
+      "n:mc_ragnaros_0",
+      "n:mc_ragnaros_1",
+      "n:mc_ragnaros_2",
+      "n:mc_ragnaros_3"
+     ],
+     "km": {
+      "story": "« ឯងមករកឈ្មោះ។ វាឲ្យអញសន្យាថា ប្រគល់ឲ្យតែមនុស្សម្នាក់គត់។ បង្ហាញអញថា នោះជាឯង »។",
+      "skill": "សរុបទាំងអស់"
+     },
+     "frag": "essence"
+    }
+   ],
+   "km": {
+    "name": "Cœur du Magma · ឈ្មោះក្នុងភ្លើង",
+    "story": "មុនទៅក្រោមខ្សាច់ បងអ្នកលាក់អនុស្សាវរីយ៍បួន នៅកន្លែងដែលភ្នែកមិនហ៊ានមើល។ ទីមួយនៅបាតភ្លើង៖ ឈ្មោះរបស់គាត់។"
+   }
+  },
+  "ony": {
+   "name": "Repaire d'Onyxia (héroïque)",
+   "where": "Marécage d'Âprefange",
+   "faction": null,
+   "raid": true,
+   "story": "Le deuxième souvenir est au fond d'une caverne, gardé par une mère : ton rire, quand tu avais huit ans. {r:Il¦Elle} n'avait confiance en personne d'autre.",
+   "bosses": [
+    {
+     "id": "onyxia",
+     "name": "Onyxia",
+     "skill": "Compréhension orale",
+     "story": "« Un humain qui vient déposer un rire dans mon nid. J'aurais dû le dévorer. Je l'ai couvé. »",
+     "pool": [
+      "oral+"
+     ],
+     "n": 26,
+     "mechanic": {
+      "id": "phases",
+      "name": "La mère des couvées",
+      "list": [
+       {
+        "id": "chain",
+        "name": "Coups de queue",
+        "steps": [
+         15,
+         25,
+         35
+        ],
+        "desc": "Chaque erreur d'affilée frappe plus fort : 15, 25, puis 35 PV.",
+        "km": {
+         "name": "វាយដោយកន្ទុយ",
+         "desc": "ខុសជាប់គ្នា កាន់តែឈឺ៖ 15, 25 រួច 35 PV។"
+        },
+        "from": 1
+       },
+       {
+        "id": "livebomb",
+        "name": "Souffle profond",
+        "every": 3,
+        "sec": 11,
+        "dmg": 15,
+        "desc": "Toutes les 3 questions : réponds dans les 11 secondes, sinon −15 PV.",
+        "km": {
+         "name": "ព្រួសភ្លើង",
+         "desc": "រៀងរាល់ ៣ សំណួរ៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+        },
+        "from": 0.67
+       },
+       {
+        "id": "shuffle",
+        "name": "Rugissement d'effroi",
+        "after": 7,
+        "desc": "Au bout de 7 secondes, les réponses changent de place.",
+        "km": {
+         "name": "សម្រែកធ្វើឲ្យភ័យ",
+         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        },
+        "from": 0.34
+       }
+      ],
+      "desc": "Au sol, sa queue balaie : chaque erreur alourdit la suivante (15, 25, puis 35 PV). Aux deux tiers, elle s'envole : toutes les 3 questions, un souffle profond, réponds dans les 11 secondes (sinon −15 PV). Au dernier tiers, elle atterrit et sa peur mélange les réponses.",
+      "km": {
+       "name": "ម្ដាយនាគ",
+       "desc": "នៅលើដី កន្ទុយនាងវាយ៖ ខុសម្ដងៗ កាន់តែឈឺ (15, 25 រួច 35 PV)។ ពេលសល់ពីរភាគបី នាងហោះ៖ រៀងរាល់ ៣ សំណួរ នាងព្រួសភ្លើង ឆ្លើយក្នុង ១១ វិនាទី (បើមិនទាន់ −15 PV)។ ចុងក្រោយ នាងចុះមក ហើយអ្នកភ័យ៖ ចម្លើយប្ដូរកន្លែង។"
+      }
+     },
+     "loot": [
+      "n:ony_onyxia_0",
+      "n:ony_onyxia_1",
+      "n:ony_onyxia_2",
+      "n:ony_onyxia_3",
+      "n:ony_onyxia_4"
+     ],
+     "km": {
+      "story": "« មនុស្សម្នាក់យកសំណើចមួយមកដាក់ក្នុងសំបុកខ្ញុំ។ ខ្ញុំគួរតែស៊ីគាត់។ តែខ្ញុំបានក្រាបវា »។",
+      "skill": "ការស្ដាប់"
+     },
+     "set2": "tête",
+     "frag": "ecaille"
+    }
+   ],
+   "km": {
+    "name": "Repaire d'Onyxia · សំណើចក្នុងរូង",
+    "story": "អនុស្សាវរីយ៍ទីពីរនៅបាតរូង មានម្ដាយម្នាក់យាម៖ សំណើចអ្នក កាលអាយុប្រាំបីឆ្នាំ។ គាត់មិនទុកចិត្តនរណាផ្សេងទេ។"
+   }
+  },
+  "zg": {
+   "name": "Zul'Gurub (héroïque)",
+   "where": "Vallée de Strangleronce",
+   "faction": null,
+   "raid": true,
+   "story": "Le troisième souvenir est une chanson. Les trolls la jouent au tambour depuis des années, sans la comprendre : il leur manque, à eux aussi, le dernier mot.",
+   "bosses": [
+    {
+     "id": "jeklik",
+     "name": "Grande prêtresse Jeklik",
+     "skill": "Compréhension orale",
+     "story": "La chauve-souris chante faux exprès. Elle n'aime pas la concurrence.",
+     "pool": [
+      "oral"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Cri sonique",
+      "desc": "Une seule réécoute par question d'écoute, sans version lente. À la moitié du combat, tout change. Morsure : tu perds 3 PV à chaque question.",
+      "list": [
+       {
+        "id": "whisper",
+        "name": "Cri sonique",
+        "replays": 1,
+        "desc": "Une seule réécoute par question d'écoute, sans version lente.",
+        "km": {
+         "name": "សម្រែកប្រជៀវ",
+         "desc": "ស្ដាប់ឡើងវិញបានតែម្ដង ហើយគ្មានអានយឺត។"
+        }
+       },
+       {
+        "id": "poison",
+        "name": "Morsure",
+        "n": 3,
+        "desc": "Tu perds 3 PV à chaque question.",
+        "km": {
+         "name": "ខាំ",
+         "desc": "អ្នកខាត 3 PV រាល់សំណួរ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សម្រែកប្រជៀវ",
+       "desc": "ស្ដាប់ឡើងវិញបានតែម្ដង ហើយគ្មានអានយឺត។ ពេលសល់ពាក់កណ្ដាល៖ ខាំ។ អ្នកខាត 3 PV រាល់សំណួរ។"
+      }
+     },
+     "loot": [
+      "n:zg_jeklik_0",
+      "n:zg_jeklik_1"
+     ],
+     "km": {
+      "story": "ប្រជៀវច្រៀងខុសសំឡេងដោយចេតនា។ វាមិនចូលចិត្តគូប្រជែងទេ។",
+      "skill": "ការស្ដាប់"
+     }
+    },
+    {
+     "id": "venoxis",
+     "name": "Grand prêtre Venoxis",
+     "skill": "Lexique",
+     "story": "Le serpent garde le premier couplet sous sa langue.",
+     "pool": [
+      "mots"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Venin de serpent",
+      "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure. À la moitié du combat, tout change. Nid de vipères : si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+      "list": [
+       {
+        "id": "stackpoison",
+        "name": "Venin de serpent",
+        "n": 1,
+        "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure.",
+        "km": {
+         "name": "ពិសពស់",
+         "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+        }
+       },
+       {
+        "id": "hounds",
+        "name": "Nid de vipères",
+        "after": 6,
+        "step": 2,
+        "dmg": 3,
+        "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+        "km": {
+         "name": "សំបុកពស់",
+         "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ពិសពស់",
+       "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។ ពេលសល់ពាក់កណ្ដាល៖ សំបុកពស់។ បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:zg_venoxis_0",
+      "n:zg_venoxis_1"
+     ],
+     "km": {
+      "story": "ពស់រក្សាវគ្គទីមួយនៅក្រោមអណ្ដាត។",
+      "skill": "វាក្យសព្ទ"
+     }
+    },
+    {
+     "id": "marli",
+     "name": "Grande prêtresse Mar'li",
+     "skill": "Grammaire",
+     "story": "L'araignée a tissé la mélodie. On l'entend quand le vent passe.",
+     "pool": [
+      "gram"
+     ],
+     "n": 10,
+     "mechanic": {
+      "id": "phases",
+      "name": "Toile collante",
+      "desc": "Une toile couvre chaque question : tape-la 3 fois pour te dégager. Chaque erreur l'épaissit (6 au plus). Tant qu'elle tient, elle serre : 1 PV par seconde. À la moitié du combat, tout change. Petites araignées : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+      "list": [
+       {
+        "id": "net",
+        "name": "Toile collante",
+        "taps": 3,
+        "tapsStep": 1,
+        "tapsMax": 6,
+        "perSec": 1,
+        "label": "La toile de Mar'li !",
+        "desc": "Une toile couvre chaque question : tape-la 3 fois pour te dégager. Chaque erreur l'épaissit (6 au plus). Tant qu'elle tient, elle serre : 1 PV par seconde.",
+        "km": {
+         "name": "សំណាញ់ស្អិត",
+         "desc": "សំណាញ់បិទសំណួរ៖ ចុច ៣ ដងដើម្បីចេញ។ ខុសម្ដង វាកាន់តែក្រាស់ (៦ យ៉ាងច្រើន)។ វារឹតអ្នក៖ 1 PV រាល់វិនាទី។"
+        }
+       },
+       {
+        "id": "adds",
+        "name": "Petites araignées",
+        "at": [
+         0.45,
+         0.2
+        ],
+        "n": 2,
+        "dmg": 3,
+        "say": "Les petites sortent des œufs !",
+        "desc": "Deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+        "km": {
+         "name": "កូនពីងពាង",
+         "desc": "ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "សំណាញ់ស្អិត",
+       "desc": "សំណាញ់បិទសំណួរ៖ ចុច ៣ ដងដើម្បីចេញ។ ខុសម្ដង វាកាន់តែក្រាស់ (៦ យ៉ាងច្រើន)។ វារឹតអ្នក៖ 1 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ កូនពីងពាង។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+      }
+     },
+     "loot": [
+      "n:zg_marli_0",
+      "n:zg_marli_1"
+     ],
+     "km": {
+      "story": "ពីងពាងបានត្បាញបទភ្លេង។ គេឮវាពេលខ្យល់បក់។",
+      "skill": "វេយ្យាករណ៍"
+     }
+    },
+    {
+     "id": "mandokir",
+     "name": "Seigneur sanglant Mandokir",
+     "skill": "Expression",
+     "story": "« Je l'ai vu pleurer en écoutant nos tambours. Je l'ai provoqué. Il m'a dit merci. »",
+     "pool": [
+      "dire"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Regard menaçant",
+      "desc": "Toutes les 3 questions, il te surveille : attends 5 secondes avant de répondre, sinon −14 PV. À la moitié du combat, tout change. Charge du raptor : plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+      "list": [
+       {
+        "id": "gaze",
+        "name": "Regard menaçant",
+        "every": 3,
+        "sec": 5,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il te surveille : attends 5 secondes avant de répondre, sinon −14 PV.",
+        "km": {
+         "name": "ភ្នែកគំរាម",
+         "desc": "រៀងរាល់ ៣ សំណួរ គាត់មើលអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+        }
+       },
+       {
+        "id": "cleaver",
+        "name": "Charge du raptor",
+        "base": 14,
+        "step": 5,
+        "desc": "Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+        "km": {
+         "name": "ការវាយសម្រុក",
+         "desc": "ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ភ្នែកគំរាម",
+       "desc": "រៀងរាល់ ៣ សំណួរ គាត់មើលអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ ការវាយសម្រុក។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+      }
+     },
+     "loot": [
+      "n:zg_mandokir_0",
+      "n:zg_mandokir_1",
+      "n:zg_mandokir_2"
+     ],
+     "km": {
+      "story": "« ខ្ញុំឃើញគាត់យំ ពេលស្ដាប់ស្គរយើង។ ខ្ញុំរករឿងគាត់។ គាត់ថា អរគុណ »។",
+      "skill": "ការនិយាយ"
+     }
+    },
+    {
+     "id": "thekal",
+     "name": "Grand prêtre Thekal",
+     "skill": "Lexique",
+     "story": "Le tigre connait le refrain. Il le rugit, c'est moins doux.",
+     "pool": [
+      "mots"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Acolytes du tigre",
+      "desc": "À 80, 55 et 30 % de sa vie, ses 2 acolytes se relèvent : chacun te coûte 2 PV par question, et une bonne réponse en abat un. Au dernier tiers, tout change. Rage du tigre : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "adds",
+        "name": "Acolytes du tigre",
+        "at": [
+         0.8,
+         0.55
+        ],
+        "n": 2,
+        "dmg": 2,
+        "say": "Les acolytes du tigre se relèvent !",
+        "desc": "À 80, 55 et 30 % de sa vie, ses 2 acolytes se relèvent : chacun te coûte 2 PV par question, et une bonne réponse en abat un.",
+        "km": {
+         "name": "មិត្តរបស់ខ្លា",
+         "desc": "ពេលសល់ជីវិត ៨០ ៥៥ រួច ៣០ ភាគរយ មិត្ត ២ ក្រោកវិញ៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Rage du tigre",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "កំហឹងខ្លា",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.34
+       }
+      ],
+      "km": {
+       "name": "មិត្តរបស់ខ្លា",
+       "desc": "ពេលសល់ជីវិត ៨០ ៥៥ រួច ៣០ ភាគរយ មិត្ត ២ ក្រោកវិញ៖ ម្នាក់ៗធ្វើឲ្យខាត 2 PV ក្នុងមួយសំណួរ ឆ្លើយត្រូវម្ដង ដួលម្នាក់។ ពេលសល់មួយភាគបី៖ កំហឹងខ្លា។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:zg_thekal_0",
+      "n:zg_thekal_1"
+     ],
+     "km": {
+      "story": "ខ្លាចេះបទបន្ទរ។ វាគ្រហឹម មិនសូវពីរោះទេ។",
+      "skill": "វាក្យសព្ទ"
+     }
+    },
+    {
+     "id": "arlokk",
+     "name": "Grande prêtresse Arlokk",
+     "skill": "Révision générale",
+     "story": "La panthère disparait au moment précis où la chanson devient triste.",
+     "pool": [
+      "tout"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Disparition",
+      "desc": "L'énoncé s'efface au bout de 7 secondes : lis vite, puis réponds de mémoire. À la moitié du combat, tout change. Griffes : chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "list": [
+       {
+        "id": "fade",
+        "name": "Disparition",
+        "sec": 7,
+        "desc": "L'énoncé s'efface au bout de 7 secondes : lis vite, puis réponds de mémoire.",
+        "km": {
+         "name": "បាត់ខ្លួន",
+         "desc": "សំណួរបាត់ក្រោយ ៧ វិនាទី៖ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+        }
+       },
+       {
+        "id": "bleed",
+        "name": "Griffes",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "ក្រញ៉ាំ",
+         "desc": "ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "បាត់ខ្លួន",
+       "desc": "សំណួរបាត់ក្រោយ ៧ វិនាទី៖ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ក្រញ៉ាំ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+      }
+     },
+     "loot": [
+      "n:zg_arlokk_0",
+      "n:zg_arlokk_1"
+     ],
+     "km": {
+      "story": "ខ្លាខ្មៅបាត់ខ្លួន ត្រង់កន្លែងដែលចម្រៀងសោក។",
+      "skill": "សរុបទាំងអស់"
+     }
+    },
+    {
+     "id": "jindo",
+     "name": "Jin'do le Maléficieur",
+     "skill": "Grammaire",
+     "story": "Le sorcier a essayé tous les mots pour finir la berceuse. Aucun n'endormait les enfants.",
+     "pool": [
+      "gram"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Maléfices de Jin'do",
+      "list": [
+       {
+        "id": "frog",
+        "name": "Maléfice de grenouille",
+        "sec": 5,
+        "desc": "Une réponse est changée en grenouille pendant 5 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
+        "km": {
+         "name": "កង្កែប",
+         "desc": "ចម្លើយមួយក្លាយជាកង្កែប ៥ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
+        },
+        "from": 1,
+        "perSec": 2
+       },
+       {
+        "id": "totem",
+        "name": "Totem de soins",
+        "every": 3,
+        "say": "🐸 Le totem soigne Jin'do (+1 cran)",
+        "desc": "Toutes les 3 questions, s'il y a eu une erreur, il regagne un cran.",
+        "km": {
+         "name": "Totem ព្យាបាល",
+         "desc": "រៀងរាល់ ៣ សំណួរ បើធ្លាប់ខុស គាត់បានមួយវិញ។"
+        },
+        "from": 0.5
+       },
+       {
+        "id": "shuffle",
+        "name": "Poupées qui dansent",
+        "after": 6,
+        "desc": "Au bout de 6 secondes, les réponses changent de place.",
+        "km": {
+         "name": "តុក្កតារាំ",
+         "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        },
+        "from": 0.25
+       }
+      ],
+      "desc": "D'abord des grenouilles : une réponse est cachée pendant 5 secondes. Sous la moitié de sa vie, des totems : toutes les 3 questions, s'il y a eu une erreur, il regagne un cran. Au dernier quart : Poupées qui dansent. Au bout de 6 secondes, les réponses changent de place.",
+      "km": {
+       "name": "មន្ត Jin'do",
+       "desc": "ដំបូង កង្កែប៖ ចម្លើយមួយលាក់ ៥ វិនាទី។ ក្រោយពាក់កណ្ដាល totem៖ រៀងរាល់ ៣ សំណួរ បើធ្លាប់ខុស គាត់បានមួយវិញ។ ពេលសល់មួយភាគបួន៖ តុក្កតារាំ។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+      }
+     },
+     "loot": [
+      "n:zg_jindo_0",
+      "n:zg_jindo_1",
+      "n:zg_jindo_2"
+     ],
+     "km": {
+      "story": "គ្រូធ្មប់សាកពាក្យទាំងអស់ ដើម្បីបញ្ចប់ចម្រៀង។ គ្មានពាក្យណាធ្វើឲ្យក្មេងលក់ទេ។",
+      "skill": "វេយ្យាករណ៍"
+     }
+    },
+    {
+     "id": "hakkar",
+     "name": "Hakkar l'Écorcheur d'âmes",
+     "skill": "Révision générale",
+     "story": "Le dieu du sang réclame le dernier mot. Tu le connais, maintenant. Ne le lui donne pas.",
+     "pool": [
+      "tout"
+     ],
+     "n": 16,
+     "mechanic": {
+      "id": "phases",
+      "name": "Dieu du sang",
+      "list": [
+       {
+        "id": "surge",
+        "name": "Siphon de sang",
+        "every": 4,
+        "dmg": 14,
+        "say": "Siphon de sang !",
+        "desc": "Toutes les 4 questions, −14 PV s'il y a eu une erreur.",
+        "km": {
+         "name": "បឺតឈាម",
+         "desc": "រៀងរាល់ ៤ សំណួរ −14 PV បើធ្លាប់ខុស។"
+        },
+        "from": 1
+       },
+       {
+        "id": "bleed",
+        "name": "Sang corrompu",
+        "dps": 1,
+        "desc": "Chaque erreur ouvre une plaie : 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "ឈាមពុល",
+         "desc": "ខុសម្ដង របួសបើក៖ ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។"
+        },
+        "from": 0.5
+       },
+       {
+        "id": "devour",
+        "name": "Festin de sang",
+        "say": "🩸 Hakkar boit (+1 cran)",
+        "desc": "Chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+        "km": {
+         "name": "ពិធីជប់លៀងឈាម",
+         "desc": "ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+        },
+        "from": 0.25
+       }
+      ],
+      "desc": "Au début, toutes les 4 questions, il siphonne ton sang : −14 PV s'il y a eu une erreur. Sous la moitié de sa vie, le sang corrompu : chaque erreur ouvre une plaie, 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse. Au dernier quart : Festin de sang. Chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+      "km": {
+       "name": "ព្រះឈាម",
+       "desc": "ដំបូង រៀងរាល់ ៤ សំណួរ គាត់បឺតឈាម៖ −14 PV បើអ្នកធ្លាប់ខុស។ ក្រោយពាក់កណ្ដាល ឈាមពុល៖ ខុសម្ដង របួសបើក ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។ ពេលសល់មួយភាគបួន៖ ពិធីជប់លៀងឈាម។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+      }
+     },
+     "loot": [
+      "n:zg_hakkar_0",
+      "n:zg_hakkar_1",
+      "n:zg_hakkar_2",
+      "n:zg_hakkar_3"
+     ],
+     "km": {
+      "story": "ព្រះឈាមទារពាក្យចុងក្រោយ។ ឥឡូវអ្នកស្គាល់វាហើយ។ កុំឲ្យវា។",
+      "skill": "សរុបទាំងអស់"
+     },
+     "frag": "sang"
+    }
+   ],
+   "km": {
+    "name": "Zul'Gurub · ចម្រៀងក្នុងព្រៃ",
+    "story": "អនុស្សាវរីយ៍ទីបីជាចម្រៀងមួយ។ ពួក troll វាយស្គរតាមបទនោះច្រើនឆ្នាំមកហើយ ដោយមិនយល់៖ ពួកគេក៏ខ្វះពាក្យចុងក្រោយដែរ។"
+   }
+  },
+  "bwl": {
+   "name": "Repaire de l'Aile noire (héroïque)",
+   "where": "Sommet du Mont Rochenoire",
+   "faction": null,
+   "raid": true,
+   "story": "Le dernier souvenir est le plus fragile : ton visage. Nefarian l'a enfermé dans un œuf, au sommet de la montagne, et il en est très fier.",
+   "bosses": [
+    {
+     "id": "razorgore",
+     "name": "Tranchetripe l'Indompté",
+     "skill": "Grammaire",
+     "story": "Cent œufs, et un seul te ressemble. Il a ordre de n'en casser aucun.",
+     "pool": [
+      "gram"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Couvées mélangées",
+      "desc": "Une fausse réponse de plus, volée à une autre question. À la moitié du combat, tout change. Œufs roulants : au bout de 6 secondes, les réponses changent de place.",
+      "list": [
+       {
+        "id": "decoy",
+        "name": "Couvées mélangées",
+        "n": 1,
+        "desc": "Une fausse réponse de plus, volée à une autre question.",
+        "km": {
+         "name": "ពងច្រឡំគ្នា",
+         "desc": "ចម្លើយខុសមួយថែម មកពីសំណួរផ្សេង។"
+        }
+       },
+       {
+        "id": "shuffle",
+        "name": "Œufs roulants",
+        "after": 6,
+        "desc": "Au bout de 6 secondes, les réponses changent de place.",
+        "km": {
+         "name": "ពងរមៀល",
+         "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ពងច្រឡំគ្នា",
+       "desc": "ចម្លើយខុសមួយថែម មកពីសំណួរផ្សេង។ ពេលសល់ពាក់កណ្ដាល៖ ពងរមៀល។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+      }
+     },
+     "loot": [
+      "n:bwl_razorgore_0",
+      "n:bwl_razorgore_1"
+     ],
+     "km": {
+      "story": "ពងមួយរយ មានតែមួយដូចអ្នក។ គេបញ្ជាវាកុំឲ្យបំបែកសូម្បីតែមួយ។",
+      "skill": "វេយ្យាករណ៍"
+     },
+     "set": "poignets"
+    },
+    {
+     "id": "vael",
+     "name": "Vaelastrasz le Corrompu",
+     "skill": "Lexique",
+     "story": "« Dépêche-toi, je t'en prie. Je me souviens encore de son visage, et du tien. Demain, je ne saurai plus. »",
+     "pool": [
+      "mots"
+     ],
+     "n": 14,
+     "mechanic": {
+      "id": "phases",
+      "name": "Montée d'adrénaline",
+      "desc": "Tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde. À la moitié du combat, tout change. Dernière flamme : toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+      "list": [
+       {
+        "id": "adrenaline",
+        "name": "Montée d'adrénaline",
+        "perSec": 2,
+        "desc": "Tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde.",
+        "km": {
+         "name": "កម្លាំងផ្ទុះ",
+         "desc": "ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។"
+        }
+       },
+       {
+        "id": "livebomb",
+        "name": "Dernière flamme",
+        "every": 3,
+        "sec": 12,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "km": {
+         "name": "ភ្លើងចុងក្រោយ",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "កម្លាំងផ្ទុះ",
+       "desc": "ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចុងក្រោយ។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+      }
+     },
+     "loot": [
+      "n:bwl_vael_0",
+      "n:bwl_vael_1"
+     ],
+     "km": {
+      "story": "« ប្រញាប់ឡើង សូមអង្វរ។ ខ្ញុំនៅចាំមុខគាត់ និងមុខអ្នក។ ស្អែក ខ្ញុំលែងចាំហើយ »។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "set": "taille"
+    },
+    {
+     "id": "lashlayer",
+     "name": "Seigneur des couvées Lashlayer",
+     "skill": "Compréhension orale",
+     "story": "Il élève des dragons qui ne connaissent qu'un mot : obéir.",
+     "pool": [
+      "oral"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Frappe mortelle",
+      "desc": "Une erreur coûte 12 PV, plus 4 PV par bonne réponse donnée depuis la dernière. À la moitié du combat, tout change. Fouet : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "list": [
+       {
+        "id": "cleaver",
+        "name": "Frappe mortelle",
+        "base": 12,
+        "step": 4,
+        "desc": "Une erreur coûte 12 PV, plus 4 PV par bonne réponse donnée depuis la dernière.",
+        "km": {
+         "name": "ការវាយស្លាប់",
+         "desc": "ខុសម្ដង ខាត 12 PV ថែម 4 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+        }
+       },
+       {
+        "id": "frenzy",
+        "name": "Fouet",
+        "step": 10,
+        "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+        "km": {
+         "name": "រំពាត់",
+         "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ការវាយស្លាប់",
+       "desc": "ខុសម្ដង ខាត 12 PV ថែម 4 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។ ពេលសល់ពាក់កណ្ដាល៖ រំពាត់។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+      }
+     },
+     "loot": [
+      "n:bwl_lashlayer_0",
+      "n:bwl_lashlayer_1"
+     ],
+     "km": {
+      "story": "វាចិញ្ចឹមនាគដែលចេះតែពាក្យមួយ៖ ធ្វើតាម។",
+      "skill": "ការស្ដាប់"
+     },
+     "set": "pieds"
+    },
+    {
+     "id": "firemaw",
+     "name": "Gueule-de-feu",
+     "skill": "Grammaire",
+     "story": "Trois frères dragons gardent l'escalier. L'ainé dit : « Nous, on ne s'est jamais séparés. »",
+     "pool": [
+      "gram"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Tampon de flammes",
+      "desc": "Chaque erreur ajoute une brûlure qui se cumule : −1 PV par question et par brûlure. À la moitié du combat, tout change. Ailes de feu : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "list": [
+       {
+        "id": "stackpoison",
+        "name": "Tampon de flammes",
+        "n": 1,
+        "desc": "Chaque erreur ajoute une brûlure qui se cumule : −1 PV par question et par brûlure.",
+        "km": {
+         "name": "រលាកភ្លើង",
+         "desc": "ខុសម្ដង រលាកថែម៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់រលាកនីមួយៗ។"
+        }
+       },
+       {
+        "id": "flames",
+        "name": "Ailes de feu",
+        "step": 2,
+        "dmg": 12,
+        "desc": "Les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+        "km": {
+         "name": "ស្លាបភ្លើង",
+         "desc": "ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "រលាកភ្លើង",
+       "desc": "ខុសម្ដង រលាកថែម៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់រលាកនីមួយៗ។ ពេលសល់ពាក់កណ្ដាល៖ ស្លាបភ្លើង។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+      }
+     },
+     "loot": [
+      "n:bwl_firemaw_0",
+      "n:bwl_firemaw_1"
+     ],
+     "km": {
+      "story": "នាគបងប្អូនបីយាមជណ្ដើរ។ បងធំថា៖ « យើងមិនដែលបែកគ្នាទេ »។",
+      "skill": "វេយ្យាករណ៍"
+     },
+     "set": "mains"
+    },
+    {
+     "id": "ebonroc",
+     "name": "Rochébène",
+     "skill": "Expression",
+     "story": "Le cadet ajoute : « Une fois, si. Une heure. C'était long. »",
+     "pool": [
+      "dire"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Ombre de Rochébène",
+      "desc": "Chaque erreur lui rend 2 crans de vie. À la moitié du combat, tout change. Ombre fixe : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+      "list": [
+       {
+        "id": "devour",
+        "name": "Ombre de Rochébène",
+        "n": 2,
+        "say": "🌑 Rochébène se soigne (+2 crans)",
+        "desc": "Chaque erreur lui rend 2 crans de vie.",
+        "km": {
+         "name": "ស្រមោល Rochébène",
+         "desc": "ខុសម្ដង វាបានជីវិតវិញ ២។"
+        }
+       },
+       {
+        "id": "gaze",
+        "name": "Ombre fixe",
+        "every": 3,
+        "sec": 5,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+        "km": {
+         "name": "ស្រមោលនៅនឹង",
+         "desc": "រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ស្រមោល Rochébène",
+       "desc": "ខុសម្ដង វាបានជីវិតវិញ ២។ ពេលសល់ពាក់កណ្ដាល៖ ស្រមោលនៅនឹង។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+      }
+     },
+     "loot": [
+      "n:bwl_ebonroc_0",
+      "n:bwl_ebonroc_1"
+     ],
+     "km": {
+      "story": "ប្អូនបន្ទាប់ថា៖ « ធ្លាប់ម្ដង។ មួយម៉ោង។ យូរណាស់ »។",
+      "skill": "ការនិយាយ"
+     },
+     "set": "épaules"
+    },
+    {
+     "id": "flamegor",
+     "name": "Flamegor",
+     "skill": "Lexique",
+     "story": "Le dernier ne dit rien. Il t'ouvre presque la porte, puis se ravise.",
+     "pool": [
+      "mots"
+     ],
+     "n": 11,
+     "mechanic": {
+      "id": "phases",
+      "name": "Trois souffles",
+      "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro. Frénésie : sous la moitié de sa vie, tes erreurs coûtent le double.",
+      "list": [
+       {
+        "id": "chain",
+        "name": "Trois souffles",
+        "steps": [
+         20,
+         35,
+         50
+        ],
+        "desc": "Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+        "km": {
+         "name": "ដង្ហើមបី",
+         "desc": "ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+        }
+       },
+       {
+        "id": "enrage",
+        "name": "Frénésie",
+        "desc": "Sous la moitié de sa vie, tes erreurs coûtent le double.",
+        "km": {
+         "name": "ឆ្កួត",
+         "desc": "ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+        },
+        "from": 0.5
+       }
+      ],
+      "km": {
+       "name": "ដង្ហើមបី",
+       "desc": "ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។ ឆ្កួត៖ ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+      }
+     },
+     "loot": [
+      "n:bwl_flamegor_0",
+      "n:bwl_flamegor_1"
+     ],
+     "km": {
+      "story": "ប្អូនពៅមិននិយាយអ្វីទេ។ វាស្ទើរតែបើកទ្វារឲ្យអ្នក រួចប្ដូរចិត្ត។",
+      "skill": "វាក្យសព្ទ"
+     },
+     "set": "jambes"
+    },
+    {
+     "id": "chromaggus",
+     "name": "Chromaggus",
+     "skill": "Révision générale",
+     "story": "Cinq couleurs, cinq douleurs. L'œuf est derrière lui.",
+     "pool": [
+      "tout"
+     ],
+     "n": 14,
+     "mechanic": {
+      "id": "phases",
+      "name": "Souffles chromatiques",
+      "every": 4,
+      "list": [
+       {
+        "id": "ice",
+        "name": "Souffle de givre",
+        "taps": 4,
+        "desc": "Une erreur gèle les réponses suivantes : tape 4 fois. Fais vite : tu perds 3 PV par seconde tant que tu es pris.",
+        "km": {
+         "name": "ទឹកកក",
+         "desc": "ខុសម្ដង ចម្លើយបន្ទាប់កក៖ ចុច ៤ ដង។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+        },
+        "perSec": 3
+       },
+       {
+        "id": "bleed",
+        "name": "Souffle d'acide",
+        "dps": 1,
+        "desc": "Une erreur te ronge : 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+        "km": {
+         "name": "អាស៊ីត",
+         "desc": "ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ឆ្លើយត្រូវ។"
+        }
+       },
+       {
+        "id": "nova",
+        "name": "Déchirure temporelle",
+        "seconds": 12,
+        "desc": "12 secondes par question (le double pour écrire).",
+        "km": {
+         "name": "ពេលវេលារហែក",
+         "desc": "សំណួរមួយមានពេល ១២ វិនាទី (សរសេរ៖ ពីរដង)។"
+        }
+       },
+       {
+        "id": "fog",
+        "name": "Souffle de brume",
+        "sec": 3,
+        "within": 6,
+        "perSec": 2,
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "km": {
+         "name": "ដង្ហើមអ័ព្ទ",
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+        }
+       }
+      ],
+      "desc": "Toutes les 4 questions, un autre souffle : givre (une erreur gèle les réponses suivantes), acide (chaque erreur te ronge, 1 PV toutes les 2 secondes), puis temps (12 secondes par question). Souffle de brume : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "km": {
+       "name": "ភ្លើងប្រាំពណ៌",
+       "desc": "រៀងរាល់ ៤ សំណួរ ប្ដូរម្ដង៖ ទឹកកក (ខុសម្ដង ចម្លើយបន្ទាប់កក) អាស៊ីត (ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី) រួចពេលវេលា (១២ វិនាទីក្នុងមួយសំណួរ)។ ដង្ហើមអ័ព្ទ៖ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:bwl_chromaggus_0",
+      "n:bwl_chromaggus_1",
+      "n:bwl_chromaggus_2"
+     ],
+     "km": {
+      "story": "ពណ៌ប្រាំ ការឈឺប្រាំ។ ពងនៅខាងក្រោយវា។",
+      "skill": "សរុបទាំងអស់"
+     },
+     "set": "tête"
+    },
+    {
+     "id": "nefarian",
+     "name": "Nefarian",
+     "skill": "Grammaire",
+     "story": "« Je l'ai ouvert, tu sais. Ton petit visage. Je ne vois vraiment pas ce qu'on peut lui trouver. »",
+     "pool": [
+      "gram+"
+     ],
+     "n": 18,
+     "mechanic": {
+      "id": "phases",
+      "name": "Le seigneur de l'Aile noire",
+      "list": [
+       {
+        "id": "adds",
+        "name": "Drakônides",
+        "at": [
+         0.95,
+         0.8
+        ],
+        "n": 2,
+        "dmg": 2,
+        "say": "Les drakônides entrent !",
+        "desc": "2 drakônides te coûtent chacun 2 PV par question : une bonne réponse en abat un.",
+        "km": {
+         "name": "មនុស្សនាគ",
+         "desc": "មនុស្សនាគ ២ ធ្វើឲ្យខាត 2 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង ដួលមួយ។"
+        },
+        "from": 1
+       },
+       {
+        "id": "edict",
+        "name": "Appel des classes",
+        "every": 2,
+        "desc": "Toutes les 2 questions, un ordre : répondre en moins de 12 secondes (sinon 12 PV), erreurs doublées, ou pouvoir interdit.",
+        "km": {
+         "name": "បញ្ជាថ្នាក់",
+         "desc": "រៀងរាល់ ២ សំណួរ បញ្ជាមួយ៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ 12 PV) ខុសខាតពីរដង ឬហាមប្រើអំណាច។"
+        },
+        "from": 0.67
+       },
+       {
+        "id": "zombies",
+        "name": "Ossements réanimés",
+        "dmg": 1,
+        "desc": "Chaque erreur relève un squelette : 1 PV par question. Une bonne réponse en brise un.",
+        "km": {
+         "name": "គ្រោងឆ្អឹងក្រោក",
+         "desc": "ខុសម្ដង គ្រោងឆ្អឹងមួយក្រោក៖ 1 PV ក្នុងមួយសំណួរ។ ឆ្លើយត្រូវម្ដង បែកមួយ។"
+        },
+        "from": 0.34
+       }
+      ],
+      "desc": "D'abord ses drakônides : 2 gardes, 2 PV chacun par question. Aux deux tiers, il provoque ta classe : toutes les 2 questions, un nouvel ordre (répondre vite, erreurs doublées, pouvoir interdit). Au dernier tiers, il relève les os : chaque erreur fait surgir un squelette (1 PV par question).",
+      "km": {
+       "name": "ម្ចាស់ស្លាបខ្មៅ",
+       "desc": "ដំបូង អ្នកយាម ២ នាក់ ម្នាក់ៗ 2 PV ក្នុងមួយសំណួរ។ ពេលសល់ពីរភាគបី គាត់បញ្ជាថ្នាក់របស់អ្នក៖ រៀងរាល់ ២ សំណួរ បញ្ជាថ្មី (ឆ្លើយលឿន ខុសខាតពីរដង ហាមប្រើអំណាច)។ ចុងក្រោយ គាត់ដាស់ឆ្អឹង៖ ខុសម្ដង គ្រោងឆ្អឹងមួយក្រោក (1 PV ក្នុងមួយសំណួរ)។"
+      }
+     },
+     "loot": [
+      "n:bwl_nefarian_0",
+      "n:bwl_nefarian_1",
+      "n:bwl_nefarian_2",
+      "n:bwl_nefarian_3",
+      "n:bwl_nefarian_4"
+     ],
+     "km": {
+      "story": "« ខ្ញុំបានបើកវាហើយ។ មុខតូចរបស់អ្នក។ ខ្ញុំមិនឃើញថាវាពិសេសត្រង់ណាសោះ »។",
+      "skill": "វេយ្យាករណ៍"
+     },
+     "set": "torse",
+     "frag": "elementium"
+    }
+   ],
+   "km": {
+    "name": "Repaire de l'Aile noire · មុខក្នុងពង",
+    "story": "អនុស្សាវរីយ៍ចុងក្រោយងាយបែកជាងគេ៖ មុខរបស់អ្នក។ Nefarian ដាក់វាក្នុងពងមួយ នៅកំពូលភ្នំ ហើយវាមោទនភាពណាស់។"
+   }
+  },
+  "aq40": {
+   "name": "Ahn'Qiraj : l'œil de C'Thun",
+   "where": "Sous la cité aux visages",
+   "faction": null,
+   "raid": true,
+   "story": "Il n'est jamais mort. Il attendait que quelqu'un se souvienne. Aujourd'hui, vous êtes deux à vous souvenir, et deux à le regarder en face.",
+   "bosses": [
+    {
+     "id": "cthun",
+     "name": "C'Thun",
+     "skill": "Révision générale",
+     "story": "« VOS AMIS VOUS OUBLIERONT. » Pas aujourd'hui. À côté de toi, quelqu'un lève son épée.",
+     "pool": [
+      "tout"
+     ],
+     "n": 26,
+     "mechanic": {
+      "id": "phases",
+      "name": "L'œil et l'estomac",
+      "list": [
+       {
+        "id": "gaze",
+        "name": "Rayon de l'œil",
+        "every": 3,
+        "sec": 5,
+        "dmg": 14,
+        "desc": "Toutes les 3 questions : attends 5 secondes avant de répondre, sinon −14 PV.",
+        "km": {
+         "name": "ពន្លឺភ្នែក",
+         "desc": "រៀងរាល់ ៣ សំណួរ៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង −14 PV។"
+        },
+        "from": 1
+       },
+       {
+        "id": "adds",
+        "name": "Tentacules oculaires",
+        "at": [
+         0.67,
+         0.5
+        ],
+        "n": 2,
+        "dmg": 3,
+        "say": "Des tentacules jaillissent !",
+        "desc": "2 tentacules te coûtent chacun 3 PV par question : une bonne réponse en tranche un.",
+        "km": {
+         "name": "ដៃមានភ្នែក",
+         "desc": "ដៃ ២ ធ្វើឲ្យខាត 3 PV ម្នាក់ៗ ក្នុងមួយសំណួរ៖ ឆ្លើយត្រូវម្ដង ដាច់មួយ។"
+        },
+        "from": 0.67
+       },
+       {
+        "id": "gas",
+        "name": "Estomac de C'Thun",
+        "perSec": 1,
+        "desc": "L'acide te ronge : 1 PV par seconde.",
+        "km": {
+         "name": "ក្រពះ C'Thun",
+         "desc": "អាស៊ីត៖ 1 PV រាល់វិនាទី។"
+        },
+        "from": 0.34
+       }
+      ],
+      "desc": "D'abord l'œil : toutes les 3 questions, son rayon balaie la salle, attends 5 secondes avant de répondre (sinon −14 PV). Aux deux tiers, des tentacules jaillissent. Au dernier tiers, il t'avale : son acide te ronge à chaque question, 1 PV par seconde.",
+      "km": {
+       "name": "ភ្នែក និងក្រពះ",
+       "desc": "ដំបូង ភ្នែក៖ រៀងរាល់ ៣ សំណួរ ពន្លឺរបស់វាឆ្លងកាត់ ចាំ ៥ វិនាទីមុនឆ្លើយ (បើមិនអញ្ចឹង −14 PV)។ ពេលសល់ពីរភាគបី ដៃវែងៗចេញមក។ ចុងក្រោយ វាលេបអ្នក៖ អាស៊ីតធ្វើឲ្យខាត 1 PV រាល់វិនាទី។"
+      }
+     },
+     "loot": [
+      "n:aq40_cthun_0",
+      "n:aq40_cthun_1",
+      "n:aq40_cthun_2",
+      "n:aq40_cthun_3",
+      "n:aq40_cthun_4",
+      "n:aq40_cthun_5"
+     ],
+     "km": {
+      "story": "« មិត្តឯងនឹងភ្លេចឯង »។ មិនមែនថ្ងៃនេះទេ។ នៅក្បែរអ្នក មាននរណាម្នាក់លើកដាវ។",
+      "skill": "សរុបទាំងអស់"
+     }
+    }
+   ],
+   "km": {
+    "name": "Ahn'Qiraj : l'œil de C'Thun · ភ្នែកដែលមិនបិទ",
+    "story": "វាមិនដែលស្លាប់ទេ។ វារង់ចាំឲ្យនរណាម្នាក់ចងចាំ។ ថ្ងៃនេះ អ្នកចងចាំមានពីរនាក់ ហើយពីរនាក់សម្លឹងមុខវា។"
    }
   }
  },
@@ -5927,5 +11334,69 @@
    },
    "from": 0.34
   }
+ },
+ "duel2": {
+  "n": 24,
+  "mem": 8,
+  "list": [
+   {
+    "id": "gaze",
+    "name": "Regard de l'Œil",
+    "every": 3,
+    "sec": 5,
+    "dmg": 14,
+    "desc": "Toutes les 3 questions, l'Œil regarde à travers {r:lui¦elle} : attends 5 secondes avant de répondre, sinon −14 PV.",
+    "km": {
+     "name": "ភ្នែកសម្លឹង",
+     "desc": "រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+    }
+   },
+   {
+    "id": "steal",
+    "name": "L'Œil reprend",
+    "dmg": 3,
+    "desc": "Chaque erreur rend un mot à l'Œil : tant qu'il le garde, tu perds 3 PV à chaque question. Le mot revient trois questions plus tard : réponds juste pour le reprendre, d'un coup critique.",
+    "km": {
+     "name": "ភ្នែកយកវិញ",
+     "desc": "ខុសម្ដង ភ្នែកយកពាក្យមួយ៖ ពេលវានៅកាន់ អ្នកខាត 3 PV រាល់សំណួរ។ ៣ សំណួរក្រោយ ពាក្យនោះត្រឡប់មកវិញ៖ ឆ្លើយត្រូវ ដើម្បីយកវាមកវិញ ហើយវាយខ្លាំង។"
+    },
+    "from": 0.67
+   },
+   {
+    "id": "adrenaline",
+    "name": "La mémoire brule",
+    "perSec": 2,
+    "desc": "Plus {r:il¦elle} se souvient, plus l'Œil te voit : tes bonnes réponses comptent double, mais tu perds 2 PV par seconde.",
+    "km": {
+     "name": "ការចងចាំក្ដៅ",
+     "desc": "គាត់កាន់តែចាំ ភ្នែកកាន់តែឃើញអ្នក៖ ចម្លើយត្រូវវាយពីរដង តែអ្នកខាត 2 PV រាល់វិនាទី។"
+    },
+    "from": 0.34
+   }
+  ]
+ },
+ "cthun": {
+  "n": 3,
+  "hits": 2,
+  "name": "À deux",
+  "km": {
+   "name": "ពីរនាក់",
+   "desc": "ហៅបងអ្នកមកជួយ៖ គាត់ការពារអ្នកពីកំហុសបន្ទាប់ ហើយវាយ ២ ដង។"
+  },
+  "desc": "{r:Il¦Elle} encaisse ta prochaine erreur et frappe 2 fois.",
+  "say": [
+   [
+    "នៅខាងក្រោយបង!",
+    "Reste derrière moi !"
+   ],
+   [
+    "ម្ដងទៀត ជាមួយគ្នា!",
+    "Encore une fois, ensemble !"
+   ],
+   [
+    "យើងមិនភ្លេចទេ!",
+    "Nous, on n'oublie pas !"
+   ]
+  ]
  }
 }

@@ -1,0 +1,636 @@
+{
+ "id": "a2-09",
+ "code": "L-09",
+ "title": "Ce que j'ai vendu",
+ "intro": "La neuvième lettre fait les comptes. Cinq mots manquent au total.",
+ "km": {
+  "title": "អ្វីដែលខ្ញុំលក់",
+  "intro": "សំបុត្រទីប្រាំបួនគិតបញ្ជី។ បាត់ពាក្យប្រាំ។"
+ },
+ "lexicon": [
+  [
+   "បញ្ចាំ",
+   "mettre en gage"
+  ],
+  [
+   "លោះ",
+   "racheter (un gage)"
+  ],
+  [
+   "ដោះដូរ",
+   "échanger, troquer"
+  ],
+  [
+   "ជំពាក់",
+   "devoir (de l'argent)"
+  ],
+  [
+   "ចំណេញ",
+   "faire du bénéfice"
+  ],
+  [
+   "មានតម្លៃ",
+   "avoir de la valeur"
+  ],
+  [
+   "ជាងថ្ម",
+   "le tailleur de pierre"
+  ],
+  [
+   "ស្នាដៃ",
+   "l'œuvre, le chef-d'œuvre"
+  ],
+  [
+   "ចិញ្ចៀន",
+   "la bague"
+  ],
+  [
+   "ខ្សែក",
+   "le collier"
+  ],
+  [
+   "រក្សាទុក",
+   "conserver"
+  ],
+  [
+   "ព្រមាន",
+   "avertir"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Neuvième lettre : ce que j'ai vendu",
+   "giver": {
+    "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+    "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+   },
+   "story": "Un registre de mont-de-piété : épée, bague, cheval, tous rayés. Une seule ligne reste ouverte, « demi-pierre, non cédée », et la lettre est agrafée dessous.",
+   "km": {
+    "title": "សំបុត្រទីប្រាំបួន៖ អ្វីដែលខ្ញុំលក់",
+    "story": "សៀវភៅហាងបញ្ចាំ៖ ដាវ ចិញ្ចៀន សេះ សុទ្ធតែគូសចោល។ មានតែបន្ទាត់មួយនៅចំហ៖ « ថ្មពាក់កណ្ដាល មិនលក់ »។ សំបុត្រនៅភ្ជាប់ពីក្រោម។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Neuvième lettre",
+     "title": "សំបុត្រទីប្រាំបួន",
+     "lines": [
+      "ប្អូន!",
+      "ខ្ញុំបញ្ចាំ ▢▢▢ មុតរបស់ខ្ញុំ ហើយមិនបានលោះវិញទេ។ ខ្ញុំលក់ចិញ្ចៀនម៉ាក់។ ខ្ញុំដូរសេះយកអង្ករ។",
+      "ខ្ញុំរក្សាទុកតែថ្មមួយប៉ុណ្ណោះ។",
+      "ថ្ងៃមួយ ជាងថ្មបំបែកវាជា ▢▢▢ ។ ពាក់កណ្ដាលសម្រាប់អ្នក ពាក់កណ្ដាលសម្រាប់ ▢▢▢ ។",
+      "អ្នកទិញសួរថា វាមានតម្លៃប៉ុន្មាន? ខ្ញុំឆ្លើយថា ខ្ញុំ ▢▢▢ ហើយ។ វាពិត។",
+      "ខ្ញុំនៅតែជំពាក់អ្នក៖ ▢▢▢ មួយ អាវដប់ និងការពិត។"
+     ],
+     "km": {
+      "label": "សំបុត្រក្នុងសៀវភៅហាងបញ្ចាំ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qu'est devenu le cheval ?",
+      "opts": [
+       "troqué contre du riz",
+       "mort de fatigue",
+       "offert à un enfant"
+      ],
+      "km": {
+       "q": "សេះទៅណាហើយ?",
+       "opts": [
+        "ដូរយកអង្ករ",
+        "ស្លាប់",
+        "ឲ្យក្មេង"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le seul objet conservé ?",
+      "opts": [
+       "une pierre",
+       "une bague",
+       "une épée"
+      ],
+      "km": {
+       "q": "គាត់រក្សាទុកតែអ្វី?",
+       "opts": [
+        "ថ្ម",
+        "ចិញ្ចៀន",
+        "ដាវ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'estime-t-{r:il¦elle} encore devoir ?",
+      "opts": [
+       "la vérité, entre autres",
+       "de l'argent au marchand",
+       "un cheval"
+      ],
+      "km": {
+       "q": "គាត់គិតថានៅជំពាក់អ្វី?",
+       "opts": [
+        "ការពិត និងរបស់ផ្សេងទៀត",
+        "លុយឈ្មួញ",
+        "សេះមួយ"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Chez le tailleur de pierre",
+    "km": {
+     "title": "នៅផ្ទះជាងថ្ម"
+    },
+    "lines": [
+     {
+      "who": "Le tailleur de pierre",
+      "v": "m",
+      "km": "បំបែកជាពីរ? អ្នកប្រាកដទេ? ថ្មនេះមានតម្លៃណាស់។",
+      "whok": "ជាងថ្ម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ប្រាកដ។ ហើយសរសេរពាក្យនៅខាងក្នុង។ ពាក់កណ្ដាលនៅម្ខាង ពាក់កណ្ដាលនៅម្ខាងទៀត។",
+      "whok": "បង"
+     },
+     {
+      "who": "Le tailleur de pierre",
+      "v": "m",
+      "km": "ម្នាក់ឯង គ្មាននរណាអានយល់ទេ។",
+      "whok": "ជាងថ្ម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ហ្នឹងហើយ។ ត្រូវតែនៅជាមួយគ្នា ទើបអានបាន។",
+      "whok": "បង"
+     },
+     {
+      "who": "Le tailleur de pierre",
+      "v": "m",
+      "km": "ចុះពាក់កណ្ដាលទីពីរ សរសេរថាម៉េច?",
+      "whok": "ជាងថ្ម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ខ្ញុំខ្សឹបប្រាប់។ កុំប្រាប់ប្អូនខ្ញុំ វាត្រូវរកដោយខ្លួនឯង។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que fait-on à la pierre ?",
+      "opts": [
+       "on la coupe en deux",
+       "on la polit",
+       "on la peint"
+      ],
+      "km": {
+       "q": "គេធ្វើអ្វីលើថ្ម?",
+       "opts": [
+        "បំបែកជាពីរ",
+        "ខាត់",
+        "លាបពណ៌"
+       ]
+      }
+     },
+     {
+      "q": "Quand peut-on lire l'inscription ?",
+      "opts": [
+       "quand les deux moitiés sont ensemble",
+       "à la pleine lune",
+       "quand la pierre est mouillée"
+      ],
+      "km": {
+       "q": "ពេលណាអានពាក្យនោះបាន?",
+       "opts": [
+        "ពេលពាក់កណ្ដាលទាំងពីរនៅជាមួយគ្នា",
+        "ពេលព្រះចន្ទពេញ",
+        "ពេលថ្មសើម"
+       ]
+      }
+     },
+     {
+      "q": "Que doit faire l'enfant ?",
+      "opts": [
+       "trouver la suite tout seul",
+       "payer le tailleur",
+       "jeter sa moitié"
+      ],
+      "km": {
+       "q": "ក្មេងត្រូវធ្វើអ្វី?",
+       "opts": [
+        "រកឃើញដោយខ្លួនឯង",
+        "បង់លុយ",
+        "បោះចោល"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចិញ្ចៀន",
+       "la bague"
+      ],
+      [
+       "ខ្សែក",
+       "le collier"
+      ],
+      [
+       "ជាងថ្ម",
+       "le tailleur de pierre"
+      ],
+      [
+       "ស្នាដៃ",
+       "l'œuvre, le chef-d'œuvre"
+      ],
+      [
+       "ដោះដូរ",
+       "échanger, troquer"
+      ],
+      [
+       "ជំពាក់",
+       "devoir (de l'argent)"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai échangé ma montre contre un sac de riz. »",
+     "opts": [
+      "ខ្ញុំដូរនាឡិកាយកអង្ករមួយបាវ",
+      "ខ្ញុំដូរអង្ករមួយបាវយកនាឡិកា",
+      "ខ្ញុំទិញទាំងនាឡិកា ទាំងអង្ករ"
+     ],
+     "a": "ខ្ញុំដូរនាឡិកាយកអង្ករមួយបាវ",
+     "km": {
+      "q": "ឥឡូវ ខ្ញុំមិនដឹងម៉ោងទេ តែខ្ញុំឆ្អែត!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ជំពាក់ខ្ញុំម្ភៃដុល្លារ តាំងពីឆ្នាំទៅ",
+     "q": "Que dit-elle de lui ?",
+     "opts": [
+      "il lui doit de l'argent",
+      "il lui a fait un cadeau",
+      "il est son patron"
+     ],
+     "a": "il lui doit de l'argent",
+     "km": {
+      "q": "គាត់យ៉ាងម៉េច?",
+      "opts": [
+       "ជំពាក់លុយ",
+       "ឲ្យកាដូ",
+       "ជាចៅហ្វាយ"
+      ],
+      "a": "ជំពាក់លុយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "អ្នកចង់លោះដាវនេះទេ?",
+     "fr": "Vous voulez racheter cette épée ?",
+     "opts": [
+      "ចង់ តែខ្ញុំខ្វះប្រាក់ពាក់កណ្ដាល",
+      "ចង់ តែខ្ញុំខ្វះព្រលឹងពាក់កណ្ដាល",
+      "ចង់ តែខ្ញុំខ្វះចិញ្ចើមពាក់កណ្ដាល"
+     ],
+     "a": "ចង់ តែខ្ញុំខ្វះប្រាក់ពាក់កណ្ដាល"
+    },
+    {
+     "t": "g",
+     "q": "ថ្មនេះតូច តែវា___ណាស់សម្រាប់ខ្ញុំ",
+     "fr": "Cette pierre est petite, mais elle a beaucoup de valeur pour moi.",
+     "opts": [
+      "មានតម្លៃ",
+      "ជំពាក់",
+      "ចំណេញ"
+     ],
+     "a": "មានតម្លៃ"
+    },
+    {
+     "t": "o",
+     "fr": "Conserve-le dans un endroit sec.",
+     "words": [
+      "រក្សាទុកវា",
+      "នៅ",
+      "កន្លែង",
+      "ស្ងួត"
+     ],
+     "km": {
+      "fr": "កុំឲ្យត្រូវទឹក! ក្រដាសនេះអាយុរយឆ្នាំ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un bijou",
+      "Une affaire d'argent"
+     ],
+     "items": [
+      [
+       "ចិញ្ចៀន",
+       0
+      ],
+      [
+       "ខ្សែក",
+       0
+      ],
+      [
+       "ត្បូង",
+       0
+      ],
+      [
+       "បញ្ចាំ",
+       1
+      ],
+      [
+       "ជំពាក់",
+       1
+      ],
+      [
+       "ចំណេញ",
+       1
+      ],
+      [
+       "លោះ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "គ្រឿងអលង្ការ",
+       "រឿងលុយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a mis son collier en gage. »",
+     "toks": [
+      "គាត់",
+      "លោះ",
+      "ខ្សែក",
+      "របស់គាត់"
+     ],
+     "bad": 1,
+     "fix": "គាត់បញ្ចាំខ្សែករបស់គាត់",
+     "km": {
+      "ctx": "គាត់ត្រូវការលុយ។ ខែក្រោយ គាត់នឹងយកវាវិញ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le tailleur de pierre » en khmer.",
+     "a": [
+      "ជាងថ្ម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គាត់ឆ្លាក់រូបនៅតាមប្រាសាទ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំដូរសេះយកអង្ករ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il m'avait averti, mais je n'ai pas écouté. »",
+     "opts": [
+      "គាត់បានព្រមានខ្ញុំ តែខ្ញុំមិនស្ដាប់",
+      "គាត់បានជំពាក់ខ្ញុំ តែខ្ញុំមិនដឹង",
+      "គាត់បានស្ដាប់ខ្ញុំ តែខ្ញុំមិនព្រមាន"
+     ],
+     "a": "គាត់បានព្រមានខ្ញុំ តែខ្ញុំមិនស្ដាប់",
+     "km": {
+      "q": "គាត់ថា កុំទិញ! ខ្ញុំទិញ។ ឥឡូវ វាខូច។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "លក់អស់ហើយ តែមិនចំណេញសោះ ព្រោះដឹកឆ្ងាយ",
+     "q": "Quel est le bilan ?",
+     "opts": [
+      "tout est vendu, sans bénéfice",
+      "rien n'est vendu",
+      "un gros bénéfice"
+     ],
+     "a": "tout est vendu, sans bénéfice",
+     "km": {
+      "q": "លទ្ធផលយ៉ាងម៉េច?",
+      "opts": [
+       "លក់អស់ មិនចំណេញ",
+       "លក់មិនដាច់",
+       "ចំណេញច្រើន"
+      ],
+      "a": "លក់អស់ មិនចំណេញ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំសុំ___អាវក្រហមនេះយកអាវខៀវបានទេ?",
+     "fr": "Je peux échanger cette chemise rouge contre une bleue ?",
+     "opts": [
+      "ដូរ",
+      "លោះ",
+      "ជំពាក់"
+     ],
+     "a": "ដូរ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Oralius, intendant de la Veille de Morgan",
+      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+     },
+     "v": "f",
+     "line": "ស្នាដៃនេះជារបស់នរណា?",
+     "fr": "De qui est ce chef-d'œuvre ?",
+     "opts": [
+      "ជាងថ្មម្នាក់ គាត់មិនសុំលុយទេ",
+      "ជាងសក់ម្នាក់ គាត់មិនសុំលុយទេ",
+      "ជាងម៉ាស៊ីនម្នាក់ គាត់មិនសុំលុយទេ"
+     ],
+     "a": "ជាងថ្មម្នាក់ គាត់មិនសុំលុយទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Je te dois une explication.",
+     "words": [
+      "ខ្ញុំ",
+      "ជំពាក់អ្នក",
+      "ការពន្យល់",
+      "មួយ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំបាត់ខ្លួនបីថ្ងៃ គ្មានដំណឹង។ អ្នកមានសិទ្ធិដឹងថា ហេតុអី។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la bague » en khmer.",
+     "a": [
+      "ចិញ្ចៀន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាមូល គេពាក់លើម្រាមដៃ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Ces deux villages troquent du sel contre du poisson. »",
+     "opts": [
+      "ភូមិទាំងពីរដោះដូរអំបិលនិងត្រី",
+      "ភូមិទាំងពីរដណ្ដើមអំបិលនិងត្រី",
+      "ភូមិទាំងពីរខ្វះខាតអំបិលនិងត្រី"
+     ],
+     "a": "ភូមិទាំងពីរដោះដូរអំបិលនិងត្រី",
+     "km": {
+      "q": "គ្មានអ្នកណាប្រើលុយទេ។ មួយបាវ មួយកន្ត្រក ស្មើគ្នា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នាងលក់ខ្សែក ដើម្បីលោះផ្ទះឪពុកវិញ",
+     "q": "Pourquoi vend-elle son collier ?",
+     "opts": [
+      "pour récupérer la maison du père",
+      "pour partir en voyage",
+      "pour s'acheter une bague"
+     ],
+     "a": "pour récupérer la maison du père",
+     "km": {
+      "q": "ហេតុអីនាងលក់ខ្សែក?",
+      "opts": [
+       "លោះផ្ទះឪពុក",
+       "ធ្វើដំណើរ",
+       "ទិញចិញ្ចៀន"
+      ],
+      "a": "លោះផ្ទះឪពុក"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ce temple est un chef-d'œuvre. »",
+     "toks": [
+      "ប្រាសាទនេះ",
+      "ជា",
+      "ចំណេញ",
+      "មួយ"
+     ],
+     "bad": 2,
+     "fix": "ប្រាសាទនេះជាស្នាដៃមួយ",
+     "km": {
+      "ctx": "មនុស្សមួយម៉ឺននាក់ សាមសិបឆ្នាំ។ មើលក្បាច់នោះ!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខែក្រោយ ខ្ញុំទៅ___ចិញ្ចៀននេះវិញ",
+     "fr": "Le mois prochain, j'irai racheter cette bague.",
+     "opts": [
+      "លោះ",
+      "ព្រមាន",
+      "ជំពាក់"
+     ],
+     "a": "លោះ"
+    },
+    {
+     "t": "c",
+     "q": "« Une vieille photo sans valeur pour les autres. »",
+     "opts": [
+      "រូបចាស់មួយ ដែលគ្មានតម្លៃសម្រាប់អ្នកដទៃ",
+      "រូបចាស់មួយ ដែលមានតម្លៃសម្រាប់អ្នកដទៃ",
+      "រូបថ្មីមួយ ដែលអ្នកដទៃចង់ទិញ"
+     ],
+     "a": "រូបចាស់មួយ ដែលគ្មានតម្លៃសម្រាប់អ្នកដទៃ",
+     "km": {
+      "q": "គេបោះវាចោល។ ខ្ញុំរើសវាមកវិញ ព្រោះម៉ាក់ខ្ញុំនៅក្នុងនោះ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
+      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+     },
+     "v": "f",
+     "line": "ម៉េចក៏គាត់មិនលក់ថ្មពាក់កណ្ដាលនោះ?",
+     "fr": "Pourquoi n'{r:a-t-il¦a-t-elle} pas vendu cette demi-pierre ?",
+     "opts": [
+      "គាត់ថា វាជារបស់ពីរនាក់ មិនមែនម្នាក់ទេ",
+      "គាត់ថា វាជារបស់ពីរកិឡូ មិនមែនម្នាក់ទេ",
+      "គាត់ថា វាជារបស់ពីរម៉ោង មិនមែនម្នាក់ទេ"
+     ],
+     "a": "គាត់ថា វាជារបស់ពីរនាក់ មិនមែនម្នាក់ទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Il a tout vendu, sauf une pierre.",
+     "words": [
+      "គាត់លក់",
+      "អ្វីៗទាំងអស់",
+      "លើកលែងតែ",
+      "ថ្មមួយ"
+     ],
+     "km": {
+      "fr": "ដាវ សេះ ចិញ្ចៀន… អស់។ តែរបស់នេះ គាត់មិនព្រមទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំនៅជំពាក់អ្នក"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "ខ្ញុំបញ្ចាំ[[ដាវ]]មុតរបស់ខ្ញុំ ហើយមិនបានលោះវិញទេ។ ខ្ញុំលក់ចិញ្ចៀនម៉ាក់។ ខ្ញុំដូរសេះយកអង្ករ។",
+   "ខ្ញុំរក្សាទុកតែថ្មមួយប៉ុណ្ណោះ។",
+   "ថ្ងៃមួយ ជាងថ្មបំបែកវាជា[[ពីរ]]។ ពាក់កណ្ដាលសម្រាប់អ្នក ពាក់កណ្ដាលសម្រាប់[[ខ្ញុំ]]។",
+   "អ្នកទិញសួរថា វាមានតម្លៃប៉ុន្មាន? ខ្ញុំឆ្លើយថា ខ្ញុំ[[ភ្លេច]]ហើយ។ វាពិត។",
+   "ខ្ញុំនៅតែជំពាក់អ្នក៖ [[ផ្ទះ]]មួយ អាវដប់ និងការពិត។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "J'ai mis mon [[épée]] tranchante en gage, et je n'ai pas pu la racheter. J'ai vendu la bague de maman. J'ai échangé le cheval contre du riz.",
+   "Je n'ai gardé qu'une pierre.",
+   "Un jour, un tailleur l'a coupée en [[deux]]. Une moitié pour toi, une moitié pour [[moi]].",
+   "L'acheteur m'a demandé ce qu'elle valait. J'ai répondu : « J'ai [[oublié]]. » C'était vrai.",
+   "Je te dois encore une [[maison]], dix manteaux, et la vérité."
+  ],
+  "decoys": [
+   "មាស",
+   "បួន"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  51,
+  53
+ ],
+ "dungeon": "ubrs",
+ "act": 2,
+ "zone": {
+  "A": "Steppes ardentes",
+  "H": "Steppes ardentes"
+ }
+}

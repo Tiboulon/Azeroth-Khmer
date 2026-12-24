@@ -1,0 +1,639 @@
+{
+ "id": "a2-06",
+ "code": "L-06",
+ "title": "Ce qui manque à la soupe",
+ "intro": "La sixième lettre sent le tamarin. Trois mots manquent, et un ingrédient.",
+ "km": {
+  "title": "អ្វីដែលខ្វះក្នុងសម្ល",
+  "intro": "សំបុត្រទីប្រាំមួយមានក្លិនអំពិលទុំ។ បាត់ពាក្យបី និងគ្រឿងផ្សំមួយ។"
+ },
+ "lexicon": [
+  [
+   "ស្លឹកគ្រៃ",
+   "la citronnelle"
+  ],
+  [
+   "ប្រហុក",
+   "le prahok (pâte de poisson fermenté)"
+  ],
+  [
+   "អំពិលទុំ",
+   "le tamarin mûr"
+  ],
+  [
+   "ស្លឹកជី",
+   "la coriandre"
+  ],
+  [
+   "ត្បាល់",
+   "le mortier"
+  ],
+  [
+   "វែក",
+   "la louche"
+  ],
+  [
+   "បុក",
+   "piler"
+  ],
+  [
+   "ហាន់",
+   "émincer, trancher"
+  ],
+  [
+   "ឈ្ងុយ",
+   "appétissant (odeur)"
+  ],
+  [
+   "ប៉ាន់ស្មាន",
+   "estimer, mesurer à l'œil"
+  ],
+  [
+   "ស្រូប",
+   "aspirer, humer"
+  ],
+  [
+   "នឹករលឹក",
+   "repenser avec nostalgie à"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Sixième lettre : ce qui manque à la soupe",
+   "giver": {
+    "A": "Aubergiste Shyria",
+    "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "story": "Une recette circule de cuisine en cuisine, tachée de graisse et de larmes. Personne n'arrive à la finir : il manque le dernier ingrédient, et personne ne sait lequel.",
+   "km": {
+    "title": "សំបុត្រទីប្រាំមួយ៖ អ្វីដែលខ្វះក្នុងសម្ល",
+    "story": "រូបមន្តមួយដើរពីផ្ទះបាយមួយទៅផ្ទះបាយមួយ ប្រឡាក់ខ្លាញ់ និងទឹកភ្នែក។ គ្មាននរណាបញ្ចប់វាបានទេ៖ ខ្វះគ្រឿងផ្សំចុងក្រោយ ហើយគ្មាននរណាដឹងថាអ្វី។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Sixième lettre",
+     "title": "សំបុត្រទីប្រាំមួយ",
+     "lines": [
+      "ប្អូន! ថ្ងៃនេះ បងសាកធ្វើសម្លរបស់ម៉ាក់។",
+      "ហាន់ស្លឹកគ្រៃ បុកក្នុងត្បាល់ រួចដាក់ប្រហុកបន្តិច។",
+      "បន្ទាប់មក ដាក់អំពិលទុំ។ ថែម ▢▢▢ បន្តិច បន្ថយអំបិលបន្តិច។",
+      "បងធ្វើបីដង។ បីដង វាខ្វះអ្វីមួយ។",
+      "វាឈ្ងុយដូចផ្ទះយើង តែវាមិនមែនជា ▢▢▢ របស់ម៉ាក់ទេ។",
+      "ប្អូនប្រាប់បងបានទេ តើម៉ាក់ដាក់អ្វីចុង ▢▢▢ ?",
+      "បងនឹករលឹកសម្លមួយចាននោះ ជាងមាសទាំងអស់។"
+     ],
+     "km": {
+      "label": "រូបមន្តប្រឡាក់សម្ល"
+     }
+    },
+    "qs": [
+     {
+      "q": "Combien de fois {r:a-t-il essayé¦a-t-elle essayé} ?",
+      "opts": [
+       "trois fois",
+       "une fois",
+       "chaque jour"
+      ],
+      "km": {
+       "q": "គាត់សាកប៉ុន្មានដង?",
+       "opts": [
+        "បីដង",
+        "ម្ដង",
+        "រាល់ថ្ងៃ"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le résultat ?",
+      "opts": [
+       "l'odeur y est, mais pas le gout",
+       "c'est encore meilleur",
+       "c'est complètement raté"
+      ],
+      "km": {
+       "q": "លទ្ធផលយ៉ាងម៉េច?",
+       "opts": [
+        "ក្លិនដូច តែរសមិនដូច",
+        "ឆ្ងាញ់ជាងមុន",
+        "ខូចទាំងស្រុង"
+       ]
+      }
+     },
+     {
+      "q": "Que demande-t-{r:il¦elle} ?",
+      "opts": [
+       "ce que leur mère ajoutait à la fin",
+       "où acheter du prahok",
+       "combien de temps cuire"
+      ],
+      "km": {
+       "q": "គាត់សួរអ្វី?",
+       "opts": [
+        "ម៉ាក់ដាក់អ្វីចុងក្រោយ",
+        "ទិញប្រហុកនៅឯណា",
+        "ចម្អិនប៉ុន្មាននាទី"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Dans la cuisine",
+    "km": {
+     "title": "ក្នុងផ្ទះបាយ"
+    },
+    "lines": [
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "ហាន់ស្លឹកគ្រៃឲ្យល្អិត។ ប្រយ័ត្នម្រាមដៃ។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ម៉ាក់! ខ្ញុំបុករួចហើយ។ ដាក់អំបិលប៉ុន្មាន?",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "ប៉ាន់ស្មានទៅ កូន។ អណ្ដាតកូនដឹងជាងជញ្ជីង។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ម៉ាក់ ខ្ញុំឃ្លានស្លាប់ហើយ! ញ៉ាំបានឬនៅ?",
+      "whok": "បង"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "ចាំបន្តិច។ ចុងក្រោយ ម៉ាក់ដាក់ស្លឹកជី ហើយស្រូបក្លិនម្ដង។ បើម៉ាក់ញញឹម គឺបានហើយ។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ម៉ាក់ញញឹមហើយ!",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Comment doser le sel ?",
+      "opts": [
+       "au gout, à l'estime",
+       "avec une balance",
+       "en suivant la recette"
+      ],
+      "km": {
+       "q": "ដាក់អំបិលយ៉ាងម៉េច?",
+       "opts": [
+        "ភ្លក់ ហើយប៉ាន់ស្មាន",
+        "ថ្លឹង",
+        "តាមសៀវភៅ"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le dernier ingrédient ?",
+      "opts": [
+       "la coriandre",
+       "le tamarin",
+       "le sucre"
+      ],
+      "km": {
+       "q": "គ្រឿងចុងក្រោយជាអ្វី?",
+       "opts": [
+        "ស្លឹកជី",
+        "អំពិលទុំ",
+        "ស្ករ"
+       ]
+      }
+     },
+     {
+      "q": "À quoi sait-on que c'est prêt ?",
+      "opts": [
+       "la mère sourit",
+       "la cloche sonne",
+       "l'eau déborde"
+      ],
+      "km": {
+       "q": "ម៉េចដឹងថាឆ្អិនហើយ?",
+       "opts": [
+        "ម៉ាក់ញញឹម",
+        "ជួងរោទ៍",
+        "ទឹកហៀរ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ស្លឹកគ្រៃ",
+       "la citronnelle"
+      ],
+      [
+       "អំពិលទុំ",
+       "le tamarin mûr"
+      ],
+      [
+       "ស្លឹកជី",
+       "la coriandre"
+      ],
+      [
+       "ត្បាល់",
+       "le mortier"
+      ],
+      [
+       "វែក",
+       "la louche"
+      ],
+      [
+       "បុក",
+       "piler"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ajoute un peu de sel, réduis un peu le sucre. »",
+     "opts": [
+      "ថែមអំបិលបន្តិច បន្ថយស្ករបន្តិច",
+      "បន្ថយអំបិលបន្តិច ថែមស្ករបន្តិច",
+      "ថែមទាំងអំបិល ទាំងស្ករ"
+     ],
+     "a": "ថែមអំបិលបន្តិច បន្ថយស្ករបន្តិច",
+     "km": {
+      "q": "វាផ្អែមពេក ហើយមិនទាន់ប្រៃទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម៉ាក់មិនដែលថ្លឹងទេ គាត់ប៉ាន់ស្មានដោយភ្នែក",
+     "q": "Comment la mère mesure-t-elle ?",
+     "opts": [
+      "à l'œil",
+      "avec une balance",
+      "avec une cuillère"
+     ],
+     "a": "à l'œil",
+     "km": {
+      "q": "ម៉ាក់វាស់យ៉ាងម៉េច?",
+      "opts": [
+       "មើលដោយភ្នែក",
+       "ប្រើជញ្ជីង",
+       "ប្រើស្លាបព្រា"
+      ],
+      "a": "មើលដោយភ្នែក"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "សម្លនេះខ្វះអ្វី?",
+     "fr": "Il manque quoi à cette soupe ?",
+     "opts": [
+      "ខ្វះជូរបន្តិច ថែមអំពិលទុំទៅ",
+      "ខ្វះជូរបន្តិច ថែមអំពូលមួយទៅ",
+      "ខ្វះជូរបន្តិច ថែមជណ្ដើរទៅ"
+     ],
+     "a": "ខ្វះជូរបន្តិច ថែមអំពិលទុំទៅ"
+    },
+    {
+     "t": "g",
+     "q": "___ខ្ទឹមឲ្យម៉ត់ ក្នុងត្បាល់",
+     "fr": "Pile l'ail finement dans le mortier.",
+     "opts": [
+      "បុក",
+      "ហាន់",
+      "ស្រូប"
+     ],
+     "a": "បុក"
+    },
+    {
+     "t": "o",
+     "fr": "Émince la citronnelle avant de la piler.",
+     "words": [
+      "ហាន់",
+      "ស្លឹកគ្រៃ",
+      "មុនពេល",
+      "បុក"
+     ],
+     "km": {
+      "fr": "បើវែងពេក វាមិនម៉ត់ទេ។ កាំបិតមុន ត្បាល់ក្រោយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un ustensile",
+      "Un ingrédient"
+     ],
+     "items": [
+      [
+       "ត្បាល់",
+       0
+      ],
+      [
+       "វែក",
+       0
+      ],
+      [
+       "កាំបិត",
+       0
+      ],
+      [
+       "ឆ្នាំង",
+       0
+      ],
+      [
+       "ប្រហុក",
+       1
+      ],
+      [
+       "ស្លឹកជី",
+       1
+      ],
+      [
+       "អំពិលទុំ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ប្រដាប់ផ្ទះបាយ",
+       "គ្រឿងផ្សំ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ça sent bon jusque dans la rue ! »",
+     "toks": [
+      "ក្លិន",
+      "ស្អុយ",
+      "រហូតដល់",
+      "ផ្លូវ!"
+     ],
+     "bad": 1,
+     "fix": "ក្លិនឈ្ងុយរហូតដល់ផ្លូវ!",
+     "km": {
+      "ctx": "អ្នកដើរកាត់ឈប់ ហើយសួរថា ចម្អិនអី?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la louche » en khmer.",
+     "a": [
+      "វែក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេប្រើវាដួសសម្លពីឆ្នាំង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំនឹករលឹកម្ហូបម៉ាក់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Hume la vapeur, ça ouvre l'appétit. »",
+     "opts": [
+      "ស្រូបចំហាយមើល វាធ្វើឲ្យឃ្លាន",
+      "ផឹកចំហាយមើល វាធ្វើឲ្យស្រេក",
+      "បិទចំហាយមើល វាធ្វើឲ្យឆ្អែត"
+     ],
+     "a": "ស្រូបចំហាយមើល វាធ្វើឲ្យឃ្លាន",
+     "km": {
+      "q": "ដាក់ច្រមុះជិតឆ្នាំង… មែនទេ? ពោះលាន់ហើយ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ដាក់ប្រហុកច្រើនពេក គ្មានអ្នកណាហ៊ានចូលផ្ទះបាយ",
+     "q": "Pourquoi personne n'entre-t-il dans la cuisine ?",
+     "opts": [
+      "l'odeur est trop forte",
+      "le feu a pris",
+      "le sol est mouillé"
+     ],
+     "a": "l'odeur est trop forte",
+     "km": {
+      "q": "ហេតុអីគ្មានអ្នកចូល?",
+      "opts": [
+       "ក្លិនខ្លាំង",
+       "ភ្លើងឆេះ",
+       "ដីសើម"
+      ],
+      "a": "ក្លិនខ្លាំង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ហឹរពេក ___ម្ទេសបន្តិចទៅ",
+     "fr": "C'est trop piquant, mets un peu moins de piment.",
+     "opts": [
+      "បន្ថយ",
+      "ថែម",
+      "បុក"
+     ],
+     "a": "បន្ថយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Zorbin Fandazzle",
+      "H": "Zorbin Fandazzle"
+     },
+     "v": "m",
+     "line": "ត្រូវដាក់ទឹកប៉ុន្មាន?",
+     "fr": "Il faut combien d'eau ?",
+     "opts": [
+      "ប៉ាន់ស្មានទៅ ប្រហែលបីវែក",
+      "ប៉ាន់ស្មានទៅ ប្រហែលបីម៉ោង",
+      "ប៉ាន់ស្មានទៅ ប្រហែលបីនាក់"
+     ],
+     "a": "ប៉ាន់ស្មានទៅ ប្រហែលបីវែក"
+    },
+    {
+     "t": "o",
+     "fr": "On met la coriandre tout à la fin.",
+     "words": [
+      "យើង",
+      "ដាក់ស្លឹកជី",
+      "នៅ",
+      "ចុងក្រោយបង្អស់"
+     ],
+     "km": {
+      "fr": "បិទភ្លើងសិន! បើដាក់មុន វាបាត់ក្លិន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le mortier » en khmer.",
+     "a": [
+      "ត្បាល់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ដាក់គ្រឿងក្នុងវា រួចបុក។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Cette odeur me rappelle mon enfance. »",
+     "opts": [
+      "ក្លិននេះធ្វើឲ្យខ្ញុំនឹករលឹកកុមារភាព",
+      "ក្លិននេះធ្វើឲ្យខ្ញុំភ្លេចកុមារភាព",
+      "ក្លិននេះធ្វើឲ្យខ្ញុំឈឺក្បាល"
+     ],
+     "a": "ក្លិននេះធ្វើឲ្យខ្ញុំនឹករលឹកកុមារភាព",
+     "km": {
+      "q": "ខ្ញុំបិទភ្នែក ហើយខ្ញុំអាយុប្រាំបីឆ្នាំវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ហាន់សាច់ឲ្យស្ដើងៗ បើក្រាស់ វាមិនឆាប់ឆ្អិនទេ",
+     "q": "Comment faut-il couper la viande ?",
+     "opts": [
+      "en fines tranches",
+      "en gros cubes",
+      "dans la longueur"
+     ],
+     "a": "en fines tranches",
+     "km": {
+      "q": "ត្រូវកាត់សាច់យ៉ាងម៉េច?",
+      "opts": [
+       "ស្ដើង",
+       "ដុំធំ",
+       "វែងៗ"
+      ],
+      "a": "ស្ដើង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Donne-moi la louche, la soupe est prête. »",
+     "toks": [
+      "ហុច",
+      "ត្បាល់",
+      "មក",
+      "សម្លឆ្អិនហើយ"
+     ],
+     "bad": 1,
+     "fix": "ហុចវែកមកសម្លឆ្អិនហើយ",
+     "km": {
+      "ctx": "ចានរង់ចាំ! ត្រូវដួសសម្ល។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ត្រីនេះស្រស់ មិនបាច់ដាក់___ទេ ក្លិនខ្លាំងពេក",
+     "fr": "Ce poisson est frais, pas besoin de prahok, l'odeur est trop forte.",
+     "opts": [
+      "ប្រហុក",
+      "វែក",
+      "ត្បាល់"
+     ],
+     "a": "ប្រហុក"
+    },
+    {
+     "t": "c",
+     "q": "« Fais cuire juste ce qu'il faut. »",
+     "opts": [
+      "ចម្អិនឲ្យល្មម",
+      "ចម្អិនឲ្យខ្លោច",
+      "ចម្អិនឲ្យនៅឆៅ"
+     ],
+     "a": "ចម្អិនឲ្យល្មម",
+     "km": {
+      "q": "កុំខ្លីពេក កុំយូរពេក។ គ្រាន់តែ… បាន!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
+     },
+     "v": "f",
+     "line": "នរណាបង្រៀនអ្នកធ្វើម្ហូបនេះ?",
+     "fr": "Qui t'a appris à faire ce plat ?",
+     "opts": [
+      "ម៉ាក់ខ្ញុំ គាត់ដាក់ស្លឹកជីចុងក្រោយ",
+      "ម៉ាក់ខ្ញុំ គាត់ដាក់ឥដ្ឋចុងក្រោយ",
+      "ម៉ាក់ខ្ញុំ គាត់ដាក់អាវធំចុងក្រោយ"
+     ],
+     "a": "ម៉ាក់ខ្ញុំ គាត់ដាក់ស្លឹកជីចុងក្រោយ"
+    },
+    {
+     "t": "o",
+     "fr": "Le tamarin donne un gout acide.",
+     "words": [
+      "អំពិលទុំ",
+      "ធ្វើឲ្យ",
+      "សម្ល",
+      "ជូរ"
+     ],
+     "km": {
+      "fr": "ភ្លក់មើល… អណ្ដាតរួញ! ហេតុអី? មើលផ្លែពណ៌ត្នោតនេះ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ថែមអំបិលបន្តិចទៅ"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន! ថ្ងៃនេះ បងសាកធ្វើសម្លរបស់ម៉ាក់។",
+   "ហាន់ស្លឹកគ្រៃ បុកក្នុងត្បាល់ រួចដាក់ប្រហុកបន្តិច។",
+   "បន្ទាប់មក ដាក់អំពិលទុំ។ ថែម[[ស្ករ]]បន្តិច បន្ថយអំបិលបន្តិច។",
+   "បងធ្វើបីដង។ បីដង វាខ្វះអ្វីមួយ។",
+   "វាឈ្ងុយដូចផ្ទះយើង តែវាមិនមែនជា[[រសជាតិ]]របស់ម៉ាក់ទេ។",
+   "ប្អូនប្រាប់បងបានទេ តើម៉ាក់ដាក់អ្វីចុង[[ក្រោយ]]?",
+   "បងនឹករលឹកសម្លមួយចាននោះ ជាងមាសទាំងអស់។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} ! Aujourd'hui, j'ai essayé la soupe de maman.",
+   "Émincer la citronnelle, la piler au mortier, puis un peu de prahok.",
+   "Ensuite, le tamarin mûr. Un peu plus de [[sucre]], un peu moins de sel.",
+   "Je l'ai faite trois fois. Trois fois, il manquait quelque chose.",
+   "Elle sent comme chez nous, mais ce n'est pas le [[gout]] de celle de maman.",
+   "Peux-tu me dire ce qu'elle mettait en [[dernier]] ?",
+   "Ce bol de soupe me manque plus que tout l'or du monde."
+  ],
+  "decoys": [
+   "សាប៊ូ",
+   "មុន"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  45,
+  47
+ ],
+ "dungeon": "dmn",
+ "act": 2,
+ "zone": {
+  "A": "Féralas",
+  "H": "Féralas"
+ }
+}

@@ -1,0 +1,638 @@
+{
+ "id": "a2-04",
+ "code": "L-04",
+ "title": "Le portrait",
+ "intro": "La quatrième lettre cherche un visage. Un détail est faux, et deux mots se sont effacés.",
+ "km": {
+  "title": "រូបគំនូរ",
+  "intro": "សំបុត្រទីបួនរកមុខមួយ។ ចំណុចមួយខុស ហើយបាត់ពាក្យពីរ។"
+ },
+ "lexicon": [
+  [
+   "ថ្ពាល់",
+   "la joue"
+  ],
+  [
+   "ចិញ្ចើម",
+   "le sourcil"
+  ],
+  [
+   "ថ្ងាស",
+   "le front"
+  ],
+  [
+   "ចង្កា",
+   "le menton"
+  ],
+  [
+   "ប្រជុយ",
+   "le grain de beauté"
+  ],
+  [
+   "ដូចគ្នាបេះបិទ",
+   "se ressembler comme deux gouttes d'eau"
+  ],
+  [
+   "រឹងក្បាល",
+   "têtu"
+  ],
+  [
+   "ស្លូត",
+   "doux, docile"
+  ],
+  [
+   "ខុសប្លែក",
+   "différent, singulier"
+  ],
+  [
+   "កោតសរសើរ",
+   "admirer"
+  ],
+  [
+   "ឆាប់ខឹង",
+   "colérique"
+  ],
+  [
+   "ស្រឡះ",
+   "net, dégagé"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Quatrième lettre : le portrait",
+   "giver": {
+    "A": "Hansel, guetteur de la Halte",
+    "H": "Hansel, guetteur de la Halte"
+   },
+   "story": "Le guetteur a reçu un portrait-robot sans prime ni crime, seulement une question au dos : « Avez-vous vu cette personne ? » Le visage ressemble au tien, à un détail près.",
+   "km": {
+    "title": "សំបុត្រទីបួន៖ រូបគំនូរ",
+    "story": "អ្នកយាមទទួលបានរូបគំនូរមួយ គ្មានរង្វាន់ គ្មានបទល្មើស មានតែសំណួរនៅខាងខ្នង៖ « អ្នកធ្លាប់ឃើញមនុស្សនេះទេ? » មុខនោះដូចអ្នក លើកលែងតែចំណុចមួយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Quatrième lettre",
+     "title": "សំបុត្រទីបួន",
+     "lines": [
+      "ប្អូន!",
+      "ថ្ងៃនេះ បងសាកគូរមុខប្អូន។",
+      "ថ្ងាសធំ ចិញ្ចើមក្រាស់ ថ្ពាល់មូល… ហើយប្រជុយមួយនៅលើ ▢▢▢ ។ ឬលើថ្ពាល់? បងមិនប្រាកដទេ។",
+      "គេថា យើងដូចគ្នាបេះបិទ។ បងគិតថា យើងខុសប្លែកគ្នា។",
+      "បងឆាប់ខឹង ប្អូនស្លូត។ តែយើងរឹងក្បាលដូចគ្នា!",
+      "បងកោតសរសើរប្អូន ព្រោះប្អូនមិនដែល ▢▢▢ ។",
+      "ពេលបងបិទភ្នែក មុខប្អូនមិនសូវស្រឡះទៀតទេ។ សូមផ្ញើរូបមួយមក។"
+     ],
+     "km": {
+      "label": "សំបុត្រខាងខ្នងរូប"
+     }
+    },
+    "qs": [
+     {
+      "q": "De quoi l'auteur n'est-{r:il pas sûr¦elle pas sûre} ?",
+      "opts": [
+       "de l'endroit du grain de beauté",
+       "de la couleur des yeux",
+       "de l'âge de l'enfant"
+      ],
+      "km": {
+       "q": "អ្នកសរសេរមិនប្រាកដរឿងអ្វី?",
+       "opts": [
+        "ប្រជុយនៅត្រង់ណា",
+        "ភ្នែកពណ៌អ្វី",
+        "អាយុប៉ុន្មាន"
+       ]
+      }
+     },
+     {
+      "q": "Quel trait partagent-ils ?",
+      "opts": [
+       "ils sont têtus",
+       "ils sont doux",
+       "ils se fâchent vite"
+      ],
+      "km": {
+       "q": "ទាំងពីរដូចគ្នាត្រង់ណា?",
+       "opts": [
+        "រឹងក្បាល",
+        "ស្លូត",
+        "ឆាប់ខឹង"
+       ]
+      }
+     },
+     {
+      "q": "Que demande la lettre ?",
+      "opts": [
+       "un portrait",
+       "de l'argent",
+       "une réponse rapide"
+      ],
+      "km": {
+       "q": "សំបុត្រសុំអ្វី?",
+       "opts": [
+        "រូបមួយ",
+        "លុយ",
+        "ចម្លើយឆាប់ៗ"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Devant le miroir",
+    "km": {
+     "title": "នៅមុខកញ្ចក់"
+    },
+    "lines": [
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ម៉ាក់! ប្រជុយនេះ បោកមិនចេញទេ!",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "កុំដុសថ្ពាល់ កូន។ ប្រជុយនោះនៅជាមួយកូនមួយជីវិត។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ល្អហើយ! បើប្អូនវង្វេង បងរកឃើញភ្លាម។",
+      "whok": "បង"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ចុះបើបងវង្វេង? បងគ្មានប្រជុយទេ។",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "បងកូនមានចិញ្ចើមដាច់ម្ខាង។ វាធ្លាក់ពីដើមស្វាយ។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ព្រោះប្អូនចង់បានផ្លែខ្ពស់ជាងគេ!",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où se trouve le grain de beauté ?",
+      "opts": [
+       "sur la joue",
+       "sur le menton",
+       "sur le front"
+      ],
+      "km": {
+       "q": "ប្រជុយនៅឯណា?",
+       "opts": [
+        "ថ្ពាល់",
+        "ចង្កា",
+        "ថ្ងាស"
+       ]
+      }
+     },
+     {
+      "q": "Quel signe porte l'ainé{r:¦e} ?",
+      "opts": [
+       "un sourcil coupé",
+       "une cicatrice au menton",
+       "une dent cassée"
+      ],
+      "km": {
+       "q": "បងមានសញ្ញាអ្វី?",
+       "opts": [
+        "ចិញ្ចើមដាច់",
+        "ស្នាមលើចង្កា",
+        "ធ្មេញបាក់"
+       ]
+      }
+     },
+     {
+      "q": "D'où vient cette marque ?",
+      "opts": [
+       "d'une chute d'un manguier",
+       "d'une bagarre",
+       "d'un accident de cuisine"
+      ],
+      "km": {
+       "q": "ស្នាមនោះមកពីអ្វី?",
+       "opts": [
+        "ធ្លាក់ដើមស្វាយ",
+        "វាយគ្នា",
+        "ក្នុងផ្ទះបាយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ថ្ពាល់",
+       "la joue"
+      ],
+      [
+       "ចិញ្ចើម",
+       "le sourcil"
+      ],
+      [
+       "ថ្ងាស",
+       "le front"
+      ],
+      [
+       "ចង្កា",
+       "le menton"
+      ],
+      [
+       "ប្រជុយ",
+       "le grain de beauté"
+      ],
+      [
+       "រឹងក្បាល",
+       "têtu"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il n'est ni méchant ni gentil. »",
+     "opts": [
+      "គាត់មិនកាច ហើយក៏មិនស្លូតដែរ",
+      "គាត់កាច ហើយក៏ស្លូតដែរ",
+      "គាត់មិនមែនជាមនុស្សកាចទេ គាត់ជាមនុស្សស្លូត"
+     ],
+     "a": "គាត់មិនកាច ហើយក៏មិនស្លូតដែរ",
+     "km": {
+      "q": "ពិបាកថាណាស់… នៅចំកណ្ដាល!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងប្អូនភ្លោះនេះដូចគ្នាបេះបិទ សូម្បីតែម៉ាក់ក៏ច្រឡំ",
+     "q": "Que dit-on de ces jumeaux ?",
+     "opts": [
+      "même leur mère les confond",
+      "ils se disputent sans arrêt",
+      "l'un est plus grand"
+     ],
+     "a": "même leur mère les confond",
+     "km": {
+      "q": "គេថាម៉េចពីកូនភ្លោះ?",
+      "opts": [
+       "ម៉ាក់ក៏ច្រឡំ",
+       "ឈ្លោះគ្នា",
+       "ម្នាក់ខ្ពស់ជាង"
+      ],
+      "a": "ម៉ាក់ក៏ច្រឡំ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "មនុស្សនោះមានលក្ខណៈអ្វីពិសេស?",
+     "fr": "Cette personne a un signe particulier ?",
+     "opts": [
+      "មានប្រជុយមួយនៅលើថ្ពាល់ខាងឆ្វេង",
+      "មានកាំជណ្ដើរមួយនៅលើថ្ពាល់ខាងឆ្វេង",
+      "មានសាំងមួយនៅលើថ្ពាល់ខាងឆ្វេង"
+     ],
+     "a": "មានប្រជុយមួយនៅលើថ្ពាល់ខាងឆ្វេង"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ណាស់ និយាយម៉េចក៏មិនស្ដាប់",
+     "fr": "Il est très têtu, on a beau lui parler, il n'écoute pas.",
+     "opts": [
+      "រឹងក្បាល",
+      "ស្លូតបូត",
+      "ខុសប្លែក"
+     ],
+     "a": "រឹងក្បាល"
+    },
+    {
+     "t": "o",
+     "fr": "Je t'admire parce que tu ne mens jamais.",
+     "words": [
+      "ខ្ញុំកោតសរសើរអ្នក",
+      "ព្រោះអ្នក",
+      "មិនដែល",
+      "កុហក"
+     ],
+     "km": {
+      "fr": "អ្នកតែងតែនិយាយការពិត ទោះពិបាកក៏ដោយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Sur le visage",
+      "Dans le caractère"
+     ],
+     "items": [
+      [
+       "ថ្ងាស",
+       0
+      ],
+      [
+       "ចិញ្ចើម",
+       0
+      ],
+      [
+       "ចង្កា",
+       0
+      ],
+      [
+       "ថ្ពាល់",
+       0
+      ],
+      [
+       "ស្លូត",
+       1
+      ],
+      [
+       "ឆាប់ខឹង",
+       1
+      ],
+      [
+       "រឹងក្បាល",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "លើមុខ",
+       "ក្នុងចិត្ត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il s'emporte pour un rien. »",
+     "toks": [
+      "គាត់",
+      "ស្លូត",
+      "សូម្បីតែរឿង",
+      "តូចតាច"
+     ],
+     "bad": 1,
+     "fix": "គាត់ឆាប់ខឹងសូម្បីតែរឿងតូចតាច",
+     "km": {
+      "ctx": "គេជាន់ជើងគាត់បន្តិច… គាត់ស្រែក!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le menton » en khmer.",
+     "a": [
+      "ចង្កា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅក្រោមមាត់។ បុរសខ្លះមានពុកចង្កា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងដូចគ្នាបេះបិទ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le ciel est dégagé ce matin. »",
+     "opts": [
+      "ព្រឹកនេះ មេឃស្រឡះ",
+      "ព្រឹកនេះ មេឃងងឹត",
+      "ព្រឹកនេះ មេឃធ្លាក់ភ្លៀង"
+     ],
+     "a": "ព្រឹកនេះ មេឃស្រឡះ",
+     "km": {
+      "q": "គ្មានពពកសូម្បីតែមួយ។ គេឃើញភ្នំពីចម្ងាយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នាងស្លូត តែពេលគេធ្វើបាបមិត្តនាង នាងក្លាហានណាស់",
+     "q": "Quand devient-elle courageuse ?",
+     "opts": [
+      "quand on s'en prend à ses amis",
+      "quand elle n'a pas assez dormi",
+      "quand on la félicite"
+     ],
+     "a": "quand on s'en prend à ses amis",
+     "km": {
+      "q": "នាងក្លាហានពេលណា?",
+      "opts": [
+       "ពេលគេធ្វើបាបមិត្ត",
+       "ពេលឃ្លាន",
+       "ពេលគេសរសើរ"
+      ],
+      "a": "ពេលគេធ្វើបាបមិត្ត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កាហ្វេនេះមិនក្ដៅ ហើយក៏មិន___ដែរ",
+     "fr": "Ce café n'est ni chaud ni froid.",
+     "opts": [
+      "ត្រជាក់",
+      "ក្ដៅ",
+      "ខ្មៅ"
+     ],
+     "a": "ត្រជាក់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
+     },
+     "v": "f",
+     "line": "អ្នកកោតសរសើរនរណាជាងគេ?",
+     "fr": "Qui admires-tu le plus ?",
+     "opts": [
+      "បងខ្ញុំ ទោះបីគាត់រឹងក្បាលក៏ដោយ",
+      "បងខ្ញុំ ទោះបីគាត់ជាជាន់ផ្ទាល់ដីក៏ដោយ",
+      "បងខ្ញុំ ទោះបីគាត់ជ្រុះឡេវក៏ដោយ"
+     ],
+     "a": "បងខ្ញុំ ទោះបីគាត់រឹងក្បាលក៏ដោយ"
+    },
+    {
+     "t": "o",
+     "fr": "Elle a un grain de beauté sur la joue.",
+     "words": [
+      "នាង",
+      "មានប្រជុយ",
+      "នៅលើ",
+      "ថ្ពាល់"
+     ],
+     "km": {
+      "fr": "ចំណុចខ្មៅតូចមួយ ជិតមាត់។ ពេលនាងសើច គេឃើញវា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le front » en khmer.",
+     "a": [
+      "ថ្ងាស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅលើចិញ្ចើម និងក្រោមសក់។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Chacun est différent. »",
+     "opts": [
+      "មនុស្សម្នាក់ៗខុសប្លែកពីគ្នា",
+      "មនុស្សម្នាក់ៗដូចគ្នាបេះបិទ",
+      "មនុស្សម្នាក់ៗស្អប់គ្នា"
+     ],
+     "a": "មនុស្សម្នាក់ៗខុសប្លែកពីគ្នា",
+     "km": {
+      "q": "ម្នាក់ចូលចិត្តភ្លៀង ម្នាក់ចូលចិត្តថ្ងៃ។ ល្អហើយ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់លើកចិញ្ចើម ដូច្នេះខ្ញុំដឹងថាគាត់មិនជឿ",
+     "q": "Comment sait-on qu'il doute ?",
+     "opts": [
+      "il hausse les sourcils",
+      "il croise les bras et soupire",
+      "il se tait"
+     ],
+     "a": "il hausse les sourcils",
+     "km": {
+      "q": "ម៉េចដឹងថាគាត់មិនជឿ?",
+      "opts": [
+       "ចិញ្ចើមឡើង",
+       "ដៃខ្វែង",
+       "នៅស្ងៀម"
+      ],
+      "a": "ចិញ្ចើមឡើង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ce chien est doux avec les enfants. »",
+     "toks": [
+      "ឆ្កែនេះ",
+      "កាច",
+      "ជាមួយក្មេងៗ"
+     ],
+     "bad": 1,
+     "fix": "ឆ្កែនេះស្លូតជាមួយក្មេងៗ",
+     "km": {
+      "ctx": "ក្មេងទាញត្រចៀកវា… វាគ្រាន់តែលិទ្ធដៃ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___គាត់ គាត់ធ្វើអ្វីដែលខ្ញុំមិនហ៊ាន",
+     "fr": "Je l'admire : il fait ce que je n'ose pas faire.",
+     "opts": [
+      "កោតសរសើរ",
+      "ឆាប់ខឹង",
+      "បែកគ្នា"
+     ],
+     "a": "កោតសរសើរ"
+    },
+    {
+     "t": "c",
+     "q": "« Il ne mange ni viande ni poisson. »",
+     "opts": [
+      "គាត់មិនញ៉ាំសាច់ ហើយក៏មិនញ៉ាំត្រីដែរ",
+      "គាត់ញ៉ាំតែសាច់ មិនញ៉ាំត្រីទេ",
+      "គាត់ញ៉ាំសាច់ផង ត្រីផង"
+     ],
+     "a": "គាត់មិនញ៉ាំសាច់ ហើយក៏មិនញ៉ាំត្រីដែរ",
+     "km": {
+      "q": "គាត់ញ៉ាំតែបន្លែ និងបាយប៉ុណ្ណោះ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Hansel, guetteur de la Halte",
+      "H": "Hansel, guetteur de la Halte"
+     },
+     "v": "m",
+     "line": "រូបនេះដូចអ្នកណាស់ មែនទេ?",
+     "fr": "Ce portrait te ressemble beaucoup, non ?",
+     "opts": [
+      "ដូច លើកលែងតែប្រជុយ វានៅលើថ្ពាល់ខ្ញុំ",
+      "ដូច លើកលែងតែប្រជុយ វានៅលើតុខ្ញុំ",
+      "ដូច លើកលែងតែប្រជុយ វានៅលើភ្នំខ្ញុំ"
+     ],
+     "a": "ដូច លើកលែងតែប្រជុយ វានៅលើថ្ពាល់ខ្ញុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Il a le front large et les sourcils épais.",
+     "words": [
+      "គាត់",
+      "ថ្ងាសធំ",
+      "ហើយ",
+      "ចិញ្ចើមក្រាស់"
+     ],
+     "km": {
+      "fr": "គេគូរមុខគាត់៖ ខាងលើទូលាយ ហើយមានបន្ទាត់ខ្មៅពីរ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ឆាប់ខឹង តែចិត្តល្អ"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "ថ្ងៃនេះ បងសាកគូរមុខប្អូន។",
+   "ថ្ងាសធំ ចិញ្ចើមក្រាស់ ថ្ពាល់មូល… ហើយប្រជុយមួយនៅលើ[[ចង្កា]]។ ឬលើថ្ពាល់? បងមិនប្រាកដទេ។",
+   "គេថា យើងដូចគ្នាបេះបិទ។ បងគិតថា យើងខុសប្លែកគ្នា។",
+   "បងឆាប់ខឹង ប្អូនស្លូត។ តែយើងរឹងក្បាលដូចគ្នា!",
+   "បងកោតសរសើរប្អូន ព្រោះប្អូនមិនដែល[[កុហក]]។",
+   "ពេលបងបិទភ្នែក មុខប្អូនមិនសូវស្រឡះទៀតទេ។ សូមផ្ញើរូបមួយមក។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "Aujourd'hui, j'ai essayé de dessiner ton visage.",
+   "Un grand front, des sourcils épais, des joues rondes… et un grain de beauté sur le [[menton]]. Ou sur la joue ? Je ne suis pas {r:sûr¦sûre}.",
+   "On dit qu'on se ressemble comme deux gouttes d'eau. Moi, je nous trouve différents.",
+   "Je m'emporte vite, toi tu es {h:doux¦douce}. Mais pour être têtus, on se vaut !",
+   "Je t'admire, parce que tu ne [[mens]] jamais.",
+   "Quand je ferme les yeux, ton visage n'est plus très net. Envoie-moi un portrait."
+  ],
+  "decoys": [
+   "កៅអី",
+   "ផ្លែស្វាយ"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  41,
+  43
+ ],
+ "dungeon": "brd2",
+ "act": 2,
+ "zone": {
+  "A": "Gorge des Vents brûlants",
+  "H": "Gorge des Vents brûlants"
+ }
+}

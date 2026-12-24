@@ -4,10 +4,11 @@
 // c.ng = { from, mode, trial, rival: { name, race, sex, cls, faction, level }, known, titles, mounts, craft, story, seal, tr }
 import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal } from './game.js';
 
-export const NG_IDS = Array.from({ length: 10 }, (_, i) => `a1-${String(i + 1).padStart(2, '0')}`);
+const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
+export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix unités ; acte 2 : douze lettres du Rival (une quête, un donjon, la lettre à compléter)
 let RAW = null; const COPY = {};
 export function ngInit(d, story, units) {
-  RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, story: story?.scenes || [] };
+  RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, duel2: d?.duel2, ally: d?.cthun, story: story?.scenes || [] };
   D.ng = { units, plan: RAW.plan };
   if (d?.grammar && D.grammar) D.grammar.points.push(...d.grammar);
 }
@@ -19,7 +20,7 @@ function campaign(sex, hs) {
   const id = sex + hs; if (COPY[id]) return COPY[id];
   const o = JSON.parse(agree(JSON.stringify({ u: RAW.units, d: RAW.dungeons }), sex, hs));
   o.u.forEach(u => {
-    u.quests.forEach(q => q.co?.lines.forEach(l => { if (l.v === 'R') { l.v = sex; if (sex === 'f') l.km = l.km.replace(/បាទ/g, 'ចាស'); } }));
+    u.quests.forEach(q => q.co?.lines.forEach(l => { if (l.v === 'R' || l.v === 'H') { l.v = l.v === 'R' ? sex : hs; if (l.v === 'f') l.km = l.km.replace(/បាទ/g, 'ចាស'); } }));
     addDocs(u, {});
   });
   return COPY[id] = { units: o.u, byId: Object.fromEntries(o.u.map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
@@ -40,13 +41,25 @@ export const ngReady = c => !!RAW?.units.length && !c.ng && !!c.exam?.a2?.passed
 export const ngChild = c => S.chars.find(x => x.ng?.from === c.id && !x.ng.trial);
 export const scenes = (c, id) => { const s = RAW.story.find(x => x.id === id); return s && JSON.parse(agree(JSON.stringify(s), c.ng.rival.sex, c.sex)); };
 export const sceneAfter = u => RAW.story.find(s => s.after === u)?.id;
-export const sceneList = () => RAW.story.filter(s => !s.hidden);
+// deux fins : on ne voit que la sienne, puis l'autre s'ouvre dans le journal (« Et si… ») une fois l'histoire finie
+export const sceneList = c => RAW.story.filter(s => !s.hidden && (s.if == null || c && (c.ng.story.pick?.fin === s.if || c.ng.end)));
 // Le duel : le combat (la première phase suit la classe de l'ancien héros) et les répliques du Rival
 export function duelMech(c) {
   const d = RAW.duel, p1 = { ...(d.cls[c.ng.rival.cls] || d.cls.warrior) }; delete p1.from;
   return { n: d.n, tier: d.tier, mem: d.mem, mechanic: JSON.parse(agree(JSON.stringify({ id: 'phases', name: p1.name, desc: p1.desc, km: p1.km, list: [p1, d.p2, d.p3] }), c.ng.rival.sex, c.sex)) };
 }
-export const duelLines = c => Object.fromEntries((scenes(c, 'duel')?.beats || []).map(b => [b.k, b]));
+export const duelLines = (c, id = 'duel') => Object.fromEntries((scenes(c, id)?.beats || []).map(b => [b.k, b]));
+// Le dernier duel (chapitre 5) et l'aide du Rival contre C'Thun
+export function duel2Mech(c) {
+  const d = RAW.duel2, L = JSON.parse(agree(JSON.stringify(d.list), c.ng.rival.sex, c.sex));
+  return { n: d.n, tier: d.tier, mem: d.mem, mechanic: { id: 'phases', name: L[0].name, desc: L[0].desc, km: L[0].km, list: L } };
+}
+export const allyOf = c => RAW.ally && JSON.parse(agree(JSON.stringify(RAW.ally), c.ng.rival.sex, c.sex));
+/* ---------- Acte 2 ---------- */
+export const letterDone = (c, u) => !!c.ng?.letters?.[u.id];
+export const act2 = u => !!u?.ng && u.act === 2;
+// Questions d'examen de la même unité dans la première partie : les donjons et les raids de l'acte 2 y puisent aussi
+export const baseExam = u => (D.base?.byId[u.id]?.quests || []).flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${u.id}.${q.id}.x${i}` })));
 
 /* ---------- L'Héritage : ce que le nouveau héros reçoit, calculé une seule fois ---------- */
 export function heritage(o) {

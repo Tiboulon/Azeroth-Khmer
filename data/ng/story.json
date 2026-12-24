@@ -1071,6 +1071,996 @@
      "k": "lose"
     }
    ]
+  },
+  {
+   "id": "ch4",
+   "ch": 4,
+   "after": "duel",
+   "title": "Les lettres",
+   "km": "សំបុត្រ",
+   "art": "dawn",
+   "beats": [
+    {
+     "w": "H",
+     "km": "បីថ្ងៃក្រោយការប្រកួត នៅតែគ្មានដំណឹង។",
+     "fr": "Trois jours après le tournoi, toujours aucune nouvelle."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "km": "មានសំបុត្រសម្រាប់អ្នក! ប៉ុន្តែវាចាស់ណាស់ ហើយស្រោមសំបុត្រទទេ។",
+     "fr": "Du courrier pour vous ! Mais c'est très vieux, et l'enveloppe est vide.",
+     "n": "Un messager",
+     "nk": "អ្នកនាំសារ",
+     "show": "letter"
+    },
+    {
+     "w": "H",
+     "km": "នៅខាងមុខ មានឈ្មោះខ្ញុំ។ នៅខាងក្រោយ មានអក្សរតូចៗ។",
+     "fr": "Devant, il y a mon nom. Derrière, une petite écriture."
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំបានសរសេរសំបុត្រដប់ពីរទៅប្អូនខ្ញុំ។ ខ្ញុំមិនដែលហ៊ានផ្ញើវាទេ។",
+     "fr": "J'ai écrit douze lettres {h:à mon petit frère¦à ma petite sœur}. Je n'ai jamais osé les envoyer."
+    },
+    {
+     "w": "R",
+     "km": "ឥឡូវ ខ្ញុំភ្លេចថា ខ្ញុំទុកវានៅឯណា។",
+     "fr": "Et maintenant, j'ai oublié où je les ai laissées."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់ថ្មលើស្រោមសំបុត្រ។ ថ្មក្ដៅឡើង។",
+     "fr": "J'ai posé la pierre sur l'enveloppe. Elle s'est mise à chauffer.",
+     "show": "stone",
+     "fx": "glow"
+    },
+    {
+     "w": "V",
+     "v": "H",
+     "km": "បង! បងនៅឯណា?",
+     "fr": "{r:Grand frère¦Grande sœur} ! Où es-tu ?",
+     "n": "Toi, à huit ans",
+     "nk": "អ្នក កាលអាយុប្រាំបីឆ្នាំ"
+    },
+    {
+     "w": "H",
+     "km": "នោះជាសំឡេងខ្ញុំ… កាលខ្ញុំនៅតូច។",
+     "fr": "C'était ma voix… quand j'étais {h:petit¦petite}."
+    },
+    {
+     "w": "M",
+     "km": "ពាក់កណ្ដាលថ្មរបស់អ្នក រក្សាអ្វីដែលគាត់ភ្លេច។",
+     "fr": "Ta moitié de pierre garde ce qu'{r:il¦elle} oublie."
+    },
+    {
+     "ask": 1,
+     "km": "ដើម្បីជួយគាត់ ខ្ញុំត្រូវធ្វើអ្វី?",
+     "fr": "Pour l'aider, que dois-je faire ?",
+     "opts": [
+      {
+       "km": "រកសំបុត្រដែលបាត់",
+       "fr": "retrouver les lettres perdues"
+      },
+      {
+       "km": "សរសេរសំបុត្រថ្មីមួយ",
+       "fr": "écrire une nouvelle lettre"
+      },
+      {
+       "km": "បោះថ្មចោល",
+       "fr": "jeter la pierre"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "សំបុត្រដប់ពីរ។ ខ្ញុំនឹងរកវាឲ្យឃើញទាំងអស់។",
+      "fr": "Douze lettres. Je les retrouverai toutes."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ គាត់បានសរសេររួចហើយ។ ខ្ញុំត្រូវរកសំបុត្រទាំងនោះ។",
+      "fr": "Non. {r:Il¦Elle} a déjà écrit. C'est à moi de retrouver ces lettres."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ពាក្យខ្លះនឹងបាត់។ ខ្ញុំនឹងប្រគល់វាទៅគាត់វិញ។",
+     "fr": "Il y manquera des mots. Je les lui rendrai.",
+     "art": "sunrise",
+     "show": "letter",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "e10",
+   "after": "a2-04",
+   "title": "Le portrait corrigé",
+   "km": "រូបដែលកែហើយ",
+   "art": "room",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខ្ញុំផ្ញើរូបមួយទៅគាត់។ មុខខ្ញុំថ្ងៃនេះ។",
+     "fr": "Je lui ai envoyé un portrait : mon visage d'aujourd'hui."
+    },
+    {
+     "w": "H",
+     "km": "បីថ្ងៃក្រោយ រូបនោះត្រឡប់មកវិញ នៅក្រោមទ្វារ។",
+     "fr": "Trois jours plus tard, il est revenu, glissé sous la porte.",
+     "show": "face"
+    },
+    {
+     "w": "H",
+     "km": "មាននរណាម្នាក់គូរបន្ថែមចំណុចតូចមួយ។ នៅលើថ្ពាល់។",
+     "fr": "Quelqu'un avait ajouté un petit point. Sur la joue."
+    },
+    {
+     "ask": 1,
+     "km": "ចំណុចតូចនោះជាអ្វី?",
+     "fr": "Qu'est-ce que ce petit point ?",
+     "opts": [
+      {
+       "km": "ប្រជុយ",
+       "fr": "un grain de beauté"
+      },
+      {
+       "km": "ទឹកភ្នែក",
+       "fr": "une larme"
+      },
+      {
+       "km": "រន្ធ",
+       "fr": "un trou"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "ប្រជុយខ្ញុំ។ លើកនេះ វានៅត្រូវកន្លែង។",
+      "fr": "Mon grain de beauté. Et cette fois, au bon endroit."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ វាជាប្រជុយខ្ញុំ។ លើកនេះ វានៅត្រូវកន្លែង។",
+      "fr": "Non : c'est mon grain de beauté. Et cette fois, il est au bon endroit."
+     }
+    },
+    {
+     "w": "H",
+     "km": "នៅខាងខ្នង មានអក្សរញ័រៗ។",
+     "fr": "Au dos, une écriture tremblante."
+    },
+    {
+     "w": "R",
+     "km": "ប្អូនធំហើយ។",
+     "fr": "Tu as grandi.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "គាត់មិនបានសរសេរឈ្មោះខ្ញុំទេ។ តែថ្ពាល់ខ្ញុំ គាត់នៅចាំ។",
+     "fr": "{r:Il¦Elle} n'a pas écrit mon nom. Mais ma joue, {r:il¦elle} s'en souvient encore.",
+     "show": "-"
+    }
+   ]
+  },
+  {
+   "id": "e11",
+   "after": "a2-08",
+   "title": "La une du lendemain",
+   "km": "កាសែតថ្ងៃស្អែក",
+   "art": "street",
+   "beats": [
+    {
+     "w": "V",
+     "v": "f",
+     "km": "អ្នកជាសាក្សីមែនទេ? និយាយឲ្យច្បាស់ យើងនឹងចុះផ្សាយ។",
+     "fr": "C'est vous, le témoin ? Parlez clairement, on va publier.",
+     "n": "La crieuse",
+     "nk": "អ្នកកាសែត"
+    },
+    {
+     "pick": "temoin",
+     "opts": [
+      {
+       "km": "គាត់មិនមែនជាអ្នកដុតទេ។",
+       "fr": "« Ce n'est pas {r:lui¦elle} qui a mis le feu. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "km": "ចុះភស្តុតាង?… សំបុត្រប្រាំបីច្បាប់? គ្រប់គ្រាន់ហើយ។",
+        "fr": "Et vos preuves ?… Huit lettres ? Ça suffira.",
+        "n": "La crieuse",
+        "nk": "អ្នកកាសែត"
+       }
+      },
+      {
+       "km": "គាត់ចូលក្នុងភ្លើង ដើម្បីរកខ្ញុំ។",
+       "fr": "« {r:Il¦Elle} est {r:entré¦entrée} dans les flammes pour me chercher. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "km": "រឿងនេះនឹងធ្វើឲ្យទីក្រុងទាំងមូលយំ។",
+        "fr": "Ça va faire pleurer toute la ville.",
+        "n": "La crieuse",
+        "nk": "អ្នកកាសែត"
+       }
+      },
+      {
+       "km": "គាត់ជាបងខ្ញុំ។",
+       "fr": "« C'est {r:mon grand frère¦ma grande sœur}. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "km": "បងរបស់អ្នក?… ខ្ញុំសុំទោស។ យើងខុសតាំងពីដើម។",
+        "fr": "Votre {r:frère¦sœur} ?… Je suis désolée. Nous nous sommes trompés depuis le début.",
+        "n": "La crieuse",
+        "nk": "អ្នកកាសែត"
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "ស្អែកឡើង នៅទំព័រមុខ គេសរសេរថា អាវក្រោះខ្មៅគ្មានទោសទេ។",
+     "fr": "Le lendemain, à la une, on lisait : « L'armure noire est innocente. »",
+     "show": "paper",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "នៅចុងផ្លូវ គាត់ឈរអានកាសែតនោះ។",
+     "fr": "Au bout de la rue, {r:il¦elle} était debout, en train de lire ce journal.",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "មនុស្សនេះសំណាងណាស់។ មានគេជឿគាត់។",
+     "fr": "Cette personne a bien de la chance. Quelqu'un la croit."
+    },
+    {
+     "w": "H",
+     "km": "គាត់មិនដឹងថា កាសែតនោះនិយាយពីគាត់ទេ។",
+     "fr": "{r:Il¦Elle} ne savait pas que le journal parlait {r:de lui¦d'elle}.",
+     "fx": "dark",
+     "show": "-"
+    }
+   ]
+  },
+  {
+   "id": "ch4b",
+   "after": "a2-12",
+   "title": "Ne viens pas",
+   "km": "កុំមក",
+   "art": "desert",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ទឹកខ្មៅមិនទាន់ស្ងួតទេ។ គាត់សរសេរវាម្សិលមិញ។",
+     "fr": "L'encre n'était pas sèche. {r:Il¦Elle} l'a écrite hier."
+    },
+    {
+     "w": "H",
+     "km": "នៅចុងវាលរហោស្ថាន ខ្ញុំឃើញចំណុចខ្មៅមួយ កំពុងដើរ។",
+     "fr": "Au bout du désert, j'ai vu un point noir qui marchait.",
+     "show": "walker"
+    },
+    {
+     "w": "R",
+     "km": "កុំមក!",
+     "fr": "Ne viens pas !",
+     "fx": "shake"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំរត់។ ខ្យល់បក់ខ្លាំង។ ចំណុចខ្មៅបាត់។",
+     "fr": "J'ai couru. Le vent s'est levé. Le point noir a disparu.",
+     "show": "-",
+     "fx": "dark"
+    },
+    {
+     "w": "M",
+     "km": "គាត់ចូលទ្វារហើយ។ គាត់ចង់បិទវាពីខាងក្នុង។",
+     "fr": "{r:Il¦Elle} a passé la porte. {r:Il¦Elle} veut la refermer de l'intérieur.",
+     "art": "gate"
+    },
+    {
+     "w": "H",
+     "km": "ហេតុអីខ្ញុំភ្លេចគាត់អស់ពេលយូរម្ល៉េះ?",
+     "fr": "Pourquoi l'avais-je {r:oublié¦oubliée} si longtemps ?"
+    },
+    {
+     "w": "M",
+     "km": "ថ្ងៃដែលគេបំបែកថ្ម គេក៏បំបែកការចងចាំដែរ។",
+     "fr": "Le jour où l'on a coupé la pierre, on a coupé la mémoire avec elle.",
+     "show": "halves"
+    },
+    {
+     "w": "M",
+     "km": "ពាក់កណ្ដាលរបស់អ្នក រក្សាអ្វីដែលគាត់ភ្លេច។ ពាក់កណ្ដាលរបស់គាត់ រក្សាអ្វីដែលអ្នកភ្លេច។",
+     "fr": "Ta moitié garde ce qu'{r:il¦elle} a oublié. La sienne garde ce que toi, tu as oublié."
+    },
+    {
+     "ask": 1,
+     "km": "អ្វីនៅក្នុងថ្មរបស់គាត់?",
+     "fr": "Qu'y a-t-il dans sa pierre ?",
+     "opts": [
+      {
+       "km": "អ្វីដែលខ្ញុំភ្លេច",
+       "fr": "ce que moi, j'ai oublié"
+      },
+      {
+       "km": "អ្វីដែលគាត់ភ្លេច",
+       "fr": "ce que {r:lui¦elle} a oublié"
+      },
+      {
+       "km": "អ្វីដែលភ្នែកចង់បាន",
+       "fr": "ce que l'Œil désire"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "ដូច្នេះ គាត់កាន់កុមារភាពខ្ញុំ នៅក្នុងដៃ។",
+      "fr": "Alors c'est mon enfance qu'{r:il¦elle} tient dans sa main."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ នៅក្នុងថ្មរបស់គាត់ មានកុមារភាពខ្ញុំ។",
+      "fr": "Non. Dans sa pierre, il y a mon enfance."
+     }
+    },
+    {
+     "w": "M",
+     "km": "មុនចូលទៅ គាត់បានលាក់អនុស្សាវរីយ៍បួន នៅកន្លែងដែលភ្នែកមិនហ៊ានមើល។",
+     "fr": "Avant d'entrer, {r:il¦elle} a caché quatre souvenirs, là où l'Œil n'ose pas regarder."
+    },
+    {
+     "w": "M",
+     "km": "បាតភ្លើង។ រូងនាគ។ ព្រៃជ្រៅ។ កំពូលភ្នំ។ យកវាមកវិញ ហើយទ្វារនឹងបើក។",
+     "fr": "Le fond du feu. L'antre du dragon. La jungle. Le sommet. Rapporte-les, et la porte s'ouvrira.",
+     "fx": "glow",
+     "show": "-"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "after": "mc",
+   "title": "Son nom",
+   "km": "ឈ្មោះគាត់",
+   "art": "dark",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ក្នុងផេះ មានបន្ទះដែកមួយ។ លើវា មានឈ្មោះគាត់។",
+     "fr": "Dans les cendres, une plaque de fer. Dessus, son nom.",
+     "show": "names"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំអានវាឮៗ។ ម្ដង។ ពីរដង។ បីដង។",
+     "fr": "Je l'ai lu à voix haute. Une fois. Deux fois. Trois fois."
+    },
+    {
+     "w": "H",
+     "km": "ឆ្ងាយណាស់ នៅក្រោមខ្សាច់ មាននរណាម្នាក់ងើបក្បាល។",
+     "fr": "Très loin, sous le sable, quelqu'un a relevé la tête.",
+     "art": "hall",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "មាននរណាម្នាក់… ហៅខ្ញុំ?",
+     "fr": "Quelqu'un… m'appelle ?",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "after": "ony",
+   "title": "Ton rire",
+   "km": "សំណើចអ្នក",
+   "art": "dark",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ក្នុងសំបុកនាគ មានសំបកខ្យងមួយ។",
+     "fr": "Dans le nid du dragon, il y avait un coquillage.",
+     "show": "shell"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់វាជិតត្រចៀក។ ខ្ញុំឮក្មេងម្នាក់សើច។",
+     "fr": "Je l'ai mis contre mon oreille. J'ai entendu rire un enfant."
+    },
+    {
+     "w": "V",
+     "v": "H",
+     "km": "ឃើញបងហើយ! ចេញមក! ដល់វេនខ្ញុំពួន!",
+     "fr": "{r:Trouvé¦Trouvée} ! Sors de là ! C'est à moi de me cacher !",
+     "n": "Toi, à huit ans",
+     "nk": "អ្នក កាលអាយុប្រាំបីឆ្នាំ"
+    },
+    {
+     "w": "H",
+     "km": "យូរណាស់ហើយ ដែលខ្ញុំមិនបានសើចបែបនេះ។",
+     "fr": "Il y a si longtemps que je n'ai pas ri comme ça."
+    },
+    {
+     "w": "R",
+     "km": "ចាំបន្តិច… សំណើចនេះ ខ្ញុំស្គាល់។",
+     "fr": "Attends… Ce rire, je le connais.",
+     "art": "hall",
+     "show": "R",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "after": "zg",
+   "title": "Le dernier mot de la chanson",
+   "km": "ពាក្យចុងក្រោយនៃចម្រៀង",
+   "art": "jungle",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ស្គរឈប់។ ក្នុងព្រៃស្ងាត់ ខ្ញុំច្រៀងចម្រៀងរបស់ម៉ាក់។",
+     "fr": "Les tambours se sont tus. Dans la jungle silencieuse, j'ai chanté la chanson de maman."
+    },
+    {
+     "w": "H",
+     "km": "ភ្លើងរលត់ ផ្លូវឆ្ងាយ យប់ងងឹត។ ព្រឹកឡើង យើងនៅជាមួយ…",
+     "fr": "La lampe s'éteint, la route est longue, la nuit est noire. Au matin, nous serons…"
+    },
+    {
+     "ask": 1,
+     "km": "ពាក្យចុងក្រោយជាអ្វី?",
+     "fr": "Quel est le dernier mot ?",
+     "opts": [
+      {
+       "km": "គ្នា",
+       "fr": ""
+      },
+      {
+       "km": "ភ្លើង",
+       "fr": ""
+      },
+      {
+       "km": "ផ្លូវ",
+       "fr": ""
+      }
+     ],
+     "ok": {
+      "w": "R",
+      "km": "គ្នា… ជាមួយគ្នា។ នេះជាពាក្យដែលខ្ញុំរកគ្រប់យប់។",
+      "fr": "Ensemble… C'est le mot que je cherchais toutes les nuits.",
+      "art": "hall",
+      "show": "R",
+      "fx": "glow"
+     },
+     "ko": {
+      "w": "R",
+      "km": "មិនមែនទេ… គ្នា។ ជាមួយគ្នា។ នេះជាពាក្យដែលខ្ញុំរកគ្រប់យប់។",
+      "fr": "Non… Ensemble. C'est le mot que je cherchais toutes les nuits.",
+      "art": "hall",
+      "show": "R",
+      "fx": "glow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "after": "bwl",
+   "title": "Ton visage",
+   "km": "មុខអ្នក",
+   "art": "peak",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ក្នុងពង គ្មាននាគទេ។ មានរូបគំនូរក្មេងម្នាក់ កំពុងញញឹម។",
+     "fr": "Dans l'œuf, pas de dragon. Le dessin d'un enfant qui sourit.",
+     "show": "face"
+    },
+    {
+     "w": "H",
+     "km": "ក្រដាសនោះស្ដើងណាស់ ព្រោះគេបត់វារាប់ពាន់ដង។",
+     "fr": "Le papier est devenu tout mince, à force d'être plié et déplié."
+    },
+    {
+     "w": "R",
+     "km": "បើខ្ញុំត្រូវភ្លេចអ្វីៗទាំងអស់ សូមឲ្យខ្ញុំភ្លេចមុខនេះចុងក្រោយគេ។",
+     "fr": "Si je dois tout oublier, que ce visage soit le dernier."
+    },
+    {
+     "w": "M",
+     "km": "អនុស្សាវរីយ៍ទាំងបួននៅទីនេះហើយ។ ទ្វារបើក។",
+     "fr": "Les quatre souvenirs sont là. La porte s'ouvre.",
+     "art": "gate",
+     "show": "-",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "ch": 5,
+   "after": "bwl",
+   "title": "Le dernier duel",
+   "km": "ការប្រយុទ្ធចុងក្រោយ",
+   "art": "gate",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ទ្វារធំបើកចំហ។ ខាងក្នុងត្រជាក់ ហើយស្ងាត់។",
+     "fr": "La grande porte était ouverte. À l'intérieur, il faisait froid, et tout se taisait.",
+     "art": "hall"
+    },
+    {
+     "w": "H",
+     "km": "គាត់អង្គុយនៅកណ្ដាលសាល ដាវនៅលើជង្គង់។",
+     "fr": "{r:Il¦Elle} était {r:assis¦assise} au milieu de la salle, l'épée sur les genoux.",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំបានប្រាប់ថា កុំមក។",
+     "fr": "J'avais dit de ne pas venir."
+    },
+    {
+     "pick": "porte",
+     "opts": [
+      {
+       "km": "ខ្ញុំរឹងក្បាលដូចបង។",
+       "fr": "« Je suis {h:têtu¦têtue}, comme toi. »",
+       "re": {
+        "w": "R",
+        "km": "បង… អ្នកហៅខ្ញុំថា បង?",
+        "fr": "« បង »… Tu m'appelles « បង » ?"
+       }
+      },
+      {
+       "km": "ខ្ញុំមានសំបុត្រទាំងដប់ពីរ។",
+       "fr": "« J'ai tes douze lettres. »",
+       "re": {
+        "w": "R",
+        "km": "សំបុត្រអ្វី? ខ្ញុំមិនចាំថា ខ្ញុំធ្លាប់សរសេរទេ។",
+        "fr": "Quelles lettres ? Je ne me souviens pas d'avoir écrit."
+       }
+      },
+      {
+       "km": "តោះ យើងទៅផ្ទះ។",
+       "fr": "« Viens. On rentre à la maison. »",
+       "re": {
+        "w": "R",
+        "km": "ផ្ទះ… ពាក្យនេះធ្វើឲ្យខ្ញុំឈឺចិត្ត។ ខ្ញុំមិនដឹងថាហេតុអី។",
+        "fr": "La maison… Ce mot me fait mal. Je ne sais pas pourquoi."
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "ភ្នែកគាត់ប្ដូរពណ៌។ សំឡេងគាត់ក៏ប្ដូរដែរ។",
+     "fr": "Ses yeux ont changé de couleur. Sa voix aussi.",
+     "show": "eye",
+     "fx": "dark",
+     "art": "dark"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "km": "វានៅឆ្ងាយពីឯង ដើម្បីកុំឲ្យអញឃើញឯង។ ឥឡូវ អញឃើញហើយ។",
+     "fr": "{r:Il¦Elle} restait loin de toi pour que je ne te voie pas. Maintenant, je te vois.",
+     "n": "L'Œil",
+     "nk": "ភ្នែក"
+    },
+    {
+     "w": "H",
+     "km": "ភ្នែកនោះប្រើដៃគាត់ ដើម្បីលើកដាវ។",
+     "fr": "L'Œil s'est servi de sa main pour lever l'épée.",
+     "show": "R",
+     "fx": "slash",
+     "art": "hall"
+    },
+    {
+     "w": "M",
+     "km": "ពាក្យត្រូវមួយ អនុស្សាវរីយ៍មួយត្រឡប់មកវិញ។ ពេលគាត់ចាំគ្រប់គ្រាន់ ភ្នែកនឹងលែងគាត់។",
+     "fr": "À chaque mot juste, un souvenir lui revient. Quand {r:il¦elle} en aura assez, l'Œil {r:le¦la} lâchera."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំមិនមកវាយគាត់ទេ។ ខ្ញុំមករំលឹកគាត់។",
+     "fr": "Je ne viens pas {r:le¦la} frapper. Je viens lui rappeler qui {r:il¦elle} est.",
+     "show": "stone",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "ch5b",
+   "after": "duel2",
+   "title": "Les deux moitiés",
+   "km": "ថ្មទាំងពីរ",
+   "art": "hall",
+   "must": "fin",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ដាវធ្លាក់ពីដៃគាត់។",
+     "fr": "L'épée lui est tombée des mains.",
+     "fx": "shake",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "ប្អូន?… ប្អូនធំដល់ហ្នឹងហើយ?",
+     "fr": "{h:Petit frère¦Petite sœur} ?… Tu as grandi à ce point ?",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំចង់ឆ្លើយ តែរកពាក្យមិនឃើញ។ លើកនេះ ខ្ញុំជាអ្នកខ្វះពាក្យ។",
+     "fr": "J'ai voulu répondre, sans trouver mes mots. Cette fois, c'est à moi qu'ils manquaient."
+    },
+    {
+     "w": "R",
+     "km": "ស្ដាប់បង។ យើងមានពេលតិចណាស់។ ភ្នែកភ្ញាក់ហើយ។",
+     "fr": "Écoute-moi. On a très peu de temps. L'Œil est réveillé."
+    },
+    {
+     "w": "H",
+     "km": "យើងដាក់ថ្មទាំងពីរក្បែរគ្នា។ ខ្ញុំអានវាបាន ជាលើកដំបូង។",
+     "fr": "Nous avons rapproché les deux pierres. Pour la première fois, j'ai pu tout lire.",
+     "show": "joined",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "សម្រាប់ប្អូនរបស់ខ្ញុំ កុំភ្លេច… ទោះបងភ្លេចក៏ដោយ។",
+     "fr": "« Pour {h:mon petit frère¦ma petite sœur}. N'oublie pas… même si moi, j'oublie. »"
+    },
+    {
+     "w": "R",
+     "km": "បើយើងភ្ជាប់ថ្ម អ្វីៗនឹងត្រឡប់មកវិញ៖ ផ្ទះ ម៉ាក់ ភ្លើង។ ទាំងសប្បាយ ទាំងឈឺចាប់។",
+     "fr": "Si on réunit la pierre, tout reviendra : la maison, maman, le feu. Le bonheur et la douleur."
+    },
+    {
+     "w": "R",
+     "km": "បើប្អូនឲ្យបងទៅ បងនឹងភ្លេចភ្នែក ហើយភ្នែកនឹងភ្លេចបង។ បងនឹងមានជីវិតថ្មី។ តែបងនឹងមិនស្គាល់ប្អូនទេ។",
+     "fr": "Si tu me laisses partir, j'oublierai l'Œil, et l'Œil m'oubliera. J'aurai une vie neuve. Mais je ne te reconnaitrai plus."
+    },
+    {
+     "w": "M",
+     "km": "គ្មានចម្លើយខុសទេ។ គិតឲ្យបានល្អ។",
+     "fr": "Il n'y a pas de mauvaise réponse. Prends ton temps."
+    },
+    {
+     "pick": "fin",
+     "opts": [
+      {
+       "km": "យើងភ្ជាប់ថ្មទាំងពីរ។",
+       "fr": "Réunir les deux pierres",
+       "re": {
+        "w": "R",
+        "km": "អញ្ចឹង កាន់ដៃបងឲ្យជាប់។ លើកនេះ បងមិនលែងទេ។",
+        "fr": "Alors tiens-moi bien la main. Cette fois, je ne la lâche pas.",
+        "fx": "glow"
+       }
+      },
+      {
+       "km": "ខ្ញុំឲ្យបងទៅដោយសេរី។",
+       "fr": "{r:Le¦La} laisser partir, libre",
+       "re": {
+        "w": "R",
+        "km": "អរគុណ ប្អូន។ តែមុនពេលបងភ្លេច ឲ្យបងប្រយុទ្ធក្បែរប្អូនម្ដងទៀតសិន។",
+        "fr": "Merci. Mais avant que j'oublie, laisse-moi me battre encore une fois à côté de toi.",
+        "fx": "glow"
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "យើងចុះទៅក្រោម ជាមួយគ្នា។",
+     "fr": "Nous sommes descendus. Ensemble.",
+     "show": "eye",
+     "fx": "dark",
+     "art": "dark"
+    }
+   ]
+  },
+  {
+   "id": "finA",
+   "after": "aq40",
+   "if": 0,
+   "title": "La troisième marche",
+   "km": "កាំជណ្ដើរទីបី",
+   "art": "hallc",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ភ្នែកបិទ។ លើកនេះ វាបិទមែន។",
+     "fr": "L'Œil s'est fermé. Pour de bon, cette fois.",
+     "fx": "shake"
+    },
+    {
+     "w": "R",
+     "km": "ប្អូនឮទេ? ក្នុងក្បាលបង ស្ងាត់ហើយ។",
+     "fr": "Tu entends ? Dans ma tête, tout est calme.",
+     "show": "R"
+    },
+    {
+     "w": "H",
+     "km": "យើងដើរទៅផ្ទះប្រាំពីរថ្ងៃ។ បងនិយាយមិនឈប់សោះ។",
+     "fr": "Nous sommes rentrés à pied, en sept jours. {r:Il¦Elle} n'a pas arrêté de parler.",
+     "art": "desert",
+     "show": "-"
+    },
+    {
+     "w": "R",
+     "km": "កាំជណ្ដើរទីបីនៅតែលាន់!",
+     "fr": "La troisième marche grince toujours !",
+     "art": "sunrise",
+     "show": "house"
+    },
+    {
+     "w": "H",
+     "km": "ក្នុងបន្ទប់ទីពីរ ទៀននៅភ្លឺ។ លើកនេះ មានមនុស្សនៅ។",
+     "fr": "Dans la deuxième chambre, la bougie brule. Cette fois, quelqu'un y habite.",
+     "art": "room",
+     "show": "-"
+    },
+    {
+     "w": "H",
+     "km": "យើងធ្វើសម្លរបស់ម៉ាក់។ ចុងក្រោយ យើងដាក់ស្លឹកជី។",
+     "fr": "Nous avons fait la soupe de maman. En dernier, la coriandre.",
+     "show": "bowl"
+    },
+    {
+     "ask": 1,
+     "km": "ម៉េចដឹងថាសម្លបានហើយ?",
+     "fr": "À quoi sait-on que la soupe est prête ?",
+     "opts": [
+      {
+       "km": "គាត់ភ្លក់ ហើយញញឹម",
+       "fr": "{r:Il¦Elle} goute, et {r:il¦elle} sourit"
+      },
+      {
+       "km": "ជួងរោទ៍",
+       "fr": "la cloche sonne"
+      },
+      {
+       "km": "ទឹកហៀរចេញ",
+       "fr": "l'eau déborde"
+      }
+     ],
+     "ok": {
+      "w": "R",
+      "km": "នេះហើយ! រសជាតិរបស់ម៉ាក់!",
+      "fr": "C'est ça ! C'est le gout de maman !",
+      "fx": "glow"
+     },
+     "ko": {
+      "w": "R",
+      "km": "បងភ្លក់… បងញញឹម… បានហើយ! រសជាតិរបស់ម៉ាក់!",
+      "fr": "Je goute… je souris… c'est prêt ! Le gout de maman !",
+      "fx": "glow"
+     }
+    },
+    {
+     "w": "R",
+     "km": "មើល។ បងនៅទុកឡេវនេះ។ អាវមួយមិនអាចខ្វះឡេវទេ។",
+     "fr": "Regarde. J'ai toujours le bouton. Une chemise ne peut pas rester sans bouton.",
+     "show": "button"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំយកម្ជុល និងអំបោះ។ ខាងក្រៅ ភ្លៀងធ្លាក់។ ដំបូលមិនធ្លាយទេ។",
+     "fr": "J'ai pris une aiguille et du fil. Dehors, il s'est mis à pleuvoir. Le toit ne fuyait pas."
+    },
+    {
+     "w": "M",
+     "km": "ពាក្យដែលបាត់ អ្នកបានរៀនវាឡើងវិញ សម្រាប់ពីរនាក់។",
+     "fr": "Les mots perdus, tu les as réappris pour deux.",
+     "art": "sunrise",
+     "show": "house",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "finB",
+   "after": "aq40",
+   "if": 1,
+   "title": "Le menuisier",
+   "titleF": "La menuisière",
+   "km": "ជាងឈើ",
+   "art": "hallc",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ភ្នែកបិទ។ លើកនេះ វាបិទមែន។",
+     "fr": "L'Œil s'est fermé. Pour de bon, cette fois.",
+     "fx": "shake"
+    },
+    {
+     "w": "R",
+     "km": "ប្អូនយកទាំងពីរទៅ។ ចងចាំជំនួសបងផង។",
+     "fr": "Prends les deux moitiés. Souviens-toi à ma place.",
+     "show": "joined"
+    },
+    {
+     "w": "H",
+     "km": "ព្រឹកឡើង គាត់ភ្ញាក់ ហើយមើលមេឃ ដូចជាលើកដំបូង។",
+     "fr": "Au matin, {r:il¦elle} s'est {r:réveillé¦réveillée}, et a regardé le ciel comme si c'était la première fois.",
+     "art": "desert",
+     "show": "-",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "មួយឆ្នាំក្រោយ នៅផ្សារមាត់ទន្លេ មានជាងឈើម្នាក់។",
+     "fr": "Un an plus tard, au marché du fleuve, il y a {r:un menuisier¦une menuisière}.",
+     "art": "port"
+    },
+    {
+     "w": "H",
+     "km": "គាត់ធ្វើសេះឈើតូចៗ សម្រាប់ក្មេងៗ។",
+     "fr": "{r:Il¦Elle} fabrique de petits chevaux de bois pour les enfants.",
+     "show": "horse"
+    },
+    {
+     "w": "H",
+     "km": "នៅលើសេះទាំងអស់ គាត់ឆ្លាក់ឈ្មោះដដែល។ គាត់ថា ឈ្មោះនេះពីរោះ។",
+     "fr": "Sur tous les chevaux, {r:il¦elle} grave le même prénom. Le mien. {r:Il¦Elle} dit qu'{r:il¦elle} le trouve joli."
+    },
+    {
+     "w": "R",
+     "km": "ជម្រាបសួរ! ចម្លែកណាស់ ខ្ញុំហាក់ដូចជាធ្លាប់ឃើញថ្ពាល់នេះ។",
+     "fr": "Bonjour ! C'est étrange, j'ai l'impression d'avoir déjà vu cette joue."
+    },
+    {
+     "pick": "adieu",
+     "opts": [
+      {
+       "km": "ខ្ញុំសុំសេះមួយ។",
+       "fr": "« Un cheval, s'il vous plait. »",
+       "re": {
+        "w": "R",
+        "km": "យកទៅចុះ មិនបាច់ឲ្យលុយទេ។ ខ្ញុំក៏មិនដឹងថាហេតុអី។",
+        "fr": "Prenez-le, je vous l'offre. Je ne sais même pas pourquoi."
+       }
+      },
+      {
+       "km": "ប្រហែលជាក្នុងសុបិន។",
+       "fr": "« Dans un rêve, peut-être. »",
+       "re": {
+        "w": "R",
+        "km": "ប្រហែល។ អញ្ចឹង វាជាសុបិនល្អមួយ។",
+        "fr": "Peut-être. Alors, c'était un beau rêve."
+       }
+      },
+      {
+       "km": "ចម្រៀងអ្វីហ្នឹង?",
+       "fr": "« C'est quoi, cette chanson ? »",
+       "re": {
+        "w": "R",
+        "km": "ខ្ញុំចេះវាពីដើមដល់ចប់ តែខ្ញុំមិនដឹងថា នរណាបង្រៀនខ្ញុំទេ។",
+        "fr": "Je la connais du début à la fin, mais je ne sais plus qui me l'a apprise."
+       }
+      }
+     ]
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដើរចេញ។ នៅខាងក្រោយ គាត់ច្រៀងតិចៗ។",
+     "fr": "Je suis {h:reparti¦repartie}. Derrière moi, {r:il¦elle} chantonnait.",
+     "show": "-"
+    },
+    {
+     "w": "R",
+     "km": "ព្រឹកឡើង យើងនៅជាមួយគ្នា…",
+     "fr": "« Au matin, nous serons ensemble… »",
+     "fx": "glow"
+    },
+    {
+     "w": "M",
+     "km": "ឲ្យគេទៅ ក៏ជាការស្រឡាញ់ដែរ។",
+     "fr": "Laisser partir, c'est aussi aimer.",
+     "art": "sunrise",
+     "show": "joined"
+    }
+   ]
+  },
+  {
+   "id": "duel2",
+   "hidden": 1,
+   "title": "Répliques du dernier duel",
+   "km": "ពាក្យក្នុងការប្រយុទ្ធចុងក្រោយ",
+   "art": "hall",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ចេញទៅ… មុនពេលវាយកអ្នកដែរ។",
+     "fr": "Va-t'en… avant qu'il te prenne, toi aussi.",
+     "k": "start"
+    },
+    {
+     "w": "R",
+     "km": "ពាក្យនោះ… ខ្ញុំធ្លាប់ស្គាល់វា!",
+     "fr": "Ce mot… je l'ai connu !",
+     "k": "p1"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំចាំហើយ! តែវាឃើញអ្នក!",
+     "fr": "Je me souviens ! Mais il te voit !",
+     "k": "p2"
+    },
+    {
+     "w": "R",
+     "km": "អត់ទេ… វាបាត់ម្ដងទៀតហើយ។",
+     "fr": "Non… c'est encore parti.",
+     "k": "err"
+    },
+    {
+     "w": "R",
+     "km": "អរគុណ… ពាក្យនេះជារបស់ខ្ញុំ។",
+     "fr": "Merci… Ce mot est bien à moi.",
+     "k": "back"
+    },
+    {
+     "w": "R",
+     "km": "កុំយំ។ ខ្ញុំភ្លេចរបៀបយំហើយ។ មកម្ដងទៀត។",
+     "fr": "Ne pleure pas. Moi, j'ai oublié comment on fait. Reviens.",
+     "k": "lose"
+    },
+    {
+     "w": "R",
+     "km": "ស្ពានមួយ… មានក្មេងម្នាក់គ្រវីដៃ។",
+     "fr": "Un pont… Un enfant qui agite la main.",
+     "k": "m1"
+    },
+    {
+     "w": "R",
+     "km": "សេះឈើ។ ខ្ញុំឆ្លាក់វាឲ្យនរណាម្នាក់។",
+     "fr": "Un cheval de bois. Je l'ai sculpté pour quelqu'un.",
+     "k": "m2"
+    },
+    {
+     "w": "R",
+     "km": "កាំជណ្ដើរប្រាំពីរ។ ខ្ញុំនៅរាប់បាន!",
+     "fr": "Sept marches. Je sais encore les compter !",
+     "k": "m3"
+    },
+    {
+     "w": "R",
+     "km": "ប្រជុយមួយ… នៅលើថ្ពាល់។ មែនទេ?",
+     "fr": "Un grain de beauté… sur la joue. C'est ça ?",
+     "k": "m4"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំសន្យាថា នឹងបង្រៀនវាហែលទឹក។",
+     "fr": "J'avais promis de lui apprendre à nager.",
+     "k": "m5"
+    },
+    {
+     "w": "R",
+     "km": "ស្លឹកជី! ម៉ាក់ដាក់ស្លឹកជីចុងក្រោយ!",
+     "fr": "La coriandre ! Maman mettait la coriandre en dernier !",
+     "k": "m6"
+    },
+    {
+     "w": "R",
+     "km": "យប់ភ្លើងឆេះ… នៅក្បែរអណ្ដូង… គឺអ្នក!",
+     "fr": "La nuit du feu… près du puits… c'était toi !",
+     "k": "m7"
+    }
+   ]
   }
  ]
 }

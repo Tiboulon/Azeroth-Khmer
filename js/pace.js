@@ -8,14 +8,14 @@ const nf = n => Math.round(n).toLocaleString('fr-FR');
 
 // L'unité qui suivra celle en cours, dans la même partie (le passage d'A1 à A2 se fait par l'examen, sans niveau demandé)
 export function nextUnit(c, u) {
-  const i = D.units.indexOf(D.unitById[u.id]), n = i >= 0 && D.units[i + 1]; if (n && isA1(n) === isA1(u)) return n;
+  const i = D.units.indexOf(D.unitById[u.id]), n = i >= 0 && D.units[i + 1]; if (n && (isA1(n) === isA1(u) || c.ng)) return n;
   return null;
 }
 // Ce que le reste de l'unité rapporte encore, à 2 étoiles, bonus du héros compris (sans le repos)
 export function restXP(c, u) {
   const did = dungeonOf(c, u), one = n => { const g = xpGain(c, n); return (g.total - g.rest - g.help) / (g.k < 1 ? g.k : 1); }; let t = 0;
   u.quests.forEach(q => { if (!questDone(c, u, q)) t += rewardXP(u, 'quest') * starMult(2); });
-  if (!eliteDone(c, u)) t += rewardXP(u, 'elite') * fightMult(2);
+  if (!eliteDone(c, u)) t += rewardXP(u, u.letter ? 'letter' : 'elite') * fightMult(2);
   (D.dungeons[did]?.bosses || []).forEach(b => { if (!bossDone(c, did, b)) t += rewardXP(u, 'boss', c) * fightMult(2); });
   return Math.round(one(t));
 }

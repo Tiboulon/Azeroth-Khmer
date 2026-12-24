@@ -1,0 +1,638 @@
+{
+ "id": "a2-03",
+ "code": "L-03",
+ "title": "Sept marches",
+ "intro": "La troisième lettre dessine une maison avec des mots. Deux planches manquent.",
+ "km": {
+  "title": "កាំជណ្ដើរប្រាំពីរ",
+  "intro": "សំបុត្រទីបីគូរផ្ទះដោយពាក្យ។ បាត់ក្ដារពីរ។"
+ },
+ "lexicon": [
+  [
+   "ប្រក់",
+   "couvrir (un toit)"
+  ],
+  [
+   "ជម្រក",
+   "l'abri, le refuge"
+  ],
+  [
+   "អំពូល",
+   "l'ampoule"
+  ],
+  [
+   "ស្រណុក",
+   "confortable"
+  ],
+  [
+   "កៀន",
+   "le coin (d'une pièce)"
+  ],
+  [
+   "ខ្វះខាត",
+   "manquer de tout"
+  ],
+  [
+   "គូរ",
+   "dessiner"
+  ],
+  [
+   "ល្វែង",
+   "le logement, l'appartement"
+  ],
+  [
+   "ជាន់ផ្ទាល់ដី",
+   "le rez-de-chaussée"
+  ],
+  [
+   "កាំជណ្ដើរ",
+   "la marche (d'escalier)"
+  ],
+  [
+   "ខ្យល់ចេញចូល",
+   "bien aéré"
+  ],
+  [
+   "សំបុកបក្សី",
+   "le nid d'oiseau"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Troisième lettre : sept marches",
+   "giver": {
+    "A": "Maître forgeron Burninate",
+    "H": "Maître forgeron Burninate"
+   },
+   "story": "Au fond de la forge, un mur est couvert de dessins au charbon : toujours la même maison sur pilotis. Le forgeron n'a jamais osé les effacer. Il te tend le papier trouvé au pied du mur.",
+   "km": {
+    "title": "សំបុត្រទីបី៖ កាំជណ្ដើរប្រាំពីរ",
+    "story": "នៅក្នុងរោងជាងដែក ជញ្ជាំងមួយពេញដោយគំនូរធ្យូង៖ ផ្ទះដដែលជានិច្ច។ ជាងដែកមិនហ៊ានលុបវាទេ។ គាត់ហុចក្រដាសដែលរកឃើញនៅក្រោមជញ្ជាំងនោះ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Troisième lettre",
+     "title": "សំបុត្រទីបី",
+     "lines": [
+      "ប្អូន!",
+      "នៅបន្ទាយ យើងគេងដប់នាក់ក្នុងបន្ទប់មួយ។ គ្មានបង្អួច គ្មានអំពូល។",
+      "រាល់យប់ បងគូរ ▢▢▢ របស់យើងលើជញ្ជាំង ដើម្បីកុំឲ្យភ្លេច។",
+      "ដំបូលប្រក់ស្លឹក។ កាំជណ្ដើរប្រាំពីរ។ បន្ទប់ពីរ។",
+      "កៀនខាងឆ្វេងជារបស់ប្អូន ព្រោះប្អូនចង់មើល ▢▢▢ លើមេឃ។",
+      "យើងខ្វះខាតច្រើន តែគ្មានជម្រកណាស្រណុកជាងនោះទេ។",
+      "ថ្ងៃណាមួយ បងនឹងសាងសង់វាម្ដងទៀត ឲ្យបានមាំបំផុត។"
+     ],
+     "km": {
+      "label": "សំបុត្រក្រោមជញ្ជាំង"
+     }
+    },
+    "qs": [
+     {
+      "q": "Comment dort-on à la caserne ?",
+      "opts": [
+       "à dix, sans fenêtre",
+       "dans une tente",
+       "chacun dans sa chambre"
+      ],
+      "km": {
+       "q": "នៅបន្ទាយ គេគេងយ៉ាងម៉េច?",
+       "opts": [
+        "ដប់នាក់ គ្មានបង្អួច",
+        "ក្នុងតង់",
+        "ម្នាក់មួយបន្ទប់"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi dessiner sur le mur ?",
+      "opts": [
+       "pour ne pas oublier",
+       "pour passer le temps",
+       "pour vendre des dessins"
+      ],
+      "km": {
+       "q": "គូរលើជញ្ជាំងដើម្បីអ្វី?",
+       "opts": [
+        "កុំឲ្យភ្លេច",
+        "ឲ្យឆាប់ដល់ព្រឹក",
+        "លក់គំនូរ"
+       ]
+      }
+     },
+     {
+      "q": "Que promet la fin de la lettre ?",
+      "opts": [
+       "de rebâtir la maison",
+       "d'en acheter une plus grande",
+       "de ne plus en parler"
+      ],
+      "km": {
+       "q": "ចុងសំបុត្រ សន្យាអ្វី?",
+       "opts": [
+        "សាងផ្ទះវិញ",
+        "ទិញផ្ទះធំ",
+        "លែងនិយាយពីវា"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "La nuit où il pleuvait dedans",
+    "km": {
+     "title": "យប់ដែលភ្លៀងក្នុងផ្ទះ"
+    },
+    "lines": [
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "បង! ភ្លៀងធ្លាក់លើច្រមុះខ្ញុំ!",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ដំបូលធ្លាយម្ដងទៀតហើយ។ មកកៀននេះ ស្ងួតជាង។",
+      "whok": "បង"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ចុះបង? កន្លែងបងសើមអស់។",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "បងគេងលើកាំជណ្ដើរបាន។ មានប្រាំពីរ ជ្រើសតាមចិត្ត!",
+      "whok": "បង"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "កាលណាខ្ញុំធំ ខ្ញុំសាងផ្ទះមួយ មិនធ្លាយទឹកទេ។ បន្ទប់មួយសម្រាប់បង។",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "បន្ទប់មួយសម្រាប់បង? សន្យាណា។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel est le problème ?",
+      "opts": [
+       "le toit fuit",
+       "la porte ne ferme pas",
+       "il fait trop chaud"
+      ],
+      "km": {
+       "q": "មានបញ្ហាអ្វី?",
+       "opts": [
+        "ដំបូលធ្លាយ",
+        "ទ្វារបិទមិនជិត",
+        "ក្ដៅពេក"
+       ]
+      }
+     },
+     {
+      "q": "Où dort l'ainé{r:¦e} cette nuit-là ?",
+      "opts": [
+       "sur les marches",
+       "dans le coin sec",
+       "chez le voisin"
+      ],
+      "km": {
+       "q": "យប់នោះ បងគេងឯណា?",
+       "opts": [
+        "លើជណ្ដើរ",
+        "កៀនស្ងួត",
+        "ផ្ទះអ្នកជិតខាង"
+       ]
+      }
+     },
+     {
+      "q": "Que promet l'enfant ?",
+      "opts": [
+       "une chambre pour l'autre dans sa future maison",
+       "un toit en tuiles",
+       "de ne plus pleurer"
+      ],
+      "km": {
+       "q": "ក្មេងសន្យាអ្វី?",
+       "opts": [
+        "បន្ទប់មួយឲ្យបង",
+        "ដំបូលក្បឿង",
+        "លែងយំ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ជម្រក",
+       "l'abri, le refuge"
+      ],
+      [
+       "អំពូល",
+       "l'ampoule"
+      ],
+      [
+       "គូរ",
+       "dessiner"
+      ],
+      [
+       "ល្វែង",
+       "le logement, l'appartement"
+      ],
+      [
+       "កាំជណ្ដើរ",
+       "la marche (d'escalier)"
+      ],
+      [
+       "សំបុកបក្សី",
+       "le nid d'oiseau"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Construis-la le plus solidement possible. »",
+     "opts": [
+      "សាងសង់វាឲ្យបានមាំបំផុត",
+      "សាងសង់វាឲ្យបានធំបំផុត",
+      "សាងសង់វាឲ្យបានលឿនបំផុត"
+     ],
+     "a": "សាងសង់វាឲ្យបានមាំបំផុត",
+     "km": {
+      "q": "ខ្យល់ព្យុះមកញឹកញាប់។ ផ្ទះនេះមិនត្រូវរលំទេ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងនៅជាន់ផ្ទាល់ដី ដូច្នេះមិនចាំបាច់ឡើងជណ្ដើរទេ",
+     "q": "Où habitent-ils ?",
+     "opts": [
+      "au rez-de-chaussée",
+      "au dernier étage",
+      "sur un bateau"
+     ],
+     "a": "au rez-de-chaussée",
+     "km": {
+      "q": "ពួកគេនៅឯណា?",
+      "opts": [
+       "ជាន់ក្រោមគេ",
+       "ជាន់លើគេ",
+       "លើទូក"
+      ],
+      "a": "ជាន់ក្រោមគេ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "ផ្ទះអ្នកយ៉ាងម៉េចដែរ?",
+     "fr": "Il est comment, ton logement ?",
+     "opts": [
+      "តូច តែស្រណុក ហើយខ្យល់ចេញចូល",
+      "តូច តែស្រណុក ហើយពុលរលក",
+      "តូច តែស្រណុក ហើយខានជួប"
+     ],
+     "a": "តូច តែស្រណុក ហើយខ្យល់ចេញចូល"
+    },
+    {
+     "t": "g",
+     "q": "ដំបូលផ្ទះនេះ___ស្លឹកត្នោត",
+     "fr": "Le toit de cette maison est couvert de feuilles de palmier.",
+     "opts": [
+      "ប្រក់",
+      "គូរ",
+      "ខ្វះខាត"
+     ],
+     "a": "ប្រក់"
+    },
+    {
+     "t": "o",
+     "fr": "Il dort dans un coin de la pièce.",
+     "words": [
+      "គាត់",
+      "គេង",
+      "នៅកៀន",
+      "បន្ទប់"
+     ],
+     "km": {
+      "fr": "បន្ទប់មានមនុស្សច្រើន។ គាត់រកកន្លែងតូចមួយ ជិតជញ្ជាំង។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Bon logement",
+      "Mauvais logement"
+     ],
+     "items": [
+      [
+       "ស្រណុក",
+       0
+      ],
+      [
+       "ទូលាយ",
+       0
+      ],
+      [
+       "ភ្លឺ",
+       0
+      ],
+      [
+       "ខ្យល់ចេញចូល",
+       0
+      ],
+      [
+       "ចង្អៀត",
+       1
+      ],
+      [
+       "ទុយោលេច",
+       1
+      ],
+      [
+       "គ្មានបង្អួច",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ផ្ទះល្អ",
+       "ផ្ទះមិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« L'ampoule a grillé, il fait noir. »",
+     "toks": [
+      "ជម្រក",
+      "ខូចហើយ",
+      "ងងឹតណាស់"
+     ],
+     "bad": 0,
+     "fix": "អំពូលខូចហើយងងឹតណាស់",
+     "km": {
+      "ctx": "ខ្ញុំចុចបីដង វាមិនភ្លឺទេ។ ត្រូវទិញថ្មីមួយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « dessiner » en khmer.",
+     "a": [
+      "គូរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រើខ្មៅដៃ ធ្វើរូបផ្ទះ រូបដើមឈើ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ដំបូលប្រក់ស្លឹកត្នោត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Même les oiseaux ont un abri. »",
+     "opts": [
+      "សូម្បីតែបក្សីក៏មានជម្រក",
+      "សូម្បីតែបក្សីក៏ខ្វះខាត",
+      "សូម្បីតែបក្សីក៏ចេះគូរ"
+     ],
+     "a": "សូម្បីតែបក្សីក៏មានជម្រក",
+     "km": {
+      "q": "មើលលើដើមឈើ៖ សំបុកតូចមួយ កូនបីក្នុងនោះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រួសារនេះខ្វះខាត តែពួកគេមិនដែលសុំគេទេ",
+     "q": "Que dit-on de cette famille ?",
+     "opts": [
+      "elle est pauvre mais fière",
+      "elle est riche et généreuse",
+      "elle demande toujours de l'aide"
+     ],
+     "a": "elle est pauvre mais fière",
+     "km": {
+      "q": "គេថាម៉េចពីគ្រួសារនេះ?",
+      "opts": [
+       "ក្រ តែមិនសុំគេ",
+       "មាន ហើយចិត្តល្អ",
+       "សុំជំនួយរហូត"
+      ],
+      "a": "ក្រ តែមិនសុំគេ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សរសេរឲ្យ___ច្បាស់បំផុត",
+     "fr": "Écris le plus clairement possible.",
+     "opts": [
+      "បាន",
+      "ទៅ",
+      "ខាន"
+     ],
+     "a": "បាន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lanie Reed",
+      "H": "Grisha"
+     },
+     "v": "f",
+     "line": "ល្វែងនេះនៅជាន់ទីប៉ុន្មាន?",
+     "fr": "Il est à quel étage, cet appartement ?",
+     "opts": [
+      "ជាន់ទីបី ហាសិបបួនកាំជណ្ដើរ",
+      "ជាន់ទីបី ហាសិបបួនកៅអីជណ្ដើរ",
+      "ជាន់ទីបី ហាសិបបួនអាយុជណ្ដើរ"
+     ],
+     "a": "ជាន់ទីបី ហាសិបបួនកាំជណ្ដើរ"
+    },
+    {
+     "t": "o",
+     "fr": "Reviens le plus vite possible.",
+     "words": [
+      "ត្រឡប់មកវិញ",
+      "ឲ្យបាន",
+      "លឿន",
+      "បំផុត"
+     ],
+     "km": {
+      "fr": "ខ្ញុំរង់ចាំអ្នក។ កុំឈប់តាមផ្លូវ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le nid d'oiseau » en khmer.",
+     "a": [
+      "សំបុកបក្សី"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្ទះតូចនៅលើដើមឈើ។ ខាងក្នុងមានពងបី។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Cette chambre est bien aérée. »",
+     "opts": [
+      "បន្ទប់នេះខ្យល់ចេញចូល",
+      "បន្ទប់នេះងងឹតឈឹង",
+      "បន្ទប់នេះចង្អៀតណាស់"
+     ],
+     "a": "បន្ទប់នេះខ្យល់ចេញចូល",
+     "km": {
+      "q": "បង្អួចពីរ ទល់មុខគ្នា។ មិនបាច់កង្ហារទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់គូរប្លង់ផ្ទះលើខ្សាច់ ហើយរលកលុបវា",
+     "q": "Qu'est-il arrivé au dessin ?",
+     "opts": [
+      "la mer l'a effacé",
+      "un enfant l'a déchiré",
+      "il l'a vendu"
+     ],
+     "a": "la mer l'a effacé",
+     "km": {
+      "q": "គំនូរនោះទៅណា?",
+      "opts": [
+       "រលកលុប",
+       "ក្មេងហែក",
+       "គាត់លក់"
+      ],
+      "a": "រលកលុប"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Attention, il manque une marche. »",
+     "toks": [
+      "ប្រយ័ត្ន",
+      "បាត់",
+      "អំពូល",
+      "មួយ"
+     ],
+     "bad": 2,
+     "fix": "ប្រយ័ត្នបាត់កាំជណ្ដើរមួយ",
+     "km": {
+      "ctx": "ពេលឡើងផ្ទះ មើលជើង! មួយ ពីរ បី… ហើយរន្ធ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំដាក់តុកណ្ដាលបន្ទប់ ដាក់នៅ___វិញ",
+     "fr": "Ne mets pas la table au milieu, mets-la plutôt dans le coin.",
+     "opts": [
+      "កៀន",
+      "ល្វែង",
+      "ជម្រក"
+     ],
+     "a": "កៀន"
+    },
+    {
+     "t": "c",
+     "q": "« On loue le rez-de-chaussée à un couturier. »",
+     "opts": [
+      "យើងជួលជាន់ផ្ទាល់ដីឲ្យជាងកាត់ដេរ",
+      "យើងជួលជាន់លើគេឲ្យជាងកាត់ដេរ",
+      "យើងជួលជាងកាត់ដេរឲ្យជាន់ផ្ទាល់ដី"
+     ],
+     "a": "យើងជួលជាន់ផ្ទាល់ដីឲ្យជាងកាត់ដេរ",
+     "km": {
+      "q": "គាត់នៅខាងក្រោម យើងនៅខាងលើ។ ម៉ាស៊ីនដេរលាន់ពេញថ្ងៃ!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître forgeron Burninate",
+      "H": "Maître forgeron Burninate"
+     },
+     "v": "m",
+     "line": "ហេតុអីគាត់គូរតែផ្ទះមួយ?",
+     "fr": "Pourquoi {r:ne dessinait-il¦ne dessinait-elle} qu'une seule maison ?",
+     "opts": [
+      "គាត់ថា បើឈប់គូរ វានឹងបាត់",
+      "គាត់ថា បើឈប់គូរ វានឹងប្រៃ",
+      "គាត់ថា បើឈប់គូរ វានឹងយំ"
+     ],
+     "a": "គាត់ថា បើឈប់គូរ វានឹងបាត់"
+    },
+    {
+     "t": "o",
+     "fr": "On a trouvé refuge dans une grotte.",
+     "words": [
+      "យើង",
+      "រកបាន",
+      "ជម្រក",
+      "ក្នុងរូងភ្នំ"
+     ],
+     "km": {
+      "fr": "ភ្លៀងខ្លាំងណាស់! សំណាងហើយ មានរូងភ្នំមួយ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះនេះតូច តែស្រណុក"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "នៅបន្ទាយ យើងគេងដប់នាក់ក្នុងបន្ទប់មួយ។ គ្មានបង្អួច គ្មានអំពូល។",
+   "រាល់យប់ បងគូរ[[ផ្ទះ]]របស់យើងលើជញ្ជាំង ដើម្បីកុំឲ្យភ្លេច។",
+   "ដំបូលប្រក់ស្លឹក។ កាំជណ្ដើរប្រាំពីរ។ បន្ទប់ពីរ។",
+   "កៀនខាងឆ្វេងជារបស់ប្អូន ព្រោះប្អូនចង់មើល[[ផ្កាយ]]លើមេឃ។",
+   "យើងខ្វះខាតច្រើន តែគ្មានជម្រកណាស្រណុកជាងនោះទេ។",
+   "ថ្ងៃណាមួយ បងនឹងសាងសង់វាម្ដងទៀត ឲ្យបានមាំបំផុត។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "À la caserne, on dort à dix dans une pièce. Pas de fenêtre, pas d'ampoule.",
+   "Chaque nuit, je dessine notre [[maison]] sur le mur, pour ne pas l'oublier.",
+   "Un toit de feuilles. Sept marches. Deux chambres.",
+   "Le coin de gauche était à toi, parce que tu voulais voir les [[étoiles]].",
+   "On manquait de tout, mais aucun abri n'a jamais été plus confortable.",
+   "Un jour, je la reconstruirai, la plus solide possible."
+  ],
+  "decoys": [
+   "ត្រី",
+   "សេះ"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  38,
+  41
+ ],
+ "dungeon": "brd1",
+ "act": 2,
+ "zone": {
+  "A": "Gorge des Vents brûlants",
+  "H": "Gorge des Vents brûlants"
+ }
+}

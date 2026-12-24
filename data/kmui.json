@@ -793,7 +793,40 @@
   "Mot repris !": "យកពាក្យមកវិញហើយ!",
   "Mot volé": "ពាក្យត្រូវលួច",
   "aucun mot volé": "គ្មានពាក្យត្រូវលួច",
-  "Libérer l'esprit": "ដោះលែងវិញ្ញាណ"
+  "Libérer l'esprit": "ដោះលែងវិញ្ញាណ",
+  "Lui rendre ce mot": "ប្រគល់ពាក្យនេះទៅគាត់",
+  "Lui rendre ses mots": "ប្រគល់ពាក្យទៅគាត់វិញ",
+  "Il manque un mot : touche le sien.": "បាត់ពាក្យមួយ៖ ចុចពាក្យរបស់គាត់។",
+  "Arrêter": "ឈប់",
+  "Rends-lui ses mots": "ប្រគល់ពាក្យទៅគាត់វិញ",
+  "La lettre": "សំបុត្រ",
+  "Complète · à relire et à réécouter": "ពេញលេញ · អាន និងស្ដាប់ម្ដងទៀតបាន",
+  "Elle t'attend au fond du donjon": "វារង់ចាំអ្នកនៅបាតគុក",
+  "Termine la quête pour entrer": "បញ្ចប់បេសកកម្មសិន ទើបចូលបាន",
+  "Acte 2": "វគ្គទី ២",
+  "Acte 2 · Les lettres": "វគ្គទី ២ · សំបុត្រ",
+  "Le dernier duel": "ការប្រយុទ្ធចុងក្រោយ",
+  "Rapporte les quatre souvenirs cachés dans les raids": "យកអនុស្សាវរីយ៍ទាំងបួនពី raid មកវិញសិន",
+  "Oubli": "ការភ្លេច",
+  "Lui rendre la mémoire": "ប្រគល់ការចងចាំទៅគាត់",
+  "Trois phases, une par tiers de son oubli :": "បីវគ្គ៖ មួយវគ្គសម្រាប់ការភ្លេចមួយភាគបី៖",
+  "Sa barre n'est pas sa vie : c'est son oubli. Chaque réponse juste lui rend un souvenir. Vide-la, et l'Œil lâchera prise.": "របារនេះមិនមែនជាជីវិតគាត់ទេ គឺជាការភ្លេច។ ឆ្លើយត្រូវម្ដង អនុស្សាវរីយ៍មួយត្រឡប់មកវិញ។ ពេលវាអស់ ភ្នែកនឹងលែងគាត់។",
+  "L'Œil a lâché prise": "ភ្នែកលែងគាត់ហើយ",
+  "Ses mots sont revenus": "ពាក្យរបស់គាត់ត្រឡប់មកវិញហើយ",
+  "Son mot est revenu": "ពាក្យរបស់គាត់ត្រឡប់មកវិញហើយ",
+  "Relire l'histoire": "អានរឿងម្ដងទៀត",
+  "La troisième marche": "កាំជណ្ដើរទីបី",
+  "Le menuisier": "ជាងឈើ",
+  "La menuisière": "ជាងឈើ",
+  "Les raids s'ouvrent après la douzième lettre.": "raid បើកក្រោយសំបុត្រទីដប់ពីរ។",
+  "Raid 5 · à deux": "raid ទី ៥ · ពីរនាក់",
+  "après le duel": "ក្រោយការប្រយុទ្ធ",
+  "Et si tu avais choisi l'autre fin ?": "ចុះបើអ្នកជ្រើសចុងបញ្ចប់ម្ខាងទៀត?",
+  "Bienvenue à la maison": "សូមស្វាគមន៍មកផ្ទះវិញ",
+  "Je me souviendrai": "ខ្ញុំនឹងចងចាំ",
+  "La pierre entière": "ថ្មពេញលេញ",
+  "L'autre fin se lit maintenant dans le Journal du Rival.": "ចុងបញ្ចប់ម្ខាងទៀត អានបាននៅក្នុងកំណត់ហេតុគូប្រជែង។",
+  "À deux": "ពីរនាក់"
  },
  "rx": [
   [
@@ -1859,6 +1892,82 @@
   [
    "^Le premier duel · (.+)$",
    "ការប្រយុទ្ធលើកទីមួយ · $1"
+  ],
+  [
+   "^Il manque (\\d+) mots : touche les siens\\.$",
+   "បាត់ពាក្យ #1៖ ចុចពាក្យរបស់គាត់។"
+  ],
+  [
+   "^(\\d+) mots? à remettre à sa place$",
+   "ត្រូវដាក់ពាក្យ #1 ឲ្យត្រូវកន្លែង"
+  ],
+  [
+   "^Lettre (\\d+) · rends-lui ses mots$",
+   "សំបុត្រទី #1 · ប្រគល់ពាក្យទៅគាត់វិញ"
+  ],
+  [
+   "^Le dernier duel · (.+)$",
+   "ការប្រយុទ្ធចុងក្រោយ · $1"
+  ],
+  [
+   "^(\\d+)/(\\d+) lettres$",
+   "សំបុត្រ #1/#2"
+  ],
+  [
+   "^(.+) t'attend derrière la grande porte$",
+   "$1 រង់ចាំអ្នកនៅក្រោយទ្វារធំ"
+  ],
+  [
+   "^Gagné(?: (\\d+) fois)? · ses souvenirs se revivent quand tu veux$",
+   "ឈ្នះហើយ · អ្នកអាចរស់ក្នុងអនុស្សាវរីយ៍ម្ដងទៀតបានជានិច្ច"
+  ],
+  [
+   "^Il restait (\\d+) crans? d'oubli\\. Ravive tes mots à la Stèle, puis reviens\\.$",
+   "នៅសល់ការភ្លេច #1។ រំលឹកពាក្យនៅផ្ទាំងសិលា រួចមកវិញ។"
+  ],
+  [
+   "^(.+) est rentrée? à la maison\\.$",
+   "$1 ត្រឡប់មកផ្ទះវិញហើយ។"
+  ],
+  [
+   "^(.+) sculpte des chevaux de bois au marché du fleuve\\.$",
+   "$1 ឆ្លាក់សេះឈើនៅផ្សារមាត់ទន្លេ។"
+  ],
+  [
+   "^(.+) se souvient\\.$",
+   "$1 ចាំហើយ។"
+  ],
+  [
+   "^Lettre (\\d+) sur 12\\.?$",
+   "សំបុត្រទី #1 ក្នុង ១២"
+  ],
+  [
+   "^(\\d+)/(\\d+) boss vaincus · Gantelet ouvert$",
+   "ឈ្នះបូស #1/#2 · ការប្រកួតចុងក្រោយបើកហើយ"
+  ],
+  [
+   "^(\\d+) mots rendus à (.+?)\\. Un point d'Héritage à placer\\.$",
+   "ប្រគល់ពាក្យ #1 ទៅ $2 វិញហើយ។ អ្នកមានពិន្ទុកេរដំណែល ១។"
+  ],
+  [
+   "^(\\d+) mots rendus à (.+?)\\.$",
+   "ប្រគល់ពាក្យ #1 ទៅ $2 វិញហើយ។"
+  ],
+  [
+   "^Un mot rendu à (.+?)\\. Un point d'Héritage à placer\\.$",
+   "ប្រគល់ពាក្យ ១ ទៅ $1 វិញហើយ។ អ្នកមានពិន្ទុកេរដំណែល ១។"
+  ],
+  [
+   "^Un mot rendu à (.+?)\\.$",
+   "ប្រគល់ពាក្យ ១ ទៅ $1 វិញហើយ។"
+  ],
+  [
+   "^trois fois dans le combat, appelle (.+?)\\. .+$",
+   "៣ ដងក្នុងការប្រយុទ្ធ ហៅ $1 មកជួយ។ គាត់ការពារអ្នកពីកំហុសបន្ទាប់ ហើយវាយ ២ ដង។"
+  ],
+  [
+   "^(\\d+)/12 talents · un point par lettre rendue$",
+   "ទេពកោសល្យ #1/១២ · មួយសំបុត្រ បានមួយពិន្ទុ"
   ]
  ],
  "lecon": [
@@ -2009,7 +2118,15 @@
   "Qu'entends-tu ?",
   "Quelle phrase entends-tu ?",
   "Épreuve :",
-  "Entrer"
+  "Entrer",
+  "Lui rendre ce mot",
+  "Lui rendre ses mots",
+  "Il manque un mot : touche le sien.",
+  "Arrêter",
+  "Le dernier duel",
+  "L'Œil a lâché prise",
+  "Ses mots sont revenus",
+  "Son mot est revenu"
  ],
  "pres": [
   "Continuer",
@@ -2059,6 +2176,9 @@
   "^(\\d+) mots? rendus?$",
   "^Écris « (.+) » en khmer\\.$",
   "^Quel mot veut dire « (.+) » \\?$",
-  "^Le premier duel · (.+)$"
+  "^Le premier duel · (.+)$",
+  "^Il manque (\\d+) mots : touche les siens\\.$",
+  "^Lettre (\\d+) · rends-lui ses mots$",
+  "^Le dernier duel · (.+)$"
  ]
 }

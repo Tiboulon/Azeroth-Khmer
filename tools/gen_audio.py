@@ -136,7 +136,7 @@ def collect():
 
     def add(s, v="f"):
         # Nouvelle Partie+ : le Rival et le nouveau héros parlent comme un homme ou comme une femme (« oui » : បាទ ou ចាស)
-        if v == "R":
+        if v in ("R", "H"):
             add(s, "m")
             add(s.replace("បាទ", "ចាស") if isinstance(s, str) else s, "f")
             return
@@ -145,7 +145,7 @@ def collect():
             for h in ("អាថាស", "ធ្រល"):
                 add(s.replace("ធីបូ", h), v)
             return
-        if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s:
+        if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s and "▢" not in s and "[[" not in s:
             t = clean(s)
             if t and not re.match(r"[\u17B6-\u17D3]", t) and re.search(r"[ក-ឳ]", t):
                 texts.setdefault(t, set()).add(v)
@@ -183,8 +183,14 @@ def collect():
                 # la voix suit le sexe du PNJ de chaque faction (data/wow/npcs.json) : Alliance et Horde peuvent différer
                 for nv in npc_voices(o.get("npc"), o.get("v", "f")):
                     add(o.get("line", ""), nv)
+            # lettres du Rival (Nouvelle Partie+, acte 2) : il lit chaque ligne une fois complétée ; [[mot]] = mot à rendre
+            if isinstance(o.get("letter"), dict):
+                for x in o["letter"]["lines"]:
+                    add(re.sub(r"\[\[(.*?)\]\]", r"\1", x), "R")
+                    for w in re.findall(r"\[\[(.*?)\]\]", x):
+                        add(w)
             for k, x in o.items():
-                if k == "line":
+                if k in ("line", "whok"):
                     continue
                 walk(x, v if k != "opts" or "pick" in o or "ask" in o else "f")
         elif isinstance(o, list):

@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.111.0 — Nouvelle Partie+, acte 2 : les lettres du Rival
+*24 décembre 2026*
+
+- ✉️ L'acte 2 est ouvert, dès que tu as gagné le premier duel. Le Rival est parti, mais il a laissé douze lettres. L'Œil lui prend ses mots : à chaque lettre, il en manque davantage. À toi de les remettre à leur place, puis d'écouter la lettre entière.
+- 🗺️ Douze nouvelles quêtes, chacune avec un texte et un enregistrement inédits, 144 mots et 12 fiches de grammaire. Chaque quête ouvre un donjon de l'acte II en version héroïque, avec une seconde phase pour chaque boss.
+- 🌳 Chaque lettre rendue te donne un point d'Héritage et trois pièces d'équipement renforcées. Ton héros passe du niveau 32 au niveau 60.
+- 🔥 Quatre raids héroïques : Cœur du Magma, Onyxia, Zul'Gurub et l'Aile noire, avec de nouvelles phases et les ensembles de raid renforcés. Entre deux raids, l'histoire continue.
+- ⚔️ Chapitre 5, le dernier duel : la barre du Rival n'est pas sa vie, c'est son oubli. Chaque bonne réponse lui rend un souvenir. À la fin, tu as un choix à faire, et il change la fin de l'histoire.
+- 👁️ C'Thun se combat à deux : trois fois dans le combat, tu peux appeler le Rival. Il encaisse ta prochaine erreur et frappe deux fois.
+- 🎣 Avec l'acte 2 s'ouvrent aussi la pêche en mer et les Archives pour ton héros de Nouvelle Partie+.
+- 🇰🇭 Les modes gardent leur règle : en Classique, le français est sous le khmer ; en Hardcore assisté, il s'affiche quand tu le demandes ; en Hardcore, leçons et histoire sont en khmer seul.
+- 🔊 Les voix de l'acte 2 arrivent au fil des heures. En attendant, un texte sans voix se lit à l'écran.
+
 ## 0.110.0 — Le premier duel
 *24 décembre 2026*
 

@@ -7296,5 +7296,25 @@
    "sta": 12,
    "spi": 5
   }
+ },
+ "duel2_ring": {
+  "name": "Bague de votre mère",
+  "slot": "doigt",
+  "q": 5,
+  "stats": {
+   "main": 34,
+   "sta": 38,
+   "spi": 18
+  }
+ },
+ "stone_whole": {
+  "name": "Pierre entière des deux enfants",
+  "slot": "bijou",
+  "q": 5,
+  "stats": {
+   "main": 44,
+   "sta": 38,
+   "spi": 22
+  }
  }
 }

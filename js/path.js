@@ -9,8 +9,9 @@ let UI = {};
 export const setPathUI = o => { UI = o; };
 const fac = (c, v) => v && typeof v === 'object' && !Array.isArray(v) && ('A' in v || 'H' in v) ? v[c.faction] ?? v.A : v;
 const artOf = (c, p) => { const a = fac(c, p.art); return a.startsWith('bg:') && a !== 'bg:sea' ? bgArt(a.slice(3)) : zoneArt(a === 'bg:sea' ? 'Baie-du-Butin' : a); };
+const condOf = (c, p) => c.ng ? p.cond.replace('la partie A2 commencée', 'l\'acte 2 commencé') : p.cond;   // Nouvelle Partie+ : elle a des actes
 const nameOf = (c, p) => fac(c, p.name);
-const list = () => (D.path || []).filter(p => !me()?.ng || !['a2', 'sea', 'her', 'raids'].includes(p.when));   // Nouvelle Partie+ : ces étapes viendront avec l'acte 2
+const list = () => (D.path || []).filter(p => !me()?.ng || !(me().ng.duel ? ['a2', 'her', 'raids'] : ['a2', 'sea', 'her', 'raids']).includes(p.when));   // Nouvelle Partie+ : l'arbre est hérité, et l'histoire annonce les raids
 const lvlOf = c => levelOf(c.xp).level;
 // Prochaine nouveauté : la première, dans l'ordre du chemin, qui n'est pas encore ouverte
 const nextOf = c => list().find(p => !featOpen(c, p.id) && (p.lvl >= lvlOf(c) || p.when));
@@ -19,14 +20,14 @@ const xpTo = lv => { let t = 0; for (let l = 1; l < lv; l++) t += xpToNext(l); r
 export function pathBarHTML(c) {
   const p = nextOf(c); if (!p) return '';
   const lv = lvlOf(c), prev = [...list()].reverse().find(x => x.lvl < p.lvl && featOpen(c, x.id)), a = xpTo(prev ? Math.min(prev.lvl, lv) : 1), b = xpTo(p.lvl), pc = Math.max(3, Math.min(100, (c.xp - a) / Math.max(1, b - a) * 100));
-  return `<button class="pathbar" data-path style="--pc:${p.color}">${icon(p.icon, { frame: false, size: 30, color: p.color })}<span class="grow"><span class="small muted">Prochaine nouveauté · ${p.cond ? esc(p.cond) : `niveau ${p.lvl}`}</span><b>${esc(nameOf(c, p))}</b><span class="bar"><i style="width:${pc}%"></i></span></span><i class="chev">›</i></button>`;
+  return `<button class="pathbar" data-path style="--pc:${p.color}">${icon(p.icon, { frame: false, size: 30, color: p.color })}<span class="grow"><span class="small muted">Prochaine nouveauté · ${p.cond ? esc(condOf(c, p)) : `niveau ${p.lvl}`}</span><b>${esc(nameOf(c, p))}</b><span class="bar"><i style="width:${pc}%"></i></span></span><i class="chev">›</i></button>`;
 }
 export function wirePathBar(c) { $('[data-path]')?.addEventListener('click', () => pathView(c)); }
 
 // Tout le chemin : ce qui est ouvert, ce qui vient ensuite, ce qui attend plus loin
 export async function pathView(c) {
   const nx = nextOf(c), L = list();
-  const row = p => { const on = featOpen(c, p.id), cur = p === nx; return `<button class="prow ${on ? 'on' : cur ? 'cur' : ''}" data-pw="${p.id}" style="--pc:${p.color}"><span class="plv">${on ? '✓' : p.lvl}</span>${icon(on || cur ? p.icon : 'lock', { frame: false, size: 24, color: on || cur ? p.color : '#8d8371' })}<span class="grow"><b>${esc(nameOf(c, p))}</b>${on ? '' : `<span class="small muted">${p.cond ? esc(p.cond) : `niveau ${p.lvl}`}</span>`}</span></button>`; };
+  const row = p => { const on = featOpen(c, p.id), cur = p === nx; return `<button class="prow ${on ? 'on' : cur ? 'cur' : ''}" data-pw="${p.id}" style="--pc:${p.color}"><span class="plv">${on ? '✓' : p.lvl}</span>${icon(on || cur ? p.icon : 'lock', { frame: false, size: 24, color: on || cur ? p.color : '#8d8371' })}<span class="grow"><b>${esc(nameOf(c, p))}</b>${on ? '' : `<span class="small muted">${p.cond ? esc(condOf(c, p)) : `niveau ${p.lvl}`}</span>`}</span></button>`; };
   const done = modal(`<h2>Ton chemin</h2><p class="small muted">Une nouveauté à la fois. Touche une ligne pour savoir ce qu'elle apporte.</p><div class="plist">${L.map(row).join('')}</div>`, [{ t: 'Fermer' }]);
   document.querySelector('.prow.cur')?.scrollIntoView({ block: 'center' });
   document.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => { const p = L.find(x => x.id === b.dataset.pw); modal(`<div class="center">${icon(p.icon, { size: 60, color: p.color })}</div><h2 class="center">${esc(nameOf(c, p))}</h2><p>${esc(p.what)}</p><ul class="how small">${p.gain.map(g => `<li>${esc(g)}</li>`).join('')}</ul><p class="small muted">Où : ${esc(p.where)}.</p>`, [{ t: 'Fermer' }]); });

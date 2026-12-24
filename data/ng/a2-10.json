@@ -1,0 +1,638 @@
+{
+ "id": "a2-10",
+ "code": "L-10",
+ "title": "Trop tard",
+ "intro": "La dixième lettre raconte la nuit du feu, vue de l'autre côté.",
+ "km": {
+  "title": "ហួសពេល",
+  "intro": "សំបុត្រទីដប់និទានយប់ភ្លើងឆេះ ពីម្ខាងទៀត។"
+ },
+ "lexicon": [
+  [
+   "អណ្ដាតភ្លើង",
+   "la flamme"
+  ],
+  [
+   "ធ្យូង",
+   "le charbon"
+  ],
+  [
+   "អុជភ្លើង",
+   "mettre le feu, allumer un feu"
+  ],
+  [
+   "សង្គ្រោះ",
+   "secourir"
+  ],
+  [
+   "រត់គេច",
+   "s'enfuir"
+  ],
+  [
+   "ឃាត់",
+   "retenir, empêcher de passer"
+  ],
+  [
+   "ហួសពេល",
+   "trop tard, l'heure est passée"
+  ],
+  [
+   "ហត់នឿយ",
+   "épuisé"
+  ],
+  [
+   "អស់សង្ឃឹម",
+   "désespéré"
+  ],
+  [
+   "ប្រញាប់ប្រញាល់",
+   "en toute hâte"
+  ],
+  [
+   "ខណៈពេល",
+   "pendant que (soutenu)"
+  ],
+  [
+   "លុះត្រាតែ",
+   "à condition que, sauf si"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Dixième lettre : trop tard",
+   "giver": {
+    "A": "Chromie",
+    "H": "Chromie"
+   },
+   "story": "La petite gardienne du temps a tiré cette page d'un sablier. « Je ne peux rien changer à cette nuit-là. Mais je peux te montrer le chemin qu'{r:il¦elle} a fait. »",
+   "km": {
+    "title": "សំបុត្រទីដប់៖ ហួសពេល",
+    "story": "អ្នកយាមពេលវេលាយកទំព័រនេះចេញពីនាឡិកាខ្សាច់។ « យប់នោះ ខ្ញុំប្ដូរវាមិនបានទេ។ តែខ្ញុំអាចបង្ហាញផ្លូវដែលគាត់បានទៅ »។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Dixième lettre",
+     "title": "សំបុត្រទីដប់",
+     "lines": [
+      "ប្អូន…",
+      "យប់នោះ ខ្ញុំសុបិនឃើញ ▢▢▢ ឆេះភូមិ។ ខ្ញុំឡើងសេះទាំងយប់។ បីថ្ងៃ បីយប់។",
+      "នៅព្រំដែន គេឃាត់ខ្ញុំ។ គេសួរឈ្មោះខ្ញុំ ហើយខ្ញុំឆ្លើយមិនបាន។",
+      "សេះខ្ញុំ ▢▢▢ ។ ខ្ញុំរត់។ ខ្ញុំឃើញផ្សែងពីចម្ងាយ។",
+      "ខ្ញុំចូលក្នុងអណ្ដាតភ្លើង ដើម្បីរក ▢▢▢ ។ បន្ទប់ទទេ។ ដៃខ្ញុំឆេះ។",
+      "ខ្ញុំមកមិន ▢▢▢ ទេ។",
+      "មាននរណាម្នាក់នៅក្បែរអណ្ដូង។ ខ្ញុំមើលវា… ហើយខ្ញុំ ▢▢▢ ថា ខ្ញុំមករកនរណា។"
+     ],
+     "km": {
+      "label": "ទំព័រពីនាឡិកាខ្សាច់"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qu'est-ce qui l'a poussé{r:¦e} à partir ?",
+      "opts": [
+       "un rêve",
+       "un ordre",
+       "un message"
+      ],
+      "km": {
+       "q": "អ្វីធ្វើឲ្យគាត់ចេញដំណើរ?",
+       "opts": [
+        "សុបិន",
+        "បញ្ជា",
+        "សំបុត្រ"
+       ]
+      }
+     },
+     {
+      "q": "Dans quel ordre ?",
+      "opts": [
+       "la frontière, la fumée, le puits",
+       "le puits, la fumée, la frontière",
+       "la fumée, le puits, la frontière"
+      ],
+      "km": {
+       "q": "តាមលំដាប់ណា?",
+       "opts": [
+        "ព្រំដែន ផ្សែង អណ្ដូង",
+        "អណ្ដូង ផ្សែង ព្រំដែន",
+        "ផ្សែង អណ្ដូង ព្រំដែន"
+       ]
+      }
+     },
+     {
+      "q": "Qui se tenait près du puits ?",
+      "opts": [
+       "toi, sans qu'{r:il¦elle} le sache",
+       "un soldat",
+       "celui qui a mis le feu"
+      ],
+      "km": {
+       "q": "នរណានៅក្បែរអណ្ដូង?",
+       "opts": [
+        "អ្នក តែគាត់មិនដឹង",
+        "ទាហានម្នាក់",
+        "អ្នកដុតភូមិ"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "À la frontière",
+    "km": {
+     "title": "នៅព្រំដែន"
+    },
+    "lines": [
+     {
+      "who": "Un garde",
+      "v": "m",
+      "km": "ឈប់! ឈ្មោះអី? ទៅណា?",
+      "whok": "អ្នកយាម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ទៅផ្ទះ! ប្រញាប់ណាស់! ភូមិខ្ញុំឆេះ!",
+      "whok": "បង"
+     },
+     {
+      "who": "Un garde",
+      "v": "m",
+      "km": "អ្នកណាប្រាប់អ្នក? គ្មានផ្សែងផង។ ឈ្មោះអី?",
+      "whok": "អ្នកយាម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ខ្ញុំ… ឈ្មោះ… ចាំបន្តិច… ខ្ញុំធ្លាប់ដឹង…",
+      "whok": "បង"
+     },
+     {
+      "who": "Un garde",
+      "v": "m",
+      "km": "អ្នកភ្លេចឈ្មោះខ្លួនឯង? អង្គុយនៅទីនេះដល់ព្រឹក។",
+      "whok": "អ្នកយាម"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ដល់ព្រឹក ហួសពេលហើយ! សូមអង្វរ! មានក្មេងម្នាក់នៅទីនោះ… ក្មេងម្នាក់…",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Que veut savoir le garde ?",
+      "opts": [
+       "son nom et sa destination",
+       "son âge et son métier",
+       "le prix du cheval"
+      ],
+      "km": {
+       "q": "អ្នកយាមចង់ដឹងអ្វី?",
+       "opts": [
+        "ឈ្មោះ និងទៅណា",
+        "អាយុ និងការងារ",
+        "តម្លៃសេះ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi {r:est-il retenu¦est-elle retenue} ?",
+      "opts": [
+       "{r:il¦elle} a oublié son propre nom",
+       "{r:il¦elle} n'a pas d'argent",
+       "{r:il¦elle} porte une arme"
+      ],
+      "km": {
+       "q": "ហេតុអីគេឃាត់គាត់?",
+       "opts": [
+        "ភ្លេចឈ្មោះខ្លួនឯង",
+        "គ្មានលុយ",
+        "មានដាវ"
+       ]
+      }
+     },
+     {
+      "q": "Jusqu'à quand doit-{r:il¦elle} attendre ?",
+      "opts": [
+       "jusqu'au matin",
+       "une heure",
+       "jusqu'à la pluie"
+      ],
+      "km": {
+       "q": "គាត់ត្រូវចាំដល់ពេលណា?",
+       "opts": [
+        "ព្រឹក",
+        "មួយម៉ោង",
+        "ពេលភ្លៀង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "អណ្ដាតភ្លើង",
+       "la flamme"
+      ],
+      [
+       "ធ្យូង",
+       "le charbon"
+      ],
+      [
+       "សង្គ្រោះ",
+       "secourir"
+      ],
+      [
+       "រត់គេច",
+       "s'enfuir"
+      ],
+      [
+       "ហត់នឿយ",
+       "épuisé"
+      ],
+      [
+       "ឃាត់",
+       "retenir, empêcher de passer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On est arrivés à temps. »",
+     "opts": [
+      "យើងមកទាន់",
+      "យើងមកមិនទាន់",
+      "យើងមិនទាន់មក"
+     ],
+     "a": "យើងមកទាន់",
+     "km": {
+      "q": "រទេះភ្លើងនៅទីនេះ! មួយនាទីទៀត វាចេញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គេសង្គ្រោះក្មេងបីនាក់ចេញពីផ្ទះដែលកំពុងឆេះ",
+     "q": "Qu'a-t-on fait ?",
+     "opts": [
+      "on a sauvé trois enfants",
+      "on a arrêté trois voleurs",
+      "on a éteint trois feux"
+     ],
+     "a": "on a sauvé trois enfants",
+     "km": {
+      "q": "គេបានធ្វើអ្វី?",
+      "opts": [
+       "ជួយក្មេងបីនាក់",
+       "ចាប់ចោរបីនាក់",
+       "ពន្លត់ភ្លើងបីកន្លែង"
+      ],
+      "a": "ជួយក្មេងបីនាក់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "ម៉េចក៏គាត់មកមិនទាន់?",
+     "fr": "Pourquoi n'est-{r:il pas arrivé¦elle pas arrivée} à temps ?",
+     "opts": [
+      "គេឃាត់គាត់នៅព្រំដែន ជិតមួយយប់",
+      "គេហាន់គាត់នៅព្រំដែន ជិតមួយយប់",
+      "គេគូរគាត់នៅព្រំដែន ជិតមួយយប់"
+     ],
+     "a": "គេឃាត់គាត់នៅព្រំដែន ជិតមួយយប់"
+    },
+    {
+     "t": "g",
+     "q": "___ហើយ ហាងបិទអស់",
+     "fr": "C'est trop tard, tout est fermé.",
+     "opts": [
+      "ហួសពេល",
+      "ខណៈពេល",
+      "លុះត្រាតែ"
+     ],
+     "a": "ហួសពេល"
+    },
+    {
+     "t": "o",
+     "fr": "Il est parti en toute hâte, sans manger.",
+     "words": [
+      "គាត់ចេញទៅ",
+      "ទាំងប្រញាប់ប្រញាល់",
+      "ដោយមិន",
+      "ញ៉ាំបាយ"
+     ],
+     "km": {
+      "fr": "ចានបាយនៅក្ដៅ។ ទ្វារនៅចំហ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le feu",
+      "Le corps fatigué"
+     ],
+     "items": [
+      [
+       "អណ្ដាតភ្លើង",
+       0
+      ],
+      [
+       "ធ្យូង",
+       0
+      ],
+      [
+       "ផ្សែង",
+       0
+      ],
+      [
+       "អុជភ្លើង",
+       0
+      ],
+      [
+       "ហត់នឿយ",
+       1
+      ],
+      [
+       "ងងុយ",
+       1
+      ],
+      [
+       "អស់កម្លាំង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ភ្លើង",
+       "ខ្លួនអស់កម្លាំង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le voleur s'est enfui par la fenêtre. »",
+     "toks": [
+      "ចោរ",
+      "សង្គ្រោះ",
+      "តាម",
+      "បង្អួច"
+     ],
+     "bad": 1,
+     "fix": "ចោររត់គេចតាមបង្អួច",
+     "km": {
+      "ctx": "ម្ចាស់ផ្ទះភ្ញាក់! ចោរលោតចុះ ហើយបាត់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la flamme » en khmer.",
+     "a": [
+      "អណ្ដាតភ្លើង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាក្ដៅ វារាំ វាមានពណ៌ក្រហមលឿង។ (អណ្ដាត…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំមកមិនទាន់ទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je n'irai qu'à condition que tu viennes. »",
+     "opts": [
+      "ខ្ញុំទៅ លុះត្រាតែអ្នកទៅដែរ",
+      "ខ្ញុំទៅ ទោះបីអ្នកមិនទៅ",
+      "ខ្ញុំទៅ ខណៈពេលអ្នកគេង"
+     ],
+     "a": "ខ្ញុំទៅ លុះត្រាតែអ្នកទៅដែរ",
+     "km": {
+      "q": "បើអ្នកនៅផ្ទះ ខ្ញុំក៏នៅផ្ទះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខណៈពេលគេគេង ខ្យល់យកអណ្ដាតភ្លើងទៅផ្ទះជិតខាង",
+     "q": "Comment le feu a-t-il gagné la maison voisine ?",
+     "opts": [
+      "poussé par le vent",
+      "allumé par un voleur",
+      "à cause d'une lampe"
+     ],
+     "a": "poussé par le vent",
+     "km": {
+      "q": "ភ្លើងទៅផ្ទះជិតខាងយ៉ាងម៉េច?",
+      "opts": [
+       "ខ្យល់យកទៅ",
+       "ចោរអុជ",
+       "ចង្កៀង"
+      ],
+      "a": "ខ្យល់យកទៅ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "រត់លឿនឡើង យើងនៅចាប់គាត់___",
+     "fr": "Cours plus vite, on peut encore le rattraper.",
+     "opts": [
+      "ទាន់",
+      "ខាន",
+      "លែង"
+     ],
+     "a": "ទាន់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Alchimiste Arbington",
+      "H": "Apothicaire Dithers"
+     },
+     "v": "m",
+     "line": "ដៃអ្នកឆេះយ៉ាងម៉េចបាន?",
+     "fr": "Comment t'es-tu brulé la main ?",
+     "opts": [
+      "ខ្ញុំយកធ្យូងចេញ ដើម្បីរកបងខ្ញុំ",
+      "ខ្ញុំយកវែកចេញ ដើម្បីរកបងខ្ញុំ",
+      "ខ្ញុំយកសន្លឹកឆ្នោតចេញ ដើម្បីរកបងខ្ញុំ"
+     ],
+     "a": "ខ្ញុំយកធ្យូងចេញ ដើម្បីរកបងខ្ញុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Personne ne pouvait l'empêcher de partir.",
+     "words": [
+      "គ្មាននរណា",
+      "អាចឃាត់",
+      "គាត់",
+      "មិនឲ្យទៅ"
+     ],
+     "km": {
+      "fr": "ម្ដាយយំ មិត្តទាញដៃ។ គាត់នៅតែឡើងសេះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le charbon » en khmer.",
+     "a": [
+      "ធ្យូង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ឈើឆេះហើយ ខ្មៅ។ គេប្រើវាអាំងត្រី។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Après trois jours de marche, ils étaient épuisés. »",
+     "opts": [
+      "ក្រោយដើរបីថ្ងៃ ពួកគេហត់នឿយណាស់",
+      "ក្រោយដើរបីថ្ងៃ ពួកគេសប្បាយណាស់",
+      "មុនដើរបីថ្ងៃ ពួកគេហត់នឿយណាស់"
+     ],
+     "a": "ក្រោយដើរបីថ្ងៃ ពួកគេហត់នឿយណាស់",
+     "km": {
+      "q": "ជើងលែងចង់ទៅមុខ។ ពួកគេដួលលើស្មៅ ហើយគេង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់អស់សង្ឃឹម តែមិត្តម្នាក់អង្គុយកំដរគាត់ពេញមួយយប់",
+     "q": "Qui l'a aidé ?",
+     "opts": [
+      "un ami resté toute la nuit",
+      "un médecin de passage",
+      "personne"
+     ],
+     "a": "un ami resté toute la nuit",
+     "km": {
+      "q": "នរណាជួយគាត់?",
+      "opts": [
+       "មិត្តនៅកំដរ",
+       "ពេទ្យ",
+       "គ្មានអ្នកណា"
+      ],
+      "a": "មិត្តនៅកំដរ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "Qui a mis le feu au champ ?",
+     "toks": [
+      "នរណា",
+      "សង្គ្រោះ",
+      "នៅវាលស្រែ?"
+     ],
+     "bad": 1,
+     "fix": "នរណាអុជភ្លើងនៅវាលស្រែ?",
+     "km": {
+      "ctx": "ផ្សែងឡើងពីស្មៅស្ងួត។ មាននរណាម្នាក់ធ្វើ!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំអាន___អ្នកចម្អិន",
+     "fr": "Je lis pendant que tu cuisines.",
+     "opts": [
+      "ខណៈពេល",
+      "លុះត្រាតែ",
+      "ហួសពេល"
+     ],
+     "a": "ខណៈពេល"
+    },
+    {
+     "t": "c",
+     "q": "« On n'aura pas fini à temps. »",
+     "opts": [
+      "យើងធ្វើមិនទាន់ទេ",
+      "យើងមិនទាន់ធ្វើទេ",
+      "យើងធ្វើទាន់"
+     ],
+     "a": "យើងធ្វើមិនទាន់ទេ",
+     "km": {
+      "q": "នៅសល់ដប់ទំព័រ តែម៉ោងអស់ហើយ!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Chromie",
+      "H": "Chromie"
+     },
+     "v": "f",
+     "line": "បើអ្នកអាចត្រឡប់ទៅយប់នោះវិញ?",
+     "fr": "Et si tu pouvais retourner à cette nuit-là ?",
+     "opts": [
+      "ខ្ញុំនឹងស្រែក៖ បង! ខ្ញុំនៅក្បែរអណ្ដូង!",
+      "ខ្ញុំនឹងស្រែក៖ បង! ខ្ញុំនៅក្បែរថ្ពាល់!",
+      "ខ្ញុំនឹងស្រែក៖ បង! ខ្ញុំនៅក្បែរប្រហុក!"
+     ],
+     "a": "ខ្ញុំនឹងស្រែក៖ បង! ខ្ញុំនៅក្បែរអណ្ដូង!"
+    },
+    {
+     "t": "o",
+     "fr": "Il n'était pas trop tard pour le sauver.",
+     "words": [
+      "នៅមិនទាន់",
+      "ហួសពេល",
+      "ដើម្បី",
+      "សង្គ្រោះគាត់ទេ"
+     ],
+     "km": {
+      "fr": "បេះដូងនៅដើរ! ហៅពេទ្យ លឿនឡើង!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គេឃាត់គាត់នៅព្រំដែន"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន…",
+   "យប់នោះ ខ្ញុំសុបិនឃើញ[[ភ្លើង]]ឆេះភូមិ។ ខ្ញុំឡើងសេះទាំងយប់។ បីថ្ងៃ បីយប់។",
+   "នៅព្រំដែន គេឃាត់ខ្ញុំ។ គេសួរឈ្មោះខ្ញុំ ហើយខ្ញុំឆ្លើយមិនបាន។",
+   "សេះខ្ញុំ[[ស្លាប់]]។ ខ្ញុំរត់។ ខ្ញុំឃើញផ្សែងពីចម្ងាយ។",
+   "ខ្ញុំចូលក្នុងអណ្ដាតភ្លើង ដើម្បីរក[[ប្អូន]]។ បន្ទប់ទទេ។ ដៃខ្ញុំឆេះ។",
+   "ខ្ញុំមកមិន[[ទាន់]]ទេ។",
+   "មាននរណាម្នាក់នៅក្បែរអណ្ដូង។ ខ្ញុំមើលវា… ហើយខ្ញុំ[[ភ្លេច]]ថា ខ្ញុំមករកនរណា។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur}…",
+   "Cette nuit-là, j'ai rêvé que le [[feu]] prenait le village. J'ai sauté à cheval en pleine nuit. Trois jours, trois nuits.",
+   "À la frontière, on m'a {r:retenu¦retenue}. On m'a demandé mon nom, et je n'ai pas su répondre.",
+   "Mon cheval est [[mort]]. J'ai couru. J'ai vu la fumée de loin.",
+   "Je suis {r:entré¦entrée} dans les flammes pour te chercher, [[toi]]. La chambre était vide. Ma main a brulé.",
+   "Je ne suis pas {r:arrivé¦arrivée} à [[temps]].",
+   "Il y avait quelqu'un près du puits. Je l'ai regardé… et j'ai [[oublié]] qui j'étais {r:venu¦venue} chercher."
+  ],
+  "decoys": [
+   "កាសែត",
+   "ញ៉ាំ"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  53,
+  55
+ ],
+ "dungeon": "scholo",
+ "act": 2,
+ "zone": {
+  "A": "Maleterres de l'Ouest",
+  "H": "Maleterres de l'Ouest"
+ }
+}

@@ -1,0 +1,637 @@
+{
+ "id": "a2-05",
+ "code": "L-05",
+ "title": "Un jour",
+ "intro": "La cinquième lettre est la plus heureuse. C'est la plus difficile à lire.",
+ "km": {
+  "title": "ថ្ងៃណាមួយ",
+  "intro": "សំបុត្រទីប្រាំសប្បាយជាងគេ។ ហើយវាពិបាកអានជាងគេដែរ។"
+ },
+ "lexicon": [
+  [
+   "ក្ដីសង្ឃឹម",
+   "l'espoir"
+  ],
+  [
+   "ថ្ងៃណាមួយ",
+   "un jour (dans l'avenir)"
+  ],
+  [
+   "ប្ដេជ្ញា",
+   "se jurer de, être résolu à"
+  ],
+  [
+   "ជឿជាក់",
+   "avoir confiance, être convaincu"
+  ],
+  [
+   "រីកចម្រើន",
+   "prospérer, se développer"
+  ],
+  [
+   "ដាំដុះ",
+   "cultiver (la terre)"
+  ],
+  [
+   "ក្លាយជាការពិត",
+   "se réaliser"
+  ],
+  [
+   "ចាស់ទៅ",
+   "vieillir"
+  ],
+  [
+   "ព្យាករណ៍",
+   "prédire"
+  ],
+  [
+   "ស្ងប់សុខ",
+   "paisible"
+  ],
+  [
+   "សម្ងំ",
+   "rester tranquille, se tapir"
+  ],
+  [
+   "កូនឈើ",
+   "le jeune arbre"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Cinquième lettre : un jour",
+   "giver": {
+    "A": "Narain, devin de Tanaris",
+    "H": "Narain, devin de Tanaris"
+   },
+   "story": "Le devin a lu l'avenir de milliers de gens, mais ce papier-là lui résiste : l'avenir qu'il raconte est déjà passé. Il te le rend, un peu gêné.",
+   "km": {
+    "title": "សំបុត្រទីប្រាំ៖ ថ្ងៃណាមួយ",
+    "story": "គ្រូទាយធ្លាប់មើលអនាគតមនុស្សរាប់ពាន់ តែក្រដាសនេះពិបាកណាស់៖ អនាគតដែលវានិទាន កន្លងផុតទៅហើយ។ គាត់ប្រគល់វាឲ្យអ្នកវិញ ទាំងអៀនបន្តិច។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Cinquième lettre",
+     "title": "សំបុត្រទីប្រាំ",
+     "lines": [
+      "ប្អូន!",
+      "ចប់សង្គ្រាម ចាំយើងរស់នៅជាមួយគ្នាវិញ។",
+      "បងនឹងធ្វើជាងឈើ។ ប្អូននឹងដាំដុះនៅក្រោយផ្ទះ។",
+      "បងប្ដេជ្ញាថា បងនឹងបង្រៀនប្អូន ▢▢▢ ព្រោះប្អូនខ្លាចទឹកជ្រៅ។",
+      "បន្តិចម្ដងៗ ភូមិយើងនឹងរីកចម្រើន។ មាន ▢▢▢ រៀនមួយ មានផ្លូវល្អ។",
+      "ពេលយើងចាស់ទៅ យើងអង្គុយមើល ▢▢▢ ហើយសើចរឿងចាស់ៗ។",
+      "បងជឿជាក់ថា ថ្ងៃណាមួយ វានឹងក្លាយជាការពិត។"
+     ],
+     "km": {
+      "label": "សំបុត្រនៅលើតុគ្រូទាយ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Quand vivront-ils de nouveau ensemble ?",
+      "opts": [
+       "une fois la guerre finie",
+       "dès le mois prochain",
+       "quand ils seront riches"
+      ],
+      "km": {
+       "q": "ពេលណាពួកគេរស់នៅជាមួយគ្នាវិញ?",
+       "opts": [
+        "ក្រោយសង្គ្រាម",
+        "ខែក្រោយ",
+        "ពេលមានលុយ"
+       ]
+      }
+     },
+     {
+      "q": "De quoi l'enfant a-t-il peur ?",
+      "opts": [
+       "de l'eau profonde",
+       "du noir",
+       "des soldats"
+      ],
+      "km": {
+       "q": "ក្មេងខ្លាចអ្វី?",
+       "opts": [
+        "ទឹកជ្រៅ",
+        "ងងឹត",
+        "ទាហាន"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le ton de cette lettre ?",
+      "opts": [
+       "confiant",
+       "furieux",
+       "moqueur"
+      ],
+      "km": {
+       "q": "សំបុត្រនេះមានអារម្មណ៍យ៉ាងម៉េច?",
+       "opts": [
+        "មានសង្ឃឹម",
+        "ខឹង",
+        "ចំអក"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Deux soldats sous la pluie",
+    "km": {
+     "title": "ទាហានពីរនាក់ក្រោមភ្លៀង"
+    },
+    "lines": [
+     {
+      "who": "Un camarade",
+      "v": "m",
+      "km": "ម្ដងទៀតហើយ! អ្នកសរសេរសំបុត្ររាល់យប់។",
+      "whok": "មិត្តទាហាន"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ចប់សង្គ្រាម ចាំខ្ញុំឈប់សរសេរ។",
+      "whok": "បង"
+     },
+     {
+      "who": "Un camarade",
+      "v": "m",
+      "km": "ចុះពេលនោះ អ្នកធ្វើអ្វី?",
+      "whok": "មិត្តទាហាន"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ធ្វើតុ ធ្វើកៅអី។ ហើយបង្រៀនប្អូនហែលទឹក។",
+      "whok": "បង"
+     },
+     {
+      "who": "Un camarade",
+      "v": "m",
+      "km": "ប្រយ័ត្ន។ ពាក្យថ្ងៃណាមួយ គ្រោះថ្នាក់ណាស់។ មិត្តខ្ញុំបីនាក់ធ្លាប់និយាយវា។",
+      "whok": "មិត្តទាហាន"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "ខ្ញុំដឹង។ ដូច្នេះហើយ ខ្ញុំសរសេរវា។ អ្វីដែលសរសេរ មិនងាយបាត់ទេ។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quel métier veut-{r:il¦elle} faire ?",
+      "opts": [
+       "menuisier",
+       "pêcheur",
+       "maitre-nageur"
+      ],
+      "km": {
+       "q": "គាត់ចង់ធ្វើការអ្វី?",
+       "opts": [
+        "ជាងឈើ",
+        "អ្នកនេសាទ",
+        "គ្រូហែលទឹក"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi le camarade se méfie-t-il de « un jour » ?",
+      "opts": [
+       "trois de ses amis l'ont dit avant de disparaitre",
+       "cela porte bonheur",
+       "il ne sait pas l'écrire"
+      ],
+      "km": {
+       "q": "ហេតុអីមិត្តខ្លាចពាក្យ « ថ្ងៃណាមួយ »?",
+       "opts": [
+        "មិត្តបីនាក់ធ្លាប់និយាយ",
+        "វានាំសំណាង",
+        "គាត់មិនចេះសរសេរវា"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi écrire ?",
+      "opts": [
+       "ce qui est écrit s'efface moins vite",
+       "pour devenir célèbre",
+       "parce que c'est obligatoire"
+      ],
+      "km": {
+       "q": "ហេតុអីត្រូវសរសេរ?",
+       "opts": [
+        "អ្វីដែលសរសេរ ពិបាកបាត់",
+        "ចង់ល្បី",
+        "គេបង្ខំ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្ដីសង្ឃឹម",
+       "l'espoir"
+      ],
+      [
+       "ប្ដេជ្ញា",
+       "se jurer de, être résolu à"
+      ],
+      [
+       "រីកចម្រើន",
+       "prospérer, se développer"
+      ],
+      [
+       "ដាំដុះ",
+       "cultiver (la terre)"
+      ],
+      [
+       "ព្យាករណ៍",
+       "prédire"
+      ],
+      [
+       "កូនឈើ",
+       "le jeune arbre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On en reparlera quand tu auras mangé. »",
+     "opts": [
+      "ញ៉ាំបាយហើយ ចាំយើងនិយាយគ្នា",
+      "យើងនិយាយគ្នាហើយ ចាំញ៉ាំបាយ",
+      "កុំញ៉ាំបាយ យើងនិយាយគ្នាសិន"
+     ],
+     "a": "ញ៉ាំបាយហើយ ចាំយើងនិយាយគ្នា",
+     "km": {
+      "q": "បាយមុន រឿងធំក្រោយ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើថែទាំកូនឈើនេះល្អ ដប់ឆ្នាំទៀត អ្នកមានម្លប់",
+     "q": "Que faut-il faire pour avoir de l'ombre ?",
+     "opts": [
+      "bien s'occuper du jeune arbre",
+      "acheter un parasol",
+      "attendre le soir"
+     ],
+     "a": "bien s'occuper du jeune arbre",
+     "km": {
+      "q": "ចង់បានម្លប់ ត្រូវធ្វើអ្វី?",
+      "opts": [
+       "ថែកូនឈើ",
+       "ទិញឆ័ត្រ",
+       "ចាំល្ងាច"
+      ],
+      "a": "ថែកូនឈើ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "អ្នកជឿលើអនាគតទេ?",
+     "fr": "Tu crois en l'avenir ?",
+     "opts": [
+      "ជឿ តែខ្ញុំជឿជាក់លើដៃខ្ញុំជាង",
+      "ជឿ តែខ្ញុំជឿជាក់លើថ្ពាល់ខ្ញុំជាង",
+      "ជឿ តែខ្ញុំជឿជាក់លើអំពូលខ្ញុំជាង"
+     ],
+     "a": "ជឿ តែខ្ញុំជឿជាក់លើដៃខ្ញុំជាង"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ថាមិនជក់បារីទៀតទេ",
+     "fr": "Je me suis juré de ne plus fumer.",
+     "opts": [
+      "ប្ដេជ្ញា",
+      "ព្យាករណ៍",
+      "ដាំដុះ"
+     ],
+     "a": "ប្ដេជ្ញា"
+    },
+    {
+     "t": "o",
+     "fr": "Un jour, son rêve se réalisera.",
+     "words": [
+      "ថ្ងៃណាមួយ",
+      "សុបិនរបស់គាត់",
+      "នឹងក្លាយ",
+      "ជាការពិត"
+     ],
+     "km": {
+      "fr": "គាត់ធ្វើការរាល់ថ្ងៃ។ ខ្ញុំជឿថាគាត់នឹងបាន។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Une vie tranquille",
+      "Une vie agitée"
+     ],
+     "items": [
+      [
+       "ស្ងប់សុខ",
+       0
+      ],
+      [
+       "ដាំដុះ",
+       0
+      ],
+      [
+       "សន្តិភាព",
+       0
+      ],
+      [
+       "សម្រាក",
+       0
+      ],
+      [
+       "សង្គ្រាម",
+       1
+      ],
+      [
+       "រត់គេច",
+       1
+      ],
+      [
+       "ព្យុះ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ជីវិតស្ងប់",
+       "ជីវិតវឹកវរ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La ville se développe vite. »",
+     "toks": [
+      "ទីក្រុងនេះ",
+      "ចាស់ទៅ",
+      "យ៉ាងលឿន"
+     ],
+     "bad": 1,
+     "fix": "ទីក្រុងនេះរីកចម្រើនយ៉ាងលឿន",
+     "km": {
+      "ctx": "ឆ្នាំមុន គ្មានផ្លូវទេ។ ឥឡូវ មានសាលា មានពេទ្យ មានផ្សារធំ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'espoir » en khmer.",
+     "a": [
+      "ក្ដីសង្ឃឹម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលនៅសល់ ពេលអ្វីៗបាត់អស់។ (ក្ដី…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ចប់សង្គ្រាម ចាំយើងជួបគ្នា"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« On vieillira ensemble. »",
+     "opts": [
+      "យើងនឹងចាស់ទៅជាមួយគ្នា",
+      "យើងនឹងធំឡើងជាមួយគ្នា",
+      "យើងនឹងលាចាកជាមួយគ្នា"
+     ],
+     "a": "យើងនឹងចាស់ទៅជាមួយគ្នា",
+     "km": {
+      "q": "ខ្ញុំសក់ស អ្នកក៏សក់ស។ យើងនៅតែអង្គុយលើកៅអីនេះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គេព្យាករណ៍ថា ឆ្នាំនេះ ទឹកឡើងខ្ពស់ជាងឆ្នាំមុន",
+     "q": "Que prévoit-on ?",
+     "opts": [
+      "une crue plus forte",
+      "une grande sécheresse",
+      "une bonne récolte"
+     ],
+     "a": "une crue plus forte",
+     "km": {
+      "q": "គេទាយថាម៉េច?",
+      "opts": [
+       "ទឹកកាន់តែខ្ពស់",
+       "រាំងស្ងួត",
+       "ស្រូវល្អ"
+      ],
+      "a": "ទឹកកាន់តែខ្ពស់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ភ្លៀងឈប់ ___យើងចេញ",
+     "fr": "On sortira quand la pluie aura cessé.",
+     "opts": [
+      "ចាំ",
+      "ខាន",
+      "ពី"
+     ],
+     "a": "ចាំ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Pikzi, pilote de fusée",
+      "H": "Pikzi, pilote de fusée"
+     },
+     "v": "f",
+     "line": "អ្នកធ្វើអ្វី ពេលឈប់ធ្វើការ?",
+     "fr": "Que feras-tu quand tu arrêteras de travailler ?",
+     "opts": [
+      "ខ្ញុំទៅដាំដុះ រស់នៅស្ងប់សុខក្បែរទន្លេ",
+      "ខ្ញុំទៅលេបថ្នាំ រស់នៅស្ងប់សុខក្បែរទន្លេ",
+      "ខ្ញុំទៅខានជួប រស់នៅស្ងប់សុខក្បែរទន្លេ"
+     ],
+     "a": "ខ្ញុំទៅដាំដុះ រស់នៅស្ងប់សុខក្បែរទន្លេ"
+    },
+    {
+     "t": "o",
+     "fr": "Ne perds pas espoir, on y est presque.",
+     "words": [
+      "កុំបាត់បង់",
+      "ក្ដីសង្ឃឹម",
+      "យើង",
+      "ជិតដល់ហើយ"
+     ],
+     "km": {
+      "fr": "ផ្លូវវែង ជើងឈឺ… តែមើល! ភ្លើងផ្ទះនៅខាងមុខ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « prédire » en khmer.",
+     "a": [
+      "ព្យាករណ៍"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រាប់ជាមុនថា ស្អែកភ្លៀង ឬក្ដៅ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je suis convaincu qu'il dit la vérité. »",
+     "opts": [
+      "ខ្ញុំជឿជាក់ថា គាត់និយាយការពិត",
+      "ខ្ញុំសង្ស័យថា គាត់និយាយការពិត",
+      "ខ្ញុំខ្លាចថា គាត់និយាយការពិត"
+     ],
+     "a": "ខ្ញុំជឿជាក់ថា គាត់និយាយការពិត",
+     "km": {
+      "q": "ខ្ញុំស្គាល់គាត់ម្ភៃឆ្នាំហើយ។ គាត់មិនដែលកុហកទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឆ្មាសម្ងំក្រោមតុ រង់ចាំកណ្ដុរចេញ",
+     "q": "Que fait le chat ?",
+     "opts": [
+      "il guette sans bouger",
+      "il dort au soleil",
+      "il joue avec une balle"
+     ],
+     "a": "il guette sans bouger",
+     "km": {
+      "q": "ឆ្មាធ្វើអ្វី?",
+      "opts": [
+       "នៅស្ងៀម ចាំកណ្ដុរ",
+       "គេងក្រោមថ្ងៃ",
+       "លេងបាល់"
+      ],
+      "a": "នៅស្ងៀម ចាំកណ្ដុរ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ils cultivent du riz et des légumes. »",
+     "toks": [
+      "ពួកគេ",
+      "ព្យាករណ៍",
+      "ស្រូវ និងបន្លែ"
+     ],
+     "bad": 1,
+     "fix": "ពួកគេដាំដុះស្រូវ និងបន្លែ",
+     "km": {
+      "ctx": "ព្រឹកឡើង ពួកគេទៅស្រែ។ ល្ងាច ពួកគេស្រោចទឹក។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ភូមិនេះ___ណាស់ គ្មានសំឡេងឡានសោះ",
+     "fr": "Ce village est très paisible, pas un bruit de voiture.",
+     "opts": [
+      "ស្ងប់សុខ",
+      "ចាស់ទៅ",
+      "ជឿជាក់"
+     ],
+     "a": "ស្ងប់សុខ"
+    },
+    {
+     "t": "c",
+     "q": "« Attends que je finisse, et on y va. »",
+     "opts": [
+      "ខ្ញុំធ្វើចប់ ចាំយើងទៅ",
+      "ខ្ញុំធ្វើចប់មុន អ្នកទៅចុះ",
+      "យើងទៅហើយ ខ្ញុំទើបធ្វើចប់"
+     ],
+     "a": "ខ្ញុំធ្វើចប់ ចាំយើងទៅ",
+     "km": {
+      "q": "ប្រាំនាទីទៀត! កុំចេញម្នាក់ឯង។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Narain, devin de Tanaris",
+      "H": "Narain, devin de Tanaris"
+     },
+     "v": "m",
+     "line": "ម៉េចក៏អនាគតនេះមិនទាន់មកដល់?",
+     "fr": "Pourquoi cet avenir n'est-il jamais arrivé ?",
+     "opts": [
+      "ព្រោះអ្នកសរសេរ មិនបានត្រឡប់មកផ្ទះទេ",
+      "ព្រោះអ្នកសរសេរ មិនបានប្រក់ដំបូលផ្ទះទេ",
+      "ព្រោះអ្នកសរសេរ មិនបានលេងបិទពួនទេ"
+     ],
+     "a": "ព្រោះអ្នកសរសេរ មិនបានត្រឡប់មកផ្ទះទេ"
+    },
+    {
+     "t": "o",
+     "fr": "On a planté ce jeune arbre à ta naissance.",
+     "words": [
+      "យើងដាំ",
+      "កូនឈើនេះ",
+      "ពេល",
+      "អ្នកកើត"
+     ],
+     "km": {
+      "fr": "មើល! ឥឡូវវាខ្ពស់ជាងដំបូល។ វាអាយុស្មើអ្នក។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ថ្ងៃណាមួយ វានឹងក្លាយជាការពិត"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "ចប់សង្គ្រាម ចាំយើងរស់នៅជាមួយគ្នាវិញ។",
+   "បងនឹងធ្វើជាងឈើ។ ប្អូននឹងដាំដុះនៅក្រោយផ្ទះ។",
+   "បងប្ដេជ្ញាថា បងនឹងបង្រៀនប្អូន[[ហែលទឹក]] ព្រោះប្អូនខ្លាចទឹកជ្រៅ។",
+   "បន្តិចម្ដងៗ ភូមិយើងនឹងរីកចម្រើន។ មាន[[សាលា]]រៀនមួយ មានផ្លូវល្អ។",
+   "ពេលយើងចាស់ទៅ យើងអង្គុយមើល[[ទន្លេ]] ហើយសើចរឿងចាស់ៗ។",
+   "បងជឿជាក់ថា ថ្ងៃណាមួយ វានឹងក្លាយជាការពិត។"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "Quand la guerre sera finie, on revivra ensemble.",
+   "Je serai {r:menuisier¦menuisière}. Toi, tu cultiveras derrière la maison.",
+   "Je me suis juré de t'apprendre à [[nager]], puisque l'eau profonde te fait peur.",
+   "Petit à petit, notre village grandira. Il y aura une [[école]], une bonne route.",
+   "Quand on sera vieux, on s'assiéra pour regarder le [[fleuve]], et on rira des vieilles histoires.",
+   "Je suis {r:convaincu¦convaincue} qu'un jour, tout cela arrivera."
+  ],
+  "decoys": [
+   "ស្បែកជើង",
+   "ចម្អិនម្ហូប"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  43,
+  45
+ ],
+ "dungeon": "dme",
+ "act": 2,
+ "zone": {
+  "A": "Tanaris, Gadgetzan",
+  "H": "Tanaris, Gadgetzan"
+ }
+}

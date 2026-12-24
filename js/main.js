@@ -20,9 +20,10 @@ import { memLost, memShare, setMemUI, memView, memBarHTML, memItems, memSync, me
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
-import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines } from './ng.js';
+import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
+import { letterView } from './letter.js';
 import { playScene, journalHTML, journalView, rFace } from './rival.js';
-import { rvArt } from './rvart.js';
+import { rvArt, rvShow } from './rvart.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -52,9 +53,11 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
 // Nouvelle Partie+ : trois quêtes par unité, et les mêmes pièces en version héroïque
 const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet',
   'a1-04.q1': 'n:q4_boots', 'a1-04.q2': 'n:q4_cloak', 'a1-04.q3': 'n:q4_gloves', 'a1-05.q1': 'n:q5_hat', 'a1-05.q2': 'n:q5_coat', 'a1-05.q3': 'n:q5_belt', 'a1-06.q1': 'n:q6_bracers', 'a1-06.q2': 'n:q6_legs', 'a1-06.q3': 'n:q6_shoulders', 'a1-07.q1': 'n:q7_boots', 'a1-07.q2': 'n:q7_gloves', 'a1-07.q3': 'n:q7_cloak', 'a1-08.q1': 'n:q8_wrist', 'a1-08.q2': 'n:q8_belt', 'a1-08.q3': 'n:q8_head', 'a1-09.q1': 'n:q9_shoulders', 'a1-09.q2': 'n:q9_legs', 'a1-09.q3': 'n:q9_chest', 'a1-10.q1': 'n:q10_head', 'a1-10.q2': 'n:q10_gloves', 'a1-10.q3': 'n:q10_boots' };
+for (let i = 1; i < 13; i++) { const id = `a2-${String(i).padStart(2, '0')}`; NG_REWARD[`${id}.n1`] = 'n:' + REWARD[`${id}.q1`]; }   // acte 2 : une quête par lettre
 // Quêtes d'A2 terminées avant que leur équipement n'existe (v0.81.0) : donné une seule fois, à l'ouverture suivante
 function questGearCatchUp(c) {
   const got = c.qgear = c.qgear || {}, out = [];
+  if (c.ng) return;
   Object.entries(REWARD).forEach(([key, k]) => { if (!key.startsWith('a2') || !c.stars?.[key] || got[key]) return; got[key] = 1; const id = rewardKey(c, k); if (!c.inv.includes(id)) { giveItem(c, id); out.push(item(id).name); } });
   if (!out.length) return;
   saveLocal(); setTimeout(() => toast(`🎁 Équipement de quête reçu : <b>${out.length > 4 ? `${out.length} pièces` : out.map(esc).join(', ')}</b>. À voir dans ton sac.`, 6000), 500);
@@ -383,7 +386,11 @@ function wirePartSwitch(c) {
 }
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
-  if (c.ng) { const s = ngScene(c); if (s) return { kind: 'scene', id: s.id, label: sceneLabel(c, s) }; const st = unitStep(c, () => true); return st !== undefined ? st : c.ng.duel ? null : { kind: 'duel', label: `Le premier duel · ${c.ng.rival.name}` }; }
+  if (c.ng) { const s = ngScene(c); if (s) return { kind: 'scene', id: s.id, label: sceneLabel(c, s) }; if (!c.ng.duel) { const a = unitStep(c, isA1); return a !== undefined ? a : { kind: 'duel', label: `Le premier duel · ${c.ng.rival.name}` }; }
+    const st = unitStep(c, () => true); if (st !== undefined) return st;
+    const r = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id)); if (r) return { kind: 'raid', r, label: `${r.code} · ${r.name}` };
+    if (!c.ng.duel2) return { kind: 'duel2', label: `Le dernier duel · ${c.ng.rival.name}` };
+    return raidDone(c, 'aq40') ? null : { kind: 'cthun', label: 'C\'Thun, à deux' }; }
   const ls = scriptStep(c); if (ls) return ls;
   const st = unitStep(c, isA1); if (st !== undefined) return st;
   if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'DELK A1 · la Voile sanglante' };
@@ -413,8 +420,9 @@ function unitStep(c, keep) {
     if (unitDone(c, u)) continue;
     const q = u.quests.find(q => !questDone(c, u, q));
     if (q) return { u, kind: 'quest', q, label: `Quête ${u.quests.indexOf(q) + 1} · ${q.title}` };
-    if (!eliteDone(c, u)) return { u, kind: 'elite', label: `Élite · ${fac(c, u.elite.name)}` };
     const did = dungeonOf(c, u), d = D.dungeons[did], bs = d.bosses.find(x => !bossDone(c, did, x));
+    if (u.letter && !bs) return { u, kind: 'letter', label: `Lettre ${+u.id.slice(-2)} · rends-lui ses mots` };
+    if (!u.letter && !eliteDone(c, u)) return { u, kind: 'elite', label: `Élite · ${fac(c, u.elite.name)}` };
     return { u, kind: 'dung', label: `Donjon · ${d.name}${bs ? ` · ${bs.name}` : ''}` };
   }
   return undefined;
@@ -432,13 +440,13 @@ const headArt = (art, title, sub = '', right = '') => `<div class="mtop">${art}<
 // étapes d'une unité : un point par quête, puis l'élite et le donjon
 function unitPips(c, u) {
   const did = dungeonOf(c, u), d = D.dungeons[did], bd = d && d.bosses.every(b => bossDone(c, did, b));
-  return `<span class="upips">${u.quests.map(q => `<i class="${questDone(c, u, q) ? 'on' : ''}"></i>`).join('')}<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('elite', { frame: false, size: 13, color: eliteDone(c, u) ? '#ff9a7a' : '#8d8371' })}</i>${d ? `<i class="el ${bd ? 'on' : ''}">${icon(relicGot(c, did) ? relicOf(did)?.icon || 'dungeon' : 'dungeon', { frame: false, size: relicGot(c, did) ? 15 : 13, color: relicGot(c, did) ? '#ffcf5a' : bd ? '#c9a0ff' : '#8d8371' })}</i>` : ''}</span>`;
+  return `<span class="upips">${u.quests.map(q => `<i class="${questDone(c, u, q) ? 'on' : ''}"></i>`).join('')}${u.letter ? '' : `<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('elite', { frame: false, size: 13, color: eliteDone(c, u) ? '#ff9a7a' : '#8d8371' })}</i>`}${d ? `<i class="el ${bd ? 'on' : ''}">${icon(relicGot(c, did) ? relicOf(did)?.icon || 'dungeon' : 'dungeon', { frame: false, size: relicGot(c, did) ? 15 : 13, color: relicGot(c, did) ? '#ffcf5a' : bd ? '#c9a0ff' : '#8d8371' })}</i>` : ''}${u.letter ? `<i class="el ${eliteDone(c, u) ? 'on' : ''}">${icon('g_envelope', { frame: false, size: 14, color: eliteDone(c, u) ? '#e9d49a' : '#8d8371' })}</i>` : ''}</span>`;
 }
 const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.id}`] || 0), 0);
 function stepPoster(c, nx) {
   if (!nx) return '';
-  const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null;
-  const u = nx.u, art = nx.kind === 'scene' || nx.kind === 'duel' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : nx.kind === 'script' ? zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' })) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null, big = nx.kind === 'duel2' || nx.kind === 'scene' && /^(ch5|fin)/.test(nx.id);
+  const u = nx.u, art = big ? `<svg class="rvart" viewBox="0 ${nx.kind === 'duel2' ? -44 : 40} 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(nx.kind === 'duel2' ? 'hall' : 'gate', 'p')}</svg>` : nx.kind === 'scene' || nx.kind === 'duel' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : nx.kind === 'script' ? zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' })) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
   return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span>${nx.kind === 'lvl' ? '' : `<button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button>`}</div>` : nx.kind === 'script' ? `<div class="jtop"><span>L'écriture</span><button data-scrskip="${nx.ci}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Plutôt la quête</button></div>` : ''}
     <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : nx.kind === 'script' ? '<h3>Apprends à lire</h3>' : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>${nx.kind === 'lvl' ? 'Comment les gagner ?' : 'Continuer'}</button></div></div>`;
 }
@@ -482,7 +490,8 @@ function mapView(c) {
 function goNext(c) {
   const nx = nextStep(c); if (!nx) return;
   if (nx.kind === 'scene') return playScene(c, nx.id).then(() => afterScene(c, nx.id));
-  if (nx.kind === 'duel') return startDuel(c);
+  if (nx.kind === 'duel') return startDuel(c); if (nx.kind === 'duel2') return startDuel(c, 2);
+  if (nx.kind === 'letter') return openLetter(nx.u);
   if (nx.kind === 'lvl') return rescueView(c);
   if (nx.kind === 'script') return chapterView(nx.ch.id);
   if (nx.kind === 'raid') raidView(nx.r.id); else if (nx.kind === 'exam2') examView('a2'); else if (nx.kind === 'cthun') cthunView(); else if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
@@ -636,7 +645,7 @@ function talentsHTML(c) {
   const branch = b => `<div class="tbranch ${mine && mine !== b ? 'closed' : ''}"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>
     ${b.core.map((t, i) => tal(t, 'core', i + 1)).join('')}
     <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
-  return `${(c.a2?.mode || c.ng && c.her?.own?.length) && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${(c.her?.own || []).length}/12${herFree(c) ? ` · ${herFree(c)} point${herFree(c) > 1 ? 's' : ''} à placer` : ''}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
+  return `${(c.a2?.mode || c.ng && herPts(c)) && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${(c.her?.own || []).length}/12${herFree(c) ? ` · ${herFree(c)} point${herFree(c) > 1 ? 's' : ''} à placer` : ''}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
     <p class="small muted">${got} / 5 appris · un point toutes les 2 unités ${c.ng ? 'de l\'acte 1' : 'de l\'A1'}.${earned ? ` <span style="color:#e8796c">Les ennemis s'adaptent : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} coup${hardN(c) > 1 ? 's' : ''} de plus à porter` : ''}.</span>` : ''}</p>
     ${mine ? branch(mine) + tree.filter(b => b !== mine).map(b => `<details class="obr"><summary>L'autre voie : ${esc(b.name)}</summary>${branch(b)}</details>`).join('') : specPickHTML(c, tree, free)}
     ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}</div>`;
@@ -1019,6 +1028,7 @@ function recruitView(id, from) {
     recruitView(id);
   });
   $('[data-dismiss]')?.addEventListener('click', async () => {
+    if (r.id === 'rival') return modal(`<h2>${esc(r.name)} reste</h2><p>« ${r.sex === 'f' ? 'Je suis rentrée' : 'Je suis rentré'}. Je ne repars plus. »</p>`, [{ t: 'Tant mieux' }]);
     if (await modal(`<p>Renvoyer <b>${esc(r.name)}</b> ? Ses objets retournent dans ton sac.</p>`, [{ t: 'Annuler' }, { t: 'Renvoyer' }]) !== 1) return;
     c.recruits = c.recruits.filter(x => x.id !== id); c.party = c.party.filter(x => x !== id); recTab = 'gear'; saveLocal(); buildingView('barracks');
   });
@@ -1646,14 +1656,15 @@ function unitView(id) {
   themeOff(); setA2Run(false); goPart(partOfUnit(D.unitById[id]));
   const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
-  const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0;
+  const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0, dOpen = u.letter ? qAll : eDone;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
     ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}
     <div class="btiles"><button class="btl hz" data-lex>${icon('lexicon', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
     <div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
     <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
-    ${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}
-    ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : eDone ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !eDone, tag: 'Donjon', title: esc(dung.name), sub: relicGot(c, did) ? '★ Conquis à 100 %' : eDone ? `${dn}/${dung.bosses.length} boss vaincus${c.flawless?.[did] ? ' · Gantelet ouvert' : ''}` : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : eDone ? '' : lockNd() }) : ''}</div>` + tabsHTML();
+    ${u.letter ? '' : `${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}`}
+    ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : dOpen ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !dOpen, tag: 'Donjon', title: esc(dung.name), sub: relicGot(c, did) ? '★ Conquis à 100 %' : dOpen ? `${dn}/${dung.bosses.length} boss vaincus${c.flawless?.[did] ? ' · Gantelet ouvert' : ''}` : u.letter ? 'Termine la quête pour entrer' : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : dOpen ? '' : lockNd() }) : ''}
+    ${u.letter ? stepHTML('data-letter', { nd: icon('g_envelope', { frame: false, size: 22, color: '#e9d49a' }), st: `big ${eDone ? 'ok' : dn === dung.bosses.length ? 'now' : 'off'}`, col: '#e9d49a', dis: dn < dung.bosses.length, tag: 'La lettre', title: 'Rends-lui ses mots', sub: eDone ? 'Complète · à relire et à réécouter' : dn === dung.bosses.length ? `${letterHoles(u)} mot${letterHoles(u) > 1 ? 's' : ''} à remettre à sa place` : 'Elle t\'attend au fond du donjon', right: eDone ? okNd() : dn === dung.bosses.length ? '' : lockNd() }) : ''}</div>` + tabsHTML();
   wireLore(); wirePace(c);
   $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
@@ -1676,7 +1687,7 @@ function unitView(id) {
     $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!sayWord(b.dataset.sp)) toast('Audio pas encore généré.'); });
   };
   $$('[data-q]').forEach(b => b.onclick = () => startQuest(u, u.quests.find(q => q.id === b.dataset.q)));
-  $('[data-elite]')?.addEventListener('click', () => startElite(u));
+  $('[data-elite]')?.addEventListener('click', () => startElite(u)); $('[data-letter]')?.addEventListener('click', () => openLetter(u));
   $('[data-dung]')?.addEventListener('click', () => dungeonView(u));
   scrollTo(0, 0);
 }
@@ -2113,8 +2124,9 @@ const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 // v0.46 : ×0,88 pour compenser la baisse du critique (même difficulté qu'avant, simulation à l'appui)
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
-const heroicOn = (c, u) => !isA1(u) && !u.raid && herHas(c, 'hero') && c.her?.hero === dungeonOf(c, u);
-const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return b === L[L.length - 1] ? u.raid.last : u.raid.tier; } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
+const heroicOn = (c, u) => !isA1(u) && !u.raid && !u.ng && herHas(c, 'hero') && c.her?.hero === dungeonOf(c, u);
+const NGK = window.__ngk = { act2: .3, step: .025, raid: .35, bwl: .5, aq40: 2, duel: 3.4 };   // Nouvelle Partie+ : coups plus forts (réglé au simulateur avec de vrais héros, mage et guerrier)
+const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return (b === L[L.length - 1] ? u.raid.last : u.raid.tier) + (me()?.ng ? NGK[u.raid.id] || NGK.raid : 0); } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (act2(u) ? NGK.act2 + NGK.step * (+u.id.slice(3) - 1) : u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
 // Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les PV.
@@ -2129,21 +2141,22 @@ function bossStartHP(c, did) {
   const hp = Math.min(max, d.hp + Math.max(0, gain)); return { hp, max, gain: Math.max(0, gain), full: hp === max && gain <= 0 };   // PV max en baisse (changement d'équipement) : jamais de gain négatif
 }
 // Questions des unités d'A2 déjà faites (mécanique « exam »)
-const oldA2 = u => D.units.filter(x => !isA1(x) && x.id < u.id).flatMap(x => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${x.id}.${q.id}.x${i}`, code: x.code })))).filter(it => ['c', 'g', 'l', 'dlg'].includes(it.t));
+const hasMech = (b, id) => b.mechanic?.id === id || !!b.mechanic?.list?.some(m => m.id === id);
+const oldA2 = u => (u.ng ? D.base.units : D.units).filter(x => !isA1(x) && x.id < u.id).flatMap(x => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${x.id}.${q.id}.x${i}`, code: x.code })))).filter(it => ['c', 'g', 'l', 'dlg'].includes(it.t));
 function startBoss(u, b) {
   goPart(partOfUnit(u));
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
   themeOn(dungTheme(did), did);
   const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
-  const tier = bossTier(c, u, b), K = dmgK(u.levels[1], tier);
+  const tier = bossTier(c, u, b), K = dmgK(u.levels[1], tier), ally = did === 'aq40' && c.ng ? allyOf(c) : null;
   modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, b.mechanic?.noPotion)}
-    ${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, K))}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), H.hp, holdErrors(c, K, H.hp)), assaultTxt(3, { tier, K }), `<p data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p>`)}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
+    ${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, K))}</span></div>` : ''}${ally ? `<div class="mech allybox">${rFace(c.ng.rival, 40)}<span><b>${esc(ally.name)}</b> : trois fois dans le combat, appelle ${esc(c.ng.rival.name)}. ${esc(ally.desc)}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), H.hp, holdErrors(c, K, H.hp)), assaultTxt(3, { tier, K }), `<p data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p>`)}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
-    runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
 /* ============ La Revanche (Salle des trophées, niveau 4) : js/bastion.js choisit le boss, son pouvoir emprunté et la contrainte ============ */
@@ -2226,7 +2239,7 @@ function startGauntlet(u) {
     ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
     if (x === 2) { buyPotion(c); return startGauntlet(u); }
     if (x !== 1) return;
-    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: b.mechanic?.id === 'exam' ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
+    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: hasMech(b, 'exam') ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
     await gauntletFx({ next: rush[0].boss, n: 0, total: L, heal: 0, did, desc: b0desc(rush[0], u) });
     const { boss, ...one } = rush[0];
     runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: RUSH.breath, ...one, boss, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
@@ -2265,6 +2278,7 @@ const revPart = c => (c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1');
 function errItems(c) {
   const all = [];
   [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
+  if (c.ng) D.units.filter(act2).forEach(u => all.push(...baseExam(u).filter(it => c.errors[it.key])));   // acte 2 : questions de la première partie revues en donjon
   return all;
 }
 // D'anciennes questions réussies, quand les erreurs ne suffisent pas à remplir la mine
@@ -2321,7 +2335,7 @@ function runSession(cfg) {
     tb: {}, mad: 0, madReady: false, judge: 0, invuln: 0, mute: 0, noAss: 0, guard: 0, demon: 0, adren: 0, poisonT: 0, swp: [], forceCrit: false, storm: false,
     fc: false, infuse: false, iceB: combat && TL.iceBarrier ? 1 : 0, crusUsed: false, streakSaved: false, lastErr: null, spirit: 0, wall: false, rgn: 0, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: [],
-    cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0, assN: 0, assCrit: false, critAt: -1
+    ally: cfg.ally ? cfg.ally.n : 0, mems: 0, cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0, assN: 0, assCrit: false, critAt: -1
   }; window.__azkR = R;   // test : état du combat en cours
   const race = raceGift(c), forms = combat && k.ability.id === 'forms';
   if (forms) R.form = formOf(R.q[0]);
@@ -2402,13 +2416,13 @@ function runSession(cfg) {
     else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? `${esc(ab.short || ab.name)} utilisée` : `${esc(ab.short || ab.name)} prête`}</span>`;
     if (ab.id === 'forms' && abBtn.startsWith('<button')) abBtn = '';
     let tbs = ''; if (R.tElim > 0) tbs += `<button class="abil" data-telim title="${esc(talentName('elim'))}">🔍 ${R.tElim}</button>`;
-    TB.filter(tbOn).forEach(([key, ico]) => { tbs += `<button class="abil tb" data-tb="${key}" title="${esc(talentName(key))}">${ico}</button>`; });
+    TB.filter(tbOn).forEach(([key, ico]) => { tbs += `<button class="abil tb" data-tb="${key}" title="${esc(key === 'ally' ? cfg.ally.name : talentName(key))}">${key === 'ally' ? `${rFace(c.ng.rival, 26)}<b class="chg">${R.ally}</b>` : ico}</button>`; });
     const two = tbs.split('<button').length > 2; if (!two) abBtn += tbs;   // plusieurs pouvoirs : ils passent sur leur propre ligne
     if (TL.madness) abBtn += `<span class="small" title="Folie">🌀 ${R.madReady ? '!' : `${R.mad}/${TL.madness - (TL.madnessFast || 0)}`}</span>`;
     const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`, (n => n > 0 && `<em class="sch" style="--fc:${R.soul.color}">${icon(R.soul.icon, { frame: false, size: 16, color: R.soul.color })}${n}</em>`)(R.soul?.id === 'bouclier' ? +R.shield : R.soulN)].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${cfg.boss.duel ? rFace(c.ng.rival, 26) : icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${cfg.boss.duel ? rFace(c.ng.rival, 26) : icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}${cfg.boss.bar ? `<span class="eltag">${esc(cfg.boss.bar)}</span>` : ''}</div><div class="bar boss ${cfg.boss.bar ? 'oubli' : ''}"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
       ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
@@ -2878,6 +2892,7 @@ function runSession(cfg) {
   // Boutons de talents : [clé, icône, portée (combat ou donjon), effet, condition d'affichage]
   const pct = f => Math.round(R.hpMax * f);
   const TB = [
+    ['ally', '⚔️', 'fight', () => { R.shield = (+R.shield || 0) + 1; R.bossHP = Math.max(0, R.bossHP - cfg.ally.hits); const l = cfg.ally.say[cfg.ally.n - R.ally] || cfg.ally.say[0]; R.ally--; sfx('crit'); allySay(l); return R.bossHP > 0 ? 0 : 'end'; }, () => R.ally > 0],
     ['sageBtn', '🔮', 'dungeon', () => { const it = R.q[R.i], h = (a2Mode(c) || 'classic') !== 'classic' ? '' : it.km?.q || it.km?.fr || it.km?.ctx || ''; if (!R.api?.elim(1) && !h) toast('Medivh ne voit rien à écarter ici.'); if (h && $('#ex')) $('#ex').insertAdjacentHTML('afterbegin', `<div class="mflag sage">🔮 Medivh : <span class="km">${esc(h)}</span></div>`); }],
     ['heroCall', '📯', 'dungeon', () => { R.mute = 4; mid = null; floatText(`📯 ${c.faction === 'H' ? 'Thrall' : 'Bolvar'} : « ខ្ញុំមកជួយហើយ! »`); }, () => !!MID],
     ['c_antid', '🧪', 'fight', () => { c.bag.c_antid--; R.mute = 4; mid = null; floatText('🧪 Antidote : sa capacité se tait'); }, () => !!MID && c.bag.c_antid > 0],
@@ -2900,9 +2915,11 @@ function runSession(cfg) {
     ['adrenBtn', '⚡', 'fight', () => { R.adren = 5; }],
     ['wrathBtn', '🐺', 'fight', () => { R.wrath = 4; }],
     ['bashBtn', '🛡️', 'fight', () => { R.cast = false; $('.castbox')?.remove(); }, () => R.cast]];
-  function tbOn([key, , scope, , cond]) { return combat && TL[key] && !(scope === 'dungeon' && dungeonRun ? DF[key] : R.tb[key]) && (!cond || cond()); }
+  function tbOn([key, , scope, , cond]) { if (key === 'ally') return combat && !!cfg.ally && cond(); return combat && TL[key] && !(scope === 'dungeon' && dungeonRun ? DF[key] : R.tb[key]) && (!cond || cond()); }
+  function allySay([km, fr]) { cfg.lines = { ...cfg.lines, ally: { km, fr } }; delete R.said?.ally; rsay('ally'); }
   function tbUse(key) {
     const t = TB.find(x => x[0] === key); if (!t || !tbOn(t)) return;
+    if (key === 'ally') { t[3](); floatText(`⚔️ ${c.ng.rival.name} −${cfg.ally.hits}`); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } return rehud(); }
     if (t[2] === 'dungeon' && dungeonRun) DF[key] = 1; else R.tb[key] = 1;
     const r = t[3](); sfx({ conflagBtn: 'fire', cometBtn: 'frost', silenceBtn: 'shadow', demonBtn: 'shadow', tapBtn: 'shadow', guardBtn: 'shadow', divineBtn: 'shield', wallBtn: 'shield', hymnBtn: 'heal', healthstone: 'heal' }[key] || 'spell'); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
     if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
@@ -3042,6 +3059,7 @@ function runSession(cfg) {
           setTimeout(() => floatText(R.bubble ? '🔮 La bulle se fissure' : '🔮 Bulle crevée !'), 120);
         } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back - (mid === 'adrenaline' ? 1 : 0));
         if (mid === 'crystal' && R.cry > 0) R.cry--;
+        if (cfg.memories) { const n = Math.min(cfg.memories, Math.floor((1 - R.bossHP / R.bossMax) * (cfg.memories + 1))); if (n > R.mems) { R.mems = n; setTimeout(() => { if (!R.dead) rsay('m' + n); }, 420); } }
         if (mid === 'adds' && R.bossHP > 0) { const f = R.bossHP / R.bossMax, n = M.at.filter(a => f <= a).length; if (n > (R.addsN || 0)) { R.addsN = n; R.adds = M.n; setTimeout(() => floatText(`⚔️ ${M.say || 'Des renforts arrivent !'}`), 420); } }
         if (R.countered) { R.countered = false; sigCounter(); }
         if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText(`🔮 ${M.say || 'Doan s\'enferme dans une bulle !'}`), 400); }
@@ -3564,6 +3582,7 @@ async function examEnd(c, E, sj, res) {
 
 /* ============ Raids de niveau 60 (partie A2) ============ */
 // data/raids.json : quête d'accès et questions inédites ; les boss sont dans data/wow/dungeons.json (raid: true).
+const letterHoles = u => u.letter.lines.reduce((a, l) => a + l.split('[[').length - 1, 0);
 const raidsAll = c => (D.raids || []).every(r => raidDone(c, r.id));
 const raidsOpen = c => !!D.unitById['a2-12'] && unitDone(c, D.unitById['a2-12']);
 const RAID_TYPES = { mots: ['c', 't', 's', 'e'], oral: ['l', 'dlg', 'd'], gram: ['g', 'o', 'e'], dire: ['dlg', 'o', 'c', 't'], tout: ['c', 'g', 'l', 'dlg', 'o', 'e', 's', 't', 'd'] };
@@ -3574,7 +3593,7 @@ function drawRaid(u, b, n) {
   const mem = c.seenF && c.seenF.u === u.id ? c.seenF : (c.seenF = { u: u.id, k: [] }), rank = k => mem.k.indexOf(k);
   const order = L => { const s = shuffle(L); return [...s.filter(x => rank(x.key) < 0), ...s.filter(x => rank(x.key) >= 0).sort((a, z) => rank(a.key) - rank(z.key))]; };
   const fresh = order(r.new.map((it, i) => ({ ...it, key: `${u.id}.n.x${i}` })).filter(it => T.includes(it.t)));
-  const old = order(r.units.flatMap(id => D.unitById[id]?.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${id}.${q.id}.x${i}` }))) || []).filter(it => T.includes(it.t)));
+  const old = order(r.units.flatMap(id => [...(D.unitById[id]?.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${id}.${q.id}.x${i}` }))) || []), ...(act2(D.unitById[id]) ? baseExam(D.unitById[id]) : [])]).filter(it => T.includes(it.t)));
   const k = Math.min(fresh.length, plus ? n : Math.ceil(n / 3)), maxW = Math.ceil(n / 4);
   let w = 0; const items = [], rest = [];
   for (const it of [...fresh.slice(0, k), ...old, ...fresh.slice(k)]) { const wr = ['t', 'd'].includes(it.t); if (items.length < n && (!wr || w < maxW)) { items.push(it); if (wr) w++; } else rest.push(it); }
@@ -3586,13 +3605,13 @@ const fragsOf = c => c.tf = c.tf || { f: {} };
 // première victoire sur un boss : la pièce du set de ta classe, et un fragment de la légendaire
 function raidLoot(c, r, b, drops) {
   let m = '';
-  const give = (sid, sl) => { const S = D.sets?.[sid], k = S?.items.find(x => item(x)?.slot === sl); if (k) { drops.unshift(k); m += `<p>🛡️ <b class="q4">${esc(item(k).name)}</b> : une pièce du ${esc(S.name.replace('Set', 'set'))}.</p>`; } };
+  const give = (sid, sl) => { const S = D.sets?.[sid], k = S?.items.find(x => item(x)?.slot === sl); if (k) { drops.unshift((c.ng ? 'n:' : '') + k); m += `<p>🛡️ <b class="q4">${esc(item(k).name)}</b> : une pièce du ${esc(S.name.replace('Set', 'set'))}.</p>`; } };
   if (b.set) give(setIdOf(c, r), b.set);
   if (b.set2) give(`t2_${c.cls}`, b.set2);
   if (b.frag) { const F = fragsOf(c), f = D.frags.find(x => x[0] === b.frag); if (f && !F.f[b.frag]) { F.f[b.frag] = 1; const n = Object.keys(F.f).length; m += `<p style="color:#ffb35a">⚡ Fragment de légende : <b>${esc(f[1])}</b> (${n}/${D.frags.length}).${n === D.frags.length ? ' Tout est réuni : va déchiffrer les inscriptions, dans la page des raids.' : ''}</p>`; } }
   return m;
 }
-const raidNext = (c, r) => { if (r.id === 'aq40') return ''; const nx = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id)); return nx ? ` ${esc(nx.name)} t'attend.` : raidsAll(c) ? ' Le gong de Silithus peut sonner : Ahn\'Qiraj est ouvert.' : ''; };
+const raidNext = (c, r) => { if (r.id === 'aq40') return ''; if (c.ng) return ' Un souvenir est revenu.'; const nx = (D.raids || []).find(x => raidOpen(c, x) && !raidDone(c, x.id)); return nx ? ` ${esc(nx.name)} t'attend.` : raidsAll(c) ? ' Le gong de Silithus peut sonner : Ahn\'Qiraj est ouvert.' : ''; };
 // vignettes des raids, sous les unités de la partie A2
 function raidsHTML(c) {
   if (!D.raids?.length) return '';
@@ -3602,11 +3621,12 @@ function raidsHTML(c) {
   const T = D.raids.map(r => { const o = raidOpen(c, r), d = raidDone(c, r.id), bs = D.dungeons[r.id].bosses, k = bs.filter(b => bossDone(c, r.id, b)).length;
     return tile(o ? `data-raid="${r.id}"` : `data-rlock="${r.need === 'a2-12' ? 'Termine d\'abord la partie A2-12.' : 'Termine d\'abord le Cœur du Magma et le Repaire d\'Onyxia.'}"`, r.id, r.code, r.name, d ? 'done' : o ? 'cur' : 'lock', d ? '<em>✓</em>' : o ? `<em class="go">${k}/${bs.length}</em>` : lk('niv. 60')); });
   const X = c.exam?.a2, xo = raidsAll(c), xd = raidDone(c, 'aq40');
-  if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · DELK A2', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
+  if (c.ng) { const o = raidReady(c, 'aq40'); T.push(tile(o ? 'data-raid="aq40"' : 'data-rlock="Le dernier duel d\'abord : on ne descend pas là-dessous tout seul."', 'aq40', 'Raid 5 · à deux', 'C\'Thun', xd ? 'done' : o ? 'cur' : 'lock', xd ? '<em>✓</em>' : o ? '<em class="go">Ouvert</em>' : lk('après le duel'))); }
+  else if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · DELK A2', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
   const F = fragsOf(c), nf = Object.keys(F.f).length;
   return `<div class="mhead"><h2>Raids · niveau 60</h2><span class="small muted">${nd}/5</span></div><div class="u3g rdg">${T.join('')}</div>
     ${on || nf ? `<button class="tokline small tfl ${F.done ? 'ok' : ''}" data-tf>⚡ <span><b class="q5">Lame-tonnerre</b> : ${F.done ? 'forgée' : `${nf}/${D.frags.length} fragments`}</span></button>` : ''}
-    ${on ? wideBan('data-naxx', gateArt({ c: '#7ad8c8', bg: '#10201f' }, 'scholo'), 'Naxxramas', X?.passed && xd ? 'La nécropole descend du ciel… La Nouvelle Partie+ arrive.' : 'Fermé : la porte de la Nouvelle Partie+', false, '#7ad8c8') : '<p class="small muted center">Les raids s\'ouvrent une fois A2-12 terminée, au niveau 60.</p>'}`;
+    ${c.ng ? (on ? '' : '<p class="small muted center">Les raids s\'ouvrent après la douzième lettre.</p>') : on ? wideBan('data-naxx', gateArt({ c: '#7ad8c8', bg: '#10201f' }, 'scholo'), 'Naxxramas', X?.passed && xd ? 'La nécropole descend du ciel… La Nouvelle Partie+ arrive.' : 'Fermé : la porte de la Nouvelle Partie+', false, '#7ad8c8') : '<p class="small muted center">Les raids s\'ouvrent une fois A2-12 terminée, au niveau 60.</p>'}`;
 }
 function wireRaids(c) {
   $$('[data-raid]').forEach(b => b.onclick = () => raidView(b.dataset.raid));
@@ -3616,22 +3636,23 @@ function wireRaids(c) {
   $('[data-naxx]')?.addEventListener('click', () => modal(`<h2>Naxxramas</h2><p>La citadelle volante de Kel'Thuzad flotte au-dessus des Maleterres. Ses portes ne s'ouvrent qu'aux héros qui ont vaincu C'Thun… et qui acceptent de tout recommencer, en plus difficile.</p><p class="small muted">C'est l'entrée de la Nouvelle Partie+, qui sera la prochaine étape de l'aventure.</p>`, [{ t: 'Fermer' }]));
 }
 const setPanel = (c, sid) => { const S = D.sets?.[sid]; if (!S) return ''; const own = new Set([...(c.inv || []), ...Object.values(c.eq || {})]), n = setCount(c, sid);
-  return `<details class="panel setp"><summary><b class="q4">${esc(S.name)}</b> <span class="small muted">${S.items.filter(k => own.has(k)).length}/8 trouvées · ${n} portée${n > 1 ? 's' : ''}</span></summary><div class="setg">${S.items.map(k => `<span class="${own.has(k) ? 'q4' : 'muted'}">${icon(itemIco(k), { frame: false, size: 20, color: own.has(k) ? QHEX[4] : '#5a4d3a' })} ${esc(item(k).name)}</span>`).join('')}</div><ul class="small setb">${S.bonus.map(([k, , t]) => `<li class="${n >= k ? 'ok' : 'muted'}"><b>${k} pièces</b> : ${esc(t)}</li>`).join('')}</ul></details>`; };
+  return `<details class="panel setp"><summary><b class="q4">${esc(S.name)}</b> <span class="small muted">${S.items.filter(k => own.has(k) || own.has('n:' + k)).length}/8 trouvées · ${n} portée${n > 1 ? 's' : ''}</span></summary><div class="setg">${S.items.map(k0 => (c.ng && own.has('n:' + k0) ? 'n:' + k0 : k0)).map(k => `<span class="${own.has(k) ? 'q4' : 'muted'}">${icon(itemIco(k), { frame: false, size: 20, color: own.has(k) ? QHEX[4] : '#5a4d3a' })} ${esc(item(k).name)}</span>`).join('')}</div><ul class="small setb">${S.bonus.map(([k, , t]) => `<li class="${n >= k ? 'ok' : 'muted'}"><b>${k} pièces</b> : ${esc(t)}</li>`).join('')}</ul></details>`; };
 function raidView(id) {
   const u = raidUnit(id), r = u.raid, d = D.dungeons[id], t = dungTheme(id) || {}, c = me();
   setScene('dungeon'); setA2Run(false); goPart('a2'); themeOn(t, id);
+  if (c.ng && !raidReady(c, id)) { tab = 'map'; return hub(); }
   if (!r.quest && !raidReady(c, id)) return examView('a2');
   const ok = raidReady(c, id), st = c.stars[`${u.id}.acc`] || 0, k = d.bosses.filter(b => bossDone(c, id, b)).length; let prev = true;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, id)}${fxCanvas(id, t)}<div class="pshade"></div><button class="pback" data-back>← Raids</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)} · ${esc(r.revise)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, id, b) ? true : null), d.bosses.length)}</div></div>
     ${loreHTML(esc(d.story), !k)}
     ${r.set ? setPanel(c, setIdOf(c, r)) : ''}
     ${ok ? herDoorHTML(c, id, u) + bandageHTML(c, id, maxHP(c)) + dungeonFoodHTML(c) : ''}
-    <div class="steps">${!r.quest ? '' : stepHTML('data-acc', { nd: st ? okNd() : icon('quest', { frame: false, size: 22, color: '#ffd24a' }), st: `big ${st ? 'ok' : 'now'}`, col: '#ffd24a', tag: 'Quête d\'accès', title: esc(r.quest.title), sub: `${esc(fac(c, r.quest.giver))} · ${r.quest.items.length} questions`, right: st ? starsHTML(st) : '' })}
+    <div class="steps">${!r.quest || c.ng ? '' : stepHTML('data-acc', { nd: st ? okNd() : icon('quest', { frame: false, size: 22, color: '#ffd24a' }), st: `big ${st ? 'ok' : 'now'}`, col: '#ffd24a', tag: 'Quête d\'accès', title: esc(r.quest.title), sub: `${esc(fac(c, r.quest.giver))} · ${r.quest.items.length} questions`, right: st ? starsHTML(st) : '' })}
     ${d.bosses.map((b, i) => { const done = bossDone(c, id, b), open = ok && prev; prev = done;
       return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups · ${esc(b.mechanic.name)}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>` + tabsHTML();
   wireLore();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
-  $('[data-back]').onclick = () => a2View();
+  $('[data-back]').onclick = () => { if (!c.ng) return a2View(); tab = 'map'; hub(); };
   $('[data-acc]')?.addEventListener('click', () => startQuest(u, r.quest));
   $$('[data-b]').forEach(b => b.onclick = () => startBoss(u, d.bosses[+b.dataset.b]));
   if (ok) { wireHerDoor(c, id, () => keepScroll(() => raidView(id))); wireBandage(c, maxHP(c), () => keepScroll(() => raidView(id))); wireDungeonFood(c, () => keepScroll(() => raidView(id))); }
@@ -3740,7 +3761,7 @@ const HER = c => { c.her = c.her || { own: [] }; c.her.own = c.her.own || []; re
 function herBarHTML(c) {
   if (!D.heritage) return '';
   const n = (c.her?.own || []).length, f = herFree(c), H = c.her || {}, rare = herHas(c, 'rare') && H.rd !== today() ? rareOfDay(c) : null;
-  return `<button class="tokline small her ${f ? 'hot' : ''}" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${n}/12 talents${f ? ` · ${f} point${f > 1 ? 's' : ''} à placer` : herPts(c) ? '' : ' · un point par unité A2 terminée'}</span></button>
+  return `<button class="tokline small her ${f ? 'hot' : ''}" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${n}/12 talents${f ? ` · ${f} point${f > 1 ? 's' : ''} à placer` : herPts(c) ? '' : c.ng ? ' · un point par lettre rendue' : ' · un point par unité A2 terminée'}</span></button>
     ${rare ? `<button class="tokline small her rarel" data-rare="${rare.u.id}">💀 <span><b>${esc(rare.name)}</b> rôde près d'ici : ${esc(rare.u.code)}, 4 questions</span></button>` : ''}`;
 }
 function wireHerBar(c) { $('[data-her]')?.addEventListener('click', heritageView); $('[data-rare]')?.addEventListener('click', () => startRare(c)); }
@@ -3749,14 +3770,14 @@ function heritageView() {
   themeOff(); goPart('a2'); tab = 'map';
   const act = { opus: 'Ouvrir les plans', tome: 'Choisir la relique', rare: `${Object.keys(H.rare || {}).length}/12 rares`, eye: 'Aller à l\'étang' };
   app.innerHTML = hudHTML(c) + `<div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>Arbre d'Héritage</h2><p class="pvs">${n}/12 talents · ${free} point${free > 1 ? 's' : ''} à placer</p></div></div>
-    ${loreHTML('Un point par unité A2 terminée, douze en tout : l\'arbre se remplit entièrement. Il est commun à toutes les classes, et tu le garderas en Nouvelle Partie+. Le troisième talent d\'une branche demande 2 points dépensés dans les autres.', !n)}
+    ${loreHTML((c.ng ? 'Les talents de ton ancien héros sont à toi, et chaque lettre rendue donne un point de plus, douze en tout. ' : 'Un point par unité A2 terminée, douze en tout : l\'arbre se remplit entièrement. Il est commun à toutes les classes, et tu le garderas en Nouvelle Partie+. ') + 'Le troisième talent d\'une branche demande 2 points dépensés dans les autres.', !n)}
     ${D.heritage.branches.map(b0 => { const b = nm(b0); return `<div class="tbranch herb" style="--hc:${b.c}"><h4 style="color:${b.c}">${esc(b.name)}<small>${esc(b.sub)}</small></h4>${b0.t.map((t0, i) => { const t = nm(t0), st = herState(c, t0.id); return `<button class="tal core ${st} ${t.ult ? 'ult' : ''}" data-ht="${t0.id}"><span class="trk">${t.ult ? 'Ultime' : t.bridge ? 'Pont' : i + 1}</span><b>${t.icon} ${esc(t.name)}</b><span class="small">${esc(t.desc)}</span>${st === 'on' && act[t0.id] ? `<span class="small hact">${act[t0.id]} ›</span>` : ''}</button>`; }).join('')}</div>`; }).join('')}
     ${n >= 12 ? '<p class="small center ok">Arbre complet : titre « Héritier d\'Azeroth », monture d\'Héritage, et +5 % d\'XP dès la Nouvelle Partie+.</p>' : ''}` + tabsHTML();
   wireLore(); $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); }); $('[data-back]').onclick = () => { tab = 'map'; c.ng ? hub() : a2View(); };
   $$('[data-ht]').forEach(b => b.onclick = async () => {
     const id = b.dataset.ht, t = nm(herAll().find(x => x.id === id)), st = herState(c, id);
     if (st === 'on') { if (id === 'opus') return opusView(); if (id === 'tome') return tomePick(c); if (id === 'eye') { tab = 'prof'; return hub(); } return; }
-    if (st !== 'open') return toast(!herFree(c) ? 'Termine une unité A2 pour gagner un point.' : t.bridge ? 'Il faut le talent d\'avant, et 2 points dans les autres branches.' : 'Apprends d\'abord le talent d\'avant.');
+    if (st !== 'open') return toast(!herFree(c) ? c.ng ? 'Rends une lettre du Rival pour gagner un point.' : 'Termine une unité A2 pour gagner un point.' : t.bridge ? 'Il faut le talent d\'avant, et 2 points dans les autres branches.' : 'Apprends d\'abord le talent d\'avant.');
     if (await modal(`<div class="center" style="font-size:2.4rem">${t.icon}</div><h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Apprendre' }]) !== 1) return;
     H.own.push(id); if (id === 'tome') H.tome = H.tome || 'xp'; saveLocal(); sfx('lvl');
     if (t.title) toast(`Nouveau titre : « ${esc(t.title.replace(/^, /, ''))} » (onglet Héros).`);
@@ -3832,7 +3853,7 @@ function startRare(c) {
   const x = rareOfDay(c); if (!x) return; const t = eliteTheme(c, x.u) || {}; themeOn(t);
   modal(`${headArt(sceneArt = artOf(c, x.u, { c: '#d8dde4', bg: '#20262e' }) + fxCanvas('', t), esc(x.name), '<span>Créature rare · 4 bonnes réponses</span>', `<span class="mico">${icon('elite', { size: 52, color: '#d8dde4', bg: '#20262e' })}</span>`)}<p>Un éclat d'argent entre les arbres : <b>${esc(x.name)}</b>, que presque personne n'a vu deux fois. Révise l'unité ${esc(x.u.code)} à ses dépens avant qu'il ne disparaisse.</p>`, [{ t: 'Laisser filer', c: 'ghost' }, { t: 'Attaquer' }]).then(r => {
     if (r !== 1) return;
-    runSession({ title: x.name, mode: 'combat', a2: true, lvl: x.u.levels[1], tier: 1.1, boss: { name: x.name, mechanic: null, elite: true }, ...drawFight(x.u, ['q1', 'q2', 'q3', 'q4', 'q5'], 4 + hardN(c)), onEnd: async res => {
+    runSession({ title: x.name, mode: 'combat', a2: true, lvl: x.u.levels[1], tier: 1.1, boss: { name: x.name, mechanic: null, elite: true }, ...drawFight(x.u, x.u.ng ? ['n1', '+a2'] : ['q1', 'q2', 'q3', 'q4', 'q5'], 4 + hardN(c)), onEnd: async res => {
       const H = HER(c), first = !H.rare?.[x.u.id]; H.rare = H.rare || {}; H.rare[x.u.id] = 1; H.rd = today(); const n = Object.keys(H.rare).length, tk = first ? giveTokens(c, 1) : 0;
       saveLocal(); if (await results({ title: `${x.name} est vaincu !`, stars: res.stars, xp: Math.round(rewardXP(x.u, 'elite') * .15), copper: first ? 1500 : 300, loot: [], tk, msg: `<p>💀 Créatures rares : <b>${n}/12</b>.${first && n === 6 ? ' Nouveau titre : <b>« Traqueur de rares »</b>.' : ''}${first && n === 12 ? ' Nouvelle monture à l\'Écurie : le <b>Raptor d\'ivoire</b>.' : ''}</p>` + tokMsg(tk, {}, 0) }) === 'bg') return toBG();
       a2View();
@@ -4028,9 +4049,11 @@ async function finishBoss(u, b, res) {
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : unitAfter(c)}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
-  if (u.raid && did === 'aq40' && first) await a2Ending(c);
-  if (u.ng && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); return afterScene(c, s); } }
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : u.letter ? ' Au fond, une enveloppe.' : unitAfter(c)}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (u.raid && c.ng) { if (did === 'aq40' && first) return ngEnding(c); if (cleared && first) { const sc = ngScene(c); if (sc) { themeOff(); await playScene(c, sc.id); return afterScene(c, sc.id); } } }
+  else if (u.raid && did === 'aq40' && first) await a2Ending(c);
+  if (u.letter && cleared && !letterDone(c, u)) { themeOff(); return openLetter(u); }   // la lettre était au fond du donjon
+  if (u.ng && !u.letter && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); return afterScene(c, s); } }
   dungeonView(u);
 }
 // Le dernier chapitre d'écriture est fini : la prononciation peut s'effacer
@@ -4138,6 +4161,7 @@ function kmData(c) {
     lo(u); lo(u.elite); game(u.elite?.mechanic); Object.values(u.elite?.sig || {}).forEach(game); u.quests.forEach(quest);
     new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => dung(D.dungeons[did]));
   });
+  if (c?.ng) D.base.units.filter(u => !isA1(u)).forEach(u => u.quests.forEach(q => (q.exam || []).forEach(ex)));   // questions de la première partie revues dans l'acte 2
   (D.raidUnits || []).forEach(({ raid: r }) => { lo(r); if (r.quest) quest(r.quest); r.new.forEach(ex); });
   ['mc', 'ony', 'zg', 'bwl', 'aq40'].forEach(id => D.dungeons[id] && dung(D.dungeons[id]));
   if (D.exam2) kmExam(ex, lo);
@@ -4167,7 +4191,8 @@ function a2Choice(from) {
 }
 function a2View() {
   themeOff(); setA2Run(false);
-  const c = me(); if (!c.a2?.mode) return a2Choice();
+  const c = me(); if (c.ng) { tab = 'map'; return hub(); }   // la Nouvelle Partie+ a sa propre carte
+  if (!c.a2?.mode) return a2Choice();
   goPart('a2');
   a2Seal(c); memSync(c); saveLocal();
   const M = A2_MODES.find(m => m.id === c.a2.mode);
@@ -4192,56 +4217,98 @@ function sceneLabel(c, s) {
   const fr = `${s.ch ? `Chapitre ${s.ch}` : 'Un souvenir'} · ${c.ng.rival.sex === 'f' && s.titleF || s.title}`; if (c.ng.mode !== 'hard') return fr;
   return `${s.ch ? `ជំពូក ${'០១២៣៤៥'[s.ch]}` : 'អនុស្សាវរីយ៍'} · ${s.km}`;
 }
-const ngScene = c => sceneList().find(s => !c.ng.story[s.id] && (!s.after || (s.after === 'duel' ? c.ng.duel : D.unitById[s.after] && unitDone(c, D.unitById[s.after]))));
+const afterDone = (c, a) => !a || (a === 'duel' ? !!c.ng.duel : a === 'duel2' ? !!c.ng.duel2 : D.unitById[a] ? unitDone(c, D.unitById[a]) : raidDone(c, a));
+const ngScene = c => sceneList(c).find(s => !c.ng.story[s.id] && (s.if == null || c.ng.story.pick?.fin === s.if) && afterDone(c, s.after));
 function startNG(o, trial) { S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
+let ngAct = 0;
+// l'histoire est finie : l'affiche rappelle la fin choisie
+const ngEndPoster = c => { const A = c.ng.story.pick?.fin !== 1, f = c.ng.rival.sex === 'f'; return `<div class="poster lone jp"><svg class="rvart" viewBox="0 ${A ? 20 : 84} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(A ? 'room' : 'port', 'e')}</svg><div class="pshade" style="background:linear-gradient(#0000 18%,#0b0810e0 72%)"></div><div class="pbody"><h3>${A ? 'La troisième marche' : f ? 'La menuisière' : 'Le menuisier'}</h3><p class="jnext">${A ? `${esc(c.ng.rival.name)} est ${f ? 'rentrée' : 'rentré'} à la maison.` : `${esc(c.ng.rival.name)} sculpte des chevaux de bois au marché du fleuve.`}</p><button class="btn block pgo" data-ngend>Relire l'histoire</button></div></div>`; };
 function ngView(c) {
   setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
   setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
-  const M = A2_MODES.find(m => m.id === c.ng.mode), P = D.ng.plan, nx = nextStep(c), nd = D.units.filter(u => unitDone(c, u)).length, sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
+  const M = A2_MODES.find(m => m.id === c.ng.mode), nx = nextStep(c), sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
+  const act = c.ng.duel && ngAct !== 1 ? 2 : 1, P = D.ng.plan.filter(p => isA1(p) === (act === 1)), nd = P.filter(p => unitDone(c, D.unitById[p.id])).length;
   const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
-  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : `<div class="poster lone up sm">${zoneArt(raceOf(c).art, { night: true })}<div class="pshade"></div><div class="pbody"><h2>Acte 1 terminé</h2><p class="pvs">Dix unités, un duel, et ${c.ng.rival.sex === 'f' ? 'une sœur retrouvée' : 'un frère retrouvé'}. L'acte 2 arrive.</p></div></div>`) + `
+  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : ngEndPoster(c)) + `
     ${journalHTML(c)}${mapTools(c, sd)}
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus.replace(/ · .*/, ''))}</span></span><i>Changer</i></button>
-    ${pathBarHTML(c)}<div class="mhead"><h2>Acte 1</h2><span class="small muted">${nd}/${P.length} unités</span></div>
-    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${duelBan(c, nd === P.length)}` + tabsHTML();
+    ${herPts(c) ? herBarHTML(c) : ''}${pathBarHTML(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
+    <div class="mhead"><h2>${act === 1 ? 'Acte 1' : 'Acte 2 · Les lettres'}</h2><span class="small muted">${nd}/${P.length} ${act === 1 ? 'unités' : 'lettres'}</span></div>
+    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${act === 1 ? duelBan(c, nd === P.length) : raidsHTML(c) + duelBan(c, raidsAll(c), 2)}` + tabsHTML();
+  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireHerBar(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal));
   wireTabs(); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); $('[data-a2mode]').onclick = () => a2Choice(); $('[data-rival]')?.addEventListener('click', () => journalView(c, modal));
   $('[data-script]')?.addEventListener('click', scriptView); $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub())); $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView()); $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
   if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
 }
 // Le duel : la bannière sous les unités, l'affiche du combat, puis la fin de l'acte
-const duelBan = (c, open) => `<button class="wban duelban ${open ? '' : 'off'}" data-duel ${open ? '' : 'disabled'} style="--wc:#b06cff"><svg class="rvart" viewBox="0 130 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt('arena', 'b')}</svg><span class="pshade"></span><span class="grow"><b class="ut">Le premier duel</b><span class="small">${!open ? 'Finis les dix unités de l\'acte 1 pour entrer dans le cercle' : c.ng.duel ? `Gagné${c.ng.duel.n > 1 ? ` ${c.ng.duel.n} fois` : ''} · ${esc(c.ng.rival.name)} accepte toujours une revanche` : `${esc(c.ng.rival.name)} t'attend dans le cercle`}</span></span>${open ? rFace(c.ng.rival, 46) : icon('lock', { frame: false, size: 20, color: '#b9ad95' })}</button>`;
-async function afterScene(c, id) { tab = 'map'; hub(); if (id === 'ch3') startDuel(c); }
+const duelBan = (c, open, w = 1) => { const D2 = w === 2, X = D2 ? c.ng.duel2 : c.ng.duel, n = esc(c.ng.rival.name);
+  return `<button class="wban duelban ${open ? '' : 'off'}" data-duel${D2 ? '2' : ''} ${open ? '' : 'disabled'} style="--wc:#b06cff"><svg class="rvart" viewBox="0 ${D2 ? '-50' : '130'} 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(D2 ? 'hall' : 'arena', 'b')}</svg><span class="pshade"></span><span class="grow"><b class="ut">${D2 ? 'Le dernier duel' : 'Le premier duel'}</b><span class="small">${!open ? (D2 ? 'Rapporte les quatre souvenirs cachés dans les raids' : 'Finis les dix unités de l\'acte 1 pour entrer dans le cercle') : X ? `Gagné${X.n > 1 ? ` ${X.n} fois` : ''} · ${D2 ? 'ses souvenirs se revivent quand tu veux' : `${n} accepte toujours une revanche`}` : D2 ? `${n} t'attend derrière la grande porte` : `${n} t'attend dans le cercle`}</span></span>${open ? rFace(c.ng.rival, 46) : icon('lock', { frame: false, size: 20, color: '#b9ad95' })}</button>`; };
+async function afterScene(c, id) {
+  if (id === 'ch4') ngAct = 2; tab = 'map'; hub(); if (id === 'ch3') startDuel(c); if (id === 'ch5') startDuel(c, 2); if (id === 'ch5b') raidView('aq40'); if (id === 'finA' || id === 'finB') return ngReward(c);
+  if (id === 'r4') { const s = ngScene(c); if (s) { await playScene(c, s.id); return afterScene(c, s.id); } }   // la porte s'ouvre : le chapitre 5 suit aussitôt
+}
+// Une lettre : au fond du donjon, on lui rend ses mots (js/letter.js), puis l'histoire continue
+async function openLetter(u) {
+  const c = me(), again = letterDone(c, u); goPart('a2'); themeOff(); const r = await letterView(c, u, { read: again }); listening(false); if (!r || again) return unitView(u.id);
+  (c.ng.letters ||= {})[u.id] = 1; const L = c.ng.story.words ||= []; r.words.forEach(w => { if (!L.includes(w)) L.push(w); }); mission(c, 'quest');
+  const stars = r.errs === 0 ? 3 : r.errs < 3 ? 2 : 1, tk = giveTokens(c, 1), mats = giveMats(c, { scroll: 2 }), n = D.units.filter(x => act2(x) && letterDone(c, x)).length, her = herFree(c); c.insignia += 1; saveLocal();
+  await results({ title: r.words.length > 1 ? 'Ses mots sont revenus' : 'Son mot est revenu', stars, xp: Math.round(rewardXP(u, 'letter', c) * fightMult(stars)), copper: 400, loot: [ELITE_REWARD[u.id], REWARD[`${u.id}.q3`], REWARD[`${u.id}.q5`]].filter(Boolean).map(k => rewardKey(c, 'n:' + k)), tk, msg: `<div class="flawless">✉️ <b>Lettre ${n} sur 12.</b> ${r.words.length > 1 ? `${r.words.length} mots rendus` : 'Un mot rendu'} à ${esc(c.ng.rival.name)}.${her ? ' Un point d\'Héritage à placer.' : ''}${n < 12 ? unitAfter(c) : ''}</div>` + tokMsg(tk, mats, 1) });
+  const s = ngScene(c); if (s) { await playScene(c, s.id); return afterScene(c, s.id); }
+  tab = 'map'; hub();
+}
 // Ses questions : d'abord les mots que TU oublies le plus (la Stèle), puis tout l'acte 1, les erreurs en tête
-function duelDraw(c, n, mem) {
-  const lost = memLost(c, mem).map(({ w, it }) => ({ ...it, key: `script.duel.${w.k}` })), E = c.errors || {};
-  const all = shuffle(D.units.flatMap(u => u.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${u.id}.${q.id}.x${i}` }))))).sort((a, b) => (E[b.key] ? 1 : 0) - (E[a.key] ? 1 : 0));
+function duelDraw(c, n, mem, w = 1) {
+  const lost = memLost(c, mem).map(({ w, it }) => ({ ...it, key: `script.duel.${w.k}` })), E = c.errors || {}, U = D.units.filter(u => isA1(u) === (w === 1));
+  const all = shuffle(U.flatMap(u => u.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${u.id}.${q.id}.x${i}` }))))).sort((a, b) => (E[b.key] ? 1 : 0) - (E[a.key] ? 1 : 0));
   const types = {}, rest = all.filter(it => { const k = it.t; types[k] = (types[k] || 0) + 1; return !['cv', 'r', 's'].includes(k); });
   const items = shuffle([...lost, ...rest.slice(0, Math.max(0, n - lost.length))]);
   return { items, reserve: rest.slice(Math.max(0, n - lost.length)) };
 }
-function startDuel(c) {
-  const u = D.units[D.units.length - 1], X = duelMech(c), r = c.ng.rival, K = dmgK(u.levels[1], X.tier), L = duelLines(c), pb = potBtn(c), n = X.n + hardN(c); goPart('a2');
+const duelUnit = (c, w) => D.unitById[w === 2 ? 'a2-12' : 'a1-10'];
+function startDuel(c, w = 1) {
+  const D2 = w === 2, u = duelUnit(c, w), X = D2 ? duel2Mech(c) : duelMech(c), r = c.ng.rival, tier = D2 ? NGK.duel : X.tier, K = dmgK(u.levels[1], tier), L = duelLines(c, D2 ? 'duel2' : 'duel'), pb = potBtn(c), n = X.n + hardN(c), ttl = D2 ? 'Le dernier duel' : 'Le premier duel'; goPart('a2');
   if (a2Mode(c) === 'hard' && c.opts.kmAll) [X.mechanic, ...X.mechanic.list].forEach(m => kmSwap(m, true));
-  sceneArt = `<svg class="rvart" viewBox="0 70 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt('arena', 'm')}</svg>`;
+  sceneArt = `<svg class="rvart" viewBox="0 ${D2 ? '-52' : '70'} 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(D2 ? 'hall' : 'arena', 'm')}</svg>`;
   const ph = X.mechanic.list.map((m, i) => `<div class="mech dph"><i>${i + 1}</i><span><b>${esc(m.name)}</b> : <span>${esc(mechDesc(m, K))}</span></span></div>`).join('');
-  modal(`<div class="duelhead">${headArt(sceneArt, `<span data-trtxt>${esc(r.name)}</span>`, `<b>Le premier duel</b>`, `<span class="mico dface">${rFace(r, 74)}</span>`)}</div><p data-ui>Il te questionne sur les mots que <b>tu</b> oublies le plus. Au vainqueur, une réponse.</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}<p class="small muted">Trois phases, une par tiers de sa vie :</p>${ph}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: X.tier, K }))}${atoutsHTML(c)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Entrer dans le cercle' }, ...pb]).then(a => {
-    if (a === 2) { buyPotion(c); return startDuel(c); }
+  modal(`<div class="duelhead">${headArt(sceneArt, `<span data-trtxt>${esc(r.name)}</span>`, `<b>${ttl}</b>`, `<span class="mico dface">${rFace(r, 74)}</span>`)}</div>${D2 ? '<p data-ui>Sa barre n\'est pas sa vie : c\'est son <b>oubli</b>. Chaque réponse juste lui rend un souvenir. Vide-la, et l\'Œil lâchera prise.</p>' : '<p data-ui>Il te questionne sur les mots que <b>tu</b> oublies le plus. Au vainqueur, une réponse.</p>'}${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}<p class="small muted">${D2 ? 'Trois phases, une par tiers de son oubli :' : 'Trois phases, une par tiers de sa vie :'}</p>${ph}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: tier, K }))}${atoutsHTML(c)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: D2 ? 'Lui rendre la mémoire' : 'Entrer dans le cercle' }, ...pb]).then(a => {
+    if (a === 2) { buyPotion(c); return startDuel(c, w); }
     if (a !== 1) return;
     delete c.dhp; delete c.dflags;
-    runSession({ title: r.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: X.tier, duel: 1, lines: L, boss: { name: r.name, mechanic: X.mechanic, duel: 1 }, ...duelDraw(c, n, X.mem), onEnd: res => finishDuel(c, res),
-      deathHTML: R => `<div class="center rvmini big"><div class="rvfig"><i class="aura"></i>${rFace(r, 110)}</div></div><h2 class="center">Tu tombes</h2><div class="center">${kmHTML(L.lose.km, { translit: !!c.opts.translit && c.ng.mode !== 'hard' })}${c.ng.mode === 'hard' ? '' : `<p class="muted" data-trtxt>« ${esc(L.lose.fr)} »</p>`}</div><p class="center small muted" data-ui>Il lui restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} de vie. Ravive tes mots à la Stèle, puis reviens.</p>` });
+    runSession({ title: r.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier, duel: 1, lines: L, ...(D2 ? { memories: 7 } : {}), boss: { name: r.name, mechanic: X.mechanic, duel: 1, ...(D2 ? { bar: 'Oubli' } : {}) }, ...duelDraw(c, n, X.mem, w), onEnd: res => D2 ? finishDuel2(c, res) : finishDuel(c, res),
+      deathHTML: R => `<div class="center rvmini big"><div class="rvfig"><i class="aura"></i>${rFace(r, 110)}</div></div><h2 class="center">Tu tombes</h2><div class="center">${kmHTML(L.lose.km, { translit: !!c.opts.translit && c.ng.mode !== 'hard' })}${c.ng.mode === 'hard' ? '' : `<p class="muted" data-trtxt>« ${esc(L.lose.fr)} »</p>`}</div><p class="center small muted" data-ui>${D2 ? `Il restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} d'oubli.` : `Il lui restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} de vie.`} Ravive tes mots à la Stèle, puis reviens.</p>` });
   });
 }
 async function finishDuel(c, res) {
-  const u = D.units[D.units.length - 1], first = !c.ng.duel; c.ng.duel = { n: (c.ng.duel?.n || 0) + 1, best: Math.max(c.ng.duel?.best || 0, res.stars) }; mission(c, 'kill');
+  const u = duelUnit(c, 1), first = !c.ng.duel; c.ng.duel = { n: (c.ng.duel?.n || 0) + 1, best: Math.max(c.ng.duel?.best || 0, res.stars) }; mission(c, 'kill');
   const ti = c.sex === 'f' ? ', Voleuse de mots' : ', Voleur de mots'; if (first && !c.ng.titles.includes(ti)) c.ng.titles.push(ti);
   const tk = first ? giveTokens(c, 3) : replayTok(c), ins = first ? 3 : 0; c.insignia += ins; saveLocal();
   await results({ title: 'Duel gagné !', stars: res.stars, xp: Math.round(rewardXP(u, 'boss', c) * (first ? 2 * fightMult(res.stars) : .15)), copper: first ? 1500 : 120, loot: first ? ['duel_cape'] : [], tk, msg: (first ? `<div class="flawless">⚔️ <b>${esc(c.ng.rival.name)} est à terre.</b> Tu gagnes le titre <b>${esc(ti.slice(2))}</b>.</div>` : '') + tokMsg(tk, {}, ins) });
   if (first || !c.ng.story.ch3b) await playScene(c, 'ch3b');
+  ngAct = 0; tab = 'map'; hub();
+}
+async function finishDuel2(c, res) {
+  const u = duelUnit(c, 2), first = !c.ng.duel2; c.ng.duel2 = { n: (c.ng.duel2?.n || 0) + 1, best: Math.max(c.ng.duel2?.best || 0, res.stars) }; mission(c, 'kill');
+  const tk = first ? giveTokens(c, 3) : replayTok(c), ins = first ? 5 : 0; c.insignia += ins; saveLocal();
+  await results({ title: 'L\'Œil a lâché prise', stars: res.stars, xp: Math.round(rewardXP(u, 'boss', c) * (first ? 1 : .1)), copper: first ? 4000 : 300, loot: first ? ['duel2_ring'] : [], tk, msg: (first ? `<div class="flawless">🕯️ <b>${esc(c.ng.rival.name)} se souvient.</b> Dans sa main, la bague de votre mère, rachetée il y a longtemps, et oubliée là.</div>` : '') + tokMsg(tk, {}, ins) });
+  if (!c.ng.story.ch5b) { await playScene(c, 'ch5b'); return afterScene(c, 'ch5b'); }
   tab = 'map'; hub();
 }
-window.__azkDuel = () => startDuel(me());
+// C'Thun est tombé, à deux : la fin choisie, puis ses récompenses
+async function ngEnding(c) {
+  themeOn(dungTheme('aq40'), 'aq40'); sfx('win'); const s = ngScene(c); themeOff(); if (s) { await playScene(c, s.id); return afterScene(c, s.id); } tab = 'map'; hub();
+}
+async function ngReward(c) {
+  if (c.ng.end) return; const A = c.ng.story.pick?.fin !== 1, r = c.ng.rival, f = r.sex === 'f', h = c.sex === 'f', ti = A ? (h ? ', Jamais seule' : ', Jamais seul') : ', Mémoire de deux'; c.ng.end = today();
+  if (!c.ng.titles.includes(ti)) c.ng.titles.push(ti); c.copper += 10000;
+  if (A) { if (!c.recruits.some(x => x.id === 'rival')) c.recruits.push({ id: 'rival', name: r.name, sex: r.sex || 'm', race: r.race, cls: r.cls, spec: D.recruits.classes[r.cls].specs[0].id, q: 5, origin: 'La maison aux sept marches', eq: {} }); }
+  else giveItem(c, 'stone_whole');
+  saveLocal(); sfx('epic'); const words = c.ng.story.words?.length || 0, let12 = D.units.filter(x => act2(x) && letterDone(c, x)).length;
+  await modal(`<div class="center">${A ? `<div class="rvmini big"><div class="rvfig"><i class="aura"></i>${rFace(r, 120)}</div></div>` : rvShow('joined', c.name)}</div><h2 class="center">${A ? `${esc(r.name)} est ${f ? 'rentrée' : 'rentré'}` : 'La pierre entière'}</h2><p class="center">${A ? `${f ? 'Ta grande sœur' : 'Ton grand frère'} rejoint ta <b>Caserne</b> : une recrue légendaire, à tes côtés sur les champs de bataille.` : 'Les deux moitiés sont à toi : un bijou <b class="q5">légendaire</b>, et la mémoire de deux personnes.'}</p>
+    <div class="facts"><span>10 unités</span><span>${let12} lettres</span><span>${words} mots rendus</span></div><p class="center small">Nouveau titre : <b>« ${esc(ti.slice(2))} »</b> · +1 pièce d'or<br><span class="muted">L'autre fin se lit maintenant dans le Journal du Rival.</span></p>`, [{ t: A ? 'Bienvenue à la maison' : 'Je me souviendrai' }]);
+  tab = 'map'; hub();
+}
+window.__azkDuel = (w = 1) => startDuel(me(), w); window.__azkOpenLetter = id => openLetter(D.unitById[id]);
 window.__azkScene = id => playScene(me(), id);
 // accès direct pour les tests : window.__azkA2()
 window.__azkA2 = () => a2View();

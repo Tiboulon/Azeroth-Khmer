@@ -1,6 +1,6 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
 import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
-import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg } from './ng.js';
+import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam } from './ng.js';
 export { useCampaign, twins, wordUnits, isNg };
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
@@ -85,8 +85,8 @@ function pathMet(c, p, lvl) {
   if (!p.when) return levelOf(c.xp).level >= lvl;
   if (p.when === 'talents') return !!D.talents && talentPts(c) > 0;
   if (p.when === 'a2') return !!(c.exam?.a1?.passed || c.a2?.mode);
-  if (p.when === 'sea') return !!c.a2?.mode && (c.prof?.fishing?.sk || 0) >= 150;
-  if (p.when === 'her') return !!c.a2?.mode && !!D.heritage && herPts(c) > 0;
+  if (p.when === 'sea') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.fishing?.sk || 0) >= 150;
+  if (p.when === 'her') return (!!c.a2?.mode || !!c.ng) && !!D.heritage && herPts(c) > 0;
   if (p.when === 'raids') return !!c.a2?.mode && levelOf(c.xp).level >= 60 && D.units.every(u => unitDone(c, u));
   return false;
 }
@@ -187,7 +187,8 @@ export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[
 // Part de XP : 60 % pour les quêtes, 15 % pour l'élite, 25 % pour le donjon
 export const dungeonOf = (c, u) => fac(c, u.dungeon) || null;
 export function rewardXP(u, kind, c) {
-  const b = xpBudget(u);
+  const b = xpBudget(u), nb = D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length;
+  if (act2(u)) return kind === 'quest' ? Math.round(b * .35) : kind === 'letter' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .55 / (nb || 3)) : kind === 'elite' ? Math.round(b * .15) : 10;   // acte 2 de la NP+ : une quête, un donjon, une lettre
   if (kind === 'quest') return Math.round(b * .60 / u.quests.length);
   if (kind === 'elite') return Math.round(b * (u.dungeon ? .15 : .40));
   if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length || 4));
@@ -317,12 +318,14 @@ export function craftMats(c, n, a2) {
   if (!c.craft || n <= 0) return ''; const key = a2 && c.craft.sk >= 120 ? 'cr2' : 'cr1', m = D.crafts?.crafts[c.craft.id]; if (!m) return '';
   c.bag[key] = (c.bag[key] || 0) + n; return `<p class="small">${m.nm} : ${n} × ${m.mat[key === 'cr2' ? 1 : 0][0]}.</p>`;
 }
+// un tiers de force en plus ; les pièces sans Endurance (butin des lanceurs de sorts) en reçoivent, sinon ces héros restent de verre face aux boss héroïques
+const ngStats = st => { const o = Object.fromEntries(Object.entries(st).map(([s, v]) => [s, Math.round(v * 1.3) + 1])); if (!o.sta && (o.int || o.spi)) o.sta = Math.round(((o.int || 0) + (o.spi || 0)) * .35); return o; };
 export const OWN = ['cw', 'cs', 'cc', 'hw'];   // objets liés au héros : ni vendus, ni brisés
 export function item(k) {
   if (typeof k === 'string' && (k.startsWith('cr:') || OWN.includes(k))) return craftedItem(k);
   if (typeof k === 'string' && k.startsWith('n:')) {   // butin de la Nouvelle Partie+ : une qualité de plus, un tiers de force en plus
     const b = D.items[k.slice(2)]; if (!b) return undefined;
-    return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.min(4, Math.max(2, b.q + 1)), stats: Object.fromEntries(Object.entries(b.stats || {}).map(([s, v]) => [s, Math.round(v * 1.3) + 1])) };
+    return heroIt[k] = heroIt[k] || { ...b, name: `${b.name} (héroïque)`, q: Math.min(4, Math.max(2, b.q + 1)), stats: ngStats(b.stats || {}) };
   }
   if (typeof k !== 'string' || !k.startsWith('h:')) return D.items[k];
   const b = D.items[k.slice(2)]; if (!b) return undefined;
@@ -448,6 +451,7 @@ export function poolAll(u, pool, prefer) {
   let all = [];
   // Évaluations : si la quête a une banque d'examen (mêmes objectifs, phrases nouvelles), on y puise.
   // Des leçons, on ne garde que les dictées (réécrire un mot déjà vu a du sens). Sans banque d'examen : les items de la leçon.
+  if (pool.includes('+a2')) all.push(...baseExam(u));   // acte 2 de la NP+ : les questions de la première partie reviennent
   u.quests.filter(q => pool.includes(q.id)).forEach(q => {
     if (q.exam?.length) {
       q.exam.forEach((it, i) => all.push({ ...it, key: `${u.id}.${q.id}.x${i}` }));
@@ -465,7 +469,7 @@ const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j
 /* ---------- Progression ---------- */
 export const questDone = (c, u, q) => (c.stars[`${u.id}.${q.id}`] || 0) > 0;
 export const unitQuestsDone = (c, u) => u.quests.every(q => questDone(c, u, q));
-export const eliteDone = (c, u) => !!c.kills[`${u.id}.elite`];
+export const eliteDone = (c, u) => u.letter ? letterDone(c, u) : !!c.kills[`${u.id}.elite`];   // acte 2 de la NP+ : pas d'élite, une lettre à compléter
 export const bossDone = (c, dId, b) => !!c.kills[`${dId}.${b.id}`];
 export function unitDone(c, u) {
   if (!unitQuestsDone(c, u) || !eliteDone(c, u)) return false;
@@ -475,16 +479,16 @@ export function unitDone(c, u) {
 }
 export function unitUnlocked(c, idx) {
   if (idx === 0) return true;
-  if (!isA1(D.units[idx]) && isA1(D.units[idx - 1])) return !!c.a2?.mode;   // A2 : ouvert par le choix du mode, après l'examen A1
+  if (!isA1(D.units[idx]) && isA1(D.units[idx - 1])) return c.ng ? !!c.ng.duel && !lvlShort(c, D.units[idx]) : !!c.a2?.mode;   // A2 : ouvert par le choix du mode, après l'examen A1 (NP+ : après le premier duel)
   return unitDone(c, D.units[idx - 1]) && !lvlShort(c, D.units[idx]);
 }
 // unité ouverte par le chemin, mais encore fermée faute de niveau
-export const lvlLocked = (c, idx) => idx > 0 && (isA1(D.units[idx]) || !isA1(D.units[idx - 1])) && unitDone(c, D.units[idx - 1]) && lvlShort(c, D.units[idx]) > 0;
+export const lvlLocked = (c, idx) => idx > 0 && (isA1(D.units[idx]) || !isA1(D.units[idx - 1]) || !!c.ng?.duel) && unitDone(c, D.units[idx - 1]) && lvlShort(c, D.units[idx]) > 0;
 /* ---------- Raids de niveau 60 ---------- */
 export const raidById = id => (D.raids || []).find(r => r.id === id);
 export const raidUnit = id => (D.raidUnits || []).find(u => u.raid.id === id);
 export const raidDone = (c, id) => !!D.dungeons[id] && D.dungeons[id].bosses.every(b => bossDone(c, id, b));
-export const raidReady = (c, id) => { const r = raidUnit(id).raid; return r.quest ? questDone(c, raidUnit(id), r.quest) : !!c.exam?.a2?.passed; };   // quête d'accès faite
+export const raidReady = (c, id) => { const r = raidUnit(id).raid; if (c.ng) return id === 'aq40' ? !!c.ng.duel2 && !!c.ng.story.ch5b : raidOpen(c, r); return r.quest ? questDone(c, raidUnit(id), r.quest) : !!c.exam?.a2?.passed; };   // quête d'accès faite
 export function raidOpen(c, r) { return r.need === 'a2-12' ? !!D.unitById['a2-12'] && unitDone(c, D.unitById['a2-12']) : r.need.split('+').every(id => raidDone(c, id)); }
 export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;
 
@@ -892,7 +896,7 @@ export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents ||
 const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, okHeal: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 /* ---------- Arbre d'Héritage (partie A2) : un point par unité A2 terminée ---------- */
 export const herAll = () => (D.heritage?.branches || []).flatMap(b => b.t.map((t, i) => ({ ...t, b: b.id, i })));
-export const herPts = c => D.units.filter(u => !isA1(u) && unitDone(c, u)).length;
+export const herPts = c => { const n = D.units.filter(u => !isA1(u) && unitDone(c, u)).length; if (!c.ng) return n; c.ng.h0 ??= (c.her?.own || []).length; return Math.min(herAll().length || 12, c.ng.h0 + n); };   // NP+ : les talents hérités, plus un point par lettre
 export const herHas = (c, id) => !!c.her?.own?.includes(id);
 export const herFree = c => Math.max(0, herPts(c) - (c.her?.own?.length || 0));
 export function herState(c, id) {

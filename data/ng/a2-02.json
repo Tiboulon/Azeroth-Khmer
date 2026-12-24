@@ -1,0 +1,641 @@
+{
+ "id": "a2-02",
+ "code": "L-02",
+ "title": "Cache-cache",
+ "intro": "La deuxième lettre sent la résine et l'eau de la jarre. Un mot manque encore.",
+ "km": {
+  "title": "បិទពួន",
+  "intro": "សំបុត្រទីពីរមានក្លិនឈើ និងទឹកពាង។ នៅបាត់ពាក្យមួយទៀត។"
+ },
+ "lexicon": [
+  [
+   "ខ្សឹប",
+   "chuchoter"
+  ],
+  [
+   "ឆ្លាក់",
+   "sculpter, graver"
+  ],
+  [
+   "បិទពួន",
+   "jouer à cache-cache"
+  ],
+  [
+   "កំដរ",
+   "tenir compagnie"
+  ],
+  [
+   "ទឹកភ្នែក",
+   "la larme"
+  ],
+  [
+   "ស្រមោល",
+   "l'ombre, la silhouette"
+  ],
+  [
+   "ចងចាំ",
+   "garder en mémoire"
+  ],
+  [
+   "ទទូច",
+   "insister"
+  ],
+  [
+   "លេងសើច",
+   "plaisanter"
+  ],
+  [
+   "ចម្រៀងបំពេ",
+   "la berceuse"
+  ],
+  [
+   "ពន្លត់",
+   "éteindre"
+  ],
+  [
+   "លោតទឹក",
+   "plonger, sauter dans l'eau"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "n1",
+   "title": "Deuxième lettre : cache-cache",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "La sentinelle a trouvé une enveloppe glissée sous une jarre, exactement là où se cacherait un enfant. À l'intérieur, une écriture appliquée, et un seul mot en moins.",
+   "km": {
+    "title": "សំបុត្រទីពីរ៖ បិទពួន",
+    "story": "អ្នកយាមរកឃើញស្រោមសំបុត្រមួយក្រោមពាងទឹក គឺកន្លែងដែលក្មេងម្នាក់នឹងពួន។ ខាងក្នុង អក្សរសរសេរយ៉ាងស្អាត ហើយបាត់តែពាក្យមួយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Deuxième lettre",
+     "title": "សំបុត្រទីពីរ",
+     "lines": [
+      "ប្អូន!",
+      "យប់នេះ បងនៅចងចាំរឿងខ្លះ។",
+      "យើងលេងបិទពួន។ ប្អូនតែងតែពួនក្រោយពាងទឹក ហើយសើចឮៗ។ បងធ្វើជារកមិនឃើញ។",
+      "ពេលពន្លត់ភ្លើង ប្អូនខ្លាចស្រមោល។ បងអង្គុយកំដរ ហើយខ្សឹបប្រាប់រឿង។",
+      "ថ្ងៃមួយ បងឆ្លាក់ ▢▢▢ មួយ ពីឈើចាស់របស់ពុក។",
+      "ម៉ាក់ច្រៀងចម្រៀងបំពេ តែបងលែងចាំពាក្យចុងក្រោយហើយ។",
+      "ប្អូននៅចាំទេ?"
+     ],
+     "km": {
+      "label": "សំបុត្រក្រោមពាងទឹក"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi était-il facile de trouver l'enfant ?",
+      "opts": [
+       "il riait tout haut",
+       "il se cachait mal",
+       "il appelait sa mère"
+      ],
+      "km": {
+       "q": "ហេតុអីរកក្មេងឃើញងាយ?",
+       "opts": [
+        "សើចឮៗ",
+        "ពួនមិនជិត",
+        "ហៅម៉ាក់"
+       ]
+      }
+     },
+     {
+      "q": "Que faisait l'ainé{r:¦e} quand on éteignait la lumière ?",
+      "opts": [
+       "{r:il restait¦elle restait} à raconter des histoires",
+       "{r:il allumait¦elle allumait} une bougie",
+       "{r:il fermait¦elle fermait} la porte"
+      ],
+      "km": {
+       "q": "ពេលពន្លត់ភ្លើង បងធ្វើអ្វី?",
+       "opts": [
+        "អង្គុយនិទានរឿង",
+        "អុជទៀន",
+        "បិទទ្វារ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'a-t-{r:il¦elle} oublié ?",
+      "opts": [
+       "le dernier mot de la chanson",
+       "le prénom de sa mère",
+       "la cachette de l'enfant"
+      ],
+      "km": {
+       "q": "គាត់ភ្លេចអ្វី?",
+       "opts": [
+        "ពាក្យចុងក្រោយនៃចម្រៀង",
+        "ឈ្មោះម៉ាក់",
+        "កន្លែងពួន"
+       ]
+      }
+     }
+    ]
+   },
+   "co": {
+    "title": "Avant de dormir",
+    "km": {
+     "title": "មុនពេលគេង"
+    },
+    "lines": [
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ម៉ាក់! បងពន្លត់ភ្លើងហើយ! ខ្ញុំខ្លាច។",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "គេងទៅ កូន។ ម៉ាក់ច្រៀងឲ្យស្ដាប់។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "ភ្លើងរលត់ ផ្លូវឆ្ងាយ យប់ងងឹត… ព្រឹកឡើង យើងនៅជាមួយគ្នា។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "Toi, à huit ans",
+      "v": "H",
+      "km": "ម្ដងទៀត! ពាក្យចុងក្រោយ ម្ដងទៀត!",
+      "whok": "អ្នក (៨ ឆ្នាំ)"
+     },
+     {
+      "who": "Votre mère",
+      "v": "f",
+      "km": "ជាមួយគ្នា។ នេះជាពាក្យសំខាន់ជាងគេ។ កុំភ្លេចណា កូនទាំងពីរ។",
+      "whok": "ម៉ាក់"
+     },
+     {
+      "who": "{r:Ton grand frère¦Ta grande sœur}",
+      "v": "R",
+      "km": "បងមិនភ្លេចទេ។ គេងទៅ ប្អូន បងកំដរ។",
+      "whok": "បង"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Qui a éteint la lumière ?",
+      "opts": [
+       "l'ainé{r:¦e}",
+       "la mère",
+       "le vent"
+      ],
+      "km": {
+       "q": "នរណាពន្លត់ភ្លើង?",
+       "opts": [
+        "បង",
+        "ម៉ាក់",
+        "ខ្យល់"
+       ]
+      }
+     },
+     {
+      "q": "Que promet la chanson pour le matin ?",
+      "opts": [
+       "d'être ensemble",
+       "du soleil",
+       "un bon repas"
+      ],
+      "km": {
+       "q": "ចម្រៀងថា ព្រឹកឡើងយ៉ាងម៉េច?",
+       "opts": [
+        "នៅជាមួយគ្នា",
+        "មានថ្ងៃ",
+        "មានបាយឆ្ងាញ់"
+       ]
+      }
+     },
+     {
+      "q": "Selon la mère, quel mot compte le plus ?",
+      "opts": [
+       "le dernier",
+       "le premier",
+       "le nom des enfants"
+      ],
+      "km": {
+       "q": "ម៉ាក់ថា ពាក្យណាសំខាន់ជាងគេ?",
+       "opts": [
+        "ពាក្យចុងក្រោយ",
+        "ពាក្យដំបូង",
+        "ឈ្មោះកូន"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ខ្សឹប",
+       "chuchoter"
+      ],
+      [
+       "ឆ្លាក់",
+       "sculpter, graver"
+      ],
+      [
+       "បិទពួន",
+       "jouer à cache-cache"
+      ],
+      [
+       "ទឹកភ្នែក",
+       "la larme"
+      ],
+      [
+       "ស្រមោល",
+       "l'ombre, la silhouette"
+      ],
+      [
+       "ចម្រៀងបំពេ",
+       "la berceuse"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il fait semblant de dormir. »",
+     "opts": [
+      "គាត់ធ្វើជាដេកលក់",
+      "គាត់ទើបតែដេកលក់",
+      "គាត់មិនដែលដេកលក់"
+     ],
+     "a": "គាត់ធ្វើជាដេកលក់",
+     "km": {
+      "q": "ភ្នែកបិទ តែមាត់ញញឹម… គាត់មិនដេកទេ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំនិយាយឮពេក ខ្សឹបប្រាប់ខ្ញុំវិញ",
+     "q": "Que faut-il faire ?",
+     "opts": [
+      "parler tout bas",
+      "parler plus fort",
+      "écrire"
+     ],
+     "a": "parler tout bas",
+     "km": {
+      "q": "ត្រូវធ្វើយ៉ាងម៉េច?",
+      "opts": [
+       "និយាយតិចៗ",
+       "និយាយឲ្យឮ",
+       "សរសេរ"
+      ],
+      "a": "និយាយតិចៗ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "ក្មេងនោះពួននៅឯណា?",
+     "fr": "Où l'enfant s'est-il caché ?",
+     "opts": [
+      "ក្រោយពាង ខ្ញុំឃើញស្រមោលវាកម្រើក",
+      "ក្រោយពាង ខ្ញុំឃើញតម្លៃវាកម្រើក",
+      "ក្រោយពាង ខ្ញុំឃើញម៉ោងវាកម្រើក"
+     ],
+     "a": "ក្រោយពាង ខ្ញុំឃើញស្រមោលវាកម្រើក"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___រូបចាប ពីឈើមួយដុំ",
+     "fr": "Il sculpte un moineau dans un bout de bois.",
+     "opts": [
+      "ឆ្លាក់",
+      "ពន្លត់",
+      "ទទូច"
+     ],
+     "a": "ឆ្លាក់"
+    },
+    {
+     "t": "o",
+     "fr": "Éteins la lampe, il est tard.",
+     "words": [
+      "ពន្លត់",
+      "ចង្កៀងទៅ",
+      "យប់ជ្រៅ",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "ភ្លើងនៅភ្លឺ តែគេគេងអស់ហើយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un jeu",
+      "Un moment triste"
+     ],
+     "items": [
+      [
+       "បិទពួន",
+       0
+      ],
+      [
+       "លេងសើច",
+       0
+      ],
+      [
+       "លោតទឹក",
+       0
+      ],
+      [
+       "ខ្លែង",
+       0
+      ],
+      [
+       "ទឹកភ្នែក",
+       1
+      ],
+      [
+       "យំ",
+       1
+      ],
+      [
+       "បែកគ្នា",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ល្បែង",
+       "រឿងសោកសៅ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Reste, tiens-moi compagnie. »",
+     "toks": [
+      "នៅ",
+      "លោតទឹក",
+      "ខ្ញុំ",
+      "សិន"
+     ],
+     "bad": 1,
+     "fix": "នៅកំដរខ្ញុំសិន",
+     "km": {
+      "ctx": "កុំទៅ! ខ្ញុំមិនចង់នៅម្នាក់ឯងទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la larme » en khmer.",
+     "a": [
+      "ទឹកភ្នែក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាហូរពីភ្នែក ពេលយើងយំ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ធ្វើជាមិនឃើញ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle a tellement insisté que j'ai accepté. »",
+     "opts": [
+      "នាងទទូចដល់ថ្នាក់ខ្ញុំយល់ព្រម",
+      "នាងយល់ព្រម ព្រោះខ្ញុំទទូច",
+      "នាងឈប់ទទូច ព្រោះខ្ញុំយល់ព្រម"
+     ],
+     "a": "នាងទទូចដល់ថ្នាក់ខ្ញុំយល់ព្រម",
+     "km": {
+      "q": "សូម! សូម! សូម!… បានៗ អញ្ចឹងទៅចុះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំគ្រាន់តែលេងសើចទេ កុំខឹង",
+     "q": "Que dit-il pour s'excuser ?",
+     "opts": [
+      "c'était pour rire",
+      "il était pressé",
+      "il n'a pas entendu"
+     ],
+     "a": "c'était pour rire",
+     "km": {
+      "q": "គាត់ដោះសារថាម៉េច?",
+      "opts": [
+       "និយាយលេង",
+       "ប្រញាប់",
+       "មិនឮ"
+      ],
+      "a": "និយាយលេង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ជាមិនស្គាល់ខ្ញុំ",
+     "fr": "Il a fait semblant de ne pas me connaitre.",
+     "opts": [
+      "ធ្វើ",
+      "ទៅ",
+      "ខាន"
+     ],
+     "a": "ធ្វើ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "ម្ដាយអ្នកច្រៀងអ្វីឲ្យអ្នកស្ដាប់?",
+     "fr": "Que te chantait ta mère ?",
+     "opts": [
+      "ចម្រៀងបំពេមួយ ដែលគាត់បង្កើតខ្លួនឯង",
+      "ចម្រៀងបំពេមួយ ដែលគាត់លាងខ្លួនឯង",
+      "ចម្រៀងបំពេមួយ ដែលគាត់បោសខ្លួនឯង"
+     ],
+     "a": "ចម្រៀងបំពេមួយ ដែលគាត់បង្កើតខ្លួនឯង"
+    },
+    {
+     "t": "o",
+     "fr": "Les enfants sautent dans l'eau du haut du pont.",
+     "words": [
+      "ក្មេងៗ",
+      "លោតទឹក",
+      "ពីលើ",
+      "ស្ពាន"
+     ],
+     "km": {
+      "fr": "ភូង! ភូង! ហើយគេសើច។ ម្ដាយស្រែកពីផ្ទះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « chuchoter » en khmer.",
+     "a": [
+      "ខ្សឹប"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយតិចៗ នៅជិតត្រចៀក។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Garde bien ce jour en mémoire. »",
+     "opts": [
+      "ចងចាំថ្ងៃនេះឲ្យបានល្អ",
+      "បំភ្លេចថ្ងៃនេះឲ្យបានឆាប់",
+      "រាប់ថ្ងៃនេះឲ្យបានត្រូវ"
+     ],
+     "a": "ចងចាំថ្ងៃនេះឲ្យបានល្អ",
+     "km": {
+      "q": "ថ្ងៃនេះមិនមកម្ដងទៀតទេ។ កុំឲ្យវាបាត់ពីក្បាល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឃើញស្រមោលនៅលើជញ្ជាំង ក្មេងស្រីលោតចូលក្រោមភួយ",
+     "q": "De quoi la petite fille a-t-elle peur ?",
+     "opts": [
+      "d'une ombre sur le mur",
+      "d'un bruit de pas",
+      "d'un chien"
+     ],
+     "a": "d'une ombre sur le mur",
+     "km": {
+      "q": "ក្មេងស្រីខ្លាចអ្វី?",
+      "opts": [
+       "ស្រមោល",
+       "សំឡេងជើង",
+       "ឆ្កែ"
+      ],
+      "a": "ស្រមោល"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ils jouent à cache-cache dans la rizière. »",
+     "toks": [
+      "ពួកគេ",
+      "ឆ្លាក់",
+      "ក្នុងវាលស្រែ"
+     ],
+     "bad": 1,
+     "fix": "ពួកគេលេងបិទពួនក្នុងវាលស្រែ",
+     "km": {
+      "ctx": "ម្នាក់រាប់ដល់ដប់។ អ្នកផ្សេងរត់លាក់ខ្លួន។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ម៉ាក់អង្គុយ___កូន រហូតដល់វាលក់",
+     "fr": "Maman tient compagnie à l'enfant jusqu'à ce qu'il s'endorme.",
+     "opts": [
+      "កំដរ",
+      "លេងសើច",
+      "ឆ្លាក់"
+     ],
+     "a": "កំដរ"
+    },
+    {
+     "t": "c",
+     "q": "« Fais comme si tu ne savais rien. »",
+     "opts": [
+      "ធ្វើជាមិនដឹងអីទៅ",
+      "ប្រាប់គេទាំងអស់ទៅ",
+      "សួរគេទាំងអស់ទៅ"
+     ],
+     "a": "ធ្វើជាមិនដឹងអីទៅ",
+     "km": {
+      "q": "បើគេសួរ កុំនិយាយ! មុខស្ងៀមៗ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "ម៉េចក៏អ្នកមានទឹកភ្នែក?",
+     "fr": "Pourquoi as-tu les larmes aux yeux ?",
+     "opts": [
+      "ព្រោះមាននរណាម្នាក់ចាំខ្ញុំ ពេលខ្ញុំនៅតូច",
+      "ព្រោះមាននរណាម្នាក់ហាន់ខ្ញុំ ពេលខ្ញុំនៅតូច",
+      "ព្រោះមាននរណាម្នាក់ជួលខ្ញុំ ពេលខ្ញុំនៅតូច"
+     ],
+     "a": "ព្រោះមាននរណាម្នាក់ចាំខ្ញុំ ពេលខ្ញុំនៅតូច"
+    },
+    {
+     "t": "o",
+     "fr": "On a gravé nos noms sur l'arbre.",
+     "words": [
+      "យើង",
+      "បានឆ្លាក់",
+      "ឈ្មោះ",
+      "នៅលើដើមឈើ"
+     ],
+     "km": {
+      "fr": "យើងប្រើកាំបិតតូចមួយ។ ដប់ឆ្នាំក្រោយ អក្សរនៅតែមាន។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងលេងបិទពួនរាល់ល្ងាច"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "lines": [
+   "ប្អូន!",
+   "យប់នេះ បងនៅចងចាំរឿងខ្លះ។",
+   "យើងលេងបិទពួន។ ប្អូនតែងតែពួនក្រោយពាងទឹក ហើយសើចឮៗ។ បងធ្វើជារកមិនឃើញ។",
+   "ពេលពន្លត់ភ្លើង ប្អូនខ្លាចស្រមោល។ បងអង្គុយកំដរ ហើយខ្សឹបប្រាប់រឿង។",
+   "ថ្ងៃមួយ បងឆ្លាក់[[សេះ]]មួយ ពីឈើចាស់របស់ពុក។",
+   "ម៉ាក់ច្រៀងចម្រៀងបំពេ តែបងលែងចាំពាក្យចុងក្រោយហើយ។",
+   "ប្អូននៅចាំទេ?"
+  ],
+  "fr": [
+   "{h:Petit frère¦Petite sœur} !",
+   "Ce soir, je fais l'inventaire de ce que je n'ai pas oublié.",
+   "On jouait à cache-cache. Tu te cachais toujours derrière la jarre, et tu riais tout haut. Je faisais semblant de ne pas te trouver.",
+   "Quand on éteignait la lampe, les ombres te faisaient peur. Je restais à te tenir compagnie, et je te racontais des histoires tout bas.",
+   "Un jour, j'ai sculpté un [[cheval]] dans le vieux bois de papa.",
+   "Maman chantait la berceuse, mais je n'ai plus le dernier mot.",
+   "Tu t'en souviens, toi ?"
+  ],
+  "decoys": [
+   "ផ្សែង",
+   "ភ្លៀង"
+  ]
+ },
+ "ng": 1,
+ "levels": [
+  35,
+  38
+ ],
+ "dungeon": {
+  "A": "st2",
+  "H": "mara2"
+ },
+ "act": 2,
+ "zone": {
+  "A": "Marais des Chagrins",
+  "H": "Désolace"
+ }
+}

@@ -48,7 +48,7 @@ export function playScene(c, id) {
   const setArt = a => { if (a === art) return; art = a; $e('.rvbg').innerHTML = sceneSVG(a); };
   const setShow = s => { if (s === show) return; show = s; $e('.rvmid').innerHTML = !s || s === '-' ? '' : s === 'R' ? figure(r, ch === 1) : s === 'stone' ? stone : s === 'eye' ? eye : s === 'names' ? wall(r.name) : s === 'word' ? '<div class="rvword km">ផ្ទះ</div>' : rvShow(s, c.name); };
   const fx = f => { if (!f) return; if (f === 'glow') sfx('epic'); if (f === 'slash') sfx('hit'); if (f === 'shake') sfx('gong'); el.classList.remove('fx-' + f); void el.offsetWidth; el.classList.add('fx-' + f); setTimeout(() => el.classList.remove('fx-' + f), 900); };
-  const voice = b => b.w === 'R' ? r.sex : b.w === 'V' ? b.v : b.w === 'M' ? 'm' : c.sex, say = b => hasAudio(b.km, voice(b)) && speak(b.km, { voice: voice(b) });
+  const voice = b => b.w === 'R' ? r.sex : b.w === 'V' ? (b.v === 'H' ? c.sex : b.v) : b.w === 'M' ? 'm' : c.sex, say = b => hasAudio(b.km, voice(b)) && speak(b.km, { voice: voice(b) });
   const who = b => b.w === 'R' ? `<span class="rvwho r">${rFace(r, 40)}<b>${ch < 3 || S.after === 'a1-02' ? '???' : esc(r.name)}</b></span>` : b.w === 'M' ? '<span class="rvwho"><b class="km">Medivh</b></span>' : b.w === 'V' ? `<span class="rvwho"><b data-trtxt>${esc(mode === 'hard' ? b.nk : b.n)}</b></span>` : `<span class="rvwho">${hFace(c, 40)}<b>${esc(c.name)}</b></span>`;
   const frHTML = t => fr && t ? `<p class="rvfr" data-trtxt>${esc(t)}</p>` : '';
   const line = (b, btns) => {
@@ -92,7 +92,8 @@ export function playScene(c, id) {
       memAnswer(c, w.k, y); if (y && first) { const L = c.ng.story.words ||= []; if (!L.includes(w.km)) L.push(w.km); } if (y) fx('glow'); saveLocal(); next();
     });
   }
-  setArt(S.art); $e('.rvskip').onclick = () => end(true);
+  setArt(S.art); // « Passer » s'arrête sur un choix qui compte pour la suite
+  $e('.rvskip').onclick = () => { const i = S.must && first ? Q.findIndex(b => b.pick === S.must) : -1; if (i > 0) { Q.splice(0, i); return next(); } if (i < 0) end(true); };
   if (ch) {
     $e('.rvmid').innerHTML = `<div class="rvtitle"><small>${fr ? `Chapitre ${ch}` : `ជំពូក ${'០១២៣៤៥៦៧៨៩'[ch]}`}</small><h1 class="km">${S.km}</h1>${!fr ? '' : `<p data-trtxt>${esc(r.sex === 'f' && S.titleF || S.title)}</p>`}</div>`;
     $e('.rvbox').innerHTML = '<div class="rvgo"><button class="btn grow" data-n>Commencer</button></div>'; $e('[data-n]').onclick = () => { setShow('-'); next(); };
@@ -102,14 +103,14 @@ export function playScene(c, id) {
 
 /* ---------- Le Journal du Rival : ce qu'on a vécu, à revoir quand on veut ---------- */
 export function journalHTML(c) {
-  const L = sceneList().filter(s => c.ng.story[s.id]); if (!L.length) return '';
+  const L = sceneList(c).filter(s => c.ng.story[s.id]); if (!L.length) return '';
   const n = L.filter(s => s.ch).length, w = c.ng.story.words?.length || 0;
   return `<button class="pathbar rvbar" data-rival style="--pc:#b06cff"><span class="rvmini">${rFace(c.ng.rival, 44)}</span><span class="grow"><span class="small muted">Journal du Rival</span><b>${n} chapitre${n > 1 ? 's' : ''} sur 5</b>${w ? `<span class="small muted">${w} mot${w > 1 ? 's' : ''} rendu${w > 1 ? 's' : ''}</span>` : ''}</span><i class="chev">›</i></button>`;
 }
 export async function journalView(c, modal) {
-  const L = sceneList(), hard = c.ng.mode === 'hard', nm = s => hard ? s.km : c.ng.rival.sex === 'f' && s.titleF || s.title, w = c.ng.story.words || [];
+  const L = sceneList(c), hard = c.ng.mode === 'hard', alt = s => s.if != null && c.ng.story.pick?.fin !== s.if, nm = s => hard ? s.km : c.ng.rival.sex === 'f' && s.titleF || s.title, w = c.ng.story.words || [];
   const p = modal(`<div class="center rvmini big">${figure(c.ng.rival)}</div><h2 class="center">Journal du Rival</h2>${w.length ? `<p class="center small muted">Mots rendus</p><p class="center km">${w.map(esc).join(' · ')}</p>` : ''}
-    <div class="plist">${L.map(s => { const on = c.ng.story[s.id]; return `<button class="prow ${on ? 'on' : ''}" ${on ? `data-rs="${s.id}"` : 'disabled'} style="--pc:#b06cff"><span class="plv">${s.ch || '·'}</span>${icon(on ? 'w_book' : 'lock', { frame: false, size: 22, color: on ? '#c79aff' : '#8d8371' })}<span class="grow"><b class="${hard && on ? 'km' : ''}">${on ? esc(nm(s)) : '???'}</b><span class="small muted">${on ? 'Revoir la scène' : 'à vivre'}</span></span></button>`; }).join('')}</div>`, [{ t: 'Fermer' }]);
+    <div class="plist">${L.map(s => { const on = c.ng.story[s.id] || alt(s); return `<button class="prow ${on ? 'on' : ''}" ${on ? `data-rs="${s.id}"` : 'disabled'} style="--pc:#b06cff"><span class="plv">${s.ch || (alt(s) ? '?' : '·')}</span>${icon(on ? 'w_book' : 'lock', { frame: false, size: 22, color: on ? '#c79aff' : '#8d8371' })}<span class="grow"><b class="${hard && on ? 'km' : ''}">${on ? esc(nm(s)) : '???'}</b><span class="small muted">${alt(s) ? 'Et si tu avais choisi l\'autre fin ?' : on ? 'Revoir la scène' : 'à vivre'}</span></span></button>`; }).join('')}</div>`, [{ t: 'Fermer' }]);
   $$('[data-rs]').forEach(b => b.onclick = () => { b.closest('.modal-bg').remove(); playScene(c, b.dataset.rs).then(() => journalView(c, modal)); });
   return p;
 }
