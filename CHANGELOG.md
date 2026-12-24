@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.105.0 — L'XP au bon rythme
+*24 décembre 2026*
+
+- Le chemin principal suffit : avec 2 étoiles en moyenne, sans aucun bonus, tu arrives à chaque unité au niveau qu'elle demande.
+- Chaque unité s'ouvre maintenant à un niveau précis. Sa page te dit en une ligne si tu es dans les temps.
+- S'il te manque de l'XP (après trop de quêtes à 1 étoile), une fenêtre montre où la trouver, avec le gain exact. Tant que tu es bloqué, toute ton XP compte double.
+- Plus de plafond : quand tu es en avance, l'XP baisse par paliers et le reste devient de l'or. Le repos attend le jour où tu en as besoin.
+- Bonus d'XP rééquilibrés : Intelligence, trophées, montures, dons de peuple, talents et modes. En échange, l'Intelligence donne aussi des pièces.
+- La Mine, la Stèle, la révision et la rumeur du jour rapportent une part de ton niveau : entière la première fois du jour, puis moins.
+- Réussir le DELK A1 te fait entrer dans la partie A2 au niveau 38. Aucun héros ne perd de niveau.
+
 ## 0.104.0 — Jouer sans lire le khmer
 *24 décembre 2026*
 

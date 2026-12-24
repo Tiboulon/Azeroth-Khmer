@@ -215,7 +215,7 @@
   },
   "what": "Un bâtiment à construire. Ta première monture t'y attend.",
   "gain": [
-   "+5 % d'XP sur les quêtes avec ta première monture"
+   "+2 % d'XP sur les quêtes avec ta première monture"
   ],
   "where": "onglet Bastion, volet Bâtiments",
   "try": "Voir le chantier",

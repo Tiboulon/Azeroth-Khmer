@@ -693,11 +693,11 @@
      "name": "Rune de l'oreille",
      "kind": "rune",
      "n": 3,
-     "eff": "Arme : +10 % d'XP dans les séances avec des dialogues à écouter",
+     "eff": "Arme : +5 % d'XP dans les séances avec des dialogues à écouter",
      "icon": "sp_glyph",
      "slot": "arme",
      "fx": {
-      "xpDlg": 0.1
+      "xpDlg": 0.05
      },
      "col": "#7fc8ff",
      "fam": "lien"
@@ -723,11 +723,11 @@
      "name": "Rune du scribe",
      "kind": "rune",
      "n": 3,
-     "eff": "Arme : +10 % d'XP dans les séances où tu écris",
+     "eff": "Arme : +5 % d'XP dans les séances où tu écris",
      "icon": "sp_glyph",
      "slot": "arme",
      "fx": {
-      "xpWrite": 0.1
+      "xpWrite": 0.05
      },
      "col": "#c9a0ff",
      "fam": "envie"

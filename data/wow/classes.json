@@ -91,7 +91,7 @@
     "kind": "charges",
     "charges": 1
    },
-   "passive": "+10 % d'XP sur les dialogues (registre poli).",
+   "passive": "+5 % d'XP sur les dialogues (registre poli).",
    "start": [
     "worn_shortsword",
     "recruit_shirt"
@@ -117,7 +117,7 @@
     "kind": "charges",
     "charges": 1
    },
-   "passive": "+15 % d'XP en dictée, saisie et zone d'écriture. Armure de mage : +60 PV.",
+   "passive": "+5 % d'XP quand une leçon te fait écrire, +15 % dans la zone d'écriture. Armure de mage : +60 PV.",
    "start": [
     "recruit_shirt"
    ],
@@ -146,7 +146,7 @@
     "kind": "passive",
     "revive": 0.3
    },
-   "passive": "Totem de l'eau : +15 % d'XP sur les exercices d'écoute.",
+   "passive": "Totem de l'eau : +5 % d'XP sur les exercices d'écoute.",
    "start": [
     "worn_shortsword",
     "recruit_shirt"
@@ -347,7 +347,7 @@
    "fr": "Salut ! Parlons ensemble.",
    "pts": [
     "En combat, chaque dialogue réussi te rend 10 % de tes points de vie. Si ta vie est pleine, il te donne un bouclier.",
-    "Dans les leçons, chaque dialogue réussi rapporte 7 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons, chaque dialogue réussi rapporte 3 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Maréchal McBride",
@@ -392,7 +392,7 @@
    "fr": "Ce qu'on écrit dans la pierre ne s'efface pas.",
    "pts": [
     "En combat, une réponse écrite ou remise en ordre est toujours un coup critique.",
-    "Dans les leçons, chaque réponse écrite réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons, chaque réponse écrite réussie rapporte 2 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Magni Barbe-de-bronze",
@@ -437,7 +437,7 @@
    "fr": "Silence. Écoute.",
    "pts": [
     "En combat, une écoute réussie te met en alerte : tu as une chance sur quatre d'esquiver le prochain coup.",
-    "Dans les leçons, chaque écoute réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons, chaque écoute réussie rapporte 2 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Tyrande Murmevent",
@@ -481,7 +481,7 @@
    "fr": "Pourquoi ? Attends, je t'explique.",
    "pts": [
     "En combat, la grammaire et l'ordre des mots rechargent ton pouvoir : +50 de rage, +30 d'énergie, ou une charge toutes les 2 bonnes réponses. Le compte continue d'un combat à l'autre.",
-    "Dans les leçons, chaque réponse de grammaire réussie rapporte 4 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons, chaque réponse de grammaire réussie rapporte 2 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Gelbin Mekkanivelle",
@@ -526,7 +526,7 @@
    "fr": "Chaque jour, petit à petit.",
    "pts": [
     "En combat, toutes les 3 bonnes réponses d'affilée, tu retires 1 cran de plus au boss.",
-    "La première leçon de chaque jour rapporte 25 % d'XP en plus. Et un jour manqué ne casse pas ta série de courrier."
+    "La première leçon de chaque jour rapporte 12 % d'XP en plus. Et un jour manqué ne casse pas ta série de courrier."
    ],
    "scene": {
     "who": "Thrall",
@@ -570,7 +570,7 @@
    "fr": "Les anciens n'oublient pas.",
    "pts": [
     "Tu as 5 % de points de vie en plus, et 1 % de plus tous les 50 mots solides à la Stèle, jusqu'à 12 %.",
-    "À la Stèle (niveau 7), un mot raté recule d'un rang au lieu de deux, et chaque mot consolidé donne 2 % d'XP en plus à ta leçon suivante, jusqu'à 24 %."
+    "À la Stèle (niveau 7), un mot raté recule d'un rang au lieu de deux, et chaque mot consolidé donne 1 % d'XP en plus à ta leçon suivante, jusqu'à 12 %."
    ],
    "scene": {
     "who": "Cairne Sabot-de-sang",
@@ -616,7 +616,7 @@
    "fr": "Je vois un mot, je frappe !",
    "pts": [
     "En combat, dès que tu es blessé, un mot de vocabulaire juste est toujours un coup critique.",
-    "Dans les leçons, chaque question de vocabulaire réussie rapporte 3 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons, chaque question de vocabulaire réussie rapporte 2 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Vol'jin",
@@ -661,7 +661,7 @@
    "fr": "Raté. Recommence.",
    "pts": [
     "Une question ratée revient plus loin dans la même séance. En combat, la réussir te rend 10 % de tes points de vie.",
-    "Dans les leçons et en révision, chaque erreur corrigée rapporte 5 % d'XP en plus, jusqu'à 12 %."
+    "Dans les leçons et en révision, chaque erreur corrigée rapporte 2 % d'XP en plus, jusqu'à 6 %."
    ],
    "scene": {
     "who": "Sylvanas Coursevent",

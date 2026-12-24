@@ -744,7 +744,19 @@
   "Belle remontée !": "ល្អណាស់!",
   "Coffre à ouvrir !": "បើកហិប!",
   "Les règles de la mine": "ច្បាប់នៃអណ្តូងរ៉ែ",
-  "Plus de lumière": "អស់ពន្លឺហើយ"
+  "Plus de lumière": "អស់ពន្លឺហើយ",
+  "Comment les gagner ?": "តើរកបានដោយរបៀបណា?",
+  "Rattraper": "តាមឲ្យទាន់",
+  "toute ton XP compte double": "XP ទាំងអស់គិតជាពីរដង",
+  "Une quête rejouée à 3 étoiles rend l'XP que les étoiles avaient fait perdre.": "លេងបេសកកម្មឡើងវិញឲ្យបានផ្កាយ ៣ អ្នកនឹងបាន XP ដែលខ្វះមកវិញ។",
+  "Tu peux finir l'unité d'abord : avec de belles étoiles, tu n'auras peut-être rien à rattraper.": "អ្នកអាចបញ្ចប់មេរៀននេះសិន។ បើបានផ្កាយច្រើន អ្នកប្រហែលជាមិនត្រូវការអ្វីទៀតទេ។",
+  "Tes erreurs deviennent du minerai": "កំហុសរបស់អ្នកក្លាយជារ៉ែ",
+  "Les mots qui s'effacent": "ពាក្យដែលជិតភ្លេច",
+  "Rumeur du jour": "ពាក្យចចាមអារ៉ាមថ្ងៃនេះ",
+  "Tu es en avance sur ton chemin : une part de l'XP devient": "អ្នកដើរលឿនជាងផ្លូវ៖ XP មួយផ្នែកក្លាយជា",
+  "L'unité suivante est débloquée.": "មេរៀនបន្ទាប់បើកហើយ។",
+  "+4 % d'XP, +10 % d'or": "XP +៤ % ប្រាក់ +១០ %",
+  "+10 % d'XP, +25 % d'or": "XP +១០ % ប្រាក់ +២៥ %"
  },
  "rx": [
   [
@@ -966,14 +978,6 @@
   [
    "^(\\d+)/(\\d+) unités$",
    "មេរៀន #1/#2"
-  ],
-  [
-   "^Plafond : niveau (\\d+)$",
-   "កម្រិតអតិបរមា៖ #1"
-  ],
-  [
-   "^Plafond : niveau (\\d+) \\(atteint\\)$",
-   "កម្រិតអតិបរមា៖ #1 (ដល់ហើយ)"
   ],
   [
    "^(\\d+) molosses? : une erreur coûte (\\d+) PV de plus$",
@@ -1210,10 +1214,6 @@
   [
    "^Raid terminé : (.+?)\\.(.*)$",
    "ចប់ Raid៖ $1។"
-  ],
-  [
-   "^Plafond du niveau (\\d+) : l'XP en trop devient$",
-   "កម្រិតអតិបរមា #1៖ XP ដែលលើស ក្លាយជា"
   ],
   [
    "^Métiers : (.+)\\.$",
@@ -1766,6 +1766,38 @@
   [
    "^Coffre d(?:u|')(?: ?)(.+)$",
    "ហិប $1"
+  ],
+  [
+   "^Il te manque ([\\d\\s]+) XP pour le niveau (\\d+)$",
+   "ខ្វះ XP #1 ទៀត ដល់កម្រិត #2"
+  ],
+  [
+   "^Il te manque ([\\d\\s]+) XP$",
+   "ខ្វះ XP #1 ទៀត"
+  ],
+  [
+   "^Un peu juste : ([\\d\\s]+) XP$",
+   "ប្រហែលខ្វះ XP #1"
+  ],
+  [
+   "^(\\S+) s'ouvre au niveau (\\d+)\\. En attendant,$",
+   "$1 បើកនៅកម្រិត #2។ ពេលនេះ"
+  ],
+  [
+   "^(\\S+) s'ouvre au niveau (\\d+)\\. Cette unité suffit pour y arriver\\.$",
+   "$1 បើកនៅកម្រិត #2។ មេរៀននេះគ្រប់គ្រាន់ហើយ។"
+  ],
+  [
+   "^(\\S+) s'ouvre au niveau (\\d+)\\. Il pourrait manquer ([\\d\\s]+) XP\\.$",
+   "$1 បើកនៅកម្រិត #2។ ប្រហែលខ្វះ XP #3។"
+  ],
+  [
+   "^Niveau (\\d+) atteint : (\\S+) s'ouvrira dès la fin de cette unité\\.$",
+   "ដល់កម្រិត #1 ហើយ៖ $2 នឹងបើកពេលចប់មេរៀននេះ។"
+  ],
+  [
+   "^(\\S+) s'ouvre au niveau (\\d+)\\.$",
+   "$1 បើកនៅកម្រិត #2។"
   ]
  ],
  "lecon": [

@@ -341,7 +341,7 @@
    ],
    "perks": [
     "Écouter les conversations des quêtes terminées.",
-    "Repos : ton absence remplit une réserve qui double l'XP gagnée, jusqu'à 1,5 niveau.",
+    "Repos : ton absence remplit une réserve qui double l'XP gagnée, jusqu'à 1,5 niveau. Elle attend quand tu es en avance.",
     "Rumeur du jour : une petite écoute qui rapporte un jeton de bataille.",
     "Les Dés menteurs : un jeu de bluff en khmer avec les habitués. Et une réserve de repos de 2 niveaux."
    ]
@@ -412,9 +412,9 @@
    ],
    "perks": [
     "Chaque élite et chaque boss vaincu y laisse un souvenir.",
-    "+0,5 % d'XP par boss de donjon vaincu, jusqu'à 20 %.",
+    "+0,1 % d'XP par boss de donjon vaincu, jusqu'à 8 %.",
     "Bastion légendaire : recrutement et promotions des recrues 25 % moins chers.",
-    "La Revanche : chaque semaine, un boss vaincu revient avec deux règles surprises. Et le bonus d'XP monte jusqu'à 25 %."
+    "La Revanche : chaque semaine, un boss vaincu revient avec deux règles surprises. Et le bonus d'XP monte jusqu'à 10 %."
    ]
   },
   {
@@ -554,10 +554,10 @@
     }
    ],
    "perks": [
-    "Une première monture : +5 % d'XP sur les quêtes.",
-    "Une deuxième monture : +7 % d'XP sur les quêtes.",
-    "Une troisième monture : +10 % d'XP sur les quêtes.",
-    "La Course : une minute à toute allure, guidée en khmer. Et une quatrième monture, +12 % d'XP."
+    "Une première monture : +2 % d'XP sur les quêtes.",
+    "Une deuxième monture : +3 % d'XP sur les quêtes.",
+    "Une troisième monture : +4 % d'XP sur les quêtes.",
+    "La Course : une minute à toute allure, guidée en khmer. Et une quatrième monture, +5 % d'XP."
    ]
   },
   {
@@ -676,7 +676,7 @@
     "building": "stable",
     "level": 1
    },
-   "xp": 5
+   "xp": 2
   },
   {
    "id": "mid",
@@ -693,7 +693,7 @@
     "building": "stable",
     "level": 2
    },
-   "xp": 7
+   "xp": 3
   },
   {
    "id": "pinto",
@@ -710,7 +710,7 @@
     "building": "stable",
     "level": 3
    },
-   "xp": 10
+   "xp": 4
   },
   {
    "id": "warsteed",
@@ -727,7 +727,7 @@
     "building": "stable",
     "level": 4
    },
-   "xp": 12
+   "xp": 5
   },
   {
    "id": "racer",
@@ -743,7 +743,7 @@
    "need": {
     "race": 5
    },
-   "xp": 14
+   "xp": 5
   },
   {
    "id": "rank",
@@ -759,7 +759,7 @@
    "need": {
     "rank": 11
    },
-   "xp": 15
+   "xp": 5
   },
   {
    "id": "av",
@@ -775,7 +775,7 @@
    "need": {
     "win": "av"
    },
-   "xp": 15
+   "xp": 5
   },
   {
    "id": "angkor",
@@ -791,7 +791,7 @@
    "need": {
     "win": "angkor"
    },
-   "xp": 15
+   "xp": 5
   },
   {
    "id": "tiger",
@@ -808,7 +808,7 @@
     "exam": "a1",
     "tier": "b"
    },
-   "xp": 20
+   "xp": 7
   },
   {
    "id": "scarab",
@@ -825,7 +825,7 @@
     "exam": "a2",
     "tier": "b"
    },
-   "xp": 22
+   "xp": 7
   },
   {
    "id": "wagon",
@@ -841,7 +841,7 @@
    "need": {
     "mine": 300
    },
-   "xp": 8
+   "xp": 3
   },
   {
    "id": "turtle",
@@ -857,7 +857,7 @@
    "need": {
     "prof": "fishing"
    },
-   "xp": 6
+   "xp": 2
   },
   {
    "id": "ivory",
@@ -873,7 +873,7 @@
    "need": {
     "her": "rare"
    },
-   "xp": 15
+   "xp": 5
   },
   {
    "id": "legacy",
@@ -889,7 +889,7 @@
    "need": {
     "her": "all"
    },
-   "xp": 25
+   "xp": 8
   }
  ]
 }

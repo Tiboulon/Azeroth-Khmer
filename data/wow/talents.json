@@ -337,9 +337,9 @@
      {
       "id": "p_illum",
       "name": "Illumination",
-      "desc": "+15 % d'XP sur les exercices de dialogue, en plus du passif de classe.",
+      "desc": "+5 % d'XP sur les exercices de dialogue, en plus du passif de classe.",
       "fx": {
-       "xpDlg": 0.15
+       "xpDlg": 0.05
       },
       "oc": true
      },
@@ -401,7 +401,7 @@
        {
         "id": "p_know",
         "name": "Lumière de la connaissance",
-        "desc": "Les quêtes qui contiennent une fiche de grammaire rapportent le double de pièces et +25 % d'XP. Titre « Sage de la Lumière ».",
+        "desc": "Les quêtes qui contiennent une fiche de grammaire rapportent le double de pièces et +10 % d'XP. Titre « Sage de la Lumière ».",
         "fx": {
          "grammarK": 1,
          "title": ", Sage de la Lumière"
@@ -449,9 +449,9 @@
      {
       "id": "m_furnace",
       "name": "Fournaise",
-      "desc": "Les exercices à écrire rapportent +20 % d'XP.",
+      "desc": "Les exercices à écrire rapportent +8 % d'XP.",
       "fx": {
-       "xpWrite": 0.2
+       "xpWrite": 0.08
       },
       "oc": true
      },

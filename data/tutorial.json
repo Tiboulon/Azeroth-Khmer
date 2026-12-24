@@ -22,11 +22,11 @@
    "game": [
     [
      "XP et niveaux",
-     "Chaque leçon, chaque quête et chaque combat rapporte de l'expérience (XP). La barre violette sous ton nom se remplit ; quand elle est pleine, tu gagnes un niveau. Le niveau 60 correspond à la fin du niveau A2."
+     "Chaque leçon, chaque quête et chaque combat rapporte de l'expérience (XP). La barre violette sous ton nom se remplit ; quand elle est pleine, tu gagnes un niveau. Le niveau 60 correspond à la fin du niveau A2. Chaque unité s'ouvre à un niveau précis : l'aventure suffit pour l'atteindre, avec 2 étoiles en moyenne."
     ],
     [
      "Les étoiles",
-     "Une leçon réussie sans faute dès le premier essai donne 3 étoiles. Les étoiles augmentent l'XP et l'or gagnés. Tu peux rejouer une leçon pour améliorer ton score."
+     "Une leçon réussie sans faute dès le premier essai donne 3 étoiles. Les étoiles augmentent l'XP et l'or gagnés : 1 étoile rapporte presque deux fois moins que 3. Tu peux rejouer une leçon pour améliorer ton score, et tu reçois la différence."
     ],
     [
      "La carte",
@@ -136,7 +136,7 @@
     ],
     [
      "Intelligence",
-     "Un bonus d'XP sur tout ce que tu gagnes (jusqu'à +50 %)."
+     "Un bonus d'XP et de pièces sur tout ce que tu gagnes."
     ],
     [
      "Esprit",

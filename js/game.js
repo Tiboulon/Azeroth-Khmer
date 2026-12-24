@@ -115,8 +115,8 @@ const solidN = c => c.mem ? Object.values(c.mem).reduce((n, v) => n + (v[0] >= '
 export const taurenHp = c => gift(c) === 'tauren' ? Math.min(.12, .05 + .01 * Math.floor(solidN(c) / 50)) : 0;
 // Don de race dans les leçons : une part d'XP par bonne réponse du bon genre (premier essai), plafonnée
 export const VOCAB = ['c', 'p', 'num', 's'], WRITE = ['t', 'd', 'o', 'w'], LISTEN = ['l', 'dlg', 'cv', 'd'], GRAM = ['g', 'e', 'o'];
-export const RACE_XP = { human: { types: ['dlg'], per: .07 }, dwarf: { types: WRITE, per: .03 }, nightelf: { types: ['l', 'd', 'cv'], per: .03 }, gnome: { types: GRAM, per: .04 }, troll: { types: VOCAB, per: .03 }, undead: { fixed: 1, per: .05 } };
-export const RACE_CAP = .12, ORC_DAY = .25, TAUREN_WORD = .02, TAUREN_CAP = .24;
+export const RACE_XP = { human: { types: ['dlg'], per: .03 }, dwarf: { types: WRITE, per: .02 }, nightelf: { types: ['l', 'd', 'cv'], per: .02 }, gnome: { types: GRAM, per: .02 }, troll: { types: VOCAB, per: .02 }, undead: { fixed: 1, per: .02 } };
+export const RACE_CAP = .06, ORC_DAY = .12, TAUREN_WORD = .01, TAUREN_CAP = .12;
 
 export function migrate(c) {
   useCampaign(c); try { return migrate0(c); } finally { useCampaign(me()); }
@@ -128,6 +128,8 @@ function migrate0(c) {
   if (c) pathInit(c);
   if (c) raceInit(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
+  // v0.105 : les unités demandent un niveau d'entrée. Un ancien héros en retard sur son unité y est amené d'office.
+  if (c && c.xpv !== 2 && D.units?.length) { c.xpv = 2; const u = Object.keys(c.stars || {}).length && curUnit(c); if (u && (isA1(u) || c.a2?.mode)) c.xp = Math.max(c.xp, xpAt(u.levels[0])); if (c.a2) delete c.a2.capCp; delete c.capCp; }
   if (c && !Number.isFinite(c.copper)) c.copper = 0;   // réparation : une vente à prix « NaN » (v0.53.0 et avant) rendait la bourse illisible
   if (!c || !c.script || !D.script?.lessons) return c;
   for (const [ch, lessons] of Object.entries(D.script.lessons)) {
@@ -166,7 +168,7 @@ function migrate0(c) {
 export function newChar(name, faction, cls, race, sex) {
   const c = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    name, faction, cls, race, sex: sex || 'm', xp: 0, copper: 0, created: new Date().toISOString().slice(0, 10),
+    name, faction, cls, race, sex: sex || 'm', xp: 0, xpv: 2, copper: 0, created: new Date().toISOString().slice(0, 10),
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
@@ -191,21 +193,43 @@ export function rewardXP(u, kind, c) {
   if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length || 4));
   return 10;
 }
-export const starMult = st => [0, .7, .85, 1][st] || 0;
+// v0.105 : le chemin principal suffit avec 2 étoiles en moyenne, sans aucun bonus. Seule une série de quêtes à 1 étoile peut laisser un manque.
+export const starMult = st => [0, .6, 1.05, 1.15][st] || 0;
+export const fightMult = st => [0, .8, 1, 1.05][st] || 1;                       // élites et boss
 
-// Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), repos (Auberge niv. 2, double l'XP tant qu'il en reste)
+/* Rythme (v0.105). L'unité en cours fixe deux niveaux : celui de l'entrée et celui de la sortie.
+   En retard (l'unité suivante attend un niveau que le héros n'a pas) : toute l'XP compte double, c'est l'issue de secours.
+   En avance (le niveau de sortie est déjà atteint) : l'XP baisse par paliers, comme dans WoW, et le reste devient de l'or. Jamais de plafond. */
+export const xpAt = L => { let t = 0; for (let i = 1; i < L; i++) t += xpToNext(i); return t; };
+export const unitStarted = (c, u) => !!u?.quests?.some(q => (c.stars[`${u.id}.${q.id}`] || 0) > 0);
+export function curUnit(c) {
+  const un = p => { const u = D.unitById[p.id]; return !(u && unitDone(c, u)); };
+  if (c.ng) return (D.ng?.plan || []).find(un) || null;
+  return D.units.filter(isA1).find(un) || (c.a2?.mode ? a2Cur(c) : D.a2?.units?.[0]) || null;
+}
+// unité fermée faute de niveau : la précédente est finie, aucune quête n'est commencée, et le niveau d'entrée manque
+export const lvlShort = (c, u) => !u || unitStarted(c, u) ? 0 : Math.max(0, xpAt(u.levels[0]) - c.xp);
+export function xpPace(c) {
+  const u = curUnit(c), L = levelOf(c.xp).level; if (!u || L >= MAX_LEVEL) return { k: 1, u };
+  if (lvlLocked(c, D.units.findIndex(x => x.id === u.id))) return { k: 2, u };
+  const d = L - u.levels[1]; return { k: d < 0 ? 1 : d === 0 ? .5 : d === 1 ? .25 : .1, u };
+}
+// part du jour d'une activité annexe : entière la première fois, puis la moitié, puis un quart
+export const dayShare = (c, id, use = true) => { const d = new Date().toDateString(), o = c.xpd?.d === d ? c.xpd : { d }, n = o[id] || 0; if (use) c.xpd = { ...o, [id]: n + 1 }; return [1, .5][n] || .25; };
+export const sideXP = (c, id, share, min, use) => Math.round(Math.max(min, levelOf(c.xp).need * share) * dayShare(c, id, use));
+
+// Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), talents, mode, puis rythme et repos (Auberge niv. 2)
 export function xpGain(c, n) {
-  const int = Math.round(n * intBonus(c)), trophy = Math.round(n * trophyXp(c)), tal = Math.round(n * (talentFx(c).xp + (c.her?.glx === new Date().toDateString() ? .05 : 0))), mode = Math.round(n * a2Bonus(c)), base = n + int + trophy + tal + mode;
-  // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP tant qu'il en reste
-  const rest = Math.min(base, Math.round(c.rested || 0));
-  return { n, int, trophy, tal, mode, rest, total: base + rest };
+  const P = xpPace(c), low = Math.min(1, P.k), r = v => Math.round(n * v * low);
+  const int = r(intBonus(c)), trophy = r(trophyXp(c)), tal = r(talentFx(c).xp + (c.her?.glx === new Date().toDateString() ? .05 : 0)), mode = r(a2Xp(c)), base = Math.round(n * low) + int + trophy + tal + mode;
+  const cp = P.k < 1 ? Math.round(base / P.k - base) * CAP_CP : 0, help = P.k > 1 ? base : 0;
+  // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP, sauf quand le héros est en avance : elle attend
+  const rest = P.k < 1 ? 0 : Math.min(base, Math.round(c.rested || 0));
+  return { n, int, trophy, tal, mode, rest, help, cp, k: P.k, u: P.u, total: base + rest + help };
 }
 export function addXP(c, n) {
-  const before = levelOf(c.xp).level, g = xpGain(c, n);
-  // Partie A2 : plafond au niveau indicatif maximum de l'unité en cours + 1, l'XP en trop devient de l'or
-  let add = g.total; c.capCp = 0;
-  const cap = a2Cap(c);
-  if (cap) { const room = Math.max(0, xpAt(cap + 1) - 1 - c.xp); if (add > room) { c.capCp = (add - room) * CAP_CP; c.copper += c.capCp; c.a2.capCp = (c.a2.capCp || 0) + c.capCp; add = room; } }
+  const before = levelOf(c.xp).level, g = xpGain(c, n), add = g.total;
+  c.copper += c.capCp = g.cp;
   c.xp += add; if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
   const after = levelOf(c.xp).level;
   return after > before ? after : 0;
@@ -230,11 +254,10 @@ export const a2Mode = c => (PART === 'a2' && modeOf(c)) || null;
 // Bonus du mode (XP et pièces) : seulement pour ce que rapporte une séance d'une unité A2 (quête, élite, donjon)
 export const setA2Run = on => { A2RUN = !!on; };
 export const a2Bonus = c => (A2RUN && { assist: .10, hard: .25 }[modeOf(c)]) || 0;     // Hardcore assisté +10 %, Hardcore +25 %
-export const CAP_CP = 2;                                                           // 1 XP au-delà du plafond = 2 pc
-export const xpAt = L => { let t = 0; for (let i = 1; i < L; i++) t += xpToNext(i); return t; };
+export const a2Xp = c => a2Bonus(c) * .4;                                        // +4 % et +10 % d'XP ; l'or garde le bonus entier
+export const CAP_CP = 2;                                                           // en avance : 1 XP retirée = 2 pc
 // unité A2 en cours : la première du plan qui n'est pas terminée (une unité pas encore écrite compte comme en cours)
 export const a2Cur = c => (D.a2?.units || []).find(p => !(D.unitById[p.id] && unitDone(c, D.unitById[p.id]))) || null;
-export function a2Cap(c) { if (!c?.a2?.mode) return 0; const p = a2Cur(c); return p ? Math.min(MAX_LEVEL, p.levels[1] + 1) : 0; }
 
 /* ---------- Monnaie ---------- */
 export function money(cp) {
@@ -375,12 +398,14 @@ export const STAT_FX = {
   hp: sta => 100 + sta * 5,
   crit: main => main / 400, critMax: .30,   // v0.46 : la stat principale donnait presque 45 % de critique dès A1-9
   dodge: agi => Math.min(.2, agi / 250),
-  xp: int => Math.min(.5, int / 200),
+  xp: int => .15 * int / (int + 200),   // v0.105 : 100 → 5 %, 200 → 7,5 %, 400 → 10 % : monte toujours, sans plafond
+  gold: int => .30 * int / (int + 200),   // et deux fois plus en pièces
   regen: spi => Math.round(spi * .6),   // réglé par simulation (v0.44) : l'Esprit soignait trop à haut niveau
   resCrit: res => res * .01, resCritDmg: res => res * .02
 };
 export function maxHP(c) { const s = stats(c); return Math.round((STAT_FX.hp(s.sta) + (D.classes.classes[c.cls]?.hpFlat || 0)) * (c.cls === 'warrior' ? 1.2 : 1) * (1 + talentFx(c).hp + taurenHp(c))); }   // hpFlat : Armure du mage et du démoniste, surtout utile en début de jeu
 export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
+export const intGold = c => STAT_FX.gold(stats(c).int);
 // Au-delà du plafond, la caractéristique compte encore un peu (12 % de l'excédent) ; les critiques du métier (runes, élixirs, spécialité) s'ajoutent toujours en entier.
 export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f) => n + (f.crit || 0), 0), raw = STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit - cr, m = STAT_FX.critMax; return (raw <= m ? raw : m + (raw - m) * .12) + cr; }
 // Maîtrise : le second effet de la caractéristique principale, propre à chaque classe. Il monte toujours, de moins en moins vite :
@@ -403,7 +428,7 @@ export function regenPV(c) { return Math.round(STAT_FX.regen(stats(c).spi) * (1 
 // Ce que vaut l'équipement porté, en effets (pour le Héros et les comparaisons du Sac)
 export function statFx(c) {
   const s = stats(c);
-  return { hp: maxHP(c), crit: critChance(c), dodge: dodgeChance(c), xp: intBonus(c), regen: regenPV(c), res: s.res || 0, mv: mastery(c).v, s };
+  return { hp: maxHP(c), crit: critChance(c), dodge: dodgeChance(c), xp: intBonus(c), gold: intGold(c), regen: regenPV(c), res: s.res || 0, mv: mastery(c).v, s };
 }
 // Les mêmes effets si l'on portait l'objet k à la place de celui de son emplacement
 export function statFxWith(c, k) {
@@ -451,8 +476,10 @@ export function unitDone(c, u) {
 export function unitUnlocked(c, idx) {
   if (idx === 0) return true;
   if (!isA1(D.units[idx]) && isA1(D.units[idx - 1])) return !!c.a2?.mode;   // A2 : ouvert par le choix du mode, après l'examen A1
-  return unitDone(c, D.units[idx - 1]);
+  return unitDone(c, D.units[idx - 1]) && !lvlShort(c, D.units[idx]);
 }
+// unité ouverte par le chemin, mais encore fermée faute de niveau
+export const lvlLocked = (c, idx) => idx > 0 && (isA1(D.units[idx]) || !isA1(D.units[idx - 1])) && unitDone(c, D.units[idx - 1]) && lvlShort(c, D.units[idx]) > 0;
 /* ---------- Raids de niveau 60 ---------- */
 export const raidById = id => (D.raids || []).find(r => r.id === id);
 export const raidUnit = id => (D.raidUnits || []).find(u => u.raid.id === id);
@@ -628,20 +655,20 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
-export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .25 : .2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c)) * (1 + .02 * (c.memT || 0)) * (1 + .02 * (c.bk?.bonus || []).filter(x => x === 'cp').length);                                       // Hôtel niv. 2 : +10 % de pièces
+export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .10 : .08, bossKills(c) * .001) : 0;  // +0,1 % par boss de donjon vaincu (élites exclues), 8 % au plus
+export const copperMult = c => (1 + intGold(c)) * (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c)) * (1 + .02 * (c.memT || 0)) * (1 + .02 * (c.bk?.bonus || []).filter(x => x === 'cp').length);                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
-// Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
+// Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +2 à +8 % d'XP
 export const mountXp = c => { const m = c.mount && D.bastion?.mounts.find(x => x.id === c.mount); return m && mountOwned(c, m) ? (m.xp || 0) / 100 : 0; };
-// Repos (Auberge niv. 2) : 5 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
+// Repos (Auberge niv. 2) : 3 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
 export const restMax = c => bLevel(c, 'inn') >= 4 ? 2 : 1.5;
 export function restTick(c) {
   const now = Date.now(), last = c.lastSeen || now; c.lastSeen = now;
   if (bLevel(c, 'inn') < 2) return 0;
   const lv = levelOf(c.xp); if (lv.level >= MAX_LEVEL) return 0;
   const cap = Math.round(lv.need * restMax(c)), before = c.rested || 0;
-  c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .05 * lv.need * (1 + talentFx(c).restK)));
+  c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .03 * lv.need * (1 + talentFx(c).restK)));
   return Math.round(c.rested - before);
 }
 // Missions du jour (Hôtel niv. 3) : trois par jour, tirées d'après la date
@@ -723,7 +750,7 @@ export function unlocksBetween(c, from, to) {
 /* ---------- Courrier du jour et coffre de la semaine ---------- */
 // À la première ouverture de chaque jour : du repos (il double l'XP gagnée en apprenant) et des pièces, qui grandissent sur une série de 7 jours.
 // À la première ouverture de chaque semaine (à partir du lundi) : un coffre. Le Bureau de poste les rend plus généreux.
-export const LOGIN_DAYS = [4, 4, 5, 5, 6, 6, 10];   // repos, en % d'un niveau, du 1er au 7e jour de la série
+export const LOGIN_DAYS = [3, 3, 4, 4, 5, 5, 8];   // repos, en % d'un niveau, du 1er au 7e jour de la série
 const dayNum = d => Math.floor((d - new Date(d).getTimezoneOffset() * 6e4) / 864e5);  // numéro du jour local
 const weekNum = n => Math.floor((n + 3) / 7);                                          // semaines du lundi au dimanche
 export const postMult = c => [1, 1.5, 1.5, 2, 2][bLevel(c, 'post')] || 1;
@@ -880,7 +907,7 @@ function herFx(c) {
   if (!c.her?.own?.length || !D.heritage) return [];
   const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);
   if (herHas(c, 'tome') && TOMES[c.her.tome]) out.push(TOMES[c.her.tome][1](herTomes(c)));
-  if (c.ng && c.her.own.length >= 12) out.push({ xp: .10 });   // arbre complet : promis pour la Nouvelle Partie+
+  if (c.ng && c.her.own.length >= 12) out.push({ xp: .05 });   // arbre complet : promis pour la Nouvelle Partie+
   if (c.her.swift === new Date().toDateString()) out.push({ time: 2 });   // parchemin de rapidité (Sac de l'aventurier)
   return out;
 }
