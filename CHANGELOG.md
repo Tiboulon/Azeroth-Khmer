@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.109.0 — Un nouveau blason
+*24 décembre 2026*
+
+- Nouveau logo : une épée dont la garde est un temple d'Angkor, entre le marteau et la hache, sous le point d'exclamation des quêtes. Il t'accueille au chargement et à l'écran d'accueil.
+- Nouvelle icône pour l'app, et nouvelle image quand tu partages le lien.
+- Si l'app est déjà installée sur un iPhone, l'ancienne icône reste : ne la supprime pas pour en changer, tes héros partiraient avec elle. Copie d'abord ton code de pierre de foyer.
+
 ## 0.108.0 — En selle !
 *24 décembre 2026*
 

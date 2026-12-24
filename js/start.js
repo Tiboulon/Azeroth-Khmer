@@ -56,7 +56,7 @@ async function iosKeep(c) {
   if (r === 1) await giveCode(c);
 }
 async function androidKeep() {
-  const r = await modal(`<div class="center"><img src="icons/ecu-192.png" width="76" height="76" alt="" style="border-radius:18px"></div><h2 class="center">Installe l'app</h2><p>Elle s'ouvre alors en plein écran, comme un vrai jeu, et ton héros est mieux protégé. Tu retrouveras ta partie telle quelle.</p>${askInstall ? '' : steps(ANDROID)}`, askInstall ? [{ t: 'Plus tard', c: 'ghost' }, { t: 'Installer' }] : [{ t: 'Compris' }]);
+  const r = await modal(`<div class="center"><img src="icons/logo-192.png" width="76" height="76" alt="" style="border-radius:18px"></div><h2 class="center">Installe l'app</h2><p>Elle s'ouvre alors en plein écran, comme un vrai jeu, et ton héros est mieux protégé. Tu retrouveras ta partie telle quelle.</p>${askInstall ? '' : steps(ANDROID)}`, askInstall ? [{ t: 'Plus tard', c: 'ghost' }, { t: 'Installer' }] : [{ t: 'Compris' }]);
   if (r === 1 && askInstall) { const p = askInstall; askInstall = null; try { await p.prompt(); } catch { } }
 }
 

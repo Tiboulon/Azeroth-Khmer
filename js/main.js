@@ -184,7 +184,7 @@ async function loginReward(c) {
 function select() {
   S.cur = null; useCampaign(null); saveLocal(); delete document.body.dataset.f; setA2Run(false); goPart('a1', null);
   app.innerHTML = `
-    <div class="center" style="padding-top:20px"><div class="row banners" style="justify-content:center;gap:26px">${banner('A', { width: 92 })}${banner('H', { width: 92 })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
+    <div class="center" style="padding-top:8px"><h1 class="logo"><img src="img/logo.webp" width="340" height="318" alt="Azeroth ខ្មែរ"></h1><p class="muted" style="margin-top:0;text-wrap:balance">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     ${startCard(S.chars.length)}
     <h3>Personnages</h3><div class="list" style="margin-bottom:16px">
       ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b>${c.ng ? '<span class="ngtag">NP+</span>' : ''}<div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun personnage sur cet appareil.</p>'}
