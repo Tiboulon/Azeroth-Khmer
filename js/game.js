@@ -10,16 +10,16 @@ export async function loadData() {
   // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
   const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { b4, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
@@ -275,11 +275,12 @@ export function craftFx(c) {
   const k = c.craft, m = k && D.crafts?.crafts[k.id]; if (!m) return [];
   const o = [], rec = id => m.rec.find(r => r.id === id), sc = (fx, f) => Object.fromEntries(Object.entries(fx).map(([a, v]) => [a, a === 'time' ? Math.max(1, Math.round(v * f)) : Number.isInteger(v) ? v : v * f])), Q = [.8, 1, 1.2], t = craftTier(c), b = c.bag || {};
   if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(sc(rec(k.tmp.id).fx, Q[k.tmp.q] * (k.id === 'alch' && t >= 2 ? 1.25 : 1)));
-  if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (b.c_antid > 0) o.push({ c_antid: 1 }); if (k.legend) o.push({ phoenix: 1 }); }
+  ['c_antid', 'c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 }));   // fabriqués, ou achetés au marchand de l'Atelier
+  if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (k.legend) o.push({ phoenix: 1 }); }
   if (k.id === 'forge') { o.push({ sparks: 1 }); if (k.weap?.spec === 'weapon' && c.eq?.arme === 'cw') o.push({ crit: .03 }); }
   if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(sc(rec(r.id).fx, Q[r.q] * (craftSt(c, r.id) >= 3 ? 1.1 : 1)))); if (t >= 3) o.push({ recruitStats: 5 }); if (k.legend) o.push({ crusader: 1 }); }
   if (k.id === 'cout') { if (t >= 3) o.push({ recruitHp: .06, recruitStats: 3 }); if (k.legend) o.push({ sellK: .5 }); }
-  if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); ['c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 })); if (k.school) o.push({ school: k.school }); }
+  if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); if (k.school) o.push({ school: k.school }); }
   return o;
 }
 // Une séance de moins pour l'élixir ou l'huile ; à 225 d'Alchimie, un élixir bu à l'entrée tient tout le donjon

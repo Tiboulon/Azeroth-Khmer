@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.100.0 — Le Bastion fait peau neuve
+*24 décembre 2026*
+
+- Caserne niveau 3 : ton escouade a maintenant un cri de ralliement en khmer. Tu le lances au début de la bataille, elle le reprend, et chaque cri a son effet. Quatre autres cris se gagnent avec des victoires.
+- Bibliothèque : les mots du jour deviennent une grille de six mots cachés, à retrouver syllabe par syllabe.
+- Salle des trophées : les donjons sont rangés par acte, en petites tuiles. Un donjon conquis au Gantelet passe tout en or.
+- Écurie : ta monture en grand, les autres en petit.
+- Atelier : une vraie page, qui montre ton établi, ta réserve, tes commandes du jour et ce que chaque niveau apporte.
+- Atelier niveau 4 : le Marchandage. Chaque jour, un marchand gobelin propose trois articles des métiers que tu n'as pas choisis. Son prix s'écoute, puis se négocie en khmer.
+- Le nombre de recrues change : 5 au niveau 3 de la Caserne, 8 au niveau 4. Tes recrues actuelles restent toutes.
+
 ## 0.99.4 — Gantelet : chaque boss rappelé a sa propre vie
 *23 décembre 2026*
 

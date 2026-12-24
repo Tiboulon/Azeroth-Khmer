@@ -1,0 +1,372 @@
+{
+ "_note": "Bastion : cris de ralliement, Marchandage et activités de niveau 4. « vv » : voix d'homme et de femme.",
+ "cries": {
+  "vv": "mf",
+  "list": [
+   {
+    "id": "brave",
+    "win": 0,
+    "km": "យើងមិនខ្លាចទេ!",
+    "fr": "Nous n'avons pas peur !",
+    "eff": "+5 % de points de vie pour l'escouade",
+    "icon": "e_shield",
+    "fx": {
+     "hp": 0.05
+    }
+   },
+   {
+    "id": "avant",
+    "win": 0,
+    "km": "ទៅមុខទាំងអស់គ្នា!",
+    "fr": "En avant, tous ensemble !",
+    "eff": "+3 % de dégâts",
+    "icon": "pvp",
+    "fx": {
+     "out": 0.03
+    }
+   },
+   {
+    "id": "amis",
+    "win": 3,
+    "km": "ការពារមិត្តរបស់យើង!",
+    "fr": "Protégeons nos amis !",
+    "eff": "−4 % de dégâts reçus",
+    "icon": "heart",
+    "fx": {
+     "inn": 0.04
+    }
+   },
+   {
+    "id": "faim",
+    "win": 8,
+    "km": "ឈ្នះហើយ ទៅញ៉ាំបាយ!",
+    "fr": "On gagne, et on va manger !",
+    "eff": "+10 % de pièces en cas de victoire",
+    "icon": "coins",
+    "fx": {
+     "gold": 0.1
+    }
+   },
+   {
+    "id": "peur",
+    "win": 15,
+    "km": "រត់ទៅផ្ទះវិញទៅ!",
+    "fr": "Rentrez vite chez vous !",
+    "eff": "Une scène sur deux, un ennemi hésite et perd son premier tour",
+    "icon": "w_skull",
+    "fx": {
+     "scare": 0.5
+    }
+   },
+   {
+    "id": "star",
+    "win": 25,
+    "km": "មើលខ្ញុំ! ខ្ញុំខ្លាំងណាស់!",
+    "fr": "Regardez-moi ! Je suis très fort !",
+    "eff": "+3 % de coups critiques",
+    "icon": "e_star",
+    "fx": {
+     "crit": 0.03
+    }
+   }
+  ]
+ },
+ "haggle": {
+  "vv": "mf",
+  "who": [
+   "Marin Noggenfogger",
+   "Liv Rizzlefix"
+  ],
+  "price": {
+   "5": "ខ្ញុំសុំប្រាំកាក់ប្រាក់។",
+   "10": "ខ្ញុំសុំដប់កាក់ប្រាក់។",
+   "15": "ខ្ញុំសុំដប់ប្រាំកាក់ប្រាក់។",
+   "20": "ខ្ញុំសុំម្ភៃកាក់ប្រាក់។",
+   "25": "ខ្ញុំសុំម្ភៃប្រាំកាក់ប្រាក់។",
+   "30": "ខ្ញុំសុំសាមសិបកាក់ប្រាក់។",
+   "35": "ខ្ញុំសុំសាមសិបប្រាំកាក់ប្រាក់។",
+   "40": "ខ្ញុំសុំសែសិបកាក់ប្រាក់។",
+   "45": "ខ្ញុំសុំសែសិបប្រាំកាក់ប្រាក់។",
+   "50": "ខ្ញុំសុំហាសិបកាក់ប្រាក់។",
+   "55": "ខ្ញុំសុំហាសិបប្រាំកាក់ប្រាក់។",
+   "60": "ខ្ញុំសុំហុកសិបកាក់ប្រាក់។",
+   "65": "ខ្ញុំសុំហុកសិបប្រាំកាក់ប្រាក់។",
+   "70": "ខ្ញុំសុំចិតសិបកាក់ប្រាក់។",
+   "75": "ខ្ញុំសុំចិតសិបប្រាំកាក់ប្រាក់។",
+   "80": "ខ្ញុំសុំប៉ែតសិបកាក់ប្រាក់។",
+   "85": "ខ្ញុំសុំប៉ែតសិបប្រាំកាក់ប្រាក់។",
+   "90": "ខ្ញុំសុំកៅសិបកាក់ប្រាក់។",
+   "95": "ខ្ញុំសុំកៅសិបប្រាំកាក់ប្រាក់។"
+  },
+  "hello": {
+   "km": "សូមស្វាគមន៍! មើលទំនិញរបស់ខ្ញុំ!",
+   "fr": "Bienvenue ! Regardez mes marchandises !"
+  },
+  "call": {
+   "km": "ចាំសិន! កុំទៅ! ខ្ញុំបញ្ចុះតម្លៃឲ្យ!",
+   "fr": "Attendez ! Ne partez pas ! Je vous fais une remise !"
+  },
+  "deal": {
+   "km": "យល់ព្រម! អ្នកពូកែណាស់!",
+   "fr": "D'accord ! Vous êtes très fort !"
+  },
+  "angry": {
+   "km": "ហាងបិទហើយ! លាហើយ!",
+   "fr": "La boutique est fermée ! Adieu !"
+  },
+  "talk": [
+   {
+    "km": "ទំនិញនេះមានគុណភាពល្អណាស់!",
+    "fr": "Cette marchandise est de très bonne qualité !",
+    "a": [
+     {
+      "k": "good",
+      "km": "ល្អមែន ប៉ុន្តែថ្លៃពេក។ បញ្ចុះតម្លៃបន្តិចបានទេ?",
+      "fr": "C'est vrai, mais c'est trop cher. Vous pouvez baisser un peu le prix ?"
+     },
+     {
+      "k": "trap",
+      "km": "ល្អណាស់! ខ្ញុំចង់បង់ថ្លៃជាងនេះ។",
+      "fr": "Parfait ! Je veux payer plus cher que ça."
+     },
+     {
+      "k": "rude",
+      "km": "ខ្ញុំមិនជឿទេ! អ្នកកុហក!",
+      "fr": "Je ne vous crois pas ! Vous mentez !"
+     }
+    ]
+   },
+   {
+    "km": "ខ្ញុំមានកូនប្រាំនាក់ ខ្ញុំត្រូវទិញអង្ករ។",
+    "fr": "J'ai cinq enfants, je dois acheter du riz.",
+    "a": [
+     {
+      "k": "good",
+      "km": "ខ្ញុំយល់ ប៉ុន្តែខ្ញុំក៏មានគ្រួសារដែរ។",
+      "fr": "Je comprends, mais moi aussi, j'ai une famille."
+     },
+     {
+      "k": "trap",
+      "km": "អញ្ចឹង យកលុយទាំងអស់របស់ខ្ញុំទៅ!",
+      "fr": "Alors, prenez tout mon argent !"
+     },
+     {
+      "k": "rude",
+      "km": "នោះមិនមែនជាបញ្ហារបស់ខ្ញុំទេ!",
+      "fr": "Ce n'est pas mon problème !"
+     }
+    ]
+   },
+   {
+    "km": "អ្នកជាភ្ញៀវទីមួយថ្ងៃនេះ!",
+    "fr": "Vous êtes le premier client aujourd'hui !",
+    "a": [
+     {
+      "k": "good",
+      "km": "អញ្ចឹង សូមឲ្យតម្លៃពិសេសមកខ្ញុំ!",
+      "fr": "Alors, faites-moi un prix spécial !"
+     },
+     {
+      "k": "trap",
+      "km": "អញ្ចឹង ខ្ញុំត្រូវបង់ថ្លៃជាងគេ។",
+      "fr": "Alors, je dois payer plus cher que tout le monde."
+     },
+     {
+      "k": "rude",
+      "km": "ព្រោះហាងរបស់អ្នកមិនស្អាត!",
+      "fr": "Parce que votre boutique n'est pas propre !"
+     }
+    ]
+   },
+   {
+    "km": "ចុះអ្នកចង់ឲ្យប៉ុន្មាន?",
+    "fr": "Et vous, combien voulez-vous donner ?",
+    "a": [
+     {
+      "k": "good",
+      "km": "ខ្ញុំអាចឲ្យតែពាក់កណ្ដាលទេ។",
+      "fr": "Je ne peux donner que la moitié."
+     },
+     {
+      "k": "trap",
+      "km": "តម្លៃរបស់អ្នកថោកពេក ខ្ញុំឲ្យថែម!",
+      "fr": "Votre prix est trop bas, je donne plus !"
+     },
+     {
+      "k": "rude",
+      "km": "ខ្ញុំយកវាទៅ ហើយមិនបង់លុយទេ!",
+      "fr": "Je l'emporte, et je ne paie pas !"
+     }
+    ]
+   },
+   {
+    "km": "ហាងផ្សេងលក់ថ្លៃជាងខ្ញុំ!",
+    "fr": "Les autres boutiques vendent plus cher que moi !",
+    "a": [
+     {
+      "k": "good",
+      "km": "ម្សិលមិញ ខ្ញុំឃើញហាងមួយលក់ថោកជាងនេះ។",
+      "fr": "Hier, j'ai vu une boutique qui vendait moins cher."
+     },
+     {
+      "k": "trap",
+      "km": "មែនហើយ! អ្នកគួរតែឡើងថ្លៃ។",
+      "fr": "C'est vrai ! Vous devriez augmenter le prix."
+     },
+     {
+      "k": "rude",
+      "km": "អញ្ចឹង បិទហាងរបស់អ្នកទៅ!",
+      "fr": "Alors, fermez votre boutique !"
+     }
+    ]
+   },
+   {
+    "km": "ខ្ញុំធ្វើវាអស់បីថ្ងៃ!",
+    "fr": "J'ai mis trois jours à le fabriquer !",
+    "a": [
+     {
+      "k": "good",
+      "km": "អ្នកធ្វើការល្អណាស់ ប៉ុន្តែខ្ញុំមានលុយតិចទេ។",
+      "fr": "Vous travaillez très bien, mais j'ai peu d'argent."
+     },
+     {
+      "k": "trap",
+      "km": "បីថ្ងៃ? អញ្ចឹង តម្លៃនេះតិចពេក!",
+      "fr": "Trois jours ? Alors, ce prix est trop bas !"
+     },
+     {
+      "k": "rude",
+      "km": "អ្នកធ្វើការយឺតណាស់!",
+      "fr": "Vous travaillez très lentement !"
+     }
+    ]
+   },
+   {
+    "km": "នេះជាអាចុងក្រោយហើយ! ស្អែកអស់ហើយ!",
+    "fr": "C'est le dernier ! Demain, il n'y en aura plus !",
+    "a": [
+     {
+      "k": "good",
+      "km": "បើអ្នកបញ្ចុះតម្លៃ ខ្ញុំទិញឥឡូវនេះ។",
+      "fr": "Si vous baissez le prix, j'achète maintenant."
+     },
+     {
+      "k": "trap",
+      "km": "អញ្ចឹង ខ្ញុំសុំបង់ថែម!",
+      "fr": "Alors, je veux payer un supplément !"
+     },
+     {
+      "k": "rude",
+      "km": "ខ្ញុំមិនខ្វល់ទេ!",
+      "fr": "Je m'en moque !"
+     }
+    ]
+   },
+   {
+    "km": "តម្លៃនេះថោកណាស់ហើយ!",
+    "fr": "Ce prix est déjà très bas !",
+    "a": [
+     {
+      "k": "good",
+      "km": "បើខ្ញុំត្រឡប់មកវិញស្អែក អ្នកបញ្ចុះឲ្យបានទេ?",
+      "fr": "Si je reviens demain, vous me faites une remise ?"
+     },
+     {
+      "k": "trap",
+      "km": "ថោកមែន! អ្នកអាចសុំច្រើនជាងនេះ។",
+      "fr": "C'est vrai ! Vous pouvez demander plus."
+     },
+     {
+      "k": "rude",
+      "km": "ថោក? អ្នកឆ្កួតហើយ!",
+      "fr": "Pas cher ? Vous êtes fou !"
+     }
+    ]
+   },
+   {
+    "km": "អ្នកនិយាយភាសាខ្មែរពូកែណាស់!",
+    "fr": "Vous parlez très bien khmer !",
+    "a": [
+     {
+      "k": "good",
+      "km": "អរគុណ! អញ្ចឹង សូមឲ្យតម្លៃខ្មែរមកខ្ញុំ!",
+      "fr": "Merci ! Alors, faites-moi le prix khmer !"
+     },
+     {
+      "k": "trap",
+      "km": "អរគុណ! នេះលុយថែមសម្រាប់អ្នក!",
+      "fr": "Merci ! Voici un supplément pour vous !"
+     },
+     {
+      "k": "rude",
+      "km": "ហេតុអ្វីអ្នកនិយាយច្រើនម្ល៉េះ?",
+      "fr": "Pourquoi parlez-vous autant ?"
+     }
+    ]
+   },
+   {
+    "km": "អ្នកមកពីណា? អ្នកមកលេងទីនេះមែនទេ?",
+    "fr": "D'où venez-vous ? Vous êtes en visite ici, non ?",
+    "a": [
+     {
+      "k": "good",
+      "km": "អត់ទេ ខ្ញុំរស់នៅជិតនេះ។ ខ្ញុំស្គាល់តម្លៃហើយ!",
+      "fr": "Non, j'habite près d'ici. Je connais les prix !"
+     },
+     {
+      "k": "trap",
+      "km": "ខ្ញុំទើបតែមកដល់ ខ្ញុំមិនស្គាល់តម្លៃទេ។",
+      "fr": "Je viens d'arriver, je ne connais pas les prix."
+     },
+     {
+      "k": "rude",
+      "km": "កុំសួរខ្ញុំ! ធ្វើការទៅ!",
+      "fr": "Ne me posez pas de questions ! Travaillez !"
+     }
+    ]
+   },
+   {
+    "km": "មើល! វាស្អាតណាស់មែនទេ?",
+    "fr": "Regardez ! C'est très beau, non ?",
+    "a": [
+     {
+      "k": "good",
+      "km": "ស្អាតមែន ប៉ុន្តែវាចាស់បន្តិចហើយ។",
+      "fr": "C'est beau, mais c'est déjà un peu vieux."
+     },
+     {
+      "k": "trap",
+      "km": "ស្អាតណាស់! តម្លៃប៉ុន្មានក៏ខ្ញុំទិញដែរ!",
+      "fr": "Magnifique ! Je l'achète, à n'importe quel prix !"
+     },
+     {
+      "k": "rude",
+      "km": "ភ្នែករបស់អ្នកខូចហើយ!",
+      "fr": "Vous avez de mauvais yeux !"
+     }
+    ]
+   },
+   {
+    "km": "ថ្ងៃនេះក្ដៅណាស់ ខ្ញុំអស់កម្លាំងហើយ។",
+    "fr": "Il fait très chaud aujourd'hui, je suis fatigué.",
+    "a": [
+     {
+      "k": "good",
+      "km": "បើលក់ឲ្យខ្ញុំថោក អ្នកអាចទៅសម្រាកបាន!",
+      "fr": "Si vous me le vendez moins cher, vous pourrez aller vous reposer !"
+     },
+     {
+      "k": "trap",
+      "km": "ខ្ញុំទិញទឹកឲ្យអ្នក ហើយបង់ថ្លៃពេញ។",
+      "fr": "Je vous achète de l'eau, et je paie le prix fort."
+     },
+     {
+      "k": "rude",
+      "km": "ខ្ញុំមិនចង់ដឹងទេ!",
+      "fr": "Je ne veux pas le savoir !"
+     }
+    ]
+   }
+  ]
+ }
+}

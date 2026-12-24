@@ -19,7 +19,7 @@
   "Lis le document": "អានឯកសារ",
   "Remplis la fiche": "បំពេញទម្រង់",
   "Écoute la conversation": "ស្ដាប់ការសន្ទនា",
-  "Que réponds-tu ?": "តើអ្នកឆ្លើយថាម៉េច?",
+  "Que réponds-tu ?": "តើអ្នកឆ្លើយអ្វី?",
   "Écris ce que tu entends": "សរសេរអ្វីដែលអ្នកឮ",
   "Utilise le clavier khmer de ton iPhone.": "ប្រើក្ដារចុចខ្មែរ។",
   "Vérifier": "ពិនិត្យ",
@@ -503,7 +503,68 @@
   "attend son tour": "កំពុងរង់ចាំ",
   "Porte-lui un coup pour le renvoyer": "វាយវាម្ដង ដើម្បីឲ្យវាទៅវិញ",
   "Son armure le protège encore : un coup de plus à porter.": "គ្រឿងសឹកការពារវា៖ ត្រូវវាយថែមម្ដង។",
-  "Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.": "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗមានជីវិត និងសមត្ថភាពរបស់ខ្លួន។"
+  "Le dernier boss rappelle les vaincus : chacun revient avec sa capacité et sa propre barre de vie.": "បូសចុងក្រោយហៅបូសដែលចាញ់ហើយមកវិញ៖ ម្នាក់ៗមានជីវិត និងសមត្ថភាពរបស់ខ្លួន។",
+  "Mots mêlés du jour": "ពាក្យលាក់ប្រចាំថ្ងៃ",
+  "Six mots cachés, d'abord ceux qui s'effacent": "ពាក្យលាក់ប្រាំមួយ ពាក្យដែលអ្នកជិតភ្លេចមុនគេ",
+  "Retrouve les six mots cachés. Touche la première puis la dernière case, ou glisse.": "រកពាក្យលាក់ទាំងប្រាំមួយ។ ចុចប្រអប់ទីមួយ រួចប្រអប់ចុងក្រោយ ឬអូស។",
+  "À écouter": "ស្ដាប់",
+  "Une autre grille t'attend demain.": "តារាងថ្មីរង់ចាំអ្នកនៅថ្ងៃស្អែក។",
+  "Un mot s'écrit en ligne droite.": "ពាក្យសរសេរជាបន្ទាត់ត្រង់។",
+  "Presque : ce mot est plus long.": "ជិតត្រូវហើយ៖ ពាក្យនេះវែងជាងនេះ។",
+  "Ce n'est pas un mot de la liste.": "នេះមិនមែនជាពាក្យក្នុងបញ្ជីទេ។",
+  "Il commence ici.": "វាចាប់ផ្ដើមនៅទីនេះ។",
+  "Écoute bien, puis cherche ces syllabes.": "ស្ដាប់ឲ្យច្បាស់ រួចរកព្យាង្គទាំងនេះ។",
+  "Un indice : voilà comment il se prononce. Touche encore pour voir où il commence.": "តម្រុយ៖ នេះជារបៀបអាន។ ចុចម្ដងទៀតដើម្បីមើលកន្លែងចាប់ផ្ដើម។",
+  "Ton cri de ralliement": "សម្រែកប្រមូលទ័ពរបស់អ្នក",
+  "Cri de ralliement": "សម្រែកប្រមូលទ័ព",
+  "Cri inconnu": "សម្រែកមិនទាន់ស្គាល់",
+  "Tu le lances au début de la bataille, et ton escouade le reprend. Son effet dure toute la bataille. Touche un cri pour l'écouter et le choisir.": "អ្នកស្រែកវានៅដើមសមរភូមិ ហើយក្រុមរបស់អ្នកស្រែកតាម។ ប្រសិទ្ធភាពវាមានពេញសមរភូមិ។ ចុចសម្រែកមួយដើម្បីស្ដាប់ និងជ្រើសរើស។",
+  "+5 % de points de vie pour l'escouade": "+៥% ជីវិតសម្រាប់ក្រុម",
+  "+3 % de dégâts": "+៣% ការខូចខាត",
+  "−4 % de dégâts reçus": "−៤% ការខូចខាតដែលទទួល",
+  "+10 % de pièces en cas de victoire": "+១០% កាក់ ពេលឈ្នះ",
+  "Une scène sur deux, un ennemi hésite et perd son premier tour": "ម្ដងក្នុងពីរឈុត សត្រូវម្នាក់ស្ទាក់ស្ទើរ ហើយខាតវេនទីមួយ",
+  "+3 % de coups critiques": "+៣% ការវាយខ្លាំង",
+  "conquis au Gantelet": "ឈ្នះនៅហ្គាន់តឺឡេ",
+  "nettoyé": "សម្អាតរួច",
+  "sans mourir": "មិនស្លាប់",
+  "Conquis": "ឈ្នះហើយ",
+  "À toi": "របស់អ្នក",
+  "À gagner": "ត្រូវឈ្នះ",
+  "En selle": "កំពុងជិះ",
+  "Tu vas à pied": "អ្នកដើរដោយជើង",
+  "Touche une monture pour partir avec elle.": "ចុចសត្វជំនិះមួយដើម្បីជិះវា។",
+  "Ce que l'Atelier t'apporte": "អ្វីដែលរោងជាងផ្ដល់ឲ្យអ្នក",
+  "Ils t'attendent sur l'établi": "វារង់ចាំអ្នកនៅលើតុជាង",
+  "Réserve du jour : reçue": "ស្តុកថ្ងៃនេះ៖ បានទទួល",
+  "Deux commandes par jour": "ការកុម្ម៉ង់ពីរក្នុងមួយថ្ងៃ",
+  "10 % de chances de fabriquer en double": "១០% អាចធ្វើបានពីរ",
+  "Fabriquer en double": "ធ្វើបានពីរ",
+  "Sur chaque recette que tu réussis": "ចំពោះរូបមន្តនីមួយៗដែលអ្នកធ្វើបាន",
+  "Au niveau 2 de l'Atelier": "នៅកម្រិត ២ នៃរោងជាង",
+  "Une deuxième commande chaque jour": "ការកុម្ម៉ង់ទីពីររាល់ថ្ងៃ",
+  "Et trois matériaux au lieu de deux, au niveau 3": "និងវត្ថុធាតុបីជំនួសពីរ នៅកម្រិត ៣",
+  "Au niveau 4 : négocie en khmer le travail des autres métiers": "នៅកម្រិត ៤៖ តថ្លៃរបស់មុខរបរផ្សេងជាភាសាខ្មែរ",
+  "Entrer dans l'atelier": "ចូលរោងជាង",
+  "Le Marchandage": "ការតថ្លៃ",
+  "Négocier": "តថ្លៃ",
+  "Plus à vendre": "លែងលក់ហើយ",
+  "Patience": "ការអត់ធ្មត់",
+  "Son prix": "តម្លៃរបស់គាត់",
+  "Écoute son prix…": "ស្ដាប់តម្លៃរបស់គាត់…",
+  "Combien demande-t-il ?": "គាត់សុំប៉ុន្មាន?",
+  "Il attend ta décision.": "គាត់រង់ចាំការសម្រេចចិត្តរបស់អ្នក។",
+  "C'est son dernier prix.": "នេះជាតម្លៃចុងក្រោយរបស់គាត់។",
+  "Faire mine de partir": "ធ្វើដូចជាដើរចេញ",
+  "Laisser tomber": "ឈប់ទិញ",
+  "Revenir vers lui": "ត្រឡប់ទៅរកគាត់",
+  "Retour à l'étal": "ត្រឡប់ទៅតូប",
+  "Au prix fort": "តម្លៃពេញ",
+  "Tu l'as vexé : il perd patience.": "អ្នកធ្វើឲ្យគាត់អន់ចិត្ត៖ គាត់អស់ការអត់ធ្មត់។",
+  "Il range l'article. Tu en retrouveras d'autres demain.": "គាត់ទុកទំនិញវិញ។ ស្អែកមានទំនិញផ្សេងទៀត។",
+  "Il te manque des pièces pour ce prix.": "អ្នកខ្វះកាក់សម្រាប់តម្លៃនេះ។",
+  "Ta bourse :": "កាបូបរបស់អ្នក៖",
+  "Trois articles par jour, venus des métiers que tu n'as pas choisis. Son premier prix est toujours trop haut : négocie, en khmer.": "ទំនិញបីក្នុងមួយថ្ងៃ មកពីមុខរបរដែលអ្នកមិនបានជ្រើសរើស។ តម្លៃដំបូងតែងតែថ្លៃពេក៖ តថ្លៃជាភាសាខ្មែរ។"
  },
  "rx": [
   [
@@ -1309,6 +1370,102 @@
   [
    "^Porte-lui (\\d+) coups pour le renvoyer$",
    "វាយវា #1 ដង ដើម្បីឲ្យវាទៅវិញ"
+  ],
+  [
+   "^Un indice : « (.+) »\\.$",
+   "តម្រុយ៖ « $1 »។"
+  ],
+  [
+   "^(\\d+) victoires en champ de bataille \\(tu en as (\\d+)\\)$",
+   "ឈ្នះ #1 ដងនៅសមរភូមិ (អ្នកមាន #2)"
+  ],
+  [
+   "^(\\d+) donjons? conquis$",
+   "ឈ្នះគុក #1"
+  ],
+  [
+   "^(\\d+)/(\\d+) · intouchable$",
+   "#1/#2 · មិនស្លាប់"
+  ],
+  [
+   "^(\\d+) sur (\\d+) vaincus$",
+   "ឈ្នះ #1 ក្នុង #2"
+  ],
+  [
+   "^Acte (\\d) (\\d+)/(\\d+)$",
+   "ភាគ #1 #2/#3"
+  ],
+  [
+   "^Raids (\\d+)/(\\d+)$",
+   "រេដ #1/#2"
+  ],
+  [
+   "^recrues −25 %$",
+   "ទាហានថ្មី −២៥%"
+  ],
+  [
+   "^\\+(\\d+) % d'XP sur les quêtes$",
+   "+#1% XP លើបេសកកម្ម"
+  ],
+  [
+   "^\\+([\\d,]+) % d'XP$",
+   "+$1% XP"
+  ],
+  [
+   "^Entrer et prendre (\\d) × (.+)$",
+   "ចូល ហើយយក #1 × $2"
+  ],
+  [
+   "^Réserve du jour : (\\d) matériaux$",
+   "ស្តុកថ្ងៃនេះ៖ វត្ថុធាតុ #1"
+  ],
+  [
+   "^(.+) a (\\d) articles? pour toi$",
+   "$1 មានទំនិញ #2 សម្រាប់អ្នក"
+  ],
+  [
+   "^(.+) remballe : reviens demain$",
+   "$1 រើតូបហើយ៖ ស្អែកមកវិញ"
+  ],
+  [
+   "^Acheter pour (\\d+) pa$",
+   "ទិញថ្លៃ #1 កាក់ប្រាក់"
+  ],
+  [
+   "^Acheté (\\d+) pa$",
+   "ទិញហើយ #1"
+  ],
+  [
+   "^Oui, (\\d+) pa\\. À toi de faire baisser ce prix\\.$",
+   "ត្រូវហើយ #1 កាក់ប្រាក់។ ឥឡូវអ្នកត្រូវធ្វើឲ្យវាចុះថ្លៃ។"
+  ],
+  [
+   "^Non : il demande (\\d+) pa\\. Il soupire un peu\\.$",
+   "ទេ៖ គាត់សុំ #1 កាក់ប្រាក់។ គាត់ដកដង្ហើមធំបន្តិច។"
+  ],
+  [
+   "^Bien joué : (\\d+) pa → (\\d+) pa\\.$",
+   "ល្អណាស់៖ #1 → #2 កាក់ប្រាក់។"
+  ],
+  [
+   "^Aïe : tu viens de lui donner raison\\. (\\d+) pa → (\\d+) pa\\.$",
+   "អូយ៖ អ្នកទើបតែយល់ស្របនឹងគាត់។ #1 → #2 កាក់ប្រាក់។"
+  ],
+  [
+   "^Il te rappelle ! (\\d+) pa, et c'est son dernier mot\\.$",
+   "គាត់ហៅអ្នកវិញ! #1 កាក់ប្រាក់ ហើយនេះជាពាក្យចុងក្រោយ។"
+  ],
+  [
+   "^(\\d+) % de remise$",
+   "បញ្ចុះ #1%"
+  ],
+  [
+   "^Payé (\\d+) pa au lieu de (\\d+) pa\\.(.*)$",
+   "បង់ #1 ជំនួស #2 កាក់ប្រាក់។"
+  ],
+  [
+   "^· ta meilleure remise : (\\d+) %$",
+   "· ការបញ្ចុះល្អបំផុត៖ #1%"
   ]
  ],
  "lecon": [

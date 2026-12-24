@@ -55,6 +55,8 @@ export function memLost(c, n) {
   return shuffle(L).sort((a, b) => { const [s, d] = get(c, a.k), [s2, d2] = get(c, b.k); return s - s2 || Math.min(d - t, 0) - Math.min(d2 - t, 0); }).slice(0, n).map(w => ({ w, it: w.cloze[Math.random() * w.cloze.length | 0] }));
 }
 export const memDue = c => { const t = dayNum(); return known(c).filter(w => get(c, w.k)[1] <= t); };
+// Les mots connus, du plus fragile au plus solide : ceux qui s'effacent d'abord
+export const memWeak = c => { memSync(c); const t = dayNum(); return shuffle(known(c)).map(w => { const [s, d] = get(c, w.k); return { k: w.k, km: w.km, fr: w.fr, p: d <= t ? d - t - 10 : s }; }).sort((a, b) => a.p - b.p); };
 export const memSolid = c => known(c).filter(w => get(c, w.k)[0] >= SOLID).length;
 export const memOpen = c => featOpen(c, 'mem');
 

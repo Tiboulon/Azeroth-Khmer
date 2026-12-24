@@ -154,6 +154,11 @@ def collect():
 
     def walk(o, v="f"):
         if isinstance(o, dict):
+            # « vv » : mêmes textes pour une voix d'homme et une voix de femme (data/wow/bastion4.json)
+            if o.get("vv"):
+                for x in o["vv"]:
+                    walk({k: y for k, y in o.items() if k != "vv"}, x)
+                return
             # dialogue, ou document d'écoute de l'examen final (data/exam) : la voix est celle du document
             v = o.get("v", v) if o.get("t") == "dlg" or ("v" in o and "t" not in o) else v
             if isinstance(o.get("w"), str) and o["w"] in "HRVM" and "km" in o:

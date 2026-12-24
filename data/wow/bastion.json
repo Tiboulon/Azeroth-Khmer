@@ -202,8 +202,8 @@
    "perks": [
     "Jusqu'à 3 recrues.",
     "Jusqu'à 5 recrues, et des candidats rares plus fréquents.",
-    "Jusqu'à 8 recrues, et des candidats rares et épiques plus fréquents.",
-    "Jusqu'à 10 recrues."
+    "Cri de ralliement : ton escouade se lance à l'attaque en khmer. Et des candidats rares et épiques plus fréquents.",
+    "Jusqu'à 8 recrues."
    ]
   },
   {
@@ -271,8 +271,8 @@
    ],
    "perks": [
     "Le lexique complet et le Grimoire de grammaire.",
-    "Mots du jour : 10 mots à revoir chaque jour, tirés en priorité de tes erreurs.",
-    "Traités de métier : +5 % d'Inspiration dans tous les métiers. Plus tard : recettes, plans et patrons exotiques du jour.",
+    "Mots du jour : une grille de six mots à retrouver, d'abord ceux qui s'effacent.",
+    "Traités de métier : +5 % d'Inspiration dans tous les métiers.",
     "Archives de Scholomance : encore +5 % d'Inspiration dans tous les métiers."
    ]
   },
@@ -608,12 +608,27 @@
       "A": "La forge d'un maître nain.",
       "H": "La forge d'un maître de guerre."
      }
+    },
+    {
+     "cost": {
+      "wood": 30,
+      "stone": 16,
+      "iron": 16,
+      "scroll": 10,
+      "copper": 60000
+     },
+     "need": "a2-09",
+     "look": {
+      "A": "Un étal devant la porte, où les marchands s'arrêtent chaque matin.",
+      "H": "Un tapis devant la porte, où les marchands s'arrêtent chaque matin."
+     }
     }
    ],
    "perks": [
     "Deux matériaux de ton métier chaque jour.",
     "+10 % de chances de fabriquer en double.",
-    "Une deuxième commande du jour, et trois matériaux au lieu de deux."
+    "Une deuxième commande du jour, et trois matériaux au lieu de deux.",
+    "Le Marchandage : chaque jour, un marchand propose le travail des autres métiers. Négocie le prix en khmer."
    ]
   },
   {

@@ -73,6 +73,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
   // Ouverture : sorts JcJ, contrôles des recrues, et ce que permet le choix de la scène
   const strongest = () => side(1).sort((a, b) => b.atk - a.atk)[0];
   const healer = () => side(1).find(u => u.role === 'heal');
+  if (mods.scare) { const f = strongest(); f.stun = 1; say(`Ton cri fait hésiter ${f.name}.`, 'spell'); }
   if (spell === 'nova') { side(1).forEach(f => f.stun = 1); say('Nova de givre ! Les ennemis sont gelés.', 'spell'); }
   if (spell === 'charge') { const f = strongest(); f.stun = 1; say(`Charge ! ${f.name} est sonné.`, 'spell'); }
   if (spell === 'cheap') { const f = strongest(); f.stun = 2; say(`Coup bas : ${f.name} est étourdi.`, 'spell'); }

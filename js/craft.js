@@ -10,12 +10,12 @@ let UI = {};
 export const setCraftUI = o => { UI = o; };
 const CR = () => D.crafts, X = id => CR().crafts[id], bare = (n, color, size = 24) => icon(n, { frame: false, size, color });
 const today = () => new Date().toDateString(), wait = ms => new Promise(r => setTimeout(r, ms));
-const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); };
+export const weekId = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); };
 const pick = a => a[Math.random() * a.length | 0];
 const say = (...L) => L.length > 1 ? speakSeq(L) : speak(L[0]);
 const hardOf = c => modeOf(c) === 'hard' && (c.craft?.sk || 0) > 150;   // Hardcore : plus de sens en français passé 150
 const page = (c, html) => { $('#app').innerHTML = UI.hudHTML(c) + html + UI.tabsHTML(); UI.wireTabs(); scrollTo(0, 0); };
-const recOf = (c, rid) => X(c.craft.id).rec.find(r => r.id === rid);
+export const recOf = (c, rid) => X(c.craft.id).rec.find(r => r.id === rid);
 const starHTML = n => `<span class="cstars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
 const starred = r => !['legend', 'weapon', 'shirt'].includes(r.kind), cost = (c, r) => Math.max(1, r.n - (craftSt(c, r.id) >= 3 ? 1 : 0));
 const MA = { tmp: 'deux séances de plus', bag: 'un exemplaire de plus', rune: 'un effet 10 % plus fort', gear: 'une qualité toujours Rare ou mieux' };
@@ -68,9 +68,9 @@ export function craftCardLine(c) { const d = orders(c).filter(o => !o.done); ret
 export const craftBadge = c => !!c.craft && orders(c).some(o => !o.done) && canMake(c).length > 0;
 const matK = r => r.lvl > 150 ? 'cr2' : 'cr1', chefDue = c => c.craft.sk >= 75 && c.craft.week !== weekId();
 const recs = c => X(c.craft.id).rec.filter(r => r.lvl <= c.craft.sk && !(r.kind === 'legend' && (c.craft.legend || (c.craft.id === 'forge' && (c.craft.weap?.words.length || 0) < 3))) && !(r.kind === 'weapon' && (c.craft.weap?.words.length || 0) >= Math.min(3, craftTier(c)) && c.craft.weap.q >= 2));
-const canMake = c => recs(c).filter(r => (c.bag[matK(r)] || 0) >= cost(c, r));
+export const canMake = c => recs(c).filter(r => (c.bag[matK(r)] || 0) >= cost(c, r));
 // Commandes du jour : une recette connue tirée au sort (deux avec l'Atelier niv. 3)
-function orders(c) {
+export function orders(c) {
   const k = c.craft, n = bLevel(c, 'forge') >= 3 ? 2 : 1;
   if (k.day?.d !== today()) { const L = X(k.id).rec.filter(r => r.lvl <= k.sk && !['legend', 'weapon', 'shirt'].includes(r.kind)).slice(-5); k.day = { d: today(), o: shuffle(L).slice(0, n).map(r => ({ r: r.id })), stock: 0 }; }
   return k.day.o;
@@ -236,14 +236,14 @@ async function teleport(c) {
 
 /* ============ Le cadre des jeux ============ */
 let stop = () => { }, quitG = null;
-function frame(m, title, body, quit) {
+export function frame(m, title, body, quit) {
   stop(); stop = () => { }; let o = $('.cro'); if (!o) { o = document.createElement('div'); document.body.append(o); } o.className = 'cro'; o.style.setProperty('--c', m.b); document.body.classList.add('in-run'); document.documentElement.style.overflow = 'hidden';
   o.innerHTML = `<div class="crw"><div class="crtop"><h2>${title}</h2><button data-x aria-label="Fermer">✕</button></div>${body}</div>`; o.scrollTop = 0; quitG = quit || shut; $('[data-x]', o).onclick = () => { stop(); stop = () => { }; quitG(); };
 }
-function shut() { stop(); stop = () => { }; $('.cro')?.remove(); document.body.classList.remove('in-run'); document.documentElement.style.overflow = ''; }
-const msg = (t, k = '') => { const e = $('.crmsg'); if (e) { e.className = 'crmsg ' + k; e.innerHTML = `<span>${t}</span>`; } };
-const shake = s => { const e = $(s); if (!e) return; e.classList.remove('crshake'); void e.offsetWidth; e.classList.add('crshake'); };
-function endCard(m, g, o) {
+export function shut() { stop(); stop = () => { }; $('.cro')?.remove(); document.body.classList.remove('in-run'); document.documentElement.style.overflow = ''; }
+export const msg = (t, k = '') => { const e = $('.crmsg'); if (e) { e.className = 'crmsg ' + k; e.innerHTML = `<span data-ui>${t}</span>`; } };
+export const shake = s => { const e = $(s); if (!e) return; e.classList.remove('crshake'); void e.offsetWidth; e.classList.add('crshake'); };
+export function endCard(m, g, o) {
   stop(); stop = () => { }; if (!$('.cro')) frame(m, '', ''); const col = o.col || (g.boom ? '#ff8a3a' : QCO[g.q]); if (!g.boom) sfx(g.q === 2 ? 'epic' : 'loot');
   $('.cro .crw').innerHTML = `<div class="crres" style="--q:${col}"><div class="ic">${bare(o.icon, col, 80)}</div><div><p class="q">${o.name}</p><p style="color:${col}">${o.sub || (g.boom ? '' : QN[g.q])}</p></div><p>${o.line || ''}</p>${!g.boom && g.q < 2 && o.sub !== ' ' && !o.leg ? '<p class="muted small">Moins d\'erreurs, et la même recette donne une meilleure qualité.</p>' : ''}<div class="act">${o.btns.map((t, i) => `<button class="btn ${i ? 'ghost' : ''}" data-e="${i}">${t}</button>`).join('')}</div></div>`;
   return new Promise(r => $$('.cro [data-e]').forEach(b => b.onclick = () => r(+b.dataset.e)));
@@ -258,8 +258,8 @@ function drag(el, zone, onTap, onDrop) {
   };
   el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(el); } };
 }
-const trl = (c, km) => c.opts?.translit && !hardOf(c) ? `<span class="tr">${esc(translit(km))}</span>` : '';
-const qOf = err => 2 - Math.min(2, Math.round(err));
+export const trl = (c, km) => c.opts?.translit && !hardOf(c) ? `<span class="tr">${esc(translit(km))}</span>` : '';
+export const qOf = err => 2 - Math.min(2, Math.round(err));
 const GAMES = { alch, forge, ench, cout, inge };
 
 /* ---------- Alchimie : marier, goûter, trier ---------- */
