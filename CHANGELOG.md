@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.107.0 — Prêt à partager
+*24 décembre 2026*
+
+- « J'apprends » à la création : la prononciation reste affichée, et un chapitre d'écriture est proposé avant chaque unité. On peut toujours préférer la quête.
+- Après le dernier chapitre d'écriture, tu choisis de flouter la prononciation, de la cacher ou de la garder.
+- Sur iPhone, l'écran d'accueil explique comment installer l'app avant de créer son héros. Dans Messenger ou Instagram, il propose d'ouvrir d'abord le vrai navigateur.
+- Au niveau 5, puis tous les dix niveaux, l'app te propose de copier ton héros dans tes notes.
+- « Signaler un problème » : dans les Options, et dans la fenêtre du ✕ pendant une leçon ou un combat. Le message contient déjà la question et l'appareil.
+- Un vrai écran de chargement avec une barre, et une image quand tu partages le lien.
+- Le Courrier du jour attend qu'un nouveau héros ait joué deux leçons.
+
 ## 0.106.0 — Le Gantelet : les âmes
 *24 décembre 2026*
 

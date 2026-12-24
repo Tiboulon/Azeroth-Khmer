@@ -8,14 +8,68 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Azeroth Khmer">
 <title>Azeroth Khmer</title>
+<meta name="description" content="Apprends le khmer en jouant : crée ton héros, parle, écoute, lis, et monte du niveau 1 au niveau 60. Gratuit, sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Azeroth Khmer">
+<meta property="og:title" content="Azeroth ខ្មែរ · apprends le khmer en jouant">
+<meta property="og:description" content="Crée ton héros, parle, écoute, lis, et monte du niveau 1 au niveau 60. Gratuit, sans compte.">
+<meta property="og:url" content="https://tiboulon.github.io/Azeroth-Khmer/">
+<meta property="og:image" content="https://tiboulon.github.io/Azeroth-Khmer/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azeroth Khmer : les bannières de l'Alliance et de la Horde au-dessus d'une vallée, au clair de lune">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html{background:#120e0a}.boot{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:#e8d3a0;font:400 1rem/1.5 system-ui,sans-serif;text-align:center}
+.boot img{width:104px;height:104px;border-radius:24px}.boot b{font-size:1.5rem;font-weight:500;color:#ffd27a}.boot small{min-height:3em;max-width:270px;color:#b9a58a;font-size:.9rem}
+.boot .bt{width:min(240px,70vw);height:9px;border-radius:6px;background:#33281b;overflow:hidden}.boot .bt i{display:block;height:100%;width:4%;border-radius:6px;background:#d9a441;transition:width .35s}
+</style>
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/bastion.js">
+<link rel="modulepreload" href="js/bgart.js">
+<link rel="modulepreload" href="js/core.js">
+<link rel="modulepreload" href="js/craft.js">
+<link rel="modulepreload" href="js/create.js">
+<link rel="modulepreload" href="js/ex.js">
+<link rel="modulepreload" href="js/fx.js">
+<link rel="modulepreload" href="js/game.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/kmui.js">
+<link rel="modulepreload" href="js/mem.js">
+<link rel="modulepreload" href="js/mine.js">
+<link rel="modulepreload" href="js/ng.js">
+<link rel="modulepreload" href="js/pace.js">
+<link rel="modulepreload" href="js/path.js">
+<link rel="modulepreload" href="js/portraits.js">
+<link rel="modulepreload" href="js/prof.js">
+<link rel="modulepreload" href="js/pvp.js">
+<link rel="modulepreload" href="js/rival.js">
+<link rel="modulepreload" href="js/script.js">
+<link rel="modulepreload" href="js/start.js">
+<link rel="modulepreload" href="js/studio.js">
+<link rel="modulepreload" href="js/trnet.js">
+<link rel="modulepreload" href="js/write.js">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/ecu-180.png">
 <link rel="icon" href="icons/ecu-192.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div id="app"><div class="loading">Chargement d'Azeroth…</div></div>
+<div id="app"><div class="boot" role="status"><img src="icons/ecu-192.png" alt=""><b>Azeroth Khmer</b><div class="bt"><i id="bt"></i></div><small id="bs">Chargement…</small></div></div>
 <div id="toasts"></div>
+<script>
+// Barre du premier chargement : elle suit les fichiers réellement reçus (js/ et data/)
+(function () {
+  var N = 88, t0 = Date.now(), top = 4, id = setInterval(function () {
+    var b = document.getElementById('bt'); if (!b) return clearInterval(id);
+    var n = performance.getEntriesByType('resource').filter(function (e) { return e.responseEnd > 0 && /\/(js|data|audio)\//.test(e.name); }).length;
+    top = Math.max(top, Math.min(97, 4 + n / N * 93)); b.style.width = top + '%';
+    if (Date.now() - t0 > 6000) document.getElementById('bs').textContent = 'La première fois, tout le jeu se télécharge. Ensuite, ce sera bien plus rapide.';
+  }, 200);
+  addEventListener('error', function (e) { var s = document.getElementById('bs'); if (s && e.target && e.target.tagName === 'SCRIPT') s.textContent = 'Le chargement a échoué. Vérifie ta connexion, puis recharge la page.'; }, true);
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

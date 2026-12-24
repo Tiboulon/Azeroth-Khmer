@@ -1,6 +1,7 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { bgArt, zoneArt, gateArt, nightOf } from './bgart.js';
 import { fxCanvas, runFx, setFx } from './fx.js';
@@ -86,6 +87,7 @@ async function boot() {
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
+  setStartUI({ hero: c => `${raceName(c)} ${clsName(c)}`.toLowerCase() });
   setPaceUI({ quest: (u, q) => startQuest(u, q), mineOn: c => mineOn(c) && (Object.keys(c.errors).length > 0 || !!c.mine), mine: () => { const c = me(); goPart(revPart(c)); mineView(); }, memDue: c => memOpen(c) && !!c.mem && memDue(c).length > 0, mem: () => memView(),
     words: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('library'); $('[data-words]')?.click(); }, rumor: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('inn'); $('[data-rumor]')?.click(); } });
   setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine,
@@ -157,6 +159,7 @@ async function loginReward(c) {
   if (booting || loginBusy || !c || !D.bastion) return;
   if (dueLive) return;
   if (c.due) { if (await payDue(c)) hub(); return; }
+  if (!c.ng && !c.login && Object.keys(c.stars).length + Object.keys(c.script).length < 2) return;   // un nouveau héros découvre d'abord le jeu
   const r = loginCheck(c); if (!r) return;
   loginBusy = true; saveLocal(); sfx('mail');
   const line = (ico, txt) => `<div class="item"><span class="row" style="gap:8px">${ico}<span>${txt}</span></span></div>`;
@@ -181,13 +184,14 @@ function select() {
   S.cur = null; useCampaign(null); saveLocal(); delete document.body.dataset.f; setA2Run(false); goPart('a1', null);
   app.innerHTML = `
     <div class="center" style="padding-top:20px"><div class="row banners" style="justify-content:center;gap:26px">${banner('A', { width: 92 })}${banner('H', { width: 92 })}</div><h1>Azeroth <span class="km-title">ខ្មែរ</span></h1><p class="muted">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
+    ${startCard(S.chars.length)}
     <h3>Personnages</h3><div class="list" style="margin-bottom:16px">
       ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b>${c.ng ? '<span class="ngtag">NP+</span>' : ''}<div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun personnage sur cet appareil.</p>'}
     </div>
     <button class="btn block pgo" data-new>Créer un personnage</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
   $$('[data-pick]').forEach(b => b.onclick = () => { S.cur = b.dataset.pick; restTick(me()); saveLocal(); tab = 'map'; hub(); });
-  $('[data-new]').onclick = create;
+  $('[data-new]').onclick = create; wireStart();
   $('[data-restore]').onclick = restore;
 }
 
@@ -377,6 +381,7 @@ function wirePartSwitch(c) {
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
   if (c.ng) { const s = ngScene(c); return s ? { kind: 'scene', id: s.id, label: sceneLabel(c, s) } : unitStep(c, () => true) || null; }
+  const ls = scriptStep(c); if (ls) return ls;
   const st = unitStep(c, isA1); if (st !== undefined) return st;
   if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'DELK A1 · la Voile sanglante' };
   if (!c.exam?.a1?.passed && !c.a2?.mode) return null;
@@ -387,6 +392,14 @@ function nextStep(c) {
   if (D.exam2 && raidsAll(c) && !c.exam?.a2?.passed) return { kind: 'exam2', label: `DELK A2 · ${D.exam2.title}` };
   if (D.exam2 && c.exam?.a2?.passed && !raidDone(c, 'aq40') && D.dungeons.aq40) return { kind: 'cthun', label: 'C\'Thun, l\'œil d\'Ahn\'Qiraj' };
   return null;
+}
+// « J'apprends » : un chapitre d'écriture est proposé avant chaque unité, tant qu'il en reste ; on peut toujours passer à la quête
+function scriptStep(c) {
+  if (c.learn !== 1) return null;
+  const ui = D.units.filter(isA1).findIndex(u => !unitDone(c, u)), ci = CHAPTERS.findIndex(ch => !chapterDone(c, ch.id));
+  if (ci < 0 || ui < 0 || ci > ui || (c.scrSkip ?? -1) >= ci) return null;
+  const ch = CHAPTERS[ci], L = lessonsOf(ch.id), n = L.filter(x => c.script[x.id]).length;
+  return { kind: 'script', ch, ci, label: `Chapitre ${ci + 1} · ${ch.title}${n ? ` · ${n}/${L.length}` : ''}` };
 }
 // prochaine étape parmi les unités choisies ; undefined si elles sont toutes terminées
 function unitStep(c, keep) {
@@ -422,9 +435,9 @@ const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.
 function stepPoster(c, nx) {
   if (!nx) return '';
   const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null;
-  const u = nx.u, art = nx.kind === 'scene' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
-  return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span>${nx.kind === 'lvl' ? '' : `<button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button>`}</div>` : ''}
-    <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>${nx.kind === 'lvl' ? 'Comment les gagner ?' : 'Continuer'}</button></div></div>`;
+  const u = nx.u, art = nx.kind === 'scene' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : nx.kind === 'script' ? zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' })) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span>${nx.kind === 'lvl' ? '' : `<button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button>`}</div>` : nx.kind === 'script' ? `<div class="jtop"><span>L'écriture</span><button data-scrskip="${nx.ci}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Plutôt la quête</button></div>` : ''}
+    <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : nx.kind === 'script' ? '<h3>Apprends à lire</h3>' : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>${nx.kind === 'lvl' ? 'Comment les gagner ?' : 'Continuer'}</button></div></div>`;
 }
 // vignette d'une unité (p : unité ou entrée du plan de la partie A2)
 function unitTile(c, p, seal = '') {
@@ -467,10 +480,12 @@ function goNext(c) {
   const nx = nextStep(c); if (!nx) return;
   if (nx.kind === 'scene') return playScene(c, nx.id).then(hub);
   if (nx.kind === 'lvl') return rescueView(c);
+  if (nx.kind === 'script') return chapterView(nx.ch.id);
   if (nx.kind === 'raid') raidView(nx.r.id); else if (nx.kind === 'exam2') examView('a2'); else if (nx.kind === 'cthun') cthunView(); else if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
 }
 function wireJourney(c) {
   $('[data-nextstep]')?.addEventListener('click', () => goNext(c));
+  $('[data-scrskip]')?.addEventListener('click', e => { c.scrSkip = +e.currentTarget.dataset.scrskip; saveLocal(); toast('Le chapitre t\'attend dans « Écriture ».'); hub(); });
   $$('[data-unit]').forEach(b => b.onclick = () => unitView(b.dataset.unit));
   $$('[data-shut]').forEach(b => b.onclick = () => b.dataset.shut.startsWith('lvl') ? rescueView(c) : toast(b.dataset.shut === 'soon' ? 'Cette unité arrive bientôt.' : 'Termine d\'abord l\'unité d\'avant.'));
 }
@@ -751,7 +766,8 @@ function optView(c) {
   };
   return `${headCard(clsIcon(k, 48), 'Options', `Version ${esc(appVer())} : ${esc(D.changelog?.[0]?.title || '')}`, { right: '<button class="btn ghost small" data-news>Nouveautés</button>' })}
   ${segHTML('data-otab', optTab, [['game', 'Lecture'], ['snd', 'Son'], ['voice', 'Voix'], ['acc', 'Compte']])}${body[optTab]()}
-  <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment<br>Prononciations : lexique khmer de Google (CC BY 4.0), adapté</p>`;
+  <button class="btn ghost block small" data-report style="margin-top:12px">${icon('w_quill_ink', { frame: false, size: 18, color: '#e8a068' })} Signaler un problème</button>
+  <p class="small muted center">Azeroth Khmer · version ${esc(appVer())}<br>Icônes : <a href="https://game-icons.net" style="color:var(--muted)">game-icons.net</a> (Lorc, Delapouite et contributeurs), licence CC BY 3.0<br>World of Warcraft © Blizzard Entertainment. Projet de fan gratuit, sans lien avec Blizzard.<br>Prononciations : lexique khmer de Google (CC BY 4.0), adapté</p>`;
 }
 // Son : quatre volumes et le mode de la musique
 const SND0 = { music: .45, amb: .35, sfx: .8, voice: 1, mode: 'moments' };
@@ -778,10 +794,11 @@ wire.opt = c => {
   on('[data-fxsw]', () => { c.opts.fx = c.opts.fx === false; saveLocal(); re(); });
   on('[data-sk]', () => { c.scriptSkip = !c.scriptSkip; saveLocal(); re(); });
   on('[data-code]', async () => {
-    c.lastBackup = new Date().toLocaleDateString('fr-FR'); saveLocal();
+    c.lastBackup = new Date().toLocaleDateString('fr-FR'); c.bkLv = levelOf(c.xp).level; saveLocal();
     const code = await encodeHearth(c); const t = $('#cd'); t.value = code; t.classList.remove('hidden'); t.select();
     try { await navigator.clipboard.writeText(code); toast('Code copié dans le presse-papiers.'); } catch { toast('Sélectionne le code et copie-le.'); }
   });
+  on('[data-report]', () => reportView(`Options · ${optTab}`));
   on('[data-sw]', select);
   on('[data-ident]', () => identity(c, !!c.raceFree));
   on('[data-studio]', studioView);
@@ -1692,7 +1709,7 @@ function dungeonView(u) {
 
 /* ============ Zone d'écriture ============ */
 const chapterDone = (c, chId) => lessonsOf(chId).every(L => c.script[L.id]);
-const glyphBox = (g, size = 44) => `<span class="gi" style="width:${size}px;height:${size}px"><span class="km" style="color:var(--gold);font-size:${size * .5}px;line-height:1">${esc(g)}</span></span>`;
+const glyphBox = (g, size = 44) => `<span class="gi" data-notr style="width:${size}px;height:${size}px"><span class="km" style="color:var(--gold);font-size:${size * .5}px;line-height:1">${esc(g)}</span></span>`;
 /* ---- Tutoriel de jeu intégré à la zone d'écriture ---- */
 function mentorOf(c, chId) {
   const m = D.tutorial?.chapters[chId]?.mentor; if (!m) return '';
@@ -1740,7 +1757,7 @@ function scriptView() {
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' }))}<div class="pshade"></div><button class="pback" data-back>← Carte</button><button class="pback r" data-shelp aria-label="Explications">?</button><div class="pbody"><h2>L'écriture</h2><p class="pvs">${esc(fac(c, { A: 'Bibliothèque de l\'abbaye de Comté-du-Nord', H: 'Caverne des scribes, Vallée des Épreuves' }))}</p>${pipsHTML(CHAPTERS.map(ch => chapterDone(c, ch.id) ? true : null), CHAPTERS.length)}</div></div>
   ${D.tutorial ? loreHTML(`<i>${esc(fac(c, D.tutorial.zone))}</i>`, !CHAPTERS.some(ch => chapterDone(c, ch.id))) : ''}
   ${scriptTiles(c)}
-  <div class="steps">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length, ok = n === Ls.length; return stepHTML(`data-ch="${ch.id}"`, { nd: `<span class="km">${esc(ch.glyph)}</span>`, st: `${ok ? 'ok' : CHAPTERS.findIndex(x => !chapterDone(c, x.id)) === i ? 'now' : ''}`, title: `${i + 1}. ${esc(ch.title)}`, sub: `${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}`, right: ok ? okNd() : '' }); }).join('')}</div>` + tabsHTML();
+  <div class="steps">${CHAPTERS.map((ch, i) => { const Ls = lessonsOf(ch.id), n = Ls.filter(L => c.script[L.id]).length, ok = n === Ls.length; return stepHTML(`data-ch="${ch.id}"`, { nd: `<span class="km" data-notr>${esc(ch.glyph)}</span>`, st: `${ok ? 'ok' : CHAPTERS.findIndex(x => !chapterDone(c, x.id)) === i ? 'now' : ''}`, title: `${i + 1}. ${esc(ch.title)}`, sub: `${D.tutorial ? `${esc(D.tutorial.chapters[ch.id].title)} · ` : ''}${n}/${Ls.length} leçon${Ls.length > 1 ? 's' : ''}`, right: ok ? okNd() : '' }); }).join('')}</div>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'map'; hub(); };
   $$('[data-ch]').forEach(b => b.onclick = () => chapterView(b.dataset.ch));
@@ -2890,7 +2907,7 @@ function runSession(cfg) {
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
     R.pots = (R.pots || 0) + 1; R.potUsed = R.pots >= (c.craft?.id === 'alch' && craftTier(c) >= 1 ? 2 : 1); c.bag[big ? 'potion2' : 'potion']--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (big ? .65 : .4) * (1 + TL.potion) * healK())); if (TL.wellLight && dungeonRun) DF.well = .2; sfx('lvl'); floatText('🧪 Potion de soins'); saveLocal(); rehud();
   }
-  async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }]) === 1) leave(); }
+  async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }, { t: 'Signaler un problème', c: 'ghost' }]).then(async r => { if (r === 2) await reportView(cfg.title); return r; }) === 1) leave(); }
 
   function answer(ok, info) {
     stopAll();
@@ -3940,7 +3957,7 @@ async function finishQuest(u, q, res) {
   const mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
   if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + takeRaceMsg() + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'quest', u)) + recipeGift(c, q), tk }) === 'bg') return toBG();
-  unitView(u.id);
+  unitView(u.id); startHints(c);
 }
 async function finishElite(u, res) {
   const c = me(), key = `${u.id}.elite`, first = !c.kills[key];
@@ -3994,6 +4011,12 @@ async function finishBoss(u, b, res) {
   if (u.ng && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); tab = 'map'; return hub(); } }
   dungeonView(u);
 }
+// Le dernier chapitre d'écriture est fini : la prononciation peut s'effacer
+async function readNow(c) {
+  if (c.learn !== 1 || !CHAPTERS.every(ch => chapterDone(c, ch.id))) return; c.learn = 2; saveLocal(); sfx('epic');
+  const r = await modal(`<div class="center">${icon('sp_glyph', { size: 72, color: '#ffdc6e', bg: '#1c1712' })}</div><h2 class="center">Tu sais lire le khmer !</h2><p>La prononciation peut maintenant s'effacer. Le plus formateur est de la flouter : tu lis d'abord, et tu la touches pour vérifier.</p><p class="small muted">Ce choix se change à tout moment dans les Options.</p>`, [{ t: 'La flouter' }, { t: 'La cacher', c: 'ghost' }, { t: 'La garder', c: 'ghost' }]);
+  if (r === 0) c.opts.trSoft = true; if (r === 1) c.opts.translit = false; saveLocal();
+}
 async function finishScript(chId, lessonIds, res, isTest) {
   const c = me();
   const fresh = lessonIds.filter(id => !c.script[id]);
@@ -4005,6 +4028,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
   await results({ title: isTest ? 'Épreuve du chapitre' : 'Leçon terminée', stars: res.stars, xp, copper: fresh.length ? 10 * res.stars * fresh.length : 3, msg: msg + takeRaceMsg() + tokMsg(tk, mats) });
   await revealLetters(c, fresh);
   await grantTutorial(c, chId);
+  await readNow(c);
   chapterView(chId);
 }
 // Séance de la Stèle : les mots réussis tiennent plus longtemps

@@ -59,11 +59,11 @@ export function create(ng) {
       $('[data-go]').onclick = () => go(4);
     }
     if (s.step === 4) {
-      const r = RA()[s.r], C = CL()[s.k], R = [['none', 'Pas du tout', 'L\'app montre la prononciation en lettres latines, et les dictées deviennent des choix.'], ['learn', 'J\'apprends', 'La zone de départ t\'enseigne l\'écriture, à ton rythme.'], ['yes', 'Oui', 'Tout en khmer, sans prononciation. La zone d\'écriture reste cachée.']];
+      const r = RA()[s.r], C = CL()[s.k], R = [['none', 'Pas du tout', 'L\'app montre la prononciation en lettres latines, et les dictées deviennent des choix.'], ['learn', 'J\'apprends', 'Un chapitre d\'écriture avant chaque unité. La prononciation reste affichée jusqu\'au dernier.'], ['yes', 'Oui', 'Tout en khmer, sans prononciation. La zone d\'écriture reste cachée.']];
       page('Ta voix', `${esc(r.name)} ${esc(C.name.toLowerCase())}`, `<p class="small muted">En khmer, « oui » ne se dit pas de la même façon selon la personne qui parle. Ton héros répondra avec cette voix dans les dialogues.</p>
         <div class="mktwo">${[['m', 'បាទ', 'Je parle comme un homme'], ['f', 'ចាស', 'Je parle comme une femme']].map(([x, km, t]) => `<button class="mkopt ${s.sex === x ? 'on' : ''}" data-sex="${x}">${look(s.r, 72, x)}<span class="km">${km}</span><small>${t}</small></button>`).join('')}</div>
         ${ng ? '' : `<h3>Tu lis le khmer ?</h3><div class="mklst">${R.map(([id, t, d]) => `<button class="mkopt ${s.read === id ? 'on' : ''}" data-read="${id}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
-        ${(s.read === 'none' || ng?.o.opts?.translit) && s.r === 'dwarf' ? `<p class="mkwarn">${ic('w_quill_ink', '#e8a068', 20)} <span>Sans lire le khmer, tes dictées deviennent des choix : le don des Nains y marche une fois sur deux.</span></p>` : ''}
+        ${(['none', 'learn'].includes(s.read) || ng?.o.opts?.translit) && s.r === 'dwarf' ? `<p class="mkwarn">${ic('w_quill_ink', '#e8a068', 20)} <span>Tant que la prononciation est affichée, tes dictées deviennent des choix : le don des Nains y marche une fois sur deux.</span></p>` : ''}
         <h3>Ton nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off" value="${esc(s.name)}">`, 'Entrer dans Azeroth', false);
       const ready = () => { $('[data-go]').disabled = !(s.sex && s.read && s.name.trim().length > 1); }, re = () => { const y = scrollY; draw(); scrollTo(0, y); };
       $$('[data-sex]').forEach(b => b.onclick = () => { s.sex = b.dataset.sex; re(); speak(s.sex === 'm' ? 'បាទ' : 'ចាស', { voice: s.sex }); });
@@ -75,7 +75,7 @@ export function create(ng) {
           S.chars.push(c); S.cur = c.id; useCampaign(c); ngArm(c); saveLocal(); UI.mode(c); await playScene(c, 'ch1'); return UI.enter();
         }
         const c = newChar(s.name.trim(), s.f, s.k, s.r, s.sex);
-        c.scriptSkip = s.read !== 'learn'; c.opts.translit = s.read === 'none'; c.arrived = 1;
+        c.scriptSkip = s.read !== 'learn'; c.opts.translit = s.read !== 'yes'; if (s.read === 'learn') c.learn = 1; c.arrived = 1;
         S.chars.push(c); S.cur = c.id; saveLocal(); await arrival(c); UI.enter();
       };
     }
