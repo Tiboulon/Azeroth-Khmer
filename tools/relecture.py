@@ -62,7 +62,12 @@ def preps():
 
 
 # Nouvelle Partie+ : accords du Rival et du héros mis au masculin pour la relecture
-flat = lambda o: json.loads(re.sub(r'\{[rh]:([^{}¦]*)¦[^{}]*\}', r'\1', json.dumps(o, ensure_ascii=False)))
+def flat(o):
+    s, p = json.dumps(o, ensure_ascii=False), None
+    while p != s:
+        p, s = s, re.sub(r'\{[rh]:([^{}¦]*)¦[^{}¦]*\}', r'\1', s)
+    return json.loads(s)
+
 NG = [flat(json.load(open(f, encoding='utf-8'))) for f in sorted(glob.glob(os.path.join(ROOT, 'data/ng/a*.json')))]
 UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))] + NG
 

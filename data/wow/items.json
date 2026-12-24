@@ -7286,5 +7286,15 @@
    "spi": 9
   },
   "set": "t2_druid"
+ },
+ "duel_cape": {
+  "name": "Cape du Rival",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "main": 9,
+   "sta": 12,
+   "spi": 5
+  }
  }
 }

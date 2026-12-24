@@ -1,0 +1,1556 @@
+{
+ "id": "a1-04",
+ "code": "NG-04",
+ "title": "La ville a changé",
+ "zone": {
+  "A": "Hurlevent",
+  "H": "Orgrimmar"
+ },
+ "intro": {
+  "A": "Hurlevent a rouvert ses portes, mais pas aux mêmes endroits. Les rues ont bougé, les visages aussi. Sur les murs, quelqu'un a tracé des flèches à la craie blanche. Les gardes disent qu'elles ne mènent nulle part.",
+  "H": "Orgrimmar a rouvert ses portes, mais pas aux mêmes endroits. Les ruelles ont bougé, les visages aussi. Sur les murs, quelqu'un a tracé des flèches à la craie blanche. Les gardes disent qu'elles ne mènent nulle part."
+ },
+ "km": {
+  "title": "ទីក្រុងប្រែប្រួលហើយ",
+  "intro": {
+   "A": "Hurlevent បើកទ្វារវិញ តែមិនមែននៅកន្លែងដដែលទេ។ ផ្លូវប្ដូរ មុខមនុស្សក៏ប្ដូរដែរ។ លើជញ្ជាំង មាននរណាម្នាក់គូរព្រួញដោយដីសពណ៌ស។ អ្នកយាមថា ព្រួញទាំងនោះមិននាំទៅណាទេ។",
+   "H": "Orgrimmar បើកទ្វារវិញ តែមិនមែននៅកន្លែងដដែលទេ។ ផ្លូវប្ដូរ មុខមនុស្សក៏ប្ដូរដែរ។ លើជញ្ជាំង មាននរណាម្នាក់គូរព្រួញដោយដីសពណ៌ស។ អ្នកយាមថា ព្រួញទាំងនោះមិននាំទៅណាទេ។"
+  }
+ },
+ "lexicon": [
+  [
+   "ស្ពាន",
+   "le pont"
+  ],
+  [
+   "រង្វង់មូល",
+   "le rond-point"
+  ],
+  [
+   "ចិញ្ចើមថ្នាល់",
+   "le trottoir"
+  ],
+  [
+   "ជ្រុងផ្លូវ",
+   "le coin de la rue"
+  ],
+  [
+   "ផ្លូវកាត់",
+   "le raccourci"
+  ],
+  [
+   "ផ្លូវបំបែក",
+   "la bifurcation, le carrefour"
+  ],
+  [
+   "ច្រកចូល",
+   "l'entrée"
+  ],
+  [
+   "ច្រកចេញ",
+   "la sortie"
+  ],
+  [
+   "ជុំវិញ",
+   "autour (de)"
+  ],
+  [
+   "កណ្ដាល",
+   "au milieu, le centre"
+  ],
+  [
+   "ឆ្លងកាត់",
+   "traverser"
+  ],
+  [
+   "តាមមាត់ទន្លេ",
+   "le long du fleuve"
+  ],
+  [
+   "ទិស",
+   "la direction, le point cardinal"
+  ],
+  [
+   "ខាងជើង",
+   "au nord"
+  ],
+  [
+   "ខាងត្បូង",
+   "au sud"
+  ],
+  [
+   "ខាងកើត",
+   "à l'est"
+  ],
+  [
+   "ខាងលិច",
+   "à l'ouest"
+  ],
+  [
+   "ស្ទះផ្លូវ",
+   "être bloqué (route), embouteillage"
+  ],
+  [
+   "វាង",
+   "contourner, faire un détour"
+  ],
+  [
+   "ហួស",
+   "dépasser, trop loin"
+  ],
+  [
+   "ចុះពីឡាន",
+   "descendre de voiture, du bus"
+  ],
+  [
+   "ឡើងជិះ",
+   "monter à bord"
+  ],
+  [
+   "គ្រាន់តែ",
+   "juste, il suffit de"
+  ],
+  [
+   "ចម្ងាយ",
+   "la distance"
+  ],
+  [
+   "ចំនួន",
+   "le nombre, la quantité"
+  ],
+  [
+   "លើស",
+   "dépasser (un nombre), plus de"
+  ],
+  [
+   "ជិតដល់",
+   "être presque arrivé"
+  ],
+  [
+   "សរុប",
+   "au total"
+  ],
+  [
+   "ប្រជាជន",
+   "les habitants, la population"
+  ],
+  [
+   "ពាក់កណ្ដាល",
+   "la moitié"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "On ne reconnait plus rien",
+   "giver": {
+    "A": "Baros Alexston",
+    "H": "Thrakka l'éclaireuse"
+   },
+   "story": "On a déplacé le pont, percé une rue et bouché l'ancienne entrée. Ta carte date d'avant la guerre. Apprends à décrire un trajet compliqué : traverser, longer, faire le tour, et choisir la bonne branche au carrefour.",
+   "km": {
+    "title": "លែងស្គាល់អ្វីទាំងអស់",
+    "story": "គេប្ដូរកន្លែងស្ពាន គេបើកផ្លូវថ្មី ហើយគេបិទច្រកចូលចាស់។ ផែនទីរបស់អ្នកធ្វើមុនសង្គ្រាម។ រៀនប្រាប់ផ្លូវពិបាកៗ៖ ឆ្លងកាត់ ដើរតាម ដើរជុំវិញ ហើយជ្រើសផ្លូវឲ្យត្រូវ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Plan affiché à la porte",
+     "title": "សេចក្ដីជូនដំណឹង",
+     "lines": [
+      "ផ្លូវថ្មីក្នុងទីក្រុង",
+      "ច្រកចូលខាងមុខបិទ ចាប់ពីថ្ងៃច័ន្ទ។",
+      "អ្នកដើរ៖ ឆ្លងកាត់ស្ពានឈើ រួចដើរតាមមាត់ទន្លេ។",
+      "អ្នកជិះសេះ៖ យកផ្លូវធំ ជុំវិញជញ្ជាំង រហូតដល់រង្វង់មូល។",
+      "សូមកុំដើរតាមព្រួញពណ៌ស។ យើងមិនដឹងថានរណាគូរវាទេ ហើយវាមិនទៅណាទាំងអស់។"
+     ],
+     "km": {
+      "label": "សេចក្ដីជូនដំណឹង"
+     }
+    },
+    "qs": [
+     {
+      "q": "Par où passent les piétons ?",
+      "opts": [
+       "par le pont de bois",
+       "par l'entrée principale",
+       "par la grand-route"
+      ],
+      "km": {
+       "q": "អ្នកដើរទៅតាមណា?",
+       "opts": [
+        "តាមស្ពានឈើ",
+        "តាមច្រកចូលខាងមុខ",
+        "តាមផ្លូវធំ"
+       ]
+      }
+     },
+     {
+      "q": "Depuis quand l'entrée est-elle fermée ?",
+      "opts": [
+       "depuis lundi",
+       "depuis hier soir",
+       "depuis la guerre"
+      ],
+      "km": {
+       "q": "ច្រកចូលបិទតាំងពីពេលណា?",
+       "opts": [
+        "ដើមសប្ដាហ៍",
+        "យប់ម្សិលមិញ",
+        "ពេលសង្គ្រាម"
+       ]
+      }
+     },
+     {
+      "q": "Que dit-on des flèches blanches ?",
+      "opts": [
+       "elles ne mènent nulle part",
+       "elles montrent la sortie",
+       "elles sont pour les cavaliers"
+      ],
+      "km": {
+       "q": "គេនិយាយអ្វីពីព្រួញពណ៌ស?",
+       "opts": [
+        "វាមិននាំទៅណាទេ",
+        "វាបង្ហាញច្រកចេញ",
+        "វាសម្រាប់អ្នកជិះសេះ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ស្ពាន",
+       "le pont"
+      ],
+      [
+       "រង្វង់មូល",
+       "le rond-point"
+      ],
+      [
+       "ចិញ្ចើមថ្នាល់",
+       "le trottoir"
+      ],
+      [
+       "ផ្លូវកាត់",
+       "le raccourci"
+      ],
+      [
+       "ច្រកចូល",
+       "l'entrée"
+      ],
+      [
+       "ច្រកចេញ",
+       "la sortie"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Traverse le pont, puis tourne à gauche. »",
+     "opts": [
+      "ឆ្លងកាត់ស្ពាន រួចបត់ឆ្វេង",
+      "ដើរក្រោមស្ពាន រួចបត់ស្ដាំ",
+      "ឈប់មុខស្ពាន រួចត្រឡប់មកវិញ"
+     ],
+     "a": "ឆ្លងកាត់ស្ពាន រួចបត់ឆ្វេង",
+     "km": {
+      "q": "ផ្សារនៅត្រើយម្ខាងទៀត។ ទៅដល់ខាងនោះ ហើយទៅខាងដៃឆ្វេង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ច្រកចូលចាស់បិទហើយ ត្រូវដើរជុំវិញជញ្ជាំង",
+     "q": "Comment entrer dans la ville ?",
+     "opts": [
+      "en faisant le tour du mur",
+      "par l'ancienne entrée",
+      "en passant sous le pont"
+     ],
+     "a": "en faisant le tour du mur",
+     "km": {
+      "q": "ចូលទីក្រុងយ៉ាងម៉េច?",
+      "opts": [
+       "ដើរតាមក្រៅជញ្ជាំងសិន",
+       "តាមទ្វារចាស់",
+       "តាមក្រោមស្ពាន"
+      ],
+      "a": "ដើរតាមក្រៅជញ្ជាំងសិន"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Garde de Hurlevent",
+      "H": "Grunt Korak"
+     },
+     "v": "m",
+     "line": "អ្នករកអ្វី?",
+     "fr": "Tu cherches quelque chose ?",
+     "opts": [
+      "ខ្ញុំរកផ្លូវកាត់ទៅផ្សារ",
+      "ខ្ញុំរកពណ៌ក្រហមទៅផ្សារ",
+      "ខ្ញុំរកម៉ោងប្រាំទៅផ្សារ"
+     ],
+     "a": "ខ្ញុំរកផ្លូវកាត់ទៅផ្សារ"
+    },
+    {
+     "t": "g",
+     "q": "ដើរ___មាត់ទន្លេ អ្នកនឹងឃើញស្ពាន",
+     "fr": "Longe le fleuve, tu verras le pont.",
+     "opts": [
+      "តាម",
+      "ពី",
+      "នៃ"
+     ],
+     "a": "តាម"
+    },
+    {
+     "t": "o",
+     "fr": "Au rond-point, prenez la deuxième rue.",
+     "words": [
+      "នៅរង្វង់មូល",
+      "យក",
+      "ផ្លូវ",
+      "ទីពីរ"
+     ],
+     "km": {
+      "fr": "ឡានវិលជុំវិញសួនតូចមួយ។ ផ្លូវទីមួយមិនមែនទេ ផ្លូវបន្ទាប់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Pour les piétons",
+      "Pour les voitures"
+     ],
+     "items": [
+      [
+       "ចិញ្ចើមថ្នាល់",
+       0
+      ],
+      [
+       "ដើរលេង",
+       0
+      ],
+      [
+       "ជណ្ដើរ",
+       0
+      ],
+      [
+       "ស្បែកជើង",
+       0
+      ],
+      [
+       "ចំណតឡាន",
+       1
+      ],
+      [
+       "រង្វង់មូល",
+       1
+      ],
+      [
+       "ចាក់សាំង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អ្នកដើរ",
+       "ឡាន"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La sortie est derrière la banque. »",
+     "toks": [
+      "ច្រកចូល",
+      "នៅ",
+      "ខាងក្រោយ",
+      "ធនាគារ"
+     ],
+     "bad": 0,
+     "fix": "ច្រកចេញនៅខាងក្រោយធនាគារ",
+     "km": {
+      "ctx": "ខ្ញុំចង់ទៅក្រៅ មិនមែនចូលទេ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le raccourci » en khmer.",
+     "a": [
+      "ផ្លូវកាត់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្លូវខ្លីជាងគេ។ (ផ្លូវ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ឆ្លងកាត់ស្ពាន រួចទៅត្រង់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Marche sur le trottoir, c'est plus sûr. »",
+     "opts": [
+      "ដើរលើចិញ្ចើមថ្នាល់ សុវត្ថិភាពជាង",
+      "ដើរកណ្ដាលផ្លូវ លឿនជាង",
+      "ជិះកង់លើស្ពាន សប្បាយជាង"
+     ],
+     "a": "ដើរលើចិញ្ចើមថ្នាល់ សុវត្ថិភាពជាង",
+     "km": {
+      "q": "ឡានច្រើនណាស់ ហើយលឿនទៀត។ ដើរនៅគែមផ្លូវវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដល់ផ្លូវបំបែក កុំទៅឆ្វេង ផ្លូវនោះទាល់",
+     "q": "Que faut-il éviter au carrefour ?",
+     "opts": [
+      "la rue de gauche, c'est une impasse",
+      "la rue de droite, elle est en travaux",
+      "le trottoir, il est glissant"
+     ],
+     "a": "la rue de gauche, c'est une impasse",
+     "km": {
+      "q": "នៅផ្លូវបំបែក កុំធ្វើអ្វី?",
+      "opts": [
+       "ទៅខាងឆ្វេង",
+       "ទៅខាងស្ដាំ",
+       "ដើរលើចិញ្ចើមថ្នាល់"
+      ],
+      "a": "ទៅខាងឆ្វេង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ហាងកាហ្វេនៅ___ ទល់មុខធនាគារ",
+     "fr": "Le café est au coin de la rue, en face de la banque.",
+     "opts": [
+      "ជ្រុងផ្លូវ",
+      "ជុំវិញ",
+      "ផ្លូវកាត់"
+     ],
+     "a": "ជ្រុងផ្លូវ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Baros Alexston",
+      "H": "Thrakka l'éclaireuse"
+     },
+     "v": "m",
+     "line": "ស្ពានចាស់នៅឯណា?",
+     "fr": "Où est l'ancien pont ?",
+     "opts": [
+      "គេរុះរើវាហើយ ស្ពានថ្មីនៅឆ្ងាយបន្តិច",
+      "គេចម្អិនវាហើយ ស្ពានថ្មីនៅក្ដៅបន្តិច",
+      "គេអានវាហើយ ស្ពានថ្មីនៅខ្លីបន្តិច"
+     ],
+     "a": "គេរុះរើវាហើយ ស្ពានថ្មីនៅឆ្ងាយបន្តិច"
+    },
+    {
+     "t": "o",
+     "fr": "Il y a des gardes autour du palais.",
+     "words": [
+      "មាន",
+      "អ្នកយាម",
+      "ជុំវិញ",
+      "វាំង"
+     ],
+     "km": {
+      "fr": "ខាងមុខមានបីនាក់ ខាងក្រោយមានបីនាក់ ខាងឆ្វេង ខាងស្ដាំក៏មាន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'entrée » en khmer.",
+     "a": [
+      "ច្រកចូល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ កន្លែងដែលគេចូល។ ផ្ទុយពីច្រកចេញ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« La fontaine est au milieu de la place. »",
+     "opts": [
+      "ទឹកធ្លាក់តូចនៅកណ្ដាលទីលាន",
+      "ទឹកធ្លាក់តូចនៅក្រៅទីលាន",
+      "ទឹកធ្លាក់តូចនៅក្រោមទីលាន"
+     ],
+     "a": "ទឹកធ្លាក់តូចនៅកណ្ដាលទីលាន",
+     "km": {
+      "q": "ឈរកន្លែងណាក៏ដោយ អ្នកឃើញវានៅចំកណ្ដាល។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំស្គាល់ផ្លូវកាត់ តែវាងងឹត ហើយមានឆ្កែ",
+     "q": "Quel est le problème du raccourci ?",
+     "opts": [
+      "il fait sombre et il y a des chiens",
+      "il est plus long que la grand-rue",
+      "il est fermé la nuit"
+     ],
+     "a": "il fait sombre et il y a des chiens",
+     "km": {
+      "q": "ផ្លូវកាត់មានបញ្ហាអី?",
+      "opts": [
+       "មើលមិនសូវឃើញ ហើយមានសត្វ",
+       "វែងជាងផ្លូវធំ",
+       "បិទពេលយប់"
+      ],
+      "a": "មើលមិនសូវឃើញ ហើយមានសត្វ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« On traverse la rue au feu. »",
+     "toks": [
+      "យើង",
+      "អង្គុយ",
+      "ផ្លូវ",
+      "នៅភ្លើងស្តុប"
+     ],
+     "bad": 1,
+     "fix": "យើងឆ្លងកាត់ផ្លូវនៅភ្លើងស្តុប",
+     "km": {
+      "ctx": "ភ្លើងក្រហមហើយ។ ឡានឈប់។ ឥឡូវ យើងទៅម្ខាងទៀតបាន។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ដើរមួយជុំ___សួនច្បារ រួចត្រឡប់មកវិញ",
+     "fr": "Fais un tour autour du jardin, puis reviens.",
+     "opts": [
+      "ជុំវិញ",
+      "កណ្ដាល",
+      "ទល់មុខ"
+     ],
+     "a": "ជុំវិញ"
+    },
+    {
+     "t": "c",
+     "q": "« Prends à droite à la bifurcation. »",
+     "opts": [
+      "ដល់ផ្លូវបំបែក បត់ស្ដាំ",
+      "ដល់ច្រកចេញ បត់ស្ដាំ",
+      "ដល់ផ្លូវបំបែក ទៅត្រង់"
+     ],
+     "a": "ដល់ផ្លូវបំបែក បត់ស្ដាំ",
+     "km": {
+      "q": "ផ្លូវបែកជាពីរ។ យកខាងស្ដាំដៃ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Garde de Hurlevent",
+      "H": "Grunt Korak"
+     },
+     "v": "m",
+     "line": "ម៉េចក៏អ្នកមើលជញ្ជាំង?",
+     "fr": "Pourquoi regardes-tu ce mur ?",
+     "opts": [
+      "មានគេគូរព្រួញជាមួយដីស",
+      "មានគេញ៉ាំព្រួញជាមួយដីស",
+      "មានគេគេងព្រួញជាមួយដីស"
+     ],
+     "a": "មានគេគូរព្រួញជាមួយដីស"
+    },
+    {
+     "t": "o",
+     "fr": "Le pont est plus vieux que la ville.",
+     "words": [
+      "ស្ពាន",
+      "ចាស់",
+      "ជាង",
+      "ទីក្រុង"
+     ],
+     "km": {
+      "fr": "គេសាងសង់វាមុន។ បន្ទាប់មកទើបមានផ្ទះជុំវិញវា។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ដើរតាមមាត់ទន្លេ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Descendre un arrêt trop loin",
+   "giver": {
+    "A": "Maître des griffons Dungar",
+    "H": "Doras"
+   },
+   "story": "La grand-rue est bouchée par une charrette renversée. Il faut contourner par le nord, changer de monture, et surtout ne pas s'endormir. Apprends à expliquer un détour, et à dire que tu es allé trop loin.",
+   "km": {
+    "title": "ចុះហួសមួយចំណត",
+    "story": "ផ្លូវធំស្ទះ ព្រោះមានរទេះក្រឡាប់។ ត្រូវវាងតាមខាងជើង ប្ដូរសត្វជិះ ហើយសំខាន់ កុំគេងលក់។ រៀនពន្យល់ផ្លូវវាង និងនិយាយថាអ្នកទៅហួសហើយ។"
+   },
+   "co": {
+    "title": "L'adresse perdue",
+    "km": {
+     "title": "អាសយដ្ឋានដែលបាត់"
+    },
+    "lines": [
+     {
+      "who": "Cocher",
+      "v": "m",
+      "km": "ឡើងជិះមក! ទៅណា?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ទៅ… កន្លែងដែលខ្ញុំរស់នៅ។"
+     },
+     {
+      "who": "Cocher",
+      "v": "m",
+      "km": "នៅឯណា? ខាងជើង? ខាងត្បូង?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "មានដើមត្នោតមួយ។ មានអណ្ដូងទឹក។ ពីបង្អួច គេឮសំឡេងទន្លេ។"
+     },
+     {
+      "who": "Cocher",
+      "v": "m",
+      "km": "មានភូមិដូច្នោះមួយរយ។ មិនមានឈ្មោះទេឬ?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "បាទ វាធ្លាប់មានឈ្មោះ។ ជូនខ្ញុំទៅណាក៏បាន។ កុំឲ្យហួសទន្លេ។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Où veut aller {r:l'inconnu¦l'inconnue} ?",
+      "opts": [
+       "chez {r:lui¦elle}",
+       "à la banque",
+       "au port"
+      ],
+      "km": {
+       "q": "គាត់ចង់ទៅណា?",
+       "opts": [
+        "ផ្ទះខ្លួនឯង",
+        "ធនាគារ",
+        "កំពង់ផែ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi le cocher ne peut-il pas l'aider ?",
+      "opts": [
+       "{r:il¦elle} ne sait plus le nom du village",
+       "{r:il¦elle} n'a pas d'argent",
+       "la route est bloquée"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកបើករទេះជួយមិនបាន?",
+       "opts": [
+        "គាត់ភ្លេចឈ្មោះភូមិ",
+        "គាត់គ្មានលុយ",
+        "ផ្លូវស្ទះ"
+       ]
+      }
+     },
+     {
+      "q": "De quoi se souvient-{r:il¦elle} ?",
+      "opts": [
+       "du bruit du fleuve",
+       "du prix du trajet",
+       "du nom de la rue"
+      ],
+      "km": {
+       "q": "គាត់នៅចាំអ្វី?",
+       "opts": [
+        "សំឡេងទឹក",
+        "ថ្លៃធ្វើដំណើរ",
+        "ឈ្មោះផ្លូវ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ខាងជើង",
+       "au nord"
+      ],
+      [
+       "ខាងត្បូង",
+       "au sud"
+      ],
+      [
+       "ខាងកើត",
+       "à l'est"
+      ],
+      [
+       "ខាងលិច",
+       "à l'ouest"
+      ],
+      [
+       "វាង",
+       "contourner, faire un détour"
+      ],
+      [
+       "ហួស",
+       "dépasser, trop loin"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On est allés trop loin, il faut revenir. »",
+     "opts": [
+      "យើងហួសហើយ ត្រូវត្រឡប់ក្រោយវិញ",
+      "យើងជិតដល់ហើយ ត្រូវទៅមុខទៀត",
+      "យើងដល់ហើយ ត្រូវចុះពីឡាន"
+     ],
+     "a": "យើងហួសហើយ ត្រូវត្រឡប់ក្រោយវិញ",
+     "km": {
+      "q": "ផ្ទះគាត់នៅក្បែរសាលា។ សាលានៅខាងក្រោយយើងឆ្ងាយហើយ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ផ្លូវធំស្ទះតាំងពីព្រឹក យើងវាងតាមខាងជើង",
+     "q": "Pourquoi passent-ils par le nord ?",
+     "opts": [
+      "la grand-rue est bloquée",
+      "c'est plus joli",
+      "il n'y a pas de pont au sud"
+     ],
+     "a": "la grand-rue est bloquée",
+     "km": {
+      "q": "ហេតុអីពួកគេទៅតាមខាងជើង?",
+      "opts": [
+       "ផ្លូវធំទៅមិនរួច",
+       "ខាងជើងស្អាតជាង",
+       "ខាងត្បូងគ្មានស្ពាន"
+      ],
+      "a": "ផ្លូវធំទៅមិនរួច"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître des griffons Dungar",
+      "H": "Doras"
+     },
+     "v": "m",
+     "line": "ចុះនៅណា?",
+     "fr": "Vous descendez où ?",
+     "opts": [
+      "ចុះនៅមុខមន្ទីរពេទ្យ",
+      "ចុះនៅម៉ោងប្រាំមួយ",
+      "ចុះនៅឆ្នាំក្រោយ"
+     ],
+     "a": "ចុះនៅមុខមន្ទីរពេទ្យ"
+    },
+    {
+     "t": "g",
+     "q": "មិនឆ្ងាយទេ ___បត់ស្ដាំម្ដង អ្នកនឹងឃើញវា",
+     "fr": "Ce n'est pas loin : il suffit de tourner une fois à droite.",
+     "opts": [
+      "គ្រាន់តែ",
+      "មិនដែល",
+      "ហួស"
+     ],
+     "a": "គ្រាន់តែ"
+    },
+    {
+     "t": "o",
+     "fr": "Descends du bus avant le pont.",
+     "words": [
+      "ចុះពីឡាន",
+      "មុន",
+      "ដល់",
+      "ស្ពាន"
+     ],
+     "km": {
+      "fr": "បន្ទាប់ពីស្ពាន គ្មានចំណតទេ។ កុំចាំយូរ!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On avance bien",
+      "On est coincé"
+     ],
+     "items": [
+      [
+       "ផ្លូវទំនេរ",
+       0
+      ],
+      [
+       "ជិតដល់ហើយ",
+       0
+      ],
+      [
+       "ទៅត្រង់",
+       0
+      ],
+      [
+       "មានផ្លូវកាត់",
+       0
+      ],
+      [
+       "ស្ទះផ្លូវ",
+       1
+      ],
+      [
+       "អស់សាំង",
+       1
+      ],
+      [
+       "ផ្លូវទាល់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ទៅបានស្រួល",
+       "ទៅមិនរួច"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le soleil se couche à l'ouest. »",
+     "toks": [
+      "ព្រះអាទិត្យ",
+      "លិច",
+      "នៅ",
+      "ខាងកើត"
+     ],
+     "bad": 3,
+     "fix": "ព្រះអាទិត្យលិចនៅខាងលិច",
+     "km": {
+      "ctx": "ពេលល្ងាច មេឃពណ៌ក្រហម។ ពេលព្រឹក វារះនៅម្ខាងទៀត។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « dépasser, trop loin » en khmer.",
+     "a": [
+      "ហួស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្នកគេងលក់ក្នុងឡាន… ភ្ញាក់ឡើង ចំណតរបស់អ្នកនៅខាងក្រោយ!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្លូវនេះស្ទះណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il suffit de traverser la rue. »",
+     "opts": [
+      "គ្រាន់តែឆ្លងកាត់ផ្លូវ",
+      "មិនបាច់ឆ្លងកាត់ផ្លូវទេ",
+      "ហាមឆ្លងកាត់ផ្លូវ"
+     ],
+     "a": "គ្រាន់តែឆ្លងកាត់ផ្លូវ",
+     "km": {
+      "q": "ផ្សារនៅទល់មុខនេះឯង! មួយនាទីប៉ុណ្ណោះ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំគេងលក់ ហើយឡានក្រុងដឹកខ្ញុំហួសបីចំណត",
+     "q": "Que lui est-il arrivé ?",
+     "opts": [
+      "il a raté son arrêt en dormant",
+      "il a pris le mauvais billet",
+      "il a perdu sa valise"
+     ],
+     "a": "il a raté son arrêt en dormant",
+     "km": {
+      "q": "មានរឿងអីជាមួយគាត់?",
+      "opts": [
+       "ភ្លេចចុះ ព្រោះគេងលក់",
+       "ទិញសំបុត្រខុស",
+       "បាត់វ៉ាលី"
+      ],
+      "a": "ភ្លេចចុះ ព្រោះគេងលក់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ភ្នំនៅ___ សមុទ្រនៅខាងត្បូង",
+     "fr": "Les montagnes sont au nord, la mer est au sud.",
+     "opts": [
+      "ខាងជើង",
+      "ពាក់កណ្ដាល",
+      "សរុប"
+     ],
+     "a": "ខាងជើង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Prince Anduin Wrynn",
+      "H": "Nazgrel"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកមកយឺត?",
+     "fr": "Pourquoi es-tu en retard ?",
+     "opts": [
+      "ផ្លូវស្ទះ ខ្ញុំត្រូវវាងតាមមាត់ទន្លេ",
+      "ផ្លូវឆ្ងាញ់ ខ្ញុំត្រូវហូបតាមមាត់ទន្លេ",
+      "ផ្លូវធុញ ខ្ញុំត្រូវគេងតាមមាត់ទន្លេ"
+     ],
+     "a": "ផ្លូវស្ទះ ខ្ញុំត្រូវវាងតាមមាត់ទន្លេ"
+    },
+    {
+     "t": "o",
+     "fr": "Quelle direction faut-il prendre ?",
+     "words": [
+      "ត្រូវ",
+      "ទៅ",
+      "ទិស",
+      "ណា"
+     ],
+     "km": {
+      "fr": "មានផ្លូវបួន៖ ជើង ត្បូង កើត លិច។ ខ្ញុំមិនដឹងទេ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « contourner » en khmer.",
+     "a": [
+      "វាង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ផ្លូវទៅមិនរួច។ កុំទៅត្រង់ យកផ្លូវផ្សេងដែលវែងជាង។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Montez vite, on part ! »",
+     "opts": [
+      "ឡើងជិះលឿនៗ យើងចេញដំណើរ",
+      "ចុះពីឡានលឿនៗ យើងដល់ហើយ",
+      "រង់ចាំសិន យើងមិនទាន់ទៅទេ"
+     ],
+     "a": "ឡើងជិះលឿនៗ យើងចេញដំណើរ",
+     "km": {
+      "q": "ម៉ោងប្រាំបីហើយ។ អ្នកបើកឡានមិនរង់ចាំទៀតទេ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំយកផ្លូវខាងលិច ស្ពាននៅទីនោះបាក់",
+     "q": "Quelle route éviter ?",
+     "opts": [
+      "celle de l'ouest",
+      "celle de l'est",
+      "celle du nord"
+     ],
+     "a": "celle de l'ouest",
+     "km": {
+      "q": "កុំយកផ្លូវណា?",
+      "opts": [
+       "ផ្លូវដែលថ្ងៃលិច",
+       "ផ្លូវដែលថ្ងៃរះ",
+       "ផ្លូវទៅភ្នំ"
+      ],
+      "a": "ផ្លូវដែលថ្ងៃលិច"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Va jusqu'au feu, sans le dépasser. »",
+     "toks": [
+      "ទៅ",
+      "ត្រឹមភ្លើងស្តុប",
+      "កុំឲ្យ",
+      "យឺត"
+     ],
+     "bad": 3,
+     "fix": "ទៅត្រឹមភ្លើងស្តុបកុំឲ្យហួស",
+     "km": {
+      "ctx": "ហាងនៅមុនភ្លើងបន្តិច។ បើទៅឆ្ងាយជាងនេះ អ្នកមិនឃើញវាទេ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ម៉ោងប្រាំល្ងាច ផ្លូវ___គ្រប់ទីកន្លែង",
+     "fr": "À cinq heures du soir, ça bouche partout.",
+     "opts": [
+      "ស្ទះ",
+      "វាង",
+      "ទំនេរ"
+     ],
+     "a": "ស្ទះ"
+    },
+    {
+     "t": "c",
+     "q": "« Le marché est à l'est de la ville. »",
+     "opts": [
+      "ផ្សារនៅខាងកើតទីក្រុង",
+      "ផ្សារនៅខាងលិចទីក្រុង",
+      "ផ្សារនៅខាងត្បូងទីក្រុង"
+     ],
+     "a": "ផ្សារនៅខាងកើតទីក្រុង",
+     "km": {
+      "q": "ពេលព្រឹក ព្រះអាទិត្យរះពីលើដំបូលផ្សារ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître des griffons Dungar",
+      "H": "Doras"
+     },
+     "v": "m",
+     "line": "ជិតដល់ឬនៅ?",
+     "fr": "On est bientôt arrivés ?",
+     "opts": [
+      "ជិតហើយ គ្រាន់តែឆ្លងស្ពានមួយទៀត",
+      "ជិតហើយ គ្រាន់តែមានឆ្មាមួយទៀត",
+      "ជិតហើយ គ្រាន់តែជាថ្ងៃច័ន្ទទៀត"
+     ],
+     "a": "ជិតហើយ គ្រាន់តែឆ្លងស្ពានមួយទៀត"
+    },
+    {
+     "t": "o",
+     "fr": "Il suffit de demander au garde.",
+     "words": [
+      "គ្រាន់តែ",
+      "សួរ",
+      "អ្នកយាម",
+      "ទៅ"
+     ],
+     "km": {
+      "fr": "កុំខ្លាច! គាត់ឈរនៅទីនោះ ដើម្បីប្រាប់ផ្លូវ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កុំទៅហួសស្ពាន"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Compter les vivants",
+   "giver": {
+    "A": "Banquière Olivia",
+    "H": "Banquier gobelin Mezlik"
+   },
+   "story": "La ville refait son recensement. Avant la guerre, on était plus de cent mille. Aujourd'hui, personne n'ose dire le chiffre. Apprends à manier les grands nombres, les moitiés, les totaux et les distances.",
+   "km": {
+    "title": "រាប់អ្នកនៅរស់",
+    "story": "ទីក្រុងរាប់ប្រជាជនឡើងវិញ។ មុនសង្គ្រាម មានលើសពីមួយសែននាក់។ សព្វថ្ងៃ គ្មានអ្នកណាហ៊ាននិយាយលេខទេ។ រៀនប្រើលេខធំៗ ពាក់កណ្ដាល ចំនួនសរុប និងចម្ងាយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Note du recensement",
+     "title": "កំណត់ហេតុរាប់ប្រជាជន",
+     "lines": [
+      "ផ្លូវស្ពានចាស់៖ ផ្ទះសែសិបខ្នង។ មុនសង្គ្រាម មានមនុស្សលើសពីពីររយនាក់។",
+      "សព្វថ្ងៃ មានមិនដល់ពាក់កណ្ដាលទេ។",
+      "ផ្ទះចុងក្រោយ គ្មានឈ្មោះលើទ្វារ។ មានមនុស្សម្នាក់ពាក់អាវដែកខ្មៅអង្គុយនៅមុខ។",
+      "ខ្ញុំសួរថា « ក្នុងផ្ទះនេះ មានមនុស្សប៉ុន្មាននាក់? » គាត់គិតយូរ។",
+      "គាត់ឆ្លើយថា « ពីរ »។ ប៉ុន្តែ ខ្ញុំឃើញតែម្នាក់។"
+     ],
+     "km": {
+      "label": "កំណត់ហេតុ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Combien d'habitants reste-t-il dans cette rue ?",
+      "opts": [
+       "moins de cent",
+       "environ deux cents",
+       "quarante exactement"
+      ],
+      "km": {
+       "q": "ផ្លូវនេះនៅសល់មនុស្សប៉ុន្មាន?",
+       "opts": [
+        "មិនដល់មួយរយ",
+        "ប្រហែលពីររយ",
+        "សែសិបគត់"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui manque à la dernière maison ?",
+      "opts": [
+       "un nom sur la porte",
+       "un toit",
+       "une fenêtre"
+      ],
+      "km": {
+       "q": "ផ្ទះចុងក្រោយខ្វះអ្វី?",
+       "opts": [
+        "ឈ្មោះលើទ្វារ",
+        "ដំបូល",
+        "បង្អួច"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui surprend l'agent ?",
+      "opts": [
+       "la réponse ne correspond pas à ce qu'il voit",
+       "personne ne lui ouvre",
+       "la maison est trop chère"
+      ],
+      "km": {
+       "q": "អ្វីធ្វើឲ្យអ្នករាប់ឆ្ងល់?",
+       "opts": [
+        "ចម្លើយមិនដូចអ្វីដែលគាត់ឃើញ",
+        "គ្មានអ្នកណាបើកទ្វារ",
+        "ផ្ទះថ្លៃពេក"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចម្ងាយ",
+       "la distance"
+      ],
+      [
+       "ចំនួន",
+       "le nombre, la quantité"
+      ],
+      [
+       "សរុប",
+       "au total"
+      ],
+      [
+       "ប្រជាជន",
+       "les habitants, la population"
+      ],
+      [
+       "ពាក់កណ្ដាល",
+       "la moitié"
+      ],
+      [
+       "លើស",
+       "dépasser, plus de"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Plus de cinq cents personnes sont venues. »",
+     "opts": [
+      "មានមនុស្សមកលើសពីប្រាំរយនាក់",
+      "មានមនុស្សមកពាក់កណ្ដាលប្រាំរយនាក់",
+      "មានមនុស្សមកមិនដល់ប្រាំរយនាក់"
+     ],
+     "a": "មានមនុស្សមកលើសពីប្រាំរយនាក់",
+     "km": {
+      "q": "ខ្ញុំរាប់៖ ប្រាំរយ… ប្រាំរយដប់… ប្រាំរយម្ភៃ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពីទីនេះទៅព្រំដែន ចម្ងាយពីររយគីឡូម៉ែត្រ",
+     "q": "À quelle distance est la frontière ?",
+     "opts": [
+      "à deux cents kilomètres",
+      "à deux cents mètres",
+      "à vingt kilomètres"
+     ],
+     "a": "à deux cents kilomètres",
+     "km": {
+      "q": "ព្រំដែននៅឆ្ងាយប៉ុន្មាន?",
+      "opts": [
+       "២០០ គីឡូម៉ែត្រ",
+       "២០០ ម.",
+       "២០ គីឡូម៉ែត្រ"
+      ],
+      "a": "២០០ គីឡូម៉ែត្រ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Banquière Olivia",
+      "H": "Banquier gobelin Mezlik"
+     },
+     "v": "f",
+     "line": "សរុបប៉ុន្មាន?",
+     "fr": "Ça fait combien au total ?",
+     "opts": [
+      "សរុបបីម៉ឺនប្រាំពាន់រៀល",
+      "សរុបនៅខាងកើតស្ពាន",
+      "សរុបអាយុសែសិបឆ្នាំ"
+     ],
+     "a": "សរុបបីម៉ឺនប្រាំពាន់រៀល"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំអានសៀវភៅបាន___ហើយ នៅសល់ហាសិបទំព័រ",
+     "fr": "J'ai lu la moitié du livre, il reste cinquante pages.",
+     "opts": [
+      "ពាក់កណ្ដាល",
+      "ចម្ងាយ",
+      "ប្រជាជន"
+     ],
+     "a": "ពាក់កណ្ដាល"
+    },
+    {
+     "t": "o",
+     "fr": "La ville compte deux millions d'habitants.",
+     "words": [
+      "ទីក្រុង",
+      "មាន",
+      "ប្រជាជន",
+      "ពីរលាននាក់"
+     ],
+     "km": {
+      "fr": "លេខមានសូន្យប្រាំមួយ! មនុស្សច្រើនណាស់។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un nombre exact",
+      "À peu près"
+     ],
+     "items": [
+      [
+       "គត់",
+       0
+      ],
+      [
+       "សរុប",
+       0
+      ],
+      [
+       "មួយរយម្ភៃបី",
+       0
+      ],
+      [
+       "ម៉ោងប្រាំគត់",
+       0
+      ],
+      [
+       "ប្រហែល",
+       1
+      ],
+      [
+       "ជិតមួយពាន់",
+       1
+      ],
+      [
+       "លើសពីរយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ត្រឹមត្រូវ",
+       "មិនច្បាស់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le nombre de clients a doublé. »",
+     "toks": [
+      "ចម្ងាយ",
+      "អតិថិជន",
+      "កើនឡើង",
+      "ពីរដង"
+     ],
+     "bad": 0,
+     "fix": "ចំនួនអតិថិជនកើនឡើងពីរដង",
+     "km": {
+      "ctx": "ខែមុន ដប់នាក់។ ខែនេះ ម្ភៃនាក់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « au total » en khmer.",
+     "a": [
+      "សរុប"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ១០ + ២០ + ៣០ = ៦០។ លេខចុងក្រោយនេះហៅថា… (សរ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ប្រជាជនលើសពីមួយលាននាក់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il ne reste que la moitié de l'argent. »",
+     "opts": [
+      "នៅសល់តែលុយពាក់កណ្ដាល",
+      "នៅសល់លុយទាំងអស់",
+      "អស់លុយហើយ"
+     ],
+     "a": "នៅសល់តែលុយពាក់កណ្ដាល",
+     "km": {
+      "q": "មុននេះ ខ្ញុំមានមួយម៉ឺន។ ឥឡូវ មានប្រាំពាន់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មុនសង្គ្រាម ភូមិនេះមានបីរយគ្រួសារ ឥឡូវ មិនដល់ហាសិបទេ",
+     "q": "Combien de familles restent au village ?",
+     "opts": [
+      "moins de cinquante",
+      "exactement cinquante",
+      "trois cents"
+     ],
+     "a": "moins de cinquante",
+     "km": {
+      "q": "ឥឡូវមានប៉ុន្មានគ្រួសារ?",
+      "opts": [
+       "តិចជាង ៥០",
+       "៥០ គត់",
+       "៣០០"
+      ],
+      "a": "តិចជាង ៥០"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ហាមជិះ___ពីសាមសិបគីឡូម៉ែត្រក្នុងមួយម៉ោង",
+     "fr": "Interdit de rouler à plus de trente à l'heure.",
+     "opts": [
+      "លើស",
+      "ជិត",
+      "ហួស"
+     ],
+     "a": "លើស"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Banquière Olivia",
+      "H": "Banquier gobelin Mezlik"
+     },
+     "v": "f",
+     "line": "អ្នកចង់ដកលុយប៉ុន្មាន?",
+     "fr": "Combien voulez-vous retirer ?",
+     "opts": [
+      "មួយលានរៀល ហើយខ្ញុំសុំលុយតូចៗខ្លះ",
+      "មួយគីឡូម៉ែត្រ ហើយខ្ញុំសុំផ្លូវខ្លីៗខ្លះ",
+      "មួយឆ្នាំ ហើយខ្ញុំសុំខែតូចៗខ្លះ"
+     ],
+     "a": "មួយលានរៀល ហើយខ្ញុំសុំលុយតូចៗខ្លះ"
+    },
+    {
+     "t": "o",
+     "fr": "La distance entre les deux villes est de dix kilomètres.",
+     "words": [
+      "ចម្ងាយ",
+      "រវាង",
+      "ទីក្រុងទាំងពីរ",
+      "ដប់គីឡូម៉ែត្រ"
+     ],
+     "km": {
+      "fr": "ដើរពីរម៉ោង ឬជិះសេះកន្លះម៉ោង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la population » en khmer.",
+     "a": [
+      "ប្រជាជន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សទាំងអស់ដែលរស់នៅក្នុងប្រទេស ឬទីក្រុង។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le total est de vingt mille riels. »",
+     "opts": [
+      "សរុបពីរម៉ឺនរៀល",
+      "សរុបពីរពាន់រៀល",
+      "សរុបពីរសែនរៀល"
+     ],
+     "a": "សរុបពីរម៉ឺនរៀល",
+     "km": {
+      "q": "កាហ្វេប្រាំពាន់ បាយមួយម៉ឺនប្រាំពាន់។ បូកចូលគ្នា!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដើរបានពាក់កណ្ដាលផ្លូវ ហើយខ្ញុំអស់កម្លាំង",
+     "q": "Où en est-il ?",
+     "opts": [
+      "à mi-chemin",
+      "au départ",
+      "tout près de l'arrivée"
+     ],
+     "a": "à mi-chemin",
+     "km": {
+      "q": "គាត់នៅត្រង់ណា?",
+      "opts": [
+       "កណ្ដាលផ្លូវ",
+       "ទើបតែចេញ",
+       "ជិតដល់"
+      ],
+      "a": "កណ្ដាលផ្លូវ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est à moins d'un kilomètre d'ici. »",
+     "toks": [
+      "ពីទីនេះ",
+      "លើស",
+      "មួយគីឡូម៉ែត្រ",
+      "ទេ"
+     ],
+     "bad": 1,
+     "fix": "ពីទីនេះមិនដល់មួយគីឡូម៉ែត្រទេ",
+     "km": {
+      "ctx": "ដើរដប់នាទី ដល់ហើយ។ វាជិតណាស់!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___សិស្សក្នុងថ្នាក់នេះគឺសាមសិបនាក់",
+     "fr": "Le nombre d'élèves dans cette classe est de trente.",
+     "opts": [
+      "ចំនួន",
+      "ចម្ងាយ",
+      "ពាក់កណ្ដាល"
+     ],
+     "a": "ចំនួន"
+    },
+    {
+     "t": "c",
+     "q": "« La moitié des habitants sont partis. »",
+     "opts": [
+      "ប្រជាជនពាក់កណ្ដាលចាកចេញហើយ",
+      "ប្រជាជនទាំងអស់ចាកចេញហើយ",
+      "គ្មានប្រជាជនចាកចេញទេ"
+     ],
+     "a": "ប្រជាជនពាក់កណ្ដាលចាកចេញហើយ",
+     "km": {
+      "q": "ពីមុន មួយម៉ឺននាក់។ ឥឡូវ ប្រាំពាន់នាក់។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Prince Anduin Wrynn",
+      "H": "Nazgrel"
+     },
+     "v": "m",
+     "line": "ហេតុអីលេខនេះខុស?",
+     "fr": "Pourquoi ce total est-il faux ?",
+     "opts": [
+      "ព្រោះមានម្នាក់មិនព្រមប្រាប់ឈ្មោះ",
+      "ព្រោះមានម្នាក់មិនព្រមឆ្លងអាហារ",
+      "ព្រោះមានម្នាក់មិនព្រមធ្វើពណ៌"
+     ],
+     "a": "ព្រោះមានម្នាក់មិនព្រមប្រាប់ឈ្មោះ"
+    },
+    {
+     "t": "o",
+     "fr": "Il a vécu ici plus de la moitié de sa vie.",
+     "words": [
+      "គាត់រស់នៅទីនេះ",
+      "លើសពី",
+      "ពាក់កណ្ដាល",
+      "ជីវិត"
+     ],
+     "km": {
+      "fr": "គាត់អាយុហុកសិប។ គាត់មកដល់ពេលអាយុម្ភៃ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ចម្ងាយប្រហែលដប់គីឡូម៉ែត្រ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Agent défias des canaux",
+   "H": "Cultiste de la Lame ardente"
+  },
+  "story": {
+   "A": "Il connait tous les raccourcis des canaux, et il fait payer le passage. Ne te laisse pas perdre : à chaque carrefour, tiens ta direction.",
+   "H": "Il connait tous les raccourcis de la Faille, et il fait payer le passage. Ne te laisse pas perdre : à chaque carrefour, tiens ta direction."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "blind",
+    "name": "Poudre aveuglante",
+    "win": "tu lui renvoies sa poudre : riposte double",
+    "lose": "tu n'y vois plus, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles",
+    "km": {
+     "name": "ម្សៅបាំងភ្នែក",
+     "win": "អ្នកបោះម្សៅទៅវាវិញ៖ វាយតបពីរដង",
+     "lose": "អ្នកមើលមិនឃើញ ហើយនៅសំណួរបន្ទាប់ ចម្លើយបាត់ក្រោយ ៣ វិនាទី៖ ចាំវាឲ្យបាន"
+    }
+   },
+   "H": {
+    "id": "curse",
+    "name": "Marque ardente",
+    "win": "tu effaces la marque : riposte double, et ta capacité de classe se recharge un peu",
+    "lose": "ta capacité de classe est maudite pendant 2 questions",
+    "km": {
+     "name": "សញ្ញាភ្លើង",
+     "win": "អ្នកលុបសញ្ញា៖ វាយតបពីរដង ហើយអំណាចរបស់អ្នកត្រឡប់មកវិញបន្តិច",
+     "lose": "អំណាចរបស់អ្នកជាប់បណ្ដាសា ២ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "វាស្គាល់ផ្លូវកាត់ទាំងអស់តាមប្រឡាយ ហើយវាយកលុយពីអ្នកឆ្លងកាត់។ កុំវង្វេង៖ នៅផ្លូវបំបែកនីមួយៗ រក្សាទិសរបស់អ្នក។",
+    "H": "វាស្គាល់ផ្លូវកាត់ទាំងអស់ក្នុងជ្រោះ ហើយវាយកលុយពីអ្នកឆ្លងកាត់។ កុំវង្វេង៖ នៅផ្លូវបំបែកនីមួយៗ រក្សាទិសរបស់អ្នក។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  11,
+  14
+ ],
+ "dungeon": "smgy"
+}

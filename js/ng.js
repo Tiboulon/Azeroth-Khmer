@@ -4,28 +4,29 @@
 // c.ng = { from, mode, trial, rival: { name, race, sex, cls, faction, level }, known, titles, mounts, craft, story, seal, tr }
 import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal } from './game.js';
 
-export const NG_IDS = ['a1-01', 'a1-02', 'a1-03'];
+export const NG_IDS = Array.from({ length: 10 }, (_, i) => `a1-${String(i + 1).padStart(2, '0')}`);
 let RAW = null; const COPY = {};
 export function ngInit(d, story, units) {
-  RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], story: story?.scenes || [] };
+  RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, story: story?.scenes || [] };
   D.ng = { units, plan: RAW.plan };
   if (d?.grammar && D.grammar) D.grammar.points.push(...d.grammar);
 }
 export const isNg = c => !!c?.ng;
 // Accords : {r:il¦elle} suit la voix du Rival, {h:seul¦seule} celle du nouveau héros
-export const agree = (s, r, h) => s.replace(/\{([rh]):([^{}¦]*)¦([^{}]*)\}/g, (_, k, m, f) => ((k === 'r' ? r : h) === 'f' ? f : m));
-function campaign(sex) {
-  if (COPY[sex]) return COPY[sex];
-  const o = JSON.parse(agree(JSON.stringify({ u: RAW.units, d: RAW.dungeons }), sex, 'm'));
+// (l'un peut contenir l'autre : {r:{h:frères¦frère et sœur}¦…}, on remplace donc de l'intérieur vers l'extérieur)
+export const agree = (s, r, h) => { for (let p; p !== s;) { p = s; s = s.replace(/\{([rh]):([^{}¦]*)¦([^{}¦]*)\}/g, (_, k, m, f) => ((k === 'r' ? r : h) === 'f' ? f : m)); } return s; };
+function campaign(sex, hs) {
+  const id = sex + hs; if (COPY[id]) return COPY[id];
+  const o = JSON.parse(agree(JSON.stringify({ u: RAW.units, d: RAW.dungeons }), sex, hs));
   o.u.forEach(u => {
     u.quests.forEach(q => q.co?.lines.forEach(l => { if (l.v === 'R') { l.v = sex; if (sex === 'f') l.km = l.km.replace(/បាទ/g, 'ចាស'); } }));
     addDocs(u, {});
   });
-  return COPY[sex] = { units: o.u, byId: Object.fromEntries(o.u.map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
+  return COPY[id] = { units: o.u, byId: Object.fromEntries(o.u.map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
 }
 export function useCampaign(c) {
   if (!D.base) return;
-  const n = c?.ng && RAW?.units.length ? campaign(c.ng.rival.sex) : D.base; if (D.units === n.units) return;
+  const n = c?.ng && RAW?.units.length ? campaign(c.ng.rival.sex, c.sex === 'f' ? 'f' : 'm') : D.base; if (D.units === n.units) return;
   D.units = n.units; D.unitById = n.byId; D.dungeons = n.dungeons;
 }
 // Unités dont le héros connait les mots (jeux des métiers, bibliothèque, auberge) ; en NG+, celles de la première partie comptent aussi
@@ -39,7 +40,13 @@ export const ngReady = c => !!RAW?.units.length && !c.ng && !!c.exam?.a2?.passed
 export const ngChild = c => S.chars.find(x => x.ng?.from === c.id && !x.ng.trial);
 export const scenes = (c, id) => { const s = RAW.story.find(x => x.id === id); return s && JSON.parse(agree(JSON.stringify(s), c.ng.rival.sex, c.sex)); };
 export const sceneAfter = u => RAW.story.find(s => s.after === u)?.id;
-export const sceneList = () => RAW.story;
+export const sceneList = () => RAW.story.filter(s => !s.hidden);
+// Le duel : le combat (la première phase suit la classe de l'ancien héros) et les répliques du Rival
+export function duelMech(c) {
+  const d = RAW.duel, p1 = { ...(d.cls[c.ng.rival.cls] || d.cls.warrior) }; delete p1.from;
+  return { n: d.n, tier: d.tier, mem: d.mem, mechanic: JSON.parse(agree(JSON.stringify({ id: 'phases', name: p1.name, desc: p1.desc, km: p1.km, list: [p1, d.p2, d.p3] }), c.ng.rival.sex, c.sex)) };
+}
+export const duelLines = c => Object.fromEntries((scenes(c, 'duel')?.beats || []).map(b => [b.k, b]));
 
 /* ---------- L'Héritage : ce que le nouveau héros reçoit, calculé une seule fois ---------- */
 export function heritage(o) {

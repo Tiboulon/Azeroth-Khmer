@@ -1,0 +1,1551 @@
+{
+ "id": "a1-07",
+ "code": "NG-07",
+ "title": "Rebâtir",
+ "zone": {
+  "A": "Bois de la Pénombre (Sombre-Comté)",
+  "H": "Forêt des Pins-Argentés (Le Sépulcre)"
+ },
+ "intro": {
+  "A": "À Sombre-Comté, on t'a offert un terrain à l'abandon. C'est la première fois depuis l'incendie que quelque chose t'appartient. Le jour, tu bâtis. La nuit, quelqu'un continue à ta place.",
+  "H": "Au Sépulcre, on t'a offert un terrain à l'abandon. C'est la première fois depuis l'incendie que quelque chose t'appartient. Le jour, tu bâtis. La nuit, quelqu'un continue à ta place."
+ },
+ "km": {
+  "title": "សាងសង់ឡើងវិញ",
+  "intro": {
+   "A": "នៅ Sombre-Comté គេឲ្យដីទំនេរមួយដុំមកអ្នក។ តាំងពីភ្លើងឆេះមក នេះជាលើកទីមួយដែលអ្វីមួយជារបស់អ្នក។ ពេលថ្ងៃ អ្នកសាងសង់។ ពេលយប់ មាននរណាម្នាក់ធ្វើបន្តជំនួសអ្នក។",
+   "H": "នៅ Le Sépulcre គេឲ្យដីទំនេរមួយដុំមកអ្នក។ តាំងពីភ្លើងឆេះមក នេះជាលើកទីមួយដែលអ្វីមួយជារបស់អ្នក។ ពេលថ្ងៃ អ្នកសាងសង់។ ពេលយប់ មាននរណាម្នាក់ធ្វើបន្តជំនួសអ្នក។"
+  }
+ },
+ "lexicon": [
+  [
+   "គ្រឹះ",
+   "les fondations"
+  ],
+  [
+   "សសរ",
+   "le pilier"
+  ],
+  [
+   "ក្ដារ",
+   "la planche"
+  ],
+  [
+   "ដែកគោល",
+   "le clou"
+  ],
+  [
+   "ញញួរ",
+   "le marteau"
+  ],
+  [
+   "រណារ",
+   "la scie"
+  ],
+  [
+   "ឥដ្ឋ",
+   "la brique"
+  ],
+  [
+   "ក្បឿង",
+   "la tuile"
+  ],
+  [
+   "ពិដាន",
+   "le plafond"
+  ],
+  [
+   "លាបពណ៌",
+   "peindre"
+  ],
+  [
+   "មាំ",
+   "solide"
+  ],
+  [
+   "រលំ",
+   "s'écrouler"
+  ],
+  [
+   "វាស់",
+   "mesurer"
+  ],
+  [
+   "បណ្ដោយ",
+   "la longueur"
+  ],
+  [
+   "ទទឹង",
+   "la largeur"
+  ],
+  [
+   "កម្ពស់",
+   "la hauteur"
+  ],
+  [
+   "ស្រាល",
+   "léger"
+  ],
+  [
+   "រួចរាល់",
+   "prêt, terminé"
+  ],
+  [
+   "គូរប្លង់",
+   "dessiner un plan"
+  ],
+  [
+   "ពង្រីក",
+   "agrandir"
+  ],
+  [
+   "ជំនួស",
+   "remplacer"
+  ],
+  [
+   "សោ",
+   "le cadenas, la serrure"
+  ],
+  [
+   "ចាក់សោ",
+   "fermer à clé"
+  ],
+  [
+   "ខ្សែភ្លើង",
+   "le fil électrique"
+  ],
+  [
+   "ទុយោ",
+   "le tuyau"
+  ],
+  [
+   "ទៀន",
+   "la bougie"
+  ],
+  [
+   "ព្យួរ",
+   "accrocher, suspendre"
+  ],
+  [
+   "រញ្ជួយ",
+   "trembler, vibrer"
+  ],
+  [
+   "គោះទ្វារ",
+   "frapper à la porte"
+  ],
+  [
+   "ទុកឲ្យ",
+   "laisser (à quelqu'un)"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Des planches et des clous",
+   "giver": {
+    "A": "Sven Yorgen",
+    "H": "Prêtre des ombres Allister"
+   },
+   "story": "On t'a donné un bout de terrain, quarante planches et un marteau sans manche. À toi de rebâtir. Apprends à nommer les outils et les matériaux, et à dire en quoi une chose est faite, et avec quoi on la fait.",
+   "km": {
+    "title": "ក្ដារ និងដែកគោល",
+    "story": "គេឲ្យដីមួយដុំ ក្ដារសែសិប និងញញួរគ្មានដងមកអ្នក។ អ្នកត្រូវសាងសង់ឡើងវិញ។ រៀនហៅឈ្មោះឧបករណ៍ និងគ្រឿងសំណង់ ហើយនិយាយថា របស់មួយធ្វើពីអ្វី និងធ្វើនឹងអ្វី។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Liste du chantier",
+     "title": "បញ្ជីការងារសំណង់",
+     "lines": [
+      "ផ្ទះលេខប្រាំពីរ។",
+      "រួចរាល់ហើយ៖ គ្រឹះ សសរប្រាំមួយ ជញ្ជាំងខាងជើង។",
+      "មិនទាន់រួច៖ ដំបូល (ខ្វះក្បឿងពីររយ) ទ្វារ បង្អួច។",
+      "ត្រូវទិញ៖ ដែកគោលពីរគីឡូ រណារថ្មីមួយ ពណ៌ខៀវ។",
+      "ចម្លែក៖ ម្សិលមិញ ជញ្ជាំងខាងត្បូងមិនទាន់មានទេ។ ព្រឹកនេះ វារួចរាល់។ នរណាធ្វើ?"
+     ],
+     "km": {
+      "label": "បញ្ជី"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que manque-t-il pour le toit ?",
+      "opts": [
+       "deux cents tuiles",
+       "six piliers",
+       "deux kilos de clous"
+      ],
+      "km": {
+       "q": "ដំបូលខ្វះអ្វី?",
+       "opts": [
+        "ក្បឿង ២០០",
+        "សសរ ៦",
+        "ដែកគោល ២ គីឡូ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui est déjà terminé ?",
+      "opts": [
+       "les fondations",
+       "la porte",
+       "la peinture"
+      ],
+      "km": {
+       "q": "អ្វីរួចរាល់ហើយ?",
+       "opts": [
+        "គ្រឹះ",
+        "ទ្វារ",
+        "ការលាបពណ៌"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le mystère du matin ?",
+      "opts": [
+       "un mur a été bâti pendant la nuit",
+       "on a volé les outils",
+       "la maison a changé de place"
+      ],
+      "km": {
+       "q": "ព្រឹកនេះ មានអ្វីចម្លែក?",
+       "opts": [
+        "ជញ្ជាំងថ្មីមួយ",
+        "បាត់ឧបករណ៍",
+        "ផ្ទះប្ដូរកន្លែង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ក្ដារ",
+       "la planche"
+      ],
+      [
+       "ដែកគោល",
+       "le clou"
+      ],
+      [
+       "ញញួរ",
+       "le marteau"
+      ],
+      [
+       "រណារ",
+       "la scie"
+      ],
+      [
+       "ឥដ្ឋ",
+       "la brique"
+      ],
+      [
+       "ក្បឿង",
+       "la tuile"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« La maison est faite en bois. »",
+     "opts": [
+      "ផ្ទះនេះធ្វើពីឈើ",
+      "ផ្ទះនេះធ្វើពីឥដ្ឋ",
+      "ផ្ទះនេះនៅក្រោមឈើ"
+     ],
+     "a": "ផ្ទះនេះធ្វើពីឈើ",
+     "km": {
+      "q": "ក្ដារ សសរ ជណ្ដើរ… អ្វីៗសុទ្ធតែមកពីព្រៃ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំឈរក្រោមពិដាន វាមិនទាន់មាំទេ",
+     "q": "Pourquoi faut-il s'écarter ?",
+     "opts": [
+      "le plafond peut tomber",
+      "la peinture n'est pas sèche",
+      "il y a des clous par terre"
+     ],
+     "a": "le plafond peut tomber",
+     "km": {
+      "q": "ហេតុអីត្រូវចេញពីទីនោះ?",
+      "opts": [
+       "ពិដានអាចធ្លាក់",
+       "ពណ៌មិនទាន់ស្ងួត",
+       "មានដែកគោលលើដី"
+      ],
+      "a": "ពិដានអាចធ្លាក់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sven Yorgen",
+      "H": "Prêtre des ombres Allister"
+     },
+     "v": "m",
+     "line": "ខ្ញុំត្រូវយកអ្វីមក?",
+     "fr": "Qu'est-ce que j'apporte ?",
+     "opts": [
+      "យករណារមក ក្ដារនេះវែងពេក",
+      "យកទៀនមក ក្ដារនេះឆ្ងាញ់ពេក",
+      "យកក្បឿងមក ក្ដារនេះយឺតពេក"
+     ],
+     "a": "យករណារមក ក្ដារនេះវែងពេក"
+    },
+    {
+     "t": "g",
+     "q": "គាត់កាត់ក្ដារ___រណារ",
+     "fr": "Il coupe la planche avec une scie.",
+     "opts": [
+      "នឹង",
+      "ពី",
+      "ដល់"
+     ],
+     "a": "នឹង"
+    },
+    {
+     "t": "o",
+     "fr": "Plante le clou avec le marteau.",
+     "words": [
+      "បោះ",
+      "ដែកគោល",
+      "នឹង",
+      "ញញួរ"
+     ],
+     "km": {
+      "fr": "ដែកគោលតូច ញញួរធំ។ ប្រយ័ត្នម្រាមដៃ!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Un outil",
+      "Un matériau"
+     ],
+     "items": [
+      [
+       "ញញួរ",
+       0
+      ],
+      [
+       "រណារ",
+       0
+      ],
+      [
+       "កាំបិត",
+       0
+      ],
+      [
+       "អំបោស",
+       0
+      ],
+      [
+       "ឥដ្ឋ",
+       1
+      ],
+      [
+       "ក្ដារ",
+       1
+      ],
+      [
+       "ក្បឿង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ឧបករណ៍",
+       "គ្រឿងសំណង់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le toit est couvert de tuiles. »",
+     "toks": [
+      "ដំបូល",
+      "ធ្វើពី",
+      "ទៀន"
+     ],
+     "bad": 2,
+     "fix": "ដំបូលធ្វើពីក្បឿង",
+     "km": {
+      "ctx": "វាពណ៌ក្រហម ហើយការពារពីភ្លៀង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le marteau » en khmer.",
+     "a": [
+      "ញញួរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេប្រើវាដើម្បីបោះដែកគោល។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះនេះមាំណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Les fondations sont solides. »",
+     "opts": [
+      "គ្រឹះមាំណាស់",
+      "គ្រឹះស្រាលណាស់",
+      "គ្រឹះរលំហើយ"
+     ],
+     "a": "គ្រឹះមាំណាស់",
+     "km": {
+      "q": "ខ្យល់ខ្លាំង ដីញ័រ… ផ្ទះនៅតែឈរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សសរមួយបាក់ ផ្ទះទាំងមូលជិតរលំហើយ",
+     "q": "Pourquoi la maison est-elle en danger ?",
+     "opts": [
+      "un pilier est cassé",
+      "le toit a brulé",
+      "le sol est trop mou"
+     ],
+     "a": "un pilier est cassé",
+     "km": {
+      "q": "ហេតុអីផ្ទះមានគ្រោះថ្នាក់?",
+      "opts": [
+       "សសរមិនល្អ",
+       "ដំបូលឆេះ",
+       "ដីទន់ពេក"
+      ],
+      "a": "សសរមិនល្អ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "តុនេះធ្វើ___ឈើចាស់ពីផ្ទះដែលឆេះ",
+     "fr": "Cette table est faite avec le vieux bois de la maison brulée.",
+     "opts": [
+      "ពី",
+      "នឹង",
+      "ដល់"
+     ],
+     "a": "ពី"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Abercrombie",
+      "H": "Apothicaire Renferrel"
+     },
+     "v": "m",
+     "line": "អ្នកលាបពណ៌អ្វី?",
+     "fr": "Tu peins de quelle couleur ?",
+     "opts": [
+      "ពណ៌ខៀវ ដូចផ្ទះពីមុន",
+      "ពណ៌ក្ដៅ ដូចផ្ទះពីមុន",
+      "ពណ៌ឆៅ ដូចផ្ទះពីមុន"
+     ],
+     "a": "ពណ៌ខៀវ ដូចផ្ទះពីមុន"
+    },
+    {
+     "t": "o",
+     "fr": "Il manque dix briques pour finir le mur.",
+     "words": [
+      "ខ្វះ",
+      "ឥដ្ឋដប់ដុំ",
+      "ដើម្បីបញ្ចប់",
+      "ជញ្ជាំង"
+     ],
+     "km": {
+      "fr": "នៅសល់រន្ធមួយនៅកណ្ដាល។ ជិតរួចហើយ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la planche » en khmer.",
+     "a": [
+      "ក្ដារ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ឈើកាត់ឲ្យស្ដើង និងវែង។ គេប្រើធ្វើជញ្ជាំង។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« On repeint les murs demain. »",
+     "opts": [
+      "ស្អែក យើងលាបពណ៌ជញ្ជាំង",
+      "ស្អែក យើងរុះរើជញ្ជាំង",
+      "ស្អែក យើងវាស់ជញ្ជាំង"
+     ],
+     "a": "ស្អែក យើងលាបពណ៌ជញ្ជាំង",
+     "km": {
+      "q": "ពណ៌ចាស់អាក្រក់ហើយ។ យើងទិញពណ៌សថ្មី។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្ដារនេះស្រាល តែមាំជាងឥដ្ឋ",
+     "q": "Que dit-on de cette planche ?",
+     "opts": [
+      "légère, mais plus solide que la brique",
+      "lourde et fragile",
+      "belle, mais trop chère"
+     ],
+     "a": "légère, mais plus solide que la brique",
+     "km": {
+      "q": "ក្ដារនេះយ៉ាងម៉េច?",
+      "opts": [
+       "មិនធ្ងន់ ហើយមាំ",
+       "ធ្ងន់ ហើយខ្សោយ",
+       "ស្អាត តែថ្លៃ"
+      ],
+      "a": "មិនធ្ងន់ ហើយមាំ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« On coupe le bois avec une scie. »",
+     "toks": [
+      "គេកាត់ឈើ",
+      "ពី",
+      "រណារ"
+     ],
+     "bad": 1,
+     "fix": "គេកាត់ឈើនឹងរណារ",
+     "km": {
+      "ctx": "រណារជាឧបករណ៍ មិនមែនជាគ្រឿងសំណង់ទេ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ញញួរនៅឯណា? ខ្ញុំត្រូវបោះ___",
+     "fr": "Où est le marteau ? Je dois planter un clou.",
+     "opts": [
+      "ដែកគោល",
+      "ពិដាន",
+      "ទទឹង"
+     ],
+     "a": "ដែកគោល"
+    },
+    {
+     "t": "c",
+     "q": "« Le mur s'est écroulé pendant l'orage. »",
+     "opts": [
+      "ជញ្ជាំងរលំពេលមានព្យុះ",
+      "ជញ្ជាំងមាំពេលមានព្យុះ",
+      "ជញ្ជាំងស្ងួតពេលមានព្យុះ"
+     ],
+     "a": "ជញ្ជាំងរលំពេលមានព្យុះ",
+     "km": {
+      "q": "យប់មិញ ខ្យល់ខ្លាំងណាស់។ ព្រឹកនេះ ឥដ្ឋនៅពេញដី។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sven Yorgen",
+      "H": "Prêtre des ombres Allister"
+     },
+     "v": "m",
+     "line": "នរណាជួយអ្នកសាងសង់?",
+     "fr": "Qui t'aide à construire ?",
+     "opts": [
+      "ពេលថ្ងៃ មិត្តខ្ញុំ។ ពេលយប់ ខ្ញុំមិនដឹងទេ",
+      "ពេលថ្ងៃ កាហ្វេខ្ញុំ។ ពេលយប់ ខ្ញុំមិនឃ្លានទេ",
+      "ពេលថ្ងៃ អាយុខ្ញុំ។ ពេលយប់ ខ្ញុំមិនចាស់ទេ"
+     ],
+     "a": "ពេលថ្ងៃ មិត្តខ្ញុំ។ ពេលយប់ ខ្ញុំមិនដឹងទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Ces murs sont en brique, pas en bois.",
+     "words": [
+      "ជញ្ជាំងនេះ",
+      "ធ្វើពីឥដ្ឋ",
+      "មិនមែន",
+      "ធ្វើពីឈើទេ"
+     ],
+     "km": {
+      "fr": "វាពណ៌ក្រហម ហើយរឹង។ ភ្លើងឆេះវាមិនបាន។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កាត់ក្ដារនឹងរណារ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Mesurer deux fois",
+   "giver": {
+    "A": "Madame Eva",
+    "H": "Dalar Tissaube"
+   },
+   "story": "Une porte de deux mètres dans un mur d'un mètre quatre-vingts, ça ne rentre pas. Apprends à donner des dimensions, à lire un plan, et à dire où en est le travail : à peine commencé, presque fini, prêt.",
+   "km": {
+    "title": "វាស់ពីរដង",
+    "story": "ទ្វារកម្ពស់ពីរម៉ែត្រ ក្នុងជញ្ជាំងកម្ពស់មួយម៉ែត្រប៉ែតសិប… ដាក់មិនចូលទេ។ រៀនប្រាប់ទំហំ អានប្លង់ និងនិយាយថា ការងារដល់ណាហើយ៖ ទើបចាប់ផ្ដើម ជិតរួច ឬរួចរាល់។"
+   },
+   "co": {
+    "title": "Le bruit du marteau",
+    "km": {
+     "title": "សំឡេងញញួរ"
+    },
+    "lines": [
+     {
+      "who": "Voisine",
+      "v": "f",
+      "km": "នរណានៅទីនោះ? ម៉ោងពីរយប់ហើយ!"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "សុំទោស។ ខ្ញុំមិនចង់ដាស់អ្នកទេ។"
+     },
+     {
+      "who": "Voisine",
+      "v": "f",
+      "km": "អ្នកកំពុងធ្វើអ្វី ជាមួយផ្ទះអ្នកដទៃ?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ជញ្ជាំងនេះមិនត្រង់។ បើព្យុះមក វានឹងរលំលើគាត់។"
+     },
+     {
+      "who": "Voisine",
+      "v": "f",
+      "km": "អ្នកស្គាល់ម្ចាស់ផ្ទះឬ?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ខ្ញុំមិនដឹងទេ។ ប៉ុន្តែ ដៃខ្ញុំចាំ។ ដៃខ្ញុំធ្លាប់សាងសង់ផ្ទះដូចនេះ។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quand se passe la scène ?",
+      "opts": [
+       "en pleine nuit",
+       "au lever du soleil",
+       "à midi"
+      ],
+      "km": {
+       "q": "រឿងនេះកើតឡើងពេលណា?",
+       "opts": [
+        "យប់ជ្រៅ",
+        "ថ្ងៃរះ",
+        "ថ្ងៃត្រង់"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi {r:l'inconnu¦l'inconnue} répare-t-{r:il¦elle} le mur ?",
+      "opts": [
+       "il risque de tomber sur quelqu'un",
+       "on l'a {r:payé¦payée}",
+       "{r:il¦elle} veut y habiter"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់ជួសជុលជញ្ជាំង?",
+       "opts": [
+        "ខ្លាចវារលំលើគេ",
+        "មានគេឲ្យលុយ",
+        "ចង់រស់នៅទីនោះ"
+       ]
+      }
+     },
+     {
+      "q": "Que dit-{r:il¦elle} de ses mains ?",
+      "opts": [
+       "elles se souviennent à sa place",
+       "elles sont blessées",
+       "elles ont froid"
+      ],
+      "km": {
+       "q": "គាត់និយាយអ្វីពីដៃគាត់?",
+       "opts": [
+        "ដៃចាំជំនួសគាត់",
+        "ដៃរបួស",
+        "ដៃរងា"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "វាស់",
+       "mesurer"
+      ],
+      [
+       "បណ្ដោយ",
+       "la longueur"
+      ],
+      [
+       "ទទឹង",
+       "la largeur"
+      ],
+      [
+       "កម្ពស់",
+       "la hauteur"
+      ],
+      [
+       "រួចរាល់",
+       "prêt, terminé"
+      ],
+      [
+       "ពង្រីក",
+       "agrandir"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« La chambre fait quatre mètres de long. »",
+     "opts": [
+      "បន្ទប់មានបណ្ដោយបួនម៉ែត្រ",
+      "បន្ទប់មានកម្ពស់បួនម៉ែត្រ",
+      "បន្ទប់មានបួនជាន់"
+     ],
+     "a": "បន្ទប់មានបណ្ដោយបួនម៉ែត្រ",
+     "km": {
+      "q": "ពីទ្វារដល់បង្អួច៖ មួយ ពីរ បី បួន!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដំបូលជិតរួចហើយ នៅសល់តែក្បឿងដប់",
+     "q": "Où en est le toit ?",
+     "opts": [
+      "il est presque fini",
+      "il est à peine commencé",
+      "il s'est écroulé"
+     ],
+     "a": "il est presque fini",
+     "km": {
+      "q": "ដំបូលដល់ណាហើយ?",
+      "opts": [
+       "នៅសល់តិចតួច",
+       "ទើបតែចាប់ផ្ដើម",
+       "រលំហើយ"
+      ],
+      "a": "នៅសល់តិចតួច"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Madame Eva",
+      "H": "Dalar Tissaube"
+     },
+     "v": "f",
+     "line": "ទ្វារកម្ពស់ប៉ុន្មាន?",
+     "fr": "Quelle est la hauteur de la porte ?",
+     "opts": [
+      "កម្ពស់ពីរម៉ែត្រ ទទឹងមួយម៉ែត្រ",
+      "កម្ពស់ពីរនាក់ ទទឹងមួយឆ្នាំ",
+      "កម្ពស់ពីរគីឡូ ទទឹងមួយម៉ោង"
+     ],
+     "a": "កម្ពស់ពីរម៉ែត្រ ទទឹងមួយម៉ែត្រ"
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះ___រួចហើយ នៅសល់តែលាបពណ៌",
+     "fr": "La maison est presque terminée, il ne reste que la peinture.",
+     "opts": [
+      "ជិត",
+      "ធ្លាប់",
+      "កុំ"
+     ],
+     "a": "ជិត"
+    },
+    {
+     "t": "o",
+     "fr": "Mesure le mur avant d'acheter les planches.",
+     "words": [
+      "វាស់",
+      "ជញ្ជាំង",
+      "មុន",
+      "ទិញក្ដារ"
+     ],
+     "km": {
+      "fr": "បើមិនដឹងបណ្ដោយទេ អ្នកនឹងទិញខុស។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "C'est fini",
+      "Ce n'est pas fini"
+     ],
+     "items": [
+      [
+       "រួចរាល់",
+       0
+      ],
+      [
+       "ចប់ហើយ",
+       0
+      ],
+      [
+       "ធ្វើរួចហើយ",
+       0
+      ],
+      [
+       "បានហើយ",
+       0
+      ],
+      [
+       "ជិតរួច",
+       1
+      ],
+      [
+       "ពាក់កណ្ដាល",
+       1
+      ],
+      [
+       "មិនទាន់រួច",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "រួចហើយ",
+       "មិនទាន់រួច"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le tapis fait deux mètres de large. »",
+     "toks": [
+      "ព្រំ",
+      "មាន",
+      "កម្ពស់",
+      "ពីរម៉ែត្រ"
+     ],
+     "bad": 2,
+     "fix": "ព្រំមានទទឹងពីរម៉ែត្រ",
+     "km": {
+      "ctx": "ព្រំនៅលើដី៖ វាមិនខ្ពស់ទេ! មានតែបណ្ដោយ និងទទឹង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « mesurer » en khmer.",
+     "a": [
+      "វាស់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ប្រើម៉ែត្រ ដើម្បីដឹងថា វែងប៉ុន្មាន។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កម្ពស់បីម៉ែត្រ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« On veut agrandir la cuisine. »",
+     "opts": [
+      "យើងចង់ពង្រីកផ្ទះបាយ",
+      "យើងចង់ចាក់សោផ្ទះបាយ",
+      "យើងចង់រុះរើផ្ទះបាយ"
+     ],
+     "a": "យើងចង់ពង្រីកផ្ទះបាយ",
+     "km": {
+      "q": "វាតូចពេក។ បីនាក់ឈរមិនបានផង។ ត្រូវធ្វើឲ្យធំជាងមុន។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់គូរប្លង់រួចហើយ តែមិនទាន់វាស់ដីទេ",
+     "q": "Que reste-t-il à faire ?",
+     "opts": [
+      "mesurer le terrain",
+      "dessiner le plan",
+      "acheter la maison"
+     ],
+     "a": "mesurer le terrain",
+     "km": {
+      "q": "នៅសល់ធ្វើអ្វី?",
+      "opts": [
+       "វាស់ដី",
+       "គូរប្លង់",
+       "ទិញផ្ទះ"
+      ],
+      "a": "វាស់ដី"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សួនមាន___ដប់ម៉ែត្រ និងទទឹងប្រាំម៉ែត្រ",
+     "fr": "Le jardin fait dix mètres de long sur cinq de large.",
+     "opts": [
+      "បណ្ដោយ",
+      "កម្ពស់",
+      "ពិដាន"
+     ],
+     "a": "បណ្ដោយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Madame Eva",
+      "H": "Dalar Tissaube"
+     },
+     "v": "f",
+     "line": "បន្ទប់គេងដល់ណាហើយ?",
+     "fr": "Où en est la chambre ?",
+     "opts": [
+      "បានពាក់កណ្ដាល ខ្វះពិដាន",
+      "បានពាក់កណ្ដាល ខ្វះអំបិល",
+      "បានពាក់កណ្ដាល ខ្វះម៉ោង"
+     ],
+     "a": "បានពាក់កណ្ដាល ខ្វះពិដាន"
+    },
+    {
+     "t": "o",
+     "fr": "Tout sera prêt avant la saison des pluies.",
+     "words": [
+      "អ្វីៗ",
+      "នឹងរួចរាល់",
+      "មុន",
+      "រដូវវស្សា"
+     ],
+     "km": {
+      "fr": "យើងមានពេលពីរខែទៀត។ កុំបារម្ភ ដំបូលនឹងធ្វើទាន់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la largeur » en khmer.",
+     "a": [
+      "ទទឹង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ បណ្ដោយ គឺខាងវែង។ ខាងខ្លី ហៅថា… (ទ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Cette armoire ne passe pas par la porte. »",
+     "opts": [
+      "ទូនេះចូលទ្វារមិនបានទេ",
+      "ទូនេះបើកទ្វារមិនបានទេ",
+      "ទូនេះគ្មានទ្វារទេ"
+     ],
+     "a": "ទូនេះចូលទ្វារមិនបានទេ",
+     "km": {
+      "q": "ទូទទឹងមួយម៉ែត្រម្ភៃ។ ទ្វារទទឹងមួយម៉ែត្រ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គ្រែនេះធំពេក យើងជំនួសវាដោយគ្រែតូចពីរ",
+     "q": "Que vont-ils faire ?",
+     "opts": [
+      "mettre deux petits lits à la place",
+      "acheter une chambre plus grande",
+      "dormir par terre"
+     ],
+     "a": "mettre deux petits lits à la place",
+     "km": {
+      "q": "ពួកគេនឹងធ្វើអ្វី?",
+      "opts": [
+       "ដាក់គ្រែតូចពីរ",
+       "រកបន្ទប់ធំ",
+       "គេងលើដី"
+      ],
+      "a": "ដាក់គ្រែតូចពីរ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le plan est terminé. »",
+     "toks": [
+      "ប្លង់",
+      "រលំ",
+      "ហើយ"
+     ],
+     "bad": 1,
+     "fix": "ប្លង់រួចរាល់ហើយ",
+     "km": {
+      "ctx": "ខ្ញុំគូរវាពេញមួយយប់។ មើល គ្មានអ្វីខ្វះទេ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "បន្ទប់ងងឹត ត្រូវ___បង្អួច",
+     "fr": "La pièce est sombre, il faut agrandir la fenêtre.",
+     "opts": [
+      "ពង្រីក",
+      "ព្យួរ",
+      "គោះ"
+     ],
+     "a": "ពង្រីក"
+    },
+    {
+     "t": "c",
+     "q": "« La hauteur du plafond est de trois mètres. »",
+     "opts": [
+      "ពិដានកម្ពស់បីម៉ែត្រ",
+      "ពិដានទទឹងបីម៉ែត្រ",
+      "ពិដានឆ្ងាយបីម៉ែត្រ"
+     ],
+     "a": "ពិដានកម្ពស់បីម៉ែត្រ",
+     "km": {
+      "q": "ខ្ញុំលើកដៃ… ខ្ញុំប៉ះវាមិនដល់ទេ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Commandante Althea Ébonlocke",
+      "H": "Haut exécuteur Hadrec"
+     },
+     "v": "f",
+     "line": "ហេតុអីមានបន្ទប់គេងពីរ?",
+     "fr": "Pourquoi y a-t-il deux chambres ?",
+     "opts": [
+      "ខ្ញុំគូរតែមួយ មាននរណាម្នាក់បន្ថែមមួយទៀត",
+      "ខ្ញុំហូបតែមួយ មាននរណាម្នាក់បន្ថែមមួយទៀត",
+      "ខ្ញុំគេងតែមួយ មាននរណាម្នាក់អាយុមួយទៀត"
+     ],
+     "a": "ខ្ញុំគូរតែមួយ មាននរណាម្នាក់បន្ថែមមួយទៀត"
+    },
+    {
+     "t": "o",
+     "fr": "Remplace la planche cassée par une neuve.",
+     "words": [
+      "ជំនួស",
+      "ក្ដារដែលបាក់",
+      "ដោយ",
+      "ក្ដារថ្មី"
+     ],
+     "km": {
+      "fr": "ដើរលើវា គ្រោះថ្នាក់ណាស់! ដោះវាចេញ ដាក់មួយល្អវិញ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ផ្ទះជិតរួចហើយ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Une porte qui ferme",
+   "giver": {
+    "A": "Lord Ello Ebonlocke",
+    "H": "Varimathras"
+   },
+   "story": "Une maison sans serrure n'est qu'un abri. On te demande de poser les fils, les tuyaux et le verrou, puis d'écrire ce que les voisins doivent savoir. Apprends à prévenir, à autoriser, à laisser une clé.",
+   "km": {
+    "title": "ទ្វារដែលចាក់សោបាន",
+    "story": "ផ្ទះគ្មានសោ គ្រាន់តែជាជម្រក។ គេឲ្យអ្នកដាក់ខ្សែភ្លើង ទុយោ និងសោ រួចសរសេរប្រាប់អ្នកជិតខាង។ រៀនប្រាប់គេជាមុន អនុញ្ញាត និងទុកកូនសោឲ្យ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Mot cloué sur la porte",
+     "title": "សំបុត្រលើទ្វារ",
+     "lines": [
+      "ជូនអ្នកដែលមកពេលយប់។",
+      "ខ្ញុំមិនដឹងថាអ្នកជានរណាទេ។ អ្នកបានដាក់ពិដាន អ្នកបានជួសជុលជណ្ដើរ ហើយអ្នកមិនដែលសុំលុយទេ។",
+      "ចាប់ពីយប់នេះ ខ្ញុំលែងចាក់សោទ្វារទៀតហើយ។ ក្នុងផ្ទះបាយ មានបាយក្ដៅ។",
+      "ខ្ញុំក៏បានអុជទៀនមួយនៅបង្អួចដែរ ដើម្បីកុំឲ្យអ្នកវង្វេង។",
+      "បន្ទប់ទីពីរ ខ្ញុំទុកឲ្យអ្នក។"
+     ],
+     "km": {
+      "label": "សំបុត្រ"
+     }
+    },
+    "qs": [
+     {
+      "q": "À qui s'adresse ce mot ?",
+      "opts": [
+       "à quelqu'un qui travaille la nuit",
+       "au propriétaire du terrain",
+       "à un voleur connu"
+      ],
+      "km": {
+       "q": "សំបុត្រនេះសរសេរទៅនរណា?",
+       "opts": [
+        "អ្នកដែលមកធ្វើការពេលយប់",
+        "ម្ចាស់ដី",
+        "ចោរដែលគេស្គាល់"
+       ]
+      }
+     },
+     {
+      "q": "Que fait désormais l'auteur ?",
+      "opts": [
+       "il laisse la porte ouverte",
+       "il change la serrure",
+       "il dort ailleurs"
+      ],
+      "km": {
+       "q": "ចាប់ពីយប់នេះ អ្នកសរសេរធ្វើអ្វី?",
+       "opts": [
+        "មិនចាក់សោទ្វារ",
+        "ប្ដូរសោ",
+        "ទៅគេងកន្លែងផ្សេង"
+       ]
+      }
+     },
+     {
+      "q": "À quoi sert la bougie ?",
+      "opts": [
+       "à guider le visiteur",
+       "à éclairer le repas",
+       "à chasser les insectes"
+      ],
+      "km": {
+       "q": "ទៀនសម្រាប់ធ្វើអ្វី?",
+       "opts": [
+        "បំភ្លឺផ្លូវឲ្យភ្ញៀវ",
+        "បំភ្លឺអាហារ",
+        "ដេញសត្វល្អិត"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សោ",
+       "le cadenas, la serrure"
+      ],
+      [
+       "ចាក់សោ",
+       "fermer à clé"
+      ],
+      [
+       "ខ្សែភ្លើង",
+       "le fil électrique"
+      ],
+      [
+       "ទុយោ",
+       "le tuyau"
+      ],
+      [
+       "ទៀន",
+       "la bougie"
+      ],
+      [
+       "ព្យួរ",
+       "accrocher, suspendre"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« N'oublie pas de fermer à clé. »",
+     "opts": [
+      "កុំភ្លេចចាក់សោ",
+      "កុំភ្លេចគោះទ្វារ",
+      "កុំភ្លេចលាបពណ៌"
+     ],
+     "a": "កុំភ្លេចចាក់សោ",
+     "km": {
+      "q": "មុនចេញ បិទទ្វារ ហើយយកកូនសោមក។ មានចោរច្រើន!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំទុកកូនសោឲ្យអ្នកជិតខាង បើអ្នកមកមុនខ្ញុំ",
+     "q": "Où est la clé ?",
+     "opts": [
+      "chez le voisin",
+      "sous le tapis",
+      "dans la serrure"
+     ],
+     "a": "chez le voisin",
+     "km": {
+      "q": "កូនសោនៅឯណា?",
+      "opts": [
+       "នៅនឹងអ្នកជិតខាង",
+       "ក្រោមព្រំ",
+       "ក្នុងសោ"
+      ],
+      "a": "នៅនឹងអ្នកជិតខាង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lord Ello Ebonlocke",
+      "H": "Varimathras"
+     },
+     "v": "m",
+     "line": "នរណាគោះទ្វារ?",
+     "fr": "Qui frappe à la porte ?",
+     "opts": [
+      "ជាងទឹក គាត់មកជួសជុលទុយោ",
+      "ជាងទឹក គាត់មកចម្អិនទុយោ",
+      "ជាងទឹក គាត់មករៀបការទុយោ"
+     ],
+     "a": "ជាងទឹក គាត់មកជួសជុលទុយោ"
+    },
+    {
+     "t": "g",
+     "q": "ដាច់ភ្លើងហើយ អុជ___ទៅ",
+     "fr": "Il y a une coupure de courant, allume une bougie.",
+     "opts": [
+      "ទៀន",
+      "ទុយោ",
+      "ក្បឿង"
+     ],
+     "a": "ទៀន"
+    },
+    {
+     "t": "o",
+     "fr": "Accroche ta veste derrière la porte.",
+     "words": [
+      "ព្យួរ",
+      "អាវធំ",
+      "នៅ",
+      "ក្រោយទ្វារ"
+     ],
+     "km": {
+      "fr": "កុំទុកលើកៅអី! មានកន្លែងសម្រាប់ដាក់វា។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Problème d'eau",
+      "Problème d'électricité"
+     ],
+     "items": [
+      [
+       "ទុយោលេច",
+       0
+      ],
+      [
+       "ហៅជាងទឹក",
+       0
+      ],
+      [
+       "ដីសើម",
+       0
+      ],
+      [
+       "បង្គន់ស្ទះ",
+       0
+      ],
+      [
+       "ដាច់ភ្លើង",
+       1
+      ],
+      [
+       "ខ្សែភ្លើងខូច",
+       1
+      ],
+      [
+       "អុជទៀន",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ទឹក",
+       "ភ្លើង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Frappe avant d'entrer. »",
+     "toks": [
+      "គោះទ្វារ",
+      "ក្រោយ",
+      "ចូល"
+     ],
+     "bad": 1,
+     "fix": "គោះទ្វារមុនចូល",
+     "km": {
+      "ctx": "កុំចូលភ្លាម! ប្រហែលជាគេកំពុងស្លៀកពាក់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la bougie » en khmer.",
+     "a": [
+      "ទៀន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វាមានពន្លឺតូច ពេលដាច់ភ្លើង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "កុំភ្លេចចាក់សោទ្វារ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le tuyau de la cuisine fuit. »",
+     "opts": [
+      "ទុយោផ្ទះបាយលេច",
+      "ទុយោផ្ទះបាយស្ងួត",
+      "ទុយោផ្ទះបាយថ្មី"
+     ],
+     "a": "ទុយោផ្ទះបាយលេច",
+     "km": {
+      "q": "តក់… តក់… តក់… ដីសើមអស់ហើយ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំប៉ះខ្សែភ្លើងនោះ ភ្លើងមិនទាន់កាត់ទេ",
+     "q": "Pourquoi ne pas toucher ce fil ?",
+     "opts": [
+      "le courant passe encore",
+      "il est cassé",
+      "il est peint de frais"
+     ],
+     "a": "le courant passe encore",
+     "km": {
+      "q": "ហេតុអីកុំប៉ះខ្សែនោះ?",
+      "opts": [
+       "នៅមានភ្លើង",
+       "វាដាច់",
+       "ទើបតែលាបពណ៌"
+      ],
+      "a": "នៅមានភ្លើង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___កូនសោឲ្យបង នៅក្រោមថូផ្កា",
+     "fr": "Je te laisse la clé sous le pot de fleurs.",
+     "opts": [
+      "ទុក",
+      "គោះ",
+      "ពង្រីក"
+     ],
+     "a": "ទុក"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Lord Ello Ebonlocke",
+      "H": "Varimathras"
+     },
+     "v": "m",
+     "line": "ខ្ញុំអាចចូលបានទេ?",
+     "fr": "Je peux entrer ?",
+     "opts": [
+      "បាន ទ្វារមិនបានចាក់សោទេ",
+      "បាន ទ្វារមិនបានផឹកតែទេ",
+      "បាន ទ្វារមិនបានរៀនទេ"
+     ],
+     "a": "បាន ទ្វារមិនបានចាក់សោទេ"
+    },
+    {
+     "t": "o",
+     "fr": "On entend quelqu'un frapper à la porte.",
+     "words": [
+      "គេ",
+      "ឮ",
+      "មានមនុស្ស",
+      "គោះទ្វារ"
+     ],
+     "km": {
+      "fr": "តុក តុក តុក! យប់ជ្រៅហើយ។ នរណា?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « fermer à clé » en khmer.",
+     "a": [
+      "ចាក់សោ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ បិទទ្វារ ហើយប្រើកូនសោ។ (ចាក់…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« La lampe est suspendue au plafond. »",
+     "opts": [
+      "ចង្កៀងព្យួរពីពិដាន",
+      "ចង្កៀងនៅក្រោមដី",
+      "ចង្កៀងរលំលើតុ"
+     ],
+     "a": "ចង្កៀងព្យួរពីពិដាន",
+     "km": {
+      "q": "មើលទៅលើ! វានៅកណ្ដាលបន្ទប់ លើក្បាលយើង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សោខូច ខ្ញុំចាក់មិនជាប់ទេ យប់នេះ ខ្ញុំដាក់កៅអីទប់ទ្វារ",
+     "q": "Comment va-t-il bloquer la porte ?",
+     "opts": [
+      "avec une chaise",
+      "avec un marteau",
+      "avec une planche clouée"
+     ],
+     "a": "avec une chaise",
+     "km": {
+      "q": "គាត់ទប់ទ្វារនឹងអ្វី?",
+      "opts": [
+       "កៅអី",
+       "ញញួរ",
+       "ក្ដារ"
+      ],
+      "a": "កៅអី"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La fenêtre est fermée à clé. »",
+     "toks": [
+      "បង្អួច",
+      "បើកចំហ",
+      "ហើយ"
+     ],
+     "bad": 1,
+     "fix": "បង្អួចចាក់សោហើយ",
+     "km": {
+      "ctx": "ខ្ញុំរុញវា តែវាមិនបើកទេ។ ត្រូវការកូនសោ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ជញ្ជាំង___ ពេលឡានធំបើកកាត់",
+     "fr": "Les murs tremblent quand un camion passe.",
+     "opts": [
+      "រញ្ជួយ",
+      "រួចរាល់",
+      "ពង្រីក"
+     ],
+     "a": "រញ្ជួយ"
+    },
+    {
+     "t": "c",
+     "q": "« Laisse un mot sur la table. »",
+     "opts": [
+      "ទុកសំបុត្រលើតុ",
+      "ព្យួរសំបុត្រលើពិដាន",
+      "អានសំបុត្រលើតុ"
+     ],
+     "a": "ទុកសំបុត្រលើតុ",
+     "km": {
+      "q": "បើខ្ញុំមិននៅ សរសេរប្រាប់ខ្ញុំ ហើយដាក់នៅទីនោះ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Abercrombie",
+      "H": "Apothicaire Renferrel"
+     },
+     "v": "m",
+     "line": "អ្នកមិនចាក់សោទ្វារទេឬ?",
+     "fr": "Tu ne fermes pas ta porte à clé ?",
+     "opts": [
+      "ទេ ក្រែងលោមាននរណាម្នាក់ចង់ត្រឡប់មកផ្ទះវិញ",
+      "ទេ ក្រែងលោមាននរណាម្នាក់ចង់ត្រឡប់មកពណ៌ខៀវវិញ",
+      "ទេ ក្រែងលោមាននរណាម្នាក់ចង់ត្រឡប់មកម៉ោងបីវិញ"
+     ],
+     "a": "ទេ ក្រែងលោមាននរណាម្នាក់ចង់ត្រឡប់មកផ្ទះវិញ"
+    },
+    {
+     "t": "o",
+     "fr": "Éteins la bougie avant de dormir.",
+     "words": [
+      "ពន្លត់ទៀន",
+      "មុនពេល",
+      "អ្នក",
+      "គេង"
+     ],
+     "km": {
+      "fr": "បើភ្លេច ផ្ទះអាចឆេះម្ដងទៀត!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "មាននរណាម្នាក់គោះទ្វារ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Mor'Ladim",
+   "H": "Chef de meute worgen"
+  },
+  "story": {
+   "A": "Le mort-vivant arrache chaque nuit les pierres de sa propre tombe, et les tiennes avec. Mesure, cloue, verrouille : il ne doit plus entrer.",
+   "H": "Le worgen arrache chaque nuit une planche de ta maison, pour voir si elle tiendra. Mesure, cloue, verrouille : il ne doit plus entrer."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "quake",
+    "name": "Pierre arrachée",
+    "win": "tu cales le mur : riposte double",
+    "lose": "tout tremble, et à la question suivante les réponses changent deux fois de place",
+    "km": {
+     "name": "ដកថ្ម",
+     "win": "អ្នកទប់ជញ្ជាំង៖ វាយតបពីរដង",
+     "lose": "ដីញ័រ ហើយនៅសំណួរបន្ទាប់ ចម្លើយប្ដូរកន្លែងពីរដង"
+    }
+   },
+   "H": {
+    "id": "howl",
+    "name": "Hurlement dans les murs",
+    "win": "tu fermes le verrou : riposte double",
+    "lose": "un renfort arrive : 1 cran de plus à abattre",
+    "km": {
+     "name": "លូក្នុងជញ្ជាំង",
+     "win": "អ្នកចាក់សោ៖ វាយតបពីរដង",
+     "lose": "សត្រូវម្នាក់ទៀតមកដល់៖ ត្រូវវាយមួយដងថែម"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "រាល់យប់ ខ្មោចនេះដកថ្មពីផ្នូររបស់វា ហើយដកថ្មរបស់អ្នកដែរ។ វាស់ បោះដែកគោល ចាក់សោ៖ កុំឲ្យវាចូលទៀត។",
+    "H": "រាល់យប់ worgen ដកក្ដារមួយពីផ្ទះអ្នក ដើម្បីមើលថាវាមាំឬទេ។ វាស់ បោះដែកគោល ចាក់សោ៖ កុំឲ្យវាចូលទៀត។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  20,
+  23
+ ],
+ "dungeon": "sfk"
+}

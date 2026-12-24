@@ -16,12 +16,13 @@ import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, 
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, mineBanner } from './mine.js';
-import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
+import { memLost, memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
-import { ngReady, ngChild, sceneAfter, sceneList } from './ng.js';
-import { playScene, journalHTML, journalView } from './rival.js';
+import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines } from './ng.js';
+import { playScene, journalHTML, journalView, rFace } from './rival.js';
+import { rvArt } from './rvart.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -49,7 +50,8 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a2-11.q1': 'q21_chest', 'a2-11.q3': 'q21_legs', 'a2-11.q5': 'q21_shoulders',
   'a2-12.q1': 'q22_head', 'a2-12.q3': 'q22_hands', 'a2-12.q5': 'q22_feet' };
 // Nouvelle Partie+ : trois quêtes par unité, et les mêmes pièces en version héroïque
-const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet' };
+const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet',
+  'a1-04.q1': 'n:q4_boots', 'a1-04.q2': 'n:q4_cloak', 'a1-04.q3': 'n:q4_gloves', 'a1-05.q1': 'n:q5_hat', 'a1-05.q2': 'n:q5_coat', 'a1-05.q3': 'n:q5_belt', 'a1-06.q1': 'n:q6_bracers', 'a1-06.q2': 'n:q6_legs', 'a1-06.q3': 'n:q6_shoulders', 'a1-07.q1': 'n:q7_boots', 'a1-07.q2': 'n:q7_gloves', 'a1-07.q3': 'n:q7_cloak', 'a1-08.q1': 'n:q8_wrist', 'a1-08.q2': 'n:q8_belt', 'a1-08.q3': 'n:q8_head', 'a1-09.q1': 'n:q9_shoulders', 'a1-09.q2': 'n:q9_legs', 'a1-09.q3': 'n:q9_chest', 'a1-10.q1': 'n:q10_head', 'a1-10.q2': 'n:q10_gloves', 'a1-10.q3': 'n:q10_boots' };
 // Quêtes d'A2 terminées avant que leur équipement n'existe (v0.81.0) : donné une seule fois, à l'ouverture suivante
 function questGearCatchUp(c) {
   const got = c.qgear = c.qgear || {}, out = [];
@@ -381,7 +383,7 @@ function wirePartSwitch(c) {
 }
 // Prochaine étape du parcours : quête, élite ou donjon de la première unité pas encore terminée
 function nextStep(c) {
-  if (c.ng) { const s = ngScene(c); return s ? { kind: 'scene', id: s.id, label: sceneLabel(c, s) } : unitStep(c, () => true) || null; }
+  if (c.ng) { const s = ngScene(c); if (s) return { kind: 'scene', id: s.id, label: sceneLabel(c, s) }; const st = unitStep(c, () => true); return st !== undefined ? st : c.ng.duel ? null : { kind: 'duel', label: `Le premier duel · ${c.ng.rival.name}` }; }
   const ls = scriptStep(c); if (ls) return ls;
   const st = unitStep(c, isA1); if (st !== undefined) return st;
   if (examOpen(c) && !c.exam?.a1?.passed) return { kind: 'exam', label: 'DELK A1 · la Voile sanglante' };
@@ -436,7 +438,7 @@ const unitStars = (c, u) => u.quests.reduce((a, q) => a + (c.stars[`${u.id}.${q.
 function stepPoster(c, nx) {
   if (!nx) return '';
   const rid = nx.kind === 'raid' ? nx.r.id : nx.kind === 'exam2' || nx.kind === 'cthun' ? 'aq40' : null;
-  const u = nx.u, art = nx.kind === 'scene' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : nx.kind === 'script' ? zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' })) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
+  const u = nx.u, art = nx.kind === 'scene' || nx.kind === 'duel' ? zoneArt(raceOf(c).art, { night: true }) : u ? artOf(c, u) : rid ? gateArt(dungTheme(rid), rid) : nx.kind === 'script' ? zoneArt(fac(c, { A: 'Comté du Nord', H: 'Vallée des Épreuves' })) : zoneArt(nx.kind === 'exam' ? 'Baie-du-Butin' : 'Marais des Chagrins');
   return `<div class="poster lone jp">${art}<div class="pshade"></div>${u ? `<div class="jtop"><span>${esc(u.code)} · ${esc(fac(c, u.zone))}</span>${nx.kind === 'lvl' ? '' : `<button data-unit="${u.id}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Voir l'unité</button>`}</div>` : nx.kind === 'script' ? `<div class="jtop"><span>L'écriture</span><button data-scrskip="${nx.ci}">${icon('quest', { frame: false, size: 14, color: '#ffd24a' })} Plutôt la quête</button></div>` : ''}
     <div class="pbody">${u ? `<h3>${esc(u.title)}</h3>` : nx.kind === 'script' ? '<h3>Apprends à lire</h3>' : ''}<p class="jnext">${esc(nx.label)}</p>${u ? unitPips(c, u) : ''}<button class="btn block pgo" data-nextstep>${nx.kind === 'lvl' ? 'Comment les gagner ?' : 'Continuer'}</button></div></div>`;
 }
@@ -479,7 +481,8 @@ function mapView(c) {
 // prochaine étape : l'ouvrir directement
 function goNext(c) {
   const nx = nextStep(c); if (!nx) return;
-  if (nx.kind === 'scene') return playScene(c, nx.id).then(hub);
+  if (nx.kind === 'scene') return playScene(c, nx.id).then(() => afterScene(c, nx.id));
+  if (nx.kind === 'duel') return startDuel(c);
   if (nx.kind === 'lvl') return rescueView(c);
   if (nx.kind === 'script') return chapterView(nx.ch.id);
   if (nx.kind === 'raid') raidView(nx.r.id); else if (nx.kind === 'exam2') examView('a2'); else if (nx.kind === 'cthun') cthunView(); else if (nx.kind === 'exam') examView(); else if (nx.kind === 'a2') { c.mapPart = 'a2'; saveLocal(); a2View(); } else if (nx.kind === 'quest') startQuest(nx.u, nx.q); else if (nx.kind === 'elite') startElite(nx.u); else dungeonView(nx.u);
@@ -2171,7 +2174,7 @@ const RUSH = window.__rush = { n: 6, last: 9, breath: [.25, .1], k: .85, fin: .5
 const soulFam = (did, bid) => { const f = D.souls?.by?.[did]?.[bid]; return f ? { id: f, ...D.souls.fam[f] } : null; };
 // état propre à la capacité d'un boss : remis à zéro à chaque nouveau boss
 const MECH0 = () => ({ errs: 0, chain: 0, stacks: 0, shrink: 0, flag: '', heat: 0, dogs: null, packAt: null, zombies: 0, bubble: 0, bubbled: false, joined: false, rezzed: false, adds: 0, addsN: 0, pyl: null, cry: 0, awake: 0,
-  cleave: 0, taunt: false, charge: 0, streak: 0, wound: false, small: null, iced: null, para: false, paraQ: null, ed: null, phase: null, gazeOff: false, fbGone: false, noHit: false });
+  cleave: 0, stolen: 0, taunt: false, charge: 0, streak: 0, wound: false, small: null, iced: null, para: false, paraQ: null, ed: null, phase: null, gazeOff: false, fbGone: false, noHit: false });
 const relicOf = did => D.relics?.[did] || null;
 const relicGot = (c, did) => !!c.relics?.[did];
 const bossIcon = (did, b) => relicOf(did)?.bosses?.[b.id] || 'boss';
@@ -2370,6 +2373,7 @@ function runSession(cfg) {
     if (mid === 'stoneskin') return R.bossHP > R.bossMax * 2 / 3 ? ' · 🪨 peau de pierre : réponds vite' : ' · 🪨 la pierre est brisée';
     if (mid === 'bleed' && R.wound) return ' · 🩸 plaie ouverte : réponds juste pour la refermer';
     if (mid === 'shrink' && R.small === R.i) return ' · 🔍 rapetissé : erreur ×2';
+    if (mid === 'steal') return R.stolen ? ` · 📜 ${R.stolen} mot${R.stolen > 1 ? 's' : ''} volé${R.stolen > 1 ? 's' : ''} (−${sc(M.dmg * R.stolen)} PV par question)` : ' · 📜 aucun mot volé';
     if (mid === 'zombies' && R.zombies) return ` · 🧟 ${R.zombies} zombie${R.zombies > 1 ? 's' : ''} (−${sc(M.dmg * R.zombies)} PV par question)`;
     if (mid === 'pack') { const n = R.dogs ?? M.dogs; return n ? ` · 🐕 ${n} molosse${n > 1 ? 's' : ''} : une erreur coûte ${sc(M.dmg * n)} PV de plus` : ' · 🐕 la meute est loin'; }
     if (mid === 'pylons') return R.pyl > 0 ? ` · 🗿 ${R.pyl} pylône${R.pyl > 1 ? 's' : ''} à éteindre` : ' · 🗿 pylônes éteints';
@@ -2404,7 +2408,7 @@ function runSession(cfg) {
     const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`, (n => n > 0 && `<em class="sch" style="--fc:${R.soul.color}">${icon(R.soul.icon, { frame: false, size: 16, color: R.soul.color })}${n}</em>`)(R.soul?.id === 'bouclier' ? +R.shield : R.soulN)].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
-    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
+    return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${cfg.boss.duel ? rFace(c.ng.rival, 26) : icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}</div><div class="bar boss"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
       ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
@@ -2425,11 +2429,12 @@ function runSession(cfg) {
   const show = () => {
     stopAll();
     if (R.dead) return;
+    { const b = $('.rvsay'); if (b && b.dataset.q !== String(R.i)) b.remove(); }   // la bulle du Rival ne cache pas la question suivante
     { const it0 = R.q[R.i]; listening(!!it0 && (['l', 'dlg', 'cv', 'd'].includes(it0.t) || (it0.t === 'cv'))); }
     if (cfg.rush && soulStep()) return;
     if (M0?.id === 'phases') {
       const L = M0.list, f = R.bossHP / R.bossMax, n = M0.every ? Math.floor(R.i / M0.every) % L.length : L.reduce((a, x, j) => f <= (x.from ?? 1) ? j : a, 0);
-      if (n !== R.phase) { if (R.phase != null) { const nm = L[n].name; R.heat = 0; R.dogs = null; sfx('gong'); setTimeout(() => floatText(`🌀 ${nm} !`), 200); } R.phase = n; M = L[n]; MID = M.id; }
+      if (n !== R.phase) { if (R.phase != null) { const nm = L[n].name; R.heat = 0; R.dogs = null; sfx('gong'); setTimeout(() => floatText(`🌀 ${nm} !`), 200); later(() => rsay('p' + n), 500); } else if (cfg.lines) later(() => rsay('start'), 700); R.phase = n; M = L[n]; MID = M.id; }
     }
     mid = R.mute > 0 ? null : MID;
     if (R.critAt !== R.i) { R.critAt = R.i; R.assCrit = assNow() && R.assN > 0 && Math.random() < ASS_CRIT.p; }
@@ -2468,6 +2473,7 @@ function runSession(cfg) {
       if (mid === 'totem' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x) && R.bossHP < R.bossMax) { R.bossHP++; setTimeout(() => floatText(M.say || '🌿 Le totem soigne Aggem (+1 cran)'), 50); }
       if (mid === 'surge' && R.i % M.every === 0 && R.last.slice(-M.every).some(x => !x)) { R.hp = Math.max(0, R.hp - sc(M.dmg)); setTimeout(() => floatText(`⚡ ${M.say || 'Surcharge !'} −${sc(M.dmg)}`), 50); if (R.hp <= 0) return death(); }
     }
+    if (R.i > R.i0 && mid === 'steal' && R.stolen > 0) { const n = sc(M.dmg * R.stolen); R.hp = Math.max(0, R.hp - n); setTimeout(() => floatText(`📜 −${n}`), 50); if (R.hp <= 0) return death(); }
     if (R.i > R.i0 && mid === 'adds' && R.adds > 0) { R.hp = Math.max(0, R.hp - sc(M.dmg * R.adds)); setTimeout(() => floatText(`⚔️ Renforts −${sc(M.dmg * R.adds)}`), 50); if (R.hp <= 0) return death(); }
     if (mid === 'pylons' && R.pyl == null) R.pyl = M.n;
     R.flag = mid === 'crystal' && R.i % M.every === M.every - 1 ? 'crystal' : mid === 'livebomb' && R.i % M.every === M.every - 1 ? 'livebomb' : mid === 'gaze' && R.i % M.every === M.every - 1 ? 'gaze' : mid === 'shell' && R.i % M.every === M.every - 1 ? 'shell' : mid === 'molten' && R.i % M.every === M.every - 1 ? 'molten' : mid === 'nova' && M.bomb && R.i % M.bomb.every === M.bomb.every - 1 ? 'bomb' : '';
@@ -2526,6 +2532,7 @@ function runSession(cfg) {
       }, 200);
     }
     if (it._back) ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-back2>${race === 'undead' ? '💀 Volonté des Réprouvés' : `✨ ${esc(talentName('atone'))}`} : tu as raté cette question. Voici ta deuxième chance.</div>`);
+    if (it._st) ex.insertAdjacentHTML('afterbegin', `<div class="mflag">📜 Mot volé : réponds juste, et tu le reprends d'un coup critique</div>`);
     if (it._ex) ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-ex>🎓 ${esc(M.name)} : une question de l'unité ${esc(it._ex)}. Réussis-la, et ton coup sera critique.</div>`);
     if (it._dec) ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🃏 ${esc(M.name)} : une réponse de trop s'est glissée ici</div>`);
     if (mid === 'drunk') ex.classList.add('drunk');
@@ -2679,6 +2686,14 @@ function runSession(cfg) {
     scrollTo(0, 0);
   };
 
+  // Le Rival parle pendant le duel : une bulle qui passe, sans bloquer la réponse ; la voix se tait si la question s'écoute
+  function rsay(k) {
+    const b = cfg.lines?.[k]; if (!b || R.said?.[k] && k !== 'back') return; (R.said ||= {})[k] = 1; $('.rvsay')?.remove();
+    const hard = a2Mode(c) === 'hard' || c.ng?.mode === 'hard', v = c.ng.rival.sex, it = R.q[R.i];
+    document.body.insertAdjacentHTML('beforeend', `<div class="rvsay" data-q="${R.i}" aria-live="polite">${rFace(c.ng.rival, 44)}<span>${kmHTML(b.km, { translit: trOn })}${hard ? '' : `<small>${esc(b.fr)}</small>`}</span></div>`);
+    if (!(it && ['l', 'dlg', 'cv', 'd'].includes(it.t)) && !$('.foot') && hasAudio(b.km, v)) speak(b.km, { voice: v });
+    const el = $('.rvsay'), f = () => { el.style.bottom = `calc(${($('.foot')?.offsetHeight || 0) + 14}px + var(--safe-b))`; }; f(); setTimeout(f, 60); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, 3200);
+  }
   /* ---- Coups de signature des élites ---- */
   const writeK = it => ['d', 't'].includes(it.t) ? 2 : ['o', 'w', 'e', 'sy'].includes(it.t) ? 1.5 : 1;
   // un coup qui tombe : pendant la question (inAns = false) la mort peut arriver tout de suite
@@ -2994,6 +3009,7 @@ function runSession(cfg) {
       if (mid === 'pack' && R.dogs > 0) { R.dogs--; setTimeout(() => floatText('🐕 Un molosse s\'enfuit'), 420); }
       if (mid === 'thorns') { hurt(M.n, true); setTimeout(() => floatText(`🌵 −${sc(M.n)}`), 80); }
       if (combat) {
+        if (it._st) { R.stolen = Math.max(0, (R.stolen || 0) - 1); R.forceCrit = true; setTimeout(() => floatText('📜 Mot repris !'), 380); rsay('back'); }
         if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
         const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) * (isVoc ? 1 + (TL.critVocab || 0) : 1) + (R.totem?.force || 0)
           + (race === 'dwarf' && isWrite ? (it.was ? .5 : 1) : race === 'troll' && isVoc && R.hp < R.hpMax ? 1 : 0)
@@ -3089,7 +3105,7 @@ function runSession(cfg) {
       R.missed.add(it.key); sfx('ko'); R.orcN = 0;
       if (R.aim) { R.aim = false; setTimeout(() => floatText('🎯 La flèche se perd'), 520); }
       // Mort-vivant : la question ratée revient plus loin, une seule fois (jamais un document à relire en entier)
-      if ((race === 'undead' || combat && TL.atone) && it.key && !R.back.has(it.key) && !info.skipped && !['cv', 'r'].includes(it.t) && !it.mem && cfg.mode !== 'exam') { R.back.add(it.key); R.requeued.add(it.key); R.q.splice(combat ? Math.min(R.i + 4, R.q.length) : R.q.length, 0, { ...it, _back: 1, _recall: 0, _ex: 0, camo: 0 }); }
+      if (mid !== 'steal' && !it._st && (race === 'undead' || combat && TL.atone) && it.key && !R.back.has(it.key) && !info.skipped && !['cv', 'r'].includes(it.t) && !it.mem && cfg.mode !== 'exam') { R.back.add(it.key); R.requeued.add(it.key); R.q.splice(combat ? Math.min(R.i + 4, R.q.length) : R.q.length, 0, { ...it, _back: 1, _recall: 0, _ex: 0, camo: 0 }); }
       if (it.key && !it.key.startsWith('script.')) c.errors[it.key] = 2;
       // pas de seconde chance dans la même série : la question ratée part dans la révision
       if (combat) {
@@ -3109,6 +3125,10 @@ function runSession(cfg) {
         if (it._ex) { dmg += M.dmg; tag = '🎓 Recalé'; }
         if (mid === 'edict' && R.ed === 1) { dmg *= 2; tag = '📜'; }
         if (mid === 'taunt') R.taunt = true;
+        // Mots volés (le Rival) : le mot raté lui appartient, jusqu'à ce qu'on le reprenne trois questions plus loin
+        if (mid === 'steal' && !it._st) { R.stolen = (R.stolen || 0) + 1; tag = '📜 Mot volé'; R.requeued.add(it.key); R.q.splice(Math.min(R.i + 4, R.q.length), 0, { ...it, _st: 1, _back: 0, _recall: 0 }); }
+        else if (it._st) { R.q.splice(Math.min(R.i + 4, R.q.length), 0, { ...it }); }
+        if (cfg.lines && !R.said?.err) rsay('err');
         if (mid === 'pack' && R.dogs > 0) { dmg += M.dmg * R.dogs; tag = '🐕 Les molosses te mordent'; }
         if (mid === 'shrink') { if (R.small === R.i) { dmg *= 2; tag = '🔍'; } R.small = R.i + 1; }
         if (mid === 'ice') R.iced = R.i + 1;
@@ -3188,7 +3208,7 @@ function runSession(cfg) {
     if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     sfx('ko');
     listening(false); jingle('defeat');
-    await modal(`<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
+    await modal(cfg.deathHTML ? cfg.deathHTML(R) : `<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
     cfg.onDeath?.(); saveLocal(); leave(false);
   }
 
@@ -4010,7 +4030,7 @@ async function finishBoss(u, b, res) {
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
   if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : unitAfter(c)}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
   if (u.raid && did === 'aq40' && first) await a2Ending(c);
-  if (u.ng && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); tab = 'map'; return hub(); } }
+  if (u.ng && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); return afterScene(c, s); } }
   dungeonView(u);
 }
 // Le dernier chapitre d'écriture est fini : la prononciation peut s'effacer
@@ -4172,23 +4192,56 @@ function sceneLabel(c, s) {
   const fr = `${s.ch ? `Chapitre ${s.ch}` : 'Un souvenir'} · ${c.ng.rival.sex === 'f' && s.titleF || s.title}`; if (c.ng.mode !== 'hard') return fr;
   return `${s.ch ? `ជំពូក ${'០១២៣៤៥'[s.ch]}` : 'អនុស្សាវរីយ៍'} · ${s.km}`;
 }
-const ngScene = c => sceneList().find(s => !c.ng.story[s.id] && (!s.after || D.unitById[s.after] && unitDone(c, D.unitById[s.after])));
+const ngScene = c => sceneList().find(s => !c.ng.story[s.id] && (!s.after || (s.after === 'duel' ? c.ng.duel : D.unitById[s.after] && unitDone(c, D.unitById[s.after]))));
 function startNG(o, trial) { S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
 function ngView(c) {
   setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
   setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
   const M = A2_MODES.find(m => m.id === c.ng.mode), P = D.ng.plan, nx = nextStep(c), nd = D.units.filter(u => unitDone(c, u)).length, sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
-  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : `<div class="poster lone up sm">${zoneArt(raceOf(c).art, { night: true })}<div class="pshade"></div><div class="pbody"><h2>La suite arrive</h2><p class="pvs">Tu as fini les trois premières unités de l'acte 1.</p></div></div>`) + `
+  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : `<div class="poster lone up sm">${zoneArt(raceOf(c).art, { night: true })}<div class="pshade"></div><div class="pbody"><h2>Acte 1 terminé</h2><p class="pvs">Dix unités, un duel, et ${c.ng.rival.sex === 'f' ? 'une sœur retrouvée' : 'un frère retrouvé'}. L'acte 2 arrive.</p></div></div>`) + `
     ${journalHTML(c)}${mapTools(c, sd)}
     <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus.replace(/ · .*/, ''))}</span></span><i>Changer</i></button>
     ${pathBarHTML(c)}<div class="mhead"><h2>Acte 1</h2><span class="small muted">${nd}/${P.length} unités</span></div>
-    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>` + tabsHTML();
-  wireTabs(); $('[data-a2mode]').onclick = () => a2Choice(); $('[data-rival]')?.addEventListener('click', () => journalView(c, modal));
+    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${duelBan(c, nd === P.length)}` + tabsHTML();
+  wireTabs(); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); $('[data-a2mode]').onclick = () => a2Choice(); $('[data-rival]')?.addEventListener('click', () => journalView(c, modal));
   $('[data-script]')?.addEventListener('click', scriptView); $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub())); $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView()); $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
   if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
 }
+// Le duel : la bannière sous les unités, l'affiche du combat, puis la fin de l'acte
+const duelBan = (c, open) => `<button class="wban duelban ${open ? '' : 'off'}" data-duel ${open ? '' : 'disabled'} style="--wc:#b06cff"><svg class="rvart" viewBox="0 130 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt('arena', 'b')}</svg><span class="pshade"></span><span class="grow"><b class="ut">Le premier duel</b><span class="small">${!open ? 'Finis les dix unités de l\'acte 1 pour entrer dans le cercle' : c.ng.duel ? `Gagné${c.ng.duel.n > 1 ? ` ${c.ng.duel.n} fois` : ''} · ${esc(c.ng.rival.name)} accepte toujours une revanche` : `${esc(c.ng.rival.name)} t'attend dans le cercle`}</span></span>${open ? rFace(c.ng.rival, 46) : icon('lock', { frame: false, size: 20, color: '#b9ad95' })}</button>`;
+async function afterScene(c, id) { tab = 'map'; hub(); if (id === 'ch3') startDuel(c); }
+// Ses questions : d'abord les mots que TU oublies le plus (la Stèle), puis tout l'acte 1, les erreurs en tête
+function duelDraw(c, n, mem) {
+  const lost = memLost(c, mem).map(({ w, it }) => ({ ...it, key: `script.duel.${w.k}` })), E = c.errors || {};
+  const all = shuffle(D.units.flatMap(u => u.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${u.id}.${q.id}.x${i}` }))))).sort((a, b) => (E[b.key] ? 1 : 0) - (E[a.key] ? 1 : 0));
+  const types = {}, rest = all.filter(it => { const k = it.t; types[k] = (types[k] || 0) + 1; return !['cv', 'r', 's'].includes(k); });
+  const items = shuffle([...lost, ...rest.slice(0, Math.max(0, n - lost.length))]);
+  return { items, reserve: rest.slice(Math.max(0, n - lost.length)) };
+}
+function startDuel(c) {
+  const u = D.units[D.units.length - 1], X = duelMech(c), r = c.ng.rival, K = dmgK(u.levels[1], X.tier), L = duelLines(c), pb = potBtn(c), n = X.n + hardN(c); goPart('a2');
+  if (a2Mode(c) === 'hard' && c.opts.kmAll) [X.mechanic, ...X.mechanic.list].forEach(m => kmSwap(m, true));
+  sceneArt = `<svg class="rvart" viewBox="0 70 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt('arena', 'm')}</svg>`;
+  const ph = X.mechanic.list.map((m, i) => `<div class="mech dph"><i>${i + 1}</i><span><b>${esc(m.name)}</b> : <span>${esc(mechDesc(m, K))}</span></span></div>`).join('');
+  modal(`<div class="duelhead">${headArt(sceneArt, `<span data-trtxt>${esc(r.name)}</span>`, `<b>Le premier duel</b>`, `<span class="mico dface">${rFace(r, 74)}</span>`)}</div><p data-ui>Il te questionne sur les mots que <b>tu</b> oublies le plus. Au vainqueur, une réponse.</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}<p class="small muted">Trois phases, une par tiers de sa vie :</p>${ph}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: X.tier, K }))}${atoutsHTML(c)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Entrer dans le cercle' }, ...pb]).then(a => {
+    if (a === 2) { buyPotion(c); return startDuel(c); }
+    if (a !== 1) return;
+    delete c.dhp; delete c.dflags;
+    runSession({ title: r.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: X.tier, duel: 1, lines: L, boss: { name: r.name, mechanic: X.mechanic, duel: 1 }, ...duelDraw(c, n, X.mem), onEnd: res => finishDuel(c, res),
+      deathHTML: R => `<div class="center rvmini big"><div class="rvfig"><i class="aura"></i>${rFace(r, 110)}</div></div><h2 class="center">Tu tombes</h2><div class="center">${kmHTML(L.lose.km, { translit: !!c.opts.translit && c.ng.mode !== 'hard' })}${c.ng.mode === 'hard' ? '' : `<p class="muted" data-trtxt>« ${esc(L.lose.fr)} »</p>`}</div><p class="center small muted" data-ui>Il lui restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} de vie. Ravive tes mots à la Stèle, puis reviens.</p>` });
+  });
+}
+async function finishDuel(c, res) {
+  const u = D.units[D.units.length - 1], first = !c.ng.duel; c.ng.duel = { n: (c.ng.duel?.n || 0) + 1, best: Math.max(c.ng.duel?.best || 0, res.stars) }; mission(c, 'kill');
+  const ti = c.sex === 'f' ? ', Voleuse de mots' : ', Voleur de mots'; if (first && !c.ng.titles.includes(ti)) c.ng.titles.push(ti);
+  const tk = first ? giveTokens(c, 3) : replayTok(c), ins = first ? 3 : 0; c.insignia += ins; saveLocal();
+  await results({ title: 'Duel gagné !', stars: res.stars, xp: Math.round(rewardXP(u, 'boss', c) * (first ? 2 * fightMult(res.stars) : .15)), copper: first ? 1500 : 120, loot: first ? ['duel_cape'] : [], tk, msg: (first ? `<div class="flawless">⚔️ <b>${esc(c.ng.rival.name)} est à terre.</b> Tu gagnes le titre <b>${esc(ti.slice(2))}</b>.</div>` : '') + tokMsg(tk, {}, ins) });
+  if (first || !c.ng.story.ch3b) await playScene(c, 'ch3b');
+  tab = 'map'; hub();
+}
+window.__azkDuel = () => startDuel(me());
 window.__azkScene = id => playScene(me(), id);
 // accès direct pour les tests : window.__azkA2()
 window.__azkA2 = () => a2View();

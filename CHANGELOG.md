@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.110.0 — Le premier duel
+*24 décembre 2026*
+
+- Nouvelle Partie+ : l'acte 1 est complet. Sept nouvelles unités (la ville, les vêtements, la journée, la maison, le corps et les émotions, le voyage, les compétences) : 21 quêtes, 210 mots, 21 fiches de grammaire et 14 textes à lire.
+- Sept donjons en version héroïque, avec de nouvelles histoires. Chaque boss change de pouvoir en cours de combat.
+- L'histoire du Rival continue : six souvenirs à vivre, avec de nouveaux décors, puis le chapitre 3.
+- Le premier duel : ton ancien héros t'attend dans le cercle du tournoi. Il t'interroge sur les mots que tu oublies le plus, et il te les vole quand tu te trompes. Sa première attaque dépend de sa classe.
+- À la clé : la Cape du Rival, un titre, et une réponse.
+
 ## 0.109.0 — Un nouveau blason
 *24 décembre 2026*
 

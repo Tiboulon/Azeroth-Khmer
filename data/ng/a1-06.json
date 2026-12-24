@@ -1,0 +1,1553 @@
+{
+ "id": "a1-06",
+ "code": "NG-06",
+ "title": "Une journée à refaire",
+ "zone": {
+  "A": "Orneval (Astranaar)",
+  "H": "Orneval (Poste de Bois-Brisé)"
+ },
+ "intro": {
+  "A": "À Astranaar, les gardes se relaient jour et nuit, et chaque journée répète la précédente. Dans la forêt, on a ramassé un carnet où quelqu'un écrit tous les soirs ce qu'il aura oublié au matin.",
+  "H": "Au Poste de Bois-Brisé, les gardes se relaient jour et nuit, et chaque journée répète la précédente. Dans la forêt, on a ramassé un carnet où quelqu'un écrit tous les soirs ce qu'il aura oublié au matin."
+ },
+ "km": {
+  "title": "ថ្ងៃដែលត្រូវរស់ឡើងវិញ",
+  "intro": {
+   "A": "នៅ Astranaar អ្នកយាមប្ដូរវេនគ្នាទាំងយប់ទាំងថ្ងៃ ហើយថ្ងៃនីមួយៗដូចថ្ងៃមុន។ ក្នុងព្រៃ គេរើសបានសៀវភៅមួយ ដែលនរណាម្នាក់សរសេររាល់យប់ នូវអ្វីដែលគាត់នឹងភ្លេចនៅពេលព្រឹក។",
+   "H": "នៅ Poste de Bois-Brisé អ្នកយាមប្ដូរវេនគ្នាទាំងយប់ទាំងថ្ងៃ ហើយថ្ងៃនីមួយៗដូចថ្ងៃមុន។ ក្នុងព្រៃ គេរើសបានសៀវភៅមួយ ដែលនរណាម្នាក់សរសេររាល់យប់ នូវអ្វីដែលគាត់នឹងភ្លេចនៅពេលព្រឹក។"
+  }
+ },
+ "lexicon": [
+  [
+   "ភ្ញាក់",
+   "se réveiller"
+  ],
+  [
+   "ដាស់",
+   "réveiller (quelqu'un)"
+  ],
+  [
+   "ងងុយ",
+   "avoir sommeil"
+  ],
+  [
+   "គេងលក់",
+   "s'endormir"
+  ],
+  [
+   "ដុសធ្មេញ",
+   "se brosser les dents"
+  ],
+  [
+   "សិតសក់",
+   "se coiffer"
+  ],
+  [
+   "បោកខោអាវ",
+   "laver le linge"
+  ],
+  [
+   "បោស",
+   "balayer"
+  ],
+  [
+   "ស្រោចទឹក",
+   "arroser"
+  ],
+  [
+   "ភ្លាម",
+   "aussitôt, tout de suite"
+  ],
+  [
+   "បណ្ដើរ",
+   "en même temps (deux actions)"
+  ],
+  [
+   "នាឡិកា",
+   "la montre, l'horloge"
+  ],
+  [
+   "អធ្រាត្រ",
+   "minuit"
+  ],
+  [
+   "ថ្ងៃរះ",
+   "le lever du soleil"
+  ],
+  [
+   "ថ្ងៃលិច",
+   "le coucher du soleil"
+  ],
+  [
+   "កាលវិភាគ",
+   "l'emploi du temps"
+  ],
+  [
+   "ណាត់ជួប",
+   "donner rendez-vous"
+  ],
+  [
+   "ខកណាត់",
+   "manquer un rendez-vous"
+  ],
+  [
+   "លើកពេល",
+   "reporter"
+  ],
+  [
+   "ដល់ពេល",
+   "c'est l'heure (de)"
+  ],
+  [
+   "ចំណាយពេល",
+   "passer du temps"
+  ],
+  [
+   "កត់ត្រា",
+   "noter, prendre en note"
+  ],
+  [
+   "កំណត់ហេតុ",
+   "le journal, le carnet"
+  ],
+  [
+   "រំលឹក",
+   "rappeler (à quelqu'un)"
+  ],
+  [
+   "ម្ដងទៀត",
+   "encore une fois"
+  ],
+  [
+   "ឡើងវិញ",
+   "de nouveau, re-"
+  ],
+  [
+   "ធុញថប់",
+   "angoissé, oppressé"
+  ],
+  [
+   "ស្ងៀម",
+   "silencieux, sans bouger"
+  ],
+  [
+   "រហ័ស",
+   "rapide, vif"
+  ],
+  [
+   "យឺតយ៉ាវ",
+   "lent, trainant"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Tenir jusqu'au matin",
+   "giver": {
+    "A": "Sentinelle Thenysil",
+    "H": "Mastok Wrilehiss"
+   },
+   "story": "Au poste de garde, une journée ressemble à la précédente. On se réveille avant le soleil, on balaie, on lave, on attend. Apprends à raconter des gestes qui s'enchainent : dès que l'un finit, l'autre commence.",
+   "km": {
+    "title": "រង់ចាំដល់ព្រឹក",
+    "story": "នៅប៉ុស្តិ៍យាម ថ្ងៃនេះដូចម្សិលមិញ។ គេភ្ញាក់មុនថ្ងៃរះ គេបោស គេបោក គេរង់ចាំ។ រៀននិទានពីការងារជាប់ៗគ្នា៖ ចប់មួយភ្លាម ចាប់ផ្ដើមមួយទៀតភ្លាម។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Tableau de service",
+     "title": "តារាងយាម",
+     "lines": [
+      "ម៉ោងប្រាំកន្លះ៖ ភ្ញាក់ ដុសធ្មេញ បោសទីធ្លា។",
+      "ម៉ោងប្រាំពីរ៖ ញ៉ាំអាហារពេលព្រឹក។ កុំយឺត បាយមិនចាំទេ!",
+      "រសៀល៖ បោកខោអាវ និងស្រោចទឹកសួនបន្លែ។",
+      "អធ្រាត្រដល់ថ្ងៃរះ៖ យាមទ្វារខាងជើង។",
+      "ចំណាំ៖ បីយប់ហើយ មានមនុស្សម្នាក់ឈរយាមទ្វារខាងជើង។ គាត់មិនមែនជាអ្នកយាមរបស់យើងទេ។"
+     ],
+     "km": {
+      "label": "កាលវិភាគ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que fait-on à cinq heures et demie ?",
+      "opts": [
+       "on se lève et on balaie",
+       "on mange",
+       "on arrose le potager"
+      ],
+      "km": {
+       "q": "ម៉ោង ៥:៣០ គេធ្វើអ្វី?",
+       "opts": [
+        "ក្រោក ហើយបោស",
+        "ញ៉ាំ",
+        "ស្រោចបន្លែ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi faut-il être à l'heure à sept heures ?",
+      "opts": [
+       "sinon, il n'y a plus de riz",
+       "sinon, on est puni",
+       "sinon, la porte ferme"
+      ],
+      "km": {
+       "q": "ហេតុអីម៉ោងប្រាំពីរ កុំយឺត?",
+       "opts": [
+        "អស់បាយ",
+        "ត្រូវពិន័យ",
+        "ទ្វារបិទ"
+       ]
+      }
+     },
+     {
+      "q": "Que se passe-t-il la nuit, porte nord ?",
+      "opts": [
+       "un inconnu monte la garde",
+       "personne ne monte la garde",
+       "la porte est cassée"
+      ],
+      "km": {
+       "q": "យប់ នៅទ្វារខាងជើង មានអ្វី?",
+       "opts": [
+        "ជនចម្លែកយាម",
+        "គ្មានអ្នកយាម",
+        "ទ្វារខូច"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ភ្ញាក់",
+       "se réveiller"
+      ],
+      [
+       "ដាស់",
+       "réveiller (quelqu'un)"
+      ],
+      [
+       "ងងុយ",
+       "avoir sommeil"
+      ],
+      [
+       "គេងលក់",
+       "s'endormir"
+      ],
+      [
+       "ដុសធ្មេញ",
+       "se brosser les dents"
+      ],
+      [
+       "បោកខោអាវ",
+       "laver le linge"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Dès qu'il se lève, il se brosse les dents. »",
+     "opts": [
+      "ក្រោកភ្លាម គាត់ដុសធ្មេញភ្លាម",
+      "ក្រោកយឺត គាត់មិនដុសធ្មេញទេ",
+      "គាត់ដុសធ្មេញ រួចទៅគេងវិញ"
+     ],
+     "a": "ក្រោកភ្លាម គាត់ដុសធ្មេញភ្លាម",
+     "km": {
+      "q": "ម៉ោងប្រាំមួយ គាត់ចុះពីគ្រែ។ ម៉ោងប្រាំមួយនិងមួយនាទី គាត់នៅបន្ទប់ទឹក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សូមដាស់ខ្ញុំមុនថ្ងៃរះ ខ្ញុំត្រូវចេញយាម",
+     "q": "Quand veut-il qu'on le réveille ?",
+     "opts": [
+      "avant le lever du soleil",
+      "à midi",
+      "après son tour de garde"
+     ],
+     "a": "avant le lever du soleil",
+     "km": {
+      "q": "គាត់ចង់ឲ្យគេដាស់ពេលណា?",
+      "opts": [
+       "ពេលមេឃនៅងងឹត",
+       "ថ្ងៃត្រង់",
+       "ក្រោយចេញយាម"
+      ],
+      "a": "ពេលមេឃនៅងងឹត"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sentinelle Thenysil",
+      "H": "Mastok Wrilehiss"
+     },
+     "v": "f",
+     "line": "អ្នកគេងបានស្រួលទេ?",
+     "fr": "Tu as bien dormi ?",
+     "opts": [
+      "អត់ទេ ខ្ញុំភ្ញាក់បួនដង",
+      "អត់ទេ ខ្ញុំបោសបួនដង",
+      "អត់ទេ ខ្ញុំខ្ពស់បួនដង"
+     ],
+     "a": "អត់ទេ ខ្ញុំភ្ញាក់បួនដង"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ណាស់ ម៉ោងមួយយប់ហើយ",
+     "fr": "J'ai très sommeil, il est une heure du matin.",
+     "opts": [
+      "ងងុយ",
+      "រហ័ស",
+      "ដាស់"
+     ],
+     "a": "ងងុយ"
+    },
+    {
+     "t": "o",
+     "fr": "Elle balaie la cour tous les matins.",
+     "words": [
+      "គាត់",
+      "បោស",
+      "ទីធ្លា",
+      "រាល់ព្រឹក"
+     ],
+     "km": {
+      "fr": "ស្លឹកឈើធ្លាក់ពេញដី។ ព្រឹកឡើង ដីស្អាតវិញ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Le matin",
+      "Le soir"
+     ],
+     "items": [
+      [
+       "ដុសធ្មេញ",
+       0
+      ],
+      [
+       "ភ្ញាក់",
+       0
+      ],
+      [
+       "ថ្ងៃរះ",
+       0
+      ],
+      [
+       "សិតសក់",
+       0
+      ],
+      [
+       "ថ្ងៃលិច",
+       1
+      ],
+      [
+       "គេងលក់",
+       1
+      ],
+      [
+       "បិទភ្លើង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ពេលព្រឹក",
+       "ពេលយប់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le bébé s'est endormi, ne fais pas de bruit. »",
+     "toks": [
+      "កូនតូច",
+      "ភ្ញាក់ហើយ",
+      "កុំ",
+      "ធ្វើសំឡេង"
+     ],
+     "bad": 1,
+     "fix": "កូនតូចគេងលក់ហើយកុំធ្វើសំឡេង",
+     "km": {
+      "ctx": "ស្ងាត់ៗ! ភ្នែកគាត់បិទហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « balayer » en khmer.",
+     "a": [
+      "បោស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យដីស្អាត ដោយអំបោស។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំងងុយណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Réveille-moi à six heures et demie. »",
+     "opts": [
+      "ដាស់ខ្ញុំម៉ោងប្រាំមួយកន្លះ",
+      "ដាស់ខ្ញុំម៉ោងប្រាំមួយគត់",
+      "ដាស់ខ្ញុំម៉ោងប្រាំកន្លះ"
+     ],
+     "a": "ដាស់ខ្ញុំម៉ោងប្រាំមួយកន្លះ",
+     "km": {
+      "q": "៦:៣០។ កុំឲ្យខ្ញុំគេងហួសម៉ោងនោះ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ដល់ផ្ទះភ្លាម គាត់គេងលក់ភ្លាម មិនទាន់ដោះស្បែកជើងផង",
+     "q": "Qu'a-t-il fait en rentrant ?",
+     "opts": [
+      "il s'est endormi aussitôt",
+      "il a enlevé ses chaussures",
+      "il a préparé le repas"
+     ],
+     "a": "il s'est endormi aussitôt",
+     "km": {
+      "q": "ពេលដល់ផ្ទះ គាត់ធ្វើអី?",
+      "opts": [
+       "គេង ទាំងពាក់ស្បែកជើង",
+       "ដោះស្បែកជើង",
+       "ចម្អិនម្ហូប"
+      ],
+      "a": "គេង ទាំងពាក់ស្បែកជើង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ស្ដាប់ចប់___ គាត់យំភ្លាម",
+     "fr": "Dès qu'elle a fini d'écouter, elle a pleuré.",
+     "opts": [
+      "ភ្លាម",
+      "កន្លះ",
+      "យឺត"
+     ],
+     "a": "ភ្លាម"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Faldreas",
+      "H": "Pixel"
+     },
+     "v": "m",
+     "line": "ថ្ងៃនេះនរណាបោកខោអាវ?",
+     "fr": "Qui lave le linge aujourd'hui ?",
+     "opts": [
+      "ខ្ញុំ! ខ្ញុំបោកហើយ នៅសល់តែហាលទេ",
+      "ខ្ញុំ! ខ្ញុំញ៉ាំហើយ នៅតែឃ្លាន",
+      "ខ្ញុំ! ខ្ញុំគេងហើយ នៅតែអាន"
+     ],
+     "a": "ខ្ញុំ! ខ្ញុំបោកហើយ នៅសល់តែហាលទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Arrose les fleurs avant le coucher du soleil.",
+     "words": [
+      "ស្រោចទឹក",
+      "ផ្កា",
+      "មុន",
+      "ថ្ងៃលិច"
+     ],
+     "km": {
+      "fr": "ពេលថ្ងៃក្ដៅពេក។ ល្ងាចល្អជាង ហើយផ្កាស្រេកទឹក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « se réveiller » en khmer.",
+     "a": [
+      "ភ្ញាក់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ បើកភ្នែក ពេលព្រឹក។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je n'arrive pas à m'endormir. »",
+     "opts": [
+      "ខ្ញុំគេងមិនលក់ទេ",
+      "ខ្ញុំគេងមិនយូរទេ",
+      "ខ្ញុំមិនចង់គេងទេ"
+     ],
+     "a": "ខ្ញុំគេងមិនលក់ទេ",
+     "km": {
+      "q": "ម៉ោងបីយប់ហើយ។ ខ្ញុំរាប់ចៀមដល់មួយពាន់!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ដាយដាស់កូនបីដង តែកូនថា ប្រាំនាទីទៀត",
+     "q": "Que demande l'enfant ?",
+     "opts": [
+      "à dormir encore un peu",
+      "à manger tout de suite",
+      "à rester à l'école"
+     ],
+     "a": "à dormir encore un peu",
+     "km": {
+      "q": "កូនសុំអ្វី?",
+      "opts": [
+       "គេងបន្តិចទៀត",
+       "ញ៉ាំភ្លាម",
+       "នៅសាលា"
+      ],
+      "a": "គេងបន្តិចទៀត"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Coiffe-toi avant de sortir. »",
+     "toks": [
+      "សិតសក់",
+      "ក្រោយ",
+      "ចេញទៅក្រៅ"
+     ],
+     "bad": 1,
+     "fix": "សិតសក់មុនចេញទៅក្រៅ",
+     "km": {
+      "ctx": "សក់អ្នកឈរដូចសម្បុកបក្សី! ធ្វើឲ្យស្អាតសិន ចាំចេញ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ម៉ោងប្រាំបី___ គឺ ៨:៣០",
+     "fr": "Huit heures et demie, c'est 8 h 30.",
+     "opts": [
+      "កន្លះ",
+      "គត់",
+      "ភ្លាម"
+     ],
+     "a": "កន្លះ"
+    },
+    {
+     "t": "c",
+     "q": "« Il est minuit passé. »",
+     "opts": [
+      "ហួសអធ្រាត្រហើយ",
+      "មិនទាន់អធ្រាត្រទេ",
+      "ដល់ថ្ងៃត្រង់ហើយ"
+     ],
+     "a": "ហួសអធ្រាត្រហើយ",
+     "km": {
+      "q": "នាឡិកាប្រាប់ម៉ោង ១២ និងដប់នាទី។ ផ្លូវស្ងាត់។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sentinelle Thenysil",
+      "H": "Mastok Wrilehiss"
+     },
+     "v": "f",
+     "line": "នរណាយាមពីអធ្រាត្រដល់ថ្ងៃរះ?",
+     "fr": "Qui monte la garde de minuit à l'aube ?",
+     "opts": [
+      "ខ្ញុំ តែមាននរណាម្នាក់យាមជំនួសខ្ញុំរួចហើយ",
+      "ខ្ញុំ តែមាននរណាម្នាក់ហូបជំនួសខ្ញុំរួចហើយ",
+      "ខ្ញុំ តែមាននរណាម្នាក់អាយុជំនួសខ្ញុំរួចហើយ"
+     ],
+     "a": "ខ្ញុំ តែមាននរណាម្នាក់យាមជំនួសខ្ញុំរួចហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Dès que le soleil se lève, on repart.",
+     "words": [
+      "ថ្ងៃរះ",
+      "ភ្លាម",
+      "យើង",
+      "ចេញដំណើរ"
+     ],
+     "km": {
+      "fr": "យប់នេះ យើងសម្រាក។ ពេលមានពន្លឺដំបូង យើងមិនរង់ចាំទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ដល់ពេលភ្ញាក់ហើយ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Rendez-vous manqué",
+   "giver": {
+    "A": "Shindrell",
+    "H": "Senani Cœur-de-tonnerre"
+   },
+   "story": "Deux amis se cherchent depuis trois jours : quand l'un arrive, l'autre vient de partir. Apprends à fixer une heure, à la déplacer, à faire deux choses à la fois, et à t'excuser de ne pas être venu.",
+   "km": {
+    "title": "ខកណាត់",
+    "story": "មិត្តពីរនាក់រកគ្នាបីថ្ងៃហើយ៖ ពេលម្នាក់មកដល់ ម្នាក់ទៀតទើបតែចេញទៅ។ រៀនណាត់ម៉ោង លើកពេល ធ្វើរឿងពីរក្នុងពេលតែមួយ ហើយសុំទោសដែលមិនបានមក។"
+   },
+   "co": {
+    "title": "Le rendez-vous de neuf heures",
+    "km": {
+     "title": "ណាត់ម៉ោងប្រាំបួន"
+    },
+    "lines": [
+     {
+      "who": "Serveuse",
+      "v": "f",
+      "km": "អ្នករង់ចាំនរណា?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "មិត្តម្នាក់។ យើងណាត់ជួបម៉ោងប្រាំបួន។"
+     },
+     {
+      "who": "Serveuse",
+      "v": "f",
+      "km": "ប៉ុន្តែ… ម៉ោងដប់មួយកន្លះហើយ!"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ចុះម្សិលមិញ? ខ្ញុំមកម្សិលមិញដែរឬទេ?"
+     },
+     {
+      "who": "Serveuse",
+      "v": "f",
+      "km": "អ្នកមករាល់ថ្ងៃ។ កៅអីដដែល។ សំណួរដដែល។"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "បាទ។ សូមរំលឹកខ្ញុំផង ស្អែក។ ប្រាប់ខ្ញុំថា មិត្តនោះមិនមកទេ។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Depuis combien de temps attend-{r:il¦elle} ce soir ?",
+      "opts": [
+       "deux heures et demie",
+       "une demi-heure",
+       "toute la nuit"
+      ],
+      "km": {
+       "q": "យប់នេះ គាត់រង់ចាំប៉ុន្មានម៉ោងហើយ?",
+       "opts": [
+        "ពីរម៉ោងកន្លះ",
+        "កន្លះម៉ោង",
+        "ពេញមួយយប់"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui inquiète la serveuse ?",
+      "opts": [
+       "{r:il¦elle} revient chaque jour sans s'en souvenir",
+       "{r:il¦elle} ne paie jamais",
+       "{r:il¦elle} dort sur la table"
+      ],
+      "km": {
+       "q": "អ្វីធ្វើឲ្យអ្នករត់តុបារម្ភ?",
+       "opts": [
+        "គាត់មករាល់ថ្ងៃ តែមិនចាំ",
+        "គាត់មិនដែលបង់លុយ",
+        "គាត់គេងលើតុ"
+       ]
+      }
+     },
+     {
+      "q": "Que demande-t-{r:il¦elle} à la fin ?",
+      "opts": [
+       "qu'on lui rappelle la vérité demain",
+       "un autre thé",
+       "l'adresse de son ami"
+      ],
+      "km": {
+       "q": "ចុងក្រោយ គាត់សុំអ្វី?",
+       "opts": [
+        "ឲ្យគេរំលឹកគាត់ស្អែក",
+        "តែមួយកែវទៀត",
+        "អាសយដ្ឋានមិត្ត"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កាលវិភាគ",
+       "l'emploi du temps"
+      ],
+      [
+       "ណាត់ជួប",
+       "donner rendez-vous"
+      ],
+      [
+       "ខកណាត់",
+       "manquer un rendez-vous"
+      ],
+      [
+       "លើកពេល",
+       "reporter"
+      ],
+      [
+       "អធ្រាត្រ",
+       "minuit"
+      ],
+      [
+       "នាឡិកា",
+       "la montre, l'horloge"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On reporte la réunion à jeudi. »",
+     "opts": [
+      "យើងលើកពេលប្រជុំទៅថ្ងៃព្រហស្បតិ៍",
+      "យើងប្រជុំរួចហើយថ្ងៃព្រហស្បតិ៍",
+      "យើងលុបប្រជុំថ្ងៃព្រហស្បតិ៍"
+     ],
+     "a": "យើងលើកពេលប្រជុំទៅថ្ងៃព្រហស្បតិ៍",
+     "km": {
+      "q": "ថ្ងៃអង្គារ គ្មានអ្នកណាទំនេរ។ ដូច្នេះ យើងជួបគ្នាពីរថ្ងៃក្រោយវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំរង់ចាំគាត់រហូតដល់ម៉ោងប្រាំបីកន្លះ តែគាត់មិនមក",
+     "q": "Que s'est-il passé ?",
+     "opts": [
+      "l'autre n'est pas venu",
+      "ils ont diné ensemble",
+      "il est arrivé en retard"
+     ],
+     "a": "l'autre n'est pas venu",
+     "km": {
+      "q": "មានអ្វីកើតឡើង?",
+      "opts": [
+       "ម្នាក់ទៀតខកណាត់",
+       "ពួកគេញ៉ាំជាមួយគ្នា",
+       "គាត់មកយឺត"
+      ],
+      "a": "ម្នាក់ទៀតខកណាត់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Shindrell",
+      "H": "Senani Cœur-de-tonnerre"
+     },
+     "v": "f",
+     "line": "ហេតុអីម្សិលមិញអ្នកមិនមក?",
+     "fr": "Pourquoi n'es-tu pas {h:venu¦venue} hier ?",
+     "opts": [
+      "សុំទោស ខ្ញុំគេងលក់ ហើយភ្លេចម៉ោង",
+      "សុំទោស ខ្ញុំស្រោចទឹក ហើយភ្លេចពណ៌",
+      "សុំទោស ខ្ញុំសិតសក់ ហើយភ្លេចឈ្មោះ"
+     ],
+     "a": "សុំទោស ខ្ញុំគេងលក់ ហើយភ្លេចម៉ោង"
+    },
+    {
+     "t": "g",
+     "q": "គាត់ញ៉ាំបណ្ដើរ អានសៀវភៅ___",
+     "fr": "Il mange tout en lisant.",
+     "opts": [
+      "បណ្ដើរ",
+      "ភ្លាម",
+      "ម្ដង"
+     ],
+     "a": "បណ្ដើរ"
+    },
+    {
+     "t": "o",
+     "fr": "On se donne rendez-vous à minuit, près du puits.",
+     "words": [
+      "យើង",
+      "ណាត់ជួប",
+      "នៅអធ្រាត្រ",
+      "ក្បែរអណ្ដូង"
+     ],
+     "km": {
+      "fr": "កុំឲ្យអ្នកណាដឹង។ ពេលគេគេងអស់ មកទីនេះ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On se verra",
+      "On ne se verra pas"
+     ],
+     "items": [
+      [
+       "ណាត់ជួប",
+       0
+      ],
+      [
+       "ខ្ញុំទំនេរ",
+       0
+      ],
+      [
+       "មកដល់ហើយ",
+       0
+      ],
+      [
+       "ជួបគ្នាល្ងាចនេះ",
+       0
+      ],
+      [
+       "ខកណាត់",
+       1
+      ],
+      [
+       "ខ្ញុំរវល់",
+       1
+      ],
+      [
+       "លុបណាត់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នឹងជួប",
+       "មិនជួបទេ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il parle en marchant. »",
+     "toks": [
+      "គាត់",
+      "និយាយបណ្ដើរ",
+      "ដើរ",
+      "ភ្លាម"
+     ],
+     "bad": 3,
+     "fix": "គាត់និយាយបណ្ដើរដើរបណ្ដើរ",
+     "km": {
+      "ctx": "ជើងដើរ មាត់និយាយ… ក្នុងពេលតែមួយ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « minuit » en khmer.",
+     "a": [
+      "អធ្រាត្រ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ម៉ោងដប់ពីរយប់។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងលើកពេលទៅស្អែក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Tu es libre à midi et demi ?",
+     "opts": [
+      "ម៉ោងដប់ពីរកន្លះ អ្នកទំនេរទេ?",
+      "ម៉ោងដប់ពីរគត់ អ្នកទំនេរទេ?",
+      "អធ្រាត្រ អ្នកទំនេរទេ?"
+     ],
+     "a": "ម៉ោងដប់ពីរកន្លះ អ្នកទំនេរទេ?",
+     "km": {
+      "q": "១២:៣០ ថ្ងៃ។ យើងអាចញ៉ាំបាយជាមួយគ្នា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្ងៃពុធខ្ញុំរវល់ពេញ ដាក់ថ្ងៃសុក្រវិញបានទេ?",
+     "q": "Que propose cette personne ?",
+     "opts": [
+      "de se voir vendredi",
+      "d'annuler tout",
+      "de se voir mercredi"
+     ],
+     "a": "de se voir vendredi",
+     "km": {
+      "q": "គាត់ស្នើអ្វី?",
+      "opts": [
+       "ប្ដូរទៅថ្ងៃសុក្រ",
+       "លុបទាំងអស់",
+       "ជួបថ្ងៃពុធ"
+      ],
+      "a": "ប្ដូរទៅថ្ងៃសុក្រ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ទៀតណា លើកមុន ខ្ញុំចាំពីរម៉ោង",
+     "fr": "Ne me fais plus faux bond : la dernière fois, j'ai attendu deux heures.",
+     "opts": [
+      "ខកណាត់",
+      "ដាស់",
+      "បោស"
+     ],
+     "a": "ខកណាត់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Raene",
+      "H": "Kuray'bin"
+     },
+     "v": "f",
+     "line": "ម៉ោងប៉ុន្មានដែលយើងណាត់គ្នា?",
+     "fr": "On avait dit quelle heure ?",
+     "opts": [
+      "បួនកន្លះ តែឥឡូវប្រាំហើយ",
+      "បួននាក់ តែឥឡូវប្រាំហើយ",
+      "បួនគីឡូ តែឥឡូវប្រាំហើយ"
+     ],
+     "a": "បួនកន្លះ តែឥឡូវប្រាំហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Elle écoute de la musique en cuisinant.",
+     "words": [
+      "គាត់",
+      "ចម្អិនម្ហូបបណ្ដើរ",
+      "ស្ដាប់តន្ត្រី",
+      "បណ្ដើរ"
+     ],
+     "km": {
+      "fr": "ដៃកាន់វែក ត្រចៀកស្ដាប់ចម្រៀង។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « reporter » en khmer.",
+     "a": [
+      "លើកពេល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មិនលុបទេ គ្រាន់តែប្ដូរទៅថ្ងៃក្រោយ។ (លើក…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je t'ai attendu jusqu'au coucher du soleil. »",
+     "opts": [
+      "ខ្ញុំរង់ចាំអ្នករហូតដល់ថ្ងៃលិច",
+      "ខ្ញុំរង់ចាំអ្នករហូតដល់ថ្ងៃរះ",
+      "ខ្ញុំរង់ចាំអ្នកតាំងពីថ្ងៃលិច"
+     ],
+     "a": "ខ្ញុំរង់ចាំអ្នករហូតដល់ថ្ងៃលិច",
+     "km": {
+      "q": "ខ្ញុំមកដល់រសៀល។ មេឃប្រែពណ៌ក្រហម… អ្នកនៅតែមិនមក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមើលកាលវិភាគរួចហើយ ខ្ញុំទំនេរតែពេលព្រឹក",
+     "q": "Quand peut-il venir ?",
+     "opts": [
+      "seulement le matin",
+      "seulement le soir",
+      "n'importe quand"
+     ],
+     "a": "seulement le matin",
+     "km": {
+      "q": "គាត់មកបានពេលណា?",
+      "opts": [
+       "តែពេលព្រឹក",
+       "តែពេលល្ងាច",
+       "ពេលណាក៏បាន"
+      ],
+      "a": "តែពេលព្រឹក"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« On s'est quittés à onze heures et demie. »",
+     "toks": [
+      "យើងលាគ្នា",
+      "ម៉ោងដប់មួយ",
+      "គត់"
+     ],
+     "bad": 2,
+     "fix": "យើងលាគ្នាម៉ោងដប់មួយកន្លះ",
+     "km": {
+      "ctx": "នាឡិកា៖ ១១:៣០។ កន្លះម៉ោងមុនអធ្រាត្រ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សុំទោស ខ្ញុំត្រូវ___ណាត់ កូនខ្ញុំឈឺ",
+     "fr": "Désolé, je dois reporter, mon enfant est malade.",
+     "opts": [
+      "លើក",
+      "ណាត់",
+      "ដាស់"
+     ],
+     "a": "លើក"
+    },
+    {
+     "t": "c",
+     "q": "« Il travaille tout en parlant. »",
+     "opts": [
+      "គាត់ធ្វើការបណ្ដើរ និយាយបណ្ដើរ",
+      "គាត់ធ្វើការសិន រួចនិយាយ",
+      "គាត់ឈប់ធ្វើការ ដើម្បីនិយាយ"
+     ],
+     "a": "គាត់ធ្វើការបណ្ដើរ និយាយបណ្ដើរ",
+     "km": {
+      "q": "មាត់គាត់មិនឈប់ ដៃគាត់ក៏មិនឈប់ដែរ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Shindrell",
+      "H": "Senani Cœur-de-tonnerre"
+     },
+     "v": "f",
+     "line": "ចុះម្នាក់នោះ គាត់រង់ចាំនរណា?",
+     "fr": "Et {r:lui¦elle}, là-bas, {r:il¦elle} attend qui ?",
+     "opts": [
+      "គាត់ថា គាត់មានណាត់ តែមិនចាំថាជាមួយនរណាទេ",
+      "គាត់ថា គាត់មានឆ្មា តែមិនចាំថាពណ៌អ្វីទេ",
+      "គាត់ថា គាត់មានឆ័ត្រ តែមិនចាំថាភ្លៀងទេ"
+     ],
+     "a": "គាត់ថា គាត់មានណាត់ តែមិនចាំថាជាមួយនរណាទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Regarde l'emploi du temps avant de dire oui.",
+     "words": [
+      "មើល",
+      "កាលវិភាគ",
+      "មុន",
+      "និយាយថាបាន"
+     ],
+     "km": {
+      "fr": "ប្រហែលជាថ្ងៃនោះ អ្នករវល់។ ពិនិត្យសិន!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំញ៉ាំបណ្ដើរ ធ្វើការបណ្ដើរ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Le carnet des jours",
+   "giver": {
+    "A": "Tyrande Murmevent",
+    "H": "Varok Saurfang"
+   },
+   "story": "Dans la forêt, on a trouvé un carnet. Chaque page raconte la même journée, avec un peu moins de mots. Apprends à noter, à rappeler, à recommencer, et à décrire l'humeur de celui qui écrit.",
+   "km": {
+    "title": "កំណត់ហេតុរាល់ថ្ងៃ",
+    "story": "ក្នុងព្រៃ គេរកឃើញសៀវភៅតូចមួយ។ ទំព័រនីមួយៗនិទានពីថ្ងៃដដែល តែពាក្យតិចជាងមុនបន្តិច។ រៀនកត់ត្រា រំលឹក ធ្វើឡើងវិញ និងនិយាយពីអារម្មណ៍របស់អ្នកសរសេរ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Une page du carnet",
+     "title": "ទំព័រមួយនៃកំណត់ហេតុ",
+     "lines": [
+      "ព្រឹក៖ ខ្ញុំភ្ញាក់។ ខ្ញុំមិនស្គាល់បន្ទប់នេះទេ។ លើជញ្ជាំង មានអក្សររបស់ខ្ញុំ៖ « កុំខ្លាច »។",
+      "ថ្ងៃត្រង់៖ ខ្ញុំអានកំណត់ហេតុឡើងវិញ។ ដូច្នេះ ខ្ញុំដឹងថា ខ្ញុំជាអ្នកណា។",
+      "រសៀល៖ ខ្ញុំរក។",
+      "យប់៖ ខ្ញុំកត់ត្រា មុនពេលខ្ញុំភ្លេច។",
+      "ស្អែក៖ ចាប់ផ្ដើមម្ដងទៀត។"
+     ],
+     "km": {
+      "label": "កំណត់ហេតុ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que lit la personne au réveil ?",
+      "opts": [
+       "un message écrit de sa main",
+       "une lettre d'un ami",
+       "une carte de la région"
+      ],
+      "km": {
+       "q": "ពេលភ្ញាក់ គាត់អានអ្វី?",
+       "opts": [
+        "អក្សររបស់ខ្លួនឯង",
+        "សំបុត្រពីមិត្ត",
+        "ផែនទី"
+       ]
+      }
+     },
+     {
+      "q": "À quoi lui sert son carnet ?",
+      "opts": [
+       "à savoir qui elle est",
+       "à compter son argent",
+       "à apprendre une langue"
+      ],
+      "km": {
+       "q": "កំណត់ហេតុជួយគាត់ធ្វើអ្វី?",
+       "opts": [
+        "ដឹងថាខ្លួនជានរណា",
+        "រាប់លុយ",
+        "រៀនភាសា"
+       ]
+      }
+     },
+     {
+      "q": "Quand écrit-elle ?",
+      "opts": [
+       "la nuit, avant d'oublier",
+       "le matin, en se levant",
+       "à midi, en mangeant"
+      ],
+      "km": {
+       "q": "គាត់សរសេរពេលណា?",
+       "opts": [
+        "យប់ មុនភ្លេច",
+        "ព្រឹក ពេលក្រោក",
+        "ថ្ងៃត្រង់ ពេលញ៉ាំ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "កត់ត្រា",
+       "noter, prendre en note"
+      ],
+      [
+       "កំណត់ហេតុ",
+       "le journal, le carnet"
+      ],
+      [
+       "រំលឹក",
+       "rappeler (à quelqu'un)"
+      ],
+      [
+       "ម្ដងទៀត",
+       "encore une fois"
+      ],
+      [
+       "ធុញថប់",
+       "angoissé, oppressé"
+      ],
+      [
+       "ស្ងៀម",
+       "silencieux, sans bouger"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il faut tout recommencer. »",
+     "opts": [
+      "ត្រូវធ្វើឡើងវិញទាំងអស់",
+      "ត្រូវឈប់ធ្វើទាំងអស់",
+      "ធ្វើចប់ទាំងអស់ហើយ"
+     ],
+     "a": "ត្រូវធ្វើឡើងវិញទាំងអស់",
+     "km": {
+      "q": "យើងធ្វើខុសតាំងពីដំបូង។ ចាប់ផ្ដើមពីសូន្យម្ដងទៀត!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "សូមនិយាយម្ដងទៀត យឺតៗ ខ្ញុំកំពុងកត់ត្រា",
+     "q": "Que demande-t-il ?",
+     "opts": [
+      "de répéter plus lentement",
+      "de parler plus fort",
+      "d'écrire à sa place"
+     ],
+     "a": "de répéter plus lentement",
+     "km": {
+      "q": "គាត់សុំអ្វី?",
+      "opts": [
+       "និយាយឡើងវិញយឺតៗ",
+       "និយាយឲ្យខ្លាំង",
+       "សរសេរជំនួសគាត់"
+      ],
+      "a": "និយាយឡើងវិញយឺតៗ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tyrande Murmevent",
+      "H": "Varok Saurfang"
+     },
+     "v": "f",
+     "line": "អ្នកអាចរំលឹកខ្ញុំស្អែកបានទេ?",
+     "fr": "Tu peux me le rappeler demain ?",
+     "opts": [
+      "បាន ខ្ញុំកត់ត្រាទុកហើយ",
+      "បាន ខ្ញុំខ្ពស់ទុកហើយ",
+      "បាន ខ្ញុំងងុយទុកហើយ"
+     ],
+     "a": "បាន ខ្ញុំកត់ត្រាទុកហើយ"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំភ្លេច សូមអានម្ដង___",
+     "fr": "J'ai oublié, relis-le encore une fois.",
+     "opts": [
+      "ទៀត",
+      "វិញ",
+      "ភ្លាម"
+     ],
+     "a": "ទៀត"
+    },
+    {
+     "t": "o",
+     "fr": "Il reste silencieux toute la journée.",
+     "words": [
+      "គាត់",
+      "អង្គុយ",
+      "ស្ងៀម",
+      "ពេញមួយថ្ងៃ"
+     ],
+     "km": {
+      "fr": "មិននិយាយ មិនសើច មិនក្រោក។ គាត់មើលតែបង្អួច។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Vif",
+      "Lent"
+     ],
+     "items": [
+      [
+       "រហ័ស",
+       0
+      ],
+      [
+       "លឿន",
+       0
+      ],
+      [
+       "ភ្លាម",
+       0
+      ],
+      [
+       "ឧស្សាហ៍",
+       0
+      ],
+      [
+       "យឺតយ៉ាវ",
+       1
+      ],
+      [
+       "ងងុយ",
+       1
+      ],
+      [
+       "ខ្ជិល",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "លឿន",
+       "យឺត"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a relu la lettre trois fois. »",
+     "toks": [
+      "គាត់",
+      "អានសំបុត្រ",
+      "បណ្ដើរ",
+      "បីដង"
+     ],
+     "bad": 2,
+     "fix": "គាត់អានសំបុត្រឡើងវិញបីដង",
+     "km": {
+      "ctx": "ម្ដង ពីរដង បីដង… ហើយគាត់នៅតែមិនជឿ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « rappeler (à quelqu'un) » en khmer.",
+     "a": [
+      "រំលឹក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេភ្លេច។ យើងប្រាប់គេម្ដងទៀត ដើម្បីឲ្យគេចាំ។ (រំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមនិយាយម្ដងទៀត"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Note bien l'adresse. »",
+     "opts": [
+      "កត់ត្រាអាសយដ្ឋានឲ្យច្បាស់",
+      "ភ្លេចអាសយដ្ឋានចោល",
+      "ប្ដូរអាសយដ្ឋានឲ្យលឿន"
+     ],
+     "a": "កត់ត្រាអាសយដ្ឋានឲ្យច្បាស់",
+     "km": {
+      "q": "យកប៊ិច និងក្រដាសមក។ បើមិនសរសេរទេ អ្នកនឹងភ្លេច។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលយប់ ខ្ញុំធុញថប់ ហើយដើរចុះដើរឡើងក្នុងបន្ទប់",
+     "q": "Comment se sent-il la nuit ?",
+     "opts": [
+      "angoissé",
+      "joyeux",
+      "affamé"
+     ],
+     "a": "angoissé",
+     "km": {
+      "q": "ពេលយប់ គាត់មានអារម្មណ៍យ៉ាងម៉េច?",
+      "opts": [
+       "មិនស្រួលក្នុងចិត្ត",
+       "សប្បាយ",
+       "ឃ្លាន"
+      ],
+      "a": "មិនស្រួលក្នុងចិត្ត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ផ្ទះរលំហើយ យើងសាងសង់វា___",
+     "fr": "La maison s'est écroulée, on la reconstruit.",
+     "opts": [
+      "ឡើងវិញ",
+      "បណ្ដើរ",
+      "កន្លះ"
+     ],
+     "a": "ឡើងវិញ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Faldreas",
+      "H": "Pixel"
+     },
+     "v": "m",
+     "line": "គាត់ជាមនុស្សយ៉ាងម៉េច?",
+     "fr": "Comment est-il ?",
+     "opts": [
+      "រហ័ស តែស្ងៀម គាត់មិនសូវនិយាយទេ",
+      "កន្លះ តែស្រោច គាត់មិនសូវនិយាយទេ",
+      "អធ្រាត្រ តែបោស គាត់មិនសូវនិយាយទេ"
+     ],
+     "a": "រហ័ស តែស្ងៀម គាត់មិនសូវនិយាយទេ"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai passé deux heures à le chercher.",
+     "words": [
+      "ខ្ញុំ",
+      "ចំណាយពេល",
+      "ពីរម៉ោង",
+      "រកវា"
+     ],
+     "km": {
+      "fr": "ពីម៉ោងបី ដល់ម៉ោងប្រាំ… ហើយវានៅក្នុងហោប៉ៅខ្ញុំ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le journal, le carnet » en khmer.",
+     "a": [
+      "កំណត់ហេតុ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សៀវភៅដែលគេសរសេររាល់ថ្ងៃ ពីជីវិតខ្លួន។ (កំណត់…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Rappelle-moi de fermer la porte. »",
+     "opts": [
+      "រំលឹកខ្ញុំឲ្យបិទទ្វារផង",
+      "ហាមខ្ញុំមិនឲ្យបិទទ្វារ",
+      "សុំទោស ខ្ញុំបិទទ្វារហើយ"
+     ],
+     "a": "រំលឹកខ្ញុំឲ្យបិទទ្វារផង",
+     "km": {
+      "q": "ខ្ញុំភ្លេចញឹកញាប់។ មុនចេញ ប្រាប់ខ្ញុំម្ដងទៀតណា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ធ្វើអ្វីៗយឺតយ៉ាវ តែធ្វើបានល្អ",
+     "q": "Que dit-on de lui ?",
+     "opts": [
+      "il est lent, mais soigneux",
+      "il est rapide, mais distrait",
+      "il est paresseux et sale"
+     ],
+     "a": "il est lent, mais soigneux",
+     "km": {
+      "q": "គេនិយាយអ្វីពីគាត់?",
+      "opts": [
+       "យឺត តែល្អ",
+       "លឿន តែភ្លេច",
+       "ខ្ជិល ហើយកខ្វក់"
+      ],
+      "a": "យឺត តែល្អ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Essaie encore une fois ! »",
+     "toks": [
+      "សាក",
+      "ម្ដង",
+      "ហើយ"
+     ],
+     "bad": 2,
+     "fix": "សាកម្ដងទៀត",
+     "km": {
+      "ctx": "លើកទីមួយ មិនបាន។ កុំឈប់! លើកទីពីរ ប្រហែលជាបាន។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំរំខាន អង្គុយឲ្យ___សិន សត្វនឹងមក",
+     "fr": "Chut, reste tranquille, l'animal va venir.",
+     "opts": [
+      "ស្ងៀម",
+      "រហ័ស",
+      "កន្លះ"
+     ],
+     "a": "ស្ងៀម"
+    },
+    {
+     "t": "c",
+     "q": "« On a passé la journée à attendre. »",
+     "opts": [
+      "យើងចំណាយពេលពេញមួយថ្ងៃរង់ចាំ",
+      "យើងសន្សំពេលពេញមួយថ្ងៃ",
+      "យើងរង់ចាំតែមួយនាទី"
+     ],
+     "a": "យើងចំណាយពេលពេញមួយថ្ងៃរង់ចាំ",
+     "km": {
+      "q": "ពីព្រឹកដល់ល្ងាច អង្គុយលើកៅអី។ គ្មានអ្វីកើតឡើងទេ!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tyrande Murmevent",
+      "H": "Varok Saurfang"
+     },
+     "v": "f",
+     "line": "ម៉េចក៏ទំព័រទាំងអស់ដូចគ្នា?",
+     "fr": "Pourquoi toutes les pages sont-elles pareilles ?",
+     "opts": [
+      "ព្រោះអ្នកសរសេរមិនចាំថា បានសរសេររួចហើយ",
+      "ព្រោះអ្នកសរសេរមិនចាំថា បានសិតសក់រួចហើយ",
+      "ព្រោះអ្នកសរសេរមិនចាំថា បានខ្ពស់រួចហើយ"
+     ],
+     "a": "ព្រោះអ្នកសរសេរមិនចាំថា បានសរសេររួចហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Recopie cette phrase dans ton cahier.",
+     "words": [
+      "សរសេរ",
+      "ប្រយោគនេះ",
+      "ឡើងវិញ",
+      "ក្នុងសៀវភៅ"
+     ],
+     "km": {
+      "fr": "មើលក្ដារខៀន ហើយសរសេរដដែល។ កុំប្ដូរពាក្យ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំកត់ត្រារាល់ថ្ងៃ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Ursangous",
+   "H": "Capitaine des Sentinelles d'Aile-argent"
+  },
+  "story": {
+   "A": "L'ours a perdu le rythme des saisons : il se réveille chaque nuit, affamé, persuadé que c'est le printemps. Rends-lui la bonne heure.",
+   "H": "La capitaine tient un emploi du temps de fer, et tu n'y figures pas. À chaque relève, elle recommence l'assaut. Casse son rythme."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "stomp",
+    "name": "Réveil brutal",
+    "win": "tu roules sur le côté : riposte double",
+    "lose": "tu es étourdi, sans coup critique pendant 2 questions",
+    "km": {
+     "name": "ភ្ញាក់ខឹង",
+     "win": "អ្នករមៀលទៅម្ខាង៖ វាយតបពីរដង",
+     "lose": "អ្នកវិលមុខ ហើយគ្មានការវាយខ្លាំង (critique) ក្នុង ២ សំណួរ"
+    }
+   },
+   "H": {
+    "id": "warcry",
+    "name": "Relève de la garde",
+    "win": "tu brises la relève : riposte double",
+    "lose": "son prochain assaut frappe deux fois",
+    "km": {
+     "name": "ប្ដូរវេនយាម",
+     "win": "អ្នកបំបែកវេនយាម៖ វាយតបពីរដង",
+     "lose": "វាយលុកលើកក្រោយ វាវាយពីរដង"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "ខ្លាឃ្មុំនេះលែងស្គាល់រដូវ៖ រាល់យប់ វាភ្ញាក់ ឃ្លាន ហើយគិតថាដល់រដូវក្ដៅហើយ។ ប្រាប់វាម៉ោងឲ្យត្រូវ។",
+    "H": "មេបញ្ជាការមានកាលវិភាគតឹងណាស់ ហើយឈ្មោះអ្នកមិននៅក្នុងនោះទេ។ រាល់ពេលប្ដូរវេន គាត់វាយលុកឡើងវិញ។ បំបែកចង្វាក់របស់គាត់។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  17,
+  20
+ ],
+ "dungeon": "bfd"
+}

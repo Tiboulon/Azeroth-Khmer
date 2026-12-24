@@ -1,0 +1,1556 @@
+{
+ "id": "a1-05",
+ "code": "NG-05",
+ "title": "Les habits d'un autre",
+ "zone": {
+  "A": "Dun Morogh",
+  "H": "Baie-du-Butin"
+ },
+ "intro": {
+  "A": "À Kharanos, il pleut sur la neige. On distribue aux réfugiés les vêtements des soldats qui ne sont pas revenus. Chaque manteau garde la forme de quelqu'un. Et tous les ans, à la même date, {r:un acheteur¦une acheteuse} en armure noire passe commande.",
+  "H": "À la Baie-du-Butin, il pleut sur les pontons. On distribue aux réfugiés les vêtements des marins qui ne sont pas revenus. Chaque manteau garde la forme de quelqu'un. Et tous les ans, à la même date, {r:un acheteur¦une acheteuse} en armure noire passe commande."
+ },
+ "km": {
+  "title": "សំលៀកបំពាក់របស់អ្នកដទៃ",
+  "intro": {
+   "A": "នៅ Kharanos ភ្លៀងធ្លាក់លើព្រិល។ គេចែកសំលៀកបំពាក់របស់ទាហានដែលមិនបានត្រឡប់មកវិញ ឲ្យជនភៀសខ្លួន។ អាវនីមួយៗរក្សារូបរាងរបស់នរណាម្នាក់។ ហើយរាល់ឆ្នាំ ថ្ងៃដដែល មានមនុស្សពាក់អាវដែកខ្មៅមកទិញអាវមួយ។",
+   "H": "នៅ Baie-du-Butin ភ្លៀងធ្លាក់លើស្ពានឈើ។ គេចែកសំលៀកបំពាក់របស់អ្នកដើរសមុទ្រដែលមិនបានត្រឡប់មកវិញ ឲ្យជនភៀសខ្លួន។ អាវនីមួយៗរក្សារូបរាងរបស់នរណាម្នាក់។ ហើយរាល់ឆ្នាំ ថ្ងៃដដែល មានមនុស្សពាក់អាវដែកខ្មៅមកទិញអាវមួយ។"
+  }
+ },
+ "lexicon": [
+  [
+   "សំលៀកបំពាក់",
+   "les vêtements"
+  ],
+  [
+   "ទំហំ",
+   "la taille, la dimension"
+  ],
+  [
+   "រលុង",
+   "trop large, qui flotte"
+  ],
+  [
+   "តឹង",
+   "serré"
+  ],
+  [
+   "សមនឹង",
+   "aller bien à, convenir à"
+  ],
+  [
+   "រហែក",
+   "déchiré"
+  ],
+  [
+   "ប្រឡាក់",
+   "taché, sale"
+  ],
+  [
+   "ដេរ",
+   "coudre"
+  ],
+  [
+   "ឡេវ",
+   "le bouton"
+  ],
+  [
+   "ហោប៉ៅ",
+   "la poche"
+  ],
+  [
+   "ដៃអាវ",
+   "la manche"
+  ],
+  [
+   "ខ្សែក្រវាត់",
+   "la ceinture"
+  ],
+  [
+   "ក្រមា",
+   "le krama, l'écharpe à carreaux"
+  ],
+  [
+   "អំបោះ",
+   "le coton"
+  ],
+  [
+   "សូត្រ",
+   "la soie"
+  ],
+  [
+   "ឆ្នូត",
+   "rayé, la rayure"
+  ],
+  [
+   "ពណ៌ត្នោត",
+   "marron"
+  ],
+  [
+   "ពណ៌ទឹកក្រូច",
+   "orange (couleur)"
+  ],
+  [
+   "ពណ៌ផ្កាឈូក",
+   "rose"
+  ],
+  [
+   "ពណ៌ស្វាយ",
+   "violet"
+  ],
+  [
+   "មើលទៅ",
+   "avoir l'air"
+  ],
+  [
+   "ដូចជា",
+   "on dirait, comme si"
+  ],
+  [
+   "ពពក",
+   "le nuage"
+  ],
+  [
+   "អ័ព្ទ",
+   "le brouillard"
+  ],
+  [
+   "សើម",
+   "mouillé, humide"
+  ],
+  [
+   "ស្ងួត",
+   "sec"
+  ],
+  [
+   "រងា",
+   "avoir froid"
+  ],
+  [
+   "អង្សា",
+   "le degré"
+  ],
+  [
+   "ហាលខោអាវ",
+   "étendre le linge"
+  ],
+  [
+   "ម្លប់",
+   "l'ombre (abri du soleil)"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Trop grand pour moi",
+   "giver": {
+    "A": "Marchande de Kharanos",
+    "H": "Marchand de la Baie"
+   },
+   "story": "On t'a donné les vêtements d'un soldat disparu. Les manches tombent, la ceinture fait deux tours, et il manque trois boutons. Apprends à dire ce qui ne va pas dans un habit, et à le faire reprendre.",
+   "km": {
+    "title": "ធំពេកសម្រាប់ខ្ញុំ",
+    "story": "គេឲ្យសំលៀកបំពាក់របស់ទាហានដែលបាត់ខ្លួនមកអ្នក។ ដៃអាវវែងពេក ខ្សែក្រវាត់ព័ទ្ធពីរជុំ ហើយបាត់ឡេវបី។ រៀនប្រាប់ថាអាវខូចត្រង់ណា និងសុំគេកែ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Affiche de la couturière",
+     "title": "ជាងកាត់ដេរ",
+     "lines": [
+      "យើងទទួលដេរ និងជួសជុលសំលៀកបំពាក់គ្រប់យ៉ាង!",
+      "រហែក? យើងដេរ។ រលុង? យើងកាត់។ តឹង? យើងធ្វើឲ្យធំ។",
+      "ប្តូរឡេវ៖ ពីរពាន់រៀល។ កាត់ដៃអាវ៖ ប្រាំពាន់រៀល។",
+      "អាវដែក៖ សូមទោស យើងដេរដែកមិនបានទេ។",
+      "សំលៀកបំពាក់ទាហានដែលបាត់ខ្លួន៖ យើងធ្វើឲ្យដោយមិនយកលុយ។"
+     ],
+     "km": {
+      "label": "ផ្ទាំងប្រកាស"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que fait la couturière d'un habit trop large ?",
+      "opts": [
+       "elle le coupe",
+       "elle le teint",
+       "elle le revend"
+      ],
+      "km": {
+       "q": "បើអាវរលុង គេធ្វើអ្វី?",
+       "opts": [
+        "កាត់វា",
+        "ប្ដូរពណ៌វា",
+        "លក់វា"
+       ]
+      }
+     },
+     {
+      "q": "Que refuse-t-elle de reprendre ?",
+      "opts": [
+       "les armures",
+       "les manteaux d'enfants",
+       "les pantalons"
+      ],
+      "km": {
+       "q": "គេមិនទទួលអ្វី?",
+       "opts": [
+        "អាវដែក",
+        "អាវក្មេង",
+        "ខោ"
+       ]
+      }
+     },
+     {
+      "q": "Pour qui travaille-t-elle gratuitement ?",
+      "opts": [
+       "pour les vêtements des soldats disparus",
+       "pour les enfants du village",
+       "pour ses voisins"
+      ],
+      "km": {
+       "q": "គេធ្វើដោយមិនយកលុយសម្រាប់អ្វី?",
+       "opts": [
+        "សំលៀកបំពាក់ទាហានដែលបាត់",
+        "សំលៀកបំពាក់ក្មេង",
+        "សំលៀកបំពាក់អ្នកជិតខាង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រលុង",
+       "trop large, qui flotte"
+      ],
+      [
+       "តឹង",
+       "serré"
+      ],
+      [
+       "រហែក",
+       "déchiré"
+      ],
+      [
+       "ប្រឡាក់",
+       "taché, sale"
+      ],
+      [
+       "ឡេវ",
+       "le bouton"
+      ],
+      [
+       "ហោប៉ៅ",
+       "la poche"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ce pantalon est trop serré. »",
+     "opts": [
+      "ខោនេះតឹងពេក",
+      "ខោនេះរលុងពេក",
+      "ខោនេះថ្លៃពេក"
+     ],
+     "a": "ខោនេះតឹងពេក",
+     "km": {
+      "q": "ខ្ញុំញ៉ាំបាយច្រើនណាស់… ឥឡូវ ខ្ញុំបិទឡេវមិនបានទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អាវនេះស្អាត តែដៃអាវវែងដល់ម្រាមដៃខ្ញុំ",
+     "q": "Quel est le problème de cette chemise ?",
+     "opts": [
+      "les manches sont trop longues",
+      "il manque un bouton",
+      "la couleur est passée"
+     ],
+     "a": "les manches sont trop longues",
+     "km": {
+      "q": "អាវនេះមានបញ្ហាអី?",
+      "opts": [
+       "ដៃអាវវែងពេក",
+       "បាត់ឡេវ",
+       "ពណ៌មិនស្អាត"
+      ],
+      "a": "ដៃអាវវែងពេក"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Marchande de Kharanos",
+      "H": "Marchand de la Baie"
+     },
+     "v": "f",
+     "line": "អ្នកពាក់ទំហំអ្វី?",
+     "fr": "Quelle taille faites-vous ?",
+     "opts": [
+      "ទំហំតូច តែអាវនេះរលុងណាស់",
+      "ទំហំតូច តែអាវនេះឆ្ងាញ់ណាស់",
+      "ទំហំតូច តែអាវនេះឆ្ងាយណាស់"
+     ],
+     "a": "ទំហំតូច តែអាវនេះរលុងណាស់"
+    },
+    {
+     "t": "g",
+     "q": "អាវខ្ញុំ___ហើយ ខ្ញុំត្រូវការម្ជុល",
+     "fr": "Ma chemise est déchirée, il me faut une aiguille.",
+     "opts": [
+      "រហែក",
+      "សម",
+      "ស្ងួត"
+     ],
+     "a": "រហែក"
+    },
+    {
+     "t": "o",
+     "fr": "Il manque un bouton à cette veste.",
+     "words": [
+      "អាវធំនេះ",
+      "បាត់",
+      "ឡេវ",
+      "មួយ"
+     ],
+     "km": {
+      "fr": "មួយ ពីរ បី… បួនមិនមាន! នៅសល់តែអំបោះមួយសរសៃ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Sur le haut du corps",
+      "Sur le bas du corps"
+     ],
+     "items": [
+      [
+       "អាវ",
+       0
+      ],
+      [
+       "ក្រមា",
+       0
+      ],
+      [
+       "មួក",
+       0
+      ],
+      [
+       "ដៃអាវ",
+       0
+      ],
+      [
+       "ខោ",
+       1
+      ],
+      [
+       "សំពត់",
+       1
+      ],
+      [
+       "ស្បែកជើង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ខាងលើ",
+       "ខាងក្រោម"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette robe te va très bien. »",
+     "toks": [
+      "សំពត់នេះ",
+      "តឹង",
+      "អ្នក",
+      "ណាស់"
+     ],
+     "bad": 1,
+     "fix": "សំពត់នេះសមនឹងអ្នកណាស់",
+     "km": {
+      "ctx": "ស្អាតណាស់! ដូចជាគេដេរវាសម្រាប់អ្នក។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « coudre » en khmer.",
+     "a": [
+      "ដេរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើការជាមួយម្ជុល និងអំបោះ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខោនេះរលុងពេក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle a mis les clés dans sa poche. »",
+     "opts": [
+      "គាត់ដាក់កូនសោក្នុងហោប៉ៅ",
+      "គាត់ដាក់កូនសោក្នុងឡេវ",
+      "គាត់ដាក់កូនសោក្នុងដៃអាវ"
+     ],
+     "a": "គាត់ដាក់កូនសោក្នុងហោប៉ៅ",
+     "km": {
+      "q": "កូនសោមិនបាត់ទេ វានៅក្នុងខោរបស់គាត់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំស្គមជាងមុន ខោទាំងអស់ត្រូវការខ្សែក្រវាត់",
+     "q": "Pourquoi lui faut-il une ceinture ?",
+     "opts": [
+      "il a maigri",
+      "il a grandi",
+      "il a perdu son pantalon"
+     ],
+     "a": "il a maigri",
+     "km": {
+      "q": "ហេតុអីគាត់ត្រូវការខ្សែក្រវាត់?",
+      "opts": [
+       "ខោរលុងហើយ",
+       "គាត់ខ្ពស់ជាងមុន",
+       "គាត់បាត់ខោ"
+      ],
+      "a": "ខោរលុងហើយ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំពាក់អាវសថ្ងៃនេះ ដីនៅសើម វានឹង___",
+     "fr": "Ne mets pas de chemise blanche, le sol est mouillé, elle va se salir.",
+     "opts": [
+      "ប្រឡាក់",
+      "សម",
+      "តឹង"
+     ],
+     "a": "ប្រឡាក់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Maître bricoleur Overspark",
+      "H": "Scooty"
+     },
+     "v": "m",
+     "line": "អ្នកអាចជួសជុលអាវនេះបានទេ?",
+     "fr": "Vous pouvez réparer cette chemise ?",
+     "opts": [
+      "បាន ខ្ញុំដេរកន្លែងដែលរហែក",
+      "បាន ខ្ញុំចម្អិនកន្លែងដែលរហែក",
+      "បាន ខ្ញុំអានកន្លែងដែលរហែក"
+     ],
+     "a": "បាន ខ្ញុំដេរកន្លែងដែលរហែក"
+    },
+    {
+     "t": "o",
+     "fr": "Vous l'avez dans une taille plus grande ?",
+     "words": [
+      "មាន",
+      "ទំហំ",
+      "ធំជាងនេះ",
+      "ទេ?"
+     ],
+     "km": {
+      "fr": "អាវស្អាត តែតឹងពេក។ សួរអ្នកលក់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la poche » en khmer.",
+     "a": [
+      "ហោប៉ៅ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ កន្លែងដាក់លុយ ដាក់ទូរស័ព្ទ ក្នុងខោ ឬអាវ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il a raccourci les manches. »",
+     "opts": [
+      "គាត់កាត់ដៃអាវឲ្យខ្លី",
+      "គាត់ធ្វើដៃអាវឲ្យវែង",
+      "គាត់លាងដៃអាវឲ្យស្អាត"
+     ],
+     "a": "គាត់កាត់ដៃអាវឲ្យខ្លី",
+     "km": {
+      "q": "ពីមុន វាវែងដល់ម្រាមដៃ។ ឥឡូវ វាត្រឹមកដៃ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ស្បែកជើងនេះស្អាត តែតឹង ខ្ញុំដើរមិនបាន",
+     "q": "Que va-t-il sans doute faire ?",
+     "opts": [
+      "demander une pointure plus grande",
+      "les acheter tout de suite",
+      "les offrir à un ami"
+     ],
+     "a": "demander une pointure plus grande",
+     "km": {
+      "q": "គាត់ប្រហែលជាធ្វើអី?",
+      "opts": [
+       "សុំគូធំជាងនេះ",
+       "ទិញភ្លាម",
+       "ឲ្យមិត្ត"
+      ],
+      "a": "សុំគូធំជាងនេះ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mes vêtements sont tachés. »",
+     "toks": [
+      "សំលៀកបំពាក់",
+      "របស់ខ្ញុំ",
+      "ស្អាត",
+      "អស់"
+     ],
+     "bad": 2,
+     "fix": "សំលៀកបំពាក់របស់ខ្ញុំប្រឡាក់អស់",
+     "km": {
+      "ctx": "កាហ្វេធ្លាក់លើអាវ ហើយភក់លើខោ!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខោនេះធំពេក ខ្ញុំត្រូវការ___",
+     "fr": "Ce pantalon est trop grand, il me faut une ceinture.",
+     "opts": [
+      "ខ្សែក្រវាត់",
+      "ឆ័ត្រ",
+      "ឡេវ"
+     ],
+     "a": "ខ្សែក្រវាត់"
+    },
+    {
+     "t": "c",
+     "q": "« Ce chapeau ne te va pas. »",
+     "opts": [
+      "មួកនេះមិនសមនឹងអ្នកទេ",
+      "មួកនេះមិនថ្លៃសម្រាប់អ្នកទេ",
+      "មួកនេះមិនមែនរបស់អ្នកទេ"
+     ],
+     "a": "មួកនេះមិនសមនឹងអ្នកទេ",
+     "km": {
+      "q": "និយាយត្រង់ៗ៖ អ្នកពាក់វា ហើយគេសើចគ្រប់គ្នា។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Marchande de Kharanos",
+      "H": "Marchand de la Baie"
+     },
+     "v": "f",
+     "line": "អាវនេះជារបស់នរណា?",
+     "fr": "À qui est cette chemise ?",
+     "opts": [
+      "មិនដឹងទេ មានឈ្មោះដេរនៅក្នុង តែអានមិនដាច់",
+      "មិនដឹងទេ មានឈ្មោះចម្អិននៅក្នុង តែឆៅ",
+      "មិនដឹងទេ មានឈ្មោះឆ្លងនៅក្នុង តែហួស"
+     ],
+     "a": "មិនដឹងទេ មានឈ្មោះដេរនៅក្នុង តែអានមិនដាច់"
+    },
+    {
+     "t": "o",
+     "fr": "Ces vêtements sont trop grands pour un enfant.",
+     "words": [
+      "សំលៀកបំពាក់",
+      "នេះ",
+      "ធំពេក",
+      "សម្រាប់",
+      "ក្មេង"
+     ],
+     "km": {
+      "fr": "គាត់អាយុប្រាំឆ្នាំ។ អាវវែងដល់ដី!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អាវនេះបាត់ឡេវមួយ"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Une couleur qui n'existe pas",
+   "giver": {
+    "A": "Ozzie Togglevolt",
+    "H": "Nogg"
+   },
+   "story": "Un client veut une étoffe « de la couleur du soir ». Personne n'ose lui dire que ça ne se vend pas. Apprends à nuancer une couleur, à décrire un motif, et à dire de quoi une chose a l'air.",
+   "km": {
+    "title": "ពណ៌ដែលគ្មាន",
+    "story": "ភ្ញៀវម្នាក់ចង់បានក្រណាត់ « ពណ៌ដូចពេលល្ងាច »។ គ្មានអ្នកណាហ៊ានប្រាប់គាត់ថា គេមិនលក់ពណ៌នោះទេ។ រៀននិយាយពីពណ៌ ពីឆ្នូត និងនិយាយថា របស់មួយមើលទៅដូចជាអ្វី។"
+   },
+   "co": {
+    "title": "La couleur du soir",
+    "km": {
+     "title": "ពណ៌ពេលល្ងាច"
+    },
+    "lines": [
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "នេះពណ៌ទឹកក្រូច នេះពណ៌ផ្កាឈូក។ អ្នកចង់បានមួយណា?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "មិនមែនទេ។ ពណ៌ដែលនៅលើមេឃ មុនពេលងងឹត។"
+     },
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "ពណ៌ស្វាយ?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ស្វាយ… បាទ។ ស្វាយ។ ខ្ញុំចង់បានអាវតូចមួយ។"
+     },
+     {
+      "who": "Vendeuse",
+      "v": "f",
+      "km": "សម្រាប់អ្នក? វាតឹងណាស់!"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "សម្រាប់ក្មេងម្នាក់។ គាត់រងា។ ខ្ញុំសន្យាថា នឹងយកទៅឲ្យគាត់ មុនយប់។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Quelle couleur cherche-t-{r:il¦elle} ?",
+      "opts": [
+       "le violet",
+       "l'orange",
+       "le rose"
+      ],
+      "km": {
+       "q": "គាត់រកពណ៌អ្វី?",
+       "opts": [
+        "ពណ៌ស្វាយ",
+        "ពណ៌ទឹកក្រូច",
+        "ពណ៌ផ្កាឈូក"
+       ]
+      }
+     },
+     {
+      "q": "Pour qui est le vêtement ?",
+      "opts": [
+       "pour un enfant",
+       "pour {r:lui¦elle}",
+       "pour la vendeuse"
+      ],
+      "km": {
+       "q": "អាវសម្រាប់នរណា?",
+       "opts": [
+        "ក្មេងម្នាក់",
+        "ខ្លួនគាត់",
+        "អ្នកលក់"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi est-ce pressé ?",
+      "opts": [
+       "l'enfant a froid",
+       "le magasin ferme",
+       "il va pleuvoir"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់ប្រញាប់?",
+       "opts": [
+        "ក្មេងរងា",
+        "ហាងជិតបិទ",
+        "ជិតភ្លៀង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពណ៌ត្នោត",
+       "marron"
+      ],
+      [
+       "ពណ៌ទឹកក្រូច",
+       "orange (couleur)"
+      ],
+      [
+       "ពណ៌ផ្កាឈូក",
+       "rose"
+      ],
+      [
+       "ពណ៌ស្វាយ",
+       "violet"
+      ],
+      [
+       "ឆ្នូត",
+       "rayé, la rayure"
+      ],
+      [
+       "ក្រមា",
+       "le krama, l'écharpe à carreaux"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« On dirait qu'il va pleuvoir. »",
+     "opts": [
+      "ដូចជានឹងភ្លៀង",
+      "ទើបតែភ្លៀង",
+      "មិនដែលភ្លៀង"
+     ],
+     "a": "ដូចជានឹងភ្លៀង",
+     "km": {
+      "q": "មេឃខ្មៅ ខ្យល់ខ្លាំង។ ខ្ញុំគិតថា បន្តិចទៀតត្រូវការឆ័ត្រ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អាវនេះមើលទៅដូចសូត្រ តែធ្វើពីអំបោះទេ",
+     "q": "En quoi est cette chemise ?",
+     "opts": [
+      "en coton",
+      "en soie",
+      "en cuir"
+     ],
+     "a": "en coton",
+     "km": {
+      "q": "អាវនេះធ្វើពីអ្វី?",
+      "opts": [
+       "អំបោះ",
+       "សូត្រ",
+       "ស្បែក"
+      ],
+      "a": "អំបោះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ozzie Togglevolt",
+      "H": "Nogg"
+     },
+     "v": "m",
+     "line": "អ្នកចង់បានក្រមាពណ៌អ្វី?",
+     "fr": "Tu veux un krama de quelle couleur ?",
+     "opts": [
+      "ពណ៌ក្រហម មានឆ្នូតស",
+      "ពណ៌ប្រាំគីឡូ មានឆ្នូតស",
+      "ពណ៌ម៉ោងបី មានឆ្នូតស"
+     ],
+     "a": "ពណ៌ក្រហម មានឆ្នូតស"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___អស់កម្លាំង ប៉ុន្តែគាត់ថាមិនអីទេ",
+     "fr": "Il a l'air fatigué, mais il dit que ça va.",
+     "opts": [
+      "មើលទៅ",
+      "មើលកុន",
+      "ហាល"
+     ],
+     "a": "មើលទៅ"
+    },
+    {
+     "t": "o",
+     "fr": "Cette étoffe est plutôt violette.",
+     "words": [
+      "ក្រណាត់នេះ",
+      "រាង",
+      "ពណ៌ស្វាយ",
+      "បន្តិច"
+     ],
+     "km": {
+      "fr": "មិនមែនខៀវ មិនមែនក្រហម… នៅចន្លោះពីរ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Une matière",
+      "Une couleur"
+     ],
+     "items": [
+      [
+       "អំបោះ",
+       0
+      ],
+      [
+       "សូត្រ",
+       0
+      ],
+      [
+       "ស្បែក",
+       0
+      ],
+      [
+       "ដែក",
+       0
+      ],
+      [
+       "ពណ៌ត្នោត",
+       1
+      ],
+      [
+       "ពណ៌ស្វាយ",
+       1
+      ],
+      [
+       "ពណ៌ផ្កាឈូក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ធ្វើពី",
+       "ពណ៌"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le café est marron. »",
+     "toks": [
+      "កាហ្វេ",
+      "មាន",
+      "ពណ៌ទឹកក្រូច"
+     ],
+     "bad": 2,
+     "fix": "កាហ្វេមានពណ៌ត្នោត",
+     "km": {
+      "ctx": "ពណ៌ដូចដី ដូចឈើ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la soie » en khmer.",
+     "a": [
+      "សូត្រ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រណាត់ថ្លៃ ភ្លឺ និងទន់។ ធ្វើពីដង្កូវតូចៗ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ក្រមាមានឆ្នូតក្រហម"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle a l'air triste aujourd'hui. »",
+     "opts": [
+      "ថ្ងៃនេះ គាត់មើលទៅមិនសប្បាយចិត្តទេ",
+      "ថ្ងៃនេះ គាត់មើលទូរទស្សន៍សប្បាយណាស់",
+      "ថ្ងៃនេះ គាត់មើលមិនឃើញអ្វីទេ"
+     ],
+     "a": "ថ្ងៃនេះ គាត់មើលទៅមិនសប្បាយចិត្តទេ",
+     "km": {
+      "q": "គាត់មិនញញឹម មិននិយាយ ហើយមើលដីតែម្ដង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំយកអាវឆ្នូតពណ៌ខៀវស មិនយកអាវផ្កាទេ",
+     "q": "Laquelle choisit-il ?",
+     "opts": [
+      "la rayée bleu et blanc",
+      "celle à fleurs",
+      "la bleue unie"
+     ],
+     "a": "la rayée bleu et blanc",
+     "km": {
+      "q": "គាត់យកអាវមួយណា?",
+      "opts": [
+       "អាវមានឆ្នូត",
+       "អាវមានផ្កា",
+       "អាវខៀវគ្មានឆ្នូត"
+      ],
+      "a": "អាវមានឆ្នូត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ក្លិននេះ___បាយខ្លោច",
+     "fr": "On dirait une odeur de riz brulé.",
+     "opts": [
+      "ដូចជា",
+      "សម",
+      "តឹង"
+     ],
+     "a": "ដូចជា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Brann Barbe-de-bronze",
+      "H": "Capitaine Krazz"
+     },
+     "v": "m",
+     "line": "ម៉េចក៏អ្នកពាក់ក្រមាលើក្បាល?",
+     "fr": "Pourquoi portes-tu un krama sur la tête ?",
+     "opts": [
+      "វាការពារខ្ញុំពីកម្ដៅថ្ងៃ",
+      "វាប្រាប់ខ្ញុំពីម៉ោងថ្ងៃត្រង់",
+      "វាជួលខ្ញុំពីរថ្ងៃ"
+     ],
+     "a": "វាការពារខ្ញុំពីកម្ដៅថ្ងៃ"
+    },
+    {
+     "t": "o",
+     "fr": "Le ciel est orange et rose.",
+     "words": [
+      "មេឃ",
+      "ពណ៌ទឹកក្រូច",
+      "និង",
+      "ពណ៌ផ្កាឈូក"
+     ],
+     "km": {
+      "fr": "ព្រះអាទិត្យជិតលិចហើយ។ មើល! ស្អាតណាស់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « violet » en khmer.",
+     "a": [
+      "ពណ៌ស្វាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ក្រហម + ខៀវ = ?"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« On dirait un enfant. »",
+     "opts": [
+      "គាត់ដូចជាក្មេង",
+      "គាត់មានក្មេង",
+      "គាត់រកក្មេង"
+     ],
+     "a": "គាត់ដូចជាក្មេង",
+     "km": {
+      "q": "គាត់អាយុសាមសិប តែគាត់លេងទឹក ហើយសើចឥតឈប់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពីចម្ងាយ វាមើលទៅដូចជាមាស តែវាគ្រាន់តែជាដែកលាបពណ៌",
+     "q": "Qu'est-ce que c'est, en réalité ?",
+     "opts": [
+      "du fer peint",
+      "de l'or",
+      "du bois"
+     ],
+     "a": "du fer peint",
+     "km": {
+      "q": "តាមពិត វាជាអ្វី?",
+      "opts": [
+       "ដែក",
+       "មាស",
+       "ឈើ"
+      ],
+      "a": "ដែក"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Cette écharpe est en coton. »",
+     "toks": [
+      "ក្រមានេះ",
+      "ធ្វើពី",
+      "ដែក"
+     ],
+     "bad": 2,
+     "fix": "ក្រមានេះធ្វើពីអំបោះ",
+     "km": {
+      "ctx": "វាទន់ ស្រាល ហើយលាងស្រួល។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ទឹកក្រូចមាន___",
+     "fr": "Une orange, c'est orange.",
+     "opts": [
+      "ពណ៌ទឹកក្រូច",
+      "ពណ៌ស្វាយ",
+      "ពណ៌ផ្កាឈូក"
+     ],
+     "a": "ពណ៌ទឹកក្រូច"
+    },
+    {
+     "t": "c",
+     "q": "« Ta chemise est un peu trop voyante. »",
+     "opts": [
+      "អាវអ្នករាងភ្លឺពេកបន្តិច",
+      "អាវអ្នករាងចាស់ពេកបន្តិច",
+      "អាវអ្នករាងសើមពេកបន្តិច"
+     ],
+     "a": "អាវអ្នករាងភ្លឺពេកបន្តិច",
+     "km": {
+      "q": "ពណ៌លឿងខ្លាំង! គេឃើញអ្នកពីចម្ងាយមួយគីឡូម៉ែត្រ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Ozzie Togglevolt",
+      "H": "Nogg"
+     },
+     "v": "m",
+     "line": "រូបនេះមើលទៅដូចជាអ្វី?",
+     "fr": "Ce dessin, on dirait quoi ?",
+     "opts": [
+      "ដូចជាផ្ទះមួយមានទ្វារបើក",
+      "ដូចជាម៉ោងប្រាំបីមានទ្វារបើក",
+      "ដូចជាថ្ងៃសៅរ៍មានទ្វារបើក"
+     ],
+     "a": "ដូចជាផ្ទះមួយមានទ្វារបើក"
+    },
+    {
+     "t": "o",
+     "fr": "Il porte toujours le même krama rouge.",
+     "words": [
+      "គាត់",
+      "ពាក់",
+      "ក្រមាក្រហម",
+      "ដដែល",
+      "រាល់ថ្ងៃ"
+     ],
+     "km": {
+      "fr": "ថ្ងៃច័ន្ទ ថ្ងៃអង្គារ ថ្ងៃពុធ… មិនដែលប្ដូរទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់មើលទៅអស់កម្លាំង"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Rien ne sèche ici",
+   "giver": {
+    "A": "Brann Barbe-de-bronze",
+    "H": "Capitaine Krazz"
+   },
+   "story": "Il pleut depuis neuf jours. Le linge moisit, les bottes flottent, et le brouillard avale les éclaireurs. Apprends à parler du temps comme quelqu'un qui doit y survivre : les degrés, l'humidité, ce qu'il faut protéger.",
+   "km": {
+    "title": "គ្មានអ្វីស្ងួតទេ",
+    "story": "ភ្លៀងប្រាំបួនថ្ងៃហើយ។ ខោអាវស្អុយ ស្បែកជើងអណ្ដែតទឹក ហើយអ័ព្ទលេបអ្នកឈ្លប។ រៀននិយាយពីអាកាសធាតុ ដូចអ្នកដែលត្រូវរស់ជាមួយវា៖ អង្សា សើម ស្ងួត និងអ្វីដែលត្រូវការពារ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Bulletin du poste de garde",
+     "title": "របាយការណ៍អាកាសធាតុ",
+     "lines": [
+      "ថ្ងៃទីប្រាំបួន។ ភ្លៀង។ អ័ព្ទ។ ប្រាំមួយអង្សា។",
+      "អ្នកយាមពីរនាក់ឈឺ ព្រោះអាវសើម។ យើងលែងមានអាវស្ងួតទៀតហើយ។",
+      "ម៉ោងបីទៀបភ្លឺ ខ្ញុំឮសំឡេងជើង។ ខ្ញុំបើកទ្វារ គ្មានអ្នកណាទេ។",
+      "នៅលើដី មានអាវធំដប់ ស្ងួត និងបត់យ៉ាងស្អាត។",
+      "អាវតូចមួយនៅខាងលើគេ ពណ៌ស្វាយ។ នៅទីនេះ គ្មានក្មេងទេ។"
+     ],
+     "km": {
+      "label": "របាយការណ៍"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi les gardes sont-ils malades ?",
+      "opts": [
+       "leurs vêtements sont mouillés",
+       "ils ont mal mangé",
+       "ils ne dorment pas"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកយាមឈឺ?",
+       "opts": [
+        "ខោអាវសើម",
+        "ហូបមិនបានល្អ",
+        "មិនបានគេង"
+       ]
+      }
+     },
+     {
+      "q": "Qu'a-t-on déposé devant la porte ?",
+      "opts": [
+       "des manteaux secs",
+       "du bois",
+       "une lettre"
+      ],
+      "km": {
+       "q": "គេទុកអ្វីនៅមុខទ្វារ?",
+       "opts": [
+        "អាវធំស្ងួត",
+        "អុស",
+        "សំបុត្រ"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui étonne le garde ?",
+      "opts": [
+       "un vêtement d'enfant, là où il n'y a pas d'enfant",
+       "le nombre de manteaux",
+       "la couleur du ciel"
+      ],
+      "km": {
+       "q": "អ្វីធ្វើឲ្យអ្នកយាមឆ្ងល់?",
+       "opts": [
+        "អាវក្មេង តែគ្មានក្មេង",
+        "ចំនួនអាវ",
+        "ពណ៌មេឃ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពពក",
+       "le nuage"
+      ],
+      [
+       "អ័ព្ទ",
+       "le brouillard"
+      ],
+      [
+       "សើម",
+       "mouillé, humide"
+      ],
+      [
+       "ស្ងួត",
+       "sec"
+      ],
+      [
+       "រងា",
+       "avoir froid"
+      ],
+      [
+       "អង្សា",
+       "le degré"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Le linge n'est pas encore sec. »",
+     "opts": [
+      "ខោអាវមិនទាន់ស្ងួតទេ",
+      "ខោអាវមិនទាន់រហែកទេ",
+      "ខោអាវមិនទាន់លក់ទេ"
+     ],
+     "a": "ខោអាវមិនទាន់ស្ងួតទេ",
+     "km": {
+      "q": "ភ្លៀងពីព្រឹក។ ខ្ញុំប៉ះអាវ… វានៅត្រជាក់ ហើយមានទឹក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ព្រឹកនេះមានអ័ព្ទ ខ្ញុំមើលមិនឃើញសូម្បីតែដៃខ្ញុំ",
+     "q": "Pourquoi n'y voit-il rien ?",
+     "opts": [
+      "à cause du brouillard",
+      "parce qu'il fait nuit",
+      "à cause de la fumée"
+     ],
+     "a": "à cause du brouillard",
+     "km": {
+      "q": "ហេតុអីគាត់មើលមិនឃើញ?",
+      "opts": [
+       "មានអ័ព្ទ",
+       "យប់ហើយ",
+       "មានផ្សែង"
+      ],
+      "a": "មានអ័ព្ទ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Brann Barbe-de-bronze",
+      "H": "Capitaine Krazz"
+     },
+     "v": "m",
+     "line": "នៅខាងក្រៅប៉ុន្មានអង្សា?",
+     "fr": "Combien de degrés dehors ?",
+     "opts": [
+      "ប្រាំអង្សា ពាក់អាវពីរផង",
+      "ប្រាំគីឡូ ពាក់អាវពីរផង",
+      "ប្រាំនាក់ ពាក់អាវពីរផង"
+     ],
+     "a": "ប្រាំអង្សា ពាក់អាវពីរផង"
+    },
+    {
+     "t": "g",
+     "q": "បិទបង្អួចផង ខ្ញុំ___ណាស់",
+     "fr": "Ferme la fenêtre, j'ai très froid.",
+     "opts": [
+      "រងា",
+      "សើម",
+      "ពពក"
+     ],
+     "a": "រងា"
+    },
+    {
+     "t": "o",
+     "fr": "Étends le linge avant qu'il ne pleuve.",
+     "words": [
+      "ហាលខោអាវ",
+      "មុន",
+      "ពេល",
+      "ភ្លៀង"
+     ],
+     "km": {
+      "fr": "ឥឡូវនៅមានថ្ងៃ។ ប៉ុន្តែ ពពកខ្មៅមកហើយ។ លឿនឡើង!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Il fait beau",
+      "Il fait mauvais"
+     ],
+     "items": [
+      [
+       "មេឃស្រឡះ",
+       0
+      ],
+      [
+       "មានថ្ងៃ",
+       0
+      ],
+      [
+       "ខោអាវស្ងួត",
+       0
+      ],
+      [
+       "គ្មានពពក",
+       0
+      ],
+      [
+       "អ័ព្ទ",
+       1
+      ],
+      [
+       "ព្យុះ",
+       1
+      ],
+      [
+       "ភ្លៀងខ្លាំង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អាកាសធាតុល្អ",
+       "អាកាសធាតុអាក្រក់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mes chaussures sont mouillées. »",
+     "toks": [
+      "ស្បែកជើង",
+      "របស់ខ្ញុំ",
+      "ស្ងួត",
+      "អស់"
+     ],
+     "bad": 2,
+     "fix": "ស្បែកជើងរបស់ខ្ញុំសើមអស់",
+     "km": {
+      "ctx": "ខ្ញុំដើរកាត់ទឹក។ ពេលខ្ញុំដើរ គេឮ ផ្លុក ផ្លុក!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le nuage » en khmer.",
+     "a": [
+      "ពពក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ វានៅលើមេឃ ពណ៌ស ឬប្រផេះ។ ពេលវាខ្មៅ ភ្លៀងនឹងធ្លាក់។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំរងាណាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il fait trente-cinq degrés à l'ombre. »",
+     "opts": [
+      "នៅក្រោមម្លប់ សាមសិបប្រាំអង្សា",
+      "នៅក្រោមម្លប់ សាមសិបប្រាំម៉ែត្រ",
+      "នៅក្រោមម្លប់ សាមសិបប្រាំនាទី"
+     ],
+     "a": "នៅក្រោមម្លប់ សាមសិបប្រាំអង្សា",
+     "km": {
+      "q": "ក្ដៅណាស់! សូម្បីតែក្រោមដើមឈើក៏ក្ដៅដែរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំទុកអាវនៅក្រៅ អ័ព្ទយប់ធ្វើឲ្យវាសើមវិញ",
+     "q": "Pourquoi rentrer la chemise ?",
+     "opts": [
+      "l'humidité de la nuit la mouillerait",
+      "quelqu'un pourrait la voler",
+      "le soleil abime la couleur"
+     ],
+     "a": "l'humidité de la nuit la mouillerait",
+     "km": {
+      "q": "ហេតុអីត្រូវយកអាវចូល?",
+      "opts": [
+       "យប់ធ្វើឲ្យវាសើម",
+       "មានគេលួច",
+       "ថ្ងៃធ្វើឲ្យខូចពណ៌"
+      ],
+      "a": "យប់ធ្វើឲ្យវាសើម"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ពាក់អាវនេះ វា___អ្នកពីភ្លៀង",
+     "fr": "Mets ce manteau, il te protège de la pluie.",
+     "opts": [
+      "ការពារ",
+      "ហាល",
+      "ដេរ"
+     ],
+     "a": "ការពារ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Montagnard Thorgas",
+      "H": "Baron Revilgaz"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកញ័រ?",
+     "fr": "Pourquoi trembles-tu ?",
+     "opts": [
+      "ខ្ញុំរងា អាវខ្ញុំសើមអស់",
+      "ខ្ញុំក្ដៅ អាវខ្ញុំស្ងួតអស់",
+      "ខ្ញុំឃ្លាន អាវខ្ញុំអស់លុយ"
+     ],
+     "a": "ខ្ញុំរងា អាវខ្ញុំសើមអស់"
+    },
+    {
+     "t": "o",
+     "fr": "Les nuages cachent la montagne.",
+     "words": [
+      "ពពក",
+      "បាំង",
+      "ភ្នំ",
+      "ទាំងមូល"
+     ],
+     "km": {
+      "fr": "ម្សិលមិញ ខ្ញុំឃើញវាច្បាស់។ ថ្ងៃនេះ នៅសល់តែពណ៌ស។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le brouillard » en khmer.",
+     "a": [
+      "អ័ព្ទ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពពកដែលនៅលើដី។ អ្នកបើកឡានត្រូវទៅយឺតៗ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Garde tes pieds au sec. »",
+     "opts": [
+      "កុំឲ្យជើងសើម",
+      "កុំឲ្យជើងឈឺ",
+      "កុំឲ្យជើងធំ"
+     ],
+     "a": "កុំឲ្យជើងសើម",
+     "km": {
+      "q": "ពាក់ស្បែកជើងវែង ហើយកុំដើរក្នុងទឹក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "អាកាសធាតុនឹងស្រឡះនៅថ្ងៃព្រហស្បតិ៍ យើងចាំហាលខោអាវថ្ងៃនោះ",
+     "q": "Quand vont-ils étendre le linge ?",
+     "opts": [
+      "jeudi",
+      "aujourd'hui",
+      "dimanche"
+     ],
+     "a": "jeudi",
+     "km": {
+      "q": "ពួកគេហាលខោអាវថ្ងៃណា?",
+      "opts": [
+       "ថ្ងៃព្រហស្បតិ៍",
+       "ថ្ងៃនេះ",
+       "ថ្ងៃអាទិត្យ"
+      ],
+      "a": "ថ្ងៃព្រហស្បតិ៍"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il faisait très froid cette nuit-là. »",
+     "toks": [
+      "យប់នោះ",
+      "អាកាសធាតុ",
+      "ក្ដៅ",
+      "ណាស់"
+     ],
+     "bad": 2,
+     "fix": "យប់នោះអាកាសធាតុត្រជាក់ណាស់",
+     "km": {
+      "ctx": "យើងបង្កាត់ភ្លើង ហើយពាក់ក្រមាពីរ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខោអាវនៅ___ កុំទាន់ពាក់",
+     "fr": "Le linge est encore mouillé, ne le mets pas tout de suite.",
+     "opts": [
+      "សើម",
+      "ស្ងួត",
+      "សម"
+     ],
+     "a": "សើម"
+    },
+    {
+     "t": "c",
+     "q": "« On dirait que le ciel se dégage. »",
+     "opts": [
+      "មើលទៅ មេឃដូចជាស្រឡះវិញហើយ",
+      "មើលទៅ មេឃដូចជាធ្លាក់មកហើយ",
+      "មើលទៅ មេឃដូចជាចាស់ហើយ"
+     ],
+     "a": "មើលទៅ មេឃដូចជាស្រឡះវិញហើយ",
+     "km": {
+      "q": "ពពកទៅឆ្ងាយ។ មានពន្លឺថ្ងៃបន្តិចហើយ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Brann Barbe-de-bronze",
+      "H": "Capitaine Krazz"
+     },
+     "v": "m",
+     "line": "នរណាទុកអាវធំនេះនៅមុខទ្វារ?",
+     "fr": "Qui a laissé ce manteau devant la porte ?",
+     "opts": [
+      "មិនដឹងទេ តែវាស្ងួត ហើយនៅក្ដៅ",
+      "មិនដឹងទេ តែវាឆ្អិន ហើយនៅឆៅ",
+      "មិនដឹងទេ តែវាលឿន ហើយនៅឆ្ងាយ"
+     ],
+     "a": "មិនដឹងទេ តែវាស្ងួត ហើយនៅក្ដៅ"
+    },
+    {
+     "t": "o",
+     "fr": "Mets ton manteau, sinon tu auras froid.",
+     "words": [
+      "ពាក់អាវធំ",
+      "ទៅ",
+      "បើមិនដូច្នោះទេ",
+      "នឹងរងា"
+     ],
+     "km": {
+      "fr": "ខាងក្រៅ ព្រិលធ្លាក់ ហើយអ្នកពាក់តែអាវស្ដើង!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "អាវខ្ញុំសើមអស់ហើយ"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Lépreux de Gnomeregan enragé",
+   "H": "Pirate des Voiles-Sanglantes"
+  },
+  "story": {
+   "A": "Il porte trois manteaux volés l'un sur l'autre, et il en veut un quatrième : le tien. Nomme chaque pièce de tissu, et reprends-la.",
+   "H": "Il porte trois manteaux volés l'un sur l'autre, et il en veut un quatrième : le tien. Nomme chaque pièce de tissu, et reprends-la."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "roar",
+    "name": "Quinte radioactive",
+    "win": "tu retiens ton souffle : riposte double",
+    "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)",
+    "km": {
+     "name": "ក្អកពុល",
+     "win": "អ្នកទប់ដង្ហើម៖ វាយតបពីរដង",
+     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលតែ ៨ វិនាទី (យូរជាងនេះ បើត្រូវសរសេរ)"
+    }
+   },
+   "H": {
+    "id": "volley",
+    "name": "Lames de jet",
+    "win": "tu te caches derrière un ballot : riposte double",
+    "lose": "trois projectiles de 8 PV, chacun esquivable",
+    "km": {
+     "name": "គប់កាំបិត",
+     "win": "អ្នកពួនក្រោយបាវក្រណាត់៖ វាយតបពីរដង",
+     "lose": "កាំបី ម្ដង 8 PV តែអ្នកអាចគេចបាន"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "វាពាក់អាវលួចបីជាន់ ហើយវាចង់បានអាវទីបួន៖ អាវរបស់អ្នក។ ប្រាប់ឈ្មោះក្រណាត់នីមួយៗ ហើយយកវាមកវិញ។",
+    "H": "វាពាក់អាវលួចបីជាន់ ហើយវាចង់បានអាវទីបួន៖ អាវរបស់អ្នក។ ប្រាប់ឈ្មោះក្រណាត់នីមួយៗ ហើយយកវាមកវិញ។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  14,
+  17
+ ],
+ "dungeon": "gnomer"
+}

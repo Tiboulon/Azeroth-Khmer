@@ -1,0 +1,1556 @@
+{
+ "id": "a1-10",
+ "code": "NG-10",
+ "title": "Ce que je sais faire",
+ "zone": {
+  "A": "Forgefer (Grande Forge)",
+  "H": "Tanaris (Gadgetzan)"
+ },
+ "intro": {
+  "A": "À Forgefer, on prépare un tournoi. Les juges ne demandent ni titre ni argent : seulement ce que tu sais faire. Sur la liste, le nom d'en face a été écrit d'une main qui tremble.",
+  "H": "À Gadgetzan, on prépare un tournoi. Les juges ne demandent ni titre ni argent : seulement ce que tu sais faire. Sur la liste, le nom d'en face a été écrit d'une main qui tremble."
+ },
+ "km": {
+  "title": "អ្វីដែលខ្ញុំចេះធ្វើ",
+  "intro": {
+   "A": "នៅ Forgefer គេរៀបចំការប្រកួតមួយ។ ចៅក្រមមិនសុំងារ មិនសុំលុយទេ៖ គេសួរតែអ្វីដែលអ្នកចេះធ្វើ។ នៅក្នុងបញ្ជី ឈ្មោះទល់មុខឈ្មោះអ្នក សរសេរដោយដៃដែលញ័រ។",
+   "H": "នៅ Gadgetzan គេរៀបចំការប្រកួតមួយ។ ចៅក្រមមិនសុំងារ មិនសុំលុយទេ៖ គេសួរតែអ្វីដែលអ្នកចេះធ្វើ។ នៅក្នុងបញ្ជី ឈ្មោះទល់មុខឈ្មោះអ្នក សរសេរដោយដៃដែលញ័រ។"
+  }
+ },
+ "lexicon": [
+  [
+   "ឯកទេស",
+   "le spécialiste, spécialisé"
+  ],
+  [
+   "សមត្ថភាព",
+   "la compétence, la capacité"
+  ],
+  [
+   "ចំណុចខ្លាំង",
+   "le point fort"
+  ],
+  [
+   "ចំណុចខ្សោយ",
+   "le point faible"
+  ],
+  [
+   "ឆ្លាត",
+   "intelligent"
+  ],
+  [
+   "មិនត្រឹមតែ",
+   "non seulement"
+  ],
+  [
+   "ប៉ិនប្រសប់",
+   "habile, doué"
+  ],
+  [
+   "ពន្យល់",
+   "expliquer"
+  ],
+  [
+   "បង្ហាញ",
+   "montrer"
+  ],
+  [
+   "តំណែង",
+   "le poste, la fonction"
+  ],
+  [
+   "ឡើងតំណែង",
+   "être promu"
+  ],
+  [
+   "ថ្ងៃផុតកំណត់",
+   "la date limite"
+  ],
+  [
+   "ហត្ថលេខា",
+   "la signature"
+  ],
+  [
+   "ចរចា",
+   "négocier"
+  ],
+  [
+   "សហការ",
+   "collaborer"
+  ],
+  [
+   "ភារកិច្ច",
+   "le devoir, la tâche à remplir"
+  ],
+  [
+   "សន្យា",
+   "promettre"
+  ],
+  [
+   "ទស្សនិកជន",
+   "le public, les spectateurs"
+  ],
+  [
+   "លាលែង",
+   "démissionner"
+  ],
+  [
+   "ប្រកួត",
+   "concourir, s'affronter"
+  ],
+  [
+   "ឈ្នះ",
+   "gagner"
+  ],
+  [
+   "ចាញ់",
+   "perdre"
+  ],
+  [
+   "រង្វាន់",
+   "le prix, la récompense"
+  ],
+  [
+   "បេសកកម្ម",
+   "la mission"
+  ],
+  [
+   "គូប្រកួត",
+   "l'adversaire"
+  ],
+  [
+   "ស៊ូ",
+   "préférer (endurer), plutôt"
+  ],
+  [
+   "ចេះតែ",
+   "sans arrêt"
+  ],
+  [
+   "ចុះចាញ់",
+   "abandonner, se rendre"
+  ],
+  [
+   "ជើងឯក",
+   "le champion, la championne"
+  ],
+  [
+   "ច្បាប់លេង",
+   "la règle du jeu"
+  ]
+ ],
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Dis-moi ce que tu vaux",
+   "giver": {
+    "A": "Historien Karnik",
+    "H": "Ingénieur en chef Bilgewhizzle"
+   },
+   "story": "Le tournoi ne prend pas n'importe qui : il faut présenter ses points forts, avouer un point faible, et prouver le tout. Apprends à parler de tes compétences sans te vanter, et à dire « non seulement… mais aussi ».",
+   "km": {
+    "title": "អ្នកមានសមត្ថភាពអ្វី",
+    "story": "ការប្រកួតមិនទទួលគ្រប់គ្នាទេ៖ ត្រូវប្រាប់ចំណុចខ្លាំង សារភាពចំណុចខ្សោយមួយ ហើយបង្ហាញឲ្យគេឃើញ។ រៀននិយាយពីសមត្ថភាព ដោយមិនអួត ហើយនិយាយថា « មិនត្រឹមតែ… ថែមទាំង »។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Fiche d'inscription",
+     "title": "ប័ណ្ណចុះឈ្មោះ",
+     "lines": [
+      "ការប្រកួតធំ។ ឈ្មោះ៖ ……",
+      "ចំណុចខ្លាំង៖ អ្នកប្រកួតមិនត្រឹមតែត្រូវមានកម្លាំងទេ ថែមទាំងត្រូវចេះឆ្លើយសំណួរ។",
+      "ចំណុចខ្សោយ៖ សរសេរមួយ ដោយស្មោះត្រង់។",
+      "អ្នកចុះឈ្មោះមុន បានសរសេរ៖ ឈ្មោះ៖ ខ្ញុំមិនប្រាកដទេ។ ចំណុចខ្លាំង៖ ខ្ញុំមិនដែលចុះចាញ់។ ចំណុចខ្សោយ៖ ខ្ញុំភ្លេច។",
+      "ចំណាំរបស់ចៅក្រម៖ អនុញ្ញាតឲ្យចូល។"
+     ],
+     "km": {
+      "label": "ចុះឈ្មោះ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il, en plus de la force ?",
+      "opts": [
+       "savoir répondre aux questions",
+       "avoir un cheval",
+       "connaitre le juge"
+      ],
+      "km": {
+       "q": "ក្រៅពីកម្លាំង ត្រូវការអ្វី?",
+       "opts": [
+        "ចេះឆ្លើយសំណួរ",
+        "មានសេះ",
+        "ស្គាល់ចៅក្រម"
+       ]
+      }
+     },
+     {
+      "q": "Quel est le point fort de l'inscrit précédent ?",
+      "opts": [
+       "ne jamais abandonner",
+       "courir vite",
+       "avoir une bonne mémoire"
+      ],
+      "km": {
+       "q": "ចំណុចខ្លាំងរបស់អ្នកចុះឈ្មោះមុនជាអ្វី?",
+       "opts": [
+        "មិនដែលចុះចាញ់",
+        "រត់លឿន",
+        "ចាំល្អ"
+       ]
+      }
+     },
+     {
+      "q": "Que décide le juge ?",
+      "opts": [
+       "de l'accepter",
+       "de le refuser",
+       "d'attendre une réponse"
+      ],
+      "km": {
+       "q": "ចៅក្រមសម្រេចយ៉ាងម៉េច?",
+       "opts": [
+        "ឲ្យចូល",
+        "មិនឲ្យចូល",
+        "រង់ចាំចម្លើយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ឯកទេស",
+       "le spécialiste, spécialisé"
+      ],
+      [
+       "សមត្ថភាព",
+       "la compétence, la capacité"
+      ],
+      [
+       "ចំណុចខ្លាំង",
+       "le point fort"
+      ],
+      [
+       "ចំណុចខ្សោយ",
+       "le point faible"
+      ],
+      [
+       "ឆ្លាត",
+       "intelligent"
+      ],
+      [
+       "ពន្យល់",
+       "expliquer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Non seulement elle est rapide, mais en plus elle est douée. »",
+     "opts": [
+      "នាងមិនត្រឹមតែលឿនទេ ថែមទាំងប៉ិនប្រសប់",
+      "នាងមិនលឿនទេ ហើយមិនប៉ិនប្រសប់",
+      "នាងលឿន តែនាងមិនប៉ិនប្រសប់ទេ"
+     ],
+     "a": "នាងមិនត្រឹមតែលឿនទេ ថែមទាំងប៉ិនប្រសប់",
+     "km": {
+      "q": "ចំណុចខ្លាំងទីមួយ និងចំណុចខ្លាំងទីពីរ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ចំណុចខ្សោយរបស់ខ្ញុំ គឺខ្ញុំមិនចេះឈប់",
+     "q": "Quel défaut avoue-t-il ?",
+     "opts": [
+      "il ne sait pas s'arrêter",
+      "il arrive en retard",
+      "il oublie les noms"
+     ],
+     "a": "il ne sait pas s'arrêter",
+     "km": {
+      "q": "គាត់សារភាពចំណុចខ្សោយអ្វី?",
+      "opts": [
+       "មិនចេះឈប់",
+       "មកយឺត",
+       "ភ្លេចឈ្មោះ"
+      ],
+      "a": "មិនចេះឈប់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     },
+     "v": "m",
+     "line": "អ្នកពូកែខាងអ្វី?",
+     "fr": "Tu es bon en quoi ?",
+     "opts": [
+      "ខ្ញុំរៀនភាសាលឿន ហើយខ្ញុំកម្រភ្លេច",
+      "ខ្ញុំរៀនភាសាលឿន ហើយខ្ញុំកម្រឆ្ងាញ់",
+      "ខ្ញុំរៀនភាសាលឿន ហើយខ្ញុំកម្រភ្លៀង"
+     ],
+     "a": "ខ្ញុំរៀនភាសាលឿន ហើយខ្ញុំកម្រភ្លេច"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ចេះជួសជុលទេ ថែមទាំងចេះបង្កើតថ្មី",
+     "fr": "Non seulement il sait réparer, mais il sait aussi inventer.",
+     "opts": [
+      "មិនត្រឹមតែ",
+      "មុននឹង",
+      "ជិត"
+     ],
+     "a": "មិនត្រឹមតែ"
+    },
+    {
+     "t": "o",
+     "fr": "Montre-moi comment ça marche.",
+     "words": [
+      "បង្ហាញ",
+      "ខ្ញុំ",
+      "ថាវាដើរ",
+      "យ៉ាងម៉េច"
+     ],
+     "km": {
+      "fr": "ខ្ញុំស្ដាប់មិនយល់ទេ។ ធ្វើឲ្យខ្ញុំមើល!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Point fort",
+      "Point faible"
+     ],
+     "items": [
+      [
+       "ឆ្លាត",
+       0
+      ],
+      [
+       "ប៉ិនប្រសប់",
+       0
+      ],
+      [
+       "អត់ធ្មត់",
+       0
+      ],
+      [
+       "ឧស្សាហ៍",
+       0
+      ],
+      [
+       "ខ្ជិល",
+       1
+      ],
+      [
+       "មកយឺត",
+       1
+      ],
+      [
+       "ភ្លេចញឹកញាប់",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ចំណុចខ្លាំង",
+       "ចំណុចខ្សោយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« C'est un spécialiste des plantes. »",
+     "toks": [
+      "គាត់ជា",
+      "អ្នកជំងឺ",
+      "ខាងរុក្ខជាតិ"
+     ],
+     "bad": 1,
+     "fix": "គាត់ជាអ្នកឯកទេសខាងរុក្ខជាតិ",
+     "km": {
+      "ctx": "គាត់រៀនពីស្លឹកឈើដប់ឆ្នាំ។ សួរគាត់អ្វីក៏បាន!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « expliquer » en khmer.",
+     "a": [
+      "ពន្យល់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គេមិនយល់។ យើងនិយាយម្ដងទៀត ដោយពាក្យងាយៗ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "នេះជាចំណុចខ្លាំងរបស់ខ្ញុំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "Quel est ton point faible ?",
+     "opts": [
+      "ចំណុចខ្សោយរបស់អ្នកជាអ្វី?",
+      "ចំណុចខ្លាំងរបស់អ្នកជាអ្វី?",
+      "មុខរបររបស់អ្នកជាអ្វី?"
+     ],
+     "a": "ចំណុចខ្សោយរបស់អ្នកជាអ្វី?",
+     "km": {
+      "q": "កុំខ្មាស! គ្មានមនុស្សណាពូកែគ្រប់យ៉ាងទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់មិនត្រឹមតែឈ្នះទេ ថែមទាំងជួយគូប្រកួតក្រោកឡើង",
+     "q": "Qu'a-t-il fait en plus de gagner ?",
+     "opts": [
+      "il a relevé son adversaire",
+      "il a gardé l'argent",
+      "il a insulté le public"
+     ],
+     "a": "il a relevé son adversaire",
+     "km": {
+      "q": "ក្រៅពីឈ្នះ គាត់ធ្វើអ្វីទៀត?",
+      "opts": [
+       "ជួយម្នាក់ទៀតឲ្យក្រោក",
+       "យកលុយទុក",
+       "ជេរអ្នកមើល"
+      ],
+      "a": "ជួយម្នាក់ទៀតឲ្យក្រោក"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សូម___ម្ដងទៀត ខ្ញុំមិនទាន់យល់ទេ",
+     "fr": "Explique encore une fois, je n'ai pas compris.",
+     "opts": [
+      "ពន្យល់",
+      "ចាញ់",
+      "ជួល"
+     ],
+     "a": "ពន្យល់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     },
+     "v": "f",
+     "line": "នរណាបង្ហាញអ្នកឲ្យធ្វើបែបនេះ?",
+     "fr": "Qui t'a montré à faire ça ?",
+     "opts": [
+      "គ្មានទេ ដៃខ្ញុំធ្វើមុនខ្ញុំគិត",
+      "គ្មានទេ ដៃខ្ញុំញ៉ាំមុនខ្ញុំគិត",
+      "គ្មានទេ ដៃខ្ញុំភ្លៀងមុនខ្ញុំគិត"
+     ],
+     "a": "គ្មានទេ ដៃខ្ញុំធ្វើមុនខ្ញុំគិត"
+    },
+    {
+     "t": "o",
+     "fr": "Elle est non seulement drôle, mais aussi intelligente.",
+     "words": [
+      "នាងមិនត្រឹមតែ",
+      "កំប្លែងទេ",
+      "ថែមទាំង",
+      "ឆ្លាត"
+     ],
+     "km": {
+      "fr": "គេសើច ហើយគេរៀនអ្វីថ្មីផង!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la compétence, la capacité » en khmer.",
+     "a": [
+      "សមត្ថភាព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលមនុស្សម្នាក់អាចធ្វើបានល្អ។"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Il est doué de ses mains. »",
+     "opts": [
+      "ដៃគាត់ប៉ិនប្រសប់",
+      "ដៃគាត់រលាក",
+      "ដៃគាត់កខ្វក់"
+     ],
+     "a": "ដៃគាត់ប៉ិនប្រសប់",
+     "km": {
+      "q": "ឈើមួយដុំ ក្លាយជាសេះតូចមួយ ក្នុងមួយម៉ោង!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គេត្រូវការអ្នកឯកទេសខាងម៉ាស៊ីន មិនមែនអ្នកលក់ទេ",
+     "q": "Qui cherche-t-on ?",
+     "opts": [
+      "un spécialiste des machines",
+      "un bon vendeur",
+      "un gardien de nuit"
+     ],
+     "a": "un spécialiste des machines",
+     "km": {
+      "q": "គេរកនរណា?",
+      "opts": [
+       "អ្នកចេះពីម៉ាស៊ីន",
+       "អ្នកលក់",
+       "អ្នកយាម"
+      ],
+      "a": "អ្នកចេះពីម៉ាស៊ីន"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Montre ton travail au juge. »",
+     "toks": [
+      "លាក់",
+      "ការងារ",
+      "ឲ្យចៅក្រម",
+      "មើល"
+     ],
+     "bad": 0,
+     "fix": "បង្ហាញការងារឲ្យចៅក្រមមើល",
+     "km": {
+      "ctx": "កុំខ្មាស ដាក់វាលើតុ! គាត់រង់ចាំមើល។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់មិនត្រឹមតែពូកែទេ ___សុភាពទៀតផង",
+     "fr": "Il est non seulement fort, mais poli en plus.",
+     "opts": [
+      "ថែមទាំង",
+      "ក្រោយពី",
+      "ដល់ថ្នាក់"
+     ],
+     "a": "ថែមទាំង"
+    },
+    {
+     "t": "c",
+     "q": "« Ce singe est très intelligent. »",
+     "opts": [
+      "ស្វានេះឆ្លាតណាស់",
+      "ស្វានេះឆ្ងាញ់ណាស់",
+      "ស្វានេះចាស់ណាស់"
+     ],
+     "a": "ស្វានេះឆ្លាតណាស់",
+     "km": {
+      "q": "វាបើកប្រអប់ ដោយប្រើឈើ។ វាចេះគិត!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Historien Karnik",
+      "H": "Ingénieur en chef Bilgewhizzle"
+     },
+     "v": "m",
+     "line": "ហេតុអីខ្ញុំត្រូវជ្រើសអ្នក?",
+     "fr": "Pourquoi devrais-je te choisir ?",
+     "opts": [
+      "ព្រោះពេលខ្ញុំដួល ខ្ញុំក្រោកម្ដងទៀត",
+      "ព្រោះពេលខ្ញុំដួល ខ្ញុំអាយុម្ដងទៀត",
+      "ព្រោះពេលខ្ញុំដួល ខ្ញុំធ្វើពីឈើម្ដងទៀត"
+     ],
+     "a": "ព្រោះពេលខ្ញុំដួល ខ្ញុំក្រោកម្ដងទៀត"
+    },
+    {
+     "t": "o",
+     "fr": "Tout le monde a des points faibles.",
+     "words": [
+      "មនុស្សគ្រប់គ្នា",
+      "សុទ្ធតែ",
+      "មាន",
+      "ចំណុចខ្សោយ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំ អ្នក សូម្បីតែស្ដេច! កុំខឹងខ្លួនឯង។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ឆ្លាត ហើយប៉ិនប្រសប់"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Un poste à prendre",
+   "giver": {
+    "A": "Contremaître de la Grande Forge",
+    "H": "Marin Noggenfogger"
+   },
+   "story": "La guilde des bâtisseurs t'offre un poste fixe, un bureau et ton nom sur la porte. Tu pourrais t'arrêter là. Apprends à négocier, à promettre, à signer… et à dire ce que tu préfèrerais plutôt que de céder.",
+   "km": {
+    "title": "តំណែងថ្មី",
+    "story": "ក្រុមអ្នកសាងសង់ស្នើតំណែងមួយ ការិយាល័យមួយ និងឈ្មោះអ្នកនៅលើទ្វារ។ អ្នកអាចឈប់ត្រឹមនេះ។ រៀនចរចា សន្យា ចុះហត្ថលេខា… ហើយនិយាយថា អ្នកស៊ូធ្វើអ្វី ជាងចុះចាញ់។"
+   },
+   "co": {
+    "title": "L'inscription",
+    "km": {
+     "title": "ការចុះឈ្មោះ"
+    },
+    "lines": [
+     {
+      "who": "Greffier",
+      "v": "m",
+      "km": "ឈ្មោះ?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "សរសេរថា គូប្រជែង។"
+     },
+     {
+      "who": "Greffier",
+      "v": "m",
+      "km": "អ្នកប្រកួតដើម្បីអ្វី? រង្វាន់? តំណែង?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ខ្ញុំមិនត្រូវការទាំងពីរទេ។ មានម្នាក់លួចរបស់ខ្ញុំ។ ខ្ញុំចង់បានវាមកវិញ។"
+     },
+     {
+      "who": "Greffier",
+      "v": "m",
+      "km": "គេលួចអ្វី? មាស?"
+     },
+     {
+      "who": "{r:Inconnu¦Inconnue}",
+      "v": "R",
+      "km": "ពាក្យ។ រាល់ពេលគាត់រៀនមួយ ខ្ញុំបាត់មួយ។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Sous quel nom s'inscrit-{r:il¦elle} ?",
+      "opts": [
+       "« {r:Rival¦Rivale} »",
+       "« {r:Vainqueur¦Championne} »",
+       "son vrai nom"
+      ],
+      "km": {
+       "q": "គាត់ចុះឈ្មោះថាអ្វី?",
+       "opts": [
+        "គូប្រជែង",
+        "អ្នកឈ្នះ",
+        "ឈ្មោះពិត"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi se bat-{r:il¦elle} ?",
+      "opts": [
+       "pour reprendre ce qu'on lui a pris",
+       "pour gagner de l'argent",
+       "pour obtenir un poste"
+      ],
+      "km": {
+       "q": "គាត់ប្រកួតដើម្បីអ្វី?",
+       "opts": [
+        "យករបស់បាត់មកវិញ",
+        "យកលុយ",
+        "យកតំណែង"
+       ]
+      }
+     },
+     {
+      "q": "Que croit-{r:il¦elle} qu'on lui vole ?",
+      "opts": [
+       "des mots",
+       "de l'or",
+       "une arme"
+      ],
+      "km": {
+       "q": "គាត់គិតថាគេលួចអ្វី?",
+       "opts": [
+        "ពាក្យ",
+        "មាស",
+        "អាវុធ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "តំណែង",
+       "le poste, la fonction"
+      ],
+      [
+       "ឡើងតំណែង",
+       "être promu"
+      ],
+      [
+       "ថ្ងៃផុតកំណត់",
+       "la date limite"
+      ],
+      [
+       "ហត្ថលេខា",
+       "la signature"
+      ],
+      [
+       "ចរចា",
+       "négocier"
+      ],
+      [
+       "សហការ",
+       "collaborer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Elle vient d'être promue. »",
+     "opts": [
+      "នាងទើបតែឡើងតំណែង",
+      "នាងទើបតែលាលែង",
+      "នាងទើបតែរកការងារ"
+     ],
+     "a": "នាងទើបតែឡើងតំណែង",
+     "km": {
+      "q": "ម្សិលមិញ បុគ្គលិក។ ថ្ងៃនេះ ប្រធាន! អបអរសាទរ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្ងៃផុតកំណត់គឺថ្ងៃសុក្រ មិនមែនថ្ងៃចន្ទទេ",
+     "q": "Quand faut-il avoir fini ?",
+     "opts": [
+      "vendredi au plus tard",
+      "lundi au plus tard",
+      "quand on veut"
+     ],
+     "a": "vendredi au plus tard",
+     "km": {
+      "q": "ត្រូវធ្វើចប់នៅពេលណា?",
+      "opts": [
+       "ថ្ងៃសុក្រ",
+       "ថ្ងៃចន្ទ",
+       "ពេលណាក៏បាន"
+      ],
+      "a": "ថ្ងៃសុក្រ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     },
+     "v": "m",
+     "line": "ប្រាក់ខែនេះល្មមទេ?",
+     "fr": "Ce salaire te convient ?",
+     "opts": [
+      "ខ្ញុំសុំចរចាបន្តិច ភារកិច្ចច្រើនណាស់",
+      "ខ្ញុំសុំចម្អិនបន្តិច ភារកិច្ចច្រើនណាស់",
+      "ខ្ញុំសុំលាបពណ៌បន្តិច ភារកិច្ចច្រើនណាស់"
+     ],
+     "a": "ខ្ញុំសុំចរចាបន្តិច ភារកិច្ចច្រើនណាស់"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___លាលែង ជាងកុហកអតិថិជន",
+     "fr": "Plutôt démissionner que mentir aux clients.",
+     "opts": [
+      "ស៊ូ",
+      "ចេះតែ",
+      "ជិត"
+     ],
+     "a": "ស៊ូ"
+    },
+    {
+     "t": "o",
+     "fr": "Il manque votre signature en bas du contrat.",
+     "words": [
+      "ខ្វះ",
+      "ហត្ថលេខារបស់អ្នក",
+      "នៅខាងក្រោម",
+      "កិច្ចសន្យា"
+     ],
+     "km": {
+      "fr": "ឈ្មោះមានហើយ កាលបរិច្ឆេទមានហើយ… តែកន្លែងនេះនៅទទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "On entre dans l'entreprise",
+      "On la quitte"
+     ],
+     "items": [
+      [
+       "ទទួលតំណែង",
+       0
+      ],
+      [
+       "ចុះកិច្ចសន្យា",
+       0
+      ],
+      [
+       "ចាប់ផ្ដើមការងារ",
+       0
+      ],
+      [
+       "ឡើងតំណែង",
+       0
+      ],
+      [
+       "លាលែង",
+       1
+      ],
+      [
+       "ឈប់ធ្វើការ",
+       1
+      ],
+      [
+       "ចូលនិវត្តន៍",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ចូលធ្វើការ",
+       "ចេញពីការងារ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Nos deux équipes collaborent. »",
+     "toks": [
+      "ក្រុមទាំងពីរ",
+      "ប្រកួត",
+      "គ្នា"
+     ],
+     "bad": 1,
+     "fix": "ក្រុមទាំងពីរសហការគ្នា",
+     "km": {
+      "ctx": "គេជួយគ្នា ដើម្បីធ្វើគម្រោងតែមួយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « négocier » en khmer.",
+     "a": [
+      "ចរចា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្នកទិញថាដប់ អ្នកលក់ថាម្ភៃ… ចុងក្រោយ ដប់ប្រាំ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមចុះហត្ថលេខានៅទីនេះ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je préfère perdre plutôt que tricher. »",
+     "opts": [
+      "ខ្ញុំស៊ូចាញ់ ជាងលួចបន្លំ",
+      "ខ្ញុំស៊ូលួចបន្លំ ជាងចាញ់",
+      "ខ្ញុំចាញ់ ព្រោះគេលួចបន្លំ"
+     ],
+     "a": "ខ្ញុំស៊ូចាញ់ ជាងលួចបន្លំ",
+     "km": {
+      "q": "ចាញ់មិនអីទេ។ តែឈ្នះដោយមិនស្មោះត្រង់… ទេ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំសន្យាថា ខ្ញុំនឹងធ្វើចប់មុនថ្ងៃផុតកំណត់",
+     "q": "Que promet-il ?",
+     "opts": [
+      "de finir à temps",
+      "de démissionner",
+      "d'engager quelqu'un"
+     ],
+     "a": "de finir à temps",
+     "km": {
+      "q": "គាត់សន្យាអ្វី?",
+      "opts": [
+       "ធ្វើចប់ទាន់ពេល",
+       "លាលែង",
+       "ជួលមនុស្ស"
+      ],
+      "a": "ធ្វើចប់ទាន់ពេល"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ក្រុមហ៊ុន___អ្នកឯកទេសបីនាក់",
+     "fr": "L'entreprise engage trois spécialistes.",
+     "opts": [
+      "ជួល",
+      "ចាញ់",
+      "ពុលរលក"
+     ],
+     "a": "ជួល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Secrétaire de la Ligue des explorateurs",
+      "H": "Commis du cartel Gentepression"
+     },
+     "v": "m",
+     "line": "អ្នកចុះហត្ថលេខាហើយឬនៅ?",
+     "fr": "Tu as déjà signé ?",
+     "opts": [
+      "នៅទេ ខ្ញុំចង់អានឲ្យចប់សិន",
+      "នៅទេ ខ្ញុំចង់ស្រោចឲ្យចប់សិន",
+      "នៅទេ ខ្ញុំចង់សិតឲ្យចប់សិន"
+     ],
+     "a": "នៅទេ ខ្ញុំចង់អានឲ្យចប់សិន"
+    },
+    {
+     "t": "o",
+     "fr": "C'est mon devoir, pas le vôtre.",
+     "words": [
+      "នេះជា",
+      "ភារកិច្ចរបស់ខ្ញុំ",
+      "មិនមែន",
+      "របស់អ្នកទេ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំជាប្រធាន។ បើមានបញ្ហា ខ្ញុំទទួលខុសត្រូវ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « démissionner » en khmer.",
+     "a": [
+      "លាលែង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ សរសេរសំបុត្រទៅប្រធាន៖ « ខ្ញុំឈប់ធ្វើការ »។ (លា…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Le poste est encore libre. »",
+     "opts": [
+      "តំណែងនោះនៅទំនេរ",
+      "តំណែងនោះមានគេយកហើយ",
+      "តំណែងនោះថ្លៃណាស់"
+     ],
+     "a": "តំណែងនោះនៅទំនេរ",
+     "km": {
+      "q": "គ្មាននរណាអង្គុយលើកៅអីនោះទេ។ ប្រញាប់ឡើង!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ស៊ូដើរបីម៉ោង ជាងជិះឡានជាមួយបងគាត់",
+     "q": "Pourquoi marche-t-il ?",
+     "opts": [
+      "pour ne pas être avec son frère",
+      "parce qu'il aime le sport",
+      "parce que la voiture est en panne"
+     ],
+     "a": "pour ne pas être avec son frère",
+     "km": {
+      "q": "ហេតុអីគាត់ដើរ?",
+      "opts": [
+       "មិនចង់នៅជាមួយបង",
+       "ចូលចិត្តកីឡា",
+       "ឡានខូច"
+      ],
+      "a": "មិនចង់នៅជាមួយបង"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a tenu sa promesse. »",
+     "toks": [
+      "គាត់",
+      "ធ្វើតាម",
+      "ពាក្យ",
+      "ប្រកួត"
+     ],
+     "bad": 3,
+     "fix": "គាត់ធ្វើតាមពាក្យសន្យា",
+     "km": {
+      "ctx": "គាត់ថានឹងមក… ហើយគាត់មកមែន!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "មុននឹងយល់ព្រម ត្រូវ___តម្លៃសិន",
+     "fr": "Avant d'accepter, il faut négocier le prix.",
+     "opts": [
+      "ចរចា",
+      "បោស",
+      "ញាក់"
+     ],
+     "a": "ចរចា"
+    },
+    {
+     "t": "c",
+     "q": "« La date limite est passée. »",
+     "opts": [
+      "ហួសថ្ងៃផុតកំណត់ហើយ",
+      "មិនទាន់ដល់ថ្ងៃផុតកំណត់ទេ",
+      "គ្មានថ្ងៃផុតកំណត់ទេ"
+     ],
+     "a": "ហួសថ្ងៃផុតកំណត់ហើយ",
+     "km": {
+      "q": "ត្រូវដាក់ឯកសារថ្ងៃទី ១០។ ថ្ងៃនេះ ថ្ងៃទី ១២…"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Contremaître de la Grande Forge",
+      "H": "Marin Noggenfogger"
+     },
+     "v": "m",
+     "line": "អ្នកមិនយកតំណែងនេះទេឬ?",
+     "fr": "Tu refuses ce poste ?",
+     "opts": [
+      "អរគុណ តែខ្ញុំស៊ូរកការពិត ជាងអង្គុយក្នុងការិយាល័យ",
+      "អរគុណ តែខ្ញុំស៊ូរកអំបិល ជាងអង្គុយក្នុងការិយាល័យ",
+      "អរគុណ តែខ្ញុំស៊ូរកព្យុះ ជាងអង្គុយក្នុងការិយាល័យ"
+     ],
+     "a": "អរគុណ តែខ្ញុំស៊ូរកការពិត ជាងអង្គុយក្នុងការិយាល័យ"
+    },
+    {
+     "t": "o",
+     "fr": "On travaille mieux en collaborant.",
+     "words": [
+      "យើងធ្វើការ",
+      "បានល្អជាង",
+      "ពេល",
+      "សហការគ្នា"
+     ],
+     "km": {
+      "fr": "ម្នាក់ឯង យូរ។ ពីរនាក់ លឿន!"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំសន្យា"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "La règle du jeu",
+   "giver": {
+    "A": "Archéologue de la Ligue des explorateurs",
+    "H": "Tran'rek"
+   },
+   "story": "Le cercle est tracé, les gradins se remplissent, et sur la liste, en face de ton nom, il n'y en a qu'un : « {r:Rival¦Rivale} ». Apprends les mots du tournoi. Ce sont les derniers avant le combat.",
+   "km": {
+    "title": "ច្បាប់លេង",
+    "story": "រង្វង់គូររួចហើយ មនុស្សចូលពេញ ហើយនៅក្នុងបញ្ជី ទល់មុខឈ្មោះអ្នក មានតែមួយឈ្មោះ៖ « គូប្រជែង »។ រៀនពាក្យនៃការប្រកួត។ នេះជាពាក្យចុងក្រោយ មុននឹងប្រយុទ្ធ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "poster",
+     "label": "Règlement du tournoi",
+     "title": "ច្បាប់នៃការប្រកួត",
+     "lines": [
+      "មួយ៖ មានតែពីរនាក់ក្នុងរង្វង់។",
+      "ពីរ៖ រាល់ការវាយ គឺជាពាក្យមួយ។ អ្នកណាភ្លេចពាក្យ អ្នកនោះឈឺ។",
+      "បី៖ អ្នកណាចុះចាញ់ មិនត្រូវគេសើចទេ។",
+      "បួន៖ ហាមយកអ្នកជួយចូលរង្វង់ សូម្បីតែបងប្អូន។",
+      "ប្រាំ៖ រង្វាន់ គឺជាចម្លើយមួយ។ អ្នកឈ្នះសួរ ហើយអ្នកចាញ់ត្រូវនិយាយការពិត។"
+     ],
+     "km": {
+      "label": "ច្បាប់"
+     }
+    },
+    "qs": [
+     {
+      "q": "Avec quoi frappe-t-on, dans ce cercle ?",
+      "opts": [
+       "avec des mots",
+       "avec des pierres",
+       "avec des flèches"
+      ],
+      "km": {
+       "q": "ក្នុងរង្វង់ គេវាយគ្នាដោយអ្វី?",
+       "opts": [
+        "ពាក្យ",
+        "ថ្ម",
+        "ព្រួញ"
+       ]
+      }
+     },
+     {
+      "q": "Qui n'a pas le droit d'entrer pour aider ?",
+      "opts": [
+       "personne, pas même un frère",
+       "seulement les enfants",
+       "seulement les juges"
+      ],
+      "km": {
+       "q": "នរណាមិនអាចចូលជួយ?",
+       "opts": [
+        "គ្មាននរណា សូម្បីបងប្អូន",
+        "តែក្មេង",
+        "តែចៅក្រម"
+       ]
+      }
+     },
+     {
+      "q": "Quelle est la récompense ?",
+      "opts": [
+       "une réponse vraie",
+       "un sac d'or",
+       "un poste"
+      ],
+      "km": {
+       "q": "រង្វាន់ជាអ្វី?",
+       "opts": [
+        "ចម្លើយពិត",
+        "មាស",
+        "តំណែង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ប្រកួត",
+       "concourir, s'affronter"
+      ],
+      [
+       "ឈ្នះ",
+       "gagner"
+      ],
+      [
+       "ចាញ់",
+       "perdre"
+      ],
+      [
+       "រង្វាន់",
+       "le prix, la récompense"
+      ],
+      [
+       "គូប្រកួត",
+       "l'adversaire"
+      ],
+      [
+       "បេសកកម្ម",
+       "la mission"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il pose sans arrêt des questions. »",
+     "opts": [
+      "គាត់ចេះតែសួរ",
+      "គាត់មិនដែលសួរ",
+      "គាត់ធ្លាប់សួរ"
+     ],
+     "a": "គាត់ចេះតែសួរ",
+     "km": {
+      "q": "ហេតុអី? ពេលណា? នរណា? ចុះហេតុអីទៀត? … ពេញមួយថ្ងៃ!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ចាញ់បីដង តែគាត់មិនចុះចាញ់ទេ",
+     "q": "Que fait-il après trois défaites ?",
+     "opts": [
+      "il continue",
+      "il abandonne",
+      "il change d'adversaire"
+     ],
+     "a": "il continue",
+     "km": {
+      "q": "ក្រោយចាញ់បីដង គាត់ធ្វើអ្វី?",
+      "opts": [
+       "បន្ត",
+       "ឈប់",
+       "ប្ដូរគូប្រកួត"
+      ],
+      "a": "បន្ត"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     },
+     "v": "m",
+     "line": "នរណាជាគូប្រកួតរបស់ខ្ញុំ?",
+     "fr": "Qui est mon adversaire ?",
+     "opts": [
+      "ម្នាក់ដែលឈ្នះគេទាំងអស់ ដោយមិនញញឹម",
+      "ម្នាក់ដែលឈ្នះគេទាំងអស់ ដោយមិនស្រោចទឹក",
+      "ម្នាក់ដែលឈ្នះគេទាំងអស់ ដោយមិនធ្វើពីឈើ"
+     ],
+     "a": "ម្នាក់ដែលឈ្នះគេទាំងអស់ ដោយមិនញញឹម"
+    },
+    {
+     "t": "g",
+     "q": "ភ្លៀង___ធ្លាក់ យើងចេញមិនបាន",
+     "fr": "Il n'arrête pas de pleuvoir, on ne peut pas sortir.",
+     "opts": [
+      "ចេះតែ",
+      "លែង",
+      "ស៊ូ"
+     ],
+     "a": "ចេះតែ"
+    },
+    {
+     "t": "o",
+     "fr": "Le public applaudit les deux adversaires.",
+     "words": [
+      "ទស្សនិកជន",
+      "ទះដៃ",
+      "ឲ្យគូប្រកួត",
+      "ទាំងពីរ"
+     ],
+     "km": {
+      "fr": "គ្មាននរណាស្រែកជេរទេ។ មនុស្សមួយពាន់នាក់ក្រោកឈរ!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Victoire",
+      "Défaite"
+     ],
+     "items": [
+      [
+       "ឈ្នះ",
+       0
+      ],
+      [
+       "រង្វាន់",
+       0
+      ],
+      [
+       "ជើងឯក",
+       0
+      ],
+      [
+       "លេខមួយ",
+       0
+      ],
+      [
+       "ចាញ់",
+       1
+      ],
+      [
+       "ចុះចាញ់",
+       1
+      ],
+      [
+       "សោកស្ដាយ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ឈ្នះ",
+       "ចាញ់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Lis la règle du jeu avant de commencer. »",
+     "toks": [
+      "អាន",
+      "រង្វាន់",
+      "មុន",
+      "ចាប់ផ្ដើម"
+     ],
+     "bad": 1,
+     "fix": "អានច្បាប់លេងមុនចាប់ផ្ដើម",
+     "km": {
+      "ctx": "តើអ្វីអនុញ្ញាត? តើអ្វីហាម? វាសរសេរនៅក្នុងនោះ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « gagner » en khmer.",
+     "a": [
+      "ឈ្នះ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ លេខមួយ! មានរង្វាន់ មានគេទះដៃ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំមិនចុះចាញ់ទេ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Le champion recevra une récompense. »",
+     "opts": [
+      "ជើងឯកនឹងទទួលរង្វាន់",
+      "អ្នកចាញ់នឹងទទួលរង្វាន់",
+      "ជើងឯកនឹងបង់លុយ"
+     ],
+     "a": "ជើងឯកនឹងទទួលរង្វាន់",
+     "km": {
+      "q": "លេខមួយ ឡើងលើឆាក! មានប្រអប់មាសសម្រាប់អ្នក។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បេសកកម្មរបស់អ្នក គឺនាំសំបុត្រនេះទៅ ដោយមិនឲ្យគេឃើញ",
+     "q": "Quelle est la mission ?",
+     "opts": [
+      "porter une lettre en secret",
+      "gagner un tournoi",
+      "surveiller la porte"
+     ],
+     "a": "porter une lettre en secret",
+     "km": {
+      "q": "បេសកកម្មជាអ្វី?",
+      "opts": [
+       "នាំសំបុត្រដោយស្ងាត់",
+       "ឈ្នះប្រកួត",
+       "យាមទ្វារ"
+      ],
+      "a": "នាំសំបុត្រដោយស្ងាត់"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ ទស្សនិកជនកំពុងហៅឈ្មោះអ្នក",
+     "fr": "N'abandonne pas, le public crie ton nom.",
+     "opts": [
+      "ចុះចាញ់",
+      "ឈ្នះ",
+      "ឡើងតំណែង"
+     ],
+     "a": "ចុះចាញ់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bixi Wobblebonk",
+      "H": "Krinkle Goodsteel"
+     },
+     "v": "f",
+     "line": "អ្នកគិតថានរណានឹងឈ្នះ?",
+     "fr": "D'après toi, qui va gagner ?",
+     "opts": [
+      "ពិបាកថាណាស់ ពួកគេវាយដូចគ្នា ដូចកញ្ចក់",
+      "ពិបាកថាណាស់ ពួកគេវាយដូចគ្នា ដូចបាយ",
+      "ពិបាកថាណាស់ ពួកគេវាយដូចគ្នា ដូចម៉ោង"
+     ],
+     "a": "ពិបាកថាណាស់ ពួកគេវាយដូចគ្នា ដូចកញ្ចក់"
+    },
+    {
+     "t": "o",
+     "fr": "Ils s'affrontent demain à midi.",
+     "words": [
+      "ពួកគេ",
+      "ប្រកួតគ្នា",
+      "ថ្ងៃស្អែក",
+      "នៅថ្ងៃត្រង់"
+     ],
+     "km": {
+      "fr": "មកឲ្យទាន់! ម៉ោង ១២ គត់ ទ្វារនឹងបិទ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « perdre » en khmer.",
+     "a": [
+      "ចាញ់"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គូប្រកួតខ្លាំងជាង។ លើកនេះ មិនមែនយើងទេ… (ច…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Respecte ton adversaire. »",
+     "opts": [
+      "គោរពគូប្រកួតរបស់អ្នក",
+      "សើចគូប្រកួតរបស់អ្នក",
+      "ជួលគូប្រកួតរបស់អ្នក"
+     ],
+     "a": "គោរពគូប្រកួតរបស់អ្នក",
+     "km": {
+      "q": "មុននឹងប្រកួត គេឱនក្បាលឲ្យគ្នា។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំចេះតែមើលទៅក្រោយ មើលគូប្រកួតរបស់អ្នក",
+     "q": "Quel conseil donne-t-on ?",
+     "opts": [
+      "regarder l'adversaire",
+      "regarder derrière soi",
+      "fermer les yeux"
+     ],
+     "a": "regarder l'adversaire",
+     "km": {
+      "q": "គេឲ្យយោបល់អ្វី?",
+      "opts": [
+       "មើលគូប្រកួត",
+       "មើលក្រោយ",
+       "បិទភ្នែក"
+      ],
+      "a": "មើលគូប្រកួត"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Trois partout : ils sont à égalité. »",
+     "toks": [
+      "បីទល់បី",
+      "ពួកគេ",
+      "ឈ្នះហើយ"
+     ],
+     "bad": 2,
+     "fix": "បីទល់បីពួកគេស្មើគ្នា",
+     "km": {
+      "ctx": "គ្មាននរណាលើស គ្មាននរណាខ្វះ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ក្មេងនោះ___យំ តាំងពីព្រឹក",
+     "fr": "Cet enfant n'arrête pas de pleurer depuis ce matin.",
+     "opts": [
+      "ចេះតែ",
+      "មិនត្រឹមតែ",
+      "មុននឹង"
+     ],
+     "a": "ចេះតែ"
+    },
+    {
+     "t": "c",
+     "q": "« La règle est la même pour tous. »",
+     "opts": [
+      "ច្បាប់លេងដូចគ្នាសម្រាប់ទាំងអស់គ្នា",
+      "ច្បាប់លេងផ្លាស់ប្ដូររាល់ថ្ងៃ",
+      "គ្មានច្បាប់លេងទេ"
+     ],
+     "a": "ច្បាប់លេងដូចគ្នាសម្រាប់ទាំងអស់គ្នា",
+     "km": {
+      "q": "ធំ តូច អ្នកមាន អ្នកក្រ… គ្មានអ្នកណាពិសេសទេ!"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Archéologue de la Ligue des explorateurs",
+      "H": "Tran'rek"
+     },
+     "v": "m",
+     "line": "គាត់ចេះតែមើលខ្ញុំ ហេតុអី?",
+     "fr": "{r:Il¦Elle} n'arrête pas de me regarder, pourquoi ?",
+     "opts": [
+      "គាត់ថា អ្នកមានថ្មរបស់គាត់នៅក",
+      "គាត់ថា អ្នកមានម៉ោងរបស់គាត់នៅក",
+      "គាត់ថា អ្នកមានសាំងរបស់គាត់នៅក"
+     ],
+     "a": "គាត់ថា អ្នកមានថ្មរបស់គាត់នៅក"
+    },
+    {
+     "t": "o",
+     "fr": "Gagner n'est pas le plus important.",
+     "words": [
+      "ការឈ្នះ",
+      "មិនមែនជារឿង",
+      "សំខាន់បំផុត",
+      "ទេ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំចង់ដឹងថាគាត់ជានរណា។ រង្វាន់ ខ្ញុំមិនខ្វល់ទេ។"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គូប្រកួតរបស់ខ្ញុំខ្លាំងណាស់"
+    }
+   ]
+  }
+ ],
+ "elite": {
+  "name": {
+   "A": "Ambassadeur Infernus",
+   "H": "Seigneur de guerre Furie-des-sables"
+  },
+  "story": {
+   "A": "Le seigneur de lave garde le métal du trophée. Il ne respecte qu'une chose : quelqu'un qui sait expliquer pourquoi il est là.",
+   "H": "Le chef troll garde l'or du trophée. Il ne respecte qu'une chose : quelqu'un qui sait expliquer pourquoi il est là."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "bomb",
+    "name": "Épreuve du métal",
+    "win": "tu renvoies la braise : riposte triple (3 crans)",
+    "lose": "l'explosion te touche, 35 PV",
+    "km": {
+     "name": "សាកល្បងដោយភ្លើង",
+     "win": "អ្នកបោះធ្យូងត្រឡប់៖ វាយតបបីដង",
+     "lose": "ផ្ទុះត្រូវអ្នក 35 PV"
+    }
+   },
+   "H": {
+    "id": "cleave",
+    "name": "Lame du champion",
+    "win": "tu pares et tu salues : riposte double",
+    "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions",
+    "km": {
+     "name": "ដាវជើងឯក",
+     "win": "អ្នកទប់ ហើយគោរព៖ វាយតបពីរដង",
+     "lose": "របួសធ្វើឲ្យអ្នកមិនជាសះស្បើយក្នុង ៣ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "ម្ចាស់ភ្លើងនេះយាមលោហៈសម្រាប់រង្វាន់។ វាគោរពតែមនុស្សម្នាក់គត់៖ អ្នកដែលចេះពន្យល់ថា ខ្លួនមកធ្វើអ្វី។",
+    "H": "មេត្រូលនេះយាមមាសសម្រាប់រង្វាន់។ វាគោរពតែមនុស្សម្នាក់គត់៖ អ្នកដែលចេះពន្យល់ថា ខ្លួនមកធ្វើអ្វី។"
+   }
+  }
+ },
+ "ng": 1,
+ "levels": [
+  29,
+  32
+ ],
+ "dungeon": {
+  "A": "ulda",
+  "H": "zf"
+ }
+}
