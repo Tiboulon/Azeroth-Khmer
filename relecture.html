@@ -24,6 +24,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .lot{min-height:52px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center;font-weight:600}
 .lot.ok{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .lot.next{border:2px solid var(--warm);color:var(--warm)}
+.tl{display:grid;gap:8px}
+.tl .lot{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;text-align:left;font-weight:500}
+.tl .lot>b{flex:none;width:28px;text-align:center;font-weight:600}
+.tl .lot span{flex:1;line-height:1.45}.tl .lot small{display:block;font-size:.8rem;opacity:.75}
+.more{display:block;margin:26px 0 0;color:var(--leaf);font-weight:600;min-height:46px}
+.lnote{border-left:4px solid var(--warm);background:var(--warm2);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0}
+.lnote p{margin:.2em 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
 .card.bad{border-color:var(--warm);background:var(--warm2)}
 .km{white-space:pre-line;font-size:1.12rem;line-height:1.75;overflow-wrap:anywhere}
@@ -53,6 +60,9 @@ const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.json());
 let L = [], MAN = {};
 try { [L, MAN] = await Promise.all([get('data/relecture.json'), get('audio/manifest.json').catch(() => ({}))]); } catch { m.innerHTML = '<h1>គ្មានអ៊ីនធឺណិត</h1><p class="fr">Pas de réseau : recharge la page.</p>'; }
 const done = l => l.c.every(c => S.ok[hash(c[0])]);
+// relecture.html#rival : seulement les lettres et les scènes de la Nouvelle Partie+
+const FEW = location.hash === '#rival'; if (FEW) L = L.filter(l => l.t);
+addEventListener('hashchange', () => location.reload());
 
 // Voix : ligne par ligne, comme dans l'appli
 const clean = s => s.replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
@@ -68,11 +78,14 @@ function home() {
   m.innerHTML = `<h1>ពិនិត្យភាសាខ្មែរ</h1>
     <div class="note"><p>អានអត្ថបទខ្លីៗ។ បើត្រឹមត្រូវ មិនបាច់ធ្វើអីទេ។ បើមានកន្លែងខុស ចុច <span style="white-space:nowrap">« កែ »</span>។</p>
     <p class="fr">Lis les textes. Si c'est juste, ne fais rien. Si quelque chose est faux ou bizarre, touche <b style="white-space:nowrap">« កែ »</b> et corrige. Un lot prend quelques minutes, dans l'ordre que tu veux.</p></div>
+    ${FEW ? `<div class="lnote"><p><b>សាច់រឿង៖</b> បងប្អូនពីរនាក់។ បងទៅធ្វើទាហាន ហើយភ្នែកវេទមន្តមួយលួចការចងចាំរបស់គាត់។ គាត់សរសេរសំបុត្រ ១២ ផ្ញើទៅប្អូន មុនពេលភ្លេចអស់។</p><p class="fr">L'histoire : deux frères. L'aîné part soldat, et un Œil magique lui vole ses souvenirs. Il écrit 12 lettres au plus jeune avant de tout oublier.</p>
+    <p style="margin-top:.7em"><b>សូមមើល៖</b> ប្រយោគស្ដាប់ទៅធម្មជាតិទេ? ពាក្យ បង ប្អូន ខ្ញុំ អ្នក ត្រូវទេ? សរសេរត្រូវទេ?</p><p class="fr">À regarder : est-ce naturel ? Est-ce que បង, ប្អូន, ខ្ញុំ et អ្នក sont bien choisis ? L'orthographe est-elle juste ?</p></div>` : ''}
     ${n ? `<div class="row"><button class="b fix" style="width:100%;text-align:center" data-send>ផ្ញើការកែ ${kn(n)} ទៅ Thibault · Envoyer</button></div>` : ''}
     ${keys.map(k => { const G = L.filter(l => l.g === k); return `<h2>${esc(G[0].km)} <small>${esc(G[0].fr)} · ${G.filter(done).length}/${G.length}</small></h2>
-      <div class="lots">${G.map(l => `<button class="lot ${done(l) ? 'ok' : l === next ? 'next' : ''}" data-l="${L.indexOf(l)}" aria-label="${esc(l.fr)}, lot ${l.n}${done(l) ? ', lu' : ''}">${done(l) ? '✓' : kn(l.n)}</button>`).join('')}</div>`; }).join('')}`;
+      ${G[0].t ? `<div class="tl">${G.map(l => `<button class="lot ${done(l) ? 'ok' : l === next ? 'next' : ''}" data-l="${L.indexOf(l)}"><b>${done(l) ? '✓' : kn(l.n)}</b><span>${esc(l.t[0])}<small>${esc(l.t[1])}</small></span></button>`).join('')}</div>` : `<div class="lots">${G.map(l => `<button class="lot ${done(l) ? 'ok' : l === next ? 'next' : ''}" data-l="${L.indexOf(l)}" aria-label="${esc(l.fr)}, lot ${l.n}${done(l) ? ', lu' : ''}">${done(l) ? '✓' : kn(l.n)}</button>`).join('')}</div>`}`; }).join('')}
+    ${FEW ? '<button class="more" data-all>អត្ថបទផ្សេងទៀតទាំងអស់ · Tous les autres textes ›</button>' : ''}`;
   f.className = 'foot';
-  f.innerHTML = next ? `<button class="b go" data-l="${L.indexOf(next)}">${Object.keys(S.ok).length ? 'បន្ត' : 'ចាប់ផ្ដើម'} <span style="font-weight:500">· ${esc(next.fr)} ${next.n}</span></button>` : '<p>អរគុណ! ចប់ហើយ។</p>';
+  f.innerHTML = next ? `<button class="b go" data-l="${L.indexOf(next)}">${Object.keys(S.ok).length ? 'បន្ត' : 'ចាប់ផ្ដើម'} <span style="font-weight:500">· ${next.t ? `${esc(next.t[1])}` : `${esc(next.fr)} ${next.n}`}</span></button>` : '<p>អរគុណ! ចប់ហើយ។</p>';
 }
 const cardHTML = (c, i) => { const x = S.fix[hash(c[0])]; return `<div class="card ${x ? 'bad' : ''}" data-c="${i}"><div class="km ${x ? 'old' : ''}">${esc(c[0])}</div>${x ? `<div class="km">${esc(x.b || '?')}</div>` : ''}
   <p class="fr">${esc([c[2], c[1]].filter(Boolean).join(' · '))}</p>
@@ -80,7 +93,7 @@ const cardHTML = (c, i) => { const x = S.fix[hash(c[0])]; return `<div class="ca
 let cur = null;
 function lot(i) {
   cur = L[i]; scrollTo(0, 0);
-  m.innerHTML = `<button class="back" data-home>← ត្រឡប់ក្រោយ</button><h1>${esc(cur.km)} ${kn(cur.n)}/${kn(cur.of)}</h1><div id="cs">${cur.c.map(cardHTML).join('')}</div>`;
+  m.innerHTML = `<button class="back" data-home>← ត្រឡប់ក្រោយ</button>${cur.t ? `<h1>${esc(cur.t[0])}</h1><p class="fr">${esc(cur.fr)} ${cur.n}/${cur.of} · ${esc(cur.t[1])}</p>` : `<h1>${esc(cur.km)} ${kn(cur.n)}/${kn(cur.of)}</h1>`}${cur.note ? `<div class="lnote"><p>${esc(cur.note[0])}</p><p class="fr">${esc(cur.note[1])}</p></div>` : ''}<div id="cs">${cur.c.map(cardHTML).join('')}</div>`;
   f.className = 'foot'; f.innerHTML = '<button class="b go" data-done>អានចប់ហើយ <span style="font-weight:500">· J\'ai tout lu</span></button>';
 }
 const redraw = i => { const e = $(`[data-c="${i}"]`); e.outerHTML = cardHTML(cur.c[i], i); };
@@ -91,8 +104,8 @@ function edit(i) {
     <p class="fr">${esc(c[1])}</p><div class="row"><button class="b go" data-ok="${i}">រក្សាទុក · OK</button><button class="b" data-odd="${i}">ចម្លែក មិនដឹងកែយ៉ាងម៉េច · Bizarre</button><button class="b" data-cancel="${i}">បោះបង់</button></div>`;
   e.querySelector('textarea').focus();
 }
-const put = (i, b) => { const c = cur.c[i]; S.fix[hash(c[0])] = { a: c[0], b, fr: c[1], w: `${cur.fr} ${cur.n}` }; save(); redraw(i); };
-const report = X => `Relecture du khmer · ${new Date().toLocaleDateString('fr-FR')} · ${Object.keys(S.ok).length} textes lus, ${X.length} corrections\n\n` + X.map((x, i) => `${i + 1}. [${x.w}] ${x.fr}\nAVANT : ${x.a}\nAPRÈS : ${x.b || '(bizarre, à revoir)'}`).join('\n\n');
+const put = (i, b) => { const c = cur.c[i]; S.fix[hash(c[0])] = { a: c[0], b, fr: c[1], w: `${cur.fr} ${cur.n}${cur.t ? ` : ${cur.t[1]}` : ''}` }; save(); redraw(i); };
+const report = X => `Relecture du khmer · ${new Date().toLocaleDateString('fr-FR')} · ${Object.keys(S.ok).length} textes lus, ${X.length} correction${X.length > 1 ? 's' : ''}\n\n` + X.map((x, i) => `${i + 1}. [${x.w}] ${x.fr}\nAVANT : ${x.a}\nAPRÈS : ${x.b || '(bizarre, à revoir)'}`).join('\n\n');
 async function send() {
   const X = toSend(), t = report(X);
   const sent = () => { X.forEach(x => x.s = 1); save(); home(); };
@@ -104,7 +117,7 @@ async function send() {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if ('home' in d) home();
+  if ('home' in d) home(); else if ('all' in d) location.hash = '';
   else if (d.l != null) lot(+d.l);
   else if (d.say != null) { q = files(cur.c[+d.say][0]); au.src = q.shift(); au.play().catch(() => { }); }
   else if (d.fix != null) edit(+d.fix);

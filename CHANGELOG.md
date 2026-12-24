@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.111.1 — La Mine répond, et son kobold a changé de tête
+*24 décembre 2026*
+
+- ⛏️ Corrigé : sur la carte de la partie A2, toucher « La Mine aux erreurs » ne faisait rien. Elle s'ouvre maintenant comme ailleurs.
+- 🕯️ Les kobolds ont un nouveau portrait : museau pointu, moustaches, longue queue, casque cabossé, bougie sur la tête et hotte pleine de tes bougies. Dent-d'Or a le sien aussi, avec sa dent en or.
+- 🇰🇭 La page de relecture du khmer commence par les 12 lettres du Rival et les scènes de l'histoire, dans l'ordre du récit.
+
 ## 0.111.0 — Nouvelle Partie+, acte 2 : les lettres du Rival
 *24 décembre 2026*
 

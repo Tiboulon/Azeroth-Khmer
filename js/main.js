@@ -4207,7 +4207,7 @@ const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
   $('[data-a2mode]').onclick = () => a2Choice(); $('[data-ngo]')?.addEventListener('click', () => startNG(c));
-  $('[data-mem]')?.addEventListener('click', () => memView()); wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
+  $('[data-mem]')?.addEventListener('click', () => memView()); $$('[data-review]').forEach(b => b.onclick = () => review()); wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }

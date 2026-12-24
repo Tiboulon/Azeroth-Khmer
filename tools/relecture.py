@@ -72,18 +72,45 @@ NG = [flat(json.load(open(f, encoding='utf-8'))) for f in sorted(glob.glob(os.pa
 UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))] + NG
 
 
-def rival():  # l'histoire du Rival, scène par scène, dans l'ordre
+def lots(key, km, fr, L):   # lots titrés (une lettre, une scène), relus dans l'ordre du récit : on garde les répétitions
+    L = [(t, note, [[x.strip(), y or '', c or ''] for x, y, c in cards if x and KM.search(x)]) for t, note, cards in L]
+    for i, (t, note, c) in enumerate(L):
+        seen.update(x[0] for x in c)
+        groups.append({'g': key, 'km': km, 'fr': fr, 'n': i + 1, 'of': len(L), 't': t, **({'note': note} if note else {}), 'c': c})
+
+
+WHO = {'H': 'Le héros', 'R': 'Le Rival', 'M': 'Conseil au joueur'}
+OUBLI = {7: ('គាត់លែងហៅខ្លួនឯងថា « បង » ហើយ គាត់ប្រើ « ខ្ញុំ »។ នេះធ្វើដោយចេតនា៖ គាត់កំពុងភ្លេច។', "Il ne dit plus « បង » mais « ខ្ញុំ ». C'est voulu : il oublie."),
+         8: ('គាត់លែងហៅ « ប្អូន » ក្នុងអត្ថបទ គាត់ប្រើ « អ្នក »។ នេះធ្វើដោយចេតនា។', "Il ne dit plus « ប្អូន » dans la lettre mais « អ្នក ». C'est voulu."),
+         12: ('ប្រយោគខ្លីៗ ដាច់ៗ។ នេះធ្វើដោយចេតនា៖ គាត់ស្ទើរតែភ្លេចអស់ហើយ។', "Des phrases courtes et coupées. C'est voulu : il a presque tout oublié.")}
+
+
+def lettres():   # les 12 lettres du Rival, ligne par ligne, puis le souvenir à écouter
+    for u in [u for u in NG if u.get('letter')]:
+        n, q, full = int(u['id'][3:]), u['quests'][0], lambda t: re.sub(r'\[\[(.*?)\]\]', r'\1', t)
+        yield ([u['km']['title'], u['title']], OUBLI.get(n if n in (7, 12) else 8 if 8 <= n else 0),
+               [(q['km']['story'], q['story'], 'Avant la lettre'),
+                *[(full(k), full(v), '') for k, v in zip(u['letter']['lines'], u['letter']['fr'])],
+                (dialog(q['co']), ' · '.join(dict.fromkeys(l['who'] for l in q['co']['lines'])), f"Souvenir à écouter : {q['co'].get('title', '')}")])
+
+
+def scenes():   # l'histoire du Rival, scène par scène, dans l'ordre
     for s in flat(J('ng/story.json'))['scenes']:
+        c, who = [], lambda b: b.get('n') or WHO.get(b.get('w'), '')
         for b in s['beats']:
             if b.get('km'):
-                yield b['km'], b.get('fr', ''), s['title']
-            for o in b.get('opts', []):
-                yield o['km'], o.get('fr', ''), s['title']
+                c.append((b['km'], b.get('fr', ''), 'Question' if b.get('ask') else who(b)))
+            for i, o in enumerate(b.get('opts', [])):
+                c.append((o['km'], o.get('fr', ''), ('Bonne réponse' if not i else 'Mauvaise réponse, voulue') if b.get('ask') else 'Réplique au choix'))
                 if o.get('re'):
-                    yield o['re']['km'], o['re'].get('fr', ''), s['title']
+                    c.append((o['re']['km'], o['re'].get('fr', ''), who(o['re'])))
             for k in ('ok', 'ko'):
                 if b.get(k):
-                    yield b[k]['km'], b[k].get('fr', ''), s['title']
+                    c.append((b[k]['km'], b[k].get('fr', ''), who(b[k])))
+        yield [s['km'], s['title']], None, c
+
+
+def rival():   # le reste de la Nouvelle Partie+ : récits des quêtes et des donjons
     for u in NG:
         for q in u['quests']:
             yield q['km']['story'], q['story'], u['code']
@@ -102,10 +129,7 @@ def talks():
                     continue
                 if k == 'co':
                     yield dialog(x), x.get('title', ''), u['code']
-                if k == 'ce' and u.get('letter'):   # lettre du Rival : relue entière, avec les mots à rendre à leur place
-                    full = lambda L: '\n'.join(re.sub(r'\[\[(.*?)\]\]', r'\1', t) for t in L)
-                    yield full(u['letter']['lines']), full(u['letter']['fr']), u['code']
-                elif k == 'ce' and x.get('doc'):
+                if k == 'ce' and not u.get('letter') and x.get('doc'):
                     yield doc(x['doc']), val(x['doc'].get('label', '')), u['code']
 
 
@@ -195,6 +219,8 @@ def hardcore():
         yield re.sub('<[^>]+>', '', b), re.sub(r'\\|\^|\$$|\(\?:|\)\?|\?:', '', a).replace('(d+)', '…').replace('(.+)', '…'), 'Menus'
 
 
+lots('lettres', 'សំបុត្រទាំង ១២', 'Les 12 lettres', lettres())
+lots('scenes', 'សាច់រឿង', 'Les scènes', scenes())
 group('exam', 'ប្រឡង DELK', 'Examens', [*exam('exam/a2.json', 'DELK A2'), *exam('exam/a1.json', 'DELK A1'), *preps()])
 def peuples():
     for r in J('wow/classes.json')['races'].values():
@@ -202,7 +228,7 @@ def peuples():
         yield '\n'.join(km for km, _ in r['scene']['lines']), ' / '.join(f for _, f in r['scene']['lines']), f"Arrivée : {r['scene']['who']}"
 
 
-group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : le Rival', rival())
+group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : quêtes et donjons', rival())
 group('relics', 'វត្ថុពិសេស', 'Reliques des donjons', [(t, f, n) for r in J('wow/relics.json').values() for n in [r['name']] for t, f in ((r['km'], r['name']), (r['line'], r['fr']))])
 group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
 group('talk', 'ការសន្ទនា និងអត្ថបទ', 'Conversations et documents', [*talks(), *docsA1()], 10)
