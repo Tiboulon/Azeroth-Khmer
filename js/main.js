@@ -10,7 +10,7 @@ import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
-import { setBastionUI, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
+import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
@@ -78,6 +78,7 @@ async function boot() {
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
   setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0),
+    unitOf: (c, did) => revUnit(c, did), bossIcon: (did, b) => bossIcon(did, b), bgOpen: c => bgOpenFor(c),
     role: r => recruitInfo(r).S.role, roleIco: (r, size) => roleIco(r, { size, frame: false }), recruit: () => { barTab = 'board'; tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); }, seq: (L, f) => speakSeq(L, f), stopSeq, mats: giveMats, tokens: (c, n) => { const t = giveTokens(c, n); tokenOver(c); return t; },
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
@@ -1031,6 +1032,9 @@ function bldTasks(c) {
   if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
   if (expedOn(c) && (c.exp ? expedBack(c) : c.expd !== new Date().toDateString() && c.recruits.length > c.party.length)) out.push(['barracks', c.exp ? 'Rapport d\'expédition' : 'Expédition à lancer', 'g_compass', 'exp']);
   if (diceOn(c) && c.dice4?.d !== new Date().toDateString()) out.push(['inn', 'Dés menteurs', 'g_dice_six_faces_five', 'dice']);
+  if (warReady(c)) out.unshift(['hall', warReady(c), 'g_battle_axe', 'war']);
+  if (postOn(c) && postNew(c)) out.push(['post', c.post4?.cur ? 'Une lettre est arrivée' : 'Des inconnus t\'écrivent', 'g_envelope', 'post4']);
+  if (revOn(c) && revOf(c) && !c.rev.done) out.push(['trophies', 'Revanche de la semaine', 'trophyhall', 'rev']);
   if (raceOn(c) && c.race4?.d !== new Date().toDateString()) out.push(['stable', 'Course du jour', 'g_horseshoe', 'race']);
   return out;
 }
@@ -1088,7 +1092,7 @@ function featureHTML(c, b) {
   const f = b.feature, L = bLevel(c, b.id);
   if (f === 'craft') return D.crafts ? workshopHTML(c, L) : '';
   if (f === 'hall') {
-    let h = `<div class="facts"><span>${icon('bastion', { frame: false, size: 18, color: 'var(--gold)' })} ${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</span>${L >= 2 ? `<span>${icon('coins', { frame: false, size: 18, color: '#ffd24a' })} +${L >= 4 ? 15 : 10} % de pièces</span>` : ''}</div>`;
+    let h = `${warCard(c)}<div class="facts"><span>${icon('bastion', { frame: false, size: 18, color: 'var(--gold)' })} ${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}</span>${L >= 2 ? `<span>${icon('coins', { frame: false, size: 18, color: '#ffd24a' })} +${L >= 4 ? 15 : 10} % de pièces</span>` : ''}</div>`;
     if (L >= 3) {
       const d = dailyOf(c), M = D.bastion.materials;
       h += `<div class="panel"><h3>Missions du jour</h3><div class="list">${d.picks.map(id => {
@@ -1106,14 +1110,15 @@ function featureHTML(c, b) {
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
-    return `<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
       ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
   }
   if (f === 'trophies') {
     const all = trophyDungs(c), G = troGroups(c), cur = G.some(g => g[0] === troTab) ? troTab : G[0][0], [, , dungs, elites] = G.find(g => g[0] === cur);
     const nk = did => D.dungeons[did].bosses.filter(bs => c.kills[`${did}.${bs.id}`]).length, n = D.units.filter(u => c.kills[`${u.id}.elite`]).length + all.reduce((a, [did]) => a + nk(did), 0), nr = Object.keys(c.relics || {}).length;
     const tile = ([did, d]) => { const k = nk(did), full = k === d.bosses.length, fl = c.flawless?.[did], rl = relicGot(c, did) && relicOf(did); return `<button class="trh ${rl ? 'win' : fl ? 'fl' : full ? 'full' : k ? '' : 'none'}" data-tro="${did}">${rl ? `<i class="lau">${icon('g_laurel_crown', { frame: false, size: 66, color: '#fff3c0' })}</i>` : ''}${icon(rl ? rl.icon : k ? D.relics[did]?.bosses?.[d.bosses.at(-1).id] || 'dungeon' : 'lock', { frame: false, size: 28, color: rl ? '#fff3c0' : full ? '#ffd24a' : k ? '#c9a57a' : '#6a5c48' })}<b>${esc(TRS[did] || d.name)}</b><span class="small">${rl ? 'Conquis' : k ? `${k}/${d.bosses.length}${fl ? ' · intouchable' : ''}` : ''}</span></button>`; };
-    return `<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n}</span>${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('g_laurel_crown', { frame: false, size: 18, color: '#ffcf5a' })} ${nr} donjon${nr > 1 ? 's' : ''} conquis</span></div>
+    const ng = Object.keys(c.gold || {}).length;
+    return `${revCard(c)}<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n}</span>${ng ? `<span>${icon('trophy', { frame: false, size: 18, color: '#ff9a2a' })} ${ng} en or</span>` : ''}${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('g_laurel_crown', { frame: false, size: 18, color: '#ffcf5a' })} ${nr} donjon${nr > 1 ? 's' : ''} conquis</span></div>
       ${G.length > 1 ? segHTML('data-trotab', cur, G.map(g => [g[0], `${g[1]} ${g[2].filter(([did]) => relicGot(c, did)).length}/${g[2].length}`])) : ''}<div class="trhs">${dungs.map(tile).join('')}</div>${elites.length ? `<button class="brank" data-tro="elites:${cur}">${icon('elite', { frame: false, size: 30, color: '#ffd24a' })}<span class="grow"><b>Élites</b> <span class="small muted">${elites.filter(u => c.kills[`${u.id}.elite`]).length} sur ${elites.length} vaincus</span></span><i class="chev">›</i></button>` : ''}
       <p class="small muted center trleg"><i class="full"></i> nettoyé <i class="fl"></i> sans mourir <i class="win"></i> conquis au Gantelet</p>`;
   }
@@ -1126,7 +1131,7 @@ function featureHTML(c, b) {
   }
   if (f === 'post') {
     const Lg = c.login || { streak: 0, best: 0 }, slot = Lg.streak % 7, k = postMult(c);
-    return `<div class="panel center"><div class="bigday">${icon('letter', { frame: false, size: 34, color: '#ffd24a' })}<b>${Lg.streak}</b><span>jour${Lg.streak > 1 ? 's' : ''} d'affilée</span></div><p class="small muted" style="margin:2px 0 10px">Record : ${Lg.best || 0}</p>${loginTrack(slot)}
+    return `${postCard(c)}<div class="panel center"><div class="bigday">${icon('letter', { frame: false, size: 34, color: '#ffd24a' })}<b>${Lg.streak}</b><span>jour${Lg.streak > 1 ? 's' : ''} d'affilée</span></div><p class="small muted" style="margin:2px 0 10px">Record : ${Lg.best || 0}</p>${loginTrack(slot)}
       <p class="small">Demain : jour ${slot + 1}${levelOf(c.xp).level < 60 ? `, ${Math.round(LOGIN_DAYS[slot] * k)} % d'un niveau en repos` : ''}${slot === 6 ? ', et les pièces doublées' : ''}.</p><p class="small muted" style="margin-bottom:0">Courrier à la première ouverture du jour, coffre à celle de la semaine. ${L >= 2 ? 'Un jour manqué ne casse pas ta série.' : 'Un jour manqué remet la série à zéro.'}</p></div>`;
   }
   if (f === 'statue') return `<div class="panel center">${icon('statue', { frame: false, size: 80, color: '#ffd24a' })}<h3>Gloire éternelle</h3><p>${esc(titled(c))}</p><p class="small muted">Les recrues viennent de tout ${c.faction === 'H' ? 'Kalimdor' : 'Azeroth'} pour voir ta statue.</p></div>`;
@@ -1146,7 +1151,7 @@ function trophySheet(c, did) {
   const li = (on, k, t, r = '') => `<div class="item ${on ? '' : 'muted'}"><span class="row" style="gap:8px">${icon(k, { frame: false, size: 20, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' })} ${t}</span>${r}</div>`;
   if (did.startsWith('elites')) return modal(`<h2>Élites</h2><div class="list small ranks">${troGroups(c).find(g => did.endsWith(':' + g[0]))[3].map(u => { const on = !!c.kills[`${u.id}.elite`]; return li(on, 'elite', on ? esc(fac(c, u.elite.name)) : '???', `<span class="muted">${esc(u.code)}</span>`); }).join('')}</div>`, [{ t: 'Fermer' }]);
   const d = D.dungeons[did], fl = !!c.flawless?.[did], rl = relicOf(did), rg = rl && relicGot(c, did);
-  modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}${rl ? li(rg, rg ? rl.icon : 'lock', 'Le Gantelet', rg ? '✓' : `<span class="todo">${fl ? 'relique à gagner' : 'fermé'}</span>`) : ''}</div>${rg ? relicBody(rl) : ''}`, [{ t: 'Fermer' }]);
+  modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', c.gold?.[`${did}.${bs.id}`] ? `<span class="todo">${icon('trophy', { frame: false, size: 18, color: '#ff9a2a' })} en or</span>` : on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}${rl ? li(rg, rg ? rl.icon : 'lock', 'Le Gantelet', rg ? '✓' : `<span class="todo">${fl ? 'relique à gagner' : 'fermé'}</span>`) : ''}</div>${rg ? relicBody(rl) : ''}`, [{ t: 'Fermer' }]);
 }
 // Lexique complet : une page à lui, avec la recherche en haut
 const libUnits = c => [...(c.ng ? D.base.units.filter(u => c.ng.known.includes(u.id)) : []), ...D.units.filter((u, i) => unitUnlocked(c, i))];
@@ -1209,6 +1214,7 @@ function wireFeature(c, b) {
   });
   $('[data-words]')?.addEventListener('click', () => { if (wordHunt(c, huntWords(c), finishWords)) return; const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
+  $('[data-post4]')?.addEventListener('click', () => postView(c)); $('[data-books]')?.addEventListener('click', () => booksView(c)); $('[data-war]')?.addEventListener('click', () => warView(c)); $('[data-rev]')?.addEventListener('click', () => startRevenge());
   $('[data-dice]')?.addEventListener('click', () => diceView(c)); $('[data-race]')?.addEventListener('click', () => raceView(c));
   $('[data-restinfo]')?.addEventListener('click', () => modal('<h2>Le repos</h2><p>Tant qu\'il en reste, la réserve double l\'XP que tu gagnes. Elle se voit en bleu sur ta barre d\'XP.</p><p class="small muted">Elle se remplit quand tu t\'absentes : 5 % d\'un niveau par tranche de 8 heures, jusqu\'à ' + (restMax(me()) === 2 ? '2 niveaux' : '1,5 niveau') + '.</p>', [{ t: 'Compris' }]));
   $$('[data-trotab]').forEach(x => x.onclick = () => { troTab = x.dataset.trotab; keepScroll(() => buildingView('trophies')); });
@@ -1399,7 +1405,7 @@ async function playMatch(b, use) {
     if (call) c.pvp.callDay = new Date().toDateString();
     c.pvp.streak = win ? (c.pvp.streak || 0) + 1 : 0; c.pvp.best = Math.max(c.pvp.best || 0, c.pvp.streak);
     c.pvp.honor += honor;
-    if (win) { c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
+    if (win) { mission(c, 'bg'); c.pvp.won++; c.pvp.wins[b.id] = (c.pvp.wins[b.id] || 0) + 1; }
     // butin de la victoire : une prime (pièces + ressource du champ), plus ce que rapporte chaque scène gagnée
     const loot = [];
     if (win) {
@@ -2006,6 +2012,7 @@ const drawFight = (u, pool, n, prefer) => {
   return { items: shuffle(items), reserve: order.slice(n) };
 };
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
+window.__azkRevenge = () => startRevenge();
 window.__azkRaid = id => raidView(id);
 window.__azkBoss = (uid, i) => { const u = [...D.units, ...D.raidUnits].find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
@@ -2075,6 +2082,26 @@ function startBoss(u, b) {
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
     runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: b.mechanic?.id === 'exam' ? oldA2(u) : null, ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
+  });
+}
+/* ============ La Revanche (Salle des trophées, niveau 4) : js/bastion.js choisit le boss, son pouvoir emprunté et la contrainte ============ */
+const revUnit = (c, did) => D.units.find(u => dungeonOf(c, u) === did) || (D.raidUnits || []).find(u => u.raid.id === did && u.quests[1]?.exam?.length);
+const REV = window.__rev = { k: 1.6, n: 4 };   // réglé au simulateur : coups plus forts et vie plus longue que dans le donjon
+function startRevenge() {
+  const c = me(), r = revOf(c); if (!r) return; const u = revUnit(c, r.did), d = D.dungeons[r.did], b = d.bosses.find(x => x.id === r.bid), pb0 = D.dungeons[r.pow[0]].bosses.find(x => x.id === r.pow[1]), T = TWIST[r.tw];
+  goPart(partOfUnit(u)); const t = dungTheme(r.did) || {}; themeOn(t, r.did);
+  const max = maxHP(c), hp = r.tw === 'half' ? Math.round(max * .6) : max, PO = powOf(r), mech = { ...pb0.mechanic, ...(PO[3] ? { desc: PO[3] } : {}), noPotion: r.tw === 'dry' || pb0.mechanic.noPotion }, tier = bossTier(c, { ...u, noHero: true }, b) * REV.k * (r.tw === 'fury' ? 1.25 : 1), lvl = Math.max(u.levels[1], levelOf(c.xp).level - 2), K = dmgK(lvl, tier), pb = mech.noPotion ? [] : potBtn(c), ic = bossIcon(r.did, b), L = D.b4.rev.line, n = (b.n || 10) + REV.n + hardN(c) + (r.tw === 'giant' ? 4 : 0);
+  if (r.done) return modal(`<h2>${esc(b.name)}</h2><p>Sa revanche est réglée pour cette semaine. Un autre boss reviendra lundi.</p>`, [{ t: 'Compris' }]);
+  setTimeout(() => speak(L.km, { voice: 'm' }), 400);
+  modal(`${headArt(sceneArt = gateArt(t, r.did) + fxCanvas(r.did, t), esc(b.name), 'La Revanche', `<span class="mico">${icon(ic, { size: 52, color: '#ffcf5a', bg: t.bg || '#3a1410' })}</span>`)}<p class="hagsay"><span class="km">${L.km}</span><small>${esc(L.fr)}</small></p>
+    <div class="mech"><b>Première règle : le pouvoir ${esc(PO[2] || 'd\'un autre')}</b> : <span>${esc(mech.name)}. ${esc(mechDesc(mech, K))}</span></div><div class="mech"><b>Deuxième règle : ${esc(T[0])}</b> : <span>${esc(T[1])}</span></div>
+    ${fightFacts(c, hp, Math.round(ERR_DMG * K), holdErrors(c, K, hp), null, mech.noPotion)}<p class="small muted">À gagner : un trophée en or, 5 insignes, un jeton et deux objets.${r.n ? ` Essais : ${r.n}.` : ''}</p>${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Relever le défi' }, ...pb]).then(x => {
+    if (x === 2) { buyPotion(c); return startRevenge(); } if (x !== 1) return; r.n++; saveLocal();
+    const ears = r.tw === 'ears', src = ears || u.raid ? drawRaid({ id: u.id, raid: { units: u.raid ? u.raid.units : [u.id], new: u.raid ? u.raid.new : [] } }, { pool: [ears ? 'oral' : 'tout'] }, n) : drawFight(u, b.pool, n, b.prefer), back = () => { tab = 'bastion'; bpane = 'bld'; buildingView('trophies'); };
+    runSession({ title: 'La Revanche', mode: 'combat', a2: moded(u), lvl, tier, boss: { name: b.name, mechanic: mech, icon: ic }, hp0: hp, did: r.did, onDeath: () => { delete c.dhp; delete c.dflags; }, sortT: 0, old: null, ...src, onQuit: back, onEnd: async res => {
+      const key = `${r.did}.${b.id}`; r.done = 1; c.gold = c.gold || {}; c.gold[key] = (c.gold[key] || 0) + 1; c.insignia += 5; delete c.dhp; mission(c, 'kill'); const tk = giveTokens(c, 1), drops = [...new Set([rollBossLoot(b), rollBossLoot(b)])]; saveLocal();
+      await results({ title: `${b.name} : revanche gagnée`, stars: res.stars, xp: Math.round(rewardXP(u, 'boss', c) * .6), copper: 600, loot: drops, msg: `<div class="flawless gtwin">🏆 <b>Trophée en or</b> pour ta salle.${Object.keys(c.gold).length === 5 ? ' Cinq trophées en or : tu gagnes le titre <b>le Revanchard</b>.' : ''}</div>` + tokMsg(tk, {}, 5), tk }); back();
+    } });
   });
 }
 /* ============ Le Gantelet : tous les boss d'un donjon dans un seul combat ============ */

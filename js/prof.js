@@ -94,6 +94,7 @@ function inspiSrc(c, k) {
     fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche'],
       ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
+  const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, 'Bibliothèque niv. 4']);
   return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3'], ...(c.a2?.mode ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, 'Bastion : Bibliothèque niv. 4']] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
 }
 export const inspi = (c, k) => Math.min(INSPI_CAP + (c.her?.own?.includes('spark') ? 5 : 0), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));

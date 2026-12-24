@@ -1400,5 +1400,1596 @@
     "no": "fleuve"
    }
   ]
+ },
+ "post": {
+  "pals": [
+   {
+    "id": "brann",
+    "v": "m",
+    "name": "Brann Barbe-de-bronze",
+    "what": "Explorateur, quelque part sous Uldaman",
+    "info": {
+     "race": "dwarf",
+     "sex": "m",
+     "look": {
+      "hair": "#b5552a",
+      "st": 33,
+      "cloth": "#6a4a2a",
+      "acc": [
+       "hood:#7a5a34"
+      ]
+     }
+    },
+    "col": "#ffb35a",
+    "letters": [
+     {
+      "in": null,
+      "p": [
+       {
+        "km": "សួស្ដី! ខ្ញុំឈ្មោះប្រាន។ ខ្ញុំជាអ្នកផ្សងព្រេង។",
+        "fr": "Bonjour ! Je m'appelle Brann. Je suis explorateur."
+       },
+       {
+        "km": "ម្សិលមិញ ខ្ញុំរកឃើញថ្មមួយ ដែលមានអក្សរខ្មែរ។",
+        "fr": "Hier, j'ai trouvé une pierre avec des lettres khmères."
+       },
+       {
+        "km": "តើអ្នកចេះអានភាសាខ្មែរទេ?",
+        "fr": "Savez-vous lire le khmer ?"
+       },
+       {
+        "km": "ចុះអ្នករស់នៅឯណា? ខ្ញុំចង់ផ្ញើរូបថតទៅអ្នក។",
+        "fr": "Et où habitez-vous ? Je voudrais vous envoyer une photo."
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "សួស្ដីប្រាន! ខ្ញុំចេះអានបន្តិចបន្តួច។",
+         "fr": "Bonjour Brann ! Je sais lire un petit peu.",
+         "ok": 1
+        },
+        {
+         "km": "សួស្ដីប្រាន! ខ្ញុំចេះហែលទឹក។",
+         "fr": "Bonjour Brann ! Je sais nager."
+        },
+        {
+         "km": "សួស្ដីប្រាន! ខ្ញុំមិនចូលចិត្តអង្ករទេ។",
+         "fr": "Bonjour Brann ! Je n'aime pas le riz."
+        }
+       ],
+       [
+        {
+         "km": "ខ្ញុំរស់នៅក្នុងបន្ទាយមួយ ជិតភ្នំ។",
+         "fr": "J'habite dans un fort, près d'une montagne.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំទៅទីនោះម្សិលមិញ។",
+         "fr": "J'y suis allé hier."
+        },
+        {
+         "km": "វាថ្លៃណាស់!",
+         "fr": "C'est très cher !"
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "សូមផ្ញើរូបថតមក! ខ្ញុំនឹងបកប្រែឲ្យ។",
+        "fr": "Envoyez la photo ! Je vais la traduire."
+       },
+       {
+        "km": "ប្រយ័ត្ន! ប្រហែលជាថ្មនោះមានវេទមន្ត។",
+        "fr": "Attention ! Cette pierre est peut-être magique."
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "អរគុណដែលជួយបកប្រែ! រូបថតនៅក្នុងសំបុត្រនេះ។",
+        "fr": "Merci de m'aider à traduire ! La photo est dans cette lettre."
+       },
+       {
+        "km": "អ្នកនិយាយត្រូវ! ពេលយប់ ថ្មនោះភ្លឺដូចភ្លើង។",
+        "fr": "Vous aviez raison ! La nuit, la pierre brille comme du feu."
+       }
+      ],
+      "p": [
+       {
+        "km": "នៅលើថ្ម គេសរសេរថា ទ្វារបើកនៅពេលល្ងាច។",
+        "fr": "Sur la pierre, il est écrit que la porte s'ouvre le soir."
+       },
+       {
+        "km": "ប៉ុន្តែខ្ញុំរកទ្វារមិនឃើញទេ! អ្នកគិតថាវានៅឯណា?",
+        "fr": "Mais je ne trouve pas la porte ! À votre avis, où est-elle ?"
+       },
+       {
+        "km": "ហើយខ្ញុំត្រូវយកអ្វីទៅជាមួយ?",
+        "fr": "Et que dois-je emporter ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "ប្រហែលជាទ្វារនៅខាងក្រោយថ្មនោះ។",
+         "fr": "La porte est peut-être derrière cette pierre.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំគិតថាទ្វារមានពណ៌ក្រហម។",
+         "fr": "Je pense que la porte est rouge."
+        },
+        {
+         "km": "ទ្វារផ្ទះខ្ញុំខូចហើយ។",
+         "fr": "La porte de ma maison est cassée."
+        }
+       ],
+       [
+        {
+         "km": "សូមយកពិល ទឹក និងអាហារទៅជាមួយ។",
+         "fr": "Emportez une lampe, de l'eau et de la nourriture.",
+         "ok": 1
+        },
+        {
+         "km": "សូមយកទូទឹកកកទៅជាមួយ។",
+         "fr": "Emportez un réfrigérateur."
+        },
+        {
+         "km": "ខ្ញុំសុំកាហ្វេមួយកែវ។",
+         "fr": "Je voudrais un café."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "ចូលទៅម្នាក់ឯង ហើយកុំធ្វើសំឡេង!",
+        "fr": "Entrez seul, et ne faites pas de bruit !"
+       },
+       {
+        "km": "រង់ចាំមិត្តរបស់អ្នក ហើយចូលទៅជាមួយគ្នា!",
+        "fr": "Attendez vos amis, et entrez ensemble !"
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "ខ្ញុំចូលទៅម្នាក់ឯង ដូចអ្នកប្រាប់។ ខ្ញុំខ្លាចណាស់!",
+        "fr": "Je suis entré seul, comme vous me l'avez dit. J'ai eu très peur !"
+       },
+       {
+        "km": "យើងចូលទៅបីនាក់ ដូចអ្នកប្រាប់។ សំណាងល្អ!",
+        "fr": "Nous sommes entrés à trois, comme vous me l'avez dit. Heureusement !"
+       }
+      ],
+      "p": [
+       {
+        "km": "នៅខាងក្នុង មានបណ្ណាល័យមួយ ពេញសៀវភៅខ្មែរ។",
+        "fr": "À l'intérieur, il y a une bibliothèque pleine de livres khmers."
+       },
+       {
+        "km": "ខ្ញុំឃើញឈ្មោះរបស់អ្នកនៅក្នុងសៀវភៅមួយ! អ្នកធ្លាប់ទៅទីនោះទេ?",
+        "fr": "J'ai vu votre nom dans un livre ! Y êtes-vous déjà allé ?"
+       },
+       {
+        "km": "ខ្ញុំផ្ញើអំណោយមួយទៅអ្នក។ អ្នកចូលចិត្តវាទេ?",
+        "fr": "Je vous envoie un cadeau. Il vous plaît ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "អត់ទេ ខ្ញុំមិនធ្លាប់ទៅទីនោះទេ។",
+         "fr": "Non, je n'y suis jamais allé.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំទៅទីនោះស្អែក ដោយឡានក្រុង។",
+         "fr": "J'y vais demain, en bus."
+        },
+        {
+         "km": "ឈ្មោះរបស់ខ្ញុំវែងណាស់។",
+         "fr": "Mon nom est très long."
+        }
+       ],
+       [
+        {
+         "km": "អរគុណច្រើន! ខ្ញុំចូលចិត្តវាណាស់។",
+         "fr": "Merci beaucoup ! Il me plaît beaucoup.",
+         "ok": 1
+        },
+        {
+         "km": "សុំទោស ខ្ញុំមិនលក់ទេ។",
+         "fr": "Désolé, je ne vends pas."
+        },
+        {
+         "km": "រីករាយថ្ងៃកំណើត!",
+         "fr": "Joyeux anniversaire !"
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "លើកក្រោយ ខ្ញុំទៅជាមួយអ្នក!",
+        "fr": "La prochaine fois, je viens avec vous !"
+       },
+       {
+        "km": "សូមថែទាំសៀវភៅទាំងនោះ!",
+        "fr": "Prenez soin de ces livres !"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sao",
+    "v": "f",
+    "name": "Sao",
+    "what": "Dix ans, à l'orphelinat",
+    "info": {
+     "race": "human",
+     "sex": "f",
+     "look": {
+      "hair": "#2a1a12",
+      "st": 0,
+      "cloth": "#b0567a",
+      "acc": [
+       "earring"
+      ]
+     }
+    },
+    "col": "#ff9ac0",
+    "letters": [
+     {
+      "in": null,
+      "p": [
+       {
+        "km": "ជំរាបសួរ! ខ្ញុំឈ្មោះសៅ ខ្ញុំអាយុដប់ឆ្នាំ។",
+        "fr": "Bonjour ! Je m'appelle Sao, j'ai dix ans."
+       },
+       {
+        "km": "ខ្ញុំគ្មានឪពុកម្ដាយទេ។ ខ្ញុំរស់នៅជាមួយក្មេងម្ភៃនាក់។",
+        "fr": "Je n'ai pas de parents. J'habite avec vingt enfants."
+       },
+       {
+        "km": "ខ្ញុំចង់ក្លាយជាអ្នកប្រយុទ្ធដូចអ្នក! វាពិបាកទេ?",
+        "fr": "Je veux devenir combattante comme vous ! C'est difficile ?"
+       },
+       {
+        "km": "អ្នកមានសេះទេ? វាឈ្មោះអ្វី?",
+        "fr": "Avez-vous un cheval ? Comment s'appelle-t-il ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "ពិបាកបន្តិច ប៉ុន្តែបើអ្នកហាត់រាល់ថ្ងៃ អ្នកធ្វើបាន!",
+         "fr": "C'est un peu difficile, mais si tu t'entraînes tous les jours, tu y arriveras !",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំមិនចូលចិត្តបន្លែទេ។",
+         "fr": "Je n'aime pas les légumes."
+        },
+        {
+         "km": "អត់ទេ ខ្ញុំមិនមែនជាគ្រូពេទ្យទេ។",
+         "fr": "Non, je ne suis pas médecin."
+        }
+       ],
+       [
+        {
+         "km": "មាន! វាឈ្មោះខ្យល់ ហើយវារត់លឿនណាស់។",
+         "fr": "Oui ! Il s'appelle Vent, et il court très vite.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំឈ្មោះមិត្តរបស់អ្នក។",
+         "fr": "Je m'appelle ton ami."
+        },
+        {
+         "km": "វានៅលើតុ។",
+         "fr": "Il est sur la table."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "ចាប់ផ្ដើមរត់រាល់ព្រឹកទៅ!",
+        "fr": "Commence par courir tous les matins !"
+       },
+       {
+        "km": "ចាប់ផ្ដើមអានសៀវភៅច្រើនទៅ!",
+        "fr": "Commence par lire beaucoup de livres !"
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "ខ្ញុំរត់រាល់ព្រឹក! ឥឡូវ ខ្ញុំរត់លឿនជាងគេ។",
+        "fr": "Je cours tous les matins ! Maintenant, je cours plus vite que tout le monde."
+       },
+       {
+        "km": "ខ្ញុំអានសៀវភៅប្រាំហើយ! គ្រូសរសើរខ្ញុំ។",
+        "fr": "J'ai déjà lu cinq livres ! La maîtresse m'a félicitée."
+       }
+      ],
+      "p": [
+       {
+        "km": "ប៉ុន្តែក្មេងប្រុសម្នាក់សើចឲ្យខ្ញុំ។ ខ្ញុំពិបាកចិត្តណាស់។",
+        "fr": "Mais un garçon se moque de moi. Je suis très triste."
+       },
+       {
+        "km": "តើខ្ញុំគួរធ្វើអ្វី?",
+        "fr": "Que dois-je faire ?"
+       },
+       {
+        "km": "អាទិត្យក្រោយ ជាថ្ងៃកំណើតរបស់ខ្ញុំ។ អ្នកមកបានទេ?",
+        "fr": "La semaine prochaine, c'est mon anniversaire. Pouvez-vous venir ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "កុំពិបាកចិត្ត! និយាយជាមួយគ្រូរបស់អ្នកទៅ។",
+         "fr": "Ne sois pas triste ! Parles-en à ta maîtresse.",
+         "ok": 1
+        },
+        {
+         "km": "ល្អណាស់! ខ្ញុំសប្បាយចិត្តណាស់។",
+         "fr": "Très bien ! Je suis très content."
+        },
+        {
+         "km": "ក្មេងប្រុសនោះស្លៀកខោពណ៌ខៀវ។",
+         "fr": "Ce garçon porte un pantalon bleu."
+        }
+       ],
+       [
+        {
+         "km": "អរគុណ! ខ្ញុំនឹងព្យាយាមទៅ។",
+         "fr": "Merci ! Je vais essayer de venir.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំទៅទីនោះឆ្នាំមុន។",
+         "fr": "J'y suis allé l'année dernière."
+        },
+        {
+         "km": "សុំទោស ហាងបិទហើយ។",
+         "fr": "Désolé, la boutique est fermée."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "ខ្ញុំផ្ញើដាវឈើមួយទៅអ្នក!",
+        "fr": "Je t'envoie une épée en bois !"
+       },
+       {
+        "km": "ខ្ញុំផ្ញើផែនទីពិភពលោកមួយទៅអ្នក!",
+        "fr": "Je t'envoie une carte du monde !"
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "អរគុណសម្រាប់ដាវឈើ! ខ្ញុំគេងជាមួយវារាល់យប់។",
+        "fr": "Merci pour l'épée en bois ! Je dors avec elle toutes les nuits."
+       },
+       {
+        "km": "អរគុណសម្រាប់ផែនទី! ខ្ញុំរៀនឈ្មោះទីក្រុងទាំងអស់។",
+        "fr": "Merci pour la carte ! J'apprends le nom de toutes les villes."
+       }
+      ],
+      "p": [
+       {
+        "km": "ក្មេងប្រុសនោះសុំទោសខ្ញុំហើយ។ ឥឡូវ យើងជាមិត្ត។",
+        "fr": "Ce garçon m'a demandé pardon. Maintenant, nous sommes amis."
+       },
+       {
+        "km": "យើងបង្កើតក្រុមមួយ! យើងគួរដាក់ឈ្មោះអ្វី?",
+        "fr": "Nous avons créé une équipe ! Quel nom lui donner ?"
+       },
+       {
+        "km": "ថ្ងៃមួយ ខ្ញុំទៅលេងបន្ទាយរបស់អ្នកបានទេ?",
+        "fr": "Un jour, pourrai-je visiter votre fort ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "ដាក់ឈ្មោះថា ក្រុមខ្លាតូចទៅ!",
+         "fr": "Appelez-la l'équipe des petits tigres !",
+         "ok": 1
+        },
+        {
+         "km": "ក្រុមរបស់ខ្ញុំចាញ់ម្សិលមិញ។",
+         "fr": "Mon équipe a perdu hier."
+        },
+        {
+         "km": "គាត់ឈ្មោះសុខ។",
+         "fr": "Il s'appelle Sok."
+        }
+       ],
+       [
+        {
+         "km": "បាន! បន្ទាយនេះជាផ្ទះរបស់អ្នក។",
+         "fr": "Oui ! Ce fort est ta maison.",
+         "ok": 1
+        },
+        {
+         "km": "បន្ទាយនេះថោកណាស់។",
+         "fr": "Ce fort est très bon marché."
+        },
+        {
+         "km": "ខ្ញុំគេងនៅបន្ទាយពីរយប់។",
+         "fr": "J'ai dormi deux nuits au fort."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "សូមមកជាមួយមិត្តរបស់អ្នក!",
+        "fr": "Viens avec tes amis !"
+       },
+       {
+        "km": "ខ្ញុំនឹងបង្រៀនអ្នកប្រើដាវពិត!",
+        "fr": "Je t'apprendrai à manier une vraie épée !"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nat",
+    "v": "m",
+    "name": "Nat Pagle",
+    "what": "Pêcheur légendaire, très modeste",
+    "info": {
+     "race": "human",
+     "sex": "m",
+     "look": {
+      "hair": "#8a8a8a",
+      "st": 33,
+      "cloth": "#3a6a8a",
+      "acc": [
+       "cap:#c9a55a"
+      ]
+     }
+    },
+    "col": "#6fc0e8",
+    "letters": [
+     {
+      "in": null,
+      "p": [
+       {
+        "km": "សួស្ដី! ខ្ញុំជាអ្នកនេសាទពូកែជាងគេក្នុងពិភពលោក។",
+        "fr": "Bonjour ! Je suis le meilleur pêcheur du monde."
+       },
+       {
+        "km": "ប៉ុន្តែបីថ្ងៃហើយ ខ្ញុំរកត្រីមិនបានទេ!",
+        "fr": "Mais ça fait trois jours que je n'attrape pas de poisson !"
+       },
+       {
+        "km": "អាកាសធាតុនៅទីនោះយ៉ាងម៉េចដែរ?",
+        "fr": "Quel temps fait-il là-bas ?"
+       },
+       {
+        "km": "តើត្រីនៅទីនោះចូលចិត្តស៊ីអ្វី?",
+        "fr": "Qu'est-ce que les poissons aiment manger là-bas ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "នៅទីនេះ មានខ្យល់បន្តិច ប៉ុន្តែមិនភ្លៀងទេ។",
+         "fr": "Ici, il y a un peu de vent, mais il ne pleut pas.",
+         "ok": 1
+        },
+        {
+         "km": "នៅទីនេះ ម៉ោងប្រាំហើយ។",
+         "fr": "Ici, il est cinq heures."
+        },
+        {
+         "km": "ខ្ញុំអាយុម្ភៃឆ្នាំ។",
+         "fr": "J'ai vingt ans."
+        }
+       ],
+       [
+        {
+         "km": "ត្រីនៅទីនេះចូលចិត្តស៊ីបាយ។",
+         "fr": "Les poissons d'ici aiment le riz.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំចូលចិត្តញ៉ាំត្រីអាំង។",
+         "fr": "J'aime manger du poisson grillé."
+        },
+        {
+         "km": "ត្រីមិនចេះនិយាយទេ។",
+         "fr": "Les poissons ne savent pas parler."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "សាកល្បងស្ទូចត្រីពេលយប់ទៅ!",
+        "fr": "Essayez de pêcher la nuit !"
+       },
+       {
+        "km": "សាកល្បងប្ដូរកន្លែងទៅ!",
+        "fr": "Essayez de changer d'endroit !"
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "ខ្ញុំស្ទូចត្រីពេលយប់ ដូចអ្នកប្រាប់។ ខ្ញុំធ្លាក់ទឹកពីរដង!",
+        "fr": "J'ai pêché la nuit, comme vous me l'avez dit. Je suis tombé à l'eau deux fois !"
+       },
+       {
+        "km": "ខ្ញុំប្ដូរកន្លែងហើយ។ នៅទីនេះ មានក្រពើច្រើនណាស់!",
+        "fr": "J'ai changé d'endroit. Ici, il y a beaucoup de crocodiles !"
+       }
+      ],
+      "p": [
+       {
+        "km": "ប៉ុន្តែខ្ញុំឃើញត្រីមួយ ធំជាងទូករបស់ខ្ញុំ!",
+        "fr": "Mais j'ai vu un poisson plus grand que mon bateau !"
+       },
+       {
+        "km": "គ្មាននរណាជឿខ្ញុំទេ។ អ្នកជឿខ្ញុំទេ?",
+        "fr": "Personne ne me croit. Et vous, me croyez-vous ?"
+       },
+       {
+        "km": "ខ្ញុំត្រូវការទូកធំជាងនេះ។ វាថ្លៃប៉ុន្មាន?",
+        "fr": "J'ai besoin d'un bateau plus grand. Combien ça coûte ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "ខ្ញុំជឿ! ប៉ុន្តែលើកក្រោយ សូមថតរូបវា។",
+         "fr": "Je vous crois ! Mais la prochaine fois, prenez-le en photo.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំជឿថាថ្ងៃនេះមានភ្លៀង។",
+         "fr": "Je crois qu'il pleut aujourd'hui."
+        },
+        {
+         "km": "ត្រីរបស់ខ្ញុំប្រៃពេក។",
+         "fr": "Mon poisson est trop salé."
+        }
+       ],
+       [
+        {
+         "km": "ទូកធំមួយថ្លៃប្រហែលមួយរយកាក់មាស។",
+         "fr": "Un grand bateau coûte environ cent pièces d'or.",
+         "ok": 1
+        },
+        {
+         "km": "ទូកធំមានពណ៌ស។",
+         "fr": "Les grands bateaux sont blancs."
+        },
+        {
+         "km": "ខ្ញុំជិះទូកពីរម៉ោង។",
+         "fr": "J'ai fait deux heures de bateau."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "ចាប់វា ហើយយើងញ៉ាំជាមួយគ្នា!",
+        "fr": "Attrapez-le, et mangeons-le ensemble !"
+       },
+       {
+        "km": "កុំចាប់វា! វាចាស់ណាស់ហើយ។",
+        "fr": "Ne l'attrapez pas ! Il est déjà très vieux."
+       }
+      ]
+     },
+     {
+      "in": [
+       {
+        "km": "ខ្ញុំចាប់វាបានហើយ! មនុស្សក្នុងភូមិទាំងអស់បានញ៉ាំ។",
+        "fr": "Je l'ai attrapé ! Tout le village en a mangé."
+       },
+       {
+        "km": "ខ្ញុំមិនចាប់វាទេ។ វាមើលមកខ្ញុំ ហើយហែលទៅ។",
+        "fr": "Je ne l'ai pas attrapé. Il m'a regardé, puis il est parti en nageant."
+       }
+      ],
+      "p": [
+       {
+        "km": "នៅក្បែរវា ខ្ញុំរកឃើញប្រអប់ចាស់មួយ។",
+        "fr": "Près de lui, j'ai trouvé un vieux coffre."
+       },
+       {
+        "km": "ក្នុងប្រអប់ មានរបស់សម្រាប់អ្នកប្រយុទ្ធ។ អ្នកចង់បានទេ?",
+        "fr": "Dans le coffre, il y a un objet de combattant. Vous le voulez ?"
+       },
+       {
+        "km": "ហើយពេលណាអ្នកមកស្ទូចត្រីជាមួយខ្ញុំ?",
+        "fr": "Et quand viendrez-vous pêcher avec moi ?"
+       }
+      ],
+      "r": [
+       [
+        {
+         "km": "ចង់បាន! អ្នកចិត្តល្អណាស់ អរគុណ។",
+         "fr": "Oui, volontiers ! Vous êtes très gentil, merci.",
+         "ok": 1
+        },
+        {
+         "km": "អត់ទេ ខ្ញុំមិនឃ្លានទេ។",
+         "fr": "Non, je n'ai pas faim."
+        },
+        {
+         "km": "ប្រអប់របស់ខ្ញុំធ្ងន់ណាស់។",
+         "fr": "Ma boîte est très lourde."
+        }
+       ],
+       [
+        {
+         "km": "ខ្ញុំទៅអាទិត្យក្រោយ ពេលខ្ញុំទំនេរ។",
+         "fr": "Je viendrai la semaine prochaine, quand je serai libre.",
+         "ok": 1
+        },
+        {
+         "km": "ខ្ញុំទៅដោយម៉ូតូ។",
+         "fr": "J'y vais à moto."
+        },
+        {
+         "km": "ខ្ញុំទៅទីនោះឆ្នាំមុន។",
+         "fr": "J'y suis allé l'année dernière."
+        }
+       ]
+      ],
+      "end": [
+       {
+        "km": "ខ្ញុំយកបាយទៅ អ្នកយកត្រី!",
+        "fr": "J'apporte le riz, vous apportez le poisson !"
+       },
+       {
+        "km": "សូមបង្រៀនខ្ញុំស្ទូចត្រីធំ!",
+        "fr": "Apprenez-moi à pêcher les gros poissons !"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "books": [
+  {
+   "id": "barov",
+   "v": "m",
+   "name": "La Famille Barov",
+   "km": "គ្រួសារបារ៉ូវ",
+   "icon": "g_castle",
+   "col": "#c97bff",
+   "what": "Comment une famille a vendu son château, et un peu plus.",
+   "ch": [
+    {
+     "t": "Le visiteur",
+     "p": [
+      {
+       "km": "យូរមកហើយ គ្រួសារបារ៉ូវមានលុយច្រើនជាងគេ។",
+       "fr": "Il y a longtemps, la famille Barov était la plus riche de toutes."
+      },
+      {
+       "km": "ពួកគេមានភូមិបួន និងប្រាសាទធំមួយនៅលើកោះ។",
+       "fr": "Ils avaient quatre villages, et un grand château sur une île."
+      },
+      {
+       "km": "ប៉ុន្តែឪពុកខ្លាចស្លាប់ណាស់។",
+       "fr": "Mais le père avait très peur de mourir."
+      },
+      {
+       "km": "រាល់យប់ គាត់គេងមិនលក់ទេ។",
+       "fr": "Toutes les nuits, il n'arrivait pas à dormir."
+      },
+      {
+       "km": "ថ្ងៃមួយ បុរសម្នាក់ពាក់អាវខ្មៅមកដល់ប្រាសាទ។",
+       "fr": "Un jour, un homme vêtu de noir est arrivé au château."
+      }
+     ],
+     "q": [
+      {
+       "fr": "De quoi le père avait-il peur ?",
+       "k": "ឪពុកខ្លាចអ្វី?",
+       "o": [
+        {
+         "fr": "De mourir",
+         "k": "ខ្លាចស្លាប់"
+        },
+        {
+         "fr": "Des voleurs",
+         "k": "ខ្លាចចោរ"
+        },
+        {
+         "fr": "De l'eau",
+         "k": "ខ្លាចទឹក"
+        }
+       ]
+      },
+      {
+       "fr": "Où se trouve le château ?",
+       "k": "ប្រាសាទនៅឯណា?",
+       "o": [
+        {
+         "fr": "Sur une île",
+         "k": "លើកោះ"
+        },
+        {
+         "fr": "Dans une forêt",
+         "k": "ក្នុងព្រៃ"
+        },
+        {
+         "fr": "Sur une montagne",
+         "k": "លើភ្នំ"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Le contrat",
+     "p": [
+      {
+       "km": "បុរសនោះចេះវេទមន្ត។",
+       "fr": "Cet homme connaissait la magie."
+      },
+      {
+       "km": "គាត់និយាយថា ខ្ញុំអាចឲ្យអ្នករស់រហូត។",
+       "fr": "Il a dit : je peux vous faire vivre pour toujours."
+      },
+      {
+       "km": "ប៉ុន្តែអ្នកត្រូវឲ្យប្រាសាទនេះមកខ្ញុំ។",
+       "fr": "Mais vous devez me donner ce château."
+      },
+      {
+       "km": "ម្ដាយយល់ព្រមភ្លាម ប៉ុន្តែកូនស្រីយំ។",
+       "fr": "La mère a accepté tout de suite, mais la fille a pleuré."
+      },
+      {
+       "km": "ឪពុកសរសេរឈ្មោះរបស់គាត់ជាពណ៌ក្រហម។",
+       "fr": "Le père a écrit son nom en rouge."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Que promet l'homme en noir ?",
+       "k": "បុរសនោះថាគាត់អាចឲ្យអ្វី?",
+       "o": [
+        {
+         "fr": "Vivre pour toujours",
+         "k": "រស់រហូត"
+        },
+        {
+         "fr": "Beaucoup d'or",
+         "k": "មាសច្រើន"
+        },
+        {
+         "fr": "Un nouveau château",
+         "k": "ប្រាសាទថ្មី"
+        }
+       ]
+      },
+      {
+       "fr": "Qui a pleuré ?",
+       "k": "អ្នកណាយំ?",
+       "o": [
+        {
+         "fr": "La fille",
+         "k": "កូនស្រី"
+        },
+        {
+         "fr": "La mère",
+         "k": "ម្ដាយ"
+        },
+        {
+         "fr": "Le père",
+         "k": "ឪពុក"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "L'école",
+     "p": [
+      {
+       "km": "បុរសនោះបើកសាលារៀនមួយក្នុងប្រាសាទ។",
+       "fr": "L'homme a ouvert une école dans le château."
+      },
+      {
+       "km": "សិស្សរៀនតែពេលយប់ ហើយមិនដែលសើចទេ។",
+       "fr": "Les élèves étudiaient seulement la nuit, et ne riaient jamais."
+      },
+      {
+       "km": "នៅក្នុងភូមិ មនុស្សចាប់ផ្ដើមឈឺ។",
+       "fr": "Dans les villages, les gens ont commencé à tomber malades."
+      },
+      {
+       "km": "កូនប្រុសពីរនាក់ឈ្លោះគ្នា ដោយសារលុយ។",
+       "fr": "Les deux fils se disputaient à cause de l'argent."
+      },
+      {
+       "km": "គ្មាននរណាស្ដាប់កូនស្រីទេ។",
+       "fr": "Personne n'écoutait la fille."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Quand les élèves étudiaient-ils ?",
+       "k": "សិស្សរៀនពេលណា?",
+       "o": [
+        {
+         "fr": "La nuit",
+         "k": "ពេលយប់"
+        },
+        {
+         "fr": "Le matin",
+         "k": "ពេលព្រឹក"
+        },
+        {
+         "fr": "À midi",
+         "k": "ពេលថ្ងៃត្រង់"
+        }
+       ]
+      },
+      {
+       "fr": "Pourquoi les fils se disputaient-ils ?",
+       "k": "ហេតុអ្វីកូនប្រុសឈ្លោះគ្នា?",
+       "o": [
+        {
+         "fr": "À cause de l'argent",
+         "k": "ដោយសារលុយ"
+        },
+        {
+         "fr": "À cause de l'école",
+         "k": "ដោយសារសាលារៀន"
+        },
+        {
+         "fr": "À cause de leur sœur",
+         "k": "ដោយសារប្អូនស្រី"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Pour toujours",
+     "p": [
+      {
+       "km": "គ្រួសារបារ៉ូវរស់រហូត ប៉ុន្តែពួកគេជាខ្មោច។",
+       "fr": "La famille Barov vit pour toujours, mais ce sont des fantômes."
+      },
+      {
+       "km": "ពួកគេដើរក្នុងប្រាសាទ ហើយរាប់លុយរាល់យប់។",
+       "fr": "Ils marchent dans le château, et comptent leur argent toutes les nuits."
+      },
+      {
+       "km": "មានតែកូនស្រីទេ ដែលរត់គេចខ្លួនបាន។",
+       "fr": "Seule la fille a pu s'enfuir."
+      },
+      {
+       "km": "គាត់ដាក់សំបុត្រមួយក្នុងសៀវភៅនេះ។",
+       "fr": "Elle a mis une lettre dans ce livre."
+      },
+      {
+       "km": "គាត់សរសេរថា កុំលក់ផ្ទះរបស់អ្នក។",
+       "fr": "Elle a écrit : ne vendez pas votre maison."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Que sont devenus les Barov ?",
+       "k": "គ្រួសារបារ៉ូវក្លាយជាអ្វី?",
+       "o": [
+        {
+         "fr": "Des fantômes",
+         "k": "ខ្មោច"
+        },
+        {
+         "fr": "Des professeurs",
+         "k": "គ្រូ"
+        },
+        {
+         "fr": "Des pêcheurs",
+         "k": "អ្នកនេសាទ"
+        }
+       ]
+      },
+      {
+       "fr": "Que conseille la fille ?",
+       "k": "កូនស្រីប្រាប់អ្វី?",
+       "o": [
+        {
+         "fr": "Ne pas vendre sa maison",
+         "k": "កុំលក់ផ្ទះ"
+        },
+        {
+         "fr": "Ne pas lire ce livre",
+         "k": "កុំអានសៀវភៅនេះ"
+        },
+        {
+         "fr": "Compter son argent",
+         "k": "រាប់លុយ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "v": "m",
+   "name": "Le Carnet du docteur",
+   "km": "សៀវភៅរបស់គ្រូពេទ្យ",
+   "icon": "g_plague_doctor_profile",
+   "col": "#7fe08a",
+   "what": "Un nouveau médecin arrive à Scholomance. Ses patients vont très mal, et très bien.",
+   "ch": [
+    {
+     "t": "Premier jour",
+     "p": [
+      {
+       "km": "ថ្ងៃទីមួយ។ ខ្ញុំជាគ្រូពេទ្យថ្មីនៅសាលានេះ។",
+       "fr": "Premier jour. Je suis le nouveau médecin de cette école."
+      },
+      {
+       "km": "បន្ទប់របស់ខ្ញុំត្រជាក់ ហើយគ្មានបង្អួចទេ។",
+       "fr": "Ma chambre est froide, et n'a pas de fenêtre."
+      },
+      {
+       "km": "សិស្សទីមួយមានស្បែកពណ៌បៃតង។",
+       "fr": "Le premier élève avait la peau verte."
+      },
+      {
+       "km": "ខ្ញុំសួរគាត់ថា ឈឺត្រង់ណា?",
+       "fr": "Je lui ai demandé où il avait mal."
+      },
+      {
+       "km": "គាត់ឆ្លើយថា ខ្ញុំលែងឈឺហើយ ព្រោះខ្ញុំស្លាប់ហើយ។",
+       "fr": "Il a répondu : je n'ai plus mal, parce que je suis mort."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Comment est la chambre du docteur ?",
+       "k": "បន្ទប់របស់គ្រូពេទ្យយ៉ាងម៉េច?",
+       "o": [
+        {
+         "fr": "Froide et sans fenêtre",
+         "k": "ត្រជាក់ គ្មានបង្អួច"
+        },
+        {
+         "fr": "Grande et claire",
+         "k": "ធំ ហើយភ្លឺ"
+        },
+        {
+         "fr": "Chaude et petite",
+         "k": "ក្ដៅ ហើយតូច"
+        }
+       ]
+      },
+      {
+       "fr": "Pourquoi l'élève n'a-t-il plus mal ?",
+       "k": "ហេតុអ្វីសិស្សលែងឈឺ?",
+       "o": [
+        {
+         "fr": "Il est mort",
+         "k": "ព្រោះគាត់ស្លាប់ហើយ"
+        },
+        {
+         "fr": "Il a pris un médicament",
+         "k": "ព្រោះគាត់លេបថ្នាំ"
+        },
+        {
+         "fr": "Il a dormi",
+         "k": "ព្រោះគាត់គេង"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "La main perdue",
+     "p": [
+      {
+       "km": "ថ្ងៃទីដប់។ សិស្សម្នាក់បាត់ដៃឆ្វេង។",
+       "fr": "Dixième jour. Un élève a perdu sa main gauche."
+      },
+      {
+       "km": "យើងរកវាអស់ពីរម៉ោង។",
+       "fr": "Nous l'avons cherchée pendant deux heures."
+      },
+      {
+       "km": "វាកំពុងលេងភ្លេងក្នុងផ្ទះបាយ!",
+       "fr": "Elle était en train de jouer de la musique dans la cuisine !"
+      },
+      {
+       "km": "ខ្ញុំដាក់វាវិញ ប៉ុន្តែខុសខាង។",
+       "fr": "Je l'ai remise, mais du mauvais côté."
+      },
+      {
+       "km": "ឥឡូវ សិស្សនោះមានដៃស្ដាំពីរ។",
+       "fr": "Maintenant, cet élève a deux mains droites."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Où était la main ?",
+       "k": "ដៃនៅឯណា?",
+       "o": [
+        {
+         "fr": "Dans la cuisine",
+         "k": "ក្នុងផ្ទះបាយ"
+        },
+        {
+         "fr": "Dans le jardin",
+         "k": "ក្នុងសួនច្បារ"
+        },
+        {
+         "fr": "Sous le lit",
+         "k": "ក្រោមគ្រែ"
+        }
+       ]
+      },
+      {
+       "fr": "Combien de temps l'ont-ils cherchée ?",
+       "k": "ពួកគេរកវាប៉ុន្មាន?",
+       "o": [
+        {
+         "fr": "Deux heures",
+         "k": "ពីរម៉ោង"
+        },
+        {
+         "fr": "Deux jours",
+         "k": "ពីរថ្ងៃ"
+        },
+        {
+         "fr": "Dix minutes",
+         "k": "ដប់នាទី"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "La soupe noire",
+     "p": [
+      {
+       "km": "ថ្ងៃទីម្ភៃ។ ចុងភៅធ្វើសម្លពណ៌ខ្មៅ។",
+       "fr": "Vingtième jour. Le cuisinier a fait une soupe noire."
+      },
+      {
+       "km": "ខ្មោចទាំងអស់និយាយថា ឆ្ងាញ់ណាស់!",
+       "fr": "Tous les fantômes ont dit que c'était délicieux !"
+      },
+      {
+       "km": "ខ្ញុំភ្លក់បន្តិច ហើយសក់ខ្ញុំក្លាយជាពណ៌ស។",
+       "fr": "J'en ai goûté un peu, et mes cheveux sont devenus blancs."
+      },
+      {
+       "km": "ខ្ញុំសួររូបមន្ត ប៉ុន្តែគាត់មិនឆ្លើយទេ។",
+       "fr": "J'ai demandé la recette, mais il n'a pas répondu."
+      },
+      {
+       "km": "តាំងពីថ្ងៃនោះមក ខ្ញុំញ៉ាំតែនំបុ័ង។",
+       "fr": "Depuis ce jour-là, je ne mange que du pain."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Qu'est-il arrivé à ses cheveux ?",
+       "k": "សក់របស់គាត់យ៉ាងម៉េច?",
+       "o": [
+        {
+         "fr": "Ils sont devenus blancs",
+         "k": "ក្លាយជាពណ៌ស"
+        },
+        {
+         "fr": "Ils sont devenus verts",
+         "k": "ក្លាយជាពណ៌បៃតង"
+        },
+        {
+         "fr": "Ils sont devenus longs",
+         "k": "ក្លាយជាវែង"
+        }
+       ]
+      },
+      {
+       "fr": "Que mange-t-il maintenant ?",
+       "k": "ឥឡូវ គាត់ញ៉ាំអ្វី?",
+       "o": [
+        {
+         "fr": "Du pain",
+         "k": "នំបុ័ង"
+        },
+        {
+         "fr": "De la soupe",
+         "k": "សម្ល"
+        },
+        {
+         "fr": "Rien",
+         "k": "គ្មានអ្វីទេ"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Dernier jour",
+     "p": [
+      {
+       "km": "ថ្ងៃចុងក្រោយ។ ខ្ញុំចង់លាឈប់។",
+       "fr": "Dernier jour. Je veux démissionner."
+      },
+      {
+       "km": "នាយកសាលាសើច ហើយបើកទ្វារឲ្យខ្ញុំ។",
+       "fr": "Le directeur a ri, et m'a ouvert la porte."
+      },
+      {
+       "km": "នៅខាងក្រៅ គ្មានផ្លូវទេ មានតែទឹក។",
+       "fr": "Dehors, il n'y avait pas de route, seulement de l'eau."
+      },
+      {
+       "km": "ខ្ញុំមើលកញ្ចក់។ ស្បែករបស់ខ្ញុំក៏ពណ៌បៃតងដែរ!",
+       "fr": "Je me suis regardé dans le miroir. Ma peau aussi est verte !"
+      },
+      {
+       "km": "ស្អែក ខ្ញុំចាប់ផ្ដើមធ្វើការនៅម៉ោងប្រាំបី ដូចធម្មតា។",
+       "fr": "Demain, je commence à huit heures, comme d'habitude."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Qu'y avait-il dehors ?",
+       "k": "នៅខាងក្រៅមានអ្វី?",
+       "o": [
+        {
+         "fr": "De l'eau",
+         "k": "ទឹក"
+        },
+        {
+         "fr": "Une forêt",
+         "k": "ព្រៃ"
+        },
+        {
+         "fr": "Une ville",
+         "k": "ទីក្រុង"
+        }
+       ]
+      },
+      {
+       "fr": "Que voit-il dans le miroir ?",
+       "k": "គាត់ឃើញអ្វីក្នុងកញ្ចក់?",
+       "o": [
+        {
+         "fr": "Sa peau est verte",
+         "k": "ស្បែករបស់គាត់ពណ៌បៃតង"
+        },
+        {
+         "fr": "Il est très beau",
+         "k": "គាត់សង្ហាណាស់"
+        },
+        {
+         "fr": "Il n'a plus de tête",
+         "k": "គាត់គ្មានក្បាល"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drake",
+   "v": "f",
+   "name": "Le Dragon et la bibliothécaire",
+   "km": "នាគ និងអ្នកថែសៀវភៅ",
+   "icon": "g_dragon_head",
+   "col": "#ffb35a",
+   "what": "Sous l'école, quelqu'un lit des histoires à un prisonnier.",
+   "ch": [
+    {
+     "t": "En bas de l'escalier",
+     "p": [
+      {
+       "km": "ក្រោមបណ្ណាល័យ មាននាគមួយ ដែលមិនអាចចេញបាន។",
+       "fr": "Sous la bibliothèque, il y avait un dragon qui ne pouvait pas sortir."
+      },
+      {
+       "km": "គ្មាននរណាហ៊ានចុះទៅទេ។ មានតែអ្នកថែសៀវភៅម្នាក់។",
+       "fr": "Personne n'osait descendre. Sauf la bibliothécaire."
+      },
+      {
+       "km": "រាល់ល្ងាច គាត់អានសៀវភៅឲ្យនាគស្ដាប់។",
+       "fr": "Chaque soir, elle lisait un livre au dragon."
+      },
+      {
+       "km": "ដំបូង នាគធ្វើដូចជាគេង។",
+       "fr": "Au début, le dragon faisait semblant de dormir."
+      },
+      {
+       "km": "ប៉ុន្តែវាស្ដាប់គ្រប់ពាក្យ។",
+       "fr": "Mais il écoutait chaque mot."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Que faisait la bibliothécaire chaque soir ?",
+       "k": "រាល់ល្ងាច អ្នកថែសៀវភៅធ្វើអ្វី?",
+       "o": [
+        {
+         "fr": "Elle lisait un livre",
+         "k": "អានសៀវភៅ"
+        },
+        {
+         "fr": "Elle préparait à manger",
+         "k": "ចម្អិនអាហារ"
+        },
+        {
+         "fr": "Elle chantait",
+         "k": "ច្រៀង"
+        }
+       ]
+      },
+      {
+       "fr": "Que faisait le dragon, au début ?",
+       "k": "ដំបូង នាគធ្វើអ្វី?",
+       "o": [
+        {
+         "fr": "Semblant de dormir",
+         "k": "ធ្វើដូចជាគេង"
+        },
+        {
+         "fr": "Il pleurait",
+         "k": "យំ"
+        },
+        {
+         "fr": "Il riait",
+         "k": "សើច"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "La première question",
+     "p": [
+      {
+       "km": "យប់មួយ អ្នកថែសៀវភៅមិនមកទេ ព្រោះគាត់ឈឺ។",
+       "fr": "Une nuit, la bibliothécaire n'est pas venue, parce qu'elle était malade."
+      },
+      {
+       "km": "នាគរង់ចាំដល់ព្រឹក។",
+       "fr": "Le dragon a attendu jusqu'au matin."
+      },
+      {
+       "km": "យប់បន្ទាប់ វានិយាយជាលើកទីមួយ។",
+       "fr": "La nuit suivante, il a parlé pour la première fois."
+      },
+      {
+       "km": "វាសួរថា រឿងនោះចប់យ៉ាងម៉េច?",
+       "fr": "Il a demandé : comment finit cette histoire ?"
+      },
+      {
+       "km": "អ្នកថែសៀវភៅញញឹម ហើយបើកសៀវភៅ។",
+       "fr": "La bibliothécaire a souri, et a ouvert le livre."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Pourquoi n'est-elle pas venue ?",
+       "k": "ហេតុអ្វីគាត់មិនមក?",
+       "o": [
+        {
+         "fr": "Elle était malade",
+         "k": "ព្រោះគាត់ឈឺ"
+        },
+        {
+         "fr": "Elle avait peur",
+         "k": "ព្រោះគាត់ខ្លាច"
+        },
+        {
+         "fr": "Elle était en voyage",
+         "k": "ព្រោះគាត់ធ្វើដំណើរ"
+        }
+       ]
+      },
+      {
+       "fr": "Qu'a demandé le dragon ?",
+       "k": "នាគសួរអ្វី?",
+       "o": [
+        {
+         "fr": "La fin de l'histoire",
+         "k": "រឿងចប់យ៉ាងម៉េច"
+        },
+        {
+         "fr": "Le nom de la dame",
+         "k": "គាត់ឈ្មោះអ្វី"
+        },
+        {
+         "fr": "L'heure",
+         "k": "ម៉ោងប៉ុន្មាន"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Le nom volé",
+     "p": [
+      {
+       "km": "នាគប្រាប់ថា ពីមុន វាមានពណ៌មាស ហើយរស់នៅលើមេឃ។",
+       "fr": "Le dragon a raconté qu'avant, il était doré et vivait dans le ciel."
+      },
+      {
+       "km": "ប៉ុន្តែមនុស្សអាក្រក់ម្នាក់លួចឈ្មោះរបស់វា។",
+       "fr": "Mais un homme méchant lui a volé son nom."
+      },
+      {
+       "km": "គ្មានឈ្មោះ វាមិនអាចហោះបានទេ។",
+       "fr": "Sans nom, il ne peut pas voler."
+      },
+      {
+       "km": "អ្នកថែសៀវភៅរកក្នុងសៀវភៅទាំងអស់ អស់មួយឆ្នាំ។",
+       "fr": "La bibliothécaire a cherché dans tous les livres, pendant un an."
+      },
+      {
+       "km": "ក្នុងសៀវភៅចុងក្រោយ គាត់រកឃើញឈ្មោះនោះ។",
+       "fr": "Dans le dernier livre, elle a trouvé ce nom."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Qu'a-t-on volé au dragon ?",
+       "k": "គេលួចអ្វីរបស់នាគ?",
+       "o": [
+        {
+         "fr": "Son nom",
+         "k": "ឈ្មោះ"
+        },
+        {
+         "fr": "Son or",
+         "k": "មាស"
+        },
+        {
+         "fr": "Ses livres",
+         "k": "សៀវភៅ"
+        }
+       ]
+      },
+      {
+       "fr": "Combien de temps a-t-elle cherché ?",
+       "k": "គាត់រកអស់ប៉ុន្មាន?",
+       "o": [
+        {
+         "fr": "Un an",
+         "k": "មួយឆ្នាំ"
+        },
+        {
+         "fr": "Un mois",
+         "k": "មួយខែ"
+        },
+        {
+         "fr": "Une nuit",
+         "k": "មួយយប់"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Le toit",
+     "p": [
+      {
+       "km": "គាត់អានឈ្មោះនោះខ្លាំង ហើយនាគមានពណ៌មាសវិញ។",
+       "fr": "Elle a lu ce nom à voix haute, et le dragon est redevenu doré."
+      },
+      {
+       "km": "អ្នកថែសៀវភៅឡើងលើខ្នងនាគ។",
+       "fr": "La bibliothécaire est montée sur le dos du dragon."
+      },
+      {
+       "km": "ពួកគេហោះចេញតាមដំបូលសាលារៀន។",
+       "fr": "Ils se sont envolés par le toit de l'école."
+      },
+      {
+       "km": "សិស្សទាំងអស់ឃើញផ្កាយជាលើកទីមួយ។",
+       "fr": "Tous les élèves ont vu les étoiles pour la première fois."
+      },
+      {
+       "km": "នៅលើតុ គាត់សរសេរថា បណ្ណាល័យបិទហើយ។",
+       "fr": "Sur la table, elle avait écrit : la bibliothèque est fermée."
+      }
+     ],
+     "q": [
+      {
+       "fr": "Par où sont-ils sortis ?",
+       "k": "ពួកគេចេញតាមណា?",
+       "o": [
+        {
+         "fr": "Par le toit",
+         "k": "តាមដំបូល"
+        },
+        {
+         "fr": "Par la porte",
+         "k": "តាមទ្វារ"
+        },
+        {
+         "fr": "Par la fenêtre",
+         "k": "តាមបង្អួច"
+        }
+       ]
+      },
+      {
+       "fr": "Qu'ont vu les élèves ?",
+       "k": "សិស្សឃើញអ្វី?",
+       "o": [
+        {
+         "fr": "Les étoiles",
+         "k": "ផ្កាយ"
+        },
+        {
+         "fr": "La mer",
+         "k": "សមុទ្រ"
+        },
+        {
+         "fr": "Un fantôme",
+         "k": "ខ្មោច"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "war": {
+  "v": "m",
+  "camp": [
+   {
+    "id": "listen",
+    "name": "Les Oreilles de la garnison",
+    "icon": "e_mic",
+    "col": "#7fb8ff",
+    "n": 36,
+    "ev": "ok",
+    "types": [
+     "l",
+     "dlg",
+     "cv",
+     "d"
+    ],
+    "txt": "Réussir 36 questions d'écoute",
+    "gift": {
+     "tok": 2,
+     "scroll": 6
+    },
+    "km": "អ្នកយាមឮសំឡេងចម្លែក។ ស្ដាប់ឲ្យច្បាស់!",
+    "fr": "Les gardes entendent des bruits étranges. Écoute bien !"
+   },
+   {
+    "id": "gram",
+    "name": "Les Lettres brouillées",
+    "icon": "w_book",
+    "col": "#c9a0ff",
+    "n": 30,
+    "ev": "ok",
+    "types": [
+     "g",
+     "e",
+     "o"
+    ],
+    "txt": "Réussir 30 questions de grammaire",
+    "gift": {
+     "gear": 1
+    },
+    "km": "សំបុត្ររបស់សត្រូវមានកំហុសច្រើន។ ជួយយើងអាន!",
+    "fr": "Les lettres de l'ennemi sont pleines d'erreurs. Aide-nous à les lire !"
+   },
+   {
+    "id": "write",
+    "name": "Le Scribe du général",
+    "icon": "w_quill_scroll",
+    "col": "#e8d3a0",
+    "n": 24,
+    "ev": "ok",
+    "types": [
+     "t",
+     "d",
+     "w"
+    ],
+    "txt": "Réussir 24 questions à écrire",
+    "gift": {
+     "scroll": 10,
+     "copper": 4000
+    },
+    "km": "មេទ័ពត្រូវការអ្នកសរសេរម្នាក់។ អ្នកសរសេរល្អទេ?",
+    "fr": "Le général a besoin d'un scribe. Écris-tu bien ?"
+   },
+   {
+    "id": "kill",
+    "name": "La Chasse aux monstres",
+    "icon": "g_battle_axe",
+    "col": "#ff8a6a",
+    "n": 5,
+    "ev": "kill",
+    "txt": "Vaincre 5 élites ou boss",
+    "gift": {
+     "ins": 8,
+     "tok": 1
+    },
+    "km": "សត្វអាក្រក់ត្រឡប់មកវិញហើយ។ ទៅវាយពួកវា!",
+    "fr": "Les monstres sont revenus. Va les combattre !"
+   },
+   {
+    "id": "stele",
+    "name": "Sauver la Stèle",
+    "icon": "sp_glyph",
+    "col": "#e8c36a",
+    "n": 4,
+    "ev": "review",
+    "txt": "Faire 4 révisions ou activités du Bastion",
+    "gift": {
+     "wood": 10,
+     "stone": 5,
+     "iron": 5
+    },
+    "km": "ពាក្យចាស់កំពុងបាត់។ កុំភ្លេចពួកវា!",
+    "fr": "Les vieux mots disparaissent. Ne les oublie pas !"
+   },
+   {
+    "id": "bg",
+    "name": "Tenir la colline",
+    "icon": "pvp",
+    "col": "#ff9a4a",
+    "n": 3,
+    "ev": "bg",
+    "txt": "Gagner 3 champs de bataille",
+    "gift": {
+     "ins": 6,
+     "copper": 6000
+    },
+    "km": "យើងត្រូវឈ្នះបីដងនៅសប្ដាហ៍នេះ!",
+    "fr": "Nous devons gagner trois fois cette semaine !"
+   },
+   {
+    "id": "quest",
+    "name": "Aider les villages",
+    "icon": "g_village",
+    "col": "#8fd06a",
+    "n": 5,
+    "ev": "quest",
+    "txt": "Terminer 5 quêtes, nouvelles ou rejouées",
+    "gift": {
+     "gear": 1
+    },
+    "km": "អ្នកភូមិសុំជំនួយ។ យើងត្រូវជួយពួកគេ!",
+    "fr": "Les villageois demandent de l'aide. Nous devons les aider !"
+   }
+  ],
+  "win": {
+   "km": "ឈ្នះហើយ! អ្នកជាអ្នកដឹកនាំពិត!",
+   "fr": "Victoire ! Tu es un vrai chef !"
+  }
+ },
+ "rev": {
+  "v": "m",
+  "line": {
+   "km": "ខ្ញុំត្រឡប់មកវិញហើយ! លើកនេះ ខ្ញុំមិនចាញ់ទេ!",
+   "fr": "Je suis de retour ! Cette fois, je ne perdrai pas !"
+  }
  }
 }

@@ -564,7 +564,7 @@ export function titleOptions(c) {
   if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if ((c.her?.own?.length || 0) >= 12) o.push(', Héritier d\'Azeroth');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
-  if (c.dice4?.all) o.push(', le Bluffeur');
+  if (c.dice4?.all) o.push(', le Bluffeur'); if (D.b4?.post && D.b4.post.pals.every(p => c.post4?.done?.[p.id])) o.push(', Plume du royaume'); if (Object.keys(c.gold || {}).length >= 5) o.push(', le Revanchard'); if ((c.warn || 0) >= 4) o.push(', Stratège du Bastion');
   if (Object.keys(c.relics || {}).length >= 5) o.push(', Gardien des reliques');
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
@@ -606,7 +606,7 @@ export const bgHonor = (b, base) => Math.round(base * (b.honorK || 1));
 /* ---------- Effets des niveaux de bâtiments ---------- */
 export const bossKills = c => Object.keys(c.kills || {}).filter(k => !k.endsWith('.elite')).length;
 export const trophyXp = c => bLevel(c, 'trophies') >= 2 ? Math.min(bLevel(c, 'trophies') >= 4 ? .25 : .2, bossKills(c) * .005) : 0;  // +0,5 % par boss de donjon vaincu (élites exclues), 20 % au plus
-export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c)) * (1 + .02 * (c.memT || 0));                                       // Hôtel niv. 2 : +10 % de pièces
+export const copperMult = c => (bLevel(c, 'hall') >= 4 ? 1.15 : bLevel(c, 'hall') >= 2 ? 1.1 : 1) * (c.craft?.id === 'cout' && craftTier(c) >= 1 ? 1.15 : 1) * (1 + a2Bonus(c)) * (1 + .02 * (c.memT || 0)) * (1 + .02 * (c.bk?.bonus || []).filter(x => x === 'cp').length);                                       // Hôtel niv. 2 : +10 % de pièces
 export const legendary = c => bLevel(c, 'trophies') >= 3;                                             // Bastion légendaire
 export const recruitDiscount = c => legendary(c) ? .75 : 1;                                           // recrues et promotions −25 %
 // Voyageur : la monture choisie (si elle est possédée) accélère les quêtes, +5 à +15 % d'XP
@@ -662,6 +662,9 @@ export function dailyOf(c) {
   return c.daily;
 }
 export function mission(c, ev, info = {}) {
+  // Livres interdits : chaque révision libère une page. Table de guerre : la campagne de la semaine avance avec tout ce que fait le héros.
+  if (ev === 'review' && bLevel(c, 'library') >= 4) { const b = c.bk = c.bk || { pages: 2, ch: {}, bonus: [] }; b.pages = Math.min(8, b.pages + 1); }
+  if (c.war && !c.war.done) { const x = D.b4?.war.camp.find(y => y.id === c.war.id); if (x && (x.ev === ev || (x.ev === 'review' && ev === 'bast')) && (!x.types || x.types.includes(info.t))) c.war.n = Math.min(x.n, c.war.n + 1); }
   if (bLevel(c, 'hall') < 3) return;
   const d = dailyOf(c);
   d.picks.forEach(id => {
@@ -866,6 +869,7 @@ export function talentFx(c) {
   herFx(c).forEach(add);                                // arbre d'Héritage
   craftFx(c).forEach(add);                              // métier principal
   if (c.relics) Object.keys(c.relics).forEach(k => D.relics?.[k] && add(D.relics[k].fx));   // reliques du Gantelet
+  if (c.bk?.bonus?.length) add({ xp: .02 * c.bk.bonus.filter(x => x === 'xp').length });   // savoirs des Livres interdits
   if (c.memT) add({ xp: .02 * c.memT });                 // paliers de la Stèle
   const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
   return o;

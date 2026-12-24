@@ -475,7 +475,7 @@
   "Quelle phrase entends-tu ?": "អ្នកឮឃ្លាមួយណា?",
   "Le Gantelet": "ការប្រយុទ្ធជាប់គ្នា",
   "Dernier défi": "ការប្រកួតចុងក្រោយ",
-  "Relever le défi": "ចូលប្រកួត",
+  "Relever le défi": "ទទួលយកការប្រកួត",
   "Rejouer le Gantelet": "ប្រយុទ្ធម្ដងទៀត",
   "Lancer le Gantelet": "ចាប់ផ្ដើមប្រយុទ្ធ",
   "Enchaîner": "បន្ត",
@@ -646,7 +646,81 @@
   "des matériaux à gagner aujourd'hui": "មានវត្ថុធាតុត្រូវឈ្នះថ្ងៃនេះ",
   "cours pour le record": "រត់បំបែកកំណត់ត្រា",
   "Manche pour toi !": "អ្នកឈ្នះវគ្គនេះ!",
-  "Manche perdue.": "អ្នកចាញ់វគ្គនេះ។"
+  "Manche perdue.": "អ្នកចាញ់វគ្គនេះ។",
+  "Table de guerre": "តុផែនការសង្គ្រាម",
+  "Choisis la campagne de la semaine": "ជ្រើសរើសយុទ្ធនាការសប្ដាហ៍នេះ",
+  "Trois plans, trois récompenses": "ផែនការបី រង្វាន់បី",
+  "Choisir la campagne": "ជ្រើសរើសយុទ្ធនាការ",
+  "Campagne gagnée": "ឈ្នះយុទ្ធនាការ",
+  "Gagnée : nouvelle campagne lundi": "ឈ្នះហើយ៖ យុទ្ធនាការថ្មីនៅថ្ងៃចន្ទ",
+  "Objectif atteint : viens chercher ta récompense": "ដល់គោលដៅ៖ មកយករង្វាន់",
+  "Trois plans sur la table, un seul pour la semaine. Lis les messages du front, puis choisis. Tu connais déjà la récompense.": "មានផែនការបីលើតុ ជ្រើសរើសតែមួយសម្រាប់សប្ដាហ៍នេះ។ អានសារពីជួរមុខ រួចជ្រើសរើស។ អ្នកស្គាល់រង្វាន់ជាមុន។",
+  "Choisir ce plan": "ជ្រើសរើសផែនការនេះ",
+  "Recevoir la récompense": "ទទួលរង្វាន់",
+  "Étape atteinte : prendre la solde": "ដល់ជំហានហើយ៖ យកប្រាក់ខែ",
+  "Une solde t'attend à chaque étape de la carte.": "មានប្រាក់រង់ចាំអ្នកនៅជំហាននីមួយៗ។",
+  "Campagne gagnée. La table se remplit à nouveau lundi.": "ឈ្នះយុទ្ធនាការហើយ។ មានផែនការថ្មីនៅថ្ងៃចន្ទ។",
+  "Retour à la garnison": "ត្រឡប់ទៅទីបញ្ជាការ",
+  "Les Oreilles de la garnison": "ត្រចៀករបស់បន្ទាយ",
+  "Les Lettres brouillées": "សំបុត្រមានកំហុស",
+  "Le Scribe du général": "អ្នកសរសេររបស់មេទ័ព",
+  "La Chasse aux monstres": "ការប្រមាញ់សត្វអាក្រក់",
+  "Sauver la Stèle": "សង្គ្រោះថ្មចារឹក",
+  "Tenir la colline": "ការពារភ្នំ",
+  "Aider les villages": "ជួយភូមិ",
+  "Réussir 36 questions d'écoute": "ឆ្លើយត្រូវសំណួរស្ដាប់ ៣៦",
+  "Réussir 30 questions de grammaire": "ឆ្លើយត្រូវសំណួរវេយ្យាករណ៍ ៣០",
+  "Réussir 24 questions à écrire": "ឆ្លើយត្រូវសំណួរសរសេរ ២៤",
+  "Vaincre 5 élites ou boss": "ឈ្នះមេសត្រូវ ៥",
+  "Faire 4 révisions ou activités du Bastion": "រំឭក ឬធ្វើសកម្មភាពបន្ទាយ ៤ ដង",
+  "Gagner 3 champs de bataille": "ឈ្នះសមរភូមិ ៣",
+  "Terminer 5 quêtes, nouvelles ou rejouées": "បញ្ចប់បេសកកម្ម ៥",
+  "Correspondance": "សំបុត្រទៅមក",
+  "Une lettre par jour, et un colis avec chaque réponse": "សំបុត្រមួយក្នុងមួយថ្ងៃ និងកញ្ចប់មួយជាមួយចម្លើយនីមួយៗ",
+  "Trois inconnus t'écrivent": "មនុស្សបីនាក់សរសេរមកអ្នក",
+  "Une autre lettre demain": "ស្អែកមានសំបុត្រមួយទៀត",
+  "Relire tes lettres": "អានសំបុត្រម្ដងទៀត",
+  "Trois correspondances terminées": "បញ្ចប់ការសរសេរសំបុត្រទាំងបី",
+  "Chaque lettre arrive en khmer. Tu composes ta réponse, et la suite en dépend.": "សំបុត្រនីមួយៗសរសេរជាភាសាខ្មែរ។ អ្នកតែងចម្លើយ ហើយរឿងប្រែតាមនោះ។",
+  "Relire": "អានម្ដងទៀត",
+  "Écouter la lettre": "ស្ដាប់សំបុត្រ",
+  "Ta réponse": "ចម្លើយរបស់អ្នក",
+  "Réponds à sa première question": "ឆ្លើយសំណួរទីមួយ",
+  "Puis à la deuxième": "រួចសំណួរទីពីរ",
+  "Termine ta lettre : ce choix change la suite": "បញ្ចប់សំបុត្រ៖ ជម្រើសនេះប្ដូររឿងបន្ត",
+  "Envoyer la lettre": "ផ្ញើសំបុត្រ",
+  "Belle lettre : ouvrir son colis": "សំបុត្រល្អណាស់៖ បើកកញ្ចប់",
+  "Ouvrir son colis quand même": "បើកកញ្ចប់ទោះយ៉ាងណា",
+  "Lettre envoyée": "ផ្ញើសំបុត្រហើយ",
+  "Dernière lettre": "សំបុត្រចុងក្រោយ",
+  "Sa réponse arrivera demain.": "ចម្លើយនឹងមកដល់ថ្ងៃស្អែក។",
+  "Retour au bureau de poste": "ត្រឡប់ទៅប៉ុស្តិ៍សំបុត្រ",
+  "Une lettre est arrivée": "មានសំបុត្រមកដល់",
+  "Des inconnus t'écrivent": "មានមនុស្សសរសេរមកអ្នក",
+  "Livres interdits": "សៀវភៅហាមឃាត់",
+  "Les trois livres sont lus": "អានសៀវភៅទាំងបីហើយ",
+  "Trois livres enchaînés, rapportés de Scholomance. Leurs pages sont scellées : chaque révision en libère une, et il en faut deux par chapitre.": "សៀវភៅបីមកពីសាលាងងឹត។ ទំព័រត្រូវបិទ៖ ការរំឭកម្ដងបើកបានមួយទំព័រ ហើយជំពូកមួយត្រូវការពីរទំព័រ។",
+  "Écouter le chapitre": "ស្ដាប់ជំពូក",
+  "Tourner la page": "បើកទំព័រ",
+  "Refermer le chapitre": "បិទជំពូក",
+  "Fermer le livre": "បិទសៀវភៅ",
+  "Ouvrir · 2 pages": "បើក · ២ ទំព័រ",
+  "Scellé": "បិទ",
+  "La page suivante est scellée.": "ទំព័របន្ទាប់ត្រូវបិទ។",
+  "Fais une révision à la Stèle, ou la grille de mots du jour, pour libérer une page.": "រំឭកនៅថ្មចារឹក ឬរកពាក្យលាក់ ដើម្បីបើកមួយទំព័រ។",
+  "Tu as lu ce livre jusqu'au bout. Il te laisse un savoir, pour toujours :": "អ្នកអានសៀវភៅនេះចប់ហើយ។ វាឲ្យចំណេះដឹងមួយជារៀងរហូត៖",
+  "+2 % d'XP, partout": "+២% XP គ្រប់ទីកន្លែង",
+  "+2 % de pièces, partout": "+២% កាក់គ្រប់ទីកន្លែង",
+  "+3 % d'Inspiration dans tous les métiers": "+៣% បំផុសគំនិតគ្រប់មុខរបរ",
+  "La Revanche": "ការសងសឹក",
+  "Il est revenu, avec deux règles surprises": "វាត្រឡប់មកវិញ ជាមួយច្បាប់ថ្មីពីរ",
+  "Battu : trophée en or gagné, un autre reviendra lundi": "ឈ្នះហើយ៖ បានពានមាស មួយទៀតមកថ្ងៃចន្ទ",
+  "Revanche de la semaine": "ការសងសឹកប្រចាំសប្ដាហ៍",
+  "Seulement des questions d'écoute.": "មានតែសំណួរស្ដាប់។",
+  "Tu commences avec 60 % de tes points de vie.": "អ្នកចាប់ផ្ដើមដោយជីវិត ៦០%។",
+  "Il lui faut quatre coups de plus.": "ត្រូវវាយបួនដងបន្ថែម។",
+  "Ses coups font 25 % de dégâts en plus.": "ការវាយរបស់វាខ្លាំងជាង ២៥%។",
+  "Aucune potion pendant ce combat.": "គ្មានថ្នាំក្នុងការប្រយុទ្ធនេះ។"
  },
  "rx": [
   [
@@ -1608,6 +1682,54 @@
   [
    "^Médaille de bronze( · nouveau record !)?$",
    "មេដាយសំរឹទ្ធ"
+  ],
+  [
+   "^(.+) t'a répondu$",
+   "$1 ឆ្លើយមកអ្នកហើយ"
+  ],
+  [
+   "^Ta lettre voyage vers (.+)$",
+   "សំបុត្ររបស់អ្នកកំពុងទៅរក $1"
+  ],
+  [
+   "^Ta réponse voyage vers (.+)\\. Sa lettre arrivera demain\\.$",
+   "ចម្លើយកំពុងទៅរក $1។ សំបុត្ររបស់គាត់មកដល់ថ្ងៃស្អែក។"
+  ],
+  [
+   "^Lettre (\\d) sur 3$",
+   "សំបុត្រទី #1 ក្នុង ៣"
+  ],
+  [
+   "^(\\d) réponses? justes? sur 2$",
+   "ត្រូវ #1 ក្នុង ២"
+  ],
+  [
+   "^(.+) n'oubliera pas tes lettres\\.$",
+   "$1 នឹងមិនភ្លេចសំបុត្ររបស់អ្នកទេ។"
+  ],
+  [
+   "^(\\d+) pages? · (\\d+) chapitres? lus? sur 12$",
+   "ទំព័រ #1 · អាន #2 ក្នុង ១២ ជំពូក"
+  ],
+  [
+   "^pages? libérées?$",
+   "ទំព័របើកហើយ"
+  ],
+  [
+   "^Chapitre (\\d)( sur 4)?$",
+   "ជំពូក #1"
+  ],
+  [
+   "^Il manque (\\d) pages?$",
+   "ខ្វះ #1 ទំព័រ"
+  ],
+  [
+   "^(.+) · (\\d+)/(\\d+)$",
+   "@1 · #2/#3"
+  ],
+  [
+   "^(\\d+) en or$",
+   "ពានមាស #1"
   ]
  ],
  "lecon": [

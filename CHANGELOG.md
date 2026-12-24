@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.102.0 — Bastion niveau 4 : lettres, livres interdits, Revanche et Table de guerre
+*24 décembre 2026*
+
+- Bureau de poste niveau 4, la Correspondance : Brann, la petite Sao et Nat Pagle t'écrivent en khmer. Tu composes ta réponse, et ta dernière phrase change la lettre du lendemain. Un colis avec chaque réponse, une pièce d'équipement à la fin.
+- Bibliothèque niveau 4, les Livres interdits : trois histoires de Scholomance en quatre chapitres. Chaque révision libère une page. Un livre terminé te laisse un petit bonus permanent, au choix.
+- Salle des trophées niveau 4, la Revanche : chaque semaine, un boss vaincu revient avec le pouvoir d'un autre et une contrainte de plus. À gagner : un trophée en or, des insignes, un jeton et deux objets.
+- Hôtel de garnison niveau 4, la Table de guerre : chaque semaine, choisis une campagne parmi trois, en connaissant déjà la récompense.
+- Quatre nouveaux titres : le Bluffeur, Plume du royaume, le Revanchard, Stratège du Bastion.
+- Les anciens bonus de niveau 4 restent tous en place.
+
 ## 0.101.0 — Bastion niveau 4 : Expéditions, Dés menteurs et Course
 *24 décembre 2026*
 
