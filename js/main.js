@@ -10,7 +10,7 @@ import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
-import { setBastionUI, wordHunt, huntWords, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
+import { setBastionUI, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
@@ -77,7 +77,11 @@ async function boot() {
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
-  setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0) });
+  setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0),
+    role: r => recruitInfo(r).S.role, roleIco: (r, size) => roleIco(r, { size, frame: false }), recruit: () => { barTab = 'board'; tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); }, seq: (L, f) => speakSeq(L, f), stopSeq, mats: giveMats, tokens: (c, n) => { const t = giveTokens(c, n); tokenOver(c); return t; },
+    xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
+    rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
+    findGear: c => { const L = [...new Set(Object.entries(D.dungeons).filter(([did, d]) => d.bosses.some(b => c.kills[`${did}.${b.id}`])).slice(-8).flatMap(([, d]) => d.bosses.flatMap(b => b.loot || [])))].filter(k => item(k) && !c.inv.includes(k) && item(k).q >= 3); return shuffle(L).slice(0, 5).sort((a, b) => score(c, b) - (score(c, c.eq[item(b).slot]) || 0) - score(c, a) + (score(c, c.eq[item(a).slot]) || 0))[0] || null; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
@@ -834,16 +838,17 @@ function barracksRecruitsHTML(c) {
   if (barTab === 'board') return `${seg}<div class="btiles">${c.board.items.map((r, i) => { const { K, S } = recruitInfo(r); return `<button class="btl rtile" data-cand="${i}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])} · ${esc(R.quality[r.q].name)}</span><span class="small">${recPrice(c, r) ? money(recPrice(c, r)) : '<b class="ok">Offerte</b>'}</span></button>`; }).join('') || '<p class="muted small">Plus de candidat pour l\'instant.</p>'}</div>
     <button class="btn ghost block" data-reroll style="margin-top:10px" ${(c.mats.scroll || 0) >= R.refresh.scroll ? '' : 'disabled'}>${icon('scroll', { frame: false, size: 18, color: '#e8d3a0' })} Nouveaux candidats (${R.refresh.scroll} parchemin)</button><p class="small muted center">Nouveau tirage gratuit à chaque niveau gagné.</p>`;
   const alli = D.pvp.bgs[0].allies[c.faction], n = c.party.filter(id => c.recruits.some(r => r.id === id)).length, sorted = [...c.recruits].sort((a, b) => c.party.includes(b.id) - c.party.includes(a.id));
-  return `${cryCard(c)}${seg}<div class="insg">${icon('honor', { frame: false, size: 20, color: '#c97bff' })} <b>${c.insignia}</b> insigne${c.insignia > 1 ? 's' : ''} de vaillance <button data-insinfo aria-label="Explications">?</button></div>
+  return `${expedCard(c)}${cryCard(c)}${seg}<div class="insg">${icon('honor', { frame: false, size: 20, color: '#c97bff' })} <b>${c.insignia}</b> insigne${c.insignia > 1 ? 's' : ''} de vaillance <button data-insinfo aria-label="Explications">?</button></div>
     ${c.recruits.length ? `<div class="btiles">${sorted.map(r => { const { K, S } = recruitInfo(r), on = c.party.includes(r.id), up = recUp(c, r); return `<div class="btl rtile ${on ? 'onb' : ''}"><button class="rmain" data-rview="${r.id}">${roleIco(r, { size: 52 })}<b style="color:${QCOL[r.q]}">${esc(r.name)}</b><span class="small" style="color:${CLS_COLOR[r.cls]}">${esc(K.name)} · ${esc(S.name)}</span><span class="small muted">${esc(R.roles[S.role])}${canPromote(c, r) ? ' · <b style="color:var(--q4)">promotion</b>' : ''}</span></button>${up ? `<em class="bnew upn">▲${up}</em>` : ''}<button class="btn small ${on ? '' : 'ghost'}" data-party="${r.id}">${on ? '✓ Escouade' : 'Prendre'}</button></div>`; }).join('')}</div>` : '<div class="panel center"><p class="muted">Aucune recrue pour l\'instant.</p></div>'}
     ${n < 2 ? `<p class="small muted center">Place${n ? '' : 's'} libre${n ? '' : 's'} dans l'escouade : ${alli.slice(0, 2 - n).map(a => esc(a[0])).join(' et ')} ${n ? 'combat' : 'combattent'} avec toi en attendant.</p>` : ''}`;
 }
 function wireRecruits(c) {
+  $('[data-exp]')?.addEventListener('click', () => expedView(c));
   $('[data-cry]')?.addEventListener('click', () => cryView(c));
   $$('[data-bartab]').forEach(b => b.onclick = () => { barTab = b.dataset.bartab; rerender(); });
   $('[data-insinfo]')?.addEventListener('click', () => modal('<h2>Insignes de vaillance</h2><p>Ils font progresser tes recrues : ouvre une recrue, puis « Talents », pour la promouvoir.</p><p class="small muted">Tu en gagnes sur les élites, les boss et les quêtes finies à 3 étoiles.</p>', [{ t: 'Compris' }]));
   $$('[data-party]').forEach(b => b.onclick = () => {
-    const id = b.dataset.party;
+    const id = b.dataset.party; if (expedAway(c, id) && !c.party.includes(id)) return toast('Cette recrue est en expédition. Elle revient bientôt.');
     if (c.party.includes(id)) c.party = c.party.filter(x => x !== id);
     else { c.party.push(id); if (c.party.length > 2) c.party.shift(); }
     saveLocal(); sfx('tap'); rerender();
@@ -972,7 +977,7 @@ function recruitView(id, from) {
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { if (recFrom === 'bag') { tab = 'bag'; hub(); } else buildingView('barracks'); };
   $$('[data-rtab]').forEach(b => b.onclick = () => { recTab = b.dataset.rtab; re(); });
-  $('[data-party1]').onclick = () => { if (on) c.party = c.party.filter(x => x !== id); else { c.party.push(id); if (c.party.length > 2) c.party.shift(); } saveLocal(); sfx('tap'); re(); };
+  $('[data-party1]').onclick = () => { if (!on && expedAway(c, id)) return toast('Cette recrue est en expédition. Elle revient bientôt.'); if (on) c.party = c.party.filter(x => x !== id); else { c.party.push(id); if (c.party.length > 2) c.party.shift(); } saveLocal(); sfx('tap'); re(); };
   $('[data-recshop]')?.addEventListener('click', () => { shopWho = id; shopSet = null; bgShop(() => recruitView(id)); });
   wireDoll(c, r, () => recruitView(id));
   $('[data-promote]')?.addEventListener('click', async () => {
@@ -1024,6 +1029,9 @@ function bldTasks(c) {
   if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'lexicon', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
   if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
+  if (expedOn(c) && (c.exp ? expedBack(c) : c.expd !== new Date().toDateString() && c.recruits.length > c.party.length)) out.push(['barracks', c.exp ? 'Rapport d\'expédition' : 'Expédition à lancer', 'g_compass', 'exp']);
+  if (diceOn(c) && c.dice4?.d !== new Date().toDateString()) out.push(['inn', 'Dés menteurs', 'g_dice_six_faces_five', 'dice']);
+  if (raceOn(c) && c.race4?.d !== new Date().toDateString()) out.push(['stable', 'Course du jour', 'g_horseshoe', 'race']);
   return out;
 }
 // Niveau 4 des bâtiments : chacun attend un donjon de la partie A2
@@ -1094,7 +1102,7 @@ function featureHTML(c, b) {
   if (f === 'inn') {
     const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = lv.level < 60 ? r / lv.need : 0;
     return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${r} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
-      + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}</div><div class="panel hidden" data-innbox></div>`;
+      + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
@@ -1112,7 +1120,7 @@ function featureHTML(c, b) {
   if (f === 'barracks') return barracksRecruitsHTML(c);
   if (f === 'stable') {
     const M = D.bastion.mounts, own = M.filter(m => mountOwned(c, m)).sort((a, b) => b.xp - a.xp), no = M.filter(m => !own.includes(m)), on = own.find(m => m.id === c.mount);
-    return `${on ? `<div class="sthero"><span>${icon(fac(c, on.icon), { frame: false, size: 92, color: '#ffe9b0' })}</span><div><span class="small muted">En selle</span><b>${esc(fac(c, on.name))}</b><span class="small">+${on.xp} % d'XP sur les quêtes</span></div></div>` : `<div class="sthero off"><span>${icon(fac(c, { A: 'stable', H: 'wolf' }), { frame: false, size: 72, color: '#8a7a60' })}</span><div><b>Tu vas à pied</b><span class="small muted">Touche une monture pour partir avec elle.</span></div></div>`}
+    return `${raceOn(c) ? `<button class="crybar" data-race style="--c:#8fd06a">${icon('g_mountain_road', { frame: false, size: 38, color: '#8fd06a' })}<span class="grow"><b>La Course</b><span class="small muted">${c.race4?.best ? `Record : ${c.race4.best.toFixed(1).replace('.', ',')} s · ` : ''}${c.race4?.d === new Date().toDateString() ? 'cours pour le record' : 'des matériaux à gagner aujourd\'hui'}</span></span><i class="chev">›</i></button>` : ''}${on ? `<div class="sthero"><span>${icon(fac(c, on.icon), { frame: false, size: 92, color: '#ffe9b0' })}</span><div><span class="small muted">En selle</span><b>${esc(fac(c, on.name))}</b><span class="small">+${on.xp} % d'XP sur les quêtes</span></div></div>` : `<div class="sthero off"><span>${icon(fac(c, { A: 'stable', H: 'wolf' }), { frame: false, size: 72, color: '#8a7a60' })}</span><div><b>Tu vas à pied</b><span class="small muted">Touche une monture pour partir avec elle.</span></div></div>`}
       ${own.length ? `<h3 class="stt">À toi <small class="muted">${own.length}/${M.length}</small></h3><div class="trhs">${own.map(m => `<button class="trh ${m === on ? 'win' : 'full'}" data-mount="${m.id}">${icon(fac(c, m.icon), { frame: false, size: 34, color: m === on ? '#fff3c0' : '#ffd24a' })}<b>${esc(fac(c, m.name))}</b><span class="small">+${m.xp} %</span></button>`).join('')}</div>` : ''}
       ${no.length ? `<h3 class="stt">À gagner</h3><div class="trhs four">${no.map(m => `<button class="trh none" data-mhow="${m.id}">${icon(fac(c, m.icon), { frame: false, size: 30, color: '#6a5c48' })}<b>${esc(fac(c, m.name))}</b></button>`).join('')}</div>` : ''}`;
   }
@@ -1201,6 +1209,7 @@ function wireFeature(c, b) {
   });
   $('[data-words]')?.addEventListener('click', () => { if (wordHunt(c, huntWords(c), finishWords)) return; const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
+  $('[data-dice]')?.addEventListener('click', () => diceView(c)); $('[data-race]')?.addEventListener('click', () => raceView(c));
   $('[data-restinfo]')?.addEventListener('click', () => modal('<h2>Le repos</h2><p>Tant qu\'il en reste, la réserve double l\'XP que tu gagnes. Elle se voit en bleu sur ta barre d\'XP.</p><p class="small muted">Elle se remplit quand tu t\'absentes : 5 % d\'un niveau par tranche de 8 heures, jusqu\'à ' + (restMax(me()) === 2 ? '2 niveaux' : '1,5 niveau') + '.</p>', [{ t: 'Compris' }]));
   $$('[data-trotab]').forEach(x => x.onclick = () => { troTab = x.dataset.trotab; keepScroll(() => buildingView('trophies')); });
   $$('[data-tro]').forEach(x => x.onclick = () => trophySheet(c, x.dataset.tro));

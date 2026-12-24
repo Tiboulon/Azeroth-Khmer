@@ -203,7 +203,7 @@
     "Jusqu'à 3 recrues.",
     "Jusqu'à 5 recrues, et des candidats rares plus fréquents.",
     "Cri de ralliement : ton escouade se lance à l'attaque en khmer. Et des candidats rares et épiques plus fréquents.",
-    "Jusqu'à 8 recrues."
+    "Les Expéditions : envoie ta réserve au loin, puis comprends son rapport en khmer. Et jusqu'à 8 recrues."
    ]
   },
   {
@@ -343,7 +343,7 @@
     "Écouter les conversations des quêtes terminées.",
     "Repos : ton absence remplit une réserve qui double l'XP gagnée, jusqu'à 1,5 niveau.",
     "Rumeur du jour : une petite écoute qui rapporte un jeton de bataille.",
-    "Réserve de repos plus grande : jusqu'à 2 niveaux d'XP doublée."
+    "Les Dés menteurs : un jeu de bluff en khmer avec les habitués. Et une réserve de repos de 2 niveaux."
    ]
   },
   {
@@ -557,7 +557,7 @@
     "Une première monture : +5 % d'XP sur les quêtes.",
     "Une deuxième monture : +7 % d'XP sur les quêtes.",
     "Une troisième monture : +10 % d'XP sur les quêtes.",
-    "Une quatrième monture : +12 % d'XP sur les quêtes."
+    "La Course : une minute à toute allure, guidée en khmer. Et une quatrième monture, +12 % d'XP."
    ]
   },
   {
@@ -730,6 +730,22 @@
    "xp": 12
   },
   {
+   "id": "racer",
+   "name": {
+    "A": "Pur-sang de Mille Pointes",
+    "H": "Raptor de Mille Pointes"
+   },
+   "icon": {
+    "A": "g_horseshoe",
+    "H": "g_velociraptor"
+   },
+   "how": "Cinq médailles d'or à la Course de l'Écurie (niveau 4)",
+   "need": {
+    "race": 5
+   },
+   "xp": 14
+  },
+  {
    "id": "rank",
    "name": {
     "A": "Destrier de bataille noir",
@@ -834,8 +850,8 @@
     "H": "Raptor d'ivoire"
    },
    "icon": {
-    "A": "stable",
-    "H": "wolf"
+    "A": "g_velociraptor",
+    "H": "g_velociraptor"
    },
    "how": "Arbre d'Héritage, Rares d'Azeroth : les 12 créatures rares de la partie A2",
    "need": {

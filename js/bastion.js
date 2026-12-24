@@ -187,3 +187,173 @@ async function deal(c, h, g) {
   await endCard({ b: '#ffd24a' }, { q: off >= 40 ? 2 : off >= 20 ? 1 : 0 }, { name: `${g.n > 1 ? g.n + ' × ' : ''}${esc(nameOf(c, g))}`, icon: g.t === 'mat' ? 'coins' : g.icon, leg: 1, sub: off > 0 ? `${off} % de remise` : 'Au prix fort', line: `<span class="km">${H.deal.km}</span><br><span class="small muted">${esc(H.deal.fr)}</span><br>Payé ${pa(price)} au lieu de ${pa(ask)}.${g.t === 'gear' ? (c.eq[item(g.k).slot] === g.k ? ' Tu le portes déjà.' : ' Rangé dans ton sac.') : ''}`, btns: ['Retour à l\'étal'] });
   haggleView(c);
 }
+
+/* ============ Caserne niveau 4 : les Expéditions ============ */
+// La réserve part quelques heures. Au retour, un rapport en khmer (à lire ou à écouter) : mieux compris, plus de butin.
+export const expedOn = c => bLevel(c, 'barracks') >= 4 && !!D.b4?.exped;
+export const expedAway = (c, id) => !!c.exp && c.exp.team.includes(id);
+export const expedBack = c => !!c.exp && Date.now() >= c.exp.end;
+const DEST = id => D.b4.exped.dest.find(d => d.id === id);
+const roleOf = r => UI.role(r), RN = { tank: 'tank', heal: 'soigneur', dps: 'dégâts', control: 'contrôle', support: 'soutien' };
+const fits = (d, team) => { const L = [...d.roles]; return team.reduce((n, r) => { const i = L.indexOf(roleOf(r)); if (i < 0) return n; L.splice(i, 1); return n + 1; }, 0); };
+const left = t => { const m = Math.max(1, Math.ceil((t - Date.now()) / 6e4)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}` : ''}`; };
+const dayDest = () => { const L = D.b4.exped.dest, n = Math.floor(Date.now() / 864e5); return [0, 1, 2].map(i => L[(n * 2 + i * (i > 1 ? 2 : 1)) % L.length]).filter((x, i, a) => a.indexOf(x) === i); };
+const reserve = c => c.recruits.filter(r => !c.party.includes(r.id));
+export function expedCard(c) {
+  if (!expedOn(c)) return ''; const e = c.exp, d = e && DEST(e.d);
+  return `<button class="crybar exb ${e && expedBack(c) ? 'rdy' : ''}" data-exp style="--c:${d?.col || '#7fb8ff'}">${bare(d?.icon || 'g_compass', d?.col || '#7fb8ff', 38)}<span class="grow"><span class="small muted">Expédition</span><b>${!e ? 'Envoyer ta réserve au loin' : expedBack(c) ? 'Ils sont revenus !' : esc(d.name)}</b><span class="small muted">${!e ? 'Quelques heures d\'absence, un rapport en khmer au retour' : expedBack(c) ? 'Lis leur rapport pour ouvrir le butin' : `De retour dans ${left(e.end)}`}</span></span><i class="chev">›</i></button>`;
+}
+const EXM = { b: '#7fb8ff' }, home = () => { shut(); UI.building('barracks'); };
+export function expedView(c) {
+  if (c.exp) return expedBack(c) ? report(c) : awayView(c);
+  const R = reserve(c), L = dayDest(); let cur = L[0], team = [];
+  const best = () => { const T = []; cur.roles.forEach(x => { const r = R.find(y => !T.includes(y) && roleOf(y) === x); if (r) T.push(r); }); R.forEach(r => { if (T.length < 3 && !T.includes(r)) T.push(r); }); return T.slice(0, 3); };
+  if (!R.length) { frame(EXM, 'Expéditions', `<div class="center">${bare('g_compass', '#7fb8ff', 90)}</div><p class="center">Ton escouade reste avec toi. Pour une expédition, il te faut au moins une recrue de plus.</p><button class="btn block" data-gor>Recruter</button>`, home); $('[data-gor]').onclick = () => { shut(); UI.recruit(); }; return; }
+  team = best();
+  const draw = () => {
+    const n = fits(cur, team);
+    frame(EXM, 'Expéditions', `<div class="exdest">${L.map(d => `<button data-d="${d.id}" class="${d === cur ? 'on' : ''}" style="--c:${d.col}">${bare(d.icon, d.col, 40)}<b>${esc(d.name)}</b><small>${d.h} h</small></button>`).join('')}</div>
+      <p class="center exgain">Butin : <b>${esc(cur.gain)}</b></p><h3 class="stt">Rôles demandés</h3><div class="exroles">${(() => { const T = team.map(roleOf); return cur.roles.map(x => { const i = T.indexOf(x); if (i >= 0) T.splice(i, 1); return `<span class="${i >= 0 ? 'on' : ''}">${bare(x, i >= 0 ? '#8be59a' : '#8d8371', 22)} ${RN[x]}${i >= 0 ? ' ✓' : ''}</span>`; }).join(''); })()}</div>
+      <h3 class="stt">Qui part ? <small class="muted">${team.length}/3</small></h3><div class="trhs">${R.map(r => `<button class="trh ${team.includes(r) ? 'full on' : 'none'}" data-r="${r.id}">${UI.roleIco(r, 34)}<b>${esc(r.name)}</b><span class="small">${RN[roleOf(r)]}</span></button>`).join('')}</div>
+      <p class="small muted center">${n === 3 ? 'Équipe idéale : 30 % de butin en plus.' : n ? `${n} rôle${n > 1 ? 's' : ''} sur 3 : ${n * 10} % de butin en plus.` : 'Aucun rôle demandé : le butin sera plus maigre.'}</p><button class="btn block" data-go ${team.length ? '' : 'disabled'}>Partir pour ${cur.h} heures</button>`, home);
+    $$('[data-d]').forEach(b => b.onclick = () => { cur = DEST(b.dataset.d); team = best(); sfx('tap'); draw(); });
+    $$('.cro [data-r]').forEach(b => b.onclick = () => { const r = R.find(x => x.id === b.dataset.r); if (team.includes(r)) team = team.filter(x => x !== r); else { if (team.length > 2) team.shift(); team.push(r); } sfx('tap'); const y = $('.cro').scrollTop; draw(); $('.cro').scrollTop = y; });
+    $('[data-go]').onclick = () => {
+      const seen = c.exseen || [], N = D.b4.exped.ev.length, ids = [...shuffle([...Array(N).keys()].filter(i => !seen.includes(i))), ...shuffle(seen)].slice(0, 3); c.exseen = [...seen.filter(i => !ids.includes(i)), ...ids].slice(-15);
+      c.exp = { d: cur.id, team: team.map(r => r.id), names: team.map(r => r.name), fit: fits(cur, team), end: Date.now() + cur.h * 36e5, ev: ids, ear: (c.expn || 0) % 2 === 1, v: Math.random() < .5 ? 'm' : 'f' }; c.expn = (c.expn || 0) + 1; c.expd = today(); saveLocal(); sfx('horn'); awayView(c);
+    };
+  };
+  draw();
+}
+function awayView(c) {
+  const e = c.exp, d = DEST(e.d); frame({ b: d.col }, 'En chemin', `<div class="center exway">${bare(d.icon, d.col, 120)}<h2>${esc(d.name)}</h2><p>${e.names.map(esc).join(', ')}</p><p class="exclock">${left(e.end)}</p><p class="small muted">Continue l'aventure : leur rapport t'attendra à la Caserne.</p></div><button class="btn block" data-b>Retour à la Caserne</button>`, home); $('[data-b]').onclick = home;
+}
+const kmFirst = c => hard(c);
+function report(c) {
+  const e = c.exp, d = DEST(e.d), B = D.b4.exped, T = [d.open, ...e.ev.map(i => B.ev[i]), d.end], hk = kmFirst(c); let heard = 0, val = false; const Q = e.ev.map(i => { const x = B.ev[i]; return { x, o: shuffle(x.o.map((o, j) => ({ ...o, ok: !j }))), pick: null }; });
+  frame({ b: d.col }, 'Le rapport', `<div class="exrep"><div class="exseal">${bare(d.icon, d.col, 34)}<b>${esc(d.name)}</b></div>${e.ear ? '<p class="small muted" data-hide>Ils te racontent leur voyage de vive voix. Écoute autant que tu veux.</p>' : ''}<div class="exlet ${e.ear ? 'mute' : ''}">${T.map(t => `<p>${kmLine(c, t.km)}<small hidden>${esc(t.fr)}</small></p>`).join('')}</div><div class="center"><button class="btn small ghost" data-play>${bare('speaker', '#7a4a12', 20)} Écouter le rapport</button></div></div>
+    <div class="exqs">${Q.map((q, i) => `<div class="exq" data-q="${i}"><p>${i + 1}. ${hk ? `<span class="km">${esc(q.x.q.k)}</span>` : esc(q.x.q.fr)}</p><div>${q.o.map((o, j) => `<button data-a="${j}">${hk ? `<span class="km">${esc(o.k)}</span>` : esc(o.fr)}</button>`).join('')}</div></div>`).join('')}</div><button class="btn block" data-val disabled>Ouvrir le butin</button>`, home);
+  const play = () => { heard++; UI.seq(T.map(t => [t.km, e.v]), k => $$('.exlet p').forEach((p, i) => p.classList.toggle('on', i === k))); }; $('[data-play]').onclick = play; if (e.ear) setTimeout(play, 500);
+  $$('[data-a]').forEach(b => b.onclick = () => { if (val) return; const i = +b.closest('[data-q]').dataset.q; Q[i].pick = +b.dataset.a; $$('[data-a]', b.closest('[data-q]')).forEach(z => z.classList.toggle('sel', z === b)); sfx('tap'); $('[data-val]').disabled = Q.some(q => q.pick == null); });
+  window.__azkRep = () => Q.map(q => q.o.findIndex(o => o.ok));
+  $('[data-val]').onclick = async () => {
+    if (!val) { // correction : texte et traduction visibles, puis le butin
+      val = true; UI.stopSeq(); $('.exlet').classList.remove('mute'); $('[data-hide]')?.remove(); $$('.exlet small').forEach(s => { s.hidden = false; }); Q.forEach((q, i) => $$(`[data-q="${i}"] [data-a]`).forEach((z, j) => { z.classList.toggle('ok', q.o[j].ok); z.classList.toggle('ko', q.pick === j && !q.o[j].ok); }));
+      const n = Q.filter(q => q.o[q.pick].ok).length; sfx(n === 3 ? 'win' : n ? 'ok' : 'ko'); $('[data-val]').textContent = n === 3 ? 'Tout compris : ouvrir le butin' : `${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} sur 3 : ouvrir le butin`; $('[data-val]').scrollIntoView({ block: 'nearest' }); return;
+    }
+    const n = Q.filter(q => q.o[q.pick].ok).length, k = [.4, .6, .8, 1][n] * (1 + .1 * e.fit) * (e.team.length / 3 * .4 + .6), L = [], ic = (a, t) => L.push(t), mats = m => { const g = UI.mats(c, m); Object.entries(g).forEach(([x, v]) => ic(0, `${v} × ${D.bastion.materials[x].name.toLowerCase()}`)); }, lv = levelOf(c.xp); let icn = d.icon;
+    if (d.id === 'mine') mats({ iron: Math.max(1, Math.round(4 * k)), stone: Math.max(1, Math.round(4 * k)) }); if (d.id === 'wood') mats({ wood: Math.round(9 * k), iron: 1 }); if (d.id === 'books') mats({ scroll: Math.max(1, Math.round(5 * k)) });
+    if (d.id === 'front') { const v = Math.max(1, Math.round(5 * k)); c.insignia += v; ic(0, `${v} insigne${v > 1 ? 's' : ''} de vaillance`); }
+    if (d.id === 'bay') { const cp = Math.round((1500 + lv.level * 60) * k); c.copper += cp; ic(0, money(cp)); if (n >= 2) { const t = UI.tokens(c, 1); if (t) ic(0, '1 jeton de bataille'); } }
+    if (d.id === 'ruins') { const g = n >= 2 && UI.findGear(c); if (g) { giveItem(c, g); ic(0, `<b class="q${item(g).q}">${esc(item(g).name)}</b>${c.eq[item(g).slot] === g ? ', porté tout de suite' : ', rangé dans ton sac'}`); } mats({ stone: Math.max(1, Math.round(3 * k)) }); }
+    const xp = UI.xp(c, Math.round(lv.need * .03 * (1 + n) / 2)); if (xp) ic(0, `${xp} XP`); mission(c, 'review'); c.exp = null; c.expok = (c.expok || 0) + (n === 3); saveLocal();
+    await endCard({ b: d.col }, { q: n === 3 ? 2 : n === 2 ? 1 : 0 }, { name: esc(d.name), icon: icn, leg: 1, sub: `${n} sur 3 compris${e.fit ? ` · +${e.fit * 10} % pour les rôles` : ''}`, line: `${L.join('<br>')}${n < 3 ? '<br><span class="small muted">Un rapport entièrement compris rapporte tout le butin.</span>' : ''}`, btns: ['Retour à la Caserne', 'Nouvelle expédition'] }) ? expedView(c) : home();
+  };
+}
+
+/* ============ Auberge niveau 4 : les Dés menteurs ============ */
+export const diceOn = c => bLevel(c, 'inn') >= 4 && !!D.b4?.dice;
+// Caractères : combien il croit, combien il bluffe
+const NERVE = [{ t: 'Elle ne ment presque jamais.', tm: 'Il ne ment presque jamais.', bluff: .1, trust: .3 }, { t: 'Difficile de savoir.', tm: 'Difficile de savoir.', bluff: .3, trust: .36 }, { t: 'Un vrai pirate : il bluffe sans arrêt.', tm: 'Un vrai pirate : il bluffe sans arrêt.', bluff: .55, trust: .42 }];
+const FN = ['one', 'two', 'three', 'four', 'five', 'six'], die = (n, col = '#fff3d6', s = 40) => bare(`g_dice_six_faces_${FN[n - 1]}`, col, s);
+const choose = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return r; }, atLeast = (n, k) => { if (k <= 0) return 1; let s = 0; for (let i = k; i <= n; i++) s += choose(n, i) * (1 / 6) ** i * (5 / 6) ** (n - i); return s; };
+const higher = (a, b) => !b || a.q > b.q || (a.q === b.q && a.f > b.f);
+export function diceBid(mine, cur, N, a) { // sa réponse : null = « menteur ! »
+  const cnt = f => mine.filter(x => x === f).length, p = b => atLeast(N - mine.length, b.q - cnt(b.f)); if (cur && (p(cur) < a.trust * (.8 + Math.random() * .4) || cur.q >= N)) return null;
+  const O = []; for (let q = cur?.q || 1; q <= Math.min(N, (cur?.q || 1) + 2); q++) for (let f = 1; f <= 6; f++) { const b = { q, f }; if (higher(b, cur)) O.push({ ...b, p: p(b) }); }
+  if (!O.length) return null; const sure = O.filter(b => b.p >= .55), bold = O.filter(b => b.p >= .12 && b.p < .55);
+  if (sure.length && !(bold.length && Math.random() < a.bluff)) return pick(sure.sort((x, y) => y.q - x.q || y.p - x.p).slice(0, 3)); if (bold.length) return pick(bold.sort((x, y) => y.p - x.p).slice(0, 3)); return cur ? null : O.sort((x, y) => y.p - x.p)[0];
+}
+export function diceView(c) {
+  const X = D.b4.dice, W = X.who[c.faction], S = c.dice4 = c.dice4 || { w: 0, n: 0, beat: {} }, back = () => { shut(); UI.building('inn'); };
+  frame({ b: '#ff9d5a' }, 'Les Dés menteurs', `<div class="dirow">${[3, 5, 2, 6, 5].map(n => die(n, '#ffcf9a', 44)).join('')}</div><p data-ui>Chacun lance cinq dés et cache les siens. À tour de rôle, on annonce ce qu'il y aurait <b>sur toute la table</b>, toujours plus haut. Si tu n'y crois pas, crie <span class="km">កុហក!</span></p><p class="small muted">Leurs annonces se disent en khmer : d'abord le numéro du dé, puis combien de dés le montrent. Trois manches gagnantes.</p>
+    <div class="hagl">${W.map((w, i) => { const f = D.npcs[w]?.sex === 'f'; return `<button data-w="${i}">${portrait(D.npcs[w], w, { size: 54 })}<span class="grow"><b>${esc(w)}</b><small>${i === 1 ? NERVE[1].t : f ? NERVE[i].t : NERVE[i].tm}</small></span><em>${S.beat[w] ? `${S.beat[w]} victoire${S.beat[w] > 1 ? 's' : ''}` : 'Jamais battu' + (f ? 'e' : '')}</em></button>`; }).join('')}</div><p class="small muted center">${S.d === today() ? 'Récompense du jour déjà gagnée. Les autres victoires rapportent quelques pièces.' : 'Première victoire du jour : un jeton de bataille et un bon repas (repos).'}</p>`, back);
+  $$('[data-w]').forEach(b => b.onclick = () => dicePlay(c, W[+b.dataset.w], NERVE[+b.dataset.w]));
+}
+async function dicePlay(c, who, nerve) {
+  const X = D.b4.dice, inf = D.npcs[who], voice = inf?.sex || 'm', mine = c.sex === 'f' ? 'f' : 'm', S = c.dice4, P = voice === 'f' ? 'Elle' : 'Il'; let alive = true, me = 0, him = 0, start = Math.random() < .5;
+  frame({ b: '#ff9d5a' }, 'Les Dés menteurs', `<div class="hagtop">${portrait(inf, who, { size: 58 })}<div class="hagbub"></div></div><div class="disc"></div><div class="didice" data-his></div><p class="crmsg"></p><div class="didice" data-my></div><div class="dictl"></div>`, () => { alive = false; shut(); diceView(c); });
+  const bub = (km, fr = '', hide) => { $('.hagbub').innerHTML = `<p class="hagsay">${hide ? '<button class="dishow">Voir le texte</button>' : kmLine(c, km)}${fr ? `<small>${esc(fr)}</small>` : ''}</p><button class="hagear" aria-label="Réécouter">${bare('speaker', '#ffd24a', 24)}</button>`; $('.hagear').onclick = () => speak(km, { voice }); if (hide) $('.dishow').onclick = () => { $('.hagsay').innerHTML = kmLine(c, km); }; };
+  const talk = async (km, fr, hide) => { bub(km, fr, hide); speak(km, { voice }); await voiceEnd(500); };
+  const score = () => { $('.disc').innerHTML = `<span>Toi ${[1, 2, 3].map(i => `<i class="${i <= me ? 'on' : ''}"></i>`).join('')}</span><span>${esc(who.split(' ').at(-1))} ${[1, 2, 3].map(i => `<i class="${i <= him ? 'on' : ''}"></i>`).join('')}</span>`; };
+  const roll = () => Array.from({ length: 5 }, () => 1 + Math.random() * 6 | 0).sort((a, b) => a - b), N = 10;
+  const show = (sel, L, f, hid) => { $(sel).innerHTML = L.map((n, i) => `<span style="--i:${i}" class="${hid ? 'hid' : f === n ? 'hit' : ''}">${hid ? bare('g_perspective_dice_six_faces_random', '#7a5a3a', 40) : die(n, f === n ? '#8be59a' : f ? '#8d8371' : '#fff3d6', 40)}</span>`).join(''); };
+  score(); await talk(X.say.hello.km, X.say.hello.fr); if (!alive) return;
+  while (alive && me < 3 && him < 3) {
+    const A = roll(), B = roll(); let cur = null, turn = start ? 'me' : 'him', by = null, caller = null; start = !start; sfx('dice'); show('[data-his]', B, 0, true); show('[data-my]', A);
+    while (alive && !caller) {
+      if (turn === 'him') {
+        $('.dictl').innerHTML = ''; msg(cur ? `${P} réfléchit…` : `${P} commence.`); await wait(650); if (!alive) return; const b = diceBid(B, cur, N, nerve);
+        if (!b) { caller = 'him'; break; } cur = { q: b.q, f: b.f }; by = 'him'; msg('Écoute son annonce, puis réponds.'); talk(X.bid[`${b.q}x${b.f}`], '', true); turn = 'me';
+      } else {
+        const b = await ask(cur); if (!alive) return; if (!b) { caller = 'me'; break; } cur = b; by = 'me'; bub(X.bid[`${b.q}x${b.f}`]); speak(X.bid[`${b.q}x${b.f}`], { voice: mine }); await voiceEnd(500); turn = 'him';
+      }
+    }
+    if (!alive) return; const n = [...A, ...B].filter(x => x === cur.f).length, truth = n >= cur.q, iWin = caller === 'me' ? !truth : truth; $('.dictl').innerHTML = '';
+    if (caller === 'him') await talk(X.say.liar.km, X.say.liar.fr); else { speak(X.say.liar.km, { voice: mine }); await voiceEnd(400); } if (!alive) return;
+    show('[data-his]', B, cur.f); show('[data-my]', A, cur.f); sfx(iWin ? 'ok' : 'ko'); if (iWin) me++; else him++; score(); bub(X.bid[`${cur.q}x${cur.f}`], `${cur.q} dé${cur.q > 1 ? 's' : ''} marqué${cur.q > 1 ? 's' : ''} ${cur.f}`); saveLocal();
+    msg(`${by === 'me' ? 'Tu as' : `${P} a`} annoncé <b>${cur.q} × ${cur.f}</b>. Il y en a <b>${n}</b> : ${truth ? 'l\'annonce était bonne' : 'c\'était un mensonge'}. ${iWin ? 'Manche pour toi !' : 'Manche perdue.'}`, iWin ? 'ok' : 'ko');
+    $('.dictl').innerHTML = `<button class="btn block" data-n>${me > 2 || him > 2 ? 'Continuer' : 'Manche suivante'}</button>`; await new Promise(r => { $('[data-n]').onclick = r; });
+  }
+  if (!alive) return; const win = me > 2; S.n++; let line = '';
+  if (win) {
+    S.w++; S.beat[who] = (S.beat[who] || 0) + 1; const lv = levelOf(c.xp);
+    if (S.d !== today()) { S.d = today(); const t = UI.tokens(c, 1), r = UI.rest(c, .12); line = `${t ? '1 jeton de bataille' : 'Ta réserve de jetons est pleine : quelques pièces à la place'}${r ? `<br>${r} XP de repos` : ''}<br>`; }
+    const cp = 120 + lv.level * 6; c.copper += cp; line += money(cp); const all = X.who[c.faction].every(w => S.beat[w] >= 3); if (all && !S.all) { S.all = 1; c.mats.scroll = (c.mats.scroll || 0) + 6; line += '<br>Les trois habitués battus trois fois : <b>6 parchemins</b> et le titre « , le Bluffeur ».'; }
+  } else line = 'Tu paies ta tournée, et tu écoutes mieux la prochaine fois.';
+  mission(c, 'review'); saveLocal(); speak((win ? X.say.lost : X.say.won).km, { voice });
+  await endCard({ b: '#ff9d5a' }, { q: win ? 2 : 0 }, { name: win ? 'Tu gagnes la partie' : 'La partie est perdue', icon: 'g_dice_six_faces_six', leg: 1, col: win ? '#ffcf5a' : '#b9a68c', sub: `${me} à ${him}`, line: `<span class="km">${(win ? X.say.lost : X.say.won).km}</span><br><span class="small muted">${esc((win ? X.say.lost : X.say.won).fr)}</span><br>${line}`, btns: ['Retour à la table', 'Revanche'] }) ? dicePlay(c, who, nerve) : diceView(c);
+
+  // mon tour : le numéro et le nombre se choisissent en khmer
+  function ask(cur) {
+    return new Promise(r => {
+      let f = cur?.f || 1, q = cur ? cur.q + (cur.f === 6 ? 1 : 0) : 1; if (cur && cur.f < 6) f = cur.f + 1; else if (cur) f = 1; if (q > N) { q = N; f = 6; } const min = cur;
+      const lo = Math.max(1, Math.min(4, cur?.q || 1)), Q = Array.from({ length: 7 }, (_, i) => lo + i), row = (L, v, a) => `<div class="dipk">${L.map(n => `<button data-${a}="${n}" class="km ${v === n ? 'on' : ''}">${X.n[n - 1]}</button>`).join('')}</div>`;
+      const draw = () => {
+        const ok = higher({ q, f }, min); $('.dictl').innerHTML = `<div class="dilb"><span class="km">លេខ</span> <small class="muted">le numéro</small></div>${row([1, 2, 3, 4, 5, 6], f, 'f')}<div class="dilb"><span class="km">មាន … គ្រាប់</span> <small class="muted">combien, toi et lui réunis</small></div>${row(Q, q, 'q')}<div class="dibt"><button class="btn" data-say ${ok ? '' : 'disabled'}>${ok ? 'Annoncer' : 'Annonce plus haut'}</button>${min ? `<button class="btn ghost" data-liar><span class="km">កុហក!</span></button>` : ''}</div>`;
+        $$('.dictl [data-f]').forEach(b => b.onclick = () => { f = +b.dataset.f; draw(); }); $$('.dictl [data-q]').forEach(b => b.onclick = () => { q = +b.dataset.q; draw(); }); $('[data-say]').onclick = () => r({ q, f }); $('[data-liar]')?.addEventListener('click', () => r(null));
+      };
+      if (!min) msg('À toi : annonce ce qu\'il y a sur la table.'); draw(); window.__azkDice = () => ({ A: [...$$('[data-my] span')].length, cur });
+    });
+  }
+}
+
+/* ============ Écurie niveau 4 : la Course ============ */
+export const raceOn = c => bLevel(c, 'stable') >= 4 && !!D.b4?.race;
+const MED = [['or', '#ffd24a', 40], ['argent', '#dfe6ee', 52], ['bronze', '#d08a4a', 999]], NR = 14;
+const sec = t => t.toFixed(1).replace('.', ',') + ' s';
+const medal = t => MED.findIndex(m => t <= m[2]);
+export function raceView(c) {
+  const X = D.b4.race, S = c.race4 = c.race4 || { n: 0, gold: 0 }, back = () => { shut(); UI.building('stable'); };
+  frame({ b: '#8fd06a' }, 'La Course', `<div class="center">${bare('g_mountain_road', '#8fd06a', 84)}</div><p>Ton guide crie la route en khmer. Plus tu réponds vite, plus ta monture fonce. Une erreur, et elle trébuche : trois secondes de perdues.</p><p class="small muted">Les quatre ordres de base, à écouter avant de partir :</p>
+    <div class="rcmd">${X.go.map((g, i) => `<button data-c="${i}">${bare(RIC[g.a][0], '#ffe9b0', 28)}<span class="km">${g.km}</span><small>${esc(g.fr)}</small></button>`).join('')}</div>
+    <p class="center">${MED.map(m => `<span class="rmed" style="--c:${m[1]}">${bare('e_medal', m[1], 20)} ${m[2] < 900 ? `moins de ${m[2]} s` : 'à l\'arrivée'}</span>`).join('')}</p><p class="small muted center">${S.best ? `Ton record : ${sec(S.best)} · ` : ''}${S.gold} médaille${S.gold > 1 ? 's' : ''} d'or${S.gold < 5 ? ' sur 5 pour gagner une monture' : ''}</p><button class="btn block" data-go>${S.d === today() ? 'Courir pour le record' : 'Partir : matériaux à gagner aujourd\'hui'}</button>`, back);
+  $$('[data-c]').forEach(b => b.onclick = () => speak(X.go[+b.dataset.c].km, { voice: 'm' })); $('[data-go]').onclick = () => raceRun(c);
+}
+const RIC = { l: ['g_turn_l', 'Gauche'], s: ['g_turn_s', 'Tout droit'], r: ['g_turn_r', 'Droite'], j: ['g_jump_across', 'Sauter'] };
+const steps = X => { // d'abord des ordres simples, puis des lieux, des refus, et deux ordres d'un coup
+  const L = [], land = Object.keys(X.land), sg = (to, no) => { const o = shuffle(land.filter(k => k !== to && k !== no)).slice(0, no ? 1 : 2); return shuffle([to, ...(no ? [no] : []), ...o]); };
+  const push = s => L.push(s), T = shuffle(X.to), M = shuffle(X.mid), O = shuffle(X.not), W = shuffle(X.two), B = shuffle([...X.go, pick(X.go)]);
+  B.slice(0, 3).forEach(g => push({ ...g, k: 'go' })); T.slice(0, 2).forEach(g => push({ ...g, k: 'to', sg: sg(g.to) })); M.slice(0, 2).forEach(g => push({ ...g, k: 'go' })); push({ ...O[0], k: 'to', sg: sg(O[0].to, O[0].no) }); push({ ...T[2], k: 'to', sg: sg(T[2].to) }); push({ ...W[0], k: 'two' }); push({ ...M[2], k: 'go' }); push({ ...O[1], k: 'to', sg: sg(O[1].to, O[1].no) }); push({ ...W[1], k: 'two' }); push({ ...O[2], k: 'to', sg: sg(O[2].to, O[2].no) }); return L.slice(0, NR);
+};
+async function raceRun(c) {
+  const X = D.b4.race, S = c.race4, L = steps(X), v = Math.random() < .5 ? 'm' : 'f', mt = D.bastion.mounts.find(m => m.id === c.mount), ic = mt ? (mt.icon[c.faction] || mt.icon.A) : c.faction === 'H' ? 'wolf' : 'stable'; let alive = true, t0 = 0, pen = 0, err = 0, i = 0, speed = 1, raf = 0, resolve = null, off = 0, last = 0; const miss = [];
+  frame({ b: '#8fd06a' }, 'La Course', `<div class="rcbar"><b class="rct">0,0 s</b><span class="rcp"><i></i>${bare(ic, '#ffe9b0', 24)}</span><b class="rcn">1/${L.length}</b></div><div class="rcw"><div class="rcsky"></div><div class="rcroad"><i></i></div><div class="rcside"></div><div class="rcsg"></div><div class="rcm">${bare(ic, '#fff3d6', 96)}</div><div class="rcord"></div></div><div class="rcb">${['l', 's', 'r', 'j'].map(a => `<button data-m="${a}" aria-label="${RIC[a][1]}">${bare(RIC[a][0], '#fff3d6', 34)}<small>${RIC[a][1]}</small></button>`).join('')}</div>`, () => { alive = false; cancelAnimationFrame(raf); resolve?.(null); shut(); raceView(c); });
+  const T = () => (performance.now() - t0) / 1000 + pen, side = $('.rcside'); side.innerHTML = Array.from({ length: 8 }, (_, k) => `<span data-k="${k}">${bare(k % 3 ? 'g_forest' : 'g_mountains', k % 3 ? '#3f7a44' : '#5b6b7a', 60)}</span>`).join(''); const trees = $$('span', side), roadH = $('.rcroad').clientHeight * .9;
+  const loop = n => { if (!alive) return; const dt = Math.min(.05, (n - last) / 1000 || 0); last = n; off += dt * speed; $('.rcroad i').style.backgroundPositionY = `${off * 260 % 200}px`; trees.forEach((e, k) => { const p = (off * .55 + k / 8) % 1, z = p * p; e.style.transform = `translate(${(k % 2 ? 1 : -1) * (46 + z * 330)}px,${z * roadH - 30}px) scale(${.18 + z * 1.7})`; e.style.opacity = Math.min(1, p * 4); }); if (t0) $('.rct').textContent = sec(T()); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop); const ord = $('.rcord'), prog = () => { $('.rcp').style.setProperty('--p', i / L.length); $('.rcn').textContent = `${Math.min(i + 1, L.length)}/${L.length}`; };
+  const go = a => { const r = resolve; resolve = null; r?.(a); }; $$('[data-m]').forEach(b => b.onpointerdown = e => { e.preventDefault(); go(b.dataset.m); }); $$('[data-m]').forEach(b => b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(b.dataset.m); } });
+  for (const n of ['បី', 'ពីរ', 'មួយ', 'ទៅ!']) { ord.innerHTML = `<b class="km rcbig">${n}</b>`; if (n === 'ទៅ!') sfx('horn'); else { sfx('tap'); speak(n); } await wait(n === 'ទៅ!' ? 500 : 750); if (!alive) return; } t0 = performance.now(); speed = 1.6;
+  const press = () => new Promise(r => { resolve = r; });
+  for (; i < L.length; i++) {
+    const s = L[i]; prog(); ord.innerHTML = `<button class="rcear" aria-label="Réécouter">${bare('speaker', '#ffd24a', 30)}</button>`; let ears = 0; $('.rcear').onclick = e => { speak(s.km, { voice: v }); if (++ears === 2) e.currentTarget.insertAdjacentHTML('afterend', `<div class="rcfix"><span class="km">${s.km}</span></div>`); }; $('.rcsg').innerHTML = s.sg ? s.sg.map((k, j) => `<span data-j="${j}">${bare(X.land[k].icon, '#ffe9b0', 34)}</span>`).join('') : ''; $('[data-m="j"]').hidden = !!s.sg; speak(s.km, { voice: v });
+    const want = s.sg ? 'lsr'[s.sg.indexOf(s.to)] : s.a; window.__azkRace = () => want; let good = true;
+    for (const w of want) { const a = await press(); if (!alive) return; const bt = $(`[data-m="${a}"]`); if (a !== w) { good = false; pen += 3; err++; speed = .5; bt.classList.add('ko'); $(`[data-m="${w}"]`).classList.add('ok'); sfx('ko'); shake('.rcm'); ord.innerHTML = `<div class="rcfix"><span class="km">${s.km}</span><small>${esc(s.fr)}</small><b>+3 s</b></div>`; miss.push(s); const q = performance.now(); await wait(1500); t0 += performance.now() - q; if (!alive) return; $$('[data-m]').forEach(z => z.classList.remove('ok', 'ko')); break; } bt.classList.remove('hit'); void bt.offsetWidth; bt.classList.add('hit'); $('.rcm').dataset.go = a; sfx(a === 'j' ? 'whoosh' : 'tap'); }
+    if (good) speed = Math.min(3, speed + .25); else speed = 1.2; await wait(good ? 180 : 60); $('.rcm').dataset.go = '';
+  }
+  window.__azkRace = null; const t = Math.round(T() * 10) / 10, m = medal(t), rec = !S.best || t < S.best, day = S.d !== today(); alive = false; cancelAnimationFrame(raf); S.n++; if (rec) S.best = t; if (!m) S.gold++; const G = []; sfx('cheer');
+  if (day) { S.d = today(); const g = UI.mats(c, [{ wood: 5, stone: 3, iron: 3 }, { wood: 4, stone: 2, iron: 2 }, { wood: 3, stone: 1, iron: 1 }][m]); G.push(Object.entries(g).map(([k, x]) => `${x} × ${D.bastion.materials[k].name.toLowerCase()}`).join(', ')); } const cp = [300, 200, 100][m]; c.copper += cp; G.push(money(cp));
+  const won = S.gold === 5 && !m; if (won) { const r = D.bastion.mounts.find(x => x.id === 'racer'); G.push(`<b>Nouvelle monture : ${esc(r.name[c.faction])}</b>, +${r.xp} % d'XP sur les quêtes`); } mission(c, 'review'); saveLocal();
+  const F = miss.filter((x, k, a) => a.indexOf(x) === k).slice(0, 3);
+  await endCard({ b: '#8fd06a' }, { q: 2 - m }, { name: sec(t), icon: 'e_medal', col: MED[m][1], leg: 1, sub: `Médaille ${m === 0 ? 'd\'or' : m === 1 ? 'd\'argent' : 'de bronze'}${rec ? ' · nouveau record !' : ''}`, line: `${G.join('<br>')}${m === 0 && S.gold < 5 ? `<br>${S.gold} médaille${S.gold > 1 ? 's' : ''} d'or sur 5` : ''}${F.length ? `<br><span class="small muted">À retenir :</span>${F.map(x => `<br><span class="km">${x.km}</span> <span class="small muted">${esc(x.fr)}</span>`).join('')}` : ''}`, btns: ['Retour à l\'Écurie', 'Recommencer'] }) ? raceRun(c) : (shut(), UI.building('stable'));
+}

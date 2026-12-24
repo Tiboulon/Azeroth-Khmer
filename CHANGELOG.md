@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.101.0 — Bastion niveau 4 : Expéditions, Dés menteurs et Course
+*24 décembre 2026*
+
+- Caserne niveau 4, les Expéditions : envoie jusqu'à trois recrues de ta réserve quelques heures au loin. Au retour, comprends leur rapport en khmer, écrit ou oral, pour ouvrir le butin. Six destinations, chacune avec son butin.
+- Auberge niveau 4, les Dés menteurs : un jeu de bluff contre trois habitués, avec des annonces en khmer. La première victoire du jour rapporte un jeton et du repos.
+- Écurie niveau 4, la Course : ton guide crie la route en khmer, et tu réponds le plus vite possible. Matériaux chaque jour, record à battre, et une nouvelle monture au bout de cinq médailles d'or.
+- Les voix de ces trois activités arrivent peu à peu dans l'heure qui suit la mise en ligne.
+
 ## 0.100.0 — Le Bastion fait peau neuve
 *24 décembre 2026*
 

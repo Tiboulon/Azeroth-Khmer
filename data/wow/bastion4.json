@@ -368,5 +368,1037 @@
     ]
    }
   ]
+ },
+ "exped": {
+  "vv": "mf",
+  "dest": [
+   {
+    "id": "mine",
+    "name": "L'ancienne mine",
+    "icon": "g_mine_wagon",
+    "col": "#c9d1d9",
+    "h": 4,
+    "roles": [
+     "tank",
+     "dps",
+     "dps"
+    ],
+    "gain": "fer et pierre",
+    "open": {
+     "km": "យើងទៅដល់អណ្ដូងរ៉ែចាស់នៅពេលព្រឹក។",
+     "fr": "Nous sommes arrivés à la vieille mine le matin."
+    },
+    "end": {
+     "km": "យើងយកដែក និងថ្មមកវិញ!",
+     "fr": "Nous rapportons du fer et de la pierre !"
+    }
+   },
+   {
+    "id": "wood",
+    "name": "La grande forêt",
+    "icon": "g_forest",
+    "col": "#7fe08a",
+    "h": 4,
+    "roles": [
+     "dps",
+     "support",
+     "dps"
+    ],
+    "gain": "bois",
+    "open": {
+     "km": "យើងចូលក្នុងព្រៃធំមួយ ដែលស្ងាត់ណាស់។",
+     "fr": "Nous sommes entrés dans une grande forêt très silencieuse."
+    },
+    "end": {
+     "km": "យើងយកឈើច្រើនមកវិញ!",
+     "fr": "Nous rapportons beaucoup de bois !"
+    }
+   },
+   {
+    "id": "books",
+    "name": "La bibliothèque engloutie",
+    "icon": "g_book_pile",
+    "col": "#c9a0ff",
+    "h": 6,
+    "roles": [
+     "control",
+     "heal",
+     "dps"
+    ],
+    "gain": "parchemins",
+    "open": {
+     "km": "យើងចូលបណ្ណាល័យចាស់មួយ ដែលងងឹតណាស់។",
+     "fr": "Nous sommes entrés dans une vieille bibliothèque très sombre."
+    },
+    "end": {
+     "km": "យើងយកសៀវភៅបុរាណមកវិញ!",
+     "fr": "Nous rapportons des livres anciens !"
+    }
+   },
+   {
+    "id": "front",
+    "name": "Le front des neiges",
+    "icon": "g_mountaintop",
+    "col": "#8fd0ff",
+    "h": 6,
+    "roles": [
+     "tank",
+     "heal",
+     "dps"
+    ],
+    "gain": "insignes de vaillance",
+    "open": {
+     "km": "យើងទៅដល់ភ្នំខ្ពស់មួយ ដែលមានព្រិលច្រើន។",
+     "fr": "Nous sommes arrivés à une haute montagne très enneigée."
+    },
+    "end": {
+     "km": "មេទ័ពសរសើរយើង ហើយឲ្យមេដាយដល់យើង!",
+     "fr": "Le général nous a félicités et nous a donné des médailles !"
+    }
+   },
+   {
+    "id": "bay",
+    "name": "Le port des pirates",
+    "icon": "g_harbor_dock",
+    "col": "#ffd24a",
+    "h": 4,
+    "roles": [
+     "control",
+     "dps",
+     "support"
+    ],
+    "gain": "pièces et un jeton",
+    "open": {
+     "km": "យើងទៅដល់កំពង់ផែមួយ ដែលមានចោរសមុទ្រច្រើន។",
+     "fr": "Nous sommes arrivés dans un port plein de pirates."
+    },
+    "end": {
+     "km": "យើងលក់របស់ទាំងអស់ ហើយបានលុយច្រើន!",
+     "fr": "Nous avons tout vendu et gagné beaucoup d'argent !"
+    }
+   },
+   {
+    "id": "ruins",
+    "name": "Le temple des sables",
+    "icon": "g_pagoda",
+    "col": "#ffb35a",
+    "h": 8,
+    "roles": [
+     "tank",
+     "control",
+     "heal"
+    ],
+    "gain": "une pièce d'équipement",
+    "open": {
+     "km": "យើងចូលប្រាសាទចាស់មួយ នៅកណ្ដាលវាលខ្សាច់។",
+     "fr": "Nous sommes entrés dans un vieux temple, au milieu du désert."
+    },
+    "end": {
+     "km": "យើងរកឃើញគ្រឿងសឹកបុរាណមួយ!",
+     "fr": "Nous avons trouvé un équipement de guerre ancien !"
+    }
+   }
+  ],
+  "ev": [
+   {
+    "km": "យើងចេញដំណើរតាំងពីព្រលឹម ព្រោះផ្លូវឆ្ងាយណាស់។",
+    "fr": "Nous sommes partis dès l'aube, parce que la route est très longue.",
+    "q": {
+     "fr": "Pourquoi sont-ils partis si tôt ?",
+     "k": "ហេតុអ្វីពួកគេចេញដំណើរពីព្រលឹម?"
+    },
+    "o": [
+     {
+      "fr": "La route est longue",
+      "k": "ព្រោះផ្លូវឆ្ងាយ"
+     },
+     {
+      "fr": "Il fait trop chaud",
+      "k": "ព្រោះក្ដៅពេក"
+     },
+     {
+      "fr": "Ils étaient en retard",
+      "k": "ព្រោះពួកគេយឺត"
+     }
+    ]
+   },
+   {
+    "km": "នៅតាមផ្លូវ យើងជួបចាស់ម្នាក់ដែលវង្វេងផ្លូវ។ យើងជូនគាត់ទៅផ្ទះ។",
+    "fr": "En chemin, nous avons rencontré un vieil homme perdu. Nous l'avons raccompagné chez lui.",
+    "q": {
+     "fr": "Qu'ont-ils fait pour le vieil homme ?",
+     "k": "ពួកគេធ្វើអ្វីឲ្យចាស់នោះ?"
+    },
+    "o": [
+     {
+      "fr": "Ils l'ont raccompagné",
+      "k": "ជូនគាត់ទៅផ្ទះ"
+     },
+     {
+      "fr": "Ils lui ont vendu une carte",
+      "k": "លក់ផែនទីឲ្យគាត់"
+     },
+     {
+      "fr": "Ils lui ont donné à manger",
+      "k": "ឲ្យអាហារគាត់"
+     }
+    ]
+   },
+   {
+    "km": "ភ្លាមៗនោះ ភ្លៀងធ្លាក់ខ្លាំង។ យើងរត់ចូលក្នុងរូងភ្នំមួយ។",
+    "fr": "Tout à coup, il s'est mis à pleuvoir très fort. Nous avons couru dans une grotte.",
+    "q": {
+     "fr": "Où se sont-ils abrités ?",
+     "k": "ពួកគេរត់ចូលទៅណា?"
+    },
+    "o": [
+     {
+      "fr": "Dans une grotte",
+      "k": "ក្នុងរូងភ្នំ"
+     },
+     {
+      "fr": "Sous un pont",
+      "k": "ក្រោមស្ពាន"
+     },
+     {
+      "fr": "Dans une pagode",
+      "k": "ក្នុងវត្ត"
+     }
+    ]
+   },
+   {
+    "km": "យើងឃើញស្នាមជើងធំនៅលើដី។ ប្រហែលជាស្នាមជើងខ្លាឃ្មុំ។",
+    "fr": "Nous avons vu de grandes traces de pas sur le sol. Peut-être celles d'un ours.",
+    "q": {
+     "fr": "À quel animal pensent-ils ?",
+     "k": "ពួកគេគិតថាជាសត្វអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "Un ours",
+      "k": "ខ្លាឃ្មុំ"
+     },
+     {
+      "fr": "Un tigre",
+      "k": "ខ្លា"
+     },
+     {
+      "fr": "Un éléphant",
+      "k": "ដំរី"
+     }
+    ]
+   },
+   {
+    "km": "ស្ពានបាក់ហើយ ដូច្នេះ យើងត្រូវហែលទឹកឆ្លងទន្លេ។ ទឹកត្រជាក់ណាស់!",
+    "fr": "Le pont était cassé, alors nous avons dû traverser le fleuve à la nage. L'eau était très froide !",
+    "q": {
+     "fr": "Comment ont-ils traversé le fleuve ?",
+     "k": "ពួកគេឆ្លងទន្លេយ៉ាងម៉េច?"
+    },
+    "o": [
+     {
+      "fr": "À la nage",
+      "k": "ហែលទឹក"
+     },
+     {
+      "fr": "En bateau",
+      "k": "ជិះទូក"
+     },
+     {
+      "fr": "Par le pont",
+      "k": "តាមស្ពាន"
+     }
+    ]
+   },
+   {
+    "km": "ពេលយប់ ចោរបីនាក់ចូលមកក្នុងតង់។ ពួកវាលួចអាហាររបស់យើង។",
+    "fr": "La nuit, trois voleurs sont entrés dans la tente. Ils ont volé notre nourriture.",
+    "q": {
+     "fr": "Qu'ont pris les voleurs ?",
+     "k": "ចោរលួចអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "La nourriture",
+      "k": "អាហារ"
+     },
+     {
+      "fr": "L'argent",
+      "k": "លុយ"
+     },
+     {
+      "fr": "Les épées",
+      "k": "ដាវ"
+     }
+    ]
+   },
+   {
+    "km": "មិត្តម្នាក់ដួល ហើយឈឺជង្គង់។ ឥឡូវនេះ គាត់ធូរហើយ។",
+    "fr": "Un compagnon est tombé et s'est fait mal au genou. Maintenant, il va mieux.",
+    "q": {
+     "fr": "Où a-t-il eu mal ?",
+     "k": "គាត់ឈឺត្រង់ណា?"
+    },
+    "o": [
+     {
+      "fr": "Au genou",
+      "k": "ជង្គង់"
+     },
+     {
+      "fr": "Au dos",
+      "k": "ខ្នង"
+     },
+     {
+      "fr": "À la tête",
+      "k": "ក្បាល"
+     }
+    ]
+   },
+   {
+    "km": "យើងសុំស្នាក់នៅក្នុងភូមិតូចមួយ។ អ្នកភូមិចម្អិនសម្លឲ្យយើង។",
+    "fr": "Nous avons demandé à dormir dans un petit village. Les habitants nous ont préparé une soupe.",
+    "q": {
+     "fr": "Qu'ont fait les villageois ?",
+     "k": "អ្នកភូមិធ្វើអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "Ils ont préparé une soupe",
+      "k": "ចម្អិនសម្ល"
+     },
+     {
+      "fr": "Ils les ont chassés",
+      "k": "បណ្ដេញពួកគេ"
+     },
+     {
+      "fr": "Ils ont vendu des chevaux",
+      "k": "លក់សេះ"
+     }
+    ]
+   },
+   {
+    "km": "យើងប្រយុទ្ធជាមួយពីងពាងធំពីរ។ ពួកវាខ្លាចភ្លើង!",
+    "fr": "Nous avons combattu deux grosses araignées. Elles ont peur du feu !",
+    "q": {
+     "fr": "De quoi les araignées ont-elles peur ?",
+     "k": "ពីងពាងខ្លាចអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "Du feu",
+      "k": "ភ្លើង"
+     },
+     {
+      "fr": "De l'eau",
+      "k": "ទឹក"
+     },
+     {
+      "fr": "Du bruit",
+      "k": "សំឡេង"
+     }
+    ]
+   },
+   {
+    "km": "ផែនទីរបស់យើងចាស់ណាស់។ យើងវង្វេងផ្លូវអស់ពីរម៉ោង។",
+    "fr": "Notre carte était très vieille. Nous nous sommes perdus pendant deux heures.",
+    "q": {
+     "fr": "Combien de temps se sont-ils perdus ?",
+     "k": "ពួកគេវង្វេងផ្លូវប៉ុន្មាន?"
+    },
+    "o": [
+     {
+      "fr": "Deux heures",
+      "k": "ពីរម៉ោង"
+     },
+     {
+      "fr": "Deux jours",
+      "k": "ពីរថ្ងៃ"
+     },
+     {
+      "fr": "Une demi-heure",
+      "k": "កន្លះម៉ោង"
+     }
+    ]
+   },
+   {
+    "km": "យើងរកឃើញទ្វារសម្ងាត់ នៅខាងក្រោយដើមឈើធំមួយ។",
+    "fr": "Nous avons trouvé une porte secrète, derrière un grand arbre.",
+    "q": {
+     "fr": "Où était la porte secrète ?",
+     "k": "ទ្វារសម្ងាត់នៅឯណា?"
+    },
+    "o": [
+     {
+      "fr": "Derrière un arbre",
+      "k": "ខាងក្រោយដើមឈើ"
+     },
+     {
+      "fr": "Sous une pierre",
+      "k": "ក្រោមថ្ម"
+     },
+     {
+      "fr": "Devant une maison",
+      "k": "ខាងមុខផ្ទះ"
+     }
+    ]
+   },
+   {
+    "km": "អ្នកលក់ម្នាក់ចង់លក់កូនសោឲ្យយើង ប៉ុន្តែវាថ្លៃពេក។ យើងមិនទិញទេ។",
+    "fr": "Un marchand voulait nous vendre une clé, mais elle était trop chère. Nous ne l'avons pas achetée.",
+    "q": {
+     "fr": "Pourquoi n'ont-ils pas acheté la clé ?",
+     "k": "ហេតុអ្វីពួកគេមិនទិញកូនសោ?"
+    },
+    "o": [
+     {
+      "fr": "Elle était trop chère",
+      "k": "ព្រោះថ្លៃពេក"
+     },
+     {
+      "fr": "Elle était cassée",
+      "k": "ព្រោះវាខូច"
+     },
+     {
+      "fr": "Elle était trop petite",
+      "k": "ព្រោះតូចពេក"
+     }
+    ]
+   },
+   {
+    "km": "យើងត្រូវរង់ចាំដល់ល្ងាច ព្រោះអ្នកយាមមិនទាន់គេង។",
+    "fr": "Nous avons dû attendre le soir, parce que les gardes ne dormaient pas encore.",
+    "q": {
+     "fr": "Pourquoi ont-ils attendu ?",
+     "k": "ហេតុអ្វីពួកគេរង់ចាំ?"
+    },
+    "o": [
+     {
+      "fr": "Les gardes ne dormaient pas",
+      "k": "អ្នកយាមមិនទាន់គេង"
+     },
+     {
+      "fr": "Il pleuvait",
+      "k": "មានភ្លៀង"
+     },
+     {
+      "fr": "Ils avaient faim",
+      "k": "ពួកគេឃ្លាន"
+     }
+    ]
+   },
+   {
+    "km": "សត្វស្លាបពណ៌ខៀវមួយនាំផ្លូវយើង។ វាស្គាល់ព្រៃច្បាស់ណាស់។",
+    "fr": "Un oiseau bleu nous a guidés. Il connaît très bien la forêt.",
+    "q": {
+     "fr": "Qui leur a montré le chemin ?",
+     "k": "អ្នកណានាំផ្លូវពួកគេ?"
+    },
+    "o": [
+     {
+      "fr": "Un oiseau",
+      "k": "សត្វស្លាប"
+     },
+     {
+      "fr": "Un enfant",
+      "k": "ក្មេងម្នាក់"
+     },
+     {
+      "fr": "Un chien",
+      "k": "ឆ្កែ"
+     }
+    ]
+   },
+   {
+    "km": "យើងបើកប្រអប់ធំមួយ ប៉ុន្តែគ្មានអ្វីនៅក្នុងនោះទេ។ ខកចិត្តណាស់!",
+    "fr": "Nous avons ouvert un grand coffre, mais il n'y avait rien dedans. Quelle déception !",
+    "q": {
+     "fr": "Qu'y avait-il dans le coffre ?",
+     "k": "មានអ្វីក្នុងប្រអប់?"
+    },
+    "o": [
+     {
+      "fr": "Rien",
+      "k": "គ្មានអ្វីទេ"
+     },
+     {
+      "fr": "De l'or",
+      "k": "មាស"
+     },
+     {
+      "fr": "Une lettre",
+      "k": "សំបុត្រ"
+     }
+    ]
+   },
+   {
+    "km": "នៅថ្ងៃទីពីរ យើងអស់ទឹកផឹក។ សំណាងល្អ មានទន្លេនៅជិតនោះ។",
+    "fr": "Le deuxième jour, nous n'avions plus d'eau. Heureusement, il y avait un fleuve tout près.",
+    "q": {
+     "fr": "Que leur manquait-il ?",
+     "k": "ពួកគេខ្វះអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "De l'eau",
+      "k": "ទឹក"
+     },
+     {
+      "fr": "De la nourriture",
+      "k": "អាហារ"
+     },
+     {
+      "fr": "Des médicaments",
+      "k": "ថ្នាំ"
+     }
+    ]
+   },
+   {
+    "km": "មេចោរសួរសំណួរមួយ។ យើងឆ្លើយត្រូវ ហើយវាឲ្យយើងទៅ។",
+    "fr": "Le chef des brigands nous a posé une question. Nous avons bien répondu, et il nous a laissés partir.",
+    "q": {
+     "fr": "Pourquoi le chef les a-t-il laissés partir ?",
+     "k": "ហេតុអ្វីមេចោរឲ្យពួកគេទៅ?"
+    },
+    "o": [
+     {
+      "fr": "Ils ont bien répondu",
+      "k": "ព្រោះឆ្លើយត្រូវ"
+     },
+     {
+      "fr": "Ils ont payé",
+      "k": "ព្រោះបង់លុយ"
+     },
+     {
+      "fr": "Ils ont gagné le combat",
+      "k": "ព្រោះឈ្នះការប្រយុទ្ធ"
+     }
+    ]
+   },
+   {
+    "km": "ខ្យល់ខ្លាំងណាស់ ហើយមួករបស់មេក្រុមហោះចូលទន្លេ។ យើងសើចខ្លាំង!",
+    "fr": "Il y avait beaucoup de vent, et le chapeau du chef s'est envolé dans le fleuve. Nous avons bien ri !",
+    "q": {
+     "fr": "Qu'est-ce qui est tombé dans le fleuve ?",
+     "k": "អ្វីធ្លាក់ចូលទន្លេ?"
+    },
+    "o": [
+     {
+      "fr": "Un chapeau",
+      "k": "មួក"
+     },
+     {
+      "fr": "Une carte",
+      "k": "ផែនទី"
+     },
+     {
+      "fr": "Une épée",
+      "k": "ដាវ"
+     }
+    ]
+   },
+   {
+    "km": "ពេលយប់ យើងឮសំឡេងច្រៀង ប៉ុន្តែគ្មាននរណានៅទីនោះទេ។",
+    "fr": "La nuit, nous avons entendu chanter, mais il n'y avait personne.",
+    "q": {
+     "fr": "Qu'ont-ils entendu ?",
+     "k": "ពួកគេឮអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "Un chant",
+      "k": "សំឡេងច្រៀង"
+     },
+     {
+      "fr": "Des pleurs",
+      "k": "សំឡេងយំ"
+     },
+     {
+      "fr": "Un chien",
+      "k": "សំឡេងឆ្កែ"
+     }
+    ]
+   },
+   {
+    "km": "ផ្លូវឡើងភ្នំចោតណាស់។ យើងត្រូវទុកសេះនៅខាងក្រោម។",
+    "fr": "Le chemin de la montagne était très raide. Nous avons dû laisser les chevaux en bas.",
+    "q": {
+     "fr": "Qu'ont-ils laissé en bas ?",
+     "k": "ពួកគេទុកអ្វីនៅខាងក្រោម?"
+    },
+    "o": [
+     {
+      "fr": "Les chevaux",
+      "k": "សេះ"
+     },
+     {
+      "fr": "Les tentes",
+      "k": "តង់"
+     },
+     {
+      "fr": "La nourriture",
+      "k": "អាហារ"
+     }
+    ]
+   },
+   {
+    "km": "ក្មេងស្រីម្នាក់ឲ្យផ្កាយើង ព្រោះយើងរកឃើញឆ្កែរបស់គាត់។",
+    "fr": "Une petite fille nous a donné des fleurs, parce que nous avons retrouvé son chien.",
+    "q": {
+     "fr": "Pourquoi la petite fille a-t-elle offert des fleurs ?",
+     "k": "ហេតុអ្វីក្មេងស្រីឲ្យផ្កា?"
+    },
+    "o": [
+     {
+      "fr": "Ils ont retrouvé son chien",
+      "k": "ព្រោះរកឃើញឆ្កែ"
+     },
+     {
+      "fr": "C'était son anniversaire",
+      "k": "ព្រោះជាថ្ងៃកំណើត"
+     },
+     {
+      "fr": "Elle s'était perdue",
+      "k": "ព្រោះវង្វេងផ្លូវ"
+     }
+    ]
+   },
+   {
+    "km": "យើងធ្វើដំណើរតែពេលយប់ ព្រោះពេលថ្ងៃក្ដៅពេក។",
+    "fr": "Nous n'avons voyagé que la nuit, parce qu'il faisait trop chaud le jour.",
+    "q": {
+     "fr": "Quand ont-ils voyagé ?",
+     "k": "ពួកគេធ្វើដំណើរពេលណា?"
+    },
+    "o": [
+     {
+      "fr": "La nuit",
+      "k": "ពេលយប់"
+     },
+     {
+      "fr": "Le matin",
+      "k": "ពេលព្រឹក"
+     },
+     {
+      "fr": "À midi",
+      "k": "ពេលថ្ងៃត្រង់"
+     }
+    ]
+   },
+   {
+    "km": "សត្រូវច្រើនជាងយើង ដូច្នេះ យើងលាក់ខ្លួននៅក្រោយថ្មធំមួយ។",
+    "fr": "Les ennemis étaient plus nombreux que nous, alors nous nous sommes cachés derrière un gros rocher.",
+    "q": {
+     "fr": "Qu'ont-ils fait en voyant les ennemis ?",
+     "k": "ពួកគេធ្វើអ្វីពេលឃើញសត្រូវ?"
+    },
+    "o": [
+     {
+      "fr": "Ils se sont cachés",
+      "k": "លាក់ខ្លួន"
+     },
+     {
+      "fr": "Ils ont attaqué",
+      "k": "វាយសត្រូវ"
+     },
+     {
+      "fr": "Ils sont rentrés",
+      "k": "ត្រឡប់មកវិញ"
+     }
+    ]
+   },
+   {
+    "km": "ចុងភៅរបស់យើងដាក់អំបិលច្រើនពេក។ គ្មាននរណាញ៉ាំបានទេ!",
+    "fr": "Notre cuisinier a mis trop de sel. Personne n'a pu manger !",
+    "q": {
+     "fr": "Quel était le problème avec le repas ?",
+     "k": "អាហារមានបញ្ហាអ្វី?"
+    },
+    "o": [
+     {
+      "fr": "Il était trop salé",
+      "k": "ប្រៃពេក"
+     },
+     {
+      "fr": "Il était trop piquant",
+      "k": "ហឹរពេក"
+     },
+     {
+      "fr": "Il était trop sucré",
+      "k": "ផ្អែមពេក"
+     }
+    ]
+   }
+  ]
+ },
+ "dice": {
+  "vv": "mf",
+  "n": [
+   "មួយ",
+   "ពីរ",
+   "បី",
+   "បួន",
+   "ប្រាំ",
+   "ប្រាំមួយ",
+   "ប្រាំពីរ",
+   "ប្រាំបី",
+   "ប្រាំបួន",
+   "ដប់"
+  ],
+  "bid": {
+   "1x1": "លេខមួយ មានមួយគ្រាប់!",
+   "1x2": "លេខពីរ មានមួយគ្រាប់!",
+   "1x3": "លេខបី មានមួយគ្រាប់!",
+   "1x4": "លេខបួន មានមួយគ្រាប់!",
+   "1x5": "លេខប្រាំ មានមួយគ្រាប់!",
+   "1x6": "លេខប្រាំមួយ មានមួយគ្រាប់!",
+   "2x1": "លេខមួយ មានពីរគ្រាប់!",
+   "2x2": "លេខពីរ មានពីរគ្រាប់!",
+   "2x3": "លេខបី មានពីរគ្រាប់!",
+   "2x4": "លេខបួន មានពីរគ្រាប់!",
+   "2x5": "លេខប្រាំ មានពីរគ្រាប់!",
+   "2x6": "លេខប្រាំមួយ មានពីរគ្រាប់!",
+   "3x1": "លេខមួយ មានបីគ្រាប់!",
+   "3x2": "លេខពីរ មានបីគ្រាប់!",
+   "3x3": "លេខបី មានបីគ្រាប់!",
+   "3x4": "លេខបួន មានបីគ្រាប់!",
+   "3x5": "លេខប្រាំ មានបីគ្រាប់!",
+   "3x6": "លេខប្រាំមួយ មានបីគ្រាប់!",
+   "4x1": "លេខមួយ មានបួនគ្រាប់!",
+   "4x2": "លេខពីរ មានបួនគ្រាប់!",
+   "4x3": "លេខបី មានបួនគ្រាប់!",
+   "4x4": "លេខបួន មានបួនគ្រាប់!",
+   "4x5": "លេខប្រាំ មានបួនគ្រាប់!",
+   "4x6": "លេខប្រាំមួយ មានបួនគ្រាប់!",
+   "5x1": "លេខមួយ មានប្រាំគ្រាប់!",
+   "5x2": "លេខពីរ មានប្រាំគ្រាប់!",
+   "5x3": "លេខបី មានប្រាំគ្រាប់!",
+   "5x4": "លេខបួន មានប្រាំគ្រាប់!",
+   "5x5": "លេខប្រាំ មានប្រាំគ្រាប់!",
+   "5x6": "លេខប្រាំមួយ មានប្រាំគ្រាប់!",
+   "6x1": "លេខមួយ មានប្រាំមួយគ្រាប់!",
+   "6x2": "លេខពីរ មានប្រាំមួយគ្រាប់!",
+   "6x3": "លេខបី មានប្រាំមួយគ្រាប់!",
+   "6x4": "លេខបួន មានប្រាំមួយគ្រាប់!",
+   "6x5": "លេខប្រាំ មានប្រាំមួយគ្រាប់!",
+   "6x6": "លេខប្រាំមួយ មានប្រាំមួយគ្រាប់!",
+   "7x1": "លេខមួយ មានប្រាំពីរគ្រាប់!",
+   "7x2": "លេខពីរ មានប្រាំពីរគ្រាប់!",
+   "7x3": "លេខបី មានប្រាំពីរគ្រាប់!",
+   "7x4": "លេខបួន មានប្រាំពីរគ្រាប់!",
+   "7x5": "លេខប្រាំ មានប្រាំពីរគ្រាប់!",
+   "7x6": "លេខប្រាំមួយ មានប្រាំពីរគ្រាប់!",
+   "8x1": "លេខមួយ មានប្រាំបីគ្រាប់!",
+   "8x2": "លេខពីរ មានប្រាំបីគ្រាប់!",
+   "8x3": "លេខបី មានប្រាំបីគ្រាប់!",
+   "8x4": "លេខបួន មានប្រាំបីគ្រាប់!",
+   "8x5": "លេខប្រាំ មានប្រាំបីគ្រាប់!",
+   "8x6": "លេខប្រាំមួយ មានប្រាំបីគ្រាប់!",
+   "9x1": "លេខមួយ មានប្រាំបួនគ្រាប់!",
+   "9x2": "លេខពីរ មានប្រាំបួនគ្រាប់!",
+   "9x3": "លេខបី មានប្រាំបួនគ្រាប់!",
+   "9x4": "លេខបួន មានប្រាំបួនគ្រាប់!",
+   "9x5": "លេខប្រាំ មានប្រាំបួនគ្រាប់!",
+   "9x6": "លេខប្រាំមួយ មានប្រាំបួនគ្រាប់!",
+   "10x1": "លេខមួយ មានដប់គ្រាប់!",
+   "10x2": "លេខពីរ មានដប់គ្រាប់!",
+   "10x3": "លេខបី មានដប់គ្រាប់!",
+   "10x4": "លេខបួន មានដប់គ្រាប់!",
+   "10x5": "លេខប្រាំ មានដប់គ្រាប់!",
+   "10x6": "លេខប្រាំមួយ មានដប់គ្រាប់!"
+  },
+  "who": {
+   "A": [
+    "Aubergiste Heather",
+    "Aubergiste Helbrek",
+    "Capitaine Krazz"
+   ],
+   "H": [
+    "Liv Rizzlefix",
+    "Aubergiste Boorand Plainswind",
+    "Capitaine Krazz"
+   ]
+  },
+  "say": {
+   "hello": {
+    "km": "អង្គុយចុះ! យើងលេងឡុកឡាក់!",
+    "fr": "Assieds-toi ! On joue aux dés !"
+   },
+   "liar": {
+    "km": "កុហក!",
+    "fr": "Menteur !"
+   },
+   "won": {
+    "km": "ខ្ញុំឈ្នះហើយ!",
+    "fr": "J'ai gagné !"
+   },
+   "lost": {
+    "km": "អូ! ខ្ញុំចាញ់ហើយ!",
+    "fr": "Oh ! J'ai perdu !"
+   },
+   "again": {
+    "km": "ម្ដងទៀត!",
+    "fr": "Encore une fois !"
+   }
+  }
+ },
+ "race": {
+  "vv": "mf",
+  "land": {
+   "wat": {
+    "km": "វត្ត",
+    "fr": "la pagode",
+    "icon": "g_pagoda"
+   },
+   "pont": {
+    "km": "ស្ពាន",
+    "fr": "le pont",
+    "icon": "g_stone_bridge"
+   },
+   "marche": {
+    "km": "ផ្សារ",
+    "fr": "le marché",
+    "icon": "g_shop"
+   },
+   "fleuve": {
+    "km": "ទន្លេ",
+    "fr": "le fleuve",
+    "icon": "g_river"
+   },
+   "mont": {
+    "km": "ភ្នំ",
+    "fr": "la montagne",
+    "icon": "g_mountains"
+   },
+   "foret": {
+    "km": "ព្រៃ",
+    "fr": "la forêt",
+    "icon": "g_forest"
+   },
+   "ecole": {
+    "km": "សាលារៀន",
+    "fr": "l'école",
+    "icon": "g_school_bag"
+   },
+   "hop": {
+    "km": "មន្ទីរពេទ្យ",
+    "fr": "l'hôpital",
+    "icon": "g_hospital"
+   },
+   "village": {
+    "km": "ភូមិ",
+    "fr": "le village",
+    "icon": "g_village"
+   },
+   "mer": {
+    "km": "សមុទ្រ",
+    "fr": "la mer",
+    "icon": "g_palm_tree"
+   }
+  },
+  "go": [
+   {
+    "km": "បត់ឆ្វេង!",
+    "fr": "Tourne à gauche !",
+    "a": "l"
+   },
+   {
+    "km": "បត់ស្ដាំ!",
+    "fr": "Tourne à droite !",
+    "a": "r"
+   },
+   {
+    "km": "ទៅត្រង់!",
+    "fr": "Va tout droit !",
+    "a": "s"
+   },
+   {
+    "km": "លោត!",
+    "fr": "Saute !",
+    "a": "j"
+   }
+  ],
+  "mid": [
+   {
+    "km": "មិនមែនឆ្វេងទេ! បត់ស្ដាំ!",
+    "fr": "Pas à gauche ! À droite !",
+    "a": "r"
+   },
+   {
+    "km": "មិនមែនស្ដាំទេ! បត់ឆ្វេង!",
+    "fr": "Pas à droite ! À gauche !",
+    "a": "l"
+   },
+   {
+    "km": "កុំបត់! ទៅត្រង់ទៀត!",
+    "fr": "Ne tourne pas ! Continue tout droit !",
+    "a": "s"
+   },
+   {
+    "km": "មានដើមឈើនៅលើផ្លូវ! លោត!",
+    "fr": "Il y a un arbre sur la route ! Saute !",
+    "a": "j"
+   },
+   {
+    "km": "ប្រយ័ត្នថ្ម! លោត!",
+    "fr": "Attention au rocher ! Saute !",
+    "a": "j"
+   },
+   {
+    "km": "ផ្លូវខាងស្ដាំដាច់ហើយ! បត់ឆ្វេង!",
+    "fr": "La route de droite est coupée ! À gauche !",
+    "a": "l"
+   },
+   {
+    "km": "ផ្លូវខាងឆ្វេងដាច់ហើយ! បត់ស្ដាំ!",
+    "fr": "La route de gauche est coupée ! À droite !",
+    "a": "r"
+   }
+  ],
+  "two": [
+   {
+    "km": "បត់ឆ្វេង រួចបត់ស្ដាំ!",
+    "fr": "À gauche, puis à droite !",
+    "a": "lr"
+   },
+   {
+    "km": "បត់ស្ដាំ រួចបត់ឆ្វេង!",
+    "fr": "À droite, puis à gauche !",
+    "a": "rl"
+   },
+   {
+    "km": "ទៅត្រង់ រួចបត់ឆ្វេង!",
+    "fr": "Tout droit, puis à gauche !",
+    "a": "sl"
+   },
+   {
+    "km": "ទៅត្រង់ រួចបត់ស្ដាំ!",
+    "fr": "Tout droit, puis à droite !",
+    "a": "sr"
+   },
+   {
+    "km": "លោត រួចបត់ស្ដាំ!",
+    "fr": "Saute, puis à droite !",
+    "a": "jr"
+   },
+   {
+    "km": "លោត រួចបត់ឆ្វេង!",
+    "fr": "Saute, puis à gauche !",
+    "a": "jl"
+   }
+  ],
+  "to": [
+   {
+    "km": "ទៅខាងវត្ត!",
+    "fr": "Va vers la pagode !",
+    "to": "wat"
+   },
+   {
+    "km": "ទៅខាងស្ពាន!",
+    "fr": "Va vers le pont !",
+    "to": "pont"
+   },
+   {
+    "km": "ទៅខាងផ្សារ!",
+    "fr": "Va vers le marché !",
+    "to": "marche"
+   },
+   {
+    "km": "ទៅខាងទន្លេ!",
+    "fr": "Va vers le fleuve !",
+    "to": "fleuve"
+   },
+   {
+    "km": "ទៅខាងភ្នំ!",
+    "fr": "Va vers la montagne !",
+    "to": "mont"
+   },
+   {
+    "km": "ទៅខាងព្រៃ!",
+    "fr": "Va vers la forêt !",
+    "to": "foret"
+   },
+   {
+    "km": "ទៅខាងសាលារៀន!",
+    "fr": "Va vers l'école !",
+    "to": "ecole"
+   },
+   {
+    "km": "ទៅខាងមន្ទីរពេទ្យ!",
+    "fr": "Va vers l'hôpital !",
+    "to": "hop"
+   },
+   {
+    "km": "ទៅខាងភូមិ!",
+    "fr": "Va vers le village !",
+    "to": "village"
+   },
+   {
+    "km": "ទៅខាងសមុទ្រ!",
+    "fr": "Va vers la mer !",
+    "to": "mer"
+   }
+  ],
+  "not": [
+   {
+    "km": "កុំទៅខាងផ្សារ! ទៅខាងវត្ត!",
+    "fr": "Ne va pas vers le marché ! Va vers la pagode !",
+    "to": "wat",
+    "no": "marche"
+   },
+   {
+    "km": "កុំទៅខាងស្ពាន! ទៅខាងសាលារៀន!",
+    "fr": "Ne va pas vers le pont ! Va vers l'école !",
+    "to": "ecole",
+    "no": "pont"
+   },
+   {
+    "km": "កុំទៅខាងព្រៃ! ទៅខាងភូមិ!",
+    "fr": "Ne va pas vers la forêt ! Va vers le village !",
+    "to": "village",
+    "no": "foret"
+   },
+   {
+    "km": "កុំទៅខាងសមុទ្រ! ទៅខាងភ្នំ!",
+    "fr": "Ne va pas vers la mer ! Va vers la montagne !",
+    "to": "mont",
+    "no": "mer"
+   },
+   {
+    "km": "កុំទៅខាងមន្ទីរពេទ្យ! ទៅខាងផ្សារ!",
+    "fr": "Ne va pas vers l'hôpital ! Va vers le marché !",
+    "to": "marche",
+    "no": "hop"
+   },
+   {
+    "km": "កុំទៅខាងវត្ត! ទៅខាងទន្លេ!",
+    "fr": "Ne va pas vers la pagode ! Va vers le fleuve !",
+    "to": "fleuve",
+    "no": "wat"
+   },
+   {
+    "km": "កុំទៅខាងសាលារៀន! ទៅខាងមន្ទីរពេទ្យ!",
+    "fr": "Ne va pas vers l'école ! Va vers l'hôpital !",
+    "to": "hop",
+    "no": "ecole"
+   },
+   {
+    "km": "កុំទៅខាងភូមិ! ទៅខាងស្ពាន!",
+    "fr": "Ne va pas vers le village ! Va vers le pont !",
+    "to": "pont",
+    "no": "village"
+   },
+   {
+    "km": "កុំទៅខាងភ្នំ! ទៅខាងព្រៃ!",
+    "fr": "Ne va pas vers la montagne ! Va vers la forêt !",
+    "to": "foret",
+    "no": "mont"
+   },
+   {
+    "km": "កុំទៅខាងទន្លេ! ទៅខាងសមុទ្រ!",
+    "fr": "Ne va pas vers le fleuve ! Va vers la mer !",
+    "to": "mer",
+    "no": "fleuve"
+   }
+  ]
  }
 }

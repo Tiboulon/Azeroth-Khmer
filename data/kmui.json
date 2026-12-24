@@ -357,7 +357,7 @@
   "fer": "ដែក",
   "parchemin": "ក្រដាស",
   "insigne de vaillance": "ផ្លាកសញ្ញា",
-  "insignes de vaillance": "ផ្លាកសញ្ញា",
+  "insignes de vaillance": "មេដាយក្លាហាន",
   "Équipé : l'emplacement était vide.": "ពាក់ហើយ។",
   "Rangé dans ton sac.": "ដាក់ក្នុងកាបូបហើយ។",
   "Pose un totem": "ដាក់តូតែមមួយ",
@@ -378,7 +378,7 @@
   "Assez bien": "ល្អបង្គួរ",
   "Fragment de légende :": "បំណែកនៃរឿងព្រេង៖",
   "Reprendre le combat": "ប្រយុទ្ធបន្ត",
-  "parchemins": "ក្រដាស",
+  "parchemins": "ក្រដាសបុរាណ",
   "La Stèle": "សិលាចារឹក",
   "Voir ma pierre": "មើលសិលារបស់ខ្ញុំ",
   "Tous tes mots tiennent": "ចាំពាក្យទាំងអស់",
@@ -564,7 +564,89 @@
   "Il range l'article. Tu en retrouveras d'autres demain.": "គាត់ទុកទំនិញវិញ។ ស្អែកមានទំនិញផ្សេងទៀត។",
   "Il te manque des pièces pour ce prix.": "អ្នកខ្វះកាក់សម្រាប់តម្លៃនេះ។",
   "Ta bourse :": "កាបូបរបស់អ្នក៖",
-  "Trois articles par jour, venus des métiers que tu n'as pas choisis. Son premier prix est toujours trop haut : négocie, en khmer.": "ទំនិញបីក្នុងមួយថ្ងៃ មកពីមុខរបរដែលអ្នកមិនបានជ្រើសរើស។ តម្លៃដំបូងតែងតែថ្លៃពេក៖ តថ្លៃជាភាសាខ្មែរ។"
+  "Trois articles par jour, venus des métiers que tu n'as pas choisis. Son premier prix est toujours trop haut : négocie, en khmer.": "ទំនិញបីក្នុងមួយថ្ងៃ មកពីមុខរបរដែលអ្នកមិនបានជ្រើសរើស។ តម្លៃដំបូងតែងតែថ្លៃពេក៖ តថ្លៃជាភាសាខ្មែរ។",
+  "Expédition": "បេសកកម្មឆ្ងាយ",
+  "Expéditions": "បេសកកម្មឆ្ងាយ",
+  "Envoyer ta réserve au loin": "បញ្ជូនទាហានបម្រុងទៅឆ្ងាយ",
+  "Quelques heures d'absence, un rapport en khmer au retour": "ទៅពីរបីម៉ោង ហើយត្រឡប់មកវិញជាមួយរបាយការណ៍ជាភាសាខ្មែរ",
+  "Ils sont revenus !": "ពួកគេមកវិញហើយ!",
+  "Lis leur rapport pour ouvrir le butin": "អានរបាយការណ៍ដើម្បីបើករង្វាន់",
+  "Butin :": "រង្វាន់៖",
+  "fer et pierre": "ដែក និងថ្ម",
+  "pièces et un jeton": "កាក់ និងស្លាកមួយ",
+  "une pièce d'équipement": "គ្រឿងសឹកមួយ",
+  "Rôles demandés": "តួនាទីដែលត្រូវការ",
+  "Qui part ?": "អ្នកណាទៅ?",
+  "L'ancienne mine": "អណ្ដូងរ៉ែចាស់",
+  "La grande forêt": "ព្រៃធំ",
+  "La bibliothèque engloutie": "បណ្ណាល័យចាស់",
+  "Le front des neiges": "ភ្នំព្រិល",
+  "Le port des pirates": "កំពង់ផែចោរសមុទ្រ",
+  "Le temple des sables": "ប្រាសាទវាលខ្សាច់",
+  "Équipe idéale : 30 % de butin en plus.": "ក្រុមល្អឥតខ្ចោះ៖ រង្វាន់បន្ថែម ៣០%។",
+  "Aucun rôle demandé : le butin sera plus maigre.": "គ្មានតួនាទីត្រូវការ៖ រង្វាន់នឹងតិច។",
+  "En chemin": "កំពុងធ្វើដំណើរ",
+  "Continue l'aventure : leur rapport t'attendra à la Caserne.": "បន្តដំណើរផ្សងព្រេង៖ របាយការណ៍នឹងរង់ចាំអ្នកនៅបន្ទាយទាហាន។",
+  "Retour à la Caserne": "ត្រឡប់ទៅបន្ទាយទាហាន",
+  "Nouvelle expédition": "បេសកកម្មឆ្ងាយថ្មី",
+  "Le rapport": "របាយការណ៍",
+  "Écouter le rapport": "ស្ដាប់របាយការណ៍",
+  "Ils te racontent leur voyage de vive voix. Écoute autant que tu veux.": "ពួកគេនិយាយប្រាប់ពីដំណើរ។ ស្ដាប់ប៉ុន្មានដងក៏បាន។",
+  "Ouvrir le butin": "បើករង្វាន់",
+  "Tout compris : ouvrir le butin": "យល់ទាំងអស់៖ បើករង្វាន់",
+  "Un rapport entièrement compris rapporte tout le butin.": "យល់របាយការណ៍ទាំងស្រុង បានរង្វាន់ពេញ។",
+  "Rapport d'expédition": "របាយការណ៍បេសកកម្ម",
+  "Expédition à lancer": "បញ្ជូនបេសកកម្មឆ្ងាយ",
+  "Les Dés menteurs": "ឡុកឡាក់កុហក",
+  "Dés menteurs": "ឡុកឡាក់កុហក",
+  "Une partie pour le plaisir": "លេងមួយវគ្គសប្បាយ",
+  "Un jeton à gagner aujourd'hui": "មានស្លាកមួយត្រូវឈ្នះថ្ងៃនេះ",
+  "Chacun lance cinq dés et cache les siens. À tour de rôle, on annonce ce qu'il y aurait sur toute la table, toujours plus haut. Si tu n'y crois pas, crie កុហក!": "ម្នាក់ៗបោះឡុកឡាក់ប្រាំគ្រាប់ ហើយលាក់។ ម្ដងម្នាក់ និយាយថាមានប៉ុន្មាននៅលើតុទាំងមូល ឡើងជានិច្ច។ បើមិនជឿ ស្រែកថា កុហក!",
+  "Leurs annonces se disent en khmer : d'abord le numéro du dé, puis combien de dés le montrent. Trois manches gagnantes.": "គេនិយាយជាភាសាខ្មែរ៖ លេខមុន រួចចំនួនគ្រាប់។ ឈ្នះបីវគ្គគឺឈ្នះ។",
+  "Elle ne ment presque jamais.": "គាត់ស្ទើរតែមិនដែលកុហក។",
+  "Il ne ment presque jamais.": "គាត់ស្ទើរតែមិនដែលកុហក។",
+  "Difficile de savoir.": "ពិបាកដឹង។",
+  "Un vrai pirate : il bluffe sans arrêt.": "ចោរសមុទ្រពិត៖ គាត់កុហករហូត។",
+  "Jamais battu": "មិនដែលចាញ់",
+  "Jamais battue": "មិនដែលចាញ់",
+  "Première victoire du jour : un jeton de bataille et un bon repas (repos).": "ឈ្នះដំបូងថ្ងៃនេះ៖ ស្លាកសមរភូមិមួយ និងអាហារឆ្ងាញ់ (សម្រាក)។",
+  "Récompense du jour déjà gagnée. Les autres victoires rapportent quelques pièces.": "បានរង្វាន់ថ្ងៃនេះហើយ។ ឈ្នះទៀតបានកាក់បន្តិច។",
+  "Voir le texte": "មើលអក្សរ",
+  "Toi": "អ្នក",
+  "À toi : annonce ce qu'il y a sur la table.": "វេនអ្នក៖ និយាយថាមានអ្វីលើតុ។",
+  "Écoute son annonce, puis réponds.": "ស្ដាប់គាត់ រួចឆ្លើយ។",
+  "Il réfléchit…": "គាត់កំពុងគិត…",
+  "Elle réfléchit…": "គាត់កំពុងគិត…",
+  "Il commence.": "គាត់ចាប់ផ្ដើម។",
+  "Elle commence.": "គាត់ចាប់ផ្ដើម។",
+  "le numéro": "លើគ្រាប់",
+  "combien, toi et lui réunis": "ចំនួនសរុបលើតុ",
+  "Annoncer": "និយាយ",
+  "Annonce plus haut": "ត្រូវឡើងលើស",
+  "Manche suivante": "វគ្គបន្ទាប់",
+  "Tu gagnes la partie": "អ្នកឈ្នះ",
+  "La partie est perdue": "អ្នកចាញ់",
+  "Retour à la table": "ត្រឡប់ទៅតុ",
+  "Revanche": "លេងម្ដងទៀត",
+  "Tu paies ta tournée, et tu écoutes mieux la prochaine fois.": "អ្នកចេញលុយឲ្យគេផឹក ហើយលើកក្រោយស្ដាប់ឲ្យច្បាស់ជាងនេះ។",
+  "La Course": "ការប្រណាំង",
+  "Course du jour": "ប្រណាំងថ្ងៃនេះ",
+  "Ton guide crie la route en khmer. Plus tu réponds vite, plus ta monture fonce. Une erreur, et elle trébuche : trois secondes de perdues.": "អ្នកនាំផ្លូវស្រែកប្រាប់ផ្លូវជាភាសាខ្មែរ។ ឆ្លើយកាន់តែលឿន សត្វជំនិះកាន់តែរត់លឿន។ ខុសម្ដង ខាតបីវិនាទី។",
+  "Les quatre ordres de base, à écouter avant de partir :": "ពាក្យបញ្ជាទាំងបួន ស្ដាប់មុនចេញដំណើរ៖",
+  "à l'arrivée": "ដល់ទី",
+  "Partir : matériaux à gagner aujourd'hui": "ចេញដំណើរ៖ មានវត្ថុធាតុត្រូវឈ្នះ",
+  "Courir pour le record": "រត់ដើម្បីបំបែកកំណត់ត្រា",
+  "Gauche": "ឆ្វេង",
+  "Tout droit": "ត្រង់",
+  "Droite": "ស្ដាំ",
+  "Sauter": "លោត",
+  "Retour à l'Écurie": "ត្រឡប់ទៅក្រោលសេះ",
+  "Recommencer": "ម្ដងទៀត",
+  "À retenir :": "ត្រូវចាំ៖",
+  "des matériaux à gagner aujourd'hui": "មានវត្ថុធាតុត្រូវឈ្នះថ្ងៃនេះ",
+  "cours pour le record": "រត់បំបែកកំណត់ត្រា",
+  "Manche pour toi !": "អ្នកឈ្នះវគ្គនេះ!",
+  "Manche perdue.": "អ្នកចាញ់វគ្គនេះ។"
  },
  "rx": [
   [
@@ -1466,6 +1548,66 @@
   [
    "^· ta meilleure remise : (\\d+) %$",
    "· ការបញ្ចុះល្អបំផុត៖ #1%"
+  ],
+  [
+   "^De retour dans (.+)$",
+   "ត្រឡប់មកវិញក្នុង $1"
+  ],
+  [
+   "^(\\d) rôles? sur 3 : (\\d+) % de butin en plus\\.$",
+   "តួនាទី #1 ក្នុង ៣៖ រង្វាន់បន្ថែម #2%។"
+  ],
+  [
+   "^Partir pour (\\d) heures$",
+   "ចេញដំណើរ #1 ម៉ោង"
+  ],
+  [
+   "^(\\d) bonnes? réponses? sur 3 : ouvrir le butin$",
+   "ត្រូវ #1 ក្នុង ៣៖ បើករង្វាន់"
+  ],
+  [
+   "^(\\d) sur 3 compris(?: · \\+(\\d+) % pour les rôles)?$",
+   "យល់ #1 ក្នុង ៣"
+  ],
+  [
+   "^(\\d+) victoires?$",
+   "ឈ្នះ #1 ដង"
+  ],
+  [
+   "^(\\d+) dés? marqués? (\\d)$",
+   "លេខ #2 មាន #1 គ្រាប់"
+  ],
+  [
+   "^(?:Tu as|Il a|Elle a) annoncé (\\d+) × (\\d)\\. Il y en a (\\d+) : l'annonce était bonne\\. (Manche.+)$",
+   "និយាយថាលេខ #2 មាន #1 គ្រាប់។ ពិតជាមាន #3៖ និយាយត្រូវ។ @4"
+  ],
+  [
+   "^(?:Tu as|Il a|Elle a) annoncé (\\d+) × (\\d)\\. Il y en a (\\d+) : c'était un mensonge\\. (Manche.+)$",
+   "និយាយថាលេខ #2 មាន #1 គ្រាប់។ មានតែ #3៖ គឺកុហក។ @4"
+  ],
+  [
+   "^(\\d) à (\\d)$",
+   "#1 ទល់ #2"
+  ],
+  [
+   "^moins de (\\d+) s$",
+   "ក្រោម #1 វិនាទី"
+  ],
+  [
+   "^(\\d+) médailles? d'or( sur 5 pour gagner une monture| sur 5)?$",
+   "មេដាយមាស #1"
+  ],
+  [
+   "^Médaille d'or( · nouveau record !)?$",
+   "មេដាយមាស"
+  ],
+  [
+   "^Médaille d'argent( · nouveau record !)?$",
+   "មេដាយប្រាក់"
+  ],
+  [
+   "^Médaille de bronze( · nouveau record !)?$",
+   "មេដាយសំរឹទ្ធ"
   ]
  ],
  "lecon": [

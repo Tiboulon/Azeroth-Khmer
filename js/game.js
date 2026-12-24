@@ -564,6 +564,7 @@ export function titleOptions(c) {
   if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if ((c.her?.own?.length || 0) >= 12) o.push(', Héritier d\'Azeroth');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
+  if (c.dice4?.all) o.push(', le Bluffeur');
   if (Object.keys(c.relics || {}).length >= 5) o.push(', Gardien des reliques');
   if (Object.entries(c.write?.best || {}).filter(([k, v]) => k.endsWith('|memory') && v === 3).length >= 20) o.push(', le Scribe');   // Atelier du scribe
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
@@ -734,6 +735,7 @@ export function mountOwned(c, m) {
   const n = m.need; if (c.ng?.mounts?.includes(m.id)) return true;
   if (n.prof) return !!c.prof?.fishing?.turtle;   // journal de pêche complet, tout en brillant
   if (n.building) return bLevel(c, n.building) >= n.level;
+  if (n.race) return (c.race4?.gold || 0) >= n.race;
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
   if (n.her) return n.her === 'all' ? (c.her?.own?.length || 0) >= 12 : Object.keys(c.her?.rare || {}).length >= 12;

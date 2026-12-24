@@ -371,6 +371,7 @@ const FX = {
   tap: (A, o, t) => { tone(A, o, t, 1046, { partials: RONEAT, dur: .12, vol: .035 }); },
   // ---- champs de bataille ----
   clash: (A, o, t) => { metal(A, o, t, { base: rnd(1700, 2600), vol: .35, dec: rnd(.25, .45) }); hiss(A, o, t, { dur: .05, vol: .12, f: 4500, type: 'highpass' }); if (Math.random() < .5) metal(A, o, t + rnd(.06, .14), { base: rnd(1500, 2300), vol: .2, dec: .25 }); },
+  dice: (A, o, t) => { for (let i = 0; i < 9; i++) hiss(A, o, t + i * .05 + rnd(0, .03), { dur: .03, vol: .1 + (i > 6 ? .08 : 0), f: rnd(1500, 3600), q: 3 }); [.5, .57, .66].forEach(d => thud(A, o, t + d, { vol: .16, f: 160 })); },
   whoosh: (A, o, t) => { noiseLayer(A, o, t, { dur: .34, vol: .45, f: 380, to: 2600, q: 1.8, att: .14, rel: .18 }); },
   bash: (A, o, t) => { thud(A, o, t, { vol: .38, f: 95 }); metal(A, o, t + .01, { base: 900, vol: .3, dec: .3 }); },
   cry: (A, o, t) => { grunt(A, o, t, { vol: .16, dur: .35, fall: .75 }); thud(A, o, t + .3, { vol: .3, f: 90 }); [.36, .44, .55].forEach(d => metal(A, o, t + d + rnd(0, .03), { base: rnd(2200, 3400), vol: .09, dec: .12 })); },
