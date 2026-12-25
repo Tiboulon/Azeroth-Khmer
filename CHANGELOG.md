@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.117.0 — Fin de l'écran noir à l'ouverture
+*25 décembre 2026*
+
+- Ouverture sur iPhone : le long écran noir puis blanc avant le logo est corrigé. Safari relisait une par une toutes les voix gardées sur le téléphone ; elles sont maintenant rangées dans une seule base.
+- Tes voix déjà téléchargées sont conservées : elles changent de place toutes seules, une seule fois, avec un petit bandeau « Rangement des voix ». Tu peux jouer pendant ce temps, et fermer l'appli : le rangement reprend où il en était.
+- Chaque voix n'est plus gardée en double : l'appli prend moins de place sur le téléphone.
+
 ## 0.116.0 — L'appli s'ouvre tout de suite
 *25 décembre 2026*
 

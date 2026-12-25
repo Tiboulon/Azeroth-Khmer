@@ -19,6 +19,8 @@ export function watchUpdates(ver, free) {
   const follow = w => { if (!w) return; if (w.state === 'installed') return ready(w); w.addEventListener('statechange', () => ready(w)); };
   sw.register('sw.js', { updateViaCache: 'none' }).then(r => {
     follow(r.waiting); follow(r.installing); r.addEventListener('updatefound', () => follow(r.installing)); seen = Date.now();
+    // Ménage : le code de l'ancienne version, si le téléphone a coupé l'installation avant de l'effacer
+    setTimeout(async () => { if (r.waiting || r.installing || !sw.controller || (await ask(sw.controller))?.build !== window.AZ.build) return; for (const k of await caches.keys()) if (/^azk-\d/.test(k) && !k.endsWith(window.AZ.build)) await caches.delete(k); }, 12000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) { if (next && free()) go(); } else if (Date.now() - seen > 20 * 60000) { seen = Date.now(); r.update().catch(() => {}); } });
   }).catch(() => {});
 }

@@ -1,3 +1,4 @@
+import { voxKeys, voxGet, voxPut, voxMove } from './voix.js';
 import { audioCtx, sfxBus, voiceState, voiceVolume } from './audio.js';
 // Outils partagés : DOM, khmer, audio, sauvegarde, hasard
 export const $ = (s, r = document) => r.querySelector(s);
@@ -117,17 +118,15 @@ let player = null;
 // Sans copie (première fois), trois essais ; si elle reste introuvable (réseau, mise à jour en cours), on réessaie en fond
 // toutes les 20 s, sinon toutes les voix passeraient pour « pas encore générées » jusqu'au redémarrage de l'appli
 let manRetry = null, manTag = '';
-const manKey = () => new URL('audio/manifest.json', location.href).href;
 async function manFresh() {
   try {
     const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); if (!r.ok) return false;
     const tag = r.headers.get('etag') || ''; if (MANIFEST && tag && tag === manTag) return true;   // rien de nouveau
-    if ('caches' in window && location.protocol === 'https:' && !navigator.serviceWorker?.controller) { const copy = r.clone(); caches.open(AUDIO_CACHE).then(k => k.put(manKey(), copy)).catch(() => {}); }   // toute première ouverture : on la garde nous-mêmes
-    const m = await r.json(); if (!m || !Object.keys(m).length) return false; MANIFEST = m; manTag = tag; clearTimeout(manRetry); manRetry = null; return true;
+    const txt = await r.text(), m = JSON.parse(txt); if (!m || !Object.keys(m).length) return false; MANIFEST = m; manTag = tag; clearTimeout(manRetry); manRetry = null; voxPut([['__liste', { tag, txt }]]).catch(() => {}); return true;
   } catch { return false; }
 }
 export async function loadAudioManifest() {
-  try { const r = 'caches' in window && location.protocol === 'https:' && await (await caches.open(AUDIO_CACHE)).match(manKey()), m = r && await r.json(); if (m && Object.keys(m).length) { MANIFEST = m; manTag = r.headers.get('etag') || ''; setTimeout(manFresh, 2500); return; } } catch { }
+  try { const r = await Promise.race([voxGet('__liste'), new Promise(ok => setTimeout(ok, 1500))]), m = r && JSON.parse(r.txt); if (m && Object.keys(m).length) { MANIFEST = m; manTag = r.tag; setTimeout(manFresh, 2500); return; } } catch { }
   for (let i = 0; i < 3; i++) { if (await manFresh()) return; await new Promise(r => setTimeout(r, 700 * (i + 1))); }
   if (!MANIFEST || !Object.keys(MANIFEST).length) { MANIFEST = MANIFEST || {}; clearTimeout(manRetry); manRetry = setTimeout(loadAudioManifest, 20000); }
 }
@@ -135,21 +134,18 @@ export async function loadAudioManifest() {
 const cleanKm = s => String(s ?? '').replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
 export function hasAudio(text, voice = 'f') { text = cleanKm(text); return !!CUSTOM[text] || !!(MANIFEST && (MANIFEST[voice + '|' + text] || MANIFEST['f|' + text] || MANIFEST['m|' + text])); }
 // Joue un texte khmer. Renvoie false si aucun audio n'existe encore.
-// Précharge des sons : chaque voix est rangée dans le cache audio du téléphone (le même que celui du service worker),
+// Précharge des sons : chaque voix est rangée dans la base du téléphone (js/voix.js, lue aussi par le service worker),
 // pour qu'elle joue ensuite hors ligne. Une seule file pour toute l'appli, deux téléchargements à la fois.
 // Les sons d'une séance passent devant ; ceux chargés « en fond » (unités en cours, pêche, alphabet) attendent derrière.
-const AUDIO_CACHE = 'azk-audio';
 const PREF = new Set(), QUEUE = [];
 let qRun = 0;
 const absAudio = f => new URL('audio/' + f, location.href).href;
+// « no-store » : sans cela, Safari garde en plus une seconde copie de chaque voix
+const pullVoice = async f => { const r = await fetch(absAudio(f), { cache: 'no-store' }); return r.status === 200 ? r.arrayBuffer() : null; };
 async function grab(f) {
-  const url = absAudio(f);
-  if (!('caches' in window)) { const r = await fetch(url); return r.ok; }
-  const c = await caches.open(AUDIO_CACHE);
-  if (await c.match(url)) return true;
-  const r = await fetch(url);
-  if (r.status !== 200) return false;
-  await c.put(url, r);
+  const ks = await voxKeys(); if (ks.has(f)) return true;
+  const b = await pullVoice(f); if (!b) return false;
+  if (!ks.has(f)) await voxPut([[f, b]]);
   return true;
 }
 function pump() {
@@ -175,31 +171,28 @@ export function prefetchAudio(texts, { bg = false } = {}) {
 // Toutes les voix d'un coup (Options → Voix hors ligne)
 const allAudioFiles = () => MANIFEST ? [...new Set(Object.values(MANIFEST))] : [];
 export async function audioOfflineState() {
-  const files = allAudioFiles();
-  if (!('caches' in window) || !files.length) return { have: 0, total: files.length };
-  const keys = new Set((await (await caches.open(AUDIO_CACHE)).keys()).map(r => r.url));
-  return { have: files.filter(f => keys.has(absAudio(f))).length, total: files.length };
+  const files = allAudioFiles(); if (!files.length) return { have: 0, total: 0 };
+  const ks = await voxKeys().catch(() => new Set());
+  return { have: files.filter(f => ks.has(f)).length, total: files.length };
 }
 export async function downloadAllAudio(onStep, stopped = () => false) {
-  const files = allAudioFiles();
-  if (!('caches' in window) || !files.length) return { have: 0, total: files.length, fail: 0 };
-  try { await navigator.storage?.persist?.(); } catch { }   // demande au téléphone de ne pas effacer ce cache
-  const c = await caches.open(AUDIO_CACHE);
-  const keys = new Set((await c.keys()).map(r => r.url));
-  const todo = files.filter(f => !keys.has(absAudio(f)));
-  let have = files.length - todo.length, fail = 0, i = 0;
+  const files = allAudioFiles(); if (!files.length) return { have: 0, total: 0, fail: 0 };
+  try { await navigator.storage?.persist?.(); } catch { }   // demande au téléphone de ne pas effacer ces voix
+  const ks = await voxKeys(), todo = files.filter(f => !ks.has(f)); let have = files.length - todo.length, fail = 0, i = 0, box = [];
   onStep?.(have, files.length, fail);
+  const flush = async () => { const L = box; box = []; try { await voxPut(L); have += L.length; } catch { fail += L.length; } onStep?.(have, files.length, fail); };   // vingt voix par écriture
   const worker = async () => {
     while (i < todo.length && !stopped()) {
       const f = todo[i++];
-      try { const r = await fetch(absAudio(f)); if (r.status === 200) { await c.put(absAudio(f), r); have++; PREF.add(f); } else fail++; }
+      try { const b = await pullVoice(f); if (b) { box.push([f, b]); if (box.length >= 20) await flush(); } else fail++; }
       catch { fail++; if (navigator.onLine === false) break; }
-      onStep?.(have, files.length, fail);
     }
   };
-  await Promise.all([worker(), worker(), worker(), worker()]);
+  await Promise.all([worker(), worker(), worker(), worker()]); await flush();
   return { have, total: files.length, fail };
 }
+// Les voix téléchargées par les anciennes versions rejoignent la base (une seule fois, en fond)
+export async function moveVoices(onStep) { for (let i = 0; i < 20 && !allAudioFiles().length; i++) await new Promise(r => setTimeout(r, 3000)); const want = new Set(allAudioFiles()); return want.size ? voxMove(want, onStep) : 0; }
 // Un son qui ne se charge pas (hors ligne, jamais téléchargé) : on le dit, au lieu d'un bouton qui ne fait rien
 let errAt = 0;
 function voiceError() {

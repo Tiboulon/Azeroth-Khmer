@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
+import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
@@ -131,6 +131,7 @@ async function boot() {
   booting = true;
   me() ? hub() : select();
   watchUpdates(appVer(), () => !!document.querySelector('.tabs') && !document.body.classList.contains('in-run') && !document.querySelector('.modal-bg,.abc-bg,.cro,.stove,.pond,.coach,.wrapfx'));
+  setTimeout(tidyVoices, 4000);
   await whatsNew();
   booting = false;
   if (me() && await payDue(me())) hub();
@@ -863,6 +864,13 @@ function wireOffline() {
     offRun = null; show(r.have, r.total, r.fail);
     toast(r.have === r.total ? 'Toutes les voix sont sur ce téléphone : elles joueront hors ligne.' : navigator.onLine === false ? 'Réseau coupé : téléchargement interrompu, relance-le plus tard.' : 'Téléchargement arrêté. Il reprendra là où il s\'est arrêté.', 4000);
   };
+}
+// Une seule fois : les voix des anciennes versions rejoignent la base (js/voix.js). On peut jouer pendant ce temps.
+function tidyVoices() {
+  let b = null; moveVoices((i, n) => {
+    if (n < 400) return; if (!b) { b = document.createElement('div'); b.className = 'upbar mv'; b.setAttribute('role', 'status'); b.innerHTML = '<span class="grow"><span data-mv></span><small>Une seule fois, pour ouvrir l\'appli plus vite. Tu peux jouer.</small></span>'; document.body.append(b); }
+    b.querySelector('[data-mv]').textContent = `Rangement des voix : ${Math.floor(i / n * 100)} %`; if (i >= n) { b.remove(); toast('Voix rangées : l\'appli s\'ouvrira plus vite.', 4000); }
+  }).catch(() => b?.remove());
 }
 // En fond, quand on est en ligne : les voix des unités en cours, de la pêche et de l'alphabet, pour jouer hors ligne ensuite
 let bgAudioFor = null;

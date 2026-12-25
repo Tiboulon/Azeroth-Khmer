@@ -2,14 +2,14 @@
 // fichiers qui ont changé, vérifiés un par un), puis prend la place de l'ancienne d'un seul coup : jamais un mélange des deux.
 // La page (js/update.js) choisit le bon moment. VERSION : tools/changelog.py. La liste entre les repères : tools/build.mjs.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.116.0';
+const VERSION = 'azk-0.117.0';
 /*<*/
-const BUILD = '50e5436d1e7c';
+const BUILD = '6ff9691b1074';
 const CORE = {
-  'css/app.css': '03ee0d058a67',
-  'dist/app.js': '37f3e4fb0563',
-  'dist/data.json': '4a72fa3d5e0e',
-  'data/changelog.json': 'c3a9f54aebf3',
+  'css/app.css': '8ef9173c544d',
+  'dist/app.js': '331661a06ca8',
+  'dist/data.json': '5b953d6cee58',
+  'data/changelog.json': 'd7a63e32bfc8',
   'manifest.webmanifest': 'ea57b5870162',
   'fonts/battambang-khmer-400-normal.woff2': 'f80dc2beba46',
   'fonts/kantumruy-pro-khmer-500-normal.woff2': '5dddb605758b',
@@ -39,7 +39,7 @@ const CORE = {
   'img/race/rock.webp': 'aacb74b4341e',
   'img/race/soir.webp': 'ba44100a4be3',
   'img/race/tree.webp': 'ac992f97d375',
-  'index.html': 'd1be22675402'
+  'index.html': 'c08cb934ed48'
 };
 const LAZY = {
   'img/mounts/angkor-A-p.webp': '7c18d6ad0546',
@@ -100,8 +100,8 @@ const LAZY = {
   'icons/logo-masque-512.png': '8e59d137a038'
 };
 /*>*/
-const NAME = `${VERSION}-${BUILD}`, AUDIO = 'azk-audio', LIST = '__liste', BASE = new URL('./', self.location).pathname, ALL = { ...CORE, ...LAZY };
-const keep = k => k === NAME || k === AUDIO;
+const NAME = `${VERSION}-${BUILD}`, OLD = 'azk-audio', LIST = '__liste', BASE = new URL('./', self.location).pathname, ALL = { ...CORE, ...LAZY };
+const keep = k => k === NAME || k === OLD;   // azk-audio : anciennes voix, que la page déménage puis efface (js/voix.js)
 const sha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-1', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 12);
 // Un fichier n'est gardé que si son empreinte est la bonne : une copie en retard sur le serveur est redemandée, puis refusée
 async function pull(p) {
@@ -126,27 +126,32 @@ self.addEventListener('install', e => e.waitUntil((async () => {
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('azk-') && !keep(k)) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting(); if (e.data === 'version') e.ports[0]?.postMessage({ v: VERSION.slice(4), build: BUILD }); });
 
+// Les voix : la base du téléphone d'abord (la même que js/voix.js), puis les anciennes voix pas encore déménagées, puis le réseau.
+// Une voix régénérée garde son nom mais reçoit « ?v=N » dans la liste (tools/gen_audio.py) : nouveau nom, donc nouvelle copie.
+let dbp = null, old = null;
+const base = () => dbp ||= new Promise((ok, ko) => {
+  const r = indexedDB.open('azk-voix', 1), t = setTimeout(() => ko(new Error('base muette')), 4000); r.onupgradeneeded = () => r.result.createObjectStore('v');
+  r.onsuccess = () => { clearTimeout(t); const d = r.result; d.onversionchange = () => { d.close(); dbp = null; }; d.onclose = () => { dbp = null; }; ok(d); }; r.onerror = () => { clearTimeout(t); ko(r.error); };
+}).catch(e => { dbp = null; throw e; });
+const ask = (mode, f) => ask1(mode, f).catch(() => { dbp = null; return ask1(mode, f); });   // base refermée par le téléphone : on la rouvre une fois
+const ask1 = (mode, f) => base().then(d => new Promise((ok, ko) => { const t = d.transaction('v', mode), q = f(t.objectStore('v')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => ko(t.error); }));
+async function voice(req, k) {
+  let b = await ask('readonly', s => s.get(k)).catch(() => null);
+  if (!b && (old ??= await caches.has(OLD).catch(() => false))) { const m = await caches.match(req.url, { cacheName: OLD }).catch(() => null); if (m?.status === 200) b = await m.arrayBuffer(); }
+  if (!b) { const r = await fetch(req.url, { cache: 'no-store' }); if (r.status !== 200) return r; b = await r.arrayBuffer(); ask('readwrite', s => s.put(b, k)).catch(() => {}); }
+  // Safari demande les sons par morceaux (« Range ») : on répond exactement au morceau demandé
+  const h = { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes' }, n = b.byteLength, g = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!g || (!g[1] && !g[2])) return new Response(b, { headers: { ...h, 'content-length': n } });
+  const a = g[1] ? +g[1] : Math.max(0, n - g[2]), z = g[1] && g[2] ? Math.min(+g[2], n - 1) : n - 1;
+  if (a > z) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${n}` } });
+  return new Response(b.slice(a, z + 1), { status: 206, statusText: 'Partial Content', headers: { ...h, 'content-length': z - a + 1, 'content-range': `bytes ${a}-${z}/${n}` } });
+}
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
   let p = decodeURI(url.pathname.slice(BASE.length)); if (e.request.mode === 'navigate' && p === '') p = 'index.html';
-  // Liste des voix : la page garde sa propre copie (js/core.js) et ne demande ici que les nouveautés
-  if (p === 'audio/manifest.json') {
-    e.respondWith(caches.open(AUDIO).then(c => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put('audio/manifest.json', r.clone()); return r.ok ? r : c.match('audio/manifest.json').then(m => m || r); }).catch(() => c.match('audio/manifest.json'))));
-    return;
-  }
-  if (p.startsWith('audio/')) {
-    // Cache d'abord (hors ligne). Une voix régénérée garde son nom de fichier mais reçoit « ?v=N » dans le manifeste
-    // (tools/gen_audio.py) : nouvelle adresse, donc nouvelle copie, et l'ancienne version est retirée du cache.
-    e.respondWith(caches.open(AUDIO).then(async c => (await c.match(e.request)) || fetch(e.request).then(r => {
-      if (r.status === 200) {
-        c.put(e.request, r.clone()).catch(() => {});
-        if (url.search) c.keys(e.request, { ignoreSearch: true }).then(ks => ks.forEach(k => { if (k.url !== e.request.url) c.delete(k); })).catch(() => {});
-      }
-      return r;
-    })));
-    return;
-  }
+  if (p === 'audio/manifest.json') return;   // liste des voix : la page garde sa propre copie (js/core.js)
+  if (/^audio\/.+\.mp3$/.test(p)) return e.respondWith(voice(e.request, p.slice(6) + url.search));
   // L'appli : la copie du téléphone d'abord ; ce qui manque se télécharge et se garde (?dev : les sources, sans copie)
   if (ALL[p] && !/[?&]dev/.test(url.search)) {
     e.respondWith(caches.open(NAME).then(async c => (await c.match(p)) || fetch(e.request).then(r => { if (r.status === 200) { const copy = r.clone(); copy.clone().arrayBuffer().then(sha).then(h => { if (h === ALL[p]) c.put(p, copy); }).catch(() => {}); } return r; })));

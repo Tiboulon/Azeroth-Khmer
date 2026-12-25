@@ -840,7 +840,9 @@
   "Servi !": "ជូនហើយ!",
   "Installer": "ដំឡើង",
   "Installation…": "កំពុងដំឡើង…",
-  "Nouvelle version prête": "កំណែថ្មី រួចរាល់ហើយ"
+  "Nouvelle version prête": "កំណែថ្មី រួចរាល់ហើយ",
+  "Une seule fois, pour ouvrir l'appli plus vite. Tu peux jouer.": "តែម្ដងគត់ ដើម្បីបើកកម្មវិធីលឿនជាងមុន។ អ្នកអាចលេងបាន។",
+  "Voix rangées : l'appli s'ouvrira plus vite.": "រៀបចំសំឡេងរួចហើយ៖ កម្មវិធីនឹងបើកលឿនជាងមុន។"
  },
  "rx": [
   [
@@ -2026,6 +2028,10 @@
   [
    "^Nouvelle version ([\\d.]+) prête$",
    "កំណែថ្មី $1 រួចរាល់ហើយ"
+  ],
+  [
+   "^Rangement des voix : (\\d+) %$",
+   "កំពុងរៀបចំសំឡេង៖ $1 %"
   ]
  ],
  "lecon": [
