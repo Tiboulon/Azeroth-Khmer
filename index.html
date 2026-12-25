@@ -20,37 +20,26 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Le logo d'Azeroth Khmer : une épée dont la garde est un temple d'Angkor, entre un marteau et une hache">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+// En ligne, l'appli tient en deux fichiers : dist/app.js et dist/data.json (faits par tools/build.mjs). Sur le PC (http://localhost), elle lit les sources js/ et data/.
+var AZ = { dev: location.protocol !== 'https:' || /[?&]dev/.test(location.search), build: '50e5436d1e7c', size: [1755818, 3591558], got: 0 };
+(function () {
+  if (AZ.dev) return; var sw = navigator.serviceWorker, seen = 0; try { seen = +sessionStorage.azkUp || 0; } catch (e) { }
+  // une mise à jour téléchargée la dernière fois attend : on la met en place tout de suite, avant d'ouvrir l'appli
+  if (sw && Date.now() - seen > 60000) sw.getRegistration().then(function (r) { if (!r || !r.waiting || !sw.controller || AZ.up) return; sw.addEventListener('controllerchange', function () { try { sessionStorage.azkUp = Date.now(); } catch (e) { } location.reload(); }, { once: true }); r.waiting.postMessage('go'); });
+  // les données partent en même temps que le code ; on compte les octets reçus pour la barre
+  AZ.pack = fetch('dist/data.json').then(function (r) {
+    if (!r.ok) throw new Error(r.status); if (sw && sw.controller || !r.body) return r.json();
+    var rd = r.body.getReader(), parts = [], step = function (x) { if (x.done) return new Blob(parts).text().then(JSON.parse); parts.push(x.value); AZ.got += x.value.length; return rd.read().then(step); }; return rd.read().then(step);
+  }); AZ.pack.catch(function () { });
+})();
+</script>
 <style>
 html{background:#120e0a}.boot{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:#e8d3a0;font:400 1rem/1.5 system-ui,sans-serif;text-align:center}
 .boot img{width:min(300px,78vw);height:auto}.boot small{min-height:3em;max-width:270px;color:#b9a58a;font-size:.9rem}
 .boot .bt{width:min(240px,70vw);height:9px;border-radius:6px;background:#33281b;overflow:hidden}.boot .bt i{display:block;height:100%;width:4%;border-radius:6px;background:#d9a441;transition:width .35s}
 </style>
 <link rel="preload" as="image" href="img/logo.webp">
-<link rel="modulepreload" href="js/audio.js">
-<link rel="modulepreload" href="js/bastion.js">
-<link rel="modulepreload" href="js/bgart.js">
-<link rel="modulepreload" href="js/core.js">
-<link rel="modulepreload" href="js/craft.js">
-<link rel="modulepreload" href="js/create.js">
-<link rel="modulepreload" href="js/ex.js">
-<link rel="modulepreload" href="js/fx.js">
-<link rel="modulepreload" href="js/game.js">
-<link rel="modulepreload" href="js/icons.js">
-<link rel="modulepreload" href="js/kmui.js">
-<link rel="modulepreload" href="js/mem.js">
-<link rel="modulepreload" href="js/mine.js">
-<link rel="modulepreload" href="js/ng.js">
-<link rel="modulepreload" href="js/pace.js">
-<link rel="modulepreload" href="js/path.js">
-<link rel="modulepreload" href="js/portraits.js">
-<link rel="modulepreload" href="js/prof.js">
-<link rel="modulepreload" href="js/pvp.js">
-<link rel="modulepreload" href="js/rival.js">
-<link rel="modulepreload" href="js/script.js">
-<link rel="modulepreload" href="js/start.js">
-<link rel="modulepreload" href="js/studio.js">
-<link rel="modulepreload" href="js/trnet.js">
-<link rel="modulepreload" href="js/write.js">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/logo-180.png">
 <link rel="icon" href="icons/logo-192.png">
@@ -60,17 +49,18 @@ html{background:#120e0a}.boot{min-height:100vh;min-height:100dvh;display:flex;fl
 <div id="app"><div class="boot" role="status"><img src="img/logo.webp" width="300" height="281" alt="Azeroth Khmer"><div class="bt"><i id="bt"></i></div><small id="bs">Chargement…</small></div></div>
 <div id="toasts"></div>
 <script>
-// Barre du premier chargement : elle suit les fichiers réellement reçus (js/ et data/)
+// Barre du premier chargement : elle suit ce qui est vraiment reçu
 (function () {
-  var N = 88, t0 = Date.now(), top = 4, id = setInterval(function () {
+  var t0 = Date.now(), top = 4, id = setInterval(function () {
     var b = document.getElementById('bt'); if (!b) return clearInterval(id);
-    var n = performance.getEntriesByType('resource').filter(function (e) { return e.responseEnd > 0 && /\/(js|data|audio)\//.test(e.name); }).length;
-    top = Math.max(top, Math.min(97, 4 + n / N * 93)); b.style.width = top + '%';
-    if (Date.now() - t0 > 6000) document.getElementById('bs').textContent = 'La première fois, tout le jeu se télécharge. Ensuite, ce sera bien plus rapide.';
+    var js = performance.getEntriesByType('resource').some(function (e) { return /dist\/app\.js/.test(e.name) && e.responseEnd > 0; });
+    top = AZ.dev ? Math.min(95, top + 6) : Math.max(top, Math.min(97, 4 + (js ? 38 : Math.min(30, (Date.now() - t0) / 250)) + (AZ.size[1] ? Math.min(1, AZ.got / AZ.size[1]) : 0) * 55)); b.style.width = top + '%';
+    if (Date.now() - t0 > 6000) document.getElementById('bs').textContent = 'La première fois, tout le jeu se télécharge. Ensuite, il s\'ouvrira tout de suite.';
   }, 200);
-  addEventListener('error', function (e) { var s = document.getElementById('bs'); if (s && e.target && e.target.tagName === 'SCRIPT') s.textContent = 'Le chargement a échoué. Vérifie ta connexion, puis recharge la page.'; }, true);
+  function add(src, ko) { var e = document.createElement('script'); e.type = 'module'; e.src = src; e.onerror = ko; document.body.appendChild(e); }
+  var lost = function () { var s = document.getElementById('bs'); if (s) s.textContent = 'Le chargement a échoué. Vérifie ta connexion, puis recharge la page.'; };
+  AZ.dev ? add('js/main.js', lost) : add('dist/app.js', function () { add('js/main.js', lost); });
 })();
 </script>
-<script type="module" src="js/main.js"></script>
 </body>
 </html>

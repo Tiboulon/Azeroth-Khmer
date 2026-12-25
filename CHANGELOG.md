@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.116.0 — L'appli s'ouvre tout de suite
+*25 décembre 2026*
+
+- Lancement beaucoup plus rapide : l'appli s'ouvre depuis ton téléphone, sans attendre Internet, même avec une mauvaise connexion.
+- Les mises à jour se téléchargent derrière, pendant que tu joues : un petit bandeau « Nouvelle version prête » te propose de l'installer. Sinon, elle s'installe toute seule la fois suivante, jamais au milieu d'une leçon ou d'un combat.
+- Une mise à jour ne télécharge plus que ce qui a changé.
+- Pêche : le bruit d'eau, trop fort et trop strident quand le poisson se débat et sort de l'eau, est remplacé par un son plus doux et plus grave.
+- Sons : le gong et la fanfare des belles prises sont moins forts, et plusieurs effets joués en même temps ne saturent plus.
+
 ## 0.115.0 — Cuisine et Secourisme en scènes animées
 *25 décembre 2026*
 

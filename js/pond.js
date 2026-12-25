@@ -15,7 +15,7 @@ let cv = null, x = null, W = 0, H = 0, q = 1, el = null, L = null, look = LOOK.d
 const st = { mode: 'idle', surf: .43, surfT: .43, shake: 0, flash: 0, dark: 0, lit: false, frenzy: false };
 const rod = { a: .95, va: 0, aT: .95, b: .08, vb: 0, bT: .08, turn: 0 };
 let lure = { on: false, x: 0, y: 0, gold: false, dip: 0, vd: 0 }, fish = [], hk = null, fi = null, leap = null, item = null, thief = null, loose = null, word = null, moveBtn = null;
-let drops = [], bubs = [], rings = [], rip = [], motes = [], wand = [], weeds = [], tasks = [];
+let sndAt = -9, drops = [], bubs = [], rings = [], rip = [], motes = [], wand = [], weeds = [], tasks = [];
 
 /* ---- images ---- */
 const IMG = {};
@@ -77,7 +77,7 @@ const sy = X => { let y = S() + Math.sin(X * .035 + T * 1.5) * 2 + Math.sin(X * 
 function splash(X, k = 1, snd = true) {
   const n = Math.round(16 * k), y = sy(X); rip.push({ x: X, t: T, a: Math.min(15, 6 * k) }); if (rip.length > 7) rip.shift(); rings.push({ x: X, t: T, k }, { x: X, t: T + .12, k: k * .7 });
   if (fx) for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (rr() - .5) * 1.7, v = (90 + rr() * 190) * Math.sqrt(k); drops.push({ x: X + (rr() - .5) * 18 * k, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + rr() * 2.6 * Math.sqrt(k), l: 1 }); }
-  bubbles(X, y + 10, Math.round(8 * k)); if (drops.length > 170) drops.splice(0, drops.length - 170); if (snd) sfx(k > .8 ? 'splash' : 'plop');
+  bubbles(X, y + 10, Math.round(8 * k)); if (drops.length > 170) drops.splice(0, drops.length - 170); if (snd && (T - sndAt > .32 || T < sndAt)) { sndAt = T; sfx(k > 1.4 ? 'splash' : 'plop', 0, 0, cl(.45 + k * .28, .5, 1)); }
 }
 const bubbles = (X, Y, n, sp = 22) => { for (let i = 0; i < n; i++) bubs.push({ x: X + (rr() - .5) * sp, y: Y + rr() * sp, r: 1 + rr() * 3.2, p: rr() * 6, v: 26 + rr() * 34 }); if (bubs.length > 90) bubs.splice(0, bubs.length - 90); };
 const jolt = k => { if (fx) st.shake = Math.max(st.shake, k); };

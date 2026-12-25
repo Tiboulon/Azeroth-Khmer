@@ -16,7 +16,8 @@ L'app doit être servie par un serveur web (GitHub Pages ou `python -m http.serv
 
 1. Ajoute l'entrée de la nouvelle version en tête de `data/changelog.json` (`v`, `date`, `title`, `items`).
 2. Lance `python tools/changelog.py` : il régénère `CHANGELOG.md` et met la version du service worker (`sw.js`) à jour.
-3. Publie (commit + push). Au lancement suivant, l'app affiche une fois les nouveautés (Options → Nouveautés pour tout l'historique).
+3. Lance `node tools/build.mjs` (une fois avant, `npm i --no-save esbuild@0.28.2`) : il prépare `dist/` et la liste de `sw.js`. Si tu l'oublies, GitHub le fait à ta place après l'envoi (`.github/workflows/build.yml`).
+4. Publie (commit + push). L'app s'ouvre depuis le téléphone, télécharge la nouvelle version derrière et la propose. Ensuite, l'app affiche une fois les nouveautés (Options → Nouveautés pour tout l'historique).
 
 ## Générer l'audio
 
@@ -36,7 +37,8 @@ Un mot mal prononcé se régénère avec `python tools/gen_audio.py --force "tex
 ## Structure
 
 ```
-index.html, css/, js/       moteur (aucune compilation, modifiable à la main)
+index.html, css/, js/       moteur (sur http://localhost, lu tel quel : rien à construire pour travailler)
+dist/                       version servie en ligne, construite par tools/build.mjs : ne pas modifier à la main
 data/units/a1-XX.json       une unité = lexique, quêtes, élite, donjon
 data/wow/                   classes, objets, donjons
 data/script.json            zone d'écriture (exercices générés)
@@ -46,6 +48,7 @@ audio/                      fichiers MP3 générés et leur manifeste
 tools/gen_audio.py          génération de l'audio
 data/changelog.json         journal des mises à jour (source de CHANGELOG.md)
 tools/changelog.py          régénère CHANGELOG.md et la version de sw.js
+tools/build.mjs             construit dist/ et la liste des fichiers de sw.js
 tools/check_data.py         contrôle les données avant une mise en ligne (classements, ៗ, textes khmers)
 ```
 

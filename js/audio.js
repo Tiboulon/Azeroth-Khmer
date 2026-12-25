@@ -33,6 +33,8 @@ export function audioCtx() {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; }
     const g = () => { const n = ctx.createGain(); n.connect(ctx.destination); return n; };
     bus = { music: g(), amb: g(), sfx: g() };
+    // garde-fou des effets : quand plusieurs se superposent, un limiteur les retient au lieu de les laisser saturer (.6 compense le gain ajouté par le compresseur)
+    try { const cp = ctx.createDynamicsCompressor(), out = ctx.createGain(); cp.threshold.value = -10; cp.knee.value = 6; cp.ratio.value = 14; cp.attack.value = .003; cp.release.value = .16; out.gain.value = .6; bus.sfx.disconnect(); bus.sfx.connect(cp).connect(out).connect(ctx.destination); } catch { }
     applyGains(0);
     // le son ne démarre qu'après un geste de l'utilisateur (iPhone)
     const unlock = () => { ctx.resume?.(); if (ST.scene && !LIVE.size) setScene(ST.scene, true); };

@@ -7,8 +7,9 @@ export const D = { units: [], unitById: {}, classes: null, items: null, dungeons
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01', 'a2-02', 'a2-03', 'a2-04', 'a2-05', 'a2-06', 'a2-07', 'a2-08', 'a2-09', 'a2-10', 'a2-11', 'a2-12'];
 
 export async function loadData() {
-  // tout en parallèle : au lancement, chaque fichier fait un aller-retour réseau (service worker « réseau d'abord »)
-  const j = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+  // en ligne, tout arrive dans un seul fichier (dist/data.json, demandé dès l'ouverture de la page) ; sinon, fichier par fichier
+  const pack = await (window.AZ?.pack || Promise.resolve(null)).catch(() => null);
+  const j = p => pack?.[p] !== undefined ? Promise.resolve(pack[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
   const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),

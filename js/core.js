@@ -113,14 +113,22 @@ let MANIFEST = null;
 let CUSTOM = {};   // enregistrements faits sur l'appareil (studio) : texte → URL
 export function setCustomAudio(map) { CUSTOM = map || {}; }
 let player = null;
-// Liste des voix : trois essais ; si elle reste introuvable (réseau, mise à jour en cours), on réessaie en fond
+// Liste des voix : la copie du téléphone sert tout de suite, la liste à jour arrive derrière et prend sa place.
+// Sans copie (première fois), trois essais ; si elle reste introuvable (réseau, mise à jour en cours), on réessaie en fond
 // toutes les 20 s, sinon toutes les voix passeraient pour « pas encore générées » jusqu'au redémarrage de l'appli
-let manRetry = null;
+let manRetry = null, manTag = '';
+const manKey = () => new URL('audio/manifest.json', location.href).href;
+async function manFresh() {
+  try {
+    const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); if (!r.ok) return false;
+    const tag = r.headers.get('etag') || ''; if (MANIFEST && tag && tag === manTag) return true;   // rien de nouveau
+    if ('caches' in window && location.protocol === 'https:' && !navigator.serviceWorker?.controller) { const copy = r.clone(); caches.open(AUDIO_CACHE).then(k => k.put(manKey(), copy)).catch(() => {}); }   // toute première ouverture : on la garde nous-mêmes
+    const m = await r.json(); if (!m || !Object.keys(m).length) return false; MANIFEST = m; manTag = tag; clearTimeout(manRetry); manRetry = null; return true;
+  } catch { return false; }
+}
 export async function loadAudioManifest() {
-  for (let i = 0; i < 3; i++) {
-    try { const r = await fetch('audio/manifest.json', { cache: 'no-cache' }); if (r.ok) { const m = await r.json(); if (m && Object.keys(m).length) { MANIFEST = m; clearTimeout(manRetry); manRetry = null; return; } } } catch { }
-    await new Promise(r => setTimeout(r, 700 * (i + 1)));
-  }
+  try { const r = 'caches' in window && location.protocol === 'https:' && await (await caches.open(AUDIO_CACHE)).match(manKey()), m = r && await r.json(); if (m && Object.keys(m).length) { MANIFEST = m; manTag = r.headers.get('etag') || ''; setTimeout(manFresh, 2500); return; } } catch { }
+  for (let i = 0; i < 3; i++) { if (await manFresh()) return; await new Promise(r => setTimeout(r, 700 * (i + 1))); }
   if (!MANIFEST || !Object.keys(MANIFEST).length) { MANIFEST = MANIFEST || {}; clearTimeout(manRetry); manRetry = setTimeout(loadAudioManifest, 20000); }
 }
 // Même nettoyage que tools/gen_audio.py : seuls le khmer et les espaces comptent
@@ -367,8 +375,9 @@ const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
   rail: (A, o, t) => { noiseLayer(A, o, t, { dur: .95, vol: .12, f: 150, to: 260, q: .8, att: .12, rel: .3 }); [0, .09, .29, .38, .58, .67, .84].forEach((d, i) => { thud(A, o, t + d, { vol: .11, f: 120 }); metal(A, o, t + d, { base: 1500 + (i % 2) * 260, vol: .035, dec: .07 }); }); },
   // pêche : la gerbe, le bouchon qui se pose, le cliquet du moulinet
-  splash: (A, o, t) => { noiseLayer(A, o, t, { dur: .5, vol: .3, f: 2600, to: 500, q: .6, att: .01, rel: .3 }); thud(A, o, t, { vol: .22, f: 95 }); noiseLayer(A, o, t + .16, { dur: .45, vol: .1, f: 4200, to: 1500, q: .8, att: .05, rel: .3 }); },
-  plop: (A, o, t) => { tone(A, o, t, 420, { dur: .16, vol: .13, to: 900 }); noiseLayer(A, o, t + .02, { dur: .22, vol: .1, f: 1800, to: 600, q: .8, att: .01, rel: .15 }); },
+  // l'eau : un souffle grave et rond (plus de sifflement aigu), un corps sourd, puis quelques bulles
+  splash: (A, o, t) => { noiseLayer(A, o, t, { dur: .55, vol: .075, f: 1100, to: 260, q: .5, type: 'lowpass', att: .03, rel: .4 }); tone(A, o, t, 150, { type: 'sine', dur: .24, vol: .08, to: 62, att: .012 }); [.12, .2, .31, .4].forEach(d => { const f = rnd(260, 520); tone(A, o, t + d + rnd(0, .03), f, { type: 'sine', dur: .1, vol: .035, to: f * 1.9, att: .012 }); }); },
+  plop: (A, o, t) => { tone(A, o, t, 380, { type: 'sine', dur: .15, vol: .1, to: 820, att: .012 }); noiseLayer(A, o, t + .02, { dur: .22, vol: .045, f: 900, to: 350, q: .5, type: 'lowpass', att: .02, rel: .16 }); },
   reelc: (A, o, t) => { metal(A, o, t, { base: 3100, vol: .022, dec: .03 }); },
   // cuisine : grésillement, pilon, poêlée qui saute, cloche d'argent et sonnette du service, bouchée
   sizz: (A, o, t) => { noiseLayer(A, o, t, { dur: .6, vol: .12, f: 5200, to: 3600, q: .7, att: .02, rel: .45 }); },
@@ -398,7 +407,7 @@ const FX = {
   shadow: (A, o, t) => { tone(A, o, t, 110, { type: 'sawtooth', dur: .8, vol: .06, to: 70, att: .1 }); hiss(A, o, t, { dur: .8, vol: .07, f: 600, to: 200, q: 4 }); },
   totem: (A, o, t) => { [0, .12].forEach(d => tone(A, o, t + d, 98, { type: 'sine', dur: .35, vol: .25, to: 60 })); tone(A, o, t + .25, 392, { partials: RONEAT, dur: .5, vol: .1 }); },
   spell: (A, o, t) => { [659, 880, 1175].forEach((f, i) => tone(A, o, t + i * .05, f, { partials: RONEAT, dur: .5, vol: .08 })); hiss(A, o, t, { dur: .4, vol: .05, f: 2500, to: 5000, q: 1.5 }); },
-  gong: (A, o, t) => { tone(A, o, t, 98, { type: 'sine', dur: 2.6, vol: .25, att: .005, partials: [[1, 1], [1.47, .5], [2.09, .3], [2.56, .2]] }); },
+  gong: (A, o, t) => { tone(A, o, t, 98, { type: 'sine', dur: 2.6, vol: .11, att: .005, partials: [[1, 1], [1.47, .5], [2.09, .3], [2.56, .2]] }); },
   coin: (A, o, t) => { [1975, 2637].forEach((f, i) => tone(A, o, t + i * .08, f, { partials: BELL, dur: .3, vol: .06 })); },
   loot: (A, o, t) => { [784, 988, 1318].forEach((f, i) => tone(A, o, t + i * .08, f, { partials: RONEAT, dur: .4, vol: .1 })); },
   epic: (A, o, t) => { [523, 659, 784, 1046, 1318, 1568, 2093].forEach((f, i) => tone(A, o, t + i * .06, f, { partials: BELL, dur: .8, vol: .06 })); FX.gong(A, o, t + .4); },
@@ -421,10 +430,10 @@ const FX = {
 };
 // test : rendu hors ligne d'un bruitage (OfflineAudioContext)
 if (typeof window !== 'undefined') window.__azkFX = (A, out, t, k) => FX[k](A, out, t);
-export function sfx(kind, delay = 0, pan = 0) {
+export function sfx(kind, delay = 0, pan = 0, vol = 1) {
   try {
     const A = audioCtx(); if (!A) return;
-    let out = sfxBus(); if (pan && A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }
+    let out = sfxBus(); if (vol !== 1) { const g = A.createGain(); g.gain.value = vol; g.connect(out); out = g; } if (pan && A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }
     (FX[kind] || FX.ok)(A, out, A.currentTime + .005 + delay);
   } catch { }
 }

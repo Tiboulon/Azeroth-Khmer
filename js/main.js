@@ -17,6 +17,7 @@ import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
+import { watchUpdates } from './update.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
@@ -106,7 +107,6 @@ async function boot() {
   await audioReady;
   await refreshCustom();
   loadLocal(); S.chars.forEach(migrate); saveLocal();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   // Feuilles du bas (grimoire, alphabet, équipement) : on fige la page derrière, sinon iOS la fait défiler à la place de la feuille
   // (sans passer le body en position fixe : sur iPhone, ça décalait la feuille sous la barre d'état)
   let locked = false;
@@ -130,6 +130,7 @@ async function boot() {
   });
   booting = true;
   me() ? hub() : select();
+  watchUpdates(appVer(), () => !!document.querySelector('.tabs') && !document.body.classList.contains('in-run') && !document.querySelector('.modal-bg,.abc-bg,.cro,.stove,.pond,.coach,.wrapfx'));
   await whatsNew();
   booting = false;
   if (me() && await payDue(me())) hub();
@@ -338,7 +339,7 @@ function hub() {
   themeOff(); sceneArt = null;
   const c = me(); if (!c) return select();
   if (useCampaign(c), hubFor !== c.id) { hubFor = c.id; memShare(c); saveLocal(); }   // changement de héros : sa campagne, et la Stèle commune
-  bgAudio(c);
+  booting ? setTimeout(() => bgAudio(me()), 3000) : bgAudio(c);   // au lancement, l'écran d'abord
   document.body.dataset.f = c.faction;
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
   if (tab === 'map' && c.ng) return ngView(c);

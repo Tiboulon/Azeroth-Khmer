@@ -837,7 +837,10 @@
   "En réserve :": "នៅសល់៖",
   "Tension": "តំណឹងខ្សែ",
   "Prise": "ទាញត្រី",
-  "Servi !": "ជូនហើយ!"
+  "Servi !": "ជូនហើយ!",
+  "Installer": "ដំឡើង",
+  "Installation…": "កំពុងដំឡើង…",
+  "Nouvelle version prête": "កំណែថ្មី រួចរាល់ហើយ"
  },
  "rx": [
   [
@@ -2019,6 +2022,10 @@
   [
    "^(\\d+) minerais = 1 fer pour le Bastion$",
    "រ៉ែ #1 = ដែក ១ សម្រាប់បន្ទាយ"
+  ],
+  [
+   "^Nouvelle version ([\\d.]+) prête$",
+   "កំណែថ្មី $1 រួចរាល់ហើយ"
   ]
  ],
  "lecon": [
