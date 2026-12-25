@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.114.0 — La pêche prend vie
+*25 décembre 2026*
+
+- 🎣 Le ponton est une vraie scène animée : ton héros au bord de l'eau, la canne qui plie, le bouchon, les vagues et le fond. Matin, soir et nuit ont leur lumière, et la mer a ses coraux, son voilier et ses palmiers.
+- 🐟 Seize poissons dessinés un par un. Ils nagent dans l'ombre, puis leurs couleurs apparaissent à mesure que tu les remontes.
+- 💥 La touche, les coups de queue et le fil qui rougit se voient et s'entendent. Et quand tu gagnes, le poisson saute hors de l'eau, sur des rayons à la couleur de sa rareté.
+- 📖 Le Journal de pêche et la fiche de chaque poisson montrent les nouveaux dessins, avec une version dorée pour les shiny.
+- 👌 Les règles, la jauge et la difficulté ne changent pas. Pendant un lancer, le bassin et son bouton se placent tout seuls à l'écran.
+
 ## 0.113.0 — La Mine : la fonte
 *25 décembre 2026*
 

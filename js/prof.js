@@ -2,6 +2,8 @@
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
 import { wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
+import { fishSVG } from './fishart.js';
+import { pond as scene } from './pond.js';
 
 let UI = {};   // fourni par main.js : hudHTML, tabsHTML, hub, review, wireTabs
 export const setProfUI = o => { UI = o; };
@@ -9,11 +11,6 @@ const P = () => D.prof;
 const ico = (n, color, size = 40) => icon(n, { size, color, bg: '#1c1712' });
 const bare = (n, color, size = 22) => icon(n, { frame: false, size, color });
 // Version brillante : dégradé irisé animé, halo de rayons et étincelles
-function shinyDefs() {
-  if (document.getElementById('azkShiny')) return;
-  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="azkShiny" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8c4"/><stop offset=".22" stop-color="#ffd24a"/><stop offset=".45" stop-color="#ff9ad5"/><stop offset=".68" stop-color="#8fe3ff"/><stop offset=".86" stop-color="#b6ff9a"/><stop offset="1" stop-color="#fff8c4"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="2.6s" repeatCount="indefinite"/></linearGradient></defs></svg>`);
-}
-const shinyIco = (n, size, big = false) => { shinyDefs(); return `<span class="shinyico ${big ? 'big' : ''}" style="--sz:${size}px"><span class="rays"></span>${bare(n, '#ffd24a', size).replace(/currentColor/g, 'url(#azkShiny)')}${'<i class="sp"></i>'.repeat(big ? 6 : 3)}</span>`; };
 const dayKey = () => new Date().toDateString();
 const sunday = () => new Date().getDay() === 0;
 const fac = c => c.faction === 'H' ? 'H' : 'A';
@@ -309,13 +306,14 @@ function fishingView(c) {
     ${sunday() ? '<div class="panel contest">🏆 <b>Concours de pêche de Strangleronce</b> : ce matin, la Perche d\'Angkor mord cinq fois plus. Ramènes-en une et le concours est à toi !' + ((P().fish.find(x => x.id === 'perche')?.lvl || 1) > f.sk ? ` <span class="small muted">(il faut Pêche ${P().fish.find(x => x.id === 'perche').lvl} pour qu'elle morde)</span>` : '') + '</div>' : ''}
     ${seaHTML(c)}<div class="panel"><div style="margin-bottom:6px">${inspiChip('fishing', c)}</div><div class="row" style="justify-content:space-between"><b>${night ? 'La nuit tombe' : eve ? 'Pêche du soir' : atSea(c) ? 'La côte de Strangleronce' : 'Le ponton'}</b><span class="small">${night ? 'reviens demain matin' : eve ? `${eL}/${eveMax(c)} lancers du soir · sans points` : `${left} lancer${left > 1 ? 's' : ''} du matin`}</span></div>
       <div class="row small" style="justify-content:space-between;margin-top:4px"><span>Série : <b>×${f.streak || 0}</b>${f.frenzy ? ' · <b style="color:#ffd24a">Frénésie !</b>' : ''}</span><span>Appâts : <b>${c.bag.bait || 0}</b></span></div>
-      <div class="pond ${atSea(c) ? 'sea' : ''} ${eve ? 'dusk' : ''} ${night ? 'night' : ''}" data-pond><div class="ripple"></div><div class="natline small">${night ? 'Nat Pagle range ses cannes : « Les poissons dorment. Reviens demain matin, et pense à mes quêtes de la semaine ! »' : eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seules les quêtes de Nat font gagner des points de Pêche. Touche « Lancer ».' : `Touche « Lancer ».${f.golden ? ' <b style="color:#ffd24a">Leurre doré prêt !</b>' : ''}`}</div></div>
+      <div class="pond ${atSea(c) ? 'sea' : ''} ${eve ? 'dusk' : ''} ${night ? 'night' : ''}" data-pond><div class="pui"><div class="natline small ${night ? 'low' : ''}">${night ? 'Nat Pagle range ses cannes : « Les poissons dorment. Reviens demain matin, et pense à mes quêtes de la semaine ! »' : eve ? 'Le soleil se couche. Les beaux poissons dorment, mais ça mord encore… Le soir, seules les quêtes de Nat font gagner des points de Pêche. Touche « Lancer ».' : `Touche « Lancer ».${f.golden ? ' <b style="color:#ffd24a">Leurre doré prêt !</b>' : ''}`}</div></div></div>
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast ${night ? 'disabled' : ''}>${bare('p_fishing', '#fff', 20)} ${night ? 'À demain' : 'Lancer'}</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
     <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
     <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny${f.artisan ? ` · mer ${Object.keys(f.jsea || {}).length}/${P().sea.length}` : ''}</div></div></button>`);
   wireBack(); wireHead('fishing', c);
+  scene.mount($('[data-pond]'), { sea: atSea(c), time: night ? 'night' : eve ? 'dusk' : 'day', tint: D.classes.classes[c.cls]?.color, frenzy: f.frenzy, golden: f.golden, still: c.opts?.fx === false, ids: WATER(c).filter(x => (x.lvl || 1) <= f.sk).map(x => x.id) });
   $('[data-journal]').onclick = () => journalView(c);
   $('[data-usebait]')?.addEventListener('change', e => { f.useBait = e.target.checked; saveLocal(); });
   wireSea(c);
@@ -338,24 +336,26 @@ function wireSea(c) {
 }
 // Retour au ponton après un lancer (prise, fil cassé, murloc, surprise) : l'écran reste où il est
 const pondBack = c => keepY(() => fishingView(c));
-function castLine(c) {
+// le bassin et son bouton doivent se voir ensemble, au-dessus de la barre d'onglets
+function fitPond(sel) { const p = $('[data-pond]')?.getBoundingClientRect(), b = $(sel)?.getBoundingClientRect(); if (!p || !b) return; const over = b.bottom - (innerHeight - ($('.tabs')?.offsetHeight || 66) - 8), top = p.top - ($('.hud')?.offsetHeight || 60) - 6; if (over > 0) scrollBy({ top: Math.min(over, Math.max(over * .5, top)), behavior: 'smooth' }); else if (top < 0) scrollBy({ top, behavior: 'smooth' }); }
+async function castLine(c) {
   const f = profOf(c).fishing, evening = castsLeft(c) === 0;
   if (evening && !eveLeft(c)) return pondBack(c);
   if (!evening) f.casts = (f.casts || 0) + 1; else f.eve = (f.eve || 0) + 1;
   const bait = f.useBait && c.bag.bait > 0; if (bait) { c.bag.bait--; if (!c.bag.bait) f.useBait = false; }
   const boost = bait || !!f.frenzy; f.frenzy = false; saveLocal();
-  const pond = $('[data-pond]'); $('[data-cast]').disabled = true; sfx('whoosh');
-  pond.insertAdjacentHTML('beforeend', `<div class="bobber">${bare('f_lure', boost ? '#ffd24a' : '#ff5a46', 26)}</div>`);
-  setTimeout(() => {
+  $('[data-cast]').disabled = true; $$('[data-buybait],[data-sellfish],[data-water],[data-usebait]').forEach(b => { b.disabled = true; }); $('.pui .natline')?.classList.add('gone'); fitPond('[data-cast]');
+  await scene.cast(boost);
+  {
     let r = Math.random();
-    for (const s of P().surprises) { if (r < s.p) return surprise(c, s); r -= s.p; }
+    for (const s of P().surprises) { if (r < s.p) { await scene.haul(s.id); return surprise(c, s); } r -= s.p; }
     const fish = rollFish(c, evening, boost), pool = talkPool(c);
     const kind = KIND_FALL[fish.says].find(k => pool[k].length >= 3) || KIND_FALL[fish.says].find(k => pool[k].length);
     if (!kind) { toast('Les poissons sont muets aujourd\'hui (pas encore de voix enregistrées).'); return pondBack(c); }
     const round = (skip) => makeTrio(pool[kind], fish, skip);
     const r1 = round();
     pondRound(c, fish, r1.target, r1.trio, evening, fish.rar >= 3 ? () => round(r1.target) : null);
-  }, 700);
+  }
 }
 // Couleur d'un poisson selon l'écart entre ta Pêche et son niveau (comme dans WoW) : orange, jaune, vert, gris
 const FCOL = [['orange', '#ff8a3a', 4], ['jaune', '#ffd24a', 2], ['vert', '#5fd068', 1], ['gris', '#9a9a9a', 0]];
@@ -376,27 +376,29 @@ function makeTrio(list, fish, skip) {
   return { target, trio };
 }
 function pondRound(c, fish, target, trio, evening, again) {
-  const pond = $('[data-pond]'); if (!pond) return;   // écran quitté entre-temps
+  const pond = $('.pui'); if (!pond) return;   // écran quitté entre-temps
   const N = trio.length, size = Math.min([34, 40, 46, 52, 60][fish.rar], N >= 6 ? 40 : N >= 5 ? 44 : 50); window.__azkFishIdx = trio.indexOf(target);   // test
   const second = again === false;
-  pond.innerHTML = `<div class="ripple"></div><div class="natline"><b>Nat Pagle</b> : ${second ? '<b style="color:#ffb03a">Il se débat !</b> Encore un : celui' : 'Ramène-moi celui'} qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !${fish.rar >= 3 && !second ? ' <span class="small" style="color:#ffb03a">(gros poisson : deux mots à trouver)</span>' : ''}</div>
-    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" style="--x:${N > 1 ? 6 + i * (78 / (N - 1)) : 40}%;--y:${40 + (i % 2) * 24}%;--d:${5 + i * 1.3}s;--s:${size}px"><span class="shadow">${bare(fish.icon, '#0a1c2a', size)}</span><span class="bub">🔊</span></button>`).join('')}`;
+  pond.innerHTML = `<div class="natline"><b>Nat Pagle</b> : ${second ? '<b style="color:#ffb03a">Il se débat !</b> Encore un : celui' : 'Ramène-moi celui'} qui dit « <b>${esc(target.fr.replace(/[.!]+$/, ''))}</b> » !${fish.rar >= 3 && !second ? ' <span class="small" style="color:#ffb03a">(gros poisson : deux mots à trouver)</span>' : ''}</div>
+    ${trio.map((x, i) => `<button class="pfish" data-fi="${i}" aria-label="Poisson ${i + 1}"><span class="bub">${bare('speaker', '#14384a', 15)}</span></button>`).join('')}`;
+  const B = $$('[data-fi]', pond); scene.school(fish.id, N, size * 1.75, fish.rar, (i, X, Y) => { if (B[i]) B[i].style.transform = `translate(${X - 36}px,${Y - 34}px)`; });
   $('[data-cast]').outerHTML = '<button class="btn block" data-hook disabled>Écoute les poissons, puis choisis-en un</button>';
   let pick = null;
   $$('[data-fi]', pond).forEach(b => b.onclick = () => {
-    const x = trio[+b.dataset.fi]; speak(x.km); b.classList.add('heard', 'talk'); setTimeout(() => b.classList.remove('talk'), 900);
+    const x = trio[+b.dataset.fi]; speak(x.km); scene.talk(+b.dataset.fi); b.classList.add('heard', 'talk'); setTimeout(() => b.classList.remove('talk'), 900);
     $$('[data-fi]', pond).forEach(y => y.classList.toggle('sel', y === b)); pick = x;
     const h = $('[data-hook]'); h.disabled = false; h.textContent = '🎣 Ferrer celui-ci';
   });
   $('[data-hook]').onclick = () => {
     if (!pick) return;
+    $('[data-hook]').disabled = true; B.forEach(b => { b.disabled = true; });
     if (pick !== target) return murloc(c, target);
-    if (again) { const r2 = again(); sfx('ok'); $('[data-hook]').outerHTML = '<button class="btn block" data-cast disabled>…</button>'; return pondRound(c, fish, r2.target, r2.trio, evening, false); }
-    reel(c, fish, target, evening);
+    if (again) { const r2 = again(); sfx('ok'); scene.flee(); $('[data-hook]').outerHTML = '<button class="btn block" data-cast disabled>…</button>'; return pondRound(c, fish, r2.target, r2.trio, evening, false); }
+    scene.bite(trio.indexOf(pick), fish.id, size * 1.75); reel(c, fish, target, evening);
   };
 }
 async function murloc(c, target) {
-  sfx('ko'); const f = profOf(c).fishing, lost = f.streak || 0; f.streak = 0; saveLocal();
+  sfx('ko'); const f = profOf(c).fishing, lost = f.streak || 0; f.streak = 0; saveLocal(); await scene.steal();
   await modal(`<div class="center">${ico('f_murloc', '#7fc48a', 64)}</div><h2>Mrglglgl !</h2><p>Un murloc chapardeur file avec ton appât${lost >= 2 ? `, et ta série de ${lost} s'arrête` : ''}. Le bon poisson disait : <b>${esc(target.fr)}</b>.</p><p class="small muted">Réécoute-le : <button class="btn ghost small" data-kmsay="${esc(target.km)}">🔊</button> <span class="km">${esc(target.km)}</span></p>`, [{ t: 'Zut !' }]);
   pondBack(c);
 }
@@ -409,9 +411,9 @@ function noSelect(on) {
   return () => { document.body.classList.remove('noselect'); window.getSelection?.().removeAllRanges(); evs.forEach(k => document.removeEventListener(k, stop)); };
 }
 function reel(c, fish, target, evening) {
-  const pond = $('[data-pond]');
+  const pond = $('.pui');
   pond.innerHTML = `<div class="natline"><b>Ferré !</b> Appuie sur « Enrouler » pour commencer. Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
-    <div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rprog"><i></i></div><div class="rten"><i></i><span>Tension</span></div>`;
+    <div class="rpanel"><div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rrow"><span>Prise</span><div class="rprog"><i></i></div></div><div class="rrow"><span>Tension</span><div class="rten"><i></i></div></div></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
   const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035;
   // cannes de l'auberge : la barre de prise se remplit plus vite (la difficulté du poisson ne change pas)
@@ -423,10 +425,10 @@ function reel(c, fish, target, evening) {
   const AMP = [.15, .22, .28, .32, .36][fish.rar] ?? .25, EVERY = [3.4, 2.8, 2.2, 1.8, 1.5][fish.rar] ?? 2.5;   // le poisson tire d'un coup
   let dOff = 0, offT = 0, nd = EVERY;
   let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, clean = true, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
-  const btn = $('[data-reel]');
+  const btn = $('[data-reel]'); $('[data-usebait]')?.closest('label').remove(); fitPond('[data-reel]');
   const unlock = noSelect(true);
   $$('[data-buybait],[data-sellfish]').forEach(x => x.style.visibility = 'hidden');   // pas de bouton piège à côté du moulinet
-  const on = e => { e.preventDefault(); hold = true; if (!started) { started = true; t0 = last = performance.now(); btn.classList.remove('wait'); $('.reel')?.classList.remove('wait'); } }, off = () => { hold = false; };
+  const on = e => { e.preventDefault(); hold = true; if (!started) { started = true; t0 = last = performance.now(); btn.classList.remove('wait'); $('.reel')?.classList.remove('wait'); $('.pui .natline')?.classList.add('gone'); } }, off = () => { hold = false; };
   btn.classList.add('wait'); $('.reel').classList.add('wait');
   btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointerleave', off); btn.addEventListener('pointercancel', off);
   btn.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // ni double-tap zoom, ni loupe, ni sélection
@@ -436,7 +438,7 @@ function reel(c, fish, target, evening) {
     if (!started) { const z0 = $('.rzone'), n0 = $('.rneedle'); if (!z0) { end(); return; } z0.style.left = (.5 - zw / 2) * 100 + '%'; z0.style.width = zw * 100 + '%'; n0.style.left = '50%'; return requestAnimationFrame(step); }   // le ferrage ne démarre qu'au premier appui
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const tt = (now - t0) / 1000;
-    if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); } }
+    if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) scene.yank(.6 + fish.rar * .15); }
     dOff += (offT - dOff) * Math.min(1, dt * 6);
     // nouveau cap : assez loin (jamais un « cap » sur place), arrêt net rare et bref ; cap atteint = on repart aussitôt
     const reached = zs > 0 && Math.abs(zT - zb) < .005;
@@ -455,10 +457,11 @@ function reel(c, fish, target, evening) {
     if (!z) { end(); return; }
     tg.firstElementChild.style.width = ten * 100 + '%'; tg.classList.toggle('hot', ten > .7);
     if (ten > .7 && now - creak > 450) { creak = now; sfx('creak'); }
-    if (ten >= 1) { end(); return snapLine(c, fish, target); }
+    if (ten >= 1) { end(); btn.disabled = true; $('.rpanel')?.classList.add('gone'); return snapLine(c, fish, target); }
     z.style.left = (zone - zw / 2) * 100 + '%'; z.style.width = zw * 100 + '%'; n.style.left = pos * 100 + '%'; n.classList.toggle('in', inZ); p.style.width = prog / need * 100 + '%';
-    if (fish.rar >= 2 && Math.random() < dt * 1.2) { pond.classList.remove('splash'); void pond.offsetWidth; pond.classList.add('splash'); }
-    if (prog >= need) { end(); sfx('loot'); return landFish(c, fish, target, evening, clean); }
+    if (fish.rar >= 2 && Math.random() < dt * .5) scene.yank(.45);
+    scene.fight({ zone, prog: prog / need, ten, inZ, hold });
+    if (prog >= need) { end(); btn.disabled = true; $('.rpanel')?.classList.add('gone'); return landFish(c, fish, target, evening, clean); }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -478,12 +481,14 @@ function reviewBonus(c, target) {
 async function snapLine(c, fish, target) {
   sfx('ko'); const f = profOf(c).fishing, extra = reviewBonus(c, target);
   if (fish.rar >= 3) f.lurk = fish.id;
-  saveLocal();
+  saveLocal(); await scene.snap();
   const rar = P().rarity[fish.rar];
-  await modal(`<div class="center" style="opacity:.45">${ico(fish.icon, '#7a8a96', 64)}</div><h2>Le fil casse !</h2><p>Un <b style="color:${rar[1]}">${esc(fish.name)}</b> t'échappe d'un coup de queue.</p>
+  await modal(`<div class="catch gone">${fishSVG(fish.id)}</div><h2>Le fil casse !</h2><p>Un <b style="color:${rar[1]}">${esc(fish.name)}</b> t'échappe d'un coup de queue.</p>
     <p class="small">Le mot était juste : <span class="km">${esc(target.km)}</span> = ${esc(target.fr)}. Ta série ×${f.streak || 0} continue.</p>${fish.rar >= 3 ? '<p class="small" style="color:#ffd24a">Il rôde encore près du ponton… Il pourrait remordre à ton prochain lancer du matin.</p>' : ''}${extra.join('')}`, [{ t: 'Je l\'aurai !' }]);
   pondBack(c);
 }
+// la prise en grand, sur des rayons à la couleur de sa rareté
+const fishBig = (f, shiny, col) => `<div class="catch ${shiny ? 'gold' : ''}" style="--rc:${shiny ? '#ffd24a' : col}"><i class="crays"></i>${fishSVG(f.id, { shiny })}</div>`;
 async function landFish(c, fish, target, evening, perfect) {
   const f = profOf(c).fishing, J = fish.sea ? (f.jsea = f.jsea || {}) : f.journal, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
   const first = j.n === 0;
@@ -521,8 +526,9 @@ async function landFish(c, fish, target, evening, perfect) {
   extra.push(...journalRewards(c));
   saveLocal();
   const rar = P().rarity[fish.rar];
-  if (shiny) sfx('epic', .15);
-  await modal(`${shiny ? `<div class="center catch shiny">${shinyIco(fish.icon, 92, true)}</div><div class="shinyban">✦ SHINY ✦</div>` : `<div class="center catch">${ico(fish.icon, fish.color, 76)}</div>`}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2><div class="center">${kmName(c, fish)}</div>
+  if (shiny || fish.rar >= 3) sfx('epic', .45);
+  await scene.land(fish.id, { rar: fish.rar, col: rar[1], shiny, perfect });
+  await modal(`${fishBig(fish, shiny, rar[1])}${shiny ? '<div class="shinyban">✦ SHINY ✦</div>' : ''}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2><div class="center">${kmName(c, fish)}</div>
     <p class="small"><span style="color:${rar[1]}">${rar[0]}</span> ${colChip(f.sk - (r.gain || 0), fish)}</p><p><b>${cm} cm</b> · ${String(kg).replace('.', ',')} kg${rec && !first ? ' · <b style="color:var(--gold)">Nouveau record !</b>' : ''}${first ? ' · <b style="color:var(--gold)">Nouvelle espèce !</b>' : ''}</p>
     <p class="small">${evening ? '🌙 Pêche du soir : pas de points de Pêche' : col === 3 && !first ? '🎣 Poisson gris : trop facile pour toi, plus de points de Pêche' : `🎣 Pêche +${r.gain}${tierMsg('fishing', r)}`} · série ×${f.streak}</p>${extra.join('')}`, [{ t: 'Au panier !' }]);
   pondBack(c);
@@ -555,7 +561,7 @@ async function surprise(c, s) {
 }
 function journalView(c) {
   const J = profOf(c).fishing.journal, JS = profOf(c).fishing.artisan ? profOf(c).fishing.jsea || {} : null, n = Object.keys(J).length, sh = Object.values(J).filter(x => x.shiny).length;
-  const dex = (L, J) => L.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}">${j?.shiny ? shinyIco(f.icon, 40) : bare(f.icon, j ? f.color : '#3a332b', 40)}<b>${j ? esc(f.name) : '???'}</b>${j && f.km ? `<span class="km small">${esc(f.km)}</span>` : ''}<span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('');
+  const dex = (L, J) => L.map(f => { const j = J[f.id]; return `<button class="dexc ${j ? '' : 'unk'} ${j?.shiny ? 'shiny' : ''}" data-fish="${f.id}"><span class="dexf">${fishSVG(f.id, { shiny: j?.shiny })}</span><b>${j ? esc(f.name) : '???'}</b>${j && f.km ? `<span class="km small">${esc(f.km)}</span>` : ''}<span class="small muted">${j ? `× ${j.n}` : P().rarity[f.rar][0]}</span>${(f.lvl || 1) > profOf(c).fishing.sk ? `<span class="fcol" style="--fc:#8a7a6a">🔒 Pêche ${f.lvl}</span>` : colChip(profOf(c).fishing.sk, f)}</button>`; }).join('');
   page(c, `<button class="btn ghost small" data-fback>← Ponton</button>
     ${headCard(ico('j_fish', '#5fb3ff', 48), 'Journal de pêche', `${n}/${P().fish.length} espèces · ${sh}/${P().fish.length} shiny`, { bar: n / P().fish.length * 100, col: '#5fb3ff' })}
     ${(nx => nx ? `<div class="todos jnx"><b>Prochaine récompense</b><span class="small">${nx.n === 'shiny' ? `${sh}/${P().fish.length} ✨` : `${n}/${nx.n}`} · ${esc(nx.name)}${nx.desc ? ` <span class="muted">(${esc(nx.desc)})</span>` : ''}</span></div>` : '')(P().journal.find(r => !(r.n === 'shiny' ? sh >= P().fish.length : n >= r.n)))}
@@ -565,9 +571,9 @@ function journalView(c) {
   $('[data-fback]').onclick = () => fishingView(c);
   $$('[data-fish]').forEach(b => b.onclick = () => {
     const f = allFish().find(x => x.id === b.dataset.fish), j = (f.sea ? JS || {} : J)[f.id], rar = P().rarity[f.rar];
-    if (!j) return modal(`<div class="center">${ico(f.icon, '#3a332b', 64)}</div><h2>???</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p><p class="muted">Pas encore pêché.</p>`, [{ t: 'OK' }]);
+    if (!j) return modal(`<div class="catch unk">${fishSVG(f.id)}</div><h2>???</h2><p class="small" style="color:${rar[1]}">${rar[0]}</p><p class="muted">Pas encore pêché.</p>`, [{ t: 'OK' }]);
     const dishes = P().dishes.filter(d => d.main[0] === 'fish' && d.main[1] === f.id), known = profOf(c).cooking.rec;
-    modal(`<div class="center">${j.shiny ? shinyIco(f.icon, 80, true) : ico(f.icon, f.color, 72)}</div><h2 style="color:${rar[1]};margin-bottom:2px">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><div class="center">${kmName(c, f)}</div><p class="small" style="color:${rar[1]}">${rar[0]}</p>
+    modal(`${fishBig(f, j.shiny, rar[1])}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(f.name)}${j.shiny ? ' ✨' : ''}</h2><div class="center">${kmName(c, f)}</div><p class="small" style="color:${rar[1]}">${rar[0]}</p>
       <p>${esc(f.lore)}</p><p class="small">Pris : <b>${j.n}</b> · record : <b>${j.cm} cm</b>, ${String(j.kg).replace('.', ',')} kg${j.shiny ? ' · version shiny obtenue' : ''}</p>
       <p class="small"><b>En cuisine :</b> ${dishes.map(d => known.includes(d.id) || (profOf(c).cooking.sk >= d.lvl && !d.drop && !d.gift) ? esc(d.name) : '???').join(', ') || '—'}</p>`, [{ t: 'Fermer' }]);
   });

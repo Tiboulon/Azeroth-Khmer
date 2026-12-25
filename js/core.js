@@ -366,6 +366,10 @@ function burpBuf(A) {
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
   rail: (A, o, t) => { noiseLayer(A, o, t, { dur: .95, vol: .12, f: 150, to: 260, q: .8, att: .12, rel: .3 }); [0, .09, .29, .38, .58, .67, .84].forEach((d, i) => { thud(A, o, t + d, { vol: .11, f: 120 }); metal(A, o, t + d, { base: 1500 + (i % 2) * 260, vol: .035, dec: .07 }); }); },
+  // pêche : la gerbe, le bouchon qui se pose, le cliquet du moulinet
+  splash: (A, o, t) => { noiseLayer(A, o, t, { dur: .5, vol: .3, f: 2600, to: 500, q: .6, att: .01, rel: .3 }); thud(A, o, t, { vol: .22, f: 95 }); noiseLayer(A, o, t + .16, { dur: .45, vol: .1, f: 4200, to: 1500, q: .8, att: .05, rel: .3 }); },
+  plop: (A, o, t) => { tone(A, o, t, 420, { dur: .16, vol: .13, to: 900 }); noiseLayer(A, o, t + .02, { dur: .22, vol: .1, f: 1800, to: 600, q: .8, att: .01, rel: .15 }); },
+  reelc: (A, o, t) => { metal(A, o, t, { base: 3100, vol: .022, dec: .03 }); },
   creak: (A, o, t) => { tone(A, o, t, 95, { type: 'sawtooth', dur: .09, vol: .05, to: 70 }); hiss(A, o, t, { dur: .07, vol: .04, f: 1800 }); },
   ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
   hit: (A, o, t) => { tone(A, o, t, 140, { type: 'sine', dur: .25, vol: .25, to: 55 }); hiss(A, o, t, { dur: .1, vol: .12, f: 900, type: 'lowpass' }); },
