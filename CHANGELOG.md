@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.112.1 — La Mine : en route dans les tunnels
+*25 décembre 2026*
+
+- 🛤️ Le wagonnet file maintenant dans de vrais tunnels, vus de ton siège : étais, lanternes, virages, étincelles, et des yeux dans le noir. Chaque étage a sa couleur. Touche l'écran pour abréger le trajet.
+- 🔀 Quand il faut choisir, la voie se sépare vers deux, trois ou quatre tunnels, et ton choix décide du virage. Sinon, un seul tunnel t'attend.
+- ✅ La bonne réponse s'affiche à part, en vert ou sur un panneau dans le tunnel. Le minerai trouvé n'est plus écrit à côté : une pépite saute dans ton sac, et tu en fais l'inventaire au palier.
+- 🔊 Les kobolds ne coupent plus les voix : ils attendent la fin de la phrase. Touche leur bulle pour les réécouter.
+
 ## 0.112.0 — Une Carte plus légère
 *25 décembre 2026*
 

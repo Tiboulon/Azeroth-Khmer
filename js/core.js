@@ -228,6 +228,8 @@ function afterVoice(cb) {
 // Pour enchaîner après une phrase dite par speak() ; min : délai minimum, en millisecondes
 let spoke = false;
 export const voiceEnd = (min = 0) => Promise.all([spoke ? new Promise(ok => afterVoice(ok)) : 0, new Promise(ok => setTimeout(ok, min))]);
+// une voix parle-t-elle en ce moment ?
+export const voiceOn = () => !!player && !player.paused && !player.ended || ('speechSynthesis' in window && speechSynthesis.speaking);
 let seqEnd = null;
 const cutSeq = () => { seqTok++; const f = seqEnd; seqEnd = null; f?.(); };
 // Coupe une conversation en cours (question suivante, sortie de la leçon) ; une phrase seule va au bout
@@ -363,6 +365,7 @@ function burpBuf(A) {
 }
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
+  rail: (A, o, t) => { noiseLayer(A, o, t, { dur: .95, vol: .12, f: 150, to: 260, q: .8, att: .12, rel: .3 }); [0, .09, .29, .38, .58, .67, .84].forEach((d, i) => { thud(A, o, t + d, { vol: .11, f: 120 }); metal(A, o, t + d, { base: 1500 + (i % 2) * 260, vol: .035, dec: .07 }); }); },
   creak: (A, o, t) => { tone(A, o, t, 95, { type: 'sawtooth', dur: .09, vol: .05, to: 70 }); hiss(A, o, t, { dur: .07, vol: .04, f: 1800 }); },
   ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
   hit: (A, o, t) => { tone(A, o, t, 140, { type: 'sine', dur: .25, vol: .25, to: 55 }); hiss(A, o, t, { dur: .1, vol: .12, f: 900, type: 'lowpass' }); },

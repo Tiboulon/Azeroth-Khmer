@@ -2,12 +2,13 @@
 // On descend étage par étage : une bonne réponse reprend la bougie (l'erreur est soignée), une mauvaise souffle une des siennes.
 // À chaque palier, on remonte avec le butin ou on descend plus bas, où il vaut plus. Données : data/wow/mine.json (D.mine).
 // État : c.mine = { n: bougies reprises, deep: étage le plus profond, day: { d, n }, pk: paliers du Lustre reçus }.
-import { $, $$, esc, shuffle, modal, sfx, speak, sayWord, translit, voiceEnd, hasAudio, isKm } from './core.js';
+import { $, $$, esc, shuffle, modal, sfx, speak, sayWord, translit, voiceEnd, voiceOn, hasAudio, isKm } from './core.js';
 import { D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, talentFx, mission } from './game.js';
 import { icon } from './icons.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { frame, shut } from './craft.js';
 import { memWeak, memAnswer, memTouch, memWord } from './mem.js';
+import { mouth, track, tunSVG, ride } from './tunnel.js';
 
 let UI = {};
 export const setMineUI = o => { UI = o; };
@@ -24,6 +25,7 @@ export const mineTitles = c => D.mine ? D.mine.miles.slice(0, c.mine?.pk || 0).f
 /* ---------- Dessins ---------- */
 const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const flame = (x, y, k = 1, cls = '') => `<g class="mfl ${cls}" transform="translate(${x} ${y}) scale(${k})"><path d="M0 0C-6 -5 -5 -12 0 -20C5 -12 6 -5 0 0Z" fill="#ff9a2a"/><path d="M0 -1C-3 -4 -3 -8 0 -13C3 -8 3 -4 0 -1Z" fill="#fff2b0"/></g>`;
+const nugSVG = (col, s) => `<svg class="nug" viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true"><path d="M6 24L11 10L24 5L35 14L34 28L22 36L10 33Z" fill="${col}" stroke="#1d120a" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 10L20 17L24 5M20 17L34 28M20 17L10 33" stroke="#0005" stroke-width="1.8" fill="none"/><path d="M13 12L22 8L20 15Z" fill="#fff" opacity=".6"/></svg>`;
 const candle = on => `<svg class="mcan ${on ? '' : 'off'}" viewBox="0 0 24 40" width="20" height="34" aria-hidden="true"><path d="M7 18h10v18q-5 3 -10 0Z" fill="${on ? '#f3e6c4' : '#6b6152'}"/><path d="M7 20q-2 6 0 8v-8Zm10 0q2 4 0 6Z" fill="${on ? '#fff8e4' : '#7a6f5e'}"/><path d="M12 18v-4" stroke="#2a1c10" stroke-width="1.6"/>${on ? flame(12, 15, .72) : '<path class="msm" d="M12 12q-3 -3 0 -6t0 -6" stroke="#b9ad9a" stroke-width="1.3" fill="none"/>'}</svg>`;
 // Le kobold, dessin original : un rongeur mineur au casque cabossé, une bougie collée dessus, une hotte pleine de bougies volées
 let kid = 0;   // un identifiant de dégradés par dessin
@@ -68,13 +70,16 @@ const DECO = {
   gem: (r, F) => Array.from({ length: 8 }, (_, i) => { const x = 14 + i * 52 + r() * 16, h = 22 + r() * 34; return `<path d="M${x} 170l-9 ${-h * .7}l9 ${-h * .3}l9 ${h * .3}l-2 ${h * .7}Z" fill="${F.c}" opacity=".75"/><path d="M${x} 170l0 ${-h}l9 ${h * .3}l-2 ${h * .7}Z" fill="#fff" opacity=".25"/>`; }).join(''),
   lake: (r, F) => `<path d="M-10 142Q100 132 200 142T420 140V180H-10Z" fill="${F.c}" opacity=".35"/>${Array.from({ length: 7 }, (_, i) => `<path d="M${20 + i * 56} ${150 + (i % 3) * 7}h${20 + r() * 22}" stroke="#dfe8ff" stroke-width="1.6" opacity=".45"/>`).join('')}`,
   fire: (r, F) => `<path d="M-10 156Q60 142 140 154T300 150T420 156V180H-10Z" fill="${F.c}"/><path d="M-10 164Q90 154 190 162T420 164V180H-10Z" fill="#ffd24a" opacity=".8"/>${Array.from({ length: 14 }, () => `<circle class="mspk" style="--d:${(r() * 3).toFixed(1)}s" cx="${(r() * 400) | 0}" cy="150" r="1.8" fill="#ffd9a0"/>`).join('')}` };
-export function caveArt(F, seed = 1, cls = '') {
-  const r = rng(seed * 7919 + 13), jag = (y, a, n, up) => { let d = `M-10 ${up ? -10 : 180}`; for (let i = 0; i <= n; i++) d += `L${-10 + i * 420 / n} ${(y + (r() - .5) * a * (i % 2 ? 2 : 1)).toFixed(0)}`; return d + `L410 ${up ? -10 : 180}Z`; };
-  const post = x => `<path d="M${x} 176V38h13V176Z" fill="#5a3c20"/><path d="M${x + 9} 176V38h4V176Z" fill="#3a2614"/>`;
-  return `<svg class="mcave ${cls}" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mg${seed}" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="${F.c}"/><stop offset=".45" stop-color="${F.c2}"/><stop offset="1" stop-color="#090604"/></radialGradient></defs><rect width="400" height="170" fill="url(#mg${seed})"/>
-    <path d="${jag(66, 34, 13, true)}" fill="${F.c2}"/><path d="${jag(134, 14, 11, false)}" fill="${F.c2}"/><path d="${jag(40, 34, 10, true)}" fill="#120b06"/><path d="${jag(154, 12, 9, false)}" fill="#120b06"/>${DECO[F.deco](r, F)}
-    ${post(26)}${post(362)}<path d="M8 34h384v14H8Z" fill="#6b4726"/><path d="M8 43h384v5H8Z" fill="#3a2614"/><path d="M130 170L176 146M270 170L224 146" stroke="#8d8478" stroke-width="3"/><path d="M146 164h108M160 156h80M170 150h60" stroke="#5a3c20" stroke-width="4"/>
-    <path d="M70 48v12" stroke="#8d8478" stroke-width="2"/><path d="M62 60h16v18q-8 5 -16 0Z" fill="#c08a3a"/>${flame(70, 76, .7)}</svg>`;
+// n entrées de galerie dans la paroi (une seule, ou une par réponse d'un carrefour), et la voie qui y mène ; side : l'entrée derrière le kobold
+const SPOTS = { 0: [], 1: [[200, 148, 124, 116]], 2: [[104, 140, 112, 102], [296, 140, 112, 102]], 3: [[70, 138, 92, 90], [200, 134, 92, 92], [330, 138, 92, 90]], 4: [[52, 138, 74, 78], [150, 134, 74, 80], [250, 134, 74, 80], [348, 138, 74, 78]] };
+export function caveArt(F, seed = 1, cls = '', n = 1, side = false) {
+  const r = rng(seed * 7919 + 13), jag = (y, a, k, up) => { let d = `M-10 ${up ? -10 : 180}`; for (let i = 0; i <= k; i++) d += `L${(-10 + i * 420 / k).toFixed(0)} ${(y + (r() - .5) * a * (i % 2 ? 2 : 1)).toFixed(0)}`; return d + `L410 ${up ? -10 : 180}Z`; };
+  const S = side ? [[84, 152, 142, 134]] : SPOTS[n], id = `mg${seed}${cls ? 'b' : ''}${n}`;
+  const facet = Array.from({ length: 16 }, () => { const x = r() * 400, y = r() * 130, a = 18 + r() * 34; return `<path d="M${x | 0} ${y | 0}l${a | 0} ${(-a * .4) | 0}l${(a * .5) | 0} ${(a * .6) | 0}l${(-a * .9) | 0} ${(a * .5) | 0}Z" fill="${r() < .5 ? '#fff' : '#000'}" opacity="${(.03 + r() * .06).toFixed(3)}"/>`; }).join('');
+  return `<svg class="mcave ${cls}" viewBox="0 0 400 170" preserveAspectRatio="${side ? 'xMinYMid' : 'xMidYMid'} slice" aria-hidden="true"><defs><radialGradient id="${id}" cx="${side ? .22 : .5}" cy=".6" r=".8"><stop offset="0" stop-color="${F.c}" stop-opacity=".62"/><stop offset=".45" stop-color="${F.c2}"/><stop offset="1" stop-color="#0b0705"/></radialGradient></defs><rect width="400" height="170" fill="#0b0705"/><rect width="400" height="170" fill="url(#${id})"/>${facet}
+    <path d="M-10 180V146Q200 ${S.length ? 126 : 146} 410 146V180Z" fill="#241710"/><path d="${jag(158, 10, 12, false)}" fill="#1a100a"/>${DECO[F.deco](r, F)}<path d="${jag(26, 26, 12, true)}" fill="#0d0805"/>
+    ${S.map(([x, y, w, h], i) => mouth(x, y, w, h, F, { bend: S.length < 2 ? 0 : i === 0 ? -1 : i === S.length - 1 ? 1 : 0, lamp: S.length < 4 })).join('')}
+    ${S.map(([x, y, w]) => track(side ? 120 : 200, 178, x, y, 24, w * .17)).join('')}</svg>`;
 }
 // Le Lustre : une bougie rallumée pour chaque douzième du palier en cours
 function lustre(k) {
@@ -113,7 +118,7 @@ function supply(c, only) {
 function descend(c, only) {
   const m = mineOf(c), S = supply(c, only), max = 3 + (has(c, 'candle') ? 1 : 0), used = new Set();
   if (m.day?.d !== today()) m.day = { d: today(), n: 0 }; const rich = m.day.n < RICH; m.day.n++; saveLocal();
-  const R = window.__azkMine = { floor: 1, can: max, max, pot: 0, healed: 0, ok: 0, ko: 0, mats: {}, err: 0, room: 0, rooms: [], done: 0, wind: has(c, 'relight') ? 1 : 0, rev: [], types: [], out: false };
+  const R = window.__azkMine = { floor: 1, can: max, max, pot: 0, healed: 0, ok: 0, ko: 0, mats: {}, err: 0, room: 0, rooms: [], done: 0, wind: has(c, 'relight') ? 1 : 0, rev: [], types: [], finds: {}, out: false };
   c._healed = 0; c._rev = []; const L = levelOf(c.xp).level;
   document.body.classList.add('in-run'); UI.scene('dungeon');
   /* ---- réserve de questions : les erreurs d'abord, puis d'anciennes questions ---- */
@@ -131,7 +136,7 @@ function descend(c, only) {
       if (c.cls === 'warlock') c.shards = (c.shards || 0) + 1 + (talentFx(c).shardK || 0);
     }
     if (it && !it.key?.startsWith('script.')) memTouch(c, it, true);
-    R.pot += v; saveLocal(); const f = D.mine.finds[Math.min(5, (Math.random() * 3 | 0) + (R.floor >> 1))]; pop(`<b class="km">${f.km}</b> ${esc(f.fr)}`, f.c); hud();
+    R.pot += v; saveLocal(); const f = Math.min(5, (Math.random() * 3 | 0) + (R.floor >> 1)); R.finds[f] = (R.finds[f] || 0) + 1; nugget(D.mine.finds[f].c); hud();
   };
   const wrong = (key, it) => { R.ko++; R.err++; if (key && !key.startsWith('script.')) c.errors[key] = 2; if (it) memTouch(c, it, false); saveLocal(); };
   const blow = () => {
@@ -145,10 +150,20 @@ function descend(c, only) {
     $('.cro')?.style.setProperty('--lit', [.25, .5, .75, 1][Math.min(3, R.can)]); $('.cro')?.style.setProperty('--c', F.c);
   };
   const pop = (h, col) => { const a = $('.mnart'); if (!a) return; const d = document.createElement('div'); d.className = 'mpop'; d.style.color = col; d.innerHTML = h; a.append(d); setTimeout(() => d.remove(), 1500); };
-  const room = (who, say, title) => {
+  // la trouvaille saute dans le sac : une pépite, jamais un mot (il passerait pour la réponse)
+  const nugget = col => { const a = $('.mnart'), b = $('.cro'); if (!a || !b) return; const r = a.getBoundingClientRect(), d = document.createElement('div'); d.className = 'mnug'; d.innerHTML = nugSVG(col, 34); const w0 = $('.mnk', a) ? .2 : .5; d.style.left = r.left + r.width * w0 + 'px'; d.style.top = r.top + r.height * .6 + 'px'; const s = $('.mnsack')?.getBoundingClientRect(); if (s) { d.style.setProperty('--dx', s.left + 12 - r.left - r.width * w0 + 'px'); d.style.setProperty('--dy', s.top + 12 - r.top - r.height * .6 + 'px'); } b.append(d); setTimeout(() => { d.remove(); const k = $('.mnsack'); k?.classList.remove('hit'); void k?.offsetWidth; k?.classList.add('hit'); }, 760); };
+  // Les kobolds ne coupent jamais une phrase à apprendre : ils attendent la fin de la voix, et se taisent si on est déjà passé à la suite
+  let turn = 0, kv = false; const ksay = l => { kv = true; speak(l.k, { voice: 'm' }); };   // kv : c'est un kobold qui parle
+  const kob = async (l, late = 0) => { const t = ++turn; await wait(late); await voiceEnd(0); if (late) await wait(250); if (t === turn && !R.out && $('.cro .mbub')) ksay(l); };
+  const bub = l => `<div class="mbub" role="button">${line(c, l)}<i>${bare('speaker', '#7a5f36', 17)}</i></div>`, wireBub = l => { const b = $('.mbub'); if (b) b.onclick = () => { turn++; ksay(l); }; };
+  // la voix va au bout, sans jamais bloquer la descente
+  const heard = (min, max = 8000) => Promise.race([voiceEnd(min), wait(max)]);
+  const go = o => ride(floorOf(o?.dive ? R.floor + (o.next || 0) : R.floor), { can: R.can, still: c.opts.fx === false, ...o });
+  const good = it => { const a = answerText(it); return a ? `<b>✓</b> <span>${kmHTML(a, UI.ctx(c), it)}${!hard(c) && isKm(a) && it.fr && ['g', 'o', 'd'].includes(it.t) ? `<small>${esc(it.fr)}</small>` : ''}</span>` : ''; };
+  const room = (who, say, title, n = 1) => {
     const F = floorOf(R.floor);
-    frame({ b: F.c }, `<span class="mfl2">Étage ${R.floor}</span> ${hard(c) ? `<span class="km">${F.km}</span>` : esc(F.fr)}`, `<div class="mntop"></div><div class="mnart">${caveArt(F, R.floor * 9 + R.room)}<div class="mdark"></div>${who ? `<div class="mnk in">${kobold(who === 'boss' ? '#ff6a4a' : '#ffd24a', who === 'boss')}</div>` : ''}${say ? `<div class="mbub">${line(c, say)}</div>` : ''}</div>${title ? `<p class="center mttl"><b>${title}</b></p>` : ''}<div id="ex"></div><div class="mnfoot"></div>`, quit);
-    $('.cro').classList.add('mine'); $('.mfl2').parentElement.title = F.fr; hud(); if (say) setTimeout(() => speak(say.k, { voice: 'm' }), 200);
+    frame({ b: F.c }, `<span class="mfl2">Étage ${R.floor}</span> ${hard(c) ? `<span class="km">${F.km}</span>` : esc(F.fr)}`, `<div class="mntop"></div><div class="mnart">${caveArt(F, R.floor * 9 + R.room, '', n, !!who)}<div class="mdark"></div>${who ? `<div class="mnk in">${kobold(who === 'boss' ? '#ff6a4a' : '#ffd24a', who === 'boss')}</div>` : ''}${say ? bub(say) : ''}</div>${title ? `<p class="center mttl"><b>${title}</b></p>` : ''}<div id="ex"></div><div class="mnfoot"></div>`, quit);
+    $('.cro').classList.add('mine'); $('.mfl2').parentElement.title = F.fr; hud(); turn++; kv = false; if (say) { wireBub(say); const t = turn; setTimeout(() => { if (t === turn && !voiceOn()) ksay(say); }, 480); }   // une question à écouter passe d'abord : le kobold se tait, sa bulle reste
   };
   const quit = async () => { if (R.out) return; const k = await modal('<h2>Remonter maintenant ?</h2><p>Tu lâches la moitié du butin pour courir plus vite. Les erreurs soignées restent soignées.</p>', [{ t: 'Remonter', c: 'ghost' }, { t: 'Continuer' }]); if (k === 0) finish('quit'); };
   const next = (label = 'Continuer') => new Promise(ok => { const f = $('.mnfoot'); f.querySelector('[data-n]')?.remove(); f.insertAdjacentHTML('beforeend', `<button class="btn block" data-n>${label}</button>`); const b = $('[data-n]', f); b.onclick = ok; b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
@@ -157,31 +172,35 @@ function descend(c, only) {
     const ex = $('#ex'); ex.className = fork ? 'mfork' : ''; window.__azkItem = it; let over = false;
     if (fork) { const n = Math.max(...it.opts.map(o => { const s = it.label?.[o] || o; return Math.max([...s].length * (isKm(s) ? .8 : 1), trl(c) && isKm(o) ? translit(o).length : 0); })); ex.classList.add(it.opts.length <= 3 && n <= 13 && !it.optSay ? 'arch' : 'low'); }
     const done = (ok, info = {}) => {
-      if (over) return; over = true; R.types.push(it.t); if (info.silent) return res(true);
-      const good = ok || !!info.skipped; sfx(good ? 'ok' : 'ko'); good ? right(info.skipped ? null : it.key, it) : wrong(it.key, it);
+      if (over) return; over = true; turn++; kv = false; R.types.push(it.t); if (info.silent) return res(true);
+      const yes = ok || !!info.skipped; sfx(yes ? 'ok' : 'ko'); yes ? right(info.skipped ? null : it.key, it) : wrong(it.key, it);
       const say = sayOf(it), v = { voice: it.t === 'dlg' ? it.hv || 'f' : it.v || 'f' }; if (say && it.t !== 'cv') speak(say, v);
-      if (good) { $('.mfork .opt.ok')?.classList.add('go'); return res(true); }
-      const a = answerText(it); if (a) $('.mnfoot').innerHTML = `<div class="mans">Réponse : ${kmHTML(a, UI.ctx(c), it)}${it.t === 'dlg' && it.fr && !hard(c) ? `<small>${esc(it.fr)}</small>` : ''}</div>`;
+      if (yes) { const g = good(it); if (!fork && g && !info.skipped) $('.mnfoot').innerHTML = `<div class="mans good">${g}</div>`; return res(true); }
+      const a = answerText(it); if (a) $('.mnfoot').innerHTML = `<div class="mans">Réponse : ${kmHTML(a, UI.ctx(c), it)}${it.t === 'dlg' && it.fr && !hard(c) ? `<small>On te disait : « ${esc(it.fr)} »</small>` : ''}</div>`;
       res(false);
     };
     window.__azkAnswer = ok => done(ok, {});
     renderItem(ex, it, { ...UI.ctx(c), peek: () => [it], done, onMiss: () => sfx('hit') });
+    if (fork) { const O = $$('.opt', ex), F = floorOf(R.floor), arch = ex.classList.contains('arch'); O.forEach((o, i) => o.insertAdjacentHTML('afterbegin', tunSVG(F, arch && O.length > 1 ? (i === 0 ? -1 : i === O.length - 1 ? 1 : 0) : 0))); }
   });
   /* ---- les salles ---- */
   const ROOMS = {
     // Carrefour : choisir une galerie, c'est répondre
     async fork() {
       const it = takeItem(isFork); if (!it) return ROOMS.thief();
-      room(null, null, it.t === 'l' ? 'Une voix monte d\'une galerie. Laquelle prends-tu ?' : 'Le chemin se sépare. Quelle galerie prends-tu ?');
-      if (await ask(it, true)) { sfx('tap'); $('.cro').classList.add('mwalk'); return Promise.race([voiceEnd(850), wait(2600)]); }
+      room(null, null, it.t === 'l' ? 'Une voix monte d\'un tunnel. Lequel prends-tu ?' : 'La voie se sépare. Quel tunnel prends-tu ?', Math.min(4, it.opts.length));
+      if (await ask(it, true)) {
+        const O = $$('.mfork .opt'), i = Math.max(0, O.findIndex(o => o.classList.contains('ok'))), n = O.length, dir = n < 2 ? 0 : i === 0 ? -1 : i === n - 1 ? 1 : 0, sp = SPOTS[Math.min(4, n)][i];
+        O[i]?.classList.add('go'); if (sp) $('.mcave').style.transformOrigin = `${sp[0] / 4}% ${(sp[1] - sp[3] * .4) / 1.7}%`; $('.cro').classList.add('mwalk'); sfx('creak'); await wait(520);
+        R.rode = true; return go({ dir, sign: good(it), until: heard(1200), ms: 1500 });
+      }
       $('.mnart').classList.add('mfall'); sfx('bash'); blow(); return next(R.can ? 'Faire demi-tour' : 'Il fait noir…');
     },
     // Kobold voleur : il pose une question, n'importe laquelle
     async thief() {
       const it = takeItem(x => !isFork(x)) || takeItem(() => true); if (!it) return;
       room('thief', pick(D.mine.say.thief)); const ok = await ask(it), L2 = pick(ok ? D.mine.say.win : D.mine.say.lose), b = $('.mbub'), k = $('.mnk');
-      if (b) b.innerHTML = line(c, L2); k?.classList.add(ok ? 'flee' : 'laugh'); if (ok) sfx('loot'); else blow();
-      setTimeout(() => { if ($('.mnfoot [data-n]')) speak(L2.k, { voice: 'm' }); }, ok ? 1500 : 1900); $('.mnart').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return next(ok ? 'Reprendre la bougie' : R.can ? 'Avancer quand même' : 'Il fait noir…');
+      if (b) { b.outerHTML = bub(L2); wireBub(L2); } k?.classList.add(ok ? 'flee' : 'laugh'); if (ok) sfx('loot'); else blow(); kob(L2, 500); $('.mnart').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return next(ok ? 'Reprendre la bougie' : R.can ? 'Avancer quand même' : 'Il fait noir…');
     },
     // Éboulement : trois étais à poser, vrai ou faux
     async rocks() {
@@ -193,7 +212,7 @@ function descend(c, only) {
         window.__azkMineOk = t ? 1 : 0; sayWord(w.km); $('[data-w]').onclick = () => sayWord(w.km);
         const v = await new Promise(r => $$('[data-v]').forEach(b => b.onclick = () => r(+b.dataset.v))), ok = !!v === t; st.push(ok); $$('[data-v]').forEach(b => { b.disabled = true; });
         sfx(ok ? 'ok' : 'ko'); word(w, ok); if (!ok) bad++; $(`.mbeams i:nth-child(${i + 1})`).className = ok ? 'ok' : 'ko';
-        $('.crmsg').innerHTML = ok ? '<span>L\'étai tient bon.</span>' : `<span>${wd(c, w.km)} = <b>${esc(w.fr)}</b></span>`; $('.crmsg').className = 'crmsg ' + (ok ? 'ok' : 'ko'); if (!ok) sayWord(w.km); await wait(ok ? 750 : 2100);
+        $('.crmsg').innerHTML = ok ? '<span>L\'étai tient bon.</span>' : `<span>${wd(c, w.km)} = <b>${esc(w.fr)}</b></span>`; $('.crmsg').className = 'crmsg ' + (ok ? 'ok' : 'ko'); if (!ok) sayWord(w.km); await heard(ok ? 750 : 2100, 4000);
       }
       if (bad > 1) { $('.mnart').classList.add('mfall'); sfx('bash'); blow(); return next(R.can ? 'Se dégager' : 'Il fait noir…'); }
     },
@@ -208,7 +227,7 @@ function descend(c, only) {
         await new Promise(r => $$('.mwall button').forEach(b => b.onclick = () => {
           const g = grid[+b.dataset.i]; if (g === w) { sfx('hit'); b.classList.add('gone'); b.style.setProperty('--gc', pick(D.mine.finds).c); sayWord(w.km); if (miss) wrongWord(w); else word(w, true); return r(); }
           if (!miss) bad++; miss = true; sfx('ko'); b.classList.remove('crshake'); void b.offsetWidth; b.classList.add('crshake'); if (bad > 1) { const t = $(`.mwall [data-i="${grid.indexOf(w)}"]`); t.classList.add('hint'); }
-        })); await wait(700);
+        })); await heard(700, 4000);
       }
       if (bad > 1) { sfx('bash'); blow(); $('.mask').innerHTML = 'Ton pic a ricoché : une bougie tombe.'; return next(R.can ? 'Continuer' : 'Il fait noir…'); } W.filter(w => !Q.includes(w)).forEach(w => w.key ? S.W.push(w) : 0); await wait(300);
     },
@@ -216,7 +235,7 @@ function descend(c, only) {
     async chest() {
       const W = takeWords(4); if (W.length < 4) return ROOMS.thief(); room(null, null, 'Un coffre oublié. Remets les paires ensemble pour l\'ouvrir.');
       const n = await new Promise(r => { let miss = 0; window.__azkItem = { t: 'p', pairs: W.map(w => [w.km, w.fr]) }; window.__azkAnswer = ok => r(ok ? 0 : 3); renderItem($('#ex'), window.__azkItem, { ...UI.ctx(c), done: () => r(miss), onMiss: () => { miss++; sfx('hit'); } }); });
-      if (n < 2) { sfx('loot'); W.forEach(w => word(w, true)); $('#ex').innerHTML = `<div class="center mchest">${icon('g_open_treasure_chest', { size: 110, color: '#ffd24a' })}</div>`; return wait(1100); }
+      if (n < 2) { sfx('loot'); W.forEach(w => word(w, true)); $('#ex').innerHTML = `<div class="center mchest">${icon('g_open_treasure_chest', { size: 110, color: '#ffd24a' })}</div>`; return heard(1100, 4000); }
       W.slice(2).forEach(w => word(w, true)); W.slice(0, 2).forEach(wrongWord); blow(); return next(R.can ? 'La serrure cède quand même' : 'Il fait noir…');
     },
     // Dent-d'Or : quatre coups, avec toutes sortes de questions
@@ -224,19 +243,20 @@ function descend(c, only) {
       const say = pick(D.mine.say.boss); let hp = 4; UI.scene('boss');
       while (hp > 0 && R.can > 0) {
         const it = takeItem(() => true); if (!it) break; room('boss', hp === 4 ? say : null, `Dent-d'Or ${'●'.repeat(hp)}${'○'.repeat(4 - hp)}`);
-        if (await ask(it)) { hp--; sfx('hit'); $('.mnk').classList.add('ouch'); if (hp) await wait(1100); } else { blow(); await next(R.can ? 'Encore !' : 'Il fait noir…'); }
+        if (await ask(it)) { hp--; sfx('hit'); $('.mnk').classList.add('ouch'); if (hp) await heard(1200); } else { blow(); await next(R.can ? 'Encore !' : 'Il fait noir…'); }
       }
-      UI.scene('dungeon'); if (!R.can) return; const l = D.mine.say.bosslose[0]; $('.mbub')?.remove(); $('.mnart').insertAdjacentHTML('beforeend', `<div class="mbub">${line(c, l)}</div>`); $('.mnk')?.classList.add('flee'); speak(l.k, { voice: 'm' }); sfx('epic');
+      UI.scene('dungeon'); if (!R.can) return; const l = D.mine.say.bosslose[0]; $('.mbub')?.remove(); $('.mnart').insertAdjacentHTML('beforeend', bub(l)); wireBub(l); $('.mnk')?.classList.add('flee'); kob(l, 500); sfx('epic');
       const v = Math.round((60 + L * 5) * (rich ? 1 : .4)); R.pot += v; hud(); return next('Prendre son trésor');
     } };
   const same = (a, b) => a.split(/[,(]/)[0].trim() === b.split(/[,(]/)[0].trim();
   const word = (w, ok) => { if (ok) right(w.key, null); else wrong(w.key, null); if (w.k) memAnswer(c, w.k, ok); }, wrongWord = w => { wrong(w.key, null); if (w.k) memAnswer(c, w.k, false); };
   const plan = f => { const P = ['fork', 'thief', pick(['rocks', 'vein']), pick(['fork', 'thief', 'chest'])]; const o = shuffle(P); return f % 3 === 0 ? [...o, 'boss'] : o; };
   async function run() {
+    await go({ dive: true, ms: 1700 }); if (R.out) return;
     while (R.can > 0) {
       R.rooms = plan(R.floor); R.err = 0;
-      for (R.room = 0; R.room < R.rooms.length && R.can > 0; R.room++) { if (R.out) return; await ROOMS[R.rooms[R.room]](); if (R.out) return; }
-      if (R.can <= 0) break; R.done = R.floor; const x = await landing(); if (R.out) return; if (!x) return finish('up'); R.floor++;
+      for (R.room = 0; R.room < R.rooms.length && R.can > 0; R.room++) { if (R.out) return; R.rode = false; await ROOMS[R.rooms[R.room]](); if (R.out) return; turn++; if (!R.rode && R.can > 0 && R.room < R.rooms.length - 1) await go({ until: kv ? null : heard(0, 3500) }); if (R.out) return; }   // la phrase en cours se termine dans le tunnel
+      if (R.can <= 0) break; R.done = R.floor; const x = await landing(); if (R.out) return; if (!x) return finish('up'); R.floor++; await go({ dive: true, ms: 1700 }); if (R.out) return;
     }
     finish('dark');
   }
@@ -245,8 +265,9 @@ function descend(c, only) {
     const f = R.floor, F = floorOf(f), N = floorOf(f + 1), relight = !R.err && R.can < R.max; if (relight) R.can++;
     const mt = rich ? { [f % 3 === 0 ? 'scroll' : f % 2 ? 'iron' : 'stone']: f % 3 === 0 ? 2 : 1 } : {}; Object.entries(mt).forEach(([k, v]) => { R.mats[k] = (R.mats[k] || 0) + v; }); if (f > m.deep) { m.deep = f; saveLocal(); }
     sfx(R.err ? 'loot' : 'epic'); const now = Math.round(R.pot * multOf(f)), then = Math.round(R.pot * multOf(f + 1));
-    frame({ b: F.c }, `Palier ${f}`, `<div class="mntop"></div><div class="mnart shaft">${caveArt(N, f * 31)}<div class="mdark"></div><div class="mlift">${bare('g_hole_ladder', '#ffe09a', 96)}</div></div>
+    frame({ b: F.c }, `Palier ${f}`, `<div class="mntop"></div><div class="mnart shaft">${caveArt(N, f * 31, '', 0)}<div class="mdark"></div><div class="mlift">${bare('g_hole_ladder', '#ffe09a', 96)}</div></div>
       <p class="center">${R.err ? `${R.err} erreur${R.err > 1 ? 's' : ''} à cet étage.` : relight ? '<b style="color:#ffe09a">Étage sans erreur : une bougie se rallume !</b>' : '<b style="color:#ffe09a">Étage sans erreur !</b>'} <span class="muted">${R.healed} bougie${R.healed > 1 ? 's' : ''} reprise${R.healed > 1 ? 's' : ''}.</span></p>
+      ${Object.keys(R.finds).length ? `<div class="mfinds"><small>Dans ton sac</small>${Object.entries(R.finds).map(([k, n]) => { const o = D.mine.finds[k]; return `<span>${nugSVG(o.c, 20)}<b>${n}</b> <span class="km">${o.km}</span>${trl(c) ? ` <i class="tr">${esc(translit(o.km))}</i>` : ''}${hard(c) ? '' : ` ${esc(o.fr)}`}</span>`; }).join('')}</div>` : ''}
       <button class="mchoice up" data-up>${bare('g_mine_wagon', '#8be59a', 40)}<span><b>Remonter</b><small>avec ${money(now)}${matTxt(R.mats)}</small></span></button>
       <button class="mchoice down" data-down style="--nc:${N.c}">${bare('g_hole_ladder', N.c, 40)}<span><b>Étage ${f + 1} : ${hard(c) ? `<span class="km">${N.km}</span>` : esc(N.fr)}</b><small>ton sac vaudrait ${money(then)}${(f + 1) % 3 === 0 ? ' · Dent-d\'Or t\'y attend' : ''}</small></span></button>
       <p class="small muted center">${R.can === 1 ? 'Il ne te reste qu\'une bougie. Si elle s\'éteint, tu perds la moitié du sac.' : `Encore ${R.can} bougies pour voir clair.`}</p>`, quit);
@@ -256,7 +277,7 @@ function descend(c, only) {
   /* ---- retour à l'air libre ---- */
   async function finish(how) {
     if (R.out) return; R.out = true; const deep = Math.max(1, R.done), keep = how === 'up' ? multOf(deep) : .5, cp = Math.round(R.pot * keep), G2 = [];
-    if (how === 'dark') { const l = D.mine.say.dark[0]; frame({ b: '#3a2a1a' }, 'Plus de lumière', `<div class="mnart night"><div class="meyes">${Array.from({ length: 7 }, (_, i) => `<i style="left:${8 + i * 13}%;top:${20 + (i * 37) % 55}%;--d:${i * .4}s"></i>`).join('')}</div><div class="mbub">${line(c, l)}</div></div><p class="center">Tu remontes à tâtons. La moitié du sac est restée en bas, mais tes erreurs soignées restent soignées.</p><button class="btn block" data-n>Remonter à l'air libre</button>`, () => $('[data-n]').click()); $('.cro').classList.add('mine'); sfx('roar'); speak(l.k, { voice: 'm' }); await new Promise(r => { $('[data-n]').onclick = r; }); }
+    if (how === 'dark') { const l = D.mine.say.dark[0]; frame({ b: '#3a2a1a' }, 'Plus de lumière', `<div class="mnart night"><div class="meyes">${Array.from({ length: 7 }, (_, i) => `<i style="left:${8 + i * 13}%;top:${20 + (i * 37) % 55}%;--d:${i * .4}s"></i>`).join('')}</div><div class="mbub">${line(c, l)}</div></div><p class="center">Tu remontes à tâtons. La moitié du sac est restée en bas, mais tes erreurs soignées restent soignées.</p><button class="btn block" data-n>Remonter à l'air libre</button>`, () => $('[data-n]').click()); $('.cro').classList.add('mine'); sfx('roar'); kob(l, 300); await new Promise(r => { $('[data-n]').onclick = r; }); }
     if (how !== 'up') Object.keys(R.mats).forEach(k => { R.mats[k] = Math.floor(R.mats[k] / 2); });
     c.copper += cp; const mats = giveMats(c, R.mats); c._healed = R.healed; c._rev = R.rev;
     const out = UI.finish(c, { healed: R.healed, ok: R.ok, ko: R.ko, floors: how === 'up' ? R.done : how === 'quit' ? 0 : Math.max(0, R.done - 1), types: R.types });
