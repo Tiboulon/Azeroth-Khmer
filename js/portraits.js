@@ -158,8 +158,12 @@ function body(r, cloth, skin, dk) {
 }
 
 // Accessoires : dessinés par-dessus la tête. Ceux de COVER cachent les cheveux.
-const COVER = ['helm', 'helmH', 'hood', 'hat', 'straw', 'tophat', 'bicorne', 'cap', 'bandana', 'hard'];
+const COVER = ['helm', 'helmH', 'hood', 'hat', 'straw', 'tophat', 'bicorne', 'cap', 'bandana', 'hard', 'toque'];
 const ACC = {
+  // métiers : la toque du chef, le miroir du docteur, le bandage du blessé
+  toque: ({ T, X }) => `<path d="M${51 - X} ${T + 9}L${49 - X} ${T - 7}Q${39 - X} ${T - 13} ${46 - X} ${T - 22}Q${50 - X + 3} ${T - 32} 44 ${T - 27}Q50 ${T - 35} 57 ${T - 27}Q${49 + X - 1} ${T - 32} ${54 + X} ${T - 21}Q${61 + X} ${T - 13} ${51 + X} ${T - 7}L${49 + X} ${T + 9}Q50 ${T + 4} ${51 - X} ${T + 9}Z" fill="#fffdf6" stroke="#5a544a" stroke-width="1.6"/><path d="M${49 - X} ${T - 6}Q50 ${T - 11} ${51 + X} ${T - 6}M43 ${T - 12}Q41 ${T - 18} 43 ${T - 23}M57 ${T - 12}Q59 ${T - 18} 57 ${T - 23}" fill="none" stroke="#b8b0a0" stroke-width="1.6" stroke-linecap="round"/>`,
+  mirror: ({ T, X }) => `<path d="M${50 - X} ${T + 11}Q50 ${T + 5} ${50 + X} ${T + 11}" fill="none" stroke="#2a2430" stroke-width="3.4"/><circle cx="55" cy="${T + 5}" r="7.5" fill="#e6eef4" stroke="#2a2430" stroke-width="1.6"/><circle cx="55" cy="${T + 5}" r="2" fill="#2a2430"/><path d="M50.500 ${T + 2}q2 -3 5 -3" stroke="#fff" stroke-width="1.6" fill="none"/>`,
+  plaster: ({ T, X, Y }) => `<path d="M${50 - X - 2} ${T + 13}Q50 ${T + 3} ${50 + X + 2} ${T + 9}L${50 + X + 1} ${T + 1}Q50 ${T - 7} ${50 - X - 1} ${T + 4}Z" fill="#fbf4e2" stroke="#5a544a" stroke-width="1.5"/><path d="M${50 - X} ${T + 9}Q50 ${T - 1} ${50 + X + 1} ${T + 5}" fill="none" stroke="#c9bc9c" stroke-width="1.3"/><path d="M${50 + X - 7} ${Y + 8}l9 5m-1 -7l-7 9" stroke="#e8b98a" stroke-width="3" stroke-linecap="round"/>`,
   goggles: ({ T, X }, c = '#8a5a2a') => `<path d="M${50 - X} ${T + 9}Q50 ${T + 3} ${50 + X} ${T + 9}" fill="none" stroke="${c}" stroke-width="4"/>${[-8, 8].map(d => `<circle cx="${50 + d}" cy="${T + 6}" r="6.500" fill="#8fd8f0" stroke="#d8a83a" stroke-width="2.6"/><path d="M${47 + d} ${T + 4}l3 -2" stroke="#fff" stroke-width="1.5"/>`).join('')}`,
   glasses: ({ Y, dx }) => [-dx, dx].map(d => `<circle cx="${50 + d}" cy="${Y}" r="5.600" fill="#fff" fill-opacity=".18" stroke="#d8b050" stroke-width="1.5"/>`).join('') + `<path d="M${50 - dx + 5.6} ${Y}h${dx * 2 - 11.2}" stroke="#d8b050" stroke-width="1.5"/>`,
   monocle: ({ Y, dx }) => `<circle cx="${50 + dx}" cy="${Y}" r="5.600" fill="#fff" fill-opacity=".2" stroke="#e8c050" stroke-width="1.7"/><path d="M${50 + dx + 4} ${Y + 4}q4 14 2 26" fill="none" stroke="#e8c050" stroke-width="1"/>`,
@@ -197,4 +201,11 @@ export function portrait(info, name, { size = 56 } = {}) {
     + face(r, sex, skin, dk, hair, H, h) + beard(r, sex, hair, H, h) + (cover && r !== 'tauren' ? '' : hairFront(r, sex, hair, H, h))
     + acc.map(([a, c]) => ACC[a] ? ACC[a](at, c) : '').join('')
     + `</g><circle cx="50" cy="50" r="47" fill="none" stroke="${ring}" stroke-width="3"/></svg>`;
+}
+// La tête seule (sans rond ni épaules), pour les scènes animées de la cuisine et de l'infirmerie. Le centre du visage est à (60, 73) dans un cadre 120 × 120.
+export function bust(info, name, extra = []) {
+  const r = RACES[info?.race] ? info.race : 'human', sex = info?.sex === 'f' ? 'f' : 'm', L = info?.look || {}, R = RACES[r], h0 = hash(name || r), h = L.st ?? h0, H = HEAD[r];
+  const skin = L.skin || pick(R.skin, h0, 0), hair = L.hair || pick(R.hair, h0, 1), dk = shade(skin, .62), acc = [...(L.acc || []), ...extra].map(a => a.split(':')), cover = acc.some(([a]) => COVER.includes(a));
+  const at = { X: H.rx, T: H.cy - H.ry, C: H.cy, Y: H.cy - 2, M: H.cy + H.ry * .55, dx: r === 'gnome' ? 8 : r === 'goblin' ? 7.5 : 7 };
+  return { skin, dk, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -26 120 120">${hairBack(r, sex, hair, H, h)}<rect x="45" y="65" width="10" height="16" fill="${skin}" stroke="${dk}"/>${ears(r, skin, dk, H)}<ellipse cx="50" cy="${H.cy}" rx="${H.rx}" ry="${H.ry}" fill="${skin}" stroke="${dk}" stroke-width="1.2"/>${face(r, sex, skin, dk, hair, H, h)}${beard(r, sex, hair, H, h)}${cover && r !== 'tauren' ? '' : hairFront(r, sex, hair, H, h)}${acc.map(([a, c]) => ACC[a] ? ACC[a](at, c) : '').join('')}</svg>` };
 }

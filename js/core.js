@@ -370,6 +370,17 @@ const FX = {
   splash: (A, o, t) => { noiseLayer(A, o, t, { dur: .5, vol: .3, f: 2600, to: 500, q: .6, att: .01, rel: .3 }); thud(A, o, t, { vol: .22, f: 95 }); noiseLayer(A, o, t + .16, { dur: .45, vol: .1, f: 4200, to: 1500, q: .8, att: .05, rel: .3 }); },
   plop: (A, o, t) => { tone(A, o, t, 420, { dur: .16, vol: .13, to: 900 }); noiseLayer(A, o, t + .02, { dur: .22, vol: .1, f: 1800, to: 600, q: .8, att: .01, rel: .15 }); },
   reelc: (A, o, t) => { metal(A, o, t, { base: 3100, vol: .022, dec: .03 }); },
+  // cuisine : grésillement, pilon, poêlée qui saute, cloche d'argent et sonnette du service, bouchée
+  sizz: (A, o, t) => { noiseLayer(A, o, t, { dur: .6, vol: .12, f: 5200, to: 3600, q: .7, att: .02, rel: .45 }); },
+  pound: (A, o, t) => { thud(A, o, t, { vol: .3, f: 118 }); noiseLayer(A, o, t, { dur: .07, vol: .12, f: 900, q: .8, att: .002, rel: .05 }); },
+  clink: (A, o, t) => { metal(A, o, t, { base: 1250, vol: .12, dec: .12 }); },
+  toss: (A, o, t) => { noiseLayer(A, o, t, { dur: .3, vol: .17, f: 700, to: 2600, q: 1.1, att: .08, rel: .16 }); },
+  cloche: (A, o, t) => { metal(A, o, t + .28, { base: 1700, vol: .12, dec: .25 }); [.46, .56, .66, .76, .86].forEach((d, i) => metal(A, o, t + d, { base: 2100 + i * 60, vol: .04 + i * .01, dec: .05 })); },
+  bell: (A, o, t) => { [0, .13].forEach(d => tone(A, o, t + d, 2349, { partials: BELL, dur: .9, vol: .07 })); noiseLayer(A, o, t, { dur: .4, vol: .07, f: 2400, to: 6000, q: .7, att: .02, rel: .3 }); },
+  munch: (A, o, t) => { [0, .07].forEach(d => noiseLayer(A, o, t + d, { dur: .06, vol: .1, f: 1500 + d * 4000, q: 1.2, att: .004, rel: .04 })); },
+  // secourisme : ciseaux, tissu qu'on déroule
+  snip: (A, o, t) => { [0, .11].forEach(d => { metal(A, o, t + d, { base: 3400, vol: .03, dec: .04 }); noiseLayer(A, o, t + d, { dur: .05, vol: .05, f: 5200, q: 1, att: .003, rel: .03 }); }); },
+  cloth: (A, o, t) => { noiseLayer(A, o, t, { dur: .34, vol: .09, f: 2200, to: 900, q: .6, att: .05, rel: .2 }); },
   creak: (A, o, t) => { tone(A, o, t, 95, { type: 'sawtooth', dur: .09, vol: .05, to: 70 }); hiss(A, o, t, { dur: .07, vol: .04, f: 1800 }); },
   ko: (A, o, t) => { tone(A, o, t, 220, { type: 'sawtooth', dur: .18, vol: .07, to: 150 }); hiss(A, o, t, { dur: .12, vol: .05, f: 400 }); },
   hit: (A, o, t) => { tone(A, o, t, 140, { type: 'sine', dur: .25, vol: .25, to: 55 }); hiss(A, o, t, { dur: .1, vol: .12, f: 900, type: 'lowpass' }); },

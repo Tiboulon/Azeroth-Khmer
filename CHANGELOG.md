@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.115.0 — Cuisine et Secourisme en scènes animées
+*25 décembre 2026*
+
+- Cuisine : ton héros est maintenant aux fourneaux, dans sa couleur de classe. Au gril, il retourne le poisson en l'air sous l'œil du chef ; au mortier, il écrase chaque ingrédient à coups de pilon ; au wok, tout saute dans les flammes ; à la marmite, il remue ce que tu y jettes.
+- À la fin, une cloche d'argent se lève sur ton plat, avec tes étoiles. S'il est raté, gare à la fumée. Et si tu le manges tout de suite, tu le vois disparaître bouchée après bouchée.
+- Les 20 plats, tous les ingrédients et les bandages ont leur propre dessin, aussi dans les carnets de recettes et dans la Réserve.
+- L'accueil de la Cuisine montre ta cuisine et tes plats prêts ; l'auberge montre ses clients : ceux qui attendent, ceux qui se régalent, et ceux qui sont repartis déçus.
+- Ton tablier et ta toque se voient sur ton héros dès que tu les gagnes.
+- Secourisme : la tente du docteur, avec des blessés tant qu'il te reste des erreurs à soigner. Ils se lèvent quand tu reviens de la Mine. Chaque bandage se déroule, se coupe et se roule sous tes yeux.
+- En donjon, le bandage s'enroule autour de ton héros et te montre les points de vie rendus.
+- Les règles, les chronos et les récompenses n'ont pas changé.
+- Corrigé : quitter un plat au mortier ou au wok puis en relancer un aussitôt pouvait bloquer la partie.
+
 ## 0.114.0 — La pêche prend vie
 *25 décembre 2026*
 
