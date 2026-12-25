@@ -112,10 +112,6 @@ export const TIERS = [[50, 'Mémoire vive'], [150, 'Gardien des mots'], [300, 'M
 export function memTier(c) { const n = memSolid(c); let up = null; while ((c.memT || 0) < TIERS.length && n >= TIERS[c.memT || 0][0]) { up = TIERS[c.memT || 0]; c.memT = (c.memT || 0) + 1; } if (up) saveLocal(); return up; }
 
 /* ---------- Écrans ---------- */
-export function memBarHTML(c) {   // partie A2 : la carte n'a pas de tuiles d'outils
-  if (!memOpen(c) || !c.mem) return ''; const n = memDue(c).length, none = !known(c).length; if (none) return '';
-  return `<button class="pathbar" data-mem style="--pc:#e8c36a">${icon('sp_glyph', { frame: false, size: 30, color: '#e8c36a' })}<span class="grow"><span class="small muted">La Stèle</span><b>${n ? `${Math.min(n, SESSION)} mot${n > 1 ? 's' : ''} à raviver` : 'Tous tes mots tiennent'}</b></span><i class="chev">›</i></button>`;
-}
 let face = null, sel = null;
 const when = d => { const n = d - dayNum(); return n <= 0 ? 'à raviver' : n === 1 ? 'revient demain' : n < 14 ? `revient dans ${n} jours` : n < 60 ? `revient dans ${Math.round(n / 7)} semaines` : `revient dans ${Math.round(n / 30)} mois`; };
 export function memView(keep) {

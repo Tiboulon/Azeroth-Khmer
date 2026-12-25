@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.112.0 — Une Carte plus légère
+*25 décembre 2026*
+
+- 🗺️ Les unités se voient dès l'ouverture : l'affiche « Continuer », une seule rangée de quatre raccourcis, puis les leçons. C'est la même disposition en A1, en A2 et en Nouvelle Partie+.
+- ➕ « Plus » range ce qui sert moins souvent : Grimoire, Écriture, Alphabet. Sa pastille rouge signale les nouveautés.
+- ◆ Le mode est une étiquette à côté du titre des unités : touche-la pour en changer.
+- ✨ « Prochaine nouveauté » passe sous les unités.
+
 ## 0.111.1 — La Mine répond, et son kobold a changé de tête
 *24 décembre 2026*
 

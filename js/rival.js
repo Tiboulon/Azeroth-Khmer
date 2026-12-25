@@ -102,11 +102,6 @@ export function playScene(c, id) {
 }
 
 /* ---------- Le Journal du Rival : ce qu'on a vécu, à revoir quand on veut ---------- */
-export function journalHTML(c) {
-  const L = sceneList(c).filter(s => c.ng.story[s.id]); if (!L.length) return '';
-  const n = L.filter(s => s.ch).length, w = c.ng.story.words?.length || 0;
-  return `<button class="pathbar rvbar" data-rival style="--pc:#b06cff"><span class="rvmini">${rFace(c.ng.rival, 44)}</span><span class="grow"><span class="small muted">Journal du Rival</span><b>${n} chapitre${n > 1 ? 's' : ''} sur 5</b>${w ? `<span class="small muted">${w} mot${w > 1 ? 's' : ''} rendu${w > 1 ? 's' : ''}</span>` : ''}</span><i class="chev">›</i></button>`;
-}
 export async function journalView(c, modal) {
   const L = sceneList(c), hard = c.ng.mode === 'hard', alt = s => s.if != null && c.ng.story.pick?.fin !== s.if, nm = s => hard ? s.km : c.ng.rival.sex === 'f' && s.titleF || s.title, w = c.ng.story.words || [];
   const p = modal(`<div class="center rvmini big">${figure(c.ng.rival)}</div><h2 class="center">Journal du Rival</h2>${w.length ? `<p class="center small muted">Mots rendus</p><p class="center km">${w.map(esc).join(' · ')}</p>` : ''}

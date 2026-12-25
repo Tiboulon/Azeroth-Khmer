@@ -85,11 +85,8 @@ function lustre(k) {
 const lusK = c => { const m = mineOf(c), nx = D.mine.miles[m.pk], pv = m.pk ? D.mine.miles[m.pk - 1].n : 0; return nx ? Math.floor((m.n - pv) / (nx.n - pv) * 12) : 12; };
 
 /* ---------- Entrée ---------- */
-export function mineBanner(c, errs) {
-  if (!D.mine) return '';
-  const m = c.mine || { n: 0 }, tok = UI.token?.(c);
-  return `<button class="wban mban" data-review style="--wc:#ffb84a">${caveArt(D.mine.floors[0], 3, 'bgart')}<span class="pshade"></span><span class="mpeek">${kobold()}</span><span class="grow"><b class="ut">La Mine aux erreurs</b><span class="small">${errs ? `Les kobolds t'ont volé <b>${errs} bougie${errs > 1 ? 's' : ''}</b>` : 'Plus rien à toi en bas… sauf leur or'}</span>${tok ? `<span class="small mtok">${bare('token', '#ffd24a', 15)} 3 étages remontés = +1 jeton</span>` : m.deep ? `<span class="small mtok">Record : étage ${m.deep}</span>` : ''}</span><i>›</i></button>`;
-}
+// la tête du kobold, pour le raccourci de la Carte
+export const koboldHead = () => `<span class="mqk">${kobold()}</span>`;
 const G = { b: '#ffb84a' };
 export function mineView(only) {
   const c = UI.enter(), m = mineOf(c), errs = Object.keys(c.errors).length, nx = D.mine.miles[m.pk], pv = m.pk ? D.mine.miles[m.pk - 1].n : 0, rich = m.day?.d === today() ? Math.max(0, RICH - m.day.n) : RICH;

@@ -15,14 +15,14 @@ import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } 
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
-import { setMineUI, mineView, mineBanner } from './mine.js';
-import { memLost, memShare, setMemUI, memView, memBarHTML, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
+import { setMineUI, mineView, koboldHead } from './mine.js';
+import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
 import { letterView } from './letter.js';
-import { playScene, journalHTML, journalView, rFace } from './rival.js';
+import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
@@ -455,30 +455,49 @@ function unitTile(c, p, seal = '') {
   const u = D.unitById[p.id], open = u && unitUnlocked(c, D.units.indexOf(u)), done = u && unitDone(c, u), st = !u ? 'soon' : done ? 'done' : open ? 'cur' : lvlLocked(c, D.units.indexOf(u)) ? 'lvl lock' : 'lock', n = done && unitStars(c, u);
   return `<button class="u3 ${st}" ${open ? `data-unit="${p.id}"` : `data-shut="${st}"`} aria-label="${esc(p.code)} · ${esc(p.title)}">${artOf(c, p)}<span class="u3s">${st === 'done' ? `<em>★ ${n}/${u.quests.length * 3}</em>` : st === 'cur' ? '<em class="go">En cours</em>' : `<em class="lk">${icon('lock', { frame: false, size: 11, color: '#cfc4ae' })} niv. ${p.levels[0]}</em>`}</span><span class="u3t"><i>${esc(p.code)}</i><b>${esc(p.title).replace(/ ([!?:;…])/g, '\u00a0$1')}</b></span>${seal}</button>`;
 }
-// la Mine aux erreurs : une bannière sur la carte, dès que le héros a assez de mots
-const mineOn = c => !!D.mine && !!c.mem && Object.keys(c.mem).length >= 12, mineBar = c => { const n = Object.keys(c.errors).length; return mineOn(c) && (n || c.mine) ? mineBanner(c, n) : ''; };
-// raccourcis du haut de la Carte : révision, écriture, alphabet, grimoire
-function mapTools(c, scriptDone) {
-  const errs = Object.keys(c.errors).length, G = gramPts(), gn = G.filter(g => gramGot(c, g)).length, S = abcState(c), out = [];
-  const t = (attr, ic, name, sub, badge = '') => out.push(`<button class="mqt" ${attr}>${ic}<b>${name}</b><span class="small muted">${sub}</span>${badge ? `<em class="bnew">${badge}</em>` : ''}</button>`);
-  const tk = errs && bgOpenFor(c) && c.pvp.revDay !== today();
-  if (memOpen(c) && c.mem) { const n = memDue(c).length; t('data-mem', icon('sp_glyph', { frame: false, size: 28, color: '#e8c36a' }), 'La Stèle', n ? `${Math.min(12, n)} à raviver` : 'tout tient', n ? (n > 12 ? '12' : n) : ''); }
-  else if (errs && !mineOn(c)) t('data-review', icon('review', { frame: false, size: 28, color: '#8fd0ff' }), 'Révision', `${errs} point${errs > 1 ? 's' : ''}`);
-  if (!c.scriptSkip || scriptDone) {
-    t('data-script', icon('script', { frame: false, size: 28, color: '#c9a8ff' }), 'Écriture', `${scriptDone}/7`);
-    t('data-abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length ? (S.fresh.length > 9 ? '9+' : S.fresh.length) : '');
-  }
-  if (gn) t('data-grim', icon('w_book', { frame: false, size: 28, color: '#e0b34a' }), 'Grimoire', `${gn}/${G.length}`);
-  return (out.length ? `<div class="qtools mq${out.length}">${out.join('')}</div>` : '') + mineBar(c) + (tk && !mineOn(c) ? `<button class="tokline small" data-review>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} 3 ★ en révision = +1 jeton</button>` : '');
+// Le haut de la Carte tient sur un écran : l'affiche, UNE rangée de quatre raccourcis, puis les unités.
+// Toute nouvelle fonction s'ajoute à cette liste, dans l'ordre d'importance : au-delà de quatre, elle va sous « Plus ».
+const mineOn = c => !!D.mine && !!c.mem && Object.keys(c.mem).length >= 12;
+function dockList(c) {
+  const errs = Object.keys(c.errors).length, G = gramPts(), gn = G.filter(g => gramGot(c, g)).length, S = abcState(c), sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length, L = [];
+  const ic = (n, color) => icon(n, { frame: false, size: 28, color }), add = (k, i, name, sub, badge = 0) => L.push({ k, i, name, sub, badge }), pl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+  const jeton = errs && bgOpenFor(c) && c.pvp.revDay !== today();
+  if (memOpen(c) && c.mem && Object.keys(c.mem).length) { const n = memDue(c).length; add('mem', ic('sp_glyph', '#e8c36a'), 'La Stèle', n ? `${Math.min(12, n)} à raviver` : 'tout tient', Math.min(12, n)); }
+  if (mineOn(c) && (errs || c.mine)) add('mine', koboldHead(), 'La Mine', errs ? pl(errs, 'bougie') : 'de l\'or en bas');
+  else if (errs) add('mine', ic('review', '#8fd0ff'), 'Révision', jeton ? '+1 jeton' : pl(errs, 'point'));
+  if (c.ng) { const n = sceneList(c).filter(s => s.ch && c.ng.story[s.id]).length; if (n) add('rival', rFace(c.ng.rival, 30), 'Journal', `chap. ${n}/5`); }
+  const abc = [], done = [];
+  if (!c.scriptSkip || sd) { (sd < CHAPTERS.length ? abc : done).push(['script', ic('script', '#c9a8ff'), 'Écriture', `${sd}/${CHAPTERS.length}`]); (S.have.length < S.all.length ? abc : done).push(['abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length]); }
+  abc.forEach(x => add(...x));
+  if (D.heritage && (c.ng ? herPts(c) : c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', `${(c.her?.own || []).length}/12 talents`, herFree(c));
+  if (gn) add('grim', ic('w_book', '#e0b34a'), 'Grimoire', pl(gn, 'fiche'));
+  done.forEach(x => add(...x));
+  return L;
 }
+const bdg = n => n ? `<em class="bnew">${n > 9 && n !== 12 ? '9+' : n}</em>` : '';
+function dockHTML(c) {
+  const L = dockList(c), more = L.length > 4 ? L.slice(3) : [], top = more.length ? L.slice(0, 3) : L; if (!L.length) return rareHTML(c);
+  const t = o => `<button class="mqt" data-dock="${o.k}"><span class="qi">${o.i}</span><b>${o.name}</b><span class="small muted">${o.sub}</span>${bdg(o.badge)}</button>`;
+  return `<div class="qtools mq${top.length + !!more.length}">${top.map(t).join('')}${more.length ? t({ k: 'more', i: '<span class="qdots"><i></i><i></i><i></i><i></i></span>', name: 'Plus', sub: `${more.length} autres`, badge: more.reduce((a, o) => a + (o.badge || 0), 0) }) : ''}</div>${rareHTML(c)}`;
+}
+const DOCK = { mem: () => memView(), mine: () => review(), rival: c => journalView(c, modal), her: () => heritageView(), script: () => scriptView(), abc: c => openAlphabet(c).then(() => hub()), grim: c => openGrimoire(c) };
+function wireDock(c) {
+  $$('[data-dock]').forEach(b => b.onclick = () => b.dataset.dock === 'more' ? dockMore(c) : DOCK[b.dataset.dock](c));
+  $('[data-rare]')?.addEventListener('click', () => startRare(c)); $$('[data-a2mode]').forEach(b => b.onclick = () => a2Choice());
+}
+function dockMore(c) {
+  modal(`<h2>Plus</h2><div class="plist">${dockList(c).slice(3).map(o => `<button class="prow on dkr" data-dkr="${o.k}"><span class="dki">${o.i}</span><span class="grow"><b>${o.name}</b><span class="small muted">${o.sub}</span></span>${bdg(o.badge) || '<i class="chev">›</i>'}</button>`).join('')}</div>`, [{ t: 'Fermer' }]);
+  $$('[data-dkr]').forEach(b => b.onclick = () => { b.closest('.modal-bg').remove(); DOCK[b.dataset.dkr](c); });
+}
+// le mode de la partie : une pastille dans le titre des unités
+const modeChip = M => M ? `<button class="mchip" data-a2mode style="--mc:${M.c}" aria-label="Changer de mode"><i>◆</i>${esc(M.name)}</button>` : '';
 const wideBan = (attr, art, title, sub, off, c = '') => `<button class="wban ${off ? 'off' : ''}" ${attr} ${off ? 'disabled' : ''} style="--wc:${c}">${art}<span class="pshade"></span><span class="grow"><b class="ut">${title}</b><span class="small">${sub}</span></span>${off ? icon('lock', { frame: false, size: 20, color: '#b9ad95' }) : '<i>›</i>'}</button>`;
 function mapView(c) {
-  const scriptDone = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
   if (grantFree(c)) saveLocal(); memSync(c);
   const L = D.units.filter(isA1), nd = L.filter(u => unitDone(c, u)).length;
-  let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${mapTools(c, scriptDone)}${pathBarHTML(c)}
+  let h = `${partSwitch(c, 'a1')}${stepPoster(c, nextStep(c))}${dockHTML(c)}
     <div class="mhead"><h2>${esc(fac(c, { A: 'Royaumes de l\'Est', H: 'Kalimdor' }))}</h2><span class="small muted">${nd}/${L.length} unités</span></div>
-    <div class="u3g">${L.map(u => unitTile(c, u)).join('')}</div>`;
+    <div class="u3g">${L.map(u => unitTile(c, u)).join('')}</div>${pathBarHTML(c)}`;
   if (D.exam) {
     const X = c.exam?.a1, open = examOpen(c);
     h += wideBan('data-exam', zoneArt('Baie-du-Butin'), 'DELK A1 · la Voile sanglante', `${!open ? 'Termine les unités A1-00 à A1-10 pour l\'ouvrir' : X?.best != null ? `Meilleure note : ${fmtPts(X.best)} / 100${X.passed ? ' · Admis' : ''}` : 'Quatre épreuves, 100 points'}${open && X?.date === today() ? ' · prochaine tentative demain' : ''}`, !open, RAID.c);
@@ -503,13 +522,10 @@ function wireJourney(c) {
   $$('[data-shut]').forEach(b => b.onclick = () => b.dataset.shut.startsWith('lvl') ? rescueView(c) : toast(b.dataset.shut === 'soon' ? 'Cette unité arrive bientôt.' : 'Termine d\'abord l\'unité d\'avant.'));
 }
 wire.map = c => {
-  $('[data-script]')?.addEventListener('click', scriptView);
-  $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub()));
-  $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView());
+  wireDock(c);
   $('[data-exam]')?.addEventListener('click', () => examView());
   $('[data-a2]')?.addEventListener('click', () => { c.mapPart = 'a2'; saveLocal(); a2View(); });
   wirePartSwitch(c);
-  $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
   wireJourney(c);
   fitTitles();
 };
@@ -3758,13 +3774,11 @@ async function a2Ending(c) {
 
 /* ============ Arbre d'Héritage ============ */
 const HER = c => { c.her = c.her || { own: [] }; c.her.own = c.her.own || []; return c.her; };
-function herBarHTML(c) {
-  if (!D.heritage) return '';
-  const n = (c.her?.own || []).length, f = herFree(c), H = c.her || {}, rare = herHas(c, 'rare') && H.rd !== today() ? rareOfDay(c) : null;
-  return `<button class="tokline small her ${f ? 'hot' : ''}" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${n}/12 talents${f ? ` · ${f} point${f > 1 ? 's' : ''} à placer` : herPts(c) ? '' : c.ng ? ' · un point par lettre rendue' : ' · un point par unité A2 terminée'}</span></button>
-    ${rare ? `<button class="tokline small her rarel" data-rare="${rare.u.id}">💀 <span><b>${esc(rare.name)}</b> rôde près d'ici : ${esc(rare.u.code)}, 4 questions</span></button>` : ''}`;
+// le monstre rare du jour (talent d'Héritage) : une ligne, seulement les jours où il rôde
+function rareHTML(c) {
+  const H = c.her || {}, rare = D.heritage && (c.ng || c.a2?.mode) && herHas(c, 'rare') && H.rd !== today() ? rareOfDay(c) : null;
+  return rare ? `<button class="tokline small her rarel" data-rare="${rare.u.id}">💀 <span><b>${esc(rare.name)}</b> rôde près d'ici : ${esc(rare.u.code)}, 4 questions</span></button>` : '';
 }
-function wireHerBar(c) { $('[data-her]')?.addEventListener('click', heritageView); $('[data-rare]')?.addEventListener('click', () => startRare(c)); }
 function heritageView() {
   const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = c.opts.kmAll && a2Mode(c) === 'hard', nm = o => hard && o.km ? { ...o, ...o.km } : o;
   themeOff(); goPart('a2'); tab = 'map';
@@ -4199,15 +4213,16 @@ function a2View() {
   const seal = id => { const r = c.a2.seal?.[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
   tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
 const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p.id] && unitDone(c, D.unitById[p.id])).length;
+  const ngBan = wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de personnage pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff');
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
-    <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus)}</span></span><i>Changer</i></button>
-    ${ngReady(c) ? wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de personnage pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff') : ''}${memBarHTML(c)}${mineBar(c)}${herBarHTML(c)}${pathBarHTML(c)}<div class="mhead"><h2>Partie A2</h2><span class="small muted">${nd}/${P2.length} unités</span></div>
-    <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>
-    ${prepsHTML(c)}${raidsHTML(c)}` + tabsHTML();
+    ${dockHTML(c)}${ngReady(c) && !ngChild(c) ? ngBan : ''}
+    <div class="mhead"><h2>Partie A2</h2>${modeChip(M)}<span class="small muted">${nd}/${P2.length} unités</span></div>
+    <div class="u3g">${P2.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${pathBarHTML(c)}
+    ${prepsHTML(c)}${raidsHTML(c)}${ngReady(c) && ngChild(c) ? ngBan : ''}` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   wirePartSwitch(c);
-  $('[data-a2mode]').onclick = () => a2Choice(); $('[data-ngo]')?.addEventListener('click', () => startNG(c));
-  $('[data-mem]')?.addEventListener('click', () => memView()); $$('[data-review]').forEach(b => b.onclick = () => review()); wireRaids(c); wirePreps(c); wireHerBar(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
+  wireDock(c); $('[data-ngo]')?.addEventListener('click', () => startNG(c));
+  wireRaids(c); wirePreps(c); floatGlyph(c); wirePathBar(c); if (!booting) pathNews(c).then(() => bagOffer(c));
   wireJourney(c);
   fitTitles(); scrollTo(0, 0);
 }
@@ -4226,18 +4241,15 @@ const ngEndPoster = c => { const A = c.ng.story.pick?.fin !== 1, f = c.ng.rival.
 function ngView(c) {
   setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
   setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
-  const M = A2_MODES.find(m => m.id === c.ng.mode), nx = nextStep(c), sd = CHAPTERS.filter(ch => chapterDone(c, ch.id)).length;
+  const M = A2_MODES.find(m => m.id === c.ng.mode), nx = nextStep(c);
   const act = c.ng.duel && ngAct !== 1 ? 2 : 1, P = D.ng.plan.filter(p => isA1(p) === (act === 1)), nd = P.filter(p => unitDone(c, D.unitById[p.id])).length;
   const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
   app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : ngEndPoster(c)) + `
-    ${journalHTML(c)}${mapTools(c, sd)}
-    <button class="a2m" data-a2mode style="--mc:${M.c}"><span class="grow"><b>Mode ${esc(M.name)}</b> ${kmHTML(M.km)}<span class="small muted">${esc(M.bonus.replace(/ · .*/, ''))}</span></span><i>Changer</i></button>
-    ${herPts(c) ? herBarHTML(c) : ''}${pathBarHTML(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
-    <div class="mhead"><h2>${act === 1 ? 'Acte 1' : 'Acte 2 · Les lettres'}</h2><span class="small muted">${nd}/${P.length} ${act === 1 ? 'unités' : 'lettres'}</span></div>
-    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${act === 1 ? duelBan(c, nd === P.length) : raidsHTML(c) + duelBan(c, raidsAll(c), 2)}` + tabsHTML();
-  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireHerBar(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal));
-  wireTabs(); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); $('[data-a2mode]').onclick = () => a2Choice(); $('[data-rival]')?.addEventListener('click', () => journalView(c, modal));
-  $('[data-script]')?.addEventListener('click', scriptView); $('[data-abc]')?.addEventListener('click', () => openAlphabet(c).then(() => hub())); $$('[data-review]').forEach(b => b.onclick = () => review()); $('[data-mem]')?.addEventListener('click', () => memView()); $('[data-grim]')?.addEventListener('click', () => openGrimoire(me()));
+    ${dockHTML(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
+    <div class="mhead"><h2>${act === 1 ? 'Acte 1' : 'Les lettres'}</h2>${modeChip(M)}<span class="small muted">${nd}/${P.length} ${act === 1 ? 'unités' : 'lettres'}</span></div>
+    <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${pathBarHTML(c)}${act === 1 ? duelBan(c, nd === P.length) : raidsHTML(c) + duelBan(c, raidsAll(c), 2)}` + tabsHTML();
+  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireDock(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal));
+  wireTabs(); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); 
   floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
   if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
 }
