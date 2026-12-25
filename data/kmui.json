@@ -831,7 +831,10 @@
   "Les lettres": "សំបុត្រ",
   "La voie se sépare. Quel tunnel prends-tu ?": "ផ្លូវបែកគ្នា។ អ្នកទៅផ្លូវណា?",
   "Une voix monte d'un tunnel. Lequel prends-tu ?": "មានសំឡេងមកពីរូងមួយ។ អ្នកទៅរូងណា?",
-  "Dans ton sac": "ក្នុងកាបូប"
+  "Dans ton sac": "ក្នុងកាបូប",
+  "La fonte": "ឡរំលាយរ៉ែ",
+  "pour le Bastion": "សម្រាប់បន្ទាយ",
+  "En réserve :": "នៅសល់៖"
  },
  "rx": [
   [
@@ -1993,6 +1996,26 @@
   [
    "^(\\d+) fiches?$",
    "សន្លឹក #1"
+  ],
+  [
+   "^(\\d+) minerais? en réserve$",
+   "នៅសល់រ៉ែ #1"
+  ],
+  [
+   "^(\\d+) minerais? de plus en réserve\\. Encore (\\d+) pour un lingot de fer\\.$",
+   "បានរ៉ែ #1 ទៀត។ ខ្វះ #2 ទៀតទើបបានដែក ១។"
+  ],
+  [
+   "^(\\d+) minerais?( avec ta réserve)? : (\\d+) lingots? de fer à la fonte$",
+   "រ៉ែ #1៖ រំលាយបានដែក #3"
+  ],
+  [
+   "^(\\d+) minerais?( avec ta réserve)? : encore (\\d+) pour un lingot de fer$",
+   "រ៉ែ #1៖ ខ្វះ #3 ទៀតទើបបានដែក ១"
+  ],
+  [
+   "^(\\d+) minerais = 1 fer pour le Bastion$",
+   "រ៉ែ #1 = ដែក ១ សម្រាប់បន្ទាយ"
   ]
  ],
  "lecon": [

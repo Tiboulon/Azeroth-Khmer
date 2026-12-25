@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.113.0 — La Mine : la fonte
+*25 décembre 2026*
+
+- 🔥 Tes minerais servent enfin. En remontant, ils passent au four : 10 minerais donnent 1 fer pour les bâtiments du Bastion.
+- 🎒 Ceux qui restent t'attendent en réserve pour la descente suivante. L'entrée de la Mine t'indique combien tu en as.
+- 🕯️ Si tu perds toutes tes bougies, la moitié des minerais trouvés reste en bas, comme pour l'argent.
+- ⛏️ Le minerai tombe pendant les trois premières descentes du jour, quand le filon est riche. Ensuite, tu ne trouves plus que des pièces.
+
 ## 0.112.1 — La Mine : en route dans les tunnels
 *25 décembre 2026*
 

@@ -19,6 +19,15 @@ const floorOf = n => D.mine.floors[Math.min(n, D.mine.floors.length) - 1];
 const multOf = n => D.mine.mult[Math.min(n, D.mine.mult.length) - 1];
 const mineOf = c => c.mine = c.mine || { n: 0, deep: 0, day: null, pk: 0 };
 const has = (c, k) => D.mine.miles.slice(0, mineOf(c).pk).some(m => m[k]);
+const ORE = 10;   // la fonte : tant de minerais pour un fer du Bastion
+const oreSum = o => Object.values(o || {}).reduce((a, n) => a + n, 0);
+// la fonte : le sac et la réserve passent au four ; le plus commun fond d'abord, le reste attend la prochaine descente
+function smelt(m, finds) {
+  const all = { ...(m.ore || {}) }; Object.entries(finds).forEach(([k, n]) => { if (n) all[k] = (all[k] || 0) + n; });
+  const bars = Math.floor(oreSum(all) / ORE); let burn = bars * ORE;
+  Object.keys(all).sort((a, b) => a - b).forEach(k => { const x = Math.min(all[k], burn); burn -= x; all[k] -= x; if (!all[k]) delete all[k]; });
+  m.ore = all; return bars;
+}
 const RICH = 3;   // descentes du jour avec tout le butin ; ensuite, le filon est maigre
 export const mineTitles = c => D.mine ? D.mine.miles.slice(0, c.mine?.pk || 0).filter(m => m.title).map(m => m.title) : [];
 
@@ -99,12 +108,39 @@ export function mineView(only) {
   frame(G, 'La Mine aux erreurs', `<div class="mnart big">${caveArt(D.mine.floors[0], 5)}<div class="mnk">${kobold()}</div><div class="mbub">${line(c, D.mine.say.thief[0])}</div></div>
     <p class="center mnin">${errs ? `Chaque question que tu as ratée, un kobold l'a emportée au bout d'une bougie. <b>${errs}</b> brûle${errs > 1 ? 'nt' : ''} encore en bas.` : 'Tu as repris toutes tes bougies. En bas, il reste leur or, et des mots à entretenir.'}</p>
     <button class="btn block mgo" data-go>${bare('g_hole_ladder', '#ffe9c4', 24)} Descendre</button>
-    <p class="small muted center">${rich ? `Filon riche : encore ${rich} descente${rich > 1 ? 's' : ''} aujourd'hui` : 'Filon maigre jusqu\'à demain : moins de butin, mais chaque erreur soignée compte'}</p>
+    <p class="small muted center">${rich ? `Filon riche : encore ${rich} descente${rich > 1 ? 's' : ''} aujourd'hui` : 'Filon maigre jusqu\'à demain : moins de butin et pas de minerai, mais chaque erreur soignée compte'}</p>
+    <p class="small center mres">${nugSVG('#8fb3d9', 18)}<span>${ORE} minerais = 1 fer pour le Bastion${oreSum(m.ore) ? `<br><span class="muted">En réserve : <b>${oreSum(m.ore)}</b></span>` : ''}</span></p>
     <div class="panel mlbox">${lustre(lusK(c))}<p class="center"><b>Le Lustre du Bastion</b><br><span class="small muted">${m.n} bougie${m.n > 1 ? 's' : ''} reprise${m.n > 1 ? 's' : ''}${m.deep ? ` · étage ${m.deep} atteint` : ''}</span></p>${nx ? `<div class="bar"><i style="width:${(m.n - pv) / (nx.n - pv) * 100}%"></i></div><p class="small center" style="margin:6px 0 0">À <b>${nx.n}</b> : ${esc(nx.txt)}</p>` : '<p class="small center">Toutes les bougies brillent.</p>'}</div>
-    <details class="small mrules"><summary>Les règles de la mine</summary><ul class="how"><li>Une bonne réponse reprend la bougie : l'erreur est soignée.</li><li>Une erreur souffle une de tes bougies. Sans lumière, tu perds la moitié du butin, jamais les erreurs soignées.</li><li>À chaque palier : remonter, ou descendre plus bas, où le butin vaut plus.</li><li>Un étage sans erreur rallume une bougie.</li><li>Tous les trois étages, Dent-d'Or garde son trésor.</li></ul></details>`, () => { shut(); UI.home(); });
+    <details class="small mrules"><summary>Les règles de la mine</summary><ul class="how"><li>Une bonne réponse reprend la bougie : l'erreur est soignée.</li><li>Une erreur souffle une de tes bougies. Sans lumière, tu perds la moitié du butin, jamais les erreurs soignées.</li><li>À chaque palier : remonter, ou descendre plus bas, où le butin vaut plus.</li><li>En remontant, tes minerais passent à la fonte : ${ORE} minerais donnent 1 fer pour le Bastion. Ceux qui restent t'attendent pour la prochaine descente.</li><li>Un étage sans erreur rallume une bougie.</li><li>Tous les trois étages, Dent-d'Or garde son trésor.</li></ul></details>`, () => { shut(); UI.home(); });
   $('.cro').classList.add('mine'); $('[data-go]').onclick = () => { sfx('creak'); descend(c, only); };
 }
 const line = (c, l) => `<span class="km">${esc(l.k)}</span>${trl(c) ? `<span class="tr">${esc(translit(l.k))}</span>` : ''}${hard(c) ? '' : `<small>${esc(l.fr.replace(/ ([!?])/g, '\u00a0$1'))}</small>`}`;
+
+/* ---------- La fonte ---------- */
+const oreList = o => Object.entries(o || {}).flatMap(([k, n]) => Array(n).fill(D.mine.finds[k].c));
+const furnace = () => { const br = []; for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) { const X = 14 + x * 19 - (y % 2) * 9, Y = 46 + y * 13; if (X > 4 && X < 116) br.push(`<path d="M${X} ${Y}h17v11h-17Z" fill="#fff" opacity="${((x * 7 + y * 5) % 4) * .022 + .02}"/>`); }
+  return `<svg class="mfsvg" viewBox="0 0 132 132" aria-hidden="true"><defs><linearGradient id="fub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d5a45"/><stop offset="1" stop-color="#3c211a"/></linearGradient><radialGradient id="fug" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#ffb03a"/><stop offset=".75" stop-color="#d9441a"/><stop offset="1" stop-color="#4a120a"/></radialGradient><clipPath id="fuc"><path d="M14 124V74C14 50 34 40 66 40S118 50 118 74V124Z"/></clipPath></defs>
+  <path d="M44 14H88L78 44H54Z" fill="#5b646c" stroke="#1d130d" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 10H92V17H40Z" fill="#8b9299" stroke="#1d130d" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M14 124V74C14 50 34 40 66 40S118 50 118 74V124Z" fill="url(#fub)" stroke="#1d130d" stroke-width="2.6"/><g clip-path="url(#fuc)">${br.join('')}</g>
+  <path d="M36 124V92C36 76 48 68 66 68S96 76 96 92V124Z" fill="#1a0c07" stroke="#1d130d" stroke-width="2.4"/><path class="mfglow" d="M41 124V93C41 80 51 73 66 73S91 80 91 93V124Z" fill="url(#fug)"/>
+  ${[[54, 122, 1.5], [66, 123, 2], [79, 122, 1.4]].map(([x, y, k]) => flame(x, y, k)).join('')}<path d="M8 122H124V130H8Z" fill="#4a4f55" stroke="#1d130d" stroke-width="2.4"/></svg>`; };
+const ingot = () => '<svg class="ming" viewBox="0 0 60 34" aria-hidden="true"><path d="M12 6H48L57 28H3Z" fill="#8fb3d9" stroke="#1d130d" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 6H48L45 14H15Z" fill="#d6e6f7"/><path d="M20 19H40" stroke="#54708f" stroke-width="3" stroke-linecap="round"/></svg>';
+function forgeHTML(c, had, finds, bars, left) {
+  const n = oreSum(finds), fer = D.mine.finds[2], w = `<span class="km">${fer.km}</span>${trl(c) ? ` <i class="tr">${esc(translit(fer.km))}</i>` : ''}${hard(c) ? '' : ' fer'}`;
+  return `<div class="panel mforge"><div class="mfur">${furnace()}</div><div class="grow"><b>La fonte</b><div class="oslots">${Array.from({ length: ORE }, () => '<i></i>').join('')}</div>${bars ? '<div class="mings"></div>' : ''}<p class="small">${bars ? `<b>+${bars}</b> ${w} pour le Bastion${left ? `<br><span class="muted">${left} minerai${left > 1 ? 's' : ''} en réserve</span>` : ''}` : `<span class="muted">${n} minerai${n > 1 ? 's' : ''} de plus en réserve. Encore ${ORE - left} pour un lingot de fer.</span>`}</p></div></div>`;
+}
+// les minerais tombent un à un dans la trémie ; toucher le four va droit au résultat
+async function forgeRun(c, had, finds, bars) {
+  const box = $('.mforge'); if (!box) return; const A = oreList(had), B = oreList(finds), slots = $$('.oslots i', box), rack = $('.mings', box), fur = $('.mfur', box); let n = 0, skip = c.opts.fx === false || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const put = col => { const s = slots[n % ORE]; s.style.setProperty('--c', col); s.className = 'on'; n++; if (n % ORE) return false; slots.forEach(x => { x.className = ''; }); rack?.insertAdjacentHTML('beforeend', ingot()); return true; };
+  A.forEach(put); box.onclick = () => { skip = true; }; if (!skip) await wait(650);
+  const pas = Math.max(45, Math.min(130, 1700 / B.length));
+  for (const col of B) {
+    if (!box.isConnected) return; const last = (n + 1) % ORE === 0;
+    if (!skip) { fur.insertAdjacentHTML('beforeend', `<span class="mdrop">${nugSVG(col, 20)}</span>`); const d = fur.lastElementChild; setTimeout(() => d.remove(), 420); await wait(pas); }
+    put(col); if (last && !skip) { sfx('bash'); fur.classList.remove('hit'); void fur.offsetWidth; fur.classList.add('hit'); await wait(260); }
+  }
+}
 
 /* ---------- La descente ---------- */
 const isFork = it => ['c', 'g', 'l', 'dlg', 'num'].includes(it.t) && it.opts?.length > 1 && it.opts.length <= 4 && !it.img && !it.big;
@@ -136,7 +172,7 @@ function descend(c, only) {
       if (c.cls === 'warlock') c.shards = (c.shards || 0) + 1 + (talentFx(c).shardK || 0);
     }
     if (it && !it.key?.startsWith('script.')) memTouch(c, it, true);
-    R.pot += v; saveLocal(); const f = Math.min(5, (Math.random() * 3 | 0) + (R.floor >> 1)); R.finds[f] = (R.finds[f] || 0) + 1; nugget(D.mine.finds[f].c); hud();
+    R.pot += v; saveLocal(); const f = Math.min(5, (Math.random() * 3 | 0) + (R.floor >> 1)); if (rich) R.finds[f] = (R.finds[f] || 0) + 1; nugget(rich ? D.mine.finds[f].c : 0); hud();   // filon maigre : une pièce, pas de minerai
   };
   const wrong = (key, it) => { R.ko++; R.err++; if (key && !key.startsWith('script.')) c.errors[key] = 2; if (it) memTouch(c, it, false); saveLocal(); };
   const blow = () => {
@@ -151,7 +187,7 @@ function descend(c, only) {
   };
   const pop = (h, col) => { const a = $('.mnart'); if (!a) return; const d = document.createElement('div'); d.className = 'mpop'; d.style.color = col; d.innerHTML = h; a.append(d); setTimeout(() => d.remove(), 1500); };
   // la trouvaille saute dans le sac : une pépite, jamais un mot (il passerait pour la réponse)
-  const nugget = col => { const a = $('.mnart'), b = $('.cro'); if (!a || !b) return; const r = a.getBoundingClientRect(), d = document.createElement('div'); d.className = 'mnug'; d.innerHTML = nugSVG(col, 34); const w0 = $('.mnk', a) ? .2 : .5; d.style.left = r.left + r.width * w0 + 'px'; d.style.top = r.top + r.height * .6 + 'px'; const s = $('.mnsack')?.getBoundingClientRect(); if (s) { d.style.setProperty('--dx', s.left + 12 - r.left - r.width * w0 + 'px'); d.style.setProperty('--dy', s.top + 12 - r.top - r.height * .6 + 'px'); } b.append(d); setTimeout(() => { d.remove(); const k = $('.mnsack'); k?.classList.remove('hit'); void k?.offsetWidth; k?.classList.add('hit'); }, 760); };
+  const nugget = col => { const a = $('.mnart'), b = $('.cro'); if (!a || !b) return; const r = a.getBoundingClientRect(), d = document.createElement('div'); d.className = 'mnug'; d.innerHTML = col ? nugSVG(col, 34) : bare('coins', '#ffd24a', 34); const w0 = $('.mnk', a) ? .2 : .5; d.style.left = r.left + r.width * w0 + 'px'; d.style.top = r.top + r.height * .6 + 'px'; const s = $('.mnsack')?.getBoundingClientRect(); if (s) { d.style.setProperty('--dx', s.left + 12 - r.left - r.width * w0 + 'px'); d.style.setProperty('--dy', s.top + 12 - r.top - r.height * .6 + 'px'); } b.append(d); setTimeout(() => { d.remove(); const k = $('.mnsack'); k?.classList.remove('hit'); void k?.offsetWidth; k?.classList.add('hit'); }, 760); };
   // Les kobolds ne coupent jamais une phrase à apprendre : ils attendent la fin de la voix, et se taisent si on est déjà passé à la suite
   let turn = 0, kv = false; const ksay = l => { kv = true; speak(l.k, { voice: 'm' }); };   // kv : c'est un kobold qui parle
   const kob = async (l, late = 0) => { const t = ++turn; await wait(late); await voiceEnd(0); if (late) await wait(250); if (t === turn && !R.out && $('.cro .mbub')) ksay(l); };
@@ -264,11 +300,11 @@ function descend(c, only) {
   const landing = () => new Promise(res => {
     const f = R.floor, F = floorOf(f), N = floorOf(f + 1), relight = !R.err && R.can < R.max; if (relight) R.can++;
     const mt = rich ? { [f % 3 === 0 ? 'scroll' : f % 2 ? 'iron' : 'stone']: f % 3 === 0 ? 2 : 1 } : {}; Object.entries(mt).forEach(([k, v]) => { R.mats[k] = (R.mats[k] || 0) + v; }); if (f > m.deep) { m.deep = f; saveLocal(); }
-    sfx(R.err ? 'loot' : 'epic'); const now = Math.round(R.pot * multOf(f)), then = Math.round(R.pot * multOf(f + 1));
+    sfx(R.err ? 'loot' : 'epic'); const oreR = oreSum(m.ore), oreN = oreR + oreSum(R.finds), bars = Math.floor(oreN / ORE), now = Math.round(R.pot * multOf(f)), then = Math.round(R.pot * multOf(f + 1));
     frame({ b: F.c }, `Palier ${f}`, `<div class="mntop"></div><div class="mnart shaft">${caveArt(N, f * 31, '', 0)}<div class="mdark"></div><div class="mlift">${bare('g_hole_ladder', '#ffe09a', 96)}</div></div>
       <p class="center">${R.err ? `${R.err} erreur${R.err > 1 ? 's' : ''} à cet étage.` : relight ? '<b style="color:#ffe09a">Étage sans erreur : une bougie se rallume !</b>' : '<b style="color:#ffe09a">Étage sans erreur !</b>'} <span class="muted">${R.healed} bougie${R.healed > 1 ? 's' : ''} reprise${R.healed > 1 ? 's' : ''}.</span></p>
-      ${Object.keys(R.finds).length ? `<div class="mfinds"><small>Dans ton sac</small>${Object.entries(R.finds).map(([k, n]) => { const o = D.mine.finds[k]; return `<span>${nugSVG(o.c, 20)}<b>${n}</b> <span class="km">${o.km}</span>${trl(c) ? ` <i class="tr">${esc(translit(o.km))}</i>` : ''}${hard(c) ? '' : ` ${esc(o.fr)}`}</span>`; }).join('')}</div>` : ''}
-      <button class="mchoice up" data-up>${bare('g_mine_wagon', '#8be59a', 40)}<span><b>Remonter</b><small>avec ${money(now)}${matTxt(R.mats)}</small></span></button>
+      ${Object.keys(R.finds).length ? `<div class="mfinds"><small>Dans ton sac</small>${Object.entries(R.finds).map(([k, n]) => { const o = D.mine.finds[k]; return `<span>${nugSVG(o.c, 20)}<b>${n}</b> <span class="km">${o.km}</span>${trl(c) ? ` <i class="tr">${esc(translit(o.km))}</i>` : ''}${hard(c) ? '' : ` ${esc(o.fr)}`}</span>`; }).join('')}<small>${oreN} minerai${oreN > 1 ? 's' : ''}${oreR ? ` avec ta réserve` : ''} : ${bars ? `${bars} lingot${bars > 1 ? 's' : ''} de fer à la fonte` : `encore ${ORE - oreN} pour un lingot de fer`}</small></div>` : ''}
+      <button class="mchoice up" data-up>${bare('g_mine_wagon', '#8be59a', 40)}<span><b>Remonter</b><small>avec ${money(now)}${matTxt(bars ? { ...R.mats, iron: (R.mats.iron || 0) + bars } : R.mats)}</small></span></button>
       <button class="mchoice down" data-down style="--nc:${N.c}">${bare('g_hole_ladder', N.c, 40)}<span><b>Étage ${f + 1} : ${hard(c) ? `<span class="km">${N.km}</span>` : esc(N.fr)}</b><small>ton sac vaudrait ${money(then)}${(f + 1) % 3 === 0 ? ' · Dent-d\'Or t\'y attend' : ''}</small></span></button>
       <p class="small muted center">${R.can === 1 ? 'Il ne te reste qu\'une bougie. Si elle s\'éteint, tu perds la moitié du sac.' : `Encore ${R.can} bougies pour voir clair.`}</p>`, quit);
     $('.cro').classList.add('mine'); R.rooms = []; hud(); $('[data-up]').onclick = () => res(false); $('[data-down]').onclick = () => { sfx('creak'); res(true); };
@@ -279,6 +315,9 @@ function descend(c, only) {
     if (R.out) return; R.out = true; const deep = Math.max(1, R.done), keep = how === 'up' ? multOf(deep) : .5, cp = Math.round(R.pot * keep), G2 = [];
     if (how === 'dark') { const l = D.mine.say.dark[0]; frame({ b: '#3a2a1a' }, 'Plus de lumière', `<div class="mnart night"><div class="meyes">${Array.from({ length: 7 }, (_, i) => `<i style="left:${8 + i * 13}%;top:${20 + (i * 37) % 55}%;--d:${i * .4}s"></i>`).join('')}</div><div class="mbub">${line(c, l)}</div></div><p class="center">Tu remontes à tâtons. La moitié du sac est restée en bas, mais tes erreurs soignées restent soignées.</p><button class="btn block" data-n>Remonter à l'air libre</button>`, () => $('[data-n]').click()); $('.cro').classList.add('mine'); sfx('roar'); kob(l, 300); await new Promise(r => { $('[data-n]').onclick = r; }); }
     if (how !== 'up') Object.keys(R.mats).forEach(k => { R.mats[k] = Math.floor(R.mats[k] / 2); });
+    // la moitié du sac reste en bas, minerais compris
+    if (how !== 'up') { let drop = Math.ceil(oreSum(R.finds) / 2); Object.keys(R.finds).forEach(k => { const x = Math.min(R.finds[k], drop); drop -= x; R.finds[k] -= x; }); }
+    const had = { ...(m.ore || {}) }, bars = smelt(m, R.finds); if (bars) R.mats.iron = (R.mats.iron || 0) + bars;
     c.copper += cp; const mats = giveMats(c, R.mats); c._healed = R.healed; c._rev = R.rev;
     const out = UI.finish(c, { healed: R.healed, ok: R.ok, ko: R.ko, floors: how === 'up' ? R.done : how === 'quit' ? 0 : Math.max(0, R.done - 1), types: R.types });
     const pk0 = m.pk; while (m.pk < D.mine.miles.length && m.n >= D.mine.miles[m.pk].n) { const x = D.mine.miles[m.pk++]; if (x.cp) c.copper += Math.round(x.cp * L * copperMult(c)); if (x.mats) giveMats(c, x.mats); G2.push(x); }
@@ -286,10 +325,11 @@ function descend(c, only) {
     frame(G, how === 'up' ? (R.done >= 3 ? 'Belle remontée !' : 'De retour à l\'air libre') : 'De retour à l\'air libre', `<div class="mlbox win">${lustre(m.pk > pk0 ? 12 : lusK(c))}</div>
       <p class="center mbig"><b>${R.healed}</b> bougie${R.healed > 1 ? 's' : ''} reprise${R.healed > 1 ? 's' : ''}<br><small class="muted">${left ? `il en reste ${left} en bas` : 'il n\'en reste plus une seule !'}</small></p>
       ${G2.map(x => `<div class="flawless mmile">${bare('g_candles', '#ffd24a', 26)} <b>Le Lustre, ${x.n} bougies :</b> ${esc(x.txt)}</div>`).join('')}
+      ${oreSum(R.finds) ? forgeHTML(c, had, R.finds, bars, oreSum(m.ore)) : ''}
       <div class="panel rgain"><div class="row"><b class="xpg">+${out.xp} XP</b><span class="grow"></span><b>${money(cp)}</b></div>${Object.entries(mats).map(([k, v]) => `<p class="small">${bare(D.bastion.materials[k].icon, D.bastion.materials[k].color, 18)} +${v} ${esc(D.bastion.materials[k].name.toLowerCase())}</p>`).join('')}${out.html}</div>
       ${nx && !G2.length ? `<p class="small muted center">Encore ${nx.n - m.n} pour : ${esc(nx.txt)}</p>` : ''}
       <button class="btn block" data-n>Continuer</button>${left ? '<button class="btn ghost block" data-again style="margin-top:8px">Redescendre</button>' : ''}`, () => { shut(); UI.home(); });
-    $('.cro').classList.add('mine'); $('[data-n]').onclick = () => { shut(); UI.home(); }; $('[data-again]')?.addEventListener('click', () => mineView(only));
+    $('.cro').classList.add('mine'); forgeRun(c, had, R.finds, bars); $('[data-n]').onclick = () => { shut(); UI.home(); }; $('[data-again]')?.addEventListener('click', () => mineView(only));
   }
   run();
 }
