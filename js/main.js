@@ -17,7 +17,7 @@ import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, 
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
-import { setEffortUI, effortOn, effortView, effortCard } from './effort.js';
+import { setEffortUI, effortOn, effortView, effortCard, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack } from './effort.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
@@ -112,7 +112,7 @@ async function boot() {
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(it, c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
-  setProfUI({ effortCard, effortView, craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);

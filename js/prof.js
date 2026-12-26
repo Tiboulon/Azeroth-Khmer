@@ -23,7 +23,7 @@ const sunday = () => new Date().getDay() === 0;
 const fac = c => c.faction === 'H' ? 'H' : 'A';
 const bar = (v, max, color) => `<div class="bar pbar"><i style="width:${Math.min(100, v / max * 100)}%;background:${color}"></i></div>`;
 const tierNext = sk => P().tiers.find(([lv]) => sk < lv);
-const page = (c, html) => { $('#app').innerHTML = UI.hudHTML(c) + html + UI.tabsHTML(); UI.wireTabs(); scrollTo(0, 0); };
+const page = (c, html) => { const cb = html.includes('panel stove') ? '' : UI.crateBar?.(c) || ''; $('#app').innerHTML = UI.hudHTML(c) + cb + html + UI.tabsHTML(); UI.wireTabs(); if (cb) $('[data-crback]').onclick = () => UI.crateBack(c); scrollTo(0, 0); };
 const backBtn = '<button class="btn ghost small" data-pback>← Métiers</button>';
 // Redessine la page sans remonter en haut
 const keepY = keepScroll;
@@ -57,6 +57,7 @@ export function profBadge(c) {
 /* ---------- Accueil de l'onglet ---------- */
 let profTab = 'prof';
 export function profView(c) {
+  UI.effortForget?.();
   const pr = profOf(c), ad = activeDish(c), d = ad && dishById(ad.id), nErr = Object.keys(c.errors || {}).length, m = aidMission(c), cast = castsLeft(c), eL = eveLeft(c), nCook = cookable(c).length, orders = innOrders(c).list.filter(o => !o.done).length;
   const st = stock(c), nSt = st.reduce((a, g) => a + g.L.length, 0);
   const LK = { fishing: 'fish', cooking: 'cook' }, card = (k, line, todo) => { const x = P().profs[k]; if (LK[k] && !featOpen(c, LK[k])) { const p = D.path.find(y => y.id === LK[k]); return `<div class="pcard2 shut">${ringHTML(0, bare('lock', '#8d8371', 28), '#5a5044', 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">S'ouvre au niveau ${p.lvl}</span></span></div>`; } const sk = pr[k].sk, nx = tierNext(sk), top = nx ? nx[0] : P().cap; return `<button class="pcard2" data-prof="${k}" style="--pc:${x.color}">${ringHTML(sk / top, bare(x.icon, x.color, 34), x.color, 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">${tierOf(sk)} · ${sk} / ${top}</span><span class="pline ${todo ? 'todo' : 'muted'}">${line}</span></span><span class="chev">›</span></button>`; };
@@ -152,7 +153,7 @@ function firstAidView(c) {
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
-    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, x.mat[0] === 'wool'); });
+    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); UI.effortFrom?.(c, x.id); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, x.mat[0] === 'wool'); });
 }
 // Mission du docteur : une par jour, sur une seule ligne, validée toute seule. Cinq dans la semaine : une trousse garnie.
 const AID = {
@@ -710,6 +711,11 @@ const ingCol = k => ING[k]?.[1] || mainOf(k)?.color || '#ffffff';
 const kit = (c, mode, x = {}) => kitchen.mount($('[data-kit]'), { mode, hero: heroWho(c), fac: fac(c), tint: D.classes.classes[c.cls]?.color, apron: !!profOf(c).cooking.apron, toque: !!profOf(c).cooking.toque, chef: CHEF[fac(c)], keeper: KEEP[fac(c)], time: dayTime(), still: c.opts?.fx === false, col: ingCol, ...x });
 const stampAt = (ok, perfect, ms) => setTimeout(() => $('[data-kit]')?.insertAdjacentHTML('beforeend', `<div class="stamp ${ok ? 'win' : 'fail'}">${ok ? (perfect ? 'Parfait !' : 'Servi !') : 'Raté…'}</div>`), ms);
 const until = ms => new Promise(r => setTimeout(r, ms));
+// Depuis une caisse de l'Effort de guerre : droit à la fiche du plat, ou au Secourisme pour un bandage
+export function openDish(c, k) {
+  if (!k.startsWith('dish_')) { firstAidView(c); $(`[data-craft="${k}"]`)?.closest('.btl')?.scrollIntoView({ block: 'end' }); return; }
+  const d = dishById(k.slice(5)); KV = { tab: 'home', carnet: d.carnet }; cookingView(c); return dishSheet(c, d);
+}
 function cookingView(c) {
   const late = carnetRewards(c);
   if (late.length) { saveLocal(); setTimeout(() => modal(`<h2>Carnets de recettes</h2>${late.join('')}`, [{ t: 'Merci, chef !' }]), 200); }
@@ -755,7 +761,8 @@ async function dishSheet(c, d) {
   const ck = profOf(c).cooking, k = known(c, d), hid = (d.drop || d.gift) && !k, st = stars(c, d), n = c.bag['dish_' + d.id] || 0, S = STYLES[styleOf(d)], B = [], act = [];
   const add = (t, f, cl) => { B.push({ t, c: cl }); act.push(f); };
   if (hid) return modal(`<div class="center">${dimg(d, 150, 'unk')}</div><h2>???</h2><p class="muted"><i>${esc(d.hint)}</i></p>`, [{ t: 'Fermer' }]);
-  const free = room(c) > 0, has = have(c, d) > 0, bm = batchMax(c, d);
+  const free = room(c) > 0, has = have(c, d) > 0, bm = batchMax(c, d), need = UI.effortNeed?.(c, 'dish_' + d.id);
+  if (need && n) add(`Porter à la caisse ${need.i + 1}`, () => UI.effortPut(c, 'dish_' + d.id, need.i));
   if (k && has && free) {
     if (st >= 3) { add(bm > 1 ? `Fournée × ${bm}` : 'Préparer', () => batch(c, d, bm)); if (fishCol(ck.sk, d) < 3) add('À la main (points)', () => cook(c, d), 'ghost'); }
     else add('Cuisiner', () => cook(c, d));
@@ -768,7 +775,7 @@ async function dishSheet(c, d) {
   add('Fermer', () => {}, 'ghost');
   const why = !k ? (learnable(c, d) ? '' : `Il te faut ${d.lvl} en Cuisine pour l'apprendre.`) : !has ? `Il te manque : ${mainName(d)} (${srcOf(d)}).` : !free ? 'Garde-manger plein : mange ou vends un plat d\'abord.' : '';
   const r = await modal(`<div class="dishtop ${k ? '' : 'unk'}">${dishSVG(d.id)}</div><h2 style="margin-bottom:2px">${esc(d.name)}</h2>${d.km && k ? `<div class="center">${kmName(c, d)}</div>` : ''}<div class="center">${k ? starHTML(st) : ''} ${d.bg ? '' : colChip(ck.sk, d)}</div>
-    <p>${esc(d.eff)}</p><p class="small"><b>${S[0]}</b> · ${S[2]}<br><b>Ingrédients :</b> ${esc(mainName(d))} (${have(c, d)}), ${d.pantry.map(p => `<span class="km">${esc(P().pantry[p][0])}</span> ${esc(P().pantry[p][1])}`).join(', ')}</p>
+    ${need ? `<p class="small center" style="color:var(--ambre)">Effort de guerre : la caisse ${need.i + 1} en attend ${need.n}.</p>` : ''}<p>${esc(d.eff)}</p><p class="small"><b>${S[0]}</b> · ${S[2]}<br><b>Ingrédients :</b> ${esc(mainName(d))} (${have(c, d)}), ${d.pantry.map(p => `<span class="km">${esc(P().pantry[p][0])}</span> ${esc(P().pantry[p][1])}`).join(', ')}</p>
     ${st >= 3 ? '<p class="small" style="color:var(--gold)">Plat maîtrisé : en fournée, sans mini-jeu et sans points.</p>' : k ? `<p class="small muted">Encore ${3 - st} plat${3 - st > 1 ? 's' : ''} sans faute pour le maîtriser.${has && free ? ' L\'ingrédient principal part dès que tu commences.' : ''}</p>` : ''}
     ${why ? `<p class="small" style="color:#ffb27a">${esc(why)}</p>` : ''}${ck.book[d.id]?.n ? `<p class="small muted"><i>${esc(d.lore)}</i></p>` : ''}${n ? `<p class="small muted">${n} au garde-manger${d.bg ? ' · se sert au champ de bataille' : ''}</p>` : ''}`, B);
   return act[r]?.();
@@ -776,7 +783,7 @@ async function dishSheet(c, d) {
 function batch(c, d, n) {
   const ck = profOf(c).cooking; n = Math.min(n, batchMax(c, d)); if (n < 1) return;
   c.bag[mainKey(d)] -= n; c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + n; ck.book[d.id].n += n;
-  saveLocal(); sfx('fire'); setTimeout(() => sfx('win'), 350);
+  saveLocal(); sfx('fire'); setTimeout(() => sfx('win'), 350); UI.effortFrom?.(c, 'dish_' + d.id);
   keepY(() => cookingView(c)); popAt($('[data-kit]') || $('.panel'), `🍲 ${esc(d.name)} × ${n}`, 'eat'); kitchen.trays(d.id);
 }
 // Lancer un plat prend tout de suite l'ingrédient principal : quitter en route ne le rend pas (sinon, recommencer jusqu'au sans-faute ne coûtait rien)
@@ -1092,12 +1099,14 @@ async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false
     msg += [...bookRewards(c), ...carnetRewards(c)].join('');
   } else c.burnt = true;   // tête qui fume au prochain combat (cosmétique)
   saveLocal(); await plated(d, ok, ok && !errs); if (!$('.panel.stove')) return; sfx(ok ? 'win' : 'ko'); if (ok) kitchen.stars(stars(c, d) - (star ? 1 : 0), stars(c, d));
+  const need = ok && !d.bg ? UI.effortNeed?.(c, 'dish_' + d.id) : null;   // une caisse de l'Effort de guerre l'attend
   const go = await stoveResult(ok
     ? `<h2>${esc(d.name)} ${starHTML(stars(c, d))}</h2>${star ? `<p style="color:var(--gold)"><b>${star === 3 ? 'Plat maîtrisé !</b> Tu peux maintenant le préparer en fournée, d\'un seul geste.' : `Une étoile de plus !</b> ${pardon ? 'Une faute, pardonnée grâce au Mortier d\'Angkor.' : 'Aucune faute.'}`}</p>` : errs ? `<p class="small muted">${pot ? 'Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette' : read ? 'Réussi, en lisant les ordres' : 'Réussi, avec quelques fautes'} : pas d'étoile cette fois.</p>` : ''}${!pot && bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : ck.sk >= P().cap ? `🍳 Cuisine au maximum pour l'instant (${P().cap})` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
     : `<h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
-    ok && !d.bg ? [{ t: 'Garder pour plus tard' }, { t: 'Manger maintenant', cls: 'primary' }] : [{ t: ok ? 'Au champ de bataille !' : 'Retour à la cuisine', cls: 'primary' }]);
+    need ? [{ t: `Porter à la caisse ${need.i + 1}`, cls: 'primary' }, { t: 'Manger maintenant' }, { t: 'Garder pour plus tard' }] : ok && !d.bg ? [{ t: 'Garder pour plus tard' }, { t: 'Manger maintenant', cls: 'primary' }] : [{ t: ok ? 'Au champ de bataille !' : 'Retour à la cuisine', cls: 'primary' }]);
   if (!$('.panel.stove')) return;
   if (d.bg) return cookingView(c);
+  if (need && go === 0) return UI.effortPut(c, 'dish_' + d.id, need.i);
   if (ok && !d.bg && go === 1) return eat(c, d);
   cookingView(c);
 }

@@ -1,15 +1,15 @@
 // L'Effort de guerre : chaque lundi, l'intendant du Fort cénarien commande trois caisses de plats et de bandages, en khmer.
-// Trois temps par caisse : comprendre la commande (sans rien perdre), réunir ce qu'il faut, livrer.
+// Trois temps par caisse : comprendre la commande (on note, rien ne sort du garde-manger), remplir la caisse article par article, livrer.
 // 30 caisses livrées ouvrent le Gong du Scarabée, et le Char d'assaut qiraji noir. Textes et paliers : data/wow/effort.json.
-// Sauvegarde : c.we = { wk, L: [{ k: 'lu'|'ou'|'dv', w: [[clé du sac, n]…], y, z, q, sh, err, ok, done }], box, n: caisses livrées, got: paliers reçus, gong }
+// Sauvegarde : c.we = { wk, L: [{ k: 'lu'|'ou'|'dv', w: [[clé du sac, n]…], y, z, q, sh, err, ok, in: { clé: déjà déposé }, done }], box, back: rendu le lundi, n: caisses livrées, got: paliers reçus, gong }
 import { D, me, saveLocal, featOpen, modeOf, copperMult, curUnit, giveMats, giveTokens, dishById, profOf } from './game.js';
 import { $, $$, esc, shuffle, sfx, speakSeq, stopSeq, hasAudio, translit, modal } from './core.js';
 import { icon } from './icons.js';
 import { frame, shut, weekId } from './craft.js';
-import { known, dimg, bimg, have, dishRar } from './prof.js';
+import { known, dimg, bimg, have, dishRar, openDish } from './prof.js';
 import { openReward, G as LG, coin } from './loot.js';
 
-let UI = {};
+let UI = {}, CR = null;
 export const setEffortUI = o => { UI = o; };
 const E = () => D.effort, bare = (n, col, size = 24) => icon(n, { frame: false, size, color: col }), wait = ms => new Promise(r => setTimeout(r, ms));
 const hard = c => modeOf(c) === 'hard', trl = c => !!c.opts?.translit && !hard(c), calm = () => me()?.opts?.fx === false || matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -26,6 +26,10 @@ export const effortPay = c => coin(wage(c));
 const nb = t => t.replace(/ ([:;!?»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const MATS = { lu: { wood: 4 }, ou: { stone: 4 }, dv: { iron: 2 } };
 const stock = (c, k) => c.bag[k] || 0;
+// Ce qui est déjà dans la caisse, ce qui peut partir, et ce qu'on rend au garde-manger
+const inBox = (o, k) => o.in?.[k] || 0, covered = (c, o) => !!o.ok && o.w.every(([k, n]) => stock(c, k) >= n - inBox(o, k));
+const putIn = (c, o, k) => { const n = Math.min(stock(c, k), (o.w.find(x => x[0] === k)?.[1] || 0) - inBox(o, k)); if (n > 0) { c.bag[k] -= n; o.in = { ...o.in, [k]: inBox(o, k) + n }; saveLocal(); } return n; };
+const takeOut = (c, o, keep = {}) => { const R = {}; Object.entries(o.in || {}).forEach(([k, n]) => { const r = n - Math.min(n, keep[k] || 0); if (r) { c.bag[k] = stock(c, k) + r; R[k] = r; o.in[k] = n - r; } }); return R; };
 const ings = k => dishById(k.slice(5)).pantry;
 const fits = (o, k) => k.startsWith('dish_') && ings(k).includes(o.y) && !ings(k).includes(o.z);
 
@@ -33,6 +37,7 @@ export function effort(c) {
   const w = c.we = c.we || { n: 0, got: [] }, wk = weekId();
   if (!w.wk || new Date(w.wk) < new Date(wk)) {   // la toute première commande, prise en fin de semaine, reste jusqu'au dimanche suivant
     const late = !w.wk && [5, 6, 0].includes(new Date().getDay()), d = new Date(wk); if (late) d.setDate(d.getDate() + 7);
+    (w.L || []).forEach(o => { if (!o.done) Object.entries(takeOut(c, o)).forEach(([k, n]) => { w.back = w.back || {}; w.back[k] = (w.back[k] || 0) + n; }); });   // une caisse jamais partie rend ses plats
     w.wk = d.toDateString(); w.L = draw(c); w.box = false; saveLocal();
   }
   if (!w.L.length && cooks(c).length) { w.L = draw(c); saveLocal(); }   // première recette apprise en cours de semaine
@@ -118,54 +123,94 @@ function campSVG(c, w) {
 /* ---------- L'écran ---------- */
 const home = () => { stopSeq(); shut(); UI.home(); };
 const milePc = n => { const M = E().miles, i = M.findIndex(m => n < m.n); if (i < 0) return 100; const a = i ? M[i - 1].n : 0; return (n - a) / (M[i].n - a) * 100; };
-function orderHTML(c, o, i) {
-  const [t, ic] = KIND[o.k], full = o.ok && o.w.every(([k, n]) => stock(c, k) >= n);
-  const body = o.done ? `<p class="small muted">Livrée, scellée, en route pour Silithus.</p>`
-    : o.ok ? `<div class="wneed">${o.w.map(([k, n]) => `<span class="${stock(c, k) >= n ? 'ok' : ''}">${art(k, 44)}<b>${Math.min(n, stock(c, k))} / ${n}</b><small>${esc(kmOf(k).name)}</small></span>`).join('')}</div>${full ? `<button class="btn block" data-wsend="${i}">Livrer la caisse</button>` : `<p class="small muted">Il en manque : prépare la suite, puis reviens livrer.</p>`}${o.k === 'dv' ? `<button class="btn ghost small" data-wread="${i}">Choisir d'autres plats</button>` : ''}`
-      : `<p class="small muted">${{ lu: 'L\'intendant a laissé un mot. Lis-le, puis remplis la caisse.', ou: 'L\'intendant crie sa commande. Écoute bien.', dv: 'Il décrit ce qu\'il veut, sans dire le nom du plat.' }[o.k]}</p><button class="btn block" data-wread="${i}">${o.k === 'ou' ? 'Écouter la commande' : 'Lire la commande'}</button>`;
-  return `<div class="panel wcard ${o.done ? 'done' : o.ok ? 'ok' : ''}"><div class="wch">${crateSVG(o.done ? 2 : o.ok ? 1 : 0, 76)}<div class="grow"><span class="small muted">Caisse ${i + 1}</span><b class="ctitle">${t}</b>${o.done ? '' : `<span class="small wpay">${bare('coins', '#ffd24a', 16)} ${coin(wage(c, o.err ? 1 : 1.2))} · ${Object.entries(MATS[o.k]).map(([k, n]) => `${n} ${D.bastion.materials[k].name.toLowerCase()}`).join(', ')}</span>`}</div>${bare(ic, o.done ? '#7fe08a' : '#e0a04a', 26)}</div>${body}</div>`;
+// Une caisse, trois étapes affichées en haut de sa carte : comprendre, remplir, livrer. Une ligne par article, avec ce qui est dans la caisse, ce qu'on a, ce qui manque.
+function rowHTML(c, o, i, k, n, full) {
+  const put = inBox(o, k), left = n - put, has = Math.min(stock(c, k), left), miss = left - has, dish = k.startsWith('dish_');
+  const st = !left ? 'Dans la caisse' : full ? 'Prêt à partir' : miss ? `${put ? `${put} dans la caisse, il` : has ? `Tu en as ${has}, il` : 'Il'} en manque ${miss}` : `Tu en as ${has}, à déposer`;
+  const go = !left || full ? '' : has ? `<button class="btn small" data-wput="${i}" data-k="${k}">Déposer${left > 1 ? ` ${has}` : ''}</button>` : `<button class="btn ghost small" data-wcook="${i}" data-k="${k}">${dish ? 'Cuisiner' : 'Fabriquer'}</button>`;
+  return `<div class="wrow ${!left ? 'in' : full ? 'rdy' : miss && !has ? 'ko' : ''}" data-row="${k}">${art(k, 46)}<span class="grow"><b>${esc(kmOf(k).name)}${n > 1 ? ` ×\u00a0${n}` : ''}</b><small>${st}</small></span>${!left ? '<i class="wtick" aria-hidden="true">✓</i>' : go}</div>`;
 }
-export function effortView(c = me()) {
-  stopSeq(); const w = effort(c), nx = E().miles.find(m => w.n < m.n), left = w.L.filter(o => !o.done).length, ready = w.n >= 30 && !w.gong;
+function orderHTML(c, o, i) {
+  const [t, ic] = KIND[o.k], full = covered(c, o), tot = o.w.reduce((a, [, n]) => a + n, 0), put = o.w.reduce((a, [k]) => a + inBox(o, k), 0), at = o.done ? 3 : !o.ok ? 0 : full ? 2 : 1;
+  const steps = `<ol class="wsteps">${['Comprendre', 'Remplir', 'Livrer'].map((x, j) => `<li class="${j < at ? 'ok' : j === at ? 'on' : ''}"><i>${j < at ? '✓' : j + 1}</i><span>${x}</span></li>`).join('')}</ol>`;
+  const body = o.done ? `<p class="small muted">Livrée, scellée, en route pour Silithus.</p>`
+    : o.ok ? `<button class="wmini" data-wsay="${i}" aria-label="Écouter la commande">${bare('speaker', '#e0a04a', 20)}<span class="grow"><span class="km">${esc(text(o))}</span>${tr(c, text(o))}</span></button>
+      <p class="wcount ${put || full ? '' : 'nil'}" data-ui>${full ? (put === tot ? 'Tout est dans la caisse.' : put ? `${put} sur ${tot} dans la caisse, et tu as le reste.` : 'Tu as tout ce qu\'il faut.') : put ? `${put} sur ${tot} dans la caisse.` : 'Rien n\'est encore dans la caisse.'}</p>
+      <div class="wrows">${o.w.map(([k, n]) => rowHTML(c, o, i, k, n, full)).join('')}</div>${full ? `<button class="btn block" data-wsend="${i}">Livrer la caisse</button>` : ''}${o.k === 'dv' ? `<button class="btn ghost small" data-wread="${i}">Choisir d'autres plats</button>` : ''}`
+      : `<p class="small muted">${{ lu: 'L\'intendant a laissé un mot. Lis-le, puis remplis la caisse.', ou: 'L\'intendant crie sa commande. Écoute bien.', dv: 'Il décrit ce qu\'il veut, sans dire le nom du plat.' }[o.k]}</p><button class="btn block" data-wread="${i}">${o.k === 'ou' ? 'Écouter la commande' : 'Lire la commande'}</button>`;
+  return `<div class="panel wcard ${o.done ? 'done' : o.ok ? 'ok' : ''}" data-crate="${i}"><div class="wch">${crateSVG(o.done ? 2 : o.ok ? 1 : 0, 76)}<div class="grow"><span class="small muted">Caisse ${i + 1}</span><b class="ctitle">${t}</b>${o.done ? '' : `<span class="small wpay"><span data-ui>Gain\u00a0:</span> ${bare('coins', '#ffd24a', 16)} ${coin(wage(c, o.err ? 1 : 1.2))}${Object.entries(MATS[o.k]).map(([k, n]) => { const M = D.bastion.materials[k]; return ` <span class="nw" title="${esc(M.name)}">${bare(M.icon, M.color, 16)} ${n}</span>`; }).join('')}</span>`}</div>${bare(ic, o.done ? '#7fe08a' : '#e0a04a', 26)}</div>${o.done ? '' : steps}${body}</div>`;
+}
+export function effortView(c = me(), at = null) {
+  CR = null; stopSeq(); const w = effort(c), bk = w.back; if (bk) { delete w.back; saveLocal(); }
+  const nx = E().miles.find(m => w.n < m.n), left = w.L.filter(o => !o.done).length, ready = w.n >= 30 && !w.gong;
   frame(FR, 'L\'Effort de guerre', `<div class="wtop">${campSVG(c, w)}<div class="mbub wbub"><b class="small">${esc(E().keeper)}</b>${line(c, ready ? E().say.gong : w.L.length && !left ? E().say.week : E().say.hi)}</div></div>
     ${ready ? `<button class="btn block wbang" data-wgong>${bare('g_scarab_beetle', '#ffe9a0', 24)} Sonner le Gong du Scarabée</button>` : ''}
     <p class="center small" data-ui>${!w.L.length ? 'Apprends une première recette de cuisine : l\'intendant te passera commande.' : left ? `<b>${left}</b> caisse${s(left)} à livrer avant ${until(w)}. Il ne demande que ce que tu sais préparer.` : 'Les trois caisses sont parties. Prochaine commande lundi.'}</p>
-    ${w.L.map((o, i) => orderHTML(c, o, i)).join('')}
+    ${bk ? `<p class="center small wback" data-ui>Semaine finie : ${Object.entries(bk).map(([k, n]) => `${n} × ${esc(kmOf(k)?.name || '')}`).join(', ')} de retour chez toi.</p>` : ''}${w.L.map((o, i) => orderHTML(c, o, i)).join('')}
     <div class="panel wmile"><h3>Vers le Gong du Scarabée</h3><p class="small muted" style="margin:0 0 6px">${w.n} caisse${s(w.n)} livrée${s(w.n)} depuis le début</p>${nx ? `<div class="bar"><i style="width:${milePc(w.n)}%"></i></div><p class="small" style="margin:6px 0 10px" data-ui>À <b>${nx.n}</b> : ${esc(nb(nx.txt))}</p>` : ''}
       <div class="wml">${E().miles.map(m => { const got = m.gong ? w.gong : w.n >= m.n; return `<div class="${got ? 'got' : m === nx ? 'nx' : ''}${m.gong ? ' big' : ''}"><b>${m.n}</b>${m.shard ? shardSVG(m.shard, 26) : m.gong ? `<img class="wtk" src="img/mounts/tank-${c.faction === 'H' ? 'H' : 'A'}-p.webp" alt="" loading="lazy">` : bare('crown', '#ffd24a', 22)}<span data-ui>${esc(nb(m.txt))}</span><i>${got ? '✓' : ''}</i></div>`; }).join('')}</div></div>`, home);
   const o = $('.cro'); o.classList.add('war');
   $$('[data-wread]', o).forEach(b => b.onclick = () => { sfx('tap'); orderView(c, +b.dataset.wread); });
   $$('[data-wsend]', o).forEach(b => b.onclick = () => deliver(c, +b.dataset.wsend));
+  $$('[data-wsay]', o).forEach(b => b.onclick = () => { b.classList.add('on'); say(parts(w.L[+b.dataset.wsay]), k => { if (k < 0) b.classList.remove('on'); }); });
+  $$('[data-wput]', o).forEach(b => b.onclick = () => dropIn(c, +b.dataset.wput, b.dataset.k));
+  $$('[data-wcook]', o).forEach(b => b.onclick = () => { sfx('tap'); CR = +b.dataset.wcook; stopSeq(); shut(); openDish(c, b.dataset.k); });
+  if (at != null) $(`[data-crate="${at}"]`, o)?.scrollIntoView({ block: 'center' });
   $('[data-wgong]', o)?.addEventListener('click', () => gongView(c));
 }
 
+// Déposer : le plat saute dans la caisse, puis la carte se met à jour sans bouger
+async function dropIn(c, i, k) {
+  const row = $(`[data-crate="${i}"] [data-row="${k}"]`), box = $(`[data-crate="${i}"] .wcr`), a = row?.firstElementChild?.getBoundingClientRect(), y = $('.cro')?.scrollTop || 0; if (!putIn(c, effort(c).L[i], k)) return effortView(c, i);
+  sfx('clink'); navigator.vibrate?.(20);
+  if (a && box && !calm()) {
+    const r = box.getBoundingClientRect(), g = row.firstElementChild.cloneNode(true), dx = r.left + r.width / 2 - a.left - a.width / 2, dy = r.top + r.height * .3 - a.top - a.height / 2;
+    g.classList.add('wfly'); g.style.left = a.left + 'px'; g.style.top = a.top + 'px'; $('.cro').append(g); row.style.pointerEvents = 'none';
+    await g.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy - 40}px) scale(1.15)`, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(.45)`, opacity: .4 }], { duration: 420, easing: 'ease-in-out' }).finished.catch(() => {}); g.remove(); if (!row.isConnected) return;
+  }
+  effortView(c); const o = $('.cro'); if (o) o.scrollTop = y; const n = $(`[data-crate="${i}"] [data-row="${k}"]`); if (n && !calm()) n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], { duration: 260 });
+}
+
+/* ---------- Aller cuisiner et revenir ---------- */
+// CR : la caisse d'où l'on vient (js/prof.js affiche alors « Retour à la caisse »)
+export const effortNeed = (c, k) => { if (!effortOn(c) || !c.we?.L) return null; const L = effort(c).L, i = L.findIndex(o => !o.done && o.ok && o.w.some(([x, n]) => x === k && n > inBox(o, k))); return i < 0 ? null : { i, n: L[i].w.find(x => x[0] === k)[1] - inBox(L[i], k) }; };
+export const effortFrom = (c, k) => { const q = effortNeed(c, k); if (q && CR == null) CR = q.i; };
+export const effortPut = (c, k, i) => { const o = effort(c).L[i]; if (o && !o.done && putIn(c, o, k)) sfx('clink'); UI.home(); effortView(c, i); };   // d'abord l'onglet Métiers dessous : le fourneau resterait par-dessus
+export const effortForget = () => { CR = null; };
+export function crateBar(c) {
+  const o = CR == null ? null : effort(c).L[CR]; if (!o || o.done || !o.ok) return '';
+  const miss = o.w.map(([k, n]) => [k, n - inBox(o, k) - stock(c, k)]).filter(x => x[1] > 0);
+  return `<button class="crback" data-crback>${crateSVG(1, 40)}<span class="grow"><b>Retour à la caisse ${CR + 1}</b><small>${miss.length ? `Il manque : ${miss.map(([k, n]) => `${n} × ${esc(kmOf(k).name)}`).join(', ')}` : 'Tu as tout ce qu\'il faut.'}</small></span><span class="chev">›</span></button>`;
+}
+export const crateBack = c => { const i = CR; UI.home(); effortView(c, i); };
+
 /* ---------- Comprendre la commande ---------- */
 function orderView(c, i) {
-  const o = effort(c).L[i], ch = {}, back = () => effortView(c); let playing = false, ended = false, shown = o.k !== 'ou' || !voiced(o);
+  const o = effort(c).L[i], ch = {}, back = () => effortView(c, i); let ended = false, shown = o.k !== 'ou' || !voiced(o);
   const total = () => Object.values(ch).reduce((a, n) => a + n, 0);
-  frame(FR, KIND[o.k][0], `<div class="wslip ${shown ? '' : 'ear'}"></div><p class="crmsg" aria-live="polite"><span data-ui>${o.k === 'dv' ? `Mets ${o.ok ? o.q + ' ' : ''}des plats qui conviennent dans la caisse.` : 'Touche les plats et les bandages pour remplir la caisse.'}</span></p>
-    <div class="wbox"><div class="wbin" data-bin></div>${crateSVG(0, 128)}</div>
-    <div class="wshelf">${o.sh.map(k => `<button data-wk="${k}">${art(k, 58)}<b>${esc(kmOf(k).name)}</b>${o.k === 'dv' ? `<span class="wing">${ings(k).map(x => esc(ingFr(x))).join(', ')}</span>` : ''}<span class="wlab"></span>${stock(c, k) ? `<em>${stock(c, k)}</em>` : ''}</button>`).join('')}</div>
-    <p class="small muted center">Le chiffre d'un plat : ce que tu as déjà.</p>
-    <div class="wfoot"><button class="btn block" data-wclose disabled>Fermer la caisse</button></div>`, back);
+  frame(FR, KIND[o.k][0], `<div class="wslip ${shown ? '' : 'ear'}"></div><p class="crmsg" aria-live="polite"><span data-ui>${o.k === 'dv' ? `Que veut-il ? Choisis ${o.ok ? o.q + ' ' : 'des '}plats qui conviennent.` : 'Que demande-t-il ? Note chaque article, autant de fois qu\'il en veut.'}</span></p>
+    <div class="wnote"><b>Ton bon de commande</b><div class="wbin" data-bin></div></div>
+    <div class="wshelf">${o.sh.map(k => `<button data-wk="${k}">${art(k, 58)}<b>${esc(kmOf(k).name)}</b>${o.k === 'dv' ? `<span class="wing">${ings(k).map(x => esc(ingFr(x))).join(', ')}</span>` : ''}<span class="wlab"></span>${o.k === 'dv' && stock(c, k) ? `<em>${stock(c, k)}</em>` : ''}</button>`).join('')}</div>
+    <p class="small muted center" data-ui>${o.k === 'dv' ? 'Le chiffre d\'un plat : ce que tu as déjà. ' : ''}Tu notes seulement : rien ne quitte ton garde-manger.</p>
+    <div class="wfoot"><button class="btn block" data-wclose disabled>Valider le bon</button></div>`, back);
   $('.cro').classList.add('war', 'wopen');
   const slip = () => { const box = $('.wslip'); if (!box) return; box.classList.toggle('ear', !shown);
     box.innerHTML = `<div class="wsay"><button class="rsay" data-say aria-label="Écouter">${bare('speaker', '#5a3410', 24)}</button>${o.k === 'ou' || shown ? `<button class="wslow" data-slow>Lent</button>` : ''}</div>${shown ? `<div class="grow"><span class="km">${esc(text(o))}</span>${tr(c, text(o))}${o.ok || o.err >= 2 ? `<small>${esc(french(o))}</small>` : ''}</div>` : `<div class="grow wwave">${'<i></i>'.repeat(18)}</div>`}`;
     $('[data-say]', box).onclick = () => play(); $('[data-slow]', box)?.addEventListener('click', () => play(true)); };
   const play = slow => { $('.wslip')?.classList.add('on'); say(parts(o), k => { if (k < 0) $('.wslip')?.classList.remove('on'); }, slow); };
   const labels = () => { if (o.err) $$('[data-wk]').forEach(b => { const x = kmOf(b.dataset.wk); $('.wlab', b).innerHTML = o.k === 'dv' ? '' : `<span class="km">${esc(x.km)}</span>${tr(c, x.km)}`; }); };
-  const draw = () => { $('[data-bin]').innerHTML = Object.entries(ch).filter(([, n]) => n).map(([k, n]) => `<button data-wrm="${k}" aria-label="Retirer">${art(k, 48)}<em>${n}</em></button>`).join('') || '<span class="small muted">La caisse est vide.</span>'; $('[data-wclose]').disabled = !total();
+  const draw = () => { $('[data-bin]').innerHTML = Object.entries(ch).filter(([, n]) => n).map(([k, n]) => `<button data-wrm="${k}" aria-label="Retirer">${art(k, 48)}<em>${n}</em></button>`).join('') || '<span class="small">Rien de noté.</span>'; $('[data-wclose]').disabled = !total();
     $$('[data-wrm]').forEach(b => b.onclick = () => { ch[b.dataset.wrm]--; sfx('tap'); draw(); }); };
   $$('[data-wk]').forEach(b => b.onclick = () => { if (ended || total() >= 9) return; const k = b.dataset.wk; ch[k] = (ch[k] || 0) + 1; sfx('clink'); draw(); if (!calm()) $(`[data-wrm="${k}"]`)?.animate([{ transform: 'translateY(-46px) scale(1.2)' }, { transform: 'translateY(4px) scale(1.1,.86)', offset: .7 }, { transform: 'none' }], { duration: 260 }); });
   $('[data-wclose]').onclick = async () => {
     if (ended) return; const L = Object.entries(ch).filter(([, n]) => n), good = o.k === 'dv' ? total() === o.q && L.every(([k]) => fits(o, k)) : L.length === o.w.length && o.w.every(([k, n]) => ch[k] === n);
     if (good) {
-      ended = true; stopSeq(); const first = !o.ok; o.w = o.k === 'dv' ? L : o.w; o.ok = 1; saveLocal(); sfx('ok'); shown = true; slip(); const m = $('.crmsg'); m.className = 'crmsg ok'; m.innerHTML = `<span data-ui>${first && !o.err ? 'Compris du premier coup : +20 % de pièces !' : 'Commande comprise !'}</span>`;
-      const b = $('[data-wclose]'), full = o.w.every(([k, n]) => stock(c, k) >= n); b.textContent = full ? 'Livrer la caisse' : 'Voir ce qu\'il manque'; b.onclick = () => full ? deliver(c, i) : back(); $('.wshelf')?.classList.add('off'); return;
+      ended = true; stopSeq(); const first = !o.ok; if (o.k === 'dv') { takeOut(c, o, Object.fromEntries(L)); o.w = L; } o.ok = 1; saveLocal(); sfx('ok'); shown = true; slip(); const m = $('.crmsg'); m.className = 'crmsg ok'; m.innerHTML = `<span data-ui>${first && !o.err ? 'Compris du premier coup : +20 % de pièces !' : 'Commande comprise !'}</span>`;
+      const b = $('[data-wclose]'), full = covered(c, o); b.textContent = full ? 'Livrer la caisse' : 'Remplir la caisse'; b.onclick = () => full ? deliver(c, i) : back(); $('.wshelf')?.classList.add('off'); return;
     }
     if (!o.ok) o.err++; saveLocal(); sfx('ko'); const l = E().say[shown ? 'no_lu' : 'no_ou'], wrong = o.k === 'dv' ? (total() !== o.q ? 'Ce n\'est pas le bon nombre de plats.' : 'Un de ces plats ne convient pas.') : L.some(([k]) => !o.w.some(x => x[0] === k)) || L.length !== o.w.length ? 'Ce ne sont pas les bons articles.' : 'Les articles sont bons, mais pas les quantités.';
     const m = $('.crmsg'); m.className = 'crmsg ko'; m.innerHTML = `<span data-ui>${wrong}${o.err === 1 && o.k !== 'dv' ? ' Les noms khmers sont maintenant sous les plats.' : o.err >= 2 ? ' La traduction est écrite sous la commande.' : ''}</span>`; if (o.err >= 2) shown = true; slip(); labels(); if (hasAudio(l.k, 'm')) say([l.k]);
-    if (!calm()) $('.wbox')?.animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'none' }], { duration: 320 });
+    if (!calm()) $('.wnote')?.animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'none' }], { duration: 320 });
   };
   if (o.ok) o.w.forEach(([k, n]) => { ch[k] = n; });
   slip(); labels(); draw(); if (!shown) setTimeout(() => $('.wslip') && !$('.wslip.on') && play(), 500);
@@ -173,8 +218,8 @@ function orderView(c, i) {
 
 /* ---------- Livrer ---------- */
 async function deliver(c, i) {
-  const w = effort(c), o = w.L[i]; if (!o || o.done || !o.ok || !o.w.every(([k, n]) => stock(c, k) >= n)) return effortView(c);
-  o.w.forEach(([k, n]) => { c.bag[k] -= n; }); o.done = 1; w.n++;
+  const w = effort(c), o = w.L[i]; if (!o || o.done || !covered(c, o)) return effortView(c);
+  o.w.forEach(([k, n]) => { c.bag[k] = stock(c, k) - (n - inBox(o, k)); }); delete o.in; o.done = 1; w.n++;
   const cp = wage(c, o.err ? 1 : 1.2), mats = MATS[o.k]; c.copper += cp; giveMats(c, mats);
   const news = E().miles.filter(m => w.n === m.n && !m.gong && !w.got.includes(m.n)); news.forEach(m => { w.got.push(m.n); if (m.shard === 'g') c.copper += 10000; });
   let box = null; if (w.L.every(x => x.done) && !w.box) { w.box = true; const bc = wage(c), tk = featOpen(c, 'bg_wsg') ? giveTokens(c, 1) : 0, m2 = { scroll: 3 }; c.copper += bc; giveMats(c, m2); c.bag.bait = (c.bag.bait || 0) + 1; box = { bc, tk, m2 }; }
@@ -229,7 +274,7 @@ const door = r => `<defs><linearGradient id="wdg${r}" x1="${r}" y1="0" x2="${1 -
 /* ---------- Dans l'onglet Métiers ---------- */
 export const effortLeft = c => effortOn(c) ? effort(c).L.filter(o => !o.done).length : 0;
 export function effortCard(c) {
-  if (!effortOn(c)) return ''; const w = effort(c), L = w.L, left = L.filter(o => !o.done).length, can = L.some(o => !o.done && o.ok && o.w.every(([k, n]) => stock(c, k) >= n)), fresh = L.some(o => !o.done && !o.ok);
-  const [txt, todo] = w.n >= 30 && !w.gong ? ['Le Gong du Scarabée t\'attend !', 1] : !L.length ? ['Apprends une première recette', 0] : !left ? ['Les trois caisses sont parties', 0] : can ? ['Une caisse est prête à partir', 1] : fresh ? [`${left} caisse${s(left)} à remplir cette semaine`, 1] : [`${left} commande${s(left)} en préparation`, 0];
+  if (!effortOn(c)) return ''; const w = effort(c), L = w.L, left = L.filter(o => !o.done).length, can = L.some(o => !o.done && covered(c, o)), nf = L.filter(o => !o.done && !o.ok).length, nr = left - nf;
+  const [txt, todo] = w.n >= 30 && !w.gong ? ['Le Gong du Scarabée t\'attend !', 1] : !L.length ? ['Apprends une première recette', 0] : !left ? ['Les trois caisses sont parties', 0] : can ? ['Une caisse est prête à partir', 1] : nf ? [`${nf} commande${s(nf)} à comprendre${nr ? `, ${nr} caisse${s(nr)} à remplir` : ''}`, 1] : [`${nr} caisse${s(nr)} à remplir`, 0];
   return `<button class="pcard2" data-effort style="--pc:#e0a04a"><span class="wcic">${crateSVG(!L.length || left ? 0 : 2, 64)}</span><span class="grow"><b class="ctitle">L'Effort de guerre</b><span class="small muted">${w.n} caisse${s(w.n)} livrée${s(w.n)}${w.gong ? '' : ' / 30'}</span><span class="pline ${todo ? 'todo' : 'muted'}">${txt}</span></span><span class="chev">›</span></button>`;
 }

@@ -948,17 +948,11 @@
   "Livrer la caisse": "ផ្ញើប្រអប់",
   "Choisir d'autres plats": "រើសម្ហូបផ្សេង",
   "Livrée, scellée, en route pour Silithus.": "ផ្ញើហើយ កំពុងទៅ Silithus។",
-  "Il en manque : prépare la suite, puis reviens livrer.": "នៅខ្វះទៀត។ សូមរៀបចំ ហើយត្រឡប់មកវិញ។",
   "Apprends une première recette de cuisine : l'intendant te passera commande.": "សូមរៀនធ្វើម្ហូបមួយសិន។",
   "Les trois caisses sont parties. Prochaine commande lundi.": "ប្រអប់ទាំងបីទៅហើយ។ ថ្ងៃចន្ទមានការងារថ្មី។",
   "Sonner le Gong du Scarabée": "វាយគង Scarabée",
   "Vers le Gong du Scarabée": "ទៅរកគង Scarabée",
   "Le Gong du Scarabée": "គង Scarabée",
-  "Touche les plats et les bandages pour remplir la caisse.": "ចុចលើម្ហូប និងបង់រុំ ដើម្បីដាក់ក្នុងប្រអប់។",
-  "Mets des plats qui conviennent dans la caisse.": "ដាក់ម្ហូបដែលត្រូវក្នុងប្រអប់។",
-  "La caisse est vide.": "ប្រអប់ទទេ។",
-  "Le chiffre d'un plat : ce que tu as déjà.": "លេខលើម្ហូប៖ អ្វីដែលអ្នកមានហើយ។",
-  "Fermer la caisse": "បិទប្រអប់",
   "Lent": "យឺតៗ",
   "Voir ce qu'il manque": "មើលអ្វីដែលខ្វះ",
   "Compris du premier coup : +20 % de pièces !": "យល់តាំងពីលើកទីមួយ៖ កាក់ +20 %!",
@@ -1020,9 +1014,89 @@
   "Coffre du Bassin": "ហិបនៅ Arathi",
   "Lot « Matériel d'artisan »": "រង្វាន់សម្រាប់ជាង",
   "La Correspondance": "ការសរសេរសំបុត្រ",
-  "Première lettre à chaque ami": "សំបុត្រទីមួយទៅមិត្តម្នាក់ៗ"
+  "Première lettre à chaque ami": "សំបុត្រទីមួយទៅមិត្តម្នាក់ៗ",
+  "Comprendre": "យល់",
+  "Remplir": "ដាក់ម្ហូប",
+  "Livrer": "ផ្ញើ",
+  "Gain :": "រង្វាន់៖",
+  "Dans la caisse": "នៅក្នុងប្រអប់",
+  "Prêt à partir": "ត្រៀមទៅ",
+  "Rien n'est encore dans la caisse.": "មិនទាន់មានអ្វីក្នុងប្រអប់ទេ។",
+  "Tout est dans la caisse.": "នៅក្នុងប្រអប់ទាំងអស់ហើយ។",
+  "Tu as tout ce qu'il faut.": "អ្នកមានគ្រប់ហើយ។",
+  "Déposer": "ដាក់",
+  "Cuisiner": "ធ្វើម្ហូប",
+  "Fabriquer": "ធ្វើ",
+  "Remplir la caisse": "ដាក់ក្នុងប្រអប់",
+  "Que demande-t-il ? Note chaque article, autant de fois qu'il en veut.": "គាត់ចង់បានអ្វី? សូមកត់របស់នីមួយៗ តាមចំនួន។",
+  "Que veut-il ? Choisis des plats qui conviennent.": "គាត់ចង់បានអ្វី? សូមរើសម្ហូបដែលត្រូវ។",
+  "Ton bon de commande": "សន្លឹកកុម្ម៉ង់របស់អ្នក",
+  "Rien de noté.": "មិនទាន់កត់អ្វីទេ។",
+  "Valider le bon": "រួចហើយ",
+  "Tu notes seulement : rien ne quitte ton garde-manger.": "អ្នកគ្រាន់តែកត់។ ម្ហូបរបស់អ្នកនៅដដែល។",
+  "Le chiffre d'un plat : ce que tu as déjà. Tu notes seulement : rien ne quitte ton garde-manger.": "លេខលើម្ហូប៖ អ្វីដែលអ្នកមានហើយ។ អ្នកគ្រាន់តែកត់។"
  },
  "rx": [
+  [
+   "^(\\d+) sur (\\d+) dans la caisse\\.$",
+   "#1 ក្នុង #2 នៅក្នុងប្រអប់ហើយ។"
+  ],
+  [
+   "^(\\d+) sur (\\d+) dans la caisse, et tu as le reste\\.$",
+   "#1 ក្នុង #2 នៅក្នុងប្រអប់ហើយ។ អ្នកមាននៅសល់គ្រប់។"
+  ],
+  [
+   "^Il en manque (\\d+)$",
+   "ខ្វះ #1"
+  ],
+  [
+   "^(\\d+) dans la caisse, il en manque (\\d+)$",
+   "#1 នៅក្នុងប្រអប់ ខ្វះ #2"
+  ],
+  [
+   "^Tu en as (\\d+), il en manque (\\d+)$",
+   "អ្នកមាន #1 ខ្វះ #2"
+  ],
+  [
+   "^Tu en as (\\d+), à déposer$",
+   "អ្នកមាន #1 ត្រូវដាក់"
+  ],
+  [
+   "^Déposer (\\d+)$",
+   "ដាក់ #1"
+  ],
+  [
+   "^Que veut-il \\? Choisis (\\d) plats qui conviennent\\.$",
+   "គាត់ចង់បានអ្វី? សូមរើសម្ហូប #1 ចានដែលត្រូវ។"
+  ],
+  [
+   "^Semaine finie : (.+) de retour chez toi\\.$",
+   "ចប់សប្ដាហ៍។ អ្នកបានមកវិញ៖ $1។"
+  ],
+  [
+   "^Retour à la caisse (\\d)$",
+   "ត្រឡប់ទៅប្រអប់ទី#1"
+  ],
+  [
+   "^Porter à la caisse (\\d)$",
+   "យកទៅប្រអប់ទី#1"
+  ],
+  [
+   "^Il manque : (.+)$",
+   "ខ្វះ៖ $1"
+  ],
+  [
+   "^(\\d) commandes? à comprendre$",
+   "#1 សារត្រូវអាន"
+  ],
+  [
+   "^(\\d) commandes? à comprendre, (\\d) caisses? à remplir$",
+   "#1 សារត្រូវអាន #2 ប្រអប់ត្រូវដាក់ម្ហូប"
+  ],
+  [
+   "^(\\d) caisses? à remplir$",
+   "#1 ប្រអប់ត្រូវដាក់ម្ហូប"
+  ],
   [
    "^Il te manque (\\d+) pour (?:ta commande|tes commandes)$",
    "ខ្វះ #1 សម្រាប់ការកុម្ម៉ង់"
@@ -2288,20 +2362,12 @@
    "ប្រអប់ដែលផ្ញើហើយ"
   ],
   [
-   "^(\\d+) caisses? à remplir cette semaine$",
-   "សប្ដាហ៍នេះ នៅ #1 ប្រអប់"
-  ],
-  [
    "^(\\d+) commandes? en préparation$",
    "កំពុងរៀបចំ #1 ប្រអប់"
   ],
   [
    "^À (\\d+) : (.+)$",
    "ដល់ #1៖ @2"
-  ],
-  [
-   "^Mets (\\d) des plats qui conviennent dans la caisse\\.$",
-   "ដាក់ម្ហូប #1 ចានដែលត្រូវក្នុងប្រអប់។"
   ],
   [
    "^Ordre (\\d) sur 3$",

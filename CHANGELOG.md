@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.130.0 — Effort de guerre : on sait enfin où en est chaque caisse
+*27 décembre 2026*
+
+- Chaque caisse montre ses trois étapes : Comprendre, Remplir, Livrer.
+- Quand tu réponds à l'intendant, tu remplis maintenant un bon de commande : tu notes ce qu'il demande, et rien ne quitte ton garde-manger.
+- Ensuite, une ligne par plat ou bandage : « Dans la caisse », « Tu en as 2, à déposer » ou « Il en manque 1 », avec le bouton qui convient.
+- Tu peux déposer au fur et à mesure : ce qui est dans la caisse y reste. Si elle n'est pas partie le lundi, tout te revient.
+- « Cuisiner » et « Fabriquer » t'emmènent au bon endroit, avec un bandeau pour revenir à ta caisse. Un plat réussi peut y être porté directement.
+- La commande en khmer reste affichée sur la caisse, et tu peux la réécouter.
+
 ## 0.129.2 — Des chiffres sans souffleur, et des plats qui comptent
 *27 décembre 2026*
 
