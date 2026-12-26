@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.122.0 — Récompenses : une vraie ouverture
+*26 décembre 2026*
+
+- Le courrier du jour et le coffre de la semaine s'ouvrent maintenant pour de bon : la lettre arrive, le coffre s'écrase au sol, tu le touches, et tout jaillit, pièces, étincelles et lettres khmères.
+- Chaque gain vient se ranger dans une liste qui reste à l'écran : ce que tu gagnes, d'où ça vient (courrier ou coffre), et ce que tu as maintenant.
+- Le même spectacle, chacun avec son coffre, pour la récompense de la Table de guerre, le coffre hebdomadaire de Nat Pagle et la trousse du docteur. En plus court pour les missions du jour.
+- En bas du courrier : ta série de sept jours et ce qui t'attend demain.
+- Pressé ? Un toucher pendant l'animation va droit au résultat. Et sans les effets d'ambiance (Options), la liste s'affiche tout de suite.
+- Un mot khmer à chaque ouverture : រង្វាន់, la récompense, et អបអរសាទរ, félicitations.
+
 ## 0.121.0 — Le Livre des règles
 *26 décembre 2026*
 

@@ -845,7 +845,33 @@
   "Voix rangées : l'appli s'ouvrira plus vite.": "រៀបចំសំឡេងរួចហើយ៖ កម្មវិធីនឹងបើកលឿនជាងមុន។",
   "trop tard": "ហួសពេលហើយ",
   "tu étouffes": "អ្នកថប់ដង្ហើម",
-  "un tiers de temps en moins": "ពេលថយមួយភាគបី"
+  "un tiers de temps en moins": "ពេលថយមួយភាគបី",
+  "Coffre de la semaine": "ហិបប្រចាំសប្ដាហ៍",
+  "Ouvrir la lettre": "បើកសំបុត្រ",
+  "Ouvrir le coffre": "បើកហិប",
+  "Merci !": "អរគុណ!",
+  "Merci, Nat !": "អរគុណ Nat!",
+  "Merci, docteur": "អរគុណគ្រូពេទ្យ",
+  "Mission accomplie": "បេសកកម្មសម្រេច",
+  "Tu as": "អ្នកមាន",
+  "Tu en as": "អ្នកមាន",
+  "Pièces": "កាក់",
+  "XP de repos": "XP សម្រាក",
+  "Elle double l'XP que tu gagnes": "វាធ្វើឲ្យ XP កើនទ្វេដង",
+  "Jeton de bataille": "ស្លាកសមរភូមិ",
+  "Jetons de bataille": "ស្លាកសមរភូមិ",
+  "Insigne de vaillance": "មេដាយក្លាហាន",
+  "Insignes de vaillance": "មេដាយក្លាហាន",
+  "Réserve de jetons pleine : des pièces à la place": "ស្លាកពេញហើយ៖ បានកាក់ជំនួស",
+  "Repos déjà plein": "សម្រាកពេញហើយ",
+  "Apprends un peu : il double ton XP": "រៀនបន្តិចទៅ វាធ្វើឲ្យ XP កើនទ្វេដង",
+  "La trousse du docteur": "កាបូបគ្រូពេទ្យ",
+  "Cinq missions cette semaine": "បេសកកម្មប្រាំក្នុងសប្ដាហ៍នេះ",
+  "Le coffre de Nat Pagle": "ហិបរបស់ Nat Pagle",
+  "Quatre quêtes cette semaine": "ភារកិច្ចបួនក្នុងសប្ដាហ៍នេះ",
+  "Appâts": "នុយ",
+  "Ils attirent les poissons rares": "វាទាក់ត្រីកម្រ",
+  "Leurre doré": "នុយមាស"
  },
  "rx": [
   [
@@ -2027,6 +2053,14 @@
   [
    "^Rangement des voix : (\\d+) %$",
    "កំពុងរៀបចំសំឡេង៖ $1 %"
+  ],
+  [
+   "^Jour (\\d) sur 7 · série de (\\d+) jours?(?: · record (\\d+))?$",
+   "ថ្ងៃទី #1 លើ ៧ · #2 ថ្ងៃជាប់គ្នា"
+  ],
+  [
+   "^(\\d+) % de la réserve$",
+   "#1 % នៃស្តុក"
   ]
  ],
  "lecon": [

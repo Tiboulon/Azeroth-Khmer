@@ -1,8 +1,9 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
 import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
-import { D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission } from './game.js';
+import { D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
 import { icon } from './icons.js';
+import { openReward, G as LG } from './loot.js';
 import { portrait } from './portraits.js';
 import { frame, shut, endCard, msg, shake, orders, recOf, canMake } from './craft.js';
 import { memWeak, memAnswer } from './mem.js';
@@ -445,11 +446,12 @@ function warLate(c, w) {
   const late = c.late = c.late || { n: 0, copper: 0, mats: {} }; late.war = { name: x.name, won: won ? 1 : 0, L }; saveLocal();
 }
 export const warSettle = c => { if (warOn(c)) war(c); };
-function warPay(c, x) {
-  const g = x.gift, L = []; if (g.tok) { UI.tokens(c, g.tok); L.push(`${g.tok} jeton${g.tok > 1 ? 's' : ''} de bataille`); } if (g.ins) { c.insignia += g.ins; L.push(`${g.ins} insignes de vaillance`); } if (g.copper) { c.copper += g.copper; L.push(money(g.copper)); }
-  const m = UI.mats(c, Object.fromEntries(['wood', 'stone', 'iron', 'scroll'].filter(k => g[k]).map(k => [k, g[k]]))); Object.entries(m).forEach(([k, v]) => L.push(`${v} × ${D.bastion.materials[k].name.toLowerCase()}`));
-  if (g.gear) { const k = UI.findGear(c); if (k) { giveItem(c, k); L.push(`<b class="q${item(k).q}">${esc(item(k).name)}</b>${c.eq[item(k).slot] === k ? ', porté tout de suite' : ', rangé dans ton sac'}`); } else { c.copper += 5000; L.push(money(5000)); } }
-  c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) L.push(`${xp} XP`); return L;
+// g : les mêmes gains, pour l'ouverture animée (js/loot.js)
+function warPay(c, x, G = []) {
+  const g = x.gift, L = []; if (g.tok) { const t = UI.tokens(c, g.tok); if (t) G.push(LG.tok(c, t)); if (t < g.tok && c.pvp.tokens >= D.pvp.tokenCap) G.push(LG.over((g.tok - t) * TOKEN_CP)); L.push(`${g.tok} jeton${g.tok > 1 ? 's' : ''} de bataille`); } if (g.ins) { c.insignia += g.ins; G.push(LG.ins(c, g.ins)); L.push(`${g.ins} insignes de vaillance`); } if (g.copper) { c.copper += g.copper; G.push(LG.cp(c, g.copper)); L.push(money(g.copper)); }
+  const m = UI.mats(c, Object.fromEntries(['wood', 'stone', 'iron', 'scroll'].filter(k => g[k]).map(k => [k, g[k]]))); G.push(...LG.mats(c, m)); Object.entries(m).forEach(([k, v]) => L.push(`${v} × ${D.bastion.materials[k].name.toLowerCase()}`));
+  if (g.gear) { const k = UI.findGear(c); if (k) { giveItem(c, k); const on = c.eq[item(k).slot] === k; G.push(LG.txt('gear', 's_chest', ['', '', '#4fd06a', '#4aa0ff', '#c77dff', '#ff9a3a'][item(k).q] || '#ffd24a', `<b class="q${item(k).q}">${esc(item(k).name)}</b>`, on ? 'Porté tout de suite' : 'Rangé dans ton sac')); L.push(`<b class="q${item(k).q}">${esc(item(k).name)}</b>${on ? ', porté tout de suite' : ', rangé dans ton sac'}`); } else { c.copper += 5000; G.push(LG.cp(c, 5000)); L.push(money(5000)); } }
+  c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) { G.push(LG.xp(xp)); L.push(`${xp} XP`); } return L;
 }
 const giftTxt = g => [g.tok && `${g.tok} jeton${g.tok > 1 ? 's' : ''}`, g.ins && `${g.ins} insignes`, g.gear && 'une pièce d\'équipement', ...['wood', 'stone', 'iron', 'scroll'].map(k => g[k] && `${g[k]} × ${D.bastion.materials[k].name.toLowerCase()}`), g.copper && money(g.copper)].filter(Boolean).join(', ');
 export const warReady = c => { if (!warOn(c)) return ''; const w = war(c); return !w ? 'Choisir la campagne' : !w.done && w.n >= CAMP(w.id).n ? 'Campagne gagnée' : ''; };
@@ -468,8 +470,8 @@ export function warView(c) {
   speak((won ? W.win : x).km, { voice: 'm' });
   $('[data-step]')?.addEventListener('click', () => { const cp = warSolde(c, st - w.step); w.step = st; c.copper += cp; saveLocal(); sfx('coin'); toast(`La solde : ${money(cp)}`); warView(c); });
   $('[data-win]')?.addEventListener('click', async () => {
-    w.done = 1; const L = warPay(c, x); saveLocal();
-    await endCard({ b: x.col }, { q: 2 }, { name: esc(x.name), icon: x.icon, leg: 1, sub: 'Campagne gagnée', line: `<span class="km">${W.win.km}</span><br><span class="small muted">${esc(W.win.fr)}</span><br>${L.join('<br>')}`, btns: ['Retour à la garnison'] }); back();
+    w.done = 1; const G = []; warPay(c, x, G); saveLocal();
+    await openReward({ done: 'Retour à la garnison', steps: [{ art: 'chest', pal: 'war', emblem: x.icon, title: 'Campagne gagnée', sub: esc(x.name), col: x.col, km: { ...W.win, v: 'm' }, gains: G }] }); back();
   });
 }
 

@@ -19,6 +19,7 @@ import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js'
 import { setMineUI, mineView, koboldHead } from './mine.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
+import { openReward, G as LG, coin } from './loot.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
@@ -96,7 +97,7 @@ async function boot() {
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
-  setRulesUI({ goldK: GOLD_K, between: c => betweenPct(c), callBg: c => callBg(c), words: c => libWords(c).length, child: c => ngChild(c), tr: c => !!c.opts.translit && a2Mode(c) !== 'hard', back: () => { tab = 'bastion'; bpane = 'bld'; buildingView('library'); },
+  setRulesUI({ goldK: GOLD_K, between: c => betweenPct(c), callBg: c => callBg(c), words: c => libWords(c).length, child: c => ngChild(c), back: () => { tab = 'bastion'; bpane = 'bld'; buildingView('library'); },
     fight: c => { const p = curUnit(c), u = p && D.unitById[p.id] || D.units.filter(x => x.dungeon).at(-1) || null, hp = maxHP(c), d = u && D.dungeons[dungeonOf(c, u)]; if (!u) return { hp, u: null };
       const K = t => { const k = dmgK(u.levels[1], t), a = assaultDmg(t) * k; return { t, err: Math.round(ERR_DMG * k), hold: holdErrors(c, k), miss: Math.round(a), parry: Math.round(a * ASS_CRIT.parried), crit: Math.round(a * ASS_CRIT.missed) }; }, L = d?.bosses;
       return { hp, u: u.elite || L ? u : null, el: !!u.elite, elite: { ...K(ELITE_TIER), n: (u.elite?.n || 10) + hardN(c) }, ...(L ? { boss: K(bossTier(c, { ...u, noHero: true }, L[0])), last: K(bossTier(c, { ...u, noHero: true }, L[L.length - 1])) } : {}) }; } });
@@ -176,20 +177,15 @@ async function loginReward(c) {
   if (!c.ng && !c.login && Object.keys(c.stars).length + Object.keys(c.script).length < 2) return;   // un nouveau héros découvre d'abord le jeu
   warSettle(c);   // campagne de la semaine passée, gagnée mais jamais réclamée
   const r = loginCheck(c); if (!r) return;
-  loginBusy = true; saveLocal(); sfx('mail');
-  const line = (ico, txt) => `<div class="item"><span class="row" style="gap:8px">${ico}<span>${txt}</span></span></div>`;
-  const gifts = g => [g.rest ? line(icon('inn', { frame: false, size: 22, color: '#7ab8ff' }), `<b>+${g.rest} XP de repos</b><div class="small muted">la réserve double l'XP que tu gagnes en apprenant</div>`)
-      : g.full ? line(icon('inn', { frame: false, size: 22, color: '#7ab8ff' }), '<b>Réserve de repos déjà pleine</b><div class="small muted">apprends un peu pour l\'utiliser : elle double ton XP</div>') : '',
-    line(icon('coins', { frame: false, size: 22, color: '#ffd24a' }), money(g.copper)),
-    g.tokens ? line(icon('token', { frame: false, size: 22, color: '#ffd24a' }), `+${g.tokens} jeton de bataille`) : '',
-    g.over ? line(icon('token', { frame: false, size: 22, color: '#8a7a5a' }), `Réserve de jetons pleine : ${money(g.over)} à la place`) : ''].join('');
-  const LW = r.late?.war, lateHTML = (LW ? `<h3 class="center" style="margin-top:12px">Table de guerre</h3><div class="list">${line(icon('g_battle_axe', { frame: false, size: 22, color: '#ffd24a' }), `« ${esc(LW.name)} », la semaine dernière : ${LW.won ? 'campagne gagnée' : 'ta solde'}<div class="small muted">${LW.L.join(', ')}</div>`)}</div>` : '') + (r.late?.n ? `<h3 class="center" style="margin-top:12px">Missions d'hier</h3><div class="list">${line(icon('trophy', { frame: false, size: 22, color: '#ffd24a' }), `${r.late.n > 1 ? `${r.late.n} missions réussies et pas réclamées` : 'Une mission réussie et pas réclamée'} : ${money(r.late.copper)}${tokMsg(0, r.late.mats)}`)}</div>` : '');
-  const L = c.login, post = bLevel(c, 'post');
-  sfx('loot');
-  await modal(`<div class="center">${icon('mailbox', { size: 64, color: '#ffd24a' })}<h2>Courrier du jour</h2><p class="small muted">Série : <b>${L.streak} jour${L.streak > 1 ? 's' : ''}</b>${L.best > L.streak ? ` · record ${L.best}` : ''}</p></div>
-    ${loginTrack(r.day.slot)}<div class="list">${gifts(r.day)}</div>
-    ${r.week ? `<h3 class="center" style="margin-top:12px">${icon('chest', { frame: false, size: 24, color: '#ffd24a' })} Coffre de la semaine</h3><div class="list">${gifts(r.week)}</div>` : ''}${lateHTML}
-    <p class="small muted center" style="margin-top:10px">${post ? `${esc(fac(c, D.bastion.buildings.find(b => b.id === 'post').name))} niv. ${post} : +${Math.round((r.mult - 1) * 100)} % sur ton courrier.` : bastionOpen(c) ? 'Construis le Bureau de poste au Bastion pour un courrier plus généreux.' : 'Reviens demain : la série grandit jusqu\'au coffre du 7e jour.'}</p>`, [{ t: 'Merci !' }]);
+  loginBusy = true; saveLocal();
+  const L = c.login, W = r.week, LW = r.late?.war, KR = D.b4?.reward, day7 = r.day.slot === 6, post = bLevel(c, 'post'), names = m => Object.entries(m).filter(([, v]) => v).map(([k, v]) => `${v} × ${D.bastion.materials[k].name.toLowerCase()}`).join(', ');
+  const gifts = (g, last) => [LG.cp(c, g.copper, last), g.rest ? LG.rest(c, g.rest, last) : g.full ? LG.full() : 0, g.tokens ? LG.tok(c, g.tokens) : 0, g.over ? LG.over(g.over) : 0].filter(Boolean);
+  const late = [r.late?.n && LG.txt('late', 'w_flag_objective', '#8fb0ff', `+${coin(r.late.copper)}`, r.late.n > 1 ? `${r.late.n} missions d'hier, pas réclamées` : 'Une mission d\'hier, pas réclamée', names(r.late.mats)), LW && LG.txt('war', 'g_battle_axe', '#ff9a6a', LW.won ? 'Campagne gagnée !' : 'Ta solde', `« ${esc(LW.name)} », la semaine dernière`, LW.L.join(', '))].filter(Boolean);
+  // demain : ce qui attend le héros, calculé comme loginCheck
+  const n = (r.day.slot + 1) % 7, lv = levelOf(c.xp), mx = lv.level >= 60, TF = talentFx(c), cpN = Math.round(lv.level * (4 + n) * (n === 6 ? 2 : 1) * r.mult * (mx ? 3 : 1) * (1 + TF.mailK)), mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+  const steps = [{ art: 'mail', seal: c.faction === 'H' ? '#b3261e' : '#2b5fb8', title: 'Courrier du jour', part: 'courrier', col: '#ffcf5a', sub: `Jour ${r.day.slot + 1} sur 7 · série de ${L.streak} jour${L.streak > 1 ? 's' : ''}${L.best > L.streak ? ` · record ${L.best}` : ''}`, km: day7 ? KR?.week : KR?.day, gains: [...gifts(r.day, !W), ...late] }];
+  if (W) steps.push({ art: 'chest', pal: 'wood', emblem: c.faction === 'H' ? 'horde' : 'alliance', title: 'Coffre de la semaine', part: 'coffre', col: '#ffb52e', sub: `Semaine du ${mon.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`, km: KR?.week, gains: gifts(W, true) });
+  await openReward({ steps, foot: `${loginTrack(r.day.slot)}<p>Demain, jour ${n + 1} : ${coin(cpN)}${mx ? '' : ` et ${Math.round(LOGIN_DAYS[n] * r.mult * (1 + TF.restK))} % d'un niveau en repos`}.${post || !bastionOpen(c) ? '' : ` Avec ${c.faction === 'H' ? 'un Relais postal' : 'un Bureau de poste'} : moitié plus.`}</p>` });
   loginBusy = false;
   const hud = $('.hud'); if (hud && !document.body.classList.contains('in-run')) { hud.outerHTML = hudHTML(c); const nav = $('.tabs'); if (nav) { nav.outerHTML = tabsHTML(); wireTabs(); } }
 }
@@ -1285,7 +1281,7 @@ async function finishRumor(res) {
 function wireFeature(c, b) {
   $$('[data-claim]').forEach(x => x.onclick = () => {
     dailyOf(c); const m = claimMission(c, x.dataset.claim); if (!m) return keepScroll(() => buildingView('hall'));
-    saveLocal(); sfx('loot'); toast(`Mission accomplie : +${money(MISSION_CP)}, ${Object.entries(m.gift).map(([k, v]) => `+${v} ${D.bastion.materials[k].name.toLowerCase()}`).join(', ')}.`); keepScroll(() => buildingView('hall'));
+    saveLocal(); openReward({ quick: true, done: 'Continuer', steps: [{ art: 'chest', pal: 'duty', emblem: 'w_flag_objective', title: 'Mission accomplie', sub: esc(m.txt), col: '#8fb0ff', gains: [...LG.mats(c, m.gift), LG.cp(c, MISSION_CP)] }] }).then(() => keepScroll(() => buildingView('hall')));
   });
   $('[data-words]')?.addEventListener('click', () => { if (wordHunt(c, huntWords(c), finishWords)) return; const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
   $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast('Termine d\'abord quelques quêtes : l\'auberge est encore calme.'); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });

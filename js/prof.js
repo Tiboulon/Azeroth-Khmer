@@ -2,6 +2,7 @@
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
 import { wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
+import { openReward, rewardSoon, G as LG } from './loot.js';
 import { fishSVG } from './fishart.js';
 import { pond as scene } from './pond.js';
 import { kitchen } from './kitchen.js';
@@ -151,7 +152,7 @@ function firstAidView(c) {
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
-    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, x.mat[0] === 'wool'); });
+    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, x.mat[0] === 'wool'); });
 }
 // Mission du docteur : une par jour, sur une seule ligne, validée toute seule. Cinq dans la semaine : une trousse garnie.
 const AID = {
@@ -180,11 +181,14 @@ export function aidMission(c, keep) {
   return fa.ms;
 }
 const aidText = m => AID[m.id].t(m, D.units.find(u => u.id === m.u));
+// Coffre de Nat ou trousse du docteur : gagné au milieu d'une activité, ouvert dès que l'écran est libre
+let prize = null;
+const openPrize = async () => { const p = prize; prize = null; if (p) await openReward(p); };
 function aidTick(c, id, n) {
   const m = aidMission(c, true); if (!m || m.done || m.id !== id || !n) return '';
   m.p = Math.min(AID[id].goal, m.p + n); if (m.p < AID[id].goal) return '';
   const fa = profOf(c).firstaid, b = bestBand(c); m.done = true; fa.mw.n++; c.bag[b.id] = (c.bag[b.id] || 0) + 1;
-  const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; }
+  const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; prize = { done: 'Merci, docteur', steps: [{ art: 'chest', pal: 'aid', emblem: 'p_firstaid', title: 'La trousse du docteur', sub: 'Cinq missions cette semaine', col: '#ff8a7a', km: D.b4?.reward?.week, gains: [{ k: 'band', ico: 'w_bandage_roll', col: '#f0d9b0', n: 3, label: b.name, sub: `+${Math.round(b.heal * 100)} % de tes PV entre deux boss`, now: `<small>Tu en as</small>${c.bag[b.id]}`, sfx: 'cloth' }, LG.cp(c, 1000)] }] }; }
   return `<p>🩺 <b>Mission du docteur accomplie !</b> ${r.gain ? `Secourisme +${r.gain}${tierMsg('firstaid', r)}, ` : ''}1 × ${esc(b.name)}.</p>${kit ? `<p style="color:#ffd24a">🎁 <b>Cinq missions cette semaine : une trousse garnie !</b> 3 × ${esc(b.name)} et 10 pa.</p>` : ''}`;
 }
 function aidHTML(c) {
@@ -199,6 +203,7 @@ export function firstAidReview(c, healed) {
   healedNow = Math.min(2, healedNow + healed);
   const rev = c._rev || [], m = aidMission(c, true);
   const mm = m ? aidTick(c, 'heal', healed) + aidTick(c, 'right', rev.length) + aidTick(c, 'theme', rev.filter(k => unitOf(k)?.id === m.u).length) : '';
+  if (prize) { const p = prize; prize = null; rewardSoon(p, 2600); }   // sur l'écran de fin de la Mine : après la fonte
   const r = skillUp(c, 'firstaid', 2 * healed + 5); saveLocal();
   return mm + craftMats(c, 1, !!modeOf(c)) + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
 }
@@ -216,7 +221,7 @@ function wrapFx(c, x, gain) {
 export function wireBandage(c, max, again) {
   $$('[data-band]').forEach(b => b.onclick = () => {
     const x = P().bandages.find(y => y.id === b.dataset.band); if (!(c.bag[x.id] > 0)) return;
-    c.bag[x.id]--; const before = c.dhp.hp; c.dhp.hp = Math.min(max, c.dhp.hp + Math.round(max * x.heal)); const mm = aidTick(c, 'band', 1); saveLocal(); sfx('heal'); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]), c.opts?.fx === false ? 1000 : 1950);
+    c.bag[x.id]--; const before = c.dhp.hp; c.dhp.hp = Math.min(max, c.dhp.hp + Math.round(max * x.heal)); const mm = aidTick(c, 'band', 1); saveLocal(); sfx('heal'); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 1950);
     if (c.opts?.fx === false || matchMedia('(prefers-reduced-motion:reduce)').matches) toast(`🩹 ${esc(x.name)} : +${c.dhp.hp - before} PV`); else wrapFx(c, x, c.dhp.hp - before); again();
   });
 }
@@ -326,6 +331,7 @@ function chalTick(c, id, val, set = false) {
   });
   if (!f.wq.chest && f.wq.list.every(x => x.done)) {
     f.wq.chest = true; c.bag.bait = (c.bag.bait || 0) + 3; c.copper += 2500; f.golden = (f.golden || 0) + 1;
+    prize = { done: 'Merci, Nat !', steps: [{ art: 'chest', pal: 'sea', emblem: 'f_hook', title: 'Le coffre de Nat Pagle', sub: 'Quatre quêtes cette semaine', col: '#6fd8d0', km: D.b4?.reward?.week, gains: [LG.cp(c, 2500), { k: 'bait', ico: 'f_lure', col: '#ff9a6a', n: 3, label: 'Appâts', sub: 'Ils attirent les poissons rares', now: `<small>Tu en as</small>${c.bag.bait}`, sfx: 'plop' }, LG.txt('lure', 'f_hook', '#ffd24a', 'Leurre doré', 'Ton prochain lancer du matin ramène un poisson rare ou mieux')] }] };
     out.push(`<p style="color:#ffd24a">🎁 <b>Coffre hebdomadaire de Nat Pagle !</b> 3 appâts, 25 pa et un <b>Leurre doré</b> : ton prochain lancer du matin ramènera forcément un poisson rare ou mieux.</p>`);
   }
   return out;
@@ -567,7 +573,7 @@ async function landFish(c, fish, target, evening, perfect) {
   await modal(`${fishBig(fish, shiny, rar[1])}${shiny ? '<div class="shinyban">✦ SHINY ✦</div>' : ''}<h2 style="color:${rar[1]};margin-bottom:2px">${esc(fish.name)}${shiny ? ' <span class="shinytxt">shiny</span>' : ''}</h2><div class="center">${kmName(c, fish)}</div>
     <p class="small"><span style="color:${rar[1]}">${rar[0]}</span> ${colChip(f.sk - (r.gain || 0), fish)}</p><p><b>${cm} cm</b> · ${String(kg).replace('.', ',')} kg${rec && !first ? ' · <b style="color:var(--gold)">Nouveau record !</b>' : ''}${first ? ' · <b style="color:var(--gold)">Nouvelle espèce !</b>' : ''}</p>
     <p class="small">${evening ? '🌙 Pêche du soir : pas de points de Pêche' : col === 3 && !first ? '🎣 Poisson gris : trop facile pour toi, plus de points de Pêche' : `🎣 Pêche +${r.gain}${tierMsg('fishing', r)}`} · série ×${f.streak}</p>${extra.join('')}`, [{ t: 'Au panier !' }]);
-  pondBack(c);
+  await openPrize(); pondBack(c);
 }
 function journalRewards(c) {
   const f = profOf(c).fishing, J = f.journal, out = [], n = Object.keys(J).length, allShiny = P().fish.every(x => J[x.id]?.shiny);
