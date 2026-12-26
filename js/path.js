@@ -1,7 +1,7 @@
 // « Ton chemin » : une nouveauté à la fois. Chaque mécanique s'annonce par un écran, puis se teste tout de suite.
 // Données : data/path.json. c.open = ce qui est ouvert pour de bon, c.known = ce qui a déjà été présenté.
 import { D, me, saveLocal, levelOf, xpToNext, featOpen, profOf, giveTokens } from './game.js';
-import { $, esc, moul, sfx, modal } from './core.js';
+import { $, esc, sfx, modal } from './core.js';
 import { icon } from './icons.js';
 import { zoneArt, bgArt } from './bgart.js';
 
@@ -56,7 +56,7 @@ function show(c, p) {
   return new Promise(ok => {
     const d = document.createElement('div'); d.className = 'modal-bg news'; d.style.setProperty('--pc', p.color);
     d.innerHTML = `<div class="newsp"><div class="newsart">${artOf(c, p)}<div class="pshade"></div><div class="newsic">${icon(p.icon, { frame: false, size: 84, color: p.color })}</div></div>
-      <div class="newsb"><p class="newsk">Nouveau</p>${p.km && document.body.classList.contains('km-all') ? `<h1 class="km">${moul(p.km)}</h1>` : `<h1>${esc(nameOf(c, p))}</h1>${p.km ? `<p class="km">${moul(p.km)}</p>` : ''}`}<p>${esc(p.what)}</p><ul>${p.gain.map(g => `<li>${esc(g)}</li>`).join('')}</ul><p class="small muted">Tu le retrouveras ici : ${esc(p.where)}.</p>
+      <div class="newsb"><p class="newsk">Nouveau</p>${p.km && document.body.classList.contains('km-all') ? `<h1 class="km">${esc(p.km)}</h1>` : `<h1>${esc(nameOf(c, p))}</h1>${p.km ? `<p class="km">${esc(p.km)}</p>` : ''}`}<p>${esc(p.what)}</p><ul>${p.gain.map(g => `<li>${esc(g)}</li>`).join('')}</ul><p class="small muted">Tu le retrouveras ici : ${esc(p.where)}.</p>
       ${UI.rulesNote?.(c) || ''}${p.gift ? `<p class="newsg">${icon('chest', { frame: false, size: 22, color: '#ffd24a' })} Pour essayer : ${esc(p.gift)}.</p>` : ''}
       <button class="btn block" data-i="0">${esc(p.try)}</button><button class="btn ghost block" data-i="1">Plus tard</button></div></div>`;
     d.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) { d.remove(); ok(b.dataset.i === '0'); } });

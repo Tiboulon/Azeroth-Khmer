@@ -3,7 +3,7 @@
 // openReward({ steps: [{ art, title, sub, km, pal, emblem, gains }], foot, done, quick })
 // gain : { k, ico, col, n, fmt, label, sub, now, part } ; même k dans deux étapes : les montants s'ajoutent.
 import { D, me, levelOf, restMax, money as money0 } from './game.js';
-import { $, esc, moul, sfx, speak, hasAudio } from './core.js';
+import { $, esc, sfx, speak, hasAudio } from './core.js';
 import { icon } from './icons.js';
 
 const bare = (n, col, size = 24) => icon(n, { frame: false, size, color: col });
@@ -107,7 +107,7 @@ function show({ steps, foot = '', done = 'Merci !', quick = false }) {
       if (!calm) { noise(s.art === 'mail' ? 'cloth' : 'creak'); an(ob, Array.from({ length: 11 }, (_, k) => ({ transform: k === 0 || k === 10 ? 'none' : `translate(${(k % 2 ? 1 : -1) * k * .8}px,0) rotate(${(k % 2 ? 1 : -1) * k * .35}deg) scale(${1 + k * .008})` })), { duration: quick ? 200 : 420, easing: 'linear' }); await wait(quick ? 190 : 400); }
       ob.classList.add('on'); o.classList.add('open'); const [x, y] = mouth(), big = s.art !== 'mail';
       if (!calm && !fast) { an(q('.rwflash'), [{ opacity: 0 }, { opacity: .9, offset: .12 }, { opacity: 0 }], { duration: 520 }); noise(quick ? 'loot' : big ? 'epic' : 'loot'); buzz(big && !quick ? [90, 40, 160] : [50]); fx.sparks(x, y, big ? 70 : 40, big ? 620 : 420); fx.fountain(x, y, quick ? 16 : big ? 62 : 24, big ? 1 : .8); if (!quick) fx.glyphs(x, y, big ? 12 : 7); }
-      if (s.km) { q('.rwkm').classList.toggle('long', s.km.km.length > 16); q('.rwkm').innerHTML = `<span class="km">${moul(s.km.km)}</span><small>${esc(s.km.fr)}</small>`; an(q('.rwkm'), [{ transform: 'translate(-50%,30px) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,0) scale(1.18)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,0)', opacity: 1 }], { duration: 480 }); if (!fast && hasAudio(s.km.km)) setTimeout(() => o.isConnected && speak(s.km.km, { voice: s.km.v || 'f' }), big ? 750 : 380); }
+      if (s.km) { q('.rwkm').classList.toggle('long', s.km.km.length > 16); q('.rwkm').innerHTML = `<span class="km">${esc(s.km.km)}</span><small>${esc(s.km.fr)}</small>`; an(q('.rwkm'), [{ transform: 'translate(-50%,30px) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,0) scale(1.18)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,0)', opacity: 1 }], { duration: 480 }); if (!fast && hasAudio(s.km.km)) setTimeout(() => o.isConnected && speak(s.km.km, { voice: s.km.v || 'f' }), big ? 750 : 380); }
       await wait(quick ? 200 : 640); o.classList.add('up'); await wait(quick ? 220 : 340); aim();   // l'objet remonte, la liste prend sa place
       for (const g0 of s.gains) await gain(g0, s);
       await wait(200); if (i < steps.length - 1) return next();

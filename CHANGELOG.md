@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.125.1 — Le khmer reste lisible
+*26 décembre 2026*
+
+- Les lettres de fronton (police Moul), arrivées ce soir avec la version 0.125.0, sont retirées partout. Tout le khmer s'écrit de nouveau dans l'écriture que tu apprends, titres compris.
+
 ## 0.125.0 — Nouvelles polices, un seul mot par chose
 *26 décembre 2026*
 

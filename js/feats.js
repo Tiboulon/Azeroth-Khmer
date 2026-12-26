@@ -3,7 +3,7 @@
 // découvert reste « ??? ». Seule mémoire propre : c.hf = { v: cases obtenues à la dernière visite, par chapitre ; g: pièces déjà possédées (même vendues) }.
 // Une case : { n: nom, ic, col, tx (texte à la place de l'icône), got, p: avancement 0..1, at: [fait, à faire], how, see: connue même sans l'avoir, pts }
 import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herAll, herHas, talentsOf, talentBranch, VET_CHESTS } from './game.js';
-import { $, $$, esc, moul, sfx, modal, speak, hasAudio, translit } from './core.js';
+import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
 import { icon } from './icons.js';
 import { frame, shut } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
@@ -193,7 +193,7 @@ const prog = x => x.at ? `${nb(x.at[0])} / ${nb(x.at[1])}` : '';
 const face = (x, size) => x.tx != null ? `<b class="${x.km ? 'km' : ''}">${esc(String(x.tx))}</b>` : bare(x.ic, x.got ? x.col : '#8a7a60', size) || bare('trophy', x.got ? x.col : '#8a7a60', size);
 function home(c) {
   const R = feats(c), v = c.hf.v, N = near(R), one3 = []; N.forEach(e => { if (one3.length < 3 && !one3.some(y => y.g === e.g)) one3.push(e); });
-  frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${moul(KM())}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
+  frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${esc(KM())}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
     ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${e.x.p * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div><h3 class="hfh">Chapitres</h3>` : ''}
     <div class="hfl">${R.L.map(ch => ch.on ? `<button class="hfr ch ${ch.pt >= ch.tot ? 'full' : ''}" data-ch="${ch.id}" style="--k:${ch.col}">${bare(ch.ic, ch.col, 34)}<span class="grow"><b>${esc(ch.n)}</b><span class="bar"><i style="width:${ch.pt / ch.tot * 100}%"></i></span></span>${v && ch.k > (v[ch.id] || 0) ? `<span class="bnew">+${ch.k - (v[ch.id] || 0)}</span>` : ''}<em>${pct(ch.pt / ch.tot)}</em></button>`
     : `<div class="hfr ch no">${bare('lock', '#6a5c48', 30)}<span class="grow"><b>???</b><small>Un chapitre à découvrir en jouant</small></span></div>`).join('')}</div>`, quit);

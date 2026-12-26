@@ -2,14 +2,14 @@
 // fichiers qui ont changé, vérifiés un par un), puis prend la place de l'ancienne d'un seul coup : jamais un mélange des deux.
 // La page (js/update.js) choisit le bon moment. VERSION : tools/changelog.py. La liste entre les repères : tools/build.mjs.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.125.0';
+const VERSION = 'azk-0.125.1';
 /*<*/
-const BUILD = '3c1967825f79';
+const BUILD = '8bd9c4ecd623';
 const CORE = {
-  'css/app.css': '4ff052449cf8',
-  'dist/app.js': 'cc511212bafb',
+  'css/app.css': 'f2072d317932',
+  'dist/app.js': 'd284100fd45e',
   'dist/data.json': 'e4157d9485cb',
-  'data/changelog.json': '4d6181060089',
+  'data/changelog.json': 'aa6a46a5b31d',
   'manifest.webmanifest': 'ea57b5870162',
   'fonts/almendra-latin-700-normal.woff2': 'aba0c79c81c2',
   'fonts/battambang-khmer-400-normal.woff2': 'f80dc2beba46',
@@ -18,7 +18,6 @@ const CORE = {
   'fonts/kantumruy-pro-khmer-600-normal.woff2': 'fa0fec28bb0d',
   'fonts/kantumruy-pro-latin-500-normal.woff2': '56a30d8c8494',
   'fonts/kantumruy-pro-latin-700-normal.woff2': '5c80c9cd8445',
-  'fonts/moul-khmer-400-normal.woff2': '24158bc4ce57',
   'icons/logo-180.png': '539f074aa946',
   'icons/logo-192.png': '8484242d6bdd',
   'img/logo.webp': '732fc4104f13',
@@ -41,7 +40,7 @@ const CORE = {
   'img/race/rock.webp': 'aacb74b4341e',
   'img/race/soir.webp': 'ba44100a4be3',
   'img/race/tree.webp': 'ac992f97d375',
-  'index.html': 'f8e8cd1a277a'
+  'index.html': 'b11d5fd6cfe9'
 };
 const LAZY = {
   'img/mounts/angkor-A-p.webp': '7c18d6ad0546',

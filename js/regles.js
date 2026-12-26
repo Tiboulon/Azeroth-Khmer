@@ -2,7 +2,7 @@
 // Des chapitres, des fiches courtes, les chiffres du héros calculés par le jeu lui-même, et des pages scellées
 // qui s'ouvrent avec les niveaux, les bâtiments et les parties. c.rules.k : pages déjà connues ou lues.
 import { XPK, D, me, saveLocal, levelOf, xpToNext, curUnit, xpPace, stats, mainStat, statFx, STAT_FX, mastery, MASTERY, masteryTxt, maxHP, intBonus, intGold, trophyXp, a2Xp, a2Bonus, a2Mode, mountXp, talentFx, talentsOf, talentBranch, talentPts, talentFree, respecCost, abilityOf, titleOptions, copperMult, money as money0, raceOf, raceName, clsName, featOpen, bLevel, bastionLevel, bastionTitle, bUnlocked, mountOwned, rosterMax, recruitDiscount, rankOf, rankName, bgHonor, chestNeed, VET_CHESTS, restMax, postMult, LOGIN_DAYS, TOKEN_CP, MISSIONS, MISSION_CP, dailyOf, moded, modeOf, part, unitDone, questDone, unitQuestsDone, eliteDone, dungeonOf, profOf, tierOf, activeDish, dishById, craftTier, craftCap, combatTalentPts, herPts, herHas, herAll, bossKills, raidDone, isA1, fac, unitUnlocked, setCount, item } from './game.js';
-import { $, $$, esc, moul, sfx, speak, hasAudio } from './core.js';
+import { $, $$, esc, sfx, speak, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { frame, shut, weekId, orders } from './craft.js';
 import { memSolid, memDue, STG, TIERS } from './mem.js';
@@ -251,7 +251,7 @@ const wireRows = c => $$('.cro [data-p]').forEach(b => b.onclick = () => { const
 
 function home(c, q = '') {
   place = { v: 'home' }; const nw = rulesNew(c), [n, t] = rulesCount(c);
-  frame(M, 'Livre des règles', `<div class="rgtop">${cover(58)}<div class="grow"><button class="km" data-kmt>${moul(KM())}</button><span class="small muted">${n} pages ouvertes sur ${t}</span><span class="bar"><i style="width:${n / t * 100}%"></i></span></div></div>
+  frame(M, 'Livre des règles', `<div class="rgtop">${cover(58)}<div class="grow"><button class="km" data-kmt>${esc(KM())}</button><span class="small muted">${n} pages ouvertes sur ${t}</span><span class="bar"><i style="width:${n / t * 100}%"></i></span></div></div>
     <label class="rgs">${bare('g_eye_of_horus', '#d9a441', 20)}<input class="inp" type="search" data-q placeholder="Chercher : jeton, repos, relique…" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label><div data-box></div>`, quit);
   $('.cro').classList.add('rgb'); $('.cro [data-kmt]').onclick = () => speak(KM(), { voice: 'm' });
   const box = $('.cro [data-box]'), inp = $('.cro [data-q]'); let idx = null;
@@ -297,7 +297,7 @@ export function rulesGift(c) {
   return new Promise(ok => {
     const k = {}; all().forEach(p => { if (isOn(c, p)) k[p.id] = 1; }); c.rules = { k, d: today() }; saveLocal(); sfx('epic');
     const [n, t] = rulesCount(c), d = document.createElement('div'); d.className = 'modal-bg news'; d.style.setProperty('--pc', '#d9a441');
-    d.innerHTML = `<div class="newsp"><div class="newsart rgart"><i></i><i></i><i></i>${cover(112)}</div><div class="newsb"><p class="newsk">Ton premier livre</p><h1>Le Livre des règles</h1><p class="km">${moul(KM())}</p>
+    d.innerHTML = `<div class="newsp"><div class="newsart rgart"><i></i><i></i><i></i>${cover(112)}</div><div class="newsb"><p class="newsk">Ton premier livre</p><h1>Le Livre des règles</h1><p class="km">${esc(KM())}</p>
       <p>Tout ce que le jeu ne t'a pas encore expliqué, en fiches d'une page. Les chiffres sont les tiens, et ils bougent avec toi.</p><ul><li>${n} pages ouvertes, ${t - n} encore scellées : elles s'ouvrent avec tes niveaux, tes bâtiments et ton histoire</li><li>Une recherche, pour trouver une règle en deux secondes</li></ul><p class="small muted">Tu le retrouveras ici : ${esc(fac(c, bld('library').name))}, onglet Bastion.</p>
       <button class="btn block" data-i="0">Ouvrir le livre</button><button class="btn ghost block" data-i="1">Plus tard</button></div></div>`;
     d.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) { d.remove(); ok(b.dataset.i === '0'); } }); document.body.append(d);

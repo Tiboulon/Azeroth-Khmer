@@ -58,7 +58,7 @@ tools/check_data.py         contrôle les données avant une mise en ligne (clas
 
 ## Droits
 
-Seuls les noms de lieux, de personnages et de boss viennent de World of Warcraft (© Blizzard Entertainment). Textes, icônes et visuels sont originaux. Polices sous licence SIL OFL (Kantumruy Pro, Battambang, Almendra, Cinzel, Moul). Icônes : [game-icons.net](https://game-icons.net) (Lorc, Delapouite et contributeurs), licence CC BY 3.0. Le référentiel suit la progression d'Édito A1 et A2 (Didier) sans en reproduire le contenu.
+Seuls les noms de lieux, de personnages et de boss viennent de World of Warcraft (© Blizzard Entertainment). Textes, icônes et visuels sont originaux. Polices sous licence SIL OFL (Kantumruy Pro, Battambang, Almendra, Cinzel). Icônes : [game-icons.net](https://game-icons.net) (Lorc, Delapouite et contributeurs), licence CC BY 3.0. Le référentiel suit la progression d'Édito A1 et A2 (Didier) sans en reproduire le contenu.
 
 ## Relecture du khmer
 
