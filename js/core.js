@@ -3,6 +3,10 @@ import { audioCtx, sfxBus, voiceState, voiceVolume } from './audio.js';
 // Outils partagés : DOM, khmer, audio, sauvegarde, hasard
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Un cadre plein écran (.cro : mine, ateliers, bâtiments) recouvre la page sans l'effacer. Ses modules cherchent d'abord dedans :
+// sinon un bouton du même nom, resté sur la page du dessous, prend l'action à sa place (« Descendre » depuis la Stèle).
+export const $in = (s, r) => r ? r.querySelector(s) : document.querySelector('.cro')?.querySelector(s) || document.querySelector(s);
+export const $$in = (s, r) => { const L = r ? [] : [...document.querySelector('.cro')?.querySelectorAll(s) || []]; return L.length ? L : [...(r || document).querySelectorAll(s)]; };
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const pick = a => a[Math.random() * a.length | 0];

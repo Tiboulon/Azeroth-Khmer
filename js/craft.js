@@ -1,6 +1,6 @@
 // Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
 // Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard } from './core.js';
+import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard } from './core.js';
 import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx } from './game.js';
 import { icon } from './icons.js';
 import { judgeLetter, loadFont } from './write.js';

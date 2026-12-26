@@ -13,7 +13,7 @@ import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
 import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
-import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
+import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
@@ -169,6 +169,7 @@ async function loginReward(c) {
   if (dueLive) return;
   if (c.due) { if (await payDue(c)) hub(); return; }
   if (!c.ng && !c.login && Object.keys(c.stars).length + Object.keys(c.script).length < 2) return;   // un nouveau héros découvre d'abord le jeu
+  warSettle(c);   // campagne de la semaine passée, gagnée mais jamais réclamée
   const r = loginCheck(c); if (!r) return;
   loginBusy = true; saveLocal(); sfx('mail');
   const line = (ico, txt) => `<div class="item"><span class="row" style="gap:8px">${ico}<span>${txt}</span></span></div>`;
@@ -177,7 +178,7 @@ async function loginReward(c) {
     line(icon('coins', { frame: false, size: 22, color: '#ffd24a' }), money(g.copper)),
     g.tokens ? line(icon('token', { frame: false, size: 22, color: '#ffd24a' }), `+${g.tokens} jeton de bataille`) : '',
     g.over ? line(icon('token', { frame: false, size: 22, color: '#8a7a5a' }), `Réserve de jetons pleine : ${money(g.over)} à la place`) : ''].join('');
-  const lateHTML = r.late ? `<h3 class="center" style="margin-top:12px">Missions d'hier</h3><div class="list">${line(icon('trophy', { frame: false, size: 22, color: '#ffd24a' }), `${r.late.n > 1 ? `${r.late.n} missions réussies et pas réclamées` : 'Une mission réussie et pas réclamée'} : ${money(r.late.copper)}${tokMsg(0, r.late.mats)}`)}</div>` : '';
+  const LW = r.late?.war, lateHTML = (LW ? `<h3 class="center" style="margin-top:12px">Table de guerre</h3><div class="list">${line(icon('g_battle_axe', { frame: false, size: 22, color: '#ffd24a' }), `« ${esc(LW.name)} », la semaine dernière : ${LW.won ? 'campagne gagnée' : 'ta solde'}<div class="small muted">${LW.L.join(', ')}</div>`)}</div>` : '') + (r.late?.n ? `<h3 class="center" style="margin-top:12px">Missions d'hier</h3><div class="list">${line(icon('trophy', { frame: false, size: 22, color: '#ffd24a' }), `${r.late.n > 1 ? `${r.late.n} missions réussies et pas réclamées` : 'Une mission réussie et pas réclamée'} : ${money(r.late.copper)}${tokMsg(0, r.late.mats)}`)}</div>` : '');
   const L = c.login, post = bLevel(c, 'post');
   sfx('loot');
   await modal(`<div class="center">${icon('mailbox', { size: 64, color: '#ffd24a' })}<h2>Courrier du jour</h2><p class="small muted">Série : <b>${L.streak} jour${L.streak > 1 ? 's' : ''}</b>${L.best > L.streak ? ` · record ${L.best}` : ''}</p></div>

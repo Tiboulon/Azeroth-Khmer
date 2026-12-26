@@ -163,12 +163,13 @@ const AID = {
 };
 const unitOf = k => D.units.find(u => k.startsWith(u.id + '.'));
 const bestBand = c => [...P().bandages].reverse().find(b => profOf(c).firstaid.rec.includes(b.id)) || P().bandages[0];
-export function aidMission(c) {
+// keep : on règle la mission en cours, même si la révision vient de soigner la toute dernière erreur (sinon une autre était tirée et le progrès perdu)
+export function aidMission(c, keep) {
   if (!profOpen(c)) return null;
   const fa = profOf(c).firstaid, day = dayKey(), wk = weekKey();
   if (!fa.mw || fa.mw.week !== wk) fa.mw = { week: wk, n: 0 };
   const m = fa.ms, keys = Object.keys(c.errors || {});
-  if (m?.day === day && (m.done || !AID[m.id]?.go || keys.length)) return m;   // plus d'erreur à revoir : une autre mission est tirée
+  if (m?.day === day && (keep || m.done || !AID[m.id]?.go || keys.length)) return m;   // plus d'erreur à revoir : une autre mission est tirée
   const per = {}; keys.forEach(k => { const u = unitOf(k); if (u) per[u.id] = (per[u.id] || 0) + 1; });
   const themes = Object.keys(per).filter(id => per[id] >= 5), L = [], ok = P().bandages.some(b => fa.rec.includes(b.id) && (c.bag[b.mat[0]] || 0) >= 2 * b.mat[1]);
   if (themes.length) L.push('theme', 'theme'); if (keys.length >= 6) L.push('right'); if (keys.length >= 3) L.push('heal'); if (ok) L.push('craft'); if (UI.nextBoss?.(c, true) && P().bandages.some(b => c.bag[b.id] > 0)) L.push('band');
@@ -180,7 +181,7 @@ export function aidMission(c) {
 }
 const aidText = m => AID[m.id].t(m, D.units.find(u => u.id === m.u));
 function aidTick(c, id, n) {
-  const m = aidMission(c); if (!m || m.done || m.id !== id || !n) return '';
+  const m = aidMission(c, true); if (!m || m.done || m.id !== id || !n) return '';
   m.p = Math.min(AID[id].goal, m.p + n); if (m.p < AID[id].goal) return '';
   const fa = profOf(c).firstaid, b = bestBand(c); m.done = true; fa.mw.n++; c.bag[b.id] = (c.bag[b.id] || 0) + 1;
   const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; }
@@ -196,7 +197,7 @@ function aidHTML(c) {
 export function firstAidReview(c, healed) {
   if (!profOpen(c)) return '';
   healedNow = Math.min(2, healedNow + healed);
-  const rev = c._rev || [], m = aidMission(c);
+  const rev = c._rev || [], m = aidMission(c, true);
   const mm = m ? aidTick(c, 'heal', healed) + aidTick(c, 'right', rev.length) + aidTick(c, 'theme', rev.filter(k => unitOf(k)?.id === m.u).length) : '';
   const r = skillUp(c, 'firstaid', 2 * healed + 5); saveLocal();
   return mm + craftMats(c, 1, !!modeOf(c)) + (r.gain ? `<p class="small">🩹 Secourisme +${r.gain}${tierMsg('firstaid', r)}</p>` : '');
@@ -271,24 +272,41 @@ function rollFish(c, evening, boost) {
 // Défis de Nat Pagle : 3 par jour
 // Quêtes hebdomadaires de Nat Pagle : 4 par semaine (lundi), réglées pour ~105 lancers (15 par jour)
 const weekKey = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); };
+// d : jours qu'il faut encore dans la semaine ; sk : niveau de Pêche. Une quête impossible n'est plus tirée : elle fermait le coffre des quatre.
+const daysLeft = () => 7 - (new Date().getDay() + 6) % 7;   // aujourd'hui compris
+const missedLeft = c => Object.values(talkPool(c)).flat().reduce((n, x) => n + (x.err ? c.errors[x.err] || 0 : 0), 0);   // phrases ratées que les poissons peuvent dire
 const CHAL = [
-  { id: 'chat', pa: 6, t: 'Ramène-moi 12 poissons-chats moustachus', goal: 12 },
-  { id: 'goujon', pa: 5, t: 'Ramène-moi 12 goujons brillants', goal: 12 },
-  { id: 'unc', pa: 8, t: 'Pêche 6 poissons peu communs (crabes ou truites)', goal: 6 },
+  { id: 'chat', pa: 6, t: 'Ramène-moi 12 poissons-chats moustachus', goal: 12, d: 3, pond: 1 },
+  { id: 'goujon', pa: 5, t: 'Ramène-moi 12 goujons brillants', goal: 12, d: 3, pond: 1 },
+  { id: 'unc', pa: 8, t: 'Pêche 6 poissons peu communs (crabes ou truites)', goal: 6, d: 3, sk: 20 },
   { id: 'streak', pa: 12, t: 'Fais une série de 10 prises sans erreur', goal: 10 },
-  { id: 'perfect', pa: 10, t: 'Réussis 6 ferrages parfaits', goal: 6 },
-  { id: 'many', pa: 8, t: 'Fais 40 prises cette semaine', goal: 40 },
-  { id: 'rare', pa: 12, t: 'Pêche 2 poissons rares ou mieux', goal: 2 },
-  { id: 'eve', pa: 7, t: 'Fais 25 prises au crépuscule', goal: 25 },
-  { id: 'days', pa: 6, t: 'Viens pêcher 4 jours différents', goal: 4 },
-  { id: 'species', pa: 9, t: 'Pêche 5 espèces différentes', goal: 5 },
-  { id: 'big', pa: 10, t: 'Pêche 3 poissons de plus de 50 cm', goal: 3 },
-  { id: 'miss', pa: 9, t: 'Ferre 3 mots ou phrases que tu avais ratés', goal: 3, need: c => Object.keys(c.errors || {}).length >= 3 }
+  { id: 'perfect', pa: 10, t: 'Réussis 6 ferrages parfaits', goal: 6, d: 2 },
+  { id: 'many', pa: 8, t: 'Fais 40 prises cette semaine', goal: 40, d: 4 },
+  { id: 'rare', pa: 12, t: 'Pêche 2 poissons rares ou mieux', goal: 2, d: 5, sk: 70 },
+  { id: 'eve', pa: 7, t: 'Fais 25 prises au crépuscule', goal: 25, d: 4 },
+  { id: 'days', pa: 6, t: 'Viens pêcher 4 jours différents', goal: 4, d: 4 },
+  { id: 'species', pa: 9, t: 'Pêche 5 espèces différentes', goal: 5, d: 4, sk: 65 },
+  { id: 'big', pa: 10, t: 'Pêche 3 poissons de plus de 50 cm', goal: 3, d: 3, sk: 10 },
+  { id: 'miss', pa: 9, t: 'Ferre 3 mots ou phrases que tu avais ratés', goal: 3, need: (c, p = 0) => missedLeft(c) >= 3 - p }
 ];
+// tirage : d'abord les quêtes faisables d'ici dimanche ; en fin de semaine, on complète avec les plus courtes
+function chalPool(c) {
+  const sk = profOf(c).fishing.sk, dl = daysLeft(), able = CHAL.filter(x => (x.sk || 0) <= sk && (!x.need || x.need(c)));
+  return [...shuffle(able.filter(x => (x.d || 1) <= dl)), ...shuffle(able.filter(x => (x.d || 1) > dl)).sort((a, b) => a.d - b.d)];
+}
+// une quête devenue impossible (plus de phrase ratée à ferrer, niveau trop bas) est remplacée, pour que le coffre reste gagnable
+function chalSwap(c) {
+  const f = profOf(c).fishing, L = challenges(c); let pool = null, ch = false;
+  L.forEach((q, i) => {
+    const x = CHAL.find(y => y.id === q.id); if (q.done || x && !(x.need && !x.need(c, q.p)) && !(!q.p && (x.sk || 0) > f.sk)) return;
+    pool = pool || chalPool(c).filter(y => !L.some(z => z.id === y.id)); const y = pool.shift(); if (y) { L[i] = { id: y.id, p: 0, done: false, seen: [] }; ch = true; }
+  });
+  if (ch) saveLocal();
+}
 function challenges(c) {
   const f = profOf(c).fishing;
   if (!f.wq || f.wq.week !== weekKey()) {
-    const pool = shuffle(CHAL.filter(x => !x.need || x.need(c)));
+    const pool = chalPool(c);
     f.wq = { week: weekKey(), chest: false, list: pool.slice(0, 4).map(x => ({ id: x.id, p: 0, done: false, seen: [] })) };
   }
   return f.wq.list;
@@ -315,6 +333,7 @@ function chalTick(c, id, val, set = false) {
 // Tout ce que les poissons peuvent dire : à précharger pour pêcher hors ligne
 export const fishSayTexts = c => Object.values(talkPool(c)).flat().map(x => x.km);
 function fishingView(c) {
+  chalSwap(c);
   prefetchAudio(fishSayTexts(c));
   const f = profOf(c).fishing, left = castsLeft(c), eL = eveLeft(c), J = f.journal, nSp = Object.keys(J).length, eve = left === 0, night = eve && !eL, ch = challenges(c);
   const SELL = atSea(c) ? ['noirbouche', 'morue'] : ['goujon', 'chat'];
@@ -327,7 +346,7 @@ function fishingView(c) {
       ${c.bag.bait ? `<label class="small row" style="gap:6px;margin:4px 0"><input type="checkbox" data-usebait ${f.useBait ? 'checked' : ''}> Mettre un appât (plus de chances de rare)</label>` : ''}
       <button class="btn block" data-cast ${night ? 'disabled' : ''}>${bare('p_fishing', '#fff', 20)} ${night ? 'À demain' : 'Lancer'}</button>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small" data-buybait>Acheter un appât (${money(BAIT_COST)})</button>${commons ? `<button class="btn ghost small" data-sellfish>Vendre ${commons} poisson${commons > 1 ? 's' : ''} commun${commons > 1 ? 's' : ''} en trop</button>` : ''}</div></div>
-    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
+    <div class="panel"><h3>${bare('f_hook', 'var(--gold)', 22)} Quêtes de la semaine</h3>${ch.map(x => { const d = CHAL.find(y => y.id === x.id); return d ? `<div class="rw ${x.done ? 'ok' : ''}">${x.done ? '✓' : `${Math.min(x.p, d.goal)}/${d.goal}`} ${esc(d.t)}${d.pond && !x.done && atSea(c) ? ' <span class="small muted">(au ponton)</span>' : ''} <span class="small" style="color:var(--gold)">· ${d.pa} pa</span></div>` : ''; }).join('')}<div class="qrw"><div><b>Chaque quête</b><span>5 à 12 pa · 1 appât · Pêche +5</span></div><div class="chest"><b>🎁 Les 4 quêtes</b><span>Coffre de Nat : 25 pa · 3 appâts · Leurre doré</span></div></div><p class="small muted">Nouvelles quêtes chaque lundi.</p></div>
     <button class="card" data-journal><div class="ico">${ico('j_fish', '#5fb3ff', 44)}</div><div class="grow"><b>Journal de pêche</b><div class="small muted">${nSp}/${P().fish.length} espèces · ${Object.values(J).filter(x => x.shiny).length} shiny${f.artisan ? ` · mer ${Object.keys(f.jsea || {}).length}/${P().sea.length}` : ''}</div></div></button>`);
   wireBack(); wireHead('fishing', c);
   scene.mount($('[data-pond]'), { sea: atSea(c), time: night ? 'night' : eve ? 'dusk' : 'day', tint: D.classes.classes[c.cls]?.color, frenzy: f.frenzy, golden: f.golden, still: c.opts?.fx === false, ids: WATER(c).filter(x => (x.lvl || 1) <= f.sk).map(x => x.id) });

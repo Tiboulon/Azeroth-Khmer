@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.120.0 — La Mine depuis la Stèle, et les cadeaux de la semaine
+*26 décembre 2026*
+
+- La Mine : le bouton « Descendre » répond de nouveau quand on arrive par la Stèle.
+- Table de guerre : une campagne gagnée mais pas encore réclamée était perdue le lundi. Elle est maintenant versée d'office, comme la solde des étapes, et annoncée dans le courrier.
+- Nat Pagle : ses quatre quêtes de la semaine sont toujours adaptées à ton niveau de Pêche, et tirées selon les jours qui restent. Une quête devenue impossible est remplacée : le coffre reste gagnable.
+- Mission du docteur : soigner sa toute dernière erreur compte bien pour la mission (une autre était tirée à la place, et le progrès était perdu).
+- Voyage : passer dans un fuseau horaire en retard ne remet plus la série du courrier à zéro.
+
 ## 0.119.0 — Le temps de lire, aussi à l'examen
 *26 décembre 2026*
 

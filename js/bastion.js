@@ -1,6 +1,6 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
+import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
 import { D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission } from './game.js';
 import { icon } from './icons.js';
 import { portrait } from './portraits.js';
@@ -435,7 +435,22 @@ function chapter(c, x, i) {
 export const warOn = c => bLevel(c, 'hall') >= 4 && !!D.b4?.war;
 export const weekN = () => { const d = new Date(); return Math.floor((Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 3) / 7); };   // change le lundi
 const CAMP = id => D.b4.war.camp.find(x => x.id === id);
-const war = c => { if (c.war && c.war.w !== weekN()) delete c.war; return c.war; };
+// Lundi : une campagne gagnée ou une solde atteinte mais jamais réclamées sont versées d'office, et annoncées dans le courrier (c.late)
+const war = c => { if (c.war && c.war.w !== weekN()) { const w = c.war; delete c.war; warLate(c, w); } return c.war; };
+const warStep = (w, x) => Math.min(2, Math.floor(Math.min(1, w.n / x.n) * 3 + 1e-9)), warSolde = (c, k) => k * (600 + levelOf(c.xp).level * 25);
+function warLate(c, w) {
+  const x = CAMP(w.id); if (!x || w.done) return; const won = w.n >= x.n, k = Math.max(0, warStep(w, x) - (w.step || 0)), L = [];
+  if (k) { const cp = warSolde(c, k); c.copper += cp; L.push(money(cp)); }
+  if (won) L.push(...warPay(c, x)); if (!L.length) return;
+  const late = c.late = c.late || { n: 0, copper: 0, mats: {} }; late.war = { name: x.name, won: won ? 1 : 0, L }; saveLocal();
+}
+export const warSettle = c => { if (warOn(c)) war(c); };
+function warPay(c, x) {
+  const g = x.gift, L = []; if (g.tok) { UI.tokens(c, g.tok); L.push(`${g.tok} jeton${g.tok > 1 ? 's' : ''} de bataille`); } if (g.ins) { c.insignia += g.ins; L.push(`${g.ins} insignes de vaillance`); } if (g.copper) { c.copper += g.copper; L.push(money(g.copper)); }
+  const m = UI.mats(c, Object.fromEntries(['wood', 'stone', 'iron', 'scroll'].filter(k => g[k]).map(k => [k, g[k]]))); Object.entries(m).forEach(([k, v]) => L.push(`${v} × ${D.bastion.materials[k].name.toLowerCase()}`));
+  if (g.gear) { const k = UI.findGear(c); if (k) { giveItem(c, k); L.push(`<b class="q${item(k).q}">${esc(item(k).name)}</b>${c.eq[item(k).slot] === k ? ', porté tout de suite' : ', rangé dans ton sac'}`); } else { c.copper += 5000; L.push(money(5000)); } }
+  c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) L.push(`${xp} XP`); return L;
+}
 const giftTxt = g => [g.tok && `${g.tok} jeton${g.tok > 1 ? 's' : ''}`, g.ins && `${g.ins} insignes`, g.gear && 'une pièce d\'équipement', ...['wood', 'stone', 'iron', 'scroll'].map(k => g[k] && `${g[k]} × ${D.bastion.materials[k].name.toLowerCase()}`), g.copper && money(g.copper)].filter(Boolean).join(', ');
 export const warReady = c => { if (!warOn(c)) return ''; const w = war(c); return !w ? 'Choisir la campagne' : !w.done && w.n >= CAMP(w.id).n ? 'Campagne gagnée' : ''; };
 export const warCard = c => { if (!warOn(c)) return ''; const w = war(c), x = w && CAMP(w.id); return `<button class="crybar exb ${warReady(c) ? 'rdy' : ''}" data-war style="--c:${x?.col || '#ffd24a'}">${bare(x?.icon || 'g_battle_axe', x?.col || '#ffd24a', 38)}<span class="grow"><span class="small muted">Table de guerre</span><b>${x ? esc(x.name) : 'Choisis la campagne de la semaine'}</b>${x ? `<span class="bar warb"><i style="width:${Math.min(100, w.n / x.n * 100)}%"></i></span>` : ''}<span class="small muted">${!x ? 'Trois plans, trois récompenses' : w.done ? 'Gagnée : nouvelle campagne lundi' : w.n >= x.n ? 'Objectif atteint : viens chercher ta récompense' : `${esc(x.txt)} · ${w.n}/${x.n}`}</span></span><i class="chev">›</i></button>`; };
@@ -447,16 +462,13 @@ export function warView(c) {
     $$('[data-s]').forEach(b => b.onclick = () => speak(CAMP(b.dataset.s).km, { voice: 'm' })); $$('[data-t]').forEach(b => b.onclick = () => { b.outerHTML = `<small>${esc(CAMP(b.dataset.t).fr)}</small>`; });
     $$('[data-c]').forEach(b => b.onclick = () => { c.war = { w: weekN(), id: b.dataset.c, n: 0, step: 0 }; saveLocal(); sfx('horn'); warView(c); }); return;
   }
-  const x = CAMP(w.id), won = w.n >= x.n, p = Math.min(1, w.n / x.n), st = Math.min(2, Math.floor(p * 3 + 1e-9));
+  const x = CAMP(w.id), won = w.n >= x.n, p = Math.min(1, w.n / x.n), st = warStep(w, x);
   frame({ b: x.col }, 'Table de guerre', `<div class="warmap" style="--p:${p}"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M20 96C70 20 110 110 150 60S230 100 280 24" pathLength="100"/><path class="w" d="M20 96C70 20 110 110 150 60S230 100 280 24" pathLength="100" style="stroke-dasharray:${p * 100} 100"/></svg>${[[7, 80], [35, 62], [64, 66], [93, 20]].map(([a, b], i) => `<span style="left:${a}%;top:${b}%" class="${p >= i / 3 - 1e-9 ? 'on' : ''}">${bare(['bastion', 'g_camping_tent', 'g_camping_tent', x.icon][i], p >= i / 3 - 1e-9 ? '#ffd24a' : '#8d8371', i % 3 ? 26 : 34)}</span>`).join('')}</div>
     <h2 class="center">${esc(x.name)}</h2><p class="hagsay">${kmLine(c, won ? W.win.km : x.km)}<small>${esc(won ? W.win.fr : x.fr)}</small></p><p class="center warn"><b>${Math.min(w.n, x.n)}</b> / ${x.n}<br><span class="small muted">${esc(x.txt)}</span></p><p class="small wgift center">${bare('chest', '#ffd24a', 20)} ${giftTxt(x.gift)}</p>${w.done ? '<p class="center">Campagne gagnée. La table se remplit à nouveau lundi.</p>' : won ? '<button class="btn block" data-win>Recevoir la récompense</button>' : st > w.step ? `<button class="btn block" data-step>Étape atteinte : prendre la solde</button>` : '<p class="small muted center">Une solde t\'attend à chaque étape de la carte.</p>'}`, back);
   speak((won ? W.win : x).km, { voice: 'm' });
-  $('[data-step]')?.addEventListener('click', () => { const cp = (st - w.step) * (600 + levelOf(c.xp).level * 25); w.step = st; c.copper += cp; saveLocal(); sfx('coin'); toast(`La solde : ${money(cp)}`); warView(c); });
+  $('[data-step]')?.addEventListener('click', () => { const cp = warSolde(c, st - w.step); w.step = st; c.copper += cp; saveLocal(); sfx('coin'); toast(`La solde : ${money(cp)}`); warView(c); });
   $('[data-win]')?.addEventListener('click', async () => {
-    const g = x.gift, L = []; w.done = 1; if (g.tok) { UI.tokens(c, g.tok); L.push(`${g.tok} jeton${g.tok > 1 ? 's' : ''} de bataille`); } if (g.ins) { c.insignia += g.ins; L.push(`${g.ins} insignes de vaillance`); } if (g.copper) { c.copper += g.copper; L.push(money(g.copper)); }
-    const m = UI.mats(c, Object.fromEntries(['wood', 'stone', 'iron', 'scroll'].filter(k => g[k]).map(k => [k, g[k]]))); Object.entries(m).forEach(([k, v]) => L.push(`${v} × ${D.bastion.materials[k].name.toLowerCase()}`));
-    if (g.gear) { const k = UI.findGear(c); if (k) { giveItem(c, k); L.push(`<b class="q${item(k).q}">${esc(item(k).name)}</b>${c.eq[item(k).slot] === k ? ', porté tout de suite' : ', rangé dans ton sac'}`); } else { c.copper += 5000; L.push(money(5000)); } }
-    c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) L.push(`${xp} XP`); saveLocal();
+    w.done = 1; const L = warPay(c, x); saveLocal();
     await endCard({ b: x.col }, { q: 2 }, { name: esc(x.name), icon: x.icon, leg: 1, sub: 'Campagne gagnée', line: `<span class="km">${W.win.km}</span><br><span class="small muted">${esc(W.win.fr)}</span><br>${L.join('<br>')}`, btns: ['Retour à la garnison'] }); back();
   });
 }
@@ -465,7 +477,7 @@ export function warView(c) {
 // Chaque semaine, un boss déjà vaincu revient avec le pouvoir d'un autre et une contrainte de plus. Le combat est lancé par main.js.
 export const revOn = c => bLevel(c, 'trophies') >= 4 && !!D.b4?.rev;
 // [donjon, boss, « le pouvoir … », description sans le nom de son premier porteur]
-const POW = [['stockade', 'kam', 'de Kam Furie-du-fond'], ['lbrs', 'smolderweb', 'de la Matriarche Couveuse'], ['smgy', 'azshir', 'd\'Azshir le Sans-sommeil'], ['bfd', 'ghamoo', 'de Ghamoo-ra', 'Toutes les 4 questions, une carapace le protège : une bonne réponse ne le blesse pas, une erreur te coûte quand même.'], ['ulda', 'ironaya', 'd\'Ironaya', 'Tant qu\'il a plus des deux tiers de sa vie, seules les réponses rapides l\'entament : moins de 8 secondes (16 pour écrire). Trop lent, ta réponse juste rebondit.'], ['rfd', 'glutton', 'du Glouton'], ['smcath', 'doan', 'de l\'Arcaniste Doan', 'À mi-vie, il s\'enferme dans une bulle : il faut 2 bonnes réponses d\'affilée pour la crever, et elles ne le blessent pas. Une erreur répare la bulle.'], ['smcath', 'herod', 'd\'Herod', 'Une question sur deux, il tourbillonne : les réponses tournent d\'une place toutes les 2 secondes, toujours dans le même sens.'], ['st2', 'hazzas', 'd\'Hazzas et Morphaz'], ['st2', 'eranikus', 'de l\'Ombre d\'Eranikus'], ['brd2', 'angerforge', 'du Général Forgehargne', 'Aux deux tiers puis au tiers de sa vie, il appelle 2 soldats. Tant qu\'ils sont là, chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.'], ['smcath', 'loksey', 'du Maître-chien Loksey'], ['dme', 'pusillin', 'de Pusillin', 'Il ajoute 2 fausses réponses, volées à d\'autres questions, à chaque question à choix.'], ['smgy', 'ironspine', 'd\'Échine-de-fer'], ['gnomer', 'electro', 'de l\'Électrocuteur 6000'], ['sfk', 'fenrus', 'de Fenrus le Dévoreur']];
+const POW = [['stockade', 'kam', 'de Kam Furie-du-fond'], ['lbrs', 'smolderweb', 'de la Matriarche Couveuse'], ['smgy', 'azshir', 'd\'Azshir le Sans-sommeil'], ['bfd', 'ghamoo', 'de Ghamoo-ra', 'Toutes les 4 questions, une carapace le protège : une bonne réponse ne le blesse pas, une erreur te coûte quand même.'], ['ulda', 'ironaya', 'd\'Ironaya', 'Tant qu\'il a plus des deux tiers de sa vie, seules les réponses données avant la fin du chrono l\'entament. Trop lent, ta réponse juste rebondit.'], ['rfd', 'glutton', 'du Glouton'], ['smcath', 'doan', 'de l\'Arcaniste Doan', 'À mi-vie, il s\'enferme dans une bulle : il faut 2 bonnes réponses d\'affilée pour la crever, et elles ne le blessent pas. Une erreur répare la bulle.'], ['smcath', 'herod', 'd\'Herod', 'Une question sur deux, il tourbillonne : les réponses tournent d\'une place toutes les 2 secondes, toujours dans le même sens.'], ['st2', 'hazzas', 'd\'Hazzas et Morphaz'], ['st2', 'eranikus', 'de l\'Ombre d\'Eranikus'], ['brd2', 'angerforge', 'du Général Forgehargne', 'Aux deux tiers puis au tiers de sa vie, il appelle 2 soldats. Tant qu\'ils sont là, chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.'], ['smcath', 'loksey', 'du Maître-chien Loksey'], ['dme', 'pusillin', 'de Pusillin', 'Il ajoute 2 fausses réponses, volées à d\'autres questions, à chaque question à choix.'], ['smgy', 'ironspine', 'd\'Échine-de-fer'], ['gnomer', 'electro', 'de l\'Électrocuteur 6000'], ['sfk', 'fenrus', 'de Fenrus le Dévoreur']];
 export const powOf = r => POW.find(p => p[0] === r.pow[0] && p[1] === r.pow[1]) || r.pow;
 export const TWIST = { ears: ['Tout à l\'oreille', 'Seulement des questions d\'écoute.', 'e_mic'], half: ['Blessure ancienne', 'Tu commences avec 60 % de tes points de vie.', 'heart'], giant: ['Colosse', 'Il lui faut quatre coups de plus.', 'boss'], fury: ['Rancune', 'Ses coups font 25 % de dégâts en plus.', 'e_boom'], dry: ['À sec', 'Aucune potion pendant ce combat.', 'potion'], quick: ['Vite !', 'Quinze secondes par question, trente pour écrire.', 'e_boom'] };
 export function revOf(c) {

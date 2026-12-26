@@ -719,7 +719,7 @@ export function dailyOf(c) {
 export function mission(c, ev, info = {}) {
   // Livres interdits : chaque révision libère une page. Table de guerre : la campagne de la semaine avance avec tout ce que fait le héros.
   if (ev === 'review' && bLevel(c, 'library') >= 4) { const b = c.bk = c.bk || { pages: 2, ch: {}, bonus: [] }; b.pages = Math.min(8, b.pages + 1); }
-  if (c.war && !c.war.done) { const x = D.b4?.war.camp.find(y => y.id === c.war.id); if (x && (x.ev === ev || (x.ev === 'review' && ev === 'bast')) && (!x.types || x.types.includes(info.t))) c.war.n = Math.min(x.n, c.war.n + 1); }
+  if (c.war && !c.war.done && c.war.w === weekNum(dayNum(Date.now()))) { const x = D.b4?.war.camp.find(y => y.id === c.war.id); if (x && (x.ev === ev || (x.ev === 'review' && ev === 'bast')) && (!x.types || x.types.includes(info.t))) c.war.n = Math.min(x.n, c.war.n + 1); }
   if (bLevel(c, 'hall') < 3) return;
   const d = dailyOf(c);
   d.picks.forEach(id => {
@@ -761,7 +761,7 @@ const weekNum = n => Math.floor((n + 3) / 7);                                   
 export const postMult = c => [1, 1.5, 1.5, 2, 2][bLevel(c, 'post')] || 1;
 export function loginCheck(c, now = Date.now()) {
   const today = dayNum(now), L = c.login = c.login || { day: null, streak: 0, best: 0, week: null };
-  if (L.day === today) return null;
+  if (L.day === today || L.day - today === 1) return null;   // un jour de moins : on a voyagé vers l'ouest, la série continue
   // deux héros liés (Nouvelle Partie+) : un seul courrier et un seul coffre pour les deux, et la même série
   const tw = twins(c).find(x => x.login?.day === today); if (tw) { c.login = { ...tw.login }; return null; }
   const last = twins(c).map(x => x.login).filter(x => x && x.day > (L.day ?? -1)).sort((a, b) => b.day - a.day)[0]; if (last) Object.assign(L, last);

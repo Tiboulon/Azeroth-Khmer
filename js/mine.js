@@ -2,7 +2,7 @@
 // On descend étage par étage : une bonne réponse reprend la bougie (l'erreur est soignée), une mauvaise souffle une des siennes.
 // À chaque palier, on remonte avec le butin ou on descend plus bas, où il vaut plus. Données : data/wow/mine.json (D.mine).
 // État : c.mine = { n: bougies reprises, deep: étage le plus profond, day: { d, n }, pk: paliers du Lustre reçus }.
-import { $, $$, esc, shuffle, modal, sfx, speak, sayWord, translit, voiceEnd, voiceOn, hasAudio, isKm } from './core.js';
+import { $in as $, $$in as $$, esc, shuffle, modal, sfx, speak, sayWord, translit, voiceEnd, voiceOn, hasAudio, isKm } from './core.js';
 import { D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, talentFx, mission } from './game.js';
 import { icon } from './icons.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
