@@ -1879,16 +1879,24 @@ function scriptTiles(c) {
   return `<div class="btiles"><button class="btl hz" data-abc><span class="km qk">ក</span><span><b>Alphabet</b><span class="small muted">${A.have.length}/${A.all.length} lettres</span></span>${A.fresh.length ? `<em class="bnew">${A.fresh.length > 9 ? '9+' : A.fresh.length}</em>` : ''}</button><button class="btl hz ${n ? '' : 'none'}" data-scribe ${n ? '' : 'disabled'}>${icon('w_quill_scroll', { frame: false, size: 28 })}<span><b>Atelier du scribe</b><span class="small muted">${!n ? 'après ta 1re leçon' : done ? 'glyphe du jour fait' : 'glyphe du jour à écrire'}</span></span></button></div>`;
 }
 const medalIco = m => ['', '🥉', '🥈', '🥇'][m || 0];
+// Glyphe du jour : aucune lettre ne revient avant que toutes les autres soient passées. D'abord celles sans médaille de mémoire, puis bronze, argent, or.
+// c.write.dl = [jour, lettre du jour] · c.write.dr = lettres déjà écrites dans ce tour
+function dayGlyph(c, L, day) {
+  const w = c.write; if (w.dl?.[0] === day && L.includes(w.dl[1])) return w.dl[1];
+  let P = L.filter(l => !w.dr?.includes(l)); if (!P.length) { w.dr = []; P = L; }
+  if (P.length > 1) P = P.filter(l => l !== w.dl?.[1]);
+  const med = l => w.best[`${l}|memory`] || 0, m = Math.min(...P.map(med)), K = P.filter(l => med(l) === m);
+  w.dl = [day, K[Math.floor(Math.random() * K.length)]]; saveLocal(); return w.dl[1];
+}
 async function scribeView(back, keepY = 0) {   // keepY : position à retrouver quand on redessine après un essai
   goPart('a1');
   const c = me(); setScene('study'); c.write = c.write || { best: {} };
   const L = learnedCons(c), day = new Date().toDateString(), done = c.write.day === day;
-  // glyphe du jour : une consonne apprise, la même toute la journée
-  let h = 0; for (const ch of day + c.id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-  const daily = L[h % Math.max(1, L.length)], gold = scribeGold(c), mageArc = c.cls === 'mage' && k_glyph(c);
+  c.write.dr = c.write.dr || L.filter(l => c.write.best[`${l}|memory`]);   // héros d'avant : les lettres déjà écrites de mémoire comptent dans le tour
+  const daily = !done && L.length ? dayGlyph(c, L, day) : null, seen = L.filter(l => c.write.dr?.includes(l)).length, gold = scribeGold(c), mageArc = c.cls === 'mage' && k_glyph(c);
   app.innerHTML = hudHTML(c) + `<button class="btn ghost small" data-back>← Retour</button>
     ${headCard(icon('w_quill_scroll', { size: 48 }), 'Atelier du scribe', gold >= SCRIBE_GOLD ? 'Titre « le Scribe » obtenu' : `${gold}/${SCRIBE_GOLD} consonnes en or de mémoire · titre « le Scribe »`, { bar: gold / SCRIBE_GOLD * 100, col: '#ffd24a' })}
-    <div class="panel gold"><h3>Glyphe du jour</h3>${done ? `<p class="small">Fait aujourd'hui ${medalIco(c.write.dayM)} · reviens demain.</p>` : `<p class="small">Écris de mémoire la consonne du jour. Bronze ou mieux : de l'XP et des pièces ; en or, un parchemin en plus.</p><button class="btn block" data-daily>Écrire le glyphe du jour</button>`}</div>
+    <div class="panel gold"><h3>Glyphe du jour</h3>${done ? `<p class="small">Fait aujourd'hui ${medalIco(c.write.dayM)} · reviens demain.</p>` : `<p class="small">Écris de mémoire la consonne du jour. Bronze ou mieux : de l'XP et des pièces ; en or, un parchemin en plus.</p><button class="btn block" data-daily>Écrire le glyphe du jour</button>`}${L.length > 1 ? `<p class="small muted" style="margin:8px 0 0">${seen === L.length ? 'Toutes tes lettres sont passées : un nouveau tour commence demain.' : `Une lettre différente chaque jour : ${seen} sur ${L.length} dans ce tour.`}</p>` : ''}</div>
     <div class="panel"><h3>Tes consonnes</h3><p class="small muted">Touche une lettre pour l'écrire : repasser, recopier ou de mémoire. La médaille affichée est ta meilleure de mémoire.</p>
       <div class="scribe-grid">${CONS_ROWS.flat().map(l => { const on = L.includes(l); return `<button ${on ? `data-sl="${l}"` : 'class="locked" disabled'}>${l}<i>${on ? medalIco(c.write.best[`${l}|memory`]) : ''}</i></button>`; }).join('')}</div></div>
     ${mageArc ? `<div class="panel"><h3>${icon('sp_glyph', { frame: false, size: 22, color: '#b98cff' })} Entraînement aux glyphes</h3><p class="small muted">Les glyphes de ton Glyphe arcanique, sans enjeu : le modèle s'affiche 4 secondes, puis tu l'écris.</p><div class="row">${Object.entries(GLYPHS).map(([id, g]) => `<button class="btn ghost grow" data-gt="${id}">${icon(g.icon, { frame: false, size: 18, color: g.color })} ${g.name}</button>`).join('')}</div></div>` : ''}` + tabsHTML();
@@ -1899,7 +1907,7 @@ async function scribeView(back, keepY = 0) {   // keepY : position à retrouver 
     const r = await writeOverlay({ mode: 'memory', target: daily, label: tr(daily), title: 'Glyphe du jour' });
     if (r.skipped) return scribeView(back, scrollY);
     if (!r.m) { toast('Pas encore : réessaie quand tu veux.'); return scribeView(back, scrollY); }
-    c.write.day = day; c.write.dayM = r.m;
+    c.write.day = day; c.write.dayM = r.m; c.write.dr = [...new Set([...(c.write.dr || []), daily])];
     const mats = r.m === 3 ? giveMats(c, { scroll: 1 }) : null, lv = levelOf(c.xp);
     const tkg = r.m >= 3 ? giveTokens(c, 1) : 0;   // médaille d'or au glyphe du jour : un jeton
     await results({ title: 'Glyphe du jour', stars: r.m, xp: Math.round(lv.need * .03 * [0, .5, .75, 1][r.m]), copper: 15 * r.m, msg: `${medalIco(r.m)} ${MEDALS[r.m]}.` + tokMsg(tkg, mats || {}) });

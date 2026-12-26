@@ -926,7 +926,7 @@ function innOrders(c) {
   const ck = profOf(c).cooking, today = new Date().toDateString();
   if (!ck.inn || ck.inn.day !== today) {
     const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0) + (c.her?.own?.includes('sign') ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
-    ck.inn = { day: today, rep: ck.inn?.rep || 0, list: can.length ? Array.from({ length: n }, (_, i) => {
+    ck.inn = { day: today, rep: ck.inn?.rep || 0, got: ck.inn?.got || [], list: can.length ? Array.from({ length: n }, (_, i) => {
       const d = can[Math.floor(Math.random() * can.length)], nm = ck.sk >= 75 && Math.random() < .5 ? 2 : 1, mods = [], used = new Set();
       for (let j = 0; j < nm; j++) {
         const kind = shuffle(['no', 'dbl', 'add'])[0], pool = kind === 'add' ? Object.keys(P().pantry).filter(k => !d.pantry.includes(k)) : d.pantry;
@@ -936,7 +936,7 @@ function innOrders(c) {
     }) : [] };
   }
   // rattrapage : réputation déjà acquise avant les nouveaux paliers (l'ancienne barre s'arrêtait à 25)
-  INN().rep.forEach(([n, name, , fx]) => { if ((ck.inn.rep || 0) >= n && !(ck.inn.got || []).includes(n)) { ck.inn.got = [...(ck.inn.got || []), n]; innReward(c, fx); setTimeout(() => toast(`🎁 Réputation de l'auberge ${n} : <b>${esc(name)}</b> !`, 4000), 300); saveLocal(); } });
+  INN().rep.forEach(([n, name, , fx]) => { if ((ck.inn.rep || 0) >= n && !(ck.inn.got || []).includes(n)) { ck.inn.got = [...(ck.inn.got || []), n]; const news = innReward(c, fx); if (news) setTimeout(() => toast(`🎁 Réputation de l'auberge ${n} : <b>${esc(name)}</b> !`, 4000), 300); saveLocal(); } });
   return ck.inn;
 }
 const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join(' ')}`;
@@ -959,14 +959,15 @@ function repBarHTML(rep, from = rep) {
     <div class="small muted" style="margin-top:2px">Récompenses obtenues : ${T.filter(([n]) => rep >= n).length} / ${T.length}</div></div>`;
 }
 // Effets d'une récompense de l'auberge (4e colonne de inn.rep, séparés par |)
-function innReward(c, fx) {
-  const P_ = profOf(c);
+function innReward(c, fx) {   // vrai si la récompense est nouvelle : une récompense déjà reçue ne s'annonce plus
+  const P_ = profOf(c), now = () => JSON.stringify([P_.titles, P_.cooking.ladle, P_.cooking.moreOrders, P_.cooking.tipPlus, P_.cooking.pantryPlus, P_.cooking.orderPts, P_.fishing.rod2, P_.fishing.rod3]), was = now();
   String(fx || '').split('|').forEach(f => {
     if (f.startsWith('title:')) { const t = f.slice(6); if (!P_.titles.includes(t)) P_.titles.push(t); }
     else ({ ladle: () => P_.cooking.ladle = true, orders: () => P_.cooking.moreOrders = true, tip: () => P_.cooking.tipPlus = Math.max(P_.cooking.tipPlus || 0, .25),
       tip2: () => P_.cooking.tipPlus = .5, rod2: () => P_.fishing.rod2 = true, rod3: () => P_.fishing.rod3 = true,
       pantry: () => P_.cooking.pantryPlus = 2, cookpts: () => P_.cooking.orderPts = true })[f]?.();
   });
+  return now() !== was;
 }
 const animRep = () => setTimeout(() => document.querySelectorAll('.repfill[data-to]').forEach(f => { f.style.width = f.dataset.to + '%'; }), 80);
 function innHTML(c) {

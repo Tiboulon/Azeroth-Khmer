@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.123.1 — Une lettre différente chaque jour
+*26 décembre 2026*
+
+- Glyphe du jour : une lettre écrite ne revient plus avant que toutes les autres soient passées. Celles qui n'ont pas encore de médaille viennent d'abord, puis le bronze, l'argent et l'or. L'Atelier du scribe affiche où tu en es.
+- Métiers : les récompenses de réputation de l'auberge, déjà reçues, s'annonçaient de nouveau chaque jour à l'ouverture de l'onglet. Chacune ne s'annonce plus qu'une fois.
+
 ## 0.123.0 — Quinze fois plus d'XP, à la même vitesse
 *26 décembre 2026*
 
