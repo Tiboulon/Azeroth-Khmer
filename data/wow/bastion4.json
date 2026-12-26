@@ -1,6 +1,6 @@
 {
  "_note": "Bastion : cris de ralliement, Marchandage et activités de niveau 4. « vv » : voix d'homme et de femme.",
- "rules": { "v": "m", "km": "សៀវភៅច្បាប់លេង", "fr": "Le Livre des règles" },
+ "rules": { "v": "m", "km": "របៀបលេង", "fr": "Comment jouer (titre du Livre des règles)" },
  "reward": { "v": "f", "day": { "km": "រង្វាន់", "fr": "Récompense" }, "week": { "km": "អបអរសាទរ", "fr": "Félicitations" } },
  "cries": {
   "vv": "mf",

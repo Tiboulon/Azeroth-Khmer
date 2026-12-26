@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.122.1 — Le Livre des règles
+*26 décembre 2026*
+
+- Le Livre des règles porte un titre khmer plus naturel : របៀបលេង, « comment jouer ».
+
 ## 0.122.0 — Récompenses : une vraie ouverture
 *26 décembre 2026*
 
