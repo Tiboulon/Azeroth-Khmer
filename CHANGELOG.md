@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.129.1 — Où trouver tes matériaux, et des dictées plus justes
+*27 décembre 2026*
+
+- Dictées et réponses au clavier : deux façons d'écrire le même mot, impossibles à distinguer à l'œil, comptent maintenant pareil. Exemple : ម៉ាស៊ីន, que le clavier peut écrire avec ៊ ou avec ុ.
+- Page de ton métier principal : ce que tu as, ce qui te manque pour la commande du jour, et le bouton « Où en trouver ? » avec toutes les sources et leurs quantités. Une nouvelle page du Livre des règles dit la même chose.
+- Dans l'acte 2, à partir de 120 points, le premier matériau devenait presque introuvable (et tout à fait en Nouvelle Partie+). Le second le remplace désormais quand il t'en manque.
+- Champs de bataille : ton cri de ralliement s'affiche avant de lancer la bataille, et tu peux en changer sur place.
+- Le lok lak de kodo a été redessiné.
+
 ## 0.129.0 — L'Effort de guerre d'Ahn'Qiraj
 *27 décembre 2026*
 

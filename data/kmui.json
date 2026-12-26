@@ -991,9 +991,74 @@
   "Éclat rouge du sceptre : +2 places dans le garde-manger": "បំណែកក្រហម៖ ទុកម្ហូបបាន ២ ថែមទៀត",
   "Éclat bleu du sceptre : +25 % de pièces par caisse": "បំណែកខៀវ៖ កាក់ +25 % ក្នុងមួយប្រអប់",
   "Éclat vert du sceptre : le Sceptre des Sables changeants est entier": "បំណែកបៃតង៖ ដំបងពេញលេញហើយ",
-  "Le Gong du Scarabée : Char d'assaut qiraji noir et titre « Maître du Gong »": "គង Scarabée៖ សត្វ Qiraji ខ្មៅ និងគោរមងារ « Maître du Gong »"
+  "Le Gong du Scarabée : Char d'assaut qiraji noir et titre « Maître du Gong »": "គង Scarabée៖ សត្វ Qiraji ខ្មៅ និងគោរមងារ « Maître du Gong »",
+  "Où en trouver ?": "រកបាននៅឯណា?",
+  "Où trouver tes matériaux": "រកសម្ភារៈនៅឯណា",
+  "Quêtes, élites, boss": "បេសកកម្ម សត្រូវខ្លាំង បូស",
+  "Quêtes, élites, boss de l'acte 1": "បេសកកម្ម សត្រូវខ្លាំង បូស ក្នុងវគ្គទី ១",
+  "Quêtes, élites, boss de l'acte 2": "បេសកកម្ម សត្រូវខ្លាំង បូស ក្នុងវគ្គទី ២",
+  "Chef-d'œuvre, puis partout dès 120 points": "ស្នាដៃ រួចគ្រប់កន្លែង ចាប់ពី ១២០ ពិន្ទុ",
+  "Quête terminée": "ចប់បេសកកម្ម",
+  "Nouvelle ou rejouée": "ថ្មី ឬលេងម្ដងទៀត",
+  "Élite vaincu": "ឈ្នះសត្រូវខ្លាំង",
+  "Même déjà battu": "ធ្លាប់ឈ្នះហើយក៏បាន",
+  "Boss vaincu": "ឈ្នះបូស",
+  "Donjon ou raid, même déjà battu": "គុហា ឬ raid ធ្លាប់ឈ្នះហើយក៏បាន",
+  "Mine aux erreurs": "អណ្តូងរ៉ែនៃកំហុស",
+  "À chaque descente": "រាល់ពេលចុះក្រោម",
+  "Séance à la Stèle": "រំឭកពាក្យនៅសិលាចារឹក",
+  "Avec 5 mots réussis": "បើចាំបាន ៥ ពាក្យ",
+  "Atelier du Bastion": "រោងជាងក្នុងបន្ទាយ",
+  "Bâtiment à construire": "អគារត្រូវសាងសង់",
+  "Chaque jour, en entrant ici": "រាល់ថ្ងៃ ពេលចូលទីនេះ",
+  "Chaque jour, en entrant ici. 3 au niveau 3": "រាល់ថ្ងៃ ពេលចូលទីនេះ។ បាន ៣ នៅកម្រិត ៣",
+  "Une fois par semaine": "មួយសប្ដាហ៍ម្ដង",
+  "Chaque semaine, à partir de 75 points": "រាល់សប្ដាហ៍ ចាប់ពី ៧៥ ពិន្ទុ",
+  "Briser un objet": "បំបែកវត្ថុមួយ",
+  "Onglet Runes, selon sa rareté": "ទំព័រ Runes",
+  "Coffres du Bassin et d'Angkor": "ហិបនៅ Arathi និងអង្គរ",
+  "Coffre du Bassin": "ហិបនៅ Arathi",
+  "Lot « Matériel d'artisan »": "រង្វាន់សម្រាប់ជាង",
+  "La Correspondance": "ការសរសេរសំបុត្រ",
+  "Première lettre à chaque ami": "សំបុត្រទីមួយទៅមិត្តម្នាក់ៗ"
  },
  "rx": [
+  [
+   "^Il te manque (\\d+) pour (?:ta commande|tes commandes)$",
+   "ខ្វះ #1 សម្រាប់ការកុម្ម៉ង់"
+  ],
+  [
+   "^(?:Remplacé|Complété) par : (.+)$",
+   "ជំនួសដោយ៖ $1"
+  ],
+  [
+   "^Il t'en manque (\\d+)\\.$",
+   "ខ្វះ #1។"
+  ],
+  [
+   "^(\\d+) × (.+) complète(?:nt)? le reste\\.$",
+   "$2 #1 ជំនួសអ្វីដែលខ្វះ។"
+  ],
+  [
+   "^(.+) : avec le chef-d'œuvre, puis partout dès 120 points\\.$",
+   "$1៖ បានពីស្នាដៃ រួចគ្រប់កន្លែង ចាប់ពី ១២០ ពិន្ទុ។"
+  ],
+  [
+   "^Tu reçois maintenant : (.+)\\. Utilisable aussi à la place de : (.+)\\.$",
+   "ឥឡូវអ្នកបាន៖ $1។ វាជំនួស $2 បានដែរ។"
+  ],
+  [
+   "^Acte 1 : (.+)\\. Partout ailleurs : (.+)\\. S'il te manque le premier, le second le remplace\\.$",
+   "វគ្គទី ១៖ $1។ កន្លែងផ្សេង៖ $2។ វាជំនួសសម្ភារៈទីមួយបានដែរ។"
+  ],
+  [
+   "^(\\d) ou (\\d)$",
+   "#1 ឬ #2"
+  ],
+  [
+   "^(\\d), (\\d) ou (\\d)$",
+   "#1 #2 ឬ #3"
+  ],
   [
    "^Assaut dans (\\d+) questions · une bonne réponse le pare$",
    "វាយលុកក្នុង #1 សំណួរទៀត · ឆ្លើយត្រូវ ដើម្បីការពារ"

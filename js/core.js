@@ -30,9 +30,13 @@ export function normKm(s) {
     .replace(/(?:្[ក-ឳ]|[ា-៑])+/g, canonMarks)
     .toLowerCase();
 }
-// Ordre canonique : souscrites (្រ en dernier), puis ៉ ៊, puis voyelle, puis signes finaux (ំ ះ ់ …)
+// Ordre canonique : souscrites (្រ en dernier), puis ៉ ៊, puis voyelle, puis signes finaux (ំ ះ ់ …).
+// Et une seule forme pour les suites au dessin identique, que les claviers écrivent différemment :
+// ស៊ី = សុី = ស៉ី (sous une voyelle du haut, ៊ et ៉ prennent la forme de ុ), េា = ោ, េី = ើ.  Contrôle : work/jumeaux.py
 function canonMarks(seq) {
-  const parts = seq.match(/្[ក-ឳ]|[ា-៑]/g);
+  let parts = seq.match(/្[ក-ឳ]|[ា-៑]/g); const has = x => parts.includes(x), join = (b, r) => { if (has('េ') && has(b)) { parts[parts.indexOf(b)] = r; parts.splice(parts.indexOf('េ'), 1); } };
+  join('ា', 'ោ'); join('ី', 'ើ');
+  if (/[ិីឹឺើ]/.test(seq) || has('ើ') || (has('ា') && has('ំ'))) parts = parts.map(p => /[ុ៉៊]/.test(p) ? '៊' : p);
   const rank = p => p[0] === '្' ? (p === '្រ' ? 1 : 0) : /[៉៊]/.test(p) ? 2 : /[ា-ៅ]/.test(p) ? 3 : 4;
   return parts.map((p, i) => [rank(p), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join('');
 }
