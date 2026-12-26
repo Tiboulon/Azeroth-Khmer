@@ -1,7 +1,7 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
 import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
-import { xpf, D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
+import { atStable, xpf, D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
 import { icon } from './icons.js';
 import { openReward, G as LG } from './loot.js';
 import { portrait } from './portraits.js';
@@ -359,7 +359,7 @@ async function raceRun(c) {
   if (day) { S.d = today(); const g = UI.mats(c, [{ wood: 5, stone: 3, iron: 3 }, { wood: 4, stone: 2, iron: 2 }, { wood: 3, stone: 1, iron: 1 }][m]); G.push(Object.entries(g).map(([k, x]) => `${x} × ${D.bastion.materials[k].name.toLowerCase()}`).join(', ')); } const cp = [300, 200, 100][m]; c.copper += cp; G.push(money(cp));
   const won = S.gold === 5 && !m; if (won) { const r = D.bastion.mounts.find(x => x.id === 'racer'); G.push(`<b>Nouvelle monture : ${esc(r.name[c.faction])}</b>, +${r.xp} % d'XP sur les quêtes`); } mission(c, 'bast'); saveLocal();
   const F = miss.filter((x, k, a) => a.indexOf(x) === k).slice(0, 3); await wait(1100); R?.stop();
-  await endCard({ b: '#8fd06a' }, { q: 2 - m }, { name: sec(t), icon: 'e_medal', col: MED[m][1], leg: 1, sub: `Médaille ${m === 0 ? 'd\'or' : m === 1 ? 'd\'argent' : 'de bronze'}${rec ? ' · nouveau record !' : ''}`, line: `${G.join('<br>')}${m === 0 && S.gold < 5 ? `<br>${S.gold} médaille${S.gold > 1 ? 's' : ''} d'or sur 5` : ''}${F.length ? `<br><span class="small muted">À retenir :</span>${F.map(x => `<br><span class="km">${x.km}</span> <span class="small muted">${esc(x.fr)}</span>`).join('')}` : ''}`, btns: ['Retour à l\'Écurie', 'Recommencer'] }) ? raceRun(c) : (shut(), UI.building('stable'));
+  await endCard({ b: '#8fd06a' }, { q: 2 - m }, { name: sec(t), icon: 'e_medal', col: MED[m][1], leg: 1, sub: `Médaille ${m === 0 ? 'd\'or' : m === 1 ? 'd\'argent' : 'de bronze'}${rec ? ' · nouveau record !' : ''}`, line: `${G.join('<br>')}${m === 0 && S.gold < 5 ? `<br>${S.gold} médaille${S.gold > 1 ? 's' : ''} d'or sur 5` : ''}${F.length ? `<br><span class="small muted">À retenir :</span>${F.map(x => `<br><span class="km">${x.km}</span> <span class="small muted">${esc(x.fr)}</span>`).join('')}` : ''}`, btns: [`Retour ${atStable(c)}`, 'Recommencer'] }) ? raceRun(c) : (shut(), UI.building('stable'));
 }
 
 /* ============ Bureau de poste niveau 4 : la Correspondance ============ */
@@ -396,7 +396,7 @@ function letterView(c) {
     if (l === 1) { const cp = 1200 * (1 + n); c.copper += cp; G.push(money(cp)); if (n === 2) { const t = UI.tokens(c, 1); if (t) G.push('1 jeton de bataille'); } }
     if (last) { const g = UI.findGear(c); if (g) { giveItem(c, g); G.push(`<b class="q${item(g).q}">${esc(item(g).name)}</b>`); } const m = UI.mats(c, { scroll: 2 + n * 2 }); G.push(`${m.scroll} × parchemin`); p.done[x.id] = [...p.ch]; delete p.cur; if (D.b4.post.pals.every(y => p.done[y.id])) G.push('Trois correspondances menées au bout : le titre <b>« , Plume du royaume »</b>'); } else p.l++;
     const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .02 * (1 + n))); if (xp) G.push(`${xpf(xp)} XP`); mission(c, 'bast'); saveLocal();
-    await endCard({ b: x.col }, { q: n }, { name: last ? 'Dernière lettre' : 'Lettre envoyée', icon: 'g_envelope', leg: 1, sub: `${n} réponse${n > 1 ? 's' : ''} juste${n > 1 ? 's' : ''} sur 2`, line: `${G.join('<br>')}<br><span class="small muted">${last ? `${esc(x.name)} n'oubliera pas tes lettres.` : 'Sa réponse arrivera demain.'}</span>`, btns: ['Retour au bureau de poste'] }); shut(); UI.building('post');
+    await endCard({ b: x.col }, { q: n }, { name: last ? 'Dernière lettre' : 'Lettre envoyée', icon: 'g_envelope', leg: 1, sub: `${n} réponse${n > 1 ? 's' : ''} juste${n > 1 ? 's' : ''} sur 2`, line: `${G.join('<br>')}<br><span class="small muted">${last ? `${esc(x.name)} n'oubliera pas tes lettres.` : 'Sa réponse arrivera demain.'}</span>`, btns: [c.faction === 'H' ? 'Retour au relais postal' : 'Retour au bureau de poste'] }); shut(); UI.building('post');
   };
 }
 
@@ -471,7 +471,7 @@ export function warView(c) {
   $('[data-step]')?.addEventListener('click', () => { const cp = warSolde(c, st - w.step); w.step = st; c.copper += cp; saveLocal(); sfx('coin'); toast(`La solde : ${money(cp)}`); warView(c); });
   $('[data-win]')?.addEventListener('click', async () => {
     w.done = 1; const G = []; warPay(c, x, G); saveLocal();
-    await openReward({ done: 'Retour à la garnison', steps: [{ art: 'chest', pal: 'war', emblem: x.icon, title: 'Campagne gagnée', sub: esc(x.name), col: x.col, km: { ...W.win, v: 'm' }, gains: G }] }); back();
+    await openReward({ done: c.faction === 'H' ? 'Retour à la hutte' : 'Retour à la garnison', steps: [{ art: 'chest', pal: 'war', emblem: x.icon, title: 'Campagne gagnée', sub: esc(x.name), col: x.col, km: { ...W.win, v: 'm' }, gains: G }] }); back();
   });
 }
 

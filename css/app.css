@@ -65,6 +65,7 @@ h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .q0{color:var(--q0)}.q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
 .item{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #3a2d1b;border-radius:8px;background:#0007}
 .item .slot{color:var(--muted);font-size:.8rem}
+.item>.muted:last-child{text-align:right}.list.small>.item{align-items:center}
 /* exercices */
 .ex{padding:12px 2px 4px}
 .kind{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}

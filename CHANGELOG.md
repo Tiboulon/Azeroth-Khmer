@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.123.2 — À chaque camp ses bâtiments
+*26 décembre 2026*
+
+- Horde : plusieurs écrans utilisaient encore les noms de l'Alliance pour les bâtiments du Bastion. Tu y lis maintenant Tente des anciens, Taverne, Chenil, Relais postal et Grande hutte partout.
+- Bastion : avant le niveau 11, les textes à droite de la liste étaient mal alignés. C'est corrigé.
+
 ## 0.123.1 — Une lettre différente chaque jour
 *26 décembre 2026*
 

@@ -671,7 +671,7 @@
     "A": "stable",
     "H": "wolf"
    },
-   "how": "Écurie / Chenil niveau 1",
+   "how": {"A": "Écurie niveau 1", "H": "Chenil niveau 1"},
    "need": {
     "building": "stable",
     "level": 1
@@ -688,7 +688,7 @@
     "A": "stable",
     "H": "wolf"
    },
-   "how": "Écurie / Chenil niveau 2",
+   "how": {"A": "Écurie niveau 2", "H": "Chenil niveau 2"},
    "need": {
     "building": "stable",
     "level": 2
@@ -705,7 +705,7 @@
     "A": "stable",
     "H": "wolf"
    },
-   "how": "Écurie / Chenil niveau 3",
+   "how": {"A": "Écurie niveau 3", "H": "Chenil niveau 3"},
    "need": {
     "building": "stable",
     "level": 3
@@ -722,7 +722,7 @@
     "A": "stable",
     "H": "wolf"
    },
-   "how": "Écurie / Chenil niveau 4",
+   "how": {"A": "Écurie niveau 4", "H": "Chenil niveau 4"},
    "need": {
     "building": "stable",
     "level": 4
@@ -739,7 +739,7 @@
     "A": "g_horseshoe",
     "H": "g_velociraptor"
    },
-   "how": "Cinq médailles d'or à la Course de l'Écurie (niveau 4)",
+   "how": {"A": "Cinq médailles d'or à la Course de l'Écurie (niveau 4)", "H": "Cinq médailles d'or à la Course du Chenil (niveau 4)"},
    "need": {
     "race": 5
    },

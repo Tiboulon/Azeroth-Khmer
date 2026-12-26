@@ -1,6 +1,6 @@
 // Le rythme des niveaux (v0.105) : la ligne discrète de l'unité et la fenêtre de secours quand il manque de l'XP.
 // Règle : le chemin principal suffit. Rien d'autre n'est demandé, sauf après trop de quêtes à 1 étoile.
-import { D, me, levelOf, xpAt, xpGain, rewardXP, starMult, fightMult, curUnit, xpPace, lvlShort, lvlLocked, unitDone, questDone, eliteDone, bossDone, dungeonOf, isA1, bLevel, dailyOf, dayShare, sideXP, MAX_LEVEL } from './game.js';
+import { bName, D, me, levelOf, xpAt, xpGain, rewardXP, starMult, fightMult, curUnit, xpPace, lvlShort, lvlLocked, unitDone, questDone, eliteDone, bossDone, dungeonOf, isA1, bLevel, dailyOf, dayShare, sideXP, MAX_LEVEL } from './game.js';
 import { icon } from './icons.js';
 import { esc, sfx } from './core.js';
 let UI = {}; export const setPaceUI = u => { UI = u; };
@@ -44,8 +44,8 @@ export function rescues(c) {
   const lv = levelOf(c.xp), d = dailyOf(c), S = [], add = (on, kind, ic, col, name, sub, xp, go) => on && S.push({ kind, ic, col, name, sub, xp: gain(xp), go });
   add(UI.mineOn(c), 'mine', 'g_mine_wagon', '#ffb03a', 'La Mine aux erreurs', 'Tes erreurs deviennent du minerai', sideXP(c, 'mine', .06, 14, false), UI.mine);
   add(UI.memDue(c), 'mem', 'sp_glyph', '#c9a0ff', 'La Stèle', 'Les mots qui s\'effacent', sideXP(c, 'mem', .05, 12, false), UI.mem);
-  add(bLevel(c, 'library') >= 2 && !d.words, 'words', 'lexicon', '#8fd0ff', 'Mots mêlés du jour', 'Bibliothèque', lv.need * .04, UI.words);
-  add(bLevel(c, 'inn') >= 3 && !d.rumor, 'rumor', 'e_mic', '#7ab8ff', 'Rumeur du jour', 'Auberge', sideXP(c, 'rumor', .03, 45, false), UI.rumor);
+  add(bLevel(c, 'library') >= 2 && !d.words, 'words', 'lexicon', '#8fd0ff', 'Mots mêlés du jour', bName(c, 'library'), lv.need * .04, UI.words);
+  add(bLevel(c, 'inn') >= 3 && !d.rumor, 'rumor', 'e_mic', '#7ab8ff', 'Rumeur du jour', bName(c, 'inn'), sideXP(c, 'rumor', .03, 45, false), UI.rumor);
   S.sort((a, b) => b.xp - a.xp);
   const Q = out.slice(0, S.length ? 2 : 3); return [...Q, ...S.slice(0, Math.max(1, 3 - Q.length))].filter(x => x.xp > 0);
 }

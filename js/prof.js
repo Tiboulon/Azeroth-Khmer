@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { bName, atStable, XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 import { openReward, rewardSoon, G as LG } from './loot.js';
 import { fishSVG } from './fishart.js';
@@ -99,8 +99,8 @@ function inspiSrc(c, k) {
     fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche'],
       ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
-  const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, 'Bibliothèque niv. 4']);
-  return [...L, ['Bibliothèque niv. 3', 5, lib, 'Bastion : Bibliothèque niv. 3'], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, 'Bastion : Bibliothèque niv. 4']] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
+  const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, `${bName(c, 'library')} niv. 4`]);
+  return [...L, [`${bName(c, 'library')} niv. 3`, 5, lib, `Bastion : ${bName(c, 'library')} niv. 3`], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, `Bastion : ${bName(c, 'library')} niv. 4`]] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
 }
 export const inspi = (c, k) => Math.min(INSPI_CAP + (c.her?.own?.includes('spark') ? 5 : 0), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
 const inspiRoll = (c, k) => { const ok = Math.random() * 100 < inspi(c, k); if (ok && c.her?.own?.includes('spark')) { c.copper += 500; setTimeout(() => toast('✨ Étincelle d\'artisan : +5 pièces d\'argent'), 900); } return ok; };
@@ -117,7 +117,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-inspi]'); if (!b) return;
   const k = b.dataset.inspi, tip = document.createElement('div'), r = b.getBoundingClientRect();
   tip.className = 'inspitip';
-  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la Bibliothèque niv. 3. Maximum ${INSPI_CAP + (me().her?.own?.includes('spark') ? 5 : 0)} %.</p>`;
+  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la ${esc(bName(me(), 'library'))} niv. 3. Maximum ${INSPI_CAP + (me().her?.own?.includes('spark') ? 5 : 0)} %.</p>`;
   document.body.appendChild(tip);
   const w = Math.min(280, innerWidth - 24); tip.style.width = w + 'px';
   tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
@@ -582,7 +582,7 @@ function journalRewards(c) {
   if (ns >= P().sea.length && !T.includes(', Loup de mer')) { T.push(', Loup de mer'); out.push('<p>🎁 Toute la côte dans ton journal : titre <b>« Loup de mer »</b> !</p>'); }
   if (n >= 4 && !f.rod) { f.rod = true; out.push('<p>🎁 Journal : <b>Canne à pêche solide</b>, un lancer du matin de plus chaque jour.</p>'); }
   if (n >= 8 && !T.includes(", l'Ami des poissons")) { T.push(", l'Ami des poissons"); out.push('<p>🎁 Journal complet : titre <b>« l\'Ami des poissons »</b> !</p>'); }
-  if (allShiny && !f.turtle) { f.turtle = true; T.push(', Chevaucheur de tortue'); out.push('<p>🎁 Toutes les espèces en shiny : la <b>Canne de Nat Pagle</b> et la monture <b>Tortue de mer</b> (à choisir à l\'Écurie) !</p>'); }
+  if (allShiny && !f.turtle) { f.turtle = true; T.push(', Chevaucheur de tortue'); out.push(`<p>🎁 Toutes les espèces en shiny : la <b>Canne de Nat Pagle</b> et la monture <b>Tortue de mer</b> (à choisir ${atStable(c)}) !</p>`); }
   return out;
 }
 async function surprise(c, s) {

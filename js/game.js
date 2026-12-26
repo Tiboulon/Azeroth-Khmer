@@ -497,6 +497,9 @@ export const raidDone = (c, id) => !!D.dungeons[id] && D.dungeons[id].bosses.eve
 export const raidReady = (c, id) => { const r = raidUnit(id).raid; if (c.ng) return id === 'aq40' ? !!c.ng.duel2 && !!c.ng.story.ch5b : raidOpen(c, r); return r.quest ? questDone(c, raidUnit(id), r.quest) : !!c.exam?.a2?.passed; };   // quête d'accès faite
 export function raidOpen(c, r) { return r.need === 'a2-12' ? !!D.unitById['a2-12'] && unitDone(c, D.unitById['a2-12']) : r.need.split('+').every(id => raidDone(c, id)); }
 export const fac = (c, v) => (v && typeof v === 'object' && !Array.isArray(v) && (v.A || v.H)) ? (v[c.faction] ?? v.A) : v;
+// Nom d'un bâtiment du Bastion selon la faction : la Bibliothèque est la « Tente des anciens » côté Horde, l'Écurie le « Chenil »… Ne jamais l'écrire en dur.
+export const bName = (c, id) => fac(c, D.bastion?.buildings.find(b => b.id === id)?.name) || '';
+export const atStable = c => c?.faction === 'H' ? 'au Chenil' : 'à l\'Écurie';
 
 /* ---------- Mode sans écriture ----------
    Quand la translittération est activée, les exercices qui obligent à taper du khmer
