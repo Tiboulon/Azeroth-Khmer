@@ -276,6 +276,24 @@
   "try": "Voir le chantier"
  },
  {
+  "id": "effort",
+  "lvl": 26,
+  "fresh": true,
+  "old": 26,
+  "name": "L'Effort de guerre",
+  "icon": "g_scarab_beetle",
+  "color": "#e0a04a",
+  "art": "Silithus",
+  "km": "ជំនួយកងទ័ព",
+  "what": "Aux portes d'Ahn'Qiraj, les soldats ont faim. Chaque lundi, l'intendant du Fort cénarien commande trois caisses de plats et de bandages, en khmer.",
+  "gain": [
+   "Des pièces et des matériaux pour chaque caisse, un coffre pour les trois",
+   "Des titres, et au bout du chemin le Char d'assaut qiraji noir"
+  ],
+  "where": "onglet Métiers",
+  "try": "Voir la première commande"
+ },
+ {
   "id": "a2",
   "lvl": 38,
   "name": "L'acte 2",

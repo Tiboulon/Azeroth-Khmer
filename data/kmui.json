@@ -931,7 +931,67 @@
   "Talents d'Héritage": "ទេពកោសល្យកេរដំណែល",
   "Grands œuvres": "ស្នាដៃធំ",
   "Une série que tu n'as pas encore découverte": "មានមួយក្រុមទៀតដែលអ្នកមិនទាន់រកឃើញ",
-  "Tu ne l'as pas encore découvert. Continue ton aventure.": "អ្នកមិនទាន់រកឃើញវាទេ។ បន្តដំណើរទៅមុខទៀត។"
+  "Tu ne l'as pas encore découvert. Continue ton aventure.": "អ្នកមិនទាន់រកឃើញវាទេ។ បន្តដំណើរទៅមុខទៀត។",
+  "L'Effort de guerre": "ជំនួយកងទ័ព",
+  "L'intendant du Fort cénarien": "អ្នកមើលស្បៀង",
+  "Caisse 1": "ប្រអប់ទី១",
+  "Caisse 2": "ប្រអប់ទី២",
+  "Caisse 3": "ប្រអប់ទី៣",
+  "Commande écrite": "សារពីអ្នកមើលស្បៀង",
+  "Commande criée": "ស្ដាប់អ្នកមើលស្បៀង",
+  "La devinette": "ពាក្យបណ្ដៅ",
+  "L'intendant a laissé un mot. Lis-le, puis remplis la caisse.": "អ្នកមើលស្បៀងទុកសារមួយ។ សូមអាន ហើយដាក់ម្ហូបក្នុងប្រអប់។",
+  "L'intendant crie sa commande. Écoute bien.": "អ្នកមើលស្បៀងកំពុងស្រែក។ សូមស្ដាប់ឲ្យច្បាស់។",
+  "Il décrit ce qu'il veut, sans dire le nom du plat.": "គាត់ប្រាប់ពីម្ហូបដែលគាត់ចង់បាន ប៉ុន្តែមិនប្រាប់ឈ្មោះទេ។",
+  "Lire la commande": "អានសារ",
+  "Écouter la commande": "ស្ដាប់",
+  "Livrer la caisse": "ផ្ញើប្រអប់",
+  "Choisir d'autres plats": "រើសម្ហូបផ្សេង",
+  "Livrée, scellée, en route pour Silithus.": "ផ្ញើហើយ កំពុងទៅ Silithus។",
+  "Il en manque : prépare la suite, puis reviens livrer.": "នៅខ្វះទៀត។ សូមរៀបចំ ហើយត្រឡប់មកវិញ។",
+  "Apprends une première recette de cuisine : l'intendant te passera commande.": "សូមរៀនធ្វើម្ហូបមួយសិន។",
+  "Les trois caisses sont parties. Prochaine commande lundi.": "ប្រអប់ទាំងបីទៅហើយ។ ថ្ងៃចន្ទមានការងារថ្មី។",
+  "Sonner le Gong du Scarabée": "វាយគង Scarabée",
+  "Vers le Gong du Scarabée": "ទៅរកគង Scarabée",
+  "Le Gong du Scarabée": "គង Scarabée",
+  "Touche les plats et les bandages pour remplir la caisse.": "ចុចលើម្ហូប និងបង់រុំ ដើម្បីដាក់ក្នុងប្រអប់។",
+  "Mets des plats qui conviennent dans la caisse.": "ដាក់ម្ហូបដែលត្រូវក្នុងប្រអប់។",
+  "La caisse est vide.": "ប្រអប់ទទេ។",
+  "Le chiffre d'un plat : ce que tu as déjà.": "លេខលើម្ហូប៖ អ្វីដែលអ្នកមានហើយ។",
+  "Fermer la caisse": "បិទប្រអប់",
+  "Lent": "យឺតៗ",
+  "Voir ce qu'il manque": "មើលអ្វីដែលខ្វះ",
+  "Compris du premier coup : +20 % de pièces !": "យល់តាំងពីលើកទីមួយ៖ កាក់ +20 %!",
+  "Compris du premier coup : +20 %": "យល់តាំងពីលើកទីមួយ៖ +20 %",
+  "Commande comprise !": "យល់ហើយ!",
+  "Ce ne sont pas les bons articles.": "មិនមែនរបស់ទាំងនេះទេ។",
+  "Les articles sont bons, mais pas les quantités.": "របស់ត្រូវហើយ ប៉ុន្តែចំនួនមិនត្រូវទេ។",
+  "Ce n'est pas le bon nombre de plats.": "ចំនួនម្ហូបមិនត្រូវទេ។",
+  "Un de ces plats ne convient pas.": "មានម្ហូបមួយមិនត្រូវ។",
+  "Ce ne sont pas les bons articles. Les noms khmers sont maintenant sous les plats.": "មិនមែនរបស់ទាំងនេះទេ។ ឥឡូវ មានឈ្មោះខ្មែរនៅក្រោមម្ហូប។",
+  "Les articles sont bons, mais pas les quantités. Les noms khmers sont maintenant sous les plats.": "របស់ត្រូវហើយ ប៉ុន្តែចំនួនមិនត្រូវទេ។ ឥឡូវ មានឈ្មោះខ្មែរនៅក្រោមម្ហូប។",
+  "Retour au camp": "ត្រឡប់ទៅជំរុំ",
+  "Nouveau titre": "គោរមងារថ្មី",
+  "Écoute, puis frappe.": "ស្ដាប់ ហើយវាយ។",
+  "Le mur tremble !": "ជញ្ជាំងញ័រ!",
+  "Le mur se fissure !": "ជញ្ជាំងប្រេះ!",
+  "Le mur s'ouvre !": "ជញ្ជាំងបើក!",
+  "Nouvelle monture": "សត្វជិះថ្មី",
+  "Char d'assaut qiraji noir": "សត្វ Qiraji ខ្មៅ",
+  "Char d'assaut qiraji vert": "សត្វ Qiraji បៃតង",
+  "Monter en selle": "ឡើងជិះ",
+  "Le mur du Scarabée est ouvert": "ជញ្ជាំង Scarabée បើកហើយ",
+  "Le coffre du Fort cénarien": "ហិបរបស់អ្នកមើលស្បៀង",
+  "Trois caisses livrées cette semaine": "ផ្ញើបានបីប្រអប់ក្នុងសប្ដាហ៍នេះ",
+  "Merci, intendant !": "អរគុណ!",
+  "Le Gong du Scarabée t'attend !": "គង Scarabée រង់ចាំអ្នក!",
+  "Les trois caisses sont parties": "ប្រអប់ទាំងបីទៅហើយ",
+  "Une caisse est prête à partir": "មានប្រអប់មួយត្រៀមទៅ",
+  "Appât pour la pêche": "នុយសម្រាប់ស្ទូចត្រី",
+  "Éclat rouge du sceptre : +2 places dans le garde-manger": "បំណែកក្រហម៖ ទុកម្ហូបបាន ២ ថែមទៀត",
+  "Éclat bleu du sceptre : +25 % de pièces par caisse": "បំណែកខៀវ៖ កាក់ +25 % ក្នុងមួយប្រអប់",
+  "Éclat vert du sceptre : le Sceptre des Sables changeants est entier": "បំណែកបៃតង៖ ដំបងពេញលេញហើយ",
+  "Le Gong du Scarabée : Char d'assaut qiraji noir et titre « Maître du Gong »": "គង Scarabée៖ សត្វ Qiraji ខ្មៅ និងគោរមងារ « Maître du Gong »"
  },
  "rx": [
   [
@@ -2145,6 +2205,62 @@
   [
    "^✓ Obtenu · (\\d+) points$",
    "✓ បានហើយ · #1 ពិន្ទុ"
+  ],
+  [
+   "^(\\d+) caisses? à livrer avant lundi(?: .+?)?\\. Il ne demande que ce que tu sais préparer\\.$",
+   "នៅ #1 ប្រអប់ទៀត មុនថ្ងៃចន្ទ។ គាត់សុំតែម្ហូបដែលអ្នកចេះធ្វើ។"
+  ],
+  [
+   "^(\\d+) caisses? livrées? depuis le début$",
+   "ផ្ញើបាន #1 ប្រអប់ហើយ"
+  ],
+  [
+   "^(\\d+) caisses? livrées?( / 30)?$",
+   "ផ្ញើបាន #1 ប្រអប់"
+  ],
+  [
+   "^caisses? livrées?$",
+   "ប្រអប់ដែលផ្ញើហើយ"
+  ],
+  [
+   "^(\\d+) caisses? à remplir cette semaine$",
+   "សប្ដាហ៍នេះ នៅ #1 ប្រអប់"
+  ],
+  [
+   "^(\\d+) commandes? en préparation$",
+   "កំពុងរៀបចំ #1 ប្រអប់"
+  ],
+  [
+   "^À (\\d+) : (.+)$",
+   "ដល់ #1៖ @2"
+  ],
+  [
+   "^Mets (\\d) des plats qui conviennent dans la caisse\\.$",
+   "ដាក់ម្ហូប #1 ចានដែលត្រូវក្នុងប្រអប់។"
+  ],
+  [
+   "^Ordre (\\d) sur 3$",
+   "បញ្ជាទី #1 ក្នុងចំណោម ៣"
+  ],
+  [
+   "^(\\d+) coups?…$",
+   "វាយ #1 ដង…"
+  ],
+  [
+   "^L'intendant en voulait (\\d+)\\. Écoute le nouvel ordre\\.$",
+   "គាត់ចង់បាន #1 ដង។ សូមស្ដាប់ម្ដងទៀត។"
+  ],
+  [
+   "^(\\d+) coups, c'est exact\\.$",
+   "#1 ដង ត្រឹមត្រូវ។"
+  ],
+  [
+   "^Vendre les (\\d+)",
+   "លក់ទាំង #1"
+  ],
+  [
+   "^Vendre 1 ",
+   "លក់ ១ "
   ]
  ],
  "lecon": [

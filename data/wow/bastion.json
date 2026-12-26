@@ -813,8 +813,8 @@
   {
    "id": "scarab",
    "name": {
-    "A": "Cuirassé de bataille qiraji",
-    "H": "Cuirassé de bataille qiraji"
+    "A": "Char d'assaut qiraji vert",
+    "H": "Char d'assaut qiraji vert"
    },
    "icon": {
     "A": "j_scarab",
@@ -826,6 +826,22 @@
     "tier": "b"
    },
    "xp": 7
+  },
+  {
+   "id": "tank",
+   "name": {
+    "A": "Char d'assaut qiraji noir",
+    "H": "Char d'assaut qiraji noir"
+   },
+   "icon": {
+    "A": "g_scarab_beetle",
+    "H": "g_scarab_beetle"
+   },
+   "how": "Effort de guerre : 30 caisses livrées, puis le Gong du Scarabée",
+   "need": {
+    "effort": 30
+   },
+   "xp": 10
   },
   {
    "id": "wagon",

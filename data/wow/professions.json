@@ -161,7 +161,9 @@
         "linen",
         1
       ],
-      "heal": 0.15
+      "heal": 0.15,
+      "km": "បង់រុំក្រណាត់",
+      "gloss": "bandage de tissu"
     },
     {
       "id": "b2",
@@ -172,7 +174,9 @@
         "linen",
         2
       ],
-      "heal": 0.25
+      "heal": 0.25,
+      "km": "បង់រុំក្រណាត់ក្រាស់",
+      "gloss": "bandage de tissu épais"
     },
     {
       "id": "b3",
@@ -183,7 +187,9 @@
         "wool",
         1
       ],
-      "heal": 0.35
+      "heal": 0.35,
+      "km": "បង់រុំរោមចៀម",
+      "gloss": "bandage de laine"
     },
     {
       "id": "b4",
@@ -194,7 +200,9 @@
         "wool",
         2
       ],
-      "heal": 0.45
+      "heal": 0.45,
+      "km": "បង់រុំរោមចៀមក្រាស់",
+      "gloss": "bandage de laine épais"
     }
   ],
   "fish": [
@@ -720,7 +728,9 @@
       "cost": 0,
       "lore": "Le plat du pêcheur pressé : une poignée de goujons, de la farine et une poêle bien chaude.",
       "style": "pot",
-      "carnet": "est"
+      "carnet": "est",
+      "km": "ត្រីតូចចៀន",
+      "gloss": "petit poisson frit"
     },
     {
       "id": "moustachu",
@@ -743,7 +753,9 @@
       "cost": 50,
       "lore": "Un ragoût qui mijote longtemps, comme un vieux sage qui réfléchit avant de répondre.",
       "style": "pot",
-      "carnet": "marais"
+      "carnet": "marais",
+      "km": "សម្លត្រីអណ្ដែង",
+      "gloss": "soupe de poisson-chat"
     },
     {
       "id": "murloc",
@@ -766,7 +778,9 @@
       "cost": 100,
       "lore": "Mrglglgl ! Croquant dehors, gluant dedans. Les coups glissent dessus.",
       "style": "grill",
-      "carnet": "marais"
+      "carnet": "marais",
+      "km": "ជើងកង្កែបអាំង",
+      "gloss": "cuisses de grenouille grillées"
     },
     {
       "id": "crabe",
@@ -815,7 +829,9 @@
           "ញ៉ាំ|ពេល|នៅ|ក្ដៅៗ",
           "Mange quand c'est encore bien chaud."
         ]
-      ]
+      ],
+      "km": "ក្ដាមឆាម្រេច",
+      "gloss": "crabe sauté au poivre"
     },
     {
       "id": "ouest",
@@ -839,7 +855,9 @@
       "cost": 200,
       "lore": "La recette de Salma Saldean, à la ferme des Saldean. Elle réchauffe les soldats et les fermiers de la Marche de l'Ouest depuis des années.",
       "style": "pot",
-      "carnet": "est"
+      "carnet": "est",
+      "km": "សម្លសាច់ជ្រូកព្រៃ",
+      "gloss": "soupe de viande de sanglier"
     },
     {
       "id": "truite",
@@ -862,7 +880,9 @@
       "cost": 250,
       "lore": "Une croûte si dure que les nains la cassent au marteau. Dedans, une truite tendre qui donne des forces.",
       "style": "grill",
-      "carnet": "est"
+      "carnet": "est",
+      "km": "ត្រីទឹកសាបអាំង",
+      "gloss": "poisson d'eau douce grillé"
     },
     {
       "id": "chili",
@@ -913,7 +933,9 @@
           "ញ៉ាំ|ហើយ|ត្រូវ|ផឹកទឹក",
           "Après avoir mangé, il faut boire de l'eau."
         ]
-      ]
+      ],
+      "km": "ពងនាគកូនឆាម្ទេស",
+      "gloss": "œufs de dragonnet sautés au piment"
     },
     {
       "id": "papillote",
@@ -936,7 +958,9 @@
       "cost": 350,
       "lore": "Cuit dans une feuille de bananier, comme au bord du Mékong. Le citron vert réveille les yeux.",
       "style": "mortar",
-      "carnet": "angkor"
+      "carnet": "angkor",
+      "km": "ត្រីកន្ទុយលឿងចំហុយ",
+      "gloss": "poisson à queue jaune à la vapeur"
     },
     {
       "id": "loklak",
@@ -985,7 +1009,9 @@
           "ញ៉ាំ|ជាមួយ|បាយ|ក្ដៅៗ",
           "Mange avec du riz bien chaud."
         ]
-      ]
+      ],
+      "km": "ឡុកឡាក់សាច់គោ",
+      "gloss": "lok lak de bœuf"
     },
     {
       "id": "saumon",
@@ -1008,7 +1034,9 @@
       "cost": 500,
       "lore": "Fumé lentement au bois d'Alterac. On le mange au calme, et on repart frais.",
       "style": "grill",
-      "carnet": "est"
+      "carnet": "est",
+      "km": "ត្រីសាម៉ុងឆ្អើរ",
+      "gloss": "saumon fumé"
     },
     {
       "id": "prahok",
@@ -1033,7 +1061,9 @@
       "hint": "Une recette qui sent fort… Un boss de donjon la cache peut-être.",
       "lore": "Le prahok, pâte de poisson fermentée du Cambodge, version désert de Tanaris. Son odeur fait reculer les ogres.",
       "style": "mortar",
-      "carnet": "marais"
+      "carnet": "marais",
+      "km": "ទឹកប្រហុក",
+      "gloss": "sauce au prahok"
     },
     {
       "id": "lutjan",
@@ -1056,7 +1086,9 @@
       "cost": 700,
       "lore": "Flambé au-dessus des sources chaudes de Feralas. Il donne au mangeur l'agilité d'un poisson dans le courant.",
       "style": "grill",
-      "carnet": "marais"
+      "carnet": "marais",
+      "km": "ត្រីក្រហមអាំង",
+      "gloss": "poisson rouge grillé"
     },
     {
       "id": "amok",
@@ -1084,7 +1116,9 @@
       "hint": "Nat Pagle t'apprendra cette recette le jour où tu lui montreras une Perche d'Angkor.",
       "lore": "Le plat des rois khmers : poisson au lait de coco et à la citronnelle, cuit à la vapeur dans une feuille de bananier. Avec la Perche d'Angkor, c'est un festin digne d'un temple.",
       "style": "mortar",
-      "carnet": "angkor"
+      "carnet": "angkor",
+      "km": "អាម៉ុកត្រី",
+      "gloss": "amok de poisson"
     },
     {
       "id": "samlor",
@@ -1110,7 +1144,9 @@
       "hint": "Une habitante du village garde cette recette de sa grand-mère : lis ses souvenirs (A2-02, « Quand j'étais petit »).",
       "lore": "La soupe des grands-mères khmères : citronnelle, sauce de poisson et légumes, remuée longtemps sur le feu. Une seule cuillerée, et c'est toute une enfance qui revient.",
       "style": "pot",
-      "carnet": "angkor"
+      "carnet": "angkor",
+      "km": "សម្លកកូរ",
+      "gloss": "samlor korko"
     },
     {
       "id": "banhchok",
@@ -1136,7 +1172,9 @@
       "hint": "On en sert à toute la rue le jour où l'on pend la crémaillère : va fêter une nouvelle maison (A2-03, « Ce n'est pas grave ! »).",
       "lore": "Des nouilles de riz fraîches, une sauce au poisson, coco et citronnelle, des herbes du jardin : le plat qu'on partage quand tout le quartier vient voir la nouvelle maison.",
       "style": "pot",
-      "carnet": "angkor"
+      "carnet": "angkor",
+      "km": "នំបញ្ចុក",
+      "gloss": "num banh chok"
     },
     {
       "id": "chakhnhei",
@@ -1188,7 +1226,9 @@
           "ចុងក្រោយ|ដាក់|ខ្ញី|ចូល",
           "À la fin, ajoute le gingembre."
         ]
-      ]
+      ],
+      "km": "ឆាខ្ញីសាច់ជ្រូកព្រៃ",
+      "gloss": "sanglier sauté au gingembre"
     },
     {
       "carnet": "strangle",
@@ -1237,7 +1277,9 @@
           "ឆា|តែ|បីនាទី|ប៉ុណ្ណោះ",
           "Fais sauter trois minutes seulement."
         ]
-      ]
+      ],
+      "km": "មឹកឆាម្រេច",
+      "gloss": "calmar sauté au poivre"
     },
     {
       "carnet": "strangle",
@@ -1261,7 +1303,9 @@
       "icon": "d_pot",
       "eff": "Aigre et revigorant : +8 % de points de vie et +15 % de points de vie rendus par bonne réponse",
       "style": "pot",
-      "lore": "La soupe aigre khmère, version bord de mer : poisson, citronnelle, citron vert, et de quoi réveiller un pirate au lendemain d'une longue nuit."
+      "lore": "La soupe aigre khmère, version bord de mer : poisson, citronnelle, citron vert, et de quoi réveiller un pirate au lendemain d'une longue nuit.",
+      "km": "សម្លម្ជូរត្រី",
+      "gloss": "soupe aigre de poisson"
     },
     {
       "carnet": "strangle",
@@ -1285,7 +1329,9 @@
       "icon": "d_royal",
       "eff": "Repas de capitaine : −6 % de dégâts subis et +2 s pour répondre",
       "style": "pot",
-      "lore": "Servi uniquement les soirs où la Voile sanglante n'est pas en vue. On le mange avec les doigts, et on lèche la carapace."
+      "lore": "Servi uniquement les soirs où la Voile sanglante n'est pas en vue. On le mange avec les doigts, et on lèche la carapace.",
+      "km": "បង្កងខ្ទិះដូង",
+      "gloss": "homard au lait de coco"
     },
     {
       "id": "banquet",

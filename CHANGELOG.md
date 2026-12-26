@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.129.0 — L'Effort de guerre d'Ahn'Qiraj
+*27 décembre 2026*
+
+- Onglet Métiers, dès le niveau 26 : chaque lundi, l'intendant du Fort cénarien commande trois caisses de plats et de bandages, en khmer. Une à lire, une à écouter, une en devinette.
+- Chaque caisse livrée paie à peu près comme une quête, avec des matériaux pour le Bastion. Comprise du premier coup : +20 %. Les trois caisses ouvrent un coffre.
+- Tes caisses s'additionnent : des titres, trois éclats de sceptre, puis à 30 caisses le Gong du Scarabée et le Char d'assaut qiraji noir, +10 % d'XP sur les quêtes.
+- La première commande, prise en fin de semaine, reste valable toute la semaine suivante.
+- Les plats se vendent cinq fois plus cher, de 25 pc à 1 pa 75, et tu peux vendre tout un lot d'un coup.
+- Chaque plat a maintenant son nom khmer, avec la voix, sur sa fiche.
+- La monture du DELK A2 prend son nom de WoW : Char d'assaut qiraji vert.
+- Livre des règles : deux nouvelles pages, L'Effort de guerre et Le Gong du Scarabée.
+
 ## 0.128.1 — Qu'est-ce qu'une fournée ?
 *27 décembre 2026*
 

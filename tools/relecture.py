@@ -249,6 +249,14 @@ def bastion():
     out += [(S['ask']['km'], S['ask']['fr'], 'Gantelet : les âmes')] + [(x['km'], x['name'], 'Gantelet : les âmes') for x in S['fam'].values()]
     return list({x[0]: x for x in out}.values())
 group('bastion', 'បន្ទាយ', 'Bâtiments du Bastion', bastion())
+def effort():
+    E, P, H = J('wow/effort.json'), J('wow/professions.json'), 'Effort de guerre'
+    nm = {**{'dish_' + d['id']: (d['name'], d.get('gloss')) for d in P['dishes']}, **{b['id']: (b['name'], b.get('gloss')) for b in P['bandages']}}
+    out = [(d['km'], d['gloss'], f"Nom du plat : {d['name']}") for d in P['dishes'] if d.get('km')] + [(b['km'], b['gloss'], f"Nom du bandage : {b['name']}") for b in P['bandages']]
+    out += [(x['k'], x['fr'], H) for x in E['say'].values()]
+    out += [(f"{E['need']} {E['qty']['dish_goujons'][2]} {E['and']} {E['qty']['b1'][1]}។", 'Il nous faut trois assiettes de petits poissons frits et deux bandages de tissu.', H), (f"{E['any']['2']}។ {E['with']['chili']} {E['without']['coconut']}។", 'Il nous faut deux plats. Avec du piment, mais sans lait de coco.', H), (E['hit']['5'], 'Frappe le gong cinq fois.', H)]
+    return out
+group('war', 'ជំនួយកងទ័ព', 'Effort de guerre et noms des plats', effort())
 group('craft', 'មុខរបរ', 'Métiers', crafts())
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)

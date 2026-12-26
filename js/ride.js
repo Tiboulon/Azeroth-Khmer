@@ -5,8 +5,8 @@ const src = {}, load = u => src[u] || (src[u] = new Promise(r => { const i = new
 export const mountSprite = (id, f) => `img/mounts/${id}-${f === 'H' ? 'H' : 'A'}.webp`;
 export const mountPic = (id, f, size = 96, cls = '') => `<img class="mtp ${cls}" src="img/mounts/${id}-${f === 'H' ? 'H' : 'A'}-p.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
 // taille de l'image dans le monde (en mètres), hauteur visée par la caméra, traînée laissée derrière
-const SIZE = { angkor: 4.99, racerH: 3.36, ivory: 3.36, scarab: 3.41, turtle: 3.52 }, SIGHT = { angkor: 1.95, wolf: 1.05, racerH: 1.08, ivory: 1.08, tiger: 1.03, scarab: 1.05, turtle: .91, wagon: 1.11, horse: 1.15 };
-const TRAIL = { legacy: ['#ffe08a', 1], avH: ['#dff4ff', 1], scarab: ['#c48aff', 1], wagon: ['#ffc85a', 1], angkor: ['#d8c08a', 0] };
+const SIZE = { angkor: 4.99, racerH: 3.36, ivory: 3.36, scarab: 3.41, tank: 3.83, turtle: 3.52 }, SIGHT = { angkor: 1.95, wolf: 1.05, racerH: 1.08, ivory: 1.08, tiger: 1.03, scarab: 1.05, tank: 1.19, turtle: .91, wagon: 1.11, horse: 1.15 };
+const TRAIL = { legacy: ['#ffe08a', 1], avH: ['#dff4ff', 1], scarab: ['#c48aff', 1], tank: ['#ffb83a', 1], wagon: ['#ffc85a', 1], angkor: ['#d8c08a', 0] };
 const PROP = { palm: [6.28, 2.46, 3.2], tree: [5.31, 4.3, 4.6], bush: [.79, 1.26, 2.5], rock: [.84, 1.91, 3.0], pillar: [2.53, 1.17, 2.9], prasat: [4.6, 3.04, 6.4], lantern: [2.11, .89, 2.45] };
 const MOOD = { jour: { sky: 'jour', mul: null, base: '#5b9048', haze: '#e4ecc8' }, soir: { sky: 'soir', mul: '#ffd2b0', soft: '#ffe6d2', glow: .6, base: '#5b7632', haze: '#ffb27a' }, nuit: { sky: 'nuit', mul: '#8ea6e0', soft: '#b9c8f0', glow: 1, base: '#325d3f', haze: '#456690' } };
 const rnd = n => { let t = (n * 1831565813 + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -14,7 +14,7 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const quiet = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 export async function ride(cv, { id = 'base', f = 'A', mood } = {}) {
-  const M = MOOD[mood] || Object.values(MOOD)[Math.random() * 3 | 0], F = f === 'H' ? 'H' : 'A', kind = id === 'racer' && F === 'H' ? 'racerH' : ['tiger', 'scarab', 'wagon', 'turtle', 'angkor', 'ivory'].includes(id) ? id : F === 'H' ? 'wolf' : 'horse', size = SIZE[kind] || 3.15, sight = SIGHT[kind], tr = TRAIL[id + F] || TRAIL[id];
+  const M = MOOD[mood] || Object.values(MOOD)[Math.random() * 3 | 0], F = f === 'H' ? 'H' : 'A', kind = id === 'racer' && F === 'H' ? 'racerH' : ['tiger', 'scarab', 'tank', 'wagon', 'turtle', 'angkor', 'ivory'].includes(id) ? id : F === 'H' ? 'wolf' : 'horse', size = SIZE[kind] || 3.15, sight = SIGHT[kind], tr = TRAIL[id + F] || TRAIL[id];
   const names = Object.keys(PROP), [sky, ...raw] = await Promise.all([load(`img/race/${M.sky}.webp`), load(mountSprite(id, F)).then(i => i || load(mountSprite('base', F))), load('img/race/log.webp'), load('img/race/arch.webp'), load('img/race/road.webp'), load('img/race/grass.webp'), ...names.map(n => load(`img/race/${n}.webp`))]);
   // soir et nuit : chaque image est teintée une seule fois, au chargement
   const dye = (im, c) => { if (!im || !c) return im; const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const q = t.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, t.width, t.height); q.globalCompositeOperation = 'destination-in'; q.drawImage(im, 0, 0); return t; };

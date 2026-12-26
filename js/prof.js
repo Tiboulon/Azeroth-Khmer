@@ -14,9 +14,9 @@ const P = () => D.prof;
 const ico = (n, color, size = 40) => icon(n, { size, color, bg: '#1c1712' });
 const bare = (n, color, size = 22) => icon(n, { frame: false, size, color });
 // Dessins : un plat, un ingrédient, un bandage (repli sur l'ancienne icône)
-const dimg = (d, w, cls = '') => hasDish(d.id) ? `<span class="dimg ${cls}" style="width:${w}px">${dishSVG(d.id)}</span>` : bare(d.icon, '#ffb03a', Math.round(w * .6));
+export const dimg = (d, w, cls = '') => hasDish(d.id) ? `<span class="dimg ${cls}" style="width:${w}px">${dishSVG(d.id)}</span>` : bare(d.icon, '#ffb03a', Math.round(w * .6));
 const iimg = (k, w, cls = '') => `<span class="dimg ${cls}" style="width:${w}px">${ingSVG(k)}</span>`;
-const bimg = (id, w, cls = '') => `<span class="dimg ${cls}" style="width:${w}px">${bandSVG(id)}</span>`;
+export const bimg = (id, w, cls = '') => `<span class="dimg ${cls}" style="width:${w}px">${bandSVG(id)}</span>`;
 // Version brillante : dégradé irisé animé, halo de rayons et étincelles
 const dayKey = () => new Date().toDateString();
 const sunday = () => new Date().getDay() === 0;
@@ -62,7 +62,7 @@ export function profView(c) {
   const LK = { fishing: 'fish', cooking: 'cook' }, card = (k, line, todo) => { const x = P().profs[k]; if (LK[k] && !featOpen(c, LK[k])) { const p = D.path.find(y => y.id === LK[k]); return `<div class="pcard2 shut">${ringHTML(0, bare('lock', '#8d8371', 28), '#5a5044', 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">S'ouvre au niveau ${p.lvl}</span></span></div>`; } const sk = pr[k].sk, nx = tierNext(sk), top = nx ? nx[0] : P().cap; return `<button class="pcard2" data-prof="${k}" style="--pc:${x.color}">${ringHTML(sk / top, bare(x.icon, x.color, 34), x.color, 72)}<span class="grow"><b class="ctitle">${x.name}</b><span class="small muted">${tierOf(sk)} · ${sk} / ${top}</span><span class="pline ${todo ? 'todo' : 'muted'}">${line}</span></span><span class="chev">›</span></button>`; };
   const K = c.craft && D.crafts?.crafts[c.craft.id], fair = featOpen(c, 'craft'), main = !D.crafts ? '' : c.craft ? `<button class="pcard2 pmain" data-craftgo style="--pc:${K.b}">${ringHTML(c.craft.sk / (tierNext(c.craft.sk)?.[0] || 300), bare(K.ic, K.b, 34), K.b, 72)}<span class="grow"><b class="ctitle">${K.nm}</b><span class="small muted">Métier principal · ${c.craft.sk} / ${tierNext(c.craft.sk)?.[0] || 300}</span><span class="pline ${UI.craftBadge(c) ? 'todo' : 'muted'}">${esc(UI.craftCardLine(c))}</span></span><span class="chev">›</span></button>` : fair ? `<button class="pcard2 pmain fairb" data-fair style="--pc:#ffb35a"><span class="ftent">${bare('j_tent', '#ffb35a', 44)}</span><span class="grow"><b class="ctitle">Foire de Sombrelune</b><span class="small muted">Essaie cinq métiers, choisis le tien</span></span><span class="chev">›</span></button>` : `<div class="pcard2 shut">${ringHTML(0, bare('lock', '#8d8371', 28), '#5a5044', 72)}<span class="grow"><b class="ctitle">Métier principal</b><span class="small muted">La Foire de Sombrelune arrive au niveau 23</span></span></div>`;
   const body = profTab === 'stock' ? stockHTML(st) : `${d ? `<div class="dishon" style="margin:0 0 10px">${dimg(d, 58)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
-    ${main}<div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}</div>
+    ${main}<div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}${UI.effortCard?.(c) || ''}</div>
 `;
   return `${segHTML('data-ptab', profTab, [['prof', 'Métiers'], ['stock', 'Réserve', nSt]])}${body}`;
 }
@@ -85,7 +85,7 @@ function stockSheet(c, k) {
     ${uses.length ? `<p class="small"><b>En cuisine :</b> ${uses.map(d => esc(d.name)).join(', ')}</p>` : ''}${bands.length ? `<p class="small"><b>En secourisme :</b> ${bands.map(b => esc(b.name)).join(', ')}</p>` : ''}<p class="small muted">${{ fish: 'Se pêche au ponton de Nat Pagle.', mat: 'Se gagne en quête et en combat.', cloth: 'Se gagne en quête et en combat.', dish: 'Se mange depuis la Cuisine.', band: 'Se fabrique en Secourisme.', bait: 'S\'achète au ponton.' }[x.kind]}</p>`, [{ t: 'Fermer' }]);
 }
 export function wireProf(c) {
-  $('[data-craftgo]')?.addEventListener('click', () => UI.craftView(me(), 'rec')); $('[data-fair]')?.addEventListener('click', () => UI.fairView(me()));
+  $('[data-craftgo]')?.addEventListener('click', () => UI.craftView(me(), 'rec')); $('[data-fair]')?.addEventListener('click', () => UI.fairView(me())); $('[data-effort]')?.addEventListener('click', () => UI.effortView(me()));
   $$('[data-prof]').forEach(b => b.onclick = () => ({ firstaid: firstAidView, fishing: fishingView, cooking: c => { KV = { tab: 'home', carnet: null }; cookingView(c); } })[b.dataset.prof](me()));
   $$('[data-ptab]').forEach(b => b.onclick = () => { profTab = b.dataset.ptab; UI.hub(); });
   $$('[data-stk]').forEach(b => b.onclick = () => stockSheet(c, b.dataset.stk));
@@ -636,11 +636,13 @@ export function wireDungeonFood(c, again) {
 const mainName = d => d.main[0] === 'fish' ? allFish().find(f => f.id === d.main[1]).name : P().mats[d.main[1]].name;
 const mainKey = d => d.main[0] === 'fish' ? 'fish_' + d.main[1] : d.main[1];
 const PANTRY_BASE = 10;   // garde-manger : 10 plats prêts au maximum (+2 avec la réputation de l'auberge)
-const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0) + (profOf(c).cooking.icebox ? 2 : 0);   // +2 avec le carnet « Marais et savanes »
+const pantryMax = c => PANTRY_BASE + (profOf(c).cooking.pantryPlus || 0) + (profOf(c).cooking.icebox ? 2 : 0) + (D.effort?.miles.some(m => m.shard === 'r' && (c.we?.n || 0) >= m.n) ? 2 : 0);   // +2 avec le carnet « Marais et savanes »
 const pantryN = c => P().dishes.reduce((n, d) => n + (c.bag['dish_' + d.id] || 0), 0);
-const dishPrice = d => 5 + Math.floor(d.lvl / 5);   // revente au marchand (pc)
+const dishPrice = d => 25 + 5 * Math.floor(d.lvl / 5);   // revente au marchand (pc) : toujours sous le pourboire d'une commande sans faute (tipOf)
+// rareté du poisson d'un plat (0 à 4) ; une viande ou une pâte compte 0
+export const dishRar = d => d.main[0] === 'fish' ? allFish().find(f => f.id === d.main[1])?.rar || 0 : 0;
 const BOOK = () => P().dishes.filter(d => !d.secret);   // le Banquet, recette secrète, n'entre pas dans le livre à remplir
-function known(c, d) { const ck = profOf(c).cooking; if (d.secret) return !!ck.toque; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
+export function known(c, d) { const ck = profOf(c).cooking; if (d.secret) return !!ck.toque; return ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && ck.sk >= d.lvl - 1); }   // la recette de départ est offerte
 function cookable(c) { return P().dishes.filter(d => known(c, d) && (c.bag[mainKey(d)] || 0) > 0); }
 /* ---------- Les fourneaux : ardoise du jour, carnets par région, fiche d'un plat ---------- */
 // Étoiles : une par plat sans faute, trois au plus. À trois étoiles, le plat est maîtrisé et se prépare en fournée.
@@ -652,7 +654,7 @@ function stars(c, d) {
   return b.st;
 }
 const starHTML = n => `<span class="cstars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
-const have = (c, d) => c.bag[mainKey(d)] || 0;
+export const have = (c, d) => c.bag[mainKey(d)] || 0;
 const room = c => pantryMax(c) - pantryN(c);
 const learnable = (c, d) => !known(c, d) && !d.drop && !d.gift && !d.secret && profOf(c).cooking.sk >= d.lvl;
 const batchMax = (c, d) => Math.max(0, Math.min(profOf(c).cooking.oven ? 5 : 3, have(c, d), room(c)));
@@ -760,10 +762,12 @@ async function dishSheet(c, d) {
   }
   if (learnable(c, d)) add(`Apprendre (${money(d.cost)})`, () => { if (!learnCost(c, d.cost)) return; ck.rec.push(d.id); saveLocal(); sfx('coin'); keepY(() => cookingView(c)); return dishSheet(c, d); });
   if (n && !d.bg) add('Manger', () => eat(c, d), k && has && free ? 'ghost' : '');
-  if (n) add(`Vendre 1 (${money(dishPrice(d))})`, () => { c.bag['dish_' + d.id]--; c.copper = (c.copper || 0) + dishPrice(d); saveLocal(); sfx('coin'); keepY(() => cookingView(c)); if (c.bag['dish_' + d.id] > 0) return dishSheet(c, d); }, 'ghost');
+  const sell = k => { c.bag['dish_' + d.id] -= k; c.copper = (c.copper || 0) + k * dishPrice(d); saveLocal(); sfx('coin'); keepY(() => cookingView(c)); if (c.bag['dish_' + d.id] > 0) return dishSheet(c, d); };
+  if (n) add(`Vendre 1 (${money(dishPrice(d))})`, () => sell(1), 'ghost');
+  if (n > 1) add(`Vendre les ${n} (${money(n * dishPrice(d))})`, () => sell(n), 'ghost');
   add('Fermer', () => {}, 'ghost');
   const why = !k ? (learnable(c, d) ? '' : `Il te faut ${d.lvl} en Cuisine pour l'apprendre.`) : !has ? `Il te manque : ${mainName(d)} (${srcOf(d)}).` : !free ? 'Garde-manger plein : mange ou vends un plat d\'abord.' : '';
-  const r = await modal(`<div class="dishtop ${k ? '' : 'unk'}">${dishSVG(d.id)}</div><h2 style="margin-bottom:2px">${esc(d.name)}</h2><div class="center">${k ? starHTML(st) : ''} ${d.bg ? '' : colChip(ck.sk, d)}</div>
+  const r = await modal(`<div class="dishtop ${k ? '' : 'unk'}">${dishSVG(d.id)}</div><h2 style="margin-bottom:2px">${esc(d.name)}</h2>${d.km && k ? `<div class="center">${kmName(c, d)}</div>` : ''}<div class="center">${k ? starHTML(st) : ''} ${d.bg ? '' : colChip(ck.sk, d)}</div>
     <p>${esc(d.eff)}</p><p class="small"><b>${S[0]}</b> · ${S[2]}<br><b>Ingrédients :</b> ${esc(mainName(d))} (${have(c, d)}), ${d.pantry.map(p => `<span class="km">${esc(P().pantry[p][0])}</span> ${esc(P().pantry[p][1])}`).join(', ')}</p>
     ${st >= 3 ? '<p class="small" style="color:var(--gold)">Plat maîtrisé : en fournée, sans mini-jeu et sans points.</p>' : k ? `<p class="small muted">Encore ${3 - st} plat${3 - st > 1 ? 's' : ''} sans faute pour le maîtriser.</p>` : ''}
     ${why ? `<p class="small" style="color:#ffb27a">${esc(why)}</p>` : ''}${ck.book[d.id]?.n ? `<p class="small muted"><i>${esc(d.lore)}</i></p>` : ''}${n ? `<p class="small muted">${n} au garde-manger${d.bg ? ' · se sert au champ de bataille' : ''}</p>` : ''}`, B);

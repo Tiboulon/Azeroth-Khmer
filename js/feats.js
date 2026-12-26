@@ -80,6 +80,7 @@ function metiers(c) {
     rk('cooking'), G('Livre de cuisine', book.map(d => one(d.name, d.icon, '#ffb03a', did(d), { see: kn(d), how: 'Prépare ce plat au moins une fois.' })), { hide: K }),
     G('Plats maîtrisés', book.map(d => part(d.name, d.icon, GOLD, star(d), 3, { see: did(d), how: 'Trois étoiles : trois fois sans faute.' })), { hide: K }),
     G('Carnets de recettes', P.carnets.filter(x => !x.soon).map(x => { const L = book.filter(d => d.carnet === x.id && !d.secret); return part(x.name, x.icon, '#ffb03a', L.filter(did).length, L.length, { got: !!ck.carn?.[x.id], see: true, pts: 10, how: `Prépare tous ses plats. Récompense : ${x.reward}.` }); }), { hide: K }),
+    G('Effort de guerre', (D.effort?.miles || []).map((m, i, L) => part(m.shard ? m.name : m.gong ? 'Le Gong du Scarabée' : ttl(m.title), m.gong ? 'g_scarab_beetle' : m.shard ? 'gi_diamond' : 'crown', m.col || '#e0a04a', c.we?.n || 0, m.n, { tx: m.shard || m.gong ? null : m.n, got: m.gong ? !!c.we?.gong : (c.we?.n || 0) >= m.n, see: !i || (c.we?.n || 0) >= L[i - 1].n, pts: m.gong ? 25 : 10, how: `${m.n} caisses livrées à l'intendant du Fort cénarien. ${m.txt}.` })), { hide: !UI.effortOn?.(c) }),
     G('Réputation de l\'auberge', P.inn.rep.map(([n, t], i) => part(t, 'w_knife_fork', '#ffcf6a', ck.inn?.rep || 0, n, { see: !i || (ck.inn?.rep || 0) >= P.inn.rep[i - 1][0], how: `${n} points de réputation : sers les clients de l'auberge.` })), { hide: K })];
 }
 function artisan(c) {
@@ -128,6 +129,7 @@ function titleList(c) {
   add(', le Bluffeur', 'Les trois habitués battus trois fois aux Dés', diceOn(c)); add(', Plume du royaume', 'Les trois correspondances terminées', postOn(c)); add(', le Revanchard', '5 trophées en or', revOn(c)); add(', Stratège du Bastion', '4 campagnes gagnées', warOn(c));
   D.pvp.bgs.forEach(b => b.chest && add(b.chest.vet, `${VET_CHESTS} coffres de guerre : ${b.name}`, c.pvp.chests?.[b.id]));
   D.mine.miles.forEach((m, i) => m.title && add(m.title, `${m.n} bougies au Lustre`, i <= (c.mine?.pk || 0) && UI.mineOn(c)));
+  (D.effort?.miles || []).forEach((m, i, L) => m.title && add(m.title, m.gong ? 'Effort de guerre : 30 caisses, puis le Gong du Scarabée' : `Effort de guerre : ${m.n} caisses livrées`, UI.effortOn?.(c) && (!i || (c.we?.n || 0) >= L[i - 1].n)));
   add(', le Scribe', '20 consonnes écrites de mémoire, en or', bLevel(c, 'library')); TIERS.forEach(([n, t], i) => add(`, ${t}`, `${n} mots gravés sur la Stèle`, pick(0, i) && featOpen(c, 'mem')));
   if (X) { for (let i = 1; i <= 4; i++) add(X.titles[i], `${75 * i} points : ${X.short}`, i <= craftTier(c) + 1); (k.id === 'alch' ? D.crafts.book : k.id === 'ench' ? D.crafts.codex : D.crafts.miles[k.id]).forEach(x => x[1][0] === ',' && add(x[1], `Collection de ton métier : ${x[0]}`, true)); }
   else for (let i = 0; i < 6; i++) add('?craft' + i, 'Ton métier principal', false);

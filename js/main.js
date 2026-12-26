@@ -17,6 +17,7 @@ import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, 
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
+import { setEffortUI, effortOn, effortView, effortCard } from './effort.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
@@ -85,6 +86,7 @@ async function boot() {
     cook: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-dsh="goujons"]', 'Commence par les goujons croustillants : le poisson est offert.'); },
     mem: () => { tab = 'map'; memView(); coach('[data-go]', 'Une séance courte : douze mots au plus.'); },
     craft: () => { tab = 'prof'; hub(); fairView(me()); },
+    effort: () => { tab = 'prof'; hub(); effortView(me()); },
     talents: () => { tab = 'char'; charTab = 'tal'; hub(); scrollTo(0, 0); },
     bastion: () => { tab = 'bastion'; barTab = 'board'; hub(); buildingView('barracks'); coach('[data-cand]', 'Choisis ta première recrue : elle est offerte.'); },
     building: id => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView(id); coach('.upcard', 'Ce qu\'il faut pour le construire. Le bois et la pierre se gagnent dans les quêtes et contre les élites.'); },
@@ -98,7 +100,7 @@ async function boot() {
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
-  setFeatsUI({ examOpen, raidsOpen, mineOn, ico: k => itemIco(k), tr: c => !!c.opts.translit && modeOf(c) !== 'hard' });
+  setFeatsUI({ examOpen, raidsOpen, mineOn, effortOn, ico: k => itemIco(k), tr: c => !!c.opts.translit && modeOf(c) !== 'hard' });
   setRulesUI({ goldK: GOLD_K, between: c => betweenPct(c), callBg: c => callBg(c), words: c => libWords(c).length, child: c => ngChild(c), back: () => { tab = 'bastion'; bpane = 'bld'; buildingView('library'); },
     fight: c => { const p = curUnit(c), u = p && D.unitById[p.id] || D.units.filter(x => x.dungeon).at(-1) || null, hp = maxHP(c), d = u && D.dungeons[dungeonOf(c, u)]; if (!u) return { hp, u: null };
       const K = t => { const k = dmgK(u.levels[1], t), a = assaultDmg(t) * k; return { t, err: Math.round(ERR_DMG * k), hold: holdErrors(c, k), miss: Math.round(a), parry: Math.round(a * ASS_CRIT.parried), crit: Math.round(a * ASS_CRIT.missed) }; }, L = d?.bosses;
@@ -109,7 +111,8 @@ async function boot() {
   setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine,
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(it, c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
-  setProfUI({ craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
+  setProfUI({ effortCard, effortView, craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);

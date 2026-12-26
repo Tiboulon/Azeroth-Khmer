@@ -1,0 +1,261 @@
+{
+ "v": "m",
+ "keeper": "L'intendant du Fort cénarien",
+ "say": {
+  "hi": {
+   "k": "សួស្ដី! ទាហានឃ្លានហើយ។",
+   "fr": "Bonjour ! Les soldats ont déjà faim."
+  },
+  "ok": {
+   "k": "អរគុណច្រើន! ទាហានសប្បាយចិត្តណាស់។",
+   "fr": "Merci beaucoup ! Les soldats sont ravis."
+  },
+  "no_ou": {
+   "k": "មិនត្រូវទេ។ សូមស្ដាប់ម្ដងទៀត។",
+   "fr": "Ce n'est pas ça. Écoute encore une fois."
+  },
+  "no_lu": {
+   "k": "មិនត្រូវទេ។ សូមអានម្ដងទៀត។",
+   "fr": "Ce n'est pas ça. Lis encore une fois."
+  },
+  "week": {
+   "k": "សប្ដាហ៍នេះ យើងមានម្ហូបគ្រប់គ្រាន់។",
+   "fr": "Cette semaine, nous avons assez à manger."
+  },
+  "gong": {
+   "k": "ដល់ម៉ោងហើយ! សូមវាយគង។",
+   "fr": "C'est l'heure ! Frappe le gong."
+  },
+  "open": {
+   "k": "ជញ្ជាំងបើកហើយ!",
+   "fr": "Le mur est ouvert !"
+  },
+  "tank": {
+   "k": "សត្វល្អិតយក្សពណ៌ខ្មៅ",
+   "fr": "un insecte géant noir"
+  }
+ },
+ "need": "យើងត្រូវការ",
+ "and": "និង",
+ "any": {
+  "2": "យើងត្រូវការម្ហូបពីរចាន",
+  "3": "យើងត្រូវការម្ហូបបីចាន"
+ },
+ "with": {
+  "banana": "ត្រូវមានស្លឹកចេក",
+  "carrot": "ត្រូវមានការ៉ុត",
+  "chili": "ត្រូវមានម្ទេស",
+  "coconut": "ត្រូវមានខ្ទិះដូង",
+  "egg": "ត្រូវមានស៊ុត",
+  "fishsauce": "ត្រូវមានទឹកត្រី",
+  "flour": "ត្រូវមានម្សៅ",
+  "garlic": "ត្រូវមានខ្ទឹមស",
+  "ginger": "ត្រូវមានខ្ញី",
+  "lemongrass": "ត្រូវមានស្លឹកគ្រៃ",
+  "lime": "ត្រូវមានក្រូចឆ្មា",
+  "oil": "ត្រូវមានប្រេង",
+  "pepper": "ត្រូវមានម្រេច",
+  "potato": "ត្រូវមានដំឡូង",
+  "salt": "ត្រូវមានអំបិល",
+  "shallot": "ត្រូវមានខ្ទឹមក្រហម",
+  "sugar": "ត្រូវមានស្ករ",
+  "water": "ត្រូវមានទឹក"
+ },
+ "without": {
+  "banana": "តែគ្មានស្លឹកចេក",
+  "carrot": "តែគ្មានការ៉ុត",
+  "chili": "តែគ្មានម្ទេស",
+  "coconut": "តែគ្មានខ្ទិះដូង",
+  "egg": "តែគ្មានស៊ុត",
+  "fishsauce": "តែគ្មានទឹកត្រី",
+  "flour": "តែគ្មានម្សៅ",
+  "garlic": "តែគ្មានខ្ទឹមស",
+  "ginger": "តែគ្មានខ្ញី",
+  "lemongrass": "តែគ្មានស្លឹកគ្រៃ",
+  "lime": "តែគ្មានក្រូចឆ្មា",
+  "oil": "តែគ្មានប្រេង",
+  "pepper": "តែគ្មានម្រេច",
+  "potato": "តែគ្មានដំឡូង",
+  "salt": "តែគ្មានអំបិល",
+  "shallot": "តែគ្មានខ្ទឹមក្រហម",
+  "sugar": "តែគ្មានស្ករ",
+  "water": "តែគ្មានទឹក"
+ },
+ "qty": {
+  "dish_goujons": [
+   "ត្រីតូចចៀនមួយចាន",
+   "ត្រីតូចចៀនពីរចាន",
+   "ត្រីតូចចៀនបីចាន"
+  ],
+  "dish_moustachu": [
+   "សម្លត្រីអណ្ដែងមួយចាន",
+   "សម្លត្រីអណ្ដែងពីរចាន",
+   "សម្លត្រីអណ្ដែងបីចាន"
+  ],
+  "dish_murloc": [
+   "ជើងកង្កែបអាំងមួយចាន",
+   "ជើងកង្កែបអាំងពីរចាន",
+   "ជើងកង្កែបអាំងបីចាន"
+  ],
+  "dish_crabe": [
+   "ក្ដាមឆាម្រេចមួយចាន",
+   "ក្ដាមឆាម្រេចពីរចាន",
+   "ក្ដាមឆាម្រេចបីចាន"
+  ],
+  "dish_ouest": [
+   "សម្លសាច់ជ្រូកព្រៃមួយចាន",
+   "សម្លសាច់ជ្រូកព្រៃពីរចាន",
+   "សម្លសាច់ជ្រូកព្រៃបីចាន"
+  ],
+  "dish_truite": [
+   "ត្រីទឹកសាបអាំងមួយចាន",
+   "ត្រីទឹកសាបអាំងពីរចាន",
+   "ត្រីទឹកសាបអាំងបីចាន"
+  ],
+  "dish_chili": [
+   "ពងនាគកូនឆាម្ទេសមួយចាន",
+   "ពងនាគកូនឆាម្ទេសពីរចាន",
+   "ពងនាគកូនឆាម្ទេសបីចាន"
+  ],
+  "dish_papillote": [
+   "ត្រីកន្ទុយលឿងចំហុយមួយចាន",
+   "ត្រីកន្ទុយលឿងចំហុយពីរចាន",
+   "ត្រីកន្ទុយលឿងចំហុយបីចាន"
+  ],
+  "dish_loklak": [
+   "ឡុកឡាក់សាច់គោមួយចាន",
+   "ឡុកឡាក់សាច់គោពីរចាន",
+   "ឡុកឡាក់សាច់គោបីចាន"
+  ],
+  "dish_saumon": [
+   "ត្រីសាម៉ុងឆ្អើរមួយចាន",
+   "ត្រីសាម៉ុងឆ្អើរពីរចាន",
+   "ត្រីសាម៉ុងឆ្អើរបីចាន"
+  ],
+  "dish_prahok": [
+   "ទឹកប្រហុកមួយចាន",
+   "ទឹកប្រហុកពីរចាន",
+   "ទឹកប្រហុកបីចាន"
+  ],
+  "dish_lutjan": [
+   "ត្រីក្រហមអាំងមួយចាន",
+   "ត្រីក្រហមអាំងពីរចាន",
+   "ត្រីក្រហមអាំងបីចាន"
+  ],
+  "dish_amok": [
+   "អាម៉ុកត្រីមួយចាន",
+   "អាម៉ុកត្រីពីរចាន",
+   "អាម៉ុកត្រីបីចាន"
+  ],
+  "dish_samlor": [
+   "សម្លកកូរមួយចាន",
+   "សម្លកកូរពីរចាន",
+   "សម្លកកូរបីចាន"
+  ],
+  "dish_banhchok": [
+   "នំបញ្ចុកមួយចាន",
+   "នំបញ្ចុកពីរចាន",
+   "នំបញ្ចុកបីចាន"
+  ],
+  "dish_chakhnhei": [
+   "ឆាខ្ញីសាច់ជ្រូកព្រៃមួយចាន",
+   "ឆាខ្ញីសាច់ជ្រូកព្រៃពីរចាន",
+   "ឆាខ្ញីសាច់ជ្រូកព្រៃបីចាន"
+  ],
+  "dish_calmar": [
+   "មឹកឆាម្រេចមួយចាន",
+   "មឹកឆាម្រេចពីរចាន",
+   "មឹកឆាម្រេចបីចាន"
+  ],
+  "dish_machu": [
+   "សម្លម្ជូរត្រីមួយចាន",
+   "សម្លម្ជូរត្រីពីរចាន",
+   "សម្លម្ជូរត្រីបីចាន"
+  ],
+  "dish_homard": [
+   "បង្កងខ្ទិះដូងមួយចាន",
+   "បង្កងខ្ទិះដូងពីរចាន",
+   "បង្កងខ្ទិះដូងបីចាន"
+  ],
+  "b1": [
+   "បង់រុំក្រណាត់មួយ",
+   "បង់រុំក្រណាត់ពីរ",
+   "បង់រុំក្រណាត់បី"
+  ],
+  "b2": [
+   "បង់រុំក្រណាត់ក្រាស់មួយ",
+   "បង់រុំក្រណាត់ក្រាស់ពីរ",
+   "បង់រុំក្រណាត់ក្រាស់បី"
+  ],
+  "b3": [
+   "បង់រុំរោមចៀមមួយ",
+   "បង់រុំរោមចៀមពីរ",
+   "បង់រុំរោមចៀមបី"
+  ],
+  "b4": [
+   "បង់រុំរោមចៀមក្រាស់មួយ",
+   "បង់រុំរោមចៀមក្រាស់ពីរ",
+   "បង់រុំរោមចៀមក្រាស់បី"
+  ]
+ },
+ "hit": {
+  "3": "វាយគងបីដង",
+  "4": "វាយគងបួនដង",
+  "5": "វាយគងប្រាំដង",
+  "6": "វាយគងប្រាំមួយដង",
+  "7": "វាយគងប្រាំពីរដង",
+  "8": "វាយគងប្រាំបីដង",
+  "9": "វាយគងប្រាំបួនដង"
+ },
+ "miles": [
+  {
+   "n": 3,
+   "title": ", Ravitailleur de Silithus",
+   "txt": "Titre « Ravitailleur de Silithus »"
+  },
+  {
+   "n": 9,
+   "shard": "r",
+   "col": "#ff5a3a",
+   "name": "Éclat rouge du sceptre",
+   "txt": "Éclat rouge du sceptre : +2 places dans le garde-manger",
+   "fx": "+2 places dans le garde-manger",
+   "lore": "Vaelastrasz, le dragon rouge corrompu, l'a gardé jusqu'à son dernier souffle."
+  },
+  {
+   "n": 15,
+   "title": ", Intendant du Fort cénarien",
+   "txt": "Titre « Intendant du Fort cénarien »"
+  },
+  {
+   "n": 21,
+   "shard": "b",
+   "col": "#4a9bff",
+   "name": "Éclat bleu du sceptre",
+   "txt": "Éclat bleu du sceptre : +25 % de pièces par caisse",
+   "fx": "+25 % de pièces par caisse",
+   "lore": "Azuregos, le dragon bleu, l'avait confié aux poissons. Ils ont fini par parler."
+  },
+  {
+   "n": 27,
+   "shard": "g",
+   "col": "#4fd06a",
+   "name": "Éclat vert du sceptre",
+   "txt": "Éclat vert du sceptre : le Sceptre des Sables changeants est entier",
+   "fx": "1 pièce d'or, et le Sceptre des Sables changeants est entier",
+   "lore": "Eranikus, le dragon vert, le serrait contre lui dans son cauchemar."
+  },
+  {
+   "n": 30,
+   "gong": true,
+   "mount": "tank",
+   "title": ", Maître du Gong",
+   "txt": "Le Gong du Scarabée : Char d'assaut qiraji noir et titre « Maître du Gong »"
+  },
+  {
+   "n": 60,
+   "title": ", Légende des Sables changeants",
+   "txt": "Titre « Légende des Sables changeants »"
+  }
+ ]
+}
