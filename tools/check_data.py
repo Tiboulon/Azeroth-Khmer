@@ -92,7 +92,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True))
                 gaps.setdefault(part, (run, os.path.relpath(f, ROOT)))
 bad += [f"{f} : translittération manquante pour « {p} » (dans « {r} »), à ajouter à data/translit.json" for p, (r, f) in gaps.items()]
 # khmer : une seule écriture à l'écran, celle qu'on apprend à lire. Jamais de lettres de fronton (Moul et les autres polices de titre)
-OKF = {'almendra', 'battambang', 'cinzel', 'kantumruy'}
+OKF = {'almendra', 'battambang', 'cinzel', 'kantumruy', 'signes'}
 bad += [f'fonts/{f} : police non prévue (le khmer reste en Kantumruy ou Battambang)' for f in os.listdir(os.path.join(ROOT, 'fonts')) if f.endswith('.woff2') and f.split('-')[0] not in OKF]
 for f in glob.glob(os.path.join(ROOT, 'js/*.js')) + [os.path.join(ROOT, 'css/app.css')]:
     if re.search(r'\b(Moul|Koulen|Bokor|Muol)\b', open(f, encoding='utf-8').read()):

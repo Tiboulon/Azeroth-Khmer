@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.127.0 — Le même dessin sur tous les téléphones
+*26 décembre 2026*
+
+- Les derniers émojis du jeu ont maintenant leur icône : Arbre d'Héritage, mécaniques des boss, messages de combat et nouveautés.
+- Les petits signes (étoiles, coches, croix, flèches, losanges) et trois lettres de la prononciation (ŏ, ĕ, ŭ) font partie des polices du jeu. Avant, chaque téléphone les dessinait à sa façon.
+
 ## 0.126.0 — Plus lisible
 *26 décembre 2026*
 
