@@ -143,7 +143,7 @@ function firstAidView(c) {
     ${nErr ? `<button class="btn block" data-rev style="margin:0 0 10px">${bare('g_candle_light', '#ffb84a', 22)} Mine aux erreurs · +2 par bougie reprise</button>` : ''}
     <div class="btiles">${P().bandages.map(b => {
       const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0, learn = !known && sk >= b.lvl;
-      return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bimg(b.id, 74, known || learn ? '' : 'unk')}<b>${esc(b.name)}</b><span class="small">+${Math.round(b.heal * 100)} % des points de vie</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${iimg(b.mat[0], 24)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;
+      return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bimg(b.id, 74, known || learn ? '' : 'unk')}<b>${esc(b.name)}</b>${known || learn ? `<button class="bkm" data-kmsay="${esc(b.km)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 15 })} ${kmLine(c, b.km)}</button><span class="small muted">« ${esc(b.gloss)} »</span>` : ''}<span class="small">+${Math.round(b.heal * 100)} % des points de vie</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${iimg(b.mat[0], 24)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;
     }).join('')}</div><p class="small muted center">Ils rendent des points de vie sur l'écran d'un donjon, entre deux boss.</p>`);
   if (!kitchen.keep($('[data-kit]'), 'aid')) kit(c, 'aid', { doc: DOC[fac(c)], errs: nErr, healed: healedNow }); healedNow = 0;
   wireBack(); wireHead('firstaid', c);
@@ -769,7 +769,7 @@ async function dishSheet(c, d) {
   const why = !k ? (learnable(c, d) ? '' : `Il te faut ${d.lvl} en Cuisine pour l'apprendre.`) : !has ? `Il te manque : ${mainName(d)} (${srcOf(d)}).` : !free ? 'Garde-manger plein : mange ou vends un plat d\'abord.' : '';
   const r = await modal(`<div class="dishtop ${k ? '' : 'unk'}">${dishSVG(d.id)}</div><h2 style="margin-bottom:2px">${esc(d.name)}</h2>${d.km && k ? `<div class="center">${kmName(c, d)}</div>` : ''}<div class="center">${k ? starHTML(st) : ''} ${d.bg ? '' : colChip(ck.sk, d)}</div>
     <p>${esc(d.eff)}</p><p class="small"><b>${S[0]}</b> · ${S[2]}<br><b>Ingrédients :</b> ${esc(mainName(d))} (${have(c, d)}), ${d.pantry.map(p => `<span class="km">${esc(P().pantry[p][0])}</span> ${esc(P().pantry[p][1])}`).join(', ')}</p>
-    ${st >= 3 ? '<p class="small" style="color:var(--gold)">Plat maîtrisé : en fournée, sans mini-jeu et sans points.</p>' : k ? `<p class="small muted">Encore ${3 - st} plat${3 - st > 1 ? 's' : ''} sans faute pour le maîtriser.</p>` : ''}
+    ${st >= 3 ? '<p class="small" style="color:var(--gold)">Plat maîtrisé : en fournée, sans mini-jeu et sans points.</p>' : k ? `<p class="small muted">Encore ${3 - st} plat${3 - st > 1 ? 's' : ''} sans faute pour le maîtriser.${has && free ? ' L\'ingrédient principal part dès que tu commences.' : ''}</p>` : ''}
     ${why ? `<p class="small" style="color:#ffb27a">${esc(why)}</p>` : ''}${ck.book[d.id]?.n ? `<p class="small muted"><i>${esc(d.lore)}</i></p>` : ''}${n ? `<p class="small muted">${n} au garde-manger${d.bg ? ' · se sert au champ de bataille' : ''}</p>` : ''}`, B);
   return act[r]?.();
 }
@@ -779,7 +779,19 @@ function batch(c, d, n) {
   saveLocal(); sfx('fire'); setTimeout(() => sfx('win'), 350);
   keepY(() => cookingView(c)); popAt($('[data-kit]') || $('.panel'), `🍲 ${esc(d.name)} × ${n}`, 'eat'); kitchen.trays(d.id);
 }
-const cook = (c, d) => room(c) <= 0 ? toast(`Garde-manger plein (${pantryMax(c)} plats)`) : ({ grill: grillGame, mortar: mortarGame, wok: wokGame })[styleOf(d)]?.(c, d) ?? (styleOf(d) === 'pot' ? stove(c, d) : undefined);
+// Lancer un plat prend tout de suite l'ingrédient principal : quitter en route ne le rend pas (sinon, recommencer jusqu'au sans-faute ne coûtait rien)
+function cook(c, d) {
+  if (room(c) <= 0) return toast(`Garde-manger plein (${pantryMax(c)} plats)`); if (have(c, d) < 1) return;
+  c.bag[mainKey(d)]--; saveLocal(); return ({ grill: grillGame, mortar: mortarGame, wok: wokGame })[styleOf(d)]?.(c, d) ?? (styleOf(d) === 'pot' ? stove(c, d) : undefined);
+}
+// La croix, une fois le plat lancé : un second appui confirme (le jeu continue pendant ce temps)
+function wireQuit(c, d, stop, free) {
+  const b = $('[data-quit]'), sure = on => { b.textContent = on ? 'Abandonner ?' : '✕'; b.parentElement.classList.toggle('sure', on); }; let t = 0;
+  b.onclick = () => {
+    if (free || t) { clearTimeout(t); stop(); cookingView(c); if (!free) toast(`Plat abandonné : 1 × ${esc(mainName(d))} en moins.`); return; }
+    sure(true); t = setTimeout(() => { t = 0; sure(false); }, 3500);
+  };
+}
 
 /* ---------- Cadre commun aux trois nouveaux gestes ---------- */
 const MAXBAD = 4;   // quatre fautes : le plat est perdu
@@ -793,7 +805,7 @@ function gameFrame(c, d, body, hint) {
   // une faute : comptée, notée pour le bilan ; renvoie true quand le plat est perdu
   G.miss = (txt, late) => { G.errs++; kitchen.oops(late); if (txt && !G.bad.includes(txt)) G.bad.push(txt); $$('[data-gerr] i')[G.errs - 1]?.classList.add('lost'); sfx('ko'); if (G.errs >= MAXBAD) { G.end(false); return true; } return false; };
   G.end = ok => { if (G.over) return; G.stop(); $('.gst .hint')?.remove(); $('.gst').classList.add(ok ? 'gwin' : 'glost'); $('[data-quit]').remove(); finishCook(c, d, ok, G.read ? Math.max(1, G.errs) : Math.max(0, G.errs - pardon), G.bad, !!(ok && !G.read && pardon && G.errs === 1), G.read); };
-  $('[data-quit]').onclick = () => { G.stop(); cookingView(c); };
+  wireQuit(c, d, () => G.stop());
   return G;
 }
 const flash = (el, cls, ms = 450) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
@@ -1000,7 +1012,7 @@ async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
 function stove(c, d, order) {
   const mk = mainKey(d), IG = {};
   Object.entries(P().pantry).forEach(([k, v]) => IG[k] = { km: v[0], fr: v[1], icon: ING[k]?.[0] || 'p_cooking', color: ING[k]?.[1] || '#ddd' });
-  IG[mk] = { ...mainOf(mk), n: order ? null : c.bag[mk] || 0 };
+  IG[mk] = { ...mainOf(mk), n: order ? null : (c.bag[mk] || 0) + 1 };   // celui du plat en cours, déjà sorti du sac, compris
   const others = [...P().fish.map(f => 'fish_' + f.id), ...Object.keys(P().mats).filter(k => !['linen', 'wool'].includes(k))].filter(k => k !== mk && mainOf(k));
   const rival = shuffle(others.filter(k => (c.bag[k] || 0) > 0)).concat(shuffle(others))[0];   // un autre poisson ou une autre viande, pour piéger
   if (rival) IG[rival] = { ...mainOf(rival), n: order ? null : c.bag[rival] || 0 };
@@ -1022,8 +1034,8 @@ function stove(c, d, order) {
     <button class="btn block" data-serve style="margin-top:8px">${order ? 'Servir la commande' : 'Valider le plat'}</button>
     <p class="small muted center hint">${order ? 'Applique la commande à la recette, dans l\'ordre (ajouts à la fin), puis sers quand tu penses avoir fini.' : 'Suis la recette dans l\'ordre, avec les bonnes quantités, puis valide quand tu penses avoir fini.'}</p>
     <div class="shelf">${tiles.map(k => `<div class="ing ${IG[k].n != null ? 'main' : ''}" data-ing="${k}">${iimg(k, k.startsWith('fish_') ? 60 : 44)}<span>${esc(IG[k].fr)}</span>${IG[k].gloss && IG[k].gloss !== IG[k].fr.toLowerCase() ? `<small class="gloss">${esc(IG[k].gloss)}</small>` : ''}${IG[k].n != null ? `<em class="cnt">× ${IG[k].n}</em>` : ''}</div>`).join('')}</div>
-    <p class="small muted center" style="margin:4px 0 0">${order ? `Commande : l'auberge fournit tout. Applique le mot du client à la recette.` : `Il te reste ${IG[mk].n} × ${esc(IG[mk].fr)}. L'épicerie fournit le reste.`}</p></div>`);
-  $('[data-quit]').onclick = () => { unlock(); cookingView(c); };
+    <p class="small muted center" style="margin:4px 0 0">${order ? `Commande : l'auberge fournit tout. Applique le mot du client à la recette.` : `Après ce plat, il te restera ${IG[mk].n - 1} × ${esc(IG[mk].fr)}. L'épicerie fournit le reste.`}</p></div>`);
+  wireQuit(c, d, unlock, order);
   $$('[data-rsay]').forEach(b => b.onclick = () => { const km = IG[b.dataset.rsay].km; if (speak(km) === false) toast('Voix pas encore générée pour ce mot.'); b.classList.remove('talk'); void b.offsetWidth; b.classList.add('talk'); });
   const pot = $('[data-pot]'), total = exp.reduce((a, x) => a + x.q, 0);
   kit(c, 'pot', { dish: d, keys: [mk, ...d.pantry], pot: () => { const a = $('[data-kit]')?.getBoundingClientRect(), b = pot.getBoundingClientRect(); return a && b.width ? { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height } : null; } });
@@ -1068,7 +1080,7 @@ function stove(c, d, order) {
 // Le service : la cloche d'argent se lève sur le plat (tout est déjà compté et sauvegardé)
 async function plated(d, ok, perfect) { $('.panel.stove')?.classList.add('serving'); const ms = kitchen.serve(d.id, ok, perfect); stampAt(ok, perfect, Math.min(ms, 1050)); await until(ms); }
 async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false) {
-  const ck = profOf(c).cooking; c.bag[mainKey(d)] = Math.max(0, (c.bag[mainKey(d)] || 0) - 1);
+  const ck = profOf(c).cooking;   // l'ingrédient est déjà parti au lancement (cook)
   const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gray = fishCol(sk, d) === 3, gain = ok ? craftGain(sk, d) + (fresh ? 3 : 0) + (crit && !gray ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // points selon la couleur de la recette, +3 la première fois
   let star = 0, msg = ''; const pot = styleOf(d) === 'pot';
   if (ok) {

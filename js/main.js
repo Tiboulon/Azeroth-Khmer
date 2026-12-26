@@ -2101,7 +2101,7 @@ function startQuest(u, q) {
       let at = items.findIndex(x => x.t !== 'p'); if (at < 0) at = 0;
       items.splice(at, 0, ...gp.flatMap(g => [{ t: 'gram', g, withCheck: !!g.check, key: `gram.${g.id}` }, ...(g.check ? [{ ...g.check, key: gramKey(g) }] : [])]));
     }
-    runSession({ title: q.title, mode: 'quest', a2: moded(u), items, onEnd: res => finishQuest(u, q, res) });
+    runSession({ title: q.title, mode: 'quest', redo: questDone(c, u, q), a2: moded(u), items, onEnd: res => finishQuest(u, q, res) });
   });
 }
 // Avant un combat : si le sac n'a plus de potion, on peut en acheter une sans passer par le Sac
@@ -2392,7 +2392,7 @@ function runSession(cfg) {
   // effet d'un coup de signature encore actif : posé à la question `fx[n]`, il couvre les `len` questions suivantes
   const fxOn = (n, len) => R.fx[n] != null && R.i > R.fx[n] && R.i <= R.fx[n] + len;
   // armure (M.extra) : les questions supplémentaires sont déjà dans cfg.items, tirées en plus du lot
-  const fctx = { translit: trOn || cfg.mode === 'script' || !!cfg.translit, fac: v => fac(c, v) };
+  const fctx = { translit: trOn || cfg.mode === 'script' || !!cfg.translit, learn: cfg.mode === 'script' || (cfg.mode === 'quest' && !cfg.redo), fac: v => fac(c, v) };
   const later = (f, ms) => R.tm.push(setTimeout(f, ms));
   const healK = () => mid === 'plague' ? M.heal : 1;
   const every = (f, ms) => R.tm.push(setInterval(f, ms));

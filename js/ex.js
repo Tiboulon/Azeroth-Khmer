@@ -257,9 +257,11 @@ const renderers = {
     const L = shuffle(it.pairs.map((p, i) => ({ s: p[0], i }))), Rt = shuffle(it.pairs.map((p, i) => ({ s: p[1], i })));
     el.innerHTML = `<div class="ex">${head}<div class="pairs"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div></div></div>`;
     let sel = null, left = it.pairs.length, miss = 0;
+    // chiffre ↔ nombre en lettres : entendre l'un donne l'autre. Le son reste seulement quand on apprend (ctx.learn : une quête la première fois, un chapitre d'écriture)
+    const mute = !ctx.learn && it.pairs.every(p => p.some(x => /^[០-៩\d\s]+$/.test(x)));
     $$('.opt', el).forEach(b => b.addEventListener('click', () => {
       if (b.disabled) return;
-      if (!sel || sel.dataset.side === b.dataset.side) { $$('.opt', el).forEach(x => x.style.outline = ''); sel = b; b.style.outline = '2px solid var(--gold)'; if (isKm(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1])) sayWord(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1]); return; }
+      if (!sel || sel.dataset.side === b.dataset.side) { $$('.opt', el).forEach(x => x.style.outline = ''); sel = b; b.style.outline = '2px solid var(--gold)'; if (!mute && isKm(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1])) sayWord(it.pairs[b.dataset.i][b.dataset.side === 'L' ? 0 : 1]); return; }
       if (sel.dataset.i === b.dataset.i) {
         [sel, b].forEach(x => { x.classList.add('ok'); x.disabled = true; x.style.outline = ''; });
         sel = null; left--;

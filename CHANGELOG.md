@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.129.2 — Des chiffres sans souffleur, et des plats qui comptent
+*27 décembre 2026*
+
+- Relie les paires, chiffres et nombres en lettres : plus de son dans la Mine, les combats, les examens et les quêtes rejouées, parce qu'il donnait la réponse. Il reste la première fois que tu fais la quête, pour apprendre.
+- Secourisme : le nom khmer de chaque bandage que tu connais, avec sa voix. C'est celui que l'intendant utilise pour ses caisses de l'Effort de guerre.
+- Cuisine : l'ingrédient principal part dès que tu commences le plat, même si tu abandonnes. La croix demande un second appui, pour éviter de quitter par erreur. Les commandes de l'auberge ne changent pas : elle fournit tout.
+
 ## 0.129.1 — Où trouver tes matériaux, et des dictées plus justes
 *27 décembre 2026*
 
