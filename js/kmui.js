@@ -21,8 +21,8 @@ const escH = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // les émojis sont déjà devenus des icônes (ou vont le devenir) : on compare le texte sans eux
 const bare = s => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim().replace(/^[·:] /, '');
 // « +6 Endurance, +4 Agilité » ou « dont +88 monture · +98 Intelligence » : une liste de gains, traduite mot à mot
-const LIST = /^(dont )?[+−]\d+ [^,·+−]+(?:(?:, | · )[+−]\d+ [^,·+−]+)*$/;
-const listKm = t => { let ok = 0; const r = t.replace(/^dont /, 'ក្នុងនោះ ').replace(/([+−]\d+) ([^,·+−]+?)(?=, | · |$)/g, (m, n, w) => { if (UI[w]) ok++; return `${n} ${UI[w] || w}`; }); return ok ? r : null; };
+const LIST = /^(dont )?[+−][\d\u202f\u00a0]+ [^,·+−]+(?:(?:, | · )[+−][\d\u202f\u00a0]+ [^,·+−]+)*$/;
+const listKm = t => { let ok = 0; const r = t.replace(/^dont /, 'ក្នុងនោះ ').replace(/([+−][\d\u202f\u00a0]+) ([^,·+−]+?)(?=, | · |$)/g, (m, n, w) => { if (UI[w]) ok++; return `${n} ${UI[w] || w}`; }); return ok ? r : null; };
 
 export function setKmTable(t) {
   UI = t?.ui || {}; LEC = new Set(t?.lecon); LRX = new Set(t?.leconRx); NEAR = new Set(t?.pres);

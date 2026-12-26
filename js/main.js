@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -113,7 +113,8 @@ async function boot() {
   setTranslit(D.translit || {}); setRepeat(D.repeat);
   await audioReady;
   await refreshCustom();
-  loadLocal(); S.chars.forEach(migrate); saveLocal();
+  loadLocal(); if (S.chars.some(x => x.xk !== XPK)) try { localStorage.setItem('azk1-avant', localStorage.getItem('azk1')); } catch { }   // copie des héros avant le changement d'échelle de l'XP (XPK, js/game.js)
+  S.chars.forEach(migrate); saveLocal();
   // Feuilles du bas (grimoire, alphabet, équipement) : on fige la page derrière, sinon iOS la fait défiler à la place de la feuille
   // (sans passer le body en position fixe : sur iPhone, ça décalait la feuille sous la barre d'état)
   let locked = false;
@@ -572,7 +573,7 @@ function charView(c) {
   const mt = c.mount && D.bastion ? D.bastion.mounts.find(x => x.id === c.mount) : null, nt = titleOptions(c).length, tips = raceTips(c);
   const body = { gear: heroGearHTML, stats: statsPanelHTML, tal: talentsHTML, book: carnetHTML }[charTab](c, k);
   return `<div class="hcard" style="--fc:${F.bg};--cc:${k.color}"><div class="row" style="gap:12px"><span class="hface">${face(c, 68)}<i>${clsIcon(k, 28)}</i></span><div class="grow"><h2 style="color:${k.color}">${esc(titled(c))}</h2><div class="small muted">${esc(raceName(c))} ${esc(clsName(c).toLowerCase())}${talentBranch(c) ? ` ${esc(talentBranch(c).name)}` : ''} · niveau ${lv.level}</div></div></div>
-    <div class="bar xpbar"><i style="width:${full ? 100 : lv.into / lv.need * 100}%"></i></div><div class="hsub small muted"><span>${full ? 'Niveau maximum' : `${lv.into} / ${lv.need} XP`}</span><span>${icon('heart', { frame: false, size: 14, color: '#ff6a5a' })} ${maxHP(c)} PV</span></div>
+    <div class="bar xpbar"><i style="width:${full ? 100 : lv.into / lv.need * 100}%"></i></div><div class="hsub small muted"><span>${full ? 'Niveau maximum' : `${xpf(lv.into)} / ${xpf(lv.need)} XP`}</span><span>${icon('heart', { frame: false, size: 14, color: '#ff6a5a' })} ${maxHP(c)} PV</span></div>
     <div class="hchips">${nt ? `<button data-titlepick>${icon('rank', { frame: false, size: 15, color: '#ffd24a' })} ${examSuffixSel(c) ? 'Changer de titre' : 'Porter un titre'}</button>` : ''}${mt ? `<button data-gomount>${icon(fac(c, mt.icon), { frame: false, size: 15, color: '#ffd24a' })} ${esc(fac(c, mt.name))}</button>` : ''}</div></div>
     ${segHTML('data-ctab', charTab, [['gear', 'Tenue'], ['stats', 'Stats'], ['tal', 'Talents', free], ['book', 'Carnet', 0]])}${body}`;
 }
@@ -1176,7 +1177,7 @@ function featureHTML(c, b) {
   }
   if (f === 'inn') {
     const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = lv.level < 60 ? r / lv.need : 0;
-    return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${r} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
+    return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${xpf(r)} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
       + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
   }
   if (f === 'library') {
@@ -1836,7 +1837,7 @@ function chapterView(chId) {
     if (await modal(`<div class="center">${icon('elite', { size: 64, color: '#e0b34a', bg: '#3a2a12' })}</div><h2>Mannequin d'entraînement</h2><p>Un vrai combat, sans risque : 6 bonnes réponses pour l'abattre. Essaie ta capacité de classe en haut de l'écran !</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Attaquer' }]) !== 1) return;
     runSession({ title: 'Mannequin d\'entraînement', mode: 'combat', translit: true, boss: { name: 'Mannequin d\'entraînement', mechanic: null }, items: (() => { const seen = new Set(); return shuffle(Object.keys(D.script.lessons).slice(0, Object.keys(D.script.lessons).indexOf(chId) + 1).flatMap(id => chapterTest(id))).filter(it => { if (it.t === 'wr') return false; const k = String(it.say || it.a || it.big || it.q); return !seen.has(k) && seen.add(k); }).slice(0, 6); })(), onEnd: async res => {
       const first = !c.tut?.dummy; c.tut = c.tut || {}; c.tut.dummy = 1;
-      await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: first ? 12 : 2, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
+      await results({ title: 'Le mannequin est en pièces !', stars: res.stars, xp: (first ? 12 : 2) * XPK, copper: first ? 30 : 0, msg: first ? 'Ton premier combat : tu sais maintenant comment se déroulent les élites et les donjons.' : '' });
       chapterView(chId);
     } });
   });
@@ -4003,7 +4004,7 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * GOLD_K * copperMult(c));                  // gains relevés, puis Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
-  const extra = [mount && `+${mount} monture`, g.int && `+${g.int} Intelligence`, g.trophy && `+${g.trophy} trophées`, g.tal && `+${g.tal} talents`, g.mode && `+${g.mode} mode A2`, g.rest && `+${g.rest} repos`, g.help && `+${g.help} coup de pouce`].filter(Boolean).join(' · ');
+  const extra = [mount && `+${xpf(mount)} monture`, g.int && `+${xpf(g.int)} Intelligence`, g.trophy && `+${xpf(g.trophy)} trophées`, g.tal && `+${xpf(g.tal)} talents`, g.mode && `+${xpf(g.mode)} mode A2`, g.rest && `+${xpf(g.rest)} repos`, g.help && `+${xpf(g.help)} coup de pouce`].filter(Boolean).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
   if (c.capCp) { msg += `${msg ? '<br>' : ''}Tu es en avance sur ton chemin : une part de l'XP devient ${money(c.capCp)}.`; c.capCp = 0; }
   if (lvUp) grantFree(c);
@@ -4012,7 +4013,7 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
   const lvN = levelOf(c.xp), pc = Math.min(100, lvN.into / lvN.need * 100);
   app.innerHTML = hudHTML(c) + `<div class="rend"><div class="poster lone">${sceneArt || zoneArt(fac(c, { A: 'Comté du Nord', H: 'Durotar' }))}<div class="pshade"></div><div class="pbody"><span class="bverd">${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</span><div class="bigstars">${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--i:${i}">★</i>`).join('')}</div><p class="pvs">${esc(title)}</p></div></div>
-    <div class="panel rgain"><div class="row"><b class="xpg">+${xpAll} XP</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<p class="small rmsg">${msg}</p>` : ''}</div>
+    <div class="panel rgain"><div class="row"><b class="xpg">+${xpf(xpAll)} XP</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<div class="small rmsg">${msg}</div>` : ''}</div>
     ${lootInfo.map(lootHTML).join('')}</div><div class="bstick"><button class="btn block pgo" data-ok>Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
   scrollTo(0, 0);
   setTimeout(() => { const i = $('[data-xpb]'); if (i) i.style.width = i.dataset.xpb + '%'; }, 300);
@@ -4109,7 +4110,7 @@ async function finishScript(chId, lessonIds, res, isTest) {
   const c = me();
   const fresh = lessonIds.filter(id => !c.script[id]);
   lessonIds.forEach(id => c.script[id] = Math.max(c.script[id] || 0, res.stars));
-  const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * classBonus(c, res, 'script'));
+  const xp = Math.round((fresh.length ? 6 * fresh.length + 4 : 3) * XPK * classBonus(c, res, 'script'));
   const msg = isTest ? (lessonIds.length ? 'Chapitre validé !' : 'Il faut au moins 2 étoiles pour valider le chapitre. Suis les leçons une par une.') : (fresh.length ? 'Leçon validée.' : '');
   const tk = 0;
   const mats = giveMats(c, { scroll: fresh.length ? 2 : 0 });

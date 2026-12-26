@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.123.0 — Quinze fois plus d'XP, à la même vitesse
+*26 décembre 2026*
+
+- Toute l'expérience compte maintenant quinze fois plus : ce qu'il faut pour monter d'un niveau, et tout ce que tu gagnes. Une quête qui donnait 550 XP en donne plus de 8 000. La vitesse de progression, elle, ne change pas.
+- Ton héros est converti tout seul à l'ouverture : même niveau, même barre, même réserve de repos. Les anciens codes de la pierre de foyer marchent toujours.
+- Les grands nombres s'écrivent avec une espace, « 12 465 XP », sur tous les écrans.
+- Le Livre des règles est à jour : les fiches sur les niveaux et sur le rythme donnent les nouveaux chiffres.
+- Écriture : la page qui présente les lettres d'une leçon débordait de l'écran. Elle s'affiche de nouveau bien rangée.
+
 ## 0.122.1 — Le Livre des règles
 *26 décembre 2026*
 

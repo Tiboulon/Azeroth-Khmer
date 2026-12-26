@@ -1,7 +1,7 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
 import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
-import { D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
+import { xpf, D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
 import { icon } from './icons.js';
 import { openReward, G as LG } from './loot.js';
 import { portrait } from './portraits.js';
@@ -249,7 +249,7 @@ function report(c) {
     if (d.id === 'front') { const v = Math.max(1, Math.round(5 * k)); c.insignia += v; ic(0, `${v} insigne${v > 1 ? 's' : ''} de vaillance`); }
     if (d.id === 'bay') { const cp = Math.round((1500 + lv.level * 60) * k); c.copper += cp; ic(0, money(cp)); if (n >= 2) { const t = UI.tokens(c, 1); if (t) ic(0, '1 jeton de bataille'); } }
     if (d.id === 'ruins') { const g = n >= 2 && UI.findGear(c); if (g) { giveItem(c, g); ic(0, `<b class="q${item(g).q}">${esc(item(g).name)}</b>${c.eq[item(g).slot] === g ? ', porté tout de suite' : ', rangé dans ton sac'}`); } mats({ stone: Math.max(1, Math.round(3 * k)) }); }
-    const xp = UI.xp(c, Math.round(lv.need * .03 * (1 + n) / 2)); if (xp) ic(0, `${xp} XP`); mission(c, 'bast'); c.exp = null; c.expok = (c.expok || 0) + (n === 3); saveLocal();
+    const xp = UI.xp(c, Math.round(lv.need * .03 * (1 + n) / 2)); if (xp) ic(0, `${xpf(xp)} XP`); mission(c, 'bast'); c.exp = null; c.expok = (c.expok || 0) + (n === 3); saveLocal();
     await endCard({ b: d.col }, { q: n === 3 ? 2 : n === 2 ? 1 : 0 }, { name: esc(d.name), icon: icn, leg: 1, sub: `${n} sur 3 compris${e.fit ? ` · +${e.fit * 10} % pour les rôles` : ''}`, line: `${L.join('<br>')}${n < 3 ? '<br><span class="small muted">Un rapport entièrement compris rapporte tout le butin.</span>' : ''}`, btns: ['Retour à la Caserne', 'Nouvelle expédition'] }) ? expedView(c) : home();
   };
 }
@@ -275,10 +275,10 @@ export function diceView(c) {
 }
 async function dicePlay(c, who, nerve) {
   const X = D.b4.dice, inf = D.npcs[who], voice = inf?.sex || 'm', mine = c.sex === 'f' ? 'f' : 'm', S = c.dice4, P = voice === 'f' ? 'Elle' : 'Il'; let alive = true, me = 0, him = 0, start = Math.random() < .5;
-  frame({ b: '#ff9d5a' }, 'Les Dés menteurs', `<div class="hagtop">${portrait(inf, who, { size: 58 })}<div class="hagbub"></div></div><div class="disc"></div><div class="didice" data-his></div><p class="crmsg"></p><div class="didice" data-my></div><div class="dictl"></div>`, () => { alive = false; shut(); diceView(c); });
+  frame({ b: '#ff9d5a' }, 'Les Dés menteurs', `<div class="hagtop">${portrait(inf, who, { size: 58 })}<div class="hagbub"></div></div><div class="dscore"></div><div class="didice" data-his></div><p class="crmsg"></p><div class="didice" data-my></div><div class="dictl"></div>`, () => { alive = false; shut(); diceView(c); });
   const bub = (km, fr = '', hide) => { $('.hagbub').innerHTML = `<p class="hagsay">${hide ? '<button class="dishow">Voir le texte</button>' : kmLine(c, km)}${fr ? `<small>${esc(fr)}</small>` : ''}</p><button class="hagear" aria-label="Réécouter">${bare('speaker', '#ffd24a', 24)}</button>`; $('.hagear').onclick = () => speak(km, { voice }); if (hide) $('.dishow').onclick = () => { $('.hagsay').innerHTML = kmLine(c, km); }; };
   const talk = async (km, fr, hide) => { bub(km, fr, hide); speak(km, { voice }); await voiceEnd(500); };
-  const score = () => { $('.disc').innerHTML = `<span>Toi ${[1, 2, 3].map(i => `<i class="${i <= me ? 'on' : ''}"></i>`).join('')}</span><span>${esc(who.split(' ').at(-1))} ${[1, 2, 3].map(i => `<i class="${i <= him ? 'on' : ''}"></i>`).join('')}</span>`; };
+  const score = () => { $('.dscore').innerHTML = `<span>Toi ${[1, 2, 3].map(i => `<i class="${i <= me ? 'on' : ''}"></i>`).join('')}</span><span>${esc(who.split(' ').at(-1))} ${[1, 2, 3].map(i => `<i class="${i <= him ? 'on' : ''}"></i>`).join('')}</span>`; };
   const roll = () => Array.from({ length: 5 }, () => 1 + Math.random() * 6 | 0).sort((a, b) => a - b), N = 10;
   const show = (sel, L, f, hid) => { $(sel).innerHTML = L.map((n, i) => `<span style="--i:${i}" class="${hid ? 'hid' : f === n ? 'hit' : ''}">${hid ? bare('g_perspective_dice_six_faces_random', '#7a5a3a', 40) : die(n, f === n ? '#8be59a' : f ? '#8d8371' : '#fff3d6', 40)}</span>`).join(''); };
   score(); await talk(X.say.hello.km, X.say.hello.fr); if (!alive) return;
@@ -395,7 +395,7 @@ function letterView(c) {
     if (l === 0) { add('potion', 1 + n, 'potion de soins'); if (c.craft) add(key, 1 + n, esc(D.crafts.crafts[c.craft.id].mat[key === 'cr2' ? 1 : 0][0].toLowerCase())); }
     if (l === 1) { const cp = 1200 * (1 + n); c.copper += cp; G.push(money(cp)); if (n === 2) { const t = UI.tokens(c, 1); if (t) G.push('1 jeton de bataille'); } }
     if (last) { const g = UI.findGear(c); if (g) { giveItem(c, g); G.push(`<b class="q${item(g).q}">${esc(item(g).name)}</b>`); } const m = UI.mats(c, { scroll: 2 + n * 2 }); G.push(`${m.scroll} × parchemin`); p.done[x.id] = [...p.ch]; delete p.cur; if (D.b4.post.pals.every(y => p.done[y.id])) G.push('Trois correspondances menées au bout : le titre <b>« , Plume du royaume »</b>'); } else p.l++;
-    const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .02 * (1 + n))); if (xp) G.push(`${xp} XP`); mission(c, 'bast'); saveLocal();
+    const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .02 * (1 + n))); if (xp) G.push(`${xpf(xp)} XP`); mission(c, 'bast'); saveLocal();
     await endCard({ b: x.col }, { q: n }, { name: last ? 'Dernière lettre' : 'Lettre envoyée', icon: 'g_envelope', leg: 1, sub: `${n} réponse${n > 1 ? 's' : ''} juste${n > 1 ? 's' : ''} sur 2`, line: `${G.join('<br>')}<br><span class="small muted">${last ? `${esc(x.name)} n'oubliera pas tes lettres.` : 'Sa réponse arrivera demain.'}</span>`, btns: ['Retour au bureau de poste'] }); shut(); UI.building('post');
   };
 }
@@ -425,7 +425,7 @@ function chapter(c, x, i) {
   $('[data-ok]').onclick = async () => {
     if (old) { shut(); return bookView(c, x); }
     if (!done) { done = true; UI.stopSeq(); $$('.exlet small').forEach(s => { s.hidden = false; }); Q.forEach((q, k) => $$(`[data-q="${k}"] [data-a]`).forEach((z, j) => { z.classList.toggle('ok', q.o[j].ok); z.classList.toggle('ko', q.pick === j && !q.o[j].ok); })); sfx(Q.every(q => q.o[q.pick].ok) ? 'win' : 'ok'); $('[data-ok]').textContent = 'Refermer le chapitre'; return; }
-    const n = Q.filter(q => q.o[q.pick].ok).length, G = []; b.pages -= PAGES; b.ch[x.id] = i + 1; const m = UI.mats(c, { scroll: 1 + n }); G.push(`${m.scroll} × parchemin`); const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .025 * (1 + n))); if (xp) G.push(`${xp} XP`); mission(c, 'bast'); saveLocal();
+    const n = Q.filter(q => q.o[q.pick].ok).length, G = []; b.pages -= PAGES; b.ch[x.id] = i + 1; const m = UI.mats(c, { scroll: 1 + n }); G.push(`${m.scroll} × parchemin`); const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .025 * (1 + n))); if (xp) G.push(`${xpf(xp)} XP`); mission(c, 'bast'); saveLocal();
     await endCard({ b: x.col }, { q: n }, { name: esc(H.t), icon: x.icon, leg: 1, sub: `Chapitre ${i + 1} sur 4`, line: G.join('<br>') + (i < 3 ? '<br><span class="small muted">La page suivante est scellée.</span>' : ''), btns: ['Continuer'] });
     if (i === 3) { const k = await modal(`<h2>${esc(x.name)}</h2><p>Tu as lu ce livre jusqu'au bout. Il te laisse un savoir, pour toujours :</p>`, BONUS.map(z => ({ html: `${bare(z[1], '#c97bff', 20)} ${z[2]}`, c: 'ghost' }))); b.bonus.push(BONUS[k]?.[0] || 'xp'); saveLocal(); sfx('epic'); }
     shut(); bookView(c, x);
@@ -451,7 +451,7 @@ function warPay(c, x, G = []) {
   const g = x.gift, L = []; if (g.tok) { const t = UI.tokens(c, g.tok); if (t) G.push(LG.tok(c, t)); if (t < g.tok && c.pvp.tokens >= D.pvp.tokenCap) G.push(LG.over((g.tok - t) * TOKEN_CP)); L.push(`${g.tok} jeton${g.tok > 1 ? 's' : ''} de bataille`); } if (g.ins) { c.insignia += g.ins; G.push(LG.ins(c, g.ins)); L.push(`${g.ins} insignes de vaillance`); } if (g.copper) { c.copper += g.copper; G.push(LG.cp(c, g.copper)); L.push(money(g.copper)); }
   const m = UI.mats(c, Object.fromEntries(['wood', 'stone', 'iron', 'scroll'].filter(k => g[k]).map(k => [k, g[k]]))); G.push(...LG.mats(c, m)); Object.entries(m).forEach(([k, v]) => L.push(`${v} × ${D.bastion.materials[k].name.toLowerCase()}`));
   if (g.gear) { const k = UI.findGear(c); if (k) { giveItem(c, k); const on = c.eq[item(k).slot] === k; G.push(LG.txt('gear', 's_chest', ['', '', '#4fd06a', '#4aa0ff', '#c77dff', '#ff9a3a'][item(k).q] || '#ffd24a', `<b class="q${item(k).q}">${esc(item(k).name)}</b>`, on ? 'Porté tout de suite' : 'Rangé dans ton sac')); L.push(`<b class="q${item(k).q}">${esc(item(k).name)}</b>${on ? ', porté tout de suite' : ', rangé dans ton sac'}`); } else { c.copper += 5000; G.push(LG.cp(c, 5000)); L.push(money(5000)); } }
-  c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) { G.push(LG.xp(xp)); L.push(`${xp} XP`); } return L;
+  c.warn = (c.warn || 0) + 1; const xp = UI.xp(c, Math.round(levelOf(c.xp).need * .12)); if (xp) { G.push(LG.xp(xp)); L.push(`${xpf(xp)} XP`); } return L;
 }
 const giftTxt = g => [g.tok && `${g.tok} jeton${g.tok > 1 ? 's' : ''}`, g.ins && `${g.ins} insignes`, g.gear && 'une pièce d\'équipement', ...['wood', 'stone', 'iron', 'scroll'].map(k => g[k] && `${g[k]} × ${D.bastion.materials[k].name.toLowerCase()}`), g.copper && money(g.copper)].filter(Boolean).join(', ');
 export const warReady = c => { if (!warOn(c)) return ''; const w = war(c); return !w ? 'Choisir la campagne' : !w.done && w.n >= CAMP(w.id).n ? 'Campagne gagnée' : ''; };

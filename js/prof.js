@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 import { openReward, rewardSoon, G as LG } from './loot.js';
 import { fishSVG } from './fishart.js';
@@ -593,8 +593,8 @@ async function surprise(c, s) {
     const m = shuffle(list)[0], opts = shuffle([m, ...shuffle(list.filter(x => x.fr !== m.fr)).slice(0, 2)]);
     const r = await modal(`<div class="center">${ico('f_bottle', '#8fdcff', 64)}</div><h2>${esc(s.name)}</h2><p>${esc(s.line)}</p><p class="km big">${esc(m.km)}</p>`, opts.map(o => ({ t: o.fr })));
     if (opts[r] === m) {
-      c.copper += 50; const x0 = c.xp, lv0 = levelOf(x0).level, up = addXP(c, 15), cap = c.capCp || 0; c.capCp = 0; saveLocal(); sfx('ok');
-      await modal(`<h2>Bien lu !</h2><p>Le message te rapporte <b>${money(50 + cap)}</b>${c.xp > x0 ? ` et <b>${c.xp - x0} XP</b>` : ''}.</p>`, [{ t: 'Merci, inconnu !' }]);
+      c.copper += 50; const x0 = c.xp, lv0 = levelOf(x0).level, up = addXP(c, 15 * XPK), cap = c.capCp || 0; c.capCp = 0; saveLocal(); sfx('ok');
+      await modal(`<h2>Bien lu !</h2><p>Le message te rapporte <b>${money(50 + cap)}</b>${c.xp > x0 ? ` et <b>${xpf(c.xp - x0)} XP</b>` : ''}.</p>`, [{ t: 'Merci, inconnu !' }]);
       if (up) await UI.levelUp(c, lv0, up);
     }
     else { sfx('ko'); await modal(`<h2>Raté…</h2><p>Le message disait : <b>${esc(m.fr)}</b>.</p>`, [{ t: 'Dommage' }]); }

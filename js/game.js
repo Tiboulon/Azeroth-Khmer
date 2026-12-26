@@ -125,6 +125,7 @@ export function migrate(c) {
 // v0.98.3 : le Hardcore assisté n'a plus de bouton de traduction. Une unité finie sans jamais traduire comptait comme Hardcore : elle le garde.
 function sealInit(c) { [c?.a2, c?.ng].forEach(o => { if (!o || o.sv) return; o.sv = 1; Object.keys(o.seal || {}).forEach(id => { const u = D.unitById[id]; if (o.seal[id] === 1 && !o.tr?.[id] && u && unitDone(c, u)) o.seal[id] = 2; }); delete o.tr; }); }
 function migrate0(c) {
+  if (c && c.xk !== XPK) { const k = XPK / (c.xk || 1), up = v => Math.round((v || 0) * k); c.xp = up(c.xp); if (c.rested) c.rested = up(c.rested); if (c.newsXp != null) c.newsXp = up(c.newsXp); if (c.due?.xp) c.due.xp = up(c.due.xp); c.xk = XPK; }   // nouvelle échelle : même niveau, même barre
   if (c) sealInit(c);
   if (c) pathInit(c);
   if (c) raceInit(c);
@@ -169,7 +170,7 @@ function migrate0(c) {
 export function newChar(name, faction, cls, race, sex) {
   const c = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    name, faction, cls, race, sex: sex || 'm', xp: 0, xpv: 2, copper: 0, created: new Date().toISOString().slice(0, 10),
+    name, faction, cls, race, sex: sex || 'm', xp: 0, xpv: 2, xk: XPK, copper: 0, created: new Date().toISOString().slice(0, 10),
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
@@ -182,18 +183,22 @@ export function newChar(name, faction, cls, race, sex) {
 
 /* ---------- Niveaux et XP ---------- */
 export const MAX_LEVEL = 60;
-export const xpToNext = L => 100 + (L - 1) * 40;
+// v0.123 : toute l'XP compte quinze fois plus (besoins et gains), pour de plus beaux nombres. La vitesse ne change pas.
+// c.xk garde l'échelle de la sauvegarde : si elle diffère, migrate convertit une fois pour toutes (héros existants, anciens codes).
+export const XPK = 15;
+export const xpToNext = L => XPK * (100 + (L - 1) * 40);
+export const xpf = n => Math.round(n || 0).toLocaleString('fr-FR');   // « 12 480 »
 export function levelOf(xp) { let L = 1; while (L < MAX_LEVEL && xp >= xpToNext(L)) { xp -= xpToNext(L); L++; } return { level: L, into: xp, need: xpToNext(L) }; }
 export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[1]; L++) t += xpToNext(L); return t; }
 // Part de XP : 60 % pour les quêtes, 15 % pour l'élite, 25 % pour le donjon
 export const dungeonOf = (c, u) => fac(c, u.dungeon) || null;
 export function rewardXP(u, kind, c) {
   const b = xpBudget(u), nb = D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length;
-  if (act2(u)) return kind === 'quest' ? Math.round(b * .35) : kind === 'letter' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .55 / (nb || 3)) : kind === 'elite' ? Math.round(b * .15) : 10;   // acte 2 de la NP+ : une quête, un donjon, une lettre
+  if (act2(u)) return kind === 'quest' ? Math.round(b * .35) : kind === 'letter' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .55 / (nb || 3)) : kind === 'elite' ? Math.round(b * .15) : 10 * XPK;   // acte 2 de la NP+ : une quête, un donjon, une lettre
   if (kind === 'quest') return Math.round(b * .60 / u.quests.length);
   if (kind === 'elite') return Math.round(b * (u.dungeon ? .15 : .40));
   if (kind === 'boss') return Math.round(b * .25 / (D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length || 4));
-  return 10;
+  return 10 * XPK;
 }
 // v0.105 : le chemin principal suffit avec 2 étoiles en moyenne, sans aucun bonus. Seule une série de quêtes à 1 étoile peut laisser un manque.
 export const starMult = st => [0, .6, 1.05, 1.15][st] || 0;
@@ -218,13 +223,13 @@ export function xpPace(c) {
 }
 // part du jour d'une activité annexe : entière la première fois, puis la moitié, puis un quart
 export const dayShare = (c, id, use = true) => { const d = new Date().toDateString(), o = c.xpd?.d === d ? c.xpd : { d }, n = o[id] || 0; if (use) c.xpd = { ...o, [id]: n + 1 }; return [1, .5][n] || .25; };
-export const sideXP = (c, id, share, min, use) => Math.round(Math.max(min, levelOf(c.xp).need * share) * dayShare(c, id, use));
+export const sideXP = (c, id, share, min, use) => Math.round(Math.max(min * XPK, levelOf(c.xp).need * share) * dayShare(c, id, use));   // min : en XP d'avant l'échelle
 
 // Détail d'un gain d'XP : Intelligence, trophées (Salle des trophées niv. 2), talents, mode, puis rythme et repos (Auberge niv. 2)
 export function xpGain(c, n) {
   const P = xpPace(c), low = Math.min(1, P.k), r = v => Math.round(n * v * low);
   const int = r(intBonus(c)), trophy = r(trophyXp(c)), tal = r(talentFx(c).xp + (c.her?.glx === new Date().toDateString() ? .05 : 0)), mode = r(a2Xp(c)), base = Math.round(n * low) + int + trophy + tal + mode;
-  const cp = P.k < 1 ? Math.round(base / P.k - base) * CAP_CP : 0, help = P.k > 1 ? base : 0;
+  const cp = P.k < 1 ? Math.round((base / P.k - base) * CAP_CP / XPK) : 0, help = P.k > 1 ? base : 0;
   // la réserve de repos se remplit à l'Auberge (niv. 2) et avec le courrier du jour ; elle double l'XP, sauf quand le héros est en avance : elle attend
   const rest = P.k < 1 ? 0 : Math.min(base, Math.round(c.rested || 0));
   return { n, int, trophy, tal, mode, rest, help, cp, k: P.k, u: P.u, total: base + rest + help };
@@ -257,7 +262,7 @@ export const a2Mode = c => (PART === 'a2' && modeOf(c)) || null;
 export const setA2Run = on => { A2RUN = !!on; };
 export const a2Bonus = c => (A2RUN && { assist: .10, hard: .25 }[modeOf(c)]) || 0;     // Hardcore assisté +10 %, Hardcore +25 %
 export const a2Xp = c => a2Bonus(c) * .4;                                        // +4 % et +10 % d'XP ; l'or garde le bonus entier
-export const CAP_CP = 2;                                                           // en avance : 1 XP retirée = 2 pc
+export const CAP_CP = 2;                                                           // en avance : 15 XP retirées (XPK) = 2 pc
 // unité A2 en cours : la première du plan qui n'est pas terminée (une unité pas encore écrite compte comme en cours)
 export const a2Cur = c => (D.a2?.units || []).find(p => !(D.unitById[p.id] && unitDone(c, D.unitById[p.id]))) || null;
 

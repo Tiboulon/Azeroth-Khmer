@@ -3,7 +3,7 @@
 // À chaque palier, on remonte avec le butin ou on descend plus bas, où il vaut plus. Données : data/wow/mine.json (D.mine).
 // État : c.mine = { n: bougies reprises, deep: étage le plus profond, day: { d, n }, pk: paliers du Lustre reçus }.
 import { $in as $, $$in as $$, esc, shuffle, modal, sfx, speak, sayWord, translit, voiceEnd, voiceOn, hasAudio, isKm } from './core.js';
-import { D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, talentFx, mission } from './game.js';
+import { xpf, D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, talentFx, mission } from './game.js';
 import { icon } from './icons.js';
 import { renderItem, kmHTML, sayOf, answerText } from './ex.js';
 import { frame, shut } from './craft.js';
@@ -244,7 +244,7 @@ function descend(c, only) {
       room(null, null, 'Le plafond craque ! Pose trois étais : vrai ou faux ?');
       for (let i = 0; i < 3; i++) {
         const w = W[i], t = Math.random() < .5, o = t ? w : pick(pool.filter(x => x.fr !== w.fr && x.km !== w.km && !same(x.fr, w.fr)).slice(0, 12)), ear = i === 2 && hasAudio(w.km);
-        $('#ex').innerHTML = `<div class="mbeams">${[0, 1, 2].map(j => `<i class="${st[j] === undefined ? '' : st[j] ? 'ok' : 'ko'}"></i>`).join('')}</div><div class="mtf">${ear ? `<button class="say big" data-w>${bare('speaker', 'currentColor', 30)}</button>` : `<button class="mword" data-w>${wd(c, w.km)}</button>`}<span class="meq">=</span><b>${esc(o.fr)}</b></div><div class="mvf"><button class="btn" data-v="1">Vrai</button><button class="btn ghost" data-v="0">Faux</button></div><p class="crmsg"></p>`;
+        $('#ex').innerHTML = `<div class="mbeams">${[0, 1, 2].map(j => `<i class="${st[j] === undefined ? '' : st[j] ? 'ok' : 'ko'}"></i>`).join('')}</div><div class="mtf">${ear ? `<button class="say big" data-w>${bare('speaker', 'currentColor', 30)}</button>` : `<button class="mnword" data-w>${wd(c, w.km)}</button>`}<span class="meq">=</span><b>${esc(o.fr)}</b></div><div class="mvf"><button class="btn" data-v="1">Vrai</button><button class="btn ghost" data-v="0">Faux</button></div><p class="crmsg"></p>`;
         window.__azkMineOk = t ? 1 : 0; sayWord(w.km); $('[data-w]').onclick = () => sayWord(w.km);
         const v = await new Promise(r => $$('[data-v]').forEach(b => b.onclick = () => r(+b.dataset.v))), ok = !!v === t; st.push(ok); $$('[data-v]').forEach(b => { b.disabled = true; });
         sfx(ok ? 'ok' : 'ko'); word(w, ok); if (!ok) bad++; $(`.mbeams i:nth-child(${i + 1})`).className = ok ? 'ok' : 'ko';
@@ -326,7 +326,7 @@ function descend(c, only) {
       <p class="center mbig"><b>${R.healed}</b> bougie${R.healed > 1 ? 's' : ''} reprise${R.healed > 1 ? 's' : ''}<br><small class="muted">${left ? `il en reste ${left} en bas` : 'il n\'en reste plus une seule !'}</small></p>
       ${G2.map(x => `<div class="flawless mmile">${bare('g_candles', '#ffd24a', 26)} <b>Le Lustre, ${x.n} bougies :</b> ${esc(x.txt)}</div>`).join('')}
       ${oreSum(R.finds) ? forgeHTML(c, had, R.finds, bars, oreSum(m.ore)) : ''}
-      <div class="panel rgain"><div class="row"><b class="xpg">+${out.xp} XP</b><span class="grow"></span><b>${money(cp)}</b></div>${Object.entries(mats).map(([k, v]) => `<p class="small">${bare(D.bastion.materials[k].icon, D.bastion.materials[k].color, 18)} +${v} ${esc(D.bastion.materials[k].name.toLowerCase())}</p>`).join('')}${out.html}</div>
+      <div class="panel rgain"><div class="row"><b class="xpg">+${xpf(out.xp)} XP</b><span class="grow"></span><b>${money(cp)}</b></div>${Object.entries(mats).map(([k, v]) => `<p class="small">${bare(D.bastion.materials[k].icon, D.bastion.materials[k].color, 18)} +${v} ${esc(D.bastion.materials[k].name.toLowerCase())}</p>`).join('')}${out.html}</div>
       ${nx && !G2.length ? `<p class="small muted center">Encore ${nx.n - m.n} pour : ${esc(nx.txt)}</p>` : ''}
       <button class="btn block" data-n>Continuer</button>${left ? '<button class="btn ghost block" data-again style="margin-top:8px">Redescendre</button>' : ''}`, () => { shut(); UI.home(); });
     $('.cro').classList.add('mine'); forgeRun(c, had, R.finds, bars); $('[data-n]').onclick = () => { shut(); UI.home(); }; $('[data-again]')?.addEventListener('click', () => mineView(only));
