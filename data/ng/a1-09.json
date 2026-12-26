@@ -1518,11 +1518,11 @@
     "id": "roar",
     "name": "Contrôle des bagages",
     "win": "tu passes quand même : riposte double",
-    "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)",
+    "lose": "la peur te presse, et la question suivante a un chrono court, juste le temps de bien lire et de répondre",
     "km": {
      "name": "ឆែកឥវ៉ាន់",
      "win": "អ្នកដើរកាត់៖ វាយតបពីរដង",
-     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលតែ ៨ វិនាទី (យូរជាងនេះ បើត្រូវសរសេរ)"
+     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលខ្លី ល្មមអាន ហើយឆ្លើយ"
     }
    },
    "H": {

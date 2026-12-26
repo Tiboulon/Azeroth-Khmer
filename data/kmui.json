@@ -842,7 +842,10 @@
   "Installation…": "កំពុងដំឡើង…",
   "Nouvelle version prête": "កំណែថ្មី រួចរាល់ហើយ",
   "Une seule fois, pour ouvrir l'appli plus vite. Tu peux jouer.": "តែម្ដងគត់ ដើម្បីបើកកម្មវិធីលឿនជាងមុន។ អ្នកអាចលេងបាន។",
-  "Voix rangées : l'appli s'ouvrira plus vite.": "រៀបចំសំឡេងរួចហើយ៖ កម្មវិធីនឹងបើកលឿនជាងមុន។"
+  "Voix rangées : l'appli s'ouvrira plus vite.": "រៀបចំសំឡេងរួចហើយ៖ កម្មវិធីនឹងបើកលឿនជាងមុន។",
+  "trop tard": "ហួសពេលហើយ",
+  "tu étouffes": "អ្នកថប់ដង្ហើម",
+  "un tiers de temps en moins": "ពេលថយមួយភាគបី"
  },
  "rx": [
   [
@@ -1110,8 +1113,8 @@
    "$1៖ ចាំឲ្យចម្លើយឈប់ឆេះ សឹមចុច"
   ],
   [
-   "^(.+) : réponds en moins de 12 secondes$",
-   "$1៖ ឆ្លើយមុន ១២ វិនាទី"
+   "^(.+) : réponds avant la fin du chrono$",
+   "$1៖ ឆ្លើយមុនអស់ពេល"
   ],
   [
    "^(.+) : une erreur coûte le double$",
@@ -1174,8 +1177,8 @@
    "ជីវិតអតិបរមា −$1"
   ],
   [
-   "^Bombe ! (\\d+) secondes, (\\d+) PV si tu te trompes$",
-   "គ្រាប់បែក! #1 វិនាទី បើខុស ខាត $2 PV"
+   "^Bombe ! Un tiers de temps en moins, et (\\d+) PV si tu te trompes$",
+   "គ្រាប់បែក! ពេលថយមួយភាគបី ហើយបើខុស ខាត $1 PV"
   ],
   [
    "^(.+) : les réponses tournent toutes les (\\d+) s !$",
@@ -1620,14 +1623,6 @@
   [
    "^Chaque erreur te coûte aussi (\\d+) PV maximum, tant qu'il est là\\.$",
    "ខុសម្ដង ជីវិតអតិបរមាចុះ $1 PV ពេលវានៅទីនេះ។"
-  ],
-  [
-   "^(\\d+) secondes par question \\(le double pour écrire\\)\\. Une question sur deux, un boulet : (\\d+) secondes, et une erreur coûte (\\d+) PV\\.$",
-   "សំណួរមួយមានពេល #1 វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ២ សំណួរ មានគ្រាប់កាំភ្លើងធំ៖ #2 វិនាទី ហើយបើខុស ខាត $3 PV។"
-  ],
-  [
-   "^Une question sur deux, une charge : (\\d+) secondes .*$",
-   "រៀងរាល់ ២ សំណួរ វាបុក៖ អ្នកមាន #1 វិនាទី (សរសេរ៖ ពីរដង)។"
   ],
   [
    "^Un indice : « (.+) »\\.$",

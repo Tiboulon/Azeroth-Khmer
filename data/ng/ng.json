@@ -3882,17 +3882,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Évasion",
-      "desc": "15 secondes par question (le double pour écrire), mais une question sur deux ne t'en laisse que 10. À la moitié du combat, tout change. Rage du fond : sous la moitié de sa vie, tes erreurs coûtent le double.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Mais une question sur deux te laisse un tiers de temps en moins. À la moitié du combat, tout change. Rage du fond : sous la moitié de sa vie, tes erreurs coûtent le double.",
       "list": [
        {
         "id": "nova",
         "name": "Évasion",
-        "seconds": 15,
-        "alt": 10,
-        "desc": "15 secondes par question (le double pour écrire), mais une question sur deux ne t'en laisse que 10.",
+        "alt": 0.67,
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Mais une question sur deux te laisse un tiers de temps en moins.",
         "km": {
          "name": "រត់គេច",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ប៉ុន្តែ សំណួរមួយក្នុងចំណោមពីរ មានតែ ១០ វិនាទី។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ប៉ុន្តែ សំណួរមួយក្នុងចំណោមពីរ ពេលថយមួយភាគបី។"
         }
        },
        {
@@ -3908,7 +3907,7 @@
       ],
       "km": {
        "name": "រត់គេច",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ប៉ុន្តែ សំណួរមួយក្នុងចំណោមពីរ មានតែ ១០ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ កំហឹង។ ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ប៉ុន្តែ សំណួរមួយក្នុងចំណោមពីរ ពេលថយមួយភាគបី។ ពេលសល់ពាក់កណ្ដាល៖ កំហឹង។ ពេលសល់ជីវិតពាក់កណ្ដាល ខុសម្ដង ខាតពីរដង។"
       }
      },
      "loot": [
@@ -4003,7 +4002,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction de faiblesse",
-      "desc": "Chaque erreur coûte le double de points de vie. À la moitié du combat, tout change. Voile maudit : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "desc": "Chaque erreur coûte le double de points de vie. À la moitié du combat, tout change. Voile maudit : les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "weakness",
@@ -4021,17 +4020,17 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "វាំងននបណ្ដាសា",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "បណ្ដាសាខ្សោយ",
-       "desc": "ខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ វាំងននបណ្ដាសា។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+       "desc": "ខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ វាំងននបណ្ដាសា។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -4063,7 +4062,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Poison",
-      "desc": "Tu perds 3 PV à chaque question. À la moitié du combat, tout change. Chuchotement : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "desc": "Tu perds 3 PV à chaque question. À la moitié du combat, tout change. Chuchotement : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
       "list": [
        {
         "id": "poison",
@@ -4079,17 +4078,17 @@
         "id": "fade",
         "name": "Chuchotement",
         "sec": 6,
-        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "desc": "La question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
         "km": {
          "name": "សំឡេងខ្សឹប",
-         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ថ្នាំពុល",
-       "desc": "អ្នកខាត 3 PV រាល់សំណួរ។ ពេលសល់ពាក់កណ្ដាល៖ សំឡេងខ្សឹប។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+       "desc": "អ្នកខាត 3 PV រាល់សំណួរ។ ពេលសល់ពាក់កណ្ដាល៖ សំឡេងខ្សឹប។ ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
       }
      },
      "loot": [
@@ -4121,16 +4120,15 @@
      "mechanic": {
       "id": "phases",
       "name": "Nova de feu",
-      "desc": "15 secondes par question (le double pour écrire). Le temps écoulé compte comme une erreur. À la moitié du combat, tout change. Sol brulant : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Le temps écoulé compte comme une erreur. À la moitié du combat, tout change. Sol brulant : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
       "list": [
        {
         "id": "nova",
         "name": "Nova de feu",
-        "seconds": 15,
-        "desc": "15 secondes par question (le double pour écrire). Le temps écoulé compte comme une erreur.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Le temps écoulé compte comme une erreur.",
         "km": {
          "name": "ភ្លើងផ្ទុះ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ អស់ពេល គឺខុស។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ អស់ពេល គឺខុស។"
         }
        },
        {
@@ -4148,7 +4146,7 @@
       ],
       "km": {
        "name": "ភ្លើងផ្ទុះ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ អស់ពេល គឺខុស។ ពេលសល់ពាក់កណ្ដាល៖ ដីក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ អស់ពេល គឺខុស។ ពេលសល់ពាក់កណ្ដាល៖ ដីក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
       }
      },
      "loot": [
@@ -4186,7 +4184,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Brume du Croc",
-      "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+      "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
       "list": [
        {
         "id": "fog",
@@ -4194,10 +4192,10 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "អ័ព្ទ",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         }
        },
        {
@@ -4207,17 +4205,17 @@
         "within": 8,
         "n": 4,
         "max": 4,
-        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
         "km": {
          "name": "វល្លិ៍",
-         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "អ័ព្ទ",
-       "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+       "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
       }
      },
      "loot": [
@@ -4307,7 +4305,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Venin",
-      "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une. À la moitié du combat, tout change. Fumée : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une. À la moitié du combat, tout change. Fumée : les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "root",
@@ -4316,10 +4314,10 @@
         "within": 8,
         "n": 4,
         "max": 4,
-        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
         "km": {
          "name": "ពិស",
-         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
         }
        },
        {
@@ -4328,17 +4326,17 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "ផ្សែង",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ពិស",
-       "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។ ពេលសល់ពាក់កណ្ដាល៖ ផ្សែង។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+       "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។ ពេលសល់ពាក់កណ្ដាល៖ ផ្សែង។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -4370,17 +4368,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Terreur nocturne",
-      "desc": "15 secondes par question (le double pour écrire) et la question s'efface au bout de 4 secondes : mémorise-la ! À la moitié du combat, tout change. Digestion : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. La question s'efface dès que tu as eu le temps de la lire : mémorise-la ! À la moitié du combat, tout change. Digestion : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
       "list": [
        {
         "id": "nova",
         "name": "Terreur nocturne",
-        "seconds": 15,
         "fade": 4,
-        "desc": "15 secondes par question (le double pour écrire) et la question s'efface au bout de 4 secondes : mémorise-la !",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. La question s'efface dès que tu as eu le temps de la lire : mémorise-la !",
         "km": {
          "name": "ភ័យពេលយប់",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយសំណួរបាត់ក្រោយ ៤ វិនាទី៖ ចាំវា!"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយសំណួរបាត់ ពេលអ្នកអានចប់៖ ចាំវា!"
         }
        },
        {
@@ -4401,7 +4398,7 @@
       ],
       "km": {
        "name": "ភ័យពេលយប់",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយសំណួរបាត់ក្រោយ ៤ វិនាទី៖ ចាំវា! ពេលសល់ពាក់កណ្ដាល៖ ពោះវា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយសំណួរបាត់ ពេលអ្នកអានចប់៖ ចាំវា! ពេលសល់ពាក់កណ្ដាល៖ ពោះវា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
       }
      },
      "loot": [
@@ -4614,17 +4611,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Lames de la Confrérie",
-      "desc": "15 secondes par question (le double pour écrire) et une erreur sur deux est un coup critique qui coûte le triple. À la moitié du combat, tout change. Assaut final : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Une erreur sur deux est un coup critique qui coûte le triple. À la moitié du combat, tout change. Assaut final : les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
       "list": [
        {
         "id": "nova",
         "name": "Lames de la Confrérie",
-        "seconds": 15,
         "critEvery": 2,
-        "desc": "15 secondes par question (le double pour écrire) et une erreur sur deux est un coup critique qui coûte le triple.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Une erreur sur deux est un coup critique qui coûte le triple.",
         "km": {
          "name": "ដាវពួកចោរ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសពីរដង មានម្ដងខាតបីដង។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសពីរដង មានម្ដងខាតបីដង។"
         }
        },
        {
@@ -4645,7 +4641,7 @@
       ],
       "km": {
        "name": "ដាវពួកចោរ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសពីរដង មានម្ដងខាតបីដង។ ពេលសល់ពាក់កណ្ដាល៖ វាយចុងក្រោយ។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសពីរដង មានម្ដងខាតបីដង។ ពេលសល់ពាក់កណ្ដាល៖ វាយចុងក្រោយ។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
       }
      },
      "loot": [
@@ -4857,17 +4853,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Nova de ronces",
-      "desc": "15 secondes par question (le double pour écrire) et chaque erreur retire 3 secondes au chrono suivant. À la moitié du combat, tout change. Tempête de ronces : au bout de 6 secondes, les réponses changent de place.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur retire 5 secondes au chrono suivant. À la moitié du combat, tout change. Tempête de ronces : au bout de 6 secondes, les réponses changent de place.",
       "list": [
        {
         "id": "nova",
         "name": "Nova de ronces",
-        "seconds": 15,
-        "shrink": 3,
-        "desc": "15 secondes par question (le double pour écrire) et chaque erreur retire 3 secondes au chrono suivant.",
+        "shrink": 5,
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur retire 5 secondes au chrono suivant.",
         "km": {
          "name": "បន្លាផ្ទុះ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសម្ដង សំណួរបន្ទាប់បាត់ ៣ វិនាទី។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសម្ដង សំណួរបន្ទាប់ខាត ៥ វិនាទី។"
         }
        },
        {
@@ -4884,7 +4879,7 @@
       ],
       "km": {
        "name": "បន្លាផ្ទុះ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសម្ដង សំណួរបន្ទាប់បាត់ ៣ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ព្យុះបន្លា។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសម្ដង សំណួរបន្ទាប់ខាត ៥ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ព្យុះបន្លា។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
       }
      },
      "loot": [
@@ -4922,17 +4917,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Interrogatoire",
-      "desc": "Vishas déteste attendre : une réponse donnée après 8 secondes (16 pour écrire) te coûte 8 PV, même juste. À la moitié du combat, tout change. Cagoule noire : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "desc": "Vishas déteste attendre : une réponse donnée après la fin du chrono te coûte 8 PV, même juste. À la moitié du combat, tout change. Cagoule noire : les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "slowpain",
         "name": "Interrogatoire",
         "sec": 8,
         "dmg": 8,
-        "desc": "Vishas déteste attendre : une réponse donnée après 8 secondes (16 pour écrire) te coûte 8 PV, même juste.",
+        "desc": "Vishas déteste attendre : une réponse donnée après la fin du chrono te coûte 8 PV, même juste.",
         "km": {
          "name": "សួរចម្លើយ",
-         "desc": "វាមិនចូលចិត្តរង់ចាំទេ៖ បើឆ្លើយក្រោយ ៨ វិនាទី (បើសរសេរ ១៦) អ្នកខាត 8 PV ទោះបីត្រូវ។"
+         "desc": "វាមិនចូលចិត្តរង់ចាំទេ៖ បើឆ្លើយក្រោយអស់ពេល អ្នកខាត 8 PV ទោះបីត្រូវ។"
         }
        },
        {
@@ -4941,17 +4936,17 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "ថង់ខ្មៅ",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "សួរចម្លើយ",
-       "desc": "វាមិនចូលចិត្តរង់ចាំទេ៖ បើឆ្លើយក្រោយ ៨ វិនាទី (បើសរសេរ ១៦) អ្នកខាត 8 PV ទោះបីត្រូវ។ ពេលសល់ពាក់កណ្ដាល៖ ថង់ខ្មៅ។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+       "desc": "វាមិនចូលចិត្តរង់ចាំទេ៖ បើឆ្លើយក្រោយអស់ពេល អ្នកខាត 8 PV ទោះបីត្រូវ។ ពេលសល់ពាក់កណ្ដាល៖ ថង់ខ្មៅ។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -5041,7 +5036,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Murmure du tombeau",
-      "desc": "En écoute, aucun texte affiché, pas de version lente, et une seule réécoute. À la moitié du combat, tout change. Fatigue de cent ans : si tu réfléchis plus de 8 secondes, tu t'endors et perds 15 PV.",
+      "desc": "En écoute, aucun texte affiché, pas de version lente, et une seule réécoute. À la moitié du combat, tout change. Fatigue de cent ans : si tu n'as pas répondu à la fin du chrono, tu t'endors et perds 15 PV.",
       "list": [
        {
         "id": "whisper",
@@ -5058,17 +5053,17 @@
         "name": "Fatigue de cent ans",
         "after": 8,
         "dmg": 15,
-        "desc": "Si tu réfléchis plus de 8 secondes, tu t'endors et perds 15 PV.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, tu t'endors et perds 15 PV.",
         "km": {
          "name": "ហត់មួយរយឆ្នាំ",
-         "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី អ្នកដេកលក់ ហើយខាត 15 PV។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ អ្នកដេកលក់ ហើយខាត 15 PV។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "សំឡេងខ្សឹបពីផ្នូរ",
-       "desc": "ពេលស្ដាប់ គ្មានអក្សរ គ្មានអានយឺត ហើយស្ដាប់ឡើងវិញបានតែម្ដង។ ពេលសល់ពាក់កណ្ដាល៖ ហត់មួយរយឆ្នាំ។ បើអ្នកគិតយូរជាង ៨ វិនាទី អ្នកដេកលក់ ហើយខាត 15 PV។"
+       "desc": "ពេលស្ដាប់ គ្មានអក្សរ គ្មានអានយឺត ហើយស្ដាប់ឡើងវិញបានតែម្ដង។ ពេលសល់ពាក់កណ្ដាល៖ ហត់មួយរយឆ្នាំ។ បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ អ្នកដេកលក់ ហើយខាត 15 PV។"
       }
      },
      "loot": [
@@ -5100,17 +5095,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Nova de sang",
-      "desc": "15 secondes par question (le double pour écrire), et chaque erreur soigne le boss d'un coup. À la moitié du combat, tout change. Les autres égarés : chaque erreur fait sortir un zombie de sa tombe : il te frappe de 2 PV à chaque question. Chaque bonne réponse en abat un.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur soigne le boss d'un coup. À la moitié du combat, tout change. Les autres égarés : chaque erreur fait sortir un zombie de sa tombe : il te frappe de 2 PV à chaque question. Chaque bonne réponse en abat un.",
       "list": [
        {
         "id": "nova",
         "name": "Nova de sang",
-        "seconds": 15,
         "healOnErr": 1,
-        "desc": "15 secondes par question (le double pour écrire), et chaque erreur soigne le boss d'un coup.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur soigne le boss d'un coup.",
         "km": {
          "name": "ឈាមផ្ទុះ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសម្ដង វាបានជីវិតវិញ ១។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសម្ដង វាបានជីវិតវិញ ១។"
         }
        },
        {
@@ -5127,7 +5121,7 @@
       ],
       "km": {
        "name": "ឈាមផ្ទុះ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយខុសម្ដង វាបានជីវិតវិញ ១។ ពេលសល់ពាក់កណ្ដាល៖ អ្នកវង្វេងផ្សេងទៀត។ ខុសម្ដង ខ្មោចមួយក្រោក៖ វាវាយ 2 PV រាល់សំណួរ។ ឆ្លើយត្រូវម្ដង ខ្មោចមួយដួល។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយខុសម្ដង វាបានជីវិតវិញ ១។ ពេលសល់ពាក់កណ្ដាល៖ អ្នកវង្វេងផ្សេងទៀត។ ខុសម្ដង ខ្មោចមួយក្រោក៖ វាវាយ 2 PV រាល់សំណួរ។ ឆ្លើយត្រូវម្ដង ខ្មោចមួយដួល។"
       }
      },
      "loot": [
@@ -5345,21 +5339,20 @@
      "mechanic": {
       "id": "phases",
       "name": "Bombe à retardement",
-      "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, une bombe : 8 secondes seulement, et 50 PV si tu te trompes. À la moitié du combat, tout change. Surchauffe : la jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Toutes les 4 questions, une bombe : un tiers de temps en moins, et 50 PV si tu te trompes. À la moitié du combat, tout change. Surchauffe : la jauge de chaleur monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
       "list": [
        {
         "id": "nova",
         "name": "Bombe à retardement",
-        "seconds": 15,
         "bomb": {
          "every": 4,
-         "seconds": 8,
-         "dmg": 50
+         "dmg": 50,
+         "pace": 0.67
         },
-        "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, une bombe : 8 secondes seulement, et 50 PV si tu te trompes.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Toutes les 4 questions, une bombe : un tiers de temps en moins, et 50 PV si tu te trompes.",
         "km": {
          "name": "គ្រាប់បែកកំណត់ម៉ោង",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ រៀងរាល់ ៤ សំណួរ មានគ្រាប់បែក៖ មានតែ ៨ វិនាទី ហើយខុស ខាត 50 PV។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ រៀងរាល់ ៤ សំណួរ មានគ្រាប់បែក៖ ពេលថយមួយភាគបី ហើយខុស ខាត 50 PV។"
         }
        },
        {
@@ -5378,7 +5371,7 @@
       ],
       "km": {
        "name": "គ្រាប់បែកកំណត់ម៉ោង",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ រៀងរាល់ ៤ សំណួរ មានគ្រាប់បែក៖ មានតែ ៨ វិនាទី ហើយខុស ខាត 50 PV។ ពេលសល់ពាក់កណ្ដាល៖ ក្ដៅពេក។ កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ រៀងរាល់ ៤ សំណួរ មានគ្រាប់បែក៖ ពេលថយមួយភាគបី ហើយខុស ខាត 50 PV។ ពេលសល់ពាក់កណ្ដាល៖ ក្ដៅពេក។ កម្ដៅឡើងមួយរាល់វិនាទី ហើយឆ្លើយត្រូវម្ដង វាចុះ 12។ ដល់ 30 អ្នកខាត 20 PV ហើយកម្ដៅចាប់ផ្ដើមពីសូន្យវិញ។"
       }
      },
      "loot": [
@@ -5474,7 +5467,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Filet naga",
-      "desc": "Un filet couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus). À la moitié du combat, tout change. Chant de la naga : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "desc": "Un filet couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus). À la moitié du combat, tout change. Chant de la naga : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
       "list": [
        {
         "id": "net",
@@ -5494,17 +5487,17 @@
         "id": "fade",
         "name": "Chant de la naga",
         "sec": 6,
-        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "desc": "La question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
         "km": {
          "name": "ចម្រៀងនាគ",
-         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "សំណាញ់នាគ",
-       "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។ ពេលសល់ពាក់កណ្ដាល៖ ចម្រៀងនាគ។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+       "desc": "សំណាញ់គ្របសំណួរ៖ ចុចវា ដើម្បីរួចខ្លួន។ វារឹតអ្នក៖ ខាត 2 PV រាល់វិនាទី។ ខុសម្ដង ត្រូវចុចថែមមួយដង (យ៉ាងច្រើន ៦)។ ពេលសល់ពាក់កណ្ដាល៖ ចម្រៀងនាគ។ ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
       }
      },
      "loot": [
@@ -5537,17 +5530,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Sommeil",
-      "desc": "Si tu réfléchis plus de 8 secondes, tu t'endors et perds 15 PV. À la moitié du combat, tout change. Le même jour : toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+      "desc": "Si tu n'as pas répondu à la fin du chrono, tu t'endors et perds 15 PV. À la moitié du combat, tout change. Le même jour : toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
       "list": [
        {
         "id": "sleep",
         "name": "Sommeil",
         "after": 8,
         "dmg": 15,
-        "desc": "Si tu réfléchis plus de 8 secondes, tu t'endors et perds 15 PV.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, tu t'endors et perds 15 PV.",
         "km": {
          "name": "ដេកលក់",
-         "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី អ្នកដេកលក់ ហើយខាត 15 PV។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ អ្នកដេកលក់ ហើយខាត 15 PV។"
         }
        },
        {
@@ -5565,7 +5558,7 @@
       ],
       "km": {
        "name": "ដេកលក់",
-       "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី អ្នកដេកលក់ ហើយខាត 15 PV។ ពេលសល់ពាក់កណ្ដាល៖ ថ្ងៃដដែល។ រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
+       "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ អ្នកដេកលក់ ហើយខាត 15 PV។ ពេលសល់ពាក់កណ្ដាល៖ ថ្ងៃដដែល។ រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកឆ្លើយខុសត្រឡប់មកវិញ។ ឆ្លើយត្រូវ៖ វាយខ្លាំង។ ឆ្លើយខុសម្ដងទៀត៖ ខាត 15 PV ថែម។"
       }
      },
      "loot": [
@@ -5597,18 +5590,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Souffle des abysses",
-      "desc": "15 secondes par question (le double pour écrire) et tu te noies : −1 PV par seconde écoulée. Potion interdite. À la moitié du combat, tout change. Trois gueules : chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Et tu te noies : ta vie baisse peu à peu tant que tu n'as pas répondu. Potion interdite. À la moitié du combat, tout change. Trois gueules : chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
       "list": [
        {
         "id": "nova",
         "name": "Souffle des abysses",
-        "seconds": 15,
         "drown": 1,
         "noPotion": true,
-        "desc": "15 secondes par question (le double pour écrire) et tu te noies : −1 PV par seconde écoulée. Potion interdite.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Et tu te noies : ta vie baisse peu à peu tant que tu n'as pas répondu. Potion interdite.",
         "km": {
          "name": "ដង្ហើមបាតទឹក",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយអ្នកលង់ទឹក៖ −1 PV រាល់វិនាទី។ ហាមប្រើថ្នាំ។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយអ្នកលង់ទឹក៖ ជីវិតថយបន្តិចម្ដងៗ រហូតដល់អ្នកឆ្លើយ។ ហាមប្រើថ្នាំ។"
         }
        },
        {
@@ -5626,7 +5618,7 @@
       ],
       "km": {
        "name": "ដង្ហើមបាតទឹក",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ហើយអ្នកលង់ទឹក៖ −1 PV រាល់វិនាទី។ ហាមប្រើថ្នាំ។ ពេលសល់ពាក់កណ្ដាល៖ មាត់បី។ ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ហើយអ្នកលង់ទឹក៖ ជីវិតថយបន្តិចម្ដងៗ រហូតដល់អ្នកឆ្លើយ។ ហាមប្រើថ្នាំ។ ពេលសល់ពាក់កណ្ដាល៖ មាត់បី។ ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
       },
       "noPotion": true
      },
@@ -5723,7 +5715,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction du baron",
-      "desc": "La translittération est coupée pendant le combat, et chaque erreur coûte le double. À la moitié du combat, tout change. Poussière des siècles : au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+      "desc": "La translittération est coupée pendant le combat, et chaque erreur coûte le double. À la moitié du combat, tout change. Poussière des siècles : à la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
       "list": [
        {
         "id": "weakness",
@@ -5742,20 +5734,20 @@
         "name": "Poussière des siècles",
         "after": 7,
         "step": 2,
-        "desc": "Au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "desc": "À la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
         "km": {
          "name": "ធូលីដីរាប់រយឆ្នាំ",
-         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+         "desc": "ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "បណ្ដាសារបស់បារុន",
-       "desc": "គ្មានអក្សរឡាតាំងក្នុងការប្រយុទ្ធនេះ ហើយខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ ធូលីដីរាប់រយឆ្នាំ។ ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+       "desc": "គ្មានអក្សរឡាតាំងក្នុងការប្រយុទ្ធនេះ ហើយខុសម្ដង ខាតពីរដង។ ពេលសល់ពាក់កណ្ដាល៖ ធូលីដីរាប់រយឆ្នាំ។ ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
       },
       "noTranslit": true,
-      "descTr": "Le baron voile les prononciations : elles sont floues, touche-les pour les lire. Et chaque erreur coûte le double. À la moitié du combat, tout change. Poussière des siècles : au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une."
+      "descTr": "Le baron voile les prononciations : elles sont floues, touche-les pour les lire. Et chaque erreur coûte le double. À la moitié du combat, tout change. Poussière des siècles : à la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une."
      },
      "loot": [
       "n:sfk_6321",
@@ -5786,7 +5778,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Morsure de worgen",
-      "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…). À la moitié du combat, tout change. Les petits de Fenrus : si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+      "desc": "Chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…). À la moitié du combat, tout change. Les petits de Fenrus : si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes.",
       "list": [
        {
         "id": "frenzy",
@@ -5804,17 +5796,17 @@
         "after": 6,
         "step": 2,
         "dmg": 3,
-        "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes.",
         "km": {
          "name": "កូនៗរបស់ Fenrus",
-         "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "worgen ខាំ",
-       "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។ ពេលសល់ពាក់កណ្ដាល៖ កូនៗរបស់ Fenrus។ បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+       "desc": "ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។ ពេលសល់ពាក់កណ្ដាល៖ កូនៗរបស់ Fenrus។ បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
       }
      },
      "loot": [
@@ -5846,17 +5838,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction d'Arugal",
-      "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand le boss passe sous la moitié de sa vie. Au dernier tiers, tout change. Métamorphose : à chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le boss passe sous la moitié de sa vie, tu as un tiers de temps en moins. Au dernier tiers, tout change. Métamorphose : à chaque question, une réponse au hasard est changée en grenouille : impossible de la lire ou de la toucher pendant 6 secondes. Tant qu'elle est là, elle te ronge : −2 PV par seconde.",
       "list": [
        {
         "id": "nova",
         "name": "Malédiction d'Arugal",
-        "seconds": 15,
-        "half": 10,
-        "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand le boss passe sous la moitié de sa vie.",
+        "half": 0.67,
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le boss passe sous la moitié de sa vie, tu as un tiers de temps en moins.",
         "km": {
          "name": "បណ្ដាសារបស់ Arugal",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)… រួចមានតែ ១០ ពេលវាសល់ជីវិតពាក់កណ្ដាល។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលវាសល់ជីវិតពាក់កណ្ដាល ពេលថយមួយភាគបី។"
         }
        },
        {
@@ -5874,7 +5865,7 @@
       ],
       "km": {
        "name": "បណ្ដាសារបស់ Arugal",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)… រួចមានតែ ១០ ពេលវាសល់ជីវិតពាក់កណ្ដាល។ ពេលសល់មួយភាគបី៖ ប្រែរូប។ រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលវាសល់ជីវិតពាក់កណ្ដាល ពេលថយមួយភាគបី។ ពេលសល់មួយភាគបី៖ ប្រែរូប។ រាល់សំណួរ ចម្លើយមួយក្លាយជាកង្កែប៖ អាន ឬចុចមិនបាន ៦ វិនាទី។ ពេលកង្កែបនៅ ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -5975,17 +5966,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Boule de feu",
-      "desc": "Une boule de feu se charge pendant 5 secondes : une bonne réponse avant qu'elle parte la lui renvoie (2 coups au lieu d'un). Trop tard, elle te touche : −10 PV. À la moitié du combat, tout change. Os brulants : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "desc": "Une boule de feu se charge, le temps de lire la question : une bonne réponse avant qu'elle parte la lui renvoie (2 coups au lieu d'un). Trop tard, elle te touche : −10 PV. À la moitié du combat, tout change. Os brulants : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
       "list": [
        {
         "id": "fireball",
         "name": "Boule de feu",
         "fast": 5,
         "dmg": 10,
-        "desc": "Une boule de feu se charge pendant 5 secondes : une bonne réponse avant qu'elle parte la lui renvoie (2 coups au lieu d'un). Trop tard, elle te touche : −10 PV.",
+        "desc": "Une boule de feu se charge, le temps de lire la question : une bonne réponse avant qu'elle parte la lui renvoie (2 coups au lieu d'un). Trop tard, elle te touche : −10 PV.",
         "km": {
          "name": "គ្រាប់ភ្លើង",
-         "desc": "គ្រាប់ភ្លើងត្រៀម ៥ វិនាទី៖ ឆ្លើយត្រូវមុននោះ វាត្រឡប់ទៅវិញ (វាយ ២ ដង)។ យឺតពេក អ្នកខាត 10 PV។"
+         "desc": "គ្រាប់ភ្លើងកំពុងត្រៀម៖ ឆ្លើយត្រូវមុននោះ វាត្រឡប់ទៅវិញ (វាយ ២ ដង)។ យឺតពេក អ្នកខាត 10 PV។"
         }
        },
        {
@@ -6003,7 +5994,7 @@
       ],
       "km": {
        "name": "គ្រាប់ភ្លើង",
-       "desc": "គ្រាប់ភ្លើងត្រៀម ៥ វិនាទី៖ ឆ្លើយត្រូវមុននោះ វាត្រឡប់ទៅវិញ (វាយ ២ ដង)។ យឺតពេក អ្នកខាត 10 PV។ ពេលសល់ពាក់កណ្ដាល៖ ឆ្អឹងឆេះ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+       "desc": "គ្រាប់ភ្លើងកំពុងត្រៀម៖ ឆ្លើយត្រូវមុននោះ វាត្រឡប់ទៅវិញ (វាយ ២ ដង)។ យឺតពេក អ្នកខាត 10 PV។ ពេលសល់ពាក់កណ្ដាល៖ ឆ្អឹងឆេះ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
       }
      },
      "loot": [
@@ -6094,19 +6085,18 @@
      "mechanic": {
       "id": "phases",
       "name": "Étreinte glaciale",
-      "desc": "15 secondes par question (le double pour écrire), mais les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur. À la moitié du combat, tout change. Tombeau de glace : après une erreur, il te gèle : la question suivante est prise dans la glace, tape 4 fois pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es {h:pris¦prise}.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur. À la moitié du combat, tout change. Tombeau de glace : après une erreur, il te gèle : la question suivante est prise dans la glace, tape 4 fois pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es {h:pris¦prise}.",
       "list": [
        {
         "id": "nova",
         "name": "Étreinte glaciale",
-        "seconds": 15,
         "freeze": 2,
         "freezeStep": 1,
         "freezeMax": 6,
-        "desc": "15 secondes par question (le double pour écrire), mais les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Les réponses sont gelées au début : 2 secondes, puis 1 seconde de plus à chaque erreur.",
         "km": {
          "name": "ឱបត្រជាក់",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ប៉ុន្តែដំបូង ចម្លើយកក ២ វិនាទី ហើយខុសម្ដង ថែម ១ វិនាទី។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ប៉ុន្តែដំបូង ចម្លើយកក ២ វិនាទី ហើយខុសម្ដង ថែម ១ វិនាទី។"
         }
        },
        {
@@ -6124,7 +6114,7 @@
       ],
       "km": {
        "name": "ឱបត្រជាក់",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី) ប៉ុន្តែដំបូង ចម្លើយកក ២ វិនាទី ហើយខុសម្ដង ថែម ១ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ផ្នូរទឹកកក។ ខុសម្ដង អ្នកកក៖ សំណួរបន្ទាប់នៅក្នុងទឹកកក។ ចុច ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង) ប៉ុន្តែដំបូង ចម្លើយកក ២ វិនាទី ហើយខុសម្ដង ថែម ១ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ផ្នូរទឹកកក។ ខុសម្ដង អ្នកកក៖ សំណួរបន្ទាប់នៅក្នុងទឹកកក។ ចុច ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -6162,7 +6152,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Lâchez les chiens !",
-      "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes. À la moitié du combat, tout change. Meute enragée : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
+      "desc": "Si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes. À la moitié du combat, tout change. Meute enragée : chaque erreur rend le coup suivant plus fort (20, 30, 40 PV…).",
       "list": [
        {
         "id": "hounds",
@@ -6170,10 +6160,10 @@
         "after": 6,
         "step": 2,
         "dmg": 3,
-        "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes.",
         "km": {
          "name": "លែងឆ្កែ!",
-         "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
         }
        },
        {
@@ -6190,7 +6180,7 @@
       ],
       "km": {
        "name": "លែងឆ្កែ!",
-       "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ឆ្កែឆ្កួត។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
+       "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ឆ្កែឆ្កួត។ ខុសម្ដង វាវាយខ្លាំងជាងមុន (20, 30, 40 PV…)។"
       }
      },
      "loot": [
@@ -6221,7 +6211,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Bulle arcanique",
-      "desc": "À mi-vie, il s'enferme dans une bulle : il faut 2 bonnes réponses d'affilée pour la crever, et elles ne le blessent pas. Une erreur répare la bulle. Au dernier tiers, tout change. Détonation : toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+      "desc": "À mi-vie, il s'enferme dans une bulle : il faut 2 bonnes réponses d'affilée pour la crever, et elles ne le blessent pas. Une erreur répare la bulle. Au dernier tiers, tout change. Détonation : toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
       "list": [
        {
         "id": "bubble",
@@ -6239,17 +6229,17 @@
         "every": 3,
         "sec": 12,
         "dmg": 14,
-        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
         "km": {
          "name": "ផ្ទុះ",
-         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
         },
         "from": 0.34
        }
       ],
       "km": {
        "name": "ពពុះវេទមន្ត",
-       "desc": "ពេលសល់ជីវិតពាក់កណ្ដាល វាចូលក្នុងពពុះ៖ ត្រូវឆ្លើយត្រូវ ២ ដងជាប់គ្នា ដើម្បីបំបែក។ ខុសម្ដង ពពុះជាប់វិញ។ ពេលសល់មួយភាគបី៖ ផ្ទុះ។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+       "desc": "ពេលសល់ជីវិតពាក់កណ្ដាល វាចូលក្នុងពពុះ៖ ត្រូវឆ្លើយត្រូវ ២ ដងជាប់គ្នា ដើម្បីបំបែក។ ខុសម្ដង ពពុះជាប់វិញ។ ពេលសល់មួយភាគបី៖ ផ្ទុះ។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
       }
      },
      "loot": [
@@ -6341,17 +6331,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Résurrection",
-      "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups. Au dernier tiers, tout change. Verdict : une erreur coûte moitié plus cher.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups. Au dernier tiers, tout change. Verdict : une erreur coûte moitié plus cher.",
       "list": [
        {
         "id": "nova",
         "name": "Résurrection",
-        "seconds": 15,
         "rez": 4,
-        "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le combat est à moitié gagné, Whitemane relève Mograine : sa barre de vie remonte de 4 coups.",
         "km": {
          "name": "រស់ឡើងវិញ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេលឈ្នះបានពាក់កណ្ដាល នាងដាស់ Mograine៖ ជីវិតនាងឡើងវិញ ៤។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលឈ្នះបានពាក់កណ្ដាល នាងដាស់ Mograine៖ ជីវិតនាងឡើងវិញ ៤។"
         }
        },
        {
@@ -6368,7 +6357,7 @@
       ],
       "km": {
        "name": "រស់ឡើងវិញ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេលឈ្នះបានពាក់កណ្ដាល នាងដាស់ Mograine៖ ជីវិតនាងឡើងវិញ ៤។ ពេលសល់មួយភាគបី៖ សាលក្រម។ ខុសម្ដង ខាត 1,5 ដង។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលឈ្នះបានពាក់កណ្ដាល នាងដាស់ Mograine៖ ជីវិតនាងឡើងវិញ ៤។ ពេលសល់មួយភាគបី៖ សាលក្រម។ ខុសម្ដង ខាត 1,5 ដង។"
       }
      },
      "loot": [
@@ -6467,16 +6456,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Peau de pierre",
-      "desc": "Tant qu'elle a plus des deux tiers de sa vie, seules les réponses rapides l'entament : moins de 8 secondes (16 pour écrire). Trop lent, ta réponse juste rebondit. À la moitié du combat, tout change. Pas de géante : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "desc": "Tant qu'elle a plus des deux tiers de sa vie, seules les réponses données avant la fin du chrono l'entament. Trop lent, ta réponse juste rebondit. À la moitié du combat, tout change. Pas de géante : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
       "list": [
        {
         "id": "stoneskin",
         "name": "Peau de pierre",
         "sec": 8,
-        "desc": "Tant qu'elle a plus des deux tiers de sa vie, seules les réponses rapides l'entament : moins de 8 secondes (16 pour écrire). Trop lent, ta réponse juste rebondit.",
+        "desc": "Tant qu'elle a plus des deux tiers de sa vie, seules les réponses données avant la fin du chrono l'entament. Trop lent, ta réponse juste rebondit.",
         "km": {
          "name": "ស្បែកថ្ម",
-         "desc": "ពេលវានៅមានជីវិតលើសពីរភាគបី មានតែចម្លើយលឿនធ្វើឲ្យវាឈឺ៖ មុន ៨ វិនាទី (បើសរសេរ ១៦)។ យឺតពេក គ្មានប្រយោជន៍។"
+         "desc": "ពេលវានៅមានជីវិតលើសពីរភាគបី មានតែចម្លើយលឿនធ្វើឲ្យវាឈឺ៖ មុនអស់ពេល។ យឺតពេក គ្មានប្រយោជន៍។"
         }
        },
        {
@@ -6493,7 +6482,7 @@
       ],
       "km": {
        "name": "ស្បែកថ្ម",
-       "desc": "ពេលវានៅមានជីវិតលើសពីរភាគបី មានតែចម្លើយលឿនធ្វើឲ្យវាឈឺ៖ មុន ៨ វិនាទី (បើសរសេរ ១៦)។ យឺតពេក គ្មានប្រយោជន៍។ ពេលសល់ពាក់កណ្ដាល៖ ជើងយក្ស។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+       "desc": "ពេលវានៅមានជីវិតលើសពីរភាគបី មានតែចម្លើយលឿនធ្វើឲ្យវាឈឺ៖ មុនអស់ពេល។ យឺតពេក គ្មានប្រយោជន៍។ ពេលសល់ពាក់កណ្ដាល៖ ជើងយក្ស។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
       }
      },
      "loot": [
@@ -6582,17 +6571,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Éveil des gardiens",
-      "desc": "15 secondes par question (le double pour écrire). Chaque erreur réveille un gardien de pierre qui te frappe à chaque question suivante : 2 PV par gardien. À la moitié du combat, tout change. Garde de pierre : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur réveille un gardien de pierre qui te frappe à chaque question suivante : 2 PV par gardien. À la moitié du combat, tout change. Garde de pierre : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
       "list": [
        {
         "id": "nova",
         "name": "Éveil des gardiens",
-        "seconds": 15,
         "awaken": 2,
-        "desc": "15 secondes par question (le double pour écrire). Chaque erreur réveille un gardien de pierre qui te frappe à chaque question suivante : 2 PV par gardien.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur réveille un gardien de pierre qui te frappe à chaque question suivante : 2 PV par gardien.",
         "km": {
          "name": "ដាស់អ្នកយាម",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង អ្នកយាមថ្មមួយភ្ញាក់ ហើយវាយអ្នករាល់សំណួរបន្ទាប់៖ ម្នាក់ 2 PV។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ខុសម្ដង អ្នកយាមថ្មមួយភ្ញាក់ ហើយវាយអ្នករាល់សំណួរបន្ទាប់៖ ម្នាក់ 2 PV។"
         }
        },
        {
@@ -6615,7 +6603,7 @@
       ],
       "km": {
        "name": "ដាស់អ្នកយាម",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង អ្នកយាមថ្មមួយភ្ញាក់ ហើយវាយអ្នករាល់សំណួរបន្ទាប់៖ ម្នាក់ 2 PV។ ពេលសល់ពាក់កណ្ដាល៖ កងយាមថ្ម។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ខុសម្ដង អ្នកយាមថ្មមួយភ្ញាក់ ហើយវាយអ្នករាល់សំណួរបន្ទាប់៖ ម្នាក់ 2 PV។ ពេលសល់ពាក់កណ្ដាល៖ កងយាមថ្ម។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
       }
      },
      "loot": [
@@ -6712,17 +6700,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Sables mouvants",
-      "desc": "Au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Regard du basilic : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+      "desc": "À la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Regard du basilic : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
       "list": [
        {
         "id": "sands",
         "name": "Sables mouvants",
         "after": 7,
         "step": 2,
-        "desc": "Au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "desc": "À la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
         "km": {
          "name": "ខ្សាច់លិច",
-         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+         "desc": "ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
         }
        },
        {
@@ -6741,7 +6729,7 @@
       ],
       "km": {
        "name": "ខ្សាច់លិច",
-       "desc": "ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែកសត្វពិស។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+       "desc": "ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែកសត្វពិស។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
       }
      },
      "loot": [
@@ -6836,17 +6824,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Ruuzlu à la rescousse",
-      "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Ruuzlu rejoint son chef : 2 crans de plus à abattre, et tes erreurs coûtent ensuite moitié plus. Au dernier tiers, tout change. Rage du désert : tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le combat est à moitié gagné, Ruuzlu rejoint son chef : 2 crans de plus à abattre, et tes erreurs coûtent ensuite moitié plus. Au dernier tiers, tout change. Rage du désert : tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde.",
       "list": [
        {
         "id": "nova",
         "name": "Ruuzlu à la rescousse",
-        "seconds": 15,
         "join": 2,
-        "desc": "15 secondes par question (le double pour écrire). Quand le combat est à moitié gagné, Ruuzlu rejoint son chef : 2 crans de plus à abattre, et tes erreurs coûtent ensuite moitié plus.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand le combat est à moitié gagné, Ruuzlu rejoint son chef : 2 crans de plus à abattre, et tes erreurs coûtent ensuite moitié plus.",
         "km": {
          "name": "Ruuzlu មកជួយ",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេលឈ្នះបានពាក់កណ្ដាល Ruuzlu មកជួយ៖ ត្រូវវាយថែម ២ ដង ហើយខុសម្ដង ខាត 1,5 ដង។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលឈ្នះបានពាក់កណ្ដាល Ruuzlu មកជួយ៖ ត្រូវវាយថែម ២ ដង ហើយខុសម្ដង ខាត 1,5 ដង។"
         }
        },
        {
@@ -6863,7 +6850,7 @@
       ],
       "km": {
        "name": "Ruuzlu មកជួយ",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេលឈ្នះបានពាក់កណ្ដាល Ruuzlu មកជួយ៖ ត្រូវវាយថែម ២ ដង ហើយខុសម្ដង ខាត 1,5 ដង។ ពេលសល់មួយភាគបី៖ កំហឹងវាលខ្សាច់។ ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលឈ្នះបានពាក់កណ្ដាល Ruuzlu មកជួយ៖ ត្រូវវាយថែម ២ ដង ហើយខុសម្ដង ខាត 1,5 ដង។ ពេលសល់មួយភាគបី៖ កំហឹងវាលខ្សាច់។ ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -6960,34 +6947,34 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction du prophète",
-      "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Encre mouillée : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "desc": "À la fin du chrono, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Encre mouillée : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
       "list": [
        {
         "id": "sands",
         "name": "Malédiction du prophète",
-        "desc": "Au bout de 7 secondes, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "desc": "À la fin du chrono, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
         "after": 7,
         "step": 2,
         "km": {
          "name": "បណ្ដាសារបស់ហោរា",
-         "desc": "ក្រោយ ៧ វិនាទី បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។"
+         "desc": "ក្រោយអស់ពេល បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។"
         }
        },
        {
         "id": "fade",
         "name": "Encre mouillée",
         "sec": 6,
-        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "desc": "La question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
         "km": {
          "name": "ទឹកខ្មៅសើម",
-         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "បណ្ដាសារបស់ហោរា",
-       "desc": "ក្រោយ ៧ វិនាទី បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។ ពេលសល់ពាក់កណ្ដាល៖ ទឹកខ្មៅសើម។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+       "desc": "ក្រោយអស់ពេល បណ្ដាសាលុបចម្លើយម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លុបមួយទៀត រហូតដល់សល់តែមួយ។ ពេលសល់ពាក់កណ្ដាល៖ ទឹកខ្មៅសើម។ ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
       }
      },
      "loot": [
@@ -7018,17 +7005,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Sang corrompu",
-      "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie. Au dernier tiers, tout change. Soif de sang : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand l'Avatar passe sous la moitié de sa vie, tu as un tiers de temps en moins. Au dernier tiers, tout change. Soif de sang : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
       "list": [
        {
         "id": "nova",
         "name": "Sang corrompu",
-        "desc": "15 secondes par question (le double pour écrire)… puis seulement 10 quand l'Avatar passe sous la moitié de sa vie.",
-        "seconds": 15,
-        "half": 10,
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Quand l'Avatar passe sous la moitié de sa vie, tu as un tiers de temps en moins.",
+        "half": 0.67,
         "km": {
          "name": "ឈាមពុល",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល មានពេលតែ ១០ វិនាទី។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល ពេលថយមួយភាគបី។"
         }
        },
        {
@@ -7045,7 +7031,7 @@
       ],
       "km": {
        "name": "ឈាមពុល",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល មានពេលតែ ១០ វិនាទី។ ពេលសល់មួយភាគបី៖ ស្រេកឈាម។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេល Avatar សល់ជីវិតតិចជាងពាក់កណ្ដាល ពេលថយមួយភាគបី។ ពេលសល់មួយភាគបី៖ ស្រេកឈាម។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
       }
      },
      "loot": [
@@ -7140,7 +7126,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Épines paralysantes",
-      "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+      "desc": "Après une erreur, les épines te paralysent : la question suivante est figée, tape 4 fois pour t'en libérer. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Lianes : réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
       "list": [
        {
         "id": "ice",
@@ -7160,17 +7146,17 @@
         "within": 8,
         "n": 4,
         "max": 4,
-        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+        "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
         "km": {
          "name": "វល្លិ៍",
-         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+         "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "បន្លាធ្វើឲ្យស្ពឹក",
-       "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+       "desc": "ពេលអ្នកឆ្លើយខុស បន្លាធ្វើឲ្យអ្នកស្ពឹក៖ សំណួរបន្ទាប់កក។ ចុច ៤ ដង ដើម្បីរួចខ្លួន។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ វល្លិ៍។ ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
       }
      },
      "loot": [
@@ -7201,17 +7187,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Rejetons de Noxxion",
-      "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton. À la moitié du combat, tout change. Vase vivante : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton. À la moitié du combat, tout change. Vase vivante : chaque erreur le nourrit : sa barre de vie remonte d'un cran, et il te faudra une bonne réponse de plus pour l'abattre.",
       "list": [
        {
         "id": "nova",
         "name": "Rejetons de Noxxion",
-        "desc": "15 secondes par question (le double pour écrire). Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton.",
-        "seconds": 15,
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Chaque erreur fait naître un rejeton de vase qui te frappe à chaque question suivante : 2 PV par rejeton.",
         "awaken": 2,
         "km": {
          "name": "កូនភក់របស់ Noxxion",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។"
         }
        },
        {
@@ -7228,7 +7213,7 @@
       ],
       "km": {
        "name": "កូនភក់របស់ Noxxion",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (បើត្រូវសរសេរ៖ ៣០ វិនាទី)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភក់រស់។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ខុសម្ដង កូនភក់មួយកើតឡើង ហើយវាវាយអ្នករាល់សំណួរបន្ទាប់៖ កូនភក់មួយ 2 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភក់រស់។ ខុសម្ដង វាបានជីវិតវិញ ១ ហើយអ្នកត្រូវឆ្លើយត្រូវម្ដងទៀត។"
       }
      },
      "loot": [
@@ -7267,17 +7252,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Souffle du sommeil",
-      "desc": "Si tu réfléchis plus de 8 secondes, le souffle t'endort et tu perds 18 PV. À la moitié du combat, tout change. Rêves mêlés : au bout de 6 secondes, les réponses changent de place.",
+      "desc": "Si tu n'as pas répondu à la fin du chrono, le souffle t'endort et tu perds 18 PV. À la moitié du combat, tout change. Rêves mêlés : au bout de 6 secondes, les réponses changent de place.",
       "list": [
        {
         "id": "sleep",
         "name": "Souffle du sommeil",
-        "desc": "Si tu réfléchis plus de 8 secondes, le souffle t'endort et tu perds 18 PV.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, le souffle t'endort et tu perds 18 PV.",
         "after": 8,
         "dmg": 18,
         "km": {
          "name": "ដង្ហើមដេកលក់",
-         "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។"
         }
        },
        {
@@ -7294,7 +7279,7 @@
       ],
       "km": {
        "name": "ដង្ហើមដេកលក់",
-       "desc": "បើអ្នកគិតយូរជាង ៨ វិនាទី ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។ ពេលសល់ពាក់កណ្ដាល៖ សុបិនច្របល់គ្នា។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+       "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ដង្ហើមនាគធ្វើឲ្យអ្នកដេកលក់ ហើយអ្នកខាត 18 PV។ ពេលសល់ពាក់កណ្ដាល៖ សុបិនច្របល់គ្នា។ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
       }
      },
      "loot": [
@@ -7386,16 +7371,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Cauchemar",
-      "desc": "Au bout de 6 secondes, la phrase de la question s'efface comme un rêve : réponds de mémoire. À la moitié du combat, tout change. Regard du dormeur : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
+      "desc": "La phrase de la question s'efface comme un rêve dès que tu as eu le temps de la lire : réponds de mémoire. À la moitié du combat, tout change. Regard du dormeur : toutes les 3 questions, il te fixe : attends 5 secondes avant de répondre, sinon −14 PV.",
       "list": [
        {
         "id": "fade",
         "name": "Cauchemar",
-        "desc": "Au bout de 6 secondes, la phrase de la question s'efface comme un rêve : réponds de mémoire.",
+        "desc": "La phrase de la question s'efface comme un rêve dès que tu as eu le temps de la lire : réponds de mémoire.",
         "sec": 6,
         "km": {
          "name": "សុបិនអាក្រក់",
-         "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
         }
        },
        {
@@ -7414,7 +7399,7 @@
       ],
       "km": {
        "name": "សុបិនអាក្រក់",
-       "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែកអ្នកដេក។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
+       "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ភ្នែកអ្នកដេក។ រៀងរាល់ ៣ សំណួរ វាសម្លឹងអ្នក៖ ចាំ ៥ វិនាទីមុនឆ្លើយ បើមិនអញ្ចឹង ខាត 14 PV។"
       }
      },
      "loot": [
@@ -7452,7 +7437,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Éboulement",
-      "desc": "Chaque erreur fait tomber des pierres : tu perds aussi 10 PV maximum jusqu'à la fin du combat. À la moitié du combat, tout change. Sol qui cède : au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+      "desc": "Chaque erreur fait tomber des pierres : tu perds aussi 10 PV maximum jusqu'à la fin du combat. À la moitié du combat, tout change. Sol qui cède : à la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
       "list": [
        {
         "id": "crush",
@@ -7469,17 +7454,17 @@
         "name": "Sol qui cède",
         "after": 7,
         "step": 2,
-        "desc": "Au bout de 7 secondes, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
+        "desc": "À la fin du chrono, les réponses s'enfoncent une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une.",
         "km": {
          "name": "ដីស្រុត",
-         "desc": "ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+         "desc": "ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ថ្មរលំ",
-       "desc": "ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក៖ PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។ ពេលសល់ពាក់កណ្ដាល៖ ដីស្រុត។ ក្រោយ ៧ វិនាទី ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
+       "desc": "ខុសម្ដង ថ្មធ្លាក់មកលើអ្នក៖ PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។ ពេលសល់ពាក់កណ្ដាល៖ ដីស្រុត។ ក្រោយអស់ពេល ចម្លើយលិចម្ដងមួយ ពីក្រោមឡើងលើ៖ រៀងរាល់ ២ វិនាទី លិចមួយទៀត រហូតដល់សល់តែមួយ។"
       }
      },
      "loot": [
@@ -7567,16 +7552,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Chagrin de Theradras",
-      "desc": "Au bout de 6 secondes, la phrase de la question s'efface sous la poussière : réponds de mémoire. À la moitié du combat, tout change. Poids de la terre : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
+      "desc": "La phrase de la question s'efface sous la poussière dès que tu as eu le temps de la lire : réponds de mémoire. À la moitié du combat, tout change. Poids de la terre : chaque erreur t'écrase : tu perds aussi 10 PV maximum jusqu'à la fin du combat.",
       "list": [
        {
         "id": "fade",
         "name": "Chagrin de Theradras",
-        "desc": "Au bout de 6 secondes, la phrase de la question s'efface sous la poussière : réponds de mémoire.",
+        "desc": "La phrase de la question s'efface sous la poussière dès que tu as eu le temps de la lire : réponds de mémoire.",
         "sec": 6,
         "km": {
          "name": "ទុក្ខរបស់ Theradras",
-         "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
         }
        },
        {
@@ -7593,7 +7578,7 @@
       ],
       "km": {
        "name": "ទុក្ខរបស់ Theradras",
-       "desc": "ក្រោយ ៦ វិនាទី ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ទម្ងន់ដី។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
+       "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ទម្ងន់ដី។ ខុសម្ដង PV អតិបរមារបស់អ្នកថយ 10 រហូតដល់ចប់ការប្រយុទ្ធ។"
       }
      },
      "loot": [
@@ -7937,16 +7922,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Décret impérial",
-      "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds en moins de 12 secondes (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit. À la moitié du combat, tout change. Main de Thaurissan : toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+      "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds avant la fin du chrono (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit. À la moitié du combat, tout change. Main de Thaurissan : toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
       "list": [
        {
         "id": "edict",
         "name": "Décret impérial",
         "every": 2,
-        "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds en moins de 12 secondes (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit.",
+        "desc": "Un nouveau décret toutes les 2 questions, dans cet ordre : réponds avant la fin du chrono (sinon 12 PV), puis une erreur coûte le double, puis ton pouvoir de classe est interdit.",
         "km": {
          "name": "ច្បាប់អធិរាជ",
-         "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។"
+         "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុនអស់ពេល (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។"
         }
        },
        {
@@ -7955,17 +7940,17 @@
         "every": 3,
         "sec": 12,
         "dmg": 14,
-        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
         "km": {
          "name": "ដៃ Thaurissan",
-         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ច្បាប់អធិរាជ",
-       "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។ ពេលសល់ពាក់កណ្ដាល៖ ដៃ Thaurissan។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+       "desc": "រៀងរាល់ ២ សំណួរ មានច្បាប់ថ្មី៖ ឆ្លើយមុនអស់ពេល (បើមិនទាន់ ខាត 12 PV) បន្ទាប់មក ខុសម្ដងខាតពីរដង បន្ទាប់មក ហាមប្រើអំណាចរបស់អ្នក។ ពេលសល់ពាក់កណ្ដាល៖ ដៃ Thaurissan។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
       }
      },
      "loot": [
@@ -8157,17 +8142,17 @@
         "id": "fade",
         "name": "Forme d'ombre",
         "sec": 6,
-        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "desc": "La question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
         "km": {
          "name": "រូបស្រមោល",
-         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
         }
        }
       ],
-      "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place. Forme d'ombre : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place. Forme d'ombre : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
       "km": {
        "name": "ប្ដូររូបរាង",
-       "desc": "រៀងរាល់ ៣ សំណួរ Alzzin ប្ដូររូបរាង។ ដើមឈើ៖ ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។ ចចក៖ ខុសម្ដង ខាំខ្លាំងជាងមុន។ satyre៖ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។ រូបស្រមោល៖ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+       "desc": "រៀងរាល់ ៣ សំណួរ Alzzin ប្ដូររូបរាង។ ដើមឈើ៖ ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។ ចចក៖ ខុសម្ដង ខាំខ្លាំងជាងមុន។ satyre៖ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។ រូបស្រមោល៖ ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
       }
      },
      "loot": [
@@ -8390,16 +8375,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Enchevêtrement",
-      "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite en moins de 10 secondes (le double pour écrire), sinon elles se resserrent : −14 PV, et tu es encore bloqué. À la moitié du combat, tout change. Écorce vive : chaque bonne réponse te coûte 2 PV.",
+      "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite avant la fin du chrono, sinon elles se resserrent : −14 PV, et tu es encore bloqué. À la moitié du combat, tout change. Écorce vive : chaque bonne réponse te coûte 2 PV.",
       "list": [
        {
         "id": "root",
         "name": "Enchevêtrement",
         "sec": 3,
-        "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite en moins de 10 secondes (le double pour écrire), sinon elles se resserrent : −14 PV, et tu es encore bloqué.",
+        "desc": "Des racines bloquent les réponses 3 secondes. Réponds ensuite avant la fin du chrono, sinon elles se resserrent : −14 PV, et tu es encore bloqué.",
         "km": {
          "name": "ឫសចងជើង",
-         "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក អ្នកមាន ១០ វិនាទី ដើម្បីឆ្លើយ។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។"
+         "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។"
         },
         "within": 10,
         "dmg": 14
@@ -8418,7 +8403,7 @@
       ],
       "km": {
        "name": "ឫសចងជើង",
-       "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក អ្នកមាន ១០ វិនាទី ដើម្បីឆ្លើយ។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ សំបកបន្លា។ ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
+       "desc": "ឫសបិទចម្លើយ ៣ វិនាទី។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល។ បើមិនអញ្ចឹង ឫសចងម្ដងទៀត៖ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ សំបកបន្លា។ ឆ្លើយត្រូវម្ដង អ្នកខាត 2 PV។"
       }
      },
      "loot": [
@@ -8523,11 +8508,10 @@
        {
         "id": "nova",
         "name": "Explosion des arcanes",
-        "seconds": 14,
-        "desc": "14 secondes par question (le double pour écrire).",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue.",
         "km": {
          "name": "វេទមន្តផ្ទុះ",
-         "desc": "សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។"
         },
         "from": 0.5
        },
@@ -8544,10 +8528,10 @@
         "from": 0.25
        }
       ],
-      "desc": "Au début, il tourbillonne : une question sur deux, les réponses tournent d'une place toutes les 2 secondes. Sous la moitié de sa vie, sa magie explose : 14 secondes par question (le double pour écrire). Au dernier quart : Lame sans âge. Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+      "desc": "Au début, il tourbillonne : une question sur deux, les réponses tournent d'une place toutes les 2 secondes. Sous la moitié de sa vie, sa magie explose : chaque question a un chrono, 30 secondes au moins. Au dernier quart : Lame sans âge. Plus ta série de bonnes réponses est longue, plus il frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
       "km": {
        "name": "ព្រះអង្គម្ចាស់អមតៈ",
-       "desc": "ដំបូង គាត់វិល៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល វេទមន្តផ្ទុះ៖ សំណួរមួយមានពេល ១៤ វិនាទី (សរសេរ៖ ពីរដង)។ ពេលសល់មួយភាគបួន៖ ដាវអមតៈ។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
+       "desc": "ដំបូង គាត់វិល៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល វេទមន្តផ្ទុះ៖ សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ពេលសល់មួយភាគបួន៖ ដាវអមតៈ។ ខុសម្ដង ខាត 14 PV ថែម 5 PV ក្នុងមួយចម្លើយត្រូវមុននោះ។"
       }
      },
      "loot": [
@@ -8777,13 +8761,13 @@
        {
         "id": "nova",
         "name": "Souffle de Gyth",
-        "seconds": 13,
-        "desc": "13 secondes par question (le double pour écrire).",
+        "desc": "Un chrono serré à chaque question : 25 secondes au moins, plus si elle est longue.",
         "km": {
          "name": "ភ្លើងរបស់ Gyth",
-         "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ២៥ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។"
         },
-        "from": 1
+        "from": 1,
+        "pace": 0.84
        },
        {
         "id": "whirl",
@@ -8809,10 +8793,10 @@
         "from": 0.25
        }
       ],
-      "desc": "D'abord Gyth : 13 secondes par question, avant son souffle (le double pour écrire). Sous la moitié de sa vie, Rend saute à terre : une question sur deux, les réponses tournent. Au dernier quart : Haches ébréchées. Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "desc": "D'abord Gyth : un chrono serré à chaque question, avant son souffle. Sous la moitié de sa vie, Rend saute à terre : une question sur deux, les réponses tournent. Au dernier quart : Haches ébréchées. Chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
       "km": {
        "name": "Rend និង Gyth",
-       "desc": "ដំបូង Gyth៖ សំណួរមួយមានពេល ១៣ វិនាទី មុនវាព្រួសភ្លើង (សរសេរ៖ ពីរដង)។ ពេលសល់ពាក់កណ្ដាល Rend លោតចុះ៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិល។ ពេលសល់មួយភាគបួន៖ ពូថៅបាក់មុខ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+       "desc": "ដំបូង Gyth៖ សំណួរនីមួយៗមានពេលខ្លី មុនវាព្រួសភ្លើង។ ពេលសល់ពាក់កណ្ដាល Rend លោតចុះ៖ សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិល។ ពេលសល់មួយភាគបួន៖ ពូថៅបាក់មុខ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
       }
      },
      "loot": [
@@ -8842,18 +8826,18 @@
      "mechanic": {
       "id": "phases",
       "name": "Charge de la Bête",
-      "desc": "Toutes les 3 questions, elle charge : 10 secondes pour répondre (le double pour écrire). À la moitié du combat, tout change. Souffle brulant : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "desc": "Toutes les 3 questions, elle charge : un chrono court, juste le temps de bien lire et de répondre. À la moitié du combat, tout change. Souffle brulant : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
       "list": [
        {
         "id": "nova",
         "name": "Charge de la Bête",
-        "seconds": 10,
         "every": 3,
-        "desc": "Toutes les 3 questions, elle charge : 10 secondes pour répondre (le double pour écrire).",
+        "desc": "Toutes les 3 questions, elle charge : un chrono court, juste le temps de bien lire et de répondre.",
         "km": {
          "name": "សត្វសាហាវបុក",
-         "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមាន ១០ វិនាទី (សរសេរ៖ ពីរដង)។"
-        }
+         "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមានពេលខ្លី ល្មមអាន ហើយឆ្លើយ។"
+        },
+        "pace": 0.67
        },
        {
         "id": "flames",
@@ -8870,7 +8854,7 @@
       ],
       "km": {
        "name": "សត្វសាហាវបុក",
-       "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមាន ១០ វិនាទី (សរសេរ៖ ពីរដង)។ ពេលសល់ពាក់កណ្ដាល៖ ដង្ហើមក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+       "desc": "រៀងរាល់ ៣ សំណួរ វាបុក៖ អ្នកមានពេលខ្លី ល្មមអាន ហើយឆ្លើយ។ ពេលសល់ពាក់កណ្ដាល៖ ដង្ហើមក្ដៅ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
       }
      },
      "loot": [
@@ -8901,7 +8885,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Déflagration",
-      "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV. À la moitié du combat, tout change. Conflagration : après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
+      "desc": "Toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV. À la moitié du combat, tout change. Conflagration : après une erreur, tu es {h:paralysé¦paralysée} : les réponses de la question suivante restent bloquées 3 secondes, et tu perds 4 PV par seconde pendant ce temps.",
       "list": [
        {
         "id": "livebomb",
@@ -8909,10 +8893,10 @@
         "every": 3,
         "sec": 12,
         "dmg": 14,
-        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
         "km": {
          "name": "ភ្លើងផ្ទុះ",
-         "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
         }
        },
        {
@@ -8931,7 +8915,7 @@
       ],
       "km": {
        "name": "ភ្លើងផ្ទុះ",
-       "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចង។ ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
+       "desc": "រៀងរាល់ ៣ សំណួរ គាត់ដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចង។ ខុសម្ដង អ្នកស្ពឹក៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី ហើយខាត 4 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -9025,7 +9009,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Souffle de givre",
-      "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Brume glaciale : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "desc": "Chaque erreur gèle les réponses de la question suivante : tape 4 fois sur la glace pour la briser. Fais vite : tu perds 3 PV par seconde tant que tu es pris. À la moitié du combat, tout change. Brume glaciale : les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
       "list": [
        {
         "id": "ice",
@@ -9044,17 +9028,17 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "អ័ព្ទត្រជាក់",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ខ្យល់ទឹកកក",
-       "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ អ័ព្ទត្រជាក់។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+       "desc": "ខុសម្ដង ចម្លើយនៃសំណួរបន្ទាប់កក៖ ចុចលើទឹកកក ៤ ដង ដើម្បីបំបែក។ លឿនឡើង៖ ខាត 3 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ អ័ព្ទត្រជាក់។ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -9150,21 +9134,20 @@
      "mechanic": {
       "id": "phases",
       "name": "Feu à volonté",
-      "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, un boulet : 10 secondes, et une erreur coûte 28 PV. À la moitié du combat, tout change. Garde d'honneur : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
+      "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Toutes les 4 questions, un boulet : un tiers de temps en moins, et une erreur coûte 28 PV. À la moitié du combat, tout change. Garde d'honneur : deux fois avant sa chute, 2 gardiens viennent à son secours. Chacun te coûte 3 PV par question et le protège : une bonne réponse en abat un.",
       "list": [
        {
         "id": "nova",
         "name": "Feu à volonté",
-        "seconds": 15,
         "bomb": {
          "every": 4,
-         "seconds": 10,
-         "dmg": 28
+         "dmg": 28,
+         "pace": 0.67
         },
-        "desc": "15 secondes par question (le double pour écrire). Toutes les 4 questions, un boulet : 10 secondes, et une erreur coûte 28 PV.",
+        "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. Toutes les 4 questions, un boulet : un tiers de temps en moins, et une erreur coûte 28 PV.",
         "km": {
          "name": "បាញ់តាមចិត្ត",
-         "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ១០ វិនាទី ហើយខុសម្ដង ខាត 28 PV។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ពេលថយមួយភាគបី ហើយខុសម្ដង ខាត 28 PV។"
         }
        },
        {
@@ -9187,7 +9170,7 @@
       ],
       "km": {
        "name": "បាញ់តាមចិត្ត",
-       "desc": "សំណួរមួយមានពេល ១៥ វិនាទី (សរសេរ៖ ពីរដង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ១០ វិនាទី ហើយខុសម្ដង ខាត 28 PV។ ពេលសល់ពាក់កណ្ដាល៖ កងកិត្តិយស។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
+       "desc": "សំណួរមួយមានពេលយ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ រៀងរាល់ ៤ សំណួរ កាំភ្លើងធំ៖ ពេលថយមួយភាគបី ហើយខុសម្ដង ខាត 28 PV។ ពេលសល់ពាក់កណ្ដាល៖ កងកិត្តិយស។ ពីរដងមុនវាដួល អ្នកយាម ២ មកជួយវា។ ម្នាក់ៗធ្វើឲ្យអ្នកខាត 3 PV ក្នុងមួយសំណួរ ហើយការពារវា៖ ឆ្លើយត្រូវម្ដង អ្នកយាមម្នាក់ដួល។"
       }
      },
      "loot": [
@@ -9217,16 +9200,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Archives en feu",
-      "desc": "L'énoncé brûle : il s'efface au bout de 7 secondes. Lis vite, puis réponds de mémoire. À la moitié du combat, tout change. Archives en feu : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "desc": "L'énoncé brûle : il s'efface dès que tu as eu le temps de le lire. Réponds de mémoire. À la moitié du combat, tout change. Archives en feu : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
       "list": [
        {
         "id": "fade",
         "name": "Archives en feu",
         "sec": 7,
-        "desc": "L'énoncé brûle : il s'efface au bout de 7 secondes. Lis vite, puis réponds de mémoire.",
+        "desc": "L'énoncé brûle : il s'efface dès que tu as eu le temps de le lire. Réponds de mémoire.",
         "km": {
          "name": "ឯកសារឆេះ",
-         "desc": "សំណួរឆេះ៖ វាបាត់ក្រោយ ៧ វិនាទី។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+         "desc": "សំណួរឆេះ៖ វាបាត់ ពេលអ្នកអានចប់។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
         }
        },
        {
@@ -9244,7 +9227,7 @@
       ],
       "km": {
        "name": "ឯកសារឆេះ",
-       "desc": "សំណួរឆេះ៖ វាបាត់ក្រោយ ៧ វិនាទី។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ឯកសារឆេះ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+       "desc": "សំណួរឆេះ៖ វាបាត់ ពេលអ្នកអានចប់។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ឯកសារឆេះ។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
       }
      },
      "loot": [
@@ -9293,10 +9276,10 @@
         "name": "Balnazzar démasqué",
         "after": 11,
         "dmg": 12,
-        "desc": "Au-delà de 11 secondes, le sommeil te gagne : −12 PV.",
+        "desc": "À la fin du chrono, le sommeil te gagne : −12 PV.",
         "km": {
          "name": "Balnazzar",
-         "desc": "លើស ១១ វិនាទី អ្នកងងុយ៖ −12 PV។"
+         "desc": "ក្រោយអស់ពេល អ្នកងងុយ៖ −12 PV។"
         },
         "from": 0.5
        },
@@ -9316,10 +9299,10 @@
         "from": 0.25
        }
       ],
-      "desc": "Tant qu'il joue le croisé, chaque erreur t'étourdit : réponses bloquées 3 secondes à la question suivante. À la moitié de sa vie, le masque tombe : Balnazzar t'endort si tu tardes plus de 11 secondes (−12 PV). Au dernier quart : Rires en chaine. Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
+      "desc": "Tant qu'il joue le croisé, chaque erreur t'étourdit : réponses bloquées 3 secondes à la question suivante. À la moitié de sa vie, le masque tombe : Balnazzar t'endort si tu n'as pas répondu à la fin du chrono (−12 PV). Au dernier quart : Rires en chaine. Les erreurs à la suite font de plus en plus mal (20, 35, puis 50 PV). Une bonne réponse remet le compteur à zéro.",
       "km": {
        "name": "របាំងរបស់ Dathrohan",
-       "desc": "ពេលគាត់នៅជា Dathrohan ខុសម្ដង អ្នកវិលមុខ៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល របាំងធ្លាក់៖ បើអ្នកយឺតលើស ១១ វិនាទី Balnazzar ធ្វើឲ្យអ្នកងងុយ (−12 PV)។ ពេលសល់មួយភាគបួន៖ សំណើចជាប់គ្នា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
+       "desc": "ពេលគាត់នៅជា Dathrohan ខុសម្ដង អ្នកវិលមុខ៖ ចម្លើយបន្ទាប់បិទ ៣ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល របាំងធ្លាក់៖ បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ Balnazzar ធ្វើឲ្យអ្នកងងុយ (−12 PV)។ ពេលសល់មួយភាគបួន៖ សំណើចជាប់គ្នា។ ខុសជាប់គ្នា កាន់តែឈឺ (20, 35 រួច 50 PV)។ ឆ្លើយត្រូវម្ដង ចាប់ផ្ដើមពីដើមវិញ។"
       }
      },
      "loot": [
@@ -9357,17 +9340,17 @@
      "mechanic": {
       "id": "phases",
       "name": "Pièges de sable",
-      "desc": "Au bout de 8 secondes, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite. À la moitié du combat, tout change. Blessure mortelle : chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
+      "desc": "À la fin du chrono, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite. À la moitié du combat, tout change. Blessure mortelle : chaque erreur laisse une morsure qui se cumule : −2 PV par question et par morsure.",
       "list": [
        {
         "id": "sands",
         "name": "Pièges de sable",
         "after": 8,
         "step": 2,
-        "desc": "Au bout de 8 secondes, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite.",
+        "desc": "À la fin du chrono, le sable avale une réponse, puis une autre toutes les 2 secondes. La bonne peut disparaître aussi : décide-toi vite.",
         "km": {
          "name": "អន្ទាក់ខ្សាច់",
-         "desc": "ក្រោយ ៨ វិនាទី ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។"
+         "desc": "ក្រោយអស់ពេល ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។"
         }
        },
        {
@@ -9384,7 +9367,7 @@
       ],
       "km": {
        "name": "អន្ទាក់ខ្សាច់",
-       "desc": "ក្រោយ ៨ វិនាទី ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។ ពេលសល់ពាក់កណ្ដាល៖ របួសជ្រៅ។ ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
+       "desc": "ក្រោយអស់ពេល ខ្សាច់លេបចម្លើយមួយ រួចមួយទៀតរៀងរាល់ ២ វិនាទី។ ចម្លើយត្រូវក៏អាចបាត់ដែរ៖ សម្រេចឲ្យលឿន។ ពេលសល់ពាក់កណ្ដាល៖ របួសជ្រៅ។ ខុសម្ដង វាខាំម្ដង៖ ខាត 2 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។"
       }
      },
      "loot": [
@@ -9646,7 +9629,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction de Gehennas",
-      "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV. À la moitié du combat, tout change. Ombre brulante : au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+      "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV. À la moitié du combat, tout change. Ombre brulante : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
       "list": [
        {
         "id": "plague",
@@ -9663,17 +9646,17 @@
         "id": "fade",
         "name": "Ombre brulante",
         "sec": 6,
-        "desc": "Au bout de 6 secondes, la question s'efface : réponds de mémoire.",
+        "desc": "La question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
         "km": {
          "name": "ស្រមោលក្ដៅ",
-         "desc": "ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+         "desc": "ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "បណ្ដាសា Gehennas",
-       "desc": "ការព្យាបាលបានតែពាក់កណ្ដាល ហើយខុសម្ដង ខាត 26 PV។ ពេលសល់ពាក់កណ្ដាល៖ ស្រមោលក្ដៅ។ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
+       "desc": "ការព្យាបាលបានតែពាក់កណ្ដាល ហើយខុសម្ដង ខាត 26 PV។ ពេលសល់ពាក់កណ្ដាល៖ ស្រមោលក្ដៅ។ ពេលអ្នកអានចប់ សំណួររលាយបាត់៖ ឆ្លើយដោយការចងចាំ។"
       }
      },
      "loot": [
@@ -9809,7 +9792,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Bombe vivante",
-      "desc": "Toutes les 3 questions, tu deviens la bombe : réponds dans les 11 secondes, sinon −15 PV. À la moitié du combat, tout change. Inferno : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
+      "desc": "Toutes les 3 questions, tu deviens la bombe : réponds avant la fin du chrono, sinon −15 PV. À la moitié du combat, tout change. Inferno : les réponses s'embrasent l'une après l'autre, toutes les 2 secondes. Touche une réponse qui brule, et tu perds 12 PV.",
       "list": [
        {
         "id": "livebomb",
@@ -9817,10 +9800,10 @@
         "every": 3,
         "sec": 11,
         "dmg": 15,
-        "desc": "Toutes les 3 questions, tu deviens la bombe : réponds dans les 11 secondes, sinon −15 PV.",
+        "desc": "Toutes les 3 questions, tu deviens la bombe : réponds avant la fin du chrono, sinon −15 PV.",
         "km": {
          "name": "គ្រាប់បែករស់",
-         "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយមុនអស់ពេល បើមិនទាន់ ខាត 15 PV។"
         }
        },
        {
@@ -9838,7 +9821,7 @@
       ],
       "km": {
        "name": "គ្រាប់បែករស់",
-       "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងគ្រប់ទិស។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
+       "desc": "រៀងរាល់ ៣ សំណួរ អ្នកក្លាយជាគ្រាប់បែក៖ ឆ្លើយមុនអស់ពេល បើមិនទាន់ ខាត 15 PV។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងគ្រប់ទិស។ ចម្លើយឆេះម្ដងមួយ រៀងរាល់ ២ វិនាទី។ បើអ្នកចុចចម្លើយដែលកំពុងឆេះ អ្នកខាត 12 PV។"
       }
      },
      "loot": [
@@ -10055,19 +10038,19 @@
        {
         "id": "nova",
         "name": "Colère de Ragnaros",
-        "seconds": 13,
-        "desc": "13 secondes par question (le double pour écrire).",
+        "desc": "Un chrono serré à chaque question : 25 secondes au moins, plus si elle est longue.",
         "km": {
          "name": "កំហឹង Ragnaros",
-         "desc": "សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ២៥ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។"
         },
-        "from": 0.34
+        "from": 0.34,
+        "pace": 0.84
        }
       ],
-      "desc": "Au début, la lave lèche les réponses : attends que la tienne ne brûle plus pour la toucher (sinon −10 PV). Aux deux tiers, il plonge et envoie ses fils des flammes. Au dernier tiers, sa colère éclate : 13 secondes par question (le double pour écrire).",
+      "desc": "Au début, la lave lèche les réponses : attends que la tienne ne brûle plus pour la toucher (sinon −10 PV). Aux deux tiers, il plonge et envoie ses fils des flammes. Au dernier tiers, sa colère éclate : un chrono serré à chaque question.",
       "km": {
        "name": "ម្ចាស់ភ្លើង",
-       "desc": "ដំបូង ភ្លើងឆេះលើចម្លើយ៖ ចាំវារលត់សឹមចុច (បើមិនអញ្ចឹង −10 PV)។ ពេលសល់ពីរភាគបី គាត់មុជ ហើយបញ្ជូនកូនភ្លើង។ ចុងក្រោយ គាត់ខឹងខ្លាំង៖ សំណួរមួយមានពេល ១៣ វិនាទី (សរសេរ៖ ពីរដង)។"
+       "desc": "ដំបូង ភ្លើងឆេះលើចម្លើយ៖ ចាំវារលត់សឹមចុច (បើមិនអញ្ចឹង −10 PV)។ ពេលសល់ពីរភាគបី គាត់មុជ ហើយបញ្ជូនកូនភ្លើង។ ចុងក្រោយ គាត់ខឹងខ្លាំង៖ សំណួរនីមួយៗមានពេលខ្លី។"
       }
      },
      "loot": [
@@ -10129,10 +10112,10 @@
         "every": 3,
         "sec": 11,
         "dmg": 15,
-        "desc": "Toutes les 3 questions : réponds dans les 11 secondes, sinon −15 PV.",
+        "desc": "Toutes les 3 questions : réponds avant la fin du chrono, sinon −15 PV.",
         "km": {
          "name": "ព្រួសភ្លើង",
-         "desc": "រៀងរាល់ ៣ សំណួរ៖ ឆ្លើយក្នុង ១១ វិនាទី បើមិនទាន់ ខាត 15 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ៖ ឆ្លើយមុនអស់ពេល បើមិនទាន់ ខាត 15 PV។"
         },
         "from": 0.67
        },
@@ -10148,10 +10131,10 @@
         "from": 0.34
        }
       ],
-      "desc": "Au sol, sa queue balaie : chaque erreur alourdit la suivante (15, 25, puis 35 PV). Aux deux tiers, elle s'envole : toutes les 3 questions, un souffle profond, réponds dans les 11 secondes (sinon −15 PV). Au dernier tiers, elle atterrit et sa peur mélange les réponses.",
+      "desc": "Au sol, sa queue balaie : chaque erreur alourdit la suivante (15, 25, puis 35 PV). Aux deux tiers, elle s'envole : toutes les 3 questions, un souffle profond, réponds avant la fin du chrono (sinon −15 PV). Au dernier tiers, elle atterrit et sa peur mélange les réponses.",
       "km": {
        "name": "ម្ដាយនាគ",
-       "desc": "នៅលើដី កន្ទុយនាងវាយ៖ ខុសម្ដងៗ កាន់តែឈឺ (15, 25 រួច 35 PV)។ ពេលសល់ពីរភាគបី នាងហោះ៖ រៀងរាល់ ៣ សំណួរ នាងព្រួសភ្លើង ឆ្លើយក្នុង ១១ វិនាទី (បើមិនទាន់ −15 PV)។ ចុងក្រោយ នាងចុះមក ហើយអ្នកភ័យ៖ ចម្លើយប្ដូរកន្លែង។"
+       "desc": "នៅលើដី កន្ទុយនាងវាយ៖ ខុសម្ដងៗ កាន់តែឈឺ (15, 25 រួច 35 PV)។ ពេលសល់ពីរភាគបី នាងហោះ៖ រៀងរាល់ ៣ សំណួរ នាងព្រួសភ្លើង ឆ្លើយមុនអស់ពេល (បើមិនទាន់ −15 PV)។ ចុងក្រោយ នាងចុះមក ហើយអ្នកភ័យ៖ ចម្លើយប្ដូរកន្លែង។"
       }
      },
      "loot": [
@@ -10243,7 +10226,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Venin de serpent",
-      "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure. À la moitié du combat, tout change. Nid de vipères : si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+      "desc": "Chaque erreur ajoute un poison qui se cumule : −1 PV par question et par morsure. À la moitié du combat, tout change. Nid de vipères : si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes.",
       "list": [
        {
         "id": "stackpoison",
@@ -10261,17 +10244,17 @@
         "after": 6,
         "step": 2,
         "dmg": 3,
-        "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), les molosses mordent : 3 PV toutes les 2 secondes.",
+        "desc": "Si tu n'as pas répondu à la fin du chrono, les molosses mordent : 3 PV toutes les 2 secondes.",
         "km": {
          "name": "សំបុកពស់",
-         "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+         "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "ពិសពស់",
-       "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។ ពេលសល់ពាក់កណ្ដាល៖ សំបុកពស់។ បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+       "desc": "ខុសម្ដង ពិសកើនឡើង៖ ខាត 1 PV ក្នុងមួយសំណួរ សម្រាប់ការខាំនីមួយៗ។ ពេលសល់ពាក់កណ្ដាល៖ សំបុកពស់។ បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
       }
      },
      "loot": [
@@ -10465,16 +10448,16 @@
      "mechanic": {
       "id": "phases",
       "name": "Disparition",
-      "desc": "L'énoncé s'efface au bout de 7 secondes : lis vite, puis réponds de mémoire. À la moitié du combat, tout change. Griffes : chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
+      "desc": "L'énoncé s'efface dès que tu as eu le temps de le lire : réponds de mémoire. À la moitié du combat, tout change. Griffes : chaque erreur ouvre une plaie : tu perds 1 PV toutes les 2 secondes jusqu'à ta prochaine bonne réponse.",
       "list": [
        {
         "id": "fade",
         "name": "Disparition",
         "sec": 7,
-        "desc": "L'énoncé s'efface au bout de 7 secondes : lis vite, puis réponds de mémoire.",
+        "desc": "L'énoncé s'efface dès que tu as eu le temps de le lire : réponds de mémoire.",
         "km": {
          "name": "បាត់ខ្លួន",
-         "desc": "សំណួរបាត់ក្រោយ ៧ វិនាទី៖ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+         "desc": "សំណួរបាត់ ពេលអ្នកអានចប់៖ ឆ្លើយតាមការចងចាំ។"
         }
        },
        {
@@ -10491,7 +10474,7 @@
       ],
       "km": {
        "name": "បាត់ខ្លួន",
-       "desc": "សំណួរបាត់ក្រោយ ៧ វិនាទី៖ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ក្រញ៉ាំ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
+       "desc": "សំណួរបាត់ ពេលអ្នកអានចប់៖ ឆ្លើយតាមការចងចាំ។ ពេលសល់ពាក់កណ្ដាល៖ ក្រញ៉ាំ។ ខុសម្ដង របួសបើក៖ អ្នកខាត 1 PV រៀងរាល់ ២ វិនាទី រហូតដល់ចម្លើយត្រូវបន្ទាប់។"
       }
      },
      "loot": [
@@ -10711,7 +10694,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Montée d'adrénaline",
-      "desc": "Tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde. À la moitié du combat, tout change. Dernière flamme : toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+      "desc": "Tes bonnes réponses frappent deux fois, mais tu brûles : 2 PV par seconde. À la moitié du combat, tout change. Dernière flamme : toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
       "list": [
        {
         "id": "adrenaline",
@@ -10729,17 +10712,17 @@
         "every": 3,
         "sec": 12,
         "dmg": 14,
-        "desc": "Toutes les 3 questions, il t'enflamme : réponds dans les 12 secondes pour éteindre le feu, sinon −14 PV.",
+        "desc": "Toutes les 3 questions, il t'enflamme : réponds avant la fin du chrono pour éteindre le feu, sinon −14 PV.",
         "km": {
          "name": "ភ្លើងចុងក្រោយ",
-         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+         "desc": "រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
         },
         "from": 0.5
        }
       ],
       "km": {
        "name": "កម្លាំងផ្ទុះ",
-       "desc": "ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចុងក្រោយ។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយក្នុង ១២ វិនាទី ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
+       "desc": "ចម្លើយត្រូវវាយពីរដង តែអ្នកឆេះ៖ 2 PV រាល់វិនាទី។ ពេលសល់ពាក់កណ្ដាល៖ ភ្លើងចុងក្រោយ។ រៀងរាល់ ៣ សំណួរ វាដុតអ្នក៖ ឆ្លើយមុនអស់ពេល ដើម្បីពន្លត់ បើមិនទាន់ ខាត 14 PV។"
       }
      },
      "loot": [
@@ -11002,12 +10985,12 @@
        {
         "id": "nova",
         "name": "Déchirure temporelle",
-        "seconds": 12,
-        "desc": "12 secondes par question (le double pour écrire).",
+        "desc": "Un chrono serré à chaque question : 25 secondes au moins, plus si elle est longue.",
         "km": {
          "name": "ពេលវេលារហែក",
-         "desc": "សំណួរមួយមានពេល ១២ វិនាទី (សរសេរ៖ ពីរដង)។"
-        }
+         "desc": "សំណួរមួយមានពេលយ៉ាងតិច ២៥ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។"
+        },
+        "pace": 0.84
        },
        {
         "id": "fog",
@@ -11015,17 +10998,17 @@
         "sec": 3,
         "within": 6,
         "perSec": 2,
-        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
         "km": {
          "name": "ដង្ហើមអ័ព្ទ",
-         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
         }
        }
       ],
-      "desc": "Toutes les 4 questions, un autre souffle : givre (une erreur gèle les réponses suivantes), acide (chaque erreur te ronge, 1 PV toutes les 2 secondes), puis temps (12 secondes par question). Souffle de brume : les réponses restent 3 secondes dans la brume. Réponds ensuite en moins de 6 secondes (le double pour écrire), sinon tu étouffes : −2 PV par seconde.",
+      "desc": "Toutes les 4 questions, un autre souffle : givre (une erreur gèle les réponses suivantes), acide (chaque erreur te ronge, 1 PV toutes les 2 secondes), puis temps (un chrono serré à chaque question). Souffle de brume : les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
       "km": {
        "name": "ភ្លើងប្រាំពណ៌",
-       "desc": "រៀងរាល់ ៤ សំណួរ ប្ដូរម្ដង៖ ទឹកកក (ខុសម្ដង ចម្លើយបន្ទាប់កក) អាស៊ីត (ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី) រួចពេលវេលា (១២ វិនាទីក្នុងមួយសំណួរ)។ ដង្ហើមអ័ព្ទ៖ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុន ៦ វិនាទី បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
+       "desc": "រៀងរាល់ ៤ សំណួរ ប្ដូរម្ដង៖ ទឹកកក (ខុសម្ដង ចម្លើយបន្ទាប់កក) អាស៊ីត (ខុសម្ដង ខាត 1 PV រៀងរាល់ ២ វិនាទី) រួចពេលវេលា (សំណួរនីមួយៗមានពេលខ្លី)។ ដង្ហើមអ័ព្ទ៖ ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ គិតក្នុងក្បាលសិន។ បន្ទាប់មក ឆ្លើយមុនអស់ពេល បើមិនអញ្ចឹង ខាត 2 PV រាល់វិនាទី។"
       }
      },
      "loot": [
@@ -11073,10 +11056,10 @@
         "id": "edict",
         "name": "Appel des classes",
         "every": 2,
-        "desc": "Toutes les 2 questions, un ordre : répondre en moins de 12 secondes (sinon 12 PV), erreurs doublées, ou pouvoir interdit.",
+        "desc": "Toutes les 2 questions, un ordre : répondre avant la fin du chrono (sinon 12 PV), erreurs doublées, ou pouvoir interdit.",
         "km": {
          "name": "បញ្ជាថ្នាក់",
-         "desc": "រៀងរាល់ ២ សំណួរ បញ្ជាមួយ៖ ឆ្លើយមុន ១២ វិនាទី (បើមិនទាន់ 12 PV) ខុសខាតពីរដង ឬហាមប្រើអំណាច។"
+         "desc": "រៀងរាល់ ២ សំណួរ បញ្ជាមួយ៖ ឆ្លើយមុនអស់ពេល (បើមិនទាន់ 12 PV) ខុសខាតពីរដង ឬហាមប្រើអំណាច។"
         },
         "from": 0.67
        },
@@ -11092,7 +11075,7 @@
         "from": 0.34
        }
       ],
-      "desc": "D'abord ses drakônides : 2 gardes, 2 PV chacun par question. Aux deux tiers, il provoque ta classe : toutes les 2 questions, un nouvel ordre (répondre vite, erreurs doublées, pouvoir interdit). Au dernier tiers, il relève les os : chaque erreur fait surgir un squelette (1 PV par question).",
+      "desc": "D'abord ses drakônides : 2 gardes, 2 PV chacun par question. Aux deux tiers, il provoque ta classe : toutes les 2 questions, un nouvel ordre (répondre à temps, erreurs doublées, pouvoir interdit). Au dernier tiers, il relève les os : chaque erreur fait surgir un squelette (1 PV par question).",
       "km": {
        "name": "ម្ចាស់ស្លាបខ្មៅ",
        "desc": "ដំបូង អ្នកយាម ២ នាក់ ម្នាក់ៗ 2 PV ក្នុងមួយសំណួរ។ ពេលសល់ពីរភាគបី គាត់បញ្ជាថ្នាក់របស់អ្នក៖ រៀងរាល់ ២ សំណួរ បញ្ជាថ្មី (ឆ្លើយលឿន ខុសខាតពីរដង ហាមប្រើអំណាច)។ ចុងក្រោយ គាត់ដាស់ឆ្អឹង៖ ខុសម្ដង គ្រោងឆ្អឹងមួយក្រោក (1 PV ក្នុងមួយសំណួរ)។"
@@ -11292,10 +11275,10 @@
     "after": 6,
     "step": 2,
     "dmg": 3,
-    "desc": "Si tu n'as pas répondu au bout de 6 secondes (12 pour écrire), sa bête te mord : 3 PV toutes les 2 secondes.",
+    "desc": "Si tu n'as pas répondu à la fin du chrono, sa bête te mord : 3 PV toutes les 2 secondes.",
     "km": {
      "name": "ដៃគូចាស់របស់គាត់",
-     "desc": "បើមិនឆ្លើយក្នុង ៦ វិនាទី (បើសរសេរ ១២) ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
+     "desc": "បើអស់ពេល ហើយអ្នកមិនទាន់ឆ្លើយ ឆ្កែខាំ៖ 3 PV រៀងរាល់ ២ វិនាទី។"
     }
    },
    "druid": {
@@ -11305,10 +11288,10 @@
     "within": 8,
     "n": 4,
     "max": 4,
-    "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste en moins de 8 secondes (le double pour écrire), sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
+    "desc": "Réponses bloquées 2 secondes. Réponds ensuite juste avant la fin du chrono, sinon une dose de venin reste dans ton sang : −4 PV par dose à chaque question. Une réponse juste et rapide en retire une.",
     "km": {
      "name": "វល្លិ៍",
-     "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក អ្នកមាន ៨ វិនាទី ដើម្បីឆ្លើយឲ្យត្រូវ។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
+     "desc": "ចម្លើយបិទ ២ វិនាទី។ បន្ទាប់មក ឆ្លើយឲ្យត្រូវ មុនអស់ពេល។ បើមិនអញ្ចឹង ពិសនៅក្នុងខ្លួន៖ ខាត 4 PV រាល់សំណួរ។ ឆ្លើយត្រូវ ហើយលឿន ពិសថយ។"
     }
    }
   },
@@ -11327,10 +11310,10 @@
    "id": "fade",
    "name": "L'oubli",
    "sec": 6,
-   "desc": "Son oubli te gagne : au bout de 6 secondes, la question s'efface. Réponds de mémoire.",
+   "desc": "Son oubli te gagne : la question s'efface dès que tu as eu le temps de la lire. Réponds de mémoire.",
    "km": {
     "name": "ការភ្លេច",
-    "desc": "ការភ្លេចរបស់វាចូលក្នុងក្បាលអ្នក៖ ក្រោយ ៦ វិនាទី សំណួររលាយបាត់។ ឆ្លើយដោយការចងចាំ។"
+    "desc": "ការភ្លេចរបស់វាចូលក្នុងក្បាលអ្នក៖ ពេលអ្នកអានចប់ សំណួររលាយបាត់។ ឆ្លើយដោយការចងចាំ។"
    },
    "from": 0.34
   }

@@ -201,11 +201,11 @@
     "id": "roar",
     "name": "Rumeur panique",
     "win": "tu demandes la source : riposte double",
-    "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)",
+    "lose": "la peur te presse, et la question suivante a un chrono court, juste le temps de bien lire et de répondre",
     "km": {
      "name": "ពាក្យធ្វើឲ្យភ័យ",
      "win": "អ្នកសួររកប្រភព៖ វាយតបពីរដង",
-     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលតែ ៨ វិនាទី (យូរជាងនេះ បើត្រូវសរសេរ)"
+     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលខ្លី ល្មមអាន ហើយឆ្លើយ"
     }
    }
   },

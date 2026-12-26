@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.118.0 — Le temps de lire
+*26 décembre 2026*
+
+- Derniers boss des donjons : le chrono passe de 15 secondes à 30 au minimum, et il s'allonge quand la question est longue. Il compte ce qu'il y a à lire, à écouter et à écrire. Un dialogue laisse en général 35 à 45 secondes, une dictée 45 à 65.
+- Les variantes plus rapides (bombe de Thermojoncteur, Évasion de Bazil Thredd, deuxième moitié d'Arugal…) retirent un tiers du temps, mais il en reste toujours assez pour tout lire une fois.
+- Même règle pour les autres boss, les élites et les raids : sommeil, molosses, brume, venin, souffle, décrets… ne tombent plus avant que tu aies pu lire. Le temps restant s'affiche.
+- Mutanus et les boss qui effacent la question attendent maintenant que tu aies eu le temps de la lire.
+- Les bonus « secondes de plus aux chronos » (plats, équipement, talents, totem) marchent aussi contre les derniers boss : ils y étaient ignorés.
+- Gnomeregan : la question de la bombe s'affichait sur une demi-largeur d'écran. Corrigé.
+
 ## 0.117.0 — Fin de l'écran noir à l'ouverture
 *25 décembre 2026*
 

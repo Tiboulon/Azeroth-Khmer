@@ -1521,11 +1521,11 @@
     "id": "roar",
     "name": "Quinte radioactive",
     "win": "tu retiens ton souffle : riposte double",
-    "lose": "la peur te presse, et la question suivante n'a que 8 secondes (plus pour écrire)",
+    "lose": "la peur te presse, et la question suivante a un chrono court, juste le temps de bien lire et de répondre",
     "km": {
      "name": "ក្អកពុល",
      "win": "អ្នកទប់ដង្ហើម៖ វាយតបពីរដង",
-     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលតែ ៨ វិនាទី (យូរជាងនេះ បើត្រូវសរសេរ)"
+     "lose": "អ្នកភ័យ ហើយសំណួរបន្ទាប់មានពេលខ្លី ល្មមអាន ហើយឆ្លើយ"
     }
    },
    "H": {

@@ -200,8 +200,8 @@ body[data-f="A"] .rk{background:linear-gradient(180deg,#22396e,#14244a)}
 .keym{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.keym .card{border-color:#ffd24a}
 /* Capacités signatures des boss */
 #ex.molten .ex{border:2px solid #ff5a1f;box-shadow:0 0 18px #ff5a1f88}
-#ex.bomb .ex{border:2px solid #ffcf3a;box-shadow:0 0 18px #ffcf3a88}
-#ex.molten .ex,#ex.bomb .ex{padding:16px 14px 14px;border-radius:14px;margin-top:8px}
+#ex.bombq .ex{border:2px solid #ffcf3a;box-shadow:0 0 18px #ffcf3a88}
+#ex.molten .ex,#ex.bombq .ex{padding:16px 14px 14px;border-radius:14px;margin-top:8px}
 .mflag{text-align:center;font-weight:700;font-size:.9rem;margin:6px 0 12px;padding:0 8px;color:#ffb38a}
 #ex.rooted .opt,#ex.rooted .tile,#ex.rooted input,#ex.rooted [data-check]{pointer-events:none;opacity:.35;filter:sepia(1) hue-rotate(60deg)}
 #ex.faded .prompt,#ex.faded .ctx,#ex.faded .bubble,#ex.faded .bigq{visibility:hidden}
