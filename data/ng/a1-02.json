@@ -1529,7 +1529,7 @@
     "id": "cleave",
     "name": "Pieu acéré",
     "win": "tu esquives le pieu : riposte double",
-    "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions",
+    "lose": "l'entaille t'empêche de régénérer tes points de vie pendant 3 questions",
     "km": {
      "name": "បង្គោលស្រួច",
      "win": "អ្នកគេចពីបង្គោល៖ វាយតបពីរដង",

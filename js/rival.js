@@ -2,7 +2,7 @@
 // Textes : data/ng/story.json. Le français est dessous, sauf en Hardcore : khmer seul.
 import { D, saveLocal } from './game.js';
 import { scenes, sceneList } from './ng.js';
-import { $, $$, esc, speak, voiceEnd, hasAudio, shuffle, sfx } from './core.js';
+import { $, $$, esc, moul, speak, voiceEnd, hasAudio, shuffle, sfx } from './core.js';
 import { kmHTML } from './ex.js';
 import { icon } from './icons.js';
 import { portrait } from './portraits.js';
@@ -95,7 +95,7 @@ export function playScene(c, id) {
   setArt(S.art); // « Passer » s'arrête sur un choix qui compte pour la suite
   $e('.rvskip').onclick = () => { const i = S.must && first ? Q.findIndex(b => b.pick === S.must) : -1; if (i > 0) { Q.splice(0, i); return next(); } if (i < 0) end(true); };
   if (ch) {
-    $e('.rvmid').innerHTML = `<div class="rvtitle"><small>${fr ? `Chapitre ${ch}` : `ជំពូក ${'០១២៣៤៥៦៧៨៩'[ch]}`}</small><h1 class="km">${S.km}</h1>${!fr ? '' : `<p data-trtxt>${esc(r.sex === 'f' && S.titleF || S.title)}</p>`}</div>`;
+    $e('.rvmid').innerHTML = `<div class="rvtitle"><small>${fr ? `Chapitre ${ch}` : `ជំពូក ${'០១២៣៤៥៦៧៨៩'[ch]}`}</small><h1 class="km">${moul(S.km)}</h1>${!fr ? '' : `<p data-trtxt>${esc(r.sex === 'f' && S.titleF || S.title)}</p>`}</div>`;
     $e('.rvbox').innerHTML = '<div class="rvgo"><button class="btn grow" data-n>Commencer</button></div>'; $e('[data-n]').onclick = () => { setShow('-'); next(); };
   } else { setShow('-'); next(); }
   return P;

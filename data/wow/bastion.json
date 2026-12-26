@@ -145,7 +145,7 @@
    "icon": "barracks",
    "feature": "barracks",
    "req": "hall",
-   "desc": "Recrute des compagnons, constitue ton escouade de champ de bataille et équipe-la avec les objets que ton héros ne porte pas. Chaque niveau accueille plus de recrues.",
+   "desc": "Engage des recrues, constitue ton escouade de champ de bataille et équipe-la avec les objets que ton héros ne porte pas. Chaque niveau accueille plus de recrues.",
    "levels": [
     {
      "cost": {
@@ -853,7 +853,7 @@
     "A": "j_turtle",
     "H": "j_turtle"
    },
-   "how": "Journal de pêche complet, toutes les espèces en version brillante",
+   "how": "Journal de pêche complet, toutes les espèces en version shiny",
    "need": {
     "prof": "fishing"
    },
@@ -869,7 +869,7 @@
     "A": "g_velociraptor",
     "H": "g_velociraptor"
    },
-   "how": "Arbre d'Héritage, Rares d'Azeroth : les 12 créatures rares de la partie A2",
+   "how": "Arbre d'Héritage, Rares d'Azeroth : les 12 créatures rares de l'acte 2",
    "need": {
     "her": "rare"
    },

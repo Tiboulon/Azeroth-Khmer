@@ -80,12 +80,12 @@ export function craftView(c, tb) {
   if (!c.craft) return fairView(c);
   if (tb) ctab = tb; const k = c.craft, m = X(k.id), cap = craftCap(c), tier = craftTier(c), nx = [75, 150, 225, 300].find(x => k.sk < x) || 300; orders(c);
   const B = bLevel(c, 'forge'); if (B && !k.day.stock) { k.day.stock = 1; const n = B >= 3 ? 3 : 2, key = modeOf(c) && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; saveLocal(); setTimeout(() => toast(`Atelier : ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])}`), 300); }
-  const extra = { alch: [['book', 'Grimoire']], forge: [['own', 'Arme'], ['book', 'Recueil']], ench: [['own', 'Runes'], ['book', 'Codex']], cout: [['own', 'Tenue'], ['book', 'Clients']], inge: [['own', 'Gadgets'], ['book', 'Machines']] }[k.id];
+  const extra = { alch: [['book', 'Carnet']], forge: [['own', 'Arme'], ['book', 'Recueil']], ench: [['own', 'Runes'], ['book', 'Codex']], cout: [['own', 'Tenue'], ['book', 'Clients']], inge: [['own', 'Gadgets'], ['book', 'Machines']] }[k.id];
   const body = ctab === 'way' ? wayHTML(c, m) : ctab === 'own' || ctab === 'book' ? ownHTML(c, m) : recHTML(c, m);
   page(c, `<div class="cratelier" style="--c:${m.b}"><button class="btn ghost small" data-pback>← Métiers</button>
     ${headCard(icon(m.ic, { size: 46, color: m.b, bg: '#1c1712' }), m.nm, `${['Apprenti', 'Compagnon', 'Expert', 'Artisan', 'Maître'][tier]} · ${k.sk} / ${nx}`, { bar: k.sk / nx * 100, col: m.b, help: 'data-chelp' })}
     <div class="crmats">${m.mat.map(([n, i, col], j) => j && !modeOf(c) ? '' : `<span>${bare(i, col, 22)} <b>${c.bag['cr' + (j + 1)] || 0}</b> ${esc(n)}</span>`).join('')}</div>
-    ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : la partie A2 te mènera jusqu\'à 300.</p>' : ''}
+    ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : l\'acte 2 te mènera jusqu\'à 300.</p>' : ''}
     ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], ...extra, ['way', k.id === 'inge' ? 'Voie' : 'Ma voie']])}${body}</div>`);
   $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus exigeante. À trois étoiles, elle est maîtrisée : un matériau de moins, et un effet plus fort ou plus long.</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li><li>Les matériaux se gagnent en apprenant : quêtes, révisions, élites et boss.</li></ul>`, [{ t: 'Compris' }]));
   $$('[data-crt]').forEach(b => b.onclick = () => { ctab = b.dataset.crt; keepScroll(() => craftView(c)); });
@@ -182,7 +182,7 @@ function ownHTML(c, m) {
   const k = c.craft, no = t => `<div class="panel center"><p class="muted">${t}</p></div>`;
   if (k.id === 'alch') {
     const W = CR().words, n = W.filter(w => k.book[w.km]).length;
-    return `<p class="small center">${n} mélanges sur ${W.length}. Les mots secrets se trouvent en essayant des couples au hasard.</p>${milesHTML(CR().book, n)}
+    return `<p class="small center">${n} mélanges sur ${W.length} dans ton carnet. Les mots secrets se trouvent en essayant des couples au hasard.</p>${milesHTML(CR().book, n)}
       ${[1, 2, 3, 4].map(b => { const L = W.filter(w => w.band === b); return `<h3>${['', 'Premiers mélanges', 'Mélanges de compagnon', 'Mélanges d\'expert', 'Mélanges d\'artisan'][b]} <small class="muted">${L.filter(w => k.book[w.km]).length}/${L.length}</small></h3><div class="crbook">${L.map(w => k.book[w.km] ? `<button class="on" data-kmsay="${esc(w.km)}"><b class="km">${w.km}</b><small>${esc(w.fr)}</small><i>${w.a[1]} + ${w.b[1]}</i></button>` : '<div>?</div>').join('')}</div>`; }).join('')}`;
   }
   if (ctab === 'book' && k.id !== 'ench') return colHTML(c);
@@ -279,7 +279,7 @@ function alch(c, o) {
     frame(X('alch'), o.title || 'L\'alambic', `<p class="crask"></p><div class="alc"><svg viewBox="0 0 250 230"><path d="M100 12h50v58l52 88a38 38 0 0 1-33 57H81a38 38 0 0 1-33-57l52-88z" fill="#ffffff14" stroke="#d9e8dc" stroke-width="4"/><path id="liq" d="M71 122h108l23 40a36 36 0 0 1-33 51H81a36 36 0 0 1-33-51z" fill="#3b7a56"/><rect x="92" y="4" width="66" height="14" rx="6" fill="#a8763f"/></svg><div class="in km"></div></div><p class="crmsg"></p><div class="crtiles" data-al></div>`, () => done(null));
     const liq = v => $('#liq') && ($('#liq').style.fill = v), inn = t => { $('.alc .in').innerHTML = t; }, ask = t => { $('.crask').innerHTML = `${dotsHTML(S.length, k)}<span>${t}</span>`; }, tile = (w, g, x = '') => `<button class="crtile km" data-w="${w}" ${x}>${w}${trl(c, w)}${hard ? '' : `<small>${esc(g)}</small>`}</button>`;
     const learn = w => { const fresh = !book[w.km]; book[w.km] = 1; if (!o.trial && fresh) milestone(c); return fresh; };
-    const next = () => { if (!$('.alc')) return; if (++k === S.length) return done({ q: qOf(err), line: sec ? `${sec} mélange${sec > 1 ? 's' : ''} secret${sec > 1 ? 's' : ''} en plus dans ton grimoire.` : o.trial ? 'Il reste des mélanges secrets : essaie des mots au hasard.' : '' }); deal(); };
+    const next = () => { if (!$('.alc')) return; if (++k === S.length) return done({ q: qOf(err), line: sec ? `${sec} mélange${sec > 1 ? 's' : ''} secret${sec > 1 ? 's' : ''} en plus dans ton carnet de mélanges.` : o.trial ? 'Il reste des mélanges secrets : essaie des mots au hasard.' : '' }); deal(); };
     const deal = () => { pot = []; busy = false; liq('#3b7a56'); ({ mix, taste, fam })[S[k].t](S[k]); };
     function mix({ w }) {
       const T = new Map([[w.a[0], w.a[1]], [w.b[0], w.b[1]]]); shuffle(W.filter(x => o.trial ? ['ផ្ទះបាយ', 'ទឹកកក', 'ទឹកឃ្មុំ'].includes(x.km) : x.band <= top)).forEach(x => [x.a, x.b].forEach(p => { if (T.size < (o.long || st >= 2 ? 10 : 8)) T.set(p[0], p[1]); }));
@@ -290,7 +290,7 @@ function alch(c, o) {
         busy = true; const km = pot.join(''), hit = W.find(x => x.km === km), known = hit && book[km]; await wait(700); if (!$('.alc')) return;
         if (hit) { learn(hit); inn(km); liq('#e0b34a'); say(km); }
         if (hit === w) { sfx('ok'); msg(`<span class="km">${km}</span> : ${esc(hit.fr)}. La potion prend !`, 'ok'); await wait(1500); return next(); }
-        if (hit && !known) { sec++; sfx('loot'); msg(`Mélange secret ! <span class="km">${km}</span> : ${esc(hit.fr)}. Il entre dans ton grimoire.`, 'ok'); await wait(1900); }
+        if (hit && !known) { sec++; sfx('loot'); msg(`Mélange secret ! <span class="km">${km}</span> : ${esc(hit.fr)}. Il entre dans ton carnet.`, 'ok'); await wait(1900); }
         else if (hit) { msg(`${esc(hit.fr)}, tu l'as déjà. On te demande autre chose.`); await wait(1200); }
         else { err++; sfx('ko'); liq('#3a3036'); shake('.alc'); msg(`Pouf ! De la suie plein le visage.${err === 1 ? ' En khmer, le mot principal vient d\'abord : « eau d\'œil ».' : ''}`, 'ko'); await wait(1300); }
         if (!$('.alc')) return; pot = []; busy = false; liq('#3b7a56'); inn('');
@@ -320,7 +320,7 @@ function alch(c, o) {
 function milestone(c) {
   const k = c.craft, n = Object.keys(k.book).length, B = CR().book, g = B.find(x => x[0] === n); if (!g) return;
   if (n === B[0][0]) c.bag.cr1 = (c.bag.cr1 || 0) + 5; if (g[1].startsWith(',') && !k.titles?.includes(g[1])) (k.titles = k.titles || []).push(g[1]); if (n === B[2][0]) k.silver = 1; if (n === B[3][0]) c.bag.potion2 = (c.bag.potion2 || 0) + 5;
-  toast(`Grimoire : ${n} mélanges ! ${esc(g[1].startsWith(',') ? `Titre « ${g[1].slice(2)} »` : g[1])}, ${esc(g[2])}.`, 4500);
+  toast(`Carnet de mélanges : ${n} sur ${CR().words.length} ! ${esc(g[1].startsWith(',') ? `Titre « ${g[1].slice(2)} »` : g[1])}, ${esc(g[2])}.`, 4500);
 }
 // Collections de la Forge, de la Couture et de l'Ingénierie : mots frappés, clients fidèles, machines connues
 const FID = 2, colN = c => c.craft.id === 'forge' ? Object.keys(c.craft.fw || {}).length : Object.values(c.craft.cl || {}).filter(v => v >= FID).length;

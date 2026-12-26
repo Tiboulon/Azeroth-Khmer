@@ -1529,7 +1529,7 @@
     "id": "cleave",
     "name": "Lame du champion",
     "win": "tu pares et tu salues : riposte double",
-    "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions",
+    "lose": "l'entaille t'empêche de régénérer tes points de vie pendant 3 questions",
     "km": {
      "name": "ដាវជើងឯក",
      "win": "អ្នកទប់ ហើយគោរព៖ វាយតបពីរដង",

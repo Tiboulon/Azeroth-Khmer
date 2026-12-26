@@ -3150,7 +3150,7 @@
         "roleTxt": "{r} va de pilier en pilier."
        }
       ],
-      "win": "La galerie est à toi. Ton compagnon cherche ton visage parmi les guerriers de pierre.",
+      "win": "La galerie est à toi. Ta recrue cherche ton visage parmi les guerriers de pierre.",
       "lose": "Tu quittes la galerie à reculons. Sur le mur, les vaincus te font une petite place."
      },
      {
@@ -3601,7 +3601,7 @@
         "roleTxt": "{r} va de pilier en pilier."
        }
       ],
-      "win": "La galerie est à toi. Ton compagnon cherche ton visage parmi les guerriers de pierre.",
+      "win": "La galerie est à toi. Ta recrue cherche ton visage parmi les guerriers de pierre.",
       "lose": "Tu quittes la galerie à reculons. Sur le mur, les vaincus te font une petite place."
      },
      {

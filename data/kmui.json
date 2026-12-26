@@ -62,9 +62,9 @@
   "Donjon": "គុហា",
   "Point de grammaire :": "វេយ្យាករណ៍៖",
   "Épreuve :": "ការប្រលង៖",
-  "Partie A2 · niveaux 38 à 60": "ផ្នែក A2 · កម្រិត ៣៨ ដល់ ៦០",
+  "Acte 2 · niveaux 38 à 60": "វគ្គទី ២ · កម្រិត ៣៨ ដល់ ៦០",
   "Le choix de Medivh": "ជម្រើសរបស់ Medivh",
-  "Mode de la partie A2": "របៀបលេង A2",
+  "Mode de l'acte 2": "របៀបលេងវគ្គទី ២",
   "Talents": "ទេពកោសល្យ",
   "Caractéristiques": "លក្ខណៈ",
   "Équipement": "គ្រឿងបំពាក់",
@@ -79,8 +79,8 @@
   "Pierre de foyer": "ថ្មផ្ទះ",
   "Nouveautés": "អ្វីថ្មី",
   "Journal des mises à jour": "ប្រវត្តិកំណែ",
-  "Changer de personnage": "ប្ដូរតួអង្គ",
-  "Supprimer ce personnage": "លុបតួអង្គនេះ",
+  "Changer de héros": "ប្ដូរវីរបុរស",
+  "Supprimer ce héros": "លុបវីរបុរសនេះ",
   "Créer mon code": "បង្កើតលេខកូដ",
   "Acheter": "ទិញ",
   "Annuler": "បោះបង់",
@@ -99,7 +99,7 @@
   "Traduction": "ការបកប្រែ",
   "Courrier du jour": "សំបុត្រថ្ងៃនេះ",
   "Montures": "សត្វជិះ",
-  "Personnages": "តួអង្គ",
+  "Tes héros": "វីរបុរសរបស់អ្នក",
   "Honneur": "កិត្តិយស",
   "Piège": "ប្រយ័ត្ន",
   "Astuce": "គន្លឹះ",
@@ -142,6 +142,7 @@
   "Assaut critique !": "វាយលុកខ្លាំង!",
   "Assaut critique paré !": "ការពារបានហើយ!",
   "niveaux 38 à 60": "កម្រិត ៣៨ ដល់ ៦០",
+  "niv. 38 à 60": "កម្រិត ៣៨-៦០",
   "De :": "ពី៖",
   "L'énoncé s'efface…": "ឃ្លារលាយបាត់…",
   "Tenue": "គ្រឿងបំពាក់",
@@ -348,7 +349,7 @@
   "tabard": "អាវក្រុម",
   "chemise": "អាវ",
   "monture": "ជំនិះ",
-  "mode A2": "របៀប A2",
+  "mode choisi": "របៀបលេង",
   "trophées": "ពានរង្វាន់",
   "talents": "ទេពកោសល្យ",
   "repos": "សម្រាក",
@@ -489,8 +490,8 @@
   "Si tu meurs, tu repars du premier.": "បើស្លាប់ ត្រូវចាប់ផ្ដើមពីបូសទីមួយវិញ។",
   "Gantelet réussi !": "ឈ្នះទាំងអស់ហើយ!",
   "pas de soin": "គ្មានជីវិតថែម",
-  "Aucune erreur : tes PV sont déjà pleins": "គ្មានកំហុស៖ ជីវិតពេញហើយ",
-  "Une seule erreur : tes PV sont déjà pleins": "ខុសតែម្ដង៖ ជីវិតពេញហើយ",
+  "Aucune erreur : tes points de vie sont déjà pleins": "គ្មានកំហុស៖ ជីវិតពេញហើយ",
+  "Une seule erreur : tes points de vie sont déjà pleins": "ខុសតែម្ដង៖ ជីវិតពេញហើយ",
   "Le donjon est conquis à 100 %.": "អ្នកឈ្នះគុហានេះ ១០០ %។",
   "Le Gantelet est ouvert : c'est le dernier défi de ce donjon.": "ការប្រកួតចុងក្រោយរបស់គុហានេះបើកហើយ។",
   "Enragé dès son retour : tes erreurs coûtent le double.": "វាខឹងខ្លាំង៖ ខុសម្ដង ខាតពីរដង។",
@@ -892,10 +893,10 @@
   "Les Titres": "គោរមងារ",
   "L'Héritage": "កេរដំណែល",
   "Niveaux": "កម្រិត",
-  "Quêtes, acte 1": "បេសកកម្ម ភាគ ១",
-  "Quêtes, acte 2": "បេសកកម្ម ភាគ ២",
-  "Toutes les étoiles, acte 1": "ផ្កាយទាំងអស់ ភាគ ១",
-  "Toutes les étoiles, acte 2": "ផ្កាយទាំងអស់ ភាគ ២",
+  "Quêtes, acte 1": "បេសកកម្ម វគ្គទី ១",
+  "Quêtes, acte 2": "បេសកកម្ម វគ្គទី ២",
+  "Toutes les étoiles, acte 1": "ផ្កាយទាំងអស់ វគ្គទី ១",
+  "Toutes les étoiles, acte 2": "ផ្កាយទាំងអស់ វគ្គទី ២",
   "Lettres du Rival": "សំបុត្ររបស់គូប្រជែង",
   "Scènes de l'histoire": "ឈុតនៃរឿង",
   "Duels": "ការប្រយុទ្ធមួយទល់មួយ",
@@ -910,9 +911,11 @@
   "Mots du lexique": "ពាក្យក្នុងវចនានុក្រម",
   "Fiches de grammaire": "មេរៀនវេយ្យាករណ៍",
   "Bandages": "បង់រុំរបួស",
-  "Poissons brillants": "ត្រីភ្លឺចែងចាំង",
+  "Acte 2 · le choix de Medivh": "វគ្គទី ២ · ជម្រើសរបស់ Medivh",
+  "Arme de légende": "អាវុធក្នុងរឿងព្រេង",
+  "Poissons shiny": "ត្រីភ្លឺចែងចាំង",
   "Journal de mer": "សៀវភៅនេសាទសមុទ្រ",
-  "Poissons de mer brillants": "ត្រីសមុទ្រភ្លឺចែងចាំង",
+  "Poissons de mer shiny": "ត្រីសមុទ្រភ្លឺចែងចាំង",
   "Livre de cuisine": "សៀវភៅធ្វើម្ហូប",
   "Plats maîtrisés": "ម្ហូបដែលចេះស្ទាត់",
   "Carnets de recettes": "សៀវភៅរូបមន្ត",
@@ -1300,7 +1303,7 @@
    "រកបាន #1/៨ · ពាក់ #2"
   ],
   [
-   "^Set de niveau (\\d) : (.+)$",
+   "^Tenue de raid (\\d) : (.+)$",
    "ឈុតកម្រិត #1៖ $2"
   ],
   [
@@ -1580,7 +1583,7 @@
    "@1៖ ឈឺតិចជាង $2 %"
   ],
   [
-   "^(.+) : \\+(.+) % de PV par bonne réponse$",
+   "^(.+) : \\+(.+) % de points de vie par bonne réponse$",
    "@1៖ +$2 % ជីវិត ក្នុងចម្លើយត្រូវម្ដង"
   ],
   [
@@ -1596,7 +1599,7 @@
    "@1៖ $2 % វាយពីរដង"
   ],
   [
-   "^(.+) : \\+(.+) % de PV par critique$",
+   "^(.+) : \\+(.+) % de points de vie par critique$",
    "@1៖ +$2 % ជីវិត ពេលវាយខ្លាំង"
   ],
   [
@@ -1664,11 +1667,11 @@
    "បូសទាំង #1 របស់គុហា ម្ដងមួយៗ ក្នុងការប្រយុទ្ធតែមួយ។ ពេលមួយដួល មួយទៀតមកជាមួយសមត្ថភាពរបស់ខ្លួន។"
   ],
   [
-   "^Tu pars avec tous tes PV \\((\\d+)\\)\\.$",
+   "^Tu pars avec tous tes points de vie \\((\\d+)\\)\\.$",
    "អ្នកចាប់ផ្ដើមដោយជីវិតពេញ ($1 PV)។"
   ],
   [
-   "^Le soin se mérite : un boss battu sans erreur te rend (\\d+) % de tes PV, avec une seule erreur (\\d+) %, au-delà rien\\.$",
+   "^Le soin se mérite : un boss battu sans erreur te rend (\\d+) % de tes points de vie, avec une seule erreur (\\d+) %, au-delà rien\\.$",
    "ឈ្នះបូសដោយគ្មានកំហុស បានជីវិតវិញ $1 % ខុសម្ដង $2 % ខុសច្រើនជាងនេះ គ្មានទេ។"
   ],
   [
@@ -2275,7 +2278,6 @@
   "Mots rendus",
   "Revoir la scène",
   "à vivre",
-  "Acte 1",
   "Écriture",
   "Alphabet",
   "La suite arrive",

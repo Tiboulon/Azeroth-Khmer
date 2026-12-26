@@ -124,7 +124,7 @@
    "game": [
     [
      "Endurance",
-     "Tes points de vie. En combat, chaque erreur te coûte des PV : plus tu en as, plus tu as droit à l'erreur."
+     "Tes points de vie. En combat, chaque erreur te coûte des points de vie : plus tu en as, plus tu as droit à l'erreur."
     ],
     [
      "Stat principale",
@@ -151,7 +151,7 @@
    "reward": {
     "item": "tut_bracers",
     "equip": true,
-    "text": "Brassards de l'apprenti scribe, équipés automatiquement. Regarde tes caractéristiques dans l'onglet Personnage."
+    "text": "Brassards de l'apprenti scribe, équipés automatiquement. Regarde tes caractéristiques dans l'onglet Héros."
    }
   },
   "ch4": {
@@ -212,7 +212,7 @@
     ],
     [
      "Tes points de vie",
-     "Chaque erreur te fait perdre des PV. À zéro, tu meurs et tu dois recommencer le combat. Ta progression de quêtes, elle, est conservée."
+     "Chaque erreur te fait perdre des points de vie. À zéro, tu meurs et tu dois recommencer le combat. Ta progression de quêtes, elle, est conservée."
     ],
     [
      "Les mécaniques",

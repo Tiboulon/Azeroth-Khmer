@@ -3,7 +3,7 @@
 // découvert reste « ??? ». Seule mémoire propre : c.hf = { v: cases obtenues à la dernière visite, par chapitre ; g: pièces déjà possédées (même vendues) }.
 // Une case : { n: nom, ic, col, tx (texte à la place de l'icône), got, p: avancement 0..1, at: [fait, à faire], how, see: connue même sans l'avoir, pts }
 import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herAll, herHas, talentsOf, talentBranch, VET_CHESTS } from './game.js';
-import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
+import { $, $$, esc, moul, sfx, modal, speak, hasAudio, translit } from './core.js';
 import { icon } from './icons.js';
 import { frame, shut } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
@@ -72,11 +72,11 @@ function savoir(c) {
 function metiers(c) {
   const P = D.prof, p = profOf(c), fi = p.fishing, ck = p.cooking, sea = !!fi.artisan, rk = k => { const sk = p[k].sk || 0, x = P.profs[k]; return G(x.name, P.tiers.map(([n, t], i) => part(`${x.name} : ${t}`, x.icon, x.color, sk, n, { tx: n, see: !i || sk >= P.tiers[i - 1][0], pts: 10, how: `${n} points de ${x.name}.` })), { hide: !featOpen(c, { firstaid: 'aid', fishing: 'fish', cooking: 'cook' }[k]) }); };
   const book = P.dishes, did = d => !!ck.book[d.id]?.n, star = d => { const b = ck.book[d.id]; return !b ? 0 : b.st ?? (b.star ? Math.min(3, Math.max(1, b.n || 1)) : 0); }, kn = d => did(d) || ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && !d.secret && ck.sk >= d.lvl - 1);
-  const fish = (L, J, sh) => L.map(f => one(sh ? `${f.name}, version brillante` : f.name, f.icon, f.color, sh ? J?.[f.id]?.shiny : J?.[f.id], { see: sh && !!J?.[f.id], pts: sh ? 10 : 5, how: sh ? 'Le même poisson, en version brillante : plus rare.' : '' }));
+  const fish = (L, J, sh) => L.map(f => one(sh ? `${f.name}, version shiny` : f.name, f.icon, f.color, sh ? J?.[f.id]?.shiny : J?.[f.id], { see: sh && !!J?.[f.id], pts: sh ? 10 : 5, how: sh ? 'Le même poisson, en version shiny : plus rare.' : '' }));
   const F = !featOpen(c, 'fish'), K = !featOpen(c, 'cook');
   return [rk('firstaid'), G('Bandages', P.bandages.map(b => one(b.name, 'p_firstaid', '#ff7a6a', p.firstaid.rec?.includes(b.id), { see: (p.firstaid.sk || 0) >= b.lvl, how: `Apprends la recette : ${b.lvl} points de Secourisme.` })), { hide: !featOpen(c, 'aid') }),
-    rk('fishing'), G('Journal de pêche', fish(P.fish, fi.journal), { hide: F }), G('Poissons brillants', fish(P.fish, fi.journal, 1), { hide: F }),
-    G('Journal de mer', fish(P.sea, fi.jsea), { hide: !sea }), G('Poissons de mer brillants', fish(P.sea, fi.jsea, 1), { hide: !sea }),
+    rk('fishing'), G('Journal de pêche', fish(P.fish, fi.journal), { hide: F }), G('Poissons shiny', fish(P.fish, fi.journal, 1), { hide: F }),
+    G('Journal de mer', fish(P.sea, fi.jsea), { hide: !sea }), G('Poissons de mer shiny', fish(P.sea, fi.jsea, 1), { hide: !sea }),
     rk('cooking'), G('Livre de cuisine', book.map(d => one(d.name, d.icon, '#ffb03a', did(d), { see: kn(d), how: 'Prépare ce plat au moins une fois.' })), { hide: K }),
     G('Plats maîtrisés', book.map(d => part(d.name, d.icon, GOLD, star(d), 3, { see: did(d), how: 'Trois étoiles : trois fois sans faute.' })), { hide: K }),
     G('Carnets de recettes', P.carnets.filter(x => !x.soon).map(x => { const L = book.filter(d => d.carnet === x.id && !d.secret); return part(x.name, x.icon, '#ffb03a', L.filter(did).length, L.length, { got: !!ck.carn?.[x.id], see: true, pts: 10, how: `Prépare tous ses plats. Récompense : ${x.reward}.` }); }), { hide: K }),
@@ -108,10 +108,10 @@ function champs(c) {
 }
 function arsenal(c, own) {
   const r = rankOf(c), ro = UI.raidsOpen(c), rb = [...(D.raids || []).map(x => x.id), 'aq40'].flatMap(id => (D.dungeons[id]?.bosses || []).map(b => ({ id, b, set: D.raids?.find(x => x.id === id)?.set })));
-  const set = t => { const S = D.sets?.[`${t}_${c.cls}`]; return S && G(S.name.replace(/^Set de niveau (\d) : /, 'Palier $1 : '), S.items.map(k => { const it = item(k), fell = rb.some(x => bossDone(c, x.id, x.b) && (x.set === t && x.b.set === it.slot || t === 't2' && x.b.set2 === it.slot)); return one(it.name, UI.ico(k), '#c97bff', own(k) || own('n:' + k) || fell, { see: false, how: 'Tombe à la première victoire sur un boss de raid.' }); }), { hide: !ro }); };
+  const set = t => { const S = D.sets?.[`${t}_${c.cls}`]; return S && G(S.name, S.items.map(k => { const it = item(k), fell = rb.some(x => bossDone(c, x.id, x.b) && (x.set === t && x.b.set === it.slot || t === 't2' && x.b.set2 === it.slot)); return one(it.name, UI.ico(k), '#c97bff', own(k) || own('n:' + k) || fell, { see: false, how: 'Tombe à la première victoire sur un boss de raid.' }); }), { hide: !ro }); };
   const F = c.tf || { f: {} }, nf = len(F.f);
   return [...D.pvp.gearSets.map(S => G(`Tenue ${fac(c, S.name)}`, D.pvp.gear.filter(g => g.set === S.id).map(g => { const k = `${g.item}_${c.faction}`, it = item(k); return one(it?.name || g.item, UI.ico(k), '#4aa3ff', own(k), { see: r >= g.rank, how: `Chez l'intendant, au rang ${g.rank}.` }); }), { hide: r < 1 })),
-    set('t1'), set('t2'), D.frags?.length && G('Lame-tonnerre', [part('Lame-tonnerre', 'e_boom', '#ff8000', nf + (F.done ? 1 : 0), D.frags.length + 1, { see: !!nf, pts: 25, how: 'Réunis ses six fragments dans les raids, puis déchiffre ses inscriptions.' })], { hide: !ro })].filter(Boolean);
+    set('t1'), set('t2'), D.frags?.length && G('Arme de légende', [part('Lame-tonnerre', 'e_boom', '#ff8000', nf + (F.done ? 1 : 0), D.frags.length + 1, { see: !!nf, pts: 25, how: 'Réunis ses six fragments dans les raids, puis déchiffre ses inscriptions.' })], { hide: !ro })].filter(Boolean);
 }
 function montures(c, can) {
   const M = D.bastion.mounts, st = bLevel(c, 'stable') > 0;
@@ -132,7 +132,7 @@ function titleList(c) {
   if (X) { for (let i = 1; i <= 4; i++) add(X.titles[i], `${75 * i} points : ${X.short}`, i <= craftTier(c) + 1); (k.id === 'alch' ? D.crafts.book : k.id === 'ench' ? D.crafts.codex : D.crafts.miles[k.id]).forEach(x => x[1][0] === ',' && add(x[1], `Collection de ton métier : ${x[0]}`, true)); }
   else for (let i = 0; i < 6; i++) add('?craft' + i, 'Ton métier principal', false);
   const fi = featOpen(c, 'fish'), co = featOpen(c, 'cook');
-  add(', l\'Ami des poissons', 'Journal de pêche complet', fi); add(', Chevaucheur de tortue', 'Tous les poissons en version brillante', fi); add(', Maître pêcheur', 'Concours de pêche du dimanche', fi); add(', Loup de mer', 'Journal de mer complet', profOf(c).fishing.artisan);
+  add(', l\'Ami des poissons', 'Journal de pêche complet', fi); add(', Chevaucheur de tortue', 'Tous les poissons en version shiny', fi); add(', Maître pêcheur', 'Concours de pêche du dimanche', fi); add(', Loup de mer', 'Journal de mer complet', profOf(c).fishing.artisan);
   P.book.forEach(x => x.title && add(x.title, x.n === 'stars' ? 'Une étoile à chaque plat du livre' : `${x.n} plats au livre de cuisine`, co)); P.carnets.forEach(x => x.title && add(x.title, `Carnet « ${x.name} »`, co));
   P.inn.rep.forEach(([n, , , fx]) => fx.split('|').forEach(f => f.startsWith('title:') && add(f.slice(6), `${n} points de réputation à l'auberge`, (ck.inn?.rep || 0) > 0)));
   Object.entries(P.profs).forEach(([id, x]) => add(x.title, `150 points de ${x.name}`, featOpen(c, { firstaid: 'aid', fishing: 'fish', cooking: 'cook' }[id])));
@@ -193,7 +193,7 @@ const prog = x => x.at ? `${nb(x.at[0])} / ${nb(x.at[1])}` : '';
 const face = (x, size) => x.tx != null ? `<b class="${x.km ? 'km' : ''}">${esc(String(x.tx))}</b>` : bare(x.ic, x.got ? x.col : '#8a7a60', size) || bare('trophy', x.got ? x.col : '#8a7a60', size);
 function home(c) {
   const R = feats(c), v = c.hf.v, N = near(R), one3 = []; N.forEach(e => { if (one3.length < 3 && !one3.some(y => y.g === e.g)) one3.push(e); });
-  frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${KM()}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
+  frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${moul(KM())}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
     ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${e.x.p * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div><h3 class="hfh">Chapitres</h3>` : ''}
     <div class="hfl">${R.L.map(ch => ch.on ? `<button class="hfr ch ${ch.pt >= ch.tot ? 'full' : ''}" data-ch="${ch.id}" style="--k:${ch.col}">${bare(ch.ic, ch.col, 34)}<span class="grow"><b>${esc(ch.n)}</b><span class="bar"><i style="width:${ch.pt / ch.tot * 100}%"></i></span></span>${v && ch.k > (v[ch.id] || 0) ? `<span class="bnew">+${ch.k - (v[ch.id] || 0)}</span>` : ''}<em>${pct(ch.pt / ch.tot)}</em></button>`
     : `<div class="hfr ch no">${bare('lock', '#6a5c48', 30)}<span class="grow"><b>???</b><small>Un chapitre à découvrir en jouant</small></span></div>`).join('')}</div>`, quit);

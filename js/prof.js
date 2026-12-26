@@ -73,7 +73,7 @@ function stock(c) {
     { t: 'Poissons', L: p.fish.filter(f => has('fish_' + f.id)).map(f => ({ k: 'fish_' + f.id, name: f.name, ic: f.icon, col: f.color, km: f, kind: 'fish' })) },
     { t: 'Ingrédients', L: mats.filter(x => x.kind === 'mat') }, { t: 'Étoffes', L: mats.filter(x => x.kind === 'cloth') },
     { t: 'Plats prêts', L: p.dishes.filter(d => has('dish_' + d.id)).map(d => ({ k: 'dish_' + d.id, name: d.name, ic: d.icon, col: '#ffb03a', eff: d.eff, kind: 'dish' })) },
-    { t: 'Bandages et appâts', L: [...p.bandages.filter(b => has(b.id)).map(b => ({ k: b.id, name: b.name, ic: 'p_firstaid', col: '#ff7a6a', eff: `+${Math.round(b.heal * 100)} % des PV entre deux boss`, kind: 'band' })), ...(has('bait') ? [{ k: 'bait', name: 'Appât', ic: 'f_lure', col: '#ffd24a', eff: 'plus de chances de sortir un poisson rare', kind: 'bait' }] : [])] }
+    { t: 'Bandages et appâts', L: [...p.bandages.filter(b => has(b.id)).map(b => ({ k: b.id, name: b.name, ic: 'p_firstaid', col: '#ff7a6a', eff: `+${Math.round(b.heal * 100)} % des points de vie entre deux boss`, kind: 'band' })), ...(has('bait') ? [{ k: 'bait', name: 'Appât', ic: 'f_lure', col: '#ffd24a', eff: 'plus de chances de sortir un poisson rare', kind: 'bait' }] : [])] }
   ].filter(g => g.L.length).map(g => ({ ...g, L: g.L.map(x => ({ ...x, n: c.bag[x.k] })) }));
 }
 const stockArt = (k, w) => k.startsWith('dish_') ? dimg(dishById(k.slice(5)), w) : k.startsWith('fish_') || hasIng(k) ? iimg(k, w) : P().bandages.some(b => b.id === k) ? bimg(k, w) : '';
@@ -143,8 +143,8 @@ function firstAidView(c) {
     ${nErr ? `<button class="btn block" data-rev style="margin:0 0 10px">${bare('g_candle_light', '#ffb84a', 22)} Mine aux erreurs · +2 par bougie reprise</button>` : ''}
     <div class="btiles">${P().bandages.map(b => {
       const known = fa.rec.includes(b.id), mat = P().mats[b.mat[0]], have = c.bag[b.mat[0]] || 0, learn = !known && sk >= b.lvl;
-      return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bimg(b.id, 74, known || learn ? '' : 'unk')}<b>${esc(b.name)}</b><span class="small">+${Math.round(b.heal * 100)} % des PV</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${iimg(b.mat[0], 24)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;
-    }).join('')}</div><p class="small muted center">Ils rendent des PV sur l'écran d'un donjon, entre deux boss.</p>`);
+      return `<div class="btl bnd ${known ? '' : learn ? '' : 'none'}">${(c.bag[b.id] || 0) ? `<em class="bnew cnt2">${c.bag[b.id]}</em>` : ''}${bimg(b.id, 74, known || learn ? '' : 'unk')}<b>${esc(b.name)}</b><span class="small">+${Math.round(b.heal * 100)} % des points de vie</span><span class="small ${known && have < b.mat[1] ? 'miss' : 'muted'}">${b.mat[1]} × ${iimg(b.mat[0], 24)} (${have})</span>${known ? `<button class="btn small" data-craft="${b.id}" ${have >= b.mat[1] ? '' : 'disabled'}>Fabriquer <i class="cdot" style="background:${FCOL[fishCol(sk, b)][1]}"></i></button>` : learn ? `<button class="btn small" data-learn="${b.id}">Apprendre · ${money(b.cost)}</button>` : `<span class="small muted">niveau ${b.lvl}</span>`}</div>`;
+    }).join('')}</div><p class="small muted center">Ils rendent des points de vie sur l'écran d'un donjon, entre deux boss.</p>`);
   if (!kitchen.keep($('[data-kit]'), 'aid')) kit(c, 'aid', { doc: DOC[fac(c)], errs: nErr, healed: healedNow }); healedNow = 0;
   wireBack(); wireHead('firstaid', c);
   $('[data-rev]')?.addEventListener('click', () => UI.review());
@@ -188,7 +188,7 @@ function aidTick(c, id, n) {
   const m = aidMission(c, true); if (!m || m.done || m.id !== id || !n) return '';
   m.p = Math.min(AID[id].goal, m.p + n); if (m.p < AID[id].goal) return '';
   const fa = profOf(c).firstaid, b = bestBand(c); m.done = true; fa.mw.n++; c.bag[b.id] = (c.bag[b.id] || 0) + 1;
-  const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; prize = { done: 'Merci, docteur', steps: [{ art: 'chest', pal: 'aid', emblem: 'p_firstaid', title: 'La trousse du docteur', sub: 'Cinq missions cette semaine', col: '#ff8a7a', km: D.b4?.reward?.week, gains: [{ k: 'band', ico: 'w_bandage_roll', col: '#f0d9b0', n: 3, label: b.name, sub: `+${Math.round(b.heal * 100)} % de tes PV entre deux boss`, now: `<small>Tu en as</small>${c.bag[b.id]}`, sfx: 'cloth' }, LG.cp(c, 1000)] }] }; }
+  const r = skillUp(c, 'firstaid', 4), kit = fa.mw.n === 5; if (kit) { c.bag[b.id] += 3; c.copper += 1000; prize = { done: 'Merci, docteur', steps: [{ art: 'chest', pal: 'aid', emblem: 'p_firstaid', title: 'La trousse du docteur', sub: 'Cinq missions cette semaine', col: '#ff8a7a', km: D.b4?.reward?.week, gains: [{ k: 'band', ico: 'w_bandage_roll', col: '#f0d9b0', n: 3, label: b.name, sub: `+${Math.round(b.heal * 100)} % de tes points de vie entre deux boss`, now: `<small>Tu en as</small>${c.bag[b.id]}`, sfx: 'cloth' }, LG.cp(c, 1000)] }] }; }
   return `<p>🩺 <b>Mission du docteur accomplie !</b> ${r.gain ? `Secourisme +${r.gain}${tierMsg('firstaid', r)}, ` : ''}1 × ${esc(b.name)}.</p>${kit ? `<p style="color:#ffd24a">🎁 <b>Cinq missions cette semaine : une trousse garnie !</b> 3 × ${esc(b.name)} et 10 pa.</p>` : ''}`;
 }
 function aidHTML(c) {

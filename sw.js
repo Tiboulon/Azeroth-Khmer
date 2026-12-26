@@ -2,21 +2,23 @@
 // fichiers qui ont changé, vérifiés un par un), puis prend la place de l'ancienne d'un seul coup : jamais un mélange des deux.
 // La page (js/update.js) choisit le bon moment. VERSION : tools/changelog.py. La liste entre les repères : tools/build.mjs.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.124.0';
+const VERSION = 'azk-0.125.0';
 /*<*/
-const BUILD = '0be48d0c7824';
+const BUILD = '3c1967825f79';
 const CORE = {
-  'css/app.css': '6756675ecd15',
-  'dist/app.js': 'a633fb073be8',
-  'dist/data.json': 'd72560a8b608',
-  'data/changelog.json': '8bf91994a778',
+  'css/app.css': '4ff052449cf8',
+  'dist/app.js': 'cc511212bafb',
+  'dist/data.json': 'e4157d9485cb',
+  'data/changelog.json': '4d6181060089',
   'manifest.webmanifest': 'ea57b5870162',
+  'fonts/almendra-latin-700-normal.woff2': 'aba0c79c81c2',
   'fonts/battambang-khmer-400-normal.woff2': 'f80dc2beba46',
+  'fonts/cinzel-chiffres-700.woff2': '5c198606a2b4',
   'fonts/kantumruy-pro-khmer-500-normal.woff2': '5dddb605758b',
   'fonts/kantumruy-pro-khmer-600-normal.woff2': 'fa0fec28bb0d',
   'fonts/kantumruy-pro-latin-500-normal.woff2': '56a30d8c8494',
   'fonts/kantumruy-pro-latin-700-normal.woff2': '5c80c9cd8445',
-  'fonts/marcellus-sc-latin-400-normal.woff2': '4e13029ac01f',
+  'fonts/moul-khmer-400-normal.woff2': '24158bc4ce57',
   'icons/logo-180.png': '539f074aa946',
   'icons/logo-192.png': '8484242d6bdd',
   'img/logo.webp': '732fc4104f13',
@@ -39,7 +41,7 @@ const CORE = {
   'img/race/rock.webp': 'aacb74b4341e',
   'img/race/soir.webp': 'ba44100a4be3',
   'img/race/tree.webp': 'ac992f97d375',
-  'index.html': '9ec3776d1e17'
+  'index.html': 'f8e8cd1a277a'
 };
 const LAZY = {
   'img/mounts/angkor-A-p.webp': '7c18d6ad0546',

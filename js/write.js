@@ -1,7 +1,7 @@
 // Écriture manuscrite : tracer une lettre, une syllabe ou un mot khmer au doigt, avec une médaille.
 // Moteur repris de la page de test (lab/ecriture.html) : la lettre est rendue en police manuscrite (Battambang),
 // réduite à son squelette, puis comparée au tracé (couverture + précision, cartes de distance).
-// Jamais bloquant : un bouton « Passer » partout, aucune perte de PV.
+// Jamais bloquant : un bouton « Passer » partout, aucune perte de points de vie.
 import { esc, speak } from './core.js';
 
 const G = 72;

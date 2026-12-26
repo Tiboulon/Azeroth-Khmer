@@ -421,11 +421,11 @@ export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f
 // au niveau 60, chaque point d'équipement compte donc encore. v : 0,2 à 100 points, 0,5 à 400.
 export const MASTERY = {
   warrior: { name: 'Armure de guerre', fx: 'dmgIn', k: .2, unit: ' % de dégâts subis', sign: '−', what: 'les coups des boss te font moins mal' },
-  paladin: { name: 'Lumière guide', fx: 'okHeal', k: .035, unit: ' % de PV par bonne réponse', sign: '+', what: 'chaque bonne réponse en combat te soigne un peu' },
+  paladin: { name: 'Lumière guide', fx: 'okHeal', k: .035, unit: ' % de points de vie par bonne réponse', sign: '+', what: 'chaque bonne réponse en combat te soigne un peu' },
   mage: { name: 'Embrasement', fx: 'critBig', k: .4, unit: ' % de critiques embrasés', sign: '', what: 'un coup critique a une chance de porter 3 coups au lieu de 2' },
   priest: { name: 'Grâce', fx: 'grace', k: .8, unit: ' % de soins reçus', sign: '+', what: 'tes potions et ton Esprit te rendent plus de vie' },
   shaman: { name: 'Écho des éléments', fx: 'echo', k: .12, unit: ' % de chances de frapper deux fois', sign: '', what: 'une bonne réponse peut frapper deux fois' },
-  warlock: { name: 'Siphon de vie', fx: 'siphon', k: .12, unit: ' % de PV par critique', sign: '+', what: 'chaque coup critique te rend de la vie' },
+  warlock: { name: 'Siphon de vie', fx: 'siphon', k: .12, unit: ' % de points de vie par critique', sign: '+', what: 'chaque coup critique te rend de la vie' },
   rogue: { name: 'Vif-argent', fx: 'dodge', k: .12, unit: ' % d\'esquive', sign: '+', what: 'tu esquives plus souvent les coups' },
   hunter: { name: 'Instinct de meute', fx: 'bite', k: .12, unit: ' % de chances de morsure', sign: '', what: 'ton familier peut mordre sur n\'importe quelle bonne réponse' },
   druid: { name: 'Harmonie', fx: 'form', k: 1, unit: ' % d\'effet des formes', sign: '+', what: 'tes trois formes sont plus puissantes' }
@@ -915,7 +915,7 @@ export function herState(c, id) {
 }
 // tomes de la Bibliothèque vivante : unités A2 à 15 étoiles sur 15
 export const herTomes = c => D.units.filter(u => !isA1(u) && u.quests.every(q => (c.stars[`${u.id}.${q.id}`] || 0) >= 3)).length;
-export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Second souffle', n => ({ regen: .02 * n }), n => `+${n * 2} % de PV rendus par bonne réponse`] };
+export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Second souffle', n => ({ regen: .02 * n }), n => `+${n * 2} % de points de vie rendus par bonne réponse`] };
 function herFx(c) {
   if (!c.her?.own?.length || !D.heritage) return [];
   const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);

@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.125.0 — Nouvelles polices, un seul mot par chose
+*26 décembre 2026*
+
+- Titres : nouvelle police Almendra, plus proche des quêtes de WoW, avec des chiffres bien lisibles. Le 0 ne ressemble plus à un O.
+- Grands titres khmers : police Moul, celle des enseignes et des frontons, dans les annonces, les coffres, les Hauts faits, les reliques et l'histoire. Le même mot est écrit dessous en lettres courantes.
+- Noms des bâtiments, des métiers et des écrans : ils prennent la police des titres.
+- Un seul mot par chose. On dit « shiny » partout, « héros » et plus « personnage », « acte 2 » et plus « partie A2 », « recrue » et plus « compagnon ».
+- Le Grimoire, c'est la grammaire. L'alchimiste a son Carnet de mélanges. Les sets de raid s'appellent « Tenue de raid 1 » et « Tenue de raid 2 ».
+- Corrigé : quelques boutons et étiquettes utilisaient la police du téléphone au lieu de celle du jeu.
+
 ## 0.124.0 — Les Hauts faits
 *26 décembre 2026*
 

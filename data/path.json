@@ -99,13 +99,13 @@
    "A": "Marche de l'Ouest",
    "H": "Les Tarides"
   },
-  "what": "Un avant-poste est à toi. L'Hôtel et la Caserne sont déjà debout : on y recrute des compagnons.",
+  "what": "Un avant-poste est à toi. L'Hôtel et la Caserne sont déjà debout : tu y engages tes recrues.",
   "gain": [
    "Des recrues, qui se battront à tes côtés",
    "Des bâtiments à construire, un par un"
   ],
   "where": "onglet Bastion",
-  "try": "Recruter mon premier compagnon",
+  "try": "Engager ma première recrue",
   "old": 10,
   "gift": "ta première recrue est offerte",
   "km": "បន្ទាយ"
@@ -278,7 +278,7 @@
  {
   "id": "a2",
   "lvl": 38,
-  "name": "La partie A2",
+  "name": "L'acte 2",
   "icon": "quest",
   "color": "#7fc8ff",
   "art": "Marais des Chagrins",
@@ -287,7 +287,7 @@
    "Douze unités, jusqu'au niveau 60",
    "De nouveaux donjons et un nouvel équipement"
   ],
-  "where": "onglet Carte, partie A2",
+  "where": "onglet Carte, Acte 2",
   "try": "Rencontrer Medivh",
   "when": "a2",
   "old": 0
@@ -308,7 +308,7 @@
   "try": "Aller voir Nat Pagle",
   "when": "sea",
   "old": 0,
-  "cond": "Pêche 150, une fois la partie A2 commencée"
+  "cond": "Pêche 150, une fois l'acte 2 commencé"
  },
  {
   "id": "her",
@@ -322,7 +322,7 @@
    "Douze talents, à débloquer tous",
    "Des événements en plus : élites rares, stèles, donjons héroïques"
   ],
-  "where": "onglet Carte, partie A2",
+  "where": "onglet Carte, Acte 2",
   "try": "Placer mon premier point",
   "when": "her",
   "old": 0
@@ -334,7 +334,7 @@
   "icon": "temple",
   "color": "#ff9a7a",
   "art": "bg:angkor",
-  "what": "Un temple est sorti de la jungle, et deux camps veulent l'étudier à leur façon. Avant chaque combat, un compagnon t'apporte un mot de passe en khmer.",
+  "what": "Un temple est sorti de la jungle, et deux camps veulent l'étudier à leur façon. Avant chaque combat, une recrue t'apporte un mot de passe en khmer.",
   "gain": [
    "Deux fois l'honneur du Goulet",
    "De la pierre, pour tes bâtiments"
@@ -373,7 +373,7 @@
    "Les sets d'équipement de ta classe",
    "Les fragments de Lame-tonnerre"
   ],
-  "where": "onglet Carte, partie A2",
+  "where": "onglet Carte, Acte 2",
   "try": "Voir les raids",
   "when": "raids",
   "old": 0

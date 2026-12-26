@@ -2353,7 +2353,7 @@
         "id": "cleave",
         "name": "Hachoir",
         "win": "tu esquives la lame : riposte double",
-        "lose": "l'entaille t'empêche de régénérer tes PV pendant 3 questions"
+        "lose": "l'entaille t'empêche de régénérer tes points de vie pendant 3 questions"
       }
     },
     "name": {

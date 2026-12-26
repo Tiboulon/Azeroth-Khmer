@@ -47,7 +47,7 @@
      {
       "id": "w_sunder",
       "name": "Fracasser armure",
-      "desc": "Champ de bataille : l'ennemi le plus résistant perd 15 % de ses PV au premier tour.",
+      "desc": "Champ de bataille : l'ennemi le plus résistant perd 15 % de ses points de vie au premier tour.",
       "fx": {
        "bgSunder": 1
       },
@@ -71,7 +71,7 @@
        {
         "id": "w_exec",
         "name": "Exécution",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Bourreau ».",
+        "desc": "Quand le boss n'a plus que le quart de ses points de vie, chaque bonne réponse est un coup critique. Titre « Bourreau ».",
         "fx": {
          "execute": 1,
          "title": ", Bourreau"
@@ -217,7 +217,7 @@
     "color": "#5b8fd6",
     "tag": "Tu tiens la ligne : tu encaisses et tu protèges.",
     "bonus": {
-     "desc": "Aura de dévotion : −5 % de dégâts subis ; tes recrues ont +15 % de PV en champ de bataille.",
+     "desc": "Aura de dévotion : −5 % de dégâts subis ; tes recrues ont +15 % de points de vie en champ de bataille.",
      "fx": {
       "dmgIn": 0.05,
       "recruitHp": 0.15
@@ -227,7 +227,7 @@
      "mode": "buff",
      "name": "Imposition des mains du protecteur",
      "short": "Imposition des mains",
-     "desc": "Annule la prochaine erreur et rend 15 % de tes PV.",
+     "desc": "Annule la prochaine erreur et rend 15 % de tes points de vie.",
      "set": {
       "heal": 0.15
      }
@@ -253,7 +253,7 @@
      {
       "id": "p_consec",
       "name": "Consécration",
-      "desc": "Champ de bataille : au premier tour de chaque scène, les ennemis perdent 5 % de leurs PV.",
+      "desc": "Champ de bataille : au premier tour de chaque scène, les ennemis perdent 5 % de leurs points de vie.",
       "fx": {
        "bgConsec": 0.05
       },
@@ -317,7 +317,7 @@
     "color": "#f2d36b",
     "tag": "La Lumière te soigne et t'éclaire.",
     "bonus": {
-     "desc": "Lumière intérieure : +50 % de PV rendus par l'Esprit.",
+     "desc": "Lumière intérieure : +50 % de points de vie rendus par l'Esprit.",
      "fx": {
       "regen": 0.5
      }
@@ -331,7 +331,7 @@
      "heal": 0.35,
      "dmg": 1,
      "name": "Horion sacré",
-     "desc": "Une fois par combat : le boss perd un cran et tu récupères 35 % de tes PV."
+     "desc": "Une fois par combat : le boss perd un cran et tu récupères 35 % de tes points de vie."
     },
     "core": [
      {
@@ -377,7 +377,7 @@
        {
         "id": "p_favor",
         "name": "Faveur divine",
-        "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %. Titre « Main de la Lumière ».",
+        "desc": "Une fois par combat, sous la moitié de tes points de vie, une bonne réponse t'en rend 25 %. Titre « Main de la Lumière ».",
         "fx": {
          "heal25": 1,
          "title": ", Main de la Lumière"
@@ -458,7 +458,7 @@
      {
       "id": "m_burn",
       "name": "Brûlure",
-      "desc": "Champ de bataille : les ennemis touchés par ton héros brûlent (−4 % de PV par tour pendant 3 tours).",
+      "desc": "Champ de bataille : les ennemis touchés par ton héros brûlent (−4 % de points de vie par tour pendant 3 tours).",
       "fx": {
        "bgBurn": 0.04
       },
@@ -573,7 +573,7 @@
        {
         "id": "m_barrier",
         "name": "Recharge",
-        "desc": "Ton sort forgé se recharge une fois quand le boss passe sous la moitié de ses PV (2 lancers au plus).",
+        "desc": "Ton sort forgé se recharge une fois quand le boss passe sous la moitié de ses points de vie (2 lancers au plus).",
         "fx": {
          "glyphRecharge": 1
         }
@@ -596,7 +596,7 @@
        {
         "id": "m_portal",
         "name": "Portail",
-        "desc": "Un bouton sur l'écran du donjon : tu repars au boss suivant avec tous tes PV.",
+        "desc": "Un bouton sur l'écran du donjon : tu repars au boss suivant avec tous tes points de vie.",
         "fx": {
          "portal": 1
         },
@@ -634,7 +634,7 @@
      "mode": "buff",
      "name": "Réincarnation de l'orage",
      "short": "Réincarnation",
-     "desc": "Après une mort, tu reviens avec 50 % de tes PV au lieu de 30 %.",
+     "desc": "Après une mort, tu reviens avec 50 % de tes points de vie au lieu de 30 %.",
      "set": {
       "revive": 0.5
      }
@@ -737,7 +737,7 @@
      "charges": 2,
      "heal": 0.2,
      "name": "Vague de soins",
-     "desc": "2 fois par combat : tu récupères 20 % de tes PV. Remplace la Réincarnation."
+     "desc": "2 fois par combat : tu récupères 20 % de tes points de vie. Remplace la Réincarnation."
     },
     "core": [
      {
@@ -828,7 +828,7 @@
     "color": "#7fbf4d",
     "tag": "Lentement, sûrement, tout se flétrit.",
     "bonus": {
-     "desc": "Lien de vie : sous la moitié de tes PV, l'Esprit te rend deux fois plus.",
+     "desc": "Lien de vie : sous la moitié de tes points de vie, l'Esprit te rend deux fois plus.",
      "fx": {
       "lowRegen": 1
      }
@@ -842,7 +842,7 @@
      "dmg": 1,
      "heal": 0.2,
      "name": "Drain de vie",
-     "desc": "2 fois par combat : le boss perd un cran et tu récupères 20 % de tes PV."
+     "desc": "2 fois par combat : le boss perd un cran et tu récupères 20 % de tes points de vie."
     },
     "core": [
      {
@@ -880,7 +880,7 @@
        {
         "id": "l_drain",
         "name": "Drain d'âme",
-        "desc": "Achever un boss te rend 20 % de tes PV pour le combat suivant.",
+        "desc": "Achever un boss te rend 20 % de tes points de vie pour le combat suivant.",
         "fx": {
          "drainSoul": 0.2
         }
@@ -903,7 +903,7 @@
        {
         "id": "l_tap",
         "name": "Connexion",
-        "desc": "Un bouton, une fois par combat : sacrifie 15 % de tes PV pour une charge de Drain de vie de plus.",
+        "desc": "Un bouton, une fois par combat : sacrifie 15 % de tes points de vie pour une charge de Drain de vie de plus.",
         "fx": {
          "tapBtn": 1
         }
@@ -911,7 +911,7 @@
        {
         "id": "l_conflag",
         "name": "Conflagration de l'ombre",
-        "desc": "Un bouton, une fois par combat : tu perds 30 % de tes PV (jamais en dessous de 1) et le boss perd 3 crans. Titre « Faucheur d'âmes ».",
+        "desc": "Un bouton, une fois par combat : tu perds 30 % de tes points de vie (jamais en dessous de 1) et le boss perd 3 crans. Titre « Faucheur d'âmes ».",
         "fx": {
          "conflagBtn": 1,
          "title": ", Faucheur d'âmes"
@@ -947,7 +947,7 @@
      {
       "id": "l_pact",
       "name": "Pacte démoniaque",
-      "desc": "Chaque charge de diablotin inutilisée à la fin d'un combat gagné te rend 10 % de tes PV.",
+      "desc": "Chaque charge de diablotin inutilisée à la fin d'un combat gagné te rend 10 % de tes points de vie.",
       "fx": {
        "impPact": 0.1
       }
@@ -964,7 +964,7 @@
      {
       "id": "l_sacri",
       "name": "Sacrifice démoniaque",
-      "desc": "Champ de bataille : ton héros commence chaque scène avec un bouclier de 30 % de ses PV.",
+      "desc": "Champ de bataille : ton héros commence chaque scène avec un bouclier de 30 % de ses points de vie.",
       "fx": {
        "bgSacri": 0.3
       },
@@ -1002,7 +1002,7 @@
        {
         "id": "l_stone",
         "name": "Pierre de soins",
-        "desc": "Une Pierre de soins gratuite par donjon (rend 40 % des PV).",
+        "desc": "Une Pierre de soins gratuite par donjon (rend 40 % des points de vie).",
         "fx": {
          "healthstone": 1
         }
@@ -1058,7 +1058,7 @@
      {
       "id": "r_vamp",
       "name": "Étreinte vampirique",
-      "desc": "Chaque coup critique te rend 5 % de tes PV.",
+      "desc": "Chaque coup critique te rend 5 % de tes points de vie.",
       "fx": {
        "critHeal": 0.05
       }
@@ -1105,7 +1105,7 @@
        {
         "id": "r_atone",
         "name": "Expiation",
-        "desc": "En combat, une question ratée revient trois questions plus loin. La réussir te rend 10 % de tes PV.",
+        "desc": "En combat, une question ratée revient trois questions plus loin. La réussir te rend 10 % de tes points de vie.",
         "fx": {
          "atone": 0.1
         }
@@ -1131,7 +1131,7 @@
     "color": "#e9e4c9",
     "tag": "Tu soignes ce qui saigne.",
     "bonus": {
-     "desc": "Grâce : +20 % de PV rendus par l'Esprit.",
+     "desc": "Grâce : +20 % de points de vie rendus par l'Esprit.",
      "fx": {
       "regen": 0.2
      }
@@ -1139,7 +1139,7 @@
     "ability": {
      "mode": "buff",
      "name": "Soins supérieurs",
-     "desc": "Un seul soin par combat, mais il rend 45 % de tes PV (au lieu de deux fois 35 %).",
+     "desc": "Un seul soin par combat, mais il rend 45 % de tes points de vie (au lieu de deux fois 35 %).",
      "set": {
       "heal": 0.45,
       "charges": 1
@@ -1166,7 +1166,7 @@
      {
       "id": "r_prayer",
       "name": "Prière de soins",
-      "desc": "Champ de bataille : au 3e tour de chaque scène, ton escouade récupère 15 % de ses PV.",
+      "desc": "Champ de bataille : au 3e tour de chaque scène, ton escouade récupère 15 % de ses points de vie.",
       "fx": {
        "bgPrayer": 0.15
       },
@@ -1190,7 +1190,7 @@
        {
         "id": "r_redemp",
         "name": "Esprit de rédemption",
-        "desc": "Une fois par donjon, à ta mort, tu continues en esprit : 3 questions sans perte de PV, chaque bonne réponse te ranime de 10 %. Titre « Ange gardien ».",
+        "desc": "Une fois par donjon, à ta mort, tu continues en esprit : 3 questions sans perte de points de vie, chaque bonne réponse te ranime de 10 %. Titre « Ange gardien ».",
         "fx": {
          "spirit": 1,
          "title": ", Ange gardien"
@@ -1213,7 +1213,7 @@
        {
         "id": "r_hymn",
         "name": "Hymne divin",
-        "desc": "Un bouton, une fois par combat : rends la moitié de tes PV ; le boss regagne 2 crans. Titre « Voix de la Lumière ».",
+        "desc": "Un bouton, une fois par combat : rends la moitié de tes points de vie ; le boss regagne 2 crans. Titre « Voix de la Lumière ».",
         "fx": {
          "hymnBtn": 1,
          "title": ", Voix de la Lumière"
@@ -1600,7 +1600,7 @@
        {
         "id": "p_kill",
         "name": "Tir mortel",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Œil de lynx ».",
+        "desc": "Quand le boss n'a plus que le quart de ses points de vie, chaque bonne réponse est un coup critique. Titre « Œil de lynx ».",
         "fx": {
          "execute": 1,
          "title": ", Œil de lynx"
@@ -1701,7 +1701,7 @@
        {
         "id": "d_bite",
         "name": "Morsure féroce",
-        "desc": "Quand le boss n'a plus que le quart de ses PV, chaque bonne réponse est un coup critique. Titre « Griffe des bois ».",
+        "desc": "Quand le boss n'a plus que le quart de ses points de vie, chaque bonne réponse est un coup critique. Titre « Griffe des bois ».",
         "fx": {
          "execute": 1,
          "title": ", Griffe des bois"
@@ -1716,7 +1716,7 @@
        {
         "id": "d_frenzy",
         "name": "Régénération frénétique",
-        "desc": "Une fois par combat, sous la moitié de tes PV, une bonne réponse t'en rend 25 %.",
+        "desc": "Une fois par combat, sous la moitié de tes points de vie, une bonne réponse t'en rend 25 %.",
         "fx": {
          "heal25": 1
         }
@@ -1823,7 +1823,7 @@
        {
         "id": "d_tranq",
         "name": "Tranquillité",
-        "desc": "Un bouton, une fois par combat : rends la moitié de tes PV ; le boss regagne 2 crans. Titre « Gardien du Rêve ».",
+        "desc": "Un bouton, une fois par combat : rends la moitié de tes points de vie ; le boss regagne 2 crans. Titre « Gardien du Rêve ».",
         "fx": {
          "hymnBtn": 1,
          "title": ", Gardien du Rêve"

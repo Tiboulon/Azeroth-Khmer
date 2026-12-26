@@ -1,6 +1,6 @@
 {
  "t1_warrior": {
-  "name": "Set de niveau 1 : Puissance",
+  "name": "Tenue de raid 1 : Puissance",
   "cls": "warrior",
   "items": [
    "t1_warrior_0",
@@ -39,7 +39,7 @@
   ]
  },
  "t2_warrior": {
-  "name": "Set de niveau 2 : Courroux",
+  "name": "Tenue de raid 2 : Courroux",
   "cls": "warrior",
   "items": [
    "t2_warrior_0",
@@ -79,7 +79,7 @@
   ]
  },
  "t1_paladin": {
-  "name": "Set de niveau 1 : Judiciaire",
+  "name": "Tenue de raid 1 : Judiciaire",
   "cls": "paladin",
   "items": [
    "t1_paladin_0",
@@ -118,7 +118,7 @@
   ]
  },
  "t2_paladin": {
-  "name": "Set de niveau 2 : Jugement",
+  "name": "Tenue de raid 2 : Jugement",
   "cls": "paladin",
   "items": [
    "t2_paladin_0",
@@ -158,7 +158,7 @@
   ]
  },
  "t1_mage": {
-  "name": "Set de niveau 1 : Arcaniste",
+  "name": "Tenue de raid 1 : Arcaniste",
   "cls": "mage",
   "items": [
    "t1_mage_0",
@@ -197,7 +197,7 @@
   ]
  },
  "t2_mage": {
-  "name": "Set de niveau 2 : Vent du néant",
+  "name": "Tenue de raid 2 : Vent du néant",
   "cls": "mage",
   "items": [
    "t2_mage_0",
@@ -237,7 +237,7 @@
   ]
  },
  "t1_priest": {
-  "name": "Set de niveau 1 : Prophétie",
+  "name": "Tenue de raid 1 : Prophétie",
   "cls": "priest",
   "items": [
    "t1_priest_0",
@@ -276,7 +276,7 @@
   ]
  },
  "t2_priest": {
-  "name": "Set de niveau 2 : Transcendance",
+  "name": "Tenue de raid 2 : Transcendance",
   "cls": "priest",
   "items": [
    "t2_priest_0",
@@ -316,7 +316,7 @@
   ]
  },
  "t1_rogue": {
-  "name": "Set de niveau 1 : Tueur nocturne",
+  "name": "Tenue de raid 1 : Tueur nocturne",
   "cls": "rogue",
   "items": [
    "t1_rogue_0",
@@ -355,7 +355,7 @@
   ]
  },
  "t2_rogue": {
-  "name": "Set de niveau 2 : Rougecroc",
+  "name": "Tenue de raid 2 : Rougecroc",
   "cls": "rogue",
   "items": [
    "t2_rogue_0",
@@ -395,7 +395,7 @@
   ]
  },
  "t1_shaman": {
-  "name": "Set de niveau 1 : Rageterre",
+  "name": "Tenue de raid 1 : Rageterre",
   "cls": "shaman",
   "items": [
    "t1_shaman_0",
@@ -434,7 +434,7 @@
   ]
  },
  "t2_shaman": {
-  "name": "Set de niveau 2 : Les Dix tempêtes",
+  "name": "Tenue de raid 2 : Les Dix tempêtes",
   "cls": "shaman",
   "items": [
    "t2_shaman_0",
@@ -474,7 +474,7 @@
   ]
  },
  "t1_warlock": {
-  "name": "Set de niveau 1 : Gangrecœur",
+  "name": "Tenue de raid 1 : Gangrecœur",
   "cls": "warlock",
   "items": [
    "t1_warlock_0",
@@ -513,7 +513,7 @@
   ]
  },
  "t2_warlock": {
-  "name": "Set de niveau 2 : Némésis",
+  "name": "Tenue de raid 2 : Némésis",
   "cls": "warlock",
   "items": [
    "t2_warlock_0",
@@ -553,7 +553,7 @@
   ]
  },
  "t1_hunter": {
-  "name": "Set de niveau 1 : Traqueur de géant",
+  "name": "Tenue de raid 1 : Traqueur de géant",
   "cls": "hunter",
   "items": [
    "t1_hunter_0",
@@ -592,7 +592,7 @@
   ]
  },
  "t2_hunter": {
-  "name": "Set de niveau 2 : Traqueur de dragon",
+  "name": "Tenue de raid 2 : Traqueur de dragon",
   "cls": "hunter",
   "items": [
    "t2_hunter_0",
@@ -632,7 +632,7 @@
   ]
  },
  "t1_druid": {
-  "name": "Set de niveau 1 : Cénarius",
+  "name": "Tenue de raid 1 : Cénarius",
   "cls": "druid",
   "items": [
    "t1_druid_0",
@@ -671,7 +671,7 @@
   ]
  },
  "t2_druid": {
-  "name": "Set de niveau 2 : Hurlorage",
+  "name": "Tenue de raid 2 : Hurlorage",
   "cls": "druid",
   "items": [
    "t2_druid_0",

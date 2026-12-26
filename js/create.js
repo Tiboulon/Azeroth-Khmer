@@ -64,7 +64,7 @@ export function create(ng) {
         <div class="mktwo">${[['m', 'បាទ', 'Je parle comme un homme'], ['f', 'ចាស', 'Je parle comme une femme']].map(([x, km, t]) => `<button class="mkopt ${s.sex === x ? 'on' : ''}" data-sex="${x}">${look(s.r, 72, x)}<span class="km">${km}</span><small>${t}</small></button>`).join('')}</div>
         ${ng ? '' : `<h3>Tu lis le khmer ?</h3><div class="mklst">${R.map(([id, t, d]) => `<button class="mkopt ${s.read === id ? 'on' : ''}" data-read="${id}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
         ${(['none', 'learn'].includes(s.read) || ng?.o.opts?.translit) && s.r === 'dwarf' ? `<p class="mkwarn">${ic('w_quill_ink', '#e8a068', 20)} <span>Tant que la prononciation est affichée, tes dictées deviennent des choix : le don des Nains y marche une fois sur deux.</span></p>` : ''}
-        <h3>Ton nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du personnage" autocomplete="off" value="${esc(s.name)}">`, 'Entrer dans Azeroth', false);
+        <h3>Ton nom</h3><input class="inp" id="nm" maxlength="16" placeholder="Nom du héros" autocomplete="off" value="${esc(s.name)}">`, 'Entrer dans Azeroth', false);
       const ready = () => { $('[data-go]').disabled = !(s.sex && s.read && s.name.trim().length > 1); }, re = () => { const y = scrollY; draw(); scrollTo(0, y); };
       $$('[data-sex]').forEach(b => b.onclick = () => { s.sex = b.dataset.sex; re(); speak(s.sex === 'm' ? 'បាទ' : 'ចាស', { voice: s.sex }); });
       $$('[data-read]').forEach(b => b.onclick = () => { s.read = b.dataset.read; sfx('tap'); re(); });
