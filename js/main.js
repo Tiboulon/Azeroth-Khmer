@@ -961,7 +961,7 @@ function itemIco(k) {
   if (it.slot === 'mains') return /gants|doigts|gloves/i.test(n) ? 's_gloves' : 's_hands';
   return SLOT_ICO[it.slot] || 's_chest';
 }
-const QHEX = ['#9d9d9d', '#e8e0d0', '#1eff00', '#2f8cff', '#b45cff', '#ff8000'];
+const QHEX = ['#9d9d9d', '#e8e0d0', '#1eff00', '#4a9bff', '#c07aff', '#ff8000'];
 // ce que vaut un objet pour ce porteur : héros (ses vrais effets) ou recrue (sa stat principale)
 const worth = (c, who, k) => !k ? -1 : who === 'hero' ? score(c, k) : Object.entries(itemStats(c, k, recruitInfo(who).K.main)).reduce((a, [s, v]) => a + v * statW(s, recruitInfo(who).K.main), 0) + item(k).q;
 const eqOf = (c, who) => who === 'hero' ? c.eq : who.eq;
@@ -1102,7 +1102,7 @@ function bastionTab(c) {
 function bldTasks(c) {
   const out = [], d = dailyOf(c);
   if (bLevel(c, 'hall') >= 3) { const n = d.picks.filter(id => !d.claimed[id] && (d.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n).length; if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
-  if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'lexicon', 'words']);
+  if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'wordsearch', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
   if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
   if (expedOn(c) && (c.exp ? expedBack(c) : c.expd !== new Date().toDateString() && c.recruits.length > c.party.length)) out.push(['barracks', c.exp ? 'Rapport d\'expédition' : 'Expédition à lancer', 'g_compass', 'exp']);
@@ -1186,7 +1186,7 @@ function featureHTML(c, b) {
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
-    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'lexicon', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${trOnly(c) ? '' : actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'wordsearch', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${trOnly(c) ? '' : actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
       ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
   }
   if (f === 'trophies') {
@@ -1695,7 +1695,7 @@ function unitView(id) {
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0, dOpen = u.letter ? qAll : eDone;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
     ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}
-    <div class="btiles"><button class="btl hz" data-lex>${icon('lexicon', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
+    <div class="btiles"><button class="btl hz" data-lex>${icon('w_bookshelf', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
     <div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
     <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
     ${u.letter ? '' : `${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}`}
@@ -3979,7 +3979,7 @@ function racePart(c, res, mode) {
   return { v: Math.min(RACE_CAP, X.per * n), why: `${n} ${X.fixed ? `erreur${s} corrigée${s}` : { human: `dialogue${s}`, dwarf: `réponse${s} écrite${s}`, nightelf: `écoute${s}`, gnome: `réponse${s} de grammaire`, troll: `question${s} de vocabulaire` }[race]}`, use() { } };
 }
 // tk = jetons gagnés ; mats = matériaux du Bastion gagnés
-const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: false, size: 16, color: '#a335ee' })} +${ins} insigne${ins > 1 ? 's' : ''} de vaillance` : '') + (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
+const tokMsg = (n, mats = {}, ins = 0) => (ins ? `<br>${icon('honor', { frame: false, size: 16, color: '#c07aff' })} +${ins} insigne${ins > 1 ? 's' : ''} de vaillance` : '') + (n ? `<br>${icon('token', { frame: false, size: 16, color: '#ffd24a' })} +${n} jeton${n > 1 ? 's' : ''} de bataille` : '')
   + (v => v ? `<br>${icon('token', { frame: false, size: 16, color: '#8a7a5a' })} Réserve de jetons pleine : ${money(v)} à la place` : '')(me() ? tokenOver(me()) : 0)
   + (D.bastion ? Object.entries(mats).map(([k, v]) => { const M = D.bastion.materials[k]; return `<br>${icon(M.icon, { frame: false, size: 16, color: M.color })} +${v} ${v < 2 ? M.name.toLowerCase().replace('parchemins', 'parchemin') : M.name.toLowerCase()}`; }).join('') : '');
 // Ce qui s'ouvre à la montée de niveau : champs de bataille, Bastion, nouveaux bâtiments
@@ -4233,7 +4233,7 @@ function a2Choice(from) {
     <div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><div class="pbody"><h2>Le choix de Medivh</h2></div></div>
     <div class="panel"><p>Medivh referme le journal de bord de la Voile sanglante. « Tu lis, tu écoutes, tu réponds : le khmer n'est plus une langue étrangère pour toi. Pour la suite du voyage, comment veux-tu que je te parle ? »</p>
     <p>${kmHTML('ឥឡូវ អ្នកចង់រៀនបែបណា?')}</p><p class="small muted">« Maintenant, comment veux-tu apprendre ? »</p></div>
-    <div class="list">${A2_MODES.map(m => `<button class="pcard2 ${cur === m.id ? 'on' : ''}" style="--pc:${m.c}" data-mode="${m.id}">${ico(m.id === 'classic' ? 'quest' : 'elite', { color: m.c, bg: '#1d1a26' })}<div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(c.ng && m.id === 'classic' ? 'Consignes, menus et explications en français.' : m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
+    <div class="list">${A2_MODES.map(m => `<button class="pcard2 ${cur === m.id ? 'on' : ''}" style="--pc:${m.c}" data-mode="${m.id}">${ico(m.id === 'classic' ? 'shield' : 'elite', { color: m.c, bg: '#1d1a26' })}<div class="grow"><b>${esc(m.name)}</b>${cur === m.id ? ' <span class="small muted">· mode actuel</span>' : ''}<div>${kmHTML(m.km)}</div><div class="small">${esc(c.ng && m.id === 'classic' ? 'Consignes, menus et explications en français.' : m.desc)}</div><div class="small muted">${esc(m.bonus)}</div></div></button>`).join('')}</div>
     <p class="small muted">Modifiable à tout moment dans les Options. Monter d'un mode : effet immédiat. Descendre : l'unité en cours compte dans le mode le plus bas. Les récompenses déjà gagnées restent.</p>` + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = from === 'opts' ? 'opt' : 'map'; if (!c.a2?.mode) c.mapPart = 'a1'; hub(); };

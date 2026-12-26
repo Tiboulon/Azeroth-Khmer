@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.126.0 — Plus lisible
+*26 décembre 2026*
+
+- Le bleu des objets rares et le violet des objets épiques sont plus clairs : leurs noms se lisent bien sur les fonds sombres.
+- Les plus petits textes sont agrandis : talents, étiquettes, compteurs, légendes et pastilles.
+- Quatre icônes qui se ressemblaient sont maintenant différentes. Le Lexique a ses étagères de livres, comme à la Bibliothèque, et le Grimoire garde son livre. Les quêtes ont un point d'exclamation doré, et les parchemins gardent leur rouleau. Les Mots mêlés ont une loupe.
+- Corrigé : sur les petits téléphones, la seconde voie des talents dépassait du cadre. Le nombre de pages nouvelles du Livre des règles tient maintenant dans sa pastille.
+
 ## 0.125.1 — Le khmer reste lisible
 *26 décembre 2026*
 

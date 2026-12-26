@@ -946,7 +946,7 @@ const orderTr = o => `saum ${o.mods.map(([m, k]) => MODS[m].tr(k)).join(' ')}`;
 const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
 const tipOf = (d, perfect, c) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1) * (1 + (c ? profOf(c).cooking.tipPlus || 0 : 0)));
 // Barre de réputation de l'auberge, façon WoW : paliers, récompenses marquées sur la barre ; from = valeur avant le gain (animée)
-const REP_ST = () => INN().standings || [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#2f8cff']];
+const REP_ST = () => INN().standings || [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#4a9bff']];
 // Barre du rang en cours (comme dans WoW) : de son début au rang suivant, avec les récompenses de ce tronçon
 function repBarHTML(rep, from = rep) {
   const ST = REP_ST(), T = INN().rep, si = ST.reduce((a, x, i) => rep >= x[0] ? i : a, 0), st = ST[si], nxs = ST[si + 1];
