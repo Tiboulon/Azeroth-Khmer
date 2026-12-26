@@ -20,6 +20,7 @@ import { setMineUI, mineView, koboldHead } from './mine.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
+import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
@@ -97,6 +98,7 @@ async function boot() {
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
+  setFeatsUI({ examOpen, raidsOpen, mineOn, ico: k => itemIco(k), tr: c => !!c.opts.translit && modeOf(c) !== 'hard' });
   setRulesUI({ goldK: GOLD_K, between: c => betweenPct(c), callBg: c => callBg(c), words: c => libWords(c).length, child: c => ngChild(c), back: () => { tab = 'bastion'; bpane = 'bld'; buildingView('library'); },
     fight: c => { const p = curUnit(c), u = p && D.unitById[p.id] || D.units.filter(x => x.dungeon).at(-1) || null, hp = maxHP(c), d = u && D.dungeons[dungeonOf(c, u)]; if (!u) return { hp, u: null };
       const K = t => { const k = dmgK(u.levels[1], t), a = assaultDmg(t) * k; return { t, err: Math.round(ERR_DMG * k), hold: holdErrors(c, k), miss: Math.round(a), parry: Math.round(a * ASS_CRIT.parried), crit: Math.round(a * ASS_CRIT.missed) }; }, L = d?.bosses;
@@ -575,6 +577,7 @@ function charView(c) {
   return `<div class="hcard" style="--fc:${F.bg};--cc:${k.color}"><div class="row" style="gap:12px"><span class="hface">${face(c, 68)}<i>${clsIcon(k, 28)}</i></span><div class="grow"><h2 style="color:${k.color}">${esc(titled(c))}</h2><div class="small muted">${esc(raceName(c))} ${esc(clsName(c).toLowerCase())}${talentBranch(c) ? ` ${esc(talentBranch(c).name)}` : ''} · niveau ${lv.level}</div></div></div>
     <div class="bar xpbar"><i style="width:${full ? 100 : lv.into / lv.need * 100}%"></i></div><div class="hsub small muted"><span>${full ? 'Niveau maximum' : `${xpf(lv.into)} / ${xpf(lv.need)} XP`}</span><span>${icon('heart', { frame: false, size: 14, color: '#ff6a5a' })} ${maxHP(c)} PV</span></div>
     <div class="hchips">${nt ? `<button data-titlepick>${icon('rank', { frame: false, size: 15, color: '#ffd24a' })} ${examSuffixSel(c) ? 'Changer de titre' : 'Porter un titre'}</button>` : ''}${mt ? `<button data-gomount>${icon(fac(c, mt.icon), { frame: false, size: 15, color: '#ffd24a' })} ${esc(fac(c, mt.name))}</button>` : ''}</div></div>
+    ${featsCard(c)}
     ${segHTML('data-ctab', charTab, [['gear', 'Tenue'], ['stats', 'Stats'], ['tal', 'Talents', free], ['book', 'Carnet', 0]])}${body}`;
 }
 const heroGearHTML = (c, k) => `<div class="panel">${dollHTML(c, 'hero')}</div>
@@ -593,6 +596,7 @@ function carnetHTML(c) {
 }
 wire.char = c => {
   wireSpeak(); wireDoll(c, 'hero', hub);
+  $('[data-feats]')?.addEventListener('click', () => featsView(c, () => keepScroll(hub)));
   $$('[data-ctab]').forEach(b => b.onclick = () => { charTab = b.dataset.ctab; keepScroll(hub); });
   $('[data-gift]')?.addEventListener('click', () => { const r = raceOf(c), tn = c.race === 'tauren' ? `<p class="small">En ce moment : <b>+${Math.round(taurenHp(c) * 100)} % de points de vie</b>${c.vigil ? ` et <b>+${Math.round(c.vigil * 100)} % d'XP</b> sur ta prochaine leçon` : ''}.</p>` : c.race === 'orc' ? `<p class="small">${c.orcDay === new Date().toDateString() ? 'Le bonus d\'aujourd\'hui est déjà pris. Reviens demain.' : 'Le bonus d\'aujourd\'hui t\'attend : ta prochaine leçon rapporte 12 % d\'XP en plus.'}</p>` : ''; modal(`<div class="center">${face(c, 84)}</div><h2 class="center">${esc(r.don)}</h2><p class="center"><span class="km">${esc(r.km)}</span><br><span class="small muted">${esc(r.fr)}</span></p><ul>${r.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${tn}`, [{ t: 'Fermer' }]); });
   $('[data-ident2]')?.addEventListener('click', () => identity(c, true));
@@ -1192,7 +1196,7 @@ function featureHTML(c, b) {
     const ng = Object.keys(c.gold || {}).length;
     return `${revCard(c)}<div class="facts"><span>${icon('trophy', { frame: false, size: 18, color: '#ffd24a' })} ${n}</span>${ng ? `<span>${icon('trophy', { frame: false, size: 18, color: '#ff9a2a' })} ${ng} en or</span>` : ''}${L >= 2 ? `<span>${icon('w_chart', { frame: false, size: 18, color: '#7fe08a' })} +${(trophyXp(c) * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % d'XP</span>` : ''}${L >= 3 ? `<span>${icon('recruit', { frame: false, size: 18, color: '#ffb03a' })} recrues −25 %</span>` : ''}<span>${icon('g_laurel_crown', { frame: false, size: 18, color: '#ffcf5a' })} ${nr} donjon${nr > 1 ? 's' : ''} conquis</span></div>
       ${G.length > 1 ? segHTML('data-trotab', cur, G.map(g => [g[0], `${g[1]} ${g[2].filter(([did]) => relicGot(c, did)).length}/${g[2].length}`])) : ''}<div class="trhs">${dungs.map(tile).join('')}</div>${elites.length ? `<button class="brank" data-tro="elites:${cur}">${icon('elite', { frame: false, size: 30, color: '#ffd24a' })}<span class="grow"><b>Élites</b> <span class="small muted">${elites.filter(u => c.kills[`${u.id}.elite`]).length} sur ${elites.length} vaincus</span></span><i class="chev">›</i></button>` : ''}
-      <p class="small muted center trleg"><i class="full"></i> nettoyé <i class="fl"></i> sans mourir <i class="win"></i> conquis au Gantelet</p>`;
+      <p class="small muted center trleg"><i class="full"></i> nettoyé <i class="fl"></i> sans mourir <i class="win"></i> conquis au Gantelet</p>${featsCard(c)}`;
   }
   if (f === 'barracks') return barracksRecruitsHTML(c);
   if (f === 'stable') {
@@ -1291,6 +1295,7 @@ function wireFeature(c, b) {
   $('[data-restinfo]')?.addEventListener('click', () => modal('<h2>Le repos</h2><p>Tant qu\'il en reste, la réserve double l\'XP que tu gagnes. Elle se voit en bleu sur ta barre d\'XP.</p><p class="small muted">Quand tu es en avance sur ton chemin, elle attend : elle servira le jour où il te faudra de l\'XP.</p><p class="small muted">Elle se remplit quand tu t\'absentes : 3 % d\'un niveau par tranche de 8 heures, jusqu\'à ' + (restMax(me()) === 2 ? '2 niveaux' : '1,5 niveau') + '.</p>', [{ t: 'Compris' }]));
   $$('[data-trotab]').forEach(x => x.onclick = () => { troTab = x.dataset.trotab; keepScroll(() => buildingView('trophies')); });
   $$('[data-tro]').forEach(x => x.onclick = () => trophySheet(c, x.dataset.tro));
+  if (b.id === 'trophies') $('[data-feats]')?.addEventListener('click', () => featsView(c, () => keepScroll(() => buildingView('trophies'))));
   if (b.feature === 'craft') { $('[data-gocraft]').onclick = () => { tab = 'prof'; hub(); craftView(c, 'rec'); }; $('[data-hag]')?.addEventListener('click', () => haggleView(c)); }
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];

@@ -874,7 +874,61 @@
   "Leurre doré": "នុយមាស",
   "Retour au Chenil": "ត្រឡប់ទៅក្រោលឆ្កែចចក",
   "Retour au relais postal": "ត្រឡប់ទៅប៉ុស្តិ៍សំបុត្រ",
-  "Retour à la hutte": "ត្រឡប់ទៅទីបញ្ជាការ"
+  "Retour à la hutte": "ត្រឡប់ទៅទីបញ្ជាការ",
+  "Hauts faits": "សមិទ្ធផល",
+  "À portée de main": "ជិតបានហើយ",
+  "Chapitres": "ជំពូក",
+  "Sommaire": "មាតិកា",
+  "Un chapitre à découvrir en jouant": "ជំពូកមួយដែលអ្នកនឹងរកឃើញពេលលេង",
+  "La Campagne": "ដំណើរផ្សងព្រេង",
+  "Les Combats": "ការប្រយុទ្ធ",
+  "Le Savoir": "ចំណេះដឹង",
+  "Les Métiers": "មុខរបរ",
+  "Le Métier principal": "មុខរបរចម្បង",
+  "Le Bastion": "បន្ទាយ",
+  "Les Champs de bataille": "សមរភូមិ",
+  "L'Arsenal": "ឃ្លាំងអាវុធ",
+  "Les Montures": "សត្វជិះ",
+  "Les Titres": "គោរមងារ",
+  "L'Héritage": "កេរដំណែល",
+  "Niveaux": "កម្រិត",
+  "Quêtes, acte 1": "បេសកកម្ម ភាគ ១",
+  "Quêtes, acte 2": "បេសកកម្ម ភាគ ២",
+  "Toutes les étoiles, acte 1": "ផ្កាយទាំងអស់ ភាគ ១",
+  "Toutes les étoiles, acte 2": "ផ្កាយទាំងអស់ ភាគ ២",
+  "Lettres du Rival": "សំបុត្ររបស់គូប្រជែង",
+  "Scènes de l'histoire": "ឈុតនៃរឿង",
+  "Duels": "ការប្រយុទ្ធមួយទល់មួយ",
+  "Donjons": "គុហា",
+  "Donjons héroïques": "គុហាវីរជន",
+  "Sans mourir": "មិនស្លាប់",
+  "Reliques du Gantelet": "វត្ថុពិសេសរបស់គុហា",
+  "Raids sans mourir": "Raid មិនស្លាប់",
+  "Raids héroïques": "Raid វីរជន",
+  "Revanches": "ការសងសឹក",
+  "Lettres d'or": "អក្សរមាស",
+  "Mots du lexique": "ពាក្យក្នុងវចនានុក្រម",
+  "Fiches de grammaire": "មេរៀនវេយ្យាករណ៍",
+  "Bandages": "បង់រុំរបួស",
+  "Poissons brillants": "ត្រីភ្លឺចែងចាំង",
+  "Journal de mer": "សៀវភៅនេសាទសមុទ្រ",
+  "Poissons de mer brillants": "ត្រីសមុទ្រភ្លឺចែងចាំង",
+  "Livre de cuisine": "សៀវភៅធ្វើម្ហូប",
+  "Plats maîtrisés": "ម្ហូបដែលចេះស្ទាត់",
+  "Carnets de recettes": "សៀវភៅរូបមន្ត",
+  "Réputation de l'auberge": "កេរ្តិ៍ឈ្មោះផ្ទះសំណាក់",
+  "Paliers": "កម្រិត",
+  "Recettes maîtrisées": "រូបមន្តដែលចេះស្ទាត់",
+  "Le Lustre": "ចង្កៀងទៀន",
+  "Fond de la Mine": "បាតអណ្ដូងរ៉ែ",
+  "Rangs": "ឋានន្តរស័ក្តិ",
+  "Victoires": "ជ័យជំនះ",
+  "Vétéran": "អតីតយុទ្ធជន",
+  "Titres": "គោរមងារ",
+  "Talents d'Héritage": "ទេពកោសល្យកេរដំណែល",
+  "Grands œuvres": "ស្នាដៃធំ",
+  "Une série que tu n'as pas encore découverte": "មានមួយក្រុមទៀតដែលអ្នកមិនទាន់រកឃើញ",
+  "Tu ne l'as pas encore découvert. Continue ton aventure.": "អ្នកមិនទាន់រកឃើញវាទេ។ បន្តដំណើរទៅមុខទៀត។"
  },
  "rx": [
   [
@@ -2064,6 +2118,30 @@
   [
    "^(\\d+) % de la réserve$",
    "#1 % នៃស្តុក"
+  ],
+  [
+   "^([\\d\\s]+) points sur ([\\d\\s]+)$",
+   "#1 ពិន្ទុ ក្នុងចំណោម #2"
+  ],
+  [
+   "^([\\d\\s]+) points$",
+   "#1 ពិន្ទុ"
+  ],
+  [
+   "^sur ([\\d\\s]+) pour ce héros$",
+   "ក្នុងចំណោម #1 សម្រាប់វីរបុរសនេះ"
+  ],
+  [
+   "^(\\d+) séries que tu n'as pas encore découvertes$",
+   "មាន #1 ក្រុមទៀតដែលអ្នកមិនទាន់រកឃើញ"
+  ],
+  [
+   "^… et (\\d+) que tu ne connais pas encore\\.$",
+   "… និង #1 ទៀតដែលអ្នកមិនទាន់ស្គាល់។"
+  ],
+  [
+   "^✓ Obtenu · (\\d+) points$",
+   "✓ បានហើយ · #1 ពិន្ទុ"
   ]
  ],
  "lecon": [

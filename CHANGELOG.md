@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.124.0 — Les Hauts faits
+*26 décembre 2026*
+
+- Onglet Héros : une nouvelle ligne « Hauts faits » donne le pourcentage de tout ce que ton héros peut obtenir. Touche-la pour voir le détail en onze chapitres : campagne, combats, savoir, métiers, Bastion, champs de bataille, arsenal, montures, titres…
+- Ce que tu n'as pas encore découvert reste caché : « ??? ». Touche une case connue pour savoir comment l'obtenir.
+- « À portée de main » montre ce qui te demande le moins d'effort. Une pastille indique ce que tu as gagné depuis ta dernière visite.
+- 100 % est possible avec n'importe quelle classe, dans les deux camps, avec n'importe quel métier, et aussi en Nouvelle Partie+.
+- Livre des règles : une nouvelle fiche, « Les hauts faits ». Fiche du héros : « Critique » n'est plus coupé.
+
 ## 0.123.2 — À chaque camp ses bâtiments
 *26 décembre 2026*
 
