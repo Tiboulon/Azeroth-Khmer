@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.128.1 — Qu'est-ce qu'une fournée ?
+*27 décembre 2026*
+
+- Livre des règles, page La Cuisine : la fournée est expliquée. C'est cuisiner plusieurs fois le même plat maîtrisé d'un seul geste : 3 plats au plus, 5 avec le Four nain. La page dit aussi comment gagner ce four, et jusqu'où va le garde-manger.
+
 ## 0.128.0 — Le grand rangement
 *26 décembre 2026*
 
