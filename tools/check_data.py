@@ -97,5 +97,15 @@ bad += [f'fonts/{f} : police non prévue (le khmer reste en Kantumruy ou Battamb
 for f in glob.glob(os.path.join(ROOT, 'js/*.js')) + [os.path.join(ROOT, 'css/app.css')]:
     if re.search(r'\b(Moul|Koulen|Bokor|Muol)\b', open(f, encoding='utf-8').read()):
         bad.append(f"{os.path.relpath(f, ROOT)} : police khmère de fronton, illisible pour l'apprenant")
+# feuille de style : tailles, arrondis et couleurs portent un nom (:root en tête de css/app.css). Quelques couleurs d'ambiance restent écrites en clair
+css = re.sub(r'/\*.*?\*/|@font-face\{[^}]*\}|url\([^)]*\)', '', open(os.path.join(ROOT, 'css/app.css'), encoding='utf-8').read(), flags=re.S)
+corps = re.sub(r':root\{[^}]*\}', '', css)
+for quoi, motif, maxi in (('taille(s) en rem', r'font-size:[\d.]+rem', 1), ('couleur(s)', r'#[0-9a-fA-F]{3,8}\b', 149), ('arrondi(s)', r'border-radius:\d+px', 1)):
+    n = len(re.findall(motif, corps))
+    if n > maxi:
+        bad.append(f'css/app.css : {n} {quoi} écrites en clair pour {maxi} admises, utiliser un nom de la charte')
+js = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(ROOT, 'js/*.js')))
+posees = set(re.findall(r'(--[\w-]+)\s*:', css)) | set(re.findall(r'(--[\w-]+)', re.sub(r'var\(--[\w-]+', '', js)))
+bad += [f'variable {v} utilisée mais jamais définie' for v in sorted(set(re.findall(r'var\((--[\w-]+)\)', css + js)) - posees)]
 print('\n'.join(bad) if bad else 'Données : rien à signaler.')
 sys.exit(1 if bad else 0)

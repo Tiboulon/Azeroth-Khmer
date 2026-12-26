@@ -351,7 +351,7 @@ const renderers = {
     if (it.group) return groupCard(el, it, ctx);
     el.innerHTML = `<div class="ex disc"><div class="kind">Découverte</div><div class="big-letter km">${esc(it.big)}</div>${it.bigTr ? `<div class="tr big center">${esc(it.bigTr)}</div>` : ''}${it.say ? `<div class="center">${playBtn(it.say)}</div>` : ''}
       <p class="center small" style="color:var(--gold)">${esc(it.title || '')}</p>
-      <div class="list">${(it.lines || []).map(l => `<div class="item"><div class="row">${playSm(l.km)}<div>${l.emo ? `<span style="font-size:1.5rem">${l.emo}</span> ` : ''}<span class="km">${esc(l.km)}</span><span class="tr">${esc(l.tr || '')}</span></div></div><span class="small muted" style="text-align:right">${esc(l.fr || '')}</span></div>`).join('')}</div>
+      <div class="list">${(it.lines || []).map(l => `<div class="item"><div class="row">${playSm(l.km)}<div>${l.emo ? `<span style="font-size:var(--t9)">${l.emo}</span> ` : ''}<span class="km">${esc(l.km)}</span><span class="tr">${esc(l.tr || '')}</span></div></div><span class="small muted" style="text-align:right">${esc(l.fr || '')}</span></div>`).join('')}</div>
       ${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}<button class="btn block" data-gotit style="margin-top:12px">J'ai compris</button></div>`;
     wireSay(el);
     if (it.say) setTimeout(() => speak(it.say), 250);
@@ -393,7 +393,7 @@ const renderers = {
     const parts = shuffle([...it.parts.map((p, k) => ({ v: p, k })), ...(it.extra || []).map((p, k) => ({ v: p, k: 100 + k }))]);
     const show = v => /^[ា-៓]/.test(v) ? '◌' + v : v;
     let ans = [];
-    el.innerHTML = `<div class="ex">${head}<p class="prompt">${it.emoji ? `<span style="font-size:1.8rem">${it.emoji}</span> ` : ''}${esc(it.fr)} ${it.say ? playSm(it.say) : ''}</p><div class="syl km" data-syl></div><div class="tiles" style="border-style:solid">${parts.map(p => `<button class="tile" data-k="${p.k}" data-v="${esc(p.v)}"><span class="km">${esc(show(p.v))}</span>${it.labels?.[p.v] ? `<span class="tr">${esc(it.labels[p.v])}</span>` : ''}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-undo>Effacer</button><button class="btn grow" data-check disabled>Vérifier</button></div></div>`;
+    el.innerHTML = `<div class="ex">${head}<p class="prompt">${it.emoji ? `<span style="font-size:var(--t9)">${it.emoji}</span> ` : ''}${esc(it.fr)} ${it.say ? playSm(it.say) : ''}</p><div class="syl km" data-syl></div><div class="tiles" style="border-style:solid">${parts.map(p => `<button class="tile" data-k="${p.k}" data-v="${esc(p.v)}"><span class="km">${esc(show(p.v))}</span>${it.labels?.[p.v] ? `<span class="tr">${esc(it.labels[p.v])}</span>` : ''}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-undo>Effacer</button><button class="btn grow" data-check disabled>Vérifier</button></div></div>`;
     wireSay(el); if (it.say) setTimeout(() => speak(it.say), 250);
     const syl = $('[data-syl]', el), chk = $('[data-check]', el);
     const draw = () => { syl.textContent = ans.map(a => a.v).join(''); $$('[data-k]', el).forEach(b => b.classList.toggle('used', ans.some(a => a.k === +b.dataset.k))); chk.disabled = !ans.length; };

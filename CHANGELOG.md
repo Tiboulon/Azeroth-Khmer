@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.128.0 — Le grand rangement
+*26 décembre 2026*
+
+- Les textes n'ont plus que dix tailles, au lieu de 57 : deux écrans voisins parlent enfin de la même voix.
+- Même ménage pour les couleurs, les coins arrondis et les ombres. L'allure du jeu ne change presque pas, c'est voulu.
+- Page du héros, onglet Tenue : la colonne PV, Critique, Esquive ne passe plus sous l'équipement de droite.
+- Pastilles rouges : le chiffre blanc se lit mieux.
+
 ## 0.127.0 — Le même dessin sur tous les téléphones
 *26 décembre 2026*
 

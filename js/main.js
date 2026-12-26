@@ -200,7 +200,7 @@ function select() {
     <div class="center" style="padding-top:8px"><h1 class="logo"><img src="img/logo.webp" width="340" height="318" alt="Azeroth ខ្មែរ"></h1><p class="muted" style="margin-top:0;text-wrap:balance">Apprendre le khmer, du niveau 1 au niveau 60</p></div>
     ${startCard(S.chars.length)}
     <h3>Tes héros</h3><div class="list" style="margin-bottom:16px">
-      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:1.1rem">${esc(c.name)}</b>${c.ng ? '<span class="ngtag">NP+</span>' : ''}<div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun héros sur cet appareil.</p>'}
+      ${S.chars.length ? S.chars.map(c => { const k = clsOf(c); return `<button class="pcard2" style="--pc:${k.color}" data-pick="${c.id}">${face(c, 54)}<div class="grow"><b style="color:${k.color};font-size:var(--t6)">${esc(c.name)}</b>${c.ng ? '<span class="ngtag">NP+</span>' : ''}<div class="small muted">Niveau ${levelOf(c.xp).level} · ${esc(raceName(c))} ${esc(clsName(c).toLowerCase())} · ${D.classes.factions[c.faction].name}</div></div></button>`; }).join('') : '<p class="muted center">Aucun héros sur cet appareil.</p>'}
     </div>
     <button class="btn block pgo" data-new>Créer un héros</button>
     <button class="btn ghost block" style="margin-top:10px" data-restore>Restaurer avec un code de pierre de foyer</button>`;
@@ -260,7 +260,7 @@ async function studioView(keepScroll) {
     <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap">${Object.entries(sets).map(([id, set]) => `<button class="btn small ${id === studioTab ? '' : 'ghost'}" data-set="${id}">${esc(set.label)} · ${count(set)}/${set.rows.length}</button>`).join('')}</div>
     <p class="small">${esc(cur.hint)}</p>
     <p class="small muted">Touche ● pour commencer, ■ pour arrêter (arrêt automatique après 4 secondes).</p>
-    <div class="list">${cur.rows.map(({ k, tr, sub, v }) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:2rem;min-width:56px;text-align:center">${esc(k)}</span><div><b>${esc(tr)}</b><div class="small muted">${v ? `voyelle <span class="km">${esc(v)}</span>` : esc(sub)}</div></div></div>
+    <div class="list">${cur.rows.map(({ k, tr, sub, v }) => `<div class="item" style="align-items:center"><div class="row"><span class="km" style="font-size:var(--t10);min-width:56px;text-align:center">${esc(k)}</span><div><b>${esc(tr)}</b><div class="small muted">${v ? `voyelle <span class="km">${esc(v)}</span>` : esc(sub)}</div></div></div>
       <div class="row"><button class="say sm" data-play="${esc(k)}" title="Écouter">${icon('speaker', { frame: false, size: 20 })}</button><button class="btn small ${clips[k] ? 'ghost' : ''}" data-rec="${esc(k)}" style="min-width:48px">●</button>${clips[k] ? `<button class="btn ghost small" data-del="${esc(k)}" title="Effacer">✕</button>` : ''}</div></div>`).join('')}</div>
     <button class="btn block" data-export style="margin-top:14px" ${total ? '' : 'disabled'}>Exporter mes enregistrements (${total}, .zip)</button>
     ${total ? `<button class="btn ghost block" data-wipe style="margin-top:8px">Effacer les ${total} prises gardées sur ce téléphone</button>` : ''}
@@ -1484,7 +1484,7 @@ async function bgOrder(c, who) {
   if (pool.length < 8) return false;
   const L = shuffle(pool).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i).slice(0, 4), t = L[0], opts = shuffle(L);
   window.__azkOrder = opts.indexOf(t); setTimeout(() => sayWord(t[0]), 350);
-  const p = modal(`<h2>Un mot de passe !</h2><p>${esc(who)} arrive en courant, le souffle court, avec un mot de passe à comprendre :</p><p class="kmname" style="display:flex"><button class="rsay" data-kmsay="${esc(t[0])}" aria-label="Écouter">${icon('speaker', { frame: false, size: 22 })}</button> <span class="km" style="font-size:2rem">${esc(t[0])}</span></p>`, opts.map(o => ({ t: o[1], c: 'ghost' })));
+  const p = modal(`<h2>Un mot de passe !</h2><p>${esc(who)} arrive en courant, le souffle court, avec un mot de passe à comprendre :</p><p class="kmname" style="display:flex"><button class="rsay" data-kmsay="${esc(t[0])}" aria-label="Écouter">${icon('speaker', { frame: false, size: 22 })}</button> <span class="km" style="font-size:var(--t10)">${esc(t[0])}</span></p>`, opts.map(o => ({ t: o[1], c: 'ghost' })));
   const ok = opts[await p] === t; sfx(ok ? 'ok' : 'ko');
   await modal(ok ? `<h2>Bien reçu !</h2><p><span class="km">${esc(t[0])}</span> : <b>${esc(t[1])}</b>. Ton escouade frappe au bon moment : <b>+8 % de dégâts</b> dans cette scène.</p>` : `<h2>Malentendu…</h2><p><span class="km">${esc(t[0])}</span>, c'était <b>${esc(t[1])}</b>. Tant pis, on se débrouille sans le bonus.</p>`, [{ t: 'Au combat !' }]);
   return ok;
@@ -1920,7 +1920,7 @@ async function scribeView(back, keepY = 0) {   // keepY : position à retrouver 
   });
   $$('[data-sl]').forEach(b => b.onclick = async () => {
     const l = b.dataset.sl, best = m => medalIco(c.write.best[`${l}|${m}`]);
-    const i = await modal(`<div class="center"><div class="wp-km" style="font-size:3.4rem">${l}</div><p>${esc(tr(l))}</p></div>`, [{ t: `Repasser ${best('trace')}` }, { t: `Recopier ${best('copy')}` }, { t: `De mémoire ${best('memory')}` }, { t: 'Fermer', c: 'ghost' }]);
+    const i = await modal(`<div class="center"><div class="wp-km" style="font-size:var(--g2)">${l}</div><p>${esc(tr(l))}</p></div>`, [{ t: `Repasser ${best('trace')}` }, { t: `Recopier ${best('copy')}` }, { t: `De mémoire ${best('memory')}` }, { t: 'Fermer', c: 'ghost' }]);
     const mode = ['trace', 'copy', 'memory'][i]; if (!mode) return;
     await writeOverlay({ mode, target: l, label: tr(l), title: 'Atelier du scribe', skipLabel: 'Fermer' });
     scribeView(back, scrollY);
@@ -2009,7 +2009,7 @@ function openAlphabet0(c, { current = [], focus = [] } = {}) {
       };
     };
     const spk = t => `<button class="say sm" data-sp="${esc(t)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 20 })}</button>`;
-    const wordLine = (km, tr, fr, emo, lead) => `<div class="row abw">${spk(km)}<div class="grow small">${lead} <span style="font-size:1.15rem">${emo}</span> <span class="km">${esc(km)}</span> <i style="color:var(--gold)">${esc(tr)}</i> · ${esc(fr)}</div></div>`;
+    const wordLine = (km, tr, fr, emo, lead) => `<div class="row abw">${spk(km)}<div class="grow small">${lead} <span style="font-size:var(--t6)">${emo}</span> <span class="km">${esc(km)}</span> <i style="color:var(--gold)">${esc(tr)}</i> · ${esc(fr)}</div></div>`;
     const tap = (l, b) => {
       stop?.(); stop = null;
       $$('.ab', bg).forEach(x => x.classList.toggle('sel', x === b));
@@ -2051,7 +2051,7 @@ async function revealLetters(c, lessonIds) {
   if (!news.length) return;
   const tiles = news.map((l, i) => { const L = abcLetter(l); return `<button class="ab reveal ${L.ser ? 'ser-' + L.ser : ''}" style="animation-delay:${200 + i * 160}ms" data-l="${esc(l)}" data-sp="${esc(L.say[0])}"><span class="km">${esc(L.k)}</span><span class="tr">${esc(L.tr)}</span></button>`; }).join('');
   sfx('loot');
-  const p = modal(`<div class="center"><span class="km" style="font-size:2rem;color:var(--gold)">ក ខ គ</span></div><h2 class="center">Nouvelle${news.length > 1 ? 's' : ''} lettre${news.length > 1 ? 's' : ''} !</h2><p class="center small">${news.length > 1 ? 'Elles rejoignent' : 'Elle rejoint'} ton panneau de l'alphabet.</p><div class="revgrid">${tiles}</div>`, [{ t: 'Continuer', c: 'ghost' }, { t: 'Voir le panneau' }]);
+  const p = modal(`<div class="center"><span class="km" style="font-size:var(--t10);color:var(--gold)">ក ខ គ</span></div><h2 class="center">Nouvelle${news.length > 1 ? 's' : ''} lettre${news.length > 1 ? 's' : ''} !</h2><p class="center small">${news.length > 1 ? 'Elles rejoignent' : 'Elle rejoint'} ton panneau de l'alphabet.</p><div class="revgrid">${tiles}</div>`, [{ t: 'Continuer', c: 'ghost' }, { t: 'Voir le panneau' }]);
   const bgm = $('.modal-bg'); wireSpeak(bgm);
   const seq = news.map(l => abcLetter(l).say[0]);
   const stop = (() => { let s = null; const t = setTimeout(() => { s = speakSeq(seq, k => $$('.ab', bgm).forEach((b, i) => b.classList.toggle('on', i === k))); }, 300 + news.length * 160); return () => { clearTimeout(t); s?.(); }; })();
@@ -2064,7 +2064,7 @@ const RACE_HEAD = { A: icon('human', { frame: false, size: 18, color: '#8fb0ff' 
 function raceBox(c, tip) {
   if (!tip) return '';
   return `<div class="race-box ${c.faction}"><div class="race-head">${RACE_HEAD[c.faction]}</div><b>${esc(tip.title)}</b>
-    <div class="list" style="margin:8px 0">${tip.lines.map(([km, fr]) => `<div class="row"><button class="say" style="width:36px;height:36px;font-size:1rem" data-sp="${esc(km)}">🔊</button><div class="grow">${kmHTML(km, { translit: c.opts.translit })}<div class="small muted">${esc(fr)}</div></div></div>`).join('')}</div>
+    <div class="list" style="margin:8px 0">${tip.lines.map(([km, fr]) => `<div class="row"><button class="say" style="width:36px;height:36px;font-size:var(--t5)" data-sp="${esc(km)}">🔊</button><div class="grow">${kmHTML(km, { translit: c.opts.translit })}<div class="small muted">${esc(fr)}</div></div></div>`).join('')}</div>
     <div class="small">${esc(tip.note)}</div></div>`;
 }
 function wireSpeak(root = document) { $$('[data-sp]', root).forEach(b => b.onclick = () => { if (!speak(b.dataset.sp)) toast('Audio pas encore généré.'); }); }
@@ -3835,10 +3835,10 @@ function heritageView() {
     const id = b.dataset.ht, t = nm(herAll().find(x => x.id === id)), st = herState(c, id);
     if (st === 'on') { if (id === 'opus') return opusView(); if (id === 'tome') return tomePick(c); if (id === 'eye') { tab = 'prof'; return hub(); } return; }
     if (st !== 'open') return toast(!herFree(c) ? c.ng ? 'Rends une lettre du Rival pour gagner un point.' : 'Termine une unité A2 pour gagner un point.' : t.bridge ? 'Il faut le talent d\'avant, et 2 points dans les autres branches.' : 'Apprends d\'abord le talent d\'avant.');
-    if (await modal(`<div class="center" style="font-size:2.4rem">${t.icon}</div><h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Apprendre' }]) !== 1) return;
+    if (await modal(`<div class="center" style="font-size:var(--g1)">${t.icon}</div><h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Apprendre' }]) !== 1) return;
     H.own.push(id); if (id === 'tome') H.tome = H.tome || 'xp'; saveLocal(); sfx('lvl');
     if (t.title) toast(`Nouveau titre : « ${esc(t.title.replace(/^, /, ''))} » (onglet Héros).`);
-    if (H.own.length === 12) await modal(`<div class="center" style="font-size:2.6rem">🌳</div><h2>Arbre d'Héritage complet</h2><p>Titre <b>« Héritier d'Azeroth »</b> et une nouvelle monture ${atStable(c)}. L'arbre te suivra en Nouvelle Partie+, avec +5 % d'XP.</p>`, [{ t: 'Magnifique' }]);
+    if (H.own.length === 12) await modal(`<div class="center" style="font-size:var(--g1)">🌳</div><h2>Arbre d'Héritage complet</h2><p>Titre <b>« Héritier d'Azeroth »</b> et une nouvelle monture ${atStable(c)}. L'arbre te suivra en Nouvelle Partie+, avec +5 % d'XP.</p>`, [{ t: 'Magnifique' }]);
     keepScroll(heritageView);
   });
 }
@@ -3855,7 +3855,7 @@ async function opusView() {
   const doc = { kind: 'note', label: `Plan ancien · ${o.prof}`, title: null, lines: o.lines };
   runSession({ title: o.name, mode: 'opus', items: o.qs.map(([q, opts], i) => { const op = opts.split('|'); return { t: 'r', doc, q, opts: op, a: op[0], docTitle: `Étape ${i + 1}/${o.qs.length}`, key: `script.opus.${o.id}${i}` }; }), onEnd: async res => {
     if (res.pct >= .8) { const first = !H.opus[o.id]; H.opus[o.id] = 1; if (first) giveItem(c, o.item); saveLocal(); sfx('win');
-      await modal(`<div class="center" style="font-size:2.6rem">${o.ic}</div><h2 class="q5">${esc(item(o.item).name)}</h2><p>${first ? 'La dernière étape s\'achève, et l\'objet brille : une pièce légendaire rejoint ton sac.' : 'Plan relu sans faute, ou presque.'}</p>${first && Object.keys(H.opus).length === 3 ? '<p>Trois plans, trois chefs-d\'œuvre : on t\'appellera <b>« Grand maître artisan »</b>.</p>' : ''}`, [{ t: 'Superbe' }]); }
+      await modal(`<div class="center" style="font-size:var(--g1)">${o.ic}</div><h2 class="q5">${esc(item(o.item).name)}</h2><p>${first ? 'La dernière étape s\'achève, et l\'objet brille : une pièce légendaire rejoint ton sac.' : 'Plan relu sans faute, ou presque.'}</p>${first && Object.keys(H.opus).length === 3 ? '<p>Trois plans, trois chefs-d\'œuvre : on t\'appellera <b>« Grand maître artisan »</b>.</p>' : ''}`, [{ t: 'Superbe' }]); }
     else await modal('<h2>L\'objet se brise</h2><p>Deux étapes mal lues : le plan ne pardonne pas. Relis-le tranquillement, et recommence.</p>', [{ t: 'D\'accord' }]);
     heritageView();
   } });
@@ -3868,7 +3868,7 @@ function floatGlyph(c) {
   el.className = 'gfloat km'; el.textContent = w[0]; el.setAttribute('aria-label', 'Glyphe errant'); app.append(el);
   el.onclick = async () => {
     el.remove(); sfx('tap'); const opts = shuffle([w, ...shuffle(W.filter(x => x[1] !== w[1])).slice(0, 2)]);
-    const r = await modal(`<div class="center"><div class="km" style="font-size:2rem;color:var(--gold)">${esc(w[0])}</div><p>Que veut dire ce mot ?</p></div>`, opts.map(o => ({ t: o[1], c: 'ghost' })));
+    const r = await modal(`<div class="center"><div class="km" style="font-size:var(--t10);color:var(--gold)">${esc(w[0])}</div><p>Que veut dire ce mot ?</p></div>`, opts.map(o => ({ t: o[1], c: 'ghost' })));
     c.her.gl = today(); if (opts[r] === w) { c.her.glx = today(); sfx('win'); toast('🔤 Glyphe attrapé : +5 % d\'XP jusqu\'à minuit.'); } else { sfx('ko'); toast(`Le glyphe s'échappe… C'était « ${esc(w[1])} ». Un autre passera demain.`, 4000); }
     saveLocal();
   };
@@ -3889,12 +3889,12 @@ function wireHerDoor(c, did, again) {
     const G = shuffle([['Potion de soins', '🧪', () => { c.bag.potion = (c.bag.potion || 0) + 1; }], bb && [bb.name, '🩹', () => { c.bag[bb.id] = (c.bag[bb.id] || 0) + 1; }], dish && [dish.name, '🍲', () => { c.bag['dish_' + dish.id] = (c.bag['dish_' + dish.id] || 0) + 1; }], ['Parchemin de rapidité : +2 s aux chronos jusqu\'à minuit', '📜', () => { c.her.swift = today(); }]].filter(Boolean)).slice(0, 3);
     const r = await modal('<h2>🎴 Sac de l\'aventurier</h2><p>Trois cartes, face cachée. Retournes-en une.</p>', G.map(() => ({ t: '🂠', c: 'ghost cardb' })));
     const g = G[r]; if (!g) return; g[2](); c.her.bagd = today(); saveLocal(); sfx('loot');
-    await modal(`<div class="center"><div style="font-size:2.6rem">${g[1]}</div><h2>${esc(g[0])}</h2><p class="small muted">Les autres cartes : ${G.filter(x => x !== g).map(x => `${x[1]} ${esc(x[0])}`).join(' · ')}</p></div>`, [{ t: 'Au sac' }]); again();
+    await modal(`<div class="center"><div style="font-size:var(--g1)">${g[1]}</div><h2>${esc(g[0])}</h2><p class="small muted">Les autres cartes : ${G.filter(x => x !== g).map(x => `${x[1]} ${esc(x[0])}`).join(' · ')}</p></div>`, [{ t: 'Au sac' }]); again();
   });
   $('[data-hst]')?.addEventListener('click', async () => {
     const H = c.her, old = Math.random() < .5; let q, opts, a, note;
-    if (old) { const s = STELES[Math.floor(Math.random() * STELES.length)]; q = `<div class="km" style="font-size:2rem;color:var(--gold)">${s[0]}</div><p>« ${esc(s[1])} », en vieux khmer : ${esc(s[4])}. Quel mot d'aujourd'hui ?</p>`; opts = shuffle(s[3]); a = s[2]; note = `${s[0]} est devenu ${s[2]}.`; }
-    else { const L = D.heritage.stones, s = L[Math.floor(Math.random() * L.length)]; q = `<div class="km" style="font-size:2rem;color:var(--gold)">${s[0]}</div><p>Une date gravée. En quelle année ?</p>`; opts = shuffle([s[1], ...shuffle(L.filter(x => x !== s)).slice(0, 2).map(x => x[1])]); a = s[1]; note = `En ${s[1]}, ${s[2]}.`; }
+    if (old) { const s = STELES[Math.floor(Math.random() * STELES.length)]; q = `<div class="km" style="font-size:var(--t10);color:var(--gold)">${s[0]}</div><p>« ${esc(s[1])} », en vieux khmer : ${esc(s[4])}. Quel mot d'aujourd'hui ?</p>`; opts = shuffle(s[3]); a = s[2]; note = `${s[0]} est devenu ${s[2]}.`; }
+    else { const L = D.heritage.stones, s = L[Math.floor(Math.random() * L.length)]; q = `<div class="km" style="font-size:var(--t10);color:var(--gold)">${s[0]}</div><p>Une date gravée. En quelle année ?</p>`; opts = shuffle([s[1], ...shuffle(L.filter(x => x !== s)).slice(0, 2).map(x => x[1])]); a = s[1]; note = `En ${s[1]}, ${s[2]}.`; }
     const r = await modal(`<div class="center"><h2>🪨 La stèle</h2>${q}</div>`, opts.map(o => ({ t: o, c: 'ghost' })));
     H.st = H.st || {}; H.st[did] = today(); const ok = opts[r] === a; if (ok) { c.copper += 2500; giveMats(c, { scroll: 2 }); } saveLocal(); sfx(ok ? 'win' : 'ko');
     await modal(`<div class="center"><h2>${ok ? 'Coffre d\'archives' : 'La pierre se tait'}</h2><p>${esc(note)}</p>${ok ? '<p><b>+25 pièces d\'argent et 2 parchemins</b></p>' : '<p class="small muted">Une autre stèle t\'attendra demain.</p>'}</div>`, [{ t: 'Continuer' }]); again();
@@ -3949,7 +3949,7 @@ async function startPrep(c, p) {
   const tk = first ? giveTokens(c, 1) : 0; if (first) c.insignia += 1; saveLocal();
   const all = D.preps.every(x => X.preps[x.id]?.ok);
   if (await results({ title: `Préparation DELK ${p.n} · ${p.title}`, stars: r.pts >= 20 ? 3 : r.pts >= 15 ? 2 : 1, xp: Math.round(rewardXP(us[1], 'quest') * (first ? .5 : .08)), copper: first ? 7500 : rec ? 1500 : 300, loot: [], tk,
-    msg: `<p class="center" style="font-size:1.3rem"><b>${fmtPts(r.pts)} / 25</b></p><p>${ok ? 'Le niveau est là. Au DELK, il faut la moyenne : tu l\'as.' : 'Sous la moyenne pour cette fois : relis les fiches de ces deux unités et recommence.'}</p>${first && all ? '<p style="color:#ffd24a">Six préparations réussies : Medivh te juge prêt pour le DELK A2.</p>' : ''}` + tokMsg(tk, {}, first ? 1 : 0) }) === 'bg') return toBG();
+    msg: `<p class="center" style="font-size:var(--t8)"><b>${fmtPts(r.pts)} / 25</b></p><p>${ok ? 'Le niveau est là. Au DELK, il faut la moyenne : tu l\'as.' : 'Sous la moyenne pour cette fois : relis les fiches de ces deux unités et recommence.'}</p>${first && all ? '<p style="color:#ffd24a">Six préparations réussies : Medivh te juge prêt pour le DELK A2.</p>' : ''}` + tokMsg(tk, {}, first ? 1 : 0) }) === 'bg') return toBG();
   a2View();
 }
 
