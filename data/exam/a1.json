@@ -20,7 +20,7 @@
    "abil": {
     "id": "broadside",
     "name": "Bordée",
-    "desc": "à la 3e erreur, les canons tonnent : −1 point. À la question suivante, la fumée cache les réponses (tape-la pour la chasser), et tu n'as que 30 secondes.",
+    "desc": "à la 3e erreur, les canons tonnent : −1 point. À la question suivante, la fumée cache les réponses (tape-la pour la chasser), et un chrono se lance : 30 secondes au moins, plus si la question est longue.",
     "next": "la fumée de canon cachera la prochaine question",
     "sec": 30
    }
@@ -40,7 +40,7 @@
    "abil": {
     "id": "spray",
     "name": "Embruns",
-    "desc": "à la 3e erreur, une vague balaie la cabine : −1 point, et le document suivant se brouille au bout de 20 secondes.",
+    "desc": "à la 3e erreur, une vague balaie la cabine : −1 point, et le document suivant se brouille quand tu as eu le temps de le lire une fois.",
     "next": "le prochain document se brouillera",
     "sec": 20
    }
@@ -80,9 +80,9 @@
    "abil": {
     "id": "check",
     "name": "Échec au roi",
-    "desc": "à la 3e erreur, l'amiral met ton roi en échec : −1 point, et la question suivante n'a que 15 secondes. Au bout de 5 secondes, son cavalier saute : deux réponses changent de place.",
+    "desc": "à la 3e erreur, l'amiral met ton roi en échec : −1 point, et la question suivante a un chrono : 30 secondes au moins, plus si elle est longue. Au bout de 5 secondes, son cavalier saute : deux réponses changent de place.",
     "next": "la prochaine question sera chronométrée, et gare au cavalier",
-    "sec": 15
+    "sec": 30
    }
   }
  ],

@@ -24,7 +24,7 @@
    "abil": {
     "id": "broadside",
     "name": "Images trompeuses",
-    "desc": "à la 3e erreur, Skeram se dédouble : −1 point. À la question suivante, une illusion cache les réponses (tape-la pour la dissiper), et tu n'as que 45 secondes.",
+    "desc": "à la 3e erreur, Skeram se dédouble : −1 point. À la question suivante, une illusion cache les réponses (tape-la pour la dissiper), et un chrono se lance : 45 secondes au moins, plus si la question est longue.",
     "next": "une illusion cachera la prochaine question",
     "sec": 45,
     "cover": "👁️ Illusion de Skeram !",
@@ -32,7 +32,7 @@
     "extra": "une illusion cache les réponses",
     "km": {
      "name": "រូបបោកភ្នែក",
-     "desc": "ខុសលើកទី ៣ Skeram ក្លាយជាពីរ៖ −1 ពិន្ទុ។ សំណួរបន្ទាប់ រូបបោកភ្នែកបាំងចម្លើយ (ចុចដើម្បីឲ្យបាត់) ហើយអ្នកមានតែ ៤៥ វិនាទី។",
+     "desc": "ខុសលើកទី ៣ Skeram ក្លាយជាពីរ៖ −1 ពិន្ទុ។ សំណួរបន្ទាប់ រូបបោកភ្នែកបាំងចម្លើយ (ចុចដើម្បីឲ្យបាត់) ហើយអ្នកមានពេលយ៉ាងតិច ៤៥ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។",
      "next": "រូបបោកភ្នែកនឹងបាំងសំណួរបន្ទាប់"
     }
    },
@@ -59,14 +59,14 @@
    "abil": {
     "id": "spray",
     "name": "Nuage de poison",
-    "desc": "à la 3e erreur, un nuage acide envahit la ruche : −1 point, et le document suivant se brouille au bout de 30 secondes.",
+    "desc": "à la 3e erreur, un nuage acide envahit la ruche : −1 point, et le document suivant se brouille quand tu as eu le temps de le lire une fois.",
     "next": "le prochain document se brouillera",
     "sec": 30,
     "ico": "☠️",
     "hit": "☠️ Le poison brouille le document",
     "km": {
      "name": "ពពកពិស",
-     "desc": "ខុសលើកទី ៣ ពពកពិសចូលមក៖ −1 ពិន្ទុ ហើយឯកសារបន្ទាប់ស្រអាប់ក្រោយ ៣០ វិនាទី។",
+     "desc": "ខុសលើកទី ៣ ពពកពិសចូលមក៖ −1 ពិន្ទុ ហើយឯកសារបន្ទាប់ស្រអាប់ ពេលអ្នកអានចប់ម្ដង។",
      "next": "ឯកសារបន្ទាប់នឹងស្រអាប់"
     }
    },
@@ -125,14 +125,14 @@
    "abil": {
     "id": "check",
     "name": "Plongée d'Ouro",
-    "desc": "à la 3e erreur, Ouro plonge : −1 point, et la question suivante n'a que 20 secondes. Au bout de 5 secondes, il ressort : deux réponses changent de place.",
+    "desc": "à la 3e erreur, Ouro plonge : −1 point, et la question suivante a un chrono : 30 secondes au moins, plus si elle est longue. Au bout de 5 secondes, il ressort : deux réponses changent de place.",
     "next": "la prochaine question sera chronométrée, et le sol tremblera",
-    "sec": 20,
+    "sec": 30,
     "extra": " · 🪱 gare au ver",
     "hit": "🪱 Ouro surgit !",
     "km": {
      "name": "Ouro មុជ",
-     "desc": "ខុសលើកទី ៣ Ouro មុជចូលខ្សាច់៖ −1 ពិន្ទុ ហើយសំណួរបន្ទាប់មានតែ ២០ វិនាទី។ ក្រោយ ៥ វិនាទី វាឡើងមក៖ ចម្លើយពីរប្ដូរកន្លែង។",
+     "desc": "ខុសលើកទី ៣ Ouro មុជចូលខ្សាច់៖ −1 ពិន្ទុ ហើយសំណួរបន្ទាប់មានកំណត់ពេល៖ យ៉ាងតិច ៣០ វិនាទី (សំណួរវែង បានពេលច្រើនជាង)។ ក្រោយ ៥ វិនាទី វាឡើងមក៖ ចម្លើយពីរប្ដូរកន្លែង។",
      "next": "សំណួរបន្ទាប់មានកំណត់ពេល"
     }
    },

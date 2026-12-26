@@ -3478,7 +3478,14 @@ function examRoom(c, E, room, ri, list) {
     setScene(room.id === 'co' ? 'exam' : 'raid'); listening(room.id === 'co');   // l'épreuve commence : silence
     document.body.classList.add('in-run');
     prefetchAudio(list.map(it => it.say).filter(Boolean));
-    const secOf = it => A.id === 'stone' && it.t !== 'f' ? Math.round(A.sec * .75) : A.sec;
+    // temps laissé après la 3e erreur : même règle que les boss (js/clock.js), jamais moins que le temps de tout lire
+    const secOf = it => {
+      let w = it;   // une conversation : toutes ses questions sont sur la même page, on les compte ensemble
+      if (it.t === 'cv') { const g = list.slice(R.i).filter(x => x.t === 'cv' && x.say === it.say); w = { ...it, q: g.map(x => x.q).join(' '), opts: g.flatMap(x => x.opts) }; }
+      if (A.id === 'spray') return Math.max(A.sec, fadeIn(w));
+      if (A.id === 'stone') return Math.max(it.t === 'f' ? A.sec : Math.round(A.sec * .75), calm(w));
+      return Math.max(A.sec, clock(w));
+    };
     const hud = it => `<div class="hud exhud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row" style="gap:6px">${icon(room.icon, { frame: false, size: 18, color: room.c })}<b>${esc(room.boss)}</b></div><div class="bar exbar"><i style="width:${R.i / list.length * 100}%"></i></div></div></div>
       <div class="row small exline"><span>${E.rooms.map((x, k) => `<i class="rdot ${k < ri ? 'done' : k === ri ? 'on' : ''}"></i>`).join('')} ${esc(room.epreuve)} · ${R.i + 1}/${list.length}</span><span class="grow"></span><span class="rage">${esc(A.name)} <b>${R.errs % 3}</b>/3</span></div>${R.timed && A.id !== 'spray' && A.id !== 'stone' ? `<div class="timer"><i data-timer></i></div>` : ''}</div>`;
     const show = () => {
@@ -3916,7 +3923,7 @@ async function startPrep(c, p) {
   const E = { id: p.id, sujets: { A: { co: [p.co], ce: [p.ce], pe: [p.msg] } }, sl: [], slPick: {}, slPts: 1,
     rooms: [{ id: 'sl', epreuve: `Préparation DELK ${p.n}`, boss: p.title, place: `Medivh · unités ${us.map(u => u.code).join(' et ')}`, icon: 'e_hourglass', c: PREP_T.c, bg: PREP_T.bg, fx: 'rays',
       story: '« Deux unités derrière toi, dit Medivh en retournant son sablier. Voyons ce qu\'il en reste : une écoute, une lecture, quatre questions de langue et un message. Rien de grave si tu trébuches : c\'est un entrainement. »', rule: 'Une écoute (6 points), un document à lire (6), langue (4) et un message d\'environ 40 mots (9). Tu peux recommencer quand tu veux.', win: 'Le sablier est vide.',
-      abil: { id: 'glass', name: 'Sablier de Medivh', desc: 'à la 3e erreur, le sablier se renverse : −1 point, et la question suivante n\'a que 40 secondes.', next: 'la prochaine question sera chronométrée', sec: 40 } }] };
+      abil: { id: 'glass', name: 'Sablier de Medivh', desc: 'à la 3e erreur, le sablier se renverse : −1 point, et la question suivante a un chrono : 40 secondes au moins, plus si elle est longue.', next: 'la prochaine question sera chronométrée', sec: 40 } }] };
   const it = examItems(c, 'A', E), r = await examRoom(c, E, E.rooms[0], 0, [...it.co, ...it.ce, ...old.map((x, i) => ({ ...x, key: `exam.${p.id}.o${i}` })), ...it.pe]);
   document.body.classList.remove('in-run'); if (!r) return a2View();
   const X = c.exam = c.exam || {}; X.preps = X.preps || {}; const b = X.preps[p.id] || { best: 0 }, ok = r.pts >= 12.5, first = ok && !b.ok, rec = r.pts > b.best;

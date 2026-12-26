@@ -18,6 +18,7 @@ export function ask(it) {
   if (t === 'l') return hear(it.say) + read(it.q);
   if (t === 'd') return hear(it.say);
   if (t === 'dlg') return read(it.line) + read(it.fr);
+  if (t === 'r') return deep(it.doc) + read(it.q);
   return read(it.ctx) + read(it.q) + read(it.fr);
 }
 // tout lire (ou écouter) une fois, tranquillement, et poser sa réponse : en secondes
@@ -31,8 +32,7 @@ export function need(it) {
   if (t === 't') return ask(it) + 3 + type(it.a?.[0] || '');
   if (t === 'f') return all(it.fields, f => read(f.label) + type(f.a?.[0] || '') + 2);
   if (t === 'sy') return ask(it) + 8 + aks(it.target || '') * 3;
-  if (t === 'r') return deep(it.doc) + read(it.q) + all(it.opts);
-  if (t === 'cv') return all(it.lines, l => aks(l.km) / 3.5 + .8) + read(it.q) + all(it.opts);
+  if (t === 'cv') return all(it.lines, l => 2 * (aks(l.km) / 3.5 + .8)) + read(it.q) + all(it.opts);
   return ask(it) + all(it.opts) + (it.optSay ? all(it.opts, o => aks(o) / 3.5 + .5) : 0);
 }
 // le minimum : lire une fois, plus cinq secondes pour décider

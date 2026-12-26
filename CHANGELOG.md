@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.119.0 — Le temps de lire, aussi à l'examen
+*26 décembre 2026*
+
+- Examens DELK A1 et A2 : après trois erreurs, la question chronométrée de grammaire laisse au moins 30 secondes (15 en A1 et 20 en A2 avant), et plus si elle est longue.
+- Compréhension de l'oral : quand le chrono tombe sur une conversation à plusieurs questions, il compte deux écoutes et toutes les questions de la page. Avant, il laissait 30 secondes en A1 et 45 en A2, quelle que soit la longueur.
+- Compréhension des écrits : le document se brouille seulement quand tu as eu le temps de le lire une fois.
+- Production écrite et préparations DELK : même règle, jamais moins que le temps de lire et d'écrire.
+
 ## 0.118.0 — Le temps de lire
 *26 décembre 2026*
 
