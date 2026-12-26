@@ -116,7 +116,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-inspi]'); if (!b) return;
   const k = b.dataset.inspi, tip = document.createElement('div'), r = b.getBoundingClientRect();
   tip.className = 'inspitip';
-  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la Bibliothèque niv. 3. Maximum ${INSPI_CAP} %.</p>`;
+  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la Bibliothèque niv. 3. Maximum ${INSPI_CAP + (me().her?.own?.includes('spark') ? 5 : 0)} %.</p>`;
   document.body.appendChild(tip);
   const w = Math.min(280, innerWidth - 24); tip.style.width = w + 'px';
   tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';

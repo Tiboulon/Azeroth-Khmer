@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.121.0 — Le Livre des règles
+*26 décembre 2026*
+
+- La Bibliothèque (ou la Tente des anciens) t'offre désormais son premier livre : le Livre des règles. Tu le reçois en la construisant ; si elle est déjà debout, il t'attend à ta prochaine visite.
+- Douze chapitres et plus de cent fiches courtes, d'une page chacune : étoiles, XP, combat, donjons, erreurs, courrier et coffre de la semaine, Bastion, champs de bataille, métiers, partie A2…
+- « Pour toi, en ce moment » : tes propres chiffres, calculés en direct. Le contenu exact de ton coffre, ce qu'une erreur te coûte, ton bonus d'XP, ce qu'il te manque.
+- Deux pages à garder sous la main, « Ta journée » et « Ta semaine » : tout ce qui revient à minuit ou le lundi, coché quand c'est fait.
+- Des pages restent scellées et s'ouvrent avec tes niveaux, tes bâtiments et ton histoire. Une pastille signale les nouvelles.
+- Une recherche en haut du livre : « jeton », « repos », « 1 po »… Et on tourne les pages d'un glissement du doigt.
+- Corrigé au passage : le bonus d'XP de l'Arbre d'Héritage complet en Nouvelle Partie+ est bien de 5 % (le message annonçait 10 %), et la Stèle donne les bons matériaux de métier en Nouvelle Partie+.
+
 ## 0.120.0 — La Mine depuis la Stèle, et les cadeaux de la semaine
 *26 décembre 2026*
 

@@ -40,12 +40,13 @@ const calm = () => !document.querySelector('.modal-bg,.clash') && !document.body
 // Au retour sur un écran d'accueil : une seule annonce, et la suivante seulement après avoir joué entre-temps
 export async function pathNews(c, force) {
   if (busy || !c.known) return;
-  const p = list().find(x => featOpen(c, x.id) && !c.known[x.id]);
-  if (!p || (!force && c.newsXp === c.xp)) return;
+  const p = list().find(x => featOpen(c, x.id) && !c.known[x.id]), bk = !p && UI.rulesDue?.(c);   // le Livre des règles, pour une Bibliothèque déjà construite
+  if (!bk && (!p || (!force && c.newsXp === c.xp))) return;
   busy = true;
   try {
     for (let i = 0; i < 40 && !calm(); i++) await new Promise(r => setTimeout(r, 400));   // courrier du jour, butin : chacun son tour
     if (!calm() || me() !== c) return;
+    if (bk) return await UI.rules(c);
     c.known[p.id] = 1; c.open[p.id] = 1; c.newsXp = c.xp; gift(c, p); saveLocal(); sfx('lvl');
     const go = await show(c, p);
     if (document.body.classList.contains('in-run')) return; UI.refresh?.(); if (go) launch(c, p);
@@ -56,7 +57,7 @@ function show(c, p) {
     const d = document.createElement('div'); d.className = 'modal-bg news'; d.style.setProperty('--pc', p.color);
     d.innerHTML = `<div class="newsp"><div class="newsart">${artOf(c, p)}<div class="pshade"></div><div class="newsic">${icon(p.icon, { frame: false, size: 84, color: p.color })}</div></div>
       <div class="newsb"><p class="newsk">Nouveau</p>${p.km && document.body.classList.contains('km-all') ? `<h1 class="km">${p.km}</h1>` : `<h1>${esc(nameOf(c, p))}</h1>${p.km ? `<p class="km">${p.km}</p>` : ''}`}<p>${esc(p.what)}</p><ul>${p.gain.map(g => `<li>${esc(g)}</li>`).join('')}</ul><p class="small muted">Tu le retrouveras ici : ${esc(p.where)}.</p>
-      ${p.gift ? `<p class="newsg">${icon('chest', { frame: false, size: 22, color: '#ffd24a' })} Pour essayer : ${esc(p.gift)}.</p>` : ''}
+      ${UI.rulesNote?.(c) || ''}${p.gift ? `<p class="newsg">${icon('chest', { frame: false, size: 22, color: '#ffd24a' })} Pour essayer : ${esc(p.gift)}.</p>` : ''}
       <button class="btn block" data-i="0">${esc(p.try)}</button><button class="btn ghost block" data-i="1">Plus tard</button></div></div>`;
     d.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) { d.remove(); ok(b.dataset.i === '0'); } });
     document.body.append(d);
