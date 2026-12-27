@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.132.0 — En cuisine aussi, chaque étoile compte
+*27 décembre 2026*
+
+- Les plats deviennent plus durs à chaque étoile, avec les quatre gestes. La fiche du plat annonce ce qui t'attend.
+- Marmite : les quantités passent en toutes lettres, puis le chef laisse un mot qui change la recette.
+- Gril : moins de temps pour réagir, puis des ordres doubles, deux gestes à retenir d'un coup.
+- Mortier : plus de pièges, puis le mot se donne à l'oreille. « Lire » montre son nom en français, mais tu perds l'étoile.
+- Wok : plus de consignes, avec un puis deux mots en trop dans chacune.
+- Un plat maîtrisé redevient un peu plus simple à la main. Tes étoiles sont conservées, et les commandes de l'auberge ne changent pas.
+- Marmite et commandes : la prononciation ne s'affiche plus en double.
+
 ## 0.131.0 — Des recettes vraiment plus dures à chaque étoile
 *27 décembre 2026*
 
