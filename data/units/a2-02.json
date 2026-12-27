@@ -989,11 +989,11 @@
       }
      },
      {
-      "q": "Qu'est-ce que Sokha ne se rappelle plus ?",
+      "q": "De quoi Sokha ne se souvient-elle plus ?",
       "opts": [
-       "le prénom d'un enfant sur la photo",
-       "la ville de la grand-mère",
-       "la date du Nouvel An"
+       "du prénom d'un enfant sur la photo",
+       "de la ville de la grand-mère",
+       "de la date du Nouvel An"
       ],
       "km": {
        "q": "Sokha ភ្លេចអ្វី?",
@@ -1052,13 +1052,13 @@
     {
      "t": "l",
      "say": "ខ្ញុំភ្លេចឈ្មោះគ្រូរបស់ខ្ញុំបាត់ហើយ",
-     "q": "Qu'est-ce que la personne ne se rappelle plus ?",
+     "q": "De quoi la personne ne se souvient-elle plus ?",
      "opts": [
-      "le nom de son ancien professeur",
-      "l'adresse de son école",
-      "l'âge de son professeur"
+      "du nom de son ancien professeur",
+      "de l'adresse de son école",
+      "de l'âge de son professeur"
      ],
-     "a": "le nom de son ancien professeur",
+     "a": "du nom de son ancien professeur",
      "km": {
       "q": "គាត់ភ្លេចអ្វី?",
       "opts": [

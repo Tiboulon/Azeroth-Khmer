@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.131.0 — Des recettes vraiment plus dures à chaque étoile
+*27 décembre 2026*
+
+- Métier principal : la difficulté monte maintenant à chaque étoile, pour les cinq métiers. Avant, une étoile de plus ne changeait presque rien.
+- Enchanteur : 3 phrases sans étoile, 4 à une étoile, 5 à deux étoiles, avec plus de runes au choix et des phrases à deux runes.
+- Nouveau geste d'Enchanteur à deux étoiles : la phrase se donne à l'oreille, sans le français, et tu lui rends ses runes.
+- Alchimiste : le sens écrit sous les mots s'efface. Forgeron : mots plus longs et métal plus froid. Tailleur : une tenue plus complète et un client qui change d'avis deux fois. Ingénieur : plus de commandes et moins de temps.
+- La fiche de chaque recette annonce sa difficulté. Une recette maîtrisée redevient un peu plus simple.
+- Enchanteur : il est maintenant écrit à quoi sert la couleur de ta lueur.
+- Compréhension : trois questions corrigées, avec « de quoi » ou « pour quoi » et des réponses qui s'accordent avec la question.
+
 ## 0.130.0 — Effort de guerre : on sait enfin où en est chaque caisse
 *27 décembre 2026*
 
