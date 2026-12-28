@@ -12,7 +12,7 @@ import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS,
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
-import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG } from './craft.js';
+import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG, shut as shutFrame } from './craft.js';
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
@@ -22,6 +22,7 @@ import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTou
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
+import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
@@ -1107,6 +1108,7 @@ function bldTasks(c) {
   if (bLevel(c, 'hall') >= 3) { const n = d.picks.filter(id => !d.claimed[id] && (d.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n).length; if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
   if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'wordsearch', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
+  if (bLevel(c, 'library')) { const n = souvNew(c).length; if (n) out.push(['library', n > 1 ? `${n} souvenirs à écouter` : 'Un souvenir à écouter', 'g_hourglass', 'souv']); }
   if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
   if (expedOn(c) && (c.exp ? expedBack(c) : c.expd !== new Date().toDateString() && c.recruits.length > c.party.length)) out.push(['barracks', c.exp ? 'Rapport d\'expédition' : 'Expédition à lancer', 'g_compass', 'exp']);
   if (diceOn(c) && c.dice4?.d !== new Date().toDateString()) out.push(['inn', 'Dés menteurs', 'g_dice_six_faces_five', 'dice']);
@@ -1189,7 +1191,7 @@ function featureHTML(c, b) {
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
-    return `${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'wordsearch', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${trOnly(c) ? '' : actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
+    return `${souvCard(c)}${booksCard(c)}<div class="btiles">${L >= 2 ? actTile('data-words', 'wordsearch', 'Mots mêlés du jour', 'Six mots cachés, d\'abord ceux qui s\'effacent', { done: !!d.words }) : ''}${trOnly(c) ? '' : actTile('data-scribe', 'w_quill_scroll', 'Atelier du scribe', n ? (gl ? `${n} consonnes à écrire · glyphe fait` : 'Glyphe du jour à écrire') : 'Apprends d\'abord des consonnes', { off: !n, col: '#e8d3a0' })}
       ${actTile('data-grim', 'w_book', 'Grimoire', 'Toutes tes fiches de grammaire', { col: '#c9a0ff' })}${actTile('data-lex', 'w_bookshelf', 'Lexique', `${libWords(c).length} mots à écouter`, { col: '#7fb8ff' })}</div>${L >= 3 ? '<p class="small muted center">✨ Traités de métier : +5 % d\'Inspiration dans tous les métiers.</p>' : ''}`;
   }
   if (f === 'trophies') {
@@ -1314,6 +1316,7 @@ function wireFeature(c, b) {
   if (b.feature === 'library') {
     $('[data-scribe]')?.addEventListener('click', () => scribeView(() => buildingView('library')));
     $('[data-grim]')?.addEventListener('click', () => openGrimoire(c));
+    $('[data-souv]')?.addEventListener('click', () => { sfx('tap'); souvView(c, () => { shutFrame(); keepScroll(() => buildingView('library')); }); });
     $('[data-lex]').onclick = lexView; $('[data-rules]')?.addEventListener('click', () => { sfx('tap'); rulesView(c); });
     if (rulesDue(c)) rulesGift(c).then(go => { keepScroll(() => buildingView('library')); if (go) rulesView(c); });   // le premier livre, à la construction
   }
@@ -4024,7 +4027,7 @@ function lootHTML({ k, prev, on }) {
     : prev ? `Rangé dans ton sac : ${esc(item(prev).name)} reste meilleur pour toi.` : 'Rangé dans ton sac.';
   return `<div class="item loot lootd" style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:8px"><span class="slot">${esc(it.slot)}</span><b class="q${it.q}">${esc(it.name)}</b></div><div class="small">${esc(statLine(c, k))}</div><div class="small ${on ? '' : 'muted'}" style="margin-top:4px">${on ? '✔ ' : ''}${note}</div></div>`;
 }
-async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0 }) {
+async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, mount = 0, mem = '' }) {
   const c = me(); listening(false); jingle('victory'); delete c.due;
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * GOLD_K * copperMult(c));                  // gains relevés, puis Hôtel niv. 2
@@ -4039,8 +4042,8 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   const lvN = levelOf(c.xp), pc = Math.min(100, lvN.into / lvN.need * 100);
   app.innerHTML = hudHTML(c) + `<div class="rend"><div class="poster lone">${sceneArt || zoneArt(fac(c, { A: 'Comté du Nord', H: 'Durotar' }))}<div class="pshade"></div><div class="pbody"><span class="bverd">${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</span><div class="bigstars">${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--i:${i}">★</i>`).join('')}</div><p class="pvs">${esc(title)}</p></div></div>
     <div class="panel rgain"><div class="row"><b class="xpg">+${xpf(xpAll)} XP</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<div class="small rmsg">${msg}</div>` : ''}</div>
-    ${lootInfo.map(lootHTML).join('')}</div><div class="bstick"><button class="btn block pgo" data-ok>Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
-  scrollTo(0, 0);
+    ${mem}${lootInfo.map(lootHTML).join('')}</div><div class="bstick"><button class="btn block pgo" data-ok>Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
+  scrollTo(0, 0); if (mem) wireSouv(c);
   setTimeout(() => { const i = $('[data-xpb]'); if (i) i.style.width = i.dataset.xpb + '%'; }, 300);
   return new Promise(res => {
     const go = async v => { if (lvUp) { sfx('lvl'); await lvModal(c, lvFrom, lvUp, `<p>Tu te sens plus fort : tu as maintenant ${maxHP(c)} points de vie.</p>`); } res(v); };
@@ -4068,7 +4071,7 @@ async function finishQuest(u, q, res) {
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) });
   const ins = old < 3 && res.stars >= 3 ? 1 : 0; c.insignia += ins; // première fois à 3 étoiles
-  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + takeRaceMsg() + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'quest', u)) + recipeGift(c, q), tk }) === 'bg') return toBG();
+  if (await results({ title: q.title, stars: res.stars, xp, copper, loot, mount: mxp, msg: (!old ? `Quête terminée auprès de ${esc(fac(c, q.giver))}.` : 'Quête rejouée.') + takeRaceMsg() + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'quest', u)) + recipeGift(c, q), tk, mem: old ? '' : souvBox(c, u, q) }) === 'bg') return toBG();
   unitView(u.id); startHints(c);
 }
 async function finishElite(u, res) {

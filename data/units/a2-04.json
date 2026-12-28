@@ -224,13 +224,13 @@
    "say": {
     "A": {
      "v": "f",
-     "km": "មុខមនុស្ស ខ្ញុំមិនដែលភ្លេចទេ។ ឈ្មោះវិញ ខ្ញុំមិនដែលចាំទេ។",
-     "fr": "Un visage, je ne l'oublie jamais. Un nom, je ne le retiens jamais."
+     "km": "មុខអ្នកដែលបាត់ខ្លួន ខ្ញុំចាំទាំងអស់។ មុខខ្ញុំវិញ គ្មានអ្នកណារកទេ។",
+     "fr": "Le visage de ceux qui ont disparu, je les connais tous. Le mien, personne ne le cherche."
     },
     "H": {
      "v": "f",
-     "km": "មុខមនុស្ស ខ្ញុំមិនដែលភ្លេចទេ។ ឈ្មោះវិញ ខ្ញុំមិនដែលចាំទេ។",
-     "fr": "Un visage, je ne l'oublie jamais. Un nom, je ne le retiens jamais."
+     "km": "មុខអ្នកដែលបាត់ខ្លួន ខ្ញុំចាំទាំងអស់។ មុខខ្ញុំវិញ គ្មានអ្នកណារកទេ។",
+     "fr": "Le visage de ceux qui ont disparu, je les connais tous. Le mien, personne ne le cherche."
     }
    },
    "story": "La Confrérie du Thorium veut entrer en secret dans la Cité impériale. Evonice a affiché le portrait des gardes de l'Empereur : à toi de les reconnaître. Apprends à décrire un visage et une allure.",
@@ -929,13 +929,13 @@
    "say": {
     "A": {
      "v": "f",
-     "km": "អង្គុយនិយាយជាមួយខ្ញុំមួយយប់ទៅ។ ស្អែក ខ្ញុំនឹងប្រាប់ចរិតបង។",
-     "fr": "Assieds-toi et parle-moi toute une soirée. Demain, je te dirai ton caractère."
+     "km": "ខ្ញុំញញឹមដាក់ភ្ញៀវទាំងអស់។ នោះមិនមែនជាចរិតខ្ញុំទេ។ វាជាការងារខ្ញុំ។",
+     "fr": "Je souris à tous les clients. Ce n'est pas mon caractère. C'est mon travail."
     },
     "H": {
      "v": "f",
-     "km": "អង្គុយនិយាយជាមួយខ្ញុំមួយយប់ទៅ។ ស្អែក ខ្ញុំនឹងប្រាប់ចរិតបង។",
-     "fr": "Assieds-toi et parle-moi toute une soirée. Demain, je te dirai ton caractère."
+     "km": "ខ្ញុំញញឹមដាក់ភ្ញៀវទាំងអស់។ នោះមិនមែនជាចរិតខ្ញុំទេ។ វាជាការងារខ្ញុំ។",
+     "fr": "Je souris à tous les clients. Ce n'est pas mon caractère. C'est mon travail."
     }
    },
    "story": "Pour choisir la bonne équipe, il faut savoir à qui on a affaire : un têtu, un timide, un courageux ? Dans la taverne des Sombrefer, Nagmara voit passer tout le monde. Apprends à parler du caractère des gens, de leurs bons et de leurs mauvais côtés.",
@@ -1247,13 +1247,13 @@
    "say": {
     "A": {
      "v": "m",
-     "km": "ខ្ញុំយាមទ្វារមួយប្រាំបួនឆ្នាំហើយ។ ខ្ញុំមានមតិច្រើនណាស់អំពីទ្វារនេះ។",
-     "fr": "Neuf ans que je garde la même porte. J'ai beaucoup d'avis sur cette porte."
+     "km": "យប់មួយ មានគេគោះទ្វារនេះ។ ខ្ញុំមិនបានបើកទេ។ ប្រាំបួនឆ្នាំហើយ ខ្ញុំនៅតែយាមវា។",
+     "fr": "Une nuit, quelqu'un a frappé à cette porte. Je n'ai pas ouvert. Neuf ans que je la garde."
     },
     "H": {
      "v": "m",
-     "km": "ខ្ញុំយាមទ្វារមួយប្រាំបួនឆ្នាំហើយ។ ខ្ញុំមានមតិច្រើនណាស់អំពីទ្វារនេះ។",
-     "fr": "Neuf ans que je garde la même porte. J'ai beaucoup d'avis sur cette porte."
+     "km": "យប់មួយ មានគេគោះទ្វារនេះ។ ខ្ញុំមិនបានបើកទេ។ ប្រាំបួនឆ្នាំហើយ ខ្ញុំនៅតែយាមវា។",
+     "fr": "Une nuit, quelqu'un a frappé à cette porte. Je n'ai pas ouvert. Neuf ans que je la garde."
     }
    },
    "story": "Qui faut-il envoyer dans la Cité ? Autour de la table, chacun donne son avis, et personne n'est d'accord ! Apprends à dire ce que tu penses, à nuancer, et à voir la qualité cachée derrière un défaut.",

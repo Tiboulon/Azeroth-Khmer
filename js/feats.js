@@ -4,6 +4,7 @@
 // Une case : { n: nom, ic, col, tx (texte à la place de l'icône), got, p: avancement 0..1, at: [fait, à faire], how, see: connue même sans l'avoir, pts }
 import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herAll, herHas, talentsOf, talentBranch, VET_CHESTS } from './game.js';
 import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
+import { souvCount } from './souvenirs.js';
 import { icon } from './icons.js';
 import { frame, shut } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
@@ -68,6 +69,7 @@ function savoir(c) {
     G('La Stèle', TIERS.map(([n, t], i) => part(t, 'g_stone_tablet', '#c9a0ff', so, n, { got: i < (c.memT || 0), see: i <= (c.memT || 0), pts: 10, how: `${n} mots solidement gravés sur la Stèle.` })), { hide: !featOpen(c, 'mem') }),
     G('Mots du lexique', [], { bar: [W[0], W[1]], pts: Math.round(W[1] / 10), col: '#7fb8ff', how: 'Les mots des quêtes terminées.' }),
     G('Fiches de grammaire', [], { bar: [P.filter(p => gramGot(c, p)).length, P.length], pts: P.length, col: '#c9a0ff', how: 'Une fiche s\'ouvre avec sa quête.' }),
+    D.souv && G('Souvenirs d\'Azeroth', [], { bar: souvCount(c), pts: souvCount(c)[1], col: '#9db8d0', how: 'Finis des quêtes : certains personnages se confient.' }),
     tips.length && G(c.faction === 'H' ? 'Carnet de la Horde' : 'Carnet de l\'Alliance', [], { bar: [tips.filter(k => c.tips?.[k]).length, tips.length], pts: tips.length, col: '#e8d3a0', how: 'Accepte les quêtes pour lire les encadrés de ton peuple.' })].filter(Boolean);
 }
 function metiers(c) {

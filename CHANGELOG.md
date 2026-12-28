@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.135.0 — Souvenirs d'Azeroth
+*28 décembre 2026*
+
+- Certains personnages ont connu les guerres d'avant ton arrivée. Leur quête finie, ils te confient un souvenir en khmer, avec leur voix. Ce n'est pas toujours drôle.
+- À la Bibliothèque (Tente des anciens côté Horde) : une chronologie de 20 pages, de la Fracture du monde à la ferme de Sven Yorgen. La Deuxième Guerre, les camps, le grain contaminé, Stratholme, la mort du roi Terenas…
+- 48 voix en tout : 28 s'ouvrent avec les quêtes de ta faction. Finis toutes les quêtes d'une unité, et l'autre camp te raconte aussi sa version.
+- Tes quêtes déjà finies comptent : leurs souvenirs t'attendent.
+- Acte 1 : ces souvenirs n'utilisent que des mots déjà vus, comme les répliques.
+- Six personnages de l'acte 2 ont une première réplique plus sombre.
+- Hauts faits : les 48 voix comptent dans le pourcentage. Livre des règles : une nouvelle page les explique.
+
 ## 0.134.0 — Acte 1 : tout le monde a son mot à dire
 *28 décembre 2026*
 

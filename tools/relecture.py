@@ -268,6 +268,8 @@ def says():   # les répliques des personnages qui donnent les quêtes
                 yield s['km'], s['fr'], f"{u['code']} · {q['giver'][F]}"
 
 
+SV = J('wow/souvenirs.json')
+group('souv', 'អនុស្សាវរីយ៍', 'Souvenirs des personnages', [(m['km'], m['fr'], f"{m['n']} · {next(e['title'] for e in SV['ev'] if e['id'] == m['ev'])}") for m in SV['mem']] + [(e['km'], e['title'], 'Titre de page') for e in SV['ev']], 12)
 group('says', 'សម្ដីតួអង្គ', 'Répliques des personnages', says(), 12)
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
