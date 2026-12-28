@@ -558,7 +558,7 @@ export function easyItem(it) {
 
 /* ---------- Prénom du héros selon la faction ----------
    Les données écrivent ធីបូ / Thibault ; à l'affichage, on met un prénom de WoW selon la race. */
-export const HERO = { A: { km: 'វ៉ារីយ៉ាន់', fr: 'Varian' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
+export const HERO = { A: { km: 'វ៉ារីយ៉ាន់', fr: 'Varian' }, H: { km: 'រេហ្គា', fr: 'Rehgar' } };
 export function heroize(it, f, sex) {
   const h = HERO[f] || HERO.A;
   const out = JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));

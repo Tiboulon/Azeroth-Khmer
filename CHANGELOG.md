@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.135.2 — Côté Horde, ton héros s'appelle Rehgar
+*28 décembre 2026*
+
+- Horde : dans les dialogues, ton héros ne s'appelle plus Thrall mais Rehgar (រេហ្គា), voix comprises. Thrall reste le chef de guerre, celui des Souvenirs d'Azeroth.
+
 ## 0.135.1 — Arthas devient Varian
 *28 décembre 2026*
 
