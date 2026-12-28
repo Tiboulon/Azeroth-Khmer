@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.136.0 — Une pastille dit ce qu'elle annonce
+*28 décembre 2026*
+
+- Fini de deviner : le chiffre rouge d'un onglet compte une liste, « À faire ici », écrite en haut de cet onglet. Une ligne par chose, avec ce qui attend, pourquoi, et un bouton qui t'y mène.
+- Carte : le jeton du jour. Bastion : jetons à jouer, missions réussies, bâtiments que tu peux payer. Héros : points de talent. Métiers : commande, lancers, plats.
+- Sac : les objets arrivés depuis ta dernière visite sont nommés en haut. Touche-les pour voir leur emplacement.
+- Bastion : un bâtiment que tu peux payer porte « À construire » ou « À améliorer ».
+- Hauts faits : les nouveaux sont nommés depuis ta dernière visite, et marqués « Nouveau » dans leur chapitre.
+- Raccourcis de la Carte : l'Alphabet dit combien de lettres sont nouvelles, l'Héritage combien de points sont à placer.
+
 ## 0.135.2 — Côté Horde, ton héros s'appelle Rehgar
 *28 décembre 2026*
 

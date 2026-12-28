@@ -1,6 +1,6 @@
 // Les Hauts faits (onglet Héros) : tout ce que ce héros peut obtenir, en un pourcentage et onze chapitres.
 // Rien n'est compté à part : chaque case lit l'état du jeu (quêtes, boss, métiers, Bastion…). Ce qui n'est pas encore
-// découvert reste « ??? ». Seule mémoire propre : c.hf = { v: cases obtenues à la dernière visite, par chapitre ; g: pièces déjà possédées (même vendues) }.
+// découvert reste « ??? ». Seule mémoire propre : c.hf = { b: cases obtenues à la dernière visite, une suite de 0 et de 1 par série ; g: pièces déjà possédées (même vendues) }.
 // Une case : { n: nom, ic, col, tx (texte à la place de l'icône), got, p: avancement 0..1, at: [fait, à faire], how, see: connue même sans l'avoir, pts }
 import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herAll, herHas, talentsOf, talentBranch, VET_CHESTS } from './game.js';
 import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
@@ -179,10 +179,14 @@ export function feats(c) {
   const pt = sum(L.map(x => x.pt)), tot = sum(L.map(x => x.tot));
   return { L, pt, tot, p: pt / tot };
 }
+// Ce qui est nouveau depuis la dernière visite, case par case : c.hf.b garde, pour chaque série, une suite de 0 et de 1 (les barres n'ont pas de case)
+const nouvelle = (c, ch, a, i) => { const b = c.hf.b; return !!b && !ch.g[a].bar && ch.g[a].it[i].got && (b[ch.id + a] || '')[i] !== '1'; };
+const desNeuves = (c, R) => R.L.filter(ch => ch.on).flatMap(ch => ch.g.flatMap((g, a) => g.hide || g.bar ? [] : g.it.map((x, i) => ({ ch, g, x, n: nouvelle(c, ch, a, i) })).filter(e => e.n))).sort((p, q) => q.x.pts - p.x.pts);
+const nouv = n => n > 1 ? `${n} nouveaux hauts faits` : 'Un nouveau haut fait';
 // La ligne de la fiche du héros
 export function featsCard(c) {
-  const R = feats(c), v = c.hf.v, nw = v ? sum(R.L.map(x => Math.max(0, x.k - (v[x.id] || 0)))) : 0;
-  return `<button class="hfcard" data-feats>${ring(R.p, 46, 5, '')}<span class="grow"><b>Hauts faits</b><span class="small muted">${nb(R.pt)} points sur ${nb(R.tot)}</span></span>${nw ? `<em class="bnew">+${nw}</em>` : ''}<strong>${pct(R.p)}</strong><i class="chev">›</i></button>`;
+  const R = feats(c), nw = desNeuves(c, R).length;
+  return `<button class="hfcard" data-feats>${ring(R.p, 46, 5, '')}<span class="grow"><b>Hauts faits</b><span class="small ${nw ? 'hfneuf' : 'muted'}">${nw ? nouv(nw) : `${nb(R.pt)} points sur ${nb(R.tot)}`}</span></span><strong>${pct(R.p)}</strong><i class="chev">›</i></button>`;
 }
 let uid = 0;
 function ring(p, s, w, inner) {
@@ -192,28 +196,29 @@ function ring(p, s, w, inner) {
 
 /* ---------- L'écran ---------- */
 let quit = shut;
-export function featsView(c, back) { quit = () => { const v = {}; feats(c).L.forEach(x => { v[x.id] = x.k; }); c.hf.v = v; saveLocal(); shut(); back?.(); }; sfx('tap'); home(c); }
+export function featsView(c, back) { quit = () => { const b = {}; feats(c).L.forEach(x => x.g.forEach((g, a) => { if (!g.bar) b[x.id + a] = g.it.map(y => +y.got).join(''); })); c.hf.b = b; delete c.hf.v; saveLocal(); shut(); back?.(); }; sfx('tap'); home(c); }
 const near = R => R.L.filter(ch => ch.on).flatMap(ch => ch.g.filter(g => !g.hide && !g.bar).flatMap(g => g.it.filter(x => !x.got && x.see && adv(x) >= .5).map(x => ({ x, g, ch })))).sort((a, b) => adv(b.x) - adv(a.x));
 const adv = x => x.pb ?? x.p;   // la barre montrée : celle du rang en cours pour la réputation (x.p reste le total, pour le score)
 const prog = x => x.at ? `${x.lab ? x.lab + ' ' : ''}${nb(x.at[0])} / ${nb(x.at[1])}` : '';
 const face = (x, size) => x.tx != null ? `<b class="${x.km ? 'km' : ''}">${esc(String(x.tx))}</b>` : bare(x.ic, x.got ? x.col : '#8a7a60', size) || bare('trophy', x.got ? x.col : '#8a7a60', size);
 function home(c) {
-  const R = feats(c), v = c.hf.v, N = near(R), one3 = []; N.forEach(e => { if (one3.length < 3 && !one3.some(y => y.g === e.g)) one3.push(e); });
+  const R = feats(c), nv = desNeuves(c, R), nc = ch => nv.filter(e => e.ch === ch).length, N = near(R), one3 = []; N.forEach(e => { if (one3.length < 3 && !one3.some(y => y.g === e.g)) one3.push(e); });
   frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${esc(KM())}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
-    ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${adv(e.x) * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div><h3 class="hfh">Chapitres</h3>` : ''}
-    <div class="hfl">${R.L.map(ch => ch.on ? `<button class="hfr ch ${ch.pt >= ch.tot ? 'full' : ''}" data-ch="${ch.id}" style="--k:${ch.col}">${bare(ch.ic, ch.col, 34)}<span class="grow"><b>${esc(ch.n)}</b><span class="bar"><i style="width:${ch.pt / ch.tot * 100}%"></i></span></span>${v && ch.k > (v[ch.id] || 0) ? `<span class="bnew">+${ch.k - (v[ch.id] || 0)}</span>` : ''}<em>${pct(ch.pt / ch.tot)}</em></button>`
+    ${nv.length ? `<h3 class="hfh">Depuis ta dernière visite</h3><div class="hfl">${nv.slice(0, 3).map((e, i) => `<button class="hfr" data-nv="${i}" style="--k:${e.ch.col}"><span class="hft on">${face(e.x, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small></span><span class="hfnv">Nouveau</span></button>`).join('')}</div>${nv.length > 3 ? `<p class="small muted center">Et ${nv.length - 3} autre${nv.length > 4 ? 's' : ''}, marqué${nv.length > 4 ? 's' : ''} « Nouveau » dans les chapitres.</p>` : ''}` : ''}
+    ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${adv(e.x) * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div>` : ''}${nv.length || one3.length ? '<h3 class="hfh">Chapitres</h3>' : ''}
+    <div class="hfl">${R.L.map(ch => ch.on ? `<button class="hfr ch ${ch.pt >= ch.tot ? 'full' : ''}" data-ch="${ch.id}" style="--k:${ch.col}">${bare(ch.ic, ch.col, 34)}<span class="grow"><b>${esc(ch.n)}</b>${nc(ch) ? `<small class="hfneuf">${nouv(nc(ch))}</small>` : ''}<span class="bar"><i style="width:${ch.pt / ch.tot * 100}%"></i></span></span><em>${pct(ch.pt / ch.tot)}</em></button>`
     : `<div class="hfr ch no">${bare('lock', '#6a5c48', 30)}<span class="grow"><b>???</b><small>Un chapitre à découvrir en jouant</small></span></div>`).join('')}</div>`, quit);
   $('.cro').classList.add('hfb'); $('.cro [data-km]')?.addEventListener('click', () => speak(KM(), { voice: 'f' }));
-  $$('.cro [data-ch]').forEach(b => b.onclick = () => { sfx('tap'); chapter(c, b.dataset.ch); }); $$('.cro [data-near]').forEach(b => b.onclick = () => { const e = one3[+b.dataset.near]; sfx('tap'); chapter(c, e.ch.id, e.x.n); });
+  $$('.cro [data-ch]').forEach(b => b.onclick = () => { sfx('tap'); chapter(c, b.dataset.ch); }); $$('.cro [data-nv]').forEach(b => b.onclick = () => { const e = nv[+b.dataset.nv]; card(e.g, e.x); }); $$('.cro [data-near]').forEach(b => b.onclick = () => { const e = one3[+b.dataset.near]; sfx('tap'); chapter(c, e.ch.id, e.x.n); });
 }
 function chapter(c, id, focus) {
   const R = feats(c), A = R.L.filter(x => x.on), i = A.findIndex(x => x.id === id), ch = A[i], gs = ch.g.filter(g => !g.hide && g.of), hid = ch.g.filter(g => g.hide && g.of).length, go = k => A[k] && (sfx('tap'), chapter(c, A[k].id));
-  const tile = (x, a, b) => { const kn = x.got || x.see; return `<button class="hft ${x.got ? 'on' : kn ? 'kn' : 'no'}" data-hx="${a}.${b}" style="--k:${x.col || ch.col}" aria-label="${esc(kn ? x.n : 'Inconnu')}">${kn ? face(x, 28) : '<b>?</b>'}${!x.got && kn && adv(x) > 0 ? `<i style="width:${adv(x) * 100}%"></i>` : ''}</button>`; };
+  const neuf = (g, b) => nouvelle(c, ch, ch.g.indexOf(g), b), tile = (x, a, b) => { const kn = x.got || x.see; return `<button class="hft ${x.got ? 'on' : kn ? 'kn' : 'no'}" data-hx="${a}.${b}" style="--k:${x.col || ch.col}" aria-label="${esc(kn ? x.n : 'Inconnu')}">${kn ? face(x, 28) : '<b>?</b>'}${!x.got && kn && adv(x) > 0 ? `<i style="width:${adv(x) * 100}%"></i>` : ''}${neuf(gs[a], b) ? '<span class="hfnv">Nouveau</span>' : ''}</button>`; };
   const body = (g, a) => {
     if (g.bar) return `<p class="small muted">${esc(g.how)}</p>`;
     if (!g.rows) return `<div class="hfg">${g.it.map((x, b) => tile(x, a, b)).join('')}</div>`;
     const L = g.it.map((x, b) => [x, b]).filter(([x]) => x.got || x.see).sort((p, q) => q[0].got - p[0].got), un = g.it.length - L.length;
-    return `<div class="hfl">${L.map(([x, b]) => `<button class="hfr ti ${x.got ? 'on' : ''}" data-hx="${a}.${b}">${bare(x.got ? x.ic : 'lock', x.got ? GOLD : '#6a5c48', 20)}<span class="grow"><b>${esc(x.n)}</b><small>${esc(x.how)}</small></span></button>`).join('')}</div>${un ? `<p class="small muted center">… et ${un} que tu ne connais pas encore.</p>` : ''}`;
+    return `<div class="hfl">${L.map(([x, b]) => `<button class="hfr ti ${x.got ? 'on' : ''}" data-hx="${a}.${b}">${bare(x.got ? x.ic : 'lock', x.got ? GOLD : '#6a5c48', 20)}<span class="grow"><b>${esc(x.n)}</b><small>${esc(x.how)}</small></span>${neuf(g, b) ? '<span class="hfnv">Nouveau</span>' : ''}</button>`).join('')}</div>${un ? `<p class="small muted center">… et ${un} que tu ne connais pas encore.</p>` : ''}`;
   };
   frame({ b: ch.col }, esc(ch.n), `<div class="hfsum">${ring(ch.pt / ch.tot, 64, 6, bare(ch.ic, ch.col, 30))}<div class="grow"><strong>${pct(ch.pt / ch.tot)}</strong><span class="small muted">${nb(ch.pt)} points sur ${nb(ch.tot)}</span></div></div>
     ${gs.map((g, a) => `<section class="hfs ${g.k >= g.of ? 'full' : ''}"><h3>${esc(g.n)}<em>${nb(g.k)} / ${nb(g.of)}</em></h3><div class="bar"><i style="width:${g.pt / g.tot * 100}%;${g.col ? `background:${g.col}` : ''}"></i></div>${body(g, a)}</section>`).join('')}

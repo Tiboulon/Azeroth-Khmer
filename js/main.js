@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -24,7 +24,7 @@ import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
-import { setProfUI, profView, wireProf, profBadge, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
+import { setProfUI, profView, wireProf, profAttente, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
@@ -113,7 +113,7 @@ async function boot() {
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
-  setProfUI({ effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);
@@ -301,30 +301,44 @@ function hudHTML(c) {
 function tabsHTML() {
   const c = me(); const T = [['map', 'map', 'Carte'], ['bastion', 'bastion', 'Bastion'], ['char', 'char', 'Héros'], ['bag', 'bag', 'Sac'], ...(c && profOpen(c) ? [['prof', 'anvil', 'Métiers']] : []), ['opt', 'opt', 'Options']];
   const bd = c ? badges(c) : {};
-  return `<nav class="tabs">${T.map(([k, i, n]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${icon(i, { frame: false, size: 26, color: tab === k ? 'var(--gold)' : 'var(--muted)' })}</b>${n}${bd[k] ? `<span class="tbadge ${bd[k] === true ? 'dot' : ''}">${bd[k] === true ? '' : bd[k]}</span>` : ''}</button>`).join('')}</nav>`;
+  return `<nav class="tabs">${T.map(([k, i, n]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}"><b>${icon(i, { frame: false, size: 26, color: tab === k ? 'var(--gold)' : 'var(--muted)' })}</b>${n}${bd[k] ? `<span class="tbadge" aria-label="${bd[k]} à faire">${bd[k]}</span>` : ''}</button>`).join('')}</nav>`;
 }
-// Pastilles : jetons à jouer ou bâtiment constructible (Bastion), jeton de révision du jour (Carte), butin neuf (Sac)
+// Le jour, pour tout ce qui revient une fois par jour
 const today = () => new Date().toDateString();
 // Élite ou donjon rejoué : un jeton de bataille pour la première victoire du jour (une fois le niveau fini, ils se faisaient rares)
 const replayTok = c => { if (c.pvp.repTokDay === today()) return 0; const n = giveTokens(c, 1, false); if (n) c.pvp.repTokDay = today(); return n; };
 // Gains en pièces relevés de moitié partout (l'or venait trop lentement)
 const GOLD_K = 1.5;
 function bgOpenFor(c) { return (D.pvp?.bgs || []).some(b => !b.soon && featOpen(c, 'bg_' + b.id)); }
-function canBuildSomething(c) {
-  if (!bastionOpen(c)) return false;
-  return D.bastion.buildings.some(b => { const next = b.levels[bLevel(c, b.id)]; return next && bUnlocked(c, b) && !bldNeed(c, b) && (!b.req || bLevel(c, b.req)) && (!b.rank || rankOf(c) >= b.rank) && canAfford(c, next.cost); });
-}
-function badges(c) {
-  const out = {};
-  if (bgOpenFor(c) && c.pvp.tokens > 0) out.bastion = c.pvp.tokens; else if (canBuildSomething(c) || missionsReady(c)) out.bastion = true;
-  if (Object.keys(c.errors).length && bgOpenFor(c) && c.pvp.revDay !== today()) out.map = true;
-  const fresh = (c.fresh || []).filter(k => item(k)).length; if (fresh) out.bag = fresh > 9 ? '9+' : fresh;
-  if (c.known?.talents && talentTree(c).length && talentFree(c)) out.char = talentFree(c);
-  if (profBadge(c)) out.prof = true;   // lancers du jour, plat à cuisiner
-  if (!c.known?.bastion) delete out.bastion;   // pas de pastille sur ce qui n'a pas encore été présenté
-  if (!Object.keys(c.known || {}).some(k => k.startsWith('bg_')) && typeof out.bastion === 'number') delete out.bastion;
+/* ---- Ce qui attend, onglet par onglet ----
+   Une seule liste : le chiffre de l'onglet la compte, l'onglet l'écrit en haut, en toutes lettres (« À faire ici »), et chaque ligne mène au bon endroit.
+   Rien n'y entre que le joueur ne puisse faire tout de suite. Une ligne = { ic, col, t: quoi, s: pourquoi, b: le geste, go } */
+function attente(c) {
+  const out = { map: [], bastion: [], char: [], bag: [], prof: [] }, s_ = n => n > 1 ? 's' : '', errs = Object.keys(c.errors).length, L = out.bastion, kn = c.known || {};
+  if (errs && bgOpenFor(c) && c.pvp.revDay !== today()) out.map.push({ ic: 'token', t: 'Le jeton du jour à gagner', s: mineOn(c) ? 'Trois étages de la Mine, ou la Stèle à trois étoiles : un jeton de bataille.' : 'Une révision à trois étoiles : un jeton de bataille.', b: mineOn(c) ? 'La Mine' : 'Réviser', go: () => review() });
+  if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
+    const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
+    if (n > 0 && bgOpenFor(c) && Object.keys(kn).some(k => k.startsWith('bg_'))) L.push({ ic: 'token', t: `${n} jeton${s_(n)} de bataille à jouer`, s: 'Un jeton ouvre un champ de bataille : choisis lequel.', b: 'Choisir', go: () => { bpane = 'bg'; hub(); $('[data-bg]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+    if (m) L.push({ ic: 'scroll', t: `${m} mission${s_(m)} réussie${s_(m)}`, s: `La récompense t'attend : ${bName(c, 'hall')}.`, b: 'Recevoir', go: () => doTask(c, ['hall']) });
+    if (up.length) L.push({ ic: 'hall', t: up.length > 1 ? `${up.length} bâtiments à ta portée` : `${bLevel(c, up[0].id) ? 'À améliorer' : 'À construire'} : ${nom(up[0])}`, s: up.length > 1 ? `Assez de matériaux pour l'un d'eux : ${up.map(nom).join(', ')}.` : 'Tu as tous les matériaux.', b: 'Voir', go: () => { bpane = 'bld'; buildingView(up[0].id); } });
+  }
+  const free = kn.talents && talentTree(c).length ? talentFree(c) : 0;
+  if (free) out.char.push({ ic: 'rank', t: `${free} point${s_(free)} de talent à placer`, s: 'Un talent rend ton héros plus fort au combat.', b: 'Placer', go: () => { charTab = 'tal'; hub(); $('.seg')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
+  out.bag = (c.fresh || []).filter(k => item(k)).map(k => ({ k }));
+  out.prof = profAttente(c);
   return out;
 }
+const badges = c => Object.fromEntries(Object.entries(attente(c)).filter(([, L]) => L.length).map(([k, L]) => [k, L.length > 9 ? '9+' : L.length]));
+const missionsDues = c => bLevel(c, 'hall') >= 3 ? (d => d.picks.filter(id => !d.claimed[id] && (d.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n).length)(dailyOf(c)) : 0;
+// Le bloc « À faire ici ». Les trois premières fois qu'on le voit (un jour chacune), une phrase relie le chiffre de l'onglet à la liste
+let AF = [];
+const ONGLET = { map: 'Carte', bastion: 'Bastion', char: 'Héros', prof: 'Métiers' };
+const dit1 = c => { const v = c.opts.af || [], d = today(); if (v.includes(d)) return true; if (v.length > 2) return false; c.opts.af = [...v, d]; saveLocal(); return true; };
+function faireHTML(c, k) {
+  AF = attente(c)[k]; if (!AF.length) return '';
+  return `<section class="faire"><h3><i>${AF.length}</i>À faire ici</h3>${dit1(c) ? `<p>Le chiffre rouge sur l'onglet ${ONGLET[k]}, c'est cette liste.</p>` : ''}${AF.map((x, i) => `<button data-af="${i}">${icon(x.ic, { frame: false, size: 30, color: x.col || '#ffd24a' })}<span class="grow"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><em>${esc(x.b)}</em></button>`).join('')}</section>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-af]'); if (b) { sfx('tap'); AF[b.dataset.af]?.go(); } });
 const toBG = () => { tab = 'bastion'; bpane = 'bg'; hub(); scrollTo(0, 0); };
 /* ============ Ambiances des donjons et des élites ============ */
 const dungTheme = did => D.themes?.dungeons?.[did];
@@ -358,7 +372,7 @@ function hub() {
   setFx(c.opts.fx !== false);
   audioSettings(c.opts.snd); listening(false); setScene(tab === 'map' ? 'map' : 'bastion');
   if (tab === 'city') tab = 'bastion';
-  if (tab === 'prof' && !profOpen(c)) tab = 'map';
+  if (tab === 'prof' && !profOpen(c)) tab = 'map'; if (tab !== 'bag') bagVus = [];
   const body = { map: mapView, bastion: bastionTab, char: charView, bag: bagView, prof: profView, opt: optView }[tab](c);
   app.innerHTML = hudHTML(c) + body + tabsHTML();
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); scrollTo(0, 0); });
@@ -479,18 +493,18 @@ function dockList(c) {
   else if (errs) add('mine', ic('review', '#8fd0ff'), 'Révision', jeton ? '+1 jeton' : pl(errs, 'point'));
   if (c.ng) { const n = sceneList(c).filter(s => s.ch && c.ng.story[s.id]).length; if (n) add('rival', rFace(c.ng.rival, 30), 'Journal', `chap. ${n}/5`); }
   const abc = [], done = [];
-  if (!c.scriptSkip || sd) { (sd < CHAPTERS.length ? abc : done).push(['script', ic('script', '#c9a8ff'), 'Écriture', `${sd}/${CHAPTERS.length}`]); (S.have.length < S.all.length ? abc : done).push(['abc', '<span class="km qk">ក</span>', 'Alphabet', `${S.have.length}/${S.all.length}`, S.fresh.length]); }
+  if (!c.scriptSkip || sd) { (sd < CHAPTERS.length ? abc : done).push(['script', ic('script', '#c9a8ff'), 'Écriture', `${sd}/${CHAPTERS.length}`]); (S.have.length < S.all.length ? abc : done).push(['abc', '<span class="km qk">ក</span>', 'Alphabet', S.fresh.length ? `${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}` : `${S.have.length}/${S.all.length}`, S.fresh.length]); }
   abc.forEach(x => add(...x));
-  if (D.heritage && (c.ng ? herPts(c) : c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', `${(c.her?.own || []).length}/12 talents`, herFree(c));
+  if (D.heritage && (c.ng ? herPts(c) : c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herFree(c) ? `${pl(herFree(c), 'point')} à placer` : `${(c.her?.own || []).length}/12 talents`, herFree(c));
   if (gn) add('grim', ic('w_book', '#e0b34a'), 'Grimoire', pl(gn, 'fiche'));
   done.forEach(x => add(...x));
   return L;
 }
 const bdg = n => n ? `<em class="bnew">${n > 9 && n !== 12 ? '9+' : n}</em>` : '';
 function dockHTML(c) {
-  const L = dockList(c), more = L.length > 4 ? L.slice(3) : [], top = more.length ? L.slice(0, 3) : L; if (!L.length) return rareHTML(c);
+  const L = dockList(c), more = L.length > 4 ? L.slice(3) : [], top = more.length ? L.slice(0, 3) : L; if (!L.length) return faireHTML(c, 'map') + rareHTML(c);
   const t = o => `<button class="mqt" data-dock="${o.k}"><span class="qi">${o.i}</span><b>${o.name}</b><span class="small muted">${o.sub}</span>${bdg(o.badge)}</button>`;
-  return `<div class="qtools mq${top.length + !!more.length}">${top.map(t).join('')}${more.length ? t({ k: 'more', i: '<span class="qdots"><i></i><i></i><i></i><i></i></span>', name: 'Plus', sub: `${more.length} autres`, badge: more.reduce((a, o) => a + (o.badge || 0), 0) }) : ''}</div>${rareHTML(c)}`;
+  return `<div class="qtools mq${top.length + !!more.length}">${top.map(t).join('')}${more.length ? t({ k: 'more', i: '<span class="qdots"><i></i><i></i><i></i><i></i></span>', name: 'Plus', sub: more.some(o => o.badge) ? more.filter(o => o.badge).map(o => o.name).join(', ') : `${more.length} autres`, badge: more.reduce((a, o) => a + (o.badge || 0), 0) }) : ''}</div>${faireHTML(c, 'map')}${rareHTML(c)}`;
 }
 const DOCK = { mem: () => memView(), mine: () => review(), rival: c => journalView(c, modal), her: () => heritageView(), script: () => scriptView(), abc: c => openAlphabet(c).then(() => hub()), grim: c => openGrimoire(c) };
 function wireDock(c) {
@@ -581,7 +595,7 @@ function charView(c) {
   return `<div class="hcard" style="--fc:${F.bg};--cc:${k.color}"><div class="row" style="gap:12px"><span class="hface">${face(c, 68)}<i>${clsIcon(k, 28)}</i></span><div class="grow"><h2 style="color:${k.color}">${esc(titled(c))}</h2><div class="small muted">${esc(raceName(c))} ${esc(clsName(c).toLowerCase())}${talentBranch(c) ? ` ${esc(talentBranch(c).name)}` : ''} · niveau ${lv.level}</div></div></div>
     <div class="bar xpbar"><i style="width:${full ? 100 : lv.into / lv.need * 100}%"></i></div><div class="hsub small muted"><span>${full ? 'Niveau maximum' : `${xpf(lv.into)} / ${xpf(lv.need)} XP`}</span><span>${icon('heart', { frame: false, size: 14, color: '#ff6a5a' })} ${maxHP(c)} PV</span></div>
     <div class="hchips">${nt ? `<button data-titlepick>${icon('rank', { frame: false, size: 15, color: '#ffd24a' })} ${examSuffixSel(c) ? 'Changer de titre' : 'Porter un titre'}</button>` : ''}${mt ? `<button data-gomount>${icon(fac(c, mt.icon), { frame: false, size: 15, color: '#ffd24a' })} ${esc(fac(c, mt.name))}</button>` : ''}</div></div>
-    ${featsCard(c)}
+    ${faireHTML(c, 'char')}${featsCard(c)}
     ${segHTML('data-ctab', charTab, [['gear', 'Tenue'], ['stats', 'Stats'], ['tal', 'Talents', free], ['book', 'Carnet', 0]])}${body}`;
 }
 const heroGearHTML = (c, k) => `<div class="panel">${dollHTML(c, 'hero')}</div>
@@ -699,7 +713,7 @@ function fxDiff(c, k) {
 }
 const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
 // Sac : l'équipement du héros en grille, les recrues, ce qui est à vendre, le marchand
-let bagTab = 'hero', bagNew = new Set();
+let bagTab = 'hero', bagNew = new Set(), bagVus = [];   // bagVus : arrivé depuis la dernière visite, montré tant qu'on reste dans le Sac
 // ce qui ne sert à personne : ni porté, ni meilleur que ce que portent le héros ou une recrue à cet emplacement
 // Forgeron : chaque coup critique fait jaillir des étincelles d'enclume
 function forgeSparks() {
@@ -745,7 +759,7 @@ async function bagOffer(c) {
 }
 function bagView(c) {
   const inv = [...new Set(c.inv)].filter(k => item(k));
-  if (c.fresh?.length) { c.fresh.forEach(k => bagNew.add(k)); c.fresh = []; saveLocal(); }   // vus : la pastille s'efface
+  if (c.fresh?.length) { c.fresh.forEach(k => bagNew.add(k)); bagVus = [...new Set([...c.fresh.filter(k => item(k)), ...bagVus])]; c.fresh = []; saveLocal(); }   // vus : la pastille s'efface
   const junk = inv.filter(k => bagJunk(c, k)).sort(byQ), useful = inv.filter(k => !junk.includes(k));
   const slots = [...D.classes.slots, ...new Set(inv.map(k => item(k).slot).filter(s => !D.classes.slots.includes(s)))], cap = s => s[0].toUpperCase() + s.slice(1);
   let body = '';
@@ -764,14 +778,16 @@ function bagView(c) {
       : '<div class="panel"><p class="muted center">Rien à vendre : tout ce que tu as sert à quelqu\'un.</p></div>';
   } else body = `<div class="list">${D.pvp.shop.map(x => provCard(c, x)).join('')}</div>`;
   return `${headCard(icon('bag', { size: 44 }), 'Sac', `${inv.length} objet${inv.length > 1 ? 's' : ''} · ${money(c.copper)}`)}
-    ${segHTML('data-btab', bagTab, [['hero', 'Héros'], ['rec', 'Recrues'], ['junk', 'À vendre', junk.length], ...(D.pvp ? [['shop', 'Marchand']] : [])])}${body}`;
+    ${bagNeufHTML(c)}${segHTML('data-btab', bagTab, [['hero', 'Héros'], ['rec', 'Recrues'], ['junk', 'À vendre', junk.length], ...(D.pvp ? [['shop', 'Marchand']] : [])])}${body}`;
 }
+// Le chiffre de l'onglet Sac : les objets eux-mêmes. Les toucher ouvre leur emplacement
+const bagNeufHTML = c => { const L = bagVus.filter(k => item(k)), up = k => [c.eq[item(k).slot], k].includes(k) && c.eq[item(k).slot] !== k && score(c, k) > (score(c, c.eq[item(k).slot]) || 0); return L.length ? `<section class="faire neufs"><h3><i>${L.length > 9 ? '9+' : L.length}</i>${L.length > 1 ? 'Nouveaux objets' : 'Nouvel objet'}</h3>${L.slice(0, 6).map(k => `<button data-neuf="${k}">${gearIc(k, 34)}<span class="grow"><b class="q${item(k).q}">${esc(item(k).name)}</b><small>${esc(item(k).slot)}${c.eq[item(k).slot] === k ? ' · déjà sur toi' : up(k) ? ' · mieux que le tien' : ''}</small></span><em>Voir</em></button>`).join('')}${L.length > 6 ? `<p>Et ${L.length - 6} autre${L.length > 7 ? 's' : ''}, plus bas.</p>` : ''}</section>` : ''; };
 const provCard = (c, x) => `<div class="card provc">${icon(x.icon, { size: 46, color: x.id === 'elixir' ? '#7fb8ff' : x.id === 'whet' ? '#c9d1d9' : '#ff6a5a' })}<div class="grow"><b>${esc(x.name)}</b> <span class="small muted">× ${c.bag[x.id] || 0}</span><div class="small muted">${esc(x.desc)}</div></div><button class="btn small" data-buy="${x.id}" ${c.copper >= x.price ? '' : 'disabled'}>${x.price % 100 ? money(x.price) : x.price / 100 + ' pa'}</button></div>`;
 const wireBuy = (c, re) => $$('[data-buy]').forEach(b => b.onclick = () => { const x = D.pvp.shop.find(s => s.id === b.dataset.buy); if (c.copper < x.price) return; c.copper -= x.price; c.bag[x.id] = (c.bag[x.id] || 0) + 1; saveLocal(); sfx('loot'); toast(`Ajouté au sac : ${x.name}.`); re(); });
 const recUp = (c, r) => [...DOLL.L, ...DOLL.R, ...DOLL.B].filter(sl => sl !== 'tabard' && betterFree(c, r, sl)).length;
 wire.bag = c => {
   const re = () => keepScroll(hub);
-  $$('[data-btab]').forEach(b => b.onclick = () => { bagTab = b.dataset.btab; re(); });
+  $$('[data-btab]').forEach(b => b.onclick = () => { bagTab = b.dataset.btab; re(); }); $$('[data-neuf]').forEach(b => b.onclick = async () => { if (await slotSheet(c, 'hero', item(b.dataset.neuf).slot)) re(); });
   $$('[data-bslot]').forEach(b => b.onclick = async () => { if (await slotSheet(c, 'hero', b.dataset.bslot)) re(); });
   $$('[data-rview]').forEach(b => b.onclick = () => recruitView(b.dataset.rview, 'bag'));
   $('[data-gobar]')?.addEventListener('click', () => { tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); });
@@ -1099,13 +1115,13 @@ function bastionTab(c) {
   }
   const r = rankOf(c);
   return `<div class="btab"><div class="bban"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#fff3d6' })}<div class="grow"><h2>${esc(fac(c, B.name))}</h2><div class="small">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}${r ? ` · ${esc(rankName(c, r))}` : ''}</div></div></div></div>
-    ${bgOpenFor(c) ? '' : `<div class="plock2">${icon('lock', { frame: false, size: 16, color: '#ffd24a' })} Les champs de bataille s'ouvrent au niveau 13.</div>${(bpane = 'bld', '')}`}<div class="seg" role="tablist" ${bgOpenFor(c) ? '' : 'hidden'}><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
+    ${faireHTML(c, 'bastion')}${bgOpenFor(c) ? '' : `<div class="plock2">${icon('lock', { frame: false, size: 16, color: '#ffd24a' })} Les champs de bataille s'ouvrent au niveau 13.</div>${(bpane = 'bld', '')}`}<div class="seg" role="tablist" ${bgOpenFor(c) ? '' : 'hidden'}><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
     ${bpane === 'bg' ? bgPaneHTML(c) : bldPaneHTML(c)}</div>`;
 }
 // Ce qui attend aujourd'hui dans les bâtiments : [bâtiment, texte, icône, action directe]
 function bldTasks(c) {
   const out = [], d = dailyOf(c);
-  if (bLevel(c, 'hall') >= 3) { const n = d.picks.filter(id => !d.claimed[id] && (d.prog[id] || 0) >= MISSIONS.find(m => m.id === id).n).length; if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
+  { const n = missionsDues(c); if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
   if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'wordsearch', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
   if (bLevel(c, 'library')) { const n = souvNew(c).length; if (n) out.push(['library', n > 1 ? `${n} souvenirs à écouter` : 'Un souvenir à écouter', 'g_hourglass', 'souv']); }
@@ -1126,10 +1142,10 @@ function bldPaneHTML(c) {
   const B = D.bastion, T = bldTasks(c);
   const tile = b => {
     const L = bLevel(c, b.id), max = b.levels.length, req = bldReq(c, b), soon = !bUnlocked(c, b), t = L && T.find(x => x[0] === b.id), up = bldUp(c, b);
-    return `<button class="bt2 ${L ? 'l' + Math.min(L, 3) : 'ruin'} ${!L && req ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: TIER[Math.min(L, 3)], frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${L ? lvlPips(L, max) : ''}<span class="small ${t ? 'todo' : 'muted'}">${t ? esc(t[1]) : L ? '' : b.closed ? 'Avec les métiers' : soon ? `Niveau ${b.lvl}` : req ? 'Verrouillé' : 'En ruine'}</span></span>${up ? '<em class="bnew upn">▲</em>' : ''}</button>`;
+    return `<button class="bt2 ${L ? 'l' + Math.min(L, 3) : 'ruin'} ${!L && req ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: TIER[Math.min(L, 3)], frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${L ? lvlPips(L, max) : ''}<span class="small ${t || up ? 'todo' : 'muted'}">${t ? esc(t[1]) : up ? (L ? 'À améliorer' : 'À construire') : L ? '' : b.closed ? 'Avec les métiers' : soon ? `Niveau ${b.lvl}` : req ? 'Verrouillé' : 'En ruine'}</span></span>${up ? '<em class="bnew upn">▲</em>' : ''}</button>`;
   };
   return `<div class="mats4">${Object.entries(B.materials).map(([k, M]) => `<button data-mat="${k}">${icon(M.icon, { frame: false, size: 22, color: M.color })}<b>${c.mats[k] || 0}</b></button>`).join('')}<button data-bldinfo aria-label="Explications">?</button></div>
-    ${T.length ? `<div class="todos"><b>Aujourd'hui</b>${T.map((t, i) => `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
+    ${T.some(t => t[2] !== 'scroll') ? `<div class="todos"><b>Aujourd'hui, si tu veux</b>${T.map((t, i) => t[2] === 'scroll' ? '' : `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
     <div class="bgrid2">${B.buildings.map(tile).join('')}</div>`;
 }
 const doTask = (c, t) => { buildingView(t[0]); if (t[3]) $(`[data-${t[3]}]`)?.click(); };
@@ -1144,7 +1160,7 @@ wire.bastion = c => {
   if (bpane === 'bg') wireBgPane(c);
 };
 
-const rulesCard = c => rulesOn(c) ? `<button class="crybar rgcard" data-rules style="--c:#d9a441">${cover(44)}<span class="grow"><b>Le Livre des règles</b><span class="small muted">${rulesCount(c)[0]} pages, avec tes propres chiffres</span></span>${rulesNew(c).length ? `<em class="bnew">${rulesNew(c).length}</em>` : '<i class="chev">›</i>'}</button>` : '';   // le livre passe avant les travaux
+const rulesCard = c => rulesOn(c) ? `<button class="crybar rgcard" data-rules style="--c:#d9a441">${cover(44)}<span class="grow"><b>Le Livre des règles</b><span class="small muted">${(n => n ? `${n} nouvelle${n > 1 ? 's' : ''} page${n > 1 ? 's' : ''} à lire` : `${rulesCount(c)[0]} pages, avec tes propres chiffres`)(rulesNew(c).length)}</span></span>${rulesNew(c).length ? `<em class="bnew">${rulesNew(c).length}</em>` : '<i class="chev">›</i>'}</button>` : '';   // le livre passe avant les travaux
 function buildingView(id) {
   setScene(id === 'library' ? 'study' : 'bastion');
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), max = b.levels.length, next = b.levels[L], req = bldReq(c, b);

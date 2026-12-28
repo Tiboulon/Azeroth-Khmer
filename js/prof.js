@@ -47,11 +47,14 @@ function stoveResult(html, buttons) {
 }
 const wireBack = () => $('[data-pback]')?.addEventListener('click', () => UI.hub());
 
-/* ---------- Pastille de l'onglet : quelque chose à faire aujourd'hui ---------- */
-export function profBadge(c) {
-  if (!profOpen(c)) return 0;
-  const f = profOf(c).fishing;
-  return (c.known?.craft && !c.craft) || UI.craftBadge?.(c) || (c.known?.fish && castsLeft(c) > 0) || (c.known?.cook && !activeDish(c) && cookable(c).length) ? true : 0;
+/* ---------- Ce qui attend dans l'onglet : une ligne par métier, comptée par la pastille ---------- */
+export function profAttente(c) {
+  if (!profOpen(c)) return []; const L = [], k = c.known || {}, n = k.fish ? castsLeft(c) : 0, d = k.cook && !activeDish(c) ? cookable(c) : [], s = x => x > 1 ? 's' : '';
+  if (k.craft && !c.craft) L.push({ ic: 'j_tent', col: '#ffb35a', t: 'Ton métier principal à choisir', s: 'À la Foire de Sombrelune, essaie les cinq et garde le tien.', b: 'La Foire', go: () => UI.fairView(me()) });
+  else if (UI.craftBadge?.(c)) { const K = D.crafts?.crafts[c.craft.id]; L.push({ ic: K.ic, col: K.b, t: `${K.nm} : une commande à fabriquer`, s: `${UI.craftCardLine(c)}. Tu as des matériaux.`, b: 'L\'atelier', go: () => UI.craftView(me(), 'rec') }); }
+  if (n > 0) L.push({ ic: P().profs.fishing.icon, col: P().profs.fishing.color, t: `Pêche : ${n} lancer${s(n)} ce matin`, s: 'Ils reviennent chaque jour, et ne s\'ajoutent pas.', b: 'Le ponton', go: () => fishingView(me()) });
+  if (d.length) L.push({ ic: P().profs.cooking.icon, col: P().profs.cooking.color, t: `Cuisine : ${d.length} plat${s(d.length)} possible${s(d.length)}`, s: `Tu as les ingrédients : ${d.slice(0, 3).map(x => x.name).join(', ')}${d.length > 3 ? '…' : ''}.`, b: 'Cuisiner', go: () => { KV = { tab: 'home', carnet: null }; cookingView(me()); } });
+  return L;
 }
 
 /* ---------- Accueil de l'onglet ---------- */
@@ -65,7 +68,7 @@ export function profView(c) {
   const body = profTab === 'stock' ? stockHTML(st) : `${d ? `<div class="dishon" style="margin:0 0 10px">${dimg(d, 58)}<div><b>${esc(d.name)}</b> <span class="small muted">· encore ${ad.left} séance${ad.left > 1 ? 's' : ''}</span><div class="small">${esc(d.eff)}</div></div></div>` : ''}
     ${main}<div class="list">${card('firstaid', m && !m.done ? esc(aidText(m)) : nErr ? `${nErr} erreur${nErr > 1 ? 's' : ''} à soigner` : 'Tout le monde va bien', m && !m.done)}${card('fishing', cast ? `${cast} lancer${cast > 1 ? 's' : ''} ce matin${sunday() ? ' · concours !' : ''}` : eL ? `${eL} lancers du soir` : 'Le ponton dort jusqu\'à demain', cast > 0)}${card('cooking', orders ? `${orders} commande${orders > 1 ? 's' : ''} à l'auberge${nCook ? ` · ${nCook} plat${nCook > 1 ? 's' : ''} possible${nCook > 1 ? 's' : ''}` : ''}` : nCook ? `${nCook} plat${nCook > 1 ? 's' : ''} à cuisiner` : 'Il te manque des ingrédients', orders > 0 || nCook > 0)}${UI.effortCard?.(c) || ''}</div>
 `;
-  return `${segHTML('data-ptab', profTab, [['prof', 'Métiers'], ['stock', 'Réserve', nSt]])}${body}`;
+  return `${UI.faire(c)}${segHTML('data-ptab', profTab, [['prof', 'Métiers'], ['stock', 'Réserve', nSt]])}${body}`;
 }
 // Réserve : tout ce que les métiers utilisent, rangé par famille ; toucher un objet donne son nom khmer et ce qu'il sert à faire
 function stock(c) {
