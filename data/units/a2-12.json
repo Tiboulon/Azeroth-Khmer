@@ -242,8 +242,20 @@
    "id": "q1",
    "title": "La vie dans le sable",
    "giver": {
-    "A": "Commandant Mar'alith",
-    "H": "Commandant Mar'alith"
+    "A": "Beetix Ficklespragg",
+    "H": "Beetix Ficklespragg"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំសិក្សាសត្វល្អិតបីឆ្នាំហើយ។ ខ្ញុំគិតថា វាក៏សិក្សាខ្ញុំដែរ។",
+     "fr": "Trois ans que j'étudie les insectes. Je crois qu'ils m'étudient aussi."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំសិក្សាសត្វល្អិតបីឆ្នាំហើយ។ ខ្ញុំគិតថា វាក៏សិក្សាខ្ញុំដែរ។",
+     "fr": "Trois ans que j'étudie les insectes. Je crois qu'ils m'étudient aussi."
+    }
    },
    "story": "Au Fort cénarien, on croit que Silithus est vide. Assieds-toi une heure et regarde : ça rampe, ça vole, ça creuse. Apprends à nommer les animaux sauvages et à dire ce qui les menace.",
    "km": {
@@ -316,10 +328,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Commandant Mar'alith",
-      "H": "Commandant Mar'alith"
+      "A": "Beetix Ficklespragg",
+      "H": "Beetix Ficklespragg"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងធ្លាប់ឃើញសត្វព្រៃទេ?",
      "fr": "Tu as déjà vu des animaux sauvages ?",
      "opts": [
@@ -476,7 +488,7 @@
       "A": "Layo Trait-stellaire",
       "H": "Bor Sauvage-Crinière"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងខ្លាចពស់ទេ?",
      "fr": "Tu as peur des serpents ?",
      "opts": [
@@ -550,6 +562,18 @@
    "giver": {
     "A": "Layo Trait-stellaire",
     "H": "Bor Sauvage-Crinière"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំគូរវាលខ្សាច់នេះរាល់ឆ្នាំ។ រាល់ឆ្នាំ ខ្ញុំត្រូវការក្រដាសធំជាងមុន។",
+     "fr": "Je dessine ce désert chaque année. Chaque année, il me faut une plus grande feuille."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំកើតនៅទីនេះ។ កាលនៅតូច ខ្ញុំរៀនហែលទឹកនៅទីនេះ។",
+     "fr": "Je suis né ici. Petit, c'est ici que j'ai appris à nager."
+    }
    },
    "story": "Les anciens racontent que Silithus était verte. Aujourd'hui, le sable monte, l'eau descend, et le vent n'arrange rien. Apprends à décrire une évolution : ce qui augmente, ce qui diminue, ce qui empire.",
    "km": {
@@ -625,7 +649,7 @@
       "A": "Layo Trait-stellaire",
       "H": "Bor Sauvage-Crinière"
      },
-     "v": "f",
+     "v": "m",
      "line": "ឆ្នាំនេះស្រូវយ៉ាងម៉េច?",
      "fr": "Comment est le riz cette année ?",
      "opts": [
@@ -856,6 +880,18 @@
    "giver": {
     "A": "Commandant Mar'alith",
     "H": "Commandant Mar'alith"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំសរសេរថា ហាមចូល ជាប្រាំមួយភាសា។ សត្វល្អិតចេះតែភាសាទីប្រាំពីរ។",
+     "fr": "J'ai écrit « défense d'entrer » en six langues. Les insectes ne connaissent que la septième."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំសរសេរថា ហាមចូល ជាប្រាំមួយភាសា។ សត្វល្អិតចេះតែភាសាទីប្រាំពីរ។",
+     "fr": "J'ai écrit « défense d'entrer » en six langues. Les insectes ne connaissent que la septième."
+    }
    },
    "story": "Mar'alith a planté des panneaux partout : pas de feu, pas de pièges, pas de cueillette d'œufs. Les insectes ne savent pas lire, mais toi, si. Apprends à comprendre un règlement et à protéger un site.",
    "km": {
@@ -1154,8 +1190,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Layo Trait-stellaire",
-      "H": "Bor Sauvage-Crinière"
+      "A": "Géologue Larksbane",
+      "H": "Merok Longue-Foulée"
      },
      "v": "f",
      "line": "ហេតុអីគេពិន័យបង?",
@@ -1229,8 +1265,20 @@
    "id": "q4",
    "title": "Sensations fortes",
    "giver": {
-    "A": "Layo Trait-stellaire",
-    "H": "Bor Sauvage-Crinière"
+    "A": "Géologue Larksbane",
+    "H": "Merok Longue-Foulée"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំចុះគ្រប់រន្ធទាំងអស់។ ឡើងមកវិញ ជារឿងផ្សេង។",
+     "fr": "Je descends dans tous les trous. Remonter, c'est une autre histoire."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំខ្លាចកន្លែងខ្ពស់។ តែនៅខាងក្រោម មានសត្វល្អិត។",
+     "fr": "J'ai peur du vide. Mais en bas, il y a les insectes."
+    }
    },
    "story": "Entre deux patrouilles, on s'occupe comme on peut : on grimpe, on plonge, on explore. Une corde, un casque, et beaucoup d'inconscience. Apprends à décrire un relief et à parler de sports de plein air.",
    "km": {
@@ -1303,8 +1351,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Layo Trait-stellaire",
-      "H": "Bor Sauvage-Crinière"
+      "A": "Géologue Larksbane",
+      "H": "Merok Longue-Foulée"
      },
      "v": "f",
      "line": "បងហ៊ានចូលល្អាងនេះទេ?",
@@ -1460,10 +1508,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Commandant Mar'alith",
-      "H": "Commandant Mar'alith"
+      "A": "Fière-Corne, qui parle au vent",
+      "H": "Fière-Corne, qui parle au vent"
      },
-     "v": "m",
+     "v": "f",
      "line": "ទឹកនេះជ្រៅទេ?",
      "fr": "C'est profond ?",
      "opts": [
@@ -1535,8 +1583,20 @@
    "id": "q5",
    "title": "Semer dans le sable",
    "giver": {
-    "A": "Commandant Mar'alith",
-    "H": "Commandant Mar'alith"
+    "A": "Fière-Corne, qui parle au vent",
+    "H": "Fière-Corne, qui parle au vent"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំដាំគ្រាប់ពូជពីររយ។ ដុះតែមួយ។ ខ្ញុំនិយាយជាមួយវារាល់ថ្ងៃ។",
+     "fr": "J'ai planté deux cents graines. Une seule a poussé. Je lui parle tous les jours."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំដាំគ្រាប់ពូជពីររយ។ ដុះតែមួយ។ ខ្ញុំនិយាយជាមួយវារាល់ថ្ងៃ។",
+     "fr": "J'ai planté deux cents graines. Une seule a poussé. Je lui parle tous les jours."
+    }
    },
    "story": "Le Cercle cénarien fait un pari fou : refaire pousser une forêt ici, graine par graine. Tout le monde s'y met. Apprends à parler de plantes, de jardinage et d'un avenir un peu plus vert.",
    "km": {
@@ -1697,8 +1757,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Layo Trait-stellaire",
-      "H": "Bor Sauvage-Crinière"
+      "A": "Fière-Corne, qui parle au vent",
+      "H": "Fière-Corne, qui parle au vent"
      },
      "v": "f",
      "line": "ផ្ទះបងប្រើថាមពលអី?",
@@ -1855,10 +1915,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Commandant Mar'alith",
-      "H": "Commandant Mar'alith"
+      "A": "Beetix Ficklespragg",
+      "H": "Beetix Ficklespragg"
      },
-     "v": "m",
+     "v": "f",
      "line": "ពេលណាអាចបេះបាន?",
      "fr": "Quand pourra-t-on récolter ?",
      "opts": [

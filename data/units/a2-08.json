@@ -225,6 +225,18 @@
     "A": "Tamia, crieuse de la Veille de Morgan",
     "H": "Zanza, crieuse de la Corniche des Flammes"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំពិនិត្យព័ត៌មានបីដង។ ដូច្នេះ ខ្ញុំយឺតមួយថ្ងៃជានិច្ច។",
+     "fr": "Je vérifie chaque nouvelle trois fois. Alors j'ai toujours un jour de retard."
+    },
+    "H": {
+     "v": "f",
+     "km": "ព័ត៌មានល្អ ខ្ញុំស្រែក។ ព័ត៌មានអាក្រក់ ខ្ញុំច្រៀង។",
+     "fr": "Les bonnes nouvelles, je les crie. Les mauvaises, je les chante."
+    }
+   },
    "story": "Dans les Steppes ardentes, les nouvelles voyagent vite… quand elles ne brûlent pas en route. La crieuse cherche quelqu'un pour l'aider à lire et à trier les journaux. Apprends à parler des médias et de ce que tu suis.",
    "km": {
     "title": "ព័ត៌មានថ្ងៃនេះ",
@@ -531,6 +543,18 @@
     "A": "Ragged John",
     "H": "Ragged John"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "គេថាខ្ញុំកុហក។ អ្នកណាប្រាប់? ខ្ញុំហ្នឹងហើយ!",
+     "fr": "On dit que je mens. Qui l'a dit ? Moi !"
+    },
+    "H": {
+     "v": "m",
+     "km": "គេថាខ្ញុំកុហក។ អ្នកណាប្រាប់? ខ្ញុំហ្នឹងហើយ!",
+     "fr": "On dit que je mens. Qui l'a dit ? Moi !"
+    }
+   },
    "story": "Ragged John sait tout sur tout le monde, et la moitié de ce qu'il raconte est inventée. On dit même qu'un dragon tient une auberge ! Apprends à rapporter ce qu'on dit, et à demander d'où vient l'information.",
    "km": {
     "title": "គេថា…",
@@ -759,10 +783,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tamia, crieuse de la Veille de Morgan",
-      "H": "Zanza, crieuse de la Corniche des Flammes"
+      "A": "Maréchal Maxwell",
+      "H": "Vahgruk"
      },
-     "v": "f",
+     "v": "m",
      "line": "ហេតុអីបងដឹងរឿងនេះ?",
      "fr": "Comment tu sais ça ?",
      "opts": [
@@ -834,8 +858,20 @@
    "id": "q3",
    "title": "Fait divers",
    "giver": {
-    "A": "Tamia, crieuse de la Veille de Morgan",
-    "H": "Zanza, crieuse de la Corniche des Flammes"
+    "A": "Maréchal Maxwell",
+    "H": "Vahgruk"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "គេលួចជួងហើយ។ គ្មានអ្នកណាដាស់ខ្ញុំទេ ព្រោះមានតែជួងដែលដាស់ខ្ញុំ។",
+     "fr": "On a volé la cloche. Personne ne m'a réveillé : c'est la cloche qui me réveille."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំឃើញទាំងអស់! ខ្ញុំនៅឆ្ងាយ ហើយខ្ញុំបិទភ្នែក។",
+     "fr": "J'ai tout vu ! J'étais loin, et j'avais les yeux fermés."
+    }
    },
    "story": "Cette nuit, on a volé la cloche du camp ! Un témoin, une victime, un voleur en fuite : il y a de quoi remplir la une. Apprends à raconter un fait divers et à dire ce qui est arrivé à quelqu'un.",
    "km": {
@@ -976,10 +1012,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tamia, crieuse de la Veille de Morgan",
-      "H": "Zanza, crieuse de la Corniche des Flammes"
+      "A": "Maréchal Maxwell",
+      "H": "Vahgruk"
      },
-     "v": "f",
+     "v": "m",
      "line": "មានរឿងអីយប់មិញ?",
      "fr": "Il s'est passé quoi cette nuit ?",
      "opts": [
@@ -1211,6 +1247,18 @@
    "giver": {
     "A": "Ragged John",
     "H": "Ragged John"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំសួរ ខ្ញុំកត់ចម្លើយ ហើយខ្ញុំថែមបន្តិច។",
+     "fr": "Je pose la question, je note la réponse, et j'en rajoute un peu."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំសួរ ខ្ញុំកត់ចម្លើយ ហើយខ្ញុំថែមបន្តិច។",
+     "fr": "Je pose la question, je note la réponse, et j'en rajoute un peu."
+    }
    },
    "story": "Ragged John s'est trouvé une vocation : reporter ! Il pose ses questions à tout le monde et répète les réponses… à sa façon. Apprends à rapporter fidèlement une question et une réponse.",
    "km": {
@@ -1528,10 +1576,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tamia, crieuse de la Veille de Morgan",
-      "H": "Zanza, crieuse de la Corniche des Flammes"
+      "A": "Helendis Corne-de-Rivière",
+      "H": "Kibler"
      },
-     "v": "f",
+     "v": "m",
      "line": "គ្រូប្រាប់ថាម៉េចពីកូនយើង?",
      "fr": "Qu'a dit le professeur sur notre enfant ?",
      "opts": [
@@ -1603,8 +1651,20 @@
    "id": "q5",
    "title": "Vrai ou faux ?",
    "giver": {
-    "A": "Tamia, crieuse de la Veille de Morgan",
-    "H": "Zanza, crieuse de la Corniche des Flammes"
+    "A": "Helendis Corne-de-Rivière",
+    "H": "Kibler"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំទិញចិញ្ចៀននោះហើយ។ ខ្ញុំទិញពីរដង ឲ្យប្រាកដ។",
+     "fr": "L'anneau magique, je l'ai acheté. Deux fois, pour être sûr."
+    },
+    "H": {
+     "v": "m",
+     "km": "អ្នកលក់ស្មោះត្រង់ មានមែន! មានពីរនាក់។ ខ្ញុំជាអ្នកទីពីរ។",
+     "fr": "Un vendeur honnête, ça existe ! Il y en a deux. Je suis le deuxième."
+    }
    },
    "story": "Une publicité promet un anneau magique pour cinq pièces d'or, et la moitié du camp a déjà payé. Il est temps d'apprendre à vérifier ! Apprends à parler d'arnaques, de commentaires et de vérité.",
    "km": {
@@ -1677,10 +1737,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tamia, crieuse de la Veille de Morgan",
-      "H": "Zanza, crieuse de la Corniche des Flammes"
+      "A": "Helendis Corne-de-Rivière",
+      "H": "Kibler"
      },
-     "v": "f",
+     "v": "m",
      "line": "ពាណិជ្ជកម្មនេះល្អទេ?",
      "fr": "Elle est bien, cette publicité ?",
      "opts": [

@@ -229,6 +229,18 @@
     "A": "Lanie Reed",
     "H": "Grisha"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំគេងជាមួយសត្វប្រាំមួយក្បាល។ វាស្រមុកមិនដូចគ្នាសោះ។",
+     "fr": "Je dors avec six griffons. Aucun ne ronfle comme l'autre."
+    },
+    "H": {
+     "v": "f",
+     "km": "សត្វខ្ញុំមានដំបូល ខ្ញុំគ្មានទេ។ ពួកវាពូកែតថ្លៃជាងខ្ញុំ!",
+     "fr": "Mes wyvernes ont un toit, pas moi. Elles négocient mieux que moi !"
+    }
+   },
    "story": "À la Halte du Thorium, il n'y a pas assez de lits : la gardienne des montures dort dans le foin et rêve d'un vrai toit. Au milieu du camp, un panneau est couvert de petites annonces. Apprends à les lire et à parler d'un logement à louer.",
    "km": {
     "title": "ផ្ទះជួល",
@@ -528,8 +540,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Maître forgeron Burninate",
-      "H": "Maître forgeron Burninate"
+      "A": "Contremaître Huilepoing",
+      "H": "Contremaître Huilepoing"
      },
      "v": "m",
      "line": "ត្រូវបង់ប្រាក់កក់ប៉ុន្មានខែ?",
@@ -604,8 +616,20 @@
    "id": "q2",
    "title": "Plus grand, moins cher",
    "giver": {
-    "A": "Lanie Reed",
-    "H": "Grisha"
+    "A": "Contremaître Huilepoing",
+    "H": "Contremaître Huilepoing"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើការជាមួយញញួររាល់ថ្ងៃ ហើយខ្ញុំរកសង្កាត់ស្ងាត់។ កុំសើច!",
+     "fr": "Je vis au milieu des marteaux, et je cherche un quartier calme. Ne ris pas !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើការជាមួយញញួររាល់ថ្ងៃ ហើយខ្ញុំរកសង្កាត់ស្ងាត់។ កុំសើច!",
+     "fr": "Je vis au milieu des marteaux, et je cherche un quartier calme. Ne ris pas !"
+    }
    },
    "story": "Deux logements sont encore libres : une grande pièce près des forges bruyantes, et un petit appartement au calme, à côté du parc. Lequel choisir ? Apprends à comparer les logements et les quartiers.",
    "km": {
@@ -678,10 +702,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Lanie Reed",
-      "H": "Grisha"
+      "A": "Contremaître Huilepoing",
+      "H": "Contremaître Huilepoing"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងចូលចិត្តមួយណាជាង?",
      "fr": "Tu préfères lequel ?",
      "opts": [
@@ -915,6 +939,18 @@
     "A": "Maître forgeron Burninate",
     "H": "Maître forgeron Burninate"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ធ្វើដាវ ងាយទេ។ ធ្វើធ្នើរឲ្យត្រង់ ទើបពិបាក។",
+     "fr": "Une épée, c'est facile. Une étagère bien droite, voilà le difficile."
+    },
+    "H": {
+     "v": "m",
+     "km": "ធ្វើដាវ ងាយទេ។ ធ្វើធ្នើរឲ្យត្រង់ ទើបពិបាក។",
+     "fr": "Une épée, c'est facile. Une étagère bien droite, voilà le difficile."
+    }
+   },
    "story": "Le logement est trouvé, mais il est vide ! Entre deux lingots, Burninate forge une étagère et te demande un coup de main pour rendre l'endroit accueillant. Apprends à nommer les meubles et la décoration, et à dire où tu les mets.",
    "km": {
     "title": "តុបតែងផ្ទះ",
@@ -1143,10 +1179,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Lanie Reed",
-      "H": "Grisha"
+      "A": "Chef d'équipe Scrange",
+      "H": "Chef d'équipe Scrange"
      },
-     "v": "f",
+     "v": "m",
      "line": "យើងដាក់សាឡុងនៅឯណា?",
      "fr": "On met le canapé où ?",
      "opts": [
@@ -1219,8 +1255,20 @@
    "id": "q4",
    "title": "On partage ?",
    "giver": {
-    "A": "Maître forgeron Burninate",
-    "H": "Maître forgeron Burninate"
+    "A": "Chef d'équipe Scrange",
+    "H": "Chef d'équipe Scrange"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំសរសេរច្បាប់លាងចានសែសិបចំណុច។ ចំណុចទីមួយ៖ អានឲ្យចប់។",
+     "fr": "J'ai écrit quarante règles pour la vaisselle. La première : les lire jusqu'au bout."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំសរសេរច្បាប់លាងចានសែសិបចំណុច។ ចំណុចទីមួយ៖ អានឲ្យចប់។",
+     "fr": "J'ai écrit quarante règles pour la vaisselle. La première : les lire jusqu'au bout."
+    }
    },
    "story": "Trois mineurs de la Confrérie proposent de partager leur maison. L'idée est bonne, mais qui fera la vaisselle ? Et le bruit, le soir ? Apprends à parler de colocation : le partage, les tours de ménage et les conditions.",
    "km": {
@@ -1386,8 +1434,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Maître forgeron Burninate",
-      "H": "Maître forgeron Burninate"
+      "A": "Chef d'équipe Scrange",
+      "H": "Chef d'équipe Scrange"
      },
      "v": "m",
      "line": "បងចង់រស់នៅជាមួយគ្នាទេ?",
@@ -1621,6 +1669,18 @@
    "giver": {
     "A": "Lanie Reed",
     "H": "Grisha"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំយំដប់នាទី។ បន្ទាប់មក សត្វខ្ញុំស៊ីកន្សែងខ្ញុំ។",
+     "fr": "J'ai pleuré dix minutes. Puis un griffon a mangé mon mouchoir."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំមិនយំទេ។ ផេះចូលភ្នែកខ្ញុំ។",
+     "fr": "Je ne pleure pas. J'ai de la cendre dans l'œil."
+    }
    },
    "story": "Mauvaise nouvelle : l'appartement au balcon vient d'être loué à quelqu'un d'autre. La gardienne des montures est bien déçue… Apprends à dire ta déception, à consoler un ami, et à fêter l'arrivée dans une nouvelle maison quand tout s'arrange.",
    "km": {
@@ -1875,8 +1935,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Maître forgeron Burninate",
-      "H": "Maître forgeron Burninate"
+      "A": "Contremaître Huilepoing",
+      "H": "Contremaître Huilepoing"
      },
      "v": "m",
      "line": "សុំទោស! ខ្ញុំធ្វើឲ្យធ្នើររបស់បងខូចហើយ",

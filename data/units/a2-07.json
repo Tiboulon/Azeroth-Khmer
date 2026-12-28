@@ -225,6 +225,18 @@
     "A": "Eridan, druidesse du Cercle d'émeraude",
     "H": "Winna, apothicaire de Gangrebois"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំព្យាបាលដើមឈើ ខ្លាឃ្មុំ និងវីរបុរស។ ដើមឈើរអ៊ូតិចជាងគេ។",
+     "fr": "Je soigne les arbres, les ours et les héros. Les arbres se plaignent moins."
+    },
+    "H": {
+     "v": "f",
+     "km": "បងចេញឈាមឬ? ល្អណាស់! កុំកម្រើក ខ្ញុំកំពុងកត់ទុក។",
+     "fr": "Tu saignes ? Parfait ! Ne bouge pas, je prends des notes."
+    }
+   },
    "story": "Dans les bois corrompus, un éclaireur est tombé d'une falaise. Il saigne, il crie, et il exagère un peu. Apprends à décrire une blessure et à dire ce qui s'est passé.",
    "km": {
     "title": "អូយ!",
@@ -530,6 +542,18 @@
    "giver": {
     "A": "Kelek, gardien du Cercle d'émeraude",
     "H": "Kelek, gardien du Cercle d'émeraude"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ឈឺត្រង់ណា? តាំងពីពេលណា? ខ្ញុំសួរអញ្ចឹង សូម្បីតែពេលគេងលក់។",
+     "fr": "Où as-tu mal ? Depuis quand ? Je pose ces questions même en dormant."
+    },
+    "H": {
+     "v": "m",
+     "km": "ឈឺត្រង់ណា? តាំងពីពេលណា? ខ្ញុំសួរអញ្ចឹង សូម្បីតែពេលគេងលក់។",
+     "fr": "Où as-tu mal ? Depuis quand ? Je pose ces questions même en dormant."
+    }
    },
    "story": "Sous la grande tente du Cercle, la file des malades s'allonge. Kelek pose toujours les mêmes questions : depuis quand, où, comment ? Apprends à décrire tes symptômes et à comprendre un traitement.",
    "km": {
@@ -852,8 +876,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Eridan, druidesse du Cercle d'émeraude",
-      "H": "Winna, apothicaire de Gangrebois"
+      "A": "Greta Sabot-Moussu",
+      "H": "Greta Sabot-Moussu"
      },
      "v": "f",
      "line": "បងអាលែកស៊ីអីទេ?",
@@ -927,8 +951,20 @@
    "id": "q3",
    "title": "Il faut absolument…",
    "giver": {
-    "A": "Eridan, druidesse du Cercle d'émeraude",
-    "H": "Winna, apothicaire de Gangrebois"
+    "A": "Greta Sabot-Moussu",
+    "H": "Greta Sabot-Moussu"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ច្បាប់ទីមួយ៖ កុំប៉ះអី។ ច្បាប់ទីពីរ៖ បងប៉ះរួចហើយ។",
+     "fr": "Première règle : ne touche à rien. Deuxième règle : tu as déjà touché."
+    },
+    "H": {
+     "v": "f",
+     "km": "ច្បាប់ទីមួយ៖ កុំប៉ះអី។ ច្បាប់ទីពីរ៖ បងប៉ះរួចហើយ។",
+     "fr": "Première règle : ne touche à rien. Deuxième règle : tu as déjà touché."
+    }
    },
    "story": "Avant d'entrer dans les bois, chacun reçoit la liste des consignes : ce qu'il faut absolument faire, ce qui est conseillé, et ce qui n'est pas la peine. Apprends à doser une obligation.",
    "km": {
@@ -1070,8 +1106,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Eridan, druidesse du Cercle d'émeraude",
-      "H": "Winna, apothicaire de Gangrebois"
+      "A": "Greta Sabot-Moussu",
+      "H": "Greta Sabot-Moussu"
      },
      "v": "f",
      "line": "ខ្ញុំត្រូវមកវិញស្អែកទេ?",
@@ -1227,8 +1263,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Kelek, gardien du Cercle d'émeraude",
-      "H": "Kelek, gardien du Cercle d'émeraude"
+      "A": "Tenell Court-Feuille",
+      "H": "Trull Brise-Échec"
      },
      "v": "m",
      "line": "ហេតុអីត្រូវពាក់ម៉ាស់?",
@@ -1302,8 +1338,20 @@
    "id": "q4",
    "title": "Les remèdes de grand-mère",
    "giver": {
-    "A": "Kelek, gardien du Cercle d'émeraude",
-    "H": "Kelek, gardien du Cercle d'émeraude"
+    "A": "Tenell Court-Feuille",
+    "H": "Trull Brise-Échec"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំអាយុបីពាន់ឆ្នាំ។ ថ្នាំបុរាណ ខ្ញុំជាអ្នកសាកមុនគេ។",
+     "fr": "J'ai trois mille ans. Les remèdes anciens, c'est moi qui les ai essayés le premier."
+    },
+    "H": {
+     "v": "m",
+     "km": "យាយខ្ញុំព្យាបាលអ្វីៗដោយខ្ញី សូម្បីតែរឿងឈ្លោះគ្នា។",
+     "fr": "Ma grand-mère soignait tout avec du gingembre, même les disputes."
+    }
    },
    "story": "Quand les potions ne suffisent plus, on ressort les remèdes des anciens : plantes, massages, et le fameux « grattage du vent » khmer, qui laisse des rayures rouges dans le dos. Apprends à parler des remèdes traditionnels et de la détente.",
    "km": {
@@ -1376,8 +1424,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Kelek, gardien du Cercle d'émeraude",
-      "H": "Kelek, gardien du Cercle d'émeraude"
+      "A": "Tenell Court-Feuille",
+      "H": "Trull Brise-Échec"
      },
      "v": "m",
      "line": "បងជឿថ្នាំបុរាណទេ?",
@@ -1533,8 +1581,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Eridan, druidesse du Cercle d'émeraude",
-      "H": "Winna, apothicaire de Gangrebois"
+      "A": "Ivy Court-Feuille",
+      "H": "Altsoba Totem-Rageur"
      },
      "v": "f",
      "line": "ខ្នងបងក្រហម មានរឿងអី?",
@@ -1608,8 +1656,20 @@
    "id": "q5",
    "title": "Bonnes résolutions",
    "giver": {
-    "A": "Eridan, druidesse du Cercle d'émeraude",
-    "H": "Winna, apothicaire de Gangrebois"
+    "A": "Ivy Court-Feuille",
+    "H": "Altsoba Totem-Rageur"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំក្រោកម៉ោងប្រាំ រត់ ហើយញ៉ាំបន្លែ។ ខ្ញុំស្អប់ណាស់!",
+     "fr": "Je me lève à cinq heures, je cours et je mange des légumes. Je déteste ça !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ស្អែក ខ្ញុំឈប់ញ៉ាំសាច់អាំង។ ខ្ញុំនិយាយអញ្ចឹងតាំងពីឆ្នាំមុន។",
+     "fr": "Demain, j'arrête les brochettes. Je dis ça depuis l'année dernière."
+    }
    },
    "story": "Pour tenir debout dans ces bois, il faut une santé de fer. Fini les nuits blanches et les brochettes trop grasses ! Apprends à parler de tes habitudes, bonnes et mauvaises, et de ce que tu veux changer.",
    "km": {
@@ -1682,8 +1742,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Eridan, druidesse du Cercle d'émeraude",
-      "H": "Winna, apothicaire de Gangrebois"
+      "A": "Ivy Court-Feuille",
+      "H": "Altsoba Totem-Rageur"
      },
      "v": "f",
      "line": "ធ្វើម៉េចឲ្យមានសុខភាពល្អ?",
@@ -1840,10 +1900,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Kelek, gardien du Cercle d'émeraude",
-      "H": "Kelek, gardien du Cercle d'émeraude"
+      "A": "Eridan, druidesse du Cercle d'émeraude",
+      "H": "Winna, apothicaire de Gangrebois"
      },
-     "v": "m",
+     "v": "f",
      "line": "ត្រីនេះស្រស់ទេ?",
      "fr": "Il est frais, ce poisson ?",
      "opts": [

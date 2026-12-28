@@ -7,18 +7,18 @@
   42
  ],
  "zone": {
-  "A": "Marais des Chagrins",
-  "H": "Désolace"
+  "A": "Marais des Chagrins (sud)",
+  "H": "Désolace (Halte Marche-spectre)"
  },
  "intro": {
-  "A": "Dans le Marais des Chagrins, les colons parlent souvent de ce qu'ils ont laissé derrière eux : une odeur de cuisine, un jeu d'enfant, un orage qu'on n'oublie pas. Sous le marais, au cœur du temple englouti, l'Ombre d'Eranikus brouille le rêve et le souvenir.",
-  "H": "À Désolace, les anciens de Proie-de-l'Ombre racontent leurs souvenirs au coin du feu. Plus au sud, au fond de Maraudon, la princesse Theradras pleure toujours Zaetar, et son chagrin fait trembler la terre."
+  "A": "Au sud du Marais des Chagrins, la route monte vers le Rempart-du-Néant, une forteresse de mages et de cuisiniers. Le soir, on y parle de ce qu'on a laissé derrière soi : une odeur de cuisine, un jeu d'enfant, un orage qu'on n'oublie pas. Sous le marais, au cœur du temple englouti, l'Ombre d'Eranikus brouille le rêve et le souvenir.",
+  "H": "Loin de la côte, au milieu des os de kodos, les tauren et leurs amis tiennent la Halte Marche-spectre. Le soir, au coin du feu, chacun raconte ses souvenirs. Plus au sud, au fond de Maraudon, la princesse Theradras pleure toujours Zaetar, et son chagrin fait trembler la terre."
  },
  "km": {
   "title": "ខ្ញុំនៅចាំ",
   "intro": {
-   "A": "នៅ Marais des Chagrins អ្នកភូមិតែងតែនិយាយពីអនុស្សាវរីយ៍៖ ក្លិនម្ហូប ល្បែងក្មេង ព្យុះដែលមិនអាចភ្លេចបាន។ នៅក្រោមវាលភក់ ក្នុងប្រាសាទ Atal'Hakkar មាន Eranikus។",
-   "H": "នៅ Désolace ចាស់ៗនៅភូមិ Proie-de-l'Ombre និយាយពីអនុស្សាវរីយ៍ក្បែរភ្លើង។ នៅខាងត្បូង ក្នុង Maraudon ព្រះនាង Theradras នៅតែយំ ហើយដីញ័រ។"
+   "A": "នៅខាងត្បូង Marais des Chagrins មានផ្លូវឡើងទៅបន្ទាយមួយ។ ពេលល្ងាច គេនិយាយពីអនុស្សាវរីយ៍៖ ក្លិនម្ហូប ល្បែងក្មេង ព្យុះដែលមិនអាចភ្លេចបាន។ នៅក្រោមវាលភក់ ក្នុងប្រាសាទ Atal'Hakkar មាន Eranikus។",
+   "H": "នៅកណ្ដាល Désolace មានជំរំតូចមួយរបស់ Tauren។ ពេលល្ងាច គេនិយាយពីអនុស្សាវរីយ៍ក្បែរភ្លើង។ នៅខាងត្បូង ក្នុង Maraudon ព្រះនាង Theradras នៅតែយំ ហើយដីញ័រ។"
   }
  },
  "lexicon": [
@@ -217,8 +217,20 @@
    "id": "q1",
    "title": "Ça sentait bon !",
    "giver": {
-    "A": "Sergente Hilda Rochefer",
-    "H": "Guetteuse Lune-Grise"
+    "A": "Masat T'andr",
+    "H": "Takata Lame-d'acier"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើស្បែកម្ភៃឆ្នាំហើយ ខ្ញុំលែងធុំក្លិនអីទៀត។ ប្រាប់ខ្ញុំផង ក្លិនយ៉ាងម៉េច?",
+     "fr": "Vingt ans que je tanne des peaux : je ne sens plus rien. Dis-moi, ça sent quoi ?"
+    },
+    "H": {
+     "v": "m",
+     "km": "លើកចុងក្រោយដែលខ្ញុំយំ? នៅមុខសម្លមួយចាន។",
+     "fr": "La dernière fois que j'ai pleuré ? Devant un bol de soupe."
+    }
    },
    "story": "Au village, une vieille femme fait mijoter une soupe : l'odeur flotte jusqu'aux berges. Une odeur, un goût, un bruit, et tout un souvenir revient. Apprends à parler de ce qu'on sent, de ce qu'on goûte et de ce qu'on entend.",
    "km": {
@@ -291,10 +303,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Masat T'andr",
+      "H": "Takata Lame-d'acier"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងធុំក្លិនសម្លទេ?",
      "fr": "Tu sens l'odeur de la soupe ?",
      "opts": [
@@ -449,8 +461,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Enohar Brasse-tonnerre",
+      "H": "Mai'Lahii"
      },
      "v": "m",
      "line": "នំនេះរសជាតិយ៉ាងម៉េចដែរ?",
@@ -523,8 +535,20 @@
    "id": "q2",
    "title": "Quand j'étais petit",
    "giver": {
-    "A": "Sergente Hilda Rochefer",
-    "H": "Guetteuse Lune-Grise"
+    "A": "Enohar Brasse-tonnerre",
+    "H": "Mai'Lahii"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "គ្រួសារខ្ញុំធ្វើស្រាបៀរទាំងអស់គ្នា។ ខ្ញុំវិញ ខ្ញុំធ្វើសម្លរបស់យាយ។",
+     "fr": "Dans ma famille, tout le monde fait de la bière. Moi, je fais la soupe de ma grand-mère."
+    },
+    "H": {
+     "v": "f",
+     "km": "យាយខ្ញុំគ្រប់គ្រងភូមិទាំងមូល ដោយវែកមួយ។",
+     "fr": "Ma grand-mère dirigeait tout le village avec une louche."
+    }
    },
    "story": "Le soir, au coin du feu, chacun raconte ses jeux d'enfant et la cuisine de sa grand-mère. Apprends à parler de ce que tu faisais souvent, autrefois.",
    "km": {
@@ -533,15 +557,15 @@
    },
    "recipe": "samlor",
    "recipeLine": {
-    "A": "Hilda te recopie la recette de sa grand-mère",
-    "H": "Lune-Grise te recopie la recette de sa grand-mère"
+    "A": "Enohar te recopie la recette de sa grand-mère",
+    "H": "Mai'Lahii te recopie la recette de sa grand-mère"
    },
    "ce": {
     "doc": {
      "kind": "carte",
      "label": {
-      "A": "Carnet de la sergente Hilda",
-      "H": "Carnet de la guetteuse Lune-Grise"
+      "A": "Carnet d'Enohar",
+      "H": "Carnet de Mai'Lahii"
      },
      "title": "ផ្ទះបាយរបស់យាយខ្ញុំ",
      "lines": [
@@ -555,8 +579,8 @@
      ],
      "km": {
       "label": {
-       "A": "សៀវភៅកត់ត្រារបស់ Hilda",
-       "H": "សៀវភៅកត់ត្រារបស់ Lune-Grise"
+       "A": "សៀវភៅកត់ត្រារបស់ Enohar",
+       "H": "សៀវភៅកត់ត្រារបស់ Mai'Lahii"
       }
      }
     },
@@ -677,10 +701,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Enohar Brasse-tonnerre",
+      "H": "Mai'Lahii"
      },
-     "v": "f",
+     "v": "m",
      "line": "កាលនៅតូច បងចូលចិត្តលេងអីដែរ?",
      "fr": "Petit, tu aimais jouer à quoi ?",
      "opts": [
@@ -835,10 +859,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Chromie",
+      "H": "Chromie"
      },
-     "v": "m",
+     "v": "f",
      "line": "កាលនៅតូច បងធ្លាប់ឡើងដើមឈើទេ?",
      "fr": "Petit, tu grimpais aux arbres ?",
      "opts": [
@@ -910,13 +934,25 @@
    "id": "q3",
    "title": "Tu te souviens ?",
    "giver": {
-    "A": "Vieux Tobias, ancien soldat",
-    "H": "Kor'gal, pêcheur de la côte"
+    "A": "Chromie",
+    "H": "Chromie"
    },
-   "story": "Un ancien du village a retrouvé une boîte de vieilles photos. Il te les montre, mais certains noms lui échappent. Apprends à dire qu'on se souvient, qu'on a oublié, et à interroger quelqu'un sur ses souvenirs.",
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ចាំខ្ញុំទេ? មិនចាំទេ? អូ! ខ្ញុំមកលឿនពេកហើយ។",
+     "fr": "Tu te souviens de moi ? Non ? Oh, je suis arrivée trop tôt."
+    },
+    "H": {
+     "v": "f",
+     "km": "ចាំខ្ញុំទេ? មិនចាំទេ? អូ! ខ្ញុំមកលឿនពេកហើយ។",
+     "fr": "Tu te souviens de moi ? Non ? Oh, je suis arrivée trop tôt."
+    }
+   },
+   "story": "Chromie a une boîte de vieilles photos. Sur l'une d'elles, c'est toi… dans un endroit que tu ne connais pas encore. Elle s'en souvient très bien. Apprends à dire qu'on se souvient, qu'on a oublié, et à interroger quelqu'un sur ses souvenirs.",
    "km": {
     "title": "បងនៅចាំទេ?",
-    "story": "ចាស់ម្នាក់នៅភូមិ រកឃើញរូបថតចាស់ៗ។ គាត់បង្ហាញអ្នក ប៉ុន្តែគាត់ភ្លេចឈ្មោះខ្លះ។ រៀននិយាយថា ចាំ ភ្លេច ហើយសួរពីអនុស្សាវរីយ៍។"
+    "story": "Chromie មានរូបថតចាស់ៗមួយប្រអប់។ រូបមួយ ជារូបអ្នក នៅកន្លែងដែលអ្នកមិនទាន់ទៅ! រៀននិយាយថា ចាំ ភ្លេច ហើយសួរពីអនុស្សាវរីយ៍។"
    },
    "co": {
     "title": "Un vieil album photo",
@@ -1072,10 +1108,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Chromie",
+      "H": "Chromie"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងនៅចាំថ្ងៃដំបូងនៅសាលាទេ?",
      "fr": "Tu te souviens de ton premier jour d'école ?",
      "opts": [
@@ -1230,8 +1266,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Nina Brasse-légère",
+      "H": "Nataka Longue-Corne"
      },
      "v": "f",
      "line": "បងនៅចាំខ្ញុំទេ? យើងធ្លាប់រៀនជាមួយគ្នា",
@@ -1305,8 +1341,20 @@
    "id": "q4",
    "title": "J'adorais ça !",
    "giver": {
-    "A": "Vieux Tobias, ancien soldat",
-    "H": "Kor'gal, pêcheur de la côte"
+    "A": "Nina Brasse-légère",
+    "H": "Nataka Longue-Corne"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំចូលចិត្តរបស់បួនមុខ។ ក្រៅពីនោះ ខ្ញុំស្អប់ទាំងអស់។ ងាយជាង!",
+     "fr": "J'aime quatre choses. Je déteste tout le reste. C'est plus simple !"
+    },
+    "H": {
+     "v": "m",
+     "km": "គេចង់ឲ្យខ្ញុំក្លាយជាអ្នកប្រមាញ់។ ខ្ញុំវិញ ខ្ញុំចូលចិត្តឲ្យចំណីទា។",
+     "fr": "On voulait faire de moi un chasseur. Moi, j'aimais donner à manger aux canards."
+    }
    },
    "story": "Autour du feu, chacun dit ce qu'il aimait et ce qu'il détestait quand il était jeune, et les souvenirs tristes aussi. Apprends à nuancer : adorer, ne pas trop aimer, ne pas aimer du tout.",
    "km": {
@@ -1379,10 +1427,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Nina Brasse-légère",
+      "H": "Nataka Longue-Corne"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងចូលចិត្តត្រីទេ?",
      "fr": "Tu aimes le poisson ?",
      "opts": [
@@ -1537,10 +1585,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Bernie Heisten",
+      "H": "Felgur Deux-Entailles"
      },
-     "v": "f",
+     "v": "m",
      "line": "កាលនៅតូច បងខ្លាចអីជាងគេ?",
      "fr": "Petit, de quoi avais-tu le plus peur ?",
      "opts": [
@@ -1612,8 +1660,20 @@
    "id": "q5",
    "title": "Un orage inoubliable",
    "giver": {
-    "A": "Sergente Hilda Rochefer",
-    "H": "Guetteuse Lune-Grise"
+    "A": "Bernie Heisten",
+    "H": "Felgur Deux-Entailles"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "យប់នោះ ភ្លៀងធ្លាក់ពីក្រោមឡើងលើ។ ពិតមែន!",
+     "fr": "Cette nuit-là, il a plu du bas vers le haut. C'est vrai !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ផ្លេកបន្ទោរមួយ ផ្ទះពីរ គ្មានអ្នកស្លាប់។ ចប់រឿង។",
+     "fr": "Un éclair, deux maisons, aucun mort. Fin de l'histoire."
+    }
    },
    "story": "Cette nuit-là, un grand orage a frappé le village, et tout le monde s'en souvient. Apprends à parler du ciel et du temps qu'il faisait, et à raconter un souvenir du début à la fin.",
    "km": {
@@ -1686,10 +1746,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Bernie Heisten",
+      "H": "Felgur Deux-Entailles"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងនៅចាំព្យុះឆ្នាំមុនទេ?",
      "fr": "Tu te souviens de l'orage de l'an dernier ?",
      "opts": [
@@ -1843,8 +1903,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Masat T'andr",
+      "H": "Takata Lame-d'acier"
      },
      "v": "m",
      "line": "ម៉េចបងមិនដេក?",

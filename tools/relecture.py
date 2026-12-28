@@ -258,6 +258,17 @@ def effort():
     return out
 group('war', 'ជំនួយកងទ័ព', 'Effort de guerre et noms des plats', effort())
 group('craft', 'មុខរបរ', 'Métiers', crafts())
+def says():   # les répliques des personnages qui donnent les quêtes
+    for u in reversed(UNITS):
+        for q in u['quests']:
+            for F in dict.fromkeys(q.get('say', {})):
+                s = q['say'][F]
+                if F == 'H' and s['km'] == q['say']['A']['km']:
+                    continue
+                yield s['km'], s['fr'], f"{u['code']} · {q['giver'][F]}"
+
+
+group('says', 'សម្ដីតួអង្គ', 'Répliques des personnages', says(), 12)
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
 group('menu', 'ម៉ឺនុយ (Hardcore)', 'Menus du mode Hardcore', hardcore(), 20)

@@ -222,13 +222,25 @@
    "id": "q1",
    "title": "Les bancs de l'école",
    "giver": {
-    "A": "Tirion Fordring",
-    "H": "Tirion Fordring"
+    "A": "Betina Bigglezink",
+    "H": "Betina Bigglezink"
    },
-   "story": "Avant d'être un ermite, Tirion a été écuyer, élève, puis maître. Il te raconte ses études au coin du feu, bonnes et mauvaises notes comprises. Apprends à parler d'école, de diplômes et de formation.",
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំមានសញ្ញាបត្របី។ មានតែមួយទេ ដែលមិនឆេះ។",
+     "fr": "J'ai trois diplômes. Un seul n'a pas brûlé."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំមានសញ្ញាបត្របី។ មានតែមួយទេ ដែលមិនឆេះ។",
+     "fr": "J'ai trois diplômes. Un seul n'a pas brûlé."
+    }
+   },
+   "story": "À la Chapelle de l'Espoir de Lumière, Betina étudie le Fléau entre deux incendies. Elle te raconte ses études, bonnes et mauvaises notes comprises. Apprends à parler d'école, de diplômes et de formation.",
    "km": {
     "title": "ពេលនៅរៀន",
-    "story": "មុនពេលរស់ម្នាក់ឯង Tirion ធ្លាប់ជាសិស្ស រួចជាគ្រូ។ គាត់និទានពីការសិក្សារបស់គាត់ ទាំងពិន្ទុល្អ និងពិន្ទុអាក្រក់។ រៀននិយាយពីសាលា សញ្ញាបត្រ និងវគ្គសិក្សា។"
+    "story": "នៅ Chapelle មានអ្នកប្រាជ្ញម្នាក់ ឈ្មោះ Betina។ គាត់និទានពីការសិក្សារបស់គាត់ ទាំងពិន្ទុល្អ និងពិន្ទុអាក្រក់។ រៀននិយាយពីសាលា សញ្ញាបត្រ និងវគ្គសិក្សា។"
    },
    "items": [
     {
@@ -296,10 +308,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tirion Fordring",
-      "H": "Tirion Fordring"
+      "A": "Betina Bigglezink",
+      "H": "Betina Bigglezink"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងបញ្ចប់ការសិក្សាហើយឬនៅ?",
      "fr": "Tu as terminé tes études ?",
      "opts": [
@@ -453,10 +465,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Gardien Alen",
-      "H": "Gardien Alen"
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
      },
-     "v": "m",
+     "v": "f",
      "line": "ហេតុអីបងបានពិន្ទុទាប?",
      "fr": "Pourquoi tu as eu une mauvaise note ?",
      "opts": [
@@ -527,13 +539,31 @@
    "id": "q2",
    "title": "Une carrière bien remplie",
    "giver": {
-    "A": "Gardien Alen",
-    "H": "Gardien Alen"
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
    },
-   "story": "À la Chapelle de l'Espoir de Lumière, on recrute ! Il faut des bras, des têtes, et des gens qui restent plus d'une nuit. Apprends à parler de ta carrière, de tes collègues et de tes responsabilités.",
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំលាឈប់ពីកងទ័ពថ្ងៃអង្គារ។ តាំងពីពេលនោះមក ខ្ញុំលែងរាប់ថ្ងៃទៀត។",
+     "fr": "J'ai quitté l'armée un mardi. Depuis ce jour-là, je ne compte plus les jours."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំយាមដប់ឆ្នាំ មើលតែផ្លូវ។ ឥឡូវ ខ្ញុំចង់មើលមនុស្សវិញ។",
+     "fr": "Dix ans à surveiller une route. Maintenant, je préfère regarder les gens."
+    }
+   },
+   "story": {
+    "A": "Hilda Rochefer a rendu son casque. Au marais, elle notait les arrivées ; à la Chapelle de l'Espoir de Lumière, c'est elle qui recrute. Il faut des bras, des têtes, et des gens qui restent plus d'une nuit. Apprends à parler de ta carrière, de tes collègues et de tes responsabilités.",
+    "H": "Lune-Grise a quitté la route de Désolace. À la Chapelle de l'Espoir de Lumière, c'est elle qui recrute. Il faut des bras, des têtes, et des gens qui restent plus d'une nuit. Apprends à parler de ta carrière, de tes collègues et de tes responsabilités."
+   },
    "km": {
     "title": "ផ្លូវអាជីព",
-    "story": "នៅ Chapelle គេរកបុគ្គលិក! ត្រូវការកម្លាំង ត្រូវការគំនិត និងមនុស្សដែលនៅលើសមួយយប់។ រៀននិយាយពីអាជីព មិត្តរួមការងារ និងការទទួលខុសត្រូវ។"
+    "story": {
+     "A": "Hilda លាឈប់ពីកងទ័ពហើយ។ ឥឡូវ គាត់រកបុគ្គលិកឲ្យ Chapelle៖ ត្រូវការកម្លាំង ត្រូវការគំនិត និងមនុស្សដែលនៅលើសមួយយប់។ រៀននិយាយពីអាជីព មិត្តរួមការងារ និងការទទួលខុសត្រូវ។",
+     "H": "Lune-Grise លែងយាមផ្លូវហើយ។ ឥឡូវ គាត់រកបុគ្គលិកឲ្យ Chapelle៖ ត្រូវការកម្លាំង ត្រូវការគំនិត និងមនុស្សដែលនៅលើសមួយយប់។ រៀននិយាយពីអាជីព មិត្តរួមការងារ និងការទទួលខុសត្រូវ។"
+    }
    },
    "items": [
     {
@@ -601,10 +631,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Gardien Alen",
-      "H": "Gardien Alen"
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងទទួលខុសត្រូវអីនៅកន្លែងធ្វើការ?",
      "fr": "De quoi es-tu responsable au travail ?",
      "opts": [
@@ -758,8 +788,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tirion Fordring",
-      "H": "Tirion Fordring"
+      "A": "Smokey LaRue",
+      "H": "Smokey LaRue"
      },
      "v": "m",
      "line": "ហេតុអីបងចង់លាឈប់?",
@@ -833,13 +863,25 @@
    "id": "q3",
    "title": "Tomber sept fois",
    "giver": {
-    "A": "Tirion Fordring",
-    "H": "Tirion Fordring"
+    "A": "Smokey LaRue",
+    "H": "Smokey LaRue"
    },
-   "story": "Banni, ruiné, oublié : Tirion a tout raté avant de tout recommencer. Il ne regrette qu'une chose, avoir failli abandonner. Apprends à parler d'échecs, d'efforts et de fierté.",
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើខុសសែសិបដង។ លើកទីសែសិបមួយ គេនៅតែនិយាយដល់សព្វថ្ងៃ។",
+     "fr": "J'ai raté quarante fois. La quarante et unième, on en parle encore aujourd'hui."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើខុសសែសិបដង។ លើកទីសែសិបមួយ គេនៅតែនិយាយដល់សព្វថ្ងៃ។",
+     "fr": "J'ai raté quarante fois. La quarante et unième, on en parle encore aujourd'hui."
+    }
+   },
+   "story": "Au-dessus de son établi, Smokey garde le portrait de Tirion : banni, ruiné, oublié, le vieux paladin a tout raté avant de tout recommencer. Ça donne du courage quand une bombe refuse d'exploser. Apprends à parler d'échecs, d'efforts et de fierté.",
    "km": {
     "title": "ដួលប្រាំពីរដង",
-    "story": "គេបណ្ដេញគាត់ គាត់ក្រ គេភ្លេចគាត់៖ Tirion បរាជ័យគ្រប់យ៉ាង មុនចាប់ផ្ដើមជាថ្មី។ រៀននិយាយពីបរាជ័យ ការខិតខំ និងមោទនភាព។"
+    "story": "Smokey មានរូប Tirion នៅលើជញ្ជាំង។ គេបណ្ដេញគាត់ គាត់ក្រ គេភ្លេចគាត់៖ Tirion បរាជ័យគ្រប់យ៉ាង មុនចាប់ផ្ដើមជាថ្មី។ រៀននិយាយពីបរាជ័យ ការខិតខំ និងមោទនភាព។"
    },
    "ce": {
     "doc": {
@@ -976,8 +1018,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Tirion Fordring",
-      "H": "Tirion Fordring"
+      "A": "Smokey LaRue",
+      "H": "Smokey LaRue"
      },
      "v": "m",
      "line": "បងហ្វឹកហាត់ប៉ុន្មានម៉ោងក្នុងមួយសប្ដាហ៍?",
@@ -1210,6 +1252,18 @@
    "giver": {
     "A": "Gardien Alen",
     "H": "Gardien Alen"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "កើត ចាកចេញ ត្រឡប់មកវិញ។ ខ្ញុំទុកបន្ទាត់ទទេមួយជានិច្ច។",
+     "fr": "Naître, partir, revenir. Je laisse toujours une ligne vide."
+    },
+    "H": {
+     "v": "m",
+     "km": "កើត ចាកចេញ ត្រឡប់មកវិញ។ ខ្ញុំទុកបន្ទាត់ទទេមួយជានិច្ច។",
+     "fr": "Naître, partir, revenir. Je laisse toujours une ligne vide."
+    }
    },
    "story": "Naître, grandir, partir, revenir : dans le registre de la Chapelle, chaque vie tient en trois lignes. Remplis la tienne. Apprends à raconter les étapes d'une vie et les décisions qui la changent.",
    "km": {
@@ -1516,6 +1570,18 @@
    "giver": {
     "A": "Tirion Fordring",
     "H": "Tirion Fordring"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "គេបង្រៀនកូនខ្ញុំឲ្យស្អប់។ ខ្ញុំគួរតែនៅជាមួយវា។",
+     "fr": "On a appris la haine à mon fils. J'aurais dû être là."
+    },
+    "H": {
+     "v": "m",
+     "km": "គេបង្រៀនកូនខ្ញុំឲ្យស្អប់។ ខ្ញុំគួរតែនៅជាមួយវា។",
+     "fr": "On a appris la haine à mon fils. J'aurais dû être là."
+    }
    },
    "story": "Tirion a un fils, Taelan, élevé par les Croisés écarlates : on ne l'a pas laissé choisir. Apprends à dire ce qu'on fait faire, ce qu'on laisse faire et ce qu'on impose aux autres.",
    "km": {
@@ -1833,10 +1899,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Gardien Alen",
-      "H": "Gardien Alen"
+      "A": "Betina Bigglezink",
+      "H": "Betina Bigglezink"
      },
-     "v": "m",
+     "v": "f",
      "line": "ហេតុអីអ្នកបណ្ដោយឲ្យវាយំ?",
      "fr": "Pourquoi est-ce que tu le laisses pleurer ?",
      "opts": [

@@ -7,8 +7,8 @@
   46
  ],
  "zone": {
-  "A": "Gorge des Vents brûlants",
-  "H": "Gorge des Vents brûlants"
+  "A": "Gorge des Vents brûlants (Mont Rochenoire)",
+  "H": "Gorge des Vents brûlants (Mont Rochenoire)"
  },
  "intro": {
   "A": "La Confrérie du Thorium prépare son grand coup : s'infiltrer dans la Cité impériale des Sombrefer. Encore faut-il reconnaître les gardes, choisir la bonne équipe et se faire confiance. Tous nains, tous couverts de suie… et pourtant, aucun ne se ressemble. Au bout des rues de lave, l'Empereur Dagran Thaurissan attend sur son trône.",
@@ -220,6 +220,18 @@
    "giver": {
     "A": "Evonice, contremaîtresse sombrefer",
     "H": "Evonice, contremaîtresse sombrefer"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "មុខមនុស្ស ខ្ញុំមិនដែលភ្លេចទេ។ ឈ្មោះវិញ ខ្ញុំមិនដែលចាំទេ។",
+     "fr": "Un visage, je ne l'oublie jamais. Un nom, je ne le retiens jamais."
+    },
+    "H": {
+     "v": "f",
+     "km": "មុខមនុស្ស ខ្ញុំមិនដែលភ្លេចទេ។ ឈ្មោះវិញ ខ្ញុំមិនដែលចាំទេ។",
+     "fr": "Un visage, je ne l'oublie jamais. Un nom, je ne le retiens jamais."
+    }
    },
    "story": "La Confrérie du Thorium veut entrer en secret dans la Cité impériale. Evonice a affiché le portrait des gardes de l'Empereur : à toi de les reconnaître. Apprends à décrire un visage et une allure.",
    "km": {
@@ -518,8 +530,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hansel, guetteur de la Halte",
-      "H": "Hansel, guetteur de la Halte"
+      "A": "Kharan Force-martel",
+      "H": "Commandant Gor'shak"
      },
      "v": "m",
      "line": "បងស្គាល់គាត់ទេ? មុខគាត់មូល",
@@ -593,8 +605,20 @@
    "id": "q2",
    "title": "On se ressemble !",
    "giver": {
-    "A": "Hansel, guetteur de la Halte",
-    "H": "Hansel, guetteur de la Halte"
+    "A": "Kharan Force-martel",
+    "H": "Commandant Gor'shak"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំជាប់គុកប្រាំមួយខែហើយ។ ខ្ញុំស្គាល់អ្នកយាម ដោយមើលតែស្បែកជើង។",
+     "fr": "Six mois que je suis en prison. Je reconnais les gardes à leurs chaussures."
+    },
+    "H": {
+     "v": "m",
+     "km": "អ្នកយាមគិតថា យើងមុខដូចគ្នាទាំងអស់។ ខ្ញុំក៏គិតអញ្ចឹងដែរ អំពីពួកគេ។",
+     "fr": "Les gardes trouvent que nous avons tous la même tête. Moi, je pense pareil d'eux."
+    }
    },
    "story": "Deux frères sombrefer gardent la porte de la Cité. L'un est ami de la Confrérie, l'autre non, et ils ont le même visage ! Apprends à parler des ressemblances et des différences, et à faire un compliment qui ouvre les portes.",
    "km": {
@@ -667,8 +691,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hansel, guetteur de la Halte",
-      "H": "Hansel, guetteur de la Halte"
+      "A": "Kharan Force-martel",
+      "H": "Commandant Gor'shak"
      },
      "v": "m",
      "line": "បងស្អាតណាស់ថ្ងៃនេះ!",
@@ -824,8 +848,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Evonice, contremaîtresse sombrefer",
-      "H": "Evonice, contremaîtresse sombrefer"
+      "A": "Dame Nagmara",
+      "H": "Dame Nagmara"
      },
      "v": "f",
      "line": "អាវថ្មីរបស់ខ្ញុំយ៉ាងម៉េចដែរ?",
@@ -899,13 +923,25 @@
    "id": "q3",
    "title": "Un sacré caractère",
    "giver": {
-    "A": "Evonice, contremaîtresse sombrefer",
-    "H": "Evonice, contremaîtresse sombrefer"
+    "A": "Dame Nagmara",
+    "H": "Dame Nagmara"
    },
-   "story": "Pour choisir la bonne équipe, Evonice veut savoir à qui elle a affaire : un têtu, un timide, un courageux ? Apprends à parler du caractère des gens, de leurs bons et de leurs mauvais côtés.",
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "អង្គុយនិយាយជាមួយខ្ញុំមួយយប់ទៅ។ ស្អែក ខ្ញុំនឹងប្រាប់ចរិតបង។",
+     "fr": "Assieds-toi et parle-moi toute une soirée. Demain, je te dirai ton caractère."
+    },
+    "H": {
+     "v": "f",
+     "km": "អង្គុយនិយាយជាមួយខ្ញុំមួយយប់ទៅ។ ស្អែក ខ្ញុំនឹងប្រាប់ចរិតបង។",
+     "fr": "Assieds-toi et parle-moi toute une soirée. Demain, je te dirai ton caractère."
+    }
+   },
+   "story": "Pour choisir la bonne équipe, il faut savoir à qui on a affaire : un têtu, un timide, un courageux ? Dans la taverne des Sombrefer, Nagmara voit passer tout le monde. Apprends à parler du caractère des gens, de leurs bons et de leurs mauvais côtés.",
    "km": {
     "title": "ចរិតមនុស្ស",
-    "story": "Evonice ចង់រើសក្រុមល្អ។ គាត់ចង់ដឹងថា អ្នកណារឹងរូស អ្នកណាខ្មាសអៀន អ្នកណាក្លាហាន។ រៀននិយាយពីចរិតមនុស្ស។"
+    "story": "Nagmara ធ្វើការនៅហាងស្រា ហើយឃើញមនុស្សគ្រប់ប្រភេទ។ គាត់ដឹងថា អ្នកណារឹងរូស អ្នកណាខ្មាសអៀន អ្នកណាក្លាហាន។ រៀននិយាយពីចរិតមនុស្ស។"
    },
    "items": [
     {
@@ -973,8 +1009,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Evonice, contremaîtresse sombrefer",
-      "H": "Evonice, contremaîtresse sombrefer"
+      "A": "Dame Nagmara",
+      "H": "Dame Nagmara"
      },
      "v": "f",
      "line": "មិត្តរបស់បងចរិតយ៉ាងម៉េច?",
@@ -1208,6 +1244,18 @@
     "A": "Hansel, guetteur de la Halte",
     "H": "Hansel, guetteur de la Halte"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំយាមទ្វារមួយប្រាំបួនឆ្នាំហើយ។ ខ្ញុំមានមតិច្រើនណាស់អំពីទ្វារនេះ។",
+     "fr": "Neuf ans que je garde la même porte. J'ai beaucoup d'avis sur cette porte."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំយាមទ្វារមួយប្រាំបួនឆ្នាំហើយ។ ខ្ញុំមានមតិច្រើនណាស់អំពីទ្វារនេះ។",
+     "fr": "Neuf ans que je garde la même porte. J'ai beaucoup d'avis sur cette porte."
+    }
+   },
    "story": "Qui faut-il envoyer dans la Cité ? Autour de la table, chacun donne son avis, et personne n'est d'accord ! Apprends à dire ce que tu penses, à nuancer, et à voir la qualité cachée derrière un défaut.",
    "km": {
     "title": "តាមមតិខ្ញុំ…",
@@ -1436,10 +1484,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Evonice, contremaîtresse sombrefer",
-      "H": "Evonice, contremaîtresse sombrefer"
+      "A": "Franclorn, architecte fantôme",
+      "H": "Franclorn, architecte fantôme"
      },
-     "v": "f",
+     "v": "m",
      "line": "គុណសម្បត្តិរបស់បងមានអ្វីខ្លះ?",
      "fr": "Quelles sont tes qualités ?",
      "opts": [
@@ -1511,8 +1559,20 @@
    "id": "q5",
    "title": "On fait équipe ?",
    "giver": {
-    "A": "Evonice, contremaîtresse sombrefer",
-    "H": "Evonice, contremaîtresse sombrefer"
+    "A": "Franclorn, architecte fantôme",
+    "H": "Franclorn, architecte fantôme"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំស្លាប់យូរហើយ។ ដូច្នេះ ខ្ញុំរក្សាការសម្ងាត់ពូកែណាស់។",
+     "fr": "Je suis mort depuis longtemps. Ça aide à garder un secret."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំស្លាប់យូរហើយ។ ដូច្នេះ ខ្ញុំរក្សាការសម្ងាត់ពូកែណាស់។",
+     "fr": "Je suis mort depuis longtemps. Ça aide à garder un secret."
+    }
    },
    "story": "La veille du départ, l'équipe se dispute : l'un a menti, l'autre est jaloux. Sans confiance, personne ne sortira vivant de la Cité. Apprends à parler de confiance, à te réconcilier, et à dire ce qui fait une bonne équipe.",
    "km": {
@@ -1673,10 +1733,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Evonice, contremaîtresse sombrefer",
-      "H": "Evonice, contremaîtresse sombrefer"
+      "A": "Franclorn, architecte fantôme",
+      "H": "Franclorn, architecte fantôme"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងនិងប្អូនបងចុះសម្រុងគ្នាទេ?",
      "fr": "Tu t'entends bien avec ton petit frère ?",
      "opts": [
@@ -1830,10 +1890,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hansel, guetteur de la Halte",
-      "H": "Hansel, guetteur de la Halte"
+      "A": "Evonice, contremaîtresse sombrefer",
+      "H": "Evonice, contremaîtresse sombrefer"
      },
-     "v": "m",
+     "v": "f",
      "line": "ខ្ញុំយឺតមួយម៉ោងហើយ សុំទោស!",
      "fr": "J'ai une heure de retard, pardon !",
      "opts": [

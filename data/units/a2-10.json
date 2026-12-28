@@ -217,6 +217,18 @@
     "A": "Chromie",
     "H": "Chromie"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំឲ្យបងទៅលេងសមុទ្រមួយសប្ដាហ៍។ បងចង់ទៅឆ្នាំណា?",
+     "fr": "Je t'offre une semaine à la mer. En quelle année veux-tu partir ?"
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំឲ្យបងទៅលេងសមុទ្រមួយសប្ដាហ៍។ បងចង់ទៅឆ្នាំណា?",
+     "fr": "Je t'offre une semaine à la mer. En quelle année veux-tu partir ?"
+    }
+   },
    "story": "Chromie a voyagé partout, et surtout n'importe quand. Elle tient à ce que tu prennes des vacances, même ici, au bord de terres mortes ! Apprends à parler de tourisme, de cartes et de guides.",
    "km": {
     "title": "ទីភ្នាក់ងារទេសចរណ៍",
@@ -522,6 +534,18 @@
    "giver": {
     "A": "Alchimiste Arbington",
     "H": "Apothicaire Dithers"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំបោះត្រាលើដៃខ្មោចច្រឡំ។ ឥឡូវ វាឆ្លងដែនបាន។",
+     "fr": "J'ai tamponné la main d'une goule par erreur. Maintenant, elle peut passer la frontière."
+    },
+    "H": {
+     "v": "m",
+     "km": "ឈ្មោះអី? ស្លាប់ថ្ងៃណា? អូ សុំទោស! ខ្ញុំទម្លាប់ហើយ។",
+     "fr": "Ton nom ? Mort quel jour ? Oh, pardon ! L'habitude."
+    }
    },
    "story": "Pour franchir la frontière des Maleterres, il faut montrer patte blanche… et un papier, et un tampon, et encore un autre papier. Apprends à te débrouiller à l'aéroport comme à la douane.",
    "km": {
@@ -899,6 +923,18 @@
     "A": "Chromie",
     "H": "Chromie"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ចុះបើបងថាទេ? ខ្ញុំឃើញរួចហើយ។ ធុញណាស់!",
+     "fr": "Et si tu disais non ? Je l'ai déjà vu. Très ennuyeux !"
+    },
+    "H": {
+     "v": "f",
+     "km": "ចុះបើបងថាទេ? ខ្ញុំឃើញរួចហើយ។ ធុញណាស់!",
+     "fr": "Et si tu disais non ? Je l'ai déjà vu. Très ennuyeux !"
+    }
+   },
    "story": "Avec Chromie, une seule question fait bifurquer le temps : « et si… ? » Apprends à faire des hypothèses, à dire ce que tu espères et ce que tu voudrais que les autres fassent.",
    "km": {
     "title": "បើ…",
@@ -1215,8 +1251,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Alchimiste Arbington",
-      "H": "Apothicaire Dithers"
+      "A": "Bibilfaz Siffleplume",
+      "H": "Officier d'argent Garush"
      },
      "v": "m",
      "line": "បងមានបំណងអីឆ្នាំនេះ?",
@@ -1290,8 +1326,20 @@
    "id": "q4",
    "title": "Contretemps",
    "giver": {
-    "A": "Alchimiste Arbington",
-    "H": "Apothicaire Dithers"
+    "A": "Bibilfaz Siffleplume",
+    "H": "Officier d'argent Garush"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "សត្វខ្ញុំផ្ដាសាយ។ ពេលវាកណ្ដាស់ យើងហោះលឿនជាង។",
+     "fr": "Mon griffon est enrhumé. Quand il éternue, on vole plus vite."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំរង់ចាំស្ពាននេះដប់ឆ្នាំហើយ។ ខ្ញុំរង់ចាំបាយល្ងាចបាន។",
+     "fr": "Dix ans que j'attends ce pont. Je peux bien attendre le dîner."
+    }
    },
    "story": "Un pont coupé, une goule sur la voie, un griffon enrhumé : aucun voyage ne se passe comme prévu. Apprends à gérer les imprévus : reporter, annuler, changer de l'argent et trouver où dormir.",
    "km": {
@@ -1364,10 +1412,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Chromie",
-      "H": "Chromie"
+      "A": "Bibilfaz Siffleplume",
+      "H": "Officier d'argent Garush"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងមានធានារ៉ាប់រងធ្វើដំណើរទេ?",
      "fr": "Tu as une assurance voyage ?",
      "opts": [
@@ -1520,8 +1568,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Alchimiste Arbington",
-      "H": "Apothicaire Dithers"
+      "A": "Flint Ombrevelours",
+      "H": "Mulgris Profonde-Rivière"
      },
      "v": "m",
      "line": "ស្ពានដាច់ហើយ យើងធ្វើម៉េច?",
@@ -1595,8 +1643,20 @@
    "id": "q5",
    "title": "Sac au dos",
    "giver": {
-    "A": "Chromie",
-    "H": "Chromie"
+    "A": "Flint Ombrevelours",
+    "H": "Mulgris Profonde-Rivière"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំមិនយករបស់ច្រើនទេ៖ កាំបិតមួយ ខ្សែមួយ និងស្រោមជើងដប់បួនគូ។",
+     "fr": "Je voyage léger : un couteau, une corde et quatorze paires de chaussettes."
+    },
+    "H": {
+     "v": "m",
+     "km": "ព្រៃនេះឈឺ។ ខ្ញុំដើរទៅសួរសុខទុក្ខវារាល់ព្រឹក។",
+     "fr": "Cette forêt est malade. Chaque matin, je marche jusqu'à elle prendre de ses nouvelles."
+    }
    },
    "story": "Demain, on traverse les Maleterres à pied. Chromie a déjà fait ce voyage la semaine prochaine, et elle insiste : il faut une lampe. Apprends à préparer ton équipement et à parler de randonnée.",
    "km": {
@@ -1669,10 +1729,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Chromie",
-      "H": "Chromie"
+      "A": "Flint Ombrevelours",
+      "H": "Mulgris Profonde-Rivière"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងត្រៀមខ្លួនរួចហើយឬនៅ?",
      "fr": "Tu es prêt ?",
      "opts": [
@@ -1826,10 +1886,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Alchimiste Arbington",
-      "H": "Apothicaire Dithers"
+      "A": "Chromie",
+      "H": "Chromie"
      },
-     "v": "m",
+     "v": "f",
      "line": "យប់នេះយើងគេងឯណា?",
      "fr": "On dort où ce soir ?",
      "opts": [

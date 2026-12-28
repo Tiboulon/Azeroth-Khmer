@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, missionsReady, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -109,7 +109,7 @@ async function boot() {
   setPaceUI({ quest: (u, q) => startQuest(u, q), mineOn: c => mineOn(c) && (Object.keys(c.errors).length > 0 || !!c.mine), mine: () => { const c = me(); goPart(revPart(c)); mineView(); }, memDue: c => memOpen(c) && !!c.mem && memDue(c).length > 0, mem: () => memView(),
     words: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('library'); $('[data-words]')?.click(); }, rumor: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('inn'); $('[data-rumor]')?.click(); } });
   setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine,
-    token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(it, c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
+    token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
   setProfUI({ effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
@@ -1302,7 +1302,7 @@ function wireFeature(c, b) {
   if (b.feature === 'craft') { $('[data-gocraft]').onclick = () => { tab = 'prof'; hub(); craftView(c, 'rec'); }; $('[data-hag]')?.addEventListener('click', () => haggleView(c)); }
   if (b.feature === 'inn') $('[data-inn]').onclick = () => {
     const lines = [];
-    wordUnits(c).forEach(u => u.quests.forEach(q => { if (!(c.ng && !u.ng) && !questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); }));
+    wordUnits(c).forEach(u => u.quests.forEach(q => { if (!(c.ng && !u.ng) && !questDone(c, u, q)) return; q.items.map(it => heroize(it, c.faction)).forEach(it => { if (it.t === 'dlg') lines.push([fac(c, it.npc), it.line, it.fr, it.v || 'f', it._npc]); }); if (q.say) { const s = fac(c, q.say); lines.push([fac(c, q.giver), s.km, s.fr, s.v, npcInfo(q.giver, c.faction, s.v)]); } }));
     const box = $('[data-innbox]'); box.classList.remove('hidden');
     if (!lines.length) { box.innerHTML = `<p class="muted">${c.faction === 'H' ? 'La taverne' : 'L\'auberge'} est encore vide : termine des quêtes pour la remplir.</p>`; return; }
     const [who, km, fr, v, npc] = lines[Math.floor(Math.random() * lines.length)];
@@ -2081,6 +2081,12 @@ function replay(it) {
   if (!seq.length) return toast('Audio pas encore généré.');
   if (seq.length > 1) speakSeq(seq); else speak(seq[0][0], { voice: seq[0][1] });
 }
+// Le personnage qui donne la quête se présente en une réplique (say) ; déjà croisé dans une autre région : on le dit
+function giverSay(c, u, q, who, kmOnly) {
+  const s = q.say && fac(c, q.say); if (!s) return '';
+  const old = metIn(c, u, who), same = old && fac(c, old.zone).split(' (')[0] === fac(c, u.zone).split(' (')[0];
+  return `<div class="gsay">${old && !same ? `<small class="met">${kmOnly ? `ធ្លាប់ជួបគ្នា៖ ${esc(fac(c, old.zone))}` : `On s'est déjà croisés : ${esc(fac(c, old.zone))}`}</small>` : ''}${kmHTML(s.km, { translit: c.opts.translit && !kmOnly })}${hasAudio(s.km, s.v) ? `<button type="button" class="say sm" data-gsay aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${kmOnly ? '' : `<span class="gfr">${esc(s.fr.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'))}</span>`}</div>`;
+}
 /* ============ Lancement des sessions ============ */
 function startQuest(u, q) {
   goPart(partOfUnit(u));   // la fenêtre de la quête parle déjà la langue de sa partie
@@ -2089,8 +2095,9 @@ function startQuest(u, q) {
   if (tip) { c.tips = c.tips || {}; c.tips[`${u.id}.${q.id}`] = 1; saveLocal(); }
   const gp = gramOfQuest(u, q);
   const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
-  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title), esc(fac(c, q.giver)))}<p>${esc(q.story)}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
-  wireSpeak($('.modal-bg'));
+  const who = fac(c, q.giver), inf = npcInfo(q.giver, c.faction), kmOnly = moded(u) && a2Mode(c) === 'hard';
+  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title.replace(/ ([!?:;»])/g, '\u00a0$1')), esc(inf.role && !kmOnly && !metIn(c, u, who) ? `${who}, ${inf.role}` : who), `<span class="mico qface">${portrait(inf, who, { size: 72 })}</span>`)}${giverSay(c, u, q, who, kmOnly)}<p>${esc(fac(c, q.story))}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  wireSpeak($('.modal-bg')); $('[data-gsay]')?.addEventListener('click', () => { const s = fac(c, q.say); speak(s.km, { voice: s.v }); });
   p.then(r => {
     if (r !== 1) return;
     const items = q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` }));
@@ -2117,7 +2124,7 @@ function startElite(u) {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
-    runSession({ title: fac(c, e.name), mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: ELITE_TIER, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
+    runSession({ title: fac(c, e.name), here: u, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: ELITE_TIER, boss: { name: fac(c, e.name), mechanic: e.mechanic, elite: true }, sig: sg, ...drawFight(u, e.pool, e.n + hardN(c)), onEnd: res => finishElite(u, res) });
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
@@ -2205,7 +2212,7 @@ function startBoss(u, b) {
     if (r !== 1) return;
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
-    runSession({ title: b.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, here: u.raid ? null : u, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
 /* ============ La Revanche (Salle des trophées, niveau 4) : js/bastion.js choisit le boss, son pouvoir emprunté et la contrainte ============ */
@@ -2362,7 +2369,7 @@ function runSession(cfg) {
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
   let K = combat ? dmgK(cfg.lvl, cfg.tier) : 1; const sc = n => Math.round(n * K);
   const assEv = cfg.tier > 1 ? 3 : 4, atk0 = () => (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0, charges0 = () => (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
-  const prep = it => { it = heroize(it, c.faction, c.sex); return trOn ? easyItem(it) : it; };
+  const here = cfg.here || (cfg.did && D.units.find(u => dungeonOf(c, u) === cfg.did)) || null, prep = it => { it = heroize(cfg.mode === 'quest' ? it : localNpc(c, it, here), c.faction, c.sex); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
   consumeCraft(c, cfg.did);   // et l'élixir ou l'huile du métier

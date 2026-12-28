@@ -575,6 +575,21 @@ export function npcInfo(npc, f, v) {
   return n ? { name, ...n } : { name, race: f === 'H' ? 'orc' : 'human', sex: v === 'm' ? 'm' : 'f', fac: f === 'H' ? 'H' : 'A' };
 }
 
+// Tous ceux qui parlent dans une unité, pour une faction
+export const castOf = (u, f) => [...new Set((u?.quests || []).flatMap(q => [q.giver, ...[...(q.items || []), ...(q.exam || [])].filter(x => x.t === 'dlg').map(x => x.npc)]).map(n => n && typeof n === 'object' ? n[f] || n.A : n).filter(Boolean))];
+const nameHash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+// Un dialogue qui revient ailleurs que dans son unité (donjon, révision, champ de bataille, mine) : quelqu'un du coin le reprend.
+// Même sexe, donc même voix. here : l'unité où se passe la scène, sinon celle où en est le héros. own : réplique liée à son personnage, on n'y touche pas.
+export function localNpc(c, it, here) {
+  if (it?.t !== 'dlg' || it.own || !it.key) return it;
+  const p = here || curUnit(c), u = p?.quests ? p : p && D.unitById[p.id] || D.units.at(-1);
+  if (!u?.quests || it.key.startsWith(u.id + '.')) return it;
+  const sex = npcInfo(it.npc, c.faction, it.v).sex, L = castOf(u, c.faction).filter(n => D.npcs?.[n]?.sex === sex);
+  return L.length ? { ...it, npc: L[nameHash(it.key) % L.length] } : it;
+}
+// Déjà croisé ? La première unité, terminée ou commencée, où ce personnage a donné une quête à ce héros
+export const metIn = (c, u, name) => c.ng ? null : D.units.slice(0, D.units.indexOf(u)).find(x => x.quests.some(q => fac(c, q.giver) === name && questDone(c, x, q))) || null;
+
 /* ---------- Honneur et jetons de bataille ---------- */
 // Les jetons ne viennent que de l'apprentissage ; une bataille en coûte un.
 // Réserve pleine : un jeton qui ne se regagne pas (conv) devient des pièces, au lieu de se perdre sans rien dire.

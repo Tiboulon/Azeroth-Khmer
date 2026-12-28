@@ -202,8 +202,20 @@
    "id": "q1",
    "title": "Tout quitter",
    "giver": {
-    "A": "Sergente Hilda Rochefer",
-    "H": "Guetteuse Lune-Grise"
+    "A": "Gardien Biggs",
+    "H": "Roon Sauvage-Crinière"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំបាត់រទេះ បាត់ស្បែកជើង បាត់ផែនទី។ ក្រៅពីនោះ សប្ដាហ៍នេះល្អណាស់!",
+     "fr": "J'ai perdu ma caravane, mes bottes et ma carte. Sinon, très bonne semaine !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំខ្លាចទឹក។ ដូច្នេះ ខ្ញុំរើមកនៅមាត់សមុទ្រ។",
+     "fr": "J'ai peur de l'eau. Alors je suis venu vivre au bord de la mer."
+    }
    },
    "story": "Beaucoup de gens arrivent ici pour recommencer leur vie : un nouveau travail, une nouvelle maison, loin de la ville. Apprends à dire qu'on a décidé de changer de vie et de tout quitter.",
    "km": {
@@ -345,10 +357,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Gardien Biggs",
+      "H": "Roon Sauvage-Crinière"
      },
-     "v": "f",
+     "v": "m",
      "line": "ហេតុអីបានជាបងរើមកនៅទីនេះ?",
      "fr": "Pourquoi tu es venu habiter ici ?",
      "opts": [
@@ -580,6 +592,18 @@
    "giver": {
     "A": "Sergente Hilda Rochefer",
     "H": "Guetteuse Lune-Grise"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំរាប់ទាំងអស់៖ ថ្ងៃ មូស និងពាក្យកុហក។",
+     "fr": "Je compte tout : les jours, les moustiques et les mensonges."
+    },
+    "H": {
+     "v": "f",
+     "km": "គេសួរខ្ញុំថា មេឃនិយាយអី។ មេឃថា នឹងភ្លៀង។",
+     "fr": "On me demande toujours ce que dit le ciel. Il dit qu'il va pleuvoir."
+    }
    },
    "story": "Au poste, on note qui est arrivé et quand. Tu sais déjà dire une durée avec ហើយ ; il te manque le point de départ : « depuis 2020 », « depuis ce moment-là ».",
    "items": [
@@ -840,10 +864,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងរៀនភាសាខ្មែរតាំងពីពេលណា?",
      "fr": "Tu apprends le khmer depuis quand ?",
      "opts": [
@@ -903,6 +927,18 @@
    "giver": {
     "A": "Vieux Tobias, ancien soldat",
     "H": "Kor'gal, pêcheur de la côte"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំកាន់ដាវសាមសិបឆ្នាំ គ្មានអ្នកណាអរគុណទេ។ ខ្ញុំធ្វើកៅអីមួយ គេអរគុណ។",
+     "fr": "Trente ans d'épée, et personne ne m'a dit merci. Une chaise, et on me remercie."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំមិនសូវនិយាយទេ។ ត្រីចូលចិត្តអញ្ចឹង។",
+     "fr": "Je parle peu. Les poissons préfèrent."
+    }
    },
    "story": "Un ancien soldat devenu menuisier, un village devenu ville : ici, tout le monde a changé. Tu sais déjà dire ce qu'on veut devenir (ចង់ក្លាយជា) ; apprends à dire ce qu'on est devenu, où l'on est né et où l'on a grandi.",
    "items": [
@@ -1160,8 +1196,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Magtoor",
+      "H": "Maurin Brise-os"
      },
      "v": "m",
      "line": "ពីមុនបងធ្វើការអី?",
@@ -1219,8 +1255,20 @@
    "id": "q4",
    "title": "Avant et maintenant",
    "giver": {
-    "A": "Vieux Tobias, ancien soldat",
-    "H": "Kor'gal, pêcheur de la côte"
+    "A": "Magtoor",
+    "H": "Maurin Brise-os"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ពីមុន ខ្ញុំមានទីក្រុង មានការងារ មានឈ្មោះពិបាកហៅ។ ឥឡូវ នៅសល់តែឈ្មោះ។",
+     "fr": "Avant, j'avais une ville, un métier et un nom difficile à dire. Il me reste le nom."
+    },
+    "H": {
+     "v": "m",
+     "km": "ពីមុន ខ្ញុំគេងប្រាំបីម៉ោង។ ឥឡូវ ខ្ញុំលែងគេងហើយ ខ្ញុំអានសៀវភៅ។",
+     "fr": "Avant, je dormais huit heures. Maintenant que je ne dors plus, je lis."
+    }
    },
    "story": "Comparer sa vie d'avant et sa vie d'aujourd'hui : tu connais déjà ឥឡូវ, « maintenant » ; son contraire est ពីមុន, « avant ». Pour ce qu'on ne fait plus, tu connais déjà លែង. Apprends aussi à parler de tes habitudes, de tes rêves et de ce que tu espères.",
    "items": [
@@ -1309,8 +1357,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Magtoor",
+      "H": "Maurin Brise-os"
      },
      "v": "m",
      "line": "បងនឹកជីវិតពីមុនទេ?",
@@ -1415,8 +1463,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Vieux Tobias, ancien soldat",
-      "H": "Kor'gal, pêcheur de la côte"
+      "A": "Itharius",
+      "H": "Gurda Sauvage-Crinière"
      },
      "v": "m",
      "line": "ឥឡូវបងរស់នៅឯណា?",
@@ -1502,8 +1550,20 @@
    "id": "q5",
    "title": "Raconter son parcours",
    "giver": {
-    "A": "Sergente Hilda Rochefer",
-    "H": "Guetteuse Lune-Grise"
+    "A": "Itharius",
+    "H": "Gurda Sauvage-Crinière"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ជីវិតខ្ញុំឬ? វាវែងណាស់។ បងមានពេលមួយពាន់ឆ្នាំទេ?",
+     "fr": "Ma vie ? Elle est très longue. Tu as mille ans devant toi ?"
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំស្គាល់ជីវិតសត្វទាំងអស់នៅទីនេះ។ ពួកវានិទានរឿងពូកែជាងមនុស្ស។",
+     "fr": "Je connais la vie de tous les kodos d'ici. Ils racontent mieux que les gens."
+    }
    },
    "story": "Le soir, au feu de camp, chacun raconte sa vie : un amour, un projet, une boutique qui réussit, la retraite. Écoute et raconte la tienne.",
    "km": {
@@ -1671,10 +1731,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Itharius",
+      "H": "Gurda Sauvage-Crinière"
      },
-     "v": "f",
+     "v": "m",
      "line": "ឥឡូវបងធ្វើអីដែរ?",
      "fr": "Et maintenant, qu'est-ce que tu fais ?",
      "opts": [
@@ -1773,10 +1833,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Sergente Hilda Rochefer",
-      "H": "Guetteuse Lune-Grise"
+      "A": "Gardien Biggs",
+      "H": "Roon Sauvage-Crinière"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងរៀបការយូរហើយឬនៅ?",
      "fr": "Ça fait longtemps que tu es marié ?",
      "opts": [

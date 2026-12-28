@@ -11,6 +11,7 @@ const RACES = {
   tauren:   { skin: ['#8a5a3a', '#6e4a30', '#a87a50', '#4a3a30'], hair: ['#2a1d14', '#5a3a22', '#e8e0d0'], fac: 'H' },
   goblin:   { skin: ['#9cc44e', '#6f9a3a', '#b8cc62', '#7fae5a', '#8aa83a', '#a6c47a'], hair: ['#1d1a16', '#8a3a1e', '#d8a83a', '#e8e4d8', '#5a5a62', '#b03a5a'], fac: 'N' },
   demon:    { skin: ['#8f86a8', '#7d7498'], hair: ['#241c2a'], fac: 'H' },
+  broken:   { skin: ['#8a93b8', '#7c86a8'], hair: ['#4a4a62'], fac: 'N' },   // les exilés du marais : crête osseuse et longs barbillons
   quillboar:{ skin: ['#b07a6a', '#9a6a5a'], hair: ['#4a3020', '#2a1d14'], fac: 'H' },
 };
 const BG = { A: ['#1f3f7a', '#5a86d6'], H: ['#6e1c18', '#c8483a'], N: ['#4a3a1a', '#b08a3a'] };
@@ -25,7 +26,7 @@ const HEAD = {
   human:     { rx: 18, ry: 22, cy: 47 }, dwarf: { rx: 20, ry: 20, cy: 47 }, nightelf: { rx: 16.5, ry: 23, cy: 46 },
   gnome:     { rx: 21, ry: 19.5, cy: 50 }, orc: { rx: 21, ry: 21, cy: 48 }, troll: { rx: 17, ry: 24, cy: 46 },
   undead:    { rx: 16.5, ry: 21.5, cy: 47 }, tauren: { rx: 19, ry: 22, cy: 44 }, goblin: { rx: 18, ry: 17, cy: 51 },
-  quillboar: { rx: 20, ry: 20, cy: 48 }, demon: { rx: 17, ry: 23, cy: 49 },
+  quillboar: { rx: 20, ry: 20, cy: 48 }, demon: { rx: 17, ry: 23, cy: 49 }, broken: { rx: 17.5, ry: 22, cy: 46 },
 };
 
 function ears(r, skin, dk, H) {
@@ -36,6 +37,7 @@ function ears(r, skin, dk, H) {
     case 'troll': return pair(`M${L + 2} ${cy - 3} L${L - 17} ${cy - 8} L${L + 1} ${cy + 7} Z`);
     case 'goblin': return pair(`M${L + 3} ${cy - 4} L${L - 20} ${cy - 12} L${L - 8} ${cy + 2} L${L + 2} ${cy + 6} Z`);
     case 'demon': return pair(`M${L + 2} ${cy - 2} L${L - 12} ${cy - 12} L${L + 1} ${cy + 6} Z`);
+    case 'broken': return pair(`M${L + 3} ${cy - 3} Q${L - 12} ${cy + 2} ${L - 9} ${cy + 17} Q${L - 3} ${cy + 10} ${L + 3} ${cy + 7} Z`);
     case 'orc': return pair(`M${L + 2} ${cy - 2} L${L - 7} ${cy - 7} L${L + 1} ${cy + 6} Z`);
     case 'gnome': return `<ellipse cx="${L}" cy="${cy}" rx="6" ry="8" fill="${skin}" stroke="${dk}"/><ellipse cx="${R}" cy="${cy}" rx="6" ry="8" fill="${skin}" stroke="${dk}"/>`;
     case 'tauren': return pair(`M${L + 3} ${cy - 6} Q${L - 14} ${cy - 10} ${L - 16} ${cy - 2} Q${L - 8} ${cy + 2} ${L + 2} ${cy}`);
@@ -64,6 +66,7 @@ function hairBack(r, sex, hair, H, h) {
 function hairFront(r, sex, hair, H, h) {
   const { rx, ry, cy } = H, top = cy - ry, dk = shade(hair, .6), s = `fill="${hair}" stroke="${dk}" stroke-width="1"`;
   if (r === 'demon') return [1, -1].map(k => `<path d="M${50 + k * 7} ${top + 7}Q${50 + k * 12} ${top - 10} ${50 + k * 27} ${top - 6}Q${50 + k * 34} ${top - 14} ${50 + k * 30} ${top - 24}Q${50 + k * 28} ${top - 14} ${50 + k * 18} ${top - 17}Q${50 + k * 4} ${top - 14} ${50 + k * 1} ${top + 3}Z" fill="#c8b890" stroke="#5a4a34"/>`).join('');
+  if (r === 'broken') return [-9, 0, 9].map(x => `<path d="M${50 + x - 4} ${top + 5 + Math.abs(x) * .35}Q${50 + x} ${top - 7 + Math.abs(x) * .4} ${50 + x + 4} ${top + 5 + Math.abs(x) * .35}Q${50 + x} ${top + 13} ${50 + x - 4} ${top + 5 + Math.abs(x) * .35}Z" fill="#a9b1d0" stroke="#4c5270"/>`).join('');
   if (r === 'goblin' && sex === 'm') {   // cinq coiffures : crâne nu, crête, touffes, catogan, mèche
     const st = (h >>> 5) % 5;
     if (st === 1) return `<path d="M44 ${top + 4}L42 ${top - 9}L47 ${top - 2}L50 ${top - 14}L53 ${top - 2}L58 ${top - 9}L56 ${top + 4}Q50 ${top} 44 ${top + 4}Z" ${s}/>`;
@@ -93,7 +96,7 @@ function hairFront(r, sex, hair, H, h) {
 
 function face(r, sex, skin, dk, hair, H, h) {
   const { cy, rx, ry } = H, ey = cy - 2;
-  const glow = r === 'demon' ? '#9aff5a' : r === 'nightelf' ? '#e8fbff' : r === 'undead' ? '#ffd23a' : null;
+  const glow = r === 'demon' ? '#9aff5a' : r === 'broken' ? '#d8f0ff' : r === 'nightelf' ? '#e8fbff' : r === 'undead' ? '#ffd23a' : null;
   const dx = r === 'gnome' ? 8 : r === 'goblin' ? 7.5 : 7;
   const eye = x => glow
     ? `<path d="M${x - 4.5} ${ey} Q${x} ${ey - 3} ${x + 4.5} ${ey} Q${x} ${ey + 2} ${x - 4.5} ${ey} Z" fill="${glow}"/>`
@@ -134,6 +137,7 @@ function face(r, sex, skin, dk, hair, H, h) {
 
 // Barbe et moustache
 function beard(r, sex, hair, H, h) {
+  if (r === 'broken') { const y = H.cy + H.ry - 6; return [[-9, -14, 15], [-3.5, -5, 24], [3.5, 5, 24], [9, 14, 15]].map(([a, b, l]) => `<path d="M${50 + a} ${y}Q${50 + b * 1.2} ${y + l * .6} ${50 + b * .8} ${y + l}" fill="none" stroke="#4c5270" stroke-width="6" stroke-linecap="round"/><path d="M${50 + a} ${y}Q${50 + b * 1.2} ${y + l * .6} ${50 + b * .8} ${y + l}" fill="none" stroke="#8f98bc" stroke-width="3.8" stroke-linecap="round"/>`).join(''); }
   if (sex !== 'm') return '';
   const { cy, ry, rx } = H, my = cy + ry * .55, dk = shade(hair, .6), s = `fill="${hair}" stroke="${dk}" stroke-width="1"`;
   if (r === 'dwarf') return `<path d="M${50 - rx} ${cy + 2} Q${50 - rx - 2} ${cy + ry + 14} 50 ${cy + ry + 24} Q${50 + rx + 2} ${cy + ry + 14} ${50 + rx} ${cy + 2} Q${50 + 8} ${my - 2} 50 ${my - 4} Q${50 - 8} ${my - 2} ${50 - rx} ${cy + 2} Z" ${s}/>`

@@ -221,6 +221,18 @@
     "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
     "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ស្ទើរតែថ្មី! គេប្រើតែម្ដងទេ… ម្ដង ដប់ឆ្នាំ។",
+     "fr": "Presque neuf ! Il n'a servi qu'une fois… pendant dix ans."
+    },
+    "H": {
+     "v": "f",
+     "km": "ស្ទើរតែថ្មី! គេប្រើតែម្ដងទេ… ម្ដង ដប់ឆ្នាំ។",
+     "fr": "Presque neuf ! Il n'a servi qu'une fois… pendant dix ans."
+    }
+   },
    "story": "Yuka rachète tout : bottes trouées, casques cabossés, moteurs qui toussent. Avec elle, rien n'est vieux, tout est « presque neuf ». Apprends à discuter de qualité, de garantie et d'objets d'occasion.",
    "km": {
     "title": "ទិញល្អ ឬអត់?",
@@ -452,7 +464,7 @@
       "A": "Oralius, intendant de la Veille de Morgan",
       "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
      },
-     "v": "f",
+     "v": "m",
      "line": "ហេតុអីទិញថ្លៃអញ្ចឹង?",
      "fr": "Pourquoi tu as acheté si cher ?",
      "opts": [
@@ -526,6 +538,18 @@
    "giver": {
     "A": "Oralius, intendant de la Veille de Morgan",
     "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំមិនបោះចោលអីទេ។ មួកខ្ញុំនេះ ពីមុនជាឆ្នាំង។",
+     "fr": "Je ne jette rien. Mon chapeau, avant, c'était une marmite."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំជួសជុលរបស់ដែលគេបោះចោល។ ពេលខ្លះ គេបោះចោលមនុស្សដែរ។",
+     "fr": "Je répare ce que les gens jettent. Parfois, ils jettent aussi des gens."
+    }
    },
    "story": "Les Steppes sont couvertes de cendres et de ferraille. Ici, on trie, on répare, on fond, on recommence. Apprends à parler d'environnement et de ce que chacun peut faire au quotidien.",
    "km": {
@@ -601,7 +625,7 @@
       "A": "Oralius, intendant de la Veille de Morgan",
       "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
      },
-     "v": "f",
+     "v": "m",
      "line": "ដបប្លាស្ទិកទាំងនេះ យើងធ្វើអី?",
      "fr": "Qu'est-ce qu'on fait de ces bouteilles en plastique ?",
      "opts": [
@@ -755,8 +779,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
-      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+      "A": "Gabrielle Chase",
+      "H": "Gruna"
      },
      "v": "f",
      "line": "បងយកកែវប្លាស្ទិកទេ?",
@@ -830,8 +854,20 @@
    "id": "q3",
    "title": "La cause et l'effet",
    "giver": {
-    "A": "Oralius, intendant de la Veille de Morgan",
-    "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+    "A": "Gabrielle Chase",
+    "H": "Gruna"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ទឹកមានច្រែះ ដូច្នេះសម្លពណ៌ទឹកក្រូច។ ខ្ញុំហៅវាថា សម្លពិសេស។",
+     "fr": "L'eau est rouillée, donc la soupe est orange. Je l'appelle « la spéciale »."
+    },
+    "H": {
+     "v": "f",
+     "km": "អណ្ដូងស្ទះ ហើយជំរំពីរចោទគ្នា។ តាមពិត វាជាស្រោមជើងខ្ញុំ។",
+     "fr": "Le puits était bouché, et deux camps s'accusaient. En fait, c'était ma chaussette."
+    }
    },
    "story": "Le ciel est noir, l'eau a un goût de rouille et les mouettes font demi-tour. Pourquoi ? À cause de quoi ? Apprends à remonter d'une conséquence à sa cause, et l'inverse.",
    "km": {
@@ -992,8 +1028,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Oralius, intendant de la Veille de Morgan",
-      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+      "A": "Gabrielle Chase",
+      "H": "Gruna"
      },
      "v": "f",
      "line": "ហេតុអីត្រីងាប់?",
@@ -1149,8 +1185,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
-      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+      "A": "Verna Furlbrow",
+      "H": "Tonga Runetotem"
      },
      "v": "f",
      "line": "ហេតុអីហាងបិទ?",
@@ -1224,8 +1260,20 @@
    "id": "q4",
    "title": "Made in Azeroth",
    "giver": {
-    "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
-    "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+    "A": "Verna Furlbrow",
+    "H": "Tonga Runetotem"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ពីមុន គេយកចម្ការខ្ញុំ។ នៅទីនេះ គ្មានអ្នកណាចង់បានផេះទេ។ ខ្ញុំដាំ!",
+     "fr": "Avant, on m'a pris ma ferme. Ici, personne ne veut de la cendre. Alors je plante !"
+    },
+    "H": {
+     "v": "m",
+     "km": "នៅចាំគ្រាប់ពូជខ្ញុំទេ? វាធ្វើដំណើរច្រើនជាងបង។",
+     "fr": "Tu te souviens de mes graines ? Elles ont plus voyagé que toi."
+    }
    },
    "story": "Cette tomate vient-elle du potager d'à côté ou d'un bateau gobelin ? Yuka, elle, préfère qu'on ne pose pas la question. Apprends à parler de l'origine des produits et de la façon dont on les fabrique.",
    "km": {
@@ -1366,8 +1414,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Yuka Tournevis, marchande de la Corniche des Flammes",
-      "H": "Yuka Tournevis, marchande de la Corniche des Flammes"
+      "A": "Verna Furlbrow",
+      "H": "Tonga Runetotem"
      },
      "v": "f",
      "line": "បន្លែនេះមានដាក់គីមីទេ?",
@@ -1523,8 +1571,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Oralius, intendant de la Veille de Morgan",
-      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+      "A": "Mayara Aile-Brillante",
+      "H": "Cyrus le Repentant"
      },
      "v": "f",
      "line": "ម្ហូបនេះមកពីណា?",
@@ -1598,8 +1646,20 @@
    "id": "q5",
    "title": "Pour ou contre ?",
    "giver": {
-    "A": "Oralius, intendant de la Veille de Morgan",
-    "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+    "A": "Mayara Aile-Brillante",
+    "H": "Cyrus le Repentant"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំគាំទ្រ! ចាំបន្តិច យើងកំពុងនិយាយពីអី?",
+     "fr": "Je suis pour ! Attends, de quoi on parle ?"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំប្រឆាំងទាំងអស់។ ខ្ញុំប្រយ័ត្នណាស់។",
+     "fr": "Je suis contre tout. Je suis très prudent."
+    }
    },
    "story": "Faut-il interdire les moteurs gobelins dans les Steppes ? Le débat fait rage, et chacun a son avis. Apprends à dire si tu es pour ou contre, et à proposer des solutions pour demain.",
    "km": {
@@ -1672,8 +1732,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Oralius, intendant de la Veille de Morgan",
-      "H": "Tinkee Bouillevapeur, mécanicienne des Steppes"
+      "A": "Mayara Aile-Brillante",
+      "H": "Cyrus le Repentant"
      },
      "v": "f",
      "line": "បងគាំទ្រការហាមថង់ប្លាស្ទិកទេ?",

@@ -221,6 +221,18 @@
     "A": "Aubergiste Shyria",
     "H": "Moki, cuisinière du Camp Mojache"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "យប់នេះមានភ្ញៀវហាសិបនាក់។ ខ្ញុំមានខ្ទឹមបារាំងបី តែខ្ញុំមិនព្រួយទេ។",
+     "fr": "Ce soir, cinquante convives. J'ai trois oignons, et je ne suis pas inquiète."
+    },
+    "H": {
+     "v": "f",
+     "km": "ភ្ញៀវហាសិបនាក់ឬ? ខ្ញុំធ្លាប់ចិញ្ចឹមសត្វធំៗ។ ភ្ញៀវគួរសមជាង។",
+     "fr": "Cinquante convives ? J'ai déjà nourri des kodos. Les convives sont plus polis."
+    }
+   },
    "story": "Ce soir, l'auberge reçoit cinquante convives, et le garde-manger est vide ! Avec Zorbin, le gobelin qui vend de tout, il faut dresser la liste. Apprends à nommer les ingrédients et à demander ce qu'il manque.",
    "km": {
     "title": "មានអីនៅក្នុងនោះ?",
@@ -292,10 +304,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Zorbin Fandazzle",
-      "H": "Zorbin Fandazzle"
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងត្រូវការម្សៅប៉ុន្មានគីឡូ?",
      "fr": "Il te faut combien de kilos de farine ?",
      "opts": [
@@ -449,8 +461,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Shyria",
-      "H": "Moki, cuisinière du Camp Mojache"
+      "A": "Shandris Pennelune",
+      "H": "Sorcier-docteur Uzer'i"
      },
      "v": "f",
      "line": "នៅខ្វះគ្រឿងផ្សំអីទៀតទេ?",
@@ -524,13 +536,31 @@
    "id": "q2",
    "title": "Étape par étape",
    "giver": {
-    "A": "Aubergiste Shyria",
-    "H": "Moki, cuisinière du Camp Mojache"
+    "A": "Shandris Pennelune",
+    "H": "Sorcier-docteur Uzer'i"
    },
-   "story": "La cuisinière dicte, tu exécutes ! Couper, verser, mélanger : si tu te trompes d'ordre, la soupe devient une colle à bois. Apprends à suivre une recette et à l'expliquer dans l'ordre.",
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំធ្លាប់បញ្ជាកងទ័ព។ សម្លពិបាកបញ្ជាជាង។",
+     "fr": "J'ai commandé des armées. Une soupe obéit moins bien."
+    },
+    "H": {
+     "v": "m",
+     "km": "ធ្វើថ្នាំ ធ្វើសម្ល ដូចគ្នា។ ភ្លក់សិន ចាំសួរក្រោយ។",
+     "fr": "Un remède ou une soupe, c'est pareil. Goûte d'abord, demande après."
+    }
+   },
+   "story": {
+    "A": "La générale Shandris dirige la cuisine comme une bataille : elle dicte, tu exécutes ! Couper, verser, mélanger : si tu te trompes d'ordre, la soupe devient une colle à bois. Apprends à suivre une recette et à l'expliquer dans l'ordre.",
+    "H": "Uzer'i prépare la soupe comme ses remèdes : il dicte, tu exécutes ! Couper, verser, mélanger : si tu te trompes d'ordre, la soupe devient une colle à bois. Apprends à suivre une recette et à l'expliquer dans l'ordre."
+   },
    "km": {
     "title": "ម្ដងមួយជំហាន",
-    "story": "អ្នកចម្អិនប្រាប់ អ្នកធ្វើតាម! កាត់ ចាក់ លាយ៖ បើខុសលំដាប់ សម្លនឹងក្លាយជាកាវ។ រៀនធ្វើតាមរូបមន្ត ហើយប្រាប់គេតាមលំដាប់។"
+    "story": {
+     "A": "Shandris ប្រាប់ អ្នកធ្វើតាម! កាត់ ចាក់ លាយ៖ បើខុសលំដាប់ សម្លនឹងក្លាយជាកាវ។ រៀនធ្វើតាមរូបមន្ត ហើយប្រាប់គេតាមលំដាប់។",
+     "H": "Uzer'i ប្រាប់ អ្នកធ្វើតាម! កាត់ ចាក់ លាយ៖ បើខុសលំដាប់ សម្លនឹងក្លាយជាកាវ។ រៀនធ្វើតាមរូបមន្ត ហើយប្រាប់គេតាមលំដាប់។"
+    }
    },
    "ce": {
     "doc": {
@@ -667,8 +697,8 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Shyria",
-      "H": "Moki, cuisinière du Camp Mojache"
+      "A": "Shandris Pennelune",
+      "H": "Sorcier-docteur Uzer'i"
      },
      "v": "f",
      "line": "បន្ទាប់មក ខ្ញុំធ្វើអី?",
@@ -901,6 +931,18 @@
    "giver": {
     "A": "Zorbin Fandazzle",
     "H": "Zorbin Fandazzle"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្លោចឬ? អត់ទេ! ម្ហូបនេះមានក្លិនផ្សែង។ ថ្លៃជាង!",
+     "fr": "Brûlé ? Pas du tout ! C'est un plat au goût fumé. C'est plus cher !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្លោចឬ? អត់ទេ! ម្ហូបនេះមានក្លិនផ្សែង។ ថ្លៃជាង!",
+     "fr": "Brûlé ? Pas du tout ! C'est un plat au goût fumé. C'est plus cher !"
+    }
    },
    "story": "Zorbin affirme savoir cuisiner. La fumée noire qui sort de la cuisine dit le contraire… Apprends à parler des ustensiles et des cuissons, et à sauver un plat avant qu'il ne soit trop tard.",
    "km": {
@@ -1135,10 +1177,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Shyria",
-      "H": "Moki, cuisinière du Camp Mojache"
+      "A": "Pratt McGrubben",
+      "H": "Jangdor Pied-Agile"
      },
-     "v": "f",
+     "v": "m",
      "line": "បន្លែឆ្អិនហើយឬនៅ?",
      "fr": "Les légumes sont cuits ?",
      "opts": [
@@ -1210,8 +1252,20 @@
    "id": "q4",
    "title": "Sans sucre, sans glace !",
    "giver": {
-    "A": "Aubergiste Shyria",
-    "H": "Moki, cuisinière du Camp Mojache"
+    "A": "Pratt McGrubben",
+    "H": "Jangdor Pied-Agile"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំមិនញ៉ាំសាច់ មិនញ៉ាំត្រី មិនញ៉ាំអីពណ៌បៃតងទេ។ សំណាងល្អ!",
+     "fr": "Je ne mange ni viande, ni poisson, ni rien de vert. Bonne chance !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំមិនញ៉ាំសាច់ទេ តែខ្ញុំលក់ស្បែក។ កុំសួរច្រើន។",
+     "fr": "Je ne mange pas de viande, mais je vends du cuir. Ne pose pas trop de questions."
+    }
    },
    "story": "Les convives arrivent, et chacun a ses habitudes : l'un ne mange pas de viande, l'autre veut tout sans piment. À toi de prendre les commandes ! Apprends à commander, à conseiller un plat et à dire « sans ».",
    "km": {
@@ -1284,10 +1338,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Aubergiste Shyria",
-      "H": "Moki, cuisinière du Camp Mojache"
+      "A": "Pratt McGrubben",
+      "H": "Jangdor Pied-Agile"
      },
-     "v": "f",
+     "v": "m",
      "line": "បងណែនាំម្ហូបអី?",
      "fr": "Tu me conseilles quel plat ?",
      "opts": [
@@ -1442,10 +1496,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Zorbin Fandazzle",
-      "H": "Zorbin Fandazzle"
+      "A": "Aubergiste Shyria",
+      "H": "Moki, cuisinière du Camp Mojache"
      },
-     "v": "m",
+     "v": "f",
      "line": "បងយកបង្អែមអី?",
      "fr": "Tu prends quoi comme dessert ?",
      "opts": [
@@ -1519,6 +1573,18 @@
    "giver": {
     "A": "Aubergiste Shyria",
     "H": "Moki, cuisinière du Camp Mojache"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "យប់នេះ គ្មានអ្នកណាឈ្លោះគ្នាទេ។ ខ្ញុំខកចិត្តបន្តិច។",
+     "fr": "Ce soir, personne ne s'est disputé. Je suis un peu déçue."
+    },
+    "H": {
+     "v": "f",
+     "km": "ញ៉ាំទៅ កុំនិយាយអី។ ចានទទេ ជាពាក្យសរសើរល្អបំផុត។",
+     "fr": "Mange, ne dis rien. Une assiette vide, c'est le plus beau compliment."
+    }
    },
    "story": "Tout est prêt : les tables sont dressées sous les grands arbres de Féralas, et les cinquante convives attendent. Il ne reste plus qu'à trinquer ! Apprends à inviter, à féliciter la cuisinière et à profiter de la fête.",
    "km": {
@@ -1846,10 +1912,10 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Zorbin Fandazzle",
-      "H": "Zorbin Fandazzle"
+      "A": "Shandris Pennelune",
+      "H": "Sorcier-docteur Uzer'i"
      },
-     "v": "m",
+     "v": "f",
      "line": "ខ្ញុំយកអីទៅជប់លៀង?",
      "fr": "J'apporte quoi à la fête ?",
      "opts": [
