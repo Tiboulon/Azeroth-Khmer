@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.132.1 — La réputation de l'auberge se lit enfin bien
+*28 décembre 2026*
+
+- Chaque récompense s'annonce avec son rang et ses points dans ce rang : la Grande canne à pêche en fer s'obtient à Honoré 40, et non plus à « 80 ».
+- La barre indique aussi combien de points il te manque avant la prochaine récompense.
+- Même écriture partout : résultat d'une commande, Hauts faits, Inspiration, titres et Livre des règles.
+- Ta réputation et tes récompenses ne changent pas.
+
 ## 0.132.0 — En cuisine aussi, chaque étoile compte
 *27 décembre 2026*
 

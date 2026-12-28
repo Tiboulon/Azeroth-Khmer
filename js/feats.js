@@ -11,6 +11,7 @@ import { CHAPTERS, lessonsOf } from './script.js';
 import { letterDone, sceneList } from './ng.js';
 import { postOn, warOn, revOn, diceOn, raceOn, booksOn } from './bastion.js';
 import { foot, nav } from './regles.js';
+import { repAt, repName } from './prof.js';
 
 let UI = {};
 export const setFeatsUI = o => { UI = o; };
@@ -81,7 +82,7 @@ function metiers(c) {
     G('Plats maîtrisés', book.map(d => part(d.name, d.icon, GOLD, star(d), 3, { see: did(d), how: 'Trois étoiles : trois fois sans faute.' })), { hide: K }),
     G('Carnets de recettes', P.carnets.filter(x => !x.soon).map(x => { const L = book.filter(d => d.carnet === x.id && !d.secret); return part(x.name, x.icon, '#ffb03a', L.filter(did).length, L.length, { got: !!ck.carn?.[x.id], see: true, pts: 10, how: `Prépare tous ses plats. Récompense : ${x.reward}.` }); }), { hide: K }),
     G('Effort de guerre', (D.effort?.miles || []).map((m, i, L) => part(m.shard ? m.name : m.gong ? 'Le Gong du Scarabée' : ttl(m.title), m.gong ? 'g_scarab_beetle' : m.shard ? 'gi_diamond' : 'crown', m.col || '#e0a04a', c.we?.n || 0, m.n, { tx: m.shard || m.gong ? null : m.n, got: m.gong ? !!c.we?.gong : (c.we?.n || 0) >= m.n, see: !i || (c.we?.n || 0) >= L[i - 1].n, pts: m.gong ? 25 : 10, how: `${m.n} caisses livrées à l'intendant du Fort cénarien. ${m.txt}.` })), { hide: !UI.effortOn?.(c) }),
-    G('Réputation de l\'auberge', P.inn.rep.map(([n, t], i) => part(t, 'w_knife_fork', '#ffcf6a', ck.inn?.rep || 0, n, { see: !i || (ck.inn?.rep || 0) >= P.inn.rep[i - 1][0], how: `${n} points de réputation : sers les clients de l'auberge.` })), { hide: K })];
+    G('Réputation de l\'auberge', P.inn.rep.map(([n, t], i) => { const v = ck.inn?.rep || 0, r = repAt(v), a = r.v, b = n - v + r.v; return part(t, 'w_knife_fork', '#ffcf6a', v, n, { at: [a, b], pb: Math.min(1, a / b), lab: r.name, see: !i || v >= P.inn.rep[i - 1][0], how: `${repName(n)} à l'auberge : sers ses clients.` }); }), { hide: K })];
 }
 function artisan(c) {
   const k = c.craft, X = D.crafts.crafts[k?.id || 'alch'], sk = k?.sk || 0, rec = X.rec.filter(r => !['legend', 'weapon', 'shirt'].includes(r.kind));
@@ -136,7 +137,7 @@ function titleList(c) {
   const fi = featOpen(c, 'fish'), co = featOpen(c, 'cook');
   add(', l\'Ami des poissons', 'Journal de pêche complet', fi); add(', Chevaucheur de tortue', 'Tous les poissons en version shiny', fi); add(', Maître pêcheur', 'Concours de pêche du dimanche', fi); add(', Loup de mer', 'Journal de mer complet', profOf(c).fishing.artisan);
   P.book.forEach(x => x.title && add(x.title, x.n === 'stars' ? 'Une étoile à chaque plat du livre' : `${x.n} plats au livre de cuisine`, co)); P.carnets.forEach(x => x.title && add(x.title, `Carnet « ${x.name} »`, co));
-  P.inn.rep.forEach(([n, , , fx]) => fx.split('|').forEach(f => f.startsWith('title:') && add(f.slice(6), `${n} points de réputation à l'auberge`, (ck.inn?.rep || 0) > 0)));
+  P.inn.rep.forEach(([n, , , fx]) => fx.split('|').forEach(f => f.startsWith('title:') && add(f.slice(6), `${repName(n)} à l'auberge`, (ck.inn?.rep || 0) > 0)));
   Object.entries(P.profs).forEach(([id, x]) => add(x.title, `150 points de ${x.name}`, featOpen(c, { firstaid: 'aid', fishing: 'fish', cooking: 'cook' }[id])));
   if (c.ng) { add(c.sex === 'f' ? ', Voleuse de mots' : ', Voleur de mots', 'Premier duel gagné'); add([', Jamais seule', ', Jamais seul', ', Mémoire de deux'].find(t => W.includes(t)) || '?fin', 'La fin de l\'histoire'); }
   const all = new Set(ls.map(x => x[0])); W.forEach(t => !all.has(t) && ls.push([t, 'Reçu de ton ancien héros', true]));   // Nouvelle Partie+ : ce que l'ancien héros a transmis
@@ -190,13 +191,14 @@ function ring(p, s, w, inner) {
 /* ---------- L'écran ---------- */
 let quit = shut;
 export function featsView(c, back) { quit = () => { const v = {}; feats(c).L.forEach(x => { v[x.id] = x.k; }); c.hf.v = v; saveLocal(); shut(); back?.(); }; sfx('tap'); home(c); }
-const near = R => R.L.filter(ch => ch.on).flatMap(ch => ch.g.filter(g => !g.hide && !g.bar).flatMap(g => g.it.filter(x => !x.got && x.see && x.p >= .5).map(x => ({ x, g, ch })))).sort((a, b) => b.x.p - a.x.p);
-const prog = x => x.at ? `${nb(x.at[0])} / ${nb(x.at[1])}` : '';
+const near = R => R.L.filter(ch => ch.on).flatMap(ch => ch.g.filter(g => !g.hide && !g.bar).flatMap(g => g.it.filter(x => !x.got && x.see && adv(x) >= .5).map(x => ({ x, g, ch })))).sort((a, b) => adv(b.x) - adv(a.x));
+const adv = x => x.pb ?? x.p;   // la barre montrée : celle du rang en cours pour la réputation (x.p reste le total, pour le score)
+const prog = x => x.at ? `${x.lab ? x.lab + ' ' : ''}${nb(x.at[0])} / ${nb(x.at[1])}` : '';
 const face = (x, size) => x.tx != null ? `<b class="${x.km ? 'km' : ''}">${esc(String(x.tx))}</b>` : bare(x.ic, x.got ? x.col : '#8a7a60', size) || bare('trophy', x.got ? x.col : '#8a7a60', size);
 function home(c) {
   const R = feats(c), v = c.hf.v, N = near(R), one3 = []; N.forEach(e => { if (one3.length < 3 && !one3.some(y => y.g === e.g)) one3.push(e); });
   frame({ b: '#ffd24a' }, 'Hauts faits', `<div class="hftop">${ring(R.p, 128, 11, `<strong>${pct(R.p)}</strong>`)}<div>${KM() ? `<button class="km" data-km>${esc(KM())}</button>` : ''}${UI.tr(c) && KM() ? `<span class="tr">${esc(translit(KM()))}</span>` : ''}<b>${nb(R.pt)} points</b><span class="small muted">sur ${nb(R.tot)} pour ce héros</span></div></div>
-    ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${e.x.p * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div><h3 class="hfh">Chapitres</h3>` : ''}
+    ${one3.length ? `<h3 class="hfh">À portée de main</h3><div class="hfl">${one3.map((e, i) => `<button class="hfr" data-near="${i}" style="--k:${e.ch.col}"><span class="hft on">${face({ ...e.x, got: 1 }, 26)}</span><span class="grow"><b>${esc(e.x.n)}</b><small>${esc(e.g.n)}</small><span class="bar"><i style="width:${adv(e.x) * 100}%"></i></span></span><em>${prog(e.x)}</em></button>`).join('')}</div><h3 class="hfh">Chapitres</h3>` : ''}
     <div class="hfl">${R.L.map(ch => ch.on ? `<button class="hfr ch ${ch.pt >= ch.tot ? 'full' : ''}" data-ch="${ch.id}" style="--k:${ch.col}">${bare(ch.ic, ch.col, 34)}<span class="grow"><b>${esc(ch.n)}</b><span class="bar"><i style="width:${ch.pt / ch.tot * 100}%"></i></span></span>${v && ch.k > (v[ch.id] || 0) ? `<span class="bnew">+${ch.k - (v[ch.id] || 0)}</span>` : ''}<em>${pct(ch.pt / ch.tot)}</em></button>`
     : `<div class="hfr ch no">${bare('lock', '#6a5c48', 30)}<span class="grow"><b>???</b><small>Un chapitre à découvrir en jouant</small></span></div>`).join('')}</div>`, quit);
   $('.cro').classList.add('hfb'); $('.cro [data-km]')?.addEventListener('click', () => speak(KM(), { voice: 'f' }));
@@ -204,7 +206,7 @@ function home(c) {
 }
 function chapter(c, id, focus) {
   const R = feats(c), A = R.L.filter(x => x.on), i = A.findIndex(x => x.id === id), ch = A[i], gs = ch.g.filter(g => !g.hide && g.of), hid = ch.g.filter(g => g.hide && g.of).length, go = k => A[k] && (sfx('tap'), chapter(c, A[k].id));
-  const tile = (x, a, b) => { const kn = x.got || x.see; return `<button class="hft ${x.got ? 'on' : kn ? 'kn' : 'no'}" data-hx="${a}.${b}" style="--k:${x.col || ch.col}" aria-label="${esc(kn ? x.n : 'Inconnu')}">${kn ? face(x, 28) : '<b>?</b>'}${!x.got && kn && x.p > 0 ? `<i style="width:${x.p * 100}%"></i>` : ''}</button>`; };
+  const tile = (x, a, b) => { const kn = x.got || x.see; return `<button class="hft ${x.got ? 'on' : kn ? 'kn' : 'no'}" data-hx="${a}.${b}" style="--k:${x.col || ch.col}" aria-label="${esc(kn ? x.n : 'Inconnu')}">${kn ? face(x, 28) : '<b>?</b>'}${!x.got && kn && adv(x) > 0 ? `<i style="width:${adv(x) * 100}%"></i>` : ''}</button>`; };
   const body = (g, a) => {
     if (g.bar) return `<p class="small muted">${esc(g.how)}</p>`;
     if (!g.rows) return `<div class="hfg">${g.it.map((x, b) => tile(x, a, b)).join('')}</div>`;
@@ -221,6 +223,6 @@ function chapter(c, id, focus) {
 // La fiche d'une case
 function card(g, x) {
   const kn = x.got || x.see; sfx('tap');
-  modal(`<div class="center hfcd"><span class="hft big ${x.got ? 'on' : kn ? 'kn' : 'no'}" style="--k:${x.col || GOLD}">${kn ? face(x, 46) : '<b>?</b>'}</span><h2>${kn ? esc(x.n) : '???'}</h2><p class="small muted">${esc(g.n)}</p>${kn ? `${x.how ? `<p>${esc(x.how)}</p>` : ''}${!x.got && x.at ? `<div class="bar"><i style="width:${x.p * 100}%"></i></div><p class="small">${prog(x)}</p>` : ''}` : '<p>Tu ne l\'as pas encore découvert. Continue ton aventure.</p>'}<p class="small ${x.got ? 'ok' : 'muted'}">${x.got ? `✓ Obtenu · ${x.pts} points` : `${x.pts} points`}</p></div>`, [{ t: 'Fermer' }]);
+  modal(`<div class="center hfcd"><span class="hft big ${x.got ? 'on' : kn ? 'kn' : 'no'}" style="--k:${x.col || GOLD}">${kn ? face(x, 46) : '<b>?</b>'}</span><h2>${kn ? esc(x.n) : '???'}</h2><p class="small muted">${esc(g.n)}</p>${kn ? `${x.how ? `<p>${esc(x.how)}</p>` : ''}${!x.got && x.at ? `<div class="bar"><i style="width:${adv(x) * 100}%"></i></div><p class="small">${prog(x)}</p>` : ''}` : '<p>Tu ne l\'as pas encore découvert. Continue ton aventure.</p>'}<p class="small ${x.got ? 'ok' : 'muted'}">${x.got ? `✓ Obtenu · ${x.pts} points` : `${x.pts} points`}</p></div>`, [{ t: 'Fermer' }]);
 }
 window.__azkFeats = { feats: () => feats(me()), home: () => home(me()), chapter: id => chapter(me(), id) };

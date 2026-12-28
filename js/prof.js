@@ -96,9 +96,9 @@ const masterHTML = (k, c) => { const x = P().profs[k], [n, w] = x.master[fac(c)]
 const INSPI_CAP = 25;
 function inspiSrc(c, k) {
   const P_ = profOf(c), lib = bLevel(c, 'library') >= 3;
-  const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre'], ["Louche de l'aubergiste", 5, !!P_.cooking.ladle, "réputation 10 à l'auberge"]],
+  const L = { cooking: [['Tablier de cuisinier', 5, !!P_.cooking.apron, 'livre de cuisine : 5 plats'], ['Toque de chef', 10, !!P_.cooking.toque, 'toutes les étoiles du livre'], ["Louche de l'aubergiste", 5, !!P_.cooking.ladle, repHow('ladle')]],
     fishing: [['Canne à pêche solide', 5, !!P_.fishing.rod, 'journal : 4 espèces'], ['Chapeau de Nat Pagle', 5, !!P_.fishing.contest, 'concours du dimanche'],
-      ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, "réputation 80 à l'auberge"], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, "auberge : Exalté"]],
+      ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, repHow('rod2')], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, repHow('rod3')]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
   const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, `${bName(c, 'library')} niv. 4`]);
   return [...L, [`${bName(c, 'library')} niv. 3`, 5, lib, `Bastion : ${bName(c, 'library')} niv. 3`], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, `Bastion : ${bName(c, 'library')} niv. 4`]] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
@@ -990,7 +990,7 @@ function innOrders(c) {
     }) : [] };
   }
   // rattrapage : réputation déjà acquise avant les nouveaux paliers (l'ancienne barre s'arrêtait à 25)
-  INN().rep.forEach(([n, name, , fx]) => { if ((ck.inn.rep || 0) >= n && !(ck.inn.got || []).includes(n)) { ck.inn.got = [...(ck.inn.got || []), n]; const news = innReward(c, fx); if (news) setTimeout(() => toast(`🎁 Réputation de l'auberge ${n} : <b>${esc(name)}</b> !`, 4000), 300); saveLocal(); } });
+  INN().rep.forEach(([n, name, , fx]) => { if ((ck.inn.rep || 0) >= n && !(ck.inn.got || []).includes(n)) { ck.inn.got = [...(ck.inn.got || []), n]; const news = innReward(c, fx); if (news) setTimeout(() => toast(`🎁 Auberge, ${repName(n)} : <b>${esc(name)}</b> !`, 4000), 300); saveLocal(); } });
   return ck.inn;
 }
 const orderNote = o => `សូម ${o.mods.map(([m, k]) => MODS[m].km(k)).join(' ')}`;
@@ -1001,15 +1001,20 @@ const orderFr = o => o.mods.map(([m, k]) => MODS[m].fr(k)).join(', ');
 const tipOf = (d, perfect, c) => Math.round((20 + d.lvl / 2) * (perfect ? 2 : 1) * (1 + (c ? profOf(c).cooking.tipPlus || 0 : 0)));
 // Barre de réputation de l'auberge, façon WoW : paliers, récompenses marquées sur la barre ; from = valeur avant le gain (animée)
 const REP_ST = () => INN().standings || [[0, 'Neutre', '#c9b48a'], [10, 'Amical', '#5fd068'], [25, 'Honoré', '#4a9bff']];
+// Une valeur totale dite comme à l'écran : le rang, puis les points faits dans ce rang (80 → « Honoré 40 », 110 → « Révéré »)
+export const repAt = v => { const ST = REP_ST(), i = ST.reduce((a, x, j) => v >= x[0] ? j : a, 0), st = ST[i], nx = ST[i + 1]; return { name: st[1], col: st[2], v: v - st[0], of: nx ? nx[0] - st[0] : 0, next: nx?.[1] }; };
+export const repName = n => { const r = repAt(n); return r.v ? `${r.name}\u00a0${r.v}` : r.name; };
+const repB = n => `<b style="color:${repAt(n).col}">${esc(repName(n))}</b>`;
+const repHow = fx => `auberge : ${repName(INN().rep.find(x => String(x[3]).split('|').includes(fx))[0])}`;   // d'où vient un objet de l'auberge
 // Barre du rang en cours (comme dans WoW) : de son début au rang suivant, avec les récompenses de ce tronçon
 function repBarHTML(rep, from = rep) {
   const ST = REP_ST(), T = INN().rep, si = ST.reduce((a, x, i) => rep >= x[0] ? i : a, 0), st = ST[si], nxs = ST[si + 1];
   const lo = st[0], hi = nxs ? nxs[0] : T[T.length - 1][0], span = Math.max(1, hi - lo);
   const pc = v => Math.max(0, Math.min(100, (v - lo) / span * 100)), nx = T.find(x => rep < x[0]);
   const marks = T.filter(([n]) => n > lo && n <= hi);
-  return `<div class="repbar" style="--rc:${st[2]}"><div class="replab"><b style="color:${st[2]}">${st[1]}</b><span class="small muted">${nxs ? `${rep - lo} / ${span} · ${esc(nxs[1])} à ${hi}` : `${rep} · rang maximum`}</span></div>
-    <div class="reptrack"><i class="repfill" data-to="${nxs ? pc(rep) : 100}" style="width:${nxs ? (from < lo ? 0 : pc(from)) : 100}%"></i>${marks.map(([n, name]) => `<span class="repmark ${rep >= n ? 'got' : ''}" style="left:${pc(n)}%" title="${esc(name)}">${rep >= n ? '★' : '◆'}</span>`).join('')}</div>
-    <div class="small ${nx ? 'muted' : ''}" style="margin-top:4px">${nx ? `Prochaine récompense à ${nx[0]} : <b>${esc(nx[1])}</b> (${esc(nx[2] || '')})` : '<span style="color:var(--gold)">Toutes les récompenses de l\'auberge sont à toi.</span>'}</div>
+  return `<div class="repbar" style="--rc:${st[2]}"><div class="replab"><b style="color:${st[2]}">${st[1]}</b><span class="small muted">${nxs ? `${rep - lo} / ${span} · ensuite ${esc(nxs[1])}` : 'rang maximum'}</span></div>
+    <div class="reptrack"><i class="repfill" data-to="${nxs ? pc(rep) : 100}" style="width:${nxs ? (from < lo ? 0 : pc(from)) : 100}%"></i>${marks.map(([n, name]) => `<span class="repmark ${rep >= n ? 'got' : ''}" style="left:${pc(n)}%" title="${esc(repName(n))} : ${esc(name)}">${rep >= n ? '★' : '◆'}</span>`).join('')}</div>
+    <div class="small ${nx ? 'muted' : ''}" style="margin-top:4px">${nx ? `Prochaine récompense à ${repB(nx[0])} : <b>${esc(nx[1])}</b> (${esc(nx[2] || '')}). Encore ${nx[0] - rep} point${nx[0] - rep > 1 ? 's' : ''}.` : '<span style="color:var(--gold)">Toutes les récompenses de l\'auberge sont à toi.</span>'}</div>
     <div class="small muted" style="margin-top:2px">Récompenses obtenues : ${T.filter(([n]) => rep >= n).length} / ${T.length}</div></div>`;
 }
 // Effets d'une récompense de l'auberge (4e colonne de inn.rep, séparés par |)
@@ -1037,7 +1042,7 @@ async function finishOrder(c, d, o, ok, errs, bad = [], disorder = false) {
   o.done = ok ? 2 : 1; let msg = '';
   if (ok) {
     const tip = tipOf(d, perfect, c); c.copper += tip; S.rep = (S.rep || 0) + (perfect ? 2 : 1);
-    INN().rep.forEach(([n, name, , fx]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; innReward(c, fx); msg += `<p style="color:#ffd24a">🎁 Réputation ${n} : <b>${esc(name)}</b> !</p>`; } });
+    INN().rep.forEach(([n, name, , fx]) => { if (S.rep >= n && !(S.got || []).includes(n)) { S.got = [...(S.got || []), n]; innReward(c, fx); msg += `<p style="color:#ffd24a">🎁 ${repB(n)} : <b>${esc(name)}</b> !</p>`; } });
     const up = REP_ST().find(x => rep0 < x[0] && S.rep >= x[0]); if (up) msg = `<p style="color:${up[2]}">⬆️ L'auberge te considère désormais comme <b>${esc(up[1])}</b>.</p>` + msg;
     if (profOf(c).cooking.orderPts) { const g = skillUp(c, 'cooking', 1); if (g.gain) msg += `<p class="small">Commis de cuisine : Cuisine +1 (${g.sk}).</p>`; }
     msg = `<p><b>${esc(o.who)}</b> se régale : « ${esc(orderFr(o))} », c'est exactement ça !</p>${disorder ? '<p class="small muted">Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette : pas de pourboire doublé.</p>' : ''}<p>Pourboire : ${money(tip)}${perfect ? ' (doublé : commande parfaite)' : ''} · réputation +${perfect ? 2 : 1}</p>` + msg;
