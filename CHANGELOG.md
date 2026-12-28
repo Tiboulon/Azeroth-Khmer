@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.135.1 — Arthas devient Varian
+*28 décembre 2026*
+
+- Alliance : dans les dialogues, ton héros ne s'appelle plus Arthas mais Varian (វ៉ារីយ៉ាន់), voix comprises. Arthas reste le prince des Souvenirs d'Azeroth.
+- Prononciation seule : un exercice d'écoute affichait encore un ancien prénom parmi les réponses. Corrigé.
+- Petits écrans : une fiche de grammaire (grand frère, oncle, tante…) dépassait du bord. Corrigé.
+
 ## 0.135.0 — Souvenirs d'Azeroth
 *28 décembre 2026*
 

@@ -552,12 +552,13 @@ export function easyItem(it) {
   if (!hasAudio(it.say, it.v || 'f')) return it;
   let pool = units.flatMap(sentencesOf);
   if (pool.length < 4) pool = D.units.flatMap(sentencesOf);
+  const hn = (HERO[me()?.faction] || HERO.A).km; pool = pool.map(s => s.replace(/ធីបូ/g, hn));   // le prénom du héros, comme dans heroize
   return { ...it, t: 'l', q: 'Quelle phrase entends-tu ?', opts: [it.say, ...nearest(pool, it.say, 2)], a: it.say, easy: 1, was: 'd' };
 }
 
 /* ---------- Prénom du héros selon la faction ----------
    Les données écrivent ធីបូ / Thibault ; à l'affichage, on met un prénom de WoW selon la race. */
-export const HERO = { A: { km: 'អាថាស', fr: 'Arthas' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
+export const HERO = { A: { km: 'វ៉ារីយ៉ាន់', fr: 'Varian' }, H: { km: 'ធ្រល', fr: 'Thrall' } };
 export function heroize(it, f, sex) {
   const h = HERO[f] || HERO.A;
   const out = JSON.parse(JSON.stringify(it).replace(/ធីបូ/g, h.km).replace(/Thibault/g, h.fr));

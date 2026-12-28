@@ -454,7 +454,7 @@ body.hit::after{animation:hitflash .45s ease-out}
 .gkm{appearance:none;border:1px solid var(--gold);background:var(--ocre);color:var(--or-pale);border-radius:var(--r2);padding:2px 10px;cursor:pointer;text-align:center;font:inherit}
 .gkm .km{font-size:var(--t7);line-height:1.6}.gkm .tr{font-size:var(--t1);color:var(--miel)}
 .gkm:disabled{cursor:default;opacity:1}
-.galt{display:inline-flex;align-items:center;gap:5px}.gor{font-size:var(--t2);color:var(--muted);font-style:italic}
+.galt{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;max-width:100%}.gor{font-size:var(--t2);color:var(--muted);font-style:italic}
 .gplus{color:var(--muted);font-weight:700}
 .gtxt{font-weight:700;color:var(--text)}
 .gex{display:flex;flex-direction:column;gap:6px;margin:10px 0}

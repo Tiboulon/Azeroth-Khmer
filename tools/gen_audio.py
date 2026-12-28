@@ -142,7 +142,7 @@ def collect():
             return
         # prénom du héros : une version Alliance et une version Horde (voir HERO dans js/game.js)
         if isinstance(s, str) and "ធីបូ" in s:
-            for h in ("អាថាស", "ធ្រល"):
+            for h in ("វ៉ារីយ៉ាន់", "ធ្រល"):
                 add(s.replace("ធីបូ", h), v)
             return
         if isinstance(s, str) and KM.search(s) and not LATIN.search(s) and "___" not in s and "▢" not in s and "[[" not in s:
