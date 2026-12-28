@@ -15,7 +15,7 @@ const check = process.argv.includes('--check'), sha = b => crypto.createHash('sh
 const js = Buffer.from((await esbuild.build({ entryPoints: [at('js/main.js')], bundle: true, write: false, format: 'esm', target: 'esnext', charset: 'utf8', minifyWhitespace: true, minifySyntax: true, legalComments: 'none', banner: { js: '// Azeroth Khmer, fichier construit par tools/build.mjs : modifier js/, pas ici. Icônes : game-icons.net (Lorc, Delapouite et contributeurs), CC BY 3.0' } })).outputFiles[0].contents);
 // les données : tout data/, sauf la page de relecture (à part) et le journal des versions, qui change à chaque envoi :
 // ainsi une mise à jour sans nouvelle leçon ne redemande pas les données
-const pack = {}; walk('data').filter(p => p.endsWith('.json') && !['data/relecture.json', 'data/changelog.json'].includes(p)).forEach(p => pack[p] = JSON.parse(read(p)));
+const pack = {}; walk('data').filter(p => p.endsWith('.json') && !['data/relecture.json', 'data/changelog.json', 'data/autres_voix.json'].includes(p)).forEach(p => pack[p] = JSON.parse(read(p)));
 const data = Buffer.from(JSON.stringify(pack));
 
 const out = { 'dist/app.js': js, 'dist/data.json': data }, has = p => fs.existsSync(at(p)), get = p => out[p] || read(p);

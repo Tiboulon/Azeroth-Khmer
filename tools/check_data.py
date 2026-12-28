@@ -86,7 +86,7 @@ def texts(o):
 
 
 for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True)):
-    if not f.endswith(('changelog.json', 'translit.json', 'repeat.json', 'kmui.json', 'relecture.json')):
+    if not f.endswith(('changelog.json', 'translit.json', 'repeat.json', 'kmui.json', 'relecture.json', 'autres_voix.json')):
         for t in texts(json.load(open(f, encoding='utf-8'))):
             for part, run in holes(t, D, MX):
                 gaps.setdefault(part, (run, os.path.relpath(f, ROOT)))
