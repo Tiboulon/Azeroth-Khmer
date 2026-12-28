@@ -3,10 +3,10 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
-## 0.133.0 — Cinquante nouveaux visages en Azeroth
+## 0.133.1 — De nouveaux visages en Azeroth
 *28 décembre 2026*
 
-- Acte 2 : 50 nouveaux personnages, chacun dans sa région. Chaque unité a maintenant quatre ou cinq donneurs de quêtes au lieu de deux, et ils changent selon ta faction.
+- Acte 2 : 49 nouveaux personnages, chacun dans sa région. Ta faction en rencontre 29. Chaque unité a maintenant quatre ou cinq donneurs de quêtes au lieu de deux.
 - Chaque personnage se présente en khmer, avec sa voix, sa traduction et son caractère bien à lui.
 - Quelques-uns reviennent plus loin, et leur vie a changé entre-temps. La fenêtre de quête te rappelle où vous vous êtes croisés.
 - Donjons, révisions, Mine et champs de bataille : les anciennes questions sont posées par des gens de la région où tu te trouves.
