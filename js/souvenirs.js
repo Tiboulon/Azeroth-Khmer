@@ -1,5 +1,5 @@
 // Les Souvenirs d'Azeroth : une fois sa quête réussie, un personnage confie ce qu'il a vécu pendant les guerres d'avant.
-// data/wow/souvenirs.json : ev = les pages de l'histoire, dans l'ordre du temps ; mem = les voix (u, q : la quête ; f : faction, N = les deux).
+// data/wow/souvenirs.json : ev = les pages de l'histoire, dans l'ordre du temps ; mem = les voix (u, q : la quête ; f : faction, N = les deux ; ctx : ce qu'il faut savoir avant de lire ; nw : mots nouveaux de l'acte 1).
 // Rien à gagner, tout se déduit des quêtes finies. Une voix de l'autre camp s'ouvre quand toutes les quêtes de son unité sont finies.
 // Sauvegarde : c.sv = { id de la voix : 1 } une fois lue.
 import { D, saveLocal, npcInfo, questDone, modeOf } from './game.js';
@@ -23,11 +23,12 @@ const seen = (c, L) => { c.sv = c.sv || {}; L.forEach(m => { c.sv[idOf(m)] = 1; 
 function voice(c, m, sub) {
   const inf = npcInfo(m.n, m.f === 'N' ? c.faction : m.f), k = m.f === 'N' ? '' : m.f;
   return `<div class="svv ${k}"><div class="svh"><span>${portrait(inf, m.n, { size: 54 })}</span><div><b>${esc(m.n)}${sub ? ' te confie un souvenir' : ''}</b><small>${sub || esc([m.f === 'N' ? '' : m.f === 'A' ? 'Côté Alliance' : 'Côté Horde', unit(m)?.code].filter(Boolean).join(' · '))}</small></div></div>
-    <div class="gsay">${kmHTML(m.km, { translit: c.opts.translit && !hard(c) })}${hasAudio(m.km, m.v) ? `<button type="button" class="say sm" data-svs="${idOf(m)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${hard(c) ? '<button type="button" class="svt" data-svt>Voir la traduction</button>' : ''}<span class="gfr" ${hard(c) ? 'hidden' : ''}>${nb(m.fr)}</span></div></div>`;
+    <p class="svctx" ${hard(c) ? 'hidden' : ''}>${nb(m.ctx)}</p><div class="gsay">${kmHTML(m.km, { translit: c.opts.translit && !hard(c) })}${hasAudio(m.km, m.v) ? `<button type="button" class="say sm" data-svs="${idOf(m)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${hard(c) ? '<button type="button" class="svt" data-svt>Voir la traduction</button>' : ''}<span class="gfr" ${hard(c) ? 'hidden' : ''}>${nb(m.fr)}</span></div>${m.nw ? `<p class="svnw"><span>Nouveau :</span> ${m.nw.map(({ km: k, fr: f }) => `<button type="button" data-svw="${k}"><b class="km">${k}</b> ${esc(f)}</button>`).join('')}</p>` : ''}</div>`;
 }
 const wire = root => {
+  $$('[data-svw]', root).forEach(b => b.onclick = () => speak(b.dataset.svw, { voice: 'f' }));
   $$('[data-svs]', root).forEach(b => b.onclick = () => { const m = all().find(x => idOf(x) === b.dataset.svs); speak(m.km, { voice: m.v }); });
-  $$('[data-svt]', root).forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
+  $$('[data-svt]', root).forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; $('.svctx', b.closest('.svv')).hidden = false; b.remove(); });
 };
 
 /* ---------- Fin de quête : le personnage se confie ---------- */

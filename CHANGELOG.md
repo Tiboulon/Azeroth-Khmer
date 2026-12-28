@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.136.1 — Des souvenirs plus clairs
+*28 décembre 2026*
+
+- Souvenirs d'Azeroth : certaines phrases étaient trop courtes pour se comprendre seules. Chacun des 48 souvenirs commence maintenant par une ligne en français qui dit qui parle et ce qui s'est passé. En Hardcore, elle apparaît avec la traduction.
+- 30 souvenirs ont été réécrits ou précisés.
+- Dans l'acte 1, les mots que tu n'as pas encore appris sont traduits sous la bulle. Touche-les pour les écouter.
+
 ## 0.136.0 — Métiers : des étoiles qui se méritent vraiment
 *28 décembre 2026*
 
