@@ -333,6 +333,18 @@
     "A": "Historien Karnik",
     "H": "Ingénieur en chef Bilgewhizzle"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំរៀនប្រវត្តិវិទ្យាសាមសិបឆ្នាំហើយ។ ខ្ញុំនៅតែរៀនឆ្នាំទីមួយ។",
+     "fr": "J'étudie l'histoire depuis trente ans. Je suis toujours en première année."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំប្រឡងធ្លាក់បីដង។ ឥឡូវ ខ្ញុំជាប្រធាន។",
+     "fr": "J'ai raté l'examen trois fois. Maintenant, je suis le chef."
+    }
+   },
    "story": "On recrute, mais on veut d'abord savoir ce que tu as étudié, où, et pendant combien de temps. Apprends à parler de l'université, des matières, des examens et des diplômes.",
    "race": {
     "A": {
@@ -801,6 +813,18 @@
    "giver": {
     "A": "Bixi Wobblebonk",
     "H": "Krinkle Goodsteel"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំពូកែបើកឡាន។ ខ្ញុំមិនពូកែឈប់ទេ!",
+     "fr": "Je conduis très bien. Je m'arrête très mal !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំជួសជុលឡាន ខ្ញុំជួសជុលផ្ទះ។ កុំព្យូទ័រ? ខ្ញុំមិនចេះសោះ!",
+     "fr": "Je répare les voitures, je répare les maisons. Les ordinateurs ? Je n'y connais rien du tout !"
+    }
    },
    "story": "Pour être embauché, il faut dire ce que tu sais faire, ce que tu peux faire… et ce que tu fais vraiment bien. Apprends à parler de tes compétences et de ton expérience.",
    "race": {
@@ -1273,6 +1297,18 @@
    "giver": {
     "A": "Contremaître de la Grande Forge",
     "H": "Marin Noggenfogger"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ម៉ោងធ្វើការ? ច្រើន។ ប្រាក់ខែ? តិច។ កាហ្វេ? ឆ្ងាញ់ណាស់!",
+     "fr": "Les horaires ? Longs. Le salaire ? Petit. Le café ? Délicieux !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំជាថៅកែ។ ការិយាល័យខ្ញុំធំ ប៉ុន្តែខ្ញុំមិនចេះប្រើកុំព្យូទ័រទេ។",
+     "fr": "Je suis le patron. Mon bureau est grand, mais je ne sais pas me servir d'un ordinateur."
+    }
    },
    "story": "Contrat, salaire, horaires, collègues… Avant de signer, on veut tout savoir. Apprends à parler de ton lieu de travail et de tes conditions de travail.",
    "race": {
@@ -1751,6 +1787,18 @@
     "A": "Secrétaire de la Ligue des explorateurs",
     "H": "Commis du cartel Gentepression"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ប្រជុំម៉ោងប្រាំបី។ ប្រជុំម៉ោងប្រាំបួន។ ម៉ោងដប់? ប្រជុំ!",
+     "fr": "Réunion à huit heures. Réunion à neuf heures. À dix heures ? Réunion !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំផ្ញើអ៊ីមែលជូនថៅកែ។ គាត់មិនឆ្លើយទេ។ ខ្ញុំផ្ញើម្ដងទៀត។",
+     "fr": "J'envoie un e-mail au patron. Il ne répond pas. Je le renvoie."
+    }
+   },
    "story": "Réunions, e-mails, rapports, coups de fil… La journée de travail commence. Apprends à parler de tes tâches et à dire à qui tu écris, envoies, téléphones.",
    "race": {
     "A": {
@@ -2226,6 +2274,18 @@
    "giver": {
     "A": "Archéologue de la Ligue des explorateurs",
     "H": "Tran'rek"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំធ្លាប់ជាចុងភៅ។ អនាគត ខ្ញុំចង់ក្លាយជាតារាសម្ដែង។",
+     "fr": "J'ai été cuisinier. Plus tard, je veux devenir acteur."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំមានការងារហើយ។ ប៉ុន្តែខ្ញុំចូលចិត្តសម្ភាសន៍ណាស់!",
+     "fr": "J'ai déjà un travail. Mais j'adore les entretiens !"
+    }
    },
    "story": "Changer de métier, chercher un nouveau travail, passer un entretien… Apprends à parler de ton parcours et de tes projets pour l'avenir.",
    "race": {

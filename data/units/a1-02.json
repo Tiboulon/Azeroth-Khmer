@@ -196,6 +196,18 @@
         "A": "Montagnard Kadrell",
         "H": "Thork"
       },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ខ្ញុំរស់នៅជនបទ។ ខ្ញុំចូលចិត្តទីក្រុង។",
+          "fr": "J'habite à la campagne. J'aime la ville."
+        },
+        "H": {
+          "v": "m",
+          "km": "ផ្ទះមួយ ប្រពន្ធមួយ កូនប្រាំពីរ!",
+          "fr": "Une maison, une femme, sept enfants !"
+        }
+      },
       "story": "Un messager doit livrer des lettres aux familles de la région. Aide-le à savoir qui habite où.",
       "items": [
         {
@@ -574,6 +586,18 @@
       "giver": {
         "A": "Maybell Maclure",
         "H": "Magatha Totem-sinistre"
+      },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "ខ្ញុំមានបងប្អូនប្រាំបីនាក់។ ខ្ញុំចូលចិត្តបួន។",
+          "fr": "J'ai huit frères et sœurs. J'en aime quatre."
+        },
+        "H": {
+          "v": "f",
+          "km": "ខ្ញុំស្អប់បងប្អូនខ្ញុំ។ ខ្ញុំចូលចិត្តចៅខ្ញុំ។",
+          "fr": "Je déteste mes frères et sœurs. J'adore mes petits-enfants."
+        }
       },
       "story": "L'aubergiste tient le registre des familles qui passent. Aide-le à noter qui est le père, la mère, les enfants…",
       "items": [
@@ -1039,6 +1063,18 @@
         "A": "Dame Elsinor",
         "H": "Mangletooth"
       },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "រៀបការហើយ។ លែងលះហើយ។ រៀបការហើយ!",
+          "fr": "Mariée. Divorcée. Mariée !"
+        },
+        "H": {
+          "v": "m",
+          "km": "ខ្ញុំនៅលីវ។ ប្រពន្ធខ្ញុំមិនយល់ទេ។",
+          "fr": "Je suis célibataire. Ma femme ne comprend pas."
+        }
+      },
       "story": "Au Cambodge comme en Azeroth, on te demandera très vite si tu es marié. Apprends à répondre, et à dire à qui sont les choses.",
       "items": [
         {
@@ -1434,6 +1470,18 @@
       "giver": {
         "A": "Sergent de Thelsamar",
         "H": "Sergent de la Croisée"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "កូនខ្ញុំជាទាហាន។ ប្រពន្ធខ្ញុំជាទាហាន។ ខ្ញុំជាចុងភៅ!",
+          "fr": "Mon fils est soldat. Ma femme est soldate. Moi, je suis cuisinier !"
+        },
+        "H": {
+          "v": "m",
+          "km": "ខ្ញុំជាប៉ូលិស។ កូនខ្ញុំជាប៉ូលិស។ ចៅខ្ញុំរាំ!",
+          "fr": "Je suis policier. Mon fils est policier. Mon petit-fils danse !"
+        }
       },
       "story": "La garnison recense les métiers de chacun : soldats, cuisiniers, marchands… Présente le tien et ceux des autres.",
       "items": [
@@ -1839,6 +1887,18 @@
       "giver": {
         "A": "Barde de Thelsamar",
         "H": "Barde de la Croisée"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ខ្ញុំស្អប់ច្រៀង។ ខ្ញុំចូលចិត្តអានសៀវភៅ។",
+          "fr": "Je déteste chanter. J'aime lire."
+        },
+        "H": {
+          "v": "f",
+          "km": "ខ្ញុំចូលចិត្តច្រៀង។ អ្នកភូមិស្អប់។",
+          "fr": "J'adore chanter. Le village déteste ça."
+        }
       },
       "story": "Le soir, à l'auberge, chacun raconte ce qu'il aime et ce qu'il déteste. À ton tour !",
       "items": [

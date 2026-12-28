@@ -21,7 +21,7 @@
     {
       "id": "q1",
       "title": "Que porter ?",
-      "giver": { "A": "Marchande de Kharanos", "H": "Marchand de la Baie" },
+      "giver": { "A": "Marchande de Kharanos", "H": "Marchand de la Baie" }, "say": {"A": {"v": "f", "km": "ខ្ញុំពាក់អាវបី ពាក់មួកពីរ។ ថ្ងៃនេះក្ដៅណាស់!", "fr": "Je porte trois chemises et deux bonnets. Qu'il fait chaud, aujourd'hui !"}, "H": {"v": "m", "km": "មួកស្អាតទេ? ខោខ្ញុំ? ខ្ញុំលក់ហើយ!", "fr": "Joli, le chapeau ? Mon pantalon ? Je l'ai vendu !"}},
       "story": "L'étal déborde de vêtements. Avant de choisir, apprends leurs noms et les deux verbes pour « porter » : ស្លៀក pour le bas, ពាក់ pour le haut et les accessoires.",
       "items": [
         { "t": "p", "pairs": [["អាវ", "haut, chemise"], ["ខោ", "pantalon"], ["ស្បែកជើង", "chaussures"], ["មួក", "chapeau"], ["សំពត់", "jupe"]] },
@@ -66,7 +66,7 @@
     {
       "id": "q2",
       "title": "Rouge ou noir ?",
-      "giver": { "A": "Maître bricoleur Overspark", "H": "Scooty" },
+      "giver": { "A": "Maître bricoleur Overspark", "H": "Scooty" }, "say": {"A": {"v": "m", "km": "ខ្ញុំចង់បានពណ៌ក្រហម។ ប្រពន្ធខ្ញុំចង់បានពណ៌ខៀវ។ យើងទិញពណ៌ខៀវ។", "fr": "Je veux du rouge. Ma femme veut du bleu. Nous achetons du bleu."}, "H": {"v": "m", "km": "ពណ៌នេះ ក្រហម? បៃតង? ពណ៌អី?", "fr": "Cette couleur, c'est rouge ? Vert ? C'est quoi ?"}},
       "story": "Le gnome veut repeindre ses machines, le gobelin ses voiles. Tout le monde parle de couleurs. Retiens bien la règle : la couleur se place après le nom.",
       "items": [
         { "t": "p", "pairs": [["ក្រហម", "rouge"], ["ខៀវ", "bleu"], ["បៃតង", "vert"], ["លឿង", "jaune"], ["ខ្មៅ", "noir"]] },
@@ -113,7 +113,7 @@
     {
       "id": "q3",
       "title": "Celui-ci ou celui-là ?",
-      "giver": { "A": "Ozzie Togglevolt", "H": "Nogg" },
+      "giver": { "A": "Ozzie Togglevolt", "H": "Nogg" }, "say": {"A": {"v": "m", "km": "មួយនេះស្អាត។ មួយនោះស្អាត។ ខ្ញុំយកមួយនេះ… និងមួយនោះ!", "fr": "Celui-ci est beau. Celui-là est beau. Je prends celui-ci… et celui-là !"}, "H": {"v": "m", "km": "មួយនេះឡូយ។ មួយនោះថោក។ ខ្ញុំយកមួយនោះ!", "fr": "Celui-ci est classe. Celui-là n'est pas cher. Je prends celui-là !"}},
       "story": "Deux manteaux, deux paires de bottes, deux prix… Apprends à désigner, à essayer, et à dire quand ça ne va pas.",
       "items": [
         { "t": "p", "pairs": [["នេះ", "ceci, …-ci"], ["នោះ", "cela, …-là"], ["ធំ", "grand"], ["តូច", "petit"], ["សាក", "essayer"]] },
@@ -160,7 +160,7 @@
     {
       "id": "q4",
       "title": "Quel temps fait-il ?",
-      "giver": { "A": "Brann Barbe-de-bronze", "H": "Capitaine Krazz" },
+      "giver": { "A": "Brann Barbe-de-bronze", "H": "Capitaine Krazz" }, "say": {"A": {"v": "m", "km": "ខ្យល់! ភ្លៀង! ព្រិល! ស្អែក យើងនឹងទៅភ្នំ!", "fr": "Du vent ! De la pluie ! De la neige ! Demain, on va à la montagne !"}, "H": {"v": "m", "km": "ខ្ញុំស្អប់ខ្យល់។ ខ្ញុំស្អប់ភ្លៀង។ ថ្ងៃនេះ ខ្ញុំនៅផ្ទះ។", "fr": "Je déteste le vent. Je déteste la pluie. Aujourd'hui, je reste chez moi."}},
       "story": "Avant de partir dans la montagne ou en mer, on regarde le ciel. Apprends à décrire le temps et à annoncer ce qu'il va faire avec នឹង.",
       "items": [
         { "t": "p", "pairs": [["ក្ដៅ", "chaud"], ["ត្រជាក់", "froid"], ["ភ្លៀង", "pluie"], ["ខ្យល់", "vent"], ["ព្រិល", "neige"]] },
@@ -205,7 +205,7 @@
     {
       "id": "q5",
       "title": "Saison des pluies",
-      "giver": { "A": "Montagnard Thorgas", "H": "Baron Revilgaz" },
+      "giver": { "A": "Montagnard Thorgas", "H": "Baron Revilgaz" }, "say": {"A": {"v": "m", "km": "នៅភ្នំនេះ មានរដូវបី៖ រងា រងា និងរងា។", "fr": "Dans cette montagne, il y a trois saisons : l'hiver, l'hiver et l'hiver."}, "H": {"v": "m", "km": "រដូវវស្សា ខ្ញុំលក់ឆ័ត្រ។ រដូវប្រាំង ខ្ញុំលក់ទឹកកក។", "fr": "À la saison des pluies, je vends des parapluies. À la saison sèche, des glaçons."}},
       "story": "Un voyageur revenu du lointain royaume khmer raconte ses deux saisons. Apprends à en parler et à dire ce que tu vas faire.",
       "items": [
         { "t": "p", "pairs": [["រដូវ", "saison"], ["រដូវវស្សា", "saison des pluies"], ["រដូវប្រាំង", "saison sèche"], ["ស្អែក", "demain"], ["ថ្ងៃនេះ", "aujourd'hui"]] },

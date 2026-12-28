@@ -248,6 +248,18 @@
     "A": "Commandante Althea Ébonlocke",
     "H": "Haut exécuteur Hadrec"
    },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ផ្ទះនេះមានបន្ទប់ប្រាំ។ ឆ្នាំមុន មានប្រាំមួយ។",
+     "fr": "Cette maison a cinq pièces. L'an dernier, elle en avait six."
+    },
+    "H": {
+     "v": "m",
+     "km": "ផ្ទះខ្ញុំធំ ស្អាត ហើយមិនមានបង្អួចទេ។",
+     "fr": "Ma maison est grande, belle, et elle n'a pas de fenêtres."
+    }
+   },
    "story": "Le village recense chaque maison encore debout. Combien de pièces, quel étage, un jardin ? Apprends à décrire un logement.",
    "race": {
     "A": {
@@ -640,6 +652,18 @@
    "giver": {
     "A": "Madame Eva",
     "H": "Dalar Tissaube"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "តុនៅលើគ្រែ។ កៅអីនៅលើទូទឹកកក។ ល្អណាស់!",
+     "fr": "La table est sur le lit. La chaise est sur le frigo. C'est parfait !"
+    },
+    "H": {
+     "v": "m",
+     "km": "កៅអីខ្ញុំនៅក្រោយអ្នក… ខាងមុខអ្នក… ក្បែរអ្នក!",
+     "fr": "Ma chaise est derrière toi… devant toi… à côté de toi !"
+    }
    },
    "story": "Des meubles changent de place tout seuls, la nuit. Pour comprendre ce qui se passe, il faut savoir dire où est chaque chose : sur, sous, devant, à côté… Apprends les meubles et les prépositions de lieu.",
    "race": {
@@ -1102,6 +1126,18 @@
     "A": "Sven Yorgen",
     "H": "Prêtre des ombres Allister"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំរើផ្ទះឆ្នាំមុន។ ទ្វារផ្ទះចាស់ ខ្ញុំមិនទាន់បិទទេ។",
+     "fr": "J'ai déménagé l'an dernier. La porte de l'ancienne maison, je ne l'ai pas encore fermée."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំធ្លាប់ជួលផ្ទះប្រាំបី។ ម្ចាស់ផ្ទះប្រាំបីនាក់ស្អប់ខ្ញុំ។",
+     "fr": "J'ai déjà loué huit maisons. Huit propriétaires me détestent."
+    }
+   },
    "story": "Des familles arrivent, d'autres partent. Chacun raconte son déménagement : ce qu'il a acheté, loué, laissé derrière lui. Apprends à parler au passé.",
    "race": {
     "A": {
@@ -1526,6 +1562,18 @@
     "A": "Lord Ello Ebonlocke",
     "H": "Varimathras"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ហាមជក់បារី! ហាមច្រៀង! ហាមរាំ! អញ្ជើញ!",
+     "fr": "Interdit de fumer ! Interdit de chanter ! Interdit de danser ! Bienvenue !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ត្រូវដោះស្បែកជើង! ផ្ទះខ្ញុំស្អាត។ ស្អាតណាស់។",
+     "fr": "Il faut enlever tes chaussures ! Ma maison est propre. Très propre."
+    }
+   },
    "story": "À l'auberge, il y a des règles : ce qu'on doit faire, ce qui est interdit. Les voyageurs qui ne les respectent pas dorment dehors… avec les worgens. Apprends à dire ce qu'il faut faire et ce qu'il ne faut pas faire.",
    "race": {
     "A": {
@@ -1942,6 +1990,18 @@
    "giver": {
     "A": "Abercrombie",
     "H": "Apothicaire Renferrel"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "កង្ហារខូច ខ្ញុំជួសជុល។ ឥឡូវ ចង្កៀងខូច ទ្វារខូច…",
+     "fr": "Le ventilateur était cassé, je l'ai réparé. Maintenant, la lampe est cassée, la porte aussi…"
+    },
+    "H": {
+     "v": "m",
+     "km": "លេចទឹក! ជាងទឹកមកហើយ។ គាត់កំពុងហែលទឹក!",
+     "fr": "Une fuite d'eau ! Le plombier est là. Il nage !"
+    }
    },
    "story": "Coupure de courant, fuite d'eau, climatiseur en panne : rien ne marche dans cette maison ! Apprends à expliquer un problème, à appeler le bon artisan… et à t'excuser auprès des voisins.",
    "race": {

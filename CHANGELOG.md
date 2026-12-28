@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.134.0 — Acte 1 : tout le monde a son mot à dire
+*28 décembre 2026*
+
+- Les personnages de l'acte 1 se présentent eux aussi en khmer, avec leur voix, la traduction et leur caractère : 106 répliques, 53 par faction.
+- Ces répliques n'utilisent que des mots de l'unité en cours ou des précédentes : de quoi t'exercer à lire et à écouter avant chaque quête.
+- Certaines préparent la suite : tu recroiseras Verna, Pozzik, Tonga et Marin dans l'acte 2.
+- Fenêtre de quête : « Accepter la quête » reste toujours visible en bas, même quand le texte est long.
+
 ## 0.133.1 — De nouveaux visages en Azeroth
 *28 décembre 2026*
 

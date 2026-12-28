@@ -220,6 +220,18 @@
         "A": "Adjoint Willem",
         "H": "Gornek"
       },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "អ្នកឈ្មោះអ្វី? ខ្ញុំឈ្មោះ… អ្វី?",
+          "fr": "Comment tu t'appelles ? Moi, je m'appelle… comment, déjà ?"
+        },
+        "H": {
+          "v": "m",
+          "km": "ខ្ញុំជាតា។ អ្នកឈ្មោះអ្វី ក្មួយ?",
+          "fr": "Je suis un papi. Comment tu t'appelles, mon petit ?"
+        }
+      },
       "story": "Un messager doit enregistrer les nouveaux arrivants. Donne ton nom et demande le leur.",
       "items": [
         {
@@ -596,6 +608,18 @@
       "giver": {
         "A": "Marchande Kira",
         "H": "Marchande Zlagk"
+      },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "បង? មីង? យាយ? ខ្ញុំអាយុម្ភៃឆ្នាំ!",
+          "fr": "Grande sœur ? Tante ? Mamie ? J'ai vingt ans !"
+        },
+        "H": {
+          "v": "f",
+          "km": "ខ្ញុំជាយាយ។ អ្នក ក្មួយ។ គាត់ ក្មួយ។ គេ ក្មួយ!",
+          "fr": "Je suis la mamie. Toi, mon petit. Lui, mon petit. Eux, mes petits !"
+        }
       },
       "story": "En khmer, on s'adresse aux gens selon leur âge, comme dans une famille. Une marchande t'explique qui appeler comment.",
       "items": [
@@ -1016,6 +1040,18 @@
         "A": "Capitaine du guet Kurtz",
         "H": "Messager de Thrall"
       },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "គាត់មកពីបារាំង។ គាត់មកពីចិន។ ខ្ញុំ? ខ្ញុំនៅនេះ!",
+          "fr": "Lui vient de France. Elle vient de Chine. Moi ? Je reste ici !"
+        },
+        "H": {
+          "v": "m",
+          "km": "អ្នកមកពីណា? ខ្ញុំមកពីណា? មិនយល់ទេ!",
+          "fr": "Tu viens d'où ? Et moi, je viens d'où ? Je n'y comprends rien !"
+        }
+      },
       "story": "Des voyageurs de nombreux pays sont arrivés. Apprends à demander et à dire d'où l'on vient.",
       "items": [
         {
@@ -1415,6 +1451,18 @@
       "giver": {
         "A": "Érudit Ramsey",
         "H": "Érudit Ka'jin"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ខ្ញុំចេះភាសាច្រើន។ ខ្ញុំនិយាយបន្តិចបន្តួច។",
+          "fr": "Je connais beaucoup de langues. Je parle très peu."
+        },
+        "H": {
+          "v": "m",
+          "km": "ខ្ញុំចេះភាសាប្រាំពីរ។ សុំទោស ប្រាំមួយ។",
+          "fr": "Je connais sept langues. Pardon, six."
+        }
       },
       "story": "Un érudit recense les langues que parlent les voyageurs. Dis-lui lesquelles tu sais parler, et à quel point.",
       "items": [
@@ -1820,6 +1868,18 @@
       "giver": {
         "A": "Vétéran Bramwell",
         "H": "Vétéran Grûk"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ខ្ញុំអាយុសាមសិបឆ្នាំ។ ទេ? ចិតសិប។",
+          "fr": "J'ai trente ans. Non ? Soixante-dix."
+        },
+        "H": {
+          "v": "m",
+          "km": "ខ្ញុំអាយុប៉ែតសិបឆ្នាំ។ យាយខ្ញុំអាយុមួយរយសាមសិប!",
+          "fr": "J'ai quatre-vingts ans. Ma grand-mère en a cent trente !"
+        }
       },
       "story": "Les dizaines khmères ont chacune leur nom. Note l'âge des vétérans qui ont combattu pendant la Troisième Guerre.",
       "items": [

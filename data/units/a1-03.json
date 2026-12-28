@@ -260,6 +260,18 @@
         "A": "Salma Saldean",
         "H": "Zargh"
       },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "សាច់មួយគីឡូ… ទេ ពីរគីឡូ! បន្លែ? បន្តិចបន្តួច។",
+          "fr": "Un kilo de viande… Non, deux ! Des légumes ? Un tout petit peu."
+        },
+        "H": {
+          "v": "m",
+          "km": "សាច់គោ លក់! សាច់ជ្រូក លក់! មាន់ខ្ញុំ មិនលក់ទេ!",
+          "fr": "Le bœuf, à vendre ! Le porc, à vendre ! Ma poule, pas à vendre !"
+        }
+      },
       "story": "Les réserves sont vides. Va au marché acheter de quoi nourrir la garnison : viande, poisson, légumes, fruits.",
       "items": [
         {
@@ -680,6 +692,18 @@
         "A": "Verna Furlbrow",
         "H": "Tonga Runetotem"
       },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "ផ្ទះមួយ ថ្លៃប៉ុន្មាន? ថ្លៃពេក! កន្លះផ្ទះ?",
+          "fr": "Une maison, c'est combien ? Trop cher ! Et une demi-maison ?"
+        },
+        "H": {
+          "v": "m",
+          "km": "មួយគ្រាប់ មួយពាន់រៀល។ ពីរគ្រាប់… មួយពាន់!",
+          "fr": "Une graine, mille riels. Deux graines… mille riels !"
+        }
+      },
       "story": "Les marchands profitent de la disette pour gonfler leurs prix. Apprends à comprendre un prix en riels ou en dollars, et à marchander.",
       "items": [
         {
@@ -1091,6 +1115,18 @@
       "giver": {
         "A": "Gryan Stoutmantle",
         "H": "Sergra Darkthorn"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ខ្ញុំញ៉ាំហើយ។ ខ្ញុំឃ្លានទៀត។",
+          "fr": "J'ai mangé. J'ai encore faim."
+        },
+        "H": {
+          "v": "f",
+          "km": "ខ្ញុំមិនឃ្លានទេ។ … បាយនៅឯណា?",
+          "fr": "Je n'ai pas faim. … Il est où, le riz ?"
+        }
       },
       "story": "Après une journée de patrouille, les soldats meurent de faim. Apprends à dire que tu as faim ou soif, et à parler des repas.",
       "items": [
@@ -1520,6 +1556,18 @@
         "A": "Aubergiste Heather",
         "H": "Aubergiste Boorand Plainswind"
       },
+      "say": {
+        "A": {
+          "v": "f",
+          "km": "មានបាយ មានត្រី មានសាច់។ មិនមានចានទេ!",
+          "fr": "Il y a du riz, du poisson, de la viande. Il n'y a pas d'assiettes !"
+        },
+        "H": {
+          "v": "m",
+          "km": "កាហ្វេ? ស្ករ? ទឹកដោះគោ? យល់ហើយ៖ តែមួយកែវ!",
+          "fr": "Un café ? Du sucre ? Du lait ? Compris : un verre de thé !"
+        }
+      },
       "story": "L'auberge est bondée. Commande ton repas, précise ce que tu veux, et n'oublie pas de payer.",
       "items": [
         {
@@ -1948,6 +1996,18 @@
       "giver": {
         "A": "Fermier Saldean",
         "H": "Helbrim"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "ឆ្ងាញ់! ឆ្ងាញ់ណាស់! ប្រពន្ធខ្ញុំនៅជិត។",
+          "fr": "Délicieux ! Vraiment délicieux ! Ma femme est tout près."
+        },
+        "H": {
+          "v": "m",
+          "km": "ហឹរ! ជូរ! ផ្អែម! ទេ? ទឹក?",
+          "fr": "Épicé ! Acide ! Sucré ! Non ? C'est de l'eau ?"
+        }
       },
       "story": "Le cuisinier veut savoir ce que tu penses de ses plats khmers : amok, lok lak, soupe aigre… Dis-lui ce qui est bon, épicé, sucré ou salé.",
       "items": [

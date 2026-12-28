@@ -20,7 +20,7 @@
     {
       "id": "q1",
       "title": "Quelle heure est-il ?",
-      "giver": { "A": "Sentinelle Thenysil", "H": "Mastok Wrilehiss" },
+      "giver": { "A": "Sentinelle Thenysil", "H": "Mastok Wrilehiss" }, "say": {"A": {"v": "f", "km": "ម៉ោងប្រាំពីរ មួយនាទី។ អ្នកយឺតមួយនាទី។", "fr": "Sept heures une. Tu as une minute de retard."}, "H": {"v": "m", "km": "ខ្ញុំយឺតទេ? ទេ! ស្អែក ខ្ញុំមកទាន់ពេល!", "fr": "En retard, moi ? Non ! Demain, j'arrive à l'heure !"}},
       "story": "La relève de la garde a lieu à heure fixe. Si tu arrives en retard, la sentinelle ne te le pardonnera pas. Apprends à demander et à dire l'heure.",
       "items": [
         { "t": "p", "pairs": [["ម៉ោង", "heure"], ["នាទី", "minute"], ["ព្រឹក", "matin"], ["រសៀល", "après-midi"], ["យប់", "nuit"]] },
@@ -68,7 +68,7 @@
     {
       "id": "q2",
       "title": "Ma journée",
-      "giver": { "A": "Tyrande Murmevent", "H": "Varok Saurfang" },
+      "giver": { "A": "Tyrande Murmevent", "H": "Varok Saurfang" }, "say": {"A": {"v": "f", "km": "ពេលយប់ ខ្ញុំក្រោក។ ពេលព្រឹក ខ្ញុំគេង។", "fr": "La nuit, je me lève. Le matin, je me couche."}, "H": {"v": "m", "km": "ពេលព្រឹក ខ្ញុំធ្វើការ។ ពេលល្ងាច ខ្ញុំសរសេរសំបុត្រទៅកូនខ្ញុំ។", "fr": "Le matin, je travaille. Le soir, j'écris une lettre à mon fils."}},
       "story": "À l'auberge, chacun raconte sa journée du lever au coucher. Apprends les moments de la journée et les gestes du quotidien.",
       "items": [
         { "t": "p", "pairs": [["ក្រោក", "se lever"], ["ងូតទឹក", "se doucher"], ["ធ្វើការ", "travailler"], ["គេង", "dormir"], ["ចម្អិន", "cuisiner"]] },
@@ -113,7 +113,7 @@
     {
       "id": "q3",
       "title": "Qu'est-ce que tu fais ?",
-      "giver": { "A": "Raene", "H": "Kuray'bin" },
+      "giver": { "A": "Raene", "H": "Kuray'bin" }, "say": {"A": {"v": "f", "km": "ខ្ញុំកំពុងអាន ហើយកំពុងចម្អិន។ ត្រីពណ៌ខ្មៅហើយ!", "fr": "Je lis et je cuisine en même temps. Le poisson est tout noir !"}, "H": {"v": "m", "km": "ខ្ញុំទើបតែក្រោក។ ខ្ញុំទើបតែញ៉ាំ។ ឥឡូវ ខ្ញុំគេង។", "fr": "Je viens de me lever. Je viens de manger. Maintenant, je dors."}},
       "story": "Tout le camp s'active : l'un écrit au roi, l'autre cuisine, un troisième vient juste de rentrer de patrouille. Apprends à dire ce qu'on est en train de faire, et ce qu'on vient de faire.",
       "items": [
         { "t": "p", "pairs": [["កំពុង", "en train de"], ["ទើបតែ", "venir de"], ["អាន", "lire"], ["សរសេរ", "écrire"], ["ចម្អិន", "cuisiner"]] },
@@ -160,7 +160,7 @@
     {
       "id": "q4",
       "title": "Tu es libre ce soir ?",
-      "giver": { "A": "Shindrell", "H": "Senani Cœur-de-tonnerre" },
+      "giver": { "A": "Shindrell", "H": "Senani Cœur-de-tonnerre" }, "say": {"A": {"v": "f", "km": "ថ្ងៃនេះ ខ្ញុំរវល់។ ស្អែក ខ្ញុំរវល់។ អ្នកទំនេរទេ?", "fr": "Aujourd'hui, je suis prise. Demain, je suis prise. Et toi, tu es libre ?"}, "H": {"v": "f", "km": "យើងញ៉ាំ យើងរាំ យើងច្រៀង! អ្នករវល់? មក!", "fr": "On mange, on danse, on chante ! Tu es occupé ? Viens !"}},
       "story": "Une fête se prépare au camp. Tout le monde s'invite, accepte ou se décommande. Apprends à proposer une sortie et à répondre.",
       "items": [
         { "t": "p", "pairs": [["ទំនេរ", "libre"], ["រវល់", "occupé"], ["អញ្ជើញ", "inviter"], ["មើលកុន", "voir un film"], ["ដើរលេង", "se promener"]] },
@@ -206,7 +206,7 @@
     {
       "id": "q5",
       "title": "Il est comment ?",
-      "giver": { "A": "Faldreas", "H": "Pixel" },
+      "giver": { "A": "Faldreas", "H": "Pixel" }, "say": {"A": {"v": "m", "km": "ខ្ពស់ ស្គម សក់វែង… ទេ! នោះជាខ្ញុំ!", "fr": "Grand, mince, les cheveux longs… Non ! C'est moi !"}, "H": {"v": "m", "km": "ទាប ធាត់ ខ្ជិល ហើយសង្ហា៖ ខ្ញុំ!", "fr": "Petit, gros, paresseux et beau : moi !"}},
       "story": "Un espion se cache parmi les nouveaux venus. Pour le démasquer, il faut savoir décrire les gens : leur taille, leurs cheveux, leur caractère.",
       "items": [
         { "t": "p", "pairs": [["ខ្ពស់", "grand"], ["ទាប", "petit (taille)"], ["ធាត់", "gros"], ["ស្គម", "mince"], ["ចិត្តល្អ", "gentil"]] },

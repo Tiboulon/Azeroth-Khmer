@@ -128,6 +128,18 @@
         "A": "Frère Sammuel",
         "H": "Chef Kaltunk"
       },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "សួស្តី! អរគុណ! អរគុណច្រើន!",
+          "fr": "Bonjour ! Merci ! Merci beaucoup !"
+        },
+        "H": {
+          "v": "m",
+          "km": "សួស្តី។ ទេ។ លាហើយ។",
+          "fr": "Bonjour. Non. Au revoir."
+        }
+      },
       "story": "Un étranger qui ne sait pas saluer n'ira pas loin. Apprends les formules de base.",
       "items": [
         {
@@ -425,6 +437,18 @@
         "A": "Frère Sammuel",
         "H": "Chef Kaltunk"
       },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "មិនយល់ទេ? អរគុណ! និយាយម្ដងទៀត!",
+          "fr": "Tu ne comprends pas ? Merci ! On recommence !"
+        },
+        "H": {
+          "v": "m",
+          "km": "យល់ទេ? ទេ? ម្ដងទៀត! ម្ដងទៀត!",
+          "fr": "Compris ? Non ? Encore ! Encore !"
+        }
+      },
       "story": "Ton instructeur parle vite. Apprends à lui demander de répéter ou de ralentir.",
       "items": [
         {
@@ -718,6 +742,18 @@
       "giver": {
         "A": "Maréchal McBride",
         "H": "Chef Kaltunk"
+      },
+      "say": {
+        "A": {
+          "v": "m",
+          "km": "មួយ ពីរ បី បួន… សុំទោស។ មួយ ពីរ…",
+          "fr": "Un, deux, trois, quatre… Pardon. Un, deux…"
+        },
+        "H": {
+          "v": "m",
+          "km": "មួយ! ពីរ! បី! ដប់! យល់ហើយ?",
+          "fr": "Un ! Deux ! Trois ! Dix ! Compris ?"
+        }
       },
       "story": "Les chiffres khmers se construisent à partir de cinq : six, c'est « cinq-un ». Compte les recrues jusqu'à dix.",
       "items": [

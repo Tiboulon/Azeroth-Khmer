@@ -19,7 +19,7 @@
     {
       "id": "q1",
       "title": "Où est la banque ?",
-      "giver": { "A": "Garde de Hurlevent", "H": "Grunt Korak" },
+      "giver": { "A": "Garde de Hurlevent", "H": "Grunt Korak" }, "say": {"A": {"v": "m", "km": "ធនាគារ? ខាងឆ្វេង។ សាលារៀន? ខាងឆ្វេង។ ខាងស្ដាំ? មិនដែលទៅ។", "fr": "La banque ? À gauche. L'école ? À gauche. À droite ? Jamais allé."}, "H": {"v": "m", "km": "ធនាគារនៅក្បែរហាងកាហ្វេ។ មន្ទីរពេទ្យនៅក្បែរហាងកាហ្វេ។", "fr": "La banque est à côté du café. L'hôpital est à côté du café."}},
       "story": "Tu débarques en ville avec ton butin de donjon. Avant de le déposer, il faut trouver la banque, l'auberge et le reste. Les gardes connaissent tout.",
       "items": [
         { "t": "p", "pairs": [["ធនាគារ", "banque"], ["សាលារៀន", "école"], ["មន្ទីរពេទ្យ", "hôpital"], ["សណ្ឋាគារ", "hôtel"], ["ហាងកាហ្វេ", "café"]] },
@@ -64,7 +64,7 @@
     {
       "id": "q2",
       "title": "Gauche, droite, tout droit",
-      "giver": { "A": "Baros Alexston", "H": "Thrakka l'éclaireuse" },
+      "giver": { "A": "Baros Alexston", "H": "Thrakka l'éclaireuse" }, "say": {"A": {"v": "m", "km": "ទៅត្រង់ បត់ឆ្វេង បត់ស្ដាំ… ផ្ទះខ្ញុំ? សុំទោស!", "fr": "Tout droit, à gauche, à droite… Chez moi ? Pardon !"}, "H": {"v": "f", "km": "បត់ឆ្វេង បត់ឆ្វេង បត់ឆ្វេង បត់ឆ្វេង។ ឈប់!", "fr": "À gauche, à gauche, à gauche, à gauche. Stop !"}},
       "story": "L'architecte de la ville te charge de porter des plans à l'autre bout des remparts. Les rues sont un labyrinthe : apprends à comprendre un itinéraire.",
       "items": [
         { "t": "p", "pairs": [["ខាងឆ្វេង", "à gauche"], ["ខាងស្ដាំ", "à droite"], ["ខាងមុខ", "devant"], ["ខាងក្រោយ", "derrière"], ["ទល់មុខ", "en face"]] },
@@ -110,7 +110,7 @@
     {
       "id": "q3",
       "title": "En tuk-tuk",
-      "giver": { "A": "Maître des griffons Dungar", "H": "Doras" },
+      "giver": { "A": "Maître des griffons Dungar", "H": "Doras" }, "say": {"A": {"v": "m", "km": "យន្តហោះ? មិនដែល! ខ្ញុំជិះតុកតុក។", "fr": "L'avion ? Jamais ! Moi, je prends le tuk-tuk."}, "H": {"v": "m", "km": "យន្តហោះថ្លៃ។ តុកតុកថ្លៃ។ ដើរថោក!", "fr": "L'avion, c'est cher. Le tuk-tuk, c'est cher. Marcher, c'est donné !"}},
       "story": "Griffons, coursiers du vent… et depuis peu, des tuk-tuks gobelins qui sillonnent la ville. Apprends à dire comment tu te déplaces et à négocier ta course.",
       "items": [
         { "t": "p", "pairs": [["កង់", "vélo"], ["ម៉ូតូ", "moto"], ["ឡាន", "voiture"], ["ឡានក្រុង", "bus"], ["យន្តហោះ", "avion"]] },
@@ -155,7 +155,7 @@
     {
       "id": "q4",
       "title": "Tous les jours",
-      "giver": { "A": "Prince Anduin Wrynn", "H": "Nazgrel" },
+      "giver": { "A": "Prince Anduin Wrynn", "H": "Nazgrel" }, "say": {"A": {"v": "m", "km": "ជាធម្មតា ខ្ញុំអានសៀវភៅ។ ម្ដងម្កាល ខ្ញុំលេងបាល់ទាត់។", "fr": "D'habitude, je lis. De temps en temps, je joue au foot."}, "H": {"v": "m", "km": "ខ្ញុំធ្វើការរាល់ព្រឹក រាល់ថ្ងៃ។ ខ្ញុំមិនដែលឈប់ទេ។", "fr": "Je travaille chaque matin, chaque jour. Je ne m'arrête jamais."}},
       "story": "À l'auberge, les habitués parlent de leurs habitudes : qui vient chaque soir, qui ne prend jamais le griffon… Apprends à dire à quelle fréquence tu fais les choses.",
       "items": [
         { "t": "p", "pairs": [["រាល់ថ្ងៃ", "tous les jours"], ["ញឹកញាប់", "souvent"], ["ជួនកាល", "parfois"], ["កម្រ", "rarement"], ["មិនដែល", "jamais"]] },
@@ -199,7 +199,7 @@
     {
       "id": "q5",
       "title": "Les grands nombres",
-      "giver": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" },
+      "giver": { "A": "Banquière Olivia", "H": "Banquier gobelin Mezlik" }, "say": {"A": {"v": "f", "km": "មួយលាន! … មួយលានមួយ! អរគុណច្រើន!", "fr": "Un million ! … Un million un ! Merci beaucoup !"}, "H": {"v": "m", "km": "អ្នកមានមួយលានទេ? មួយសែន? មួយម៉ឺន? លាហើយ!", "fr": "Tu as un million ? Cent mille ? Dix mille ? Au revoir !"}},
       "story": "La banque compte les pièces par milliers et les distances se mesurent en kilomètres. Apprends les grands nombres : ils servent au marché comme sur la route.",
       "items": [
         { "t": "p", "pairs": [["មួយរយ", "cent"], ["មួយពាន់", "mille"], ["មួយម៉ឺន", "dix mille"], ["មួយសែន", "cent mille"], ["មួយលាន", "un million"]] },

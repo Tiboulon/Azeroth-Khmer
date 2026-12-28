@@ -216,6 +216,18 @@
     "A": "Fizzle",
     "H": "Maître d'armes Sayoc"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ឈឺក្បាល ឈឺដៃ ឈឺជើង ឈឺខ្នង… ច្រមុះ មិនឈឺទេ!",
+     "fr": "J'ai mal à la tête, au bras, à la jambe, au dos… Le nez, ça va !"
+    },
+    "H": {
+     "v": "m",
+     "km": "អ្នកឈឺត្រង់ណា? ខ្ញុំឈឺជង្គង់ ប៉ុន្តែខ្ញុំមិននិយាយទេ។",
+     "fr": "Tu as mal où ? Moi, c'est le genou, mais je ne le dis à personne."
+    }
+   },
    "story": "Une chute, et voilà ton compagnon qui a mal partout ! Apprends les parties du corps, à dire où ça fait mal, combien tu mesures et combien tu pèses.",
    "race": {
     "A": {
@@ -671,6 +683,18 @@
     "A": "Pozzik",
     "H": "Rau"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំក្អក ខ្ញុំផ្ដាសាយ ខ្ញុំក្ដៅខ្លួន។ ឡានខ្ញុំសុខភាពល្អ!",
+     "fr": "Je tousse, je suis enrhumé, j'ai de la fièvre. Ma voiture, elle, est en pleine forme !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំក្អកបីថ្ងៃហើយ។ អ្នកភូមិមិនគេងបីថ្ងៃហើយ។",
+     "fr": "Je tousse depuis trois jours. Le village ne dort pas depuis trois jours."
+    }
+   },
    "story": "La poussière des Salines rend tout le monde malade : ça tousse, ça coule, ça a de la fièvre. Apprends à décrire tes symptômes et à dire depuis combien de temps tu es malade.",
    "race": {
     "A": {
@@ -1103,6 +1127,18 @@
    "giver": {
     "A": "Kravel",
     "H": "Hagar"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ពេទ្យធ្មេញនៅជិត? ខ្ញុំមិនឈឺទេ! ខ្ញុំធូរហើយ!",
+     "fr": "Le dentiste est dans le coin ? Je n'ai pas mal ! Ça va mieux !"
+    },
+    "H": {
+     "v": "m",
+     "km": "គ្រូពេទ្យថា សម្រាក។ បងស្រីខ្ញុំថា ធ្វើការ។ ខ្ញុំរត់!",
+     "fr": "Le médecin dit : repos. Ma grande sœur dit : travail. Moi, je cours !"
+    }
    },
    "story": "Il faut voir un soigneur, passer à la pharmacie et suivre le traitement. Apprends à parler au médecin, à comprendre combien de comprimés prendre… et à raconter que tu es allé chez le docteur.",
    "race": {
@@ -1545,6 +1581,18 @@
     "A": "Hemet Nesingwary Jr.",
     "H": "Kanati"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "អ្នកគួរតែរត់។ អ្នកគួរតែហាត់ប្រាណ។ ខ្ញុំ? ខ្ញុំគួរតែសម្រាក។",
+     "fr": "Tu devrais courir. Tu devrais faire du sport. Moi ? Je devrais me reposer."
+    },
+    "H": {
+     "v": "m",
+     "km": "មិនគួរផឹកស្រាបៀរទេ។ មិនគួរគេងយឺតទេ។ … ល្ងាចនេះទំនេរទេ?",
+     "fr": "Il ne faut pas boire de bière. Il ne faut pas se coucher tard. … Tu es libre ce soir ?"
+    }
+   },
    "story": "Pour rester en forme, il faut bouger, bien manger et dormir. Apprends à donner un conseil, à dire ce qu'il faut ou ne faut pas faire, et à être d'accord… ou pas !",
    "race": {
     "A": {
@@ -1965,6 +2013,18 @@
    "giver": {
     "A": "Pilote gnome",
     "H": "Brave de Librevent"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំបារម្ភ! ខ្ញុំស្ត្រេស! ខ្ញុំសប្បាយចិត្តណាស់!",
+     "fr": "Je suis inquiet ! Je suis stressé ! Je suis très content !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំមិនខឹងទេ! មិនខឹងទេ! មិនខឹង… ធូរហើយ។",
+     "fr": "Je ne suis pas fâché ! Pas fâché ! Pas fâ… Ça va mieux."
+    }
    },
    "story": "Avant la grande course, les nerfs lâchent. Après, c'est la joie… ou la colère. Apprends à dire ce que tu ressens, à rassurer les autres et à les féliciter.",
    "race": {

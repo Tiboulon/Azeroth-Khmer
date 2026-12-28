@@ -260,6 +260,18 @@
     "A": "Aubergiste Helbrek",
     "H": "Aubergiste Wiley"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "មានបន្ទប់មួយទំនេរ។ ប៉ុន្តែភ្ញៀវមុន មិនទាន់ចេញទេ។",
+     "fr": "Il reste une chambre. Mais le client d'avant n'est pas encore parti."
+    },
+    "H": {
+     "v": "m",
+     "km": "មួយយប់ រួមទាំងទឹក រួមទាំងគ្រែ រួមទាំងទ្វារ!",
+     "fr": "Une nuit, eau comprise, lit compris, porte comprise !"
+    }
+   },
    "story": "Les voyageurs se pressent au port en attendant le bateau : l'auberge est presque pleine. Apprends à réserver une chambre, à demander le prix de la nuit et ce qui est compris.",
    "race": {
     "A": {
@@ -716,6 +728,18 @@
     "A": "Fitzsimmons",
     "H": "Gazlowe"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំជិះទូករាល់ថ្ងៃ។ ខ្ញុំមិនចេះហែលទឹកទេ។",
+     "fr": "Je prends le bateau tous les jours. Je ne sais pas nager."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំទិញវ៉ាលីកាលពីប្រាំឆ្នាំមុន។ ខ្ញុំមិនទាន់ចេញដំណើរទេ។",
+     "fr": "J'ai acheté ma valise il y a cinq ans. Je ne suis pas encore parti."
+    }
+   },
    "story": "Sur les quais, on part pour une île, une plage, une grande ville… Apprends à dire où tu vas et d'où tu viens, en quoi tu voyages, et ce que tu préfères.",
    "race": {
     "A": {
@@ -1159,6 +1183,18 @@
    "giver": {
     "A": "James Halloran",
     "H": "Bragok"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ទីនេះភ្លៀងច្រើនជាងគេ។ ខ្ញុំចូលចិត្តទីនេះជាងគេ!",
+     "fr": "C'est ici qu'il pleut le plus. C'est ici que je préfère !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ទីក្រុងនេះអ៊ូអរជាង ក្ដៅជាង ថ្លៃជាង។ ល្អជាងគេ!",
+     "fr": "Cette ville est plus bruyante, plus chaude, plus chère. C'est la meilleure !"
+    }
    },
    "story": "Chaque voyageur jure que sa ville est la plus belle. Apprends à décrire une ville ou un pays, et à comparer : plus… que, aussi… que, pas aussi… que, le plus.",
    "race": {
@@ -1630,6 +1666,18 @@
     "A": "Harlo Barnaby",
     "H": "Mebok Mizzyrix"
    },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំស្ទូចត្រីរាល់ថ្ងៃ។ ត្រីស្គាល់ខ្ញុំហើយ។",
+     "fr": "Je pêche tous les jours. Maintenant, les poissons me connaissent."
+    },
+    "H": {
+     "v": "m",
+     "km": "ក្រពើធំមួយ ក្រពើតូចមួយ… ខ្ញុំថតរូប ហើយខ្ញុំរត់!",
+     "fr": "Un grand crocodile, un petit crocodile… Je prends la photo, et je cours !"
+    }
+   },
    "story": "Loin des quais, la nature : des lacs, des forêts, des cascades… et des crocodiles. Apprends à décrire un paysage, à nommer les animaux et les plantes, et à dire ce qu'on y fait.",
    "race": {
     "A": {
@@ -2087,6 +2135,18 @@
    "giver": {
     "A": "Shellei Brondir",
     "H": "Liv Rizzlefix"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "ខ្ញុំសរសេរកាតប៉ុស្តាល់នេះឆ្នាំមុន។ ខ្ញុំមិនទាន់ផ្ញើទេ។",
+     "fr": "J'ai écrit cette carte postale l'an dernier. Je ne l'ai pas encore envoyée."
+    },
+    "H": {
+     "v": "f",
+     "km": "នឹកអ្នកណាស់! … សុំទោស អ្នកឈ្មោះអី?",
+     "fr": "Tu m'as tellement manqué ! … Pardon, comment tu t'appelles ?"
+    }
    },
    "story": "De retour de voyage, tout le monde veut savoir : tu étais où ? C'était comment ? Apprends à raconter tes vacances au passé, à dire le temps qu'il faisait… et à écrire une carte postale.",
    "race": {
