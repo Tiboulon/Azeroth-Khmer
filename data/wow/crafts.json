@@ -145,7 +145,7 @@
      "name": "Élixir de sang-froid",
      "kind": "tmp",
      "n": 2,
-     "eff": "+3 s pour répondre pendant 4 séances",
+     "eff": "+3 secondes pour répondre pendant 4 séances",
      "icon": "e_glass",
      "fx": {
       "time": 3
@@ -234,10 +234,10 @@
      "name": "Philtre de pardon",
      "kind": "tmp",
      "n": 3,
-     "eff": "Ta première erreur de chaque combat fait deux fois moins mal, pendant 4 séances",
+     "eff": "Ta première erreur de chaque combat fait 50 % de dégâts en moins, pendant 4 séances",
      "icon": "e_glass",
      "fx": {
-      "firstErr": 1
+      "firstCut": 0.5
      },
      "col": "#e8b0ff"
     },
@@ -583,12 +583,12 @@
     ],
     [
      "Maître des cercles",
-     "Tes recrues portent aussi tes runes."
+     "Tes recrues portent aussi tes runes : +1 à toutes leurs caractéristiques par rune posée, +2 si elle est épique."
     ]
    ],
    "leg": [
     "Rune du Croisé",
-    "Cinq bonnes réponses d'affilée : tu récupères de la vie et ton coup suivant est critique."
+    "Cinq bonnes réponses d'affilée : tu récupères 12 % de tes points de vie et ton coup suivant est critique."
    ],
    "look": "Ton portrait brille, dans la couleur de ta rune.",
    "oui": "tu aimes régler ton héros au détail près et profiter de chaque objet ramassé.",
@@ -738,11 +738,11 @@
      "name": "Rune de pardon",
      "kind": "rune",
      "n": 3,
-     "eff": "Poignets : ta première erreur du combat fait deux fois moins mal",
+     "eff": "Poignets : ta première erreur du combat fait 50 % de dégâts en moins",
      "icon": "sp_glyph",
      "slot": "poignets",
      "fx": {
-      "firstErr": 1
+      "firstCut": 0.5
      },
      "col": "#ffe08a",
      "fam": "lien"
@@ -887,10 +887,10 @@
      "name": "Huile du phénix",
      "kind": "tmp",
      "n": 3,
-     "eff": "Une fois par combat, sous la moitié de ta vie, tu en récupères un quart, pendant 4 séances",
+     "eff": "Une fois par combat, sous la moitié de ta vie, tu récupères 25 % de tes points de vie, pendant 4 séances",
      "icon": "i_oil",
      "fx": {
-      "heal25": 1
+      "healLow": 0.25
      },
      "col": "#ff9a3a",
      "fam": "lien"
@@ -931,7 +931,7 @@
      "name": "Rune du Croisé",
      "kind": "legend",
      "n": 12,
-     "eff": "Cinq bonnes réponses d'affilée : de la vie et un coup critique",
+     "eff": "Cinq bonnes réponses d'affilée en combat : +12 % de tes points de vie, et ton coup suivant est critique",
      "icon": "sp_glyph",
      "col": "#ff8000"
     }
@@ -997,12 +997,12 @@
     ],
     [
      "Livrée d'escouade",
-     "Tes recrues portent tes couleurs et deviennent plus fortes."
+     "Tes recrues portent tes couleurs : +6 % de points de vie et +3 à toutes leurs caractéristiques."
     ]
    ],
    "leg": [
     "Cape d'étoffe lunaire",
-    "Une cape qui porte ton motif, et des marchands qui te rachètent tout plus cher."
+    "Une cape qui porte ton motif, et des marchands qui te rachètent tout 50 % plus cher."
    ],
    "look": "Une chemise à tes couleurs, avec un vrai motif khmer.",
    "oui": "tu veux un héros unique, riche, et une escouade qui a de l'allure.",
@@ -1361,10 +1361,10 @@
      "name": "Bobine de rappel",
      "kind": "tmp",
      "n": 2,
-     "eff": "Ta première erreur de chaque combat fait deux fois moins mal, pendant 4 séances",
+     "eff": "Ta première erreur de chaque combat fait 50 % de dégâts en moins, pendant 4 séances",
      "icon": "e_rewind",
      "fx": {
-      "firstErr": 1
+      "firstCut": 0.5
      },
      "col": "#ffe08a"
     },
@@ -1395,10 +1395,10 @@
      "name": "Cœur de secours",
      "kind": "tmp",
      "n": 3,
-     "eff": "Une fois par combat, sous la moitié de ta vie, tu en récupères un quart, pendant 4 séances",
+     "eff": "Une fois par combat, sous la moitié de ta vie, tu récupères 25 % de tes points de vie, pendant 4 séances",
      "icon": "heart",
      "fx": {
-      "heal25": 1
+      "healLow": 0.25
      },
      "col": "#ff8a78"
     },

@@ -2379,7 +2379,7 @@ function runSession(cfg) {
     q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
     hp: cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
     seen: new Set(), skipAudio: 0, rage: combat ? TL.rage : 0, energy: combat ? TL.energy : 0, charges: charges0(), shield: combat && !!TL.shieldStart,
-    tElim: combat ? TL.elim : 0, tHeal: combat && !!TL.heal25, tCheat: combat && !!TL.cheatDeath, tOpen: combat ? TL.opener : 0, tOk: 0,
+    tElim: combat ? TL.elim : 0, tHeal: combat && (TL.heal25 ? .25 : 0) + (TL.healLow || 0), tCheat: combat && !!TL.cheatDeath, tOpen: combat ? TL.opener : 0, tOk: 0,
     tIgn: combat && !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && dungeonRun && DF.ign),
     tb: {}, mad: 0, madReady: false, judge: 0, invuln: 0, mute: 0, noAss: 0, guard: 0, demon: 0, adren: 0, poisonT: 0, swp: [], forceCrit: false, storm: false,
     fc: false, infuse: false, iceB: combat && TL.iceBarrier ? 1 : 0, crusUsed: false, streakSaved: false, lastErr: null, spirit: 0, wall: false, rgn: 0, revived: false, timer: null, api: null,
@@ -2724,7 +2724,7 @@ function runSession(cfg) {
     // Cauchemar (A2-02) : passé M.sec secondes, l'énoncé s'efface ; on répond de mémoire (pas pour un document à lire)
     if (mid === 'fade' && ['c', 'g', 'dlg', 'e', 'o'].includes(it.t)) {
       const fs = fadeIn(it, M.sec) + tAdd(it) + (TL.mechTime || 0);   // le temps de lire la question en entier
-      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fade>🌫️ ${esc(M.name)} : l'énoncé s'efface dans ${fs} s</div>`);
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fade>🌫️ ${esc(M.name)} : l'énoncé s'efface dans ${Math.round(fs)} s</div>`);
       later(() => { const e2 = $('#ex'); if (!e2 || $('.foot')) return; $$('.prompt, .bubble .km, .bubble .tr, .trline, .ctx, .bigq', e2).forEach(x => x.classList.add('faded')); floatText('🌫️ L\'énoncé s\'efface…'); }, fs * 1000);
     }
     if (S) sigShow(it, ex);
@@ -2740,10 +2740,10 @@ function runSession(cfg) {
       const fz = M.freeze ? Math.min(M.freezeMax || 6, M.freeze + (M.freezeStep || 0) * R.errs) : 0;   // le temps gelé est rendu
       sec += fz + tAdd(it) + (TL.mechTime || 0);
       const T = sec * 1000, t0 = Date.now();
-      ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ <span data-left>${sec} s</span></div>`);
+      ex.insertAdjacentHTML('afterbegin', `<div class="small muted center">⏱️ <span data-left>${Math.round(sec)} s</span></div>`);
       if (M.fade && ['c', 'g', 'dlg', 'e', 'o'].includes(it.t)) {
         const fs = fadeIn(it, M.fade) + tAdd(it);
-        ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fade>🌫️ ${esc(M.name)} : l'énoncé s'efface dans ${fs} s</div>`);
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-fade>🌫️ ${esc(M.name)} : l'énoncé s'efface dans ${Math.round(fs)} s</div>`);
         later(() => $('#ex')?.classList.add('faded'), fs * 1000);
       }
       if (fz) {
@@ -2796,7 +2796,7 @@ function runSession(cfg) {
     // Classe les mots, tiré contre un boss de donjon (sauf le dernier, qui a déjà son chrono) : à faire en temps limité
     if (cfg.sortT && it.t === 's') {
       const sec = Math.max(cfg.sortT, clock(it)) + tAdd(it), T = sec * 1000, t0 = Date.now();
-      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ Classe-les en ${sec} secondes !</div><div class="timer"><i data-stimer></i></div>`);
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">⏳ Classe-les en ${Math.round(sec)} secondes !</div><div class="timer"><i data-stimer></i></div>`);
       const tick = () => { if (R.dead || R.q[R.i] !== it || $('.foot')) return; const left = 1 - (Date.now() - t0) / T, bar = $('[data-stimer]'); if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button').forEach(b => b.disabled = true); answer(false, { answer: '', note: 'Temps écoulé : le classement n\'est pas fini.' }); } else R.tm.push(setTimeout(tick, 100)); };
       tick();
     }
@@ -2815,7 +2815,7 @@ function runSession(cfg) {
     }
     if (R.fx.roar === R.i - 1) {
       const sec = Math.max(calm(it), Math.round(8 * writeK(it))) + tAdd(it), T = sec * 1000, t0 = Date.now();
-      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🐻 Rugissement : ${sec} secondes !</div><div class="timer"><i data-rtimer></i></div>`);
+      ex.insertAdjacentHTML('afterbegin', `<div class="mflag">🐻 Rugissement : ${Math.round(sec)} secondes !</div><div class="timer"><i data-rtimer></i></div>`);
       const tick = () => { if (R.dead) return; const left = 1 - (Date.now() - t0) / T, bar = $('[data-rtimer]'); if (bar) bar.style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { $$('#ex button, #ex input').forEach(b => b.disabled = true); answer(false, { answer: answerText(it), note: 'Temps écoulé : la peur t\'a figé.' }); } else R.tm.push(setTimeout(tick, 100)); };
       tick();
     }
@@ -2984,7 +2984,7 @@ function runSession(cfg) {
     rehud();
   }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', heal25: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
@@ -3053,7 +3053,7 @@ function runSession(cfg) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
-      if (combat && TL.crusader && R.combo % 5 === 0) { R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .12)); R.forceCrit = true; setTimeout(() => floatText('✨ Croisé : +12 % de points de vie, prochain coup critique'), 350); }
+      if (combat && TL.crusRune && R.combo % 5 === 0) { R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .12)); R.forceCrit = true; setTimeout(() => floatText('✨ Croisé : +12 % de points de vie, prochain coup critique'), 350); }
       if (!info.skipped) { mission(c, 'ok', { t: ty }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
@@ -3164,7 +3164,7 @@ function runSession(cfg) {
           if (TL.pyro && ty === 'd' && firstTry) R.forceCrit = true;
           if (TL.stormStrike && isListen && firstTry) R.storm = true;
         }
-        if (R.tHeal && R.hp < R.hpMax / 2) { R.tHeal = false; const g = Math.round(R.hpMax * .25); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ ${talentName('heal25')} +${g} PV`, 'heal'), 300); }
+        if (R.tHeal && R.hp < R.hpMax / 2) { const g = Math.round(R.hpMax * R.tHeal); R.tHeal = 0; R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ ${talentName(TL.heal25 ? 'heal25' : 'healLow')} +${g} PV`, 'heal'), 300); }
         if (k.ability.kind === 'rage') R.rage = Math.min(100, R.rage + 25);
         if (k.ability.kind === 'energy') R.energy = Math.min(100, R.energy + 20 * (R.adren > 0 ? 2 : 1));
       }
@@ -3219,7 +3219,7 @@ function runSession(cfg) {
         if (mid === 'nova' && M.healOnErr) { R.bossHP = Math.min(R.bossMax, R.bossHP + M.healOnErr); tag = '🩸 Le boss se soigne'; }
         if (mid === 'nova' && M.shrink) R.shrink = M.shrink;
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
-        if (TL.firstErr && R.errs === 1) dmg = dmg / 2;
+        if (R.errs === 1) dmg *= (TL.firstErr ? .5 : 1) * (1 - Math.min(.9, TL.firstCut || 0));
         if (R.demon > 0) { dmg *= 2; tag = '😈'; }
         if (TL.madness) { R.mad++; if (R.mad >= TL.madness - (TL.madnessFast || 0)) { R.mad = 0; R.madReady = true; setTimeout(() => floatText('🌀 Folie chargée : frappe !'), 500); } }
         R.lastErr = { hp: R.hp, i: R.i, errs: R.errs - 1 };

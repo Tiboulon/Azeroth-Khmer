@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.132.2 — Métiers : chaque étoile a son avantage
+*28 décembre 2026*
+
+- Les étoiles d'une recette donnent chacune un avantage, affiché en chiffres sur sa fiche : un matériau de moins, puis jamais moins que Rare, puis la maîtrise.
+- Recette maîtrisée : rune 25 % plus forte (au lieu de 10 %), huile ou élixir 2 séances de plus, objet de combat un de plus, pièce toujours Épique.
+- Refaire une rune déjà posée, ou une huile encore active, ne peut plus l'affaiblir : la meilleure qualité reste.
+- La fiche montre ce que donnent Commun, Rare et Épique, et ce que ça change pour ton héros, au lieu d'un seul chiffre calculé en Rare.
+- Runes et huiles de temps, de pardon et de second souffle : la qualité et la maîtrise comptent maintenant pour de vrai. Rune de clairvoyance maîtrisée : deux fois par combat.
+- Onglet Runes : chaque rune affiche sa vraie force et ses étoiles.
+- Enchanteur à 225 : le bonus des recrues suit vraiment tes runes, +1 par rune posée, +2 si elle est épique.
+- Rune du Croisé et talent « Bouclier du croisé » du Paladin : chacun ne donnait pas que son propre effet. C'est corrigé.
+- Livre des règles : deux pages sur les étoiles et la qualité.
+
 ## 0.132.1 — La réputation de l'auberge se lit enfin bien
 *28 décembre 2026*
 

@@ -298,17 +298,25 @@ function craftedItem(k) {
   if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
   if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
 }
-// Étoiles d'une recette : une par réussite épique, trois au plus. Maîtrisée : un matériau de moins, et un effet plus fort ou plus long
+// Étoiles d'une recette : une par réussite épique, trois au plus. Chacune donne un avantage (voir perks dans craft.js) :
+// ★ un matériau de moins, ★★ jamais moins que Rare, ★★★ rune 25 % plus forte, 2 séances de plus, un exemplaire de plus ou pièce toujours épique
 export const craftSt = (c, id) => c.craft?.st?.[id] || 0;
+// Force d'une rune, d'une huile ou d'une potion : sa qualité (commun 80 %, rare 100 %, épique 120 %), puis la rune maîtrisée ou l'alchimiste confirmé
+export const fxK = (c, r, q, st = craftSt(c, r.id)) => [.8, 1, 1.2][q] * (r.kind === 'rune' && st >= 3 ? 1.25 : 1) * (r.kind === 'tmp' && c.craft.id === 'alch' && craftTier(c) >= 2 ? 1.25 : 1);
+const FLAT = { shieldStart: 1, elim: 1 };   // tout ou rien : la qualité n'y change rien
+export const craftFlat = r => Object.keys(r.fx || {}).every(k => FLAT[k]);
+export const fxAt = (c, r, q, st = craftSt(c, r.id)) => Object.fromEntries(Object.entries(r.fx || {}).map(([k, v]) => [k, k === 'elim' ? (r.kind === 'rune' && st >= 3 ? 2 * v : v) : FLAT[k] ? v : k === 'time' ? Math.round(v * fxK(c, r, q, st) * 10) / 10 : v * fxK(c, r, q, st)]));
+// Séances d'une huile, d'un élixir… : 4, une de plus ou de moins selon la qualité quand l'effet est tout ou rien, 2 de plus maîtrisée, 1 de plus avec « Huile longue »
+export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0);
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
 export function craftFx(c) {
   const k = c.craft, m = k && D.crafts?.crafts[k.id]; if (!m) return [];
-  const o = [], rec = id => m.rec.find(r => r.id === id), sc = (fx, f) => Object.fromEntries(Object.entries(fx).map(([a, v]) => [a, a === 'time' ? Math.max(1, Math.round(v * f)) : Number.isInteger(v) ? v : v * f])), Q = [.8, 1, 1.2], t = craftTier(c), b = c.bag || {};
-  if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(sc(rec(k.tmp.id).fx, Q[k.tmp.q] * (k.id === 'alch' && t >= 2 ? 1.25 : 1)));
+  const o = [], rec = id => m.rec.find(r => r.id === id), t = craftTier(c), b = c.bag || {};
+  if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(fxAt(c, rec(k.tmp.id), k.tmp.q));
   ['c_antid', 'c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 }));   // fabriqués, ou achetés au marchand de l'Atelier
   if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (k.legend) o.push({ phoenix: 1 }); }
   if (k.id === 'forge') { o.push({ sparks: 1 }); if (k.weap?.spec === 'weapon' && c.eq?.arme === 'cw') o.push({ crit: .03 }); }
-  if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(sc(rec(r.id).fx, Q[r.q] * (craftSt(c, r.id) >= 3 ? 1.1 : 1)))); if (t >= 3) o.push({ recruitStats: 5 }); if (k.legend) o.push({ crusader: 1 }); }
+  if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(fxAt(c, rec(r.id), r.q))); if (t >= 3) o.push({ recruitStats: Object.values(k.runes || {}).reduce((n, r) => n + (r.q === 2 ? 2 : 1), 0) }); if (k.legend) o.push({ crusRune: 1 }); }
   if (k.id === 'cout') { if (t >= 3) o.push({ recruitHp: .06, recruitStats: 3 }); if (k.legend) o.push({ sellK: .5 }); }
   if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); if (k.school) o.push({ school: k.school }); }
   return o;
@@ -904,7 +912,7 @@ export function talentsCheck(c) {
 }
 export const respecCost = c => levelOf(c.xp).level * 20;
 export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
-const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, okHeal: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, shieldStart: 0, heal25: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
+const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, okHeal: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, firstCut: 0, shieldStart: 0, heal25: 0, healLow: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
 /* ---------- Arbre d'Héritage (partie A2) : un point par unité A2 terminée ---------- */
 export const herAll = () => (D.heritage?.branches || []).flatMap(b => b.t.map((t, i) => ({ ...t, b: b.id, i })));
 export const herPts = c => { const n = D.units.filter(u => !isA1(u) && unitDone(c, u)).length; if (!c.ng) return n; c.ng.h0 ??= (c.her?.own || []).length; return Math.min(herAll().length || 12, c.ng.h0 + n); };   // NP+ : les talents hérités, plus un point par lettre
