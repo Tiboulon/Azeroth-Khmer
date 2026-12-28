@@ -4,12 +4,12 @@
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
 const VERSION = 'azk-0.136.0';
 /*<*/
-const BUILD = 'bb6b3182778c';
+const BUILD = 'fc058fa63cd1';
 const CORE = {
-  'css/app.css': '99fece591d43',
-  'dist/app.js': '4ff296e252d6',
+  'css/app.css': 'ba13437c9815',
+  'dist/app.js': '5e1580b1b1e6',
   'dist/data.json': 'd96a62828a8f',
-  'data/changelog.json': '97cbda17c7ae',
+  'data/changelog.json': '62c8112df349',
   'manifest.webmanifest': 'ea57b5870162',
   'fonts/almendra-latin-700-normal.woff2': 'aba0c79c81c2',
   'fonts/battambang-khmer-400-normal.woff2': 'f80dc2beba46',
@@ -42,7 +42,7 @@ const CORE = {
   'img/race/rock.webp': 'aacb74b4341e',
   'img/race/soir.webp': 'ba44100a4be3',
   'img/race/tree.webp': 'ac992f97d375',
-  'index.html': '59728ba6b9d6'
+  'index.html': 'a40eec0ed5f2'
 };
 const LAZY = {
   'img/mounts/angkor-A-p.webp': '7c18d6ad0546',

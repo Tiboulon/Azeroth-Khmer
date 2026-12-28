@@ -656,10 +656,10 @@ const styleOf = d => STYLES[d.style] ? d.style : 'pot';
 // Ces phrases sont affichées sur la fiche : elles décrivent les réglages des quatre gestes (contrôle : tests/t_etoiles.py)
 const lvD = (c, d) => { const s = stars(c, d); return s >= 3 ? 1 : s; };
 const LVD = {
-  pot: (s, n) => [`${n} ingrédients à doser, quantités en chiffres.`, `${n} ingrédients. Les quantités sont écrites en lettres, et la recette ne compte plus à ta place.`, 'Quantités en lettres, et le chef laisse un mot : deux changements à appliquer à la recette.'][s],
-  grill: s => ['8 ordres, 9 secondes pour réagir.', '9 ordres, 7 secondes pour réagir, et toujours un ingrédient à refuser.', '9 ordres, dont 3 doubles : deux gestes à retenir d\'un coup.'][s],
-  mortar: (s, n) => [`${n} mots à écrire, avec leur nom en français.`, `${n} mots à écrire, avec plus de pièges.`, `${n} mots donnés à l'oreille, sans leur nom en français, avec plus de pièges.`][s],
-  wok: s => ['4 consignes à remettre dans l\'ordre.', '5 consignes, avec un mot en trop dans chacune.', '6 consignes, avec deux mots en trop dans chacune.'][s]
+  pot: (s, n) => [`${n} ingrédients à doser, quantités en chiffres.`, `${n} ingrédients, quantités en lettres. Plus aucun compteur : à toi de retenir ce que tu as versé.`, 'Quantités en lettres, aucun compteur, et le chef laisse un mot : deux changements à appliquer à la recette.'][s],
+  grill: s => ['8 ordres, un geste à la fois.', '7 ordres, dont 4 doubles : écoute jusqu\'au bout, puis fais les deux gestes de mémoire.', '6 ordres, dont 3 doubles et 2 triples à retenir en entier, avec moins de temps pour réagir.'][s],
+  mortar: (s, n) => [`${n} mots à écrire, avec la voix et leur nom en français.`, `${n} mots donnés à l'oreille, sans leur nom en français, avec plus de pièges.`, `${n} mots à écrire de mémoire : juste leur nom en français, sans la voix, avec plus de pièges.`][s],
+  wok: s => ['4 consignes à remettre dans l\'ordre.', '5 consignes, avec deux mots en trop dans chacune.', '6 consignes, avec trois mots en trop dans chacune.'][s]
 };
 export const lvTextD = (c, d, s = lvD(c, d)) => LVD[styleOf(d)](s, 1 + d.pantry.length);
 const lvHTMLD = (c, d) => { const s = lvD(c, d); return `<p class="small center crlv"><b>Difficulté <span aria-label="${s + 1} sur 3">${[0, 1, 2].map(i => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</span></b>${esc(lvTextD(c, d))}</p>`; };
@@ -839,48 +839,56 @@ function grillGame(c, d) {
   const add = k => ({ a: 'add:' + k, km: 'ថែម' + pan[k][0], fr: `Ajoute : ${pan[k][1]}` }), no = k => ({ a: 'wait', km: Q.no[k], fr: `N'ajoute pas : ${pan[k][1]}. On laisse cuire` });
   const lv = lvD(c, d), T = { a: 'turn', km: turn[0], fr: turn[1] }, W = { a: 'wait', km: Q.wait[0], fr: Q.wait[1] }, [f1, f2] = shuffle([{ a: 'up', km: Q.up[0], fr: Q.up[1] }, { a: 'down', km: Q.down[0], fr: Q.down[1] }]);
   // un ingrédient sur trois n'est pas demandé (ou même refusé) ; on retourne deux fois, jamais de suite ; on finit par retirer du feu
-  // chaque ordre est une liste de gestes : un seul, ou deux à retenir d'un coup (à deux étoiles)
-  const ks = shuffle(d.pantry), one = x => [x], base = [add(ks[0]), add(ks[1]), f1, f2, lv || Math.random() < .6 ? no(ks[2]) : W];
+  // chaque ordre est une liste de gestes : un seul, ou deux et trois à retenir d'un coup (dès une étoile)
+  const ks = shuffle(d.pantry), one = x => [x], [k0, k1, k2] = [add(ks[0]), add(ks[1]), no(ks[2])], base = [k0, k1, f1, f2, Math.random() < .6 ? k2 : W];
   let seq;
-  if (lv < 2) { seq = shuffle([...base, ...(lv ? [W] : [])]); seq.splice(1 + Math.floor(Math.random() * 2), 0, T); seq.splice(4 + Math.floor(Math.random() * 3), 0, T); seq = seq.map(one); }
-  else { const all = [[T, add(ks[0])], [f1, add(ks[1])], [f2, T], one(no(ks[2])), one(W), one(T), one(add(ks[0])), one(f1)]; for (let n = 0; n < 60; n++) { seq = shuffle(all); if (seq.every((o, i) => !i || seq[i - 1].at(-1).a !== o[0].a)) break; } }   // jamais deux fois le même geste de suite
+  if (!lv) { seq = shuffle(base); seq.splice(1 + Math.floor(Math.random() * 2), 0, T); seq.splice(4 + Math.floor(Math.random() * 3), 0, T); seq = seq.map(one); }
+  else { const all = lv > 1 ? [[f1, k0, T], [T, k2, f2], [k1, T], [W, f1], [k2, k0]] : [[k0, T], [f1, k1], [T, f2], [k2, f1], [W], [k0]]; for (let n = 0; n < 200; n++) { seq = shuffle(all.map(o => shuffle(o))); if (seq.every((o, i) => !i || seq[i - 1].at(-1).a !== o[0].a)) break; } }   // jamais deux fois le même geste de suite
   seq.push([{ a: 'out', km: Q.out[0], fr: Q.out[1] }]);
   const BTN = [['turn', 'Retourner'], ['up', 'Monter le feu'], ['down', 'Baisser le feu'], ['wait', 'Laisser cuire'], ...d.pantry.map(k => ['add:' + k, pan[k][1][0].toUpperCase() + pan[k][1].slice(1)]), ['out', 'Retirer du feu']];
-  const LIM = () => (lv ? 7 : 9) + (seq[i]?.length > 1 ? 3 : 0);   // secondes pour réagir, une fois l'ordre entendu
+  const LIM = () => lv ? (lv > 1 ? 3 : 4) + (lv > 1 ? 2.5 : 3) * (seq[i]?.length || 1) : 9;   // secondes pour réagir, une fois l'ordre entendu
   const G = gameFrame(c, d, `<div class="gtime"><i></i></div>
     <div class="gorder"><button class="rsay big" data-again aria-label="Réécouter l'ordre">${icon('speaker', { frame: false, size: 26 })}</button><div class="gsaid" aria-live="polite"></div><button class="btn ghost small" data-read>Lire</button></div>
-    <div class="gbtns">${BTN.map(b => `<button class="gbtn" data-g="${b[0]}"><span class="dimg">${actSVG(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>`, 'Écoute le chef et fais le geste demandé. « Lire » montre l\'ordre, mais tu perds l\'étoile de ce plat.');
-  let i = 0, p = 0, busy = false, t = 0, read = false;   // p : gestes déjà faits dans un ordre double
+    <div class="gbtns">${BTN.map(b => `<button class="gbtn" data-g="${b[0]}"><span class="dimg">${actSVG(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>`, (lv ? 'Écoute l\'ordre jusqu\'au bout, puis fais les gestes de mémoire.' : 'Écoute le chef et fais le geste demandé.') + ' « Lire » montre l\'ordre, mais tu perds l\'étoile de ce plat.');
+  let i = 0, p = 0, busy = false, t = 0, read = false, held = 0, still = false;   // p : gestes déjà faits dans un ordre double ; held : le chef parle, on n'agit pas ; still : le temps attend la fin de sa phrase
   kit(c, 'grill', { dish: d, keys: [mainKey(d), ...d.pantry] });
-  const said = $('.gsaid'), tb = $('.gtime i'), tell = o => {
-    const L = o.slice(p); if (L.length === 1) { const v = say(L[0].km); if (v) { kitchen.talk(1); voiceEnd(600).then(() => kitchen.talk(0)); } return v; }
-    if (!L.every(x => hasAudio(x.km))) return false; kitchen.talk(1); speakSeq(L.map(x => x.km), k => { if (k < 0) kitchen.talk(0); }); return true;
+  // Dès une étoile, les boutons attendent que le chef ait tout dit : sinon il suffisait de faire chaque geste pendant qu'il parlait, sans rien retenir.
+  // fresh : nouvel ordre ou faute, le temps attend aussi ; une réécoute demandée, elle, prend sur le temps.
+  const said = $('.gsaid'), tb = $('.gtime i'), yours = () => { const n = seq[i]?.length || 0; if (lv && !read && !busy && !G.over) said.innerHTML = n > 1 ? `<span class="gmem">${seq[i].map((_, k) => `<i class="${k < p ? 'on' : ''}"></i>`).join('')}</span><span class="small">${p ? 'Et ensuite ?' : `À toi : ${n} gestes, dans l'ordre`}</span>` : '<span class="small">À toi !</span>'; };
+  const free = id => { if (held !== id) return; clearTimeout(ht); held = 0; still = false; kitchen.talk(0); $('.gbtns')?.classList.remove('held'); yours(); };
+  let ht = 0, hid = 0;
+  const tell = (o, fresh) => {
+    const L = o.slice(p).map(x => x.km), id = ++hid; if (L.length > 1 && !L.every(x => hasAudio(x))) return false;
+    if (lv && !read) { held = id; still = !!fresh; $('.gbtns').classList.add('held'); clearTimeout(ht); ht = setTimeout(() => free(id), 1500 + 2600 * L.length); if (fresh) said.innerHTML = '<span class="muted small">Le chef parle…</span>'; }
+    const end = () => { if (held) free(id); else if (id === hid) kitchen.talk(0); }; kitchen.talk(1);
+    if (L.length > 1) { speakSeq(L, k => { if (k < 0) end(); }); return true; }
+    const v = say(L[0]); if (v) voiceEnd(600).then(end); else { kitchen.talk(0); free(id); } return v;
   };
   const kmO = o => o.map(x => x.km).join(' '), frO = o => o.map((x, k) => k ? x.fr[0].toLowerCase() + x.fr.slice(1) : x.fr).join(', puis ');
   const show = o => { said.innerHTML = `<span class="km">${esc(kmO(o))}</span>${trLine(c, kmO(o))}`; };
   const next = () => {
     if (i >= seq.length) return G.end(true);
-    const o = seq[i]; G.count(i, seq.length); busy = false; said.innerHTML = '<span class="muted small">Le chef parle…</span>'; p = 0; t = o.length > 1 ? -3.2 : -1.6; if (!tell(o) || read) show(o);
+    const o = seq[i]; G.count(i, seq.length); busy = false; said.innerHTML = '<span class="muted small">Le chef parle…</span>'; p = 0; t = lv ? 0 : -1.6; if (!tell(o, true) || read) show(o);
   };
-  $('[data-again]').onclick = () => { if (!G.over && !busy) tell(seq[i]); };
-  $('[data-read]').onclick = async e => { if (read || G.over) return; read = G.read = true; e.target.remove(); $('.gst .hint').textContent = 'Lecture activée : tu peux réussir le plat, mais sans étoile.'; if (!busy) show(seq[i]); };
+  $('[data-again]').onclick = () => { if (!G.over && !busy && !held) tell(seq[i]); };
+  $('[data-read]').onclick = async e => { if (read || G.over) return; read = G.read = true; if (held) free(held); e.target.remove(); $('.gst .hint').textContent = 'Lecture activée : tu peux réussir le plat, mais sans étoile.'; if (!busy) show(seq[i]); };
   $$('[data-g]').forEach(b => b.onclick = () => {
-    if (G.over || busy) return; const o = seq[i], g = b.dataset.g;
+    if (G.over || busy) return; const o = seq[i], g = b.dataset.g; if (held) { flash(b, 'gwait'); return; }
     if (g === o[p].a) {
       sfx('ok'); flash(b, 'gok'); kitchen.act(g);
-      if (++p < o.length) { said.innerHTML = '<span class="muted small">Oui. Et ensuite ?</span>'; return; }
+      if (++p < o.length) { if (!read) yours(); return; }
       stopSeq(); busy = true; said.innerHTML = `<span class="km">${esc(kmO(o))}</span><span class="small muted">${esc(frO(o))}</span>`; i++; G.later(next, 1100);
-    } else { flash(b, 'gko'); if (!G.miss(`« ${kmO(o)} » = ${frO(o)}`)) { t = Math.min(t, 0); tell(o); } }
+    } else { flash(b, 'gko'); if (!G.miss(`« ${kmO(o)} » = ${frO(o)}`)) { t = Math.min(t, 0); tell(o, true); } }
   });
   let last = performance.now();
   const step = now => {
     if (G.over || !$('.gst')) return; const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (!busy && !document.querySelector('.modal-bg')) t += dt;
+    if (!busy && !(held && still) && !document.querySelector('.modal-bg')) t += dt;
     const lim = LIM(); tb.style.width = Math.max(0, 100 - Math.max(0, t) / lim * 100) + '%'; tb.classList.toggle('hot', t > lim * .65);
     if (t >= lim && !busy) { const o = seq[i]; if (G.miss(`« ${kmO(o)} » = ${frO(o)} (trop tard)`, true)) return; stopSeq(); busy = true; said.innerHTML = `<span class="km">${esc(kmO(o))}</span><span class="small muted">${esc(frO(o))}</span>`; i++; G.later(next, 1800); }
     G.raf = requestAnimationFrame(step);
   };
-  window.__azkCook = () => ({ s: 'grill', n: seq.length, i, o: seq[i]?.map(x => x.a), p, busy, lim: LIM() });
+  window.__azkCook = () => ({ s: 'grill', n: seq.length, i, o: seq[i]?.map(x => x.a), p, busy, lim: LIM(), held: !!held, t });
   next(); G.raf = requestAnimationFrame(step);
 }
 
@@ -892,15 +900,15 @@ const CTWIN = { 'ក': 'ត', 'ត': 'ក', 'ខ': 'ឆ', 'ឆ': 'ខ', 'គ': '
 const twinOf = x => { const v = [...x].find(ch => TWIN[ch]); if (v) return x.replace(v, TWIN[v]); return CTWIN[x[0]] ? CTWIN[x[0]] + x.slice(1) : null; };
 function mortarGame(c, d) {
   const mk = mainKey(d), M = mainOf(mk), words = shuffle([{ k: mk, km: M.km, fr: M.gloss || M.fr, col: M.color }, ...d.pantry.map(k => ({ k, km: P().pantry[k][0], fr: P().pantry[k][1], col: ING[k][1] }))]);
-  const pool = Object.values(P().pantry).flatMap(x => kmClusters(x[0])), lv = lvD(c, d);
-  const G = gameFrame(c, d, `<div class="gorder"><button class="rsay big" data-again aria-label="Réécouter le mot">${icon('speaker', { frame: false, size: 26 })}</button><div class="gsaid mword"></div>${lv > 1 ? '<button class="btn ghost small" data-read>Lire</button>' : ''}</div><div class="mslots" aria-live="polite"></div><div class="mtiles"></div>`, lv > 1 ? 'Écoute le mot autant de fois que tu veux, puis écris-le. « Lire » donne son nom en français, mais tu perds l\'étoile de ce plat.' : 'Écoute le mot et écris-le, morceau par morceau. Attention aux pièges.');
+  const pool = Object.values(P().pantry).flatMap(x => kmClusters(x[0])), lv = lvD(c, d), mem = lv > 1;   // une étoile : à l'oreille, sans le français ; deux : de mémoire, sans la voix
+  const G = gameFrame(c, d, `<div class="gorder"><button class="rsay big" data-again ${mem ? 'hidden' : ''} aria-label="Réécouter le mot">${icon('speaker', { frame: false, size: 26 })}</button><div class="gsaid mword"></div>${lv ? `<button class="btn ghost small" data-read>${mem ? 'Écouter' : 'Lire'}</button>` : ''}</div><div class="mslots" aria-live="polite"></div><div class="mtiles"></div>`, mem ? 'Écris le mot de mémoire. « Écouter » te donne la voix, mais tu perds l\'étoile de ce plat.' : lv ? 'Écoute le mot autant de fois que tu veux, puis écris-le. « Lire » donne son nom en français, mais tu perds l\'étoile de ce plat.' : 'Écoute le mot et écris-le, morceau par morceau. Attention aux pièges.');
   kit(c, 'mortar', { dish: d, keys: [mk, ...d.pantry], words });
   let i = 0, j = 0, miss = 0;
   const next = () => {
     if (i >= words.length) return G.end(true);
-    const w = words[i], cl = kmClusters(w.km); j = 0; miss = 0; G.count(i, words.length); const heard = say(w.km); kitchen.word(i);
+    const w = words[i], cl = kmClusters(w.km); j = 0; miss = 0; G.count(i, words.length); const heard = (!mem || G.read) && say(w.km); kitchen.word(i);
     const traps = [...new Set([...shuffle(cl).map(twinOf), ...shuffle(pool)])].filter(x => x && !cl.includes(x)).slice(0, (cl.length > 3 ? 2 : 3) + (lv ? 2 : 0));
-    const name = `${iimg(w.k, w.k.startsWith('fish_') ? 58 : 42)} <b>${esc(w.fr)}</b>`; $('.mword').innerHTML = lv > 1 && heard && !G.read ? '<span class="muted">Quel mot entends-tu ?</span>' : name; $('.mslots').innerHTML = cl.map(() => '<span></span>').join('');
+    const name = `${iimg(w.k, w.k.startsWith('fish_') ? 58 : 42)} <b>${esc(w.fr)}</b>`; $('.mword').innerHTML = lv === 1 && heard && !G.read ? '<span class="muted">Quel mot entends-tu ?</span>' : name; $('.mslots').innerHTML = cl.map(() => '<span></span>').join('');
     $('.mtiles').innerHTML = shuffle([...cl, ...traps]).map(x => `<button class="mt km" data-mt="${esc(x)}">${esc(x)}</button>`).join('');
     $$('[data-mt]').forEach(b => b.onclick = () => {
       if (G.over || j >= cl.length || b.disabled) return;
@@ -911,8 +919,8 @@ function mortarGame(c, d) {
     });
   };
   $('[data-again]').onclick = () => { if (!G.over && words[i]) say(words[i].km); };
-  if ($('[data-read]')) $('[data-read]').onclick = e => { if (G.over) return; G.read = true; e.target.remove(); $('.gst .hint').textContent = 'Lecture activée : tu peux réussir le plat, mais sans étoile.'; const w = words[i]; if (w) $('.mword').innerHTML = `${iimg(w.k, w.k.startsWith('fish_') ? 58 : 42)} <b>${esc(w.fr)}</b>`; };
-  window.__azkCook = () => ({ s: 'mortar', n: words.length, i, j, w: words[i] && kmClusters(words[i].km) });
+  if ($('[data-read]')) $('[data-read]').onclick = e => { if (G.over) return; G.read = true; e.target.remove(); $('.gst .hint').textContent = `${mem ? 'Écoute' : 'Lecture'} activée : tu peux réussir le plat, mais sans étoile.`; const w = words[i]; if (mem) { $('[data-again]').hidden = false; if (w && j < kmClusters(w.km).length) say(w.km); } else if (w) $('.mword').innerHTML = `${iimg(w.k, w.k.startsWith('fish_') ? 58 : 42)} <b>${esc(w.fr)}</b>`; };
+  window.__azkCook = () => ({ s: 'mortar', n: words.length, i, j, w: words[i] && kmClusters(words[i].km), voice: !$('[data-again]')?.hidden });
   next();
 }
 
@@ -921,8 +929,8 @@ function mortarGame(c, d) {
 const NOTRAP = ['ហើយ', 'រួច', 'ឲ្យ', 'ជា', 'ចូល', 'ឆា'], NOTIF = { 'លើ': /\bsur\b/, 'ស្ដើង': /\bfine/ };
 export const trapsOf = (d, s) => { const S = d.steps.map(x => x[0].split('|')), verbs = S.map(w => w[0]), w = s[0].split('|'); return [...new Set(S.flatMap(x => x.slice(1)))].filter(x => !verbs.includes(x) && !NOTRAP.includes(x) && !NOTIF[x]?.test(s[1]) && !w.some(y => y.includes(x) || x.includes(y))); };
 function wokGame(c, d) {
-  const lv = lvD(c, d), all = d.steps.map((s, k) => ({ w: s[0].split('|'), fr: s[1], k, x: shuffle(trapsOf(d, s)).slice(0, lv) })), steps = shuffle(all).slice(0, 4 + lv).sort((a, b) => a.k - b.k);   // quatre, cinq ou six consignes parmi six, dans l'ordre de la recette
-  const G = gameFrame(c, d, `<p class="wfr"></p><div class="wline km" aria-live="polite"></div><div class="mtiles wtiles"></div>`, lv ? `Touche les mots dans l'ordre. ${lv > 1 ? 'Deux mots sont' : 'Un mot est'} de trop.` : 'Touche les mots dans l\'ordre pour dire la consigne en khmer.');
+  const lv = lvD(c, d), all = d.steps.map((s, k) => ({ w: s[0].split('|'), fr: s[1], k, x: shuffle(trapsOf(d, s)).slice(0, lv && lv + 1) })), steps = shuffle(all).slice(0, 4 + lv).sort((a, b) => a.k - b.k);   // quatre, cinq ou six consignes parmi six, dans l'ordre de la recette
+  const G = gameFrame(c, d, `<p class="wfr"></p><div class="wline km" aria-live="polite"></div><div class="mtiles wtiles"></div>`, lv ? `Touche les mots dans l'ordre. ${lv > 1 ? 'Trois' : 'Deux'} mots sont de trop.` : 'Touche les mots dans l\'ordre pour dire la consigne en khmer.');
   kit(c, 'wok', { dish: d, keys: [mainKey(d), ...d.pantry] });
   let i = 0, j = 0, miss = 0;
   const next = () => {
@@ -1088,11 +1096,11 @@ function stove(c, d, order) {
   const pot = $('[data-pot]'), total = exp.reduce((a, x) => a + x.q, 0);
   kit(c, 'pot', { dish: d, keys: [mk, ...d.pantry], pot: () => { const a = $('[data-kit]')?.getBoundingClientRect(), b = pot.getBoundingClientRect(); return a && b.width ? { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height } : null; } });
   const put = [], inPot = {};
-  window.__azkCook = () => ({ s: 'pot', exp: exp.map(x => [x.k, x.q]), mods: note?.mods, rcnt: $$('.rcnt').length, qty: $('.rq')?.textContent });
+  window.__azkCook = () => ({ s: 'pot', exp: exp.map(x => [x.k, x.q]), mods: note?.mods, rcnt: $$('.rcnt').length, badge: $('.inpot')?.textContent, qty: $('.rq')?.textContent });
   const drop = (tile, k) => {
     if (over) return;
     put.push(k); inPot[k] = (inPot[k] || 0) + 1; sfx('ok'); kitchen.drop(k); kitchen.heat(.3 + .7 * Math.min(1, put.length / total));
-    let b = tile.querySelector('.inpot'); if (!b) { tile.insertAdjacentHTML('beforeend', '<em class="inpot"></em>'); b = tile.querySelector('.inpot'); } b.textContent = inPot[k];
+    let b = tile.querySelector('.inpot'); if (!b) { tile.insertAdjacentHTML('beforeend', '<em class="inpot"></em>'); b = tile.querySelector('.inpot'); } b.textContent = lv ? '✓' : inPot[k];   // dès une étoile, à toi de compter
     const l = $(`[data-need="${k}"] .rcnt`); if (l) l.textContent = `${inPot[k]}`;
   };
   // glisser-déposer au doigt : un clone suit le doigt, lâché au-dessus de la marmite = dans la marmite
@@ -1144,7 +1152,7 @@ async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false
   saveLocal(); await plated(d, ok, ok && !errs); if (!$('.panel.stove')) return; sfx(ok ? 'win' : 'ko'); if (ok) kitchen.stars(stars(c, d) - (star ? 1 : 0), stars(c, d));
   const need = ok && !d.bg ? UI.effortNeed?.(c, 'dish_' + d.id) : null;   // une caisse de l'Effort de guerre l'attend
   const go = await stoveResult(ok
-    ? `<h2>${esc(d.name)} ${starHTML(stars(c, d))}</h2>${star ? `<p style="color:var(--gold)"><b>${star === 3 ? 'Plat maîtrisé !</b> Tu peux maintenant le préparer en fournée, d\'un seul geste.' : `Une étoile de plus !</b> ${pardon ? 'Une faute, pardonnée grâce au Mortier d\'Angkor.' : 'Aucune faute.'} La prochaine fois, plus dur : ${esc(lvTextD(c, d)[0].toLowerCase() + lvTextD(c, d).slice(1))}`}</p>` : errs ? `<p class="small muted">${pot ? 'Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette' : read ? 'Réussi, avec l\'aide de « Lire »' : 'Réussi, avec quelques fautes'} : pas d'étoile cette fois.</p>` : ''}${!pot && bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : ck.sk >= P().cap ? `🍳 Cuisine au maximum pour l'instant (${P().cap})` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
+    ? `<h2>${esc(d.name)} ${starHTML(stars(c, d))}</h2>${star ? `<p style="color:var(--gold)"><b>${star === 3 ? 'Plat maîtrisé !</b> Tu peux maintenant le préparer en fournée, d\'un seul geste.' : `Une étoile de plus !</b> ${pardon ? 'Une faute, pardonnée grâce au Mortier d\'Angkor.' : 'Aucune faute.'} La prochaine fois, plus dur : ${esc(lvTextD(c, d)[0].toLowerCase() + lvTextD(c, d).slice(1))}`}</p>` : errs ? `<p class="small muted">${pot ? 'Les bonnes quantités, mais pas tout à fait dans l\'ordre de la recette' : read ? 'Réussi, avec un coup de pouce' : 'Réussi, avec quelques fautes'} : pas d'étoile cette fois.</p>` : ''}${!pot && bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small">${esc(d.eff)}${d.bg ? '' : ` · ${ck.pot ? 5 : 4} séances`}</p><p class="small">${r.gain ? `🍳 Cuisine +${r.gain}${fresh ? ' (nouvelle recette réussie : +3)' : ''}${tierMsg('cooking', r)}` : ck.sk >= P().cap ? `🍳 Cuisine au maximum pour l'instant (${P().cap})` : gray ? '🍳 Recette grise : trop facile pour toi, plus de points de Cuisine' : '🍳 Recette verte : pas de point cette fois'} ${colChip(sk, d)}</p>${msg}`
     : `<h2>Plat calciné…</h2><p>Une épaisse fumée noire. Au prochain combat, ta tête fumera encore un peu.</p>${bad.length ? `<ul class="small">${bad.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">Pas de point de Cuisine pour un plat raté.</p>`,
     need ? [{ t: `Porter à la caisse ${need.i + 1}`, cls: 'primary' }, { t: 'Manger maintenant' }, { t: 'Garder pour plus tard' }] : ok && !d.bg ? [{ t: 'Garder pour plus tard' }, { t: 'Manger maintenant', cls: 'primary' }] : [{ t: ok ? 'Au champ de bataille !' : 'Retour à la cuisine', cls: 'primary' }]);
   if (!$('.panel.stove')) return;

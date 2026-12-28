@@ -3,6 +3,21 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.136.0 — Métiers : des étoiles qui se méritent vraiment
+*28 décembre 2026*
+
+- Gril : les ordres doubles arrivent dès une étoile, les triples à deux. Les boutons attendent que le chef ait fini de parler : il faut retenir l'ordre entier, et non plus faire chaque geste pendant qu'il le dit.
+- Marmite : dès une étoile, plus aucun compteur ne t'aide.
+- Mortier : à une étoile, le mot se donne à l'oreille ; à deux, tu l'écris de mémoire, sans la voix.
+- Wok : deux mots en trop par consigne, puis trois.
+- Alchimiste : le sens des mots disparaît sur deux épreuves dès une étoile, et il y a plus de mots au choix à deux.
+- Forgeron : le métal refroidit vraiment plus vite, et à deux étoiles les deux trempes viennent à la fin, de mémoire.
+- Tailleur : à deux étoiles, tout se passe à l'oreille, avec deux réécoutes par consigne.
+- Ingénieur : un chrono plus court dès une étoile, et une ligne du manuel en trop à deux.
+- Tes étoiles sont conservées. Fiches des plats, des recettes et Livre des règles sont à jour.
+- Fiches de runes et d'huiles : l'effet s'écrit en fourchette (« 20 à 30 % plus cher »), selon la qualité de ton travail.
+- Cuisine : ton héros sort le plat du gril sur une planche et porte lui-même la cloche. Le plat ne lui coupe plus les bras.
+
 ## 0.136.0 — Une pastille dit ce qu'elle annonce
 *28 décembre 2026*
 
