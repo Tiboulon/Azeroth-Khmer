@@ -2147,16 +2147,35 @@ function startElite(u) {
   });
 }
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
-// Les questions déjà posées dans un combat de la même unité (élite, boss du donjon) passent en fin de file :
-// on ne revoit une question qu'une fois le stock épuisé. Mémoire gardée pour l'unité en cours seulement.
-const drawFight = (u, pool, n, prefer) => {
-  const c = me(), seen = (c.seenF && c.seenF.u === u.id) ? c.seenF : (c.seenF = { u: u.id, k: [] });
-  const all = poolAll(u, pool, prefer), old = new Set(seen.k);
-  const fresh = all.filter(it => !old.has(it.key)), used = all.filter(it => old.has(it.key));
-  used.sort((a, b) => seen.k.indexOf(a.key) - seen.k.indexOf(b.key));   // les plus anciennes d'abord
-  const order = [...fresh, ...used], items = order.slice(0, n);
-  seen.k = [...seen.k.filter(k => !items.some(it => it.key === k)), ...items.map(it => it.key)].slice(-300);
-  saveLocal();
+// Mémoire des questions vraiment posées en combat (les 900 dernières, toutes unités confondues) : élite, donjon, reprise après une
+// mort et Gantelet se partagent le même stock, et une question ne revient qu'une fois tout le reste épuisé.
+const ASKED = /^(script\.old\.)?(a\d-\d\d|r-\w+)\./;
+const seenOf = c => { if (!Array.isArray(c.seenF?.k)) c.seenF = { k: [] }; delete c.seenF.u; return c.seenF; };
+const askedNow = (c, key) => { if (!ASKED.test(key || '')) return; const S = seenOf(c); S.k = S.k.filter(k => k !== key); S.k.push(key); if (S.k.length > 900) S.k = S.k.slice(-900); };
+// Une écoute dont la voix n'est pas encore prête (juste après une mise à jour) attend son tour
+const spoken = L => hasAudio('ទេ') ? L.filter(x => !['l', 'd'].includes(x.t) || hasAudio(x.say)) : L;
+// Range une liste : jamais posées d'abord (dans l'ordre reçu), puis les plus anciennes
+const unseenFirst = (c, L) => { const at = new Map(seenOf(c).k.map((k, i) => [k, i])); return [L.filter(x => !at.has(x.key)), L.filter(x => at.has(x.key)).sort((a, b) => at.get(a.key) - at.get(b.key))]; };
+const askOf = (x, pre = '') => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${pre}${x.id}.${q.id}.x${i}` }))).filter(it => it.t !== 'p' && it.t !== 't');
+// Déjà appris ailleurs : les évaluations des unités précédentes, les plus proches d'abord
+function learnedBefore(c, u) {
+  if (u.raid) return [];
+  const before = D.units.filter(x => x.id < u.id).reverse(), old = before.flatMap(x => shuffle([...askOf(x), ...(act2(x) ? baseExam(x) : [])]));
+  // Nouvelle Partie+, acte 1 : la même unité et les précédentes de la première partie. En Hardcore, seulement les questions sans consigne en français
+  const cl = modeOf(c) === 'classic', base = u.ng && isA1(u) ? (D.base?.units || []).filter(x => x.id <= u.id).reverse().flatMap(x => shuffle(askOf(x, 'script.old.').filter(it => cl || ['d', 'dlg', 'g'].includes(it.t)))) : [];
+  return [...old, ...base];
+}
+// Les exercices des leçons de l'unité, jamais posés en combat (les dictées sont déjà dans le stock ; ni paires, ni classements, ni mots à écrire)
+const lessonPool = u => shuffle(u.quests.flatMap(q => q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` }))).filter(it => ['c', 'l', 'g', 'dlg', 'o', 'e', 'num'].includes(it.t)));
+// Les n questions d'un combat, puis sa réserve. Ordre : le thème du boss, le reste de l'unité ; ensuite, une question d'une unité
+// précédente sur deux, l'autre venant des leçons de l'unité ; et seulement quand tout a été posé, les plus anciennes. taken : questions déjà promises à un autre boss du Gantelet.
+const drawFight = (u, pool, n, prefer, taken = null) => {
+  const c = me(), free = L => spoken(taken ? L.filter(x => !taken.has(x.key)) : L);
+  const all = poolAll(u, pool, prefer), has = new Set(all.map(x => x.key)), rest = poolAll(u, [...u.quests.map(q => q.id), ...(act2(u) ? ['+a2'] : [])], prefer).filter(x => !has.has(x.key));
+  const [f1, o1] = unseenFirst(c, free(all)), [f2, o2] = unseenFirst(c, free(rest)), [f3, o3] = unseenFirst(c, free(learnedBefore(c, u))), [f4, o4] = unseenFirst(c, free(lessonPool(u))), mix = [];
+  for (let i = 0; i < f4.length; i++) mix.push(f4[i], f3[i]);
+  const order = [...f1, ...f2, ...mix.filter(Boolean), ...(u.ng ? f3.slice(f4.length) : []), ...unseenFirst(c, [...o1, ...o2, ...o4])[1], ...(u.ng ? [] : f3.slice(f4.length)), ...o3], items = order.slice(0, n);
+  items.forEach(x => taken?.add(x.key));
   return { items: shuffle(items), reserve: order.slice(n) };
 };
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
@@ -2166,6 +2185,7 @@ window.__azkBoss = (uid, i) => { const u = [...D.units, ...D.raidUnits].find(x =
 window.__azkUnit = uid => unitView(uid);
 window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
 window.__azkBG = id => bgView(id);
+window.__azkDraw = { drawFight, askedNow };
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
 // coût de base d'une erreur (avant la puissance du combat) ; l'Esprit et l'Agilité aident à tenir
 const ERR_DMG = 23;
@@ -2217,7 +2237,7 @@ function bossStartHP(c, did) {
 }
 // Questions des unités d'A2 déjà faites (mécanique « exam »)
 const hasMech = (b, id) => b.mechanic?.id === id || !!b.mechanic?.list?.some(m => m.id === id);
-const oldA2 = u => (u.ng ? D.base.units : D.units).filter(x => !isA1(x) && x.id < u.id).flatMap(x => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${x.id}.${q.id}.x${i}`, code: x.code })))).filter(it => ['c', 'g', 'l', 'dlg'].includes(it.t));
+const oldA2 = u => unseenFirst(me(), shuffle(spoken((u.ng ? D.base.units : D.units).filter(x => !isA1(x) && x.id < u.id).flatMap(x => x.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${x.id}.${q.id}.x${i}`, code: x.code })))).filter(it => ['c', 'g', 'l', 'dlg'].includes(it.t))))).flat();
 function startBoss(u, b) {
   goPart(partOfUnit(u));
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
@@ -2316,7 +2336,7 @@ function startGauntlet(u) {
     ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
     if (x === 2) { buyPotion(c); return startGauntlet(u); }
     if (x !== 1) return;
-    const rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: hasMech(b, 'exam') ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer) }));
+    const taken = new Set(), rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: hasMech(b, 'exam') ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer, taken) }));
     await gauntletFx({ next: rush[0].boss, n: 0, total: L, heal: 0, did, desc: b0desc(rush[0], u) });
     const { boss, ...one } = rush[0];
     runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: RUSH.breath, ...one, boss, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
@@ -2549,7 +2569,7 @@ function runSession(cfg) {
     }
     // Salle de classe (Gandling) : toutes les M.every questions, une question d'une unité précédente de l'A2
     if (mid === 'exam' && R.i > 0 && R.i % M.every === 0 && !R.q[R.i]?._ex && cfg.old?.length) {
-      const j = Math.floor(Math.random() * cfg.old.length), x = cfg.old.splice(j, 1)[0];
+      const j = Math.max(0, cfg.old.findIndex(notYet)), x = cfg.old.splice(j, 1)[0];
       R.requeued.add(x.key); R.q.splice(R.i, 0, { ...prep(x), key: x.key, _ex: x.code });
     }
     // Farces : une fausse réponse de plus, prise dans une autre question du même genre
@@ -2890,7 +2910,7 @@ function runSession(cfg) {
       case 'vanish': {
         // la question suivante devient une phrase à remettre en ordre, prise dans la réserve (sinon plus loin dans la file)
         const res = cfg.reserve || [];
-        let o = null, ri = res.findIndex(x => x.t === 'o');
+        let o = null, ri = res.findIndex(x => x.t === 'o' && notYet(x));
         if (ri >= 0) o = prep(res.splice(ri, 1)[0]);
         else { const qi = R.q.findIndex((x, i) => i > R.i + 1 && x.t === 'o'); if (qi >= 0) o = R.q.splice(qi, 1)[0]; }
         if (o) R.q.splice(R.i + 1, 0, { ...o, camo: true }); else strike(23, '🗡️ Attaque surprise', inAns);
@@ -3081,7 +3101,7 @@ function runSession(cfg) {
     }
     if (combat && R.flag === 'gaze' && !R.gazeOff && !info.silent) { hurt(M.dmg, true); setTimeout(() => floatText(`👁️ Trop tôt ! −${sc(M.dmg)}`), 200); }
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? (combat && R.bossHP > 0 ? refill() : end(true)) : show(); }
-    R.seen.add(it.key);
+    R.seen.add(it.key); if (combat) askedNow(c, it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false, crus = false;   // crus : la Rune du Croisé vient de se charger, pour le coup d'après
     const dt = (Date.now() - R.qt) / 1000, firstTry = !R.requeued.has(it.key) && !info.skipped, wasMissed = R.missed.has(it.key);
@@ -3299,9 +3319,11 @@ function runSession(cfg) {
 
   // En combat, s'il reste des points de vie au boss mais plus de questions : d'abord des questions neuves de la réserve,
   // et seulement quand la réserve est vide, les questions ratées (puis tout le lot).
+  // ni déjà répondue, ni dans la file, ni promise à un boss suivant du Gantelet
+  function notYet(x) { return !R.seen.has(x.key) && !R.q.some(y => y.key === x.key) && !(cfg.rush || []).slice(R.bossN + 1).some(b => b.items.some(y => y.key === x.key)); }
   function refill() {
-    const res = cfg.reserve || [];
-    let add = res.splice(0, R.bossHP);
+    const res = cfg.reserve || [], add0 = []; while (res.length && add0.length < R.bossHP) { const x = res.shift(); if (notYet(x)) add0.push(x); }
+    let add = add0;
     if (!add.length) { const missed = cfg.items.filter(x => R.missed.has(x.key)); add = (missed.length ? missed : cfg.items).slice(0, R.bossHP); }
     R.q.push(...add.map(prep)); show();
   }
@@ -3695,14 +3717,12 @@ const RAID_TYPES = { mots: ['c', 't', 's', 'e'], oral: ['l', 'dlg', 'd'], gram: 
 // On ne revoit une question du raid qu'une fois le stock épuisé, et un combat ne demande pas trop d'écriture au clavier.
 function drawRaid(u, b, n) {
   const c = me(), r = u.raid, plus = b.pool[0].endsWith('+'), T = RAID_TYPES[b.pool[0].replace('+', '')] || RAID_TYPES.tout;
-  const mem = c.seenF && c.seenF.u === u.id ? c.seenF : (c.seenF = { u: u.id, k: [] }), rank = k => mem.k.indexOf(k);
-  const order = L => { const s = shuffle(L); return [...s.filter(x => rank(x.key) < 0), ...s.filter(x => rank(x.key) >= 0).sort((a, z) => rank(a.key) - rank(z.key))]; };
+  const order = L => unseenFirst(c, shuffle(spoken(L))).flat();
   const fresh = order(r.new.map((it, i) => ({ ...it, key: `${u.id}.n.x${i}` })).filter(it => T.includes(it.t)));
   const old = order(r.units.flatMap(id => [...(D.unitById[id]?.quests.flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${id}.${q.id}.x${i}` }))) || []), ...(act2(D.unitById[id]) ? baseExam(D.unitById[id]) : [])]).filter(it => T.includes(it.t)));
   const k = Math.min(fresh.length, plus ? n : Math.ceil(n / 3)), maxW = Math.ceil(n / 4);
   let w = 0; const items = [], rest = [];
   for (const it of [...fresh.slice(0, k), ...old, ...fresh.slice(k)]) { const wr = ['t', 'd'].includes(it.t); if (items.length < n && (!wr || w < maxW)) { items.push(it); if (wr) w++; } else rest.push(it); }
-  mem.k = [...mem.k.filter(x => !items.some(it => it.key === x)), ...items.map(it => it.key)].slice(-300); saveLocal();
   return { items: shuffle(items), reserve: rest };
 }
 const setIdOf = (c, r) => r.set ? `${r.set}_${c.cls}` : null;

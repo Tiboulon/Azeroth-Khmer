@@ -221,6 +221,34 @@ def hardcore():
 
 lots('lettres', 'សំបុត្រទាំង ១២', 'Les 12 lettres', lettres())
 lots('scenes', 'សាច់រឿង', 'Les scènes', scenes())
+
+
+# Questions de combat ajoutées le 29 décembre 2026 (« nv » dans data/units) : la phrase juste et son sens, puis les énoncés khmers du mode Hardcore
+def donjons():
+    main, ask = [], []
+    for u in sorted(UNITS, key=lambda x: x['id']):
+        for q in u['quests']:
+            for x in (y for y in q.get('exam', []) if y.get('nv')):
+                w, t, k = f"{u['code']} · {q['title']}", x['t'], x.get('km') or {}
+                if t == 'c':
+                    main.append((x['a'], x['q'], w)); ask.append((f"{k['q']}\n→ {x['a']}", x['q'], w))
+                elif t == 'l':
+                    main.append((x['say'], f"{x['q']} → {x['a']}", w)); ask.append((f"{k['q']}\n→ {k['a']}", f"{x['q']} → {x['a']}", w))
+                elif t == 'g':
+                    main.append((x['q'].replace('___', x['a']), x['fr'], w))
+                elif t == 'dlg':
+                    main.append((f"– {x['line']}\n– {x['a']}", x['fr'], w))
+                elif t == 'o':
+                    main.append((' '.join(x['words']), x['fr'], w)); ask.append((f"{k['fr']}\n→ {' '.join(x['words'])}", x['fr'], w))
+                elif t == 'e':
+                    main.append((x['fix'], x['ctx'], w)); ask.append((f"{k['ctx']}\n→ {x['fix']}", x['ctx'], w))
+                elif t == 'd':
+                    main.append((x['say'], '', w))
+    return main, ask
+
+
+DJ = donjons()
+group('donjon', 'សំណួរប្រយុទ្ធថ្មី', 'Nouvelles questions de donjon', DJ[0])
 group('exam', 'ប្រឡង DELK', 'Examens', [*exam('exam/a2.json', 'DELK A2'), *exam('exam/a1.json', 'DELK A1'), *preps()])
 def peuples():
     for r in J('wow/classes.json')['races'].values():
@@ -272,6 +300,7 @@ SV = J('wow/souvenirs.json')
 group('souv', 'អនុស្សាវរីយ៍', 'Souvenirs des personnages', [(m['km'], m['fr'], f"{m['n']} · {next(e['title'] for e in SV['ev'] if e['id'] == m['ev'])}") for m in SV['mem']] + [(e['km'], e['title'], 'Titre de page') for e in SV['ev']], 12)
 group('says', 'សម្ដីតួអង្គ', 'Répliques des personnages', says(), 12)
 group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNITS) for x in sentences(u)])
+group('donjonH', 'សំណួរប្រយុទ្ធថ្មី (Hardcore)', 'Questions de donjon du mode Hardcore', DJ[1])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
 group('menu', 'ម៉ឺនុយ (Hardcore)', 'Menus du mode Hardcore', hardcore(), 20)
 out = os.path.join(ROOT, 'data/relecture.json')
