@@ -1,10 +1,11 @@
 // Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
 // Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
 import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard } from './core.js';
-import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, fxAt, craftFlat, craftSess, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx, featOpen, bastionOpen, profOpen } from './game.js';
+import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, fxAt, craftFlat, craftSess, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx, featOpen, bastionOpen, profOpen, echoOf, echoKey } from './game.js';
 import { icon } from './icons.js';
 import { judgeLetter, loadFont } from './write.js';
 import { coach } from './path.js';
+import { echoLine, echoWay, echoFair, echoUp, pocket } from './echo.js';
 
 let UI = {};
 export const setCraftUI = o => { UI = o; };
@@ -28,7 +29,7 @@ export function fairView(c, id) {
   document.body.dataset.f = c.faction;
   $('#app').innerHTML = `<div class="fair" style="--c:${m.b}"><div class="fhero"><button class="btn ghost small" data-fback>← Métiers</button><p class="fone">Un seul métier pour toute la partie. Essaie-les, puis choisis.</p><div class="fbig">${bare(m.ic, m.b, 150)}</div>${Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 8) % 96}%;--s:${6 + i % 4 * 2}px;--d:${3 + i % 5}s;--w:${-i * .7}s"></i>`).join('')}<div class="ft"><h1>${m.nm}</h1><p>${m.who}</p></div></div>
     <nav class="frail">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}" aria-pressed="${x.k === stand}">${bare(x.ic, 'currentColor', 28)}${x.short}</button>`).join('')}</nav>
-    ${no ? `<p class="legn">${bare('crown', '#ffd24a', 20)}<span>${esc(c.ng.rival.name)} a mené ce métier jusqu'au bout, et t'a laissé un cadeau : <b>${esc(D.prof.legs[stand].name)}</b>. Ta main cherche déjà autre chose : choisis un autre métier.</span></p>` : ''}<p class="fq">${m.q}</p>
+    ${no ? `<p class="legn">${bare('crown', '#ffd24a', 20)}<span>${esc(c.ng.rival.name)} a mené ce métier jusqu'au bout, et t'a laissé un cadeau : <b>${esc(D.prof.legs[stand].name)}</b>. Ta main cherche déjà autre chose : choisis un autre métier.</span></p>` : ''}<p class="fq">${m.q}</p>${no ? '' : echoFair(c, stand)}
     <h2>Ce que tu feras à l'atelier</h2><div class="fbox"><ol>${m.jeu.map(x => `<li>${x}</li>`).join('')}</ol><div class="fneed">${m.need.map(([i, t]) => `<div>${bare(i, m.b, 22)}<span>${t}</span></div>`).join('')}</div></div>
     <h2>Ce que tu deviendras</h2>${ladder(m, 0)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>
     <h2>Est-ce pour toi ?</h2><div class="ffit"><div><b>Oui, si</b> ${m.oui}</div><div><b>Réfléchis, si</b> ${m.non}</div></div>
@@ -82,6 +83,7 @@ export function craftView(c, tb) {
   if (!c.craft) return fairView(c);
   if (tb) ctab = tb; const k = c.craft, m = X(k.id), cap = craftCap(c), tier = craftTier(c), nx = [75, 150, 225, 300].find(x => k.sk < x) || 300; orders(c);
   const B = bLevel(c, 'forge'); if (B && !k.day.stock) { k.day.stock = 1; const n = B >= 3 ? 3 : 2, key = modeOf(c) && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; saveLocal(); setTimeout(() => toast(`Atelier : ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])}`), 300); }
+  const pk = pocket(c); if (pk) setTimeout(() => toast(pk, 3600), 900);
   const extra = { alch: [['book', 'Carnet']], forge: [['own', 'Arme'], ['book', 'Recueil']], ench: [['own', 'Runes'], ['book', 'Codex']], cout: [['own', 'Tenue'], ['book', 'Clients']], inge: [['own', 'Gadgets'], ['book', 'Machines']] }[k.id];
   const body = ctab === 'way' ? wayHTML(c, m) : ctab === 'own' || ctab === 'book' ? ownHTML(c, m) : recHTML(c, m);
   page(c, `<div class="cratelier" style="--c:${m.b}"><button class="btn ghost small" data-pback>← Métiers</button>
@@ -105,7 +107,7 @@ function recHTML(c, m) {
     ${k.sk >= 75 ? `<button class="crchef ${chefDue(c) ? '' : 'done'}" data-chef ${chefDue(c) ? '' : 'disabled'}>${bare('podium', '#ffd24a', 34)}<span class="grow"><b>Chef-d'œuvre de la semaine</b><small>${chefDue(c) ? 'Plus long, plus dur, sans matériaux. +10 points et de quoi remplir ta réserve.' : 'Réussi. Le prochain arrive lundi.'}</small></span></button>` : ''}
     ${L.length > ord.length ? `<h3>Mes recettes <small class="muted">${L.filter(r => craftSt(c, r.id) >= 3).length} maîtrisée${L.filter(r => craftSt(c, r.id) >= 3).length > 1 ? 's' : ''} sur ${X(k.id).rec.filter(starred).length}</small></h3>${chips ? `<div class="crchips">${[['', 'Toutes'], ...KG, ['star', 'À maîtriser']].map(([a, b]) => `<button data-crk="${a}" class="${rkind === a ? 'on' : ''}">${b}</button>`).join('')}</div>` : ''}<div class="crlist">${mine.map(r => tile(r)).join('') || '<p class="small center muted">Rien ici pour l\'instant.</p>'}</div>` : ''}${nxt ? `<p class="small center muted">Prochaine recette à ${nxt.lvl} : ${esc(nxt.name)}.</p>` : ''}`;
 }
-const wayHTML = (c, m) => `${ladder(m, c.craft.sk)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>`;
+const wayHTML = (c, m) => `${echoWay(c)}${ladder(m, c.craft.sk)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>`;
 // Où trouver ses matériaux : [icône, couleur, source, précision, quantité]. Seulement ce que le héros connaît déjà.
 const noble = c => !!modeOf(c) && c.craft.sk >= 120;   // l'acte 2 donne alors le second matériau
 export function matSources(c) {
@@ -143,7 +145,7 @@ async function recSheet(c, r) {
   const small = (t, k = 'muted') => `<p class="small center ${k}">${t}</p>`;
   const head = `<div class="crtop">${icon(r.icon, { size: 60, color: r.col || m.b, bg: '#1c1712' })}<div><h2>${esc(r.name)}</h2>${starred(r) ? starHTML(st) : ''}${r.fam ? `<small style="color:${m.b}">Grammaire : ${esc(D.runes.fam[r.fam])}</small>` : ''}</div></div>`;
   const note = [act && (act.r.id === r.id ? `Déjà en cours : encore ${act.n}` : `L'effet commence tout de suite et remplace : ${esc(act.r.name)}, encore ${act.n}`), old && old.id !== r.id && `Remplace : ${esc(recOf(c, old.id)?.name || '')}`, own && `Déjà en réserve : ${own}`].filter(Boolean).join(' · ');
-  const i = await modal(`${head}<p class="center creff">${esc(starred(r) ? effAt(c, r, minQ(r, st), st, 2) : effAt(c, r, 1)).replace(/(\d) (?=%|à \d)/g, '$1\u00a0').replace(/\u00a0à (?=\d)/g, '\u00a0à\u00a0')}</p>${qualHTML(c, r)}${nowFx(c, r)}${note ? small(note + '.') : ''}${perksHTML(c, r)}${lvHTML(c, r)}${small(`Coût : ${n} × ${esc(mt[0])} <span class="${ok ? 'ok' : 'ko'}">(tu en as ${have})</span>${swap ? `<br>${swap} × ${esc(m.mat[1][0])} complète${swap > 1 ? 'nt' : ''} le reste.` : ''}${ok ? '' : `<br><span class="ko">Il t'en manque ${n - haveK(c, r)}.</span>`}`, '')}`, ok ? [{ t: 'Au travail !' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Où en trouver ?' }, { t: 'Plus tard', c: 'ghost' }]);
+  const i = await modal(`${head}<p class="center creff">${esc(starred(r) ? effAt(c, r, minQ(r, st), st, 2) : effAt(c, r, 1)).replace(/(\d) (?=%|à \d)/g, '$1\u00a0').replace(/\u00a0à (?=\d)/g, '\u00a0à\u00a0')}</p>${qualHTML(c, r)}${echoLine(c, r, r.kind === 'gear' ? [minQ(r, st), 2].map(q => item(gearKey(c, r, q)).echoN) : null)}${nowFx(c, r)}${note ? small(note + '.') : ''}${perksHTML(c, r)}${lvHTML(c, r)}${small(`Coût : ${n} × ${esc(mt[0])} <span class="${ok ? 'ok' : 'ko'}">(tu en as ${have})</span>${swap ? `<br>${swap} × ${esc(m.mat[1][0])} complète${swap > 1 ? 'nt' : ''} le reste.` : ''}${ok ? '' : `<br><span class="ko">Il t'en manque ${n - haveK(c, r)}.</span>`}`, '')}`, ok ? [{ t: 'Au travail !' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Où en trouver ?' }, { t: 'Plus tard', c: 'ghost' }]);
   if (i === 0) ok ? make(c, r) : matsView(c);
 }
 // Ce que l'effet change aujourd'hui pour ce héros, en chiffres
@@ -187,7 +189,7 @@ export function perks(c, r) {
 }
 const perksHTML = (c, r) => { const st = craftSt(c, r.id); return !starred(r) ? '' : `<div class="crperk"><h3>${st >= 3 ? 'Recette maîtrisée' : 'Une étoile par réussite épique'}</h3>${perks(c, r).map((t, i) => `<p class="${i < st ? 'on' : i === st ? 'nx' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${esc(t)}</span><i>${i < st ? '✓' : i === st ? 'à gagner' : ''}</i></p>`).join('')}</div>`; };
 const sum = s => Object.values(s || {}).reduce((a, v) => a + v, 0);
-const gearKey = (c, r, q) => `cr:${c.craft.id}:${r.id}:${Math.min(levelOf(c.xp).level, r.lvl <= 75 ? 32 : r.lvl <= 130 ? 38 : 60)}:${q}:b`;
+const gearKey = (c, r, q) => `cr:${c.craft.id}:${r.id}:${Math.min(levelOf(c.xp).level, r.lvl <= 75 ? 32 : r.lvl <= 130 ? 38 : 60)}:${q}:b${echoKey(c)}`;
 const bandOf = lv => lv < 75 ? 1 : lv < 150 ? 2 : lv < 225 ? 3 : 4;
 
 async function make(c, r, chef) {
@@ -225,7 +227,7 @@ async function make(c, r, chef) {
 }
 async function reward(c, r, g, dbl) {
   const k = c.craft, q = g.q;
-  if (r.kind === 'bag') { const n = bagN(c, r, q) + (dbl ? [1, 2, 3][q] : 0); c.bag[r.bag] = (c.bag[r.bag] || 0) + n; return `${n} × ${esc(r.name)}${dbl ? ' (l\'Atelier double la mise)' : ''}. ${['pvp', 'elixir', 'whet'].includes(r.bag) ? 'À utiliser avant une bataille.' : 'À utiliser en combat.'}`; }
+  if (r.kind === 'bag') { const ec = echoOf(c) && Math.random() < D.echo.bag ? 1 : 0, n = bagN(c, r, q) + (dbl ? [1, 2, 3][q] : 0) + ec; c.bag[r.bag] = (c.bag[r.bag] || 0) + n; return `${n} × ${esc(r.name)}${dbl ? ' (l\'Atelier double la mise)' : ''}${ec ? ' (dont un par réminiscence)' : ''}. ${['pvp', 'elixir', 'whet'].includes(r.bag) ? 'À utiliser avant une bataille.' : 'À utiliser en combat.'}`; }
   const was = already(c, r), Q = Math.max(q, was?.q ?? 0);   // refaire la même : elle garde sa meilleure qualité
   if (r.kind === 'tmp') { k.tmp = { id: r.id, q: Q, left: Math.max(was?.left || 0, craftSess(c, r, q) + (dbl ? 4 : 0)) }; const e = effAt(c, r, Q); return `Actif tout de suite${k.tmp.left > 4 ? `, pour ${k.tmp.left} séances` : ''} : ${esc((e[0].toLowerCase() + e.slice(1)).replace(/,? pendant \d+ séances/, '').replace('champ de bataille : ', 'en champ de bataille, '))}.`; }
   if (r.kind === 'gear') { const key = gearKey(c, r, q), it = item(key); if (c.inv.includes(key)) { c.bag.cr1 = (c.bag.cr1 || 0) + 1; return 'Tu avais déjà exactement la même pièce : un matériau de rendu.'; } giveItem(c, key); return `<b class="q${it.q}">${esc(it.name)}</b> · ${sum(it.stats)} points${c.eq[it.slot] === key ? ', portée tout de suite' : ', rangée dans ton sac'}.`; }
@@ -240,7 +242,7 @@ async function reward(c, r, g, dbl) {
 }
 async function tierUp(c, m, t) {
   sfx('epic'); const [a, b] = t >= 4 ? m.leg : m.lad[t - 1], T = m.titles[t];
-  await modal(`<div class="center">${icon(m.ic, { size: 76, color: m.b, bg: '#1c1712' })}</div><h2 class="center">${m.nm} ${t * 75}</h2><p class="center"><b style="color:${m.b}">${a}</b><br>${t >= 4 ? `La recette t'attend à l'atelier : ${esc(a)}.` : b}</p>${T ? `<p class="small center">Nouveau titre : « ${esc(T.replace(/^, /, ''))} » (onglet Héros).</p>` : ''}`, [{ t: 'Magnifique' }]);
+  await modal(`<div class="center">${icon(m.ic, { size: 76, color: m.b, bg: '#1c1712' })}</div><h2 class="center">${m.nm} ${t * 75}</h2><p class="center"><b style="color:${m.b}">${a}</b><br>${t >= 4 ? `La recette t'attend à l'atelier : ${esc(a)}.` : b}</p>${T ? `<p class="small center">Nouveau titre : « ${esc(T.replace(/^, /, ''))} » (onglet Héros).</p>` : ''}${echoUp(c, t * 75)}`, [{ t: 'Magnifique' }]);
 }
 
 /* ---------- Le troisième onglet : grimoire, arme, runes, tenue, gadgets ---------- */

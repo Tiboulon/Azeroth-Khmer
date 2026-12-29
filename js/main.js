@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -721,7 +721,8 @@ function fxDiff(c, k) {
   add(b.res - a.res, `${sgn(b.res - a.res)}${Math.abs(b.res - a.res)} Résilience (champs de bataille)`);
   return out.length ? `<div class="fxd small">Pour toi : ${out.join(' · ')}</div>` : '<div class="fxd small muted">Pour toi : aucun changement</div>';
 }
-const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
+const echoTxt = (c, k, main) => { const it = item(k), O = it?.echo && D.echo.old[it.echo]; return O ? ` · dont +${it.echoN} ${D.classes.stats[O.s === 'main' ? main || mainStat(c) : O.s]}, réminiscence ${O.of}` : ''; };
+const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k) || 'aucune caractéristique';
 // Sac : l'équipement du héros en grille, les recrues, ce qui est à vendre, le marchand
 let bagTab = 'hero', bagNew = new Set(), bagVus = [];   // bagVus : arrivé depuis la dernière visite, montré tant qu'on reste dans le Sac
 // ce qui ne sert à personne : ni porté, ni meilleur que ce que portent le héros ou une recrue à cet emplacement
@@ -1098,7 +1099,7 @@ function recruitView(id, from) {
   });
   scrollTo(0, 0);
 }
-const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') || 'aucune caractéristique';
+const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k, main) || 'aucune caractéristique';
 
 /* ---- Bastion : bâtiments cosmétiques, trophées, révision ---- */
 const TIER = ['#6b6157', '#b07a3c', '#c9d1d9', '#ffd24a']; // ruine, bronze, argent, or
@@ -3059,13 +3060,19 @@ function runSession(cfg) {
     const t = TB.find(x => x[0] === key); if (!t || !tbOn(t)) return;
     if (key === 'ally') { t[3](); floatText(`⚔️ ${c.ng.rival.name} −${cfg.ally.hits}`); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } return rehud(); }
     if (t[2] === 'dungeon' && dungeonRun) DF[key] = 1; else R.tb[key] = 1;
-    const r = t[3](); sfx({ conflagBtn: 'fire', cometBtn: 'frost', silenceBtn: 'shadow', demonBtn: 'shadow', tapBtn: 'shadow', guardBtn: 'shadow', divineBtn: 'shield', wallBtn: 'shield', hymnBtn: 'heal', healthstone: 'heal' }[key] || 'spell'); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
+    const r = t[3](); if (key.startsWith('c_')) echoGad(key); sfx({ conflagBtn: 'fire', cometBtn: 'frost', silenceBtn: 'shadow', demonBtn: 'shadow', tapBtn: 'shadow', guardBtn: 'shadow', divineBtn: 'shield', wallBtn: 'shield', hymnBtn: 'heal', healthstone: 'heal' }[key] || 'spell'); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
     if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
     if (r === 'show') return show();
     rehud();
   }
+  // réminiscences de l'ingénieur : chaque gadget utilisé soigne, prépare un critique, ou ne s'use pas
+  function echoGad(key) {
+    if (TL.gadHeal && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, pct(TL.gadHeal)); R.hp += g; setTimeout(() => floatText(`💨 ${echoPair(c).name} : +${g} PV`, 'heal'), 420); }
+    if (TL.gadCrit) { R.nextCrit = true; if (TL.gadCrit > 1) R.bossHP = Math.max(0, R.bossHP - 1); setTimeout(() => floatText(`💥 ${echoPair(c).name} : prochain coup critique`), 420); }
+    if (TL.gadKeep && Math.random() < TL.gadKeep) { c.bag[key]++; setTimeout(() => floatText(`✨ ${echoPair(c).name} : il resservira`), 420); }
+  }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => herHas(c, t.id) && t.fx?.[key]) || (DISH && (DISH.fx[key] || SUR?.[0] === key) ? DISH : null) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => herHas(c, t.id) && t.fx?.[key]) || (DISH && (DISH.fx[key] || SUR?.[0] === key) ? DISH : null) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : c.craft?.id === 'cout' ? 'Étoffe baumée' : 'Huile du phénix', double: echoPair(c)?.fx === 'double' ? echoPair(c).name : '' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
@@ -3077,7 +3084,9 @@ function runSession(cfg) {
   function drink() {
     const big = c.bag.potion2 > 0; if (R.potUsed || !(big || c.bag.potion > 0)) return;
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
-    R.pots = (R.pots || 0) + 1; R.potUsed = R.pots >= (c.craft?.id === 'alch' && craftTier(c) >= 1 ? 2 : 1); c.bag[big ? 'potion2' : 'potion']--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (big ? .65 : .4) * (1 + TL.potion) * healK())); if (TL.wellLight && dungeonRun) DF.well = .2; sfx('lvl'); floatText('🧪 Potion de soins'); saveLocal(); rehud();
+    R.pots = (R.pots || 0) + 1; R.potUsed = R.pots >= (c.craft?.id === 'alch' && craftTier(c) >= 1 ? 2 : 1); c.bag[big ? 'potion2' : 'potion']--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (big ? .65 : .4) * (1 + TL.potion) * healK())); if (TL.wellLight && dungeonRun) DF.well = .2; sfx('lvl'); floatText('🧪 Potion de soins');
+    if (combat && TL.potHit) { R.bossHP = Math.max(0, R.bossHP - TL.potHit); setTimeout(() => floatText(`🧪 ${echoPair(c).name} −${TL.potHit}`), 420); saveLocal(); rehud(); if (R.bossHP <= 0) setTimeout(() => end(true), 500); return; }
+    saveLocal(); rehud();
   }
   async function quit() { if (await modal('<h2>Abandonner ?</h2><p>La progression de cette session sera perdue.</p>', [{ t: 'Continuer', c: 'ghost' }, { t: 'Abandonner' }, { t: 'Signaler un problème', c: 'ghost' }]).then(async r => { if (r === 2) await reportView(cfg.title); return r; }) === 1) leave(); }
 

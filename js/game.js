@@ -12,16 +12,16 @@ export async function loadData() {
   const pack = await (window.AZ?.pack || Promise.resolve(null)).catch(() => null);
   const j = p => pack?.[p] !== undefined ? Promise.resolve(pack[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, echo, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { b4, mine, souls, effort, souv, canon, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { b4, mine, souls, effort, souv, canon, echo, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   if (prof?.cannes) { const T = s => s && s.replace(/\{canne:(\w+)\}/g, (_, id) => rodText(id)); prof.inn.rep.forEach(r => { r[2] = T(r[2]); }); prof.journal.forEach(x => { x.desc = T(x.desc); }); }
@@ -135,6 +135,7 @@ function migrate0(c) {
   if (c) pathInit(c);
   if (c) raceInit(c);
   if (c?.ng && !c.ng.legs && D.prof) legsLate(c);
+  if (c?.ng && c.craft && D.echo) echoLate(c);
   if (c?.ng && !c.ng.dim && D.ng?.signs?.length && c.bastion) dimLate(c, S.chars.find(x => x.id === c.ng.from));
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   // v0.105 : les unités demandent un niveau d'entrée. Un ancien héros en retard sur son unité y est amené d'office.
@@ -288,23 +289,52 @@ export const craftCap = c => modeOf(c) ? 300 : 150, craftTier = c => Math.floor(
 export const budgetOf = lv => Math.round(lv <= 32 ? 3 + lv * .35 : 14 + (lv - 32) * .79);
 const splitPts = (n, v) => { const [a, b, s] = { m: [.75, .25, 0], s: [.25, .75, 0], p: [.4, .3, .3] }[v] || [.5, .5, 0], o = { main: Math.round(n * a), sta: Math.round(n * b) }; if (s) o.spi = Math.round(n * s); return o; };
 const NOUN = { mage: 'Bâton', priest: 'Bâton', warlock: 'Bâton', rogue: 'Dague', shaman: 'Masse', hunter: 'Arc', druid: 'Bâton' };
+/* ---------- Réminiscences de métier (Nouvelle Partie+, data/wow/echo.json, textes dans js/echo.js) ----------
+   Le métier principal que l'ancien héros a mené à 300 se mêle au nouveau : une caractéristique en plus sur chaque création, et une alliance propre au couple. */
+export const echoOf = c => { const o = c?.ng && c.craft && D.echo ? c.ng.legs?.find(k => D.echo.old[k]) : ''; return o && o !== c.craft.id ? o : ''; };
+export const echoPair = c => { const o = echoOf(c); return o ? D.echo.pairs[`${o}>${c.craft.id}`] : null; };
+export const echoLv = c => D.echo.at.filter(n => (c.craft?.sk || 0) >= n).length;   // 0 : endormie, 1 : à 75, 2 : à 225
+export const echoPts = (old, share, base) => Math.max(1, Math.round(base * share * D.echo.old[old].k));
+const echoed = (it, old) => { const O = old && D.echo?.old[old]; if (!O) return it; const n = echoPts(old, D.echo.gear, itemSum(it)); return { ...it, echo: old, echoN: n, stats: { ...it.stats, [O.s]: (it.stats[O.s] || 0) + n } }; };
+const tmpLive = c => !!c.craft?.tmp && c.craft.tmp.left >= 0, runeN = c => c.craft?.id === 'ench' ? Object.keys(c.craft.runes || {}).length : 0;
+// une création du métier est portée ou active
+export const echoOn = c => tmpLive(c) || runeN(c) > 0 || Object.values(c.eq || {}).some(k => k === 'cw' || k === 'cs' || (k === 'cc' && c.craft.id === 'cout' && c.craft.legend) || String(k).startsWith(`cr:${c.craft.id}:`));
+// huile, élixir ou retouche en cours, et runes posées : la caractéristique s'ajoute au héros
+export function echoStats(c) {
+  const o = echoOf(c); if (!o) return null; const b = budgetOf(Math.min(60, levelOf(c.xp).level)), n = (tmpLive(c) ? echoPts(o, D.echo.tmp, b) : 0) + runeN(c) * echoPts(o, D.echo.rune, b);
+  return n ? [D.echo.old[o].s, n] : null;
+}
+function echoFx(c) {
+  const P = echoPair(c), lv = P ? echoLv(c) : 0; if (!lv) return null; const v = P.v[lv - 1];
+  if (P.on === 'rune') { const n = runeN(c); return n ? { [P.fx]: v * n } : null; }
+  return P.on === 'use' || (P.on === 'tmp' && tmpLive(c)) || (P.on === 'any' && echoOn(c)) ? { [P.fx]: v } : null;
+}
+// fin de la clé d'une pièce fabriquée en Nouvelle Partie+ : le métier dont elle garde le souvenir, ou « n » s'il n'y en a pas
+export const echoKey = c => c.ng ? `:${echoOf(c) || 'n'}` : '';
+// pièces faites par ce héros avant la v0.144 : elles les reçoivent aussi
+export function echoLate(c) {
+  const p = `cr:${c.craft.id}:`, up = k => typeof k === 'string' && k.startsWith(p) && k.split(':').length === 6 ? k + echoKey(c) : k;
+  if (![...(c.inv || []), ...Object.values(c.eq || {}), ...(c.recruits || []).flatMap(r => Object.values(r.eq || {}))].some(k => up(k) !== k)) return;
+  c.inv = c.inv.map(up); [c.eq, c.craft.look, ...(c.recruits || []).map(r => r.eq)].forEach(e => e && Object.keys(e).forEach(s => { e[s] = up(e[s]); }));
+}
 const itemSum = it => Object.values(it?.stats || {}).reduce((a, v) => a + v, 0);
+const NGK = 1.3;   // pièces fabriquées en Nouvelle Partie+ : un tiers de force en plus, comme son butin (ngStats)
 function craftedItem(k) {
   if (k.startsWith('cr:')) {
-    const [, id, rid, lv, q, v] = k.split(':'), r = D.crafts?.crafts[id]?.rec.find(x => x.id === rid); if (!r) return undefined;
-    return heroIt[k] = heroIt[k] || { name: r.name, slot: r.slot, q: 2 + +q, craft: 1, stats: splitPts(budgetOf(+lv) * [.85, 1, 1.12][+q], v) };
+    const [, id, rid, lv, q, v, old] = k.split(':'), r = D.crafts?.crafts[id]?.rec.find(x => x.id === rid); if (!r) return undefined;
+    return heroIt[k] = heroIt[k] || echoed({ name: r.name, slot: r.slot, q: 2 + +q, craft: 1, stats: splitPts(budgetOf(+lv) * [.85, 1, 1.12][+q] * (old ? NGK : 1), v) }, old);
   }
-  const c = me(), w = c?.craft?.weap, sh = c?.craft?.shirt, L = c ? levelOf(c.xp).level : 1;
+  const c = me(), w = c?.craft?.weap, sh = c?.craft?.shirt, L = c ? levelOf(c.xp).level : 1, K = c?.ng ? NGK : 1;
   if (k === 'cw') {
-    if (!w) return undefined; const n = w.words.length, fz = w.fuse && w.fuse !== 'cw' ? itemSum(item(w.fuse)) : 0, T = n >= 4 ? Math.max(59, fz) : budgetOf(L) * [1.05, 1.05, 1.13, 1.2][n] * [.94, 1, 1.05][w.q], st = splitPts(T, w.v);
+    if (!w) return undefined; const n = w.words.length, fz = w.fuse && w.fuse !== 'cw' ? itemSum(item(w.fuse)) : 0, T = n >= 4 ? Math.max(59 * K, fz) : budgetOf(L) * [1.05, 1.05, 1.13, 1.2][n] * [.94, 1, 1.05][w.q] * K, st = splitPts(T, w.v);
     if (w.spec === 'armor') st.sta += Math.round(T * .15);
-    return { name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st };
+    return echoed({ name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st }, echoOf(c));
   }
   // Arme de famille (Nouvelle Partie+) : elle grandit avec le héros, au niveau d'un bon objet bleu
   if (k === 'hw') { const f = c && leg(c, 'forge'); return c?.ng ? { name: `${NOUN[c.cls] || 'Lame'} ${f ? 'd\'arcanite ' : ''}de la maison perdue`, slot: 'arme', q: f ? 4 : 3, craft: 1, stats: splitPts(Math.round(budgetOf(Math.min(f ? 60 : 58, L)) * (f ? 1.15 : 1)), 'b') } : undefined; }
-  if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
+  if (k === 'cs') return sh ? echoed({ name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q] * K, 'b') }, echoOf(c)) : undefined;
   if (k === 'cc' && c && leg(c, 'cout')) return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 4, craft: 1, stats: splitPts(Math.round(budgetOf(Math.min(60, L)) * .75), 'b') };
-  if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
+  if (k === 'cc') return echoed({ name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: Math.round(26 * K), sta: Math.round(24 * K) } }, c?.craft?.id === 'cout' ? echoOf(c) : '');
 }
 // Étoiles d'une recette : une par réussite épique, trois au plus. Chacune donne un avantage (voir perks dans craft.js) :
 // ★ un matériau de moins, ★★ jamais moins que Rare, ★★★ rune 25 % plus forte, 2 séances de plus, un exemplaire de plus ou pièce toujours épique
@@ -315,7 +345,7 @@ const FLAT = { shieldStart: 1, elim: 1 };   // tout ou rien : la qualité n'y ch
 export const craftFlat = r => Object.keys(r.fx || {}).every(k => FLAT[k]);
 export const fxAt = (c, r, q, st = craftSt(c, r.id)) => Object.fromEntries(Object.entries(r.fx || {}).map(([k, v]) => [k, k === 'elim' ? (r.kind === 'rune' && st >= 3 ? 2 * v : v) : FLAT[k] ? v : k === 'time' ? Math.round(v * fxK(c, r, q, st) * 10) / 10 : v * fxK(c, r, q, st)]));
 // Séances d'une huile, d'un élixir… : 4, une de plus ou de moins selon la qualité quand l'effet est tout ou rien, 2 de plus maîtrisée, 1 de plus avec « Huile longue »
-export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0);
+export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0) + (r.kind === 'tmp' && echoPair(c)?.on === 'sess' && echoLv(c) ? echoPair(c).v[echoLv(c) - 1] : 0);
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
 export function craftFx(c) {
   const k = c.craft, m = k && D.crafts?.crafts[k.id], from = leg(c, 'alch') ? [{ phoenix: 1 }] : leg(c, 'ench') ? [{ crusRune: 1 }] : leg(c, 'cout') ? [{ sellK: .5 }] : []; if (!m) return from;
@@ -327,6 +357,7 @@ export function craftFx(c) {
   if (k.id === 'ench') { Object.values(k.runes || {}).forEach(r => rec(r.id)?.fx && o.push(fxAt(c, rec(r.id), r.q))); if (t >= 3) o.push({ recruitStats: Object.values(k.runes || {}).reduce((n, r) => n + (r.q === 2 ? 2 : 1), 0) }); if (k.legend) o.push({ crusRune: 1 }); }
   if (k.id === 'cout') { if (t >= 3) o.push({ recruitHp: .06, recruitStats: 3 }); if (k.legend) o.push({ sellK: .5 }); }
   if (k.id === 'inge') { if (t >= 3) o.push({ elim: 1 }); if (k.school) o.push({ school: k.school }); }
+  const ec = echoFx(c); if (ec) o.push(ec);   // réminiscence de l'ancien métier
   return o;
 }
 // Une séance de moins pour l'élixir ou l'huile ; à 225 d'Alchimie, un élixir bu à l'entrée tient tout le donjon
@@ -408,6 +439,7 @@ export function stats(c) {
   const SK = (c.talents?.length && D.talents) ? talentFx(c).slot || {} : {};   // talents qui renforcent un emplacement (arme, bouclier, distance)
   Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
   setBonuses(c).forEach(([b]) => Object.entries(b).forEach(([s, v]) => { if (s !== 'fx') { const k = s === 'main' ? mainStat(c) : s; t[k] = (t[k] || 0) + v; } }));   // sets de raid
+  const ec = echoStats(c); if (ec) t[ec[0] === 'main' ? mainStat(c) : ec[0]] += ec[1];   // réminiscence : huile en cours et runes posées
   const L = levelOf(c.xp).level;
   t.sta += 2 + L; t[mainStat(c)] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;

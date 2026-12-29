@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.144.0 — Réminiscences : l'ancien métier se mêle au nouveau
+*29 décembre 2026*
+
+- Nouvelle Partie+ : si l'ancien héros avait son métier principal à 300 au départ, le nouveau s'en souvient. Tout ce qu'il fabrique porte une caractéristique en plus : Endurance (alchimie), caractéristique principale (forge), Esprit (enchantement), Intelligence (couture) ou Agilité (ingénierie).
+- Une pièce la garde pour toujours. Une huile, un élixir ou une retouche la donne tant que l'effet dure, une rune tant qu'elle est posée. Un objet de réserve a une chance sur quatre d'être fabriqué en un exemplaire de plus.
+- Vingt alliances, une par couple de métiers, toutes différentes : Acier runique, Élixir ferrugineux, Runes frappées, Étoffe baumée, Potion instable, Gadgets chargés… Elles se réveillent à 75 points et deviennent plus fortes à 225.
+- À la Foire de Sombrelune, chaque stand montre l'alliance avant ton choix. Elle est ensuite dans « Ma voie », et sur la fiche de chaque recette.
+- Premier héros : la feuille « Transmettre ses métiers » montre les quatre alliances possibles avec ton métier. L'avertissement avant le départ dit aussi ce que tu perdrais.
+- L'équipement fabriqué en Nouvelle Partie+ a 30 % de points en plus, comme le butin de cette partie. Les pièces déjà faites en profitent aussi.
+- Si tu es déjà parti en Nouvelle Partie+ avec un métier à 300, la réminiscence s'active toute seule.
+- Livre des règles : une page « Les réminiscences », avec les vingt couples.
+
 ## 0.143.0 — Canon ou inventé : la légende du lore
 *29 décembre 2026*
 

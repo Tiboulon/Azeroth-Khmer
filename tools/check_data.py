@@ -92,6 +92,17 @@ for k in JS('wow/dungeons.json'):
 for e in JS('wow/souvenirs.json')['ev']:
     if not CN['src'].get(e['id']):
         bad.append(f"canon.json : la page « {e['title']} » n'a pas de source")
+# réminiscences de métier (data/wow/echo.json) : les vingt couples, chacun avec un nom, un effet et un nom d'effet qui n'est à personne d'autre
+EC, ids = JS('wow/echo.json'), list(JS('wow/crafts.json')['crafts'])
+for a in ids:
+    if a not in EC['old']:
+        bad.append(f"echo.json : le métier {a} n'a pas de caractéristique")
+    for b in ids:
+        P = EC['pairs'].get(f'{a}>{b}')
+        if a != b and not (P and P.get('name') and len(P['v']) == 2 and P['v'][0] < P['v'][1] and ('{v}' in P.get('eff', '') or len(P.get('effs', [])) == 2)):
+            bad.append(f"echo.json : le couple {a}>{b} manque ou est incomplet")
+if len({p['name'] for p in EC['pairs'].values()}) != len(ids) * (len(ids) - 1):
+    bad.append('echo.json : deux couples portent le même nom')
 # translittération sans trou, avec le découpage de l'app (tools/translit.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from translit import holes  # noqa: E402

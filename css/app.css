@@ -1578,3 +1578,12 @@ button.paceln{appearance:none;font:inherit;font-size:var(--t3);cursor:pointer;ma
 .cnb h4{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-size:var(--t6)}.cnb.c h4{color:var(--or-pale)}.cnb.o h4{color:var(--tendre)}.cnb p{margin:0 0 7px;line-height:1.5;color:var(--text)}.cnb p:last-of-type{margin:0}.cnb small{display:block;margin-top:8px;color:var(--muted);font-size:var(--t2)}
 .cns h2{text-align:center;margin:2px 0 12px}
 .svmk{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;margin:0 0 8px;font-size:var(--t2);color:var(--muted)}.svmk span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.svleg{display:flex;flex-direction:column;gap:3px;color:var(--sable)}.svleg span{display:flex;align-items:center;gap:7px}
+
+/* ---- Réminiscences de métier : la carte d'un couple (js/echo.js), aux couleurs des deux métiers ---- */
+.ecard{position:relative;margin:10px 0 14px;padding:13px 14px;border-radius:var(--r5);border:1px solid color-mix(in srgb,var(--a) 55%,var(--line));background:linear-gradient(115deg,color-mix(in srgb,var(--a) 20%,var(--tuile)),var(--tuile) 48%,color-mix(in srgb,var(--b) 20%,var(--tuile)));text-align:left}
+.ecard header{display:flex;align-items:center;gap:12px;margin-bottom:8px}.ecard header small{display:block;color:var(--muted);font-size:var(--t2)}.ecard header b{font-family:var(--ft);font-size:var(--t7);line-height:1.15;color:var(--clair)}
+.ecduo{flex:none;display:inline-flex;align-items:center;gap:3px;line-height:0}.ecduo i{font-style:normal;font-weight:700;color:var(--muted);line-height:1}
+.ecq{font-style:italic;color:var(--sable);margin:0 0 9px;line-height:1.45}.ecs{display:flex;gap:9px;margin:0 0 9px;font-size:var(--t4);line-height:1.45}.ecs svg{flex:none;margin-top:2px}
+.ecr{display:grid;gap:6px}.ecr p{display:grid;grid-template-columns:38px 1fr 14px;gap:8px;align-items:start;margin:0;padding:8px 10px;border-radius:var(--r3);background:var(--noir-33);color:var(--muted);font-size:var(--t4);line-height:1.4}.ecr p b{color:var(--muted)}.ecr p.on{color:var(--text)}.ecr p.on b,.ecr p i{color:var(--b);font-style:normal}
+.eclin{display:flex;justify-content:center;align-items:flex-start;gap:6px;color:var(--sable)}.eclin svg{flex:none;margin-top:1px}
+.ecup{display:flex;align-items:center;gap:12px;margin:10px 0 2px;padding:10px 12px;border-radius:var(--r4);border:1px solid color-mix(in srgb,var(--a) 55%,var(--line));background:var(--noir-20)}.ecup p{margin:0;font-size:var(--t4);line-height:1.4}.ecbtn{margin:8px 0 2px}

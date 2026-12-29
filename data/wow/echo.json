@@ -1,0 +1,254 @@
+{
+ "_doc": "Réminiscences de métier (Nouvelle Partie+) : le métier principal de l'ancien héros, mené à 300 avant le départ, se mêle au nouveau. old : la caractéristique que ce souvenir ajoute à tout ce qui est fabriqué (k : son poids). pairs « ancien>nouveau » : l'alliance propre à chaque couple, ouverte à 75 points, plus forte à 225 (v). on : any = une création portée ou active, tmp = élixir ou huile en cours, sess = durée, rune = par rune posée, use = à l'usage en combat, day = une fois par jour. Règles : js/game.js (echo…), textes : js/echo.js.",
+ "at": [
+  75,
+  225
+ ],
+ "gear": 0.08,
+ "tmp": 0.3,
+ "rune": 0.07,
+ "bag": 0.25,
+ "old": {
+  "alch": {
+   "s": "sta",
+   "k": 1,
+   "stat": "Endurance",
+   "of": "de l'alchimie",
+   "say": "Tes mains sentent la sauge, et tu n'as jamais cueilli de sauge."
+  },
+  "forge": {
+   "s": "main",
+   "k": 1.2,
+   "stat": "caractéristique principale",
+   "of": "de la forge",
+   "say": "Tu connais le poids d'un marteau que tu n'as jamais tenu."
+  },
+  "ench": {
+   "s": "spi",
+   "k": 1.2,
+   "stat": "Esprit",
+   "of": "de l'enchantement",
+   "say": "Une rune brille au bout de tes doigts, puis s'éteint. Qui te l'a apprise ?"
+  },
+  "cout": {
+   "s": "int",
+   "k": 1.5,
+   "stat": "Intelligence",
+   "of": "de la couture",
+   "say": "Tu mesures les gens du regard. Personne ne t'a montré comment."
+  },
+  "inge": {
+   "s": "agi",
+   "k": 0.5,
+   "stat": "Agilité",
+   "of": "de l'ingénierie",
+   "say": "Tu recules d'un pas avant chaque bruit. Et tu as toujours raison."
+  }
+ },
+ "pairs": {
+  "forge>alch": {
+   "name": "Élixir ferrugineux",
+   "fx": "crit",
+   "on": "tmp",
+   "v": [
+    0.02,
+    0.04
+   ],
+   "eff": "Tant qu'un élixir agit : +{v} de chances de coup critique"
+  },
+  "ench>alch": {
+   "name": "Fioles gravées",
+   "fx": "sess",
+   "on": "sess",
+   "v": [
+    1,
+    2
+   ],
+   "eff": "Tes élixirs durent {v} de plus"
+  },
+  "cout>alch": {
+   "name": "Tournée générale",
+   "fx": "recruitHp",
+   "on": "tmp",
+   "v": [
+    0.05,
+    0.1
+   ],
+   "eff": "Tant qu'un élixir agit : tes recrues ont +{v} de points de vie"
+  },
+  "inge>alch": {
+   "name": "Potion instable",
+   "fx": "potHit",
+   "on": "use",
+   "v": [
+    1,
+    2
+   ],
+   "eff": "Boire une potion de soins en combat enlève aussi {v} de vie au boss"
+  },
+  "alch>forge": {
+   "name": "Acier de sève",
+   "fx": "okHeal",
+   "on": "any",
+   "v": [
+    0.01,
+    0.02
+   ],
+   "eff": "Avec une création portée ou active : chaque bonne réponse en combat te rend {v} de ta vie en plus"
+  },
+  "ench>forge": {
+   "name": "Acier runique",
+   "fx": "time",
+   "on": "any",
+   "v": [
+    1,
+    2
+   ],
+   "eff": "Avec une création portée ou active : +{v} pour répondre en combat"
+  },
+  "cout>forge": {
+   "name": "Armure doublée de soie",
+   "fx": "dmgIn",
+   "on": "any",
+   "v": [
+    0.02,
+    0.04
+   ],
+   "eff": "Avec une création portée ou active : chaque coup reçu fait {v} de dégâts en moins"
+  },
+  "inge>forge": {
+   "name": "Armure à ressorts",
+   "fx": "dodge",
+   "on": "any",
+   "v": [
+    0.02,
+    0.04
+   ],
+   "eff": "Avec une création portée ou active : +{v} de chances d'esquiver un coup"
+  },
+  "alch>ench": {
+   "name": "Runes de sève",
+   "fx": "hp",
+   "on": "rune",
+   "v": [
+    0.005,
+    0.01
+   ],
+   "eff": "Chaque rune posée : +{v} de points de vie"
+  },
+  "forge>ench": {
+   "name": "Runes frappées",
+   "fx": "crit",
+   "on": "rune",
+   "v": [
+    0.003,
+    0.006
+   ],
+   "eff": "Chaque rune posée : +{v} de chances de coup critique"
+  },
+  "cout>ench": {
+   "name": "Runes brodées",
+   "fx": "recruitStats",
+   "on": "rune",
+   "v": [
+    1,
+    2
+   ],
+   "eff": "Chaque rune posée : +{v} à toutes les caractéristiques de tes recrues"
+  },
+  "inge>ench": {
+   "name": "Runes à déclic",
+   "fx": "double",
+   "on": "rune",
+   "v": [
+    0.005,
+    0.01
+   ],
+   "eff": "Chaque rune posée : +{v} de chances de frapper deux fois"
+  },
+  "alch>cout": {
+   "name": "Étoffe baumée",
+   "fx": "healLow",
+   "on": "any",
+   "v": [
+    0.1,
+    0.2
+   ],
+   "eff": "Avec une création portée ou active : une fois par combat, sous la moitié de ta vie, tu récupères {v} de tes points de vie"
+  },
+  "forge>cout": {
+   "name": "Soie maillée",
+   "fx": "firstCut",
+   "on": "any",
+   "v": [
+    0.25,
+    0.5
+   ],
+   "eff": "Avec une création portée ou active : ta première erreur de chaque combat fait {v} de dégâts en moins"
+  },
+  "ench>cout": {
+   "name": "Fil de rune",
+   "fx": "regen",
+   "on": "any",
+   "v": [
+    0.1,
+    0.2
+   ],
+   "eff": "Avec une création portée ou active : ton Esprit te soigne {v} mieux"
+  },
+  "inge>cout": {
+   "name": "Poches à malice",
+   "fx": "pocket",
+   "on": "day",
+   "v": [
+    1,
+    2
+   ],
+   "eff": "Chaque jour, en entrant dans ton atelier : {v} au hasard dans ta poche"
+  },
+  "alch>inge": {
+   "name": "Fumée qui soigne",
+   "fx": "gadHeal",
+   "on": "use",
+   "v": [
+    0.06,
+    0.12
+   ],
+   "eff": "Chaque gadget utilisé en combat te rend {v} de tes points de vie"
+  },
+  "forge>inge": {
+   "name": "Gadgets lestés",
+   "fx": "gadCrit",
+   "on": "use",
+   "v": [
+    1,
+    2
+   ],
+   "more": "le boss perd aussi 1 cran de vie",
+   "effs": [
+    "Après chaque gadget utilisé en combat, ton coup suivant est critique",
+    "Après chaque gadget utilisé en combat, ton coup suivant est critique, et le boss perd 1 cran de vie"
+   ]
+  },
+  "ench>inge": {
+   "name": "Gadgets chargés",
+   "fx": "gadKeep",
+   "on": "use",
+   "v": [
+    0.25,
+    0.5
+   ],
+   "eff": "En combat, {v} de chances de ne pas user ton gadget"
+  },
+  "cout>inge": {
+   "name": "Gilets pare-éclats",
+   "fx": "bgIn",
+   "on": "any",
+   "v": [
+    0.04,
+    0.08
+   ],
+   "eff": "Avec une création portée ou active : en champ de bataille, ton escouade subit {v} de dégâts en moins"
+  }
+ }
+}
