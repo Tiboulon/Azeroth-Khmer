@@ -10,6 +10,7 @@ import { frame, shut } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
 import { CHAPTERS, lessonsOf } from './script.js';
 import { letterDone, sceneList } from './ng.js';
+import { signLv } from './oubli.js';
 import { postOn, warOn, revOn, diceOn, raceOn, booksOn } from './bastion.js';
 import { foot, nav } from './regles.js';
 import { repAt, repName } from './prof.js';
@@ -41,6 +42,8 @@ function campagne(c, lv) {
     const S = sceneList(c), seen = s => !!c.ng.story[s.id] || (s.if != null && !!c.ng.end), fin = S.filter(s => s.if == null);
     O.push(G('Lettres du Rival', U.filter(u => u.letter).map((u, i) => one(u.title, 'letter', '#d3a4ff', letterDone(c, u), { see: sees[U.indexOf(u)], tx: i + 1, pts: 10, how: 'Termine la quête de la lettre, puis rends-la à ton Rival.' })), { hide: !c.ng.duel }),
       G('Scènes de l\'histoire', [...fin.map(s => one(s.title, 'e_openbook', '#d3a4ff', seen(s), { how: 'Avance dans l\'histoire.' })), one('La fin de l\'histoire', 'e_openbook', GOLD, c.ng.end, { pts: 20 })]),
+      G('Le Bastion oublié', (D.ng.signs || []).filter(([id]) => !c.ng.lamps || c.ng.dim?.[id] || bLevel(c, id)).map(([id]) => one(bName(c, id), 'lantern', '#ffcf6a', !signLv(c, id) && bLevel(c, id) > 0, { how: 'Relis sa plaque au Bastion.' })), { hide: !c.ng.lamps }),
+      G('La Maison', [...D.ng.home.parts.map((p, i) => one(p.name, 'w_house', '#ffcf6a', (c.home?.n || 0) > i, { how: 'Bâtis la Maison, au Bastion.' })), one('La deuxième chambre', 'g_candle_light', GOLD, c.home?.end, { pts: 20, how: 'Finis la Maison, puis l\'histoire.' })]),
       G('Duels', [one('Le premier duel', 'pvp', '#d3a4ff', c.ng.duel, { pts: 20 }), one('Le dernier duel', 'pvp', GOLD, c.ng.duel2, { pts: 20 })]));
   } else {
     if (D.exam) O.push(G('DELK A1 · la Voile sanglante', exam('a1'), { hide: !UI.examOpen(c) && !c.exam?.a1 }));

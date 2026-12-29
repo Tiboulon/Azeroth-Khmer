@@ -1,5 +1,6 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
 import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
+import { dimLate } from './oubli.js';
 import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam , legsLate } from './ng.js';
 export { useCampaign, twins, wordUnits, isNg };
 
@@ -134,6 +135,7 @@ function migrate0(c) {
   if (c) pathInit(c);
   if (c) raceInit(c);
   if (c?.ng && !c.ng.legs && D.prof) legsLate(c);
+  if (c?.ng && !c.ng.dim && D.ng?.signs?.length && c.bastion) dimLate(c, S.chars.find(x => x.id === c.ng.from));
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   // v0.105 : les unités demandent un niveau d'entrée. Un ancien héros en retard sur son unité y est amené d'office.
   if (c && c.xpv !== 2 && D.units?.length) { c.xpv = 2; const u = Object.keys(c.stars || {}).length && curUnit(c); if (u && (isA1(u) || c.a2?.mode)) c.xp = Math.max(c.xp, xpAt(u.levels[0])); if (c.a2) delete c.a2.capCp; delete c.capCp; }
@@ -770,14 +772,14 @@ export const missionsReady = c => bLevel(c, 'hall') >= 3 && dailyOf(c).picks.som
 export const bastionLevel = c => Object.values(c.bastion).reduce((a, v) => a + v, 0);
 export function bastionTitle(c) { const L = bastionLevel(c); let t = ''; D.bastion.ranksTitle.forEach(([n, name]) => { if (L >= n) t = name; }); return legendary(c) ? `${t} légendaire` : t; }
 // S'ouvre au niveau 11 ; un Bastion déjà commencé reste ouvert
-export const bastionOpen = c => !!D.bastion && (levelOf(c.xp).level >= D.bastion.unlockLevel || bastionLevel(c) > 0);
+export const bastionOpen = c => !!D.bastion && (levelOf(c.xp).level >= D.bastion.unlockLevel || bastionLevel(c) > 0 || !!c.ng?.lamps);
 // Bâtiment disponible à la construction : son niveau est atteint (un bâtiment déjà construit reste toujours accessible)
 export const bUnlocked = (c, b) => !b.closed && (!b.lvl || (D.path?.some(p => p.id === 'b_' + b.id) ? featOpen(c, 'b_' + b.id) : levelOf(c.xp).level >= b.lvl) || bLevel(c, b.id) > 0);
 // L'Hôtel et la Caserne sont offerts à l'ouverture du Bastion, pour recruter son escouade avant le premier Goulet
 export function grantFree(c) {
   if (!D.bastion?.free || levelOf(c.xp).level < D.bastion.unlockLevel) return false;
   let ch = false;
-  Object.entries(D.bastion.free).forEach(([id, l]) => { if (bLevel(c, id) < l) { c.bastion[id] = l; ch = true; } });
+  Object.entries(D.bastion.free).forEach(([id, l]) => { if (bLevel(c, id) < l && !c.ng?.dim?.[id]) { c.bastion[id] = l; ch = true; } });
   return ch;
 }
 // Ce qui s'ouvre entre deux niveaux (pour la fenêtre de montée de niveau)

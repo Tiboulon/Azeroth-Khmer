@@ -11381,5 +11381,128 @@
     "Nous, on n'oublie pas !"
    ]
   ]
+ },
+ "signs": [
+  [
+   "forge",
+   "a1-01"
+  ],
+  [
+   "library",
+   "a1-02"
+  ],
+  [
+   "barracks",
+   "a1-03"
+  ],
+  [
+   "stable",
+   "a1-04"
+  ],
+  [
+   "inn",
+   "a1-05"
+  ],
+  [
+   "hall",
+   "a1-06"
+  ],
+  [
+   "trophies",
+   "a1-08"
+  ],
+  [
+   "post",
+   "duel"
+  ]
+ ],
+ "home": {
+  "open": "a1-07",
+  "title": ", Gardien de la troisième marche",
+  "lamp": ", Allumeur de lampes",
+  "rest": 3,
+  "cp": 500,
+  "parts": [
+   {
+    "id": "fond",
+    "name": "Les fondations",
+    "km": "គ្រឹះ",
+    "after": "a1-07",
+    "cost": {
+     "stone": 12,
+     "wood": 8
+    }
+   },
+   {
+    "id": "pil",
+    "name": "Les piliers et le plancher",
+    "km": "សសរ",
+    "after": "a1-08",
+    "cost": {
+     "wood": 24
+    }
+   },
+   {
+    "id": "murs",
+    "name": "Les murs",
+    "km": "ជញ្ជាំង",
+    "after": "a1-09",
+    "cost": {
+     "wood": 26,
+     "iron": 4
+    }
+   },
+   {
+    "id": "toit",
+    "name": "Le toit de tuiles",
+    "km": "ដំបូលក្បឿង",
+    "after": "duel",
+    "cost": {
+     "stone": 20,
+     "wood": 16
+    }
+   },
+   {
+    "id": "esc",
+    "name": "L'escalier aux sept marches",
+    "km": "ជណ្ដើរ",
+    "after": "a2-03",
+    "cost": {
+     "wood": 28,
+     "iron": 6
+    }
+   },
+   {
+    "id": "cui",
+    "name": "La cuisine",
+    "km": "ផ្ទះបាយ",
+    "after": "a2-06",
+    "cost": {
+     "stone": 20,
+     "wood": 14,
+     "iron": 6
+    }
+   },
+   {
+    "id": "fen",
+    "name": "Ta chambre et sa fenêtre",
+    "km": "បន្ទប់គេង",
+    "after": "a2-09",
+    "cost": {
+     "wood": 30,
+     "iron": 6
+    }
+   },
+   {
+    "id": "porte",
+    "name": "La porte",
+    "km": "ទ្វារ",
+    "after": "a2-12",
+    "cost": {
+     "wood": 24,
+     "iron": 10
+    }
+   }
+  ]
  }
 }

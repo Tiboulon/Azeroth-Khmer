@@ -2061,6 +2061,751 @@
      "k": "m7"
     }
    ]
+  },
+  {
+   "id": "sg_forge",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "រោងជាង",
+     "fr": "l'atelier"
+    },
+    {
+     "w": "R",
+     "km": "នៅទីនេះ ខ្ញុំធ្វើរបស់ល្អៗដោយដៃ។",
+     "fr": "Ici, je fabriquais de belles choses de mes mains.",
+     "g": [
+      "ដៃ",
+      "ភ្នែក",
+      "ត្រចៀក"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_library",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "បណ្ណាល័យ",
+     "fr": "la bibliothèque"
+    },
+    {
+     "w": "R",
+     "km": "ភ្លេចពាក្យមួយ? មករកវានៅទីនេះ។",
+     "fr": "Un mot oublié ? Viens le chercher ici.",
+     "g": [
+      "ពាក្យ",
+      "ទ្វារ",
+      "ស្ពាន"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_barracks",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "បន្ទាយទាហាន",
+     "fr": "la caserne"
+    },
+    {
+     "w": "R",
+     "km": "មិត្តខ្ញុំគេងនៅទីនេះ។ ម្នាក់ៗមានឈ្មោះ។",
+     "fr": "Mes compagnons dorment ici. Chacun a un nom.",
+     "g": [
+      "ឈ្មោះ",
+      "កន្ទុយ",
+      "តម្លៃ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_stable",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ក្រោលសេះ",
+     "fr": "l'écurie"
+    },
+    {
+     "w": "R",
+     "km": "វាស្គាល់ផ្លូវទៅផ្ទះ។ បើខ្ញុំវង្វេង វាមិនវង្វេងទេ។",
+     "fr": "Cette bête connait le chemin de la maison. Si je me perds, elle ne se perd pas.",
+     "g": [
+      "ផ្លូវ",
+      "ម្ហូប",
+      "ចម្រៀង"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_stableH",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ក្រោលចចក",
+     "fr": "le chenil des loups"
+    },
+    {
+     "w": "R",
+     "km": "វាស្គាល់ផ្លូវទៅផ្ទះ។ បើខ្ញុំវង្វេង វាមិនវង្វេងទេ។",
+     "fr": "Cette bête connait le chemin de la maison. Si je me perds, elle ne se perd pas.",
+     "g": [
+      "ផ្លូវ",
+      "ម្ហូប",
+      "ចម្រៀង"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_inn",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ផ្ទះសំណាក់",
+     "fr": "l'auberge"
+    },
+    {
+     "w": "R",
+     "km": "ល្ងាចឡើង គេច្រៀងជុំគ្នា។ កុំអង្គុយម្នាក់ឯង។",
+     "fr": "Le soir, on chante tous ensemble. Ne reste pas {r:assis tout seul¦assise toute seule}.",
+     "g": [
+      "ច្រៀង",
+      "យំ",
+      "ងូតទឹក"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_hall",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "សាលប្រជុំ",
+     "fr": "la salle du conseil"
+    },
+    {
+     "w": "R",
+     "km": "គេប្រជុំនៅទីនេះ ហើយសួរយោបល់ខ្ញុំ។",
+     "fr": "On se réunit ici, et on me demande mon avis.",
+     "g": [
+      "យោបល់",
+      "អាយុ",
+      "លុយ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_trophies",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "សាលពានរង្វាន់",
+     "fr": "la salle des trophées"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំបានឈ្នះសត្វទាំងនេះ។ ខ្ញុំលែងចាំថាពេលណាទេ។",
+     "fr": "J'ai vaincu toutes ces bêtes. Je ne sais plus quand.",
+     "g": [
+      "ឈ្នះ",
+      "ទិញ",
+      "ចិញ្ចឹម"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_post",
+   "hidden": 1,
+   "title": "Une plaque",
+   "km": "ផ្លាកមួយ",
+   "art": "night",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ប្រៃសណីយ៍",
+     "fr": "la poste"
+    },
+    {
+     "w": "R",
+     "km": "សំបុត្រដប់ពីរ។ មិនទាន់ផ្ញើទេ។ កុំបើក។",
+     "fr": "Douze lettres. Pas encore envoyées. Ne pas ouvrir.",
+     "g": [
+      "សំបុត្រ",
+      "នំ",
+      "ចាន"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hm1",
+   "hidden": 1,
+   "title": "La première pierre",
+   "km": "ថ្មដំបូង",
+   "art": "home1",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខ្ញុំជីកដី ហើយដាក់ថ្មដំបូង។",
+     "fr": "J'ai creusé la terre, et j'ai posé la première pierre."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំមិនមែនជាជាងទេ។ ថ្មនោះវៀចបន្តិច។",
+     "fr": "Je ne suis pas du métier. Elle était un peu de travers."
+    },
+    {
+     "w": "H",
+     "km": "ព្រឹកឡើង ថ្មនោះត្រង់ល្អ។",
+     "fr": "Au matin, elle était bien droite."
+    },
+    {
+     "ask": 1,
+     "km": "យប់មិញ មានរឿងអ្វី?",
+     "fr": "Que s'est-il passé cette nuit ?",
+     "opts": [
+      {
+       "km": "មានគេមកជួយខ្ញុំ",
+       "fr": "quelqu'un est venu m'aider"
+      },
+      {
+       "km": "ភ្លៀងធ្លាក់ខ្លាំង",
+       "fr": "il a beaucoup plu"
+      },
+      {
+       "km": "ថ្មនោះបាត់ហើយ",
+       "fr": "la pierre a disparu"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "មានគេមកជួយខ្ញុំ ហើយខ្ញុំដឹងថាជានរណា។",
+      "fr": "Quelqu'un est venu m'aider, et je sais qui."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ មានគេមកជួយខ្ញុំ ហើយខ្ញុំដឹងថាជានរណា។",
+      "fr": "Non. Quelqu'un est venu m'aider, et je sais qui."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំទុកកាហ្វេមួយកែវក្បែរថ្ម សម្រាប់យប់ស្អែក។",
+     "fr": "J'ai laissé une tasse de café près de la pierre, pour la nuit de demain."
+    }
+   ]
+  },
+  {
+   "id": "hm2",
+   "hidden": 1,
+   "title": "Compter jusqu'à sept",
+   "km": "រាប់ដល់ប្រាំពីរ",
+   "art": "home2",
+   "beats": [
+    {
+     "w": "H",
+     "km": "សសរប្រាំមួយ ឈរត្រង់។",
+     "fr": "Six piliers, bien droits."
+    },
+    {
+     "w": "H",
+     "km": "យប់ឡើង ខ្ញុំឮគេរាប់តិចៗ៖ មួយ ពីរ បី… ប្រាំពីរ។",
+     "fr": "La nuit, j'ai entendu compter tout bas : un, deux, trois… sept."
+    },
+    {
+     "w": "H",
+     "km": "ប្រាំពីរ? សសរមានតែប្រាំមួយទេ។",
+     "fr": "Sept ? Il n'y a que six piliers."
+    },
+    {
+     "w": "H",
+     "km": "គាត់មិនរាប់សសរទេ។ គាត់រាប់អ្វី?",
+     "fr": "{r:Il¦Elle} ne comptait pas les piliers. Alors, que comptait-{r:il¦elle} ?"
+    }
+   ]
+  },
+  {
+   "id": "hm3",
+   "hidden": 1,
+   "title": "Les traits sur la planche",
+   "km": "គំនូសលើក្ដារ",
+   "art": "home3",
+   "beats": [
+    {
+     "w": "H",
+     "km": "លើក្ដារមួយ មានគំនូសតូចៗ មួយលើមួយ។",
+     "fr": "Sur une planche, il y a de petits traits, l'un au-dessus de l'autre."
+    },
+    {
+     "ask": 1,
+     "km": "គំនូសទាំងនេះសម្រាប់ធ្វើអ្វី?",
+     "fr": "À quoi servent ces traits ?",
+     "opts": [
+      {
+       "km": "វាស់កម្ពស់ក្មេង",
+       "fr": "à mesurer un enfant qui grandit"
+      },
+      {
+       "km": "កាត់ក្ដារជាពីរ",
+       "fr": "à couper la planche en deux"
+      },
+      {
+       "km": "រាប់ថ្ងៃភ្លៀង",
+       "fr": "à compter les jours de pluie"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "គេវាស់ក្មេងម្នាក់ រាល់ឆ្នាំ។",
+      "fr": "On a mesuré un enfant, chaque année."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ គេវាស់ក្មេងម្នាក់ រាល់ឆ្នាំ។",
+      "fr": "Non. On a mesuré un enfant, chaque année."
+     }
+    },
+    {
+     "w": "H",
+     "km": "គំនូសចុងក្រោយ ស្មើនឹងក្បាលខ្ញុំថ្ងៃនេះ។",
+     "fr": "Le dernier trait est à la hauteur de ma tête. Celle d'aujourd'hui.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់ក្ដារនោះនៅខាងក្នុងផ្ទះ។",
+     "fr": "J'ai posé cette planche du côté intérieur."
+    }
+   ]
+  },
+  {
+   "id": "hm4",
+   "hidden": 1,
+   "title": "Pas une goutte",
+   "km": "គ្មានទឹកមួយដំណក់",
+   "art": "home4",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ថ្ងៃនេះ ភ្លៀងធ្លាក់។ ខ្ញុំអង្គុយក្រោមដំបូលថ្មី ហើយស្ដាប់។",
+     "fr": "Aujourd'hui, il pleut. Je me suis {h:assis¦assise} sous le toit neuf, et j'ai écouté."
+    },
+    {
+     "w": "H",
+     "km": "គ្មានទឹកមួយដំណក់ធ្លាក់ចូលទេ។",
+     "fr": "Pas une goutte n'est entrée."
+    },
+    {
+     "w": "H",
+     "km": "បង! ភ្លៀងហើយ។ ចូលផ្ទះមក!",
+     "fr": "{r:Grand frère¦Grande sœur} ! Il pleut. Rentre à la maison !"
+    },
+    {
+     "w": "H",
+     "km": "គ្មាននរណាឆ្លើយទេ។",
+     "fr": "Personne n'a répondu."
+    },
+    {
+     "w": "H",
+     "km": "តែព្រឹកឡើង មានស្នាមជើងសើម នៅក្រោមដំបូល។",
+     "fr": "Mais au matin, il y avait des traces de pas mouillées, sous le toit.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "hm5",
+   "hidden": 1,
+   "title": "Celle qui grince",
+   "km": "កាំដែលលាន់",
+   "art": "home5",
+   "beats": [
+    {
+     "w": "H",
+     "km": "កាំជណ្ដើរប្រាំពីរ ដូចក្នុងសំបុត្ររបស់បង។",
+     "fr": "Sept marches, comme dans sa lettre."
+    },
+    {
+     "w": "H",
+     "km": "កាំទីបីលាន់។ ខ្ញុំយកញញួរមក។",
+     "fr": "La troisième grince. J'ai pris mon marteau."
+    },
+    {
+     "w": "H",
+     "km": "ពេលនោះ ថ្មក្នុងហោប៉ៅខ្ញុំក្ដៅឡើង។",
+     "fr": "Alors, dans ma poche, la pierre s'est mise à chauffer.",
+     "fx": "glow"
+    },
+    {
+     "ask": 1,
+     "km": "ថ្មចង់និយាយអ្វី?",
+     "fr": "Que veut dire la pierre ?",
+     "opts": [
+      {
+       "km": "កុំជួសជុលកាំនោះ",
+       "fr": "ne répare pas cette marche"
+      },
+      {
+       "km": "ទិញញញួរថ្មី",
+       "fr": "achète un nouveau marteau"
+      },
+      {
+       "km": "ថែមកាំទីប្រាំបី",
+       "fr": "ajoute une huitième marche"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "វាចាំថា កាំនោះតែងតែលាន់។",
+      "fr": "Elle se souvient que cette marche a toujours grincé."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ វាចាំថា កាំនោះតែងតែលាន់។",
+      "fr": "Non. Elle se souvient que cette marche a toujours grincé."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំទុកវាឲ្យលាន់។ បើបងមក ខ្ញុំនឹងឮ។",
+     "fr": "Je la laisse grincer. {r:S'il revient¦Si elle revient}, je l'entendrai."
+    }
+   ]
+  },
+  {
+   "id": "hm6",
+   "hidden": 1,
+   "title": "Deux bols",
+   "km": "ចានពីរ",
+   "art": "home6",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខ្ញុំធ្វើសម្លរបស់ម៉ាក់។ ខ្ញុំដាក់ចានពីរលើតុ។",
+     "fr": "J'ai fait la soupe de maman. J'ai mis deux bols sur la table."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំញ៉ាំមួយចាន។ ចានទីពីរត្រជាក់បន្តិចម្ដងៗ។",
+     "fr": "J'en ai mangé un. Le deuxième a refroidi, petit à petit."
+    },
+    {
+     "w": "H",
+     "km": "ព្រឹកឡើង ចានទីពីរទទេ។ គេលាងវារួចហើយ។",
+     "fr": "Au matin, le deuxième bol était vide. On l'avait déjà lavé."
+    },
+    {
+     "w": "H",
+     "km": "នៅក្រោមចាន មានក្រដាសតូចមួយ។",
+     "fr": "Sous le bol, il y avait un petit papier."
+    },
+    {
+     "w": "R",
+     "km": "ឆ្ងាញ់ណាស់។ តែខ្វះអ្វីមួយ។",
+     "fr": "C'est très bon. Mais il manque quelque chose."
+    }
+   ]
+  },
+  {
+   "id": "hm7",
+   "hidden": 1,
+   "title": "Du côté des étoiles",
+   "km": "ខាងដែលឃើញផ្កាយ",
+   "art": "home7",
+   "beats": [
+    {
+     "w": "H",
+     "km": "បន្ទប់ខ្ញុំនៅខាងឆ្វេង។ តាមបង្អួច ខ្ញុំឃើញផ្កាយ។",
+     "fr": "Ma chambre est à gauche. Par la fenêtre, je vois les étoiles."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់សេះឈើនៅមាត់បង្អួច។ វាខ្វះជើងមួយ។",
+     "fr": "J'ai posé le petit cheval de bois au bord de la fenêtre. Il lui manque une patte."
+    },
+    {
+     "w": "H",
+     "km": "ព្រឹកឡើង សេះឈើមានជើងបួន។",
+     "fr": "Au matin, le cheval avait quatre pattes."
+    },
+    {
+     "w": "H",
+     "km": "ជើងថ្មីនោះ នៅមានក្លិនឈើ។",
+     "fr": "La patte neuve sentait encore le bois.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "hm8",
+   "hidden": 1,
+   "title": "Pas de clé",
+   "km": "គ្មានកូនសោ",
+   "art": "home8",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខ្ញុំដាក់ទ្វារ។ ផ្ទះរួចរាល់ហើយ។",
+     "fr": "J'ai posé la porte. La maison est finie."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំទិញសោមួយ។ បន្ទាប់មក ខ្ញុំយកវាទៅសងគេវិញ។",
+     "fr": "J'avais acheté un cadenas. Puis je suis {h:allé¦allée} le rendre."
+    },
+    {
+     "ask": 1,
+     "km": "ហេតុអ្វីមិនចាក់សោ?",
+     "fr": "Pourquoi ne pas fermer à clé ?",
+     "opts": [
+      {
+       "km": "ព្រោះបងគ្មានកូនសោ",
+       "fr": "parce qu'{r:il¦elle} n'a pas la clé"
+      },
+      {
+       "km": "ព្រោះសោថ្លៃពេក",
+       "fr": "parce que le cadenas coute trop cher"
+      },
+      {
+       "km": "ព្រោះទ្វារធំពេក",
+       "fr": "parce que la porte est trop grande"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "បើបងមកពេលយប់ បងគ្រាន់តែរុញទ្វារ។",
+      "fr": "{r:S'il vient¦Si elle vient} la nuit, {r:il¦elle} n'aura qu'à pousser la porte."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ បើបងមកពេលយប់ បងគ្រាន់តែរុញទ្វារ។",
+      "fr": "Non. {r:S'il vient¦Si elle vient} la nuit, {r:il¦elle} n'aura qu'à pousser la porte."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំទុកទៀនឲ្យភ្លឺ។ ខ្ញុំទៅរកបង។",
+     "fr": "Je laisse la bougie allumée. Je pars {r:le¦la} chercher."
+    }
+   ]
+  },
+  {
+   "id": "hmA",
+   "hidden": 1,
+   "title": "Deux bougies",
+   "km": "ទៀនពីរ",
+   "art": "homeA",
+   "beats": [
+    {
+     "w": "R",
+     "km": "បន្ទប់នេះជារបស់នរណា?",
+     "fr": "À qui est cette chambre ?"
+    },
+    {
+     "w": "H",
+     "km": "របស់បង តាំងពីដំបូង។",
+     "fr": "À toi. Depuis le début."
+    },
+    {
+     "w": "R",
+     "km": "បងសង់បន្ទប់ខ្លួនឯង ហើយបងមិនដឹងទេ?",
+     "fr": "J'ai bâti ma propre chambre, et je ne le savais pas ?"
+    },
+    {
+     "w": "H",
+     "km": "ដៃបងដឹង។",
+     "fr": "Tes mains, elles, le savaient."
+    },
+    {
+     "w": "H",
+     "km": "យប់នេះ មានទៀនពីរ នៅបង្អួចពីរ។",
+     "fr": "Ce soir, deux bougies brulent, à deux fenêtres.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "hmB",
+   "hidden": 1,
+   "title": "La troisième marche grince",
+   "km": "កាំទីបីលាន់",
+   "art": "homeB",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខ្ញុំទិញសេះឈើមួយនៅផ្សារ។ ខ្ញុំដាក់វាក្នុងបន្ទប់ទីពីរ។",
+     "fr": "J'ai acheté un cheval de bois au marché. Je l'ai posé dans la deuxième chambre."
+    },
+    {
+     "w": "H",
+     "km": "ថ្ងៃមួយ ជាងឈើយកកៅអីមកឲ្យខ្ញុំ។ គាត់ឈរយូរនៅមុខផ្ទះ។",
+     "fr": "Un jour, {r:le menuisier¦la menuisière} est {r:venu¦venue} me livrer une chaise. {r:Il¦Elle} est {r:resté¦restée} longtemps devant la maison."
+    },
+    {
+     "w": "R",
+     "km": "ផ្ទះស្អាតណាស់។ នរណាសង់?",
+     "fr": "Quelle belle maison. Qui l'a construite ?"
+    },
+    {
+     "w": "H",
+     "km": "ជាងឈើម្នាក់។ គាត់ធ្វើល្អណាស់។",
+     "fr": "{r:Un menuisier. Il¦Une menuisière. Elle} travaillait très bien."
+    },
+    {
+     "w": "R",
+     "km": "កាំទីបីលាន់។ កុំជួសជុលវាអី។",
+     "fr": "La troisième marche grince. Surtout, ne la réparez pas.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "hn0",
+   "hidden": 1,
+   "title": "Au matin",
+   "km": "ព្រឹកឡើង",
+   "art": "home0",
+   "beats": [
+    {
+     "w": "H",
+     "km": "នៅមុខផ្ទះ មានកម្ទេចឈើថ្មីៗ។",
+     "fr": "Devant la maison, il y avait des copeaux tout frais."
+    },
+    {
+     "w": "H",
+     "km": "មានគេបោសផ្ទះឲ្យខ្ញុំ។",
+     "fr": "Quelqu'un avait balayé la maison pour moi."
+    },
+    {
+     "w": "H",
+     "km": "កែវកាហ្វេនៅក្ដៅ។ តែខ្ញុំរស់នៅម្នាក់ឯង។",
+     "fr": "La tasse de café était encore chaude. Pourtant, je vis {h:seul¦seule}."
+    },
+    {
+     "w": "H",
+     "km": "មានគេទុកស្វាយបីផ្លែឲ្យខ្ញុំ។",
+     "fr": "On m'avait laissé trois mangues."
+    },
+    {
+     "w": "H",
+     "km": "ទៀនចាស់អស់ហើយ។ មានទៀនថ្មីមួយជំនួសវា។",
+     "fr": "La vieille bougie était finie. Une neuve l'avait remplacée."
+    },
+    {
+     "w": "H",
+     "km": "ពេលគេង ខ្ញុំឮចម្រៀងរបស់ម៉ាក់។",
+     "fr": "En dormant, j'ai entendu la chanson de maman."
+    },
+    {
+     "w": "H",
+     "km": "មានស្នាមជើងលើដី។ ជើងនោះធំជាងជើងខ្ញុំ។",
+     "fr": "Il y avait des traces de pas sur la terre. Plus grandes que les miennes."
+    }
+   ]
+  },
+  {
+   "id": "hnA",
+   "hidden": 1,
+   "title": "Au matin",
+   "km": "ព្រឹកឡើង",
+   "art": "homeA",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ប្អូនស្រមុកខ្លាំងណាស់!",
+     "fr": "Tu ronfles très fort !"
+    },
+    {
+     "w": "R",
+     "km": "បងធ្វើបបរហើយ។ ក្រោកឡើង!",
+     "fr": "J'ai fait du bobor. Debout !"
+    },
+    {
+     "w": "R",
+     "km": "យប់មិញ បងសុបិនឃើញម៉ាក់។",
+     "fr": "Cette nuit, j'ai rêvé de maman."
+    },
+    {
+     "w": "R",
+     "km": "នរណាញ៉ាំនំអស់?",
+     "fr": "Qui a mangé tous les gâteaux ?"
+    },
+    {
+     "w": "R",
+     "km": "ថ្ងៃនេះ យើងទៅហែលទឹក។",
+     "fr": "Aujourd'hui, on va nager."
+    }
+   ]
+  },
+  {
+   "id": "hnB",
+   "hidden": 1,
+   "title": "Au matin",
+   "km": "ព្រឹកឡើង",
+   "art": "homeB",
+   "beats": [
+    {
+     "w": "H",
+     "km": "សេះឈើនៅក្នុងបន្ទប់។ ទៀននៅតែភ្លឺ។",
+     "fr": "Le cheval de bois est dans la chambre. La bougie brule encore."
+    },
+    {
+     "w": "H",
+     "km": "ជាងឈើដើរកាត់មុខផ្ទះ។ គាត់គ្រវីដៃ។",
+     "fr": "{r:Le menuisier est passé¦La menuisière est passée} devant la maison. {r:Il¦Elle} m'a fait signe de la main."
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំទៅផ្សារទិញកៅអីមួយទៀត។ ខ្ញុំមិនត្រូវការកៅអីទេ។",
+     "fr": "Je vais au marché acheter encore une chaise. Je n'ai pas besoin de chaise."
+    },
+    {
+     "w": "H",
+     "km": "មានគេច្រៀងនៅតាមផ្លូវ។ ខ្ញុំស្គាល់បទនោះ។",
+     "fr": "Quelqu'un chantait sur la route. Je connaissais l'air."
+    }
+   ]
   }
  ]
 }

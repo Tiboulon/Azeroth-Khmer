@@ -24,6 +24,7 @@ import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
+import { setOubliUI, signLv, signReady, signsDue, signWait, signView, signCard, dimHTML, oubliHTML, oubliInfo, oubliCard, homeOn, homeTile, homeHTML, wireHome, homeOf, partReady, guestReady, nightReady, lamps } from './oubli.js';
 import { setLegsUI, legCard, legNote, wireLegs, legWarn, legSheet, legCount } from './legs.js';
 import { setProfUI, profView, wireProf, profAttente, firstAidReview, regionHTML, wireRegion, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
@@ -100,6 +101,7 @@ async function boot() {
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
+  setOubliUI({ after: (c, a) => afterDone(c, a), play: (c, id) => playScene(c, id), need: (c, k) => needHTML(c, k), modal, building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, rest: (c, k) => { const lv = levelOf(c.xp), a = c.rested || 0; c.rested = Math.max(a, Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k))); return Math.round(c.rested - a); } });
   setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0),
     unitOf: (c, did) => revUnit(c, did), bossIcon: (did, b) => bossIcon(did, b), bgOpen: c => bgOpenFor(c),
     role: r => recruitInfo(r).S.role, roleIco: (r, size) => roleIco(r, { size, frame: false }), recruit: () => { barTab = 'board'; tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); }, seq: (L, f) => speakSeq(L, f), stopSeq, mats: giveMats, tokens: (c, n) => { const t = giveTokens(c, n); tokenOver(c); return t; },
@@ -325,6 +327,8 @@ function attente(c) {
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
     if (n > 0 && bgOpenFor(c) && Object.keys(kn).some(k => k.startsWith('bg_'))) L.push({ ic: 'token', t: `${n} jeton${s_(n)} de bataille à jouer`, s: 'Un jeton ouvre un champ de bataille : choisis lequel.', b: 'Choisir', go: () => { bpane = 'bg'; hub(); $('[data-bg]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
     if (m) L.push({ ic: 'scroll', t: `${m} mission${s_(m)} réussie${s_(m)}`, s: `La récompense t'attend : ${bName(c, 'hall')}.`, b: 'Recevoir', go: () => doTask(c, ['hall']) });
+    const sg = signsDue(c); if (sg.length > 2) L.push({ ic: 'lantern', col: '#ffcf6a', t: `${sg.length} plaques à relire`, s: 'Chacune rend tout le niveau d\'un bâtiment, sans rien payer.', b: 'Voir', go: () => { bpane = 'bld'; hub(); $('.oubl')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }); else sg.forEach(id => L.push({ ic: 'lantern', col: '#ffcf6a', t: `Une plaque à relire : ${bName(c, id)}`, s: `Le niveau ${signLv(c, id)} revient, sans rien payer.`, b: 'Lire', go: () => { bpane = 'bld'; tab = 'bastion'; signView(c, id); } }));
+    if (guestReady(c) || partReady(c)) L.push({ ic: 'w_house', col: '#ffcf6a', t: guestReady(c) ? 'Quelqu\'un est à la porte de la Maison' : 'Une pièce de la Maison à bâtir', s: guestReady(c) ? 'La deuxième chambre n\'est plus vide.' : 'Tu as tous les matériaux.', b: 'Voir', go: () => { bpane = 'bld'; tab = 'bastion'; buildingView('home'); } });
     if (up.length) L.push({ ic: 'hall', t: up.length > 1 ? `${up.length} bâtiments à ta portée` : `${bLevel(c, up[0].id) ? 'À améliorer' : 'À construire'} : ${nom(up[0])}`, s: up.length > 1 ? `Assez de matériaux pour l'un d'eux : ${up.map(nom).join(', ')}.` : 'Tu as tous les matériaux.', b: 'Voir', go: () => { bpane = 'bld'; buildingView(up[0].id); } });
   }
   const free = kn.talents && talentTree(c).length ? talentFree(c) : 0;
@@ -1120,13 +1124,14 @@ function bastionTab(c) {
       </div><p class="small muted">Les jetons de bataille se gagneront en apprenant : un élite vaincu, un donjon nettoyé, une belle descente dans la Mine aux erreurs.</p></div></div>`;
   }
   const r = rankOf(c);
-  return `<div class="btab"><div class="bban"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#fff3d6' })}<div class="grow"><h2>${esc(fac(c, B.name))}</h2><div class="small">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}${r ? ` · ${esc(rankName(c, r))}` : ''}</div></div></div></div>
+  return `<div class="btab"><div class="bban"><div class="row">${icon('bastion', { size: 44, frame: false, color: '#fff3d6' })}<div class="grow"><h2>${lamps(c)[0] < lamps(c)[1] ? 'Le Bastion oublié' : esc(fac(c, B.name))}</h2><div class="small">${esc(bastionTitle(c))} · niveau ${bastionLevel(c)}${r ? ` · ${esc(rankName(c, r))}` : ''}</div></div></div></div>
     ${faireHTML(c, 'bastion')}${bgOpenFor(c) ? '' : `<div class="plock2">${icon('lock', { frame: false, size: 16, color: '#ffd24a' })} Les champs de bataille s'ouvrent au niveau 13.</div>${(bpane = 'bld', '')}`}<div class="seg" role="tablist" ${bgOpenFor(c) ? '' : 'hidden'}><button data-pane="bg" class="${bpane === 'bg' ? 'on' : ''}">${icon('pvp', { frame: false, size: 18 })} Champs de bataille</button><button data-pane="bld" class="${bpane === 'bld' ? 'on' : ''}">${icon('hall', { frame: false, size: 18 })} Bâtiments</button></div>
     ${bpane === 'bg' ? bgPaneHTML(c) : bldPaneHTML(c)}</div>`;
 }
 // Ce qui attend aujourd'hui dans les bâtiments : [bâtiment, texte, icône, action directe]
 function bldTasks(c) {
   const out = [], d = dailyOf(c);
+  if (nightReady(c)) out.push(['home', 'Dormir à la Maison', 'w_moon', 'night']);
   { const n = missionsDues(c); if (n) out.push(['hall', `${n} mission${n > 1 ? 's' : ''} à recevoir`, 'scroll']); }
   if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'wordsearch', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
@@ -1142,17 +1147,18 @@ function bldTasks(c) {
 }
 // Niveau 4 des bâtiments : chacun attend un donjon de la partie A2
 const bldNeed = (c, b) => { const n = b.levels[bLevel(c, b.id)]?.need, u = n && D.units.find(x => x.id === n); if (n && !u && c.ng) return 'acte 2'; if (!u) return ''; const did = dungeonOf(c, u), d = D.dungeons[did]; return d?.bosses.every(x => bossDone(c, did, x)) ? '' : fac(c, d?.name) || u.title; };
-const bldReq = (c, b) => { const B = D.bastion; return b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : bldNeed(c, b) ? `Le niveau ${bLevel(c, b.id) + 1} s'ouvre avec le donjon « ${bldNeed(c, b)} ».` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : ''; };
+const bldReq = (c, b) => { const B = D.bastion; return signLv(c, b.id) ? signWait(c, b.id) : b.closed ? 'Indisponible pour le moment : il ouvrira avec les métiers.' : !bUnlocked(c, b) ? `S'ouvre au niveau ${b.lvl} : continue l'aventure !` : b.req && !bLevel(c, b.req) ? `Construis d'abord : ${fac(c, B.buildings.find(x => x.id === b.req).name)}.` : bldNeed(c, b) ? `Le niveau ${bLevel(c, b.id) + 1} s'ouvre avec le donjon « ${bldNeed(c, b)} ».` : b.rank && rankOf(c) < b.rank ? `Réservé au rang ${b.rank} : ${D.pvp.ranks[b.rank - 1][c.faction]}.` : ''; };
 const bldUp = (c, b) => { const next = b.levels[bLevel(c, b.id)]; return next && !bldReq(c, b) && canAfford(c, next.cost); };
 function bldPaneHTML(c) {
   const B = D.bastion, T = bldTasks(c);
   const tile = b => {
+    if (!bLevel(c, b.id) && signLv(c, b.id)) { const ok = signReady(c, b.id); return `<button class="bt2 dim ${ok ? 'due' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: ok ? '#a99a78' : '#565368', frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${lvlPips(0, signLv(c, b.id))}<span class="small ${ok ? 'todo' : 'muted'}">${ok ? 'À relire' : 'Éteint'}</span></span></button>`; }
     const L = bLevel(c, b.id), max = b.levels.length, req = bldReq(c, b), soon = !bUnlocked(c, b), t = L && T.find(x => x[0] === b.id), up = bldUp(c, b);
     return `<button class="bt2 ${L ? 'l' + Math.min(L, 3) : 'ruin'} ${!L && req ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: TIER[Math.min(L, 3)], frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${L ? lvlPips(L, max) : ''}<span class="small ${t || up ? 'todo' : 'muted'}">${t ? esc(t[1]) : up ? (L ? 'À améliorer' : 'À construire') : L ? '' : b.closed ? 'Avec les métiers' : soon ? `Niveau ${b.lvl}` : req ? 'Verrouillé' : 'En ruine'}</span></span>${up ? '<em class="bnew upn">▲</em>' : ''}</button>`;
   };
   return `<div class="mats4">${Object.entries(B.materials).map(([k, M]) => `<button data-mat="${k}">${icon(M.icon, { frame: false, size: 22, color: M.color })}<b>${c.mats[k] || 0}</b></button>`).join('')}<button data-bldinfo aria-label="Explications">?</button></div>
     ${T.some(t => t[2] !== 'scroll') ? `<div class="todos"><b>Aujourd'hui, si tu veux</b>${T.map((t, i) => t[2] === 'scroll' ? '' : `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
-    <div class="bgrid2">${B.buildings.map(tile).join('')}</div>`;
+    ${oubliHTML(c)}<div class="bgrid2">${B.buildings.map(tile).join('')}</div>${homeTile(c)}`;
 }
 const doTask = (c, t) => { buildingView(t[0]); if (t[3]) $(`[data-${t[3]}]`)?.click(); };
 wire.bastion = c => {
@@ -1161,20 +1167,28 @@ wire.bastion = c => {
   $$('[data-bg]').forEach(b => b.onclick = () => bgView(b.dataset.bg));
   $$('[data-task]').forEach(b => b.onclick = () => doTask(c, bldTasks(c)[+b.dataset.task]));
   $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, [{ t: 'Compris' }]); });
-  $('[data-bldinfo]')?.addEventListener('click', () => modal(`<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p><p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>`, [{ t: 'Compris' }]));
+  $('[data-bldinfo]')?.addEventListener('click', () => modal(`${lamps(c)[1] ? oubliInfo(c) : `<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p>`}<p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>`, [{ t: 'Compris' }]));
   $('[data-squad]')?.addEventListener('click', () => buildingView('barracks'));
   if (bpane === 'bg') wireBgPane(c);
 };
 
 const rulesCard = c => rulesOn(c) ? `<button class="crybar rgcard" data-rules style="--c:#d9a441">${cover(44)}<span class="grow"><b>Le Livre des règles</b><span class="small muted">${(n => n ? `${n} nouvelle${n > 1 ? 's' : ''} page${n > 1 ? 's' : ''} à lire` : `${rulesCount(c)[0]} pages, avec tes propres chiffres`)(rulesNew(c).length)}</span></span>${rulesNew(c).length ? `<em class="bnew">${rulesNew(c).length}</em>` : '<i class="chev">›</i>'}</button>` : '';   // le livre passe avant les travaux
+// La Maison (Nouvelle Partie+) : même page qu'un bâtiment, avec ses pièces
+function homeView() {
+  const c = me(); setScene('bastion'); app.innerHTML = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bastion</button>${homeHTML(c)}</div>` + tabsHTML(); wireTabs();
+  $('[data-back]').onclick = () => { tab = 'bastion'; bpane = 'bld'; hub(); scrollTo(0, 0); }; wireHome(c, () => { tab = 'bastion'; keepScroll(homeView); }); scrollTo(0, 0);
+}
 function buildingView(id) {
+  if (id === 'home') return homeView();
   setScene(id === 'library' ? 'study' : 'bastion');
   const c = me(), B = D.bastion, b = B.buildings.find(x => x.id === id), L = bLevel(c, id), max = b.levels.length, next = b.levels[L], req = bldReq(c, b);
   let h = hudHTML(c) + `<div class="btab"><button class="btn ghost small" data-back>← Bastion</button>
-    ${headCard(icon(fac(c, b.icon), { size: 56, color: TIER[Math.min(L, 3)] }), esc(fac(c, b.name)), L ? lvlPips(L, max) + ` niveau ${L}` : b.closed ? 'Indisponible' : 'En ruine', { help: 'data-binfo' })}${b.feature === 'library' ? rulesCard(c) : ''}`;
-  if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
+    ${headCard(icon(fac(c, b.icon), { size: 56, color: TIER[Math.min(L, 3)] }), esc(fac(c, b.name)), L ? lvlPips(L, max) + ` niveau ${L}` : signLv(c, id) ? 'Éteint' : b.closed ? 'Indisponible' : 'En ruine', { help: 'data-binfo' })}${b.feature === 'library' ? rulesCard(c) : ''}`;
+  if (L) h += signCard(c, id);
+  if (!L && signLv(c, id)) h += dimHTML(c, id);
+  else if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
   if (L) h += featureHTML(c, b); else h += `<div class="panel"><p>${esc(b.desc)}</p></div>`;
-  app.innerHTML = h + '</div>' + tabsHTML();
+  app.innerHTML = h + '</div>' + tabsHTML(); $('[data-sign]')?.addEventListener('click', () => { sfx('tap'); signView(c, id); });
   $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { tab = 'bastion'; bpane = 'bld'; hub(); scrollTo(0, 0); };
   $('[data-binfo]').onclick = () => modal(`<h2>${esc(fac(c, b.name))}</h2><p>${esc(b.desc)}</p>${L ? `<p class="small" style="color:var(--gold)">${esc(fac(c, b.levels[L - 1].look))}</p>` : ''}${b.perks ? `<div class="list small">${b.perks.map((t, i) => `<div class="item perk ${L > i ? 'on' : ''}"><span><b>${L > i ? '✓' : `Niv. ${i + 1}`}</b> ${esc(t)}</span></div>`).join('')}</div>` : ''}`, [{ t: 'Compris' }]);
@@ -4361,11 +4375,11 @@ function ngView(c) {
   const act = c.ng.duel && ngAct !== 1 ? 2 : 1, P = D.ng.plan.filter(p => isA1(p) === (act === 1)), nd = P.filter(p => unitDone(c, D.unitById[p.id])).length;
   const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
   app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : ngEndPoster(c)) + `
-    ${dockHTML(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
+    ${dockHTML(c)}${oubliCard(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
     <div class="mhead"><h2>${act === 1 ? 'Acte 1' : 'Les lettres'}</h2>${modeChip(M)}<span class="small muted">${nd}/${P.length} ${act === 1 ? 'unités' : 'lettres'}</span></div>
     <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${pathBarHTML(c)}${act === 1 ? duelBan(c, nd === P.length) : raidsHTML(c) + duelBan(c, raidsAll(c), 2)}` + tabsHTML();
   $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireDock(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal));
-  wireTabs(); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); 
+  wireTabs(); $('[data-oub]')?.addEventListener('click', e => { const id = e.currentTarget.dataset.oub; sfx('tap'); tab = 'bastion'; bpane = 'bld'; id === 'home' ? buildingView('home') : signView(c, id); }); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); 
   floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
   if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
 }

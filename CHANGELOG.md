@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.141.0 — Le Bastion oublié et la Maison
+*29 décembre 2026*
+
+- **Nouvelle Partie+ : ton Bastion garde tous ses niveaux.** Avant, la moitié était perdue. Mais ton Rival a oublié à quoi servait chaque bâtiment, et les lampes se sont éteintes.
+- Une unité finie rend une plaque lisible. Complète le nom du bâtiment en khmer, puis le mot effacé de la phrase : la lampe se rallume, et le bâtiment revient au niveau qu'il avait, sans rien repayer. L'Atelier est le premier, le Bureau de poste le dernier, juste avant les douze lettres.
+- Les huit lampes rallumées donnent le titre « Allumeur de lampes ». La Caserne offre sa première recrue, et l'Écurie garde tes montures.
+- **La Maison, un nouveau lieu.** Elle a brulé la première nuit : tu la rebâtis en huit pièces, avec du bois, de la pierre et du fer. Chaque pièce raconte une courte scène en khmer. Quelqu'un vient t'aider la nuit.
+- Tu peux y dormir une fois par jour : +3 % d'un niveau en repos par pièce bâtie. Au niveau 60 : 5 pièces d'argent par pièce bâtie. Au matin, une phrase en khmer dit ce que tu as trouvé.
+- La Maison finie donne le titre « Gardien de la troisième marche ». Sa deuxième chambre attend la fin de l'histoire, et la scène dépend de ton choix.
+- Les héros déjà partis en Nouvelle Partie+ gardent leurs bâtiments allumés : chaque plaque leur rend les niveaux qui manquaient.
+- Deux nouvelles pages dans le Livre des règles, et deux séries de hauts faits.
+
 ## 0.140.0 — Transmettre ses métiers
 *29 décembre 2026*
 

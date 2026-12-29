@@ -2,6 +2,7 @@
 // Ses unités gardent les mêmes identifiants (a1-01…) que celles de la première partie : décors, zones et récompenses suivent.
 // D.units, D.unitById et D.dungeons désignent toujours la campagne du héros joué : useCampaign(c) fait la bascule.
 // c.ng = { from, mode, trial, rival: { name, race, sex, cls, faction, level }, known, titles, mounts, craft, story, seal, tr }
+import { dimAll } from './oubli.js';
 import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal, profOf, herSync, leg } from './game.js';
 
 const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
@@ -9,7 +10,7 @@ export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix un
 let RAW = null; const COPY = {};
 export function ngInit(d, story, units) {
   RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, duel2: d?.duel2, ally: d?.cthun, story: story?.scenes || [] };
-  D.ng = { units, plan: RAW.plan };
+  D.ng = { units, plan: RAW.plan, signs: d?.signs || [], home: d?.home };
   if (d?.grammar && D.grammar) D.grammar.points.push(...d.grammar);
 }
 export const isNg = c => !!c?.ng;
@@ -100,9 +101,8 @@ export const lateCape = c => { if (c.ng?.cc) { delete c.ng.cc; giveItem(c, 'cc',
 
 /* ---------- L'Héritage : ce que le nouveau héros reçoit, calculé une seule fois ---------- */
 export function heritage(o) {
-  const score = o.exam?.a2?.best ?? (o.exam?.a1?.best || 0) / 2, half = Object.fromEntries(Object.entries(o.bastion || {}).map(([k, v]) => [k, v >> 1]).filter(([, v]) => v));
-  if (Object.keys(half).length) Object.entries(D.bastion?.free || {}).forEach(([k, v]) => { half[k] = Math.max(half[k] || 0, v); });
-  return { copper: Math.round((2000 + 80 * score) / 100) * 100, honor: (o.pvp?.honor || 0) >> 1, bastion: half,
+  const score = o.exam?.a2?.best ?? (o.exam?.a1?.best || 0) / 2, B = Object.fromEntries((D.bastion?.buildings || []).map(b => [b.id, o.bastion?.[b.id] || 0]).filter(([, v]) => v));
+  return { copper: Math.round((2000 + 80 * score) / 100) * 100, honor: (o.pvp?.honor || 0) >> 1, bastion: B,
     titles: titleOptions(o), mounts: (D.bastion?.mounts || []).filter(m => mountOwned(o, m)).map(m => m.id), her: [...(o.her?.own || [])], tome: o.her?.tome,
     words: Object.keys(o.mem || {}).length, craft: o.craft ? { id: o.craft.id, st: { ...o.craft.st } } : null };
 }
@@ -113,7 +113,7 @@ export function ngChar(o, { name, race, cls, sex, mode }, trial) {
   c.ng = { from: o.id, mode, rival: { name: o.name, race: o.race, sex: o.sex || 'm', cls: o.cls, faction: o.faction, level: levelOf(o.xp).level },
     known: D.base.units.filter(u => u.quests.some(q => questDone(o, u, q))).map(u => u.id), titles: H.titles, mounts: H.mounts, craft: H.craft, story: {}, seal: {}, sv: 1 };
   if (trial) c.ng.trial = 1; passLegs(c, o);
-  c.xp = xpAt(2); c.copper = H.copper; c.bastion = H.bastion; c.pvp.honor = H.honor; c.mats = { wood: 6, stone: 2, iron: 2, scroll: 2 };
+  c.xp = xpAt(2); c.copper = H.copper; c.bastion = {}; dimAll(c, H.bastion); c.pvp.honor = H.honor; c.mats = { wood: 6, stone: 2, iron: 2, scroll: 2 };
   if (H.her.length) c.her = { own: H.her, tome: H.tome };
   // ce que TU sais reste : écriture, alphabet, Stèle, leçons de jeu, réglages
   c.script = cp(o.script) || {}; c.scriptSkip = !!o.scriptSkip; c.opts = { ...cp(o.opts), ...(mode === 'hard' ? { translit: false } : {}) }; c.tut = cp(o.tut); c.write = cp(o.write); c.abcSeen = cp(o.abcSeen); c.rules = cp(o.rules);
@@ -121,9 +121,7 @@ export function ngChar(o, { name, race, cls, sex, mode }, trial) {
   if (o.login) c.login = cp(o.login);
   // tout ce que tu connais déjà est ouvert, sans nouvelle présentation ; les champs de bataille, eux, attendent leur niveau
   (D.path || []).forEach(p => { if (!p.when && !p.id.startsWith('bg_') && !p.id.startsWith('b_')) c.open[p.id] = 1; if (!p.id.startsWith('bg_') && p.id !== 'raids') c.known[p.id] = 1; });
-  (D.path || []).filter(p => p.id.startsWith('b_')).forEach(p => { if (c.bastion[p.id.slice(2)]) c.open[p.id] = 1; });
-  if (Object.keys(c.bastion).length) c.freeRec = 1;   // de quoi rouvrir la Caserne : une première recrue offerte
-  else { delete c.open.bastion; delete c.known.bastion; }
+  if (!c.ng.lamps) { delete c.open.bastion; delete c.known.bastion; }   // l'ancien Bastion, éteint, se rallume plaque après plaque (js/oubli.js)
   c.insignia = 0; c.arrived = 1;
   return c;
 }
