@@ -79,6 +79,7 @@ export function legRows(o) {
 // Les carnets passent d'un héros à l'autre : journaux, livre de cuisine, étoiles et leurs récompenses. Les points, eux, repartent de zéro.
 function passBooks(c, o) {
   const P = profOf(o), p = profOf(c), cp = x => JSON.parse(JSON.stringify(x)), join = (a, b) => { Object.entries(b || {}).forEach(([k, v]) => { if (!a[k]) a[k] = cp(v); }); return a; }, take = (k, L) => L.forEach(x => { if (P[k][x] && !p[k][x]) p[k][x] = cp(P[k][x]); });
+  p.titles = [...new Set([...(p.titles || []), ...(P.titles || [])])];   // récompenses déjà reçues : pas annoncées deux fois
   ['journal', 'jsea', 'jlake'].forEach(j => { p.fishing[j] = join(p.fishing[j] || {}, P.fishing[j]); });
   take('fishing', ['rod', 'turtle', 'sea4', 'lake4', 'contest', 'luna']);
   p.cooking.book = join(p.cooking.book || {}, P.cooking.book); p.cooking.carn = join(p.cooking.carn || {}, P.cooking.carn);

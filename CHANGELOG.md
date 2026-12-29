@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.142.0 — Ta collection avant la Nouvelle Partie+
+*29 décembre 2026*
+
+- **Six poissons et dix plats n'existent qu'en Nouvelle Partie+, et le jeu te le dit avant le départ.** Dès l'acte 2, ton journal de pêche montre leurs silhouettes, et ton livre de cuisine montre le carnet fermé.
+- Ils ne manquent pas à ta première partie : ta collection y est complète avec 24 poissons et 34 plats, et les hauts faits n'en demandent pas plus.
+- La fenêtre de départ s'ouvre toujours, même si tous tes métiers sont à 300. Elle affiche ta collection : poissons, shiny, plats et étoiles.
+- Rien ne se perd : ton journal, ton livre et tes étoiles sont recopiés chez le nouveau héros, et tout ce qui te manque se trouve aussi en Nouvelle Partie+. Après le départ, chaque héros a sa propre collection.
+- Corrigé : le nouveau héros ne reçoit plus une deuxième fois l'annonce des titres de pêche et de cuisine déjà gagnés.
+
 ## 0.141.0 — Le Bastion oublié et la Maison
 *29 décembre 2026*
 

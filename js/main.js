@@ -25,7 +25,7 @@ import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setOubliUI, signLv, signReady, signsDue, signWait, signView, signCard, dimHTML, oubliHTML, oubliInfo, oubliCard, homeOn, homeTile, homeHTML, wireHome, homeOf, partReady, guestReady, nightReady, lamps } from './oubli.js';
-import { setLegsUI, legCard, legNote, wireLegs, legWarn, legSheet, legCount } from './legs.js';
+import { setLegsUI, ngFishHTML, ngBookHTML, wireNgBook, legCard, legNote, wireLegs, legWarn, legSheet, legCount } from './legs.js';
 import { setProfUI, profView, wireProf, profAttente, firstAidReview, regionHTML, wireRegion, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
@@ -120,7 +120,7 @@ async function boot() {
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
-  setProfUI({ legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ ngFish: ngFishHTML, ngBook: ngBookHTML, wireNgBook, legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);

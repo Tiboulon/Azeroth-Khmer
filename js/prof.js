@@ -693,7 +693,7 @@ function journalView(c) {
     ${(nx => nx ? `<div class="todos jnx"><b>Prochaine récompense</b><span class="small">${nx.n === 'shiny' ? `${sh}/${F0.length} ✨` : `${n}/${nx.n}`} · ${esc(nx.name)}${nx.desc ? ` <span class="muted">(${esc(nx.desc)})</span>` : ''}</span></div>` : '')(P().journal.find(r => !(r.n === 'shiny' ? sh >= F0.length : n >= r.n)))}
     <details class="atouts small"><summary>🎁 Toutes les récompenses</summary><div class="rewards">${P().journal.map(r => { const ok = r.n === 'shiny' ? sh >= F0.length : n >= r.n; return `<div class="rw ${ok ? 'ok' : ''}">${ok ? '✓' : r.n === 'shiny' ? `${sh}/${F0.length} ✨` : `${n}/${r.n}`} ${esc(r.name)}${r.desc ? ` <span class="muted">(${esc(r.desc)})</span>` : ''}</div>`; }).join('')}${NN.length ? (k => `<div class="rw ${k >= NN.length ? 'ok' : ''}">${k >= NN.length ? '✓' : `${k}/${NN.length}`} Titre « Pêcheur des deux mondes » et trois Leurres dorés <span class="muted">(les six poissons marqués ✦)</span></div>`)(NN.filter(x => profOf(c).fishing[JOF(x)]?.[x.id]).length) : ''}</div></details>
     ${JL ? `<h3 style="margin:10px 0 6px">🌙 Lac Elune'ara · ${Object.keys(JL).length}/${P().lake.length}</h3><div class="dex">${dex(P().lake, JL)}</div>` : ''}${JS ? `<h3 style="margin:10px 0 6px">🌊 Côte de Strangleronce · ${Object.keys(JS).length}/${P().sea.length}</h3><div class="dex">${dex(P().sea, JS)}</div><h3 style="margin:14px 0 6px">Le ponton</h3>` : ''}
-    <div class="dex">${dex(P().fish, J)}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p>`);
+    <div class="dex">${dex(P().fish, J)}</div><p class="small muted">● orange : points bonus · jaune : points normaux · vert : moitié · gris : plus de points. Un poisson au-dessus de ta Pêche ne mord pas encore.</p>${UI.ngFish(c)}`);
   $('[data-fback]').onclick = () => fishingView(c);
   $$('[data-fish]').forEach(b => b.onclick = () => {
     const f = allFish().find(x => x.id === b.dataset.fish), j = (f.lake ? JL || {} : f.sea ? JS || {} : J)[f.id], rar = P().rarity[f.rar];
@@ -841,7 +841,7 @@ function cookingView(c) {
   $$('[data-ktab]').forEach(b => b.onclick = () => { KV.tab = b.dataset.ktab; cookingView(c); });
   $$('[data-order]').forEach(b => b.onclick = () => { const o = innOrders(c).list[+b.dataset.order]; if (o && !o.done) stove(c, dishById(o.d), o); });
   $$('[data-carnet]').forEach(b => b.onclick = () => { KV.carnet = b.dataset.carnet; cookingView(c); });
-  $('[data-book]')?.addEventListener('click', () => bookView(c));
+  $('[data-book]')?.addEventListener('click', () => bookView(c)); UI.wireNgBook(c);
   wireDish(c);
 }
 function homeHTML(c) {
@@ -853,7 +853,7 @@ function homeHTML(c) {
       if (x.soon) return `<div class="carnet soon">${bare(x.icon, '#6a5f50', 26)}<b>${esc(x.name)}</b><span class="small muted">${esc(x.soon)}</span></div>`;
       const L = BOOK().filter(d => d.carnet === x.id), n = L.filter(d => ck.book[d.id]?.n).length, st = L.reduce((a, d) => a + stars(c, d), 0), neu = L.filter(d => learnable(c, d)).length;
       return `<button class="carnet ${n === L.length ? 'full' : ''}" data-carnet="${x.id}">${bare(x.icon, n === L.length ? '#ffd24a' : '#c9a57a', 26)}<b>${esc(x.name)}</b><span class="small muted">${n}/${L.length} plats · ${st}/${L.length * 3} ★</span>${bar(n, L.length, '#ffb03a')}${neu ? `<em class="neu">${neu} à apprendre</em>` : ''}</button>`;
-    }).join('')}</div><button class="btn ghost small block" data-book style="margin-top:10px">Récompenses de cuisine</button></div>`;
+    }).join('')}${UI.ngBook(c)}</div><button class="btn ghost small block" data-book style="margin-top:10px">Récompenses de cuisine</button></div>`;
 }
 // La formation d'Artisan : un cuisinier de passage, trois carnets, neuf produits d'épicerie
 const COOK_COST = 20000;
@@ -864,7 +864,7 @@ function artHTML(c) {
 }
 const wireArt = c => $('[data-kart]')?.addEventListener('click', async () => {
   const A = P().profs.cooking.art, w = A.who[fac(c)], n = D.npcs?.[w] || {}; if (!profOf(c).cooking.vet && !learnCost(c, COOK_COST)) return; profOf(c).cooking.artisan = 1; herSync(c); saveLocal(); sfx('lvl');
-  await modal(`<div class="center">${portrait(n, w, { size: 104 })}</div><h2 class="center">Artisan cuisinier</h2><p><b>${esc(w)}</b> : ${esc(A.say[fac(c)])}</p><p class="small">Trois nouveaux carnets, et une épicerie plus grande : ${Object.values(P().pantry).filter(x => x[2]).map(x => `<span class="km">${esc(x[0])}</span> ${esc(x[1])}`).join(', ')}.</p>`, [{ t: 'À table !' }]); cookingView(c);
+  await modal(`<div class="center">${portrait(n, w, { size: 104 })}</div><h2 class="center">Artisan cuisinier</h2><p><b>${esc(w)}</b> : ${esc(A.say[fac(c)])}</p><p class="small">Trois nouveaux carnets, et une épicerie plus grande : ${Object.values(P().pantry).filter(x => x[2] === 1).map(x => `<span class="km">${esc(x[0])}</span> ${esc(x[1])}`).join(', ')}.</p>`, [{ t: 'À table !' }]); cookingView(c);
 });
 function carnetView(c, id) {
   const x = carnetOf(id), ck = profOf(c).cooking, done = !!ck.carn?.[id], L = inCarnet(c, id).sort((a, b) => a.lvl - b.lvl);
