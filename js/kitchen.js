@@ -128,29 +128,53 @@ function limb(a, b, bend, w, col, skin) {
 }
 let skin = '#d9a477';
 const handsTo = (dt, L0, R0, k = 15) => { for (const [h, t] of [[hand.L, L0], [hand.R, R0]]) { if (!h.x && !h.y) { h.x = t[0]; h.y = t[1]; } const r = 1 - Math.exp(-dt * k); h.x += (t[0] - h.x) * r; h.y += (t[1] - h.y) * r; } };
-const heroBody = (X, Y, u) => { const ps0 = pose(); if (!fin) cookBody(X, Y, u, ps0); };   // pendant le final, il n'est plus à son poste : il porte la cloche (drawFin)
+const heroBody = (X, Y, u) => { const ps0 = pose(); if (!fin) cookBody(X, Y, u, ps0); };   // pendant le final, il n'est plus à son poste : il est au comptoir (drawFin)
 const fists = u => { for (const h of [hand.L, hand.R]) { oval(h.x, h.y, 6.500 * u, 6.500 * u); P2(skin, 1.8); } };
 const arms = (X, Y, u, bl = 13, br = -13) => { if (fin) return; armsOf(X, Y, u, bl, br); };
 const armsOf = (X, Y, u, bl, br) => { const c = O.tint || '#8a4a2a', w = 10.500 * u; limb([X - 28 * u, Y + 16 * u], [hand.L.x, hand.L.y], bl * u, w, c, skin); limb([X + 28 * u, Y + 16 * u], [hand.R.x, hand.R.y], br * u, w, c, skin); };
 const pose = () => ({ bob: Math.sin(T * 2.2) * 1.1 - Math.abs(Math.sin(T * 9)) * st.cheer * 7 + st.nod * 5, tilt: Math.sin(T * 1.3) * .03 + Math.sin(T * 24) * st.no * .16 + st.look, soot: st.soot });
 
-/* ---- cloche, plat et étoiles : le grand final ---- */
+/* ---- cloche, plat et étoiles : le grand final ----
+   Le héros sort de derrière le comptoir, pose la main sur le bouton de la cloche, la soulève à bout de bras, et le plat vient au premier plan. */
+const BELL = .82, ZOOM = 1.16;   // la cloche se lève ; le plat s'avance pendant que le héros et le comptoir redescendent
+function bell(X, Y, w, r) {   // X, Y : le bouton (c'est là que la main la tient)
+  x.save(); x.translate(X, Y); x.rotate(r); x.translate(0, w * .5); x.beginPath(); x.moveTo(-w * .47, 0); x.bezierCurveTo(-w * .47, -w * .58, w * .47, -w * .58, w * .47, 0); x.closePath(); const g = x.createLinearGradient(-w * .47, 0, w * .47, 0); g.addColorStop(0, '#7f8b98'); g.addColorStop(.28, '#f6fbff'); g.addColorStop(.5, '#b9c4cf'); g.addColorStop(1, '#5f6b78'); P2(g, 2.6);
+  x.strokeStyle = '#ffffffb0'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(-w * .34, -w * .12); x.quadraticCurveTo(-w * .31, -w * .28, -w * .16, -w * .36); x.stroke(); rrect(-w * .5, -4, w, 7, 3.500); P2('#d8e0e8', 2); oval(0, -w * .47, 6, 6); P2('#e8c050', 2.2); x.restore();
+}
 function drawFin(dt) {
-  const a = T - fin.t0, X = W / 2, Y = H * .56, dw = Math.min(W * .66, H * .92), ok = fin.ok, B = .95; x.globalAlpha = cl(a * 3) * .66; x.fillStyle = '#0d0705'; x.fillRect(-12, -12, W + 24, H + 24); x.globalAlpha = 1;
-  if (a > B && ok) {
-    const k = cl((a - B) * 4), c = fin.perfect ? '#ffd24a' : '#ff9d4a', R = Math.max(W, H) * .85; x.save(); x.translate(X, Y); x.rotate(T * .22); x.globalAlpha = .34 * k; x.fillStyle = c; for (let i = 0; i < 14; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, i * TAU / 14, i * TAU / 14 + .22); x.fill(); } x.restore(); x.globalAlpha = 1; halo(X, Y, dw * .85, c + 'aa', .8 * k);
+  const a = T - fin.t0, X = W / 2, Y = H * .56, dw = Math.min(W * .66, H * .92), ok = fin.ok, boom = a > BELL, c1 = fin.perfect ? '#ffd24a' : '#ff9d4a'; x.globalAlpha = cl(a * 4) * .66; x.fillStyle = '#0d0705'; x.fillRect(-12, -12, W + 24, H + 24); x.globalAlpha = 1;
+  const tb = H * .8, hu = Math.min(1.15, (tb - 4) / (O.toque ? 194 : 180)), cw = 96 * hu, zm = ease(cl((a - ZOOM) / .34)), out = zm * zm, up0 = back(cl(a / .3), 1.1), lift = boom ? back(cl((a - BELL) / .2), 1.5) : 0;
+  const ty = tb + (1 - ease(cl(a / .2))) * (H - tb + 30) + out * (H - tb + 40), hy = tb - 95 * hu + (1 - up0) * 200 * hu + out * 230 * hu, base = ty + 7;
+  if (boom && ok) {
+    const k = cl((a - BELL) * 4), R = Math.max(W, H) * .85; x.save(); x.translate(X, Y); x.rotate(T * .22); x.globalAlpha = .34 * k; x.fillStyle = c1; for (let i = 0; i < 14; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, i * TAU / 14, i * TAU / 14 + .22); x.fill(); } x.restore(); x.globalAlpha = 1; halo(X, Y, dw * .85, c1 + 'aa', .8 * k);
   }
-  const boom = a > B; if (boom && !fin.hit) {
-    fin.hit = 1; jolt(ok ? 9 : 12); st.flash = fx ? (ok ? .95 : .3) : 0; if (ok) { sfx('bell'); sparks(X, Y, 34, fin.perfect ? '#ffe27a' : '#ffb35a', 1.9); if (fx) O.keys?.forEach((k, i) => { for (let j = 0; j < 2; j++) add({ k: 'i', o: spr(k), x: X, y: Y - 10, vx: rb(-210, 210), vy: -rb(210, 370), g: 520, r: isF(k) ? 46 : 30, d: rb(1.3, 1.9), rot0: rr() * 6, vr: rb(-6, 6) }); }); }
-    else { smoke(X, Y, fx ? 34 : 8, '#26201d', 2.3); drops(X, Y, 12, '#2a2422', 1.5); }
+  const dx = X, dy = lerp(tb + 7 - cw * .2, Y, zm);
+  if (boom && !fin.hit) {
+    fin.hit = 1; jolt(ok ? 6 : 9); st.flash = fx ? (ok ? .4 : .2) : 0; if (ok) { sfx('bell'); sparks(dx, dy, 30, fin.perfect ? '#ffe27a' : '#ffb35a', 1.7); if (fx) O.keys?.forEach(k => { for (let j = 0; j < 2; j++) add({ k: 'i', o: spr(k), x: dx, y: dy - 10, vx: rb(-210, 210), vy: -rb(210, 370), g: 520, r: isF(k) ? 46 : 30, d: rb(1.3, 1.9), rot0: rr() * 6, vr: rb(-6, 6) }); }); }
+    else { smoke(dx, dy, fx ? 34 : 8, '#26201d', 2.3); drops(dx, dy, 12, '#2a2422', 1.5); }
   }
-  const s = boom ? back(cl((a - B) / .34)) : 0, wob = Math.sin(T * 2) * 2; if (boom) { x.globalAlpha = .45; x.fillStyle = '#000'; oval(X, Y + dw * .3, dw * .46 * s, dw * .08 * s); x.fill(); x.globalAlpha = 1; if (fin.eat) bites(X, Y + wob, dw); else put(dish(ok ? fin.id : '!'), X, Y + wob, dw * s, { r: Math.sin(T * 1.6) * .02 }); if (fx && rr() < dt * (ok ? 7 : 16)) smoke(X + rb(-dw * .25, dw * .25), Y - dw * .12, 1, ok ? '#ffffff' : '#26201d', 1.1); if (ok && fin.perfect && fx && rr() < dt * 9) add({ k: '*', x: X + rb(-dw * .6, dw * .6), y: Y + rb(-dw * .4, dw * .3), r: rb(4, 9), d: rb(.5, 1), c: '#fff2b0', vy: -10 }); }
-  // la cloche d'argent
-  const cw = dw * .84, inn = back(cl(a / .32), 1.2), sh = !boom && a > .4 ? Math.sin(T * 62) * (a - .4) * 6 : 0, fl = boom ? a - B : 0; if (fl < 1.1) {
-    const hu = cl(H / 270, .6, 1.25), hy = lerp(H + 40, Math.max(H * .37, (O.toque ? 94 : 76) * hu), inn), py = lerp(H + 70, Y + cw * .24, inn); if (!boom) { x.save(); x.beginPath(); x.rect(-20, -200, W + 40, py + 200); x.clip(); cookBody(X, hy, hu, pose()); x.restore(); put(dish('!'), 0, 0, 0); oval(X, py, cw * .56, cw * .09); P2('#aeb8c2', 2.4); }
-    x.save(); x.translate(X + sh + fl * 150, lerp(H + 70, Y + cw * .24, inn) - fl * 720 + fl * fl * 260); x.rotate(sh * .006 + fl * 3.4); x.beginPath(); x.moveTo(-cw * .5, 0); x.bezierCurveTo(-cw * .5, -cw * .62, cw * .5, -cw * .62, cw * .5, 0); x.closePath(); const g = x.createLinearGradient(-cw * .5, 0, cw * .5, 0); g.addColorStop(0, '#7f8b98'); g.addColorStop(.28, '#f6fbff'); g.addColorStop(.5, '#b9c4cf'); g.addColorStop(1, '#5f6b78'); P2(g, 2.8); x.strokeStyle = '#ffffffb0'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(-cw * .36, -cw * .12); x.quadraticCurveTo(-cw * .33, -cw * .3, -cw * .16, -cw * .39); x.stroke(); oval(0, -cw * .5, 8, 8); P2('#e8c050', 2.4); rrect(-cw * .53, -4, cw * 1.06, 8, 4); P2('#d8e0e8', 2.2); x.restore(); if (!boom) { hand.L.x = X - cw * .52 + sh; hand.R.x = X + cw * .52 + sh; hand.L.y = hand.R.y = py + 3; armsOf(X, hy, hu, 11, -11); }   // les deux mains sur le plateau
-    if (!boom && a > .4) { halo(X, Y + cw * .24, cw * .7, ok ? '#ffd24acc' : '#ff3a1acc', (a - .4) * 1.5); if (!ok && fx && rr() < dt * 50) smoke(X + rb(-cw * .5, cw * .5), Y + cw * .22, 1, '#2a2320', 1.1); if (ok && fx && rr() < dt * 40) sparks(X + rb(-cw * .5, cw * .5), Y + cw * .22, 1, '#ffd24a', .7); }
+  // le héros derrière son comptoir
+  const on = out < 1, ant = boom ? 0 : cl((a - .46) / .36), jig = ant > 0 ? Math.sin(T * 58) * ant * 1.3 : 0, by = hy + (ant * 4 - lift * 5) * hu;
+  if (on) {
+    const ps = pose(); if (!boom) ps.bob = 0; cookBody(X, by, hu, ps);
+    x.fillStyle = '#00000055'; x.fillRect(-12, ty - 3, W + 24, 4); const g = x.createLinearGradient(0, ty, 0, ty + 70); g.addColorStop(0, '#a8713c'); g.addColorStop(.22, '#8a5a30'); g.addColorStop(1, '#4e311a'); rrect(-14, ty, W + 28, H - tb + 60, 3); P2(g, 2.6); x.fillStyle = '#c98f52'; x.fillRect(-12, ty + 2, W + 24, 3); x.fillStyle = '#00000038'; x.fillRect(-12, ty + 17, W + 24, 3); for (let i = 1; i < 6; i++) x.fillRect(W * i / 6, ty + 20, 2, H);
   }
+  // le plat : d'abord sur le comptoir, à sa vraie taille, puis au premier plan
+  if (on) { oval(X, base, cw * .6, cw * .085); P2('#aeb8c2', 2.2); oval(X, base - 1.500, cw * .48, cw * .06); x.fillStyle = '#e4ebf2'; x.fill(); }
+  const plat = () => {
+    if (boom) {
+      const w = lerp(cw * .92, dw, zm), wob = Math.sin(T * 2) * 2 * zm; x.globalAlpha = .45 * zm; x.fillStyle = '#000'; oval(X, Y + dw * .3, dw * .46, dw * .08); x.fill(); x.globalAlpha = 1; if (fin.eat) bites(X, Y + wob, dw); else put(dish(ok ? fin.id : '!'), dx, dy + wob, w, { r: Math.sin(T * 1.6) * .02 * zm });
+      if (fx && rr() < dt * (ok ? 7 : 16)) smoke(dx + rb(-w * .25, w * .25), dy - w * .12, 1, ok ? '#ffffff' : '#26201d', 1.1); if (ok && fin.perfect && fx && rr() < dt * 9) add({ k: '*', x: X + rb(-dw * .6, dw * .6), y: Y + rb(-dw * .4, dw * .3), r: rb(4, 9), d: rb(.5, 1), c: '#fff2b0', vy: -10 });
+    } else { dish(ok ? fin.id : '!'); if (a > .4) halo(X, base - 4, cw * .7, ok ? '#ffd24acc' : '#ff3a1acc', ant * .8); }
+  };
+  if (!zm) plat();
+  // la cloche et les bras : une main la tient par le bouton, l'autre s'appuie sur le comptoir puis présente le plat
+  if (on) {
+    const kx = X, ky = base - 2 - cw * .5, reach = ease(cl((a - .24) / .2)), bx = lerp(kx, X + 66 * hu, lift) + jig, bY = lerp(ky, by - 40 * hu, lift); bell(bx, bY, cw, lift * .34 + jig * .008);
+    const rest = [X + 52 * hu, by + 88 * hu]; hand.R.x = lerp(rest[0], bx, reach); hand.R.y = lerp(rest[1], bY - 2, reach) - Math.sin(reach * 3.14) * 12 * hu; const sw = Math.sin(T * 5) * 2; hand.L.x = lerp(X - 54 * hu, X - 62 * hu, lift); hand.L.y = lerp(by + 88 * hu, by + (ok ? 46 : 62) * hu + sw, lift); if (boom === false) hand.L.y = Math.min(hand.L.y, ty + 4);
+    armsOf(X, by, hu, 12, lerp(-15, 12, lift)); if (!boom && ant > 0 && fx) { if (!ok && rr() < dt * 40) smoke(X + rb(-cw * .4, cw * .4), base - 4, 1, '#2a2320', .8); if (ok && rr() < dt * 34) sparks(X + rb(-cw * .4, cw * .4), base - 4, 1, '#ffd24a', .6); }
+  }
+  if (zm) plat();   // il passe devant tout le monde
   if (fin.stars) { const [n0, n1, t0] = fin.stars, z = 13; for (let i = 0; i < 3; i++) { const nw = i >= n0 && i < n1, u = cl((T - t0 - .3) / .26), sc = i < n0 ? 1 : nw ? lerp(3.6, 1, ease(u)) : 1, on = i < n0 || (nw && u > 0), sx = X + (i - 1) * 36, sy = 25 + (i === 1 ? -3 : 3); x.save(); x.translate(sx, sy); const star = r => { x.beginPath(); for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * TAU / 10, rr0 = j % 2 ? r * .46 : r; x.lineTo(Math.cos(an) * rr0, Math.sin(an) * rr0); } x.closePath(); }; star(z); P2('#2a1d14', 2.2); if (on) { x.globalAlpha = nw ? u : 1; x.scale(sc, sc); star(z); P2('#ffd24a', 2.2); x.fillStyle = '#fff6c8'; star(z * .45); x.fill(); } x.restore(); if (nw && u >= 1 && !fin.sHit) { fin.sHit = 1; jolt(6); sfx('coin'); sparks(sx, sy, 18, '#ffe27a', 1.2); } } }
 }
 
@@ -328,7 +352,7 @@ function frame(now) {
   for (let i = tw.length - 1; i >= 0; i--) { const w = tw[i], u = cl((T - w.t0) / w.d); w.f(u); if (u >= 1) { tw.splice(tw.indexOf(w), 1); w.end?.(); } }
   st.heat += (st.heatT - st.heat) * Math.min(1, dt * 4); st.shake *= Math.exp(-dt * 9); st.flash *= Math.exp(-dt * 6); st.surge *= Math.exp(-dt * 3.2); st.no *= Math.exp(-dt * 4); st.nod *= Math.exp(-dt * 11); st.talk += (st.talkT - st.talk) * Math.min(1, dt * 12); st.look += (st.lookT - st.look) * Math.min(1, dt * 10); if (!fin && !meal) st.cheer *= Math.exp(-dt * 2.2); if (mort) mort.sh *= Math.exp(-dt * 12); if (pot) pot.sh *= Math.exp(-dt * 9);
   x.setTransform(q, 0, 0, q, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.save(); if (st.shake > .2) x.translate(Math.sin(T * 71) * st.shake, Math.cos(T * 59) * st.shake * .7);
-  if (L.bg) x.drawImage(L.bg, -6, -4, W + 12, H + 8); else x.clearRect(-20, -20, W + 40, H + 40); if (!(fin && T - fin.t0 > 1.5)) SC[mode]?.(dt); else { x.fillStyle = '#0006'; x.fillRect(0, 0, W, H); }
+  if (L.bg) x.drawImage(L.bg, -6, -4, W + 12, H + 8); else x.clearRect(-20, -20, W + 40, H + 40); if (!(fin && T - fin.t0 > ZOOM + .34)) SC[mode]?.(dt); else { x.fillStyle = '#0006'; x.fillRect(0, 0, W, H); }
   if (fin) drawFin(dt); parts(dt); x.restore();
   if (st.flash > .02) { x.globalAlpha = Math.min(1, st.flash); x.fillStyle = fin && !fin.ok ? '#ff5a2a' : '#fff6dc'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
 }
@@ -381,7 +405,7 @@ export const kitchen = {
   // marmite
   drop(k) { const p = pot; if (!p) return; p.n++; const c = O.col?.(k) || '#ffffff', isL = ['oil', 'water', 'fishsauce', 'salt', 'sugar', 'pepper', 'flour'].includes(k); p.col = mix(p.col, c, .2); p.sh = 2.4; sfx('plop'); drops(p.cx, p.y, fx ? 16 : 4, c, 1.15); drops(p.cx, p.y, fx ? 8 : 2, p.col, 1); smoke(p.cx, p.y - 6, fx ? 5 : 1, '#ffffff', 1.1); st.nod = .7; if (!isL) { p.fl.push({ o: spr(k), a: rr() * 6, d: rb(.5, 1), w: p.r * (isF(k) ? .8 : .5), in: 0 }); if (p.fl.length > 9) p.fl.shift(); } },
   // la cloche se lève : id du plat, réussi ou non, sans faute ou non
-  serve(id, ok, perfect) { fin = { t0: fx ? T : T - 9, id, ok, perfect }; dish(ok ? id : '!'); st.talkT = 0; st.cheer = ok ? 1 : 0; if (!ok) { st.soot = 1; st.no = 1; } if (fx) sfx('cloche'); return fx ? 1750 : 500; },
+  serve(id, ok, perfect) { fin = { t0: fx ? T : T - 9, id, ok, perfect }; dish(ok ? id : '!'); st.talkT = 0; st.cheer = ok ? 1 : 0; if (!ok) { st.soot = 1; st.no = 1; } if (fx) sfx('cloche'); return fx ? 1850 : 500; },
   stars(n0, n1) { if (fin) fin.stars = [n0, n1, T + (fx ? 0 : -9)]; },
   devour() { if (!fx || !fin?.ok || !cv?.isConnected) return 0; fin.eat = { t0: T, n: -1 }; return 1350; },
   eat(id) { dish(id); meal = { id, t0: T, n: 0 }; },

@@ -644,7 +644,7 @@
       [
         80,
         "Grande canne à pêche en fer",
-        "+5 % d'Inspiration en Pêche, ferrage plus rapide",
+        "+5 % d'Inspiration en Pêche ; au moulinet, la prise monte 12 % plus vite et l'aiguille va 15 % plus vite",
         "rod2"
       ],
       [
@@ -674,7 +674,7 @@
       [
         300,
         "Canne à pêche en arcanite et titre « Exalté de l'auberge »",
-        "+5 % d'Inspiration en Pêche, ferrage encore plus rapide",
+        "+5 % d'Inspiration en Pêche ; au moulinet, la prise et l'aiguille vont 25 % plus vite",
         "rod3|title:, Exalté de l'auberge"
       ]
     ],

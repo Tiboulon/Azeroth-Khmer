@@ -90,7 +90,7 @@ function consonantLesson(chId, lessonId, set, withCards = true) {
     }
     if (kind === 'ear') {
       const opts = shuffle([l, ...dist]);
-      return { t: 'l', say: l, q: 'Écoute. Quelle lettre entends-tu ?', opts, a: l, hideOptTr: true, tr: Object.fromEntries(opts.map(x => [x, trL(x)])) };
+      return { t: 'l', say: l, q: 'Écoute. Quelle lettre entends-tu ?', opts, gl: 1, a: l, hideOptTr: true, tr: Object.fromEntries(opts.map(x => [x, trL(x)])) };
     }
     if (kind === 'read') {
       const opts = shuffle([l, ...dist]);
@@ -98,7 +98,7 @@ function consonantLesson(chId, lessonId, set, withCards = true) {
     }
     // « Par quelle lettre commence ce mot ? » : on écoute chaque lettre proposée, sans translittération qui trahirait la réponse
     const w = WORD(l), opts = shuffle([l, ...dist]);
-    return { t: 'c', q: `${w[2]} ${w[1]} se dit ${w[0]} (${w[3]}). Par quelle lettre commence ce mot\u00a0? Écoute chaque lettre.`, qsay: w[0], opts, a: l, hideOptTr: true, optSay: Object.fromEntries(opts.map(x => [x, x])) };
+    return { t: 'c', q: `${w[2]} ${w[1]} se dit ${w[0]} (${w[3]}). Par quelle lettre commence ce mot\u00a0? Écoute chaque lettre.`, qsay: w[0], opts, gl: 1, a: l, hideOptTr: true, optSay: Object.fromEntries(opts.map(x => [x, x])) };
   }
   const pairLetters = shuffle(set).slice(0, 4);
   ex.push({ t: 'p', pairs: pairLetters.map(l => [l, trL(l)]), hideOptTr: true });
@@ -152,7 +152,7 @@ function vowelLesson(lessonId, set, withCards = true) {
         + (sa[0] !== 'ក' ? ` Elle ne s'écrit pas avec ក ni គ : on la montre avec ${sa[0]} et ${so[0]}.` : '') };
   }), ...(extra.length ? [groupCard(extra.map(vowTile), 'Rappel : voyelles déjà vues', 'Elles reviennent dans les exercices de cette leçon. Touche-les pour les réentendre.')] : [])];
   const ex = [];
-  const earItem = (syl, ch) => { const opts = shuffle([syl, ...ch.map(c => c[0])]); return { t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, a: syl, hideOptTr: true, tr: Object.fromEntries([[syl, sylRead(syl)], ...ch]) }; };
+  const earItem = (syl, ch) => { const opts = shuffle([syl, ...ch.map(c => c[0])]); return { t: 'l', say: syl, q: 'Écoute. Quelle syllabe entends-tu ?', opts, gl: 1, a: syl, hideOptTr: true, tr: Object.fromEntries([[syl, sylRead(syl)], ...ch]) }; };
   set.forEach(v => {
     const [ta, to, sa, so, w, fr, emo, wtr] = V[v];
     // distracteurs qui ne se lisent pareil dans aucune des deux séries (ex. ◌ិះ et ◌េះ : « ih » toutes deux en série o)
@@ -213,7 +213,7 @@ function clusterLesson(lessonId, set, withCards = true) {
   });
   shuffle(mine).slice(0, 2).forEach(([target, parts, fr, emo, tr]) => {
     const opts = shuffle([parts[1], ...others(set.length > 2 ? set : seenSubs, [parts[1]], 2)]).map(dot);
-    ex.push({ t: 'c', big: target, bigTr: tr, qsay: target, q: `${emo} ${fr} : quelle consonne est souscrite ?`, opts, a: dot(parts[1]), tr: Object.fromEntries(opts.map(o => [o, S[o.slice(1)]?.[0] || ''])) });
+    ex.push({ t: 'c', big: target, bigTr: tr, qsay: target, q: `${emo} ${fr} : quelle consonne est souscrite ?`, opts, gl: 1, a: dot(parts[1]), tr: Object.fromEntries(opts.map(o => [o, S[o.slice(1)]?.[0] || ''])) });
   });
   const heard = C.filter(c => seenSubs.includes(c[1][1]));
   shuffle(mine).slice(0, 2).forEach(c => { const opts = shuffle([c, ...others(heard, [c], 2)]); ex.push({ t: 'l', say: c[0], q: 'Écoute. Quel mot entends-tu ?', opts: opts.map(x => x[0]), a: c[0], hideOptTr: true, tr: Object.fromEntries(opts.map(x => [x[0], x[4]])) }); });
@@ -249,7 +249,7 @@ function digitLesson(withCards = true) {
   shuffle(N).slice(0, 2).forEach(x => { const opts = shuffle([x, ...others(N, [x], 2)]); ex.push({ t: 'c', big: x[0], q: 'Comment se dit ce chiffre ?', opts: opts.map(o => o[1]), a: x[1], tr: trm, optSay: true }); });
   for (let i = 0; i < 2; i++) { const n = 10 + Math.random() * 990 | 0; const opts = new Set([toKm(n)]); while (opts.size < 3) opts.add(toKm(10 + Math.random() * 990 | 0)); ex.push({ t: 'num', q: `Comment s'écrit ${n} en chiffres khmers ?`, opts: shuffle([...opts]), a: toKm(n), hideOptTr: true }); }
   ex.push({ t: 'num', q: 'Au marché, une étiquette indique ៥០០០ រៀល. Combien de riels ?', opts: ['5 000', '500', '50 000'], a: '5 000' });
-  ex.push({ t: 'c', q: 'Quel signe marque la fin d\'une phrase ?', opts: ['។', 'ៗ', '៖'], a: '។', hideOptTr: true });
+  ex.push({ t: 'c', q: 'Quel signe marque la fin d\'une phrase ?', opts: ['។', 'ៗ', '៖'], gl: 1, a: '។', hideOptTr: true });
   return [...cards, ...shuffle(ex)];
 }
 

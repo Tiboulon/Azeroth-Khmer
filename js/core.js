@@ -528,10 +528,13 @@ export function floatText(txt, kind) {
   if (!box._w) box._w = setInterval(() => { if (box.children.length) lift(); else { clearInterval(box._w); box._w = 0; } }, 100);
   d._t = setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 350); }, ms);
 }
+// réponses d'un petit QCM posé dans une fenêtre : la même allure que dans les exercices (classe « opt »)
+export const optBtns = L => L.map(s => ({ html: s.split(/([ក-៿][ក-៿ ]*[ក-៿]|[ក-៿])/).map((p, k) => k % 2 ? `<span class="km${/[A-Za-z]/.test(s) ? ' mx' : ''}">${esc(p)}</span>` : esc(p)).join(''), c: 'opt' }));
 export function modal(html, buttons = [{ t: 'OK' }]) {
+  const quiz = buttons[0]?.c === 'opt';
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'modal-bg';
-    bg.innerHTML = `<div class="modal panel gold">${html}<div class="${buttons.length >= 3 ? 'mbtns' : 'row wrap'}" style="margin-top:14px;justify-content:flex-end">${buttons.map((b, i) => `<button class="btn ${b.c || ''}${buttons.length >= 3 && buttons.length % 2 && i === buttons.length - 1 ? ' wide' : ''}" data-i="${i}">${b.html ?? esc(b.t)}</button>`).join('')}</div></div>`;
+    bg.innerHTML = `<div class="modal panel gold">${html}<div class="${quiz ? 'opts' : buttons.length >= 3 ? 'mbtns' : 'row wrap'}" style="margin-top:14px;justify-content:flex-end">${buttons.map((b, i) => `<button class="${quiz ? '' : 'btn '}${b.c || ''}${!quiz && buttons.length >= 3 && buttons.length % 2 && i === buttons.length - 1 ? ' wide' : ''}" data-i="${i}">${b.html ?? esc(b.t)}</button>`).join('')}</div></div>`;
     bg.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { bg.remove(); res(+b.dataset.i); } });
     document.body.append(bg);
   });

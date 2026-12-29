@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.136.2 — QCM au carré, canne plus vive, cloche refaite
+*29 décembre 2026*
+
+- QCM : dans plus de 120 exercices, une réponse d'une ou deux lettres (ទេ, ទៅ…) s'affichait bien plus grande que les autres. Toutes les réponses d'une même question ont maintenant la même taille. Seules les questions sur des lettres, des syllabes ou des chiffres gardent les grands caractères.
+- QCM : une réponse en français qui contient du khmer reste à la taille du français. Dans « Relie les paires », les deux colonnes sont alignées ligne par ligne.
+- Rapports d'expédition, livres, lettres, marchandage et petites questions en fenêtre : mêmes marges, même alignement et mêmes tailles que dans les exercices.
+- Pêche : au moulinet, l'aiguille va 15 % plus vite avec la Grande canne à pêche en fer et 25 % plus vite avec la Canne à pêche en arcanite. Le Livre des règles l'indique, page Pêche.
+- Pêche : l'aiguille garde la même vitesse quand le téléphone affiche moins d'images par seconde. Avant, elle allait presque deux fois trop vite à 30 images par seconde.
+- Cuisine : nouveau final. Ton héros sort de derrière le comptoir, prend la cloche par son bouton, la soulève, et le plat vient au premier plan.
+
 ## 0.136.1 — Des souvenirs plus clairs
 *28 décembre 2026*
 

@@ -16,13 +16,12 @@ const KINDS = {
 export function kmHTML(s, ctx, it, isOpt) {
   if (!isKm(s)) return esc(s);
   let tr = '';
-  // Phrase mêlée de français (« On te dit « ឆ្ងាញ់ណាស់ » ») : chaque passage khmer reçoit sa translittération juste après lui
+  // Phrase mêlée de français (« On te dit « ឆ្ងាញ់ណាស់ » ») : seul le khmer prend la taille et la police du khmer, avec sa translittération juste après lui
   if (/[A-Za-zÀ-ÿ]/.test(s) && !it?.tr?.[s]) {
-    if (!ctx?.translit) return `<span class="km">${esc(s)}</span>`;
     return s.split(/([ក-៿][ក-៿​ ?!.,]*[ក-៿?!]|[ក-៿])/).map((p, k) => {
       if (k % 2 === 0) return esc(p);
-      const t = translit(p);
-      return `<span class="km">${esc(p)}</span>${t ? ` <span class="tr tri">(${esc(t)})</span>` : ''}`;
+      const t = ctx?.translit ? translit(p) : '';
+      return `<span class="km mx">${esc(p)}</span>${t ? ` <span class="tr tri">(${esc(t)})</span>` : ''}`;
     }).join('');
   }
   if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? (ctx?.translit ? translit(s) || (it?.key?.startsWith?.('exam.') ? LETTER[s] || '' : '') : '');
@@ -216,9 +215,11 @@ const renderers = {
       top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}${bigBlock(it)}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
     }
     const opts = shuffle(it.opts);
+    // grands caractères : seulement si toutes les réponses sont des lettres, des syllabes ou des chiffres (it.gl, js/script.js) ; jamais une seule au milieu des autres
+    const big = !it.label && (it.gl || it.opts.every(o => /^[០-៩]{1,4}$/.test(o)) || it.opts.every(o => /^[ក-ឳ]$/.test(o)));
     const sayOpt = o => it.optSay === true ? o : (it.optSay && it.optSay[o]);
     el.innerHTML = `<div class="ex">${head}${top}<div class="opts">${opts.map(o => {
-      const b = `<button class="opt${isKm(o) && [...o].length <= 2 ? ' glyph' : ''}" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
+      const b = `<button class="opt${big ? ' glyph' : ''}" data-v="${esc(o)}">${kmHTML(o, ctx, it, true)}${it.label?.[o] ? `<span class="olabel">${esc(it.label[o])}</span>` : ''}</button>`;
       return sayOpt(o) ? `<div class="optrow">${playSm(sayOpt(o))}${b}</div>` : b;
     }).join('')}</div></div>`;
     if (it.maxPlays && it.t === 'l') {
@@ -255,7 +256,7 @@ const renderers = {
   // Paires
   p(el, it, ctx, api, head) {
     const L = shuffle(it.pairs.map((p, i) => ({ s: p[0], i }))), Rt = shuffle(it.pairs.map((p, i) => ({ s: p[1], i })));
-    el.innerHTML = `<div class="ex">${head}<div class="pairs"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div></div></div>`;
+    el.innerHTML = `<div class="ex">${head}<div class="pairs" style="--n:${it.pairs.length}"><div class="col">${L.map(x => `<button class="opt" data-side="L" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div><div class="col">${Rt.map(x => `<button class="opt" data-side="R" data-i="${x.i}">${kmHTML(x.s, ctx, it, true)}</button>`).join('')}</div></div></div>`;
     let sel = null, left = it.pairs.length, miss = 0;
     // chiffre ↔ nombre en lettres : entendre l'un donne l'autre. Le son reste seulement quand on apprend (ctx.learn : une quête la première fois, un chapitre d'écriture)
     const mute = !ctx.learn && it.pairs.every(p => p.some(x => /^[០-៩\d\s]+$/.test(x)));

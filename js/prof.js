@@ -1,5 +1,5 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
-import { $, $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, stopSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
+import { $, $$, esc, shuffle, toast, modal, optBtns, sfx, speak, voiceEnd, speakSeq, stopSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
 import { bName, atStable, XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 import { openReward, rewardSoon, G as LG } from './loot.js';
@@ -462,8 +462,8 @@ function reel(c, fish, target, evening) {
     <div class="rpanel"><div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rrow"><span>Prise</span><div class="rprog"><i></i></div></div><div class="rrow"><span>Tension</span><div class="rten"><i></i></div></div></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
   const need = 2.4 + fish.rar * .8, zw = .32 - fish.rar * .035;
-  // cannes de l'auberge : la barre de prise se remplit plus vite (la difficulté du poisson ne change pas)
-  const RSPD = 1 + (profOf(c).fishing.rod3 ? .25 : profOf(c).fishing.rod2 ? .12 : 0);
+  // cannes de l'auberge : la barre de prise se remplit plus vite, et l'aiguille aussi va plus vite (la difficulté du poisson ne change pas)
+  const [RSPD, NSPD] = profOf(c).fishing.rod3 ? [1.25, 1.25] : profOf(c).fishing.rod2 ? [1.12, 1.15] : [1, 1];
   const TUP = [.5, .38, .28, .2, .145][fish.rar] ?? .2;   // montée de la tension hors zone (simulateur : ~9 / 16 / 25 / 35 / 45 % de pertes)
   // zone saccadée : le poisson choisit un nouveau cap au hasard, à une vitesse au hasard, et s'arrête parfois net
   const SEG = [1, .85, .7, .6, .5][fish.rar] ?? .7, VMAX = [.55, .7, .85, 1, 1.1][fish.rar] ?? .8;
@@ -495,7 +495,7 @@ function reel(c, fish, target, evening) {
     zb += Math.sign(zT - zb) * Math.min(Math.abs(zT - zb), zs * dt);
     const wob = .025 * Math.sin(tt * 2.7) + .015 * Math.sin(tt * 4.3 + 1);   // le poisson frétille toujours un peu
     zone = Math.max(.12, Math.min(.88, zb + dOff + wob));
-    vel += (hold ? 1.6 : -1.3) * dt; vel *= .92; pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
+    vel += (hold ? 1.6 : -1.3) * NSPD * dt; vel *= .92 ** (dt * 60); pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt * RSPD : -dt * .35)));
     if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.45 : TUP) * dt); if (!inZ) clean = false; }
@@ -595,7 +595,7 @@ async function surprise(c, s) {
   if (s.id === 'bottle') {
     const pool = talkPool(c), list = [...pool.phrase, ...pool.expr, ...pool.long]; if (list.length < 3) return surprise(c, P().surprises[0]);
     const m = shuffle(list)[0], opts = shuffle([m, ...shuffle(list.filter(x => x.fr !== m.fr)).slice(0, 2)]);
-    const r = await modal(`<div class="center">${ico('f_bottle', '#8fdcff', 64)}</div><h2>${esc(s.name)}</h2><p>${esc(s.line)}</p><p class="km big">${esc(m.km)}</p>`, opts.map(o => ({ t: o.fr })));
+    const r = await modal(`<div class="center">${ico('f_bottle', '#8fdcff', 64)}</div><h2>${esc(s.name)}</h2><p>${esc(s.line)}</p><p class="km big">${esc(m.km)}</p>`, optBtns(opts.map(o => o.fr)));
     if (opts[r] === m) {
       c.copper += 50; const x0 = c.xp, lv0 = levelOf(x0).level, up = addXP(c, 15 * XPK), cap = c.capCp || 0; c.capCp = 0; saveLocal(); sfx('ok');
       await modal(`<h2>Bien lu !</h2><p>Le message te rapporte <b>${money(50 + cap)}</b>${c.xp > x0 ? ` et <b>${xpf(c.xp - x0)} XP</b>` : ''}.</p>`, [{ t: 'Merci, inconnu !' }]);
@@ -1136,7 +1136,7 @@ function stove(c, d, order) {
   }));
 }
 // Le service : la cloche d'argent se lève sur le plat (tout est déjà compté et sauvegardé)
-async function plated(d, ok, perfect) { $('.panel.stove')?.classList.add('serving'); const ms = kitchen.serve(d.id, ok, perfect); stampAt(ok, perfect, Math.min(ms, 1050)); await until(ms); }
+async function plated(d, ok, perfect) { $('.panel.stove')?.classList.add('serving'); const ms = kitchen.serve(d.id, ok, perfect); stampAt(ok, perfect, Math.min(ms, 1400)); await until(ms); }
 async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false) {
   const ck = profOf(c).cooking;   // l'ingrédient est déjà parti au lancement (cook)
   const sk = ck.sk, fresh = ok && !ck.book[d.id]?.n, crit = ok && inspiRoll(c, 'cooking'), gray = fishCol(sk, d) === 3, gain = ok ? craftGain(sk, d) + (fresh ? 3 : 0) + (crit && !gray ? 1 : 0) : 0, r = gain ? skillUp(c, 'cooking', gain) : { gain: 0 };   // points selon la couleur de la recette, +3 la première fois
