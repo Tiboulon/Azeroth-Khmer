@@ -887,7 +887,7 @@
      "name": "Huile du phénix",
      "kind": "tmp",
      "n": 3,
-     "eff": "Une fois par combat, sous la moitié de ta vie, tu récupères 25 % de tes points de vie, pendant 4 séances",
+     "eff": "Une fois par combat, sous la moitié de ta vie, une bonne réponse te rend 25 % de tes points de vie, pendant 4 séances",
      "icon": "i_oil",
      "fx": {
       "healLow": 0.25
@@ -1395,7 +1395,7 @@
      "name": "Cœur de secours",
      "kind": "tmp",
      "n": 3,
-     "eff": "Une fois par combat, sous la moitié de ta vie, tu récupères 25 % de tes points de vie, pendant 4 séances",
+     "eff": "Une fois par combat, sous la moitié de ta vie, une bonne réponse te rend 25 % de tes points de vie, pendant 4 séances",
      "icon": "heart",
      "fx": {
       "healLow": 0.25

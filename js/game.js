@@ -320,7 +320,7 @@ export function echoLate(c) {
 }
 const itemSum = it => Object.values(it?.stats || {}).reduce((a, v) => a + v, 0);
 const NGK = 1.3;   // pièces fabriquées en Nouvelle Partie+ : un tiers de force en plus, comme son butin (ngStats)
-const sured = (it, K) => K > 1 && it ? { ...it, sure: K, stats: Object.fromEntries(Object.entries(it.stats).map(([a, v]) => [a, Math.round(v * K)])) } : it;   // Main sûre : tout ce que fabrique le métier principal
+const sured = (it, K) => K > 1 && it ? { ...it, sure: K, stats: Object.fromEntries(Object.entries(it.stats).map(([a, v]) => [a, Math.round(v * K)])), ...(it.echoN ? { echoN: Math.round(it.echoN * K) } : {}) } : it;   // Main sûre : tout ce que fabrique le métier principal
 function craftedItem(k) { const c = me(), K = k !== 'hw' && !(k === 'cc' && c && leg(c, 'cout')) && c?.craft ? sureK(c) : 1; return sured(crafted0(k), K); }
 function crafted0(k) {
   if (k.startsWith('cr:')) {
@@ -365,11 +365,21 @@ export function craftFx(c) {
   const ec = echoFx(c); if (ec) o.push(ec);   // réminiscence de l'ancien métier
   return o;
 }
-// Une séance de moins pour l'élixir ou l'huile ; à 225 d'Alchimie, un élixir bu à l'entrée tient tout le donjon
+// Une séance de moins pour l'élixir ou l'huile ; à 225 d'Alchimie, un élixir bu à l'entrée tient tout le donjon, même le dernier (c.dflags.el : bu pour cette traversée)
+const elixOn = c => !!c.craft?.tmp && c.dflags?.el === c.craft.tmp.id;
 export function consumeCraft(c, did) {
-  const t = c.craft?.tmp; if (!t) return; if (t.left <= 0) { delete c.craft.tmp; return; }
-  if (did && c.craft.id === 'alch' && craftTier(c) >= 3) { if (t.did === did) return; t.did = did; }
+  const t = c.craft?.tmp, long = did && c.craft?.id === 'alch' && craftTier(c) >= 3; if (!t) return;
+  if (long && c.dflags?.did === did && elixOn(c)) return;
+  if (t.left <= 0) { delete c.craft.tmp; return; }
+  if (long) { if (c.dflags?.did !== did) c.dflags = { did }; c.dflags.el = t.id; }
   t.left--;
+}
+// Séances restantes : 0 quand rien n'agit, Infinity pour un élixir qui tient jusqu'au bout du donjon
+export const tmpLeft = c => { const t = c.craft?.tmp; return !t ? 0 : t.left > 0 ? t.left : elixOn(c) ? Infinity : 0; };
+// Entre deux séances : ce qui a fait sa dernière séance n'agit plus, et ne s'affiche donc plus sur le héros
+export function spent(c) {
+  if (c.craft?.tmp && !tmpLeft(c)) delete c.craft.tmp;
+  const a = c.prof?.cooking?.active; if (a && a.left <= 0) delete c.prof.cooking.active;
 }
 // Matériaux du métier : gagnés en apprenant, plus rares avec le contenu A2
 export function craftMats(c, n, a2) {

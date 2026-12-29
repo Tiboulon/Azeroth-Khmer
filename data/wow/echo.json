@@ -174,7 +174,7 @@
     0.1,
     0.2
    ],
-   "eff": "Avec une création portée ou active : une fois par combat, sous la moitié de ta vie, tu récupères {v} de tes points de vie"
+   "eff": "Avec une création portée ou active : une fois par combat, sous la moitié de ta vie, une bonne réponse te rend {v} de tes points de vie"
   },
   "forge>cout": {
    "name": "Soie maillée",

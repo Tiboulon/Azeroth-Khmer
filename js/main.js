@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { spent, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -304,7 +304,9 @@ async function studioView(keepScroll) {
 }
 
 /* ============ Écran principal ============ */
+const calmC = c => { if (!document.body.classList.contains('in-run')) spent(c); return c; };   // hors séance : plats et élixirs finis s'effacent
 function hudHTML(c) {
+  calmC(c);
   const lv = levelOf(c.xp), k = clsOf(c);
   return `<div class="hud"><div class="row"><div class="grow hudn"><div><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">niv. ${lv.level}</span></div><div class="small muted">${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}${rankOf(c) ? ` · ${esc(rankName(c, rankOf(c)))}` : ''}</div></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small hudm">${money(c.copper >= 10000 ? c.copper - c.copper % 100 : c.copper).replace(c.copper >= 10000 ? / <span class="copper-c">0 pc<\/span>/ : /$^/, '')}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
 }
@@ -378,7 +380,7 @@ let hubFor = null;
 function hub() {
   stopSeq();
   themeOff(); sceneArt = null;
-  const c = me(); if (!c) return select();
+  const c = me(); if (!c) return select(); calmC(c);
   if (useCampaign(c), hubFor !== c.id) { hubFor = c.id; memShare(c); saveLocal(); lateCape(c); }   // changement de héros : sa campagne, et la Stèle commune
   booting ? setTimeout(() => bgAudio(me()), 3000) : bgAudio(c);   // au lancement, l'écran d'abord
   document.body.dataset.f = c.faction;
@@ -1744,7 +1746,7 @@ const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classL
 function unitView(id) {
   if (id.startsWith('r-')) return raidView(id.slice(2));
   themeOff(); setA2Run(false); goPart(partOfUnit(D.unitById[id]));
-  const c = me(), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
+  const c = calmC(me()), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0, dOpen = u.letter ? qAll : eDone;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
@@ -1791,7 +1793,7 @@ function gauntHTML(c, did, d) {
 function dungeonView(u) {
   if (u.raid) return raidView(u.raid.id);
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
-  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = flawOpen(c, u, did) && c.drun?.did === did && c.drun.beat.length ? c.drun : null;
+  const c = calmC(me()), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = flawOpen(c, u, did) && c.drun?.did === did && c.drun.beat.length ? c.drun : null;
   themeOn(dungTheme(did), did);
   let prevDone = true;
   const nb = d.bosses.find(b => !bossDone(c, did, b));
@@ -2469,7 +2471,7 @@ function runSession(cfg) {
     fc: false, infuse: false, iceB: combat && TL.iceBarrier ? 1 : 0, crusUsed: false, streakSaved: false, lastErr: null, spirit: 0, wall: false, rgn: 0, revived: false, timer: null, api: null,
     errs: 0, chain: 0, stacks: 0, last: [], shrink: 0, flag: '', tm: [],
     ally: cfg.ally ? cfg.ally.n : 0, mems: 0, cast: false, countered: false, fx: {}, imp: false, venom: 0, bleedTo: 0, warcry: false, skipAssault: false, bonusCopper: 0, assN: 0, assCrit: false, critAt: -1
-  }; window.__azkR = R;   // test : état du combat en cours
+  }; window.__azkR = R; window.__azkTL = TL;   // test : état du combat en cours
   const race = raceGift(c), forms = combat && k.ability.id === 'forms';
   if (forms) R.form = formOf(R.q[0]);
   if (combat && c.burnt) { delete c.burnt; document.body.classList.add('smoky'); setTimeout(() => floatText('💨 Ta tête fume encore (plat calciné)'), 900); setTimeout(() => document.body.classList.remove('smoky'), 15000); }
@@ -3838,7 +3840,7 @@ function wireRaids(c) {
 const setPanel = (c, sid) => { const S = D.sets?.[sid]; if (!S) return ''; const own = new Set([...(c.inv || []), ...Object.values(c.eq || {})]), n = setCount(c, sid);
   return `<details class="panel setp"><summary><b class="q4">${esc(S.name)}</b> <span class="small muted">${S.items.filter(k => own.has(k) || own.has('n:' + k)).length}/8 trouvées · ${n} portée${n > 1 ? 's' : ''}</span></summary><div class="setg">${S.items.map(k0 => (c.ng && own.has('n:' + k0) ? 'n:' + k0 : k0)).map(k => `<span class="${own.has(k) ? 'q4' : 'muted'}">${icon(itemIco(k), { frame: false, size: 20, color: own.has(k) ? QHEX[4] : '#5a4d3a' })} ${esc(item(k).name)}</span>`).join('')}</div><ul class="small setb">${S.bonus.map(([k, , t]) => `<li class="${n >= k ? 'ok' : 'muted'}"><b>${k} pièces</b> : ${esc(t)}</li>`).join('')}</ul></details>`; };
 function raidView(id) {
-  const u = raidUnit(id), r = u.raid, d = D.dungeons[id], t = dungTheme(id) || {}, c = me();
+  const u = raidUnit(id), r = u.raid, d = D.dungeons[id], t = dungTheme(id) || {}, c = calmC(me());
   setScene('dungeon'); setA2Run(false); goPart('a2'); themeOn(t, id);
   if (c.ng && !raidReady(c, id)) { tab = 'map'; return hub(); }
   if (!r.quest && !raidReady(c, id)) return examView('a2');

@@ -788,7 +788,7 @@
    "km": "ប្រេងកូឡា",
    "ic": "m_jar",
    "col": "#ff9a6a",
-   "eff": "une fois par combat, sous la moitié de ta vie : +35 % de points de vie",
+   "eff": "une fois par combat, sous la moitié de ta vie, une bonne réponse te rend 35 % de vie",
    "fx": {
     "healLow": 0.35
    },
@@ -1006,7 +1006,7 @@
    ],
    "tro": {
     "name": "Éclat de masse",
-    "eff": "une fois par combat, sous la moitié de ta vie : +17 %",
+    "eff": "une fois par combat, sous la moitié de ta vie, une bonne réponse te rend 17 % de vie",
     "fx": {
      "healLow": 0.17
     }

@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.145.2 — Métiers : toutes les combinaisons contrôlées
+*30 décembre 2026*
+
+- Les vingt couples de métiers de la Nouvelle Partie+ ont été rejoués : départ, serment, fabrication, paliers à 75 et 225, combat. Chaque réminiscence donne exactement ce qu'elle annonce, pour les neuf classes.
+- **Alchimiste à 225 points :** un élixir bu pour sa dernière séance tient maintenant vraiment jusqu'à la fin du donjon. Avant, il s'arrêtait après le premier boss.
+- Un élixir, une huile ou un plat qui a fait sa dernière séance disparait tout de suite de la fiche de ton héros. Avant, son bonus restait affiché alors qu'il n'agissait plus.
+- Étoffe baumée, Huile du phénix, Cœur de secours et Baume camphré : le texte précise que les points de vie reviennent sur une bonne réponse, quand il t'en reste moins de la moitié.
+- Main sûre : la fiche d'une pièce compte aussi ce talent dans les points venus de la réminiscence.
+
 ## 0.145.1 — Arbre d'Héritage et Nouvelle Partie+ : retouches
 *29 décembre 2026*
 
