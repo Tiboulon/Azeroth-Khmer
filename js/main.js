@@ -326,6 +326,10 @@ function bgOpenFor(c) { return (D.pvp?.bgs || []).some(b => !b.soon && featOpen(
 function attente(c) {
   const out = { map: [], bastion: [], char: [], bag: [], prof: [] }, s_ = n => n > 1 ? 's' : '', errs = Object.keys(c.errors).length, L = out.bastion, kn = c.known || {};
   if (errs && bgOpenFor(c) && c.pvp.revDay !== today()) out.map.push({ ic: 'token', t: 'Le jeton du jour à gagner', s: mineOn(c) ? 'Trois étages de la Mine, ou la Stèle à trois étoiles : un jeton de bataille.' : 'Une révision à trois étoiles : un jeton de bataille.', b: mineOn(c) ? 'La Mine' : 'Réviser', go: () => review() });
+  if (kn.her && D.heritage && (c.ng || c.a2?.mode)) {                // l'Arbre d'Héritage : un choix, ou une page du carnet de Nixa
+    const h = herTodo(c)[0], q = c.her?.chr; if (h) out.map.unshift({ ic: 'garden', col: '#6fd08a', t: { l: 'Ta lignée à choisir', g: 'La greffe de ton arbre à choisir' }[h.k] || 'Un talent d\'Héritage à choisir', s: h.k === 'l' ? 'Essaie les trois gestes, puis scelle une lignée.' : 'Un seul des deux : l\'autre sera perdu.', b: 'Voir', go: () => heritageView() });
+    if (q && (q.r || 0) < q.n) out.map.push({ ic: 'w_quill_scroll', col: '#8fb8ff', t: 'Une page du carnet de Nixa à lire', s: 'Un contrat tenu l\'a ouverte.', b: 'Lire', go: () => heritageView() });
+  }
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
     if (n > 0 && bgOpenFor(c) && Object.keys(kn).some(k => k.startsWith('bg_'))) L.push({ ic: 'token', t: `${n} jeton${s_(n)} de bataille à jouer`, s: 'Un jeton ouvre un champ de bataille : choisis lequel.', b: 'Choisir', go: () => { bpane = 'bg'; hub(); $('[data-bg]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
@@ -507,7 +511,7 @@ function dockList(c) {
   const abc = [], done = [];
   if (!c.scriptSkip || sd) { (sd < CHAPTERS.length ? abc : done).push(['script', ic('script', '#c9a8ff'), 'Écriture', `${sd}/${CHAPTERS.length}`]); (S.have.length < S.all.length ? abc : done).push(['abc', '<span class="km qk">ក</span>', 'Alphabet', S.fresh.length ? `${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}` : `${S.have.length}/${S.all.length}`, S.fresh.length]); }
   abc.forEach(x => add(...x));
-  if (D.heritage && (c.ng || c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herSub(c), herTodo(c).length);
+  if (D.heritage && (c.ng || c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herTodo(c).length ? 'à choisir' : herSub(c).split(' et ')[0], herTodo(c).length);
   if (gn) add('grim', ic('w_book', '#e0b34a'), 'Grimoire', pl(gn, 'fiche'));
   done.forEach(x => add(...x));
   return L;
@@ -3815,7 +3819,7 @@ function raidsHTML(c) {
   const tile = (attr, id, code, name, st, tag) => `<button class="u3 rd ${st}" ${attr}>${gateArt(dungTheme(id), id)}<span class="u3s">${tag}</span><span class="u3t"><i>${esc(code)}</i><b>${esc(name)}</b></span></button>`;
   const lk = t => `<em class="lk">${icon('lock', { frame: false, size: 11, color: '#cfc4ae' })} ${t}</em>`;
   const T = D.raids.map(r => { const o = raidOpen(c, r), d = raidDone(c, r.id), bs = D.dungeons[r.id].bosses, k = bs.filter(b => bossDone(c, r.id, b)).length;
-    return tile(o ? `data-raid="${r.id}"` : `data-rlock="${r.need === 'a2-12' ? 'Termine d\'abord l\'unité A2-12.' : 'Termine d\'abord le Cœur du Magma et le Repaire d\'Onyxia.'}"`, r.id, r.code, r.name, d ? 'done' : o ? 'cur' : 'lock', d ? '<em>✓</em>' : o ? `<em class="go">${k}/${bs.length}</em>` : lk('niv. 60')); });
+    return tile(o ? `data-raid="${r.id}"` : `data-rlock="${r.need === 'a2-12' ? (c.ng ? 'Rends d\'abord la douzième lettre.' : 'Termine d\'abord l\'unité A2-12.') : 'Termine d\'abord le Cœur du Magma et le Repaire d\'Onyxia.'}"`, r.id, r.code, r.name, d ? 'done' : o ? 'cur' : 'lock', d ? '<em>✓</em>' : o ? `<em class="go">${k}/${bs.length}</em>` : lk('niv. 60')); });
   const X = c.exam?.a2, xo = raidsAll(c), xd = raidDone(c, 'aq40');
   if (c.ng) { const o = raidReady(c, 'aq40'); T.push(tile(o ? 'data-raid="aq40"' : 'data-rlock="Le dernier duel d\'abord : on ne descend pas là-dessous tout seul."', 'aq40', 'Raid 5 · à deux', 'C\'Thun', xd ? 'done' : o ? 'cur' : 'lock', xd ? '<em>✓</em>' : o ? '<em class="go">Ouvert</em>' : lk('après le duel'))); }
   else if (D.exam2) T.push(tile(xo ? 'data-exam2' : 'data-rlock="Termine d\'abord les quatre raids : le gong ne sonnera qu\'après Nefarian."', 'aq40', 'Raid 5 · DELK A2', D.exam2.title, xd ? 'done' : xo ? 'cur' : 'lock', X?.best != null ? `<em>${fmtPts(X.best)}/100</em>` : xo ? '<em class="go">Ouvert</em>' : lk('examen')));
@@ -3839,7 +3843,7 @@ function raidView(id) {
   if (c.ng && !raidReady(c, id)) { tab = 'map'; return hub(); }
   if (!r.quest && !raidReady(c, id)) return examView('a2');
   const ok = raidReady(c, id), st = c.stars[`${u.id}.acc`] || 0, k = d.bosses.filter(b => bossDone(c, id, b)).length; let prev = true;
-  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, id)}${fxCanvas(id, t)}<div class="pshade"></div><button class="pback" data-back>← Raids</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)} · ${esc(r.revise)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, id, b) ? true : null), d.bosses.length)}</div></div>
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, id)}${fxCanvas(id, t)}<div class="pshade"></div><button class="pback" data-back>← Raids</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)} · ${esc(c.ng ? r.revise.replace(/Unités A2-0?(\d+) à A2-0?(\d+)/, 'Lettres $1 à $2').replace(/មេរៀន A2-0?(\d+) ដល់ A2-0?(\d+)/, 'សំបុត្រ $1 ដល់ $2') : r.revise)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, id, b) ? true : null), d.bosses.length)}</div></div>
     ${loreHTML(esc(d.story), !k)}${canonLore('dung', id)}
     ${r.set ? setPanel(c, setIdOf(c, r)) : ''}
     ${ok ? herDoorHTML(c, id, u) + bandageHTML(c, id, maxHP(c)) + dungeonFoodHTML(c) : ''}

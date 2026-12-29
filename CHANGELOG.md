@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.145.1 — Arbre d'Héritage et Nouvelle Partie+ : retouches
+*29 décembre 2026*
+
+- Nouvelle Partie+ rejouée du début à la fin, trois fois, avec les trois lignées : les dix unités, les douze lettres, les raids, les deux duels et les deux fins.
+- Un choix d'Héritage en attente, ou une page du carnet de Nixa à lire, apparait dans « À faire ici », sur la Carte.
+- Glyphe du jour : il passe maintenant dans le ciel de l'image, sans cacher le titre, et un mot long tient sur une ligne.
+- Nouvelle Partie+ : la page d'un raid parle des lettres à réviser, et non plus des unités de l'acte 2.
+- Page d'une région : quand elle a beaucoup de composants, « À récolter ici » reste sur une seule ligne.
+- Hauts faits : vérifié, les 100 % sont possibles avec n'importe quelle lignée, dans les deux parties.
+
 ## 0.145.0 — L'Arbre d'Héritage : trois lignées, de vrais choix
 *29 décembre 2026*
 
