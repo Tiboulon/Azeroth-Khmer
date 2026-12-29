@@ -1,177 +1,1691 @@
 {
- "_note": "Arbre d'Héritage (partie A2) : un point par unité A2 terminée, 12 talents, gardés en Nouvelle Partie+. Le code est dans js/main.js, section « Héritage ».",
- "branches": [
+ "_note": "Arbre d'Héritage : trois lignées. Règles et calcul dans js/game.js (section Héritage), écrans dans js/lineage.js. vt et n : rangs 1, 2, 3. ku : textes du mode « tout en khmer », sans voix.",
+ "open": {
+  "glyph": 1,
+  "stele": 2,
+  "rare": 3,
+  "hero": 4,
+  "opus": 6
+ },
+ "lines": [
   {
    "id": "art",
    "name": "Artisan",
-   "sub": "métiers et auberge",
+   "of": "de l'Artisan",
+   "motto": "Tout se prépare.",
+   "say": "Tu fabriques ta chance avant d'entrer.",
    "c": "#e0a25a",
-   "km": {
+   "ic": "anvil",
+   "ku": {
     "name": "ជាង",
-    "sub": "មុខរបរ និងផ្ទះសំណាក់"
+    "motto": "រៀបចំទុកជាមុន។"
    },
-   "t": [
-    {
-     "id": "eye",
-     "name": "Œil du pêcheur",
-     "icon": "🎣",
-     "desc": "Une fois par jour, un remous doré traverse l'étang. Touche-le à temps : ton prochain lancer du matin ramène un poisson rare ou mieux.",
-     "km": {
-      "name": "ភ្នែកអ្នកនេសាទ",
-      "desc": "មួយថ្ងៃម្ដង ទឹកមាសឆ្លងកាត់បឹង។ ចុចឲ្យទាន់៖ ការបោះបន្ទាប់បានត្រីកម្រ។"
-     }
+   "root": {
+    "id": "kit",
+    "name": "Trousse d'artisan",
+    "ic": "g_school_bag",
+    "desc": "Devant un donjon ou un raid, un compagnon décrit en khmer ce qu'il te faut. Trouve-le : {v} t'accompagne jusqu'au dernier boss.",
+    "vt": [
+     "1 objet",
+     "2 objets",
+     "3 objets"
+    ],
+    "n": [
+     1,
+     2,
+     3
+    ],
+    "ku": {
+     "name": "ប្រអប់ជាង",
+     "desc": "មុនចូលគុហា ស្ដាប់ រួចរកឲ្យត្រូវ៖ {v}។"
     },
-    {
-     "id": "sign",
-     "name": "Plat signature",
-     "icon": "🍲",
-     "desc": "Le premier plat sans faute du jour devient doré : un deuxième plat identique. Et l'auberge ouvre une commande de plus.",
-     "km": {
-      "name": "ម្ហូបពិសេស",
-      "desc": "ម្ហូបដំបូងដែលគ្មានកំហុសក្នុងថ្ងៃ បានពីរ។ ផ្ទះសំណាក់មានការកុម្ម៉ង់មួយថែម។"
+    "vk": [
+     "របស់ ១",
+     "របស់ ២",
+     "របស់ ៣"
+    ]
+   },
+   "forks": [
+    [
+     {
+      "id": "table",
+      "name": "Table ouverte",
+      "ic": "w_bowl_of_rice",
+      "desc": "Chaque jour, des plats sans faute et des bandages comptent double : {v} de chaque. L'auberge ouvre une commande de plus.",
+      "vt": [
+       "1",
+       "2",
+       "3"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "តុអាហារ",
+       "desc": "រាល់ថ្ងៃ {v} ដំបូងដែលគ្មានកំហុស បានពីរដង ហើយបង់រុំក៏ដូចគ្នា។"
+      },
+      "vk": [
+       "ម្ហូប ១",
+       "ម្ហូប ២",
+       "ម្ហូប ៣"
+      ],
+      "cat": "Cuisine et Secourisme"
+     },
+     {
+      "id": "eye",
+      "name": "Eaux dorées",
+      "ic": "p_fishing",
+      "desc": "{v} par jour sur l'étang. Touche-le à temps : ton prochain lancer du matin ramène un poisson rare ou mieux.",
+      "vt": [
+       "1 remous doré",
+       "2 remous dorés",
+       "3 remous dorés"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "ទឹកមាស",
+       "desc": "{v} ក្នុងមួយថ្ងៃ៖ ចុចឲ្យទាន់ ដើម្បីបានត្រីកម្រ។"
+      },
+      "vk": [
+       "ម្ដង",
+       "២ ដង",
+       "៣ ដង"
+      ],
+      "cat": "Pêche"
      }
-    },
-    {
-     "id": "spark",
-     "name": "Étincelle d'artisan",
-     "icon": "✨",
-     "desc": "+5 % d'Inspiration dans tous les métiers (30 % au plus), et chaque Inspiration rapporte 5 pièces d'argent.",
-     "bridge": 1,
-     "km": {
-      "name": "ផ្កាភ្លើងជាង",
-      "desc": "+៥ % Inspiration គ្រប់មុខរបរ ហើយម្ដងៗបាន ៥ កាក់ប្រាក់។"
+    ],
+    [
+     {
+      "id": "spark",
+      "name": "Étincelle",
+      "ic": "e_sparkles",
+      "desc": "{v} d'Inspiration en cuisine, pêche et secourisme, au-delà du plafond. Chaque Inspiration rapporte 5 pièces d'argent.",
+      "vt": [
+       "+5 %",
+       "+10 %",
+       "+15 %"
+      ],
+      "n": [
+       5,
+       10,
+       15
+      ],
+      "ku": {
+       "name": "ផ្កាភ្លើង",
+       "desc": "{v} Inspiration ក្នុងមុខរបរតូចៗ ហើយម្ដងៗបាន ៥ កាក់ប្រាក់។"
+      },
+      "cat": "La quantité"
+     },
+     {
+      "id": "sure",
+      "name": "Main sûre",
+      "ic": "w_hand",
+      "desc": "{v} de force sur tout ce que fabrique ton métier principal, pièces, runes, huiles et élixirs. Seuls les effets tout ou rien n'y gagnent rien.",
+      "vt": [
+       "+5 %",
+       "+10 %",
+       "+15 %"
+      ],
+      "n": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "ku": {
+       "name": "ដៃប៉ិន",
+       "desc": "{v} លើអ្វីៗទាំងអស់ដែលមុខរបរធំរបស់អ្នកធ្វើ។"
+      },
+      "cat": "La qualité"
      }
-    },
-    {
-     "id": "opus",
-     "name": "Grand œuvre",
-     "icon": "🏺",
-     "desc": "Trois plans anciens, un par métier, à suivre étape par étape en khmer : trois objets légendaires, puis le titre « Grand maître artisan ».",
-     "ult": 1,
-     "km": {
-      "name": "ស្នាដៃធំ",
-      "desc": "ផែនការចាស់បី មួយក្នុងមួយមុខរបរ៖ វត្ថុពិសេសបី និងងារ។"
+    ],
+    [
+     {
+      "id": "heir",
+      "name": "Pièce de lignée",
+      "ic": "g_laurel_crown",
+      "desc": "Grave un mot khmer sur une pièce que tu portes. Elle gagne 1 point par donjon ou raid fini, jusqu'à {v}, et ton héros de la Nouvelle Partie+ en hérite.",
+      "vt": [
+       "+4",
+       "+8",
+       "+12"
+      ],
+      "n": [
+       4,
+       8,
+       12
+      ],
+      "ku": {
+       "name": "របស់កេរ",
+       "desc": "ឆ្លាក់ពាក្យមួយលើរបស់មួយ៖ វាខ្លាំងឡើងរាល់គុហា រហូតដល់ {v}។"
+      },
+      "title": ", Main d'or",
+      "cat": "Pour toi"
+     },
+     {
+      "id": "camp",
+      "name": "Armurier du camp",
+      "ic": "barracks",
+      "desc": "Ton savoir équipe ta troupe : {v} de points de vie et de force pour toutes tes recrues.",
+      "vt": [
+       "+5 %",
+       "+10 %",
+       "+15 %"
+      ],
+      "n": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "ku": {
+       "name": "ជាងអាវុធជំរំ",
+       "desc": "{v} PV និងកម្លាំង សម្រាប់កូនទាហានទាំងអស់របស់អ្នក។"
+      },
+      "title": ", Armurier du camp",
+      "cat": "Pour ta troupe"
      }
-    }
+    ]
    ]
   },
   {
    "id": "eru",
    "name": "Érudit",
-   "sub": "lecture et lexique",
+   "of": "de l'Érudit",
+   "motto": "Tout se lit.",
+   "say": "Tu lis ce que les autres traversent sans regarder.",
    "c": "#8fb8ff",
-   "km": {
+   "ic": "e_openbook",
+   "ku": {
     "name": "អ្នកប្រាជ្ញ",
-    "sub": "ការអាន និងវាក្យសព្ទ"
+    "motto": "អានសិន ចាំធ្វើ។"
    },
-   "t": [
-    {
-     "id": "glyph",
-     "name": "Glyphes errants",
-     "icon": "🔤",
-     "desc": "Chaque jour, un mot khmer déjà appris flotte sur la carte. Attrape-le et donne son sens : +5 % d'XP jusqu'à minuit.",
-     "km": {
-      "name": "ពាក្យអណ្ដែត",
-      "desc": "រាល់ថ្ងៃ ពាក្យមួយអណ្ដែតលើផែនទី។ ចាប់វា ហើយប្រាប់ន័យ៖ +៥ % XP។"
-     }
+   "root": {
+    "id": "read",
+    "name": "Lire l'ennemi",
+    "ic": "w_eye",
+    "desc": "Avant chaque boss, une phrase khmère trahit sa faiblesse. Comprise, elle te donne un regard à lancer au bon moment : sa capacité se tait pendant {v}.",
+    "vt": [
+     "1 question",
+     "2 questions",
+     "3 questions"
+    ],
+    "n": [
+     1,
+     2,
+     3
+    ],
+    "ku": {
+     "name": "អានសត្រូវ",
+     "desc": "មុនវាយមេ អានចំណុចខ្សោយរបស់វា៖ អំណាចវាស្ងៀម {v}។"
     },
-    {
-     "id": "stele",
-     "name": "Déchiffreur",
-     "icon": "🪨",
-     "desc": "Une stèle se cache à l'entrée de chaque donjon et raid. Une fois par jour et par lieu : lis-la, et ouvre un coffre d'archives.",
-     "km": {
-      "name": "អ្នកអានថ្មចារឹក",
-      "desc": "ថ្មចារឹកលាក់នៅមាត់ប្រាសាទ។ អានវា ហើយបើកហិប។"
-     }
-    },
-    {
-     "id": "tome",
-     "name": "Bibliothèque vivante",
-     "icon": "📚",
-     "desc": "Chaque unité A2 à 15 étoiles devient un tome. Choisis la relique qui profite de leur savoir : XP, critique, Endurance ou soin.",
-     "bridge": 1,
-     "km": {
-      "name": "បណ្ណាល័យរស់",
-      "desc": "មេរៀន A2 ដែលបាន ១៥ ផ្កាយ ក្លាយជាសៀវភៅ។ ជ្រើសរើសកម្លាំងមួយ។"
-     }
-    },
-    {
-     "id": "sage",
-     "name": "Murmure du sage",
-     "icon": "🔮",
-     "desc": "Une fois par donjon ou raid, Medivh écarte une mauvaise réponse et souffle un indice en khmer. Titre « Sage d'Azeroth ».",
-     "ult": 1,
-     "fx": {
-      "sageBtn": 1
+    "vk": [
+     "១ សំណួរ",
+     "២ សំណួរ",
+     "៣ សំណួរ"
+    ]
+   },
+   "forks": [
+    [
+     {
+      "id": "ward",
+      "name": "Déchiffreur",
+      "ic": "g_stone_tablet",
+      "desc": "La stèle lue à la porte te protège dedans : {v} sans dégâts jusqu'au dernier boss.",
+      "vt": [
+       "1 erreur",
+       "2 erreurs",
+       "3 erreurs"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "អ្នកអានថ្មចារឹក",
+       "desc": "អានថ្មចារឹកត្រូវ៖ {v} ដោយមិនខាត PV។"
+      },
+      "vk": [
+       "ខុស ១ ដង",
+       "ខុស ២ ដង",
+       "ខុស ៣ ដង"
+      ],
+      "cat": "Dans le donjon"
      },
-     "title": ", Sage d'Azeroth",
-     "km": {
-      "name": "សំឡេងអ្នកប្រាជ្ញ",
-      "desc": "ម្ដងក្នុងមួយប្រាសាទ Medivh លុបចម្លើយខុសមួយ ហើយខ្សឹបប្រាប់។"
+     {
+      "id": "hunt",
+      "name": "Chasseur de glyphes",
+      "ic": "sp_glyph",
+      "desc": "Sur la carte, {v} par jour au lieu d'un. Chaque glyphe en plus rapporte 2 parchemins et ravive son mot sur la Stèle.",
+      "vt": [
+       "2 glyphes",
+       "3 glyphes",
+       "4 glyphes"
+      ],
+      "n": [
+       2,
+       3,
+       4
+      ],
+      "ku": {
+       "name": "អ្នកចាប់ពាក្យ",
+       "desc": "{v} ក្នុងមួយថ្ងៃលើផែនទី ហើយម្ដងៗបានក្រដាសបុរាណ ២។"
+      },
+      "vk": [
+       "ពាក្យ ២",
+       "ពាក្យ ៣",
+       "ពាក្យ ៤"
+      ],
+      "cat": "Sur la carte"
      }
-    }
+    ],
+    [
+     {
+      "id": "tome",
+      "name": "Bibliothèque vivante",
+      "ic": "w_bookshelf",
+      "desc": "Chaque unité de l'acte 2 à 15 étoiles devient un tome, et tes tomes nourrissent {v} à la fois.",
+      "vt": [
+       "1 relique",
+       "2 reliques",
+       "3 reliques"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "បណ្ណាល័យរស់",
+       "desc": "មេរៀនដែលបាន ១៥ ផ្កាយ ក្លាយជាសៀវភៅ៖ ជ្រើសរើស {v}។"
+      },
+      "vk": [
+       "កម្លាំង ១",
+       "កម្លាំង ២",
+       "កម្លាំង ៣"
+      ],
+      "cat": "La perfection"
+     },
+     {
+      "id": "joker",
+      "name": "Mots en réserve",
+      "ic": "gi_joker",
+      "desc": "Dix bonnes réponses en révision donnent un joker, qui écarte une mauvaise réponse en combat. {v} par jour, un seul par combat, six en poche au plus.",
+      "vt": [
+       "1 joker",
+       "2 jokers",
+       "3 jokers"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "ពាក្យបម្រុង",
+       "desc": "រំឭកត្រូវ ១០ ដង បានសន្លឹកពិសេសមួយ៖ លុបចម្លើយខុសមួយ។ {v} ក្នុងមួយថ្ងៃ។"
+      },
+      "vk": [
+       "១ សន្លឹក",
+       "២ សន្លឹក",
+       "៣ សន្លឹក"
+      ],
+      "cat": "La régularité"
+     }
+    ],
+    [
+     {
+      "id": "sage",
+      "name": "Murmure du sage",
+      "ic": "g_wizard_face",
+      "desc": "{v} par donjon ou raid, Medivh écarte une mauvaise réponse et souffle un indice en khmer.",
+      "vt": [
+       "1 fois",
+       "2 fois",
+       "3 fois"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "សំឡេងអ្នកប្រាជ្ញ",
+       "desc": "{v} ក្នុងមួយគុហា Medivh លុបចម្លើយខុសមួយ។"
+      },
+      "vk": [
+       "ម្ដង",
+       "២ ដង",
+       "៣ ដង"
+      ],
+      "title": ", Sage d'Azeroth",
+      "cat": "Avant l'erreur"
+     },
+     {
+      "id": "redeem",
+      "name": "Parole rachetée",
+      "ic": "e_rewind",
+      "desc": "{v} par donjon ou raid, refais la question ratée. Juste, elle te rend la moitié des points de vie perdus.",
+      "vt": [
+       "1 fois",
+       "2 fois",
+       "3 fois"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "ពាក្យលោះ",
+       "desc": "{v} ក្នុងមួយគុហា ឆ្លើយសំណួរខុសម្ដងទៀត៖ បើត្រូវ បាន PV វិញពាក់កណ្ដាល។"
+      },
+      "vk": [
+       "ម្ដង",
+       "២ ដង",
+       "៣ ដង"
+      ],
+      "title": ", Voix des anciens",
+      "cat": "Après l'erreur"
+     }
+    ]
    ]
   },
   {
    "id": "adv",
    "name": "Aventurier",
-   "sub": "donjons et raids",
+   "of": "de l'Aventurier",
+   "motto": "Tout se tente.",
+   "say": "Tu cherches les ennuis, et tu te fais payer pour.",
    "c": "#ff8a6a",
-   "km": {
+   "ic": "g_compass",
+   "ku": {
     "name": "អ្នកផ្សងព្រេង",
-    "sub": "ប្រាសាទ និង raid"
+    "motto": "សាកគ្រប់យ៉ាង។"
    },
-   "t": [
-    {
-     "id": "bag",
-     "name": "Sac de l'aventurier",
-     "icon": "🎴",
-     "desc": "Une fois par jour, à l'entrée d'un donjon ou d'un raid : trois cartes face cachée, tu en retournes une (potion, bandage, repas ou parchemin de rapidité).",
-     "km": {
-      "name": "កាបូបអ្នកផ្សងព្រេង",
-      "desc": "មួយថ្ងៃម្ដង៖ បៀបី បើកមួយ។"
-     }
-    },
-    {
-     "id": "rare",
-     "name": "Rares d'Azeroth",
-     "icon": "💀",
-     "desc": "Chaque jour, une créature rare au portrait argenté rôde sur la carte, une par unité. 6 rares : un titre. 12 rares : une monture.",
-     "km": {
-      "name": "សត្វកម្រ",
-      "desc": "រាល់ថ្ងៃ សត្វកម្រមួយនៅលើផែនទី។ ៦ ក្បាលបានងារ ១២ ក្បាលបានសត្វជិះ។"
-     }
-    },
-    {
-     "id": "hero",
-     "name": "Donjons héroïques",
-     "icon": "⚔️",
-     "desc": "Un donjon A2 nettoyé s'ouvre en version héroïque : les mêmes boss, plus coriaces, des questions de toutes tes unités A2, et un butin épique.",
-     "bridge": 1,
-     "km": {
-      "name": "ប្រាសាទវីរបុរស",
-      "desc": "ប្រាសាទ A2 ដែលឈ្នះហើយ បើកជាប្រាសាទពិបាក៖ សំណួរគ្រប់មេរៀន និងរបស់ល្អជាង។"
-     }
-    },
-    {
-     "id": "call",
-     "name": "Appel des héros",
-     "icon": "📯",
-     "desc": "Une fois par donjon ou raid, le héros de ta faction arrive : la mécanique du boss se tait pendant 4 questions. Titre « Champion d'Azeroth ».",
-     "ult": 1,
-     "fx": {
-      "heroCall": 1
-     },
-     "title": ", Champion d'Azeroth",
-     "km": {
-      "name": "ហៅវីរបុរស",
-      "desc": "ម្ដងក្នុងមួយប្រាសាទ វីរបុរសមកជួយ៖ អំណាចរបស់មេសត្រូវបាត់ ៤ សំណួរ។"
-     }
+   "root": {
+    "id": "pact",
+    "name": "Contrat",
+    "ic": "w_quill_ink",
+    "desc": "À la porte d'un donjon ou d'un raid, {v} : une contrainte écrite en khmer, payée en pièces et en butin si tu vas au bout.",
+    "vt": [
+     "un contrat proposé",
+     "un contrat au choix parmi trois",
+     "deux contrats à la fois, parmi trois"
+    ],
+    "n": [
+     1,
+     1,
+     2
+    ],
+    "ku": {
+     "name": "កិច្ចសន្យា",
+     "desc": "មុនចូលគុហា ចុះហត្ថលេខាលើកិច្ចសន្យា៖ ពិបាកជាង តែបានច្រើនជាង។"
     }
+   },
+   "forks": [
+    [
+     {
+      "id": "track",
+      "name": "Traqueur",
+      "ic": "gi_track",
+      "desc": "Sur la carte, {v} par jour. Lis les trois indices, choisis ta créature rare, et gagne une pièce d'équipement de sa région.",
+      "vt": [
+       "1 piste de plus",
+       "2 pistes de plus",
+       "3 pistes de plus"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "អ្នកតាមដាន",
+       "desc": "{v} ក្នុងមួយថ្ងៃ៖ អានតម្រុយ រួចជ្រើសរើសសត្វកម្រ។"
+      },
+      "vk": [
+       "តម្រុយ ១",
+       "តម្រុយ ២",
+       "តម្រុយ ៣"
+      ],
+      "cat": "Sur la carte"
+     },
+     {
+      "id": "bag",
+      "name": "Sac de l'aventurier",
+      "ic": "gi_cards",
+      "desc": "Une fois par jour, devant un donjon ou un raid : quatre cartes face cachée, tu en gardes {v}.",
+      "vt": [
+       "1",
+       "2",
+       "3"
+      ],
+      "n": [
+       1,
+       2,
+       3
+      ],
+      "ku": {
+       "name": "កាបូបអ្នកផ្សងព្រេង",
+       "desc": "មួយថ្ងៃម្ដង បៀបួន៖ យកបាន {v}។"
+      },
+      "vk": [
+       "១",
+       "២",
+       "៣"
+      ],
+      "cat": "Devant le donjon"
+     }
+    ],
+    [
+     {
+      "id": "brash",
+      "name": "Tête brûlée",
+      "ic": "k_fire",
+      "desc": "Dès que tu as perdu un quart de tes points de vie : {v} de coups critiques, et chacun te rend 5 % de vie.",
+      "vt": [
+       "+20 %",
+       "+35 %",
+       "+50 %"
+      ],
+      "n": [
+       0.2,
+       0.35,
+       0.5
+      ],
+      "ku": {
+       "name": "ចិត្តក្ដៅ",
+       "desc": "ពេលអ្នកខាត PV មួយភាគបួន៖ {v} critique ហើយម្ដងៗបាន PV ៥ % វិញ។"
+      },
+      "cat": "Le risque"
+     },
+     {
+      "id": "vet",
+      "name": "Vieux briscard",
+      "ic": "w_walking_boot",
+      "desc": "{v} de points de vie, partout et tout le temps.",
+      "vt": [
+       "+5 %",
+       "+10 %",
+       "+15 %"
+      ],
+      "n": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "ku": {
+       "name": "អ្នកមានបទពិសោធន៍",
+       "desc": "{v} PV គ្រប់ពេល។"
+      },
+      "cat": "L'endurance"
+     }
+    ],
+    [
+     {
+      "id": "call",
+      "name": "Appel des héros",
+      "ic": "g_hunting_horn",
+      "desc": "Une fois par donjon ou raid, le héros de ta faction arrive : le boss perd des crans, sa capacité se tait et tes erreurs font deux fois moins mal. Au total : {v}.",
+      "vt": [
+       "2 crans, 4 questions",
+       "3 crans, 6 questions",
+       "4 crans, 8 questions"
+      ],
+      "n": [
+       4,
+       6,
+       8
+      ],
+      "ku": {
+       "name": "ហៅវីរបុរស",
+       "desc": "ម្ដងក្នុងមួយគុហា វីរបុរសមកជួយ {v}៖ មេបាត់ជីវិតខ្លះ អំណាចវាស្ងៀម ហើយពេលខុស អ្នកខាត PV តែពាក់កណ្ដាល។"
+      },
+      "vk": [
+       "៤ សំណួរ",
+       "៦ សំណួរ",
+       "៨ សំណួរ"
+      ],
+      "title": ", Champion d'Azeroth",
+      "cat": "Appeler"
+     },
+     {
+      "id": "last",
+      "name": "Dernier souffle",
+      "ic": "e_wind",
+      "desc": "Une fois par donjon ou raid, à zéro point de vie, une dernière question. Juste, tu te relèves avec {v} de ta vie.",
+      "vt": [
+       "20 %",
+       "30 %",
+       "40 %"
+      ],
+      "n": [
+       0.2,
+       0.3,
+       0.4
+      ],
+      "ku": {
+       "name": "ដង្ហើមចុងក្រោយ",
+       "desc": "ម្ដងក្នុងមួយគុហា ពេលអស់ PV សំណួរចុងក្រោយមួយ៖ បើត្រូវ ក្រោកវិញជាមួយ {v} PV។"
+      },
+      "title": ", l'Increvable",
+      "cat": "Tenir seul"
+     }
+    ]
    ]
   }
  ],
+ "fruits": {
+  "art>eru": {
+   "id": "relieur",
+   "name": "Le Relieur",
+   "ic": "g_secret_book",
+   "desc": "Une phrase du boss comprise ajoute un objet à ta trousse : {v} par donjon ou raid.",
+   "vt": [
+    "1 fois",
+    "2 fois",
+    "3 fois"
+   ],
+   "n": [
+    1,
+    2,
+    3
+   ],
+   "ku": {
+    "name": "អ្នកចងសៀវភៅ",
+    "desc": "អានសត្រូវត្រូវ បានរបស់មួយថែម៖ {v} ក្នុងមួយគុហា។"
+   },
+   "vk": [
+    "ម្ដង",
+    "២ ដង",
+    "៣ ដង"
+   ]
+  },
+  "art>adv": {
+   "id": "intend",
+   "name": "L'Intendant de campagne",
+   "ic": "j_tent",
+   "desc": "Un contrat signé ouvre {v} dans ta trousse.",
+   "vt": [
+    "1 place de plus",
+    "2 places de plus",
+    "3 places de plus"
+   ],
+   "n": [
+    1,
+    2,
+    3
+   ],
+   "ku": {
+    "name": "អ្នកកាន់ស្បៀង",
+    "desc": "កិច្ចសន្យាមួយ បើកកន្លែង {v} ក្នុងប្រអប់។"
+   },
+   "vk": [
+    "១ ទៀត",
+    "២ ទៀត",
+    "៣ ទៀត"
+   ]
+  },
+  "eru>art": {
+   "id": "herbo",
+   "name": "L'Herboriste",
+   "ic": "w_fruiting",
+   "desc": "Une phrase comprise renforce pour ce combat ta trousse, ton plat, ton huile ou ton élixir : {v}.",
+   "vt": [
+    "+20 %",
+    "+35 %",
+    "+50 %"
+   ],
+   "n": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "ku": {
+    "name": "អ្នករុក្ខជាតិ",
+    "desc": "អានត្រូវ៖ ប្រអប់ ម្ហូប និងប្រេងរបស់អ្នក ខ្លាំងជាងមុន {v}។"
+   }
+  },
+  "eru>adv": {
+   "id": "eclair",
+   "name": "L'Éclaireur",
+   "ic": "g_eye_of_horus",
+   "desc": "Une phrase comprise fait payer tes contrats {v} de plus pour ce boss.",
+   "vt": [
+    "20 %",
+    "35 %",
+    "50 %"
+   ],
+   "n": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "ku": {
+    "name": "អ្នកស៊ើបផ្លូវ",
+    "desc": "អានត្រូវ៖ កិច្ចសន្យាបានប្រាក់ {v} ថែម សម្រាប់មេនេះ។"
+   }
+  },
+  "adv>art": {
+   "id": "collec",
+   "name": "Le Collectionneur",
+   "ic": "trophy",
+   "desc": "Un contrat tenu laisse un trophée. Ta trousse en emporte {v}, en plus de ses objets.",
+   "vt": [
+    "1",
+    "2",
+    "3"
+   ],
+   "n": [
+    1,
+    2,
+    3
+   ],
+   "ku": {
+    "name": "អ្នកប្រមូល",
+    "desc": "កិច្ចសន្យាចប់ បានពានមួយ៖ ប្រអប់យកពាន {v} ថែម។"
+   },
+   "vk": [
+    "១",
+    "២",
+    "៣"
+   ]
+  },
+  "adv>eru": {
+   "id": "chron",
+   "name": "Le Chroniqueur",
+   "ic": "w_quill_scroll",
+   "desc": "Un contrat tenu ouvre une page du carnet de Nixa Paraphe, à lire en khmer : {v} en tout, et une récompense toutes les quatre pages.",
+   "vt": [
+    "4 pages",
+    "8 pages",
+    "12 pages"
+   ],
+   "n": [
+    4,
+    8,
+    12
+   ],
+   "ku": {
+    "name": "អ្នកកត់ត្រា",
+    "desc": "កិច្ចសន្យាចប់ បើកទំព័រមួយ៖ {v}។"
+   },
+   "vk": [
+    "៤ ទំព័រ",
+    "៨ ទំព័រ",
+    "១២ ទំព័រ"
+   ]
+  }
+ },
+ "kit": [
+  {
+   "id": "lamp",
+   "name": "Lanterne",
+   "km": "ចង្កៀង",
+   "ic": "lantern",
+   "col": "#ffd24a",
+   "eff": "+4 s à chaque chrono",
+   "fx": {
+    "time": 4
+   },
+   "l": [
+    [
+     "របស់សម្រាប់បំភ្លឺផ្លូវនៅពេលយប់",
+     "ce qui éclaire le chemin la nuit"
+    ],
+    [
+     "យើងត្រូវការវា ពេលងងឹត",
+     "ce dont on a besoin quand il fait noir"
+    ],
+    [
+     "វាភ្លឺ តែវាមិនមែនជាព្រះច័ន្ទទេ",
+     "ça brille, mais ce n'est pas la lune"
+    ],
+    [
+     "យកភ្លើងទៅជាមួយ កុំឲ្យវង្វេងផ្លូវ",
+     "de la lumière, pour ne pas se perdre"
+    ]
+   ]
+  },
+  {
+   "id": "whet",
+   "name": "Pierre à aiguiser",
+   "km": "ថ្មសំលៀង",
+   "ic": "whet",
+   "col": "#b8c2d0",
+   "eff": "+15 % de coups critiques",
+   "fx": {
+    "crit": 0.15
+   },
+   "l": [
+    [
+     "របស់សម្រាប់ធ្វើឲ្យដាវមុត",
+     "ce qui rend une épée tranchante"
+    ],
+    [
+     "ជាងដែកប្រើវា ពេលកាំបិតលែងមុត",
+     "le forgeron s'en sert quand un couteau ne coupe plus"
+    ],
+    [
+     "វាជាថ្ម តែវាជួយដាវរបស់អ្នក",
+     "c'est une pierre, mais elle aide ton épée"
+    ],
+    [
+     "មុននឹងវាយ ត្រូវសំលៀងដាវសិន",
+     "avant de frapper, il faut aiguiser l'épée"
+    ]
+   ]
+  },
+  {
+   "id": "balm",
+   "name": "Baume camphré",
+   "km": "ប្រេងកូឡា",
+   "ic": "m_jar",
+   "col": "#ff9a6a",
+   "eff": "une fois par combat, sous la moitié de ta vie : +35 % de points de vie",
+   "fx": {
+    "healLow": 0.35
+   },
+   "l": [
+    [
+     "របស់សម្រាប់លាប ពេលឈឺសាច់ដុំ",
+     "ce qu'on met sur un muscle douloureux"
+    ],
+    [
+     "វាក្លិនខ្លាំង ហើយវាក្ដៅលើស្បែក",
+     "ça sent fort et ça chauffe la peau"
+    ],
+    [
+     "យាយលាបវាឲ្យខ្ញុំ ពេលខ្ញុំឈឺក្បាល",
+     "ma grand-mère m'en met quand j'ai mal à la tête"
+    ],
+    [
+     "លាបវាលើខ្នង ក្រោយពេលហត់",
+     "ça se met sur le dos, après l'effort"
+    ]
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "Petit bouclier",
+   "km": "ខែល",
+   "ic": "shield",
+   "col": "#8fc1ff",
+   "eff": "12 % de dégâts subis en moins",
+   "fx": {
+    "dmgIn": 0.12
+   },
+   "l": [
+    [
+     "របស់សម្រាប់ការពារខ្លួន",
+     "ce qui sert à se protéger"
+    ],
+    [
+     "ទាហានកាន់វានៅដៃឆ្វេង",
+     "le soldat le tient de la main gauche"
+    ],
+    [
+     "វាធ្ងន់ តែវាទប់ដាវបាន",
+     "c'est lourd, mais ça arrête une épée"
+    ],
+    [
+     "លាក់ខ្លួននៅក្រោយវា ពេលគេវាយ",
+     "on se cache derrière quand on est attaqué"
+    ]
+   ]
+  },
+  {
+   "id": "tea",
+   "name": "Gourde de thé",
+   "km": "ទឹកតែ",
+   "ic": "w_coffee_cup",
+   "col": "#7fe0b0",
+   "eff": "3 % de points de vie rendus par bonne réponse",
+   "fx": {
+    "okHeal": 0.03
+   },
+   "l": [
+    [
+     "របស់ក្ដៅ សម្រាប់ផឹកពេលព្រឹក",
+     "quelque chose de chaud à boire le matin"
+    ],
+    [
+     "គេដាក់ស្លឹកក្នុងទឹកក្ដៅ",
+     "on met des feuilles dans de l'eau chaude"
+    ],
+    [
+     "ផឹកវា ដើម្បីកុំឲ្យងងុយគេង",
+     "on en boit pour ne pas avoir sommeil"
+    ],
+    [
+     "វាមិនមែនជាកាហ្វេទេ តែវាក៏ក្ដៅដែរ",
+     "ce n'est pas du café, mais c'est chaud aussi"
+    ]
+   ]
+  },
+  {
+   "id": "med",
+   "name": "Remède",
+   "km": "ថ្នាំ",
+   "ic": "g_standing_potion",
+   "col": "#ff7a8a",
+   "eff": "75 % de soins en plus avec une potion",
+   "fx": {
+    "potion": 0.75
+   },
+   "l": [
+    [
+     "គ្រូពេទ្យឲ្យវាដល់អ្នកឈឺ",
+     "le médecin en donne aux malades"
+    ],
+    [
+     "វាល្វីង តែវាជួយឲ្យជា",
+     "c'est amer, mais ça guérit"
+    ],
+    [
+     "លេបវាបីដងក្នុងមួយថ្ងៃ",
+     "on en prend trois fois par jour"
+    ],
+    [
+     "ទិញវានៅឱសថស្ថាន",
+     "ça s'achète à la pharmacie"
+    ]
+   ]
+  }
+ ],
+ "need": {
+  "km": "មុននឹងចូល កុំភ្លេចរបស់ទាំងនេះ",
+  "fr": "Avant d'entrer, n'oublie pas ces choses."
+ },
+ "pacts": [
+  {
+   "id": "dry",
+   "name": "Sans potion",
+   "ic": "g_standing_potion",
+   "eff": "aucune potion",
+   "fr": "Tu ne boiras aucune potion.",
+   "l": [
+    "ខ្ញុំសន្យាថា មិនផឹកថ្នាំទេ រហូតដល់ចប់",
+    "ហាមផឹកថ្នាំ ក្នុងពេលប្រយុទ្ធ"
+   ],
+   "tro": {
+    "name": "Fiole vide",
+    "eff": "+35 % de soins des potions",
+    "fx": {
+     "potion": 0.35
+    }
+   }
+  },
+  {
+   "id": "skin",
+   "name": "Peau nue",
+   "ic": "s_chest",
+   "eff": "coups subis +20 %",
+   "fr": "Tes blessures seront plus graves.",
+   "l": [
+    "រាល់របួស នឹងឈឺជាងធម្មតា",
+    "ខ្ញុំយល់ព្រមដោះអាវក្រោះចេញ"
+   ],
+   "tro": {
+    "name": "Boucle d'armure",
+    "eff": "−6 % de dégâts subis",
+    "fx": {
+     "dmgIn": 0.06
+    }
+   }
+  },
+  {
+   "id": "tough",
+   "name": "Longue lutte",
+   "ic": "heart",
+   "eff": "2 crans de vie de plus à chaque boss",
+   "fr": "Chaque ennemi tiendra plus longtemps.",
+   "l": [
+    "សត្រូវម្នាក់ៗ នឹងមានជីវិតច្រើនជាងមុន",
+    "ត្រូវវាយយូរជាងធម្មតា ទើបឈ្នះ"
+   ],
+   "tro": {
+    "name": "Dent ébréchée",
+    "eff": "+7 % de coups critiques",
+    "fx": {
+     "crit": 0.07
+    }
+   }
+  },
+  {
+   "id": "bare",
+   "name": "Mains liées",
+   "ic": "e_mute",
+   "eff": "pouvoir de classe interdit",
+   "fr": "Ton pouvoir de classe est interdit.",
+   "l": [
+    "ហាមប្រើអំណាចពិសេសរបស់ខ្លួន",
+    "ខ្ញុំនឹងប្រយុទ្ធ ដោយមិនប្រើអំណាចរបស់ខ្ញុំ"
+   ],
+   "tro": {
+    "name": "Corde coupée",
+    "eff": "+2 s à chaque chrono",
+    "fx": {
+     "time": 2
+    }
+   }
+  },
+  {
+   "id": "cold",
+   "name": "Sans répit",
+   "ic": "g_frost",
+   "eff": "plus de soin à chaque bonne réponse",
+   "fr": "Tes bonnes réponses ne te soigneront plus.",
+   "l": [
+    "ឆ្លើយត្រូវ ក៏មិនបានជីវិតវិញដែរ",
+    "គ្មានពេលសម្រាក ហើយគ្មានអ្នកព្យាបាល"
+   ],
+   "tro": {
+    "name": "Braise tiède",
+    "eff": "+1,5 % de points de vie par bonne réponse",
+    "fx": {
+     "okHeal": 0.015
+    }
+   }
+  },
+  {
+   "id": "wrath",
+   "name": "Colère du maître",
+   "ic": "g_enrage",
+   "eff": "assauts +40 %",
+   "fr": "Les assauts du boss seront plus violents.",
+   "l": [
+    "មេសត្រូវ នឹងវាយខ្លាំងជាងមុន",
+    "ប្រយ័ត្ន ការវាយធំនឹងឈឺណាស់"
+   ],
+   "tro": {
+    "name": "Éclat de masse",
+    "eff": "une fois par combat, sous la moitié de ta vie : +17 %",
+    "fx": {
+     "healLow": 0.17
+    }
+   }
+  }
+ ],
+ "pay": {
+  "k": 40,
+  "read": 0.1,
+  "again": 0.2
+ },
+ "reads": [
+  {
+   "km": "វាខ្លាចភ្លើង",
+   "o": [
+    "il a peur du feu",
+    "il a peur de l'eau",
+    "il crache du feu"
+   ]
+  },
+  {
+   "km": "វាមើលមិនច្បាស់ នៅពេលយប់",
+   "o": [
+    "il voit mal la nuit",
+    "il voit mal en plein jour",
+    "il ne dort pas la nuit"
+   ]
+  },
+  {
+   "km": "វាស្ដាប់មិនឮ ខាងឆ្វេង",
+   "o": [
+    "il n'entend rien à gauche",
+    "il n'entend rien à droite",
+    "il entend tout"
+   ]
+  },
+  {
+   "km": "វាឈឺជង្គង់ខាងស្ដាំ",
+   "o": [
+    "il a mal au genou droit",
+    "il a mal au genou gauche",
+    "il a mal au bras droit"
+   ]
+  },
+  {
+   "km": "វាមិនបានគេង តាំងពីម្សិលមិញ",
+   "o": [
+    "il n'a pas dormi depuis hier",
+    "il n'a pas mangé depuis hier",
+    "il a dormi toute la journée"
+   ]
+  },
+  {
+   "km": "វាឃ្លានខ្លាំងណាស់",
+   "o": [
+    "il a très faim",
+    "il a très soif",
+    "il a trop mangé"
+   ]
+  },
+  {
+   "km": "វាឆាប់ខឹង",
+   "o": [
+    "il se met vite en colère",
+    "il se fatigue vite",
+    "il oublie vite"
+   ]
+  },
+  {
+   "km": "វាឆាប់ហត់",
+   "o": [
+    "il se fatigue vite",
+    "il se met vite en colère",
+    "il court très vite"
+   ]
+  },
+  {
+   "km": "វាខ្លាចទឹក ព្រោះវាមិនចេះហែលទឹក",
+   "o": [
+    "il a peur de l'eau, il ne sait pas nager",
+    "il aime l'eau, il nage très bien",
+    "il a peur de l'eau, il est malade"
+   ]
+  },
+  {
+   "km": "ដាវរបស់វាធ្ងន់ពេក",
+   "o": [
+    "son épée est trop lourde",
+    "son épée est trop courte",
+    "son épée est cassée"
+   ]
+  },
+  {
+   "km": "អាវក្រោះរបស់វាបែក នៅខាងក្រោយ",
+   "o": [
+    "son armure est cassée dans le dos",
+    "son armure est cassée à l'épaule",
+    "son armure est toute neuve"
+   ]
+  },
+  {
+   "km": "វារាប់មិនបានលើសពីដប់ទេ",
+   "o": [
+    "il ne sait pas compter au-delà de dix",
+    "il compte jusqu'à cent",
+    "il compte dix fois avant de frapper"
+   ]
+  },
+  {
+   "km": "វាភ្លេចអ្វីៗទាំងអស់ រៀងរាល់ព្រឹក",
+   "o": [
+    "il oublie tout, chaque matin",
+    "il se souvient de tout",
+    "il se lève tard, chaque matin"
+   ]
+  },
+  {
+   "km": "វាមិនដែលមើលទៅលើទេ",
+   "o": [
+    "il ne regarde jamais en haut",
+    "il ne regarde jamais derrière lui",
+    "il regarde toujours en haut"
+   ]
+  },
+  {
+   "km": "វាចូលចិត្តនិយាយ ច្រើនជាងវាយ",
+   "o": [
+    "il aime mieux parler que frapper",
+    "il aime mieux frapper que parler",
+    "il ne parle à personne"
+   ]
+  },
+  {
+   "km": "វាខ្លាចកណ្ដុរ",
+   "o": [
+    "il a peur des souris",
+    "il a peur des chats",
+    "il mange des souris"
+   ]
+  },
+  {
+   "km": "វាផឹកស្រាច្រើនពេក យប់មិញ",
+   "o": [
+    "il a trop bu hier soir",
+    "il a trop mangé hier soir",
+    "il n'a rien bu hier soir"
+   ]
+  },
+  {
+   "km": "ដៃឆ្វេងរបស់វាខ្សោយ",
+   "o": [
+    "sa main gauche est faible",
+    "sa main droite est faible",
+    "sa main gauche est rapide"
+   ]
+  },
+  {
+   "km": "វាងងុយគេង ក្រោយបាយថ្ងៃត្រង់",
+   "o": [
+    "il a sommeil après le déjeuner",
+    "il a faim avant le déjeuner",
+    "il a sommeil avant le dîner"
+   ]
+  },
+  {
+   "km": "វាស្អប់ភ្លៀង",
+   "o": [
+    "il déteste la pluie",
+    "il déteste le vent",
+    "il attend la pluie"
+   ]
+  },
+  {
+   "km": "វានឹកម្ដាយរបស់វា",
+   "o": [
+    "sa mère lui manque",
+    "il a oublié sa mère",
+    "il cherche son frère"
+   ]
+  },
+  {
+   "km": "វាបាត់កូនសោ",
+   "o": [
+    "il a perdu une clé",
+    "il a trouvé une clé",
+    "il a volé une clé"
+   ]
+  },
+  {
+   "km": "ស្បែកជើងរបស់វាតូចពេក",
+   "o": [
+    "ses chaussures sont trop petites",
+    "ses chaussures sont trop grandes",
+    "il n'a pas de chaussures"
+   ]
+  },
+  {
+   "km": "វាធ្លាប់ចាញ់ម្ដងហើយ នៅកន្លែងនេះ",
+   "o": [
+    "il a déjà perdu une fois ici",
+    "il n'a jamais perdu ici",
+    "il a déjà gagné une fois ici"
+   ]
+  },
+  {
+   "km": "វាធុំក្លិនមិនបាន ព្រោះវាផ្ដាសាយ",
+   "o": [
+    "il est enrhumé et ne sent rien",
+    "il est enrhumé et dort beaucoup",
+    "il sent tout, même de loin"
+   ]
+  },
+  {
+   "km": "វាឈឺធ្មេញ",
+   "o": [
+    "il a mal aux dents",
+    "il a mal aux yeux",
+    "il a mal au ventre"
+   ]
+  },
+  {
+   "km": "វាជឿអ្វីៗទាំងអស់ ដែលគេនិយាយ",
+   "o": [
+    "il croit tout ce qu'on dit",
+    "il ne croit personne",
+    "il répète tout ce qu'on dit"
+   ]
+  },
+  {
+   "km": "វាធំ តែវាយឺត",
+   "o": [
+    "il est grand, mais lent",
+    "il est petit, mais rapide",
+    "il est grand et rapide"
+   ]
+  },
+  {
+   "km": "វាខ្លាចកន្លែងងងឹត",
+   "o": [
+    "il a peur du noir",
+    "il a peur de la lumière",
+    "il vit dans le noir"
+   ]
+  },
+  {
+   "km": "វាគិតយូរ មុននឹងវាយ",
+   "o": [
+    "il réfléchit longtemps avant de frapper",
+    "il frappe sans réfléchir",
+    "il se repose avant de frapper"
+   ]
+  },
+  {
+   "km": "គ្មាននរណាទុកចិត្តវាទេ",
+   "o": [
+    "personne ne lui fait confiance",
+    "tout le monde lui fait confiance",
+    "personne ne le connaît"
+   ]
+  },
+  {
+   "km": "វាចូលចិត្តនំផ្អែមណាស់",
+   "o": [
+    "il adore les gâteaux",
+    "il adore le poisson",
+    "il déteste les gâteaux"
+   ]
+  },
+  {
+   "km": "វាមិនចេះអាន",
+   "o": [
+    "il ne sait pas lire",
+    "il ne sait pas nager",
+    "il lit très bien"
+   ]
+  },
+  {
+   "km": "កុំមើលភ្នែកវា",
+   "o": [
+    "ne le regarde pas dans les yeux",
+    "ne lui tourne pas le dos",
+    "regarde-le dans les yeux"
+   ]
+  },
+  {
+   "km": "ចាំវាហត់សិន សឹមវាយ",
+   "o": [
+    "attends qu'il soit fatigué, puis frappe",
+    "frappe tout de suite",
+    "attends qu'il dorme, puis pars"
+   ]
+  },
+  {
+   "km": "វាយពីក្រោយ កុំវាយពីមុខ",
+   "o": [
+    "frappe par derrière, pas de face",
+    "frappe de face, pas par derrière",
+    "frappe à la tête, pas au ventre"
+   ]
+  },
+  {
+   "km": "កុំរត់ ព្រោះវារត់លឿនជាងអ្នក",
+   "o": [
+    "ne cours pas, il est plus rapide que toi",
+    "cours, tu es plus rapide que lui",
+    "ne crie pas, il entend tout"
+   ]
+  },
+  {
+   "km": "បើវាសើច វាភ្លេចវាយ",
+   "o": [
+    "quand il rit, il oublie de frapper",
+    "quand il pleure, il oublie de frapper",
+    "quand il rit, il frappe plus fort"
+   ]
+  },
+  {
+   "km": "បើអ្នកនៅស្ងៀម វាមើលអ្នកមិនឃើញទេ",
+   "o": [
+    "si tu ne bouges pas, il ne te voit pas",
+    "si tu parles, il ne te voit pas",
+    "si tu bouges, il s'enfuit"
+   ]
+  },
+  {
+   "km": "វាខ្លាំងនៅពេលព្រឹក តែខ្សោយនៅពេលល្ងាច",
+   "o": [
+    "il est fort le matin, faible le soir",
+    "il est faible le matin, fort le soir",
+    "il est fort toute la journée"
+   ]
+  },
+  {
+   "km": "វាយំ ពេលវាឮភ្លេង",
+   "o": [
+    "il pleure quand il entend de la musique",
+    "il danse quand il entend de la musique",
+    "il chante quand il pleure"
+   ]
+  },
+  {
+   "km": "វាគេងលក់ ពេលវាឮភ្លេង",
+   "o": [
+    "il s'endort quand il entend de la musique",
+    "il se réveille quand il entend de la musique",
+    "il pleure quand il entend de la musique"
+   ]
+  },
+  {
+   "km": "ភ្នែកខាងស្ដាំរបស់វា មើលលែងឃើញ",
+   "o": [
+    "son œil droit ne voit plus",
+    "son œil gauche ne voit plus",
+    "son œil droit voit très loin"
+   ]
+  },
+  {
+   "km": "វាមានរបួសនៅក្បាល",
+   "o": [
+    "il est blessé à la tête",
+    "il est blessé à la jambe",
+    "il est blessé à la main"
+   ]
+  },
+  {
+   "km": "មេរបស់វាមិនឲ្យប្រាក់ខែវាទេ",
+   "o": [
+    "son chef ne le paie pas",
+    "son chef le paie bien",
+    "son chef a peur de lui"
+   ]
+  },
+  {
+   "km": "វាចង់ត្រឡប់ទៅផ្ទះវិញ",
+   "o": [
+    "il veut rentrer chez lui",
+    "il veut rester ici",
+    "il veut une nouvelle maison"
+   ]
+  },
+  {
+   "km": "វាទើបតែរៀនធ្វើជាមេ",
+   "o": [
+    "il apprend seulement à être chef",
+    "il est chef depuis longtemps",
+    "il ne veut plus être chef"
+   ]
+  },
+  {
+   "km": "វានៅម្នាក់ឯង គ្មានមិត្តទេ",
+   "o": [
+    "il est seul, sans ami",
+    "il a beaucoup d'amis",
+    "il vient avec un ami"
+   ]
+  }
+ ],
+ "clue": {
+  "a2-01": {
+   "km": "វារស់នៅក្នុងភក់ ហើយធ្មេញវាធំណាស់",
+   "fr": "Il vit dans la boue, et ses dents sont énormes."
+  },
+  "a2-02": {
+   "km": "វាស្រែករាល់យប់ ឮដល់ភូមិ",
+   "fr": "Il crie chaque nuit, on l'entend jusqu'au village."
+  },
+  "a2-03": {
+   "km": "វាចាស់ណាស់ ហើយពេលវាខឹង មានផ្គរលាន់",
+   "fr": "Il est très vieux, et quand il se fâche, le tonnerre gronde."
+  },
+  "a2-04": {
+   "km": "គាត់ជាម្ចាស់ចិត្តអាក្រក់ គ្មាននរណាស្រឡាញ់គាត់ទេ",
+   "fr": "C'est un maître cruel, personne ne l'aime."
+  },
+  "a2-05": {
+   "km": "វាមានជើងប្រាំបី ហើយកន្ទុយវាមានពិស",
+   "fr": "Il a huit pattes, et du venin dans la queue."
+  },
+  "a2-06": {
+   "km": "ពេលវាបើកមាត់ មានភ្លើងចេញមក",
+   "fr": "Quand il ouvre la bouche, il en sort du feu."
+  },
+  "a2-07": {
+   "km": "វារស់នៅក្នុងព្រៃ ហើយវាផឹកជ័រឈើ",
+   "fr": "Il vit dans la forêt et boit la sève des arbres."
+  },
+  "a2-08": {
+   "km": "វាមានស្រកាខ្មៅ ហើយវាហើរបាន",
+   "fr": "Il a des écailles noires, et il sait voler."
+  },
+  "a2-09": {
+   "km": "វាធំដូចផ្ទះ ហើយវាឃ្លានគ្រប់ពេល",
+   "fr": "Il est grand comme une maison, et il a toujours faim."
+  },
+  "a2-10": {
+   "km": "វាស្អុយ ព្រោះវាស្លាប់តាំងពីយូរហើយ",
+   "fr": "Il sent mauvais, parce qu'il est mort depuis longtemps."
+  },
+  "a2-11": {
+   "km": "គាត់ខ្ពស់ ស្គម ហើយលាក់ខ្លួននៅក្រោយដើមឈើ",
+   "fr": "Il est grand, maigre, et se cache derrière les arbres."
+  },
+  "a2-12": {
+   "km": "វាដើរលើខ្សាច់ តែគ្មានស្នាមជើងទេ",
+   "fr": "Il marche sur le sable, mais sans laisser de traces."
+  }
+ },
+ "chron": {
+  "who": "Nixa Paraphe",
+  "job": "notaire gobeline de Gadgetzan",
+  "pages": [
+   {
+    "km": [
+     "ខ្ញុំឈ្មោះនីសា។",
+     "ខ្ញុំរស់នៅក្នុងទីក្រុងមួយ កណ្ដាលវាលខ្សាច់។",
+     "ការងាររបស់ខ្ញុំ គឺសរសេរកិច្ចសន្យាឲ្យអ្នកផ្សងព្រេង។"
+    ],
+    "fr": "Je m'appelle Nixa. J'habite une ville au milieu du désert. Mon travail, c'est d'écrire des contrats pour les aventuriers.",
+    "q": "Que fait Nixa ?",
+    "o": [
+     "elle écrit des contrats",
+     "elle vend des armes",
+     "elle garde une mine"
+    ]
+   },
+   {
+    "km": [
+     "ខ្ញុំចុះហត្ថលេខាលើកិច្ចសន្យាដំបូង ពេលខ្ញុំអាយុប្រាំបីឆ្នាំ។",
+     "ពេលនោះ ខ្ញុំមិនចេះអានទេ។",
+     "បុរសម្នាក់ប្រាប់ខ្ញុំថា នេះគឺដើម្បីជួយម្ដាយខ្ញុំ។"
+    ],
+    "fr": "J'ai signé mon premier contrat à huit ans. À l'époque, je ne savais pas lire. Un homme m'a dit que c'était pour aider ma mère.",
+    "q": "Pourquoi a-t-elle signé ?",
+    "o": [
+     "pour aider sa mère",
+     "pour devenir riche",
+     "pour apprendre à lire"
+    ]
+   },
+   {
+    "km": [
+     "វាជាកិច្ចសន្យាធ្វើការក្នុងអណ្ដូងរ៉ែ។",
+     "ខ្ញុំមិនបានឃើញព្រះអាទិត្យ អស់រយៈពេលបីឆ្នាំ។",
+     "រាល់ថ្ងៃ ខ្ញុំជីកថ្ម តាំងពីព្រឹកដល់យប់។"
+    ],
+    "fr": "C'était un contrat pour travailler à la mine. Je n'ai pas vu le soleil pendant trois ans. Chaque jour, je creusais la pierre, du matin au soir.",
+    "q": "Combien de temps est-elle restée sous terre ?",
+    "o": [
+     "trois ans",
+     "trois mois",
+     "huit ans"
+    ]
+   },
+   {
+    "km": [
+     "នៅទីនោះ មានកម្មករចាស់ម្នាក់បង្រៀនខ្ញុំអាន។",
+     "គាត់សរសេរពាក្យលើជញ្ជាំង ដោយប្រើធ្យូង។",
+     "មួយថ្ងៃ មួយពាក្យ។"
+    ],
+    "fr": "Là-bas, un vieux mineur m'a appris à lire. Il écrivait les mots sur le mur, avec du charbon. Un jour, un mot.",
+    "q": "Avec quoi écrivait-il ?",
+    "o": [
+     "du charbon",
+     "de l'encre",
+     "un couteau"
+    ]
+   },
+   {
+    "km": [
+     "ថ្ងៃមួយ ខ្ញុំអានកិច្ចសន្យារបស់ខ្ញុំបាន។",
+     "ក្នុងនោះ គេសរសេរថា ខ្ញុំអាចចេញទៅ ពេលណាក៏បាន។",
+     "ខ្ញុំសើច រួចខ្ញុំយំ។"
+    ],
+    "fr": "Un jour, j'ai réussi à lire mon contrat. C'était écrit que je pouvais partir quand je voulais. J'ai ri, puis j'ai pleuré.",
+    "q": "Que disait son contrat ?",
+    "o": [
+     "elle pouvait partir quand elle voulait",
+     "elle devait rester toute sa vie",
+     "elle devait payer pour sortir"
+    ]
+   },
+   {
+    "km": [
+     "ខ្ញុំយកក្រដាសនោះ ទៅបង្ហាញមេអណ្ដូង។",
+     "គាត់មើលវាយូរណាស់។",
+     "រួចគាត់ប្រាប់ខ្ញុំថា គាត់ក៏មិនចេះអានដែរ។"
+    ],
+    "fr": "J'ai montré ce papier au chef de la mine. Il l'a regardé très longtemps. Puis il m'a dit que lui non plus ne savait pas lire.",
+    "q": "Quel est le secret du chef ?",
+    "o": [
+     "il ne sait pas lire non plus",
+     "il a perdu le papier",
+     "il veut partir aussi"
+    ]
+   },
+   {
+    "km": [
+     "ខ្ញុំចង់ឲ្យកម្មករចាស់ ចេញទៅជាមួយខ្ញុំ។",
+     "គាត់មិនព្រមទេ។",
+     "គាត់សួរខ្ញុំថា បើគាត់ទៅ តើនរណានឹងបង្រៀនអ្នកផ្សេង?"
+    ],
+    "fr": "Je voulais que le vieux mineur parte avec moi. Il a refusé. Il m'a demandé : si je m'en vais, qui apprendra aux autres ?",
+    "q": "Pourquoi reste-t-il ?",
+    "o": [
+     "pour apprendre à lire aux autres",
+     "parce qu'il est trop vieux",
+     "parce qu'il a peur du soleil"
+    ]
+   },
+   {
+    "km": [
+     "ចាប់តាំងពីថ្ងៃនោះមក ខ្ញុំអានកិច្ចសន្យាឲ្យគេស្ដាប់ មុនពេលគេចុះហត្ថលេខា។",
+     "មនុស្សខ្លះសើចឲ្យខ្ញុំ។",
+     "ខ្ញុំនៅតែអាន។"
+    ],
+    "fr": "Depuis ce jour, je lis chaque contrat aux gens avant qu'ils signent. Certains se moquent de moi. Je continue à lire.",
+    "q": "Que fait-elle avant une signature ?",
+    "o": [
+     "elle lit le contrat aux gens",
+     "elle compte l'argent",
+     "elle ferme la porte"
+    ]
+   },
+   {
+    "km": [
+     "ខែមុន មានអ្នកផ្សងព្រេងម្នាក់ស្ដាប់ខ្ញុំអាន រួចគាត់មិនព្រមចុះហត្ថលេខាទេ។",
+     "គាត់យល់ហើយ។",
+     "ថ្ងៃនោះ ខ្ញុំសប្បាយចិត្តបំផុត។"
+    ],
+    "fr": "Le mois dernier, un aventurier m'a écoutée lire, puis il a refusé de signer. Il avait compris. Ce jour-là, j'ai été la plus heureuse.",
+    "q": "Pourquoi était-elle heureuse ?",
+    "o": [
+     "il avait compris le contrat",
+     "il avait signé le contrat",
+     "il avait bien payé"
+    ]
+   },
+   {
+    "km": [
+     "អ្នកវិញ អ្នកចុះហត្ថលេខាលើកិច្ចសន្យាគ្រោះថ្នាក់។",
+     "ប៉ុន្តែ អ្នកអានវាសិន។",
+     "ហេតុនេះហើយ បានជាខ្ញុំសរសេរមកអ្នក។"
+    ],
+    "fr": "Toi, tu signes des contrats dangereux. Mais tu les lis d'abord. C'est pour cela que je t'écris.",
+    "q": "Pourquoi t'écrit-elle ?",
+    "o": [
+     "tu lis avant de signer",
+     "tu gagnes toujours",
+     "tu lui dois de l'argent"
+    ]
+   },
+   {
+    "km": [
+     "ខ្ញុំបានត្រឡប់ទៅអណ្ដូងរ៉ែវិញ។",
+     "ឥឡូវនេះ គ្មាននរណានៅទីនោះទៀតទេ។",
+     "នៅលើជញ្ជាំង មានពាក្យថ្មីមួយ ដែលខ្ញុំមិនដែលឃើញ៖ អរគុណ។"
+    ],
+    "fr": "Je suis retournée à la mine. Il n'y a plus personne là-bas. Sur le mur, il y a un mot nouveau, que je n'avais jamais vu : merci.",
+    "q": "Quel mot est écrit sur le mur ?",
+    "o": [
+     "merci",
+     "pardon",
+     "au revoir"
+    ]
+   },
+   {
+    "km": [
+     "ទំព័រចុងក្រោយនេះទទេ។",
+     "វាជារបស់អ្នក។",
+     "គ្មាននរណាអាចចុះហត្ថលេខាជំនួសអ្នកបានទេ។"
+    ],
+    "fr": "Cette dernière page est vide. Elle est à toi. Personne ne peut signer à ta place.",
+    "q": "À qui est la dernière page ?",
+    "o": [
+     "à toi",
+     "à Nixa",
+     "au vieux mineur"
+    ]
+   }
+  ]
+ },
+ "words": [
+  [
+   "គ្រួសារ",
+   "la famille"
+  ],
+  [
+   "សង្ឃឹម",
+   "espérer"
+  ],
+  [
+   "ក្លាហាន",
+   "courageux"
+  ],
+  [
+   "ចងចាំ",
+   "se souvenir"
+  ],
+  [
+   "មេត្តា",
+   "la bonté"
+  ],
+  [
+   "សេរីភាព",
+   "la liberté"
+  ]
+ ],
+ "rival": {
+  "art": {
+   "vv": [
+    "m",
+    "f"
+   ],
+   "name": "Sa trousse",
+   "desc": "Une fois dans le duel, à mi-vie, il sort un baume et reprend 2 crans.",
+   "km": "ខ្ញុំរៀបចំទុកជាមុនហើយ!",
+   "fr": "J'avais tout préparé !"
+  },
+  "eru": {
+   "vv": [
+    "m",
+    "f"
+   ],
+   "name": "Il te lit",
+   "desc": "Une fois dans le duel, il devine ta réponse et en couvre une pendant 5 secondes.",
+   "km": "ខ្ញុំដឹងថាអ្នកគិតអ្វី!",
+   "fr": "Je sais ce que tu penses !"
+  },
+  "adv": {
+   "vv": [
+    "m",
+    "f"
+   ],
+   "name": "Son pari",
+   "desc": "Une fois dans le duel, il parie contre toi : ta réponse suivante compte double, juste ou fausse.",
+   "km": "ហ៊ានភ្នាល់ជាមួយខ្ញុំទេ?",
+   "fr": "Tu oses parier avec moi ?"
+  }
+ },
  "rares": {
   "a2-01": [
    "Croc-de-boue",
@@ -366,5 +1880,9 @@
    "1431",
    "la cour quitte Angkor"
   ]
- ]
+ ],
+ "oldTitles": {
+  "sage": ", Sage d'Azeroth",
+  "call": ", Champion d'Azeroth"
+ }
 }

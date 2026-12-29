@@ -3,6 +3,22 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.145.0 — L'Arbre d'Héritage : trois lignées, de vrais choix
+*29 décembre 2026*
+
+- **L'Arbre d'Héritage ne se remplit plus en entier : il se choisit.** Trois lignées, Artisan, Érudit ou Aventurier. Tu essaies une fois le geste de chacune, puis tu en scelles une. Ce choix est définitif, même en payant.
+- Trois carrefours suivent, à A2-04, A2-07 et A2-10 : deux talents, tu en gardes un, l'autre est perdu pour ce héros. Les deux unités d'après font grandir ton choix, jusqu'au rang 3. Le dernier carrefour donne un titre.
+- **Artisan : la trousse.** Devant un donjon ou un raid, un compagnon décrit en khmer ce qu'il te faut. Chaque objet trouvé t'accompagne jusqu'au dernier boss : lanterne, pierre à aiguiser, baume, bouclier, thé ou remède. Ses talents : plats doublés ou pêche dorée, Inspiration ou objets plus forts, pièce de lignée gravée d'un mot ou troupe mieux armée.
+- **Érudit : lire l'ennemi.** Avant chaque boss, une phrase khmère trahit sa faiblesse, parmi 48. Comprise, elle te donne un bouton pour faire taire sa capacité au bon moment. Ses talents : protection de la stèle ou plus de glyphes, reliques ou jokers, Murmure du sage ou Parole rachetée.
+- **Aventurier : les contrats.** Une contrainte écrite en khmer, que tu signes si tu l'as comprise. Tenue jusqu'au bout, elle paie en pièces et en butin. Ses talents : pistes de créatures rares ou cartes du sac, critiques quand tu es blessé ou points de vie, Appel des héros ou Dernier souffle.
+- **Nouvelle Partie+ : la greffe.** Ton nouveau héros reçoit l'arbre adulte. Les douze lettres y font pousser une seconde lignée, puis un fruit que seul ce mariage donne : six fruits en tout. Et au premier duel, ton Rival se bat avec le geste de la lignée que tu lui avais choisie.
+- Le glyphe du jour, les stèles, les créatures rares, les donjons héroïques et les Grands œuvres s'ouvrent à tous, quelle que soit la lignée.
+- Si tu es déjà dans l'acte 2, ton arbre t'attend sur la carte : choisis ta lignée, puis tes carrefours. Tes titres, tes créatures rares et tes plans restent à toi.
+- Talents de classe : changer coute 1 pièce d'or la première fois, puis une de plus à chaque fois, jusqu'à 5.
+- Combat : le chiffre rouge affiche maintenant les dégâts vraiment subis, réductions comprises. Avant, il montrait le coup de départ.
+- Nouvelle Partie+ : la fenêtre d'une créature rare ne s'ouvre plus deux fois.
+- Livre des règles : cinq pages refaites, avec les objets de la trousse, les contrats et les six fruits.
+
 ## 0.144.0 — Réminiscences : l'ancien métier se mêle au nouveau
 *29 décembre 2026*
 

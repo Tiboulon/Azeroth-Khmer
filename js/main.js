@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herAll, herPts, herHas, herFree, herState, herTomes, TOMES, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -23,6 +23,7 @@ import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { canonBtn, isOwn } from './canon.js';
+import { setLineUI, heritageView, herSub, doorHTML, wireDoor, readFoe, readDone, bossDown, jokerTick, trackPick, tracksLeft, heirTxt, sureTxt } from './lineage.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setOubliUI, signLv, signReady, signsDue, signWait, signView, signCard, dimHTML, oubliHTML, oubliInfo, oubliCard, homeOn, homeTile, homeHTML, wireHome, homeOf, partReady, guestReady, nightReady, lamps } from './oubli.js';
@@ -109,6 +110,7 @@ async function boot() {
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
     rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
+  setLineUI({ hudHTML, tabsHTML, wireTabs, enter: () => { themeOff(); goPart('a2'); tab = 'map'; }, back: () => { tab = 'map'; me().ng ? hub() : a2View(); }, pond: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); }, opus: () => opusView() });
   setFeatsUI({ examOpen, raidsOpen, mineOn, effortOn, ico: k => itemIco(k), tr: c => !!c.opts.translit && modeOf(c) !== 'hard' });
   setRulesUI({ goldK: GOLD_K, between: c => betweenPct(c), callBg: c => callBg(c), words: c => libWords(c).length, child: c => ngChild(c), back: () => { tab = 'bastion'; bpane = 'bld'; buildingView('library'); },
     fight: c => { const p = curUnit(c), u = p && D.unitById[p.id] || D.units.filter(x => x.dungeon).at(-1) || null, hp = maxHP(c), d = u && D.dungeons[dungeonOf(c, u)]; if (!u) return { hp, u: null };
@@ -117,7 +119,7 @@ async function boot() {
   setStartUI({ hero: c => `${raceName(c)} ${clsName(c)}`.toLowerCase() });
   setPaceUI({ quest: (u, q) => startQuest(u, q), mineOn: c => mineOn(c) && (Object.keys(c.errors).length > 0 || !!c.mine), mine: () => { const c = me(); goPart(revPart(c)); mineView(); }, memDue: c => memOpen(c) && !!c.mem && memDue(c).length > 0, mem: () => memView(),
     words: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('library'); $('[data-words]')?.click(); }, rumor: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('inn'); $('[data-rumor]')?.click(); } });
-  setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine,
+  setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine, good: c => jokerTick(c),
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
@@ -505,7 +507,7 @@ function dockList(c) {
   const abc = [], done = [];
   if (!c.scriptSkip || sd) { (sd < CHAPTERS.length ? abc : done).push(['script', ic('script', '#c9a8ff'), 'Écriture', `${sd}/${CHAPTERS.length}`]); (S.have.length < S.all.length ? abc : done).push(['abc', '<span class="km qk">ក</span>', 'Alphabet', S.fresh.length ? `${S.fresh.length} nouvelle${S.fresh.length > 1 ? 's' : ''}` : `${S.have.length}/${S.all.length}`, S.fresh.length]); }
   abc.forEach(x => add(...x));
-  if (D.heritage && (c.ng ? herPts(c) : c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herFree(c) ? `${pl(herFree(c), 'point')} à placer` : `${(c.her?.own || []).length}/12 talents`, herFree(c));
+  if (D.heritage && (c.ng || c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herSub(c), herTodo(c).length);
   if (gn) add('grim', ic('w_book', '#e0b34a'), 'Grimoire', pl(gn, 'fiche'));
   done.forEach(x => add(...x));
   return L;
@@ -519,7 +521,8 @@ function dockHTML(c) {
 const DOCK = { mem: () => memView(), mine: () => review(), rival: c => journalView(c, modal), her: () => heritageView(), script: () => scriptView(), abc: c => openAlphabet(c).then(() => hub()), grim: c => openGrimoire(c) };
 function wireDock(c) {
   $$('[data-dock]').forEach(b => b.onclick = () => b.dataset.dock === 'more' ? dockMore(c) : DOCK[b.dataset.dock](c));
-  $('[data-rare]')?.addEventListener('click', () => startRare(c)); $$('[data-a2mode]').forEach(b => b.onclick = () => a2Choice());
+  $$('[data-track]').forEach(b => b.onclick = async () => { const u = await trackPick(c); if (u) startRare(c, u); });
+  $$('[data-rare]').forEach(b => b.onclick = () => startRare(c)); $$('[data-a2mode]').forEach(b => b.onclick = () => a2Choice());
 }
 function dockMore(c) {
   modal(`<h2>Plus</h2><div class="plist">${dockList(c).slice(3).map(o => `<button class="prow on dkr" data-dkr="${o.k}"><span class="dki">${o.i}</span><span class="grow"><b>${o.name}</b><span class="small muted">${o.sub}</span></span>${bdg(o.badge) || '<i class="chev">›</i>'}</button>`).join('')}</div>`, [{ t: 'Fermer' }]);
@@ -699,7 +702,7 @@ function talentsHTML(c) {
   const branch = b => `<div class="tbranch ${mine && mine !== b ? 'closed' : ''}"><h4>${esc(b.name)}<small>${esc(b.stats)}</small></h4>
     ${b.core.map((t, i) => tal(t, 'core', i + 1)).join('')}
     <div class="tfork">${b.forks.map(f => `<div class="tcol"><div class="tfname">${esc(f.name)}</div>${tal(f.talents[0], '', 4)}${tal(f.talents[1], 'ult', 'Ultime')}</div>`).join('')}</div></div>`;
-  return `${(c.a2?.mode || c.ng && herPts(c)) && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${(c.her?.own || []).length}/12${herFree(c) ? ` · ${herFree(c)} point${herFree(c) > 1 ? 's' : ''} à placer` : ''}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
+  return `${(c.a2?.mode || c.ng) && D.heritage ? `<button class="tokline small her" data-her>🌳 <span><b>Arbre d'Héritage</b> : ${herSub(c)}</span></button>` : ''}<div class="panel"><h3>Talents ${free ? `<span class="tbadge">${free}</span>` : ''}</h3>
     <p class="small muted">${got} / 5 appris · un point toutes les 2 unités de l'acte 1.${earned ? ` <span style="color:#e8796c">Les ennemis s'adaptent : +${Math.round((hardK(c) - 1) * 100)} % de dégâts${hardN(c) ? `, ${hardN(c)} coup${hardN(c) > 1 ? 's' : ''} de plus à porter` : ''}.</span>` : ''}</p>
     ${mine ? branch(mine) + tree.filter(b => b !== mine).map(b => `<details class="obr"><summary>L'autre voie : ${esc(b.name)}</summary>${branch(b)}</details>`).join('') : specPickHTML(c, tree, free)}
     ${got ? `<button class="btn ghost small block" data-respec style="margin-top:8px">Réinitialiser les talents (${money(respecCost(c))})</button>` : ''}</div>`;
@@ -722,7 +725,7 @@ function fxDiff(c, k) {
   return out.length ? `<div class="fxd small">Pour toi : ${out.join(' · ')}</div>` : '<div class="fxd small muted">Pour toi : aucun changement</div>';
 }
 const echoTxt = (c, k, main) => { const it = item(k), O = it?.echo && D.echo.old[it.echo]; return O ? ` · dont +${it.echoN} ${D.classes.stats[O.s === 'main' ? main || mainStat(c) : O.s]}, réminiscence ${O.of}` : ''; };
-const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k) || 'aucune caractéristique';
+const statLine = (c, k) => Object.entries(itemStats(c, k)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k) + sureTxt(k) + heirTxt(c, k) || 'aucune caractéristique';
 // Sac : l'équipement du héros en grille, les recrues, ce qui est à vendre, le marchand
 let bagTab = 'hero', bagNew = new Set(), bagVus = [];   // bagVus : arrivé depuis la dernière visite, montré tant qu'on reste dans le Sac
 // ce qui ne sert à personne : ni porté, ni meilleur que ce que portent le héros ou une recrue à cet emplacement
@@ -1099,7 +1102,7 @@ function recruitView(id, from) {
   });
   scrollTo(0, 0);
 }
-const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k, main) || 'aucune caractéristique';
+const statLineFor = (c, k, main) => Object.entries(itemStats(c, k, main)).map(([s, v]) => `+${v} ${D.classes.stats[s]}`).join(', ') + echoTxt(c, k, main) + sureTxt(k) || 'aucune caractéristique';
 
 /* ---- Bastion : bâtiments cosmétiques, trophées, révision ---- */
 const TIER = ['#6b6157', '#b07a3c', '#c9d1d9', '#ffd24a']; // ruine, bronze, argent, or
@@ -2239,7 +2242,7 @@ const hardN = (c = me()) => c ? Math.floor(combatTalentPts(c) / 2) : 0;
 // v0.46 : ×0,88 pour compenser la baisse du critique (même difficulté qu'avant, simulation à l'appui)
 const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.max(0, (lvl || 1) - 12)) * (tier || 1) * hardK() * .88;
 const ELITE_TIER = 1.15;
-const heroicOn = (c, u) => !isA1(u) && !u.raid && !u.ng && herHas(c, 'hero') && c.her?.hero === dungeonOf(c, u);
+const heroicOn = (c, u) => !isA1(u) && !u.raid && !u.ng && herOpen(c, 'hero') && c.her?.hero === dungeonOf(c, u);
 const NGK = window.__ngk = { act2: .3, step: .025, raid: .35, bwl: .5, aq40: 2, duel: 3.4 };   // Nouvelle Partie+ : coups plus forts (réglé au simulateur avec de vrais héros, mage et guerrier)
 const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return (b === L[L.length - 1] ? u.raid.last : u.raid.tier) + (me()?.ng ? NGK[u.raid.id] || NGK.raid : 0); } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (act2(u) ? NGK.act2 + NGK.step * (+u.id.slice(3) - 1) : u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
@@ -2262,16 +2265,17 @@ function startBoss(u, b) {
   goPart(partOfUnit(u));
   const c = me(), t = dungTheme(dungeonOf(c, u)) || {}, did = dungeonOf(c, u), H = bossStartHP(c, did);
   themeOn(dungTheme(did), did);
-  const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion ? [] : potBtn(c);
-  const tier = bossTier(c, u, b), K = dmgK(u.levels[1], tier), ally = did === 'aq40' && c.ng ? allyOf(c) : null;
-  modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, b.mechanic?.noPotion)}
+  const rv = gramForPool(c, u, b.pool), pb = b.mechanic?.noPotion || herPacts(c, did).includes('dry') ? [] : potBtn(c);
+  const tier = bossTier(c, u, b), PC = herPacts(c, did), PK = PC.includes('skin') ? 1.2 : 1, K = dmgK(u.levels[1], tier) * PK, ally = did === 'aq40' && c.ng ? allyOf(c) : null, noPot = b.mechanic?.noPotion || PC.includes('dry'), tough = PC.includes('tough') ? 2 : 0;
+  modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), esc(b.name), `<b>Épreuve :</b> ${esc(b.skill)}`, `<span class="mico">${icon('boss', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(b.story)}</p>${fightFacts(c, H.hp, Math.round(ERR_DMG * K), holdErrors(c, K, H.hp), H, noPot)}${PC.length ? `<div class="mech"><b>${PC.length > 1 ? 'Tes contrats' : 'Ton contrat'}</b> : <span data-ui>${PC.map(x => esc(D.heritage.pacts.find(y => y.id === x).eff)).join(', ')}.</span></div>` : ''}
     ${b.mechanic ? `<div class="mech"><b>${esc(b.mechanic.name)}</b> : <span>${esc(mechDesc(b.mechanic, K))}</span></div>` : ''}${ally ? `<div class="mech allybox">${rFace(c.ng.rival, 40)}<span><b>${esc(ally.name)}</b> : trois fois dans le combat, appelle ${esc(c.ng.rival.name)}. ${esc(ally.desc)}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), H.hp, holdErrors(c, K, H.hp)), assaultTxt(3, { tier, K }), `<p data-ui>❤️ Tu entres avec <b>${H.hp} / ${H.max} PV</b>${H.full ? '' : ` (+${H.gain} récupérés grâce à l'Esprit)`}</p>`)}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Engager le combat' }, ...pb, ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + pb.length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startBoss(u, b); }
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
+    const read = herHas(c, 'read') ? await readFoe(c, { name: b.name }) : false; if (read) readDone(c, did);   // Érudit : lire l'ennemi
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
     if (!flawOpen(c, u, did)) delete c.drun; else if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
-    runSession({ title: b.name, here: u.raid ? null : u, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
+    runSession({ title: b.name, here: u.raid ? null : u, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), read, boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c) + tough) : u.raid ? drawRaid(u, b, b.n + hardN(c) + tough) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c) + tough, b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
 /* ============ La Revanche (Salle des trophées, niveau 4) : js/bastion.js choisit le boss, son pouvoir emprunté et la contrainte ============ */
@@ -2352,14 +2356,14 @@ function startGauntlet(u) {
   modal(`${headArt(sceneArt = gateArt(t, did) + fxCanvas(did, t), 'Le Gantelet', esc(d.name), `<span class="mico">${icon('g_battle_axe', { size: 52, color: '#ffcf5a', bg: t.bg || '#3a1410' })}</span>`)}
     <div class="gline">${d.bosses.map(b => `<span>${icon(bossIcon(did, b), { frame: false, size: 34, color: t.c || '#e05b4b' })}<small>${esc(b.name)}</small></span>`).join('')}</div>
     <p data-ui>Les ${L} boss du donjon, l'un après l'autre, dans <b>un seul combat</b>. Quand l'un tombe, le suivant arrive avec sa propre capacité.</p>
-    <ul class="small gul"><li>Tu pars avec tous tes points de vie (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes points de vie, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Chaque boss vaincu te laisse son âme. Au milieu du dernier combat, tu en appelles une, une seule.</li><li>Si tu meurs, tu repars du premier.</li></ul>
+    <ul class="small gul"><li>Tu pars avec tous tes points de vie (${hp}).</li><li>Le soin se mérite : un boss battu sans erreur te rend ${pc1(RUSH.breath[0])} % de tes points de vie, avec une seule erreur ${pc1(RUSH.breath[1])} %, au-delà rien.</li><li>Chaque boss vaincu te laisse son âme. Au milieu du dernier combat, tu en appelles une, une seule.</li><li>Si tu meurs, tu repars du premier.</li>${herPacts(c, did).length ? '<li><b>Ton contrat ne vaut rien ici</b> : il sera perdu, et ce donjon repartira de zéro.</li>' : ''}</ul>
     ${r ? (got ? `<div class="relbox got">${relicMini(r)}</div>` : `<div class="relbox">${icon(r.icon, { frame: false, size: 40, color: '#0c0805' })}<span><b>Relique inconnue</b><small>Une seule par donjon. Elle donne un petit bonus permanent.</small></span></div>`) : ''}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Lancer le Gantelet' }, ...pb]).then(async x => {
     if (x === 2) { buyPotion(c); return startGauntlet(u); }
     if (x !== 1) return;
     const taken = new Set(), rush = d.bosses.map((b, i) => ({ boss: { id: b.id, name: b.name, mechanic: b.mechanic, icon: bossIcon(did, b) }, tier: tier(b), old: hasMech(b, 'exam') ? oldA2(u) : null, sortT: i === L - 1 ? 0 : 35, soul: i < L - 1 ? soulFam(did, b.id) : null, ...drawFight(u, b.pool, (i === L - 1 ? RUSH.last + hardN(c) : RUSH.n) + (b.mechanic?.extra ? 1 : 0), b.prefer, taken) }));
     await gauntletFx({ next: rush[0].boss, n: 0, total: L, heal: 0, did, desc: b0desc(rush[0], u) });
     const { boss, ...one } = rush[0];
-    runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: RUSH.breath, ...one, boss, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
+    runSession({ title: 'Le Gantelet', mode: 'combat', a2: moded(u), lvl: u.levels[1], hp0: hp, did, rush, breath: RUSH.breath, ...one, boss, onDeath: () => { delete c.dflags; }, onQuit: () => dungeonView(u), onEnd: res => finishGauntlet(u, res) });
   });
 }
 const b0desc = (B, u) => B.boss.mechanic ? mechDesc(B.boss.mechanic, dmgK(u.levels[1], B.tier)) : '';
@@ -2379,7 +2383,7 @@ function relicReveal(r) {
 }
 async function finishGauntlet(u, res) {
   const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], r = relicOf(did), lastB = d.bosses[d.bosses.length - 1], first = !relicGot(c, did);
-  c.relics = c.relics || {}; c.relics[did] = (c.relics[did] || 0) + 1; mission(c, 'kill');
+  delete c.dflags; c.relics = c.relics || {}; c.relics[did] = (c.relics[did] || 0) + 1; mission(c, 'kill');
   const drops = [rollBossLoot(lastB)]; if (first) { const o2 = lastB.loot.filter(x => !drops.includes(x) && !(c.inv || []).includes(x) && !Object.values(c.eq || {}).includes(x)); if (o2.length) drops.push(o2[Math.floor(Math.random() * o2.length)]); }
   const tk = first ? giveTokens(c, 2) : replayTok(c), ins = first ? 2 : 0; c.insignia += ins; const mats = giveMats(c, first ? { iron: 3 } : {});
   const comp = profLootText(profLootAll(c, u, d.bosses.length)), nr = Object.keys(c.relics).length; saveLocal();
@@ -2428,14 +2432,19 @@ function runSession(cfg) {
   // questions 2 et 5 (indices 1 et 4) : jamais sur une question d'assaut (3e, 6e…), sinon les deux annonces se mélangent
   const S = combat ? cfg.sig || null : null, sid = S?.id, sigAt = S ? [1, 4] : [];
   // puissance des coups : grandit avec le niveau du contenu (élite < boss < dernier boss du donjon)
-  let K = combat ? dmgK(cfg.lvl, cfg.tier) : 1; const sc = n => Math.round(n * K);
-  const assEv = cfg.tier > 1 ? 3 : 4, atk0 = () => (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0, charges0 = () => (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
+  const PA = combat && cfg.did && !cfg.rush ? herPacts(c, cfg.did) : [], paK = PA.includes('skin') ? 1.2 : 1;   // contrats de l'Aventurier
+  let K = combat ? dmgK(cfg.lvl, cfg.tier) * paK : 1; const sc = n => Math.round(n * K);
+  const asK = PA.includes('wrath') ? 1.4 : 1, assEv = cfg.tier > 1 ? 3 : 4, atk0 = () => (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0, charges0 = () => (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
   const here = cfg.here || (cfg.did && D.units.find(u => dungeonOf(c, u) === cfg.did)) || null, prep = it => { it = heroize(cfg.mode === 'quest' ? it : localNpc(c, it, here), c.faction, c.sex); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
   consumeCraft(c, cfg.did);   // et l'élixir ou l'huile du métier
   c._healed = 0; c._rev = [];   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, MA = combat ? mastery(c) : { v: 0 };
+  // trousse de l'Artisan et trophées, le temps d'une traversée ; l'Herboriste les renforce avec le plat et l'huile quand l'ennemi a été bien lu
+  const KIT = combat && cfg.did ? herKit(c, cfg.did) : [], addTL = (f, m = 1) => ['time', 'crit', 'healLow', 'dmgIn', 'okHeal', 'potion', 'critHeal', 'double', 'assaultIn', 'between', 'critVocab', 'critWrite', 'critListen'].forEach(x => { if (typeof f?.[x] === 'number') TL[x] = (TL[x] || 0) + f[x] * m; }), crit0 = TL.crit;
+  let hpUp = 0; KIT.forEach(f => addTL(f)); if (combat && cfg.read && herHas(c, 'herbo')) [...KIT, activeDish(c) && dishById(activeDish(c).id)?.fx, craftTmp(c)].forEach(f => { addTL(f, herV(c, 'herbo')); hpUp += Math.round(maxHP(c) * (f?.hp || 0) * herV(c, 'herbo')); });
+  const KCRIT = TL.crit - crit0; if (combat && cfg.read) TL.readBtn = herV(c, 'read');
   if (MA.fx === 'dmgIn') TL.dmgIn += MA.v; if (MA.fx === 'grace') { TL.potion += MA.v; TL.grace = MA.v; }   // maîtrise : second effet de la caractéristique principale
   // plat en cours ; « Surprise de tubercule » : un bonus tiré au sort à chaque combat, annoncé à l'écran
   const DISH = combat && activeDish(c) ? dishById(activeDish(c).id) : null, SUR = combat && TL.surprise ? shuffle([['time', 5, '+5 s à chaque chrono'], ['dmgIn', .1, '10 % de dégâts subis en moins'], ['double', .12, '12 % de chances que ton coup porte deux fois'], ['opener', 3, 'tes 3 premières bonnes réponses sont critiques'], ['elim', 3, '3 questions à choix allégées']])[0] : null;
@@ -2448,7 +2457,7 @@ function runSession(cfg) {
     atk: atk0(), i0: 0, bossN: 0,   // i0 : première question du boss en cours
     prahok: combat && !!TL.prahok,   // Prahok de Tanaris : le premier assaut n'a pas lieu
     q: cfg.items.map(prep), i: 0, total: cfg.items.length, first: 0, missed: new Set(), requeued: new Set(), skipped: 0, combo: 0, bestCombo: 0,
-    hp: cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c), hpMax: maxHP(c), bossHP: cfg.items.length, bossMax: cfg.items.length,
+    hp: (cfg.hp0 != null ? Math.max(1, Math.min(maxHP(c), cfg.hp0)) : maxHP(c)) + hpUp, hpMax: maxHP(c) + hpUp, bossHP: cfg.items.length, bossMax: cfg.items.length,
     seen: new Set(), skipAudio: 0, rage: combat ? TL.rage : 0, energy: combat ? TL.energy : 0, charges: charges0(), shield: combat && !!TL.shieldStart,
     tElim: combat ? TL.elim : 0, tHeal: combat && (TL.heal25 ? .25 : 0) + (TL.healLow || 0), tCheat: combat && !!TL.cheatDeath, tOpen: combat ? TL.opener : 0, tOk: 0,
     tIgn: combat && !!TL.ignoreErr && !(TL.ignoreErr === 'dungeon' && dungeonRun && DF.ign),
@@ -2469,7 +2478,7 @@ function runSession(cfg) {
   const every = (f, ms) => R.tm.push(setInterval(f, ms));
   const stopAll = () => { clearTimeout(R.timer); R.tm.forEach(t => { clearTimeout(t); clearInterval(t); }); R.tm = []; };
   // dégâts subis pendant la question (poison, gaz, noyade…) : la mort peut tomber avant la réponse
-  const bleed = (n, label) => { if (R.dead) return; const was = R.hp; hurt(n, true, label === 'sec'); if (label && label !== 'sec') floatText(label);
+  const bleed = (n, label) => { if (R.dead || R.q[R.i]?._lb) return; const was = R.hp; const r = hurt(n, true, label === 'sec'); if (label && label !== 'sec') floatText(label.replace(/ ?−\d+$/, r === 'dodge' ? '' : ` −${R.hitN}`));
     // dégât qui coule : seuls les points de vie bougent. Refaire toute la bande à chaque seconde remettait le chrono à zéro et pouvait avaler un clic
     const t = label === 'sec' && was < R.hpMax && $('[data-hp]'); if (t) t.textContent = `${R.hp} / ${R.hpMax}`; else rehud();
     if (R.hp <= 0) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } };
@@ -2530,7 +2539,8 @@ function runSession(cfg) {
     if (!combat) return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow small"><b>${esc(cfg.title)}</b></div>${cfg.mode === 'script' ? '<button class="btn ghost small abchud" data-abc aria-label="Alphabet"><span class="km">ក ខ</span></button>' : ''}<div class="small">${R.combo >= 2 ? '🔥' + R.combo : ''}</div></div><div class="bar"><i style="width:${R.i / R.q.length * 100}%"></i></div></div>`;
     const ab = k.ability;
     let abBtn = '';
-    if (mid === 'silence' || (mid === 'edict' && R.ed === 2)) abBtn = `<span class="small muted">🔇 Pouvoir réduit au silence</span>`;
+    if (PA.includes('bare')) abBtn = `<span class="small muted">✒️ Pouvoir interdit par ton contrat</span>`;
+    else if (mid === 'silence' || (mid === 'edict' && R.ed === 2)) abBtn = `<span class="small muted">🔇 Pouvoir réduit au silence</span>`;
     else if (fxOn('curse', 2)) abBtn = `<span class="small muted">💀 Pouvoir maudit</span>`;
     else if (ab.kind === 'rage') abBtn = `<button class="abil" data-ab ${R.rage >= (ab.cost || 100) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar rage" style="width:70px"><i style="width:${R.rage}%"></i></div>`;
     else if (ab.kind === 'energy') abBtn = `<button class="abil" data-ab ${R.energy >= (ab.cost || 60) ? '' : 'disabled'}>${spellIco(k)} ${esc(ab.short || ab.name)}</button><div class="bar energy" style="width:70px"><i style="width:${R.energy}%"></i></div>`;
@@ -2539,25 +2549,25 @@ function runSession(cfg) {
     else abBtn = `<span class="abil abpass ${R.revived ? 'used' : ''}">${spellIco(k)} ${R.revived ? `${esc(ab.short || ab.name)} utilisée` : `${esc(ab.short || ab.name)} prête`}</span>`;
     if (ab.id === 'forms' && abBtn.startsWith('<button')) abBtn = '';
     let tbs = ''; if (R.tElim > 0) tbs += `<button class="abil" data-telim title="${esc(talentName('elim'))}">🔍 ${R.tElim}</button>`;
-    TB.filter(tbOn).forEach(([key, ico]) => { tbs += `<button class="abil tb" data-tb="${key}" title="${esc(key === 'ally' ? cfg.ally.name : talentName(key))}">${key === 'ally' ? `${rFace(c.ng.rival, 26)}<b class="chg">${R.ally}</b>` : ico}</button>`; });
+    TB.filter(tbOn).forEach(([key, ico]) => { tbs += `<button class="abil tb" data-tb="${key}" title="${esc(key === 'ally' ? cfg.ally.name : talentName(key))}">${key === 'ally' ? `${rFace(c.ng.rival, 26)}<b class="chg">${R.ally}</b>` : ico}${key === 'jokerBtn' ? `<b class="chg">${c.her.jk.n}</b>` : (key === 'sageBtn' || key === 'redeemBtn') && TL[key] > 1 ? `<b class="chg">${TL[key] - (dungeonRun ? +DF[key] || 0 : R.tb[key] || 0)}</b>` : ''}</button>`; });
     const two = tbs.split('<button').length > 2; if (!two) abBtn += tbs;   // plusieurs pouvoirs : ils passent sur leur propre ligne
     if (TL.madness) abBtn += `<span class="small" title="Folie">🌀 ${R.madReady ? '!' : `${R.mad}/${TL.madness - (TL.madnessFast || 0)}`}</span>`;
     const live = [R.invuln && `✨${R.invuln}`, R.judge && `⚖️${R.judge}`, R.demon && `😈${R.demon}`, R.guard && `🛡️${R.guard}`, R.mute && `🔇${R.mute}`, R.adren && `⚡${R.adren}`, R.aim && '🎯', R.wrath && `🐺${R.wrath}`, race === 'nightelf' && R.alert && '👂', R.poisonT && `🧪${R.poisonT}`, R.spirit && `👼${R.spirit}`, (n => n > 0 && `<em class="sch" style="--fc:${R.soul.color}">${icon(R.soul.icon, { frame: false, size: 16, color: R.soul.color })}${n}</em>`)(R.soul?.id === 'bouclier' ? +R.shield : R.soulN)].filter(Boolean);
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
-    { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
+    { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion && !PA.includes('dry')) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${cfg.boss.duel ? rFace(c.ng.rival, 26) : icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}${cfg.boss.bar ? `<span class="eltag">${esc(cfg.boss.bar)}</span>` : ''}</div><div class="bar boss ${cfg.boss.bar ? 'oubli' : ''}"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
       <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ <span data-hp>${R.hp} / ${R.hpMax}</span></div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}${R.nextCrit ? '<div class="small ncrit">💥 Ton prochain coup sera critique</div>' : ''}
-      ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
+      ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${R.q[R.i]?._lb ? '<div class="assault small now">🌬️ <b>Dernier souffle</b> <span>Réponds juste pour te relever.</span></div>' : cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * asK * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
   // Druide : les trois formes, les changements qui restent, et le genre des prochaines questions
   function formBar() {
-    const off = mid === 'silence' || (mid === 'edict' && R.ed === 2) || fxOn('curse', 2), next = R.q.slice(R.i, R.i + 4);
+    const off = PA.includes('bare') || mid === 'silence' || (mid === 'edict' && R.ed === 2) || fxOn('curse', 2), next = R.q.slice(R.i, R.i + 4);
     return `<div class="formbar">${Object.entries(FORMS).map(([id, F]) => `<button data-form="${id}" class="${R.form === id ? 'on' : ''} ${formOf(R.q[R.i]) === id ? 'fit' : ''}" style="--sc:${F.color}" ${off || (R.form !== id && R.charges <= 0) ? 'disabled' : ''}>${icon(F.icon, { frame: false, size: 20, color: F.color })}<span>${F.name}</span></button>`).join('')}
       <span class="fnext"><b>${R.charges}</b><i>${next.map((x, i) => `<em class="${i ? '' : 'now'}">${icon(FORMS[formOf(x)].icon, { frame: false, size: 15, color: FORMS[formOf(x)].color })}</em>`).join('')}</i></span></div>`;
   }
   function shiftTo(id) {
-    if (!forms || R.form === id || R.charges <= 0 || $('.foot')) return;
+    if (!forms || PA.includes('bare') || R.form === id || R.charges <= 0 || $('.foot')) return;
     R.charges--; R.form = id; R.shifts++; sfx('spell'); floatText(`${FORMS[id].emo} ${FORMS[id].name}`);
     if (k.ability.heal && R.hp < R.hpMax) { const g = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * k.ability.heal * healK())); R.hp += g; setTimeout(() => floatText(`🌿 +${g} PV`, 'heal'), 250); }
     rehud();
@@ -2691,6 +2701,11 @@ function runSession(cfg) {
       if (!R.ed) clockBar(it, R.limit = clockSec(it, 12), '📜', 'trop tard');
     }
     // Maléfice : une réponse changée en grenouille pendant M.sec secondes
+    if (cfg.rl && !R.rl && choices && cfg.rl !== 'art' && R.i >= 5 && !(mid === 'steal' && R.q[R.i]._st)) {
+      R.rl = 1; later(() => rsay('rl'), 350);
+      if (cfg.rl === 'eru') { const o = $$('.opt', ex); if (o.length > 1) { const b = o[Math.random() * o.length | 0]; b.classList.add('veiled'); ex.insertAdjacentHTML('afterbegin', '<div class="mflag" data-veil>✋ Il te lit : une réponse est couverte pendant 5 s</div>'); later(() => { b.classList.remove('veiled'); $('[data-veil]')?.remove(); }, 5000); } }
+      else { R.bet = R.i; ex.insertAdjacentHTML('afterbegin', '<div class="mflag">🎲 Son pari : cette réponse compte double, juste ou fausse</div>'); }
+    }
     if (mid === 'frog' && choices) {
       const o = $$('.opts .opt', ex);
       if (o.length > 1) { const b = o[Math.floor(Math.random() * o.length)]; b.classList.add('frogged'); ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-frog>🐸 ${esc(M.name)} : une réponse est changée en grenouille pendant ${M.sec} s</div>`); every(() => { if ($('[data-frog]') && !$('.foot')) bleed(M.perSec || 2, 'sec'); }, 1000); later(() => { b.classList.remove('frogged'); $('[data-frog]')?.remove(); }, M.sec * 1000); }
@@ -2844,7 +2859,7 @@ function runSession(cfg) {
   // un coup qui tombe : pendant la question (inAns = false) la mort peut arriver tout de suite
   const strike = (n, label, inAns, hard) => {
     const r = hurt(n, !hard);
-    if (r !== 'dodge') setTimeout(() => floatText(`${label} −${sc(n)}`), 120);
+    if (r !== 'dodge') hitText(label, 120);
     if (!inAns) { rehud(); if (R.hp <= 0 && !R.dead && !(R.spirit > 0)) { R.dead = true; stopAll(); $$('#ex button, #ex input').forEach(b => b.disabled = true); death(); } }
   };
   const dots = () => R.dotsAt === R.i ? null : (R.dotsAt = R.i, every(() => {
@@ -2960,25 +2975,28 @@ function runSession(cfg) {
   function avoided() { if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); }
   function avenge() { if (TL.avenger && R.bossHP > 1) { R.bossHP--; setTimeout(() => floatText('⚔️ Bouclier vengeur −1'), 200); } }
   function hurt(n, soft, perSec) {
+    if (R.q[R.i]?._lb) return 'dodge';   // Dernier souffle : la question décide seule
     if (combat && R.spirit > 0) return 'dodge';
     if (combat && R.invuln > 0) { floatText('✨ Bouclier divin'); avenge(); return 'dodge'; }
     if (combat && soft && !R.assaulting && R.guard > 0) { floatText('🛡️ Garde du Vide'); return 'dodge'; }
     if (combat && R.assaulting && R.wall) { floatText(`🧱 ${talentName('wallBtn')}`); return 'dodge'; }
     if (R.shield && !soft) { sfx('shield'); R.shield = Math.max(0, +R.shield - 1); floatText(R.shield ? `🛡️ Protégé (encore ${R.shield})` : '🛡️ Protégé'); avenge(); return 'dodge'; }
     if (R.assaulting && TL.assaultIn) n = n * (1 - TL.assaultIn);
+    if (R.hcov > R.i && !perSec && (!soft || R.assaulting)) n *= .5;   // Appel des héros : il encaisse la moitié
     // Agilité : chance d'esquiver un coup (erreur ou assaut), jamais les dégâts qui coulent (poison, gaz…)
     if (combat && !perSec && (!soft || R.assaulting) && Math.random() < dodgeChance(c)) { setTimeout(() => floatText('💨 Esquive (Agilité)'), 120); return 'dodge'; }
     // Oreille fine (Elfe de la nuit) : en alerte depuis la dernière écoute réussie, jusqu'au prochain coup
     if (combat && !perSec && (!soft || R.assaulting) && R.alert && race === 'nightelf') { R.alert = false; if (Math.random() < ELF_DODGE) { R.elfOk = (R.elfOk || 0) + 1; setTimeout(() => floatText('👂 Oreille fine : tu l\'as entendu venir'), 120); return 'dodge'; } rehudSoon(); }
     if (forms && R.form === 'bear' && !perSec) n *= 1 - Math.min(.6, (BEAR_IN + (TL.bearIn || 0)) * (1 + MA.v));
-    R.hp = Math.max(0, R.hp - Math.round((perSec ? Math.round(n * Math.sqrt(K)) : sc(n)) * (1 - Math.min(.5, TL.dmgIn)))); sfx('hit');
+    R.hitN = Math.round((perSec ? Math.round(n * Math.sqrt(K)) : sc(n)) * (1 - Math.min(.5, TL.dmgIn))); R.hp = Math.max(0, R.hp - R.hitN); sfx('hit');   // hitN : le chiffre affiché est le vrai
     if (combat && !soft) { document.body.classList.remove('hit'); void document.body.offsetWidth; document.body.classList.add('hit'); }
     const hb = $('.bar.hp i'); if (hb) hb.style.width = R.hp / R.hpMax * 100 + '%';
   }
 
+  const hitText = (t, ms) => { const v = R.hitN; setTimeout(() => floatText(`${t} −${v}`.trim()), ms); };
   function rehudSoon() { setTimeout(() => { if (!R.dead) rehud(); }, 0); }
   function useAbility() {
-    if (mid === 'silence' || (mid === 'edict' && R.ed === 2) || fxOn('curse', 2)) return;
+    if (PA.includes('bare') || mid === 'silence' || (mid === 'edict' && R.ed === 2) || fxOn('curse', 2)) return;
     const ab = k.ability;
     // le son du pouvoir, joué seulement s'il peut partir
     const ready = ab.kind === 'rage' ? R.rage >= (ab.cost || 100) : ab.kind === 'energy' ? R.energy >= (ab.cost || 60) : R.charges > 0;
@@ -3033,7 +3051,10 @@ function runSession(cfg) {
   const TB = [
     ['ally', '⚔️', 'fight', () => { R.shield = (+R.shield || 0) + 1; R.bossHP = Math.max(0, R.bossHP - cfg.ally.hits); const l = cfg.ally.say[cfg.ally.n - R.ally] || cfg.ally.say[0]; R.ally--; sfx('crit'); allySay(l); return R.bossHP > 0 ? 0 : 'end'; }, () => R.ally > 0],
     ['sageBtn', '🔮', 'dungeon', () => { const it = R.q[R.i], h = (a2Mode(c) || 'classic') !== 'classic' ? '' : it.km?.q || it.km?.fr || it.km?.ctx || ''; if (!R.api?.elim(1) && !h) toast('Medivh ne voit rien à écarter ici.'); if (h && $('#ex')) $('#ex').insertAdjacentHTML('afterbegin', `<div class="mflag sage">🔮 Medivh : <span class="km">${esc(h)}</span></div>`); }],
-    ['heroCall', '📯', 'dungeon', () => { R.mute = 4; mid = null; floatText(`📯 ${c.faction === 'H' ? 'Thrall' : 'Bolvar'} : « ខ្ញុំមកជួយហើយ! »`); }, () => !!MID],
+    ['redeemBtn', '🕊️', 'dungeon', () => { const L = R.lastErr, x = R.q[L.i]; R.q.splice(R.i, 0, { ...x, _rd: Math.ceil(L.lost / 2), _recall: 0, _ex: 0, _back: 0, _st: 0 }); R.requeued.add(x.key); R.lastErr = null; return 'show'; }, () => R.lastErr?.lost > 0 && !R.q[R.i]?._rd],
+    ['readBtn', '👁️', 'fight', () => { R.mute = Math.max(R.mute, TL.readBtn); mid = null; }, () => !!MID],
+    ['jokerBtn', '🃏', 'stock', () => { if (!R.api?.elim(1)) { toast('Rien à écarter sur cette question.'); return; } c.her.jk.n--; R.jkB = R.bossN; }, () => (c.her?.jk?.n || 0) > 0 && R.jkB !== R.bossN],
+    ['heroCall', '📯', 'dungeon', () => { R.mute = TL.heroCall; R.hcov = R.i + TL.heroCall; mid = null; R.bossHP = Math.max(0, R.bossHP - herV(c, 'call') / 2); floatText(`📯 ${c.faction === 'H' ? 'Thrall' : 'Bolvar'} : « ខ្ញុំមកជួយហើយ! »`); }, () => !!MID],
     ['c_antid', '🧪', 'fight', () => { c.bag.c_antid--; R.mute = 4; mid = null; floatText('🧪 Antidote : sa capacité se tait'); }, () => !!MID && c.bag.c_antid > 0],
     ['c_gren', '💣', 'fight', () => { c.bag.c_gren--; R.mute = 3; R.noAss = 3; mid = null; if (TL.school === 'gnome') R.api?.elim(1); if (TL.school === 'gobelin') R.bossHP = Math.max(0, R.bossHP - 1); sfx('bash'); }, () => c.bag.c_gren > 0],
     ['c_decoy', '🗿', 'fight', () => { c.bag.c_decoy--; R.shield = (+R.shield || 0) + 2; }, () => c.bag.c_decoy > 0],
@@ -3054,12 +3075,12 @@ function runSession(cfg) {
     ['adrenBtn', '⚡', 'fight', () => { R.adren = 5; }],
     ['wrathBtn', '🐺', 'fight', () => { R.wrath = 4; }],
     ['bashBtn', '🛡️', 'fight', () => { R.cast = false; $('.castbox')?.remove(); }, () => R.cast]];
-  function tbOn([key, , scope, , cond]) { if (key === 'ally') return combat && !!cfg.ally && cond(); return combat && TL[key] && !(scope === 'dungeon' && dungeonRun ? DF[key] : R.tb[key]) && (!cond || cond()); }
+  function tbOn([key, , scope, , cond]) { if (key === 'ally') return combat && !!cfg.ally && cond(); const lim = key === 'sageBtn' || key === 'redeemBtn' ? TL[key] : 1, used = scope === 'dungeon' && dungeonRun ? +DF[key] || 0 : R.tb[key] || 0; return combat && TL[key] && (scope === 'stock' || used < lim) && (!cond || cond()); }
   function allySay([km, fr]) { cfg.lines = { ...cfg.lines, ally: { km, fr } }; delete R.said?.ally; rsay('ally'); }
   function tbUse(key) {
     const t = TB.find(x => x[0] === key); if (!t || !tbOn(t)) return;
     if (key === 'ally') { t[3](); floatText(`⚔️ ${c.ng.rival.name} −${cfg.ally.hits}`); if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); } return rehud(); }
-    if (t[2] === 'dungeon' && dungeonRun) DF[key] = 1; else R.tb[key] = 1;
+    if (t[2] === 'dungeon' && dungeonRun) DF[key] = (+DF[key] || 0) + 1; else R.tb[key] = (R.tb[key] || 0) + 1;
     const r = t[3](); if (key.startsWith('c_')) echoGad(key); sfx({ conflagBtn: 'fire', cometBtn: 'frost', silenceBtn: 'shadow', demonBtn: 'shadow', tapBtn: 'shadow', guardBtn: 'shadow', divineBtn: 'shield', wallBtn: 'shield', hymnBtn: 'heal', healthstone: 'heal' }[key] || 'spell'); floatText(`${t[1]} ${talentName(key)}`); saveLocal();
     if (R.bossHP <= 0) { rehud(); return setTimeout(() => end(true), 500); }
     if (r === 'show') return show();
@@ -3072,7 +3093,8 @@ function runSession(cfg) {
     if (TL.gadKeep && Math.random() < TL.gadKeep) { c.bag[key]++; setTimeout(() => floatText(`✨ ${echoPair(c).name} : il resservira`), 420); }
   }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => herHas(c, t.id) && t.fx?.[key]) || (DISH && (DISH.fx[key] || SUR?.[0] === key) ? DISH : null) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : c.craft?.id === 'cout' ? 'Étoffe baumée' : 'Huile du phénix', double: echoPair(c)?.fx === 'double' ? echoPair(c).name : '' }[key] }).name || 'Talent'; }
+  const HERK = { sage: 'sageBtn', redeem: 'redeemBtn', read: 'readBtn', joker: 'jokerBtn', call: 'heroCall' }, HERT = Object.fromEntries(combat ? herOwn(c).filter(t => HERK[t.id]).map(t => [HERK[t.id], t.id === 'read' ? 'Sa faiblesse' : t.name]) : []);
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || HERT[key] && { name: HERT[key] } || (DISH && (DISH.fx[key] || SUR?.[0] === key) ? DISH : null) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: KIT.some(f => f.healLow) ? 'Baume camphré' : c.craft?.id === 'inge' ? 'Cœur de secours' : c.craft?.id === 'cout' ? 'Étoffe baumée' : 'Huile du phénix', double: echoPair(c)?.fx === 'double' ? echoPair(c).name : '' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }
@@ -3082,7 +3104,7 @@ function runSession(cfg) {
     if (R.spirit > 0 && --R.spirit === 0 && R.hp <= 0) { R.hp = 0; later(() => death(), 600); }
   }
   function drink() {
-    const big = c.bag.potion2 > 0; if (R.potUsed || !(big || c.bag.potion > 0)) return;
+    const big = c.bag.potion2 > 0; if (PA.includes('dry') || R.potUsed || !(big || c.bag.potion > 0)) return;
     if (R.hp >= R.hpMax) return toast('Tes points de vie sont déjà au maximum.');
     R.pots = (R.pots || 0) + 1; R.potUsed = R.pots >= (c.craft?.id === 'alch' && craftTier(c) >= 1 ? 2 : 1); c.bag[big ? 'potion2' : 'potion']--; R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * (big ? .65 : .4) * (1 + TL.potion) * healK())); if (TL.wellLight && dungeonRun) DF.well = .2; sfx('lvl'); floatText('🧪 Potion de soins');
     if (combat && TL.potHit) { R.bossHP = Math.max(0, R.bossHP - TL.potHit); setTimeout(() => floatText(`🧪 ${echoPair(c).name} −${TL.potHit}`), 420); saveLocal(); rehud(); if (R.bossHP <= 0) setTimeout(() => end(true), 500); return; }
@@ -3092,14 +3114,14 @@ function runSession(cfg) {
 
   function answer(ok, info) {
     stopAll();
-    if (R.dead) return;
+    if (R.dead) return; R.ansAt = R.i;
     $('#ex')?.classList.remove('faded', 'rooted', 'frozen', 'fogged', 'assaultq', 'critq');
     const it = R.q[R.i];
     R.last.push(ok || !!info.silent);
     if (R.cast) { R.cast = false; if (ok && !info.silent) R.countered = true; else { $('.castbox')?.classList.add('landed'); sigLand(true); } }
     // Assaut du boss : toutes les `ev` questions, la question est annoncée en rouge. Juste = assaut paré, faux = il frappe.
     // La vitesse n'entre jamais en jeu : on prend le temps de réfléchir.
-    if (combat && cfg.lvl && !info.silent) {
+    if (combat && cfg.lvl && !info.silent && !it._lb) {
       R.atk = (R.atk || 0) + 1;
       if (R.atk % assEv === 0) {
         if (R.prahok) { R.prahok = false; setTimeout(() => floatText('🤢 Haleine redoutable : le boss recule'), 260); }
@@ -3109,8 +3131,8 @@ function runSession(cfg) {
           R.assN++; R.warcry = false; sfx('shield');
           if (R.assCrit) {
             // assaut critique : la parade n'en arrête qu'une partie (les protections et l'esquive jouent comme pour un assaut)
-            const n = assaultDmg(cfg.tier) * ASS_CRIT.parried; R.assaulting = true; const r = hurt(n, true); R.assaulting = false;
-            setTimeout(() => floatText(r === 'dodge' ? '🛡️ Assaut critique paré !' : `💥 Assaut critique paré à moitié −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260);
+            const n = assaultDmg(cfg.tier) * ASS_CRIT.parried * asK; R.assaulting = true; const r = hurt(n, true); R.assaulting = false;
+            if (r === 'dodge') setTimeout(() => floatText('🛡️ Assaut critique paré !'), 260); else hitText('💥 Assaut critique paré à moitié', 260);
           } else setTimeout(() => floatText('🛡️ Assaut paré !'), 260);
           if (TL.parryGold) { c.copper += TL.parryGold; setTimeout(() => floatText(`💰 +${TL.parryGold} pc`), 700); }   // Amok royal d'Angkor
           if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage);
@@ -3118,27 +3140,29 @@ function runSession(cfg) {
         }
         else if (TL.shadowStep && !R.stepUsed) { R.assN++; R.stepUsed = true; R.warcry = false; if (TL.assaultAvoidRage) R.rage = Math.min(100, R.rage + TL.assaultAvoidRage); setTimeout(() => floatText(`👤 ${talentName('shadowStep')} : assaut esquivé`), 260); }
         else if (R.iceB > 0) { R.assN++; R.iceB--; setTimeout(() => floatText('🧊 Barrière de glace : assaut absorbé'), 260); }
-        else { R.assN++; const n = assaultDmg(cfg.tier) * (R.assCrit ? ASS_CRIT.missed : 1), hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; setTimeout(() => floatText(`${R.assCrit ? '💥 Assaut critique' : '⚔️ Assaut'}${hits > 1 ? ' (cri de guerre)' : ''} −${sc(n * (1 - (TL.assaultIn || 0)))}`), 260 + h * 300); } else avoided(false); }
+        else { R.assN++; const n = assaultDmg(cfg.tier) * (R.assCrit ? ASS_CRIT.missed : 1) * asK, hits = R.warcry ? 2 : 1; R.warcry = false; let landed = false; for (let h = 0; h < hits; h++) { R.assaulting = true; const r = hurt(n, true); R.assaulting = false; if (r !== 'dodge') { landed = true; hitText(`${R.assCrit ? '💥 Assaut critique' : '⚔️ Assaut'}${hits > 1 ? ' (cri de guerre)' : ''}`, 260 + h * 300); } else avoided(false); }
           if (landed) sfx('assault');
           if (landed && TL.assaultRage) R.rage = Math.min(100, R.rage + TL.assaultRage);
           if (landed && TL.frostArmor) { R.skipAssault = true; setTimeout(() => floatText(`🛡️ ${talentName('frostArmor')} : pas d'assaut au cycle suivant`), 600); } }
       }
     }
-    if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > R.limit) { hurt(M.dmg, true); setTimeout(() => floatText(`🔍 Trop lent ! −${sc(M.dmg)}`), 200); }
-    if (combat && mid === 'edict' && R.ed === 0 && !info.silent && (Date.now() - R.qt) / 1000 > R.limit) { hurt(12, true); setTimeout(() => floatText(`📜 Trop lent ! −${sc(12)}`), 200); }
+    if (combat && mid === 'slowpain' && !info.silent && (Date.now() - R.qt) / 1000 > R.limit) { hurt(M.dmg, true); hitText('🔍 Trop lent !', 200); }
+    if (combat && mid === 'edict' && R.ed === 0 && !info.silent && (Date.now() - R.qt) / 1000 > R.limit) { hurt(12, true); hitText('📜 Trop lent !', 200); }
     if (combat && mid === 'root' && !M.dmg && !info.silent) {
       const was = R.stacks || 0; R.stacks = ok && !R.late ? Math.max(0, was - 1) : Math.min(M.max || 4, was + 1);
       if (R.stacks !== was) setTimeout(() => floatText(R.stacks > was ? `🐍 Venin ×${R.stacks}` : R.stacks ? `🐍 Le venin recule : ×${R.stacks}` : '🐍 Plus de venin'), 520);
     }
-    if (combat && R.flag === 'gaze' && !R.gazeOff && !info.silent) { hurt(M.dmg, true); setTimeout(() => floatText(`👁️ Trop tôt ! −${sc(M.dmg)}`), 200); }
+    if (combat && R.flag === 'gaze' && !R.gazeOff && !info.silent) { hurt(M.dmg, true); hitText('👁️ Trop tôt !', 200); }
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? (combat && R.bossHP > 0 ? refill() : end(true)) : show(); }
     R.seen.add(it.key); if (combat) askedNow(c, it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
     let crit = false, crus = false;   // crus : la Rune du Croisé vient de se charger, pour le coup d'après
     const dt = (Date.now() - R.qt) / 1000, firstTry = !R.requeued.has(it.key) && !info.skipped, wasMissed = R.missed.has(it.key);
     const ty = it.was || it.t, isVoc = VOCAB.includes(it.t), isWrite = ['t', 'd', 'o', 'w'].includes(ty), isListen = ['l', 'dlg', 'cv'].includes(it.t) || (it.t === 'd');
+    if (ok && !info.skipped && ['mem', 'review'].includes(cfg.mode)) jokerTick(c);
     if (firstTry) { const m = memTouch(c, it, ok); if (m) R[m > 0 ? 'memUp' : 'memDown'] = (R[m > 0 ? 'memUp' : 'memDown'] || 0) + 1; }
     if (!info.skipped) { const X = RACE_XP[race]; if (ok && X && (X.fixed ? wasMissed || (cfg.mode === 'review' && !it.mem) : firstTry && X.types.includes(ty))) R.rx++; }
+    const low = R.hp < R.hpMax * .75;   // Tête brûlée : la vie compte avant les soins de cette réponse
     if (ok) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
@@ -3147,7 +3171,9 @@ function runSession(cfg) {
       if (!info.skipped) { mission(c, 'ok', { t: ty }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
-      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3)) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0) + R.hpMax * (TL.okHeal || 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV`, 'heal'), 420); } }
+      if (it._lb) { R.hp = Math.round(R.hpMax * TL.lastBreath); setTimeout(() => floatText(`🌬️ Dernier souffle : +${R.hp} PV`, 'heal'), 300); }
+      if (it._rd) { const g = Math.min(R.hpMax - R.hp, it._rd); if (g > 0) { R.hp += g; setTimeout(() => floatText(`🕊️ Parole rachetée +${g} PV`, 'heal'), 320); } }
+      if (combat && R.hp < R.hpMax && !fxOn('cleave', 3) && !PA.includes('cold') && !it._lb) { const g = Math.min(R.hpMax - R.hp, Math.round((regenPV(c) * (TL.lowRegen && R.hp < R.hpMax / 2 ? 2 : 1) * (1 + (TL.grace || 0)) + R.rgn + (MA.fx === 'okHeal' ? R.hpMax * MA.v : 0) + R.hpMax * (TL.okHeal || 0)) * healK())); if (g > 0) { R.hp += g; setTimeout(() => floatText(`+${g} PV`, 'heal'), 420); } }
       if (combat && R.spirit > 0) { const g = Math.round(R.hpMax * .1); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`👼 Esprit : +${g} PV`, 'heal'), 300); }
       if (combat) {
         // dons de race en combat
@@ -3171,11 +3197,11 @@ function runSession(cfg) {
       if (it._ex) R.forceCrit = true;
       if (R.flag === 'crystal') { R.cry = M.every; R.forceCrit = true; setTimeout(() => floatText('💎 Le bouclier tombe !'), 380); }
       if (mid === 'pack' && R.dogs > 0) { R.dogs--; setTimeout(() => floatText('🐕 Un molosse s\'enfuit'), 420); }
-      if (mid === 'thorns') { hurt(M.n, true); setTimeout(() => floatText(`🌵 −${sc(M.n)}`), 80); }
+      if (mid === 'thorns') { hurt(M.n, true); hitText('🌵', 80); }
       if (combat) {
         if (it._st) { R.stolen = Math.max(0, (R.stolen || 0) - 1); R.forceCrit = true; setTimeout(() => floatText('📜 Mot repris !'), 380); rsay('back'); }
         if (it._recall) R.forceCrit = true;   // Réminiscence réussie : coup critique
-        const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) * (isVoc ? 1 + (TL.critVocab || 0) : 1) + (R.totem?.force || 0)
+        const critP = KCRIT + (TL.brash && low ? TL.brash : 0) + critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) * (isVoc ? 1 + (TL.critVocab || 0) : 1) + (R.totem?.force || 0)
           + (race === 'dwarf' && isWrite ? (it.was ? .5 : 1) : race === 'troll' && isVoc && R.hp < R.hpMax ? 1 : 0)
           + (forms && R.form === 'cat' && formOf(it) === 'cat' ? (CAT_CRIT + (TL.catCrit || 0)) * (1 + MA.v) : 0);
         crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || R.nextCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
@@ -3210,6 +3236,7 @@ function runSession(cfg) {
         if (mid === 'crystal' && R.cry > 0) R.cry--;
         if (cfg.memories) { const n = Math.min(cfg.memories, Math.floor((1 - R.bossHP / R.bossMax) * (cfg.memories + 1))); if (n > R.mems) { R.mems = n; setTimeout(() => { if (!R.dead) rsay('m' + n); }, 420); } }
         if (mid === 'adds' && R.bossHP > 0) { const f = R.bossHP / R.bossMax, n = M.at.filter(a => f <= a).length; if (n > (R.addsN || 0)) { R.addsN = n; R.adds = M.n; setTimeout(() => floatText(`⚔️ ${M.say || 'Des renforts arrivent !'}`), 420); } }
+        if (cfg.rl === 'art' && !R.rl && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.rl = 1; R.bossHP = Math.min(R.bossMax, R.bossHP + 2); rsay('rl'); setTimeout(() => floatText('🏺 Il se soigne : +2'), 420); }
         if (R.countered) { R.countered = false; sigCounter(); }
         if (mid === 'bubble' && !R.bubbled && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.bubbled = true; R.bubble = M.hits; setTimeout(() => floatText(`🔮 ${M.say || 'Doan s\'enferme dans une bulle !'}`), 400); }
         if (mid === 'nova' && M.join && !R.joined && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.joined = true; R.bossHP += M.join; R.bossMax += M.join; setTimeout(() => floatText(`🪓 Ruuzlu rejoint son chef ! +${M.join}`), 400); }
@@ -3239,6 +3266,7 @@ function runSession(cfg) {
           if (R.soulN > 0 && R.soul.id === 'rage') { R.soulN--; bonus.push(['🔥 Rage', 2]); }
           if (R.storm) { R.storm = false; bonus.push(['⚡ Frappe-tempête', 1]); }
           if (TL.seal && R.combo % TL.seal === 0) bonus.push(['⚖️ Sceau de justice', 1]);
+          if (R.bet === R.i) bonus.push(['🎲 Pari gagné', 1]);
           if (R.judge > 0) { R.judge--; bonus.push(['⚖️ Jugement', 1]); }
           if (R.infuse) { R.infuse = false; bonus.push(['✨ Infusion de puissance', 2]); }
           if (R.demon > 0) bonus.push(['😈 Forme démoniaque', 1]);
@@ -3248,7 +3276,8 @@ function runSession(cfg) {
           if (extra) { R.bossHP = Math.max(0, R.bossHP - extra); bonus.forEach(([t, n], i) => setTimeout(() => floatText(`${t} −${n}`), 200 + i * 220)); }
           if (crit) {
             if (TL.critRage) R.rage = Math.min(100, R.rage + TL.critRage);
-            if (TL.critHeal && R.hp < R.hpMax) { const g = Math.round(R.hpMax * TL.critHeal); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
+            const cH = (TL.critHeal || 0) + (TL.brash && low ? .05 : 0);   // Tête brûlée : sous la moitié, un critique soigne aussi
+            if (cH && R.hp < R.hpMax) { const g = Math.round(R.hpMax * cH); R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`🩸 +${g} PV`, 'heal'), 260); }
             if (MA.fx === 'siphon' && R.hp < R.hpMax) { const g = Math.round(R.hpMax * MA.v * healK()); R.hp = Math.min(R.hpMax, R.hp + g); if (g) setTimeout(() => floatText(`💜 ${MA.name} +${g} PV`, 'heal'), 480); }
             if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; setTimeout(() => floatText('🧪 Empoisonné'), 300); }
           }
@@ -3313,12 +3342,17 @@ function runSession(cfg) {
         if (mid === 'bubble' && R.bubble > 0 && R.bubble < M.hits) { R.bubble = M.hits; tag = '🔮 Bulle réparée'; }
         if (R.errs === 1) dmg *= (TL.firstErr ? .5 : 1) * (1 - Math.min(.9, TL.firstCut || 0));
         if (R.demon > 0) { dmg *= 2; tag = '😈'; }
+        if (R.bet === R.i) { dmg *= 2; tag = '🎲 Pari perdu'; }
         if (TL.madness) { R.mad++; if (R.mad >= TL.madness - (TL.madnessFast || 0)) { R.mad = 0; R.madReady = true; setTimeout(() => floatText('🌀 Folie chargée : frappe !'), 500); } }
         R.lastErr = { hp: R.hp, i: R.i, errs: R.errs - 1 };
         if (TL.dishFirstErr && R.errs === 1 && !info.landed) { dmg *= 1 - TL.dishFirstErr; setTimeout(() => floatText('🍲 Moustache de sage : dégâts réduits de moitié'), 400); }
-        if (R.tIgn && !info.landed) { R.tIgn = false; if (TL.ignoreErr === 'dungeon' && dungeonRun) DF.ign = true; dmg = 0; setTimeout(() => floatText(`🛡️ ${talentName('ignoreErr')} : aucun dégât`), 80); }
-        else if (!info.landed && hurt(dmg) !== 'dodge') setTimeout(() => floatText(`${tag ? tag + ' ' : ''}−${sc(dmg)}`), 80);   // un coup de signature tombé a déjà frappé
-        if (mid === 'deathword' && R.errs >= M.max) { R.hp = 0; setTimeout(() => floatText('💀 Parole de mort'), 80); }
+        const wh = !cfg.rush && cfg.did && c.dflags?.did === cfg.did && c.dflags.ward > 0 && !info.landed && !it._lb;   // Déchiffreur : la stèle lue à la porte
+        if (it._lb) { R.hp = 0; }
+        else if (wh) { const wn = --c.dflags.ward; dmg = 0; setTimeout(() => floatText(`🪨 La stèle te protège (encore ${wn})`), 80); }
+        else if (R.tIgn && !info.landed) { R.tIgn = false; if (TL.ignoreErr === 'dungeon' && dungeonRun) DF.ign = true; dmg = 0; setTimeout(() => floatText(`🛡️ ${talentName('ignoreErr')} : aucun dégât`), 80); }
+        else if (!info.landed && hurt(dmg) !== 'dodge') hitText(tag, 80);   // un coup de signature tombé a déjà frappé
+        if (R.lastErr) R.lastErr.lost = Math.max(0, R.lastErr.hp - R.hp);
+        if (mid === 'deathword' && R.errs >= M.max && !wh) { R.hp = 0; setTimeout(() => floatText('💀 Parole de mort'), 80); }
       }
       $('#ex .ex')?.classList.add('shake');
     }
@@ -3374,7 +3408,13 @@ function runSession(cfg) {
     }
     if (TL.phoenix && !(dungeonRun ? DF.phx : R.phx)) { if (dungeonRun) DF.phx = 1; R.phx = 1; R.dead = false; R.hp = Math.round(R.hpMax / 2); sfx('lvl'); saveLocal(); await modal(`<div class="center">${icon('e_orb', { size: 72, color: '#ff8000' })}</div><h2>Pierre philosophale</h2><p>La pierre s'illumine dans ta poche. Tu te relèves avec la moitié de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
     if (R.tCheat) { R.tCheat = false; R.dead = false; R.hp = 1; sfx('lvl'); await modal(`<h2>❄️ ${esc(talentName('cheatDeath'))}</h2><p>Le coup aurait dû t'achever : tu restes debout avec 1 point de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
-    if (c.cls === 'shaman' && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
+    if (c.cls === 'shaman' && !PA.includes('bare') && (k.ability.id === 'reincarnation' || TL.reincarn) && !R.revived && !(dungeonRun && DF.rev)) { R.revived = true; if (dungeonRun) DF.rev = 1; R.dead = false; R.hp = Math.round(R.hpMax * (k.ability.revive || .3)); R.spirit = 0; sfx('lvl'); await modal(`<h2>🌩️ ${esc(k.ability.name)}</h2><p>Les esprits te ramènent au combat avec ${Math.round((k.ability.revive || .3) * 100)} % de tes points de vie.</p>`, [{ t: 'Reprendre le combat' }]); return show(); }
+    if (TL.lastBreath && !(dungeonRun ? DF.lb : R.lb) && !R.q[R.i]?._lb) {
+      const pool = [...(cfg.reserve || []), ...cfg.items].filter(x => ['c', 'g', 'l'].includes(x.t) && x.opts?.length > 1), x = pool.find(y => !R.seen.has(y.key)) || pool[0];
+      if (x) { if (dungeonRun) DF.lb = 1; R.lb = 1; R.dead = false; R.hp = 0; R.mute = Math.max(R.mute, 2); R.noAss = Math.max(R.noAss, 2); sfx('gong'); saveLocal();
+        await modal(`<h2>🌬️ Dernier souffle</h2><p>Tu tombes à genoux. Une seule question : juste, tu te relèves avec ${Math.round(TL.lastBreath * 100)} % de ta vie. Fausse, c'est fini.</p>`, [{ t: 'Répondre' }]);
+        if (R.ansAt === R.i) R.i++; const y = prep(x); R.q.splice(R.i, 0, { ...y, _lb: 1 }); R.requeued.add(y.key); return show(); }
+    }
     sfx('ko');
     listening(false); jingle('defeat');
     await modal(cfg.deathHTML ? cfg.deathHTML(R) : `<h2>Tu es mort…</h2><p>${esc(cfg.boss.name)} t'a vaincu. Ton esprit retourne au cimetière le plus proche. Révise un peu et retente ta chance !</p>${cfg.rush ? `<p class="small">🔥 Le Gantelet s'arrête au boss ${R.bossN + 1} sur ${cfg.rush.length}. Il faudra repartir du premier.</p>` : ''}${!cfg.rush && cfg.did && c.drun?.did === cfg.did && !c.drun.shown ? (c.drun.shown = 1, '<p class="small">🛡️ La traversée sans mourir est perdue pour cette fois : recommence au premier boss pour la retenter.</p>') : ''}${cfg.hp0 != null && !cfg.rush ? '<p class="small muted">Le gardien des âmes te rend tous tes points de vie.</p>' : ''}`, [{ t: 'Libérer l\'esprit' }]);
@@ -3388,7 +3428,7 @@ function runSession(cfg) {
     const prev = cfg.boss, n = ++R.bossN, B = cfg.rush[n];
     cfg.boss = B.boss; cfg.tier = B.tier; cfg.items = B.items; cfg.reserve = B.reserve; cfg.old = B.old; cfg.sortT = B.sortT;
     M0 = B.boss.mechanic || null; bn = B.boss.name; M = M0?.id === 'phases' ? M0.list[0] : M0; MID = M?.id; mid = MID;
-    K = dmgK(cfg.lvl, cfg.tier); trOn = trNow(); fctx.translit = trOn;
+    K = dmgK(cfg.lvl, cfg.tier) * paK; trOn = trNow(); fctx.translit = trOn;
     const ne = R.errs, soin = cfg.breath[ne] ? cfg.breath[ne] + TL.between : 0;   // le soin se mérite : 0 ou 1 erreur contre ce boss
     Object.assign(R, MECH0(), { lastErr: null, poisonT: 0, swp: [], glyphRe: false });
     R.hpMax = maxHP(c); const heal = Math.min(R.hpMax - R.hp, Math.round(R.hpMax * soin)); R.hp += heal;
@@ -3917,33 +3957,8 @@ async function a2Ending(c) {
 const HER = c => { c.her = c.her || { own: [] }; c.her.own = c.her.own || []; return c.her; };
 // le monstre rare du jour (talent d'Héritage) : une ligne, seulement les jours où il rôde
 function rareHTML(c) {
-  const H = c.her || {}, rare = D.heritage && (c.ng || c.a2?.mode) && herHas(c, 'rare') && H.rd !== today() ? rareOfDay(c) : null;
-  return rare ? `<button class="tokline small her rarel" data-rare="${rare.u.id}">💀 <span><b>${esc(rare.name)}</b> rôde près d'ici : ${esc(rare.u.code)}, 4 questions</span></button>` : '';
-}
-function heritageView() {
-  const c = me(), H = HER(c), free = herFree(c), n = H.own.length, hard = c.opts.kmAll && a2Mode(c) === 'hard', nm = o => hard && o.km ? { ...o, ...o.km } : o;
-  themeOff(); goPart('a2'); tab = 'map';
-  const act = { opus: 'Ouvrir les plans', tome: 'Choisir la relique', rare: `${Object.keys(H.rare || {}).length}/12 rares`, eye: 'Aller à l\'étang' };
-  app.innerHTML = hudHTML(c) + `<div class="poster lone up sm">${zoneArt('Marais des Chagrins')}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>Arbre d'Héritage</h2><p class="pvs">${n}/12 talents · ${free} point${free > 1 ? 's' : ''} à placer</p></div></div>
-    ${loreHTML((c.ng ? 'Les talents de ton ancien héros sont à toi, et chaque lettre rendue donne un point de plus, douze en tout. ' : 'Un point par unité A2 terminée, douze en tout : l\'arbre se remplit entièrement. Il est commun à toutes les classes, et tu le garderas en Nouvelle Partie+. ') + 'Le troisième talent d\'une branche demande 2 points dépensés dans les autres.', !n)}
-    ${D.heritage.branches.map(b0 => { const b = nm(b0); return `<div class="tbranch herb" style="--hc:${b.c}"><h4 style="color:${b.c}">${esc(b.name)}<small>${esc(b.sub)}</small></h4>${b0.t.map((t0, i) => { const t = nm(t0), st = herState(c, t0.id); return `<button class="tal core ${st} ${t.ult ? 'ult' : ''}" data-ht="${t0.id}"><span class="trk">${t.ult ? 'Ultime' : t.bridge ? 'Pont' : i + 1}</span><b>${t.icon} ${esc(t.name)}</b><span class="small">${esc(t.desc)}</span>${st === 'on' && act[t0.id] ? `<span class="small hact">${act[t0.id]} ›</span>` : ''}</button>`; }).join('')}</div>`; }).join('')}
-    ${n >= 12 ? '<p class="small center ok">Arbre complet : titre « Héritier d\'Azeroth », monture d\'Héritage, et +5 % d\'XP dès la Nouvelle Partie+.</p>' : ''}` + tabsHTML();
-  wireLore(); $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); }); $('[data-back]').onclick = () => { tab = 'map'; c.ng ? hub() : a2View(); };
-  $$('[data-ht]').forEach(b => b.onclick = async () => {
-    const id = b.dataset.ht, t = nm(herAll().find(x => x.id === id)), st = herState(c, id);
-    if (st === 'on') { if (id === 'opus') return opusView(); if (id === 'tome') return tomePick(c); if (id === 'eye') { tab = 'prof'; return hub(); } return; }
-    if (st !== 'open') return toast(!herFree(c) ? c.ng ? 'Rends une lettre du Rival pour gagner un point.' : 'Termine une unité A2 pour gagner un point.' : t.bridge ? 'Il faut le talent d\'avant, et 2 points dans les autres branches.' : 'Apprends d\'abord le talent d\'avant.');
-    if (await modal(`<div class="center" style="font-size:var(--g1)">${t.icon}</div><h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Apprendre' }]) !== 1) return;
-    H.own.push(id); if (id === 'tome') H.tome = H.tome || 'xp'; saveLocal(); sfx('lvl');
-    if (t.title) toast(`Nouveau titre : « ${esc(t.title.replace(/^, /, ''))} » (onglet Héros).`);
-    if (H.own.length === 12) await modal(`<div class="center" style="font-size:var(--g1)">🌳</div><h2>Arbre d'Héritage complet</h2><p>Titre <b>« Héritier d'Azeroth »</b> et une nouvelle monture ${atStable(c)}. L'arbre te suivra en Nouvelle Partie+, avec +5 % d'XP.</p>`, [{ t: 'Magnifique' }]);
-    keepScroll(heritageView);
-  });
-}
-async function tomePick(c) {
-  const H = HER(c), n = herTomes(c), ks = Object.keys(TOMES);
-  const r = await modal(`<h2>📚 Bibliothèque vivante</h2><p>Tu as <b>${n} tome${n > 1 ? 's' : ''}</b> sur 12 : une unité A2 à 15 étoiles en vaut un. Quelle relique en profite ?</p>`, [...ks.map(k => ({ t: `${TOMES[k][0]} : ${TOMES[k][2](n)}${H.tome === k ? ' ✓' : ''}`, c: H.tome === k ? '' : 'ghost' }))]);
-  if (ks[r]) { H.tome = ks[r]; saveLocal(); sfx('loot'); }
+  const H = c.her || {}, rare = D.heritage && (c.ng || c.a2?.mode) && herOpen(c, 'rare') && H.rd !== today() ? rareOfDay(c) : null, tr = D.heritage && herOpen(c, 'rare') ? tracksLeft(c) : 0;
+  return (rare ? `<button class="tokline small her rarel" data-rare="${rare.u.id}">💀 <span><b>${esc(rare.name)}</b> rôde près d'ici : ${esc(rare.u.code)}, 4 questions</span></button>` : '') + (tr ? `<button class="tokline small her rarel" data-track>🐾 <span><b>Tes pistes</b> : ${tr} à suivre aujourd'hui</span></button>` : '');
 }
 /* Grand œuvre : lire un plan en khmer, puis répondre sur ses étapes, le plan sous les yeux */
 async function opusView() {
@@ -3960,42 +3975,45 @@ async function opusView() {
 }
 /* Glyphe errant : un mot appris traverse la carte, une fois par jour */
 function floatGlyph(c) {
-  $('.gfloat')?.remove(); if (!herHas(c, 'glyph') || c.her.gl === today()) return;
+  $('.gfloat')?.remove(); if (!herOpen(c, 'glyph')) return; const h = c.her = c.her || {}, g = h.gl?.d === today() ? h.gl : { d: today(), n: h.gl === today() ? 1 : 0 }, max = herV(c, 'hunt') || 1; if (g.n >= max) return;
   const W = (c.ng ? wordUnits(c) : D.units.filter(u => unitDone(c, u))).flatMap(u => u.lexicon).filter(([k, f]) => k.length < 14 && f && f.length < 40); if (W.length < 4) return;
   const w = W[Math.floor(Math.random() * W.length)], el = document.createElement('button');
-  el.className = 'gfloat km'; el.textContent = w[0]; el.setAttribute('aria-label', 'Glyphe errant'); app.append(el);
+  el.className = 'gfloat km'; el.textContent = w[0]; el.setAttribute('aria-label', 'Glyphe du jour'); app.append(el);
   el.onclick = async () => {
-    el.remove(); sfx('tap'); const opts = shuffle([w, ...shuffle(W.filter(x => x[1] !== w[1])).slice(0, 2)]);
+    el.remove(); sfx('tap'); const opts = shuffle([w, ...shuffle(W.filter(x => x[1] !== w[1])).slice(0, 2)]), more = g.n > 0;
     const r = await modal(`<div class="center"><div class="km" style="font-size:var(--t10);color:var(--gold)">${esc(w[0])}</div><p>Que veut dire ce mot ?</p></div>`, optBtns(opts.map(o => o[1])));
-    c.her.gl = today(); if (opts[r] === w) { c.her.glx = today(); sfx('win'); toast('🔤 Glyphe attrapé : +5 % d\'XP jusqu\'à minuit.'); } else { sfx('ko'); toast(`Le glyphe s'échappe… C'était « ${esc(w[1])} ». Un autre passera demain.`, 4000); }
+    g.n++; h.gl = g; const ok = opts[r] === w; memTouch(c, { t: 't', a: [w[0]] }, ok);
+    if (ok) { if (more) giveMats(c, { scroll: 2 }); else h.glx = today(); sfx('win'); toast(more ? '🔤 Glyphe attrapé : 2 parchemins.' : '🔤 Glyphe attrapé : +5 % d\'XP jusqu\'à minuit.'); } else { sfx('ko'); toast(`Le glyphe s'échappe… C'était « ${esc(w[1])} ». Un autre passera ${g.n < max ? 'bientôt' : 'demain'}.`, 4000); }
     saveLocal();
   };
 }
 /* À l'entrée d'un donjon ou d'un raid : sac de l'aventurier, stèle, version héroïque */
 function herDoorHTML(c, did, u) {
-  if (!moded(u) || !c.her?.own?.length) return '';
-  const H = c.her, out = [], done = D.dungeons[did].bosses.every(b => bossDone(c, did, b));
+  if (!moded(u) || !D.heritage) return '';
+  const H = c.her || {}, out = [], done = D.dungeons[did].bosses.every(b => bossDone(c, did, b));
   if (herHas(c, 'bag') && H.bagd !== today()) out.push('<button class="btn ghost small" data-hbag>🎴 Sac de l\'aventurier</button>');
-  if (herHas(c, 'stele') && H.st?.[did] !== today()) out.push('<button class="btn ghost small" data-hst>🪨 Une stèle</button>');
-  if (herHas(c, 'hero') && !u.raid && !u.ng && done) out.push(`<button class="btn small ${H.hero === did ? '' : 'ghost'}" data-hero>⚔️ Héroïque : ${H.hero === did ? 'oui' : 'non'}</button>`);
-  return out.length ? `<div class="row wrap herdoor">${out.join('')}</div>${H.hero === did ? '<p class="small muted center">Mode héroïque : boss plus coriaces, questions de toutes tes unités A2, butin épique.</p>' : ''}` : '';
+  if (herOpen(c, 'stele') && H.st?.[did] !== today()) out.push('<button class="btn ghost small" data-hst>🪨 Une stèle</button>');
+  if (herOpen(c, 'hero') && !u.raid && !u.ng && done) out.push(`<button class="btn small ${H.hero === did ? '' : 'ghost'}" data-hero>⚔️ Héroïque : ${H.hero === did ? 'oui' : 'non'}</button>`);
+  return doorHTML(c, did, c.dhp?.did !== did) + (out.length ? `<div class="row wrap herdoor">${out.join('')}</div>${H.hero === did ? '<p class="small muted center">Mode héroïque : boss plus coriaces, questions de toutes tes unités A2, butin épique.</p>' : ''}` : '');
 }
 function wireHerDoor(c, did, again) {
-  $('[data-hero]')?.addEventListener('click', () => { c.her.hero = c.her.hero === did ? null : did; delete c.dhp; saveLocal(); sfx('gong'); again(); });
+  wireDoor(c, did, again);
+  $('[data-hero]')?.addEventListener('click', () => { c.her = c.her || {}; c.her.hero = c.her.hero === did ? null : did; delete c.dhp; delete c.dflags; saveLocal(); sfx('gong'); again(); });
   $('[data-hbag]')?.addEventListener('click', async () => {
     const bands = D.prof?.bandages || [], fa = c.prof?.firstaid?.rec || [], bb = [...bands].reverse().find(b => fa.includes(b.id)) || bands[0], ck = c.prof?.cooking?.rec || [], dish = shuffle(ck.map(id => dishById(id)).filter(d => d && !d.bg))[0];
-    const G = shuffle([['Potion de soins', '🧪', () => { c.bag.potion = (c.bag.potion || 0) + 1; }], bb && [bb.name, '🩹', () => { c.bag[bb.id] = (c.bag[bb.id] || 0) + 1; }], dish && [dish.name, '🍲', () => { c.bag['dish_' + dish.id] = (c.bag['dish_' + dish.id] || 0) + 1; }], ['Parchemin de rapidité : +2 s aux chronos jusqu\'à minuit', '📜', () => { c.her.swift = today(); }]].filter(Boolean)).slice(0, 3);
-    const r = await modal('<h2>🎴 Sac de l\'aventurier</h2><p>Trois cartes, face cachée. Retournes-en une.</p>', G.map(() => ({ t: '🂠', c: 'ghost cardb' })));
-    const g = G[r]; if (!g) return; g[2](); c.her.bagd = today(); saveLocal(); sfx('loot');
-    await modal(`<div class="center"><div style="font-size:var(--g1)">${g[1]}</div><h2>${esc(g[0])}</h2><p class="small muted">Les autres cartes : ${G.filter(x => x !== g).map(x => `${x[1]} ${esc(x[0])}`).join(' · ')}</p></div>`, [{ t: 'Au sac' }]); again();
+    const G = shuffle([['Potion de soins', '🧪', () => { c.bag.potion = (c.bag.potion || 0) + 1; }], bb && [bb.name, '🩹', () => { c.bag[bb.id] = (c.bag[bb.id] || 0) + 1; }], dish && [dish.name, '🍲', () => { c.bag['dish_' + dish.id] = (c.bag['dish_' + dish.id] || 0) + 1; }], ['Parchemin de rapidité : +2 s aux chronos jusqu\'à minuit', '📜', () => { c.her.swift = today(); }], ['Bourse : 30 pièces d\'argent', '💰', () => { c.copper += 3000; }]].filter(Boolean)).slice(0, 4);
+    const V = Math.min(G.length, herV(c, 'bag')), got = []; c.her.bagd = today(); saveLocal();
+    while (got.length < V) { const r = await modal(`<h2>🎴 Sac de l'aventurier</h2><p>Quatre cartes, face cachée. ${V > 1 ? `Tu en gardes ${V}, il t'en reste ${V - got.length}.` : 'Tu en gardes une.'}</p>${got.length ? `<p class="small">${got.map(x => `${x[1]} ${esc(x[0])}`).join(' · ')}</p>` : ''}<div class="hcards">${G.map((x, i) => got.includes(x) ? `<span>${x[1]}</span>` : `<button data-i="${i}" aria-label="Carte ${i + 1}">🂠</button>`).join('')}</div>`, []); const x = G[r]; if (!x || got.includes(x)) continue; x[2](); got.push(x); saveLocal(); sfx('loot'); }
+    const g = got[0];
+    await modal(`<div class="center"><div style="font-size:var(--g1)">${got.map(x => x[1]).join(' ')}</div><h2>${got.map(x => esc(x[0])).join('<br>')}</h2><p class="small muted">Les autres cartes : ${G.filter(x => !got.includes(x)).map(x => `${x[1]} ${esc(x[0])}`).join(' · ')}</p></div>`, [{ t: 'Au sac' }]); again();
   });
   $('[data-hst]')?.addEventListener('click', async () => {
-    const H = c.her, old = Math.random() < .5; let q, opts, a, note;
+    const H = c.her = c.her || {}, old = Math.random() < .5; let q, opts, a, note;
     if (old) { const s = STELES[Math.floor(Math.random() * STELES.length)]; q = `<div class="km" style="font-size:var(--t10);color:var(--gold)">${s[0]}</div><p>« ${esc(s[1])} », en vieux khmer : ${esc(s[4])}. Quel mot d'aujourd'hui ?</p>`; opts = shuffle(s[3]); a = s[2]; note = `${s[0]} est devenu ${s[2]}.`; }
     else { const L = D.heritage.stones, s = L[Math.floor(Math.random() * L.length)]; q = `<div class="km" style="font-size:var(--t10);color:var(--gold)">${s[0]}</div><p>Une date gravée. En quelle année ?</p>`; opts = shuffle([s[1], ...shuffle(L.filter(x => x !== s)).slice(0, 2).map(x => x[1])]); a = s[1]; note = `En ${s[1]}, ${s[2]}.`; }
     const r = await modal(`<div class="center"><h2>🪨 La stèle</h2>${q}</div>`, optBtns(opts));
-    H.st = H.st || {}; H.st[did] = today(); const ok = opts[r] === a; if (ok) { c.copper += 2500; giveMats(c, { scroll: 2 }); } saveLocal(); sfx(ok ? 'win' : 'ko');
-    await modal(`<div class="center"><h2>${ok ? 'Coffre d\'archives' : 'La pierre se tait'}</h2><p>${esc(note)}</p>${ok ? '<p><b>+25 pièces d\'argent et 2 parchemins</b></p>' : '<p class="small muted">Une autre stèle t\'attendra demain.</p>'}</div>`, [{ t: 'Continuer' }]); again();
+    H.st = H.st || {}; H.st[did] = today(); const ok = opts[r] === a; const wd = ok ? herV(c, 'ward') : 0; if (ok) { c.copper += 2500; giveMats(c, { scroll: 2 }); if (wd) dflags(c, did).ward = wd; } saveLocal(); sfx(ok ? 'win' : 'ko');
+    await modal(`<div class="center"><h2>${ok ? 'Coffre d\'archives' : 'La pierre se tait'}</h2><p>${esc(note)}</p>${ok ? `<p><b>+25 pièces d'argent et 2 parchemins</b></p>${wd ? `<p>La pierre veille : ${wd} erreur${wd > 1 ? 's' : ''} sans dégâts jusqu'au dernier boss.</p>` : ''}` : '<p class="small muted">Une autre stèle t\'attendra demain.</p>'}</div>`, [{ t: 'Continuer' }]); again();
   });
 }
 /* Rares d'Azeroth : une créature par jour, parmi les unités terminées, d'abord celles que tu n'as pas encore vaincues */
@@ -4004,23 +4022,23 @@ function rareOfDay(c) {
   const left = L.filter(u => !c.her.rare?.[u.id]), P = left.length ? left : L, d = Math.floor(Date.now() / 864e5), u = P[d % P.length], n = D.heritage.rares[u.id];
   return { u, name: n[0] };
 }
-function startRare(c) {
-  const x = rareOfDay(c); if (!x) return; const t = eliteTheme(c, x.u) || {}; themeOn(t);
+function startRare(c, tr = null) {   // tr : une piste du Traqueur, avec son butin
+  const x = tr ? { u: D.unitById[tr.id] || tr, name: D.heritage.rares[tr.id][0] } : rareOfDay(c); if (!x) return; const t = eliteTheme(c, x.u) || {}; themeOn(t);
   modal(`${headArt(sceneArt = artOf(c, x.u, { c: '#d8dde4', bg: '#20262e' }) + fxCanvas('', t), esc(x.name), '<span>Créature rare · 4 bonnes réponses</span>', `<span class="mico">${icon('elite', { size: 52, color: '#d8dde4', bg: '#20262e' })}</span>`)}<p>Un éclat d'argent entre les arbres : <b>${esc(x.name)}</b>, que presque personne n'a vu deux fois. Révise l'unité ${esc(x.u.code)} à ses dépens avant qu'il ne disparaisse.</p>`, [{ t: 'Laisser filer', c: 'ghost' }, { t: 'Attaquer' }]).then(r => {
-    if (r !== 1) return;
+    if (r !== 1) { if (tr) { c.her.tk.n--; saveLocal(); } return; }
     runSession({ title: x.name, mode: 'combat', a2: true, lvl: x.u.levels[1], tier: 1.1, boss: { name: x.name, mechanic: null, elite: true }, ...drawFight(x.u, x.u.ng ? ['n1', '+a2'] : ['q1', 'q2', 'q3', 'q4', 'q5'], 4 + hardN(c)), onEnd: async res => {
-      const H = HER(c), first = !H.rare?.[x.u.id]; H.rare = H.rare || {}; H.rare[x.u.id] = 1; H.rd = today(); const n = Object.keys(H.rare).length, tk = first ? giveTokens(c, 1) : 0;
-      saveLocal(); if (await results({ title: `${x.name} est vaincu !`, stars: res.stars, xp: Math.round(rewardXP(x.u, 'elite') * .15), copper: first ? 1500 : 300, loot: [], tk, msg: `<p>💀 Créatures rares : <b>${n}/12</b>.${first && n === 6 ? ' Nouveau titre : <b>« Traqueur de rares »</b>.' : ''}${first && n === 12 ? ` Nouvelle monture ${atStable(c)} : le <b>Raptor d'ivoire</b>.` : ''}</p>` + tokMsg(tk, {}, 0) }) === 'bg') return toBG();
+      const H = HER(c), first = !H.rare?.[x.u.id]; H.rare = H.rare || {}; H.rare[x.u.id] = 1; if (!tr) H.rd = today(); const DB = tr && D.dungeons[dungeonOf(c, x.u)]?.bosses, lootT = DB ? [rollBossLoot(DB[Math.random() * DB.length | 0])] : []; const n = Object.keys(H.rare).length, tk = first ? giveTokens(c, 1) : 0;
+      saveLocal(); if (await results({ title: `${x.name} est vaincu !`, stars: res.stars, xp: Math.round(rewardXP(x.u, 'elite') * .15), copper: first ? 1500 : 300, loot: lootT, tk, msg: `<p>💀 Créatures rares : <b>${n}/12</b>.${first && n === 6 ? ' Nouveau titre : <b>« Traqueur de rares »</b>.' : ''}${first && n === 12 ? ` Nouvelle monture ${atStable(c)} : le <b>Raptor d'ivoire</b>.` : ''}</p>` + tokMsg(tk, {}, 0) }) === 'bg') return toBG();
       a2View();
     } });
   });
 }
 // Œil du pêcheur : le remous doré, posé sur l'étang quand on ouvre la Pêche
 function goldenRipple() {
-  const c = me(), p = $('[data-pond]'); if (!c || !p || !herHas(c, 'eye') || c.her.eye === today() || $('.gripple')) return;
+  const c = me(), p = $('[data-pond]'), V = c && p ? herV(c, 'eye') : 0; if (!V || $('.gripple')) return; const E = c.her.eye?.d === today() ? c.her.eye : { d: today(), n: 0 }; if (E.n >= V) return;
   const el = document.createElement('button'); el.className = 'gripple'; el.setAttribute('aria-label', 'Remous doré'); p.append(el);
-  el.onclick = e => { e.stopPropagation(); c.her.eye = today(); const f = c.prof.fishing; f.golden = (f.golden || 0) + 1; saveLocal(); el.remove(); sfx('win'); toast('🎣 Remous doré : ton prochain lancer du matin ramènera un poisson rare ou mieux.'); };
-  setTimeout(() => el.remove(), 9000);
+  el.onclick = e => { e.stopPropagation(); E.n++; c.her.eye = E; const f = c.prof.fishing; f.golden = (f.golden || 0) + 1; saveLocal(); el.remove(); sfx('win'); toast('🎣 Remous doré : ton prochain lancer du matin ramènera un poisson rare ou mieux.'); };
+  setTimeout(() => { el.remove(); if (E.n < V && $('[data-pond]')) setTimeout(goldenRipple, 1500); }, 9000);
 }
 new MutationObserver(() => { if ($('[data-pond]')) goldenRipple(); }).observe(document.getElementById('app') || document.body, { childList: true });
 
@@ -4196,6 +4214,7 @@ async function finishBoss(u, b, res) {
     const nf = Object.keys(c.flawless).length;
     flawMsg = `<div class="flawless">🛡️ <b>Sans une égratignure !</b> Tout le ${u.raid ? 'raid' : 'donjon'} sans mourir : un objet de plus${flawFirst ? ', XP ×1,5, or ×2, un jeton et un insigne' : ', or ×1,5'}.${flawFirst && nf === 3 ? '<br>🏅 Trois donjons sans mourir : tu gagnes le titre <b>l\'Intouchable</b>.' : ''}${!u.raid && relicOf(did) ? '<br>🔥 Le dernier défi du donjon s\'ouvre : <b>le Gantelet</b>.' : ''}</div>`;
   }
+  const HD = bossDown(c, did, { last: lastB, nb: d.bosses.length, loot: () => rollBossLoot(d.bosses[Math.random() * d.bosses.length | 0]) }); drops.push(...HD.loot);   // Héritage : contrats tenus, pièce de lignée
   if (lastB) { delete c.dhp; delete c.dflags; } else c.dhp = { did, hp: Math.min(maxHP(c), res.hp + (TF.drainSoul ? Math.round(maxHP(c) * TF.drainSoul) : 0)), t: Date.now() };
   if (!lastB && TF.corruption && res.errs === 0) dflags(c, did).corr = 1;   // Corruption : boss sans erreur, le suivant commence affaibli
   if (cleared && first) c.dungeonsDone++;
@@ -4204,7 +4223,7 @@ async function finishBoss(u, b, res) {
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : u.letter ? ' Au fond, une enveloppe.' : unitAfter(c)}` : '') + raidMsg + flawMsg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop + HD.copper, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : u.letter ? ' Au fond, une enveloppe.' : unitAfter(c)}` : '') + raidMsg + flawMsg + HD.msg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
   if (u.raid && c.ng) { if (did === 'aq40' && first) return ngEnding(c); if (cleared && first) { const sc = ngScene(c); if (sc) { themeOff(); await playScene(c, sc.id); return afterScene(c, sc.id); } } }
   else if (u.raid && did === 'aq40' && first) await a2Ending(c);
   if (u.letter && cleared && !letterDone(c, u)) { themeOff(); return openLetter(u); }   // la lettre était au fond du donjon
@@ -4405,8 +4424,8 @@ async function afterScene(c, id) {
 async function openLetter(u) {
   const c = me(), again = letterDone(c, u); goPart('a2'); themeOff(); const r = await letterView(c, u, { read: again }); listening(false); if (!r || again) return unitView(u.id);
   (c.ng.letters ||= {})[u.id] = 1; const L = c.ng.story.words ||= []; r.words.forEach(w => { if (!L.includes(w)) L.push(w); }); mission(c, 'quest');
-  const stars = r.errs === 0 ? 3 : r.errs < 3 ? 2 : 1, tk = giveTokens(c, 1), mats = giveMats(c, { scroll: 2 }), n = D.units.filter(x => act2(x) && letterDone(c, x)).length, her = herFree(c); c.insignia += 1; saveLocal();
-  await results({ title: r.words.length > 1 ? 'Ses mots sont revenus' : 'Son mot est revenu', stars, xp: Math.round(rewardXP(u, 'letter', c) * fightMult(stars)), copper: 400, loot: [ELITE_REWARD[u.id], REWARD[`${u.id}.q3`], REWARD[`${u.id}.q5`]].filter(Boolean).map(k => rewardKey(c, 'n:' + k)), tk, msg: `<div class="flawless">✉️ <b>Lettre ${n} sur 12.</b> ${r.words.length > 1 ? `${r.words.length} mots rendus` : 'Un mot rendu'} à ${esc(c.ng.rival.name)}.${her ? ' Un point d\'Héritage à placer.' : ''}${n < 12 ? unitAfter(c) : ''}</div>` + tokMsg(tk, mats, 1) });
+  const stars = r.errs === 0 ? 3 : r.errs < 3 ? 2 : 1, tk = giveTokens(c, 1), mats = giveMats(c, { scroll: 2 }), n = D.units.filter(x => act2(x) && letterDone(c, x)).length, her = 0; c.insignia += 1; saveLocal();
+  await results({ title: r.words.length > 1 ? 'Ses mots sont revenus' : 'Son mot est revenu', stars, xp: Math.round(rewardXP(u, 'letter', c) * fightMult(stars)), copper: 400, loot: [ELITE_REWARD[u.id], REWARD[`${u.id}.q3`], REWARD[`${u.id}.q5`]].filter(Boolean).map(k => rewardKey(c, 'n:' + k)), tk, msg: `<div class="flawless">✉️ <b>Lettre ${n} sur 12.</b> ${r.words.length > 1 ? `${r.words.length} mots rendus` : 'Un mot rendu'} à ${esc(c.ng.rival.name)}.${unitDone(c, u) && herTodo(c).length ? ' Un choix t\'attend dans l\'Arbre d\'Héritage.' : ''}${n < 12 ? unitAfter(c) : ''}</div>` + tokMsg(tk, mats, 1) });
   const s = ngScene(c); if (s) { await playScene(c, s.id); return afterScene(c, s.id); }
   tab = 'map'; hub();
 }
@@ -4423,12 +4442,13 @@ function startDuel(c, w = 1) {
   const D2 = w === 2, u = duelUnit(c, w), X = D2 ? duel2Mech(c) : duelMech(c), r = c.ng.rival, tier = D2 ? NGK.duel : X.tier, K = dmgK(u.levels[1], tier), L = duelLines(c, D2 ? 'duel2' : 'duel'), pb = potBtn(c), n = X.n + hardN(c), ttl = D2 ? 'Le dernier duel' : 'Le premier duel'; goPart('a2');
   if (a2Mode(c) === 'hard' && c.opts.kmAll) [X.mechanic, ...X.mechanic.list].forEach(m => kmSwap(m, true));
   sceneArt = `<svg class="rvart" viewBox="0 ${D2 ? '-52' : '70'} 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(D2 ? 'hall' : 'arena', 'm')}</svg>`;
+  const RL = !D2 && r.lin && D.heritage?.rival[r.lin];   // sa lignée : un geste, une seule fois
   const ph = X.mechanic.list.map((m, i) => `<div class="mech dph"><i>${i + 1}</i><span><b>${esc(m.name)}</b> : <span>${esc(mechDesc(m, K))}</span></span></div>`).join('');
-  modal(`<div class="duelhead">${headArt(sceneArt, `<span data-trtxt>${esc(r.name)}</span>`, `<b>${ttl}</b>`, `<span class="mico dface">${rFace(r, 74)}</span>`)}</div>${D2 ? '<p data-ui>Sa barre n\'est pas sa vie : c\'est son <b>oubli</b>. Chaque réponse juste lui rend un souvenir. Vide-la, et l\'Œil lâchera prise.</p>' : '<p data-ui>Il te questionne sur les mots que <b>tu</b> oublies le plus. Au vainqueur, une réponse.</p>'}${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}<p class="small muted">${D2 ? 'Trois phases, une par tiers de son oubli :' : 'Trois phases, une par tiers de sa vie :'}</p>${ph}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: tier, K }))}${atoutsHTML(c)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: D2 ? 'Lui rendre la mémoire' : 'Entrer dans le cercle' }, ...pb]).then(a => {
+  modal(`<div class="duelhead">${headArt(sceneArt, `<span data-trtxt>${esc(r.name)}</span>`, `<b>${ttl}</b>`, `<span class="mico dface">${rFace(r, 74)}</span>`)}</div>${D2 ? '<p data-ui>Sa barre n\'est pas sa vie : c\'est son <b>oubli</b>. Chaque réponse juste lui rend un souvenir. Vide-la, et l\'Œil lâchera prise.</p>' : '<p data-ui>Il te questionne sur les mots que <b>tu</b> oublies le plus. Au vainqueur, une réponse.</p>'}${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}<p class="small muted">${D2 ? 'Trois phases, une par tiers de son oubli :' : 'Trois phases, une par tiers de sa vie :'}</p>${ph}${RL ? `<div class="mech"><b>${esc(RL.name)}</b> : <span>${esc(RL.desc)}</span></div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: tier, K }))}${atoutsHTML(c)}`, [{ t: 'Plus tard', c: 'ghost' }, { t: D2 ? 'Lui rendre la mémoire' : 'Entrer dans le cercle' }, ...pb]).then(a => {
     if (a === 2) { buyPotion(c); return startDuel(c, w); }
     if (a !== 1) return;
     delete c.dhp; delete c.dflags;
-    runSession({ title: r.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier, duel: 1, lines: L, ...(D2 ? { memories: 7 } : {}), boss: { name: r.name, mechanic: X.mechanic, duel: 1, ...(D2 ? { bar: 'Oubli' } : {}) }, ...duelDraw(c, n, X.mem, w), onEnd: res => D2 ? finishDuel2(c, res) : finishDuel(c, res),
+    runSession({ title: r.name, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier, duel: 1, ...(RL ? { rl: r.lin } : {}), lines: RL ? { ...L, rl: { km: RL.km, fr: RL.fr } } : L, ...(D2 ? { memories: 7 } : {}), boss: { name: r.name, mechanic: X.mechanic, duel: 1, ...(D2 ? { bar: 'Oubli' } : {}) }, ...duelDraw(c, n, X.mem, w), onEnd: res => D2 ? finishDuel2(c, res) : finishDuel(c, res),
       deathHTML: R => `<div class="center rvmini big"><div class="rvfig"><i class="aura"></i>${rFace(r, 110)}</div></div><h2 class="center">Tu tombes</h2><div class="center">${kmHTML(L.lose.km, { translit: !!c.opts.translit && c.ng.mode !== 'hard' })}${c.ng.mode === 'hard' ? '' : `<p class="muted" data-trtxt>« ${esc(L.lose.fr)} »</p>`}</div><p class="center small muted" data-ui>${D2 ? `Il restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} d'oubli.` : `Il lui restait ${R.bossHP} cran${R.bossHP > 1 ? 's' : ''} de vie.`} Ravive tes mots à la Stèle, puis reviens.</p>` });
   });
 }

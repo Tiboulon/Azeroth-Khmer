@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, optBtns, sfx, speak, voiceEnd, speakSeq, stopSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { CLOTH, rareChance, regionLoot, lootSeen, lootWhere, rodOf, reelOf, bName, atStable, XPK, xpf, wordUnits, modeOf, costume, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, dishLen, leg, herSync, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { herV, herHas, CLOTH, rareChance, regionLoot, lootSeen, lootWhere, rodOf, reelOf, bName, atStable, XPK, xpf, wordUnits, modeOf, costume, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, dishLen, leg, herSync, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 import { openReward, rewardSoon, G as LG } from './loot.js';
 import { fishSVG } from './fishart.js';
@@ -134,10 +134,12 @@ function inspiSrc(c, k) {
       ['Grande canne à pêche en fer', 5, !!P_.fishing.rod2, repHow('rod2')], ['Canne à pêche en arcanite', 5, !!P_.fishing.rod3, repHow('rod3')]],
     firstaid: [['Trousse de médecin', 5, P_.firstaid.sk >= 75, 'Secourisme 75']] }[k] || [];
   const nb = (c.bk?.bonus || []).filter(x => x === 'insp').length; if (nb) L.push(['Livres interdits', 3 * nb, true, `${bName(c, 'library')} niv. 4`]);
-  return [...L, [`${bName(c, 'library')} niv. 3`, 5, lib, `Bastion : ${bName(c, 'library')} niv. 3`], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, `Bastion : ${bName(c, 'library')} niv. 4`]] : []), ...(c.her?.own?.includes('spark') ? [['Étincelle d\'artisan', 5, true, 'arbre d\'Héritage']] : [])];
+  return [...L, [`${bName(c, 'library')} niv. 3`, 5, lib, `Bastion : ${bName(c, 'library')} niv. 3`], ...(c.a2?.mode || c.ng?.duel ? [['Archives de Scholomance', 5, bLevel(c, 'library') >= 4, `Bastion : ${bName(c, 'library')} niv. 4`]] : []), ...(herHas(c, 'spark') ? [['Étincelle', herV(c, 'spark'), true, 'arbre d\'Héritage']] : [])];
 }
-export const inspi = (c, k) => Math.min(INSPI_CAP + (c.her?.own?.includes('spark') ? 5 : 0), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
-const inspiRoll = (c, k) => { const ok = Math.random() * 100 < inspi(c, k); if (ok && c.her?.own?.includes('spark')) { c.copper += 500; setTimeout(() => toast('✨ Étincelle d\'artisan : +5 pièces d\'argent'), 900); } return ok; };
+export const inspi = (c, k) => Math.min(INSPI_CAP + (herV(c, 'spark')), inspiSrc(c, k).reduce((a, x) => a + (x[2] ? x[1] : 0), 0));
+// Table ouverte (Héritage) : les premiers plats sans faute et les premiers bandages du jour comptent double
+function tableTick(c, k) { const V = herV(c, 'table'); if (!V) return false; const d = new Date().toDateString(), t = c.her.tb = c.her.tb?.d === d ? c.her.tb : { d }; if ((t[k] || 0) >= V) return false; t[k] = (t[k] || 0) + 1; return true; }
+const inspiRoll = (c, k) => { const ok = Math.random() * 100 < inspi(c, k); if (ok && herHas(c, 'spark')) { c.copper += 500; setTimeout(() => toast('✨ Étincelle : +5 pièces d\'argent'), 900); } return ok; };
 // Petite bulle d'aide sur l'Inspiration (en-tête des métiers et au-dessus des mini-jeux)
 const INSPI_TIP = {
   cooking: 'Chaque plat réussi a cette chance d\'être inspiré : un 2e plat identique et +1 point de Cuisine.',
@@ -151,14 +153,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-inspi]'); if (!b) return;
   const k = b.dataset.inspi, tip = document.createElement('div'), r = b.getBoundingClientRect();
   tip.className = 'inspitip';
-  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la ${esc(bName(me(), 'library'))} niv. 3. Maximum ${INSPI_CAP + (me().her?.own?.includes('spark') ? 5 : 0)} %.</p>`;
+  tip.innerHTML = `<b>✨ Inspiration : ${inspi(me(), k)} %</b><p>${esc(INSPI_TIP[k] || '')}</p><p class="small muted">Elle monte avec les outils de métier (tablier, toque, canne, chapeau, trousse) et la ${esc(bName(me(), 'library'))} niv. 3. Maximum ${INSPI_CAP + herV(me(), 'spark')} %.</p>`;
   document.body.appendChild(tip);
   const w = Math.min(280, innerWidth - 24); tip.style.width = w + 'px';
   tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
   tip.style.top = (r.bottom + 8) + 'px';
   if (r.bottom + 8 + tip.offsetHeight > innerHeight - 90) tip.style.top = Math.max(12, r.top - tip.offsetHeight - 8) + 'px';
 });
-const inspiHTML = (k, c) => `<div class="inspi"><span class="small">${inspiChip(k, c)} <span class="muted">(max ${INSPI_CAP} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
+const inspiHTML = (k, c) => `<div class="inspi"><span class="small">${inspiChip(k, c)} <span class="muted">(max ${INSPI_CAP + herV(c, 'spark')} %)</span></span><div class="tools">${inspiSrc(c, k).map(([n, v, on, how]) => `<span class="tool ${on ? 'on' : ''}" title="${esc(how)}">${on ? '✓' : '🔒'} ${esc(n)} <b>+${v} %</b>${on ? '' : `<i>${esc(how)}</i>`}</span>`).join('')}</div></div>`;
 const headHTML = (k, c) => { const x = P().profs[k], sk = profOf(c)[k].sk, top = topOf(c, k); return headCard(ico(x.icon, x.color, 44), x.name, `${tierOf(sk)} · ${sk} / ${top}`, { bar: sk / top * 100, col: x.color, help: 'data-chelp' }) + (k === 'firstaid' ? aidHTML(c) : ''); };
 const wireHead = (k, c) => $('[data-chelp]')?.addEventListener('click', () => { const x = P().profs[k]; modal(`<h2>${x.name}</h2><ul class="how small">${[].concat(x.how).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${inspiHTML(k, c)}${UI.legNote?.(c, k) || ''}${masterHTML(k, c)}`, [{ t: 'Compris' }]); });
 function learnCost(c, cost) { if (!cost) return true; if (c.copper < cost) { toast('Pas assez de pièces.'); return false; } c.copper -= cost; return true; }
@@ -188,7 +190,7 @@ function firstAidView(c) {
   $$('[data-learn]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.learn); if (!learnCost(c, x.cost)) return; fa.rec.push(x.id); saveLocal(); sfx('coin'); toast(`📜 Recette apprise : ${esc(x.name)}`); keepY(() => firstAidView(c)); });
   $$('[data-craft]').forEach(b => b.onclick = () => { const x = P().bandages.find(y => y.id === b.dataset.craft); if ((c.bag[x.mat[0]] || 0) < x.mat[1]) return; c.bag[x.mat[0]] -= x.mat[1]; const crit = inspiRoll(c, 'firstaid'), fa = profOf(c).firstaid; fa.made = fa.made || {}; const fresh = !fa.made[x.id]; fa.made[x.id] = (fa.made[x.id] || 0) + 1;
     const g = craftGain(fa.sk, x) + (fresh ? 3 : 0), rr = g ? skillUp(c, 'firstaid', g) : { gain: 0 };
-    c.bag[x.id] = (c.bag[x.id] || 0) + (crit ? 2 : 1); const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); UI.effortFrom?.(c, x.id); popAt(b, `${crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, bandCol(x.id)); });
+    const tw = tableTick(c, 'band'), nb = (crit ? 2 : 1) + (tw ? 1 : 0); c.bag[x.id] = (c.bag[x.id] || 0) + nb; const mm = aidTick(c, 'craft', crit ? 2 : 1); saveLocal(); if (mm) setTimeout(() => modal(`<h2>${bare('p_firstaid', '#ff7a6a', 24)} Secourisme</h2>${mm}`, [{ t: 'Merci, docteur' }]).then(openPrize), c.opts?.fx === false ? 1000 : 2100); sfx(crit ? 'loot' : 'tap'); UI.effortFrom?.(c, x.id); popAt(b, `${tw ? `🍲 ${nb} ×` : crit ? '✨ 2 ×' : '🩹 +1'}${rr.gain ? ` · Secourisme +${rr.gain}` : fishCol(fa.sk, x) === 3 ? ' · gris' : ''}`, crit ? '' : 'eat'); keepY(() => firstAidView(c)); kitchen.craft(x.id, crit ? 2 : 1, bandCol(x.id)); });
 }
 /* ---------- L'épreuve du triage : la formation d'Artisan du Secourisme ---------- */
 // Trois blessés parlent, on soigne le plus grave d'abord. Six vagues, cinq justes : le Secourisme monte jusqu'à 300.
@@ -1098,7 +1100,7 @@ function chefMods(c, d) {
 function innOrders(c) {
   const ck = profOf(c).cooking, today = new Date().toDateString();
   if (!ck.inn || ck.inn.day !== today) {
-    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0) + (c.her?.own?.includes('sign') ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
+    const can = P().dishes.filter(d => known(c, d) && !d.bg), n = 3 + (bLevel(c, 'inn') >= 2 ? 1 : 0) + (profOf(c).cooking.moreOrders ? 1 : 0) + (herHas(c, 'table') ? 1 : 0), cl = shuffle(INN().clients[fac(c)]);
     ck.inn = { day: today, rep: ck.inn?.rep || 0, got: ck.inn?.got || [], list: can.length ? Array.from({ length: n }, (_, i) => {
       const d = can[Math.floor(Math.random() * can.length)], nm = ck.sk >= 75 && Math.random() < .5 ? 2 : 1, mods = [], used = new Set();
       for (let j = 0; j < nm; j++) {
@@ -1252,7 +1254,7 @@ async function finishCook(c, d, ok, errs, bad = [], pardon = false, read = false
   if (ok) {
     c.bag['dish_' + d.id] = (c.bag['dish_' + d.id] || 0) + 1;
     if (crit) { if (pantryN(c) < pantryMax(c)) { c.bag['dish_' + d.id]++; msg += '<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième plat identique, et +1 point de Cuisine.</p>'; } else { c.copper += dishPrice(d); msg += `<p style="color:#c9a0ff">✨ <b>Inspiration !</b> +1 point de Cuisine. Garde-manger plein : le 2e plat est vendu (${money(dishPrice(d))}).</p>`; } }
-    if (!errs && c.her?.own?.includes('sign') && c.her.sig !== new Date().toDateString()) { c.her.sig = new Date().toDateString(); if (pantryN(c) < pantryMax(c)) c.bag['dish_' + d.id]++; else c.copper += dishPrice(d); msg += '<p style="color:#ffd24a">🍲 <b>Plat signature !</b> Le premier plat sans faute du jour est doré : tu en obtiens un deuxième.</p>'; }
+    if (!errs && tableTick(c, 'dish')) { if (pantryN(c) < pantryMax(c)) c.bag['dish_' + d.id]++; else c.copper += dishPrice(d); msg += `<p style="color:#ffd24a">🍲 <b>Table ouverte !</b> Plat sans faute : il compte double (${c.her.tb.dish}/${herV(c, 'table')} aujourd'hui).</p>`; }
     const b = ck.book[d.id] = ck.book[d.id] || { n: 0, star: false }; b.n++;
     const s0 = stars(c, d); if (!errs && s0 < 3) { star = b.st = s0 + 1; b.star = true; }
     msg += [...bookRewards(c), ...carnetRewards(c)].join('');

@@ -51,7 +51,8 @@
   "Seigneur de guerre Furie-des-sables",
   "Chaman magram",
   "Golem de guerre détraqué",
-  "Nerubis Garde-Centaure"
+  "Nerubis Garde-Centaure",
+  "Nixa Paraphe"
  ],
  "real": [
   "Abercrombie",
@@ -455,6 +456,11 @@
   "race": {
    "t": "L'arrivée",
    "o": "Cette scène d'arrivée et ces trois phrases en khmer sont à nous."
+  },
+  "lineage": {
+   "t": "L'Arbre d'Héritage",
+   "c": "Gadgetzan est la ville des gobelins, au nord de Tanaris. Elle n'appartient à aucun camp. Thrall mène la Horde, et Bolvar Fordragon veille sur Hurlevent. Medivh est le dernier Gardien.",
+   "o": "Les trois lignées, la trousse, les contrats et la notaire Nixa Paraphe sont à nous."
   }
  },
  "src": {

@@ -1,7 +1,7 @@
 // Création de personnage en quatre étapes (camp, peuple, classe, voix), arrivée dans Azeroth, et changement de peuple.
 // Les peuples, leurs dons et leurs scènes sont dans data/wow/classes.json ; les effets des dons sont dans game.js et main.js.
 import { canonBtn } from './canon.js';
-import { D, S, newChar, saveLocal, racesFor, raceName, clsName, useCampaign, money, levelOf, costume } from './game.js';
+import { herLine, D, S, newChar, saveLocal, racesFor, raceName, clsName, useCampaign, money, levelOf, costume } from './game.js';
 import { heritage, ngChar, ngArm } from './ng.js';
 import { legLines } from './legs.js';
 import { playScene, rFace } from './rival.js';
@@ -91,7 +91,7 @@ function ngStep(s, ng, page, draw, next) {
   const L = [li('w_sword', '#6fb0ff', 'Une arme de famille', 'elle grandit avec toi, toujours au niveau d\'un bon objet bleu'),
     H.words && li('sp_glyph', '#e8c36a', `Ta Stèle : ${pl(H.words, 'mot')}`, 'commune aux deux héros'), li('coins', '#ffd24a', `${money(H.copper)}`, 'une prime, selon ta note au DELK'),
     nB && li('lantern', '#ffd24a', 'Ton Bastion, lampes éteintes', `ses ${pl(nB, 'niveau')} sont gardés : une plaque à relire par unité, et tout se rallume sans rien payer`), H.honor && li('pvp', '#ff9a7a', `${H.honor} points d'honneur`, 'la moitié des tiens'),
-    (H.titles.length || H.mounts.length) && li('crown', '#c9a0ff', [H.titles.length && pl(H.titles.length, 'titre'), H.mounts.length && pl(H.mounts.length, 'monture')].filter(Boolean).join(' et '), 'tout ce que tu as gagné'), H.her.length && li('garden', '#6fd08a', `Ton Arbre d'Héritage : ${pl(H.her.length, 'talent')}`, H.her.length >= 12 ? 'et +10 % d\'XP, l\'arbre est complet' : 'ils te suivent'), ...(ng.trial ? [] : legLines(o, li))].filter(Boolean);
+    (H.titles.length || H.mounts.length) && li('crown', '#c9a0ff', [H.titles.length && pl(H.titles.length, 'titre'), H.mounts.length && pl(H.mounts.length, 'monture')].filter(Boolean).join(' et '), 'tout ce que tu as gagné'), H.her && li('garden', '#6fd08a', `Ton Arbre d'Héritage : ${esc(herLine(H.her.t.l).name)}`, 'adulte, avec +5 % d\'XP. Les lettres de l\'acte 2 y grefferont une seconde lignée'), ...(ng.trial ? [] : legLines(o, li))].filter(Boolean);
   page('Nouvelle Partie+', ng.trial ? 'essai' : '', `<div class="mkhero" style="height:270px">${zoneArt(RA()[o.race].art, { night: true })}<div class="face" style="top:16px"><div class="rvfig"><i class="aura"></i>${rFace(o, 128)}</div></div><div class="tx"><b>${esc(o.name)}</b><small>Niveau ${levelOf(o.xp).level}. ${o.sex === 'f' ? 'Elle était ton héroïne. Elle sera ta Rivale.' : 'Il était ton héros. Il sera ton Rival.'}</small></div></div>
     <p>C'Thun est mort en emportant les mots de ${esc(o.name)}. Dans le camp d'en face, une nuit, un village brule. Tu en es la seule personne vivante.</p><p class="small muted">Acte 1 : dix unités, plus denses, avec des élites et des donjons héroïques. Acte 2 : ses lettres, et les raids. ${esc(o.name)} reste jouable.</p>
     <h3>Ce que tu emportes</h3><ul class="nglist">${L.join('')}</ul>

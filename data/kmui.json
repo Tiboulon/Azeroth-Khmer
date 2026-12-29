@@ -1045,7 +1045,71 @@
   "Réécouter": "ស្ដាប់ម្ដងទៀត",
   "Voir le sens des mots": "មើលន័យពាក្យ",
   "Un coup de pouce passe. Au deuxième, la qualité baisse.": "ជំនួយម្ដងមិនអីទេ។ លើកទីពីរ គុណភាពថយ។",
-  "Deux mots en font un : retrouve leur sens.": "ពាក្យពីរធ្វើជាពាក្យមួយ៖ រកន័យវា។"
+  "Deux mots en font un : retrouve leur sens.": "ពាក្យពីរធ្វើជាពាក្យមួយ៖ រកន័យវា។",
+  "Ouvert à tous": "បើកសម្រាប់គ្រប់គ្នា",
+  "Glyphe du jour": "ពាក្យហោះថ្ងៃនេះ",
+  "Stèles": "ថ្មចារឹក",
+  "Créatures rares": "សត្វកម្រ",
+  "Tes talents": "ទេពកោសល្យរបស់អ្នក",
+  "Quelle que soit ta lignée, rien de tout cela ne se ferme.": "ជ្រើសរើសត្រកូលណាក៏ដោយ អ្វីៗនៅទីនេះបើកជានិច្ច។",
+  "un mot flotte sur la carte": "ពាក្យមួយហោះលើផែនទី",
+  "attrapé aujourd'hui": "ចាប់បានហើយថ្ងៃនេះ",
+  "une par jour, à l'entrée de chaque donjon": "មួយថ្ងៃមួយ នៅមុខគុហានីមួយៗ",
+  "à la porte d'un donjon déjà vaincu": "នៅមុខគុហាដែលឈ្នះហើយ",
+  "Un carrefour attend": "ផ្លូវបំបែកមួយរង់ចាំអ្នក",
+  "La greffe attend": "ការបំបៅមែករង់ចាំអ្នក",
+  "Choisis ta seconde lignée.": "ជ្រើសរើសត្រកូលទីពីរ។",
+  "Essayer son geste": "សាកមើល",
+  "Essayer encore": "សាកម្ដងទៀត",
+  "Sceller": "បោះត្រា",
+  "Ses carrefours": "ផ្លូវបំបែករបស់វា",
+  "Encore réfléchir": "គិតសិន",
+  "Choisis d'abord": "ជ្រើសរើសសិន",
+  "Sceller la greffe": "បោះត្រាលើមែក",
+  "La greffe": "ការបំបៅមែក",
+  "Refermer": "បិទ",
+  "Refuser": "មិនយល់ព្រម",
+  "Signer": "ចុះហត្ថលេខា",
+  "Pas cette fois": "មិនមែនពេលនេះទេ",
+  "Au combat": "ទៅប្រយុទ្ធ",
+  "Objet suivant": "របស់បន្ទាប់",
+  "Laisser filer": "ឲ្យវាទៅ",
+  "Prépare ta trousse": "រៀបចំប្រអប់របស់អ្នក",
+  "Préparer ma trousse": "រៀបចំប្រអប់",
+  "Compléter la trousse": "បន្ថែមក្នុងប្រអប់",
+  "Fermer la trousse": "បិទប្រអប់",
+  "Ta trousse": "ប្រអប់របស់អ្នក",
+  "Dans la trousse.": "ដាក់ក្នុងប្រអប់ហើយ។",
+  "Avant de signer": "មុនចុះហត្ថលេខា",
+  "Que dit ce contrat ?": "កិច្ចសន្យានេះនិយាយថាម៉េច?",
+  "Les contrats du jour": "កិច្ចសន្យាថ្ងៃនេះ",
+  "Un contrat": "កិច្ចសន្យាមួយ",
+  "Un contrat t'attend": "កិច្ចសន្យាមួយរង់ចាំអ្នក",
+  "Un second contrat": "កិច្ចសន្យាទីពីរ",
+  "Trois contrats au choix": "កិច្ចសន្យាបី ជ្រើសរើសមួយ",
+  "Deux contrats au choix": "កិច្ចសន្យាពីរ ជ្រើសរើសមួយ",
+  "Une contrainte, un paiement. À signer avant le premier boss.": "ពិបាកជាង តែបានប្រាក់។ ចុះហត្ថលេខាមុនបូសទីមួយ។",
+  "Trois pistes fraiches": "ដានថ្មីបី",
+  "Lis les indices, et choisis la créature que tu veux suivre.": "អានតម្រុយ រួចជ្រើសរើសសត្វដែលអ្នកចង់តាម។",
+  "Un bruit court": "គេនិយាយថា",
+  "Sa faiblesse est connue.": "ដឹងចំណុចខ្សោយរបស់វាហើយ។",
+  "Mal lu : il garde son secret.": "អានខុស៖ វានៅមានអាថ៌កំបាំង។",
+  "Mal lu.": "អានខុស។",
+  "La stèle te protège": "ថ្មចារឹកការពារអ្នក",
+  "Le carnet de Nixa": "សៀវភៅរបស់ Nixa",
+  "Ouvrir le carnet": "បើកសៀវភៅ",
+  "Touche une ligne pour l'écouter.": "ចុចលើបន្ទាត់ដើម្បីស្ដាប់។",
+  "Choisir les reliques": "ជ្រើសរើសកម្លាំង",
+  "Graver une pièce": "ឆ្លាក់លើរបស់មួយ",
+  "Déplacer la gravure": "ប្ដូររបស់ឆ្លាក់",
+  "Graver": "ឆ្លាក់",
+  "Et quel mot ?": "ហើយពាក្យអ្វី?",
+  "Tes trophées": "ពានរបស់អ្នក",
+  "Ton arbre est adulte.": "ដើមឈើរបស់អ្នកធំហើយ។",
+  "Racine": "ឫស",
+  "Tronc": "ដើម",
+  "Branche": "មែក",
+  "Cime": "ចុងឈើ"
  },
  "rx": [
   [
@@ -2253,16 +2317,16 @@
    "ឈ្នះបូស #1/#2 · ការប្រកួតចុងក្រោយបើកហើយ"
   ],
   [
-   "^(\\d+) mots rendus à (.+?)\\. Un point d'Héritage à placer\\.$",
-   "ប្រគល់ពាក្យ #1 ទៅ $2 វិញហើយ។ អ្នកមានពិន្ទុកេរដំណែល ១។"
+   "^(\\d+) mots rendus à (.+?)\\. Un choix t'attend dans l'Arbre d'Héritage\\.$",
+   "ប្រគល់ពាក្យ #1 ទៅ $2 វិញហើយ។ ដើមឈើកេរដំណែលរង់ចាំអ្នក។"
   ],
   [
    "^(\\d+) mots rendus à (.+?)\\.$",
    "ប្រគល់ពាក្យ #1 ទៅ $2 វិញហើយ។"
   ],
   [
-   "^Un mot rendu à (.+?)\\. Un point d'Héritage à placer\\.$",
-   "ប្រគល់ពាក្យ ១ ទៅ $1 វិញហើយ។ អ្នកមានពិន្ទុកេរដំណែល ១។"
+   "^Un mot rendu à (.+?)\\. Un choix t'attend dans l'Arbre d'Héritage\\.$",
+   "ប្រគល់ពាក្យ ១ ទៅ $1 វិញហើយ។ ដើមឈើកេរដំណែលរង់ចាំអ្នក។"
   ],
   [
    "^Un mot rendu à (.+?)\\.$",
@@ -2403,6 +2467,34 @@
   [
    "^Vendre 1 ",
    "លក់ ១ "
+  ],
+  [
+   "^Objet (\\d+) sur (\\d+)$",
+   "របស់ទី #1 ក្នុង #2"
+  ],
+  [
+   "^Page (\\d+)$",
+   "ទំព័រទី #1"
+  ],
+  [
+   "^(\\d+) objets? à trouver$",
+   "ត្រូវរករបស់ #1"
+  ],
+  [
+   "^Rang (\\d)$",
+   "កម្រិត #1"
+  ],
+  [
+   "^(\\d) erreurs? sans dégâts$",
+   "ខុស #1 ដង ដោយមិនខាត PV"
+  ],
+  [
+   "^Essai : (.+)$",
+   "សាក៖ @1"
+  ],
+  [
+   "^Le sceau se pose après les trois essais \\((\\d)/3\\)\\.$",
+   "សាកទាំងបីសិន (#1/៣) ទើបបោះត្រាបាន។"
   ]
  ],
  "lecon": [

@@ -2,7 +2,7 @@
 // Rien n'est compté à part : chaque case lit l'état du jeu (quêtes, boss, métiers, Bastion…). Ce qui n'est pas encore
 // découvert reste « ??? ». Seule mémoire propre : c.hf = { b: cases obtenues à la dernière visite, une suite de 0 et de 1 par série ; g: pièces déjà possédées (même vendues) }.
 // Une case : { n: nom, ic, col, tx (texte à la place de l'icône), got, p: avancement 0..1, at: [fait, à faire], how, see: connue même sans l'avoir, pts }
-import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herAll, herHas, talentsOf, talentBranch, VET_CHESTS } from './game.js';
+import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone, bossDone, raidDone, dungeonOf, isA1, bLevel, bName, fac, item, mountOwned, titleOptions, rankOf, rankName, modeOf, featOpen, profOf, craftSt, craftTier, gramPts, gramGot, herHas, herOwn, herT, herN, herL, herRank, herLine, herOpen, herFull, talentsOf, talentBranch, VET_CHESTS } from './game.js';
 import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
 import { souvCount } from './souvenirs.js';
 import { icon } from './icons.js';
@@ -129,8 +129,8 @@ function montures(c, can) {
 function titleList(c) {
   const k = c.craft, X = k && D.crafts.crafts[k.id], ck = profOf(c).cooking, P = D.prof, W = titleOptions(c), ls = [], add = (t, how, see) => ls.push([t, how, !!see]), pick = (L, i) => i <= (c.memT || 0);
   if (!c.ng) { add(', Fléau des pirates', 'DELK A1 réussi', c.exam?.a1); add(', Gardien du trésor khmer', 'DELK A1, 90 points', c.exam?.a1); add(', Briseur du mur', 'DELK A2 réussi', c.exam?.a2); add(', Seigneur du Scarabée', 'DELK A2, 90 points', c.exam?.a2); }
-  add(', Vainqueur de C\'Thun', 'C\'Thun vaincu'); (D.heritage?.branches || []).forEach(b => b.t.forEach(t => t.title && add(t.title, `Arbre d'Héritage : ${t.name}`, featOpen(c, 'her'))));
-  add(', Traqueur de rares', '6 créatures rares', herHas(c, 'rare')); add(', Grand maître artisan', 'Les trois Grands œuvres', herHas(c, 'opus')); add(', Héritier d\'Azeroth', 'Arbre d\'Héritage complet', featOpen(c, 'her'));
+  add(', Vainqueur de C\'Thun', 'C\'Thun vaincu'); const HT = herT(c), cime = HT.k?.[2] && herLine(HT.l).forks[2][HT.k[2] === 'b' ? 1 : 0]; add(cime ? cime.title : '?cime', cime ? `La cime de ton Arbre d'Héritage : ${cime.name}` : 'La cime de ton Arbre d\'Héritage', featOpen(c, 'her'));
+  add(', Traqueur de rares', '6 créatures rares', herOpen(c, 'rare')); add(', Grand maître artisan', 'Les trois Grands œuvres', herOpen(c, 'opus')); add(', Héritier d\'Azeroth', 'Arbre d\'Héritage adulte', featOpen(c, 'her')); if (herHas(c, 'chron')) add(', le Chroniqueur', 'Les douze pages du carnet de Nixa', true);
   const br = talentBranch(c), tt = talentsOf(c).map(x => x.fx.title).filter(Boolean); add(tt[0] || '?spec', br ? `Le dernier talent de ta voie : ${br.name}` : 'Le dernier talent de ta voie', false);
   add(', l\'Intouchable', '3 donjons sans mourir', len(c.flawless)); add(', Gardien des reliques', '5 reliques du Gantelet', len(c.relics));
   add(', le Bluffeur', 'Les trois habitués battus trois fois aux Dés', diceOn(c)); add(', Plume du royaume', 'Les trois correspondances terminées', postOn(c)); add(', le Revanchard', '5 trophées en or', revOn(c)); add(', Stratège du Bastion', '4 campagnes gagnées', warOn(c));
@@ -146,15 +146,15 @@ function titleList(c) {
   P.inn.rep.forEach(([n, , , fx]) => fx.split('|').forEach(f => f.startsWith('title:') && add(f.slice(6), `${repName(n)} à l'auberge`, (ck.inn?.rep || 0) > 0)));
   Object.entries(P.profs).forEach(([id, x]) => { add(x.title, `150 points de ${x.name}`, featOpen(c, { firstaid: 'aid', fishing: 'fish', cooking: 'cook' }[id])); add(x.title2, `300 points de ${x.name}`, !!profOf(c)[id].artisan); });
   if (c.ng) { add(c.sex === 'f' ? ', Voleuse de mots' : ', Voleur de mots', 'Premier duel gagné'); add([', Jamais seule', ', Jamais seul', ', Mémoire de deux'].find(t => W.includes(t)) || '?fin', 'La fin de l\'histoire'); }
-  const all = new Set(ls.map(x => x[0])); W.forEach(t => !all.has(t) && ls.push([t, 'Reçu de ton ancien héros', true]));   // Nouvelle Partie+ : ce que l'ancien héros a transmis
+  const all = new Set(ls.map(x => x[0])); W.forEach(t => !all.has(t) && ls.push([t, c.ng ? 'Reçu de ton ancien héros' : 'Gagné dans l\'ancien Arbre d\'Héritage', true]));   // Nouvelle Partie+ : ce que l'ancien héros a transmis
   return ls.map(([t, how, see]) => one(t[0] === '?' ? '???' : ttl(t), 'rank', GOLD, W.includes(t), { see: see && t[0] !== '?', how, pts: 3 }));
 }
 const titres = c => [G('Titres', titleList(c), { rows: 1 })];
 function heritage(c) {
   const H = c.her || {}, U = D.units.filter(u => !isA1(u)), R = D.heritage.rares;
-  return [G('Talents d\'Héritage', herAll().map(t => one(t.name, 'e_spellbook', '#8fdc7a', herHas(c, t.id), { tx: t.icon, see: true, pts: 10, how: t.desc }))),
-    G('Rares d\'Azeroth', U.filter(u => R[u.id]).map(u => one(R[u.id][0], 'g_horned_skull', '#ff7a6a', H.rare?.[u.id], { tx: null, how: `Rôde près de l'unité ${u.code}.`, pts: 10 })), { hide: !herHas(c, 'rare') }),
-    G('Grands œuvres', D.heritage.opus.map(o => one(o.name, 'g_flat_hammer', GOLD, H.opus?.[o.id], { tx: o.ic, see: true, pts: 15, how: `Un plan ancien à déchiffrer : ${o.prof}.` })), { hide: !herHas(c, 'opus') })];
+  return [G('Ton arbre', ['l0', 'l1', 'l2', 'l3', ...(c.ng ? ['g0', 'g1', 'g2', 'g3'] : [])].map((at, i) => { const t = herOwn(c).find(x => x.at === at), g = at[0] === 'g'; return part(t ? t.name : ['La racine', 'Le tronc', 'La branche', 'La cime', 'La greffe', 'Son premier carrefour', 'Son deuxième carrefour', 'Le fruit'][i], t ? t.ic : 'g_sprout', '#8fdc7a', t ? t.r : 0, 3, { see: true, pts: 30, how: `${g ? 'Lettres' : 'Unités A2'} ${3 * +at[1] + 1} à ${3 * +at[1] + 3}. Le compte est le même pour toutes les lignées.` }); })),
+    G('Rares d\'Azeroth', U.filter(u => R[u.id]).map(u => one(R[u.id][0], 'g_horned_skull', '#ff7a6a', H.rare?.[u.id], { tx: null, how: `Rôde près de l'unité ${u.code}.`, pts: 10 })), { hide: !herOpen(c, 'rare') }),
+    G('Grands œuvres', D.heritage.opus.map(o => one(o.name, 'g_flat_hammer', GOLD, H.opus?.[o.id], { tx: o.ic, see: true, pts: 15, how: `Un plan ancien à déchiffrer : ${o.prof}.` })), { hide: !herOpen(c, 'opus') })];
 }
 
 /* ---------- Le registre complet, calculé à la demande ---------- */
@@ -173,7 +173,7 @@ export function feats(c) {
     ['ars', 'L\'Arsenal', 'e_shield', '#c97bff', () => arsenal(c, own), rankOf(c) > 0 || UI.raidsOpen(c)],
     ['mont', 'Les Montures', fac(c, { A: 'stable', H: 'wolf' }), '#e8c07a', () => montures(c, can), bLevel(c, 'stable') > 0 || D.bastion.mounts.some(m => mountOwned(c, m))],
     ['tit', 'Les Titres', 'rank', '#ffcf5a', () => titres(c), true],
-    ['her', 'L\'Héritage', 'w_oak', '#8fdc7a', () => heritage(c), featOpen(c, 'her') || !!c.her?.own?.length]
+    ['her', 'L\'Héritage', 'w_oak', '#8fdc7a', () => heritage(c), featOpen(c, 'her') || !!c.her?.own?.length || !!c.her?.t]
   ].map(([id, n, ic, col, f, on]) => ({ id, n, ic, col, on: !!on, g: f() }));
   L.forEach(ch => { ch.g.forEach(g => {
     if (!ch.on) g.hide = true;

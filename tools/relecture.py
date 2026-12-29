@@ -223,6 +223,21 @@ lots('lettres', 'សំបុត្រទាំង ១២', 'Les 12 lettres', le
 lots('scenes', 'សាច់រឿង', 'Les scènes', scenes())
 
 
+# Arbre d'Héritage (data/heritage.json) : les phrases sur les ennemis, la trousse, les contrats, les pistes, le carnet de Nixa
+def heritage():
+    X = J('heritage.json')
+    C = lambda s: s[0].upper() + s[1:]
+    for i in range(0, len(X['reads']), 16):
+        yield f'Faiblesses des ennemis {i // 16 + 1}', 'Une phrase, puis trois sens au choix. La bonne réponse est celle de la fiche.', [(r['km'], C(r['o'][0]), 'Un bruit court') for r in X['reads'][i:i + 16]]
+    yield 'La trousse', "On décrit un objet sans le nommer. Le joueur doit le reconnaitre.", [(k['km'], k['name'], 'Objet') for k in X['kit']] + [(l[0], C(l[1]), k['name']) for k in X['kit'] for l in k['l']]
+    yield 'Les contrats', 'Des clauses courtes, signées avant un donjon.', [(l, k['fr'], k['name']) for k in X['pacts'] for l in k['l']]
+    yield 'Les pistes', 'Un indice sur une créature rare.', [(v['km'], v['fr'], X['rares'][k][0]) for k, v in X['clue'].items()] + [(w[0], C(w[1]), 'Mot à graver') for w in X['words']] + [(v['km'], v['fr'], 'Le Rival, en duel') for v in X['rival'].values()]
+    yield 'Le carnet de Nixa', "Une notaire raconte sa vie, en douze pages.", [(' '.join(p['km']), p['fr'], f'Page {i + 1}') for i, p in enumerate(X['chron']['pages'])]
+
+
+lots('heritage', 'កេរដំណែល', "L'Arbre d'Héritage", heritage())
+
+
 # Questions de combat ajoutées le 29 décembre 2026 (« nv » dans data/units) : la phrase juste et son sens, puis les énoncés khmers du mode Hardcore
 def donjons():
     main, ask = [], []

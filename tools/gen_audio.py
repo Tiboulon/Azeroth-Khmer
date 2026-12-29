@@ -190,7 +190,7 @@ def collect():
                     for w in re.findall(r"\[\[(.*?)\]\]", x):
                         add(w)
             for k, x in o.items():
-                if k in ("line", "whok"):
+                if k in ("line", "whok", "ku", "vk"):   # ku, vk : textes d'interface en khmer, jamais lus
                     continue
                 walk(x, v if k != "opts" or "pick" in o or "ask" in o else "f")
         elif isinstance(o, list):

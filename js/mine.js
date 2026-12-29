@@ -166,7 +166,7 @@ function descend(c, only) {
   const takeWords = n => { const out = S.W.splice(0, n); while (out.length < n && S.weak.length) { const w = S.weak.shift(); if (!out.some(x => x.km === w.km || x.fr === w.fr)) out.push(w); } return out; };
   /* ---- comptes ---- */
   const right = (key, it) => {
-    R.ok++; let v = Math.round((8 + L * .5) * (rich ? 1 : .4));
+    R.ok++; UI.good?.(c); let v = Math.round((8 + L * .5) * (rich ? 1 : .4));
     if (key && c.errors[key]) {
       delete c.errors[key]; R.healed++; m.n++; R.rev.push(key); v *= 2;
       if (c.cls === 'warlock') c.shards = (c.shards || 0) + 1 + (talentFx(c).shardK || 0);

@@ -34,7 +34,7 @@ export function recruitUnit(c, r) {
   const hp = Math.round(((95 + L * 11) * ROLE_HP[S.role] * q + st.sta * 2) * Math.sqrt(pw));
   const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
   return { id: r.id, name: r.name, cls: r.cls, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
-    max: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), hp: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), atk: ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
+    max: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), hp: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), atk: (1 + (talentFx(c).recruitAtk || 0)) * ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
     crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
     dodge: STAT_FX.dodge(st.agi || 0), regen: STAT_FX.regen(st.spi || 0) };
 }

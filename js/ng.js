@@ -3,7 +3,7 @@
 // D.units, D.unitById et D.dungeons désignent toujours la campagne du héros joué : useCampaign(c) fait la bascule.
 // c.ng = { from, mode, trial, rival: { name, race, sex, cls, faction, level }, known, titles, mounts, craft, story, seal, tr }
 import { dimAll } from './oubli.js';
-import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal, profOf, herSync, leg } from './game.js';
+import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal, profOf, herSync, leg, herHas, herTomes } from './game.js';
 
 const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
 export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix unités ; acte 2 : douze lettres du Rival (une quête, un donjon, la lettre à compléter)
@@ -104,7 +104,7 @@ export const lateCape = c => { if (c.ng?.cc) { delete c.ng.cc; giveItem(c, 'cc',
 export function heritage(o) {
   const score = o.exam?.a2?.best ?? (o.exam?.a1?.best || 0) / 2, B = Object.fromEntries((D.bastion?.buildings || []).map(b => [b.id, o.bastion?.[b.id] || 0]).filter(([, v]) => v));
   return { copper: Math.round((2000 + 80 * score) / 100) * 100, honor: (o.pvp?.honor || 0) >> 1, bastion: B,
-    titles: titleOptions(o), mounts: (D.bastion?.mounts || []).filter(m => mountOwned(o, m)).map(m => m.id), her: [...(o.her?.own || [])], tome: o.her?.tome,
+    titles: titleOptions(o), mounts: (D.bastion?.mounts || []).filter(m => mountOwned(o, m)).map(m => m.id), her: o.her?.t?.l ? { t: JSON.parse(JSON.stringify(o.her.t)), tomes: o.her.tomes, heir: herHas(o, 'heir') ? o.her.heir : undefined } : null, herOld: [...(o.her?.own || [])], tomes: herTomes(o),
     words: Object.keys(o.mem || {}).length, craft: o.craft ? { id: o.craft.id, st: { ...o.craft.st } } : null };
 }
 // L'arme de famille se calcule d'après le héros joué : on la remet une fois qu'il est devenu le héros en cours
@@ -115,7 +115,7 @@ export function ngChar(o, { name, race, cls, sex, mode }, trial) {
     known: D.base.units.filter(u => u.quests.some(q => questDone(o, u, q))).map(u => u.id), titles: H.titles, mounts: H.mounts, craft: H.craft, story: {}, seal: {}, sv: 1 };
   if (trial) c.ng.trial = 1; passLegs(c, o);
   c.xp = xpAt(2); c.copper = H.copper; c.bastion = {}; dimAll(c, H.bastion); c.pvp.honor = H.honor; c.mats = { wood: 6, stone: 2, iron: 2, scroll: 2 };
-  if (H.her.length) c.her = { own: H.her, tome: H.tome };
+  c.ng.tomes = H.tomes; c.her = { ...(H.her ? JSON.parse(JSON.stringify(H.her)) : {}), own: H.herOld }; if (H.her) c.ng.rival.lin = H.her.t.l;
   // ce que TU sais reste : écriture, alphabet, Stèle, leçons de jeu, réglages
   c.script = cp(o.script) || {}; c.scriptSkip = !!o.scriptSkip; c.opts = { ...cp(o.opts), ...(mode === 'hard' ? { translit: false } : {}) }; c.tut = cp(o.tut); c.write = cp(o.write); c.abcSeen = cp(o.abcSeen); c.rules = cp(o.rules);
   if (o.mem) { c.mem = cp(o.mem); c.memAt = o.memAt; c.memT = o.memT; }

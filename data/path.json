@@ -416,13 +416,13 @@
   "icon": "garden",
   "color": "#6fd08a",
   "art": "Reflet-de-Lune",
-  "what": "Chaque unité A2 terminée te donne un point. L'arbre est commun à toutes les classes, et tu le garderas en Nouvelle Partie+.",
+  "what": "Une lignée pour toute la vie de ton héros : Artisan, Érudit ou Aventurier. Puis un talent sur deux à chaque carrefour. Ce que tu laisses est perdu, et ton arbre te suivra en Nouvelle Partie+.",
   "gain": [
-   "Douze talents, à débloquer tous",
-   "Des événements en plus : élites rares, stèles, donjons héroïques"
+   "Un geste à toi devant chaque donjon : préparer, lire ou parier",
+   "Glyphes, stèles, créatures rares et donjons héroïques, ouverts à toutes les lignées"
   ],
   "where": "onglet Carte, Acte 2",
-  "try": "Placer mon premier point",
+  "try": "Essayer les trois gestes",
   "when": "her",
   "old": 0
  },

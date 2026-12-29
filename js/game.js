@@ -92,7 +92,7 @@ function pathMet(c, p, lvl) {
   if (p.when === 'aart' || p.when === 'kart') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.[p.when === 'aart' ? 'firstaid' : 'cooking']?.sk || 0) >= 150;
   if (p.when === 'legs') return !!c.a2?.mode && !c.ng;
   if (p.when === 'lake') return !!c.prof?.fishing?.artisan && (c.prof.fishing.sk || 0) >= 200;
-  if (p.when === 'her') return (!!c.a2?.mode || !!c.ng) && !!D.heritage && herPts(c) > 0;
+  if (p.when === 'her') return (!!c.a2?.mode || !!c.ng) && !!D.heritage && herN(c) > 0;
   if (p.when === 'raids') return !!c.a2?.mode && levelOf(c.xp).level >= 60 && D.units.every(u => unitDone(c, u));
   return false;
 }
@@ -130,6 +130,7 @@ export function migrate(c) {
 // v0.98.3 : le Hardcore assisté n'a plus de bouton de traduction. Une unité finie sans jamais traduire comptait comme Hardcore : elle le garde.
 function sealInit(c) { [c?.a2, c?.ng].forEach(o => { if (!o || o.sv) return; o.sv = 1; Object.keys(o.seal || {}).forEach(id => { const u = D.unitById[id]; if (o.seal[id] === 1 && !o.tr?.[id] && u && unitDone(c, u)) o.seal[id] = 2; }); delete o.tr; }); }
 function migrate0(c) {
+  c.her = c.her || {};
   if (c && c.xk !== XPK) { const k = XPK / (c.xk || 1), up = v => Math.round((v || 0) * k); c.xp = up(c.xp); if (c.rested) c.rested = up(c.rested); if (c.newsXp != null) c.newsXp = up(c.newsXp); if (c.due?.xp) c.due.xp = up(c.due.xp); c.xk = XPK; }   // nouvelle échelle : même niveau, même barre
   if (c) sealInit(c);
   if (c) pathInit(c);
@@ -182,7 +183,7 @@ export function newChar(name, faction, cls, race, sex) {
     stars: {}, kills: {}, inv: [], eq: {}, errors: {}, script: {}, scriptSkip: false,
     opts: { translit: false }, dungeonsDone: 0, lastBackup: null,
     pvp: { honor: 0, tokens: 0, wins: {}, played: 0, won: 0 }, bag: {},
-    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}, recruits: [], party: [], board: null, tips: {}
+    mats: { wood: 0, stone: 0, iron: 0, scroll: 0 }, bastion: {}, mount: null, insignia: 0, open: {}, known: {}, recruits: [], party: [], board: null, tips: {}, her: {}
   };
   D.classes.classes[cls].start.forEach(k => giveItem(c, k, true));
   c.fresh = []; raceInit(c);
@@ -319,7 +320,9 @@ export function echoLate(c) {
 }
 const itemSum = it => Object.values(it?.stats || {}).reduce((a, v) => a + v, 0);
 const NGK = 1.3;   // pièces fabriquées en Nouvelle Partie+ : un tiers de force en plus, comme son butin (ngStats)
-function craftedItem(k) {
+const sured = (it, K) => K > 1 && it ? { ...it, sure: K, stats: Object.fromEntries(Object.entries(it.stats).map(([a, v]) => [a, Math.round(v * K)])) } : it;   // Main sûre : tout ce que fabrique le métier principal
+function craftedItem(k) { const c = me(), K = k !== 'hw' && !(k === 'cc' && c && leg(c, 'cout')) && c?.craft ? sureK(c) : 1; return sured(crafted0(k), K); }
+function crafted0(k) {
   if (k.startsWith('cr:')) {
     const [, id, rid, lv, q, v, old] = k.split(':'), r = D.crafts?.crafts[id]?.rec.find(x => x.id === rid); if (!r) return undefined;
     return heroIt[k] = heroIt[k] || echoed({ name: r.name, slot: r.slot, q: 2 + +q, craft: 1, stats: splitPts(budgetOf(+lv) * [.85, 1, 1.12][+q] * (old ? NGK : 1), v) }, old);
@@ -340,13 +343,15 @@ function craftedItem(k) {
 // ★ un matériau de moins, ★★ jamais moins que Rare, ★★★ rune 25 % plus forte, 2 séances de plus, un exemplaire de plus ou pièce toujours épique
 export const craftSt = (c, id) => c.craft?.st?.[id] || 0;
 // Force d'une rune, d'une huile ou d'une potion : sa qualité (commun 80 %, rare 100 %, épique 120 %), puis la rune maîtrisée ou l'alchimiste confirmé
-export const fxK = (c, r, q, st = craftSt(c, r.id)) => [.8, 1, 1.2][q] * (r.kind === 'rune' && st >= 3 ? 1.25 : 1) * (r.kind === 'tmp' && c.craft.id === 'alch' && craftTier(c) >= 2 ? 1.25 : 1);
+export const fxK = (c, r, q, st = craftSt(c, r.id)) => sureK(c) * [.8, 1, 1.2][q] * (r.kind === 'rune' && st >= 3 ? 1.25 : 1) * (r.kind === 'tmp' && c.craft.id === 'alch' && craftTier(c) >= 2 ? 1.25 : 1);
 const FLAT = { shieldStart: 1, elim: 1 };   // tout ou rien : la qualité n'y change rien
 export const craftFlat = r => Object.keys(r.fx || {}).every(k => FLAT[k]);
 export const fxAt = (c, r, q, st = craftSt(c, r.id)) => Object.fromEntries(Object.entries(r.fx || {}).map(([k, v]) => [k, k === 'elim' ? (r.kind === 'rune' && st >= 3 ? 2 * v : v) : FLAT[k] ? v : k === 'time' ? Math.round(v * fxK(c, r, q, st) * 10) / 10 : v * fxK(c, r, q, st)]));
 // Séances d'une huile, d'un élixir… : 4, une de plus ou de moins selon la qualité quand l'effet est tout ou rien, 2 de plus maîtrisée, 1 de plus avec « Huile longue »
 export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0) + (r.kind === 'tmp' && echoPair(c)?.on === 'sess' && echoLv(c) ? echoPair(c).v[echoLv(c) - 1] : 0);
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
+// l'effet de l'huile, de l'élixir ou de la retouche en cours
+export const craftTmp = c => { const k = c.craft, r = k?.tmp && k.tmp.left >= 0 && D.crafts?.crafts[k.id]?.rec.find(x => x.id === k.tmp.id); return r?.fx ? fxAt(c, r, k.tmp.q) : null; };
 export function craftFx(c) {
   const k = c.craft, m = k && D.crafts?.crafts[k.id], from = leg(c, 'alch') ? [{ phoenix: 1 }] : leg(c, 'ench') ? [{ crusRune: 1 }] : leg(c, 'cout') ? [{ sellK: .5 }] : []; if (!m) return from;
   const o = [...from], rec = id => m.rec.find(r => r.id === id), t = craftTier(c), b = c.bag || {};
@@ -440,6 +445,7 @@ export function stats(c) {
   Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
   setBonuses(c).forEach(([b]) => Object.entries(b).forEach(([s, v]) => { if (s !== 'fx') { const k = s === 'main' ? mainStat(c) : s; t[k] = (t[k] || 0) + v; } }));   // sets de raid
   const ec = echoStats(c); if (ec) t[ec[0] === 'main' ? mainStat(c) : ec[0]] += ec[1];   // réminiscence : huile en cours et runes posées
+  const hp = heirPts(c); if (hp) { t[mainStat(c)] += hp; t.sta += hp; }   // pièce de lignée (Héritage)
   const L = levelOf(c.xp).level;
   t.sta += 2 + L; t[mainStat(c)] += 2 + L; t.spi += 1 + Math.floor(L / 5);
   return t;
@@ -685,8 +691,8 @@ export function titleOptions(c) {
   if (t.includes('tb')) o.push(', Gardien du trésor khmer');
   const t2 = c.exam?.a2?.tiers || []; if (t2.includes('pass')) o.push(', Briseur du mur'); if (t2.includes('tb')) o.push(', Seigneur du Scarabée');
   if (c.kills?.['aq40.cthun']) o.push(', Vainqueur de C\'Thun');
-  (D.heritage?.branches || []).forEach(b => b.t.forEach(t => t.title && c.her?.own?.includes(t.id) && o.push(t.title)));
-  if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if ((c.her?.own?.length || 0) >= 12) o.push(', Héritier d\'Azeroth');
+  (D.heritage?.lines || []).forEach(l => l.forks[2].forEach(t => (herHas(c, t.id) || D.heritage.oldTitles[t.id] && c.her?.own?.includes(t.id)) && o.push(t.title)));
+  if (Object.keys(c.her?.rare || {}).length >= 6) o.push(', Traqueur de rares'); if (Object.keys(c.her?.opus || {}).length >= 3) o.push(', Grand maître artisan'); if (herFull(c) && (c.her?.t?.l || (c.her?.own?.length || 0) >= 12)) o.push(', Héritier d\'Azeroth'); if ((c.her?.chr?.r || 0) >= 12) o.push(', le Chroniqueur');
   talentsOf(c).forEach(x => x.fx.title && o.push(x.fx.title));
   if (Object.keys(c.flawless || {}).length >= 3) o.push(", l'Intouchable");
   if (c.dice4?.all) o.push(', le Bluffeur'); if (D.b4?.post && D.b4.post.pals.every(p => c.post4?.done?.[p.id])) o.push(', Plume du royaume'); if (Object.keys(c.gold || {}).length >= 5) o.push(', le Revanchard'); if ((c.warn || 0) >= 4) o.push(', Stratège du Bastion');
@@ -871,7 +877,7 @@ export function mountOwned(c, m) {
   if (n.effort) return !!c.we?.gong;   // Effort de guerre : 30 caisses, puis le gong
   if (n.rank) return rankOf(c) >= n.rank;
   if (n.win) return !!c.pvp.wins[n.win];
-  if (n.her) return n.her === 'all' ? (c.her?.own?.length || 0) >= 12 : Object.keys(c.her?.rare || {}).length >= 12;
+  if (n.her) return n.her === 'all' ? herFull(c) && (!!c.her?.t?.l || (c.her?.own?.length || 0) >= 12) : Object.keys(c.her?.rare || {}).length >= 12;
   if (n.exam) return (c.exam?.[n.exam]?.tiers || []).includes(n.tier);
   return false;
 }
@@ -966,27 +972,68 @@ export function talentsCheck(c) {
   if (!ok) c.talents = []; else c.talents = keep;
   return ok;
 }
-export const respecCost = c => levelOf(c.xp).level * 20;
-export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
+export const respecCost = c => Math.min(5, 1 + (c.respec || 0)) * 10000;   // 1 pièce d'or, puis une de plus à chaque fois, 5 au plus
+export function resetTalents(c) { const cost = respecCost(c); if (!(c.talents || []).length || c.copper < cost) return false; c.copper -= cost; c.respec = (c.respec || 0) + 1; c.talents = []; if (c.titleSel && !titleOptions(c).includes(c.titleSel)) delete c.titleSel; return true; }
 const TFX0 = { restK: 0, mailK: 0, sellK: 0, slot: null, hp: 0, crit: 0, dodge: 0, regen: 0, okHeal: 0, xp: 0, between: 0, potion: 0, dmgIn: 0, time: 0, elim: 0, extraCharge: 0, rage: 0, energy: 0, bgIn: 0, bgOut: 0, firstErr: 0, firstCut: 0, shieldStart: 0, heal25: 0, healLow: 0, cheatDeath: 0, opener: 0, execute: 0, double: 0, dot: 0, ignoreErr: '' };
-/* ---------- Arbre d'Héritage (partie A2) : un point par unité A2 terminée ---------- */
-export const herAll = () => (D.heritage?.branches || []).flatMap(b => b.t.map((t, i) => ({ ...t, b: b.id, i })));
-export const herPts = c => { const n = D.units.filter(u => !isA1(u) && unitDone(c, u)).length; if (!c.ng) return n; c.ng.h0 ??= (c.her?.own || []).length; return Math.min(herAll().length || 12, c.ng.h0 + n); };   // NP+ : les talents hérités, plus un point par lettre
-export const herHas = (c, id) => !!c.her?.own?.includes(id);
-export const herFree = c => Math.max(0, herPts(c) - (c.her?.own?.length || 0));
-export function herState(c, id) {
-  const L = herAll(), t = L.find(x => x.id === id); if (herHas(c, id)) return 'on';
-  const prev = t.i === 0 || herHas(c, L.find(x => x.b === t.b && x.i === t.i - 1).id), other = L.filter(x => x.b !== t.b && herHas(c, x.id)).length;
-  return prev && (!t.bridge || other >= 2) && herFree(c) > 0 ? 'open' : '';
+/* ---------- Arbre d'Héritage (data/heritage.json, écrans dans js/lineage.js) ----------
+   Une lignée, puis un talent sur deux à trois carrefours : rien ne se rend, et le reste est perdu pour ce héros.
+   Une unité sur trois ouvre un choix, les deux suivantes le font grandir (rangs 1 à 3). En Nouvelle Partie+, l'arbre est adulte
+   et chaque lettre nourrit une greffe : une seconde lignée, sans sa cime, puis un fruit propre au mariage des deux.
+   c.her.t = { l: lignée, k: ['a' ou 'b' à chaque carrefour], g: greffe, gk: [ses deux carrefours] } ; c.her.own : talents de l'arbre d'avant la v0.145 (titres). */
+export const herLine = id => (D.heritage?.lines || []).find(l => l.id === id) || null;
+export const herT = c => c?.her?.t || {};
+const a2Done = c => D.units.filter(u => !isA1(u) && unitDone(c, u)).length;
+export const herN = c => !D.heritage ? 0 : c.ng ? 12 : Math.min(12, a2Done(c));       // unités de l'acte 2 qui nourrissent l'arbre
+export const herL = c => c.ng && D.heritage ? Math.min(12, a2Done(c)) : 0;             // lettres qui nourrissent la greffe
+export const herRank = (n, i) => Math.max(0, Math.min(3, n - 3 * i));                  // rang de l'étage i (0 : racine… 3 : cime)
+export const herFork = (l, i, k) => herLine(l)?.forks[i - 1]?.[k === 'b' ? 1 : 0] || null;
+// Les talents du héros, avec leur rang. Calculé souvent (talentFx) : gardé tant que rien n'a changé
+let HC = null;
+export function herOwn(c) {
+  const t = herT(c); if (!t.l || !D.heritage) return [];
+  const key = [c.id, D.units === D.base?.units, Object.keys(c.stars || {}).length, Object.keys(c.kills || {}).length, Object.keys(c.ng?.letters || {}).length, t.l, t.k, t.g, t.gk].join('|'); if (HC?.key === key) return HC.L;
+  const n = herN(c), g = herL(c), L = [], put = (T, r, at) => T && r > 0 && L.push({ ...T, r, at });
+  put(herLine(t.l).root, herRank(n, 0), 'l0'); [1, 2, 3].forEach(i => t.k?.[i - 1] && put(herFork(t.l, i, t.k[i - 1]), herRank(n, i), 'l' + i));
+  if (t.g) { put(herLine(t.g).root, herRank(g, 0), 'g0'); [1, 2].forEach(i => t.gk?.[i - 1] && put(herFork(t.g, i, t.gk[i - 1]), herRank(g, i), 'g' + i)); put(D.heritage.fruits[`${t.l}>${t.g}`], herRank(g, 3), 'g3'); }
+  HC = { key, L }; return L;
 }
+export const herHas = (c, id) => herOwn(c).find(t => t.id === id)?.r || 0;             // rang du talent, 0 s'il n'est pas à ce héros
+export const herV = (c, id) => { const t = herOwn(c).find(x => x.id === id); return t ? t.n[t.r - 1] : 0; };
+// Les choix qui attendent : la lignée, un carrefour, la greffe et ses deux carrefours
+export function herTodo(c) {
+  const t = herT(c), n = herN(c), g = herL(c), o = []; if (!n) return o;
+  if (!t.l) return [{ k: 'l', i: 0 }];
+  for (let i = 1; i < 4; i++) if (herRank(n, i) > 0 && !t.k?.[i - 1]) { o.push({ k: 'k', i }); break; }   // dans l'ordre
+  if (g && !t.g) o.push({ k: 'g', i: 0 });
+  if (t.g) for (let i = 1; i < 3; i++) if (herRank(g, i) > 0 && !t.gk?.[i - 1]) { o.push({ k: 'gk', i }); break; }
+  return o;
+}
+export function herPick(c, k, v, i = 0) {   // un choix est définitif
+  if (!herTodo(c).some(x => x.k === k && x.i === i)) return false; const h = c.her = c.her || {}, t = h.t = h.t || {};
+  if (k === 'l') t.l = v; else if (k === 'g') { if (v === t.l) return false; t.g = v; } else { const a = t[k] = t[k] || []; a[i - 1] = v; }
+  if (k === 'l' && c.ng && !c.ng.rival.lin) c.ng.rival.lin = v;
+  if (herHas(c, 'tome') && !h.tomes?.length) h.tomes = [h.tome || 'xp'];
+  return true;
+}
+// Les activités : ouvertes à tous, unité après unité
+export const herOpen = (c, k) => (!!c.ng || !!c.a2?.mode) && herN(c) >= (D.heritage?.open[k] || 99);
+export const herFull = c => herN(c) >= 12;
 // tomes de la Bibliothèque vivante : unités A2 à 15 étoiles sur 15
-export const herTomes = c => D.units.filter(u => !isA1(u) && u.quests.every(q => (c.stars[`${u.id}.${q.id}`] || 0) >= 3)).length;
+// En Nouvelle Partie+, ceux de l'ancien héros suivent : comptés au départ (c.ng.tomes), ou chez lui s'il était déjà parti
+const tomesIn = (c, L) => L.filter(u => !isA1(u) && u.quests.every(q => (c.stars[`${u.id}.${q.id}`] || 0) >= 3)).length;
+export const herTomes = c => !c.ng ? tomesIn(c, D.base?.units || D.units) : c.ng.tomes ?? (o => o ? tomesIn(o, D.base?.units || D.units) : 0)(S.chars.find(x => x.id === c.ng.from));
 export const TOMES = { xp: ['XP', n => ({ xp: .005 * n }), n => `+${(n / 2).toLocaleString('fr-FR')} % d'XP`], crit: ['Critique', n => ({ crit: .0025 * n }), n => `+${(n / 4).toLocaleString('fr-FR')} % de coups critiques`], hp: ['Endurance', n => ({ hp: .0075 * n }), n => `+${(n * .75).toLocaleString('fr-FR')} % de points de vie`], regen: ['Second souffle', n => ({ regen: .02 * n }), n => `+${n * 2} % de points de vie rendus par bonne réponse`] };
+// Pièce de lignée : la gravure tient à un emplacement, et ne dépasse jamais un point tous les cinq niveaux
+export const heirPts = c => { const h = c.her?.heir; return h && h.s && c.eq?.[h.s] ? Math.min(h.n || 0, herV(c, 'heir'), Math.ceil(levelOf(c.xp).level / 5)) : 0; };
+const sureK = c => 1 + (c?.her?.t ? herV(c, 'sure') : 0);   // Main sûre
+// Ce qui ne vaut que pendant une traversée (c.dflags) : objets de la trousse et trophées
+export const herKit = (c, did) => { const f = c.dflags; return f && f.did === did && f.lk ? [...f.lk.map(id => D.heritage.kit.find(x => x.id === id)?.fx), ...(f.tro || []).map(id => D.heritage.pacts.find(x => x.id === id)?.tro.fx)].filter(Boolean) : []; };
+export const herPacts = (c, did) => (c.dflags?.did === did && c.dflags.pact) || [];
 function herFx(c) {
-  if (!c.her?.own?.length || !D.heritage) return [];
-  const out = herAll().filter(t => t.fx && herHas(c, t.id)).map(t => t.fx);
-  if (herHas(c, 'tome') && TOMES[c.her.tome]) out.push(TOMES[c.her.tome][1](herTomes(c)));
-  if (c.ng && c.her.own.length >= 12) out.push({ xp: .05 });   // arbre complet : promis pour la Nouvelle Partie+
+  if (!D.heritage || !c.her) return []; const out = [], own = herOwn(c), v = t => t.n[t.r - 1];
+  own.forEach(t => { const x = { brash: { brash: v(t) }, vet: { hp: v(t) }, sage: { sageBtn: v(t) }, redeem: { redeemBtn: v(t) }, call: { heroCall: v(t) }, last: { lastBreath: v(t) }, camp: { recruitHp: v(t), recruitAtk: v(t) }, joker: { jokerBtn: 1 } }[t.id]; if (x) out.push(x);
+    if (t.id === 'tome') { const n = herTomes(c); (c.her.tomes || []).slice(0, v(t)).forEach(k => TOMES[k] && out.push(TOMES[k][1](n))); } });
+  if (c.ng && herFull(c)) out.push({ xp: .05 });   // arbre adulte : promis pour la Nouvelle Partie+
   if (c.her.swift === new Date().toDateString()) out.push({ time: 2 });   // parchemin de rapidité (Sac de l'aventurier)
   return out;
 }
