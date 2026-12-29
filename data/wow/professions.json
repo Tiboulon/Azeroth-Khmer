@@ -425,7 +425,7 @@
       "n": 4,
       "id": "rod",
       "name": "Canne à pêche solide",
-      "desc": "1 lancer de plus par jour"
+      "desc": "1 lancer de plus par jour ; au moulinet, {canne:rod}"
     },
     {
       "n": 8,
@@ -438,7 +438,7 @@
       "id": "turtle",
       "name": "Canne de Nat Pagle et monture Tortue de mer",
       "title": ", Chevaucheur de tortue",
-      "desc": "toutes les espèces en version shiny"
+      "desc": "toutes les espèces en version shiny ; au moulinet, {canne:turtle}"
     }
   ],
   "pantry": {
@@ -644,7 +644,7 @@
       [
         80,
         "Grande canne à pêche en fer",
-        "+5 % d'Inspiration en Pêche ; au moulinet, la prise monte 12 % plus vite et l'aiguille va 15 % plus vite",
+        "+5 % d'Inspiration en Pêche ; au moulinet, {canne:rod2}",
         "rod2"
       ],
       [
@@ -674,7 +674,7 @@
       [
         300,
         "Canne à pêche en arcanite et titre « Exalté de l'auberge »",
-        "+5 % d'Inspiration en Pêche ; au moulinet, la prise et l'aiguille vont 25 % plus vite",
+        "+5 % d'Inspiration en Pêche ; au moulinet, {canne:rod3}",
         "rod3|title:, Exalté de l'auberge"
       ]
     ],
@@ -1628,5 +1628,625 @@
       "lore": "Keefer l'a cherché toute sa vie sur cette côte. On raconte qu'il l'a relâché le jour où il l'a enfin attrapé.",
       "sea": true
     }
-  ]
+  ],
+  "butin": {
+    "a1-00": {
+      "t": [
+        "linen"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a1-01": {
+      "t": [
+        "linen"
+      ],
+      "A": {
+        "v": [
+          "boar",
+          "murloc"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar",
+          "murloc"
+        ],
+        "r": []
+      }
+    },
+    "a1-02": {
+      "t": [
+        "linen"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": []
+      }
+    },
+    "a1-03": {
+      "t": [
+        "linen"
+      ],
+      "A": {
+        "v": [
+          "boar",
+          "murloc"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "kodo",
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a1-04": {
+      "t": [
+        "linen"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar",
+          "kodo"
+        ],
+        "r": []
+      }
+    },
+    "a1-05": {
+      "t": [
+        "linen",
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "a1-06": {
+      "t": [
+        "linen",
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "a1-07": {
+      "t": [
+        "linen",
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": []
+      }
+    },
+    "a1-08": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": []
+      }
+    },
+    "a1-09": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "prahok"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "a1-10": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar",
+          "kodo"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "a2-01": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": []
+      }
+    },
+    "a2-02": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "a2-03": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a2-04": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a2-05": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "a2-06": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "a2-07": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a2-08": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "a2-09": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "a2-10": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": []
+      }
+    },
+    "a2-11": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "a2-12": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "r-mc": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": []
+      }
+    },
+    "r-ony": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "r-zg": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "prahok"
+        ]
+      },
+      "H": {
+        "v": [
+          "murloc"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    },
+    "r-bwl": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "boar"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      },
+      "H": {
+        "v": [
+          "boar"
+        ],
+        "r": [
+          "dragonegg"
+        ]
+      }
+    },
+    "r-aq40": {
+      "t": [
+        "wool"
+      ],
+      "A": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      },
+      "H": {
+        "v": [
+          "kodo"
+        ],
+        "r": [
+          "prahok"
+        ]
+      }
+    }
+  },
+  "moulinet": [
+    {
+      "need": 2.4,
+      "zone": 0.32,
+      "tens": 0.5,
+      "cap": 1,
+      "vit": 0.55,
+      "coup": 0.15,
+      "tous": 3.4
+    },
+    {
+      "need": 3.2,
+      "zone": 0.285,
+      "tens": 0.38,
+      "cap": 0.85,
+      "vit": 0.7,
+      "coup": 0.22,
+      "tous": 2.8
+    },
+    {
+      "need": 4.0,
+      "zone": 0.25,
+      "tens": 0.28,
+      "cap": 0.7,
+      "vit": 0.85,
+      "coup": 0.28,
+      "tous": 2.2
+    },
+    {
+      "need": 4.8,
+      "zone": 0.215,
+      "tens": 0.2,
+      "cap": 0.6,
+      "vit": 1,
+      "coup": 0.32,
+      "tous": 1.8
+    },
+    {
+      "need": 5.6,
+      "zone": 0.18,
+      "tens": 0.145,
+      "cap": 0.5,
+      "vit": 1.1,
+      "coup": 0.36,
+      "tous": 1.5
+    }
+  ],
+  "cannes": {
+    "tension": [
+      3,
+      12
+    ],
+    "list": [
+      {
+        "id": "rod",
+        "name": "Canne à pêche solide"
+      },
+      {
+        "id": "rod2",
+        "name": "Grande canne à pêche en fer",
+        "prise": 12,
+        "trait": 15
+      },
+      {
+        "id": "rod3",
+        "name": "Canne à pêche en arcanite",
+        "prise": 25,
+        "trait": 25
+      },
+      {
+        "id": "turtle",
+        "name": "Canne de Nat Pagle",
+        "prise": 25,
+        "trait": 25
+      }
+    ]
+  }
 }

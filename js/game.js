@@ -23,6 +23,7 @@ export async function loadData() {
   Object.assign(D, { b4, mine, souls, effort, souv, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
+  if (prof?.cannes) { const T = s => s && s.replace(/\{canne:(\w+)\}/g, (_, id) => rodText(id)); prof.inn.rep.forEach(r => { r[2] = T(r[2]); }); prof.journal.forEach(x => { x.desc = T(x.desc); }); }
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
   // Compréhension écrite (ce) et orale (co) de chaque quête : un document, plusieurs questions, ajoutées à la fin de la leçon
@@ -989,6 +990,18 @@ export function syncVoidwalker(c) {
   if (!has && v) { c.voidQ = v.q; Object.keys(v.eq).forEach(s => delete v.eq[s]); c.recruits = c.recruits.filter(r => r !== v); c.party = (c.party || []).filter(id => id !== 'void'); }
 }
 
+/* ---------- Cannes à pêche (« cannes » et « moulinet » dans professions.json) ---------- */
+// La tension monte moins vite avec chaque canne : la baisse s'étale de la première à la dernière. Ajouter une canne à la liste redistribue tout.
+const rodTens = i => { const { tension: [a, b], list } = D.prof.cannes; return Math.round(a + (b - a) * i / Math.max(1, list.length - 1)); };
+export const rodList = c => D.prof.cannes.list.map((x, i) => ({ ...x, tens: rodTens(i), own: !!profOf(c).fishing[x.id] }));
+const rodBits = x => [x.prise && `la prise monte ${x.prise} % plus vite`, x.trait && `l'aiguille va ${x.trait} % plus vite`, `la tension monte ${x.tens} % moins vite`].filter(Boolean);
+export const rodShort = x => [x.prise && `prise +${x.prise} %`, x.trait && `aiguille +${x.trait} %`, `tension −${x.tens} %`].filter(Boolean).join(', ');
+function rodText(id) { const i = D.prof.cannes.list.findIndex(x => x.id === id), B = rodBits({ ...D.prof.cannes.list[i], tens: rodTens(i) }); return B.length > 1 ? `${B.slice(0, -1).join(', ')} et ${B.at(-1)}` : B[0]; }
+// Ce que donnent les cannes du héros : le meilleur de chacune
+export const rodOf = c => rodList(c).filter(x => x.own).reduce((a, x) => ({ name: x.name, prise: Math.max(a.prise, x.prise || 0), trait: Math.max(a.trait, x.trait || 0), tens: Math.max(a.tens, x.tens) }), { name: '', prise: 0, trait: 0, tens: 0 });
+// Le combat contre un poisson : selon sa rareté, et ses propres réglages s'il en a (« mou »)
+export const reelOf = f => ({ ...(D.prof.moulinet[f.rar] || D.prof.moulinet.at(-1)), ...f.mou });
+
 /* ============ Métiers (secondaires : Secourisme, Pêche, Cuisine) ============ */
 // métiers secondaires : ouverts tôt (niveau 3), pour farmer dès les premiers donjons ; les principaux viendront avec le Bastion
 export const profOpen = c => !!D.prof && featOpen(c, 'aid');
@@ -1011,26 +1024,42 @@ export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a
 // au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
 // un plat = 4 séances (5 avec la Marmite du chef) : chaque leçon, révision ou combat (boss compris) en coûte une
 export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
+// Composants de chaque région : t = étoffes, v = viandes (la première tombe plus souvent), r = trouvailles rares, chez les boss seulement
+export const CLOTH = ['linen', 'wool'], RARE_P = .4;
+export function regionLoot(c, u) { const b = D.prof?.butin?.[u.id], x = b?.[c.faction] || b?.A; return { t: b?.t || ['linen'], v: x?.v || [], r: x?.r || [] }; }
+const lootUnits = c => { const a2 = c.a2?.mode || c.ng?.duel; return [...D.units, ...(a2 ? D.raidUnits || [] : [])].filter(u => a2 || u.id.startsWith('a1')); };
+// Carnet de récolte : { composant: [régions où on l'a trouvé] }. Au premier passage, on y note les régions déjà finies.
+export function lootSeen(c) {
+  const p = profOf(c); if (p.src) return p.src; const S = p.src = {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');
+  lootUnits(c).forEach(u => { const R = regionLoot(c, u), did = fac(c, u.dungeon), B = D.dungeons[did]?.bosses || [], all = B.length > 0 && B.every(b => c.kills[`${did}.${b.id}`]); if (u.raid ? !all : !u.quests.every(q => c.stars[`${u.id}.${q.id}`])) return; R.t.forEach(k => put(k, u.id)); if (cook) { R.v.forEach(k => put(k, u.id)); if (all) R.r.forEach(k => put(k, u.id)); } });
+  return S;
+}
+// Où trouver ce composant : les régions notées, et combien d'autres restent à découvrir. how : v = souvent, w = parfois, r = chez les boss
+export function lootWhere(c, k) {
+  const S = lootSeen(c)[k] || [], L = lootUnits(c).map(u => { const R = regionLoot(c, u), i = R.v.indexOf(k); return { u, how: R.r.includes(k) ? 'r' : R.t.includes(k) ? (R.t.length > 1 ? 'w' : 'v') : i === 0 ? 'v' : i > 0 ? 'w' : '' }; }).filter(x => x.how);
+  const known = L.filter(x => S.includes(x.u.id)); return { known, left: L.length - known.length };
+}
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
 export function profLoot(c, kind, u) {
   const craft = craftMats(c, { quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0, moded(u));   // matériaux du métier principal
   if (!profOpen(c)) return { got: {}, recipe: null, craft };
   const cookOn = featOpen(c, 'cook');   // pas d'ingrédients tant que la Cuisine n'est pas ouverte
-  const idx = u.raid ? 99 : D.units.indexOf(u), got = {}, add = (k, n = 1) => { if (!cookOn && !['linen', 'wool'].includes(k)) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; };
-  const cloth = () => idx >= 8 ? 'wool' : idx >= 5 && Math.random() < .5 ? 'wool' : 'linen';
-  const meat = () => { const r = Math.random(); return r < .45 ? 'boar' : r < .75 ? 'murloc' : 'kodo'; };
+  // chaque région a ses composants (« butin » dans professions.json) ; un composant trouvé est noté au carnet de récolte
+  const R = regionLoot(c, u), S = lootSeen(c), neu = [], got = {}, add = (k, n = 1) => { if (!k || (!cookOn && !CLOTH.includes(k))) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; const L = S[k] = S[k] || []; if (!L.includes(u.id)) { L.push(u.id); neu.push(k); } };
+  const cloth = () => R.t[Math.floor(Math.random() * R.t.length)];
+  const meat = () => R.v[R.v.length > 1 && Math.random() < .35 ? 1 : 0];
   if (kind === 'quest') { if (Math.random() < .55) add(cloth()); if (Math.random() < .3) add(meat()); }
   if (kind === 'elite') { add(cloth(), 1 + (Math.random() < .5)); if (Math.random() < .6) add(meat()); }
   let recipe = null;
   if (kind === 'boss') {
     add(cloth(), 2); if (Math.random() < .5) add(meat());
-    if (Math.random() < .1) add('dragonegg'); if (Math.random() < .1) add('prahok');
+    R.r.forEach(k => { if (Math.random() < RARE_P) add(k); });
     const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
     if (cookOn && hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
   }
-  return { got, recipe, craft };
+  return { got, recipe, craft, neu, zone: fac(c, u.zone) };
 }
 export const profLootText = L => {
   const parts = Object.entries(L.got).map(([k, n]) => `${n > 1 ? n + ' × ' : ''}${D.prof.mats[k]?.name || k}`);
-  return (L.craft || '') + (parts.length ? `<p class="small">🧺 Métiers : ${parts.join(', ')}.</p>` : '') + (L.recipe ? `<p class="small" style="color:#ffb03a">📜 Recette trouvée : <b>${L.recipe.name}</b> (Cuisine) !</p>` : '');
+  return (L.craft || '') + (parts.length ? `<p class="small">🧺 Métiers : ${parts.join(', ')}.</p>` : '') + (L.neu?.length ? `<p class="small" style="color:#ffd24a">Carnet de récolte : ${L.neu.map(k => D.prof.mats[k].name).join(', ')}, ${L.zone}.</p>` : '') + (L.recipe ? `<p class="small" style="color:#ffb03a">📜 Recette trouvée : <b>${L.recipe.name}</b> (Cuisine) !</p>` : '');
 };

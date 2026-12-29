@@ -24,7 +24,7 @@ import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
-import { setProfUI, profView, wireProf, profAttente, firstAidReview, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
+import { setProfUI, profView, wireProf, profAttente, firstAidReview, regionHTML, wireRegion, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
@@ -113,7 +113,7 @@ async function boot() {
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
-  setProfUI({ effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);
@@ -1720,12 +1720,12 @@ function unitView(id) {
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
     ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}
     <div class="btiles"><button class="btl hz" data-lex>${icon('w_bookshelf', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
-    <div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
+    ${regionHTML(c, u)}<div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
     <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
     ${u.letter ? '' : `${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}`}
     ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : dOpen ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !dOpen, tag: 'Donjon', title: esc(dung.name), sub: relicGot(c, did) ? '★ Conquis à 100 %' : dOpen ? `${dn}/${dung.bosses.length} boss vaincus${c.flawless?.[did] ? ' · Gantelet ouvert' : ''}` : u.letter ? 'Termine la quête pour entrer' : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : dOpen ? '' : lockNd() }) : ''}
     ${u.letter ? stepHTML('data-letter', { nd: icon('g_envelope', { frame: false, size: 22, color: '#e9d49a' }), st: `big ${eDone ? 'ok' : dn === dung.bosses.length ? 'now' : 'off'}`, col: '#e9d49a', dis: dn < dung.bosses.length, tag: 'La lettre', title: 'Rends-lui ses mots', sub: eDone ? 'Complète · à relire et à réécouter' : dn === dung.bosses.length ? `${letterHoles(u)} mot${letterHoles(u) > 1 ? 's' : ''} à remettre à sa place` : 'Elle t\'attend au fond du donjon', right: eDone ? okNd() : dn === dung.bosses.length ? '' : lockNd() }) : ''}</div>` + tabsHTML();
-  wireLore(); wirePace(c);
+  wireLore(); wirePace(c); wireRegion(c);
   $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { if (!isA1(u) && !c.ng) return a2View(); tab = 'map'; hub(); };
@@ -3737,10 +3737,11 @@ function raidView(id) {
     ${loreHTML(esc(d.story), !k)}
     ${r.set ? setPanel(c, setIdOf(c, r)) : ''}
     ${ok ? herDoorHTML(c, id, u) + bandageHTML(c, id, maxHP(c)) + dungeonFoodHTML(c) : ''}
+    ${ok ? regionHTML(c, u) : ''}
     <div class="steps">${!r.quest || c.ng ? '' : stepHTML('data-acc', { nd: st ? okNd() : icon('quest', { frame: false, size: 22, color: '#ffd24a' }), st: `big ${st ? 'ok' : 'now'}`, col: '#ffd24a', tag: 'Quête d\'accès', title: esc(r.quest.title), sub: `${esc(fac(c, r.quest.giver))} · ${r.quest.items.length} questions`, right: st ? starsHTML(st) : '' })}
     ${d.bosses.map((b, i) => { const done = bossDone(c, id, b), open = ok && prev; prev = done;
       return stepHTML(`data-b="${i}"`, { nd: done ? icon('trophy', { frame: false, size: 22, color: '#ffd24a' }) : icon('boss', { frame: false, size: 22, color: open ? t.c || '#e05b4b' : 'var(--muted)' }), st: `big ${done ? 'ok' : open ? 'now' : 'off'}`, col: t.c || '#e05b4b', dis: !open, title: esc(b.name), sub: `${esc(b.skill)} · ${b.n} coups · ${esc(b.mechanic.name)}`, right: done ? okNd() : open ? '' : lockNd() }); }).join('')}</div>` + tabsHTML();
-  wireLore();
+  wireLore(); wireRegion(c);
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
   $('[data-back]').onclick = () => { if (!c.ng) return a2View(); tab = 'map'; hub(); };
   $('[data-acc]')?.addEventListener('click', () => startQuest(u, r.quest));

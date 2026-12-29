@@ -3,6 +3,20 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.137.0 — Le carnet de récolte
+*29 décembre 2026*
+
+- Chaque région a maintenant ses propres composants : étoffes, viandes, et trouvailles rares chez les boss. Avant, les viandes tombaient au hasard, avec les mêmes chances partout.
+- Carnet de récolte, dans Métiers, page Réserve : un composant trouvé y est noté avec sa région. Touche une région pour y aller. Les régions que tu as déjà finies y sont notées d'avance.
+- Une recette à laquelle il manque un ingrédient propose « Où en trouver ? ». La page d'une région montre ce que tu y as déjà récolté.
+- Pêche : chaque canne fait monter la tension moins vite. 3 % avec la Canne à pêche solide, 6 % avec la Grande canne en fer, 9 % avec la Canne en arcanite, 12 % avec la Canne de Nat Pagle.
+- Pêche : la Canne de Nat Pagle n'avait aucun effet. Elle accélère maintenant la prise et l'aiguille de 25 %.
+- À l'entrée d'un donjon, chaque plat affiche son effet. Le toucher rappelle ce qu'il fait et sa durée, puis tu choisis de manger ou non. L'effet du plat en cours reste affiché.
+- Une vraie tête de dragon sur les couvertures du Sanctuaire d'Atal'Hakkar et du Pic Rochenoire supérieur.
+- Combats où l'énoncé s'efface (Cauchemar d'Eranikus et dix autres épreuves) : le texte précise que seules certaines questions sont touchées, qu'un bandeau te prévient, et jamais en dictée ni en écoute.
+- A2-02 : ទីងងឹត, « le noir, un endroit sombre », est ajouté au lexique.
+- Livre des règles : deux pages nouvelles, « Le moulinet et les cannes » et « Le carnet de récolte ».
+
 ## 0.136.3 — Phrases d'Enchantement et huiles plus claires
 *29 décembre 2026*
 

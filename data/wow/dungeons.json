@@ -311,7 +311,7 @@
     "mechanic": {
      "id": "nova",
      "name": "Terreur nocturne",
-     "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. La question s'efface dès que tu as eu le temps de la lire : mémorise-la !",
+     "desc": "Un chrono à chaque question : 30 secondes au moins, plus si elle est longue. À certaines, un bandeau te prévient et l'énoncé s'efface : mémorise-le !",
      "fade": 4
     },
     "loot": [
@@ -1712,11 +1712,11 @@
     "mechanic": {
      "id": "fade",
      "name": "Cauchemar",
-     "desc": "La phrase de la question s'efface comme un rêve dès que tu as eu le temps de la lire : réponds de mémoire.",
+     "desc": "À certaines questions, un bandeau te prévient : l'énoncé va s'effacer comme un rêve. Lis-le, puis réponds de mémoire. Jamais en dictée ni en écoute.",
      "sec": 6,
      "km": {
       "name": "សុបិនអាក្រក់",
-      "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
+      "desc": "សំណួរខ្លះ ពេលអ្នកអានចប់ ឃ្លារលាយបាត់ ដូចសុបិន៖ ឆ្លើយដោយការចងចាំ។"
      }
     },
     "loot": [
@@ -1818,11 +1818,11 @@
     "mechanic": {
      "id": "fade",
      "name": "Chagrin de Theradras",
-     "desc": "La phrase de la question s'efface sous la poussière dès que tu as eu le temps de la lire : réponds de mémoire.",
+     "desc": "À certaines questions, un bandeau te prévient : l'énoncé va s'effacer sous la poussière. Lis-le, puis réponds de mémoire. Jamais en dictée ni en écoute.",
      "sec": 6,
      "km": {
       "name": "ទុក្ខរបស់ Theradras",
-      "desc": "ពេលអ្នកអានចប់ ឃ្លានៃសំណួររលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
+      "desc": "សំណួរខ្លះ ពេលអ្នកអានចប់ ឃ្លារលាយបាត់ក្រោមធូលី៖ ឆ្លើយដោយការចងចាំ។"
      }
     },
     "loot": [
@@ -2844,10 +2844,10 @@
      "id": "fade",
      "name": "Archives en feu",
      "sec": 7,
-     "desc": "L'énoncé brûle : il s'efface dès que tu as eu le temps de le lire. Réponds de mémoire.",
+     "desc": "À certaines questions, un bandeau te prévient : l'énoncé va brûler. Lis-le, puis réponds de mémoire. Jamais en dictée ni en écoute.",
      "km": {
       "name": "ឯកសារឆេះ",
-      "desc": "សំណួរឆេះ៖ វាបាត់ ពេលអ្នកអានចប់។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
+      "desc": "សំណួរខ្លះឆេះ៖ វាបាត់ ពេលអ្នកអានចប់។ អានឲ្យលឿន រួចឆ្លើយតាមការចងចាំ។"
      }
     },
     "loot": [
@@ -3654,10 +3654,10 @@
      "id": "fade",
      "name": "Disparition",
      "sec": 7,
-     "desc": "L'énoncé s'efface dès que tu as eu le temps de le lire : réponds de mémoire.",
+     "desc": "À certaines questions, un bandeau te prévient : l'énoncé va s'effacer. Lis-le, puis réponds de mémoire. Jamais en dictée ni en écoute.",
      "km": {
       "name": "បាត់ខ្លួន",
-      "desc": "សំណួរបាត់ ពេលអ្នកអានចប់៖ ឆ្លើយតាមការចងចាំ។"
+      "desc": "សំណួរខ្លះបាត់ ពេលអ្នកអានចប់៖ ឆ្លើយតាមការចងចាំ។"
      }
     },
     "loot": [
