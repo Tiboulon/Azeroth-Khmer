@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.143.0 — Canon ou inventé : la légende du lore
+*29 décembre 2026*
+
+- Deux marques disent maintenant d'où vient chaque récit. Le livre à fermoir et son cadre doré : l'histoire officielle de Warcraft. La plume et son cadre vert en pointillés : ce qui est propre à Azeroth Khmer.
+- Touche une marque pour ouvrir sa fiche. Tu en trouves dans les 23 unités, les 32 donjons et raids, chaque quête, chaque élite, les deux DELK, l'arrivée de chaque peuple et le Bastion.
+- Une plume seule sur une quête : le personnage est inventé. Un livre et une plume : c'est un vrai personnage de WoW Classic, dans une quête à nous.
+- Certaines fiches disent aussi où le personnage vit vraiment : Tyrande à Darnassus, Saurfang à Orgrimmar, Nesingwary à Strangleronce.
+- Souvenirs d'Azeroth : les 20 pages d'histoire citent leur jeu d'origine, et les 48 voix sont marquées comme inventées.
+- Nouvelle Partie+ : les scènes, les lettres et le Journal du Rival portent la plume. La fiche ne révèle rien avant la scène qui le raconte.
+- Livre des règles : une page « Canon ou inventé ? ».
+- Anachronismes corrigés : Vol'jin accueille les Trolls à Sen'jin, car les îles de l'Écho sont encore perdues ; Hurlevent n'a plus de port ; le chasseur est Hemet Nesingwary, et non son fils ; à Silithus, l'élite de l'Alliance est le prince Skaldrenox ; Arikara est un serpent ailé.
+- Deux pages d'histoire corrigées, car elles venaient de récits plus tardifs : le massacre de Quel'Thalas et les maçons de Hurlevent.
+
 ## 0.142.0 — Ta collection avant la Nouvelle Partie+
 *29 décembre 2026*
 

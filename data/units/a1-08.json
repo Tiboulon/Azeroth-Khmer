@@ -1578,7 +1578,7 @@
    "id": "q4",
    "title": "Les bons conseils",
    "giver": {
-    "A": "Hemet Nesingwary Jr.",
+    "A": "Hemet Nesingwary",
     "H": "Kanati"
    },
    "say": {
@@ -1694,7 +1694,7 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hemet Nesingwary Jr.",
+      "A": "Hemet Nesingwary",
       "H": "Kanati"
      },
      "v": "m",
@@ -1845,7 +1845,7 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hemet Nesingwary Jr.",
+      "A": "Hemet Nesingwary",
       "H": "Kanati"
      },
      "v": "m",
@@ -1964,7 +1964,7 @@
      ],
      "a": "បងគួរសម្រាក",
      "npc": {
-      "A": "Hemet Nesingwary Jr.",
+      "A": "Hemet Nesingwary",
       "H": "Kanati"
      }
     },
@@ -2445,7 +2445,7 @@
   },
   "story": {
    "A": "Le chef de clan galak et ses centaures attaquent les pilotes blessés sur la route de la Piste des Mirages. Pour l'arrêter, il faut connaître le corps, les maux et les remèdes… et garder son calme.",
-   "H": "Arikara, une wyverne géante, fond sur les braves qui montent au poste de Librevent. Pour la vaincre, il faut connaître le corps, les maux et les remèdes… et garder son calme."
+   "H": "Arikara, un serpent ailé géant, fond sur les braves qui montent au poste de Librevent. Pour la vaincre, il faut connaître le corps, les maux et les remèdes… et garder son calme."
   },
   "n": 10,
   "pool": [

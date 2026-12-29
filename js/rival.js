@@ -9,6 +9,7 @@ import { portrait } from './portraits.js';
 import { memLost, memAnswer } from './mem.js';
 import { setScene } from './audio.js';
 import { rvArt, rvShow } from './rvart.js';
+import { canonBtn } from './canon.js';
 
 // l'ancien héros, en armure noire : le visage que le joueur connait, le bas caché par le gorgerin, une fêlure violette sur le front
 const ARM = '<svg class="rvarm" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="rvc"><circle cx="50" cy="50" r="47"/></clipPath></defs><g clip-path="url(#rvc)"><path d="M0 100V78Q12 66 29 68L33 60Q50 71 67 60L71 68Q88 66 100 78V100Z" fill="#15121c"/><path d="M30 49Q50 60 70 49L67 82Q50 91 33 82Z" fill="#221c2e"/><path d="M50 58V88M40 57L41 84M60 57L59 84M34 66Q50 74 66 66" stroke="#0b0910" stroke-width="1.6"/><path d="M4 80Q14 62 30 70L24 84ZM96 80Q86 62 70 70L76 84Z" fill="#2c2438"/><path d="M8 72L4 58L16 66ZM92 72L96 58L84 66Z" fill="#3a2f4a"/><path d="M30 49Q50 60 70 49" fill="none" stroke="#a45cff" stroke-width="1.3"/><path class="rvcr" d="M62 22L58 30L64 36L60 45M58 30L52 32M64 36L70 38" fill="none" stroke="#b46cff" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
@@ -43,7 +44,7 @@ export function playScene(c, id) {
   const S = scenes(c, id); if (!S) return Promise.resolve(false);
   const r = c.ng.rival, mode = c.ng.mode, ctx = { translit: !!c.opts.translit && mode !== 'hard' }, Q = [...S.beats], first = !c.ng.story[id];
   setScene('raidlore'); const el = document.createElement('div'); el.className = 'rv'; el.setAttribute('role', 'dialog'); document.body.append(el); document.body.classList.add('in-run', 'in-rv'); document.documentElement.style.overflow = 'hidden';
-  el.innerHTML = `<div class="rvbg"></div><div class="rvshade"></div><button class="rvskip" data-ui>Passer</button><div class="rvmid"></div><div class="rvbox" aria-live="polite"></div>`;
+  el.innerHTML = `<div class="rvbg"></div><div class="rvshade"></div>${canonBtn('rival', '', '', { kinds: 'o', cls: 'rvcn' })}<button class="rvskip" data-ui>Passer</button><div class="rvmid"></div><div class="rvbox" aria-live="polite"></div>`;
   let art = '', show = null, fr = mode !== 'hard', busy = false, done; const ch = S.ch, $e = s => $(s, el);
   const setArt = a => { if (a === art) return; art = a; $e('.rvbg').innerHTML = sceneSVG(a); };
   const setShow = s => { if (s === show) return; show = s; $e('.rvmid').innerHTML = !s || s === '-' ? '' : s === 'R' ? figure(r, ch === 1) : s === 'stone' ? stone : s === 'eye' ? eye : s === 'names' ? wall(r.name) : s === 'word' ? '<div class="rvword km">ផ្ទះ</div>' : rvShow(s, c.name); };
@@ -104,7 +105,7 @@ export function playScene(c, id) {
 /* ---------- Le Journal du Rival : ce qu'on a vécu, à revoir quand on veut ---------- */
 export async function journalView(c, modal) {
   const L = sceneList(c), hard = c.ng.mode === 'hard', alt = s => s.if != null && c.ng.story.pick?.fin !== s.if, nm = s => hard ? s.km : c.ng.rival.sex === 'f' && s.titleF || s.title, w = c.ng.story.words || [];
-  const p = modal(`<div class="center rvmini big">${figure(c.ng.rival)}</div><h2 class="center">Journal du Rival</h2>${w.length ? `<p class="center small muted">Mots rendus</p><p class="center km">${w.map(esc).join(' · ')}</p>` : ''}
+  const p = modal(`<div class="center rvmini big">${figure(c.ng.rival)}</div><h2 class="center">Journal du Rival</h2><div class="center">${canonBtn('rival', '', '', { kinds: 'o', label: 'Une histoire propre à Azeroth Khmer' })}</div>${w.length ? `<p class="center small muted">Mots rendus</p><p class="center km">${w.map(esc).join(' · ')}</p>` : ''}
     <div class="plist">${L.map(s => { const on = c.ng.story[s.id] || alt(s); return `<button class="prow ${on ? 'on' : ''}" ${on ? `data-rs="${s.id}"` : 'disabled'} style="--pc:#b06cff"><span class="plv">${s.ch || (alt(s) ? '?' : '·')}</span>${icon(on ? 'w_book' : 'lock', { frame: false, size: 22, color: on ? '#c79aff' : '#8d8371' })}<span class="grow"><b class="${hard && on ? 'km' : ''}">${on ? esc(nm(s)) : '???'}</b><span class="small muted">${alt(s) ? 'Et si tu avais choisi l\'autre fin ?' : on ? 'Revoir la scène' : 'à vivre'}</span></span></button>`; }).join('')}</div>`, [{ t: 'Fermer' }]);
   $$('[data-rs]').forEach(b => b.onclick = () => { b.closest('.modal-bg').remove(); playScene(c, b.dataset.rs).then(() => journalView(c, modal)); });
   return p;

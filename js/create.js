@@ -1,5 +1,6 @@
 // Création de personnage en quatre étapes (camp, peuple, classe, voix), arrivée dans Azeroth, et changement de peuple.
 // Les peuples, leurs dons et leurs scènes sont dans data/wow/classes.json ; les effets des dons sont dans game.js et main.js.
+import { canonBtn } from './canon.js';
 import { D, S, newChar, saveLocal, racesFor, raceName, clsName, useCampaign, money, levelOf, costume } from './game.js';
 import { heritage, ngChar, ngArm } from './ng.js';
 import { legLines } from './legs.js';
@@ -105,7 +106,7 @@ export function arrival(c) {
   return new Promise(ok => {
     let i = -1;
     const say = n => { const [km] = A.lines[n]; if (hasAudio(km, A.npc.sex)) speak(km, { voice: A.npc.sex }); };
-    app.innerHTML = `<div class="mkarr">${zoneArt(r.art)}<div class="who">${portrait(A.npc, A.who, { size: 128 })}<b>${esc(A.who)}</b></div><div class="lines"><p class="intro">${esc(A.intro)}</p></div><div class="bstick"><button class="btn block pgo" data-nx>Écouter</button><button class="btn ghost block" data-sk>Passer</button></div></div>`;
+    app.innerHTML = `<div class="mkarr">${zoneArt(r.art)}<div class="who">${portrait(A.npc, A.who, { size: 128 })}<b>${esc(A.who)}</b></div><div class="lines"><p class="intro">${esc(A.intro)}</p>${canonBtn('race', c.race, A.who, { label: 'Canon ou inventé ?' })}</div><div class="bstick"><button class="btn block pgo" data-nx>Écouter</button><button class="btn ghost block" data-sk>Passer</button></div></div>`;
     const end = () => ok();
     $('[data-sk]').onclick = end;
     $('[data-nx]').onclick = () => {

@@ -37,7 +37,7 @@
   "Fizzle": {"race": "gnome", "sex": "m", "fac": "N", "look": {"hair": "#e86a3a", "st": 0, "acc": ["cap:#b8342a", "goggles"]}, "role": "pilote d'essai, en plusieurs morceaux"},
   "Pozzik": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#7fae5a", "st": 64, "hair": "#e8e4d8", "acc": ["goggles"]}, "role": "mécanicien de course"},
   "Kravel": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#a6c47a", "st": 96, "hair": "#1d1a16", "acc": ["monocle"]}, "role": "il a peur du dentiste"},
-  "Hemet Nesingwary Jr.": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#8a5a2a", "st": 2, "cloth": "#6a5a34", "acc": ["hat:#a8864e"]}, "role": "excellent pour les conseils"},
+  "Hemet Nesingwary": {"race": "dwarf", "sex": "m", "fac": "A", "look": {"hair": "#8a5a2a", "st": 2, "cloth": "#6a5a34", "acc": ["hat:#a8864e"]}, "role": "excellent pour les conseils"},
   "Pilote gnome": {"race": "gnome", "sex": "m", "fac": "A", "look": {"hair": "#8ad04a", "st": 0, "acc": ["cap", "goggles"]}, "role": "une émotion par seconde"},
   "Sentinelle Thenysil": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#5b3f9e", "st": 1, "acc": ["helm:#a8b8d8"]}, "role": "ponctuelle à faire peur"},
   "Tyrande Murmevent": {"race": "nightelf", "sex": "f", "fac": "A", "look": {"hair": "#2f8f9a", "skin": "#b49be0", "st": 0, "cloth": "#f0f0f8", "acc": ["moon"]}, "role": "grande prêtresse, jamais du matin"},

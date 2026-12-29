@@ -9,6 +9,7 @@ import { kmHTML } from './ex.js';
 import { portrait } from './portraits.js';
 import { frame, shut } from './craft.js';
 import { foot, nav } from './regles.js';
+import { mark, canonBox, canonSrc, isOwn } from './canon.js';
 
 const COL = '#9db8d0', bare = (n, col, size = 24) => icon(n, { frame: false, size, color: col }), s = n => n > 1 ? 's' : '', other = c => c.faction === 'H' ? 'Alliance' : 'Horde';
 const nb = t => esc(t.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'));
@@ -22,7 +23,7 @@ const seen = (c, L) => { c.sv = c.sv || {}; L.forEach(m => { c.sv[idOf(m)] = 1; 
 // Une voix : le portrait, le nom, la réplique et sa traduction (en Hardcore, il faut la demander)
 function voice(c, m, sub) {
   const inf = npcInfo(m.n, m.f === 'N' ? c.faction : m.f), k = m.f === 'N' ? '' : m.f;
-  return `<div class="svv ${k}"><div class="svh"><span>${portrait(inf, m.n, { size: 54 })}</span><div><b>${esc(m.n)}${sub ? ' te confie un souvenir' : ''}</b><small>${sub || esc([m.f === 'N' ? '' : m.f === 'A' ? 'Côté Alliance' : 'Côté Horde', unit(m)?.code].filter(Boolean).join(' · '))}</small></div></div>
+  return `<div class="svv ${k}"><p class="svmk"><span>${mark('o', 18)} Témoignage inventé</span>${isOwn(m.n) ? '' : `<span>${mark('c', 18)} Personnage canon</span>`}</p><div class="svh"><span>${portrait(inf, m.n, { size: 54 })}</span><div><b>${esc(m.n)}${sub ? ' te confie un souvenir' : ''}</b><small>${sub || esc([m.f === 'N' ? '' : m.f === 'A' ? 'Côté Alliance' : 'Côté Horde', unit(m)?.code].filter(Boolean).join(' · '))}</small></div></div>
     <p class="svctx" ${hard(c) ? 'hidden' : ''}>${nb(m.ctx)}</p><div class="gsay">${kmHTML(m.km, { translit: c.opts.translit && !hard(c) })}${hasAudio(m.km, m.v) ? `<button type="button" class="say sm" data-svs="${idOf(m)}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${hard(c) ? '<button type="button" class="svt" data-svt>Voir la traduction</button>' : ''}<span class="gfr" ${hard(c) ? 'hidden' : ''}>${nb(m.fr)}</span></div>${m.nw ? `<p class="svnw"><span>Nouveau :</span> ${m.nw.map(({ km: k, fr: f }) => `<button type="button" data-svw="${k}"><b class="km">${k}</b> ${esc(f)}</button>`).join('')}</p>` : ''}</div>`;
 }
 const wire = root => {
@@ -49,7 +50,7 @@ export function souvCard(c) {
 }
 export function souvView(c, quit) {
   const [n, t] = souvCount(c), nw = souvNew(c);
-  frame({ b: COL }, 'Souvenirs d\'Azeroth', `<div class="svtop"><button class="km" data-svkm>${esc(D.souv.km)}</button><p>Ce que les gens d'ici ont vécu avant ton arrivée, dans l'ordre du temps. Chaque voix s'ouvre avec sa quête, et celles de l'autre camp quand l'unité est finie.</p><span class="small muted">${n} voix ouverte${s(n)} sur ${t}</span><span class="bar"><i style="width:${n / t * 100}%"></i></span></div>
+  frame({ b: COL }, 'Souvenirs d\'Azeroth', `<div class="svtop"><button class="km" data-svkm>${esc(D.souv.km)}</button><p>Ce que les gens d'ici ont vécu avant ton arrivée, dans l'ordre du temps. Chaque voix s'ouvre avec sa quête, et celles de l'autre camp quand l'unité est finie.</p><p class="svleg"><span>${mark('c', 20)} L'histoire est celle de Warcraft.</span><span>${mark('o', 20)} Les voix sont à nous.</span></p><span class="small muted">${n} voix ouverte${s(n)} sur ${t}</span><span class="bar"><i style="width:${n / t * 100}%"></i></span></div>
     <div class="svl">${evs().map((e, i) => { const L = all().filter(m => m.ev === e.id), on = L.filter(m => isOpen(c, m)).length, x = nw.filter(m => m.ev === e.id).length; return `<button data-ev="${i}" class="${on ? '' : 'seal'}">${bare(on ? e.ic : 'lock', on ? COL : '#8d8371', 30)}<span class="grow"><small>${esc(e.when)}</small><b>${esc(e.title)}</b></span>${x ? `<em>${x}</em>` : `<u>${on}/${L.length}</u>`}</button>`; }).join('')}</div>`, quit);
   $('.cro').classList.add('rgb'); $('.cro [data-svkm]').onclick = () => speak(D.souv.km, { voice: 'f' });
   $$('.cro [data-ev]').forEach(b => b.onclick = () => { sfx('tap'); page(c, +b.dataset.ev, quit); });
@@ -57,7 +58,7 @@ export function souvView(c, quit) {
 function page(c, i, quit) {
   const e = evs()[i], L = all().filter(m => m.ev === e.id), on = L.filter(m => isOpen(c, m)), off = L.filter(m => !isOpen(c, m)); seen(c, on);
   const wait = off.map(m => `<p class="svw">${bare('lock', '#8d8371', 16)} <span>${mine(c, m) ? `Une voix à entendre dans l'unité <span class="nw">${esc(unit(m).code)}</span>` : `Une voix côté ${other(c)} : finis l'unité <span class="nw">${esc(unit(m).code)}</span>`}</span></p>`).join('');
-  frame({ b: COL }, `<small>${esc(e.when)}</small>`, `<div class="svp"><header>${bare(on.length ? e.ic : 'lock', on.length ? COL : '#8d8371', 46)}<div><h3>${nb(e.title)}</h3><button class="km" data-svkm>${esc(e.km)}</button></div></header>${on.length ? `<p>${nb(e.d)}</p>` : '<p class="muted">Personne ne t\'en a encore parlé.</p>'}${on.map(m => voice(c, m)).join('')}${wait}</div><div class="grow"></div>${foot(i > 0 ? 'Avant' : '', 'Chronologie', i < evs().length - 1 ? 'Après' : '')}`, quit);
+  frame({ b: COL }, `<small>${esc(e.when)}</small>`, `<div class="svp"><header>${bare(on.length ? e.ic : 'lock', on.length ? COL : '#8d8371', 46)}<div><h3>${nb(e.title)}</h3><button class="km" data-svkm>${esc(e.km)}</button></div></header>${on.length ? canonBox('c', `<p>${nb(e.d)}</p>`, `Raconté dans ${canonSrc(e.id)}`) : '<p class="muted">Personne ne t\'en a encore parlé.</p>'}${on.map(m => voice(c, m)).join('')}${wait}</div><div class="grow"></div>${foot(i > 0 ? 'Avant' : '', 'Chronologie', i < evs().length - 1 ? 'Après' : '')}`, quit);
   const o = $('.cro'); o.classList.add('rgb'); $('[data-svkm]', o).onclick = () => speak(e.km, { voice: 'f' }); wire(o);
   nav(() => i > 0 && (sfx('tap'), page(c, i - 1, quit)), () => souvView(c, quit), () => i < evs().length - 1 && (sfx('tap'), page(c, i + 1, quit)));
 }

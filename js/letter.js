@@ -7,6 +7,7 @@ import { icon } from './icons.js';
 import { setScene } from './audio.js';
 import { rvArt } from './rvart.js';
 import { rFace } from './rival.js';
+import { canonBtn } from './canon.js';
 import { memAnswer, memKey } from './mem.js';
 
 const RE = /\[\[(.*?)\]\]/, cut = s => s.split(/\[\[(.*?)\]\]/), plain = s => s.replace(/\[\[(.*?)\]\]/g, '$1');
@@ -28,7 +29,7 @@ export function letterView(c, u, { read = false } = {}) {
   const hole = k => { const p = put[k], w = lock[k] ? W[k] : p != null ? bank[p].w : ''; return `<button class="lth ${lock[k] ? 'ok' : w ? 'in' : ''} ${!lock[k] && sel === k ? 'on' : ''}" data-h="${k}" ${lock[k] ? 'disabled data-notr' : ''} aria-label="${w ? '' : 'Mot effacé'}">${w ? `<span class="km">${esc(w)}</span>` : '<i></i>'}</button>`; };
   function paper() {
     let k = 0;
-    $e('.ltpaper').innerHTML = `<div class="ltnum">${hard ? `សំបុត្រទី ${String(n).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d])}` : `Lettre ${n} sur 12`}</div>` + L.lines.map((l, i) => {
+    $e('.ltpaper').innerHTML = `<div class="ltnum">${hard ? `សំបុត្រទី ${String(n).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d])}` : `Lettre ${n} sur 12`}${canonBtn('rival', '', '', { kinds: 'o' })}</div>` + L.lines.map((l, i) => {
       const parts = cut(l), k0 = k, km = parts.map((p, j) => j % 2 ? hole(k++) : `<span class="km">${esc(p)}</span>`).join(''), full = parts.every((p, j) => j % 2 === 0 || lock[k0 + (j >> 1)]);
       let h = k0; const t = tr ? parts.map((p, j) => j % 2 ? (lock[h++] ? translit(p) : ' ___ ') : translit(p)).join(' ').replace(/\s+/g, ' ').trim() : '';
       return `<div class="ltl" data-l="${i}"><div class="ltk">${km}${full && read && hasAudio(plain(l), r.sex) ? `<button class="say sm" data-say="${i}" aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}</div>${t ? `<div class="tr">${esc(t)}</div>` : ''}${fr && !hard ? `<p class="ltfr" data-trtxt>${esc(L.fr[i]).replace(/\[\[(.*?)\]\]/g, '<b>$1</b>')}</p>` : ''}</div>`;

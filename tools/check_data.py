@@ -6,7 +6,8 @@
 - répliques jouées à voix haute : que du khmer (un nom en lettres latines ou des guillemets « » empêchent la voix) ;
 - mécanique « gelé sur place » : le nombre de coups est obligatoire ;
 - translittération : aucun mot khmer inconnu de data/translit.json (sinon l'app affiche « … ») ;
-- textes khmers des modes Hardcore : chaque champ « km » remplace un champ français qui existe.
+- textes khmers des modes Hardcore : chaque champ « km » remplace un champ français qui existe ;
+- canon ou inventé : chaque personnage, élite, région et donjon est classé dans data/wow/canon.json.
 """
 import glob, json, os, re, sys
 from collections import Counter
@@ -70,6 +71,27 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(o
             h = ((h ^ ord(ch)) * 16777619) & 0xffffffff
         if seen.setdefault(h % 1679616, n) != n:
             bad.append(f"Stèle : « {n} » et « {seen[h % 1679616]} » ont la même clé (memKey dans js/mem.js)")
+# canon ou inventé (data/wow/canon.json) : chaque personnage qui donne une quête, chaque élite et chaque voix est classé, chaque région et chaque donjon a son texte
+CN = json.load(open(os.path.join(ROOT, 'data/wow/canon.json'), encoding='utf-8'))
+JS = lambda p: json.load(open(os.path.join(ROOT, 'data', p), encoding='utf-8'))
+two = lambda x: [x] if isinstance(x, str) else [x[k] for k in ('A', 'H') if k in x] if isinstance(x, dict) else []
+who = {n: 'une voix des Souvenirs' for n in (m['n'] for m in JS('wow/souvenirs.json')['mem'])}
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/a*.json'))):
+    u = json.load(open(f, encoding='utf-8'))
+    for n in [x for q in u.get('quests', []) for x in two(q.get('giver'))] + two((u.get('elite') or {}).get('name')):
+        who.setdefault(n, u['id'])
+    t = CN['unit'].get(u['id'], {})
+    if not all(t.get(k) or t.get('*') for k in 'AH'):
+        bad.append(f"canon.json : la région de {u['id']} n'a pas de texte")
+for n, w in who.items():
+    if (n in CN['own']) == (n in CN['real']):
+        bad.append(f"canon.json : « {n} » ({w}) doit être dans own (inventé) ou dans real (WoW Classic)")
+for k in JS('wow/dungeons.json'):
+    if not CN['dung'].get(k):
+        bad.append(f"canon.json : le donjon {k} n'a pas de texte")
+for e in JS('wow/souvenirs.json')['ev']:
+    if not CN['src'].get(e['id']):
+        bad.append(f"canon.json : la page « {e['title']} » n'a pas de source")
 # translittération sans trou, avec le découpage de l'app (tools/translit.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from translit import holes  # noqa: E402

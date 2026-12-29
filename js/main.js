@@ -22,6 +22,7 @@ import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTou
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
+import { canonBtn, isOwn } from './canon.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
 import { setOubliUI, signLv, signReady, signsDue, signWait, signView, signCard, dimHTML, oubliHTML, oubliInfo, oubliCard, homeOn, homeTile, homeHTML, wireHome, homeOf, partReady, guestReady, nightReady, lamps } from './oubli.js';
@@ -1167,7 +1168,7 @@ wire.bastion = c => {
   $$('[data-bg]').forEach(b => b.onclick = () => bgView(b.dataset.bg));
   $$('[data-task]').forEach(b => b.onclick = () => doTask(c, bldTasks(c)[+b.dataset.task]));
   $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, [{ t: 'Compris' }]); });
-  $('[data-bldinfo]')?.addEventListener('click', () => modal(`${lamps(c)[1] ? oubliInfo(c) : `<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p>`}<p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>`, [{ t: 'Compris' }]));
+  $('[data-bldinfo]')?.addEventListener('click', () => modal(`${lamps(c)[1] ? oubliInfo(c) : `<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p>`}<p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>${canonLore('bastion')}`, [{ t: 'Compris' }]));
   $('[data-squad]')?.addEventListener('click', () => buildingView('barracks'));
   if (bpane === 'bg') wireBgPane(c);
 };
@@ -1730,6 +1731,7 @@ const lockNd = () => icon('lock', { frame: false, size: 18, color: 'var(--muted)
 const okNd = () => icon('done', { frame: false, size: 20, color: '#8fe39e' });
 // Récit replié à deux lignes : toucher pour le lire en entier
 const loreHTML = (t, open) => `<button class="lore ${open ? 'open' : ''}" data-lore>${t}</button>`;
+const canonKinds = n => isOwn(n) ? 'o' : 'co', canonLore = (what, id) => canonBtn(what, id, '', { label: 'Canon ou inventé ?' });
 const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classList.toggle('open'));
 function unitView(id) {
   if (id.startsWith('r-')) return raidView(id.slice(2));
@@ -1738,7 +1740,7 @@ function unitView(id) {
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0, dOpen = u.letter ? qAll : eDone;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
-    ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}
+    ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}${canonLore('unit', u.id)}
     <div class="btiles"><button class="btl hz" data-lex>${icon('w_bookshelf', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
     ${regionHTML(c, u)}<div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
     <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
@@ -1787,7 +1789,7 @@ function dungeonView(u) {
   const nb = d.bosses.find(b => !bossDone(c, did, b));
   const flTxt = run ? (run.died ? '🛡️ Traversée sans mourir perdue : recommence au premier boss pour la retenter.' : `🛡️ Traversée sans mourir en cours : ${run.beat.length}/${d.bosses.length} boss.`) : fl ? (relicGot(c, did) ? 'Le donjon est conquis à 100 %.' : 'Le Gantelet est ouvert : c\'est le dernier défi de ce donjon.') : `🛡️ Bats tous les boss d'affilée sans mourir pour une récompense spéciale (objet en plus, XP ×1,5, or ×2, jeton, insigne).`;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up ${relicGot(c, did) ? 'conq' : ''}">${gateArt(t, did)}${fxCanvas(did, t)}<div class="pshade"></div>${relicGot(c, did) ? '<span class="conqtag">★ 100 %</span>' : ''}<button class="pback" data-back>← ${esc(u.code)}</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, did, b) ? true : null), d.bosses.length)}</div></div>
-  ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}
+  ${loreHTML(esc(d.story), !d.bosses.some(b => bossDone(c, did, b)))}${canonLore('dung', did)}
   <div class="flawl small ${fl ? 'got' : ''}">${fl ? `<b class="flawtag">🛡️ Traversé sans mourir${fl > 1 ? ` (×${fl})` : ''}</b>` : ''}<span class="muted">${flTxt}</span></div>
   ${talentFx(c).portal && c.dhp?.did === did && c.dhp.hp < maxHP(c) && !c.dflags?.portal ? `<button class="btn small block" data-portal style="margin-bottom:10px">🌀 Portail : repartir avec tous tes points de vie (${c.dhp.hp} / ${maxHP(c)})</button>` : ''}
   ${herDoorHTML(c, did, u)}${bandageHTML(c, did, maxHP(c))}${dungeonFoodHTML(c)}<div class="steps">${d.bosses.map((b, i) => { const done = bossDone(c, did, b), open = prevDone; prevDone = done;
@@ -2135,7 +2137,7 @@ function startQuest(u, q) {
   const gp = gramOfQuest(u, q);
   const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
   const who = fac(c, q.giver), inf = npcInfo(q.giver, c.faction), kmOnly = moded(u) && a2Mode(c) === 'hard';
-  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title.replace(/ ([!?:;»])/g, '\u00a0$1')), esc(inf.role && !kmOnly && !metIn(c, u, who) ? `${who}, ${inf.role}` : who), `<span class="mico qface">${portrait(inf, who, { size: 72 })}</span>`)}${giverSay(c, u, q, who, kmOnly)}<p>${esc(fac(c, q.story))}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title.replace(/ ([!?:;»])/g, '\u00a0$1')), esc(inf.role && !kmOnly && !metIn(c, u, who) ? `${who}, ${inf.role}` : who), `<span class="mico qface">${portrait(inf, who, { size: 72 })}</span>${canonBtn('quest', u.id, who, { kinds: canonKinds(who) })}`)}${giverSay(c, u, q, who, kmOnly)}<p>${esc(fac(c, q.story))}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
   wireSpeak($('.modal-bg')); $('[data-gsay]')?.addEventListener('click', () => { const s = fac(c, q.say); speak(s.km, { voice: s.v }); });
   p.then(r => {
     if (r !== 1) return;
@@ -2159,7 +2161,7 @@ function startElite(u) {
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
   const K = dmgK(u.levels[1], ELITE_TIER);
-  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) + fxCanvas('', t), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) + fxCanvas('', t), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>${canonBtn('elite', u.id, fac(c, e.name), { kinds: canonKinds(fac(c, e.name)) })}`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();
@@ -3543,7 +3545,7 @@ function examView(id = 'a1') {
   themeOn(exTheme(id), id === 'a2' ? 'aq40' : undefined); listening(false); setScene('raidlore');   // la présentation du raid a déjà sa musique
   const ready = X.date !== today() || examForce, miss = examAudioMissing(E);
   app.innerHTML = hudHTML(c) + `<div class="bprep"><div class="poster lone up">${exArt(id)}<div class="pshade"></div><button class="pback" data-back>‹ ${id === 'a2' ? 'Raids' : 'Carte'}</button><button class="pback r" data-xhelp aria-label="Règles">?</button><div class="pbody">${E.short ? `<b style="color:var(--gold);letter-spacing:.06em">${esc(E.short)}</b>` : ''}<h2>${esc(E.title)}</h2><p class="pvs">${esc(E.place || '')}</p></div></div>
-    ${loreHTML(esc(E.intro), X.best == null)}
+    ${loreHTML(esc(E.intro), X.best == null)}${canonLore('exam-' + id)}
     ${X.best != null ? `<div class="panel cookhead"><div class="row" style="gap:14px">${ringHTML(X.best / 100, fmtPts(X.best), X.passed ? '#5fbf70' : '#ffb35a', 58)}<div class="grow"><b class="ctitle">Meilleure note : ${fmtPts(X.best)} / 100</b><div class="small muted">${X.tries} tentative${X.tries > 1 ? 's' : ''}${X.passed ? ' · <span class="ok">Admis</span>' : ''}</div></div></div></div>` : ''}
     <div class="btiles xrooms">${E.rooms.map((r, k) => `<div class="btl" style="--sc:${r.c}">${icon(r.icon, { size: 44, color: r.c, bg: r.bg })}<b>${esc(r.epreuve)}</b><span class="small muted">${esc(r.boss)}</span><em class="xpt">${X.bestRooms ? `<b>${fmtPts(X.bestRooms[k])}</b>` : '–'} / 25</em></div>`).join('')}</div>
     <h3>Récompenses</h3><div class="steps">${E.tiers.map(t => `<div class="stp ${X.tiers.includes(t.id) ? 'ok' : ''}"><span class="nd">${X.tiers.includes(t.id) ? okNd() : `${t.min}+`}</span><span class="grow"><b>${esc(t.mention)}</b><span class="small muted">${esc(t.reward)}</span></span></div>`).join('')}</div>
@@ -3789,7 +3791,7 @@ function raidView(id) {
   if (!r.quest && !raidReady(c, id)) return examView('a2');
   const ok = raidReady(c, id), st = c.stars[`${u.id}.acc`] || 0, k = d.bosses.filter(b => bossDone(c, id, b)).length; let prev = true;
   app.innerHTML = hudHTML(c) + `<div class="poster lone up">${gateArt(t, id)}${fxCanvas(id, t)}<div class="pshade"></div><button class="pback" data-back>← Raids</button><div class="pbody"><h2 style="color:${t.c || ''}">${esc(d.name)}</h2><p class="pvs">${esc(d.where)} · ${esc(r.revise)}</p>${pipsHTML(d.bosses.map(b => bossDone(c, id, b) ? true : null), d.bosses.length)}</div></div>
-    ${loreHTML(esc(d.story), !k)}
+    ${loreHTML(esc(d.story), !k)}${canonLore('dung', id)}
     ${r.set ? setPanel(c, setIdOf(c, r)) : ''}
     ${ok ? herDoorHTML(c, id, u) + bandageHTML(c, id, maxHP(c)) + dungeonFoodHTML(c) : ''}
     ${ok ? regionHTML(c, u) : ''}

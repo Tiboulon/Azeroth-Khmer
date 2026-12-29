@@ -5,7 +5,7 @@
   "levels": [11, 14],
   "zone": { "A": "Hurlevent", "H": "Orgrimmar" },
   "intro": {
-    "A": "Hurlevent est immense : ses canaux, son quartier des Mages, sa vieille ville, son port… Pour t'y retrouver et y circuler, il faut savoir demander où sont les choses, comprendre un itinéraire et choisir son moyen de transport.",
+    "A": "Hurlevent est immense : ses canaux, son quartier des Mages, sa vieille ville, sa cathédrale… Pour t'y retrouver et y circuler, il faut savoir demander où sont les choses, comprendre un itinéraire et choisir son moyen de transport.",
     "H": "Orgrimmar est une forteresse taillée dans la roche rouge : la vallée de l'Honneur, la vallée des Esprits, la Faille de l'ombre… Pour t'y retrouver et y circuler, il faut savoir demander où sont les choses, comprendre un itinéraire et choisir son moyen de transport."
   },
   "lexicon": [

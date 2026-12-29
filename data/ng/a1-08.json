@@ -589,7 +589,7 @@
    "id": "q2",
    "title": "Rire malgré tout",
    "giver": {
-    "A": "Hemet Nesingwary Jr.",
+    "A": "Hemet Nesingwary",
     "H": "Kanati"
    },
    "story": "Le soir, au bord de la piste, les pilotes comparent leurs bosses et finissent par rire. Apprends à raconter une émotion si forte qu'elle fait faire quelque chose : pleurer, rire, s'enfuir, ne plus dormir.",
@@ -751,7 +751,7 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hemet Nesingwary Jr.",
+      "A": "Hemet Nesingwary",
       "H": "Kanati"
      },
      "v": "m",
@@ -1019,7 +1019,7 @@
     {
      "t": "dlg",
      "npc": {
-      "A": "Hemet Nesingwary Jr.",
+      "A": "Hemet Nesingwary",
       "H": "Kanati"
      },
      "v": "m",

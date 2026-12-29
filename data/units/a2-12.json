@@ -189,11 +189,11 @@
  ],
  "elite": {
   "name": {
-   "A": "Prince Skram",
+   "A": "Prince Skaldrenox",
    "H": "Baron Kazum"
   },
   "story": {
-   "A": "Prince Skram, un élémentaire de l'Abîme, assèche tous les puits du désert. Rappelle-lui le règlement : on respecte l'eau.",
+   "A": "Prince Skaldrenox, un seigneur du feu, assèche tous les puits du désert. Rappelle-lui le règlement : on respecte l'eau.",
    "H": "Baron Kazum, un élémentaire de pierre, écrase les jeunes pousses à chaque pas. Apprends-lui à regarder où il marche."
   },
   "n": 10,
@@ -231,7 +231,7 @@
   },
   "km": {
    "story": {
-    "A": "Prince Skram ផឹកទឹកអណ្ដូងទាំងអស់ក្នុងវាលខ្សាច់។ ប្រាប់វាពីច្បាប់៖ ត្រូវគោរពទឹក។",
+    "A": "Prince Skaldrenox ផឹកទឹកអណ្ដូងទាំងអស់ក្នុងវាលខ្សាច់។ ប្រាប់វាពីច្បាប់៖ ត្រូវគោរពទឹក។",
     "H": "Baron Kazum ជាថ្មធំ ជាន់កូនឈើរាល់ជំហាន។ បង្រៀនវាឲ្យមើលជើង។"
    }
   }
