@@ -3,13 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.138.1 — Donjons : jamais les questions des leçons
+*29 décembre 2026*
+
+- Quand une unité n'a plus de question neuve, le combat pioche seulement dans les évaluations des unités d'avant, plus dans les leçons : un boss reste une épreuve, pas une redite du cours.
+- Une consigne en khmer du mode Hardcore, plus claire (unité A2-12).
+
 ## 0.138.0 — 600 nouvelles questions de donjon
 *29 décembre 2026*
 
 - Acte 2 : chaque unité passe de 40 à 90 questions de combat, soit 600 nouvelles phrases, écrites seulement avec les mots et la grammaire déjà appris.
 - Le jeu retient maintenant chaque question vraiment posée en combat. Élite, donjon, nouvelle tentative après une mort et Gantelet se partagent le même stock : une question déjà posée ne revient qu'en tout dernier.
 - Au Gantelet, jamais deux fois la même question d'un boss à l'autre.
-- Quand tout a été posé dans l'unité, le combat pioche dans ses leçons et dans les unités d'avant.
+- Quand tout a été posé dans l'unité, le combat pioche dans les unités d'avant.
 - En Nouvelle Partie+, les donjons de l'acte 1 reprennent aussi des questions de la première partie.
 - Livre des règles : une page « D'où viennent les questions ».
 - Les nouvelles écoutes entrent en jeu dès que leur voix est prête.

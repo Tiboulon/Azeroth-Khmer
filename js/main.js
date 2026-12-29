@@ -2165,16 +2165,13 @@ function learnedBefore(c, u) {
   const cl = modeOf(c) === 'classic', base = u.ng && isA1(u) ? (D.base?.units || []).filter(x => x.id <= u.id).reverse().flatMap(x => shuffle(askOf(x, 'script.old.').filter(it => cl || ['d', 'dlg', 'g'].includes(it.t)))) : [];
   return [...old, ...base];
 }
-// Les exercices des leçons de l'unité, jamais posés en combat (les dictées sont déjà dans le stock ; ni paires, ni classements, ni mots à écrire)
-const lessonPool = u => shuffle(u.quests.flatMap(q => q.items.map((it, i) => ({ ...it, key: `${u.id}.${q.id}.${i}` }))).filter(it => ['c', 'l', 'g', 'dlg', 'o', 'e', 'num'].includes(it.t)));
-// Les n questions d'un combat, puis sa réserve. Ordre : le thème du boss, le reste de l'unité ; ensuite, une question d'une unité
-// précédente sur deux, l'autre venant des leçons de l'unité ; et seulement quand tout a été posé, les plus anciennes. taken : questions déjà promises à un autre boss du Gantelet.
+// Les n questions d'un combat, puis sa réserve. Ordre : le thème du boss, le reste de l'unité, les évaluations des unités
+// précédentes ; et seulement quand tout a été posé, les plus anciennes. Jamais les questions des leçons, dictées à part. taken : questions déjà promises à un autre boss du Gantelet.
 const drawFight = (u, pool, n, prefer, taken = null) => {
   const c = me(), free = L => spoken(taken ? L.filter(x => !taken.has(x.key)) : L);
   const all = poolAll(u, pool, prefer), has = new Set(all.map(x => x.key)), rest = poolAll(u, [...u.quests.map(q => q.id), ...(act2(u) ? ['+a2'] : [])], prefer).filter(x => !has.has(x.key));
-  const [f1, o1] = unseenFirst(c, free(all)), [f2, o2] = unseenFirst(c, free(rest)), [f3, o3] = unseenFirst(c, free(learnedBefore(c, u))), [f4, o4] = unseenFirst(c, free(lessonPool(u))), mix = [];
-  for (let i = 0; i < f4.length; i++) mix.push(f4[i], f3[i]);
-  const order = [...f1, ...f2, ...mix.filter(Boolean), ...(u.ng ? f3.slice(f4.length) : []), ...unseenFirst(c, [...o1, ...o2, ...o4])[1], ...(u.ng ? [] : f3.slice(f4.length)), ...o3], items = order.slice(0, n);
+  const [f1, o1] = unseenFirst(c, free(all)), [f2, o2] = unseenFirst(c, free(rest)), [f3, o3] = unseenFirst(c, free(learnedBefore(c, u)));
+  const order = [...f1, ...f2, ...f3, ...unseenFirst(c, [...o1, ...o2])[1], ...o3], items = order.slice(0, n);
   items.forEach(x => taken?.add(x.key));
   return { items: shuffle(items), reserve: order.slice(n) };
 };
