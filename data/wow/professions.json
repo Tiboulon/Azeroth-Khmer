@@ -27,7 +27,8 @@
       "how": [
         "Monte en corrigeant tes erreurs dans la Mine : 2 points par erreur soignée, 5 par descente terminée.",
         "Fabriquer des bandages rapporte aussi des points selon leur couleur, et +3 la première fois.",
-        "Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points."
+        "Orange : 2 points · jaune : 1 · vert : 1 une fois sur deux · gris : plus de points.",
+        "À Secourisme 150, et une fois l'acte 2 commencé, le docteur te propose l'épreuve du triage : écouter les blessés et soigner le plus grave d'abord. Réussie, elle ouvre six bandages de plus et un Secourisme jusqu'à 300."
       ],
       "master": {
         "A": [
@@ -43,7 +44,14 @@
         "A": "« Une blessure bien pansée ne se rouvre pas. Une faute bien corrigée non plus. »",
         "H": "« Serre fort, ne pleure pas. Et révise tes fautes, guerrier. »"
       },
-      "title": ", Secouriste"
+      "title": ", Secouriste",
+      "title2": ", Médecin de guerre",
+      "art": {
+        "say": {
+          "A": "« À Theramore, une nuit, on m'a apporté trente blessés en même temps. On ne soigne pas le plus bruyant. On soigne celui qui n'attendra pas. Écoute-les, et choisis. »",
+          "H": "« Trois lits, trois blessés, un seul docteur. Si tu te trompes, il n'y a plus que deux blessés. Écoute bien. »"
+        }
+      }
     },
     "fishing": {
       "name": "Pêche",
@@ -54,7 +62,8 @@
         "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.",
         "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
         "Les quêtes hebdomadaires de Nat donnent aussi des points.",
-        "À Pêche 150, et une fois l'acte 2 commencé, Nat Pagle t'apprend la pêche en mer : la côte de Strangleronce, huit poissons de plus, et une Pêche qui monte jusqu'à 300. Là-bas, les poissons parlent A2."
+        "À Pêche 150, et une fois l'acte 2 commencé, Nat Pagle t'apprend la pêche en mer : la côte de Strangleronce, huit poissons de plus, et une Pêche qui monte jusqu'à 300. Là-bas, les poissons parlent A2.",
+        "À Pêche 200, Nat t'emmène au lac Elune'ara, à Reflet-de-Lune : huit poissons de plus, jusqu'au niveau 290."
       ],
       "master": {
         "A": [
@@ -70,7 +79,8 @@
         "A": "« Les poissons, ça cause. Faut juste savoir écouter. »",
         "H": "« Les poissons, ça cause. Faut juste savoir écouter. »"
       },
-      "title": ", Pêcheur"
+      "title": ", Pêcheur",
+      "title2": ", Maître des eaux"
     },
     "cooking": {
       "name": "Cuisine",
@@ -81,7 +91,8 @@
         "Un plat sans faute donne une étoile. À 3 étoiles, il est maîtrisé : tu le prépares en fournée, d'un seul geste, mais sans points de Cuisine.",
         "Couleur de la recette : orange 2 points · jaune 1 · vert 1 une fois sur deux · gris plus rien. +3 la première fois.",
         "Un plat te nourrit pendant 4 séances (leçon, révision ou combat) : de quoi faire tout un donjon.",
-        "L'auberge : des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé."
+        "L'auberge : des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé.",
+        "À Cuisine 150, et une fois l'acte 2 commencé, une Formation d'Artisan ouvre trois nouveaux carnets, neuf produits d'épicerie, et une Cuisine jusqu'à 300."
       ],
       "master": {
         "A": [
@@ -97,7 +108,18 @@
         "A": "« Une recette, c'est comme une phrase : chaque mot à sa place. »",
         "H": "« Bien manger, bien frapper. Lis la recette, apprenti. »"
       },
-      "title": ", Cuisinier"
+      "title": ", Cuisinier",
+      "title2": ", Maître queux",
+      "art": {
+        "who": {
+          "A": "Enohar Brasse-tonnerre",
+          "H": "Altsoba Totem-Rageur"
+        },
+        "say": {
+          "A": "« Tu cuisines proprement. Trop proprement. Viens, on va brûler deux ou trois choses, et tu seras Artisan. »",
+          "H": "« J'ai vendu des haches pendant vingt ans. Personne ne m'a jamais dit merci. Une brochette, si. Assieds-toi, je te montre. »"
+        }
+      }
     }
   },
   "mats": {
@@ -106,14 +128,40 @@
       "gloss": "tissu",
       "name": "Étoffe de lin",
       "icon": "m_cloth",
-      "color": "#e8dcc0"
+      "color": "#e8dcc0",
+      "cloth": 1
     },
     "wool": {
       "km": "រោមចៀម",
       "gloss": "laine de mouton",
       "name": "Étoffe de laine",
       "icon": "m_wool",
-      "color": "#d8b48a"
+      "color": "#d8b48a",
+      "cloth": 1
+    },
+    "silk": {
+      "km": "សូត្រ",
+      "gloss": "soie",
+      "name": "Étoffe de soie",
+      "icon": "m_cloth",
+      "color": "#f4c8dc",
+      "cloth": 1
+    },
+    "mageweave": {
+      "km": "ក្រណាត់វេទមន្ត",
+      "gloss": "tissu magique",
+      "name": "Étoffe de tisse-mage",
+      "icon": "m_cloth",
+      "color": "#9ab8ff",
+      "cloth": 1
+    },
+    "runecloth": {
+      "km": "ក្រណាត់ចារអក្សរ",
+      "gloss": "tissu gravé de lettres",
+      "name": "Étoffe runique",
+      "icon": "m_cloth",
+      "color": "#c8a8f0",
+      "cloth": 1
     },
     "boar": {
       "km": "សាច់ជ្រូកព្រៃ",
@@ -136,6 +184,41 @@
       "icon": "m_steak",
       "color": "#c8563f"
     },
+    "spider": {
+      "km": "អាពីង",
+      "gloss": "mygale",
+      "name": "Chair d'araignée",
+      "icon": "m_meat",
+      "color": "#8a563a"
+    },
+    "wing": {
+      "km": "ស្លាបមាន់",
+      "gloss": "aile de poulet",
+      "name": "Aile de busard",
+      "icon": "m_meat",
+      "color": "#e0a878"
+    },
+    "clam": {
+      "km": "លៀស",
+      "gloss": "palourde",
+      "name": "Chair de palourde",
+      "icon": "m_meat",
+      "color": "#e8c8a0"
+    },
+    "wolf": {
+      "km": "សាច់ចចក",
+      "gloss": "viande de loup",
+      "name": "Viande de loup tendre",
+      "icon": "m_steak",
+      "color": "#a83a40"
+    },
+    "worm": {
+      "km": "សាច់ដង្កូវយក្ស",
+      "gloss": "viande de ver géant",
+      "name": "Viande de ver des sables",
+      "icon": "m_meat",
+      "color": "#e0a066"
+    },
     "dragonegg": {
       "km": "ពងនាគកូន",
       "gloss": "œufs de bébé dragon",
@@ -149,6 +232,27 @@
       "name": "Pâte de poisson fermentée",
       "icon": "m_jar",
       "color": "#b89b6a"
+    },
+    "roc": {
+      "km": "ស៊ុតយក្ស",
+      "gloss": "œuf de géant",
+      "name": "Œuf de roc",
+      "icon": "m_egg",
+      "color": "#cfe0c8"
+    },
+    "tuber": {
+      "km": "ដំឡូងជ្វា",
+      "gloss": "patate douce",
+      "name": "Tubercule de Runn Tum",
+      "icon": "m_steak",
+      "color": "#b85a72"
+    },
+    "rib": {
+      "km": "ឆ្អឹងជំនី",
+      "gloss": "côtelettes",
+      "name": "Côtelettes de chimaerok",
+      "icon": "m_steak",
+      "color": "#c84a44"
     }
   },
   "bandages": [
@@ -203,6 +307,84 @@
       "heal": 0.45,
       "km": "បង់រុំរោមចៀមក្រាស់",
       "gloss": "bandage de laine épais"
+    },
+    {
+      "id": "b5",
+      "name": "Bandage en soie",
+      "lvl": 150,
+      "cost": 2000,
+      "mat": [
+        "silk",
+        1
+      ],
+      "heal": 0.5,
+      "km": "បង់រុំសូត្រ",
+      "gloss": "bandage de soie"
+    },
+    {
+      "id": "b6",
+      "name": "Bandage épais en soie",
+      "lvl": 180,
+      "cost": 3000,
+      "mat": [
+        "silk",
+        2
+      ],
+      "heal": 0.55,
+      "km": "បង់រុំសូត្រក្រាស់",
+      "gloss": "bandage de soie épais"
+    },
+    {
+      "id": "b7",
+      "name": "Bandage en tisse-mage",
+      "lvl": 210,
+      "cost": 4000,
+      "mat": [
+        "mageweave",
+        1
+      ],
+      "heal": 0.6,
+      "km": "បង់រុំវេទមន្ត",
+      "gloss": "bandage magique"
+    },
+    {
+      "id": "b8",
+      "name": "Bandage épais en tisse-mage",
+      "lvl": 240,
+      "cost": 5500,
+      "mat": [
+        "mageweave",
+        2
+      ],
+      "heal": 0.7,
+      "km": "បង់រុំវេទមន្តក្រាស់",
+      "gloss": "bandage magique épais"
+    },
+    {
+      "id": "b9",
+      "name": "Bandage runique",
+      "lvl": 260,
+      "cost": 7000,
+      "mat": [
+        "runecloth",
+        1
+      ],
+      "heal": 0.8,
+      "km": "បង់រុំចារអក្សរ",
+      "gloss": "bandage gravé de lettres"
+    },
+    {
+      "id": "b10",
+      "name": "Bandage épais runique",
+      "lvl": 285,
+      "cost": 9000,
+      "mat": [
+        "runecloth",
+        2
+      ],
+      "heal": 1,
+      "km": "បង់រុំចារអក្សរក្រាស់",
+      "gloss": "bandage gravé de lettres, épais"
     }
   ],
   "fish": [
@@ -517,6 +699,51 @@
     "fishsauce": [
       "ទឹកត្រី",
       "sauce de poisson"
+    ],
+    "noodles": [
+      "គុយទាវ",
+      "nouilles de riz",
+      1
+    ],
+    "onion": [
+      "ខ្ទឹមបារាំង",
+      "oignon",
+      1
+    ],
+    "tomato": [
+      "ប៉េងប៉ោះ",
+      "tomate",
+      1
+    ],
+    "mango": [
+      "ស្វាយ",
+      "mangue verte",
+      1
+    ],
+    "honey": [
+      "ទឹកឃ្មុំ",
+      "miel",
+      1
+    ],
+    "peanut": [
+      "សណ្ដែកដី",
+      "cacahuètes",
+      1
+    ],
+    "basil": [
+      "ម្រះព្រៅ",
+      "basilic sacré",
+      1
+    ],
+    "soy": [
+      "ទឹកស៊ីអ៊ីវ",
+      "sauce soja",
+      1
+    ],
+    "tamarind": [
+      "អំពិល",
+      "tamarin",
+      1
     ]
   },
   "inn": {
@@ -614,7 +841,34 @@
       "ថែមបាយ",
       "មិនដាក់ទឹកត្រីទេ",
       "ដាក់ទឹកត្រីពីរដង",
-      "ថែមទឹកត្រី"
+      "ថែមទឹកត្រី",
+      "មិនដាក់គុយទាវទេ",
+      "ដាក់គុយទាវពីរដង",
+      "ថែមគុយទាវ",
+      "មិនដាក់ខ្ទឹមបារាំងទេ",
+      "ដាក់ខ្ទឹមបារាំងពីរដង",
+      "ថែមខ្ទឹមបារាំង",
+      "មិនដាក់ប៉េងប៉ោះទេ",
+      "ដាក់ប៉េងប៉ោះពីរដង",
+      "ថែមប៉េងប៉ោះ",
+      "មិនដាក់ស្វាយទេ",
+      "ដាក់ស្វាយពីរដង",
+      "ថែមស្វាយ",
+      "មិនដាក់ទឹកឃ្មុំទេ",
+      "ដាក់ទឹកឃ្មុំពីរដង",
+      "ថែមទឹកឃ្មុំ",
+      "មិនដាក់សណ្ដែកដីទេ",
+      "ដាក់សណ្ដែកដីពីរដង",
+      "ថែមសណ្ដែកដី",
+      "មិនដាក់ម្រះព្រៅទេ",
+      "ដាក់ម្រះព្រៅពីរដង",
+      "ថែមម្រះព្រៅ",
+      "មិនដាក់ទឹកស៊ីអ៊ីវទេ",
+      "ដាក់ទឹកស៊ីអ៊ីវពីរដង",
+      "ថែមទឹកស៊ីអ៊ីវ",
+      "មិនដាក់អំពិលទេ",
+      "ដាក់អំពិលពីរដង",
+      "ថែមអំពិល"
     ],
     "rep": [
       [
@@ -1356,6 +1610,499 @@
       "lore": "Une grande table dressée au milieu du camp : riz au lait de coco, saumon à la citronnelle, piment pour le courage. Les soldats qui en mangent se battent comme un seul homme.",
       "style": "pot",
       "carnet": "angkor"
+    },
+    {
+      "id": "araignee",
+      "art": 1,
+      "carnet": "sables",
+      "name": "Araignées frites de Skuon",
+      "lvl": 160,
+      "cost": 1800,
+      "main": [
+        "mat",
+        "spider"
+      ],
+      "pantry": [
+        "garlic",
+        "sugar",
+        "oil"
+      ],
+      "style": "wok",
+      "fx": {
+        "dodge": 0.06
+      },
+      "icon": "d_fried",
+      "eff": "Huit pattes : +6 % d'esquive",
+      "km": "អាពីងបំពង",
+      "gloss": "mygales frites",
+      "lore": "À Skuon, au Cambodge, on vend des mygales frites au bord de la route : ail, sucre, sel, et une huile bien chaude. Celles de la Gorge des Vents brûlants sont juste un peu plus grosses. On commence par les pattes.",
+      "steps": [
+        [
+          "លាង|អាពីង|ឲ្យ|ស្អាត",
+          "Lave bien les mygales."
+        ],
+        [
+          "បុក|ខ្ទឹមស|ជាមួយ|ស្ករ",
+          "Pile l'ail avec le sucre."
+        ],
+        [
+          "ប្រឡាក់|អាពីង|ដប់|នាទី",
+          "Fais mariner les mygales dix minutes."
+        ],
+        [
+          "កម្ដៅ|ប្រេង|ក្នុង|ខ្ទះ",
+          "Fais chauffer l'huile dans la poêle."
+        ],
+        [
+          "បំពង|អាពីង|រហូតដល់|ស្រួយ",
+          "Fais frire les mygales jusqu'à ce qu'elles soient croustillantes."
+        ],
+        [
+          "ញ៉ាំ|ជើង|មុនគេ",
+          "Mange d'abord les pattes."
+        ]
+      ]
+    },
+    {
+      "id": "porc",
+      "art": 1,
+      "carnet": "lune",
+      "name": "Riz au porc grillé du matin",
+      "lvl": 165,
+      "cost": 2000,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "garlic",
+        "honey",
+        "soy"
+      ],
+      "style": "grill",
+      "fx": {
+        "xp": 0.08,
+        "hp": 0.04
+      },
+      "icon": "d_steak",
+      "eff": "Petit déjeuner du marché : +8 % d'XP et +4 % de points de vie",
+      "km": "បាយសាច់ជ្រូក",
+      "gloss": "riz au porc",
+      "lore": "Au Cambodge, la journée commence souvent comme ça : du porc mariné, grillé sur la braise, posé sur du riz, avec quelques légumes au vinaigre. Au sanglier, il faut juste se lever un peu plus tôt que lui."
+    },
+    {
+      "id": "ailes",
+      "art": 1,
+      "carnet": "sables",
+      "name": "Ailes de busard grillées",
+      "lvl": 175,
+      "cost": 2300,
+      "main": [
+        "mat",
+        "wing"
+      ],
+      "pantry": [
+        "lemongrass",
+        "honey",
+        "pepper"
+      ],
+      "style": "grill",
+      "fx": {
+        "opener": 2
+      },
+      "icon": "d_kebab",
+      "eff": "Coup d'aile : les 2 premières bonnes réponses de chaque combat sont des coups critiques",
+      "km": "ស្លាបមាន់អាំង",
+      "gloss": "ailes de poulet grillées",
+      "lore": "Le busard tourne au-dessus des voyageurs en attendant qu'ils tombent. Les nomades de Désolace ont trouvé que ça marchait aussi dans l'autre sens."
+    },
+    {
+      "id": "bobor",
+      "art": 1,
+      "carnet": "cendres",
+      "name": "Bobor de l'Aube d'argent",
+      "lvl": 185,
+      "cost": 2600,
+      "main": [
+        "fish",
+        "noirbouche"
+      ],
+      "pantry": [
+        "rice",
+        "ginger",
+        "pepper"
+      ],
+      "style": "pot",
+      "fx": {
+        "regen": 0.25,
+        "between": 0.1
+      },
+      "icon": "d_stew",
+      "eff": "Bol chaud : +25 % de points de vie rendus par bonne réponse, et meilleure récupération entre deux boss",
+      "km": "បបរត្រី",
+      "gloss": "bouillie de riz au poisson",
+      "lore": "Après le grain empoisonné, plus personne dans les Maleterres n'osait manger. L'Aube d'argent a fait cuire du riz venu d'ailleurs, longtemps, dans beaucoup d'eau. Le cuisinier a mangé le premier bol devant tout le monde."
+    },
+    {
+      "id": "palourdes",
+      "art": 1,
+      "carnet": "sables",
+      "name": "Palourdes à la perle",
+      "lvl": 195,
+      "cost": 2900,
+      "main": [
+        "mat",
+        "clam"
+      ],
+      "pantry": [
+        "chili",
+        "garlic",
+        "basil"
+      ],
+      "style": "mortar",
+      "fx": {
+        "bossGold": 8,
+        "extraLoot": 0.05
+      },
+      "icon": "d_crab",
+      "eff": "Une perle dans l'assiette : chaque boss vaincu rapporte des pièces en plus (ton niveau × 8 pc), et a 5 % de chances de lâcher un objet de plus",
+      "km": "លៀសឆាម្ទេស",
+      "gloss": "palourdes sautées au piment",
+      "lore": "À Gadgetzan, on te rend la perle si tu la trouves. Le cuisinier précise que personne ne l'a encore trouvée. Il porte un très joli collier."
+    },
+    {
+      "id": "kuyteav",
+      "art": 1,
+      "carnet": "lune",
+      "name": "Kuy teav aux crevettes de lune",
+      "lvl": 205,
+      "cost": 3200,
+      "main": [
+        "fish",
+        "crevette"
+      ],
+      "pantry": [
+        "noodles",
+        "garlic",
+        "lime"
+      ],
+      "style": "pot",
+      "fx": {
+        "time": 3,
+        "hp": 0.06
+      },
+      "icon": "d_stew",
+      "eff": "Bouillon clair : +3 s pour répondre et +6 % de points de vie",
+      "km": "គុយទាវបង្គា",
+      "gloss": "soupe de nouilles aux crevettes",
+      "lore": "Un bol fumant, des nouilles de riz, une montagne d'herbes et un filet de citron vert. À Phnom Penh, on le mange à six heures du matin, sur un tabouret, au milieu des motos."
+    },
+    {
+      "id": "chakdao",
+      "art": 1,
+      "carnet": "lune",
+      "name": "Cha kdao d'anguille",
+      "lvl": 215,
+      "cost": 3500,
+      "main": [
+        "fish",
+        "anguille"
+      ],
+      "pantry": [
+        "chili",
+        "lemongrass",
+        "basil"
+      ],
+      "style": "wok",
+      "fx": {
+        "critVocab": 0.4,
+        "critWrite": 0.4
+      },
+      "icon": "d_chili",
+      "eff": "Langue en feu : les questions de vocabulaire et les questions à écrire font 40 % de coups critiques en plus",
+      "km": "ឆាក្ដៅអន្ទង់",
+      "gloss": "anguille sautée piquante",
+      "lore": "« Sauté brûlant », et le nom ne ment pas : citronnelle et piment pilés, basilic jeté à la dernière seconde. L'anguille pierre-écaille émousse trois couteaux, puis elle devient fondante.",
+      "steps": [
+        [
+          "កាត់|អន្ទង់|ជា|កង់ៗ",
+          "Coupe l'anguille en rondelles."
+        ],
+        [
+          "បុក|ស្លឹកគ្រៃ|ជាមួយ|ម្ទេស",
+          "Pile la citronnelle avec le piment."
+        ],
+        [
+          "ដាក់|ប្រេង|ក្នុង|ខ្ទះ",
+          "Mets de l'huile dans la poêle."
+        ],
+        [
+          "ឆា|គ្រឿង|ឲ្យ|ឈ្ងុយ",
+          "Fais revenir les épices jusqu'à ce qu'elles sentent bon."
+        ],
+        [
+          "ថែម|អន្ទង់|រួច|កូរ|លឿនៗ",
+          "Ajoute l'anguille, puis remue vite."
+        ],
+        [
+          "បិទ|ភ្លើង|ហើយ|ដាក់|ម្រះព្រៅ",
+          "Éteins le feu et mets le basilic."
+        ]
+      ]
+    },
+    {
+      "id": "mangue",
+      "art": 1,
+      "carnet": "lune",
+      "name": "Salade de mangue verte au poisson riel",
+      "lvl": 225,
+      "cost": 3800,
+      "main": [
+        "fish",
+        "riel"
+      ],
+      "pantry": [
+        "mango",
+        "peanut",
+        "chili",
+        "lime"
+      ],
+      "style": "mortar",
+      "fx": {
+        "elim": 3,
+        "xp": 0.05
+      },
+      "icon": "d_leaf",
+      "eff": "Acide et frais : sur 3 questions à choix par combat, une mauvaise réponse s'efface d'emblée, et +5 % d'XP",
+      "km": "ញាំស្វាយ",
+      "gloss": "salade de mangue verte",
+      "lore": "Mangue verte râpée, petit poisson séché, cacahuètes et piment. Ça pique, ça croque, ça réveille : la salade qu'on partage sur la rive en regardant passer les pirogues de la Fête des eaux."
+    },
+    {
+      "id": "omelette",
+      "art": 1,
+      "carnet": "sables",
+      "name": "Omelette monstre",
+      "lvl": 230,
+      "cost": 4000,
+      "main": [
+        "mat",
+        "roc"
+      ],
+      "pantry": [
+        "onion",
+        "tomato",
+        "salt"
+      ],
+      "style": "grill",
+      "fx": {
+        "hp": 0.12
+      },
+      "icon": "d_fried",
+      "eff": "+12 % de points de vie (et il en reste pour demain)",
+      "km": "ស៊ុតយក្សចៀន",
+      "gloss": "omelette d'œuf de géant",
+      "lore": "Un seul œuf de roc, douze convives, et une poêle empruntée à un bouclier. Le plus dur n'est pas de la cuire : c'est de la retourner.",
+      "turn": [
+        "ត្រឡប់ស៊ុត",
+        "Retourne l'omelette"
+      ]
+    },
+    {
+      "id": "tubercule",
+      "art": 1,
+      "carnet": "cendres",
+      "name": "Surprise de tubercule de Runn Tum",
+      "lvl": 240,
+      "cost": 4300,
+      "main": [
+        "mat",
+        "tuber"
+      ],
+      "pantry": [
+        "coconut",
+        "sugar",
+        "peanut"
+      ],
+      "style": "mortar",
+      "fx": {
+        "surprise": 1
+      },
+      "icon": "d_royal",
+      "eff": "Surprise ! À chaque combat, un bonus tiré au sort : +5 s aux chronos, 10 % de dégâts subis en moins, 12 % de coups doubles, tes 3 premières bonnes réponses critiques, ou 3 questions à choix allégées",
+      "km": "ដំឡូងជ្វាខ្ទិះដូង",
+      "gloss": "patate douce au lait de coco",
+      "lore": "Il pousse dans les couloirs de Hache-Tripes, là où la magie a coulé trop longtemps. Personne n'a mangé deux fois le même. Au lait de coco, au moins, on sait que c'est doux."
+    },
+    {
+      "id": "loup",
+      "art": 1,
+      "carnet": "cendres",
+      "name": "Tendre steak de loup",
+      "lvl": 250,
+      "cost": 4600,
+      "main": [
+        "mat",
+        "wolf"
+      ],
+      "pantry": [
+        "pepper",
+        "soy",
+        "onion"
+      ],
+      "style": "grill",
+      "fx": {
+        "crit": 0.08,
+        "critHeal": 0.04
+      },
+      "icon": "d_steak",
+      "eff": "Appétit de loup : +8 % de critique, et chaque coup critique te rend 4 % de tes points de vie",
+      "km": "សាច់ចចកអាំង",
+      "gloss": "viande de loup grillée",
+      "lore": "Tendre, à condition de la battre longtemps. Les anciens de Gangrebois ajoutent : « et de s'excuser d'abord ». Ils ne disent pas à qui."
+    },
+    {
+      "id": "curry",
+      "art": 1,
+      "carnet": "lune",
+      "name": "Curry des jours de fête",
+      "lvl": 255,
+      "cost": 4800,
+      "main": [
+        "mat",
+        "wing"
+      ],
+      "pantry": [
+        "coconut",
+        "potato",
+        "onion"
+      ],
+      "style": "pot",
+      "fx": {
+        "xp": 0.12,
+        "hp": 0.08
+      },
+      "icon": "d_pot",
+      "eff": "Jour de fête : +12 % d'XP et +8 % de points de vie",
+      "km": "ការីសាច់មាន់",
+      "gloss": "curry de poulet",
+      "lore": "On le sert aux mariages, au Nouvel An, et les jours où quelqu'un rentre de loin. Avec du riz, des nouilles ou un morceau de pain : le Cambodge n'a jamais tranché, et c'est très bien comme ça."
+    },
+    {
+      "id": "nagenuit",
+      "art": 1,
+      "carnet": "cendres",
+      "name": "Soupe de nagenuit",
+      "lvl": 265,
+      "cost": 5200,
+      "main": [
+        "fish",
+        "nagenuit"
+      ],
+      "pantry": [
+        "tamarind",
+        "tomato",
+        "fishsauce"
+      ],
+      "style": "pot",
+      "fx": {
+        "regen": 0.4,
+        "time": 3
+      },
+      "icon": "d_stew",
+      "eff": "Nuit claire : +40 % de points de vie rendus par bonne réponse et +3 s pour répondre",
+      "km": "សម្លម្ជូរត្រីរាត្រី",
+      "gloss": "soupe aigre de poisson de nuit",
+      "lore": "Un bouillon bleu nuit, aigre et léger. Autrefois, aucun guérisseur n'entrait dans un raid sans son bol. Aujourd'hui encore, on souffle dessus trois fois : une pour soi, deux pour ceux qui ne sont pas revenus."
+    },
+    {
+      "id": "boulettes",
+      "art": 1,
+      "carnet": "sables",
+      "name": "Boulettes fumées du désert",
+      "lvl": 285,
+      "cost": 0,
+      "main": [
+        "mat",
+        "worm"
+      ],
+      "pantry": [
+        "onion",
+        "pepper",
+        "chili"
+      ],
+      "style": "wok",
+      "fx": {
+        "crit": 0.1,
+        "double": 0.08
+      },
+      "icon": "d_smoke",
+      "eff": "Force du désert : +10 % de critique, et 8 % de chances que ton coup porte deux fois",
+      "km": "ប្រហិតឆ្អើរវាលខ្សាច់",
+      "gloss": "boulettes fumées du désert",
+      "lore": "La recette vient de Silithus, et personne ne pose de question sur le ver. On hache, on épice, on roule, puis la fumée fait le reste. Des guerriers traversaient le monde entier pour en remplir leur sac avant un raid.",
+      "gift": true,
+      "hint": "Beetix étudie les vers des sables au Fort cénarien, et elle ne gaspille rien (A2-12, « La vie dans le sable »).",
+      "steps": [
+        [
+          "ចិញ្ច្រាំ|សាច់|ឲ្យ|ម៉ត់",
+          "Hache finement la viande."
+        ],
+        [
+          "លាយ|សាច់|ជាមួយ|គ្រឿងទេស",
+          "Mélange la viande avec les épices."
+        ],
+        [
+          "លុញ|ជា|ដុំ|មូលៗ",
+          "Roule des petites boules."
+        ],
+        [
+          "ចៀន|ប្រហិត|ក្នុង|ខ្ទះ",
+          "Fais dorer les boulettes dans la poêle."
+        ],
+        [
+          "ឆ្អើរ|លើ|ផ្សែង|កន្លះ|ម៉ោង",
+          "Fume-les une demi-heure."
+        ],
+        [
+          "ទុក|ឲ្យ|ត្រជាក់|សិន",
+          "Laisse d'abord refroidir."
+        ]
+      ]
+    },
+    {
+      "id": "cotelettes",
+      "art": 1,
+      "carnet": "cendres",
+      "name": "Côtelettes de chimaerok à la Dirge",
+      "lvl": 300,
+      "cost": 0,
+      "main": [
+        "mat",
+        "rib"
+      ],
+      "pantry": [
+        "honey",
+        "soy",
+        "chili"
+      ],
+      "style": "grill",
+      "fx": {
+        "hp": 0.15,
+        "dmgIn": 0.05
+      },
+      "icon": "d_steak",
+      "eff": "Le plat des légendes : +15 % de points de vie et −5 % de dégâts subis",
+      "km": "ឆ្អឹងជំនីអាំង",
+      "gloss": "côtelettes grillées",
+      "lore": "Dirge, cuisinier à Gadgetzan, disait que le secret n'était pas dans la sauce, mais dans le chimaerok qu'il faut aller chercher soi-même. Il lui manquait trois doigts. Il souriait quand même.",
+      "drop": true,
+      "in": [
+        "a2-05",
+        "a2-06",
+        "a2-07"
+      ],
+      "hint": "Dirge a perdu sa recette dans les couloirs de Hache-Tripes. Un boss la garde sûrement (A2-05 à A2-07)."
     }
   ],
   "book": [
@@ -1378,6 +2125,19 @@
       "name": "Toque de chef et recette du Banquet d'Azeroth",
       "title": ", Chef d'Azeroth",
       "desc": "toutes les étoiles du chef"
+    },
+    {
+      "n": 28,
+      "id": "apron2",
+      "name": "Titre « le Maître des fourneaux »",
+      "title": ", le Maître des fourneaux",
+      "desc": "dès 28 plats différents"
+    },
+    {
+      "n": "all",
+      "id": "knife",
+      "name": "Couteau d'arcanite",
+      "desc": "tes fournées passent à 8 plats ; une étoile à chaque plat, Artisan compris"
     }
   ],
   "grill": {
@@ -1413,7 +2173,12 @@
       "egg": "កុំដាក់ស៊ុត",
       "sugar": "កុំដាក់ស្ករ",
       "chili": "កុំដាក់ម្ទេស",
-      "lemongrass": "កុំដាក់ស្លឹកគ្រៃ"
+      "lemongrass": "កុំដាក់ស្លឹកគ្រៃ",
+      "garlic": "កុំដាក់ខ្ទឹមស",
+      "honey": "កុំដាក់ទឹកឃ្មុំ",
+      "soy": "កុំដាក់ទឹកស៊ីអ៊ីវ",
+      "onion": "កុំដាក់ខ្ទឹមបារាំង",
+      "tomato": "កុំដាក់ប៉េងប៉ោះ"
     }
   },
   "carnets": [
@@ -1449,6 +2214,34 @@
       "reward": "Lanterne de la jetée",
       "desc": "+5 lancers du soir à la Pêche",
       "fx": "lantern"
+    },
+    {
+      "id": "sables",
+      "name": "Sables et canyons",
+      "icon": "w_island",
+      "reward": "Gourde du nomade",
+      "desc": "tes plats durent une séance de plus",
+      "fx": "gourd",
+      "art": 1
+    },
+    {
+      "id": "cendres",
+      "name": "Forêts et cendres",
+      "icon": "w_wood_axe",
+      "reward": "Crochets de boucher",
+      "desc": "les viandes tombent une fois et demie plus souvent",
+      "fx": "hooks",
+      "art": 1
+    },
+    {
+      "id": "lune",
+      "name": "Tables de la Fête des eaux",
+      "icon": "temple",
+      "reward": "Sampan du Grand Lac et titre « Convive de la pleine lune »",
+      "desc": "+1 lancer du matin à la Pêche",
+      "fx": "sampan",
+      "title": ", Convive de la pleine lune",
+      "art": 1
     }
   ],
   "sea": [
@@ -1841,11 +2634,13 @@
     },
     "a2-01": {
       "t": [
-        "wool"
+        "wool",
+        "silk"
       ],
       "A": {
         "v": [
-          "murloc"
+          "murloc",
+          "spider"
         ],
         "r": [
           "dragonegg"
@@ -1853,17 +2648,20 @@
       },
       "H": {
         "v": [
-          "kodo"
+          "kodo",
+          "wing"
         ],
         "r": []
       }
     },
     "a2-02": {
       "t": [
+        "silk",
         "wool"
       ],
       "A": {
         "v": [
+          "spider",
           "murloc"
         ],
         "r": [
@@ -1872,7 +2670,8 @@
       },
       "H": {
         "v": [
-          "kodo"
+          "wing",
+          "clam"
         ],
         "r": [
           "prahok"
@@ -1881,10 +2680,12 @@
     },
     "a2-03": {
       "t": [
+        "silk",
         "wool"
       ],
       "A": {
         "v": [
+          "spider",
           "boar"
         ],
         "r": [
@@ -1893,6 +2694,7 @@
       },
       "H": {
         "v": [
+          "spider",
           "boar"
         ],
         "r": [
@@ -1902,11 +2704,12 @@
     },
     "a2-04": {
       "t": [
-        "wool"
+        "silk"
       ],
       "A": {
         "v": [
-          "boar"
+          "boar",
+          "spider"
         ],
         "r": [
           "dragonegg"
@@ -1914,7 +2717,8 @@
       },
       "H": {
         "v": [
-          "boar"
+          "boar",
+          "spider"
         ],
         "r": [
           "dragonegg"
@@ -1923,69 +2727,90 @@
     },
     "a2-05": {
       "t": [
-        "wool"
+        "silk",
+        "mageweave"
       ],
       "A": {
         "v": [
+          "clam",
           "kodo"
         ],
         "r": [
-          "prahok"
+          "prahok",
+          "roc"
         ]
       },
       "H": {
         "v": [
+          "clam",
           "kodo"
         ],
         "r": [
-          "prahok"
+          "prahok",
+          "roc"
         ]
       }
     },
     "a2-06": {
       "t": [
-        "wool"
+        "mageweave",
+        "silk"
       ],
       "A": {
         "v": [
+          "wing",
           "murloc"
         ],
         "r": [
-          "dragonegg"
+          "dragonegg",
+          "tuber",
+          "rib"
         ]
       },
       "H": {
         "v": [
+          "wing",
           "murloc"
         ],
         "r": [
-          "dragonegg"
+          "dragonegg",
+          "tuber",
+          "rib"
         ]
       }
     },
     "a2-07": {
       "t": [
-        "wool"
+        "mageweave"
       ],
       "A": {
         "v": [
+          "wolf",
           "boar"
         ],
-        "r": []
+        "r": [
+          "tuber",
+          "roc"
+        ]
       },
       "H": {
         "v": [
+          "wolf",
           "boar"
         ],
-        "r": []
+        "r": [
+          "tuber",
+          "roc"
+        ]
       }
     },
     "a2-08": {
       "t": [
-        "wool"
+        "mageweave"
       ],
       "A": {
         "v": [
+          "wolf",
           "boar"
         ],
         "r": [
@@ -1994,6 +2819,7 @@
       },
       "H": {
         "v": [
+          "wolf",
           "boar"
         ],
         "r": [
@@ -2003,37 +2829,45 @@
     },
     "a2-09": {
       "t": [
-        "wool"
+        "mageweave",
+        "runecloth"
       ],
       "A": {
         "v": [
-          "boar"
+          "boar",
+          "wolf"
         ],
         "r": [
-          "dragonegg"
+          "dragonegg",
+          "roc"
         ]
       },
       "H": {
         "v": [
-          "boar"
+          "boar",
+          "wolf"
         ],
         "r": [
-          "dragonegg"
+          "dragonegg",
+          "roc"
         ]
       }
     },
     "a2-10": {
       "t": [
-        "wool"
+        "runecloth",
+        "mageweave"
       ],
       "A": {
         "v": [
+          "spider",
           "murloc"
         ],
         "r": []
       },
       "H": {
         "v": [
+          "spider",
           "murloc"
         ],
         "r": []
@@ -2041,16 +2875,18 @@
     },
     "a2-11": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
+          "wing",
           "boar"
         ],
         "r": []
       },
       "H": {
         "v": [
+          "wing",
           "boar"
         ],
         "r": []
@@ -2058,16 +2894,18 @@
     },
     "a2-12": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
+          "worm",
           "kodo"
         ],
         "r": []
       },
       "H": {
         "v": [
+          "worm",
           "kodo"
         ],
         "r": []
@@ -2075,27 +2913,28 @@
     },
     "r-mc": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
-          "boar"
+          "wolf"
         ],
         "r": []
       },
       "H": {
         "v": [
-          "boar"
+          "wolf"
         ],
         "r": []
       }
     },
     "r-ony": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
+          "clam",
           "murloc"
         ],
         "r": [
@@ -2104,6 +2943,7 @@
       },
       "H": {
         "v": [
+          "clam",
           "murloc"
         ],
         "r": [
@@ -2113,11 +2953,12 @@
     },
     "r-zg": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
-          "murloc"
+          "murloc",
+          "wing"
         ],
         "r": [
           "prahok"
@@ -2125,7 +2966,8 @@
       },
       "H": {
         "v": [
-          "murloc"
+          "murloc",
+          "wing"
         ],
         "r": [
           "prahok"
@@ -2134,10 +2976,11 @@
     },
     "r-bwl": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
+          "wolf",
           "boar"
         ],
         "r": [
@@ -2146,6 +2989,7 @@
       },
       "H": {
         "v": [
+          "wolf",
           "boar"
         ],
         "r": [
@@ -2155,16 +2999,18 @@
     },
     "r-aq40": {
       "t": [
-        "wool"
+        "runecloth"
       ],
       "A": {
         "v": [
+          "worm",
           "kodo"
         ],
         "r": []
       },
       "H": {
         "v": [
+          "worm",
           "kodo"
         ],
         "r": []
@@ -2247,5 +3093,289 @@
         "trait": 25
       }
     ]
-  }
+  },
+  "capArt": 300,
+  "triage": {
+    "say": {
+      "v": "m",
+      "km": "អ្នកណាមុនគេ?",
+      "fr": "Lequel en premier ?"
+    },
+    "3": [
+      {
+        "v": "m",
+        "km": "គាត់ដេក ហើយមិនឆ្លើយទេ!",
+        "fr": "Il est couché et il ne répond pas !"
+      },
+      {
+        "v": "f",
+        "km": "ខ្ញុំក្ដៅខ្លួនសែសិបមួយដឺក្រេ!",
+        "fr": "J'ai quarante et un degrés de fièvre !"
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំមើលមិនឃើញអ្វីទាំងអស់!",
+        "fr": "Je ne vois plus rien du tout !"
+      },
+      {
+        "v": "f",
+        "km": "ឈាមហូរច្រើនណាស់ ហើយមិនឈប់ទេ!",
+        "fr": "Je saigne beaucoup, et ça ne s'arrête pas !"
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំដកដង្ហើមមិនរួចទេ!",
+        "fr": "Je n'arrive pas à respirer !"
+      },
+      {
+        "v": "f",
+        "km": "ពស់ខាំខ្ញុំ! ជួយផង!",
+        "fr": "Un serpent m'a mordue ! À l'aide !"
+      }
+    ],
+    "2": [
+      {
+        "v": "f",
+        "km": "ខ្ញុំឈឺក្បាលបីថ្ងៃហើយ។",
+        "fr": "J'ai mal à la tête depuis trois jours."
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំក្អក ហើយក្ដៅខ្លួនបន្តិច។",
+        "fr": "Je tousse et j'ai un peu de fièvre."
+      },
+      {
+        "v": "f",
+        "km": "ខ្ញុំឈឺជង្គង់ ដើរយឺតណាស់។",
+        "fr": "J'ai mal au genou, je marche très lentement."
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំឈឺពោះពីម្សិលមិញ។",
+        "fr": "J'ai mal au ventre depuis hier."
+      },
+      {
+        "v": "f",
+        "km": "ខ្ញុំឈឺធ្មេញ ញ៉ាំមិនបានទេ។",
+        "fr": "J'ai mal aux dents, je ne peux pas manger."
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំឈឺខ្នង ខ្ញុំត្រូវការសម្រាក។",
+        "fr": "J'ai mal au dos, j'ai besoin de repos."
+      }
+    ],
+    "1": [
+      {
+        "v": "m",
+        "km": "ខ្ញុំធូរហើយ អរគុណ។",
+        "fr": "Ça va mieux, merci."
+      },
+      {
+        "v": "f",
+        "km": "ខ្ញុំអស់កម្លាំងបន្តិច។",
+        "fr": "Je suis un peu fatiguée."
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំឃ្លានបាយ ប៉ុណ្ណឹងឯង។",
+        "fr": "J'ai faim, c'est tout."
+      },
+      {
+        "v": "f",
+        "km": "ខ្ញុំហៀរសំបោរបន្តិច។",
+        "fr": "J'ai un peu le nez qui coule."
+      },
+      {
+        "v": "m",
+        "km": "ខ្ញុំគ្មានអីទេ ខ្ញុំរកមិត្តខ្ញុំ។",
+        "fr": "Je n'ai rien, je cherche mon ami."
+      },
+      {
+        "v": "f",
+        "km": "មូសខាំខ្ញុំ។",
+        "fr": "Un moustique m'a piquée."
+      }
+    ]
+  },
+  "lake": [
+    {
+      "id": "crevette",
+      "gloss": "crevette",
+      "km": "បង្គា",
+      "lvl": 200,
+      "name": "Crevette de lune",
+      "icon": "j_fish",
+      "color": "#c8e0ff",
+      "rar": 1,
+      "w": 14,
+      "says": "phrase",
+      "cm": [
+        6,
+        18
+      ],
+      "kg": [
+        0.02,
+        0.12
+      ],
+      "lore": "Transparente le jour, si le jour existait à Reflet-de-Lune. Les druides disent qu'elle s'allume quand quelqu'un pense à un absent.",
+      "lake": true
+    },
+    {
+      "id": "riel",
+      "gloss": "poisson riel",
+      "km": "ត្រីរៀល",
+      "lvl": 205,
+      "name": "Riel argenté",
+      "icon": "j_fish",
+      "color": "#dfe9f2",
+      "rar": 0,
+      "w": 28,
+      "says": "expr",
+      "cm": [
+        8,
+        20
+      ],
+      "kg": [
+        0.05,
+        0.2
+      ],
+      "lore": "Au Cambodge, il descend la rivière par millions quand la lune est pleine, et des villages entiers le pêchent en même temps. On raconte que la monnaie du pays lui doit son nom.",
+      "lake": true
+    },
+    {
+      "id": "bar",
+      "gloss": "barbeau argenté",
+      "km": "ត្រីឆ្ពិន",
+      "lvl": 215,
+      "name": "Bar d'été",
+      "icon": "j_fish",
+      "color": "#c8dca0",
+      "rar": 0,
+      "w": 24,
+      "says": "expr",
+      "cm": [
+        20,
+        45
+      ],
+      "kg": [
+        0.4,
+        2
+      ],
+      "lore": "Il remonte à la surface dès que l'eau se réchauffe. À Reflet-de-Lune, où il fait toujours nuit, personne ne sait comment il s'en aperçoit.",
+      "lake": true
+    },
+    {
+      "id": "cuirasse",
+      "gloss": "perche grimpeuse",
+      "km": "ត្រីក្រាញ់",
+      "lvl": 230,
+      "name": "Cuirassé des roseaux",
+      "icon": "j_fish",
+      "color": "#8a8a78",
+      "rar": 1,
+      "w": 12,
+      "says": "phrase",
+      "cm": [
+        12,
+        25
+      ],
+      "kg": [
+        0.1,
+        0.5
+      ],
+      "lore": "Des écailles comme une armure, et une drôle d'habitude : quand sa mare s'assèche, il sort de l'eau et marche jusqu'à la suivante. Au Cambodge, on le croise vraiment sur la route.",
+      "lake": true
+    },
+    {
+      "id": "nagenuit",
+      "gloss": "poisson de la nuit",
+      "km": "ត្រីរាត្រី",
+      "lvl": 245,
+      "name": "Lutjan nagenuit",
+      "icon": "j_fish",
+      "color": "#6a7ae0",
+      "rar": 2,
+      "w": 7,
+      "says": "question",
+      "cm": [
+        40,
+        75
+      ],
+      "kg": [
+        1.5,
+        6
+      ],
+      "lore": "Il ne mord bien que le soir. Son bouillon éclaircit les idées : les mages en gardent toujours une marmite au chaud, et ne le disent à personne.",
+      "lake": true,
+      "nuit": 5
+    },
+    {
+      "id": "lame",
+      "gloss": "poisson-couteau",
+      "km": "ត្រីស្លាត",
+      "lvl": 260,
+      "name": "Lame-de-lune",
+      "icon": "j_fish",
+      "color": "#c0ccd8",
+      "rar": 2,
+      "w": 6,
+      "says": "question",
+      "cm": [
+        25,
+        60
+      ],
+      "kg": [
+        0.4,
+        2.5
+      ],
+      "lore": "Plat comme une lame, argenté comme la lune. Sa chair colle aux doigts quand on la pile : au Cambodge, les meilleures boulettes de poisson viennent de lui.",
+      "lake": true
+    },
+    {
+      "id": "royal",
+      "gloss": "carpe géante",
+      "km": "ត្រីគល់រាំង",
+      "lvl": 275,
+      "name": "Carpe royale du Grand Lac",
+      "icon": "j_fish",
+      "color": "#d8b45a",
+      "rar": 3,
+      "w": 3,
+      "says": "long",
+      "cm": [
+        90,
+        220
+      ],
+      "kg": [
+        20,
+        140
+      ],
+      "lore": "Le poisson national du Cambodge. Les anciens en ont porté de plus lourds qu'eux. Aujourd'hui il se fait rare, et chaque prise se raconte pendant des années.",
+      "lake": true
+    },
+    {
+      "id": "boramey",
+      "gloss": "raie",
+      "km": "ត្រីបបែល",
+      "lvl": 290,
+      "name": "Boramey, la raie de la pleine lune",
+      "icon": "j_fish",
+      "color": "#8a90b8",
+      "rar": 4,
+      "w": 1,
+      "says": "long",
+      "cm": [
+        250,
+        400
+      ],
+      "kg": [
+        160,
+        300
+      ],
+      "lore": "En juin 2022, des pêcheurs du Mékong ont remonté une raie de trois cents kilos, le plus gros poisson d'eau douce jamais mesuré. Ils l'ont appelée Boramey, « pleine lune », et ils l'ont relâchée. Nat fait pareil.",
+      "lake": true,
+      "free": 1
+    }
+  ]
 }

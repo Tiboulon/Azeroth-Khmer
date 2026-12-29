@@ -84,6 +84,9 @@ async function boot() {
     aid: () => { tab = 'prof'; hub(); $('[data-prof="firstaid"]')?.click(); coach('[data-craft]', 'Touche ici pour fabriquer ton premier bandage. Le tissu est offert.'); },
     fish: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-cast]', 'Lance ta ligne, puis touche chaque poisson pour l\'écouter.'); },
     sea: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-artisan]', 'Nat Pagle t\'emmène en mer.'); },
+    lake: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-water="lake"]', 'Le lac est là, à côté de la côte.'); },
+    aart: () => { tab = 'prof'; hub(); $('[data-prof="firstaid"]')?.click(); coach('[data-triage]', 'Le docteur t\'attend.'); },
+    kart: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-kart]', 'Un cuisinier de passage, et trois carnets.'); },
     cook: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-dsh="goujons"]', 'Commence par les goujons croustillants : le poisson est offert.'); },
     mem: () => { tab = 'map'; memView(); coach('[data-go]', 'Une séance courte : douze mots au plus.'); },
     craft: () => { tab = 'prof'; hub(); fairView(me()); },
@@ -2414,6 +2417,9 @@ function runSession(cfg) {
   c._healed = 0; c._rev = [];   // un plat de Cuisine sert pour cette séance puis s'use ; erreurs soignées (Secourisme)
   const TL = talentFx(c), dungeonRun = cfg.hp0 != null, MA = combat ? mastery(c) : { v: 0 };
   if (MA.fx === 'dmgIn') TL.dmgIn += MA.v; if (MA.fx === 'grace') { TL.potion += MA.v; TL.grace = MA.v; }   // maîtrise : second effet de la caractéristique principale
+  // plat en cours ; « Surprise de tubercule » : un bonus tiré au sort à chaque combat, annoncé à l'écran
+  const DISH = combat && activeDish(c) ? dishById(activeDish(c).id) : null, SUR = combat && TL.surprise ? shuffle([['time', 5, '+5 s à chaque chrono'], ['dmgIn', .1, '10 % de dégâts subis en moins'], ['double', .12, '12 % de chances que ton coup porte deux fois'], ['opener', 3, 'tes 3 premières bonnes réponses sont critiques'], ['elim', 3, '3 questions à choix allégées']])[0] : null;
+  if (SUR) { TL[SUR[0]] = (TL[SUR[0]] || 0) + SUR[1]; window.__azkSur = SUR[0]; setTimeout(() => toast(`🍠 Surprise ! ${SUR[2][0].toUpperCase() + SUR[2].slice(1)}.`, 2800), 600); }
   const DF = cfg.rush ? {} : dungeonRun ? dflags(c, cfg.did) : {};
   const R = {
     // assaut décalé d'une question quand le boss a déjà une question spéciale toutes les 3 (fusion, carapace, bombe) : jamais les deux à la fois
@@ -3040,7 +3046,7 @@ function runSession(cfg) {
     rehud();
   }
   function tElim() { if (R.tElim <= 0) return; if (R.api?.elim(1)) { R.tElim--; floatText(`🔍 ${talentName('elim')}`); rehud(); } else toast('Rien à éliminer sur cette question.'); }
-  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => t.fx?.[key]) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
+  function talentName(key) { return (talentsOf(c).find(t => t.fx[key]) || herAll().find(t => herHas(c, t.id) && t.fx?.[key]) || (DISH && (DISH.fx[key] || SUR?.[0] === key) ? DISH : null) || { name: { c_antid: 'Antidote', c_gren: 'Grenade', c_decoy: 'Leurre', c_sheep: 'Mouton explosif', elim: c.craft?.id === 'ench' ? 'Rune de clairvoyance' : 'Dragonnet', healLow: c.craft?.id === 'inge' ? 'Cœur de secours' : 'Huile du phénix' }[key] }).name || 'Talent'; }
   // effets qui durent quelques questions ; poison et Mot de l'ombre qui frappent plus tard
   function tick() {
     if (TL.glyphRecharge && R.glyph && !R.glyphRe && R.charges === 0 && R.bossHP > 0 && R.bossHP <= R.bossMax / 2) { R.glyphRe = true; R.charges = 1; setTimeout(() => floatText(`🔮 ${talentName('glyphRecharge')} : ton sort est de nouveau prêt`), 700); }

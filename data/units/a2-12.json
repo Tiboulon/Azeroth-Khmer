@@ -262,6 +262,11 @@
     "title": "ជីវិតក្នុងខ្សាច់",
     "story": "គេគិតថា Silithus ទទេស្អាត។ អង្គុយមួយម៉ោង ហើយមើល៖ មានសត្វវារ សត្វហើរ សត្វជីក។ រៀនឈ្មោះសត្វព្រៃ និងអ្វីដែលគំរាមពួកវា។"
    },
+   "recipe": "boulettes",
+   "recipeLine": {
+    "A": "Beetix n'étudie pas que les insectes vivants : elle te glisse une feuille tachée de sauce",
+    "H": "Beetix n'étudie pas que les insectes vivants : elle te glisse une feuille tachée de sauce"
+   },
    "items": [
     {
      "t": "p",

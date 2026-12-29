@@ -329,6 +329,66 @@
   "cond": "Pêche 150, une fois l'acte 2 commencé"
  },
  {
+  "id": "aart",
+  "lvl": 40,
+  "fresh": true,
+  "old": 40,
+  "name": "Le triage",
+  "icon": "p_firstaid",
+  "color": "#ff7a6a",
+  "art": "Marécage d'Âprefange",
+  "km": "សង្គ្រោះបន្ទាន់",
+  "what": "Trop de blessés, un seul docteur. Écoute ce qu'ils disent en khmer, et soigne d'abord le plus grave.",
+  "gain": [
+   "Six nouveaux bandages, jusqu'à 100 % de tes points de vie",
+   "Un Secourisme jusqu'à 300"
+  ],
+  "where": "onglet Métiers, Secourisme",
+  "try": "Passer l'épreuve",
+  "when": "aart",
+  "cond": "Secourisme 150, une fois l'acte 2 commencé"
+ },
+ {
+  "id": "kart",
+  "lvl": 40,
+  "fresh": true,
+  "old": 40,
+  "name": "La Cuisine d'Artisan",
+  "icon": "p_cooking",
+  "color": "#ffb03a",
+  "art": "Tanaris",
+  "km": "ចុងភៅជំនាញ",
+  "what": "Un vieux cuisinier t'attend avec trois carnets neufs, tachés de sauce. Araignées frites, kuy teav, boulettes fumées du désert…",
+  "gain": [
+   "Trois carnets et quinze plats de plus",
+   "Neuf produits d'épicerie, et une Cuisine jusqu'à 300"
+  ],
+  "where": "onglet Métiers, Cuisine",
+  "try": "Aller voir le cuisinier",
+  "when": "kart",
+  "cond": "Cuisine 150, une fois l'acte 2 commencé"
+ },
+ {
+  "id": "lake",
+  "lvl": 42,
+  "fresh": true,
+  "old": 42,
+  "name": "Le lac Elune'ara",
+  "icon": "f_hook",
+  "color": "#8a9aff",
+  "art": "bg:sea",
+  "km": "បឹងព្រះចន្ទ",
+  "what": "À Reflet-de-Lune, il fait toujours nuit et l'eau garde la lune. Nat Pagle y connaît un coin, et une raie que personne n'a jamais ramenée deux fois.",
+  "gain": [
+   "Huit poissons de plus, jusqu'au niveau 290",
+   "De quoi préparer trois plats d'Artisan"
+  ],
+  "where": "onglet Métiers, Pêche",
+  "try": "Partir pour le lac",
+  "when": "lake",
+  "cond": "Pêche 200, après la pêche en mer"
+ },
+ {
   "id": "her",
   "lvl": 40,
   "name": "L'Arbre d'Héritage",

@@ -88,6 +88,8 @@ function pathMet(c, p, lvl) {
   if (p.when === 'talents') return !!D.talents && talentPts(c) > 0;
   if (p.when === 'a2') return !!(c.exam?.a1?.passed || c.a2?.mode);
   if (p.when === 'sea') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.fishing?.sk || 0) >= 150;
+  if (p.when === 'aart' || p.when === 'kart') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.[p.when === 'aart' ? 'firstaid' : 'cooking']?.sk || 0) >= 150;
+  if (p.when === 'lake') return !!c.prof?.fishing?.artisan && (c.prof.fishing.sk || 0) >= 200;
   if (p.when === 'her') return (!!c.a2?.mode || !!c.ng) && !!D.heritage && herPts(c) > 0;
   if (p.when === 'raids') return !!c.a2?.mode && levelOf(c.xp).level >= 60 && D.units.every(u => unitDone(c, u));
   return false;
@@ -659,7 +661,7 @@ export function titleOptions(c) {
   if (c.craft && D.crafts) { const T = D.crafts.crafts[c.craft.id].titles; for (let i = 1; i <= craftTier(c); i++) o.push(T[i]); (c.craft.titles || []).forEach(x => o.push(x)); }   // métier principal
   [', Mémoire vive', ', Gardien des mots', ', Mémoire de pierre', ', Graveur d\'Angkor', ', Archiviste des Titans'].slice(0, c.memT || 0).forEach(x => o.push(x));   // la Stèle (js/mem.js)
   (c.prof?.titles || []).forEach(x => o.push(x));   // métiers : journal de pêche, livre de cuisine, concours
-  if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { if ((c.prof?.[k]?.sk || 0) >= 150) o.push(x.title); });   // trois donjons traversés sans mourir
+  if (D.prof) Object.entries(D.prof.profs).forEach(([k, x]) => { const n = c.prof?.[k]?.sk || 0; if (n >= 150) o.push(x.title); if (n >= 300) o.push(x.title2); });   // trois donjons traversés sans mourir
   (c.ng?.titles || []).forEach(x => !o.includes(x) && o.push(x));   // titres reçus de l'ancien héros
   return o;
 }
@@ -1013,19 +1015,21 @@ export function profOf(c) {
   return c.prof;
 }
 export const tierOf = sk => { let n = 'Débutant'; for (const [lv, name] of D.prof.tiers) if (sk >= lv) n = name; return n; };
-// points de métier : plafonnés à 150 en A1 ; un palier franchi est signalé (titre à 150)
+// points de métier : plafonnés à 150, puis à 300 une fois Artisan (formation dans l'acte 2) ; un palier franchi est signalé (titres à 150 et 300)
 export function skillUp(c, k, n) {
-  const p = profOf(c)[k], before = p.sk; p.sk = Math.min(k === 'fishing' && p.artisan ? 300 : D.prof.cap, p.sk + Math.max(0, Math.round(n)));
+  const p = profOf(c)[k], before = p.sk; p.sk = Math.min(p.artisan ? D.prof.capArt : D.prof.cap, p.sk + Math.max(0, Math.round(n)));
   const tier = tierOf(p.sk) !== tierOf(before) ? tierOf(p.sk) : null;
   return { gain: p.sk - before, tier, sk: p.sk };
 }
+// un plat dure 4 séances : une de plus avec la Marmite du chef, une de plus avec la Gourde du nomade
+export const dishLen = c => 4 + (profOf(c).cooking.pot ? 1 : 0) + (profOf(c).cooking.gourd ? 1 : 0);
 export const dishById = id => D.prof?.dishes.find(d => d.id === id);
 export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a.left >= 0 && dishById(a.id) ? a : null; }
 // au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
 // un plat = 4 séances (5 avec la Marmite du chef) : chaque leçon, révision ou combat (boss compris) en coûte une
 export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
 // Composants de chaque région : t = étoffes, v = viandes (la première tombe plus souvent), r = trouvailles rares, chez les élites et les boss
-export const CLOTH = ['linen', 'wool'], RARE_P = 1 / 3, RECIPE_P = .04;
+export const CLOTH = ['linen', 'wool', 'silk', 'mageweave', 'runecloth'], RARE_P = 1 / 3, RECIPE_P = .04;
 // La chance monte à chaque essai manqué (p, puis 2p, 3p…) et repart de zéro quand ça tombe : une trouvaille rare arrive au plus tard au 3e combat
 const luckAt = (c, id, p) => Math.min(1, p * ((profOf(c).luck?.[id] || 0) + 1));
 function luck(c, id, p) { const L = profOf(c).luck = profOf(c).luck || {}, ok = Math.random() < luckAt(c, id, p); if (ok) delete L[id]; else L[id] = (L[id] || 0) + 1; return ok; }
@@ -1034,7 +1038,7 @@ export function regionLoot(c, u) { const b = D.prof?.butin?.[u.id], x = b?.[c.fa
 const lootUnits = c => { const a2 = c.a2?.mode || c.ng?.duel; return [...D.units, ...(a2 ? D.raidUnits || [] : [])].filter(u => a2 || u.id.startsWith('a1')); };
 // Carnet de récolte : { composant: [régions où on l'a trouvé] }. Au premier passage, on y note les régions déjà finies.
 export function lootSeen(c) {
-  const p = profOf(c); if (p.src && p.srcV === 2) return p.src; p.srcV = 2; const S = p.src = p.src || {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');
+  const p = profOf(c); if (p.src && p.srcV === 3) return p.src; p.srcV = 3; const S = p.src = p.src || {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');
   lootUnits(c).forEach(u => { const R = regionLoot(c, u), did = fac(c, u.dungeon), B = D.dungeons[did]?.bosses || [], all = B.length > 0 && B.every(b => c.kills[`${did}.${b.id}`]); if (u.raid ? !all : !u.quests.every(q => c.stars[`${u.id}.${q.id}`])) return; R.t.forEach(k => put(k, u.id)); if (cook) { R.v.forEach(k => put(k, u.id)); if (all) R.r.forEach(k => put(k, u.id)); } });
   return S;
 }
@@ -1051,13 +1055,13 @@ export function profLoot(c, kind, u, mul = 1) {
   // chaque région a ses composants (« butin » dans professions.json) ; un composant trouvé est noté au carnet de récolte
   const R = regionLoot(c, u), S = lootSeen(c), neu = [], got = {}, add = (k, n = 1) => { if (!k || (!cookOn && !CLOTH.includes(k))) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; const L = S[k] = S[k] || []; if (!L.includes(u.id)) { L.push(u.id); neu.push(k); } };
   const cloth = () => R.t[Math.floor(Math.random() * R.t.length)];
-  const meat = () => R.v[R.v.length > 1 && luck(c, 'v:' + R.v[1], .2) ? 1 : 0], hunt = p => cookOn && R.v.length && luck(c, 'v', p) && add(meat()), rare = () => cookOn && R.r.forEach(k => luck(c, k, RARE_P) && add(k));
+  const meat = () => R.v[R.v.length > 1 && luck(c, 'v:' + R.v[1], .2) ? 1 : 0], hunt = p => cookOn && R.v.length && luck(c, 'v', p * (profOf(c).cooking.hooks ? 1.5 : 1)) && add(meat()), rare = () => cookOn && R.r.forEach(k => luck(c, k, RARE_P) && add(k));
   if (kind === 'quest') { if (Math.random() < .55) add(cloth()); hunt(.2); }
   if (kind === 'elite') { add(cloth(), 1 + (Math.random() < .5)); hunt(.45); rare(); }
   let recipe = null;
   if (kind === 'boss') {
     add(cloth(), 2); hunt(.4); rare();
-    const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
+    const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && (d.in ? cook.artisan && d.in.includes(u.id) : 1) && !cook.rec.includes(d.id));
     if (cookOn && hidden.length && luck(c, 'recipe', RECIPE_P)) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
   }
   return { got, recipe, craft, neu, zone: fac(c, u.zone) };

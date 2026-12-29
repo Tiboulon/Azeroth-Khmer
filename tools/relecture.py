@@ -285,6 +285,14 @@ def effort():
     out += [(f"{E['need']} {E['qty']['dish_goujons'][2]} {E['and']} {E['qty']['b1'][1]}។", 'Il nous faut trois assiettes de petits poissons frits et deux bandages de tissu.', H), (f"{E['any']['2']}។ {E['with']['chili']} {E['without']['coconut']}។", 'Il nous faut deux plats. Avec du piment, mais sans lait de coco.', H), (E['hit']['5'], 'Frappe le gong cinq fois.', H)]
     return out
 group('war', 'ជំនួយកងទ័ព', 'Effort de guerre et noms des plats', effort())
+def artisans():
+    P, H = J('wow/professions.json'), 'Cuisine : consigne à remettre dans l\'ordre'
+    out = [(' '.join(s[0].split('|')).replace(' ', ''), s[1], f"{d['name']} · {H}") for d in P['dishes'] if d.get('art') for s in d.get('steps', [])]
+    out += [(x['km'], x['gloss'], f"Poisson du lac : {x['name']}") for x in P['lake']] + [(x['km'], x['gloss'], f"Ingrédient : {x['name']}") for k, x in P['mats'].items() if k not in ('linen', 'wool', 'boar', 'murloc', 'kodo', 'dragonegg', 'prahok')]
+    out += [(x[0], x[1], 'Épicerie') for x in P['pantry'].values() if len(x) > 2] + [(x['km'], x['fr'], 'Un blessé parle au docteur') for g in '321' for x in P['triage'][g]] + [(P['triage']['say']['km'], P['triage']['say']['fr'], 'Le docteur')]
+    out += [(d['turn'][0], d['turn'][1], 'Ordre du chef') for d in P['dishes'] if d.get('turn')] + [(P['grill']['no'][k], f"N'ajoute pas : {P['pantry'][k][1]}", 'Ordre du chef') for k in ('garlic', 'honey', 'soy', 'onion', 'tomato')]
+    return out
+group('art', 'សិប្បកម្ម', 'Métiers d\'Artisan : plats, poissons, blessés', artisans())
 group('craft', 'មុខរបរ', 'Métiers', crafts())
 def says():   # les répliques des personnages qui donnent les quêtes
     for u in reversed(UNITS):

@@ -3,6 +3,18 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.139.0 — Artisan : Cuisine et Secourisme jusqu'à 300
+*29 décembre 2026*
+
+- Cuisine jusqu'à 300 : à Cuisine 150, une fois l'acte 2 commencé, un cuisinier de passage t'apporte trois nouveaux carnets et quinze plats. Boulettes fumées du désert, côtelettes de chimaerok, araignées frites de Skuon, kuy teav, cha kdao, curry, salade de mangue verte…
+- Neuf produits d'épicerie de plus à lire, écouter et écrire en khmer : nouilles, oignon, tomate, mangue verte, miel, cacahuètes, basilic, sauce soja, tamarin.
+- Trois récompenses de carnet : tes plats durent une séance de plus, les viandes tombent plus souvent, et un lancer de plus chaque matin. Une étoile à chaque plat, Artisan compris : des fournées de 8.
+- Secourisme jusqu'à 300 : l'épreuve du triage. Trois blessés parlent en khmer, soigne d'abord le plus grave. Six nouveaux bandages, dont un qui rend 100 % des points de vie.
+- Pêche : à Pêche 200, Nat Pagle t'emmène au lac Elune'ara, à Reflet-de-Lune. Huit poissons du Cambodge, un journal, et une raie géante qu'on relâche toujours.
+- Trois nouvelles étoffes (soie, tisse-mage, étoffe runique) et huit nouveaux ingrédients dans les régions de l'acte 2. Le carnet de récolte les note, y compris dans les régions que tu as déjà finies.
+- Un titre t'attend à 300 points dans chaque métier. La Réserve montre aussi les poissons de mer, et le nom d'un plat s'affiche quand son effet se déclenche en combat.
+- Trois pages de plus dans le Livre des règles : le lac, le triage, la Cuisine d'Artisan.
+
 ## 0.138.1 — Donjons : jamais les questions des leçons
 *29 décembre 2026*
 
