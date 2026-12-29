@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.136.3 — Phrases d'Enchantement et huiles plus claires
+*29 décembre 2026*
+
+- Enchantement : « Je ne peux pas y aller parce que je suis malade » se dit maintenant ខ្ញុំទៅមិនបានទេ ព្រោះខ្ញុំឈឺ. Il manquait le ទេ, dans deux phrases.
+- Enchantement : dans les 49 phrases qui relient deux idées avec « parce que », « donc », « mais », « si », « quand » ou « même si », une espace sépare maintenant les deux idées, comme on l'écrit en khmer.
+- Ton métier : l'huile, l'élixir ou la retouche en cours s'affiche en haut de tes recettes, avec son effet et les séances qui restent.
+- Ton métier : la fiche d'une recette prévient quand elle va remplacer un effet en cours. Un seul agit à la fois.
+
 ## 0.136.2 — QCM au carré, canne plus vive, cloche refaite
 *29 décembre 2026*
 

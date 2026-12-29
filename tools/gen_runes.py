@@ -28,12 +28,20 @@ FAMOF = {'temps': 'កំពុង នឹង ហើយ ធ្លាប់ ទើ
 famof = lambda add: next(f for a in sorted(add, key=lambda a: a[0] == 'ទេ') for f, L in FAMOF.items() if a[0] in L.split())
 
 
+# Entre deux propositions, le khmer met une espace : devant ព្រោះ, ដូច្នេះ, ប៉ុន្តែ ; après la première proposition avec បើ, ពេល, រាល់ពេល, ទោះបី
+CUT = {'ព្រោះ': 1, 'ដូច្នេះ': 1, 'ប៉ុន្តែ': 1, 'បើ': 0, 'ពេល': 0, 'រាល់ពេល': 0, 'ទោះបី': 0}
+
+
 def put(band, w, frm, to, add, tpl=None, no=None, km=None):
     s = [[] for _ in range(len(w) + 1)]
     for a in add:
         s[a[1]].append(a[0])
     k = ''.join(''.join(s[i]) + (w[i] if i < len(w) else '') for i in range(len(w) + 1))
-    assert km in (None, k), (km, k)
+    assert km is None or km.replace(' ', '') == k, (km, k)
+    c = next((a for a in add if a[0] in CUT), None)
+    if c:   # au milieu : espace devant le mot de liaison ; en tête : espace après la première proposition
+        i = c[1]
+        k = ''.join((' ' if (i and j == i) or (not i and j == 1) else '') + ''.join(s[j]) + (w[j] if j < len(w) else '') for j in range(len(w) + 1))
     assert all(len(x) < 2 for x in s), k
     assert all(a[0] in GL for a in add), add
     x = {'band': band, 'fam': famof(add), 'w': w, 'from': frm, 'to': to, 'add': add, 'km': k}
