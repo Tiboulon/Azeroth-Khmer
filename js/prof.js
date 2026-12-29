@@ -1,6 +1,6 @@
 // Azeroth Khmer — métiers secondaires : Secourisme, Pêche (ponton de Nat Pagle), Cuisine (fourneau)
 import { $, $$, esc, shuffle, toast, modal, optBtns, sfx, speak, voiceEnd, speakSeq, stopSeq, hasAudio, translit, keepScroll, prefetchAudio, segHTML, headCard, ringHTML } from './core.js';
-import { CLOTH, regionLoot, lootSeen, lootWhere, rodOf, reelOf, bName, atStable, XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
+import { CLOTH, rareChance, regionLoot, lootSeen, lootWhere, rodOf, reelOf, bName, atStable, XPK, xpf, wordUnits, modeOf, craftMats, featOpen, D, me, saveLocal, profOf, profOpen, skillUp, tierOf, dishById, activeDish, unitDone, addXP, bLevel, levelOf } from './game.js';
 import { icon } from './icons.js';
 import { openReward, rewardSoon, G as LG } from './loot.js';
 import { fishSVG } from './fishart.js';
@@ -82,12 +82,13 @@ function stock(c) {
 }
 const stockArt = (k, w) => k.startsWith('dish_') ? dimg(dishById(k.slice(5)), w) : k.startsWith('fish_') || hasIng(k) ? iimg(k, w) : P().bandages.some(b => b.id === k) ? bimg(k, w) : '';
 /* ---------- Carnet de récolte : où l'on a trouvé chaque composant ---------- */
-const HOW = { v: 'souvent', w: 'parfois', r: 'chez les boss' }, compName = k => P().mats[k].name;
+const HOW = { v: 'souvent', w: 'parfois', r: 'élite et boss' }, compName = k => P().mats[k].name;
 const zoneOf = (c, u) => (typeof u.zone === 'string' ? u.zone : u.zone[fac(c)]).replace(/ \(.*/, '');
 // les meilleures régions d'abord, les plus récentes en tête ; les autres se déplient
-const placeHTML = (c, k, max = 4) => { const { known, left } = lootWhere(c, k), rk = { v: 0, r: 0, w: 1 }, L = [...known].reverse().sort((a, b) => rk[a.how] - rk[b.how]), more = L.length > max + 1; return `<div class="wregs">${L.map(({ u, how }, i) => `<button class="wreg" data-goto="${u.id}" ${more && i >= max ? 'hidden' : ''}><b>${esc(zoneOf(c, u))}</b><small>${esc(u.raid ? u.title : u.code)} · ${HOW[how]}</small></button>`).join('')}${more ? `<button class="wreg more" data-more><b>+ ${L.length - max}</b><small>autres régions</small></button>` : ''}${left ? `<span class="wreg none"><b>?</b><small>${known.length ? `encore ${left} région${left > 1 ? 's' : ''} à découvrir` : `${left} région${left > 1 ? 's' : ''} à découvrir`}</small></span>` : ''}</div>`; };
+const placeHTML = (c, k, max = 4) => { const { known, left } = lootWhere(c, k), rk = { v: 0, r: 0, w: 1 }, L = [...known].reverse().sort((a, b) => rk[a.how] - rk[b.how]), more = L.length > max + 1; return `<div class="wregs">${L.map(({ u, how }, i) => `<button class="wreg" data-goto="${u.id}" ${more && i >= max ? 'hidden' : ''}><b>${esc(zoneOf(c, u))}</b><small>${esc(u.raid ? u.title : u.code)} · ${u.raid && how === 'r' ? 'chez les boss' : HOW[how]}</small></button>`).join('')}${more ? `<button class="wreg more" data-more><b>+ ${L.length - max}</b><small>autres régions</small></button>` : ''}${left ? `<span class="wreg none"><b>?</b><small>${known.length ? `encore ${left} région${left > 1 ? 's' : ''} à découvrir` : `${left} région${left > 1 ? 's' : ''} à découvrir`}</small></span>` : ''}</div>`; };
 const wireGoto = done => { $$('[data-more]').forEach(b => b.onclick = e => { e.stopPropagation(); $$('.wreg', b.parentElement).forEach(x => { x.hidden = false; }); b.remove(); }); $$('[data-goto]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.goto; $$('.modal-bg').forEach(x => x.remove()); done?.(); sfx('tap'); UI.unit(id); }); };
-export function whereSheet(c, k) { const m = P().mats[k], p = modal(`<div class="center">${iimg(k, 84)}</div><h2 class="center" style="margin-bottom:2px">${esc(m.name)}</h2><div class="center">${kmName(c, m)}</div><p class="small muted center">En quête et en combat${lootWhere(c, k).known.some(x => x.how === 'r') ? ', chez les boss' : ''}. Touche une région pour y aller.</p>${placeHTML(c, k, 8)}`, [{ t: 'Fermer' }]); wireGoto(); return p; }
+const isRare = k => Object.values(P().butin).some(b => ['A', 'H'].some(f => b[f].r.includes(k))), rareTxt = p => p > .99 ? 'c\'est sûr' : p > .5 ? 'deux chances sur trois' : 'une chance sur trois';
+export function whereSheet(c, k) { const m = P().mats[k], p = modal(`<div class="center">${iimg(k, 84)}</div><h2 class="center" style="margin-bottom:2px">${esc(m.name)}</h2><div class="center">${kmName(c, m)}</div><p class="small muted center">${isRare(k) ? `Trouvaille rare, chez les élites et les boss. Prochain combat : <b>${rareTxt(rareChance(c, k))}</b>. Au plus tard, elle tombe au troisième.` : 'En quête et en combat.'} Touche une région pour y aller.</p>${placeHTML(c, k, 8)}`, [{ t: 'Fermer' }]); wireGoto(); return p; }
 // Une ligne courte : la première région notée, et combien d'autres
 export const whereLine = (c, k) => { const L = [...lootWhere(c, k).known].reverse().sort((a, b) => (a.how === 'w') - (b.how === 'w')).map(x => zoneOf(c, x.u)), U = [...new Set(L)]; return !U.length ? 'région à découvrir' : `${U[0]}${U.length > 1 ? ` et ${U.length - 1} autre${U.length > 2 ? 's' : ''}` : ''}`; };
 // Sur la page d'une région : ce qu'on y a déjà trouvé, et ce qui reste à découvrir
@@ -698,7 +699,7 @@ export const have = (c, d) => c.bag[mainKey(d)] || 0;
 const room = c => pantryMax(c) - pantryN(c);
 const learnable = (c, d) => !known(c, d) && !d.drop && !d.gift && !d.secret && profOf(c).cooking.sk >= d.lvl;
 const batchMax = (c, d) => Math.max(0, Math.min(profOf(c).cooking.oven ? 5 : 3, have(c, d), room(c)));
-const srcOf = (c, d) => d.main[0] === 'fish' ? 'à la pêche' : whereLine(c, d.main[1]);
+const srcOf = (c, d) => { if (d.main[0] !== 'fish') return whereLine(c, d.main[1]); const f = allFish().find(x => x.id === d.main[1]); return (f.sea ? 'à la pêche, côte de Strangleronce' : 'à la pêche, au ponton') + (profOf(c).fishing.sk < f.lvl ? `, dès ${f.lvl} points` : ''); };
 const carnetOf = id => P().carnets.find(x => x.id === id);
 const inCarnet = (c, id) => P().dishes.filter(d => d.carnet === id && (!d.secret || known(c, d)));
 // Récompense d'un carnet : tous ses plats cuisinés au moins une fois (la recette secrète ne compte pas)

@@ -114,6 +114,7 @@ export function matSources(c) {
     ['quest', '#ffd24a', 'Quête terminée', 'Nouvelle ou rejouée', '1 ou 2'],
     ['elite', '#ff9a4a', 'Élite vaincu', 'Même déjà battu', 2],
     ['boss', '#ff6a5a', 'Boss vaincu', `${modeOf(c) ? 'Donjon ou raid' : 'Donjon'}, même déjà battu`, 3],
+    Object.keys(c.flawless || {}).length > 0 && ['g_battle_axe', '#ffcf5a', 'Gantelet réussi', 'Même déjà gagné', '3 par boss'],
     D.mine && profOpen(c) && Object.keys(c.mem || {}).length >= 12 && ['lantern', '#ffb35a', 'Mine aux erreurs', 'À chaque descente', 1],
     featOpen(c, 'mem') && ['sp_glyph', '#e8c36a', 'Séance à la Stèle', 'Avec 5 mots réussis', 1],
     bastionOpen(c) && ['anvil', X(k.id).b, 'Atelier du Bastion', B ? `Chaque jour, en entrant ici${B < 3 ? '. 3 au niveau 3' : ''}` : 'Bâtiment à construire', B >= 3 ? 3 : 2],

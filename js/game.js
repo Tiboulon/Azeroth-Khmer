@@ -1024,40 +1024,48 @@ export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a
 // au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
 // un plat = 4 séances (5 avec la Marmite du chef) : chaque leçon, révision ou combat (boss compris) en coûte une
 export function consumeDish(c, cost = 1) { const a = c.prof?.cooking?.active; if (!a) return; if (a.left <= 0) delete c.prof.cooking.active; else a.left = Math.max(0, a.left - cost); }
-// Composants de chaque région : t = étoffes, v = viandes (la première tombe plus souvent), r = trouvailles rares, chez les boss seulement
-export const CLOTH = ['linen', 'wool'], RARE_P = .4;
+// Composants de chaque région : t = étoffes, v = viandes (la première tombe plus souvent), r = trouvailles rares, chez les élites et les boss
+export const CLOTH = ['linen', 'wool'], RARE_P = 1 / 3, RECIPE_P = .04;
+// La chance monte à chaque essai manqué (p, puis 2p, 3p…) et repart de zéro quand ça tombe : une trouvaille rare arrive au plus tard au 3e combat
+const luckAt = (c, id, p) => Math.min(1, p * ((profOf(c).luck?.[id] || 0) + 1));
+function luck(c, id, p) { const L = profOf(c).luck = profOf(c).luck || {}, ok = Math.random() < luckAt(c, id, p); if (ok) delete L[id]; else L[id] = (L[id] || 0) + 1; return ok; }
+export const rareChance = (c, k) => luckAt(c, k, RARE_P);
 export function regionLoot(c, u) { const b = D.prof?.butin?.[u.id], x = b?.[c.faction] || b?.A; return { t: b?.t || ['linen'], v: x?.v || [], r: x?.r || [] }; }
 const lootUnits = c => { const a2 = c.a2?.mode || c.ng?.duel; return [...D.units, ...(a2 ? D.raidUnits || [] : [])].filter(u => a2 || u.id.startsWith('a1')); };
 // Carnet de récolte : { composant: [régions où on l'a trouvé] }. Au premier passage, on y note les régions déjà finies.
 export function lootSeen(c) {
-  const p = profOf(c); if (p.src) return p.src; const S = p.src = {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');
+  const p = profOf(c); if (p.src && p.srcV === 2) return p.src; p.srcV = 2; const S = p.src = p.src || {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');
   lootUnits(c).forEach(u => { const R = regionLoot(c, u), did = fac(c, u.dungeon), B = D.dungeons[did]?.bosses || [], all = B.length > 0 && B.every(b => c.kills[`${did}.${b.id}`]); if (u.raid ? !all : !u.quests.every(q => c.stars[`${u.id}.${q.id}`])) return; R.t.forEach(k => put(k, u.id)); if (cook) { R.v.forEach(k => put(k, u.id)); if (all) R.r.forEach(k => put(k, u.id)); } });
   return S;
 }
-// Où trouver ce composant : les régions notées, et combien d'autres restent à découvrir. how : v = souvent, w = parfois, r = chez les boss
+// Où trouver ce composant : les régions notées, et combien d'autres restent à découvrir. how : v = souvent, w = parfois, r = élites et boss
 export function lootWhere(c, k) {
   const S = lootSeen(c)[k] || [], L = lootUnits(c).map(u => { const R = regionLoot(c, u), i = R.v.indexOf(k); return { u, how: R.r.includes(k) ? 'r' : R.t.includes(k) ? (R.t.length > 1 ? 'w' : 'v') : i === 0 ? 'v' : i > 0 ? 'w' : '' }; }).filter(x => x.how);
   const known = L.filter(x => S.includes(x.u.id)); return { known, left: L.length - known.length };
 }
 // Butin de métier : tissu et ingrédients des quêtes et des combats (seulement une fois les métiers ouverts)
-export function profLoot(c, kind, u) {
-  const craft = craftMats(c, { quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0, moded(u));   // matériaux du métier principal
+export function profLoot(c, kind, u, mul = 1) {
+  const craft = craftMats(c, ({ quest: 1 + (Math.random() < .5), elite: 2, boss: 3 }[kind] || 0) * mul, moded(u));   // matériaux du métier principal
   if (!profOpen(c)) return { got: {}, recipe: null, craft };
   const cookOn = featOpen(c, 'cook');   // pas d'ingrédients tant que la Cuisine n'est pas ouverte
   // chaque région a ses composants (« butin » dans professions.json) ; un composant trouvé est noté au carnet de récolte
   const R = regionLoot(c, u), S = lootSeen(c), neu = [], got = {}, add = (k, n = 1) => { if (!k || (!cookOn && !CLOTH.includes(k))) return; got[k] = (got[k] || 0) + n; c.bag[k] = (c.bag[k] || 0) + n; const L = S[k] = S[k] || []; if (!L.includes(u.id)) { L.push(u.id); neu.push(k); } };
   const cloth = () => R.t[Math.floor(Math.random() * R.t.length)];
-  const meat = () => R.v[R.v.length > 1 && Math.random() < .35 ? 1 : 0];
-  if (kind === 'quest') { if (Math.random() < .55) add(cloth()); if (Math.random() < .3) add(meat()); }
-  if (kind === 'elite') { add(cloth(), 1 + (Math.random() < .5)); if (Math.random() < .6) add(meat()); }
+  const meat = () => R.v[R.v.length > 1 && luck(c, 'v:' + R.v[1], .2) ? 1 : 0], hunt = p => cookOn && R.v.length && luck(c, 'v', p) && add(meat()), rare = () => cookOn && R.r.forEach(k => luck(c, k, RARE_P) && add(k));
+  if (kind === 'quest') { if (Math.random() < .55) add(cloth()); hunt(.2); }
+  if (kind === 'elite') { add(cloth(), 1 + (Math.random() < .5)); hunt(.45); rare(); }
   let recipe = null;
   if (kind === 'boss') {
-    add(cloth(), 2); if (Math.random() < .5) add(meat());
-    R.r.forEach(k => { if (Math.random() < RARE_P) add(k); });
+    add(cloth(), 2); hunt(.4); rare();
     const cook = profOf(c).cooking, hidden = D.prof.dishes.filter(d => d.drop && !cook.rec.includes(d.id));
-    if (cookOn && hidden.length && Math.random() < .06) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
+    if (cookOn && hidden.length && luck(c, 'recipe', RECIPE_P)) { recipe = hidden[Math.floor(Math.random() * hidden.length)]; cook.rec.push(recipe.id); }
   }
   return { got, recipe, craft, neu, zone: fac(c, u.zone) };
+}
+// Un Gantelet rapporte les composants de tous ses boss
+export function profLootAll(c, u, n) {
+  const L = Array.from({ length: n }, (_, i) => profLoot(c, 'boss', u, i ? 0 : n)), rec = L.map(x => x.recipe).filter(Boolean), got = {}; L.forEach(x => Object.entries(x.got).forEach(([k, v]) => { got[k] = (got[k] || 0) + v; }));
+  return { ...L[0], got, neu: L.flatMap(x => x.neu || []), recipe: rec.length ? { name: rec.map(x => x.name).join(', ') } : null };
 }
 export const profLootText = L => {
   const parts = Object.entries(L.got).map(([k, n]) => `${n > 1 ? n + ' × ' : ''}${D.prof.mats[k]?.name || k}`);

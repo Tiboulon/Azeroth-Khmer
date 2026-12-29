@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.137.3 — Récoltes plus sûres, chrono qui ne saute plus
+*29 décembre 2026*
+
+- Trouvailles rares (œufs de dragonnet, pâte de poisson fermentée) : une chance sur trois au premier combat, deux sur trois au suivant, et c'est sûr au troisième. Avant, tu pouvais enchaîner les boss sans rien. La fiche du composant affiche ta chance au prochain combat.
+- Elles tombent aussi chez les élites, plus seulement chez les boss.
+- Un Gantelet réussi rapporte maintenant les composants de tous ses boss, et les matériaux de ton métier.
+- Régions revues pour coller aux ressources : œufs de dragonnet à Rochenoire, à Uldaman et dans les Paluns, murlocs dans le Marécage d'Âprefange, plus de kodos dans les Steppes ardentes ni de murlocs à Durotar.
+- Les viandes suivent la même règle : quand rien ne tombe, la chance grandit au combat suivant.
+- Recettes cachées des boss : la chance grandit elle aussi à chaque boss vaincu.
+- Aku'mai, et tous les combats où la vie baisse seconde après seconde : le chrono ne remonte plus à chaque dégât, et les barres de vie glissent au lieu de sauter.
+
 ## 0.137.2 — La Rune du Croisé tient sa promesse
 *29 décembre 2026*
 

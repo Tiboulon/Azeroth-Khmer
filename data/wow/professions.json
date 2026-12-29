@@ -1660,8 +1660,7 @@
       },
       "H": {
         "v": [
-          "boar",
-          "murloc"
+          "boar"
         ],
         "r": []
       }
@@ -1806,7 +1805,8 @@
           "murloc"
         ],
         "r": [
-          "prahok"
+          "prahok",
+          "dragonegg"
         ]
       },
       "H": {
@@ -1824,8 +1824,7 @@
       ],
       "A": {
         "v": [
-          "boar",
-          "kodo"
+          "boar"
         ],
         "r": [
           "dragonegg"
@@ -1888,13 +1887,17 @@
         "v": [
           "boar"
         ],
-        "r": []
+        "r": [
+          "dragonegg"
+        ]
       },
       "H": {
         "v": [
           "boar"
         ],
-        "r": []
+        "r": [
+          "dragonegg"
+        ]
       }
     },
     "a2-04": {
@@ -1905,13 +1908,17 @@
         "v": [
           "boar"
         ],
-        "r": []
+        "r": [
+          "dragonegg"
+        ]
       },
       "H": {
         "v": [
           "boar"
         ],
-        "r": []
+        "r": [
+          "dragonegg"
+        ]
       }
     },
     "a2-05": {
@@ -2000,7 +2007,7 @@
       ],
       "A": {
         "v": [
-          "kodo"
+          "boar"
         ],
         "r": [
           "dragonegg"
@@ -2008,7 +2015,7 @@
       },
       "H": {
         "v": [
-          "kodo"
+          "boar"
         ],
         "r": [
           "dragonegg"
@@ -2057,17 +2064,13 @@
         "v": [
           "kodo"
         ],
-        "r": [
-          "prahok"
-        ]
+        "r": []
       },
       "H": {
         "v": [
           "kodo"
         ],
-        "r": [
-          "prahok"
-        ]
+        "r": []
       }
     },
     "r-mc": {
@@ -2093,7 +2096,7 @@
       ],
       "A": {
         "v": [
-          "kodo"
+          "murloc"
         ],
         "r": [
           "dragonegg"
@@ -2101,7 +2104,7 @@
       },
       "H": {
         "v": [
-          "kodo"
+          "murloc"
         ],
         "r": [
           "dragonegg"
@@ -2158,17 +2161,13 @@
         "v": [
           "kodo"
         ],
-        "r": [
-          "prahok"
-        ]
+        "r": []
       },
       "H": {
         "v": [
           "kodo"
         ],
-        "r": [
-          "prahok"
-        ]
+        "r": []
       }
     }
   },
