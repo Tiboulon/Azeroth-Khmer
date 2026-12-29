@@ -1761,7 +1761,7 @@ function gauntHTML(c, did, d) {
 function dungeonView(u) {
   if (u.raid) return raidView(u.raid.id);
   setScene('dungeon'); setA2Run(false); goPart(partOfUnit(u));
-  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = c.drun?.did === did && c.drun.beat.length ? c.drun : null;
+  const c = me(), did = dungeonOf(c, u), d = D.dungeons[did], t = dungTheme(did) || {}, fl = c.flawless?.[did], run = flawOpen(c, u, did) && c.drun?.did === did && c.drun.beat.length ? c.drun : null;
   themeOn(dungTheme(did), did);
   let prevDone = true;
   const nb = d.bosses.find(b => !bossDone(c, did, b));
@@ -2230,7 +2230,7 @@ function startBoss(u, b) {
     if (r === 2) { buyPotion(c); return startBoss(u, b); }
     if (r !== 1) return;
     // Traversée sans mourir : elle commence au premier boss et se perd à la première mort
-    if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
+    if (!flawOpen(c, u, did)) delete c.drun; else if (b === D.dungeons[did].bosses[0] || c.drun?.did !== did) c.drun = { did, beat: [], died: 0 };
     runSession({ title: b.name, here: u.raid ? null : u, mode: 'combat', a2: moded(u), lvl: u.levels[1], tier: bossTier(c, u, b), boss: { name: b.name, mechanic: b.mechanic }, hp0: H.hp, did, onDeath: () => { delete c.dhp; delete c.dflags; if (c.drun?.did === did) c.drun.died = 1; }, sortT: b === D.dungeons[did].bosses[D.dungeons[did].bosses.length - 1] ? 0 : 35, old: hasMech(b, 'exam') ? oldA2(u) : null, ...(ally ? { ally } : {}), ...(heroicOn(c, u) ? drawRaid({ id: u.id, raid: { units: D.units.filter(x => !isA1(x) && unitDone(c, x)).map(x => x.id), new: [] } }, { pool: [{ 'Lexique': 'mots', 'Compréhension orale': 'oral' }[b._fr?.skill || b.skill] || 'tout'] }, b.n + 3 + hardN(c)) : u.raid ? drawRaid(u, b, b.n + hardN(c)) : drawFight(u, b.pool, b.n + (b.mechanic?.extra || 0) + hardN(c), b.prefer)), onEnd: res => finishBoss(u, b, res) });
   });
 }
@@ -2265,6 +2265,8 @@ const MECH0 = () => ({ errs: 0, chain: 0, stacks: 0, shrink: 0, flag: '', heat: 
   cleave: 0, stolen: 0, taunt: false, charge: 0, streak: 0, wound: false, small: null, iced: null, para: false, paraQ: null, ed: null, phase: null, gazeOff: false, fbGone: false, noHit: false });
 const relicOf = did => D.relics?.[did] || null;
 const relicGot = (c, did) => !!c.relics?.[did];
+// La traversée sans mourir a-t-elle encore quelque chose à donner ? En donjon, une seule fois ; en raid, à chaque fois
+const flawOpen = (c, u, did) => !!u.raid || !relicOf(did) || !c.flawless?.[did];
 const bossIcon = (did, b) => relicOf(did)?.bosses?.[b.id] || 'boss';
 const FXTXT = { hp: v => `+${pc1(v)} % de points de vie`, crit: v => `+${pc1(v)} % de coups critiques`, dodge: v => `+${pc1(v)} % d'esquive`, dmgIn: v => `−${pc1(v)} % de dégâts subis`, regen: v => `+${pc1(v)} % de points de vie rendus par bonne réponse`, xp: v => `+${pc1(v)} % d'XP`, between: v => `+${pc1(v)} % de points de vie récupérés entre deux boss`, potion: v => `+${pc1(v)} % de soins des potions` };
 const pc1 = v => (v * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
@@ -2498,7 +2500,7 @@ function runSession(cfg) {
     if (live.length) abBtn += `<span class="small">${live.join(' ')}</span>`;
     { const pn = (c.bag?.potion || 0) + (c.bag?.potion2 || 0); if (pn > 0 && !R.potUsed && !M?.noPotion) abBtn += `<button class="abil" data-pot title="Potion de soins">${icon('potion', { frame: false, size: 16, color: c.bag.potion2 > 0 ? '#ff5a7a' : '#e0584a' })} ${pn}</button>`; }
     return `<div class="hud"><div class="row"><button class="btn ghost small" data-quit>✕</button><div class="grow"><div class="small row ${cfg.boss.elite ? 'elitename' : ''}" style="gap:6px">${cfg.boss.duel ? rFace(c.ng.rival, 26) : icon(cfg.boss.icon || (cfg.boss.elite ? 'elite' : 'boss'), { frame: false, size: 18, color: cfg.boss.elite ? '#ffd24a' : 'var(--tc, #e05b4b)' })}<b>${esc(cfg.boss.name)}</b>${cfg.boss.elite ? '<span class="eltag">Élite</span>' : ''}${cfg.rush ? `<span class="gdots">${cfg.rush.map((_, i) => `<i class="${i < R.bossN ? 'ko' : i === R.bossN ? 'on' : ''}"></i>`).join('')}</span>${finale() ? '' : `<span class="gsoin ${R.errs ? R.errs > 1 ? 'no' : 'mi' : ''}">${cfg.breath[R.errs] ? `soin +${Math.round(cfg.breath[R.errs] * 100)} %` : 'pas de soin'}</span>`}` : ''}${cfg.boss.bar ? `<span class="eltag">${esc(cfg.boss.bar)}</span>` : ''}</div><div class="bar boss ${cfg.boss.bar ? 'oubli' : ''}"><i style="width:${Math.max(0, R.bossHP) / R.bossMax * 100}%"></i></div></div></div>
-      <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}
+      <div class="row" style="margin-top:6px"><div class="grow hpcol"><div class="small">❤️ ${R.hp} / ${R.hpMax}</div><div class="bar hp"><i style="width:${R.hp / R.hpMax * 100}%"></i></div></div><div class="row">${abBtn}</div></div>${two ? `<div class="tbrow">${tbs}</div>` : ''}${forms ? formBar() : ''}${R.nextCrit ? '<div class="small ncrit">💥 Ton prochain coup sera critique</div>' : ''}
       ${M && R.mute > 0 && MID ? `<div class="mech small muet"><b>${esc(M.name)}</b> : <span>${R.mute > 1 ? `se tait encore ${R.mute} questions` : 'se tait encore une question'}</span></div>` : M ? `<div class="mech small"><b>${esc(M.name)}</b> : <span>${esc(mechDesc(M, K))}</span><b>${esc(mechStatus())}</b></div>` : ''}${S ? `<div class="mech small elite"><b>✦ ${esc(S.name)}</b> : réponds juste avant la fin de la barre dorée pour riposter<b>${esc(sigStatus())}</b></div>` : ''}${cfg.lvl ? (() => { const left = assEv - ((R.atk || 0) % assEv); return left === 1 ? (R.assCrit ? `<div class="assault small now crit">💥 <b>Assaut critique !</b> <span>Même paré, il te blesse (−${sc(assaultDmg(cfg.tier) * ASS_CRIT.parried * (1 - (TL.assaultIn || 0)))} PV). Réponds juste pour limiter le coup.</span></div>` : `<div class="assault small now">⚔️ <b>Assaut !</b> Réponds juste pour le parer. Prends ton temps.</div>`) : `<div class="assault small">⚔️ Assaut dans ${left} questions · une bonne réponse le pare</div>`; })() : ''}${mid === 'nova' ? '<div class="timer"><i data-timer></i></div>' : ''}</div>`;
   };
 
@@ -3070,7 +3072,7 @@ function runSession(cfg) {
     if (info.silent) { R.skipped++; R.i += info.skipNext ? 2 : 1; return R.i >= R.q.length ? (combat && R.bossHP > 0 ? refill() : end(true)) : show(); }
     R.seen.add(it.key);
     if (info.skipped) { R.skipped++; R.skipAudio++; }
-    let crit = false;
+    let crit = false, crus = false;   // crus : la Rune du Croisé vient de se charger, pour le coup d'après
     const dt = (Date.now() - R.qt) / 1000, firstTry = !R.requeued.has(it.key) && !info.skipped, wasMissed = R.missed.has(it.key);
     const ty = it.was || it.t, isVoc = VOCAB.includes(it.t), isWrite = ['t', 'd', 'o', 'w'].includes(ty), isListen = ['l', 'dlg', 'cv'].includes(it.t) || (it.t === 'd');
     if (firstTry) { const m = memTouch(c, it, ok); if (m) R[m > 0 ? 'memUp' : 'memDown'] = (R[m > 0 ? 'memUp' : 'memDown'] || 0) + 1; }
@@ -3079,7 +3081,7 @@ function runSession(cfg) {
       if (!R.requeued.has(it.key) && !info.skipped) R.first++;
       R.missed.delete(it.key); // une question ratée puis réussie ne revient plus
       R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo); sfx('ok');
-      if (combat && TL.crusRune && R.combo % 5 === 0) { R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .12)); R.forceCrit = true; setTimeout(() => floatText('✨ Croisé : +12 % de points de vie, prochain coup critique'), 350); }
+      if (combat && TL.crusRune && R.combo % 5 === 0) { R.hp = Math.min(R.hpMax, R.hp + Math.round(R.hpMax * .12)); crus = true; setTimeout(() => floatText('✨ Croisé : +12 % de points de vie, prochain coup critique'), 350); }
       if (!info.skipped) { mission(c, 'ok', { t: ty }); mission(c, 'combo', { combo: R.combo }); if (it.key?.includes('.g-')) mission(c, 'gram'); }
       if (R.imp) { R.imp = false; setTimeout(() => floatText('😈 Diablotin banni'), 500); }
       if (R.venom) { R.venom = 0; setTimeout(() => floatText('🐍 Le venin se dissipe'), 500); }
@@ -3114,7 +3116,7 @@ function runSession(cfg) {
         const critP = critChance(c) * (isWrite ? 1 + (TL.critWrite || 0) : 1) * (isListen ? 1 + (TL.critListen || 0) : 1) * (isVoc ? 1 + (TL.critVocab || 0) : 1) + (R.totem?.force || 0)
           + (race === 'dwarf' && isWrite ? (it.was ? .5 : 1) : race === 'troll' && isVoc && R.hp < R.hpMax ? 1 : 0)
           + (forms && R.form === 'cat' && formOf(it) === 'cat' ? (CAT_CRIT + (TL.catCrit || 0)) * (1 + MA.v) : 0);
-        crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
+        crit = !fxOn('stomp', 2) && R.bossHP > 1 && (Math.random() < critP || R.tOpen > 0 || R.forceCrit || R.nextCrit || (TL.execute && R.bossHP <= R.bossMax / 4) || (TL.quickCrit && dt < TL.quickCrit && !info.skipped));
         if (R.tOpen > 0) R.tOpen--;
         R.forceCrit = false;
         if (crit) setTimeout(() => sfx('crit'), 60);
@@ -3141,6 +3143,8 @@ function runSession(cfg) {
           R.bubble--; R.noHit = true; crit = false;
           setTimeout(() => floatText(R.bubble ? '🔮 La bulle se fissure' : '🔮 Bulle crevée !'), 120);
         } else R.bossHP = Math.max(0, R.bossHP - (crit ? 2 : 1) - back - (mid === 'adrenaline' ? 1 : 0));
+        if (crit) R.nextCrit = false;   // critique promis (Rune du Croisé, Pyroclasme) : il attend un coup qui touche vraiment, jamais perdu contre une carapace ou étourdi
+        if (crus) R.nextCrit = true;
         if (mid === 'crystal' && R.cry > 0) R.cry--;
         if (cfg.memories) { const n = Math.min(cfg.memories, Math.floor((1 - R.bossHP / R.bossMax) * (cfg.memories + 1))); if (n > R.mems) { R.mems = n; setTimeout(() => { if (!R.dead) rsay('m' + n); }, 420); } }
         if (mid === 'adds' && R.bossHP > 0) { const f = R.bossHP / R.bossMax, n = M.at.filter(a => f <= a).length; if (n > (R.addsN || 0)) { R.addsN = n; R.adds = M.n; setTimeout(() => floatText(`⚔️ ${M.say || 'Des renforts arrivent !'}`), 420); } }
@@ -3187,7 +3191,7 @@ function runSession(cfg) {
             if (TL.poison && !(R.poisonT > 0)) { R.poisonT = TL.poison; setTimeout(() => floatText('🧪 Empoisonné'), 300); }
           }
           if (TL.comboRage && R.combo % 3 === 0) R.rage = Math.min(100, R.rage + TL.comboRage);
-          if (TL.pyro && ty === 'd' && firstTry) R.forceCrit = true;
+          if (TL.pyro && ty === 'd' && firstTry) R.nextCrit = true;
           if (TL.stormStrike && isListen && firstTry) R.storm = true;
         }
         if (R.tHeal && R.hp < R.hpMax / 2) { const g = Math.round(R.hpMax * R.tHeal); R.tHeal = 0; R.hp = Math.min(R.hpMax, R.hp + g); setTimeout(() => floatText(`✨ ${talentName(TL.heal25 ? 'heal25' : 'healLow')} +${g} PV`, 'heal'), 300); }
@@ -4118,7 +4122,7 @@ async function finishBoss(u, b, res) {
   const lastB = b === d.bosses[d.bosses.length - 1], TF = talentFx(c);
   // Traversée sans mourir : tous les boss du donjon battus d'affilée, sans une seule mort
   if (c.drun?.did === did && !c.drun.died && !c.drun.beat.includes(b.id)) c.drun.beat.push(b.id);
-  const flaw = lastB && c.drun?.did === did && !c.drun.died && (u.raid || !relicOf(did) || !c.flawless?.[did]) && d.bosses.every(x => c.drun.beat.includes(x.id)), flawFirst = flaw && !c.flawless?.[did];
+  const flaw = lastB && c.drun?.did === did && !c.drun.died && flawOpen(c, u, did) && d.bosses.every(x => c.drun.beat.includes(x.id)), flawFirst = flaw && !c.flawless?.[did];
   if (lastB) delete c.drun;
   let flawMsg = '', flawTk = 0, flawIns = 0;
   if (flaw) {

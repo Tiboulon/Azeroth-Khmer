@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.137.2 — La Rune du Croisé tient sa promesse
+*29 décembre 2026*
+
+- Rune du Croisé : le coup critique arrivait sur la cinquième bonne réponse au lieu de la suivante. Il tombe maintenant bien sur le coup d'après, même pendant un assaut, et un message le rappelle au-dessus de la question.
+- Si ce coup est arrêté (carapace, totem, renfort…), le critique n'est plus perdu : il attend le prochain coup qui touche. Pareil pour le talent Pyroclasme du mage.
+- Donjon déjà traversé sans mourir : la ligne « Traversée sans mourir en cours » ne s'affiche plus, puisqu'il n'y a plus rien à y gagner. Le Livre des règles précise que cette récompense se gagne une seule fois par donjon.
+
 ## 0.137.1 — Énoncés qui s'effacent, suite
 *29 décembre 2026*
 
