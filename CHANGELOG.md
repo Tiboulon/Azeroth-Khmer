@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.137.1 — Énoncés qui s'effacent, suite
+*29 décembre 2026*
+
+- Nouvelle Partie+ : dans cinq combats en plusieurs phases, le texte précise aussi que l'énoncé ne s'efface qu'à certaines questions, et qu'un bandeau te prévient.
+
 ## 0.137.0 — Le carnet de récolte
 *29 décembre 2026*
 

@@ -4062,7 +4062,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Poison",
-      "desc": "Tu perds 3 PV à chaque question. À la moitié du combat, tout change. Chuchotement : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
+      "desc": "Tu perds 3 PV à chaque question. À la moitié du combat, tout change. Chuchotement : à certaines questions, un bandeau te prévient et l'énoncé s'efface. Réponds de mémoire.",
       "list": [
        {
         "id": "poison",
@@ -5467,7 +5467,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Filet naga",
-      "desc": "Un filet couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus). À la moitié du combat, tout change. Chant de la naga : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
+      "desc": "Un filet couvre chaque question : tape-le pour te dégager avant de répondre. Tant qu'il tient, il serre : 2 PV par seconde. Chaque erreur l'épaissit d'un coup de plus (6 au plus). À la moitié du combat, tout change. Chant de la naga : à certaines questions, un bandeau te prévient et l'énoncé s'efface. Réponds de mémoire.",
       "list": [
        {
         "id": "net",
@@ -6947,7 +6947,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction du prophète",
-      "desc": "À la fin du chrono, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Encre mouillée : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
+      "desc": "À la fin du chrono, la malédiction efface les réponses une à une, en partant du bas : une de plus toutes les 2 secondes, jusqu'à ce qu'il n'en reste qu'une. À la moitié du combat, tout change. Encre mouillée : à certaines questions, un bandeau te prévient et l'énoncé s'efface. Réponds de mémoire.",
       "list": [
        {
         "id": "sands",
@@ -8149,7 +8149,7 @@
         }
        }
       ],
-      "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place. Forme d'ombre : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
+      "desc": "Alzzin change de forme toutes les 3 questions. Arbre : chaque bonne réponse te coûte 2 PV d'épines. Loup : chaque erreur mord plus fort que la précédente. Satyre : au bout de 6 secondes, les réponses changent de place. Forme d'ombre : à certaines questions, un bandeau te prévient et l'énoncé s'efface. Réponds de mémoire.",
       "km": {
        "name": "ប្ដូររូបរាង",
        "desc": "រៀងរាល់ ៣ សំណួរ Alzzin ប្ដូររូបរាង។ ដើមឈើ៖ ឆ្លើយត្រូវម្ដង បន្លាធ្វើឲ្យអ្នកខាត 2 PV។ ចចក៖ ខុសម្ដង ខាំខ្លាំងជាងមុន។ satyre៖ ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។ រូបស្រមោល៖ សំណួរខ្លះរលាយបាត់ ពេលអ្នកអានចប់៖ ឆ្លើយដោយការចងចាំ។"
@@ -9629,7 +9629,7 @@
      "mechanic": {
       "id": "phases",
       "name": "Malédiction de Gehennas",
-      "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV. À la moitié du combat, tout change. Ombre brulante : la question s'efface dès que tu as eu le temps de la lire : réponds de mémoire.",
+      "desc": "Tes soins sont divisés par deux, et chaque erreur coûte 26 PV. À la moitié du combat, tout change. Ombre brulante : à certaines questions, un bandeau te prévient et l'énoncé s'efface. Réponds de mémoire.",
       "list": [
        {
         "id": "plague",
