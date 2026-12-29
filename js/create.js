@@ -1,7 +1,8 @@
 // Création de personnage en quatre étapes (camp, peuple, classe, voix), arrivée dans Azeroth, et changement de peuple.
 // Les peuples, leurs dons et leurs scènes sont dans data/wow/classes.json ; les effets des dons sont dans game.js et main.js.
-import { D, S, newChar, saveLocal, racesFor, raceName, clsName, useCampaign, money, levelOf } from './game.js';
+import { D, S, newChar, saveLocal, racesFor, raceName, clsName, useCampaign, money, levelOf, costume } from './game.js';
 import { heritage, ngChar, ngArm } from './ng.js';
+import { legLines } from './legs.js';
 import { playScene, rFace } from './rival.js';
 import { $, $$, esc, speak, hasAudio, sfx } from './core.js';
 import { kmHTML } from './ex.js';
@@ -15,7 +16,7 @@ const app = document.getElementById('app');
 const ic = (n, color, size = 22) => icon(n, { frame: false, size, color });
 const RA = () => D.classes.races, CL = () => D.classes.classes;
 const POSE = { human: 'f', dwarf: 'm', nightelf: 'f', gnome: 'f', orc: 'm', tauren: 'm', troll: 'f', undead: 'm' };   // les portraits montrés avant de choisir sa voix
-export const face = (c, size) => portrait({ race: c.race, sex: c.sex, fac: c.faction }, `peuple-${c.race}-${c.sex}`, { size });
+export const face = (c, size) => portrait({ race: c.race, sex: c.sex, fac: c.faction, look: costume(c) ? { acc: costume(c) } : undefined }, `peuple-${c.race}-${c.sex}`, { size });
 const look = (r, size, sex) => portrait({ race: r, sex: sex || POSE[r] }, `peuple-${r}-${sex || POSE[r]}`, { size });
 const le = n => (/^[AEÉIOUH]/.test(n) ? 'l\'' : 'le ') + n;
 const steps = n => `<div class="mksteps">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
@@ -89,9 +90,9 @@ function ngStep(s, ng, page, draw, next) {
   const L = [li('w_sword', '#6fb0ff', 'Une arme de famille', 'elle grandit avec toi, toujours au niveau d\'un bon objet bleu'),
     H.words && li('sp_glyph', '#e8c36a', `Ta Stèle : ${pl(H.words, 'mot')}`, 'commune aux deux héros'), li('coins', '#ffd24a', `${money(H.copper)}`, 'une prime, selon ta note au DELK'),
     nB && li('bastion', '#ffd24a', 'Un Bastion à moitié bâti', `${pl(nB, 'niveau')} de bâtiments, à compléter`), H.honor && li('pvp', '#ff9a7a', `${H.honor} points d'honneur`, 'la moitié des tiens'),
-    (H.titles.length || H.mounts.length) && li('crown', '#c9a0ff', [H.titles.length && pl(H.titles.length, 'titre'), H.mounts.length && pl(H.mounts.length, 'monture')].filter(Boolean).join(' et '), 'tout ce que tu as gagné'), H.her.length && li('garden', '#6fd08a', `Ton Arbre d'Héritage : ${pl(H.her.length, 'talent')}`, H.her.length >= 12 ? 'et +10 % d\'XP, l\'arbre est complet' : 'ils te suivent')].filter(Boolean);
+    (H.titles.length || H.mounts.length) && li('crown', '#c9a0ff', [H.titles.length && pl(H.titles.length, 'titre'), H.mounts.length && pl(H.mounts.length, 'monture')].filter(Boolean).join(' et '), 'tout ce que tu as gagné'), H.her.length && li('garden', '#6fd08a', `Ton Arbre d'Héritage : ${pl(H.her.length, 'talent')}`, H.her.length >= 12 ? 'et +10 % d\'XP, l\'arbre est complet' : 'ils te suivent'), ...(ng.trial ? [] : legLines(o, li))].filter(Boolean);
   page('Nouvelle Partie+', ng.trial ? 'essai' : '', `<div class="mkhero" style="height:270px">${zoneArt(RA()[o.race].art, { night: true })}<div class="face" style="top:16px"><div class="rvfig"><i class="aura"></i>${rFace(o, 128)}</div></div><div class="tx"><b>${esc(o.name)}</b><small>Niveau ${levelOf(o.xp).level}. ${o.sex === 'f' ? 'Elle était ton héroïne. Elle sera ta Rivale.' : 'Il était ton héros. Il sera ton Rival.'}</small></div></div>
-    <p>C'Thun est mort en emportant les mots de ${esc(o.name)}. Dans le camp d'en face, une nuit, un village brule. Tu en es la seule personne vivante.</p><p class="small muted">Acte 1 : dix unités, plus denses, avec des élites et des donjons héroïques. Les trois premières sont là. ${esc(o.name)} reste jouable.</p>
+    <p>C'Thun est mort en emportant les mots de ${esc(o.name)}. Dans le camp d'en face, une nuit, un village brule. Tu en es la seule personne vivante.</p><p class="small muted">Acte 1 : dix unités, plus denses, avec des élites et des donjons héroïques. Acte 2 : ses lettres, et les raids. ${esc(o.name)} reste jouable.</p>
     <h3>Ce que tu emportes</h3><ul class="nglist">${L.join('')}</ul>
     <h3>La langue de l'aventure</h3><div class="mklst">${UI.modes().map(m => `<button class="mkopt ${s.mode === m.id ? 'on' : ''}" data-mode="${m.id}" style="text-align:left"><b style="color:${m.c}">${esc(m.name)}</b><small>${{ classic: 'Consignes, histoire et explications en français, sous le khmer.', assist: 'Comme en Classique, mais les consignes et les réponses des exercices sont en khmer.', hard: 'Leçons et histoire en khmer, sans traduction ni prononciation. Règles du jeu en français.' }[m.id]}${m.id === 'classic' ? '' : ` <span class="muted">${m.id === 'assist' ? '+10' : '+25'} % d'XP et d'or.</span>`}</small></button>`).join('')}</div><p class="small muted center">Modifiable à tout moment dans les Options.</p>`, s.mode ? 'Choisir mon peuple' : 'Choisis un mode', s.mode);
   $$('[data-mode]').forEach(b => b.onclick = () => { s.mode = b.dataset.mode; sfx('tap'); const y = scrollY; draw(); scrollTo(0, y); });

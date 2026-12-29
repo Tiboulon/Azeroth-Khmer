@@ -54,7 +54,7 @@ function draw(c) {
   const b = one(R), w2 = [['dish_' + b.id, cap(b, R.length > 1 ? 1 + (Math.random() * 2 | 0) : 2)]]; if (R.length > 1) { const e = one(R.filter(d => d !== b)); w2.push(['dish_' + e.id, cap(e, 3 - w2[0][1])]); }
   // devinette : un ingrédient obligatoire, un ingrédient interdit ; l'interdit doit écarter au moins un autre plat, si le livre le permet
   const t = one(R), Y = shuffle(t.pantry), all = [...new Set(R.flatMap(d => d.pantry))], cut = y => all.filter(z => !t.pantry.includes(z) && R.some(d => d.pantry.includes(y) && d.pantry.includes(z)));
-  const y = Y.find(x => cut(x).length) || Y[0], z = pick(cut(y).length ? cut(y) : all.filter(x => !t.pantry.includes(x)).length ? all.filter(x => !t.pantry.includes(x)) : Object.keys(E().without).filter(x => !t.pantry.includes(x)));
+  const y = Y.find(x => cut(x).length) || Y[0], z = pick(cut(y).length ? cut(y) : all.filter(x => !t.pantry.includes(x)).length ? all.filter(x => !t.pantry.includes(x)) : Object.keys(E().without).filter(x => D.prof.pantry[x] && !D.prof.pantry[x][2] && !t.pantry.includes(x)));
   return [{ k: 'lu', w: w1, sh: shelf(w1.map(x => x[0])), err: 0 }, { k: 'ou', w: w2, sh: shelf(w2.map(x => x[0])), err: 0 }, { k: 'dv', y, z, q: 2, w: [], sh: R.map(d => 'dish_' + d.id), err: 0 }];
 }
 

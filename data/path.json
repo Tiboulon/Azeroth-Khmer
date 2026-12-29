@@ -311,6 +311,26 @@
   "old": 0
  },
  {
+  "id": "legs",
+  "lvl": 38,
+  "fresh": true,
+  "old": 38,
+  "name": "Transmettre ses métiers",
+  "icon": "crown",
+  "color": "#ffd24a",
+  "art": "Maleterres de l'Ouest",
+  "km": "ផ្ទេរមុខរបរ",
+  "what": "Un jour, un autre héros prendra ta suite. Chaque métier que tu mènes à 300 avant ce départ lui laissera un cadeau. Après, il sera trop tard : autant le savoir dès maintenant.",
+  "gain": [
+   "Un objet légendaire pour ton métier principal",
+   "Un cadeau aussi pour le Secourisme, la Pêche et la Cuisine"
+  ],
+  "where": "onglet Métiers",
+  "try": "Voir la liste",
+  "when": "legs",
+  "cond": "dès le début de l'acte 2"
+ },
+ {
   "id": "sea",
   "lvl": 39,
   "name": "La pêche en mer",

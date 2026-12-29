@@ -555,6 +555,72 @@
         18
       ],
       "lore": "La reine du Grand Lac. On raconte qu'elle nageait déjà dans les douves des temples d'Angkor, et qu'un pêcheur khmer la relâcha un jour par respect. Nat Pagle en rêve la nuit."
+    },
+    {
+      "id": "gourami",
+      "gloss": "gourami",
+      "km": "ត្រីកន្ធរ",
+      "lvl": 5,
+      "name": "Gourami des mares",
+      "icon": "j_fish",
+      "color": "#b8b06a",
+      "rar": 0,
+      "w": 26,
+      "says": "word",
+      "cm": [
+        8,
+        18
+      ],
+      "kg": [
+        0.05,
+        0.25
+      ],
+      "lore": "Il vit dans les mares, les fossés, et partout où l'on oublie de regarder. Maman en faisait sécher sur le toit, trois jours au soleil.",
+      "ng": 1
+    },
+    {
+      "id": "deviant",
+      "gloss": "poisson bizarre",
+      "km": "ត្រីចម្លែក",
+      "lvl": 25,
+      "name": "Poisson déviant",
+      "icon": "j_fish",
+      "color": "#8a5ac0",
+      "rar": 1,
+      "w": 14,
+      "says": "expr",
+      "cm": [
+        15,
+        35
+      ],
+      "kg": [
+        0.2,
+        0.9
+      ],
+      "lore": "Dans les oasis des Tarides, quelque chose a mal tourné. Celui qui en mange devient pirate, ou ninja, sans pouvoir choisir. Personne ne s'en plaint vraiment.",
+      "ng": 1
+    },
+    {
+      "id": "aveugle",
+      "gloss": "poisson aveugle",
+      "km": "ត្រីខ្វាក់",
+      "lvl": 85,
+      "name": "Aveugle de Brassenoire",
+      "icon": "j_fish",
+      "color": "#f0d0c8",
+      "rar": 2,
+      "w": 6,
+      "says": "phrase",
+      "cm": [
+        20,
+        45
+      ],
+      "kg": [
+        0.4,
+        2
+      ],
+      "lore": "Il vit dans les salles noyées de Brassenoire, là où la lumière n'est jamais descendue. Il ne voit rien, mais il entend tomber une larme à cent mètres.",
+      "ng": 1
     }
   ],
   "rarity": [
@@ -744,6 +810,21 @@
       "អំពិល",
       "tamarin",
       1
+    ],
+    "watermelon": [
+      "ឪឡឹក",
+      "pastèque",
+      2
+    ],
+    "pumpkin": [
+      "ល្ពៅ",
+      "courge",
+      2
+    ],
+    "coriander": [
+      "ស្លឹកជី",
+      "coriandre",
+      2
     ]
   },
   "inn": {
@@ -868,7 +949,16 @@
       "ថែមទឹកស៊ីអ៊ីវ",
       "មិនដាក់អំពិលទេ",
       "ដាក់អំពិលពីរដង",
-      "ថែមអំពិល"
+      "ថែមអំពិល",
+      "មិនដាក់ឪឡឹកទេ",
+      "ដាក់ឪឡឹកពីរដង",
+      "ថែមឪឡឹក",
+      "មិនដាក់ល្ពៅទេ",
+      "ដាក់ល្ពៅពីរដង",
+      "ថែមល្ពៅ",
+      "មិនដាក់ស្លឹកជីទេ",
+      "ដាក់ស្លឹកជីពីរដង",
+      "ថែមស្លឹកជី"
     ],
     "rep": [
       [
@@ -2103,6 +2193,356 @@
         "a2-07"
       ],
       "hint": "Dirge a perdu sa recette dans les couloirs de Hache-Tripes. Un boss la garde sûrement (A2-05 à A2-07)."
+    },
+    {
+      "id": "pasteque",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Poisson séché et pastèque",
+      "lvl": 5,
+      "cost": 0,
+      "main": [
+        "fish",
+        "gourami"
+      ],
+      "pantry": [
+        "watermelon",
+        "salt",
+        "sugar"
+      ],
+      "style": "pot",
+      "fx": {
+        "xp": 0.05
+      },
+      "icon": "d_fish",
+      "eff": "+5 % d'XP",
+      "km": "ត្រីងៀតឪឡឹក",
+      "gloss": "poisson séché et pastèque",
+      "lore": "Un poisson séché sur le toit, une tranche de pastèque bien froide. Maman disait que c'était un repas de roi. Il n'y avait rien d'autre ce jour-là."
+    },
+    {
+      "id": "deviant",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Délice de déviant",
+      "lvl": 30,
+      "cost": 100,
+      "main": [
+        "fish",
+        "deviant"
+      ],
+      "pantry": [
+        "oil",
+        "lime",
+        "chili"
+      ],
+      "style": "wok",
+      "fx": {
+        "crit": 0.04,
+        "costume": 1
+      },
+      "icon": "d_fried",
+      "eff": "Pirate ou ninja : tu changes de tête tant que tu es rassasié, et +4 % de critique",
+      "km": "ត្រីចម្លែកចៀន",
+      "gloss": "poisson bizarre frit",
+      "lore": "La page porte une tache violette et un avertissement, souligné trois fois : « Ne pas en donner avant un mariage. »",
+      "steps": [
+        [
+          "លាង|ត្រី|ពីរ|ដង",
+          "Lave le poisson deux fois."
+        ],
+        [
+          "ដាក់|ប្រេង|ក្នុង|ខ្ទះ",
+          "Mets de l'huile dans la poêle."
+        ],
+        [
+          "ចៀន|ត្រី|ឲ្យ|ស្រួយ",
+          "Fais frire le poisson jusqu'à ce qu'il soit croustillant."
+        ],
+        [
+          "ថែម|ម្ទេស|តែ|មួយ",
+          "Ajoute un seul piment."
+        ],
+        [
+          "ច្របាច់|ក្រូចឆ្មា|លើ|ត្រី",
+          "Presse le citron vert sur le poisson."
+        ],
+        [
+          "ញ៉ាំ|រួច|មើល|កញ្ចក់",
+          "Mange, puis regarde-toi dans un miroir."
+        ]
+      ]
+    },
+    {
+      "id": "courge",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Courge sautée du dimanche",
+      "lvl": 60,
+      "cost": 250,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "pumpkin",
+        "garlic",
+        "egg"
+      ],
+      "style": "wok",
+      "fx": {
+        "hp": 0.07
+      },
+      "icon": "d_pot",
+      "eff": "Plat de dimanche : +7 % de points de vie",
+      "km": "ល្ពៅឆាសាច់ជ្រូក",
+      "gloss": "courge sautée au porc",
+      "lore": "On la cuisait le dimanche, quand papa rentrait tôt. Le bord de la page est brûlé, mais on lit encore : « deux œufs s'il y a du monde ».",
+      "steps": [
+        [
+          "ចិត|ល្ពៅ|ហើយ|ហាន់|ស្ដើងៗ",
+          "Épluche la courge et coupe-la en fines tranches."
+        ],
+        [
+          "ចៀន|ខ្ទឹមស|ឲ្យ|លឿង",
+          "Fais dorer l'ail."
+        ],
+        [
+          "ឆា|សាច់|ជាមួយ|ខ្ទឹមស",
+          "Fais sauter la viande avec l'ail."
+        ],
+        [
+          "ថែម|ល្ពៅ|រួច|គ្រប|ឆ្នាំង",
+          "Ajoute la courge, puis mets le couvercle."
+        ],
+        [
+          "វាយ|ស៊ុត|ដាក់|ពីលើ",
+          "Casse un œuf par-dessus."
+        ],
+        [
+          "ចាំ|ពីរ|នាទី|ទៀត",
+          "Attends encore deux minutes."
+        ]
+      ]
+    },
+    {
+      "id": "vapeur",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Poisson vapeur au gingembre",
+      "lvl": 95,
+      "cost": 400,
+      "main": [
+        "fish",
+        "aveugle"
+      ],
+      "pantry": [
+        "ginger",
+        "soy",
+        "coriander"
+      ],
+      "style": "mortar",
+      "fx": {
+        "critListen": 0.4
+      },
+      "icon": "d_fish",
+      "eff": "Oreille fine : les questions d'écoute font 40 % de coups critiques en plus",
+      "km": "ត្រីចំហុយខ្ញី",
+      "gloss": "poisson vapeur au gingembre",
+      "lore": "« Ferme les yeux et écoute la vapeur, disait-elle. Quand elle se tait, c'est cuit. » On ne la croyait jamais. Elle avait toujours raison."
+    },
+    {
+      "id": "khor",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Khor du Nouvel An",
+      "lvl": 130,
+      "cost": 800,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "sugar",
+        "egg",
+        "fishsauce",
+        "pepper"
+      ],
+      "style": "pot",
+      "fx": {
+        "hp": 0.07,
+        "crit": 0.05
+      },
+      "icon": "d_stew",
+      "eff": "Trois jours de fête : +7 % de points de vie et +5 % de critique",
+      "km": "ខសាច់ជ្រូក",
+      "gloss": "porc au caramel",
+      "lore": "Le sucre doit brunir sans brûler : c'est tout le secret, et toute l'angoisse. On en prépare une grande marmite pour les trois jours du Nouvel An, et le troisième est toujours le meilleur."
+    },
+    {
+      "id": "maquereau",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Maquereau grillé au tamarin",
+      "lvl": 175,
+      "cost": 2300,
+      "main": [
+        "fish",
+        "maquereau"
+      ],
+      "pantry": [
+        "tamarind",
+        "chili",
+        "fishsauce"
+      ],
+      "style": "grill",
+      "fx": {
+        "time": 3,
+        "xp": 0.06
+      },
+      "icon": "d_smoke",
+      "eff": "Repas de marché : +3 s pour répondre et +6 % d'XP",
+      "km": "ត្រីកាម៉ុងអាំង",
+      "gloss": "maquereau grillé",
+      "lore": "« À manger avec les doigts, sur les marches. » Quelqu'un a dessiné trois marches dans la marge. La troisième est barrée."
+    },
+    {
+      "id": "satay",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Satay d'espadon",
+      "lvl": 225,
+      "cost": 3800,
+      "main": [
+        "fish",
+        "espadon"
+      ],
+      "pantry": [
+        "peanut",
+        "coconut",
+        "lemongrass"
+      ],
+      "style": "grill",
+      "fx": {
+        "dmgIn": 0.06,
+        "crit": 0.05
+      },
+      "icon": "d_kebab",
+      "eff": "Garde haute : −6 % de dégâts subis et +5 % de critique",
+      "km": "សាតេត្រីដាវ",
+      "gloss": "brochettes de poisson-épée",
+      "lore": "Cette page n'est pas de la même écriture. Plus petite, plus serrée. Quelqu'un d'autre écrivait dans le cahier, et maman n'a rien effacé."
+    },
+    {
+      "id": "riviere",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Boulettes de poisson de la rivière",
+      "lvl": 265,
+      "cost": 5200,
+      "main": [
+        "fish",
+        "lame"
+      ],
+      "pantry": [
+        "pepper",
+        "garlic",
+        "coriander"
+      ],
+      "style": "mortar",
+      "fx": {
+        "hp": 0.08,
+        "double": 0.08
+      },
+      "icon": "d_stew",
+      "eff": "Bouillon des jours de pluie : +8 % de points de vie, et 8 % de chances que ton coup porte deux fois",
+      "km": "ប្រហិតត្រី",
+      "gloss": "boulettes de poisson",
+      "lore": "Il faut piler longtemps, jusqu'à ce que le bras fasse mal, puis encore un peu. « À deux, ça va plus vite », a écrit la petite écriture serrée."
+    },
+    {
+      "id": "ansom",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "Ansom des absents",
+      "lvl": 290,
+      "cost": 7000,
+      "main": [
+        "mat",
+        "boar"
+      ],
+      "pantry": [
+        "rice",
+        "banana",
+        "coconut"
+      ],
+      "style": "wok",
+      "fx": {
+        "dmgIn": 0.05,
+        "critHeal": 0.06
+      },
+      "icon": "d_leaf",
+      "eff": "Quelqu'un veille : −5 % de dégâts subis, et chaque coup critique te rend 6 % de tes points de vie",
+      "km": "នំអន្សម",
+      "gloss": "gâteau de riz gluant",
+      "lore": "À la fête de Pchum Ben, on cuisine aussi pour ceux qui ne sont plus là. On en laisse un devant la porte, le soir. Le matin, il n'y est plus. C'est peut-être le chien. On n'a jamais vérifié.",
+      "steps": [
+        [
+          "ត្រាំ|អង្ករ|មួយ|យប់",
+          "Fais tremper le riz toute une nuit."
+        ],
+        [
+          "លាត|ស្លឹកចេក|លើ|តុ",
+          "Étale la feuille de bananier sur la table."
+        ],
+        [
+          "ដាក់|សាច់|កណ្ដាល|អង្ករ",
+          "Mets la viande au milieu du riz."
+        ],
+        [
+          "រុំ|ឲ្យ|តឹង|ហើយ|ចង|ខ្សែ",
+          "Roule bien serré et attache la ficelle."
+        ],
+        [
+          "ស្ងោរ|ក្នុង|ទឹក|ប្រាំបី|ម៉ោង",
+          "Fais bouillir dans l'eau pendant huit heures."
+        ],
+        [
+          "ទុក|មួយ|នៅ|មុខ|ផ្ទះ",
+          "Laisses-en un devant la maison."
+        ]
+      ]
+    },
+    {
+      "id": "maman",
+      "ng": 1,
+      "carnet": "cahier",
+      "name": "La soupe de maman",
+      "lvl": 300,
+      "cost": 0,
+      "main": [
+        "mat",
+        "prahok"
+      ],
+      "pantry": [
+        "lemongrass",
+        "tamarind",
+        "sugar",
+        "coriander"
+      ],
+      "style": "pot",
+      "fx": {
+        "hp": 0.12,
+        "xp": 0.1,
+        "critHeal": 0.04
+      },
+      "icon": "d_stew",
+      "eff": "Le goût de la maison : +12 % de points de vie, +10 % d'XP, et chaque coup critique te rend 4 % de tes points de vie",
+      "km": "សម្លរបស់ម៉ាក់",
+      "gloss": "la soupe de maman",
+      "lore": "La coriandre, en dernier. C'était tout. Vous l'avez cherchée chacun d'un côté du monde, pendant toutes ces années.",
+      "gift": true,
+      "hint": "La dernière page est arrachée. Il manque un ingrédient, et quelqu'un d'autre le connaît : va au bout de l'histoire."
     }
   ],
   "book": [
@@ -2178,7 +2618,11 @@
       "honey": "កុំដាក់ទឹកឃ្មុំ",
       "soy": "កុំដាក់ទឹកស៊ីអ៊ីវ",
       "onion": "កុំដាក់ខ្ទឹមបារាំង",
-      "tomato": "កុំដាក់ប៉េងប៉ោះ"
+      "tomato": "កុំដាក់ប៉េងប៉ោះ",
+      "peanut": "កុំដាក់សណ្ដែកដី",
+      "coconut": "កុំដាក់ខ្ទិះដូង",
+      "tamarind": "កុំដាក់អំពិល",
+      "fishsauce": "កុំដាក់ទឹកត្រី"
     }
   },
   "carnets": [
@@ -2242,6 +2686,16 @@
       "fx": "sampan",
       "title": ", Convive de la pleine lune",
       "art": 1
+    },
+    {
+      "id": "cahier",
+      "name": "Le cahier brûlé",
+      "icon": "j_book",
+      "reward": "La marmite de maman et titre « Gardien du cahier »",
+      "desc": "chaque matin, un plat du cahier t'attend, déjà prêt",
+      "fx": "marmite",
+      "title": ", Gardien du cahier",
+      "ng": 1
     }
   ],
   "sea": [
@@ -2419,6 +2873,52 @@
         6
       ],
       "lore": "Keefer l'a cherché toute sa vie sur cette côte. On raconte qu'il l'a relâché le jour où il l'a enfin attrapé.",
+      "sea": true
+    },
+    {
+      "id": "maquereau",
+      "gloss": "maquereau",
+      "km": "ត្រីកាម៉ុង",
+      "lvl": 160,
+      "name": "Maquereau filant",
+      "icon": "j_fish",
+      "color": "#8fc0d0",
+      "rar": 0,
+      "w": 24,
+      "says": "expr",
+      "cm": [
+        18,
+        35
+      ],
+      "kg": [
+        0.2,
+        0.7
+      ],
+      "lore": "Il passe en bancs si serrés que la mer change de couleur. Sur les marchés du Cambodge, on le vend grillé, deux par deux, dans un petit panier.",
+      "ng": 1,
+      "sea": true
+    },
+    {
+      "id": "espadon",
+      "gloss": "poisson-épée",
+      "km": "ត្រីដាវ",
+      "lvl": 215,
+      "name": "Espadon des corsaires",
+      "icon": "j_fish",
+      "color": "#6a84b8",
+      "rar": 3,
+      "w": 3,
+      "says": "long",
+      "cm": [
+        150,
+        320
+      ],
+      "kg": [
+        40,
+        220
+      ],
+      "lore": "Les pirates jurent qu'il s'escrime avec l'ancre. Son nom khmer veut dire « poisson-épée », et il ne le doit à personne.",
+      "ng": 1,
       "sea": true
     }
   ],
@@ -3375,7 +3875,89 @@
       ],
       "lore": "En juin 2022, des pêcheurs du Mékong ont remonté une raie de trois cents kilos, le plus gros poisson d'eau douce jamais mesuré. Ils l'ont appelée Boramey, « pleine lune », et ils l'ont relâchée. Nat fait pareil.",
       "lake": true,
-      "free": 1
+      "free": 1,
+      "rel": [
+        "La relâcher",
+        "Trois personnes pour la mesurer, une seule pour lui dire merci. Puis elle repart sous la lune. Les savants de Reflet-de-Lune paient la mesure"
+      ]
+    },
+    {
+      "id": "fantome",
+      "gloss": "poisson fantôme",
+      "km": "ត្រីខ្មោច",
+      "lvl": 270,
+      "name": "Poisson fantôme",
+      "icon": "j_fish",
+      "color": "#c8f4ff",
+      "rar": 3,
+      "w": 3,
+      "says": "question",
+      "cm": [
+        40,
+        80
+      ],
+      "kg": [
+        0,
+        0.01
+      ],
+      "lore": "Certaines nuits, il nage entre les lanternes et ne fait aucune vague. On ne l'attrape pas : il accepte de se laisser regarder.",
+      "ng": 1,
+      "lake": true,
+      "free": 1,
+      "rel": [
+        "Le laisser partir",
+        "Il traverse le panier, l'épuisette et tes mains, puis il s'éteint doucement. À sa place, il reste quelques pièces, très froides"
+      ]
     }
-  ]
+  ],
+  "legs": {
+    "alch": {
+      "name": "Pierre philosophale",
+      "icon": "e_orb",
+      "col": "#ff8000",
+      "eff": "elle te relève avec 50 % de tes points de vie, une fois par donjon ou par raid"
+    },
+    "forge": {
+      "name": "Lame d'arcanite",
+      "icon": "w_sword",
+      "col": "#ff8000",
+      "eff": "ton arme de famille devient épique et plus forte, toujours à ton niveau"
+    },
+    "ench": {
+      "name": "Rune du Croisé",
+      "icon": "sp_glyph",
+      "col": "#ff8000",
+      "eff": "cinq bonnes réponses d'affilée en combat : +12 % de tes points de vie, et ton coup suivant est critique"
+    },
+    "cout": {
+      "name": "Cape d'étoffe lunaire",
+      "icon": "s_back",
+      "col": "#ff8000",
+      "eff": "une cape épique qui grandit avec toi, et des ventes payées moitié plus cher"
+    },
+    "inge": {
+      "name": "Téléporteur de Gadgetzan",
+      "icon": "e_vortex",
+      "col": "#ff8000",
+      "eff": "une destination surprise par jour"
+    },
+    "firstaid": {
+      "name": "Trousse du vieux docteur",
+      "icon": "p_firstaid",
+      "col": "#ff7a6a",
+      "eff": "elle rend 50 % de tes points de vie sans bandage, une fois par donjon"
+    },
+    "fishing": {
+      "name": "Chapeau porte-bonheur",
+      "icon": "f_hook",
+      "col": "#5fb3ff",
+      "eff": "un lancer de plus chaque matin, et deux fois plus de chances de shiny"
+    },
+    "cooking": {
+      "name": "Boîte à épices",
+      "icon": "p_cooking",
+      "col": "#ffb03a",
+      "eff": "tes plats durent une séance de plus"
+    }
+  }
 }

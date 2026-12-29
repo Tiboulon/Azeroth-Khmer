@@ -233,6 +233,11 @@
      }
     ]
    },
+   "recipe": "boulettes",
+   "recipeLine": {
+    "A": "Au Fort cénarien, on te cède une feuille tachée de sauce",
+    "H": "Au Fort cénarien, on te cède une feuille tachée de sauce"
+   },
    "items": [
     {
      "t": "p",

@@ -1,6 +1,6 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
 import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
-import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam } from './ng.js';
+import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam , legsLate } from './ng.js';
 export { useCampaign, twins, wordUnits, isNg };
 
 export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
@@ -89,6 +89,7 @@ function pathMet(c, p, lvl) {
   if (p.when === 'a2') return !!(c.exam?.a1?.passed || c.a2?.mode);
   if (p.when === 'sea') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.fishing?.sk || 0) >= 150;
   if (p.when === 'aart' || p.when === 'kart') return (!!c.a2?.mode || !!c.ng?.duel) && (c.prof?.[p.when === 'aart' ? 'firstaid' : 'cooking']?.sk || 0) >= 150;
+  if (p.when === 'legs') return !!c.a2?.mode && !c.ng;
   if (p.when === 'lake') return !!c.prof?.fishing?.artisan && (c.prof.fishing.sk || 0) >= 200;
   if (p.when === 'her') return (!!c.a2?.mode || !!c.ng) && !!D.heritage && herPts(c) > 0;
   if (p.when === 'raids') return !!c.a2?.mode && levelOf(c.xp).level >= 60 && D.units.every(u => unitDone(c, u));
@@ -132,6 +133,7 @@ function migrate0(c) {
   if (c) sealInit(c);
   if (c) pathInit(c);
   if (c) raceInit(c);
+  if (c?.ng && !c.ng.legs && D.prof) legsLate(c);
   if (c && D.units?.length && D.talents) { talentsCheck(c); if (c.recruits) syncVoidwalker(c); }
   // v0.105 : les unités demandent un niveau d'entrée. Un ancien héros en retard sur son unité y est amené d'office.
   if (c && c.xpv !== 2 && D.units?.length) { c.xpv = 2; const u = Object.keys(c.stars || {}).length && curUnit(c); if (u && (isA1(u) || c.a2?.mode)) c.xp = Math.max(c.xp, xpAt(u.levels[0])); if (c.a2) delete c.a2.capCp; delete c.capCp; }
@@ -297,8 +299,9 @@ function craftedItem(k) {
     return { name: `${NOUN[c.cls] || 'Lame'} ${n >= 4 ? 'd\'arcanite ' : ''}de ${c.name}`, slot: 'arme', q: n >= 4 ? 5 : 2 + Math.max(1, w.q), craft: 1, stats: st };
   }
   // Arme de famille (Nouvelle Partie+) : elle grandit avec le héros, au niveau d'un bon objet bleu
-  if (k === 'hw') return c?.ng ? { name: `${NOUN[c.cls] || 'Lame'} de la maison perdue`, slot: 'arme', q: 3, craft: 1, stats: splitPts(budgetOf(Math.min(58, L)), 'b') } : undefined;
+  if (k === 'hw') { const f = c && leg(c, 'forge'); return c?.ng ? { name: `${NOUN[c.cls] || 'Lame'} ${f ? 'd\'arcanite ' : ''}de la maison perdue`, slot: 'arme', q: f ? 4 : 3, craft: 1, stats: splitPts(Math.round(budgetOf(Math.min(f ? 60 : 58, L)) * (f ? 1.15 : 1)), 'b') } : undefined; }
   if (k === 'cs') return sh ? { name: 'Chemise du tailleur', slot: 'chemise', q: 2 + sh.q, craft: 1, stats: splitPts(budgetOf(L) * [.5, .6, .7, .8, .9][craftTier(c)] * [.9, 1, 1.1][sh.q], 'b') } : undefined;
+  if (k === 'cc' && c && leg(c, 'cout')) return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 4, craft: 1, stats: splitPts(Math.round(budgetOf(Math.min(60, L)) * .75), 'b') };
   if (k === 'cc') return { name: 'Cape d\'étoffe lunaire', slot: 'dos', q: 5, craft: 1, stats: { main: 26, sta: 24 } };
 }
 // Étoiles d'une recette : une par réussite épique, trois au plus. Chacune donne un avantage (voir perks dans craft.js) :
@@ -313,8 +316,8 @@ export const fxAt = (c, r, q, st = craftSt(c, r.id)) => Object.fromEntries(Objec
 export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0);
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
 export function craftFx(c) {
-  const k = c.craft, m = k && D.crafts?.crafts[k.id]; if (!m) return [];
-  const o = [], rec = id => m.rec.find(r => r.id === id), t = craftTier(c), b = c.bag || {};
+  const k = c.craft, m = k && D.crafts?.crafts[k.id], from = leg(c, 'alch') ? [{ phoenix: 1 }] : leg(c, 'ench') ? [{ crusRune: 1 }] : leg(c, 'cout') ? [{ sellK: .5 }] : []; if (!m) return from;
+  const o = [...from], rec = id => m.rec.find(r => r.id === id), t = craftTier(c), b = c.bag || {};
   if (k.tmp && k.tmp.left >= 0 && rec(k.tmp.id)?.fx) o.push(fxAt(c, rec(k.tmp.id), k.tmp.q));
   ['c_antid', 'c_gren', 'c_decoy', 'c_sheep'].forEach(x => b[x] > 0 && o.push({ [x]: 1 }));   // fabriqués, ou achetés au marchand de l'Atelier
   if (k.id === 'alch') { if (t >= 2) o.push({ potion: .25 }); if (k.legend) o.push({ phoenix: 1 }); }
@@ -1018,12 +1021,27 @@ export const tierOf = sk => { let n = 'Débutant'; for (const [lv, name] of D.pr
 // points de métier : plafonnés à 150, puis à 300 une fois Artisan (formation dans l'acte 2) ; un palier franchi est signalé (titres à 150 et 300)
 export function skillUp(c, k, n) {
   const p = profOf(c)[k], before = p.sk; p.sk = Math.min(p.artisan ? D.prof.capArt : D.prof.cap, p.sk + Math.max(0, Math.round(n)));
-  const tier = tierOf(p.sk) !== tierOf(before) ? tierOf(p.sk) : null;
+  const tier = tierOf(p.sk) !== tierOf(before) ? tierOf(p.sk) : null, mem = p.her?.length ? herSync(c) : [];
+  if (mem.length) setTimeout(() => toast(mem.length > 1 ? `📜 ${mem.length} recettes de ton ancien héros te reviennent : ${mem.slice(0, 2).join(', ')}${mem.length > 2 ? '…' : '.'}` : `📜 Une recette de ton ancien héros te revient : ${mem[0]}.`, 4200), 700);
   return { gain: p.sk - before, tier, sk: p.sk };
 }
+// Ce que l'ancien héros a transmis (Nouvelle Partie+, « legs » dans professions.json)
+export const leg = (c, k) => !!c.ng?.legs?.includes(k);
+// Ses recettes reviennent d'elles-mêmes au nouveau héros, dès que le niveau est là : cooking.her, firstaid.her
+export function herSync(c) {
+  const p = profOf(c), out = [];
+  [['cooking', D.prof.dishes], ['firstaid', D.prof.bandages]].forEach(([k, L]) => {
+    const x = p[k]; if (!x.her?.length) return;
+    x.her = x.her.filter(id => { const r = L.find(y => y.id === id); if (!r || x.rec.includes(id)) return false; if (r.lvl > x.sk || (r.art || k === 'firstaid' && r.lvl >= 150) && !x.artisan) return true; x.rec.push(id); out.push(r.name); return false; });
+  });
+  return out;
+}
 // un plat dure 4 séances : une de plus avec la Marmite du chef, une de plus avec la Gourde du nomade
-export const dishLen = c => 4 + (profOf(c).cooking.pot ? 1 : 0) + (profOf(c).cooking.gourd ? 1 : 0);
+export const dishLen = c => 4 + (leg(c, 'cooking') ? 1 : 0) + (profOf(c).cooking.pot ? 1 : 0) + (profOf(c).cooking.gourd ? 1 : 0);
 export const dishById = id => D.prof?.dishes.find(d => d.id === id);
+// Délice de déviant : pirate ou ninja, tant que le plat dure
+const MASK = { pirate: ['bicorne', 'patch'], ninja: ['hood:#1b1a26', 'bandana:#2a2836'] };
+export const costume = c => { const a = activeDish(c); return a?.co && dishById(a.id)?.fx.costume ? MASK[a.co] : null; };
 export function activeDish(c) { const a = c.prof?.cooking?.active; return a && a.left >= 0 && dishById(a.id) ? a : null; }
 // au début de chaque séance : le plat sert encore pour celle-ci, puis s'épuise
 // un plat = 4 séances (5 avec la Marmite du chef) : chaque leçon, révision ou combat (boss compris) en coûte une

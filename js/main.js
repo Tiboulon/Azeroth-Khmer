@@ -12,7 +12,7 @@ import { CHAPTERS, lessonsOf, lessonItems, chapterTest, chapterRecap, CONS_ROWS,
 import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
-import { setCraftUI, craftView, fairView, craftCardLine, craftBadge, tenueSVG, shut as shutFrame } from './craft.js';
+import { setCraftUI, teleport, craftView, fairView, craftCardLine, craftBadge, tenueSVG, shut as shutFrame } from './craft.js';
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
@@ -24,10 +24,11 @@ import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
+import { setLegsUI, legCard, legNote, wireLegs, legWarn, legSheet, legCount } from './legs.js';
 import { setProfUI, profView, wireProf, profAttente, firstAidReview, regionHTML, wireRegion, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
-import { ngReady, ngChild, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
+import { ngReady, ngChild, lateCape, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
 import { letterView } from './letter.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
@@ -79,11 +80,12 @@ const clsOf = c => D.classes.classes[c.cls];
 /* ============ Démarrage ============ */
 async function boot() {
   emojiIcons();   // émojis du jeu → icônes (statuts, effets, messages), partout à l'affichage
-  setCraftUI({ hudHTML, tabsHTML, wireTabs, prof: () => { tab = 'prof'; hub(); } });
+  setLegsUI({ teleport: c => teleport(c, true) }); setCraftUI({ legNote, hudHTML, tabsHTML, wireTabs, prof: () => { tab = 'prof'; hub(); } });
   setPathUI({ rulesDue, rulesNote, rules: async c => { if (await rulesGift(c)) { tab = 'bastion'; bpane = 'bld'; buildingView('library'); rulesView(c); } }, refresh: () => { if (tab === 'map' && me()?.mapPart === 'a2' && me()?.a2?.mode) a2View(); else hub(); }, go: {
     aid: () => { tab = 'prof'; hub(); $('[data-prof="firstaid"]')?.click(); coach('[data-craft]', 'Touche ici pour fabriquer ton premier bandage. Le tissu est offert.'); },
     fish: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-cast]', 'Lance ta ligne, puis touche chaque poisson pour l\'écouter.'); },
     sea: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-artisan]', 'Nat Pagle t\'emmène en mer.'); },
+    legs: () => { tab = 'prof'; hub(); legSheet(me()); },
     lake: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); coach('[data-water="lake"]', 'Le lac est là, à côté de la côte.'); },
     aart: () => { tab = 'prof'; hub(); $('[data-prof="firstaid"]')?.click(); coach('[data-triage]', 'Le docteur t\'attend.'); },
     kart: () => { tab = 'prof'; hub(); $('[data-prof="cooking"]')?.click(); coach('[data-kart]', 'Un cuisinier de passage, et trois carnets.'); },
@@ -116,7 +118,7 @@ async function boot() {
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
-  setProfUI({ unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
+  setProfUI({ legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
   setTranslit(D.translit || {}); setRepeat(D.repeat);
@@ -366,7 +368,7 @@ function hub() {
   stopSeq();
   themeOff(); sceneArt = null;
   const c = me(); if (!c) return select();
-  if (useCampaign(c), hubFor !== c.id) { hubFor = c.id; memShare(c); saveLocal(); }   // changement de héros : sa campagne, et la Stèle commune
+  if (useCampaign(c), hubFor !== c.id) { hubFor = c.id; memShare(c); saveLocal(); lateCape(c); }   // changement de héros : sa campagne, et la Stèle commune
   booting ? setTimeout(() => bgAudio(me()), 3000) : bgAudio(c);   // au lancement, l'écran d'abord
   document.body.dataset.f = c.faction;
   if (tab === 'map' && c.mapPart === 'a2' && c.a2?.mode) return a2View();   // la carte de la partie A2
@@ -996,13 +998,14 @@ function dollTile(c, who, sl) {
   return `<button class="ps ${it ? '' : 'empty'}" ${off ? 'disabled title="Les recrues portent les couleurs de leur escouade"' : `data-ps="${sl}"`} style="--qc:${it ? QHEX[it.q] : 'var(--line)'}" aria-label="${esc(sl)}${it ? ' : ' + esc(it.name) : ''}">${sl === 'chemise' && c.craft?.shirt ? tenueSVG(c.craft.shirt, 34) : icon(it ? itemIco(lk || k) : SLOT_ICO[sl], { frame: false, size: 30, color: it ? QHEX[item(lk || k).q] : '#5a452680' })}${!off && betterFree(c, who, sl) ? '<i class="up" title="Un objet libre ferait mieux">▲</i>' : ''}</button>`;
 }
 // Le métier se voit : brume, étincelles, lueur de rune, boulons ; et un poulet, de temps en temps
-const craftAura = c => c.craft && D.crafts ? `caura au-${c.craft.id} ${c.craft.hen > Date.now() ? 'hen' : ''}` : '';
+const henOn = c => Math.max(c.craft?.hen || 0, c.ng?.tpx?.hen || 0) > Date.now();   // poulet : un voyage raté du Téléporteur
+const craftAura = c => c.craft && D.crafts ? `caura au-${c.craft.id} ${henOn(c) ? 'hen' : ''}` : '';
 function dollHTML(c, who) {
   const hero = who === 'hero', k = clsOf(c);
   let mid;
   if (hero) {
     const f = statFx(c), main = mainStat(c), n = D.classes.stats;
-    mid = `<div class="dmodel" style="--fc:${D.classes.factions[c.faction].bg}">${c.craft?.hen > Date.now() ? icon('w_chicken', { frame: false, size: 86, color: '#fff3d6' }) : clsIcon(k, 86)}${c.craft?.id === 'cout' && c.craft.shirt ? `<span class="dten">${tenueSVG(c.craft.shirt, 44)}</span>` : ''}${c.craft?.id === 'inge' && craftTier(c) >= 3 ? `<span class="dten">${icon('wolf', { frame: false, size: 34, color: '#ff8a3a' })}</span>` : ''}</div><div class="dname" style="color:${k.color}">${esc(c.name)}</div><div class="small muted center">Niveau ${levelOf(c.xp).level} · ${esc(k.name)}</div>
+    mid = `<div class="dmodel" style="--fc:${D.classes.factions[c.faction].bg}">${henOn(c) ? icon('w_chicken', { frame: false, size: 86, color: '#fff3d6' }) : clsIcon(k, 86)}${c.craft?.id === 'cout' && c.craft.shirt ? `<span class="dten">${tenueSVG(c.craft.shirt, 44)}</span>` : ''}${c.craft?.id === 'inge' && craftTier(c) >= 3 ? `<span class="dten">${icon('wolf', { frame: false, size: 34, color: '#ff8a3a' })}</span>` : ''}</div><div class="dname" style="color:${k.color}">${esc(c.name)}</div><div class="small muted center">Niveau ${levelOf(c.xp).level} · ${esc(k.name)}</div>
       <div class="dstats"><div>${['sta', 'str', 'agi', 'int', 'spi', 'res'].map(s => `<div class="${s === main ? 'main' : ''}"><span>${n[s]}</span><b>${f.s[s] || 0}</b></div>`).join('')}</div>
       <div><div><span>PV</span><b>${f.hp}</b></div><div><span>Critique</span><b>${pct(f.crit)}</b></div><div><span>Esquive</span><b>${pct(f.dodge)}</b></div><div><span>XP</span><b>+${pct(f.xp)}</b></div><div><span>Soin</span><b>+${f.regen}</b></div></div></div>`;
   } else {
@@ -4326,7 +4329,7 @@ function a2View() {
   const seal = id => { const r = c.a2.seal?.[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}" title="Mode de l'unité ${esc(m.name)}">◆</span>`; };
   tab = 'map'; if (c.mapPart !== 'a2') { c.mapPart = 'a2'; saveLocal(); }
 const P2 = D.a2?.units || [], nx = nextStep(c), nd = P2.filter(p => D.unitById[p.id] && unitDone(c, D.unitById[p.id])).length;
-  const ngBan = wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de héros pour y jouer' : 'Un nouveau héros. Et un vieil ennemi que tu connais bien.', !!ngChild(c), '#b06cff');
+  const ngBan = wideBan('data-ngo', zoneArt('Maleterres de l\'Ouest', { night: true }), 'Nouvelle Partie+', ngChild(c) ? 'Déjà commencée : change de héros pour y jouer' : `Un nouveau héros. Et un vieil ennemi que tu connais bien.${legCount(c) < 4 ? ` Métiers à transmettre : ${legCount(c)} sur 4.` : ''}`, !!ngChild(c), '#b06cff');
   app.innerHTML = hudHTML(c) + partSwitch(c, 'a2') + stepPoster(c, nx?.u && !isA1(nx.u) ? nx : null) + `
     ${dockHTML(c)}${ngReady(c) && !ngChild(c) ? ngBan : ''}
     <div class="mhead"><h2>Acte 2</h2>${modeChip(M)}<span class="small muted">${nd}/${P2.length} unités</span></div>
@@ -4347,7 +4350,7 @@ function sceneLabel(c, s) {
 }
 const afterDone = (c, a) => !a || (a === 'duel' ? !!c.ng.duel : a === 'duel2' ? !!c.ng.duel2 : D.unitById[a] ? unitDone(c, D.unitById[a]) : raidDone(c, a));
 const ngScene = c => sceneList(c).find(s => !c.ng.story[s.id] && (s.if == null || c.ng.story.pick?.fin === s.if) && afterDone(c, s.after));
-function startNG(o, trial) { S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
+async function startNG(o, trial) { if (!trial && !await legWarn(o)) return; S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
 let ngAct = 0;
 // l'histoire est finie : l'affiche rappelle la fin choisie
 const ngEndPoster = c => { const A = c.ng.story.pick?.fin !== 1, f = c.ng.rival.sex === 'f'; return `<div class="poster lone jp"><svg class="rvart" viewBox="0 ${A ? 20 : 84} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(A ? 'room' : 'port', 'e')}</svg><div class="pshade" style="background:linear-gradient(#0000 18%,#0b0810e0 72%)"></div><div class="pbody"><h3>${A ? 'La troisième marche' : f ? 'La menuisière' : 'Le menuisier'}</h3><p class="jnext">${A ? `${esc(c.ng.rival.name)} est ${f ? 'rentrée' : 'rentré'} à la maison.` : `${esc(c.ng.rival.name)} sculpte des chevaux de bois au marché du fleuve.`}</p><button class="btn block pgo" data-ngend>Relire l'histoire</button></div></div>`; };

@@ -11,7 +11,7 @@ const fac = (c, v) => v && typeof v === 'object' && !Array.isArray(v) && ('A' in
 const artOf = (c, p) => { const a = fac(c, p.art); return a.startsWith('bg:') && a !== 'bg:sea' ? bgArt(a.slice(3)) : zoneArt(a === 'bg:sea' ? 'Baie-du-Butin' : a); };
 const condOf = (c, p) => p.cond;   // Nouvelle Partie+ : elle a des actes
 const nameOf = (c, p) => fac(c, p.name);
-const list = () => (D.path || []).filter(p => !me()?.ng || !(me().ng.duel ? ['a2', 'her', 'raids'] : ['a2', 'sea', 'her', 'raids']).includes(p.when));   // Nouvelle Partie+ : l'arbre est hérité, et l'histoire annonce les raids
+const list = () => (D.path || []).filter(p => !me()?.ng || !(me().ng.duel ? ['a2', 'her', 'raids', 'legs'] : ['a2', 'sea', 'aart', 'kart', 'lake', 'her', 'raids', 'legs']).includes(p.when));   // Nouvelle Partie+ : l'arbre est hérité, et l'histoire annonce les raids
 const lvlOf = c => levelOf(c.xp).level;
 // Prochaine nouveauté : la première, dans l'ordre du chemin, qui n'est pas encore ouverte
 const nextOf = c => list().find(p => !featOpen(c, p.id) && (p.lvl >= lvlOf(c) || p.when));

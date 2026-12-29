@@ -109,7 +109,7 @@ const heart = (X, Y, k) => { x.beginPath(); x.moveTo(X, Y + 11 * k); x.bezierCur
 
 /* ---- le cuisinier ---- */
 const U = () => cl(H / 212, .66, 1.35);
-const heroFace = () => face(O.hero, [O.toque ? 'toque' : 'bandana:' + (O.tint || '#b8342a')]);
+const heroFace = () => face(O.hero, O.hero?.mask || [O.toque ? 'toque' : 'bandana:' + (O.tint || '#b8342a')]);
 function cookBody(X, Y, u, { f = heroFace(), tint = O.tint || '#8a4a2a', apron = O.apron, white = false, bob = 0, tilt = 0, soot = 0 } = {}) {
   x.save(); x.translate(X, Y); x.scale(u, u);
   x.beginPath(); x.moveTo(-34, 104); x.bezierCurveTo(-37, 44, -36, 12, -24, 5); x.bezierCurveTo(-15, 1, -9, 0, -8, -5); x.lineTo(8, -5); x.bezierCurveTo(9, 0, 15, 1, 24, 5); x.bezierCurveTo(36, 12, 37, 44, 34, 104); x.closePath(); P2(white ? '#f6f0e2' : tint, 2.6);

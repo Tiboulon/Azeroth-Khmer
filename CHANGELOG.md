@@ -3,6 +3,19 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.140.0 — Transmettre ses métiers
+*29 décembre 2026*
+
+- **Un métier mené à 300 laisse un cadeau à ton héros de Nouvelle Partie+.** Le cadeau n'est donné qu'au départ, et seulement au nouveau héros. Alchimiste : Pierre philosophale (elle te relève avec 50 % de tes points de vie, une fois par donjon ou raid). Forgeron : ton arme de famille devient épique. Enchanteur : Rune du Croisé. Tailleur : une cape épique qui grandit avec toi, et des ventes payées moitié plus cher. Ingénieur : un voyage surprise par jour.
+- Les métiers secondaires comptent aussi. Secourisme : Trousse du vieux docteur (50 % de tes points de vie sans bandage, une fois par donjon). Pêche : Chapeau porte-bonheur (un lancer de plus le matin, deux fois plus de chances de shiny). Cuisine : Boîte à épices (tes plats durent une séance de plus).
+- **Tu es prévenu à temps.** Le système est expliqué dès le début de l'acte 2, puis rappelé dans l'onglet Métiers, dans l'aide de chaque métier et dans le Livre des règles. Si un métier n'est pas à 300 quand tu lances la Nouvelle Partie+, un avertissement te dit lequel, combien de points il manque et ce que tu perds. Tu peux alors rester et finir.
+- Si ton métier principal est à 300, ton nouveau héros doit en apprendre un autre. Sinon, il peut reprendre le même.
+- Les points de métier repartent de zéro, mais tes carnets te suivent : journal de pêche, livre de cuisine, étoiles et récompenses. Tes anciennes recettes te reviennent toutes seules, dès que tu atteins leur niveau, et les formations d'Artisan déjà payées sont offertes.
+- Six poissons réservés à la Nouvelle Partie+ : Gourami des mares, Poisson déviant, Aveugle de Brassenoire, Maquereau filant, Espadon des corsaires et Poisson fantôme.
+- Dix plats réservés à la Nouvelle Partie+, dans un nouveau carnet, « Le cahier brûlé ». Le Délice de déviant te change en pirate ou en ninja. Le dernier plat ne se trouve qu'à la fin de l'histoire.
+- Les héros déjà partis en Nouvelle Partie+ reçoivent leur part une fois, d'après les métiers de leur ancien héros aujourd'hui.
+- Corrigé : après un plat trop facile, la Cuisine annonçait un maximum de 150, même pour un Artisan.
+
 ## 0.139.0 — Artisan : Cuisine et Secourisme jusqu'à 300
 *29 décembre 2026*
 

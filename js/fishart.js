@@ -20,6 +20,12 @@ const S = {
   cuirasse: { H: 52, top: '#3a3a44', mid: '#8a8a78', low: '#d8d0a8', fin: '#5a5a5e', tail: 'round', dorsal: 'spike', pat: 'scale', patc: '#2a2a30', mouth: 'big' },
   nagenuit: { H: 58, top: '#1a1f4a', mid: '#4a5ac0', low: '#a8c0ff', fin: '#6a4ad0', tail: 'flame', dorsal: 'flame', pat: 'dots', patc: '#fff2a8' },
   royal: { H: 70, top: '#5a4a2a', mid: '#d8b45a', low: '#fff6d0', fin: '#c8502a', tail: 'fan', dorsal: 'mid', pat: 'scale', patc: '#8a6a2a', mouth: 'big', gold: 1 },
+  gourami: { H: 52, top: '#6a6a3a', mid: '#b8b06a', low: '#f0e8c0', fin: '#c8743a', tail: 'round', dorsal: 'low', pat: 'bars', patc: '#4a4a2a', mouth: 'small' },
+  deviant: { H: 54, top: '#3f2a6a', mid: '#8a5ac0', low: '#c8f07a', fin: '#5fbf4a', tail: 'flame', dorsal: 'spike', pat: 'dots', patc: '#c8ff6a', mouth: 'hook' },
+  aveugle: { H: 44, top: '#c89a98', mid: '#f0d0c8', low: '#fff4ee', fin: '#d8a8a0', tail: 'fan', dorsal: 'mid', pat: 'line', patc: '#e0b0a8', mouth: 'small', blind: 1 },
+  maquereau: { H: 38, top: '#1f5a7a', mid: '#8fc0d0', low: '#ffffff', fin: '#4a7a94', tail: 'moon', dorsal: 'twin', pat: 'bars', patc: '#123a52', finlets: 1 },
+  espadon: { H: 48, top: '#22335e', mid: '#6a84b8', low: '#f2f6fb', fin: '#3a4f86', tail: 'moon', dorsal: 'blade', pat: 'line', patc: '#1a2748', sword: 1 },
+  fantome: { H: 56, top: '#6ab8c8', mid: '#c8f4ff', low: '#ffffff', fin: '#9ae0f0', tail: 'flame', dorsal: 'flame', pat: 'dots', patc: '#ffffff', ghost: 1 },
 };
 const SHINY = { top: '#c98a12', mid: '#ffe07a', low: '#fffbe0', fin: '#ffb52e' };
 const TAIL = {
@@ -65,7 +71,7 @@ function finned(s, id) {
     <path class="fpec" d="M${s.short ? 112 : 116} 66C104 ${68 + H * .06} 96 ${72 + H * .16} 92 ${76 + H * .24}C106 ${78 + H * .2} 116 ${74 + H * .1} 120 70Z" fill="${f}" ${O}/>
     <g fill="none" stroke="${K}" stroke-width="2.4" stroke-linecap="round">${mouth}</g>
     ${s.whisk ? `<g fill="none" stroke="#e3d3a4" stroke-width="2.6" stroke-linecap="round"><path d="M160 58C172 44 184 42 196 46M162 70C172 84 184 90 196 88M156 72C160 88 168 98 178 102"/></g>` : ''}${s.chin ? `<path d="M152 74q3 10 -3 15" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>` : ''}
-    ${eye(ex, ey, s.short ? 7 : 6.6, s.gold ? '#fff3b0' : undefined)}`;
+    ${s.sword ? `<path d="M162 56L199 50L164 63Z" fill="${s.top}" ${O}/>` : ''}${s.blind ? `<path d="M${ex - 6} ${ey}q6 5 12 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>` : eye(ex, ey, s.short ? 7 : 6.6, s.gold ? '#fff3b0' : s.ghost ? '#ffffff' : undefined)}`;
 }
 const claw = (x, y, r, c, f = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${f} 1)"><path d="M-12 8C-16 -8 -6 -22 8 -24C4 -16 4 -12 8 -8C12 -14 18 -14 22 -10C22 4 10 16 -4 14Z" fill="${c}" ${O}/></g>`;
 const SPECIAL = {
@@ -94,7 +100,7 @@ const COOK = { fry: { top: '#a85a18', mid: '#f0b04a', low: '#ffe09a', fin: '#c97
 export function fishSVG(id0, { shiny = false, cls = '', cook = null } = {}) {
   const id = 'fa' + (++uid), s0 = S[id0], sp = SPECIAL[id0]; if (!s0 && !sp) return '';
   const CK = COOK[cook], P = sp ? (CK ? [CK.top, CK.mid, CK.low, CK.fin] : shiny ? [SHINY.top, SHINY.mid, SHINY.low, SHINY.fin] : PAL[id0]) : null, s = s0 && (CK ? { ...s0, ...CK } : shiny ? { ...s0, ...SHINY, patc: '#fff6c0' } : s0), [t, m, l] = P || [s.top, s.mid, s.low];
-  return `<svg class="fishart ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" stop-color="${t}"/><stop offset=".5" stop-color="${m}"/><stop offset=".95" stop-color="${l}"/></linearGradient>${s ? `<linearGradient id="${id}f" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${s.top}"/><stop offset=".55" stop-color="${s.fin}"/><stop offset="1" stop-color="${s.fin}"/></linearGradient><clipPath id="${id}c"><path d="${body(s.H, s)}"/></clipPath>${s.helm ? `<linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="${s.helm[0]}"/><stop offset="1" stop-color="${s.helm[1]}"/></linearGradient>` : ''}` : ''}</defs>${sp ? sp(P, id) : finned(s, id)}</svg>`;
+  return `<svg class="fishart ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" stop-color="${t}"/><stop offset=".5" stop-color="${m}"/><stop offset=".95" stop-color="${l}"/></linearGradient>${s ? `<linearGradient id="${id}f" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${s.top}"/><stop offset=".55" stop-color="${s.fin}"/><stop offset="1" stop-color="${s.fin}"/></linearGradient><clipPath id="${id}c"><path d="${body(s.H, s)}"/></clipPath>${s.helm ? `<linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="${s.helm[0]}"/><stop offset="1" stop-color="${s.helm[1]}"/></linearGradient>` : ''}` : ''}</defs>${sp ? sp(P, id) : s.ghost ? `<ellipse cx="98" cy="60" rx="92" ry="46" fill="#bff4ff" opacity=".16"/><g opacity=".82">${finned(s, id)}</g>` : finned(s, id)}</svg>`;
 }
 export const hasArt = id => !!(S[id] || SPECIAL[id]);
 // ce qui remonte parfois à la place d'un poisson

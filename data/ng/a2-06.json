@@ -233,6 +233,11 @@
      }
     ]
    },
+   "recipe": "chakhnhei",
+   "recipeLine": {
+    "A": "Le cuisinier te donne la seule recette qu'il réussit toujours",
+    "H": "Le cuisinier te donne la seule recette qu'il réussit toujours"
+   },
    "items": [
     {
      "t": "p",

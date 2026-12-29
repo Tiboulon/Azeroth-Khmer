@@ -287,10 +287,12 @@ def effort():
 group('war', 'ជំនួយកងទ័ព', 'Effort de guerre et noms des plats', effort())
 def artisans():
     P, H = J('wow/professions.json'), 'Cuisine : consigne à remettre dans l\'ordre'
-    out = [(' '.join(s[0].split('|')).replace(' ', ''), s[1], f"{d['name']} · {H}") for d in P['dishes'] if d.get('art') for s in d.get('steps', [])]
+    out = [(' '.join(s[0].split('|')).replace(' ', ''), s[1], f"{d['name']} · {H}") for d in P['dishes'] if d.get('art') or d.get('ng') for s in d.get('steps', [])]
     out += [(x['km'], x['gloss'], f"Poisson du lac : {x['name']}") for x in P['lake']] + [(x['km'], x['gloss'], f"Ingrédient : {x['name']}") for k, x in P['mats'].items() if k not in ('linen', 'wool', 'boar', 'murloc', 'kodo', 'dragonegg', 'prahok')]
     out += [(x[0], x[1], 'Épicerie') for x in P['pantry'].values() if len(x) > 2] + [(x['km'], x['fr'], 'Un blessé parle au docteur') for g in '321' for x in P['triage'][g]] + [(P['triage']['say']['km'], P['triage']['say']['fr'], 'Le docteur')]
     out += [(d['turn'][0], d['turn'][1], 'Ordre du chef') for d in P['dishes'] if d.get('turn')] + [(P['grill']['no'][k], f"N'ajoute pas : {P['pantry'][k][1]}", 'Ordre du chef') for k in ('garlic', 'honey', 'soy', 'onion', 'tomato')]
+    out += [(x['km'], x['gloss'], f"Poisson de la Nouvelle Partie+ : {x['name']}") for k in ('fish', 'sea') for x in P[k] if x.get('ng')] + [(d['km'], d['gloss'], f"Plat : {d['name']}") for d in P['dishes'] if d.get('ng')]
+    out += [(P['grill']['no'][k], f"N'ajoute pas : {P['pantry'][k][1]}", 'Ordre du chef') for k in ('peanut', 'coconut', 'tamarind', 'fishsauce')]
     return out
 group('art', 'សិប្បកម្ម', 'Métiers d\'Artisan : plats, poissons, blessés', artisans())
 group('craft', 'មុខរបរ', 'Métiers', crafts())

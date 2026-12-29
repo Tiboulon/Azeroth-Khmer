@@ -233,6 +233,11 @@
      }
     ]
    },
+   "recipe": "samlor",
+   "recipeLine": {
+    "A": "Une vieille femme te glisse une recette dans la main",
+    "H": "Une vieille femme te glisse une recette dans la main"
+   },
    "items": [
     {
      "t": "p",

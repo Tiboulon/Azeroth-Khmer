@@ -233,6 +233,11 @@
      }
     ]
    },
+   "recipe": "banhchok",
+   "recipeLine": {
+    "A": "Les voisins te laissent leur recette",
+    "H": "Les voisins te laissent leur recette"
+   },
    "items": [
     {
      "t": "p",

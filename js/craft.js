@@ -24,16 +24,16 @@ const QN = ['Commun', 'Rare', 'Épique'], QCO = ['#e8e2d4', '#4aa0ff', '#c77dff'
 let stand = null;
 export function fairView(c, id) {
   const all = Object.entries(CR().crafts).map(([k, x]) => ({ k, ...x })); if (id || !stand) stand = id || all[0].k;
-  const m = { k: stand, ...X(stand) };
+  const m = { k: stand, ...X(stand) }, no = c.ng?.no === stand;
   document.body.dataset.f = c.faction;
   $('#app').innerHTML = `<div class="fair" style="--c:${m.b}"><div class="fhero"><button class="btn ghost small" data-fback>← Métiers</button><p class="fone">Un seul métier pour toute la partie. Essaie-les, puis choisis.</p><div class="fbig">${bare(m.ic, m.b, 150)}</div>${Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37 + 8) % 96}%;--s:${6 + i % 4 * 2}px;--d:${3 + i % 5}s;--w:${-i * .7}s"></i>`).join('')}<div class="ft"><h1>${m.nm}</h1><p>${m.who}</p></div></div>
     <nav class="frail">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}" aria-pressed="${x.k === stand}">${bare(x.ic, 'currentColor', 28)}${x.short}</button>`).join('')}</nav>
-    <p class="fq">${m.q}</p>
+    ${no ? `<p class="legn">${bare('crown', '#ffd24a', 20)}<span>${esc(c.ng.rival.name)} a mené ce métier jusqu'au bout, et t'a laissé un cadeau : <b>${esc(D.prof.legs[stand].name)}</b>. Ta main cherche déjà autre chose : choisis un autre métier.</span></p>` : ''}<p class="fq">${m.q}</p>
     <h2>Ce que tu feras à l'atelier</h2><div class="fbox"><ol>${m.jeu.map(x => `<li>${x}</li>`).join('')}</ol><div class="fneed">${m.need.map(([i, t]) => `<div>${bare(i, m.b, 22)}<span>${t}</span></div>`).join('')}</div></div>
     <h2>Ce que tu deviendras</h2>${ladder(m, 0)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>
     <h2>Est-ce pour toi ?</h2><div class="ffit"><div><b>Oui, si</b> ${m.oui}</div><div><b>Réfléchis, si</b> ${m.non}</div></div>
     <h2>Les cinq d'un coup d'œil</h2><div class="fcmp">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}">${bare(x.ic, x.b, 34)}<span><b>${x.nm} : ${x.role}</b><small>${x.skill}</small></span></button>`).join('')}</div>
-    <div class="fbar"><button class="btn ghost" data-try>Essayer</button><button class="btn" data-pick>Devenir ${m.nm.toLowerCase()}</button></div></div>`;
+    <div class="fbar"><button class="btn ghost" data-try>Essayer</button><button class="btn" data-pick ${no ? 'disabled' : ''}>${no ? 'Déjà maîtrisé' : `Devenir ${m.nm.toLowerCase()}`}</button></div></div>`;
   $('[data-fback]').onclick = () => UI.prof();
   $$('[data-m]').forEach(b => b.onclick = () => { sfx('tap'); fairView(c, b.dataset.m); scrollTo(0, 0); });
   $('[data-try]').onclick = () => trial(c, stand); $('[data-pick]').onclick = () => oath(c, stand);
@@ -42,12 +42,12 @@ export function fairView(c, id) {
 const ladder = (m, sk) => `<div class="flad">${m.lad.map(([a, b], i) => `<div class="${sk >= 75 * (i + 1) ? 'on' : ''}"><span class="n">${75 * (i + 1)}</span><p><b>${a}</b>${b}</p></div>`).join('')}<div class="fin ${sk >= 300 ? 'on' : ''}"><span class="n">300</span><div class="fleg"><h3>${m.leg[0]}</h3><p>${m.leg[1]}</p></div></div></div>`;
 async function trial(c, id) {
   const m = X(id), g = await GAMES[id](c, { id, band: 1, trial: true }); if (!g) return shut();
-  const k = await endCard(m, g, { name: g.boom ? 'BOUM !' : { alch: 'Potion d\'essai', forge: 'Lame d\'essai', ench: 'Rune d\'essai', cout: 'Tenue d\'essai', inge: 'Grenade d\'essai' }[id], line: g.line || '', icon: m.ic, btns: [`Devenir ${m.nm.toLowerCase()}`, 'Refaire l\'essai', 'Voir les autres métiers'] });
+  const k = await endCard(m, g, { name: g.boom ? 'BOUM !' : { alch: 'Potion d\'essai', forge: 'Lame d\'essai', ench: 'Rune d\'essai', cout: 'Tenue d\'essai', inge: 'Grenade d\'essai' }[id], line: g.line || '', icon: m.ic, btns: [c.ng?.no === id ? 'Voir ce métier' : `Devenir ${m.nm.toLowerCase()}`, 'Refaire l\'essai', 'Voir les autres métiers'] });
   if (k === 0) return oath(c, id); if (k === 1) return trial(c, id); shut();
 }
 function oath(c, id) {
-  const m = X(id);
-  frame(m, 'Le serment', `<div class="oath"><h2>${m.nm}, pour toute la partie</h2><ul><li><b>À l'atelier :</b> ${m.oath}.</li><li><b>Ta voie :</b> ${m.lad.map(x => x[0].toLowerCase()).join(', puis ')}.</li><li><b>À 300 :</b> ${m.leg[0]}.</li><li><b>Les autres :</b> tu ne pourras pas les apprendre avec ce héros. Un nouveau héros, en Nouvelle Partie+, choisira le sien.</li>${c.ng ? `<li><b>Savoir d'artisan :</b> tu progresses une fois et demie plus vite${c.ng.craft?.id === id ? ', et tu gardes les étoiles de recettes de ton ancien héros' : ''}.</li>` : ''}</ul><button class="btn hold"><i></i><span>Maintiens pour prêter serment</span></button><button class="crlink" data-b>Je réfléchis encore</button></div>`);
+  const m = X(id); if (c.ng?.no === id) return;
+  frame(m, 'Le serment', `<div class="oath"><h2>${m.nm}, pour toute la partie</h2><ul><li><b>À l'atelier :</b> ${m.oath}.</li><li><b>Ta voie :</b> ${m.lad.map(x => x[0].toLowerCase()).join(', puis ')}.</li><li><b>À 300 :</b> ${m.leg[0]}.</li><li><b>Les autres :</b> tu ne pourras pas les apprendre avec ce héros. Un nouveau héros, en Nouvelle Partie+, choisira le sien.</li>${!c.ng && D.prof?.legs?.[id] ? `<li><b>Plus tard :</b> à 300 avant la Nouvelle Partie+, ce métier laisse un cadeau à ton prochain héros : ${esc(D.prof.legs[id].name)}. Il devra en apprendre un autre.</li>` : ''}${c.ng ? `<li><b>Savoir d'artisan :</b> tu progresses une fois et demie plus vite${c.ng.craft?.id === id ? ', et tu gardes les étoiles de recettes de ton ancien héros' : ''}.</li>` : ''}</ul><button class="btn hold"><i></i><span>Maintiens pour prêter serment</span></button><button class="crlink" data-b>Je réfléchis encore</button></div>`);
   $('[data-b]').onclick = shut; const h = $('.hold'), bar = $('i', h); let a;
   const off = () => { a?.cancel(); a = null; }, on = e => {
     if (a) return; e.preventDefault?.(); a = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1600, fill: 'forwards' });
@@ -89,7 +89,7 @@ export function craftView(c, tb) {
     ${matsHTML(c, m)}
     ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : l\'acte 2 te mènera jusqu\'à 300.</p>' : ''}
     ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], ...extra, ['way', k.id === 'inge' ? 'Voie' : 'Ma voie']])}${body}</div>`);
-  $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus dure : sa fiche dit ce qui t'attend. Chaque étoile apporte aussi un avantage : un matériau de moins, puis jamais moins que Rare, puis la maîtrise (effet plus fort, plus long, ou pièce toujours épique).</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li></ul>`, [{ t: 'Compris' }]));
+  $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus dure : sa fiche dit ce qui t'attend. Chaque étoile apporte aussi un avantage : un matériau de moins, puis jamais moins que Rare, puis la maîtrise (effet plus fort, plus long, ou pièce toujours épique).</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li></ul>${UI.legNote?.(c, k.id) || ''}`, [{ t: 'Compris' }]));
   $$('[data-crt]').forEach(b => b.onclick = () => { ctab = b.dataset.crt; keepScroll(() => craftView(c)); });
   $$('[data-crk]').forEach(b => b.onclick = () => { rkind = b.dataset.crk; sfx('tap'); keepScroll(() => craftView(c)); });
   $$('[data-rec]').forEach(b => b.onclick = () => recSheet(c, recOf(c, b.dataset.rec)));
@@ -298,10 +298,10 @@ function wireOwn(c, m) {
   $$('[data-look]').forEach(b => b.onclick = async () => { const sl = b.dataset.look, L = [...new Set(c.inv)].filter(x => item(x)?.slot === sl); const i = await modal(`<h2>Apparence</h2><p class="small muted">${esc(sl)} : à quoi doit-elle ressembler ?</p>`, [{ t: 'Son apparence d\'origine', c: 'ghost' }, ...L.map(x => ({ t: item(x).name, c: 'ghost' }))]); k.look = k.look || {}; if (i > 0) k.look[sl] = L[i - 1]; else delete k.look[sl]; re(); });
   $('[data-tp]')?.addEventListener('click', () => teleport(c));
 }
-async function teleport(c) {
-  const k = c.craft; if (k.tp === today()) return; k.tp = today(); sfx('spell'); const lv = levelOf(c.xp).level, add = (a, n) => c.bag[a] = (c.bag[a] || 0) + n;
-  const R = [['Un coffre oublié', () => { c.copper += lv * 120; return `${money(lv * 120)} sous un cactus de Tanaris.`; }], ['La remise d\'un gobelin', () => { add('cr2', 4); return '4 × gadget en thorium. Il ne comptait pas dessus, de toute façon.'; }], ['Le mauvais village', () => { add('c_gren', 2); return 'On te chasse à coups de grenades. Tu en ramasses deux.'; }], ['Un champ de bataille', () => { const n = giveTokens(c, 1); return n ? 'Tu reviens avec un jeton de bataille.' : 'Ta réserve de jetons était pleine : quelques pièces à la place.'; }], ['Poulet', () => { k.hen = Date.now() + 36e5; return 'Quelque chose a mal tourné. Tu es un poulet pendant une heure. Tu te bats toujours aussi bien, mais avec moins de dignité.'; }]];
-  const [t, f] = pick(R), txt = f(); saveLocal(); await modal(`<div class="center">${bare('e_vortex', '#ff8a3a', 80)}</div><h2 class="center">${t}</h2><p class="center">${txt}</p>`, [{ t: 'Rentrer' }]); craftView(c);
+export async function teleport(c, given) {   // given : le Téléporteur transmis par l'ancien héros, quel que soit le métier
+  const k = given ? c.ng.tpx = c.ng.tpx || {} : c.craft, mk = c.craft && X(c.craft.id).mat[1][0]; if (k.tp === today()) return; k.tp = today(); sfx('spell'); const lv = levelOf(c.xp).level, add = (a, n) => c.bag[a] = (c.bag[a] || 0) + n;
+  const R = [['Un coffre oublié', () => { c.copper += lv * 120; return `${money(lv * 120)} sous un cactus de Tanaris.`; }], ['La remise d\'un gobelin', () => { if (!c.craft) { c.mats.iron = (c.mats.iron || 0) + 3; return '3 fers pour ton Bastion. Il ne comptait pas dessus, de toute façon.'; } add('cr2', 4); return `4 × ${esc(mk.toLowerCase())}. Il ne comptait pas dessus, de toute façon.`; }], ['Le mauvais village', () => { add('c_gren', 2); return 'On te chasse à coups de grenades. Tu en ramasses deux.'; }], ['Un champ de bataille', () => { const n = giveTokens(c, 1); return n ? 'Tu reviens avec un jeton de bataille.' : 'Ta réserve de jetons était pleine : quelques pièces à la place.'; }], ['Poulet', () => { k.hen = Date.now() + 36e5; return 'Quelque chose a mal tourné. Tu es un poulet pendant une heure. Tu te bats toujours aussi bien, mais avec moins de dignité.'; }]];
+  const [t, f] = pick(R), txt = f(); saveLocal(); await modal(`<div class="center">${bare('e_vortex', '#ff8a3a', 80)}</div><h2 class="center">${t}</h2><p class="center">${txt}</p>`, [{ t: 'Rentrer' }]); given ? UI.prof() : craftView(c);
 }
 
 /* ============ Le cadre des jeux ============ */

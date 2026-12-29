@@ -2,7 +2,7 @@
 // Ses unités gardent les mêmes identifiants (a1-01…) que celles de la première partie : décors, zones et récompenses suivent.
 // D.units, D.unitById et D.dungeons désignent toujours la campagne du héros joué : useCampaign(c) fait la bascule.
 // c.ng = { from, mode, trial, rival: { name, race, sex, cls, faction, level }, known, titles, mounts, craft, story, seal, tr }
-import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal } from './game.js';
+import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questDone, unitDone, raidDone, giveItem, saveLocal, profOf, herSync, leg } from './game.js';
 
 const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
 export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix unités ; acte 2 : douze lettres du Rival (une quête, un donjon, la lettre à compléter)
@@ -25,8 +25,15 @@ function campaign(sex, hs) {
   });
   return COPY[id] = { units: o.u, byId: Object.fromEntries(o.u.map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
 }
+// Les métiers aussi : les six poissons, les trois mots et le cahier de la Nouvelle Partie+ (« ng ») n'existent que pour ses héros
+let PR = null;
+function profFor(c) {
+  if (!D.prof) return; const A = D.profAll = D.profAll || D.prof, no = L => L.filter(x => !x.ng);
+  PR = PR || { ...A, fish: no(A.fish), sea: no(A.sea || []), lake: no(A.lake || []), dishes: no(A.dishes), carnets: no(A.carnets), pantry: Object.fromEntries(Object.entries(A.pantry).filter(([, v]) => v[2] !== 2)) };
+  D.prof = c?.ng ? A : PR;
+}
 export function useCampaign(c) {
-  if (!D.base) return;
+  profFor(c); if (!D.base) return;
   const n = c?.ng && RAW?.units.length ? campaign(c.ng.rival.sex, c.sex === 'f' ? 'f' : 'm') : D.base; if (D.units === n.units) return;
   D.units = n.units; D.unitById = n.byId; D.dungeons = n.dungeons;
 }
@@ -61,6 +68,36 @@ export const act2 = u => !!u?.ng && u.act === 2;
 // Questions d'examen de la même unité dans la première partie : les donjons et les raids de l'acte 2 y puisent aussi
 export const baseExam = u => (D.base?.byId[u.id]?.quests || []).flatMap(q => (q.exam || []).map((it, i) => ({ ...it, key: `${u.id}.${q.id}.x${i}` })));
 
+/* ---------- Les métiers menés à 300 : ce que l'ancien héros transmet, au départ seulement ---------- */
+export const LEG_MAX = 300;
+// Une ligne par métier : [clé du legs, nom, points, au maximum]. Le métier principal d'abord.
+export function legRows(o) {
+  const m = o.craft && D.crafts?.crafts[o.craft.id], p = profOf(o), A = D.prof, row = (k, name, sk, icon, col) => ({ k, name, sk, icon, col, ok: sk >= LEG_MAX, leg: A.legs[k] });
+  return [m ? { ...row(o.craft.id, m.nm, o.craft.sk, m.ic, m.b), main: 1 } : { k: null, main: 1, name: 'Métier principal', sk: 0, icon: 'j_tent', col: '#ffb35a', ok: false }, ...['firstaid', 'fishing', 'cooking'].map(k => row(k, A.profs[k].name, p[k].sk, A.profs[k].icon, A.profs[k].color))];
+}
+// Les carnets passent d'un héros à l'autre : journaux, livre de cuisine, étoiles et leurs récompenses. Les points, eux, repartent de zéro.
+function passBooks(c, o) {
+  const P = profOf(o), p = profOf(c), cp = x => JSON.parse(JSON.stringify(x)), join = (a, b) => { Object.entries(b || {}).forEach(([k, v]) => { if (!a[k]) a[k] = cp(v); }); return a; }, take = (k, L) => L.forEach(x => { if (P[k][x] && !p[k][x]) p[k][x] = cp(P[k][x]); });
+  ['journal', 'jsea', 'jlake'].forEach(j => { p.fishing[j] = join(p.fishing[j] || {}, P.fishing[j]); });
+  take('fishing', ['rod', 'turtle', 'sea4', 'lake4', 'contest', 'luna']);
+  p.cooking.book = join(p.cooking.book || {}, P.cooking.book); p.cooking.carn = join(p.cooking.carn || {}, P.cooking.carn);
+  take('cooking', ['apron', 'pot', 'toque', 'knife', ...(D.prof.carnets || []).map(x => x.fx)]);
+  ['fishing', 'cooking', 'firstaid'].forEach(k => { if (P[k].artisan) p[k].vet = 1; });   // formation d'Artisan déjà suivie : offerte au suivant
+  p.cooking.her = [...new Set([...(P.cooking.rec || []), ...Object.keys(P.cooking.book || {})])].filter(x => x !== 'banquet'); p.firstaid.her = [...(P.firstaid.rec || [])];
+  herSync(c);
+}
+export function passLegs(c, o) {
+  const R = legRows(o).filter(x => x.ok); c.ng.legs = R.map(x => x.k); const m = R.find(x => x.main); if (m && !c.craft) c.ng.no = m.k;
+  passBooks(c, o);
+}
+// Héros de la Nouvelle Partie+ partis avant la v0.140 : ils reçoivent leur part une fois, d'après l'ancien héros d'aujourd'hui
+export function legsLate(c) {
+  const o = !c.ng.trial && S.chars.find(x => x.id === c.ng.from); c.ng.legs = []; if (!o) return;
+  passLegs(c, o); if (leg(c, 'cout') && !c.inv.includes('cc')) c.ng.cc = 1;
+}
+// la Cape se calcule d'après le héros joué, comme l'arme : on la remet à son retour
+export const lateCape = c => { if (c.ng?.cc) { delete c.ng.cc; giveItem(c, 'cc', true); saveLocal(); } };
+
 /* ---------- L'Héritage : ce que le nouveau héros reçoit, calculé une seule fois ---------- */
 export function heritage(o) {
   const score = o.exam?.a2?.best ?? (o.exam?.a1?.best || 0) / 2, half = Object.fromEntries(Object.entries(o.bastion || {}).map(([k, v]) => [k, v >> 1]).filter(([, v]) => v));
@@ -70,12 +107,12 @@ export function heritage(o) {
     words: Object.keys(o.mem || {}).length, craft: o.craft ? { id: o.craft.id, st: { ...o.craft.st } } : null };
 }
 // L'arme de famille se calcule d'après le héros joué : on la remet une fois qu'il est devenu le héros en cours
-export const ngArm = c => { giveItem(c, 'hw', true); c.fresh = []; };
+export const ngArm = c => { giveItem(c, 'hw', true); if (leg(c, 'cout')) giveItem(c, 'cc', true); c.fresh = []; };
 export function ngChar(o, { name, race, cls, sex, mode }, trial) {
   const H = heritage(o), c = newChar(name, o.faction === 'A' ? 'H' : 'A', cls, race, sex), cp = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
   c.ng = { from: o.id, mode, rival: { name: o.name, race: o.race, sex: o.sex || 'm', cls: o.cls, faction: o.faction, level: levelOf(o.xp).level },
     known: D.base.units.filter(u => u.quests.some(q => questDone(o, u, q))).map(u => u.id), titles: H.titles, mounts: H.mounts, craft: H.craft, story: {}, seal: {}, sv: 1 };
-  if (trial) c.ng.trial = 1;
+  if (trial) c.ng.trial = 1; passLegs(c, o);
   c.xp = xpAt(2); c.copper = H.copper; c.bastion = H.bastion; c.pvp.honor = H.honor; c.mats = { wood: 6, stone: 2, iron: 2, scroll: 2 };
   if (H.her.length) c.her = { own: H.her, tome: H.tome };
   // ce que TU sais reste : écriture, alphabet, Stèle, leçons de jeu, réglages
