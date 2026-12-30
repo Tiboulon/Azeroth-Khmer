@@ -172,7 +172,7 @@
     "kind": "charges",
     "charges": 2
    },
-   "passive": "Chaque mot maîtrisé en révision donne un fragment d'âme. Armure démoniaque : +40 PV.",
+   "passive": "Chaque mot maitrisé en révision donne un fragment d'âme. Armure démoniaque : +40 PV.",
    "start": [
     "recruit_shirt"
    ],

@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>
 // En ligne, l'appli tient en deux fichiers : dist/app.js et dist/data.json (faits par tools/build.mjs). Sur le PC (http://localhost), elle lit les sources js/ et data/.
-var AZ = { dev: location.protocol !== 'https:' || /[?&]dev/.test(location.search), build: '88c66b81738d', size: [2338813, 4159477], got: 0 };
+var AZ = { dev: location.protocol !== 'https:' || /[?&]dev/.test(location.search), build: '265bd668746b', size: [2360396, 4160761], got: 0 };
 (function () {
   if (AZ.dev) return; var sw = navigator.serviceWorker, seen = 0; try { seen = +sessionStorage.azkUp || 0; } catch (e) { }
   // une mise à jour téléchargée la dernière fois attend : on la met en place tout de suite, avant d'ouvrir l'appli
@@ -47,7 +47,6 @@ html{background:#120e0a}.boot{min-height:100vh;min-height:100dvh;display:flex;fl
 </head>
 <body>
 <div id="app"><div class="boot" role="status"><img src="img/logo.webp" width="300" height="281" alt="Azeroth Khmer"><div class="bt"><i id="bt"></i></div><small id="bs">Chargement…</small></div></div>
-<div id="toasts"></div>
 <script>
 // Barre du premier chargement : elle suit ce qui est vraiment reçu
 (function () {

@@ -919,11 +919,11 @@
   "Journal de mer": "សៀវភៅនេសាទសមុទ្រ",
   "Poissons de mer shiny": "ត្រីសមុទ្រភ្លឺចែងចាំង",
   "Livre de cuisine": "សៀវភៅធ្វើម្ហូប",
-  "Plats maîtrisés": "ម្ហូបដែលចេះស្ទាត់",
+  "Plats maitrisés": "ម្ហូបដែលចេះស្ទាត់",
   "Carnets de recettes": "សៀវភៅរូបមន្ត",
   "Réputation de l'auberge": "កេរ្តិ៍ឈ្មោះផ្ទះសំណាក់",
   "Paliers": "កម្រិត",
-  "Recettes maîtrisées": "រូបមន្តដែលចេះស្ទាត់",
+  "Recettes maitrisées": "រូបមន្តដែលចេះស្ទាត់",
   "Le Lustre": "ចង្កៀងទៀន",
   "Fond de la Mine": "បាតអណ្ដូងរ៉ែ",
   "Rangs": "ឋានន្តរស័ក្តិ",
@@ -1857,7 +1857,7 @@
    "លក់បាន៖"
   ],
   [
-   "^Ta maîtrise, portée par (.+)$",
+   "^Ta maitrise, portée par (.+)$",
    "ជំនាញរបស់អ្នក តាម @1"
   ],
   [

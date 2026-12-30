@@ -98,7 +98,7 @@ async function prestige(c) {
 
 /* ---------- Avant de larguer les amarres ---------- */
 const dayName = t => V().days[t].name, WIND = { p: ['Vent porteur', 'La première erreur du jour est offerte.', '#8fd9b2'], c: ['Vent contraire', 'La première erreur du jour compte double.', '#ff9a7a'] };
-const dayChips = (D0, know, wind, cur = -1) => `<div class="vydays">${D0.map((d, i) => `<span class="${i === cur ? 'cur' : i < cur ? 'past' : ''}" ${i === cur ? 'aria-current="step"' : ''}><b>${i + 1}</b>${know || i <= cur ? bare(V().days[d.t].icon, '#fff3d6', 20) : '<i>?</i>'}${(wind || i <= cur) && d.w ? `<em class="w${d.w}" title="${WIND[d.w][0]}">${bare('g_windy_stripes', WIND[d.w][2], 13)}</em>` : ''}</span>`).join('')}</div>`;
+const dayChips = (D0, know, wind, cur = -1) => `<div class="vydays">${D0.map((d, i) => `<span class="${i === cur ? 'cur' : i < cur ? 'past' : ''}" ${i === cur ? 'aria-current="step"' : ''}><b>${i + 1}</b>${know || i <= cur ? bare(V().days[d.t].icon, '#fff3d6', 20) : '<i>?</i>'}${(wind || i <= cur) && d.w ? `<em class="w${d.w}" data-tip="${esc(WIND[d.w][0])} : ${d.w === 'p' ? 'la première erreur du jour est offerte' : 'la première erreur du jour compte double'}">${bare('g_windy_stripes', WIND[d.w][2], 13)}</em>` : ''}</span>`).join('')}</div>`;
 export function departView(c) {
   const lib = Math.min(4, bLevel(c, 'library')), pick = Y.tal(c, 'exp', 'a'), S = c.voy.prep?.d === new Date().toDateString() ? c.voy.prep : null; let rt = 'std', wood = 0, dish = [], buy = 0, days = S?.days || Y.plan(V().routes[0]); c.voy.prep = { d: new Date().toDateString(), days }; let sel = null;
   const quit = () => { shut(); UI.home(); }, l = V().legs[0];

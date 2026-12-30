@@ -500,7 +500,7 @@
    },
    "feature": "stable",
    "req": "hall",
-   "desc": "Tes montures. Celle qui t'accompagne apparaît sur ta fiche de héros et te fait voyager plus vite : bonus d'XP sur les quêtes.",
+   "desc": "Tes montures vivent ici, et tu en montes une seule à la fois. Celle que tu choisis t'accompagne partout et donne son bonus d'XP sur les quêtes. Les bonus ne s'additionnent pas.",
    "levels": [
     {
      "cost": {
@@ -554,10 +554,10 @@
     }
    ],
    "perks": [
-    "Une première monture : +2 % d'XP sur les quêtes.",
-    "Une deuxième monture : +3 % d'XP sur les quêtes.",
-    "Une troisième monture : +4 % d'XP sur les quêtes.",
-    "La Course : une minute à toute allure, guidée en khmer. Et une quatrième monture, +5 % d'XP."
+    "Une monture : celle que tu montes donne de l'XP en plus sur les quêtes (+2 %).",
+    "Les sacoches : ta première quête du jour en selle rapporte des matériaux trouvés en chemin. Et une monture plus rapide à choisir (+3 %).",
+    "La cavalerie : tes alliés arrivent à cheval en champ de bataille, +5 % de vie et d'attaque. Et une monture plus rapide à choisir (+4 %).",
+    "La Course : une minute à toute allure, guidée en khmer. Et une monture plus rapide à choisir (+5 %)."
    ]
   },
   {

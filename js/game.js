@@ -343,12 +343,12 @@ function crafted0(k) {
 // Étoiles d'une recette : une par réussite épique, trois au plus. Chacune donne un avantage (voir perks dans craft.js) :
 // ★ un matériau de moins, ★★ jamais moins que Rare, ★★★ rune 25 % plus forte, 2 séances de plus, un exemplaire de plus ou pièce toujours épique
 export const craftSt = (c, id) => c.craft?.st?.[id] || 0;
-// Force d'une rune, d'une huile ou d'une potion : sa qualité (commun 80 %, rare 100 %, épique 120 %), puis la rune maîtrisée ou l'alchimiste confirmé
+// Force d'une rune, d'une huile ou d'une potion : sa qualité (commun 80 %, rare 100 %, épique 120 %), puis la rune maitrisée ou l'alchimiste confirmé
 export const fxK = (c, r, q, st = craftSt(c, r.id)) => sureK(c) * [.8, 1, 1.2][q] * (r.kind === 'rune' && st >= 3 ? 1.25 : 1) * (r.kind === 'tmp' && c.craft.id === 'alch' && craftTier(c) >= 2 ? 1.25 : 1);
 const FLAT = { shieldStart: 1, elim: 1 };   // tout ou rien : la qualité n'y change rien
 export const craftFlat = r => Object.keys(r.fx || {}).every(k => FLAT[k]);
 export const fxAt = (c, r, q, st = craftSt(c, r.id)) => Object.fromEntries(Object.entries(r.fx || {}).map(([k, v]) => [k, k === 'elim' ? (r.kind === 'rune' && st >= 3 ? 2 * v : v) : FLAT[k] ? v : k === 'time' ? Math.round(v * fxK(c, r, q, st) * 10) / 10 : v * fxK(c, r, q, st)]));
-// Séances d'une huile, d'un élixir… : 4, une de plus ou de moins selon la qualité quand l'effet est tout ou rien, 2 de plus maîtrisée, 1 de plus avec « Huile longue »
+// Séances d'une huile, d'un élixir… : 4, une de plus ou de moins selon la qualité quand l'effet est tout ou rien, 2 de plus maitrisée, 1 de plus avec « Huile longue »
 export const craftSess = (c, r, q, st = craftSt(c, r.id)) => 4 + (craftFlat(r) ? q - 1 : 0) + (st >= 3 ? 2 : 0) + (c.craft.long ? 1 : 0) + (r.kind === 'tmp' && echoPair(c)?.on === 'sess' && echoLv(c) ? echoPair(c).v[echoLv(c) - 1] : 0);
 // Effets du métier : potion ou huile en cours, runes, spécialité, paliers. Fusionnés avec les talents (talentFx).
 // l'effet de l'huile, de l'élixir ou de la retouche en cours
@@ -482,7 +482,7 @@ export function intBonus(c) { return STAT_FX.xp(stats(c).int); }
 export const intGold = c => STAT_FX.gold(stats(c).int);
 // Au-delà du plafond, la caractéristique compte encore un peu (12 % de l'excédent) ; les critiques du métier (runes, élixirs, spécialité) s'ajoutent toujours en entier.
 export function critChance(c) { const s = stats(c), cr = craftFx(c).reduce((n, f) => n + (f.crit || 0), 0), raw = STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .10 : 0) + talentFx(c).crit - cr, m = STAT_FX.critMax; return (raw <= m ? raw : m + (raw - m) * .12) + cr; }
-// Maîtrise : le second effet de la caractéristique principale, propre à chaque classe. Il monte toujours, de moins en moins vite :
+// Maitrise : le second effet de la caractéristique principale, propre à chaque classe. Il monte toujours, de moins en moins vite :
 // au niveau 60, chaque point d'équipement compte donc encore. v : 0,2 à 100 points, 0,5 à 400.
 export const MASTERY = {
   warrior: { name: 'Armure de guerre', fx: 'dmgIn', k: .2, unit: ' % de dégâts subis', sign: '−', what: 'les coups des boss te font moins mal' },
@@ -1061,7 +1061,7 @@ export function talentFx(c) {
   if (c.relics) Object.keys(c.relics).forEach(k => D.relics?.[k] && add(D.relics[k].fx));   // reliques du Gantelet
   if (c.bk?.bonus?.length) add({ xp: .02 * c.bk.bonus.filter(x => x === 'xp').length });   // savoirs des Livres interdits
   if (c.memT) add({ xp: .02 * c.memT });                 // paliers de la Stèle
-  const ad = activeDish(c); if (ad) add(dishById(ad.id).fx);   // plat de Cuisine en cours (3 séances)
+  const ad = activeDish(c); if (ad) add(dishFx(ad));   // plat de Cuisine en cours (3 séances)
   return o;
 }
 
@@ -1132,6 +1132,18 @@ export function herSync(c) {
 }
 // un plat dure 4 séances : une de plus avec la Marmite du chef, une de plus avec la Gourde du nomade
 export const dishLen = c => 4 + (leg(c, 'cooking') ? 1 : 0) + (profOf(c).cooking.pot ? 1 : 0) + (profOf(c).cooking.gourd ? 1 : 0);
+/* Plat mitonné : maitrisé, puis cuisiné quand même à la main. Son effet grandit d'un cinquième (arrondi au-dessus), d'un point quand il
+   se compte en secondes ou en questions ; un effet sans chiffre dure une séance de plus. c.prof.cooking.fin = { plat: combien au garde-manger } */
+const FCOUNT = new Set(['time', 'elim', 'opener']), FFLAT = new Set(['parryGold', 'bossGold']), UPK = (k, v) => FCOUNT.has(k) ? v + 1 : FFLAT.has(k) ? Math.round(v * 1.2) : v < 1 ? Math.ceil(v * 120 - 1e-6) / 100 : v;
+export const finePlus = d => Object.fromEntries(Object.entries(d.fx).map(([k, v]) => [k, UPK(k, v)])), fineLonger = d => Object.entries(d.fx).every(([k, v]) => UPK(k, v) === v);
+export const dishFx = a => { const d = dishById(a.id); return !d ? {} : a.fin ? finePlus(d) : d.fx; };
+// l'effet écrit, avec les chiffres du plat mitonné
+export function dishEff(d, fin) {
+  if (!fin) return d.eff; if (fineLonger(d)) return d.bg ? d.eff : `${d.eff}. Mitonné : une séance de plus`; let t = d.eff;
+  Object.entries(d.fx).forEach(([k, v]) => { const n = UPK(k, v); if (k === 'dishFirstErr') { t = t.replace('la moitié des points de vie', `${Math.round((1 - n) * 100)} % des points de vie`); return; } const [a, b] = v < 1 ? [Math.round(v * 100), Math.round(n * 100)] : [v, n]; t = t.replace(new RegExp(`(^|[^\\d§])${a}(?=\\D|$)`), `$1§${b}`); });
+  return t.replace(/§/g, '');
+}
+export const fineN = (c, d) => Math.min(c.prof?.cooking?.fin?.[d.id] || 0, c.bag['dish_' + d.id] || 0);
 export const dishById = id => D.prof?.dishes.find(d => d.id === id);
 // Délice de déviant : pirate ou ninja, tant que le plat dure
 const MASK = { pirate: ['bicorne', 'patch'], ninja: ['hood:#1b1a26', 'bandana:#2a2836'] };

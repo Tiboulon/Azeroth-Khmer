@@ -1,6 +1,6 @@
 // Métier principal : la Foire de Sombrelune (choix), l'atelier, et cinq jeux, un par compétence de langue.
 // Données : data/wow/crafts.json. État : c.craft = { id, sk, book, day, week, weap, runes, shirt, cape, tmp… }
-import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard } from './core.js';
+import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, voiceEnd, speakSeq, translit, trSyl, keepScroll, segHTML, headCard, skillHTML } from './core.js';
 import { D, OWN, modeOf, wordUnits, saveLocal, levelOf, giveItem, item, isA1, craftTier, craftCap, craftSt, fxAt, craftFlat, craftSess, bLevel, money, giveTokens, maxHP, regenPV, critChance, dodgeChance, talentFx, featOpen, bastionOpen, profOpen, echoOf, echoKey, tmpLeft } from './game.js';
 import { icon } from './icons.js';
 import { judgeLetter, loadFont } from './write.js';
@@ -34,7 +34,7 @@ export function fairView(c, id) {
     <h2>Ce que tu deviendras</h2>${ladder(m, 0)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>
     <h2>Est-ce pour toi ?</h2><div class="ffit"><div><b>Oui, si</b> ${m.oui}</div><div><b>Réfléchis, si</b> ${m.non}</div></div>
     <h2>Les cinq d'un coup d'œil</h2><div class="fcmp">${all.map(x => `<button style="--b:${x.b}" data-m="${x.k}">${bare(x.ic, x.b, 34)}<span><b>${x.nm} : ${x.role}</b><small>${x.skill}</small></span></button>`).join('')}</div>
-    <div class="fbar"><button class="btn ghost" data-try>Essayer</button><button class="btn" data-pick ${no ? 'disabled' : ''}>${no ? 'Déjà maîtrisé' : `Devenir ${m.nm.toLowerCase()}`}</button></div></div>`;
+    <div class="fbar"><button class="btn ghost" data-try>Essayer</button><button class="btn" data-pick ${no ? 'disabled' : ''}>${no ? 'Déjà maitrisé' : `Devenir ${m.nm.toLowerCase()}`}</button></div></div>`;
   $('[data-fback]').onclick = () => UI.prof();
   $$('[data-m]').forEach(b => b.onclick = () => { sfx('tap'); fairView(c, b.dataset.m); scrollTo(0, 0); });
   $('[data-try]').onclick = () => trial(c, stand); $('[data-pick]').onclick = () => oath(c, stand);
@@ -71,7 +71,15 @@ const matK = r => r.lvl > 150 ? 'cr2' : 'cr1', chefDue = c => c.craft.sk >= 75 &
 const haveK = (c, r) => (c.bag[matK(r)] || 0) + (matK(r) === 'cr1' ? c.bag.cr2 || 0 : 0);
 const pay = (c, r, n) => { const k = matK(r), a = Math.min(n, c.bag[k] || 0); c.bag[k] = (c.bag[k] || 0) - a; if (n > a) c.bag.cr2 = Math.max(0, (c.bag.cr2 || 0) - (n - a)); };
 const recs = c => X(c.craft.id).rec.filter(r => r.lvl <= c.craft.sk && !(r.kind === 'legend' && (c.craft.legend || (c.craft.id === 'forge' && (c.craft.weap?.words.length || 0) < 3))) && !(r.kind === 'weapon' && (c.craft.weap?.words.length || 0) >= Math.min(3, craftTier(c)) && c.craft.weap.q >= 2));
-export const canMake = c => recs(c).filter(r => haveK(c, r) >= cost(c, r));
+// Grande maitrise : toutes les recettes à trois étoiles. Un titre, et une fabrication offerte chaque jour.
+export const CGRAND = { alch: ', Souffle des alambics', forge: ', Marteau d\'Azeroth', ench: ', Main arcanique', cout: ', Aiguille d\'or', inge: ', Génie sans sourcils' };
+export const cgrandN = c => { const L = X(c.craft.id).rec.filter(starred); return [L.filter(r => craftSt(c, r.id) >= 3).length, L.length]; };
+const offered = (c, r) => !!c.craft.gold && c.craft.free !== today() && starred(r), canPay = (c, r) => offered(c, r) || haveK(c, r) >= cost(c, r);
+async function cgrand(c) {
+  const k = c.craft; if (k.gold) return; const [a, b] = cgrandN(c); if (a < b) return; const m = X(k.id), T = CGRAND[k.id]; k.gold = 1; k.titles = [...new Set([...(k.titles || []), T])]; saveLocal(); sfx('epic');
+  await modal(`<div class="center">${icon(m.ic, { size: 80, color: m.b, bg: '#1c1712' })}</div><h2 class="center">Grande maitrise</h2><p class="center">Les ${b} recettes de ton métier ont leurs trois étoiles. Personne ne t'apprendra plus rien.</p><div class="grandm">${bare('crown', '#ffd24a', 40)}<div><small>Titre</small><b>${esc(T.slice(2))}</b><span>Une fabrication offerte chaque jour : aucun matériau.</span></div></div>`, [{ t: 'Magnifique' }]);
+}
+export const canMake = c => recs(c).filter(r => canPay(c, r));
 // Commandes du jour : une recette connue tirée au sort (deux avec l'Atelier niv. 3)
 export function orders(c) {
   const k = c.craft, n = bLevel(c, 'forge') >= 3 ? 2 : 1;
@@ -83,7 +91,7 @@ export function craftView(c, tb) {
   if (!c.craft) return fairView(c);
   if (tb) ctab = tb; const k = c.craft, m = X(k.id), cap = craftCap(c), tier = craftTier(c), nx = [75, 150, 225, 300].find(x => k.sk < x) || 300; orders(c);
   const B = bLevel(c, 'forge'); if (B && !k.day.stock) { k.day.stock = 1; const n = B >= 3 ? 3 : 2, key = modeOf(c) && k.sk >= 120 ? 'cr2' : 'cr1'; c.bag[key] = (c.bag[key] || 0) + n; saveLocal(); setTimeout(() => toast(`Atelier : ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])}`), 300); }
-  const pk = pocket(c); if (pk) setTimeout(() => toast(pk, 3600), 900);
+  cgrand(c).then(() => 0); const pk = pocket(c); if (pk) setTimeout(() => toast(pk, 3600), 900);
   const extra = { alch: [['book', 'Carnet']], forge: [['own', 'Arme'], ['book', 'Recueil']], ench: [['own', 'Runes'], ['book', 'Codex']], cout: [['own', 'Tenue'], ['book', 'Clients']], inge: [['own', 'Gadgets'], ['book', 'Machines']] }[k.id];
   const body = ctab === 'way' ? wayHTML(c, m) : ctab === 'own' || ctab === 'book' ? ownHTML(c, m) : recHTML(c, m);
   page(c, `<div class="cratelier" style="--c:${m.b}"><button class="btn ghost small" data-pback>← Métiers</button>
@@ -91,7 +99,7 @@ export function craftView(c, tb) {
     ${matsHTML(c, m)}
     ${k.sk >= cap && cap < 300 ? '<p class="small center muted">Palier atteint : l\'acte 2 te mènera jusqu\'à 300.</p>' : ''}
     ${segHTML('data-crt', ctab === 'book' ? 'book' : ctab, [['rec', 'Recettes'], ...extra, ['way', k.id === 'inge' ? 'Voie' : 'Ma voie']])}${body}</div>`);
-  $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus dure : sa fiche dit ce qui t'attend. Chaque étoile apporte aussi un avantage : un matériau de moins, puis jamais moins que Rare, puis la maîtrise (effet plus fort, plus long, ou pièce toujours épique).</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li></ul>${UI.legNote?.(c, k.id) || ''}`, [{ t: 'Compris' }]));
+  $('[data-pback]').onclick = () => UI.prof(); $('[data-chelp]')?.addEventListener('click', () => modal(`<h2>${m.nm}</h2><ul class="how small">${m.jeu.map(x => `<li>${x}</li>`).join('')}<li>Moins tu fais d'erreurs, meilleure est la qualité : commun, rare ou épique.</li><li>Une réussite épique donne une étoile à la recette, et la suivante devient plus dure : sa fiche dit ce qui t'attend. Chaque étoile apporte aussi un avantage : un matériau de moins, puis jamais moins que Rare, puis la maitrise (effet plus fort, plus long, ou pièce toujours épique).</li><li>Les matériaux partent dès que tu commences : abandonner ne les rend pas.</li><li>Orange : 4 points · jaune : 3 · vert : 1 · gris : plus de points. +3 la première fois, +1 pour un épique.</li></ul>${UI.legNote?.(c, k.id) || ''}`, [{ t: 'Compris' }]));
   $$('[data-crt]').forEach(b => b.onclick = () => { ctab = b.dataset.crt; keepScroll(() => craftView(c)); });
   $$('[data-crk]').forEach(b => b.onclick = () => { rkind = b.dataset.crk; sfx('tap'); keepScroll(() => craftView(c)); });
   $$('[data-rec]').forEach(b => b.onclick = () => recSheet(c, recOf(c, b.dataset.rec)));
@@ -105,7 +113,7 @@ function recHTML(c, m) {
   const mine = [...L].reverse().filter(r => !ord.includes(r) && (!chips || !rkind || (rkind === 'star' ? starred(r) && craftSt(c, r.id) < 3 : r.kind === rkind)));
   return `${tmpHTML(c)}${ord.length ? `<h3>${ord.length > 1 ? 'Commandes' : 'Commande'} du jour <small class="muted">+4 points et une prime</small></h3><div class="crlist">${ord.map(r => tile(r, 1)).join('')}</div>` : '<p class="small center muted">Commande du jour livrée. À demain !</p>'}
     ${k.sk >= 75 ? `<button class="crchef ${chefDue(c) ? '' : 'done'}" data-chef ${chefDue(c) ? '' : 'disabled'}>${bare('podium', '#ffd24a', 34)}<span class="grow"><b>Chef-d'œuvre de la semaine</b><small>${chefDue(c) ? 'Plus long, plus dur, sans matériaux. +10 points et de quoi remplir ta réserve.' : 'Réussi. Le prochain arrive lundi.'}</small></span></button>` : ''}
-    ${L.length > ord.length ? `<h3>Mes recettes <small class="muted">${L.filter(r => craftSt(c, r.id) >= 3).length} maîtrisée${L.filter(r => craftSt(c, r.id) >= 3).length > 1 ? 's' : ''} sur ${X(k.id).rec.filter(starred).length}</small></h3>${chips ? `<div class="crchips">${[['', 'Toutes'], ...KG, ['star', 'À maîtriser']].map(([a, b]) => `<button data-crk="${a}" class="${rkind === a ? 'on' : ''}">${b}</button>`).join('')}</div>` : ''}<div class="crlist">${mine.map(r => tile(r)).join('') || '<p class="small center muted">Rien ici pour l\'instant.</p>'}</div>` : ''}${nxt ? `<p class="small center muted">Prochaine recette à ${nxt.lvl} : ${esc(nxt.name)}.</p>` : ''}`;
+    ${L.length > ord.length ? `<h3>Mes recettes <small class="muted">${L.filter(r => craftSt(c, r.id) >= 3).length} maitrisée${L.filter(r => craftSt(c, r.id) >= 3).length > 1 ? 's' : ''} sur ${X(k.id).rec.filter(starred).length}</small></h3>${chips ? `<div class="crchips">${[['', 'Toutes'], ...KG, ['star', 'À maitriser']].map(([a, b]) => `<button data-crk="${a}" class="${rkind === a ? 'on' : ''}">${b}</button>`).join('')}</div>` : ''}<div class="crlist">${mine.map(r => tile(r)).join('') || '<p class="small center muted">Rien ici pour l\'instant.</p>'}</div>` : ''}${nxt ? `<p class="small center muted">Prochaine recette à ${nxt.lvl} : ${esc(nxt.name)}.</p>` : ''}`;
 }
 const wayHTML = (c, m) => `${echoWay(c)}${ladder(m, c.craft.sk)}<p class="flook"><b>Ça se voit :</b> ${m.look}</p>`;
 // Où trouver ses matériaux : [icône, couleur, source, précision, quantité]. Seulement ce que le héros connaît déjà.
@@ -141,11 +149,11 @@ function matsHTML(c, m) {
 }
 const matsView = c => modal(`<h2>Où trouver tes matériaux</h2>${matNote(c) ? `<p class="small muted">${esc(matNote(c))}</p>` : ''}<div class="need crneed src">${matSources(c).map(([i, col, n, d, q]) => `<div>${bare(i, col, 24)}<span>${esc(n)}<small class="how">${esc(d)}</small></span><span class="nh"><b>${q}</b></span></div>`).join('')}</div>`, [{ t: 'Compris' }]);
 async function recSheet(c, r) {
-  const m = X(c.craft.id), key = matK(r), mt = m.mat[key === 'cr2' ? 1 : 0], have = c.bag[key] || 0, n = cost(c, r), ok = haveK(c, r) >= n, swap = ok ? Math.max(0, n - have) : 0, st = craftSt(c, r.id), old = r.kind === 'rune' && c.craft.runes?.[r.slot], own = r.bag ? c.bag[r.bag] || 0 : 0, act = r.kind === 'tmp' && tmpOn(c);
+  const m = X(c.craft.id), key = matK(r), mt = m.mat[key === 'cr2' ? 1 : 0], have = c.bag[key] || 0, n = cost(c, r), fr = offered(c, r), ok = fr || haveK(c, r) >= n, swap = ok && !fr ? Math.max(0, n - have) : 0, st = craftSt(c, r.id), old = r.kind === 'rune' && c.craft.runes?.[r.slot], own = r.bag ? c.bag[r.bag] || 0 : 0, act = r.kind === 'tmp' && tmpOn(c);
   const small = (t, k = 'muted') => `<p class="small center ${k}">${t}</p>`;
   const head = `<div class="crtop">${icon(r.icon, { size: 60, color: r.col || m.b, bg: '#1c1712' })}<div><h2>${esc(r.name)}</h2>${starred(r) ? starHTML(st) : ''}${r.fam ? `<small style="color:${m.b}">Grammaire : ${esc(D.runes.fam[r.fam])}</small>` : ''}</div></div>`;
   const note = [act && (act.r.id === r.id ? `Déjà en cours : ${act.t.left > 0 ? 'encore ' : ''}${act.n}` : `L'effet commence tout de suite et remplace : ${esc(act.r.name)}, ${act.t.left > 0 ? 'encore ' : ''}${act.n}`), old && old.id !== r.id && `Remplace : ${esc(recOf(c, old.id)?.name || '')}`, own && `Déjà en réserve : ${own}`].filter(Boolean).join(' · ');
-  const i = await modal(`${head}<p class="center creff">${esc(starred(r) ? effAt(c, r, minQ(r, st), st, 2) : effAt(c, r, 1)).replace(/(\d) (?=%|à \d)/g, '$1\u00a0').replace(/\u00a0à (?=\d)/g, '\u00a0à\u00a0')}</p>${qualHTML(c, r)}${echoLine(c, r, r.kind === 'gear' ? [minQ(r, st), 2].map(q => item(gearKey(c, r, q)).echoN) : null)}${nowFx(c, r)}${note ? small(note + '.') : ''}${perksHTML(c, r)}${lvHTML(c, r)}${small(`Coût : ${n} × ${esc(mt[0])} <span class="${ok ? 'ok' : 'ko'}">(tu en as ${have})</span>${swap ? `<br>${swap} × ${esc(m.mat[1][0])} complète${swap > 1 ? 'nt' : ''} le reste.` : ''}${ok ? '' : `<br><span class="ko">Il t'en manque ${n - haveK(c, r)}.</span>`}`, '')}`, ok ? [{ t: 'Au travail !' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Où en trouver ?' }, { t: 'Plus tard', c: 'ghost' }]);
+  const i = await modal(`${head}<p class="center creff">${esc(starred(r) ? effAt(c, r, minQ(r, st), st, 2) : effAt(c, r, 1)).replace(/(\d) (?=%|à \d)/g, '$1\u00a0').replace(/\u00a0à (?=\d)/g, '\u00a0à\u00a0')}</p>${qualHTML(c, r)}${echoLine(c, r, r.kind === 'gear' ? [minQ(r, st), 2].map(q => item(gearKey(c, r, q)).echoN) : null)}${nowFx(c, r)}${note ? small(note + '.') : ''}${perksHTML(c, r)}${lvHTML(c, r)}${small(fr ? '<span class="ok">Offerte aujourd\'hui, grâce à ta grande maitrise.</span>' : `Coût : ${n} × ${esc(mt[0])} <span class="${ok ? 'ok' : 'ko'}">(tu en as ${have})</span>${swap ? `<br>${swap} × ${esc(m.mat[1][0])} complète${swap > 1 ? 'nt' : ''} le reste.` : ''}${ok ? '' : `<br><span class="ko">Il t'en manque ${n - haveK(c, r)}.</span>`}`, '')}`, ok ? [{ t: 'Au travail !' }, { t: 'Plus tard', c: 'ghost' }] : [{ t: 'Où en trouver ?' }, { t: 'Plus tard', c: 'ghost' }]);
   if (i === 0) ok ? make(c, r) : matsView(c);
 }
 // Ce que l'effet change aujourd'hui pour ce héros, en chiffres
@@ -164,7 +172,7 @@ const already = (c, r) => { const x = r.kind === 'rune' ? c.craft.runes?.[r.slot
 // ce qui agit en ce moment : huile, élixir, retouche… Un seul à la fois, et rien ne se met en réserve
 const tmpOn = c => { const t = c.craft?.tmp, n = tmpLeft(c), r = n > 0 && X(c.craft.id).rec.find(x => x.id === t.id); return r ? { r, t, n: n === Infinity ? 'jusqu\'à la fin du donjon' : `${n} séance${n > 1 ? 's' : ''}` } : null; };
 const tmpHTML = c => { const x = tmpOn(c); return !x ? '' : `<div class="crtmp">${icon(x.r.icon, { size: 40, color: x.r.col || X(c.craft.id).b, bg: '#1c1712' })}<span class="grow"><small>Actif en ce moment</small><b>${esc(x.r.name)}</b><small>${esc(effAt(c, x.r, x.t.q).replace(/,? pendant \d+ séances/, ''))}</small></span>${x.t.left > 0 ? `<span class="crleft"><b>${x.t.left}</b><small>séance${x.t.left > 1 ? 's' : ''}</small></span>` : '<small class="muted">jusqu\'à la fin du donjon</small>'}</div>`; };
-// L'effet écrit avec sa vraie force : « +3 % » devient « +3,6 % » pour une rune épique, « 4 séances » devient « 6 séances » pour une huile maîtrisée
+// L'effet écrit avec sa vraie force : « +3 % » devient « +3,6 % » pour une rune épique, « 4 séances » devient « 6 séances » pour une huile maitrisée
 const f1 = x => (Math.round(x * 10) / 10).toLocaleString('fr-FR'), fxV = (k, v) => k === 'time' ? `${f1(v)}\u00a0s` : `${f1(v * 100)}\u00a0%`;
 // q2 : jusqu'à cette qualité ; l'effet s'écrit alors en fourchette, « 20 à 30 % »
 const effAt = (c, r, q, st, q2 = q) => { const b = r.fx || {}, n = fxAt(c, r, q, st), h = fxAt(c, r, q2, st), rg = (x, y) => x === y ? `${x}` : `${x} à ${y}`; let e = r.eff;
@@ -187,7 +195,7 @@ export function perks(c, r) {
     r.kind === 'rune' ? (flat ? 'Deux fois par combat' : `Plus forte : ${vals(c, r, 2, 3)} au lieu de ${vals(c, r, 2, 2)}`)
       : r.kind === 'tmp' ? `${craftSess(c, r, 1, 3)} séances au lieu de ${craftSess(c, r, 1, 2)}` : r.kind === 'bag' ? 'Un exemplaire de plus' : 'Toujours Épique'];
 }
-const perksHTML = (c, r) => { const st = craftSt(c, r.id); return !starred(r) ? '' : `<div class="crperk"><h3>${st >= 3 ? 'Recette maîtrisée' : 'Une étoile par réussite épique'}</h3>${perks(c, r).map((t, i) => `<p class="${i < st ? 'on' : i === st ? 'nx' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${esc(t)}</span><i>${i < st ? '✓' : i === st ? 'à gagner' : ''}</i></p>`).join('')}</div>`; };
+const perksHTML = (c, r) => { const st = craftSt(c, r.id); return !starred(r) ? '' : `<div class="crperk"><h3>${st >= 3 ? 'Recette maitrisée' : 'Une étoile par réussite épique'}</h3>${perks(c, r).map((t, i) => `<p class="${i < st ? 'on' : i === st ? 'nx' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${esc(t)}</span><i>${i < st ? '✓' : i === st ? 'à gagner' : ''}</i></p>`).join('')}</div>`; };
 const sum = s => Object.values(s || {}).reduce((a, v) => a + v, 0);
 const gearKey = (c, r, q) => `cr:${c.craft.id}:${r.id}:${Math.min(levelOf(c.xp).level, r.lvl <= 75 ? 32 : r.lvl <= 130 ? 38 : 60)}:${q}:b${echoKey(c)}`;
 const bandOf = lv => lv < 75 ? 1 : lv < 150 ? 2 : lv < 225 ? 3 : 4;
@@ -198,8 +206,11 @@ async function make(c, r, chef) {
     const had = (k.weap?.words || []).map(x => x[0]), W = shuffle(CR().noble.filter(x => !had.includes(x[0]))).slice(0, 3); W.length && say(W[0][0]);
     const i = await modal(`<h2>Quel mot graver ?</h2><p>Il restera sur ton arme pour toujours. Regarde-le bien : à l'enclume, tu l'écriras de mémoire.</p>`, [...W.map(x => ({ html: `<span class="km">${x[0]}</span>&ensp;${esc(x[1])}`, c: 'ghost' })), { t: 'Plus tard', c: 'ghost' }]); if (!W[i]) return; word = W[i];
   }
-  const g = await GAMES[k.id](c, { id: k.id, band, cap: modeOf(c) ? 4 : 2, long: hard, r, word, title: chef ? 'Chef-d\'œuvre' : r.name });
-  if (!g) { shut(); return craftView(c); }
+  // les matériaux partent au lancement : quitter en route ne les rend pas (sinon, recommencer jusqu'au sans-faute ne coutait rien)
+  let took = null; if (!chef && r) { if (!canPay(c, r)) return craftView(c); const b1 = c.bag.cr1 || 0, b2 = c.bag.cr2 || 0, n = cost(c, r); if (offered(c, r)) { k.free = today(); took = { n: 0, c1: 0, c2: 0 }; } else { pay(c, r, n); took = { n, c1: b1 - (c.bag.cr1 || 0), c2: b2 - (c.bag.cr2 || 0) }; } saveLocal(); }
+  const back = n => { for (let i = 0; i < n && took; i++) { const q = took.c1 > 0 ? 'c1' : took.c2 > 0 ? 'c2' : ''; if (!q) return; took[q]--; c.bag[q === 'c1' ? 'cr1' : 'cr2'] = (c.bag[q === 'c1' ? 'cr1' : 'cr2'] || 0) + 1; } };
+  guard = !!took; const g = await GAMES[k.id](c, { id: k.id, band, cap: modeOf(c) ? 4 : 2, long: hard, r, word, title: chef ? 'Chef-d\'œuvre' : r.name });
+  guard = false; if (!g) { shut(); craftView(c); if (took?.n) toast(`🔨 Fabrication abandonnée : ${took.n} × ${esc(m.mat[matK(r) === 'cr2' ? 1 : 0][0].toLowerCase())} en moins.`); return; }
   const t0 = craftTier(c), sk0 = k.sk, cap = craftCap(c), out = { name: chef ? 'Chef-d\'œuvre' : r.name, icon: chef ? 'podium' : r.icon, col: null, line: g.line || '' };
   const up = n => { k.sk = Math.min(cap, k.sk + (c.ng ? Math.ceil(n * 1.5) : n)); };   // Nouvelle Partie+ : savoir d'artisan
   k.n = (k.n || 0) + 1; const was = colN(c);
@@ -207,22 +218,23 @@ async function make(c, r, chef) {
   if (g.who) { k.seen = [...new Set([...(k.seen || []), g.who])]; k.cl = k.cl || {}; if (g.q >= 1) k.cl[g.who] = Math.min(FID, (k.cl[g.who] || 0) + 1); }
   if (g.words || g.who) collect(c, was);
   if (g.boom) { // l'atelier a sauté : la moitié des matériaux reste
-    if (!chef && r) pay(c, r, Math.ceil(cost(c, r) / 2)); up(1); out.name = 'BOUM !'; out.line = 'Plus de sourcils, mais tu récupères la moitié des pièces, un peu roussies.';
+    if (took) back(Math.floor(took.n / 2)); up(1); out.name = 'BOUM !'; out.line = 'Plus de sourcils, mais tu récupères la moitié des pièces, un peu roussies.';
   } else if (chef) {
     k.week = weekId(); up(10); const n = 8, key = modeOf(c) ? 'cr2' : 'cr1', cp = 2000 + levelOf(c.xp).level * 60; c.bag[key] = (c.bag[key] || 0) + n; c.copper += cp; k.chefs = (k.chefs || 0) + 1;
     out.line = `Ton maître reste sans voix. ${n} × ${esc(m.mat[key === 'cr2' ? 1 : 0][0])} et ${money(cp)}.`;
   } else {
-    const st = craftSt(c, r.id), real = g.q; if (starred(r)) g.q = Math.max(minQ(r, st), real); const kept = st >= 1 && r.n === 1 && Math.random() < .5; if (!kept) pay(c, r, cost(c, r)); k.made = k.made || {}; const first = !k.made[r.id]; k.made[r.id] = (k.made[r.id] || 0) + 1;
+    const st = craftSt(c, r.id), real = g.q; if (starred(r)) g.q = Math.max(minQ(r, st), real); const kept = st >= 1 && r.n === 1 && took.n > 0 && Math.random() < .5; if (kept) back(1); k.made = k.made || {}; const first = !k.made[r.id]; k.made[r.id] = (k.made[r.id] || 0) + 1;
     const dbl = bLevel(c, 'forge') >= 2 && Math.random() < .1, base = RC[rcol(k.sk, r)][2]; up(base + (first ? 3 : 0) + (g.q === 2 && base ? 1 : 0));
     out.line = [await reward(c, r, g, dbl), g.q > real && `<span class="crnow">Avantage ${st >= 3 && r.kind === 'gear' ? '★★★ : toujours Épique' : '★★ : jamais moins que Rare'}.</span>`, kept && '<span class="crnow">Avantage ★ : matériau gardé.</span>', g.line].filter(Boolean).join('<br>');
-    if (real === 2 && starred(r) && st < 3) { k.st = k.st || {}; const n = k.st[r.id] = st + 1, p = perks(c, r)[n - 1]; out.line += `<br><span class="crstar">${starHTML(n)}</span> <b style="color:#ffd24a">${n === 3 ? 'Recette maîtrisée !' : `Étoile ${n} sur 3 !`}</b><br><span class="crnow">Nouvel avantage : ${esc(p[0].toLowerCase() + p.slice(1))}.</span>${n === 3 ? '' : `<br>La prochaine fois, plus dur : ${esc(lvText(c, r)[0].toLowerCase() + lvText(c, r).slice(1))}`}`; }
+    if (real === 2 && starred(r) && st < 3) { k.st = k.st || {}; const n = k.st[r.id] = st + 1, p = perks(c, r)[n - 1]; out.line += `<br><span class="crstar">${starHTML(n)}</span> <b style="color:#ffd24a">${n === 3 ? 'Recette maitrisée !' : `Étoile ${n} sur 3 !`}</b><br><span class="crnow">Nouvel avantage : ${esc(p[0].toLowerCase() + p.slice(1))}.</span>${n === 3 ? '' : `<br>La prochaine fois, plus dur : ${esc(lvText(c, r)[0].toLowerCase() + lvText(c, r).slice(1))}`}`; }
     const o = orders(c).find(x => x.r === r.id && !x.done); if (o) { o.done = 1; up(4); const cp = Math.round((400 + levelOf(c.xp).level * 25) * (k.wom ? 1.5 : 1)); c.copper += cp; out.line += `<br><b style="color:#ffd24a">Commande livrée : +4 points et ${money(cp)}.</b>`; }
   }
   if (r?.kind === 'legend') { out.col = '#ff8000'; out.leg = 1; }
-  saveLocal(); const gain = k.sk - sk0; out.sub = `${g.boom ? '' : (out.leg ? 'Légendaire' : QN[g.q]) + ' · '}${m.short} ${gain ? `+${gain}` : 'au maximum du palier'} (${k.sk})`;
-  out.btns = !chef && r && !['legend', 'weapon', 'shirt'].includes(r.kind) && haveK(c, r) >= cost(c, r) ? ['Retour à l\'atelier', 'En refaire'] : ['Retour à l\'atelier'];
+  saveLocal(); const gain = k.sk - sk0; out.sub = g.boom ? 'L\'atelier fume' : out.leg ? 'Légendaire' : QN[g.q]; out.gain = skillHTML({ ic: m.ic, col: m.b, name: m.nm, from: sk0, to: k.sk, top: cap, note: gain ? '' : k.sk >= cap ? cap < 300 ? 'Au maximum pour l\'instant : l\'acte 2 te mènera à 300' : 'Au maximum' : 'Recette grise : plus de points', tier: craftTier(c) > t0 ? 1 : '' });
+  out.btns = !chef && r && !['legend', 'weapon', 'shirt'].includes(r.kind) && canPay(c, r) ? ['Retour à l\'atelier', 'En refaire'] : ['Retour à l\'atelier'];
   const i = await endCard(m, g, out); shut();
   if (craftTier(c) > t0) await tierUp(c, m, craftTier(c));
+  await cgrand(c);
   craftView(c); if (i === 1) make(c, r);
 }
 async function reward(c, r, g, dbl) {
@@ -307,17 +319,17 @@ export async function teleport(c, given) {   // given : le Téléporteur transmi
 }
 
 /* ============ Le cadre des jeux ============ */
-let stop = () => { }, quitG = null;
+let stop = () => { }, quitG = null, guard = false;   // guard : des matériaux sont engagés, la croix demande confirmation
 export function frame(m, title, body, quit) {
   stop(); stop = () => { }; let o = $('.cro'); if (!o) { o = document.createElement('div'); document.body.append(o); } o.className = 'cro'; o.style.setProperty('--c', m.b); document.body.classList.add('in-run'); document.documentElement.style.overflow = 'hidden';
-  o.innerHTML = `<div class="crw"><div class="crtop"><h2>${title}</h2><button data-x aria-label="Fermer">✕</button></div>${body}</div>`; o.scrollTop = 0; quitG = quit || shut; $('[data-x]', o).onclick = () => { stop(); stop = () => { }; quitG(); };
+  o.innerHTML = `<div class="crw"><div class="crtop"><h2>${title}</h2><button data-x aria-label="Fermer">✕</button></div>${body}</div>`; o.scrollTop = 0; quitG = quit || shut; const x = $('[data-x]', o); let t = 0; x.onclick = () => { if (guard && !t) { x.textContent = 'Abandonner ?'; x.classList.add('sure'); t = setTimeout(() => { t = 0; x.textContent = '✕'; x.classList.remove('sure'); }, 3500); return; } clearTimeout(t); stop(); stop = () => { }; quitG(); };
 }
 export function shut() { stop(); stop = () => { }; $('.cro')?.remove(); document.body.classList.remove('in-run'); document.documentElement.style.overflow = ''; }
 export const msg = (t, k = '') => { const e = $('.crmsg'); if (e) { e.className = 'crmsg ' + k; e.innerHTML = `<span data-ui>${t}</span>`; } };
 export const shake = s => { const e = $(s); if (!e) return; e.classList.remove('crshake'); void e.offsetWidth; e.classList.add('crshake'); };
 export function endCard(m, g, o) {
   stop(); stop = () => { }; if (!$('.cro')) frame(m, '', ''); const col = o.col || (g.boom ? '#ff8a3a' : QCO[g.q]); if (!g.boom) sfx(g.q === 2 ? 'epic' : 'loot');
-  $('.cro .crw').innerHTML = `<div class="crres" style="--q:${col}"><div class="ic">${bare(o.icon, col, 80)}</div><div><p class="q">${o.name}</p><p style="color:${col}">${o.sub || (g.boom ? '' : QN[g.q])}</p></div><p>${o.line || ''}</p>${!g.boom && g.q < 2 && o.sub !== ' ' && !o.leg ? '<p class="muted small">Moins d\'erreurs, et la même recette donne une meilleure qualité.</p>' : ''}<div class="act">${o.btns.map((t, i) => `<button class="btn ${i ? 'ghost' : ''}" data-e="${i}">${t}</button>`).join('')}</div></div>`;
+  $('.cro .crw').innerHTML = `<div class="crres" style="--q:${col}"><div class="ic">${bare(o.icon, col, 80)}</div><div><p class="q">${o.name}</p><p style="color:${col}">${o.sub || (g.boom ? '' : QN[g.q])}</p></div>${o.gain || ''}<p>${o.line || ''}</p>${!g.boom && g.q < 2 && o.sub !== ' ' && !o.leg ? '<p class="muted small">Moins d\'erreurs, et la même recette donne une meilleure qualité.</p>' : ''}<div class="act">${o.btns.map((t, i) => `<button class="btn ${i ? 'ghost' : ''}" data-e="${i}">${t}</button>`).join('')}</div></div>`;
   return new Promise(r => $$('.cro [data-e]').forEach(b => b.onclick = () => r(+b.dataset.e)));
 }
 // Toucher ou glisser : le même geste pour les fioles et les runes
@@ -335,7 +347,7 @@ export const qOf = err => 2 - Math.min(2, Math.round(err));
 const GAMES = { alch, forge, ench, cout, inge };
 
 /* ---------- Alchimie : marier, goûter, trier ---------- */
-// Exigence d'un travail selon les étoiles de la recette : 0, 1 ou 2. Une fois maîtrisée, elle redescend d'un cran.
+// Exigence d'un travail selon les étoiles de la recette : 0, 1 ou 2. Une fois maitrisée, elle redescend d'un cran.
 const stOf = (c, o) => { const s = o.r && starred(o.r) ? craftSt(c, o.r.id) : 0; return s >= 3 ? 1 : s; };
 // Ce que chaque cran demande, montré sur la fiche de la recette : ces phrases décrivent les réglages des cinq jeux ci-dessous (mesure : work/diff)
 const LV = {

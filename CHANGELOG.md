@@ -3,6 +3,21 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.147.0 — Métiers, bulles et écurie
+*30 décembre 2026*
+
+- **Grande maitrise.** Tout savoir faire dans un métier donne enfin quelque chose : un titre, un avantage pour toujours et 40 points de Hauts faits. Cuisine : trois étoiles à tous les plats. Secourisme : chaque bandage fabriqué dix fois. Pêche : toutes les espèces des trois eaux. Métier principal : trois étoiles à toutes les recettes, et une fabrication offerte chaque jour.
+- **Cuisine : le plat mitonné.** Un plat maitrisé, cuisiné quand même à la main, se joue à la difficulté 3 sur 3. Réussi, il donne un point de plus (sauf recette grise) et un effet renforcé d'un cinquième. En fournée, rien ne change : ni point, ni bonus.
+- **Pêche : des trouvailles à ton niveau.** Coffres, bouteilles et quêtes de Nat rapportent plus à 75, 150 et 225 de Pêche. On remonte aussi du bois, de la pierre, du fer et des parchemins, dans les coffres et sur les épaves.
+- **Le point gagné se voit.** À la fin d'un plat, d'un bandage, d'une prise ou d'une fabrication, la barre du métier avance sous tes yeux.
+- **Les matériaux partent au lancement, partout.** Pour les cinq métiers principaux, abandonner rendait tout : c'est corrigé, et la croix demande confirmation. Une commande de l'auberge abandonnée est perdue aussi.
+- **Vendre ses réserves.** Onglet Métiers, Réserve : vends un poisson, un ingrédient, ou tout un lot. Un bouton choisit ce qui ne te sert plus.
+- La pastille de Cuisine ne compte plus que les plats qui ont encore une étoile ou un point à donner.
+- **Nouvelles bulles.** Une plaque sombre cloutée d'or, un médaillon, une mèche qui brule tant que tu peux lire. Elles ne se cachent plus en haut de l'écran et ne se collent plus.
+- **Écurie :** les textes disent clairement qu'on ne monte qu'une monture à la fois. Au niveau 2, des sacoches ramènent des matériaux à la première quête du jour. Au niveau 3, tes alliés arrivent à cheval en champ de bataille : +5 % de vie et d'attaque.
+- Les prix s'écrivent en pièces d'or dès 100 pièces d'argent : la Formation d'Artisan coute 2 po.
+- Livre des règles : deux pages neuves, « La grande maitrise » et « Vendre ses réserves », et les pages Pêche, Cuisine et Écurie mises à jour.
+
 ## 0.146.1 — La mer à relire
 *30 décembre 2026*
 

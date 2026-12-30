@@ -856,7 +856,7 @@
      {
       "id": "l_harvest",
       "name": "Moisson d'âmes",
-      "desc": "Chaque mot maîtrisé en révision donne 2 fragments d'âme au lieu d'un.",
+      "desc": "Chaque mot maitrisé en révision donne 2 fragments d'âme au lieu d'un.",
       "fx": {
        "shardK": 1
       },

@@ -6,14 +6,14 @@ import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone
 import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
 import { souvCount } from './souvenirs.js';
 import { icon } from './icons.js';
-import { frame, shut } from './craft.js';
+import { frame, shut, CGRAND, cgrandN } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
 import { CHAPTERS, lessonsOf } from './script.js';
 import { letterDone, sceneList } from './ng.js';
 import { signLv } from './oubli.js';
 import { postOn, warOn, revOn, diceOn, raceOn, booksOn } from './bastion.js';
 import { foot, nav } from './regles.js';
-import { repAt, repName } from './prof.js';
+import { repAt, repName, GRAND, grandN } from './prof.js';
 
 let UI = {};
 export const setFeatsUI = o => { UI = o; };
@@ -80,12 +80,13 @@ function metiers(c) {
   const book = P.dishes, did = d => !!ck.book[d.id]?.n, star = d => { const b = ck.book[d.id]; return !b ? 0 : b.st ?? (b.star ? Math.min(3, Math.max(1, b.n || 1)) : 0); }, kn = d => did(d) || ck.rec.includes(d.id) || (d.cost === 0 && !d.drop && !d.gift && !d.secret && ck.sk >= d.lvl - 1);
   const fish = (L, J, sh) => L.map(f => one(sh ? `${f.name}, version shiny` : f.name, f.icon, f.color, sh ? J?.[f.id]?.shiny : J?.[f.id], { see: sh && !!J?.[f.id], pts: sh ? 10 : 5, how: sh ? 'Le même poisson, en version shiny : plus rare.' : '' }));
   const F = !featOpen(c, 'fish'), K = !featOpen(c, 'cook');
-  return [rk('firstaid'), G('Bandages', P.bandages.map(b => one(b.name, 'p_firstaid', '#ff7a6a', p.firstaid.rec?.includes(b.id), { see: (p.firstaid.sk || 0) >= b.lvl && (b.lvl < 150 || !!p.firstaid.artisan), how: `Apprends la recette : ${b.lvl} points de Secourisme.` })), { hide: !featOpen(c, 'aid') }),
+  const gr = (k, open) => { const [a, b] = grandN(c, k), g = GRAND[k]; return part(`${P.profs[k].name} : ${ttl(g.t)}`, P.profs[k].icon, GOLD, a, b, { got: !!p[k].gold, see: open, pts: 40, how: `${g.n}. Récompense : le titre, et un avantage pour toujours. ${g.gift}` }); };
+  return [G('Grande maitrise', [gr('firstaid', featOpen(c, 'aid')), gr('fishing', !F), gr('cooking', !K)], { hide: !featOpen(c, 'aid') }), rk('firstaid'), G('Bandages', P.bandages.map(b => one(b.name, 'p_firstaid', '#ff7a6a', p.firstaid.rec?.includes(b.id), { see: (p.firstaid.sk || 0) >= b.lvl && (b.lvl < 150 || !!p.firstaid.artisan), how: `Apprends la recette : ${b.lvl} points de Secourisme.` })), { hide: !featOpen(c, 'aid') }),
     rk('fishing'), G('Journal de pêche', fish(P.fish, fi.journal), { hide: F }), G('Poissons shiny', fish(P.fish, fi.journal, 1), { hide: F }),
     G('Journal de mer', fish(P.sea, fi.jsea), { hide: !sea }), G('Poissons de mer shiny', fish(P.sea, fi.jsea, 1), { hide: !sea }),
     G('Journal du lac', fish(P.lake, fi.jlake), { hide: !sea }), G('Poissons du lac shiny', fish(P.lake, fi.jlake, 1), { hide: !sea }),
     rk('cooking'), G('Livre de cuisine', book.map(d => one(d.name, d.icon, '#ffb03a', did(d), { see: kn(d), how: 'Prépare ce plat au moins une fois.' })), { hide: K }),
-    G('Plats maîtrisés', book.map(d => part(d.name, d.icon, GOLD, star(d), 3, { see: did(d), how: 'Trois étoiles : trois fois sans faute.' })), { hide: K }),
+    G('Plats maitrisés', book.map(d => part(d.name, d.icon, GOLD, star(d), 3, { see: did(d), how: 'Trois étoiles : trois fois sans faute.' })), { hide: K }),
     G('Carnets de recettes', P.carnets.filter(x => !x.soon).map(x => { const L = book.filter(d => d.carnet === x.id && !d.secret); return part(x.name, x.icon, '#ffb03a', L.filter(did).length, L.length, { got: !!ck.carn?.[x.id], see: !x.art || !!ck.artisan, pts: 10, how: `Prépare tous ses plats. Récompense : ${x.reward}.` }); }), { hide: K }),
     G('Effort de guerre', (D.effort?.miles || []).map((m, i, L) => part(m.shard ? m.name : m.gong ? 'Le Gong du Scarabée' : ttl(m.title), m.gong ? 'g_scarab_beetle' : m.shard ? 'gi_diamond' : 'crown', m.col || '#e0a04a', c.we?.n || 0, m.n, { tx: m.shard || m.gong ? null : m.n, got: m.gong ? !!c.we?.gong : (c.we?.n || 0) >= m.n, see: !i || (c.we?.n || 0) >= L[i - 1].n, pts: m.gong ? 25 : 10, how: `${m.n} caisses livrées à l'intendant du Fort cénarien. ${m.txt}.` })), { hide: !UI.effortOn?.(c) }),
     G('Réputation de l\'auberge', P.inn.rep.map(([n, t], i) => { const v = ck.inn?.rep || 0, r = repAt(v), a = r.v, b = n - v + r.v; return part(t, 'w_knife_fork', '#ffcf6a', v, n, { at: [a, b], pb: Math.min(1, a / b), lab: r.name, see: !i || v >= P.inn.rep[i - 1][0], how: `${repName(n)} à l'auberge : sers ses clients.` }); }), { hide: K })];
@@ -93,8 +94,9 @@ function metiers(c) {
 function artisan(c) {
   const k = c.craft, X = D.crafts.crafts[k?.id || 'alch'], sk = k?.sk || 0, rec = X.rec.filter(r => !['legend', 'weapon', 'shirt'].includes(r.kind));
   const M = { alch: ['Mélanges trouvés', D.crafts.book, () => len(k?.book), 'potion'], ench: ['Runes gravées', D.crafts.codex, () => Object.values(k?.cx || {}).filter(v => v >= 5).length, 'e_sparkles'], forge: ['Mots frappés', D.crafts.miles.forge, () => len(k?.fw), 'anvil'], cout: ['Clients fidèles', D.crafts.miles.cout, () => Object.values(k?.cl || {}).filter(v => v >= 2).length, 'w_shirt'], inge: ['Machines connues', D.crafts.miles.inge, () => Object.values(k?.cl || {}).filter(v => v >= 2).length, 'e_target'] }[k?.id || 'alch'], n = M[2]();
-  return [G('Paliers', [...X.lad.map(([t, d], i) => part(t, X.ic, X.b, sk, 75 * (i + 1), { tx: 75 * (i + 1), see: !!k && (!i || sk >= 75 * i), pts: 10, how: d })), one(X.leg[0], X.ic, '#ff8000', k?.legend, { see: sk >= 225, pts: 25, how: X.leg[1] })]),
-    G('Recettes maîtrisées', rec.map(r => part(r.name, r.icon, r.col || X.b, k ? craftSt(c, r.id) : 0, 3, { see: !!k && r.lvl <= sk, how: 'Trois réussites parfaites donnent les trois étoiles.' }))),
+  const gn = k ? cgrandN(c) : [0, rec.length], gt = CGRAND[k?.id || 'alch'];
+  return [G('Grande maitrise', [part(k ? ttl(gt) : 'Toutes les recettes', X.ic, GOLD, gn[0], gn[1], { got: !!k?.gold, see: !!k, pts: 40, how: `Trois étoiles à toutes les recettes de ton métier. Récompense : le titre, et une fabrication offerte chaque jour.` })]), G('Paliers', [...X.lad.map(([t, d], i) => part(t, X.ic, X.b, sk, 75 * (i + 1), { tx: 75 * (i + 1), see: !!k && (!i || sk >= 75 * i), pts: 10, how: d })), one(X.leg[0], X.ic, '#ff8000', k?.legend, { see: sk >= 225, pts: 25, how: X.leg[1] })]),
+    G('Recettes maitrisées', rec.map(r => part(r.name, r.icon, r.col || X.b, k ? craftSt(c, r.id) : 0, 3, { see: !!k && r.lvl <= sk, how: 'Trois réussites parfaites donnent les trois étoiles.' }))),
     G(M[0], M[1].map(([m, t], i) => part(t[0] === ',' ? `Titre « ${ttl(t)} »` : t, M[3], X.b, n, m, { tx: m, see: !!k && (!i || n >= M[1][i - 1][0]), pts: 10 })))];
 }
 function bastion(c) {
@@ -141,6 +143,7 @@ function titleList(c) {
   if (X) { for (let i = 1; i <= 4; i++) add(X.titles[i], `${75 * i} points : ${X.short}`, i <= craftTier(c) + 1); (k.id === 'alch' ? D.crafts.book : k.id === 'ench' ? D.crafts.codex : D.crafts.miles[k.id]).forEach(x => x[1][0] === ',' && add(x[1], `Collection de ton métier : ${x[0]}`, true)); }
   else for (let i = 0; i < 6; i++) add('?craft' + i, 'Ton métier principal', false);
   const fi = featOpen(c, 'fish'), co = featOpen(c, 'cook');
+  Object.entries(GRAND).forEach(([id, g]) => add(g.t, `Grande maitrise : ${P.profs[id].name}`, featOpen(c, { firstaid: 'aid', fishing: 'fish', cooking: 'cook' }[id]))); if (k) add(CGRAND[k.id], `Grande maitrise : ${X.nm}`, true);
   add(', l\'Ami des poissons', 'Journal de pêche complet', fi); add(', Chevaucheur de tortue', 'Tous les poissons en version shiny', fi); add(', Maître pêcheur', 'Concours de pêche du dimanche', fi); add(', Loup de mer', 'Journal de mer complet', profOf(c).fishing.artisan); add(', Veilleur de lune', 'Journal du lac complet', profOf(c).fishing.artisan);
   P.book.forEach(x => x.title && add(x.title, x.n === 'stars' ? 'Une étoile à chaque plat des quatre premiers carnets' : `${x.n} plats au livre de cuisine`, co && (x.id !== 'apron2' || !!ck.artisan))); P.carnets.forEach(x => x.title && add(x.title, `Carnet « ${x.name} »`, co && (!x.art || !!ck.artisan)));
   P.inn.rep.forEach(([n, , , fx]) => fx.split('|').forEach(f => f.startsWith('title:') && add(f.slice(6), `${repName(n)} à l'auberge`, (ck.inn?.rep || 0) > 0)));

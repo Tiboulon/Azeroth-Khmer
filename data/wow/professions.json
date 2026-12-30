@@ -62,6 +62,7 @@
         "Matin : 5 lancers qui font monter la Pêche. Soir : 10 lancers, sans points.",
         "Chaque poisson a un niveau : orange, jaune, vert puis gris quand il devient trop facile (plus de points). Un poisson au-dessus de ta Pêche ne mord pas encore.",
         "Les quêtes hebdomadaires de Nat donnent aussi des points.",
+        "Coffres, épaves, bouteilles et quêtes de Nat rapportent de plus en plus : à 75, 150, puis 225 de Pêche. On y trouve aussi du bois, de la pierre, du fer et des parchemins.",
         "À Pêche 150, et une fois l'acte 2 commencé, Nat Pagle t'apprend la pêche en mer : la côte de Strangleronce, huit poissons de plus, et une Pêche qui monte jusqu'à 300. Là-bas, les poissons parlent A2.",
         "À Pêche 200, Nat t'emmène au lac Elune'ara, à Reflet-de-Lune : huit poissons de plus, jusqu'au niveau 290."
       ],
@@ -88,7 +89,8 @@
       "color": "#ffb03a",
       "how": [
         "Quatre façons de cuisiner. Marmite : lis la recette et dose. Gril : écoute le chef et fais le bon geste. Mortier : écris l'ingrédient. Wok : remets la consigne dans l'ordre.",
-        "Un plat sans faute donne une étoile. À 3 étoiles, il est maîtrisé : tu le prépares en fournée, d'un seul geste, mais sans points de Cuisine.",
+        "Un plat sans faute donne une étoile. À 3 étoiles, il est maitrisé : en fournée, tu le prépares d'un seul geste, sans points de Cuisine.",
+        "Un plat maitrisé cuisiné à la main se joue à la difficulté la plus haute. Réussi, il est mitonné : 1 point de Cuisine en plus et un effet renforcé.",
         "Couleur de la recette : orange 2 points · jaune 1 · vert 1 une fois sur deux · gris plus rien. +3 la première fois.",
         "Un plat te nourrit pendant 4 séances (leçon, révision ou combat) : de quoi faire tout un donjon.",
         "L'auberge : des clients laissent un mot en khmer qui modifie une recette. Ingrédients fournis, pourboire et réputation à la clé.",
@@ -650,22 +652,93 @@
       "id": "boot",
       "name": "Vieille botte",
       "icon": "f_boot",
-      "p": 0.08,
+      "p": [
+        0.08,
+        0.07,
+        0.05,
+        0.04
+      ],
       "line": "Nat Pagle éclate de rire : « Belle prise ! Il te manque la deuxième pour aller danser. »"
     },
     {
       "id": "bottle",
       "name": "Bouteille à la mer",
       "icon": "f_bottle",
-      "p": 0.04,
+      "p": [
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
       "line": "Un message roulé dans une bouteille. Lis-le et devine ce qu'il dit."
     },
     {
       "id": "chest",
       "name": "Coffret du ponton",
       "icon": "f_chest",
-      "p": 0.03,
-      "line": "Un petit coffre plein de vase… et de pièces !"
+      "p": [
+        0.03,
+        0.04,
+        0.05,
+        0.06
+      ],
+      "cp": [
+        [
+          40,
+          100
+        ],
+        [
+          150,
+          300
+        ],
+        [
+          400,
+          800
+        ],
+        [
+          900,
+          1600
+        ]
+      ],
+      "t": [
+        [
+          "Coffret du ponton",
+          "Un petit coffre plein de vase… et de pièces !"
+        ],
+        [
+          "Coffre cerclé de fer",
+          "Le cadenas est mangé par la rouille. Nat Pagle l'ouvre d'un coup de talon."
+        ],
+        [
+          "Malle de marin",
+          "Des chemises moisies, un peigne en os, et une bourse cousue dans la doublure."
+        ],
+        [
+          "Coffre englouti",
+          "Il a passé des années au fond. L'eau n'a rien pris de ce qui brille."
+        ]
+      ]
+    },
+    {
+      "id": "drift",
+      "name": "Bois flotté",
+      "icon": "wood",
+      "p": [
+        0.03,
+        0.03,
+        0.04,
+        0.04
+      ],
+      "t": [
+        [
+          "Bois flotté",
+          "De belles planches, à peine mouillées. Ton Bastion en fera quelque chose."
+        ],
+        [
+          "Caisse à la dérive",
+          "Une caisse tombée d'un navire marchand. Personne ne viendra la réclamer."
+        ]
+      ]
     }
   ],
   "journal": [

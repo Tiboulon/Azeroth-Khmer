@@ -1,5 +1,7 @@
 import { voxKeys, voxGet, voxPut, voxMove } from './voix.js';
 import { audioCtx, sfxBus, voiceState, voiceVolume } from './audio.js';
+import { tip } from './tip.js';
+import { icon } from './icons.js';
 // Outils partagés : DOM, khmer, audio, sauvegarde, hasard
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -475,35 +477,8 @@ export function keepScroll(fn) {
   const y = scrollY; fn(); scrollTo(0, y);
   requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 2) scrollTo(0, y); });
 }
-// Messages : la même bulle que l'achat d'un appât, au-dessus du bouton qu'on vient de toucher (plus de bandeau en haut).
-// Sans geste récent (message d'un minuteur, d'un tutoriel), la bulle apparaît au milieu de l'écran.
-let lastTap = { t: 0 };
-addEventListener('pointerdown', e => {
-  const el = e.target.closest?.('button,a,label,input,.card,.item,[data-i]') || e.target;
-  lastTap = { el, x: e.clientX, y: e.clientY, t: Date.now() };
-}, true);
-const live = new Set();
-export function toast(html, ms = 2600) {
-  const p = document.createElement('div');
-  p.className = 'popfx tip'; p.innerHTML = html;
-  const txt = p.textContent || '', dur = Math.max(ms, 1600 + txt.length * 45, 2200);
-  p.style.setProperty('--d', Math.min(dur, 7000) + 'ms');
-  let x = innerWidth / 2, y = innerHeight * .42;
-  if (Date.now() - lastTap.t < 3000) {
-    const r = lastTap.el?.isConnected ? lastTap.el.getBoundingClientRect() : null;
-    if (r && r.height < 160 && r.width < innerWidth * 1.01) { x = r.left + r.width / 2; y = r.top; }
-    else { x = lastTap.x; y = lastTap.y - 12; }
-  }
-  // une bulle déjà affichée : la nouvelle se place au-dessus
-  live.forEach(o => { if (Math.abs(o.y - y) < 40) y = o.y - o.h - 8; });
-  document.body.append(p);
-  const w = p.offsetWidth, h = p.offsetHeight, m = 8;
-  x = Math.max(w / 2 + m, Math.min(innerWidth - w / 2 - m, x));
-  y = Math.max(h + m + 40, Math.min(innerHeight - m, y));
-  p.style.left = x + 'px'; p.style.top = y + 'px';
-  const o = { y, h }; live.add(o);
-  setTimeout(() => { p.remove(); live.delete(o); }, Math.min(dur, 7000));
-}
+// Messages : une bulle au-dessus de ce qu'on vient de toucher (js/tip.js : allure, place, empilement)
+export const toast = (html, ms = 0, kind = '') => tip(html, { ms, kind });
 // Textes de combat. Un simple chiffre (−1, −12…) s'envole au milieu ; tout message à lire va dans une petite pile
 // au-dessus du bas de l'écran : le temps de le lire (selon sa longueur), sans jamais en recouvrir un autre.
 const SHORT = /^[\s\p{Extended_Pictographic}\uFE0F\u200D]*[−+]?\d+[\s\p{Extended_Pictographic}\uFE0F]*$/u;
@@ -546,3 +521,8 @@ export const headCard = (ic, title, sub, { bar: b = null, col = '', help = '', r
 export const lvlPips = (n, max) => `<span class="lpips">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 // anneau de progression (missions, repos, métiers)
 export const ringHTML = (p, txt, col = 'var(--gold)', size = 52) => `<span class="ring" style="--p:${Math.round(Math.max(0, Math.min(1, p)) * 100)};--rc:${col};--rs:${size}px"><b>${txt}</b></span>`;
+// Le point de métier gagné, en grand : la barre du palier avance sous les yeux. from, to : avant et après ; top : plafond du moment
+export const skillHTML = ({ ic, col, name, from, to, top, note = '', tier = '' }) => {
+  const lo = Math.min(Math.floor(from / 75) * 75, top - 75), hi = Math.min(lo + 75, top), pc = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)), g = to - from;
+  return `<div class="skg ${g > 0 ? 'up' : ''} ${tier ? 'tier' : ''}" style="--sk:${col};--a:${pc(from)}%;--b:${pc(to)}%"><span class="ski">${icon(ic, { frame: false, size: 28, color: col })}</span><div class="grow"><div class="skt"><b>${esc(name)}</b><span>${to} / ${hi < to ? top : hi}</span></div><div class="skb"><i></i></div>${note ? `<small>${note}</small>` : ''}</div>${g > 0 ? `<strong>+${g}</strong>` : ''}</div>`;
+};
