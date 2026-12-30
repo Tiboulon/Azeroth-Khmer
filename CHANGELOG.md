@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.153.0 — Les productions écrites
+*30 décembre 2026*
+
+- Production écrite : quand les quêtes d'une unité sont finies, elle t'ouvre un grand texte à trous. Tu choisis tes mots dans une réserve, avec quelques intrus, et tu les places où tu veux.
+- Rien n'est corrigé avant la fin : déplace les mots, relis-toi, puis rends ton texte. Le brouillon est gardé si tu t'arrêtes.
+- Ensuite, tes fautes s'affichent, et tu peux les corriger une fois. Chaque faute est expliquée sous le texte.
+- Onze textes pour commencer, ceux de l'acte 1 : une présentation, un itinéraire, une carte postale, une lettre de candidature… Mis bout à bout, ils racontent une histoire.
+- Le Carnet, sur la Carte, garde tous tes textes : à relire, à écouter, ou à réécrire pour de meilleures étoiles.
+- Grammaire : dans les exemples, seul le bon mot est mis en or. « បើ » n'est plus souligné à l'intérieur de « បើក ». Et 24 exemples qui n'avaient aucun mot en or en ont un.
+
 ## 0.152.0 — Acte 3 : la deuxième escale
 *30 décembre 2026*
 

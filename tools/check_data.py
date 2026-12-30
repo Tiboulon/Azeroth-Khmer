@@ -111,7 +111,7 @@ bad += collisions()   # un nom de style, un seul usage
 
 # translittération sans trou, avec le découpage de l'app (tools/translit.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from translit import holes  # noqa: E402
+from translit import cut, holes  # noqa: E402
 D = json.load(open(os.path.join(ROOT, 'data/translit.json'), encoding='utf-8'))
 MX, gaps = max(map(len, D)), {}
 
@@ -120,7 +120,7 @@ def texts(o):
     if isinstance(o, str):
         yield o
     elif isinstance(o, (list, dict)):
-        for v in (o.values() if isinstance(o, dict) else o):
+        for v in ([x for k, x in o.items() if k not in ('faux', '_faux')] if isinstance(o, dict) else o):
             yield from texts(v)
 
 
@@ -130,6 +130,37 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True))
             for part, run in holes(t, D, MX):
                 gaps.setdefault(part, (run, os.path.relpath(f, ROOT)))
 bad += [f"{f} : translittération manquante pour « {p} » (dans « {r} »), à ajouter à data/translit.json" for p, (r, f) in gaps.items()]
+# fiches de grammaire : dans un exemple, un mot mis en or ne doit pas être le début d'un autre mot (បើ dans បើក). Un cas nouveau se range ici s'il est juste, ou dans « faux » (data/grammar.json) sinon
+VRAIS = set("""មិនយល់ទេ អត់យល់ទេ ប្រាំមួយ ប្រាំបី ប្រាំបួន រាល់ថ្ងៃ ប្រាំរយ មួយលាន មួយនោះ ពេលល្ងាច ឈឺក្បាល មួយថ្ងៃបីដង ពីរដង មិនគួរ សប្បាយចិត្ត ជាងគេ តាំងពីពេលនោះមក ប្រែទៅជា សាកល្បង ត្រឡប់មកវិញ
+និយាយម្ដងទៀត គឺជា មិនចាំបាច់ ជួយគ្នា""".split())
+GR = json.load(open(os.path.join(ROOT, 'data/grammar.json'), encoding='utf-8'))
+PTS = GR['points'] + [p for f in sorted(glob.glob(os.path.join(ROOT, 'data/ng/*.json'))) for d in [json.load(open(f, encoding='utf-8'))] if isinstance(d, dict) for k in ('grammar', 'points') if isinstance(d.get(k), list) for p in d[k] if 'ex' in p]
+COMB = re.compile('[\u17b6-\u17d3\u17dd]')
+for p in PTS:
+    ms = sorted((p.get('marks') or []) + (p.get('gold') or []), key=len, reverse=True)
+    for km, _ in p['ex']:
+        gold = 0
+        for r in re.findall('[ក-៓៝]+', km):
+            W, i = [], 0
+            for w, part in cut(r, D, MX):
+                W.append((i, i + len(part), part))
+                i += len(part)
+            i = 0
+            while i < len(r):
+                m = next((m for m in ms if r.startswith(m, i) and r[i - 1:i] != '\u17d2' and not COMB.match(r[i + len(m):i + len(m) + 1] or 'x')), None)
+                if not m:
+                    i += 1
+                    continue
+                e, cov = i + len(m), ''.join(x for a, b, x in W if b > i and a < i + len(m))
+                if any(f in cov for f in GR['faux'].get(m, [])):
+                    i += 1
+                    continue
+                gold += 1
+                if len(cov) > len(m) and cov not in VRAIS:
+                    bad.append(f"fiche {p['id']} : « {m} » est mis en or dans « {cov} » ({km})")
+                i = e
+        if not gold and ms and re.search('[ក-៝]', km) and not any(m in km for m in ms):
+            bad.append(f"fiche {p['id']} : aucun mot en or dans « {km} »")
 # khmer : une seule écriture à l'écran, celle qu'on apprend à lire. Jamais de lettres de fronton (Moul et les autres polices de titre)
 OKF = {'almendra', 'battambang', 'cinzel', 'kantumruy', 'signes'}
 bad += [f'fonts/{f} : police non prévue (le khmer reste en Kantumruy ou Battambang)' for f in os.listdir(os.path.join(ROOT, 'fonts')) if f.endswith('.woff2') and f.split('-')[0] not in OKF]

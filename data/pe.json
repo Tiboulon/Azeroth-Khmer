@@ -1,0 +1,751 @@
+{
+ "a1-00": {
+  "g": "Un dialogue",
+  "t": "Le premier matin",
+  "c": {
+   "A": "Au réveil, le vieux frère Sammuel passe entre les lits. Écris votre premier dialogue : salue-le avec respect, dis que tu ne comprends pas, fais-le répéter, compte jusqu'à dix, remercie-le. Puis demande pardon à ton voisin, que tu as réveillé, et prends congé.",
+   "H": "Au réveil, le vieux Kaltunk passe entre les tentes. Écris votre premier dialogue : salue-le avec respect, dis que tu ne comprends pas, fais-le répéter, compte jusqu'à dix, remercie-le. Puis demande pardon à ton voisin, que tu as réveillé, et prends congé."
+  },
+  "x": [
+   "សូន្យ",
+   "ចាស"
+  ],
+  "n": {
+   "ជំរាបសួរ": "On salue une personne âgée avec ជំរាបសួរ. សួស្តី est pour les amis.",
+   "មិន": "La négation entoure le verbe : មិន … ទេ.",
+   "ប្រាំពីរ": "Sept, c'est cinq et deux : ប្រាំ + ពីរ."
+  },
+  "p": [
+   [
+    [
+     "[[ជំរាបសួរ]] លោកតា!",
+     "[[Bonjour]], grand-père !"
+    ],
+    [
+     "សូមនិយាយយឺតៗ។",
+     "Parlez lentement, s'il vous plait."
+    ],
+    [
+     "ខ្ញុំ[[មិន]]យល់ទេ។",
+     "Je [[ne]] comprends [[pas]]."
+    ],
+    [
+     "សូមនិយាយ[[ម្ដងទៀត]]។",
+     "Dites-le [[encore une fois]], s'il vous plait."
+    ],
+    [
+     "មួយ ពីរ បី [[បួន]] ប្រាំ។",
+     "Un, deux, trois, [[quatre]], cinq."
+    ],
+    [
+     "ប្រាំមួយ [[ប្រាំពីរ]] ប្រាំបី ប្រាំបួន [[ដប់]]។",
+     "Six, [[sept]], huit, neuf, [[dix]]."
+    ],
+    [
+     "យល់ហើយ! [[អរគុណ]]ច្រើន លោកតា។",
+     "J'ai compris ! [[Merci]] beaucoup, grand-père."
+    ]
+   ],
+   [
+    [
+     "[[សុំទោស]]! អ្នកកំពុងគេង។",
+     "[[Pardon]] ! Tu dormais."
+    ],
+    [
+     "លាហើយ! [[ជួបគ្នាពេលក្រោយ]]។",
+     "Au revoir ! [[À plus tard]]."
+    ]
+   ]
+  ]
+ },
+ "a1-01": {
+  "g": "Une présentation",
+  "t": "Autour du feu",
+  "c": {
+   "A": "À Comté-de-l'Or, on fait connaissance autour du feu. Présente-toi : ta nationalité, ton pays, ton âge, tes langues. Présente ensuite un oncle de cinquante ans et une grand-mère de quatre-vingts ans. Pour finir, pose trois questions à celui qui te lira.",
+   "H": "À Tranchecolline, on fait connaissance autour du feu. Présente-toi : ta nationalité, ton pays, ton âge, tes langues. Présente ensuite un oncle de cinquante ans et une grand-mère de quatre-vingts ans. Pour finir, pose trois questions à celui qui te lira."
+  },
+  "x": [
+   "ប៉ុន្មាន",
+   "ក្មួយ",
+   "ជា"
+  ],
+  "n": {
+   "ជនជាតិ": "ជា + ជនជាតិ + le pays : la nationalité.",
+   "អាយុ": "Pour l'âge, pas de verbe « avoir » : អាយុ + le nombre + ឆ្នាំ.",
+   "អ្វី": "Le mot interrogatif reste à la place de la réponse : អ្នកឈ្មោះអ្វី?",
+   "ទេ": "Une question oui ou non finit par ទេ.",
+   "ពូ": "ពូ désigne un homme un peu plus jeune que tes parents."
+  },
+  "p": [
+   [
+    [
+     "សួស្តី! ខ្ញុំជា[[ជនជាតិ]]ខ្មែរ។",
+     "Salut ! Je suis de [[nationalité]] khmère."
+    ],
+    [
+     "ខ្ញុំ[[មកពី]]ប្រទេសកម្ពុជា។",
+     "Je [[viens]] du Cambodge."
+    ],
+    [
+     "ខ្ញុំ[[អាយុ]]ម្ភៃឆ្នាំ។",
+     "J'ai vingt [[ans]]."
+    ],
+    [
+     "ខ្ញុំ[[ចេះ]]និយាយភាសាខ្មែរ និងភាសាបារាំងបន្តិចបន្តួច។",
+     "Je [[sais]] parler khmer, et un petit peu français."
+    ]
+   ],
+   [
+    [
+     "[[ពូ]]នេះមកពីប្រទេសចិន។ គាត់អាយុហាសិបឆ្នាំ។",
+     "Cet [[oncle]] vient de Chine. Il a cinquante ans."
+    ],
+    [
+     "[[យាយ]]នេះអាយុប៉ែតសិបឆ្នាំ។",
+     "Cette [[grand-mère]] a quatre-vingts ans."
+    ],
+    [
+     "គាត់ជាជនជាតិជប៉ុន។ គាត់និយាយភាសា[[ជប៉ុន]]។",
+     "Elle est japonaise. Elle parle [[japonais]]."
+    ]
+   ],
+   [
+    [
+     "ចុះអ្នក? អ្នកឈ្មោះ[[អ្វី]]?",
+     "Et toi ? [[Comment]] t'appelles-tu ?"
+    ],
+    [
+     "អ្នកមកពីប្រទេស[[ណា]]?",
+     "De [[quel]] pays viens-tu ?"
+    ],
+    [
+     "អ្នកចេះនិយាយភាសាខ្មែរ[[ទេ]]?",
+     "[[Est-ce que]] tu sais parler khmer ?"
+    ],
+    [
+     "[[រីករាយដែលបានស្គាល់]]!",
+     "[[Enchanté]] !"
+    ]
+   ]
+  ]
+ },
+ "a1-02": {
+  "g": "Un portrait de famille",
+  "t": "Ceux qui sont restés",
+  "c": {
+   "A": "À Thelsamar, un nain accroche des portraits de famille au-dessus du bar. Le tien n'y est pas. Alors écris-le : où vit ta famille, combien vous êtes, ce que fait chacun. Puis parle de toi : ton métier, ce que tu aimes, ce que tu détestes.",
+   "H": "À la Croisée, un vieux tauren accroche des portraits de famille au-dessus du bar. Le tien n'y est pas. Alors écris-le : où vit ta famille, combien vous êtes, ce que fait chacun. Puis parle de toi : ton métier, ce que tu aimes, ce que tu détestes."
+  },
+  "x": [
+   "ឆ្ងាយ",
+   "គ្រូពេទ្យ",
+   "ឯណា"
+  ],
+  "n": {
+   "នាក់": "Pour compter des personnes, on ajoute នាក់ après le nombre.",
+   "ជិត": "ជិត se place seul devant le lieu. ឆ្ងាយ demanderait ពី : ឆ្ងាយពីទន្លេ.",
+   "ជា": "Le métier : ធ្វើការជា + le métier.",
+   "របស់": "La possession se dit après le nom : ប្អូនរបស់ខ្ញុំ."
+  },
+  "p": [
+   [
+    [
+     "គ្រួសារខ្ញុំ[[រស់នៅ]]ជនបទ។",
+     "Ma famille [[habite]] à la campagne."
+    ],
+    [
+     "ផ្ទះរបស់យើងនៅ[[ជិត]]ទន្លេ។",
+     "Notre maison est [[près]] du fleuve."
+    ],
+    [
+     "យើងមានគ្នាបួន[[នាក់]]។",
+     "Nous sommes quatre [[personnes]]."
+    ],
+    [
+     "ឪពុកខ្ញុំជា[[កសិករ]]។ គាត់ដាំស្រូវ។",
+     "Mon père est [[agriculteur]]. Il plante le riz."
+    ],
+    [
+     "ម្ដាយខ្ញុំ[[ច្រៀង]]ឲ្យយើងស្ដាប់ រាល់យប់។",
+     "Tous les soirs, ma mère [[chante]] pour nous."
+    ],
+    [
+     "ប្អូនខ្ញុំអាយុប្រាំបីឆ្នាំ។ ប្អូនជា[[សិស្ស]]។",
+     "Le plus petit de la maison a huit ans. C'est un [[élève]]."
+    ]
+   ],
+   [
+    [
+     "ចុះខ្ញុំ? ខ្ញុំធ្វើការ[[ជា]]ទាហាន។",
+     "Et moi ? Je travaille [[comme]] soldat."
+    ],
+    [
+     "ខ្ញុំ[[នៅលីវ]]។ ខ្ញុំមិនទាន់រៀបការទេ។",
+     "Je suis [[célibataire]]. Je ne suis pas encore {h:marié¦mariée}."
+    ],
+    [
+     "ខ្ញុំ[[ចូលចិត្ត]]ហែលទឹក ប៉ុន្តែខ្ញុំ[[ស្អប់]]សង្គ្រាម។",
+     "J'[[aime]] nager, mais je [[déteste]] la guerre."
+    ],
+    [
+     "ប្អូន[[របស់]]ខ្ញុំមិនចេះហែលទឹកទេ។",
+     "Le plus petit [[de]] chez nous ne sait pas nager."
+    ],
+    [
+     "ថ្ងៃណាមួយ ខ្ញុំនឹងបង្រៀនប្អូន។",
+     "Un jour, je lui apprendrai."
+    ]
+   ]
+  ]
+ },
+ "a1-03": {
+  "g": "Un récit au marché",
+  "t": "Le bol de soupe",
+  "c": {
+   "A": "Au marché de la ferme des Saldean, tu achètes de quoi nourrir la patrouille. Raconte ta matinée : ce que tu achètes, le prix que tu trouves trop haut, la faim, le plat commandé, le piment, le verre d'eau. Et une pensée pour la cuisine de ta mère.",
+   "H": "Au marché des caravanes, au sud des Tarides, tu achètes de quoi nourrir la patrouille. Raconte ta matinée : ce que tu achètes, le prix que tu trouves trop haut, la faim, le plat commandé, le piment, le verre d'eau. Et une pensée pour la cuisine de ta mère."
+  },
+  "x": [
+   "លក់",
+   "ស្រេកទឹក",
+   "អំបិល"
+  ],
+  "n": {
+   "គ្រាប់": "Les œufs se comptent avec គ្រាប់, le mot des petites choses rondes.",
+   "សុំ": "Pour commander poliment : សុំ + ce que tu veux.",
+   "ហើយឬនៅ": "ហើយឬនៅ se met à la fin : « déjà, ou pas encore ? »"
+  },
+  "p": [
+   [
+    [
+     "ព្រឹកនេះ ខ្ញុំទៅ[[ផ្សារ]]។",
+     "Ce matin, je vais au [[marché]]."
+    ],
+    [
+     "ខ្ញុំ[[ទិញ]]ត្រីមួយគីឡូ និងពងមាន់ប្រាំ[[គ្រាប់]]។",
+     "J'[[achète]] un kilo de poisson et cinq œufs [[(petites choses rondes)]]."
+    ],
+    [
+     "អ្នកលក់និយាយថា៖ «មួយម៉ឺនរៀល»។",
+     "La vendeuse dit : « Dix mille riels. »"
+    ],
+    [
+     "ខ្ញុំឆ្លើយថា៖ «[[ថ្លៃ]]ពេក!»",
+     "Je réponds : « Trop [[cher]] ! »"
+    ]
+   ],
+   [
+    [
+     "ឥឡូវនេះ ខ្ញុំ[[ឃ្លាន]]ណាស់។ ខ្ញុំ[[សុំ]]បាយមួយចាន។",
+     "Maintenant, j'ai très [[faim]]. Je [[demande]] une assiette de riz."
+    ],
+    [
+     "ម្ហូបនេះ[[ហឹរ]]ណាស់ ព្រោះមានម្ទេសច្រើន។",
+     "Ce plat est très [[épicé]], parce qu'il y a beaucoup de piment."
+    ],
+    [
+     "សុំទឹកមួយ[[កែវ]]!",
+     "Un [[verre]] d'eau, s'il vous plait !"
+    ],
+    [
+     "មិត្តខ្ញុំសួរ៖ «ញ៉ាំបាយ[[ហើយឬនៅ]]?»",
+     "Un ami demande : « Tu as mangé, [[ou pas encore]] ? »"
+    ],
+    [
+     "ខ្ញុំឆ្លើយ៖ «[[ឆ្អែត]]ហើយ!»",
+     "Je réponds : « Je n'ai plus [[faim]] ! »"
+    ]
+   ],
+   [
+    [
+     "ប៉ុន្តែសម្លម្ដាយខ្ញុំ[[ឆ្ងាញ់]]ណាស់។ ខ្ញុំនៅចាំ។",
+     "Mais la soupe de ma mère est si [[bonne]]. Je m'en souviens encore."
+    ]
+   ]
+  ]
+ },
+ "a1-04": {
+  "g": "Un itinéraire",
+  "t": "Le chemin de la banque",
+  "c": {
+   "A": "Une recrue perdue dans Hurlevent t'a glissé un mot : « Où est la banque ? » Réponds-lui par écrit : tout droit, un arrêt au feu, un virage, puis l'endroit exact entre deux bâtiments. Ajoute tes habitudes de trajet, et le chemin de chez toi.",
+   "H": "Une recrue perdue dans Orgrimmar t'a glissé un mot : « Où est la banque ? » Réponds-lui par écrit : tout droit, un arrêt au feu, un virage, puis l'endroit exact entre deux bâtiments. Ajoute tes habitudes de trajet, et le chemin de chez toi."
+  },
+  "x": [
+   "ជិត",
+   "ញឹកញាប់",
+   "ខាងក្រោយ"
+  ],
+  "n": {
+   "បត់": "Le verbe seul suffit pour donner un ordre : បត់ឆ្វេង, « tourne à gauche ».",
+   "ឆ្ងាយ": "« Loin de » : ឆ្ងាយពី. Trois cents kilomètres, ce n'est pas ជិត.",
+   "មិនដែល": "« Ne… jamais » : មិនដែល + le verbe + ទេ.",
+   "ជួនកាល": "ជួនកាល se met en tête de phrase. ញឹកញាប់ se met après le verbe."
+  },
+  "p": [
+   [
+    [
+     "អ្នកសួរខ្ញុំថា ធនាគារ[[នៅឯណា]]។",
+     "Tu me demandes [[où se trouve]] la banque."
+    ],
+    [
+     "[[ទៅត្រង់]] ប្រហែលមួយរយម៉ែត្រ។",
+     "[[Va tout droit]], environ cent mètres."
+    ],
+    [
+     "[[ឈប់]]នៅភ្លើងស្តុប រួច[[បត់]]ឆ្វេង។",
+     "[[Arrête-toi]] au feu, puis [[tourne]] à gauche."
+    ],
+    [
+     "ធនាគារនៅ[[ចន្លោះ]]ហាងកាហ្វេ និងសណ្ឋាគារ។",
+     "La banque est [[entre]] le café et l'hôtel."
+    ],
+    [
+     "វានៅជិតណាស់៖ អ្នកអាច[[ដើរ]]ទៅ។",
+     "C'est tout près : tu peux y aller en [[marchant]]."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំទៅទីនោះ[[រាល់ព្រឹក]] នៅម៉ោងប្រាំមួយ។",
+     "J'y vais [[tous les matins]], à six heures."
+    ],
+    [
+     "[[ជួនកាល]] ពេលភ្លៀង ខ្ញុំជិះតុកតុក។",
+     "[[Parfois]], quand il pleut, je prends un tuk-tuk."
+    ],
+    [
+     "ខ្ញុំ[[មិនដែល]]ជិះយន្តហោះទេ។",
+     "Je [[ne]] prends [[jamais]] l'avion."
+    ]
+   ],
+   [
+    [
+     "ភូមិខ្ញុំនៅ[[ឆ្ងាយ]]ពីទីនេះ៖ បីរយគីឡូម៉ែត្រ។",
+     "Mon village est [[loin]] d'ici : trois cents kilomètres."
+    ],
+    [
+     "ដូច្នេះ ខ្ញុំគូរ[[ផ្លូវ]]នៅក្នុងសៀវភៅនេះ។",
+     "Alors je dessine le [[chemin]] dans ce carnet."
+    ],
+    [
+     "ខ្ញុំមិនចង់ភ្លេចវាទេ។",
+     "Je ne veux pas l'oublier."
+    ]
+   ]
+  ]
+ },
+ "a1-05": {
+  "g": "Un ticket d'achat",
+  "t": "Le manteau de la première année",
+  "c": {
+   "A": "À Kharanos, tu entres dans une boutique à cause de la pluie, et tu ressors avec un manteau qui n'est pas pour toi. Raconte : le temps, ta tenue, le petit manteau, la couleur que tu n'aimes pas, la raison de ton achat, et ce que tu feras demain.",
+   "H": "À Baie-du-Butin, tu entres dans une boutique à cause de la pluie, et tu ressors avec un manteau qui n'est pas pour toi. Raconte : le temps, ta tenue, le petit manteau, la couleur que tu n'aimes pas, la raison de ton achat, et ce que tu feras demain."
+  },
+  "x": [
+   "វ៉ែនតា",
+   "សាក",
+   "ស្អាត"
+  ],
+  "n": {
+   "ពាក់": "ពាក់ pour le haut du corps, le chapeau, les chaussures.",
+   "ស្លៀក": "ស្លៀក pour ce qui couvre les jambes : pantalon, short, jupe.",
+   "នឹង": "នឹង devant le verbe : le futur.",
+   "ព្រោះ": "À la question ហេតុអ្វី, on répond par ព្រោះ."
+  },
+  "p": [
+   [
+    [
+     "ថ្ងៃនេះ [[ភ្លៀង]]ខ្លាំងណាស់។ ខ្ញុំរក[[ឆ័ត្រ]]មួយ។",
+     "Aujourd'hui, il [[pleut]] très fort. Je cherche un [[parapluie]]."
+    ],
+    [
+     "ខ្ញុំ[[ពាក់]]មួកចាស់ ហើយ[[ស្លៀក]]ខោខ្លី។",
+     "Je [[porte]] un vieux chapeau et je [[porte]] un short."
+    ],
+    [
+     "នៅក្នុងហាង មានអាវរងារមួយ។",
+     "Dans la boutique, il y a un manteau."
+    ],
+    [
+     "វា[[តូច]]ពេកសម្រាប់ខ្ញុំ។",
+     "Il est trop [[petit]] pour moi."
+    ],
+    [
+     "វាសម្រាប់ប្អូន ដែលអាយុប្រាំបីឆ្នាំ។",
+     "Il est pour quelqu'un qui a huit ans."
+    ],
+    [
+     "ខ្ញុំមិនចូលចិត្ត[[ពណ៌]]ខ្មៅទេ។ ខ្ញុំយកអាវពណ៌ស្វាយ។",
+     "Je n'aime pas la [[couleur]] noire. Je prends le manteau violet."
+    ]
+   ],
+   [
+    [
+     "[[ហេតុអ្វី]]ខ្ញុំទិញវា?",
+     "[[Pourquoi]] est-ce que je l'achète ?"
+    ],
+    [
+     "[[ព្រោះ]]រដូវរងាជិតមកដល់ហើយ។",
+     "[[Parce que]] la saison froide arrive bientôt."
+    ],
+    [
+     "ស្អែក ខ្ញុំ[[នឹង]]ផ្ញើវាទៅផ្ទះ។",
+     "Demain, je [[vais]] l'envoyer à la maison."
+    ],
+    [
+     "ឆ្នាំក្រោយ ខ្ញុំនឹងទិញមួយ[[ធំ]]ជាងនេះ។",
+     "L'année prochaine, j'en achèterai un plus [[grand]]."
+    ]
+   ]
+  ]
+ },
+ "a1-06": {
+  "g": "Un emploi du temps",
+  "t": "Une journée de garde",
+  "c": {
+   "A": "À Astranaar, chaque sentinelle note sa journée au registre. Écris la tienne, de l'aube à la nuit : le lever, la toilette avant le repas, les heures de travail, le déjeuner entre amis, le portrait de ton capitaine, et l'heure à laquelle tu écris.",
+   "H": "Au poste de Bois-Brisé, chaque garde note sa journée au registre. Écris la tienne, de l'aube à la nuit : le lever, la toilette avant le repas, les heures de travail, le déjeuner entre amis, le portrait de ton capitaine, et l'heure à laquelle tu écris."
+  },
+  "x": [
+   "រវល់",
+   "ធាត់",
+   "នាទី"
+  ],
+  "n": {
+   "ពី": "Une durée va de ពី jusqu'à ដល់.",
+   "ដល់": "Une durée va de ពី jusqu'à ដល់.",
+   "កំពុង": "កំពុង devant le verbe : « être en train de ».",
+   "ខ្ពស់": "ខ្ពស់ pour la taille d'une personne, ធំ pour un objet. ធាត់ dirait le contraire de ស្គម."
+  },
+  "p": [
+   [
+    [
+     "ខ្ញុំ[[ក្រោក]]នៅម៉ោងប្រាំព្រឹក។",
+     "Je me [[lève]] à cinq heures du matin."
+    ],
+    [
+     "[[មុន]]ញ៉ាំបាយ ខ្ញុំងូតទឹក។",
+     "[[Avant]] de manger, je me lave."
+    ],
+    [
+     "ខ្ញុំធ្វើការ[[ពី]]ម៉ោងប្រាំពីរព្រឹក [[ដល់]]ម៉ោងប្រាំល្ងាច។",
+     "Je travaille [[de]] sept heures du matin [[à]] cinq heures du soir."
+    ],
+    [
+     "ថ្ងៃត្រង់ ខ្ញុំញ៉ាំបាយ[[ជាមួយ]]មិត្តភក្តិ។",
+     "À midi, je mange [[avec]] des amis."
+    ]
+   ],
+   [
+    [
+     "ប្រធានខ្ញុំ[[ខ្ពស់]] ហើយស្គម។",
+     "Mon capitaine est [[grand]] et mince."
+    ],
+    [
+     "គាត់មាន[[សក់]]វែង ពណ៌ស។",
+     "Il a de longs [[cheveux]] blancs."
+    ],
+    [
+     "គាត់មិន[[ខ្ជិល]]ទេ គាត់ឧស្សាហ៍ណាស់។",
+     "Il n'est pas [[paresseux]], il est très travailleur."
+    ]
+   ],
+   [
+    [
+     "[[ឥឡូវ]] ម៉ោងដប់យប់។ ខ្ញុំ[[កំពុង]]សរសេរ។",
+     "[[Maintenant]], il est dix heures du soir. Je suis [[en train]] d'écrire."
+    ],
+    [
+     "នៅផ្ទះ គ្រួសារខ្ញុំ[[គេង]]ហើយ។",
+     "À la maison, ma famille [[dort]] déjà."
+    ],
+    [
+     "ស្អែក បើខ្ញុំ[[ទំនេរ]] ខ្ញុំនឹងដើរលេង។",
+     "Demain, si je suis [[libre]], j'irai me promener."
+    ]
+   ]
+  ]
+ },
+ "a1-07": {
+  "g": "Une description",
+  "t": "Deux maisons",
+  "c": {
+   "A": "À Sombre-Comté, on te loge dans une caserne sans lumière. Le soir, tu dessines ta maison d'enfance sur le mur. Décris d'abord la caserne : la pièce, ce qui manque, les règles, la lampe en panne. Puis ta vraie maison : où elle se trouve, le chat, et le temps depuis lequel tu n'y es pas retourné.",
+   "H": "Au Sépulcre, on te loge dans une crypte sans lumière. Le soir, tu dessines ta maison d'enfance sur le mur. Décris d'abord la crypte : la pièce, ce qui manque, les règles, la lampe en panne. Puis ta vraie maison : où elle se trouve, le chat, et le temps depuis lequel tu n'y es pas retourné."
+  },
+  "x": [
+   "ជួល",
+   "ចន្លោះ",
+   "កៅអី"
+  ],
+  "n": {
+   "ហាម": "ហាម : la règle écrite, « interdit de ». Pour parler à quelqu'un, on dirait កុំ.",
+   "វា": "វា remplace une chose dont on vient de parler.",
+   "មិនទាន់": "« Pas encore » : មិនទាន់ + le verbe + ទេ.",
+   "ធ្លាប់": "ធ្លាប់ devant le verbe : on l'a déjà vécu.",
+   "ក្បែរ": "ចន្លោះ, « entre », demanderait deux choses."
+  },
+  "p": [
+   [
+    [
+     "យើងដប់នាក់គេងក្នុង[[បន្ទប់]]តែមួយ។",
+     "Nous dormons à dix dans une seule [[pièce]]."
+    ],
+    [
+     "វាងងឹតណាស់ ព្រោះអត់មាន[[បង្អួច]]ទេ។",
+     "Elle est très sombre, parce qu'il n'y a pas de [[fenêtre]]."
+    ],
+    [
+     "នៅលើជញ្ជាំង គេសរសេរថា៖ «[[ហាម]]ជក់បារី»។",
+     "Au mur, on a écrit : « [[Interdit]] de fumer. »"
+    ],
+    [
+     "យើង[[ត្រូវ]]ដោះស្បែកជើង មុនពេលចូល។",
+     "Nous [[devons]] enlever nos chaussures avant d'entrer."
+    ],
+    [
+     "ម្សិលមិញ ចង្កៀង[[ខូច]]។ ខ្ញុំបានជួសជុល[[វា]]។",
+     "Hier, la lampe est tombée [[en panne]]. Je [[l']]ai réparée."
+    ]
+   ],
+   [
+    [
+     "ផ្ទះពិតរបស់ខ្ញុំនៅ[[ក្បែរ]]ទន្លេ។",
+     "Ma vraie maison est [[à côté]] du fleuve."
+    ],
+    [
+     "វាមានបន្ទប់គេងពីរ និងកាំជណ្ដើរប្រាំពីរ។",
+     "Elle a deux chambres et sept marches."
+    ],
+    [
+     "ឆ្មាគេងនៅ[[ក្រោម]]ផ្ទះ ព្រោះនៅទីនោះត្រជាក់។",
+     "Le chat dort [[sous]] la maison, parce qu'il y fait frais."
+    ],
+    [
+     "ពីបង្អួចខាងឆ្វេង យើងឃើញផ្កាយ។",
+     "De la fenêtre de gauche, on voit les étoiles."
+    ],
+    [
+     "ខ្ញុំ[[មិនទាន់]]ត្រឡប់ទៅវិញទេ។",
+     "Je [[ne]] suis [[pas encore]] {h:rentré¦rentrée}."
+    ],
+    [
+     "ពីមុន យើង[[ធ្លាប់]]រាប់កាំជណ្ដើរជាមួយគ្នា។",
+     "Autrefois, [[il nous arrivait]] de compter les marches ensemble."
+    ]
+   ]
+  ]
+ },
+ "a1-08": {
+  "g": "Une consultation par écrit",
+  "t": "Le mot du docteur",
+  "c": {
+   "A": "Sur la Piste des Mirages, la poussière t'a rendu malade, et le docteur gnome ne lit que ses lettres. Écris-lui tes symptômes : le malaise, la toux, la tête, la fièvre. Recopie ensuite sa réponse, avec son ordonnance et ses conseils. Le lendemain, note comment tu vas.",
+   "H": "Au poste de Librevent, la poussière t'a rendu malade, et le vieux guérisseur ne lit que ses lettres. Écris-lui tes symptômes : le malaise, la toux, la tête, la fièvre. Recopie ensuite sa réponse, avec son ordonnance et ses conseils. Le lendemain, note comment tu vas."
+  },
+  "x": [
+   "មិនគួរ",
+   "ហាងលក់ថ្នាំ",
+   "សុខភាព"
+  ],
+  "n": {
+   "គួរ": "Un conseil : គួរ + le verbe. មិនគួរ aurait besoin de ទេ à la fin.",
+   "ដង": "Combien de fois : le nombre + ដង.",
+   "ក្អក": "La durée se met après : … បីថ្ងៃហើយ, « depuis trois jours »."
+  },
+  "p": [
+   [
+    [
+     "ជំរាបសួរ លោកគ្រូពេទ្យ! ខ្ញុំ[[មិនស្រួលខ្លួន]]។",
+     "Bonjour docteur ! Je [[ne me sens pas bien]]."
+    ],
+    [
+     "ខ្ញុំ[[ក្អក]]បីថ្ងៃហើយ។",
+     "Je [[tousse]] depuis trois jours."
+    ],
+    [
+     "ខ្ញុំឈឺ[[ក្បាល]] ហើយវិលមុខ។",
+     "J'ai mal à la [[tête]] et j'ai des vertiges."
+    ],
+    [
+     "យប់មិញ ខ្ញុំ[[ក្ដៅខ្លួន]] ក្ដៅដូចភ្លើង។",
+     "Cette nuit, j'avais [[de la fièvre]], j'étais {h:chaud¦chaude} comme le feu."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំបាន[[ពិនិត្យ]]អ្នកហើយ។ អ្នកផ្ដាសាយ។",
+     "Je vous ai [[examiné]]. Vous avez un rhume."
+    ],
+    [
+     "លេប[[ថ្នាំ]]នេះមួយគ្រាប់ មួយថ្ងៃបី[[ដង]]។",
+     "Prenez ce [[médicament]], un comprimé, trois [[fois]] par jour."
+    ],
+    [
+     "អ្នក[[គួរ]]សម្រាក ហើយផឹកទឹកច្រើន។",
+     "Vous [[devriez]] vous reposer et boire beaucoup d'eau."
+    ],
+    [
+     "អ្នកមិនគួរ[[រត់]]ក្នុងភ្លៀងទេ។",
+     "Vous ne devriez pas [[courir]] sous la pluie."
+    ],
+    [
+     "[[កុំបារម្ភ]]! សុខភាពអ្នកល្អ។",
+     "[[Ne vous inquiétez pas]] ! Votre santé est bonne."
+    ]
+   ],
+   [
+    [
+     "ថ្ងៃនេះ ខ្ញុំ[[ធូរហើយ]]។",
+     "Aujourd'hui, je [[vais mieux]]."
+    ],
+    [
+     "ប៉ុន្តែចម្លែកណាស់៖ ខ្ញុំភ្លេចឈ្មោះផ្លូវមួយ។",
+     "Mais c'est étrange : j'ai oublié le nom d'une rue."
+    ]
+   ]
+  ]
+ },
+ "a1-09": {
+  "g": "Une carte postale",
+  "t": "La carte jamais envoyée",
+  "c": {
+   "A": "Au Port de Menethil, tu as acheté une carte postale. Raconte ton arrivée, le voyage, la nuit sous la tente, le paysage. Compare la mer au fleuve de chez toi. Dis ce que tu as photographié, qui te manque, et promets de rentrer. L'envoyer ? C'est une autre histoire.",
+   "H": "À Cabestan, tu as acheté une carte postale. Raconte ton arrivée, le voyage, la nuit sous la tente, le paysage. Compare la mer au fleuve de chez toi. Dis ce que tu as photographié, qui te manque, et promets de rentrer. L'envoyer ? C'est une autre histoire."
+  },
+  "x": [
+   "កក់",
+   "ទំនើប",
+   "វ៉ាលី"
+  ],
+  "n": {
+   "ជាង": "Comparer deux choses : l'adjectif + ជាង + l'autre chose.",
+   "ជាងគេ": "« Le plus » de tous : l'adjectif + ជាងគេ, sans rien derrière.",
+   "កាលពី": "កាលពី annonce un moment déjà passé."
+  },
+  "p": [
+   [
+    [
+     "[[កាលពី]]ម្សិលមិញ ខ្ញុំបានមកដល់មាត់សមុទ្រ។",
+     "[[Hier]], je suis {h:arrivé¦arrivée} au bord de la mer."
+    ],
+    [
+     "ខ្ញុំ[[ធ្វើដំណើរ]]ពីភ្នំទៅសមុទ្រ អស់បីថ្ងៃ។",
+     "J'ai [[voyagé]] de la montagne à la mer, pendant trois jours."
+    ],
+    [
+     "ផ្ទះសំណាក់[[ពេញ]]ហើយ ដូច្នេះខ្ញុំបោះតង់នៅលើឆ្នេរ។",
+     "La maison d'hôtes est [[pleine]], alors je campe sur la plage."
+    ],
+    [
+     "[[ទេសភាព]]នៅទីនេះស្អាតណាស់។",
+     "Le [[paysage]], ici, est très beau."
+    ]
+   ],
+   [
+    [
+     "សមុទ្រធំ[[ជាង]]ទន្លេរបស់យើង។",
+     "La mer est plus grande [[que]] notre fleuve."
+    ],
+    [
+     "ប៉ុន្តែទន្លេរបស់យើងស្ងាត់[[ជាងគេ]]។",
+     "Mais notre fleuve est [[le plus]] calme de tous."
+    ],
+    [
+     "ព្រឹកនេះ ខ្ញុំបាន[[ថតរូប]]ទូក និងសត្វស្លាបតូចៗ។",
+     "Ce matin, j'ai [[photographié]] des bateaux et de petits oiseaux."
+    ],
+    [
+     "ក្មេងៗលេងទឹក ហើយខ្ញុំ[[នឹក]]ប្អូន។",
+     "Des enfants jouent dans l'eau, et tu me [[manques]]."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំនឹង[[ត្រឡប់មកវិញ]]មុនរដូវរងា។",
+     "Je [[rentrerai]] avant la saison froide."
+    ],
+    [
+     "ខ្ញុំចង់[[ផ្ញើ]]កាតនេះ ប៉ុន្តែខ្ញុំមិនហ៊ានទេ។",
+     "Je voudrais [[envoyer]] cette carte, mais je n'ose pas."
+    ],
+    [
+     "[[ជួបគ្នាឆាប់ៗ]]!",
+     "[[À bientôt]] !"
+    ]
+   ]
+  ]
+ },
+ "a1-10": {
+  "g": "Une lettre de candidature",
+  "t": "Avant de devenir quelqu'un d'autre",
+  "c": {
+   "A": "À Forgefer, la Ligue des explorateurs recrute. Écris au directeur : tu postules, tu dis combien de temps tu as servi, ce que tu sais faire, ce que tu ne sais pas faire du tout. Puis parle de l'avenir : le métier que tu quitteras, et celui dont tu rêves.",
+   "H": "À Gadgetzan, le cartel recrute. Écris au directeur : tu postules, tu dis combien de temps tu as servi, ce que tu sais faire, ce que tu ne sais pas faire du tout. Puis parle de l'avenir : le métier que tu quitteras, et celui dont tu rêves."
+  },
+  "x": [
+   "នៅតែ",
+   "ប្រជុំ",
+   "កិច្ចសន្យា"
+  ],
+  "n": {
+   "ដែល": "ដែល relie le nom à ce qu'on en dit : « qui, que, où ».",
+   "លែង": "លែង : on arrête. នៅតែ : on continue.",
+   "សោះ": "សោះ à la fin renforce មិន : « pas du tout ».",
+   "ចេះ": "ចេះ : ce qu'on a appris à faire.",
+   "រយៈពេល": "រយៈពេល annonce une durée."
+  },
+  "p": [
+   [
+    [
+     "ជំរាបសួរ លោកប្រធាន! ខ្ញុំសុំ[[ដាក់ពាក្យ]]ធ្វើការនៅទីនេះ។",
+     "Bonjour monsieur le directeur ! Je voudrais [[postuler]] ici."
+    ],
+    [
+     "ខ្ញុំធ្វើជាទាហាន[[រយៈពេល]]ពីរឆ្នាំ។",
+     "J'ai été soldat [[pendant]] deux ans."
+    ],
+    [
+     "ខ្ញុំអត់មានសញ្ញាបត្រទេ ប៉ុន្តែខ្ញុំមាន[[បទពិសោធន៍]]ច្រើន។",
+     "Je n'ai pas de diplôme, mais j'ai beaucoup d'[[expérience]]."
+    ],
+    [
+     "ខ្ញុំ[[ចេះ]]អាន ចេះសរសេរ ហើយខ្ញុំ[[ពូកែ]]គូររូប។",
+     "Je [[sais]] lire et écrire, et je suis {h:[[doué]]¦[[douée]]} en dessin."
+    ],
+    [
+     "ប៉ុន្តែខ្ញុំមិនចេះធ្វើម្ហូប[[សោះ]]!",
+     "Mais je ne sais [[pas du tout]] cuisiner !"
+    ],
+    [
+     "ខ្ញុំចូលចិត្តមិត្តរួមការងារ[[ដែល]]ឧស្សាហ៍។",
+     "J'aime les collègues [[qui]] sont travailleurs."
+    ],
+    [
+     "រាល់ល្ងាច ខ្ញុំនឹងផ្ញើ[[របាយការណ៍]]ជូនលោក។",
+     "Tous les soirs, je vous enverrai un [[rapport]]."
+    ]
+   ],
+   [
+    [
+     "ថ្ងៃណាមួយ ខ្ញុំនឹង[[លែង]]ធ្វើទាហាន។",
+     "Un jour, je [[ne]] serai [[plus]] soldat."
+    ],
+    [
+     "ខ្ញុំចង់[[ក្លាយជា]]ជាងឈើ។",
+     "Je voudrais [[devenir]] {h:menuisier¦menuisière}."
+    ],
+    [
+     "នៅពេល[[អនាគត]] ខ្ញុំនឹងសង់ផ្ទះមួយដែលរឹងមាំ។",
+     "À l'[[avenir]], je construirai une maison solide."
+    ],
+    [
+     "សូមលោក[[ឆ្លើយ]]មកខ្ញុំ។ អរគុណ។",
+     "Merci de me [[répondre]]."
+    ]
+   ]
+  ]
+ }
+}

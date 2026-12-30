@@ -484,6 +484,11 @@
     ]
    ]
   },
+  "pe": {
+   "t": "Les pages du Carnet",
+   "c": "Les régions, les villes et les ports d'où ces pages sont écrites viennent de WoW Classic.",
+   "o": "Le Carnet, ses textes et la famille restée au bord du fleuve sont à nous."
+  },
   "bastion": {
    "t": "Le Bastion",
    "c": "Les peuples, les matériaux et les grandes figures qui passent viennent de Warcraft.",

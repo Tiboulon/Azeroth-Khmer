@@ -190,7 +190,7 @@ def collect():
                     for w in re.findall(r"\[\[(.*?)\]\]", x):
                         add(w)
             for k, x in o.items():
-                if k in ("line", "whok", "ku", "vk"):   # ku, vk : textes d'interface en khmer, jamais lus
+                if k in ("line", "whok", "ku", "vk", "faux"):   # ku, vk : textes d'interface en khmer, jamais lus
                     continue
                 walk(x, v if k != "opts" or "pick" in o or "ask" in o else "f")
         elif isinstance(o, list):
@@ -198,6 +198,17 @@ def collect():
                 walk(x, v)
         else:
             add(o, v)
+
+    # productions écrites : le héros relit son texte, avec sa voix ; chaque mot de la réserve s'écoute seul
+    for e in _load("pe.json", {}).values():
+        for a, _fr in [x for p in e["p"] for x in p]:
+            for v in "mf":
+                add(re.sub(r"\[\[(.*?)\]\]", r"\1", a), v)
+                for w in re.findall(r"\[\[(.*?)\]\]", a):
+                    add(w, v)
+        for w in e["x"]:
+            add(w, "m")
+            add(w, "f")
 
     # peuples : la devise se dit avec la voix du héros, la scène d'arrivée avec celle du personnage qui accueille
     for r in _load("wow/classes.json", {}).get("races", {}).values():
@@ -207,7 +218,7 @@ def collect():
 
     for dp, _, fs in os.walk(DATA):
         for f in fs:
-            if f.endswith(".json") and f not in ("translit.json", "kmui.json", "changelog.json", "relecture.json"):  # ni lexique de translittération, ni libellés d'interface
+            if f.endswith(".json") and f not in ("translit.json", "kmui.json", "changelog.json", "relecture.json", "pe.json"):  # ni lexique de translittération, ni libellés d'interface
                 with open(os.path.join(dp, f), encoding="utf-8") as fh:
                     walk(json.load(fh))
     return texts

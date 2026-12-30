@@ -1,5 +1,5 @@
 // Azeroth Khmer — écrans et déroulement des sessions
-import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
+import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setFaux, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
 import { allUnits, dishFx, dishEff, fineN, spent, topped, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
@@ -35,6 +35,7 @@ import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, ngChar, ngArm, lateCape, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
 import { letterView } from './letter.js';
+import { peView, peOf, peOpen, peSt, peDraft, peWords, peUnits, peCount, peBook, PE_COL } from './pe.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
 import { setPortUI, voyPoster, discover, act3HTML, wireAct3, portView, portCard, boardLine, voyDue, sail } from './port.js';
@@ -135,7 +136,7 @@ async function boot() {
   setProfUI({ ngFish: ngFishHTML, ngBook: ngBookHTML, wireNgBook, legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
   const audioReady = loadAudioManifest(); // en même temps que les données
   try { await loadData(); } catch (e) { app.innerHTML = `<div class="panel">Impossible de charger les données (${esc(e.message)}). Ouvre l'app depuis son adresse web, pas comme fichier local.</div>`; return; }
-  setTranslit(D.translit || {}); setRepeat(D.repeat);
+  setTranslit(D.translit || {}); setFaux(D.grammar?.faux); setRepeat(D.repeat);
   await audioReady;
   await refreshCustom();
   loadLocal(); if (S.chars.some(x => x.xk !== XPK)) try { localStorage.setItem('azk1-avant', localStorage.getItem('azk1')); } catch { }   // copie des héros avant le changement d'échelle de l'XP (XPK, js/game.js)
@@ -346,6 +347,7 @@ function attente(c) {
   const su = (D.sea || []).find(u => seaOpen(c, u) && !unitDone(c, u)), sq = su?.quests.find(q => !questDone(c, su, q));   // l'escale ouverte et pas finie
   if (su) out.map.push({ ic: 'g_lighthouse', col: '#7fc3d9', t: `Escale ${su.sea} : ${sq ? sq.title : eliteDone(c, su) ? fac(c, D.dungeons[dungeonOf(c, su)].name) : fac(c, su.elite.name)}`, s: sq ? 'La quête suivante t\'attend.' : eliteDone(c, su) ? 'Le donjon de l\'escale est ouvert.' : 'L\'ennemi d\'élite t\'attend.', b: 'Voir', go: () => { ngAct = 3; unitView(su.id); } });
   const nl = !su && c.voy && !c.voy.run && legNext(c); if (nl && legN(c)) out.map.push({ ic: 'g_sailboat', col: '#7fc3d9', t: `Cap sur la croix n° ${nl.id}`, s: 'Le navire est prêt à partir vers une nouvelle escale.', b: 'Voir', go: () => { ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); } });
+  const pu = [su, curUnit(c)].find(u => u?.quests && peOpen(c, u) && !peSt(c, u)); if (pu) out.map.push({ ic: 'w_quill_scroll', col: PE_COL, t: `À écrire : ${peOf(pu).t}`, s: peDraft(c, pu) ? 'Ton brouillon t\'attend.' : `Une production écrite, ${pu.code}.`, b: 'Écrire', go: () => openPE(pu) });
   const vd = voyDue(c)[0]; if (vd) out.map.push({ ic: 'g_anchor', col: '#7fc3d9', t: vd, s: c.voy ? 'Sur la carte de l\'acte 3.' : 'Derrière le Bastion, au bord de la mer.', b: 'Voir', go: () => { ngAct = c.voy ? 3 : 2; tab = 'map'; hub(); $(c.voy ? '.vyrank' : '[data-voy0]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
@@ -530,6 +532,7 @@ function dockList(c) {
   abc.forEach(x => add(...x));
   if (D.heritage && (c.ng || c.a2?.mode)) add('her', '<span class="qe">🌳</span>', 'Héritage', herTodo(c).length ? 'à choisir' : herSub(c).split(' et ')[0], herTodo(c).length);
   if (gn) add('grim', ic('w_book', '#e0b34a'), 'Grimoire', pl(gn, 'fiche'));
+  if (peUnits(c).length) { const [n, t] = peCount(c); add('pe', ic('w_quill_scroll', PE_COL), 'Carnet', `${n}/${t} texte${t > 1 ? 's' : ''}`); }
   done.forEach(x => add(...x));
   return L;
 }
@@ -539,7 +542,7 @@ function dockHTML(c) {
   const t = o => `<button class="mqt" data-dock="${o.k}"><span class="qi">${o.i}</span><b>${o.name}</b><span class="small muted">${o.sub}</span>${bdg(o.badge)}</button>`;
   return `<div class="qtools mq${top.length + !!more.length}">${top.map(t).join('')}${more.length ? t({ k: 'more', i: '<span class="qdots"><i></i><i></i><i></i><i></i></span>', name: 'Plus', sub: more.some(o => o.badge) ? more.filter(o => o.badge).map(o => o.name).join(', ') : `${more.length} autres`, badge: more.reduce((a, o) => a + (o.badge || 0), 0) }) : ''}</div>${faireHTML(c, 'map')}${rareHTML(c)}`;
 }
-const DOCK = { mem: () => memView(), mine: () => review(), rival: c => journalView(c, modal), her: () => heritageView(), script: () => scriptView(), abc: c => openAlphabet(c).then(() => hub()), grim: c => openGrimoire(c) };
+const DOCK = { mem: () => memView(), mine: () => review(), rival: c => journalView(c, modal), her: () => heritageView(), script: () => scriptView(), abc: c => openAlphabet(c).then(() => hub()), grim: c => openGrimoire(c), pe: c => peBook(c, u => openPE(u, true), () => hub()) };
 function wireDock(c) {
   $$('[data-dock]').forEach(b => b.onclick = () => b.dataset.dock === 'more' ? dockMore(c) : DOCK[b.dataset.dock](c));
   $$('[data-track]').forEach(b => b.onclick = async () => { const u = await trackPick(c); if (u) startRare(c, u); });
@@ -1764,6 +1767,11 @@ const loreHTML = (t, open) => `<button class="lore ${open ? 'open' : ''}" data-l
 // près d'un nom : canon ou inventé ; le récit d'une quête ou d'un élite, lui, est toujours à nous
 const nameTag = (what, id, n, km) => canonTag(whoMark(n), what, id, n, km ? '' : whoMark(n) === 'o' ? 'Inventé' : 'Canon', 'cnh'), ours = '<span class="cno" aria-hidden="true">' + mark('o', 17) + '</span>', canonLore = (what, id) => canonBtn(what, id, '', { label: 'Canon ou inventé ?' });
 const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classList.toggle('open'));
+// La production écrite : facultative, elle s'ouvre avec la dernière quête et n'arrête jamais le chemin
+function peStep(c, u) {
+  if (!peOf(u)) return ''; const on = peOpen(c, u), st = peSt(c, u), n = peWords(u).length;
+  return stepHTML('data-pe', { nd: st ? okNd() : icon('w_quill_scroll', { frame: false, size: 22, color: PE_COL }), st: st ? 'ok' : on ? 'now' : 'off', col: PE_COL, dis: !on, tag: 'Production écrite', title: esc(peOf(u).t), sub: st ? 'Écrite · à relire et à réécouter' : peDraft(c, u) ? 'Ton brouillon t\'attend' : on ? `${esc(peOf(u).g)} · ${n} mots à placer` : u.letter ? 'Rends-lui d\'abord ses mots' : 'Termine toutes les quêtes', right: st ? starsHTML(st) : on ? '' : lockNd() });
+}
 function unitView(id) {
   if (id.startsWith('r-')) return raidView(id.slice(2));
   themeOff(); setA2Run(false); goPart(partOfUnit(D.unitById[id]));
@@ -1774,10 +1782,10 @@ function unitView(id) {
     ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}${canonLore('unit', u.id)}
     <div class="btiles"><button class="btl hz" data-lex>${icon('w_bookshelf', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
     ${regionHTML(c, u)}<div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
-    <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}
+    <div class="steps">${u.quests.map((q, i) => { const st = c.stars[`${u.id}.${q.id}`] || 0; return stepHTML(`data-q="${q.id}"`, { nd: st ? okNd() : i + 1, st: st ? 'ok' : q === nq ? 'now' : '', title: esc(q.title), sub: `${esc(fac(c, q.giver))} · ${q.items.length} questions`, right: starsHTML(st) }); }).join('')}${u.letter ? '' : peStep(c, u)}
     ${u.letter ? '' : `${stepHTML('data-elite', { nd: icon('elite', { frame: false, size: 22, color: te.c || '#e05b4b' }), st: `big ${eDone ? 'ok' : qAll ? 'now' : 'off'}`, col: te.c || '#e05b4b', dis: !qAll, tag: 'Élite', title: esc(fac(c, u.elite.name)), sub: qAll ? (eDone ? 'Vaincu · rejouable' : 'Combat d\'évaluation') : 'Termine toutes les quêtes', right: eDone ? okNd() : qAll ? '' : lockNd() })}`}
     ${dung ? stepHTML('data-dung', { nd: icon('dungeon', { frame: false, size: 22, color: td.c }), st: `big ${dn === dung.bosses.length ? 'ok' : dOpen ? 'now' : 'off'}`, col: td.c || 'var(--gold)', dis: !dOpen, tag: 'Donjon', title: esc(dung.name), sub: relicGot(c, did) ? '★ Conquis à 100 %' : dOpen ? `${dn}/${dung.bosses.length} boss vaincus${c.flawless?.[did] ? ' · Gantelet ouvert' : ''}` : u.letter ? 'Termine la quête pour entrer' : 'Vaincs l\'élite pour entrer', right: dn === dung.bosses.length ? okNd() : dOpen ? '' : lockNd() }) : ''}
-    ${u.letter ? stepHTML('data-letter', { nd: icon('g_envelope', { frame: false, size: 22, color: '#e9d49a' }), st: `big ${eDone ? 'ok' : dn === dung.bosses.length ? 'now' : 'off'}`, col: '#e9d49a', dis: dn < dung.bosses.length, tag: 'La lettre', title: 'Rends-lui ses mots', sub: eDone ? 'Complète · à relire et à réécouter' : dn === dung.bosses.length ? `${letterHoles(u)} mot${letterHoles(u) > 1 ? 's' : ''} à remettre à sa place` : 'Elle t\'attend au fond du donjon', right: eDone ? okNd() : dn === dung.bosses.length ? '' : lockNd() }) : ''}</div>` + tabsHTML();
+    ${u.letter ? stepHTML('data-letter', { nd: icon('g_envelope', { frame: false, size: 22, color: '#e9d49a' }), st: `big ${eDone ? 'ok' : dn === dung.bosses.length ? 'now' : 'off'}`, col: '#e9d49a', dis: dn < dung.bosses.length, tag: 'La lettre', title: 'Rends-lui ses mots', sub: eDone ? 'Complète · à relire et à réécouter' : dn === dung.bosses.length ? `${letterHoles(u)} mot${letterHoles(u) > 1 ? 's' : ''} à remettre à sa place` : 'Elle t\'attend au fond du donjon', right: eDone ? okNd() : dn === dung.bosses.length ? '' : lockNd() }) : ''}${u.letter ? peStep(c, u) : ''}</div>` + tabsHTML();
   wireLore(); wirePace(c); wireRegion(c);
   $('[data-gram]')?.addEventListener('click', () => $('[data-grambox]').classList.toggle('hidden'));
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; hub(); });
@@ -1800,7 +1808,7 @@ function unitView(id) {
     $$('[data-sp]', box).forEach(b => b.onclick = () => { if (!sayWord(b.dataset.sp)) toast('Audio pas encore généré.'); });
   };
   $$('[data-q]').forEach(b => b.onclick = () => startQuest(u, u.quests.find(q => q.id === b.dataset.q)));
-  $('[data-elite]')?.addEventListener('click', () => startElite(u)); $('[data-letter]')?.addEventListener('click', () => openLetter(u));
+  $('[data-elite]')?.addEventListener('click', () => startElite(u)); $('[data-letter]')?.addEventListener('click', () => openLetter(u)); $('[data-pe]')?.addEventListener('click', () => openPE(u));
   $('[data-dung]')?.addEventListener('click', () => dungeonView(u));
   scrollTo(0, 0);
 }
@@ -4486,6 +4494,16 @@ const duelBan = (c, open, w = 1) => { const D2 = w === 2, X = D2 ? c.ng.duel2 : 
 async function afterScene(c, id) {
   if (id === 'ch4') ngAct = 2; tab = 'map'; hub(); if (id === 'ch3') startDuel(c); if (id === 'ch5') startDuel(c, 2); if (id === 'ch5b') raidView('aq40'); if (id === 'finA' || id === 'finB') return ngReward(c);
   if (id === 'r4') { const s = ngScene(c); if (s) { await playScene(c, s.id); return afterScene(c, s.id); } }   // la porte s'ouvre : le chapitre 5 suit aussitôt
+}
+// Une production écrite (js/pe.js) : écrite depuis l'unité ou depuis le Carnet, où elle se relit ensuite
+async function openPE(u, book = false) {
+  const c = me(), old = peSt(c, u); goPart(partOfUnit(u)); themeOff(); const back = () => book ? peBook(c, x => openPE(x, true), () => hub()) : unitView(u.id);
+  let r = await peView(c, u, { read: old > 0 && !peDraft(c, u) }); if (r === 'again') r = await peView(c, u); listening(false); if (!r) return back();
+  const p = c.pe[(u.ng && !u.sea ? 'n:' : '') + u.id], base = rewardXP(u, 'text'), xp = !old ? base * fightMult(r.st) : r.st > old ? base * (fightMult(r.st) - fightMult(old)) : base * .15 * dayShare(c, 'pe'), ins = old < 3 && r.st >= 3 ? 1 : 0;
+  p.st = Math.max(old, r.st); p.n++; c.insignia += ins; const mats = old ? {} : giveMats(c, { scroll: 2 }), [n, t] = peCount(c); saveLocal();
+  sceneArt = artOf(c, u);
+  await results({ title: peOf(u).t, stars: r.st, xp: Math.round(xp), copper: old ? 10 : 30 * r.st * (u.sea ? D.units.length + D.sea.indexOf(u) + 1 : D.units.indexOf(u) + 1), msg: `<div class="flawless">📜 <b>${old ? 'Ta page est réécrite.' : 'Une page de plus dans ton Carnet.'}</b> ${r.ok} mot${r.ok > 1 ? 's' : ''} juste${r.ok > 1 ? 's' : ''} sur ${r.n} du premier coup.${old ? '' : ` ${n} texte${n > 1 ? 's' : ''} écrit${n > 1 ? 's' : ''} sur ${t}.`}</div>` + tokMsg(0, mats, ins) });
+  sceneArt = null; back();
 }
 // Une lettre : au fond du donjon, on lui rend ses mots (js/letter.js), puis l'histoire continue
 async function openLetter(u) {

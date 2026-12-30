@@ -94,6 +94,12 @@ def lettres():   # les 12 lettres du Rival, ligne par ligne, puis le souvenir à
                 (dialog(q['co']), ' · '.join(dict.fromkeys(l['who'] for l in q['co']['lines'])), f"Souvenir à écouter : {q['co'].get('title', '')}")])
 
 
+def pages():   # productions écrites (data/pe.json) : la consigne, puis le texte entier, phrase par phrase
+    full = lambda t: re.sub(r'\[\[(.*?)\]\]', r'\1', t)
+    for k, e in flat(J('pe.json')).items():
+        yield (['', e['t']], None, [*([(e['ck'], 'Consigne : ' + val(e['c']), 'Consigne')] if e.get('ck') else []), *[(full(a), full(b), '') for p in e['p'] for a, b in p]])
+
+
 def mer():   # acte 3 : les textes de la mer (data/voyage.json), activité par activité
     D, B = J('voyage.json'), 'Bonne réponse'
     X = 'Mauvaise réponse, voulue'
@@ -280,6 +286,7 @@ def heritage():
 
 
 lots('heritage', 'កេរដំណែល', "L'Arbre d'Héritage", heritage())
+lots('pe', 'សំណេរ', 'Productions écrites', pages())
 
 
 # Questions de combat ajoutées le 29 décembre 2026 (« nv » dans data/units) : la phrase juste et son sens, puis les énoncés khmers du mode Hardcore
@@ -459,14 +466,16 @@ def place(g, t, f, c):   # où ranger une carte : (sujet, partie du sujet, d'où
 LOTS, POOL = [], {}
 for g in groups:
     k = g['g']
-    if k in ('lettres', 'scenes', 'mer', 'heritage'):   # ces lots ont un titre et un ordre : on les garde
+    if k in ('lettres', 'scenes', 'mer', 'heritage', 'pe'):   # ces lots ont un titre et un ordre : on les garde
         ti, note = g['t'] if isinstance(g['t'], list) else ['', g['t']], g.get('note')
-        T, S, H = {'lettres': ('bros', 'Les douze lettres', 'The twelve letters'), 'scenes': ('bros', 'L\'histoire', 'The story'), 'mer': ('sea', 'La traversée', 'The crossing'), 'heritage': ('games', 'Devinettes et défis', 'Riddles and challenges')}[k]
+        T, S, H = {'lettres': ('bros', 'Les douze lettres', 'The twelve letters'), 'scenes': ('bros', 'L\'histoire', 'The story'), 'mer': ('sea', 'La traversée', 'The crossing'), 'heritage': ('games', 'Devinettes et défis', 'Riddles and challenges'), 'pe': ('mail', 'Pages du carnet', 'Notebook pages')}[k]
         def why(c):
             if k == 'scenes':
                 return SCENE.get(c, 'oth')
             if k == 'mer':
                 return MER.get(c, 'word')
+            if k == 'pe':
+                return ''
             if k == 'lettres':
                 return 'nar' if c == 'Avant la lettre' else 'mem' if c.startswith('Souvenir') else 'bigl'
             return 'rum' if c == 'Un bruit court' else 'word' if c in ('Objet', 'Mot à graver') else 'pag' if c.startswith('Page') else 'cla' if 'contrats' in g['t'] else 'gue'

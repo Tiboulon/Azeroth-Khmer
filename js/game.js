@@ -1,5 +1,5 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
-import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
+import { pick, shuffle, normKm, isKm, hasAudio, toast, hasMark } from './core.js';
 import { dimLate } from './oubli.js';
 import { NG_IDS, SEA_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam , legsLate } from './ng.js';
 export { useCampaign, twins, wordUnits, isNg };
@@ -12,16 +12,16 @@ export async function loadData() {
   const pack = await (window.AZ?.pack || Promise.resolve(null)).catch(() => null);
   const j = p => pack?.[p] !== undefined ? Promise.resolve(pack[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, echo, voy, mailbag, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, echo, voy, mailbag, pe, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null), opt('data/voyage.json', null), opt('data/wow/courrier.json', null),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null), opt('data/voyage.json', null), opt('data/wow/courrier.json', null), opt('data/pe.json', {}),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...[...NG_IDS, ...SEA_IDS].map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { b4, mine, souls, effort, souv, canon, echo, voy, mailbag, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { pe, b4, mine, souls, effort, souv, canon, echo, voy, mailbag, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   if (prof?.cannes) { const T = s => s && s.replace(/\{canne:(\w+)\}/g, (_, id) => rodText(id)); prof.inn.rep.forEach(r => { r[2] = T(r[2]); }); prof.journal.forEach(x => { x.desc = T(x.desc); }); }
@@ -61,7 +61,7 @@ export function gramForItem(c, it) {
   if (!it?.key) return null;
   const [uid, qid] = it.key.split('.');
   const txt = JSON.stringify([it.q, it.a, it.fix, it.words, it.say, it.line, it.opts]);
-  const has = p => (p.marks || []).some(m => txt.includes(m));
+  const has = p => (p.marks || []).some(m => hasMark(txt, m));
   const ng = isNg(c), ok = gramPts().filter(p => gramGot(c, p) && (ng && !p.ng || p.unit <= uid) && has(p)), here = ok.filter(p => !p.ng === !ng);
   return here.find(p => p.unit === uid && p.quest === qid) || here.find(p => p.unit === uid) || ok[ok.length - 1] || null;
 }
@@ -203,6 +203,7 @@ export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[
 export const dungeonOf = (c, u) => fac(c, u.dungeon) || null;
 export function rewardXP(u, kind, c) {
   const b = u.sea ? D.voy.xpUnit : xpBudget(u), nb = D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length;
+  if (kind === 'text') return Math.round(b * .06);   // production écrite : un petit plus, hors du compte de l'unité
   if (u.sea) return kind === 'quest' ? Math.round(b * .45 / u.quests.length) : kind === 'elite' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .3 / (nb || 3)) : 10 * XPK;   // acte 3 : la traversée a déjà donné 15 %
   if (act2(u)) return kind === 'quest' ? Math.round(b * .35) : kind === 'letter' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .55 / (nb || 3)) : kind === 'elite' ? Math.round(b * .15) : 10 * XPK;   // acte 2 de la NP+ : une quête, un donjon, une lettre
   if (kind === 'quest') return Math.round(b * .60 / u.quests.length);

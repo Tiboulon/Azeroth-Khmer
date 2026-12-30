@@ -1124,7 +1124,20 @@
   "Essaie les trois gestes, puis scelle une lignée.": "សាកទាំងបី រួចបោះត្រាលើមួយ។",
   "Un seul des deux : l'autre sera perdu.": "យកបានតែមួយ ក្នុងចំណោមពីរ។",
   "Un contrat tenu l'a ouverte.": "កិច្ចសន្យាមួយបានបើកវា។",
-  "à choisir": "ត្រូវជ្រើសរើស"
+  "à choisir": "ត្រូវជ្រើសរើស",
+  "Production écrite": "សំណេរ",
+  "Il reste un mot à placer.": "នៅសល់មួយពាក្យទៀត។",
+  "Tout est placé. Relis-toi, puis rends ton texte.": "ពាក្យគ្រប់ហើយ។ សូមអានម្ដងទៀត រួចប្រគល់អត្ថបទ។",
+  "Relis-toi : c'est ta dernière correction.": "សូមអានម្ដងទៀត៖ នេះជាការកែចុងក្រោយ។",
+  "Un mot ne va pas à sa place.": "ពាក្យមួយមិនត្រូវកន្លែងទេ។",
+  "Voir la correction": "មើលកំណែ",
+  "Corriger": "កែ",
+  "Rendre": "ប្រគល់",
+  "mon texte": "អត្ថបទ",
+  "À retenir": "ត្រូវចាំ",
+  "Voici ton texte, corrigé.": "នេះជាអត្ថបទដែលកែរួច។",
+  "Pas une faute !": "គ្មានកំហុសទេ!",
+  "Réécrire": "សរសេរម្ដងទៀត"
  },
  "rx": [
   [
@@ -2510,6 +2523,14 @@
   [
    "^Le sceau se pose après les trois essais \\((\\d)/3\\)\\.$",
    "សាកទាំងបីសិន (#1/៣) ទើបបោះត្រាបាន។"
+  ],
+  [
+   "^Il reste (\\d+) mots à placer\\.$",
+   "នៅសល់ #1 ពាក្យត្រូវដាក់។"
+  ],
+  [
+   "^(\\d+) mots ne vont pas à leur place\\.$",
+   "#1 ពាក្យមិនត្រូវកន្លែងទេ។"
   ]
  ],
  "lecon": [
@@ -2667,7 +2688,20 @@
   "Le dernier duel",
   "L'Œil a lâché prise",
   "Ses mots sont revenus",
-  "Son mot est revenu"
+  "Son mot est revenu",
+  "Production écrite",
+  "Il reste un mot à placer.",
+  "Tout est placé. Relis-toi, puis rends ton texte.",
+  "Relis-toi : c'est ta dernière correction.",
+  "Un mot ne va pas à sa place.",
+  "Voir la correction",
+  "Corriger",
+  "Rendre",
+  "mon texte",
+  "À retenir",
+  "Voici ton texte, corrigé.",
+  "Pas une faute !",
+  "Réécrire"
  ],
  "pres": [
   "Continuer",
@@ -2720,6 +2754,8 @@
   "^Le premier duel · (.+)$",
   "^Il manque (\\d+) mots : touche les siens\\.$",
   "^Lettre (\\d+) · rends-lui ses mots$",
-  "^Le dernier duel · (.+)$"
+  "^Le dernier duel · (.+)$",
+  "^Il reste (\\d+) mots à placer\\.$",
+  "^(\\d+) mots ne vont pas à leur place\\.$"
  ]
 }

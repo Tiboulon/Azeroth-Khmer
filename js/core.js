@@ -88,7 +88,21 @@ export function translit(s) {
   }
   const r = out.length === 1 && out[0] === '…' ? '' : out.join(' ').replace(/ ([?!.,:])/g, '$1'); if (TRC.size > 4000) TRC.clear(); TRC.set(s, r); return r;
 }
-function cutKm(x) {
+// Mots repères d'une fiche de grammaire : បើ n'est pas dans បើក. Un repère compte s'il ne coupe ni une syllabe, ni un faux ami (data/grammar.json, « faux »), et s'il n'est pas à cheval sur deux autres mots.
+let FAUX = {}; export const setFaux = o => { FAUX = o || {}; };
+const COMBK = /[\u17b6-\u17d3\u17dd]/, freeAt = (s, w, i) => s[i - 1] !== '\u17d2' && !COMBK.test(s[i + w.length] || '');
+function cutsOf(s) { const B = new Set(); for (const m of s.matchAll(/[ក-៓៝]+/g)) { let i = m.index; B.add(i); for (const p of cutKm(m[0], 1)) B.add(i += p); } return B; }
+export function markFinder(s) {
+  let B = null;
+  return (w, i) => {
+    if (!s.startsWith(w, i) || !freeAt(s, w, i)) return false; const e = i + w.length;
+    for (const f of FAUX[w] || []) for (let j = Math.max(0, i - f.length + 1); j < e; j++) if (s.startsWith(f, j) && freeAt(s, f, j)) return false;
+    B ||= cutsOf(s); if (B.has(i) || B.has(e) || !/[ក-៝]/.test(s[i - 1] || '') || !/[ក-៝]/.test(s[e] || '')) return true;
+    for (let k = i + 1; k < e; k++) if (B.has(k)) return false; return true;
+  };
+}
+export const hasMark = (s, w) => { const at = markFinder(s); for (let i = s.indexOf(w); i >= 0; i = s.indexOf(w, i + 1)) if (at(w, i)) return true; return false; };
+function cutKm(x, len) {
   const n = x.length, ok = i => i === n || BASE.test(x[i]) && x[i - 1] !== '\u17D2', B = Array(n + 1); B[n] = { c: 0 };
   for (let i = n - 1; i >= 0; i--) {
     if (i && !ok(i)) continue; let b = null;
@@ -96,6 +110,7 @@ function cutKm(x) {
     for (let j = i + 1; j <= n; j++) if (ok(j) && B[j]) { const c = B[j].c + 8; if (!b || c < b.c) b = { c, j, w: '…' }; break; }
     B[i] = b;
   }
+  if (len) { const L = []; for (let i = 0; i < n; i = B[i].j) L.push(B[i].j - i); return L; }
   const o = []; for (let i = 0; i < n; i = B[i].j) if (B[i].w !== '…' || o[o.length - 1] !== '…') o.push(B[i].w); return o;
 }
 

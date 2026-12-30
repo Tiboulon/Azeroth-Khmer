@@ -1,5 +1,5 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, LETTER, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, markFinder, LETTER, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
@@ -438,15 +438,12 @@ const KM_RUN = /[◌ក-៿​]+/g;
 export function kmProse(s, plain) {
   return esc(s).replace(KM_RUN, m => !plain && hasAudio(m) ? `<button class="gkw km" data-say="${m}">${m}</button>` : `<span class="km">${m}</span>`);
 }
-// Met en or les mots grammaticaux de la fiche dans un exemple, sans couper une syllabe
-// (pas de coupure devant une voyelle ou un signe, ni autour d'une consonne souscrite)
-const COMB = /[\u17b6-\u17d3\u17dd]/;
+// Met en or les mots grammaticaux de la fiche dans un exemple, sans couper une syllabe ni un mot (markFinder, js/core.js)
 function hlKm(km, marks) {
-  const ms = [...(marks || [])].sort((a, b) => b.length - a.length);
+  const ms = [...(marks || [])].sort((a, b) => b.length - a.length), at = markFinder(km);
   let out = '', i = 0;
-  const free = (m, at) => km[at - 1] !== '\u17d2' && !COMB.test(km[at + m.length] || '') && km[at + m.length] !== '\u17d2';
   while (i < km.length) {
-    const m = ms.find(m => km.startsWith(m, i) && free(m, i));
+    const m = ms.find(m => at(m, i));
     if (m) { out += `<b class="gm">${esc(m)}</b>`; i += m.length; } else { out += esc(km[i]); i++; }
   }
   return out;
@@ -458,7 +455,7 @@ function gramTok(t) {
   return `<span class="gtxt">${esc(t)}</span>`;
 }
 export function gramCardHTML(g, ctx, theme) {
-  const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow"><div class="km">${hlKm(km, g.marks)}</div>${ctx?.translit && translit(km) ? `<div class="tr">${esc(translit(km))}</div>` : ''}<div class="small muted trfr">${esc(fr)}</div></div></div>`).join('');
+  const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow"><div class="km">${hlKm(km, [...(g.marks || []), ...(g.gold || [])])}</div>${ctx?.translit && translit(km) ? `<div class="tr">${esc(translit(km))}</div>` : ''}<div class="small muted trfr">${esc(fr)}</div></div></div>`).join('');
   return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span><span>Point de grammaire</span>${theme ? ` · <span>${esc(theme)}</span>` : ''}</span></div>
     <h3 class="gtitle">${kmProse(g.title)}</h3>
     <p class="grule">${kmProse(g.rule)}</p>
