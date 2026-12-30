@@ -97,7 +97,7 @@ def lettres():   # les 12 lettres du Rival, ligne par ligne, puis le souvenir à
 def pages():   # productions écrites (data/pe.json) : la consigne, puis le texte entier, phrase par phrase
     full = lambda t: re.sub(r'\[\[(.*?)\]\]', r'\1', t)
     for k, e in flat(J('pe.json')).items():
-        yield (['', e['t']], None, [*([(e['ck'], 'Consigne : ' + val(e['c']), 'Consigne')] if e.get('ck') else []), *[(full(a), full(b), '') for p in e['p'] for a, b in p]])
+        yield ([e.get('tk', ''), e['t']], None, [*([(e['ck'], 'Consigne : ' + val(e['c']), 'Consigne')] if e.get('ck') else []), *[(full(a), full(b), '') for p in e['p'] for a, b in p]])
 
 
 def mer():   # acte 3 : les textes de la mer (data/voyage.json), activité par activité

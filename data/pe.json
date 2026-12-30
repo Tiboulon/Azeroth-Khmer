@@ -747,5 +747,848 @@
     ]
    ]
   ]
+ },
+ "a2-01": {
+  "g": "Un récit de vie",
+  "t": "Celui qui a tout quitté",
+  "tk": "អ្នកដែលចាកចេញ",
+  "c": "Au bord de l'eau, un ancien soldat te raconte comment il a changé de vie. Écris son histoire : sa naissance, son enfance, sa décision, son départ, son nouveau métier. Compare sa vie d'avant et sa vie d'aujourd'hui. Termine par ton projet à toi.",
+  "ck": "សរសេររឿងរបស់អតីតទាហានម្នាក់៖ កំណើត កុមារភាព ការសម្រេចចិត្ត ការចាកចេញ ការងារថ្មី។ ប្រៀបធៀបពីមុន និងឥឡូវនេះ។ ចុងក្រោយ សរសេរអំពីគម្រោងរបស់អ្នក។",
+  "x": [
+   "ចាប់ផ្ដើម",
+   "ទម្លាប់",
+   "ជោគជ័យ"
+  ],
+  "n": {
+   "តាំងពី": "« Depuis » un moment précis : តាំងពី … មក.",
+   "ក្លាយជា": "Devenir quelqu'un : បានក្លាយជា + le métier.",
+   "អតីត": "អតីត se met devant le nom : « ex-, ancien ».",
+   "ឈប់": "ឈប់ + le verbe : « arrêter de »."
+  },
+  "p": [
+   [
+    [
+     "ខ្ញុំបានស្គាល់បុរសម្នាក់ ដែលជា[[អតីត]]ទាហាន។",
+     "J'ai rencontré un homme, un [[ancien]] soldat."
+    ],
+    [
+     "គាត់[[កើត]]នៅខេត្តឆ្ងាយមួយ ហើយ[[ធំឡើង]]នៅក្នុងផ្ទះក្រមួយ។",
+     "Il est [[né]] dans une province lointaine, et il a [[grandi]] dans une maison pauvre."
+    ],
+    [
+     "នៅខែមិនា គាត់[[សម្រេចចិត្ត]]ផ្លាស់ប្ដូរជីវិត។",
+     "En mars, il a [[décidé]] de changer de vie."
+    ],
+    [
+     "គាត់[[ឈប់]]ធ្វើជាទាហាន ហើយ[[ចាកចេញ]]ពីទីក្រុង។",
+     "Il a [[cessé]] d'être soldat, et il a [[quitté]] la ville."
+    ],
+    [
+     "[[តាំងពី]]ពេលនោះមក គាត់រស់នៅក្បែរទឹក។",
+     "[[Depuis]] ce moment-là, il vit près de l'eau."
+    ],
+    [
+     "គាត់បាន[[ក្លាយជា]]អ្នកនេសាទ។",
+     "Il est [[devenu]] pêcheur."
+    ]
+   ],
+   [
+    [
+     "[[ពីមុន]] គាត់ក្រោកពីព្រលឹម ព្រោះគេបញ្ជា។",
+     "[[Avant]], il se levait tôt parce qu'on le lui ordonnait."
+    ],
+    [
+     "ឥឡូវនេះ គាត់ក្រោកពីព្រលឹម ព្រោះគាត់ចង់មើលថ្ងៃរះ។",
+     "Maintenant, il se lève tôt pour voir le soleil se lever."
+    ],
+    [
+     "ជួនកាល គាត់[[នឹកស្រុក]] ប៉ុន្តែគាត់សប្បាយចិត្ត។",
+     "Parfois, il a [[le mal du pays]], mais il est heureux."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំក៏មាន[[គម្រោង]]មួយដែរ។",
+     "Moi aussi, j'ai un [[projet]]."
+    ],
+    [
+     "ពេលសង្គ្រាមចប់ ខ្ញុំនឹងបើក[[ហាង]]ជាងឈើមួយ។",
+     "Quand la guerre sera finie, j'ouvrirai une [[boutique]] de menuiserie."
+    ],
+    [
+     "ខ្ញុំ[[សង្ឃឹម]]ថាទន្លេនឹងនៅចាំខ្ញុំ។",
+     "J'[[espère]] que le fleuve se souviendra de moi."
+    ]
+   ]
+  ]
+ },
+ "a2-02": {
+  "g": "Un souvenir d'enfance",
+  "t": "Avant qu'ils s'envolent",
+  "tk": "មុនពេលវាហោះទៅ",
+  "c": "Le soir, au coin du feu, chacun raconte son enfance. Écris la tienne : ce que tu faisais toujours, l'odeur de la maison, la soupe goutée en cachette. Puis la nuit de l'orage, et la peur. Termine par ce que tu n'as pas oublié… et ce que tu as oublié hier.",
+  "ck": "សរសេរអំពីកុមារភាពរបស់អ្នក៖ អ្វីដែលអ្នកធ្វើជានិច្ច ក្លិនផ្ទះ រសជាតិសម្ល។ បន្ទាប់មក រឿងយប់ព្យុះ។ ចុងក្រោយ អ្វីដែលអ្នកនៅចាំ និងអ្វីដែលអ្នកភ្លេច។",
+  "x": [
+   "មិនសូវ",
+   "ស្អុយ",
+   "រន្ទះ"
+  ],
+  "n": {
+   "កាលនៅតូច": "កាលនៅតូច ouvre un souvenir d'enfance.",
+   "តែងតែ": "Une habitude d'autrefois : តែងតែ devant le verbe.",
+   "នៅចាំ": "នៅ + ចាំ : la mémoire tient encore.",
+   "ខ្លាច": "ខ្លាច s'emploie seul, sans verbe « avoir »."
+  },
+  "p": [
+   [
+    [
+     "[[កាលនៅតូច]] ខ្ញុំ[[តែងតែ]]ឡើងដើមឈើជាមួយប្អូន។",
+     "[[Dans mon enfance]], je grimpais [[toujours]] aux arbres avec toi."
+    ],
+    [
+     "យើងធ្លាប់[[បង្ហោះ]]ខ្លែងនៅក្បែរទន្លេ។",
+     "Nous faisions [[voler]] un cerf-volant au bord du fleuve."
+    ],
+    [
+     "ផ្ទះយើងមាន[[ក្លិន]]ផ្កាម្លិះ ក្រអូបណាស់។",
+     "Notre maison avait une [[odeur]] de jasmin, très parfumée."
+    ],
+    [
+     "ពេលល្ងាច ខ្ញុំ[[ភ្លក់]]សម្លម្ដាយ មុនគេ។",
+     "Le soir, je [[goutais]] la soupe de maman avant tout le monde."
+    ]
+   ],
+   [
+    [
+     "យប់មួយ មានព្យុះខ្លាំង។ [[ផ្គរលាន់]] ហើយមេឃងងឹត។",
+     "Une nuit, il y a eu une grosse tempête. [[Le tonnerre grondait]], et le ciel était noir."
+    ],
+    [
+     "ប្អូន[[ខ្លាច]]ណាស់។ ប៉ុន្តែពេលប្អូន[[ឮ]]ម្ដាយច្រៀង ប្អូនឈប់យំ។",
+     "Tu avais très [[peur]]. Mais quand tu as [[entendu]] maman chanter, tu as cessé de pleurer."
+    ],
+    [
+     "យប់នោះ [[មិនអាចភ្លេចបាន]]ទេ។",
+     "Cette nuit-là est [[inoubliable]]."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំ[[នៅចាំ]]ខ្លែង ផ្កាម្លិះ និងព្យុះ។",
+     "Je me [[souviens encore]] du cerf-volant, du jasmin et de la tempête."
+    ],
+    [
+     "ប៉ុន្តែម្សិលមិញ ខ្ញុំ[[ភ្លេច]]ឈ្មោះមិត្តម្នាក់។",
+     "Mais hier, j'ai [[oublié]] le nom d'un ami."
+    ],
+    [
+     "ខ្ញុំមើល[[រូបថត]] ហើយសួរខ្លួនឯង៖ «នេះជាអ្នកណា?»",
+     "J'ai regardé la [[photo]], et je me suis demandé : « Qui est-ce ? »"
+    ],
+    [
+     "ដូច្នេះ ខ្ញុំសរសេរ[[អនុស្សាវរីយ៍]]ទាំងនេះ មុនពេលវាហោះទៅ។",
+     "Alors j'écris ces [[souvenirs]], avant qu'ils s'envolent."
+    ]
+   ]
+  ]
+ },
+ "a2-03": {
+  "g": "Une petite annonce",
+  "t": "Chambre à partager",
+  "tk": "បន្ទប់សម្រាប់ចែកគ្នា",
+  "c": "Sous la pluie de cendres, il reste un lit dans ta chambrée. Écris l'annonce : la chambre, ses fenêtres, les charges, et tes conditions pour la vaisselle. Puis raconte l'arrivée du nouveau : sa déception, vos mots pour le consoler, le rideau contre la cendre. Et sa question, la nuit.",
+  "ck": "សរសេរប្រកាសមួយ ដើម្បីរកមិត្តរួមបន្ទប់៖ បន្ទប់ បង្អួច ថ្លៃទឹកភ្លើង និងលក្ខខណ្ឌលាងចាន។ បន្ទាប់មក សរសេរអំពីការមកដល់របស់គាត់ ហើយពាក្យលួងលោម។",
+  "x": [
+   "តិចជាង",
+   "ព្រំ",
+   "ឈ្លោះគ្នា"
+  ],
+  "n": {
+   "ឲ្យតែ": "« À condition que » : ឲ្យតែ devant la condition.",
+   "បើ": "« Si… ne… pas » : បើ … មិន … ទេ.",
+   "ច្រើនជាង": "Comparer des quantités : le nom + ច្រើនជាង.",
+   "មិនអីទេ": "Pour consoler : មិនអីទេ, puis កុំ … អី."
+  },
+  "p": [
+   [
+    [
+     "[[ប្រកាស]]៖ យើងរក[[មិត្តរួមបន្ទប់]]ម្នាក់។",
+     "[[Annonce]] : nous cherchons un [[colocataire]]."
+    ],
+    [
+     "បន្ទប់មិន[[ទូលាយ]]ទេ ប៉ុន្តែវាស្ងាត់ ហើយ[[ភ្លឺ]]។",
+     "La chambre n'est pas [[spacieuse]], mais elle est calme et [[claire]]."
+    ],
+    [
+     "វាមានបង្អួច[[ច្រើនជាង]]បន្ទប់ចាស់របស់យើង។",
+     "Elle a [[plus de]] fenêtres que notre ancienne chambre."
+    ],
+    [
+     "យើង[[ចែកគ្នា]]បង់ថ្លៃទឹកភ្លើង។",
+     "Nous nous [[partageons]] les charges."
+    ],
+    [
+     "អ្នកអាចមក [[ឲ្យតែ]]អ្នកលាងចាន។",
+     "Tu peux venir, [[à condition que]] tu fasses la vaisselle."
+    ],
+    [
+     "[[បើ]]អ្នកមិនលាងចានទេ យើងមិនចម្អិនទេ។",
+     "[[Si]] tu ne fais pas la vaisselle, nous ne cuisinons pas."
+    ]
+   ],
+   [
+    [
+     "ម្សិលមិញ អ្នកថ្មីមកដល់។ គាត់[[ខកចិត្ត]] ព្រោះគ្រែតូចពេក។",
+     "Hier, le nouveau est arrivé. Il était [[déçu]], parce que le lit est trop petit."
+    ],
+    [
+     "យើងប្រាប់គាត់ថា៖ «[[មិនអីទេ]]! កុំបាក់ទឹកចិត្តអី។»",
+     "Nous lui avons dit : « [[Ce n'est pas grave]] ! Ne te décourage pas. »"
+    ],
+    [
+     "យើងជួយគ្នាដាក់[[វាំងនន]]មួយ ដើម្បីការពារធូលី។",
+     "Nous avons installé ensemble un [[rideau]], contre la poussière."
+    ]
+   ],
+   [
+    [
+     "ពេលយប់ គាត់សួរខ្ញុំ៖ «ផ្ទះពិតរបស់អ្នកនៅឯណា?»",
+     "La nuit, il m'a demandé : « Où est ta vraie maison ? »"
+    ],
+    [
+     "ខ្ញុំគិតយូរណាស់ មុនពេលឆ្លើយ។",
+     "J'ai réfléchi très longtemps avant de répondre."
+    ]
+   ]
+  ]
+ },
+ "a2-04": {
+  "g": "Un portrait de groupe",
+  "t": "Mêmes joues, même sourire",
+  "tk": "ញញឹមដូចគ្នា",
+  "c": "Avant d'entrer dans la cité des Sombrefer, décris ton équipe pour ceux qui devront la reconnaitre : les jumeaux, le timide, le chef et sa barbe, son caractère. Donne ton avis sur la plus grande qualité. Puis dis à qui toi, tu ressembles.",
+  "ck": "ពណ៌នាក្រុមរបស់អ្នក៖ បងប្អូនភ្លោះ អ្នកខ្មាសអៀន មេក្រុម និងចរិតរបស់គាត់។ ឲ្យមតិអំពីគុណសម្បត្តិធំបំផុត។ ចុងក្រោយ សរសេរថា អ្នកណាស្រដៀងអ្នក។",
+  "x": [
+   "សក់រួញ",
+   "ក្រអឺតក្រទម",
+   "សុំទោសគ្នា"
+  ],
+  "n": {
+   "ទោះបី": "« Même si » : ទោះបី … ក៏ …, les deux sont nécessaires.",
+   "ស្រដៀង": "ស្រដៀង : on se ressemble. ដូចគ្នា : on est pareils.",
+   "តាមមតិខ្ញុំ": "Trois façons de donner son avis : គិតថា, យល់ថា, តាមមតិខ្ញុំ.",
+   "ម្នាក់ៗ": "ម្នាក់ៗ : chacun, un par un."
+  },
+  "p": [
+   [
+    [
+     "ក្នុងក្រុមយើង [[ម្នាក់ៗ]]មានចរិតផ្សេងគ្នា។",
+     "Dans notre équipe, [[chacun]] a son caractère."
+    ],
+    [
+     "បងប្អូនពីរនាក់ជា[[កូនភ្លោះ]]៖ មុខដូចគ្នា សំឡេងដូចគ្នា។",
+     "Deux frères sont [[jumeaux]] : même visage, même voix."
+    ],
+    [
+     "ប៉ុន្តែម្នាក់[[ខ្មាសអៀន]] ហើយម្នាក់ទៀតនិយាយមិនឈប់។",
+     "Mais l'un est [[timide]], et l'autre parle sans arrêt."
+    ],
+    [
+     "មេក្រុម[[ទំពែក]] ប៉ុន្តែមាន[[ពុកចង្កា]]វែងដល់ពោះ។",
+     "Le chef est [[chauve]], mais il a une [[barbe]] qui descend jusqu'au ventre."
+    ],
+    [
+     "[[ទោះបី]]គាត់រឹងរូស គាត់ក៏ចិត្តល្អ។",
+     "[[Même s']]il est têtu, il a bon cœur."
+    ],
+    [
+     "គាត់មិនដែល[[កុហក]]ទេ ដូច្នេះយើង[[ទុកចិត្ត]]គាត់។",
+     "Il ne [[ment]] jamais, alors nous lui [[faisons confiance]]."
+    ]
+   ],
+   [
+    [
+     "[[តាមមតិខ្ញុំ]] គុណសម្បត្តិធំបំផុតគឺ[[អត់ធ្មត់]]។",
+     "[[À mon avis]], la plus grande qualité, c'est d'être [[patient]]."
+    ],
+    [
+     "ចុះខ្ញុំវិញ? ខ្ញុំឆាប់ខឹង។",
+     "Et moi ? Je me fâche vite."
+    ]
+   ],
+   [
+    [
+     "គេថា ប្អូន[[ស្រដៀង]]ខ្ញុំ៖ ថ្ពាល់ដូចគ្នា [[ញញឹម]]ដូចគ្នា។",
+     "On dit que tu me [[ressembles]] : mêmes joues, même [[sourire]]."
+    ],
+    [
+     "ពេលខ្ញុំមើលកញ្ចក់ ខ្ញុំរកមុខប្អូន។",
+     "Quand je regarde dans un miroir, je cherche ton visage."
+    ]
+   ]
+  ]
+ },
+ "a2-05": {
+  "g": "Une page de journal",
+  "t": "La boule de cristal",
+  "tk": "កែវរបស់គ្រូទាយ",
+  "c": "À Gadgetzan, tu as payé un devin. Raconte la séance : la boule, ses trois prédictions, et la question à laquelle il n'a pas répondu. Puis écris ce que tu crois, toi : ton projet, tes économies, ton but. Et l'étrange machine de l'ingénieure.",
+  "ck": "សរសេរអំពីការជួបគ្រូទាយ៖ កែវរបស់គាត់ ការទាយបី និងសំណួរដែលគាត់មិនឆ្លើយ។ បន្ទាប់មក សរសេរអំពីផែនការ ការសន្សំលុយ និងគោលដៅរបស់អ្នក។",
+  "x": [
+   "សាកថ្ម",
+   "ហោះ",
+   "ខាត"
+  ],
+  "n": {
+   "ទៀត": "« Dans trois jours » : la durée + ទៀត.",
+   "គ្រោងនឹង": "Un projet : គ្រោងនឹង + le verbe.",
+   "ប្រាកដជា": "ប្រាកដជា : presque certain. ប្រហែលជា : peut-être."
+  },
+  "p": [
+   [
+    [
+     "ថ្ងៃនេះ ខ្ញុំទៅជួប[[គ្រូទាយ]]ម្នាក់។",
+     "Aujourd'hui, je suis {h:allé¦allée} voir un [[devin]]."
+    ],
+    [
+     "គាត់មើលកែវរបស់គាត់ រួច[[ទាយ]]អនាគតខ្ញុំ។",
+     "Il a regardé sa boule, puis il a [[prédit]] mon avenir."
+    ],
+    [
+     "«បីថ្ងៃ[[ទៀត]] អ្នកនឹងរកឃើញកាក់មាសមួយ។»",
+     "« [[Dans]] trois jours, tu trouveras une pièce d'or. »"
+    ],
+    [
+     "«[[ឆ្នាំក្រោយ]] អ្នកនឹងឈ្នះសង្គ្រាមធំមួយ។»",
+     "« [[L'année prochaine]], tu gagneras une grande guerre. »"
+    ],
+    [
+     "«អ្នក[[ប្រាកដជា]]ល្បី ប៉ុន្តែអ្នកនឹងបាត់អ្វីមួយ។»",
+     "« Tu seras [[sûrement]] célèbre, mais tu perdras quelque chose. »"
+    ],
+    [
+     "ខ្ញុំសួរថា៖ «បាត់អ្វី?»",
+     "J'ai demandé : « Quoi donc ? »"
+    ],
+    [
+     "គាត់មិនឆ្លើយទេ។ គាត់ថា កែវរបស់គាត់[[គាំង]]ហើយ!",
+     "Il n'a pas répondu. Il a dit que sa boule avait [[planté]] !"
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំមិន[[ជឿ]]គ្រូទាយទេ។ ខ្ញុំធ្វើផែនការ។",
+     "Je ne [[crois]] pas aux devins. Moi, je fais des plans."
+    ],
+    [
+     "ខ្ញុំ[[គ្រោងនឹង]]សង់ផ្ទះមួយ។",
+     "J'ai [[prévu de]] construire une maison."
+    ],
+    [
+     "រាល់ខែ ខ្ញុំ[[សន្សំលុយ]]បន្តិច។",
+     "Tous les mois, j'[[économise]] un peu."
+    ],
+    [
+     "[[គោលដៅ]]របស់ខ្ញុំគឺ ត្រឡប់ទៅវិញមុនអាយុសាមសិបឆ្នាំ។",
+     "Mon [[but]], c'est de rentrer avant mes trente ans."
+    ]
+   ],
+   [
+    [
+     "ម្សិលមិញ វិស្វករម្នាក់បាន[[បង្កើត]]ម៉ាស៊ីនមួយ ដែលចាំជំនួសមនុស្ស។",
+     "Hier, une ingénieure a [[inventé]] une machine qui se souvient à la place des gens."
+    ],
+    [
+     "ខ្ញុំសើច។ ប៉ុន្តែខ្ញុំសួរតម្លៃ។",
+     "J'ai ri. Mais j'ai demandé le prix."
+    ]
+   ]
+  ]
+ },
+ "a2-06": {
+  "g": "Une recette",
+  "t": "La soupe pour dix",
+  "tk": "សម្លសម្រាប់ដប់នាក់",
+  "c": "Le banquet approche, et tu es de cuisine. Écris la recette pour ceux qui te remplaceront : dans l'ordre, sans rien laisser bruler, avec un bol à part pour les végétariens. Attention au dernier ingrédient. Ta mère, elle, ne l'oubliait jamais.",
+  "ck": "សរសេររូបមន្តសម្លត្រីសម្រាប់ដប់នាក់ តាមលំដាប់៖ ដំបូង បន្ទាប់មក ចុងក្រោយ។ កុំឲ្យខ្លោច ហើយគិតដល់អ្នកបួសផង។",
+  "x": [
+   "អាំង",
+   "បង្អែម",
+   "ចេញ"
+  ],
+  "n": {
+   "ចូល": "ដាក់ … ចូល : mettre dedans. ចេញ dirait le contraire.",
+   "ដោយគ្មាន": "« Sans » : ដោយគ្មាន + le nom.",
+   "ដំបូង": "L'ordre d'une recette : ដំបូង, បន្ទាប់មក, ចុងក្រោយ.",
+   "បន្ទាប់មក": "L'ordre d'une recette : ដំបូង, បន្ទាប់មក, ចុងក្រោយ."
+  },
+  "p": [
+   [
+    [
+     "[[រូបមន្ត]]នេះសម្រាប់ដប់នាក់។",
+     "Cette [[recette]] est pour dix personnes."
+    ],
+    [
+     "[[ដំបូង]] លាងត្រីឲ្យស្អាត រួច[[កាត់]]វាជាដុំតូចៗ។",
+     "[[D'abord]], lave bien le poisson, puis [[coupe]]-le en petits morceaux."
+    ],
+    [
+     "ចាក់[[ប្រេង]]បន្តិចក្នុងខ្ទះ ហើយចៀនខ្ទឹមស។",
+     "Verse un peu d'[[huile]] dans la poêle, et fais frire l'ail."
+    ],
+    [
+     "កុំឲ្យវា[[ខ្លោច]]!",
+     "Ne le laisse pas [[bruler]] !"
+    ],
+    [
+     "[[បន្ទាប់មក]] ចាក់ទឹកក្នុង[[ឆ្នាំង]] ហើយស្ងោរម្ភៃនាទី។",
+     "[[Ensuite]], verse l'eau dans la [[marmite]], et fais bouillir vingt minutes."
+    ],
+    [
+     "ដាក់ត្រី[[ចូល]] ហើយ[[កូរ]]យឺតៗ។",
+     "Mets le poisson [[dedans]], et [[remue]] lentement."
+    ]
+   ],
+   [
+    [
+     "បើអ្នកណាបួស ធ្វើមួយចានទៀត [[ដោយគ្មាន]]ត្រី។",
+     "Si quelqu'un est végétarien, fais un autre bol, [[sans]] poisson."
+    ],
+    [
+     "ពេលត្រី[[ឆ្អិន]]ហើយ ដាក់អំបិល និងម្រេច។",
+     "Quand le poisson est [[cuit]], mets du sel et du poivre."
+    ],
+    [
+     "បើវា[[សាប]] ដាក់ទឹកត្រីបន្តិច។",
+     "Si c'est [[fade]], mets un peu de sauce de poisson."
+    ]
+   ],
+   [
+    [
+     "[[ចុងក្រោយ]] ម្ដាយខ្ញុំដាក់អ្វីមួយទៀត។",
+     "[[En dernier]], ma mère mettait encore quelque chose."
+    ],
+    [
+     "អ្វីទៅ? ខ្ញុំដឹង។ ខ្ញុំធ្លាប់ដឹង។",
+     "Quoi donc ? Je le sais. Je le savais."
+    ]
+   ]
+  ]
+ },
+ "a2-07": {
+  "g": "Un carnet de santé",
+  "t": "Le mot perdu",
+  "tk": "ពាក្យដែលបាត់",
+  "c": "À Gangrebois, un ami est tombé d'un arbre. Écris au village ce qui lui est arrivé : la jambe, la blessure, les ordres du guérisseur, l'effet du médicament. Puis parle de toi : tu n'as mal nulle part. Et pourtant, quelque chose ne va pas.",
+  "ck": "សរសេរអំពីគ្រោះថ្នាក់របស់មិត្តអ្នក៖ ជើង របួស ពាក្យរបស់គ្រូពេទ្យ និងថ្នាំ។ បន្ទាប់មក សរសេរអំពីខ្លួនអ្នក៖ អ្នកមិនឈឺទេ ប៉ុន្តែមានអ្វីមួយចម្លែក។",
+  "x": [
+   "វេជ្ជបញ្ជា",
+   "ញៀន",
+   "ប្រយ័ត្ន"
+  ],
+  "n": {
+   "ត្រូវតែ": "ត្រូវតែ est plus fort que ត្រូវ : on n'a pas le choix.",
+   "មិនចាំបាច់": "មិនចាំបាច់ … ទេ : « ce n'est pas la peine de ».",
+   "អនុញ្ញាត": "Permettre à quelqu'un : អនុញ្ញាតឲ្យ + la personne + le verbe.",
+   "ធ្វើឲ្យ": "ធ្វើឲ្យ + la personne + l'effet : « ça me rend, ça me fait »."
+  },
+  "p": [
+   [
+    [
+     "មិត្តខ្ញុំធ្លាក់ពីលើដើមឈើ ហើយ[[បាក់]]ជើង។",
+     "Mon ami est tombé d'un arbre et s'est [[cassé]] la jambe."
+    ],
+    [
+     "[[របួស]]គាត់[[ហើម]] ហើយចេញ[[ឈាម]]ច្រើន។",
+     "Sa [[blessure]] a [[gonflé]], et il a perdu beaucoup de [[sang]]."
+    ],
+    [
+     "គ្រូពេទ្យប្រាប់គាត់ថា៖ «អ្នក[[ត្រូវតែ]]សម្រាកមួយខែ។»",
+     "Le médecin lui a dit : « Vous devez [[absolument]] vous reposer un mois. »"
+    ],
+    [
+     "«[[មិនចាំបាច់]]វះកាត់ទេ ឆ្អឹងនឹង[[ជាសះស្បើយ]]។»",
+     "« [[Pas besoin]] d'opérer, l'os va [[guérir]]. »"
+    ],
+    [
+     "គេមិន[[អនុញ្ញាត]]ឲ្យគាត់ដើរទេ។",
+     "On ne lui [[permet]] pas de marcher."
+    ],
+    [
+     "ថ្នាំនេះ[[ធ្វើឲ្យ]]គាត់ចង់គេង។",
+     "Ce médicament lui [[donne]] envie de dormir."
+    ]
+   ],
+   [
+    [
+     "ចុះខ្ញុំវិញ? ខ្ញុំក៏បានសួរគ្រូពេទ្យដែរ។",
+     "Et moi ? J'ai aussi interrogé le médecin."
+    ],
+    [
+     "ខ្ញុំគ្មាន[[រោគសញ្ញា]]ទេ៖ មិនក្អក មិនក្ដៅខ្លួន។",
+     "Je n'ai aucun [[symptôme]] : ni toux, ni fièvre."
+    ],
+    [
+     "ប៉ុន្តែព្រឹកនេះ ខ្ញុំភ្លេចពាក្យ «ស្លាបព្រា»។",
+     "Mais ce matin, j'ai oublié le mot « cuillère »."
+    ],
+    [
+     "គាត់ណែនាំឲ្យខ្ញុំធ្វើ[[សមាធិ]] និង[[ថែទាំ]]ខ្លួន។",
+     "Il me conseille la [[méditation]], et de [[prendre soin]] de moi."
+    ],
+    [
+     "រាល់យប់ ខ្ញុំរាប់ពាក្យ មុនពេលគេង។",
+     "Toutes les nuits, je compte mes mots avant de dormir."
+    ]
+   ]
+  ]
+ },
+ "a2-08": {
+  "g": "Un article de journal",
+  "t": "La cloche a disparu",
+  "tk": "កណ្ដឹងបាត់ហើយ",
+  "c": "La crieuse des Steppes n'a plus de voix, et c'est toi qui écris le journal. Trouve un titre, raconte le vol de la cloche, interroge un témoin, annonce l'arrestation. Démens ensuite la rumeur du dragon. Et signe.",
+  "ck": "សរសេរអត្ថបទកាសែតមួយ៖ ចំណងជើង ការលួចកណ្ដឹង សាក្សី និងការចាប់ចោរ។ បន្ទាប់មក ប្រាប់អ្នកអានកុំឲ្យជឿពាក្យចចាមអារ៉ាម។",
+  "x": [
+   "ពាណិជ្ជកម្ម",
+   "លុប",
+   "វិទ្យុ"
+  ],
+  "n": {
+   "ឬទេ": "Une question rapportée : សួរថា … ឬទេ, « demander si ».",
+   "ត្រូវ": "Subir : ត្រូវ + celui qui agit + le verbe.",
+   "គេថា": "គេថា : « on dit que », sans dire qui."
+  },
+  "p": [
+   [
+    [
+     "[[ចំណងជើង]]៖ «កណ្ដឹងភូមិបាត់ហើយ!»",
+     "[[Titre]] : « La cloche du village a disparu ! »"
+    ],
+    [
+     "យប់មិញ [[ចោរ]]ពីរនាក់បាន[[លួច]]កណ្ដឹងធំ។",
+     "La nuit dernière, deux [[voleurs]] ont [[dérobé]] la grande cloche."
+    ],
+    [
+     "[[សាក្សី]]ម្នាក់ប្រាប់ថា គាត់ឃើញរទេះមួយ។",
+     "Un [[témoin]] raconte qu'il a vu une charrette."
+    ],
+    [
+     "យើងសួរថា ចោរនោះខ្ពស់[[ឬទេ]]។",
+     "Nous avons demandé [[si]] ces voleurs étaient grands."
+    ],
+    [
+     "គាត់[[ឆ្លើយថា]]៖ «ខ្ញុំមិនដឹងទេ ងងឹតណាស់។»",
+     "Il a [[répondu]] : « Je ne sais pas, il faisait trop noir. »"
+    ],
+    [
+     "ព្រឹកនេះ ចោរ[[ត្រូវ]]ទាហានចាប់។",
+     "Ce matin, les voleurs [[ont été]] arrêtés par les soldats."
+    ]
+   ],
+   [
+    [
+     "[[គេថា]]នាគមួយបានញ៉ាំកណ្ដឹង។",
+     "[[On raconte]] qu'un dragon a mangé la cloche."
+    ],
+    [
+     "មិនពិតទេ! នោះជា[[ពាក្យចចាមអារ៉ាម]]។",
+     "C'est faux ! C'est une [[rumeur]]."
+    ],
+    [
+     "សូមកុំ[[ចែករំលែក]]ព័ត៌មានក្លែងក្លាយ។",
+     "Merci de ne pas [[partager]] de fausses nouvelles."
+    ]
+   ],
+   [
+    [
+     "ខ្ញុំចូលចិត្តការងារនេះ។ ពេលខ្ញុំសរសេរ [[ការពិត]]នៅស្ងៀម។",
+     "J'aime ce travail. Quand j'écris, la [[vérité]] se tient tranquille."
+    ],
+    [
+     "វាមិនរត់ចេញពីក្បាលខ្ញុំទេ។",
+     "Elle ne s'enfuit pas de ma tête."
+    ]
+   ]
+  ]
+ },
+ "a2-09": {
+  "g": "Un tract",
+  "t": "Rien ne se perd",
+  "tk": "កុំបោះអ្វីចោល",
+  "c": "Sous le ciel de cendres, tu colles des affiches. Écris la tienne : la cause de l'eau noire, ce que fait la fumée, ce que chacun peut faire. Demande des signatures. Puis raconte ce que tu as échangé au marché, et ce que tu n'as pas voulu vendre.",
+  "ck": "សរសេរក្រដាសមួយ ដើម្បីការពារបរិស្ថាន៖ មូលហេតុ ផលប៉ះពាល់ និងដំបូន្មាន។ បន្ទាប់មក សរសេរអំពីអ្វីដែលអ្នកបានដូរនៅផ្សារ និងអ្វីដែលអ្នកមិនចង់លក់។",
+  "x": [
+   "ប្រឆាំង",
+   "លទ្ធផល",
+   "នាំចូល"
+  ],
+  "n": {
+   "ដោយសារ": "ដោយសារ + le nom : la cause.",
+   "ដូច្នេះ": "ដូច្នេះ : la conséquence, « donc ».",
+   "ដើម្បីកុំឲ្យ": "Le but à éviter : ដើម្បីកុំឲ្យ, « pour ne pas »."
+  },
+  "p": [
+   [
+    [
+     "[[ដោយសារ]]រោងចក្រលើភ្នំ ទឹកនៅទីនេះខ្មៅ។",
+     "[[À cause]] des usines de la montagne, l'eau, ici, est noire."
+    ],
+    [
+     "ផ្សែងវា[[បំពុល]]ខ្យល់ ហើយដើមឈើងាប់។",
+     "Leur fumée [[pollue]] l'air, et les arbres meurent."
+    ],
+    [
+     "យើងមានផែនដីតែមួយ [[ដូច្នេះ]]យើងត្រូវផ្លាស់ប្ដូរ។",
+     "Nous n'avons qu'une terre, [[donc]] nous devons changer."
+    ]
+   ],
+   [
+    [
+     "កុំ[[ខ្ជះខ្ជាយ]]ទឹក!",
+     "Ne [[gaspillez]] pas l'eau !"
+    ],
+    [
+     "យកកាបូបមួយទៅផ្សារ [[ដើម្បីកុំឲ្យ]]ប្រើថង់។",
+     "Emportez un panier au marché, [[pour ne pas]] utiliser de sacs."
+    ],
+    [
+     "កុំបោះដបចោល យើងអាច[[ប្រើឡើងវិញ]]។",
+     "Ne jetez pas les bouteilles, on peut les [[réutiliser]]."
+    ],
+    [
+     "ទិញរបស់ដែលគេ[[ផលិត]]ក្នុងស្រុក។",
+     "Achetez ce que l'on [[fabrique]] dans le pays."
+    ],
+    [
+     "របស់[[ជជុះ]]ក៏ល្អដែរ ហើយថោកជាង។",
+     "Les objets [[d'occasion]] sont bien aussi, et moins chers."
+    ],
+    [
+     "បើអ្នក[[គាំទ្រ]]គំនិតនេះ សូមសរសេរឈ្មោះ។",
+     "Si vous [[soutenez]] cette idée, écrivez votre nom."
+    ]
+   ],
+   [
+    [
+     "ថ្ងៃនេះ ខ្ញុំបាន[[ដូរ]]ស្បែកជើងចាស់យកអង្ករ។",
+     "Aujourd'hui, j'ai [[échangé]] mes vieilles chaussures contre du riz."
+    ],
+    [
+     "អ្នកលក់ចង់បានថ្មរបស់ខ្ញុំ។ ខ្ញុំមិនលក់ទេ។",
+     "La vendeuse voulait ma pierre. Je ne la vends pas."
+    ],
+    [
+     "ពាក់កណ្ដាលទៀតនៅជាមួយប្អូន។",
+     "L'autre moitié est avec toi."
+    ]
+   ]
+  ]
+ },
+ "a2-10": {
+  "g": "Un plan de voyage",
+  "t": "Le mois prochain",
+  "tk": "ខែក្រោយ",
+  "c": "Au camp, tout le monde parle de vacances. Toi, tu prépares un autre voyage : le retour au village. Écris ton sac, ton plan en cas de pluie, la frontière et ses papiers, tes espoirs. Puis la mauvaise nouvelle, le train, et la soirée au coin du feu.",
+  "ck": "សរសេរអំពីការត្រៀមខ្លួនត្រឡប់ទៅភូមិ៖ កាបូប ផែនការបើភ្លៀង ព្រំដែន និងក្ដីសង្ឃឹម។ បន្ទាប់មក ដំណឹងអាក្រក់ ហើយយប់នៅក្បែរភ្លើង។",
+  "x": [
+   "លុបចោល",
+   "វង្វេង",
+   "ទេសចរណ៍"
+  ],
+  "n": {
+   "បើ": "« Si… » : បើ … នឹង …",
+   "សង្ឃឹមថា": "« Espérer que » : សង្ឃឹម + ថា.",
+   "ហ៊ាន": "Oser : ហ៊ាន + le verbe.",
+   "ពន្យារពេល": "ពន្យារពេល : plus tard. លុបចោល : jamais."
+  },
+  "p": [
+   [
+    [
+     "ខ្ញុំ[[ត្រៀមខ្លួន]]ធ្វើដំណើរទៅភូមិកំណើត។",
+     "Je me [[prépare]] à partir pour mon village natal."
+    ],
+    [
+     "ក្នុងកាបូបមាន[[ផែនទី]] ពិល និងអាវភ្លៀង។",
+     "Dans mon sac, il y a une [[carte]], une lampe et un imperméable."
+    ],
+    [
+     "[[បើ]]ភ្លៀង ខ្ញុំនឹងបោះតង់ក្នុងព្រៃ។",
+     "[[S']]il pleut, je planterai la tente dans la forêt."
+    ],
+    [
+     "នៅ[[ព្រំដែន]] ខ្ញុំត្រូវបង្ហាញ[[លិខិតឆ្លងដែន]]។",
+     "À la [[frontière]], je devrai montrer mon [[passeport]]."
+    ],
+    [
+     "ខ្ញុំ[[សង្ឃឹមថា]]គេចាំមុខខ្ញុំ។",
+     "J'[[espère qu']]on se souvient de mon visage."
+    ]
+   ],
+   [
+    [
+     "ប៉ុន្តែប្រធានប្រាប់ថា គេ[[ពន្យារពេល]]ការធ្វើដំណើរមួយខែ។",
+     "Mais le chef annonce qu'on [[reporte]] le voyage d'un mois."
+    ],
+    [
+     "រថភ្លើងចុងក្រោយចេញហើយ។ ខ្ញុំ[[ខក]]វា។",
+     "Le dernier train est parti. Je l'ai [[raté]]."
+    ],
+    [
+     "យប់នេះ នៅក្បែរ[[ភ្លើងជំរុំ]] ខ្ញុំ[[ស្រមៃ]]ឃើញផ្ទះយើង។",
+     "Ce soir, près du [[feu de camp]], j'[[imagine]] notre maison."
+    ],
+    [
+     "ទ្វារបើក។ ខ្ញុំមិន[[ហ៊ាន]]មើលថាអ្នកណាបើកវាទេ។",
+     "La porte s'ouvre. Je n'[[ose]] pas regarder qui l'a ouverte."
+    ]
+   ],
+   [
+    [
+     "ខែក្រោយ ខ្ញុំនឹងទៅ។ [[ប្រាកដ]]ណាស់។",
+     "Le mois prochain, j'irai. C'est [[sûr]]."
+    ]
+   ]
+  ]
+ },
+ "a2-11": {
+  "g": "Un discours",
+  "t": "Ce que je dis aux nouveaux",
+  "tk": "ពាក្យសម្រាប់ទាហានថ្មី",
+  "c": "À la Chapelle, on t'a demandé de parler aux jeunes recrues. Écris ton discours : l'école, les mauvaises notes, un maitre qui t'a laissé dessiner, la leçon que tu en as tirée. Donne ton dernier conseil. Puis raconte la question d'une recrue, à la fin.",
+  "ck": "សរសេរសុន្ទរកថាមួយសម្រាប់ទាហានថ្មី៖ សាលារៀន ពិន្ទុអាក្រក់ គ្រូរបស់អ្នក កំហុស និងដំបូន្មានចុងក្រោយ។ បន្ទាប់មក សរសេរអំពីសំណួររបស់ទាហានម្នាក់។",
+  "x": [
+   "ទេពកោសល្យ",
+   "បុគ្គលិក",
+   "មោទនភាព"
+  ],
+  "n": {
+   "បណ្ដោយឲ្យ": "Laisser faire : បណ្ដោយឲ្យ + la personne + le verbe. បង្ខំ : obliger.",
+   "បង្ខំ": "Obliger : បង្ខំឲ្យ. Laisser faire : បណ្ដោយឲ្យ.",
+   "ប៉ុណ្ណោះ": "« Ne… que » : តែ … ប៉ុណ្ណោះ.",
+   "ពេល": "Raconter une vie : ពេល … អាយុ …, puis ក្រោយមក."
+  },
+  "p": [
+   [
+    [
+     "[[ពេល]]ខ្ញុំអាយុដប់ឆ្នាំ ខ្ញុំរៀនមិនពូកែទេ។",
+     "[[Quand]] j'avais dix ans, je n'étais pas {h:bon¦bonne} élève."
+    ],
+    [
+     "ខ្ញុំបាន[[ពិន្ទុ]]អាក្រក់ ហើយខ្ញុំចង់[[បោះបង់]]។",
+     "J'avais de mauvaises [[notes]], et je voulais [[abandonner]]."
+    ],
+    [
+     "គ្រូមិន[[បង្ខំ]]ខ្ញុំទេ គាត់[[បណ្ដោយឲ្យ]]ខ្ញុំគូររូប។",
+     "Mon maitre ne m'a pas {h:[[forcé]]¦[[forcée]]}, il m'a [[laissé]] dessiner."
+    ],
+    [
+     "[[ក្រោយមក]] ខ្ញុំយល់ថា [[កំហុស]]ក៏ជាគ្រូដែរ។",
+     "[[Plus tard]], j'ai compris que les [[erreurs]] aussi sont des maitres."
+    ],
+    [
+     "ខ្ញុំដួលប្រាំពីរដង ហើយក្រោកប្រាំបីដង។",
+     "Je suis {h:tombé¦tombée} sept fois, et je me suis {h:relevé¦relevée} huit fois."
+    ]
+   ],
+   [
+    [
+     "ក្នុង[[អាជីព]]របស់ខ្ញុំ ខ្ញុំខ្លាចតែរឿងមួយ[[ប៉ុណ្ណោះ]]៖ ភ្លេចអ្នកដែលជួយខ្ញុំ។",
+     "Dans ma [[carrière]], je n'ai peur [[que]] d'une chose : oublier ceux qui m'ont aidé."
+    ],
+    [
+     "ដូច្នេះ សូម[[ជួយជ្រោមជ្រែង]]គ្នា។",
+     "Alors, [[soutenez]]-vous les uns les autres."
+    ],
+    [
+     "នេះជា[[ដំបូន្មាន]]ចុងក្រោយ៖ សរសេរឈ្មោះគ្រួសារអ្នកក្នុងសៀវភៅមួយ។",
+     "Voici mon dernier [[conseil]] : écrivez le nom de vos proches dans un carnet."
+    ]
+   ],
+   [
+    [
+     "ទាហានម្នាក់សួរថ្ងៃ[[កំណើត]]របស់ខ្ញុំ។",
+     "Une recrue m'a demandé ma date de [[naissance]]."
+    ],
+    [
+     "ខ្ញុំញញឹម ហើយខ្ញុំបើកសៀវភៅ។",
+     "J'ai souri, et j'ai ouvert mon carnet."
+    ]
+   ]
+  ]
+ },
+ "a2-12": {
+  "g": "Un carnet de terrain",
+  "t": "La dernière page",
+  "tk": "ទំព័រចុងក្រោយ",
+  "c": "Demain, vous passerez le mur du Scarabée. Ce soir, écris ce que tu vois : le désert, l'eau, la poussière, les bêtes, le panneau. Plante quelque chose avant de partir. Puis tourne la page, et écris la liste de ce que tu ne dois pas oublier.",
+  "ck": "យប់នេះ សរសេរអ្វីដែលអ្នកឃើញ៖ វាលខ្សាច់ ទឹក ធូលី សត្វ និងផ្លាកនៅមុខជញ្ជាំង។ ដាំអ្វីមួយមុនពេលទៅ។ បន្ទាប់មក សរសេរបញ្ជីអ្វីដែលអ្នកមិនត្រូវភ្លេច។",
+  "x": [
+   "ដំរី",
+   "ចោត",
+   "រលក"
+  ],
+  "n": {
+   "កាន់តែ": "« De plus en plus » : កាន់តែ + l'adjectif.",
+   "ចុះ": "Vers le bas : ថយចុះ. Vers le haut : កើនឡើង.",
+   "ឡើង": "Vers le haut : កើនឡើង. Vers le bas : ថយចុះ.",
+   "ហាមឃាត់": "L'interdiction écrite : ហាមឃាត់ការ + le verbe."
+  },
+  "p": [
+   [
+    [
+     "នៅ[[វាលខ្សាច់]]នេះ អាកាសធាតុ[[កាន់តែ]]ក្ដៅ។",
+     "Dans ce [[désert]], il fait [[de plus en plus]] chaud."
+    ],
+    [
+     "ទឹកថយ[[ចុះ]] ហើយធូលីកើន[[ឡើង]]។",
+     "L'eau [[baisse]], et la poussière [[augmente]]."
+    ],
+    [
+     "[[ពស់]]គេងក្រោមថ្ម ហើយអណ្ដើកដើរយឺតៗ។",
+     "Le [[serpent]] dort sous une pierre, et la tortue marche lentement."
+    ],
+    [
+     "នៅមុខជញ្ជាំងធំ មានផ្លាកមួយ៖ «[[ហាមឃាត់]]ការចូល»។",
+     "Devant le grand mur, il y a un panneau : « Entrée [[interdite]] »."
+    ],
+    [
+     "ស្អែក យើងនឹងចូល។",
+     "Demain, nous entrerons."
+    ]
+   ],
+   [
+    [
+     "មុនពេលទៅ ខ្ញុំដាំ[[គ្រាប់ពូជ]]មួយក្នុងដី។",
+     "Avant de partir, j'ai planté une [[graine]] dans la terre."
+    ],
+    [
+     "ប្រហែលជាវានឹង[[លូតលាស់]] ប្រហែលជាអត់។",
+     "Peut-être qu'elle [[poussera]], peut-être pas."
+    ],
+    [
+     "ដើមឈើត្រូវការ[[ឫស]] ហើយមនុស្សត្រូវការផ្ទះ។",
+     "Un arbre a besoin de [[racines]], et les gens ont besoin d'une maison."
+    ]
+   ],
+   [
+    [
+     "ទំព័រចុងក្រោយ៖ អ្វីដែលខ្ញុំមិនត្រូវភ្លេច។",
+     "Dernière page : ce que je ne dois pas oublier."
+    ],
+    [
+     "ទន្លេដែល[[ជ្រៅ]]។ កាំជណ្ដើរប្រាំពីរ។ ចម្រៀងម្ដាយ។",
+     "Le fleuve [[profond]]. Les sept marches. La chanson de maman."
+    ],
+    [
+     "យប់ដែល[[ស្ងប់ស្ងាត់]] ក្រោមផ្កាយ។",
+     "Les nuits [[paisibles]], sous les étoiles."
+    ],
+    [
+     "ហើយប្អូន។ ប្អូនមុនគេ។",
+     "Et toi. Toi d'abord."
+    ]
+   ]
+  ]
  }
 }

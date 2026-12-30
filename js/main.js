@@ -35,7 +35,7 @@ import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
 import { ngReady, ngChild, ngChar, ngArm, lateCape, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
 import { letterView } from './letter.js';
-import { peView, peOf, peOpen, peSt, peDraft, peWords, peUnits, peCount, peBook, PE_COL } from './pe.js';
+import { peView, peOf, peTitle, peOpen, peSt, peDraft, peWords, peUnits, peCount, peBook, PE_COL } from './pe.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
 import { setPortUI, voyPoster, discover, act3HTML, wireAct3, portView, portCard, boardLine, voyDue, sail } from './port.js';
@@ -347,7 +347,7 @@ function attente(c) {
   const su = (D.sea || []).find(u => seaOpen(c, u) && !unitDone(c, u)), sq = su?.quests.find(q => !questDone(c, su, q));   // l'escale ouverte et pas finie
   if (su) out.map.push({ ic: 'g_lighthouse', col: '#7fc3d9', t: `Escale ${su.sea} : ${sq ? sq.title : eliteDone(c, su) ? fac(c, D.dungeons[dungeonOf(c, su)].name) : fac(c, su.elite.name)}`, s: sq ? 'La quête suivante t\'attend.' : eliteDone(c, su) ? 'Le donjon de l\'escale est ouvert.' : 'L\'ennemi d\'élite t\'attend.', b: 'Voir', go: () => { ngAct = 3; unitView(su.id); } });
   const nl = !su && c.voy && !c.voy.run && legNext(c); if (nl && legN(c)) out.map.push({ ic: 'g_sailboat', col: '#7fc3d9', t: `Cap sur la croix n° ${nl.id}`, s: 'Le navire est prêt à partir vers une nouvelle escale.', b: 'Voir', go: () => { ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); } });
-  const pu = [su, curUnit(c)].find(u => u?.quests && peOpen(c, u) && !peSt(c, u)); if (pu) out.map.push({ ic: 'w_quill_scroll', col: PE_COL, t: `À écrire : ${peOf(pu).t}`, s: peDraft(c, pu) ? 'Ton brouillon t\'attend.' : `Une production écrite, ${pu.code}.`, b: 'Écrire', go: () => openPE(pu) });
+  const pu = [su, curUnit(c)].find(u => u?.quests && peOpen(c, u) && !peSt(c, u)); if (pu) out.map.push({ ic: 'w_quill_scroll', col: PE_COL, t: `À écrire : ${peTitle(c, pu)}`, s: peDraft(c, pu) ? 'Ton brouillon t\'attend.' : `Une production écrite, ${pu.code}.`, b: 'Écrire', go: () => openPE(pu) });
   const vd = voyDue(c)[0]; if (vd) out.map.push({ ic: 'g_anchor', col: '#7fc3d9', t: vd, s: c.voy ? 'Sur la carte de l\'acte 3.' : 'Derrière le Bastion, au bord de la mer.', b: 'Voir', go: () => { ngAct = c.voy ? 3 : 2; tab = 'map'; hub(); $(c.voy ? '.vyrank' : '[data-voy0]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
@@ -1770,7 +1770,7 @@ const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classL
 // La production écrite : facultative, elle s'ouvre avec la dernière quête et n'arrête jamais le chemin
 function peStep(c, u) {
   if (!peOf(u)) return ''; const on = peOpen(c, u), st = peSt(c, u), n = peWords(u).length;
-  return stepHTML('data-pe', { nd: st ? okNd() : icon('w_quill_scroll', { frame: false, size: 22, color: PE_COL }), st: st ? 'ok' : on ? 'now' : 'off', col: PE_COL, dis: !on, tag: 'Production écrite', title: esc(peOf(u).t), sub: st ? 'Écrite · à relire et à réécouter' : peDraft(c, u) ? 'Ton brouillon t\'attend' : on ? `${esc(peOf(u).g)} · ${n} mots à placer` : u.letter ? 'Rends-lui d\'abord ses mots' : 'Termine toutes les quêtes', right: st ? starsHTML(st) : on ? '' : lockNd() });
+  return stepHTML('data-pe', { nd: st ? okNd() : icon('w_quill_scroll', { frame: false, size: 22, color: PE_COL }), st: st ? 'ok' : on ? 'now' : 'off', col: PE_COL, dis: !on, tag: 'Production écrite', title: esc(peTitle(c, u)), sub: st ? 'Écrite · à relire et à réécouter' : peDraft(c, u) ? 'Ton brouillon t\'attend' : on ? `${esc(peOf(u).g)} · ${n} mots à placer` : u.letter ? 'Rends-lui d\'abord ses mots' : 'Termine toutes les quêtes', right: st ? starsHTML(st) : on ? '' : lockNd() });
 }
 function unitView(id) {
   if (id.startsWith('r-')) return raidView(id.slice(2));
@@ -4502,7 +4502,7 @@ async function openPE(u, book = false) {
   const p = c.pe[(u.ng && !u.sea ? 'n:' : '') + u.id], base = rewardXP(u, 'text'), xp = !old ? base * fightMult(r.st) : r.st > old ? base * (fightMult(r.st) - fightMult(old)) : base * .15 * dayShare(c, 'pe'), ins = old < 3 && r.st >= 3 ? 1 : 0;
   p.st = Math.max(old, r.st); p.n++; c.insignia += ins; const mats = old ? {} : giveMats(c, { scroll: 2 }), [n, t] = peCount(c); saveLocal();
   sceneArt = artOf(c, u);
-  await results({ title: peOf(u).t, stars: r.st, xp: Math.round(xp), copper: old ? 10 : 30 * r.st * (u.sea ? D.units.length + D.sea.indexOf(u) + 1 : D.units.indexOf(u) + 1), msg: `<div class="flawless">📜 <b>${old ? 'Ta page est réécrite.' : 'Une page de plus dans ton Carnet.'}</b> ${r.ok} mot${r.ok > 1 ? 's' : ''} juste${r.ok > 1 ? 's' : ''} sur ${r.n} du premier coup.${old ? '' : ` ${n} texte${n > 1 ? 's' : ''} écrit${n > 1 ? 's' : ''} sur ${t}.`}</div>` + tokMsg(0, mats, ins) });
+  await results({ title: peTitle(c, u), stars: r.st, xp: Math.round(xp), copper: old ? 10 : 30 * r.st * (u.sea ? D.units.length + D.sea.indexOf(u) + 1 : D.units.indexOf(u) + 1), msg: `<div class="flawless">📜 <b>${old ? 'Ta page est réécrite.' : 'Une page de plus dans ton Carnet.'}</b> ${r.ok} mot${r.ok > 1 ? 's' : ''} juste${r.ok > 1 ? 's' : ''} sur ${r.n} du premier coup.${old ? '' : ` ${n} texte${n > 1 ? 's' : ''} écrit${n > 1 ? 's' : ''} sur ${t}.`}</div>` + tokMsg(0, mats, ins) });
   sceneArt = null; back();
 }
 // Une lettre : au fond du donjon, on lui rend ses mots (js/letter.js), puis l'histoire continue

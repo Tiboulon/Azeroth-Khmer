@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.154.0 — Productions écrites : l'acte 2
+*30 décembre 2026*
+
+- Douze textes de plus, un par unité de l'acte 2 : un récit de vie, une petite annonce, une recette, un article de journal, un tract, un discours…
+- Ils suivent la leçon : « depuis », « à condition que », « même si », « ça me rend », les paroles rapportées, « de plus en plus ».
+- Et l'histoire du Carnet continue, jusqu'à la dernière page, la veille du mur du Scarabée.
+- En Hardcore, le titre, la consigne et le texte sont en khmer, sans traduction, et tu n'as qu'une copie.
+
 ## 0.153.0 — Les productions écrites
 *30 décembre 2026*
 

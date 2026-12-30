@@ -17,6 +17,7 @@ const cut = s => s.split(/\[\[(.*?)\]\]/), plain = s => s.replace(/\[\[(.*?)\]\]
 export const peKey = u => (u.ng && !u.sea ? 'n:' : '') + u.id;
 export const peOf = u => D.pe?.[peKey(u)] || null;
 export const peSt = (c, u) => c.pe?.[peKey(u)]?.st || 0;
+export const peTitle = (c, u) => { const E = peOf(u); return modeOf(c) === 'hard' && E.tk || E.t; };   // en Hardcore, le titre aussi est en khmer
 export const peDraft = (c, u) => !!c.pe?.[peKey(u)]?.d;
 export const peWords = u => peOf(u).p.flat().flatMap(l => cut(l[0]).filter((_, i) => i % 2));
 // Ouverte quand les quêtes sont faites ; à l'acte 2, après la lettre, puisqu'on y répond
@@ -57,7 +58,7 @@ export function peView(c, u, { read = false } = {}) {
       return `<span class="ltl peds" data-s="${n}">${body}${t ? `<span class="tr">${esc(t)}</span>` : ''}${f ? `<span class="ltfr" data-trtxt>${f}</span>` : ''}</span>`;
     };
     const L = [...miss].filter(([j]) => lock[j]), lex = new Map(u.lexicon.map(([a, b]) => [a, b]));
-    $e('.ltpaper').innerHTML = `<div class="ltnum pedg"><span data-ui>${hard ? 'Production écrite' : esc(E.g)}</span>${canonBtn('pe', '', '', { kinds: 'o' })}</div><h3 class="pedt" data-trtxt>${esc(E.t)}</h3>
+    $e('.ltpaper').innerHTML = `<div class="ltnum pedg"><span data-ui>${hard ? 'Production écrite' : esc(E.g)}</span>${canonBtn('pe', '', '', { kinds: 'o' })}</div><h3 class="pedt" data-trtxt>${esc(peTitle(c, u))}</h3>
       ${stage < 3 ? `<p class="pedc" data-trtxt>${hard && E.ck ? `<span class="km">${esc(E.ck)}</span>` : esc(frOf(c, fac(c, E.c)))}</p>${hard ? '' : '<p class="pedh">Touche une phrase pour la voir en français.</p>'}` : ''}
       ${E.p.map(p => `<div class="pedl ${wide ? 'wide' : ''}">${p.map(line).join('')}</div>`).join('')}
       ${stage === 3 && !read && L.length ? `<div class="pedr"><b class="pedrt" data-ui>À retenir</b>${L.map(([j, w]) => `<div class="pedx"><span><s class="km">${esc(w)}</s> → <b class="km">${esc(W[j])}</b>${lex.get(W[j]) && !hard ? ` <em>${esc(lex.get(W[j]))}</em>` : ''}</span>${E.n?.[W[j]] && !hard ? `<small>${esc(E.n[W[j]])}</small>` : ''}</div>`).join('')}</div>` : ''}`;
@@ -107,6 +108,6 @@ export const peAll = () => [...D.units, ...(D.base?.units === D.units ? [] : D.s
 export function peBook(c, open, back) {
   const L = peUnits(c).reverse(), [n, t] = peCount(c), quit = () => { shut(); back(); };
   frame({ b: '#4f9f7f' }, 'Le Carnet', `<p class="crask"><span data-ui>${n < t ? `${n} texte${n > 1 ? 's' : ''} sur ${t}. Chaque unité dont les quêtes sont finies t'en ouvre un.` : 'Tous tes textes sont écrits. Relis-les, écoute-les, ou réécris-les pour de meilleures étoiles.'}</span></p>
-    <div class="pedbk">${L.map(u => { const st = peSt(c, u); return `<button class="crybar" data-pe="${u.id}">${quill(32, st ? '#e8d3a0' : PE_COL)}<span class="grow"><b>${esc(peOf(u).t)}</b><span class="small muted">${esc(u.code)} · ${esc(peOf(u).g)}${peDraft(c, u) ? ' · brouillon' : ''}</span></span>${st ? `<span class="vyst">${'★'.repeat(st)}<i>${'★'.repeat(3 - st)}</i></span>` : '<em class="bnew">!</em>'}</button>`; }).join('') || '<p class="small muted center">Termine les quêtes d\'une unité pour écrire ta première page.</p>'}</div>`, quit);
+    <div class="pedbk">${L.map(u => { const st = peSt(c, u); return `<button class="crybar" data-pe="${u.id}">${quill(32, st ? '#e8d3a0' : PE_COL)}<span class="grow"><b data-trtxt>${esc(peTitle(c, u))}</b><span class="small muted">${esc(u.code)} · ${esc(peOf(u).g)}${peDraft(c, u) ? ' · brouillon' : ''}</span></span>${st ? `<span class="vyst">${'★'.repeat(st)}<i>${'★'.repeat(3 - st)}</i></span>` : '<em class="bnew">!</em>'}</button>`; }).join('') || '<p class="small muted center">Termine les quêtes d\'une unité pour écrire ta première page.</p>'}</div>`, quit);
   $$('[data-pe]').forEach(b => b.onclick = () => { shut(); open(D.unitById[b.dataset.pe] || D.sea.find(u => u.id === b.dataset.pe)); });
 }
