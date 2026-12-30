@@ -103,6 +103,9 @@ for a in ids:
             bad.append(f"echo.json : le couple {a}>{b} manque ou est incomplet")
 if len({p['name'] for p in EC['pairs'].values()}) != len(ids) * (len(ids) - 1):
     bad.append('echo.json : deux couples portent le même nom')
+# une bataille ne doit jamais se payer elle-même : les coffres de guerre ne donnent pas de jetons
+bad += [f"data/wow/pvp.json : le coffre de {b['name']} donne des jetons de bataille" for b in json.load(open(os.path.join(ROOT, 'data/wow/pvp.json'), encoding='utf-8'))['bgs'] if any(x.get('tok') for x in b.get('chest', {}).get('pick', []))]
+
 # translittération sans trou, avec le découpage de l'app (tools/translit.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from translit import holes  # noqa: E402

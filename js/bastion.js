@@ -95,8 +95,8 @@ export function cryView(c, back = () => UI.building('barracks')) {
 export async function shoutCry(c, names) {
   const x = cryOf(c); if (!x) return; const d = document.createElement('div'); d.className = 'cryshout';
   d.innerHTML = `<div><span class="small">${esc(c.name)}</span><b class="km">${x.km}</b>${c.opts?.translit && !hard(c) ? `<span class="tr">${esc(translit(x.km))}</span>` : ''}<span class="small cryall">${names.map(esc).join(' et ')} ${names.length > 1 ? 'reprennent' : 'reprend'} ton cri · ${esc(x.eff)}</span></div>`;
-  document.body.append(d); sfx('horn'); let end; const over = new Promise(r => { end = r; }); d.onclick = () => end();
-  (async () => { speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); await voiceEnd(900); if (!d.isConnected) return; d.classList.add('all'); sfx('cheer'); speak(x.km, { voice: c.sex === 'f' ? 'm' : 'f' }); await voiceEnd(900); end(); })();
+  document.body.append(d); sfx('drums'); let end; const over = new Promise(r => { end = r; }); d.onclick = () => end();
+  (async () => { await wait(560); if (!d.isConnected) return; speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); await voiceEnd(900); if (!d.isConnected) return; d.classList.add('all'); sfx('cheer'); speak(x.km, { voice: c.sex === 'f' ? 'm' : 'f' }); await voiceEnd(900); end(); })();
   await Promise.race([over, wait(5200)]); d.remove();
 }
 export function cryMods(c, mods, team) {

@@ -308,6 +308,9 @@ def bastion():
             for x in o: walk(x, ctx)
     for key, ctx in (('rules', 'Livre des règles'), ('reward', 'Récompenses du jour et de la semaine'), ('post', 'Lettres'), ('books', 'Livres interdits'), ('exped', 'Expéditions'), ('haggle', 'Marchandage'), ('cries', 'Cris de ralliement'), ('war', 'Table de guerre'), ('dice', 'Dés menteurs'), ('race', 'Course'), ('rev', 'Revanche')): walk(B[key], ctx)
     out += [(B['dice']['bid']['3x4'], 'Annonce aux dés : trois dés montrent un 4', 'Dés menteurs'), (B['haggle']['price']['65'], 'Je demande 65 pièces d\'argent.', 'Marchandage')]
+    K = B['market']   # Hôtel des ventes : les phrases de la vendeuse, et un exemple d'échange par ressource (les autres ne changent que de nombre)
+    walk({k: K[k] for k in ('hello', 'yes', 'no', 'want')}, 'Hôtel des ventes')
+    out += [(K['say'][p][q], f, 'Hôtel des ventes') for p, q, f in (('stone>wood', '15>5', '15 pierres contre 5 bois !'), ('iron>stone', '20>10', '20 fers contre 10 pierres !'), ('scroll>wood', '3>1', '3 parchemins contre 1 bois !'), ('wood>scroll', '10>20', '10 bois contre 20 parchemins !'))]
     M = J('wow/mine.json')
     out += [(x['k'], x['fr'], 'Mine aux erreurs : kobolds') for L in M['say'].values() if isinstance(L, list) for x in L] + [(x['km'], x['fr'], 'Mine aux erreurs') for x in M['floors'] + M['finds']]
     S = J('wow/souls.json')

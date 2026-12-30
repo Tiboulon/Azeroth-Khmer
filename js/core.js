@@ -374,6 +374,24 @@ function burpBuf(A) {
   if (peak) for (let i = 0; i < n; i++) d[i] /= peak;
   return b;
 }
+// Grognement d'ours : le même principe, plus grave, plus long, la gueule qui s'ouvre puis se referme
+function growlBuf(A) {
+  const sr = 22050, dur = .95, n = Math.floor(sr * dur), b = A.createBuffer(1, n, sr), d = b.getChannelData(0), F = [[210, .5, 1], [480, .45, .7], [1050, .5, .3]].map(([f, w, g]) => ({ f, w, g, y1: 0, y2: 0 }));
+  let ph = 1, jit = 1, pulse = 0, air = 0, dc = 0, peak = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i / n, open = Math.sin(Math.PI * Math.min(1, x * 1.15)), f0 = 40 + 34 * open;
+    ph += f0 * jit / sr; if (ph >= 1) { ph -= 1; jit = rnd(.72, 1.35); pulse = rnd(.6, 1); }
+    pulse *= 1 - 300 / sr; air += ((Math.random() * 2 - 1) - air) * .3;
+    const src = pulse * (.6 + 1.1 * Math.abs(air)) + air * .25; dc += (src - dc) * .003; const e = src - dc; let y = 0;
+    for (const q of F) { const f = q.f * (1 + .45 * open), w = 2 * Math.PI * f / sr, r = Math.exp(-Math.PI * f * q.w / sr), v = (1 - r) * e + 2 * r * Math.cos(w) * q.y1 - r * r * q.y2; q.y2 = q.y1; q.y1 = v; y += v * q.g * 6; }
+    d[i] = Math.tanh(y * 1.8) * Math.min(1, x / .1) * (x > .6 ? Math.pow((1 - x) / .4, 1.3) : 1); peak = Math.max(peak, Math.abs(d[i]));
+  }
+  if (peak) for (let i = 0; i < n; i++) d[i] /= peak;
+  return b;
+}
+// Tambour de guerre : le grave, et la peau qui claque dans les médiums (un haut-parleur de téléphone ne rend pas le grave)
+const drum = (A, o, t, k = 1) => { tone(A, o, t, 92, { type: 'sine', dur: .3, vol: .24 * k, att: .004, to: 48 }); tone(A, o, t, 330, { type: 'triangle', dur: .16, vol: .13 * k, att: .003, to: 190, partials: [[1, 1], [1.59, .5], [2.3, .25]] }); noiseLayer(A, o, t, { dur: .1, vol: .2 * k, f: 750, q: .7, att: .003, rel: .07 }); };
+const lower = (A, o, k) => { const g = A.createGain(); g.gain.value = k; g.connect(o); return g; };
 const FX = {
   ok: (A, o, t) => { tone(A, o, t, 784, { partials: RONEAT, dur: .35 }); tone(A, o, t + .07, 1046, { partials: RONEAT, dur: .4, vol: .1 }); },
   rail: (A, o, t) => { noiseLayer(A, o, t, { dur: .95, vol: .12, f: 150, to: 260, q: .8, att: .12, rel: .3 }); [0, .09, .29, .38, .58, .67, .84].forEach((d, i) => { thud(A, o, t + d, { vol: .11, f: 120 }); metal(A, o, t + d, { base: 1500 + (i % 2) * 260, vol: .035, dec: .07 }); }); },
@@ -429,11 +447,31 @@ const FX = {
   roar: (A, o, t) => { crowd(A, o, t, { dur: 1.6, vol: .11, att: .45, rel: .8 }); [0, .18].forEach(d => grunt(A, o, t + d + rnd(0, .1), { vol: .07, dur: .5, fall: 1.1, form: [[560, 1], [950, .6]] })); },
   cheer: (A, o, t) => { crowd(A, o, t, { dur: 1.9, vol: .1, bands: [[600, .8], [1300, 1], [2600, .6], [4200, .25]], att: .25, rel: 1, rise: 1.25 }); for (let i = 0; i < 16; i++) hiss(A, o, t + .25 + rnd(0, 1.3), { dur: .035, vol: rnd(.05, .11), f: rnd(1200, 2400), q: 2.5 }); FX.win(A, o, t + .15); },
   horn: (A, o, t) => { horn(A, o, t, 110, .75); horn(A, o, t + .66, 165, 1.15); },
+  // le départ d'une bataille : le même cor, mais au loin et plus court. Il ne sonne qu'une fois par bataille
+  hornfar: (A, o, t) => { const lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.connect(o); horn(A, lp, t, 110, .42, .05); horn(A, lp, t + .34, 165, .8, .05); },
+  // le cri de ralliement : deux coups de tambour et des boucliers frappés, finis avant que la voix khmère commence
+  drums: (A, o, t) => { [[0, 1], [.2, .75], [.4, 1.1]].forEach(([d, k]) => { drum(A, o, t + d, k); }); [.4, .425].forEach(d => metal(A, o, t + d, { base: rnd(1500, 1900), vol: .07, dec: .14 })); },
+  // le moment clé : le temps se suspend, un cœur qui bat et un souffle qui se retient
+  keytime: (A, o, t) => { [0, .17, .74, .91].forEach((d, i) => tone(A, o, t + d, i % 2 ? 58 : 66, { type: 'sine', dur: .24, vol: i % 2 ? .16 : .24, att: .012, to: 42, partials: [[1, 1], [2, .4], [5.2, .16]] })); noiseLayer(A, o, t, { dur: 1.2, vol: .09, f: 600, to: 1700, q: 1.4, att: .7, rel: .4 }); tone(A, o, t + .1, 880, { type: 'sine', dur: 1.2, vol: .026, att: .5, partials: [[1, 1], [1.5, .6]] }); },
+  // l'ordre lancé à l'escouade : une voix brève, un coup de tambour, la course
+  order: (A, o, t) => { grunt(A, o, t, { vol: .16, dur: .22, fall: .9 }); drum(A, o, t + .2, .9); for (let i = 0; i < 7; i++) thud(A, o, t + .3 + i * .075 + rnd(0, .02), { vol: .07 + i * .012, f: rnd(120, 160) }); FX.whoosh(A, lower(A, o, .4), t + .55); },
+  drink: (A, o, t) => { tone(A, o, t, 420, { type: 'sine', dur: .06, vol: .14, to: 900, att: .003 }); [.16, .3, .43].forEach((d, i) => tone(A, o, t + d, 210 + i * 45, { type: 'sine', dur: .1, vol: .11, to: 360 + i * 60, att: .015 })); FX.heal(A, lower(A, o, .8), t + .5); },
+  // les neuf sorts du moment clé : chacun sa matière
+  k_warrior: (A, o, t) => { FX.whoosh(A, lower(A, o, .7), t); FX.bash(A, o, t + .26); tone(A, o, t + .27, 62, { type: 'sine', dur: .5, vol: .18, att: .004, to: 36 }); metal(A, o, t + .28, { base: 620, vol: .22, dec: .6 }); },
+  k_rogue: (A, o, t) => { [0, .13].forEach(d => { noiseLayer(A, o, t + d, { dur: .12, vol: .22, f: 2600, to: 6800, q: 1.6, att: .02, rel: .07 }); metal(A, o, t + d + .05, { base: 3300, vol: .1, dec: .16 }); }); thud(A, o, t + .27, { vol: .3, f: 105 }); noiseLayer(A, o, t + .27, { dur: .16, vol: .12, f: 700, to: 260, q: .7, att: .004, rel: .12 }); },
+  k_mage: (A, o, t) => { noiseLayer(A, o, t, { dur: 1.5, vol: .13, f: 900, to: 2200, q: 1.1, att: .3, rel: .8, wob: .5, wobF: 4 }); for (let i = 0; i < 9; i++) { const d = .12 + i * .13 + rnd(0, .05); tone(A, o, t + d, rnd(2000, 3700), { partials: BELL, dur: .28, vol: .035 }); hiss(A, o, t + d, { dur: .04, vol: .07, f: 5200, q: 2 }); } },
+  k_warlock: (A, o, t) => { tone(A, o, t, 164, { type: 'sawtooth', dur: 1.1, vol: .075, to: 58, att: .12, partials: [[1, 1], [1.06, .8], [3, .3]] }); noiseLayer(A, o, t, { dur: 1.1, vol: .34, f: 1700, to: 320, q: 3, att: .15, rel: .6, wob: .5, wobF: 9 }); [.62, .74, .86].forEach((d, i) => tone(A, o, t + d, 330 + i * 90, { type: 'sine', dur: .5, vol: .075, att: .05 })); },
+  k_paladin: (A, o, t) => { FX.whoosh(A, lower(A, o, .45), t); thud(A, o, t + .24, { vol: .36, f: 100 }); tone(A, o, t + .24, 392, { partials: BELL, dur: 1.5, vol: .095, att: .004 }); [784, 988, 1175].forEach((f, i) => tone(A, o, t + .3 + i * .05, f, { type: 'sine', dur: 1, vol: .045, att: .06 })); },
+  k_priest: (A, o, t) => { [[0, [262, 330, 392, 523]], [.5, [294, 370, 440, 587]]].forEach(([d, L]) => L.forEach(f => tone(A, o, t + d, f, { type: 'sine', dur: 1.15, vol: .055, att: .28, partials: [[1, 1], [2, .3], [3, .1]] }))); [1318, 1568, 2093].forEach((f, i) => tone(A, o, t + .7 + i * .12, f, { partials: BELL, dur: .7, vol: .025 })); },
+  k_shaman: (A, o, t) => { noiseLayer(A, o, t, { dur: 1, vol: .3, f: 190, to: 80, q: .7, type: 'lowpass', att: .06, rel: .7, wob: .5, wobF: 13 }); noiseLayer(A, o, t, { dur: .9, vol: .3, f: 620, to: 300, q: .9, att: .05, rel: .6, wob: .6, wobF: 17 }); [.05, .19, .27].forEach((d, i) => { thud(A, o, t + d, { vol: .28 - i * .06, f: 84 + i * 14 }); hiss(A, o, t + d, { dur: .09, vol: .3, f: 1100 + i * 400, q: .8 }); }); for (let i = 0; i < 7; i++) hiss(A, o, t + .35 + rnd(0, .5), { dur: .03, vol: rnd(.04, .08), f: rnd(900, 2400), q: 3 }); },
+  k_hunter: (A, o, t) => { tone(A, o, t, 196, { type: 'triangle', dur: .22, vol: .2, att: .002, to: 150, partials: [[1, 1], [2.02, .5], [3.05, .25]] }); noiseLayer(A, o, t + .03, { dur: .24, vol: .24, f: 3200, to: 1300, q: 2, att: .03, rel: .18 }); thud(A, o, t + .27, { vol: .26, f: 130 }); [1175, 1760, 2349].forEach((f, i) => tone(A, o, t + .28 + i * .04, f, { partials: BELL, dur: .5, vol: .05 })); },
+  k_druid: (A, o, t) => { const src = A.createBufferSource(), lp = A.createBiquadFilter(), g = A.createGain(); src.buffer = growlBuf(A); lp.type = 'lowpass'; lp.frequency.value = 1100; g.gain.value = .105; src.connect(lp).connect(g).connect(o); src.start(t); [.62, .7, .78].forEach(d => noiseLayer(A, o, t + d, { dur: .13, vol: .15, f: 2600, to: 900, q: 1.5, att: .01, rel: .1 })); thud(A, o, t + .7, { vol: .24, f: 100 }); },
   sheep: (A, o, t) => { FX.spell(A, o, t); noiseLayer(A, o, t + .08, { dur: .45, vol: .12, f: 900, to: 3800, q: 3, att: .03, rel: .35 }); [0, .07, .15].forEach(d => tone(A, o, t + .12 + d, 1300 + d * 3000, { type: 'sine', dur: .25, vol: .04 })); }
 };
 // test : rendu hors ligne d'un bruitage (OfflineAudioContext)
 if (typeof window !== 'undefined') window.__azkFX = (A, out, t, k) => FX[k](A, out, t);
 export function sfx(kind, delay = 0, pan = 0, vol = 1) {
+  window.__azkSfx?.(kind);   // tests automatiques
   try {
     const A = audioCtx(); if (!A) return;
     let out = sfxBus(); if (vol !== 1) { const g = A.createGain(); g.gain.value = vol; g.connect(out); out = g; } if (pan && A.createStereoPanner) { const p = A.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }

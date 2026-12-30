@@ -1510,10 +1510,12 @@
       "cp": 90
      },
      {
-      "ic": "token",
-      "col": "#ffd24a",
-      "name": "2 jetons de bataille",
-      "tok": 2
+      "ic": "wood",
+      "col": "#c08a4a",
+      "name": "Chargement de bois",
+      "mats": {
+       "wood": 8
+      }
      }
     ]
    }

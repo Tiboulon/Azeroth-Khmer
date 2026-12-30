@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.148.0 — L'Hôtel des ventes
+*30 décembre 2026*
+
+- **L'Hôtel des ventes** ouvre au Bastion, dès le niveau 2 de l'Hôtel de garnison (ou de la Grande hutte). Bois, pierre, fer et parchemins s'y échangent entre eux, jamais contre des pièces. Le bois est rare, il coute plus cher : 3 ressources pour 1 bois. Le reste s'échange à 2 pour 1.
+- **La demande du jour.** Tixie, la commissaire-priseuse, cherche chaque jour une ressource et le dit en khmer. Comprends laquelle, et elle la paie mieux jusqu'à minuit. Elle annonce aussi chaque échange en khmer : de quoi réviser les nombres.
+- **Coffre du Goulet : plus de batailles sans fin.** Les 2 jetons au choix payaient les deux batailles suivantes. Ils laissent la place à un chargement de 8 bois. Un jeton ne se gagne qu'en apprenant.
+- **Champs de bataille : un seul coup de cor**, au départ, plus court et plus lointain. Le cri de ralliement a ses tambours, le moment clé son cœur qui bat, l'ordre à l'escouade et la potion leur propre bruit, et chacun des neuf sorts le sien.
+- **Fiche d'un plat :** sur iPhone, l'image disparaissait en faisant défiler la fenêtre. Le montage en cause est retiré, là et dans les autres fenêtres du même genre.
+- Bâtiment trop cher ? Un bouton mène de la fiche du bâtiment à l'Hôtel des ventes.
+
 ## 0.147.0 — Métiers, bulles et écurie
 *30 décembre 2026*
 

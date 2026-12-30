@@ -15,6 +15,7 @@ import { portrait } from './portraits.js';
 import { setCraftUI, teleport, craftView, fairView, craftCardLine, craftBadge, tenueSVG, shut as shutFrame } from './craft.js';
 import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
+import { marketCard, marketLink, marketOn, marketView, matN } from './market.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
 import { setEffortUI, effortOn, effortView, effortCard, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack } from './effort.js';
@@ -1175,16 +1176,19 @@ function bldPaneHTML(c) {
     return `<button class="bt2 ${L ? 'l' + Math.min(L, 3) : 'ruin'} ${!L && req ? 'locked' : ''}" data-bld="${b.id}">${icon(fac(c, b.icon), { size: 40, color: TIER[Math.min(L, 3)], frame: false })}<span class="grow"><b>${esc(fac(c, b.name))}</b>${L ? lvlPips(L, max) : ''}<span class="small ${t || up ? 'todo' : 'muted'}">${t ? esc(t[1]) : up ? (L ? 'À améliorer' : 'À construire') : L ? '' : b.closed ? 'Avec les métiers' : soon ? `Niveau ${b.lvl}` : req ? 'Verrouillé' : 'En ruine'}</span></span>${up ? '<em class="bnew upn">▲</em>' : ''}</button>`;
   };
   return `<div class="mats4">${Object.entries(B.materials).map(([k, M]) => `<button data-mat="${k}">${icon(M.icon, { frame: false, size: 22, color: M.color })}<b>${c.mats[k] || 0}</b></button>`).join('')}<button data-bldinfo aria-label="Explications">?</button></div>
-    ${T.some(t => t[2] !== 'scroll') ? `<div class="todos"><b>Aujourd'hui, si tu veux</b>${T.map((t, i) => t[2] === 'scroll' ? '' : `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
+    ${marketCard(c)}${T.some(t => t[2] !== 'scroll') ? `<div class="todos"><b>Aujourd'hui, si tu veux</b>${T.map((t, i) => t[2] === 'scroll' ? '' : `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
     ${oubliHTML(c)}<div class="bgrid2">${B.buildings.map(tile).join('')}</div>${homeTile(c)}${portCard(c)}`;
 }
+// L'Hôtel des ventes s'ouvre du Bastion ou de la fiche d'un bâtiment, et y ramène
+const openMarket = from => marketView(me(), () => from ? keepScroll(() => buildingView(from)) : keepScroll(() => hub()));
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-market]'); if (b) openMarket(b.dataset.market); });
 const doTask = (c, t) => { buildingView(t[0]); if (t[3]) $(`[data-${t[3]}]`)?.click(); };
 wire.bastion = c => {
   $$('[data-pane]').forEach(b => b.onclick = () => { bpane = b.dataset.pane; hub(); });
   $$('[data-bld]').forEach(b => b.onclick = () => buildingView(b.dataset.bld));
   $$('[data-bg]').forEach(b => b.onclick = () => bgView(b.dataset.bg));
   $$('[data-task]').forEach(b => b.onclick = () => doTask(c, bldTasks(c)[+b.dataset.task]));
-  $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, [{ t: 'Compris' }]); });
+  $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, marketOn(c) ? [{ t: 'Échanger', c: 'ghost' }, { t: 'Compris' }] : [{ t: 'Compris' }]).then(i => { if (i === 0 && marketOn(c)) openMarket(''); }); });
   $('[data-bldinfo]')?.addEventListener('click', () => modal(`${lamps(c)[1] ? oubliInfo(c) : `<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p>`}<p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>${canonLore('bastion')}`, [{ t: 'Compris' }]));
   $('[data-squad]')?.addEventListener('click', () => buildingView('barracks')); $('[data-port]')?.addEventListener('click', () => portView());
   if (bpane === 'bg') wireBgPane(c);
@@ -1204,7 +1208,7 @@ function buildingView(id) {
     ${headCard(icon(fac(c, b.icon), { size: 56, color: TIER[Math.min(L, 3)] }), esc(fac(c, b.name)), L ? lvlPips(L, max) + ` niveau ${L}` : signLv(c, id) ? 'Éteint' : b.closed ? 'Indisponible' : 'En ruine', { help: 'data-binfo' })}${b.feature === 'library' ? rulesCard(c) : ''}`;
   if (L) h += signCard(c, id);
   if (!L && signLv(c, id)) h += dimHTML(c, id);
-  else if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
+  else if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}${marketLink(c, next.cost, id)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
   h += boardLine(c, id);
   if (L) h += featureHTML(c, b); else h += `<div class="panel"><p>${esc(b.desc)}</p></div>`;
   app.innerHTML = h + '</div>' + tabsHTML(); $('[data-sign]')?.addEventListener('click', () => { sfx('tap'); signView(c, id); });
@@ -1409,15 +1413,15 @@ function chestBar(c, b) {
   return `<button class="wchest ${full ? 'full' : ''}" data-chest="${b.id}">${icon(full ? 'g_open_treasure_chest' : 'g_locked_chest', { frame: false, size: 24, color: full ? '#ffd24a' : '#e0b070' })}<span class="grow"><b>${full ? 'Coffre à ouvrir !' : esc(b.chest.name)}</b><span class="bar"><i style="width:${Math.min(100, v / n * 100)}%"></i></span></span><small>${full ? '' : `${v} / ${n}`}</small></button>`;
 }
 const chestGive = (c, x) => { const o = []; if (x.cp) { const v = Math.round(x.cp * levelOf(c.xp).level * copperMult(c)); c.copper += v; o.push(money(v)); } return o; };
-const chestDesc = (c, x) => x.cp ? money(Math.round(x.cp * levelOf(c.xp).level * copperMult(c))) : x.cr ? (c.craft ? `${x.cr} × ${D.crafts.crafts[c.craft.id].mat[modeOf(c) && c.craft.sk >= 120 ? 1 : 0][0]}` : `${x.cr} × lin`) : x.gear ? 'choisie parmi le butin de tes donjons, la plus utile pour toi' : '';
+const chestDesc = (c, x) => x.cp ? money(Math.round(x.cp * levelOf(c.xp).level * copperMult(c))) : x.cr ? (c.craft ? `${x.cr} × ${D.crafts.crafts[c.craft.id].mat[modeOf(c) && c.craft.sk >= 120 ? 1 : 0][0]}` : `${x.cr} × lin`) : x.gear ? 'choisie parmi le butin de tes donjons, la plus utile pour toi' : x.mats ? Object.entries(x.mats).map(([k, v]) => matN(k, v)).join(', ') : '';
 async function chestOpen(c, b) {
   const C = b.chest, n = chestNeed(b), own = c.pvp.chests?.[b.id] || 0;
-  if (!chestFull(c, b)) return modal(`<div class="center">${icon('g_locked_chest', { size: 76, color: '#e0b070' })}<h2>${esc(C.name)}</h2><p>Ton rang suivant attend le bon niveau. En attendant, chaque point d'honneur gagné ici compte deux fois : il est <b>gardé pour tes prochains rangs</b>, et il <b>remplit ce coffre</b>.</p><p><b>${c.pvp.fill?.[b.id] || 0} / ${n}</b></p></div><div class="wcl"><div>${Object.entries(C.base).map(([k, v]) => `${icon(D.bastion.materials[k].icon, { frame: false, size: 22, color: D.bastion.materials[k].color })} ${v} ${esc(D.bastion.materials[k].name.toLowerCase())}`).join('')}, et une récompense au choix :</div>${C.pick.map(x => `<div>${icon(x.ic, { frame: false, size: 22, color: x.col })} ${esc(x.name)}</div>`).join('')}</div><p class="small muted center">${own >= VET_CHESTS ? `Coffres ouverts : ${own}` : `Titre « ${esc(C.vet.slice(2))} » au ${VET_CHESTS}e coffre (${own} / ${VET_CHESTS})`}</p>`, [{ t: 'Fermer' }]);
+  if (!chestFull(c, b)) return modal(`<div class="center">${icon('g_locked_chest', { size: 76, color: '#e0b070' })}<h2>${esc(C.name)}</h2><p>Ton rang suivant attend le bon niveau. En attendant, chaque point d'honneur gagné ici compte deux fois : il est <b>gardé pour tes prochains rangs</b>, et il <b>remplit ce coffre</b>.</p><p><b>${c.pvp.fill?.[b.id] || 0} / ${n}</b></p></div><div class="wcl"><div>${Object.entries(C.base).map(([k, v]) => `${icon(D.bastion.materials[k].icon, { frame: false, size: 22, color: D.bastion.materials[k].color })} ${v} ${esc(D.bastion.materials[k].name.toLowerCase())}`).join('')}, et une récompense au choix :</div>${C.pick.map(x => `<div>${icon(x.ic, { frame: false, size: 22, color: x.col })} ${esc(x.name)}${x.mats ? ` : ${Object.entries(x.mats).map(([k, v]) => matN(k, v)).join(', ')}` : ''}</div>`).join('')}</div><p class="small muted center">${own >= VET_CHESTS ? `Coffres ouverts : ${own}` : `Titre « ${esc(C.vet.slice(2))} » au ${VET_CHESTS}e coffre (${own} / ${VET_CHESTS})`}</p>`, [{ t: 'Fermer' }]);
   sfx('loot');
   const L = C.pick.filter(x => !x.gear || findLoot(c)), k = await modal(`<div class="center chopen">${icon('g_open_treasure_chest', { size: 84, color: '#ffd24a' })}<h2>${esc(C.name)}</h2><p>${Object.entries(C.base).map(([k, v]) => `<b>+${v} ${esc(D.bastion.materials[k].name.toLowerCase())}</b>`).join(', ')}, et une récompense au choix :</p></div>`, L.map((x, i) => ({ html: `<span class="wcp">${icon(x.ic, { frame: false, size: 34, color: x.col })}<span><b>${esc(x.name)}</b>${chestDesc(c, x) ? `<small>${chestDesc(c, x)}</small>` : ''}</span></span>`, c: 'ghost', v: i })));
   if (k == null || k < 0) return;
   const x = L[k], G = chestGive(c, x); c.pvp.fill[b.id] -= n; c.pvp.chests = c.pvp.chests || {}; const m = c.pvp.chests[b.id] = own + 1;
-  giveMats(c, C.base); Object.entries(x.bag || {}).forEach(([y, v]) => { c.bag[y] = (c.bag[y] || 0) + v; }); if (x.ins) c.insignia += x.ins; if (x.tok) giveTokens(c, x.tok);
+  giveMats(c, C.base); Object.entries(x.bag || {}).forEach(([y, v]) => { c.bag[y] = (c.bag[y] || 0) + v; }); if (x.ins) c.insignia += x.ins; if (x.mats) giveMats(c, x.mats);   // jamais de jetons ici : un coffre toutes les deux victoires, les batailles se paieraient toutes seules
   if (x.cr) { const y = c.craft ? (modeOf(c) && c.craft.sk >= 120 ? 'cr2' : 'cr1') : 'linen'; c.bag[y] = (c.bag[y] || 0) + x.cr; }
   if (x.gear) { const g = findLoot(c); if (g) { giveItem(c, g); G.push(`<b class="q${item(g).q}">${esc(item(g).name)}</b>${c.eq[item(g).slot] === g ? ', porté tout de suite' : ', rangé dans ton sac'}`); } }
   saveLocal(); sfx('loot'); toast(`${G.length ? G.join('') : esc(x.name)} : à toi !`);
@@ -1559,7 +1563,7 @@ async function bgOrder(c, who) {
 
 let matchOn = false;
 async function playMatch(b, use) {
-  setScene(`bg-${b.id}`); sfx('horn');
+  setScene(`bg-${b.id}`); sfx('hornfar');   // le cor ne sonne qu'ici
   const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
   c.pvp.tokens--; c.pvp.played++; consumeCraft(c);
   if (use.elixir) c.bag.elixir--;
@@ -1670,7 +1674,7 @@ function bgEvSfx(x) {
   if (x.k === 'crit') return sfx('crit', 0, pan);
   if (x.k === 'heal') return sfx(/Réincarnation/.test(s) ? 'totem' : 'heal', 0, pan);
   if (x.k === 'dodge') return sfx('whoosh', 0, pan);
-  if (x.k === 'key') return sfx(/potion/i.test(s) ? 'heal' : 'horn');
+  if (x.k === 'key') return sfx(/potion/i.test(s) ? 'drink' : /^«/.test(s) ? 'order' : `k_${me().cls}`);   // chaque sort du moment clé a son bruit
   if (x.k !== 'spell') return;
   sfx(/mouton/.test(s) ? 'sheep' : /gèle|givre|glace|Nova/.test(s) ? 'frost' : /Souffle|brûle|Consécration/.test(s) ? 'fire'
     : /Bouclier|Bénédiction|bouclier/.test(s) ? 'shield' : /ombre|Peur|fuit|fuir|Malédiction|Contrôle mental|esprits/.test(s) ? 'shadow'
@@ -1728,7 +1732,7 @@ function sceneFight(b, s, i, res, bt, pick, who, reads = []) {
     bt.run(KEY_ROUND); await play();
     const acts = bt.over() ? [] : bt.actions();
     if (acts.length) {
-      sfx('horn');
+      sfx('keytime');
       beat('Moment clé ! Que fais-tu ?', 'key');
       const box = $('#keybox');
       box.innerHTML = `<div class="keym btiles">${acts.map(a => `<button class="btl act" data-act="${a.id}">${icon(a.icon, { size: 48 })}<b>${esc(a.name)}</b><span class="small muted">${esc(a.desc)}</span></button>`).join('')}</div>`;

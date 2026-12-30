@@ -81,6 +81,7 @@
   "Gazlowe": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#9cc44e", "st": 64, "hair": "#1d1a16", "acc": ["hard"]}, "role": "bientôt en vacances"},
   "Bragok": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#6f9a3a", "st": 32, "hair": "#d8a83a", "acc": ["cap", "goggles"]}, "role": "citadin convaincu"},
   "Mebok Mizzyrix": {"race": "goblin", "sex": "m", "fac": "N", "look": {"skin": "#b8cc62", "st": 32, "hair": "#e8e4d8", "acc": ["patch"]}, "role": "photographe rapide"},
+  "Tixie Troispourun": {"race": "goblin", "sex": "f", "fac": "N", "look": {"skin": "#b8cc62", "hair": "#d8a83a", "st": 0, "acc": ["earring"]}, "role": "commissaire-priseuse, ne connait que le troc"},
   "Liv Rizzlefix": {"race": "goblin", "sex": "f", "fac": "N", "look": {"hair": "#b03a5a", "st": 0, "acc": ["earring"]}, "role": "affectueuse, un peu distraite"},
   "Haut exécuteur Hadrec": {"race": "undead", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["helm:#5a5a6a"]}, "role": "grand amateur de calme"},
   "Dalar Tissaube": {"race": "undead", "sex": "m", "fac": "H", "look": {"st": 0, "acc": ["hood:#3a4a8a"]}, "role": "mage, ses meubles s'enfuient"},
