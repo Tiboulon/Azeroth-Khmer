@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.157.0 — L'arsenal de l'intendant
+*30 décembre 2026*
+
+- **168 nouvelles pièces chez l'intendant**, pour toi et pour tes recrues : trois collections de plus, dès les niveaux 40, 50 et 60. Chacune compte quatre tenues complètes de quatorze pièces, armes et anneaux compris.
+- **De l'épique dès le niveau 45** : quatre pièces par tenue, de 7 à 10 po. À partir du niveau 50, tout est épique. La tenue du niveau 60 est à la hauteur des raids, et l'arme coute 40 po.
+- La Résilience sert davantage : au-delà de 25 points, elle réduit aussi tous les dégâts reçus en champ de bataille, jusqu'à 15 %.
+- Champs de bataille : mieux s'équiper aide maintenant toujours. Avant, un héros très bien équipé rencontrait des adversaires parfois trop renforcés.
+- L'Agilité des recrues plafonne, pour que voleurs et chasseurs bien équipés n'écrasent pas les autres combattants.
+- La pastille de l'intendant ne compte plus que les pièces utiles à ton escouade et dans tes moyens. Les prix ronds s'écrivent simplement : « 10 po ».
+
 ## 0.156.0 — Cent huit lettres perdues
 *30 décembre 2026*
 

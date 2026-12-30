@@ -23,7 +23,7 @@ export async function loadData() {
   ]);
   Object.assign(D, { pe, b4, mine, souls, effort, souv, canon, echo, voy, mailbag, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
-  units.forEach(u => D.unitById[u.id] = u);
+  units.forEach(u => D.unitById[u.id] = u); buildArsenal();
   if (prof?.cannes) { const T = s => s && s.replace(/\{canne:(\w+)\}/g, (_, id) => rodText(id)); prof.inn.rep.forEach(r => { r[2] = T(r[2]); }); prof.journal.forEach(x => { x.desc = T(x.desc); }); }
   // Raids : chacun se comporte comme une unité (quête d'accès, questions inédites, un donjon : le raid)
   D.raidUnits = [...raids.raids, raids.final].filter(Boolean).map(r => ({ id: 'r-' + r.id, raid: r, code: r.code, title: r.name, levels: [59, 60], zone: r.zone, dungeon: r.id, lexicon: [], quests: [r.quest || { id: 'acc', title: '', items: [], exam: [] }, { id: 'n', title: 'Questions du raid', items: [], exam: r.new }], elite: { name: r.name } }));
@@ -283,7 +283,7 @@ export const a2Cur = c => (D.a2?.units || []).find(p => !(D.unitById[p.id] && un
 /* ---------- Monnaie ---------- */
 export function money(cp) {
   const g = Math.floor(cp / 10000), s = Math.floor(cp % 10000 / 100), c = cp % 100;
-  return [g && `<span class="gold-c">${g} po</span>`, (g || s) && `<span class="silver-c">${s} pa</span>`, `<span class="copper-c">${c} pc</span>`].filter(Boolean).join(' ');
+  return [g && `<span class="gold-c">${g} po</span>`, (s || g && c) && `<span class="silver-c">${s} pa</span>`, (c || !g && !s) && `<span class="copper-c">${c} pc</span>`].filter(Boolean).join(' ');   // « 10 po », pas « 10 po 0 pa 0 pc »
 }
 
 /* ---------- Équipement et statistiques ---------- */
@@ -651,6 +651,21 @@ export function localNpc(c, it, here) {
 }
 // Déjà croisé ? La première unité, terminée ou commencée, où ce personnage a donné une quête à ce héros
 export const metIn = (c, u, name) => c.ng ? null : D.units.slice(0, D.units.indexOf(u)).find(x => x.quests.some(q => fac(c, q.giver) === name && questDone(c, x, q))) || null;
+
+/* ---------- L'arsenal de l'intendant, niveaux 40 à 60 ---------- */
+// data/wow/pvp.json décrit les paliers ; chaque pièce devient un objet comme les autres (D.items) et une ligne du catalogue (D.pvp.gear).
+export function buildArsenal() {
+  const A = D.pvp?.arsenal; if (!A || D.pvp.gear.some(g => g.t > 1)) return;
+  D.pvp.gear.forEach(g => { g.t = 1; g.lvl = 10; });
+  A.tiers.forEach(T => Object.entries(A.nouns).forEach(([role, N]) => A.slots.forEach(([slot, key, w], i) => {
+    const ep = T.q >= 4 || !!T.epic?.[slot], res = Math.max(1, Math.round(T.res * Math.min(1, w))), left = Math.round(T.pts * w * (ep && T.q < 4 ? T.epk : 1) - res / 2), stats = {}, M = Object.entries(A.mix[role]);
+    M.forEach(([s, k]) => { stats[s] = Math.round(left * k); }); stats[M[0][0]] += left - M.reduce((a, [s]) => a + stats[s], 0); stats.res = res;
+    const id = `pvp${T.t}_${role}_${key}`, arm = T.arm && ['arme', 'main gauche'].includes(slot) ? T.arm : T.of;
+    ['A', 'H'].forEach(f => { D.items[`${id}_${f}`] = { name: `${N[i]} ${arm[f]}`, slot, q: ep ? 4 : 3, stats, pvp: true }; });
+    D.pvp.gear.push({ item: id, t: T.t, lvl: ep && T.q < 4 ? T.eplvl : T.lvl, rank: T.rank[slot], price: Math.round(T.price[slot] * 10000), set: role });
+  })));
+}
+export const gearOpen = (c, g) => rankOf(c) >= g.rank && levelOf(c.xp).level >= (g.lvl || 1);
 
 /* ---------- Honneur et jetons de bataille ---------- */
 // Les jetons ne viennent que de l'apprentissage ; une bataille en coûte un.

@@ -1,6 +1,6 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx, mainStat } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx, mainStat, budgetOf } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
@@ -25,6 +25,8 @@ function npc(name, role, side, L, mult, res) {
 }
 
 // Recrue de la Caserne : niveau du héros, qualité, rôle, et l'équipement qu'on lui a donné
+// l'Agilité d'une recrue plafonne : sinon, bien équipés, voleurs et chasseurs écraseraient les autres
+const REC_AGI = globalThis.__rAgi ?? .15, REC_DODGE = globalThis.__rDod ?? .12;
 const ROLE_HP = { tank: 1.3, heal: .85, dps: .9, control: .9, support: .95 }, ROLE_ATK = { tank: .65, heal: .5, dps: .9, control: .95, support: .75 };
 // équilibrage par spécialisation (mesuré par simulation)
 const SPEC_POW = {"warrior.prot":0.98,"warrior.arms":1.07,"rogue.combat":1.1,"rogue.assa":1.07,"mage.fire":1.14,"mage.frost":1.01,"warlock.destro":1.06,"warlock.affli":0.92,"hunter.mm":1.1,"hunter.bm":1.07,"shaman.totems":1.04,"shaman.ele":1.02,"shaman.resto":1.07,"paladin.bless":1.05,"paladin.holy":1.08,"paladin.prot":1.06,"paladin.ret":1.07,"priest.holy":1.08,"priest.shadow":1.05,"druid.cat":1.07,"druid.bear":1.02,"druid.moon":1.04,"druid.tree":0.94};
@@ -35,13 +37,14 @@ export function recruitUnit(c, r) {
   const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
   return { id: r.id, name: r.name, cls: r.cls, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
     max: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), hp: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), atk: (1 + (talentFx(c).recruitAtk || 0)) * ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
-    crit: .2 + (st.agi || 0) / 200 + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
-    dodge: STAT_FX.dodge(st.agi || 0), regen: STAT_FX.regen(st.spi || 0) };
+    crit: .2 + Math.min(REC_AGI, (st.agi || 0) / 200) + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
+    dodge: Math.min(REC_DODGE, STAT_FX.dodge(st.agi || 0)), regen: STAT_FX.regen(st.spi || 0) };
 }
 
 /* ---------- Une scène : combat court, lisible, avec un moment clé ---------- */
 // Le combat se joue par tours. Après le 2e tour, le joueur choisit une action (sort de classe, potion,
 // viser le soigneur). Les dégâts sont accélérés (PACE) pour qu'une scène dure ~6 tours.
+export const RES_FREE = 25, RES_K = globalThis.__resK ?? .002, RES_MAX = globalThis.__resMax ?? .15;
 export const MAXR = 7, KEY_ROUND = 2;
 const PACE = globalThis.__pace ?? 2, HPACE = globalThis.__hpace ?? 1.4;
 // Actions du moment clé, une par scène (la potion : une par match)
@@ -109,9 +112,9 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     if (d.dodge && Math.random() < d.dodge) { if (d.hero) say(`${d.name} esquive le coup de ${a.name} (Agilité).`, 'dodge', { side: d.side }); return 0; }
     const critP = Math.max(.02, a.crit - d.res * .01);
     const crit = forceCrit || Math.random() < critP;
-    const critMult = Math.max(1.5, 2 - d.res * .02);
+    const critMult = Math.max(1.5, 2 - d.res * .02), tough = 1 - Math.min(RES_MAX, Math.max(0, d.res - RES_FREE) * RES_K);   // au-delà de 25, la Résilience réduit aussi tous les coups
     const focus = st.focus && a.side === 0 && d.role === 'heal' ? 1.3 : 1;
-    let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1)
+    let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1) * tough
       * (d.tal?.includes('wall') ? .9 : 1) * (d.mark || 1) * (spell === 'bark' && d === H && round <= 2 ? .7 : 1) * (T.bgNova && round <= 2 && a.side === 1 ? .88 : 1) * (d === H && T.bgTaunt ? .95 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
     if (d.shield) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; }
     d.hp = Math.max(0, d.hp - dmg);
@@ -242,8 +245,12 @@ export function squads(c, bg, comp = pickComp()) {
   const def = bg.allies[c.faction].map(([n, role]) => c.cls === 'priest' && role === 'heal' ? npc(bg.allies[c.faction][0][0], 'dps', 0, L, 1, 0) : npc(n, role, 0, L, 1, 0));
   const allies = [...party.map(r => recruitUnit(c, r)), ...def].slice(0, 2);
   // appariement sur l'équipement : plus ton héros est équipé, plus l'escouade d'en face l'est aussi (en partie seulement)
-  const st = stats(c), gear = st.sta + st[mainStat(c)] + (st.res || 0) - 2 * (2 + L);
-  const gearK = 1 + GEAR_K * (x => x > 100 ? 100 + (x - 100) * GEAR_HI : x)(Math.max(0, gear - 20));
+  const st = stats(c), gear = st.sta + st[mainStat(c)] + (st.res || 0) * RES_W - 2 * (2 + L);
+  // au-dessus de l'équipement normal de son niveau, elle suit de moins près : une belle pièce doit toujours aider
+  const flat = x => x > 100 ? 100 + (x - 100) * GEAR_HI : x, gx = Math.max(0, gear - 20), g0 = Math.max(100, 10.7 * budgetOf(Math.max(4, L - 3)) - 20);
+  const gearK = 1 + GEAR_K * (gx <= g0 ? flat(gx) : flat(g0) + (gx - g0) * GEAR_OVER);
+  // les recrues aussi : seulement ce qui dépasse l'équipement normal de ton niveau
+  const worn = party.reduce((a, r) => a + itemsSum(c, r), 0) / 2, recK = 1 + Math.min(REC_MAX, REC_K * Math.max(0, worn - recBase(L)));
   const luck = .82 + Math.random() * .36; // chaque manche, l'escouade adverse est plus ou moins en forme
   // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.
   // Elle se renforce avec ton rang et avec la qualité de tes propres recrues (appariement).
@@ -253,7 +260,7 @@ export function squads(c, bg, comp = pickComp()) {
   const foes = comp.map(role => {
     let r; for (let i = 0; i < 60; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role) break; }
     r.q = foeQ; r.id = 'f' + Math.random().toString(36).slice(2, 9);
-    const u = recruitUnit(c, r); const k = FOE_BASE * mult * (TIER_K[tier] ?? 1) * gearK * luck * (1 + ours * .015) * (COMP_K[comp.join()] ?? 1);
+    const u = recruitUnit(c, r); const k = FOE_BASE * mult * (TIER_K[tier] ?? 1) * gearK * recK * luck * (1 + ours * .015) * (COMP_K[comp.join()] ?? 1);
     return { ...u, side: 1, name: `${r.name} (${recruitInfo(r).K.name})`, max: Math.round(u.max * k), hp: Math.round(u.max * k), atk: u.atk * k, res: tier * 3 };
   });
   return { allies, foes };
@@ -263,6 +270,8 @@ export function squads(c, bg, comp = pickComp()) {
 const TIER_K = globalThis.__tierK ?? [1, .83, .69, .61];
 // au-delà de 100 points d'équipement : pente réglée sur des parties jouées jusqu'au bout (55 à 75 % de manches gagnées, du niveau 35 aux raids)
 const GEAR_HI = globalThis.__gearHi ?? .8;
+const GEAR_OVER = globalThis.__gearOv ?? .55, RES_W = globalThis.__resW ?? .5, REC_K = globalThis.__recK ?? .0005, REC_MAX = globalThis.__recM ?? .08;
+const itemsSum = (c, r) => Object.entries(recruitStats(c, r)).reduce((a, [s, v]) => a + (s === 'res' ? v / 2 : v), 0), recBase = L => Math.round(budgetOf(Math.max(4, L - 6)) * 10);
 const FOE_BASE = globalThis.__foeBase ?? 1.4, GEAR_K = globalThis.__gearK ?? .0025;
 // une victoire ~160 d'honneur ; chaque scène gagnée compte, même dans la défaite
 export const honorFor = (win, scenes) => (win ? 120 : 30) + 20 * scenes;

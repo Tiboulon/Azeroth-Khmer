@@ -104,54 +104,24 @@
    },
    "allies": {
     "A": [
-     [
-      "Sentinelle d'Aile-argent",
-      "dps"
-     ],
-     [
-      "Prêtresse de la lune",
-      "heal"
-     ]
+     ["Sentinelle d'Aile-argent", "dps"],
+     ["Prêtresse de la lune", "heal"]
     ],
     "H": [
-     [
-      "Voltigeur chanteguerre",
-      "dps"
-     ],
-     [
-      "Chaman chanteguerre",
-      "heal"
-     ]
+     ["Voltigeur chanteguerre", "dps"],
+     ["Chaman chanteguerre", "heal"]
     ]
    },
    "foes": {
     "A": [
-     [
-      "Voltigeur chanteguerre",
-      "dps"
-     ],
-     [
-      "Grunt chanteguerre",
-      "tank"
-     ],
-     [
-      "Chaman chanteguerre",
-      "heal"
-     ]
+     ["Voltigeur chanteguerre", "dps"],
+     ["Grunt chanteguerre", "tank"],
+     ["Chaman chanteguerre", "heal"]
     ],
     "H": [
-     [
-      "Sentinelle d'Aile-argent",
-      "dps"
-     ],
-     [
-      "Druidesse d'Aile-argent",
-      "tank"
-     ],
-     [
-      "Prêtresse de la lune",
-      "heal"
-     ]
+     ["Sentinelle d'Aile-argent", "dps"],
+     ["Druidesse d'Aile-argent", "tank"],
+     ["Prêtresse de la lune", "heal"]
     ]
    },
    "scenes": {
@@ -1535,54 +1505,24 @@
    },
    "allies": {
     "A": [
-     [
-      "Soldat de la Ligue d'Arathor",
-      "dps"
-     ],
-     [
-      "Prêtresse de la Ligue",
-      "heal"
-     ]
+     ["Soldat de la Ligue d'Arathor", "dps"],
+     ["Prêtresse de la Ligue", "heal"]
     ],
     "H": [
-     [
-      "Profanateur réprouvé",
-      "dps"
-     ],
-     [
-      "Apothicaire profanateur",
-      "heal"
-     ]
+     ["Profanateur réprouvé", "dps"],
+     ["Apothicaire profanateur", "heal"]
     ]
    },
    "foes": {
     "A": [
-     [
-      "Profanateur réprouvé",
-      "dps"
-     ],
-     [
-      "Goule des Profanateurs",
-      "tank"
-     ],
-     [
-      "Apothicaire profanateur",
-      "heal"
-     ]
+     ["Profanateur réprouvé", "dps"],
+     ["Goule des Profanateurs", "tank"],
+     ["Apothicaire profanateur", "heal"]
     ],
     "H": [
-     [
-      "Soldat de la Ligue d'Arathor",
-      "dps"
-     ],
-     [
-      "Chevalier de la Ligue",
-      "tank"
-     ],
-     [
-      "Prêtresse de la Ligue",
-      "heal"
-     ]
+     ["Soldat de la Ligue d'Arathor", "dps"],
+     ["Chevalier de la Ligue", "tank"],
+     ["Prêtresse de la Ligue", "heal"]
     ]
    },
    "scenes": {
@@ -3929,54 +3869,24 @@
    },
    "allies": {
     "A": [
-     [
-      "Exploratrice naine",
-      "dps"
-     ],
-     [
-      "Prêtresse de la Ligue",
-      "heal"
-     ]
+     ["Exploratrice naine", "dps"],
+     ["Prêtresse de la Ligue", "heal"]
     ],
     "H": [
-     [
-      "Chasseur sombrelance",
-      "dps"
-     ],
-     [
-      "Féticheuse sombrelance",
-      "heal"
-     ]
+     ["Chasseur sombrelance", "dps"],
+     ["Féticheuse sombrelance", "heal"]
     ]
    },
    "foes": {
     "A": [
-     [
-      "Chasseur sombrelance",
-      "dps"
-     ],
-     [
-      "Berserker sombrelance",
-      "tank"
-     ],
-     [
-      "Féticheuse sombrelance",
-      "heal"
-     ]
+     ["Chasseur sombrelance", "dps"],
+     ["Berserker sombrelance", "tank"],
+     ["Féticheuse sombrelance", "heal"]
     ],
     "H": [
-     [
-      "Exploratrice naine",
-      "dps"
-     ],
-     [
-      "Garde de la Ligue",
-      "tank"
-     ],
-     [
-      "Prêtresse de la Ligue",
-      "heal"
-     ]
+     ["Exploratrice naine", "dps"],
+     ["Garde de la Ligue", "tank"],
+     ["Prêtresse de la Ligue", "heal"]
     ]
    },
    "story": {
@@ -5016,54 +4926,24 @@
    },
    "allies": {
     "A": [
-     [
-      "Garde foudrepique",
-      "dps"
-     ],
-     [
-      "Prêtresse foudrepique",
-      "heal"
-     ]
+     ["Garde foudrepique", "dps"],
+     ["Prêtresse foudrepique", "heal"]
     ],
     "H": [
-     [
-      "Guerrier loup-de-givre",
-      "dps"
-     ],
-     [
-      "Chamane loup-de-givre",
-      "heal"
-     ]
+     ["Guerrier loup-de-givre", "dps"],
+     ["Chamane loup-de-givre", "heal"]
     ]
    },
    "foes": {
     "A": [
-     [
-      "Guerrier loup-de-givre",
-      "dps"
-     ],
-     [
-      "Garde loup-de-givre",
-      "tank"
-     ],
-     [
-      "Chamane loup-de-givre",
-      "heal"
-     ]
+     ["Guerrier loup-de-givre", "dps"],
+     ["Garde loup-de-givre", "tank"],
+     ["Chamane loup-de-givre", "heal"]
     ],
     "H": [
-     [
-      "Garde foudrepique",
-      "dps"
-     ],
-     [
-      "Fusilier foudrepique",
-      "tank"
-     ],
-     [
-      "Prêtresse foudrepique",
-      "heal"
-     ]
+     ["Garde foudrepique", "dps"],
+     ["Fusilier foudrepique", "tank"],
+     ["Prêtresse foudrepique", "heal"]
     ]
    },
    "story": {
@@ -5403,5 +5283,198 @@
    },
    "desc": "Pour les soigneurs et les soutiens : caractéristique principale et Esprit."
   }
- ]
+ ],
+ "arsenal": {
+  "_note": "L'arsenal des niveaux 40 à 60 (js/game.js, buildArsenal) : chaque palier décline 14 emplacements pour 4 tenues. pts : points d'une grande pièce (la Résilience compte moitié) ; w : part de ces points ; ep : pièce épique dès le premier palier. Titres : les grades de WoW Classic.",
+  "mix": {
+   "off": {
+    "main": 0.55,
+    "sta": 0.45
+   },
+   "tank": {
+    "sta": 0.6,
+    "main": 0.4
+   },
+   "dps": {
+    "main": 0.62,
+    "sta": 0.38
+   },
+   "heal": {
+    "main": 0.45,
+    "spi": 0.25,
+    "sta": 0.3
+   }
+  },
+  "slots": [
+   ["tête", "head", 1],
+   ["cou", "neck", 0.95],
+   ["épaules", "shoulder", 1],
+   ["dos", "back", 0.82],
+   ["torse", "chest", 1.08],
+   ["poignets", "wrist", 0.82],
+   ["mains", "hands", 0.92],
+   ["taille", "waist", 0.82],
+   ["jambes", "legs", 1],
+   ["pieds", "feet", 0.92],
+   ["doigt", "ring", 0.95],
+   ["arme", "weapon", 1.2],
+   ["main gauche", "off", 1],
+   ["distance", "ranged", 0.85]
+  ],
+  "nouns": {
+   "off": ["Masque", "Médaillon", "Spallières", "Pèlerine", "Haubert", "Garde-poignets", "Crispins", "Baudrier", "Jambards", "Bottines", "Sceau", "Sabre", "Fanion", "Carabine"],
+   "tank": ["Heaume", "Gorgerin", "Espauliers", "Manteau", "Cuirasse", "Brassards", "Gantelets", "Ceinturon", "Cuissards", "Solerets", "Chevalière", "Glaive", "Égide", "Arbalète"],
+   "dps": ["Casque", "Pendentif", "Épaulières", "Cape", "Tunique", "Bracelets", "Gants", "Ceinture", "Jambières", "Bottes", "Anneau", "Lame", "Dague", "Arc"],
+   "heal": ["Capuche", "Amulette", "Mantelet", "Voile", "Robe", "Manchettes", "Mitaines", "Écharpe", "Braies", "Sandales", "Bague", "Bâton", "Orbe", "Baguette"]
+  },
+  "tiers": [
+   {
+    "t": 2,
+    "lvl": 40,
+    "tab": "Dès 40",
+    "q": 3,
+    "pts": 28,
+    "res": 5,
+    "of": {
+     "A": "du chevalier-champion",
+     "H": "du centurion"
+    },
+    "epic": {
+     "cou": 1,
+     "doigt": 1,
+     "main gauche": 1,
+     "arme": 1
+    },
+    "epk": 1.2,
+    "eplvl": 45,
+    "rank": {
+     "poignets": 6,
+     "taille": 6,
+     "dos": 6,
+     "distance": 7,
+     "pieds": 7,
+     "mains": 7,
+     "épaules": 8,
+     "tête": 8,
+     "jambes": 8,
+     "torse": 9,
+     "cou": 7,
+     "doigt": 8,
+     "main gauche": 9,
+     "arme": 9
+    },
+    "price": {
+     "poignets": 1.8,
+     "taille": 1.8,
+     "dos": 1.8,
+     "distance": 2,
+     "pieds": 2.4,
+     "mains": 2.4,
+     "épaules": 3.2,
+     "tête": 3.2,
+     "jambes": 3.4,
+     "torse": 4,
+     "cou": 7,
+     "doigt": 7,
+     "main gauche": 8,
+     "arme": 10
+    },
+    "desc": "Du rare solide pour tenir jusqu'au niveau 50, et quatre pièces épiques à partir du niveau 45."
+   },
+   {
+    "t": 3,
+    "lvl": 50,
+    "tab": "Dès 50",
+    "q": 4,
+    "pts": 39,
+    "res": 7,
+    "of": {
+     "A": "du commandant",
+     "H": "du lieutenant-général"
+    },
+    "rank": {
+     "poignets": 10,
+     "taille": 10,
+     "dos": 10,
+     "distance": 10,
+     "pieds": 10,
+     "mains": 11,
+     "épaules": 11,
+     "tête": 11,
+     "jambes": 11,
+     "cou": 10,
+     "doigt": 11,
+     "torse": 12,
+     "main gauche": 12,
+     "arme": 12
+    },
+    "price": {
+     "poignets": 6,
+     "taille": 6,
+     "dos": 6,
+     "distance": 7,
+     "pieds": 7.5,
+     "mains": 7.5,
+     "épaules": 9.5,
+     "tête": 9.5,
+     "jambes": 10,
+     "torse": 12,
+     "cou": 10,
+     "doigt": 10,
+     "main gauche": 12,
+     "arme": 18
+    },
+    "desc": "Tout est épique. Plus fort que le butin des donjons de ce niveau."
+   },
+   {
+    "t": 4,
+    "lvl": 60,
+    "tab": "Dès 60",
+    "q": 4,
+    "pts": 58,
+    "res": 9,
+    "of": {
+     "A": "du grand maréchal",
+     "H": "du seigneur de guerre"
+    },
+    "arm": {
+     "A": "du connétable",
+     "H": "du grand seigneur de guerre"
+    },
+    "rank": {
+     "poignets": 12,
+     "taille": 12,
+     "dos": 12,
+     "distance": 12,
+     "pieds": 12,
+     "mains": 13,
+     "épaules": 13,
+     "tête": 13,
+     "jambes": 13,
+     "cou": 12,
+     "doigt": 13,
+     "torse": 13,
+     "main gauche": 14,
+     "arme": 14
+    },
+    "price": {
+     "poignets": 14,
+     "taille": 14,
+     "dos": 14,
+     "distance": 16,
+     "pieds": 17,
+     "mains": 17,
+     "épaules": 22,
+     "tête": 22,
+     "jambes": 24,
+     "torse": 28,
+     "cou": 24,
+     "doigt": 24,
+     "main gauche": 28,
+     "arme": 40
+    },
+    "desc": "La tenue des plus hauts grades, à la hauteur des raids. Elle coute une fortune."
+   }
+  ]
+ }
 }
