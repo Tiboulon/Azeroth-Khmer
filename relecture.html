@@ -76,7 +76,7 @@ textarea{width:100%;font-size:1.1rem;line-height:1.7;border:1px solid var(--warm
 <body><main id="m"><p>…</p></main><div id="f"></div>
 <script type="module">
 // Tableau Google qui reçoit les remarques (adresse « …/exec » du script tools/relecture_sheet/Code.gs). Vide : on partage par message.
-const LINK = '';
+const LINK = 'https://script.google.com/macros/s/AKfycbzaI8-9HjBBjfnnctZsTttYYYX7x5tOf6FiiV8sux0_Fck1cCU91f_eT8t6eRiLhY34/exec';
 const $ = s => document.querySelector(s), m = $('#m'), f = $('#f');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
