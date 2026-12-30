@@ -3046,6 +3046,7 @@
    {
     "id": "lucifron",
     "name": "Lucifron",
+    "icon": "g_flame_claws",
     "skill": "Lexique",
     "story": "Le premier gardien maudit tout ce qu'il regarde. Sous sa malédiction, la moindre faute pèse double.",
     "pool": [
@@ -3075,6 +3076,7 @@
    {
     "id": "magmadar",
     "name": "Magmadar",
+    "icon": "g_bestial_fangs",
     "skill": "Compréhension orale",
     "story": "Le molosse à deux têtes du Magma. Ses hurlements sèment la panique : les réponses courent dans tous les sens.",
     "pool": [
@@ -3104,6 +3106,7 @@
    {
     "id": "gehennas",
     "name": "Gehennas",
+    "icon": "g_meteor_impact",
     "skill": "Grammaire",
     "story": "Sa malédiction étouffe les soins, et il pleut du feu.",
     "pool": [
@@ -3134,6 +3137,7 @@
    {
     "id": "garr",
     "name": "Garr",
+    "icon": "g_stone_pile",
     "skill": "Lexique",
     "story": "Huit gardes de feu l'entourent. Fais-les tomber, ou ils ne te lâcheront pas. Il porte à la ceinture une étrange menotte.",
     "pool": [
@@ -3171,6 +3175,7 @@
    {
     "id": "shazzrah",
     "name": "Shazzrah",
+    "icon": "g_magic_swirl",
     "skill": "Expression",
     "story": "Il se téléporte sans prévenir, et ses réponses avec lui.",
     "pool": [
@@ -3201,6 +3206,7 @@
    {
     "id": "geddon",
     "name": "Baron Geddon",
+    "icon": "g_fire_bomb",
     "skill": "Compréhension orale",
     "story": "« Je suis la bombe ! » Quand il te désigne, réponds vite, ou tout le raid saute.",
     "pool": [
@@ -3233,6 +3239,7 @@
    {
     "id": "sulfuron",
     "name": "Messager de Sulfuron",
+    "icon": "g_flaming_trident",
     "skill": "Grammaire",
     "story": "Quatre prêtres attise-flammes le soignent dès que tu relâches ton attention.",
     "pool": [
@@ -3263,6 +3270,7 @@
    {
     "id": "golemagg",
     "name": "Golemagg l'Incinérateur",
+    "icon": "g_volcano",
     "skill": "Lexique",
     "story": "Un géant de lave. Chaque coup que tu lui portes t'éclabousse.",
     "pool": [
@@ -3292,6 +3300,7 @@
    {
     "id": "majordomo",
     "name": "Majordome Executus",
+    "icon": "g_overlord_helm",
     "skill": "Révision générale",
     "story": "Le chambellan de Ragnaros se cache derrière un bouclier qui renvoie les coups. Il finira par appeler son maître.",
     "pool": [
@@ -3321,6 +3330,7 @@
    {
     "id": "ragnaros",
     "name": "Ragnaros",
+    "icon": "g_fire_silhouette",
     "skill": "Révision générale",
     "story": "« TROP TÔT ! TU M'AS RÉVEILLÉ TROP TÔT, EXECUTUS ! » Le seigneur du feu sort du lac, marteau au poing.",
     "pool": [
@@ -3405,6 +3415,7 @@
    {
     "id": "onyxia",
     "name": "Onyxia",
+    "icon": "g_spiked_dragon_head",
     "skill": "Compréhension orale",
     "story": "« Comme c'est aimable à vous de venir jusqu'ici. D'habitude, je dois sortir pour manger. »",
     "pool": [
@@ -3490,6 +3501,7 @@
    {
     "id": "jeklik",
     "name": "Grande prêtresse Jeklik",
+    "icon": "g_evil_bat",
     "skill": "Compréhension orale",
     "story": "La chauve-souris. Son cri perce les tympans : tu n'entendras chaque phrase qu'une fois de plus.",
     "pool": [
@@ -3518,6 +3530,7 @@
    {
     "id": "venoxis",
     "name": "Grand prêtre Venoxis",
+    "icon": "g_snake_tongue",
     "skill": "Lexique",
     "story": "Le serpent. Une morsure, puis une autre : le venin s'ajoute au venin.",
     "pool": [
@@ -3546,6 +3559,7 @@
    {
     "id": "marli",
     "name": "Grande prêtresse Mar'li",
+    "icon": "g_hanging_spider",
     "skill": "Grammaire",
     "story": "L'araignée. Sa toile te colle au mur avant chaque réponse.",
     "pool": [
@@ -3578,6 +3592,7 @@
    {
     "id": "mandokir",
     "name": "Seigneur sanglant Mandokir",
+    "icon": "g_velociraptor",
     "skill": "Expression",
     "story": "Du haut de son raptor, il te fixe : « Je te surveille ! » Ne bouge plus tant qu'il te regarde.",
     "pool": [
@@ -3609,6 +3624,7 @@
    {
     "id": "thekal",
     "name": "Grand prêtre Thekal",
+    "icon": "g_tiger_head",
     "skill": "Lexique",
     "story": "Le tigre. Ses deux acolytes se relèvent tant que l'on ne frappe pas juste.",
     "pool": [
@@ -3644,6 +3660,7 @@
    {
     "id": "arlokk",
     "name": "Grande prêtresse Arlokk",
+    "icon": "g_feline",
     "skill": "Révision générale",
     "story": "La panthère. Elle disparaît dans l'ombre, et l'énoncé avec elle.",
     "pool": [
@@ -3672,6 +3689,7 @@
    {
     "id": "jindo",
     "name": "Jin'do le Maléficieur",
+    "icon": "g_voodoo_doll",
     "skill": "Grammaire",
     "story": "Le maître des maléfices plante des totems et change tes réponses en grenouilles.",
     "pool": [
@@ -3726,6 +3744,7 @@
    {
     "id": "hakkar",
     "name": "Hakkar l'Écorcheur d'âmes",
+    "icon": "g_sea_serpent",
     "skill": "Révision générale",
     "story": "Le dieu du sang déploie ses ailes au sommet de la pyramide. « L'ORGUEIL ANNONCE LA CHUTE ! »",
     "pool": [
@@ -3794,6 +3813,7 @@
    {
     "id": "razorgore",
     "name": "Tranchetripe l'Indompté",
+    "icon": "g_egg_clutch",
     "skill": "Grammaire",
     "story": "Il garde trente œufs. Chaque fausse piste vient d'une autre couvée : ne te laisse pas distraire.",
     "pool": [
@@ -3823,6 +3843,7 @@
    {
     "id": "vael",
     "name": "Vaelastrasz le Corrompu",
+    "icon": "g_dragon_breath",
     "skill": "Lexique",
     "story": "Le dragon rouge n'a plus toute sa tête, mais il t'offre sa force. Elle te consume : fais vite.",
     "pool": [
@@ -3852,6 +3873,7 @@
    {
     "id": "lashlayer",
     "name": "Seigneur des couvées Lashlayer",
+    "icon": "g_whip",
     "skill": "Compréhension orale",
     "story": "Le gardien des œufs. Plus tu enchaînes, plus son prochain coup sera terrible.",
     "pool": [
@@ -3882,6 +3904,7 @@
    {
     "id": "firemaw",
     "name": "Gueule-de-feu",
+    "icon": "g_fire_breath",
     "skill": "Grammaire",
     "story": "Sa flamme colle à la peau, et chaque faute en rajoute une couche.",
     "pool": [
@@ -3911,6 +3934,7 @@
    {
     "id": "ebonroc",
     "name": "Rochébène",
+    "icon": "g_shadow_grasp",
     "skill": "Expression",
     "story": "Son ombre boit ta vie : à chaque erreur, c'est lui qui se soigne.",
     "pool": [
@@ -3941,6 +3965,7 @@
    {
     "id": "flamegor",
     "name": "Flamegor",
+    "icon": "g_enrage",
     "skill": "Lexique",
     "story": "Le plus nerveux des trois frères : blessé, il devient enragé.",
     "pool": [
@@ -3969,6 +3994,7 @@
    {
     "id": "chromaggus",
     "name": "Chromaggus",
+    "icon": "g_direwolf",
     "skill": "Révision générale",
     "story": "Deux têtes, cinq couleurs, cinq souffles. Toutes les 4 questions, il change d'humeur.",
     "pool": [
@@ -4032,6 +4058,7 @@
    {
     "id": "nefarian",
     "name": "Nefarian",
+    "icon": "g_wyvern",
     "skill": "Grammaire",
     "story": "Sur son trône, le seigneur Victor Nefarius applaudit. Puis il change de peau, et le balcon devient tout petit.",
     "pool": [
@@ -4117,6 +4144,7 @@
    {
     "id": "cthun",
     "name": "C'Thun",
+    "icon": "g_eyestalk",
     "skill": "Révision générale",
     "story": "« Tes amis t'abandonneront. » L'œil s'ouvre, immense, et murmure dans une langue que tu comprends maintenant.",
     "pool": [

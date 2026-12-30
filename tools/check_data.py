@@ -181,5 +181,22 @@ bad += [f'variable {v} utilisée mais jamais définie' for v in sorted(set(re.fi
 for c in json.load(open(os.path.join(ROOT, 'data/wow/bastion4.json'), encoding='utf-8'))['cries']['list']:
     if len(c.get('s', [])) != 2 or not os.path.exists(os.path.join(ROOT, f"audio/fx/cri-{c['id']}.mp3")):
         bad.append(f"cri « {c['id']} » : relance tools/cris.py et note la durée des mots dans « s »")
+# Un dessin par boss, jamais deux fois le même : champ icon pour les raids, data/wow/relics.json pour les donjons
+_dg, _rl = (json.load(open(os.path.join(ROOT, f'data/wow/{x}.json'), encoding='utf-8')) for x in ('dungeons', 'relics'))
+_ic, _vu = open(os.path.join(ROOT, 'js/icons.js'), encoding='utf-8').read(), {}
+for did, d in _dg.items():
+    for b in (d.get('bosses') or []) if isinstance(d, dict) else []:
+        i = b.get('icon') or ((_rl.get(did) or {}).get('bosses') or {}).get(b['id'])
+        if not i or f'"{i}"' not in _ic:
+            bad.append(f"{did}, {b['name']} : boss sans dessin ({i})")
+        elif i in _vu:
+            bad.append(f"{did}, {b['name']} : même dessin que {_vu[i]} ({i})")
+        _vu[i] = b['name']
+# Chaque unité a sa production écrite : data/pe.json, « n: » devant pour la Nouvelle Partie+
+_pe = json.load(open(os.path.join(ROOT, 'data/pe.json'), encoding='utf-8'))
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True)):
+    n, b = os.path.basename(f)[:-5], os.path.basename(os.path.dirname(f))
+    if re.fullmatch(r'(a1|a2|b1)-\d\d', n) and ('n:' if b.startswith('ng') and n[0] == 'a' else '') + n not in _pe:
+        bad.append(f'{os.path.relpath(f, ROOT)} : pas de production écrite dans data/pe.json')
 print('\n'.join(bad) if bad else 'Données : rien à signaler.')
 sys.exit(1 if bad else 0)

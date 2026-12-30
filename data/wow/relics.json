@@ -247,9 +247,9 @@
    "dodge": 0.005
   },
   "bosses": {
-   "atalalarion": "g_golem_head",
+   "atalalarion": "g_totem_head",
    "jammalan": "g_snake_totem",
-   "avatar": "g_wyvern"
+   "avatar": "g_aztec_calendar_sun"
   }
  },
  "st2": {
@@ -323,7 +323,7 @@
   },
   "bosses": {
    "kreeg": "g_spiked_bat",
-   "kromcrush": "g_ogre",
+   "kromcrush": "g_spiked_mace",
    "gordok": "g_throne_king"
   }
  },
@@ -354,7 +354,7 @@
   "bosses": {
    "voshgajin": "g_tribal_mask",
    "smolderweb": "g_spider_alt",
-   "wyrmthalak": "g_lizardman"
+   "wyrmthalak": "g_croc_jaws"
   }
  },
  "ubrs": {
@@ -367,9 +367,9 @@
    "crit": 0.005
   },
   "bosses": {
-   "rend": "g_orc_head",
+   "rend": "g_crossed_axes",
    "labete": "g_beast_eye",
-   "drakkisath": "g_spiked_dragon_head"
+   "drakkisath": "g_dragon_shield"
   }
  },
  "scholo": {
@@ -384,7 +384,7 @@
   "bosses": {
    "krastinov": "g_plague_doctor_profile",
    "ras": "g_frozen_orb",
-   "gandling": "g_wizard_face"
+   "gandling": "g_death_note"
   }
  },
  "strat": {

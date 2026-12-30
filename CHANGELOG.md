@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.155.0 — Un visage par boss, et le Carnet continue
+*30 décembre 2026*
+
+- Chaque boss a maintenant son propre dessin : les 122, donjons et raids. Tu le vois dans le panneau du donjon, dans la fenêtre d'avant-combat, dans la barre de vie et dans la Salle des trophées. Vaincu, il passe à l'or.
+- Nouvelle Partie+, acte 1 : dix pages de Carnet, une par unité. Un réfugié sans souvenirs, une lettre sur un mur, des flèches blanches, un carnet trouvé sous un arbre.
+- Nouvelle Partie+, acte 2 : douze réponses, une à chaque lettre du Rival. C'est toi qui écris, cette fois.
+- Acte 3 : une production écrite pour chacune des deux premières escales, le journal de bord et le nouveau règlement de la taverne de Cabestan.
+- Toutes les unités du jeu ont désormais leur production écrite : 47 textes.
+
 ## 0.154.0 — Productions écrites : l'acte 2
 *30 décembre 2026*
 
