@@ -3,6 +3,20 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.151.0 — Acte 3 : la première escale
+*30 décembre 2026*
+
+- Acte 3, escale 1 : « Les uns et les autres » (B1-01). À Auberdine pour l'Alliance, aux îles de l'Écho pour la Horde, la première croix de la carte devient une vraie unité.
+- Cinq quêtes : décrire un vieux dessin, raconter une longue amitié, briser la glace avec l'équipage, sortir d'une dispute, tenir une promesse. 40 mots nouveaux, trois points de grammaire, trois compréhensions écrites et deux compréhensions orales.
+- Un ennemi d'élite par camp (Fondeboue ou Claquepince) et un donjon par camp : Ameth'Aran ou l'antre de Zalazane. Trois boss chacun, un Gantelet et une relique.
+- À la fin du donjon, une scène referme l'histoire de l'escale. Elle change selon ton camp et selon la fin que tu as choisie dans la Nouvelle Partie+.
+- L'XP gagnée à l'escale compte en milles et fait monter tes paliers de marin.
+- Nouvel équipement épique : cinq pièces de quête, un objet d'élite et neuf objets de donjon par camp.
+- La liste « À faire » de la Carte montre l'étape suivante de l'escale en cours.
+- Salle des trophées : un onglet pour l'acte 3.
+- Affichage : un guillemet fermant ou un « % » ne passe plus seul à la ligne.
+- Affichage : les titres des fiches de grammaire ne se coupent plus en colonnes, et les choix des scènes tiennent sur un petit écran.
+
 ## 0.150.1 — Relire le khmer à plusieurs
 *30 décembre 2026*
 

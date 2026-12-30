@@ -35,6 +35,7 @@ const inLesson = el => !!el && (!!el.closest('.rv') || (document.body.classList.
 const inEx = el => !!el?.closest('#ex') && !el.closest('.ex')?.querySelector('.gcard') && !el.closest('.modal-bg');
 function kmOf(t, html, el) {
   if (mode === 'assist' && !inEx(el)) return null;
+  t = t.replace(/\u00a0([»%])/g, ' $1').replace(/«\u00a0/g, '« ');   // les espaces insécables de l'affichage ne changent pas un libellé
   let out = ALL || LEC.has(t) || (NEAR.has(t) && inLesson(el)) ? UI[t] : null;
   if (out == null && UI[t] == null) for (const [re, tpl, lec] of RX) {
     if (!ALL && !lec) continue;

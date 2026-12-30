@@ -7,11 +7,13 @@ import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questD
 
 const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
 export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix unités ; acte 2 : douze lettres du Rival (une quête, un donjon, la lettre à compléter)
+export const SEA_IDS = ['b1-01'];   // acte 3 (B1) : une unité par escale, rangée à part dans D.sea
 let RAW = null; const COPY = {};
-export function ngInit(d, story, units) {
-  RAW = { units, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, duel2: d?.duel2, ally: d?.cthun, story: story?.scenes || [] };
-  D.ng = { units, plan: RAW.plan, signs: d?.signs || [], home: d?.home };
-  if (d?.grammar && D.grammar) D.grammar.points.push(...d.grammar);
+export function ngInit(d, story, all) {
+  const units = all.filter(u => !u.sea), sea = all.filter(u => u.sea);
+  RAW = { units, sea, dungeons: d?.dungeons || {}, plan: d?.plan || [], duel: d?.duel, duel2: d?.duel2, ally: d?.cthun, story: story?.scenes || [] };
+  D.ng = { units, sea, plan: RAW.plan, signs: d?.signs || [], home: d?.home };
+  if (d?.grammar && D.grammar) D.grammar.points.push(...d.grammar, ...sea.flatMap(u => u.grammar || []));
 }
 export const isNg = c => !!c?.ng;
 // Accords : {r:il¦elle} suit la voix du Rival, {h:seul¦seule} celle du nouveau héros
@@ -19,12 +21,12 @@ export const isNg = c => !!c?.ng;
 export const agree = (s, r, h) => { for (let p; p !== s;) { p = s; s = s.replace(/\{([rh]):([^{}¦]*)¦([^{}¦]*)\}/g, (_, k, m, f) => ((k === 'r' ? r : h) === 'f' ? f : m)); } return s; };
 function campaign(sex, hs) {
   const id = sex + hs; if (COPY[id]) return COPY[id];
-  const o = JSON.parse(agree(JSON.stringify({ u: RAW.units, d: RAW.dungeons }), sex, hs));
-  o.u.forEach(u => {
+  const o = JSON.parse(agree(JSON.stringify({ u: RAW.units, s: RAW.sea, d: Object.assign({}, RAW.dungeons, ...RAW.sea.map(u => u.dungeons)) }), sex, hs));
+  [...o.u, ...o.s].forEach(u => {
     u.quests.forEach(q => q.co?.lines.forEach(l => { if (l.v === 'R' || l.v === 'H') { l.v = l.v === 'R' ? sex : hs; if (l.v === 'f') l.km = l.km.replace(/បាទ/g, 'ចាស'); } }));
     addDocs(u, {});
   });
-  return COPY[id] = { units: o.u, byId: Object.fromEntries(o.u.map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
+  return COPY[id] = { units: o.u, sea: o.s, byId: Object.fromEntries([...o.u, ...o.s].map(u => [u.id, u])), dungeons: { ...D.base.dungeons, ...o.d } };
 }
 // Les métiers aussi : les six poissons, les trois mots et le cahier de la Nouvelle Partie+ (« ng ») n'existent que pour ses héros
 let PR = null;
@@ -36,11 +38,11 @@ function profFor(c) {
 export function useCampaign(c) {
   profFor(c); if (!D.base) return;
   const n = c?.ng && RAW?.units.length ? campaign(c.ng.rival.sex, c.sex === 'f' ? 'f' : 'm') : D.base; if (D.units === n.units) return;
-  D.units = n.units; D.unitById = n.byId; D.dungeons = n.dungeons;
+  D.units = n.units; D.sea = n.sea || []; D.unitById = n.byId; D.dungeons = n.dungeons;
 }
 // Unités dont le héros connait les mots (jeux des métiers, bibliothèque, auberge) ; en NG+, celles de la première partie comptent aussi
 export const wordUnits = c => {
-  const got = D.units.filter(u => u.quests.some(q => c.stars[`${u.id}.${q.id}`]));
+  const got = [...D.units, ...(D.sea || [])].filter(u => u.quests.some(q => c.stars[`${u.id}.${q.id}`]));
   return c.ng ? [...D.base.units.filter(u => c.ng.known.includes(u.id)), ...got] : got;
 };
 // L'ancien héros et le nouveau : ils partagent la Stèle, le courrier du jour et le coffre de la semaine

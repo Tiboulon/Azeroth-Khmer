@@ -1,0 +1,3089 @@
+{
+ "id": "b1-01",
+ "code": "B1-01",
+ "title": "Les uns et les autres",
+ "ng": 1,
+ "act": 3,
+ "sea": 1,
+ "levels": [
+  60,
+  60
+ ],
+ "zone": {
+  "A": "Sombrivage",
+  "H": "Îles de l'Écho"
+ },
+ "intro": {
+  "A": "Une lampe brille en haut du phare d'Auberdine. Nyrelle, la gardienne, a reconnu le navire avant même qu'il touche le quai. Dans la cabine, un vieux dessin ; à la cuisine, un équipage qui ne se parle pas ; et dans la brume, une ville morte où quelqu'un chante encore. Parle des liens entre les gens : qui ils sont, comment ils se sont connus, comment ils se fâchent et se retrouvent.",
+  "H": "Un feu brule sur la plage des îles de l'Écho. Tazu'mi, la pêcheuse, a reconnu le navire avant même qu'il touche le sable. Dans la cabine, un vieux dessin ; à la cuisine, un équipage qui ne se parle pas ; et au bout de l'ile, l'antre d'un sorcier qui vole les amis. Parle des liens entre les gens : qui ils sont, comment ils se sont connus, comment ils se fâchent et se retrouvent."
+ },
+ "km": {
+  "title": "យើងនិងគេ",
+  "intro": {
+   "A": "មានភ្លើងមួយនៅលើប៉មភ្លើង Auberdine។ Nyrelle អ្នករក្សាភ្លើង ស្គាល់សំពៅនេះតាំងពីឆ្ងាយ។ ក្នុងបន្ទប់សំពៅ មានរូបចាស់មួយ។ ក្នុងផ្ទះបាយ គ្មានអ្នកណានិយាយគ្នាទេ។ ហើយក្នុងអ័ព្ទ មានទីក្រុងចាស់ ដែលនៅមានគេច្រៀង។ និយាយពីទំនាក់ទំនងរវាងមនុស្ស៖ ស្គាល់គ្នា ឈ្លោះគ្នា ហើយជួបគ្នាវិញ។",
+   "H": "មានភ្លើងមួយនៅលើខ្សាច់។ Tazu'mi អ្នកនេសាទ ស្គាល់សំពៅនេះតាំងពីឆ្ងាយ។ ក្នុងបន្ទប់សំពៅ មានរូបចាស់មួយ។ ក្នុងផ្ទះបាយ គ្មានអ្នកណានិយាយគ្នាទេ។ ហើយនៅចុងកោះ មានគ្រូធ្មប់ម្នាក់ ដែលលួចមិត្តគេ។ និយាយពីទំនាក់ទំនងរវាងមនុស្ស៖ ស្គាល់គ្នា ឈ្លោះគ្នា ហើយជួបគ្នាវិញ។"
+  }
+ },
+ "lexicon": [
+  [
+   "រូបគំនូរ",
+   "le portrait, le dessin"
+  ],
+  [
+   "ជួរមុខ",
+   "le premier rang"
+  ],
+  [
+   "ជួរក្រោយ",
+   "le dernier rang"
+  ],
+  [
+   "នៅកណ្ដាល",
+   "au milieu"
+  ],
+  [
+   "ចុងជួរ",
+   "le bout du rang"
+  ],
+  [
+   "ស្មា",
+   "l'épaule"
+  ],
+  [
+   "មេសំពៅ",
+   "le capitaine, la capitaine"
+  ],
+  [
+   "នាវិក",
+   "le marin"
+  ],
+  [
+   "មិត្តភាព",
+   "l'amitié"
+  ],
+  [
+   "ជិតស្និទ្ធ",
+   "très proche, intime"
+  ],
+  [
+   "ស្គាល់មុខ",
+   "connaitre de vue"
+  ],
+  [
+   "មិត្តតាំងពីក្មេង",
+   "un ami d'enfance"
+  ],
+  [
+   "អស់រយៈពេល",
+   "pendant (toute une durée)"
+  ],
+  [
+   "លែងទាក់ទងគ្នា",
+   "ne plus être en contact"
+  ],
+  [
+   "បាត់ដំណឹង",
+   "ne plus donner de nouvelles"
+  ],
+  [
+   "ជួបគ្នាវិញ",
+   "se retrouver"
+  ],
+  [
+   "ដោយចៃដន្យ",
+   "par hasard"
+  ],
+  [
+   "នឹករឭក",
+   "avoir la nostalgie de"
+  ],
+  [
+   "អនុស្សាវរីយ៍រួម",
+   "un souvenir commun"
+  ],
+  [
+   "ទៅវិញទៅមក",
+   "l'un l'autre, les uns les autres"
+  ],
+  [
+   "រួសរាយ",
+   "chaleureux, sociable"
+  ],
+  [
+   "ស្ងៀមស្ងាត់",
+   "silencieux, réservé"
+  ],
+  [
+   "ណែនាំខ្លួន",
+   "se présenter"
+  ],
+  [
+   "សួរសុខទុក្ខ",
+   "prendre des nouvelles de"
+  ],
+  [
+   "ចំណុចដូចគ្នា",
+   "un point commun"
+  ],
+  [
+   "យល់ច្រឡំ",
+   "mal comprendre ; un malentendu"
+  ],
+  [
+   "បន្ទោស",
+   "accuser, faire des reproches"
+  ],
+  [
+   "ប្រកែក",
+   "nier, contredire"
+  ],
+  [
+   "អន់ចិត្ត",
+   "être vexé"
+  ],
+  [
+   "ខ្វែងគំនិតគ្នា",
+   "être en désaccord"
+  ],
+  [
+   "ទទួលកំហុស",
+   "reconnaitre sa faute"
+  ],
+  [
+   "អត់ឱន",
+   "pardonner, être indulgent"
+  ],
+  [
+   "ផ្សះផ្សា",
+   "réconcilier"
+  ],
+  [
+   "រួចហើយ",
+   "déjà fait, une fois fini"
+  ],
+  [
+   "រក្សាពាក្យសន្យា",
+   "tenir sa promesse"
+  ],
+  [
+   "ខកសន្យា",
+   "manquer à sa promesse"
+  ],
+  [
+   "ទឹកជោរ",
+   "la marée haute"
+  ],
+  [
+   "ទឹកនាច",
+   "la marée basse"
+  ],
+  [
+   "ប៉មភ្លើង",
+   "le phare"
+  ],
+  [
+   "ដោយក្ដីនឹករឭក",
+   "avec toute mon affection (fin de lettre)"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Fondeboue",
+   "H": "Claquepince"
+  },
+  "story": {
+   "A": "Fondeboue, le chef des murlocs de la côte, a volé le sac du courrier. Il ne sait pas lire, mais il trouve les lettres d'amour très bonnes en salade. Reprends-les avant la marée.",
+   "H": "Claquepince, un vieux makrura grognon, a volé le sac du courrier. Il découpe chaque lettre en petits morceaux, et il dit que c'est de la poésie. Reprends-les avant la marée."
+  },
+  "n": 12,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "board",
+    "name": "Pillage de la marée",
+    "win": "tu lui reprends sa bourse : riposte double, et de l'argent en plus à la fin",
+    "lose": "il te vole un peu de ton argent",
+    "km": {
+     "name": "លួចពេលទឹកជោរ",
+     "win": "អ្នកយកកាបូបលុយវាវិញ៖ វាយតបពីរដង ហើយបានលុយថែមនៅចុងបញ្ចប់",
+     "lose": "វាលួចលុយអ្នកបន្តិច"
+    }
+   },
+   "H": {
+    "id": "cleave",
+    "name": "Grosse pince",
+    "win": "tu esquives la pince : riposte double",
+    "lose": "l'entaille t'empêche de régénérer tes points de vie pendant 3 questions",
+    "km": {
+     "name": "ដង្កៀបធំ",
+     "win": "អ្នកគេចពីដង្កៀប៖ វាយតបពីរដង",
+     "lose": "របួសធ្វើឲ្យអ្នកមិនជាសះស្បើយក្នុង ៣ សំណួរ"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "Fondeboue ជាមេរបស់ពួក murlocs។ វាលួចកាបូបសំបុត្រ។ វាមិនចេះអានទេ តែវាថាសំបុត្រស្នេហាឆ្ងាញ់ណាស់។ យកវាមកវិញ មុនពេលទឹកជោរ!",
+    "H": "Claquepince ជាក្ដាមចាស់ចិត្តអាក្រក់។ វាលួចកាបូបសំបុត្រ។ វាកាត់សំបុត្រជាបំណែកតូចៗ ហើយថានេះជាកំណាព្យ។ យកវាមកវិញ មុនពេលទឹកជោរ!"
+   }
+  }
+ },
+ "dungeon": {
+  "A": "ameth",
+  "H": "echo"
+ },
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Le portrait dans la cabine",
+   "giver": {
+    "A": "Nyrelle",
+    "H": "Tazu'mi"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "រូបនេះធ្លាប់ព្យួរក្នុងប៉មភ្លើងខ្ញុំ។ ខ្ញុំស្គាល់គ្រប់គ្នា លើកលែងតែអ្នក។",
+     "fr": "Ce dessin était accroché dans mon phare. Je connais tout le monde dessus, sauf toi."
+    },
+    "H": {
+     "v": "f",
+     "km": "ខ្ញុំជាអ្នកគូររូបនេះ។ គ្មានអ្នកណាព្រមឈរស្ងៀមទេ។",
+     "fr": "C'est moi qui ai dessiné ça. Personne n'a voulu rester tranquille."
+    }
+   },
+   "story": {
+    "A": "Derrière une planche de la cabine, il y avait un vieux dessin : six marins sur deux rangs, et {r:ton frère¦ta sœur} au milieu, dix ans plus jeune. La gardienne du phare connait chaque visage. Apprends à dire qui est où, et qui compte pour qui.",
+    "H": "Derrière une planche de la cabine, il y avait un vieux dessin : six marins sur deux rangs, et {r:ton frère¦ta sœur} au milieu, dix ans plus jeune. La pêcheuse connait chaque visage. Apprends à dire qui est où, et qui compte pour qui."
+   },
+   "km": {
+    "title": "រូបគំនូរក្នុងបន្ទប់សំពៅ",
+    "story": "នៅក្រោយក្ដារមួយ មានរូបចាស់៖ នាវិកប្រាំមួយនាក់ឈរជាពីរជួរ ហើយបងរបស់អ្នកនៅកណ្ដាល។ រៀនប្រាប់ថា អ្នកណានៅឯណា ហើយអ្នកណាជិតស្និទ្ធនឹងអ្នកណា។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "note",
+     "label": "Au dos du dessin",
+     "title": "នៅខាងក្រោយរូប",
+     "lines": [
+      "រូបនេះគូរមួយថ្ងៃមុនពេលសំពៅចេញដំណើរ។",
+      "ជួរមុខ ពីឆ្វេងទៅស្ដាំ៖ ចុងភៅ មេសំពៅ និងកូនស្រីរបស់គាត់។",
+      "ជួរក្រោយ៖ នាវិកបីនាក់។ អ្នកខ្ពស់ជាងគេ នៅកណ្ដាល គឺខ្ញុំ។",
+      "អ្នកដែលដាក់ដៃលើស្មាខ្ញុំ គឺមិត្តជិតស្និទ្ធរបស់ខ្ញុំ។",
+      "គាត់មិនដែលញញឹមពេលគេគូររូបទេ។"
+     ],
+     "km": {
+      "label": "ខាងក្រោយរូប"
+     }
+    },
+    "qs": [
+     {
+      "q": "Où se tient le capitaine ?",
+      "opts": [
+       "au premier rang, au milieu",
+       "au premier rang, à droite",
+       "au dernier rang, au milieu"
+      ],
+      "km": {
+       "q": "មេសំពៅឈរនៅឯណា?",
+       "opts": [
+        "ជួរមុខ នៅកណ្ដាល",
+        "ជួរមុខ ខាងស្ដាំ",
+        "ជួរក្រោយ នៅកណ្ដាល"
+       ]
+      }
+     },
+     {
+      "q": "Qui a écrit ces lignes ?",
+      "opts": [
+       "le plus grand des trois marins",
+       "le cuisinier",
+       "la fille du capitaine"
+      ],
+      "km": {
+       "q": "អ្នកណាសរសេរអក្សរនេះ?",
+       "opts": [
+        "នាវិកខ្ពស់ជាងគេ",
+        "ចុងភៅ",
+        "កូនស្រីមេសំពៅ"
+       ]
+      }
+     },
+     {
+      "q": "Que fait son ami sur le dessin ?",
+      "opts": [
+       "il pose la main sur son épaule",
+       "il sourit",
+       "il tient une lampe"
+      ],
+      "km": {
+       "q": "ក្នុងរូប មិត្តគាត់ធ្វើអី?",
+       "opts": [
+        "ដាក់ដៃលើស្មា",
+        "ញញឹម",
+        "កាន់ចង្កៀង"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រូបគំនូរ",
+       "le portrait"
+      ],
+      [
+       "ជួរមុខ",
+       "le premier rang"
+      ],
+      [
+       "ជួរក្រោយ",
+       "le dernier rang"
+      ],
+      [
+       "មេសំពៅ",
+       "le capitaine"
+      ],
+      [
+       "នាវិក",
+       "le marin"
+      ],
+      [
+       "មិត្តភាព",
+       "l'amitié"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Celui qui est au milieu, c'est mon grand frère. »",
+     "opts": [
+      "អ្នកនៅកណ្ដាល គឺបងប្រុសខ្ញុំ",
+      "អ្នកនៅចុងជួរ គឺបងប្រុសខ្ញុំ",
+      "អ្នកនៅកណ្ដាល គឺមេសំពៅ"
+     ],
+     "a": "អ្នកនៅកណ្ដាល គឺបងប្រុសខ្ញុំ",
+     "km": {
+      "q": "ខាងឆ្វេងពីរនាក់ ខាងស្ដាំពីរនាក់។ បងប្រុសខ្ញុំឈរនៅចន្លោះពួកគេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បុរសដែលពាក់មួកខ្មៅ គឺមេសំពៅ",
+     "q": "Qui est le capitaine ?",
+     "opts": [
+      "l'homme au chapeau noir",
+      "l'homme à la barbe noire",
+      "l'homme au manteau noir"
+     ],
+     "a": "l'homme au chapeau noir",
+     "km": {
+      "q": "មេសំពៅជាអ្នកណា?",
+      "opts": [
+       "អ្នកពាក់មួកខ្មៅ",
+       "អ្នកមានពុកចង្កាខ្មៅ",
+       "អ្នកពាក់អាវធំខ្មៅ"
+      ],
+      "a": "អ្នកពាក់មួកខ្មៅ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "អ្នកណាឈរក្បែរអ្នក ក្នុងរូបនេះ?",
+     "fr": "Qui est à côté de toi, sur ce dessin ?",
+     "opts": [
+      "មិត្តជិតស្និទ្ធរបស់ខ្ញុំ",
+      "រូបនេះគូរយូរហើយ",
+      "ខ្ញុំមិនចូលចិត្តគូររូបទេ"
+     ],
+     "a": "មិត្តជិតស្និទ្ធរបស់ខ្ញុំ"
+    },
+    {
+     "t": "g",
+     "q": "នាងស្គាល់___គាត់ តែមិនស្គាល់ឈ្មោះទេ",
+     "fr": "Elle le connait de vue, mais elle ne sait pas son nom.",
+     "opts": [
+      "មុខ",
+      "ជួរ",
+      "ស្មា"
+     ],
+     "a": "មុខ"
+    },
+    {
+     "t": "o",
+     "fr": "Elle pose la main sur l'épaule de son amie.",
+     "words": [
+      "នាង",
+      "ដាក់ដៃ",
+      "លើស្មា",
+      "មិត្តនាង"
+     ],
+     "km": {
+      "fr": "ក្នុងរូប នាងនិងមិត្តឈរជិតគ្នា។ ដៃនាងនៅឯណា?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Où sur le dessin ?",
+      "Quel lien ?"
+     ],
+     "items": [
+      [
+       "ជួរមុខ",
+       0
+      ],
+      [
+       "ជួរក្រោយ",
+       0
+      ],
+      [
+       "នៅកណ្ដាល",
+       0
+      ],
+      [
+       "ចុងជួរ",
+       0
+      ],
+      [
+       "ជិតស្និទ្ធ",
+       1
+      ],
+      [
+       "មិត្តភាព",
+       1
+      ],
+      [
+       "ស្គាល់មុខ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅឯណា",
+       "ទំនាក់ទំនង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Le marin du dernier rang est mon oncle. »",
+     "toks": [
+      "នាវិក",
+      "ជួរមុខ",
+      "គឺពូខ្ញុំ"
+     ],
+     "bad": 1,
+     "fix": "នាវិកជួរក្រោយគឺពូខ្ញុំ",
+     "km": {
+      "ctx": "គេមើលឃើញតែក្បាលពូខ្ញុំ ព្រោះមានមនុស្សឈរនៅមុខគាត់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'amitié » en khmer.",
+     "a": [
+      "មិត្តភាព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលមានរវាងមិត្តពីរនាក់។ (មិត្ត…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "មេសំពៅឈរនៅជួរមុខ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Nous sommes très proches. »",
+     "opts": [
+      "យើងជិតស្និទ្ធគ្នាណាស់",
+      "យើងនៅឆ្ងាយគ្នាណាស់",
+      "យើងទើបតែស្គាល់គ្នា"
+     ],
+     "a": "យើងជិតស្និទ្ធគ្នាណាស់",
+     "km": {
+      "q": "យើងប្រាប់គ្នាគ្រប់រឿង។ គ្មានអ្វីលាក់គ្នាទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្មេងស្រីនៅចុងជួរខាងស្ដាំ គឺកូនមេសំពៅ",
+     "q": "Où est la fille du capitaine ?",
+     "opts": [
+      "au bout du rang, à droite",
+      "au bout du rang, à gauche",
+      "au premier rang, au milieu"
+     ],
+     "a": "au bout du rang, à droite",
+     "km": {
+      "q": "កូនមេសំពៅនៅឯណា?",
+      "opts": [
+       "ចុងជួរ ខាងស្ដាំ",
+       "ចុងជួរ ខាងឆ្វេង",
+       "ជួរមុខ នៅកណ្ដាល"
+      ],
+      "a": "ចុងជួរ ខាងស្ដាំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___របស់ពួកគេមានម្ភៃឆ្នាំហើយ",
+     "fr": "Leur amitié dure depuis vingt ans.",
+     "opts": [
+      "មិត្តភាព",
+      "ជួរមុខ",
+      "ចុងជួរ"
+     ],
+     "a": "មិត្តភាព"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "អ្នកស្គាល់គាត់ច្បាស់ទេ?",
+     "fr": "Tu le connais bien ?",
+     "opts": [
+      "មិនច្បាស់ទេ ខ្ញុំស្គាល់តែមុខ",
+      "ច្បាស់ រូបនេះស្អាតណាស់",
+      "ទេ ខ្ញុំឈរនៅជួរមុខ"
+     ],
+     "a": "មិនច្បាស់ទេ ខ្ញុំស្គាល់តែមុខ"
+    },
+    {
+     "t": "o",
+     "fr": "Le marin qui rit est mon meilleur ami.",
+     "words": [
+      "នាវិក",
+      "ដែលកំពុងសើច",
+      "គឺ",
+      "មិត្តជិតស្និទ្ធរបស់ខ្ញុំ"
+     ],
+     "km": {
+      "fr": "គ្មានអ្នកណាញញឹមទេ លើកលែងតែម្នាក់។ ខ្ញុំស្រឡាញ់គាត់ដូចបងប្អូន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le capitaine » (du navire) en khmer.",
+     "a": [
+      "មេសំពៅ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលបញ្ជាសំពៅ។ (មេ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je ne connais personne au dernier rang. »",
+     "opts": [
+      "ខ្ញុំមិនស្គាល់អ្នកណានៅជួរក្រោយទេ",
+      "ខ្ញុំស្គាល់គ្រប់គ្នានៅជួរក្រោយ",
+      "ខ្ញុំមិនស្គាល់អ្នកណានៅជួរមុខទេ"
+     ],
+     "a": "ខ្ញុំមិនស្គាល់អ្នកណានៅជួរក្រោយទេ",
+     "km": {
+      "q": "ជួរមុខ ខ្ញុំដឹងឈ្មោះគ្រប់គ្នា។ តែអ្នកនៅខាងក្រោយ…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "រូបគំនូរនេះគូរមុនពេលសំពៅចេញដំណើរ",
+     "q": "Quand ce portrait a-t-il été fait ?",
+     "opts": [
+      "avant le départ du navire",
+      "pendant la traversée",
+      "au retour du navire"
+     ],
+     "a": "avant le départ du navire",
+     "km": {
+      "q": "គេគូររូបនេះពេលណា?",
+      "opts": [
+       "មុនចេញដំណើរ",
+       "ពេលនៅលើសមុទ្រ",
+       "ពេលត្រឡប់មកវិញ"
+      ],
+      "a": "មុនចេញដំណើរ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___លើស្មាកូនប្រុស ហើយញញឹម",
+     "fr": "Il pose la main sur l'épaule de son fils, et il sourit.",
+     "opts": [
+      "ដាក់ដៃ",
+      "ដាក់ជើង",
+      "ដាក់មួក"
+     ],
+     "a": "ដាក់ដៃ"
+    },
+    {
+     "t": "e",
+     "ctx": "« La femme au milieu est ma tante. »",
+     "toks": [
+      "ស្ត្រី",
+      "នៅចុងជួរ",
+      "គឺមីងខ្ញុំ"
+     ],
+     "bad": 1,
+     "fix": "ស្ត្រីនៅកណ្ដាលគឺមីងខ្ញុំ",
+     "km": {
+      "ctx": "មីងខ្ញុំមានមនុស្សពីរនាក់ខាងឆ្វេង និងពីរនាក់ខាងស្ដាំ។"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "ហេតុអីអ្នកទុករូបនេះ?",
+     "fr": "Pourquoi gardes-tu ce dessin ?",
+     "opts": [
+      "ព្រោះវារំឭកខ្ញុំពីមិត្តចាស់ៗ",
+      "ព្រោះខ្ញុំមិនស្គាល់អ្នកណាទេ",
+      "ព្រោះសំពៅធំណាស់"
+     ],
+     "a": "ព្រោះវារំឭកខ្ញុំពីមិត្តចាស់ៗ"
+    },
+    {
+     "t": "d",
+     "say": "មិត្តភាពរបស់យើងនៅតែដដែល"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "On a grandi ensemble",
+   "giver": {
+    "A": "Cerellean Blancgriffe",
+    "H": "Maître Gadrin"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "នាងនិងខ្ញុំស្រឡាញ់គ្នាអស់រយៈពេលមួយពាន់ឆ្នាំ។ ឥឡូវ នាងមិនស្គាល់ខ្ញុំទេ។",
+     "fr": "Elle et moi, nous nous sommes aimés pendant mille ans. Aujourd'hui, elle ne me reconnait plus."
+    },
+    "H": {
+     "v": "m",
+     "km": "ប្អូនខ្ញុំរៀនដើរលើខ្សាច់នេះ។ ខ្ញុំកាន់ដៃវា។",
+     "fr": "Mon petit frère a appris à marcher sur ce sable. Je lui tenais la main."
+    }
+   },
+   "story": {
+    "A": "Cerellean attend sur le quai d'Auberdine, comme tous les soirs. Il a perdu Anaya il y a très longtemps, et il en parle comme si c'était hier. Apprends à raconter une longue amitié : depuis quand, pendant combien de temps, et comment on se perd de vue.",
+    "H": "Gadrin garde le village de Sen'jin, et le souvenir de son frère Minshina. Il en parle comme si c'était hier. Apprends à raconter une longue amitié : depuis quand, pendant combien de temps, et comment on se perd de vue."
+   },
+   "km": {
+    "title": "យើងធំឡើងជាមួយគ្នា",
+    "story": {
+     "A": "Cerellean រង់ចាំនៅលើផែរាល់ល្ងាច។ គាត់បាត់ Anaya យូរណាស់ហើយ តែគាត់និយាយដូចជារឿងម្សិលមិញ។ រៀនប្រាប់ពីមិត្តភាពយូរឆ្នាំ៖ តាំងពីពេលណា អស់រយៈពេលប៉ុន្មាន ហើយបែកគ្នាយ៉ាងម៉េច។",
+     "H": "Gadrin ការពារភូមិ Sen'jin ហើយមិនដែលភ្លេចប្អូនប្រុសគាត់ Minshina ទេ។ រៀនប្រាប់ពីមិត្តភាពយូរឆ្នាំ៖ តាំងពីពេលណា អស់រយៈពេលប៉ុន្មាន ហើយបែកគ្នាយ៉ាងម៉េច។"
+    }
+   },
+   "co": {
+    "title": "Deux amis sur le quai",
+    "km": {
+     "title": "មិត្តពីរនាក់នៅលើផែ"
+    },
+    "lines": [
+     {
+      "who": "Une marchande",
+      "v": "f",
+      "km": "អូ! អ្នកមែនទេ? យើងរៀនថ្នាក់ជាមួយគ្នា!",
+      "whok": "អ្នកលក់"
+     },
+     {
+      "who": "Un marin",
+      "v": "m",
+      "km": "មែនហើយ! យើងលែងជួបគ្នាអស់រយៈពេលម្ភៃឆ្នាំ!",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une marchande",
+      "v": "f",
+      "km": "ខ្ញុំសរសេរសំបុត្រមកអ្នក តែអ្នកមិនដែលឆ្លើយ។",
+      "whok": "អ្នកលក់"
+     },
+     {
+      "who": "Un marin",
+      "v": "m",
+      "km": "ខ្ញុំប្ដូរទៅរស់នៅកោះមួយ។ ខ្ញុំមិនដែលបានទទួលសំបុត្រទេ។",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une marchande",
+      "v": "f",
+      "km": "អ្នកនៅចាំដើមស្វាយក្រោយសាលាទេ?",
+      "whok": "អ្នកលក់"
+     },
+     {
+      "who": "Un marin",
+      "v": "m",
+      "km": "ចាំណាស់! អ្នកធ្លាក់ពីលើដើម ហើយអ្នកដែលយំ គឺខ្ញុំ!",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une marchande",
+      "v": "f",
+      "km": "មក! យើងទៅញ៉ាំបាយ។ អ្នកមានរឿងម្ភៃឆ្នាំត្រូវនិទាន!",
+      "whok": "អ្នកលក់"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Depuis combien de temps ne se sont-ils pas vus ?",
+      "opts": [
+       "vingt ans",
+       "douze ans",
+       "deux ans"
+      ],
+      "km": {
+       "q": "ពួកគេលែងជួបគ្នាប៉ុន្មានឆ្នាំ?",
+       "opts": [
+        "ម្ភៃឆ្នាំ",
+        "ដប់ពីរឆ្នាំ",
+        "ពីរឆ្នាំ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi le marin n'a-t-il pas répondu ?",
+      "opts": [
+       "il n'a jamais reçu les lettres",
+       "il était fâché",
+       "il ne savait pas écrire"
+      ],
+      "km": {
+       "q": "ហេតុអីនាវិកមិនឆ្លើយ?",
+       "opts": [
+        "មិនបានទទួលសំបុត្រ",
+        "គាត់ខឹង",
+        "គាត់មិនចេះសរសេរ"
+       ]
+      }
+     },
+     {
+      "q": "Que s'est-il passé près du manguier ?",
+      "opts": [
+       "elle est tombée, et il a pleuré",
+       "il est tombé, et elle a ri",
+       "ils ont volé des mangues"
+      ],
+      "km": {
+       "q": "មានរឿងអ្វីនៅដើមស្វាយ?",
+       "opts": [
+        "នាងធ្លាក់ គាត់យំ",
+        "គាត់ធ្លាក់ នាងសើច",
+        "ពួកគេលួចស្វាយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "មិត្តតាំងពីក្មេង",
+       "un ami d'enfance"
+      ],
+      [
+       "អស់រយៈពេល",
+       "pendant (toute une durée)"
+      ],
+      [
+       "លែងទាក់ទងគ្នា",
+       "ne plus être en contact"
+      ],
+      [
+       "បាត់ដំណឹង",
+       "ne plus donner de nouvelles"
+      ],
+      [
+       "ជួបគ្នាវិញ",
+       "se retrouver"
+      ],
+      [
+       "នឹករឭក",
+       "avoir la nostalgie de"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Nous avons vécu ensemble pendant dix ans. »",
+     "opts": [
+      "យើងរស់នៅជាមួយគ្នាអស់រយៈពេលដប់ឆ្នាំ",
+      "យើងលែងជួបគ្នាអស់រយៈពេលដប់ឆ្នាំ",
+      "យើងនឹងរស់នៅជាមួយគ្នាដប់ឆ្នាំទៀត"
+     ],
+     "a": "យើងរស់នៅជាមួយគ្នាអស់រយៈពេលដប់ឆ្នាំ",
+     "km": {
+      "q": "យើងចូលផ្ទះនេះពេលខ្ញុំអាយុដប់ឆ្នាំ។ យើងចេញពេលខ្ញុំអាយុម្ភៃ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពួកគេលែងទាក់ទងគ្នា តាំងពីនាងទៅរស់នៅកោះមួយ",
+     "q": "Depuis quand ne sont-ils plus en contact ?",
+     "opts": [
+      "depuis qu'elle vit sur une ile",
+      "depuis leur dispute",
+      "depuis leur mariage"
+     ],
+     "a": "depuis qu'elle vit sur une ile",
+     "km": {
+      "q": "ពួកគេលែងទាក់ទងគ្នាតាំងពីពេលណា?",
+      "opts": [
+       "ពេលនាងទៅរស់នៅកោះ",
+       "ពេលពួកគេឈ្លោះគ្នា",
+       "ពេលពួកគេរៀបការ"
+      ],
+      "a": "ពេលនាងទៅរស់នៅកោះ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Cerellean Blancgriffe",
+      "H": "Maître Gadrin"
+     },
+     "v": "m",
+     "line": "អ្នកស្គាល់គាត់យូរហើយឬ?",
+     "fr": "Tu le connais depuis longtemps ?",
+     "opts": [
+      "យូរណាស់ហើយ យើងធំឡើងជាមួយគ្នា",
+      "យូរណាស់ហើយ ទឹកនេះត្រជាក់",
+      "គាត់នឹងមកដល់ថ្ងៃស្អែក"
+     ],
+     "a": "យូរណាស់ហើយ យើងធំឡើងជាមួយគ្នា"
+    },
+    {
+     "t": "g",
+     "q": "គាត់ធ្វើការលើសំពៅ___សាមសិបឆ្នាំ",
+     "fr": "Il a travaillé sur un navire pendant trente ans.",
+     "opts": [
+      "អស់រយៈពេល",
+      "ទើបតែ",
+      "មុនពេល"
+     ],
+     "a": "អស់រយៈពេល"
+    },
+    {
+     "t": "o",
+     "fr": "Nous nous sommes retrouvés par hasard au port.",
+     "words": [
+      "យើង",
+      "ជួបគ្នាវិញ",
+      "ដោយចៃដន្យ",
+      "នៅកំពង់ផែ"
+     ],
+     "km": {
+      "fr": "យើងបែកគ្នាយូរហើយ។ ម្សិលមិញ ខ្ញុំទិញត្រី ហើយនាងឈរក្បែរខ្ញុំ!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ensemble",
+      "Loin l'un de l'autre"
+     ],
+     "items": [
+      [
+       "ជិតស្និទ្ធគ្នា",
+       0
+      ],
+      [
+       "ជួបគ្នាវិញ",
+       0
+      ],
+      [
+       "ធំឡើងជាមួយគ្នា",
+       0
+      ],
+      [
+       "អនុស្សាវរីយ៍រួម",
+       0
+      ],
+      [
+       "បែកគ្នា",
+       1
+      ],
+      [
+       "លែងទាក់ទងគ្នា",
+       1
+      ],
+      [
+       "បាត់ដំណឹង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅជាមួយគ្នា",
+       "នៅឆ្ងាយពីគ្នា"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Mon frère ne donne plus de nouvelles depuis un an. »",
+     "toks": [
+      "បងប្រុសខ្ញុំ",
+      "ធំឡើង",
+      "អស់រយៈពេលមួយឆ្នាំហើយ"
+     ],
+     "bad": 1,
+     "fix": "បងប្រុសខ្ញុំបាត់ដំណឹងអស់រយៈពេលមួយឆ្នាំហើយ",
+     "km": {
+      "ctx": "គ្មានសំបុត្រ គ្មានអ្នកណាឃើញគាត់។ ដប់ពីរខែហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « se retrouver » en khmer.",
+     "a": [
+      "ជួបគ្នាវិញ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ យើងបែកគ្នា ហើយឥឡូវយើងឃើញគ្នាម្ដងទៀត។ (ជួប…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងធំឡើងក្នុងភូមិតែមួយ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Je pense à mon enfance avec nostalgie. »",
+     "opts": [
+      "ខ្ញុំនឹករឭកកុមារភាពរបស់ខ្ញុំ",
+      "ខ្ញុំភ្លេចកុមារភាពរបស់ខ្ញុំ",
+      "ខ្ញុំនិយាយពីកូនរបស់ខ្ញុំ"
+     ],
+     "a": "ខ្ញុំនឹករឭកកុមារភាពរបស់ខ្ញុំ",
+     "km": {
+      "q": "ខ្ញុំគិតដល់ភូមិ ដល់ទន្លេ ដល់មិត្តតូចៗ។ ខ្ញុំចង់ត្រឡប់ទៅវិញ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលនៅតូច យើងជិតស្និទ្ធគ្នាណាស់ តែឥឡូវយើងជួបគ្នាតែម្ដងក្នុងមួយឆ្នាំ",
+     "q": "Et aujourd'hui ?",
+     "opts": [
+      "ils se voient une fois par an",
+      "ils se voient tous les jours",
+      "ils ne se parlent plus"
+     ],
+     "a": "ils se voient une fois par an",
+     "km": {
+      "q": "ឥឡូវពួកគេជួបគ្នាញឹកញាប់ទេ?",
+      "opts": [
+       "មួយឆ្នាំម្ដង",
+       "រាល់ថ្ងៃ",
+       "លែងជួបគ្នា"
+      ],
+      "a": "មួយឆ្នាំម្ដង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរង់ចាំគាត់___ប្រាំម៉ោង តែគាត់មិនមក",
+     "fr": "Je l'ai attendu pendant cinq heures, mais il n'est pas venu.",
+     "opts": [
+      "អស់រយៈពេល",
+      "ទើបតែ",
+      "ដោយចៃដន្យ"
+     ],
+     "a": "អស់រយៈពេល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Cerellean Blancgriffe",
+      "H": "Maître Gadrin"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកទាំងពីរលែងទាក់ទងគ្នា?",
+     "fr": "Pourquoi vous êtes-vous perdus de vue ?",
+     "opts": [
+      "ខ្ញុំប្ដូរទៅរស់នៅឆ្ងាយ",
+      "យើងញ៉ាំបាយជាមួយគ្នារាល់ល្ងាច",
+      "គាត់ជាមិត្តតាំងពីក្មេង"
+     ],
+     "a": "ខ្ញុំប្ដូរទៅរស់នៅឆ្ងាយ"
+    },
+    {
+     "t": "o",
+     "fr": "C'est mon ami d'enfance.",
+     "words": [
+      "គាត់",
+      "ជា",
+      "មិត្តតាំងពីក្មេង",
+      "របស់ខ្ញុំ"
+     ],
+     "km": {
+      "fr": "យើងរៀនដើរជាមួយគ្នា ហើយរៀនអានជាមួយគ្នា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « pendant (toute une durée) » en khmer.",
+     "a": [
+      "អស់រយៈពេល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ភ្លៀងមិនឈប់… បីថ្ងៃ។ (អស់…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Nous avons un souvenir commun : cette tempête. »",
+     "opts": [
+      "យើងមានអនុស្សាវរីយ៍រួមមួយ គឺព្យុះនោះ",
+      "យើងមានសំពៅមួយ គឺព្យុះនោះ",
+      "មានតែខ្ញុំម្នាក់ចាំព្យុះនោះ"
+     ],
+     "a": "យើងមានអនុស្សាវរីយ៍រួមមួយ គឺព្យុះនោះ",
+     "km": {
+      "q": "ខ្ញុំចាំព្យុះនោះ។ គាត់ក៏ចាំដែរ។ យើងនៅទីនោះទាំងពីរ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ដាយខ្ញុំជួបមិត្តចាស់វិញ ក្រោយពីបែកគ្នាអស់រយៈពេលសែសិបឆ្នាំ",
+     "q": "Que s'est-il passé ?",
+     "opts": [
+      "deux amies se retrouvent après quarante ans",
+      "deux amies se disputent depuis quarante ans",
+      "une amie a fêté ses quarante ans"
+     ],
+     "a": "deux amies se retrouvent après quarante ans",
+     "km": {
+      "q": "មានរឿងអ្វីកើតឡើង?",
+      "opts": [
+       "មិត្តចាស់ជួបគ្នាវិញ",
+       "មិត្តចាស់ឈ្លោះគ្នា",
+       "មិត្តចាស់ធ្វើខួបកំណើត"
+      ],
+      "a": "មិត្តចាស់ជួបគ្នាវិញ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ils sont restés fâchés pendant deux ans. »",
+     "toks": [
+      "ពួកគេខឹងគ្នា",
+      "មុនពេល",
+      "ពីរឆ្នាំ"
+     ],
+     "bad": 1,
+     "fix": "ពួកគេខឹងគ្នាអស់រយៈពេលពីរឆ្នាំ",
+     "km": {
+      "ctx": "ឆ្នាំទីមួយ មិននិយាយគ្នា។ ឆ្នាំទីពីរ ក៏មិននិយាយគ្នាដែរ។ ឆ្នាំទីបី ពួកគេសើច។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___តាំងពីព្យុះនោះ គ្មានអ្នកណាដឹងថាគាត់នៅឯណាទេ",
+     "fr": "Il ne donne plus de nouvelles depuis cette tempête, personne ne sait où il est.",
+     "opts": [
+      "បាត់ដំណឹង",
+      "ជួបគ្នាវិញ",
+      "ធំឡើង"
+     ],
+     "a": "បាត់ដំណឹង"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Cerellean Blancgriffe",
+      "H": "Maître Gadrin"
+     },
+     "v": "m",
+     "line": "ពេលជួបគ្នាវិញ អ្នកទាំងពីរធ្វើអី?",
+     "fr": "Qu'avez-vous fait en vous retrouvant ?",
+     "opts": [
+      "យើងនិយាយគ្នាពេញមួយយប់",
+      "យើងមិនដែលស្គាល់គ្នាទេ",
+      "យើងបែកគ្នាយូរណាស់"
+     ],
+     "a": "យើងនិយាយគ្នាពេញមួយយប់"
+    },
+    {
+     "t": "d",
+     "say": "នាងបាត់ដំណឹងអស់រយៈពេលមួយខែ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Briser la glace",
+   "giver": {
+    "A": "Bolgrim",
+    "H": "Harok"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំធ្វើសម្លសម្រាប់ដប់នាក់។ ដប់នាក់ញ៉ាំ តែគ្មានអ្នកណានិយាយទេ!",
+     "fr": "J'ai fait de la soupe pour dix. Les dix mangent, mais personne ne parle !"
+    },
+    "H": {
+     "v": "m",
+     "km": "នៅលើសំពៅនេះ គេឮតែសំឡេងស្លាបព្រា។",
+     "fr": "Sur ce navire, on n'entend que le bruit des cuillères."
+    }
+   },
+   "story": "L'équipage est tout neuf. Chacun mange dans son coin, les yeux dans son bol, et le coq désespère. Apprends à faire le premier pas : te présenter, prendre des nouvelles, trouver un point commun, et parler de ce qu'on fait les uns pour les autres.",
+   "km": {
+    "title": "ចាប់ផ្ដើមស្គាល់គ្នា",
+    "story": "នាវិកទាំងអស់ទើបមកថ្មី។ ម្នាក់ៗញ៉ាំបាយម្នាក់ឯង ហើយចុងភៅពិបាកចិត្ត។ រៀនណែនាំខ្លួន សួរសុខទុក្ខ រកចំណុចដូចគ្នា ហើយជួយគ្នាទៅវិញទៅមក។"
+   },
+   "co": {
+    "title": "Le premier repas à bord",
+    "km": {
+     "title": "បាយពេលល្ងាចលើកដំបូង"
+    },
+    "lines": [
+     {
+      "who": "Le coq",
+      "v": "m",
+      "km": "គ្មានអ្នកណានិយាយអ្វីសោះ។ សម្លនេះប្រៃឬ?",
+      "whok": "ចុងភៅ"
+     },
+     {
+      "who": "La vigie",
+      "v": "f",
+      "km": "អត់ប្រៃទេ ឆ្ងាញ់។ ខ្ញុំគ្រាន់តែមិនស្គាល់អ្នកណាសោះ។",
+      "whok": "អ្នកយាម"
+     },
+     {
+      "who": "Le coq",
+      "v": "m",
+      "km": "អញ្ចឹង ម្នាក់ៗប្រាប់រឿងមួយដែលខ្លួនខ្លាច។ ខ្ញុំចាប់ផ្ដើម៖ ខ្ញុំខ្លាចត្រី។ កុំសើច!",
+      "whok": "ចុងភៅ"
+     },
+     {
+      "who": "La vigie",
+      "v": "f",
+      "km": "ខ្ញុំយាមនៅកន្លែងខ្ពស់ជាងគេ តែ… ខ្ញុំខ្លាចកន្លែងខ្ពស់។",
+      "whok": "អ្នកយាម"
+     },
+     {
+      "who": "Le maitre d'équipage",
+      "v": "m",
+      "km": "ខ្ញុំធ្វើការលើសំពៅអស់រយៈពេលដប់ឆ្នាំហើយ តែខ្ញុំមិនចេះហែលទឹកទេ!",
+      "whok": "មេនាវិក"
+     },
+     {
+      "who": "La vigie",
+      "v": "f",
+      "km": "ឃើញទេ? ឥឡូវ យើងស្គាល់គ្នាទៅវិញទៅមកហើយ!",
+      "whok": "អ្នកយាម"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pourquoi la vigie ne parlait-elle pas ?",
+      "opts": [
+       "elle ne connaissait personne",
+       "la soupe était trop salée",
+       "elle avait sommeil"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកយាមមិននិយាយ?",
+       "opts": [
+        "មិនស្គាល់អ្នកណា",
+        "សម្លប្រៃពេក",
+        "ងងុយដេក"
+       ]
+      }
+     },
+     {
+      "q": "De quoi le coq a-t-il peur ?",
+      "opts": [
+       "des poissons",
+       "du vide",
+       "du noir"
+      ],
+      "km": {
+       "q": "ចុងភៅខ្លាចអ្វី?",
+       "opts": [
+        "ត្រី",
+        "កន្លែងខ្ពស់",
+        "ងងឹត"
+       ]
+      }
+     },
+     {
+      "q": "Que ne sait pas faire le maitre d'équipage ?",
+      "opts": [
+       "nager",
+       "cuisiner",
+       "lire"
+      ],
+      "km": {
+       "q": "មេនាវិកមិនចេះធ្វើអី?",
+       "opts": [
+        "ហែលទឹក",
+        "ធ្វើម្ហូប",
+        "អាន"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ទៅវិញទៅមក",
+       "l'un l'autre"
+      ],
+      [
+       "រួសរាយ",
+       "chaleureux, sociable"
+      ],
+      [
+       "ស្ងៀមស្ងាត់",
+       "silencieux, réservé"
+      ],
+      [
+       "សួរសុខទុក្ខ",
+       "prendre des nouvelles"
+      ],
+      [
+       "ចំណុចដូចគ្នា",
+       "un point commun"
+      ],
+      [
+       "ណែនាំខ្លួន",
+       "se présenter"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Nous nous aidons les uns les autres. »",
+     "opts": [
+      "យើងជួយគ្នាទៅវិញទៅមក",
+      "យើងជួយតែខ្លួនឯង",
+      "មានតែគេជួយយើង"
+     ],
+     "a": "យើងជួយគ្នាទៅវិញទៅមក",
+     "km": {
+      "q": "ថ្ងៃនេះ ខ្ញុំជួយគាត់។ ថ្ងៃស្អែក គាត់ជួយខ្ញុំ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ថ្ងៃដំបូង គ្មានអ្នកណាហ៊ាននិយាយទេ។ បន្ទាប់មក ចុងភៅចាប់ផ្ដើមច្រៀង",
+     "q": "Qui a brisé la glace ?",
+     "opts": [
+      "le cuisinier, en chantant",
+      "le capitaine, en criant",
+      "la vigie, en dansant"
+     ],
+     "a": "le cuisinier, en chantant",
+     "km": {
+      "q": "អ្នកណាធ្វើឲ្យគេហ៊ាននិយាយគ្នា?",
+      "opts": [
+       "ចុងភៅ គាត់ច្រៀង",
+       "មេសំពៅ គាត់ស្រែក",
+       "អ្នកយាម គាត់រាំ"
+      ],
+      "a": "ចុងភៅ គាត់ច្រៀង"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bolgrim",
+      "H": "Harok"
+     },
+     "v": "m",
+     "line": "អ្នកទើបមកដល់មែនទេ? ណែនាំខ្លួនបន្តិចមើល!",
+     "fr": "Tu viens d'arriver ? Présente-toi un peu !",
+     "opts": [
+      "មែនហើយ។ ខ្ញុំមកពីឆ្ងាយ ហើយខ្ញុំចូលចិត្តនេសាទ",
+      "មែនហើយ។ សម្លនេះប្រៃពេក",
+      "អត់ទេ អ្នកទាំងពីរឈ្លោះគ្នាហើយ"
+     ],
+     "a": "មែនហើយ។ ខ្ញុំមកពីឆ្ងាយ ហើយខ្ញុំចូលចិត្តនេសាទ"
+    },
+    {
+     "t": "g",
+     "q": "ពួកគេមើលមុខគ្នា___ តែគ្មានអ្នកណានិយាយទេ",
+     "fr": "Ils se regardent l'un l'autre, mais personne ne parle.",
+     "opts": [
+      "ទៅវិញទៅមក",
+      "អស់រយៈពេល",
+      "ដោយចៃដន្យ"
+     ],
+     "a": "ទៅវិញទៅមក"
+    },
+    {
+     "t": "o",
+     "fr": "Nous avons un point commun : la mer.",
+     "words": [
+      "យើងមាន",
+      "ចំណុចដូចគ្នាមួយ",
+      "គឺ",
+      "សមុទ្រ"
+     ],
+     "km": {
+      "fr": "គាត់មកពីភ្នំ ខ្ញុំមកពីវាលខ្សាច់។ តែយើងទាំងពីរស្រឡាញ់រលក។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Aller vers les autres",
+      "Rester dans son coin"
+     ],
+     "items": [
+      [
+       "រួសរាយ",
+       0
+      ],
+      [
+       "សួរសុខទុក្ខគេ",
+       0
+      ],
+      [
+       "ញញឹមដាក់គេ",
+       0
+      ],
+      [
+       "ណែនាំខ្លួន",
+       0
+      ],
+      [
+       "ស្ងៀមស្ងាត់",
+       1
+      ],
+      [
+       "មិនហ៊ាននិយាយ",
+       1
+      ],
+      [
+       "អង្គុយម្នាក់ឯង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ទៅរកគេ",
+       "នៅម្នាក់ឯង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Elle est très sociable, elle parle avec tout le monde. »",
+     "toks": [
+      "នាង",
+      "ស្ងៀមស្ងាត់ណាស់",
+      "នាងនិយាយជាមួយគ្រប់គ្នា"
+     ],
+     "bad": 1,
+     "fix": "នាងរួសរាយណាស់ នាងនិយាយជាមួយគ្រប់គ្នា",
+     "km": {
+      "ctx": "នាងមកដល់តែមួយម៉ោង ហើយស្គាល់ឈ្មោះគ្រប់គ្នា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « chaleureux, sociable » en khmer.",
+     "a": [
+      "រួសរាយ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលញញឹម ហើយចូលចិត្តនិយាយជាមួយគេ។ (រួស…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គេសួរសុខទុក្ខគ្នាទៅវិញទៅមក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Ils se font confiance l'un à l'autre. »",
+     "opts": [
+      "ពួកគេទុកចិត្តគ្នាទៅវិញទៅមក",
+      "ពួកគេមិនទុកចិត្តគ្នាទេ",
+      "ពួកគេទុកចិត្តតែមេសំពៅ"
+     ],
+     "a": "ពួកគេទុកចិត្តគ្នាទៅវិញទៅមក",
+     "km": {
+      "q": "គាត់ឲ្យកូនសោមកនាង។ នាងឲ្យគាត់ទុកលុយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នាងស្ងៀមស្ងាត់ តែពេលនិយាយពីត្រី នាងនិយាយមិនឈប់",
+     "q": "Quand devient-elle bavarde ?",
+     "opts": [
+      "quand on parle de poissons",
+      "quand on parle d'elle",
+      "quand la nuit tombe"
+     ],
+     "a": "quand on parle de poissons",
+     "km": {
+      "q": "ពេលណានាងនិយាយច្រើន?",
+      "opts": [
+       "ពេលនិយាយរឿងត្រី",
+       "ពេលនិយាយរឿងនាង",
+       "ពេលយប់"
+      ],
+      "a": "ពេលនិយាយរឿងត្រី"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ជួបគ្នាលើកដំបូង ត្រូវ___សិន",
+     "fr": "À la première rencontre, il faut d'abord se présenter.",
+     "opts": [
+      "ណែនាំខ្លួន",
+      "បាត់ដំណឹង",
+      "ឈ្លោះគ្នា"
+     ],
+     "a": "ណែនាំខ្លួន"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bolgrim",
+      "H": "Harok"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកអង្គុយម្នាក់ឯង?",
+     "fr": "Pourquoi restes-tu dans ton coin ?",
+     "opts": [
+      "ខ្ញុំមិនទាន់ស្គាល់អ្នកណាទេ",
+      "ខ្ញុំស្គាល់គ្រប់គ្នាច្បាស់ណាស់",
+      "ព្រោះយើងជួយគ្នាទៅវិញទៅមក"
+     ],
+     "a": "ខ្ញុំមិនទាន់ស្គាល់អ្នកណាទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Ils se racontent des histoires les uns aux autres.",
+     "words": [
+      "ពួកគេ",
+      "និទានរឿង",
+      "ឲ្យគ្នាស្ដាប់",
+      "ទៅវិញទៅមក"
+     ],
+     "km": {
+      "fr": "ម្នាក់និទានមួយ ម្នាក់ទៀតនិទានមួយ រហូតដល់ភ្លឺ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « l'un l'autre » en khmer.",
+     "a": [
+      "ទៅវិញទៅមក"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ខ្ញុំជួយអ្នក អ្នកជួយខ្ញុំ៖ យើងជួយគ្នា… (ទៅវិញ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Elle prend des nouvelles de tout le monde. »",
+     "opts": [
+      "នាងសួរសុខទុក្ខគ្រប់គ្នា",
+      "នាងណែនាំខ្លួនជាមួយគ្រប់គ្នា",
+      "គ្រប់គ្នាសួរសុខទុក្ខនាង"
+     ],
+     "a": "នាងសួរសុខទុក្ខគ្រប់គ្នា",
+     "km": {
+      "q": "រាល់ព្រឹក នាងដើរសួរម្ដងម្នាក់ៗ៖ « ដេកលក់ទេ? លែងឈឺហើយឬ? »"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងមិនដូចគ្នាទេ តែយើងសើចរឿងដូចគ្នា",
+     "q": "Qu'ont-ils en commun ?",
+     "opts": [
+      "le même humour",
+      "le même métier",
+      "la même ville"
+     ],
+     "a": "le même humour",
+     "km": {
+      "q": "ពួកគេដូចគ្នាត្រង់ណា?",
+      "opts": [
+       "សើចរឿងដូចគ្នា",
+       "ធ្វើការដូចគ្នា",
+       "មកពីក្រុងតែមួយ"
+      ],
+      "a": "សើចរឿងដូចគ្នា"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Les deux marins se respectent l'un l'autre. »",
+     "toks": [
+      "នាវិកទាំងពីរ",
+      "បន្ទោសគ្នា",
+      "ទៅវិញទៅមក"
+     ],
+     "bad": 1,
+     "fix": "នាវិកទាំងពីរគោរពគ្នាទៅវិញទៅមក",
+     "km": {
+      "ctx": "ម្នាក់ស្ដាប់ពេលម្នាក់ទៀតនិយាយ។ គ្មានអ្នកណាសើចចំអកទេ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ណាស់ គ្រប់គ្នាចូលចិត្តនិយាយជាមួយគាត់",
+     "fr": "Il est très chaleureux, tout le monde aime parler avec lui.",
+     "opts": [
+      "រួសរាយ",
+      "ស្ងៀមស្ងាត់",
+      "ឆាប់ខឹង"
+     ],
+     "a": "រួសរាយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Bolgrim",
+      "H": "Harok"
+     },
+     "v": "m",
+     "line": "យើងមានចំណុចដូចគ្នាអ្វី?",
+     "fr": "Qu'avons-nous en commun ?",
+     "opts": [
+      "យើងទាំងពីរនឹកផ្ទះ",
+      "អ្នកខ្ពស់ តែខ្ញុំទាប",
+      "ខ្ញុំមិនចេះហែលទឹកទេ"
+     ],
+     "a": "យើងទាំងពីរនឹកផ្ទះ"
+    },
+    {
+     "t": "d",
+     "say": "ពួកគេញញឹមដាក់គ្នាទៅវិញទៅមក"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Rien ne va plus à bord",
+   "giver": {
+    "A": "Dorvan",
+    "H": "Grishka"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "កែវយឹតបាត់ ហើយមិត្តភាពក៏បាត់ដែរ។",
+     "fr": "La longue-vue a disparu, et l'amitié avec."
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំគ្រប់គ្រងព្យុះបាន។ ខ្ញុំគ្រប់គ្រងចុងភៅនិងអ្នកយាមមិនបានទេ។",
+     "fr": "Une tempête, je sais faire. Le coq et la vigie, non."
+    }
+   },
+   "story": "La longue-vue a disparu. La vigie accuse le coq, le coq nie, le maitre d'équipage crie, et le riz est cru. Apprends à parler d'une dispute, de ce qui l'a causée, et surtout de la façon d'en sortir.",
+   "km": {
+    "title": "ឈ្លោះគ្នាលើសំពៅ",
+    "story": "កែវយឹតបាត់។ អ្នកយាមបន្ទោសចុងភៅ ចុងភៅប្រកែក មេនាវិកស្រែក ហើយបាយក៏ឆៅ។ រៀននិយាយពីការឈ្លោះគ្នា ពីមូលហេតុ និងពីរបៀបផ្សះផ្សា។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "note",
+     "label": "Page du journal de bord",
+     "title": "រឿងកែវយឹត",
+     "lines": [
+      "ព្រឹកនេះ កែវយឹតបាត់។ អ្នកយាមបន្ទោសចុងភៅ។ ចុងភៅប្រកែក។",
+      "ថ្ងៃត្រង់ គ្មានអ្នកណានិយាយគ្នាទេ។ បាយឆៅ។ នេះមិនមែនដោយចៃដន្យទេ។",
+      "ល្ងាច ខ្ញុំរកឃើញកែវយឹតក្នុងស្បែកជើងខ្ញុំ។ ខ្ញុំទទួលកំហុស។",
+      "អ្នកយាមសុំទោសចុងភៅ។ ចុងភៅអត់ឱន ហើយធ្វើនំឲ្យគ្រប់គ្នា។",
+      "ចាប់ពីថ្ងៃនេះ៖ មុនពេលបន្ទោសគេ ត្រូវមើលក្នុងស្បែកជើងខ្លួនឯងសិន!"
+     ],
+     "km": {
+      "label": "ទំព័រកំណត់ហេតុសំពៅ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qui a été accusé à tort ?",
+      "opts": [
+       "le cuisinier",
+       "la vigie",
+       "l'auteur de la page"
+      ],
+      "km": {
+       "q": "គេបន្ទោសអ្នកណាខុស?",
+       "opts": [
+        "ចុងភៅ",
+        "អ្នកយាម",
+        "អ្នកសរសេរ"
+       ]
+      }
+     },
+     {
+      "q": "Où était la longue-vue ?",
+      "opts": [
+       "dans une chaussure",
+       "dans la cuisine",
+       "en haut du mât"
+      ],
+      "km": {
+       "q": "កែវយឹតនៅឯណា?",
+       "opts": [
+        "ក្នុងស្បែកជើង",
+        "ក្នុងផ្ទះបាយ",
+        "លើដងក្ដោង"
+       ]
+      }
+     },
+     {
+      "q": "Que conseille l'auteur ?",
+      "opts": [
+       "de chercher chez soi avant d'accuser",
+       "de mieux cacher la longue-vue",
+       "de changer de cuisinier"
+      ],
+      "km": {
+       "q": "អ្នកសរសេរណែនាំអ្វី?",
+       "opts": [
+        "រកមើលខ្លួនឯងសិន",
+        "លាក់កែវយឹតឲ្យជិត",
+        "ប្ដូរចុងភៅ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "យល់ច្រឡំ",
+       "mal comprendre"
+      ],
+      [
+       "បន្ទោស",
+       "accuser, faire des reproches"
+      ],
+      [
+       "អន់ចិត្ត",
+       "être vexé"
+      ],
+      [
+       "ប្រកែក",
+       "nier, contredire"
+      ],
+      [
+       "ទទួលកំហុស",
+       "reconnaitre sa faute"
+      ],
+      [
+       "ផ្សះផ្សា",
+       "réconcilier"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« C'est un malentendu. »",
+     "opts": [
+      "នេះគ្រាន់តែជាការយល់ច្រឡំ",
+      "នេះជាពាក្យសន្យា",
+      "នេះជាកំហុសរបស់ខ្ញុំ"
+     ],
+     "a": "នេះគ្រាន់តែជាការយល់ច្រឡំ",
+     "km": {
+      "q": "គាត់ថា « ស្អែក »។ ខ្ញុំឮថា « ល្ងាច »។ គ្មានអ្នកណាកុហកទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គេបន្ទោសចុងភៅថាលួចកែវយឹត តែកែវយឹតនៅក្នុងស្បែកជើងមេសំពៅ",
+     "q": "Où était la longue-vue ?",
+     "opts": [
+      "dans la chaussure du capitaine",
+      "dans la cuisine",
+      "au fond de l'eau"
+     ],
+     "a": "dans la chaussure du capitaine",
+     "km": {
+      "q": "កែវយឹតនៅឯណា?",
+      "opts": [
+       "ក្នុងស្បែកជើងមេសំពៅ",
+       "ក្នុងផ្ទះបាយ",
+       "ក្រោមទឹក"
+      ],
+      "a": "ក្នុងស្បែកជើងមេសំពៅ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Dorvan",
+      "H": "Grishka"
+     },
+     "v": "m",
+     "line": "អ្នកខឹងនឹងខ្ញុំមែនទេ?",
+     "fr": "Tu m'en veux ?",
+     "opts": [
+      "អត់ខឹងទេ ខ្ញុំគ្រាន់តែអន់ចិត្តបន្តិច",
+      "អត់ខឹងទេ ត្រីនេះស្រស់ណាស់",
+      "ខឹង ព្រោះអ្នកជួយខ្ញុំ"
+     ],
+     "a": "អត់ខឹងទេ ខ្ញុំគ្រាន់តែអន់ចិត្តបន្តិច"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ថាមិនបានធ្វើ តែគ្រប់គ្នាឃើញគាត់",
+     "fr": "Il nie l'avoir fait, mais tout le monde l'a vu.",
+     "opts": [
+      "ប្រកែក",
+      "ទទួលកំហុស",
+      "អត់ឱន"
+     ],
+     "a": "ប្រកែក"
+    },
+    {
+     "t": "o",
+     "fr": "Il a reconnu sa faute et demandé pardon.",
+     "words": [
+      "គាត់",
+      "ទទួលកំហុស",
+      "ហើយ",
+      "សុំទោស"
+     ],
+     "km": {
+      "fr": "ដំបូង គាត់ប្រកែក។ បន្ទាប់មក គាត់និយាយតិចៗ៖ « ខ្ញុំធ្វើមែន »។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça s'aggrave",
+      "Ça s'arrange"
+     ],
+     "items": [
+      [
+       "បន្ទោសគ្នា",
+       0
+      ],
+      [
+       "ប្រកែក",
+       0
+      ],
+      [
+       "អន់ចិត្ត",
+       0
+      ],
+      [
+       "ស្រែកដាក់គ្នា",
+       0
+      ],
+      [
+       "អត់ឱន",
+       1
+      ],
+      [
+       "ផ្សះផ្សា",
+       1
+      ],
+      [
+       "ទទួលកំហុស",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "កាន់តែអាក្រក់",
+       "កាន់តែល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ne lui fais pas de reproches, il ne l'a pas fait exprès. »",
+     "toks": [
+      "កុំអត់ឱនឲ្យគាត់អី",
+      "គាត់មិនបានធ្វើ",
+      "ដោយចេតនាទេ"
+     ],
+     "bad": 0,
+     "fix": "កុំបន្ទោសគាត់អី គាត់មិនបានធ្វើដោយចេតនាទេ",
+     "km": {
+      "ctx": "គាត់រអិលជើង ហើយសម្លកំពប់។ មេសំពៅចង់ស្រែកដាក់គាត់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « mal comprendre » en khmer.",
+     "a": [
+      "យល់ច្រឡំ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ស្ដាប់ឮ តែយល់ផ្សេង។ (យល់…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សុំទោស ខ្ញុំយល់ច្រឡំ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il est vexé, parce que personne ne l'écoute. »",
+     "opts": [
+      "គាត់អន់ចិត្ត ព្រោះគ្មានអ្នកណាស្ដាប់គាត់",
+      "គាត់សប្បាយចិត្ត ព្រោះគ្មានអ្នកណាស្ដាប់គាត់",
+      "គាត់អន់ចិត្ត ព្រោះគ្រប់គ្នាស្ដាប់គាត់"
+     ],
+     "a": "គាត់អន់ចិត្ត ព្រោះគ្មានអ្នកណាស្ដាប់គាត់",
+     "km": {
+      "q": "គាត់និយាយ គេដើរចេញ។ ឥឡូវ គាត់លែងញញឹម។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពួកគេខ្វែងគំនិតគ្នារឿងផ្លូវ៖ ម្នាក់ចង់ទៅតាមឆ្នេរ ម្នាក់ទៀតចង់កាត់សមុទ្រ",
+     "q": "Sur quoi ne sont-ils pas d'accord ?",
+     "opts": [
+      "sur la route à prendre",
+      "sur l'heure du départ",
+      "sur le repas du soir"
+     ],
+     "a": "sur la route à prendre",
+     "km": {
+      "q": "ពួកគេខ្វែងគំនិតគ្នារឿងអ្វី?",
+      "opts": [
+       "រឿងផ្លូវ",
+       "រឿងម៉ោងចេញដំណើរ",
+       "រឿងម្ហូប"
+      ],
+      "a": "រឿងផ្លូវ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "បងស្រីខ្ញុំ___មិត្តទាំងពីរ ឥឡូវពួកគេសើចជាមួយគ្នា",
+     "fr": "Ma grande sœur a réconcilié les deux amis : maintenant, ils rient ensemble.",
+     "opts": [
+      "ផ្សះផ្សា",
+      "បន្ទោស",
+      "យល់ច្រឡំ"
+     ],
+     "a": "ផ្សះផ្សា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Dorvan",
+      "H": "Grishka"
+     },
+     "v": "m",
+     "line": "អ្នកយកកែវយឹតខ្ញុំមែនទេ?",
+     "fr": "C'est toi qui as pris ma longue-vue ?",
+     "opts": [
+      "អត់ទេ អ្នកយល់ច្រឡំហើយ",
+      "អត់ទេ ខ្ញុំយល់ព្រម",
+      "មែន វានៅលើមេឃ"
+     ],
+     "a": "អត់ទេ អ្នកយល់ច្រឡំហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Ne vous accusez pas les uns les autres.",
+     "words": [
+      "កុំ",
+      "បន្ទោសគ្នា",
+      "ទៅវិញទៅមក",
+      "អី"
+     ],
+     "km": {
+      "fr": "« អ្នកធ្វើ! » « អត់ទេ អ្នកធ្វើ! » មេសំពៅហត់ហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « reconnaitre sa faute » en khmer.",
+     "a": [
+      "ទទួលកំហុស"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយថា « ខ្ញុំខុស »។ (ទទួល…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Pardonne-lui, il est encore jeune. »",
+     "opts": [
+      "អត់ឱនឲ្យគាត់ទៅ គាត់នៅក្មេង",
+      "បន្ទោសគាត់ទៅ គាត់នៅក្មេង",
+      "អត់ឱនឲ្យគាត់ទៅ គាត់ចាស់ហើយ"
+     ],
+     "a": "អត់ឱនឲ្យគាត់ទៅ គាត់នៅក្មេង",
+     "km": {
+      "q": "គាត់អាយុដប់បួន ហើយធ្វើបែកចានមួយ។ មិនជាអ្វីទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនខឹងទេ ខ្ញុំគ្រាន់តែហត់ តែគាត់យល់ច្រឡំថាខ្ញុំស្អប់គាត់",
+     "q": "Quel est le malentendu ?",
+     "opts": [
+      "il a pris de la fatigue pour de la haine",
+      "il s'est trompé de rendez-vous",
+      "il a cru un menteur"
+     ],
+     "a": "il a pris de la fatigue pour de la haine",
+     "km": {
+      "q": "គាត់យល់ច្រឡំអ្វី?",
+      "opts": [
+       "ខ្ញុំហត់ តែគាត់គិតថាខ្ញុំស្អប់",
+       "គាត់ច្រឡំម៉ោងណាត់",
+       "គាត់ជឿអ្នកកុហក"
+      ],
+      "a": "ខ្ញុំហត់ តែគាត់គិតថាខ្ញុំស្អប់"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ils sont en désaccord, mais ils se respectent. »",
+     "toks": [
+      "ពួកគេចុះសម្រុងគ្នា",
+      "តែពួកគេ",
+      "គោរពគ្នា"
+     ],
+     "bad": 0,
+     "fix": "ពួកគេខ្វែងគំនិតគ្នា តែពួកគេគោរពគ្នា",
+     "km": {
+      "ctx": "ម្នាក់ថាស ម្នាក់ថាខ្មៅ។ តែគ្មានអ្នកណាស្រែកទេ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ទោះបីគាត់___ គាត់ក៏នៅតែជួយយើង",
+     "fr": "Même s'il est vexé, il nous aide quand même.",
+     "opts": [
+      "អន់ចិត្ត",
+      "រួសរាយ",
+      "ជិតស្និទ្ធ"
+     ],
+     "a": "អន់ចិត្ត"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Dorvan",
+      "H": "Grishka"
+     },
+     "v": "m",
+     "line": "ធ្វើម៉េចឲ្យពួកគេលែងខឹងគ្នា?",
+     "fr": "Comment faire pour qu'ils ne soient plus fâchés ?",
+     "opts": [
+      "ឲ្យពួកគេនិយាយម្ដងម្នាក់ ហើយស្ដាប់គ្នា",
+      "ឲ្យពួកគេបន្ទោសគ្នាទៀត",
+      "កែវយឹតនេះថ្លៃណាស់"
+     ],
+     "a": "ឲ្យពួកគេនិយាយម្ដងម្នាក់ ហើយស្ដាប់គ្នា"
+    },
+    {
+     "t": "d",
+     "say": "គ្មានអ្នកណាទទួលកំហុសទេ"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Une lettre avant la marée",
+   "giver": {
+    "A": "Nyrelle",
+    "H": "Tazu'mi"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "គាត់សន្យាថានឹងនិទានចុងបញ្ចប់។ ខ្ញុំអុជភ្លើងរង់ចាំអស់រយៈពេលដប់ឆ្នាំ។",
+     "fr": "{r:Il¦Elle} avait promis de me raconter la fin. J'ai gardé la lampe allumée pendant dix ans."
+    },
+    "H": {
+     "v": "f",
+     "km": "គាត់សន្យាថានឹងនិទានចុងបញ្ចប់។ ខ្ញុំអុជភ្លើងរង់ចាំអស់រយៈពេលដប់ឆ្នាំ។",
+     "fr": "{r:Il¦Elle} avait promis de me raconter la fin. J'ai gardé le feu allumé pendant dix ans."
+    }
+   },
+   "story": {
+    "A": "Il y a dix ans, {r:ton frère¦ta sœur} a commencé une histoire au pied du phare, et la marée est montée avant la fin. {r:Il¦Elle} avait promis de revenir la finir, avec toi. Apprends à dire ce qui était déjà fait, ce qui ne l'était pas encore, et tiens la promesse à sa place.",
+    "H": "Il y a dix ans, {r:ton frère¦ta sœur} a commencé une histoire au bord du feu, et la marée est montée avant la fin. {r:Il¦Elle} avait promis de revenir la finir, avec toi. Apprends à dire ce qui était déjà fait, ce qui ne l'était pas encore, et tiens la promesse à sa place."
+   },
+   "km": {
+    "title": "សំបុត្រមុនពេលទឹកជោរ",
+    "story": "ដប់ឆ្នាំមុន បងរបស់អ្នកចាប់ផ្ដើមនិទានរឿងមួយ ហើយទឹកជោរមុនពេលរឿងចប់។ គាត់សន្យាថានឹងត្រឡប់មកនិទានចុងបញ្ចប់ ជាមួយអ្នក។ រៀនប្រាប់អ្វីដែលធ្វើរួចហើយ និងអ្វីដែលមិនទាន់ធ្វើ ហើយរក្សាពាក្យសន្យាជំនួសគាត់។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Une lettre de dix ans",
+     "title": "ជូនចំពោះអ្នករក្សាភ្លើង",
+     "lines": [
+      "ទឹកជិតជោរហើយ ខ្ញុំត្រូវប្រញាប់។",
+      "សុំទោស ខ្ញុំនិទានរឿងមិនទាន់ចប់ទេ។",
+      "ខ្ញុំសន្យាថានឹងត្រឡប់មកវិញជាមួយប្អូនខ្ញុំ។ វាចេះនិទានល្អជាងខ្ញុំ។",
+      "មុនពេលនោះ សូមកុំពន្លត់ភ្លើង។",
+      "ដោយក្ដីនឹករឭក"
+     ],
+     "km": {
+      "label": "សំបុត្រពីដប់ឆ្នាំមុន"
+     }
+    },
+    "qs": [
+     {
+      "q": "Pourquoi la personne qui écrit se dépêche-t-elle ?",
+      "opts": [
+       "la mer va monter",
+       "la nuit tombe",
+       "un ennemi arrive"
+      ],
+      "km": {
+       "q": "ហេតុអីអ្នកសរសេរប្រញាប់?",
+       "opts": [
+        "ទឹកជិតជោរ",
+        "ជិតយប់",
+        "សត្រូវមកដល់"
+       ]
+      }
+     },
+     {
+      "q": "Que promet la lettre ?",
+      "opts": [
+       "de revenir avec le plus jeune",
+       "d'envoyer de l'argent",
+       "d'écrire tous les mois"
+      ],
+      "km": {
+       "q": "សំបុត្រសន្យាអ្វី?",
+       "opts": [
+        "ត្រឡប់មកវិញជាមួយប្អូន",
+        "ផ្ញើលុយ",
+        "សរសេរមករាល់ខែ"
+       ]
+      }
+     },
+     {
+      "q": "Que demande la lettre ?",
+      "opts": [
+       "de garder la lumière allumée",
+       "de bruler ce papier",
+       "de finir l'histoire à sa place"
+      ],
+      "km": {
+       "q": "សំបុត្រសុំអ្វី?",
+       "opts": [
+        "កុំពន្លត់ភ្លើង",
+        "ដុតក្រដាសនេះ",
+        "និទានរឿងឲ្យចប់"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "រួចហើយ",
+       "déjà fait, une fois fini"
+      ],
+      [
+       "រក្សាពាក្យសន្យា",
+       "tenir sa promesse"
+      ],
+      [
+       "ខកសន្យា",
+       "manquer à sa promesse"
+      ],
+      [
+       "ទឹកជោរ",
+       "la marée haute"
+      ],
+      [
+       "ទឹកនាច",
+       "la marée basse"
+      ],
+      [
+       "ប៉មភ្លើង",
+       "le phare"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai écrit la lettre avant que le navire parte. »",
+     "opts": [
+      "ខ្ញុំសរសេរសំបុត្រមុនពេលសំពៅចេញ",
+      "ខ្ញុំសរសេរសំបុត្រពេលសំពៅចេញរួចហើយ",
+      "ខ្ញុំសរសេរសំបុត្រនៅលើសំពៅ"
+     ],
+     "a": "ខ្ញុំសរសេរសំបុត្រមុនពេលសំពៅចេញ",
+     "km": {
+      "q": "សំបុត្រចប់នៅម៉ោងប្រាំ។ សំពៅចេញនៅម៉ោងប្រាំមួយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ពេលខ្ញុំមកដល់កំពង់ផែ សំពៅចេញដំណើររួចហើយ",
+     "q": "Que s'est-il passé ?",
+     "opts": [
+      "le navire était déjà parti",
+      "le navire allait partir",
+      "le navire venait d'arriver"
+     ],
+     "a": "le navire était déjà parti",
+     "km": {
+      "q": "មានរឿងអ្វី?",
+      "opts": [
+       "ខ្ញុំមកយឺត សំពៅចេញហើយ",
+       "ខ្ញុំមកទាន់ សំពៅមិនទាន់ចេញ",
+       "សំពៅទើបមកដល់"
+      ],
+      "a": "ខ្ញុំមកយឺត សំពៅចេញហើយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "គាត់សន្យាថានឹងនិទានចុងបញ្ចប់នៃរឿង។ គាត់នៅចាំទេ?",
+     "fr": "{r:Il¦Elle} avait promis de raconter la fin de l'histoire. S'en souvient-{r:il¦elle} ?",
+     "opts": [
+      "គាត់ភ្លេច តែខ្ញុំនឹងរក្សាពាក្យសន្យាជំនួសគាត់",
+      "គាត់ភ្លេច ព្រោះទឹកសមុទ្រប្រៃណាស់",
+      "គាត់នៅចាំ ប៉មភ្លើងនេះខ្ពស់ណាស់"
+     ],
+     "a": "គាត់ភ្លេច តែខ្ញុំនឹងរក្សាពាក្យសន្យាជំនួសគាត់"
+    },
+    {
+     "t": "g",
+     "q": "លាងដៃ___ញ៉ាំបាយ",
+     "fr": "Lave-toi les mains avant de manger.",
+     "opts": [
+      "មុនពេល",
+      "រួចហើយ",
+      "អស់រយៈពេល"
+     ],
+     "a": "មុនពេល"
+    },
+    {
+     "t": "o",
+     "fr": "Quand j'ai eu fini d'écrire, la mer était déjà haute.",
+     "words": [
+      "ពេលខ្ញុំសរសេរចប់",
+      "ទឹក",
+      "ជោរ",
+      "រួចហើយ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំដាក់ប៊ិចចុះ ហើយមើលតាមបង្អួច៖ ខ្សាច់បាត់អស់ហើយ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Au début d'une lettre",
+      "À la fin"
+     ],
+     "items": [
+      [
+       "ជូនចំពោះមិត្ត",
+       0
+      ],
+      [
+       "សួស្ដីបងជាទីនឹករឭក",
+       0
+      ],
+      [
+       "តើបងសុខសប្បាយទេ?",
+       0
+      ],
+      [
+       "ខ្ញុំសរសេរមកបង ព្រោះ…",
+       0
+      ],
+      [
+       "ដោយក្ដីនឹករឭក",
+       1
+      ],
+      [
+       "សង្ឃឹមថានឹងបានជួបគ្នា",
+       1
+      ],
+      [
+       "រង់ចាំចម្លើយពីបង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ដើមសំបុត្រ",
+       "ចុងសំបុត្រ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il a tenu sa promesse. »",
+     "toks": [
+      "គាត់",
+      "ខក",
+      "សន្យា"
+     ],
+     "bad": 1,
+     "fix": "គាត់រក្សាពាក្យសន្យា",
+     "km": {
+      "ctx": "គាត់ថានឹងមក។ ភ្លៀងធ្លាក់ខ្លាំង ផ្លូវឆ្ងាយ។ តែគាត់មកដល់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le phare » en khmer.",
+     "a": [
+      "ប៉មភ្លើង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អគារខ្ពស់នៅមាត់សមុទ្រ មានភ្លើងបង្ហាញផ្លូវសំពៅ។ (ប៉ម…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមរង់ចាំខ្ញុំ មុនពេលទឹកជោរ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle avait déjà lu la lettre. »",
+     "opts": [
+      "នាងអានសំបុត្ររួចហើយ",
+      "នាងមិនទាន់អានសំបុត្រទេ",
+      "នាងនឹងអានសំបុត្រ"
+     ],
+     "a": "នាងអានសំបុត្ររួចហើយ",
+     "km": {
+      "q": "ខ្ញុំចង់ប្រាប់នាងថាមានអ្វីក្នុងសំបុត្រ។ នាងថា៖ « ខ្ញុំដឹងហើយ »។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កុំចេញមុនពេលខ្ញុំឲ្យសញ្ញាពីប៉មភ្លើង",
+     "q": "Quand pourra-t-on partir ?",
+     "opts": [
+      "après le signal du phare",
+      "avant le signal du phare",
+      "dès que le vent tombe"
+     ],
+     "a": "après le signal du phare",
+     "km": {
+      "q": "ពេលណាទើបចេញបាន?",
+      "opts": [
+       "ក្រោយសញ្ញាពីប៉មភ្លើង",
+       "មុនសញ្ញាពីប៉មភ្លើង",
+       "ពេលខ្យល់ឈប់"
+      ],
+      "a": "ក្រោយសញ្ញាពីប៉មភ្លើង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ គាត់មិនបានមកដូចគាត់និយាយទេ",
+     "fr": "Il a manqué à sa promesse : il n'est pas venu comme il l'avait dit.",
+     "opts": [
+      "ខកសន្យា",
+      "ជួបគ្នាវិញ",
+      "ណែនាំខ្លួន"
+     ],
+     "a": "ខកសន្យា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "អ្នកសរសេរចប់ហើយឬនៅ?",
+     "fr": "Tu as fini d'écrire ?",
+     "opts": [
+      "រួចហើយ ខ្ញុំទើបបិទសំបុត្រ",
+      "រួចហើយ ខ្ញុំនឹងចាប់ផ្ដើមថ្ងៃស្អែក",
+      "មិនទាន់ទេ ខ្ញុំផ្ញើវាម្សិលមិញ"
+     ],
+     "a": "រួចហើយ ខ្ញុំទើបបិទសំបុត្រ"
+    },
+    {
+     "t": "o",
+     "fr": "Relis ta lettre avant de l'envoyer.",
+     "words": [
+      "អានសំបុត្រម្ដងទៀត",
+      "មុនពេល",
+      "ផ្ញើ",
+      "វា"
+     ],
+     "km": {
+      "fr": "ប្រយ័ត្នសរសេរខុស! ពេលផ្ញើហើយ កែមិនបានទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « manquer à sa promesse » en khmer.",
+     "a": [
+      "ខកសន្យា"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ គាត់ថានឹងមក តែគាត់មិនមក។ (ខក…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« La mer est basse, on peut marcher sur le sable. »",
+     "opts": [
+      "ទឹកនាច គេដើរលើខ្សាច់បាន",
+      "ទឹកជោរ គេដើរលើខ្សាច់បាន",
+      "ទឹកនាច គេដើរលើខ្សាច់មិនបានទេ"
+     ],
+     "a": "ទឹកនាច គេដើរលើខ្សាច់បាន",
+     "km": {
+      "q": "សមុទ្រថយទៅឆ្ងាយ។ ក្មេងៗរត់លេងនៅកន្លែងដែលព្រឹកមិញមានត្រី។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "មុនពេលជីតាចេញដំណើរ គាត់ប្រាប់ខ្ញុំរឿងមួយ ដែលគាត់មិនដែលប្រាប់អ្នកណា",
+     "q": "Qu'a fait le grand-père avant son départ ?",
+     "opts": [
+      "il a confié un secret",
+      "il a écrit une longue lettre",
+      "il a demandé pardon"
+     ],
+     "a": "il a confié un secret",
+     "km": {
+      "q": "មុនពេលចេញដំណើរ ជីតាធ្វើអី?",
+      "opts": [
+       "ប្រាប់រឿងសម្ងាត់មួយ",
+       "សរសេរសំបុត្រវែង",
+       "សុំទោសគេ"
+      ],
+      "a": "ប្រាប់រឿងសម្ងាត់មួយ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Quand je me suis réveillé, il était déjà parti. »",
+     "toks": [
+      "ពេលខ្ញុំភ្ញាក់",
+      "គាត់ចេញទៅ",
+      "អស់រយៈពេល"
+     ],
+     "bad": 2,
+     "fix": "ពេលខ្ញុំភ្ញាក់ គាត់ចេញទៅរួចហើយ",
+     "km": {
+      "ctx": "គ្រែគាត់ទទេ។ កាហ្វេគាត់ត្រជាក់អស់ហើយ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សូមសរសេរមកខ្ញុំ___ទឹកជោរ ព្រោះសំពៅនឹងចេញ",
+     "fr": "Écris-moi avant la marée haute, car le navire va partir.",
+     "opts": [
+      "មុនពេល",
+      "អស់រយៈពេល",
+      "ទៅវិញទៅមក"
+     ],
+     "a": "មុនពេល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Nyrelle",
+      "H": "Tazu'mi"
+     },
+     "v": "f",
+     "line": "ខ្ញុំគួរបញ្ចប់សំបុត្រយ៉ាងម៉េច?",
+     "fr": "Comment devrais-je finir ma lettre ?",
+     "opts": [
+      "សរសេរថា « ដោយក្ដីនឹករឭក »",
+      "សរសេរថា « ជូនចំពោះមិត្ត »",
+      "ដាក់សំបុត្រក្នុងទឹកទៅ"
+     ],
+     "a": "សរសេរថា « ដោយក្ដីនឹករឭក »"
+    },
+    {
+     "t": "d",
+     "say": "គាត់រក្សាពាក្យសន្យារបស់គាត់"
+    }
+   ]
+  }
+ ],
+ "dungeons": {
+  "ameth": {
+   "name": "Ameth'Aran",
+   "where": "Sombrivage",
+   "faction": "A",
+   "story": "La mer, la brume, et des colonnes blanches. Les Bien-nés dansaient ici la nuit où leur monde a été coupé en deux. Dix mille ans plus tard, ils n'ont toujours pas arrêté. Cerellean ne te demande qu'une chose : parle à Anaya, et laisse-la partir.",
+   "km": {
+    "name": "Ameth'Aran · ទីក្រុងក្នុងអ័ព្ទ",
+    "story": "សមុទ្រ អ័ព្ទ និងសសរថ្មស។ ពួកអភិជននៅតែរាំ ដូចយប់ដែលពិភពលោករបស់គេបែកជាពីរ។ Cerellean សុំអ្នកតែមួយយ៉ាង៖ និយាយជាមួយ Anaya ហើយឲ្យនាងទៅចុះ។"
+   },
+   "bosses": [
+    {
+     "id": "anaya",
+     "name": "Anaya",
+     "skill": "Liens et portraits",
+     "story": "Elle attend au bord du bassin. « Tu lui ressembles. Est-ce qu'on se connait ? » Elle te posera la même question, encore et encore : pour elle, c'est toujours la même nuit.",
+     "pool": [
+      "q1",
+      "q2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "La même nuit",
+      "desc": "D'abord, son chant voile les réponses 3 secondes : réponds ensuite avant la fin du chrono, sinon tu étouffes, −2 PV par seconde. Sous la moitié de sa vie, toutes les 3 questions, une question ratée dans ce combat revient : réussie, ton coup est critique ; ratée, tu perds 15 PV de plus.",
+      "km": {
+       "name": "យប់ដដែល",
+       "desc": "ដំបូង ចម្រៀងរបស់នាងបាំងចម្លើយ ៣ វិនាទី៖ ឆ្លើយមុនអស់ម៉ោង បើមិនអញ្ចឹង −2 PV រាល់វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកធ្លាប់ខុសត្រឡប់មកវិញ៖ ត្រូវ វាយខ្លាំង ខុស −15 PV ថែម។"
+      },
+      "list": [
+       {
+        "id": "fog",
+        "name": "Chant dans la brume",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
+        "km": {
+         "name": "ចម្រៀងក្នុងអ័ព្ទ",
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ ឆ្លើយមុនអស់ម៉ោង បើមិនអញ្ចឹង −2 PV រាល់វិនាទី។"
+        },
+        "sec": 3,
+        "within": 6,
+        "perSec": 2,
+        "from": 1
+       },
+       {
+        "id": "recall",
+        "name": "Est-ce qu'on se connait ?",
+        "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+        "km": {
+         "name": "យើងស្គាល់គ្នាមែនទេ?",
+         "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកធ្លាប់ខុសត្រឡប់មកវិញ។ ត្រូវ៖ វាយខ្លាំង។ ខុសទៀត៖ −15 PV ថែម។"
+        },
+        "every": 3,
+        "dmg": 15,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "ameth_anaya_0",
+      "ameth_anaya_1",
+      "ameth_anaya_2"
+     ],
+     "km": {
+      "story": "នាងរង់ចាំនៅមាត់ស្រះ។ « អ្នកដូចគាត់ណាស់។ យើងស្គាល់គ្នាមែនទេ? » នាងនឹងសួរម្ដងហើយម្ដងទៀត ព្រោះសម្រាប់នាង វាជាយប់តែមួយ។",
+      "skill": "ទំនាក់ទំនង និងរូបភាព"
+     }
+    },
+    {
+     "id": "choeur",
+     "name": "Le chœur des Bien-nés",
+     "skill": "Les uns et les autres",
+     "story": "Ils sont trente, et ils chantent en même temps. Chacun accuse son voisin de chanter faux depuis dix mille ans. Ils ont tous raison.",
+     "pool": [
+      "q3",
+      "q4"
+     ],
+     "n": 13,
+     "mechanic": {
+      "id": "phases",
+      "name": "Trente voix",
+      "desc": "D'abord, une question sur deux, les réponses tournent d'une place toutes les 2 secondes. Sous la moitié de sa vie, en écoute : aucun texte affiché, pas de version lente, une seule réécoute.",
+      "km": {
+       "name": "សំឡេងសាមសិប",
+       "desc": "ដំបូង សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល ពេលស្ដាប់៖ គ្មានអក្សរ គ្មានសំឡេងយឺត ហើយស្ដាប់ឡើងវិញបានតែម្ដង។"
+      },
+      "list": [
+       {
+        "id": "whirl",
+        "name": "Le canon",
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+        "km": {
+         "name": "ចម្រៀងតាមគ្នា",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+        },
+        "every": 2,
+        "step": 2,
+        "from": 1
+       },
+       {
+        "id": "whisper",
+        "name": "Le murmure",
+        "desc": "En écoute, aucun texte affiché, pas de version lente, et une seule réécoute.",
+        "km": {
+         "name": "សំឡេងខ្សឹប",
+         "desc": "ពេលស្ដាប់៖ គ្មានអក្សរ គ្មានសំឡេងយឺត ហើយស្ដាប់ឡើងវិញបានតែម្ដង។"
+        },
+        "replays": 1,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "ameth_choeur_0",
+      "ameth_choeur_1",
+      "ameth_choeur_2"
+     ],
+     "km": {
+      "story": "ពួកគេមានសាមសិបនាក់ ហើយច្រៀងព្រមគ្នា។ ម្នាក់ៗបន្ទោសអ្នកក្បែរថាច្រៀងខុស អស់រយៈពេលមួយម៉ឺនឆ្នាំមកហើយ។ ពួកគេត្រូវទាំងអស់គ្នា។",
+      "skill": "ម្នាក់ៗ និងអ្នកដទៃ"
+     }
+    },
+    {
+     "id": "athrikus",
+     "name": "Athrikus Narassin",
+     "skill": "Bilan de l'unité",
+     "story": "En haut de sa tour, il range des gemmes sur une étagère, avec soin, comme d'autres rangent des livres. Dans chacune, il y a quelqu'un. « Elles me tiennent compagnie. Et elles ne se disputent jamais. »",
+     "pool": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+     ],
+     "n": 17,
+     "mechanic": {
+      "id": "phases",
+      "name": "Le collectionneur d'âmes",
+      "desc": "Trois gemmes le protègent : tes 3 premières bonnes réponses les brisent sans le blesser, et une erreur en répare une. Sous la moitié de sa vie, il aspire ton souffle : tu perds 1 PV par seconde de réflexion.",
+      "km": {
+       "name": "អ្នកប្រមូលព្រលឹង",
+       "desc": "ត្បូងបីការពារគាត់៖ ចម្លើយត្រូវ ៣ ដំបូង បំបែកត្បូង តែមិនធ្វើឲ្យគាត់ឈឺទេ។ ចម្លើយខុស ធ្វើឲ្យត្បូងមួយជាវិញ។ ពេលសល់ជីវិតពាក់កណ្ដាល គាត់ស្រូបដង្ហើមអ្នក៖ −1 PV រាល់វិនាទី។"
+      },
+      "list": [
+       {
+        "id": "pylons",
+        "name": "Gemmes d'âme",
+        "desc": "3 gemmes le protègent : tes 3 premières bonnes réponses les brisent sans le blesser. Tant qu'il en reste, une erreur en répare une.",
+        "km": {
+         "name": "ត្បូងព្រលឹង",
+         "desc": "ត្បូង ៣ ការពារគាត់៖ ចម្លើយត្រូវ ៣ ដំបូង បំបែកវា។ ចម្លើយខុស ធ្វើឲ្យត្បូងមួយជាវិញ។"
+        },
+        "n": 3,
+        "what": "gemme",
+        "from": 1
+       },
+       {
+        "id": "gas",
+        "name": "Vol de souffle",
+        "desc": "Pas de limite de temps, mais tu perds 1 PV par seconde de réflexion.",
+        "km": {
+         "name": "លួចដង្ហើម",
+         "desc": "មិនកំណត់ពេលទេ តែ −1 PV រាល់វិនាទីដែលអ្នកគិត។"
+        },
+        "perSec": 1,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "ameth_athrikus_0",
+      "ameth_athrikus_1",
+      "ameth_athrikus_2"
+     ],
+     "km": {
+      "story": "នៅលើប៉ម គាត់រៀបត្បូងលើធ្នើរ ដូចគេរៀបសៀវភៅ។ ក្នុងត្បូងនីមួយៗ មានមនុស្សម្នាក់។ « ពួកគេនៅជាមួយខ្ញុំ។ ហើយពួកគេមិនដែលឈ្លោះគ្នាទេ។ »",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ]
+  },
+  "echo": {
+   "name": "L'antre de Zalazane",
+   "where": "Îles de l'Écho",
+   "faction": "H",
+   "story": "Des masques pendent aux palmiers, et les tambours ne s'arrêtent jamais. Zalazane a pris l'ile à la tribu de Vol'jin, un ami après l'autre. Ceux qu'il envoute ne reconnaissent plus personne. Gadrin ne te demande qu'une chose : libère l'ombre de son frère.",
+   "km": {
+    "name": "L'antre de Zalazane · រូងគ្រូធ្មប់",
+    "story": "របាំងមុខព្យួរលើដើមត្នោត ហើយស្គរមិនដែលឈប់ទេ។ Zalazane យកកោះនេះពីកុលសម្ព័ន្ធ Vol'jin ម្ដងម្នាក់ៗ។ អ្នកដែលត្រូវមន្តរបស់វា លែងស្គាល់គេ។ Gadrin សុំអ្នកតែមួយយ៉ាង៖ ដោះលែងព្រលឹងប្អូនគាត់។"
+   },
+   "bosses": [
+    {
+     "id": "jumeaux",
+     "name": "Les jumeaux envoutés",
+     "skill": "Liens et portraits",
+     "story": "Deux frères, deux masques, une seule phrase : « Lequel de nous deux est ton ami ? » Ils ont grandi ensemble, et ils ne s'en souviennent plus.",
+     "pool": [
+      "q1",
+      "q2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "Chacun son tour",
+      "desc": "D'abord, au bout de 6 secondes, les réponses changent de place, comme les deux frères. Sous la moitié de leur vie, une question sur deux, elles tournent d'une place toutes les 2 secondes.",
+      "km": {
+       "name": "ម្ដងម្នាក់",
+       "desc": "ដំបូង ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង ដូចបងប្អូនទាំងពីរ។ ពេលសល់ជីវិតពាក់កណ្ដាល សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+      },
+      "list": [
+       {
+        "id": "shuffle",
+        "name": "Échange de masques",
+        "desc": "Au bout de 6 secondes, les réponses changent de place.",
+        "km": {
+         "name": "ប្ដូររបាំងមុខ",
+         "desc": "ក្រោយ ៦ វិនាទី ចម្លើយប្ដូរកន្លែង។"
+        },
+        "after": 6,
+        "from": 1
+       },
+       {
+        "id": "whirl",
+        "name": "Danse des jumeaux",
+        "desc": "Une question sur deux, les réponses tournent d'une place toutes les 2 secondes, toujours dans le même sens.",
+        "km": {
+         "name": "របាំកូនភ្លោះ",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយវិលរៀងរាល់ ២ វិនាទី។"
+        },
+        "every": 2,
+        "step": 2,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "echo_jumeaux_0",
+      "echo_jumeaux_1",
+      "echo_jumeaux_2"
+     ],
+     "km": {
+      "story": "បងប្អូនពីរនាក់ របាំងមុខពីរ ប្រយោគតែមួយ៖ « យើងមួយណាជាមិត្តអ្នក? » ពួកគេធំឡើងជាមួយគ្នា តែពួកគេលែងចាំហើយ។",
+      "skill": "ទំនាក់ទំនង និងរូបភាព"
+     }
+    },
+    {
+     "id": "minshina",
+     "name": "L'ombre de Minshina",
+     "skill": "Les uns et les autres",
+     "story": "« Dis à mon frère que… » Il ne finit jamais sa phrase. Un sort l'oblige à te frapper, et il te demande pardon à chaque coup.",
+     "pool": [
+      "q3",
+      "q4"
+     ],
+     "n": 13,
+     "mechanic": {
+      "id": "phases",
+      "name": "La phrase inachevée",
+      "desc": "D'abord, les réponses restent 3 secondes dans la brume : réponds ensuite avant la fin du chrono, sinon tu étouffes, −2 PV par seconde. Sous la moitié de sa vie, toutes les 3 questions, une question ratée dans ce combat revient : réussie, ton coup est critique ; ratée, tu perds 15 PV de plus.",
+      "km": {
+       "name": "ប្រយោគមិនចប់",
+       "desc": "ដំបូង ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី៖ ឆ្លើយមុនអស់ម៉ោង បើមិនអញ្ចឹង −2 PV រាល់វិនាទី។ ពេលសល់ជីវិតពាក់កណ្ដាល រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកធ្លាប់ខុសត្រឡប់មកវិញ៖ ត្រូវ វាយខ្លាំង ខុស −15 PV ថែម។"
+      },
+      "list": [
+       {
+        "id": "fog",
+        "name": "Voile d'ombre",
+        "desc": "Les réponses restent 3 secondes dans la brume. Réponds ensuite avant la fin du chrono, sinon tu étouffes : −2 PV par seconde.",
+        "km": {
+         "name": "ស្រមោល",
+         "desc": "ចម្លើយនៅក្នុងអ័ព្ទ ៣ វិនាទី។ ឆ្លើយមុនអស់ម៉ោង បើមិនអញ្ចឹង −2 PV រាល់វិនាទី។"
+        },
+        "sec": 3,
+        "within": 6,
+        "perSec": 2,
+        "from": 1
+       },
+       {
+        "id": "recall",
+        "name": "« Dis à mon frère… »",
+        "desc": "Toutes les 3 questions, une question que tu as ratée dans ce combat revient. Réussis-la : ton coup est critique. Rate-la encore : tu perds 15 PV de plus.",
+        "km": {
+         "name": "« ប្រាប់បងខ្ញុំថា… »",
+         "desc": "រៀងរាល់ ៣ សំណួរ សំណួរដែលអ្នកធ្លាប់ខុសត្រឡប់មកវិញ។ ត្រូវ៖ វាយខ្លាំង។ ខុសទៀត៖ −15 PV ថែម។"
+        },
+        "every": 3,
+        "dmg": 15,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "echo_minshina_0",
+      "echo_minshina_1",
+      "echo_minshina_2"
+     ],
+     "km": {
+      "story": "« ប្រាប់បងខ្ញុំថា… » គាត់មិនដែលនិយាយចប់ទេ។ មន្តអាក្រក់បង្ខំឲ្យគាត់វាយអ្នក ហើយគាត់សុំទោសអ្នករាល់ដង។",
+      "skill": "ម្នាក់ៗ និងអ្នកដទៃ"
+     }
+    },
+    {
+     "id": "zalazane",
+     "name": "Zalazane",
+     "skill": "Bilan de l'unité",
+     "story": "« Un ami, ça trahit. Un envouté, ça obéit. » Il a posé la tête d'un bâton sur une pierre, et il te propose de t'assoir. Ne t'assois pas.",
+     "pool": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+     ],
+     "n": 17,
+     "mechanic": {
+      "id": "phases",
+      "name": "Le voleur d'amis",
+      "desc": "Toutes les 3 questions, son totem lui rend un cran, sauf si tes 3 dernières réponses étaient justes. Sous la moitié de sa vie, il te rapetisse après une erreur : la question suivante s'affiche en tout petit, et une nouvelle erreur dessus coute le double.",
+      "km": {
+       "name": "ចោរលួចមិត្ត",
+       "desc": "រៀងរាល់ ៣ សំណួរ តូតែមព្យាបាលវាមួយកម្រិត លើកលែងតែចម្លើយ ៣ ចុងក្រោយរបស់អ្នកត្រូវ។ ពេលសល់ជីវិតពាក់កណ្ដាល ចម្លើយខុសធ្វើឲ្យអ្នកតូច៖ សំណួរបន្ទាប់តូចណាស់ ហើយខុសទៀត ឈឺពីរដង។"
+      },
+      "list": [
+       {
+        "id": "totem",
+        "name": "Totem vaudou",
+        "desc": "Toutes les 3 questions, le totem lui rend un cran… sauf si tes 3 dernières réponses étaient justes.",
+        "km": {
+         "name": "តូតែម",
+         "desc": "រៀងរាល់ ៣ សំណួរ តូតែមព្យាបាលវាមួយកម្រិត លើកលែងតែចម្លើយ ៣ ចុងក្រោយរបស់អ្នកត្រូវ។"
+        },
+        "every": 3,
+        "say": "🌿 Le totem soigne Zalazane (+1 cran)",
+        "from": 1
+       },
+       {
+        "id": "shrink",
+        "name": "Rapetissement",
+        "desc": "Après une erreur, il te rapetisse : la question suivante s'affiche en tout petit, et une nouvelle erreur dessus coute le double.",
+        "km": {
+         "name": "ធ្វើឲ្យតូច",
+         "desc": "ក្រោយចម្លើយខុស អ្នកក្លាយជាតូច៖ សំណួរបន្ទាប់តូចណាស់ ហើយខុសទៀត ឈឺពីរដង។"
+        },
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "echo_zalazane_0",
+      "echo_zalazane_1",
+      "echo_zalazane_2"
+     ],
+     "km": {
+      "story": "« មិត្ត តែងតែក្បត់។ អ្នកដែលត្រូវមន្ត តែងតែស្ដាប់បង្គាប់។ » វាសុំឲ្យអ្នកអង្គុយ។ កុំអង្គុយឲ្យសោះ។",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ]
+  }
+ },
+ "grammar": [
+  {
+   "id": "b1-01-ng-reciproque",
+   "unit": "b1-01",
+   "quest": "q3",
+   "theme": "verbes",
+   "title": "L'un l'autre : …គ្នា, …គ្នាទៅវិញទៅមក",
+   "rule": "Rappel : គ្នា après un verbe veut déjà dire « ensemble » ou « l'un l'autre » : ជួយគ្នា, « s'entraider ». Pour insister sur l'échange, chacun son tour, on ajoute ទៅវិញទៅមក à la fin. Mot à mot : « aller en retour, venir en retour ».",
+   "formulas": [
+    {
+     "cap": "s'entraider",
+     "b": [
+      "[Qui]",
+      "[verbe]",
+      "គ្នា"
+     ]
+    },
+    {
+     "cap": "l'un l'autre, chacun son tour",
+     "b": [
+      "[Qui]",
+      "[verbe]",
+      "គ្នា",
+      "ទៅវិញទៅមក"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "យើងជួយគ្នាទៅវិញទៅមក",
+     "Nous nous aidons les uns les autres."
+    ],
+    [
+     "ពួកគេសរសេរសំបុត្ររកគ្នាទៅវិញទៅមក",
+     "Ils s'écrivent des lettres l'un à l'autre."
+    ],
+    [
+     "មិត្តល្អគោរពគ្នា",
+     "De bons amis se respectent."
+    ]
+   ],
+   "trap": "ទៅវិញទៅមក ne remplace pas គ្នា : on garde les deux, dans cet ordre.",
+   "tip": "Avec un complément, គ្នា se place après lui : ឲ្យអំណោយគ្នា, « s'offrir des cadeaux ».",
+   "check": {
+    "t": "o",
+    "fr": "Les marins se racontent des histoires les uns aux autres.",
+    "words": [
+     "នាវិក",
+     "និទានរឿងឲ្យ",
+     "គ្នាស្ដាប់",
+     "ទៅវិញទៅមក"
+    ],
+    "km": {
+     "fr": "ម្នាក់និទាន ម្នាក់ស្ដាប់។ បន្ទាប់មក ពួកគេប្ដូរវេនគ្នា។"
+    }
+   },
+   "marks": [
+    "ទៅវិញទៅមក"
+   ],
+   "km": {
+    "title": "…គ្នាទៅវិញទៅមក",
+    "rule": "គ្នា = ខ្ញុំធ្វើចំពោះអ្នក អ្នកធ្វើចំពោះខ្ញុំ។ ថែម ទៅវិញទៅមក ដើម្បីបញ្ជាក់ថា ម្ដងម្នាក់។",
+    "formulas": [
+     {
+      "cap": "ជាមួយគ្នា",
+      "b": [
+       "[អ្នកណា]",
+       "[ធ្វើអី]",
+       "គ្នា"
+      ]
+     },
+     {
+      "cap": "ម្ដងម្នាក់",
+      "b": [
+       "[អ្នកណា]",
+       "[ធ្វើអី]",
+       "គ្នា",
+       "ទៅវិញទៅមក"
+      ]
+     }
+    ],
+    "trap": "កុំលុប គ្នា ចេញ។",
+    "tip": "ឲ្យអំណោយគ្នា៖ គ្នា នៅក្រោយអំណោយ។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "b1-01-ng-duree",
+   "unit": "b1-01",
+   "quest": "q2",
+   "theme": "temps",
+   "title": "Pendant, depuis : អស់រយៈពេល et តាំងពី",
+   "rule": "អស់រយៈពេល, « pendant », mesure une durée : on met un nombre derrière. តាំងពី, « depuis » (A2-01), donne le point de départ : on met une date ou un évènement derrière. Si la situation dure encore, on finit la phrase par ហើយ ou មកហើយ.",
+   "formulas": [
+    {
+     "cap": "pendant dix ans",
+     "b": [
+      "[phrase]",
+      "អស់រយៈពេល",
+      "[nombre]",
+      "[unité]"
+     ]
+    },
+    {
+     "cap": "depuis dix ans, et ça continue",
+     "b": [
+      "[phrase]",
+      "អស់រយៈពេល",
+      "[nombre]",
+      "[unité]",
+      "មកហើយ"
+     ]
+    },
+    {
+     "cap": "depuis ce jour-là",
+     "b": [
+      "[phrase]",
+      "តាំងពី",
+      "[moment]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "គាត់នៅលើកោះអស់រយៈពេលពីរឆ្នាំ",
+     "Il est resté deux ans sur une ile."
+    ],
+    [
+     "យើងស្គាល់គ្នាអស់រយៈពេលម្ភៃឆ្នាំមកហើយ",
+     "Nous nous connaissons depuis vingt ans."
+    ],
+    [
+     "យើងស្គាល់គ្នាតាំងពីក្មេង",
+     "Nous nous connaissons depuis l'enfance."
+    ]
+   ],
+   "trap": "Jamais de date après អស់រយៈពេល : « depuis 2020 » se dit តាំងពីឆ្នាំ 2020.",
+   "tip": "À l'oral, on dit souvent le nombre tout seul : ខ្ញុំរង់ចាំពីរម៉ោង, « j'ai attendu deux heures ». អស់រយៈពេល insiste : c'était long.",
+   "check": {
+    "t": "g",
+    "q": "ពួកគេមិននិយាយគ្នា___ពេលឈ្លោះគ្នានោះ",
+    "fr": "Ils ne se parlent plus depuis cette dispute.",
+    "opts": [
+     "តាំងពី",
+     "អស់រយៈពេល",
+     "មុនពេល"
+    ],
+    "a": "តាំងពី"
+   },
+   "marks": [
+    "អស់រយៈពេល"
+   ],
+   "km": {
+    "title": "អស់រយៈពេល និង តាំងពី",
+    "rule": "អស់រយៈពេល + ចំនួន៖ អស់រយៈពេលដប់ឆ្នាំ។ តាំងពី + ពេលចាប់ផ្ដើម៖ តាំងពីក្មេង។ នៅមិនទាន់ចប់៖ ថែម មកហើយ។",
+    "formulas": [
+     {
+      "cap": "យូរប៉ុនណា",
+      "b": [
+       "[ឃ្លា]",
+       "អស់រយៈពេល",
+       "[ចំនួន]",
+       "[ឆ្នាំ, ម៉ោង…]"
+      ]
+     },
+     {
+      "cap": "ចាប់ពីពេលណា",
+      "b": [
+       "[ឃ្លា]",
+       "តាំងពី",
+       "[ពេល]"
+      ]
+     }
+    ],
+    "trap": "កុំដាក់ឆ្នាំក្រោយ អស់រយៈពេល៖ តាំងពីឆ្នាំ 2020។",
+    "tip": "និយាយធម្មតា៖ ខ្ញុំរង់ចាំពីរម៉ោង។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "b1-01-ng-anterieur",
+   "unit": "b1-01",
+   "quest": "q5",
+   "theme": "temps",
+   "title": "Déjà fait, pas encore fait : …រួចហើយ, មុនពេល…",
+   "rule": "Rappel : ហើយ dit qu'une chose est faite, មិនទាន់ qu'elle ne l'est pas encore (A1-7). រួចហើយ insiste : c'était fini avant autre chose. C'est lui qui rend notre plus-que-parfait. Avec មុនពេល, « avant de, avant que », on place l'autre action après.",
+   "formulas": [
+    {
+     "cap": "c'était déjà fait",
+     "b": [
+      "ពេល",
+      "[action 2]",
+      "[action 1]",
+      "រួចហើយ"
+     ]
+    },
+    {
+     "cap": "avant que",
+     "b": [
+      "[action 1]",
+      "មុនពេល",
+      "[action 2]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ពេលខ្ញុំមកដល់ សំពៅចេញរួចហើយ",
+     "Quand je suis arrivé, le navire était déjà parti."
+    ],
+    [
+     "គាត់លាខ្ញុំមុនពេលចេញដំណើរ",
+     "Il m'a dit au revoir avant de partir."
+    ],
+    [
+     "ខ្ញុំធ្វើបាយរួចហើយ មកញ៉ាំចុះ!",
+     "Le repas est prêt, viens manger !"
+    ]
+   ],
+   "trap": "Le verbe ne change jamais : c'est រួចហើយ qui dit l'ordre des actions, pas une terminaison.",
+   "tip": "À l'oral, on entend très souvent រួចហើយ tout seul pour répondre « C'est fait ! ».",
+   "check": {
+    "t": "g",
+    "q": "ពេលគាត់មករកខ្ញុំ ខ្ញុំញ៉ាំបាយ___",
+    "fr": "Quand il est venu me voir, j'avais déjà mangé.",
+    "opts": [
+     "រួចហើយ",
+     "មុនពេល",
+     "ដោយចៃដន្យ"
+    ],
+    "a": "រួចហើយ"
+   },
+   "marks": [
+    "រួចហើយ",
+    "មុនពេល"
+   ],
+   "km": {
+    "title": "…រួចហើយ, មុនពេល…",
+    "rule": "រួចហើយ = ចប់មុនរឿងផ្សេង៖ ពេលខ្ញុំមកដល់ គាត់ចេញរួចហើយ។ មុនពេល + រឿងទីពីរ។",
+    "formulas": [
+     {
+      "cap": "ចប់ហើយ",
+      "b": [
+       "ពេល",
+       "[រឿងទីពីរ]",
+       "[រឿងទីមួយ]",
+       "រួចហើយ"
+      ]
+     },
+     {
+      "cap": "មុន",
+      "b": [
+       "[រឿងទីមួយ]",
+       "មុនពេល",
+       "[រឿងទីពីរ]"
+      ]
+     }
+    ],
+    "trap": "កិរិយាសព្ទមិនប្ដូរទេ។",
+    "tip": "ឆ្លើយខ្លី៖ រួចហើយ!"
+   },
+   "ng": 1
+  }
+ ]
+}

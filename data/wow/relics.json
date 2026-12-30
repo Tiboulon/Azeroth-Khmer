@@ -402,6 +402,36 @@
    "balnazzar": "g_bat_wing"
   }
  },
+ "ameth": {
+  "icon": "g_crystal_cluster",
+  "name": "Gemme vide",
+  "km": "ត្បូងទទេ",
+  "line": "គ្មានអ្នកណានៅក្នុងត្បូងនេះទៀតទេ។",
+  "fr": "Il n'y a plus personne dans cette gemme.",
+  "fx": {
+   "regen": 0.02
+  },
+  "bosses": {
+   "anaya": "g_ghost",
+   "choeur": "g_ringing_bell",
+   "athrikus": "g_warlock_hood"
+  }
+ },
+ "echo": {
+  "icon": "g_tribal_mask",
+  "name": "Masque de l'ami retrouvé",
+  "km": "របាំងមុខមិត្ត",
+  "line": "ក្រោយរបាំងនេះ មានមុខដែលខ្ញុំស្គាល់។",
+  "fr": "Derrière ce masque, il y avait un visage que je connais.",
+  "fx": {
+   "between": 0.02
+  },
+  "bosses": {
+   "jumeaux": "g_tribal_mask",
+   "minshina": "g_troll",
+   "zalazane": "g_skull_staff"
+  }
+ },
  "aq20": {
   "icon": "g_scarab_beetle",
   "name": "Idole au scarabée",

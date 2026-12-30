@@ -1,6 +1,13 @@
 {
  "_doc": "Canon ou inventé (js/canon.js). own : personnages et élites inventés ; tout autre nom est un personnage de WoW Classic. w3 : déjà dans Warcraft III. away : personnage canon que l'on croise ici hors de chez lui. unit, dung : ce qui est canon (A, H ou * ; o : ce qui est à nous). x : examens, Rival, Bastion, arrivée. src : le jeu qui raconte chaque page des Souvenirs. Sources admises : Warcraft I à III et WoW Classic, rien de plus tardif. tools/check_data.py vérifie que chaque nom est classé.",
  "own": [
+  "Nyrelle",
+  "Tazu'mi",
+  "Bolgrim",
+  "Harok",
+  "Dorvan",
+  "Grishka",
+  "Claquepince",
   "Capitaine du guet Kurtz",
   "Messager de Thrall",
   "Vétéran Bramwell",
@@ -58,6 +65,9 @@
   "Zik Timbreposte"
  ],
  "real": [
+  "Cerellean Blancgriffe",
+  "Maître Gadrin",
+  "Fondeboue",
   "Abercrombie",
   "Adjoint Willem",
   "Alchimiste Arbington",
@@ -372,6 +382,11 @@
   },
   "a2-12": {
    "*": "Dans WoW Classic, tous les joueurs d'un royaume ont préparé la guerre ensemble avant d'ouvrir les portes d'Ahn'Qiraj, au son du gong."
+   },
+  "b1-01": {
+   "A": "Auberdine est le port des elfes de la nuit, en Sombrivage. Sur le quai, Cerellean Blancgriffe pleure Anaya, morte dans les ruines d'Ameth'Aran. Fondeboue y est recherché : on accuse ses murlocs de couler des navires.",
+   "H": "Les îles de l'Écho sont tout près de Durotar. Maître Gadrin veille sur le village de Sen'jin, et Zalazane a tué son frère Minshina.",
+   "o": "Le dessin de la cabine, l'équipage, la promesse et le vol du courrier sont à nous."
   }
  },
  "dung": {
@@ -401,6 +416,8 @@
   "ubrs": "Rend se dit chef de guerre à la place de Thrall. Le général Drakkisath, lui, n'obéit qu'à Nefarian.",
   "scholo": "La famille Barov a offert son château au Culte des Damnés contre l'immortalité. Le Culte en a fait une école de nécromanciens.",
   "strat": "Arthas a fait tuer la ville pour arrêter la peste. La Croisade écarlate y tient un quartier, sans savoir qu'un démon la commande.",
+  "ameth": "Ameth'Aran était une cité des elfes Bien-nés. La mer l'a prise quand le monde s'est déchiré, il y a dix mille ans. Le fantôme d'Anaya y erre encore. Athrikus Narassin enferme des âmes dans des gemmes.",
+  "echo": "Zalazane était un sorcier de la tribu Sombrelance. Il l'a trahie, et il tient les îles de l'Écho avec les trolls qu'il a envoutés. Le crâne de Minshina est chez lui.",
   "aq20": "Il y a mille ans, les elfes et les dragons ont enfermé ici l'empire des insectes. Rajaxx avait tué le fils de Forteramure.",
   "mc": "Les nains Sombrefer ont appelé Ragnaros à leur secours, et il en a fait ses esclaves. Ses lieutenants gardent le lac de lave où il dort.",
   "ony": "À Hurlevent, Onyxia se fait appeler dame Katrana Prestor et trompe la cour. C'est la fille du dragon Aile de mort.",
@@ -409,6 +426,8 @@
   "aq40": "C'Thun est un Ancien Dieu. Les titans l'ont laissé pour mort sous Silithus, et il a créé les Qiraji à son image."
  },
  "dungOwn": {
+  "ameth": "Le chœur des Bien-nés est à nous. Dans WoW Classic, Ameth'Aran est un lieu à ciel ouvert, et Athrikus se trouve plus au sud, dans la tour d'Althalaxx.",
+  "echo": "Les jumeaux et l'ombre de Minshina sont à nous. Dans WoW Classic, les îles de l'Écho sont un lieu à ciel ouvert.",
   "mara1": "Dans WoW Classic, Maraudon est un seul donjon. Il est ici coupé en deux.",
   "mara2": "Dans WoW Classic, Maraudon est un seul donjon. Il est ici coupé en deux.",
   "st1": "Dans WoW Classic, le temple est un seul donjon. Il est ici coupé en deux.",

@@ -19,7 +19,7 @@ export const memKey = km => { let h = 2166136261; for (const ch of norm(km)) { h
 /* ---------- Les mots du jeu, avec la quête qui les fait apprendre ---------- */
 let WORDS = null, BY = null;
 function words() {
-  if (WORDS) return WORDS; WORDS = []; BY = new Map(); const all = [...D.base.units, ...D.ng.units];   // la Stèle réunit les deux parties
+  if (WORDS) return WORDS; WORDS = []; BY = new Map(); const all = [...D.base.units, ...D.ng.units, ...(D.ng.sea || [])];   // la Stèle réunit les deux parties
   all.forEach(u => {
     const txt = u.quests.map(q => [q.id, norm(JSON.stringify([...(q.items || []), q.co, q.ce].map(x => x && { ...x, km: 0 })))]);
     u.lexicon.forEach(([km, fr]) => {
@@ -58,7 +58,7 @@ export const memDue = c => { const t = dayNum(); return known(c).filter(w => get
 // Les mots connus, du plus fragile au plus solide : ceux qui s'effacent d'abord
 export const memWeak = c => { memSync(c); const t = dayNum(); return shuffle(known(c)).map(w => { const [s, d] = get(c, w.k); return { k: w.k, km: w.km, fr: w.fr, p: d <= t ? d - t - 10 : s }; }).sort((a, b) => a.p - b.p); };
 export const memSolid = c => known(c).filter(w => get(c, w.k)[0] >= SOLID).length;
-export const memCount = c => [known(c).length, words().filter(w => !w.u.ng === !c.ng || c.mem?.[w.k]).length];   // mots rencontrés, sur tous ceux de l'histoire (Hauts faits)
+export const memCount = c => [known(c).length, words().filter(w => !w.u.sea && !w.u.ng === !c.ng || c.mem?.[w.k]).length];   // mots rencontrés, sur tous ceux de l'histoire (Hauts faits)
 export const memOpen = c => featOpen(c, 'mem');
 
 // Réponse à un mot : rappel réussi, il tient plus longtemps ; raté, il revient demain

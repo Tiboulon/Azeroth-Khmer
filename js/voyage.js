@@ -8,6 +8,7 @@ export const HULL = [40, 55, 70, 85, 100], PROW = [20, 15, 10, 5, 0], PLACES = [
 export const DAILY = 5, FOE = 4, REPAIR = 30, HIT = 20, POST = { e: 1, l: 2, g: 3, v: 4 };
 export const voyReady = c => !!V() && !!c?.ng?.end;                    // la Nouvelle Partie+ est finie
 export const voyOf = c => c.voy;
+export const seaOpen = (c, u) => !!c?.voy?.legs?.[String(+u.id.slice(3))];   // une escale s'ouvre dès qu'on y a accosté
 export const seaLv = c => !!c?.voy && levelOf(c.xp).level >= MAX_LEVEL;  // l'XP devient des milles
 const lv = (c, b) => Math.min(4, bLevel(c, b));
 export const lvls = c => Object.fromEntries(V().pieces.map(p => [p.b, lv(c, p.b)]));

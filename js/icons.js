@@ -612,7 +612,10 @@ export function emoSvg(e) {
   return `<svg class="ei" viewBox="0 0 ${i[1]} ${i[2]}" aria-hidden="true" style="color:${color}">${i[0].replace(/fill="#000"/g, 'fill="currentColor"')}</svg>`;
 }
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'TITLE', 'svg']);
+// Un guillemet fermant ou un « % » ne passe jamais seul à la ligne : espaces insécables posées à l'affichage, sans toucher aux textes
+const GL = / [»%]|« /, glue = s => s.replace(/ ([»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 function swapText(t) {
+  if (t.nodeValue && GL.test(t.nodeValue) && !SKIP.has(t.parentNode?.nodeName)) t.nodeValue = glue(t.nodeValue);
   const s = t.nodeValue; if (!s || !EMO_RE.test(s)) return; EMO_RE.lastIndex = 0;
   const p = t.parentNode; if (!p || SKIP.has(p.nodeName) || p.closest?.('[data-noei]')) return;
   const f = document.createDocumentFragment(); let last = 0;

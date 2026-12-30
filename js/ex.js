@@ -459,7 +459,7 @@ function gramTok(t) {
 }
 export function gramCardHTML(g, ctx, theme) {
   const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow"><div class="km">${hlKm(km, g.marks)}</div>${ctx?.translit && translit(km) ? `<div class="tr">${esc(translit(km))}</div>` : ''}<div class="small muted trfr">${esc(fr)}</div></div></div>`).join('');
-  return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span>Point de grammaire</span>${theme ? ` · ${esc(theme)}` : ''}</div>
+  return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span><span>Point de grammaire</span>${theme ? ` · <span>${esc(theme)}</span>` : ''}</span></div>
     <h3 class="gtitle">${kmProse(g.title)}</h3>
     <p class="grule">${kmProse(g.rule)}</p>
     ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(gramTok).join('<span class="gplus">+</span>')}</div></div>`).join('')}

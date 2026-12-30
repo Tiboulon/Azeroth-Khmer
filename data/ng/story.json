@@ -3133,6 +3133,378 @@
      "fx": "shake"
     }
    ]
+  },
+  {
+   "id": "vy1wAA",
+   "hidden": 1,
+   "title": "La fin de l'histoire",
+   "km": "ចុងបញ្ចប់នៃរឿង",
+   "art": "quayA",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នេះ ទឹកជោរម្ដងទៀត។ យើងអង្គុយក្រោមប៉មភ្លើង។",
+     "fr": "Ce soir, la marée monte de nouveau. Nous nous sommes assis au pied du phare."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "ខ្ញុំរង់ចាំចុងបញ្ចប់រឿងនេះអស់រយៈពេលដប់ឆ្នាំហើយ។ និទានឲ្យខ្ញុំស្ដាប់ទៅ។",
+     "fr": "J'attends la fin de cette histoire depuis dix ans. Raconte-la-moi."
+    },
+    {
+     "pick": "vy1w",
+     "opts": [
+      {
+       "km": "សំពៅត្រឡប់មកវិញ ហើយភ្លើងនៅតែភ្លឺ។",
+       "fr": "« Le navire est revenu, et la lumière brillait encore. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "នេះហើយ! ខ្ញុំចង់ឮឃ្លានេះដប់ឆ្នាំហើយ។",
+        "fr": "Voilà ! Dix ans que je voulais entendre cette phrase."
+       }
+      },
+      {
+       "km": "រឿងនេះមិនទាន់ចប់ទេ។ យើងនៅមានដប់មួយកន្លែងទៀត។",
+       "fr": "« L'histoire n'est pas finie : il nous reste onze endroits. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "អញ្ចឹង ត្រូវត្រឡប់មកនិទានតទៀត។ សន្យាណា!",
+        "fr": "Alors, il faudra revenir me raconter la suite. Promis ?"
+       }
+      },
+      {
+       "km": "ត្រីធំនោះ មិនមែនធំទេ។ វាតូចប៉ុនម្រាមដៃ!",
+       "fr": "« Le gros poisson n'était pas gros du tout. Il faisait la taille d'un doigt ! »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "ខ្ញុំដឹងតាំងពីដើមមក!",
+        "fr": "Je le savais depuis le début !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "សុំទោស ខ្ញុំមកយឺតដប់ឆ្នាំ។ តែខ្ញុំមកជាមួយប្អូនខ្ញុំ ដូចបានសន្យា។",
+     "fr": "Pardon, j'ai dix ans de retard. Mais je suis {r:venu¦venue} avec {h:mon petit frère¦ma petite sœur}, comme promis.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "ឥឡូវ ខ្ញុំអាចពន្លត់ភ្លើងបានហើយ… ទេ។ ទុកវាឲ្យភ្លឺ។ ប្រហែលជានៅមានសំពៅផ្សេងទៀត។",
+     "fr": "Maintenant, je peux éteindre… Non. Laissons-la briller. Il y a peut-être d'autres navires.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីមួយ។ នៅសល់ដប់មួយទៀត។",
+     "fr": "Sur la carte, j'ai entouré la première croix. Il en reste onze.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "នៅកំពង់ផែបន្ទាប់ ក៏មានគេរង់ចាំដែរ។ គាត់រាប់ថ្ងៃ ហើយរាប់លុយទៀត!",
+     "fr": "Au prochain port aussi, quelqu'un attend. Lui, il compte les jours… et les pièces !"
+    }
+   ]
+  },
+  {
+   "id": "vy1wAB",
+   "hidden": 1,
+   "title": "La fin de l'histoire",
+   "km": "ចុងបញ្ចប់នៃរឿង",
+   "art": "quayA",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នេះ ទឹកជោរម្ដងទៀត។ យើងអង្គុយក្រោមប៉មភ្លើង។",
+     "fr": "Ce soir, la marée monte de nouveau. Nous nous sommes assis au pied du phare."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "ខ្ញុំរង់ចាំចុងបញ្ចប់រឿងនេះអស់រយៈពេលដប់ឆ្នាំហើយ។ និទានឲ្យខ្ញុំស្ដាប់ទៅ។",
+     "fr": "J'attends la fin de cette histoire depuis dix ans. Raconte-la-moi."
+    },
+    {
+     "pick": "vy1w",
+     "opts": [
+      {
+       "km": "សំពៅត្រឡប់មកវិញ ហើយភ្លើងនៅតែភ្លឺ។",
+       "fr": "« Le navire est revenu, et la lumière brillait encore. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "នេះហើយ! ខ្ញុំចង់ឮឃ្លានេះដប់ឆ្នាំហើយ។",
+        "fr": "Voilà ! Dix ans que je voulais entendre cette phrase."
+       }
+      },
+      {
+       "km": "រឿងនេះមិនទាន់ចប់ទេ។ យើងនៅមានដប់មួយកន្លែងទៀត។",
+       "fr": "« L'histoire n'est pas finie : il nous reste onze endroits. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "អញ្ចឹង ត្រូវត្រឡប់មកនិទានតទៀត។ សន្យាណា!",
+        "fr": "Alors, il faudra revenir me raconter la suite. Promis ?"
+       }
+      },
+      {
+       "km": "ត្រីធំនោះ មិនមែនធំទេ។ វាតូចប៉ុនម្រាមដៃ!",
+       "fr": "« Le gros poisson n'était pas gros du tout. Il faisait la taille d'un doigt ! »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Nyrelle",
+        "nk": "អ្នករក្សាភ្លើង",
+        "km": "ខ្ញុំដឹងតាំងពីដើមមក!",
+        "fr": "Je le savais depuis le début !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "រឿងនេះពីរោះណាស់។ ចម្លែកណាស់ ខ្ញុំដឹងចុងបញ្ចប់មុនពេលគេនិទាន។",
+     "fr": "Quelle belle histoire. C'est étrange, je connaissais la fin avant qu'on la raconte.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "គាត់មិនចាំខ្ញុំទេ… មិនអីទេ។ គាត់បានមកវិញហើយ។ ខ្ញុំនឹងទុកភ្លើងឲ្យភ្លឺ។",
+     "fr": "{r:Il¦Elle} ne se souvient pas de moi… Ce n'est pas grave : {r:il¦elle} est {r:revenu¦revenue}. Je laisse la lampe allumée.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីមួយ។ នៅសល់ដប់មួយទៀត។",
+     "fr": "Sur la carte, j'ai entouré la première croix. Il en reste onze.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Nyrelle",
+     "nk": "អ្នករក្សាភ្លើង",
+     "km": "នៅកំពង់ផែបន្ទាប់ ក៏មានគេរង់ចាំដែរ។ គាត់រាប់ថ្ងៃ ហើយរាប់លុយទៀត!",
+     "fr": "Au prochain port aussi, quelqu'un attend. Lui, il compte les jours… et les pièces !"
+    }
+   ]
+  },
+  {
+   "id": "vy1wHA",
+   "hidden": 1,
+   "title": "La fin de l'histoire",
+   "km": "ចុងបញ្ចប់នៃរឿង",
+   "art": "quayH",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នេះ ទឹកជោរម្ដងទៀត។ យើងអង្គុយជុំវិញភ្លើង។",
+     "fr": "Ce soir, la marée monte de nouveau. Nous nous sommes assis autour du feu."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "ខ្ញុំរង់ចាំចុងបញ្ចប់រឿងនេះអស់រយៈពេលដប់ឆ្នាំហើយ។ និទានឲ្យខ្ញុំស្ដាប់ទៅ។",
+     "fr": "J'attends la fin de cette histoire depuis dix ans. Raconte-la-moi."
+    },
+    {
+     "pick": "vy1w",
+     "opts": [
+      {
+       "km": "សំពៅត្រឡប់មកវិញ ហើយភ្លើងនៅតែភ្លឺ។",
+       "fr": "« Le navire est revenu, et la lumière brillait encore. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "នេះហើយ! ខ្ញុំចង់ឮឃ្លានេះដប់ឆ្នាំហើយ។",
+        "fr": "Voilà ! Dix ans que je voulais entendre cette phrase."
+       }
+      },
+      {
+       "km": "រឿងនេះមិនទាន់ចប់ទេ។ យើងនៅមានដប់មួយកន្លែងទៀត។",
+       "fr": "« L'histoire n'est pas finie : il nous reste onze endroits. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "អញ្ចឹង ត្រូវត្រឡប់មកនិទានតទៀត។ សន្យាណា!",
+        "fr": "Alors, il faudra revenir me raconter la suite. Promis ?"
+       }
+      },
+      {
+       "km": "ត្រីធំនោះ មិនមែនធំទេ។ វាតូចប៉ុនម្រាមដៃ!",
+       "fr": "« Le gros poisson n'était pas gros du tout. Il faisait la taille d'un doigt ! »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "ខ្ញុំដឹងតាំងពីដើមមក!",
+        "fr": "Je le savais depuis le début !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "សុំទោស ខ្ញុំមកយឺតដប់ឆ្នាំ។ តែខ្ញុំមកជាមួយប្អូនខ្ញុំ ដូចបានសន្យា។",
+     "fr": "Pardon, j'ai dix ans de retard. Mais je suis {r:venu¦venue} avec {h:mon petit frère¦ma petite sœur}, comme promis.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "ឥឡូវ ខ្ញុំអាចពន្លត់ភ្លើងបានហើយ… ទេ។ ទុកវាឲ្យភ្លឺ។ ប្រហែលជានៅមានសំពៅផ្សេងទៀត។",
+     "fr": "Maintenant, je peux éteindre… Non. Laissons-le briller. Il y a peut-être d'autres navires.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីមួយ។ នៅសល់ដប់មួយទៀត។",
+     "fr": "Sur la carte, j'ai entouré la première croix. Il en reste onze.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "នៅកំពង់ផែបន្ទាប់ ក៏មានគេរង់ចាំដែរ។ គាត់រាប់ថ្ងៃ ហើយរាប់លុយទៀត!",
+     "fr": "Au prochain port aussi, quelqu'un attend. Lui, il compte les jours… et les pièces !"
+    }
+   ]
+  },
+  {
+   "id": "vy1wHB",
+   "hidden": 1,
+   "title": "La fin de l'histoire",
+   "km": "ចុងបញ្ចប់នៃរឿង",
+   "art": "quayH",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យប់នេះ ទឹកជោរម្ដងទៀត។ យើងអង្គុយជុំវិញភ្លើង។",
+     "fr": "Ce soir, la marée monte de nouveau. Nous nous sommes assis autour du feu."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "ខ្ញុំរង់ចាំចុងបញ្ចប់រឿងនេះអស់រយៈពេលដប់ឆ្នាំហើយ។ និទានឲ្យខ្ញុំស្ដាប់ទៅ។",
+     "fr": "J'attends la fin de cette histoire depuis dix ans. Raconte-la-moi."
+    },
+    {
+     "pick": "vy1w",
+     "opts": [
+      {
+       "km": "សំពៅត្រឡប់មកវិញ ហើយភ្លើងនៅតែភ្លឺ។",
+       "fr": "« Le navire est revenu, et la lumière brillait encore. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "នេះហើយ! ខ្ញុំចង់ឮឃ្លានេះដប់ឆ្នាំហើយ។",
+        "fr": "Voilà ! Dix ans que je voulais entendre cette phrase."
+       }
+      },
+      {
+       "km": "រឿងនេះមិនទាន់ចប់ទេ។ យើងនៅមានដប់មួយកន្លែងទៀត។",
+       "fr": "« L'histoire n'est pas finie : il nous reste onze endroits. »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "អញ្ចឹង ត្រូវត្រឡប់មកនិទានតទៀត។ សន្យាណា!",
+        "fr": "Alors, il faudra revenir me raconter la suite. Promis ?"
+       }
+      },
+      {
+       "km": "ត្រីធំនោះ មិនមែនធំទេ។ វាតូចប៉ុនម្រាមដៃ!",
+       "fr": "« Le gros poisson n'était pas gros du tout. Il faisait la taille d'un doigt ! »",
+       "re": {
+        "w": "V",
+        "v": "f",
+        "n": "Tazu'mi",
+        "nk": "អ្នកនេសាទ",
+        "km": "ខ្ញុំដឹងតាំងពីដើមមក!",
+        "fr": "Je le savais depuis le début !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "រឿងនេះពីរោះណាស់។ ចម្លែកណាស់ ខ្ញុំដឹងចុងបញ្ចប់មុនពេលគេនិទាន។",
+     "fr": "Quelle belle histoire. C'est étrange, je connaissais la fin avant qu'on la raconte.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "គាត់មិនចាំខ្ញុំទេ… មិនអីទេ។ គាត់បានមកវិញហើយ។ ខ្ញុំនឹងទុកភ្លើងឲ្យភ្លឺ។",
+     "fr": "{r:Il¦Elle} ne se souvient pas de moi… Ce n'est pas grave : {r:il¦elle} est {r:revenu¦revenue}. Je laisse le feu allumé.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីមួយ។ នៅសល់ដប់មួយទៀត។",
+     "fr": "Sur la carte, j'ai entouré la première croix. Il en reste onze.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "Tazu'mi",
+     "nk": "អ្នកនេសាទ",
+     "km": "នៅកំពង់ផែបន្ទាប់ ក៏មានគេរង់ចាំដែរ។ គាត់រាប់ថ្ងៃ ហើយរាប់លុយទៀត!",
+     "fr": "Au prochain port aussi, quelqu'un attend. Lui, il compte les jours… et les pièces !"
+    }
+   ]
   }
  ]
 }

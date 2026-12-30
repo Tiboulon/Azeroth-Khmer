@@ -1,7 +1,8 @@
 // Acte 3 : les écrans de la mer. Le port et le navire, la fenêtre de départ, la traversée jour par jour, l'arrivée, les îles, la voie de marin.
 // Règles : js/voyage.js. Dessins : js/ship.js. Textes : data/voyage.json, et les scènes cachées vy_* de data/ng/story.json.
 import { $in as $, $$in as $$, esc, shuffle, sfx, speak, hasAudio, voiceEnd, toast, modal, lvlPips, headCard } from './core.js';
-import { D, saveLocal, bLevel, fac, money, giveMats, xpf, dishById } from './game.js';
+import { D, saveLocal, bLevel, fac, money, giveMats, xpf, dishById, questDone, eliteDone, unitDone, dungeonOf } from './game.js';
+import { zoneArt } from './bgart.js';
 import { frame, shut, shake } from './craft.js';
 import { kmHTML } from './ex.js';
 import { icon } from './icons.js';
@@ -65,19 +66,21 @@ export function act3HTML(c) {
 // L'escale : ce qu'on y trouve en attendant ses quêtes
 function stopHTML(c, l, L) {
   const I = Y.islesOf(c), row = (a, ic, col, t, sub, dot) => `<button class="crybar" ${a}>${bare(ic, col, 34)}<span class="grow"><b>${t}</b><span class="small muted">${sub}</span></span>${dot ? '<em class="bnew">!</em>' : '<i class="chev">›</i>'}</button>`, m = Y.misOpen(c) && Y.misOf(c);
-  return `<div class="mhead"><h2>${esc(l.code)} · ${esc(place(c))}</h2><span class="vyst">${'★'.repeat(L.st)}<i>${'★'.repeat(3 - L.st)}</i></span></div>${canonBtn('leg' + c.faction, '', '', { label: 'Canon ou inventé ?' })}
+  const u = (D.sea || []).find(x => Y.seaOpen(c, x) && +x.id.slice(3) === +l.id), nq = u ? u.quests.filter(q => questDone(c, u, q)).length : 0, dn = u && unitDone(c, u), did = u && dungeonOf(c, u);
+  const quest = u ? `<button class="poster lone pc cur vyunit" data-seau="${u.id}">${zoneArt(fac(c, u.zone))}<div class="pshade"></div><div class="pbody"><h3>${esc(u.title)}</h3><p class="pvs">${esc(u.code)} · ${dn ? 'Escale terminée' : nq < u.quests.length ? `${nq}/${u.quests.length} quêtes` : !eliteDone(c, u) ? `Élite : ${esc(fac(c, u.elite.name))}` : `Donjon : ${esc(D.dungeons[did].name)}`}</p></div></button>` : '';
+  return `<div class="mhead"><h2>${esc(l.code)} · ${esc(place(c))}</h2><span class="vyst">${'★'.repeat(L.st)}<i>${'★'.repeat(3 - L.st)}</i></span></div>${canonBtn('leg' + c.faction, '', '', { label: 'Canon ou inventé ?' })}${quest}
     ${m ? `<div class="crybar vymis ${m.got ? 'dn' : ''}">${bare('scroll', '#e8d3a0', 34)}<span class="grow"><b>Mission de bord</b><span class="small muted">${esc(m.txt)}${m.got ? ' · reçue' : m.n > 1 ? ` · ${m.at}/${m.n}` : ''}</span></span>${m.got ? '<b class="vyok">✓</b>' : ''}</div>` : ''}
     ${Y.warReady(c) ? row('data-war', 'g_pirate_cannon', '#ff8a6a', 'Campagne maritime', Y.warDue(c) ? 'Trois combats d\'affilée, une fois par semaine' : 'Gagnée cette semaine. Tu peux la rejouer', Y.warDue(c)) : ''}
     ${Y.compOpen(c) ? row('data-comp', 'coins', '#ffd24a', 'Ton comptoir', Y.compDue(c) ? 'Trois clients attendent' : 'Fermé pour aujourd\'hui', Y.compDue(c)) : ''}${Y.drawOpen(c) ? row('data-skd', 'w_quill_scroll', '#8fd9b2', 'Carnet de croquis', Y.drawDue(c) ? 'Un croquis à légender : 150 milles' : 'Croquis du jour fait', Y.drawDue(c)) : ''}
     ${I.map(i => { Y.isleTick(c, i.id); const n = Y.isleLeft(c, i.id), s = Y.isleSt(c, i.id); return row(`data-isle="${i.id}"`, 'w_island', '#7fd0a0', esc(hard(c) ? i.name[0] : i.name[1]), s.got.length >= 6 ? 'Entièrement fouillée. Elle change chaque semaine' : n ? `${n} lieu${n > 1 ? 'x' : ''} à fouiller aujourd'hui` : 'Reviens demain pour la suite', n > 0); }).join('')}
     ${I.some(i => !i.way) ? '' : row('data-ask', 'e_speech', '#ffd98a', 'Demander son chemin', 'On parle d\'une île, tout près d\'ici', true)}
-    <p class="small muted center vysoon">Les cinq quêtes de cette escale et la deuxième croix arrivent dans une prochaine mise à jour.</p>`;
+    <p class="small muted center vysoon">La deuxième croix arrive dans une prochaine mise à jour.</p>`;
 }
 export function wireAct3(c, redraw) {
   const on = (s, f) => $(s)?.addEventListener('click', f);
   on('[data-sail]', () => c.voy.run ? sail(c) : departView(c)); on('[data-port]', () => portView()); on('[data-vyrank]', () => rankView(c, redraw)); on('[data-war]', () => { Y.depart(c, null, 'war'); sail(c); });
   on('[data-comp]', () => Y.compDue(c) ? comptoir(c, redraw) : toast('Ton comptoir rouvre demain.')); on('[data-skd]', () => Y.drawDue(c) ? sketch(c, redraw) : toast('Un croquis par jour : reviens demain.')); on('[data-ask]', () => askWay(c, redraw));
-  $$('[data-isle]').forEach(b => b.onclick = () => isleView(c, b.dataset.isle, redraw));
+  $$('[data-isle]').forEach(b => b.onclick = () => isleView(c, b.dataset.isle, redraw)); $$('[data-seau]').forEach(b => b.onclick = () => { sfx('tap'); UI.unit(b.dataset.seau); });
 }
 
 /* ---------- Le port : le navire, ses huit pièces ---------- */

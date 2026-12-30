@@ -7316,5 +7316,235 @@
    "sta": 38,
    "spi": 22
   }
+ },
+ "b1_ring": {
+  "name": "Bague du premier rang",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "sta": 48,
+   "int": 24,
+   "spi": 16
+  }
+ },
+ "b1_hands": {
+  "name": "Gants de l'ami d'enfance",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "sta": 48,
+   "agi": 24,
+   "str": 16
+  }
+ },
+ "b1_waist": {
+  "name": "Ceinture du premier pas",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "sta": 48,
+   "int": 24,
+   "spi": 16
+  }
+ },
+ "b1_feet": {
+  "name": "Bottes à longue-vue",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "sta": 48,
+   "str": 24,
+   "agi": 16
+  }
+ },
+ "b1_cloak": {
+  "name": "Cape de la promesse tenue",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "sta": 48,
+   "int": 24,
+   "agi": 16
+  }
+ },
+ "elite_b1_01_A": {
+  "name": "Collier de Fondeboue",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "sta": 52,
+   "agi": 48
+  }
+ },
+ "elite_b1_01_H": {
+  "name": "Bracelet de vieille pince",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "sta": 52,
+   "str": 48
+  }
+ },
+ "ameth_anaya_0": {
+  "name": "Diadème de la dernière danse",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "int": 54,
+   "spi": 50
+  }
+ },
+ "ameth_anaya_1": {
+  "name": "Anneau d'Anaya",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "sta": 54,
+   "agi": 50
+  }
+ },
+ "ameth_anaya_2": {
+  "name": "Voile de brume",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "str": 54,
+   "sta": 50
+  }
+ },
+ "ameth_choeur_0": {
+  "name": "Épaulières du choriste",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "spi": 54,
+   "int": 50
+  }
+ },
+ "ameth_choeur_1": {
+  "name": "Bâton de mesure",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 54,
+   "sta": 50
+  }
+ },
+ "ameth_choeur_2": {
+  "name": "Gants de l'archet",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "agi": 54,
+   "sta": 50
+  }
+ },
+ "ameth_athrikus_0": {
+  "name": "Lame du collectionneur",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 60,
+   "sta": 56
+  }
+ },
+ "ameth_athrikus_1": {
+  "name": "Gemme d'âme fêlée",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "int": 60,
+   "spi": 56
+  }
+ },
+ "ameth_athrikus_2": {
+  "name": "Robe d'Althalaxx",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "agi": 60,
+   "sta": 56
+  }
+ },
+ "echo_jumeaux_0": {
+  "name": "Masque du premier jumeau",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "int": 54,
+   "spi": 50
+  }
+ },
+ "echo_jumeaux_1": {
+  "name": "Masque du second jumeau",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "agi": 54,
+   "sta": 50
+  }
+ },
+ "echo_jumeaux_2": {
+  "name": "Bracelets jumeaux",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "str": 54,
+   "sta": 50
+  }
+ },
+ "echo_minshina_0": {
+  "name": "Pagne du petit frère",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "spi": 54,
+   "int": 50
+  }
+ },
+ "echo_minshina_1": {
+  "name": "Lance de Minshina",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "agi": 54,
+   "sta": 50
+  }
+ },
+ "echo_minshina_2": {
+  "name": "Collier de la phrase inachevée",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "str": 54,
+   "sta": 50
+  }
+ },
+ "echo_zalazane_0": {
+  "name": "Bâton de Zalazane",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "int": 60,
+   "spi": 56
+  }
+ },
+ "echo_zalazane_1": {
+  "name": "Poupée vaudou",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "str": 60,
+   "sta": 56
+  }
+ },
+ "echo_zalazane_2": {
+  "name": "Manteau de plumes noires",
+  "slot": "dos",
+  "q": 4,
+  "stats": {
+   "agi": 60,
+   "sta": 56
+  }
  }
 }

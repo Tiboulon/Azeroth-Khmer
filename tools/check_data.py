@@ -64,7 +64,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True))
     walk(json.load(open(f, encoding='utf-8')), name)
 # clés des mots de la Stèle (js/mem.js, memKey) : 4 signes, sans doublon
 seen = {}
-for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/a*.json'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/[ab]*.json'))):
     for w in json.load(open(f, encoding='utf-8'))['lexicon']:
         n, h = re.sub(r'[\s\u200b]', '', w[0]), 2166136261
         for ch in n:
@@ -76,7 +76,7 @@ CN = json.load(open(os.path.join(ROOT, 'data/wow/canon.json'), encoding='utf-8')
 JS = lambda p: json.load(open(os.path.join(ROOT, 'data', p), encoding='utf-8'))
 two = lambda x: [x] if isinstance(x, str) else [x[k] for k in ('A', 'H') if k in x] if isinstance(x, dict) else []
 who = {n: 'une voix des Souvenirs' for n in (m['n'] for m in JS('wow/souvenirs.json')['mem'])}
-for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/a*.json'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')) + glob.glob(os.path.join(ROOT, 'data/ng/[ab]*.json'))):
     u = json.load(open(f, encoding='utf-8'))
     for n in [x for q in u.get('quests', []) for x in two(q.get('giver'))] + two((u.get('elite') or {}).get('name')):
         who.setdefault(n, u['id'])

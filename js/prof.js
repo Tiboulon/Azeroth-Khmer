@@ -262,7 +262,7 @@ const AID = {
   craft: { t: () => 'Fabrique 2 bandages', goal: 2 },
   band: { t: () => 'Utilise un bandage entre deux boss', goal: 1 }
 };
-const unitOf = k => D.units.find(u => k.startsWith(u.id + '.'));
+const unitOf = k => [...D.units, ...(D.sea || [])].find(u => k.startsWith(u.id + '.'));
 const bestBand = c => [...P().bandages].reverse().find(b => profOf(c).firstaid.rec.includes(b.id)) || P().bandages[0];
 // keep : on règle la mission en cours, même si la révision vient de soigner la toute dernière erreur (sinon une autre était tirée et le progrès perdu)
 export function aidMission(c, keep) {
@@ -280,7 +280,7 @@ export function aidMission(c, keep) {
   fa.ms = { day, id, p: 0, done: false }; if (id === 'theme') fa.ms.u = shuffle(themes)[0];
   return fa.ms;
 }
-const aidText = m => AID[m.id].t(m, D.units.find(u => u.id === m.u));
+const aidText = m => AID[m.id].t(m, [...D.units, ...(D.sea || [])].find(u => u.id === m.u));
 // Coffre de Nat ou trousse du docteur : gagné au milieu d'une activité, ouvert dès que l'écran est libre
 let prize = null;
 const openPrize = async () => { const p = prize; prize = null; if (p) await openReward(p); };

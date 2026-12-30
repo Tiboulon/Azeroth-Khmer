@@ -1,10 +1,10 @@
 // Règles de jeu : données, personnages, XP, statistiques, loot, persistance locale
 import { pick, shuffle, normKm, isKm, hasAudio, toast } from './core.js';
 import { dimLate } from './oubli.js';
-import { NG_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam , legsLate } from './ng.js';
+import { NG_IDS, SEA_IDS, ngInit, useCampaign, twins, wordUnits, isNg, letterDone, act2, baseExam , legsLate } from './ng.js';
 export { useCampaign, twins, wordUnits, isNg };
 
-export const D = { units: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
+export const D = { units: [], sea: [], unitById: {}, classes: null, items: null, dungeons: null, script: null };
 export const UNIT_IDS = ['a1-00', 'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08', 'a1-09', 'a1-10', 'a2-01', 'a2-02', 'a2-03', 'a2-04', 'a2-05', 'a2-06', 'a2-07', 'a2-08', 'a2-09', 'a2-10', 'a2-11', 'a2-12'];
 
 export async function loadData() {
@@ -19,7 +19,7 @@ export async function loadData() {
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
     opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null), opt('data/voyage.json', null), opt('data/wow/courrier.json', null),
-    ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
+    ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...[...NG_IDS, ...SEA_IDS].map(id => opt(`data/ng/${id}.json`, null))
   ]);
   Object.assign(D, { b4, mine, souls, effort, souv, canon, echo, voy, mailbag, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
@@ -202,7 +202,8 @@ export function xpBudget(u) { let t = 0; for (let L = u.levels[0]; L < u.levels[
 // Part de XP : 60 % pour les quêtes, 15 % pour l'élite, 25 % pour le donjon
 export const dungeonOf = (c, u) => fac(c, u.dungeon) || null;
 export function rewardXP(u, kind, c) {
-  const b = xpBudget(u), nb = D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length;
+  const b = u.sea ? D.voy.xpUnit : xpBudget(u), nb = D.dungeons[c ? dungeonOf(c, u) : '']?.bosses.length;
+  if (u.sea) return kind === 'quest' ? Math.round(b * .45 / u.quests.length) : kind === 'elite' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .3 / (nb || 3)) : 10 * XPK;   // acte 3 : la traversée a déjà donné 15 %
   if (act2(u)) return kind === 'quest' ? Math.round(b * .35) : kind === 'letter' ? Math.round(b * .1) : kind === 'boss' ? Math.round(b * .55 / (nb || 3)) : kind === 'elite' ? Math.round(b * .15) : 10 * XPK;   // acte 2 de la NP+ : une quête, un donjon, une lettre
   if (kind === 'quest') return Math.round(b * .60 / u.quests.length);
   if (kind === 'elite') return Math.round(b * (u.dungeon ? .15 : .40));
@@ -253,6 +254,8 @@ export function addXP(c, n) {
 }
 
 /* ---------- Partie A2 : modes et plafond de niveau ---------- */
+// Toutes les unités du héros joué : la campagne, puis les escales de l'acte 3
+export const allUnits = () => [...D.units, ...(D.sea || [])];
 export const isA1 = u => u.id.startsWith('a1');
 export const A2_RANK = { classic: 0, assist: 1, hard: 2 };
 // Les modes Hardcore n'existent QUE dans la partie A2. Le jeu sait à tout moment dans quelle partie se trouve le joueur :
@@ -596,7 +599,7 @@ export const earOnly = c => !!(c?.opts?.translit && c.scriptSkip);
 // was : le type d'origine, pour que les missions et les talents « à écrire » comptent aussi l'exercice devenu un choix
 export function easyItem(it) {
   if ((it.t !== 't' && it.t !== 'd') || !it.key || it.key.startsWith('script.')) return it;
-  const u = D.units.find(x => it.key.startsWith(x.id + '.'));
+  const u = allUnits().find(x => it.key.startsWith(x.id + '.'));
   const units = u ? [u] : D.units;
   if (it.t === 't') {
     const a = it.a[0], bad = new Set(it.a.map(normKm));
@@ -1160,7 +1163,7 @@ const luckAt = (c, id, p) => Math.min(1, p * ((profOf(c).luck?.[id] || 0) + 1));
 function luck(c, id, p) { const L = profOf(c).luck = profOf(c).luck || {}, ok = Math.random() < luckAt(c, id, p); if (ok) delete L[id]; else L[id] = (L[id] || 0) + 1; return ok; }
 export const rareChance = (c, k) => luckAt(c, k, RARE_P);
 export function regionLoot(c, u) { const b = D.prof?.butin?.[u.id], x = b?.[c.faction] || b?.A; return { t: b?.t || ['linen'], v: x?.v || [], r: x?.r || [] }; }
-const lootUnits = c => { const a2 = c.a2?.mode || c.ng?.duel; return [...D.units, ...(a2 ? D.raidUnits || [] : [])].filter(u => a2 || u.id.startsWith('a1')); };
+const lootUnits = c => { const a2 = c.a2?.mode || c.ng?.duel; return [...allUnits(), ...(a2 ? D.raidUnits || [] : [])].filter(u => a2 || u.id.startsWith('a1')); };
 // Carnet de récolte : { composant: [régions où on l'a trouvé] }. Au premier passage, on y note les régions déjà finies.
 export function lootSeen(c) {
   const p = profOf(c); if (p.src && p.srcV === 3) return p.src; p.srcV = 3; const S = p.src = p.src || {}, put = (k, id) => { const L = S[k] = S[k] || []; if (!L.includes(id)) L.push(id); }, cook = featOpen(c, 'cook');

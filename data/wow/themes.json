@@ -28,6 +28,8 @@
   "scholo": {"c": "#8fb8a0", "bg": "#1a2824", "fx": "mist"},
   "strat": {"c": "#ff4a3a", "bg": "#4a0e0e", "fx": "embers"},
   "aq20": {"c": "#e8c04a", "bg": "#4a3410", "fx": "dust"},
+  "ameth": {"c": "#a8c8ff", "bg": "#1c2c4a", "fx": "mist"},
+  "echo": {"c": "#9ae04a", "bg": "#1f3a1c", "fx": "leaves"},
   "mc": {"c": "#ff6a1a", "bg": "#4a1206", "fx": "embers"},
   "ony": {"c": "#e0603a", "bg": "#2c1418", "fx": "embers"},
   "zg": {"c": "#8ac04a", "bg": "#1c2a14", "fx": "leaves"},
@@ -57,6 +59,7 @@
   "a2-09": {"A": {"c": "#c8a86a", "bg": "#3a2a18", "fx": "dust"}, "H": {"c": "#ff9a4a", "bg": "#4a2410", "fx": "embers"}},
   "a2-10": {"A": {"c": "#7ac88a", "bg": "#182a1c", "fx": "mist"}, "H": {"c": "#a08ac8", "bg": "#201a30", "fx": "mist"}},
   "a2-11": {"A": {"c": "#b0a0d8", "bg": "#221a34", "fx": "dust"}, "H": {"c": "#c8a060", "bg": "#33240e", "fx": "dust"}},
-  "a2-12": {"A": {"c": "#4aa8d8", "bg": "#0e2a3a", "fx": "bubbles"}, "H": {"c": "#c8a878", "bg": "#3a2c1a", "fx": "dust"}}
+  "a2-12": {"A": {"c": "#4aa8d8", "bg": "#0e2a3a", "fx": "bubbles"}, "H": {"c": "#c8a878", "bg": "#3a2c1a", "fx": "dust"}},
+  "b1-01": {"A": {"c": "#5fc8a8", "bg": "#0f3a38", "fx": "bubbles"}, "H": {"c": "#ff9a5a", "bg": "#4a2010", "fx": "bubbles"}}
  }
 }

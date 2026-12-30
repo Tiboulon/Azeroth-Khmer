@@ -68,7 +68,7 @@ def flat(o):
         p, s = s, re.sub(r'\{[rh]:([^{}¦]*)¦[^{}¦]*\}', r'\1', s)
     return json.loads(s)
 
-NG = [flat(json.load(open(f, encoding='utf-8'))) for f in sorted(glob.glob(os.path.join(ROOT, 'data/ng/a*.json')))]
+NG = [flat(json.load(open(f, encoding='utf-8'))) for f in sorted(glob.glob(os.path.join(ROOT, 'data/ng/[ab]*.json')))]
 UNITS = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data/units/*.json')))] + NG
 
 
@@ -131,11 +131,23 @@ def scenes():   # l'histoire du Rival, scène par scène, dans l'ordre
         yield [s['km'], s['title']], None, c
 
 
-def rival():   # le reste de la Nouvelle Partie+ : récits des quêtes et des donjons
+def camps(km, fr, ctx):   # un texte par camp quand les deux diffèrent
+    if not isinstance(km, dict) and not isinstance(fr, dict):
+        yield km, fr, ctx
+        return
+    g = lambda v, f: v.get(f, '') if isinstance(v, dict) else v
+    yield g(km, 'A'), g(fr, 'A'), ctx
+    if isinstance(km, dict):
+        yield g(km, 'H'), g(fr, 'H'), ctx
+
+
+def rival():   # le reste de la Nouvelle Partie+ et l'acte 3 : récits des quêtes et des donjons
     for u in NG:
+        if u.get('sea'):
+            yield from camps(u['km']['intro'], u['intro'], u['code'])
         for q in u['quests']:
-            yield q['km']['story'], q['story'], u['code']
-    for d in flat(J('ng/ng.json'))['dungeons'].values():
+            yield from camps(q['km']['story'], q['story'], u['code'])
+    for d in [*flat(J('ng/ng.json'))['dungeons'].values(), *(d for u in NG for d in u.get('dungeons', {}).values())]:
         yield d['km']['story'], d['story'], d['name']
         for b in d['bosses']:
             yield b['km']['story'], b['story'], b['name']
@@ -301,6 +313,7 @@ def peuples():
         yield '\n'.join(km for km, _ in r['scene']['lines']), ' / '.join(f for _, f in r['scene']['lines']), f"Arrivée : {r['scene']['who']}"
 
 
+group('phrase', 'វេយ្យាករណ៍', 'Exemples de grammaire', [(x[0], x[1], g['unit'].upper()) for g in [*J('grammar.json')['points'], *(g for u in NG for g in u.get('grammar', []))] for x in g.get('ex', [])])
 group('rival', 'គូប្រជែង', 'Nouvelle Partie+ : quêtes et donjons', rival())
 group('relics', 'វត្ថុពិសេស', 'Reliques des donjons', [(t, f, n) for r in J('wow/relics.json').values() for n in [r['name']] for t, f in ((r['km'], r['name']), (r['line'], r['fr']))])
 group('race', 'ពូជសាសន៍', 'Peuples et arrivée', peuples())
@@ -391,7 +404,7 @@ TOPICS = [   # identifiant, dessin, partie, titres, explication
     ('games', '🎲', 2, 'Mots et phrases des mini-jeux', 'Words and sentences from mini-games', 'ពាក្យក្នុងល្បែង', 'Des mots seuls, des devinettes, des consignes, des petites répliques.', 'Single words, riddles, instructions, short lines.'),
     ('exam', '📝', 2, 'Examens de khmer', 'Khmer exams', 'ប្រឡងភាសាខ្មែរ', 'Des dialogues et des documents, avec leurs questions.', 'Dialogues and documents, with their questions.'),
     ('menu', '📱', 2, 'Boutons et menus', 'Buttons and menus', 'ប៊ូតុង និងម៉ឺនុយ', 'Les petits textes de l\'application. « #1 » ou « … » est un nombre ou un nom ajouté par le jeu.', 'Short texts from the app. "#1" or "…" is a number or a name added by the game.')]
-UNIT = {'A1-0': 'me', 'A1-1': 'me', 'A1-2': 'me', 'A1-3': 'food', 'A1-4': 'city', 'A1-5': 'clothes', 'A1-6': 'day', 'A1-7': 'day', 'A1-8': 'health', 'A1-9': 'city', 'A1-10': 'work',
+UNIT = {'B1-01': 'me', 'A1-0': 'me', 'A1-1': 'me', 'A1-2': 'me', 'A1-3': 'food', 'A1-4': 'city', 'A1-5': 'clothes', 'A1-6': 'day', 'A1-7': 'day', 'A1-8': 'health', 'A1-9': 'city', 'A1-10': 'work',
         **{f'{p}-{n:02d}': t for p in ('A2', 'L') for n, t in enumerate(('work', 'news', 'day', 'me', 'work', 'food', 'health', 'news', 'food', 'city', 'work', 'clothes'), 1)},
         **{f'NG-{n:02d}': t for n, t in enumerate(('me', 'me', 'food', 'city', 'clothes', 'day', 'day', 'health', 'city', 'work'), 1)}}
 SEC = {'phr': ('Phrases', 'Sentences'), 'dlg': ('Dialogues', 'Dialogues'), 'txt': ('Petits textes', 'Short texts'), 'ask': ('Phrases à comprendre', 'Sentences to understand'), 'ans': ('Questions et réponses', 'Questions and answers'),
@@ -458,7 +471,7 @@ for g in groups:
         cs = [[t, f, EN.get(f, ''), why(c)] for t, f, c in g['c']]
         last = LOTS[-1] if LOTS else None
         if last and last['t'] == T and last.get('ti') and last['ti'][1] == ti[1]:   # deux versions d'une même scène, à la suite
-            last['c'] += cs
+            last['c'] += [x for x in cs if x not in last['c']]
             continue
         LOTS.append({'t': T, 's': [S, H], 'ti': [ti[0], ti[1], EN.get(ti[1], '')], 'o': k == 'lettres', **({'note': [note if isinstance(note, str) else note[1], EN.get(note if isinstance(note, str) else note[1], '')]} if note else {}), 'c': cs})
         continue

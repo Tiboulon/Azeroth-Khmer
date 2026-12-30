@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { dishFx, dishEff, fineN, spent, topped, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { allUnits, dishFx, dishEff, fineN, spent, topped, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -38,7 +38,7 @@ import { letterView } from './letter.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
 import { setPortUI, voyPoster, discover, act3HTML, wireAct3, portView, portCard, boardLine, voyDue, sail } from './port.js';
-import { voyReady, seaLv, palNext, palOf } from './voyage.js';
+import { voyReady, seaLv, seaOpen, palNext, palOf } from './voyage.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -65,6 +65,8 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a2-10.q1': 'q20_cloak', 'a2-10.q3': 'q20_belt', 'a2-10.q5': 'q20_wrist',
   'a2-11.q1': 'q21_chest', 'a2-11.q3': 'q21_legs', 'a2-11.q5': 'q21_shoulders',
   'a2-12.q1': 'q22_head', 'a2-12.q3': 'q22_hands', 'a2-12.q5': 'q22_feet' };
+// Acte 3 : une pièce par quête, propre à chaque escale (jamais de préfixe « n: »)
+const SEA_REWARD = { 'b1-01.q1': 'b1_ring', 'b1-01.q2': 'b1_hands', 'b1-01.q3': 'b1_waist', 'b1-01.q4': 'b1_feet', 'b1-01.q5': 'b1_cloak' };
 // Nouvelle Partie+ : trois quêtes par unité, et les mêmes pièces en version héroïque
 const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet',
   'a1-04.q1': 'n:q4_boots', 'a1-04.q2': 'n:q4_cloak', 'a1-04.q3': 'n:q4_gloves', 'a1-05.q1': 'n:q5_hat', 'a1-05.q2': 'n:q5_coat', 'a1-05.q3': 'n:q5_belt', 'a1-06.q1': 'n:q6_bracers', 'a1-06.q2': 'n:q6_legs', 'a1-06.q3': 'n:q6_shoulders', 'a1-07.q1': 'n:q7_boots', 'a1-07.q2': 'n:q7_gloves', 'a1-07.q3': 'n:q7_cloak', 'a1-08.q1': 'n:q8_wrist', 'a1-08.q2': 'n:q8_belt', 'a1-08.q3': 'n:q8_head', 'a1-09.q1': 'n:q9_shoulders', 'a1-09.q2': 'n:q9_legs', 'a1-09.q3': 'n:q9_chest', 'a1-10.q1': 'n:q10_head', 'a1-10.q2': 'n:q10_gloves', 'a1-10.q3': 'n:q10_boots' };
@@ -79,7 +81,7 @@ function questGearCatchUp(c) {
 }
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'a2-12': 'elite_a2_12', 'a2-11': 'elite_a2_11', 'a2-10': 'elite_a2_10', 'a2-09': 'elite_a2_09', 'a2-08': 'elite_a2_08', 'a2-07': 'elite_a2_07', 'a2-06': 'elite_a2_06', 'a2-05': 'elite_a2_05', 'a2-04': 'elite_a2_04', 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a2-03': 'elite_a2_03', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
+const ELITE_REWARD = { 'b1-01': 'elite_b1_01', 'a2-12': 'elite_a2_12', 'a2-11': 'elite_a2_11', 'a2-10': 'elite_a2_10', 'a2-09': 'elite_a2_09', 'a2-08': 'elite_a2_08', 'a2-07': 'elite_a2_07', 'a2-06': 'elite_a2_06', 'a2-05': 'elite_a2_05', 'a2-04': 'elite_a2_04', 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a2-03': 'elite_a2_03', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -107,7 +109,7 @@ async function boot() {
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
-  setPortUI({ me, play: (c, id) => playScene(c, id), home: () => { themeOff(); sceneArt = null; ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); }, page: h => { setScene('bastion'); app.innerHTML = hudHTML(me()) + h + tabsHTML(); wireTabs(); scrollTo(0, 0); }, from: () => tab === 'map' ? 'Carte' : 'Bastion', back: () => { if (tab !== 'map') { tab = 'bastion'; bpane = 'bld'; } hub(); scrollTo(0, 0); },
+  setPortUI({ unit: id => { tab = 'map'; unitView(id); }, me, play: (c, id) => playScene(c, id), home: () => { themeOff(); sceneArt = null; ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); }, page: h => { setScene('bastion'); app.innerHTML = hudHTML(me()) + h + tabsHTML(); wireTabs(); scrollTo(0, 0); }, from: () => tab === 'map' ? 'Carte' : 'Bastion', back: () => { if (tab !== 'map') { tab = 'bastion'; bpane = 'bld'; } hub(); scrollTo(0, 0); },
     building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, bname: (c, id) => bName(c, id), results: ({ art, ...o }) => { sceneArt = art; return results(o).then(() => { sceneArt = null; }); } });
   setOubliUI({ after: (c, a) => afterDone(c, a), play: (c, id) => playScene(c, id), need: (c, k) => needHTML(c, k), modal, building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, rest: (c, k) => { const lv = levelOf(c.xp), a = c.rested || 0; c.rested = Math.max(a, Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k))); return Math.round(c.rested - a); } });
   setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0),
@@ -341,6 +343,8 @@ function attente(c) {
     const h = herTodo(c)[0], q = c.her?.chr; if (h) out.map.unshift({ ic: 'garden', col: '#6fd08a', t: { l: 'Ta lignée à choisir', g: 'La greffe de ton arbre à choisir' }[h.k] || 'Un talent d\'Héritage à choisir', s: h.k === 'l' ? 'Essaie les trois gestes, puis scelle une lignée.' : 'Un seul des deux : l\'autre sera perdu.', b: 'Voir', go: () => heritageView() });
     if (q && (q.r || 0) < q.n) out.map.push({ ic: 'w_quill_scroll', col: '#8fb8ff', t: 'Une page du carnet de Nixa à lire', s: 'Un contrat tenu l\'a ouverte.', b: 'Lire', go: () => heritageView() });
   }
+  const su = (D.sea || []).find(u => seaOpen(c, u) && !unitDone(c, u)), sq = su?.quests.find(q => !questDone(c, su, q));   // l'escale ouverte et pas finie
+  if (su) out.map.push({ ic: 'g_lighthouse', col: '#7fc3d9', t: `Escale ${su.sea} : ${sq ? sq.title : eliteDone(c, su) ? fac(c, D.dungeons[dungeonOf(c, su)].name) : fac(c, su.elite.name)}`, s: sq ? 'La quête suivante t\'attend.' : eliteDone(c, su) ? 'Le donjon de l\'escale est ouvert.' : 'L\'ennemi d\'élite t\'attend.', b: 'Voir', go: () => { ngAct = 3; unitView(su.id); } });
   const vd = voyDue(c)[0]; if (vd) out.map.push({ ic: 'g_anchor', col: '#7fc3d9', t: vd, s: c.voy ? 'Sur la carte de l\'acte 3.' : 'Derrière le Bastion, au bord de la mer.', b: 'Voir', go: () => { ngAct = c.voy ? 3 : 2; tab = 'map'; hub(); $(c.voy ? '.vyrank' : '[data-voy0]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
@@ -1285,14 +1289,14 @@ function featureHTML(c, b) {
 }
 // Salle des trophées : acte 1, acte 2, raids. Chaque groupe : [clé, titre, donjons, unités des élites]
 let troTab = 'a1';
-const TRS = { rfc: 'Ragefeu', wc: 'Lamentations', dm: 'Mortemines', rfk: 'Kraal', smgy: 'Cimetière écarlate', bfd: 'Brassenoire', sfk: 'Ombrecroc', rfd: 'Souilles', smcath: 'Monastère écarlate', mara1: 'Maraudon, grottes', mara2: 'Maraudon, chutes', st1: 'Atal\'Hakkar, galeries', st2: 'Atal\'Hakkar, sanctuaire', brd1: 'Rochenoire, prison', brd2: 'Rochenoire, cité', lbrs: 'Pic inférieur', ubrs: 'Pic supérieur', strat: 'Stratholme', ony: 'Onyxia', bwl: 'Aile noire', aq40: 'Ahn\'Qiraj' };
+const TRS = { rfc: 'Ragefeu', wc: 'Lamentations', dm: 'Mortemines', rfk: 'Kraal', smgy: 'Cimetière écarlate', bfd: 'Brassenoire', sfk: 'Ombrecroc', echo: 'Antre de Zalazane', rfd: 'Souilles', smcath: 'Monastère écarlate', mara1: 'Maraudon, grottes', mara2: 'Maraudon, chutes', st1: 'Atal\'Hakkar, galeries', st2: 'Atal\'Hakkar, sanctuaire', brd1: 'Rochenoire, prison', brd2: 'Rochenoire, cité', lbrs: 'Pic inférieur', ubrs: 'Pic supérieur', strat: 'Stratholme', ony: 'Onyxia', bwl: 'Aile noire', aq40: 'Ahn\'Qiraj' };
 function troGroups(c) {
-  const all = trophyDungs(c), did1 = D.units.filter(isA1).map(u => dungeonOf(c, u)), did2 = D.units.filter(u => !isA1(u)).map(u => dungeonOf(c, u)), is = L => all.filter(([d]) => L.includes(d));
-  const raid = all.filter(([d]) => !did1.includes(d) && !did2.includes(d));
-  return [['a1', 'Acte 1', is(did1), D.units.filter(u => isA1(u) && u.elite)], ['a2', 'Acte 2', is(did2), D.units.filter(u => !isA1(u) && u.elite)], ['raid', 'Raids', raid, []]].filter(g => g[2].length);
+  const all = trophyDungs(c), sea = (D.sea || []).filter(u => seaOpen(c, u)), did3 = sea.map(u => dungeonOf(c, u)), did1 = D.units.filter(isA1).map(u => dungeonOf(c, u)), did2 = D.units.filter(u => !isA1(u)).map(u => dungeonOf(c, u)), is = L => all.filter(([d]) => L.includes(d));
+  const raid = all.filter(([d]) => !did1.includes(d) && !did2.includes(d) && !did3.includes(d));
+  return [['a1', 'Acte 1', is(did1), D.units.filter(u => isA1(u) && u.elite)], ['a2', 'Acte 2', is(did2), D.units.filter(u => !isA1(u) && u.elite)], ['a3', 'Acte 3', is(did3), sea], ['raid', 'Raids', raid, []]].filter(g => g[2].length);
 }
 // tous les donjons du parcours du héros (sa faction), même pas encore commencés
-const trophyDungs = c => [...new Set([...D.units.map(u => dungeonOf(c, u)), ...['mc', 'ony', 'zg', 'bwl', 'aq40'].filter(id => D.dungeons[id]?.bosses.some(b => bossDone(c, id, b)))].filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
+const trophyDungs = c => [...new Set([...D.units.map(u => dungeonOf(c, u)), ...(D.sea || []).filter(u => seaOpen(c, u)).map(u => dungeonOf(c, u)), ...['mc', 'ony', 'zg', 'bwl', 'aq40'].filter(id => D.dungeons[id]?.bosses.some(b => bossDone(c, id, b)))].filter(Boolean))].map(did => [did, D.dungeons[did]]).filter(([, d]) => d);
 function trophySheet(c, did) {
   const li = (on, k, t, r = '') => `<div class="item ${on ? '' : 'muted'}"><span class="row" style="gap:8px">${icon(k, { frame: false, size: 20, color: on ? (k === 'boss' ? '#e0584a' : '#ffd24a') : 'var(--muted)' })} ${t}</span>${r}</div>`;
   if (did.startsWith('elites')) return modal(`<h2>Élites</h2><div class="list small ranks">${troGroups(c).find(g => did.endsWith(':' + g[0]))[3].map(u => { const on = !!c.kills[`${u.id}.elite`]; return li(on, 'elite', on ? esc(fac(c, u.elite.name)) : '???', `<span class="muted">${esc(u.code)}</span>`); }).join('')}</div>`, [{ t: 'Fermer' }]);
@@ -1300,7 +1304,7 @@ function trophySheet(c, did) {
   modal(`<h2>${esc(d.name)}</h2><p class="small muted">${esc(d.where || '')}</p><div class="list small">${d.bosses.map(bs => { const on = !!c.kills[`${did}.${bs.id}`]; return li(on, 'boss', on ? esc(bs.name) : '???', c.gold?.[`${did}.${bs.id}`] ? `<span class="todo">${icon('trophy', { frame: false, size: 18, color: '#ff9a2a' })} en or</span>` : on ? '✓' : ''); }).join('')}${li(fl, 'e_shield', 'Traversée sans mourir', fl ? '✓' : '<span class="todo">récompense à gagner</span>')}${rl ? li(rg, rg ? rl.icon : 'lock', 'Le Gantelet', rg ? '✓' : `<span class="todo">${fl ? 'relique à gagner' : 'fermé'}</span>`) : ''}</div>${rg ? relicBody(rl) : ''}`, [{ t: 'Fermer' }]);
 }
 // Lexique complet : une page à lui, avec la recherche en haut
-const libUnits = c => [...(c.ng ? D.base.units.filter(u => c.ng.known.includes(u.id)) : []), ...D.units.filter((u, i) => unitUnlocked(c, i))];
+const libUnits = c => [...(c.ng ? D.base.units.filter(u => c.ng.known.includes(u.id)) : []), ...D.units.filter((u, i) => unitUnlocked(c, i)), ...(D.sea || []).filter(u => seaOpen(c, u))];
 const libWords = c => { const w = []; libUnits(c).forEach(u => { u.lexicon.forEach(([km, fr]) => w.push([km, fr, u.code])); }); return w; };
 function lexView() {
   const c = me(), words = libWords(c), codes = [...new Set(words.map(w => w[2]))]; let q = '', code = '';
@@ -1765,7 +1769,7 @@ function unitView(id) {
   const c = calmC(me()), u = D.unitById[id], did = dungeonOf(c, u), dung = did && D.dungeons[did];
   const te = eliteTheme(c, u) || {}, td = (did && dungTheme(did)) || {};
   const qAll = unitQuestsDone(c, u), eDone = eliteDone(c, u), nq = u.quests.find(q => !questDone(c, u, q)), gp = gramOfUnit(u), dn = dung ? dung.bosses.filter(b => bossDone(c, did, b)).length : 0, dOpen = u.letter ? qAll : eDone;
-  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))} · niveaux ${u.levels[0]}–${u.levels[1]}</p>${unitPips(c, u)}</div></div>
+  app.innerHTML = hudHTML(c) + `<div class="poster lone up">${artOf(c, u)}<div class="pshade"></div><button class="pback" data-back>← Carte</button><div class="pbody"><h2>${esc(u.title)}</h2><p class="pvs">${esc(u.code)} · ${esc(fac(c, u.zone))}${u.sea ? '' : ` · niveaux ${u.levels[0]}–${u.levels[1]}`}</p>${unitPips(c, u)}</div></div>
     ${paceLine(c, u)}${loreHTML(esc(fac(c, u.intro)), !unitStars(c, u))}${canonLore('unit', u.id)}
     <div class="btiles"><button class="btl hz" data-lex>${icon('w_bookshelf', { frame: false, size: 28, color: '#8fd0ff' })}<span><b>Lexique</b><span class="small muted">${u.lexicon.length} mots</span></span></button>${gp.length ? `<button class="btl hz" data-gram>${icon('w_book', { frame: false, size: 28, color: 'var(--gold)' })}<span><b>Grammaire</b><span class="small muted">${gp.filter(g => gramGot(c, g)).length}/${gp.length}</span></span></button>` : ''}</div>
     ${regionHTML(c, u)}<div data-lexbox class="panel hidden"></div><div data-grambox class="hidden">${gramUnitHTML(c, u)}</div>
@@ -2004,7 +2008,7 @@ const k_glyph = c => abilityOf(c).id === 'glyph';
 
 /* ============ Grimoire de grammaire ============ */
 const gramKey = g => `${g.unit}.${g.quest}.g-${g.id}`;
-const gramU = g => (g.ng ? D.units.find(u => u.ng && u.id === g.unit) : D.base.byId[g.unit]);
+const gramU = g => (g.ng ? allUnits().find(u => u.ng && u.id === g.unit) : D.base.byId[g.unit]);
 const gramWhere = g => { const u = gramU(g), q = u?.quests.find(x => x.id === g.quest); return `${u ? u.code : ''} · « ${q ? q.title : ''} »`; };
 function gramRow(c, g) {
   return gramGot(c, g)
@@ -2038,7 +2042,7 @@ function openGrimoire0(c, { focus = null, ids = null, title = 'Grimoire de gramm
 function gramUnitHTML(c, u) {
   const ps = gramOfUnit(u); if (!ps.length) return '';
   return `<div class="panel"><h3 class="row" style="gap:8px">${icon('w_book', { frame: false, size: 22, color: 'var(--gold)' })} Grammaire de l'unité</h3><div class="gpills">${ps.map(g => gramGot(c, g)
-    ? `<button class="gpill" data-gp="${g.id}">${kmProse(g.title, true)}</button>`
+    ? `<button class="gpill" data-gp="${g.id}"><span>${kmProse(g.title, true)}</span></button>`
     : `<span class="gpill off">${icon('lock', { frame: false, size: 14, color: 'var(--muted)' })} à découvrir dans « ${esc(gramU(g).quests.find(q => q.id === g.quest).title)} »</span>`).join('')}</div></div>`;
 }
 // Bouton « Réviser la grammaire » avant un élite ou un boss : les fiches des quêtes sur lesquelles il interroge
@@ -2197,7 +2201,7 @@ function startElite(u) {
 // Combat : n questions = n crans de vie du boss ; le reste du stock attend en réserve
 // Mémoire des questions vraiment posées en combat (les 900 dernières, toutes unités confondues) : élite, donjon, reprise après une
 // mort et Gantelet se partagent le même stock, et une question ne revient qu'une fois tout le reste épuisé.
-const ASKED = /^(script\.old\.)?(a\d-\d\d|r-\w+)\./;
+const ASKED = /^(script\.old\.)?([ab]\d-\d\d|r-\w+)\./;
 const seenOf = c => { if (!Array.isArray(c.seenF?.k)) c.seenF = { k: [] }; delete c.seenF.u; return c.seenF; };
 const askedNow = (c, key) => { if (!ASKED.test(key || '')) return; const S = seenOf(c); S.k = S.k.filter(k => k !== key); S.k.push(key); if (S.k.length > 900) S.k = S.k.slice(-900); };
 // Une écoute dont la voix n'est pas encore prête (juste après une mise à jour) attend son tour
@@ -2208,7 +2212,7 @@ const askOf = (x, pre = '') => x.quests.flatMap(q => (q.exam || []).map((it, i) 
 // Déjà appris ailleurs : les évaluations des unités précédentes, les plus proches d'abord
 function learnedBefore(c, u) {
   if (u.raid) return [];
-  const before = D.units.filter(x => x.id < u.id).reverse(), old = before.flatMap(x => shuffle([...askOf(x), ...(act2(x) ? baseExam(x) : [])]));
+  const before = allUnits().filter(x => x.id < u.id).reverse(), old = before.flatMap(x => shuffle([...askOf(x), ...(act2(x) ? baseExam(x) : [])]));
   // Nouvelle Partie+, acte 1 : la même unité et les précédentes de la première partie. En Hardcore, seulement les questions sans consigne en français
   const cl = modeOf(c) === 'classic', base = u.ng && isA1(u) ? (D.base?.units || []).filter(x => x.id <= u.id).reverse().flatMap(x => shuffle(askOf(x, 'script.old.').filter(it => cl || ['d', 'dlg', 'g'].includes(it.t)))) : [];
   return [...old, ...base];
@@ -2226,9 +2230,9 @@ const drawFight = (u, pool, n, prefer, taken = null) => {
 // accès direct pour les tests automatiques : window.__azkBoss('a1-03', 2)
 window.__azkRevenge = () => startRevenge();
 window.__azkRaid = id => raidView(id);
-window.__azkBoss = (uid, i) => { const u = [...D.units, ...D.raidUnits].find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
+window.__azkBoss = (uid, i) => { const u = [...allUnits(), ...D.raidUnits].find(x => x.id === uid); startBoss(u, D.dungeons[dungeonOf(me(), u)].bosses[i]); };
 window.__azkUnit = uid => unitView(uid);
-window.__azkElite = uid => startElite(D.units.find(x => x.id === uid));
+window.__azkElite = uid => startElite(allUnits().find(x => x.id === uid));
 window.__azkBG = id => bgView(id);
 window.__azkDraw = { drawFight, askedNow };
 // Puissance des coups d'un combat, et description de capacité aux chiffres de ce combat
@@ -2266,7 +2270,7 @@ const dmgK = (lvl, tier) => (1 + .1 * Math.max(0, (lvl || 1) - 1) + .03 * Math.m
 const ELITE_TIER = 1.15;
 const heroicOn = (c, u) => !isA1(u) && !u.raid && !u.ng && herOpen(c, 'hero') && c.her?.hero === dungeonOf(c, u);
 const NGK = window.__ngk = { act2: .3, step: .025, raid: .35, bwl: .5, aq40: 2, duel: 3.4 };   // Nouvelle Partie+ : coups plus forts (réglé au simulateur avec de vrais héros, mage et guerrier)
-const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return (b === L[L.length - 1] ? u.raid.last : u.raid.tier) + (me()?.ng ? NGK[u.raid.id] || NGK.raid : 0); } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (act2(u) ? NGK.act2 + NGK.step * (+u.id.slice(3) - 1) : u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
+const bossTier = (c, u, b) => { if (!u.noHero && heroicOn(c, u)) return b === D.dungeons[dungeonOf(c, u)].bosses.slice(-1)[0] ? 1.6 : 1.4; if (u.raid) { const L = D.dungeons[u.raid.id].bosses; return (b === L[L.length - 1] ? u.raid.last : u.raid.tier) + (me()?.ng ? NGK[u.raid.id] || NGK.raid : 0); } const bs = D.dungeons[dungeonOf(c, u)].bosses; return (b === bs[bs.length - 1] ? 1.3 : 1.15) + (u.sea ? NGK.act2 + NGK.step * 11 : act2(u) ? NGK.act2 + NGK.step * (+u.id.slice(3) - 1) : u.ng ? .15 : 0); };   // donjons héroïques de la Nouvelle Partie+ : coups plus forts
 const scaleDesc = (t, K) => K === 1 ? t : t.replace(/(\d+)((?:, \d+)*(?:,? puis \d+)?(?:…)?\s*(?:PV|points de vie))/g, (m, ...a) => { const k = t.slice(a[a.length - 2] + m.length).match(/^ (par seconde|toutes les 2 secondes|រាល់វិនាទី|រៀងរាល់ ២ វិនាទី)/) ? Math.sqrt(K) : K; return m.replace(/\d+/g, d => Math.round(+d * k)); });
 // PV d'un boss de donjon à l'autre : on garde ceux de la fin du combat précédent, plus ce que l'Esprit fait récupérer.
 // Après l'élite, après le dernier boss, après une mort ou une heure de repos : tous les points de vie.
@@ -2301,7 +2305,7 @@ function startBoss(u, b) {
   });
 }
 /* ============ La Revanche (Salle des trophées, niveau 4) : js/bastion.js choisit le boss, son pouvoir emprunté et la contrainte ============ */
-const revUnit = (c, did) => D.units.find(u => dungeonOf(c, u) === did) || (D.raidUnits || []).find(u => u.raid.id === did && u.quests[1]?.exam?.length);
+const revUnit = (c, did) => allUnits().find(u => dungeonOf(c, u) === did) || (D.raidUnits || []).find(u => u.raid.id === did && u.quests[1]?.exam?.length);
 const REV = window.__rev = { k: 1.6, n: 4 };   // réglé au simulateur : coups plus forts et vie plus longue que dans le donjon
 function startRevenge() {
   const c = me(), r = revOf(c); if (!r) return; const u = revUnit(c, r.did), d = D.dungeons[r.did], b = d.bosses.find(x => x.id === r.bid), pb0 = D.dungeons[r.pow[0]].bosses.find(x => x.id === r.pow[1]), T = TWIST[r.tw];
@@ -2420,13 +2424,13 @@ const revPart = c => (c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1');
 // Toutes les questions ratées, avec leur clé
 function errItems(c) {
   const all = [];
-  [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
+  [...allUnits(), ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { q.items.forEach((it, i) => { const k = `${u.id}.${q.id}.${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); (q.exam || []).forEach((it, i) => { const k = `${u.id}.${q.id}.x${i}`; if (c.errors[k]) all.push({ ...it, key: k }); }); const ri = raceItem(c, u, q); if (ri && c.errors[ri.key]) all.push(ri); gramOfQuest(u, q).forEach(g => { if (g.check && c.errors[gramKey(g)]) all.push({ ...g.check, key: gramKey(g) }); }); }));
   if (c.ng) D.units.filter(act2).forEach(u => all.push(...baseExam(u).filter(it => c.errors[it.key])));   // acte 2 : questions de la première partie revues en donjon
   return all;
 }
 // D'anciennes questions réussies, quand les erreurs ne suffisent pas à remplir la mine
 function oldItems(c) {
-  const all = []; [...D.units, ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { if (c.stars[`${u.id}.${q.id}`]) q.items.forEach((it, i) => { if (['c', 'g', 'l', 'dlg', 'o', 'e'].includes(it.t)) all.push({ ...it, key: `${u.id}.${q.id}.${i}` }); }); }));
+  const all = []; [...allUnits(), ...(D.raidUnits || [])].forEach(u => u.quests.forEach(q => { if (c.stars[`${u.id}.${q.id}`]) q.items.forEach((it, i) => { if (['c', 'g', 'l', 'dlg', 'o', 'e'].includes(it.t)) all.push({ ...it, key: `${u.id}.${q.id}.${i}` }); }); }));
   return shuffle(all).slice(0, 80);
 }
 function review(only) {   // only : unité demandée par la mission du docteur, ses erreurs passent en premier
@@ -2457,7 +2461,7 @@ function runSession(cfg) {
   const PA = combat && cfg.did && !cfg.rush ? herPacts(c, cfg.did) : [], paK = PA.includes('skin') ? 1.2 : 1;   // contrats de l'Aventurier
   let K = combat ? dmgK(cfg.lvl, cfg.tier) * paK : 1; const sc = n => Math.round(n * K);
   const asK = PA.includes('wrath') ? 1.4 : 1, assEv = cfg.tier > 1 ? 3 : 4, atk0 = () => (M?.every || M?.bomb?.every || 1) % assEv === 0 ? 1 : 0, charges0 = () => (k.ability.charges || 0) + (k.ability.charges ? TL.extraCharge : 0), assNow = () => combat && cfg.lvl && !R.skipAssault && !R.prahok && !(R.noAss > 0) && (R.atk || 0) % assEv === assEv - 1;
-  const here = cfg.here || (cfg.did && D.units.find(u => dungeonOf(c, u) === cfg.did)) || null, prep = it => { it = heroize(cfg.mode === 'quest' ? it : localNpc(c, it, here), c.faction, c.sex); return trOn ? easyItem(it) : it; };
+  const here = cfg.here || (cfg.did && allUnits().find(u => dungeonOf(c, u) === cfg.did)) || null, prep = it => { it = heroize(cfg.mode === 'quest' ? it : localNpc(c, it, here), c.faction, c.sex); return trOn ? easyItem(it) : it; };
   // talents de classe : effets en combat (le reste, PV, critique, esquive, XP, passe par game.js)
   consumeDish(c);   // chaque séance (leçon, révision, combat, boss) use le plat d'une séance
   consumeCraft(c, cfg.did);   // et l'élixir ou l'huile du métier
@@ -2544,7 +2548,7 @@ function runSession(cfg) {
     if (mid === 'steal') return R.stolen ? ` · 📜 ${R.stolen} mot${R.stolen > 1 ? 's' : ''} volé${R.stolen > 1 ? 's' : ''} (−${sc(M.dmg * R.stolen)} PV par question)` : ' · 📜 aucun mot volé';
     if (mid === 'zombies' && R.zombies) return ` · 🧟 ${R.zombies} zombie${R.zombies > 1 ? 's' : ''} (−${sc(M.dmg * R.zombies)} PV par question)`;
     if (mid === 'pack') { const n = R.dogs ?? M.dogs; return n ? ` · 🐕 ${n} molosse${n > 1 ? 's' : ''} : une erreur coûte ${sc(M.dmg * n)} PV de plus` : ' · 🐕 la meute est loin'; }
-    if (mid === 'pylons') return R.pyl > 0 ? ` · 🗿 ${R.pyl} pylône${R.pyl > 1 ? 's' : ''} à éteindre` : ' · 🗿 pylônes éteints';
+    if (mid === 'pylons') return R.pyl > 0 ? ` · 🗿 ${R.pyl} ${M.what || 'pylône'}${R.pyl > 1 ? 's' : ''} à ${M.what ? 'briser' : 'éteindre'}` : M.what ? ` · 🗿 ${M.what}s en morceaux` : ' · 🗿 pylônes éteints';
     if (mid === 'adds' && R.adds > 0) return ` · ⚔️ ${R.adds} renfort${R.adds > 1 ? 's' : ''} : −${sc(M.dmg * R.adds)} PV par question`;
     if (mid === 'crystal') return R.cry > 0 ? ' · 💎 vulnérable' : ' · 🛡️ intouchable : vise le cristal';
     if (mid === 'nova' && M.awaken && R.awake) return ` · 🗿 ${R.awake} gardien${R.awake > 1 ? 's' : ''} (−${sc(M.awaken * R.awake)} PV par question)`;
@@ -3243,7 +3247,7 @@ function runSession(cfg) {
           R.noHit = true; crit = false; const tw = R.flag === 'shell' ? '🐢 Ton coup rebondit' : `😤 ${bn} encaisse en ricanant`; R.taunt = false;
           setTimeout(() => floatText(tw), 120);
         } else if (mid === 'pylons' && R.pyl > 0) {
-          R.pyl--; R.noHit = true; crit = false; setTimeout(() => floatText(R.pyl ? '🗿 Un pylône s\'éteint' : '🗿 Tous les pylônes sont éteints !'), 120);
+          R.pyl--; R.noHit = true; crit = false; setTimeout(() => floatText(M.what ? `🗿 Une ${M.what} se brise` : R.pyl ? '🗿 Un pylône s\'éteint' : '🗿 Tous les pylônes sont éteints !'), 120);
         } else if (mid === 'adds' && R.adds > 0) {
           R.adds--; R.noHit = true; crit = false; setTimeout(() => floatText('⚔️ Un renfort tombe'), 120);
         } else if (mid === 'crystal' && !(R.cry > 0)) {
@@ -4129,7 +4133,7 @@ function unlockHTML(c, from, to) {
     : `<p>${ic(u.icon, '#c9d1d9')} <b>Nouveau bâtiment :</b> ${esc(u.name)}, à construire dans ton Bastion.</p>`).join('')}</div>`;
 }
 // dernier boss d'un donjon : l'unité suivante s'ouvre, ou dit ce qui manque
-const unitAfter = c => { const p = paceOf(c); return p?.lock ? ` ${p.code} s'ouvre au niveau ${p.lv}.` : ' L\'unité suivante est débloquée.'; };
+const unitAfter = (c, u) => { if (u?.sea) return ` L'escale est terminée.`; const p = paceOf(c); return p?.lock ? ` ${p.code} s'ouvre au niveau ${p.lv}.` : ' L\'unité suivante est débloquée.'; };
 function lvGainHTML(c, from, lv) {
   const d = lv - from, main = mainStat(c), dSpi = Math.floor(lv / 5) - Math.floor(from / 5), n = D.classes.stats;
   const rows = [`${n.sta} +${d} : +${Math.round(5 * d * (c.cls === 'warrior' ? 1.2 : 1))} PV`];
@@ -4188,9 +4192,9 @@ async function finishQuest(u, q, res) {
   let xp = old ? Math.max(Math.round(base * .1), Math.round(base * (starMult(res.stars) - starMult(old)))) : Math.round(base * starMult(res.stars));
   xp = Math.round(xp * classBonus(c, res, 'quest'));
   const mxp = Math.round(xp * mountXp(c)); xp += mxp;   // Voyageur : la monture
-  const copper = Math.round((old ? 10 : 40 * res.stars * (u.raid ? 26 : D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
+  const copper = Math.round((old ? 10 : 40 * res.stars * (u.raid ? 26 : u.sea ? D.units.length + D.sea.indexOf(u) + 1 : D.units.indexOf(u) + 1)) * (talentFx(c).grammarK && res.gram ? 2 : 1));
   c.stars[key] = Math.max(old, res.stars); mission(c, 'quest'); memSync(c);
-  const RW = u.ng ? NG_REWARD[key] : REWARD[key], loot = !old && RW ? [rewardKey(c, RW)] : [];
+  const RW = u.sea ? SEA_REWARD[key] : u.ng ? NG_REWARD[key] : REWARD[key], loot = !old && RW ? [rewardKey(c, RW)] : [];
   if (loot.length) (c.qgear = c.qgear || {})[key] = 1;
   const tk = 0; // les quêtes ne donnent plus de jetons : ils sont rares (élite, donjon, révision parfaite)
   const sad = saddle(c), mats = giveMats(c, { wood: (!old ? 3 : res.stars >= 2 ? 1 : 0) + (talentFx(c).questRes ? 1 : 0) }); Object.entries(giveMats(c, sad || {})).forEach(([k, n]) => { mats[k] = (mats[k] || 0) + n; });
@@ -4208,7 +4212,7 @@ async function finishElite(u, res) {
   const tk = first ? giveTokens(c, 1) : replayTok(c);   // rejoué : un jeton, la première victoire du jour
   const mats = giveMats(c, { stone: (first ? 4 : 0) + (talentFx(c).questRes ? 2 : 0) });
   const ins = first ? 1 : 0; c.insignia += ins;
-  if (await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: (first ? 300 : 50) + (res.bonusCopper || 0), loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, (u.ng ? 'n:' : '') + ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'elite', u)), tk }) === 'bg') return toBG();
+  if (await results({ title: `${fac(c, u.elite.name)} est vaincu !`, stars: res.stars, xp, copper: (first ? 300 : 50) + (res.bonusCopper || 0), loot: first && ELITE_REWARD[u.id] ? [rewardKey(c, (u.ng && !u.sea ? 'n:' : '') + ELITE_REWARD[u.id])] : [], msg: (first && dungeonOf(c, u) ? 'Le donjon de l\'unité est maintenant ouvert.' : '') + tokMsg(tk, mats, ins) + profLootText(profLoot(c, 'elite', u)), tk }) === 'bg') return toBG();
   unitView(u.id);
 }
 async function finishBoss(u, b, res) {
@@ -4248,10 +4252,11 @@ async function finishBoss(u, b, res) {
   const mats = giveMats(c, { iron: first ? 2 : 0, stone: stoneN });
   const ins = first ? 1 : 0; c.insignia += ins;
   const bcop = Math.round(((first ? 250 : 60) + (TFb.bossGold ? levelOf(c.xp).level * TFb.bossGold : 0)) * (1 + (TFb.dungeonGoldK || 0)) * (flaw ? (flawFirst ? 2 : 1.5) : 1));   // Vol à la tire, Maître voleur
-  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop + HD.copper, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : u.letter ? ' Au fond, une enveloppe.' : unitAfter(c)}` : '') + raidMsg + flawMsg + HD.msg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
+  if (await results({ title: `${b.name} est ${b.f ? 'vaincue' : 'vaincu'} !`, stars: res.stars, xp, copper: bcop + HD.copper, loot: [...new Set(drops)], msg: (cleared && first ? `🏆 ${u.raid ? 'Raid' : 'Donjon'} terminé : ${esc(d.name)}.${u.raid ? raidNext(c, u.raid) : u.letter ? ' Au fond, une enveloppe.' : unitAfter(c, u)}` : '') + raidMsg + flawMsg + HD.msg + tokMsg(tk + flawTk, mats, ins + flawIns) + profLootText(profLoot(c, 'boss', u)), tk: tk + flawTk }) === 'bg') return toBG();
   if (u.raid && c.ng) { if (did === 'aq40' && first) return ngEnding(c); if (cleared && first) { const sc = ngScene(c); if (sc) { themeOff(); await playScene(c, sc.id); return afterScene(c, sc.id); } } }
   else if (u.raid && did === 'aq40' && first) await a2Ending(c);
   if (u.letter && cleared && !letterDone(c, u)) { themeOff(); return openLetter(u); }   // la lettre était au fond du donjon
+  if (u.sea && cleared && first) { const s = `vy${u.sea}w${c.faction}${c.ng.story.pick?.fin === 1 ? 'B' : 'A'}`; themeOff(); if (!c.ng.story[s]) await playScene(c, s); ngAct = 3; tab = 'map'; return hub(); }   // la promesse de l'escale est tenue
   if (u.ng && !u.letter && cleared && first) { const s = sceneAfter(u.id); if (s && !c.ng.story[s]) { themeOff(); await playScene(c, s); return afterScene(c, s); } }
   dungeonView(u);
 }
@@ -4356,7 +4361,7 @@ function kmData(c) {
   const m = a2Mode(c), ex = o => kmSwap(o, m === 'assist' || m === 'hard'), lo = o => kmSwap(o, m === 'hard'), all = !!c?.opts?.kmAll, game = o => kmSwap(o, m === 'hard' && all);
   const boss = b => { kmSwap(b, m === 'hard', all ? null : ['story', 'skill']); game(b.mechanic); b.mechanic?.list?.forEach(game); }, dung = d => { lo(d); d?.bosses.forEach(boss); };
   const quest = q => { lo(q); if (q.ce?.doc) ex(q.ce.doc); [...(q.items || []), ...(q.exam || [])].forEach(ex); };
-  D.units.filter(moded).forEach(u => {
+  allUnits().filter(moded).forEach(u => {
     lo(u); lo(u.elite); game(u.elite?.mechanic); Object.values(u.elite?.sig || {}).forEach(game); u.quests.forEach(quest);
     new Set(typeof u.dungeon === 'string' ? [u.dungeon] : Object.values(u.dungeon || {})).forEach(did => dung(D.dungeons[did]));
   });
