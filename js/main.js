@@ -1,6 +1,6 @@
 // Azeroth Khmer — écrans et déroulement des sessions
 import { translit, trSyl, $, $$, esc, shuffle, toast, modal, optBtns, floatText, sfx, speak, sayWord, speakSeq, stopSeq, prefetchAudio, audioOfflineState, downloadAllAudio, moveVoices, loadAudioManifest, setTranslit, setRepeat, setCustomAudio, encodeHearth, decodeHearth, isKm, hasAudio, normKm, ansKm, keepScroll, segHTML, headCard, lvlPips, ringHTML } from './core.js';
-import { spent, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
+import { spent, topped, echoPair, profLootAll, npcInfo, metIn, localNpc, bName, atStable, XPK, xpf, curUnit, fightMult, lvlLocked, xpAt, sideXP, earOnly, honorOver, ranksWaiting, chestNeed, chestFull, chestFill, chestCatchUp, VET_CHESTS, raceOf, raceName, clsName, racesFor, raceGift, taurenHp, RACE_XP, RACE_CAP, ORC_DAY, TAUREN_WORD, TAUREN_CAP, VOCAB, GRAM, consumeCraft, craftMats, craftTier, featOpen, useCampaign, wordUnits, moded, modeOf, OWN, D, S, loadData, loadLocal, saveLocal, me, migrate, newChar, levelOf, xpToNext, addXP, rewardXP, starMult, money, item, giveItem, stats, maxHP, critChance, dodgeChance, regenPV, restMax, intBonus, statFx, statFxWith, mainStat, mastery, masteryTxt, STAT_FX, score, poolAll, poolItems, questDone, unitQuestsDone, eliteDone, bossDone, unitDone, unitUnlocked, fac, rollBossLoot, dungeonOf, herHas, herV, herOwn, craftTmp, herTodo, herOpen, herKit, herPacts, raidById, raidUnit, raidDone, raidReady, raidOpen, setCount, setBonuses, easyItem, heroize, itemStats, ilvl, giveTokens, rankOf, rankName, titled, giveMats, bLevel, bastionLevel, bastionTitle, bastionOpen, bUnlocked, grantFree, unlocksBetween, canAfford, mountOwned, newBoard, rosterMax, recruitInfo, recruitStats, wearer, recruitTalents, promoteCost, canPromote, promote, gramPts, gramOfQuest, gramOfUnit, gramGot, gramTheme, gramForPool, gramForItem, xpGain, restTick, copperMult, trophyXp, bossKills, legendary, recruitDiscount, MISSIONS, dailyOf, mission, mountXp, examSuffix, statW, loginCheck, LOGIN_DAYS, postMult, bgSpoils, bgHonor, talentFx, talentTree, talentPts, talentFree, talentState, learnTalent, titleOptions, talentsOf, talentBranch, respecCost, resetTalents, abilityOf, sellPrice, sellItem, itemWorn, combatTalentPts, syncVoidwalker , profOpen, profLoot, profLootText, consumeDish, activeDish, dishById, isA1, A2_RANK, a2Cur, a2Bonus, part, setPart, partOfUnit, a2Mode, setA2Run, regear, profOf, tokenOver, claimMission, MISSION_CP } from './game.js';
 import { setStartUI, startCard, wireStart, startHints, giveCode, reportView } from './start.js';
 import { setPaceUI, paceLine, paceOf, rescueView, wirePace } from './pace.js';
 import { calm, clock, fadeIn, paceK } from './clock.js';
@@ -31,10 +31,12 @@ import { setLegsUI, ngFishHTML, ngBookHTML, wireNgBook, legCard, legNote, wireLe
 import { setProfUI, profView, wireProf, profAttente, firstAidReview, regionHTML, wireRegion, bandageHTML, wireBandage, dungeonFoodHTML, wireDungeonFood, fishSayTexts } from './prof.js';
 import { writePad, writeOverlay, onMedal, GLYPHS, MEDALS } from './write.js';
 import { create, identity, face, setCreateUI } from './create.js';
-import { ngReady, ngChild, lateCape, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
+import { ngReady, ngChild, ngChar, ngArm, lateCape, sceneAfter, sceneList, duelMech, duelLines, duel2Mech, allyOf, act2, letterDone, baseExam } from './ng.js';
 import { letterView } from './letter.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
+import { setPortUI, voyPoster, discover, act3HTML, wireAct3, portView, portCard, boardLine, voyDue, sail } from './port.js';
+import { voyReady, seaLv, palNext, palOf } from './voyage.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -103,12 +105,14 @@ async function boot() {
     a2: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); }, her: () => heritageView(), raids: () => { me().mapPart = 'a2'; saveLocal(); tab = 'map'; a2View(); coach('[data-raid]', 'Le premier raid t\'attend ici.'); }
   } });
   setCreateUI({ select, modal, modes: () => A2_MODES, mode: c => { document.body.dataset.f = c.faction; goPart('a2', c); }, enter: opt => { tab = opt === true ? 'opt' : 'map'; hub(); } });
+  setPortUI({ me, play: (c, id) => playScene(c, id), home: () => { themeOff(); sceneArt = null; ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); }, page: h => { setScene('bastion'); app.innerHTML = hudHTML(me()) + h + tabsHTML(); wireTabs(); scrollTo(0, 0); }, from: () => tab === 'map' ? 'Carte' : 'Bastion', back: () => { if (tab !== 'map') { tab = 'bastion'; bpane = 'bld'; } hub(); scrollTo(0, 0); },
+    building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, bname: (c, id) => bName(c, id), results: ({ art, ...o }) => { sceneArt = art; return results(o).then(() => { sceneArt = null; }); } });
   setOubliUI({ after: (c, a) => afterDone(c, a), play: (c, id) => playScene(c, id), need: (c, k) => needHTML(c, k), modal, building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, rest: (c, k) => { const lv = levelOf(c.xp), a = c.rested || 0; c.rested = Math.max(a, Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k))); return Math.round(c.rested - a); } });
   setBastionUI({ building: id => { tab = 'bastion'; bpane = 'bld'; buildingView(id); }, gain: (c, k) => score(c, k) - (score(c, c.eq[item(k)?.slot]) || 0),
     unitOf: (c, did) => revUnit(c, did), bossIcon: (did, b) => bossIcon(did, b), bgOpen: c => bgOpenFor(c),
     role: r => recruitInfo(r).S.role, roleIco: (r, size) => roleIco(r, { size, frame: false }), recruit: () => { barTab = 'board'; tab = 'bastion'; bpane = 'bld'; buildingView('barracks'); }, seq: (L, f) => speakSeq(L, f), stopSeq, mats: giveMats, tokens: (c, n) => { const t = giveTokens(c, n); tokenOver(c); return t; },
     xp: (c, n) => { const g = xpGain(c, n), up = addXP(c, n); if (up) { grantFree(c); toast(`Niveau ${levelOf(c.xp).level} !`); sfx('lvl'); } return g.total; },
-    rest: (c, k) => { const lv = levelOf(c.xp); if (lv.level >= 60) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
+    rest: (c, k) => { const lv = levelOf(c.xp); if (topped(c)) return 0; const a = c.rested || 0; c.rested = Math.min(Math.round(lv.need * restMax(c)), Math.round(a + lv.need * k)); return Math.max(0, c.rested - a); },
     findGear: c => findLoot(c) });
   setLineUI({ hudHTML, tabsHTML, wireTabs, enter: () => { themeOff(); goPart('a2'); tab = 'map'; }, back: () => { tab = 'map'; me().ng ? hub() : a2View(); }, pond: () => { tab = 'prof'; hub(); $('[data-prof="fishing"]')?.click(); }, opus: () => opusView() });
   setFeatsUI({ examOpen, raidsOpen, mineOn, effortOn, ico: k => itemIco(k), tr: c => !!c.opts.translit && modeOf(c) !== 'hard' });
@@ -232,6 +236,8 @@ async function restore() {
   $('[data-ok]', bg).onclick = async () => {
     // code d'essai de la Nouvelle Partie+ : à partir du héros le plus avancé, sans attendre la fin de la partie A2
     if (/^\s*rival\s*$/i.test($('#rc', bg).value)) { const o = S.chars.filter(x => !x.ng).sort((a, b) => b.xp - a.xp)[0]; if (!o) return void ($('#rerr', bg).textContent = 'Il faut d\'abord un héros : c\'est lui qui deviendra ton Rival.'); bg.remove(); return startNG(o, true); }
+    // code d'essai de l'acte 3 : un héros d'essai, à la fin de la Nouvelle Partie+
+    if (/^\s*amarres\s*$/i.test($('#rc', bg).value)) { const o = S.chars.filter(x => !x.ng).sort((a, b) => b.xp - a.xp)[0]; if (!o) return void ($('#rerr', bg).textContent = 'Il faut d\'abord un héros.'); bg.remove(); return seaTrial(o); }
     try {
       const c = migrate(await decodeHearth($('#rc', bg).value));
       if (!c || !c.id || !c.cls) throw new Error('Code illisible.');
@@ -308,7 +314,7 @@ const calmC = c => { if (!document.body.classList.contains('in-run')) spent(c); 
 function hudHTML(c) {
   calmC(c);
   const lv = levelOf(c.xp), k = clsOf(c);
-  return `<div class="hud"><div class="row"><div class="grow hudn"><div><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">niv. ${lv.level}</span></div><div class="small muted">${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}${rankOf(c) ? ` · ${esc(rankName(c, rankOf(c)))}` : ''}</div></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small hudm">${money(c.copper >= 10000 ? c.copper - c.copper % 100 : c.copper).replace(c.copper >= 10000 ? / <span class="copper-c">0 pc<\/span>/ : /$^/, '')}</div></div><div class="bar xpbar" title="XP"><i style="width:${lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
+  return `<div class="hud"><div class="row"><div class="grow hudn"><div><span class="name" style="color:${k.color}">${esc(c.name)}</span> <span class="small muted">${seaLv(c) ? `${xpf(Math.floor(c.voy.mi || 0))}<span class="hmi"> milles</span>` : `niv. ${lv.level}`}</span></div><div class="small muted">${k.name}${talentBranch(c) ? ' ' + esc(talentBranch(c).name) : ''}${rankOf(c) ? ` · ${esc(rankName(c, rankOf(c)))}` : ''}</div></div>${bgOpenFor(c) ? `<button class="tokchip" data-tok title="Jetons de bataille">${icon('token', { frame: false, size: 16, color: '#ffd24a' })} ${c.pvp.tokens}/${D.pvp.tokenCap}</button>` : ''}<div class="small hudm">${money(c.copper >= 10000 ? c.copper - c.copper % 100 : c.copper).replace(c.copper >= 10000 ? / <span class="copper-c">0 pc<\/span>/ : /$^/, '')}</div></div><div class="bar xpbar${seaLv(c) ? ' sea' : ''}" title="${seaLv(c) ? 'Milles' : 'XP'}"><i style="width:${seaLv(c) ? (n => n ? Math.min(100, (c.voy.mi - n.from) / (n.at - n.from) * 100) : 100)(palNext(c)) * !!palOf(c) : lv.level >= 60 ? 100 : lv.into / lv.need * 100}%"></i>${c.rested > 0 && lv.level < 60 ? `<b class="rested" style="left:${lv.into / lv.need * 100}%;width:${Math.min(100 - lv.into / lv.need * 100, c.rested / lv.need * 100)}%"></b>` : ''}</div></div>`;
 }
 function tabsHTML() {
   const c = me(); const T = [['map', 'map', 'Carte'], ['bastion', 'bastion', 'Bastion'], ['char', 'char', 'Héros'], ['bag', 'bag', 'Sac'], ...(c && profOpen(c) ? [['prof', 'anvil', 'Métiers']] : []), ['opt', 'opt', 'Options']];
@@ -332,6 +338,7 @@ function attente(c) {
     const h = herTodo(c)[0], q = c.her?.chr; if (h) out.map.unshift({ ic: 'garden', col: '#6fd08a', t: { l: 'Ta lignée à choisir', g: 'La greffe de ton arbre à choisir' }[h.k] || 'Un talent d\'Héritage à choisir', s: h.k === 'l' ? 'Essaie les trois gestes, puis scelle une lignée.' : 'Un seul des deux : l\'autre sera perdu.', b: 'Voir', go: () => heritageView() });
     if (q && (q.r || 0) < q.n) out.map.push({ ic: 'w_quill_scroll', col: '#8fb8ff', t: 'Une page du carnet de Nixa à lire', s: 'Un contrat tenu l\'a ouverte.', b: 'Lire', go: () => heritageView() });
   }
+  const vd = voyDue(c)[0]; if (vd) out.map.push({ ic: 'g_anchor', col: '#7fc3d9', t: vd, s: c.voy ? 'Sur la carte de l\'acte 3.' : 'Derrière le Bastion, au bord de la mer.', b: 'Voir', go: () => { ngAct = c.voy ? 3 : 2; tab = 'map'; hub(); $(c.voy ? '.vyrank' : '[data-voy0]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
     if (n > 0 && bgOpenFor(c) && Object.keys(kn).some(k => k.startsWith('bg_'))) L.push({ ic: 'token', t: `${n} jeton${s_(n)} de bataille à jouer`, s: 'Un jeton ouvre un champ de bataille : choisis lequel.', b: 'Choisir', go: () => { bpane = 'bg'; hub(); $('[data-bg]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
@@ -1169,7 +1176,7 @@ function bldPaneHTML(c) {
   };
   return `<div class="mats4">${Object.entries(B.materials).map(([k, M]) => `<button data-mat="${k}">${icon(M.icon, { frame: false, size: 22, color: M.color })}<b>${c.mats[k] || 0}</b></button>`).join('')}<button data-bldinfo aria-label="Explications">?</button></div>
     ${T.some(t => t[2] !== 'scroll') ? `<div class="todos"><b>Aujourd'hui, si tu veux</b>${T.map((t, i) => t[2] === 'scroll' ? '' : `<button data-task="${i}">${icon(t[2], { frame: false, size: 20, color: 'var(--gold)' })} ${esc(t[1])}</button>`).join('')}</div>` : ''}
-    ${oubliHTML(c)}<div class="bgrid2">${B.buildings.map(tile).join('')}</div>${homeTile(c)}`;
+    ${oubliHTML(c)}<div class="bgrid2">${B.buildings.map(tile).join('')}</div>${homeTile(c)}${portCard(c)}`;
 }
 const doTask = (c, t) => { buildingView(t[0]); if (t[3]) $(`[data-${t[3]}]`)?.click(); };
 wire.bastion = c => {
@@ -1179,7 +1186,7 @@ wire.bastion = c => {
   $$('[data-task]').forEach(b => b.onclick = () => doTask(c, bldTasks(c)[+b.dataset.task]));
   $$('[data-mat]').forEach(b => b.onclick = () => { const M = D.bastion.materials[b.dataset.mat]; modal(`<div class="center">${icon(M.icon, { size: 60, color: M.color })}</div><h2>${M.name} <span class="small muted">× ${c.mats[b.dataset.mat] || 0}</span></h2><p>D'où il vient : ${esc(M.how)}.</p>`, [{ t: 'Compris' }]); });
   $('[data-bldinfo]')?.addEventListener('click', () => modal(`${lamps(c)[1] ? oubliInfo(c) : `<h2>${esc(fac(c, D.bastion.name))}</h2><p>${esc(fac(c, D.bastion.story))}</p>`}<p class="small muted">Le Bastion ne rend pas ton héros plus fort au combat : chaque niveau de bâtiment t'aide à apprendre et à progresser (missions, mots du jour, repos, recrues…).</p>${canonLore('bastion')}`, [{ t: 'Compris' }]));
-  $('[data-squad]')?.addEventListener('click', () => buildingView('barracks'));
+  $('[data-squad]')?.addEventListener('click', () => buildingView('barracks')); $('[data-port]')?.addEventListener('click', () => portView());
   if (bpane === 'bg') wireBgPane(c);
 };
 
@@ -1198,6 +1205,7 @@ function buildingView(id) {
   if (L) h += signCard(c, id);
   if (!L && signLv(c, id)) h += dimHTML(c, id);
   else if (next && !b.closed) h += `<div class="panel upcard"><div class="row" style="gap:10px;justify-content:space-between"><div class="grow"><span class="small muted">${L ? `Niveau ${L + 1}` : 'À construire'}</span><br><b>${esc(b.perks?.[L] || fac(c, next.look))}</b></div></div>${needHTML(c, next.cost)}<div><button class="btn block" data-build ${!req && canAfford(c, next.cost) ? '' : 'disabled'}>${L ? 'Améliorer' : 'Construire'}</button></div>${req ? `<p class="small" style="color:var(--gold);margin:8px 0 0">${esc(req)}</p>` : ''}</div>`;
+  h += boardLine(c, id);
   if (L) h += featureHTML(c, b); else h += `<div class="panel"><p>${esc(b.desc)}</p></div>`;
   app.innerHTML = h + '</div>' + tabsHTML(); $('[data-sign]')?.addEventListener('click', () => { sfx('tap'); signView(c, id); });
   $$('[data-tab]').forEach(x => x.onclick = () => { tab = x.dataset.tab; hub(); });
@@ -1232,7 +1240,7 @@ function featureHTML(c, b) {
     return h;
   }
   if (f === 'inn') {
-    const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = lv.level < 60 ? r / lv.need : 0;
+    const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = topped(c) ? 0 : r / lv.need;
     return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${xpf(r)} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
       + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
   }
@@ -4139,7 +4147,8 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   const lvFrom = levelOf(c.xp).level;
   copper = Math.round(copper * GOLD_K * copperMult(c));                  // gains relevés, puis Hôtel niv. 2
   const g = xpGain(c, xp), xpAll = g.total;
-  const extra = [mount && `+${xpf(mount)} monture`, g.int && `+${xpf(g.int)} Intelligence`, g.trophy && `+${xpf(g.trophy)} trophées`, g.tal && `+${xpf(g.tal)} talents`, g.mode && `+${xpf(g.mode)} mode choisi`, g.rest && `+${xpf(g.rest)} repos`, g.help && `+${xpf(g.help)} coup de pouce`].filter(Boolean).join(' · ');
+  const xpu = v => xpf(seaLv(c) ? v / 15 : v);
+  const extra = [mount && `+${xpu(mount)} monture`, g.int && `+${xpu(g.int)} Intelligence`, g.trophy && `+${xpu(g.trophy)} trophées`, g.tal && `+${xpu(g.tal)} talents`, g.mode && `+${xpu(g.mode)} mode choisi`, g.rest && `+${xpu(g.rest)} repos`, g.help && `+${xpu(g.help)} coup de pouce`].filter(x => x && !/^\+0 /.test(x)).join(' · ');
   const lvUp = addXP(c, xp); c.copper += copper;
   if (c.capCp) { msg += `${msg ? '<br>' : ''}Tu es en avance sur ton chemin : une part de l'XP devient ${money(c.capCp)}.`; c.capCp = 0; }
   if (lvUp) grantFree(c);
@@ -4148,7 +4157,7 @@ async function results({ title, stars, xp, copper, loot = [], msg = '', tk = 0, 
   saveLocal(); sfx(loot.length ? 'loot' : 'win');
   const lvN = levelOf(c.xp), pc = Math.min(100, lvN.into / lvN.need * 100);
   app.innerHTML = hudHTML(c) + `<div class="rend"><div class="poster lone">${sceneArt || zoneArt(fac(c, { A: 'Comté du Nord', H: 'Durotar' }))}<div class="pshade"></div><div class="pbody"><span class="bverd">${stars === 3 ? 'Parfait !' : stars === 2 ? 'Victoire !' : 'C\'est fait !'}</span><div class="bigstars">${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--i:${i}">★</i>`).join('')}</div><p class="pvs">${esc(title)}</p></div></div>
-    <div class="panel rgain"><div class="row"><b class="xpg">+${xpf(xpAll)} XP</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<div class="small rmsg">${msg}</div>` : ''}</div>
+    <div class="panel rgain"><div class="row"><b class="xpg">${seaLv(c) ? `+${xpf(xpAll / 15)} milles` : `+${xpf(xpAll)} XP`}</b><span class="grow"></span><b>${money(copper)}</b></div>${lvN.level < 60 ? `<div class="bar xpbar"><i data-xpb="${pc}" style="width:${lvUp ? 0 : Math.max(0, pc - xpAll / lvN.need * 100)}%"></i></div>` : ''}${extra ? `<p class="small muted">dont ${extra}</p>` : ''}${msg ? `<div class="small rmsg">${msg}</div>` : ''}</div>
     ${mem}${lootInfo.map(lootHTML).join('')}</div><div class="bstick"><button class="btn block pgo" data-ok>Continuer</button>${tk > 0 && bgOpenFor(c) ? `<button class="btn ghost block" data-gobg style="margin-top:8px">${icon('pvp', { frame: false, size: 18 })} Aller aux champs de bataille</button>` : ''}</div>`;
   scrollTo(0, 0); if (mem) wireSouv(c);
   setTimeout(() => { const i = $('[data-xpb]'); if (i) i.style.width = i.dataset.xpb + '%'; }, 300);
@@ -4402,22 +4411,39 @@ const afterDone = (c, a) => !a || (a === 'duel' ? !!c.ng.duel : a === 'duel2' ? 
 const ngScene = c => sceneList(c).find(s => !c.ng.story[s.id] && (s.if == null || c.ng.story.pick?.fin === s.if) && afterDone(c, s.after));
 async function startNG(o, trial) { if (!trial && !await legWarn(o)) return; S.cur = o.id; useCampaign(o); saveLocal(); setA2Run(false); goPart('a1', null); create({ o, trial }); scrollTo(0, 0); }
 let ngAct = 0;
+// Essai de l'acte 3 : un héros neuf, comme s'il venait de finir la Nouvelle Partie+ ; les autres parties ne bougent pas
+function seaTrial(o) {
+  S.cur = o.id; useCampaign(o); const H = o.faction === 'A' ? 'H' : 'A', cls = o.cls, race = D.classes.factions[H].races.find(r => D.classes.races[r].classes.includes(cls)) || D.classes.factions[H].races[0];
+  const c = ngChar(o, { name: 'Capitaine', race, cls: D.classes.races[race].classes.includes(cls) ? cls : D.classes.races[race].classes[0], sex: o.sex || 'm', mode: 'classic' }, true);
+  S.chars.push(c); S.cur = c.id; useCampaign(c); c.xp = xpAt(60); D.units.forEach(u => { u.quests.forEach(q => { c.stars[`${u.id}.${q.id}`] = 2; }); const d = dungeonOf(c, u); D.dungeons[d]?.bosses.forEach(b => { c.kills[`${d}.${b.id}`] = 1; }); c.kills[`${u.id}.elite`] = 1; if (u.letter) (c.ng.letters ||= {})[u.id] = 1; });
+  (D.raids || []).forEach(r => D.dungeons[r.id]?.bosses.forEach(b => { c.kills[`${r.id}.${b.id}`] = 1; })); c.kills = { ...c.kills, ...Object.fromEntries((D.dungeons.aq40?.bosses || []).map(b => [`aq40.${b.id}`, 1])) };
+  c.ng.end = today(); c.ng.duel = c.ng.duel2 = { n: 1, best: 2 }; sceneList(c).forEach(s => { c.ng.story[s.id] = 1; }); c.ng.story.pick = { fin: 0 }; c.copper = 100000; c.ng.lamps = 0; c.ng.dim = {}; D.bastion.buildings.forEach(b => { if (b.id !== 'statue') c.bastion[b.id] = Math.max(1, o.bastion?.[b.id] || 0); c.open['b_' + b.id] = c.known['b_' + b.id] = 1; });
+  (D.path || []).forEach(p => { c.open[p.id] = c.known[p.id] = 1; }); c.mats = { wood: 30, stone: 15, iron: 15, scroll: 10 }; ngArm(c); saveLocal(); ngAct = 0; tab = 'map'; hub(); scrollTo(0, 0);
+}
 // l'histoire est finie : l'affiche rappelle la fin choisie
 const ngEndPoster = c => { const A = c.ng.story.pick?.fin !== 1, f = c.ng.rival.sex === 'f'; return `<div class="poster lone jp"><svg class="rvart" viewBox="0 ${A ? 20 : 84} 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rvArt(A ? 'room' : 'port', 'e')}</svg><div class="pshade" style="background:linear-gradient(#0000 18%,#0b0810e0 72%)"></div><div class="pbody"><h3>${A ? 'La troisième marche' : f ? 'La menuisière' : 'Le menuisier'}</h3><p class="jnext">${A ? `${esc(c.ng.rival.name)} est ${f ? 'rentrée' : 'rentré'} à la maison.` : `${esc(c.ng.rival.name)} sculpte des chevaux de bois au marché du fleuve.`}</p><button class="btn block pgo" data-ngend>Relire l'histoire</button></div></div>`; };
 function ngView(c) {
   setA2Run(false); goPart('a2'); trSoftOn(c); a2Seal(c); memSync(c); if (grantFree(c)) saveLocal();
   setFx(c.opts.fx !== false); audioSettings(c.opts.snd); listening(false); setScene('map');
   const M = A2_MODES.find(m => m.id === c.ng.mode), nx = nextStep(c);
+  if (voyReady(c) && c.voy && (!ngAct || ngAct === 3)) return seaView(c, M);
   const act = c.ng.duel && ngAct !== 1 ? 2 : 1, P = D.ng.plan.filter(p => isA1(p) === (act === 1)), nd = P.filter(p => unitDone(c, D.unitById[p.id])).length;
   const seal = id => { const r = c.ng.seal[id]; if (r == null) return ''; const m = A2_MODES[r]; return `<span class="u3m" style="color:${m.c}">◆</span>`; };
-  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : ngEndPoster(c)) + `
-    ${dockHTML(c)}${oubliCard(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2']]) : ''}
+  app.innerHTML = hudHTML(c) + (nx ? stepPoster(c, nx) : voyReady(c) && !c.voy ? voyPoster(c) : ngEndPoster(c)) + `
+    ${dockHTML(c)}${oubliCard(c)}${c.ng.duel ? segHTML('data-ngact', String(act), [['1', 'Acte 1'], ['2', 'Acte 2'], ...(c.voy ? [['3', 'Acte 3']] : [])]) : ''}
     <div class="mhead"><h2>${act === 1 ? 'Acte 1' : 'Les lettres'}</h2>${modeChip(M)}<span class="small muted">${nd}/${P.length} ${act === 1 ? 'unités' : 'lettres'}</span></div>
     <div class="u3g">${P.map(p => unitTile(c, p, seal(p.id))).join('')}</div>${pathBarHTML(c)}${act === 1 ? duelBan(c, nd === P.length) : raidsHTML(c) + duelBan(c, raidsAll(c), 2)}` + tabsHTML();
-  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireDock(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal));
+  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; keepScroll(() => ngView(c)); }); wireRaids(c); wireDock(c); $('[data-duel2]')?.addEventListener('click', () => startDuel(c, 2)); $('[data-ngend]')?.addEventListener('click', () => journalView(c, modal)); $('[data-voy0]')?.addEventListener('click', () => discover(c));
   wireTabs(); $('[data-oub]')?.addEventListener('click', e => { const id = e.currentTarget.dataset.oub; sfx('tap'); tab = 'bastion'; bpane = 'bld'; id === 'home' ? buildingView('home') : signView(c, id); }); $('[data-duel]')?.addEventListener('click', () => startDuel(c)); 
   floatGlyph(c); wirePathBar(c); wireJourney(c); fitTitles();
   if (!booting) { loginReward(c); pathNews(c).then(() => bagOffer(c)); }
+}
+// L'acte 3 : le navire, la carte aux douze croix et l'escale (js/port.js)
+function seaView(c, M) {
+  app.innerHTML = hudHTML(c) + `${segHTML('data-ngact', '3', [['1', 'Acte 1'], ['2', 'Acte 2'], ['3', 'Acte 3']])}${act3HTML(c)}${dockHTML(c)}${oubliCard(c)}${pathBarHTML(c)}` + tabsHTML();
+  $$('[data-ngact]').forEach(b => b.onclick = () => { ngAct = +b.dataset.ngact; hub(); scrollTo(0, 0); }); wireDock(c); wireAct3(c, () => keepScroll(() => ngView(c)));
+  wireTabs(); $('[data-oub]')?.addEventListener('click', e => { const id = e.currentTarget.dataset.oub; sfx('tap'); tab = 'bastion'; bpane = 'bld'; id === 'home' ? buildingView('home') : signView(c, id); });
+  floatGlyph(c); wirePathBar(c); if (!booting) { loginReward(c); pathNews(c).then(() => { if (!document.querySelector('.cro')) bagOffer(c); }); }
 }
 // Le duel : la bannière sous les unités, l'affiche du combat, puis la fin de l'acte
 const duelBan = (c, open, w = 1) => { const D2 = w === 2, X = D2 ? c.ng.duel2 : c.ng.duel, n = esc(c.ng.rival.name);

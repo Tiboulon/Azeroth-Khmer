@@ -2806,6 +2806,333 @@
      "fr": "Quelqu'un chantait sur la route. Je connaissais l'air."
     }
    ]
+  },
+  {
+   "id": "vy0A",
+   "hidden": 1,
+   "title": "Le navire sous la toile",
+   "km": "សំពៅក្រោមក្រណាត់",
+   "art": "cove",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខាងក្រោយបន្ទាយ នៅមាត់សមុទ្រ មានផ្លាកមួយទៀត។ ខ្ញុំមិនធ្លាប់ឃើញវាទេ។",
+     "fr": "Derrière le Bastion, au bord de la mer, il restait une plaque. Je ne l'avais jamais vue."
+    },
+    {
+     "w": "H",
+     "km": "នៅក្រោមក្រណាត់ធំ មានសំពៅមួយ។ វាមិនទាន់ធ្វើហើយទេ។",
+     "fr": "Sous une grande toile, il y avait un navire. Il n'était pas terminé.",
+     "art": "cove2",
+     "fx": "glow"
+    },
+    {
+     "w": "R",
+     "km": "បងភ្លេចសំពៅនេះអស់ហើយ… តែដៃបងនៅចាំ។",
+     "fr": "J'avais complètement oublié ce navire… Mais mes mains, elles, s'en souviennent.",
+     "show": "R"
+    },
+    {
+     "w": "H",
+     "km": "លើតុ មានផែនទីមួយ។ មានសញ្ញាខ្វែងដប់ពីរ។",
+     "fr": "Sur la table, une carte. Douze croix, tracées à la main.",
+     "art": "chart"
+    },
+    {
+     "ask": 1,
+     "km": "សញ្ញាខ្វែងទាំងនេះមានន័យថាម៉េច?",
+     "fr": "Que veulent dire ces croix ?",
+     "opts": [
+      {
+       "km": "ជាកន្លែងដែលត្រូវទៅ",
+       "fr": "ce sont des endroits où aller"
+      },
+      {
+       "km": "ជាចំនួនមនុស្សលើសំពៅ",
+       "fr": "c'est le nombre de marins"
+      },
+      {
+       "km": "ជាតម្លៃសំពៅ",
+       "fr": "c'est le prix du navire"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "ជាកន្លែងដែលត្រូវទៅ។ ហើយក្រោយផែនទី មានពាក្យមួយឃ្លា។",
+      "fr": "Des endroits où aller. Et au dos de la carte, il y a une phrase."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ ជាកន្លែងដែលត្រូវទៅ។ ហើយក្រោយផែនទី មានពាក្យមួយឃ្លា។",
+      "fr": "Non : ce sont des endroits où aller. Et au dos de la carte, il y a une phrase."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំសន្យាថានឹងត្រឡប់មកវិញ។ ដប់ពីរកន្លែង ដប់ពីរពាក្យសន្យា។",
+     "fr": "« Je promets de revenir. » Douze lieux, douze promesses.",
+     "fx": "glow"
+    },
+    {
+     "w": "R",
+     "km": "បងបានសន្យា ហើយបងភ្លេច។ បងចាំមិនបានថាសន្យាជាមួយអ្នកណាទេ។",
+     "fr": "J'ai promis, et j'ai oublié. Je ne sais même plus à qui."
+    },
+    {
+     "w": "H",
+     "km": "អញ្ចឹង យើងទៅសួរគេ ម្ដងម្នាក់ៗ។",
+     "fr": "Alors, on ira leur demander. Un par un."
+    },
+    {
+     "w": "R",
+     "km": "ទៅ! តែសំពៅត្រូវមានឈ្មោះសិន។",
+     "fr": "En route ! Mais d'abord, il lui faut un nom.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "vy0B",
+   "hidden": 1,
+   "title": "Le navire sous la toile",
+   "km": "សំពៅក្រោមក្រណាត់",
+   "art": "cove",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ខាងក្រោយបន្ទាយ នៅមាត់សមុទ្រ មានផ្លាកមួយទៀត។ ខ្ញុំមិនធ្លាប់ឃើញវាទេ។",
+     "fr": "Derrière le Bastion, au bord de la mer, il restait une plaque. Je ne l'avais jamais vue."
+    },
+    {
+     "w": "H",
+     "km": "នៅក្រោមក្រណាត់ធំ មានសំពៅមួយ។ វាមិនទាន់ធ្វើហើយទេ។",
+     "fr": "Sous une grande toile, il y avait un navire. Il n'était pas terminé.",
+     "art": "cove2",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើតុ មានផែនទីមួយ។ មានសញ្ញាខ្វែងដប់ពីរ។",
+     "fr": "Sur la table, une carte. Douze croix, tracées à la main.",
+     "art": "chart"
+    },
+    {
+     "ask": 1,
+     "km": "សញ្ញាខ្វែងទាំងនេះមានន័យថាម៉េច?",
+     "fr": "Que veulent dire ces croix ?",
+     "opts": [
+      {
+       "km": "ជាកន្លែងដែលត្រូវទៅ",
+       "fr": "ce sont des endroits où aller"
+      },
+      {
+       "km": "ជាចំនួនមនុស្សលើសំពៅ",
+       "fr": "c'est le nombre de marins"
+      },
+      {
+       "km": "ជាតម្លៃសំពៅ",
+       "fr": "c'est le prix du navire"
+      }
+     ],
+     "ok": {
+      "w": "H",
+      "km": "ជាកន្លែងដែលត្រូវទៅ។ ហើយក្រោយផែនទី មានពាក្យមួយឃ្លា។",
+      "fr": "Des endroits où aller. Et au dos de la carte, il y a une phrase."
+     },
+     "ko": {
+      "w": "H",
+      "km": "អត់ទេ។ ជាកន្លែងដែលត្រូវទៅ។ ហើយក្រោយផែនទី មានពាក្យមួយឃ្លា។",
+      "fr": "Non : ce sont des endroits où aller. Et au dos de la carte, il y a une phrase."
+     }
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំសន្យាថានឹងត្រឡប់មកវិញ។ ដប់ពីរកន្លែង ដប់ពីរពាក្យសន្យា។",
+     "fr": "« Je promets de revenir. » Douze lieux, douze promesses.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំហៅជាងឈើពីផ្សារមាត់ទន្លេមកជួយធ្វើឲ្យហើយ។",
+     "fr": "J'ai fait venir {r:le menuisier¦la menuisière} du marché du fleuve, pour le terminer.",
+     "art": "cove2"
+    },
+    {
+     "w": "R",
+     "km": "ចម្លែកណាស់។ ខ្ញុំមិនស្គាល់សំពៅនេះទេ តែដៃខ្ញុំដឹងថាត្រូវធ្វើម៉េច។",
+     "fr": "C'est étrange. Je ne connais pas ce navire, mais mes mains savent quoi faire.",
+     "show": "R"
+    },
+    {
+     "w": "H",
+     "km": "ខ្ញុំមិនបានប្រាប់គាត់ទេ។ ខ្ញុំគ្រាន់តែញញឹម។",
+     "fr": "Je ne lui ai rien dit. J'ai seulement souri."
+    },
+    {
+     "w": "R",
+     "km": "បើអ្នកចង់ ខ្ញុំទៅជាមួយ។ តែសំពៅត្រូវមានឈ្មោះសិន។",
+     "fr": "Si vous voulez, je pars avec vous. Mais d'abord, il lui faut un nom.",
+     "fx": "glow"
+    }
+   ]
+  },
+  {
+   "id": "vy1A",
+   "hidden": 1,
+   "title": "Le quart de nuit",
+   "km": "វេនយប់",
+   "art": "deck",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ប្អូនមិនទាន់ដេកទេ?",
+     "fr": "Tu ne dors pas encore ?",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "បងមើលផែនទីរាល់យប់។ បងចាំកន្លែង តែបងចាំមុខមនុស្សមិនបាន។",
+     "fr": "Je regarde la carte toutes les nuits. Je me souviens des lieux, mais pas des visages."
+    },
+    {
+     "pick": "vy1",
+     "opts": [
+      {
+       "km": "ប្រហែលជាគេចាំបង។",
+       "fr": "« Peut-être qu'eux se souviennent de toi. »",
+       "re": {
+        "w": "R",
+        "km": "បងមិនទាន់គិតដល់រឿងនេះទេ… អរគុណ។",
+        "fr": "Je n'y avais pas pensé… Merci."
+       }
+      },
+      {
+       "km": "បើគេខឹង ខ្ញុំនៅជាមួយបង។",
+       "fr": "« S'ils sont fâchés, je serai avec toi. »",
+       "re": {
+        "w": "R",
+        "km": "អញ្ចឹង បងមិនខ្លាចទេ។",
+        "fr": "Alors, je n'ai pas peur."
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "ទៅដេកទៅ។ បងយាមបន្ត។",
+     "fr": "Va dormir. Je continue à veiller."
+    }
+   ]
+  },
+  {
+   "id": "vy1B",
+   "hidden": 1,
+   "title": "Le quart de nuit",
+   "km": "វេនយប់",
+   "art": "deck",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ក្រោមក្ដារមួយ ខ្ញុំឃើញអក្សរ។ គេសរសេរថា ថ្ងៃណាមួយ យើងនឹងចេញដំណើរជាមួយគ្នា។",
+     "fr": "Sous une planche, j'ai trouvé une inscription : « Un jour, nous partirons ensemble. »",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "អ្នកណាសរសេរក៏មិនដឹង។ តែខ្ញុំមិនចង់លុបវាទេ។",
+     "fr": "Je ne sais pas qui a écrit ça. Mais je n'ai pas voulu l'effacer."
+    },
+    {
+     "pick": "vy1",
+     "opts": [
+      {
+       "km": "ទុកវាឲ្យនៅដដែលទៅ។",
+       "fr": "« Laissez-la comme elle est. »",
+       "re": {
+        "w": "R",
+        "km": "ខ្ញុំក៏ជឿថា វានាំសំណាងល្អ។",
+        "fr": "Je crois aussi qu'elle porte bonheur."
+       }
+      },
+      {
+       "km": "អ្នកសរសេរប្រហែលជាសប្បាយចិត្ត ថ្ងៃនេះ។",
+       "fr": "« Celui qui l'a écrite doit être heureux, aujourd'hui. »",
+       "re": {
+        "w": "R",
+        "km": "ខ្ញុំក៏គិតអញ្ចឹងដែរ។ មិនដឹងថាហេតុអីទេ។",
+        "fr": "Je le crois aussi. Je ne sais pas pourquoi."
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "ទៅដេកទៅ។ ខ្ញុំជួសជុលក្ដារនេះបន្តិចទៀត។",
+     "fr": "Allez dormir. Je répare encore un peu cette planche."
+    }
+   ]
+  },
+  {
+   "id": "vy1zA",
+   "hidden": 1,
+   "title": "La première croix",
+   "km": "សញ្ញាខ្វែងទីមួយ",
+   "art": "quayA",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យើងមកដល់កំពង់ផែទីមួយហើយ។ យប់ហើយ តែមានភ្លើងមួយ។",
+     "fr": "Nous sommes arrivés au premier port. Il fait nuit, mais une lumière brille."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "La gardienne du phare",
+     "nk": "អ្នកយាមភ្លើង",
+     "km": "ខ្ញុំស្គាល់សំពៅនេះ។ ខ្ញុំរង់ចាំវាយូរណាស់មកហើយ។",
+     "fr": "Je connais ce navire. Je l'attends depuis très longtemps."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "La gardienne du phare",
+     "nk": "អ្នកយាមភ្លើង",
+     "km": "មានគេសន្យាជាមួយខ្ញុំ។ តែអ្នកមិនមែនជាគាត់ទេ។",
+     "fr": "Quelqu'un m'avait fait une promesse. Mais ce n'est pas toi.",
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "id": "vy1zH",
+   "hidden": 1,
+   "title": "La première croix",
+   "km": "សញ្ញាខ្វែងទីមួយ",
+   "art": "quayH",
+   "beats": [
+    {
+     "w": "H",
+     "km": "យើងមកដល់កោះហើយ។ យប់ហើយ តែមានភ្លើងមួយនៅលើខ្សាច់។",
+     "fr": "Nous sommes arrivés aux îles. Il fait nuit, mais un feu brule sur le sable."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "La pêcheuse",
+     "nk": "អ្នកនេសាទ",
+     "km": "ខ្ញុំស្គាល់សំពៅនេះ។ ខ្ញុំរង់ចាំវាយូរណាស់មកហើយ។",
+     "fr": "Je connais ce navire. Je l'attends depuis très longtemps."
+    },
+    {
+     "w": "V",
+     "v": "f",
+     "n": "La pêcheuse",
+     "nk": "អ្នកនេសាទ",
+     "km": "មានគេសន្យាជាមួយខ្ញុំ។ តែអ្នកមិនមែនជាគាត់ទេ។",
+     "fr": "Quelqu'un m'avait fait une promesse. Mais ce n'est pas toi.",
+     "fx": "shake"
+    }
+   ]
   }
  ]
 }

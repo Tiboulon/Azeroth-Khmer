@@ -3,6 +3,21 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.146.0 — L'acte 3 prend la mer
+*30 décembre 2026*
+
+- **Un navire t'attend.** Quand l'histoire de la Nouvelle Partie+ est finie, l'écran Carte propose une dernière scène : une plaque oubliée, une toile à soulever, une carte aux douze croix. Tu choisis le nom du navire, en khmer.
+- **Le port.** Le navire a huit pièces, une par bâtiment du Bastion. Chaque niveau de bâtiment se voit sur le dessin et change la traversée : coque, vivres, équipage, carte, colis, cale, éperon, routes. Aucun bâtiment n'est obligatoire.
+- **La première traversée**, vers Auberdine (Alliance) ou les Îles de l'Écho (Horde) : cinq jours, cinq questions par jour, tout en khmer. Bulletin de mer, manœuvres pendant le grain, vie de l'équipage, combat, journal de bord, troc. On arrive toujours : les erreurs ne coutent que des étoiles.
+- Avant de partir, 2 bois ajoutent 20 de coque et un plat du garde-manger ajoute une ration, deux fois chacun. Le soir, la pêche et un bandage servent une fois par traversée.
+- **Au niveau 60, ton XP ne se perd plus.** Une fois le navire découvert, elle devient des milles : 15 XP font 1 mille. Le repos sert de nouveau.
+- **Trois voies de marin** : Corsaire, Explorateur ou Négociant, à choisir après la première arrivée. À 3 000 milles, un carrefour propose un talent sur deux. Les deux choix sont définitifs.
+- **À l'escale** : une île à fouiller, un chemin à demander, une mission de bord (Hôtel ou Grande hutte, niveau 3), une campagne maritime par semaine (niveau 4).
+- Le Livre des règles a un nouveau chapitre de quatre pages, « L'acte 3 : la mer ».
+- **Pour essayer tout de suite :** touche la Pierre de foyer dans les Options et écris le code « amarres ». Un héros d'essai arrive au bout de l'histoire. Tes héros ne changent pas.
+- Les quêtes de la première escale ne sont pas encore là. Le khmer de la mer est neuf : il attend la relecture de Kunthea.
+- Carte : dans la tuile « Plus », une longue liste ne dépasse plus du cadre.
+
 ## 0.145.2 — Métiers : toutes les combinaisons contrôlées
 *30 décembre 2026*
 

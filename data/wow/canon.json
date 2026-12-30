@@ -461,6 +461,25 @@
    "t": "L'Arbre d'Héritage",
    "c": "Gadgetzan est la ville des gobelins, au nord de Tanaris. Elle n'appartient à aucun camp. Thrall mène la Horde, et Bolvar Fordragon veille sur Hurlevent. Medivh est le dernier Gardien.",
    "o": "Les trois lignées, la trousse, les contrats et la notaire Nixa Paraphe sont à nous."
+  },
+  "ship": {
+   "t": "Le navire",
+   "c": "Les deux camps ont des navires dans WoW Classic, et les grandes batailles navales viennent de Warcraft II.",
+   "o": "Ce navire, son équipage, la carte aux douze croix et les douze promesses sont à nous."
+  },
+  "legA": {
+   "t": "Auberdine",
+   "c": "Auberdine est le port des elfes de la nuit, en Sombrivage. Des bateaux le relient aux Royaumes de l'Est.",
+   "o": "La gardienne du phare, son phare et la promesse qu'on lui a faite sont à nous."
+  },
+  "legH": {
+   "t": "Les îles de l'Écho",
+   "c": "Les îles de l'Écho sont au large de Durotar. Le sorcier Zalazane les tient, et les trolls Sombrelances vivent en exil juste en face.",
+   "o": "La pêcheuse, son feu sur le sable et la promesse qu'on lui a faite sont à nous."
+  },
+  "isle": {
+   "t": "Les îlots",
+   "o": "Les îlots qu'on fouille pendant le voyage n'existent pas dans WoW. Ils sont à nous."
   }
  },
  "src": {

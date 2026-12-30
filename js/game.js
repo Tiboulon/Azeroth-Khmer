@@ -12,16 +12,16 @@ export async function loadData() {
   const pack = await (window.AZ?.pack || Promise.resolve(null)).catch(() => null);
   const j = p => pack?.[p] !== undefined ? Promise.resolve(pack[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
   const opt = (p, dflt) => j(p).catch(() => dflt);
-  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, echo, ...units] = await Promise.all([
+  const [classes, items, dungeons, script, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, docs, repeat, talents, prof, a2, kmui, npcs, raids, sets, exam2, heritage, preps, path, crafts, runes, ngd, ngs, relics, b4, mine, souls, effort, souv, canon, echo, voy, ...units] = await Promise.all([
     j('data/wow/classes.json'), j('data/wow/items.json'), j('data/wow/dungeons.json'), j('data/script.json'),
     opt('data/translit.json', {}), opt('data/tutorial.json', null), opt('data/wow/pvp.json', null), opt('data/wow/bastion.json', null),
     opt('data/wow/recruits.json', null), opt('data/wow/themes.json', null), opt('data/changelog.json', []), opt('data/grammar.json', { themes: [], points: [] }), opt('data/exam/a1.json', null), opt('data/docs/a1.json', {}), opt('data/repeat.json', {}), opt('data/wow/talents.json', null),
     opt('data/wow/professions.json', null), opt('data/a2.json', null), opt('data/kmui.json', null), opt('data/wow/npcs.json', { npcs: {} }),
     opt('data/raids.json', { raids: [], frags: [] }), opt('data/wow/sets.json', {}), opt('data/exam/a2.json', null), opt('data/heritage.json', null), opt('data/exam/preps.json', { preps: [] }), opt('data/path.json', []), opt('data/wow/crafts.json', null), opt('data/wow/runes.json', null),
-    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null),
+    opt('data/ng/ng.json', null), opt('data/ng/story.json', { scenes: [] }), opt('data/wow/relics.json', {}), opt('data/wow/bastion4.json', null), opt('data/wow/mine.json', null), opt('data/wow/souls.json', null), opt('data/wow/effort.json', null), opt('data/wow/souvenirs.json', null), opt('data/wow/canon.json', null), opt('data/wow/echo.json', null), opt('data/voyage.json', null),
     ...UNIT_IDS.map(id => j(`data/units/${id}.json`)), ...NG_IDS.map(id => opt(`data/ng/${id}.json`, null))
   ]);
-  Object.assign(D, { b4, mine, souls, effort, souv, canon, echo, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
+  Object.assign(D, { b4, mine, souls, effort, souv, canon, echo, voy, relics, path, crafts, runes, classes, items, dungeons, script, units, translit, tutorial, pvp, bastion, recruits, themes, changelog, grammar, exam, repeat, talents, prof, a2, kmui, npcs: npcs?.npcs || {}, raids: raids.raids, frags: raids.frags, sets, exam2, heritage, preps: preps.preps });
   ngInit(ngd, ngs, units.splice(UNIT_IDS.length).filter(Boolean));   // Nouvelle Partie+ : unités, donjons héroïques, histoire du Rival
   units.forEach(u => D.unitById[u.id] = u);
   if (prof?.cannes) { const T = s => s && s.replace(/\{canne:(\w+)\}/g, (_, id) => rodText(id)); prof.inn.rep.forEach(r => { r[2] = T(r[2]); }); prof.journal.forEach(x => { x.desc = T(x.desc); }); }
@@ -246,7 +246,8 @@ export function xpGain(c, n) {
 export function addXP(c, n) {
   const before = levelOf(c.xp).level, g = xpGain(c, n), add = g.total;
   c.copper += c.capCp = g.cp;
-  c.xp += add; if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
+  c.xp += add; if (c.voy && before >= MAX_LEVEL) c.voy.mi = (c.voy.mi || 0) + add / XPK;   // acte 3 : au niveau 60, 15 XP font un mille
+  if (g.rest) c.rested = Math.max(0, (c.rested || 0) - g.rest);
   const after = levelOf(c.xp).level;
   return after > before ? after : 0;
 }
@@ -757,10 +758,12 @@ export const recruitDiscount = c => legendary(c) ? .75 : 1;                     
 export const mountXp = c => { const m = c.mount && D.bastion?.mounts.find(x => x.id === c.mount); return m && mountOwned(c, m) ? (m.xp || 0) / 100 : 0; };
 // Repos (Auberge niv. 2) : 3 % d'un niveau toutes les 8 h d'absence, 1,5 niveau au plus
 export const restMax = c => bLevel(c, 'inn') >= 4 ? 2 : 1.5;
+// au niveau 60, le repos ne sert plus à rien, sauf en mer : il double les milles (acte 3)
+export const topped = c => levelOf(c.xp).level >= MAX_LEVEL && !c.voy;
 export function restTick(c) {
   const now = Date.now(), last = c.lastSeen || now; c.lastSeen = now;
   if (bLevel(c, 'inn') < 2) return 0;
-  const lv = levelOf(c.xp); if (lv.level >= MAX_LEVEL) return 0;
+  const lv = levelOf(c.xp); if (topped(c)) return 0;
   const cap = Math.round(lv.need * restMax(c)), before = c.rested || 0;
   c.rested = Math.min(cap, before + Math.max(0, (now - last) / 3.6e6 / 8 * .03 * lv.need * (1 + talentFx(c).restK)));
   return Math.round(c.rested - before);

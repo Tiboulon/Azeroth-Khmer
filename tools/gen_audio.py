@@ -184,7 +184,7 @@ def collect():
                 for nv in npc_voices(o.get("npc"), o.get("v", "f")):
                     add(o.get("line", ""), nv)
             # lettres du Rival (Nouvelle Partie+, acte 2) : il lit chaque ligne une fois complétée ; [[mot]] = mot à rendre
-            if isinstance(o.get("letter"), dict):
+            if isinstance(o.get("letter"), dict) and "lines" in o["letter"]:
                 for x in o["letter"]["lines"]:
                     add(re.sub(r"\[\[(.*?)\]\]", r"\1", x), "R")
                     for w in re.findall(r"\[\[(.*?)\]\]", x):

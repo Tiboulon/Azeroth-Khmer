@@ -1,0 +1,2293 @@
+{
+ "_doc": "Acte 3. Couples [khmer, français]. Dans les listes de réponses (o), la bonne est la première. ___ : le mot à trouver.",
+ "pal": 3000,
+ "xpUnit": 72000,
+ "pieces": [
+  {
+   "b": "forge",
+   "name": "La coque",
+   "icon": "g_sailboat",
+   "km": "តួសំពៅ",
+   "look": [
+    "Des planches dépareillées et un seau qui traîne",
+    "Une coque calfatée au goudron",
+    "Un bordage neuf",
+    "Une coque cerclée de fer",
+    "Une coque cuirassée, et l'établi du charpentier sur le pont"
+   ],
+   "fx": [
+    "40 points de coque",
+    "55 points de coque",
+    "70 points de coque",
+    "85 points de coque",
+    "100 points de coque, et une réparation de 30 par traversée"
+   ]
+  },
+  {
+   "b": "inn",
+   "name": "La cambuse",
+   "icon": "g_barrel",
+   "km": "ផ្ទះបាយលើសំពៅ",
+   "look": [
+    "Un tonneau d'eau et des biscuits secs",
+    "Un garde-manger et un hamac",
+    "Une cuisine de bord, avec sa cheminée",
+    "Une salle commune aux hublots allumés",
+    "Des lampions entre les mâts, et des chants le soir"
+   ],
+   "fx": [
+    "Aucune ration en réserve",
+    "1 ration en réserve",
+    "2 rations en réserve",
+    "3 rations en réserve",
+    "4 rations en réserve"
+   ]
+  },
+  {
+   "b": "barracks",
+   "name": "L'équipage",
+   "icon": "recruit",
+   "km": "នាវិក",
+   "look": [
+    "Un vieux marin du port, qui tient la barre et se plaint",
+    "Une vigie, tout en haut du grand mât",
+    "La vigie et un vrai timonier",
+    "Avec le maitre d'équipage",
+    "Avec le coq, et sa toque blanche"
+   ],
+   "fx": [
+    "Personne ne rattrape tes erreurs",
+    "La vigie efface ta première erreur d'écoute",
+    "+ le timonier : ta première erreur de lecture",
+    "+ le maitre d'équipage : ta première erreur de grammaire",
+    "+ le coq : ta première erreur de vocabulaire"
+   ]
+  },
+  {
+   "b": "library",
+   "name": "La table des cartes",
+   "icon": "map",
+   "km": "តុផែនទី",
+   "look": [
+    "Une carte presque blanche, sur une caisse",
+    "Une vraie table, et la carte de la traversée",
+    "Des notes épinglées dans la marge",
+    "Un globe d'Azeroth",
+    "Une girouette dorée en haut du mât"
+   ],
+   "fx": [
+    "Rien : il faut demander son chemin au port",
+    "L'île de la traversée est sur la carte",
+    "+ ce qu'on y trouve",
+    "+ le jour de vent porteur et le jour de vent contraire",
+    "+ les cinq jours, dans l'ordre"
+   ]
+  },
+  {
+   "b": "post",
+   "name": "Le courrier",
+   "icon": "mailbox",
+   "km": "សំបុត្រ",
+   "look": [
+    "Une bouteille à la mer",
+    "Un sac postal accroché au bastingage",
+    "Une mouette messagère",
+    "Un perroquet qui répète tout",
+    {
+     "A": "Un griffon postal",
+     "H": "Une vouivre postale"
+    }
+   ],
+   "fx": [
+    "Aucun colis à l'escale",
+    "Un colis à l'escale : 2 bois, 1 pierre",
+    "Un colis à l'escale : 3 bois, 2 pierres",
+    "Un colis à l'escale : 4 bois, 2 pierres, 2 fers",
+    "Un colis à l'escale : 5 bois, 3 pierres, 3 fers. Une bonne réponse à la lettre y ajoute 2 parchemins"
+   ]
+  },
+  {
+   "b": "stable",
+   "name": "La cale aux montures",
+   "icon": "stable",
+   "km": "ក្រោលសត្វ",
+   "look": [
+    "Un canot en remorque, et tu marches",
+    "Une stalle pour ta monture",
+    "Une rampe de débarquement",
+    "Du fourrage sur le pont",
+    "Une vraie écurie flottante"
+   ],
+   "fx": [
+    "2 lieux d'une île fouillés par jour",
+    "3 lieux par jour",
+    "4 lieux par jour",
+    "5 lieux par jour",
+    "6 lieux par jour : l'île entière"
+   ]
+  },
+  {
+   "b": "trophies",
+   "name": "La figure de proue",
+   "icon": "trophyhall",
+   "km": "ក្បាលសំពៅ",
+   "look": [
+    "Une planche mal sculptée",
+    "Une tête en bois",
+    "Une tête en bronze",
+    "Une tête dorée, avec des crocs",
+    "La même, et ses yeux s'allument au combat"
+   ],
+   "fx": [
+    "Au combat, la première erreur coute 20 de coque",
+    "Au combat, la première erreur coute 15",
+    "Au combat, la première erreur coute 10",
+    "Au combat, la première erreur coute 5",
+    "Au combat, la première erreur est offerte"
+   ]
+  },
+  {
+   "b": "hall",
+   "name": "Le cap",
+   "icon": "g_compass",
+   "km": "ទិសដៅ",
+   "look": [
+    "Une barre et une boussole fêlée",
+    "Un premier pavillon",
+    "Un pavillon marchand",
+    "Un grand pavillon à tes armes",
+    "Le même, et la flamme de guerre"
+   ],
+   "fx": [
+    "Une seule route",
+    "+ la route du large",
+    "+ la route marchande",
+    "+ une mission de bord par jour",
+    "+ une campagne maritime chaque semaine"
+   ]
+  }
+ ],
+ "names": [
+  [
+   "ខ្យល់ថ្មី",
+   "Vent nouveau"
+  ],
+  [
+   "ផ្លូវទៅផ្ទះ",
+   "Le chemin de la maison"
+  ],
+  [
+   "ទៀនពីរ",
+   "Deux bougies"
+  ]
+ ],
+ "days": {
+  "ecoute": {
+   "name": "Le bulletin du matin",
+   "km": "ព័ត៌មានពេលព្រឹក",
+   "icon": "g_raining",
+   "mood": "fog",
+   "dom": "e",
+   "at": "bord",
+   "ask": "Écoute, puis réponds."
+  },
+  "grain": {
+   "name": "Le grain",
+   "km": "ព្យុះមកដល់ហើយ",
+   "icon": "g_whirlwind",
+   "mood": "storm",
+   "dom": "e",
+   "at": "mer",
+   "ask": "Écoute l'ordre, puis touche les gestes, dans l'ordre."
+  },
+  "equipage": {
+   "name": "La vie de l'équipage",
+   "km": "ជីវិតលើសំពៅ",
+   "icon": "recruit",
+   "mood": "dusk",
+   "dom": "g",
+   "at": "bord",
+   "ask": "Complète la phrase."
+  },
+  "voile": {
+   "name": "Une voile à l'horizon",
+   "km": "សត្រូវនៅជើងមេឃ",
+   "icon": "g_pirate_cannon",
+   "mood": "day",
+   "dom": "v",
+   "at": "mer",
+   "ask": "Trouve le mot. Chaque bonne réponse est un coup de canon."
+  },
+  "journal": {
+   "name": "Le journal de bord",
+   "km": "កំណត់ហេតុ",
+   "icon": "w_quill_scroll",
+   "mood": "night",
+   "dom": "l",
+   "at": "bord",
+   "ask": "Lis, puis complète la page."
+  },
+  "troc": {
+   "name": "Le troc",
+   "km": "ដូរទំនិញ",
+   "icon": "coins",
+   "mood": "day",
+   "dom": "v",
+   "at": "bord",
+   "ask": "Que lui faut-il ?"
+  }
+ },
+ "routes": [
+  {
+   "id": "std",
+   "lv": 0,
+   "name": "La route directe",
+   "desc": "Trois jours à bord, deux jours en mer.",
+   "days": [
+    "ecoute",
+    "grain",
+    "equipage",
+    "voile",
+    "journal"
+   ],
+   "k": 1
+  },
+  {
+   "id": "large",
+   "lv": 1,
+   "name": "La route du large",
+   "desc": "Un second combat à la place de la vie de l'équipage. Prime +20 %.",
+   "days": [
+    "ecoute",
+    "grain",
+    "voile",
+    "voile",
+    "journal"
+   ],
+   "k": 1.2
+  },
+  {
+   "id": "march",
+   "lv": 2,
+   "name": "La route marchande",
+   "desc": "Un troc à la place du combat. Prime −10 %.",
+   "days": [
+    "ecoute",
+    "grain",
+    "equipage",
+    "troc",
+    "journal"
+   ],
+   "k": 0.9
+  }
+ ],
+ "ecoute": [
+  {
+   "v": "m",
+   "s": [
+    "ព្រឹកនេះ មេឃស្រឡះ ខ្យល់បក់ពីខាងលិច។ រសៀលនេះ នឹងមានភ្លៀងបន្តិច។",
+    "Ce matin, le ciel est dégagé et le vent vient de l'ouest. Cet après-midi, il y aura un peu de pluie."
+   ],
+   "q": [
+    "រសៀលនេះ អាកាសធាតុយ៉ាងម៉េច?",
+    "Quel temps fera-t-il cet après-midi ?"
+   ],
+   "o": [
+    [
+     "ភ្លៀងបន្តិច",
+     "un peu de pluie"
+    ],
+    [
+     "មេឃស្រឡះ",
+     "un ciel dégagé"
+    ],
+    [
+     "ព្យុះធំ",
+     "une grosse tempête"
+    ]
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ប្រយ័ត្ន! អ័ព្ទក្រាស់ណាស់។ យើងមើលមិនឃើញឆ្នេរទេ។ ទៅយឺតៗសិន។",
+    "Attention ! Le brouillard est très épais. On ne voit pas la côte. Allons doucement pour l'instant."
+   ],
+   "q": [
+    "ហេតុអ្វីត្រូវទៅយឺតៗ?",
+    "Pourquoi faut-il aller doucement ?"
+   ],
+   "o": [
+    [
+     "ព្រោះមើលផ្លូវមិនច្បាស់",
+     "parce qu'on voit mal le chemin"
+    ],
+    [
+     "ព្រោះគ្មានខ្យល់",
+     "parce qu'il n'y a pas de vent"
+    ],
+    [
+     "ព្រោះនាវិកឈឺ",
+     "parce que les marins sont malades"
+    ]
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "រលកខ្ពស់ជាងម្សិលមិញ។ អ្នកណាពុលរលក សូមទៅដេកខាងក្រោម។",
+    "Les vagues sont plus hautes qu'hier. Ceux qui ont le mal de mer, allez vous allonger en bas."
+   ],
+   "q": [
+    "អ្នកណាត្រូវទៅដេក?",
+    "Qui doit aller s'allonger ?"
+   ],
+   "o": [
+    [
+     "អ្នកដែលពុលរលក",
+     "ceux qui ont le mal de mer"
+    ],
+    [
+     "អ្នកដែលកាន់ចង្កូត",
+     "celui qui tient la barre"
+    ],
+    [
+     "អ្នកដែលធ្វើម្ហូប",
+     "celui qui cuisine"
+    ]
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ខ្យល់ប្ដូរទិសហើយ។ ម្សិលមិញ បក់ពីខាងជើង ថ្ងៃនេះ បក់ពីខាងត្បូង។",
+    "Le vent a tourné. Hier, il venait du nord ; aujourd'hui, il vient du sud."
+   ],
+   "q": [
+    "ថ្ងៃនេះ ខ្យល់បក់ពីណា?",
+    "Aujourd'hui, d'où vient le vent ?"
+   ],
+   "o": [
+    [
+     "ពីខាងត្បូង",
+     "du sud"
+    ],
+    [
+     "ពីខាងជើង",
+     "du nord"
+    ],
+    [
+     "ពីខាងកើត",
+     "de l'est"
+    ]
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ទឹកសាបនៅសល់តែបីថ្ងៃទៀតទេ។ បើឃើញកោះ យើងត្រូវឈប់ដងទឹក។",
+    "Il ne reste de l'eau douce que pour trois jours. Si on voit une île, il faudra s'arrêter pour en puiser."
+   ],
+   "q": [
+    "ហេតុអ្វីត្រូវឈប់នៅកោះ?",
+    "Pourquoi s'arrêter sur une île ?"
+   ],
+   "o": [
+    [
+     "ដើម្បីដងទឹក",
+     "pour puiser de l'eau"
+    ],
+    [
+     "ដើម្បីសម្រាក",
+     "pour se reposer"
+    ],
+    [
+     "ដើម្បីជួសជុលក្ដោង",
+     "pour réparer la voile"
+    ]
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "យប់មិញ មានផ្លេកបន្ទោរពេញមេឃ តែគ្មានភ្លៀងសោះ។ ថ្ងៃនេះ សមុទ្រស្ងប់ហើយ។",
+    "Cette nuit, il y avait des éclairs plein le ciel, mais pas une goutte de pluie. Aujourd'hui, la mer est calme."
+   ],
+   "q": [
+    "យប់មិញ មានអ្វី?",
+    "Qu'y a-t-il eu cette nuit ?"
+   ],
+   "o": [
+    [
+     "ផ្លេកបន្ទោរ",
+     "des éclairs"
+    ],
+    [
+     "ភ្លៀងខ្លាំង",
+     "une forte pluie"
+    ],
+    [
+     "អ័ព្ទ",
+     "du brouillard"
+    ]
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ស្ដាប់! ប្រហែលមួយម៉ោងទៀត ទឹកនឹងជោរ។ រង់ចាំសិន រួចចាំចូលកំពង់ផែ។",
+    "Écoutez ! Dans une heure environ, la marée va monter. On attend, puis on entrera au port."
+   ],
+   "q": [
+    "យើងចូលកំពង់ផែពេលណា?",
+    "Quand entre-t-on au port ?"
+   ],
+   "o": [
+    [
+     "ពេលទឹកជោរ",
+     "quand la marée sera haute"
+    ],
+    [
+     "ឥឡូវនេះ",
+     "maintenant"
+    ],
+    [
+     "ព្រឹកស្អែក",
+     "demain matin"
+    ]
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ខ្ញុំឃើញបក្សីសមុទ្រហើរច្រើន។ យើងប្រាកដជាជិតដល់ដីហើយ។",
+    "Je vois beaucoup d'oiseaux de mer. On est surement tout près de la terre."
+   ],
+   "q": [
+    "ហេតុអ្វីគេគិតថាជិតដល់ដី?",
+    "Pourquoi pense-t-on que la terre est proche ?"
+   ],
+   "o": [
+    [
+     "ព្រោះឃើញបក្សី",
+     "parce qu'on voit des oiseaux"
+    ],
+    [
+     "ព្រោះឮសំឡេងមនុស្ស",
+     "parce qu'on entend des voix"
+    ],
+    [
+     "ព្រោះឃើញភ្លើង",
+     "parce qu'on voit de la lumière"
+    ]
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ខ្យល់ខ្សោយពេក សំពៅទៅមុខមិនសូវរួចទេ។ យើងប្រហែលជាទៅដល់យឺតមួយថ្ងៃ។",
+    "Le vent est trop faible, le navire avance à peine. On arrivera peut-être avec un jour de retard."
+   ],
+   "q": [
+    "សំពៅប្រហែលជាទៅដល់ពេលណា?",
+    "Quand le navire arrivera-t-il, sans doute ?"
+   ],
+   "o": [
+    [
+     "យឺតមួយថ្ងៃ",
+     "avec un jour de retard"
+    ],
+    [
+     "មុនមួយថ្ងៃ",
+     "avec un jour d'avance"
+    ],
+    [
+     "ទាន់ពេល",
+     "à l'heure"
+    ]
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "យប់នេះ ត្រជាក់ណាស់។ អ្នកយាមត្រូវពាក់អាវក្រាស់ ហើយប្ដូរវេនរៀងរាល់ពីរម៉ោង។",
+    "Cette nuit, il fera très froid. Les guetteurs doivent mettre un manteau épais et se relayer toutes les deux heures."
+   ],
+   "q": [
+    "អ្នកយាមប្ដូរវេនពេលណា?",
+    "Quand les guetteurs se relaient-ils ?"
+   ],
+   "o": [
+    [
+     "រៀងរាល់ពីរម៉ោង",
+     "toutes les deux heures"
+    ],
+    [
+     "រៀងរាល់ថ្ងៃ",
+     "tous les jours"
+    ],
+    [
+     "តែពេលព្រឹក",
+     "seulement le matin"
+    ]
+   ]
+  }
+ ],
+ "grain": [
+  {
+   "v": "m",
+   "s": [
+    "ទម្លាក់ក្ដោងភ្លាម! ខ្យល់ខ្លាំងពេក!",
+    "Baissez la voile tout de suite ! Le vent est trop fort !"
+   ],
+   "a": [
+    "down"
+   ],
+   "x": [
+    "up",
+    "anchor",
+    "left"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ចងធុងឲ្យជាប់សិន រួចចាំបាចទឹក។",
+    "Attachez d'abord bien les tonneaux. Ensuite, écopez."
+   ],
+   "a": [
+    "tie",
+    "bail"
+   ],
+   "x": [
+    "down",
+    "lamp"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "មុនពេលបោះយុថ្កា ត្រូវទម្លាក់ក្ដោងសិន។",
+    "Avant de jeter l'ancre, il faut d'abord baisser la voile."
+   ],
+   "a": [
+    "down",
+    "anchor"
+   ],
+   "x": [
+    "up",
+    "tie"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "កុំបត់ឆ្វេង! មានថ្មនៅខាងនោះ។ បត់ស្ដាំវិញ!",
+    "Ne virez pas à gauche ! Il y a des rochers par là. Virez plutôt à droite !"
+   ],
+   "a": [
+    "right"
+   ],
+   "x": [
+    "left",
+    "up",
+    "anchor"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ក្រោយពេលអុចចង្កៀងហើយ សូមចុះទៅខាងក្រោមទាំងអស់គ្នា។",
+    "Après avoir allumé la lanterne, descendez tous en bas."
+   ],
+   "a": [
+    "lamp",
+    "below"
+   ],
+   "x": [
+    "bail",
+    "up"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ខ្យល់ថយហើយ។ លើកក្ដោងឡើងវិញ!",
+    "Le vent est retombé. Rehissez la voile !"
+   ],
+   "a": [
+    "up"
+   ],
+   "x": [
+    "down",
+    "anchor",
+    "below"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ទឹកចូលសំពៅហើយ! បាចទឹកចេញ កុំឲ្យលិច!",
+    "L'eau entre dans le navire ! Écopez, pour ne pas couler !"
+   ],
+   "a": [
+    "bail"
+   ],
+   "x": [
+    "tie",
+    "down",
+    "lamp"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "បត់ឆ្វេងសិន បន្ទាប់មក លើកក្ដោង។",
+    "Virez d'abord à gauche, puis hissez la voile."
+   ],
+   "a": [
+    "left",
+    "up"
+   ],
+   "x": [
+    "right",
+    "down"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "មុនពេលចុះទៅខាងក្រោម កុំភ្លេចចងធុង។",
+    "Avant de descendre en bas, n'oubliez pas d'attacher les tonneaux."
+   ],
+   "a": [
+    "tie",
+    "below"
+   ],
+   "x": [
+    "lamp",
+    "bail"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ងងឹតណាស់! អុចចង្កៀងសិន រួចបត់ស្ដាំ។",
+    "Il fait très noir ! Allumez d'abord la lanterne, puis virez à droite."
+   ],
+   "a": [
+    "lamp",
+    "right"
+   ],
+   "x": [
+    "left",
+    "anchor"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ទម្លាក់ក្ដោង បោះយុថ្កា រួចចុះទៅខាងក្រោម!",
+    "Baissez la voile, jetez l'ancre, puis descendez en bas !"
+   ],
+   "a": [
+    "down",
+    "anchor",
+    "below"
+   ],
+   "x": [
+    "up"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "កុំទាន់បោះយុថ្កា! យើងនៅឆ្ងាយពីឆ្នេរ។ លើកក្ដោងទៀត!",
+    "Ne jetez pas encore l'ancre ! On est loin de la côte. Hissez encore la voile !"
+   ],
+   "a": [
+    "up"
+   ],
+   "x": [
+    "anchor",
+    "down",
+    "left"
+   ]
+  }
+ ],
+ "moves": {
+  "up": [
+   "g_sail",
+   "លើកក្ដោង",
+   "hisser la voile"
+  ],
+  "down": [
+   "g_sail",
+   "ទម្លាក់ក្ដោង",
+   "baisser la voile"
+  ],
+  "anchor": [
+   "g_anchor",
+   "បោះយុថ្កា",
+   "jeter l'ancre"
+  ],
+  "left": [
+   "g_turn_l",
+   "បត់ឆ្វេង",
+   "virer à gauche"
+  ],
+  "right": [
+   "g_turn_r",
+   "បត់ស្ដាំ",
+   "virer à droite"
+  ],
+  "tie": [
+   "g_barrel",
+   "ចងធុង",
+   "attacher les tonneaux"
+  ],
+  "bail": [
+   "g_full_wood_bucket",
+   "បាចទឹក",
+   "écoper"
+  ],
+  "lamp": [
+   "lantern",
+   "អុចចង្កៀង",
+   "allumer la lanterne"
+  ],
+  "below": [
+   "g_stairs",
+   "ចុះទៅខាងក្រោម",
+   "descendre en bas"
+  ]
+ },
+ "equipage": [
+  {
+   "v": "f",
+   "s": [
+    "នាវិកម្នាក់ពុលរលក។ ___គាត់ឈឺ គាត់ក៏នៅតែធ្វើការ។",
+    "Un marin a le mal de mer. Même s'il est malade, il continue à travailler."
+   ],
+   "f": "នាវិកម្នាក់ពុលរលក។ ទោះបីគាត់ឈឺ គាត់ក៏នៅតែធ្វើការ។",
+   "a": "ទោះបី",
+   "x": [
+    "ដោយសារ",
+    "ដើម្បី"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "យើងត្រូវចែកទឹក ___ឲ្យមានគ្រប់គ្នា។",
+    "Il faut partager l'eau, pour que tout le monde en ait."
+   ],
+   "f": "យើងត្រូវចែកទឹក ដើម្បីឲ្យមានគ្រប់គ្នា។",
+   "a": "ដើម្បី",
+   "x": [
+    "ទោះបី",
+    "ប្រហែលជា"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "កុំខឹង___ គាត់មិនបានធ្វើដោយចេតនាទេ។",
+    "Ne te fâche pas, voyons : il ne l'a pas fait exprès."
+   ],
+   "f": "កុំខឹងអី គាត់មិនបានធ្វើដោយចេតនាទេ។",
+   "a": "អី",
+   "x": [
+    "ទេ",
+    "ឬនៅ"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "បើអ្នកទាំងពីរឈ្លោះគ្នា ការងារនឹង___យឺត។",
+    "Si vous vous disputez, le travail ira de plus en plus lentement."
+   ],
+   "f": "បើអ្នកទាំងពីរឈ្លោះគ្នា ការងារនឹងកាន់តែយឺត។",
+   "a": "កាន់តែ",
+   "x": [
+    "ទើបតែ",
+    "ធ្លាប់"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "គាត់ឈឺក្បាល ___គាត់មិនបានពាក់មួក។",
+    "Il a mal à la tête, parce qu'il n'a pas mis de chapeau."
+   ],
+   "f": "គាត់ឈឺក្បាល ព្រោះគាត់មិនបានពាក់មួក។",
+   "a": "ព្រោះ",
+   "x": [
+    "ទោះបី",
+    "ដើម្បី"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "គ្មានអ្នកណាចង់បាចទឹកទេ។ ___យើងប្ដូរវេនគ្នា ល្អទេ?",
+    "Personne ne veut écoper. Et si on se relayait ?"
+   ],
+   "f": "គ្មានអ្នកណាចង់បាចទឹកទេ។ ចុះបើយើងប្ដូរវេនគ្នា ល្អទេ?",
+   "a": "ចុះបើ",
+   "x": [
+    "ព្រោះ",
+    "ទោះបី"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ចុងភៅសុំ___យើងជួយបកខ្ទឹម។",
+    "Le coq nous demande de l'aider à éplucher l'ail."
+   ],
+   "f": "ចុងភៅសុំឲ្យយើងជួយបកខ្ទឹម។",
+   "a": "ឲ្យ",
+   "x": [
+    "ដែល",
+    "ដោយ"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ខ្ញុំ___ធ្វើការលើសំពៅទេ។ នេះជាលើកទីមួយ។",
+    "Je n'ai jamais travaillé sur un navire. C'est la première fois."
+   ],
+   "f": "ខ្ញុំមិនធ្លាប់ធ្វើការលើសំពៅទេ។ នេះជាលើកទីមួយ។",
+   "a": "មិនធ្លាប់",
+   "x": [
+    "មិនគួរ",
+    "មិនចាំបាច់"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "យើងនឹងចែកនំ ___អ្នកទាំងអស់គ្នាមកដល់។",
+    "On partagera le gâteau quand tout le monde sera là."
+   ],
+   "f": "យើងនឹងចែកនំ ពេលអ្នកទាំងអស់គ្នាមកដល់។",
+   "a": "ពេល",
+   "x": [
+    "ដើម្បី",
+    "ដោយគ្មាន"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "គាត់ហត់ណាស់ ___គាត់ទៅដេកមុនគេ។",
+    "Il est très fatigué, donc il va se coucher avant les autres."
+   ],
+   "f": "គាត់ហត់ណាស់ ដូច្នេះគាត់ទៅដេកមុនគេ។",
+   "a": "ដូច្នេះ",
+   "x": [
+    "ទោះបី",
+    "ឲ្យតែ"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "អ្នកទើបតែឈឺ អ្នក___សម្រាកសិន។",
+    "Tu viens d'être malade, tu devrais d'abord te reposer."
+   ],
+   "f": "អ្នកទើបតែឈឺ អ្នកគួរសម្រាកសិន។",
+   "a": "គួរ",
+   "x": [
+    "ធ្លាប់",
+    "កាន់តែ"
+   ]
+  }
+ ],
+ "voile": [
+  {
+   "q": [
+    "របស់សម្រាប់ដឹងថាខាងណាជាខាងជើង",
+    "L'objet pour savoir où est le nord"
+   ],
+   "o": [
+    [
+     "ត្រីវិស័យ",
+     "boussole"
+    ],
+    [
+     "យុថ្កា",
+     "ancre"
+    ],
+    [
+     "ក្ដោង",
+     "voile"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ក្រណាត់ធំ ធ្វើឲ្យសំពៅទៅមុខពេលមានខ្យល់",
+    "Une grande toile qui fait avancer le navire quand il y a du vent"
+   ],
+   "o": [
+    [
+     "ក្ដោង",
+     "voile"
+    ],
+    [
+     "ភួយ",
+     "couverture"
+    ],
+    [
+     "ចង្កូត",
+     "barre"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ដែកធ្ងន់ ធ្វើឲ្យសំពៅនៅមួយកន្លែង",
+    "Un fer lourd qui fait rester le navire au même endroit"
+   ],
+   "o": [
+    [
+     "យុថ្កា",
+     "ancre"
+    ],
+    [
+     "ចង្កូត",
+     "barre"
+    ],
+    [
+     "កែវយឹត",
+     "longue-vue"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ដីដែលមានទឹកនៅជុំវិញ",
+    "Une terre avec de l'eau tout autour"
+   ],
+   "o": [
+    [
+     "កោះ",
+     "île"
+    ],
+    [
+     "កំពង់ផែ",
+     "port"
+    ],
+    [
+     "ជើងមេឃ",
+     "horizon"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "កន្លែងដែលសំពៅចូលចត",
+    "L'endroit où les navires viennent s'amarrer"
+   ],
+   "o": [
+    [
+     "កំពង់ផែ",
+     "port"
+    ],
+    [
+     "ជើងមេឃ",
+     "horizon"
+    ],
+    [
+     "រលក",
+     "vague"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "មនុស្សដែលលួចប្លន់នៅលើសមុទ្រ",
+    "Quelqu'un qui pille en mer"
+   ],
+   "o": [
+    [
+     "ចោរសមុទ្រ",
+     "pirate"
+    ],
+    [
+     "នាវិក",
+     "marin"
+    ],
+    [
+     "អ្នកនេសាទ",
+     "pêcheur"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "អ្នកដែលធ្វើការលើសំពៅ",
+    "Quelqu'un qui travaille sur un navire"
+   ],
+   "o": [
+    [
+     "នាវិក",
+     "marin"
+    ],
+    [
+     "កសិករ",
+     "paysan"
+    ],
+    [
+     "គ្រូពេទ្យ",
+     "médecin"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ប្រើសម្រាប់បត់សំពៅទៅឆ្វេង ឬទៅស្ដាំ",
+    "On s'en sert pour tourner à gauche ou à droite"
+   ],
+   "o": [
+    [
+     "ចង្កូត",
+     "barre"
+    ],
+    [
+     "យុថ្កា",
+     "ancre"
+    ],
+    [
+     "ទង់",
+     "pavillon"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ប្រើសម្រាប់មើលអ្វីដែលនៅឆ្ងាយ",
+    "On s'en sert pour regarder ce qui est loin"
+   ],
+   "o": [
+    [
+     "កែវយឹត",
+     "longue-vue"
+    ],
+    [
+     "ត្រីវិស័យ",
+     "boussole"
+    ],
+    [
+     "ចង្កៀង",
+     "lanterne"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ខ្យល់ខ្លាំងណាស់ មានទាំងភ្លៀង ទាំងផ្គរ",
+    "Un vent très fort, avec de la pluie et du tonnerre"
+   ],
+   "o": [
+    [
+     "ព្យុះ",
+     "tempête"
+    ],
+    [
+     "អ័ព្ទ",
+     "brouillard"
+    ],
+    [
+     "រលក",
+     "vague"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ម្ហូបអាហារដែលយកទៅតាមសំពៅ",
+    "La nourriture qu'on emporte à bord"
+   ],
+   "o": [
+    [
+     "ស្បៀង",
+     "provisions"
+    ],
+    [
+     "ថ្នាំ",
+     "médicament"
+    ],
+    [
+     "ឥវ៉ាន់",
+     "bagages"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ទឹកដែលយើងអាចផឹកបាន",
+    "L'eau qu'on peut boire"
+   ],
+   "o": [
+    [
+     "ទឹកសាប",
+     "eau douce"
+    ],
+    [
+     "ទឹកប្រៃ",
+     "eau salée"
+    ],
+    [
+     "ទឹកជោរ",
+     "marée haute"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "កន្លែងដែលមេឃជួបនឹងសមុទ្រ",
+    "L'endroit où le ciel rejoint la mer"
+   ],
+   "o": [
+    [
+     "ជើងមេឃ",
+     "horizon"
+    ],
+    [
+     "ឆ្នេរ",
+     "rivage"
+    ],
+    [
+     "កោះ",
+     "île"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "វិលមុខ ចង់ក្អួត ព្រោះរលក",
+    "Avoir la tête qui tourne et envie de vomir, à cause des vagues"
+   ],
+   "o": [
+    [
+     "ពុលរលក",
+     "avoir le mal de mer"
+    ],
+    [
+     "លិច",
+     "couler"
+    ],
+    [
+     "អណ្ដែត",
+     "flotter"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ធ្លាក់ទៅបាតសមុទ្រ",
+    "Tomber au fond de la mer"
+   ],
+   "o": [
+    [
+     "លិច",
+     "couler"
+    ],
+    [
+     "អណ្ដែត",
+     "flotter"
+    ],
+    [
+     "ពុលរលក",
+     "avoir le mal de mer"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "នៅលើទឹក មិនលិចទេ",
+    "Être sur l'eau, sans couler"
+   ],
+   "o": [
+    [
+     "អណ្ដែត",
+     "flotter"
+    ],
+    [
+     "បាចទឹក",
+     "écoper"
+    ],
+    [
+     "ធ្លាក់",
+     "tomber"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "វាវែង ប្រើសម្រាប់ចងសំពៅ",
+    "Elle est longue, on s'en sert pour attacher le navire"
+   ],
+   "o": [
+    [
+     "ខ្សែពួរ",
+     "corde"
+    ],
+    [
+     "ក្ដោង",
+     "voile"
+    ],
+    [
+     "ទង់",
+     "pavillon"
+    ]
+   ]
+  },
+  {
+   "q": [
+    "ក្រណាត់តូចនៅលើកំពូល ប្រាប់ថាសំពៅជារបស់អ្នកណា",
+    "Un petit tissu tout en haut, qui dit à qui est le navire"
+   ],
+   "o": [
+    [
+     "ទង់",
+     "pavillon"
+    ],
+    [
+     "ក្ដោង",
+     "voile"
+    ],
+    [
+     "ផែនទី",
+     "carte"
+    ]
+   ]
+  }
+ ],
+ "journal": [
+  {
+   "ti": [
+    "ថ្ងៃទីមួយ",
+    "Le premier jour"
+   ],
+   "l": [
+    {
+     "s": [
+      "ព្រឹកនេះ សំពៅរបស់យើងចេញពី___។",
+      "Ce matin, notre navire a quitté le port."
+     ],
+     "a": "កំពង់ផែ",
+     "x": [
+      "ទីផ្សារ",
+      "សាលារៀន"
+     ],
+     "f": "ព្រឹកនេះ សំពៅរបស់យើងចេញពីកំពង់ផែ។"
+    },
+    {
+     "s": [
+      "មនុស្សជាច្រើនឈរបក់ដៃនៅលើ___។",
+      "Beaucoup de gens agitaient la main sur le rivage."
+     ],
+     "a": "ឆ្នេរ",
+     "x": [
+      "រលក",
+      "ពពក"
+     ],
+     "f": "មនុស្សជាច្រើនឈរបក់ដៃនៅលើឆ្នេរ។"
+    },
+    {
+     "s": [
+      "ពេលព្រឹក ខ្ញុំសប្បាយចិត្តណាស់ ___ពេលរសៀល ខ្ញុំចាប់ផ្ដើមពុលរលក។",
+      "Le matin, j'étais très content, mais l'après-midi, j'ai commencé à avoir le mal de mer."
+     ],
+     "a": "ប៉ុន្តែ",
+     "x": [
+      "ព្រោះ",
+      "ដើម្បី"
+     ],
+     "f": "ពេលព្រឹក ខ្ញុំសប្បាយចិត្តណាស់ ប៉ុន្តែពេលរសៀល ខ្ញុំចាប់ផ្ដើមពុលរលក។"
+    },
+    {
+     "s": [
+      "នាវិកចាស់ម្នាក់ប្រាប់ខ្ញុំ___មើលជើងមេឃ កុំមើលរលក។",
+      "Un vieux marin m'a dit de regarder l'horizon, pas les vagues."
+     ],
+     "a": "ឲ្យ",
+     "x": [
+      "ដែល",
+      "ដោយ"
+     ],
+     "f": "នាវិកចាស់ម្នាក់ប្រាប់ខ្ញុំឲ្យមើលជើងមេឃ កុំមើលរលក។"
+    },
+    {
+     "s": [
+      "ពេលយប់ ___ភ្លឺពេញមេឃ ហើយខ្ញុំលែងខ្លាចទៀតហើយ។",
+      "La nuit, les étoiles brillaient dans tout le ciel, et je n'avais plus peur."
+     ],
+     "a": "ផ្កាយ",
+     "x": [
+      "ត្រី",
+      "ភ្លៀង"
+     ],
+     "f": "ពេលយប់ ផ្កាយភ្លឺពេញមេឃ ហើយខ្ញុំលែងខ្លាចទៀតហើយ។"
+    }
+   ]
+  },
+  {
+   "ti": [
+    "ដបមួយលើសមុទ្រ",
+    "Une bouteille à la mer"
+   ],
+   "l": [
+    {
+     "s": [
+      "ថ្ងៃនេះ យើងឃើញដបមួយ___លើទឹក។",
+      "Aujourd'hui, nous avons vu une bouteille flotter sur l'eau."
+     ],
+     "a": "អណ្ដែត",
+     "x": [
+      "លិច",
+      "ដេក"
+     ],
+     "f": "ថ្ងៃនេះ យើងឃើញដបមួយអណ្ដែតលើទឹក។"
+    },
+    {
+     "s": [
+      "ក្នុងដប មាន___មួយសរសេរដោយដៃ។",
+      "Dans la bouteille, il y avait une lettre écrite à la main."
+     ],
+     "a": "សំបុត្រ",
+     "x": [
+      "សំពៅ",
+      "ខ្យល់"
+     ],
+     "f": "ក្នុងដប មានសំបុត្រមួយសរសេរដោយដៃ។"
+    },
+    {
+     "s": [
+      "អ្នកសរសេររស់នៅលើកោះម្នាក់ឯង ___ឆ្នាំមុន។",
+      "Celui qui l'a écrite vit seul sur une île depuis l'année dernière."
+     ],
+     "a": "តាំងពី",
+     "x": [
+      "ដើម្បី",
+      "ទោះបី"
+     ],
+     "f": "អ្នកសរសេររស់នៅលើកោះម្នាក់ឯង តាំងពីឆ្នាំមុន។"
+    },
+    {
+     "s": [
+      "គាត់មិនសុំឲ្យគេជួយទេ គាត់___ចង់ឲ្យមានអ្នកឆ្លើយ។",
+      "Il ne demande pas d'aide, il veut seulement que quelqu'un réponde."
+     ],
+     "a": "គ្រាន់តែ",
+     "x": [
+      "កាន់តែ",
+      "មិនដែល"
+     ],
+     "f": "គាត់មិនសុំឲ្យគេជួយទេ គាត់គ្រាន់តែចង់ឲ្យមានអ្នកឆ្លើយ។"
+    },
+    {
+     "s": [
+      "យើងសរសេរចម្លើយ រួចបោះដបចូល___វិញ។",
+      "Nous avons écrit une réponse, puis rejeté la bouteille à la mer."
+     ],
+     "a": "សមុទ្រ",
+     "x": [
+      "ចង្ក្រាន",
+      "កាបូប"
+     ],
+     "f": "យើងសរសេរចម្លើយ រួចបោះដបចូលសមុទ្រវិញ។"
+    }
+   ]
+  },
+  {
+   "ti": [
+    "ភួយមួយ មនុស្សពីរនាក់",
+    "Une couverture, deux personnes"
+   ],
+   "l": [
+    {
+     "s": [
+      "ម្សិលមិញ នាវិកពីរនាក់ឈ្លោះគ្នា___ភួយមួយ។",
+      "Hier, deux marins se sont disputés à cause d'une couverture."
+     ],
+     "a": "ដោយសារ",
+     "x": [
+      "ទោះបី",
+      "ឲ្យតែ"
+     ],
+     "f": "ម្សិលមិញ នាវិកពីរនាក់ឈ្លោះគ្នាដោយសារភួយមួយ។"
+    },
+    {
+     "s": [
+      "ម្នាក់ថាភួយនោះជារបស់គាត់ ម្នាក់ទៀតថាគាត់___ឃើញមុន។",
+      "L'un disait qu'elle était à lui, l'autre qu'il l'avait trouvée en premier."
+     ],
+     "a": "រក",
+     "x": [
+      "ញ៉ាំ",
+      "ដេក"
+     ],
+     "f": "ម្នាក់ថាភួយនោះជារបស់គាត់ ម្នាក់ទៀតថាគាត់រកឃើញមុន។"
+    },
+    {
+     "s": [
+      "គ្មាន___ចង់ចាញ់ទេ។",
+      "Personne ne voulait perdre."
+     ],
+     "a": "អ្នកណា",
+     "x": [
+      "ពេលណា",
+      "ប៉ុន្មាន"
+     ],
+     "f": "គ្មានអ្នកណាចង់ចាញ់ទេ។"
+    },
+    {
+     "s": [
+      "ចុងក្រោយ ចុងភៅ___ភួយជាពីរ។",
+      "À la fin, le coq a coupé la couverture en deux."
+     ],
+     "a": "កាត់",
+     "x": [
+      "ដាំ",
+      "ផឹក"
+     ],
+     "f": "ចុងក្រោយ ចុងភៅកាត់ភួយជាពីរ។"
+    },
+    {
+     "s": [
+      "ឥឡូវនេះ ពួកគេរងាទាំងពីរ តែពួកគេ___ជាមួយគ្នា។",
+      "Maintenant, ils ont froid tous les deux, mais ils rient ensemble."
+     ],
+     "a": "សើច",
+     "x": [
+      "លិច",
+      "ហើរ"
+     ],
+     "f": "ឥឡូវនេះ ពួកគេរងាទាំងពីរ តែពួកគេសើចជាមួយគ្នា។"
+    }
+   ]
+  }
+ ],
+ "troc": [
+  {
+   "v": "f",
+   "s": [
+    "ខ្ញុំចង់ដេរអាវថ្មីឲ្យកូន។",
+    "Je veux coudre une chemise neuve à mon enfant."
+   ],
+   "a": "cloth",
+   "x": [
+    "salt",
+    "nails",
+    "lamp"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "សម្លរបស់ខ្ញុំសាបពេក។ អ្នកមានអ្វីដាក់ទេ?",
+    "Ma soupe est trop fade. Vous auriez quelque chose à mettre dedans ?"
+   ],
+   "a": "salt",
+   "x": [
+    "rope",
+    "cloth",
+    "lamp"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ផ្ទះខ្ញុំងងឹតណាស់ពេលយប់។",
+    "Ma maison est très sombre, la nuit."
+   ],
+   "a": "lamp",
+   "x": [
+    "salt",
+    "banana",
+    "rice"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ប្រពន្ធខ្ញុំឈឺពោះតាំងពីម្សិលមិញ។",
+    "Ma femme a mal au ventre depuis hier."
+   ],
+   "a": "med",
+   "x": [
+    "nails",
+    "rope",
+    "net"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ទូកខ្ញុំអណ្ដែតទៅបាត់ហើយ ព្រោះខ្ញុំគ្មានអ្វីចងវា។",
+    "Ma barque est partie au large : je n'avais rien pour l'attacher."
+   ],
+   "a": "rope",
+   "x": [
+    "lamp",
+    "rice",
+    "med"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ខ្ញុំត្រូវជួសជុលដំបូល តែក្ដារចេះតែធ្លាក់មកវិញ។",
+    "Je dois réparer mon toit, mais les planches retombent sans arrêt."
+   ],
+   "a": "nails",
+   "x": [
+    "cloth",
+    "banana",
+    "med"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ស្វារបស់ខ្ញុំឃ្លាន តែវាមិនញ៉ាំសាច់ទេ។",
+    "Mon singe a faim, mais il ne mange pas de viande."
+   ],
+   "a": "banana",
+   "x": [
+    "nails",
+    "net",
+    "rope"
+   ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "ល្ងាចនេះ ភ្ញៀវដប់នាក់មកផ្ទះខ្ញុំ តែខ្ញុំគ្មានអ្វីដាំបាយទេ។",
+    "Ce soir, dix invités viennent chez moi, et je n'ai rien à faire cuire."
+   ],
+   "a": "rice",
+   "x": [
+    "lamp",
+    "nails",
+    "cloth"
+   ]
+  },
+  {
+   "v": "f",
+   "s": [
+    "ត្រីច្រើនណាស់ តែខ្ញុំចាប់ដោយដៃមិនបានទេ។",
+    "Il y a énormément de poissons, mais je n'arrive pas à les attraper à la main."
+   ],
+   "a": "net",
+   "x": [
+    "salt",
+    "cloth",
+    "med"
+   ]
+  }
+ ],
+ "goods": {
+  "cloth": [
+   "g_rolled_cloth",
+   "ក្រណាត់",
+   "du tissu"
+  ],
+  "salt": [
+   "i_salt",
+   "អំបិល",
+   "du sel"
+  ],
+  "nails": [
+   "g_hammer_nails",
+   "ដែកគោល",
+   "des clous"
+  ],
+  "rope": [
+   "g_rope_coil",
+   "ខ្សែពួរ",
+   "de la corde"
+  ],
+  "lamp": [
+   "lantern",
+   "ចង្កៀង",
+   "une lanterne"
+  ],
+  "med": [
+   "g_medicine_pills",
+   "ថ្នាំ",
+   "un médicament"
+  ],
+  "banana": [
+   "i_banana",
+   "ចេក",
+   "des bananes"
+  ],
+  "rice": [
+   "i_rice",
+   "អង្ករ",
+   "du riz"
+  ],
+  "net": [
+   "g_fishing_net",
+   "សំណាញ់",
+   "un filet"
+  ]
+ },
+ "isles": [
+  {
+   "id": "phare",
+   "name": [
+    "កោះភ្លើងរលត់",
+    "L'île du feu éteint"
+   ],
+   "desc": "Un vieux phare, une source, une seule trace de pas.",
+   "sp": [
+    {
+     "n": [
+      "លើឆ្នេរ",
+      "sur la plage"
+     ],
+     "s": [
+      "មានស្នាមជើងនៅលើខ្សាច់។ វាតូចណាស់ ហើយទៅរកព្រៃ។",
+      "Il y a des traces de pas sur le sable. Elles sont toutes petites, et vont vers la forêt."
+     ],
+     "q": [
+      "អ្នកណាដើរនៅទីនេះ?",
+      "Qui a marché ici ?"
+     ],
+     "o": [
+      [
+       "ក្មេងម្នាក់",
+       "un enfant"
+      ],
+      [
+       "មនុស្សធំម្នាក់",
+       "un adulte"
+      ],
+      [
+       "សេះមួយក្បាល",
+       "un cheval"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ក្រោមដើមដូង",
+      "sous le cocotier"
+     ],
+     "s": [
+      "ដូងពីរផ្លែធ្លាក់មក។ មួយស្រាល មួយទៀតធ្ងន់។",
+      "Deux noix de coco sont tombées. L'une est légère, l'autre est lourde."
+     ],
+     "q": [
+      "ផ្លែណាមានទឹក?",
+      "Laquelle contient de l'eau ?"
+     ],
+     "o": [
+      [
+       "ផ្លែធ្ងន់",
+       "la lourde"
+      ],
+      [
+       "ផ្លែស្រាល",
+       "la légère"
+      ],
+      [
+       "គ្មានទាំងពីរ",
+       "aucune des deux"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ក្នុងរូងភ្នំ",
+      "dans la grotte"
+     ],
+     "s": [
+      "ក្នុងរូងភ្នំ ចង្កៀងមួយនៅក្ដៅនៅឡើយ។",
+      "Dans la grotte, une lanterne est encore chaude."
+     ],
+     "q": [
+      "ហេតុអ្វីចង្កៀងនៅក្ដៅ?",
+      "Pourquoi la lanterne est-elle chaude ?"
+     ],
+     "o": [
+      [
+       "ព្រោះគេទើបតែពន្លត់វា",
+       "parce qu'on vient de l'éteindre"
+      ],
+      [
+       "ព្រោះវាខូច",
+       "parce qu'elle est cassée"
+      ],
+      [
+       "ព្រោះមេឃភ្លៀង",
+       "parce qu'il pleut"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ក្នុងទូកចាស់",
+      "dans la vieille barque"
+     ],
+     "s": [
+      "ទូកចាស់នេះមានប្រហោងធំ។ ក្រោមកៅអី មានប្រអប់មួយ។",
+      "Cette vieille barque a un grand trou. Sous le banc, il y a une boite."
+     ],
+     "q": [
+      "ប្រអប់នៅឯណា?",
+      "Où est la boite ?"
+     ],
+     "o": [
+      [
+       "ក្រោមកៅអី",
+       "sous le banc"
+      ],
+      [
+       "ក្នុងប្រហោង",
+       "dans le trou"
+      ],
+      [
+       "ក្បែរទូក",
+       "à côté de la barque"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "មុខប៉មចាស់",
+      "devant la vieille tour"
+     ],
+     "s": [
+      "ទ្វារប៉មចាក់សោ។ លើទ្វារ គេសរសេរថា កូនសោនៅកន្លែងដែលបក្សីដេក។",
+      "La porte de la tour est fermée à clé. Dessus, on a écrit : la clé est là où dorment les oiseaux."
+     ],
+     "q": [
+      "កូនសោនៅឯណា?",
+      "Où est la clé ?"
+     ],
+     "o": [
+      [
+       "ក្នុងសំបុកបក្សី",
+       "dans un nid d'oiseau"
+      ],
+      [
+       "ក្រោមខ្សាច់",
+       "sous le sable"
+      ],
+      [
+       "ក្នុងសមុទ្រ",
+       "dans la mer"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "មាត់ទឹកសាប",
+      "au bord de la source"
+     ],
+     "s": [
+      "ទឹកនេះថ្លាណាស់ តែគ្មានសត្វណាមកផឹកទេ។",
+      "Cette eau est très claire, mais aucun animal ne vient la boire."
+     ],
+     "q": [
+      "គួរធ្វើយ៉ាងម៉េច?",
+      "Que vaut-il mieux faire ?"
+     ],
+     "o": [
+      [
+       "កុំផឹកទឹកនេះ",
+       "ne pas boire cette eau"
+      ],
+      [
+       "ផឹកឲ្យច្រើន",
+       "en boire beaucoup"
+      ],
+      [
+       "យកទៅដាំបាយ",
+       "s'en servir pour cuire le riz"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nulle",
+   "way": "exp",
+   "name": [
+    "កោះដែលគ្មានលើផែនទី",
+    "L'île absente des cartes"
+   ],
+   "desc": "Aucune carte ne la montre. Toi, tu l'as vue.",
+   "sp": [
+    {
+     "n": [
+      "ក្នុងព្រៃ",
+      "dans la forêt"
+     ],
+     "s": [
+      "សត្វនេះមានស្លាបតូចពេក ដូច្នេះវាហើរមិនរួចទេ។",
+      "Cet animal a des ailes trop petites, donc il ne peut pas voler."
+     ],
+     "q": [
+      "ហេតុអ្វីវាហើរមិនរួច?",
+      "Pourquoi ne peut-il pas voler ?"
+     ],
+     "o": [
+      [
+       "ព្រោះស្លាបវាតូចពេក",
+       "parce que ses ailes sont trop petites"
+      ],
+      [
+       "ព្រោះវាឈឺជើង",
+       "parce qu'il a mal à la patte"
+      ],
+      [
+       "ព្រោះវាខ្លាចទឹក",
+       "parce qu'il a peur de l'eau"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ក្បែរផ្កា",
+      "près des fleurs"
+     ],
+     "s": [
+      "ផ្កានេះរីកតែពេលយប់។ ពេលថ្ងៃ វាបិទវិញ។",
+      "Cette fleur ne s'ouvre que la nuit. Le jour, elle se referme."
+     ],
+     "q": [
+      "គួរមកមើលផ្កាពេលណា?",
+      "Quand faut-il venir voir la fleur ?"
+     ],
+     "o": [
+      [
+       "ពេលយប់",
+       "la nuit"
+      ],
+      [
+       "ពេលថ្ងៃ",
+       "le jour"
+      ],
+      [
+       "ពេលណាក៏បាន",
+       "n'importe quand"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "កណ្ដាលវាល",
+      "au milieu de la plaine"
+     ],
+     "s": [
+      "មានថ្មប្រាំពីរដាក់ជារង្វង់។ ថ្មទីប្រាំពីរបាក់ហើយ។",
+      "Il y a sept pierres en cercle. La septième est cassée."
+     ],
+     "q": [
+      "ថ្មល្អនៅសល់ប៉ុន្មាន?",
+      "Combien de pierres entières reste-t-il ?"
+     ],
+     "o": [
+      [
+       "ប្រាំមួយ",
+       "six"
+      ],
+      [
+       "ប្រាំពីរ",
+       "sept"
+      ],
+      [
+       "មួយ",
+       "une"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "លើខ្សាច់ស",
+      "sur le sable blanc"
+     ],
+     "s": [
+      "អណ្ដើកមួយដើរយឺតៗទៅរកទឹក។ ក្រោយវា មានពងច្រើនណាស់។",
+      "Une tortue marche lentement vers l'eau. Derrière elle, il y a beaucoup d'œufs."
+     ],
+     "q": [
+      "គួរធ្វើយ៉ាងម៉េច?",
+      "Que vaut-il mieux faire ?"
+     ],
+     "o": [
+      [
+       "កុំប៉ះពងអណ្ដើក",
+       "ne pas toucher aux œufs"
+      ],
+      [
+       "យកពងទៅញ៉ាំ",
+       "emporter les œufs pour les manger"
+      ],
+      [
+       "ចាប់អណ្ដើកដាក់លើសំពៅ",
+       "mettre la tortue à bord"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "តាមផ្លូវតូច",
+      "sur le petit chemin"
+     ],
+     "s": [
+      "សំឡេងទឹកឮកាន់តែខ្លាំង។ ប្រហែលជាមានទឹកជ្រោះនៅខាងមុខ។",
+      "Le bruit de l'eau est de plus en plus fort. Il y a peut-être une cascade devant."
+     ],
+     "q": [
+      "នៅខាងមុខ ប្រហែលជាមានអ្វី?",
+      "Qu'y a-t-il devant, sans doute ?"
+     ],
+     "o": [
+      [
+       "ទឹកជ្រោះ",
+       "une cascade"
+      ],
+      [
+       "ភ្នំភ្លើង",
+       "un volcan"
+      ],
+      [
+       "ទីផ្សារ",
+       "un marché"
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ក្រោមដើមឈើធំ",
+      "sous le grand arbre"
+     ],
+     "s": [
+      "លើដើមឈើ មានឈ្មោះពីរ។ ឈ្មោះមួយស្ទើរតែបាត់ហើយ។",
+      "Sur l'arbre, il y a deux noms. L'un a presque disparu."
+     ],
+     "q": [
+      "ឈ្មោះទាំងពីរនៅឯណា?",
+      "Où sont les deux noms ?"
+     ],
+     "o": [
+      [
+       "លើដើមឈើ",
+       "sur l'arbre"
+      ],
+      [
+       "លើថ្ម",
+       "sur une pierre"
+      ],
+      [
+       "ក្នុងសៀវភៅ",
+       "dans un livre"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "sketch": [
+  [
+   "g_sea_turtle",
+   "វាមានស្នូករឹងនៅលើខ្នង",
+   "elle a une carapace dure sur le dos",
+   "la tortue"
+  ],
+  [
+   "w_crab",
+   "វាដើរចំហៀង ហើយមានដង្កៀបពីរ",
+   "il marche de côté et a deux pinces",
+   "le crabe"
+  ],
+  [
+   "g_octopus",
+   "វាមានដៃប្រាំបី ហើយគ្មានឆ្អឹងទេ",
+   "elle a huit bras et pas d'os",
+   "la pieuvre"
+  ],
+  [
+   "g_seagull",
+   "វាហើរលើទឹក ហើយស៊ីត្រី",
+   "elle vole au-dessus de l'eau et mange du poisson",
+   "la mouette"
+  ],
+  [
+   "g_palm_tree",
+   "វាខ្ពស់ ហើយមានផ្លែធំៗនៅលើកំពូល",
+   "il est haut, avec de gros fruits au sommet",
+   "le cocotier"
+  ],
+  [
+   "g_jellyfish",
+   "ខ្លួនវាថ្លា ហើយប៉ះវាឈឺណាស់",
+   "son corps est transparent, et la toucher fait très mal",
+   "la méduse"
+  ]
+ ],
+ "bargain": [
+  {
+   "o": [
+    [
+     "ខ្ញុំទិញច្រើន ចុះថ្លៃបន្តិចបានទេ?",
+     "J'en prends beaucoup, vous pouvez baisser un peu ?"
+    ],
+    [
+     "ថ្លៃពេក! ខ្ញុំមិនចូលចិត្តអ្នកទេ!",
+     "C'est trop cher ! Je ne vous aime pas !"
+    ],
+    [
+     "ខ្ញុំគ្មានសំពៅទេ។",
+     "Je n'ai pas de navire."
+    ]
+   ]
+  },
+  {
+   "o": [
+    [
+     "ធុងនេះចាស់បន្តិចហើយ។",
+     "Ce tonneau est déjà un peu vieux."
+    ],
+    [
+     "ធុងនេះល្អជាងគេ!",
+     "Ce tonneau est le meilleur de tous !"
+    ],
+    [
+     "ខ្ញុំចង់ទិញតាមតម្លៃនេះ។",
+     "Je veux l'acheter à ce prix-là."
+    ]
+   ]
+  },
+  {
+   "o": [
+    [
+     "ពេលខ្ញុំត្រឡប់មកវិញ ខ្ញុំនឹងទិញពីអ្នកទៀត។",
+     "À mon retour, je rachèterai chez vous."
+    ],
+    [
+     "ខ្ញុំនឹងមិនមកទីនេះទៀតទេ។",
+     "Je ne reviendrai plus jamais ici."
+    ],
+    [
+     "ខ្ញុំមិនដឹងថាខ្ញុំចង់បានអ្វីទេ។",
+     "Je ne sais pas ce que je veux."
+    ]
+   ]
+  }
+ ],
+ "ask": {
+  "v": "f",
+  "s": [
+   "ទៅមុខពីរថ្ងៃ ហើយមើលទៅខាងស្ដាំ។ បើឃើញប៉មចាស់ នោះហើយជាកោះ។",
+   "Avancez pendant deux jours, et regardez à droite. Si vous voyez une vieille tour, c'est l'île."
+  ],
+  "q": [
+   "កោះនៅខាងណា?",
+   "De quel côté est l'île ?"
+  ],
+  "o": [
+   [
+    "ខាងស្ដាំ",
+    "à droite"
+   ],
+   [
+    "ខាងឆ្វេង",
+    "à gauche"
+   ],
+   [
+    "នៅក្រោយយើង",
+    "derrière nous"
+   ]
+  ]
+ },
+ "letter": {
+  "v": "m",
+  "s": [
+   "ផ្ទះនៅស្ងប់ស្ងាត់ណាស់។ ទៀននៅតែភ្លឺរៀងរាល់យប់។ កុំបារម្ភអី។ សូមសរសេរមកប្រាប់យើងថា អ្នកឃើញអ្វីខ្លះ។",
+   "La maison est bien calme. La bougie brule toujours, chaque nuit. Ne t'inquiète pas. Écris-nous pour raconter ce que tu vois."
+  ],
+  "who": {
+   "A": "Gryan Stoutmantle",
+   "H": "Thork"
+  },
+  "o": [
+   [
+    "ខ្ញុំមកដល់ដោយសុវត្ថិភាពហើយ។ ខ្ញុំនឹកផ្ទះណាស់។",
+    "Je suis bien arrivé. La maison me manque beaucoup."
+   ],
+   [
+    "ខ្ញុំមិនស្គាល់អ្នកទេ។",
+    "Je ne vous connais pas."
+   ],
+   [
+    "សំបុត្រនេះថ្លៃប៉ុន្មាន?",
+    "Combien coute cette lettre ?"
+   ]
+  ]
+ },
+ "missions": [
+  {
+   "id": "ear",
+   "txt": "Réponds juste à 6 questions d'écoute en mer",
+   "n": 6
+  },
+  {
+   "id": "win",
+   "txt": "Gagne un combat naval",
+   "n": 1
+  },
+  {
+   "id": "dry",
+   "txt": "Passe un jour de grain sans une erreur",
+   "n": 1
+  },
+  {
+   "id": "isle",
+   "txt": "Fouille deux lieux d'une île",
+   "n": 2
+  },
+  {
+   "id": "log",
+   "txt": "Complète une page du journal de bord sans une erreur",
+   "n": 1
+  }
+ ],
+ "ranks": [
+  {
+   "p": 0,
+   "name": "Mousse",
+   "km": "កូនសំពៅ"
+  },
+  {
+   "p": 5,
+   "name": "Matelot",
+   "km": "នាវិក"
+  },
+  {
+   "p": 10,
+   "name": "Quartier-maitre",
+   "km": "មេនាវិក"
+  },
+  {
+   "p": 15,
+   "name": "Second",
+   "km": "នាយរង"
+  },
+  {
+   "p": 20,
+   "name": "Capitaine",
+   "km": "នាយនាវា"
+  }
+ ],
+ "ways": [
+  {
+   "id": "cor",
+   "name": "Corsaire",
+   "icon": "pirateflag",
+   "col": "#8f86b8",
+   "desc": "Un combat gagné peut finir par une prise.",
+   "base": "En traversée, après un combat gagné, tu choisis une des trois caisses de l'ennemi : 3 bois, 2 pierres ou 2 fers.",
+   "ship": "Voiles sombres.",
+   "t2": [
+    {
+     "k": "a",
+     "name": "Bordée",
+     "icon": "g_cannon",
+     "txt": "Trois bonnes réponses d'affilée au combat : l'ennemi perd 2 crans de plus."
+    },
+    {
+     "k": "b",
+     "name": "Éperon",
+     "icon": "e_target",
+     "txt": "Au combat, ta première bonne réponse retire 2 crans. Mais chaque erreur coute 10 de coque en plus."
+    }
+   ]
+  },
+  {
+   "id": "exp",
+   "name": "Explorateur",
+   "icon": "g_compass",
+   "col": "#5fbf8a",
+   "desc": "Une île de plus, que toi seul vois.",
+   "base": "Chaque traversée passe devant une seconde île, absente de toutes les cartes.",
+   "ship": "Voiles vertes.",
+   "t2": [
+    {
+     "k": "a",
+     "name": "Vent choisi",
+     "icon": "g_whirlwind",
+     "txt": "Avant de partir, tu ranges toi-même les cinq jours, et tu vois les vents."
+    },
+    {
+     "k": "b",
+     "name": "Carnet de croquis",
+     "icon": "w_quill_scroll",
+     "txt": "Une fois par jour, décris une plante ou un animal en khmer : 150 milles."
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "name": "Négociant",
+   "icon": "coins",
+   "col": "#e0a04a",
+   "desc": "Un comptoir à ton nom dans chaque port.",
+   "base": "Chaque jour, trois clients passent à ton comptoir. Comprends ce qu'ils veulent : 15 pièces d'argent par client content.",
+   "ship": "Voiles couleur de safran.",
+   "t2": [
+    {
+     "k": "a",
+     "name": "Marchandage",
+     "icon": "e_speech",
+     "txt": "Au départ, un marchand du quai te vend 1 ration et 15 points de coque. Chaque bon argument en khmer fait baisser son prix."
+    },
+    {
+     "k": "b",
+     "name": "Cargaison fragile",
+     "icon": "g_locked_chest",
+     "txt": "La prime double. Mais chaque coup sur la coque casse une caisse : −20 % de prime."
+    }
+   ]
+  }
+ ],
+ "legs": [
+  {
+   "id": "1",
+   "place": {
+    "A": "Auberdine",
+    "H": "Îles de l'Écho"
+   },
+   "code": "Escale 1",
+   "title": "Les uns et les autres",
+   "art": {
+    "A": "Sombrivage",
+    "H": "Durotar"
+   },
+   "foe": {
+    "name": "Contrebandiers sans pavillon",
+    "km": "អ្នករត់ពន្ធ"
+   },
+   "canon": {
+    "A": "Auberdine est le port des elfes de la nuit, en Sombrivage. Son phare guide les navires venus des Royaumes de l'Est.",
+    "H": "Les îles de l'Écho sont au large de Durotar. Le sorcier Zalazane en a chassé les trolls Sombrelances, qui vivent en exil juste en face."
+   },
+   "own": {
+    "A": "La gardienne qui attend ton navire, et la première croix de la carte.",
+    "H": "La pêcheuse qui attend ton navire, et la première croix de la carte."
+   }
+  }
+ ]
+}

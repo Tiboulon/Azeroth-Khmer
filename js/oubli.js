@@ -3,7 +3,7 @@
 // on la complète en khmer, et le bâtiment revient au niveau qu'il avait, sans rien repayer. La Maison, elle, a brulé la première nuit : on la rebâtit pièce par pièce (c.home).
 // Réglages : « signs » et « home » de data/ng/ng.json. Textes : scènes cachées sg_*, hm* et hn* de data/ng/story.json. Dessins : js/rvart.js.
 import { $, $$, esc, shuffle, sfx, speak, voiceEnd, hasAudio, translit, trSyl } from './core.js';
-import { D, saveLocal, levelOf, bLevel, fac, money, canAfford } from './game.js';
+import { D, saveLocal, levelOf, bLevel, fac, money, canAfford, topped } from './game.js';
 import { scenes } from './ng.js';
 import { frame, shut, msg, shake } from './craft.js';
 import { clusters } from './bastion.js';
@@ -95,7 +95,7 @@ const nextPart = c => PARTS()[homeOf(c).n];
 export const partReady = c => { const p = homeOn(c) && nextPart(c); return !!p && UI.after(c, p.after) && canAfford(c, p.cost); };
 export const guestReady = c => homeOn(c) && done(c) && !!fin(c) && !homeOf(c).end;   // la maison est finie, l'histoire aussi : la deuxième chambre a quelqu'un
 export const nightReady = c => homeOn(c) && homeOf(c).n > 0 && homeOf(c).d !== day();
-const nightTxt = c => levelOf(c.xp).level >= 60 ? money(homeOf(c).n * H().cp) : `${homeOf(c).n * H().rest} % d'un niveau en repos`;
+const nightTxt = c => topped(c) ? money(homeOf(c).n * H().cp) : `${homeOf(c).n * H().rest} % d'un niveau en repos`;
 export function homeTile(c) {
   if (!c.ng || !H()) return ''; const h = homeOf(c), N = PARTS().length, on = homeOn(c);
   return `<button class="hmt ${on ? '' : 'off'}" data-bld="home">${homeSVG(on ? h.n : 0, artFin(c), 'm')}<span class="pshade"></span><span class="hmtx"><b>La Maison</b><small>${!on ? `Un terrain t'attend après ${esc(gateTxt(H().open))}` : guestReady(c) ? 'Quelqu\'un est à la porte' : partReady(c) ? `À bâtir : ${esc(nextPart(c).name.toLowerCase())}` : done(c) ? (nightReady(c) ? 'Finie. Tu peux y dormir' : 'Finie') : `${h.n} pièce${h.n > 1 ? 's' : ''} sur ${N}`}</small></span>${partReady(c) || guestReady(c) ? '<em class="bnew upn">▲</em>' : ''}</button>`;
@@ -108,7 +108,7 @@ export function homeHTML(c) {
     ${guestReady(c) ? `<button class="crybar" data-guest>${bare('g_candle_light', '#ffcf6a', 34)}<span class="grow"><span class="small muted">La deuxième chambre</span><b>Quelqu'un est à la porte</b></span><i class="chev">›</i></button>` : ''}
     ${p ? `<div class="panel upcard"><div class="grow"><span class="small muted">Pièce ${h.n + 1} sur ${N}</span><br><b>${esc(p.name)}</b> <span class="km">${p.km}</span></div>${UI.need(c, p.cost)}<button class="btn block" data-hpart ${open && canAfford(c, p.cost) ? '' : 'disabled'}>Bâtir</button>${open ? '' : `<p class="small" style="color:var(--gold);margin:8px 0 0">Après ${esc(gateTxt(p.after))}.</p>`}</div>` : ''}
     ${h.n ? `<button class="crybar ${nightReady(c) ? '' : 'dn'}" data-night ${nightReady(c) ? '' : 'disabled'}>${bare('w_moon', '#b9c8ff', 34)}<span class="grow"><b>${nightReady(c) ? 'Passer la nuit' : 'Tu y as dormi aujourd\'hui'}</b><span class="small muted">${nightReady(c) ? `+${nightTxt(c)}` : 'Reviens demain'}</span></span></button>` : ''}
-    ${h.n ? `<h3>Ce que tu as bâti</h3><div class="hmls">${PARTS().slice(0, h.n).map((x, i) => `<button data-hm="${i + 1}"><b>${esc(x.name)}</b><span class="km">${x.km}</span><i class="chev">›</i></button>`).join('')}${h.end ? `<button data-hm="${fin(c)}"><b>La deuxième chambre</b><span class="km">បន្ទប់ទីពីរ</span><i class="chev">›</i></button>` : ''}</div><p class="small muted center">Touche une pièce pour revivre le jour où tu l'as bâtie. Chaque pièce ajoute ${levelOf(c.xp).level >= 60 ? money(H().cp) : `${H().rest} % d'un niveau`} à tes nuits ici.</p>` : ''}`}`;
+    ${h.n ? `<h3>Ce que tu as bâti</h3><div class="hmls">${PARTS().slice(0, h.n).map((x, i) => `<button data-hm="${i + 1}"><b>${esc(x.name)}</b><span class="km">${x.km}</span><i class="chev">›</i></button>`).join('')}${h.end ? `<button data-hm="${fin(c)}"><b>La deuxième chambre</b><span class="km">បន្ទប់ទីពីរ</span><i class="chev">›</i></button>` : ''}</div><p class="small muted center">Touche une pièce pour revivre le jour où tu l'as bâtie. Chaque pièce ajoute ${topped(c) ? money(H().cp) : `${H().rest} % d'un niveau`} à tes nuits ici.</p>` : ''}`}`;
 }
 export function wireHome(c, redraw) {
   const h = homeOf(c);
@@ -119,7 +119,7 @@ export function wireHome(c, redraw) {
   $('[data-guest]')?.addEventListener('click', async () => { h.end = 1; saveLocal(); await UI.play(c, 'hm' + fin(c)); redraw(); });
   $$('[data-hm]').forEach(b => b.onclick = async () => { await UI.play(c, 'hm' + b.dataset.hm); redraw(); });
   $('[data-night]')?.addEventListener('click', () => {
-    if (!nightReady(c)) return; const L = scenes(c, 'hn' + (artFin(c) || '0')).beats; let i = Math.random() * L.length | 0; if (i === h.ln) i = (i + 1) % L.length; const b = L[i], top = levelOf(c.xp).level >= 60; h.ln = i; h.d = day();
+    if (!nightReady(c)) return; const L = scenes(c, 'hn' + (artFin(c) || '0')).beats; let i = Math.random() * L.length | 0; if (i === h.ln) i = (i + 1) % L.length; const b = L[i], top = topped(c); h.ln = i; h.d = day();
     let got; if (top) { const cu = h.n * H().cp; c.copper += cu; got = `+${money(cu)}`; } else { const r = UI.rest(c, h.n * H().rest / 100); got = r ? `+${r.toLocaleString('fr-FR')} XP de repos` : 'Ta réserve de repos est déjà pleine'; } saveLocal(); sfx('epic');
     frame({ b: '#ffb04a' }, 'Au matin', `<div class="hmart hmbig">${homeSVG(h.n, artFin(c), 'n')}</div><div class="sgpl col dark"><div class="sgmm">${heard(c, b) ? `<button class="say sm" data-say aria-label="Réécouter">${bare('speaker', '#ffd24a', 22)}</button>` : ''}${kmHTML(b.km, { translit: !!c.opts.translit && !hard(c) })}</div>${hard(c) ? '' : `<p data-trtxt>${esc(b.fr)}</p>`}</div><p class="center" style="color:var(--gold)"><b>${got}</b></p><button class="btn block" data-in>Se lever</button>`, () => { shut(); redraw(); });
     $('[data-in]').onclick = () => { shut(); redraw(); }; $('[data-say]')?.addEventListener('click', () => say(c, b)); setTimeout(() => $('[data-in]') && say(c, b), 500);
