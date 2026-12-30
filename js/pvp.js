@@ -249,8 +249,6 @@ export function squads(c, bg, comp = pickComp()) {
   // au-dessus de l'équipement normal de son niveau, elle suit de moins près : une belle pièce doit toujours aider
   const flat = x => x > 100 ? 100 + (x - 100) * GEAR_HI : x, gx = Math.max(0, gear - 20), g0 = Math.max(100, 10.7 * budgetOf(Math.max(4, L - 3)) - 20);
   const gearK = 1 + GEAR_K * (gx <= g0 ? flat(gx) : flat(g0) + (gx - g0) * GEAR_OVER);
-  // les recrues aussi : seulement ce qui dépasse l'équipement normal de ton niveau
-  const worn = party.reduce((a, r) => a + itemsSum(c, r), 0) / 2, recK = 1 + Math.min(REC_MAX, REC_K * Math.max(0, worn - recBase(L)));
   const luck = .82 + Math.random() * .36; // chaque manche, l'escouade adverse est plus ou moins en forme
   // Escouade adverse : 3 combattants de l'autre faction, tirés comme des recrues.
   // Elle se renforce avec ton rang et avec la qualité de tes propres recrues (appariement).
@@ -260,7 +258,7 @@ export function squads(c, bg, comp = pickComp()) {
   const foes = comp.map(role => {
     let r; for (let i = 0; i < 60; i++) { r = rollCandidate(other); if (recruitInfo(r).S.role === role) break; }
     r.q = foeQ; r.id = 'f' + Math.random().toString(36).slice(2, 9);
-    const u = recruitUnit(c, r); const k = FOE_BASE * mult * (TIER_K[tier] ?? 1) * gearK * recK * luck * (1 + ours * .015) * (COMP_K[comp.join()] ?? 1);
+    const u = recruitUnit(c, r); const k = FOE_BASE * mult * (TIER_K[tier] ?? 1) * gearK * luck * (1 + ours * .015) * (COMP_K[comp.join()] ?? 1);
     return { ...u, side: 1, name: `${r.name} (${recruitInfo(r).K.name})`, max: Math.round(u.max * k), hp: Math.round(u.max * k), atk: u.atk * k, res: tier * 3 };
   });
   return { allies, foes };
@@ -270,8 +268,7 @@ export function squads(c, bg, comp = pickComp()) {
 const TIER_K = globalThis.__tierK ?? [1, .83, .69, .61];
 // au-delà de 100 points d'équipement : pente réglée sur des parties jouées jusqu'au bout (55 à 75 % de manches gagnées, du niveau 35 aux raids)
 const GEAR_HI = globalThis.__gearHi ?? .8;
-const GEAR_OVER = globalThis.__gearOv ?? .55, RES_W = globalThis.__resW ?? .5, REC_K = globalThis.__recK ?? .0005, REC_MAX = globalThis.__recM ?? .08;
-const itemsSum = (c, r) => Object.entries(recruitStats(c, r)).reduce((a, [s, v]) => a + (s === 'res' ? v / 2 : v), 0), recBase = L => Math.round(budgetOf(Math.max(4, L - 6)) * 10);
+const GEAR_OVER = globalThis.__gearOv ?? .55, RES_W = globalThis.__resW ?? .5;   // l'équipement des recrues, lui, ne renforce jamais l'escouade d'en face : les équiper aide toujours
 const FOE_BASE = globalThis.__foeBase ?? 1.4, GEAR_K = globalThis.__gearK ?? .0025;
 // une victoire ~160 d'honneur ; chaque scène gagnée compte, même dans la défaite
 export const honorFor = (win, scenes) => (win ? 120 : 30) + 20 * scenes;

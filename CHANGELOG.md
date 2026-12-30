@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.157.1 — Tes recrues, toujours plus fortes
+*30 décembre 2026*
+
+- Champs de bataille : l'équipement de tes recrues ne renforce plus du tout l'escouade d'en face. Chaque belle pièce que tu leur offres aide vraiment.
+
 ## 0.157.0 — L'arsenal de l'intendant
 *30 décembre 2026*
 
