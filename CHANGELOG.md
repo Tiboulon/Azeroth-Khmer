@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.150.1 — Relire le khmer à plusieurs
+*30 décembre 2026*
+
+- La page de relecture du khmer s'ouvre maintenant à tout le monde, en français ou en anglais, sans compte.
+- Les textes sont rangés par sujets de la vie courante. Chacun coche les phrases qui sonnent mal, puis envoie ses remarques.
+
 ## 0.150.0 — Les lettres perdues
 *30 décembre 2026*
 

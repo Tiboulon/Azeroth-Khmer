@@ -237,7 +237,15 @@ def hardcore():
     for a, b in K['ui'].items():
         yield re.sub('<[^>]+>', '', b), a, 'Menus'
     for a, b in K['rx']:
-        yield re.sub('<[^>]+>', '', b), re.sub(r'\\|\^|\$$|\(\?:|\)\?|\?:', '', a).replace('(d+)', '…').replace('(.+)', '…'), 'Menus'
+        yield re.sub('<[^>]+>', '', b), plain(a), 'Menus'
+
+
+def plain(r):   # un motif de recherche rendu lisible : « (\d+) bonnes? réponses? » → « … bonnes réponses »
+    r = re.sub(r'<[^>]+>', '', r).strip('^$')
+    r = re.sub(r'\(\?:([^()]*)\)\??', lambda m: m[1].split('|')[0], r)
+    r = re.sub(r'\((?!\?)([^()]*)\)\??', lambda m: '…' if re.search(r'[\\.+*\[]', m[1]) else m[1].replace('|', ' / '), r)
+    r = re.sub(r'\\[dwsS][+*]?|\[[^\]]*\][+*]?|\.[+*]\??', lambda m: ' ' if m[0].startswith('\\s') else '…', r)
+    return re.sub(r'\\(.)', r'\1', re.sub(r'(?<=[a-zé])\?| \?(?=%)', lambda m: ' ' if m[0][0] == ' ' else '', r)).strip()
 
 
 lots('mer', 'ដំណើរតាមសមុទ្រ', "L'acte 3 : la mer", mer())
@@ -362,8 +370,130 @@ group('phrase', 'ឃ្លា', "Phrases d'exercices", [x for u in reversed(UNIT
 group('donjonH', 'សំណួរប្រយុទ្ធថ្មី (Hardcore)', 'Questions de donjon du mode Hardcore', DJ[1])
 group('story', 'រឿង (Hardcore)', 'Récits du mode Hardcore', stories(), 12)
 group('menu', 'ម៉ឺនុយ (Hardcore)', 'Menus du mode Hardcore', hardcore(), 20)
+
+
+# ---------- Rangement par sujets de la vie courante : la page est lue par des gens qui ne connaissent pas le jeu ----------
+EN = json.load(open(os.path.join(ROOT, 'tools/relecture_en.json'), encoding='utf-8'))   # sens français → anglais
+PARTS = [['La vie de tous les jours', 'Everyday life', 'ជីវិតប្រចាំថ្ងៃ'], ['Des histoires', 'Stories', 'រឿង'], ['Le reste', 'Everything else', 'ផ្សេងទៀត']]
+TOPICS = [   # identifiant, dessin, partie, titres, explication
+    ('me', '👋', 0, 'Se présenter, la famille', 'Introductions and family', 'ណែនាំខ្លួន និងគ្រួសារ', 'Le nom, l\'âge, le pays, les parents, les enfants, le caractère.', 'Name, age, country, parents, children, personality.'),
+    ('food', '🍲', 0, 'Manger, cuisiner, le marché', 'Food, cooking, the market', 'ម្ហូប និងផ្សារ', 'Commander, faire une recette, acheter, discuter un prix.', 'Ordering, following a recipe, shopping, bargaining.'),
+    ('city', '🛵', 0, 'Se déplacer, voyager', 'Getting around and travel', 'ធ្វើដំណើរ', 'Demander son chemin, prendre le bus, partir en vacances.', 'Asking the way, taking the bus, going on holiday.'),
+    ('clothes', '☔', 0, 'Vêtements, temps, nature', 'Clothes, weather, nature', 'សម្លៀកបំពាក់ និងធម្មជាតិ', 'S\'habiller, parler du temps, des animaux et des plantes.', 'Getting dressed, talking about weather, animals and plants.'),
+    ('day', '⏰', 0, 'La journée, la maison', 'Daily life and home', 'មួយថ្ងៃៗ និងផ្ទះ', 'L\'heure, les habitudes, les pièces, les travaux.', 'Time, habits, rooms, repairs.'),
+    ('health', '🩺', 0, 'La santé', 'Health', 'សុខភាព', 'Dire où on a mal, voir un médecin, se soigner.', 'Saying where it hurts, seeing a doctor, getting better.'),
+    ('work', '💼', 0, 'Études, travail, projets', 'Studies, work, plans', 'ការសិក្សា និងការងារ', 'L\'école, le métier, les collègues, l\'avenir.', 'School, jobs, colleagues, the future.'),
+    ('news', '📰', 0, 'Souvenirs et nouvelles', 'Memories and news', 'អនុស្សាវរីយ៍ និងព័ត៌មាន', 'Raconter son enfance, parler du journal, donner son avis.', 'Childhood memories, newspapers, opinions.'),
+    ('mail', '✉️', 1, 'Lettres et petites histoires', 'Letters and short stories', 'សំបុត្រ និងរឿងខ្លី', 'Des lettres drôles, des rumeurs, des histoires courtes suivies d\'une question. Ceux qui écrivent sont des personnages imaginaires.', 'Funny letters, rumours, and short stories followed by a question. The people writing are imaginary characters.'),
+    ('bros', '🕯️', 1, 'L\'histoire des deux frères', 'The story of the two brothers', 'រឿងបងប្អូនពីរនាក់', 'La grande histoire du jeu, à lire dans l\'ordre. Une nuit, un village brule. Le plus jeune des deux frères a oublié qu\'il a un grand frère. Le grand frère, lui, perd ses mots un par un. Il a écrit douze lettres. (Selon le joueur, ce sont aussi des sœurs.)', 'The main story of the game, to be read in order. One night, a village burns. The younger brother has forgotten that he has a big brother. The big brother is losing his words one by one. He wrote twelve letters. (Depending on the player, they can also be sisters.)'),
+    ('sea', '⛵', 1, 'La vie en mer', 'Life at sea', 'ជីវិតលើសមុទ្រ', 'Un équipage traverse la mer : les ordres, la météo, les iles, le troc.', 'A crew crosses the sea: orders, weather, islands, trading.'),
+    ('tales', '🐉', 1, 'Récits d\'aventure', 'Adventure tales', 'រឿងផ្សងព្រេង', 'Des guerriers, des monstres, des légendes. Ici, il y a beaucoup de noms inventés : regarde seulement si les phrases sont naturelles.', 'Warriors, monsters, legends. There are many invented names here: just check that the sentences sound natural.'),
+    ('games', '🎲', 2, 'Mots et phrases des mini-jeux', 'Words and sentences from mini-games', 'ពាក្យក្នុងល្បែង', 'Des mots seuls, des devinettes, des consignes, des petites répliques.', 'Single words, riddles, instructions, short lines.'),
+    ('exam', '📝', 2, 'Examens de khmer', 'Khmer exams', 'ប្រឡងភាសាខ្មែរ', 'Des dialogues et des documents, avec leurs questions.', 'Dialogues and documents, with their questions.'),
+    ('menu', '📱', 2, 'Boutons et menus', 'Buttons and menus', 'ប៊ូតុង និងម៉ឺនុយ', 'Les petits textes de l\'application. « #1 » ou « … » est un nombre ou un nom ajouté par le jeu.', 'Short texts from the app. "#1" or "…" is a number or a name added by the game.')]
+UNIT = {'A1-0': 'me', 'A1-1': 'me', 'A1-2': 'me', 'A1-3': 'food', 'A1-4': 'city', 'A1-5': 'clothes', 'A1-6': 'day', 'A1-7': 'day', 'A1-8': 'health', 'A1-9': 'city', 'A1-10': 'work',
+        **{f'{p}-{n:02d}': t for p in ('A2', 'L') for n, t in enumerate(('work', 'news', 'day', 'me', 'work', 'food', 'health', 'news', 'food', 'city', 'work', 'clothes'), 1)},
+        **{f'NG-{n:02d}': t for n, t in enumerate(('me', 'me', 'food', 'city', 'clothes', 'day', 'day', 'health', 'city', 'work'), 1)}}
+SEC = {'phr': ('Phrases', 'Sentences'), 'dlg': ('Dialogues', 'Dialogues'), 'txt': ('Petits textes', 'Short texts'), 'ask': ('Phrases à comprendre', 'Sentences to understand'), 'ans': ('Questions et réponses', 'Questions and answers'),
+       'say': ('Des personnages parlent', 'Characters speaking'), 'dish': ('Noms de plats et d\'ingrédients', 'Names of dishes and ingredients'), 'cook': ('Recettes, étape par étape', 'Recipes, step by step'), 'shop': ('Discuter un prix', 'Bargaining'),
+       'army': ('Des soldats ont faim', 'Hungry soldiers'), 'cure': ('Chez le docteur', 'At the doctor\'s'), 'tail': ('Chez le couturier', 'At the tailor\'s'), 'way': ('Donner le chemin', 'Giving directions'), 'trip': ('Récits de voyage', 'Travel stories'),
+       'lost': ('Lettres perdues', 'Lost letters'), 'pen': ('Correspondance', 'Exchanging letters'), 'book': ('Histoires et questions', 'Stories and questions'), 'mem': ('Ils racontent leur passé', 'They talk about their past'),
+       'tale': ('Récits', 'Tales'), 'obj': ('Objets anciens', 'Old objects'), 'gram': ('Phrases à transformer', 'Sentences to change'), 'word': ('Mots seuls', 'Single words'), 'line': ('Répliques et consignes', 'Short lines and instructions'), 'ui': ('Boutons et menus', 'Buttons and menus')}
+CTX = {   # d'où vient la phrase, en mots simples
+    '': ('', ''), 'x': ('Fausse réponse d\'un quiz, faite exprès : vérifie seulement la langue', 'Wrong quiz answer, on purpose: only check the language'), 'a': ('Réponse d\'un quiz', 'Quiz answer'), 'q': ('Question d\'un quiz', 'Quiz question'),
+    'ask': ('Phrase, puis la question posée dessus', 'Sentence, then the question about it'), 'ans': ('Une question, puis sa réponse', 'A question, then its answer'), 'doc': ('Document', 'Document'), 'dlg': ('Dialogue', 'Dialogue'), 'say': ('Un personnage parle', 'A character is speaking'),
+    'step': ('Étape d\'une recette', 'A step in a recipe'), 'dish': ('Nom d\'un plat', 'Name of a dish'), 'food': ('Aliment', 'Food'), 'band': ('Pansement', 'Bandage'), 'sick': ('Un malade parle', 'A patient is speaking'), 'rum': ('Une rumeur', 'A rumour'), 'let': ('Lettre', 'Letter'),
+    'big': ('Le grand frère', 'The big brother'), 'you': ('Le plus jeune, qui raconte l\'histoire', 'The younger brother, who tells the story'), 'opt': ('Phrase que le joueur peut choisir', 'A line the player can choose'), 'tip': ('Conseil au joueur', 'Advice to the player'), 'nar': ('Avant la lettre', 'Before the letter'),
+    'bigl': ('Lettre du grand frère', 'Letter from the big brother'), 'mem': ('Un souvenir, en dialogue', 'A memory, as a dialogue'), 'word': ('Mot', 'Word'), 'def': ('Définition d\'un mot de la mer', 'Definition of a sea word'), 'ord': ('Ordre crié sur le bateau', 'Order shouted on the ship'), 'mot': ('Titre', 'Title'),
+    'cli': ('Un client parle', 'A customer is speaking'), 'gue': ('Devinette', 'Riddle'), 'cla': ('Règle d\'un défi', 'Rule of a challenge'), 'pag': ('Page d\'un journal intime', 'Page of a diary'), 'oth': ('Un autre personnage parle', 'Another character is speaking'), 'mono': ('Devise', 'Motto')}
+SCENE = {'Le héros': 'you', 'Le Rival': 'big', 'Conseil au joueur': 'tip', 'Réplique au choix': 'opt', 'Question': 'q', 'Bonne réponse': 'a', 'Mauvaise réponse, voulue': 'x', 'Toi, à huit ans': 'you'}
+MER = {'Mauvaise réponse, voulue': 'x', 'Bonne réponse': 'a', 'Question': 'q', 'Définition': 'def', 'Ordre crié': 'ord', 'Client': 'cli', 'Titre du jour': 'mot', 'Texte': '', 'Phrase entière': '', 'Lettre de la maison': 'let'}
+BAS = {'Lettres': ('mail', 'pen', ''), 'Livres interdits': ('mail', 'book', ''), 'Expéditions': ('city', 'trip', ''), 'Marchandage': ('food', 'shop', 'say'), 'Hôtel des ventes': ('food', 'shop', 'say'), 'Course': ('city', 'way', '')}
+
+
+def place(g, t, f, c):   # où ranger une carte : (sujet, partie du sujet, d'où elle vient)
+    u = UNIT.get(re.sub(r'^A1-0(\d)$', r'A1-\1', re.sub(r'^A1-00$', 'A1-0', c.split(' ·')[0])), '')
+    kind = ('dlg', 'dlg') if t.startswith('– ') else ('txt', 'doc')
+    if g == 'phrase':
+        return u, 'dlg' if t.startswith('– ') else 'phr', ''
+    if g == 'talk':
+        return (u, *kind)
+    if g == 'says':
+        return u, 'say', 'say'
+    if g == 'donjon':
+        return u, 'ask', 'ask' if ' → ' in f else ''
+    if g == 'donjonH':
+        return u, 'ans', 'ans'
+    if g == 'exam':
+        return ('exam', 'ans', 'ans') if '\n→ ' in t else ('exam', *kind)
+    if g == 'mail':
+        return 'mail', 'lost', next((v for k, v in (('question', 'q'), ('réponse', 'a'), ('rumeur', 'rum'), ('lettre de', 'let')) if k in c), 'say')
+    if g == 'bastion':
+        return BAS.get(c, ('games', 'line', ''))
+    if g == 'war':
+        return ('food', 'dish', 'dish') if c.startswith('Nom du plat') else ('health', 'cure', 'band') if c.startswith('Nom du bandage') else ('food', 'army', 'say')
+    if g == 'art':
+        return ('food', 'cook', 'step') if 'consigne' in c else ('health', 'cure', 'sick') if 'blessé' in c or 'docteur' in c else ('food', 'cook', '') if 'chef' in c else ('food', 'dish', 'dish' if c.startswith('Plat') else 'food')
+    if g == 'craft':
+        return {'Enchantement': ('games', 'gram', ''), 'Couture': ('clothes', 'tail', 'cli'), 'Ingénierie': ('games', 'line', '')}.get(c, ('games', 'word', 'word'))
+    if g == 'menu':
+        return 'menu', 'ui', ''
+    return {'souv': ('tales', 'mem', 'mot' if c == 'Titre de page' else 'say'), 'relics': ('tales', 'obj', ''), 'race': ('tales', 'say', 'mono' if c.startswith('Devise') else 'say')}.get(g, ('tales', 'tale', ''))
+
+
+LOTS, POOL = [], {}
+for g in groups:
+    k = g['g']
+    if k in ('lettres', 'scenes', 'mer', 'heritage'):   # ces lots ont un titre et un ordre : on les garde
+        ti, note = g['t'] if isinstance(g['t'], list) else ['', g['t']], g.get('note')
+        T, S, H = {'lettres': ('bros', 'Les douze lettres', 'The twelve letters'), 'scenes': ('bros', 'L\'histoire', 'The story'), 'mer': ('sea', 'La traversée', 'The crossing'), 'heritage': ('games', 'Devinettes et défis', 'Riddles and challenges')}[k]
+        def why(c):
+            if k == 'scenes':
+                return SCENE.get(c, 'oth')
+            if k == 'mer':
+                return MER.get(c, 'word')
+            if k == 'lettres':
+                return 'nar' if c == 'Avant la lettre' else 'mem' if c.startswith('Souvenir') else 'bigl'
+            return 'rum' if c == 'Un bruit court' else 'word' if c in ('Objet', 'Mot à graver') else 'pag' if c.startswith('Page') else 'cla' if 'contrats' in g['t'] else 'gue'
+        cs = [[t, f, EN.get(f, ''), why(c)] for t, f, c in g['c']]
+        last = LOTS[-1] if LOTS else None
+        if last and last['t'] == T and last.get('ti') and last['ti'][1] == ti[1]:   # deux versions d'une même scène, à la suite
+            last['c'] += cs
+            continue
+        LOTS.append({'t': T, 's': [S, H], 'ti': [ti[0], ti[1], EN.get(ti[1], '')], 'o': k == 'lettres', **({'note': [note if isinstance(note, str) else note[1], EN.get(note if isinstance(note, str) else note[1], '')]} if note else {}), 'c': cs})
+        continue
+    for t, f, c in g['c']:
+        T, S, w = place(k, t, f, c)
+        POOL.setdefault((T or 'tales', S), []).append([t, f, EN.get(f, ''), w])
+for T in TOPICS:
+    for S in SEC:
+        P = POOL.pop((T[0], S), [])
+        for L in ([x for x in P if x[2]], [x for x in P if not x[2]]):   # les phrases déjà traduites en anglais d'abord
+            cur, size = [], 0
+            for x in L + [None]:
+                if cur and (x is None or len(cur) >= 10 or size + len(x[0]) > 900):
+                    LOTS.append({'t': T[0], 's': list(SEC[S]), 'c': cur}); cur, size = [], 0
+                if x:
+                    cur.append(x); size += len(x[0])
+assert not POOL, list(POOL)
+def pages(l):   # une page courte : on coupe un lot titré avant une nouvelle phrase, jamais entre une question et ses réponses
+    cs, cur = [], []
+    for i, x in enumerate(l['c']):
+        if len(cur) >= 10 and x[3] not in ('a', 'x', 'q', 'opt') and len(l['c']) - i >= 4:
+            cs.append(cur); cur = []
+        cur.append(x)
+    cs.append(cur)
+    for i, c in enumerate(cs):
+        yield {**{k: v for k, v in l.items() if k != 'o'}, **({'n': f'{i + 1}/{len(cs)}'} if len(cs) > 1 else {}), 'c': c}
+
+
+rank = {T[0]: i for i, T in enumerate(TOPICS)}
+LOTS.sort(key=lambda l: (rank[l['t']], l.get('o', False)))   # l'histoire des deux frères : les scènes, puis les lettres
+LOTS = [q for l in LOTS for q in (pages(l) if l.get('ti') else [l])]
 out = os.path.join(ROOT, 'data/relecture.json')
-json.dump(groups, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-for k in dict.fromkeys(g['g'] for g in groups):
-    G = [g for g in groups if g['g'] == k]
-    print(f"{G[0]['fr']} : {sum(len(g['c']) for g in G)} cartes, {len(G)} lots")
+json.dump({'parts': PARTS, 'topics': [{'id': T[0], 'e': T[1], 'p': T[2], 'fr': T[3], 'en': T[4], 'km': T[5], 'dfr': T[6], 'den': T[7]} for T in TOPICS], 'ctx': CTX, 'lots': LOTS}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+for T in TOPICS:
+    L = [l for l in LOTS if l['t'] == T[0]]
+    n = sum(len(l['c']) for l in L)
+    print(f"{T[1]} {T[3]} : {n} textes, {len(L)} pages, {sum(bool(x[2]) for l in L for x in l['c'])} en anglais · " + ', '.join(f"{s} {sum(len(l['c']) for l in L if l['s'][0] == s)}" for s in dict.fromkeys(l['s'][0] for l in L)))
+print(sum(len(l['c']) for l in LOTS), 'textes,', len(LOTS), 'pages')

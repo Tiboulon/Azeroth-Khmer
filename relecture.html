@@ -1,134 +1,247 @@
 <!doctype html>
-<html lang="km">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ពិនិត្យភាសាខ្មែរ · Azeroth Khmer</title>
+<meta name="color-scheme" content="light">
+<title>ពិនិត្យភាសាខ្មែរ · Relire le khmer · Check the Khmer</title>
+<meta property="og:title" content="Relire le khmer · Check the Khmer">
+<meta property="og:description" content="Lis 10 phrases, coche celles qui sonnent mal. Read 10 sentences, tick the ones that sound wrong.">
 <style>
 @font-face{font-family:"Kantumruy";src:url(fonts/kantumruy-pro-khmer-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
 @font-face{font-family:"Kantumruy";src:url(fonts/kantumruy-pro-khmer-600-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC}
 @font-face{font-family:"Kantumruy";src:url(fonts/kantumruy-pro-latin-500-normal.woff2) format("woff2");font-weight:400 500;unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:"Kantumruy";src:url(fonts/kantumruy-pro-latin-700-normal.woff2) format("woff2");font-weight:600 800;unicode-range:U+0000-024F,U+2000-206F}
-:root{--bg:#f4f6ef;--card:#fff;--ink:#22301f;--soft:#66735f;--line:#d5dccb;--leaf:#2f6b3c;--leaf2:#e3eeda;--warm:#b4541a;--warm2:#fbeadd}
+:root{--bg:#f4f6ef;--card:#fff;--ink:#22301f;--soft:#5c6956;--line:#d5dccb;--leaf:#2f6b3c;--leaf2:#e3eeda;--warm:#a84a14;--warm2:#fbeadd}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 "Kantumruy",system-ui,sans-serif}
-main{max-width:600px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
-h1{font-size:1.35rem;margin:.2em 0 .3em;line-height:1.4}
-h2{font-size:1.05rem;margin:1.5em 0 .5em}
-h2 small,.fr{color:var(--soft);font-size:.82rem;font-weight:500}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 "Kantumruy",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom))}
+h1{font-size:1.4rem;margin:.2em 0 .3em;line-height:1.4}
+h2{font-size:1.05rem;margin:1.7em 0 .5em}
 p{margin:.4em 0}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+small,.s{color:var(--soft);font-size:.84rem;font-weight:500}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.big{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--leaf);color:#fff;font-weight:600;text-align:center;padding:10px 16px;margin:12px 0;line-height:1.4}
+.big small{display:block;color:inherit;opacity:.85}
+.big.alt{background:var(--card);color:var(--leaf);border:2px solid var(--leaf)}
+.big.warm{background:var(--warm)}
+input[type=text]{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff;font-size:1.1rem}
+ol{list-style:none;margin:16px 0;padding:0;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding:8px 0 8px 46px;min-height:46px}
+ol li:before{content:counter(n);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--leaf2);color:var(--leaf);font-weight:700;text-align:center;line-height:32px}
+.tp{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;min-height:68px}
+.tp>i{font-style:normal;font-size:1.7rem;width:36px;text-align:center;flex:none}
+.tp>span{flex:1;min-width:0;line-height:1.35;font-weight:600}
+.tp small{display:block;font-weight:500}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--leaf);border-radius:3px}
 .lots{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
 .lot{min-height:52px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center;font-weight:600}
 .lot.ok{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .lot.next{border:2px solid var(--warm);color:var(--warm)}
 .tl{display:grid;gap:8px}
-.tl .lot{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;text-align:left;font-weight:500}
-.tl .lot>b{flex:none;width:28px;text-align:center;font-weight:600}
-.tl .lot span{flex:1;line-height:1.45}.tl .lot small{display:block;font-size:.8rem;opacity:.75}
-.more{display:block;margin:26px 0 0;color:var(--leaf);font-weight:600;min-height:46px}
-.lnote{border-left:4px solid var(--warm);background:var(--warm2);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0}
-.lnote p{margin:.2em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-.card.bad{border-color:var(--warm);background:var(--warm2)}
-.km{white-space:pre-line;font-size:1.12rem;line-height:1.75;overflow-wrap:anywhere}
-.old{text-decoration:line-through;opacity:.6;font-size:1rem}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.b{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:.95rem}
-.b.go{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
-.b.fix{border-color:var(--warm);color:var(--warm)}
-textarea{width:100%;font:inherit;font-size:1.1rem;line-height:1.7;border:2px solid var(--warm);border-radius:10px;padding:10px;background:#fff;color:inherit;margin-top:8px}
-.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.foot>*{display:block;width:100%;max-width:568px;margin:0 auto;text-align:center;min-height:54px}
-.back{color:var(--leaf);min-height:44px;font-weight:600}
-.note{background:var(--leaf2);border-radius:12px;padding:12px 14px}
+.tl .lot{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;text-align:left}
+.tl .lot>b{flex:none;width:28px;text-align:center}
+.tl .lot span{flex:1;line-height:1.4;font-weight:500}.tl .lot small{display:block;color:inherit;opacity:.8}
+.note{background:var(--leaf2);border-radius:12px;padding:10px 14px;margin:10px 0}
+.note.w{background:var(--warm2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card.bad{border:2px solid var(--warm);background:var(--warm2);padding:13px}
+.km{white-space:pre-line;font-size:1.25rem;line-height:1.8;overflow-wrap:anywhere}
+.nm{color:var(--soft);border-bottom:2px dotted var(--soft)}
+.me{white-space:pre-line;color:var(--soft);font-size:.95rem;margin:.35em 0 0}
+.cx{font-size:.8rem;color:var(--soft);margin:0 0 .3em}
+.row{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+.say{flex:none;width:58px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:1.3rem}
+.tick{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;border-radius:12px;border:2px solid var(--line);padding:6px 14px;cursor:pointer;line-height:1.3;background:#fff}
+.tick input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:2px solid var(--soft);border-radius:8px;background:#fff;display:grid;place-content:center}
+.tick input:checked{background:var(--warm);border-color:var(--warm)}
+.tick input:checked:before{content:"✓";color:#fff;font-weight:700;font-size:1.2rem;line-height:1}
+.bad .tick{border-color:var(--warm);color:var(--warm);font-weight:600}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.why button{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--warm);color:var(--warm);background:#fff;font-size:.95rem}
+.why button[aria-pressed=true]{background:var(--warm);color:#fff}
+textarea{width:100%;font-size:1.1rem;line-height:1.7;border:1px solid var(--warm);border-radius:10px;padding:10px;background:#fff;margin-top:10px;display:block}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.foot>*{max-width:568px;margin:0 auto}
+.foot .big{margin:0 auto}
+.foot .send{display:block;width:100%;text-align:center;color:var(--warm);font-weight:600;min-height:44px}
+.top{display:flex;justify-content:space-between;gap:10px}
+.back{color:var(--leaf);min-height:46px;font-weight:600}
 </style>
 </head>
 <body><main id="m"><p>…</p></main><div id="f"></div>
 <script type="module">
+// Envoi automatique, si un formulaire Google est branché : son adresse « …/formResponse » et le nom de sa question « entry.… ». Vide : on partage par message.
+const FORM = { url: '', field: '' };
 const $ = s => document.querySelector(s), m = $('#m'), f = $('#f');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const kn = n => String(n).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d]);
 const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 const KEY = 'azk_relecture';
-let S = { ok: {}, fix: {} };   // ok : texte lu (empreinte) ; fix : empreinte → { a: avant, b: après, fr, s: envoyé }
+let S = { ok: {}, fix: {} };   // ok : texte lu (empreinte) ; fix : empreinte → { a: khmer, b: proposition, r: raisons, fr: sens, w: page, s: envoyé }
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.json());
-let L = [], MAN = {};
-try { [L, MAN] = await Promise.all([get('data/relecture.json'), get('audio/manifest.json').catch(() => ({}))]); } catch { m.innerHTML = '<h1>គ្មានអ៊ីនធឺណិត</h1><p class="fr">Pas de réseau : recharge la page.</p>'; }
-const done = l => l.c.every(c => S.ok[hash(c[0])]);
-// relecture.html#rival : seulement les lettres et les scènes de la Nouvelle Partie+
-const FEW = location.hash === '#rival'; if (FEW) L = L.filter(l => l.t);
-addEventListener('hashchange', () => location.reload());
+let D = null, L = [], MAN = {};
+try { [D, MAN] = await Promise.all([get('data/relecture.json'), get('audio/manifest.json').catch(() => ({}))]); L = D.lots; } catch { m.innerHTML = '<h1>គ្មានអ៊ីនធឺណិត</h1><p>Pas de réseau : recharge la page.<br>No network: reload the page.</p>'; }
 
-// Voix : ligne par ligne, comme dans l'appli
-const clean = s => s.replace(/[^ក-៿​\s]/g, '').replace(/\s+/g, ' ').trim();
-const voice = s => { const t = clean(s), k = MAN['f|' + t] || MAN['m|' + t]; return k ? 'audio/' + k : null; };
-const files = t => { const all = voice(t); return all ? [all] : t.split('\n').map(voice).filter(Boolean); };
+const T = {   // [français, anglais]
+  hi: ['Aide-nous à relire du khmer', 'Help us check some Khmer'],
+  one: ['Lis la phrase en khmer.', 'Read the Khmer sentence.'],
+  two: ['Quelque chose sonne mal\u00a0? Coche «\u00a0Problème\u00a0».', 'Does something sound wrong? Tick “Problem”.'],
+  three: ['Quand tu as fini, appuie sur «\u00a0Envoyer\u00a0».', 'When you are done, press “Send”.'],
+  how: ['10 phrases, 2 minutes. Arrête-toi quand tu veux : tout reste gardé sur ton téléphone.', '10 sentences, 2 minutes. Stop whenever you like: everything stays saved on your phone.'],
+  game: ['Ces phrases viennent d\'un jeu pour apprendre le khmer. Pas besoin de le connaitre. Un mot en lettres latines, comme', 'These sentences come from a game for learning Khmer. You don\'t need to know it. A word in Latin letters, like'],
+  game2: [', est un nom du jeu : ne t\'en occupe pas.', ', is a name from the game: just ignore it.'],
+  name: ['Ton prénom', 'Your first name'], start: ['Commencer', 'Start'], go: ['Continuer', 'Continue'], next: ['Page suivante', 'Next page'], last: ['Terminer', 'Finish'],
+  bad: ['Problème', 'Problem'], hear: ['Écouter', 'Listen'], home: ['Tous les sujets', 'All topics'], send: ['Envoyer', 'Send'], close: ['J\'ai fini, envoyer', 'I\'m done, send'],
+  how2: ['Comment dirais-tu ? (facultatif)', 'How would you say it? (optional)'], pick: ['Ou choisis un sujet', 'Or choose a topic'], page: ['page', 'page'], read: ['phrases lues', 'sentences read'], prob: ['problèmes', 'problems'], prob1: ['problème', 'problem'],
+  done: ['Tout est lu. Merci !', 'All read. Thank you!'], fr: ['Sens donné en français seulement', 'Meaning given in French only'], frOnly: ['En français', 'In French'],
+  copied: ['C\'est copié', 'Copied'], paste: ['Colle ce texte dans un message à Thibault.', 'Paste this text into a message to Thibault.'], isSent: ['C\'est envoyé', 'It\'s sent'], thanks: ['Merci beaucoup !', 'Thank you very much!'],
+  sent: ['Tes remarques sont parties. Tu peux continuer ou t\'arrêter là.', 'Your notes have been sent. You can go on or stop here.'], where: ['Choisis Telegram, Messenger ou un message, puis Thibault.', 'Choose Telegram, Messenger or a message, then Thibault.'], none: ['Rien à signaler : envoie quand même, c\'est utile de le savoir.', 'Nothing to report: send it anyway, that is useful to know.'], lang: ['English', 'Français'], q: ['Question', 'Question'], r: ['Réponse', 'Answer'],
+};
+const KM = { start: 'ចាប់ផ្ដើម', go: 'បន្ត', next: 'បន្ទាប់', last: 'ចប់', bad: 'មានបញ្ហា', send: 'ផ្ញើ', isSent: 'ផ្ញើរួចហើយ', close: 'ចប់ហើយ ផ្ញើ' };
+const WHY = [['odd', 'Pas naturel', 'Not natural'], ['spell', 'Faute d\'écriture', 'Spelling mistake'], ['sense', 'Mauvais sens', 'Wrong meaning'], ['voice', 'Voix', 'Voice']];
+const en = () => S.lang === 'en', i = () => en() ? 1 : 0, t = k => T[k][i()];
+const top = id => D.topics.find(x => x.id === id), tn = x => en() ? x.en : x.fr;
+const label = (k, extra = '') => `${KM[k]} · ${t(k)}${extra ? `<small>${extra}</small>` : ''}`;
+
+const done = l => l.c.every(c => S.ok[hash(c[0])]);
+const hasEn = l => l.c.filter(c => c[2]).length * 2 >= l.c.length;
+const lotsOf = id => { const G = L.filter(l => l.t === id); return en() ? [...G.filter(hasEn), ...G.filter(l => !hasEn(l))] : G; };
+const nRead = () => Object.keys(S.ok).length, bads = () => Object.values(S.fix), toSend = () => bads().filter(x => !x.s);
+const title = l => l.ti ? (en() && l.ti[2] || l.ti[1]) + (l.n ? ` (${l.n})` : '') : '';
+const numOf = l => { const G = lotsOf(l.t).filter(x => x.s[0] === l.s[0]); return [G.indexOf(l) + 1, G.length]; };
+const nameOf = l => `${l.s[i()]} ${numOf(l)[0]}${l.ti ? ` : ${title(l)}` : ''}`;
+// chacun commence par un sujet différent, d'après son prénom : à plusieurs, on ne relit pas tous les mêmes phrases
+function order() {
+  const A = D.topics.filter(x => x.p === 0), B = ['mail', 'bros', 'sea'].map(top), C = D.topics.filter(x => !A.includes(x) && !B.includes(x)), M = [];
+  A.forEach((x, k) => { M.push(x); if (k % 3 === 2 || k === A.length - 1) B.length && M.push(B.shift()); });
+  const k = parseInt(hash((S.name || '').toLowerCase()), 36) % M.length;
+  return [...M.slice(k), ...M.slice(0, k), ...C];
+}
+const nextLot = id => {
+  const Q = (id ? [top(id)] : order()).map(x => lotsOf(x.id));
+  for (const G of Q) { const l = G.find(l => !done(l) && (!en() || hasEn(l))); if (l) return l; }
+  for (const G of Q) { const l = G.find(l => !done(l)); if (l) return l; }
+};
+
 const au = new Audio(); let q = [];
 au.onended = () => { if (q.length) { au.src = q.shift(); au.play().catch(() => { }); } };
+const clean = s => s.replace(/[^ក-៿\u200b\s]/g, '').replace(/\s+/g, ' ').trim();   // voix : ligne par ligne, comme dans l'appli
+const voice = s => { const x = clean(s), k = MAN['f|' + x] || MAN['m|' + x]; return k ? 'audio/' + k : null; };
+const files = s => { const all = voice(s); return all ? [all] : s.split('\n').map(voice).filter(Boolean); };
+const foot = h => { f.className = h ? 'foot' : ''; f.innerHTML = h; };
+const count = n => `${n} ${t(n > 1 ? 'prob' : 'prob1')}`;
 
-const toSend = () => Object.values(S.fix).filter(x => !x.s);
+function hello() {   // première visite : la langue, puis le prénom
+  foot(''); document.documentElement.lang = 'fr';
+  m.innerHTML = `<h1>សួស្ដី!</h1><p>${T.hi[0]}.<br>${T.hi[1]}.</p><button class="big" data-lang="fr">Français</button><button class="big" data-lang="en">English</button>`;
+}
+function intro() {
+  scrollTo(0, 0); document.documentElement.lang = S.lang;
+  m.innerHTML = `<button class="back" data-hello>← ${t('lang')}</button><h1>${t('hi')}</h1><ol><li>${t('one')}</li><li>${t('two')}</li><li>${t('three')}</li></ol>
+    <h2><label for="nm">${t('name')}</label></h2><input type="text" id="nm" autocomplete="given-name" maxlength="30" value="${esc(S.name || '')}">
+    <p style="margin-top:20px">${t('how')}</p><p class="note">${t('game')} <span class="nm">Thrall</span>${t('game2')}</p>`;
+  foot(`<button class="big" data-begin>${label('start')}</button>`);
+}
+const bar = (n, N) => `<div class="bar"><b style="width:${N ? Math.max(n ? 3 : 0, Math.round(n / N * 100)) : 0}%"></b></div>`;
 function home() {
-  au.pause(); scrollTo(0, 0);
-  const next = L.find(l => !done(l)), n = toSend().length, keys = [...new Set(L.map(l => l.g))];
-  m.innerHTML = `<h1>ពិនិត្យភាសាខ្មែរ</h1>
-    <div class="note"><p>អានអត្ថបទខ្លីៗ។ បើត្រឹមត្រូវ មិនបាច់ធ្វើអីទេ។ បើមានកន្លែងខុស ចុច <span style="white-space:nowrap">« កែ »</span>។</p>
-    <p class="fr">Lis les textes. Si c'est juste, ne fais rien. Si quelque chose est faux ou bizarre, touche <b style="white-space:nowrap">« កែ »</b> et corrige. Un lot prend quelques minutes, dans l'ordre que tu veux.</p></div>
-    ${FEW ? `<div class="lnote"><p><b>សាច់រឿង៖</b> បងប្អូនពីរនាក់។ បងទៅធ្វើទាហាន ហើយភ្នែកវេទមន្តមួយលួចការចងចាំរបស់គាត់។ គាត់សរសេរសំបុត្រ ១២ ផ្ញើទៅប្អូន មុនពេលភ្លេចអស់។</p><p class="fr">L'histoire : deux frères. L'aîné part soldat, et un Œil magique lui vole ses souvenirs. Il écrit 12 lettres au plus jeune avant de tout oublier.</p>
-    <p style="margin-top:.7em"><b>សូមមើល៖</b> ប្រយោគស្ដាប់ទៅធម្មជាតិទេ? ពាក្យ បង ប្អូន ខ្ញុំ អ្នក ត្រូវទេ? សរសេរត្រូវទេ?</p><p class="fr">À regarder : est-ce naturel ? Est-ce que បង, ប្អូន, ខ្ញុំ et អ្នក sont bien choisis ? L'orthographe est-elle juste ?</p></div>` : ''}
-    ${n ? `<div class="row"><button class="b fix" style="width:100%;text-align:center" data-send>ផ្ញើការកែ ${kn(n)} ទៅ Thibault · Envoyer</button></div>` : ''}
-    ${keys.map(k => { const G = L.filter(l => l.g === k); return `<h2>${esc(G[0].km)} <small>${esc(G[0].fr)} · ${G.filter(done).length}/${G.length}</small></h2>
-      ${G[0].t ? `<div class="tl">${G.map(l => `<button class="lot ${done(l) ? 'ok' : l === next ? 'next' : ''}" data-l="${L.indexOf(l)}"><b>${done(l) ? '✓' : kn(l.n)}</b><span>${esc(l.t[0])}<small>${esc(l.t[1])}</small></span></button>`).join('')}</div>` : `<div class="lots">${G.map(l => `<button class="lot ${done(l) ? 'ok' : l === next ? 'next' : ''}" data-l="${L.indexOf(l)}" aria-label="${esc(l.fr)}, lot ${l.n}${done(l) ? ', lu' : ''}">${done(l) ? '✓' : kn(l.n)}</button>`).join('')}</div>`}`; }).join('')}
-    ${FEW ? '<button class="more" data-all>អត្ថបទផ្សេងទៀតទាំងអស់ · Tous les autres textes ›</button>' : ''}`;
-  f.className = 'foot';
-  f.innerHTML = next ? `<button class="b go" data-l="${L.indexOf(next)}">${Object.keys(S.ok).length ? 'បន្ត' : 'ចាប់ផ្ដើម'} <span style="font-weight:500">· ${next.t ? `${esc(next.t[1])}` : `${esc(next.fr)} ${next.n}`}</span></button>` : '<p>អរគុណ! ចប់ហើយ។</p>';
+  scrollTo(0, 0); cur = null; if (location.hash) history.replaceState(null, '', location.pathname); document.documentElement.lang = S.lang;
+  const l = nextLot(), n = toSend().length;
+  m.innerHTML = `<div class="top"><p>${S.name ? `សួស្ដី ${esc(S.name)}!` : ''}</p><button class="back" data-swap>${t('lang')}</button></div>
+    ${nRead() ? `<p class="s">${nRead()} ${t('read')} · ${count(bads().length)}</p>` : ''}
+    ${l ? `<button class="big" data-l="${L.indexOf(l)}">${label(nRead() ? 'go' : 'start', `${top(l.t).e} ${esc(tn(top(l.t)))}`)}</button>` : `<p class="note">${t('done')}</p>`}
+    ${n || nRead() > (S.n || 0) ? `<button class="big ${n ? 'warm' : 'alt'}" data-send>${label('send', n ? count(n) : `${nRead() - (S.n || 0)} ${t('read')}`)}</button>` : ''}
+    <h2>${t('pick')}</h2>${D.parts.map((P, p) => `<h2>${P[i()]} <small>${P[2]}</small></h2>${D.topics.filter(x => x.p === p).map(x => { const G = lotsOf(x.id), k = G.filter(done).length; return `<button class="tp" data-t="${x.id}"><i>${x.e}</i><span>${esc(tn(x))}<small>${x.km}</small>${bar(k, G.length)}</span><small>${k}/${G.length}</small></button>`; }).join('')}`).join('')}`;
+  foot('');
 }
-const cardHTML = (c, i) => { const x = S.fix[hash(c[0])]; return `<div class="card ${x ? 'bad' : ''}" data-c="${i}"><div class="km ${x ? 'old' : ''}">${esc(c[0])}</div>${x ? `<div class="km">${esc(x.b || '?')}</div>` : ''}
-  <p class="fr">${esc([c[2], c[1]].filter(Boolean).join(' · '))}</p>
-  <div class="row">${files(c[0]).length ? `<button class="b" data-say="${i}">🔊 ស្ដាប់</button>` : ''}<button class="b fix" data-fix="${i}">✎ កែ</button>${x ? `<button class="b" data-undo="${i}">លុបការកែ</button>` : ''}</div></div>`; };
+function topic(id) {
+  scrollTo(0, 0); cur = null; const x = top(id), G = lotsOf(id), nx = nextLot(id), secs = [...new Set(G.map(l => l.s[0]))];
+  history.replaceState(null, '', '#' + id); document.documentElement.lang = S.lang;
+  const cell = l => { const k = done(l), c = `lot ${k ? 'ok' : l === nx ? 'next' : ''}`, n = numOf(l)[0]; return l.ti ? `<button class="${c}" data-l="${L.indexOf(l)}"><b>${k ? '✓' : n}</b><span>${esc(title(l))}<small>${esc(l.ti[0])}</small></span></button>` : `<button class="${c}" data-l="${L.indexOf(l)}" aria-label="${esc(nameOf(l))}">${k ? '✓' : n}</button>`; };
+  const box = K => K.length ? `<div class="${K[0].ti ? 'tl' : 'lots'}">${K.map(cell).join('')}</div>` : '';
+  m.innerHTML = `<button class="back" data-home>← ${t('home')}</button><h1>${x.e} ${esc(tn(x))}</h1><p class="s">${x.km}</p><p class="note">${esc(en() ? x.den : x.dfr)}</p>
+    ${secs.map(s => { const K = G.filter(l => l.s[0] === s), A = en() ? K.filter(hasEn) : K, B = en() ? K.filter(l => !hasEn(l)) : []; return `<h2>${esc(K[0].s[i()])}</h2>${box(A)}${B.length ? `<p class="s">${t('fr')}</p>${box(B)}` : ''}`; }).join('')}`;
+  foot(nx ? `<button class="big" data-l="${L.indexOf(nx)}">${label(G.some(done) ? 'go' : 'start', esc(nameOf(nx)))}</button>` : `<p class="note">${t('done')}</p>`);
+}
+const kmH = s => esc(s).replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*(?:\s[A-Za-zÀ-ÿ'’-]+)*/g, (x, k, all) => /&\w*$/.test(all.slice(0, k)) || /^(quot|amp|lt|gt)$/.test(x) ? x : `<span class="nm">${x}</span>`);
+function sense(c) {   // le sens voulu ; « question → réponse » sur deux lignes
+  const s = en() && c[2] || c[1]; if (!s) return '';
+  const p = s.split(' → '), only = en() && !c[2] ? `${t('frOnly')} : ` : '';
+  return only + (p.length === 2 ? `${t('q')} : ${p[0]}\n${t('r')} : ${p[1]}` : s);
+}
 let cur = null;
-function lot(i) {
-  cur = L[i]; scrollTo(0, 0);
-  m.innerHTML = `<button class="back" data-home>← ត្រឡប់ក្រោយ</button>${cur.t ? `<h1>${esc(cur.t[0])}</h1><p class="fr">${esc(cur.fr)} ${cur.n}/${cur.of} · ${esc(cur.t[1])}</p>` : `<h1>${esc(cur.km)} ${kn(cur.n)}/${kn(cur.of)}</h1>`}${cur.note ? `<div class="lnote"><p>${esc(cur.note[0])}</p><p class="fr">${esc(cur.note[1])}</p></div>` : ''}<div id="cs">${cur.c.map(cardHTML).join('')}</div>`;
-  f.className = 'foot'; f.innerHTML = '<button class="b go" data-done>អានចប់ហើយ <span style="font-weight:500">· J\'ai tout lu</span></button>';
+function cardHTML(c, k) {
+  const h = hash(c[0]), x = S.fix[h], w = D.ctx[c[3]]?.[i()], a = files(c[0]).length;
+  return `<div class="card ${x ? 'bad' : ''}" data-c="${k}">${w ? `<p class="cx">${esc(w)}</p>` : ''}<div class="km" lang="km">${kmH(c[0])}</div><p class="me">${esc(sense(c))}</p>
+    <div class="row">${a ? `<button class="say" data-say="${k}" aria-label="${t('hear')}">🔊</button>` : ''}<label class="tick"><input type="checkbox" data-bad="${k}" ${x ? 'checked' : ''}><span>${KM.bad} · ${t('bad')}</span></label></div>
+    ${x ? `<div class="why">${WHY.filter(y => y[0] !== 'voice' || a).map(y => `<button data-why="${k}:${y[0]}" aria-pressed="${!!x.r?.includes(y[0])}">${y[1 + i()]}</button>`).join('')}</div><textarea lang="km" rows="2" data-fix="${k}" placeholder="${t('how2')}" aria-label="${t('how2')}">${esc(x.b || '')}</textarea>` : ''}</div>`;
 }
-const redraw = i => { const e = $(`[data-c="${i}"]`); e.outerHTML = cardHTML(cur.c[i], i); };
-function edit(i) {
-  const c = cur.c[i], x = S.fix[hash(c[0])], e = $(`[data-c="${i}"]`);
-  e.className = 'card bad';
-  e.innerHTML = `<div class="km old">${esc(c[0])}</div><textarea rows="${Math.min(9, 2 + Math.ceil(c[0].length / 28))}" aria-label="Texte corrigé">${esc(x?.b || c[0])}</textarea>
-    <p class="fr">${esc(c[1])}</p><div class="row"><button class="b go" data-ok="${i}">រក្សាទុក · OK</button><button class="b" data-odd="${i}">ចម្លែក មិនដឹងកែយ៉ាងម៉េច · Bizarre</button><button class="b" data-cancel="${i}">បោះបង់</button></div>`;
-  e.querySelector('textarea').focus();
+function lot(k) {
+  cur = L[k]; scrollTo(0, 0); const x = top(cur.t), [n, N] = numOf(cur), note = cur.note && (en() && cur.note[1] || cur.note[0]);
+  m.innerHTML = `<button class="back" data-t="${cur.t}">← ${x.e} ${esc(tn(x))}</button><h1>${esc(cur.ti ? title(cur) : cur.s[i()])}</h1><p class="s">${cur.ti ? `${esc(cur.s[i()])} · ` : ''}${t('page')} ${n}/${N}</p>${note ? `<p class="note">${esc(note)}</p>` : ''}${cur.c.map(cardHTML).join('')}`;
+  lotFoot();
 }
-const put = (i, b) => { const c = cur.c[i]; S.fix[hash(c[0])] = { a: c[0], b, fr: c[1], w: `${cur.fr} ${cur.n}${cur.t ? ` : ${cur.t[1]}` : ''}` }; save(); redraw(i); };
-const report = X => `Relecture du khmer · ${new Date().toLocaleDateString('fr-FR')} · ${Object.keys(S.ok).length} textes lus, ${X.length} correction${X.length > 1 ? 's' : ''}\n\n` + X.map((x, i) => `${i + 1}. [${x.w}] ${x.fr}\nAVANT : ${x.a}\nAPRÈS : ${x.b || '(bizarre, à revoir)'}`).join('\n\n');
-async function send() {
-  const X = toSend(), t = report(X);
-  const sent = () => { X.forEach(x => x.s = 1); save(); home(); };
-  if (navigator.share) { try { await navigator.share({ text: t }); return sent(); } catch (e) { if (e.name === 'AbortError') return; } }
-  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { }
-  m.innerHTML = `<button class="back" data-home>← ត្រឡប់ក្រោយ</button><h1>${ok ? 'ចម្លងរួចហើយ' : 'ចម្លងអត្ថបទនេះ'}</h1><p>ផ្ញើអត្ថបទនេះទៅ Thibault។</p><p class="fr">${ok ? 'Copié : colle-le dans un message à Thibault.' : 'Copie ce texte et envoie-le à Thibault.'}</p><textarea rows="12" readonly>${esc(t)}</textarea>`;
-  f.innerHTML = '<button class="b go" data-sent>ផ្ញើរួចហើយ <span style="font-weight:500">· C\'est envoyé</span></button>';
-  f.querySelector('[data-sent]').onclick = sent;
+function lotFoot() {
+  const G = lotsOf(cur.t), rest = G.some(l => l !== cur && !done(l)), n = toSend().length;
+  foot(`<button class="big" data-done>${label(rest ? 'next' : 'last')}</button><button class="send" data-stop>${label('close')}${n ? ` (${n})` : ''}</button>`);
 }
+const redraw = k => { $(`[data-c="${k}"]`).outerHTML = cardHTML(cur.c[k], k); lotFoot(); };
+const read = () => { cur.c.forEach(c => S.ok[hash(c[0])] = 1); save(); };
+
+// Compte rendu : au plus 3 500 signes par message, le reste part au suivant
+function report(X) {
+  const why = x => (x.r || []).map(r => WHY.find(y => y[0] === r)?.[1]).filter(Boolean).join(', ');
+  const head = `Relecture du khmer · ${S.name || '?'} (${en() ? 'anglais' : 'français'}) · ${new Date().toLocaleDateString('fr-FR')}\n${nRead()} phrases lues, ${bads().length} problème${bads().length > 1 ? 's' : ''}`;
+  let out = head; const used = [];
+  for (const x of X) {
+    const b = `\n\n${used.length + 1}. ${x.a}\nSens : ${x.fr || '-'}\nProblème : ${why(x) || 'à revoir'}${x.b ? `\nProposition : ${x.b}` : ''}\n[${x.w || ''} · ${hash(x.a)}]`;
+    if (used.length && out.length + b.length > 3500) break;
+    out += b; used.push(x);
+  }
+  return [out, used];
+}
+const after = X => { X.forEach(x => x.s = 1); S.n = nRead(); save(); const n = toSend().length; if (n) return send(); scrollTo(0, 0); m.innerHTML = `<h1>អរគុណ!</h1><h1>${t('thanks')}</h1><p>${t('sent')}</p>`; foot(`<button class="big" data-home>${label('go')}</button>`); };
+function send() {
+  scrollTo(0, 0); const [txt, X] = report(toSend());
+  m.innerHTML = `<button class="back" data-home>← ${t('home')}</button><h1>${KM.send} · ${t('send')}</h1><p>${X.length ? t('where') : t('none')}</p><textarea rows="12" readonly>${esc(txt)}</textarea>`;
+  foot(`<button class="big warm" data-out>${label('send', X.length < toSend().length ? `${X.length} / ${toSend().length}` : X.length ? count(X.length) : '')}</button>`);
+  $('[data-out]').onclick = async () => {
+    if (FORM.url) { try { await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [FORM.field]: txt }) }); return after(X); } catch { } }
+    if (navigator.share) { try { await navigator.share({ text: txt }); return after(X); } catch (e) { if (e.name === 'AbortError') return; } }
+    let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch { $('textarea').select(); }
+    $('h1').textContent = ok ? t('copied') : t('send'); $('h1 + p').textContent = t('paste');
+    foot(`<button class="big" data-sent>${label('isSent')}</button>`); $('[data-sent]').onclick = () => after(X);
+  };
+}
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if ('home' in d) home(); else if ('all' in d) location.hash = '';
+  if (d.lang) { S.lang = d.lang; save(); intro(); }
+  else if ('hello' in d) hello();
+  else if ('swap' in d) { S.lang = en() ? 'fr' : 'en'; save(); home(); }
+  else if ('begin' in d) { const n = $('#nm'); if (!n.value.trim() && !n.dataset.seen) { n.dataset.seen = 1; n.focus(); return; } S.name = n.value.trim(); save(); const a = D.topics.find(x => '#' + x.id === location.hash); a ? topic(a.id) : L.length && lot(L.indexOf(nextLot())); }
+  else if ('home' in d) home();
+  else if (d.t) topic(d.t);
   else if (d.l != null) lot(+d.l);
   else if (d.say != null) { q = files(cur.c[+d.say][0]); au.src = q.shift(); au.play().catch(() => { }); }
-  else if (d.fix != null) edit(+d.fix);
-  else if (d.cancel != null) redraw(+d.cancel);
-  else if (d.undo != null) { delete S.fix[hash(cur.c[+d.undo][0])]; save(); redraw(+d.undo); }
-  else if (d.odd != null) put(+d.odd, '');
-  else if (d.ok != null) { const i = +d.ok, v = $(`[data-c="${i}"] textarea`).value.trim(); v && v !== cur.c[i][0] ? put(i, v) : redraw(i); }
-  else if ('done' in d) { document.querySelectorAll('[data-c] textarea').forEach(t => { const i = +t.closest('[data-c]').dataset.c, v = t.value.trim(); if (v && v !== cur.c[i][0]) put(i, v); }); cur.c.forEach(c => S.ok[hash(c[0])] = 1); save(); home(); }
+  else if (d.why) { const [k, r] = d.why.split(':'), x = S.fix[hash(cur.c[+k][0])]; x.r = x.r?.includes(r) ? x.r.filter(y => y !== r) : [...(x.r || []), r]; delete x.s; save(); b.setAttribute('aria-pressed', x.r.includes(r)); lotFoot(); }
+  else if ('done' in d) { read(); const l = nextLot(cur.t); if (l) lot(L.indexOf(l)); else toSend().length ? send() : topic(cur.t); }
+  else if ('stop' in d) { read(); send(); }
   else if ('send' in d) send();
 });
-if (L.length) home();
+document.addEventListener('change', e => {
+  const k = e.target.dataset.bad; if (k == null) return; const c = cur.c[+k], h = hash(c[0]);
+  if (e.target.checked) S.fix[h] = { a: c[0], b: '', fr: c[1], w: `${top(cur.t).fr} · ${cur.s[0]} ${numOf(cur)[0]}${cur.ti ? ` : ${cur.ti[1]}` : ''}` }; else delete S.fix[h];
+  save(); redraw(+k);
+});
+document.addEventListener('input', e => { const k = e.target.dataset.fix; if (k == null) return; const x = S.fix[hash(cur.c[+k][0])]; x.b = e.target.value.trim(); delete x.s; save(); });
+addEventListener('hashchange', () => { const a = D.topics.find(x => '#' + x.id === location.hash); if (a && S.lang) topic(a.id); });
+if (L.length) { const a = D.topics.find(x => '#' + x.id === location.hash.replace('#rival', '#bros')); !S.lang ? hello() : S.name == null ? intro() : a ? topic(a.id) : home(); }
 </script>
 </body>
 </html>
