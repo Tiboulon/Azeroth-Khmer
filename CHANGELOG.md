@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.149.1 — Grande chasse aux petits bugs
+*30 décembre 2026*
+
+- **Réserve :** toucher un plat, un bandage ou des appâts n'ouvrait plus leur fiche. C'est réparé, et les 88 fiches ont été ouvertes une à une.
+- **Contrôle de tout le jeu, sur deux tailles d'écran :** toutes les quêtes, tous les élites et tous les boss joués, plus de 900 boutons touchés, à la recherche de textes coupés, de cadres qui se recouvrent ou qui flottent. Ce robot passe désormais avant chaque publication.
+- Petits dessins sans ombre filtrée, dans les exercices et les listes : c'est ce qui effaçait l'image des plats sur iPhone.
+
 ## 0.149.0 — Montures peintes
 *30 décembre 2026*
 

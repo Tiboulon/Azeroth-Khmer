@@ -30,7 +30,7 @@ def collisions():
         if name == 'icons.js': continue
         for m in re.finditer(r'class(?:Name)?\s*=\s*(["\'`])((?:(?!\1)[^\\]|\\.){0,240})\1', src):
             lits = [x for l in re.findall(r"'([\w -]+)'", m[2]) for x in l.split()]; st = re.sub(r'\$\{[^}]*\}?', ' ', m[2]).split()
-            first = st[0] if re.match(r'[a-zA-Z][\w-]*$', (m[2].split() or ['?'])[0]) and st else '?'
+            h = re.match(r'[a-zA-Z][\w-]*(?=\s|$|\$\{)', m[2]); first = h[0] if h else '?'
             for t in set(st) | set(lits): use.setdefault(t, set()).add(('=' if t == first else first, name))
         for m in re.finditer(r'classList\.(?:add|toggle|replace)\(([^)]*)', src):
             for t in re.findall(r"'([\w-]+)'", m[1]): use.setdefault(t, set()).add(('+', name))

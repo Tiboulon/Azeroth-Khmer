@@ -1675,3 +1675,5 @@ button.paceln{appearance:none;font:inherit;font-size:var(--t3);cursor:pointer;ma
 .cno{display:inline-block;margin-right:7px;line-height:0;vertical-align:-1px}.gsay .cntag{display:flex;width:fit-content;margin:7px 0 1px;color:var(--mousse);font-weight:600}.gsay .cnm.o,.bubble .cnm.o{color:var(--foret)}.bubble .cnm.c{color:var(--caramel)}
 .dlgh{display:flex;align-items:center;gap:6px;min-height:22px}.dlgh .cno.r{margin:0 0 0 auto}
 @media (max-width:350px){.mtop:has(.qface){height:152px}}
+/* pas d'ombre filtrée sur les petits dessins qui défilent : l'iPhone les redessine à moitié, et le défilement est plus léger */
+.npc .portrait,.mtop .qface,.svh>span,.ei,.spico svg,.dten,.wcr,.rgcov{filter:none}
