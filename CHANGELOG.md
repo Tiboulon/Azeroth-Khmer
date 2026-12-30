@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.157.2 — Le pain se prononce mieux
+*30 décembre 2026*
+
+- « Pain » (នំប៉័ង) : la voix lisait « bo-ong ». Le mot était écrit avec un mauvais signe, invisible à l'œil. Il est corrigé partout, et sa translittération devient « num paing ».
+- À l'écriture, les deux façons de taper ce mot restent acceptées.
+
 ## 0.157.1 — Tes recrues, toujours plus fortes
 *30 décembre 2026*
 

@@ -181,6 +181,10 @@ bad += [f'variable {v} utilisée mais jamais définie' for v in sorted(set(re.fi
 for c in json.load(open(os.path.join(ROOT, 'data/wow/bastion4.json'), encoding='utf-8'))['cries']['list']:
     if len(c.get('s', [])) != 2 or not os.path.exists(os.path.join(ROOT, f"audio/fx/cri-{c['id']}.mp3")):
         bad.append(f"cri « {c['id']} » : relance tools/cris.py et note la durée des mots dans « s »")
+# ុ tapé à la place de ៉ ou ៊ sous une voyelle du haut (នំបុ័ង pour នំប៉័ង) : même dessin à l'écran, mais la voix lit « bo-ang »
+for f in glob.glob(os.path.join(ROOT, 'data/**/*.json'), recursive=True):
+    for m in set(re.findall('[\u1780-\u17d3]*\u17bb[\u17b7-\u17ba\u17be\u17d0][\u1780-\u17d3]*', open(f, encoding='utf-8').read())):
+        bad.append(f'{os.path.relpath(f, ROOT)} : « {m} », écrire ៉ ou ៊ et non ុ')
 # Un dessin par boss, jamais deux fois le même : champ icon pour les raids, data/wow/relics.json pour les donjons
 _dg, _rl = (json.load(open(os.path.join(ROOT, f'data/wow/{x}.json'), encoding='utf-8')) for x in ('dungeons', 'relics'))
 _ic, _vu = open(os.path.join(ROOT, 'js/icons.js'), encoding='utf-8').read(), {}

@@ -131,6 +131,7 @@ export function migrate(c) {
 function sealInit(c) { [c?.a2, c?.ng].forEach(o => { if (!o || o.sv) return; o.sv = 1; Object.keys(o.seal || {}).forEach(id => { const u = D.unitById[id]; if (o.seal[id] === 1 && !o.tr?.[id] && u && unitDone(c, u)) o.seal[id] = 2; }); delete o.tr; }); }
 function migrate0(c) {
   c.her = c.her || {};
+  [['wi7h', '6fl3'], ['btn7', '109l']].forEach(([x, y]) => { if (c.mem?.[x]) { c.mem[y] = c.mem[y] || c.mem[x]; delete c.mem[x]; } });   // « pain » : នំបុ័ង corrigé en នំប៉័ង, le mot garde sa place dans la Stèle
   if (c && c.xk !== XPK) { const k = XPK / (c.xk || 1), up = v => Math.round((v || 0) * k); c.xp = up(c.xp); if (c.rested) c.rested = up(c.rested); if (c.newsXp != null) c.newsXp = up(c.newsXp); if (c.due?.xp) c.due.xp = up(c.due.xp); c.xk = XPK; }   // nouvelle échelle : même niveau, même barre
   if (c) sealInit(c);
   if (c) pathInit(c);
