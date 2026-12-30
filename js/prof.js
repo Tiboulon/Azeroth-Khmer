@@ -821,9 +821,9 @@ function carnetRewards(c) {
 }
 // Le plat le plus utile contre le prochain boss, selon sa mécanique
 const VS = [
-  [['nova', 'slowpain', 'sleep', 'sands', 'shuffle', 'hounds', 'fade', 'fireball', 'fog', 'heat', 'flames', 'livebomb', 'gaze', 'frog', 'edict', 'decoy'], ['lutjan', 'nagenuit', 'kuyteav', 'samlor', 'banhchok', 'mangue', 'papillote'], 'contre le chrono'],
+  [['nova', 'slowpain', 'sleep', 'sands', 'shuffle', 'hounds', 'fade', 'fireball', 'fog', 'heat', 'flames', 'livebomb', 'gaze', 'frog', 'edict', 'decoy', 'queue'], ['lutjan', 'nagenuit', 'kuyteav', 'samlor', 'banhchok', 'mangue', 'papillote'], 'contre le chrono'],
   [['weakness', 'crush', 'stackpoison', 'chain', 'devour', 'frenzy', 'static', 'zombies', 'shrink', 'ice', 'paralyze', 'root', 'taunt', 'deathword', 'cleaver', 'pack', 'bars', 'bleed', 'exam', 'phases', 'net', 'drunk'], ['cotelettes', 'moustachu', 'araignee', 'chakhnhei', 'mangue', 'papillote', 'truite'], 'pour adoucir les erreurs'],
-  [['poison', 'gas', 'surge', 'plague', 'thorns', 'totem', 'stoneskin', 'armor', 'shell', 'adds', 'pylons', 'crystal', 'adrenaline', 'bubble'], ['cotelettes', 'nagenuit', 'omelette', 'bobor', 'loup', 'amok', 'crabe', 'truite', 'ouest', 'chili'], 'pour tenir longtemps']
+  [['poison', 'gas', 'slick', 'surge', 'plague', 'thorns', 'totem', 'stoneskin', 'armor', 'shell', 'adds', 'pylons', 'crystal', 'adrenaline', 'bubble'], ['cotelettes', 'nagenuit', 'omelette', 'bobor', 'loup', 'amok', 'crabe', 'truite', 'ouest', 'chili'], 'pour tenir longtemps']
 ];
 const ANYDISH = ['maman', 'boulettes', 'ansom', 'riviere', 'satay', 'khor', 'vapeur', 'courge', 'cotelettes', 'loup', 'omelette', 'tubercule', 'curry', 'nagenuit', 'chakdao', 'kuyteav', 'ailes', 'mangue', 'bobor', 'araignee', 'palourdes', 'porc', 'prahok', 'amok', 'truite', 'murloc', 'loklak', 'ouest', 'crabe', 'chili', 'lutjan', 'moustachu', 'papillote', 'samlor', 'banhchok', 'chakhnhei', 'saumon', 'goujons'];
 function slate(c) {

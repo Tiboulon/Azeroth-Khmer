@@ -7,7 +7,7 @@ import { D, S, addDocs, newChar, xpAt, levelOf, titleOptions, mountOwned, questD
 
 const ids = (a, n) => Array.from({ length: n }, (_, i) => `${a}-${String(i + 1).padStart(2, '0')}`);
 export const NG_IDS = [...ids('a1', 10), ...ids('a2', 12)];   // acte 1 : dix unités ; acte 2 : douze lettres du Rival (une quête, un donjon, la lettre à compléter)
-export const SEA_IDS = ['b1-01'];   // acte 3 (B1) : une unité par escale, rangée à part dans D.sea
+export const SEA_IDS = ['b1-01', 'b1-02'];   // acte 3 (B1) : une unité par escale, rangée à part dans D.sea
 let RAW = null; const COPY = {};
 export function ngInit(d, story, all) {
   const units = all.filter(u => !u.sea), sea = all.filter(u => u.sea);

@@ -1,7 +1,7 @@
 // Acte 3 : les règles de la mer. Aucun écran ici (voir js/port.js), aucun dessin (js/ship.js), aucun texte de leçon (data/voyage.json).
-// c.voy = { name | own : nom du navire, mi : milles, legs : { '1': { st, n } }, way : voie, t : { 2: 'a' | 'b' }, seen : questions déjà posées, isl : lieux fouillés, run : traversée en cours, mail, comp, war, mis }
+// c.voy = { name | own : nom du navire, mi : milles, legs : { '1': { st, n } }, way : voie, t : { 2: 'a' | 'b' }, seen : questions déjà posées, isl : lieux fouillés, run : traversée en cours, mail : escales dont la lettre est lue, re : { escale: 1 si la réponse était juste }, r : { palier: renforts }, comp, war, mis }
 // Une traversée arrive toujours. Deux jauges, la coque (jours en mer) et les vivres (jours à bord), ne décident que des étoiles.
-import { D, saveLocal, bLevel, levelOf, featOpen, profOf, dishById, starMult, dayShare, MAX_LEVEL } from './game.js';
+import { D, saveLocal, unitDone, bLevel, levelOf, featOpen, profOf, dishById, starMult, dayShare, MAX_LEVEL } from './game.js';
 
 const V = () => D.voy, shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const HULL = [40, 55, 70, 85, 100], PROW = [20, 15, 10, 5, 0], PLACES = [2, 3, 4, 5, 6], MAIL = [null, { wood: 2, stone: 1 }, { wood: 3, stone: 2 }, { wood: 4, stone: 2, iron: 2 }, { wood: 5, stone: 3, iron: 3 }];
@@ -9,6 +9,11 @@ export const DAILY = 5, FOE = 4, REPAIR = 30, HIT = 20, POST = { e: 1, l: 2, g: 
 export const voyReady = c => !!V() && !!c?.ng?.end;                    // la Nouvelle Partie+ est finie
 export const voyOf = c => c.voy;
 export const seaOpen = (c, u) => !!c?.voy?.legs?.[String(+u.id.slice(3))];   // une escale s'ouvre dès qu'on y a accosté
+// Les escales, dans l'ordre : la dernière atteinte, et la suivante, ouverte quand la précédente est finie (quêtes, élite, donjon)
+export const legN = c => Object.keys(c.voy?.legs || {}).length;
+export const legHere = c => V().legs[Math.max(0, legN(c) - 1)];
+const seaUnit = l => (D.sea || []).find(u => +u.id.slice(3) === +l.id);
+export const legNext = c => { const n = legN(c), l = V().legs[n]; if (!l) return null; const u = n && seaUnit(V().legs[n - 1]); return !u || unitDone(c, u) ? l : null; };
 export const seaLv = c => !!c?.voy && levelOf(c.xp).level >= MAX_LEVEL;  // l'XP devient des milles
 const lv = (c, b) => Math.min(4, bLevel(c, b));
 export const lvls = c => Object.fromEntries(V().pieces.map(p => [p.b, lv(c, p.b)]));
@@ -22,7 +27,16 @@ export const palNext = c => { const p = palOf(c); return !p ? null : p >= palCap
 export const seaRank = c => V().ranks.filter(r => palOf(c) >= r.p).at(-1);
 export const wayOf = c => V().ways.find(w => w.id === c.voy?.way) || null;
 export const tal = (c, w, k, p = 2) => c.voy?.way === w && c.voy.t?.[p] === k;
-export const voyTodo = c => !c.voy ? [] : [palOf(c) >= 1 && !c.voy.way && 'way', palOf(c) >= 2 && c.voy.way && !c.voy.t?.[2] && 't2'].filter(Boolean);
+// Les renforts : quatorze paliers en donnent un, trois au plus par talent. On peut en garder un pour un talent à venir.
+export const RENP = [3, 4, 5, 7, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20], REN = 3;
+const RE = { cor: { a: [0, 5, 10, 15], b: [10, 7, 4, 1] }, exp: { a: [1, 2, 3, 4], b: [150, 200, 250, 300] }, neg: { a: [15, 20, 25, 30], b: [20, 17, 14, 11] } };
+export const ren = (c, p = 2) => c.voy?.r?.[p] || 0;
+export const renV = (c, w, k) => RE[w][k][tal(c, w, k) ? ren(c) : 0];
+export const renLeft = c => !c.voy ? 0 : RENP.filter(p => p <= palOf(c)).length - Object.values(c.voy.r || {}).reduce((a, b) => a + b, 0);
+export const renCan = (c, p = 2) => renLeft(c) > 0 && !!c.voy.t?.[p] && ren(c, p) < REN;
+export function setRen(c, p = 2) { if (!renCan(c, p)) return false; (c.voy.r ||= {})[p] = ren(c, p) + 1; saveLocal(); return true; }
+export const holdRen = c => { c.voy.hold = palOf(c); saveLocal(); };   // gardé : on n'en reparle qu'au palier suivant
+export const voyTodo = c => !c.voy ? [] : [palOf(c) >= 1 && !c.voy.way && 'way', palOf(c) >= 2 && c.voy.way && !c.voy.t?.[2] && 't2', renCan(c) && (c.voy.hold || 0) < palOf(c) && 'ren'].filter(Boolean);
 export function setWay(c, id) { if (voyTodo(c).includes('way') && V().ways.some(w => w.id === id)) { c.voy.way = id; saveLocal(); return true; } return false; }
 export function setTal(c, k) { if (voyTodo(c).includes('t2') && 'ab'.includes(k)) { (c.voy.t ||= {})[2] = k; saveLocal(); return true; } return false; }
 
@@ -33,15 +47,16 @@ export const hullMax = c => HULL[lv(c, 'forge')], foodMax = c => DAILY + lv(c, '
 // Cinq jours mélangés, un vent porteur (la première erreur du jour est offerte) et un vent contraire (elle compte double)
 export function plan(route) { const D0 = shuf(route.days), [p, q] = shuf([0, 1, 2, 3, 4]); return D0.map((t, i) => ({ t, w: i === p ? 'p' : i === q ? 'c' : '' })); }
 // Questions du jour : d'abord celles qu'on n'a pas encore vues
-function draw(c, t, n, taken) {
-  const seen = c.voy.seen ||= {}, S = seen[t] ||= [], all = V()[t].map((_, i) => i).filter(i => !taken.includes(i)), fresh = all.filter(i => !S.includes(i)), L = [...shuf(fresh), ...S.filter(i => all.includes(i))].slice(0, n);
+// et, parmi elles, celles de cette traversée (g : l'escale à partir de laquelle la question existe)
+function draw(c, t, n, taken, leg) {
+  const g = i => V()[t][i].g || 1, seen = c.voy.seen ||= {}, S = seen[t] ||= [], all = V()[t].map((_, i) => i).filter(i => !taken.includes(i) && g(i) <= leg), fresh = all.filter(i => !S.includes(i)), L = [...shuf(fresh.filter(i => g(i) === leg)), ...shuf(fresh.filter(i => g(i) !== leg)), ...S.filter(i => all.includes(i))].slice(0, n);
   taken.push(...L); seen[t] = [...S.filter(i => !L.includes(i)), ...L]; return shuf(L);
 }
 // prep : { wood: 0 à 2 (deux bois chacun), dish: [clés], buy: 1 si le marchand du quai a vendu, days: jours rangés par l'Explorateur }
 export function depart(c, leg, routeId, prep = {}) {
-  const war = routeId === 'war', r = war ? { days: ['voile', 'voile', 'voile'], k: 1 } : routesOf(c).find(x => x.id === routeId) || V().routes[0], taken = {}, days = war ? r.days.map(t => ({ t, w: '' })) : prep.days || plan(r), w = Math.min(2, prep.wood || 0), L = (prep.dish || []).slice(0, 2);
+  const war = routeId === 'war', r = war ? { days: ['voile', 'voile', 'voile'], k: 1 } : routesOf(c).find(x => x.id === routeId) || V().routes[0], taken = {}, days = war ? r.days.map(t => ({ t, w: '' })) : prep.days || plan(r), g = +leg || Math.max(1, legN(c)), w = Math.min(2, prep.wood || 0), L = (prep.dish || []).slice(0, 2);
   c.mats.wood = Math.max(0, (c.mats.wood || 0) - 2 * w); L.forEach(k => { c.bag[k]--; });
-  const R = { leg, rt: war ? 'war' : r.id, k: r.k, D: days.map(d => ({ ...d, ids: d.t === 'journal' ? draw(c, 'journal', 1, taken.j ||= []) : draw(c, d.t, 5, taken[d.t] ||= []) })), d: 0, q: 0, hull: Math.min(hullMax(c), 100) + 20 * w + (prep.buy ? 15 : 0), food: war ? 0 : foodMax(c) + L.length + (prep.buy ? 1 : 0), post: {}, err: 0, ok: 0, hits: 0, won: 0, foe: 0, chain: 0 };
+  const R = { leg, rt: war ? 'war' : r.id, k: r.k, D: days.map(d => ({ ...d, ids: d.t === 'journal' ? draw(c, 'journal', 1, taken.j ||= [], g) : draw(c, d.t, 5, taken[d.t] ||= [], g) })), d: 0, q: 0, hull: Math.min(hullMax(c), 100) + 20 * w + (prep.buy ? renV(c, 'neg', 'a') : 0), food: war ? 0 : foodMax(c) + L.length + (prep.buy ? 1 : 0), post: {}, err: 0, ok: 0, hits: 0, won: 0, foe: 0, chain: 0 };
   R.max = R.hull; R.fmax = R.food; R.D.forEach(d => { d.n = d.t === 'journal' ? 5 : d.ids.length; }); c.voy.run = R; dawn(c, R); saveLocal(); return R;
 }
 
@@ -60,17 +75,17 @@ export function reply(c, R, ok) {
   const d = R.D[R.d], T = V().days[d.t], o = {}; R.q++;
   if (ok) {
     R.ok++; R.chain++; if (d.t !== 'voile') return o;
-    let n = 1; if (tal(c, 'cor', 'b') && !R.first) { R.first = 1; n = 2; o.why = 'eperon'; } if (tal(c, 'cor', 'a') && R.chain === 3) { n += 2; R.chain = 0; o.why = 'bordee'; }
+    let n = 1; if (tal(c, 'cor', 'b') && !R.first) { R.first = 1; n = 2; o.why = 'eperon'; } if (tal(c, 'cor', 'a') && R.chain === 3) { n += 2; R.chain = 0; o.why = 'bordee'; const f = Math.min(renV(c, 'cor', 'a'), R.max - R.hull); if (f > 0) { R.hull += f; o.fix = f; } }
     o.foe = Math.min(n, R.foe); R.foe -= o.foe; if (R.foe <= 0) { d.won = 1; R.won++; o.won = 1; } return o;
   }
   R.err++; d.err = (d.err || 0) + 1; R.chain = 0; o.ko = 1;
-  if (d.w === 'p' && !d.free) { d.free = 1; o.why = 'wind'; return o; }
+  if (d.w === 'p' && (d.free || 0) < renV(c, 'exp', 'a')) { d.free = (d.free || 0) + 1; o.why = 'wind'; return o; }
   if (lv(c, 'barracks') >= POST[T.dom] && !R.post[T.dom]) { R.post[T.dom] = 1; o.why = 'post'; o.dom = T.dom; return o; }
   if (R.care) { R.care = 0; o.why = 'care'; return o; }
   const x = d.w === 'c' && !d.dbl ? (d.dbl = 1, o.dbl = 1, 2) : 1;
   if (T.at !== 'mer') return eat(R, x, o);
   let n = HIT; if (d.t === 'voile' && !R.prow) { R.prow = 1; n = PROW[lv(c, 'trophies')]; o.prow = 1; }
-  return damage(c, R, n * x + (d.t === 'voile' && tal(c, 'cor', 'b') ? 10 : 0), o);
+  return damage(c, R, n * x + (d.t === 'voile' && tal(c, 'cor', 'b') ? renV(c, 'cor', 'b') : 0), o);
 }
 export const dayOver = R => { const d = R.D[R.d]; return R.q >= d.n || (d.t === 'voile' && R.foe <= 0); };
 export const lastDay = R => R.d >= R.D.length - 1;
@@ -84,7 +99,7 @@ export function care(c, R) { const b = bandageOf(c); if (!b || R.cared) return n
 
 /* ---------- L'arrivée ---------- */
 export const starsOf = R => 1 + (R.h0 ? 0 : 1) + (R.rt === 'war' ? (R.won >= R.D.length ? 1 : 0) : R.f0 ? 0 : 1);
-export const primeK = (c, R) => R.k * (tal(c, 'neg', 'b') ? 2 * Math.max(0, 1 - .2 * R.hits) : 1);
+export const primeK = (c, R) => R.k * (tal(c, 'neg', 'b') ? 2 * Math.max(0, 1 - renV(c, 'neg', 'b') / 100 * R.hits) : 1);
 // L'XP d'une traversée : 15 % d'une unité la première fois, la différence quand une étoile de plus est gagnée, puis la part du jour
 export function voyPay(c, R) {
   const st = starsOf(R), base = V().xpUnit * .15, k = primeK(c, R), old = R.rt === 'war' ? null : c.voy.legs[R.leg], up = old && st > old.st;

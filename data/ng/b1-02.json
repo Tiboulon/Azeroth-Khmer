@@ -1,0 +1,2919 @@
+{
+ "id": "b1-02",
+ "code": "B1-02",
+ "title": "Vivre ensemble sur la Terre",
+ "ng": 1,
+ "act": 3,
+ "sea": 2,
+ "levels": [
+  60,
+  60
+ ],
+ "zone": {
+  "A": "Cabestan",
+  "H": "Cabestan"
+ },
+ "intro": {
+  "A": "À Cabestan, un orc et un nain peuvent manger la même soupe à la même table, si personne ne renverse son bol. Gazlowe, le chef du port, compte les jours sans bagarre depuis dix ans. Il en manque trois pour arriver à cent. Mais l'eau a un gout bizarre, la plage devient noire, et chacun regarde l'autre de travers. Parle de politesse, d'environnement et d'entraide : tout ce qui permet de vivre ensemble.",
+  "H": "À Cabestan, un orc et un nain peuvent manger la même soupe à la même table, si personne ne renverse son bol. Gazlowe, le chef du port, compte les jours sans bagarre depuis dix ans. Il en manque trois pour arriver à cent. Mais l'eau a un gout bizarre, la plage devient noire, et chacun regarde l'autre de travers. Parle de politesse, d'environnement et d'entraide : tout ce qui permet de vivre ensemble."
+ },
+ "km": {
+  "title": "រស់នៅជាមួយគ្នាលើផែនដី",
+  "intro": {
+   "A": "នៅ Cabestan សត្រូវចាស់ៗអាចញ៉ាំសម្លលើតុតែមួយ បើគ្មានអ្នកណាធ្វើឲ្យចានធ្លាក់ទេ។ Gazlowe មេកំពង់ផែ រាប់ថ្ងៃគ្មានការឈ្លោះគ្នាអស់រយៈពេលដប់ឆ្នាំហើយ។ នៅខ្វះបីថ្ងៃទៀតដើម្បីដល់មួយរយ។ តែទឹកមានរសជាតិចម្លែក ឆ្នេរប្រែជាខ្មៅ ហើយម្នាក់ៗបន្ទោសគេ។ និយាយពីសុជីវធម៌ បរិស្ថាន និងការជួយគ្នា។",
+   "H": "នៅ Cabestan សត្រូវចាស់ៗអាចញ៉ាំសម្លលើតុតែមួយ បើគ្មានអ្នកណាធ្វើឲ្យចានធ្លាក់ទេ។ Gazlowe មេកំពង់ផែ រាប់ថ្ងៃគ្មានការឈ្លោះគ្នាអស់រយៈពេលដប់ឆ្នាំហើយ។ នៅខ្វះបីថ្ងៃទៀតដើម្បីដល់មួយរយ។ តែទឹកមានរសជាតិចម្លែក ឆ្នេរប្រែជាខ្មៅ ហើយម្នាក់ៗបន្ទោសគេ។ និយាយពីសុជីវធម៌ បរិស្ថាន និងការជួយគ្នា។"
+  }
+ },
+ "lexicon": [
+  [
+   "សុជីវធម៌",
+   "la politesse, le savoir-vivre"
+  ],
+  [
+   "គួរសម",
+   "poli, bien élevé"
+  ],
+  [
+   "ឈ្លើយ",
+   "insolent, impoli"
+  ],
+  [
+   "រំខាន",
+   "déranger"
+  ],
+  [
+   "កាត់សម្ដី",
+   "couper la parole"
+  ],
+  [
+   "បទបញ្ជា",
+   "le règlement"
+  ],
+  [
+   "សុំការអនុញ្ញាត",
+   "demander la permission"
+  ],
+  [
+   "ក្ដារខៀន",
+   "l'ardoise, le tableau noir"
+  ],
+  [
+   "តម្រង់ជួរ",
+   "faire la queue"
+  ],
+  [
+   "កាត់ជួរ",
+   "passer devant tout le monde"
+  ],
+  [
+   "ឲ្យកន្លែងអង្គុយ",
+   "céder sa place"
+  ],
+  [
+   "មនុស្សចាស់ជរា",
+   "une personne âgée"
+  ],
+  [
+   "ចាំបាច់ត្រូវ",
+   "il est nécessaire de"
+  ],
+  [
+   "យោគយល់",
+   "être compréhensif"
+  ],
+  [
+   "អាកប្បកិរិយា",
+   "le comportement"
+  ],
+  [
+   "ការគោរព",
+   "le respect"
+  ],
+  [
+   "សំរាម",
+   "les déchets"
+  ],
+  [
+   "បោះចោល",
+   "jeter"
+  ],
+  [
+   "ការបំពុល",
+   "la pollution"
+  ],
+  [
+   "ថែរក្សា",
+   "préserver, prendre soin de"
+  ],
+  [
+   "សម្អាត",
+   "nettoyer"
+  ],
+  [
+   "សត្វសមុទ្រ",
+   "les animaux marins"
+  ],
+  [
+   "បណ្ដុះស្មារតី",
+   "sensibiliser, éveiller les consciences"
+  ],
+  [
+   "ប្រេងឆៅ",
+   "le pétrole brut"
+  ],
+  [
+   "យកអាសា",
+   "se porter volontaire"
+  ],
+  [
+   "សាមគ្គីភាព",
+   "la solidarité"
+  ],
+  [
+   "ជជែកលេង",
+   "papoter"
+  ],
+  [
+   "មានប្រយោជន៍",
+   "utile"
+  ],
+  [
+   "ពេលទំនេរ",
+   "du temps libre"
+  ],
+  [
+   "រាប់អាន",
+   "être ami avec, apprécier"
+  ],
+  [
+   "មានទឹកចិត្តល្អ",
+   "avoir bon cœur"
+  ],
+  [
+   "សហគមន៍",
+   "la communauté"
+  ],
+  [
+   "មានអារម្មណ៍ថា",
+   "avoir le sentiment que"
+  ],
+  [
+   "គួរឲ្យសោកស្ដាយ",
+   "c'est dommage, regrettable"
+  ],
+  [
+   "គួរឲ្យសរសើរ",
+   "c'est admirable"
+  ],
+  [
+   "រំភើបចិត្ត",
+   "ému, très touché"
+  ],
+  [
+   "ធូរចិត្ត",
+   "soulagé"
+  ],
+  [
+   "ព្រួយបារម្ភ",
+   "s'inquiéter"
+  ],
+  [
+   "បំណុល",
+   "la dette"
+  ],
+  [
+   "ភ្នាល់",
+   "parier"
+  ]
+ ],
+ "elite": {
+  "name": {
+   "A": "Baron de Longrivage",
+   "H": "Baron de Longrivage"
+  },
+  "story": {
+   "A": "L'ardoise a disparu ! Longrivage, le capitaine pirate de l'Insouciant, l'a volée cette nuit. Quand tout le monde se bat, personne ne surveille les cales. Il va y écrire un grand zéro à la craie. Reprends-la avant qu'il trouve la craie.",
+   "H": "L'ardoise a disparu ! Longrivage, le capitaine pirate de l'Insouciant, l'a volée cette nuit. Quand tout le monde se bat, personne ne surveille les cales. Il va y écrire un grand zéro à la craie. Reprends-la avant qu'il trouve la craie."
+  },
+  "n": 12,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "sig": {
+   "A": {
+    "id": "broadside",
+    "name": "Bordée de l'Insouciant",
+    "win": "tu retournes son canon : riposte triple (3 crans)",
+    "lose": "la bordée te touche, 46 PV",
+    "km": {
+     "name": "កាំភ្លើងធំលើសំពៅ",
+     "win": "អ្នកបង្វែរកាំភ្លើងធំរបស់គាត់៖ វាយតបបីដង",
+     "lose": "គ្រាប់កាំភ្លើងធំត្រូវអ្នក −46 PV"
+    }
+   },
+   "H": {
+    "id": "broadside",
+    "name": "Bordée de l'Insouciant",
+    "win": "tu retournes son canon : riposte triple (3 crans)",
+    "lose": "la bordée te touche, 46 PV",
+    "km": {
+     "name": "កាំភ្លើងធំលើសំពៅ",
+     "win": "អ្នកបង្វែរកាំភ្លើងធំរបស់គាត់៖ វាយតបបីដង",
+     "lose": "គ្រាប់កាំភ្លើងធំត្រូវអ្នក −46 PV"
+    }
+   }
+  },
+  "km": {
+   "story": {
+    "A": "ក្ដារខៀនបាត់ហើយ! Longrivage មេចោរសមុទ្រ លួចវាយប់មិញ។ ពេលគេឈ្លោះគ្នា គ្មានអ្នកណាយាមទំនិញទេ។ គាត់ចង់សរសេរលេខសូន្យធំមួយលើក្ដារ។ យកវាមកវិញ មុនពេលគាត់រកឃើញដីស!",
+    "H": "ក្ដារខៀនបាត់ហើយ! Longrivage មេចោរសមុទ្រ លួចវាយប់មិញ។ ពេលគេឈ្លោះគ្នា គ្មានអ្នកណាយាមទំនិញទេ។ គាត់ចង់សរសេរលេខសូន្យធំមួយលើក្ដារ។ យកវាមកវិញ មុនពេលគាត់រកឃើញដីស!"
+   }
+  }
+ },
+ "dungeon": {
+  "A": "fange",
+  "H": "fange"
+ },
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Cent jours sans bagarre",
+   "giver": {
+    "A": "Aubergiste Wiley",
+    "H": "Aubergiste Wiley"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "សូមស្វាគមន៍! អង្គុយឲ្យស្រួល។ តែកុំឈ្លោះគ្នា៖ ថ្ងៃនេះជាថ្ងៃទីកៅសិបប្រាំពីរហើយ!",
+     "fr": "Bienvenue ! Installe-toi. Mais pas de bagarre : on en est au quatre-vingt-dix-septième jour !"
+    },
+    "H": {
+     "v": "m",
+     "km": "សូមស្វាគមន៍! អង្គុយឲ្យស្រួល។ តែកុំឈ្លោះគ្នា៖ ថ្ងៃនេះជាថ្ងៃទីកៅសិបប្រាំពីរហើយ!",
+     "fr": "Bienvenue ! Installe-toi. Mais pas de bagarre : on en est au quatre-vingt-dix-septième jour !"
+    }
+   },
+   "story": "À la taverne de Cabestan, l'Alliance et la Horde mangent dans la même salle. Sur le mur, une ardoise compte les jours sans bagarre : 97. Il y a dix ans, {r:ton frère¦ta sœur} a parié avec Gazlowe qu'on arriverait à cent. Encore trois jours ! Apprends à être poli, à poser une question soignée, et à lire le règlement avant de t'assoir.",
+   "km": {
+    "title": "មួយរយថ្ងៃគ្មានការឈ្លោះគ្នា",
+    "story": "ក្នុងហាងបាយនៅ Cabestan សត្រូវចាស់ៗញ៉ាំបាយក្នុងបន្ទប់តែមួយ។ លើជញ្ជាំង មានក្ដារខៀនមួយរាប់ថ្ងៃគ្មានការឈ្លោះគ្នា៖ កៅសិបប្រាំពីរ។ ដប់ឆ្នាំមុន បងរបស់អ្នកភ្នាល់ថានឹងដល់មួយរយ។ រៀននិយាយគួរសម សួរសំណួរឲ្យពីរោះ ហើយអានបទបញ្ជាមុនពេលអង្គុយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "note",
+     "label": "Le règlement de la taverne",
+     "title": "បទបញ្ជាហាង",
+     "lines": [
+      "អ្នកណាក៏ចូលបាន ឲ្យតែទុកអាវុធនៅមាត់ទ្វារ។",
+      "ហាមកាត់សម្ដីគេ ទោះបីគេនិយាយយឺតក៏ដោយ។",
+      "ចង់អង្គុយជិតអ្នកណា ត្រូវសុំការអនុញ្ញាតពីគាត់សិន។",
+      "អ្នកណាបំបែកចាន អ្នកនោះលាងចានមួយសប្ដាហ៍។",
+      "បើឈ្លោះគ្នា ក្ដារខៀនត្រឡប់ទៅលេខសូន្យវិញ ហើយម្ចាស់ហាងនឹងយំ។"
+     ],
+     "km": {
+      "label": "បទបញ្ជាហាងបាយ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il laisser à la porte ?",
+      "opts": [
+       "ses armes",
+       "ses chaussures",
+       "ses amis"
+      ],
+      "km": {
+       "q": "ត្រូវទុកអ្វីនៅមាត់ទ្វារ?",
+       "opts": [
+        "អាវុធ",
+        "ស្បែកជើង",
+        "មិត្ត"
+       ]
+      }
+     },
+     {
+      "q": "Que fait celui qui casse une assiette ?",
+      "opts": [
+       "il lave la vaisselle pendant une semaine",
+       "il achète dix assiettes",
+       "il sort de la taverne"
+      ],
+      "km": {
+       "q": "អ្នកបំបែកចានត្រូវធ្វើអ្វី?",
+       "opts": [
+        "លាងចានមួយសប្ដាហ៍",
+        "ទិញចានដប់",
+        "ចេញពីហាង"
+       ]
+      }
+     },
+     {
+      "q": "Que se passe-t-il après une bagarre ?",
+      "opts": [
+       "on recommence à compter à zéro",
+       "la taverne ferme trois jours",
+       "on paie une pièce d'or"
+      ],
+      "km": {
+       "q": "ក្រោយពេលឈ្លោះគ្នា មានរឿងអ្វី?",
+       "opts": [
+        "រាប់ពីសូន្យឡើងវិញ",
+        "ហាងបិទបីថ្ងៃ",
+        "បង់កាក់មាសមួយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សុជីវធម៌",
+       "la politesse"
+      ],
+      [
+       "គួរសម",
+       "poli"
+      ],
+      [
+       "ឈ្លើយ",
+       "insolent"
+      ],
+      [
+       "រំខាន",
+       "déranger"
+      ],
+      [
+       "កាត់សម្ដី",
+       "couper la parole"
+      ],
+      [
+       "បទបញ្ជា",
+       "le règlement"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Excusez-moi de vous déranger. »",
+     "opts": [
+      "សុំទោសដែលរំខានលោក",
+      "សុំទោសដែលភ្លេចលោក",
+      "សូមកុំរំខានខ្ញុំ"
+     ],
+     "a": "សុំទោសដែលរំខានលោក",
+     "km": {
+      "q": "លោកកំពុងញ៉ាំបាយ ហើយខ្ញុំចង់សួរអ្វីមួយ។ ខ្ញុំនិយាយថា…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "តើខ្ញុំអាចអង្គុយនៅទីនេះបានឬទេ?",
+     "q": "Que demande cette personne ?",
+     "opts": [
+      "si elle peut s'assoir ici",
+      "si la place est chère",
+      "si elle peut partir"
+     ],
+     "a": "si elle peut s'assoir ici",
+     "km": {
+      "q": "គាត់សុំអ្វី?",
+      "opts": [
+       "សុំអង្គុយ",
+       "សុំលុយ",
+       "សុំទៅផ្ទះ"
+      ],
+      "a": "សុំអង្គុយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Wiley",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "តើអ្នកមកពីណាដែរ?",
+     "fr": "D'où venez-vous donc ?",
+     "opts": [
+      "ខ្ញុំទើបមកដល់តាមសំពៅ",
+      "ខ្ញុំចង់បានសម្លមួយចាន",
+      "ខ្ញុំនឹងទៅវិញស្អែក"
+     ],
+     "a": "ខ្ញុំទើបមកដល់តាមសំពៅ"
+    },
+    {
+     "t": "g",
+     "q": "គាត់មិនដែល___អ្នកណាទេ គាត់រង់ចាំឲ្យគេនិយាយចប់",
+     "fr": "Il ne coupe la parole à personne, il attend qu'on ait fini.",
+     "opts": [
+      "កាត់សម្ដី",
+      "ឲ្យកន្លែងអង្គុយ",
+      "សុំការអនុញ្ញាត"
+     ],
+     "a": "កាត់សម្ដី"
+    },
+    {
+     "t": "o",
+     "fr": "Il faut demander la permission avant d'entrer dans la chambre de quelqu'un.",
+     "words": [
+      "ត្រូវ",
+      "សុំការអនុញ្ញាត",
+      "មុនពេលចូល",
+      "បន្ទប់គេ"
+     ],
+     "km": {
+      "fr": "ទ្វារបន្ទប់គេបិទ។ ត្រូវធ្វើអ្វីសិន?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Poli",
+      "Impoli"
+     ],
+     "items": [
+      [
+       "និយាយអរគុណ",
+       0
+      ],
+      [
+       "សុំការអនុញ្ញាត",
+       0
+      ],
+      [
+       "ឲ្យគេនិយាយចប់",
+       0
+      ],
+      [
+       "ជម្រាបសួរមនុស្សចាស់",
+       0
+      ],
+      [
+       "កាត់សម្ដី",
+       1
+      ],
+      [
+       "ស្រែកដាក់គេ",
+       1
+      ],
+      [
+       "ទាញអាវគេ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "គួរសម",
+       "មិនគួរសម"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Elle est très polie, elle dit toujours merci. »",
+     "toks": [
+      "នាង",
+      "ឈ្លើយណាស់",
+      "នាងតែងតែនិយាយអរគុណ"
+     ],
+     "bad": 1,
+     "fix": "នាងគួរសមណាស់ នាងតែងតែនិយាយអរគុណ",
+     "km": {
+      "ctx": "នាងមិនដែលស្រែក មិនដែលកាត់សម្ដីគេទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « poli » en khmer.",
+     "a": [
+      "គួរសម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលមានសុជីវធម៌។ (គួរ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមកុំកាត់សម្ដីមនុស្សចាស់"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Où sont les clés ? », en question soignée",
+     "opts": [
+      "តើកូនសោនៅឯណា?",
+      "កូនសោនៅណាហើយ?",
+      "យកកូនសោមក!"
+     ],
+     "a": "តើកូនសោនៅឯណា?",
+     "km": {
+      "q": "ជ្រើសរើសសំណួរដែលគួរសមជាងគេ៖ អ្នករកកូនសោ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ភ្ញៀវម្នាក់ឈ្លើយណាស់ តែម្ចាស់ហាងនៅតែញញឹមដាក់គាត់",
+     "q": "Que fait le patron ?",
+     "opts": [
+      "il garde le sourire",
+      "il met le client dehors",
+      "il crie plus fort"
+     ],
+     "a": "il garde le sourire",
+     "km": {
+      "q": "ម្ចាស់ហាងធ្វើអ្វី?",
+      "opts": [
+       "នៅតែញញឹម",
+       "ដេញភ្ញៀវចេញ",
+       "ស្រែកខ្លាំងជាង"
+      ],
+      "a": "នៅតែញញឹម"
+     }
+    },
+    {
+     "t": "g",
+     "q": "សូមអាន___មុនពេលអង្គុយ",
+     "fr": "Merci de lire le règlement avant de vous assoir.",
+     "opts": [
+      "បទបញ្ជា",
+      "សុជីវធម៌",
+      "ជញ្ជាំង"
+     ],
+     "a": "បទបញ្ជា"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Wiley",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "ខ្ញុំរំខានអ្នកឬ?",
+     "fr": "Je te dérange ?",
+     "opts": [
+      "អត់ទេ អញ្ជើញអង្គុយសិន",
+      "អត់ទេ ខ្ញុំមិនស្គាល់ផ្លូវទេ",
+      "មែនហើយ ខ្ញុំមកពីឆ្ងាយ"
+     ],
+     "a": "អត់ទេ អញ្ជើញអង្គុយសិន"
+    },
+    {
+     "t": "o",
+     "fr": "Parlez un peu moins fort, s'il vous plait.",
+     "words": [
+      "សូម",
+      "និយាយ",
+      "តិចៗ",
+      "បន្តិច"
+     ],
+     "km": {
+      "fr": "គេកំពុងដេក ហើយមានអ្នកស្រែក។ ខ្ញុំសុំគាត់ដោយគួរសម។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « déranger » en khmer.",
+     "a": [
+      "រំខាន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យគេធ្វើការមិនបាន ឬដេកមិនបាន។ (រំ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« La politesse ne coute rien. »",
+     "opts": [
+      "សុជីវធម៌មិនអស់លុយទេ",
+      "សុជីវធម៌ថ្លៃណាស់",
+      "គ្មានអ្នកណាមានសុជីវធម៌ទេ"
+     ],
+     "a": "សុជីវធម៌មិនអស់លុយទេ",
+     "km": {
+      "q": "និយាយ « អរគុណ » មិនត្រូវការលុយទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "តើលោកស្រីអាចជួយប្រាប់ផ្លូវខ្ញុំបានឬទេ?",
+     "q": "Comment est cette question ?",
+     "opts": [
+      "très polie",
+      "insolente",
+      "trop courte"
+     ],
+     "a": "très polie",
+     "km": {
+      "q": "សំណួរនេះយ៉ាងម៉េច?",
+      "opts": [
+       "គួរសមណាស់",
+       "ឈ្លើយ",
+       "ខ្លីពេក"
+      ],
+      "a": "គួរសមណាស់"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Avant de prendre sa chaise, demande-lui la permission. »",
+     "toks": [
+      "មុនពេលយកកៅអីគាត់",
+      "ត្រូវកាត់សម្ដី",
+      "ពីគាត់សិន"
+     ],
+     "bad": 1,
+     "fix": "មុនពេលយកកៅអីគាត់ ត្រូវសុំការអនុញ្ញាតពីគាត់សិន",
+     "km": {
+      "ctx": "កៅអីនោះជារបស់គាត់។ កុំយកដោយមិនសួរ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___អ្នកណាជាម្ចាស់ហាងនេះ?",
+     "fr": "Qui donc est le patron de cette taverne ?",
+     "opts": [
+      "តើ",
+      "បើ",
+      "ទើប"
+     ],
+     "a": "តើ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Aubergiste Wiley",
+      "H": "Aubergiste Wiley"
+     },
+     "v": "m",
+     "line": "ហេតុអីគ្មានអ្នកណាឈ្លោះគ្នា?",
+     "fr": "Pourquoi personne ne se dispute ?",
+     "opts": [
+      "ព្រោះគ្រប់គ្នាគោរពបទបញ្ជា",
+      "ព្រោះគ្រប់គ្នាឈ្លើយ",
+      "ព្រោះសម្លនេះប្រៃពេក"
+     ],
+     "a": "ព្រោះគ្រប់គ្នាគោរពបទបញ្ជា"
+    },
+    {
+     "t": "d",
+     "say": "តើលោកចង់ផឹកអ្វី?"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Après vous !",
+   "giver": {
+    "A": "Tournoupette",
+    "H": "Tournoupette"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ជួរនេះវែងជាងសំពៅអ្នកទៀត! ហើយគ្រប់គ្នាប្រញាប់ណាស់។",
+     "fr": "Cette file est plus longue que ton navire ! Et tout le monde est très pressé."
+    },
+    "H": {
+     "v": "m",
+     "km": "ជួរនេះវែងជាងសំពៅអ្នកទៀត! ហើយគ្រប់គ្នាប្រញាប់ណាស់។",
+     "fr": "Cette file est plus longue que ton navire ! Et tout le monde est très pressé."
+    }
+   },
+   "story": "Quatre-vingt-dix-huitième jour. Les autres puits ont un gout bizarre : il ne reste qu'un seul puits, une seule file, et tous les marins du port. Quelqu'un passe devant une vieille dame, quelqu'un crie, les poings se ferment. Apprends à dire ce qu'il est nécessaire de faire, à réclamer sans te fâcher, et à céder ta place.",
+   "km": {
+    "title": "អញ្ជើញទៅមុនចុះ!",
+    "story": "ថ្ងៃទីកៅសិបប្រាំបី។ ទឹកអណ្ដូងផ្សេងៗមានរសជាតិចម្លែក។ នៅសល់អណ្ដូងតែមួយ ហើយនាវិកទាំងអស់តម្រង់ជួរ។ គេកាត់ជួរ គេស្រែក គេខឹង។ រៀនប្រាប់ថាចាំបាច់ត្រូវធ្វើអ្វី តវ៉ាដោយមិនខឹង ហើយឲ្យកន្លែងអ្នកដទៃ។"
+   },
+   "co": {
+    "title": "La file du puits",
+    "km": {
+     "title": "ជួរនៅមាត់អណ្ដូង"
+    },
+    "lines": [
+     {
+      "who": "Un marin pressé",
+      "v": "m",
+      "km": "សុំទោស! ខ្ញុំប្រញាប់ណាស់។ ខ្ញុំត្រូវដងទឹកមុនគេ!",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "ក្មួយអើយ ខ្ញុំឈរនៅទីនេះតាំងពីម៉ោងប្រាំមួយព្រឹក។",
+      "whok": "លោកយាយ"
+     },
+     {
+      "who": "Un marin pressé",
+      "v": "m",
+      "km": "តែសំពៅខ្ញុំចេញដំណើរកន្លះម៉ោងទៀតហើយ!",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "បទបញ្ជាកំពង់ផែសរសេរច្បាស់ណាស់៖ ចាំបាច់ត្រូវតម្រង់ជួរទាំងអស់គ្នា។",
+      "whok": "លោកយាយ"
+     },
+     {
+      "who": "Un marin pressé",
+      "v": "m",
+      "km": "លោកយាយនិយាយត្រូវ។ សុំទោស ខ្ញុំឈ្លើយពេក។",
+      "whok": "នាវិក"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "មិនអីទេ។ ខ្ញុំឲ្យកន្លែងអ្នក តែអ្នកត្រូវយួរធុងទឹកឲ្យខ្ញុំ។ ប្រយ័ត្ន វាធ្ងន់ណាស់!",
+      "whok": "លោកយាយ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pourquoi le marin est-il pressé ?",
+      "opts": [
+       "son navire part dans une demi-heure",
+       "il a très soif",
+       "il est malade"
+      ],
+      "km": {
+       "q": "ហេតុអីនាវិកប្រញាប់?",
+       "opts": [
+        "សំពៅជិតចេញ",
+        "ស្រេកទឹក",
+        "ឈឺ"
+       ]
+      }
+     },
+     {
+      "q": "Que dit le règlement du port ?",
+      "opts": [
+       "tout le monde fait la queue",
+       "les marins passent d'abord",
+       "l'eau est payante"
+      ],
+      "km": {
+       "q": "បទបញ្ជាកំពង់ផែថាម៉េច?",
+       "opts": [
+        "ត្រូវតម្រង់ជួរ",
+        "នាវិកទៅមុន",
+        "ត្រូវទិញទឹក"
+       ]
+      }
+     },
+     {
+      "q": "Que demande la vieille dame en échange ?",
+      "opts": [
+       "qu'il porte ses seaux",
+       "une pièce d'argent",
+       "qu'il se taise"
+      ],
+      "km": {
+       "q": "លោកយាយសុំអ្វី?",
+       "opts": [
+        "ឲ្យគេយួរធុងទឹក",
+        "លុយ",
+        "ឲ្យគេនៅស្ងៀម"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "តម្រង់ជួរ",
+       "faire la queue"
+      ],
+      [
+       "កាត់ជួរ",
+       "passer devant tout le monde"
+      ],
+      [
+       "ឲ្យកន្លែងអង្គុយ",
+       "céder sa place"
+      ],
+      [
+       "មនុស្សចាស់ជរា",
+       "une personne âgée"
+      ],
+      [
+       "ចាំបាច់ត្រូវ",
+       "il est nécessaire de"
+      ],
+      [
+       "យោគយល់",
+       "être compréhensif"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Il est nécessaire de faire la queue. »",
+     "opts": [
+      "ចាំបាច់ត្រូវតម្រង់ជួរ",
+      "មិនចាំបាច់តម្រង់ជួរទេ",
+      "ហាមតម្រង់ជួរ"
+     ],
+     "a": "ចាំបាច់ត្រូវតម្រង់ជួរ",
+     "km": {
+      "q": "គ្មានអ្នកណាទៅមុនគេបានទេ។ ឈរម្នាក់ក្រោយម្នាក់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្មេងប្រុសក្រោកឈរ ហើយឲ្យកន្លែងអង្គុយដល់លោកយាយ",
+     "q": "Que fait le garçon ?",
+     "opts": [
+      "il cède sa place à la vieille dame",
+      "il prend la place de la vieille dame",
+      "il aide la vieille dame à marcher"
+     ],
+     "a": "il cède sa place à la vieille dame",
+     "km": {
+      "q": "ក្មេងប្រុសធ្វើអ្វី?",
+      "opts": [
+       "ឲ្យកន្លែងលោកយាយ",
+       "យកកន្លែងលោកយាយ",
+       "ជួយលោកយាយដើរ"
+      ],
+      "a": "ឲ្យកន្លែងលោកយាយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tournoupette",
+      "H": "Tournoupette"
+     },
+     "v": "m",
+     "line": "នែ! ជួរចាប់ផ្ដើមពីខាងក្រោយ!",
+     "fr": "Hé ! La file commence derrière !",
+     "opts": [
+      "សុំទោស ខ្ញុំមិនបានឃើញទេ",
+      "សុំទោស ទឹកនេះត្រជាក់ណាស់",
+      "មិនអីទេ ខ្ញុំមិនស្រេកទឹកទេ"
+     ],
+     "a": "សុំទោស ខ្ញុំមិនបានឃើញទេ"
+    },
+    {
+     "t": "g",
+     "q": "ដើម្បីរស់នៅជាមួយគ្នា ___គោរពគ្នា",
+     "fr": "Pour vivre ensemble, il est nécessaire de se respecter.",
+     "opts": [
+      "ចាំបាច់ត្រូវ",
+      "មិនចាំបាច់",
+      "ទើបតែ"
+     ],
+     "a": "ចាំបាច់ត្រូវ"
+    },
+    {
+     "t": "o",
+     "fr": "Cède ta place aux personnes âgées.",
+     "words": [
+      "សូម",
+      "ឲ្យកន្លែងអង្គុយ",
+      "ដល់",
+      "មនុស្សចាស់ជរា"
+     ],
+     "km": {
+      "fr": "មានកៅអីតែមួយ។ លោកតាម្នាក់កំពុងឈរ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça calme la file",
+      "Ça énerve la file"
+     ],
+     "items": [
+      [
+       "រង់ចាំវេន",
+       0
+      ],
+      [
+       "យោគយល់គ្នា",
+       0
+      ],
+      [
+       "ឲ្យកន្លែងគេ",
+       0
+      ],
+      [
+       "និយាយសុំទោស",
+       0
+      ],
+      [
+       "កាត់ជួរ",
+       1
+      ],
+      [
+       "រុញគេ",
+       1
+      ],
+      [
+       "ស្រែកដាក់គេ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ធ្វើឲ្យស្ងប់",
+       "ធ្វើឲ្យខឹង"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ne passe pas devant les gens, attends ton tour. »",
+     "toks": [
+      "កុំ",
+      "តម្រង់ជួរ",
+      "រង់ចាំវេនសិន"
+     ],
+     "bad": 1,
+     "fix": "កុំកាត់ជួរ រង់ចាំវេនសិន",
+     "km": {
+      "ctx": "មានមនុស្សដប់នាក់នៅមុខអ្នក។ កុំទៅមុនគេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « faire la queue » en khmer.",
+     "a": [
+      "តម្រង់ជួរ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ឈរម្នាក់ក្រោយម្នាក់ ហើយរង់ចាំវេន។ (តម្រង់…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងចាំបាច់ត្រូវរង់ចាំវេន"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Son comportement n'est pas correct. »",
+     "opts": [
+      "អាកប្បកិរិយារបស់គាត់មិនត្រឹមត្រូវទេ",
+      "ការងាររបស់គាត់មិនត្រឹមត្រូវទេ",
+      "អាកប្បកិរិយារបស់គាត់គួរសមណាស់"
+     ],
+     "a": "អាកប្បកិរិយារបស់គាត់មិនត្រឹមត្រូវទេ",
+     "km": {
+      "q": "គាត់រុញគេ ហើយមិនសុំទោសទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើចង់បានទឹក អ្នកចាំបាច់ត្រូវមកមុនម៉ោងប្រាំ",
+     "q": "Que faut-il faire pour avoir de l'eau ?",
+     "opts": [
+      "venir avant cinq heures",
+      "payer cinq pièces",
+      "venir à cinq"
+     ],
+     "a": "venir avant cinq heures",
+     "km": {
+      "q": "ចង់បានទឹក ត្រូវធ្វើម៉េច?",
+      "opts": [
+       "មកមុនម៉ោងប្រាំ",
+       "បង់ប្រាំកាក់",
+       "មកប្រាំនាក់"
+      ],
+      "a": "មកមុនម៉ោងប្រាំ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់ចេះ___ គាត់ដឹងថាអ្នកដទៃក៏ហត់ដែរ",
+     "fr": "Il est compréhensif, il sait que les autres aussi sont fatigués.",
+     "opts": [
+      "យោគយល់",
+      "កាត់ជួរ",
+      "ឈ្លើយ"
+     ],
+     "a": "យោគយល់"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tournoupette",
+      "H": "Tournoupette"
+     },
+     "v": "m",
+     "line": "អ្នកណាមកមុនគេ?",
+     "fr": "Qui est arrivé le premier ?",
+     "opts": [
+      "លោកយាយនេះមកមុនខ្ញុំ",
+      "ខ្ញុំមិនចូលចិត្តជួរវែងទេ",
+      "អណ្ដូងនេះជ្រៅណាស់"
+     ],
+     "a": "លោកយាយនេះមកមុនខ្ញុំ"
+    },
+    {
+     "t": "o",
+     "fr": "Il n'est pas nécessaire de crier.",
+     "words": [
+      "អ្នក",
+      "មិនចាំបាច់",
+      "ស្រែក",
+      "ទេ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំឈរជិតអ្នក ខ្ញុំឮហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « le respect » en khmer.",
+     "a": [
+      "ការគោរព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ អ្វីដែលយើងបង្ហាញចំពោះមនុស្សចាស់។ (ការគោ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Merci de m'avoir laissé votre place. »",
+     "opts": [
+      "អរគុណដែលឲ្យកន្លែងអង្គុយខ្ញុំ",
+      "អរគុណដែលកាត់ជួរខ្ញុំ",
+      "សុំទោស កន្លែងនេះពេញហើយ"
+     ],
+     "a": "អរគុណដែលឲ្យកន្លែងអង្គុយខ្ញុំ",
+     "km": {
+      "q": "ជើងខ្ញុំឈឺ។ ក្មេងម្នាក់ក្រោកឈរ។ ខ្ញុំនិយាយថា…"
+     }
+    },
+    {
+     "t": "l",
+     "say": "នៅទីនេះ មនុស្សចាស់ជរានិងក្មេងតូចៗ មិនចាំបាច់តម្រង់ជួរទេ",
+     "q": "Qui n'a pas besoin de faire la queue ?",
+     "opts": [
+      "les personnes âgées et les petits enfants",
+      "les marins et leurs amis",
+      "le patron et sa famille"
+     ],
+     "a": "les personnes âgées et les petits enfants",
+     "km": {
+      "q": "អ្នកណាមិនចាំបាច់តម្រង់ជួរ?",
+      "opts": [
+       "មនុស្សចាស់ និងក្មេងតូច",
+       "នាវិក និងមិត្តគេ",
+       "ម្ចាស់ហាង និងគ្រួសារ"
+      ],
+      "a": "មនុស្សចាស់ និងក្មេងតូច"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il est nécessaire de respecter les personnes âgées. »",
+     "toks": [
+      "ចាំបាច់ត្រូវ",
+      "រំខាន",
+      "មនុស្សចាស់ជរា"
+     ],
+     "bad": 1,
+     "fix": "ចាំបាច់ត្រូវគោរពមនុស្សចាស់ជរា",
+     "km": {
+      "ctx": "ពួកគាត់រស់នៅយូរជាងយើង។ កុំស្រែកដាក់ពួកគាត់។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំ___! គ្រប់គ្នារង់ចាំដូចអ្នកដែរ",
+     "fr": "Ne passe pas devant ! Tout le monde attend comme toi.",
+     "opts": [
+      "កាត់ជួរ",
+      "តម្រង់ជួរ",
+      "យោគយល់"
+     ],
+     "a": "កាត់ជួរ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Tournoupette",
+      "H": "Tournoupette"
+     },
+     "v": "m",
+     "line": "គេកាត់ជួរអ្នក។ អ្នកនិយាយថាម៉េច?",
+     "fr": "On passe devant toi. Que dis-tu ?",
+     "opts": [
+      "សុំទោសលោក ជួរនៅខាងក្រោយ",
+      "អរគុណលោក ទឹកនេះស្អាតណាស់",
+      "លាហើយលោក ជួបគ្នាស្អែក"
+     ],
+     "a": "សុំទោសលោក ជួរនៅខាងក្រោយ"
+    },
+    {
+     "t": "d",
+     "say": "សូមឲ្យកន្លែងដល់លោកយាយ"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "La plage noire",
+   "giver": {
+    "A": "Krachevalve",
+    "H": "Krachevalve"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ខ្ញុំបង្កើតម៉ាស៊ីនរើសសំរាម។ វាបោះសំរាមទៅឆ្ងាយជាងមុន!",
+     "fr": "J'ai inventé une machine à ramasser les déchets. Elle les jette plus loin qu'avant !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ខ្ញុំបង្កើតម៉ាស៊ីនរើសសំរាម។ វាបោះសំរាមទៅឆ្ងាយជាងមុន!",
+     "fr": "J'ai inventé une machine à ramasser les déchets. Elle les jette plus loin qu'avant !"
+    }
+   },
+   "story": "Ce matin, la mer est noire. Le poisson a un gout d'huile, une tortue n'arrive plus à nager, et chaque camp accuse l'autre. Au bout de la plage, une trainée de boue remonte vers le nord. Apprends à parler de l'environnement : ce qui le salit, ce qui le protège, et comment donner envie aux autres d'aider.",
+   "km": {
+    "title": "ឆ្នេរពណ៌ខ្មៅ",
+    "story": "ព្រឹកនេះ សមុទ្រខ្មៅ។ ត្រីមានរសជាតិប្រេង អណ្ដើកមួយហែលលែងរួច ហើយម្នាក់ៗបន្ទោសអ្នកដទៃ។ នៅចុងឆ្នេរ មានភក់ខ្មៅហូរមកពីខាងជើង។ រៀននិយាយពីបរិស្ថាន៖ អ្វីដែលបំពុល អ្វីដែលថែរក្សា ហើយធ្វើម៉េចឲ្យគេចង់ជួយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "note",
+     "label": "Affiche sur la plage",
+     "title": "សម្អាតឆ្នេរជាមួយគ្នា!",
+     "lines": [
+      "ថ្ងៃនេះ ម៉ោងប្រាំល្ងាច នៅខាងត្បូងកំពង់ផែ។",
+      "សូមយកធុងមួយ និងស្រោមដៃ។ ម៉ាស៊ីនរបស់ Krachevalve ត្រូវនៅផ្ទះ!",
+      "កុំប៉ះអណ្ដើកដែលមានប្រេង៖ ហៅគ្រូពេទ្យសិន។",
+      "រើសសំរាមដាក់ធុង កុំបោះចូលសមុទ្រវិញ។",
+      "ក្រោយការងារ មានសម្លក្ដៅៗសម្រាប់គ្រប់គ្នា។"
+     ],
+     "km": {
+      "label": "ប្រកាសលើឆ្នេរ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que faut-il apporter ?",
+      "opts": [
+       "un seau et des gants",
+       "une machine",
+       "de la soupe"
+      ],
+      "km": {
+       "q": "ត្រូវយកអ្វីមក?",
+       "opts": [
+        "ធុង និងស្រោមដៃ",
+        "ម៉ាស៊ីន",
+        "សម្ល"
+       ]
+      }
+     },
+     {
+      "q": "Que faire si on voit une tortue couverte d'huile ?",
+      "opts": [
+       "appeler d'abord le médecin",
+       "la remettre à l'eau",
+       "la laver avec du savon"
+      ],
+      "km": {
+       "q": "បើឃើញអណ្ដើកមានប្រេង ត្រូវធ្វើអ្វី?",
+       "opts": [
+        "ហៅគ្រូពេទ្យ",
+        "ដាក់វាចូលសមុទ្រ",
+        "លាងវានឹងសាប៊ូ"
+       ]
+      }
+     },
+     {
+      "q": "Pour qui est la soupe ?",
+      "opts": [
+       "pour tout le monde",
+       "pour les enfants",
+       "pour ceux qui paient"
+      ],
+      "km": {
+       "q": "សម្លសម្រាប់អ្នកណា?",
+       "opts": [
+        "គ្រប់គ្នា",
+        "ក្មេងៗ",
+        "អ្នកបង់លុយ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "សំរាម",
+       "les déchets"
+      ],
+      [
+       "បោះចោល",
+       "jeter"
+      ],
+      [
+       "ការបំពុល",
+       "la pollution"
+      ],
+      [
+       "ថែរក្សា",
+       "préserver"
+      ],
+      [
+       "សម្អាត",
+       "nettoyer"
+      ],
+      [
+       "ប្រេងឆៅ",
+       "le pétrole brut"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Ne jetez pas vos déchets dans la mer. »",
+     "opts": [
+      "កុំបោះសំរាមចូលសមុទ្រ",
+      "កុំសម្អាតសមុទ្រ",
+      "កុំយកសំរាមចេញពីសមុទ្រ"
+     ],
+     "a": "កុំបោះសំរាមចូលសមុទ្រ",
+     "km": {
+      "q": "សមុទ្រមិនមែនជាធុងសំរាមទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ត្រីស្លាប់ច្រើនណាស់ ដោយសារប្រេងឆៅហូរចូលសមុទ្រ",
+     "q": "Pourquoi les poissons meurent-ils ?",
+     "opts": [
+      "à cause du pétrole dans la mer",
+      "à cause de la chaleur",
+      "à cause des filets"
+     ],
+     "a": "à cause du pétrole dans la mer",
+     "km": {
+      "q": "ហេតុអីត្រីស្លាប់?",
+      "opts": [
+       "មានប្រេងក្នុងសមុទ្រ",
+       "ក្ដៅពេក",
+       "មានសំណាញ់"
+      ],
+      "a": "មានប្រេងក្នុងសមុទ្រ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Krachevalve",
+      "H": "Krachevalve"
+     },
+     "v": "m",
+     "line": "ម៉ាស៊ីនខ្ញុំល្អទេ?",
+     "fr": "Elle est bien, ma machine ?",
+     "opts": [
+      "ល្អ តែកុំឲ្យវាបោះសំរាមដាក់គេ",
+      "ល្អ តែខ្ញុំមិនទាន់ឃ្លានទេ",
+      "អត់ទេ ឆ្នេរនេះនៅឆ្ងាយ"
+     ],
+     "a": "ល្អ តែកុំឲ្យវាបោះសំរាមដាក់គេ"
+    },
+    {
+     "t": "g",
+     "q": "យើងត្រូវ___សត្វសមុទ្រ ព្រោះវាការពារខ្លួនឯងមិនបាន",
+     "fr": "Nous devons préserver les animaux marins, car ils ne peuvent pas se défendre.",
+     "opts": [
+      "ថែរក្សា",
+      "បោះចោល",
+      "រំខាន"
+     ],
+     "a": "ថែរក្សា"
+    },
+    {
+     "t": "o",
+     "fr": "Nous avons nettoyé la plage ensemble.",
+     "words": [
+      "យើង",
+      "បានសម្អាត",
+      "ឆ្នេរ",
+      "ជាមួយគ្នា"
+     ],
+     "km": {
+      "fr": "ព្រឹកនេះ ឆ្នេរកខ្វក់។ ឥឡូវ វាស្អាតហើយ ហើយយើងហត់ទាំងអស់គ្នា!"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Protéger la mer",
+      "Salir la mer"
+     ],
+     "items": [
+      [
+       "សម្អាតឆ្នេរ",
+       0
+      ],
+      [
+       "ប្រើឡើងវិញ",
+       0
+      ],
+      [
+       "រើសសំរាម",
+       0
+      ],
+      [
+       "ថែរក្សាអណ្ដើក",
+       0
+      ],
+      [
+       "បោះសំរាមចូលទឹក",
+       1
+      ],
+      [
+       "ចាក់ប្រេងចោល",
+       1
+      ],
+      [
+       "បំពុលទឹក",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ការពារសមុទ្រ",
+       "ធ្វើឲ្យសមុទ្រកខ្វក់"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« La pollution tue les animaux marins. »",
+     "toks": [
+      "ធម្មជាតិ",
+      "សម្លាប់",
+      "សត្វសមុទ្រ"
+     ],
+     "bad": 0,
+     "fix": "ការបំពុលសម្លាប់សត្វសមុទ្រ",
+     "km": {
+      "ctx": "ទឹកខ្មៅ មានក្លិនប្រេង។ អណ្ដើកដកដង្ហើមមិនបាន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « les déchets » en khmer.",
+     "a": [
+      "សំរាម"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ របស់ដែលគេលែងត្រូវការ ហើយបោះចោល។ (សំ…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "សូមកុំបោះសំរាមលើឆ្នេរ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il faut sensibiliser les enfants. »",
+     "opts": [
+      "ត្រូវបណ្ដុះស្មារតីក្មេងៗ",
+      "ត្រូវបន្ទោសក្មេងៗ",
+      "ត្រូវរំខានក្មេងៗ"
+     ],
+     "a": "ត្រូវបណ្ដុះស្មារតីក្មេងៗ",
+     "km": {
+      "q": "យើងបង្រៀនពួកគេឲ្យស្រឡាញ់ធម្មជាតិតាំងពីតូច។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ប្រើដបចាស់ធ្វើចង្កៀង គាត់មិនបោះចោលអ្វីទេ",
+     "q": "Que fait-il de ses vieilles bouteilles ?",
+     "opts": [
+      "il en fait des lampes",
+      "il les jette à la mer",
+      "il les vend au port"
+     ],
+     "a": "il en fait des lampes",
+     "km": {
+      "q": "គាត់ធ្វើអ្វីនឹងដបចាស់?",
+      "opts": [
+       "ធ្វើចង្កៀង",
+       "បោះចូលសមុទ្រ",
+       "លក់នៅកំពង់ផែ"
+      ],
+      "a": "ធ្វើចង្កៀង"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___នៅឆ្នេរនេះមកពីរោងចក្រខាងជើង",
+     "fr": "La pollution de cette plage vient de l'usine du nord.",
+     "opts": [
+      "ការបំពុល",
+      "សុជីវធម៌",
+      "ការគោរព"
+     ],
+     "a": "ការបំពុល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Krachevalve",
+      "H": "Krachevalve"
+     },
+     "v": "m",
+     "line": "តើអ្វីធ្វើឲ្យសមុទ្រខ្មៅ?",
+     "fr": "Qu'est-ce qui a rendu la mer noire ?",
+     "opts": [
+      "ខ្ញុំគិតថាប្រេងហូរមកពីខាងជើង",
+      "ខ្ញុំគិតថាត្រីនេះឆ្ងាញ់",
+      "ខ្ញុំចូលចិត្តពណ៌ខ្មៅដែរ"
+     ],
+     "a": "ខ្ញុំគិតថាប្រេងហូរមកពីខាងជើង"
+    },
+    {
+     "t": "o",
+     "fr": "La tortue n'arrive plus à nager à cause du pétrole.",
+     "words": [
+      "អណ្ដើក",
+      "ហែលទឹកលែងរួច",
+      "ដោយសារ",
+      "ប្រេងឆៅ"
+     ],
+     "km": {
+      "fr": "ខ្នងវាខ្មៅ ជើងវាធ្ងន់។ វាទៅណាមិនបានទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « nettoyer » en khmer.",
+     "a": [
+      "សម្អាត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ធ្វើឲ្យស្អាត។ (សម្អ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Chacun peut faire quelque chose pour la nature. »",
+     "opts": [
+      "ម្នាក់ៗអាចធ្វើអ្វីមួយដើម្បីធម្មជាតិ",
+      "គ្មានអ្នកណាអាចជួយធម្មជាតិបានទេ",
+      "ធម្មជាតិអាចធ្វើអ្វីមួយដើម្បីម្នាក់ៗ"
+     ],
+     "a": "ម្នាក់ៗអាចធ្វើអ្វីមួយដើម្បីធម្មជាតិ",
+     "km": {
+      "q": "រើសសំរាមមួយ ប្រើធុងចាស់ម្ដងទៀត… មិនចាំបាច់ធ្វើរឿងធំទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បើយើងមិនថែរក្សាសមុទ្រទេ កូនចៅយើងនឹងគ្មានត្រីញ៉ាំ",
+     "q": "De quoi cette personne a-t-elle peur ?",
+     "opts": [
+      "que ses petits-enfants n'aient plus de poisson",
+      "que la mer monte",
+      "que le poisson soit trop cher"
+     ],
+     "a": "que ses petits-enfants n'aient plus de poisson",
+     "km": {
+      "q": "គាត់ខ្លាចអ្វី?",
+      "opts": [
+       "កូនចៅគ្មានត្រីញ៉ាំ",
+       "ទឹកឡើង",
+       "ត្រីថ្លៃពេក"
+      ],
+      "a": "កូនចៅគ្មានត្រីញ៉ាំ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ramasse les déchets et mets-les dans le seau. »",
+     "toks": [
+      "រើសសំរាម",
+      "ហើយដាក់ក្នុង",
+      "សមុទ្រ"
+     ],
+     "bad": 2,
+     "fix": "រើសសំរាមហើយដាក់ក្នុងធុង",
+     "km": {
+      "ctx": "ថ្ងៃនេះ យើងសម្អាតឆ្នេរ។ កុំធ្វើឲ្យវាកខ្វក់ម្ដងទៀត!"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កុំ___ដបនេះ យើងអាចប្រើវាម្ដងទៀតបាន",
+     "fr": "Ne jette pas cette bouteille, on peut encore s'en servir.",
+     "opts": [
+      "បោះចោល",
+      "ថែរក្សា",
+      "សម្អាត"
+     ],
+     "a": "បោះចោល"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Krachevalve",
+      "H": "Krachevalve"
+     },
+     "v": "m",
+     "line": "ខ្ញុំធ្វើម្នាក់ឯង មានប្រយោជន៍អ្វី?",
+     "fr": "Si je suis tout seul à le faire, à quoi ça sert ?",
+     "opts": [
+      "បើម្នាក់ចាប់ផ្ដើម គេនឹងធ្វើតាម",
+      "បើម្នាក់ចាប់ផ្ដើម សមុទ្រនឹងខ្មៅ",
+      "ធុងនេះតូចពេក"
+     ],
+     "a": "បើម្នាក់ចាប់ផ្ដើម គេនឹងធ្វើតាម"
+    },
+    {
+     "t": "d",
+     "say": "យើងថែរក្សាសមុទ្រជាមួយគ្នា"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Une heure à donner",
+   "giver": {
+    "A": "Urga",
+    "H": "Maggy"
+   },
+   "say": {
+    "A": {
+     "v": "f",
+     "km": "អ្នកមិនខ្លាចខ្ញុំទេឬ? មនុស្សខាងអ្នកមិនដែលឈប់ទេ។",
+     "fr": "Tu n'as pas peur de moi ? Les gens de ton camp ne s'arrêtent jamais."
+    },
+    "H": {
+     "v": "f",
+     "km": "អ្នកមិនខ្លាចខ្ញុំទេឬ? មនុស្សខាងអ្នកមិនដែលឈប់ទេ។",
+     "fr": "Tu n'as pas peur de moi ? Les gens de ton camp ne s'arrêtent jamais."
+    }
+   },
+   "story": {
+    "A": "Au bout du quai, une vieille orque vend des coquillages que personne n'achète. En vérité, elle ne veut rien vendre : elle voudrait parler. À Cabestan, chacun peut donner une heure par semaine à quelqu'un, mais la ligne à côté de son nom est restée vide. Apprends à proposer ton aide, à tenir compagnie, et à écouter.",
+    "H": "Au bout du quai, une vieille humaine vend des coquillages que personne n'achète. En vérité, elle ne veut rien vendre : elle voudrait parler. À Cabestan, chacun peut donner une heure par semaine à quelqu'un, mais la ligne à côté de son nom est restée vide. Apprends à proposer ton aide, à tenir compagnie, et à écouter."
+   },
+   "km": {
+    "title": "មួយម៉ោងសម្រាប់អ្នកដទៃ",
+    "story": "នៅចុងផែ លោកយាយម្នាក់លក់សំបកខ្យង តែគ្មានអ្នកទិញទេ។ តាមពិត គាត់មិនចង់លក់អ្វីទេ គាត់គ្រាន់តែចង់និយាយជាមួយគេ។ នៅ Cabestan ម្នាក់ៗអាចយកអាសាមួយម៉ោងក្នុងមួយសប្ដាហ៍។ រៀនស្នើជួយគេ នៅកំដរគេ ហើយស្ដាប់គេ។"
+   },
+   "co": {
+    "title": "Le banc des bavards",
+    "km": {
+     "title": "កៅអីជជែកលេង"
+    },
+    "lines": [
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "អង្គុយសិនទៅ! កៅអីនេះសម្រាប់អ្នកដែលមិនប្រញាប់។",
+      "whok": "លោកយាយ"
+     },
+     {
+      "who": "Un jeune docker",
+      "v": "m",
+      "km": "ខ្ញុំមានពេលទំនេរមួយម៉ោង។ លោកយាយត្រូវការជំនួយអ្វីទេ?",
+      "whok": "កម្មករ"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "អត់ទេ។ ខ្ញុំចេះយួរទឹក ចេះធ្វើម្ហូប។ ខ្ញុំគ្រាន់តែចង់ជជែកលេង។",
+      "whok": "លោកយាយ"
+     },
+     {
+      "who": "Un jeune docker",
+      "v": "m",
+      "km": "ជជែកពីអ្វី?",
+      "whok": "កម្មករ"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "ពីអ្វីក៏បាន! ឧទាហរណ៍៖ ហេតុអីស្បែកជើងអ្នកមិនដូចគ្នា?",
+      "whok": "លោកយាយ"
+     },
+     {
+      "who": "Un jeune docker",
+      "v": "m",
+      "km": "អូ! ខ្ញុំក្រោកតាំងពីព្រលឹម ងងឹតណាស់…",
+      "whok": "កម្មករ"
+     },
+     {
+      "who": "Une vieille dame",
+      "v": "f",
+      "km": "ឃើញទេ? នេះជាលើកទីមួយដែលខ្ញុំសើចក្នុងសប្ដាហ៍នេះ។ អ្នកមានប្រយោជន៍ណាស់!",
+      "whok": "លោកយាយ"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Pour qui est ce banc ?",
+      "opts": [
+       "pour ceux qui ne sont pas pressés",
+       "pour les malades",
+       "pour les dockers"
+      ],
+      "km": {
+       "q": "កៅអីនេះសម្រាប់អ្នកណា?",
+       "opts": [
+        "អ្នកមិនប្រញាប់",
+        "អ្នកឈឺ",
+        "កម្មករ"
+       ]
+      }
+     },
+     {
+      "q": "De quoi la vieille dame a-t-elle envie ?",
+      "opts": [
+       "de bavarder un peu",
+       "qu'on porte son eau",
+       "qu'on lui fasse à manger"
+      ],
+      "km": {
+       "q": "លោកយាយចង់បានអ្វី?",
+       "opts": [
+        "ជជែកលេង",
+        "ឲ្យគេយួរទឹក",
+        "ឲ្យគេធ្វើម្ហូប"
+       ]
+      }
+     },
+     {
+      "q": "Qu'est-ce qui la fait rire ?",
+      "opts": [
+       "deux chaussures différentes",
+       "un chapeau à l'envers",
+       "une histoire de poisson"
+      ],
+      "km": {
+       "q": "អ្វីធ្វើឲ្យគាត់សើច?",
+       "opts": [
+        "ស្បែកជើងមិនដូចគ្នា",
+        "មួក",
+        "រឿងត្រី"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "យកអាសា",
+       "se porter volontaire"
+      ],
+      [
+       "សាមគ្គីភាព",
+       "la solidarité"
+      ],
+      [
+       "ជជែកលេង",
+       "papoter"
+      ],
+      [
+       "មានប្រយោជន៍",
+       "utile"
+      ],
+      [
+       "ពេលទំនេរ",
+       "du temps libre"
+      ],
+      [
+       "សហគមន៍",
+       "la communauté"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai une heure de libre, je peux vous aider. »",
+     "opts": [
+      "ខ្ញុំទំនេរមួយម៉ោង ខ្ញុំអាចជួយលោកយាយបាន",
+      "ខ្ញុំរវល់មួយម៉ោង ខ្ញុំមិនអាចជួយលោកយាយទេ",
+      "ខ្ញុំទំនេរមួយម៉ោង លោកយាយជួយខ្ញុំផង"
+     ],
+     "a": "ខ្ញុំទំនេរមួយម៉ោង ខ្ញុំអាចជួយលោកយាយបាន",
+     "km": {
+      "q": "ខ្ញុំគ្មានអ្វីធ្វើរហូតដល់ម៉ោងបី។ លោកយាយយួរធុងធ្ងន់។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "រាល់ថ្ងៃអាទិត្យ នាងទៅនៅកំដរលោកតាម្នាក់ដែលរស់នៅម្នាក់ឯង",
+     "q": "Que fait-elle le dimanche ?",
+     "opts": [
+      "elle tient compagnie à un vieil homme",
+      "elle part à la pêche avec un ami",
+      "elle nettoie la plage"
+     ],
+     "a": "elle tient compagnie à un vieil homme",
+     "km": {
+      "q": "ថ្ងៃអាទិត្យ នាងធ្វើអី?",
+      "opts": [
+       "នៅកំដរលោកតាម្នាក់",
+       "ទៅនេសាទជាមួយមិត្ត",
+       "សម្អាតឆ្នេរ"
+      ],
+      "a": "នៅកំដរលោកតាម្នាក់"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Urga",
+      "H": "Maggy"
+     },
+     "v": "f",
+     "line": "អ្នកមានពេលទំនេរបន្តិចទេ?",
+     "fr": "Tu as un peu de temps ?",
+     "opts": [
+      "មាន! ខ្ញុំមិនប្រញាប់ទេ",
+      "មាន! សំពៅខ្ញុំធំណាស់",
+      "គ្មានទេ ខ្ញុំចូលចិត្តសមុទ្រ"
+     ],
+     "a": "មាន! ខ្ញុំមិនប្រញាប់ទេ"
+    },
+    {
+     "t": "g",
+     "q": "គាត់___សម្អាតឆ្នេរ ហើយមិនសុំលុយទេ",
+     "fr": "Il s'est porté volontaire pour nettoyer la plage, sans demander d'argent.",
+     "opts": [
+      "យកអាសា",
+      "កាត់ជួរ",
+      "ប្រកែក"
+     ],
+     "a": "យកអាសា"
+    },
+    {
+     "t": "o",
+     "fr": "Nous avons bavardé jusqu'au soir.",
+     "words": [
+      "យើង",
+      "ជជែកលេង",
+      "រហូតដល់",
+      "ល្ងាច"
+     ],
+     "km": {
+      "fr": "យើងចាប់ផ្ដើមនិយាយពេលថ្ងៃត្រង់។ ព្រះអាទិត្យលិចហើយ យើងនៅតែសើច។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Aller vers les autres",
+      "S'isoler"
+     ],
+     "items": [
+      [
+       "ជជែកលេង",
+       0
+      ],
+      [
+       "នៅកំដរគេ",
+       0
+      ],
+      [
+       "ចែករំលែកម្ហូប",
+       0
+      ],
+      [
+       "យកអាសា",
+       0
+      ],
+      [
+       "មិនឆ្លើយគេ",
+       1
+      ],
+      [
+       "បិទទ្វារ",
+       1
+      ],
+      [
+       "នៅម្នាក់ឯង",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "នៅជាមួយគេ",
+       "នៅឆ្ងាយពីគេ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Son aide nous a été très utile. »",
+     "toks": [
+      "ជំនួយរបស់គាត់",
+      "រំខាន",
+      "ណាស់"
+     ],
+     "bad": 1,
+     "fix": "ជំនួយរបស់គាត់មានប្រយោជន៍ណាស់",
+     "km": {
+      "ctx": "បើគ្មានគាត់ យើងធ្វើការមិនចប់ទេ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la solidarité » en khmer.",
+     "a": [
+      "សាមគ្គីភាព"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ពេលគ្រប់គ្នានៅជាមួយគ្នា ហើយជួយគ្នា។ (សាមគ្គី…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "យើងជជែកលេងអស់រយៈពេលមួយម៉ោង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle a bon cœur, elle partage tout. »",
+     "opts": [
+      "នាងមានទឹកចិត្តល្អ នាងចែករំលែកគ្រប់យ៉ាង",
+      "នាងមានពេលទំនេរ នាងទុកគ្រប់យ៉ាង",
+      "នាងមានទឹកចិត្តល្អ តែនាងមិនចែករំលែកទេ"
+     ],
+     "a": "នាងមានទឹកចិត្តល្អ នាងចែករំលែកគ្រប់យ៉ាង",
+     "km": {
+      "q": "នាងមាននំពីរ។ នាងឲ្យខ្ញុំមួយ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "កាលមុន អ្នកជិតខាងថ្មីមិននិយាយជាមួយយើងទេ តែឥឡូវ យើងរាប់អានគ្នាហើយ",
+     "q": "Et maintenant ?",
+     "opts": [
+      "ils sont devenus amis",
+      "ils ne se parlent plus",
+      "ils ont déménagé"
+     ],
+     "a": "ils sont devenus amis",
+     "km": {
+      "q": "ឥឡូវ ពួកគេយ៉ាងម៉េច?",
+      "opts": [
+       "រាប់អានគ្នា",
+       "លែងនិយាយគ្នា",
+       "ប្ដូរផ្ទះ"
+      ],
+      "a": "រាប់អានគ្នា"
+     }
+    },
+    {
+     "t": "g",
+     "q": "កំពង់ផែនេះតូច តែ___របស់យើងជួយគ្នាល្អណាស់",
+     "fr": "Ce port est petit, mais notre communauté est très solidaire.",
+     "opts": [
+      "សហគមន៍",
+      "សំរាម",
+      "ពេលទំនេរ"
+     ],
+     "a": "សហគមន៍"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Urga",
+      "H": "Maggy"
+     },
+     "v": "f",
+     "line": "ហេតុអីអ្នកជួយខ្ញុំ? ខ្ញុំគ្មានលុយទេ",
+     "fr": "Pourquoi m'aides-tu ? Je n'ai pas d'argent.",
+     "opts": [
+      "ខ្ញុំយកអាសា ខ្ញុំមិនយកលុយទេ",
+      "លុយរបស់ខ្ញុំនៅលើសំពៅ",
+      "លោកយាយលក់ថ្លៃពេក"
+     ],
+     "a": "ខ្ញុំយកអាសា ខ្ញុំមិនយកលុយទេ"
+    },
+    {
+     "t": "o",
+     "fr": "Donne une heure de ton temps aux autres.",
+     "words": [
+      "សូមឲ្យ",
+      "ពេលមួយម៉ោង",
+      "ដល់",
+      "អ្នកដទៃ"
+     ],
+     "km": {
+      "fr": "មិនត្រូវការលុយទេ។ គេត្រូវការតែអ្នកស្ដាប់។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « papoter » en khmer.",
+     "a": [
+      "ជជែកលេង"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ និយាយគ្នាធម្មតា ដើម្បីសប្បាយ។ (ជជែក…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Sans solidarité, le port ne peut pas vivre. »",
+     "opts": [
+      "បើគ្មានសាមគ្គីភាព កំពង់ផែនេះរស់មិនបានទេ",
+      "បើគ្មានកំពង់ផែ សាមគ្គីភាពរស់មិនបានទេ",
+      "បើមានសាមគ្គីភាព កំពង់ផែនេះរស់មិនបានទេ"
+     ],
+     "a": "បើគ្មានសាមគ្គីភាព កំពង់ផែនេះរស់មិនបានទេ",
+     "km": {
+      "q": "ទីនេះ បើម្នាក់ដួល មានដប់នាក់លើកគាត់ឡើង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ក្នុងភូមិយើង អ្នកមានពេលទំនេរទៅជួយជួសជុលផ្ទះអ្នកដទៃ",
+     "q": "Que font ceux qui ont du temps libre ?",
+     "opts": [
+      "ils réparent la maison des autres",
+      "ils vont à la pêche",
+      "ils se reposent chez eux"
+     ],
+     "a": "ils réparent la maison des autres",
+     "km": {
+      "q": "អ្នកមានពេលទំនេរធ្វើអ្វី?",
+      "opts": [
+       "ជួសជុលផ្ទះគេ",
+       "ទៅនេសាទ",
+       "សម្រាកនៅផ្ទះ"
+      ],
+      "a": "ជួសជុលផ្ទះគេ"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Reste un peu avec moi, je suis tout seul. »",
+     "toks": [
+      "នៅកំដរខ្ញុំបន្តិច",
+      "ខ្ញុំ",
+      "រវល់ណាស់"
+     ],
+     "bad": 2,
+     "fix": "នៅកំដរខ្ញុំបន្តិច ខ្ញុំនៅម្នាក់ឯង",
+     "km": {
+      "ctx": "គ្មានអ្នកណាមកលេងទេ។ ខ្ញុំរាប់ពពកតាំងពីព្រឹក។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "អ្វីដែលគេបោះចោល អាច___សម្រាប់អ្នកដទៃ",
+     "fr": "Ce qu'on jette peut être utile à quelqu'un d'autre.",
+     "opts": [
+      "មានប្រយោជន៍",
+      "យកអាសា",
+      "កាត់សម្ដី"
+     ],
+     "a": "មានប្រយោជន៍"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Urga",
+      "H": "Maggy"
+     },
+     "v": "f",
+     "line": "ថ្ងៃស្អែក អ្នកមកទៀតទេ?",
+     "fr": "Tu reviens demain ?",
+     "opts": [
+      "មក! លោកយាយនិទានរឿងមិនទាន់ចប់ទេ",
+      "មក! ខ្ញុំមិនដែលស្គាល់លោកយាយទេ",
+      "ម្សិលមិញ ភ្លៀងខ្លាំងណាស់"
+     ],
+     "a": "មក! លោកយាយនិទានរឿងមិនទាន់ចប់ទេ"
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់ធ្វើអ្វីដែលមានប្រយោជន៍"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Le centième jour",
+   "giver": {
+    "A": "Gazlowe",
+    "H": "Gazlowe"
+   },
+   "say": {
+    "A": {
+     "v": "m",
+     "km": "ដប់ឆ្នាំហើយ ខ្ញុំរាប់ថ្ងៃ។ ខ្ញុំរាប់លុយដែរ តែកុំប្រាប់គេ!",
+     "fr": "Dix ans que je compte les jours. Je compte aussi les pièces, mais ne le répète pas !"
+    },
+    "H": {
+     "v": "m",
+     "km": "ដប់ឆ្នាំហើយ ខ្ញុំរាប់ថ្ងៃ។ ខ្ញុំរាប់លុយដែរ តែកុំប្រាប់គេ!",
+     "fr": "Dix ans que je compte les jours. Je compte aussi les pièces, mais ne le répète pas !"
+    }
+   },
+   "story": "Quatre-vingt-dix-neuf. Demain, l'ardoise marquera cent, si personne ne craque. Gazlowe a ressorti le vieux contrat : une pièce d'or par bagarre, et {r:ton frère¦ta sœur} en doit déjà deux-cent-quatorze. Ce soir, il faut parler devant toute la salle. Apprends à dire ce que tu ressens : ce qui t'inquiète, ce qui te touche, ce que tu trouves dommage.",
+   "km": {
+    "title": "ថ្ងៃទីមួយរយ",
+    "story": "កៅសិបប្រាំបួន។ ថ្ងៃស្អែក លើក្ដារខៀននឹងមានលេខមួយរយ បើគ្មានអ្នកណាឈ្លោះគ្នាទេ។ Gazlowe យកកិច្ចសន្យាចាស់មក៖ ឈ្លោះគ្នាម្ដង ជំពាក់កាក់មាសមួយ ហើយបងរបស់អ្នកជំពាក់ពីររយដប់បួនកាក់ហើយ។ ល្ងាចនេះ ត្រូវនិយាយនៅមុខគ្រប់គ្នា។ រៀនប្រាប់អារម្មណ៍៖ អ្វីដែលព្រួយបារម្ភ អ្វីដែលរំភើប អ្វីដែលគួរឲ្យសោកស្ដាយ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "letter",
+     "label": "Le contrat du pari",
+     "title": "កិច្ចសន្យាភ្នាល់",
+     "lines": [
+      "ខ្ញុំភ្នាល់ថា កំពង់ផែនេះអាចរស់នៅមួយរយថ្ងៃ ដោយគ្មានការឈ្លោះគ្នា។",
+      "រាល់ពេលគេឈ្លោះគ្នា ខ្ញុំជំពាក់ Gazlowe កាក់មាសមួយ ហើយយើងរាប់ពីសូន្យឡើងវិញ។",
+      "ថ្ងៃទីមួយរយ បំណុលទាំងអស់នឹងត្រូវលុប។",
+      "បើខ្ញុំមិននៅទេ សូមរាប់ជំនួសខ្ញុំ។",
+      "ខ្ញុំមានអារម្មណ៍ថា អ្នកទាំងអស់គ្នាល្អជាងអ្វីដែលអ្នកគិត។"
+     ],
+     "km": {
+      "label": "កិច្ចសន្យាពីដប់ឆ្នាំមុន"
+     }
+    },
+    "qs": [
+     {
+      "q": "Que se passe-t-il à chaque bagarre ?",
+      "opts": [
+       "la dette grandit d'une pièce",
+       "le pari est perdu pour toujours",
+       "la taverne ferme"
+      ],
+      "km": {
+       "q": "ពេលឈ្លោះគ្នា មានរឿងអ្វី?",
+       "opts": [
+        "ជំពាក់មួយកាក់ទៀត",
+        "ចាញ់រហូត",
+        "ហាងបិទ"
+       ]
+      }
+     },
+     {
+      "q": "Que se passera-t-il le centième jour ?",
+      "opts": [
+       "la dette sera effacée",
+       "Gazlowe recevra cent pièces",
+       "le port changera de chef"
+      ],
+      "km": {
+       "q": "ថ្ងៃទីមួយរយ នឹងមានអ្វី?",
+       "opts": [
+        "លុបបំណុល",
+        "Gazlowe បានមួយរយកាក់",
+        "ប្ដូរមេកំពង់ផែ"
+       ]
+      }
+     },
+     {
+      "q": "Que pense l'auteur des gens du port ?",
+      "opts": [
+       "ils sont meilleurs qu'ils ne le croient",
+       "ils crient trop fort",
+       "ils aiment trop l'argent"
+      ],
+      "km": {
+       "q": "អ្នកសរសេរគិតម៉េចពីអ្នកកំពង់ផែ?",
+       "opts": [
+        "ពួកគេល្អជាងអ្វីដែលគេគិត",
+        "ពួកគេស្រែកខ្លាំងពេក",
+        "ពួកគេស្រឡាញ់លុយពេក"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "មានអារម្មណ៍ថា",
+       "avoir le sentiment que"
+      ],
+      [
+       "គួរឲ្យសោកស្ដាយ",
+       "c'est dommage"
+      ],
+      [
+       "រំភើបចិត្ត",
+       "ému"
+      ],
+      [
+       "ធូរចិត្ត",
+       "soulagé"
+      ],
+      [
+       "ព្រួយបារម្ភ",
+       "s'inquiéter"
+      ],
+      [
+       "បំណុល",
+       "la dette"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai le sentiment que quelqu'un nous regarde. »",
+     "opts": [
+      "ខ្ញុំមានអារម្មណ៍ថាមានគេមើលយើង",
+      "ខ្ញុំដឹងច្បាស់ថាគ្មានគេមើលយើង",
+      "ខ្ញុំចង់ឲ្យគេមើលយើង"
+     ],
+     "a": "ខ្ញុំមានអារម្មណ៍ថាមានគេមើលយើង",
+     "km": {
+      "q": "ខ្ញុំមិនឃើញអ្នកណាទេ តែខ្ញុំគិតថាយើងមិននៅតែពីរនាក់ទេ។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គួរឲ្យសោកស្ដាយណាស់ គាត់មិនបានមកញ៉ាំបាយជាមួយយើងទេ",
+     "q": "Que regrette cette personne ?",
+     "opts": [
+      "qu'il ne soit pas venu manger",
+      "qu'il ait trop mangé",
+      "qu'il soit parti sans payer"
+     ],
+     "a": "qu'il ne soit pas venu manger",
+     "km": {
+      "q": "គាត់សោកស្ដាយអ្វី?",
+      "opts": [
+       "គេមិនបានមកញ៉ាំបាយ",
+       "គេញ៉ាំច្រើនពេក",
+       "គេទៅដោយមិនបង់លុយ"
+      ],
+      "a": "គេមិនបានមកញ៉ាំបាយ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gazlowe",
+      "H": "Gazlowe"
+     },
+     "v": "m",
+     "line": "ហេតុអីអ្នកដេកមិនលក់?",
+     "fr": "Pourquoi ne dors-tu pas ?",
+     "opts": [
+      "ខ្ញុំព្រួយបារម្ភពីថ្ងៃស្អែក",
+      "ខ្ញុំធូរចិត្តហើយ អរគុណ",
+      "ខ្ញុំក្រោកម៉ោងប្រាំមួយ"
+     ],
+     "a": "ខ្ញុំព្រួយបារម្ភពីថ្ងៃស្អែក"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរីករាយ___អ្នកទាំងពីរលែងឈ្លោះគ្នា",
+     "fr": "Je suis ravi que vous ne vous disputiez plus.",
+     "opts": [
+      "ដែល",
+      "ដើម្បី",
+      "ទោះបី"
+     ],
+     "a": "ដែល"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai le sentiment que tout ira bien.",
+     "words": [
+      "ខ្ញុំ",
+      "មានអារម្មណ៍ថា",
+      "អ្វីៗ",
+      "នឹងល្អ"
+     ],
+     "km": {
+      "fr": "ខ្ញុំគ្មានភស្តុតាងទេ តែក្នុងចិត្តខ្ញុំ ខ្ញុំមិនខ្លាចទេ។"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Ça fait du bien",
+      "Ça pèse sur le moral"
+     ],
+     "items": [
+      [
+       "ធូរចិត្ត",
+       0
+      ],
+      [
+       "រំភើបចិត្ត",
+       0
+      ],
+      [
+       "រីករាយ",
+       0
+      ],
+      [
+       "មានមោទនភាព",
+       0
+      ],
+      [
+       "ព្រួយបារម្ភ",
+       1
+      ],
+      [
+       "សោកស្ដាយ",
+       1
+      ],
+      [
+       "អស់សង្ឃឹម",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "អារម្មណ៍ល្អ",
+       "អារម្មណ៍មិនល្អ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je suis soulagé : elle est arrivée. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ព្រួយបារម្ភ",
+      "ព្រោះនាងមកដល់ហើយ"
+     ],
+     "bad": 1,
+     "fix": "ខ្ញុំធូរចិត្ត ព្រោះនាងមកដល់ហើយ",
+     "km": {
+      "ctx": "នាងយឺតបីម៉ោង។ ឥឡូវ ខ្ញុំឃើញនាងនៅមាត់ទ្វារ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « ému, très touché » en khmer.",
+     "a": [
+      "រំភើបចិត្ត",
+      "រំភើប"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ បេះដូងលោតខ្លាំង ហើយចង់យំ ព្រោះសប្បាយពេក។ (រំភើប…)"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំរំភើបចិត្តដែលអ្នកមក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Quel courage ! C'est admirable. »",
+     "opts": [
+      "ក្លាហានណាស់! គួរឲ្យសរសើរ",
+      "ក្លាហានណាស់! គួរឲ្យសោកស្ដាយ",
+      "ក្លាហានណាស់! គួរឲ្យខ្លាច"
+     ],
+     "a": "ក្លាហានណាស់! គួរឲ្យសរសើរ",
+     "km": {
+      "q": "នាងលោតចូលទឹកជួយអណ្ដើក។ គ្រប់គ្នាទះដៃឲ្យនាង។"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមានអារម្មណ៍ថាគាត់មិនប្រាប់ការពិតទេ",
+     "q": "Que ressent cette personne ?",
+     "opts": [
+      "elle a l'impression qu'il ment",
+      "elle est sure qu'il a raison",
+      "elle a envie de l'aider"
+     ],
+     "a": "elle a l'impression qu'il ment",
+     "km": {
+      "q": "គាត់គិតម៉េច?",
+      "opts": [
+       "គេមិនប្រាប់ការពិត",
+       "គេនិយាយត្រូវ",
+       "គេត្រូវការជំនួយ"
+      ],
+      "a": "គេមិនប្រាប់ការពិត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ពេលឃើញភ្លើងកំពង់ផែ នាវិកទាំងអស់___",
+     "fr": "En voyant les lumières du port, tous les marins ont été soulagés.",
+     "opts": [
+      "ធូរចិត្ត",
+      "ព្រួយបារម្ភ",
+      "ជំពាក់លុយ"
+     ],
+     "a": "ធូរចិត្ត"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gazlowe",
+      "H": "Gazlowe"
+     },
+     "v": "m",
+     "line": "បងអ្នកជំពាក់ខ្ញុំពីររយកាក់!",
+     "fr": "{r:Ton frère¦Ta sœur} me doit deux-cents pièces !",
+     "opts": [
+      "ចាំថ្ងៃស្អែកសិន បំណុលនឹងត្រូវលុប",
+      "ចាំថ្ងៃស្អែកសិន សម្លនឹងប្រៃ",
+      "បងខ្ញុំខ្ពស់ជាងខ្ញុំ"
+     ],
+     "a": "ចាំថ្ងៃស្អែកសិន បំណុលនឹងត្រូវលុប"
+    },
+    {
+     "t": "o",
+     "fr": "C'est dommage que tu partes si tôt.",
+     "words": [
+      "គួរឲ្យសោកស្ដាយ",
+      "ដែលអ្នក",
+      "ចេញដំណើរ",
+      "ឆាប់ម្ល៉េះ"
+     ],
+     "km": {
+      "fr": "អ្នកទើបតែមកដល់ ហើយអ្នកត្រូវទៅវិញហើយ!"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « la dette » en khmer.",
+     "a": [
+      "បំណុល"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ លុយដែលយើងជំពាក់គេ។ (បំណ…)"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Je te parie une pièce qu'ils deviendront amis. »",
+     "opts": [
+      "ខ្ញុំភ្នាល់មួយកាក់ថាពួកគេនឹងក្លាយជាមិត្ត",
+      "ខ្ញុំជំពាក់មួយកាក់ពីមិត្តរបស់ខ្ញុំ",
+      "ខ្ញុំភ្នាល់មួយកាក់ថាពួកគេនឹងឈ្លោះគ្នា"
+     ],
+     "a": "ខ្ញុំភ្នាល់មួយកាក់ថាពួកគេនឹងក្លាយជាមិត្ត",
+     "km": {
+      "q": "ឥឡូវ ពួកគេមិននិយាយគ្នាទេ។ តែខ្ញុំជឿលើពួកគេ។ ខ្ញុំដាក់មួយកាក់!"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់រំភើបចិត្តណាស់ រហូតដល់និយាយមិនចេញ",
+     "q": "Pourquoi ne parle-t-il pas ?",
+     "opts": [
+      "il est trop ému",
+      "il est fâché",
+      "il a mal à la gorge"
+     ],
+     "a": "il est trop ému",
+     "km": {
+      "q": "ហេតុអីគាត់មិននិយាយ?",
+      "opts": [
+       "គាត់រំភើបពេក",
+       "គាត់ខឹង",
+       "គាត់ឈឺបំពង់ក"
+      ],
+      "a": "គាត់រំភើបពេក"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Ils s'inquiètent : le navire n'est pas rentré. »",
+     "toks": [
+      "ពួកគេ",
+      "ធូរចិត្ត",
+      "ព្រោះសំពៅមិនទាន់មកវិញ"
+     ],
+     "bad": 1,
+     "fix": "ពួកគេព្រួយបារម្ភ ព្រោះសំពៅមិនទាន់មកវិញ",
+     "km": {
+      "ctx": "ព្យុះខ្លាំង។ យប់ហើយ។ គេឈរមើលសមុទ្រ។"
+     }
+    },
+    {
+     "t": "g",
+     "q": "នាងនៅម្នាក់ឯងថ្ងៃបុណ្យ ___ណាស់",
+     "fr": "Elle est seule un jour de fête, c'est bien dommage.",
+     "opts": [
+      "គួរឲ្យសោកស្ដាយ",
+      "គួរឲ្យសរសើរ",
+      "គួរឲ្យស្រឡាញ់"
+     ],
+     "a": "គួរឲ្យសោកស្ដាយ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Gazlowe",
+      "H": "Gazlowe"
+     },
+     "v": "m",
+     "line": "ថ្ងៃទីមួយរយហើយ! អ្នកមានអារម្មណ៍យ៉ាងម៉េច?",
+     "fr": "Le centième jour ! Que ressens-tu ?",
+     "opts": [
+      "ខ្ញុំរំភើបចិត្ត ហើយធូរចិត្តណាស់",
+      "ខ្ញុំទើបតែទិញក្ដារខៀនមួយ",
+      "ខ្ញុំតម្រង់ជួរតាំងពីព្រឹក"
+     ],
+     "a": "ខ្ញុំរំភើបចិត្ត ហើយធូរចិត្តណាស់"
+    },
+    {
+     "t": "d",
+     "say": "គ្មានអ្នកណាឈ្លោះគ្នាអស់រយៈពេលមួយរយថ្ងៃ"
+    }
+   ]
+  }
+ ],
+ "dungeons": {
+  "fange": {
+   "name": "La Videfange",
+   "where": "Les Tarides",
+   "story": "La trainée noire remonte jusqu'à la Videfange, le marais où la KapitalRisk pompe son pétrole. Les tuyaux fuient, la fumée pique les yeux, et personne ne dit jamais merci. Si la pompe s'arrête, la mer guérira. Si elle continue, il n'y aura pas de centième jour.",
+   "km": {
+    "name": "La Videfange · វាលភក់ខ្មៅ",
+    "story": "ស្នាមខ្មៅនាំទៅដល់ Videfange ជាវាលភក់ដែល KapitalRisk បូមប្រេង។ ប្រេងហូរគ្រប់កន្លែង ផ្សែងធ្វើឲ្យឈឺភ្នែក ហើយគ្មានអ្នកណានិយាយអរគុណទេ។ បើម៉ាស៊ីនបូមឈប់ សមុទ្រនឹងជាវិញ។ បើវានៅតែបូម នឹងគ្មានថ្ងៃទីមួយរយទេ។"
+   },
+   "bosses": [
+    {
+     "id": "silixiz",
+     "name": "Contremaitre Silixiz",
+     "skill": "Politesse et patience",
+     "story": "« Qui va là ? » Il tousse. « On fait la queue ! » Il tousse encore. Il dirige ce chantier depuis vingt ans, il n'a jamais dit merci, et il a inventé une file d'attente même quand il est tout seul.",
+     "pool": [
+      "q1",
+      "q2"
+     ],
+     "n": 12,
+     "mechanic": {
+      "id": "phases",
+      "name": "La pause est finie",
+      "desc": "D'abord, une question sur deux, les réponses arrivent l'une après l'autre, en file : si tu choisis avant la dernière, tu coupes la file et tu perds 15 PV. Sous la moitié de sa vie, la fumée envahit le chantier : tu perds 1 PV par seconde de réflexion.",
+      "km": {
+       "name": "អស់ម៉ោងសម្រាកហើយ",
+       "desc": "ដំបូង សំណួរមួយក្នុងចំណោមពីរ ចម្លើយមកម្ដងមួយៗ តាមជួរ៖ បើអ្នកជ្រើសរើសមុនចម្លើយចុងក្រោយ អ្នកកាត់ជួរ ហើយ −15 PV។ ពេលសល់ជីវិតពាក់កណ្ដាល មានផ្សែង៖ −1 PV រាល់វិនាទីដែលអ្នកគិត។"
+      },
+      "list": [
+       {
+        "id": "queue",
+        "name": "Chacun son tour !",
+        "desc": "Une question sur deux, les réponses arrivent l'une après l'autre. Attends la dernière : choisir trop tôt, c'est couper la file, et tu perds 15 PV.",
+        "km": {
+         "name": "ម្ដងម្នាក់!",
+         "desc": "សំណួរមួយក្នុងចំណោមពីរ ចម្លើយមកម្ដងមួយៗ។ រង់ចាំចម្លើយចុងក្រោយ៖ បើជ្រើសរើសលឿនពេក អ្នកកាត់ជួរ ហើយ −15 PV។"
+        },
+        "every": 2,
+        "step": 1,
+        "dmg": 15,
+        "from": 1
+       },
+       {
+        "id": "gas",
+        "name": "Fumée noire",
+        "desc": "Pas de limite de temps, mais la fumée te fait tousser : tu perds 1 PV par seconde de réflexion.",
+        "km": {
+         "name": "ផ្សែងខ្មៅ",
+         "desc": "មិនកំណត់ពេលទេ តែ −1 PV រាល់វិនាទីដែលអ្នកគិត។"
+        },
+        "perSec": 1,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "fange_silixiz_0",
+      "fange_silixiz_1",
+      "fange_silixiz_2"
+     ],
+     "km": {
+      "story": "« អ្នកណាហ្នឹង? » គាត់ក្អក។ « តម្រង់ជួរ! » គាត់ក្អកទៀត។ គាត់ជាមេការម្ភៃឆ្នាំហើយ តែគាត់មិនដែលនិយាយអរគុណទេ។ ពេលនៅម្នាក់ឯង ក៏គាត់តម្រង់ជួរដែរ។",
+      "skill": "សុជីវធម៌ និងការអត់ធ្មត់"
+     }
+    },
+    {
+     "id": "vase",
+     "name": "La Bête de vase",
+     "skill": "Nature et entraide",
+     "story": "Elle est née de tout ce qu'on a jeté ici : un seau, une botte, trois rapports annuels et beaucoup d'huile. Elle n'est pas méchante. Elle voudrait juste que quelqu'un la ramasse.",
+     "pool": [
+      "q3",
+      "q4"
+     ],
+     "n": 13,
+     "mechanic": {
+      "id": "phases",
+      "name": "La marée noire",
+      "desc": "D'abord, des taches de vase couvrent chaque question : touche-les pour les nettoyer. Tant qu'il en reste, tu perds 2 PV par seconde, et chaque erreur en ajoute une. Sous la moitié de sa vie, la vase colle à ta peau : chaque erreur te coute 3 PV de plus à chaque question.",
+      "km": {
+       "name": "ទឹកខ្មៅ",
+       "desc": "ដំបូង ស្នាមភក់បាំងសំណួរ៖ ចុចលើវាដើម្បីសម្អាត។ នៅសល់ស្នាម −2 PV រាល់វិនាទី ហើយចម្លើយខុសថែមស្នាមមួយ។ ពេលសល់ជីវិតពាក់កណ្ដាល ភក់ជាប់លើខ្លួនអ្នក៖ ចម្លើយខុសម្ដង −3 PV ថែមរាល់សំណួរ។"
+      },
+      "list": [
+       {
+        "id": "slick",
+        "name": "Taches de vase",
+        "desc": "Trois taches couvrent la question : touche-les pour les nettoyer. Tant qu'il en reste, tu perds 2 PV par seconde. Chaque erreur en ajoute une (6 au plus).",
+        "km": {
+         "name": "ស្នាមភក់",
+         "desc": "ស្នាមភក់បីបាំងសំណួរ៖ ចុចលើវាដើម្បីសម្អាត។ នៅសល់ស្នាម −2 PV រាល់វិនាទី។ ចម្លើយខុស ថែមស្នាមមួយ (ច្រើនបំផុត ៦)។"
+        },
+        "n": 3,
+        "max": 6,
+        "perSec": 2,
+        "from": 1
+       },
+       {
+        "id": "stackpoison",
+        "name": "Vase collante",
+        "desc": "Chaque erreur ajoute une couche de vase : −3 PV par question et par couche.",
+        "km": {
+         "name": "ភក់ស្អិត",
+         "desc": "ចម្លើយខុសម្ដង ថែមភក់មួយជាន់៖ −3 PV រាល់សំណួរ ក្នុងមួយជាន់។"
+        },
+        "n": 3,
+        "ic": "🛢️",
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "fange_vase_0",
+      "fange_vase_1",
+      "fange_vase_2"
+     ],
+     "km": {
+      "story": "វាកើតពីរបស់ដែលគេបោះចោលនៅទីនេះ៖ ធុងមួយ ស្បែកជើងមួយ ក្រដាស និងប្រេងច្រើន។ វាមិនអាក្រក់ទេ។ វាគ្រាន់តែចង់ឲ្យគេរើសវា។",
+      "skill": "ធម្មជាតិ និងការជួយគ្នា"
+     },
+     "f": 1
+    },
+    {
+     "id": "lugwizzle",
+     "name": "Superviseur Lugwizzle",
+     "skill": "Bilan de l'unité",
+     "story": "Il est assis dans un déchiqueteur grand comme une maison, et il lit ses chiffres à voix haute. « La mer est noire ? Parfait. Le noir, c'est moins salissant. »",
+     "pool": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+     ],
+     "n": 17,
+     "mechanic": {
+      "id": "phases",
+      "name": "Le rendement avant tout",
+      "desc": "D'abord, la chaudière monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12 : à 30, elle déborde, et tu perds 20 PV. Sous la moitié de sa vie, il lance la scie : plus ta série de bonnes réponses est longue, plus elle frappe fort à la première erreur.",
+      "km": {
+       "name": "ផលិតឲ្យបានច្រើន!",
+       "desc": "ដំបូង ម៉ាស៊ីនឡើងកម្ដៅមួយដឺក្រេរាល់វិនាទី ចម្លើយត្រូវធ្វើឲ្យចុះ ១២៖ ដល់ ៣០ −20 PV។ ពេលសល់ជីវិតពាក់កណ្ដាល គាត់បើករណារ៖ អ្នកឆ្លើយត្រូវជាប់គ្នាកាន់តែច្រើន ចម្លើយខុសដំបូងកាន់តែឈឺ។"
+      },
+      "list": [
+       {
+        "id": "heat",
+        "name": "Chaudière à pétrole",
+        "desc": "La jauge monte d'un degré par seconde, et chaque bonne réponse la fait retomber de 12. À 30, elle déborde : tu perds 20 PV et elle repart de zéro.",
+        "km": {
+         "name": "ម៉ាស៊ីនក្ដៅ",
+         "desc": "កម្ដៅឡើងមួយដឺក្រេរាល់វិនាទី។ ចម្លើយត្រូវ ធ្វើឲ្យចុះ ១២។ ដល់ ៣០៖ −20 PV ហើយចាប់ផ្ដើមពីសូន្យវិញ។"
+        },
+        "max": 30,
+        "cool": 12,
+        "dmg": 20,
+        "from": 1
+       },
+       {
+        "id": "cleaver",
+        "name": "Scie circulaire",
+        "desc": "Plus ta série de bonnes réponses est longue, plus la scie frappe fort à la première erreur : 14 PV, plus 5 PV par réponse de la série.",
+        "km": {
+         "name": "រណារ",
+         "desc": "អ្នកឆ្លើយត្រូវជាប់គ្នាកាន់តែច្រើន ចម្លើយខុសដំបូងកាន់តែឈឺ៖ 14 PV និង 5 PV ថែមសម្រាប់ចម្លើយត្រូវមួយៗ។"
+        },
+        "base": 14,
+        "step": 5,
+        "from": 0.5
+       }
+      ]
+     },
+     "loot": [
+      "fange_lugwizzle_0",
+      "fange_lugwizzle_1",
+      "fange_lugwizzle_2"
+     ],
+     "km": {
+      "story": "គាត់អង្គុយក្នុងម៉ាស៊ីនធំដូចផ្ទះ ហើយអានលេខខ្លាំងៗ។ « សមុទ្រខ្មៅឬ? ល្អណាស់។ ពណ៌ខ្មៅ មិនងាយឃើញថាកខ្វក់ទេ។ »",
+      "skill": "សរុបមេរៀន"
+     }
+    }
+   ]
+  }
+ },
+ "grammar": [
+  {
+   "id": "b1-02-ng-teu",
+   "unit": "b1-02",
+   "quest": "q1",
+   "theme": "questions",
+   "title": "La question soignée : តើ …, តើ … ឬទេ ?",
+   "rule": "À l'oral, une question se pose sans rien changer : អ្នកទៅណា?, « Tu vas où ? ». Dans un texte, un discours, ou pour être très poli, on ouvre la phrase par តើ. C'est notre « Où allez-vous ? » : le sens ne bouge pas, seul le registre monte. Si la réponse est oui ou non, on termine par ឬទេ.",
+   "formulas": [
+    {
+     "cap": "avec un mot interrogatif",
+     "b": [
+      "តើ",
+      "[phrase]",
+      "[អ្វី, ណា, អ្នកណា…]"
+     ]
+    },
+    {
+     "cap": "oui ou non",
+     "b": [
+      "តើ",
+      "[phrase]",
+      "ឬទេ"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "តើលោកមកពីណា?",
+     "D'où venez-vous ?"
+    ],
+    [
+     "តើយើងអាចអង្គុយជាមួយគ្នាបានឬទេ?",
+     "Pouvons-nous nous assoir ensemble ?"
+    ],
+    [
+     "តើហេតុអ្វីបានជាសមុទ្រខ្មៅ?",
+     "Pourquoi donc la mer est-elle noire ?"
+    ]
+   ],
+   "trap": "តើ se place tout au début, jamais au milieu : តើអ្នកទៅណា?",
+   "tip": "Au marché, entre amis, on n'emploie pas តើ : cela sonne comme un journaliste. Avec តើ, on préfère aussi les mots soignés : អ្វី plutôt que អី.",
+   "check": {
+    "t": "o",
+    "fr": "Avez-vous de la place, s'il vous plait ? (question soignée)",
+    "words": [
+     "តើ",
+     "លោក",
+     "មានកន្លែង",
+     "ឬទេ"
+    ],
+    "km": {
+     "fr": "អ្នកចូលហាង ហើយសួរម្ចាស់ហាងដោយគួរសម។"
+    }
+   },
+   "marks": [
+    "តើ"
+   ],
+   "km": {
+    "title": "តើ … ?",
+    "rule": "និយាយធម្មតា៖ អ្នកទៅណា? សរសេរ ឬនិយាយគួរសម៖ តើអ្នកទៅណា? បើចម្លើយជាបាទ ចាស ឬអត់ទេ បញ្ចប់ដោយ ឬទេ។",
+    "formulas": [
+     {
+      "cap": "សួរព័ត៌មាន",
+      "b": [
+       "តើ",
+       "[ឃ្លា]",
+       "[អ្វី, ណា…]"
+      ]
+     },
+     {
+      "cap": "បាទ ចាស ឬអត់ទេ",
+      "b": [
+       "តើ",
+       "[ឃ្លា]",
+       "ឬទេ"
+      ]
+     }
+    ],
+    "trap": "តើ នៅដើមឃ្លាជានិច្ច។",
+    "tip": "ជាមួយមិត្ត មិនចាំបាច់ប្រើ តើ ទេ។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "b1-02-ng-chambach",
+   "unit": "b1-02",
+   "quest": "q2",
+   "theme": "verbes",
+   "title": "Il est nécessaire de : ចាំបាច់ត្រូវ + verbe",
+   "rule": "Rappel : គួរ conseille, ត្រូវ oblige, ត្រូវតែ oblige absolument (A2-07). ចាំបាច់ត្រូវ dit la nécessité : sans cela, on n'y arrivera pas. On l'emploie surtout dans les règles, les affiches et les discours. Le contraire est déjà connu : មិនចាំបាច់ … ទេ, « pas besoin de ».",
+   "formulas": [
+    {
+     "cap": "il est nécessaire que je…",
+     "b": [
+      "[Qui]",
+      "ចាំបាច់ត្រូវ",
+      "[verbe]"
+     ]
+    },
+    {
+     "cap": "pour y arriver, il faut",
+     "b": [
+      "ដើម្បី",
+      "[but]",
+      "ចាំបាច់ត្រូវ",
+      "[verbe]"
+     ]
+    },
+    {
+     "cap": "pas besoin de",
+     "b": [
+      "[Qui]",
+      "មិនចាំបាច់",
+      "[verbe]",
+      "ទេ"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "យើងចាំបាច់ត្រូវសម្អាតឆ្នេរមុនពេលភ្លៀង",
+     "Il est nécessaire que nous nettoyions la plage avant la pluie."
+    ],
+    [
+     "ដើម្បីរស់នៅជាមួយគ្នា ចាំបាច់ត្រូវគោរពគ្នា",
+     "Pour vivre ensemble, il faut se respecter."
+    ],
+    [
+     "អ្នកមិនចាំបាច់ខឹងទេ",
+     "Tu n'as pas besoin de te fâcher."
+    ]
+   ],
+   "trap": "Avec la négation, ត្រូវ disparait : មិនចាំបាច់ទៅទេ, et non មិនចាំបាច់ត្រូវទៅទេ.",
+   "tip": "Le français change le verbe (« que nous fassions ») ; le khmer, jamais. Une seule forme pour tout le monde.",
+   "check": {
+    "t": "g",
+    "q": "ដើម្បីបានទឹកស្អាត យើង___ការពារធម្មជាតិ",
+    "fr": "Pour avoir de l'eau propre, il est nécessaire que nous protégions la nature.",
+    "opts": [
+     "ចាំបាច់ត្រូវ",
+     "មិនចាំបាច់",
+     "ធ្លាប់"
+    ],
+    "a": "ចាំបាច់ត្រូវ"
+   },
+   "marks": [
+    "ចាំបាច់ត្រូវ"
+   ],
+   "km": {
+    "title": "ចាំបាច់ត្រូវ",
+    "rule": "គួរ = ណែនាំ។ ត្រូវ = បង្គាប់។ ចាំបាច់ត្រូវ = បើមិនធ្វើ មិនបានទេ។ ផ្ទុយមកវិញ៖ មិនចាំបាច់ … ទេ។",
+    "formulas": [
+     {
+      "cap": "ខ្វះមិនបាន",
+      "b": [
+       "[អ្នកណា]",
+       "ចាំបាច់ត្រូវ",
+       "[ធ្វើអី]"
+      ]
+     },
+     {
+      "cap": "មិនបាច់",
+      "b": [
+       "[អ្នកណា]",
+       "មិនចាំបាច់",
+       "[ធ្វើអី]",
+       "ទេ"
+      ]
+     }
+    ],
+    "trap": "មិនចាំបាច់ទៅទេ៖ កុំដាក់ ត្រូវ។",
+    "tip": "ប្រើច្រើនក្នុងបទបញ្ជា និងប្រកាស។"
+   },
+   "ng": 1
+  },
+  {
+   "id": "b1-02-ng-arom",
+   "unit": "b1-02",
+   "quest": "q5",
+   "theme": "verbes",
+   "title": "Dire ce qu'on ressent : មានអារម្មណ៍ថា, … ដែល, គួរឲ្យ …",
+   "rule": "Trois outils. មានអារម្មណ៍ថា + phrase : « avoir le sentiment que ». Un sentiment + ដែល + phrase : « content que, ému que ». Et គួរឲ្យ + verbe juge une situation : elle mérite qu'on la regrette (គួរឲ្យសោកស្ដាយ), qu'on l'admire (គួរឲ្យសរសើរ), qu'on la craigne (គួរឲ្យខ្លាច).",
+   "formulas": [
+    {
+     "cap": "avoir le sentiment que",
+     "b": [
+      "[Qui]",
+      "មានអារម្មណ៍ថា",
+      "[phrase]"
+     ]
+    },
+    {
+     "cap": "content que, ému que",
+     "b": [
+      "[Qui]",
+      "[sentiment]",
+      "ដែល",
+      "[phrase]"
+     ]
+    },
+    {
+     "cap": "c'est regrettable, admirable…",
+     "b": [
+      "[situation]",
+      "គួរឲ្យ",
+      "[verbe]"
+     ]
+    }
+   ],
+   "ex": [
+    [
+     "ខ្ញុំមានអារម្មណ៍ថាព្យុះជិតមកដល់",
+     "J'ai le sentiment qu'une tempête arrive."
+    ],
+    [
+     "ខ្ញុំរីករាយដែលអ្នកមក",
+     "Je suis ravi que tu sois venu."
+    ],
+    [
+     "ហាងនេះបិទហើយ គួរឲ្យសោកស្ដាយណាស់",
+     "Ce restaurant est fermé, c'est vraiment dommage."
+    ]
+   ],
+   "trap": "Après មានអារម្មណ៍, c'est ថា ; après un sentiment comme រីករាយ, c'est ដែល.",
+   "tip": "Le subjonctif n'existe pas en khmer : la phrase qui suit reste une phrase normale.",
+   "check": {
+    "t": "g",
+    "q": "ខ្ញុំរំភើបចិត្ត___អ្នកទាំងអស់គ្នាមកទីនេះ",
+    "fr": "Je suis ému que vous soyez tous venus ici.",
+    "opts": [
+     "ដែល",
+     "ថា",
+     "គួរឲ្យ"
+    ],
+    "a": "ដែល"
+   },
+   "marks": [
+    "មានអារម្មណ៍ថា",
+    "គួរឲ្យ"
+   ],
+   "km": {
+    "title": "មានអារម្មណ៍ថា, … ដែល, គួរឲ្យ …",
+    "rule": "មានអារម្មណ៍ថា + ឃ្លា។ រីករាយ រំភើប… + ដែល + ឃ្លា។ គួរឲ្យ + កិរិយាសព្ទ៖ គួរឲ្យសោកស្ដាយ គួរឲ្យសរសើរ គួរឲ្យខ្លាច។",
+    "formulas": [
+     {
+      "cap": "គិតក្នុងចិត្ត",
+      "b": [
+       "[អ្នកណា]",
+       "មានអារម្មណ៍ថា",
+       "[ឃ្លា]"
+      ]
+     },
+     {
+      "cap": "អារម្មណ៍",
+      "b": [
+       "[អ្នកណា]",
+       "[អារម្មណ៍]",
+       "ដែល",
+       "[ឃ្លា]"
+      ]
+     },
+     {
+      "cap": "រឿងនេះយ៉ាងម៉េច",
+      "b": [
+       "[រឿង]",
+       "គួរឲ្យ",
+       "[កិរិយាសព្ទ]"
+      ]
+     }
+    ],
+    "trap": "មានអារម្មណ៍ + ថា។ រីករាយ + ដែល។",
+    "tip": "កិរិយាសព្ទមិនប្ដូរទេ។"
+   },
+   "ng": 1
+  }
+ ]
+}

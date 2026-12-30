@@ -432,6 +432,21 @@
    "zalazane": "g_skull_staff"
   }
  },
+ "fange": {
+  "icon": "g_valve",
+  "name": "Vanne fermée",
+  "km": "វ៉ានបិទហើយ",
+  "line": "បិទវា ហើយសមុទ្រដកដង្ហើមវិញ។",
+  "fr": "On la ferme, et la mer respire à nouveau.",
+  "fx": {
+   "potion": 0.03
+  },
+  "bosses": {
+   "silixiz": "g_gas_mask",
+   "vase": "g_slime",
+   "lugwizzle": "g_circular_saw"
+  }
+ },
  "aq20": {
   "icon": "g_scarab_beetle",
   "name": "Idole au scarabée",

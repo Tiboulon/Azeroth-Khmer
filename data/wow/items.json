@@ -7546,5 +7546,154 @@
    "agi": 60,
    "sta": 56
   }
+ },
+ "b2_neck": {
+  "name": "Collier de bonnes manières",
+  "slot": "cou",
+  "q": 4,
+  "stats": {
+   "sta": 50,
+   "int": 25,
+   "spi": 17
+  }
+ },
+ "b2_shoulder": {
+  "name": "Épaulières du porteur d'eau",
+  "slot": "épaules",
+  "q": 4,
+  "stats": {
+   "sta": 50,
+   "str": 25,
+   "agi": 17
+  }
+ },
+ "b2_legs": {
+  "name": "Pantalon retroussé",
+  "slot": "jambes",
+  "q": 4,
+  "stats": {
+   "sta": 50,
+   "agi": 25,
+   "str": 17
+  }
+ },
+ "b2_wrist": {
+  "name": "Bracelet de coquillages",
+  "slot": "poignets",
+  "q": 4,
+  "stats": {
+   "sta": 50,
+   "int": 25,
+   "spi": 17
+  }
+ },
+ "b2_chest": {
+  "name": "Veste du centième jour",
+  "slot": "torse",
+  "q": 4,
+  "stats": {
+   "sta": 50,
+   "str": 25,
+   "int": 17
+  }
+ },
+ "elite_b1_02_A": {
+  "name": "Bicorne de l'Insouciant",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "sta": 54,
+   "int": 50
+  }
+ },
+ "elite_b1_02_H": {
+  "name": "Bicorne de l'Insouciant",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "sta": 54,
+   "int": 50
+  }
+ },
+ "fange_silixiz_0": {
+  "name": "Lunettes de chantier",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "int": 56,
+   "spi": 52
+  }
+ },
+ "fange_silixiz_1": {
+  "name": "Montre sans pause",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "agi": 56,
+   "sta": 52
+  }
+ },
+ "fange_silixiz_2": {
+  "name": "Gants jamais lavés",
+  "slot": "mains",
+  "q": 4,
+  "stats": {
+   "str": 56,
+   "sta": 52
+  }
+ },
+ "fange_vase_0": {
+  "name": "Botte repêchée",
+  "slot": "pieds",
+  "q": 4,
+  "stats": {
+   "agi": 56,
+   "sta": 52
+  }
+ },
+ "fange_vase_1": {
+  "name": "Seau sans fond",
+  "slot": "tête",
+  "q": 4,
+  "stats": {
+   "str": 56,
+   "sta": 52
+  }
+ },
+ "fange_vase_2": {
+  "name": "Perle de vase",
+  "slot": "doigt",
+  "q": 4,
+  "stats": {
+   "spi": 56,
+   "int": 52
+  }
+ },
+ "fange_lugwizzle_0": {
+  "name": "Scie du déchiqueteur",
+  "slot": "arme",
+  "q": 4,
+  "stats": {
+   "str": 62,
+   "sta": 58
+  }
+ },
+ "fange_lugwizzle_1": {
+  "name": "Clé de contact",
+  "slot": "bijou",
+  "q": 4,
+  "stats": {
+   "int": 62,
+   "spi": 58
+  }
+ },
+ "fange_lugwizzle_2": {
+  "name": "Bretelles du superviseur",
+  "slot": "taille",
+  "q": 4,
+  "stats": {
+   "agi": 62,
+   "sta": 58
+  }
  }
 }

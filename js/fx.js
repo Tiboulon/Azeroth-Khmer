@@ -140,6 +140,7 @@ const R = {
   strat: c => [lamp('#ff5a1a', .5, 1.02, 340, { a: .44 }), rise(38, [c, '#ffb04a', '#ff7a2a'], { v: [34, 84] }), fall(34, ['#c8c0b8', '#8a8480'], { kind: 'flake', v: [14, 36], wind: 14, size: [1, 2.4], a: .6 }), burst(['#ff8a2a', '#ffd070'], { up: 1, gap: [3, 6] })],
   ameth: c => [fog(6, '#d8e8ff', { a: .2 }), wisps(6, '#e8f4ff'), beams(3, c, { a: .12 }), rise(14, [c, '#ffffff'], { v: [7, 20], kind: 'spore', wob: 16 })],
   echo: c => [lamp(c, .5, 1.02, 300, { a: .32 }), fog(3, c, { a: .12 }), rise(26, [c, '#d8ff9a']), eyes(3, '#ffb03a'), fall(8, ['#c8d86a'], { kind: 'leaf', v: [18, 34], size: [1.6, 2.8] })],
+  fange: c => [fog(6, '#6a5a2a', { a: .2 }), rise(24, ['#2a2412', c, '#5a4a1e'], { kind: 'bubble', v: [14, 40], size: [1.4, 3.4] }), lamp('#ff9a3a', .5, .02, 200, { a: .3 }), fall(12, ['#1a160c'], { v: [30, 70], a: .7 })],
   aq20: c => [beams(4, c, { a: .18, sun: 1 }), sand(56, [c, '#ffe6a8', '#c08a3a']), twinkle(8, ['#8ad8ff', '#e0f6ff']), lamp('#fff0b0', .72, .02, 240, { a: .3 })],
   mc: c => [lamp('#ff4a0a', .5, 1.02, 380, { a: .5 }), rise(48, [c, '#ffd04a', '#ff7a1a'], { v: [30, 84] }), burst(['#ff6a1a', '#ffd04a'], { up: 1, gap: [2, 5] }), fall(12, ['#4a2a20'], { v: [16, 40], size: [1.4, 3], a: .8 }), flash('#ff9a5a')],
   ony: c => [fog(4, c, { a: .16 }), dragon, rise(26, [c, '#ffb04a']), eyes(3, '#ffb03a', 1), fall(14, ['#6a5048'], { v: [14, 34], size: [1, 2.4], a: .7 }), flash('#ff8a4a')],

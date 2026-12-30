@@ -15,7 +15,7 @@
  },
  "intro": {
   "A": "Une lampe brille en haut du phare d'Auberdine. Nyrelle, la gardienne, a reconnu le navire avant même qu'il touche le quai. Dans la cabine, un vieux dessin ; à la cuisine, un équipage qui ne se parle pas ; et dans la brume, une ville morte où quelqu'un chante encore. Parle des liens entre les gens : qui ils sont, comment ils se sont connus, comment ils se fâchent et se retrouvent.",
-  "H": "Un feu brule sur la plage des îles de l'Écho. Tazu'mi, la pêcheuse, a reconnu le navire avant même qu'il touche le sable. Dans la cabine, un vieux dessin ; à la cuisine, un équipage qui ne se parle pas ; et au bout de l'ile, l'antre d'un sorcier qui vole les amis. Parle des liens entre les gens : qui ils sont, comment ils se sont connus, comment ils se fâchent et se retrouvent."
+  "H": "Un feu brule sur la plage des îles de l'Écho. Tazu'mi, la pêcheuse, a reconnu le navire avant même qu'il touche le sable. Dans la cabine, un vieux dessin ; à la cuisine, un équipage qui ne se parle pas ; et au bout de l'île, l'antre d'un sorcier qui vole les amis. Parle des liens entre les gens : qui ils sont, comment ils se sont connus, comment ils se fâchent et se retrouvent."
  },
  "km": {
   "title": "យើងនិងគេ",
@@ -851,11 +851,11 @@
      "say": "ពួកគេលែងទាក់ទងគ្នា តាំងពីនាងទៅរស់នៅកោះមួយ",
      "q": "Depuis quand ne sont-ils plus en contact ?",
      "opts": [
-      "depuis qu'elle vit sur une ile",
+      "depuis qu'elle vit sur une île",
       "depuis leur dispute",
       "depuis leur mariage"
      ],
-     "a": "depuis qu'elle vit sur une ile",
+     "a": "depuis qu'elle vit sur une île",
      "km": {
       "q": "ពួកគេលែងទាក់ទងគ្នាតាំងពីពេលណា?",
       "opts": [
@@ -2647,7 +2647,7 @@
    "name": "L'antre de Zalazane",
    "where": "Îles de l'Écho",
    "faction": "H",
-   "story": "Des masques pendent aux palmiers, et les tambours ne s'arrêtent jamais. Zalazane a pris l'ile à la tribu de Vol'jin, un ami après l'autre. Ceux qu'il envoute ne reconnaissent plus personne. Gadrin ne te demande qu'une chose : libère l'ombre de son frère.",
+   "story": "Des masques pendent aux palmiers, et les tambours ne s'arrêtent jamais. Zalazane a pris l'île à la tribu de Vol'jin, un ami après l'autre. Ceux qu'il envoute ne reconnaissent plus personne. Gadrin ne te demande qu'une chose : libère l'ombre de son frère.",
    "km": {
     "name": "L'antre de Zalazane · រូងគ្រូធ្មប់",
     "story": "របាំងមុខព្យួរលើដើមត្នោត ហើយស្គរមិនដែលឈប់ទេ។ Zalazane យកកោះនេះពីកុលសម្ព័ន្ធ Vol'jin ម្ដងម្នាក់ៗ។ អ្នកដែលត្រូវមន្តរបស់វា លែងស្គាល់គេ។ Gadrin សុំអ្នកតែមួយយ៉ាង៖ ដោះលែងព្រលឹងប្អូនគាត់។"
@@ -2947,7 +2947,7 @@
    "ex": [
     [
      "គាត់នៅលើកោះអស់រយៈពេលពីរឆ្នាំ",
-     "Il est resté deux ans sur une ile."
+     "Il est resté deux ans sur une île."
     ],
     [
      "យើងស្គាល់គ្នាអស់រយៈពេលម្ភៃឆ្នាំមកហើយ",

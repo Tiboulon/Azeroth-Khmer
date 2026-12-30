@@ -3505,6 +3505,564 @@
      "fr": "Au prochain port aussi, quelqu'un attend. Lui, il compte les jours… et les pièces !"
     }
    ]
+  },
+  {
+   "id": "vy2A",
+   "hidden": 1,
+   "title": "Pas de camp sur l'eau",
+   "km": "លើទឹក គ្មានភាគី",
+   "art": "deck",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ប្អូនដឹងទេ ហេតុអីបងចូលចិត្តកំពង់ផែ?",
+     "fr": "Tu sais pourquoi j'aime les ports ?",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "នៅទីនោះ គ្មានអ្នកណាសួរថាអ្នកមកពីខាងណាទេ។ គេសួរតែថា៖ អ្នកញ៉ាំបាយហើយឬនៅ?",
+     "fr": "Là-bas, personne ne demande de quel camp tu viens. On te demande seulement si tu as mangé."
+    },
+    {
+     "pick": "vy2",
+     "opts": [
+      {
+       "km": "ចុះបើគេឈ្លោះគ្នា?",
+       "fr": "« Et quand on s'y dispute ? »",
+       "re": {
+        "w": "R",
+        "km": "អញ្ចឹង បងភ្នាល់ថាគេនឹងឈប់។ បងចាញ់ញឹកញាប់ណាស់!",
+        "fr": "Alors, je parie qu'ils vont s'arrêter. J'ai perdu très souvent !"
+       }
+      },
+      {
+       "km": "ខ្ញុំឃ្លានហើយ។",
+       "fr": "« J'ai faim, justement. »",
+       "re": {
+        "w": "R",
+        "km": "ប្អូនឃ្លានជានិច្ច។ បងចាំរឿងនេះបានច្បាស់ណាស់!",
+        "fr": "Tu as toujours faim. Ça, je m'en souviens très bien !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "នៅកំពង់ផែបន្ទាប់ បងជំពាក់គេ… ប៉ុន្តែបងភ្លេចថាប៉ុន្មាន។",
+     "fr": "Au prochain port, je dois de l'argent à quelqu'un… mais j'ai oublié combien."
+    }
+   ]
+  },
+  {
+   "id": "vy2B",
+   "hidden": 1,
+   "title": "Pas de camp sur l'eau",
+   "km": "លើទឹក គ្មានភាគី",
+   "art": "deck",
+   "beats": [
+    {
+     "w": "R",
+     "km": "ខ្ញុំជួសជុលក្ដាររួចហើយ។ នៅក្រោមវា មានកាក់មាសមួយ។",
+     "fr": "J'ai fini de réparer cette planche. Dessous, il y avait une pièce d'or.",
+     "show": "R"
+    },
+    {
+     "w": "R",
+     "km": "ខ្ញុំមានអារម្មណ៍ថាវាមិនមែនជារបស់ខ្ញុំទេ។ វាជារបស់មនុស្សម្នាក់ដែលរង់ចាំវា។",
+     "fr": "J'ai le sentiment qu'elle n'est pas à moi. Elle est à quelqu'un qui l'attend."
+    },
+    {
+     "pick": "vy2",
+     "opts": [
+      {
+       "km": "ទុកវាសិន ក្រែងយើងជួបម្ចាស់វា។",
+       "fr": "« Gardez-la : nous croiserons peut-être son propriétaire. »",
+       "re": {
+        "w": "R",
+        "km": "ត្រូវហើយ។ ខ្ញុំនឹងដាក់វាក្នុងហោប៉ៅខ្ញុំ។",
+        "fr": "C'est vrai. Je la mets dans ma poche."
+       }
+      },
+      {
+       "km": "អ្នករកឃើញ អ្នកយកទៅ!",
+       "fr": "« C'est vous qui l'avez trouvée, elle est à vous ! »",
+       "re": {
+        "w": "R",
+        "km": "ទេ។ ចម្លែកណាស់ ខ្ញុំគិតថាខ្ញុំជំពាក់គេ។",
+        "fr": "Non. C'est étrange, j'ai l'impression de la devoir à quelqu'un."
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "ទៅដេកទៅ។ ស្អែក យើងនឹងឃើញដី។",
+     "fr": "Allez dormir. Demain, nous verrons la terre."
+    }
+   ]
+  },
+  {
+   "id": "vy2zA",
+   "hidden": 1,
+   "title": "La deuxième croix",
+   "km": "សញ្ញាខ្វែងទីពីរ",
+   "art": "tavern",
+   "beats": [
+    {
+     "w": "H",
+     "km": "Cabestan! ភ្លើងពណ៌ៗ សំឡេងខ្លាំងៗ ក្លិនត្រីអាំង… ហើយសំពៅរបស់សត្រូវចតនៅក្បែរយើង។",
+     "fr": "Cabestan ! Des lampes de toutes les couleurs, du bruit, une odeur de poisson grillé… et un navire ennemi amarré juste à côté du nôtre."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "អ្នក! … ទេ អ្នកក្មេងជាង។ តែអ្នកដូចមនុស្សម្នាក់ ដែលជំពាក់ខ្ញុំពីររយដប់បួនកាក់!",
+     "fr": "Toi ! … Non, tu es plus jeune. Mais tu ressembles à quelqu'un qui me doit deux-cent-quatorze pièces !",
+     "fx": "shake"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មើលជញ្ជាំងនោះ។ កៅសិបប្រាំពីរថ្ងៃ គ្មានអ្នកណាឈ្លោះគ្នាទេ។ នៅសល់បីថ្ងៃទៀត។ សូម… កុំប៉ះអ្វីទាំងអស់។",
+     "fr": "Regarde ce mur. Quatre-vingt-dix-sept jours sans une bagarre. Plus que trois. S'il te plait… ne touche à rien."
+    }
+   ]
+  },
+  {
+   "id": "vy2zH",
+   "hidden": 1,
+   "title": "La deuxième croix",
+   "km": "សញ្ញាខ្វែងទីពីរ",
+   "art": "tavern",
+   "beats": [
+    {
+     "w": "H",
+     "km": "Cabestan! ភ្លើងពណ៌ៗ សំឡេងខ្លាំងៗ ក្លិនត្រីអាំង… ហើយសំពៅរបស់សត្រូវចតនៅក្បែរយើង។",
+     "fr": "Cabestan ! Des lampes de toutes les couleurs, du bruit, une odeur de poisson grillé… et un navire ennemi amarré juste à côté du nôtre."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "អ្នក! … ទេ អ្នកក្មេងជាង។ តែអ្នកដូចមនុស្សម្នាក់ ដែលជំពាក់ខ្ញុំពីររយដប់បួនកាក់!",
+     "fr": "Toi ! … Non, tu es plus jeune. Mais tu ressembles à quelqu'un qui me doit deux-cent-quatorze pièces !",
+     "fx": "shake"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មើលជញ្ជាំងនោះ។ កៅសិបប្រាំពីរថ្ងៃ គ្មានអ្នកណាឈ្លោះគ្នាទេ។ នៅសល់បីថ្ងៃទៀត។ សូម… កុំប៉ះអ្វីទាំងអស់។",
+     "fr": "Regarde ce mur. Quatre-vingt-dix-sept jours sans une bagarre. Plus que trois. S'il te plait… ne touche à rien."
+    }
+   ]
+  },
+  {
+   "id": "vy2wAA",
+   "hidden": 1,
+   "title": "Le centième jour",
+   "km": "ថ្ងៃទីមួយរយ",
+   "art": "tavern2",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ព្រឹកនេះ គ្រប់គ្នាមើលក្ដារខៀន។ គ្មានអ្នកណាហ៊ានដកដង្ហើមទេ។",
+     "fr": "Ce matin, tout le monde regarde l'ardoise. Personne n'ose respirer."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មួយ… រយ! ដប់ឆ្នាំ ចាញ់ពីររយដប់បួនដង ហើយថ្ងៃនេះ យើងឈ្នះ!",
+     "fr": "Cent ! Dix ans, deux-cent-quatorze défaites, et aujourd'hui, nous avons gagné !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "បន្ទាប់មក ចានមួយធ្លាក់បែក។ គ្រប់គ្នាស្ងាត់។",
+     "fr": "Alors, une assiette tombe et se casse. Plus personne ne parle.",
+     "fx": "shake"
+    },
+    {
+     "pick": "vy2w",
+     "opts": [
+      {
+       "km": "ខ្ញុំធ្វើឲ្យបែក! ខ្ញុំនឹងលាងចានមួយសប្ដាហ៍។",
+       "fr": "« C'est moi ! Je laverai la vaisselle pendant une semaine. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "បទបញ្ជាជាបទបញ្ជា! សាប៊ូនៅទីនោះ។",
+        "fr": "Le règlement, c'est le règlement ! Le savon est là."
+       }
+      },
+      {
+       "km": "ចានបែក នាំសំណាងល្អ!",
+       "fr": "« Une assiette cassée, ça porte bonheur ! »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "អញ្ចឹង ហាងខ្ញុំមានសំណាងណាស់!",
+        "fr": "Alors, ma taverne a beaucoup de chance !"
+       }
+      },
+      {
+       "km": "មិនមែនខ្ញុំទេ… តែសុំទោស។",
+       "fr": "« Ce n'est pas moi… mais pardon quand même. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "ឮទេ? គាត់សុំទោស មុនពេលគេបន្ទោស!",
+        "fr": "Vous avez entendu ? On s'excuse avant même d'être accusé !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "យប់នោះ មនុស្សពីរនាក់ឈ្លោះគ្នាដោយសារត្រីមួយ។ បងភ្នាល់ ព្រោះបងចង់ឃើញពួកគេចែកវា។",
+     "fr": "Ce soir-là, deux hommes se battaient pour un poisson. J'ai parié parce que je voulais les voir le partager.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "បំណុលត្រូវលុបហើយ។ ចុះត្រីនោះ? ពួកគេកំពុងញ៉ាំវា នៅតុខាងក្រោយ។ ពីរនាក់ជាមួយគ្នា។",
+     "fr": "La dette est effacée. Et le poisson ? Ils sont en train de le manger, à la table du fond. Tous les deux.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីពីរ។ នៅសល់ដប់ទៀត។",
+     "fr": "Sur la carte, j'ai entouré la deuxième croix. Il en reste dix.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Aubergiste Wiley",
+     "nk": "ម្ចាស់ហាង",
+     "km": "យើងចង់ធ្វើបុណ្យ តែក្រុមល្ខោនមិនមកដល់ទេ។ សំបុត្រចុងក្រោយរបស់ពួកគេមកពីកោះ Alcaz។",
+     "fr": "Nous voulions faire la fête, mais la troupe de théâtre n'est jamais arrivée. Sa dernière lettre venait de l'île d'Alcaz."
+    }
+   ]
+  },
+  {
+   "id": "vy2wAB",
+   "hidden": 1,
+   "title": "Le centième jour",
+   "km": "ថ្ងៃទីមួយរយ",
+   "art": "tavern2",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ព្រឹកនេះ គ្រប់គ្នាមើលក្ដារខៀន។ គ្មានអ្នកណាហ៊ានដកដង្ហើមទេ។",
+     "fr": "Ce matin, tout le monde regarde l'ardoise. Personne n'ose respirer."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មួយ… រយ! ដប់ឆ្នាំ ចាញ់ពីររយដប់បួនដង ហើយថ្ងៃនេះ យើងឈ្នះ!",
+     "fr": "Cent ! Dix ans, deux-cent-quatorze défaites, et aujourd'hui, nous avons gagné !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "បន្ទាប់មក ចានមួយធ្លាក់បែក។ គ្រប់គ្នាស្ងាត់។",
+     "fr": "Alors, une assiette tombe et se casse. Plus personne ne parle.",
+     "fx": "shake"
+    },
+    {
+     "pick": "vy2w",
+     "opts": [
+      {
+       "km": "ខ្ញុំធ្វើឲ្យបែក! ខ្ញុំនឹងលាងចានមួយសប្ដាហ៍។",
+       "fr": "« C'est moi ! Je laverai la vaisselle pendant une semaine. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "បទបញ្ជាជាបទបញ្ជា! សាប៊ូនៅទីនោះ។",
+        "fr": "Le règlement, c'est le règlement ! Le savon est là."
+       }
+      },
+      {
+       "km": "ចានបែក នាំសំណាងល្អ!",
+       "fr": "« Une assiette cassée, ça porte bonheur ! »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "អញ្ចឹង ហាងខ្ញុំមានសំណាងណាស់!",
+        "fr": "Alors, ma taverne a beaucoup de chance !"
+       }
+      },
+      {
+       "km": "មិនមែនខ្ញុំទេ… តែសុំទោស។",
+       "fr": "« Ce n'est pas moi… mais pardon quand même. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "ឮទេ? គាត់សុំទោស មុនពេលគេបន្ទោស!",
+        "fr": "Vous avez entendu ? On s'excuse avant même d'être accusé !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "កាក់មាសនេះ ខ្ញុំរកឃើញលើសំពៅ។ ខ្ញុំមានអារម្មណ៍ថាវាជារបស់អ្នក។",
+     "fr": "Cette pièce d'or, je l'ai trouvée à bord. J'ai le sentiment qu'elle est à vous.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "ទុកវាទៅ។ បំណុលត្រូវលុបហើយ។ នេះជាលើកទីមួយដែលខ្ញុំមិនយកលុយ។ កុំប្រាប់គេណា!",
+     "fr": "Garde-la. La dette est effacée. C'est la première fois que je refuse de l'argent. Ne le dis à personne !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីពីរ។ នៅសល់ដប់ទៀត។",
+     "fr": "Sur la carte, j'ai entouré la deuxième croix. Il en reste dix.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Aubergiste Wiley",
+     "nk": "ម្ចាស់ហាង",
+     "km": "យើងចង់ធ្វើបុណ្យ តែក្រុមល្ខោនមិនមកដល់ទេ។ សំបុត្រចុងក្រោយរបស់ពួកគេមកពីកោះ Alcaz។",
+     "fr": "Nous voulions faire la fête, mais la troupe de théâtre n'est jamais arrivée. Sa dernière lettre venait de l'île d'Alcaz."
+    }
+   ]
+  },
+  {
+   "id": "vy2wHA",
+   "hidden": 1,
+   "title": "Le centième jour",
+   "km": "ថ្ងៃទីមួយរយ",
+   "art": "tavern2",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ព្រឹកនេះ គ្រប់គ្នាមើលក្ដារខៀន។ គ្មានអ្នកណាហ៊ានដកដង្ហើមទេ។",
+     "fr": "Ce matin, tout le monde regarde l'ardoise. Personne n'ose respirer."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មួយ… រយ! ដប់ឆ្នាំ ចាញ់ពីររយដប់បួនដង ហើយថ្ងៃនេះ យើងឈ្នះ!",
+     "fr": "Cent ! Dix ans, deux-cent-quatorze défaites, et aujourd'hui, nous avons gagné !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "បន្ទាប់មក ចានមួយធ្លាក់បែក។ គ្រប់គ្នាស្ងាត់។",
+     "fr": "Alors, une assiette tombe et se casse. Plus personne ne parle.",
+     "fx": "shake"
+    },
+    {
+     "pick": "vy2w",
+     "opts": [
+      {
+       "km": "ខ្ញុំធ្វើឲ្យបែក! ខ្ញុំនឹងលាងចានមួយសប្ដាហ៍។",
+       "fr": "« C'est moi ! Je laverai la vaisselle pendant une semaine. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "បទបញ្ជាជាបទបញ្ជា! សាប៊ូនៅទីនោះ។",
+        "fr": "Le règlement, c'est le règlement ! Le savon est là."
+       }
+      },
+      {
+       "km": "ចានបែក នាំសំណាងល្អ!",
+       "fr": "« Une assiette cassée, ça porte bonheur ! »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "អញ្ចឹង ហាងខ្ញុំមានសំណាងណាស់!",
+        "fr": "Alors, ma taverne a beaucoup de chance !"
+       }
+      },
+      {
+       "km": "មិនមែនខ្ញុំទេ… តែសុំទោស។",
+       "fr": "« Ce n'est pas moi… mais pardon quand même. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "ឮទេ? គាត់សុំទោស មុនពេលគេបន្ទោស!",
+        "fr": "Vous avez entendu ? On s'excuse avant même d'être accusé !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "យប់នោះ មនុស្សពីរនាក់ឈ្លោះគ្នាដោយសារត្រីមួយ។ បងភ្នាល់ ព្រោះបងចង់ឃើញពួកគេចែកវា។",
+     "fr": "Ce soir-là, deux hommes se battaient pour un poisson. J'ai parié parce que je voulais les voir le partager.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "បំណុលត្រូវលុបហើយ។ ចុះត្រីនោះ? ពួកគេកំពុងញ៉ាំវា នៅតុខាងក្រោយ។ ពីរនាក់ជាមួយគ្នា។",
+     "fr": "La dette est effacée. Et le poisson ? Ils sont en train de le manger, à la table du fond. Tous les deux.",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីពីរ។ នៅសល់ដប់ទៀត។",
+     "fr": "Sur la carte, j'ai entouré la deuxième croix. Il en reste dix.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Aubergiste Wiley",
+     "nk": "ម្ចាស់ហាង",
+     "km": "យើងចង់ធ្វើបុណ្យ តែក្រុមល្ខោនមិនមកដល់ទេ។ សំបុត្រចុងក្រោយរបស់ពួកគេមកពីកោះ Alcaz។",
+     "fr": "Nous voulions faire la fête, mais la troupe de théâtre n'est jamais arrivée. Sa dernière lettre venait de l'île d'Alcaz."
+    }
+   ]
+  },
+  {
+   "id": "vy2wHB",
+   "hidden": 1,
+   "title": "Le centième jour",
+   "km": "ថ្ងៃទីមួយរយ",
+   "art": "tavern2",
+   "beats": [
+    {
+     "w": "H",
+     "km": "ព្រឹកនេះ គ្រប់គ្នាមើលក្ដារខៀន។ គ្មានអ្នកណាហ៊ានដកដង្ហើមទេ។",
+     "fr": "Ce matin, tout le monde regarde l'ardoise. Personne n'ose respirer."
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "មួយ… រយ! ដប់ឆ្នាំ ចាញ់ពីររយដប់បួនដង ហើយថ្ងៃនេះ យើងឈ្នះ!",
+     "fr": "Cent ! Dix ans, deux-cent-quatorze défaites, et aujourd'hui, nous avons gagné !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "បន្ទាប់មក ចានមួយធ្លាក់បែក។ គ្រប់គ្នាស្ងាត់។",
+     "fr": "Alors, une assiette tombe et se casse. Plus personne ne parle.",
+     "fx": "shake"
+    },
+    {
+     "pick": "vy2w",
+     "opts": [
+      {
+       "km": "ខ្ញុំធ្វើឲ្យបែក! ខ្ញុំនឹងលាងចានមួយសប្ដាហ៍។",
+       "fr": "« C'est moi ! Je laverai la vaisselle pendant une semaine. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "បទបញ្ជាជាបទបញ្ជា! សាប៊ូនៅទីនោះ។",
+        "fr": "Le règlement, c'est le règlement ! Le savon est là."
+       }
+      },
+      {
+       "km": "ចានបែក នាំសំណាងល្អ!",
+       "fr": "« Une assiette cassée, ça porte bonheur ! »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "អញ្ចឹង ហាងខ្ញុំមានសំណាងណាស់!",
+        "fr": "Alors, ma taverne a beaucoup de chance !"
+       }
+      },
+      {
+       "km": "មិនមែនខ្ញុំទេ… តែសុំទោស។",
+       "fr": "« Ce n'est pas moi… mais pardon quand même. »",
+       "re": {
+        "w": "V",
+        "v": "m",
+        "n": "Aubergiste Wiley",
+        "nk": "ម្ចាស់ហាង",
+        "km": "ឮទេ? គាត់សុំទោស មុនពេលគេបន្ទោស!",
+        "fr": "Vous avez entendu ? On s'excuse avant même d'être accusé !"
+       }
+      }
+     ]
+    },
+    {
+     "w": "R",
+     "km": "កាក់មាសនេះ ខ្ញុំរកឃើញលើសំពៅ។ ខ្ញុំមានអារម្មណ៍ថាវាជារបស់អ្នក។",
+     "fr": "Cette pièce d'or, je l'ai trouvée à bord. J'ai le sentiment qu'elle est à vous.",
+     "show": "R"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Gazlowe",
+     "nk": "មេកំពង់ផែ",
+     "km": "ទុកវាទៅ។ បំណុលត្រូវលុបហើយ។ នេះជាលើកទីមួយដែលខ្ញុំមិនយកលុយ។ កុំប្រាប់គេណា!",
+     "fr": "Garde-la. La dette est effacée. C'est la première fois que je refuse de l'argent. Ne le dis à personne !",
+     "fx": "glow"
+    },
+    {
+     "w": "H",
+     "km": "លើផែនទី ខ្ញុំគូសរង្វង់ជុំវិញសញ្ញាខ្វែងទីពីរ។ នៅសល់ដប់ទៀត។",
+     "fr": "Sur la carte, j'ai entouré la deuxième croix. Il en reste dix.",
+     "art": "chart",
+     "show": "-"
+    },
+    {
+     "w": "V",
+     "v": "m",
+     "n": "Aubergiste Wiley",
+     "nk": "ម្ចាស់ហាង",
+     "km": "យើងចង់ធ្វើបុណ្យ តែក្រុមល្ខោនមិនមកដល់ទេ។ សំបុត្រចុងក្រោយរបស់ពួកគេមកពីកោះ Alcaz។",
+     "fr": "Nous voulions faire la fête, mais la troupe de théâtre n'est jamais arrivée. Sa dernière lettre venait de l'île d'Alcaz."
+    }
+   ]
   }
  ]
 }

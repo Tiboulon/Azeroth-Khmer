@@ -38,7 +38,7 @@ import { letterView } from './letter.js';
 import { playScene, journalView, rFace } from './rival.js';
 import { rvArt, rvShow } from './rvart.js';
 import { setPortUI, voyPoster, discover, act3HTML, wireAct3, portView, portCard, boardLine, voyDue, sail } from './port.js';
-import { voyReady, seaLv, seaOpen, palNext, palOf } from './voyage.js';
+import { legN, legNext, voyReady, seaLv, seaOpen, palNext, palOf } from './voyage.js';
 import { setKmUI, setKmTable } from './kmui.js';
 import { setTrNet } from './trnet.js';
 import { allClips, putClip, delClip, startRec, stopRec, exportZip, shareOrDownload } from './studio.js';
@@ -66,7 +66,7 @@ const REWARD = { 'a1-00.q3': 'q_belt', 'a1-01.q1': 'q_gloves', 'a1-01.q3': 'q_bo
   'a2-11.q1': 'q21_chest', 'a2-11.q3': 'q21_legs', 'a2-11.q5': 'q21_shoulders',
   'a2-12.q1': 'q22_head', 'a2-12.q3': 'q22_hands', 'a2-12.q5': 'q22_feet' };
 // Acte 3 : une pièce par quête, propre à chaque escale (jamais de préfixe « n: »)
-const SEA_REWARD = { 'b1-01.q1': 'b1_ring', 'b1-01.q2': 'b1_hands', 'b1-01.q3': 'b1_waist', 'b1-01.q4': 'b1_feet', 'b1-01.q5': 'b1_cloak' };
+const SEA_REWARD = { 'b1-02.q1': 'b2_neck', 'b1-02.q2': 'b2_shoulder', 'b1-02.q3': 'b2_legs', 'b1-02.q4': 'b2_wrist', 'b1-02.q5': 'b2_chest', 'b1-01.q1': 'b1_ring', 'b1-01.q2': 'b1_hands', 'b1-01.q3': 'b1_waist', 'b1-01.q4': 'b1_feet', 'b1-01.q5': 'b1_cloak' };
 // Nouvelle Partie+ : trois quêtes par unité, et les mêmes pièces en version héroïque
 const NG_REWARD = { 'a1-01.q1': 'n:q_gloves', 'a1-01.q2': 'n:q_boots', 'a1-01.q3': 'n:q_helm', 'a1-02.q1': 'n:q2_bracers', 'a1-02.q2': 'n:q2_legs', 'a1-02.q3': 'n:q2_shoulders', 'a1-03.q1': 'n:q3_belt', 'a1-03.q2': 'n:q3_gloves', 'a1-03.q3': 'n:q3_feet',
   'a1-04.q1': 'n:q4_boots', 'a1-04.q2': 'n:q4_cloak', 'a1-04.q3': 'n:q4_gloves', 'a1-05.q1': 'n:q5_hat', 'a1-05.q2': 'n:q5_coat', 'a1-05.q3': 'n:q5_belt', 'a1-06.q1': 'n:q6_bracers', 'a1-06.q2': 'n:q6_legs', 'a1-06.q3': 'n:q6_shoulders', 'a1-07.q1': 'n:q7_boots', 'a1-07.q2': 'n:q7_gloves', 'a1-07.q3': 'n:q7_cloak', 'a1-08.q1': 'n:q8_wrist', 'a1-08.q2': 'n:q8_belt', 'a1-08.q3': 'n:q8_head', 'a1-09.q1': 'n:q9_shoulders', 'a1-09.q2': 'n:q9_legs', 'a1-09.q3': 'n:q9_chest', 'a1-10.q1': 'n:q10_head', 'a1-10.q2': 'n:q10_gloves', 'a1-10.q3': 'n:q10_boots' };
@@ -81,7 +81,7 @@ function questGearCatchUp(c) {
 }
 // objets propres à une faction : clé + _A / _H
 const rewardKey = (c, k) => (k && !item(k) && item(`${k}_${c.faction}`)) ? `${k}_${c.faction}` : k;
-const ELITE_REWARD = { 'b1-01': 'elite_b1_01', 'a2-12': 'elite_a2_12', 'a2-11': 'elite_a2_11', 'a2-10': 'elite_a2_10', 'a2-09': 'elite_a2_09', 'a2-08': 'elite_a2_08', 'a2-07': 'elite_a2_07', 'a2-06': 'elite_a2_06', 'a2-05': 'elite_a2_05', 'a2-04': 'elite_a2_04', 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a2-03': 'elite_a2_03', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
+const ELITE_REWARD = { 'b1-02': 'elite_b1_02', 'b1-01': 'elite_b1_01', 'a2-12': 'elite_a2_12', 'a2-11': 'elite_a2_11', 'a2-10': 'elite_a2_10', 'a2-09': 'elite_a2_09', 'a2-08': 'elite_a2_08', 'a2-07': 'elite_a2_07', 'a2-06': 'elite_a2_06', 'a2-05': 'elite_a2_05', 'a2-04': 'elite_a2_04', 'a2-01': 'elite_a2_01', 'a2-02': 'elite_a2_02', 'a2-03': 'elite_a2_03', 'a1-00': 'elite_neck', 'a1-01': 'elite_ring', 'a1-02': 'elite2_trinket', 'a1-03': 'elite3_ring', 'a1-04': 'elite4_ring', 'a1-05': 'elite5_neck', 'a1-06': 'elite6_trinket', 'a1-07': 'elite7_ring', 'a1-08': 'elite8_neck', 'a1-09': 'elite9_ring', 'a1-10': 'elite10_ring' };
 const PRAISE = ['Bien joué !', 'Parfait !', 'Excellent !', 'Coup réussi !', 'Pour la gloire !', 'Bravo !'];
 const starsHTML = n => `<span class="stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 const clsOf = c => D.classes.classes[c.cls];
@@ -345,6 +345,7 @@ function attente(c) {
   }
   const su = (D.sea || []).find(u => seaOpen(c, u) && !unitDone(c, u)), sq = su?.quests.find(q => !questDone(c, su, q));   // l'escale ouverte et pas finie
   if (su) out.map.push({ ic: 'g_lighthouse', col: '#7fc3d9', t: `Escale ${su.sea} : ${sq ? sq.title : eliteDone(c, su) ? fac(c, D.dungeons[dungeonOf(c, su)].name) : fac(c, su.elite.name)}`, s: sq ? 'La quête suivante t\'attend.' : eliteDone(c, su) ? 'Le donjon de l\'escale est ouvert.' : 'L\'ennemi d\'élite t\'attend.', b: 'Voir', go: () => { ngAct = 3; unitView(su.id); } });
+  const nl = !su && c.voy && !c.voy.run && legNext(c); if (nl && legN(c)) out.map.push({ ic: 'g_sailboat', col: '#7fc3d9', t: `Cap sur la croix n° ${nl.id}`, s: 'Le navire est prêt à partir vers une nouvelle escale.', b: 'Voir', go: () => { ngAct = 3; tab = 'map'; hub(); scrollTo(0, 0); } });
   const vd = voyDue(c)[0]; if (vd) out.map.push({ ic: 'g_anchor', col: '#7fc3d9', t: vd, s: c.voy ? 'Sur la carte de l\'acte 3.' : 'Derrière le Bastion, au bord de la mer.', b: 'Voir', go: () => { ngAct = c.voy ? 3 : 2; tab = 'map'; hub(); $(c.voy ? '.vyrank' : '[data-voy0]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   if (kn.bastion && bastionOpen(c)) {                                // rien sur ce qui n'a pas encore été présenté
     const n = c.pvp.tokens, m = missionsDues(c), up = D.bastion.buildings.filter(b => bldUp(c, b)), nom = b => fac(c, b.name);
@@ -2528,7 +2529,7 @@ function runSession(cfg) {
   const mechStatus = () => {
     if (mid === 'root' && !M.dmg && R.stacks) return ` · 🐍 venin ×${R.stacks} (−${sc(R.stacks * (M.n || 4))} PV par question)`;
     if (mid === 'deathword') return ` · 💀 ${R.errs} / ${M.max}`;
-    if (mid === 'stackpoison' && R.stacks) return ` · 🐍 ×${R.stacks} (−${sc(R.stacks * M.n)} PV par question)`;
+    if (mid === 'stackpoison' && R.stacks) return ` · ${M.ic || '🐍'} ×${R.stacks} (−${sc(R.stacks * M.n)} PV par question)`;
     if (mid === 'chain' && R.chain) return ` · ⚡ prochaine erreur : −${sc(M.steps[Math.min(R.chain, M.steps.length - 1)])}`;
     if (mid === 'frenzy') return ` · 🐺 prochaine morsure : −${sc(20 + M.step * R.errs)}`;
     if (mid === 'enrage' && R.bossHP <= R.bossMax / 2) return ' · 😡 ENRAGÉ';
@@ -2765,6 +2766,25 @@ function runSession(cfg) {
           cells.forEach(x => x !== b && !x.disabled && lock(x)); b.classList.remove('caged'); b.removeAttribute('aria-label'); sfx('creak'); if (++opens > cells.length + 1) bleed(M.dmg || 8, `🗝️ Le geôlier t'a entendu −${sc(M.dmg || 8)}`);
         }, true);
       }
+    }
+    // File d'attente (Silixiz) : les réponses arrivent l'une après l'autre ; choisir avant la dernière, c'est couper la file (la réponse compte quand même)
+    if (mid === 'queue' && R.i % M.every === M.every - 1) {
+      const o = $$('.opts .opt', ex);
+      if (o.length > 1) {
+        let n = 0, cut = false; o.forEach(b => b.classList.add('waitq'));
+        ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-qu>🚶 ${esc(M.name)} Attends que toutes les réponses soient là</div>`);
+        const next = () => { if (!$('#ex')) return; o[n]?.classList.remove('waitq'); n++; if (n < o.length) later(next, M.step * 1000); else { const f = $('[data-qu]'); if (f) f.textContent = '🚶 C\'est ton tour !'; } };
+        later(next, 500);
+        ex.addEventListener('click', e => { const b = e.target.closest('.opts .opt'); if (!b || b.disabled || cut || n >= o.length || $('.foot')) return; cut = true; o.forEach(x => x.classList.remove('waitq')); { const f = $('[data-qu]'); if (f) f.textContent = '🚶 Tu as coupé la file'; } bleed(M.dmg, `🚶 Tu coupes la file −${sc(M.dmg)}`); if (R.dead) { e.stopPropagation(); e.preventDefault(); } }, true);
+      }
+    }
+    // Marée noire (Bête de vase) : des taches couvrent la question, on les nettoie du doigt
+    if (mid === 'slick') {
+      let left = Math.min(M.max || 6, (M.n || 3) + R.errs); const H = Math.max(150, Math.min(ex.offsetHeight, 430)), W = ex.offsetWidth, z = 92, rows = Math.ceil(left / 3), slots = shuffle(Array.from({ length: rows * 3 }, (_, i) => i)).slice(0, left);
+      ex.style.position = 'relative'; ex.insertAdjacentHTML('afterbegin', `<div class="mflag" data-sk>🛢️ ${esc(M.name)} : touche-les pour nettoyer</div>`);
+      ex.insertAdjacentHTML('beforeend', `<div class="slicks">${slots.map(i => { const x = (i % 3 + .5) / 3 * W - z / 2 + (Math.random() - .5) * 26, y = 34 + (Math.floor(i / 3) + .5) / rows * (H - 34) - z / 2 + (Math.random() - .5) * 30; return `<button class="slick" aria-label="Nettoyer la tache" style="left:${Math.max(-6, Math.min(W - z + 6, x)).toFixed(0)}px;top:${Math.max(24, y).toFixed(0)}px;--rot:${Math.random() * 360 | 0}deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C66 3 71 17 82 21C96 27 93 41 95 52C97 66 85 70 80 81C74 94 60 91 49 95C36 99 30 87 20 81C7 74 11 61 6 50C1 37 14 31 20 21C27 9 37 7 50 5Z"/><path class="hi" d="M30 30C36 21 47 18 56 20C48 23 38 28 34 38C31 43 26 37 30 30Z"/><circle class="hi" cx="68" cy="62" r="4"/></svg></button>`; }).join('')}</div>`);
+      $$('.slick', ex).forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('gone')) return; b.classList.add('gone'); sfx('splash'); left--; setTimeout(() => b.remove(), 260); if (!left) $('[data-sk]')?.remove(); });
+      every(() => { if (left > 0 && !$('.foot')) bleed(M.perSec || 2, 'sec'); }, 1000);
     }
     // Venin (Cobrahn) : bloqué, puis un temps pour répondre ; trop tard ou faux, une dose de venin reste dans le sang. Racines (Tendris) : trop tard, elles se resserrent.
     if (mid === 'root') {
@@ -3339,7 +3359,7 @@ function runSession(cfg) {
         if (mid === 'enrage' && (R.bossHP <= R.bossMax / 2)) { dmg *= 2; tag = '😡'; }
         if (mid === 'chain') { dmg = M.steps[Math.min(R.chain, M.steps.length - 1)]; R.chain++; tag = '⚡'; }
         if (mid === 'frenzy') { dmg = 20 + M.step * (R.errs - 1); tag = '🐺'; }
-        if (mid === 'stackpoison') { R.stacks++; tag = '🐍'; }
+        if (mid === 'stackpoison') { R.stacks++; tag = M.ic || '🐍'; }
         if (R.venom && R.fx.venomAt !== R.i) R.venom++;
         if (mid === 'cleaver') { dmg = M.base + M.step * (R.cleave || 0); R.cleave = 0; tag = '🔪'; }
         if (mid === 'crush') { const floor = Math.round(maxHP(c) * .5); R.hpMax = Math.max(floor, R.hpMax - sc(M.n)); R.hp = Math.min(R.hp, R.hpMax); tag = '🔨 Écrasé'; }
@@ -4133,7 +4153,7 @@ function unlockHTML(c, from, to) {
     : `<p>${ic(u.icon, '#c9d1d9')} <b>Nouveau bâtiment :</b> ${esc(u.name)}, à construire dans ton Bastion.</p>`).join('')}</div>`;
 }
 // dernier boss d'un donjon : l'unité suivante s'ouvre, ou dit ce qui manque
-const unitAfter = (c, u) => { if (u?.sea) return ` L'escale est terminée.`; const p = paceOf(c); return p?.lock ? ` ${p.code} s'ouvre au niveau ${p.lv}.` : ' L\'unité suivante est débloquée.'; };
+const unitAfter = (c, u) => { if (u?.sea) return ` L'escale est terminée${legNext(c) ? ', et la croix suivante est ouverte' : ''}.`; const p = paceOf(c); return p?.lock ? ` ${p.code} s'ouvre au niveau ${p.lv}.` : ' L\'unité suivante est débloquée.'; };
 function lvGainHTML(c, from, lv) {
   const d = lv - from, main = mainStat(c), dSpi = Math.floor(lv / 5) - Math.floor(from / 5), n = D.classes.stats;
   const rows = [`${n.sta} +${d} : +${Math.round(5 * d * (c.cls === 'warrior' ? 1.2 : 1))} PV`];

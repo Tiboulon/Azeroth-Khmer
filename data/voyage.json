@@ -531,6 +531,136 @@
      "seulement le matin"
     ]
    ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "យើងរង់ចាំទឹកជោរអស់រយៈពេលបីម៉ោងហើយ។ បន្តិចទៀត យើងនឹងចេញដំណើរបាន។",
+    "Cela fait trois heures que nous attendons la marée haute. Nous pourrons bientôt partir."
+   ],
+   "q": [
+    "គេរង់ចាំប៉ុន្មានម៉ោងហើយ?",
+    "Depuis combien de temps attendent-ils ?"
+   ],
+   "o": [
+    [
+     "បីម៉ោង",
+     "trois heures"
+    ],
+    [
+     "បីថ្ងៃ",
+     "trois jours"
+    ],
+    [
+     "កន្លះម៉ោង",
+     "une demi-heure"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "មុនពេលព្រះអាទិត្យលិច យើងនឹងឃើញប៉មភ្លើង។ វានៅខាងឆ្វេងកំពង់ផែ។",
+    "Avant le coucher du soleil, nous verrons le phare. Il est à gauche du port."
+   ],
+   "q": [
+    "ប៉មភ្លើងនៅឯណា?",
+    "Où est le phare ?"
+   ],
+   "o": [
+    [
+     "ខាងឆ្វេងកំពង់ផែ",
+     "à gauche du port"
+    ],
+    [
+     "ខាងស្ដាំកំពង់ផែ",
+     "à droite du port"
+    ],
+    [
+     "នៅលើកោះ",
+     "sur une île"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "ពេលយើងមកដល់ សំពៅនោះលិចរួចហើយ។ សំណាងល្អ នាវិកទាំងអស់នៅលើទូក។",
+    "Quand nous sommes arrivés, ce navire avait déjà coulé. Par chance, tous les marins étaient dans des barques."
+   ],
+   "q": [
+    "នាវិកនៅឯណា?",
+    "Où étaient les marins ?"
+   ],
+   "o": [
+    [
+     "នៅលើទូក",
+     "dans des barques"
+    ],
+    [
+     "នៅលើឆ្នេរ",
+     "sur le rivage"
+    ],
+    [
+     "នៅក្នុងទឹក",
+     "dans l'eau"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "ថ្ងៃនេះ ខ្យល់ល្អណាស់។ បើវាមិនប្ដូរទិសទេ យើងនឹងទៅដល់មុនមួយថ្ងៃ។",
+    "Aujourd'hui, le vent est excellent. S'il ne tourne pas, nous arriverons avec un jour d'avance."
+   ],
+   "q": [
+    "បើខ្យល់មិនប្ដូរ យើងទៅដល់ពេលណា?",
+    "Si le vent ne tourne pas, quand arriverons-nous ?"
+   ],
+   "o": [
+    [
+     "មុនមួយថ្ងៃ",
+     "avec un jour d'avance"
+    ],
+    [
+     "យឺតមួយថ្ងៃ",
+     "avec un jour de retard"
+    ],
+    [
+     "យប់នេះ",
+     "cette nuit"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "កុំផឹកទឹកពីធុងខ្មៅ! វាមានក្លិនប្រេង។ ផឹកពីធុងតូចវិញ។",
+    "Ne buvez pas l'eau du tonneau noir ! Elle sent l'huile. Buvez plutôt celle du petit tonneau."
+   ],
+   "q": [
+    "ហេតុអីមិនត្រូវផឹកទឹកនោះ?",
+    "Pourquoi ne faut-il pas boire cette eau ?"
+   ],
+   "o": [
+    [
+     "វាមានក្លិនប្រេង",
+     "elle sent l'huile"
+    ],
+    [
+     "វាប្រៃពេក",
+     "elle est trop salée"
+    ],
+    [
+     "វាក្ដៅពេក",
+     "elle est trop chaude"
+    ]
+   ],
+   "g": 2
   }
  ],
  "grain": [
@@ -713,6 +843,70 @@
     "down",
     "left"
    ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "មុនពេលបត់ស្ដាំ ត្រូវទម្លាក់ក្ដោងសិន។",
+    "Avant de virer à droite, il faut d'abord baisser la voile."
+   ],
+   "a": [
+    "down",
+    "right"
+   ],
+   "x": [
+    "left",
+    "up"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "លើកក្ដោងរួចហើយ ចុះទៅខាងក្រោមទាំងអស់គ្នា!",
+    "Une fois la voile hissée, descendez tous en bas !"
+   ],
+   "a": [
+    "up",
+    "below"
+   ],
+   "x": [
+    "down",
+    "bail"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "ជួយគ្នាទៅវិញទៅមក! បាចទឹកសិន រួចចងធុង!",
+    "Entraidez-vous ! Écopez d'abord, puis attachez les tonneaux !"
+   ],
+   "a": [
+    "bail",
+    "tie"
+   ],
+   "x": [
+    "lamp",
+    "anchor"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "មានថ្មនៅខាងស្ដាំ! បត់ឆ្វេងភ្លាម រួចបោះយុថ្កា!",
+    "Des rochers à droite ! Virez tout de suite à gauche, puis jetez l'ancre !"
+   ],
+   "a": [
+    "left",
+    "anchor"
+   ],
+   "x": [
+    "right",
+    "up"
+   ],
+   "g": 2
   }
  ],
  "moves": {
@@ -905,6 +1099,90 @@
     "ធ្លាប់",
     "កាន់តែ"
    ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "នាវិកចាស់នេះធ្វើការលើសំពៅ___សាមសិបឆ្នាំ។",
+    "Ce vieux marin a travaillé sur des navires pendant trente ans."
+   ],
+   "f": "នាវិកចាស់នេះធ្វើការលើសំពៅអស់រយៈពេលសាមសិបឆ្នាំ។",
+   "a": "អស់រយៈពេល",
+   "x": [
+    "តាំងពី",
+    "មុនពេល"
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "យើងជួយគ្នា___ ដូច្នេះការងារចប់លឿន។",
+    "Nous nous aidons les uns les autres, alors le travail finit vite."
+   ],
+   "f": "យើងជួយគ្នាទៅវិញទៅមក ដូច្នេះការងារចប់លឿន។",
+   "a": "ទៅវិញទៅមក",
+   "x": [
+    "រួចហើយ",
+    "ម្នាក់ឯង"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "ពេលចុងភៅក្រោក គេញ៉ាំនំអស់___។",
+    "Quand le coq s'est levé, on avait déjà mangé tous les gâteaux."
+   ],
+   "f": "ពេលចុងភៅក្រោក គេញ៉ាំនំអស់រួចហើយ។",
+   "a": "រួចហើយ",
+   "x": [
+    "ទៅវិញទៅមក",
+    "មុនពេល"
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "___ខឹងគេ សូមស្ដាប់គេសិន។",
+    "Avant de te fâcher contre quelqu'un, écoute-le d'abord."
+   ],
+   "f": "មុនពេលខឹងគេ សូមស្ដាប់គេសិន។",
+   "a": "មុនពេល",
+   "x": [
+    "រួចហើយ",
+    "តាំងពី"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "ពួកគេស្គាល់គ្នា___ក្មេង។",
+    "Ils se connaissent depuis l'enfance."
+   ],
+   "f": "ពួកគេស្គាល់គ្នាតាំងពីក្មេង។",
+   "a": "តាំងពី",
+   "x": [
+    "អស់រយៈពេល",
+    "ទៅវិញទៅមក"
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "គាត់យល់ច្រឡំ ហើយគាត់បាន___កំហុស។",
+    "Il avait mal compris, et il a reconnu sa faute."
+   ],
+   "f": "គាត់យល់ច្រឡំ ហើយគាត់បានទទួលកំហុស។",
+   "a": "ទទួល",
+   "x": [
+    "លួច",
+    "លក់"
+   ],
+   "g": 2
   }
  ],
  "voile": [
@@ -1267,6 +1545,174 @@
      "carte"
     ]
    ]
+  },
+  {
+   "q": [
+    "ប៉មខ្ពស់ដែលមានភ្លើងសម្រាប់សំពៅ",
+    "Une haute tour avec une lumière pour les navires"
+   ],
+   "o": [
+    [
+     "ប៉មភ្លើង",
+     "phare"
+    ],
+    [
+     "កំពង់ផែ",
+     "port"
+    ],
+    [
+     "ក្ដោង",
+     "voile"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "ពេលទឹកសមុទ្រឡើងខ្ពស់",
+    "Quand la mer monte"
+   ],
+   "o": [
+    [
+     "ទឹកជោរ",
+     "marée haute"
+    ],
+    [
+     "ទឹកនាច",
+     "marée basse"
+    ],
+    [
+     "ទឹកសាប",
+     "eau douce"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "ពេលទឹកសមុទ្រចុះ ហើយយើងឃើញខ្សាច់",
+    "Quand la mer descend et qu'on voit le sable"
+   ],
+   "o": [
+    [
+     "ទឹកនាច",
+     "marée basse"
+    ],
+    [
+     "ទឹកជោរ",
+     "marée haute"
+    ],
+    [
+     "ព្យុះ",
+     "tempête"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "មនុស្សដែលដឹកនាំសំពៅ",
+    "La personne qui dirige le navire"
+   ],
+   "o": [
+    [
+     "មេសំពៅ",
+     "capitaine"
+    ],
+    [
+     "ចុងភៅ",
+     "cuisinier"
+    ],
+    [
+     "អ្នកយាម",
+     "guetteur"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "ធ្វើឲ្យមនុស្សពីរនាក់លែងខឹងគ្នា",
+    "Faire que deux personnes ne soient plus fâchées"
+   ],
+   "o": [
+    [
+     "ផ្សះផ្សា",
+     "réconcilier"
+    ],
+    [
+     "បន្ទោស",
+     "accuser"
+    ],
+    [
+     "ប្រកែក",
+     "nier"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "និយាយថាអ្នកដទៃធ្វើខុស",
+    "Dire que c'est la faute de quelqu'un d'autre"
+   ],
+   "o": [
+    [
+     "បន្ទោស",
+     "accuser"
+    ],
+    [
+     "អត់ឱន",
+     "pardonner"
+    ],
+    [
+     "ណែនាំខ្លួន",
+     "se présenter"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "ធ្វើអ្វីដែលយើងបានសន្យា",
+    "Faire ce qu'on a promis"
+   ],
+   "o": [
+    [
+     "រក្សាពាក្យសន្យា",
+     "tenir sa promesse"
+    ],
+    [
+     "ខកសន្យា",
+     "manquer à sa promesse"
+    ],
+    [
+     "យល់ច្រឡំ",
+     "mal comprendre"
+    ]
+   ],
+   "g": 2
+  },
+  {
+   "q": [
+    "ចូលចិត្តញញឹម ហើយចូលចិត្តនិយាយជាមួយគេ",
+    "Aimer sourire et parler aux autres"
+   ],
+   "o": [
+    [
+     "រួសរាយ",
+     "chaleureux"
+    ],
+    [
+     "ស្ងៀមស្ងាត់",
+     "silencieux"
+    ],
+    [
+     "អន់ចិត្ត",
+     "vexé"
+    ]
+   ],
+   "g": 2
   }
  ],
  "journal": [
@@ -1473,6 +1919,144 @@
      "f": "ឥឡូវនេះ ពួកគេរងាទាំងពីរ តែពួកគេសើចជាមួយគ្នា។"
     }
    ]
+  },
+  {
+   "ti": [
+    "កូនឆ្មាលើសំពៅ",
+    "Un chaton à bord"
+   ],
+   "l": [
+    {
+     "s": [
+      "ព្រឹកនេះ យើងឮសំឡេងចម្លែក___ធុងស្បៀង។",
+      "Ce matin, nous avons entendu un drôle de bruit dans le tonneau de provisions."
+     ],
+     "a": "ក្នុង",
+     "x": [
+      "ដោយ",
+      "ដើម្បី"
+     ],
+     "f": "ព្រឹកនេះ យើងឮសំឡេងចម្លែកក្នុងធុងស្បៀង។"
+    },
+    {
+     "s": [
+      "ចុងភៅបើកធុង ហើយឃើញកូនឆ្មាមួយកំពុង___ត្រី។",
+      "Le coq a ouvert le tonneau : un chaton était en train de manger le poisson."
+     ],
+     "a": "ស៊ី",
+     "x": [
+      "លក់",
+      "ចង"
+     ],
+     "f": "ចុងភៅបើកធុង ហើយឃើញកូនឆ្មាមួយកំពុងស៊ីត្រី។"
+    },
+    {
+     "s": [
+      "វាឡើងសំពៅ___ចេញដំណើរ គ្មានអ្នកណាឃើញវាទេ។",
+      "Il était monté à bord avant le départ, et personne ne l'avait vu."
+     ],
+     "a": "មុនពេល",
+     "x": [
+      "អស់រយៈពេល",
+      "ទោះបី"
+     ],
+     "f": "វាឡើងសំពៅមុនពេលចេញដំណើរ គ្មានអ្នកណាឃើញវាទេ។"
+    },
+    {
+     "s": [
+      "មេនាវិកចង់ដាក់វាចុះនៅកំពង់ផែ ___គ្រប់គ្នាប្រកែក។",
+      "Le maitre d'équipage voulait le débarquer au port, mais tout le monde a protesté."
+     ],
+     "a": "តែ",
+     "x": [
+      "ព្រោះ",
+      "ដើម្បី"
+     ],
+     "f": "មេនាវិកចង់ដាក់វាចុះនៅកំពង់ផែ តែគ្រប់គ្នាប្រកែក។"
+    },
+    {
+     "s": [
+      "ឥឡូវ វាដេកក្នុងមួកខ្ញុំ ហើយខ្ញុំមិនហ៊ាន___វាទេ។",
+      "Maintenant, il dort dans mon chapeau, et je n'ose pas le réveiller."
+     ],
+     "a": "ដាស់",
+     "x": [
+      "ទិញ",
+      "សរសេរ"
+     ],
+     "f": "ឥឡូវ វាដេកក្នុងមួកខ្ញុំ ហើយខ្ញុំមិនហ៊ានដាស់វាទេ។"
+    }
+   ],
+   "g": 2
+  },
+  {
+   "ti": [
+    "សំពៅពីរជួបគ្នា",
+    "Deux navires se croisent"
+   ],
+   "l": [
+    {
+     "s": [
+      "ថ្ងៃត្រង់ យើងជួបសំពៅមួយ___សត្រូវចាស់។",
+      "À midi, nous avons croisé un navire de nos vieux ennemis."
+     ],
+     "a": "របស់",
+     "x": [
+      "ដោយ",
+      "ចំពោះ"
+     ],
+     "f": "ថ្ងៃត្រង់ យើងជួបសំពៅមួយរបស់សត្រូវចាស់។"
+    },
+    {
+     "s": [
+      "គ្មានអ្នកណាបាញ់ទេ។ យើង___មើលមុខគ្នាអស់រយៈពេលយូរ។",
+      "Personne n'a tiré. Nous nous sommes seulement regardés, longtemps."
+     ],
+     "a": "គ្រាន់តែ",
+     "x": [
+      "កាន់តែ",
+      "ទើបតែ"
+     ],
+     "f": "គ្មានអ្នកណាបាញ់ទេ។ យើងគ្រាន់តែមើលមុខគ្នាអស់រយៈពេលយូរ។"
+    },
+    {
+     "s": [
+      "បន្ទាប់មក ចុងភៅរបស់គេលើកឆ្នាំងមួយ ហើយ___ដាក់យើង។",
+      "Puis leur coq a levé une marmite, et il nous a souri."
+     ],
+     "a": "ញញឹម",
+     "x": [
+      "ដេក",
+      "លិច"
+     ],
+     "f": "បន្ទាប់មក ចុងភៅរបស់គេលើកឆ្នាំងមួយ ហើយញញឹមដាក់យើង។"
+    },
+    {
+     "s": [
+      "ចុងភៅយើងក៏លើកឆ្នាំង___។",
+      "Notre coq a levé la sienne aussi."
+     ],
+     "a": "ដែរ",
+     "x": [
+      "ទេ",
+      "អី"
+     ],
+     "f": "ចុងភៅយើងក៏លើកឆ្នាំងដែរ។"
+    },
+    {
+     "s": [
+      "ល្ងាចនោះ សំពៅទាំងពីរញ៉ាំសម្លដូចគ្នា ___នៅឆ្ងាយពីគ្នា។",
+      "Ce soir-là, les deux navires ont mangé la même soupe, même s'ils étaient loin l'un de l'autre."
+     ],
+     "a": "ទោះបី",
+     "x": [
+      "ព្រោះ",
+      "ដើម្បី"
+     ],
+     "f": "ល្ងាចនោះ សំពៅទាំងពីរញ៉ាំសម្លដូចគ្នា ទោះបីនៅឆ្ងាយពីគ្នា។"
+    }
+   ],
+   "g": 2
   }
  ],
  "troc": [
@@ -1592,6 +2176,62 @@
     "cloth",
     "med"
    ]
+  },
+  {
+   "v": "m",
+   "s": [
+    "រលកបំបែកទូកខ្ញុំ។ ខ្ញុំមានក្ដារថ្មី តែគ្មានអ្វីវាយឲ្យវាជាប់ទេ។",
+    "Les vagues ont cassé ma barque. J'ai des planches neuves, mais rien pour les fixer."
+   ],
+   "a": "nails",
+   "x": [
+    "salt",
+    "banana",
+    "lamp"
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "យប់នេះ ខ្ញុំត្រូវយាមលើប៉ម តែខ្ញុំមើលមិនឃើញអ្វីសោះ។",
+    "Cette nuit, je monte la garde en haut de la tour, mais je n'y vois rien du tout."
+   ],
+   "a": "lamp",
+   "x": [
+    "net",
+    "rice",
+    "rope"
+   ],
+   "g": 2
+  },
+  {
+   "v": "m",
+   "s": [
+    "កូនខ្ញុំក្ដៅខ្លួន ហើយក្អកពេញមួយយប់។",
+    "Mon enfant a de la fièvre, et il a toussé toute la nuit."
+   ],
+   "a": "med",
+   "x": [
+    "cloth",
+    "nails",
+    "salt"
+   ],
+   "g": 2
+  },
+  {
+   "v": "f",
+   "s": [
+    "ត្រីនេះនឹងខូច បើខ្ញុំគ្មានអ្វីប្រឡាក់វាទេ។",
+    "Ce poisson va s'abimer si je n'ai rien pour le conserver."
+   ],
+   "a": "salt",
+   "x": [
+    "rope",
+    "lamp",
+    "cloth"
+   ],
+   "g": 2
   }
  ],
  "goods": {
@@ -2206,13 +2846,23 @@
      "k": "a",
      "name": "Bordée",
      "icon": "g_cannon",
-     "txt": "Trois bonnes réponses d'affilée au combat : l'ennemi perd 2 crans de plus."
+     "txt": "Trois bonnes réponses d'affilée au combat : l'ennemi perd 2 crans de plus.",
+     "up": [
+      "Chaque bordée répare aussi 5 points de coque.",
+      "Chaque bordée répare aussi 10 points de coque.",
+      "Chaque bordée répare aussi 15 points de coque."
+     ]
     },
     {
      "k": "b",
      "name": "Éperon",
      "icon": "e_target",
-     "txt": "Au combat, ta première bonne réponse retire 2 crans. Mais chaque erreur coute 10 de coque en plus."
+     "txt": "Au combat, ta première bonne réponse retire 2 crans. Mais chaque erreur coute 10 de coque en plus.",
+     "up": [
+      "Une erreur ne coute plus que 7 de coque en plus.",
+      "Une erreur ne coute plus que 4 de coque en plus.",
+      "Une erreur ne coute plus que 1 de coque en plus."
+     ]
     }
    ]
   },
@@ -2229,13 +2879,23 @@
      "k": "a",
      "name": "Vent choisi",
      "icon": "g_whirlwind",
-     "txt": "Avant de partir, tu ranges toi-même les cinq jours, et tu vois les vents."
+     "txt": "Avant de partir, tu ranges toi-même les cinq jours, et tu vois les vents.",
+     "up": [
+      "Le jour de vent porteur, tes deux premières erreurs sont offertes.",
+      "Le jour de vent porteur, tes trois premières erreurs sont offertes.",
+      "Le jour de vent porteur, tes quatre premières erreurs sont offertes."
+     ]
     },
     {
      "k": "b",
      "name": "Carnet de croquis",
      "icon": "w_quill_scroll",
-     "txt": "Une fois par jour, décris une plante ou un animal en khmer : 150 milles."
+     "txt": "Une fois par jour, décris une plante ou un animal en khmer : 150 milles.",
+     "up": [
+      "Un croquis rapporte 200 milles.",
+      "Un croquis rapporte 250 milles.",
+      "Un croquis rapporte 300 milles."
+     ]
     }
    ]
   },
@@ -2252,13 +2912,23 @@
      "k": "a",
      "name": "Marchandage",
      "icon": "e_speech",
-     "txt": "Au départ, un marchand du quai te vend 1 ration et 15 points de coque. Chaque bon argument en khmer fait baisser son prix."
+     "txt": "Au départ, un marchand du quai te vend 1 ration et 15 points de coque. Chaque bon argument en khmer fait baisser son prix.",
+     "up": [
+      "Le marchand du quai te vend 20 points de coque.",
+      "Le marchand du quai te vend 25 points de coque.",
+      "Le marchand du quai te vend 30 points de coque."
+     ]
     },
     {
      "k": "b",
      "name": "Cargaison fragile",
      "icon": "g_locked_chest",
-     "txt": "La prime double. Mais chaque coup sur la coque casse une caisse : −20 % de prime."
+     "txt": "La prime double. Mais chaque coup sur la coque casse une caisse : −20 % de prime.",
+     "up": [
+      "Une caisse cassée ne coute plus que 17 % de la prime.",
+      "Une caisse cassée ne coute plus que 14 % de la prime.",
+      "Une caisse cassée ne coute plus que 11 % de la prime."
+     ]
     }
    ]
   }
@@ -2287,6 +2957,52 @@
    "own": {
     "A": "La gardienne qui attend ton navire, et la première croix de la carte.",
     "H": "La pêcheuse qui attend ton navire, et la première croix de la carte."
+   }
+  },
+  {
+   "id": "2",
+   "place": {
+    "A": "Cabestan",
+    "H": "Cabestan"
+   },
+   "code": "Escale 2",
+   "title": "Vivre ensemble sur la Terre",
+   "art": {
+    "A": "Cabestan",
+    "H": "Cabestan"
+   },
+   "foe": {
+    "name": "Flibustiers des mers du Sud",
+    "km": "ចោរសមុទ្រខាងត្បូង"
+   },
+   "letter": {
+    "v": "m",
+    "s": [
+     "យើងបានដំណឹងពីអ្នកហើយ។ អ្នកជិតខាងយកអាសាមើលសួនឲ្យអ្នក។ មាន់ឈ្លោះគ្នារាល់ព្រឹក តែមនុស្សលែងឈ្លោះគ្នាហើយ។ តើអ្នកញ៉ាំបាយគ្រប់គ្រាន់ឬទេ?",
+     "Nous avons eu de tes nouvelles. Les voisins se sont portés volontaires pour garder ton jardin. Les poules se disputent tous les matins, mais les gens, plus du tout. Manges-tu assez ?"
+    ],
+    "sok": [
+     "ចម្លើយរបស់អ្នកធ្វើឲ្យយើងសប្បាយចិត្តណាស់។ អ្នកជិតខាងយកអាសាមើលសួនឲ្យអ្នក។ មាន់ឈ្លោះគ្នារាល់ព្រឹក តែមនុស្សលែងឈ្លោះគ្នាហើយ។ តើអ្នកញ៉ាំបាយគ្រប់គ្រាន់ឬទេ?",
+     "Ta réponse nous a fait très plaisir. Les voisins se sont portés volontaires pour garder ton jardin. Les poules se disputent tous les matins, mais les gens, plus du tout. Manges-tu assez ?"
+    ],
+    "sko": [
+     "យើងអានចម្លើយរបស់អ្នកបីដង ហើយយើងសើចបីដង។ អ្នកជិតខាងយកអាសាមើលសួនឲ្យអ្នក។ មាន់ឈ្លោះគ្នារាល់ព្រឹក តែមនុស្សលែងឈ្លោះគ្នាហើយ។ តើអ្នកញ៉ាំបាយគ្រប់គ្រាន់ឬទេ?",
+     "Nous avons lu ta réponse trois fois, et nous avons ri trois fois. Les voisins se sont portés volontaires pour garder ton jardin. Les poules se disputent tous les matins, mais les gens, plus du tout. Manges-tu assez ?"
+    ],
+    "o": [
+     [
+      "អរគុណ ខ្ញុំញ៉ាំគ្រប់គ្រាន់ ចុងភៅធ្វើសម្លឆ្ងាញ់ណាស់។",
+      "Merci, je mange assez : le coq fait une très bonne soupe."
+     ],
+     [
+      "ខ្ញុំមិនដែលស្គាល់មាន់ទេ។ លាហើយ។",
+      "Je n'ai jamais connu de poule. Au revoir."
+     ],
+     [
+      "សួននោះជារបស់អ្នកណា?",
+      "À qui est ce jardin ?"
+     ]
+    ]
    }
   }
  ]

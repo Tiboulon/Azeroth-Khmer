@@ -183,6 +183,10 @@
   "echo": {
    "jumeaux": "ruse",
    "minshina": "bouclier"
+  },
+  "fange": {
+   "silixiz": "silence",
+   "vase": "soin"
   }
  }
 }

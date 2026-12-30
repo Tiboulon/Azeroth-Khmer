@@ -3,6 +3,17 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.152.0 — Acte 3 : la deuxième escale
+*30 décembre 2026*
+
+- Acte 3, escale 2 : « Vivre ensemble sur la Terre » (B1-02). Quand la première escale est terminée, une deuxième croix s'ouvre sur la carte : Cabestan, le port où les deux camps mangent à la même table.
+- Cinq quêtes : être poli et lire un règlement, attendre son tour, protéger la mer, donner une heure de son temps, dire ce qu'on ressent. 40 mots, trois points de grammaire, deux documents à lire et deux dialogues à écouter.
+- Un élite, le Baron de Longrivage, et un donjon, la Videfange, avec trois boss. Deux mécaniques nouvelles : la file d'attente, où il ne faut pas passer devant, et les taches de vase, à nettoyer du doigt.
+- La deuxième traversée a ses propres questions, un nouvel ennemi, trois scènes et une lettre de la maison. Avant de partir, tu choisis ta destination : la nouvelle croix, ou une escale déjà vue pour gagner ses étoiles.
+- Rang de marin : les paliers 3 et 4 s'ouvrent. Chacun donne un renfort pour ton talent, trois au plus par talent. Tu peux aussi le garder pour un talent à venir.
+- Livre des règles : les renforts et l'ouverture des croix sont expliqués.
+- Petits téléphones : en combat, le nom du pouvoir ne passe plus sous le bouton des potions.
+
 ## 0.151.0 — Acte 3 : la première escale
 *30 décembre 2026*
 

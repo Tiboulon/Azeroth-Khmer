@@ -103,13 +103,15 @@ def mer():   # acte 3 : les textes de la mer (data/voyage.json), activité par a
     trou = lambda x, c: [(x['f'], x['s'][1], c), *[(w, 'dans la même phrase', X) for w in x['x']]]
     V = [('អ្នកបើកសំពៅ', 'Les ordres pendant la tempête', [(*x['s'], 'Ordre crié') for x in D['grain']] + [(m[1], m[2], 'Geste') for m in D['moves'].values()]),
          ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, première partie', sum((quiz(x) for x in D['ecoute'][:5]), [])),
-         ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, seconde partie', sum((quiz(x) for x in D['ecoute'][5:]), [])),
+         ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, seconde partie', sum((quiz(x) for x in D['ecoute'][5:10]), [])),
+         ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, deuxième traversée', sum((quiz(x) for x in D['ecoute'][10:]), [])),
          ("ជីវិតលើសំពៅ", "La vie de l'équipage", sum((trou(x, 'Phrase entière') for x in D['equipage']), []))]
     V += [(j['ti'][0], f"Journal de bord : {j['ti'][1]}", sum((trou(x, 'Phrase entière') for x in j['l']), [])) for j in D['journal']]
-    V += [('ពាក្យសមុទ្រ', f'Les mots de la mer ({n + 1} sur 2)', sum(([(*x['q'], 'Définition'), *rep(x['o'])] for x in D['voile'][n * 9:n * 9 + 9]), [])) for n in (0, 1)]
+    V += [('ពាក្យសមុទ្រ', f'Les mots de la mer ({n + 1} sur 3)', sum(([(*x['q'], 'Définition'), *rep(x['o'])] for x in D['voile'][n * 9:n * 9 + 9]), [])) for n in (0, 1, 2)]
     V += [('ដូរទំនិញ', 'Le troc et le marchand', [(*x['s'], 'Client') for x in D['troc']] + [(g[1], g[2], 'Marchandise') for g in D['goods'].values()] + sum((rep(x['o']) for x in D['bargain']), []))]
     V += [(I['name'][0], f"Une île : {I['name'][1]}", sum(([(*x['n'], 'Lieu'), *quiz(x)] for x in I['sp']), [])) for I in D['isles']]
     V += [('សំបុត្រ និង ផ្លូវ', 'La lettre, le chemin et les croquis', quiz(D['ask'], "Quelqu'un explique le chemin") + [(*D['letter']['s'], 'Lettre de la maison'), *rep(D['letter']['o'])] + [(k, f, f'Croquis : {n}') for _, k, f, n in D['sketch']])]
+    V += [('សំបុត្រ', f"Une lettre de la maison, {l['code'].lower()}", [(*l['letter'][k], 'Lettre de la maison') for k in ('s', 'sok', 'sko') if k in l['letter']] + rep(l['letter']['o'])) for l in D['legs'] if l.get('letter')]
     V += [('ឈ្មោះ', 'Les noms : navire, pièces, rangs, jours', [(*n, 'Nom de navire au choix') for n in D['names']] + [(p['km'], p['name'], 'Pièce du navire') for p in D['pieces']] + [(r['km'], r['name'], 'Rang de marin') for r in D['ranks']] + [(d['km'], d['name'], 'Titre du jour') for d in D['days'].values()] + [(l['foe']['km'], l['foe']['name'], 'Ennemis') for l in D['legs']])]
     for km, fr, c in V:
         yield [km, fr], None, c
@@ -399,12 +401,12 @@ TOPICS = [   # identifiant, dessin, partie, titres, explication
     ('news', '📰', 0, 'Souvenirs et nouvelles', 'Memories and news', 'អនុស្សាវរីយ៍ និងព័ត៌មាន', 'Raconter son enfance, parler du journal, donner son avis.', 'Childhood memories, newspapers, opinions.'),
     ('mail', '✉️', 1, 'Lettres et petites histoires', 'Letters and short stories', 'សំបុត្រ និងរឿងខ្លី', 'Des lettres drôles, des rumeurs, des histoires courtes suivies d\'une question. Ceux qui écrivent sont des personnages imaginaires.', 'Funny letters, rumours, and short stories followed by a question. The people writing are imaginary characters.'),
     ('bros', '🕯️', 1, 'L\'histoire des deux frères', 'The story of the two brothers', 'រឿងបងប្អូនពីរនាក់', 'La grande histoire du jeu, à lire dans l\'ordre. Une nuit, un village brule. Le plus jeune des deux frères a oublié qu\'il a un grand frère. Le grand frère, lui, perd ses mots un par un. Il a écrit douze lettres. (Selon le joueur, ce sont aussi des sœurs.)', 'The main story of the game, to be read in order. One night, a village burns. The younger brother has forgotten that he has a big brother. The big brother is losing his words one by one. He wrote twelve letters. (Depending on the player, they can also be sisters.)'),
-    ('sea', '⛵', 1, 'La vie en mer', 'Life at sea', 'ជីវិតលើសមុទ្រ', 'Un équipage traverse la mer : les ordres, la météo, les iles, le troc.', 'A crew crosses the sea: orders, weather, islands, trading.'),
+    ('sea', '⛵', 1, 'La vie en mer', 'Life at sea', 'ជីវិតលើសមុទ្រ', 'Un équipage traverse la mer : les ordres, la météo, les îles, le troc.', 'A crew crosses the sea: orders, weather, islands, trading.'),
     ('tales', '🐉', 1, 'Récits d\'aventure', 'Adventure tales', 'រឿងផ្សងព្រេង', 'Des guerriers, des monstres, des légendes. Ici, il y a beaucoup de noms inventés : regarde seulement si les phrases sont naturelles.', 'Warriors, monsters, legends. There are many invented names here: just check that the sentences sound natural.'),
     ('games', '🎲', 2, 'Mots et phrases des mini-jeux', 'Words and sentences from mini-games', 'ពាក្យក្នុងល្បែង', 'Des mots seuls, des devinettes, des consignes, des petites répliques.', 'Single words, riddles, instructions, short lines.'),
     ('exam', '📝', 2, 'Examens de khmer', 'Khmer exams', 'ប្រឡងភាសាខ្មែរ', 'Des dialogues et des documents, avec leurs questions.', 'Dialogues and documents, with their questions.'),
     ('menu', '📱', 2, 'Boutons et menus', 'Buttons and menus', 'ប៊ូតុង និងម៉ឺនុយ', 'Les petits textes de l\'application. « #1 » ou « … » est un nombre ou un nom ajouté par le jeu.', 'Short texts from the app. "#1" or "…" is a number or a name added by the game.')]
-UNIT = {'B1-01': 'me', 'A1-0': 'me', 'A1-1': 'me', 'A1-2': 'me', 'A1-3': 'food', 'A1-4': 'city', 'A1-5': 'clothes', 'A1-6': 'day', 'A1-7': 'day', 'A1-8': 'health', 'A1-9': 'city', 'A1-10': 'work',
+UNIT = {'B1-01': 'me', 'B1-02': 'me', 'A1-0': 'me', 'A1-1': 'me', 'A1-2': 'me', 'A1-3': 'food', 'A1-4': 'city', 'A1-5': 'clothes', 'A1-6': 'day', 'A1-7': 'day', 'A1-8': 'health', 'A1-9': 'city', 'A1-10': 'work',
         **{f'{p}-{n:02d}': t for p in ('A2', 'L') for n, t in enumerate(('work', 'news', 'day', 'me', 'work', 'food', 'health', 'news', 'food', 'city', 'work', 'clothes'), 1)},
         **{f'NG-{n:02d}': t for n, t in enumerate(('me', 'me', 'food', 'city', 'clothes', 'day', 'day', 'health', 'city', 'work'), 1)}}
 SEC = {'phr': ('Phrases', 'Sentences'), 'dlg': ('Dialogues', 'Dialogues'), 'txt': ('Petits textes', 'Short texts'), 'ask': ('Phrases à comprendre', 'Sentences to understand'), 'ans': ('Questions et réponses', 'Questions and answers'),
