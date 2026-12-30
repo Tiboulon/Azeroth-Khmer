@@ -4,6 +4,22 @@
  * @OnlyCurrentDoc
  */
 const MAX = 5000;   // au-delà, on n'ajoute plus de lignes
+const TABS = {
+  'Problèmes': ['Reçu le', 'Relecteur', 'Langue', 'Sujet et page', 'Texte khmer', 'Sens voulu', 'Problème', 'Proposition', 'Statut', 'Texte corrigé', 'Note', 'Code'],
+  'Lectures': ['Dernier envoi', 'Relecteur', 'Langue', 'Phrases lues', 'Problèmes cochés', 'Code']
+};
+
+// Rend l'onglet, et le crée avec ses titres la première fois
+function tab(file, name) {
+  let s = file.getSheetByName(name);
+  if (!s) {
+    s = file.insertSheet(name);
+    s.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold').setBackground('#e3eeda');
+    s.setFrozenRows(1);
+    if (name === 'Problèmes') { s.setColumnWidths(5, 2, 300); s.setColumnWidth(8, 300); s.setColumnWidth(10, 300); }
+  }
+  return s;
+}
 
 function doGet() {
   return ContentService.createTextOutput('Relecture du khmer : prêt');
@@ -15,7 +31,7 @@ function doPost(e) {
   try {
     const x = JSON.parse(e.postData.contents);
     const file = SpreadsheetApp.getActiveSpreadsheet();
-    const P = file.getSheetByName('Problèmes'), R = file.getSheetByName('Lectures');
+    const P = tab(file, 'Problèmes'), R = tab(file, 'Lectures');
     // du texte seulement, jamais une formule
     const t = (v, n) => { v = String(v == null ? '' : v).slice(0, n); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
     const who = t(x.name, 30) || 'Sans prénom', lang = x.lang === 'en' ? 'Anglais' : 'Français', id = t(x.id, 12), now = new Date();
