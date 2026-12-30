@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.158.0 — Les sets d'équipement
+*30 décembre 2026*
+
+- **Les sets arrivent chez l'intendant.** Plusieurs pièces du même set ajoutent des bonus, pour toi et pour chacune de tes recrues.
+- **Quatre sets par collection** : Officier pour ton héros, un set de tank, un de combattant et un de soigneur. Ceux de quatorze pièces ont quatre paliers : 2, 5, 8 et 12 pièces.
+- **De vrais effets en bataille** : bouclier de départ pour l'escouade, premier coup critique à coup sûr, soins à chaque tour, allié qui se relève, ennemi étourdi, vengeance quand l'un des tiens tombe.
+- **Enfin visibles** : une fiche de set chez l'intendant, dans chaque fiche d'objet, sous la silhouette de ton héros et de tes recrues, et avant une bataille. Un palier atteint se fête.
+- **Les sets de raid suivent les mêmes règles** : leur protection vaut maintenant aussi en champ de bataille, et une recrue peut en profiter.
+- **Les conseils ▲ en tiennent compte** : une pièce qui te ferait perdre un bonus plus utile n'est plus proposée, ni équipée d'office. Les pièces d'un set porté ne partent plus dans « Tout vendre ».
+
 ## 0.157.2 — Le pain se prononce mieux
 *30 décembre 2026*
 

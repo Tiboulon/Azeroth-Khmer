@@ -413,7 +413,7 @@ export function regear(c) {
   Object.keys(c.eq).forEach(sl => {
     const cur = c.eq[sl];
     const best = [...new Set(c.inv)].filter(k => item(k)?.slot === sl && !worn.has(k)).sort((a, b) => score(c, b) - score(c, a))[0];
-    if (best && best !== cur && score(c, best) > score(c, cur)) { c.eq[sl] = best; n++; }
+    if (best && best !== cur && score(c, best) + setGain(c, c, best) > score(c, cur)) { c.eq[sl] = best; n++; }
   });
   return n;
 }
@@ -423,7 +423,7 @@ export function giveItem(c, k, equip = false, noEquip = false) {
   c.inv.push(k);
   if (noEquip) return;
   const cur = c.eq[it.slot];
-  if (equip || !cur || score(c, k) > score(c, cur)) c.eq[it.slot] = k;
+  if (equip || !cur || score(c, k) + setGain(c, c, k) > score(c, cur)) c.eq[it.slot] = k;   // jamais au prix d'un bonus de set qui vaut plus
 }
 // Stats d'un objet pour ce personnage : « main » = la caractéristique principale de sa classe (objets JcJ)
 export function itemStats(c, k, mainOverride) {
@@ -448,18 +448,31 @@ export function score(c, k) {
   const top = main !== 'int' && levelOf(c.xp).level >= 60;
   return Object.entries(itemStats(c, k)).reduce((a, [s, v]) => a + v * (top && s === 'int' ? .3 : statW(s, main)), 0) + it.q;
 }
-// Sets de raid (data/wow/sets.json) : bonus à 3, 5 et 8 pièces portées
-export const setCount = (c, id) => new Set(Object.values(c.eq || {}).filter(k => item(k)?.set === id)).size;
-export function setBonuses(c) {
-  const n = {}, out = []; Object.values(c.eq || {}).forEach(k => { const s = item(k)?.set; if (s) n[s] = (n[s] || 0) + 1; });
-  for (const s in n) (D.sets?.[s]?.bonus || []).forEach(([need, b, txt]) => { if (n[s] >= need) out.push([b, txt, s]); });
+// Sets d'équipement (raids : data/wow/sets.json ; champs de bataille : buildArsenal). Porter plusieurs pièces du même set ajoute des bonus.
+// `w` : le héros ou une recrue, tout ce qui a un équipement (`eq`). Un bonus : [pièces, effets, texte]. Effets : caractéristiques, fx (talents), bg (champ de bataille)
+export const setCount = (w, id) => new Set(Object.values(w.eq || {}).filter(k => item(k)?.set === id)).size;
+export const setsOn = w => { const n = {}; Object.values(w.eq || {}).forEach(k => { const s = item(k)?.set; if (s && D.sets?.[s]) n[s] = (n[s] || 0) + 1; }); return n; };
+export function setBonuses(w) {
+  const n = setsOn(w), out = [];
+  for (const s in n) D.sets[s].bonus.forEach(([need, b, txt]) => { if (n[s] >= need) out.push([b, txt, s]); });
   return out;
 }
+// caractéristiques données par les sets (`main` devient la caractéristique principale du porteur)
+export function setStats(w, main) { const o = {}; setBonuses(w).forEach(([b]) => Object.entries(b).forEach(([s, v]) => { if (s !== 'fx' && s !== 'bg') { const k = s === 'main' ? main : s; o[k] = (o[k] || 0) + v; } })); return o; }
+// effets de champ de bataille : un nombre par effet, et le nom du set qui le donne (journal de la scène)
+export function setBg(w) {
+  const o = {}, by = {}; setBonuses(w).forEach(([b, , s]) => { const f = { ...b.bg }; if (b.fx?.dmgIn) f.inn = (f.inn || 0) + b.fx.dmgIn; Object.entries(f).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; by[k] = D.sets[s].short || D.sets[s].name; }); });
+  return Object.keys(o).length ? { ...o, by } : null;
+}
+// Ce que valent les bonus de set, en points d'équipement : sert à choisir entre deux pièces, jamais à calculer un effet
+const SET_PT = { dmgIn: 250, time: 4, inn: 250, shield: 160, last: 40, crit: 220, open: 12, exec: 40, hot: 700, wave: 120, raise: 50, out: 350, stun: 30, rage: 60 };
+const setVal = (w, main) => setBonuses(w).reduce((a, [b]) => a + Object.entries(b).reduce((n, [k, v]) => n + (k === 'fx' || k === 'bg' ? Object.entries(v).reduce((m, [x, y]) => m + y * (SET_PT[x] || 0), 0) : v * statW(k === 'main' ? main : k, main)), 0), 0);
+export const setGain = (c, w, k) => { const it = item(k); if (!it) return 0; const main = w === c ? mainStat(c) : recruitInfo(w).K.main; return setVal({ eq: { ...w.eq, [it.slot]: k } }, main) - setVal(w, main); };
 export function stats(c) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 };
   const SK = (c.talents?.length && D.talents) ? talentFx(c).slot || {} : {};   // talents qui renforcent un emplacement (arme, bouclier, distance)
   Object.values(c.eq).forEach(k => { const m = SK[item(k)?.slot]; Object.entries(itemStats(c, k)).forEach(([s, v]) => { const f = typeof m === 'number' ? m : (m?.[s] || 0); t[s] = (t[s] || 0) + Math.round(v * (1 + f)); }); });
-  setBonuses(c).forEach(([b]) => Object.entries(b).forEach(([s, v]) => { if (s !== 'fx') { const k = s === 'main' ? mainStat(c) : s; t[k] = (t[k] || 0) + v; } }));   // sets de raid
+  Object.entries(setStats(c, mainStat(c))).forEach(([s, v]) => { t[s] = (t[s] || 0) + v; });   // sets d'équipement
   const ec = echoStats(c); if (ec) t[ec[0] === 'main' ? mainStat(c) : ec[0]] += ec[1];   // réminiscence : huile en cours et runes posées
   const hp = heirPts(c); if (hp) { t[mainStat(c)] += hp; t.sta += hp; }   // pièce de lignée (Héritage)
   const L = levelOf(c.xp).level;
@@ -665,6 +678,18 @@ export function buildArsenal() {
     ['A', 'H'].forEach(f => { D.items[`${id}_${f}`] = { name: `${N[i]} ${arm[f]}`, slot, q: ep ? 4 : 3, stats, pvp: true }; });
     D.pvp.gear.push({ item: id, t: T.t, lvl: ep && T.q < 4 ? T.eplvl : T.lvl, rank: T.rank[slot], price: Math.round(T.price[slot] * 10000), set: role });
   })));
+  buildSets(A);
+}
+// Un set par rôle, par palier et par camp : ses paliers de pièces dépendent de sa taille (14, 8 ou 5 pièces)
+function buildSets(A) {
+  const X = A.sets, by = {}; if (!X) return; D.sets = D.sets || {};
+  D.pvp.gear.forEach(g => { if (g.item !== 'pvp_tabard') (by[`pvp${g.t}_${g.set}`] ||= { t: g.t, role: g.set, L: [] }).L.push(g.item); });
+  Object.entries(by).forEach(([id, { t, role, L }]) => ['A', 'H'].forEach(f => {
+    const T = A.tiers.find(x => x.t === t), nm = [].concat(X.names[role])[t > 1 ? 1 : 0], n = typeof nm === 'string' ? nm : nm[f], sid = `${id}_${f}`, items = L.map(k => `${k}_${f}`);
+    items.forEach(k => { D.items[k].set = sid; });
+    D.sets[sid] = { name: T ? `${n} ${T.of[f]}` : n, short: D.pvp.gearSets.find(x => x.id === role).name[f], pvp: t, role, fac: f, items,
+      bonus: X.need[L.length].map((need, i) => { const F = X.fx[role][i], v = F.v[t - 1], b = {}; F.k.forEach(s => { if (['sta', 'main', 'spi'].includes(s)) b[s] = v; else b.bg = { [s]: s === 'open' ? 1 : v / 100 }; }); return [need, b, F.t.replaceAll('{v}', String(v).replace('.', ','))]; }) };
+  }));
 }
 export const gearOpen = (c, g) => rankOf(c) >= g.rank && levelOf(c.xp).level >= (g.lvl || 1);
 
@@ -947,6 +972,7 @@ export function wearer(c, k) {
 export function recruitStats(c, r) {
   const t = { sta: 0, int: 0, str: 0, agi: 0, spi: 0, res: 0 }, main = recruitInfo(r).K.main;
   Object.values(r.eq).forEach(k => Object.entries(itemStats(c, k, main)).forEach(([s, v]) => t[s] = (t[s] || 0) + v));
+  Object.entries(setStats(r, main)).forEach(([s, v]) => { t[s] = (t[s] || 0) + v; });   // sets d'équipement
   const kb = talentFx(c).recruitStats || 0; if (kb) Object.keys(t).forEach(s => { if (s !== 'res') t[s] += kb; });   // Bénédiction des rois
   return t;
 }

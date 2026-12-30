@@ -5286,6 +5286,33 @@
  ],
  "arsenal": {
   "_note": "L'arsenal des niveaux 40 à 60 (js/game.js, buildArsenal) : chaque palier décline 14 emplacements pour 4 tenues. pts : points d'une grande pièce (la Résilience compte moitié) ; w : part de ces points ; ep : pièce épique dès le premier palier. Titres : les grades de WoW Classic.",
+  "sets": {
+ "_note": "Un set par rôle et par palier. need : nombre de pièces ; v : une valeur par palier (1 à 4) ; k : effet (sta, main, spi = caractéristiques ; les autres ne jouent qu'en champ de bataille, js/pvp.js). {v} = la valeur.",
+ "need": {"14": [2, 5, 8, 12], "8": [2, 4, 6, 8], "4": [2, 4]},
+ "names": {"off": ["Tenue d'officier", "Grande tenue"], "tank": [{"A": "Tenue du Rempart", "H": "Tenue du Roc"}, {"A": "Rempart", "H": "Roc"}], "dps": [{"A": "Tenue de la Charge", "H": "Tenue de la Meute"}, {"A": "Charge", "H": "Meute"}], "heal": [{"A": "Tenue de l'Aube", "H": "Tenue des Esprits"}, {"A": "Aube", "H": "Esprits"}]},
+ "fx": {
+  "tank": [
+   {"k": ["sta"], "v": [6, 14, 20, 30], "t": "+{v} Endurance"},
+   {"k": ["inn"], "v": [4, 5, 6, 7], "t": "−{v} % de dégâts subis en bataille"},
+   {"k": ["shield"], "v": [4, 5, 6, 8], "t": "Un bouclier pour toute l'escouade au début de chaque scène : {v} % de vie"},
+   {"k": ["last"], "v": [20, 25, 30, 35], "t": "Sous le quart de sa vie, le porteur en récupère {v} %, une fois par scène"}],
+  "dps": [
+   {"k": ["main"], "v": [5, 12, 17, 25], "t": "+{v} à la caractéristique principale"},
+   {"k": ["crit"], "v": [4, 5, 6, 7], "t": "+{v} % de coups critiques en bataille"},
+   {"k": ["open"], "v": [1, 1, 1, 1], "t": "Le premier coup de chaque scène est critique à coup sûr"},
+   {"k": ["exec"], "v": [20, 25, 30, 35], "t": "+{v} % de dégâts contre un ennemi sous le tiers de sa vie"}],
+  "heal": [
+   {"k": ["main", "spi"], "v": [3, 7, 10, 15], "t": "+{v} à la caractéristique principale et +{v} Esprit"},
+   {"k": ["hot"], "v": [1.5, 2, 2.5, 3], "t": "L'escouade récupère {v} % de sa vie à chaque tour"},
+   {"k": ["wave"], "v": [6, 8, 10, 12], "t": "Au troisième tour, l'escouade récupère {v} % de sa vie"},
+   {"k": ["raise"], "v": [20, 25, 30, 35], "t": "Le premier allié qui tombe se relève avec {v} % de sa vie, une fois par scène"}],
+  "off": [
+   {"k": ["main", "sta"], "v": [3, 7, 10, 15], "t": "+{v} à la caractéristique principale et +{v} Endurance"},
+   {"k": ["out"], "v": [3, 4, 5, 6], "t": "L'escouade frappe {v} % plus fort"},
+   {"k": ["stun"], "v": [0, 33, 40, 50], "t": "{v} % de chances d'étourdir l'ennemi le plus fort au début d'une scène"},
+   {"k": ["rage"], "v": [0, 15, 20, 25], "t": "Quand un allié tombe, les autres frappent {v} % plus fort"}]
+ }
+},
   "mix": {
    "off": {
     "main": 0.55,
@@ -5473,7 +5500,7 @@
      "main gauche": 28,
      "arme": 40
     },
-    "desc": "La tenue des plus hauts grades, à la hauteur des raids. Elle coute une fortune."
+    "desc": "La tenue des plus hauts grades, à la hauteur des raids. Elle coûte une fortune."
    }
   ]
  }

@@ -1,6 +1,6 @@
 // Champs de bataille : combats automatiques, honneur et rangs.
 // Rien ici ne donne d'XP. Une bataille coûte un jeton, et les jetons ne s'obtiennent qu'en apprenant.
-import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx, mainStat, budgetOf } from './game.js';
+import { D, stats, maxHP, levelOf, rankOf, recruitInfo, recruitStats, recruitTalents, rollCandidate, STAT_FX, talentFx, mainStat, budgetOf, setBg } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 // équilibrage entre classes en champ de bataille (mesuré par simulation, esquive et régénération comprises ; le prêtre soigne la plupart du temps)
@@ -9,13 +9,13 @@ const CLASS_POW = globalThis.__classPow ?? { warrior: .898, paladin: 1.063, mage
 /* ---------- Combattants ---------- */
 // Héros : ses vraies stats. En champ de bataille, tout le monde a +15 % de critique de base.
 export function heroUnit(c, { elixir = false, whet = false } = {}) {
-  const s = stats(c), L = levelOf(c.xp).level, cls = D.classes.classes[c.cls];
+  const s = stats(c), L = levelOf(c.xp).level, set = setBg(c);
   const hp = Math.round(maxHP(c) * (elixir ? 1.15 : 1));
   return {
     id: 'hero', name: c.name, side: 0, role: c.cls === 'priest' ? 'heal' : 'dps', hero: true, cls: c.cls,
     max: hp, hp, atk: (6 + s[mainStat(c)] * .9 + L * .8) * (CLASS_POW[c.cls] || 1) * (1 + talentFx(c).bgOut),
-    crit: Math.min(.6, .15 + STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0)), res: s.res || 0,
-    dodge: STAT_FX.dodge(s.agi || 0), regen: STAT_FX.regen(s.spi || 0)
+    crit: Math.min(.6, .15 + STAT_FX.crit(s[mainStat(c)]) + (c.cls === 'rogue' ? .1 : 0) + (whet ? .05 : 0) + (set?.crit || 0)), res: s.res || 0,
+    dodge: STAT_FX.dodge(s.agi || 0), regen: STAT_FX.regen(s.spi || 0), set
   };
 }
 // PNJ : calibrés sur le niveau ; les ennemis se renforcent un peu avec le rang (comme un appariement)
@@ -34,11 +34,11 @@ export function recruitUnit(c, r) {
   const L = levelOf(c.xp).level, { K, S } = recruitInfo(r), st = recruitStats(c, r), q = D.recruits.quality[r.q].mult;
   const pw = SPEC_POW[`${r.cls}.${r.spec}`] || 1;
   const hp = Math.round(((95 + L * 11) * ROLE_HP[S.role] * q + st.sta * 2) * Math.sqrt(pw));
-  const fx = S.fx, tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
+  const fx = S.fx, set = setBg(r), tal = recruitTalents(r).filter(t => t.on).map(t => t.fx);
   return { id: r.id, name: r.name, cls: r.cls, side: 0, role: S.role === 'heal' ? 'heal' : S.role, fx, tal, recruit: true,
     max: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), hp: Math.round(hp * (1 + (talentFx(c).recruitHp || 0))), atk: (1 + (talentFx(c).recruitAtk || 0)) * ((6 + L * 1.45) * ROLE_ATK[S.role] * q + (st[K.main] || 0) * .25) * (fx.includes('burst') ? 1.12 : 1) * pw,
-    crit: .2 + Math.min(REC_AGI, (st.agi || 0) / 200) + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0), res: st.res || 0,
-    dodge: Math.min(REC_DODGE, STAT_FX.dodge(st.agi || 0)), regen: STAT_FX.regen(st.spi || 0) };
+    crit: .2 + Math.min(REC_AGI, (st.agi || 0) / 200) + (fx.includes('daggers') ? .1 : 0) + (fx.includes('sharp') ? .08 : 0) + (tal.includes('crit') ? .05 : 0) + (set?.crit || 0), res: st.res || 0,
+    dodge: Math.min(REC_DODGE, STAT_FX.dodge(st.agi || 0)), regen: STAT_FX.regen(st.spi || 0), set };
 }
 
 /* ---------- Une scène : combat court, lisible, avec un moment clé ---------- */
@@ -105,6 +105,21 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
   if (T.bgWeak) { const f = strongest(); if (f) { f.atk *= 1 - T.bgWeak; say(`Malédiction de faiblesse sur ${f.name}.`, 'spell'); } }
   if (T.bgMC && mods.scene === 0) { const f = side(1).filter(u => u.role !== 'heal').sort((a, b) => b.atk - a.atk)[0]; if (f && side(1).length > 1) { f.side = 0; f.mc = 1; say(`Contrôle mental : ${f.name} se bat pour toi !`, 'spell'); } }
 
+  // Sets d'équipement (js/game.js, setBg) : `who` fait briller celui qui porte le set
+  const SW = units.filter(u => u.set), sx = (sd, k) => SW.filter(u => u.side === sd && u.set[k] && !u.mc), say2 = (u, k, t) => say(`${u.set.by[k]} : ${t}`, 'set', { side: u.side, who: u.id });
+  [0, 1].forEach(sd => {
+    const o = sx(sd, 'out'), sh = sx(sd, 'shield'); if (o.length) mod[sd].out *= 1 + o.reduce((n, u) => n + u.set.out, 0);
+    if (sh.length) { const k = sh.reduce((n, u) => n + u.set.shield, 0); side(sd).forEach(u => u.shield += Math.round(u.max * k)); say2(sh[0], 'shield', sd ? 'un bouclier protège l\'escouade d\'en face.' : 'un bouclier protège toute ton escouade.'); }
+    sx(sd, 'stun').forEach(u => { if (Math.random() >= u.set.stun) return; const f = side(1 - sd).filter(x => !x.stun).sort((a, b) => b.atk - a.atk)[0]; if (f) { f.stun = 1; say2(u, 'stun', `${f.name} est étourdi.`); } });
+  });
+  // Quelqu'un tombe : un set peut le relever, ou mettre les autres en colère
+  function fell(d, by) {
+    const r = !d.mc && sx(d.side, 'raise').find(u => !u.raised && (u.hp > 0 || u === d));
+    if (r) { r.raised = 1; d.hp = Math.round(d.max * r.set.raise); d.dots = []; say2(r, 'raise', d === H ? 'tu te relèves !' : `${d.name} se relève !`); return; }
+    say(`${d.name} tombe !`, 'down', { side: by, who: d.id });
+    const w = d.mc ? null : sx(d.side, 'rage').find(u => u.hp > 0 && !u.raged); if (w && side(d.side).length) { w.raged = 1; mod[d.side].out *= 1 + w.set.rage; say2(w, 'rage', 'vengeance ! Les coups pleuvent plus fort.'); }
+  }
+
   function hit(a, d, mult = 1, forceCrit = false) {
     if (H === d && st.bop > 0) return 0;
     if (H === d && T.bgCamo && (st.camo ?? 1) > 0) { st.camo = (st.camo ?? 1) - 1; say(`Camouflage : ${a.name} perd ta trace.`, 'dodge', { side: 0 }); return 0; }
@@ -114,7 +129,7 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     const crit = forceCrit || Math.random() < critP;
     const critMult = Math.max(1.5, 2 - d.res * .02), tough = 1 - Math.min(RES_MAX, Math.max(0, d.res - RES_FREE) * RES_K);   // au-delà de 25, la Résilience réduit aussi tous les coups
     const focus = st.focus && a.side === 0 && d.role === 'heal' ? 1.3 : 1;
-    let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1) * tough
+    let dmg = Math.round(a.atk * PACE * rnd(.8, 1.2) * mult * focus * mod[a.side].out * mod[d.side].inn * (crit ? critMult : 1) * tough * (1 - (d.set?.inn || 0)) * (a.set?.exec && d.hp < d.max / 3 ? 1 + a.set.exec : 1)
       * (d.tal?.includes('wall') ? .9 : 1) * (d.mark || 1) * (spell === 'bark' && d === H && round <= 2 ? .7 : 1) * (T.bgNova && round <= 2 && a.side === 1 ? .88 : 1) * (d === H && T.bgTaunt ? .95 : 1) * (a.tal?.includes('execute') && d.hp < d.max * .3 ? 1.3 : 1));
     if (d.shield) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; }
     d.hp = Math.max(0, d.hp - dmg);
@@ -123,13 +138,14 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     if (d === H && H.hp > 0 && H.hp < H.max * .25 && H.cls === 'paladin' && !st.layhands) { st.layhands = true; H.hp = H.max; say('Imposition des mains : tu es entièrement soigné !', 'heal', { side: 0 }); }
     if (d === H && H.hp <= 0 && H.cls === 'shaman' && !st.revived) { st.revived = true; H.hp = Math.round(H.max * .4); say('Réincarnation ! Tu reviens au combat.', 'heal', { side: 0 }); }
     if (d.hp > 0 && d.hp < d.max * .25 && d.tal?.includes('laststand') && !d.ls) { d.ls = 1; d.hp = Math.min(d.max, d.hp + Math.round(d.max * .2)); say(`${d.name} : dernier rempart !`, 'heal', { side: d.side }); }
+    if (d.hp > 0 && d.hp < d.max * .25 && d.set?.last && !d.lastUsed) { d.lastUsed = 1; d.hp = Math.min(d.max, d.hp + Math.round(d.max * d.set.last)); say2(d, 'last', d === H ? 'tu tiens bon !' : `${d.name} tient bon !`); }
     if (d.hp > 0 && a === H && T.bgBurn) d.dots.push({ n: d.max * T.bgBurn / PACE, t: 3, side: a.side });   // Brûlure
     if (d.hp > 0 && a.fx) {
       if (a.fx.includes('bleed')) d.dots.push({ n: a.atk * .08, t: 3, side: a.side });
       if (a.fx.includes('poison') || a.fx.includes('dot')) d.dots.push({ n: a.atk * .09, t: 3, side: a.side });
       if (a.fx.includes('ignite') && crit) d.dots.push({ n: a.atk * .2, t: 2, side: a.side });
     }
-    if (d.hp <= 0) say(`${d.name} tombe !`, 'down', { side: a.side, who: d.id });
+    if (d.hp <= 0) fell(d, a.side);
     return dmg;
   }
   function heal(h, mates, pct) {
@@ -147,11 +163,15 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
     units.forEach(u => {
       if (u.hp <= 0) return;
       u.dots = u.dots.filter(o => o.t > 0);
-      u.dots.forEach(o => { o.t--; const n = Math.round(o.n * PACE * mod[o.side].out * mod[u.side].inn); u.hp = Math.max(0, u.hp - n); if (u.hp <= 0) say(`${u.name} tombe !`, 'down', { side: o.side, who: u.id }); });
+      u.dots.forEach(o => { o.t--; const n = Math.round(o.n * PACE * mod[o.side].out * mod[u.side].inn * (1 - (u.set?.inn || 0))); u.hp = Math.max(0, u.hp - n); if (u.hp <= 0) fell(u, o.side); });
       if (u.fx.includes('hot')) side(u.side).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * .025 * HPACE)); });
     });
     if (mods.hot) side(0).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * mods.hot)); });
     units.forEach(u => { if (u.mc && --u.mc === 0 && u.hp > 0) { u.side = 1; u.stun = Math.max(u.stun, 1); say(`${u.name} reprend ses esprits, étourdi, et revient contre toi.`, 'spell'); } });
+    [0, 1].forEach(sd => {
+      const h = sx(sd, 'hot').filter(u => u.hp > 0), w = round === 3 ? sx(sd, 'wave').filter(u => u.hp > 0) : [], k = h.reduce((n, u) => n + u.set.hot, 0) + w.reduce((n, u) => n + u.set.wave, 0);
+      if (k) side(sd).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * k)); }); if (w.length) say2(w[0], 'wave', sd ? 'l\'escouade d\'en face reprend des forces.' : 'toute ton escouade reprend des forces.');
+    });
     if (T.bgPrayer && round === 3) { side(0).forEach(m => { m.hp = Math.min(m.max, m.hp + Math.round(m.max * T.bgPrayer)); }); say('Prière de soins : ton escouade se relève.', 'heal', { side: 0 }); }
     // Esprit : régénération à chaque tour
     units.forEach(u => { if (u.hp > 0 && u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + Math.round(u.regen * HPACE)); });
@@ -172,9 +192,9 @@ export function createBattle({ hero, allies, foes, mods = {}, spell, potion = fa
         const tgt = (taunter.length && Math.random() < (taunter[0] === H && T.bgTaunt ? .55 : .4) ? taunter[0] : null) || (u.side === 1 ? (pool.includes(foeHeal) ? foeHeal : null) : st.focus ? foeHeal : null) || pool.sort((a, b) => a.hp - b.hp)[0];
         if (u === H && T.bgDragon && !st.dragon) { st.dragon = true; tgt.stun = Math.max(tgt.stun, 1); say(`Souffle du dragon : ${tgt.name} est étourdi.`, 'spell'); }
         if (u === H && T.bgWind && round === 1) hit(u, tgt, .5);   // Fureur des vents : un coup de plus au premier tour
-        if (u.hero && u.cls === 'warrior' && u.acts % 3 === 0) hit(u, tgt, 1.6);
-        else if (u.hero && u.cls === 'rogue' && u.acts % 3 === 0) hit(u, tgt, 1.2, true);
-        else hit(u, tgt, smite);
+        const op = !!u.set?.open && !u.opened, thp = tgt.hp;   // set : le premier coup de la scène est critique
+        const n = u.hero && u.cls === 'warrior' && u.acts % 3 === 0 ? hit(u, tgt, 1.6, op) : u.hero && u.cls === 'rogue' && u.acts % 3 === 0 ? hit(u, tgt, 1.2, true) : hit(u, tgt, smite, op);
+        if (op && (n || tgt.hp < thp)) { u.opened = 1; say2(u, 'open', u === H ? 'tu ouvres par un coup critique.' : `${u.name} ouvre par un coup critique.`); }
         if (u.fx.includes('chain')) { const e2 = side(1 - u.side).find(e => e !== tgt); if (e2) hit({ ...u, fx: [], hero: false, name: u.name, atk: u.atk * .4 }, e2); }
         if (u.fx.includes('pet') && side(1 - u.side).length) hit({ ...u, fx: [], hero: false, name: `Le familier de ${u.name}`, atk: u.atk * .3, crit: .1 }, side(1 - u.side)[0]);
         if (u.hero && u.cls === 'hunter' && side(1 - u.side).length) hit({ ...u, hero: false, name: 'Ton familier', atk: u.atk * .3, crit: .1 }, tgt.hp > 0 ? tgt : side(1 - u.side)[0]);
