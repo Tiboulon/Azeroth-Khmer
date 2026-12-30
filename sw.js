@@ -2,14 +2,14 @@
 // fichiers qui ont changé, vérifiés un par un), puis prend la place de l'ancienne d'un seul coup : jamais un mélange des deux.
 // La page (js/update.js) choisit le bon moment. VERSION : tools/changelog.py. La liste entre les repères : tools/build.mjs.
 // On n'efface que nos propres caches (azk-…) : les applis du Jardin partagent la même adresse.
-const VERSION = 'azk-0.155.0';
+const VERSION = 'azk-0.155.1';
 /*<*/
-const BUILD = '537ce6fe17a3';
+const BUILD = 'a395de324f99';
 const CORE = {
   'css/app.css': 'e9ae5be55539',
-  'dist/app.js': '357ed0121f3c',
+  'dist/app.js': '02feb3b9ced8',
   'dist/data.json': 'f1271839f9b5',
-  'data/changelog.json': '1052c49c4f19',
+  'data/changelog.json': 'be62eba64d3a',
   'manifest.webmanifest': 'ea57b5870162',
   'fonts/almendra-latin-700-normal.woff2': 'aba0c79c81c2',
   'fonts/battambang-khmer-400-normal.woff2': 'f80dc2beba46',
@@ -42,7 +42,7 @@ const CORE = {
   'img/race/rock.webp': 'aacb74b4341e',
   'img/race/soir.webp': 'ba44100a4be3',
   'img/race/tree.webp': 'ac992f97d375',
-  'index.html': '04268e592379'
+  'index.html': 'e21d69dfa931'
 };
 const LAZY = {
   'img/mounts/angkor-A-p.webp': 'c23e0f4853a3',

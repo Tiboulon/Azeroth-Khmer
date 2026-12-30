@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.155.1 — Les timbres des lettres perdues
+*30 décembre 2026*
+
+- Lettres perdues : chaque lettre livrée donne maintenant son timbre, à toutes les tournées. Avant, seule la première tournée du jour comptait, et les suivantes ne laissaient rien dans l'album.
+- Le timbre est gardé dès que la lettre est remise, même si tu t'arrêtes avant la question.
+- Une lettre déjà lue ne revient plus tant qu'il en reste une à découvrir.
+- Lettre noire : tu peux écarter des visages pendant que Malown parle.
+
 ## 0.155.0 — Un visage par boss, et le Carnet continue
 *30 décembre 2026*
 
