@@ -6,6 +6,7 @@ import { D, me, saveLocal, levelOf, unitDone, unitUnlocked, questDone, eliteDone
 import { $, $$, esc, sfx, modal, speak, hasAudio, translit } from './core.js';
 import { souvCount } from './souvenirs.js';
 import { peCount, peAll } from './pe.js';
+import { mailCount } from './facteur.js';
 import { icon } from './icons.js';
 import { frame, shut, CGRAND, cgrandN } from './craft.js';
 import { TIERS, memSolid, memCount } from './mem.js';
@@ -74,6 +75,7 @@ function savoir(c) {
     G('Mots du lexique', [], { bar: [W[0], W[1]], pts: Math.round(W[1] / 10), col: '#7fb8ff', how: 'Les mots des quêtes terminées.' }),
     G('Fiches de grammaire', [], { bar: [P.filter(p => gramGot(c, p)).length, P.length], pts: P.length, col: '#c9a0ff', how: 'Une fiche s\'ouvre avec sa quête.' }),
     peAll() && G('Productions écrites', [], { bar: [peCount(c)[0], peAll()], pts: peAll() * 3, col: '#8fd9b2', how: 'Les quêtes d\'une unité finies, écris son texte. Il se range dans ton Carnet.' }),
+    D.mailbag && G('Lettres perdues', [], { bar: mailCount(c).slice(0, 2), pts: mailCount(c)[1], col: '#f0c46a', how: 'Auberge ou taverne niveau 3 : livre une lettre perdue pour gagner son timbre.' }),
     D.souv && G('Souvenirs d\'Azeroth', [], { bar: souvCount(c), pts: souvCount(c)[1], col: '#9db8d0', how: 'Finis des quêtes : certains personnages se confient.' }),
     tips.length && G(c.faction === 'H' ? 'Carnet de la Horde' : 'Carnet de l\'Alliance', [], { bar: [tips.filter(k => c.tips?.[k]).length, tips.length], pts: tips.length, col: '#e8d3a0', how: 'Accepte les quêtes pour lire les encadrés de ton peuple.' })].filter(Boolean);
 }

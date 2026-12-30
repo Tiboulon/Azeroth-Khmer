@@ -1,13 +1,14 @@
 // Les Lettres perdues (auberge, niveau 3), à la place de la rumeur du jour : le sac du facteur est tombé à l'eau, les adresses sont effacées.
 // Six clients, une lettre : on écoute des rumeurs en khmer, on écarte les visages, on remet la lettre. Se tromper de client brise un sceau.
-// Chaque lettre livrée se lit, et donne un timbre, à toutes les tournées ; le jeton et la pleine XP, une fois par jour. Une tournée sans sceau brisé fait venir le Postier Malown et ses lettres noires.
-// Données : data/wow/courrier.json (D.mailbag). Dessins : js/postart.js. État : c.mail = { st: { id: 1 trouvé, 2 oblitéré }, pk, pb : paliers reçus, n : lettres livrées, vu : { id: numéro de la dernière lecture } }.
+// Chaque lettre livrée se lit, et donne un timbre. Trois tournées par jour (TOURS) ; le jeton et la pleine XP, à la première seulement.
+// L'album : huit séries de douze timbres (D.mailbag.series), et une page de légende derrière chaque lettre (note). Une tournée sans sceau brisé fait venir le Postier Malown et ses lettres noires.
+// Données : data/wow/courrier.json (D.mailbag). Dessins : js/postart.js. État : c.mail = { st: { id: 1 trouvé, 2 oblitéré }, pk, pb : paliers reçus, n : lettres livrées, vu : { id: numéro de la dernière lecture }, sr : { série : récompense reçue } }.
 import { $in as $, $$in as $$, esc, shuffle, modal, sfx, speak, translit, voiceEnd, hasAudio } from './core.js';
-import { D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, xpf, bLevel, unitDone } from './game.js';
+import { D, saveLocal, levelOf, modeOf, money, copperMult, giveMats, xpf, bLevel, unitDone, giveTokens } from './game.js';
 import { icon } from './icons.js';
 import { frame, shut } from './craft.js';
 import { portrait } from './portraits.js';
-import { canonBtn } from './canon.js';
+import { canonBtn, canonBox } from './canon.js';
 import { guest, thingPic, envelope, seal, postman, stamp, SHIRT } from './postart.js';
 
 let UI = {};
@@ -23,6 +24,11 @@ const s_ = n => n > 1 ? 's' : '';
 const nWhite = () => X().letters.filter(l => !l.black), nBlack = () => X().letters.filter(l => l.black);
 export const mailOf = c => c.mail = c.mail || { st: {}, pk: 0, pb: 0, n: 0 };
 const got = (c, black) => (black ? nBlack() : nWhite()).filter(l => mailOf(c).st[l.id]).length;
+export const TOURS = 3, SERIES_TK = 2;
+const serie = id => X().series.find(z => z.id === id), ofS = id => nWhite().filter(l => l.s === id), gotS = (c, id) => ofS(id).filter(l => mailOf(c).st[l.id]).length;
+const no = l => (l.black ? nBlack() : ofS(l.s)).indexOf(l) + 1;   // le numéro du timbre dans sa série
+const old = l => !!serie(l.s)?.order, note = l => l.note ? canonBox(l.note.k, `<p>${esc(l.note.t.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'))}</p>`) : '', dest = l => l.to ? `<em class="pstto">${esc(l.to)}</em>` : '';
+export const mailCount = c => [got(c), nWhite().length, got(c, 1), nBlack().length];
 export const mailOn = c => bLevel(c, 'inn') >= 3 && !!X();
 export const mailTitles = c => X() && c.mail ? [...X().miles.slice(0, c.mail.pk || 0), ...X().mblack.slice(0, c.mail.pb || 0)].filter(m => m.title).map(m => m.title) : [];
 const maxSeals = c => 3 + (X().miles.slice(0, mailOf(c).pk).some(m => m.seal) ? 1 : 0);
@@ -63,52 +69,65 @@ export function puzzle(c, lv, lo = 3, hi = 4, extra = 2) {
 
 /* ---------- L'entrée : le facteur, l'album ---------- */
 export function mailView(c) {
-  const m = mailOf(c), d = UI.daily(c), W = X().man[c.faction], hello = pick(X().say.hello), nw = got(c), all = nWhite().length, nb = got(c, 1), nx = X().miles[m.pk], back = () => { shut(); UI.building(); };
+  const m = mailOf(c), d = UI.daily(c), W = X().man[c.faction], hello = UI.tours(c) >= TOURS ? X().say.done[0] : pick(X().say.hello), nw = got(c), all = nWhite().length, nb = got(c, 1), nx = X().miles[m.pk], t = UI.tours(c), empty = t >= TOURS, back = () => { shut(); UI.building(); };
   frame(G, 'Les lettres perdues', `<div class="pstin">${postman(W.info, W.name)}<button class="mbub" data-hi>${line(c, hello)}<i>${bare('speaker', '#7a5f36', 17)}</i></button></div>
-    <p data-ui>Trois lettres, trois inconnus. Écoute les rumeurs de la salle, écarte ceux qui ne correspondent pas, et remets chaque lettre à la bonne personne.</p>
+    ${empty ? `<p data-ui>Trois tournées, c'est fini pour aujourd'hui. Le facteur revient demain avec un sac plein. En attendant, tes lettres se relisent dans l'album.</p>` : `<p data-ui>Trois lettres, trois inconnus. Écoute les rumeurs de la salle, écarte ceux qui ne correspondent pas, et remets chaque lettre à la bonne personne.</p>
     <button class="btn block" data-go>${d ? 'Partir en tournée' : 'Repartir en tournée'}</button>
-    <p class="small muted center">${d ? 'Un timbre par lettre, et un jeton de bataille à ★★ ou plus.' : 'Un timbre par lettre, comme toujours. Le jeton et la pleine XP reviennent demain.'}</p>
+    <p class="small muted center">Tournée ${t + 1} sur ${TOURS} aujourd'hui · un timbre par lettre${d ? ', et un jeton de bataille à ★★ ou plus.' : '. Le jeton et la pleine XP reviennent demain.'}</p>`}
     <button class="crybar" data-album>${bare('letter', '#f0c46a', 34)}<span class="grow"><b>L'album de timbres</b><span class="small muted">${nw} sur ${all}${nb ? ` · ${nb} lettre${s_(nb)} noire${s_(nb)}` : ''}${nx ? ` · à ${nx.n} : ${esc(nx.txt)}` : ''}</span></span><i class="chev">›</i></button>
-    <details class="small mrules"><summary>Les règles</summary><ul class="how"><li>Chaque rumeur est vraie. Touche un visage pour l'écarter, touche-le encore pour le remettre.</li><li>Moins tu écoutes de rumeurs, plus la lettre rapporte d'étoiles. Mais tu peux toujours en demander une de plus.</li><li>Une lettre remise à la mauvaise personne brise un sceau. Tu en as ${maxSeals(c)} pour toute la tournée.</li><li>Trois lettres livrées sans briser un seul sceau : quelqu'un d'autre pourrait te confier une lettre…</li><li>Réussis la question de la lettre : son timbre est oblitéré d'or.</li></ul></details><p class="center">${canonBtn('mail', '', '', { label: 'Canon ou inventé ?' })}</p>`, back);
+    <details class="small mrules"><summary>Les règles</summary><ul class="how"><li>Chaque rumeur est vraie. Touche un visage pour l'écarter, touche-le encore pour le remettre.</li><li>Moins tu écoutes de rumeurs, plus la lettre rapporte d'étoiles. Mais tu peux toujours en demander une de plus.</li><li>Une lettre remise à la mauvaise personne brise un sceau. Tu en as ${maxSeals(c)} pour toute la tournée.</li><li>Trois lettres livrées sans briser un seul sceau : quelqu'un d'autre pourrait te confier une lettre…</li><li>Réussis la question de la lettre : son timbre est oblitéré d'or.</li><li>${TOURS} tournées par jour. Une série complète, soit douze timbres, rapporte ${SERIES_TK} jetons de bataille.</li></ul></details><p class="center">${canonBtn('mail', '', '', { label: 'Canon ou inventé ?' })}</p>`, back);
   const man = 'm'; $('[data-hi]').onclick = () => speak(hello.km, { voice: man }); setTimeout(() => $('[data-hi]') && speak(hello.km, { voice: man }), 350);
-  $('[data-go]').onclick = () => tour(c); $('[data-album]').onclick = () => album(c, () => mailView(c));
+  if (!empty) $('[data-go]').onclick = () => tour(c); $('[data-album]').onclick = () => album(c, () => mailView(c));
 }
+const cells = (c, L) => `<div class="pstal">${L.map(l => { const st = mailOf(c).st[l.id], w = st ? esc(fac(c, l.from)) : ''; return `<button data-l="${l.id}" ${st ? '' : 'disabled'} aria-label="${w || 'Timbre pas encore trouvé'}">${stamp(l, no(l), st)}</button>`; }).join('')}</div>`;
+const wireCells = c => $$('[data-l]').forEach(b => b.onclick = () => reread(c, X().letters.find(x => x.id === b.dataset.l)));
 export function album(c, back) {
-  const m = mailOf(c), A = nWhite(), B = nBlack(), cell = (l, n) => `<button data-l="${l.id}" ${m.st[l.id] ? '' : 'disabled'} aria-label="${m.st[l.id] ? esc(fac(c, l.from)) : 'Timbre pas encore trouvé'}">${stamp(l, n, m.st[l.id])}</button>`, seen = B.some(l => m.st[l.id]);
-  const mile = (L, k, n) => L.map((x, i) => `<li class="${i < k ? 'on' : ''}"><b>${x.n}</b><span>${esc(x.txt)}</span>${i < k ? '<em>✓</em>' : n >= x.n ? '' : `<small>encore ${x.n - n}</small>`}</li>`).join('');
-  frame(G, 'L\'album de timbres', `<p class="small muted center">Touche un timbre pour relire sa lettre. Une étoile d'or : tu as réussi la question.</p><div class="pstal">${A.map((l, i) => cell(l, i + 1)).join('')}</div><ul class="pstmi">${mile(X().miles, m.pk, got(c))}</ul>
-    <h3 class="stt">Les lettres noires</h3>${seen ? '' : '<p class="small muted center">Une tournée sans briser un seul sceau les fera apparaitre.</p>'}<div class="pstal">${B.map((l, i) => cell(l, i + 1)).join('')}</div>${seen ? `<ul class="pstmi">${mile(X().mblack, m.pb, got(c, 1))}</ul>` : ''}`, back);
-  $$('[data-l]').forEach(b => b.onclick = () => { const l = X().letters.find(x => x.id === b.dataset.l); reread(c, l); });
+  const m = mailOf(c), nw = got(c), nb = got(c, 1), here = () => album(c, back), B = nBlack();
+  const mile = (L, k, n) => `<ul class="pstmi">${L.map((x, i) => `<li class="${i < k ? 'on' : ''}"><b>${x.n}</b><span>${esc(x.txt)}</span>${i < k ? '<em>✓</em>' : n >= x.n ? '' : `<small>encore ${x.n - n}</small>`}</li>`).join('')}</ul>`;
+  frame(G, 'L\'album de timbres', `<div class="pstsum"><b>${nw}</b><span>timbre${s_(nw)} sur ${nWhite().length}</span><i><u style="width:${nw / nWhite().length * 100}%"></u></i></div>
+    ${X().series.map(z => { const n = gotS(c, z.id); return `<button class="pstsr ${n >= 12 ? 'full' : ''}" data-s="${z.id}">${bare(z.icon, n ? '#f0c46a' : '#8a7a64', 34)}<span class="grow"><b>${esc(z.t)}</b><i><u style="width:${n / 12 * 100}%"></u></i></span><em>${n >= 12 ? '✓' : `${n}/12`}</em></button>`; }).join('')}
+    <button class="pstsr bk" data-s="str">${bare('mailbox', nb ? '#a9c4d4' : '#6a7a88', 34)}<span class="grow"><b>Les lettres noires</b><i><u style="width:${nb / B.length * 100}%"></u></i></span><em>${nb >= B.length ? '✓' : `${nb}/${B.length}`}</em></button>
+    <h3 class="stt">Les cadeaux du facteur</h3>${mile(X().miles, m.pk, nw)}${nb ? `<h3 class="stt">Les cadeaux de Malown</h3>${mile(X().mblack, m.pb, nb)}` : ''}`, back);
+  $$('[data-s]').forEach(b => b.onclick = () => page(c, b.dataset.s, here));
 }
-const reread = (c, l) => { const p = modal(`<div class="pstlt ${l.black ? 'bk' : ''}"><b>${esc(fac(c, l.from))}</b>${l.lines.map((x, i) => `<button class="pstln" data-ln="${i}">${line(c, x)}</button>`).join('')}</div><p class="small muted center">Touche une phrase pour l'écouter.</p>`, [{ t: 'Ranger' }]); document.querySelectorAll('.modal-bg [data-ln]').forEach(b => b.onclick = () => speak(l.lines[+b.dataset.ln].km, { voice: l.v })); return p; };
+function page(c, id, back) {
+  const z = serie(id), L = z ? ofS(id) : nBlack(), n = L.filter(l => mailOf(c).st[l.id]).length;
+  frame(z ? G : GB, z ? z.t : 'Les lettres noires', `<p class="center">${esc(z ? z.sub : n ? 'Le courrier de Stratholme, que personne n\'attendait plus.' : 'Une tournée sans briser un seul sceau les fera apparaitre.')}</p>${cells(c, L)}
+    <p class="small muted center">${n ? 'Touche un timbre pour relire sa lettre et sa légende. Une étoile d\'or : tu as réussi la question.' : ''}</p>${z ? `<p class="small muted center">${n >= 12 ? `Série complète : ${SERIES_TK} jetons de bataille reçus.` : `Série complète : ${SERIES_TK} jetons de bataille.`}</p>` : ''}`, back);
+  wireCells(c);
+}
+const reread = (c, l) => { const p = modal(`<div class="pstlt ${l.black ? 'bk' : ''}"><b>${esc(fac(c, l.from))}</b>${dest(l)}${l.lines.map((x, i) => `<button class="pstln" data-ln="${i}">${line(c, x)}</button>`).join('')}</div><p class="small muted center">Touche une phrase pour l'écouter.</p>${note(l)}`, [{ t: 'Ranger' }]); document.querySelectorAll('.modal-bg [data-ln]').forEach(b => b.onclick = () => speak(l.lines[+b.dataset.ln].km, { voice: l.v })); return p; };
 
 /* ---------- La tournée ---------- */
 async function tour(c) {
   const m = mailOf(c), daily = UI.daily(c), lv = mailLevel(c), R = window.__azkMail = { seals: maxSeals(c), max: maxSeals(c), broke: 0, stars: [], won: [], out: false, daily, lv, i: 0 };
   const quit = async () => { const k = await modal('<h2>Rendre le sac ?</h2><p>La tournée s\'arrête là. Les lettres déjà livrées comptent.</p>', [{ t: 'Rendre le sac', c: 'ghost' }, { t: 'Continuer' }]); if (k === 0 && !R.out) { R.out = true; R.quit = 1; finish(); } };
   R.ask = quit;
-  // d'abord les lettres jamais lues ; ensuite celles qu'on a lues il y a le plus longtemps, avec une question ratée à revoir par tournée
-  const vu = l => m.vu?.[l.id] || 0, order = L => { const o = shuffle(L), old = o.filter(l => m.st[l.id]).sort((a, b) => vu(a) - vu(b)), ko = old.find(l => m.st[l.id] === 1); return [...o.filter(l => !m.st[l.id]), ...(ko ? [ko] : []), ...old.filter(l => l !== ko)]; }, B = order(nWhite()).slice(0, 3);
+  // trois séries différentes : une lettre jamais lue dans chacune (la suivante, quand la série raconte une histoire), à son niveau de khmer.
+  // Tout est lu ? celles d'il y a le plus longtemps, avec une question ratée à revoir.
+  const vu = l => m.vu?.[l.id] || 0, again = L => { const o = shuffle(L).filter(l => m.st[l.id]).sort((a, b) => vu(a) - vu(b)), ko = o.find(l => m.st[l.id] === 1); return ko ? [ko, ...o.filter(l => l !== ko)] : o; };
+  const fresh = shuffle(X().series).map(z => { const L = ofS(z.id).filter(l => !m.st[l.id]); return z.order ? L[0] : shuffle(L.filter(l => l.lv <= lv))[0] || L[0]; }).filter(Boolean), rest = shuffle(nWhite().filter(l => !m.st[l.id] && !fresh.includes(l) && !old(l)));
+  const B = [...fresh.filter(l => l.lv <= lv), ...rest.filter(l => l.lv <= lv), ...fresh.filter(l => l.lv > lv), ...rest.filter(l => l.lv > lv), ...again(nWhite())].slice(0, 3);
   for (R.i = 0; R.i < 3 && R.seals > 0; R.i++) { await round(c, R, B[R.i], R.i === 2 ? Math.min(3, lv + 1) : lv); if (R.out) return; }
-  if (!R.broke && R.seals > 0 && R.won.length === 3) { const b = nBlack().find(l => !m.st[l.id]) || order(nBlack())[0]; if (await dark(c, R)) { R.black = true; R.seals = R.max = 2; await round(c, R, b, Math.min(3, lv + 1)); if (R.out) return; } }
+  if (!R.broke && R.seals > 0 && R.won.length === 3) { const b = nBlack().find(l => !m.st[l.id]) || again(nBlack())[0]; if (await dark(c, R)) { R.black = true; R.seals = R.max = 2; await round(c, R, b, Math.min(3, lv + 1)); if (R.out) return; } }
   if (!R.out) { R.out = true; finish(); }
 
   // le fantôme n'apparait qu'aux tournées sans faute
   async function dark() {
     const W = X().ghost, l = X().say.dark[0]; sfx('shadow');
-    const p = new Promise(r => { frame(GB, 'Une lettre noire', `<div class="pstin dk">${postman(W.info, W.name, true)}<button class="mbub" data-hi>${line(c, l)}<i>${bare('speaker', '#7a5f36', 17)}</i></button></div><p><b>${esc(W.name)}</b> portait le courrier de Stratholme. Six lettres ne sont jamais arrivées, et quelqu'un, dans cette salle, attend encore la sienne.</p><p class="small">Il n'aime pas qu'on aille trop vite : après chaque rumeur, il remet debout un visage que tu avais écarté. À toi de t'en souvenir. Deux sceaux seulement. Si tu échoues, tu ne perds rien.</p><button class="btn block" data-y>Prendre la lettre noire</button><button class="btn ghost block" data-n style="margin-top:8px">Rentrer se réchauffer</button>`, () => r(false)); $('[data-y]').onclick = () => r(true); $('[data-n]').onclick = () => r(false); $('[data-hi]').onclick = () => speak(l.km, { voice: 'm' }); });
+    const p = new Promise(r => { frame(GB, 'Une lettre noire', `<div class="pstin dk">${postman(W.info, W.name, true)}<button class="mbub" data-hi>${line(c, l)}<i>${bare('speaker', '#7a5f36', 17)}</i></button></div><p><b>${esc(W.name)}</b> portait le courrier de Stratholme. ${nBlack().length === 12 ? 'Douze' : nBlack().length} lettres ne sont jamais arrivées, et quelqu'un, dans cette salle, attend encore la sienne.</p><p class="small">Il n'aime pas qu'on aille trop vite : après chaque rumeur, il remet debout un visage que tu avais écarté. À toi de t'en souvenir. Deux sceaux seulement. Si tu échoues, tu ne perds rien.</p><button class="btn block" data-y>Prendre la lettre noire</button><button class="btn ghost block" data-n style="margin-top:8px">Rentrer se réchauffer</button>`, () => r(false)); $('[data-y]').onclick = () => r(true); $('[data-n]').onclick = () => r(false); $('[data-hi]').onclick = () => speak(l.km, { voice: 'm' }); });
     setTimeout(() => $('[data-y]') && speak(l.km, { voice: 'm' }), 500); return p;
   }
   function finish() {
     const n = R.stars.length ? R.stars.reduce((a, b) => a + b, 0) : 0, W = R.won.filter(l => !l.black).length, stars = !W ? 0 : n >= 8 ? 3 : n >= 5 ? 2 : 1, L = levelOf(c.xp).level, bl = R.won.find(l => l.black);
     const cp = Math.round((40 + L * 4) * W * (daily ? 1 : .4) * copperMult(c)) + (bl ? Math.round((80 + L * 6) * (daily ? 1 : .4) * copperMult(c)) : 0); c.copper += cp;
-    const G2 = []; { const step = (list, k, have) => { while (m[k] < list.length && have >= list[m[k]].n) { const x = list[m[k]++]; if (x.mats) giveMats(c, x.mats); G2.push(x); } }; step(X().miles, 'pk', got(c)); step(X().mblack, 'pb', got(c, 1)); }
+    const G2 = []; { const step = (list, k, have) => { while (m[k] < list.length && have >= list[m[k]].n) { const x = list[m[k]++]; if (x.mats) giveMats(c, x.mats); G2.push({ t: 'L\'album', txt: x.txt }); } }; step(X().miles, 'pk', got(c)); step(X().mblack, 'pb', got(c, 1)); X().series.forEach(z => { if (!m.sr?.[z.id] && gotS(c, z.id) >= 12) { (m.sr ||= {})[z.id] = 1; const k = giveTokens(c, SERIES_TK); G2.push({ t: 'Série complète', txt: `${z.t}${k ? ` · ${k} jeton${s_(k)} de bataille` : ''}` }); } }); }
     const out = UI.finish(c, { stars, daily, letters: R.won.length }); saveLocal(); const W2 = X().man[c.faction], l = X().say[stars ? 'done' : 'lost'][0]; sfx(stars > 1 ? 'win' : stars ? 'loot' : 'ko');
     frame(G, stars ? 'Fin de la tournée' : 'Les sceaux sont brisés', `<div class="pstin sm">${postman(W2.info, W2.name)}<button class="mbub" data-hi>${line(c, l)}<i>${bare('speaker', '#7a5f36', 17)}</i></button></div>
       <div class="bigstars">${[1, 2, 3].map(i => `<i class="${i <= stars ? 'on' : ''}" style="--i:${i}">★</i>`).join('')}</div>
       <p class="center"><b>${R.won.length}</b> lettre${s_(R.won.length)} livrée${s_(R.won.length)}${R.broke ? ` · ${R.broke} sceau${R.broke > 1 ? 'x' : ''} brisé${s_(R.broke)}` : R.won.length ? ' · aucun sceau brisé' : ''}</p>
-      ${R.won.length ? `<div class="pstal few">${R.won.map(w => stamp(w, (w.black ? nBlack() : nWhite()).indexOf(w) + 1, m.st[w.id])).join('')}</div>` : ''}
-      ${G2.map(x => `<div class="flawless mmile">${bare('letter', '#ffd24a', 24)} <b>L'album :</b> ${esc(x.txt)}</div>`).join('')}
+      ${R.won.length ? `<div class="pstal few">${R.won.map(w => stamp(w, no(w), m.st[w.id])).join('')}</div>` : ''}
+      ${G2.map(x => `<div class="flawless mmile">${bare('letter', '#ffd24a', 24)} <b>${x.t} :</b> ${esc(x.txt)}</div>`).join('')}
       <div class="panel rgain"><div class="row"><b class="xpg">${out.gain}</b><span class="grow"></span><b>${money(cp)}</b></div>${out.html}</div>
       <button class="btn block" data-n>Continuer</button><button class="btn ghost block" data-a style="margin-top:8px">Voir l'album</button>`, () => { shut(); UI.building(); });
     $('[data-hi]').onclick = () => speak(l.km, { voice: 'm' }); setTimeout(() => $('[data-n]') && speak(l.km, { voice: 'm' }), 600); $('[data-n]').onclick = () => { shut(); UI.building(); }; $('[data-a]').onclick = () => album(c, () => { shut(); UI.building(); });
@@ -172,9 +191,9 @@ async function round(c, R, letter, lv) {
 
 /* ---------- La lettre ouverte : la lire, répondre, le timbre ---------- */
 async function read(c, R, l, W, st, recap, wireRc) {
-  const H = hard(c), q = H ? l.ku.q : l.q, all = H ? l.ku.opts : l.opts, O = shuffle(all), m = mailOf(c), n = (l.black ? nBlack() : nWhite()).indexOf(l) + 1;
-  frame(l.black ? GB : G, l.black ? 'La lettre noire' : 'La lettre', `<div class="pstwho sm"><span class="pstcd">${guest(W)}</span><p><span class="pstxs">${[1, 2, 3].map(i => `<i class="${i <= st ? 'on' : ''}">★</i>`).join('')}</span><br><span data-ui>« Lis-la-moi, s'il te plait ! »</span></p></div>
-    <div class="pstlt ${l.black ? 'bk' : ''}">${l.lines.map((x, i) => `<button class="pstln" data-ln="${i}">${kml(c, x.km)}<small hidden></small></button>`).join('')}<b class="sig">${esc(fac(c, l.from))}</b></div>
+  const H = hard(c), q = H ? l.ku.q : l.q, all = H ? l.ku.opts : l.opts, O = shuffle(all), m = mailOf(c), n = no(l);
+  frame(l.black ? GB : G, l.black ? 'La lettre noire' : 'La lettre', `<div class="pstwho sm"><span class="pstcd">${guest(W)}</span><p><span class="pstxs">${[1, 2, 3].map(i => `<i class="${i <= st ? 'on' : ''}">★</i>`).join('')}</span><br><span data-ui>${l.black || old(l) ? '« Cette lettre a dormi des années dans le sac. Lis-la-moi ! »' : '« Lis-la-moi, s\'il te plait ! »'}</span></p></div>
+    <div class="pstlt ${l.black ? 'bk' : ''}">${dest(l)}${l.lines.map((x, i) => `<button class="pstln" data-ln="${i}">${kml(c, x.km)}<small hidden></small></button>`).join('')}<b class="sig">${esc(fac(c, l.from))}</b></div>
     <p class="pstq ${H ? 'km' : ''}">${esc(q)}</p><div class="pstop">${O.map((o, i) => `<button class="opt ${H ? 'km' : ''}" data-o="${i}">${esc(o)}</button>`).join('')}</div><div class="pstend"></div>`, () => R.ask());
   $('.cro').classList.add('pst'); if (l.black) $('.cro').classList.add('dk'); R.ans = O.indexOf(all[0]); let tok = 0;
   const say = async () => { const t = ++tok; for (let i = 0; i < l.lines.length; i++) { if (t !== tok || !$('.pstlt')) return; $$('.pstln').forEach((e, j) => e.classList.toggle('on', j === i)); speak(l.lines[i].km, { voice: l.v }); await voiceEnd(500); await wait(180); } $$('.pstln').forEach(e => e.classList.remove('on')); };
@@ -182,7 +201,7 @@ async function read(c, R, l, W, st, recap, wireRc) {
   const ok = await new Promise(r => $$('[data-o]').forEach(b => b.onclick = () => { const y = O[+b.dataset.o] === all[0]; $$('[data-o]').forEach(x => { x.disabled = true; }); b.classList.add(y ? 'ok' : 'ko'); if (!y) $$('[data-o]')[R.ans].classList.add('ok'); sfx(y ? 'ok' : 'ko'); r(y); })); if (R.out) return;
   if (!H) $$('.pstln small').forEach((e, i) => { e.hidden = false; e.textContent = l.lines[i].fr.replace(/ ([!?])/g, '\u00a0$1'); });
   const had = R.had, nw = m.st[l.id] = Math.max(had, ok ? 2 : 1); saveLocal();
-  $('.pstend').innerHTML = `${`<div class="pstgot"><span class="slam">${stamp(l, n, nw)}</span><p><b>${!had ? 'Un nouveau timbre\u00a0!' : nw > had ? 'Ton timbre est oblitéré d\'or\u00a0!' : 'Tu avais déjà ce timbre.'}</b><br><span class="small muted">${ok ? 'Question réussie : une étoile d\'or.' : 'La question te vaudra une étoile d\'or une prochaine fois.'}</span></p></div>`}${recap}<button class="btn block" data-n>${R.black || R.i >= 2 || R.seals < 1 ? 'Continuer' : 'Lettre suivante'}</button>`;
+  $('.pstend').innerHTML = `${`<div class="pstgot"><span class="slam">${stamp(l, n, nw)}</span><p><b>${!had ? 'Un nouveau timbre\u00a0!' : nw > had ? 'Ton timbre est oblitéré d\'or\u00a0!' : 'Tu avais déjà ce timbre.'}</b><br><span class="small muted">${ok ? 'Question réussie : une étoile d\'or.' : 'La question te vaudra une étoile d\'or une prochaine fois.'}</span></p></div>`}${note(l)}${recap}<button class="btn block" data-n>${R.black || R.i >= 2 || R.seals < 1 ? 'Continuer' : 'Lettre suivante'}</button>`;
   setTimeout(() => sfx('stamp'), 260); wireRc(); $('.pstend').scrollIntoView({ block: 'end', behavior: 'smooth' });
   await new Promise(r => { $('[data-n]').onclick = r; }); tok++; R.tok = tok;
 }

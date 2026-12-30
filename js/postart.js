@@ -56,9 +56,21 @@ export const postman = (info, name, ghost = false) => `<svg class="pstman ${ghos
 /* ---------- Les timbres ---------- */
 const num = '០១២៣៤៥៦៧៨៩';
 const perf = (() => { let d = 'M4 4'; const n = 9, m = 11, w = 92 / n, h = 116 / m; for (let i = 0; i < n; i++) d += `h${(w * .22).toFixed(2)}a${(w * .28).toFixed(2)} ${(w * .28).toFixed(2)} 0 0 0 ${(w * .56).toFixed(2)} 0h${(w * .22).toFixed(2)}`; for (let i = 0; i < m; i++) d += `v${(h * .22).toFixed(2)}a${(h * .28).toFixed(2)} ${(h * .28).toFixed(2)} 0 0 0 0 ${(h * .56).toFixed(2)}v${(h * .22).toFixed(2)}`; for (let i = 0; i < n; i++) d += `h${(-w * .22).toFixed(2)}a${(w * .28).toFixed(2)} ${(w * .28).toFixed(2)} 0 0 0 ${(-w * .56).toFixed(2)} 0h${(-w * .22).toFixed(2)}`; for (let i = 0; i < m; i++) d += `v${(-h * .22).toFixed(2)}a${(h * .28).toFixed(2)} ${(h * .28).toFixed(2)} 0 0 0 0 ${(-h * .56).toFixed(2)}v${(-h * .22).toFixed(2)}`; return d + 'Z'; })();
+// Le décor du timbre : un motif par série, derrière le dessin (cadre utile : 12-88 × 12-92)
+const MOTIF = {
+  mon: 'M12 92V80l8 -14 7 14 8 -16 7 16 8 -14 8 14 7 -16 8 16 7 -14 8 14V92ZM12 12V22l8 12 7 -12 8 14 7 -14 8 12 8 -12 7 14 8 -14 7 12 8 -12V12Z',
+  voy: 'M12 92Q30 62 48 74T88 56V92ZM12 40a8 8 0 0 1 14 -4a9 9 0 0 1 14 4ZM60 28a7 7 0 0 1 12 -3a8 8 0 0 1 13 3Z',
+  ann: 'M20 20H80V24H20ZM20 30H66V34H20ZM20 40H76V44H20ZM20 70H80V74H20ZM20 80H60V84H20Z',
+  lor: 'M12 92V58H18V52H22V58H28V40H25V34L34 20L43 34V40H40V66H60V40H57V34L66 20L75 34V40H72V58H78V52H82V58H88V92Z',
+  hor: 'M12 92V66L22 48H34L38 66 46 38H58L64 60 70 50H80L88 66V92ZM70 18a9 9 0 1 1 -.1 0Z',
+  elf: 'M12 92Q26 78 24 40Q14 34 12 24V12H88V22Q84 34 76 40Q74 78 88 92H70Q64 70 66 44Q58 30 50 30Q42 30 34 44Q36 70 30 92Z',
+  roi: 'M14 92V84H18V26H14V18H30V26H26V84H30V92ZM70 92V84H74V26H70V18H86V26H82V84H86V92ZM30 18H70V24Q50 36 30 24Z',
+  que: 'M20 92Q14 74 34 70T56 52T50 34T74 16L80 22Q62 30 64 40T62 64T40 80T34 92Z',
+  str: 'M12 92Q18 74 14 60Q26 68 26 80Q34 62 28 42Q46 56 44 78Q54 64 50 48Q66 60 62 80Q72 70 70 54Q84 68 80 80Q86 76 88 68V92Z'
+};
 // st : 0 pas encore trouvé, 1 trouvé, 2 oblitéré d'or (la question de la lettre a été réussie)
 export function stamp(L, n, st) {
   const c = L.col;
   if (!st) return `<span class="pstst no"><svg viewBox="0 0 100 124" aria-hidden="true"><path d="${perf}" fill="#241a13" stroke="#5a4632" stroke-width="1.500" stroke-dasharray="4 3"/></svg><i class="km">?</i></span>`;
-  return `<span class="pstst ${st > 1 ? 'or' : ''} ${L.black ? 'bk' : ''}"><svg viewBox="0 0 100 124" aria-hidden="true"><path d="${perf}" fill="${L.black ? '#c8d4dc' : '#fbf3de'}"/><path d="M12 12H88V112H12Z" fill="${c}"/><path d="M12 12H88V112H12Z" fill="#0b0806" opacity="${L.black ? .55 : .3}"/><circle cx="50" cy="56" r="33" fill="#fff" opacity=".14"/><path d="M12 92H88V112H12Z" fill="#0b0806" opacity=".45"/></svg><i class="pic">${icon(L.icon, { frame: false, size: 40, color: L.black ? '#e8f2f8' : '#fff6dc' })}</i><i class="km nb">${String(n).replace(/\d/g, d => num[d])}</i>${st > 1 ? '<svg class="mark" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#ffd24a" stroke-width="3.400"><circle cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="21"/></g><path d="M40 27l4 8.500l9 1l-6.600 6.400l1.700 9.300l-8.100 -4.500l-8.100 4.500l1.700 -9.300l-6.600 -6.400l9 -1Z" fill="#ffd24a"/></svg>' : ''}</span>`;
+  return `<span class="pstst ${st > 1 ? 'or' : ''} ${L.black ? 'bk' : ''}"><svg viewBox="0 0 100 124" aria-hidden="true"><path d="${perf}" fill="${L.black ? '#c8d4dc' : '#fbf3de'}"/><path d="M12 12H88V112H12Z" fill="${c}"/><path d="M12 12H88V112H12Z" fill="#0b0806" opacity="${L.black ? .55 : .3}"/>${MOTIF[L.s] ? `<path d="${MOTIF[L.s]}" fill="#fff" opacity=".16"/>` : ''}<circle cx="50" cy="52" r="29" fill="#0b0806" opacity=".28"/><path d="M12 92H88V112H12Z" fill="#0b0806" opacity=".45"/></svg><i class="pic">${icon(L.icon, { frame: false, size: 40, color: L.black ? '#e8f2f8' : '#fff6dc' })}</i><i class="km nb">${String(n).replace(/\d/g, d => num[d])}</i>${st > 1 ? '<svg class="mark" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#ffd24a" stroke-width="3.400"><circle cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="21"/></g><path d="M40 27l4 8.500l9 1l-6.600 6.400l1.700 9.300l-8.100 -4.500l-8.100 4.500l1.700 -9.300l-6.600 -6.400l9 -1Z" fill="#ffd24a"/></svg>' : ''}</span>`;
 }

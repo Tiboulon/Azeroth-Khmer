@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.156.0 — Cent huit lettres perdues
+*30 décembre 2026*
+
+- **78 nouvelles lettres** : l'album passe de 30 à 108 timbres. Jaina écrit à Arthas, Illidan à Tyrande, Grom à Thrall, Magni à qui voudra l'aider… et un banquier se plaint de tes poissons.
+- **Huit séries de douze timbres**, plus les lettres noires. Trois d'entre elles racontent une histoire dans l'ordre : la chute de Lordaeron, la longue marche de la Horde, dix-mille ans d'elfes. Une série complète rapporte 2 jetons de bataille.
+- **La légende derrière chaque lettre** : après la question, tu découvres ce qui est vrai dans Warcraft, et ce qui est à nous.
+- À chaque tournée, trois lettres de trois séries différentes. Une lettre lue ne revient que lorsque tout l'album est lu.
+- **Trois tournées par jour**, plus une infinité. Toutes donnent leurs timbres ; le jeton et la pleine XP restent à la première.
+- Le registre de complétion compte maintenant les timbres.
+
 ## 0.155.1 — Les timbres des lettres perdues
 *30 décembre 2026*
 

@@ -18,7 +18,7 @@ import { mountPic, mountSprite } from './ride.js';
 import { marketCard, marketLink, marketOn, marketView, matN } from './market.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
-import { setMailUI, mailOn, mailView } from './facteur.js';
+import { setMailUI, mailOn, mailView, TOURS } from './facteur.js';
 import { setEffortUI, effortOn, effortView, effortCard, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack } from './effort.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
@@ -130,7 +130,7 @@ async function boot() {
     words: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('library'); $('[data-words]')?.click(); }, rumor: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('inn'); $('[data-rumor]')?.click(); } });
   setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine, good: c => jokerTick(c),
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
-  setMailUI({ daily: c => !dailyOf(c).rumor, finish: finishMail, building: () => { tab = 'bastion'; bpane = 'bld'; buildingView('inn'); } });
+  setMailUI({ daily: c => !dailyOf(c).rumor, tours: c => +dailyOf(c).rumor || 0, finish: finishMail, building: () => { tab = 'bastion'; bpane = 'bld'; buildingView('inn'); } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
   setProfUI({ ngFish: ngFishHTML, ngBook: ngBookHTML, wireNgBook, legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
@@ -1256,7 +1256,7 @@ function featureHTML(c, b) {
   if (f === 'inn') {
     const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = topped(c) ? 0 : r / lv.need;
     return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${xpf(r)} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
-      + `<div class="btiles">${mailOn(c) ? actTile('data-rumor', 'g_envelope', 'Les lettres perdues', d.rumor ? 'Tournée du jour faite · rejouer' : 'À qui sont-elles ? Écoute les rumeurs', { col: '#f0c46a' }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
+      + `<div class="btiles">${mailOn(c) ? actTile('data-rumor', 'g_envelope', 'Les lettres perdues', d.rumor >= TOURS ? 'Le sac est vide jusqu\'à demain' : d.rumor ? `Encore ${TOURS - d.rumor} tournée${TOURS - d.rumor > 1 ? 's' : ''} aujourd\'hui` : 'À qui sont-elles ? Écoute les rumeurs', { col: '#f0c46a' }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
@@ -1350,7 +1350,7 @@ async function finishWords(res) {
 }
 // Les lettres perdues (Auberge niv. 3, js/facteur.js) : la tournée du jour donne l'XP, un jeton à ★★ ou plus ; les suivantes, presque rien
 function finishMail(c, r) {
-  const d = dailyOf(c), first = r.daily; if (first && r.letters) d.rumor = 1; if (r.letters) mission(c, 'review');   // aucune lettre livrée : la tournée du jour reste à faire
+  const d = dailyOf(c), first = r.daily; if (r.letters) { d.rumor = (+d.rumor || 0) + 1; mission(c, 'review'); }   // aucune lettre livrée : la tournée ne compte pas
   const tk = first && r.stars >= 2 ? giveTokens(c, 1) : 0;
   const base = r.stars ? Math.round(sideXP(c, 'rumor', .04 * r.stars / 3, 15 * r.stars) * classBonus(c, { hasDlg: true, listen: 3 * r.letters, write: 0 }, 'review')) : 0, g = xpGain(c, base), up = addXP(c, base);
   if (up) { grantFree(c); setTimeout(() => { sfx('lvl'); toast(`Niveau ${levelOf(c.xp).level} !`); }, 900); }
