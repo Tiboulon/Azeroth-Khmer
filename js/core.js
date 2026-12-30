@@ -479,6 +479,15 @@ export function sfx(kind, delay = 0, pan = 0, vol = 1) {
   } catch { }
 }
 
+// Sons enregistrés (audio/fx/, fabriqués par tools/cris.py) : chargés à l'avance, puis joués comme un bruitage.
+// playFx rend la durée en secondes, ou 0 si le son n'est pas là (hors ligne la première fois) : l'appelant garde alors son bruitage.
+const FILES = {};
+export const loadFx = names => names.forEach(n => { FILES[n] = FILES[n] || (async () => { const A = audioCtx(), r = await fetch(`audio/fx/${n}.mp3`); if (!A || !r.ok) throw new Error(n); return FILES[n] = await A.decodeAudioData(await r.arrayBuffer()); })().catch(() => { delete FILES[n]; }); });
+export function playFx(name, vol = .32) {
+  const A = audioCtx(), b = FILES[name]; if (!A || !b?.duration) return 0; window.__azkSfx?.('fx:' + name);
+  try { const g = A.createGain(), s = A.createBufferSource(); g.gain.value = vol; s.buffer = b; s.connect(g).connect(sfxBus()); s.start(A.currentTime + .005); return b.duration; } catch { return 0; }
+}
+
 /* ---------- Sauvegarde par code de pierre de foyer ---------- */
 const b64u = {
   enc: bytes => { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },

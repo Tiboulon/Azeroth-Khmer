@@ -1,6 +1,6 @@
 // Activités des bâtiments : mots mêlés de la Bibliothèque, cris de ralliement de la Caserne, page et Marchandage de l'Atelier.
 // Données : data/wow/bastion4.json (D.b4). Les écrans de jeu utilisent le cadre plein écran des métiers (frame, dans craft.js).
-import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd } from './core.js';
+import { $in as $, $$in as $$, esc, shuffle, toast, modal, sfx, speak, translit, trSyl, hasAudio, voiceEnd, loadFx, playFx } from './core.js';
 import { atStable, xpf, D, saveLocal, levelOf, giveItem, item, modeOf, craftTier, craftCap, bLevel, money, dailyOf, mission, TOKEN_CP } from './game.js';
 import { icon } from './icons.js';
 import { openReward, G as LG } from './loot.js';
@@ -87,17 +87,23 @@ const cryOpen = (c, x) => (c.pvp?.won || 0) >= x.win;
 export const cryOf = c => { if (!criesOn(c)) return null; const x = CRIES().find(y => y.id === c.cry); return x && cryOpen(c, x) ? x : CRIES()[0]; };
 export const cryCard = c => { const x = cryOf(c); return x ? `<button class="crybar" data-cry>${bare('g_hunting_horn', '#ffb35a', 34)}<span class="grow"><span class="small muted">Ton cri de ralliement</span><b class="km">${x.km}</b><span class="small muted">${esc(x.eff)}</span></span><i class="chev">›</i></button>` : ''; };
 export function cryView(c, back = () => UI.building('barracks')) {
-  const m = { b: '#ff9a4a' }, won = c.pvp?.won || 0;
+  const m = { b: '#ff9a4a' }, won = c.pvp?.won || 0; loadFx(CRIES().filter(x => cryOpen(c, x)).map(x => 'cri-' + x.id));
   frame(m, 'Cri de ralliement', `<p class="small muted">Tu le lances au début de la bataille, et ton escouade le reprend. Son effet dure toute la bataille. Touche un cri pour l'écouter et le choisir.</p><div class="crylist">${CRIES().map(x => { const ok = cryOpen(c, x), on = cryOf(c).id === x.id; return `<button class="${on ? 'on' : ''}" ${ok ? `data-y="${x.id}"` : 'disabled'}>${bare(ok ? x.icon : 'lock', ok ? '#ffb35a' : '#8d8371', 30)}<span class="grow">${ok ? `${kmLine(c, x.km)}<span class="small">${esc(x.fr)}</span><span class="small cryfx">${esc(x.eff)}</span>` : `<b>Cri inconnu</b><span class="small muted">${x.win} victoires en champ de bataille (tu en as ${won})</span>`}</span>${on ? '<em>✓</em>' : ''}</button>`; }).join('')}</div>`, () => { shut(); back(); });
-  $$('[data-y]').forEach(b => b.onclick = () => { const x = CRIES().find(y => y.id === b.dataset.y); c.cry = x.id; saveLocal(); speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); $$('.crylist button').forEach(z => { z.classList.toggle('on', z === b); $('em', z)?.remove(); }); b.insertAdjacentHTML('beforeend', '<em>✓</em>'); });
+  $$('[data-y]').forEach(b => b.onclick = () => { const x = CRIES().find(y => y.id === b.dataset.y); c.cry = x.id; saveLocal(); speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); wait(1000 * x.s[c.sex === 'f' ? 1 : 0] + 220).then(() => { if (c.cry === x.id && b.isConnected) playFx('cri-' + x.id, .36); }); $$('.crylist button').forEach(z => { z.classList.toggle('on', z === b); $('em', z)?.remove(); }); b.insertAdjacentHTML('beforeend', '<em>✓</em>'); });
 }
 // Le cri lui-même, avant une scène : le héros, puis toute l'escouade
+export const loadCry = c => { const x = cryOf(c); if (x) loadFx(['tambours-' + (c.faction === 'H' ? 'H' : 'A'), 'cri-' + x.id]); };
 export async function shoutCry(c, names) {
   const x = cryOf(c); if (!x) return; const d = document.createElement('div'); d.className = 'cryshout';
   d.innerHTML = `<div><span class="small">${esc(c.name)}</span><b class="km">${x.km}</b>${c.opts?.translit && !hard(c) ? `<span class="tr">${esc(translit(x.km))}</span>` : ''}<span class="small cryall">${names.map(esc).join(' et ')} ${names.length > 1 ? 'reprennent' : 'reprend'} ton cri · ${esc(x.eff)}</span></div>`;
-  document.body.append(d); sfx('drums'); let end; const over = new Promise(r => { end = r; }); d.onclick = () => end();
-  (async () => { await wait(560); if (!d.isConnected) return; speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); await voiceEnd(900); if (!d.isConnected) return; d.classList.add('all'); sfx('cheer'); speak(x.km, { voice: c.sex === 'f' ? 'm' : 'f' }); await voiceEnd(900); end(); })();
-  await Promise.race([over, wait(5200)]); d.remove();
+  // les tambours montent, le héros lance son cri, puis toute la troupe le reprend d'une seule voix (sons préparés par tools/cris.py)
+  document.body.append(d); let end; const over = new Promise(r => { end = r; }), roll = playFx('tambours-' + (c.faction === 'H' ? 'H' : 'A')); if (!roll) sfx('drums'); d.onclick = () => end();
+  (async () => {
+    await wait(roll ? 1280 : 560); if (!d.isConnected) return; d.classList.add('go'); speak(x.km, { voice: c.sex === 'f' ? 'f' : 'm' }); await (roll ? wait(1000 * x.s[c.sex === 'f' ? 1 : 0] + 220) : voiceEnd(900)); if (!d.isConnected) return;   // les voix finissent par un silence : on n'attend que les mots
+    d.classList.add('all'); const all = playFx('cri-' + x.id, .36); if (all) { await wait(all * 1000 - 350); return end(); }
+    sfx('cheer'); speak(x.km, { voice: c.sex === 'f' ? 'm' : 'f' }); await voiceEnd(900); end();
+  })();
+  await Promise.race([over, wait(6400)]); d.remove();
 }
 export function cryMods(c, mods, team) {
   const f = cryOf(c)?.fx; if (!f) return;

@@ -13,7 +13,7 @@ import { icon, banner , emojiIcons } from './icons.js';
 import { setScene, listening, jingle, audioSettings, AMB_ON, study } from './audio.js';
 import { portrait } from './portraits.js';
 import { setCraftUI, teleport, craftView, fairView, craftCardLine, craftBadge, tenueSVG, shut as shutFrame } from './craft.js';
-import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, workshopHTML, haggleView } from './bastion.js';
+import { setBastionUI, postOn, postNew, postCard, postView, booksOn, booksCard, booksView, warOn, warReady, warCard, warView, warSettle, revOn, revOf, revCard, powOf, TWIST, wordHunt, huntWords, expedOn, expedAway, expedBack, expedCard, expedView, diceOn, diceView, raceOn, raceView, criesOn, cryCard, cryView, cryMods, cryGold, shoutCry, loadCry, workshopHTML, haggleView } from './bastion.js';
 import { mountPic, mountSprite } from './ride.js';
 import { marketCard, marketLink, marketOn, marketView, matN } from './market.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
@@ -1564,7 +1564,7 @@ async function bgOrder(c, who) {
 let matchOn = false;
 async function playMatch(b, use) {
   setScene(`bg-${b.id}`); sfx('hornfar');   // le cor ne sonne qu'ici
-  const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
+  loadCry(me()); const c = me(), P = D.pvp, sp = rankOf(c) >= P.spellRank ? P.spells[c.cls].id : null;
   c.pvp.tokens--; c.pvp.played++; consumeCraft(c);
   if (use.elixir) c.bag.elixir--;
   if (use.whet) c.bag.whet--;

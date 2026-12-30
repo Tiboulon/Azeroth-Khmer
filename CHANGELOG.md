@@ -3,6 +3,14 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.149.2 — Un vrai cri de guerre
+*30 décembre 2026*
+
+- **Champs de bataille :** le petit « toc-toc-toc » qui annonçait ton cri a disparu. Les tambours montent maintenant pour de bon : roulement et boucliers pour l'Alliance, grands tambours et pieds qui frappent la terre pour la Horde.
+- **Toute la troupe reprend ton cri :** douze voix crient ta phrase khmère ensemble, au lieu d'une seule. Chacun des six cris a son propre enregistrement.
+- Le texte du cri apparait au moment où ton héros le lance, et non plus avant.
+- **Caserne :** en choisissant un cri, tu entends d'abord ta voix, puis celle de la troupe.
+
 ## 0.149.1 — Grande chasse aux petits bugs
 *30 décembre 2026*
 

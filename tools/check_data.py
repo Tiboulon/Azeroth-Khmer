@@ -146,5 +146,9 @@ for quoi, motif, maxi in (('taille(s) en rem', r'font-size:[\d.]+rem', 1), ('cou
 js = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(ROOT, 'js/*.js')))
 posees = set(re.findall(r'(--[\w-]+)\s*:', css)) | set(re.findall(r'(--[\w-]+)', re.sub(r'var\(--[\w-]+', '', js)))
 bad += [f'variable {v} utilisée mais jamais définie' for v in sorted(set(re.findall(r'var\((--[\w-]+)\)', css + js)) - posees)]
+# Cri de ralliement : chaque cri a son fichier « repris par la troupe » et la durée de ses mots (tools/cris.py)
+for c in json.load(open(os.path.join(ROOT, 'data/wow/bastion4.json'), encoding='utf-8'))['cries']['list']:
+    if len(c.get('s', [])) != 2 or not os.path.exists(os.path.join(ROOT, f"audio/fx/cri-{c['id']}.mp3")):
+        bad.append(f"cri « {c['id']} » : relance tools/cris.py et note la durée des mots dans « s »")
 print('\n'.join(bad) if bad else 'Données : rien à signaler.')
 sys.exit(1 if bad else 0)
