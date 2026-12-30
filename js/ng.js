@@ -90,7 +90,7 @@ function passBooks(c, o) {
 }
 export function passLegs(c, o) {
   const R = legRows(o).filter(x => x.ok); c.ng.legs = R.map(x => x.k); const m = R.find(x => x.main); if (m && !c.craft) c.ng.no = m.k;
-  passBooks(c, o);
+  passBooks(c, o); if (o.mail && !c.mail) c.mail = JSON.parse(JSON.stringify(o.mail));   // l'album de timbres passe aussi d'un héros à l'autre
 }
 // Héros de la Nouvelle Partie+ partis avant la v0.140 : ils reçoivent leur part une fois, d'après l'ancien héros d'aujourd'hui
 export function legsLate(c) {

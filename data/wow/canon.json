@@ -53,7 +53,9 @@
   "Chaman magram",
   "Golem de guerre détraqué",
   "Nerubis Garde-Centaure",
-  "Nixa Paraphe"
+  "Nixa Paraphe",
+  "Borin Pied-Pressé",
+  "Zik Timbreposte"
  ],
  "real": [
   "Abercrombie",
@@ -481,6 +483,11 @@
   "isle": {
    "t": "Les îlots",
    "o": "Les îlots qu'on fouille pendant le voyage n'existent pas dans WoW. Ils sont à nous."
+  },
+  "mail": {
+   "t": "Les lettres perdues",
+   "c": "Le Postier Malown hante vraiment les rues de Stratholme, dans WoW Classic : il apparait quand on ouvre trop de boites aux lettres. Lardeur, Onyxia, Ragnaros, Nat Pagle, Chromie, Hemet Nesingwary, Gazlowe, VanCleef, Macaron, Pusillin, Kreeg et Medivh existent aussi.",
+   "o": "Leurs lettres, les six lettres noires, le facteur au sac trempé et l'album de timbres sont à nous."
   }
  },
  "src": {

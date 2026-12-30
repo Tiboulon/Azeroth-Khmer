@@ -445,6 +445,7 @@ const FX = {
   bash: (A, o, t) => { thud(A, o, t, { vol: .38, f: 95 }); metal(A, o, t + .01, { base: 900, vol: .3, dec: .3 }); },
   cry: (A, o, t) => { grunt(A, o, t, { vol: .16, dur: .35, fall: .75 }); thud(A, o, t + .3, { vol: .3, f: 90 }); [.36, .44, .55].forEach(d => metal(A, o, t + d + rnd(0, .03), { base: rnd(2200, 3400), vol: .09, dec: .12 })); },
   roar: (A, o, t) => { crowd(A, o, t, { dur: 1.6, vol: .11, att: .45, rel: .8 }); [0, .18].forEach(d => grunt(A, o, t + d + rnd(0, .1), { vol: .07, dur: .5, fall: 1.1, form: [[560, 1], [950, .6]] })); },
+  stamp: (A, o, t) => { thud(A, o, t, { vol: .34, f: 150 }); noiseLayer(A, o, t, { dur: .07, vol: .2, f: 1500, q: .8, att: .002, rel: .05 }); noiseLayer(A, o, t + .13, { dur: .16, vol: .045, f: 3400, q: 1.2, att: .05, rel: .08 }); },   // le tampon du postier
   cheer: (A, o, t) => { crowd(A, o, t, { dur: 1.9, vol: .1, bands: [[600, .8], [1300, 1], [2600, .6], [4200, .25]], att: .25, rel: 1, rise: 1.25 }); for (let i = 0; i < 16; i++) hiss(A, o, t + .25 + rnd(0, 1.3), { dur: .035, vol: rnd(.05, .11), f: rnd(1200, 2400), q: 2.5 }); FX.win(A, o, t + .15); },
   horn: (A, o, t) => { horn(A, o, t, 110, .75); horn(A, o, t + .66, 165, 1.15); },
   // le départ d'une bataille : le même cor, mais au loin et plus court. Il ne sonne qu'une fois par bataille

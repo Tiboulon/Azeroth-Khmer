@@ -18,6 +18,7 @@ import { mountPic, mountSprite } from './ride.js';
 import { marketCard, marketLink, marketOn, marketView, matN } from './market.js';
 import { setPathUI, pathBarHTML, wirePathBar, pathNews, coach } from './path.js';
 import { setMineUI, mineView, koboldHead } from './mine.js';
+import { setMailUI, mailOn, mailView } from './facteur.js';
 import { setEffortUI, effortOn, effortView, effortCard, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack } from './effort.js';
 import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTouch, memTier, memOpen, TIERS } from './mem.js';
 import { watchUpdates } from './update.js';
@@ -126,6 +127,7 @@ async function boot() {
     words: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('library'); $('[data-words]')?.click(); }, rumor: () => { tab = 'bastion'; bpane = 'bld'; hub(); buildingView('inn'); $('[data-rumor]')?.click(); } });
   setMineUI({ enter: () => { goPart(revPart(me())); return me(); }, errItems: c => errItems(c), oldItems: c => oldItems(c), scene: x => setScene(x), home: () => { tab = 'map'; hub(); }, finish: finishMine, good: c => jokerTick(c),
     token: c => bgOpenFor(c) && c.pvp.revDay !== today(), ctx: c => ({ translit: !!c.opts.translit && a2Mode(c) !== 'hard', fac: v => fac(c, v) }), prep: it => { const c = me(); it = heroize(localNpc(c, it), c.faction, c.sex); return c.opts.translit && a2Mode(c) !== 'hard' ? easyItem(it) : it; } });
+  setMailUI({ daily: c => !dailyOf(c).rumor, finish: finishMail, building: () => { tab = 'bastion'; bpane = 'bld'; buildingView('inn'); } });
   setMemUI({ enter: c => goPart(c.ng || c.mapPart === 'a2' && c.a2?.mode ? 'a2' : 'a1'), hudHTML, tabsHTML, wireTabs, modal, review: () => review(), back: () => { tab = 'map'; hub(); }, run: items => { goPart(revPart(me())); runSession({ title: 'La Stèle', mode: 'mem', items, onQuit: () => memView(), onEnd: finishMem }); } });
   setEffortUI({ goldK: GOLD_K, home: () => { tab = 'prof'; hub(); } });
   setProfUI({ ngFish: ngFishHTML, ngBook: ngBookHTML, wireNgBook, legCard, legNote, wireLegs, unit: id => { tab = 'map'; unitView(id); }, effortCard, effortView, effortNeed, effortFrom, effortPut, effortForget, crateBar, crateBack, craftView, fairView, craftCardLine, craftBadge, faire: c => faireHTML(c, 'prof'), hudHTML, tabsHTML, hub: () => hub(), review: u => review(u), nextBoss: (c, live) => nextBoss(c, live), wireTabs, levelUp: (c, from, lv) => { grantFree(c); saveLocal(); sfx('lvl'); return lvModal(c, from, lv); } });   // onglet Métiers
@@ -1155,7 +1157,7 @@ function bldTasks(c) {
   if (bLevel(c, 'library') >= 2 && !d.words) out.push(['library', 'Mots du jour', 'wordsearch', 'words']);
   if (bLevel(c, 'library') && learnedCons(c).length && c.write?.day !== new Date().toDateString()) out.push(['library', 'Glyphe du jour', 'w_quill_scroll', 'scribe']);
   if (bLevel(c, 'library')) { const n = souvNew(c).length; if (n) out.push(['library', n > 1 ? `${n} souvenirs à écouter` : 'Un souvenir à écouter', 'g_hourglass', 'souv']); }
-  if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Rumeur du jour', 'inn', 'rumor']);
+  if (bLevel(c, 'inn') >= 3 && !d.rumor) out.push(['inn', 'Les lettres perdues', 'g_envelope', 'rumor']);
   if (expedOn(c) && (c.exp ? expedBack(c) : c.expd !== new Date().toDateString() && c.recruits.length > c.party.length)) out.push(['barracks', c.exp ? 'Rapport d\'expédition' : 'Expédition à lancer', 'g_compass', 'exp']);
   if (diceOn(c) && c.dice4?.d !== new Date().toDateString()) out.push(['inn', 'Dés menteurs', 'g_dice_six_faces_five', 'dice']);
   if (warReady(c)) out.unshift(['hall', warReady(c), 'g_battle_axe', 'war']);
@@ -1246,7 +1248,7 @@ function featureHTML(c, b) {
   if (f === 'inn') {
     const d = dailyOf(c), lv = levelOf(c.xp), r = Math.round(c.rested || 0), q = topped(c) ? 0 : r / lv.need;
     return (L >= 2 ? `<button class="brank" data-restinfo>${ringHTML(Math.min(1, q / 1.5), `${Math.round(q * 100)} %`, '#5fa8ff')}<span class="grow"><b>${xpf(r)} XP de repos</b><span class="small muted">Double l'XP que tu gagnes, tant qu'il en reste</span></span><span class="q">?</span></button>` : '')
-      + `<div class="btiles">${L >= 3 ? actTile('data-rumor', 'e_mic', 'Rumeur du jour', 'Trois écoutes, un jeton', { done: !!d.rumor }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
+      + `<div class="btiles">${mailOn(c) ? actTile('data-rumor', 'g_envelope', 'Les lettres perdues', d.rumor ? 'Tournée du jour faite · rejouer' : 'À qui sont-elles ? Écoute les rumeurs', { col: '#f0c46a' }) : ''}${actTile('data-inn', 'inn', 'Tendre l\'oreille', 'Une conversation au hasard')}${diceOn(c) ? actTile('data-dice', 'g_dice_six_faces_five', 'Les Dés menteurs', c.dice4?.d === new Date().toDateString() ? 'Une partie pour le plaisir' : 'Un jeton à gagner aujourd\'hui', { col: '#ff9d5a' }) : ''}</div><div class="panel hidden" data-innbox></div>`;
   }
   if (f === 'library') {
     const d = dailyOf(c), n = learnedCons(c).length, gl = c.write?.day === new Date().toDateString();
@@ -1338,17 +1340,13 @@ async function finishWords(res) {
   await results({ title: 'Mots du jour', stars: res.stars, xp: Math.round(lv.need * .04 * [0, .5, .75, 1][res.stars]), copper: 20 * res.stars, msg: 'Une autre grille t\'attend demain.' + tokMsg(tkw, mats) });
   tab = 'bastion'; buildingView('library');
 }
-// Rumeur du jour (Auberge niv. 3) : trois écoutes tirées des quêtes terminées, un jeton de bataille à la clé
-function rumorItems(c) {
-  const all = [];
-  wordUnits(c).forEach(u => u.quests.forEach(q => { const old = c.ng && !u.ng; if (!old && !questDone(c, u, q)) return; q.items.forEach((it, i) => { if (it.t === 'dlg' || it.t === 'l') all.push({ ...it, key: `${old ? 'script.old.' : ''}${u.id}.${q.id}.${i}` }); }); }));
-  return shuffle(all).slice(0, 3);
-}
-async function finishRumor(res) {
-  const c = me(); dailyOf(c).rumor = 1;
-  const tk = res.stars >= 2 ? giveTokens(c, 1, false) : 0, copper = tk ? 0 : 150;
-  if (await results({ title: 'Rumeur du jour', stars: res.stars, xp: sideXP(c, 'rumor', .03 * res.stars / 3, 15 * res.stars), copper, msg: tk ? 'Le patron te glisse un jeton de bataille.' : res.stars >= 2 ? 'Pas de jeton cette fois (réserve pleine ou champs de bataille fermés) : quelques pièces à la place.' : 'Tu n\'as pas tout compris : retente ta chance demain.', tk }) === 'bg') return toBG();
-  tab = 'bastion'; buildingView('inn');
+// Les lettres perdues (Auberge niv. 3, js/facteur.js) : la tournée du jour donne l'XP, un jeton à ★★ ou plus ; les suivantes, presque rien
+function finishMail(c, r) {
+  const d = dailyOf(c), first = r.daily; if (first && r.letters) d.rumor = 1; if (r.letters) mission(c, 'review');   // aucune lettre livrée : la tournée du jour reste à faire
+  const tk = first && r.stars >= 2 ? giveTokens(c, 1) : 0;
+  const base = r.stars ? Math.round(sideXP(c, 'rumor', .04 * r.stars / 3, 15 * r.stars) * classBonus(c, { hasDlg: true, listen: 3 * r.letters, write: 0 }, 'review')) : 0, g = xpGain(c, base), up = addXP(c, base);
+  if (up) { grantFree(c); setTimeout(() => { sfx('lvl'); toast(`Niveau ${levelOf(c.xp).level} !`); }, 900); }
+  return { gain: seaLv(c) ? `+${xpf(g.total / 15)} milles` : `+${xpf(g.total)} XP`, html: `<div class="small">${takeRaceMsg()}${tokMsg(tk, {})}${first && r.stars < 2 ? '<br>Pas de jeton cette fois : il en faut deux étoiles.' : ''}</div>` };
 }
 
 function wireFeature(c, b) {
@@ -1357,7 +1355,7 @@ function wireFeature(c, b) {
     saveLocal(); openReward({ quick: true, done: 'Continuer', steps: [{ art: 'chest', pal: 'duty', emblem: 'w_flag_objective', title: 'Mission accomplie', sub: esc(m.txt), col: '#8fb0ff', gains: [...LG.mats(c, m.gift), LG.cp(c, MISSION_CP)] }] }).then(() => keepScroll(() => buildingView('hall')));
   });
   $('[data-words]')?.addEventListener('click', () => { if (wordHunt(c, huntWords(c), finishWords)) return; const items = wordsOfDay(c); if (!items.length) return toast('Ouvre d\'abord une unité.'); runSession({ title: 'Mots du jour', mode: 'quest', items, onEnd: finishWords }); });
-  $('[data-rumor]')?.addEventListener('click', () => { const items = rumorItems(c); if (items.length < 3) return toast(`Termine d'abord quelques quêtes : ${c.faction === 'H' ? 'la taverne' : 'l\'auberge'} est encore calme.`); runSession({ title: 'Rumeur du jour', mode: 'quest', items, onEnd: finishRumor }); });
+  $('[data-rumor]')?.addEventListener('click', () => mailView(c));
   $('[data-post4]')?.addEventListener('click', () => postView(c)); $('[data-books]')?.addEventListener('click', () => booksView(c)); $('[data-war]')?.addEventListener('click', () => warView(c)); $('[data-rev]')?.addEventListener('click', () => startRevenge());
   $('[data-dice]')?.addEventListener('click', () => diceView(c)); $('[data-race]')?.addEventListener('click', () => raceView(c));
   $('[data-restinfo]')?.addEventListener('click', () => modal('<h2>Le repos</h2><p>Tant qu\'il en reste, la réserve double l\'XP que tu gagnes. Elle se voit en bleu sur ta barre d\'XP.</p><p class="small muted">Quand tu es en avance sur ton chemin, elle attend : elle servira le jour où il te faudra de l\'XP.</p><p class="small muted">Elle se remplit quand tu t\'absentes : 3 % d\'un niveau par tranche de 8 heures, jusqu\'à ' + (restMax(me()) === 2 ? '2 niveaux' : '1,5 niveau') + '.</p>', [{ t: 'Compris' }]));

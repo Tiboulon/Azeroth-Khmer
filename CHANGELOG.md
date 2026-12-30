@@ -3,6 +3,16 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.150.0 — Les lettres perdues
+*30 décembre 2026*
+
+- **Auberge et taverne, niveau 3 :** la rumeur du jour devient un vrai jeu. Le sac du facteur est tombé à l'eau, les adresses sont effacées. Six clients dans la salle, une lettre : écoute les rumeurs en khmer, écarte les visages, et remets la lettre à la bonne personne.
+- **72 rumeurs** qui suivent ton niveau : d'abord « il boit du thé », plus tard « même s'il pleut, il ne sera pas mouillé ». Tu peux toujours en écouter une de plus, contre une étoile. Se tromper de client brise un sceau de cire.
+- **L'album de timbres :** chaque lettre livrée se lit, se réécoute, et donne un timbre. Ragnaros commande de la glace, un murloc poli cherche un ami… Réussis la question : le timbre est oblitéré d'or. Paliers à 4, 9, 15, 20 et 24 timbres, avec deux titres et un quatrième sceau.
+- **Une tournée sans briser un seul sceau** fait apparaitre le Postier Malown, venu de Stratholme, avec ses six lettres noires.
+- À la fin, le jeu te montre la rumeur que tu avais mal comprise. Un bouton « Les mots » fait entendre tout ce qu'on voit sur les tables.
+- Première tournée du jour : XP, un timbre par lettre et un jeton à ★★. L'album passe à ton prochain héros.
+
 ## 0.149.2 — Un vrai cri de guerre
 *30 décembre 2026*
 

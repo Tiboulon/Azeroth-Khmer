@@ -316,6 +316,15 @@ def bastion():
     S = J('wow/souls.json')
     out += [(S['ask']['km'], S['ask']['fr'], 'Gantelet : les âmes')] + [(x['km'], x['name'], 'Gantelet : les âmes') for x in S['fam'].values()]
     return list({x[0]: x for x in out}.values())
+def courrier():
+    C, H = J('wow/courrier.json'), 'Les lettres perdues'
+    il = lambda t: re.sub(r'\{([^{}¦]*)¦[^{}¦]*\}', r'\1', t)
+    out = [(x['km'], il(x['fr']), H + ' : une rumeur') for x in C['clues']] + [(x['km'], x['fr'], H) for L in C['say'].values() for x in L]
+    for l in C['letters']:
+        w = l['from'] if isinstance(l['from'], str) else l['from']['A']
+        out += [(x['km'], x['fr'], f'{H} : lettre de « {w} »') for x in l['lines']] + [(l['ku']['q'], l['q'], H + ' : question')] + [(k, f, H + ' : réponse') for k, f in zip(l['ku']['opts'], l['opts'])]
+    return list({x[0]: x for x in out}.values())
+group('mail', 'សំបុត្របាត់ម្ចាស់', 'Les lettres perdues', courrier())
 group('bastion', 'បន្ទាយ', 'Bâtiments du Bastion', bastion())
 def effort():
     E, P, H = J('wow/effort.json'), J('wow/professions.json'), 'Effort de guerre'

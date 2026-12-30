@@ -206,6 +206,13 @@ export function portrait(info, name, { size = 56 } = {}) {
     + acc.map(([a, c]) => ACC[a] ? ACC[a](at, c) : '').join('')
     + `</g><circle cx="50" cy="50" r="47" fill="none" stroke="${ring}" stroke-width="3"/></svg>`;
 }
+// Le buste nu (tête, épaules, accessoires), sans cadre ni fond : à poser dans une scène (js/postart.js). Repère 0 à 100, tête vers (50, 47).
+export function figure(info, name) {
+  const r = RACES[info?.race] ? info.race : 'human', sex = info?.sex === 'f' ? 'f' : 'm', L = info?.look || {}, R = RACES[r], h0 = hash(name || r), h = L.st ?? h0, H = HEAD[r];
+  const skin = L.skin || pick(R.skin, h0, 0), hair = L.hair || pick(R.hair, h0, 1), dk = shade(skin, .62), cloth = L.cloth || pick(CLOTH[info?.fac || R.fac] || CLOTH.N, h0, 2), acc = (L.acc || []).map(a => a.split(':')), cover = acc.some(([a]) => COVER.includes(a));
+  const at = { X: H.rx, T: H.cy - H.ry, C: H.cy, Y: H.cy - 2, M: H.cy + H.ry * .55, dx: r === 'gnome' ? 8 : r === 'goblin' ? 7.5 : 7 };
+  return hairBack(r, sex, hair, H, h) + body(r, cloth, skin, dk) + ears(r, skin, dk, H) + `<ellipse cx="50" cy="${H.cy}" rx="${H.rx}" ry="${H.ry}" fill="${skin}" stroke="${dk}" stroke-width="1.2"/>` + face(r, sex, skin, dk, hair, H, h) + beard(r, sex, hair, H, h) + (cover && r !== 'tauren' ? '' : hairFront(r, sex, hair, H, h)) + acc.map(([a, c]) => ACC[a] ? ACC[a](at, c) : '').join('');
+}
 // La tête seule (sans rond ni épaules), pour les scènes animées de la cuisine et de l'infirmerie. Le centre du visage est à (60, 73) dans un cadre 120 × 120.
 export function bust(info, name, extra = []) {
   const r = RACES[info?.race] ? info.race : 'human', sex = info?.sex === 'f' ? 'f' : 'm', L = info?.look || {}, R = RACES[r], h0 = hash(name || r), h = L.st ?? h0, H = HEAD[r];
