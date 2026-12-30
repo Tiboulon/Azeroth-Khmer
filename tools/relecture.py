@@ -94,6 +94,27 @@ def lettres():   # les 12 lettres du Rival, ligne par ligne, puis le souvenir à
                 (dialog(q['co']), ' · '.join(dict.fromkeys(l['who'] for l in q['co']['lines'])), f"Souvenir à écouter : {q['co'].get('title', '')}")])
 
 
+def mer():   # acte 3 : les textes de la mer (data/voyage.json), activité par activité
+    D, B = J('voyage.json'), 'Bonne réponse'
+    X = 'Mauvaise réponse, voulue'
+    rep = lambda o: [(k, f, X if i else B) for i, (k, f) in enumerate(o)]
+    def quiz(x, c=''):   # un texte, sa question, ses réponses
+        return [(*x['s'], c or 'Texte'), (*x['q'], 'Question'), *rep(x['o'])]
+    trou = lambda x, c: [(x['f'], x['s'][1], c), *[(w, 'dans la même phrase', X) for w in x['x']]]
+    V = [('អ្នកបើកសំពៅ', 'Les ordres pendant la tempête', [(*x['s'], 'Ordre crié') for x in D['grain']] + [(m[1], m[2], 'Geste') for m in D['moves'].values()]),
+         ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, première partie', sum((quiz(x) for x in D['ecoute'][:5]), [])),
+         ('ព័ត៌មានពេលព្រឹក', 'Le bulletin du matin, seconde partie', sum((quiz(x) for x in D['ecoute'][5:]), [])),
+         ("ជីវិតលើសំពៅ", "La vie de l'équipage", sum((trou(x, 'Phrase entière') for x in D['equipage']), []))]
+    V += [(j['ti'][0], f"Journal de bord : {j['ti'][1]}", sum((trou(x, 'Phrase entière') for x in j['l']), [])) for j in D['journal']]
+    V += [('ពាក្យសមុទ្រ', f'Les mots de la mer ({n + 1} sur 2)', sum(([(*x['q'], 'Définition'), *rep(x['o'])] for x in D['voile'][n * 9:n * 9 + 9]), [])) for n in (0, 1)]
+    V += [('ដូរទំនិញ', 'Le troc et le marchand', [(*x['s'], 'Client') for x in D['troc']] + [(g[1], g[2], 'Marchandise') for g in D['goods'].values()] + sum((rep(x['o']) for x in D['bargain']), []))]
+    V += [(I['name'][0], f"Une île : {I['name'][1]}", sum(([(*x['n'], 'Lieu'), *quiz(x)] for x in I['sp']), [])) for I in D['isles']]
+    V += [('សំបុត្រ និង ផ្លូវ', 'La lettre, le chemin et les croquis', quiz(D['ask'], "Quelqu'un explique le chemin") + [(*D['letter']['s'], 'Lettre de la maison'), *rep(D['letter']['o'])] + [(k, f, f'Croquis : {n}') for _, k, f, n in D['sketch']])]
+    V += [('ឈ្មោះ', 'Les noms : navire, pièces, rangs, jours', [(*n, 'Nom de navire au choix') for n in D['names']] + [(p['km'], p['name'], 'Pièce du navire') for p in D['pieces']] + [(r['km'], r['name'], 'Rang de marin') for r in D['ranks']] + [(d['km'], d['name'], 'Titre du jour') for d in D['days'].values()] + [(l['foe']['km'], l['foe']['name'], 'Ennemis') for l in D['legs']])]
+    for km, fr, c in V:
+        yield [km, fr], None, c
+
+
 def scenes():   # l'histoire du Rival, scène par scène, dans l'ordre
     for s in flat(J('ng/story.json'))['scenes']:
         c, who = [], lambda b: b.get('n') or WHO.get(b.get('w'), '')
@@ -219,6 +240,7 @@ def hardcore():
         yield re.sub('<[^>]+>', '', b), re.sub(r'\\|\^|\$$|\(\?:|\)\?|\?:', '', a).replace('(d+)', '…').replace('(.+)', '…'), 'Menus'
 
 
+lots('mer', 'ដំណើរតាមសមុទ្រ', "L'acte 3 : la mer", mer())
 lots('lettres', 'សំបុត្រទាំង ១២', 'Les 12 lettres', lettres())
 lots('scenes', 'សាច់រឿង', 'Les scènes', scenes())
 

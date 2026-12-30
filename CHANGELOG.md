@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.146.1 — La mer à relire
+*30 décembre 2026*
+
+- La feuille de relecture commence par les textes de l'acte 3 : 14 lots courts, un par activité de la traversée. Chaque texte a son audio et son sens en français.
+
 ## 0.146.0 — L'acte 3 prend la mer
 *30 décembre 2026*
 
