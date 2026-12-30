@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Prépare la relecture du khmer (relecture.html) :  python tools/relecture.py
-Écrit data/relecture.json : des lots de 15 cartes au plus, du plus important au moins important.
-Une carte = un texte khmer entier (phrase, dialogue ou document), avec le sens voulu en français quand il existe.
-La page renvoie des corrections « avant → après » : on les cherche telles quelles dans data/."""
+Écrit data/relecture.json : 15 sujets de la vie courante, chacun en pages d'une dizaine de textes.
+Une carte = [khmer, sens en français, sens en anglais, d'où elle vient]. Les groupes par origine sont faits d'abord, puis rangés par sujets (fin du fichier).
+La page renvoie les textes qui posent problème, avec une proposition : on les cherche tels quels dans data/."""
 import glob, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -75,8 +75,8 @@ textarea{width:100%;font-size:1.1rem;line-height:1.7;border:1px solid var(--warm
 </head>
 <body><main id="m"><p>…</p></main><div id="f"></div>
 <script type="module">
-// Envoi automatique, si un formulaire Google est branché : son adresse « …/formResponse » et le nom de sa question « entry.… ». Vide : on partage par message.
-const FORM = { url: '', field: '' };
+// Tableau Google qui reçoit les remarques (adresse « …/exec » du script tools/relecture_sheet/Code.gs). Vide : on partage par message.
+const LINK = '';
 const $ = s => document.querySelector(s), m = $('#m'), f = $('#f');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
@@ -85,6 +85,7 @@ let S = { ok: {}, fix: {} };   // ok : texte lu (empreinte) ; fix : empreinte �
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.json());
+S.id ||= Math.random().toString(36).slice(2, 10).padEnd(8, '0');   // sert à retrouver les lignes d'un même téléphone dans le tableau
 let D = null, L = [], MAN = {};
 try { [D, MAN] = await Promise.all([get('data/relecture.json'), get('audio/manifest.json').catch(() => ({}))]); L = D.lots; } catch { m.innerHTML = '<h1>គ្មានអ៊ីនធឺណិត</h1><p>Pas de réseau : recharge la page.<br>No network: reload the page.</p>'; }
 
@@ -93,6 +94,8 @@ const T = {   // [français, anglais]
   one: ['Lis la phrase en khmer.', 'Read the Khmer sentence.'],
   two: ['Quelque chose sonne mal\u00a0? Coche «\u00a0Problème\u00a0».', 'Does something sound wrong? Tick “Problem”.'],
   three: ['Quand tu as fini, appuie sur «\u00a0Envoyer\u00a0».', 'When you are done, press “Send”.'],
+  auto: ['C\'est tout\u00a0: tes remarques partent toutes seules.', 'That\'s all: your notes are sent automatically.'], end: ['J\'ai fini', 'I\'m done'],
+  late: ['Pas de réseau. Tes remarques sont gardées sur ton téléphone, elles partiront la prochaine fois.', 'No network. Your notes are saved on your phone and will be sent next time.'], retry: ['Réessayer', 'Try again'], share: ['Envoyer par message', 'Send by message'],
   how: ['10 phrases, 2 minutes. Arrête-toi quand tu veux : tout reste gardé sur ton téléphone.', '10 sentences, 2 minutes. Stop whenever you like: everything stays saved on your phone.'],
   game: ['Ces phrases viennent d\'un jeu pour apprendre le khmer. Pas besoin de le connaitre. Un mot en lettres latines, comme', 'These sentences come from a game for learning Khmer. You don\'t need to know it. A word in Latin letters, like'],
   game2: [', est un nom du jeu : ne t\'en occupe pas.', ', is a name from the game: just ignore it.'],
@@ -103,7 +106,7 @@ const T = {   // [français, anglais]
   copied: ['C\'est copié', 'Copied'], paste: ['Colle ce texte dans un message à Thibault.', 'Paste this text into a message to Thibault.'], isSent: ['C\'est envoyé', 'It\'s sent'], thanks: ['Merci beaucoup !', 'Thank you very much!'],
   sent: ['Tes remarques sont parties. Tu peux continuer ou t\'arrêter là.', 'Your notes have been sent. You can go on or stop here.'], where: ['Choisis Telegram, Messenger ou un message, puis Thibault.', 'Choose Telegram, Messenger or a message, then Thibault.'], none: ['Rien à signaler : envoie quand même, c\'est utile de le savoir.', 'Nothing to report: send it anyway, that is useful to know.'], lang: ['English', 'Français'], q: ['Question', 'Question'], r: ['Réponse', 'Answer'],
 };
-const KM = { start: 'ចាប់ផ្ដើម', go: 'បន្ត', next: 'បន្ទាប់', last: 'ចប់', bad: 'មានបញ្ហា', send: 'ផ្ញើ', isSent: 'ផ្ញើរួចហើយ', close: 'ចប់ហើយ ផ្ញើ' };
+const KM = { start: 'ចាប់ផ្ដើម', go: 'បន្ត', next: 'បន្ទាប់', last: 'ចប់', bad: 'មានបញ្ហា', send: 'ផ្ញើ', isSent: 'ផ្ញើរួចហើយ', close: 'ចប់ហើយ ផ្ញើ', end: 'ចប់ហើយ', retry: 'ម្ដងទៀត' };
 const WHY = [['odd', 'Pas naturel', 'Not natural'], ['spell', 'Faute d\'écriture', 'Spelling mistake'], ['sense', 'Mauvais sens', 'Wrong meaning'], ['voice', 'Voix', 'Voice']];
 const en = () => S.lang === 'en', i = () => en() ? 1 : 0, t = k => T[k][i()];
 const top = id => D.topics.find(x => x.id === id), tn = x => en() ? x.en : x.fr;
@@ -143,7 +146,7 @@ function hello() {   // première visite : la langue, puis le prénom
 }
 function intro() {
   scrollTo(0, 0); document.documentElement.lang = S.lang;
-  m.innerHTML = `<button class="back" data-hello>← ${t('lang')}</button><h1>${t('hi')}</h1><ol><li>${t('one')}</li><li>${t('two')}</li><li>${t('three')}</li></ol>
+  m.innerHTML = `<button class="back" data-hello>← ${t('lang')}</button><h1>${t('hi')}</h1><ol><li>${t('one')}</li><li>${t('two')}</li><li>${t(LINK ? 'auto' : 'three')}</li></ol>
     <h2><label for="nm">${t('name')}</label></h2><input type="text" id="nm" autocomplete="given-name" maxlength="30" value="${esc(S.name || '')}">
     <p style="margin-top:20px">${t('how')}</p><p class="note">${t('game')} <span class="nm">Thrall</span>${t('game2')}</p>`;
   foot(`<button class="big" data-begin>${label('start')}</button>`);
@@ -188,7 +191,7 @@ function lot(k) {
 }
 function lotFoot() {
   const G = lotsOf(cur.t), rest = G.some(l => l !== cur && !done(l)), n = toSend().length;
-  foot(`<button class="big" data-done>${label(rest ? 'next' : 'last')}</button><button class="send" data-stop>${label('close')}${n ? ` (${n})` : ''}</button>`);
+  foot(`<button class="big" data-done>${label(rest ? 'next' : 'last')}</button><button class="send" data-stop>${label(LINK ? 'end' : 'close')}${n && !LINK ? ` (${n})` : ''}</button>`);
 }
 const redraw = k => { $(`[data-c="${k}"]`).outerHTML = cardHTML(cur.c[k], k); lotFoot(); };
 const read = () => { cur.c.forEach(c => S.ok[hash(c[0])] = 1); save(); };
@@ -205,13 +208,30 @@ function report(X) {
   }
   return [out, used];
 }
-const after = X => { X.forEach(x => x.s = 1); S.n = nRead(); save(); const n = toSend().length; if (n) return send(); scrollTo(0, 0); m.innerHTML = `<h1>អរគុណ!</h1><h1>${t('thanks')}</h1><p>${t('sent')}</p>`; foot(`<button class="big" data-home>${label('go')}</button>`); };
+const after = X => { X.forEach(x => x.s = 1); S.n = nRead(); save(); toSend().length ? send() : thanks(); };
+// Envoi vers le tableau : ce qui a changé depuis la dernière fois, par paquets de 40. Rend vrai si tout est arrivé.
+let busy = null;
+const sync = () => busy ||= (async () => {
+  try {
+    for (;;) {
+      const X = toSend().slice(0, 40), gone = (S.gone || []).slice(0, 20), was = X.map(x => JSON.stringify(x)), read = nRead(); if (!X.length && !gone.length && read === (S.n || 0)) return true;
+      const items = [...X.map(x => ({ h: hash(x.a), a: x.a, fr: x.fr || '', w: x.w || '', b: x.b || '', r: (x.r || []).map(r => WHY.find(y => y[0] === r)?.[1]).filter(Boolean).join(', ') })), ...gone.map(h => ({ h, del: 1 }))];
+      const o = await (await fetch(LINK, { method: 'POST', body: JSON.stringify({ id: S.id, name: S.name || '', lang: S.lang, read, bad: bads().length, items }) })).json(); if (!o.ok) return false;
+      X.forEach((x, k) => { if (JSON.stringify(x) === was[k]) x.s = 1; }); S.gone = (S.gone || []).filter(h => !gone.includes(h)); S.n = read; save();
+    }
+  } catch { return false; }
+})().finally(() => { busy = null; });
+const thanks = () => { scrollTo(0, 0); m.innerHTML = `<h1>អរគុណ!</h1><h1>${t('thanks')}</h1><p>${t('sent')}</p>`; foot(`<button class="big" data-home>${label('go')}</button>`); };
+async function finish() {
+  if (!LINK) return send(); scrollTo(0, 0); m.innerHTML = '<h1>…</h1>'; foot('');
+  if (await sync()) return thanks();
+  m.innerHTML = `<button class="back" data-home>← ${t('home')}</button><p class="note w">${t('late')}</p>`; foot(`<button class="big warm" data-stop>${label('retry')}</button>${toSend().length ? `<button class="send" data-share>${t('share')}</button>` : ''}`);
+}
 function send() {
   scrollTo(0, 0); const [txt, X] = report(toSend());
   m.innerHTML = `<button class="back" data-home>← ${t('home')}</button><h1>${KM.send} · ${t('send')}</h1><p>${X.length ? t('where') : t('none')}</p><textarea rows="12" readonly>${esc(txt)}</textarea>`;
   foot(`<button class="big warm" data-out>${label('send', X.length < toSend().length ? `${X.length} / ${toSend().length}` : X.length ? count(X.length) : '')}</button>`);
   $('[data-out]').onclick = async () => {
-    if (FORM.url) { try { await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [FORM.field]: txt }) }); return after(X); } catch { } }
     if (navigator.share) { try { await navigator.share({ text: txt }); return after(X); } catch (e) { if (e.name === 'AbortError') return; } }
     let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch { $('textarea').select(); }
     $('h1').textContent = ok ? t('copied') : t('send'); $('h1 + p').textContent = t('paste');
@@ -230,17 +250,19 @@ document.addEventListener('click', e => {
   else if (d.l != null) lot(+d.l);
   else if (d.say != null) { q = files(cur.c[+d.say][0]); au.src = q.shift(); au.play().catch(() => { }); }
   else if (d.why) { const [k, r] = d.why.split(':'), x = S.fix[hash(cur.c[+k][0])]; x.r = x.r?.includes(r) ? x.r.filter(y => y !== r) : [...(x.r || []), r]; delete x.s; save(); b.setAttribute('aria-pressed', x.r.includes(r)); lotFoot(); }
-  else if ('done' in d) { read(); const l = nextLot(cur.t); if (l) lot(L.indexOf(l)); else toSend().length ? send() : topic(cur.t); }
-  else if ('stop' in d) { read(); send(); }
-  else if ('send' in d) send();
+  else if ('done' in d) { read(); if (LINK) sync(); const l = nextLot(cur.t); if (l) lot(L.indexOf(l)); else !LINK && toSend().length ? send() : topic(cur.t); }
+  else if ('stop' in d) { if (cur) read(); finish(); }
+  else if ('send' in d) finish();
+  else if ('share' in d) send();
 });
 document.addEventListener('change', e => {
   const k = e.target.dataset.bad; if (k == null) return; const c = cur.c[+k], h = hash(c[0]);
-  if (e.target.checked) S.fix[h] = { a: c[0], b: '', fr: c[1], w: `${top(cur.t).fr} · ${cur.s[0]} ${numOf(cur)[0]}${cur.ti ? ` : ${cur.ti[1]}` : ''}` }; else delete S.fix[h];
+  if (e.target.checked) { S.gone = (S.gone || []).filter(x => x !== h); S.fix[h] = { a: c[0], b: '', fr: c[1], w: `${top(cur.t).fr} · ${cur.s[0]} ${numOf(cur)[0]}${cur.ti ? ` : ${cur.ti[1]}` : ''}` }; } else { if (S.fix[h]?.s) (S.gone ||= []).push(h); delete S.fix[h]; }
   save(); redraw(+k);
 });
 document.addEventListener('input', e => { const k = e.target.dataset.fix; if (k == null) return; const x = S.fix[hash(cur.c[+k][0])]; x.b = e.target.value.trim(); delete x.s; save(); });
 addEventListener('hashchange', () => { const a = D.topics.find(x => '#' + x.id === location.hash); if (a && S.lang) topic(a.id); });
+if (LINK && S.lang && L.length) sync();   // ce qui n'était pas parti la dernière fois
 if (L.length) { const a = D.topics.find(x => '#' + x.id === location.hash.replace('#rival', '#bros')); !S.lang ? hello() : S.name == null ? intro() : a ? topic(a.id) : home(); }
 </script>
 </body>

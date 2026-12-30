@@ -62,6 +62,6 @@ Seuls les noms de lieux, de personnages et de boss viennent de World of Warcraft
 
 ## Relecture du khmer
 
-`relecture.html` : page à part, pour un relecteur khmérophone (lots courts, écoute, correction, envoi). Ses textes viennent de `python3 tools/relecture.py`, à relancer après tout changement de khmer. Les corrections arrivent sous la forme AVANT / APRÈS : chercher l'ancien texte dans `data/`.
+`relecture.html` : page à part, ouverte à plusieurs relecteurs du khmer, en français ou en anglais, sans compte. Les textes sont rangés en 15 sujets par `python3 tools/relecture.py`, à relancer après tout changement de texte. Traductions anglaises : `tools/relecture_en.json` (sens français → anglais). Les remarques partent dans un tableau Google par le script `tools/relecture_sheet/Code.gs`, dont l'adresse se met dans `LINK`, en haut de la page ; sans adresse, elles partent par message.
 
 Translittérations (`data/translit.json`) : une partie est dérivée du lexique de prononciation khmer de Google ([language-resources](https://github.com/google/language-resources), CC BY 4.0), adaptée au système de l'app.
