@@ -106,6 +106,9 @@ if len({p['name'] for p in EC['pairs'].values()}) != len(ids) * (len(ids) - 1):
 # une bataille ne doit jamais se payer elle-même : les coffres de guerre ne donnent pas de jetons
 bad += [f"data/wow/pvp.json : le coffre de {b['name']} donne des jetons de bataille" for b in json.load(open(os.path.join(ROOT, 'data/wow/pvp.json'), encoding='utf-8'))['bgs'] if any(x.get('tok') for x in b.get('chest', {}).get('pick', []))]
 
+from check_css import collisions  # noqa: E402
+bad += collisions()   # un nom de style, un seul usage
+
 # translittération sans trou, avec le découpage de l'app (tools/translit.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from translit import holes  # noqa: E402

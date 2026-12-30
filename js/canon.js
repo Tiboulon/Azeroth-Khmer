@@ -17,6 +17,10 @@ export const canonBox = (k, html, src = '') => `<section class="cnb ${k}"><h4>${
 // kinds : les marques montrées sur le bouton ; label : bouton large, sous un texte ; sinon une pastille
 export const canonBtn = (what, id = '', name = '', { kinds = 'co', label = '', cls = '' } = {}) => !C() ? '' : `<button type="button" class="${label ? 'cnl' : 'cnp'} ${cls}" data-canon="${esc([what, id, name].join('|'))}" aria-label="${label ? '' : 'Canon ou inventé ?'}">${[...kinds].map(k => mark(k, label ? 20 : 19)).join('')}${label ? `<span>${label}</span>` : ''}</button>`;
 
+// Le signe posé là où on en a besoin : près d'un nom (le personnage), dans une bulle (la réplique), devant un récit. txt vide : le signe seul
+export const canonTag = (k, what, id, name = '', txt = '', cls = '') => !C() ? '' : `<button type="button" class="cntag ${k} ${cls}" data-canon="${esc([what, id, name].join('|'))}" ${txt ? '' : `aria-label="${k === 'c' ? 'Canon Warcraft' : 'Propre à Azeroth Khmer'}"`}>${mark(k, txt ? 16 : 17)}${txt ? `<span>${txt}</span>` : ''}</button>`;
+export const whoMark = n => isOwn(n) ? 'o' : 'c';
+
 /* ---------- Les fiches ---------- */
 const at = (id, f) => { const u = C().unit[id]; return id.startsWith('r-') ? C().dung[id.slice(2)] || '' : u ? u[f] || u['*'] || '' : ''; };
 const away = (n, id) => { const a = C().away[n]; return !a ? '' : typeof a === 'string' ? a : a[id] || ''; };

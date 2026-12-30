@@ -23,7 +23,7 @@ import { memLost, memShare, setMemUI, memView, memItems, memSync, memDue, memTou
 import { watchUpdates } from './update.js';
 import { openReward, G as LG, coin } from './loot.js';
 import { setFeatsUI, featsView, featsCard } from './feats.js';
-import { canonBtn, isOwn } from './canon.js';
+import { canonBtn, canonTag, whoMark, mark } from './canon.js';
 import { setLineUI, heritageView, herSub, doorHTML, wireDoor, readFoe, readDone, bossDown, jokerTick, trackPick, tracksLeft, heirTxt, sureTxt } from './lineage.js';
 import { souvBox, wireSouv, souvCard, souvView, souvNew } from './souvenirs.js';
 import { setRulesUI, rulesView, rulesOn, rulesDue, rulesGift, rulesNew, rulesCount, rulesNote, cover } from './regles.js';
@@ -1270,8 +1270,8 @@ function featureHTML(c, b) {
       <p class="small muted center">Une seule monture à la fois : seul le bonus de celle que tu montes compte.</p>
       ${raceOn(c) ? `<button class="crybar" data-race style="--c:#8fd06a">${icon('g_mountain_road', { frame: false, size: 38, color: '#8fd06a' })}<span class="grow"><b>La Course</b><span class="small muted">${c.race4?.best ? `Record : ${c.race4.best.toFixed(1).replace('.', ',')} s · ` : ''}${c.race4?.d === today_ ? 'cours pour le record' : 'des matériaux à gagner aujourd\'hui'}</span></span><i class="chev">›</i></button>` : ''}
       <div class="stpks">${perk(SL >= 2, 'bag', 'Les sacoches', SL < 2 ? 'Au niveau 2' : !on ? 'Monte en selle pour t\'en servir' : bag ? 'Déjà vidées aujourd\'hui' : 'Ta prochaine quête rapporte des matériaux en plus')}${perk(SL >= 3, 'pvp', 'La cavalerie', SL < 3 ? 'Au niveau 3' : 'Tes alliés en champ de bataille : +5 % de vie et d\'attaque')}</div>
-      ${own.length ? `<h3 class="stt">${H ? 'Ton chenil' : 'Ton écurie'} <small class="muted">${own.length} sur ${M.length}</small></h3><div class="trhs">${own.map(m => `<button class="trh ${m === on ? 'win' : 'full'}" data-mount="${m.id}" aria-pressed="${m === on}">${mountPic(m.id, c.faction, 76)}<b>${esc(fac(c, m.name))}</b><span class="small">${m === on ? 'En selle' : `Monter · +${m.xp} %`}</span></button>`).join('')}</div>` : ''}
-      ${no.length ? `<h3 class="stt">À gagner</h3><div class="trhs four">${no.map(m => `<button class="trh none" data-mhow="${m.id}">${mountPic(m.id, c.faction, 62, 'no')}<b>${esc(fac(c, m.name))}</b></button>`).join('')}</div>` : ''}`;
+      ${own.length ? `<h3 class="stt">${H ? 'Ton chenil' : 'Ton écurie'} <small class="muted">${own.length} sur ${M.length}</small></h3><div class="trhs">${own.map(m => `<button class="trh mtc ${m === on ? 'win' : 'full'}" data-mount="${m.id}" aria-pressed="${m === on}">${mountPic(m.id, c.faction, 76)}<b>${esc(fac(c, m.name))}</b><span class="small">${m === on ? 'En selle' : `Monter · +${m.xp} %`}</span></button>`).join('')}</div>` : ''}
+      ${no.length ? `<h3 class="stt">À gagner</h3><div class="trhs four">${no.map(m => `<button class="trh mtc none" data-mhow="${m.id}">${mountPic(m.id, c.faction, 62, 'no')}<b>${esc(fac(c, m.name))}</b></button>`).join('')}</div>` : ''}`;
   }
   if (f === 'post') {
     const Lg = c.login || { streak: 0, best: 0 }, slot = Lg.streak % 7, k = postMult(c);
@@ -1758,7 +1758,8 @@ const lockNd = () => icon('lock', { frame: false, size: 18, color: 'var(--muted)
 const okNd = () => icon('done', { frame: false, size: 20, color: '#8fe39e' });
 // Récit replié à deux lignes : toucher pour le lire en entier
 const loreHTML = (t, open) => `<button class="lore ${open ? 'open' : ''}" data-lore>${t}</button>`;
-const canonKinds = n => isOwn(n) ? 'o' : 'co', canonLore = (what, id) => canonBtn(what, id, '', { label: 'Canon ou inventé ?' });
+// près d'un nom : canon ou inventé ; le récit d'une quête ou d'un élite, lui, est toujours à nous
+const nameTag = (what, id, n, km) => canonTag(whoMark(n), what, id, n, km ? '' : whoMark(n) === 'o' ? 'Inventé' : 'Canon', 'cnh'), ours = '<span class="cno" aria-hidden="true">' + mark('o', 17) + '</span>', canonLore = (what, id) => canonBtn(what, id, '', { label: 'Canon ou inventé ?' });
 const wireLore = () => $$('[data-lore]').forEach(b => b.onclick = () => b.classList.toggle('open'));
 function unitView(id) {
   if (id.startsWith('r-')) return raidView(id.slice(2));
@@ -2153,7 +2154,7 @@ function replay(it) {
 function giverSay(c, u, q, who, kmOnly) {
   const s = q.say && fac(c, q.say); if (!s) return '';
   const old = metIn(c, u, who), same = old && fac(c, old.zone).split(' (')[0] === fac(c, u.zone).split(' (')[0];
-  return `<div class="gsay">${old && !same ? `<small class="met">${kmOnly ? `ធ្លាប់ជួបគ្នា៖ ${esc(fac(c, old.zone))}` : `On s'est déjà croisés : ${esc(fac(c, old.zone))}`}</small>` : ''}${kmHTML(s.km, { translit: c.opts.translit && !kmOnly })}${hasAudio(s.km, s.v) ? `<button type="button" class="say sm" data-gsay aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${kmOnly ? '' : `<span class="gfr">${esc(s.fr.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'))}</span>`}</div>`;
+  return `<div class="gsay">${old && !same ? `<small class="met">${kmOnly ? `ធ្លាប់ជួបគ្នា៖ ${esc(fac(c, old.zone))}` : `On s'est déjà croisés : ${esc(fac(c, old.zone))}`}</small>` : ''}${kmHTML(s.km, { translit: c.opts.translit && !kmOnly })}${hasAudio(s.km, s.v) ? `<button type="button" class="say sm" data-gsay aria-label="Écouter">${icon('speaker', { frame: false, size: 18 })}</button>` : ''}${kmOnly ? '' : `<span class="gfr">${esc(s.fr.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'))}</span>`}${canonTag('o', 'quest', u.id, who, kmOnly ? '' : 'Réplique inventée')}</div>`;
 }
 /* ============ Lancement des sessions ============ */
 function startQuest(u, q) {
@@ -2164,7 +2165,7 @@ function startQuest(u, q) {
   const gp = gramOfQuest(u, q);
   const gline = gp.map(g => `<p class="small gq">${icon('w_book', { frame: false, size: 18, color: 'var(--gold)' })} <span><b>Point de grammaire :</b> ${kmProse(g.title, true)}</span></p>`).join('');
   const who = fac(c, q.giver), inf = npcInfo(q.giver, c.faction), kmOnly = moded(u) && a2Mode(c) === 'hard';
-  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title.replace(/ ([!?:;»])/g, '\u00a0$1')), esc(inf.role && !kmOnly && !metIn(c, u, who) ? `${who}, ${inf.role}` : who), `<span class="mico qface">${portrait(inf, who, { size: 72 })}</span>${canonBtn('quest', u.id, who, { kinds: canonKinds(who) })}`)}${giverSay(c, u, q, who, kmOnly)}<p>${esc(fac(c, q.story))}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
+  const p = modal(`${headArt(sceneArt = artOf(c, u), esc(q.title.replace(/ ([!?:;»])/g, '\u00a0$1')), esc(inf.role && !kmOnly && !metIn(c, u, who) ? `${who}, ${inf.role}` : who), `<span class="mico qface">${portrait(inf, who, { size: 72 })}</span>${nameTag('quest', u.id, who, kmOnly)}`)}${giverSay(c, u, q, who, kmOnly)}<p>${ours}${esc(fac(c, q.story))}</p>${gline}${raceBox(c, tip)}<i data-lesson hidden></i>`, [{ t: 'Plus tard', c: 'ghost' }, { t: 'Accepter la quête' }]);
   wireSpeak($('.modal-bg')); $('[data-gsay]')?.addEventListener('click', () => { const s = fac(c, q.say); speak(s.km, { voice: s.v }); });
   p.then(r => {
     if (r !== 1) return;
@@ -2188,7 +2189,7 @@ function startElite(u) {
   const rv = gramForPool(c, u, e.pool), sg = e.sig ? fac(c, e.sig) : null;
   themeOn(eliteTheme(c, u));
   const K = dmgK(u.levels[1], ELITE_TIER);
-  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) + fxCanvas('', t), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>${canonBtn('elite', u.id, fac(c, e.name), { kinds: canonKinds(fac(c, e.name)) })}`)}<p>${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
+  modal(`${headArt(sceneArt = artOf(c, u, { c: t.c || '#e05b4b', bg: t.bg || '#3a1410' }) + fxCanvas('', t), esc(fac(c, e.name)), `<span>${e.n + hardN(c)} bonnes réponses pour l'abattre.</span>`, `<span class="mico">${icon('elite', { size: 52, color: t.c || '#e05b4b', bg: t.bg || '#3a1410' })}</span>${nameTag('elite', u.id, fac(c, e.name))}`)}<p>${ours}${esc(fac(c, e.story))}</p>${fightFacts(c, maxHP(c), Math.round(ERR_DMG * K), holdErrors(c, K))}${sg ? `<div class="mech elite" data-ui><b>✦ ${esc(sg.name)}</b> : deux fois dans le combat, une barre dorée se remplit. Réponds juste avant qu'elle soit pleine et ${esc(sg.win)}. Sinon, ${esc(scaleDesc(sg.lose, dmgK(u.levels[1], ELITE_TIER)))}.</div>` : ''}${howHits(holdTxt(Math.round(ERR_DMG * K), maxHP(c), holdErrors(c, K)), assaultTxt(3, { tier: ELITE_TIER, K }))}${atoutsHTML(c)}`, [{ t: 'Fuir', c: 'ghost' }, { t: 'Attaquer' }, ...potBtn(c), ...revBtn(rv)]).then(async r => {
     if (rv.length && r === 2 + potBtn(c).length) { await openGrimoire(c, { ids: rv.map(g => g.id), title: 'Avant le combat' }); return startElite(u); }
     if (r === 2) { buyPotion(c); return startElite(u); }
     if (r !== 1) return themeOff();

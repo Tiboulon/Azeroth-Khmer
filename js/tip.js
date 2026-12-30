@@ -14,7 +14,7 @@ const live = [];   // de la plus ancienne à la plus récente
 let last = { t: 0 };
 // le dernier appui : sa place est notée tout de suite, car l'écran est souvent redessiné avant que la bulle n'arrive
 if (typeof addEventListener === 'function') addEventListener('pointerdown', e => {
-  const now = performance.now(); [...live].forEach(o => { if (!o.el.classList.contains('hold') && now - o.t0 > (o.kind === 'epic' ? 2200 : 900)) drop(o); });   // un nouvel appui range les bulles déjà lues
+  const now = performance.now(); [...live].forEach(o => { if (!o.el.classList.contains('stay') && now - o.t0 > (o.kind === 'epic' ? 2200 : 900)) drop(o); });   // un nouvel appui range les bulles déjà lues
   const el = e.target.closest?.('button,a,label,input,.card,.item,[data-i],[data-tip]') || e.target, r = el.getBoundingClientRect?.();
   last = { el, t: Date.now(), x: e.clientX, y: e.clientY, r: r && r.height < 170 ? { left: r.left, top: r.top, bottom: r.bottom, width: r.width } : null };
 }, true);
@@ -47,7 +47,7 @@ function place() {
 export function tip(html, { at = null, kind = '', ms = 0, hold = false } = {}) {
   const txt0 = Object.assign(document.createElement('div'), { innerHTML: html }).textContent.trim(), em = txt0.match(EMO), txt = em ? txt0.slice(em[0].length) : txt0, k = KIND[kind] ? kind : kindOf(txt);
   const same = live.find(o => o.key === html); if (same) { same.arm(); same.el.classList.remove('bump'); void same.el.offsetWidth; same.el.classList.add('bump'); return same.el; }
-  const el = document.createElement('div'); el.className = `tip${hold ? ' hold' : ''}`; el.setAttribute('role', 'status'); el.style.setProperty('--tk', `var(${KIND[k][0]})`);
+  const el = document.createElement('div'); el.className = `tbub${hold ? ' stay' : ''}`; el.setAttribute('role', 'status'); el.style.setProperty('--tk', `var(${KIND[k][0]})`);
   el.innerHTML = `<div class="tipb"><span class="tipm">${em ? em[1] : icon(KIND[k][1], { frame: false, size: 20, color: 'currentColor' })}</span><div class="tipx">${em ? html.replace(em[1], '') : html}</div>${hold ? '' : '<i class="tipf"></i>'}</div>`;
   const dur = hold ? 0 : Math.min(7500, Math.max(ms, 1700 + txt.length * 46, 2200)); el.style.setProperty('--d', dur + 'ms');
   document.body.append(el);
@@ -60,10 +60,10 @@ export function tip(html, { at = null, kind = '', ms = 0, hold = false } = {}) {
 }
 // L'écran défile ou change : la pointe ne vise plus rien ; une explication ouverte se ferme
 if (typeof addEventListener === 'function') {
-  addEventListener('scroll', () => { live.forEach(o => { o.el.classList.remove('tail'); o.anchor = false; if (o.el.classList.contains('hold')) drop(o, true); }); }, { passive: true, capture: true });
+  addEventListener('scroll', () => { live.forEach(o => { o.el.classList.remove('tail'); o.anchor = false; if (o.el.classList.contains('stay')) drop(o, true); }); }, { passive: true, capture: true });
   addEventListener('resize', () => live.length && place());
   document.addEventListener('click', e => {
-    live.filter(o => o.el.classList.contains('hold')).forEach(o => drop(o, true));
+    live.filter(o => o.el.classList.contains('stay')).forEach(o => drop(o, true));
     const b = e.target.closest?.('[data-tip]'); if (b?.dataset.tip) tip(b.dataset.tip.replace(/[&<>]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x])), { at: b, kind: b.dataset.tipk || 'info', hold: true });   // petite explication au toucher
   });
 }

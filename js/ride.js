@@ -3,7 +3,9 @@
 // appelle go(a) pour un ordre réussi, fall() pour une erreur, finish() à l'arrivée.
 const src = {}, load = u => src[u] || (src[u] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete src[u]; r(null); }; i.src = u; }));
 export const mountSprite = (id, f) => `img/mounts/${id}-${f === 'H' ? 'H' : 'A'}.webp`;
-export const mountPic = (id, f, size = 96, cls = '') => `<img class="mtp ${cls}" src="img/mounts/${id}-${f === 'H' ? 'H' : 'A'}-p.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+// Portraits peints (carrés). Les montures communes aux deux camps n'ont qu'un portrait.
+const BOTH = ['angkor', 'tiger', 'scarab', 'tank', 'wagon', 'turtle', 'ivory'];
+export const mountPic = (id, f, size = 96, cls = '') => `<img class="mtp ${cls}" src="img/mounts/${id}-${f === 'H' && !BOTH.includes(id) ? 'H' : 'A'}-p.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
 // taille de l'image dans le monde (en mètres), hauteur visée par la caméra, traînée laissée derrière
 const SIZE = { angkor: 4.99, racerH: 3.36, ivory: 3.36, scarab: 3.41, tank: 3.83, turtle: 3.52 }, SIGHT = { angkor: 1.95, wolf: 1.05, racerH: 1.08, ivory: 1.08, tiger: 1.03, scarab: 1.05, tank: 1.19, turtle: .91, wagon: 1.11, horse: 1.15 };
 const TRAIL = { legacy: ['#ffe08a', 1], avH: ['#dff4ff', 1], scarab: ['#c48aff', 1], tank: ['#ffb83a', 1], wagon: ['#ffc85a', 1], angkor: ['#d8c08a', 0] };

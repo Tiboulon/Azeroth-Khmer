@@ -3,6 +3,10 @@ import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, LETTER, sp
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
+import { canonTag, whoMark, mark } from './canon.js';
+
+// Le nom de celui qui parle et son signe (livre : personnage de Warcraft ; plume : inventé). La réplique, elle, est toujours à nous
+const dlgHead = (it, ctx) => { const n = ctx.fac(it.npc) || '', id = (it.key || '').split('.')[0]; if (!n) return ''; const k = whoMark(n); return `<div class="dlgh"><b>${esc(n)}</b>${canonTag(k, 'quest', id, n)}${k === 'c' ? `<span class="cno r" aria-hidden="true">${mark('o', 15)}</span>` : ''}</div>`; };
 
 const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
@@ -206,7 +210,7 @@ const renderers = {
     } else if (it.t === 'r') {
       top = `${docTitle(it)}${docHTML(it.doc, ctx)}<p class="prompt">${esc(it.q)}</p>`;
     } else if (it.t === 'dlg') {
-      top = `<div class="npc"><div class="portrait">${portrait(it._npc || { race: 'human', sex: it.v === 'm' ? 'm' : 'f' }, it._npc?.name || ctx.fac(it.npc), { size: 54 })}</div><div class="bubble"><b>${esc(ctx.fac(it.npc) || '')}</b><br>${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
+      top = `<div class="npc"><div class="portrait">${portrait(it._npc || { race: 'human', sex: it.v === 'm' ? 'm' : 'f' }, it._npc?.name || ctx.fac(it.npc), { size: 54 })}</div><div class="bubble">${dlgHead(it, ctx)}${kmHTML(it.line, ctx)} ${playBtn(it.line, it.v)}${it.fr ? `<div class="trline"><button type="button" class="trbtn" data-tr>${icon('w_help', { frame: false, size: 14 })}<span>Traduire</span></button><span class="trtxt hidden" data-trtxt>${esc(it.fr)}</span></div>` : ''}</div></div><p class="prompt">Que réponds-tu ?</p>`;
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<wbr><span style="display:inline-block;border-bottom:2px solid var(--gold);width:2.6em;height:1em;vertical-align:baseline"></span><wbr>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';

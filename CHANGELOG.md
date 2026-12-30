@@ -3,6 +3,13 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.149.0 — Montures peintes
+*30 décembre 2026*
+
+- **Écurie et Chenil :** les portraits de toutes les montures sont repeints, poil par poil, chacun dans son décor. Les nouvelles vignettes sont plus grandes, et le Char d'assaut noir du Gong du Scarabée a la même allure.
+- **Canon ou inventé, au bon endroit.** Le livre ou la plume se pose près du nom de celui qui parle, dans sa réplique et devant le récit. Dans les dialogues aussi. Toucher un signe ouvre toujours sa fiche.
+- **Corrigé : l'Astuce des fiches de grammaire** venait se coller en haut de l'écran, et en Cuisine la tuile d'aide du Mortier et du Wok faisait pareil. Les nouvelles bulles leur prenaient leur nom. Un contrôle refuse maintenant ce genre de doublon avant chaque publication.
+
 ## 0.148.0 — L'Hôtel des ventes
 *30 décembre 2026*
 

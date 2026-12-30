@@ -562,5 +562,5 @@ export const ringHTML = (p, txt, col = 'var(--gold)', size = 52) => `<span class
 // Le point de métier gagné, en grand : la barre du palier avance sous les yeux. from, to : avant et après ; top : plafond du moment
 export const skillHTML = ({ ic, col, name, from, to, top, note = '', tier = '' }) => {
   const lo = Math.min(Math.floor(from / 75) * 75, top - 75), hi = Math.min(lo + 75, top), pc = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)), g = to - from;
-  return `<div class="skg ${g > 0 ? 'up' : ''} ${tier ? 'tier' : ''}" style="--sk:${col};--a:${pc(from)}%;--b:${pc(to)}%"><span class="ski">${icon(ic, { frame: false, size: 28, color: col })}</span><div class="grow"><div class="skt"><b>${esc(name)}</b><span>${to} / ${hi < to ? top : hi}</span></div><div class="skb"><i></i></div>${note ? `<small>${note}</small>` : ''}</div>${g > 0 ? `<strong>+${g}</strong>` : ''}</div>`;
+  return `<div class="skg ${g > 0 ? 'up' : ''} ${tier ? 'lead' : ''}" style="--sk:${col};--a:${pc(from)}%;--b:${pc(to)}%"><span class="ski">${icon(ic, { frame: false, size: 28, color: col })}</span><div class="grow"><div class="skt"><b>${esc(name)}</b><span>${to} / ${hi < to ? top : hi}</span></div><div class="skb"><i></i></div>${note ? `<small>${note}</small>` : ''}</div>${g > 0 ? `<strong>+${g}</strong>` : ''}</div>`;
 };
