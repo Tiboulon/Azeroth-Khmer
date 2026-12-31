@@ -3,6 +3,15 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.158.1 — Un ferrage parfait enfin à ta portée
+*31 décembre 2026*
+
+- **Ferrage parfait** : sortir un instant de la zone verte ne le fait plus perdre. Il suffit que la tension ne passe jamais le premier repère, visible sur la jauge. Avant, certains poissons tiraient plus vite qu'un pouce ne peut suivre.
+- **Beau ferrage** : un nouveau palier, au deuxième repère. La qualité s'affiche en direct à côté de la tension.
+- **Une récompense de plus** : un beau ferrage évite les petits poissons, un ferrage parfait donne une belle taille en plus des 2 points de Pêche.
+- **Coup de queue annoncé** : le bord de la zone clignote juste avant, du côté où le poisson va tirer.
+- **Les cannes comptent** : la tension monte moins vite avec une bonne canne, donc le parfait devient bien plus facile.
+
 ## 0.158.0 — Les sets d'équipement
 *30 décembre 2026*
 

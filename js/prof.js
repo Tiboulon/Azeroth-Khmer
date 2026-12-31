@@ -564,17 +564,20 @@ function noSelect(on) {
   evs.forEach(k => document.addEventListener(k, stop, { passive: false }));
   return () => { document.body.classList.remove('noselect'); window.getSelection?.().removeAllRanges(); evs.forEach(k => document.removeEventListener(k, stop)); };
 }
+// Qualité du ferrage : le plus haut point atteint par la tension. Sortir un instant de la zone est permis (le poisson tire plus vite qu'un pouce).
+// Mesuré avec une main simulée : parfait 1 fois sur 4 avec la première canne, plus d'1 fois sur 2 avec la troisième, à toutes les raretés.
+const PERF = .2, BEAU = .4, GRADE = ['', 'Beau', 'Parfait'];
 function reel(c, fish, target, evening) {
   const pond = $('.pui');
-  pond.innerHTML = `<div class="natline"><b>Ferré !</b> Appuie sur « Enrouler » pour commencer. Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou.</div>
-    <div class="rpanel"><div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rrow"><span>Prise</span><div class="rprog"><i></i></div></div><div class="rrow"><span>Tension</span><div class="rten"><i></i></div></div></div>`;
+  pond.innerHTML = `<div class="natline"><b>Ferré !</b> Appuie sur « Enrouler » pour commencer. Garde l'aiguille dans la zone verte : appuie pour enrouler, relâche pour donner du mou. Tension avant le premier repère : <b>ferrage parfait</b>.</div>
+    <div class="rpanel"><div class="reel"><div class="rzone"></div><div class="rneedle"></div></div><div class="rrow"><span>Prise</span><div class="rprog"><i></i></div></div><div class="rrow"><span>Tension</span><div class="rten rtmk"><i></i><u style="left:${PERF * 100}%"></u><u style="left:${BEAU * 100}%"></u></div><b class="rgrd" data-g="2">Parfait</b></div></div>`;
   $('[data-hook]').outerHTML = '<button class="btn block reelbtn" data-reel>🎣 Enrouler</button>';
   // le poisson (js/game.js, reelOf) : need = prise à remplir, zw = largeur de la zone, TUP = montée de la tension hors zone, SEG et VMAX = ses changements de cap et sa vitesse
   // la canne (rodOf) : prise et aiguille plus rapides, tension qui monte moins vite
   const { need, zone: zw, tens, cap: SEG, vit: VMAX, coup: AMP, tous: EVERY } = reelOf(fish), rod = rodOf(c), RSPD = 1 + rod.prise / 100, NSPD = 1 + rod.trait / 100, TUP = tens * (1 - rod.tens / 100);
   let zb = .5, zT = .5, zs = 0, nseg = .3, started = false;
-  let dOff = 0, offT = 0, nd = EVERY;
-  let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, clean = true, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
+  let dOff = 0, offT = 0, nd = EVERY, warn = null, top = 0, grade = 2;
+  let pos = .5, vel = 0, hold = false, prog = 0, ten = 0, t0 = performance.now(), last = t0, zone = .5, done = false, creak = 0;
   const btn = $('[data-reel]'); $('[data-usebait]')?.closest('label').remove(); fitPond('[data-reel]');
   const unlock = noSelect(true);
   $$('[data-buybait],[data-sellfish]').forEach(x => x.style.visibility = 'hidden');   // pas de bouton piège à côté du moulinet
@@ -588,7 +591,9 @@ function reel(c, fish, target, evening) {
     if (!started) { const z0 = $('.rzone'), n0 = $('.rneedle'); if (!z0) { end(); return; } z0.style.left = (.5 - zw / 2) * 100 + '%'; z0.style.width = zw * 100 + '%'; n0.style.left = '50%'; return requestAnimationFrame(step); }   // le ferrage ne démarre qu'au premier appui
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const tt = (now - t0) / 1000;
-    if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = (Math.random() * 2 - 1) * AMP; if (Math.abs(offT) > .15) scene.yank(.6 + fish.rar * .15); }
+    // coup de queue : le bord de la zone clignote un tiers de seconde avant, du côté où le poisson va tirer
+    if (warn === null && tt >= nd - .35) { warn = (Math.random() * 2 - 1) * AMP; if (Math.abs(warn - offT) > .08) $('.rzone')?.classList.add(warn > offT ? 'tird' : 'tirg'); }
+    if (tt >= nd) { nd = tt + EVERY * (.7 + Math.random() * .6); offT = warn; warn = null; $('.rzone')?.classList.remove('tird', 'tirg'); if (Math.abs(offT) > .15) scene.yank(.6 + fish.rar * .15); }
     dOff += (offT - dOff) * Math.min(1, dt * 6);
     // nouveau cap : assez loin (jamais un « cap » sur place), arrêt net rare et bref ; cap atteint = on repart aussitôt
     const reached = zs > 0 && Math.abs(zT - zb) < .005;
@@ -602,7 +607,8 @@ function reel(c, fish, target, evening) {
     vel += (hold ? 1.6 : -1.3) * NSPD * dt; vel *= .92 ** (dt * 60); pos = Math.max(0, Math.min(1, pos + vel * dt * 2));
     const inZ = Math.abs(pos - zone) < zw / 2;
     prog = Math.max(0, Math.min(need, prog + (inZ ? dt * RSPD : -dt * .35)));
-    if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.45 : TUP) * dt); if (!inZ) clean = false; }
+    if (tt > .4) { ten = Math.max(0, ten + (inZ ? -.45 : TUP) * dt); top = Math.max(top, ten); }
+    const g = top <= PERF ? 2 : top <= BEAU ? 1 : 0; if (g !== grade) { grade = g; const b = $('.rgrd'); if (b) { b.dataset.g = g; b.textContent = GRADE[g]; } }
     const z = $('.rzone'), n = $('.rneedle'), p = $('.rprog i'), tg = $('.rten');
     if (!z) { end(); return; }
     tg.firstElementChild.style.width = ten * 100 + '%'; tg.classList.toggle('hot', ten > .7);
@@ -611,7 +617,7 @@ function reel(c, fish, target, evening) {
     z.style.left = (zone - zw / 2) * 100 + '%'; z.style.width = zw * 100 + '%'; n.style.left = pos * 100 + '%'; n.classList.toggle('in', inZ); p.style.width = prog / need * 100 + '%';
     if (fish.rar >= 2 && Math.random() < dt * .5) scene.yank(.45);
     scene.fight({ zone, prog: prog / need, ten, inZ, hold });
-    if (prog >= need) { end(); btn.disabled = true; $('.rpanel')?.classList.add('gone'); return landFish(c, fish, target, evening, clean); }
+    if (prog >= need) { end(); btn.disabled = true; $('.rpanel')?.classList.add('gone'); return landFish(c, fish, target, evening, grade); }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -639,13 +645,14 @@ async function snapLine(c, fish, target) {
 }
 // la prise en grand, sur des rayons à la couleur de sa rareté
 const fishBig = (f, shiny, col) => `<div class="catch ${shiny ? 'gold' : ''}" style="--rc:${shiny ? '#ffd24a' : col}"><i class="crays"></i>${fishSVG(f.id, { shiny })}</div>`;
-async function landFish(c, fish, target, evening, perfect) {
+async function landFish(c, fish, target, evening, grade) {
+  const perfect = grade === 2;
   const f = profOf(c).fishing, J = f[JOF(fish)] = f[JOF(fish)] || {}, j = J[fish.id] = J[fish.id] || { n: 0, cm: 0, kg: 0, shiny: false, mn: 0 };
   const first = j.n === 0;
   const sk0 = f.sk; j.n++; if (!evening) j.mn = (j.mn || 0) + 1;
   // brillant : 4 % le matin (garanti à la 15e prise du matin), 1 % le soir ; deux fois plus avec le Chapeau porte-bonheur
   const hat = leg(c, 'fishing') ? 2 : 1, shiny = !j.shiny && (Math.random() < (evening ? .01 : .04) * hat || (!evening && j.mn >= 15 / hat));
-  const rnd = ([a, b]) => a + Math.random() * (b - a), cm = Math.round(rnd(fish.cm)), kg = Math.round(rnd(fish.kg) * 100) / 100;
+  const lo = [0, .25, .5][grade] || 0, rnd = ([a, b]) => a + (lo + Math.random() * (1 - lo)) * (b - a), cm = Math.round(rnd(fish.cm)), kg = Math.round(rnd(fish.kg) * 100) / 100;
   const rec = cm > j.cm; if (rec) { j.cm = cm; j.kg = kg; }
   if (shiny) j.shiny = true;
   const twin = !fish.free && inspiRoll(c, 'fishing');
@@ -661,7 +668,8 @@ async function landFish(c, fish, target, evening, perfect) {
   if (frenzy) extra.push(`<p style="color:#ffd24a">🔥 <b>Frénésie !</b> ${f.streak} prises d'affilée : le prochain lancer a bien plus de chances de sortir un beau poisson.</p>`);
   if (twin) extra.push(`<p style="color:#c9a0ff">✨ <b>Inspiration !</b> Un deuxième ${esc(fish.name.toLowerCase())} mord à l'hameçon.</p>`);
   extra.push(...reviewBonus(c, target));
-  if (perfect) { if (!evening && col < 3) skillUp(c, 'fishing', 2); extra.push(`<p style="color:#7fe08a">🎯 <b>Ferrage parfait !</b> L'aiguille n'a jamais quitté la zone.</p>`); }
+  if (perfect) { if (!evening && col < 3) skillUp(c, 'fishing', 2); extra.push(`<p style="color:#7fe08a">🎯 <b>Ferrage parfait !</b> La ligne est restée souple jusqu'au bout : tu sors un beau morceau.</p>`); }
+  else if (grade === 1) extra.push('<p style="color:#9fd8ff">🎣 <b>Beau ferrage.</b> Pas de petit poisson au bout de cette ligne-là.</p>');
   if (fish.free) { const cu = (first ? 10000 : 2500) / (fish.rar >= 4 ? 1 : 2); c.copper += cu; extra.push(`<p style="color:#ffd24a">🌕 ${esc(fish.rel[1])} : <b>+${money(cu)}</b>.</p>`); }
   if (fish.id === 'keefer' && first) { c.copper += 10000; extra.push('<p style="color:#ffd24a">🏆 L\'<b>Ange de mer de Keefer</b> ! Tout Baie-du-Butin applaudit, et Keefer, très vieux, te glisse 1 pièce d\'or.</p>'); }
   if (fish.id === 'perche') {
