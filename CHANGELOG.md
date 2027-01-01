@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.158.2 — Quatre mots enfin bien prononcés
+*1er janvier 2027*
+
+- **ញញឹម « sourire »** se dit bien en deux syllabes, « nhô-nheum ». La voix avalait la première.
+- **Même défaut corrigé** pour ញញួរ « marteau », ងងឹត « sombre » et ងងុយ « avoir sommeil », seuls et dans toutes les phrases.
+
 ## 0.158.1 — Un ferrage parfait enfin à ta portée
 *31 décembre 2026*
 

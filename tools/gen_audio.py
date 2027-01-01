@@ -46,7 +46,9 @@ _WHITE = re.compile(r"(?<!" + _K + r")ស(?!" + _K + r")|(?<=ពណ៌)ស(?![\u
 _NECK = re.compile(r"(?<=ឈឺ)ក(?![\u1780-\u17d3])")  # ។ peut suivre
 # Mots d'emprunt que la voix lit de travers : ស្ត្រេស « stressé » sortait « stré » au lieu de « strèh ».
 # En phrase, ស្ត្រែស donne la voyelle ouverte et le souffle final ; le mot seul sort mieux avec ស្ត្រេះ (voir SPOKEN_FIX).
-LOAN = {"ស្ត្រេស": "ស្ត្រែស"}
+# Première syllabe avalée : deux fois la même nasale de suite (ញញ, ងង) sortait en une seule syllabe (« nyeum » pour « nyo-nyeum »).
+# ញ៉ូ et ង៉ូ la font entendre ; mesuré sur les deux voix, seul et en phrase (ញរ, ញោ, ញ៉ et l'espace sonnaient moins juste).
+LOAN = {"ស្ត្រេស": "ស្ត្រែស", "ញញឹម": "ញ៉ូញឹម", "ញញួរ": "ញ៉ូញួរ", "ងងឹត": "ង៉ូងឹត", "ងងុយ": "ង៉ូងុយ"}
 
 
 def _loan(t):
