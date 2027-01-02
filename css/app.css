@@ -7,6 +7,9 @@
 @font-face{font-family:"Chiffres";src:url(../fonts/cinzel-chiffres-700.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0025,U+0030-0039;size-adjust:95%}
 @font-face{font-family:"Almendra";src:url(../fonts/almendra-latin-700-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
 
+/* Jamais de zoom, ni à deux doigts ni en touchant vite deux fois : on ne garde que le défilement */
+*{touch-action:pan-x pan-y}
+
 /* Charte : tailles, arrondis, ombres, couleurs. Dans une règle, on écrit un nom, jamais une valeur. */
 :root{
   --t1:.71rem;--t2:.78rem;--t3:.86rem;--t4:.93rem;--t5:1rem;--t6:1.1rem;--t7:1.22rem;--t8:1.37rem;--t9:1.55rem;--t10:2.1rem;--g1:2.7rem;--g2:4rem;

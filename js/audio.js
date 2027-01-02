@@ -120,3 +120,6 @@ export function jingle(name) {
   const n = play(name, bus.sfx, { loop: false, fade: .05, gain: Math.min(1, SET.music * MUSIC_K * 1.6 + .2) });
   setTimeout(() => { n.stop(.5); applyGains(1.5); }, 4300);
 }
+
+// iPhone : Safari ignore user-scalable=no dans une page ; on refuse donc le geste de zoom lui-même
+['gesturestart', 'gesturechange', 'dblclick'].forEach(e => document.addEventListener(e, x => x.preventDefault(), { passive: false }));

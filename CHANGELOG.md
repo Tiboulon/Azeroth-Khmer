@@ -3,6 +3,11 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.158.3 — Plus de zoom involontaire
+*2 janvier 2027*
+
+- **L'écran ne zoome plus** quand tu touches vite plusieurs fois, par exemple pour acheter à la suite. Le zoom à deux doigts est désactivé aussi.
+
 ## 0.158.2 — Quatre mots enfin bien prononcés
 *1er janvier 2027*
 
