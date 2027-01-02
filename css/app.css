@@ -1736,3 +1736,6 @@ button.paceln{appearance:none;font:inherit;font-size:var(--t3);cursor:pointer;ma
 .rtmk{position:relative}.rtmk u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--blanc-60);text-decoration:none}.rtmk u:first-of-type{background:var(--or-vif)}
 .rgrd{flex:0 0 50px;text-align:right;font-size:var(--t1);color:var(--or-vif)}.rgrd[data-g="1"]{color:var(--ciel)}.rgrd[data-g="0"]{visibility:hidden}
 .rzone.tirg{animation:tirg .12s infinite alternate}.rzone.tird{animation:tird .12s infinite alternate}@keyframes tirg{to{box-shadow:-9px 0 0 0 var(--or-vif)}}@keyframes tird{to{box-shadow:9px 0 0 0 var(--or-vif)}}
+/* Réponse tapée fausse : les fautes surlignées (js/ex.js, showFaults) */
+.tpd{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r3);background:var(--nuit);text-align:left}.tpd p{margin:0 0 6px;font-size:var(--t8);line-height:1.75;overflow-wrap:anywhere}.tpd small{font-size:var(--t2);color:var(--muted)}.tpd mark{padding:2px 3px;border-radius:var(--r1);color:var(--text)}.tpko{background:var(--ko-75);text-decoration:underline;text-underline-offset:5px}.tpok{background:color-mix(in srgb,var(--tendre) 38%,transparent)}
+.inp[hidden],.btn[hidden]{display:none}

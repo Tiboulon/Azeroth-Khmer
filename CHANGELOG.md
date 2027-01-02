@@ -3,6 +3,12 @@
 Azeroth Khmer — apprendre le khmer (écriture, lecture, action) dans le monde de Warcraft.
 Source : `data/changelog.json` (affiché aussi dans l'app : Options → Nouveautés). Ce fichier est généré par `python tools/changelog.py`.
 
+## 0.158.4 — Tes fautes surlignées
+*2 janvier 2027*
+
+- **Dictées et réponses tapées** : quand c'est faux, ta réponse reste affichée avec les fautes surlignées en rouge. La bonne réponse est juste dessous, avec ce qu'il fallait écrire en vert.
+- **Les espaces ne comptent pas** dans la correction : c'est maintenant écrit.
+
 ## 0.158.3 — Plus de zoom involontaire
 *2 janvier 2027*
 

@@ -1,9 +1,18 @@
 // Moteur d'exercices : chaque type rend son interface et appelle ctx.done(ok, info)
-import { $, $$, esc, shuffle, normKm, ansKm, looseKm, isKm, translit, markFinder, LETTER, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
+import { $, $$, esc, shuffle, normKm, ansKm, looseKm, typedDiff, isKm, translit, markFinder, LETTER, speak, sayWord, speakSeq, stopSeq, hasAudio } from './core.js';
 import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
 import { canonTag, whoMark, mark } from './canon.js';
+
+// Réponse tapée fausse : le champ laisse place à la réponse du joueur, fautes surlignées, et à la bonne juste dessous
+function showFaults(inp, answers) {
+  const d = typedDiff(inp.value, answers); if (!d) return;
+  const line = (L, c) => L.map(([x, bad]) => bad ? `<mark class="${c}">${esc(x)}</mark>` : esc(x)).join('');
+  inp.hidden = true; inp.insertAdjacentHTML('afterend', `<div class="tpd"><small>Toi</small><p class="km" lang="km">${line(d.t, 'tpko')}</p><small>Attendu</small><p class="km" lang="km">${line(d.a, 'tpok')}</p><small class="tpn">Les espaces ne comptent pas.</small></div>`);
+  const b = inp.parentElement.querySelector('[data-check]'); if (b) b.hidden = true;
+  setTimeout(() => inp.nextElementSibling?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);   // le bandeau du bas ne doit pas le cacher
+}
 
 // Le nom de celui qui parle et son signe (livre : personnage de Warcraft ; plume : inventé). La réplique, elle, est toujours à nous
 const dlgHead = (it, ctx) => { const n = ctx.fac(it.npc) || '', id = (it.key || '').split('.')[0]; if (!n) return ''; const k = whoMark(n); return `<div class="dlgh"><b>${esc(n)}</b>${canonTag(k, 'quest', id, n)}${k === 'c' ? `<span class="cno r" aria-hidden="true">${mark('o', 15)}</span>` : ''}</div>`; };
@@ -307,6 +316,7 @@ const renderers = {
     chk.onclick = () => {
       chk.disabled = true; inp.disabled = true;
       const ok = it.a.some(a => ansKm(a) === ansKm(inp.value) || (/[ឣ-ឳ]/.test(a) && looseKm(a) === looseKm(inp.value)));
+      if (!ok) showFaults(inp, it.a);
       ctx.done(ok, { answer: it.a[0], typed: inp.value });
     };
     setTimeout(() => inp.focus(), 50);
@@ -319,7 +329,7 @@ const renderers = {
     setTimeout(() => speak(it.say, { voice: it.v || 'f' }), 250);
     const inp = $('.inp', el), chk = $('[data-check]', el);
     inp.addEventListener('input', () => chk.disabled = !inp.value.trim());
-    chk.onclick = () => { chk.disabled = true; inp.disabled = true; ctx.done(ansKm(inp.value) === ansKm(it.say), { answer: it.say, typed: inp.value }); };
+    chk.onclick = () => { chk.disabled = true; inp.disabled = true; const ok = ansKm(inp.value) === ansKm(it.say); if (!ok) showFaults(inp, it.say); ctx.done(ok, { answer: it.say, typed: inp.value }); };
     if (!hasAudio(it.say)) { chk.disabled = false; chk.textContent = 'Passer (pas d\'audio)'; chk.onclick = () => ctx.done(true, { answer: it.say, note: 'Exercice passé faute d\'audio : il ne compte pas.', skipped: true }); }
   },
 

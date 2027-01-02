@@ -69,6 +69,22 @@ export function expandRepeat(s) {
 }
 // Correction des réponses : ៗ et sa forme développée se valent (តិចៗ = តិចតិច), dans les deux sens
 export const ansKm = s => normKm(expandRepeat(s));
+// Fautes d'une réponse tapée, syllabe écrite par syllabe écrite (consonne, pieds et signes ensemble), avec la même tolérance que la correction.
+// Renvoie { t, a } : listes de [texte, faute ?], ou null si rien de comparable. Les espaces et la ponctuation ne comptent jamais.
+export function typedDiff(typed, answers) {
+  const cut = s => String(s).normalize('NFC').replace(/[​-‍﻿]/g, '').match(/[ក-ឳ](?:្[ក-ឳ]|[ា-៑៝])*|[\s\S]/g) || [];
+  const one = ans => {
+    const rep = typed.includes('ៗ') !== ans.includes('ៗ'), T = cut(rep ? expandRepeat(typed) : typed), A = cut(rep ? expandRepeat(ans) : ans), kt = T.map(normKm), ka = A.map(normKm), n = T.length, m = A.length;
+    const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));   // plus longue suite commune
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = kt[i] && kt[i] === ka[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const bt = kt.map(k => !!k), ba = ka.map(k => !!k); let i = 0, j = 0;
+    while (i < n && j < m) { if (kt[i] && kt[i] === ka[j]) { bt[i++] = false; ba[j++] = false; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+    const len = ka.filter(Boolean).length, grp = (X, b) => X.reduce((o, x, k) => { const q = o[o.length - 1]; q && q[1] === b[k] ? q[0] += x : o.push([x, b[k]]); return o; }, []);
+    return { t: grp(T, bt), a: grp(A, ba), same: L[0][0] / (len || 1), bad: bt.filter(Boolean).length + ba.filter(Boolean).length };
+  };
+  const best = [].concat(answers).filter(isKm).map(one).sort((x, y) => x.bad - y.bad)[0];
+  return best && best.bad && best.same >= .25 ? best : null;
+}
 // Translittération : la phrase est découpée en mots de data/translit.json, avec le moins de trous puis le moins de mots possible
 // (à égalité, le mot le plus long d'abord). Un mot ne se coupe jamais au milieu d'une syllabe écrite : « គេចុះ » se lit គេ + ចុះ, pas គេច + ុះ.
 // Un segment inconnu donne « … » : tools/check_data.py refuse la mise en ligne s'il en reste un.
